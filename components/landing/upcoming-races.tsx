@@ -65,7 +65,7 @@ export function UpcomingRaces({ races, coverageByRaceId }: UpcomingRacesProps) {
 
   return (
     <section className="bg-background py-20">
-      <div className="container mx-auto px-4">
+      <div className="max-w-page px-gutter mx-auto w-full">
         <div className="text-center">
           <h2 className="mb-4 text-4xl font-bold">Upcoming Races</h2>
           <p className="text-muted-foreground mx-auto mb-12 max-w-2xl text-lg">

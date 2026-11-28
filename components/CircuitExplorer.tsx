@@ -52,7 +52,7 @@ export default function CircuitExplorer() {
       className="bg-muted/60 py-section mt-20"
       aria-labelledby="circuit-explorer-title"
     >
-      <div className="container mx-auto px-4">
+      <div className="max-w-page px-gutter mx-auto w-full">
         <div className="home-rise">
           <CircuitExplorerHeader />
 

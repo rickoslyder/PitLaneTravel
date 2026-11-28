@@ -6,7 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton"
 export function CircuitExplorerSkeleton() {
   return (
     <section className="bg-muted/60 py-section mt-20">
-      <div className="container mx-auto px-4">
+      <div className="max-w-page px-gutter mx-auto w-full">
         <Skeleton className="mx-auto mb-12 h-12 w-72" />
         <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
           <Card className="overflow-hidden">

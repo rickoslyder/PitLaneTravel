@@ -33,7 +33,7 @@ export function FanTipsBoxView({ tips }: { tips: FanTipsBox }) {
     <section
       data-fan-tips=""
       aria-labelledby={headingId}
-      className="mx-auto w-full min-w-0 max-w-7xl px-4 pt-8 sm:px-6 lg:px-8"
+      className="max-w-page px-gutter mx-auto w-full min-w-0 pt-8"
     >
       <div className="bg-card rounded-lg border p-5 sm:p-6">
         <h2 id={headingId} className="text-xl font-semibold tracking-tight">

@@ -5,8 +5,8 @@ import { Skeleton } from "@/components/ui/skeleton"
 
 export default function CircuitExplorerSkeleton() {
   return (
-    <section className="px-4 py-20" aria-labelledby="circuit-explorer-title">
-      <div className="mx-auto max-w-6xl">
+    <section className="py-20" aria-labelledby="circuit-explorer-title">
+      <div className="max-w-page px-gutter mx-auto w-full">
         <Skeleton className="mx-auto mb-12 h-12 w-72" />
         <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
           <Card className="overflow-hidden">

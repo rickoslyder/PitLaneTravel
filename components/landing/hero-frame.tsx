@@ -14,7 +14,9 @@ export function HeroFrame({ children }: { children: ReactNode }) {
         <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/60" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/30" />
       </div>
-      <div className="container relative z-10 mx-auto px-4">{children}</div>
+      <div className="max-w-page px-gutter relative z-10 mx-auto w-full">
+        {children}
+      </div>
     </section>
   )
 }
