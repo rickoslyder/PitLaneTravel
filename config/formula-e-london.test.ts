@@ -72,3 +72,34 @@ describe("Formula E London venue note", () => {
     expect(JSON.stringify(london)).not.toContain("Brands Hatch")
   })
 })
+
+describe("withGreatBritainEPrixAlias", () => {
+  const slug1 = "london-e-prix-2027-race-1-formula-e-2027"
+  const slug2 = "london-e-prix-2027-race-2-formula-e-2027"
+
+  it("adds the London name once for both 2027 races", async () => {
+    const { withGreatBritainEPrixAlias } = await import("./formula-e-london")
+    for (const slug of [slug1, slug2]) {
+      const out = withGreatBritainEPrixAlias(slug, null)
+      expect(out.match(/London E-Prix/g)).toHaveLength(1)
+      expect(out).toContain("Great Britain E-Prix")
+    }
+  })
+
+  it("does not repeat it when the copy already has it", async () => {
+    const { withGreatBritainEPrixAlias } = await import("./formula-e-london")
+    const text = "Also known as the London E-Prix."
+    expect(withGreatBritainEPrixAlias(slug1, text)).toBe(text)
+  })
+
+  it("leaves other races alone", async () => {
+    const { withGreatBritainEPrixAlias } = await import("./formula-e-london")
+    expect(
+      withGreatBritainEPrixAlias(
+        "london-e-prix-2026-race-1-formula-e-2026",
+        null
+      )
+    ).toBe("")
+    expect(withGreatBritainEPrixAlias(null, " x ")).toBe("x")
+  })
+})
