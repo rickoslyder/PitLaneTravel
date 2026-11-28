@@ -1,6 +1,6 @@
-import { SignedIn, SignedOut } from "@clerk/nextjs"
 import { Metadata } from "next"
 import Link from "next/link"
+import { AccountToolLinks } from "@/components/account-tool-links"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { homeCrumb, planCrumb } from "@/lib/breadcrumbs"
 import { getPackagesAvailability } from "@/lib/packages-availability"
@@ -83,23 +83,12 @@ export default async function PlanPage() {
         <h2 id="plan-account" className="text-2xl font-semibold tracking-tight">
           Your trips
         </h2>
-        <SignedIn>
-          <ToolList
-            items={signedInTools.map(item => ({
-              ...item,
-              description: accountDescriptions[item.href]
-            }))}
-          />
-        </SignedIn>
-        <SignedOut>
-          <ToolList
-            items={signedInTools.map(item => ({
-              href: "/login",
-              label: item.label,
-              description: `Sign in to use it. ${accountDescriptions[item.href]}`
-            }))}
-          />
-        </SignedOut>
+        <AccountToolLinks
+          items={signedInTools.map(item => ({
+            ...item,
+            description: accountDescriptions[item.href] ?? ""
+          }))}
+        />
       </section>
     </div>
   )
