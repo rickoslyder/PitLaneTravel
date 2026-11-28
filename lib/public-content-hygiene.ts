@@ -19,7 +19,23 @@ export const FORBIDDEN_PUBLIC_COPY: ReadonlyArray<{
   { label: "bc-id", pattern: /\bbc-[0-9a-f]{8}/ },
   { label: "englead-", pattern: /englead-/ },
   { label: "fact-check", pattern: /fact-check/ },
-  { label: "Engineering Lead", pattern: /Engineering Lead/ }
+  { label: "Engineering Lead", pattern: /Engineering Lead/ },
+  {
+    label: "brief wording",
+    pattern:
+      /\bbrief(?:'s|\u2019s)\b|\b(?:not|dated) in brief\b|\bbrief dates?\b/i
+  },
+  { label: "conflict resolved", pattern: /conflict resolved/i },
+  {
+    label: "verification wording",
+    pattern: /\bverified value\b|\bdate verification\b|\bverified by\b/i
+  },
+  { label: "research status tag", pattern: /\((?:reused|new)\)/ },
+  { label: "fetch wording", pattern: /\bin the fetch\b|\bdidn't render in\b/i },
+  {
+    label: "agent or tool name",
+    pattern: /\b(?:Studio QA|T3 Code|OpenCode|DeepSeek|cloud agent)\b/i
+  }
 ]
 
 const TEXT_EXTENSIONS = new Set([

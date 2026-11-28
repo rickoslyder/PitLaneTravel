@@ -57,6 +57,28 @@ describe("public content hygiene", () => {
     ])
   })
 
+  it("flags editorial process wording left in public copy", () => {
+    const sample = [
+      "| Event | Brief's claim | Verified value | Source URL | Status |",
+      "| Le Mans | 12 June | Confirmed (conflict resolved) |",
+      "| Monaco | Not in brief | Confirmed (reused) |",
+      "In brief: the race is on Sunday.",
+      "Dates verified against formula1.com."
+    ].join("\n")
+
+    expect(
+      leaksInText("content/example.mdx", sample).map(
+        leak => `${leak.line}: ${leak.label}`
+      )
+    ).toEqual([
+      "1: brief wording",
+      "1: verification wording",
+      "2: conflict resolved",
+      "3: brief wording",
+      "3: research status tag"
+    ])
+  })
+
   it("fails when public copy still cites internal research", () => {
     const leaks = findPublicCopyLeaks()
     expect(leaks.map(formatPublicCopyLeak).join("\n")).toBe("")
