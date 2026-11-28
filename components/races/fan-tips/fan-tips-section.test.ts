@@ -2,6 +2,7 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import {
+  fanTipsForRace,
   fanTipsForRaceSlug,
   fanTipsStatusText,
   visibleFanTipSlots,
@@ -103,7 +104,7 @@ describe("fan tips on race pages", () => {
     expect(fanTipsForRaceSlug("plt-e2e-synthetic-grand-prix")).toBeNull()
     const html = renderToStaticMarkup(
       createElement(FanTipsSection, {
-        raceSlug: "plt-e2e-synthetic-grand-prix"
+        slug: "plt-e2e-synthetic-grand-prix"
       })
     )
     expect(html).toBe("")
@@ -203,5 +204,89 @@ describe("fan tips on race pages", () => {
       expect(text).not.toMatch(/\[[^\]]*[A-Za-z]{2,}[^\]]*\]/)
       expect(text).toContain("11 November 2026")
     }
+  })
+})
+
+const NEUTRAL_STATUS =
+  "Dates and session times for this race can change. Check formula1.com before booking non-refundable travel."
+const NEUTRAL_CALENDAR_HREF = "https://www.formula1.com/en/racing"
+
+describe("fan tips keyed by circuit", () => {
+  const CASES = [
+    {
+      circuitName: "Yas Marina Circuit",
+      season: 2027,
+      slug: "abu-dhabi-grand-prix-2027-f1-2027",
+      authored: abuDhabiGrandPrix2026FanTips
+    },
+    {
+      circuitName: "Lusail International Circuit",
+      season: 2027,
+      slug: "qatar-grand-prix-2027-f1-2027",
+      authored: qatarGrandPrix2026FanTips
+    },
+    {
+      circuitName: "Las Vegas Strip Circuit",
+      season: 2027,
+      slug: "las-vegas-grand-prix-2027-f1-2027",
+      authored: lasVegasGrandPrix2026FanTips
+    }
+  ]
+
+  it("serves a 2027 race the same content with a neutral status", () => {
+    for (const testCase of CASES) {
+      const tips = fanTipsForRace({
+        slug: testCase.slug,
+        season: testCase.season,
+        circuitName: testCase.circuitName
+      })
+      expect(tips).not.toBeNull()
+      expect(tips!.heading).toBe(testCase.authored.heading)
+      expect(tips!.leads).toEqual(testCase.authored.leads)
+      expect(tips!.slots).toEqual(testCase.authored.slots)
+      expect(fanTipsStatusText(tips!)).toBe(NEUTRAL_STATUS)
+      expect(visibleText(tips!)).not.toContain("11 November 2026")
+
+      const html = markup(tips!)
+      expect(html).toContain(`href="${NEUTRAL_CALENDAR_HREF}"`)
+      expect(html).toContain(">formula1.com<")
+      expect(html).toContain('target="_blank"')
+      expect(html).toContain('rel="noopener noreferrer"')
+    }
+  })
+
+  it("keeps the authored 2026 status when the race slug matches", () => {
+    expect(
+      fanTipsForRace({
+        slug: ABU_DHABI_SLUG,
+        season: 2026,
+        circuitName: "Yas Marina Circuit"
+      })
+    ).toBe(abuDhabiGrandPrix2026FanTips)
+    expect(
+      fanTipsForRace({
+        slug: QATAR_SLUG,
+        season: 2026,
+        circuitName: "Lusail International Circuit"
+      })
+    ).toBe(qatarGrandPrix2026FanTips)
+  })
+
+  it("returns nothing for another circuit", () => {
+    expect(
+      fanTipsForRace({
+        slug: "british-grand-prix-2027-f1-2027",
+        season: 2027,
+        circuitName: "Silverstone Circuit"
+      })
+    ).toBeNull()
+    const html = renderToStaticMarkup(
+      createElement(FanTipsSection, {
+        slug: "british-grand-prix-2027-f1-2027",
+        season: 2027,
+        circuitName: "Silverstone Circuit"
+      })
+    )
+    expect(html).toBe("")
   })
 })

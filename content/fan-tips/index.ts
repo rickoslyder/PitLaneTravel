@@ -28,11 +28,60 @@ const FAN_TIPS_BY_RACE_SLUG: Record<string, FanTipsBox> = {
   [abuDhabiGrandPrix2026FanTips.raceSlug]: abuDhabiGrandPrix2026FanTips
 }
 
+/** Evergreen tips are keyed by circuit, so every season of the race finds them. */
+const FAN_TIPS_BY_CIRCUIT: Record<string, FanTipsBox> = {
+  "Las Vegas Strip Circuit": lasVegasGrandPrix2026FanTips,
+  "Lusail International Circuit": qatarGrandPrix2026FanTips,
+  "Yas Marina Circuit": abuDhabiGrandPrix2026FanTips
+}
+
+/**
+ * Season-neutral status for a race whose edition the tips were not written for.
+ * The authored status names a specific year, date and round, which would be
+ * wrong on another season's page.
+ */
+const NEUTRAL_STATUS: readonly FanTipStatusPart[] = [
+  "Dates and session times for this race can change. Check ",
+  { text: "formula1.com", href: "https://www.formula1.com/en/racing" },
+  " before booking non-refundable travel."
+]
+
+function withNeutralStatus(tips: FanTipsBox): FanTipsBox {
+  return {
+    raceSlug: tips.raceSlug,
+    heading: tips.heading,
+    calendarVerifiedOn: tips.calendarVerifiedOn,
+    leads: tips.leads,
+    slots: tips.slots,
+    footer: tips.footer,
+    sources: tips.sources,
+    status: NEUTRAL_STATUS
+  }
+}
+
 export function fanTipsForRaceSlug(
   slug: string | null | undefined
 ): FanTipsBox | null {
   if (!slug) return null
   return FAN_TIPS_BY_RACE_SLUG[slug] ?? null
+}
+
+/**
+ * Resolves tips for a race. The circuit name finds the evergreen box; a race
+ * whose slug matches the box's own slug keeps the authored season-specific
+ * status, while any other season of the same circuit gets a neutral status.
+ */
+export function fanTipsForRace(race: {
+  slug?: string | null
+  season?: number | null
+  circuitName?: string | null
+}): FanTipsBox | null {
+  const tips =
+    (race.circuitName ? FAN_TIPS_BY_CIRCUIT[race.circuitName] : undefined) ??
+    (race.slug ? FAN_TIPS_BY_RACE_SLUG[race.slug] : undefined)
+  if (!tips) return null
+  if (race.slug && race.slug === tips.raceSlug) return tips
+  return withNeutralStatus(tips)
 }
 
 export { fanTipSlotHasContent, visibleFanTipSlots } from "./types"

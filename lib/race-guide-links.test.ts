@@ -12,6 +12,37 @@ describe("race page guide links", () => {
     expect(guideSlugForRace(null)).toBeNull()
     expect(guideSlugForRace(undefined)).toBeNull()
   })
+
+  it("links Yas Marina races from 2026 on, whatever the season or slug", () => {
+    const race = (season: number, slug?: string) => ({
+      slug: slug ?? `abu-dhabi-grand-prix-${season}-f1-${season}`,
+      circuitName: "Yas Marina Circuit",
+      season
+    })
+
+    expect(guideSlugForRace(race(2026))).toBe(
+      "abu-dhabi-grand-prix-travel-guide"
+    )
+    expect(guideSlugForRace(race(2027))).toBe(
+      "abu-dhabi-grand-prix-travel-guide"
+    )
+    expect(guideSlugForRace(race(2025))).toBeNull()
+    expect(
+      guideSlugForRace({
+        slug: "abu-dhabi-grand-prix-2026-f1-2026",
+        circuitName: "Yas Marina Circuit",
+        season: null
+      })
+    ).toBe("abu-dhabi-grand-prix-travel-guide")
+    expect(
+      guideSlugForRace({
+        slug: "british-grand-prix-2026-f1-2026",
+        circuitName: "Silverstone Circuit",
+        season: 2027
+      })
+    ).toBeNull()
+    expect(guideSlugForRace({ circuitName: "Yas Marina Circuit" })).toBeNull()
+  })
 })
 
 describe("Abu Dhabi guide", () => {
