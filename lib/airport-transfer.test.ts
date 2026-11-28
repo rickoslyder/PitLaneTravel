@@ -20,9 +20,7 @@ describe("displayTransferTime", () => {
 
   it("keeps real transfer times", () => {
     expect(displayTransferTime("About 53 minutes")).toBe("About 53 minutes")
-    expect(displayTransferTime("  About 10 minutes  ")).toBe(
-      "About 10 minutes"
-    )
+    expect(displayTransferTime("  About 10 minutes  ")).toBe("About 10 minutes")
   })
 
   it("never returns junk or empty values", () => {
@@ -53,15 +51,40 @@ describe("displayDistanceKm", () => {
 })
 
 describe("OFFICIAL_CIRCUIT_AIRPORTS", () => {
-  it("covers the four circuits that have no airport rows", () => {
+  it("covers the circuits that have no airport rows", () => {
     expect(Object.keys(OFFICIAL_CIRCUIT_AIRPORTS).sort()).toEqual(
       [
+        "Adelaide Street Circuit",
+        "Autodromo Internazionale del Mugello",
         "Autódromo Internacional do Algarve",
+        "Brands Hatch",
+        "Chang International Circuit",
+        "Circuito de Jerez - Ángel Nieto",
+        "Circuit Ricardo Tormo",
         "Istanbul Park",
         "Madring",
-        "Petronas Sepang International Circuit"
+        "Misano World Circuit Marco Simoncelli",
+        "MotorLand Aragón",
+        "Pertamina Mandalika International Circuit",
+        "Petronas Sepang International Circuit",
+        "Sachsenring"
       ].sort()
     )
+  })
+
+  it("only contains sourced airports with usable coordinates", () => {
+    for (const airports of Object.values(OFFICIAL_CIRCUIT_AIRPORTS)) {
+      expect(airports.length).toBeGreaterThan(0)
+      for (const airport of airports) {
+        expect(airport.sourceUrl).toMatch(/^https:\/\//)
+        expect(airport.airportCode).toMatch(/^[A-Z]{3}$/)
+        expect(Number.isFinite(airport.latitude)).toBe(true)
+        expect(Number.isFinite(airport.longitude)).toBe(true)
+        expect(Math.abs(airport.latitude)).toBeLessThanOrEqual(90)
+        expect(Math.abs(airport.longitude)).toBeLessThanOrEqual(180)
+        expect(airport.distanceKm === null || airport.distanceKm > 0).toBe(true)
+      }
+    }
   })
 })
 
@@ -102,6 +125,22 @@ describe("airportsForCircuit", () => {
     expect(sepang.map(a => a.airportCode)).toEqual(["KUL"])
   })
 
+  it("falls back to curated airports for newly covered circuits", () => {
+    const jerez = airportsForCircuit({
+      id: "c5",
+      name: "Circuito de Jerez - Ángel Nieto"
+    })
+    expect(jerez.map(a => a.airportCode)).toEqual(["XRY", "SVQ"])
+    expect(jerez[0].distanceFromCircuit).toBe("18")
+
+    const brandsHatch = airportsForCircuit({
+      id: "c6",
+      name: "Brands Hatch"
+    })
+    expect(brandsHatch.map(a => a.airportCode)).toEqual(["LGW"])
+    expect(brandsHatch[0].transferTime).toBe("30-45 minute drive")
+  })
+
   it("prefers DB airport rows when present", () => {
     const dbAirport = {
       id: "db-1",
@@ -131,7 +170,9 @@ describe("airportsForCircuit", () => {
   })
 
   it("returns nothing for unknown circuits without rows", () => {
-    expect(airportsForCircuit({ id: "c9", name: "Unknown Circuit" })).toEqual([])
+    expect(airportsForCircuit({ id: "c9", name: "Unknown Circuit" })).toEqual(
+      []
+    )
     expect(airportsForCircuit(null)).toEqual([])
   })
 })

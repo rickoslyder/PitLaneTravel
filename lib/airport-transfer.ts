@@ -39,6 +39,23 @@ const ALGARVE_SOURCE =
   "https://autodromodoalgarve.com/pt/calendario-corridas/formula-1-grande-premio-de-portugal-2027/"
 const ISTANBUL_SOURCE = "https://ticketing.formula1.com/turkiye/"
 const SEPANG_SOURCE = "https://www.sepangcircuit.com/our-story"
+const ARAGON_SOURCE =
+  "https://www.motogp.com/en/calendar/2026/event/spain/86abdbde-5e3d-45b1-a1f0-f74044a90eb3?tab=overview"
+const ADELAIDE_SOURCE =
+  "https://adelaidegrandfinal.com.au/latest-news/visiting-from-interstate-or-overseas-plan-the-ultimate-bp-adelaide-grand-final-weekend"
+const SACHSENRING_SOURCE =
+  "https://www.sachsenring.de/sachsenring-inside/service-fuer-sachsenring-kunden/anreise/"
+const MANDALIKA_SOURCE =
+  "https://injourney.id/media-publication/article/bandara-lombok-lokasi-fasilitas-dan-akses-ke-mandalika"
+const MUGELLO_SOURCE =
+  "https://www.mugellocircuit.it/en/where-we-are/useful-numbers"
+const MISANO_SOURCE =
+  "https://www.motogp.com/en/news/2026/09/09/destination-misano-old-towns-motogp-fan-dreams-and-more/1089206"
+const JEREZ_SOURCE = "https://secure.worldsbk.com/en/event/JER/2026"
+const BURIRAM_SOURCE =
+  "https://www.motogp.com/en/news/2026/02/10/destination-guide-for-thailand-grand-prix/873292"
+const BRANDS_HATCH_SOURCE = "https://www.brandshatch.co.uk/about/how-to-find-us"
+const RICARDO_TORMO_SOURCE = "https://www.circuitricardotormo.com/en/contact/"
 
 export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
   Madring: [
@@ -108,6 +125,186 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       transferTime: null,
       transferMode: "By road",
       sourceUrl: SEPANG_SOURCE
+    }
+  ],
+  "MotorLand Aragón": [
+    {
+      name: "Zaragoza Airport",
+      airportCode: "ZAZ",
+      latitude: 41.666111,
+      longitude: -1.041667,
+      distanceKm: null,
+      transferTime: null,
+      transferMode: null,
+      sourceUrl: ARAGON_SOURCE
+    },
+    {
+      name: "Reus Airport",
+      airportCode: "REU",
+      latitude: 41.1475,
+      longitude: 1.167222,
+      distanceKm: null,
+      transferTime: null,
+      transferMode: null,
+      sourceUrl: ARAGON_SOURCE
+    }
+  ],
+  "Adelaide Street Circuit": [
+    {
+      name: "Adelaide Airport",
+      airportCode: "ADL",
+      latitude: -34.945,
+      longitude: 138.530556,
+      distanceKm: null,
+      transferTime: null,
+      transferMode: null,
+      sourceUrl: ADELAIDE_SOURCE
+    }
+  ],
+  Sachsenring: [
+    {
+      name: "Dresden Airport",
+      airportCode: "DRS",
+      latitude: 51.134344,
+      longitude: 13.768,
+      distanceKm: 95,
+      transferTime: null,
+      transferMode: "Via the A4 towards Lichtenstein or Hohenstein-Ernstthal",
+      sourceUrl: SACHSENRING_SOURCE
+    },
+    {
+      name: "Leipzig/Halle Airport",
+      airportCode: "LEJ",
+      latitude: 51.424,
+      longitude: 12.236389,
+      distanceKm: 150,
+      transferTime: null,
+      transferMode: "Via the A14 and A4",
+      sourceUrl: SACHSENRING_SOURCE
+    }
+  ],
+  "Pertamina Mandalika International Circuit": [
+    {
+      name: "Lombok International Airport (Zainuddin Abdul Madjid)",
+      airportCode: "LOP",
+      latitude: -8.757222,
+      longitude: 116.276667,
+      distanceKm: null,
+      transferTime: "About 25–30 minutes",
+      transferMode: "By road via the BIL–Mandalika bypass",
+      sourceUrl: MANDALIKA_SOURCE
+    }
+  ],
+  "Autodromo Internazionale del Mugello": [
+    {
+      name: "Florence Amerigo Vespucci Airport",
+      airportCode: "FLR",
+      latitude: 43.808611,
+      longitude: 11.202778,
+      distanceKm: 35,
+      transferTime: null,
+      transferMode: null,
+      sourceUrl: MUGELLO_SOURCE
+    },
+    {
+      name: "Bologna Guglielmo Marconi Airport",
+      airportCode: "BLQ",
+      latitude: 44.530833,
+      longitude: 11.296944,
+      distanceKm: 80,
+      transferTime: null,
+      transferMode: null,
+      sourceUrl: MUGELLO_SOURCE
+    },
+    {
+      name: "Pisa Galileo Galilei Airport",
+      airportCode: "PSA",
+      latitude: 43.682778,
+      longitude: 10.395556,
+      distanceKm: 130,
+      transferTime: null,
+      transferMode: null,
+      sourceUrl: MUGELLO_SOURCE
+    }
+  ],
+  "Misano World Circuit Marco Simoncelli": [
+    {
+      name: "Federico Fellini Airport (Rimini)",
+      airportCode: "RMI",
+      latitude: 44.019444,
+      longitude: 12.609444,
+      distanceKm: null,
+      transferTime: null,
+      transferMode: null,
+      sourceUrl: MISANO_SOURCE
+    },
+    {
+      name: "Bologna Guglielmo Marconi Airport",
+      airportCode: "BLQ",
+      latitude: 44.530833,
+      longitude: 11.296944,
+      distanceKm: null,
+      transferTime: null,
+      transferMode: null,
+      sourceUrl: MISANO_SOURCE
+    }
+  ],
+  "Circuito de Jerez - Ángel Nieto": [
+    {
+      name: "Jerez Airport",
+      airportCode: "XRY",
+      latitude: 36.7503641,
+      longitude: -6.0662865,
+      distanceKm: 18,
+      transferTime: null,
+      transferMode: "By road via the A-382",
+      sourceUrl: JEREZ_SOURCE
+    },
+    {
+      name: "Seville Airport",
+      airportCode: "SVQ",
+      latitude: 37.42383,
+      longitude: -5.90022,
+      distanceKm: 95,
+      transferTime: null,
+      transferMode: "By road via the A4 and A-382",
+      sourceUrl: JEREZ_SOURCE
+    }
+  ],
+  "Chang International Circuit": [
+    {
+      name: "Buriram Airport",
+      airportCode: "BFV",
+      latitude: 15.226758,
+      longitude: 103.251239,
+      distanceKm: null,
+      transferTime: null,
+      transferMode: null,
+      sourceUrl: BURIRAM_SOURCE
+    }
+  ],
+  "Brands Hatch": [
+    {
+      name: "London Gatwick Airport",
+      airportCode: "LGW",
+      latitude: 51.148056,
+      longitude: -0.190278,
+      distanceKm: null,
+      transferTime: "30-45 minute drive",
+      transferMode: "By road",
+      sourceUrl: BRANDS_HATCH_SOURCE
+    }
+  ],
+  "Circuit Ricardo Tormo": [
+    {
+      name: "Valencia Manises Airport",
+      airportCode: "VLC",
+      latitude: 39.4892327,
+      longitude: -0.4780256,
+      distanceKm: 15,
+      transferTime: null,
+      transferMode: "By road via the A-3, exit 334",
+      sourceUrl: RICARDO_TORMO_SOURCE
     }
   ]
 }
