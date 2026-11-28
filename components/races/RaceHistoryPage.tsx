@@ -4,6 +4,8 @@ import { RaceWithDetails } from "@/types/race"
 import { SelectRaceHistory } from "@/db/schema/race-history-schema"
 import { buildRaceHistoryHeading } from "@/lib/race-page-metadata"
 import { Button } from "@/components/ui/button"
+import { PageIntro } from "@/components/design/page-intro"
+import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
 import ReactMarkdown from "react-markdown"
@@ -17,7 +19,7 @@ interface RaceHistoryPageProps {
 
 export function RaceHistoryPage({ race, history }: RaceHistoryPageProps) {
   return (
-    <div className="mx-auto max-w-4xl">
+    <div className="w-full">
       <div className="mb-8">
         <Link href={`/races/${race.slug || race.id}`}>
           <Button variant="ghost" className="gap-2">
@@ -28,15 +30,17 @@ export function RaceHistoryPage({ race, history }: RaceHistoryPageProps) {
       </div>
 
       <div className="space-y-8">
-        <div>
-          <h1 className="text-4xl font-bold">{race.name}: A Rich History</h1>
-          <p className="text-muted-foreground mt-2">
-            {buildRaceHistoryHeading(race.series)}
-          </p>
-        </div>
+        <PageIntro
+          className="py-0"
+          title={<>{race.name}: A Rich History</>}
+          lede={buildRaceHistoryHeading(race.series)}
+        />
 
-        <div className="prose prose-gray dark:prose-invert max-w-none">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>
+        <div className="prose prose-gray dark:prose-invert max-w-measure">
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            components={demotedMarkdownHeadings}
+          >
             {history.fullHistory}
           </ReactMarkdown>
         </div>

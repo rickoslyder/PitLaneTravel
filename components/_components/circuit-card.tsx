@@ -7,6 +7,7 @@ import Link from "next/link"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
 import { raceCardImage } from "@/lib/race-series-image"
 import { RaceWithCircuitAndSeries } from "@/types/database"
+import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import "@/styles/prose.css"
@@ -73,7 +74,10 @@ export function CircuitCard({ race }: CircuitCardProps) {
           id={`${race.id}-description`}
           className="prose prose-sm dark:prose-invert mb-4"
         >
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            components={demotedMarkdownHeadings}
+          >
             {race.description || `Experience the thrill of the ${race.name}.`}
           </ReactMarkdown>
         </div>

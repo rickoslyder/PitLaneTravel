@@ -85,7 +85,7 @@ describe("css bundle split", () => {
     expect(proseCss).toContain(".prose-neutral")
     expect(globalCss).toContain("@layer utilities")
     expect(proseCss).toContain("prose-invert")
-    expect(proseCss).toContain("prose-h1")
+    expect(proseCss).toContain("prose-headings")
 
     expect(adminCss).toContain(".caption-bottom")
     expect(gzipSync(globalCss).length + gzipSync(proseCss).length).toBeLessThan(
