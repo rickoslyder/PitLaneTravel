@@ -87,7 +87,11 @@ describe("design system", () => {
 
   it("uses the type scale, not one-off pixel sizes", () => {
     // Seating-map pins scale with the map, so they keep their own sizes.
-    const allowed = new Set(["components/maps/circuit-seating-map.tsx"])
+    // The first-visit consent bar must stay one compact strip on 360px phones.
+    const allowed = new Set([
+      "components/maps/circuit-seating-map.tsx",
+      "components/privacy/consent-banner.tsx"
+    ])
     for (const file of publicSources) {
       if (allowed.has(file)) continue
       expect(read(file), file).not.toMatch(/\btext-\[\d+(?:\.\d+)?(?:px|rem)\]/)

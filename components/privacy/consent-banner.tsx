@@ -8,7 +8,7 @@ import {
 } from "@/lib/analytics-consent"
 
 const actionClassName =
-  "inline-flex min-h-8 w-full items-center justify-center whitespace-nowrap rounded-md border border-foreground bg-foreground px-1.5 py-1 text-xs font-medium text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-background sm:w-44 sm:px-3 sm:text-sm"
+  "inline-flex min-h-8 w-full items-center justify-center whitespace-nowrap rounded-md border border-foreground bg-foreground px-1.5 py-1 text-[0.75rem] font-medium text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-background sm:w-44 sm:px-3 sm:text-sm"
 
 const settingsClassName =
   "inline-flex min-h-6 items-center rounded-md py-1 text-sm font-medium text-foreground underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
@@ -157,13 +157,13 @@ export function ConsentBannerView({
           <div className="mx-auto flex w-full max-w-6xl flex-col gap-0.5 px-2 pb-[max(0.125rem,env(safe-area-inset-bottom))] pt-0.5 sm:max-w-none sm:px-3 sm:py-2">
             <div
               data-analytics-consent-copy=""
-              className="text-foreground min-w-0 text-xs leading-4 sm:flex-1 sm:text-sm sm:leading-5"
+              className="text-foreground min-w-0 text-[0.75rem] leading-4 sm:flex-1 sm:text-sm sm:leading-5"
             >
               {[
                 <h2
                   key="heading"
                   id="analytics-consent-heading"
-                  className="text-foreground inline text-xs font-semibold leading-4 sm:text-sm sm:leading-5"
+                  className="text-foreground inline text-[0.75rem] font-semibold leading-4 sm:text-sm sm:leading-5"
                 >
                   Usage analytics
                 </h2>,
@@ -184,10 +184,10 @@ export function ConsentBannerView({
               className="grid grid-cols-[auto_1fr_1fr] items-center gap-1.5 sm:flex sm:w-auto sm:gap-2"
             >
               <details className="min-w-0 open:col-span-3">
-                <summary className="text-foreground inline-flex min-h-8 cursor-pointer items-center px-1 text-xs font-medium sm:px-2 sm:text-sm">
+                <summary className="text-foreground inline-flex min-h-8 cursor-pointer items-center px-1 text-[0.75rem] font-medium sm:px-2 sm:text-sm">
                   Details
                 </summary>
-                <p className="text-foreground mt-1 max-w-xl text-xs leading-4 sm:text-sm sm:leading-5">
+                <p className="text-foreground mt-1 max-w-xl text-[0.75rem] leading-4 sm:text-sm sm:leading-5">
                   We use optional analytics to improve the site. These are
                   nonessential usage analytics from PostHog, Google, Microsoft
                   Clarity, and Vercel Speed Insights. Essential features still
