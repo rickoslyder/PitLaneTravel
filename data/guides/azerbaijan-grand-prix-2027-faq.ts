@@ -7,7 +7,7 @@ export const azerbaijanGp2027Faq = {
       "name": "How much are Azerbaijan Grand Prix 2027 tickets?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Adult grandstand tickets cost from $490 (Filarmoniya) to $1,350 (Absheron C), including 18% VAT."
+        "text": "With a 15% discount advertised until 30 November 2026, adult grandstand tickets cost from $420 (Filarmoniya) to $1,150 (Absheron C), including 18% VAT (checked 28 Nov 2026)."
       }
     },
     {
@@ -15,7 +15,7 @@ export const azerbaijanGp2027Faq = {
       "name": "Which is the best grandstand in Baku?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Absheron, on the main straight, has the best views of the start and pits. Azneft at Turn 16 and Khazar ($510) are the best-value seats."
+        "text": "Absheron, on the main straight, has the best views of the start and pits. Azneft at Turn 16 ($690) and Khazar ($440) are the best-value seats (checked 28 Nov 2026)."
       }
     },
     {
@@ -23,7 +23,7 @@ export const azerbaijanGp2027Faq = {
       "name": "Are general admission tickets available for Baku 2027?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not yet. On 8 November 2026 the promoter's official ticket page listed grandstands only, with no general admission option."
+        "text": "Not on the promoter's page. On 28 November 2026 it listed grandstands only, with no general admission option."
       }
     },
     {

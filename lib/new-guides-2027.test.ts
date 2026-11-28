@@ -120,17 +120,15 @@ describe("WEC Launch Week and Baku 2027 guides", () => {
     expect(wec).not.toBeNull()
     expect(baku).not.toBeNull()
 
-    expect(wec!.title).toBe(
-      "WEC 2027 Launch Week (10–16 Nov): Which Round to Book"
-    )
+    expect(wec!.title).toBe("WEC 2027 Tickets: Which Round to Book")
     expect(wec!.description).toBe(
-      "All nine 2027 WEC rounds compared: dates, cheapest official tickets, Launch Week offers and which race suits you, from Silverstone's return to Le Mans."
+      "All nine 2027 WEC rounds compared: dates, cheapest official tickets and which race suits you, from Silverstone's return to Le Mans, after Launch Week ran 10–16 November 2026."
     )
     expect(baku!.title).toBe(
       "Azerbaijan Grand Prix 2027 Tickets: Best Grandstands"
     )
     expect(baku!.description).toBe(
-      "Compare every grandstand's price and view, and plan your trip to the 24–26 September race."
+      "Compare every grandstand's price and view, and plan your trip to the 24–26 September race, with promoter prices checked 28 Nov 2026."
     )
     expect(baku!.headline).toBe(
       "Azerbaijan Grand Prix 2027 tickets: best grandstands and planning your trip"
@@ -138,9 +136,11 @@ describe("WEC Launch Week and Baku 2027 guides", () => {
 
     for (const guide of [wec!, baku!]) {
       expect(guide.publishedAt).toBe("2026-11-08")
-      expect(guide.updatedAt).toBe("2026-11-08")
+      expect(guide.updatedAt).toBe("2026-11-28")
       expect(guide.author).toBe("PitLane Travel")
-      expect(guide.body).toContain("**Last checked: Sunday 8 November 2026.**")
+      expect(guide.body).toContain(
+        "**Last checked: Saturday 28 November 2026.**"
+      )
       for (const marker of PRIVATE_MARKERS) {
         expect(guide.body).not.toContain(marker)
       }
@@ -152,10 +152,10 @@ describe("WEC Launch Week and Baku 2027 guides", () => {
     expect(wec!.body).toContain("June early-bird from-price")
     expect(baku!.body).not.toMatch(/early[- ]bird/i)
     expect(baku!.body).toContain(
-      "from $490 (Filarmoniya) to $1,350 (Absheron C)"
+      "from $420 (Filarmoniya) to $1,150 (Absheron C)"
     )
-    expect(baku!.body).toContain("Azneft (Turn 16, $810)")
-    expect(baku!.body).toContain("Khazar ($510)")
+    expect(baku!.body).toContain("Azneft (Turn 16, $690)")
+    expect(baku!.body).toContain("Khazar ($440)")
     expect(baku!.body).not.toContain("20%")
     expect(baku!.body).not.toContain("sjv.io")
     expect(baku!.body).not.toContain("Omio")
@@ -182,7 +182,7 @@ describe("WEC Launch Week and Baku 2027 guides", () => {
       const article = buildArticleJsonLd(guide!)
       const breadcrumb = buildGuideBreadcrumbJsonLd(guide!)
       expect(article.datePublished).toBe("2026-11-08")
-      expect(article.dateModified).toBe("2026-11-08")
+      expect(article.dateModified).toBe("2026-11-28")
       expect(article.headline).toBe(guide!.headline)
       expect(article.mainEntityOfPage["@id"]).toBe(
         `https://www.pitlanetravel.com/guides/${slug}`
@@ -223,9 +223,7 @@ describe("WEC Launch Week and Baku 2027 guides", () => {
   it("renders one article without a nested main, indexable metadata, and affiliate rels without touching other guides", async () => {
     const indexHtml = renderToStaticMarkup(await GuidesIndexPage())
     expect(indexHtml).toContain('href="/guides/wec-2027-launch-week"')
-    expect(indexHtml).toContain(
-      "WEC 2027 Launch Week (10–16 Nov): Which Round to Book"
-    )
+    expect(indexHtml).toContain("WEC 2027 Tickets: Which Round to Book")
     expect(indexHtml).toContain(
       'href="/guides/azerbaijan-grand-prix-2027-tickets-travel"'
     )
