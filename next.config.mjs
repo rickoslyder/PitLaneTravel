@@ -81,7 +81,14 @@ const nextConfig = {
         source: "/circuits/:slug/guide",
         destination: "/circuits/:slug",
         permanent: true
-      }
+      },
+      // Flights, hotels and transport now live on each circuit's page.
+      // Exact paths only: /flights/confirmation keeps working.
+      ...["/flights", "/hotels", "/transport"].map(source => ({
+        source,
+        destination: "/circuits",
+        statusCode: 301
+      }))
     ]
   },
   webpack(config) {

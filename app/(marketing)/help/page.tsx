@@ -129,13 +129,10 @@ export default async function HelpPage() {
           </Button>
         ) : null}
         <Button asChild variant="outline">
-          <Link href="/flights">
+          <Link href="/circuits">
             <Plane className="mr-2 size-4" />
-            Flight search
+            Circuit travel guides
           </Link>
-        </Button>
-        <Button asChild variant="outline">
-          <Link href="/hotels">Hotel search</Link>
         </Button>
       </div>
 

@@ -329,10 +329,10 @@ export function siteCopy(live: boolean): SiteCopy {
         href: "/races/compare"
       },
       {
-        title: "Hotels",
+        title: "Circuits",
         description:
-          "Find somewhere to stay in the circuit's town or city. Check the distance to the track and book refundable where you can.",
-        href: "/hotels"
+          "Travel guides for each circuit: getting there, where to sit and what to know before you go.",
+        href: "/circuits"
       },
       ...(live
         ? [
