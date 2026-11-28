@@ -18,6 +18,7 @@ import { PackageCard } from "./PackageCard"
 import { TicketCardSkeleton } from "./TicketCardSkeleton"
 import { officialTicketOffer } from "@/config/official-ticket-sellers"
 import { raceHasFinished } from "@/lib/finished-race"
+import { raceKeyFacts } from "@/lib/race-key-facts"
 import "@/styles/prose.css"
 import { hasTicketListings } from "./ticket-availability"
 import { OfficialTicketLink, TicketsEmptyState } from "./TicketsEmptyState"
@@ -101,6 +102,7 @@ export function TicketSection({ race }: { race: RaceWithDetails }) {
         officialTicketUrl={officialOffer?.href}
         officialLinkLabel={officialOffer?.label}
         officialLinkNote={officialOffer?.note}
+        ticket={raceKeyFacts(race, new Date()).ticket}
       />
     )
   }

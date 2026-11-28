@@ -49,6 +49,7 @@ import {
 } from "@/lib/race-tab-event"
 import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
 import { FanTipsSection } from "@/components/races/fan-tips/fan-tips-section"
+import { RaceKeyFacts } from "@/components/races/race-key-facts"
 import { WhereToSit } from "@/components/races/where-to-sit"
 
 // Create a loading component
@@ -405,6 +406,8 @@ export function RaceDetailsPage({
           </div>
         </div>
       )}
+
+      <RaceKeyFacts race={race} />
 
       <FanTipsSection raceSlug={race.slug} />
 
