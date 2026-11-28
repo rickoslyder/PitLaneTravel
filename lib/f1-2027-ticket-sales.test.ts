@@ -51,7 +51,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(guide!.body).not.toContain("buying-f1-tickets-safely")
     expect(guide!.body).toContain("Our only affiliate link here is to Airalo")
     expect(guide!.body).toContain("https://airalo.pxf.io/PzEM6e")
-    expect(guide!.updatedAt).toBe("2026-11-09")
+    expect(guide!.updatedAt).toBe("2026-11-28")
 
     const buckets = {
       Confirmed: 0,
@@ -81,7 +81,7 @@ describe("2027 F1 ticket on-sale guide", () => {
         .map(row => row.race.split(" (")[0])
     ).toEqual(["China", "Türkiye", "Las Vegas", "Qatar", "Abu Dhabi"])
     expect(guide!.body).toContain(
-      "**Count on 9 Nov 2026:** 16 Confirmed, 3 Reported (Portugal, Hungary's opening date, and São Paulo's phase dates) and 5 Not announced."
+      "**Count on 28 Nov 2026:** 16 Confirmed, 3 Reported (Portugal, Hungary's opening date, and São Paulo's phase dates) and 5 Not announced."
     )
     const nextSales = guide!.body.split("## Next sales to watch")[1] ?? ""
     expect(nextSales.indexOf("**Suzuka:")).toBeLessThan(
