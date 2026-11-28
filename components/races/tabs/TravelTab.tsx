@@ -1,25 +1,27 @@
 import { RaceWithDetails } from "@/types/race"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { SelectCircuitLocation } from "@/db/schema"
 import { normalizeTransportList } from "@/lib/transport-info"
 import { FlightSearch } from "../travel/FlightSearch"
+import {
+  airportsForCircuit,
+  curatedAirportMeta,
+  displayAirportTransferTime,
+  displayDistanceKm
+} from "@/lib/airport-transfer"
 
 interface TravelTabProps {
   race: RaceWithDetails
 }
 
 export function TravelTab({ race }: TravelTabProps) {
+  const airports = airportsForCircuit(race.circuit)
+  const circuitName = race.circuit?.name
+
   return (
     <div className="space-y-8">
       <FlightSearch
         race={race}
-        nearestAirports={
-          race.circuit?.locations?.filter(
-            (loc): loc is SelectCircuitLocation =>
-              (loc.type === "airport" && typeof loc.address === "string") ||
-              loc.address === null
-          ) || []
-        }
+        nearestAirports={airports}
         onSearch={async searchParams => {
           const response = await fetch("/api/flights/search", {
             method: "POST",
@@ -78,35 +80,54 @@ export function TravelTab({ race }: TravelTabProps) {
           )
         })()}
 
-        {race.circuit?.locations &&
-          race.circuit.locations.filter(loc => loc.type === "airport").length >
-            0 && (
-            <Card>
-              <CardHeader>
-                <CardTitle>Nearest Airports</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {race.circuit.locations
-                    .filter(
-                      (loc): loc is SelectCircuitLocation =>
-                        (loc.type === "airport" &&
-                          typeof loc.address === "string") ||
-                        loc.address === null
-                    )
-                    .map(airport => (
-                      <div key={airport.placeId || airport.id}>
-                        <h4 className="font-medium">{airport.name}</h4>
-                        <div className="text-muted-foreground space-y-1">
-                          <p>Distance: {airport.distanceFromCircuit}km</p>
-                          <p>Transfer Time: {airport.description}</p>
-                        </div>
+        {airports.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Nearest Airports</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {airports.map(airport => {
+                  const distance = displayDistanceKm(
+                    airport.distanceFromCircuit
+                  )
+                  const transferTime = displayAirportTransferTime(circuitName, {
+                    transferTime: airport.transferTime,
+                    airportCode: airport.airportCode
+                  })
+                  const meta = curatedAirportMeta(
+                    circuitName,
+                    airport.airportCode
+                  )
+
+                  return (
+                    <div key={airport.placeId || airport.id}>
+                      <h4 className="font-medium">
+                        {airport.name}
+                        {airport.airportCode ? ` (${airport.airportCode})` : ""}
+                      </h4>
+                      <div className="text-muted-foreground space-y-1">
+                        {distance && <p>Distance: {distance}</p>}
+                        {transferTime && <p>Transfer time: {transferTime}</p>}
+                        {meta?.transferMode && <p>How: {meta.transferMode}</p>}
+                        {meta?.sourceUrl && (
+                          <a
+                            href={meta.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs underline"
+                          >
+                            Source
+                          </a>
+                        )}
                       </div>
-                    ))}
-                </div>
-              </CardContent>
-            </Card>
-          )}
+                    </div>
+                  )
+                })}
+              </div>
+            </CardContent>
+          </Card>
+        )}
       </div>
     </div>
   )
