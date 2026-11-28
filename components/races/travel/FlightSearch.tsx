@@ -90,7 +90,20 @@ export function FlightSearch({
     nearestAirports[0]?.transferTime
   )
 
-  if (nearestAirports.length === 0) return null
+  if (nearestAirports.length === 0) {
+    return (
+      <Card>
+        <CardHeader>
+          <CardTitle>Search Flights</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <p className="text-muted-foreground text-sm">
+            Flight search isn&apos;t available for this circuit yet.
+          </p>
+        </CardContent>
+      </Card>
+    )
+  }
 
   async function handleSyncAirports() {
     const result = await syncAirportCoordinatesAction()
