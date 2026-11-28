@@ -63,7 +63,7 @@ describe("RaceKeyFacts", () => {
     expect(html).toContain('href="https://ticketing.formula1.com/bahrain/"')
     expect(html).toContain('target="_blank"')
     expect(html).toContain('rel="noopener noreferrer"')
-    expect(html).toContain("Buy from the Official F1 ticket store")
+    expect(html).toContain(">Official F1 ticket store</a>")
     expect(html).not.toContain("/go/")
   })
 

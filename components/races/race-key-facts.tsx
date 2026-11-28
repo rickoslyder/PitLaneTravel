@@ -36,13 +36,14 @@ export function RaceKeyFacts({ race }: { race: RaceWithDetails }) {
             <Row term="Tickets">This race has finished.</Row>
           ) : facts.ticket ? (
             <Row term="Tickets">
-              {facts.ticket.label} ({facts.ticket.checkedOnLabel}){" "}
+              {facts.ticket.label} ({facts.ticket.checkedOnLabel}).{" "}
               <a
                 href={facts.ticket.sellerUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                className="underline underline-offset-4"
               >
-                Buy from the {facts.ticket.sellerName}
+                {facts.ticket.sellerName}
               </a>
             </Row>
           ) : null}
