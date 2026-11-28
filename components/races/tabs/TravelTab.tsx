@@ -1,5 +1,6 @@
 import { RaceWithDetails } from "@/types/race"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { normalizeTransportList } from "@/lib/transport-info"
 import { FlightSearch } from "../travel/FlightSearch"
 import {
   airportsForCircuit,
@@ -34,25 +35,39 @@ export function TravelTab({ race }: TravelTabProps) {
         }}
       />
       <div className="grid gap-6 md:grid-cols-2">
-        {race.circuit?.transport_info &&
-          race.circuit.transport_info.length > 0 && (
+        {(() => {
+          const transport = normalizeTransportList(
+            race.circuit?.transport_info ?? []
+          )
+          if (transport.length === 0) return null
+          return (
             <Card>
               <CardHeader>
                 <CardTitle>Transport Options</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  {race.circuit.transport_info.map(transport => (
-                    <div key={transport.id}>
-                      <h4 className="font-medium">{transport.name}</h4>
-                      {transport.description && (
-                        <p className="text-muted-foreground">
-                          {transport.description}
-                        </p>
+                  {transport.map(item => (
+                    <div key={item.id}>
+                      <h4 className="font-medium">{item.label}</h4>
+                      {item.summary && (
+                        <p className="text-muted-foreground">{item.summary}</p>
                       )}
-                      {transport.options && transport.options.length > 0 && (
+                      {item.details.length > 0 && (
                         <ul className="text-muted-foreground mt-2 list-inside list-disc">
-                          {transport.options.map((option, index) => (
+                          {item.details.map((detail, index) => (
+                            <li key={index}>
+                              <span className="font-medium">
+                                {detail.label}:
+                              </span>{" "}
+                              {detail.text}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {item.options.length > 0 && (
+                        <ul className="text-muted-foreground mt-2 list-inside list-disc">
+                          {item.options.map((option, index) => (
                             <li key={index}>{option}</li>
                           ))}
                         </ul>
@@ -62,7 +77,8 @@ export function TravelTab({ race }: TravelTabProps) {
                 </div>
               </CardContent>
             </Card>
-          )}
+          )
+        })()}
 
         {airports.length > 0 && (
           <Card>

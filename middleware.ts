@@ -12,7 +12,11 @@ import {
 } from "next/server"
 import { parseClerkAuthorizedParties } from "@/lib/clerk-authorized-parties"
 import { clerkMiddlewareNetworklessOptions } from "@/lib/clerk-middleware-options"
-import { shouldSkipClerkHandshake } from "@/lib/clerk-public-document"
+import {
+  clerkAuthFailureFallback,
+  presentedClerkCredentials,
+  shouldSkipClerkHandshake
+} from "@/lib/clerk-public-document"
 
 // Routes that require an authenticated session. Server actions and route handlers
 // still enforce their own authorization (see lib/auth.ts); this is defense-in-depth.
@@ -56,6 +60,19 @@ const clerk = clerkMiddleware(
   }
 )
 
+function signedOutAfterClerkFailure(req: NextRequest) {
+  const fallback = clerkAuthFailureFallback({
+    pathname: req.nextUrl.pathname,
+    isProtected: isProtectedRoute(req)
+  })
+  if (fallback.type === "redirect") {
+    const signIn = new URL(fallback.pathname, req.url)
+    signIn.searchParams.set("redirect_url", fallback.redirectUrl)
+    return NextResponse.redirect(signIn)
+  }
+  return continueWithPathname(req)
+}
+
 export default function middleware(req: NextRequest, event: NextFetchEvent) {
   if (
     shouldSkipClerkHandshake({
@@ -68,7 +85,25 @@ export default function middleware(req: NextRequest, event: NextFetchEvent) {
   ) {
     return continueWithPathname(req)
   }
-  return clerk(req, event)
+
+  const hasCredentials = presentedClerkCredentials(
+    req.headers.get("cookie"),
+    req.headers.get("authorization")
+  )
+
+  return Promise.resolve(clerk(req, event))
+    .then(res => {
+      if (hasCredentials && res && res.status >= 500) {
+        return signedOutAfterClerkFailure(req)
+      }
+      return res
+    })
+    .catch(error => {
+      if (hasCredentials) {
+        return signedOutAfterClerkFailure(req)
+      }
+      throw error
+    })
 }
 
 // Keep the matcher pattern for static assets
