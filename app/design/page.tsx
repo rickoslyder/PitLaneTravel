@@ -1,4 +1,5 @@
 import { Metadata } from "next"
+import Link from "next/link"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -153,9 +154,9 @@ export default function DesignPage() {
             characters, so long guides stay comfortable to read on a laptop.
           </p>
           <p>
-            <a href="/circuits" className="underline underline-offset-4">
+            <Link href="/circuits" className="underline underline-offset-4">
               Links are underlined
-            </a>{" "}
+            </Link>{" "}
             and wrap rather than overflow on phones.
           </p>
         </div>
