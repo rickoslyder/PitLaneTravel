@@ -23,7 +23,7 @@ export function RaceKeyFacts({ race }: { race: RaceWithDetails }) {
     <section
       aria-labelledby={HEADING_ID}
       data-race-key-facts=""
-      className="mx-auto w-full min-w-0 max-w-7xl px-4 pt-8 sm:px-6 lg:px-8"
+      className="max-w-page px-gutter mx-auto w-full min-w-0 pt-8"
     >
       <div className="bg-card rounded-lg border p-5 sm:p-6">
         <h2 id={HEADING_ID} className="text-xl font-semibold tracking-tight">

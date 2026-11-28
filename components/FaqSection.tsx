@@ -21,7 +21,7 @@ export default function FaqSection({
       className="bg-muted/60 py-section mt-20"
       aria-labelledby="faq-title"
     >
-      <div className="container mx-auto px-4">
+      <div className="max-w-page px-gutter mx-auto w-full">
         <div className="home-rise">
           <h2 id="faq-title" className="mb-4 text-center text-4xl font-bold">
             Frequently asked questions

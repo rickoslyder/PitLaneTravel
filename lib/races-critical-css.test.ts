@@ -29,7 +29,9 @@ describe("races critical css", () => {
   it("stays under 15KB and matches the Tailwind subset", async () => {
     expect(Buffer.byteLength(racesCriticalCss)).toBeLessThan(15 * 1024)
     expect(racesCriticalCss).toBe(await buildRacesCriticalCss())
-    expect(racesCriticalCss).toContain(".text-4xl{")
+    expect(racesCriticalCss).toContain(".text-h1{")
+    expect(racesCriticalCss).toContain(".px-gutter{")
+    expect(racesCriticalCss).toContain("--space-gutter:1.5rem")
     expect(racesCriticalCss).toContain(".border-brand{")
     expect(racesCriticalCss).toContain(".overflow-x-clip{")
     expect(racesCriticalCss).not.toContain(".h-14{")
@@ -55,7 +57,9 @@ describe("races critical css", () => {
         expect(racesCriticalClassMarkup, `${file} ${token}`).toContain(token)
       }
     }
-    expect(racesCriticalClassMarkup).toContain("flex-1 space-y-4 p-4 pt-0")
+    expect(racesCriticalClassMarkup).toContain(
+      "max-w-page px-gutter mx-auto w-full flex-1 space-y-4 pb-4"
+    )
     expect(racesCriticalClassMarkup).toContain("z-[60]")
   })
 

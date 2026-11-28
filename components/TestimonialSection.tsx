@@ -29,7 +29,7 @@ const affordances = [
 export default function TestimonialSection() {
   return (
     <section className="bg-muted/60 py-section mt-20">
-      <div className="container mx-auto px-4">
+      <div className="max-w-page px-gutter mx-auto w-full">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

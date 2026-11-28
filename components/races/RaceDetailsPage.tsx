@@ -372,7 +372,7 @@ export function RaceDetailsPage({
       ) : null}
 
       {coverage && (
-        <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+        <div className="max-w-page px-gutter mx-auto w-full pt-6">
           <div className="space-y-2">
             <CoverageBadge summary={coverage} />
             <FreshnessNote summary={coverage} />
@@ -381,7 +381,7 @@ export function RaceDetailsPage({
       )}
 
       {guideSlug && (
-        <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+        <div className="max-w-page px-gutter mx-auto w-full pt-6">
           <Link
             href={`/guides/${guideSlug}`}
             className="text-sm font-medium underline underline-offset-4"
@@ -392,13 +392,13 @@ export function RaceDetailsPage({
       )}
 
       {grandstandHref ? (
-        <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+        <div className="max-w-page px-gutter mx-auto w-full pt-6">
           <WhereToSit href={grandstandHref} circuitName={race.circuit?.name} />
         </div>
       ) : null}
 
       {race.status === "cancelled" && (
-        <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+        <div className="max-w-page px-gutter mx-auto w-full pt-6">
           <div
             role="status"
             className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200"
@@ -421,7 +421,7 @@ export function RaceDetailsPage({
         seriesSlug={race.series?.slug}
       />
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <div className="max-w-page px-gutter mx-auto w-full py-8 sm:py-12">
         <Tabs
           value={activeTab}
           onValueChange={handleTabChange}
@@ -430,13 +430,13 @@ export function RaceDetailsPage({
           <div className="sticky top-[var(--site-header-height)] z-40 min-w-0">
             <div
               className={cn(
-                "bg-background/95 supports-[backdrop-filter]:bg-background/60 -mx-4 border-b backdrop-blur-md transition-shadow duration-200 sm:-mx-6 lg:-mx-8",
+                "bg-background/95 supports-[backdrop-filter]:bg-background/60 -mx-gutter border-b backdrop-blur-md transition-shadow duration-200",
                 isScrolled && "shadow-md"
               )}
               role="navigation"
               aria-label="Race details navigation"
             >
-              <div className="mx-auto min-w-0 max-w-7xl px-4 py-1.5 sm:px-6 sm:py-2 lg:px-8">
+              <div className="max-w-page px-gutter mx-auto w-full min-w-0 py-1.5 sm:py-2">
                 {/* Mobile Dropdown */}
                 <div className="w-full sm:hidden">
                   <DropdownMenu>
