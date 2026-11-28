@@ -110,7 +110,7 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
       ) : null}
       <div
         data-series-page=""
-        className="mx-auto max-w-7xl space-y-8 p-4 sm:p-8"
+        className="max-w-page px-gutter mx-auto w-full space-y-8 py-4 sm:py-8"
       >
         <header className="border-border bg-card rounded-2xl border p-8">
           <div className="flex flex-wrap items-center gap-3">
@@ -127,7 +127,7 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
               {formulaESeasons.join(" · ")}
             </p>
           )}
-          <h1 className="text-foreground mt-3 text-3xl font-bold sm:text-4xl">
+          <h1 className="text-h1 text-foreground mt-3 font-bold">
             {series.name} Travel
           </h1>
           {seriesDescription && (
