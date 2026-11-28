@@ -157,7 +157,9 @@ describe("guide content loader", () => {
       expect(guide.body).not.toContain("\nNotes:\n")
       expect(guide.body).not.toContain("(TBD)")
       expect(guide.body).not.toContain("Editor:")
-      expect(guide.body).toContain("## Date verification (checked 31 Oct 2026)")
+      expect(guide.body).toContain(
+        "## Key dates and official sources (checked 31 Oct 2026)"
+      )
       expect(guide.body).toContain("## Sources")
     }
   })

@@ -160,7 +160,12 @@ export function RaceDetailsPage({
   const { announce, announcerRef, Announcer } = useAnnouncer()
   const consent = useAnalyticsConsent()
   const finished = raceHasFinished(race, new Date())
-  const guideSlug = guideSlugForRace(race.slug)
+  const guideSlug = guideSlugForRace({
+    slug: race.slug,
+    circuitName: race.circuit?.name,
+    season: race.season,
+    seriesSlug: race.series?.slug
+  })
   const [activeTab, setActiveTab] = useState(() => {
     const tabFromUrl = initialTab || searchParams.get("tab")
     return tabFromUrl && TAB_OPTIONS.some(tab => tab.value === tabFromUrl)
@@ -409,7 +414,12 @@ export function RaceDetailsPage({
 
       <RaceKeyFacts race={race} />
 
-      <FanTipsSection raceSlug={race.slug} />
+      <FanTipsSection
+        slug={race.slug}
+        season={race.season}
+        circuitName={race.circuit?.name}
+        seriesSlug={race.series?.slug}
+      />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
         <Tabs

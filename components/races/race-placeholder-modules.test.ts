@@ -42,16 +42,8 @@ describe("race page placeholder modules", () => {
     ).toBe(true)
     expect(
       lapRecordHasData({
-        id: "1",
-        circuit_id: "c",
-        length: 5.281,
-        corners: 16,
-        drs_zones: 2,
-        lap_record_time: null,
-        lap_record_year: null,
-        lap_record_driver: null,
-        created_at: "",
-        updated_at: ""
+        series: { slug: "f1" },
+        circuit: { name: "Test Circuit", details: null }
       })
     ).toBe(false)
   })

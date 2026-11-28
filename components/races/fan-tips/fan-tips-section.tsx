@@ -1,6 +1,6 @@
 import React, { Fragment } from "react"
 import {
-  fanTipsForRaceSlug,
+  fanTipsForRace,
   fanTipsStatusParts,
   visibleFanTipSlots,
   type FanTipStatusPart,
@@ -10,11 +10,17 @@ import {
 const EXTERNAL_LINK_REL = "noopener noreferrer"
 
 export function FanTipsSection({
-  raceSlug
+  slug,
+  season,
+  circuitName,
+  seriesSlug
 }: {
-  raceSlug: string | null | undefined
+  slug?: string | null
+  season?: number | null
+  circuitName?: string | null
+  seriesSlug?: string | null
 }) {
-  const tips = fanTipsForRaceSlug(raceSlug)
+  const tips = fanTipsForRace({ slug, season, circuitName, seriesSlug })
   if (!tips) return null
   return <FanTipsBoxView tips={tips} />
 }

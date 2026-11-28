@@ -19,8 +19,7 @@ interface RaceInfoTabProps {
 export function RaceInfoTab({ race, history }: RaceInfoTabProps) {
   const description = race.description?.trim()
   const showCircuit =
-    trackOverviewHasData(race.circuit?.details) ||
-    lapRecordHasData(race.circuit?.details)
+    trackOverviewHasData(race.circuit?.details) || lapRecordHasData(race)
   const trackMapUrl = race.circuit?.track_map_url
 
   return (
@@ -50,7 +49,7 @@ export function RaceInfoTab({ race, history }: RaceInfoTabProps) {
             <div className="not-prose -mx-4 px-4 sm:mx-0 sm:px-0">
               <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
                 <TrackOverview circuit={race.circuit} />
-                <LapRecord circuit={race.circuit} />
+                <LapRecord race={race} />
               </div>
             </div>
           </>
