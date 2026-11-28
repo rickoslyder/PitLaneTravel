@@ -45,6 +45,23 @@ function race(overrides: Partial<RaceWithDetails> = {}): RaceWithDetails {
   }
 }
 
+describe("raceKeyFacts place", () => {
+  it("drops the location when it only repeats the circuit name", () => {
+    const facts = raceKeyFacts(
+      race({
+        circuit: {
+          ...race().circuit!,
+          name: "Silverstone Circuit",
+          location: "Silverstone Circuit"
+        }
+      }),
+      NOW
+    )
+    expect(facts.circuit).toBe("Silverstone Circuit")
+    expect(facts.location).toBeNull()
+  })
+})
+
 describe("raceKeyFacts ticket status", () => {
   it("labels an on_sale race with the seller URL and check date", () => {
     const facts = raceKeyFacts(

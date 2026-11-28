@@ -4,6 +4,10 @@ import { SelectCircuitLocation } from "@/db/schema"
 import { useEffect, useRef } from "react"
 import mapboxgl from "mapbox-gl"
 import "mapbox-gl/dist/mapbox-gl.css"
+import {
+  displayAirportTransferTime,
+  displayDistanceKm
+} from "@/lib/airport-transfer"
 
 // Initialize with your Mapbox access token
 mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN || ""
@@ -11,9 +15,10 @@ mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN || ""
 interface MapProps {
   center: [number, number]
   airports: SelectCircuitLocation[]
+  circuitName?: string | null
 }
 
-export default function Map({ center, airports }: MapProps) {
+export default function Map({ center, airports, circuitName }: MapProps) {
   const mapContainer = useRef<HTMLDivElement>(null)
   const map = useRef<mapboxgl.Map | null>(null)
   const markersRef = useRef<mapboxgl.Marker[]>([])
@@ -103,6 +108,12 @@ export default function Map({ center, airports }: MapProps) {
                     </div>
                 `
 
+        const distance = displayDistanceKm(airport.distanceFromCircuit)
+        const transferTime = displayAirportTransferTime(circuitName, {
+          transferTime: airport.transferTime,
+          airportCode: airport.airportCode
+        })
+
         const marker = new mapboxgl.Marker({
           element: airportMarker,
           anchor: "center"
@@ -117,9 +128,9 @@ export default function Map({ center, airports }: MapProps) {
                             <div class="p-3">
                                 <h3 class="font-medium text-base mb-1">${airport.name}</h3>
                                 <div class="space-y-1 text-sm text-gray-500">
-                                    <div>Code: ${airport.airportCode || "N/A"}</div>
-                                    <div>Distance: ${airport.distanceFromCircuit}km</div>
-                                    ${airport.transferTime ? `<div>Transfer: ${airport.transferTime}</div>` : ""}
+                                    ${airport.airportCode ? `<div>Code: ${airport.airportCode}</div>` : ""}
+                                    ${distance ? `<div>Distance: ${distance}</div>` : ""}
+                                    ${transferTime ? `<div>Transfer time: ${transferTime}</div>` : ""}
                                 </div>
                             </div>
                         `)
