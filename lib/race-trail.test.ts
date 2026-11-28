@@ -8,7 +8,6 @@ import {
   raceDetailTrail,
   raceHistoryTrail,
   raceMapTrail,
-  racePlanningLinks,
   racesIndexTrail
 } from "@/lib/race-trail"
 
@@ -78,17 +77,11 @@ describe("race trail", () => {
     }
   })
 
-  it("relocates the live sidebar destinations and leaves missing routes unpublished", () => {
-    expect(racePlanningLinks.map(link => link.href)).toEqual([
-      "/races/map",
-      "/races/compare",
-      "/hotels",
-      "/transport"
-    ])
+  it("drops the old planning row and never links routes that do not exist", () => {
     const trail = read("components/races/race-trail.tsx")
     const footer = read("components/site-footer.tsx")
-    expect(trail).toContain("racePlanningLinks")
-    expect(footer).toContain("racePlanningLinks")
+    expect(trail).not.toContain("Plan the weekend")
+    expect(read("lib/race-trail.ts")).not.toContain("racePlanningLinks")
     for (const source of [trail, footer, read("lib/race-trail.ts")]) {
       expect(source).not.toContain("/trips/shared")
       expect(source).not.toContain("/trips/archive")
@@ -99,8 +92,11 @@ describe("race trail", () => {
 
   it("renders one trail from the same items as the JSON-LD on each race route", () => {
     const trail = read("components/races/race-trail.tsx")
-    expect(trail).toContain("buildRaceTrailJsonLd(items)")
-    expect(trail).toContain("item.name")
+    const crumb = read("components/site-breadcrumb.tsx")
+    expect(trail).toContain("<SiteBreadcrumb")
+    expect(crumb).toContain("buildBreadcrumbJsonLd(items)")
+    expect(crumb).toContain("item.name")
+    expect(crumb).not.toContain("<main")
     expect(trail).not.toContain("<main")
 
     expect(read("app/races/page.tsx")).toContain("racesIndexTrail")

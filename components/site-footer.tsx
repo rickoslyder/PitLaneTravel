@@ -1,7 +1,7 @@
 import { Separator } from "@/components/ui/separator"
 import { brand, brandCopy } from "@/config/brand"
 import { SERIES } from "@/config/series"
-import { racePlanningLinks } from "@/lib/race-trail"
+import { primaryNav } from "@/lib/site-nav"
 import Link from "next/link"
 
 export function SiteFooter({
@@ -38,17 +38,9 @@ export function SiteFooter({
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold">Quick Links</h3>
+            <h3 className="text-lg font-semibold">Explore</h3>
             <ul className="mt-4 space-y-2 text-sm">
-              <li>
-                <Link
-                  href="/races"
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  Race Calendar
-                </Link>
-              </li>
-              {racePlanningLinks.map(link => (
+              {primaryNav.map(link => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
@@ -58,30 +50,16 @@ export function SiteFooter({
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="/guides"
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  Guides
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/packages"
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  Packages
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/about"
-                  className="text-muted-foreground hover:text-foreground"
-                >
-                  About Us
-                </Link>
-              </li>
+              {packagesLive ? (
+                <li>
+                  <Link
+                    href="/packages"
+                    className="text-muted-foreground hover:text-foreground"
+                  >
+                    Packages
+                  </Link>
+                </li>
+              ) : null}
             </ul>
           </div>
 

@@ -186,7 +186,9 @@ export default async function RacePage({
           fetchPriority="high"
         />
       ) : null}
-      <RaceTrail items={raceDetailTrail(raceRow.name, racePath)} />
+      <div className="px-4 sm:px-0">
+        <RaceTrail items={raceDetailTrail(raceRow.name, racePath)} />
+      </div>
       {sportsEvent ? (
         <script
           type="application/ld+json"

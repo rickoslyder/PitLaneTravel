@@ -168,7 +168,10 @@ describe("PLT-008 brand truth", () => {
     it("keeps navigation, Clerk controls, and the theme switcher", () => {
       expect(header).toContain("ThemeSwitcher")
       expect(header).toMatch(/SignedIn|SignedOut|SignInButton|UserButton/)
-      expect(header).toContain("/races")
+      expect(header).toContain("primaryNav")
+      expect(
+        readFileSync(path.join(process.cwd(), "lib/site-nav.ts"), "utf8")
+      ).toContain('href: "/races"')
     })
 
     it("does not configure the brand tagline as a one-line truncation/ellipsis", () => {

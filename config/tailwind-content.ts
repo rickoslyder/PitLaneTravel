@@ -51,7 +51,6 @@ export const adminOnlyModules = [
  */
 export const unreferencedModules = [
   "./app/components/ui/circuit-select.tsx",
-  "./components/sidebar/team-switcher.tsx",
   "./components/trip-planner-button.tsx",
   "./components/ui/aspect-ratio.tsx",
   "./components/ui/carousel.tsx",

@@ -1,6 +1,8 @@
 import { Binoculars } from "lucide-react"
 import { Metadata } from "next"
 import Link from "next/link"
+import { SiteBreadcrumb } from "@/components/site-breadcrumb"
+import { circuitsCrumb, homeCrumb } from "@/lib/breadcrumbs"
 import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { siteCopy } from "@/config/site-copy"
 import { grandstandComparedPhrase } from "@/lib/grandstand-copy"
@@ -23,6 +25,13 @@ export default async function GrandstandsPage() {
 
   return (
     <div className="mx-auto max-w-7xl space-y-10 p-4 sm:p-8">
+      <SiteBreadcrumb
+        items={[
+          homeCrumb,
+          circuitsCrumb,
+          { name: "Grandstands", path: "/circuits/grandstands" }
+        ]}
+      />
       <header className="space-y-3 text-center">
         <Binoculars className="text-primary mx-auto size-12" />
         <h1 className="text-4xl font-bold tracking-tight">Grandstand Guides</h1>

@@ -1,39 +1,9 @@
-"use server"
+import { ToolLayout } from "@/components/tool-layout"
 
-import "@/app/global-styles"
-import { AppSidebar } from "@/components/sidebar/app-sidebar"
-import { Separator } from "@/components/ui/separator"
-import {
-  SidebarInset,
-  SidebarProvider,
-  SidebarTrigger
-} from "@/components/ui/sidebar"
-
-export default async function FlightsLayout({
+export default function FlightsLayout({
   children
 }: {
   children: React.ReactNode
 }) {
-  return (
-    <SidebarProvider>
-      <AppSidebar />
-      <SidebarInset
-        id="main-content"
-        tabIndex={-1}
-        className="min-w-0 overflow-x-clip"
-      >
-        <div className="flex min-h-screen min-w-0 flex-col">
-          <header className="bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 border-b backdrop-blur">
-            <div className="flex h-14 min-w-0 items-center gap-4 px-4">
-              <SidebarTrigger className="-ml-2" />
-              <Separator orientation="vertical" className="h-6" />
-              <div className="font-medium">Flights</div>
-            </div>
-          </header>
-
-          <div className="flex-1">{children}</div>
-        </div>
-      </SidebarInset>
-    </SidebarProvider>
-  )
+  return <ToolLayout href="/flights">{children}</ToolLayout>
 }
