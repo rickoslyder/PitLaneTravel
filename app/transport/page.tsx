@@ -3,6 +3,10 @@ import { Metadata } from "next"
 import { getCircuitsWithTransportAction } from "@/actions/db/transport-info-actions"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import {
+  normalizeTransportList,
+  transportModeLabel
+} from "@/lib/transport-info"
 
 export const metadata: Metadata = {
   title: "Getting to the Circuit | Transport Guides | PitLane Travel",
@@ -13,15 +17,26 @@ export const metadata: Metadata = {
 const TYPE_ICON: Record<string, typeof Car> = {
   train: Train,
   rail: Train,
+  metro: Train,
+  mrt: Train,
+  monorail: Train,
   bus: Bus,
   shuttle: Bus,
   car: Car,
-  parking: Car
+  parking: Car,
+  taxi: Car,
+  rideshare: Car
 }
 
 export default async function TransportPage() {
   const { data: circuits } = await getCircuitsWithTransportAction()
-  const hasContent = circuits && circuits.length > 0
+  const renderable = (circuits ?? [])
+    .map(circuit => ({
+      ...circuit,
+      transport: normalizeTransportList(circuit.transport)
+    }))
+    .filter(circuit => circuit.transport.length > 0)
+  const hasContent = renderable.length > 0
 
   return (
     <div className="mx-auto max-w-5xl space-y-8 p-4 sm:p-8">
@@ -38,7 +53,7 @@ export default async function TransportPage() {
 
       {hasContent ? (
         <div className="space-y-8">
-          {circuits!.map(circuit => (
+          {renderable.map(circuit => (
             <section key={circuit.id} className="space-y-4">
               <div className="flex items-center gap-2 border-b pb-2">
                 <MapPin className="text-primary size-5" />
@@ -49,27 +64,36 @@ export default async function TransportPage() {
               </div>
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {circuit.transport.map(t => {
-                  const Icon = TYPE_ICON[t.type?.toLowerCase()] ?? Car
+                  const Icon = TYPE_ICON[t.mode] ?? Car
+                  const modeLabel = transportModeLabel(t.mode)
                   return (
                     <Card key={t.id}>
                       <CardHeader className="pb-2">
                         <div className="flex items-center gap-2">
                           <Icon className="text-primary size-5" />
-                          <h3 className="font-semibold">{t.name}</h3>
-                          {t.type && (
+                          <h3 className="font-semibold">{t.label}</h3>
+                          {modeLabel && modeLabel !== t.label && (
                             <Badge variant="secondary" className="ml-auto">
-                              {t.type}
+                              {modeLabel}
                             </Badge>
                           )}
                         </div>
                       </CardHeader>
                       <CardContent className="space-y-2 text-sm">
-                        {t.description && (
-                          <p className="text-muted-foreground">
-                            {t.description}
-                          </p>
+                        {t.summary && (
+                          <p className="text-muted-foreground">{t.summary}</p>
                         )}
-                        {t.options && t.options.length > 0 && (
+                        {t.details.length > 0 && (
+                          <ul className="text-muted-foreground list-inside list-disc space-y-1">
+                            {t.details.map((d, i) => (
+                              <li key={i}>
+                                <span className="font-medium">{d.label}:</span>{" "}
+                                {d.text}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                        {t.options.length > 0 && (
                           <ul className="list-inside list-disc space-y-1">
                             {t.options.map((o, i) => (
                               <li key={i}>{o}</li>
