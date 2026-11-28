@@ -3,6 +3,7 @@ import { GuideMarkdown } from "@/components/guides/guide-markdown"
 import { GuideWithFigures } from "@/components/guides/guide-with-figures"
 import { YasMarinaLocator } from "@/components/maps/yas-marina-locator"
 import { PlanByFanType } from "@/components/guides/plan-by-fan-type"
+import { motogpWecFormulaETicketSaleFaq } from "@/data/guides/2027-ticket-on-sale-dates-motogp-wec-formula-e-faq"
 import { abuDhabiGrandPrixTravelGuideFaq } from "@/data/guides/abu-dhabi-grand-prix-travel-guide-faq"
 import { azerbaijanGp2027Faq } from "@/data/guides/azerbaijan-grand-prix-2027-faq"
 import { f1TicketSaleFaq } from "@/data/guides/f1-2027-ticket-on-sale-faq"
@@ -47,7 +48,8 @@ const STAY_INTRO =
 
 const NEW_GUIDE_SLUGS = new Set([
   "wec-2027-launch-week",
-  "azerbaijan-grand-prix-2027-tickets-travel"
+  "azerbaijan-grand-prix-2027-tickets-travel",
+  "2027-ticket-on-sale-dates-motogp-wec-formula-e"
 ])
 
 function faqJsonLdForNewGuide(slug: string) {
@@ -57,6 +59,9 @@ function faqJsonLdForNewGuide(slug: string) {
   if (slug === "wec-2027-launch-week") return wecLaunchWeekFaq
   if (slug === "azerbaijan-grand-prix-2027-tickets-travel") {
     return azerbaijanGp2027Faq
+  }
+  if (slug === "2027-ticket-on-sale-dates-motogp-wec-formula-e") {
+    return motogpWecFormulaETicketSaleFaq
   }
   return null
 }
