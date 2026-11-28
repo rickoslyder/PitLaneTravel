@@ -58,7 +58,6 @@ describe("OFFICIAL_CIRCUIT_AIRPORTS", () => {
         "Autodromo Internazionale del Mugello",
         "Autódromo Internacional do Algarve",
         "Brands Hatch",
-        "Bugatti Circuit",
         "Chang International Circuit",
         "Circuito de Jerez - Ángel Nieto",
         "Circuit Ricardo Tormo",

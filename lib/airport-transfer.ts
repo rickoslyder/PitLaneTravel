@@ -43,7 +43,6 @@ const ARAGON_SOURCE =
   "https://www.motogp.com/en/calendar/2026/event/spain/86abdbde-5e3d-45b1-a1f0-f74044a90eb3?tab=overview"
 const ADELAIDE_SOURCE =
   "https://adelaidegrandfinal.com.au/latest-news/visiting-from-interstate-or-overseas-plan-the-ultimate-bp-adelaide-grand-final-weekend"
-const LEMANS_SOURCE = "https://live.lemans.org/en/info/circuit-access"
 const SACHSENRING_SOURCE =
   "https://www.sachsenring.de/sachsenring-inside/service-fuer-sachsenring-kunden/anreise/"
 const MANDALIKA_SOURCE =
@@ -160,18 +159,6 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       transferTime: null,
       transferMode: null,
       sourceUrl: ADELAIDE_SOURCE
-    }
-  ],
-  "Bugatti Circuit": [
-    {
-      name: "Le Mans-Arnage Airport",
-      airportCode: "LME",
-      latitude: 47.948611,
-      longitude: 0.201667,
-      distanceKm: null,
-      transferTime: null,
-      transferMode: null,
-      sourceUrl: LEMANS_SOURCE
     }
   ],
   Sachsenring: [
