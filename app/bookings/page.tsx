@@ -3,6 +3,7 @@
 import { auth } from "@clerk/nextjs/server"
 import { redirect } from "next/navigation"
 import { getUserFlightBookingsAction } from "@/actions/db/flight-bookings-actions"
+import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { BookingsList } from "./_components/bookings-list"
 
 export default async function BookingsPage() {
@@ -18,9 +19,9 @@ export default async function BookingsPage() {
   }
 
   return (
-    <div className="container py-8">
-      <h1 className="mb-8 text-4xl font-bold">My Bookings</h1>
+    <PageContainer className="pb-section">
+      <PageIntro title="My Bookings" />
       <BookingsList bookings={bookingsResult.data} userId={userId} />
-    </div>
+    </PageContainer>
   )
 }

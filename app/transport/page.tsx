@@ -3,6 +3,7 @@ import { Metadata } from "next"
 import { getCircuitsWithTransportAction } from "@/actions/db/transport-info-actions"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
+import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import {
   normalizeTransportList,
   transportModeLabel
@@ -39,17 +40,12 @@ export default async function TransportPage() {
   const hasContent = renderable.length > 0
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 p-4 sm:p-8">
-      <header className="space-y-2 text-center">
-        <Car className="text-primary mx-auto size-12" />
-        <h1 className="text-4xl font-bold tracking-tight">
-          Getting to the Circuit
-        </h1>
-        <p className="text-muted-foreground mx-auto max-w-2xl text-lg">
-          Public transport, shuttles, parking and walking routes for every venue
-          — so you spend less time in traffic and more time trackside.
-        </p>
-      </header>
+    <PageContainer className="pb-section space-y-8">
+      <PageIntro
+        eyebrow={<Car className="text-primary size-12" />}
+        title="Getting to the Circuit"
+        lede="Public transport, shuttles, parking and walking routes for every venue — so you spend less time in traffic and more time trackside."
+      />
 
       {hasContent ? (
         <div className="space-y-8">
@@ -114,11 +110,11 @@ export default async function TransportPage() {
             Transport guides are being compiled.
           </p>
           <p className="mt-2">
-            We&apos;re documenting how to reach each circuit by train, shuttle and
-            car. Check back soon.
+            We&apos;re documenting how to reach each circuit by train, shuttle
+            and car. Check back soon.
           </p>
         </div>
       )}
-    </div>
+    </PageContainer>
   )
 }

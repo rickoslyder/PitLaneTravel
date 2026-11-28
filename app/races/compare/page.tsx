@@ -1,5 +1,6 @@
 import { Metadata } from "next"
 import { getRacesAction } from "@/actions/db/races-actions"
+import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { RaceCompare } from "@/components/races/race-compare"
 import { RaceTrail } from "@/components/races/race-trail"
 import { raceCompareTrail } from "@/lib/race-trail"
@@ -14,18 +15,13 @@ export default async function CompareRacesPage() {
   const { data: races } = await getRacesAction({ excludeCancelled: true })
 
   return (
-    <div className="mx-auto max-w-6xl space-y-6 p-4 sm:p-8">
+    <PageContainer className="pb-section space-y-6">
       <RaceTrail items={raceCompareTrail} />
-      <header className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">
-          Compare Race Weekends
-        </h1>
-        <p className="text-muted-foreground">
-          Pick two or three races to compare side by side and decide where to
-          go.
-        </p>
-      </header>
+      <PageIntro
+        title="Compare Race Weekends"
+        lede="Pick two or three races to compare side by side and decide where to go."
+      />
       <RaceCompare races={races ?? []} />
-    </div>
+    </PageContainer>
   )
 }

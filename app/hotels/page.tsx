@@ -6,6 +6,7 @@ import {
   buildHotelSearchUrl,
   isHotelAffiliateConfigured
 } from "@/lib/affiliate"
+import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 
@@ -23,16 +24,19 @@ export default async function HotelsPage() {
     .sort((a, b) => a.name.localeCompare(b.name))
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 p-4 sm:p-8">
-      <header className="space-y-2 text-center">
-        <Building2 className="text-primary mx-auto size-12" />
-        <h1 className="text-4xl font-bold tracking-tight">Where to Stay</h1>
-        <p className="text-muted-foreground mx-auto max-w-2xl text-lg">
-          This is a generic external hotel search on Booking.com, using the
-          circuit&apos;s city and country. Stays are not verified, ranked, or
-          circuit-specific. Confirm distance and booking terms on the provider.
-        </p>
-      </header>
+    <PageContainer className="pb-section space-y-8">
+      <PageIntro
+        eyebrow={<Building2 className="text-primary size-12" />}
+        title="Where to Stay"
+        lede={
+          <>
+            This is a generic external hotel search on Booking.com, using the
+            circuit&apos;s city and country. Stays are not verified, ranked, or
+            circuit-specific. Confirm distance and booking terms on the
+            provider.
+          </>
+        }
+      />
 
       {sorted.length > 0 ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -80,6 +84,6 @@ export default async function HotelsPage() {
           Circuit list is loading. Check back shortly.
         </div>
       )}
-    </div>
+    </PageContainer>
   )
 }

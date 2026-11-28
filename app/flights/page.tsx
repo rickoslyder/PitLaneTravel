@@ -1,6 +1,7 @@
 import { getAuthedUserId } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import type { Metadata } from "next"
+import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { FlightSearchContainer } from "./_components/flight-search-container"
 import { getRacesAction } from "@/actions/db/races-actions"
 import { isActiveRaceStatus } from "@/lib/race-status"
@@ -23,17 +24,13 @@ export default async function FlightsPage() {
   const upcomingRaces = races.filter(race => isActiveRaceStatus(race.status))
 
   return (
-    <div className="container space-y-8 py-8">
-      <div className="space-y-2">
-        <h1 className="text-3xl font-bold">Flight Search</h1>
-        <p className="text-muted-foreground">
-          {
-            "Search flights for a race weekend. These prices are here to help you plan. PitLane doesn't sell flights, so you book with the airline or a travel site."
-          }
-        </p>
-      </div>
+    <PageContainer className="pb-section space-y-8">
+      <PageIntro
+        title="Flight Search"
+        lede="Search flights for a race weekend. These prices are here to help you plan. PitLane doesn't sell flights, so you book with the airline or a travel site."
+      />
 
       <FlightSearchContainer races={upcomingRaces} userId={userId} />
-    </div>
+    </PageContainer>
   )
 }

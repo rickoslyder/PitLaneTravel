@@ -7,6 +7,7 @@ import {
   AccordionTrigger
 } from "@/components/ui/accordion"
 import { Card } from "@/components/ui/card"
+import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { brand } from "@/config/brand"
 import { siteCopy } from "@/config/site-copy"
 import { getPackagesAvailability } from "@/lib/packages-availability"
@@ -52,15 +53,14 @@ export default async function FAQPage() {
   ]
 
   return (
-    <div className="container mx-auto px-4 py-16">
-      <div className="mb-12 text-center">
-        <h1 className="mb-4 text-4xl font-bold">Frequently Asked Questions</h1>
-        <p className="text-muted-foreground mx-auto max-w-2xl text-lg">
-          {copy.faqSubtitle}
-        </p>
-      </div>
+    <PageContainer className="py-section">
+      <PageIntro
+        className="mb-6 py-0"
+        title="Frequently Asked Questions"
+        lede={copy.faqSubtitle}
+      />
 
-      <div className="mx-auto max-w-3xl space-y-8">
+      <div className="max-w-reading space-y-8">
         {faqs.map((category, index) => (
           <Card key={index} className="p-6">
             <h2 className="mb-4 text-2xl font-semibold">{category.category}</h2>
@@ -82,6 +82,6 @@ export default async function FAQPage() {
           </Card>
         ))}
       </div>
-    </div>
+    </PageContainer>
   )
 }

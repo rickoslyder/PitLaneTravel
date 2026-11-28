@@ -34,8 +34,8 @@ describe("PLT-009 smoke locator and anonymous-boundary source contract", () => {
     expect(hero).toMatch(/>\s*Motorsport Race Calendar\s*</)
     expect(racesPage).toMatch(/>Race Calendar</)
     expect(upcoming).toMatch(/>Upcoming Races</)
-    expect(grandstands).toMatch(/>Grandstand Guides</)
-    expect(compare).toMatch(/>\s*Compare Race Weekends\s*</)
+    expect(grandstands).toMatch(/title="Grandstand Guides"/)
+    expect(compare).toMatch(/title="Compare Race Weekends"/)
 
     expect(smoke).toMatch(
       /getByRole\(\s*["']heading["']\s*,\s*\{\s*name:\s*["']Race Calendar["']\s*,\s*exact:\s*true/

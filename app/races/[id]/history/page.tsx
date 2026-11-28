@@ -6,6 +6,7 @@ import {
 } from "@/actions/db/races-actions"
 import { getRaceHistoryAction } from "@/actions/db/race-history-actions"
 import { notFound } from "next/navigation"
+import { PageContainer } from "@/components/design/page-intro"
 import { RaceHistoryPage } from "@/components/races/RaceHistoryPage"
 import { RaceTrail } from "@/components/races/race-trail"
 import { raceHistoryTrail } from "@/lib/race-trail"
@@ -105,9 +106,9 @@ export default async function RaceHistoryRoute({
   const racePath = data.race.slug ? `/races/${data.race.slug}` : `/races/${id}`
 
   return (
-    <div className="container py-8">
+    <PageContainer className="pb-section">
       <RaceTrail items={raceHistoryTrail(data.race.name, racePath)} />
       <RaceHistoryPage race={data.race} history={data.history} />
-    </div>
+    </PageContainer>
   )
 }

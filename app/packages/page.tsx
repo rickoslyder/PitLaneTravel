@@ -1,6 +1,7 @@
 import { Metadata } from "next"
 import Link from "next/link"
 import { Package } from "lucide-react"
+import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { brand } from "@/config/brand"
 import { siteCopy } from "@/config/site-copy"
 import { getPackagesAvailability } from "@/lib/packages-availability"
@@ -36,18 +37,15 @@ export default async function PackagesPage() {
   const copy = siteCopy(false)
 
   return (
-    <div className="mx-auto max-w-6xl space-y-8 p-4 sm:p-8">
-      <header className="space-y-2 text-center">
-        <Package className="text-primary mx-auto size-12" />
-        <h1 className="text-4xl font-bold tracking-tight">
-          {copy.packagesHeading}
-        </h1>
-        <p className="text-muted-foreground mx-auto max-w-2xl text-lg">
-          {copy.packagesLede}
-        </p>
-      </header>
+    <PageContainer className="py-section space-y-8">
+      <PageIntro
+        className="py-0"
+        eyebrow={<Package className="text-primary size-12" />}
+        title={copy.packagesHeading}
+        lede={copy.packagesLede}
+      />
 
-      <div className="text-center">
+      <div>
         <Link
           href="/races"
           className="inline-flex rounded-md bg-[#E10600] px-6 py-3 text-white hover:bg-[#FF0800]"
@@ -55,6 +53,6 @@ export default async function PackagesPage() {
           Find your race
         </Link>
       </div>
-    </div>
+    </PageContainer>
   )
 }
