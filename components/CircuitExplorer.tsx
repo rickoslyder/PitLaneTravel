@@ -49,7 +49,7 @@ export default function CircuitExplorer() {
 
   return (
     <section
-      className="mt-20 bg-gradient-to-b from-gray-50 to-white py-20 dark:from-gray-800 dark:to-gray-900"
+      className="bg-muted/60 py-section mt-20"
       aria-labelledby="circuit-explorer-title"
     >
       <div className="container mx-auto px-4">

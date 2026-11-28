@@ -49,7 +49,7 @@ function FilterSelect({
     <div className="min-w-0">
       <label
         htmlFor={id}
-        className="text-muted-foreground text-[0.6875rem] font-medium uppercase tracking-[0.08em]"
+        className="text-muted-foreground text-xs font-medium uppercase tracking-[0.08em]"
       >
         {label}
       </label>

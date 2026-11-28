@@ -1,6 +1,7 @@
 import { Metadata } from "next"
 import Link from "next/link"
 import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
+import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { circuitsCrumb, homeCrumb } from "@/lib/breadcrumbs"
 import { grandstandComparedPhrase } from "@/lib/grandstand-copy"
@@ -23,15 +24,17 @@ export default async function CircuitsPage() {
   )
 
   return (
-    <div className="mx-auto w-full max-w-screen-xl px-4 pb-16 sm:px-6">
+    <PageContainer className="pb-section">
       <SiteBreadcrumb items={[homeCrumb, circuitsCrumb]} />
-      <header className="max-w-3xl space-y-3 py-6">
-        <h1 className="text-4xl font-bold tracking-tight">Circuits</h1>
-        <p className="text-muted-foreground text-lg">
-          Pick a circuit to compare its grandstands: the view, the shade, the
-          price band and what fans who sat there say.
-        </p>
-      </header>
+      <PageIntro
+        title="Circuits"
+        lede={
+          <>
+            Pick a circuit to compare its grandstands: the view, the shade, the
+            price band and what fans who sat there say.
+          </>
+        }
+      />
 
       {circuits.length > 0 ? (
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -67,6 +70,6 @@ export default async function CircuitsPage() {
           to find a circuit.
         </p>
       )}
-    </div>
+    </PageContainer>
   )
 }

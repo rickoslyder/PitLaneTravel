@@ -104,7 +104,7 @@ export default function Header() {
           : "bg-background"
       }`}
     >
-      <div className="mx-auto flex max-w-screen-2xl items-center justify-between p-2 sm:p-4">
+      <div className="max-w-page px-gutter mx-auto flex h-[var(--site-header-height)] items-center justify-between">
         <div className="flex min-w-0 items-center">
           <Link
             href="/"
@@ -210,9 +210,9 @@ export default function Header() {
         <nav
           id="mobile-nav"
           aria-label="Primary"
-          className="bg-background/95 fixed inset-0 top-[57px] backdrop-blur-sm lg:hidden"
+          className="bg-background/95 fixed inset-0 top-[var(--site-header-height)] backdrop-blur-sm lg:hidden"
         >
-          <ul className="mx-auto max-w-screen-2xl space-y-4 p-6">
+          <ul className="max-w-page mx-auto space-y-4 p-6">
             <li>
               <Link
                 href="/"

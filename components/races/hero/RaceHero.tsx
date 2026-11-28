@@ -313,7 +313,7 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
       >
         {value.toString().padStart(2, "0")}
       </div>
-      <div className="text-[10px] text-white/70 sm:text-xs">{label}</div>
+      <div className="text-xs text-white/70">{label}</div>
     </div>
   )
 }

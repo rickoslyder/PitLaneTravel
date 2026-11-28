@@ -21,7 +21,7 @@ export function CoverageBadge({
     <div
       className={cn(
         "flex flex-wrap items-center gap-1.5",
-        compact ? "text-[11px] leading-tight" : "text-xs"
+        compact ? "text-xs leading-tight" : "text-xs"
       )}
       data-coverage-badge=""
       data-coverage-tier={summary.tier == null ? "none" : String(summary.tier)}

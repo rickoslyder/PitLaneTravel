@@ -82,7 +82,7 @@ export default function Map({ center, airports, circuitName }: MapProps) {
           }).setHTML(`
                         <div class="p-3 font-medium">
                             <h3 class="text-base mb-1">Circuit Location</h3>
-                            <div class="text-sm text-gray-500">Race Venue</div>
+                            <div class="text-sm text-muted-foreground">Race Venue</div>
                         </div>
                     `)
         )
@@ -127,7 +127,7 @@ export default function Map({ center, airports, circuitName }: MapProps) {
             }).setHTML(`
                             <div class="p-3">
                                 <h3 class="font-medium text-base mb-1">${airport.name}</h3>
-                                <div class="space-y-1 text-sm text-gray-500">
+                                <div class="space-y-1 text-sm text-muted-foreground">
                                     ${airport.airportCode ? `<div>Code: ${airport.airportCode}</div>` : ""}
                                     ${distance ? `<div>Distance: ${distance}</div>` : ""}
                                     ${transferTime ? `<div>Transfer time: ${transferTime}</div>` : ""}
