@@ -19,7 +19,9 @@ const F1_2026_CALENDAR_HREF = "https://www.formula1.com/en/racing/2026"
 const QATAR_STATUS =
   "The 2026 Qatar Grand Prix is on the official F1 calendar as of 11 November 2026, as Round 22, with the race on Sunday 29 November. Check formula1.com before booking non-refundable travel."
 const ABU_DHABI_STATUS =
-  "The 2026 Abu Dhabi Grand Prix is on the official F1 calendar as of 11 November 2026, as Round 23, with the race on Sunday 6 December. Check formula1.com before booking non-refundable travel."
+  "The 2026 Abu Dhabi Grand Prix was held on Sunday 6 December 2026. The 2027 race is scheduled for 10–12 December 2027; check formula1.com before booking non-refundable travel."
+const ABU_DHABI_CALENDAR_HREF =
+  "https://www.formula1.com/en/racing/2027/united-arab-emirates"
 const LAS_VEGAS_STATUS =
   "On the official F1 calendar as of 11 November 2026. Race: Saturday 21 November, 8 PM local. The promoter's ticket terms say all sales are final. [L2]"
 const FLEXIBLE_BOOKING_LEAD =
@@ -115,17 +117,21 @@ describe("fan tips on race pages", () => {
     expect(qatar).toBe(qatarGrandPrix2026FanTips)
     expect(abuDhabi).toBe(abuDhabiGrandPrix2026FanTips)
 
-    for (const tips of [qatar!, abuDhabi!]) {
+    const boxes = [
+      [qatar!, F1_2026_CALENDAR_HREF, "11 November 2026"],
+      [abuDhabi!, ABU_DHABI_CALENDAR_HREF, "6 December 2026"]
+    ] as const
+    for (const [tips, calendarHref, statusDate] of boxes) {
       expect(tips.calendarVerifiedOn).toBe("2026-11-11")
       expect(visibleFanTipSlots(tips.slots)).toHaveLength(7)
       const html = markup(tips)
       const text = visibleText(tips)
       expect(html).toContain(`>${tips.heading}<`)
       expect(text).toContain(fanTipsStatusText(tips))
-      expect(text).toContain("11 November 2026")
+      expect(text).toContain(statusDate)
       expect(text).not.toContain("Oct 31, 2026")
       expect(text).not.toContain("Nov 11, 2026")
-      expect(html).toContain(`href="${F1_2026_CALENDAR_HREF}"`)
+      expect(html).toContain(`href="${calendarHref}"`)
       expect(html).toContain(">formula1.com<")
       expect(html).toContain('target="_blank"')
       expect(html).toContain('rel="noopener noreferrer"')
@@ -189,11 +195,11 @@ describe("fan tips on race pages", () => {
 
   it("does not render a bracketed placeholder", () => {
     const boxes = [
-      fanTipsForRaceSlug(QATAR_SLUG),
-      fanTipsForRaceSlug(ABU_DHABI_SLUG),
-      fanTipsForRaceSlug(LAS_VEGAS_SLUG)
-    ]
-    for (const tips of boxes) {
+      [fanTipsForRaceSlug(QATAR_SLUG), "11 November 2026"],
+      [fanTipsForRaceSlug(ABU_DHABI_SLUG), "6 December 2026"],
+      [fanTipsForRaceSlug(LAS_VEGAS_SLUG), "11 November 2026"]
+    ] as const
+    for (const [tips, statusDate] of boxes) {
       const text = visibleText(tips!)
       for (const marker of FORBIDDEN_COPY) {
         expect(text).not.toContain(marker)
@@ -201,7 +207,7 @@ describe("fan tips on race pages", () => {
       expect(text).not.toContain(PUBLISH_DATE_PLACEHOLDER)
       expect(text).not.toMatch(/\[[^\]]*\s[^\]]*\]/)
       expect(text).not.toMatch(/\[[^\]]*[A-Za-z]{2,}[^\]]*\]/)
-      expect(text).toContain("11 November 2026")
+      expect(text).toContain(statusDate)
     }
   })
 })

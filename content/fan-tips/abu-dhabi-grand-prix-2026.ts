@@ -5,10 +5,10 @@ export const abuDhabiGrandPrix2026FanTips: FanTipsBox = {
   heading: "What fans wish they'd known: Abu Dhabi Grand Prix",
   calendarVerifiedOn: "2026-11-11",
   status: [
-    "The 2026 Abu Dhabi Grand Prix is on the official F1 calendar as of 11 November 2026, as Round 23, with the race on Sunday 6 December. Check ",
+    "The 2026 Abu Dhabi Grand Prix was held on Sunday 6 December 2026. The 2027 race is scheduled for 10–12 December 2027; check ",
     {
       text: "formula1.com",
-      href: "https://www.formula1.com/en/racing/2026"
+      href: "https://www.formula1.com/en/racing/2027/united-arab-emirates"
     },
     " before booking non-refundable travel."
   ],
