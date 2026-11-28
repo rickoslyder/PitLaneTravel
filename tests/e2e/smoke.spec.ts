@@ -243,7 +243,7 @@ test.describe("production smoke", () => {
     ).toBeVisible()
     await expect(
       page.getByRole("link", {
-        name: "WEC 2027 Launch Week (10–16 Nov): Which Round to Book",
+        name: "WEC 2027 Tickets: Which Round to Book",
         exact: true
       })
     ).toBeVisible()
@@ -297,10 +297,10 @@ test.describe("production smoke", () => {
     const cases = [
       {
         path: "/guides/wec-2027-launch-week",
-        heading: "WEC 2027 Launch Week: which round to book, and what it costs",
+        heading: "WEC 2027 tickets: which round to book, and what it cost",
         disclosure:
           "This page has two affiliate links: Airalo (eSIMs) and Omio (trains and buses).",
-        faq: "When is WEC Launch Week 2026?",
+        faq: "When was WEC Launch Week 2026?",
         omio: true,
         faqCount: 5
       },

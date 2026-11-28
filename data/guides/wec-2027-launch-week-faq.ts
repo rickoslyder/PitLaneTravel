@@ -4,18 +4,18 @@ export const wecLaunchWeekFaq = {
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "When is WEC Launch Week 2026?",
+      "name": "When was WEC Launch Week 2026?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "From Tuesday 10 November to Monday 16 November 2026, according to FIA WEC and Fuji Speedway. Offers are set by each circuit and may end early if allocations sell out."
+        "text": "It ran from Tuesday 10 November to Monday 16 November 2026, according to FIA WEC. Each circuit set its own offer and some offers could end early if allocations sold out."
       }
     },
     {
       "@type": "Question",
-      "name": "How much can you save in WEC Launch Week?",
+      "name": "How much could you save in WEC Launch Week?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends on the circuit, because each one sets its own offer. Fuji, for example, offers 25% off its three-day general admission pass at ¥9,000."
+        "text": "It depended on the circuit, because each one set its own offer. Fuji, for example, advertised 25% off its three-day general admission pass at ¥9,000 (as of 8 Nov 2026)."
       }
     },
     {
@@ -23,7 +23,7 @@ export const wecLaunchWeekFaq = {
       "name": "Is Silverstone back on the WEC calendar in 2027?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The 6 Hours of Silverstone returns on 23–25 April 2027, its first WEC round since 2019, with weekend admission from £95 when sales opened in June 2026."
+        "text": "Yes. The 6 Hours of Silverstone returns on 23–25 April 2027, its first WEC round since 2019, with weekend admission from £95 when sales opened in June 2026 (checked 28 Nov 2026)."
       }
     },
     {
@@ -31,7 +31,7 @@ export const wecLaunchWeekFaq = {
       "name": "Are 2027 Le Mans 24 Hours tickets on sale?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. General sale opened on Friday 6 November 2026 after an ACO member presale. The Week pass costs €126, or €75 for ACO members."
+        "text": "Yes. General sale opened on Friday 6 November 2026 after an ACO member presale. The Week pass costs €126, or €75 for ACO members (checked 28 Nov 2026)."
       }
     },
     {
