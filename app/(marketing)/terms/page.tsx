@@ -1,6 +1,7 @@
 "use server"
 
 import { AffiliateDisclosure } from "@/components/partners/affiliate-disclosure"
+import { EmailLink } from "@/components/email-link"
 import "@/styles/prose.css"
 
 export default async function TermsPage() {
@@ -200,8 +201,7 @@ export default async function TermsPage() {
         <p>
           For platform-related legal inquiries:
           <br />
-          Email:{" "}
-          <a href="mailto:legal@pitlanetravel.com">legal@pitlanetravel.com</a>
+          Email: <EmailLink email="legal@pitlanetravel.com" />
           <br />
           For service issues, please contact your service provider directly.
         </p>

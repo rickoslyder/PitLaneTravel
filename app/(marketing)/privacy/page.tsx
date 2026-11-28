@@ -2,6 +2,8 @@
 
 import "@/styles/prose.css"
 
+import { EmailLink } from "@/components/email-link"
+
 export default async function PrivacyPage() {
   return (
     <div className="container mx-auto px-4 py-20">
@@ -228,15 +230,10 @@ export default async function PrivacyPage() {
         <p>
           For platform privacy inquiries only:
           <br />
-          Email:{" "}
-          <a href="mailto:privacy@pitlanetravel.com">
-            privacy@pitlanetravel.com
-          </a>
+          Email: <EmailLink email="privacy@pitlanetravel.com" />
           <br />
           Data Protection Officer:{" "}
-          <a href="mailto:privacy@pitlanetravel.com">
-            privacy@pitlanetravel.com
-          </a>
+          <EmailLink email="privacy@pitlanetravel.com" />
           <br />
           For provider data inquiries, please contact your service provider
           directly.

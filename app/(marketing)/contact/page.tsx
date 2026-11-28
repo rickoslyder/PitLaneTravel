@@ -7,6 +7,7 @@ This server page returns a simple "Contact Page" component as a (marketing) rout
 "use server"
 
 import { Card } from "@/components/ui/card"
+import { EmailLink } from "@/components/email-link"
 import { Mail, MapPin, Phone } from "lucide-react"
 import { ContactForm } from "./_components/contact-form"
 
@@ -37,12 +38,10 @@ export default async function ContactPage() {
                   </div>
                   <div>
                     <h3 className="font-medium">Email</h3>
-                    <a
-                      href="mailto:support@pitlanetravel.com"
+                    <EmailLink
+                      email="support@pitlanetravel.com"
                       className="text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      support@pitlanetravel.com
-                    </a>
+                    />
                   </div>
                 </div>
               </div>
