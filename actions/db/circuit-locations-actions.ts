@@ -5,6 +5,7 @@ import { circuitLocationsTable, InsertCircuitLocation, SelectCircuitLocation } f
 import { ActionState } from "@/types"
 import { eq, and } from "drizzle-orm"
 import { requireAdmin, AuthError } from "@/lib/auth"
+import { sanitizeCircuitLocations } from "@/lib/circuit-location-sanitize"
 
 export async function createCircuitLocationAction(
   location: InsertCircuitLocation
@@ -39,7 +40,7 @@ export async function getCircuitLocationsAction(
     return {
       isSuccess: true,
       message: "Circuit locations retrieved successfully",
-      data: locations
+      data: sanitizeCircuitLocations(locations)
     }
   } catch (error) {
     console.error("Error getting circuit locations:", error)
