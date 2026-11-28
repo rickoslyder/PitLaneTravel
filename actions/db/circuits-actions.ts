@@ -1,6 +1,7 @@
 "use server"
 
 import { db } from "@/db/db"
+import { sanitizeCircuitLocations } from "@/lib/circuit-location-sanitize"
 import {
   InsertCircuit,
   SelectCircuit,
@@ -195,7 +196,7 @@ export async function getCircuitAirportsAction(
     return {
       isSuccess: true,
       message: "Circuit airports retrieved successfully",
-      data: airports
+      data: sanitizeCircuitLocations(airports)
     }
   } catch (error) {
     console.error("Error getting circuit airports:", error)
@@ -274,7 +275,7 @@ export async function getCircuitWithDetailsAction(
           code: location.placeId || "",
           name: location.name,
           distance: location.distanceFromCircuit?.toString() || "0",
-          transferTime: location.description || "Unknown",
+          transferTime: location.transferTime || "Unknown",
           latitude: location.latitude.toString(),
           longitude: location.longitude.toString(),
           createdAt: location.createdAt,

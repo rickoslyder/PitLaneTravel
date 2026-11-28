@@ -8,6 +8,7 @@ import { and, eq, gte, lte, ne, sql } from "drizzle-orm"
 import { InsertRace, SelectRace } from "@/db/schema/races-schema"
 import { AuthError, requireAdmin } from "@/lib/auth"
 import type { CircuitRaceCandidate } from "@/lib/circuit-race-links"
+import { sanitizeCircuitLocations } from "@/lib/circuit-location-sanitize"
 import { deriveRaceStatus } from "@/lib/race-status"
 import type { RaceStatusValue } from "@/services/providers/types"
 
@@ -230,7 +231,9 @@ export async function getRacesAction(filters?: {
           updated_at: race.circuit.updated_at.toISOString(),
           website_url: race.circuit.website_url,
           track_map_url: race.circuit.track_map_url,
-          locations: locationsByCircuitId[race.circuit.id] || []
+          locations: sanitizeCircuitLocations(
+            locationsByCircuitId[race.circuit.id] || []
+          )
         } : null,
         supporting_series: seriesByRaceId[race.id] || []
       }))
