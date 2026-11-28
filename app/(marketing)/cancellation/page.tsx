@@ -2,6 +2,8 @@
 
 import "@/styles/prose.css"
 
+import { EmailLink } from "@/components/email-link"
+
 export default async function CancellationPage() {
   return (
     <div className="container mx-auto px-4 py-20">
@@ -88,10 +90,7 @@ export default async function CancellationPage() {
         <p>
           For platform-related questions about cancellations:
           <br />
-          Email:{" "}
-          <a href="mailto:support@pitlanetravel.com">
-            support@pitlanetravel.com
-          </a>
+          Email: <EmailLink email="support@pitlanetravel.com" />
           <br />
           For specific booking cancellations, please contact your service
           provider directly.
