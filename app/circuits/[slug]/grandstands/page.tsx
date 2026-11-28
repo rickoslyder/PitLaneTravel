@@ -1,8 +1,8 @@
 import { cache } from "react"
 import { Metadata } from "next"
-import Link from "next/link"
+import { SiteBreadcrumb } from "@/components/site-breadcrumb"
+import { circuitsCrumb, homeCrumb } from "@/lib/breadcrumbs"
 import { notFound } from "next/navigation"
-import { ChevronLeft } from "lucide-react"
 import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { getRacesAtCircuitAction } from "@/actions/db/races-actions"
 import { GrandstandPriceLegend } from "@/components/grandstands/grandstand-card"
@@ -81,13 +81,16 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
 
   return (
     <div className="mx-auto min-w-0 max-w-7xl space-y-8 p-4 sm:p-8">
-      <Link
-        href="/circuits/grandstands"
-        className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1 text-sm"
-      >
-        <ChevronLeft className="size-4" />
-        All grandstand guides
-      </Link>
+      <SiteBreadcrumb
+        items={[
+          homeCrumb,
+          circuitsCrumb,
+          {
+            name: `${circuit.name} grandstands`,
+            path: `/circuits/${slug}/grandstands`
+          }
+        ]}
+      />
 
       <header className="space-y-2 border-b pb-4">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">

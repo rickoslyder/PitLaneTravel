@@ -122,7 +122,9 @@ test.describe("accessibility", () => {
     )
     expect(mainInert).toBe(false)
     await expect(
-      page.getByRole("link", { name: "Races", exact: true })
+      page
+        .getByRole("navigation", { name: "Main" })
+        .getByRole("link", { name: "Races", exact: true })
     ).toBeVisible()
   })
 
@@ -944,7 +946,10 @@ test.describe("mobile chrome at 360x676", () => {
     await expect(privacy).toBeVisible()
 
     await page.getByRole("button", { name: "Menu", exact: true }).click()
-    await page.getByRole("link", { name: "Races", exact: true }).click()
+    await page
+      .locator("#mobile-nav")
+      .getByRole("link", { name: "Races", exact: true })
+      .click()
     await expect(page).toHaveURL(/\/races$/)
     await expect(privacy).toBeVisible()
     await expect(page.locator("[data-privacy-settings]")).toHaveCount(1)
@@ -1047,5 +1052,60 @@ test.describe("mobile chrome at 360x676", () => {
     const box = await source.boundingBox()
     expect(box).toBeTruthy()
     expect(box!.height).toBeGreaterThanOrEqual(24)
+  })
+})
+
+// One shell on every public route: same top nav, one <main>, the footer,
+// no dashboard sidebar, and nothing in the breadcrumb flush to x=0 on phones.
+const routes = [
+  "/",
+  "/races",
+  "/circuits",
+  "/circuits/grandstands",
+  "/guides",
+  "/plan",
+  "/about",
+  "/faq",
+  "/flights",
+  "/hotels",
+  "/transport"
+]
+
+const navLabels = ["Races", "Circuits", "Guides", "Plan", "About"]
+
+test.describe("site shell", () => {
+  for (const path of routes) {
+    test(`${path} renders the site shell`, async ({ page }) => {
+      await page.setViewportSize({ width: 1280, height: 800 })
+      const response = await page.goto(path)
+      expect(response?.ok(), path).toBeTruthy()
+
+      const nav = page.getByRole("navigation", { name: "Main" })
+      for (const label of navLabels) {
+        await expect(
+          nav.getByRole("link", { name: label, exact: true }),
+          `${path} nav ${label}`
+        ).toBeVisible()
+      }
+      await expect(page.locator("main")).toHaveCount(1)
+      await expect(page.locator("footer").last()).toBeVisible()
+      await expect(page.locator("[data-sidebar]")).toHaveCount(0)
+      await expect(
+        page.getByRole("button", { name: "Toggle Sidebar" })
+      ).toHaveCount(0)
+    })
+  }
+
+  test("breadcrumbs are padded at 390px", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    for (const path of ["/races", "/circuits", "/plan", "/flights"]) {
+      const response = await page.goto(path)
+      expect(response?.ok(), path).toBeTruthy()
+      const crumb = page.locator("[data-site-breadcrumb]").first()
+      await expect(crumb, path).toBeVisible()
+      const box = await crumb.boundingBox()
+      expect(box, path).not.toBeNull()
+      expect(box!.x, path).toBeGreaterThanOrEqual(12)
+    }
   })
 })

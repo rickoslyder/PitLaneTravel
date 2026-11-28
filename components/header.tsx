@@ -20,25 +20,13 @@ import { useEffect, useRef, useState } from "react"
 import { ThemeSwitcher } from "./utilities/theme-switcher"
 import { brand } from "@/config/brand"
 import { isScrolledFromTop } from "@/lib/scroll-signals"
+import { activePrimaryHref, primaryNav } from "@/lib/site-nav"
+import { usePathname } from "next/navigation"
 
-const navLinks = [
-  { href: "/races", label: "Races" },
-  { href: "/guides", label: "Guides" },
-  { href: "/flights", label: "Flights" },
-  { href: "/packages", label: "Packages" },
-  // { href: "/meetups", label: "Meetups" },
-  // { href: "/experiences", label: "Experiences" },
-  { href: "/about", label: "About Us" }
-]
-
-export default function Header({
-  showPackagesLink = false
-}: {
-  showPackagesLink?: boolean
-}) {
-  const links = navLinks.filter(
-    link => showPackagesLink || link.href !== "/packages"
-  )
+export default function Header() {
+  const links = primaryNav
+  const pathname = usePathname()
+  const activeHref = activePrimaryHref(pathname)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const isScrolledRef = useRef(false)
@@ -145,7 +133,8 @@ export default function Header({
             <Link
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap rounded-full px-2 py-1 text-sm hover:opacity-80 lg:px-3 lg:text-base"
+              aria-current={activeHref === link.href ? "page" : undefined}
+              className="aria-[current=page]:bg-secondary whitespace-nowrap rounded-full px-2 py-1 text-sm hover:opacity-80 lg:px-3 lg:text-base"
             >
               {link.label}
             </Link>
@@ -237,7 +226,8 @@ export default function Header({
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="hover:text-primary/80 block text-lg font-medium"
+                  aria-current={activeHref === link.href ? "page" : undefined}
+                  className="hover:text-primary/80 block text-lg font-medium aria-[current=page]:underline aria-[current=page]:underline-offset-4"
                   onClick={toggleMenu}
                 >
                   {link.label}

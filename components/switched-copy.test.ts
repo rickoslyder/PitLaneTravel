@@ -70,6 +70,7 @@ import { HeroSection, HeroStats } from "@/components/landing/hero"
 import FaqSection from "@/components/FaqSection"
 import WhyChooseFeaturesSection from "@/components/WhyChooseFeaturesSection"
 import Header from "@/components/header"
+import { SiteFooter } from "@/components/site-footer"
 import HelpPage from "@/app/(marketing)/help/page"
 
 function html(element: ReturnType<typeof createElement>): string {
@@ -114,9 +115,10 @@ describe("switched copy rendering", () => {
     )
   })
 
-  it("shows the Packages nav link only when asked", () => {
-    const hidden = html(createElement(Header))
-    const shown = html(createElement(Header, { showPackagesLink: true }))
+  it("keeps Packages out of the top nav and lists it in the footer only when live", () => {
+    expect(html(createElement(Header))).not.toContain('href="/packages"')
+    const hidden = html(createElement(SiteFooter, { packagesLive: false }))
+    const shown = html(createElement(SiteFooter, { packagesLive: true }))
     expect(hidden).not.toContain('href="/packages"')
     expect(shown).toContain('href="/packages"')
   })

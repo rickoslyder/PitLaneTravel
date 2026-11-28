@@ -65,6 +65,22 @@ const nextConfig = {
         source: "/blog/:path*",
         destination: "/guides",
         permanent: true
+      },
+      // Old dashboard-sidebar links that never had pages.
+      {
+        source: "/circuits/guide",
+        destination: "/circuits",
+        permanent: true
+      },
+      {
+        source: "/circuits/weather",
+        destination: "/circuits",
+        permanent: true
+      },
+      {
+        source: "/circuits/:slug/guide",
+        destination: "/circuits/:slug",
+        permanent: true
       }
     ]
   },

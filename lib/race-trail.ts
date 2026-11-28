@@ -1,9 +1,6 @@
-import { canonicalUrl } from "@/lib/site-metadata"
+import { buildBreadcrumbJsonLd, type Crumb } from "@/lib/breadcrumbs"
 
-export type RaceTrailCrumb = {
-  name: string
-  path: string
-}
+export type RaceTrailCrumb = Crumb
 
 const home: RaceTrailCrumb = { name: "Home", path: "/" }
 const races: RaceTrailCrumb = { name: "Races", path: "/races" }
@@ -42,26 +39,6 @@ export const raceCompareTrail: readonly RaceTrailCrumb[] = [
   { name: "Compare", path: "/races/compare" }
 ]
 
-/**
- * Public destinations that used to live only in the race-page sidebar.
- * Group trips, past trips, local area, and track weather have no pages.
- */
-export const racePlanningLinks = [
-  { label: "Race map", href: "/races/map" },
-  { label: "Compare races", href: "/races/compare" },
-  { label: "Hotels", href: "/hotels" },
-  { label: "Transport", href: "/transport" }
-] as const
-
 export function buildRaceTrailJsonLd(items: readonly RaceTrailCrumb[]) {
-  return {
-    "@context": "https://schema.org" as const,
-    "@type": "BreadcrumbList" as const,
-    itemListElement: items.map((item, index) => ({
-      "@type": "ListItem" as const,
-      position: index + 1,
-      name: item.name,
-      item: canonicalUrl(item.path)
-    }))
-  }
+  return buildBreadcrumbJsonLd(items)
 }
