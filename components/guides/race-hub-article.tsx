@@ -1,3 +1,4 @@
+import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import ReactMarkdown from "react-markdown"
@@ -52,6 +53,7 @@ export function RaceHubArticle({
 }) {
   let paragraph = 0
   const components: Components = {
+    ...demotedMarkdownHeadings,
     a: ({ href, children }) => {
       if (!href) return <>{children}</>
       if (href.startsWith("/")) return <Link href={href}>{children}</Link>

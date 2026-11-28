@@ -7,6 +7,7 @@ import {
 import { LapRecord, lapRecordHasData } from "../track-info/LapRecord"
 import { CircuitHistory } from "../history/CircuitHistory"
 import { TrackMap } from "../track-map"
+import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { withGreatBritainEPrixAlias } from "@/config/formula-e-london"
@@ -35,6 +36,7 @@ export function RaceInfoTab({ race, history }: RaceInfoTabProps) {
                 <ReactMarkdown
                   className="prose-p:break-words prose-sm sm:prose-base prose-gray dark:prose-invert max-w-none"
                   remarkPlugins={[remarkGfm]}
+                  components={demotedMarkdownHeadings}
                 >
                   {description}
                 </ReactMarkdown>
