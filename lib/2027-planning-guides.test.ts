@@ -156,6 +156,10 @@ describe("2027 planning guides", () => {
       expect(guide!.body).not.toContain("/go/")
       expect(guide!.body).not.toContain("/api/redirect/")
       expect(guide!.body).not.toContain("https://www.pitlanetravel.com/")
+      expect(guide!.body).not.toContain("/guides/buying-f1-tickets-safely")
+      expect(guide!.body).not.toContain(
+        "/guides/f1-2027-general-admission-vs-grandstand"
+      )
       expect(guide!.body).not.toContain("<table")
       expect(guide!.body).not.toContain("<a ")
       for (const marker of PRIVATE_MARKERS) {
