@@ -23,6 +23,11 @@ import {
 import { useState } from "react"
 import dynamic from "next/dynamic"
 import { SelectCircuitLocation } from "@/db/schema"
+import {
+  displayAirportTransferTime,
+  displayDistanceKm,
+  displayTransferTime
+} from "@/lib/airport-transfer"
 import { useUser } from "@clerk/nextjs"
 import {
   syncAirportCoordinatesAction,
@@ -80,6 +85,12 @@ export function FlightSearch({
   const latestReturnDate = addDays(raceDate, 14) // 2 weeks after race
 
   const raceWeekendDates = raceWeekendSessions(raceDate)
+
+  const shortestTransferTime = displayTransferTime(
+    nearestAirports[0]?.transferTime
+  )
+
+  if (nearestAirports.length === 0) return null
 
   async function handleSyncAirports() {
     const result = await syncAirportCoordinatesAction()
@@ -174,8 +185,12 @@ export function FlightSearch({
                             <Plane className="size-4 shrink-0" />
                             <div className="min-w-0 flex-1 truncate text-left">
                               <div className="truncate font-medium">
-                                {airport.airportCode} (
-                                {airport.distanceFromCircuit}km)
+                                {airport.airportCode}
+                                {displayDistanceKm(airport.distanceFromCircuit)
+                                  ? ` (${displayDistanceKm(
+                                      airport.distanceFromCircuit
+                                    )})`
+                                  : ""}
                               </div>
                               <div className="text-muted-foreground truncate text-xs">
                                 {airport.name}
@@ -329,11 +344,10 @@ export function FlightSearch({
                 • Flight prices and schedules are set by the provider and can
                 change. Confirm the current fare and times on the results.
               </p>
-              {nearestAirports.length > 1 && (
+              {nearestAirports.length > 1 && shortestTransferTime && (
                 <p>
                   • Consider flying into {nearestAirports[0]?.airportCode} for
-                  the shortest transfer time ({nearestAirports[0]?.transferTime}
-                  )
+                  the shortest transfer time ({shortestTransferTime})
                 </p>
               )}
               <p>
@@ -383,24 +397,36 @@ export function FlightSearch({
           </div>
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
-            {nearestAirports.map(airport => (
-              <div
-                key={airport.id}
-                className="flex items-center gap-4 rounded-lg border p-4"
-              >
-                <div className="bg-primary/10 flex size-12 items-center justify-center rounded-full">
-                  <Plane className="text-primary size-6" />
-                </div>
-                <div>
-                  <div className="font-medium">
-                    {airport.airportCode} - {airport.name}
+            {nearestAirports.map(airport => {
+              const transferTime = displayAirportTransferTime(
+                race.circuit?.name,
+                {
+                  transferTime: airport.transferTime,
+                  airportCode: airport.airportCode
+                }
+              )
+
+              return (
+                <div
+                  key={airport.id}
+                  className="flex items-center gap-4 rounded-lg border p-4"
+                >
+                  <div className="bg-primary/10 flex size-12 items-center justify-center rounded-full">
+                    <Plane className="text-primary size-6" />
                   </div>
-                  <div className="text-muted-foreground flex items-center gap-2 text-sm">
-                    <span>{airport.transferTime}</span>
+                  <div>
+                    <div className="font-medium">
+                      {airport.airportCode} - {airport.name}
+                    </div>
+                    {transferTime && (
+                      <div className="text-muted-foreground flex items-center gap-2 text-sm">
+                        <span>{transferTime}</span>
+                      </div>
+                    )}
                   </div>
                 </div>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </CardContent>
       </Card>
