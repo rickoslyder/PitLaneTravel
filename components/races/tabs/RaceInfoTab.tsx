@@ -9,6 +9,7 @@ import { CircuitHistory } from "../history/CircuitHistory"
 import { TrackMap } from "../track-map"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
+import { withGreatBritainEPrixAlias } from "@/config/formula-e-london"
 import "@/styles/prose.css"
 
 interface RaceInfoTabProps {
@@ -17,7 +18,8 @@ interface RaceInfoTabProps {
 }
 
 export function RaceInfoTab({ race, history }: RaceInfoTabProps) {
-  const description = race.description?.trim()
+  const baseDescription = race.description?.trim()
+  const description = withGreatBritainEPrixAlias(race.slug, baseDescription)
   const showCircuit =
     trackOverviewHasData(race.circuit?.details) || lapRecordHasData(race)
   const trackMapUrl = race.circuit?.track_map_url
