@@ -98,6 +98,11 @@ describe("2027 MotoGP, WEC and Formula E on-sale dates guide", () => {
     expect(guide!.body).not.toContain("/api/redirect/")
     expect(guide!.body).toContain("Great Britain, Brands Hatch")
     expect(guide!.body).not.toContain("London E-Prix")
+    expect(guide!.body).toContain(
+      "### How 2027 ticket releases work (video coming)"
+    )
+    expect(guide!.body).not.toContain("<iframe")
+    expect(guide!.body).not.toContain("<video")
     for (const marker of PRIVATE_MARKERS) {
       expect(guide!.body).not.toContain(marker)
     }
