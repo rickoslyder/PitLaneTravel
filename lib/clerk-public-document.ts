@@ -46,3 +46,30 @@ export function shouldSkipClerkHandshake(input: {
   }
   return !hasClerkSessionCookie(input.cookie)
 }
+
+/**
+ * Clerk's authenticateRequest can throw on a JWT-shaped but unusable
+ * __session cookie or Authorization Bearer token, which would otherwise
+ * surface as a 500. Those requests should be treated as signed-out.
+ */
+export function presentedClerkCredentials(
+  cookie: string | null,
+  authorization: string | null
+): boolean {
+  if (authorization?.trim()) return true
+  return hasClerkSessionCookie(cookie)
+}
+
+export type ClerkAuthFailureFallback =
+  | { type: "redirect"; pathname: "/login"; redirectUrl: string }
+  | { type: "continue" }
+
+export function clerkAuthFailureFallback(input: {
+  pathname: string
+  isProtected: boolean
+}): ClerkAuthFailureFallback {
+  if (input.isProtected) {
+    return { type: "redirect", pathname: "/login", redirectUrl: input.pathname }
+  }
+  return { type: "continue" }
+}
