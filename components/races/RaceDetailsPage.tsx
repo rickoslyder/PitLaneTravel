@@ -162,7 +162,8 @@ export function RaceDetailsPage({
   const guideSlug = guideSlugForRace({
     slug: race.slug,
     circuitName: race.circuit?.name,
-    season: race.season
+    season: race.season,
+    seriesSlug: race.series?.slug
   })
   const [activeTab, setActiveTab] = useState(() => {
     const tabFromUrl = initialTab || searchParams.get("tab")
@@ -414,6 +415,7 @@ export function RaceDetailsPage({
         slug={race.slug}
         season={race.season}
         circuitName={race.circuit?.name}
+        seriesSlug={race.series?.slug}
       />
 
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">

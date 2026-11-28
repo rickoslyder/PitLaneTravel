@@ -290,3 +290,24 @@ describe("fan tips keyed by circuit", () => {
     expect(html).toBe("")
   })
 })
+
+describe("fan tips series guard", () => {
+  it("keeps F1 circuit tips off MotoGP races at the same circuit", () => {
+    expect(
+      fanTipsForRace({
+        slug: "qatar-motogp-2027",
+        season: 2027,
+        circuitName: "Lusail International Circuit",
+        seriesSlug: "motogp"
+      })
+    ).toBeNull()
+    expect(
+      fanTipsForRace({
+        slug: "qatar-grand-prix-2027-f1-2027",
+        season: 2027,
+        circuitName: "Lusail International Circuit",
+        seriesSlug: "f1"
+      })
+    ).not.toBeNull()
+  })
+})

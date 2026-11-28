@@ -105,3 +105,24 @@ describe("Abu Dhabi guide", () => {
     expect(guide!.relatedRaces.some(slug => slug.includes("2025"))).toBe(false)
   })
 })
+
+describe("guideSlugForRace series guard", () => {
+  it("does not link the F1 guide from another series at the same circuit", () => {
+    expect(
+      guideSlugForRace({
+        slug: "abu-dhabi-other-2027",
+        circuitName: "Yas Marina Circuit",
+        season: 2027,
+        seriesSlug: "formula-e"
+      })
+    ).toBeNull()
+    expect(
+      guideSlugForRace({
+        slug: "abu-dhabi-grand-prix-2027-f1-2027",
+        circuitName: "Yas Marina Circuit",
+        season: 2027,
+        seriesSlug: "f1"
+      })
+    ).toBe("abu-dhabi-grand-prix-travel-guide")
+  })
+})

@@ -23,6 +23,8 @@ export type RaceGuideInput =
       slug?: string | null
       circuitName?: string | null
       season?: number | null
+      /** Series slug, e.g. "f1". The circuit guides are F1 guides. */
+      seriesSlug?: string | null
     }
   | null
   | undefined
@@ -31,7 +33,8 @@ export function guideSlugForRace(race: RaceGuideInput): string | null {
   if (!race) return null
   if (typeof race === "string") return RACE_SLUG_TO_GUIDE[race] ?? null
 
-  if (race.circuitName) {
+  const isF1 = !race.seriesSlug || race.seriesSlug === "f1"
+  if (isF1 && race.circuitName) {
     const guide = CIRCUIT_NAME_TO_GUIDE[race.circuitName]
     if (
       guide &&

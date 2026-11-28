@@ -75,9 +75,14 @@ export function fanTipsForRace(race: {
   slug?: string | null
   season?: number | null
   circuitName?: string | null
+  /** Series slug, e.g. "f1". The circuit boxes are F1 tips only. */
+  seriesSlug?: string | null
 }): FanTipsBox | null {
+  const isF1 = !race.seriesSlug || race.seriesSlug === "f1"
   const tips =
-    (race.circuitName ? FAN_TIPS_BY_CIRCUIT[race.circuitName] : undefined) ??
+    (isF1 && race.circuitName
+      ? FAN_TIPS_BY_CIRCUIT[race.circuitName]
+      : undefined) ??
     (race.slug ? FAN_TIPS_BY_RACE_SLUG[race.slug] : undefined)
   if (!tips) return null
   if (race.slug && race.slug === tips.raceSlug) return tips

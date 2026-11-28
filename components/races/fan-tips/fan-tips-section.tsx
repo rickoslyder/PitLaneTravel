@@ -12,13 +12,15 @@ const EXTERNAL_LINK_REL = "noopener noreferrer"
 export function FanTipsSection({
   slug,
   season,
-  circuitName
+  circuitName,
+  seriesSlug
 }: {
   slug?: string | null
   season?: number | null
   circuitName?: string | null
+  seriesSlug?: string | null
 }) {
-  const tips = fanTipsForRace({ slug, season, circuitName })
+  const tips = fanTipsForRace({ slug, season, circuitName, seriesSlug })
   if (!tips) return null
   return <FanTipsBoxView tips={tips} />
 }
