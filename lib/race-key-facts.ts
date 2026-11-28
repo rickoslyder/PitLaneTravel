@@ -50,6 +50,16 @@ function raceDates(race: RaceWithDetails): string {
   return formatRaceCalendarDate(race.date, undefined, timeZoneId)
 }
 
+function distinctLocation(
+  name: string | null | undefined,
+  location: string | null | undefined
+): string | null {
+  const trimmed = location?.trim()
+  if (!trimmed) return null
+  if (name && trimmed.toLowerCase() === name.trim().toLowerCase()) return null
+  return trimmed
+}
+
 export function raceKeyFacts(race: RaceWithDetails, now: Date): RaceKeyFacts {
   const finished = raceHasFinished(race, now)
   const entry = race.slug ? RACE_TICKET_STATUS[race.slug] : undefined
@@ -57,7 +67,7 @@ export function raceKeyFacts(race: RaceWithDetails, now: Date): RaceKeyFacts {
   return {
     dates: raceDates(race),
     circuit: race.circuit?.name ?? null,
-    location: race.circuit?.location ?? null,
+    location: distinctLocation(race.circuit?.name, race.circuit?.location),
     ticket:
       finished || !entry
         ? null

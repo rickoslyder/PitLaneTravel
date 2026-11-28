@@ -406,6 +406,7 @@ export function FlightSearch({
                 ] as [number, number]
               }
               airports={nearestAirports}
+              circuitName={race.circuit?.name}
             />
           </div>
 
