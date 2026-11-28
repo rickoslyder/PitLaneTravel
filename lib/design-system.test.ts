@@ -98,6 +98,34 @@ describe("design system", () => {
     }
   })
 
+  it("gives every public h1 the one title style", () => {
+    // PageIntro covers most pages. A raw h1 is only for a heading inside its
+    // own layout (hero, article header), at the same size and weight.
+    const override =
+      /[\s":](?:text-(?:xs|sm|base|lg|xl|\dxl|small|body|lead|h2|h3)|font-(?:medium|semibold|extrabold|black)|tracking-[a-z]+)(?=[\s"])/
+    let headings = 0
+    for (const file of publicSources) {
+      const tags = read(file).match(/<(?:motion\.)?h1\b[^>]*>/g) ?? []
+      for (const tag of tags) {
+        headings += 1
+        expect(tag, file).toMatch(/className="[^"]*\btext-h1\b/)
+        expect(tag, file).toMatch(/className="[^"]*\bfont-bold\b/)
+        expect(tag, file).not.toMatch(override)
+      }
+    }
+    expect(headings).toBeGreaterThan(0)
+  })
+
+  it("keeps markdown content from adding a second h1", () => {
+    for (const file of publicSources) {
+      const source = read(file)
+      if (!source.includes("<ReactMarkdown")) continue
+      expect(source, file).toMatch(
+        /(?:\.\.\.|components=\{)demotedMarkdownHeadings/
+      )
+    }
+  })
+
   it("adds no new raw hex colours", () => {
     const hex = /#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b/g
     for (const file of publicSources) {
