@@ -1,5 +1,6 @@
 import "@/app/global-styles"
 import { AccountNav } from "@/components/account-nav"
+import { PageContainer } from "@/components/design/page-intro"
 import { PublicShell } from "@/components/public-shell"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { planToolTrail } from "@/lib/breadcrumbs"
@@ -19,10 +20,10 @@ export async function ToolLayout({
 }) {
   return (
     <PublicShell>
-      <div className="mx-auto w-full max-w-screen-xl px-4 sm:px-6">
+      <PageContainer>
         <SiteBreadcrumb items={planToolTrail(href)} />
         {account ? <AccountNav /> : null}
-      </div>
+      </PageContainer>
       {children}
     </PublicShell>
   )

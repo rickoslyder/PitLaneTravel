@@ -1,20 +1,25 @@
 "use server"
 
+import { PageIntro } from "@/components/design/page-intro"
 import "@/styles/prose.css"
 
 import { EmailLink } from "@/components/email-link"
 
 export default async function PrivacyPage() {
   return (
-    <div className="container mx-auto px-4 py-20">
-      <div className="prose prose-gray dark:prose-invert mx-auto max-w-4xl">
-        <h1>Privacy Policy</h1>
-        <p className="lead">
-          At PitLane Travel, we take your privacy seriously. This policy
-          explains how we collect, use, and protect your personal information
-          when you use our F1 travel planning platform.
-        </p>
-
+    <div className="max-w-measure px-gutter py-section mx-auto w-full">
+      <PageIntro
+        className="py-0"
+        title="Privacy Policy"
+        lede={
+          <>
+            At PitLane Travel, we take your privacy seriously. This policy
+            explains how we collect, use, and protect your personal information
+            when you use our F1 travel planning platform.
+          </>
+        }
+      />
+      <div className="prose prose-gray dark:prose-invert mt-8 max-w-none">
         <div className="rounded-lg border-l-4 border-yellow-500 bg-yellow-50 p-4 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-200">
           <p className="font-semibold">
             Important Notice About Service Providers:

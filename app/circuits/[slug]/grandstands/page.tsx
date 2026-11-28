@@ -1,5 +1,6 @@
 import { cache } from "react"
 import { Metadata } from "next"
+import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { circuitsCrumb, homeCrumb } from "@/lib/breadcrumbs"
 import { notFound } from "next/navigation"
@@ -80,7 +81,7 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
   const fanNotes = circuitFanNotes(slug)
 
   return (
-    <div className="mx-auto min-w-0 max-w-7xl space-y-8 p-4 sm:p-8">
+    <PageContainer className="pb-section min-w-0 space-y-8">
       <SiteBreadcrumb
         items={[
           homeCrumb,
@@ -92,24 +93,27 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
         ]}
       />
 
-      <header className="space-y-2 border-b pb-4">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          Best grandstands at {circuit.name}
-        </h1>
-        <p className="text-muted-foreground">
-          {circuit.location}, {circuit.country} · {ranked.length} stands
-          compared
-        </p>
-        <GrandstandRaceGuideLink race={raceLink} />
-        {londonVenue && (
-          <p className="text-muted-foreground max-w-3xl text-sm">
-            {FORMULA_E_LONDON_VENUE_NOTE}
-          </p>
-        )}
-        {ranked.some(stand => stand.priceTier) ? (
-          <GrandstandPriceLegend />
-        ) : null}
-      </header>
+      <div className="border-b">
+        <PageIntro
+          title={<>Best grandstands at {circuit.name}</>}
+          lede={
+            <>
+              {circuit.location}, {circuit.country} · {ranked.length} stands
+              compared
+            </>
+          }
+        >
+          <GrandstandRaceGuideLink race={raceLink} />
+          {londonVenue && (
+            <p className="text-muted-foreground max-w-reading text-sm">
+              {FORMULA_E_LONDON_VENUE_NOTE}
+            </p>
+          )}
+          {ranked.some(stand => stand.priceTier) ? (
+            <GrandstandPriceLegend />
+          ) : null}
+        </PageIntro>
+      </div>
 
       <GrandstandTicketsCta race={raceLink} />
 
@@ -123,6 +127,6 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
           fanNotes={fanNotes}
         />
       </SeatingSyncProvider>
-    </div>
+    </PageContainer>
   )
 }

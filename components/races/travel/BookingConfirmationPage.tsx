@@ -88,7 +88,9 @@ export function BookingConfirmationPage({
   return (
     <Card className="mx-auto w-full max-w-4xl">
       <CardHeader>
-        <CardTitle>Booking Confirmation</CardTitle>
+        <h1 className="text-h1 text-foreground font-bold">
+          Booking Confirmation
+        </h1>
         {booking.bookingReference && (
           <p className="text-muted-foreground">
             Booking Reference: {booking.bookingReference}

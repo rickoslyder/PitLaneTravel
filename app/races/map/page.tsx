@@ -2,6 +2,7 @@
 
 import "@/app/global-styles"
 import { getRacesAction } from "@/actions/db/races-actions"
+import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { RaceTrail } from "@/components/races/race-trail"
 import { raceMapRaces } from "@/lib/race-map-races"
 import { raceMapTrail } from "@/lib/race-trail"
@@ -13,20 +14,20 @@ export default async function RacesMapPage() {
 
   return (
     <div className="space-y-6">
-      <div className="p-6">
+      <PageContainer>
         <RaceTrail items={raceMapTrail} />
-        <h1 className="text-3xl font-bold tracking-tight">Race Locations</h1>
-        <p className="text-muted-foreground">
-          Current and upcoming races on an interactive world map
-        </p>
-      </div>
+        <PageIntro
+          title="Race Locations"
+          lede="Current and upcoming races on an interactive world map"
+        />
+      </PageContainer>
 
       {isSuccess ? (
         <MapView races={mapRaces} />
       ) : (
-        <div className="px-6">
+        <PageContainer>
           <p className="text-destructive">Failed to load races</p>
-        </div>
+        </PageContainer>
       )}
     </div>
   )
