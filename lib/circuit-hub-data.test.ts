@@ -1,0 +1,407 @@
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
+import { describe, expect, it } from "vitest"
+import { CircuitHubView } from "@/components/circuits/circuit-hub-view"
+import type { SelectCircuit, SelectGrandstand } from "@/db/schema"
+import {
+  buildCircuitHub,
+  CIRCUIT_HUB_FAQ_QUESTIONS,
+  circuitHubSeo,
+  type CircuitHubInput,
+  type HubRaceInput
+} from "./circuit-hub-data"
+
+const NOW = new Date("2026-11-28T12:00:00.000Z")
+const STAMP = new Date("2026-01-01T00:00:00.000Z")
+
+function circuit(overrides: Partial<SelectCircuit> = {}): SelectCircuit {
+  return {
+    id: "circuit-1",
+    name: "Yas Marina Circuit",
+    location: "Yas Island",
+    country: "United Arab Emirates",
+    latitude: "24.4672000",
+    longitude: "54.6031000",
+    imageUrl: null,
+    trackMapUrl: null,
+    timezoneId: "Asia/Dubai",
+    timezoneName: null,
+    openf1Key: null,
+    openf1ShortName: null,
+    websiteUrl: "https://www.yasmarinacircuit.com/",
+    createdAt: STAMP,
+    updatedAt: STAMP,
+    ...overrides
+  }
+}
+
+function race(overrides: Partial<HubRaceInput> = {}): HubRaceInput {
+  return {
+    id: "race-2027",
+    name: "Abu Dhabi Grand Prix 2027",
+    slug: "abu-dhabi-grand-prix-2027-f1-2027",
+    season: 2027,
+    date: "2027-12-05T00:00:00.000Z",
+    weekend_start: "2027-12-03T00:00:00.000Z",
+    weekend_end: "2027-12-05T00:00:00.000Z",
+    status: "upcoming",
+    is_sprint_weekend: false,
+    series: { slug: "f1", name: "Formula 1" },
+    ...overrides
+  }
+}
+
+function stand(): SelectGrandstand {
+  return {
+    id: "stand-1",
+    circuitId: "circuit-1",
+    name: "Main Grandstand",
+    slug: "main-grandstand",
+    description: null,
+    viewRating: 4,
+    covered: true,
+    hasBigScreen: false,
+    priceTier: "mid",
+    typicalPrice: null,
+    priceCurrency: "GBP",
+    bestFor: "Pit lane",
+    pros: null,
+    cons: null,
+    viewsOf: null,
+    sunExposure: "shaded",
+    imageUrl: null,
+    createdAt: STAMP,
+    updatedAt: STAMP
+  }
+}
+
+function airport(): CircuitHubInput["locations"][number] {
+  return {
+    id: "airport-1",
+    circuitId: "circuit-1",
+    type: "airport",
+    name: "Zayed International Airport",
+    description: "Airport code: AUH",
+    address: null,
+    placeId: null,
+    latitude: "24.4330000",
+    longitude: "54.6511000",
+    distanceFromCircuit: "8.00",
+    transferTime: "About 15 minutes",
+    airportCode: "AUH",
+    timezone: null,
+    createdAt: STAMP,
+    updatedAt: STAMP
+  }
+}
+
+const TRANSPORT: CircuitHubInput["transport"] = [
+  {
+    id: "t-public",
+    type: "public_transport",
+    name: "public_transport",
+    description: JSON.stringify({
+      options: ["Buses run to Yas Island."]
+    })
+  },
+  {
+    id: "t-parking",
+    type: "parking",
+    name: "parking",
+    description: "Parking must be booked in advance."
+  },
+  { id: "t-broken", type: "taxi", name: "taxi", description: '["raw"]' }
+]
+
+function input(overrides: Partial<CircuitHubInput> = {}): CircuitHubInput {
+  return {
+    circuit: circuit(),
+    races: [race()],
+    grandstands: [stand()],
+    locations: [airport()],
+    transport: TRANSPORT,
+    now: NOW,
+    ...overrides
+  }
+}
+
+function bare(): CircuitHubInput {
+  return input({
+    circuit: circuit({
+      name: "Example Circuit",
+      latitude: "0",
+      longitude: "0",
+      websiteUrl: null
+    }),
+    races: [],
+    grandstands: [],
+    locations: [],
+    transport: []
+  })
+}
+
+function render(value: CircuitHubInput) {
+  const hub = buildCircuitHub(value)
+  const html = renderToStaticMarkup(createElement(CircuitHubView, { hub }))
+  return { hub, html }
+}
+
+function decode(value: string): string {
+  return value
+    .replace(/&quot;/g, '"')
+    .replace(/&#x27;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+}
+
+function jsonLd(html: string): Array<Record<string, any>> {
+  return [
+    ...html.matchAll(
+      /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g
+    )
+  ].map(match => JSON.parse(match[1]))
+}
+
+const matches = (html: string, pattern: RegExp) =>
+  [...html.matchAll(pattern)].map(match => match[1])
+
+describe("circuit hub with data", () => {
+  const { hub, html } = render(input())
+
+  it("renders every section with data, in the agreed order, under stable ids", () => {
+    const ids = [
+      "key-facts",
+      "races",
+      "tickets",
+      "seating",
+      "getting-there",
+      "getting-around",
+      "fan-tips",
+      "know-before-you-go",
+      "faq",
+      "sources"
+    ]
+    expect(hub.sections.map(section => section.id)).toEqual(ids)
+    expect(matches(html, /<h2 id="([^"]+)"/g)).toEqual(ids)
+    expect(matches(html, /<section aria-labelledby="([^"]+)"/g)).toEqual([
+      "hero",
+      ...ids
+    ])
+    expect(matches(html, /<h3 id="([^"]+)"/g)).toEqual([
+      "grandstands",
+      "airports",
+      "transfers",
+      "public-transport",
+      "parking",
+      "leaving",
+      "what-to-bring"
+    ])
+    expect(matches(html, /<h1 id="([^"]+)"/g)).toEqual(["hero"])
+    expect(html.match(/<h1\b/g)).toHaveLength(1)
+  })
+
+  it("links only rendered ids from the page and keeps ids unique", () => {
+    const ids = matches(html, /\sid="([^"]+)"/g)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const target of matches(html, /href="#([^"]+)"/g)) {
+      expect(ids).toContain(target)
+    }
+  })
+
+  it("answers the key facts from the rows, with a dated ticket status", () => {
+    expect(hub.keyFacts.map(fact => fact.term)).toEqual([
+      "Next race",
+      "Tickets",
+      "Official seller",
+      "Nearest airport",
+      "Getting there"
+    ])
+    expect(html).toContain('href="/races/abu-dhabi-grand-prix-2027-f1-2027"')
+    expect(html).toMatch(/checked \d{1,2} \w+ 2026/)
+    expect(hub.keyFacts[3].text).toBe(
+      "Zayed International Airport (AUH), 8 km from the circuit"
+    )
+    expect(hub.keyFacts[4].text).toBe(
+      "From Zayed International Airport (AUH): About 15 minutes."
+    )
+  })
+
+  it("keeps FAQ JSON-LD character-identical to the visible text", () => {
+    const page = jsonLd(html).find(data => data["@type"] === "FAQPage")!
+    const structured = page.mainEntity.map((entry: any) => [
+      entry.name,
+      entry.acceptedAnswer.text
+    ])
+    const questions = matches(html, /<dt class="font-semibold">(.*?)<\/dt>/g)
+    const answers = matches(html, /<p data-faq-answer="">(.*?)<\/p>/g)
+    const visible = questions.map((question, index) => [
+      decode(question),
+      decode(answers[index])
+    ])
+    expect(visible).toHaveLength(hub.faqs.length)
+    expect(structured).toEqual(visible)
+    expect(hub.faqs.map(faq => faq.question)).toEqual([
+      CIRCUIT_HUB_FAQ_QUESTIONS.carFree,
+      CIRCUIT_HUB_FAQ_QUESTIONS.leaving,
+      CIRCUIT_HUB_FAQ_QUESTIONS.tickets,
+      CIRCUIT_HUB_FAQ_QUESTIONS.bag,
+      CIRCUIT_HUB_FAQ_QUESTIONS.parking
+    ])
+  })
+
+  it("emits breadcrumb, place, lists and FAQ structured data", () => {
+    const data = jsonLd(html)
+    expect(data.map(entry => entry["@type"])).toEqual([
+      "BreadcrumbList",
+      "Place",
+      "ItemList",
+      "ItemList",
+      "FAQPage"
+    ])
+    expect(data[0].itemListElement.map((item: any) => item.name)).toEqual([
+      "Home",
+      "Circuits",
+      "Yas Marina Circuit"
+    ])
+    expect(data[1].address).toEqual({
+      "@type": "PostalAddress",
+      addressLocality: "Yas Island",
+      addressCountry: "United Arab Emirates"
+    })
+    expect(data[3].itemListElement[0].url).toMatch(
+      /\/circuits\/yas-marina-circuit\/grandstands#grandstand-main-grandstand$/
+    )
+  })
+
+  it("prints no raw keys, JSON, citation marks or unsafe links", () => {
+    const text = html.replace(/<script[\s\S]*?<\/script>/g, "")
+    expect(text).not.toMatch(/public_transport|\{&quot;|\[&quot;/)
+    expect(text).not.toContain("Airport code")
+    expect(text).not.toMatch(/\[L?\d+\]/)
+    expect(text).not.toMatch(/coming soon|\/go\/|\/api\/redirect/i)
+    for (const href of matches(text, /<a [^>]*href="([^"]+)"/g)) {
+      expect(href).toMatch(/^(https:\/\/|\/|#)/)
+    }
+    for (const source of hub.sources) {
+      expect(source.url).toMatch(/^https:\/\//)
+    }
+  })
+
+  it("describes the page from its data", () => {
+    const seo = circuitHubSeo(hub)
+    expect(seo.title).toBe(
+      "Yas Marina Circuit: race dates, ticket status and where to sit | PitLane Travel"
+    )
+    expect(seo.description).toContain("Next: Abu Dhabi Grand Prix 2027,")
+  })
+})
+
+describe("circuit hub without data", () => {
+  it("renders the hero alone: no headings, stubs, nav or FAQ markup", () => {
+    const { hub, html } = render(bare())
+    expect(hub.sections).toEqual([])
+    expect(html.match(/<h1\b/g)).toHaveLength(1)
+    expect(html).not.toMatch(/<h2|<h3|On this page|<img|coming soon/i)
+    expect(jsonLd(html).map(data => data["@type"])).toEqual([
+      "BreadcrumbList",
+      "Place"
+    ])
+    expect(jsonLd(html)[1].geo).toBeUndefined()
+  })
+
+  it("renders only the subsections that have rows", () => {
+    const { html } = render({ ...bare(), locations: [airport()] })
+    expect(matches(html, /<h2 id="([^"]+)"/g)).toEqual([
+      "key-facts",
+      "getting-there"
+    ])
+    expect(matches(html, /<h3 id="([^"]+)"/g)).toEqual([
+      "airports",
+      "transfers"
+    ])
+  })
+})
+
+describe("circuit hub transport", () => {
+  it("leaves out quoted prices, which carry no check date", () => {
+    const { html } = render({
+      ...bare(),
+      transport: [
+        {
+          id: "t-priced",
+          type: "shuttle",
+          name: "shuttle",
+          description: "Shuttles cost AED 20.",
+          options: ["Buses leave from the mall.", "A day pass is €15."]
+        }
+      ]
+    })
+    expect(html).toContain("Buses leave from the mall.")
+    expect(html).not.toMatch(/AED 20|€15/)
+  })
+})
+
+describe("circuit hub races", () => {
+  it("lists every series soonest first and leaves out cancelled races", () => {
+    const { hub } = render(
+      input({
+        races: [
+          race(),
+          race({
+            id: "wec",
+            name: "Example 8 Hours",
+            slug: "example-8-hours-wec-2027",
+            date: "2027-03-01T00:00:00.000Z",
+            weekend_start: null,
+            weekend_end: null,
+            series: { slug: "wec", name: "WEC" }
+          }),
+          race({ id: "off", slug: "cancelled-race", status: "cancelled" }),
+          race({
+            id: "done",
+            name: "Earlier Race",
+            slug: "earlier-race-2026",
+            season: 2026,
+            date: "2026-03-01T00:00:00.000Z",
+            weekend_start: null,
+            weekend_end: null,
+            status: "completed"
+          })
+        ]
+      })
+    )
+    expect(hub.upcomingRaces.map(entry => entry.id)).toEqual([
+      "wec",
+      "race-2027"
+    ])
+    expect(hub.finishedRaces.map(entry => entry.title)).toEqual([
+      "Earlier Race 2026"
+    ])
+    expect(hub.hero.nextRaces.map(entry => entry.id)).toEqual([
+      "wec",
+      "race-2027"
+    ])
+    expect(hub.seating?.formulaOneNote).toBe(true)
+  })
+})
+
+describe("circuit hub photograph", () => {
+  it("stays hidden when no credit is recorded for the stored image", () => {
+    const { hub, html } = render(
+      input({ circuit: circuit({ imageUrl: "https://example.com/yas.jpg" }) })
+    )
+    expect(hub.hero.image).toBeNull()
+    expect(html).not.toContain("<img")
+  })
+
+  it("shows a credited image with the credit beside it", () => {
+    const { html } = render(
+      input({
+        circuit: circuit({ imageUrl: "/images/race-cards/formula-e-car.webp" })
+      })
+    )
+    expect(html).toContain("<figcaption")
+    expect(html).toContain("Photo: Morio")
+  })
+})
