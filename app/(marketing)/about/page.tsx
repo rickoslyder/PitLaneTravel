@@ -84,8 +84,12 @@ export default async function AboutPage() {
           <Card className="text-center">
             <CardContent className="pt-6">
               <Flag className="text-foreground mx-auto mb-4 size-8" />
-              <h3 className="mb-2 text-xl font-semibold">{copy.aboutBudget.title}</h3>
-              <p className="text-muted-foreground">{copy.aboutBudget.description}</p>
+              <h3 className="mb-2 text-xl font-semibold">
+                {copy.aboutBudget.title}
+              </h3>
+              <p className="text-muted-foreground">
+                {copy.aboutBudget.description}
+              </p>
             </CardContent>
           </Card>
         </div>
@@ -132,7 +136,7 @@ export default async function AboutPage() {
       </div>
 
       {/* CTA Section */}
-      <div className="rounded-lg bg-gradient-to-r from-gray-50 to-white p-8 text-center dark:from-gray-800 dark:to-gray-900">
+      <div className="bg-muted rounded-lg p-8 text-center">
         <h2 className="mb-4 text-2xl font-bold">Ready to go?</h2>
         <div className="flex justify-center gap-4">
           <Link href="/races">

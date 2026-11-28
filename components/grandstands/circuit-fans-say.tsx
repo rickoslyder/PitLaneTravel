@@ -31,7 +31,7 @@ export function FanSayLines({
   if (lines.length === 0) return null
   return (
     <div data-fans-say="" className="min-w-0 border-t pt-4 text-sm">
-      <p className="text-muted-foreground text-[0.6875rem] font-medium uppercase tracking-[0.08em]">
+      <p className="text-muted-foreground text-xs font-medium uppercase tracking-[0.08em]">
         Fans say
       </p>
       <ul className="mt-2 space-y-3 leading-relaxed">

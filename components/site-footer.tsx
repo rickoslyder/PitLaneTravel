@@ -12,7 +12,7 @@ export function SiteFooter({
   const copy = brandCopy(packagesLive)
   return (
     <footer className="border-t">
-      <div className="mx-auto max-w-screen-2xl space-y-8 px-4 py-16">
+      <div className="max-w-page px-gutter mx-auto space-y-8 py-16">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
           <div>
             <h3 className="text-lg font-semibold">About {brand.name}</h3>

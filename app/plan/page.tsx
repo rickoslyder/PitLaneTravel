@@ -1,6 +1,7 @@
 import { Metadata } from "next"
 import Link from "next/link"
 import { AccountToolLinks } from "@/components/account-tool-links"
+import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { homeCrumb, planCrumb } from "@/lib/breadcrumbs"
 import { getPackagesAvailability } from "@/lib/packages-availability"
@@ -59,28 +60,30 @@ export default async function PlanPage() {
   const signedInTools = accountNav.filter(item => item.href !== "/bookings")
 
   return (
-    <div className="mx-auto w-full max-w-screen-xl px-4 pb-16 sm:px-6">
+    <PageContainer className="pb-section">
       <SiteBreadcrumb items={[homeCrumb, planCrumb]} />
-      <header className="max-w-3xl space-y-3 py-6">
-        <h1 className="text-4xl font-bold tracking-tight">Plan your trip</h1>
-        <p className="text-muted-foreground text-lg">
-          Getting there, where to stay and getting around are on each{" "}
-          <Link href="/circuits" className="text-foreground underline">
-            circuit page
-          </Link>
-          . These tools help you choose a race and keep your plans together.
-        </p>
-      </header>
+      <PageIntro
+        title="Plan your trip"
+        lede={
+          <>
+            Getting there, where to stay and getting around are on each{" "}
+            <Link href="/circuits" className="text-foreground underline">
+              circuit page
+            </Link>
+            . These tools help you choose a race and keep your plans together.
+          </>
+        }
+      />
 
       <section aria-labelledby="plan-choose" className="space-y-4 py-4">
-        <h2 id="plan-choose" className="text-2xl font-semibold tracking-tight">
+        <h2 id="plan-choose" className="text-h2 font-semibold">
           Choose a race
         </h2>
         <ToolList items={tools} />
       </section>
 
       <section aria-labelledby="plan-account" className="space-y-4 py-4">
-        <h2 id="plan-account" className="text-2xl font-semibold tracking-tight">
+        <h2 id="plan-account" className="text-h2 font-semibold">
           Your trips
         </h2>
         <AccountToolLinks
@@ -90,6 +93,6 @@ export default async function PlanPage() {
           }))}
         />
       </section>
-    </div>
+    </PageContainer>
   )
 }

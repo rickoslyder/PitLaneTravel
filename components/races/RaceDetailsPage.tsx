@@ -427,7 +427,7 @@ export function RaceDetailsPage({
           onValueChange={handleTabChange}
           className="min-w-0 space-y-6 sm:space-y-8"
         >
-          <div className="sticky top-[3.5rem] z-50 min-w-0">
+          <div className="sticky top-[var(--site-header-height)] z-40 min-w-0">
             <div
               className={cn(
                 "bg-background/95 supports-[backdrop-filter]:bg-background/60 -mx-4 border-b backdrop-blur-md transition-shadow duration-200 sm:-mx-6 lg:-mx-8",

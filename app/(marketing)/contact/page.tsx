@@ -46,7 +46,7 @@ export default async function ContactPage() {
                 </div>
               </div>
 
-              <div className="mt-8 rounded-lg bg-gray-50 p-4 dark:bg-gray-900">
+              <div className="bg-muted mt-8 rounded-lg p-4">
                 <h3 className="mb-2 font-medium">Response Time</h3>
                 <p className="text-muted-foreground text-sm">
                   We typically respond within 24 hours during business days.

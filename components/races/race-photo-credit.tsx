@@ -19,7 +19,7 @@ export function RacePhotoCredit({
         "race-photo-credit",
         visuallyHidden
           ? "sr-only"
-          : "bg-[#1c1916] px-2 py-1 text-[11px] leading-4 text-[#f6f1ea]"
+          : "bg-[#1c1916] px-2 py-1 text-xs text-[#f6f1ea]"
       )}
       data-race-photo-credit=""
     >

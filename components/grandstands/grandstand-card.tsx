@@ -36,7 +36,7 @@ function Fact({
     <>
       <dt
         data-fact={fact}
-        className="text-muted-foreground text-[0.6875rem] font-medium uppercase tracking-[0.08em]"
+        className="text-muted-foreground text-xs font-medium uppercase tracking-[0.08em]"
       >
         {label}
       </dt>
@@ -137,7 +137,7 @@ export function GrandstandCard({
             <div className="min-w-0">
               {pros.length > 0 ? (
                 <>
-                  <p className="text-muted-foreground text-[0.6875rem] font-medium uppercase tracking-[0.08em]">
+                  <p className="text-muted-foreground text-xs font-medium uppercase tracking-[0.08em]">
                     Pros
                   </p>
                   <ul className="mt-2 space-y-1.5">
@@ -157,7 +157,7 @@ export function GrandstandCard({
             <div className="min-w-0">
               {cons.length > 0 ? (
                 <>
-                  <p className="text-muted-foreground text-[0.6875rem] font-medium uppercase tracking-[0.08em]">
+                  <p className="text-muted-foreground text-xs font-medium uppercase tracking-[0.08em]">
                     Cons
                   </p>
                   <ul className="mt-2 space-y-1.5">

@@ -165,7 +165,7 @@ export default async function HelpPage() {
         </div>
       </div>
 
-      <div className="rounded-lg bg-gradient-to-r from-gray-50 to-white p-8 text-center dark:from-gray-800 dark:to-gray-900">
+      <div className="bg-muted rounded-lg p-8 text-center">
         <h2 className="mb-4 text-2xl font-bold">Still have a question?</h2>
         <p className="text-muted-foreground mx-auto mb-6 max-w-2xl">
           {copy.helpClosing}
