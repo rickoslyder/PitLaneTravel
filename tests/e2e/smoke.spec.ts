@@ -57,7 +57,7 @@ test.describe("production smoke", () => {
     await expect(
       page.getByRole("heading", { name: E2E_RACE_NAME, exact: true })
     ).toBeVisible()
-    await expect(page.getByText("E2E Fixture City")).toBeVisible()
+    await expect(page.getByText("E2E Fixture City").first()).toBeVisible()
   })
 
   test("race page does not scroll sideways at 375 or 768", async ({ page }) => {

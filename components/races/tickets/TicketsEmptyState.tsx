@@ -2,6 +2,7 @@ import React from "react"
 import Link from "next/link"
 import { Ticket } from "lucide-react"
 import { Button } from "@/components/ui/button"
+import type { RaceKeyFactsTicket } from "@/lib/race-key-facts"
 import {
   EMPTY_TICKETS_BUTTON_HREF,
   EMPTY_TICKETS_BUTTON_LABEL,
@@ -35,12 +36,14 @@ export function TicketsEmptyState({
   raceName,
   officialTicketUrl,
   officialLinkLabel,
-  officialLinkNote
+  officialLinkNote,
+  ticket
 }: {
   raceName: string
   officialTicketUrl?: string | null
   officialLinkLabel?: string | null
   officialLinkNote?: string | null
+  ticket?: RaceKeyFactsTicket | null
 }) {
   return (
     <div className="flex min-h-[280px] flex-col items-center justify-center space-y-4 rounded-lg border border-dashed p-8 text-center">
@@ -48,7 +51,13 @@ export function TicketsEmptyState({
         <Ticket className="text-muted-foreground size-6" aria-hidden="true" />
       </div>
       <p className="text-muted-foreground max-w-md text-sm leading-6">
-        {emptyTicketsMessage(raceName)}
+        {ticket ? (
+          <>
+            {ticket.label} ({ticket.checkedOnLabel})
+          </>
+        ) : (
+          emptyTicketsMessage(raceName)
+        )}
       </p>
       {officialTicketUrl && officialLinkLabel && officialLinkNote ? (
         <OfficialTicketLink

@@ -254,8 +254,8 @@ test.describe("catalogue matrix", () => {
       await test.step(`shared-circuit:${slug}`, async () => {
         const response = await page.goto(`/races/${slug}`)
         await assertSuccessWithoutErrorShell(page, response, slug)
-        await expect(page.getByText(E2E_CIRCUIT_LOCATION)).toBeVisible()
-        await expect(page.getByText(E2E_CIRCUIT_COUNTRY)).toBeVisible()
+        await expect(page.getByText(E2E_CIRCUIT_LOCATION).first()).toBeVisible()
+        await expect(page.getByText(E2E_CIRCUIT_COUNTRY).first()).toBeVisible()
       })
     }
   })

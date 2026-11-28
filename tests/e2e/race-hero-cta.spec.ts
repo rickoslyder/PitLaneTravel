@@ -179,9 +179,9 @@ test.describe("race hero CTAs", () => {
     await expectOneCanonical(page)
     await expectNoForbiddenCopy(page)
     await expect(
-      page.getByText(
-        "Tickets aren't listed yet. Check back closer to race weekend."
-      )
+      page
+        .locator("[data-race-key-facts]")
+        .getByText("On sale (checked 28 November 2026).", { exact: false })
     ).toBeVisible()
 
     await page
@@ -198,7 +198,7 @@ test.describe("race hero CTAs", () => {
     await expectOneCanonical(page)
     await page.getByRole("tab", { name: "Tickets" }).click()
     await expect(page.locator("#tab-content")).toContainText(
-      "Tickets aren't listed yet. Check back closer to race weekend."
+      "On sale (checked 28 November 2026)"
     )
     await expectOneCanonical(page)
   })
