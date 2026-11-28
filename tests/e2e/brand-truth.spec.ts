@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { brand, brandCopy } from "@/config/brand"
@@ -41,7 +41,6 @@ const competingSpellings = ["Pit Lane Travel", "Pitlane Travel", "Pit-Lane Trave
 const staleF1Companion = "Your F1 Travel Companion"
 
 const legacyExceptionFiles = [
-  "components/Footer.tsx",
   "logos/PitLaneTravelLogo.tsx",
   "emails/confirmation-email.tsx",
   "app/races/metadata.ts",
@@ -285,7 +284,6 @@ describe("PLT-008 brand truth", () => {
       const thisSpec = readSource("tests/e2e/brand-truth.spec.ts")
       expect(thisSpec).not.toMatch(/from ["']node:fs\/promises["']/)
       expect(legacyExceptionFiles).toEqual([
-        "components/Footer.tsx",
         "logos/PitLaneTravelLogo.tsx",
         "emails/confirmation-email.tsx",
         "app/races/metadata.ts",
@@ -303,10 +301,9 @@ describe("#23 Go like you've been before copy", () => {
     expect(brand.tagline).toBe("Go like you've been before.")
   })
 
-  it("renders the tagline from the legacy footer", () => {
-    const footer = readSource("components/Footer.tsx")
-    expect(footer).toContain("{brand.tagline}")
-    expect(footer).not.toContain("Your ultimate motorsport travel companion")
+  it("renders the tagline from the header and drops the unused legacy footer", () => {
+    expect(existsSync(path.join(process.cwd(), "components/Footer.tsx"))).toBe(false)
+    expect(readSource("components/header.tsx")).toContain("{brand.tagline}")
   })
 
   it("ships the hero headline, calendar label, and the first two strips", () => {
@@ -440,7 +437,6 @@ describe("#23 Go like you've been before copy", () => {
       "components/header.tsx",
       "app/(marketing)/layout.tsx",
       "app/not-found.tsx",
-      "components/Footer.tsx",
       "app/_components/not-found-content.tsx",
       "components/landing/hero.tsx",
       "components/landing/features.tsx",
