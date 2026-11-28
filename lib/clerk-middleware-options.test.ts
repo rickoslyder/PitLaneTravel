@@ -125,8 +125,11 @@ describe("clerkMiddlewareNetworklessOptions", () => {
     expect(middlewareSource).not.toMatch(/PLAYWRIGHT/)
     expect(middlewareSource).toMatch(/presentedClerkCredentials/)
     expect(middlewareSource).toMatch(/clerkAuthFailureFallback/)
-    expect(middlewareSource).toMatch(/try\s*\{/)
-    expect(middlewareSource).toMatch(/catch\s*\(/)
+    expect(middlewareSource).toMatch(/\.then\s*\(/)
+    expect(middlewareSource).toMatch(/\.catch\s*\(/)
+    expect(middlewareSource).not.toMatch(
+      /export default async function middleware/
+    )
   })
 })
 

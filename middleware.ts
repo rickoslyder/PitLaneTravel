@@ -73,10 +73,7 @@ function signedOutAfterClerkFailure(req: NextRequest) {
   return continueWithPathname(req)
 }
 
-export default async function middleware(
-  req: NextRequest,
-  event: NextFetchEvent
-) {
+export default function middleware(req: NextRequest, event: NextFetchEvent) {
   if (
     shouldSkipClerkHandshake({
       method: req.method,
@@ -94,18 +91,19 @@ export default async function middleware(
     req.headers.get("authorization")
   )
 
-  try {
-    const res = await clerk(req, event)
-    if (hasCredentials && res && res.status >= 500) {
-      return signedOutAfterClerkFailure(req)
-    }
-    return res
-  } catch (error) {
-    if (hasCredentials) {
-      return signedOutAfterClerkFailure(req)
-    }
-    throw error
-  }
+  return Promise.resolve(clerk(req, event))
+    .then(res => {
+      if (hasCredentials && res && res.status >= 500) {
+        return signedOutAfterClerkFailure(req)
+      }
+      return res
+    })
+    .catch(error => {
+      if (hasCredentials) {
+        return signedOutAfterClerkFailure(req)
+      }
+      throw error
+    })
 }
 
 // Keep the matcher pattern for static assets
