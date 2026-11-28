@@ -1102,3 +1102,62 @@ test.describe("site shell", () => {
     }
   })
 })
+
+test.describe("circuit hub", () => {
+  const hub = "/circuits/synthetic-e2e-circuit"
+
+  test("server HTML holds one h1 and the linked sections", async ({
+    request
+  }) => {
+    const response = await request.get(hub)
+    expect(response.ok()).toBeTruthy()
+    const html = await response.text()
+    expect(html.match(/<h1\b/g)).toHaveLength(1)
+    for (const id of ["races", "seating"]) {
+      expect(html).toContain(`aria-labelledby="${id}"`)
+      expect(html).toContain(`<h2 id="${id}"`)
+    }
+    expect(html).toContain(`href="/races/${E2E_RACE_SLUG}"`)
+    expect(html).toContain(`href="${hub}/grandstands"`)
+  })
+
+  test("headings, section links and phone layout", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await expectOneMain(page, hub)
+    await expectSequentialHeadings(page, hub)
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Synthetic E2E Circuit" })
+    ).toBeVisible()
+
+    const targets = await page
+      .locator('nav[aria-label="On this page"] a')
+      .evaluateAll(links => links.map(link => link.getAttribute("href") ?? ""))
+    expect(targets.length).toBeGreaterThan(0)
+    for (const target of targets) {
+      await expect(page.locator(target), target).toHaveCount(1)
+    }
+
+    const crumb = await page
+      .locator("[data-site-breadcrumb]")
+      .first()
+      .boundingBox()
+    expect(crumb!.x).toBeGreaterThanOrEqual(12)
+    const overflow = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth
+    )
+    expect(overflow).toBeLessThanOrEqual(0)
+  })
+
+  test("the index and the race key facts link to the hub", async ({ page }) => {
+    for (const path of ["/circuits", `/races/${E2E_RACE_SLUG}`]) {
+      const response = await page.goto(path)
+      expect(response?.ok(), path).toBeTruthy()
+      await expect(
+        page.locator(`main a[href="${hub}"]`).first(),
+        path
+      ).toBeVisible()
+    }
+  })
+})
