@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { afterEach, describe, expect, it, vi } from "vitest"
 import { subscribeToNewsletter } from "@/actions/newsletter-actions"
@@ -18,8 +18,7 @@ function combinedSource(relativePaths: string[]): string {
 const remainingPublicSurfaceFiles = [
   "app/packages/page.tsx",
   "app/circuits/grandstands/page.tsx",
-  "components/races/travel/FlightSearch.tsx",
-  "components/races/travel/FlightSearchForm.tsx"
+  "components/races/travel/FlightSearch.tsx"
 ]
 
 const fiveSeriesPatterns: Array<{ label: string; pattern: RegExp }> = [
@@ -100,13 +99,11 @@ describe("PLT-006 public marketing truth", () => {
       expect(remainingPublicSurfaceFiles).toEqual([
         "app/packages/page.tsx",
         "app/circuits/grandstands/page.tsx",
-        "components/races/travel/FlightSearch.tsx",
-        "components/races/travel/FlightSearchForm.tsx"
+        "components/races/travel/FlightSearch.tsx"
       ])
       expect(remaining).toContain("/* app/packages/page.tsx */")
       expect(remaining).toContain("/* app/circuits/grandstands/page.tsx */")
       expect(remaining).toContain("/* components/races/travel/FlightSearch.tsx */")
-      expect(remaining).toContain("/* components/races/travel/FlightSearchForm.tsx */")
     })
 
     it("packages cannot fetch or render inventory or prices", () => {
@@ -133,12 +130,10 @@ describe("PLT-006 public marketing truth", () => {
       const flightSearch = readPublicSource(
         "components/races/travel/FlightSearch.tsx"
       )
-      const flightSearchForm = readPublicSource(
-        "components/races/travel/FlightSearchForm.tsx"
-      )
-
       expect(flightSearch).toMatch(/provider/i)
-      expect(flightSearchForm).toMatch(/organizer/i)
+      expect(
+        existsSync(path.join(root, "components/races/travel/FlightSearchForm.tsx"))
+      ).toBe(false)
     })
   })
 
