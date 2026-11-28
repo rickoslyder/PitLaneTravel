@@ -28,7 +28,7 @@ const PAGES = [
       "What you can bring to the Abu Dhabi Grand Prix: Yas Marina banned items, bags and cameras",
     crumb: "What to bring",
     sentence:
-      "That ban doesn't name phones, and the organiser's conditions of entry (January 2025 edition) allow mobile phones and permit recordings for private, non-commercial use only.",
+      "That ban didn't name phones, and the organiser's conditions of entry (January 2025 edition) allowed mobile phones and permitted recordings for private, non-commercial use only.",
     affiliate: "https://f1.pxf.io/5kEv72"
   }
 ] as const
