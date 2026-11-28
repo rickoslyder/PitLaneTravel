@@ -116,6 +116,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return [
       ...staticRoutes,
       ...guideRoutes,
+      { url: `${BASE_URL}/series`, changeFrequency: "weekly", priority: 0.9 },
       ...series.map(s => ({
         url: `${BASE_URL}/series/${s.slug}`,
         changeFrequency: "weekly" as const,
