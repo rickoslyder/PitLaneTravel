@@ -262,6 +262,8 @@ export interface RaceWithDetails extends RaceWithCircuitAndSeries {
     }
   >
   podium_results?: PodiumResult[]
+  /** Set when the race's circuit has a public hub page. */
+  circuit_hub_path?: string | null
   availability?: "available" | "sold_out" | "low_stock" | "pending"
 }
 

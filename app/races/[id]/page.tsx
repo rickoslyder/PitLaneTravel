@@ -7,7 +7,10 @@ import {
   getRaceByIdAction,
   getRaceBySlugAction
 } from "@/actions/db/races-actions"
-import { getCircuitWithDetailsAction } from "@/actions/db/circuits-actions"
+import {
+  getCircuitWithDetailsAction,
+  getHubCircuitsAction
+} from "@/actions/db/circuits-actions"
 import { getGrandstandsByCircuitAction } from "@/actions/db/grandstands-actions"
 import { getUserTripForRaceAction } from "@/actions/db/trips-actions"
 import { notFound } from "next/navigation"
@@ -33,6 +36,7 @@ import {
 } from "@/lib/site-metadata"
 import { raceHasTicketListingsAction } from "@/actions/db/ticket-listing-actions"
 import { grandstandHrefForRace } from "@/lib/circuit-race-links"
+import { circuitHubPath } from "@/lib/circuit-hubs"
 import { raceCardImage } from "@/lib/race-series-image"
 import {
   RACE_HERO_LCP_PRELOAD_MEDIA,
@@ -240,7 +244,8 @@ async function RaceDetailsLoaded({
     coverageResult,
     tripResult,
     hasTicketListings,
-    grandstandsResult
+    grandstandsResult,
+    hubCircuitsResult
   ] = await Promise.all([
     getRaceHistoryAction(raceRow.id),
     getPublicCoverageSummariesAction([raceRow.id]),
@@ -248,7 +253,8 @@ async function RaceDetailsLoaded({
       ? getUserTripForRaceAction(userId, raceRow.id)
       : Promise.resolve(null),
     raceHasTicketListingsAction(raceRow.id),
-    getGrandstandsByCircuitAction(circuitData.id)
+    getGrandstandsByCircuitAction(circuitData.id),
+    getHubCircuitsAction()
   ])
   const coverage = coverageResult.isSuccess
     ? (coverageResult.data[0] ?? null)
@@ -263,6 +269,11 @@ async function RaceDetailsLoaded({
   const raceWithDetails: RaceWithDetails = {
     ...raceRow,
     status: raceRow.status,
+    circuit_hub_path:
+      hubCircuitsResult.isSuccess &&
+      hubCircuitsResult.data.some(hub => hub.id === circuitData.id)
+        ? circuitHubPath(circuitData.name)
+        : null,
     circuit: circuitData
       ? {
           id: circuitData.id,
