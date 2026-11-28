@@ -126,6 +126,10 @@ export function TripHeader({
         >
           {isEditing ? (
             <div className="space-y-2">
+              {/* The title is an input while editing; keep the page heading. */}
+              <h1 className="text-h1 text-foreground sr-only font-bold">
+                {trip.title}
+              </h1>
               <Input
                 value={editedTrip.title}
                 onChange={e =>
@@ -146,7 +150,7 @@ export function TripHeader({
             </div>
           ) : (
             <>
-              <h1 className="text-3xl font-bold tracking-tight">
+              <h1 className="text-h1 text-foreground font-bold">
                 {trip.title}
               </h1>
               <p className="text-muted-foreground mt-1">{trip.description}</p>

@@ -36,7 +36,7 @@ export function RaceHubSubpageView({
   const hubHref = `/guides/${page.hubSlug}`
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
+    <article className="max-w-reading px-gutter mx-auto w-full py-12 sm:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -76,7 +76,7 @@ export function RaceHubSubpageView({
         </BreadcrumbList>
       </Breadcrumb>
 
-      <h1 className="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">
+      <h1 className="text-h1 text-foreground mt-6 font-bold">
         {page.headline}
       </h1>
       {page.article ? (

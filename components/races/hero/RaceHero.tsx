@@ -200,7 +200,7 @@ export function RaceHero({
               {seriesHeading}
             </p>
           ) : null}
-          <h1 className="mt-2 break-words text-2xl font-bold tracking-tight text-white [text-shadow:_0_4px_24px_rgba(0,0,0,0.5)] sm:mt-4 sm:text-4xl lg:text-6xl">
+          <h1 className="text-h1 mt-2 break-words font-bold text-white [text-shadow:_0_4px_24px_rgba(0,0,0,0.5)] sm:mt-4">
             {race.name}
           </h1>
 
