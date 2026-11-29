@@ -109,8 +109,13 @@ test.describe("production smoke", () => {
 
     const guidePath = `/races/${E2E_RACE_SLUG}`
     const ticketsPath = `${guidePath}?tab=tickets`
-    const response = await page.goto("/circuits/synthetic-e2e-circuit/grandstands")
-    expect(response?.ok(), "seeded grandstands should be HTTP success").toBeTruthy()
+    const response = await page.goto(
+      "/circuits/synthetic-e2e-circuit/grandstands"
+    )
+    expect(
+      response?.ok(),
+      "seeded grandstands should be HTTP success"
+    ).toBeTruthy()
 
     const tickets = page.getByRole("link", {
       name: "Tickets for this race",
@@ -124,7 +129,9 @@ test.describe("production smoke", () => {
     await expect(tickets).toHaveAttribute("href", ticketsPath)
     await expect(guide).toBeVisible()
     await expect(guide).toHaveAttribute("href", guidePath)
-    await expect(page.getByText("PitLane Travel does not sell tickets.")).toBeVisible()
+    await expect(
+      page.getByText("PitLane Travel does not sell tickets.")
+    ).toBeVisible()
 
     await tickets.click()
     await expect(page).toHaveURL(
@@ -137,7 +144,10 @@ test.describe("production smoke", () => {
     expect(outboundHops).toEqual([])
 
     const quiet = await page.goto("/circuits/yas-marina-circuit/grandstands")
-    expect(quiet?.ok(), "Yas Marina grandstands should be HTTP success").toBeTruthy()
+    expect(
+      quiet?.ok(),
+      "Yas Marina grandstands should be HTTP success"
+    ).toBeTruthy()
     await expect(
       page.getByRole("heading", {
         name: "Best grandstands at Yas Marina Circuit",
@@ -147,7 +157,9 @@ test.describe("production smoke", () => {
     await expect(
       page.getByRole("link", { name: "Tickets for this race", exact: true })
     ).toHaveCount(0)
-    await expect(page.getByRole("link", { name: /^Part of the / })).toHaveCount(0)
+    await expect(page.getByRole("link", { name: /^Part of the / })).toHaveCount(
+      0
+    )
     expect(outboundHops).toEqual([])
   })
 
@@ -164,7 +176,9 @@ test.describe("production smoke", () => {
     await expect(where).toContainText(E2E_CIRCUIT_NAME)
 
     await where.click()
-    await expect(page).toHaveURL(/\/circuits\/synthetic-e2e-circuit\/grandstands$/)
+    await expect(page).toHaveURL(
+      /\/circuits\/synthetic-e2e-circuit\/grandstands$/
+    )
     await expect(
       page.getByRole("heading", {
         name: `Best grandstands at ${E2E_CIRCUIT_NAME}`,
@@ -177,14 +191,21 @@ test.describe("production smoke", () => {
     await expect(
       page.getByRole("heading", { name: E2E_IMAGELESS_RACE_NAME, exact: true })
     ).toBeVisible()
-    await expect(page.getByRole("link", { name: /^Where to sit/ })).toHaveCount(0)
+    await expect(page.getByRole("link", { name: /^Where to sit/ })).toHaveCount(
+      0
+    )
 
     const otherSeries = await page.goto(`/races/${E2E_RACE_IN_PROGRESS_SLUG}`)
     expect(otherSeries?.ok()).toBeTruthy()
     await expect(
-      page.getByRole("heading", { name: E2E_RACE_IN_PROGRESS_NAME, exact: true })
+      page.getByRole("heading", {
+        name: E2E_RACE_IN_PROGRESS_NAME,
+        exact: true
+      })
     ).toBeVisible()
-    await expect(page.getByRole("link", { name: /^Where to sit/ })).toHaveCount(0)
+    await expect(page.getByRole("link", { name: /^Where to sit/ })).toHaveCount(
+      0
+    )
   })
 
   test("race compare is served and can pick the seeded race", async ({
@@ -413,7 +434,7 @@ test.describe("production smoke", () => {
     }
   })
 
-  test("sitemap lists /packages and /cancellation, and drops finished races", async ({
+  test("sitemap lists /cancellation, leaves out /packages and /races/compare, and drops finished races", async ({
     request
   }) => {
     // The production build runs before this fixture inserts races. A sitemap
@@ -423,7 +444,8 @@ test.describe("production smoke", () => {
     const xml = await response.text()
 
     expect(xml).toContain("https://www.pitlanetravel.com/cancellation")
-    expect(xml).toContain("https://www.pitlanetravel.com/packages")
+    expect(xml).not.toContain("https://www.pitlanetravel.com/packages")
+    expect(xml).not.toContain("https://www.pitlanetravel.com/races/compare")
     expect(xml).toContain(
       `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
     )

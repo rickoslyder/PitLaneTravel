@@ -8,12 +8,9 @@ import {
 } from "./sitemap-routes"
 
 describe("sitemap static paths", () => {
-  it("includes /packages and /cancellation", () => {
-    expect(SITEMAP_STATIC_PATHS).toContain("/packages")
+  it("includes /cancellation and leaves out /packages", () => {
+    expect(SITEMAP_STATIC_PATHS).not.toContain("/packages")
     expect(SITEMAP_STATIC_PATHS).toContain("/cancellation")
-    expect(staticSitemapUrl("/packages")).toBe(
-      "https://www.pitlanetravel.com/packages"
-    )
     expect(staticSitemapUrl("/cancellation")).toBe(
       "https://www.pitlanetravel.com/cancellation"
     )
@@ -23,7 +20,7 @@ describe("sitemap static paths", () => {
       path.join(process.cwd(), "lib/sitemap-routes.ts"),
       "utf8"
     )
-    expect(source).toContain('"/packages"')
+    expect(source).not.toContain('"/packages"')
   })
 
   it("leaves out the empty compare tool, which is noindexed", () => {
