@@ -12,9 +12,14 @@ const title = none.packagesTitle
 const description = none.packagesDescription
 const seo = pageSeo("/packages")
 
+/**
+ * Packages are not listed yet, so the page asks search engines not to index
+ * it and stays out of the sitemap until the curated list is built.
+ */
 export const metadata: Metadata = {
   title,
   description,
+  robots: { index: false, follow: true },
   alternates: seo.alternates,
   openGraph: {
     title,

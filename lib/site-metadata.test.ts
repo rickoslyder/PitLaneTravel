@@ -40,7 +40,7 @@ describe("pageSeo", () => {
     expect(seo.openGraph.images).toEqual([
       { url: DEFAULT_OG_IMAGE_URL, alt: "PitLane Travel" }
     ])
-    expect(DEFAULT_OG_IMAGE_URL).toBe(`${SITE_ORIGIN}/images/home-hero.jpg`)
+    expect(DEFAULT_OG_IMAGE_URL).toBe(`${SITE_ORIGIN}/images/og-default.jpg`)
   })
 })
 

@@ -32,9 +32,7 @@ describe("packages page metadata", () => {
     expect(source).toContain("twitter:")
   })
 
-  it("does not set a robots directive", () => {
-    expect(source).not.toMatch(/\brobots\b/)
-    expect(source).not.toMatch(/noindex/)
-    expect(source).not.toMatch(/index:\s*false/)
+  it("asks search engines not to index it until packages are listed", () => {
+    expect(source).toContain("robots: { index: false, follow: true }")
   })
 })
