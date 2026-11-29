@@ -179,18 +179,23 @@ export function RaceDetailsPage({
     season: race.season,
     seriesSlug: race.series?.slug
   })
-  const visibleTabs = useMemo(
-    () =>
-      TAB_OPTIONS.filter(tab =>
-        isRaceTabVisible(tab.value, {
-          scheduleSessions,
-          itineraryItems: race.circuit?.local_attractions,
-          reviewCount
-        })
-      ),
-    [scheduleSessions, race.circuit?.local_attractions, reviewCount]
-  )
   const infoHasData = raceInfoTabHasData(race, history)
+  const tabVisibility = {
+    scheduleSessions,
+    itineraryItems: race.circuit?.local_attractions,
+    reviewCount,
+    infoHasData
+  }
+  const visibleTabs = useMemo(
+    () => TAB_OPTIONS.filter(tab => isRaceTabVisible(tab.value, tabVisibility)),
+    // tabVisibility fields are listed so the memo stays explicit.
+    [
+      scheduleSessions,
+      race.circuit?.local_attractions,
+      reviewCount,
+      infoHasData
+    ]
+  )
   const tabsRegionRef = useRef<HTMLDivElement>(null)
   const tabBarRef = useRef<HTMLDivElement>(null)
 
@@ -198,22 +203,42 @@ export function RaceDetailsPage({
     const bar = tabBarRef.current
     const region = tabsRegionRef.current
     if (!bar || !region) return
-    const publishHeight = () => {
-      const height = Math.ceil(bar.getBoundingClientRect().height)
-      region.style.setProperty("--race-tab-bar-height", `${height}px`)
+    const headerHeight = () => {
+      const raw = getComputedStyle(document.documentElement)
+        .getPropertyValue("--site-header-height")
+        .trim()
+      if (raw.endsWith("rem")) {
+        return (
+          parseFloat(raw) *
+          parseFloat(getComputedStyle(document.documentElement).fontSize)
+        )
+      }
+      if (raw.endsWith("px")) return parseFloat(raw)
+      return 64
     }
-    publishHeight()
-    const observer = new ResizeObserver(publishHeight)
+    const publish = () => {
+      const box = bar.getBoundingClientRect()
+      region.style.setProperty(
+        "--race-tab-bar-height",
+        `${Math.ceil(box.height)}px`
+      )
+      // When the tab bar is pushed off its sticky top at the end of a
+      // short page, hide itinerary chrome so it cannot show through the
+      // translucent header.
+      region.dataset.stuck = box.top + 0.5 >= headerHeight() ? "true" : "false"
+    }
+    publish()
+    const observer = new ResizeObserver(publish)
     observer.observe(bar)
-    return () => observer.disconnect()
+    window.addEventListener("scroll", publish, { passive: true })
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("scroll", publish)
+    }
   }, [visibleTabs])
 
   const [activeTab, setActiveTab] = useState(() =>
-    resolveRaceTab(initialTab || searchParams.get("tab"), {
-      scheduleSessions,
-      itineraryItems: race.circuit?.local_attractions,
-      reviewCount
-    })
+    resolveRaceTab(initialTab || searchParams.get("tab"), tabVisibility)
   )
   const [isScrolled, setIsScrolled] = useState(false)
   const [showScrollTop, setShowScrollTop] = useState(false)
@@ -283,7 +308,8 @@ export function RaceDetailsPage({
     const input = {
       scheduleSessions,
       itineraryItems: race.circuit?.local_attractions,
-      reviewCount
+      reviewCount,
+      infoHasData
     }
     const known = (value: string | null | undefined): value is string =>
       Boolean(value && isRaceTabVisible(value, input))
@@ -472,7 +498,8 @@ export function RaceDetailsPage({
 
       <div
         ref={tabsRegionRef}
-        className="max-w-page px-gutter mx-auto w-full py-8 sm:py-12"
+        data-stuck="true"
+        className="group/tabs max-w-page px-gutter mx-auto w-full py-8 sm:py-12"
       >
         <Tabs
           value={activeTab}
@@ -550,10 +577,15 @@ export function RaceDetailsPage({
 
           <div
             id="tab-content"
-            className={cn(
-              "relative min-w-0 touch-pan-y",
-              (activeTab !== "info" || infoHasData) && "min-h-[500px]"
-            )}
+            className="relative min-w-0 touch-pan-y"
+            style={
+              activeTab !== "info" || infoHasData
+                ? {
+                    minHeight:
+                      "max(500px, calc(100dvh - var(--site-header-height) - var(--race-tab-bar-height, 3.5rem)))"
+                  }
+                : undefined
+            }
             role="tabpanel"
             aria-label={`${activeTabOption?.label} content`}
           >
