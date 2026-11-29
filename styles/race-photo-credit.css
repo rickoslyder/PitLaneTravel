@@ -1,0 +1,10 @@
+/* 12px / 16px sits below the type scale so the credit stays one line
+   and the overlay does not cover a meaningful part of the photograph.
+   Colours match the previous overlay: dark ink, light text. */
+.race-photo-credit-pill,
+.race-photo-credit-details {
+  font-size: 12px;
+  line-height: 1rem;
+  background-color: #1c1916;
+  color: #f6f1ea;
+}
