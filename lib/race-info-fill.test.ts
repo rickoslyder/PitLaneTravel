@@ -158,16 +158,32 @@ describe("buildRaceInfoFill", () => {
     )
     const getting = fill.sections.find(s => s.id === "getting-there")!
     const airports = getting.cards.filter(card => card.kind === "airport")
-    expect(airports.length).toBeGreaterThan(0)
+    expect(airports.map(card => card.title)).toEqual([
+      "Leipzig/Halle",
+      "Dresden",
+      "Prague Václav Havel"
+    ])
+    expect(airports[0].value).toBe("about 150 km")
+    expect(airports[1].value).toBe("about 95 km")
     expect(airports.some(card => /km/.test(card.value ?? ""))).toBe(true)
     expect(
       getting.links.some(
         link => link.external && link.href.startsWith("https://")
       )
     ).toBe(true)
+    expect(
+      getting.links.every(
+        link => !link.external || link.href.startsWith("https://")
+      )
+    ).toBe(true)
+    const stay = fill.sections.find(s => s.id === "where-to-stay")!
+    expect(stay.cards.map(card => card.title)).toEqual([
+      "Hohenstein-Ernstthal",
+      "Chemnitz"
+    ])
   })
 
-  it("names the city on fact cards and does not promise travel notes on a stub hub", () => {
+  it("renders reviewed travel fact cards and does not promise notes on a stub hub", () => {
     const fill = buildRaceInfoFill(
       race({
         circuit_hub_path: "/circuits/streets-of-markham",
@@ -182,20 +198,71 @@ describe("buildRaceInfoFill", () => {
       })
     )
     const getting = fill.sections.find(s => s.id === "getting-there")!
-    expect(getting.cards).toEqual([
-      { kind: "city", label: "City", value: "Markham, Canada" }
+    expect(getting.cards.find(card => card.kind === "city")).toEqual({
+      kind: "city",
+      label: "City",
+      value: "Markham, Canada"
+    })
+    const airports = getting.cards.filter(card => card.kind === "airport")
+    expect(airports.map(card => card.title)).toEqual([
+      "Toronto Pearson International",
+      "Billy Bishop Toronto City"
     ])
+    expect(airports[0].label).toBe("Nearest airport")
+    expect(airports[0].value).toMatch(/46 km/)
+    expect(airports[1].value).toMatch(/35 km/)
+    expect(getting.cards.some(card => card.kind === "transit")).toBe(true)
     expect(getting.paragraphs).toEqual([])
-    expect(getting.links).toEqual([])
+    expect(getting.links.length).toBeGreaterThan(0)
+    expect(getting.links.every(link => link.href.startsWith("https://"))).toBe(
+      true
+    )
+    expect(getting.links.some(link => /\/circuits\//.test(link.href))).toBe(
+      false
+    )
     const stay = fill.sections.find(s => s.id === "where-to-stay")!
-    expect(stay.cards).toEqual([
-      { kind: "stay", label: "City", value: "Markham, Canada" }
+    expect(stay.cards.map(card => card.title)).toEqual([
+      "Markham Centre",
+      "Downtown Toronto (Union Station)"
     ])
+    expect(
+      stay.cards.every(
+        card => card.kind === "stay" && card.label === "Stay area"
+      )
+    ).toBe(true)
     expect(stay.paragraphs).toEqual([])
     expect(stay.links).toEqual([])
     expect(JSON.stringify(fill)).not.toMatch(
       /in our data|travel notes|venue notes/
     )
+  })
+
+  it("shows only city fact cards when a circuit has no reviewed travel copy", () => {
+    const fill = buildRaceInfoFill(
+      race({
+        circuit_hub_path: "/circuits/no-such-circuit",
+        circuit: {
+          ...race().circuit!,
+          name: "No Such Circuit",
+          location: "Testville",
+          country: "Canada",
+          locations: [],
+          transport_info: []
+        }
+      })
+    )
+    const getting = fill.sections.find(s => s.id === "getting-there")!
+    expect(getting.cards).toEqual([
+      { kind: "city", label: "City", value: "Testville, Canada" }
+    ])
+    expect(getting.paragraphs).toEqual([])
+    expect(getting.links).toEqual([])
+    const stay = fill.sections.find(s => s.id === "where-to-stay")!
+    expect(stay.cards).toEqual([
+      { kind: "stay", label: "City", value: "Testville, Canada" }
+    ])
+    expect(stay.paragraphs).toEqual([])
+    expect(JSON.stringify(fill)).not.toMatch(/in our data|travel notes/)
   })
 
   it("uses the airport name as the card title and puts the distance in the value only", () => {
@@ -223,6 +290,11 @@ describe("buildRaceInfoFill", () => {
       expect(card.value).toMatch(/km/)
       expect(card.value).not.toContain(card.title ?? "")
       expect(`${card.label} ${card.title}`).not.toContain(card.value ?? "")
+      const blob = [card.label, card.title, card.value, card.detail].join(" ")
+      const bareKm = (card.value ?? "").replace(/^about\s+/, "")
+      if (bareKm) {
+        expect(blob.split(bareKm).length - 1).toBe(1)
+      }
     }
     expect(getting.cards.some(card => card.kind === "city")).toBe(true)
   })

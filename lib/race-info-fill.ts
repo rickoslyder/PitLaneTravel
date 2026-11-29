@@ -6,6 +6,13 @@ import {
   displayTransferTime
 } from "@/lib/airport-transfer"
 import { circuitHubHasGettingThere } from "@/lib/circuit-hub-data"
+import {
+  applyStoredAirports,
+  getCircuitTravelContent,
+  type CircuitTravelAirport,
+  type CircuitTravelContent,
+  type StoredAirportInput
+} from "@/lib/circuit-travel-content"
 import { raceHasFinished } from "@/lib/finished-race"
 import { lapRecordForRace } from "@/lib/lap-record"
 import { guideSlugForRace } from "@/lib/race-guide-links"
@@ -237,6 +244,107 @@ function seriesCalendarHref(
   series: SeriesDisplayInput | null | undefined
 ): string {
   return series?.slug ? `/series/${series.slug}` : "/races"
+}
+
+function circuitContentSlug(race: RaceWithDetails): string | null {
+  const path = clean(race.circuit_hub_path)
+  if (path?.startsWith("/circuits/")) {
+    const slug = path.slice("/circuits/".length).replace(/\/+$/, "")
+    if (slug && !slug.includes("/")) return slug
+  }
+  const name = clean(race.circuit?.name)
+  return name ? slugify(name) : null
+}
+
+function storedAirportInput(
+  airport: SelectCircuitLocation,
+  circuitName: string | null | undefined
+): StoredAirportInput {
+  const meta = curatedAirportMeta(circuitName, airport.airportCode)
+  return {
+    name: airport.name,
+    code: airport.airportCode ?? null,
+    distance:
+      displayDistanceKm(airport.distanceFromCircuit) ??
+      displayDistanceKm(meta?.distanceKm ?? null)
+  }
+}
+
+function contentAirportCard(
+  airport: CircuitTravelAirport,
+  index: number
+): RaceInfoFillCard {
+  const airportName = clean(airport.name)
+  const label = index === 0 ? "Nearest airport" : "Airport"
+  return {
+    kind: "airport",
+    label,
+    title: airportName && airportName !== label ? airportName : undefined,
+    value: clean(airport.distance) ?? undefined,
+    detail: clean(airport.note) ?? undefined
+  }
+}
+
+function contentTransitCards(
+  content: CircuitTravelContent
+): RaceInfoFillCard[] {
+  const getting = content.sections.find(
+    section => section.id === "getting-there"
+  )
+  return content.keyFacts.transitOptions.flatMap(option => {
+    const title = clean(option)
+    if (!title) return []
+    const match = getting?.cards.find(
+      card =>
+        card.title.toLowerCase() === title.toLowerCase() ||
+        card.id === slugify(title)
+    )
+    const detail = clean(match?.intro) ?? undefined
+    return [
+      {
+        kind: "transit" as const,
+        label: "Transit",
+        title,
+        detail
+      }
+    ]
+  })
+}
+
+function contentStayCards(content: CircuitTravelContent): RaceInfoFillCard[] {
+  return content.keyFacts.stayAreas.flatMap(area => {
+    const title = clean(area.name)
+    const detail = clean(area.summary)
+    if (!title && !detail) return []
+    return [
+      {
+        kind: "stay" as const,
+        label: "Stay area",
+        title: title || undefined,
+        detail: detail || undefined
+      }
+    ]
+  })
+}
+
+function officialSourceLinks(
+  content: CircuitTravelContent
+): RaceInfoFillLink[] {
+  const links: RaceInfoFillLink[] = []
+  const seen = new Set<string>()
+  for (const href of content.sources) {
+    if (!href.startsWith("https://") || seen.has(href)) continue
+    seen.add(href)
+    let label = "Official source"
+    try {
+      const host = new URL(href).hostname.replace(/^www\./, "")
+      if (host) label = `Source: ${host}`
+    } catch {
+      /* keep the generic label */
+    }
+    links.push({ label, href, external: true })
+  }
+  return links
 }
 
 function airportCard(
@@ -524,16 +632,41 @@ export function buildRaceInfoFill(
       : null
 
   const airports = airportsForCircuit(circuit)
+  const travelContentRaw = (() => {
+    const slug = circuitContentSlug(race)
+    return slug ? getCircuitTravelContent(slug) : null
+  })()
+  const travelContent = travelContentRaw
+    ? applyStoredAirports(
+        travelContentRaw,
+        airports.map(airport => storedAirportInput(airport, circuit?.name))
+      )
+    : null
   const airportBlocks = airports.map((airport, index) =>
     airportCard(circuit?.name, airport, index)
   )
   const transit = transportCards(
     (circuit?.transport_info ?? []) as TransportInfoRow[]
   )
-  const gettingSources = airportBlocks
-    .map(block => block.source)
-    .filter((link): link is RaceInfoFillLink => link !== null)
-  const hasTravelCards = airportBlocks.length > 0 || transit.length > 0
+  const contentAirportCards = travelContent
+    ? travelContent.keyFacts.nearestAirports.map((airport, index) =>
+        contentAirportCard(airport, index)
+      )
+    : []
+  const contentTransit = travelContent ? contentTransitCards(travelContent) : []
+  const contentStay = travelContent ? contentStayCards(travelContent) : []
+  const usingTravelContent = travelContent !== null
+  const travelAirportCards = usingTravelContent
+    ? contentAirportCards
+    : airportBlocks.map(block => block.card)
+  const travelTransitCards = usingTravelContent ? contentTransit : transit
+  const gettingSources = usingTravelContent
+    ? officialSourceLinks(travelContent)
+    : airportBlocks
+        .map(block => block.source)
+        .filter((link): link is RaceInfoFillLink => link !== null)
+  const hasTravelCards =
+    travelAirportCards.length > 0 || travelTransitCards.length > 0
   const hubHasTravel = Boolean(
     circuit?.id &&
       circuit.name &&
@@ -547,8 +680,8 @@ export function buildRaceInfoFill(
   const placeName = place.place ?? place.city
   const gettingCards: RaceInfoFillCard[] = [
     ...(placeName ? [cityCard(placeName)] : []),
-    ...airportBlocks.map(block => block.card),
-    ...transit
+    ...travelAirportCards,
+    ...travelTransitCards
   ]
   const gettingThere = section("getting-there", "Getting there", {
     paragraphs:
@@ -560,8 +693,14 @@ export function buildRaceInfoFill(
     links: [...gettingSources, ...(hubHasTravel && hubLink ? [hubLink] : [])]
   })
 
+  const stayCards =
+    contentStay.length > 0
+      ? contentStay
+      : placeName
+        ? [stayCityCard(placeName)]
+        : []
   const whereToStay = section("where-to-stay", "Where to stay", {
-    cards: placeName ? [stayCityCard(placeName)] : [],
+    cards: stayCards,
     links: []
   })
 
