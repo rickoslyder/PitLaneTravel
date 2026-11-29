@@ -23,8 +23,16 @@ describe("sitemap static paths", () => {
       path.join(process.cwd(), "lib/sitemap-routes.ts"),
       "utf8"
     )
-    expect(source).not.toMatch(/noindex/)
     expect(source).toContain('"/packages"')
+  })
+
+  it("leaves out the empty compare tool, which is noindexed", () => {
+    expect(SITEMAP_STATIC_PATHS).not.toContain("/races/compare")
+    const page = readFileSync(
+      path.join(process.cwd(), "app/races/compare/page.tsx"),
+      "utf8"
+    )
+    expect(page).toContain("robots: { index: false, follow: true }")
   })
 })
 

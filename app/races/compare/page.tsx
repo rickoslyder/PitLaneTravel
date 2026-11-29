@@ -5,10 +5,15 @@ import { RaceCompare } from "@/components/races/race-compare"
 import { RaceTrail } from "@/components/races/race-trail"
 import { raceCompareTrail } from "@/lib/race-trail"
 
+/**
+ * With no races picked the page is an empty tool, so search engines are asked
+ * not to index it. Links on it are still followed.
+ */
 export const metadata: Metadata = {
   title: "Compare Race Weekends | PitLane Travel",
   description:
-    "Compare race weekends side by side — dates, circuits, countries and series — to decide which trip to book across F1, MotoGP, Formula E, IndyCar and WEC."
+    "Compare race weekends side by side — dates, circuits, countries and series — to decide which trip to book across F1, MotoGP, Formula E, IndyCar and WEC.",
+  robots: { index: false, follow: true }
 }
 
 export default async function CompareRacesPage() {
