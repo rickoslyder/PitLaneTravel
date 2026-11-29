@@ -73,7 +73,22 @@ function signedOutAfterClerkFailure(req: NextRequest) {
   return continueWithPathname(req)
 }
 
+const movedTravelTools = new Set([
+  "/flights",
+  "/hotels",
+  "/transport",
+  "/flights/",
+  "/hotels/",
+  "/transport/"
+])
+
 export default function middleware(req: NextRequest, event: NextFetchEvent) {
+  // Next would otherwise 308 /flights/ to /flights before the 301 in
+  // next.config.mjs. Exact paths only, so /flights/confirmation is unchanged.
+  if (movedTravelTools.has(req.nextUrl.pathname)) {
+    return NextResponse.redirect(new URL("/circuits", req.url), 301)
+  }
+
   if (
     shouldSkipClerkHandshake({
       method: req.method,
