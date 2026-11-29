@@ -62,6 +62,9 @@ describe("GrandstandComparison table", () => {
     expect(html).toContain("<table")
     expect(html).toContain("<caption")
     expect(html).toContain("Grandstands at Silverstone Circuit")
+    expect(html).toContain("guide-tracker-scroll-frame")
+    expect(html).toContain('aria-label="Grandstands at Silverstone Circuit"')
+    expect(html).toContain('data-overflow="false"')
     expect(html).toContain('scope="col"')
     expect(html).toContain('scope="row"')
     expect(html).toContain(">Name<")
@@ -130,7 +133,6 @@ describe("GrandstandComparison table", () => {
     expect(html).not.toMatch(/[£$€]/)
     expect(html).not.toContain("/go/")
     expect(html).not.toContain("/api/redirect/")
-    expect(html).not.toContain("overflow-x-auto")
     expect(html).not.toContain("min-w-[")
   })
 
