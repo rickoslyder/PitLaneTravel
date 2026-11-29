@@ -13,6 +13,10 @@ import {
   resolveRaceImage,
   type RaceSeriesImageOverride
 } from "@/lib/race-series-image"
+import {
+  VENUE_PHOTO_RACES,
+  VENUE_STORED_PHOTOS
+} from "@/lib/venue-photo-races.test-data"
 
 const F1_PHOTO = "https://cdn.example/circuit-images/mexico.webp"
 const FE_PHOTO = "https://cdn.example/series/formula-e/mexico.webp"
@@ -407,6 +411,68 @@ describe("series-aware race photos", () => {
       }
     })
     expect(card.src).toBe("https://cdn.example/jeddah.jpg")
+    expect(card.credit).toBeNull()
+  })
+})
+
+describe("races at venues with a swapped photo", () => {
+  const photoBySrc = new Map(RACE_CARD_PHOTOS.map(photo => [photo.src, photo]))
+
+  it("stores a credited site photo for each of the 24 venues", () => {
+    const stored = Object.values(VENUE_STORED_PHOTOS)
+    expect(stored).toHaveLength(24)
+    for (const src of stored) {
+      expect(CIRCUIT_IMAGE_CREDITS.has(src)).toBe(true)
+    }
+  })
+
+  it("never shows a photo without its credit, in any series or season", () => {
+    expect(VENUE_PHOTO_RACES.length).toBeGreaterThan(100)
+    const uncredited: string[] = []
+    for (const race of VENUE_PHOTO_RACES) {
+      const card = raceCardImage({
+        name: race.slug,
+        slug: race.slug,
+        series: { slug: race.series, short_name: null, accent_color: null },
+        circuit: {
+          name: race.circuit,
+          image_url: VENUE_STORED_PHOTOS[race.circuit]
+        }
+      })
+      if (!card.src) continue
+      const photo = photoBySrc.get(card.src)
+      if (
+        !photo ||
+        card.credit?.author !== photo.author ||
+        card.credit?.commonsUrl !== photo.commonsUrl
+      ) {
+        uncredited.push(race.slug)
+      }
+    }
+    expect(uncredited).toEqual([])
+  })
+
+  it("credits a future Formula 1 season that is not listed yet", () => {
+    for (const [circuit, stored] of Object.entries(VENUE_STORED_PHOTOS)) {
+      const card = raceCardImage({
+        name: `${circuit} 2030`,
+        slug: `future-grand-prix-2030-f1-2030-${circuit.length}`,
+        series: { slug: "f1", short_name: "F1", accent_color: null },
+        circuit: { name: circuit, image_url: stored }
+      })
+      expect(card.src).toBe(stored)
+      expect(card.credit?.author).toBe(photoBySrc.get(stored)?.author)
+    }
+  })
+
+  it("keeps the Barcelona photo off the Spanish Grand Prix in Madrid", () => {
+    const card = raceCardImage({
+      name: "Spanish Grand Prix 2027",
+      slug: "spanish-grand-prix-2027-f1-2027",
+      series: { slug: "f1", short_name: "F1", accent_color: null },
+      circuit: { name: "Madring", image_url: null }
+    })
+    expect(card.src).toBeNull()
     expect(card.credit).toBeNull()
   })
 })
