@@ -5,11 +5,17 @@ import { ChevronDown } from "lucide-react"
 import { siteCopy } from "@/config/site-copy"
 
 export default function FaqSection({
-  packagesLive = false
+  packagesLive = false,
+  championshipsAnswer
 }: {
   packagesLive?: boolean
+  championshipsAnswer?: string
 }) {
-  const faqs = siteCopy(packagesLive).homeFaqs
+  const faqs = siteCopy(packagesLive).homeFaqs.map(faq =>
+    championshipsAnswer && faq.question === "Which championships do you cover?"
+      ? { ...faq, answer: championshipsAnswer }
+      : faq
+  )
   const [activeIndex, setActiveIndex] = useState<number | null>(0)
 
   const toggleFaq = (index: number) => {

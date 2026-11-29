@@ -53,13 +53,20 @@ const FeatureCard = ({ title, description, icon: Icon }: FeatureProps) => (
 )
 
 export const FeaturesSection = ({
-  packagesLive = false
+  packagesLive = false,
+  calendarDescription
 }: {
   packagesLive?: boolean
+  /** Replaces the first card description when the listed calendar is narrower. */
+  calendarDescription?: string
 }) => {
   const features: FeatureProps[] = siteCopy(packagesLive).featureCards.map(
     (feature, index) => ({
       ...feature,
+      description:
+        index === 0 && calendarDescription
+          ? calendarDescription
+          : feature.description,
       icon: featureIcons[index] ?? Info
     })
   )
