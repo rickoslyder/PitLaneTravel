@@ -109,6 +109,8 @@ describe("GrandstandComparison table", () => {
     expect(html).toContain('href="#grandstand-club-corner"')
     expect(html).toContain('href="#grandstand-copse"')
     expect(html).toContain("Filter stands")
+    expect(html).not.toContain("applied")
+    expect(html).toContain("lucide-chevron-down")
     expect(html).toContain('aria-controls="grandstand-filters"')
     expect(html).toContain("aria-expanded")
     expect(html).toContain('id="grandstand-filters"')

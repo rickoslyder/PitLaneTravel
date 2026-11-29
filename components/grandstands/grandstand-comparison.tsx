@@ -1,5 +1,6 @@
 "use client"
 
+import { ChevronDown } from "lucide-react"
 import { useMemo, useState, type ReactNode } from "react"
 import { GrandstandCard } from "@/components/grandstands/grandstand-card"
 import { GrandstandLegend } from "@/components/grandstands/grandstand-legend"
@@ -149,6 +150,12 @@ export function GrandstandComparison({
     [grandstands]
   )
 
+  const appliedFilterCount = [
+    filters.cover,
+    filters.price,
+    filters.bestFor
+  ].filter(value => value !== "").length
+
   function setFilter(key: keyof GrandstandFilters, value: string) {
     const next = { ...filters, [key]: value }
     onFiltersChange?.(next)
@@ -165,7 +172,17 @@ export function GrandstandComparison({
           aria-controls="grandstand-filters"
           onClick={() => setFiltersOpen(open => !open)}
         >
-          Filter stands
+          <span>
+            Filter stands
+            {appliedFilterCount > 0 ? ` · ${appliedFilterCount} applied` : null}
+          </span>
+          <ChevronDown
+            aria-hidden="true"
+            className={cn(
+              "size-4 shrink-0 transition-transform",
+              filtersOpen && "rotate-180"
+            )}
+          />
         </button>
         <div
           id="grandstand-filters"
