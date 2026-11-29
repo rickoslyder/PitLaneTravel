@@ -66,3 +66,24 @@
     padding-top: 2.25rem;
   }
 }
+
+/* Home "Upcoming Races": the first-visit bar runs along the bottom on
+   phones and sits in the bottom-left corner on wider screens, so it can
+   cover a bottom-left card credit at any width. Use the same top-right
+   anchor as the series calendar while the bar is open. */
+html:has([data-analytics-consent-bar])
+  [data-home-upcoming]
+  [data-race-card]
+  [data-race-photo-credit-anchor] {
+  top: 0;
+  bottom: auto;
+}
+
+html:has([data-analytics-consent-bar])
+  [data-home-upcoming]
+  [data-race-card]
+  [data-race-photo-credit-anchor]
+  .race-photo-credit:not(.sr-only) {
+  flex-direction: column;
+  align-items: flex-end;
+}
