@@ -31,12 +31,30 @@ describe("baseline browser build", () => {
       result.resolve.alias["next/dist/build/polyfills/polyfill-module"]
     ).toBe(false)
 
-    expect(result.module.rules).toHaveLength(2)
+    expect(result.module.rules).toHaveLength(3)
     const rule = result.module.rules[1] as {
       enforce?: string
       loader?: string
     }
     expect(rule.enforce).toBe("pre")
     expect(rule.loader).toContain("strip-baseline-polyfills-loader.cjs")
+
+    const replay = result.module.rules[2] as {
+      test?: RegExp
+      enforce?: string
+      loader?: string
+    }
+    expect(replay.enforce).toBe("pre")
+    expect(replay.loader).toContain("react-hydration-replay-loader.cjs")
+    expect(
+      replay.test?.test(
+        "/app/node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.production.js"
+      )
+    ).toBe(true)
+    expect(
+      replay.test?.test(
+        "/app/node_modules/next/dist/compiled/react-dom/cjs/react-dom-server.edge.production.js"
+      )
+    ).toBe(false)
   })
 })
