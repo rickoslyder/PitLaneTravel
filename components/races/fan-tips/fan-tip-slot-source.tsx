@@ -13,11 +13,8 @@ export function FanTipSlotSourceLine({
   className?: string
 }) {
   return (
-    <p
-      data-fan-tip-source=""
-      className={cn("text-muted-foreground text-sm", className)}
-    >
-      <span className="text-foreground font-medium">Official source:</span>{" "}
+    <p data-fan-tip-source="" className={cn("attribution", className)}>
+      Official source:{" "}
       <a
         href={source.href}
         target="_blank"

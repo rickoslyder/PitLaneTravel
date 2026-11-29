@@ -184,7 +184,10 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
               />
             ) : null}
             {model.image && model.photoCredit ? (
-              <div className="absolute inset-x-0 bottom-0 z-10">
+              <div
+                data-race-photo-credit-anchor=""
+                className="absolute inset-x-0 bottom-0 z-10"
+              >
                 <RacePhotoCredit credit={model.photoCredit} />
               </div>
             ) : null}

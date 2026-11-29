@@ -1,7 +1,5 @@
 import type { ReactNode } from "react"
 import { HeroPhoto } from "@/components/landing/hero-photo"
-import { RacePhotoCredit } from "@/components/races/race-photo-credit"
-import { HOME_HERO_PHOTO } from "@/data/site-photos"
 
 /**
  * Server frame for the home hero. The LCP photograph lives here, outside
@@ -18,19 +16,6 @@ export function HeroFrame({ children }: { children: ReactNode }) {
       </div>
       <div className="max-w-page px-gutter relative z-10 mx-auto w-full">
         {children}
-      </div>
-      <div
-        data-hero-photo-credit=""
-        className="absolute bottom-1 left-1 z-20 w-[min(20rem,calc(100%-0.5rem))]"
-      >
-        <RacePhotoCredit
-          credit={{
-            author: HOME_HERO_PHOTO.author,
-            licence: HOME_HERO_PHOTO.licence,
-            licenceUrl: HOME_HERO_PHOTO.licenceUrl,
-            commonsUrl: HOME_HERO_PHOTO.commonsUrl
-          }}
-        />
       </div>
     </section>
   )

@@ -115,7 +115,7 @@ function HubPhoto({
         decoding="async"
         className={cn("h-auto w-full rounded-lg", imageClassName)}
       />
-      <figcaption className="text-muted-foreground text-small break-words pt-1">
+      <figcaption className="attribution pt-1">
         <CreditLine photo={photo} />
       </figcaption>
     </figure>
@@ -563,7 +563,7 @@ function Sources({ hub }: { hub: CircuitHub }) {
       {hub.photoCredits.length > 0 ? (
         <div className="space-y-3">
           <h3 className="text-lg font-semibold">Photo credits</h3>
-          <ul className="text-muted-foreground text-small space-y-2">
+          <ul className="attribution space-y-2">
             {hub.photoCredits.map(photo => (
               <li key={photo.src} className="break-words">
                 <CreditLine photo={photo} />

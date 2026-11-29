@@ -1,12 +1,16 @@
-/* 12px / 16px sits below the type scale so the credit stays one line
-   and the overlay does not cover a meaningful part of the photograph.
-   Colours match the previous overlay: dark ink, light text. */
+/* Same 11px size as the shared .attribution style, so the credit stays
+   one line and the overlay covers as little of the photograph as possible.
+   Muted light text on dark ink keeps well above 4.5:1 over any photo. */
 .race-photo-credit-pill,
 .race-photo-credit-details {
-  font-size: 12px;
-  line-height: 1rem;
-  background-color: #1c1916;
-  color: #f6f1ea;
+  font-size: 11px;
+  line-height: 0.875rem;
+  background-color: rgb(28 25 22 / 0.85);
+  color: #ddd5ca;
+}
+
+.race-photo-credit-pill {
+  white-space: nowrap;
 }
 
 /* Keep the details stacked above the pill at every width. The panel
@@ -24,5 +28,28 @@
 @media (max-width: 767px) {
   .race-photo-credit-pill {
     max-width: min(100%, 12rem);
+  }
+}
+
+/* Phones with the first-visit bar open: the series calendar's next card
+   peeks out just above the bar, so a bottom-left credit would sit under
+   it. Anchor the credit to the top-right of the photo instead (the series
+   badge is top-left), opening downwards. The credit stays visible. */
+@media (max-width: 639px) {
+  html:has([data-analytics-consent-bar])
+    [data-series-page]
+    [data-race-card]
+    [data-race-photo-credit-anchor] {
+    top: 0;
+    bottom: auto;
+  }
+
+  html:has([data-analytics-consent-bar])
+    [data-series-page]
+    [data-race-card]
+    [data-race-photo-credit-anchor]
+    .race-photo-credit:not(.sr-only) {
+    flex-direction: column;
+    align-items: flex-end;
   }
 }

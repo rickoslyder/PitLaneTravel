@@ -73,13 +73,19 @@ describe("RacePhotoCredit", () => {
     expect(html).not.toContain("race-photo-credit-pill")
   })
 
-  it("sets the credit type to 12px in CSS, below the type scale", () => {
+  it("sets the credit type to the shared 11px attribution size", () => {
     const css = readFileSync(
       path.join(process.cwd(), "styles/race-photo-credit.css"),
       "utf8"
     )
-    expect(css).toMatch(/font-size:\s*12px/)
-    expect(css).toMatch(/line-height:\s*1rem/)
+    expect(css).toMatch(/font-size:\s*11px/)
+    expect(css).not.toMatch(/font-size:\s*1[2-9]px/)
+    expect(css).toMatch(/white-space:\s*nowrap/)
+    const globals = readFileSync(
+      path.join(process.cwd(), "app/globals.css"),
+      "utf8"
+    )
+    expect(globals).toMatch(/\.attribution\s*\{[^}]*font-size:\s*11px/)
     expect(css).toMatch(/flex-direction:\s*column-reverse/)
     expect(css).toMatch(/max-width:\s*min\(\s*100%\s*,\s*12rem\s*\)/)
   })

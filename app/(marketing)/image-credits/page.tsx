@@ -4,7 +4,6 @@ import Link from "next/link"
 import { PageIntro } from "@/components/design/page-intro"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
-import { SITE_PHOTOS } from "@/data/site-photos"
 
 type CreditedPhoto = {
   src: string
@@ -17,7 +16,6 @@ type CreditedPhoto = {
 }
 
 const PHOTOS: readonly CreditedPhoto[] = [
-  ...SITE_PHOTOS,
   ...RACE_CARD_PHOTOS.map(photo => ({
     ...photo,
     usedOn: photo.races.map(race => ({
@@ -38,7 +36,7 @@ export default function ImageCreditsPage() {
       <PageIntro
         className="py-0"
         title="Photograph credits"
-        lede="These photographs appear on the home page and on race cards. Each credit names the photographer and the licence, and links to the licence and the file page."
+        lede="These photographs appear on race cards. Each credit names the photographer and the licence, and links to the licence and the file page."
       />
       <ul className="mt-10 space-y-10">
         {PHOTOS.map(photo => (
@@ -63,7 +61,7 @@ export default function ImageCreditsPage() {
                     commonsUrl: photo.commonsUrl
                   }}
                 />
-                <p className="text-sm">
+                <p className="attribution">
                   Used on{" "}
                   {photo.usedOn.map((use, index) => (
                     <span key={use.href}>
@@ -83,6 +81,9 @@ export default function ImageCreditsPage() {
           </li>
         ))}
       </ul>
+      <p className="attribution mt-10" data-original-artwork="">
+        Original artwork: the home page hero image.
+      </p>
     </div>
   )
 }
