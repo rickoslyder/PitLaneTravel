@@ -5,7 +5,10 @@ import {
   officialTicketStatusEntry
 } from "@/lib/public-ticket-status"
 import { raceHasFinished } from "@/lib/finished-race"
-import { formatRaceCalendarDate } from "@/lib/race-datetime"
+import {
+  formatRaceCalendarDate,
+  formatRaceDateRange
+} from "@/lib/race-datetime"
 import type { RaceWithDetails } from "@/types/race"
 
 export interface RaceKeyFactsTicket {
@@ -46,13 +49,7 @@ export function raceDatesLabel(race: {
 }): string {
   const timeZoneId = race.circuit?.timezone_id
   if (race.weekend_start && race.weekend_end) {
-    const start = formatRaceCalendarDate(
-      race.weekend_start,
-      { month: "short", day: "numeric" },
-      timeZoneId
-    )
-    const end = formatRaceCalendarDate(race.weekend_end, undefined, timeZoneId)
-    return start && end ? `${start} - ${end}` : start || end
+    return formatRaceDateRange(race.weekend_start, race.weekend_end, timeZoneId)
   }
   return formatRaceCalendarDate(race.date, undefined, timeZoneId)
 }
