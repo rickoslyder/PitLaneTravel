@@ -29,6 +29,7 @@ import {
 } from "@/lib/grandstand-copy"
 import { slugify } from "@/lib/series"
 import { cn } from "@/lib/utils"
+import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
 
 function cell(value: string): string {
   return value || "—"
@@ -221,97 +222,99 @@ export function GrandstandComparison({
         >
           {comparisonCountLabel(visible.length, grandstands.length)}
         </p>
-        <div className="bg-card rounded-lg border">
-          {/* Explicit roles keep the table semantics when `md` styles are off. */}
-          <table
-            role="table"
-            className="text-small w-full border-collapse text-left max-md:block"
-          >
-            <caption className="text-foreground text-h3 caption-top p-3 text-left font-semibold max-md:block">
-              Grandstands at {circuitName}
-            </caption>
-            <thead role="rowgroup" className="max-md:sr-only">
-              <tr role="row" className="border-y">
-                {COLUMNS.map(column => (
-                  <th
-                    key={column}
-                    role="columnheader"
-                    scope="col"
-                    className="whitespace-nowrap px-3 py-2 font-medium"
-                  >
-                    {column}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody role="rowgroup" className="max-md:block max-md:border-t">
-              {visible.length === 0 ? (
-                <tr role="row" className="max-md:block">
-                  <td
-                    role="cell"
-                    colSpan={COLUMNS.length}
-                    className="text-muted-foreground px-3 py-4 max-md:block"
-                  >
-                    No grandstands match these filters.
-                  </td>
-                </tr>
-              ) : (
-                visible.map(grandstand => {
-                  const active = sync?.activeSlug === grandstand.slug
-                  const bestFor = formatBestFor(grandstand.bestFor)
-                  return (
-                    <tr
-                      key={grandstand.id}
-                      role="row"
-                      data-active={active ? "true" : "false"}
-                      className={cn(
-                        "border-b last:border-b-0 max-md:grid max-md:grid-cols-4 max-md:gap-x-2 max-md:gap-y-1 max-md:p-3",
-                        active && "bg-muted"
-                      )}
+        <GuideTableScroll label={`Grandstands at ${circuitName}`}>
+          <div className="bg-card rounded-lg border">
+            {/* Explicit roles keep the table semantics when `md` styles are off. */}
+            <table
+              role="table"
+              className="text-small w-full border-collapse text-left max-md:block"
+            >
+              <caption className="text-foreground text-h3 caption-top p-3 text-left font-semibold max-md:block">
+                Grandstands at {circuitName}
+              </caption>
+              <thead role="rowgroup" className="max-md:sr-only">
+                <tr role="row" className="border-y">
+                  {COLUMNS.map(column => (
+                    <th
+                      key={column}
+                      role="columnheader"
+                      scope="col"
+                      className="whitespace-nowrap px-3 py-2 font-medium"
                     >
-                      <th
-                        role="rowheader"
-                        scope="row"
-                        className="text-left font-medium max-md:col-span-4 md:px-3 md:py-2"
-                      >
-                        <a
-                          href={`#${grandstandAnchorId(grandstand.slug)}`}
-                          className="text-foreground decoration-muted-foreground focus-visible:ring-brand inline-block py-px underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2"
-                          onClick={event => {
-                            sync?.selectSlug(grandstand.slug)
-                            focusGrandstand(grandstand.slug)
-                            event.preventDefault()
-                          }}
-                        >
-                          {grandstand.name}
-                        </a>
-                      </th>
-                      <Cell label="View" className="md:whitespace-nowrap">
-                        {cell(formatViewRating(grandstand.viewRating))}
-                      </Cell>
-                      <Cell label="Covered">{yesNo(grandstand.covered)}</Cell>
-                      <Cell label="Big screen">
-                        {yesNo(grandstand.hasBigScreen)}
-                      </Cell>
-                      <Cell label="Price" className="md:whitespace-nowrap">
-                        {cell(formatPriceTier(grandstand.priceTier))}
-                      </Cell>
-                      {/* The note starts with "Best", so it needs no label. */}
-                      <Cell
+                      {column}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody role="rowgroup" className="max-md:block max-md:border-t">
+                {visible.length === 0 ? (
+                  <tr role="row" className="max-md:block">
+                    <td
+                      role="cell"
+                      colSpan={COLUMNS.length}
+                      className="text-muted-foreground px-3 py-4 max-md:block"
+                    >
+                      No grandstands match these filters.
+                    </td>
+                  </tr>
+                ) : (
+                  visible.map(grandstand => {
+                    const active = sync?.activeSlug === grandstand.slug
+                    const bestFor = formatBestFor(grandstand.bestFor)
+                    return (
+                      <tr
+                        key={grandstand.id}
+                        role="row"
+                        data-active={active ? "true" : "false"}
                         className={cn(
-                          "max-md:col-span-4",
-                          !bestFor && "max-md:hidden"
+                          "border-b last:border-b-0 max-md:grid max-md:grid-cols-4 max-md:gap-x-2 max-md:gap-y-1 max-md:p-3",
+                          active && "bg-muted"
                         )}
                       >
-                        {cell(bestFor)}
-                      </Cell>
-                    </tr>
-                  )
-                })
-              )}
-            </tbody>
-          </table>
-        </div>
+                        <th
+                          role="rowheader"
+                          scope="row"
+                          className="text-left font-medium max-md:col-span-4 md:px-3 md:py-2"
+                        >
+                          <a
+                            href={`#${grandstandAnchorId(grandstand.slug)}`}
+                            className="text-foreground decoration-muted-foreground focus-visible:ring-brand inline-block py-px underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2"
+                            onClick={event => {
+                              sync?.selectSlug(grandstand.slug)
+                              focusGrandstand(grandstand.slug)
+                              event.preventDefault()
+                            }}
+                          >
+                            {grandstand.name}
+                          </a>
+                        </th>
+                        <Cell label="View" className="md:whitespace-nowrap">
+                          {cell(formatViewRating(grandstand.viewRating))}
+                        </Cell>
+                        <Cell label="Covered">{yesNo(grandstand.covered)}</Cell>
+                        <Cell label="Big screen">
+                          {yesNo(grandstand.hasBigScreen)}
+                        </Cell>
+                        <Cell label="Price" className="md:whitespace-nowrap">
+                          {cell(formatPriceTier(grandstand.priceTier))}
+                        </Cell>
+                        {/* The note starts with "Best", so it needs no label. */}
+                        <Cell
+                          className={cn(
+                            "max-md:col-span-4",
+                            !bestFor && "max-md:hidden"
+                          )}
+                        >
+                          {cell(bestFor)}
+                        </Cell>
+                      </tr>
+                    )
+                  })
+                )}
+              </tbody>
+            </table>
+          </div>
+        </GuideTableScroll>
         <GrandstandLegend />
       </div>
       {children}

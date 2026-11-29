@@ -90,7 +90,7 @@ export function RaceHubSubpageView({
                 <RaceHubArticle
                   source={markdown}
                   markAnswerFirst={answerFirst}
-                  scrollLabel={shortPageLabel(page.title)}
+                  scrollLabel={shortPageLabel(page.title, page.breadcrumbLabel)}
                   sectionTitle={sectionTitle}
                 />
               )}

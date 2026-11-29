@@ -15,10 +15,13 @@ export function tableOverflowState(
 /**
  * Sentence-cases a heading fragment so region names start with a capital.
  */
-export function shortPageLabel(title: string): string {
+export function shortPageLabel(title: string, shortLabel?: string): string {
   const trimmed = title.trim()
   const colon = trimmed.indexOf(":")
-  return sentenceCaseLabel(colon >= 0 ? trimmed.slice(0, colon) : trimmed)
+  if (colon >= 0) return sentenceCaseLabel(trimmed.slice(0, colon))
+  const short = shortLabel?.trim()
+  if (short) return sentenceCaseLabel(short)
+  return sentenceCaseLabel(trimmed)
 }
 
 export function sentenceCaseLabel(value: string): string {
@@ -29,7 +32,8 @@ export function sentenceCaseLabel(value: string): string {
 
 /**
  * Builds a unique region name from the page label and the heading
- * above the table, e.g. "Two races in one trip: Dates and sources".
+ * above the table. Join with a colon, or with an en dash when the
+ * heading already contains a colon, so the name never has two colons.
  */
 export function regionLabelForTable(
   pageLabel?: string,
@@ -45,5 +49,6 @@ export function regionLabelForTable(
   const prefix = pageLabel?.trim() ?? ""
   if (!prefix) return suffix
   if (suffix.toLowerCase() === prefix.toLowerCase()) return prefix
+  if (suffix.includes(":")) return `${prefix} – ${suffix}`
   return `${prefix}: ${suffix}`
 }

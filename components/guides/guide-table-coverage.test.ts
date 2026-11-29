@@ -10,6 +10,8 @@ import { RaceHubArticle } from "@/components/guides/race-hub-article"
 import { f1TicketSales2027 } from "@/data/guides/f1-2027-ticket-sales"
 import { listGuides } from "@/lib/guides"
 import { shortPageLabel } from "@/lib/guide-table-scroll"
+import { GrandstandComparison } from "@/components/grandstands/grandstand-comparison"
+import type { SelectGrandstand } from "@/db/schema/grandstands-schema"
 import { atAGlanceRows, raceHubSubpageRegistry } from "@/lib/race-hub-subpages"
 
 const VOID_TAGS = new Set([
@@ -92,8 +94,32 @@ function tableWrapperIssues(html: string): string[] {
   return issues
 }
 
+function coverageGrandstand(): SelectGrandstand {
+  return {
+    id: "11111111-1111-4111-8111-111111111111",
+    circuitId: "22222222-2222-4222-8222-222222222222",
+    name: "Club Corner",
+    slug: "club-corner",
+    description: "Final-corner passing under a roof.",
+    viewRating: 5,
+    covered: true,
+    hasBigScreen: true,
+    priceTier: "premium",
+    typicalPrice: null,
+    priceCurrency: "GBP",
+    bestFor: "Best overall — the finish",
+    pros: ["Roofed"],
+    cons: ["Premium pricing"],
+    viewsOf: ["Club corner"],
+    sunExposure: "shaded",
+    imageUrl: null,
+    createdAt: new Date("2026-01-01T00:00:00Z"),
+    updatedAt: new Date("2026-06-15T00:00:00Z")
+  }
+}
+
 describe("every guide and sub-guide table uses the shared wrapper", () => {
-  it("wraps every markdown table on main guides, Abu Dhabi sub-guides, the ticket-sales table and at-a-glance tables", () => {
+  it("wraps every markdown table on main guides, Abu Dhabi sub-guides, the ticket-sales table, at-a-glance tables and circuit grandstand tables", () => {
     const parts: string[] = []
 
     for (const guide of listGuides()) {
@@ -113,7 +139,7 @@ describe("every guide and sub-guide table uses the shared wrapper", () => {
           renderToStaticMarkup(
             createElement(RaceHubArticle, {
               source: page.article,
-              scrollLabel: shortPageLabel(page.title)
+              scrollLabel: shortPageLabel(page.title, page.breadcrumbLabel)
             })
           )
         )
@@ -142,21 +168,46 @@ describe("every guide and sub-guide table uses the shared wrapper", () => {
         })
       )
     )
+    parts.push(
+      renderToStaticMarkup(
+        createElement(GrandstandComparison, {
+          circuitName: "Silverstone Circuit",
+          circuitSlug: "silverstone-circuit",
+          grandstands: [coverageGrandstand()]
+        })
+      )
+    )
 
     const html = parts.join("\n")
     expect(tableWrapperIssues(html)).toEqual([])
     expect(html).not.toMatch(/my-6 overflow-x-auto[\s\S]*?<table/)
   })
 
-  it("fails if a guide renderer still emits a raw table outside the shared wrapper", () => {
-    const guidesDir = path.join(process.cwd(), "components/guides")
+  it("fails if a public renderer still emits a raw table outside the shared wrapper", () => {
+    const roots = [
+      path.join(process.cwd(), "components/guides"),
+      path.join(process.cwd(), "components/grandstands"),
+      path.join(process.cwd(), "app")
+    ]
     const offenders: string[] = []
-    for (const name of readdirSync(guidesDir)) {
-      if (!name.endsWith(".tsx") || name === "guide-table-scroll.tsx") continue
-      const source = readFileSync(path.join(guidesDir, name), "utf8")
-      if (!source.includes("<table")) continue
-      if (!source.includes("GuideTableScroll")) offenders.push(name)
+    const skip = new Set(["guide-table-scroll.tsx"])
+
+    function walk(dir: string, relative: string) {
+      for (const name of readdirSync(dir, { withFileTypes: true })) {
+        const rel = relative ? `${relative}/${name.name}` : name.name
+        if (name.isDirectory()) {
+          if (name.name === "admin") continue
+          walk(path.join(dir, name.name), rel)
+          continue
+        }
+        if (!name.name.endsWith(".tsx") || skip.has(name.name)) continue
+        const source = readFileSync(path.join(dir, name.name), "utf8")
+        if (!source.includes("<table")) continue
+        if (!source.includes("GuideTableScroll")) offenders.push(rel)
+      }
     }
+
+    for (const root of roots) walk(root, path.relative(process.cwd(), root))
     expect(offenders).toEqual([])
   })
 })

@@ -71,6 +71,34 @@ describe("regionLabelForTable", () => {
     expect(regionLabelForTable(undefined, "Grandstand prices and views")).toBe(
       "Grandstand prices and views"
     )
+    expect(
+      regionLabelForTable(
+        "Abu Dhabi Grand Prix travel guide",
+        "Where to stay: Yas Island vs downtown Abu Dhabi vs Dubai"
+      )
+    ).toBe(
+      "Abu Dhabi Grand Prix travel guide – Where to stay: Yas Island vs downtown Abu Dhabi vs Dubai"
+    )
+    expect(
+      regionLabelForTable(
+        "F1 race trip cost",
+        "Three worked examples: the 2027 British Grand Prix"
+      )
+    ).toBe(
+      "F1 race trip cost – Three worked examples: the 2027 British Grand Prix"
+    )
+    expect(regionLabelForTable("What to bring", "Can I bring…?")).toBe(
+      "What to bring: Can I bring…?"
+    )
+  })
+
+  it("never joins a prefix and heading with two colons", () => {
+    const name = regionLabelForTable(
+      "Abu Dhabi Grand Prix travel guide",
+      "Where to stay: Yas Island vs downtown Abu Dhabi vs Dubai"
+    )
+    expect(name).not.toMatch(/:.*:/)
+    expect(name.split(":").length - 1).toBe(1)
   })
 })
 
@@ -157,7 +185,7 @@ describe("GuideMarkdown scroll regions", () => {
       })
     )
     expect(html).toContain(
-      'aria-label="Abu Dhabi Grand Prix travel guide: Where to stay: Yas Island vs downtown Abu Dhabi vs Dubai"'
+      'aria-label="Abu Dhabi Grand Prix travel guide – Where to stay: Yas Island vs downtown Abu Dhabi vs Dubai"'
     )
     expect(html).not.toContain('aria-label="Table"')
   })
@@ -207,6 +235,24 @@ describe("shortPageLabel", () => {
         "Abu Dhabi GP for first-timers: tickets, app, what to expect"
       )
     ).toBe("Abu Dhabi GP for first-timers")
+  })
+
+  it("uses a short label when the title has no colon", () => {
+    expect(
+      shortPageLabel(
+        "What can you bring to the Abu Dhabi GP? Yas Marina rules",
+        "What to bring"
+      )
+    ).toBe("What to bring")
+    expect(
+      regionLabelForTable(
+        shortPageLabel(
+          "What can you bring to the Abu Dhabi GP? Yas Marina rules",
+          "What to bring"
+        ),
+        "Can I bring…?"
+      )
+    ).toBe("What to bring: Can I bring…?")
   })
 })
 
