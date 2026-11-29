@@ -266,7 +266,7 @@ function OfficialPackageRaceBodyCompact({
               : "Join the waitlist on F1 Experiences"}
           </SellerLink>
         ) : null}
-        <AllF1ExperiencesLink race={race} />
+        {extras === 0 ? <AllF1ExperiencesLink race={race} /> : null}
       </div>
       {extras > 0 ? (
         <MorePackageOptions count={extras}>
@@ -281,6 +281,7 @@ function OfficialPackageRaceBodyCompact({
               ))}
             </ul>
           ) : null}
+          <AllF1ExperiencesLink race={race} />
           <CircuitOffers race={race} />
           <HospitalityStore race={race} />
         </MorePackageOptions>
