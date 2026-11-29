@@ -30,8 +30,36 @@ describe("RacePhotoCredit", () => {
     expect(html).toContain("https://creativecommons.org/licenses/by-sa/4.0")
     expect(html).toContain("Wikimedia Commons")
     expect(html).toContain("hidden")
+    expect(html).toContain("flex-col-reverse")
+    expect(html).toContain("max-w-[12rem]")
+    expect(html).toContain("md:max-w-full")
+    expect(html.indexOf("race-photo-credit-pill")).toBeLessThan(
+      html.indexOf("race-photo-credit-details")
+    )
+    expect(html.indexOf("race-photo-credit-pill")).toBeLessThan(
+      html.indexOf("https://creativecommons.org/licenses/by-sa/4.0")
+    )
     expect(html).not.toMatch(/bg-\[#1c1916\] px-2 py-1 text-xs/)
     expect(html).not.toMatch(/\/cursor\/|handoff|series_wrong_circuit/)
+  })
+
+  it("puts the details panel after the pill in the DOM and caps the pill width below md", () => {
+    const html = renderToStaticMarkup(
+      createElement(RacePhotoCredit, { credit })
+    )
+    const pill = html.indexOf("race-photo-credit-pill")
+    const details = html.indexOf("race-photo-credit-details")
+    const licence = html.indexOf(
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    )
+    const commons = html.indexOf(credit.commonsUrl)
+    expect(pill).toBeGreaterThan(-1)
+    expect(details).toBeGreaterThan(pill)
+    expect(licence).toBeGreaterThan(details)
+    expect(commons).toBeGreaterThan(licence)
+    expect(html).toContain("flex-col-reverse")
+    expect(html).toContain("max-w-[12rem]")
+    expect(html).toContain("md:max-w-full")
   })
 
   it("keeps the credit in the accessibility tree when it is visually hidden", () => {
