@@ -73,13 +73,18 @@ describe("affiliate Ad call sites", () => {
     expect(source).not.toMatch(/AffiliateAdTag/)
   })
 
-  it("tags the hotel search link only when the affiliate id is set", () => {
-    const source = readFileSync(
-      path.join(process.cwd(), "app/hotels/page.tsx"),
-      "utf8"
-    )
-    expect(source).toMatch(/isHotelAffiliateConfigured\(\)/)
-    expect(source).toMatch(/AffiliateAdTag id=\{`hotel-ad-\$\{circuit.id\}`\}/)
-    expect(source).toMatch(/aria-describedby=\{/)
+  it("does not tag a hotel search on the hotels travel hub", () => {
+    const sources = [
+      "app/hotels/page.tsx",
+      "components/travel-hubs/travel-hub-page.tsx",
+      "components/travel-hubs/travel-hub-article.tsx",
+      "content/travel-hubs/hotels.md"
+    ].map(file => readFileSync(path.join(process.cwd(), file), "utf8"))
+    for (const source of sources) {
+      expect(source).not.toMatch(/isHotelAffiliateConfigured/)
+      expect(source).not.toMatch(/AffiliateAdTag/)
+      expect(source).not.toMatch(/buildHotelSearchUrl/)
+      expect(source).not.toMatch(/Search on Booking\.com/)
+    }
   })
 })

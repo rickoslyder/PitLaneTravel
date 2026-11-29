@@ -13,6 +13,12 @@ describe("sitemap static paths", () => {
     expect(staticSitemapUrl("/packages")).toBe(
       "https://www.pitlanetravel.com/packages"
     )
+    for (const path of ["/flights", "/hotels", "/transport"] as const) {
+      expect(SITEMAP_STATIC_PATHS).toContain(path)
+      expect(staticSitemapUrl(path)).toBe(
+        `https://www.pitlanetravel.com${path}`
+      )
+    }
     expect(SITEMAP_STATIC_PATHS).toContain("/cancellation")
     expect(staticSitemapUrl("/cancellation")).toBe(
       "https://www.pitlanetravel.com/cancellation"

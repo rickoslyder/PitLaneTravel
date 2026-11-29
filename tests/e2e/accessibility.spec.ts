@@ -1321,19 +1321,33 @@ test.describe("circuit hubs for every series", () => {
   })
 })
 
-test.describe("retired travel tools", () => {
-  for (const path of [
-    "/flights",
-    "/hotels",
-    "/transport",
-    "/flights/",
-    "/hotels/",
-    "/transport/"
-  ]) {
-    test(`${path} moves permanently to /circuits`, async ({ request }) => {
+test.describe("travel hubs", () => {
+  for (const path of ["/flights", "/hotels", "/transport"]) {
+    test(`${path} is a 200 indexable page`, async ({ request }) => {
       const response = await request.get(path, { maxRedirects: 0 })
-      expect(response.status(), path).toBe(301)
-      expect(response.headers()["location"], path).toBe("/circuits")
+      expect(response.status(), path).toBe(200)
+      const html = await response.text()
+      expect(html, path).not.toMatch(
+        /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i
+      )
+      expect(html, path).toMatch(
+        new RegExp(
+          `<link[^>]+rel=["']canonical["'][^>]+href=["']https://www.pitlanetravel.com${path}["']`,
+          "i"
+        )
+      )
+    })
+
+    test(`${path}/ is a one-hop slash redirect to ${path}`, async ({
+      request
+    }) => {
+      const response = await request.get(`${path}/`, { maxRedirects: 0 })
+      expect(response.status(), `${path}/`).toBe(308)
+      const location = response.headers()["location"]
+      expect(location, `${path}/`).toBeTruthy()
+      expect(new URL(location, "http://127.0.0.1").pathname, `${path}/`).toBe(
+        path
+      )
     })
   }
 })

@@ -104,7 +104,7 @@ export const CIRCUIT_HUB_SECTION_LABELS: Record<CircuitHubSectionId, string> = {
   sources: "Sources"
 }
 
-/** DOM id for a section heading. Getting around also keeps #getting-around. */
+/** DOM id for a section heading. The heading keeps #getting-around; #getting-around-on-race-weekend is an alias. */
 export function circuitHubSectionHeadingId(id: CircuitHubSectionId): string {
   return id === "getting-around" ? "getting-around-on-race-weekend" : id
 }

@@ -192,12 +192,17 @@ describe("circuit hub with data", () => {
       "faq",
       "sources"
     ]
+    const headingIds = ids.map(id =>
+      id === "getting-around" ? "getting-around-on-race-weekend" : id
+    )
     expect(hub.sections.map(section => section.id)).toEqual(ids)
-    expect(matches(html, /<h2 id="([^"]+)"/g)).toEqual(ids)
+    expect(matches(html, /<h2 id="([^"]+)"/g)).toEqual(headingIds)
     expect(matches(html, /<section aria-labelledby="([^"]+)"/g)).toEqual([
       "hero",
-      ...ids
+      ...headingIds
     ])
+    expect(html).toMatch(/<span id="getting-around"/)
+    expect(html).toContain("Getting around on race weekend")
     expect(matches(html, /<h3 id="([^"]+)"/g)).toEqual([
       "grandstands",
       "airports",

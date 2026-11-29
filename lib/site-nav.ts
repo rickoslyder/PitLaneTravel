@@ -38,8 +38,7 @@ export const accountNav: readonly NavLink[] = [
 ]
 
 /**
- * Travel tools that predate the circuit pages. They keep working inside the
- * site shell until their content moves into each circuit page.
+ * Editorial travel hubs linked from the footer: flights, hotels and transport.
  */
 export const legacyTravelTools: readonly NavLink[] = [
   { href: "/flights", label: "Flights" },
