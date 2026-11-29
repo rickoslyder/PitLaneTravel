@@ -1,8 +1,9 @@
 import { format, parseISO } from "date-fns"
+import { type RaceTicketStatus } from "@/data/race-ticket-status"
 import {
-  RACE_TICKET_STATUS,
-  type RaceTicketStatus
-} from "@/data/race-ticket-status"
+  officialSellerHref,
+  officialTicketStatusEntry
+} from "@/lib/public-ticket-status"
 import { raceHasFinished } from "@/lib/finished-race"
 import { formatRaceCalendarDate } from "@/lib/race-datetime"
 import type { RaceWithDetails } from "@/types/race"
@@ -70,13 +71,14 @@ function distinctLocation(
 export function ticketKeyFact(
   slug: string | null | undefined
 ): RaceKeyFactsTicket | null {
-  const entry = slug ? RACE_TICKET_STATUS[slug] : undefined
-  if (!entry) return null
+  const entry = officialTicketStatusEntry(slug)
+  const sellerUrl = officialSellerHref(entry)
+  if (!entry || !sellerUrl) return null
 
   return {
     label: TICKET_LABELS[entry.status],
     checkedOnLabel: checkedOnLabel(entry.checkedOn),
-    sellerUrl: entry.sellerUrl,
+    sellerUrl,
     sellerName: entry.sellerName
   }
 }

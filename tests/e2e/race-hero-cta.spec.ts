@@ -151,7 +151,7 @@ test.describe("race hero CTAs", () => {
     expect(outboundHops).toEqual([])
   })
 
-  test("Mexico City E-Prix 2027 has one red Plan your trip button and the empty note", async ({
+  test("Mexico City E-Prix 2027 shows the same on-sale status in the hero and Key facts", async ({
     page
   }) => {
     for (const viewport of [
@@ -170,9 +170,9 @@ test.describe("race hero CTAs", () => {
         })
       ).toBeVisible()
       await expectCtasClearOfConsent(page)
-      expect(await redHeroLabels(page)).toEqual(["Plan your trip"])
+      expect(await redHeroLabels(page)).toEqual(["Find tickets"])
       await expect(
-        page.locator("[data-race-hero-ctas]").getByText("Find tickets")
+        page.getByText("Tickets aren't listed yet", { exact: false })
       ).toHaveCount(0)
     }
 
@@ -183,23 +183,27 @@ test.describe("race hero CTAs", () => {
         .locator("[data-race-key-facts]")
         .getByText("On sale (checked 28 November 2026).", { exact: false })
     ).toBeVisible()
+    await expect(
+      page.getByRole("button", {
+        name: `Find tickets for ${E2E_MEXICO_CITY_EPRIX_2027_NAME}`,
+        exact: true
+      })
+    ).toBeVisible()
 
     await page
       .getByRole("button", {
-        name: `Plan your trip to ${E2E_MEXICO_CITY_EPRIX_2027_NAME}`,
+        name: `Find tickets for ${E2E_MEXICO_CITY_EPRIX_2027_NAME}`,
         exact: true
       })
       .click()
 
-    await expect(page).toHaveURL(/[?&]tab=travel(?:&|$)/)
-    await expect(
-      page.getByText("Search Flights", { exact: true }).first()
-    ).toBeVisible()
-    await expectOneCanonical(page)
-    await page.getByRole("tab", { name: "Tickets" }).click()
+    await expect(page).toHaveURL(/[?&]tab=tickets(?:&|$)/)
     await expect(page.locator("#tab-content")).toContainText(
       "On sale (checked 28 November 2026)"
     )
+    await expect(
+      page.getByText("Tickets aren't listed yet", { exact: false })
+    ).toHaveCount(0)
     await expectOneCanonical(page)
   })
 

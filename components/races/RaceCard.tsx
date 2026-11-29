@@ -133,6 +133,7 @@ export function RaceCard({
             raceName={race.name}
             raceHref={raceHref}
             listingState={cardListingState}
+            slug={race.slug}
             cancelled={isCancelled}
             fullWidth={false}
             onViewDetails={onClick}
@@ -211,6 +212,7 @@ export function RaceCard({
           raceName={race.name}
           raceHref={raceHref}
           listingState={cardListingState}
+          slug={race.slug}
           cancelled={isCancelled}
           onViewDetails={onClick}
         />

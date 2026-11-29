@@ -67,6 +67,7 @@ export function toListingCardModel(
       race.circuit?.timezone_id
     ),
     href,
+    slug: race.slug,
     cancelled,
     cancellationReason: race.cancellation_reason ?? null,
     coverage,

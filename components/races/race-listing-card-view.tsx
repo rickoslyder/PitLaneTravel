@@ -13,6 +13,7 @@ import {
   findTicketsAccessibleName,
   planYourTripAccessibleName
 } from "@/components/races/tickets/ticket-presentation"
+import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
 import type { RaceTiming } from "@/lib/race-calendar-window"
 import { cn } from "@/lib/utils"
@@ -39,6 +40,7 @@ export type ListingCardModel = {
   dateIso: string
   dateLabel: string
   href: string
+  slug?: string | null
   cancelled: boolean
   cancellationReason: string | null
   coverage?: PublicCoverageSummary
@@ -92,9 +94,14 @@ function ListingCtas({ model }: { model: ListingCardModel }) {
         >
           {PLAN_YOUR_TRIP_LABEL}
         </a>
-        <p className="text-muted-foreground text-center text-xs leading-5">
-          {TICKETS_NOT_LISTED_NOTE}
-        </p>
+        {showTicketsNotListedNote({
+          hasListings: false,
+          slug: model.slug
+        }) ? (
+          <p className="text-muted-foreground text-center text-xs leading-5">
+            {TICKETS_NOT_LISTED_NOTE}
+          </p>
+        ) : null}
       </div>
     )
   }

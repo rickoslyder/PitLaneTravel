@@ -6,6 +6,7 @@ import { firstRaceIdWithImage } from "@/lib/race-series-image"
 import { RaceCard } from "./RaceCard"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
 import type { TicketListingState } from "@/components/races/tickets/ticket-availability"
+import { publicTicketListingState } from "@/lib/public-ticket-status"
 
 interface RaceGridProps<T extends SeriesCalendarRace> {
   /** The races to display */
@@ -38,9 +39,12 @@ export function RaceGrid<T extends SeriesCalendarRace>({
   const handleClick =
     onRaceClick ?? ((race: T) => router.push(`/races/${race.slug || race.id}`))
 
-  const listingStateFor = (raceId: string): TicketListingState | undefined => {
+  const listingStateFor = (race: T): TicketListingState | undefined => {
     if (!ticketed) return undefined
-    return ticketed.has(raceId) ? "listed" : "empty"
+    return publicTicketListingState({
+      hasListings: ticketed.has(race.id),
+      slug: race.slug
+    })
   }
 
   if (viewType === "grid") {
@@ -56,7 +60,7 @@ export function RaceGrid<T extends SeriesCalendarRace>({
               coverage={coverageByRaceId?.[race.id]}
               imagePriority={race.id === priorityRaceId}
               imageSizes={imageSizes}
-              listingState={listingStateFor(race.id)}
+              listingState={listingStateFor(race)}
             />
           </div>
         ))}
@@ -73,7 +77,7 @@ export function RaceGrid<T extends SeriesCalendarRace>({
             onClick={() => handleClick(race)}
             variant="list"
             coverage={coverageByRaceId?.[race.id]}
-            listingState={listingStateFor(race.id)}
+            listingState={listingStateFor(race)}
           />
         </div>
       ))}
