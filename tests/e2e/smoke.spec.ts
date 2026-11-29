@@ -624,7 +624,13 @@ async function assertImagelessRaceCard(page: Page): Promise<void> {
   const fallback = card.locator("[data-race-image-fallback]")
   await expect(fallback).toBeVisible()
   await expect(fallback).toContainText(E2E_IMAGELESS_CIRCUIT_NAME)
-  await expect(fallback).toContainText("FE")
+  // The card's own series badge sits over the fallback, so the fallback
+  // names the series only in its accessible label, never a second chip.
+  await expect(card.locator(".race-listing-badges-overlay")).toContainText(
+    "FE"
+  )
+  await expect(fallback).toHaveAttribute("aria-label", /^FE /)
+  await expect(fallback).not.toContainText("FE")
   await expect(fallback.locator("[data-country-flag]")).toHaveText("🇵🇹")
   await expect(card.locator("img")).toHaveCount(0)
 }
