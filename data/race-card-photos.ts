@@ -487,12 +487,12 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
   },
   {
     src: "/images/race-cards/mandalika-motogp.webp",
-    alt: "MotoGP riders racing in the wet at the Mandalika circuit",
-    author: "Andika Wahyu / Portal Informasi Indonesia",
-    licence: "public domain",
-    licenceUrl: "https://commons.wikimedia.org/wiki/Template:PD-IDGov",
+    alt: "Turn 10 at the Mandalika circuit, with the coast and hills beyond",
+    author: "Box Repsol",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:MotoGP_di_Sirkuit_Balapan_Pertamina_Mandalika,_NTB,_Indonesia.jpg",
+      "https://commons.wikimedia.org/wiki/File:Turn_10_Mandalika_International_Circuit.jpg",
     races: [
       {
         slug: "grand-prix-of-indonesia-2027-motogp-2027",
