@@ -180,7 +180,10 @@ export function RaceHero({
         <div className="bg-primary absolute inset-x-0 top-0 -z-10 m-auto size-[310px] rounded-full opacity-20 blur-[100px]" />
       </div>
 
-      <div className="container relative flex h-full min-w-0 max-w-full flex-col items-center justify-start gap-3 p-4 sm:justify-center sm:gap-6 sm:px-6 sm:pb-28 sm:pt-0 lg:px-8">
+      <div
+        data-race-hero-content=""
+        className="container relative flex h-full min-w-0 max-w-full flex-col items-center justify-start gap-3 p-4 sm:justify-center sm:gap-6 sm:px-6 sm:pb-28 sm:pt-0 lg:px-8"
+      >
         <div className="mx-auto flex w-full max-w-4xl flex-col text-center">
           <div className="flex flex-wrap items-center justify-center gap-2">
             <Badge
