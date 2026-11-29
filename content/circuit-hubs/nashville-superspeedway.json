@@ -1,0 +1,143 @@
+{
+  "slug": "nashville-superspeedway",
+  "sources": [
+    "https://www.nashvillesuperspeedway.com/fans/directions/",
+    "https://www.musiccitygp.com/news-multimedia/news/2026/06/16/06-16-glt",
+    "https://www.musiccitygp.com/plan-ahead/a-to-z"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Nashville International",
+        "code": "BNA",
+        "distance": "about 47 km",
+        "note": "(29 miles), around 40 minutes by road in clear traffic. Hire a car or take a rideshare.",
+        "distanceSource": "editorial"
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Race-day shuttle",
+      "Rideshare"
+    ],
+    "stayAreas": [
+      {
+        "name": "Downtown Nashville",
+        "summary": "about 55 km, around 45 minutes by road in clear traffic. It's the starting point for the race-day shuttle at Music City Center."
+      },
+      {
+        "name": "Lebanon, Tennessee",
+        "summary": "the city nearest the track, about 29 km, around 25 minutes by road in clear traffic."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Nashville Superspeedway is in Lebanon, Tennessee, east of Nashville. It hosts IndyCar's Music City Grand Prix and NASCAR. The shuttle details below are from the 2026 race, and the 2027 shuttle hasn't been announced yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airport",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "text": "From the I-40 or I-24, take the I-840 to exit 65. Exit 61 (Couchville Pike) is closed to race traffic."
+            },
+            {
+              "text": "From the US 231, come in on the SR 452."
+            },
+            {
+              "text": "After the race, the I-840 ramps to the SR 452 close for an hour, and infield traffic is held for at least an hour."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "race-day-shuttle",
+          "title": "Race-day shuttle",
+          "intro": "In 2026, Gray Line Tennessee ran a coach shuttle on race day between Music City Center in downtown Nashville and the speedway. A return ticket cost $29.95, and under-6s rode free with an adult. Coaches left at 11:00 and 14:00, and came back one hour after the chequered flag.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "rideshare",
+          "title": "Rideshare",
+          "intro": "Rideshare pick-up and drop-off is at RV Check In on Sterling Marlin Drive. Give your driver 400 Victory Lane Drive, Lebanon, TN 37090, which is outside Turn 2.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "If you drive, expect to wait at least an hour after the race before the traffic moves."
+            },
+            {
+              "text": "Take the shuttle and you won't have to drive in the post-race traffic yourself."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "downtown-nashville",
+          "title": "Downtown Nashville",
+          "body": "about 55 km, around 45 minutes by road in clear traffic. It's the starting point for the race-day shuttle at Music City Center."
+        },
+        {
+          "id": "lebanon-tennessee",
+          "title": "Lebanon, Tennessee",
+          "body": "the city nearest the track, about 29 km, around 25 minutes by road in clear traffic."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at nashville superspeedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "nashville superspeedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at nashville superspeedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near nashville superspeedway",
+      "src": null
+    }
+  ]
+}

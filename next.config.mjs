@@ -38,7 +38,10 @@ const nextConfig = {
     "/guides": ["./content/guides/**/*"],
     "/guides/[slug]": ["./content/guides/**/*"],
     "/guides/[slug]/[subpage]": ["./content/guides/**/*"],
-    "/sitemap.xml": ["./content/guides/**/*"]
+    "/circuits": ["./content/circuit-hubs/**/*"],
+    "/circuits/[slug]": ["./content/circuit-hubs/**/*"],
+    "/races/[slug]": ["./content/circuit-hubs/**/*"],
+    "/sitemap.xml": ["./content/guides/**/*", "./content/circuit-hubs/**/*"]
   },
   images: {
     formats: ["image/avif", "image/webp"],

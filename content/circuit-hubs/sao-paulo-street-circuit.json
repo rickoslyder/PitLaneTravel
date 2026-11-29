@@ -1,0 +1,113 @@
+{
+  "slug": "sao-paulo-street-circuit",
+  "sources": [
+    "https://www.sptrans.com.br/noticias/sptrans-tera-linha-especial-para-corrida-da-formula-e/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "São Paulo/Congonhas",
+        "code": "CGH",
+        "distance": "about 16 km",
+        "note": "around 25 minutes by road in clear traffic, by taxi or app car.",
+        "distanceSource": "editorial"
+      },
+      {
+        "name": "São Paulo/Guarulhos International",
+        "code": "GRU",
+        "distance": "about 23 km",
+        "note": "around 25 minutes by road in clear traffic, by taxi or app car.",
+        "distanceSource": "editorial"
+      }
+    ],
+    "transitOptions": [
+      "Metrô and special bus"
+    ],
+    "stayAreas": [
+      {
+        "name": "Santana and Tietê",
+        "summary": "the area around Portuguesa-Tietê station on Metrô Line 1, about 3 km, around 5 minutes by road in clear traffic. The special bus boards here."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The São Paulo Street Circuit runs around the Anhembi Sambadrome in the north of the city, and hosts the Formula E São Paulo E-Prix (provisional for 2027). The 2027 transport plan hasn't been published yet. The bus details below are from the December 2025 E-Prix. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "kind": "airports"
+        },
+        {
+          "id": "metr-and-special-bus",
+          "title": "Metrô and special bus",
+          "intro": "Take Metrô Line 1-Blue to Portuguesa-Tietê. For the 2025 E-Prix, SPTrans ran an express electric bus, line 179A/10 Metrô Tietê – Pq. Anhembi, on race day from 05:00 to 19:00, at the standard fare of R$5.00. You board at Av. Cruzeiro do Sul 1777, near the station. The bus drops off and picks up on Av. Olavo Fontoura, opposite Anhembi Gate 02.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": "The special bus from Metrô Tietê was the official way in for 2025. No official parking at Anhembi has been published.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Plan on the Metrô and the special bus rather than driving."
+            },
+            {
+              "text": "The 2025 bus ran until 19:00, so check the 2027 times before you plan your evening."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "santana-and-tiet",
+          "title": "Santana and Tietê",
+          "body": "the area around Portuguesa-Tietê station on Metrô Line 1, about 3 km, around 5 minutes by road in clear traffic. The special bus boards here."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at sao paulo street circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "sao paulo street circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at sao paulo street circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near sao paulo street circuit",
+      "src": null
+    }
+  ]
+}

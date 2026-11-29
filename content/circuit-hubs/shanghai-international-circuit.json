@@ -1,0 +1,160 @@
+{
+  "slug": "shanghai-international-circuit",
+  "sources": [
+    "https://touch.shio.gov.cn/jsp/jrsh_detail_en.jsp?id=20260312203413394",
+    "https://english.shanghai.gov.cn/en-SportsEvents/20260309/cf82210fa8ba432dae1b4ba52c0d1eaf.html",
+    "https://english.shanghai.gov.cn/en-SportsEvents/20260311/933bcc13c7c44363a04a036b4888a7de.html",
+    "https://www.formula1.com/en/latest/article/destination-shanghai-an-f1-fans-guide.5Em5C11A9aZ641WaxU4fX",
+    "https://www.fia.com/sites/default/files/media_kit_-_chinese_gp.pdf"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Shanghai Hongqiao International",
+        "code": "SHA",
+        "distance": "about 20 km",
+        "note": "around 30 minutes by road. Take a taxi or ride-hailing car, or the Metro (Line 2 or 10), then change to Line 11 for Shanghai Circuit station.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Shanghai Pudong International",
+        "code": "PVG",
+        "distance": "about 70 km",
+        "note": "by road, so allow at least an hour. Take a taxi or ride-hailing car, or Metro Line 2, then change to Line 11.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Metro Line 11",
+      "Road closures and parking",
+      "Shuttles",
+      "Ride-hailing"
+    ],
+    "stayAreas": [
+      {
+        "name": "Jiading New City",
+        "summary": "the Line 11 hub nearest the circuit, about 4 km, around 5 minutes by road in clear traffic. Volunteers helped here on race days."
+      },
+      {
+        "name": "Central Shanghai (People's Square / Jing'an)",
+        "summary": "city-centre hotels, about 38 km, around 1 hour by road in clear traffic. Line 11, via the Jiaotong University or Longde Rd interchange, takes about an hour."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Shanghai International Circuit is in Jiading, north-west of central Shanghai. It hosts the F1 Chinese Grand Prix, and the Formula E Shanghai E-Prix is provisional for 2027. The travel details below are from the March 2026 Chinese Grand Prix, and the 2027 plan hasn't been published yet. A Formula E weekend may use a different plan. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "kind": "airports"
+        },
+        {
+          "id": "metro-line-11",
+          "title": "Metro Line 11",
+          "intro": "Line 11 runs to Shanghai Circuit station, right next to the track, and it's the recommended way in. From central Shanghai the trip takes around an hour, and the station is a few minutes' walk from Gate 1. In 2026, trains ran every 6 minutes off-peak on Friday and about every 4 minutes on Saturday and Sunday. Bilingual volunteers helped at Shanghai Circuit, Baiyin Road and Jiading New City stations.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "road-closures-and-parking",
+          "title": "Road closures and parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "On race Saturday and Sunday in 2026, from 07:30 to 18:30, the approaches on Baiyin Rd, Yi'ning Rd, Anchen Rd, Anxiao Rd and East Yuanguo Rd were closed to vehicles without an F1 parking permit, and to bikes and other non-motorised vehicles."
+            },
+            {
+              "text": "All F1 car parks need a permit. Without one, use the public car parks east of Shengxin Rd, south of Bao'an Hwy or west of North Jiasong Rd, or a shopping-centre car park near a metro station, then take Line 11."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "shuttles",
+          "title": "Shuttles",
+          "intro": "In 2026 there were six dedicated shuttle routes, run by Qiangsheng and Jinjiang. A free Grandstand E shuttle ran from P5 (near J) to P13 from 08:30 to 15:00, and back from 09:30 to 15:00. Entrances 1, 2, 6 and 9 were open to grandstand ticket holders.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "ride-hailing",
+          "title": "Ride-hailing",
+          "intro": "Drop-off is only at the Baiyin Rd / Linze Rd junction or the Donghuan Rd / Yi'ning Rd junction.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Take Line 11. The roads around the circuit closed from 07:30 on Saturday and Sunday."
+            },
+            {
+              "text": "Set your ride-hailing drop-off to one of the two permitted junctions before you book."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "jiading-new-city",
+          "title": "Jiading New City",
+          "body": "the Line 11 hub nearest the circuit, about 4 km, around 5 minutes by road in clear traffic. Volunteers helped here on race days."
+        },
+        {
+          "id": "central-shanghai-people-s-square-jing-an",
+          "title": "Central Shanghai (People's Square / Jing'an)",
+          "body": "city-centre hotels, about 38 km, around 1 hour by road in clear traffic. Line 11, via the Jiaotong University or Longde Rd interchange, takes about an hour."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at shanghai international circuit",
+      "src": "/images/circuits/shanghai-international-circuit/photo-getting-there-800.webp"
+    },
+    {
+      "id": "overview",
+      "alt": "shanghai international circuit",
+      "src": "/images/circuits/shanghai-international-circuit/photo-overview-800.webp"
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at shanghai international circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near shanghai international circuit",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#chinese-grand-prix"
+}

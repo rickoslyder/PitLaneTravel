@@ -1,0 +1,168 @@
+{
+  "slug": "circuito-del-jarama",
+  "sources": [
+    "https://www.jarama.org/el-circuito/como-llegar",
+    "https://www.jarama.org/actualidad/noticias/recomendaciones-para-llegar-al-2026-cupra-raval-madrid-e-prix",
+    "https://www.interior.gob.es/opencms/eu/detalle/articulo/La-DGT-establece-medidas-para-regular-la-circulacion-en-los-accesos-al-Circuito-del-Jarama-durante-el-sabado-21-de-marzo/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Adolfo Suárez Madrid-Barajas",
+        "code": "MAD",
+        "distance": "about 24 km",
+        "note": "around 20 minutes by road in clear traffic by taxi. By public transport, head for the Plaza de Castilla interchange and take bus 171. From Terminals 1–3, take Metro line 8, then line 9. From Terminal 4, take Cercanías C1, then Metro line 10.",
+        "distanceSource": "editorial"
+      }
+    ],
+    "transitOptions": [
+      "Interurban buses",
+      "By road and parking",
+      "Free E-Prix shuttle",
+      "Taxis and VTC"
+    ],
+    "stayAreas": [
+      {
+        "name": "North Madrid (Plaza de Castilla / Chamartín)",
+        "summary": "about 25 km, around 25 minutes by road in clear traffic. It's a hub for Metro lines 1, 9 and 10, and buses 171, 193 and 195 leave from Plaza de Castilla."
+      },
+      {
+        "name": "Las Tablas (Distrito Telefónica)",
+        "summary": "about 19 km, around 20 minutes by road in clear traffic, on Metro line 10, and the starting point for the free E-Prix shuttle."
+      },
+      {
+        "name": "San Sebastián de los Reyes and Alcobendas",
+        "summary": "the towns nearest the circuit. Their centres are about 16 km, around 15 minutes by road in clear traffic."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Jarama is at km 28 of the A-1, north of Madrid in San Sebastián de los Reyes. It hosts the Formula E Madrid E-Prix, provisional for 2027. The 2027 event transport plan hasn't been published yet, so the event details below are from 2026. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airport",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "kind": "airports"
+        },
+        {
+          "id": "interurban-buses",
+          "title": "Interurban buses",
+          "intro": "From the Plaza de Castilla interchange, take line 195 or 193 to \"Ctra. A1 – Urb. Ciudalcampo\" (stop 4241), or line 171 to \"Pza. La Fuente – Urb. Ciudalcampo\" (stop 4226), then walk to the circuit.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "by-road-and-parking",
+          "title": "By road and parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "Take the A-1 (Autovía de Burgos) towards Burgos and leave at exit 28."
+            },
+            {
+              "text": "For the 2026 E-Prix, the DGT (Spain's traffic authority) advised drivers not going to the circuit to avoid the A-1 between km 14 and km 27 from 07:00 to 17:00."
+            },
+            {
+              "label": "P-1",
+              "text": "next to the circuit, with 3,800 spaces, including spaces for disabled drivers. Reach it via the A-1 turnarounds at km 26 (service road) or km 30 (San Agustín de Guadalix)."
+            },
+            {
+              "label": "P-2",
+              "text": "opposite the circuit, with 1,900 spaces, entered from the service road at km 28. A bus runs from here to the circuit all day."
+            },
+            {
+              "text": "Don't park on the hard shoulder. The organiser encourages and rewards car-sharing."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "free-e-prix-shuttle",
+          "title": "Free E-Prix shuttle",
+          "intro": "In 2026, free organiser buses ran all day to the circuit from the park-and-ride by the Telefónica building (\"Distrito C\", M-40/A-1) in Las Tablas, next to Metro Ronda de la Comunicación (line 10). Several bus routes also stop there.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "taxis-and-vtc",
+          "title": "Taxis and VTC",
+          "intro": "Taxis and VTC cars have a dedicated drop-off zone next to Access 3.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Leave the car at Distrito C and take the free shuttle to avoid race-day traffic on the A-1."
+            },
+            {
+              "text": "If you drive, P-2 has a bus to the circuit, so you don't need a space in P-1."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "north-madrid-plaza-de-castilla-chamart-n",
+          "title": "North Madrid (Plaza de Castilla / Chamartín)",
+          "body": "about 25 km, around 25 minutes by road in clear traffic. It's a hub for Metro lines 1, 9 and 10, and buses 171, 193 and 195 leave from Plaza de Castilla."
+        },
+        {
+          "id": "las-tablas-distrito-telef-nica",
+          "title": "Las Tablas (Distrito Telefónica)",
+          "body": "about 19 km, around 20 minutes by road in clear traffic, on Metro line 10, and the starting point for the free E-Prix shuttle."
+        },
+        {
+          "id": "san-sebasti-n-de-los-reyes-and-alcobendas",
+          "title": "San Sebastián de los Reyes and Alcobendas",
+          "body": "the towns nearest the circuit. Their centres are about 16 km, around 15 minutes by road in clear traffic."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at circuito del jarama",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "circuito del jarama",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at circuito del jarama",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near circuito del jarama",
+      "src": null
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "slug": "autodromo-internazionale-del-mugello",
+  "sources": [
+    "https://www.trenitalia.com/it/chi-siamo/comunicati-stampa/20260526-corse-straordinarie-motogp-mugello.html",
+    "https://www.mugellocircuit.it/images/stories/pdf/2026/cartina-parcheggi-2026-v6.pdf",
+    "https://mugellocircuit.it/en/45-autodromo/dove-siamo"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Florence Peretola",
+        "code": "FLR",
+        "distance": "about 35 km",
+        "note": "around 50 minutes by road in clear traffic. Hire a car, or take the tram to Firenze SMN and then a regional train to Borgo San Lorenzo.",
+        "distanceSource": "editorial"
+      },
+      {
+        "name": "Bologna Guglielmo Marconi",
+        "code": "BLQ",
+        "distance": "about 80 km",
+        "note": "around 1 hour 15 minutes by road in clear traffic. Hire a car and take the A1 to the Barberino di Mugello exit.",
+        "distanceSource": "editorial"
+      },
+      {
+        "name": "Pisa International",
+        "code": "PSA",
+        "distance": "about 130 km",
+        "note": "around 1 hour 50 minutes by road in clear traffic. Or take the train to Florence, then a regional train to Borgo San Lorenzo.",
+        "distanceSource": "editorial"
+      }
+    ],
+    "transitOptions": [
+      "By train",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Scarperia",
+        "summary": "the village next to the circuit, about 3 km, around 5 minutes by road in clear traffic. Several car parks are on its streets."
+      },
+      {
+        "name": "Borgo San Lorenzo",
+        "summary": "about 6 km, around 15 minutes by road in clear traffic. Its station had the extra race-weekend trains from Florence and Faenza in 2026."
+      },
+      {
+        "name": "Florence",
+        "summary": "about 34 km, around 40 minutes by road in clear traffic, with regional trains from Firenze SMN to Borgo San Lorenzo."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Mugello is in the Tuscan hills north of Florence, next to Scarperia. It hosts the MotoGP Grand Prix of Italy, provisional for 2027. The train and parking details below are from the 2026 race (29–31 May). Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "kind": "airports"
+        },
+        {
+          "id": "by-train",
+          "title": "By train",
+          "intro": "For the 2026 race weekend (Saturday 30 and Sunday 31 May), Trenitalia and the Region of Tuscany ran 8 extra trains and added seats on regular trains to Borgo San Lorenzo from Florence and Faenza. On Saturday an extra train left Borgo San Lorenzo at 18:06 for Firenze SMN. You need a ticket to travel, so buy your return ticket in advance.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": "The official 2026 parking map numbers the car and motorcycle parks 4 to 27, plus area A. They're reached through four entrances: Scarperia, Palagio, Luco and Arrabbiata.",
+          "items": [
+            {
+              "label": "Scarperia",
+              "text": "Via della Resistenza, Via Pian della Donna, Viale Dante (SP 503) and Viale Matteotti."
+            },
+            {
+              "label": "Viale dell'Autodromo",
+              "text": "area A, areas 4–5 and the Ducati motorcycle park."
+            },
+            {
+              "label": "Via Figliano, Borgo San Lorenzo",
+              "text": "areas 23–25."
+            },
+            {
+              "label": "SP 42",
+              "text": "area 27."
+            }
+          ],
+          "body": "The map also shows a coach park, reserved circuit car parks and a separate paddock entrance."
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": "Most fans arrive by car or by train to Borgo San Lorenzo. Check the local bus operator's race-weekend services before you travel. The 2027 details haven't been published yet.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Buy your return train ticket before you travel. You can't board without one."
+            },
+            {
+              "text": "Check the parking map for the entrance nearest your area before you set off."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "scarperia",
+          "title": "Scarperia",
+          "body": "the village next to the circuit, about 3 km, around 5 minutes by road in clear traffic. Several car parks are on its streets."
+        },
+        {
+          "id": "borgo-san-lorenzo",
+          "title": "Borgo San Lorenzo",
+          "body": "about 6 km, around 15 minutes by road in clear traffic. Its station had the extra race-weekend trains from Florence and Faenza in 2026."
+        },
+        {
+          "id": "florence",
+          "title": "Florence",
+          "body": "about 34 km, around 40 minutes by road in clear traffic, with regional trains from Firenze SMN to Borgo San Lorenzo."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at autodromo internazionale del mugello",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "autodromo internazionale del mugello",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at autodromo internazionale del mugello",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near autodromo internazionale del mugello",
+      "src": null
+    }
+  ]
+}

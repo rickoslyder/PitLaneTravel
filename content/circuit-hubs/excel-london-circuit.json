@@ -1,0 +1,156 @@
+{
+  "slug": "excel-london-circuit",
+  "sources": [
+    "https://www.excel.london/visitor/getting-here",
+    "https://www.excel.london/visitor/hotels",
+    "https://www.fiaformulae.com/en/great-britain",
+    "https://www.fiaformulae.com/en/calendar"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "London City Airport",
+        "code": "LCY",
+        "distance": "about 2 km",
+        "note": "around 5 minutes by road in clear traffic. Take the DLR towards Custom House / Prince Regent.",
+        "distanceSource": "editorial"
+      },
+      {
+        "name": "London Heathrow",
+        "code": "LHR",
+        "distance": null,
+        "note": "the Elizabeth line runs direct to Custom House. If you drive, it's about 39 km, around 1 hour by road in clear traffic.",
+        "distanceSource": "editorial"
+      },
+      {
+        "name": "London Stansted",
+        "code": "STN",
+        "distance": null,
+        "note": "take the Stansted Express or another train to Stratford or Liverpool Street, then the Elizabeth line or DLR. If you drive, it's about 58 km, around 1 hour by road in clear traffic.",
+        "distanceSource": "editorial"
+      }
+    ],
+    "transitOptions": [
+      "Elizabeth line and DLR"
+    ],
+    "stayAreas": [
+      {
+        "name": "Royal Docks",
+        "summary": "hotels right next to ExCeL, within walking distance of Custom House and Prince Regent."
+      },
+      {
+        "name": "Canary Wharf",
+        "summary": "about 4 km, around 10 minutes by road in clear traffic, two stops from Custom House on the DLR or Elizabeth line."
+      },
+      {
+        "name": "Stratford",
+        "summary": "about 7 km, around 15 minutes by road in clear traffic, an Elizabeth line and DLR hub with direct trains to Custom House."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The ExCeL London Circuit ran inside and around the ExCeL exhibition centre in London's Royal Docks, and hosted the London E-Prix up to the 2025–26 season. The directions below are the venue's year-round ones. Checked 29 November 2026.",
+      "notice": {
+        "title": "What's changed",
+        "body": "the London E-Prix leaves ExCeL after the 2025–26 season. Formula E's 2027 calendar puts both London rounds at [Brands Hatch](/circuits/brands-hatch) on 29–30 May 2027.",
+        "href": "/circuits/brands-hatch",
+        "hrefLabel": "Brands Hatch"
+      },
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": null,
+          "kind": "airports"
+        },
+        {
+          "id": "elizabeth-line-and-dlr",
+          "title": "Elizabeth line and DLR",
+          "intro": null,
+          "items": [
+            {
+              "text": "**Custom House** (Elizabeth line and DLR) is about 200 m from the West Entrance."
+            },
+            {
+              "text": "**Prince Regent** (DLR) is about 200 m from the East Entrance."
+            },
+            {
+              "text": "The two stations are about 1 km apart if you walk through the venue. The West and East Entrances are about 600 m apart."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": "The venue is built around rail. Use Custom House for the West Entrance and Prince Regent for the East Entrance, and check which end your seats or zone are at before you set off.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Check the E-Prix's venue before you book. From 2027 the London round is at Brands Hatch, not ExCeL."
+            },
+            {
+              "text": "If you're flying into London City, you're one short DLR ride from the venue."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "royal-docks",
+          "title": "Royal Docks",
+          "body": "hotels right next to ExCeL, within walking distance of Custom House and Prince Regent."
+        },
+        {
+          "id": "canary-wharf",
+          "title": "Canary Wharf",
+          "body": "about 4 km, around 10 minutes by road in clear traffic, two stops from Custom House on the DLR or Elizabeth line."
+        },
+        {
+          "id": "stratford",
+          "title": "Stratford",
+          "body": "about 7 km, around 15 minutes by road in clear traffic, an Elizabeth line and DLR hub with direct trains to Custom House."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at excel london circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "excel london circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at excel london circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near excel london circuit",
+      "src": null
+    }
+  ]
+}

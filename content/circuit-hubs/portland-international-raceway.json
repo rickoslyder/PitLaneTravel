@@ -1,0 +1,141 @@
+{
+  "slug": "portland-international-raceway",
+  "sources": [
+    "https://www.raceportland.com/gettinghere",
+    "https://trimet.org/parkandride/index.htm"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Portland International",
+        "code": "PDX",
+        "distance": "about 18 km",
+        "note": "(11 miles), around 35 minutes by road in clear traffic. By light rail, take the MAX Red Line to Gateway or Rose Quarter, then change to the MAX Yellow Line to Delta Park/Vanport. You can also take a car or rideshare.",
+        "distanceSource": "editorial"
+      }
+    ],
+    "transitOptions": [
+      "MAX Yellow Line",
+      "Park & Ride",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Hayden Island and Jantzen Beach",
+        "summary": "the official partner hotel, the Holiday Inn Portland-Columbia Riverfront, is about 2 miles (3 km) from the track."
+      },
+      {
+        "name": "Downtown Portland",
+        "summary": "about 14 km, around 25 minutes by road in clear traffic. There's the MAX Yellow Line running from downtown to Delta Park/Vanport."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Portland International Raceway is in north Portland, Oregon, near the Columbia River. It hosts IndyCar's Grand Prix of Portland. The light rail stops right by the gate, and the organiser strongly encourages fans to use it. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airport",
+          "intro": null,
+          "kind": "airports"
+        },
+        {
+          "id": "max-yellow-line",
+          "title": "MAX Yellow Line",
+          "intro": "TriMet's MAX Yellow Line runs to Delta Park/Vanport station, right next to the track. The main gate is less than 0.1 miles from the station. Change to the Yellow Line at Rose Quarter Transit Center.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "park-ride",
+          "title": "Park & Ride",
+          "intro": "TriMet Park & Rides across the MAX network are free. The closest is Delta Park/Vanport Park & Ride at 1940 N Victory Blvd, with 304 spaces.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": "Parking at the track is limited.",
+          "items": [
+            {
+              "label": "Broadacre Parking",
+              "text": "outside the Main Entry, paid on arrival."
+            },
+            {
+              "label": "Infield Parking",
+              "text": "through the West Entrance, for Grandstand K ticket holders with a Paddock Pass. It's bought in advance, and it sold out in 2026."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": "Take the MAX. It drops you within a short walk of the main gate, and it avoids the limited track parking.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Park free at a TriMet Park & Ride and ride the MAX in."
+            },
+            {
+              "text": "If you want Infield Parking, buy it early, as it sold out in 2026."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "hayden-island-and-jantzen-beach",
+          "title": "Hayden Island and Jantzen Beach",
+          "body": "the official partner hotel, the Holiday Inn Portland-Columbia Riverfront, is about 2 miles (3 km) from the track."
+        },
+        {
+          "id": "downtown-portland",
+          "title": "Downtown Portland",
+          "body": "about 14 km, around 25 minutes by road in clear traffic. There's the MAX Yellow Line running from downtown to Delta Park/Vanport."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at portland international raceway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "portland international raceway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at portland international raceway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near portland international raceway",
+      "src": null
+    }
+  ]
+}

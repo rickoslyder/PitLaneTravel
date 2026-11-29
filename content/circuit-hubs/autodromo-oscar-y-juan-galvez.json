@@ -1,0 +1,146 @@
+{
+  "slug": "autodromo-oscar-y-juan-galvez",
+  "sources": [
+    "https://ciudadautodromo.com.ar/contacto/",
+    "https://turismo.buenosaires.gob.ar/en"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Buenos Aires Ezeiza International Airport",
+        "code": "EZE",
+        "distance": "about 20 km",
+        "note": "around 20 minutes by road in clear traffic, by taxi, remis or app car.",
+        "distanceSource": "editorial"
+      },
+      {
+        "name": "Aeroparque Jorge Newbery",
+        "code": "AEP",
+        "distance": "about 30 km",
+        "note": "around 30 minutes by road in clear traffic, by taxi or app car. You can also go by city bus or Subte through the centre.",
+        "distanceSource": "editorial"
+      }
+    ],
+    "transitOptions": [
+      "Subte and Premetro",
+      "City buses",
+      "By road"
+    ],
+    "stayAreas": [
+      {
+        "name": "Microcentro / San Nicolás",
+        "summary": "the central hotel district, about 18 km, around 20 minutes by road in clear traffic. Subte Line E runs from the centre to Plaza de los Virreyes for the Premetro."
+      },
+      {
+        "name": "Palermo",
+        "summary": "a large hotel area in the north of the city, about 15 km, around 25 minutes by road in clear traffic. It's close to Aeroparque (AEP)."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The circuit is inside the city of Buenos Aires, at Av. Coronel Roca 6902, on the corner of Av. General Paz. The 2027 MotoGP Grand Prix of Argentina is provisional and depends on the circuit's homologation, and no race-weekend transport plan has been published yet. The details below are the circuit's own year-round directions, checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "kind": "airports"
+        },
+        {
+          "id": "subte-and-premetro",
+          "title": "Subte and Premetro",
+          "intro": "Take Subte Line E to Plaza de los Virreyes, then change to the Premetro and ride to General Savio station.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "city-buses",
+          "title": "City buses",
+          "intro": "Colectivo lines 21, 28, 32, 36, 80, 91, 101, 114, 115, 117, 141, 143, 150, 185, 298 and 628B serve the circuit.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "text": "From the centre, take the Autopista Luis Dellepiane, or the Autopista 25 de Mayo and then Av. 27 de Febrero."
+            },
+            {
+              "text": "From the north or west, take Av. General Paz and exit at Avelino Díaz / Av. General Roca."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": "No official race-weekend shuttle or parking plan has been published for 2027. Until it is, plan on the Subte and Premetro or a city bus, both of which serve the circuit all year.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Buy race-day parking only from the organiser once the plan is out, not from a third-party seller."
+            },
+            {
+              "text": "Check the event's status before you book non-refundable travel, as the 2027 round is still provisional."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "microcentro-san-nicol-s",
+          "title": "Microcentro / San Nicolás",
+          "body": "the central hotel district, about 18 km, around 20 minutes by road in clear traffic. Subte Line E runs from the centre to Plaza de los Virreyes for the Premetro."
+        },
+        {
+          "id": "palermo",
+          "title": "Palermo",
+          "body": "a large hotel area in the north of the city, about 15 km, around 25 minutes by road in clear traffic. It's close to Aeroparque (AEP)."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at autodromo oscar y juan galvez",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "autodromo oscar y juan galvez",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at autodromo oscar y juan galvez",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near autodromo oscar y juan galvez",
+      "src": null
+    }
+  ]
+}

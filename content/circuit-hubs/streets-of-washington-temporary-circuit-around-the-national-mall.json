@@ -1,0 +1,182 @@
+{
+  "slug": "streets-of-washington-temporary-circuit-around-the-national-mall",
+  "sources": [
+    "https://www.wmata.com/ride/destinations/regional-events/grand-prix.html",
+    "https://www.freedom250gp.com/event-info/transportation",
+    "https://mpdc.dc.gov/release/updated-traffic-advisory-freedom-250-grand-prix-washington-dc-0",
+    "https://www.nps.gov/nama/learn/management/amended-rod-for-grand-prix.htm",
+    "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Ronald Reagan Washington National",
+        "code": "DCA",
+        "distance": "about 6 km",
+        "note": "around 10 minutes by road in clear traffic. In 2026 the Metro Blue and Yellow lines ran from the airport to L'Enfant Plaza and Federal Center SW.",
+        "distanceSource": "editorial"
+      },
+      {
+        "name": "Washington Dulles International",
+        "code": "IAD",
+        "distance": null,
+        "note": "the Metro Silver Line ran to Federal Triangle and Smithsonian. If you drive, it's about 49 km, around 1 hour by road in clear traffic.",
+        "distanceSource": "editorial"
+      },
+      {
+        "name": "Baltimore/Washington International",
+        "code": "BWI",
+        "distance": null,
+        "note": "fans took MARC or Amtrak to Union Station, then the Metro Red Line to Judiciary Sq or Metro Center. If you drive, it's about 54 km, around 50 minutes by road in clear traffic.",
+        "distanceSource": "editorial"
+      }
+    ],
+    "transitOptions": [
+      "Road closures",
+      "Metro",
+      "Which station served each gate",
+      "If the race returns"
+    ],
+    "stayAreas": [
+      {
+        "name": "Penn Quarter and Downtown DC",
+        "summary": "right by the Stripes gates, near Archives, Gallery Place and Judiciary Sq stations."
+      },
+      {
+        "name": "Southwest Waterfront and L'Enfant Plaza",
+        "summary": "near Gates 5 and 6, by L'Enfant Plaza and Federal Center SW stations."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The temporary circuit ran around the National Mall in Washington, DC. The details below are how fans got there for the 2026 race. Checked 29 November 2026.",
+      "notice": {
+        "title": "What's changed",
+        "body": "this was a one-off race. IndyCar's Freedom 250 Grand Prix ran here on 22–23 August 2026, for the 250th anniversary of the United States. IndyCar's 2027 schedule doesn't include a Washington, DC race.",
+        "href": null,
+        "hrefLabel": null
+      },
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": null,
+          "kind": "airports"
+        },
+        {
+          "id": "road-closures",
+          "title": "Road closures",
+          "intro": null,
+          "items": [
+            {
+              "text": "From mid-July to mid-September 2026 there were emergency no-parking rules and street closures around 3rd, 4th and 7th Streets, Madison and Jefferson Drives, and Pennsylvania and Constitution Avenues."
+            },
+            {
+              "text": "Full closures ran from 03:00 on Friday 21 August to 23:59 on Sunday 23 August, including the 12th Street Expressway and the 3rd Street Tunnel ramps."
+            },
+            {
+              "text": "The National Park Service closed Madison and Jefferson Drives (14th to 3rd St) to vehicles from 14 to 26 August. Parts of the Mall and the Pennsylvania Avenue pavements were closed to pedestrians from 21 to 23 August."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "metro",
+          "title": "Metro",
+          "intro": "Metro was the recommended way in. It ran a normal weekend rail service, with extra trains on standby after the race. Eight stations served the event: L'Enfant Plaza, Smithsonian, Federal Center SW, Archives, Federal Triangle, Metro Center, Gallery Place and Judiciary Sq.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "which-station-served-each-gate",
+          "title": "Which station served each gate",
+          "intro": null,
+          "items": [
+            {
+              "label": "Stars, Gate A (10th St)",
+              "text": "served by Archives, Federal Triangle or Metro Center."
+            },
+            {
+              "label": "Stars, Gate B (12th St)",
+              "text": "served by Federal Triangle or Smithsonian."
+            },
+            {
+              "label": "Stripes, Gate 1 (C St, 3rd to 6th) and Gate 2 (Pennsylvania Ave, 7th to 9th)",
+              "text": "served by Archives or Judiciary Sq."
+            },
+            {
+              "label": "Stripes, Gate 5 (7th and Maryland) and Gate 6 (4th and C St)",
+              "text": "served by L'Enfant Plaza or Federal Center SW."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "if-the-race-returns",
+          "title": "If the race returns",
+          "intro": null,
+          "items": [
+            {
+              "text": "The Metro was the easiest way in, and each gate had its own nearest stations."
+            },
+            {
+              "text": "Streets around the Mall were closed for the whole 2026 weekend, so driving in wasn't practical."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "penn-quarter-and-downtown-dc",
+          "title": "Penn Quarter and Downtown DC",
+          "body": "right by the Stripes gates, near Archives, Gallery Place and Judiciary Sq stations."
+        },
+        {
+          "id": "southwest-waterfront-and-l-enfant-plaza",
+          "title": "Southwest Waterfront and L'Enfant Plaza",
+          "body": "near Gates 5 and 6, by L'Enfant Plaza and Federal Center SW stations."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at streets of washington temporary circuit around the national mall",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "streets of washington temporary circuit around the national mall",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at streets of washington temporary circuit around the national mall",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near streets of washington temporary circuit around the national mall",
+      "src": null
+    }
+  ]
+}

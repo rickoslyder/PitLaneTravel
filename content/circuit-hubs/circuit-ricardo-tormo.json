@@ -1,0 +1,149 @@
+{
+  "slug": "circuit-ricardo-tormo",
+  "sources": [
+    "https://www.circuitricardotormo.com/accesos-la-mejor-forma-de-llegar-al-circuit-ricardo-tormo/",
+    "https://www.circuitricardotormo.com/en/contact/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Valencia Airport",
+        "code": "VLC",
+        "distance": "15 km",
+        "note": "around 20 minutes by road in clear traffic, by car or taxi via the A-3. By public transport, take Metrovalencia to Sant Isidre, then Cercanías line C-3.",
+        "distanceSource": "editorial"
+      }
+    ],
+    "transitOptions": [
+      "By train",
+      "By road",
+      "Direct buses"
+    ],
+    "stayAreas": [
+      {
+        "name": "Valencia city",
+        "summary": "about 24 km, around 25 minutes by road in clear traffic. Cercanías C-3 runs from Sant Isidre to the circuit."
+      },
+      {
+        "name": "Cheste",
+        "summary": "the town next to the circuit, about 9 km, around 15 minutes by road in clear traffic."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Circuit Ricardo Tormo is at Cheste, west of Valencia, just off the A-3. It hosts the MotoGP Grand Prix of the Valencian Community, provisional for 2027. The 2027 details haven't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airport",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "kind": "airports"
+        },
+        {
+          "id": "by-train",
+          "title": "By train",
+          "intro": "Take Renfe Cercanías line C-3 from València-Sant Isidre to the Circuit halt. It's about 10 minutes on foot from there.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "label": "Route A",
+              "text": "the main access, A-3 exit 334."
+            },
+            {
+              "label": "Route B",
+              "text": "taxis only, A-3 exit 340."
+            },
+            {
+              "label": "Route C",
+              "text": "the rear access, exit 332, via the CV-374 and CV-383."
+            },
+            {
+              "label": "Route D",
+              "text": "through the Parque Empresarial de Cheste (exit 332), for the Red and White grandstands."
+            }
+          ],
+          "body": "Motorcycles have their own parking with helmet storage."
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "direct-buses",
+          "title": "Direct buses",
+          "intro": "BusForFun runs direct routes from towns around Valencia, with priority access and reserved parking at the circuit. Tickets are sold online only.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Check which route matches your grandstand before you set off. Route D serves the Red and White grandstands."
+            },
+            {
+              "text": "If you're coming by taxi, use Route B."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "valencia-city",
+          "title": "Valencia city",
+          "body": "about 24 km, around 25 minutes by road in clear traffic. Cercanías C-3 runs from Sant Isidre to the circuit."
+        },
+        {
+          "id": "cheste",
+          "title": "Cheste",
+          "body": "the town next to the circuit, about 9 km, around 15 minutes by road in clear traffic."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at circuit ricardo tormo",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "circuit ricardo tormo",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at circuit ricardo tormo",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near circuit ricardo tormo",
+      "src": null
+    }
+  ]
+}

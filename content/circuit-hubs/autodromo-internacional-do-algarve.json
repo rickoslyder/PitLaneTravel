@@ -1,0 +1,162 @@
+{
+  "slug": "autodromo-internacional-do-algarve",
+  "sources": [
+    "https://autodromodoalgarve.com/race-calendar/motogp-grand-prix-of-portugal-2026/",
+    "https://autodromodoalgarve.com/wp-content/uploads/2026/11/Guia-Pratico-MotoGP-Portugal-2026_EN-2.pdf"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Faro Airport",
+        "code": "FAO",
+        "distance": "81.8 km",
+        "note": "about 53 minutes by road via the A22 (exit 3).",
+        "distanceSource": "editorial"
+      },
+      {
+        "name": "Lisbon Humberto Delgado Airport",
+        "code": "LIS",
+        "distance": "290 km",
+        "note": "about 2 hours 30 minutes by road via the A2. Hire a car, or take the train to Portimão and the official shuttle (Route A).",
+        "distanceSource": "editorial"
+      }
+    ],
+    "transitOptions": [
+      "By road and parking",
+      "Official free shuttle",
+      "Eco Shuttle inside the circuit"
+    ],
+    "stayAreas": [
+      {
+        "name": "Portimão",
+        "summary": "about 21 km, around 25 minutes by road in clear traffic. Shuttle Route A leaves from the bus terminal."
+      },
+      {
+        "name": "Lagos (Meia Praia)",
+        "summary": "about 18 km, around 25 minutes by road in clear traffic. Shuttle Route B leaves from Meia Praia."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Algarve International Circuit is in the hills north of Portimão, in southern Portugal. It hosts the MotoGP Grand Prix of Portugal, and the F1 Portuguese Grand Prix returns on 18–20 June 2027. There's no regular public transport to the circuit. The shuttle and parking details below are from the November 2026 MotoGP race, and the F1 plan will be published separately. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "kind": "airports"
+        },
+        {
+          "id": "by-road-and-parking",
+          "title": "By road and parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "There are several dirt car parks and one tarmac car park."
+            },
+            {
+              "text": "The free car parks are first come, first served."
+            },
+            {
+              "text": "The paid Main Grandstand Blue car park needs a printed permit as well as your entry ticket."
+            },
+            {
+              "text": "Taxis and ride-hailing cars use a designated pick-up and drop-off area. You can't park there."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "official-free-shuttle",
+          "title": "Official free shuttle",
+          "intro": "A free shuttle runs on two routes if you have the \"Transporte\" ticket:",
+          "items": [
+            {
+              "label": "Route A",
+              "text": "Portimão (bus terminal next to the Arena) to the circuit. CP trains run to Portimão station."
+            },
+            {
+              "label": "Route B",
+              "text": "Lagos (Meia Praia) to the circuit."
+            }
+          ],
+          "body": "In 2026, buses ran to the circuit from 07:00 to 11:30 every day. They came back from 14:00 to 18:00 on Friday and Sunday, and from 14:00 to 19:00 on Saturday."
+        },
+        {
+          "id": "eco-shuttle-inside-the-circuit",
+          "title": "Eco Shuttle inside the circuit",
+          "intro": "Electric buses link the car parks and the gates.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Get the \"Transporte\" ticket if you want the free shuttle."
+            },
+            {
+              "text": "The last shuttle to the circuit left at 11:30, so don't set off late."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "portim-o",
+          "title": "Portimão",
+          "body": "about 21 km, around 25 minutes by road in clear traffic. Shuttle Route A leaves from the bus terminal."
+        },
+        {
+          "id": "lagos-meia-praia",
+          "title": "Lagos (Meia Praia)",
+          "body": "about 18 km, around 25 minutes by road in clear traffic. Shuttle Route B leaves from Meia Praia."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at autodromo internacional do algarve",
+      "src": "/images/circuits/autodromo-internacional-do-algarve/photo-getting-there-800.webp"
+    },
+    {
+      "id": "overview",
+      "alt": "autodromo internacional do algarve",
+      "src": "/images/circuits/autodromo-internacional-do-algarve/photo-overview-800.webp"
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at autodromo internacional do algarve",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near autodromo internacional do algarve",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#portuguese-grand-prix"
+}

@@ -1,0 +1,169 @@
+{
+  "slug": "streets-of-markham",
+  "sources": [
+    "https://www.gotransit.com/en/partners-and-promotions/event-go-to-markham-indy",
+    "https://www.markham.ca/about-the-city-of-markham/events/ontario-honda-dealers-indy-markham",
+    "https://hondaindy.com/festival/info/fanguide",
+    "https://www.indycar.com/News/2025/09/09-03-Markham-2026"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Toronto Pearson International",
+        "code": "YYZ",
+        "distance": "about 46 km",
+        "note": "around 45 minutes by road in clear traffic. Hire a car or take a taxi, or take the UP Express or GO to Union Station, then the Stouffville line to Unionville GO.",
+        "distanceSource": "editorial"
+      },
+      {
+        "name": "Billy Bishop Toronto City",
+        "code": "YTZ",
+        "distance": "about 35 km",
+        "note": "around 35 minutes by road in clear traffic. Take a taxi to Union Station, then the GO Stouffville line.",
+        "distanceSource": "editorial"
+      }
+    ],
+    "transitOptions": [
+      "GO Transit",
+      "YRT and Viva buses",
+      "Parking",
+      "Free shuttles from city lots"
+    ],
+    "stayAreas": [
+      {
+        "name": "Markham Centre",
+        "summary": "the circuit is in the city's downtown core, so hotels here are within walking distance."
+      },
+      {
+        "name": "Downtown Toronto (Union Station)",
+        "summary": "about 31 km, around 30 minutes by road in clear traffic. There's the GO Stouffville line from Union Station to Unionville GO."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Streets of Markham circuit is in Markham Centre, the city's downtown core, north of Toronto. It runs between Kennedy Road, Enterprise Boulevard, the Unionville GO tracks and Highway 407, and hosts IndyCar's Ontario Honda Dealers Indy at Markham. The promoter, Green Savoree Toronto, posts event updates and tickets at hondaindy.com. The transit and parking details below are from 2026. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "kind": "airports"
+        },
+        {
+          "id": "go-transit",
+          "title": "GO Transit",
+          "intro": "Take the Stouffville line to Unionville GO, a few steps from the event. Special services run on the Lakeshore West and Stouffville lines. In 2026, GO combo tickets that included general admission and a return trip cost $55 for Saturday, $80 for Sunday and $95 for both days. Children 12 and under ride free.\n\nFrom the Wednesday before the race, all parking, pick-up, drop-off and vehicle access at Unionville GO closes. Use Milliken GO or Centennial GO instead, each about 10 minutes away by car.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "yrt-and-viva-buses",
+          "title": "YRT and Viva buses",
+          "intro": "YRT routes 1 Highway 7 and 8 Kennedy, and Viva Purple, stop at Main Street Unionville. From there, walk south on Main St Unionville to the Enterprise Blvd / Unionville Gate entrance.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": "Official event parking for 2026 (prices in Canadian dollars) was sold online until it sold out, and cost more on site.",
+          "items": [
+            {
+              "label": "Green Remington South",
+              "text": "beside the West Gate and the Turn 5 Remington Grandstand. A 3-day pass cost $150, sold online only until 27 July 2026."
+            },
+            {
+              "label": "Red Enterprise",
+              "text": "from $35 a day or $120 for 3 days, a 5 to 10 minute walk to the West Gate."
+            },
+            {
+              "label": "Blue Remington/Aviva",
+              "text": "from $35 a day or $70 for 2 days, a 10 to 15 minute walk, around the Aviva Canada office in Downtown Markham. An accessible shuttle runs from here to Gate 2. Enter the lot from Birchmount Road and park near the Aviva building."
+            },
+            {
+              "label": "City lots with free shuttles",
+              "text": "the IBM lot (8200 Warden Ave) and Markham Civic Centre (101 Town Centre Blvd)."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "free-shuttles-from-city-lots",
+          "title": "Free shuttles from city lots",
+          "intro": "Shuttles run about every 15 minutes from the IBM lot and Markham Civic Centre. In 2026 they ran from 08:00 until about 21:30 to 22:00 on Friday and Saturday, and until about 16:40 on Sunday.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "A GO combo ticket covers both your entry and the train."
+            },
+            {
+              "text": "Book event parking online. It cost more on site in 2026."
+            },
+            {
+              "text": "Don't plan to drive to Unionville GO. Its car park and drop-off close from the Wednesday before the race."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "markham-centre",
+          "title": "Markham Centre",
+          "body": "the circuit is in the city's downtown core, so hotels here are within walking distance."
+        },
+        {
+          "id": "downtown-toronto-union-station",
+          "title": "Downtown Toronto (Union Station)",
+          "body": "about 31 km, around 30 minutes by road in clear traffic. There's the GO Stouffville line from Union Station to Unionville GO."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at streets of markham",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "streets of markham",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at streets of markham",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near streets of markham",
+      "src": null
+    }
+  ]
+}

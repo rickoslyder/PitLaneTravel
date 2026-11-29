@@ -1,0 +1,176 @@
+{
+  "slug": "circuito-de-jerez-angel-nieto",
+  "sources": [
+    "https://www.jerez.es/motogp/lanzadera-bus",
+    "https://circuitodejerez.com/motogp-2026/",
+    "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/nota_prensa/2026/20260424_26_Gran_Premio_Trafico_Vigilancia_ED04.pdf"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Jerez Airport",
+        "code": "XRY",
+        "distance": "about 9 km, around 23 minutes by road in clear traffic",
+        "note": "by taxi or car.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Seville Airport",
+        "code": "SVQ",
+        "distance": "about 100 km",
+        "note": "around 1 hour 15 minutes by road in clear traffic. Hire a car and take the AP-4.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Málaga Airport",
+        "code": "AGP",
+        "distance": "about 228 km",
+        "note": "around 2 hours 50 minutes by road in clear traffic, by hire car.",
+        "distanceSource": "editorial"
+      }
+    ],
+    "transitOptions": [
+      "By road and parking",
+      "City shuttle buses",
+      "Parking C shuttle"
+    ],
+    "stayAreas": [
+      {
+        "name": "Jerez de la Frontera city centre",
+        "summary": "about 10 km, around 15 minutes by road in clear traffic. Both shuttle stops are in Jerez."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Circuito de Jerez – Ángel Nieto is east of Jerez de la Frontera, in Andalusia. It hosts the MotoGP Grand Prix of Spain, provisional for 2027. The shuttle and parking details below are from the 2026 race. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "kind": "airports"
+        },
+        {
+          "id": "by-road-and-parking",
+          "title": "By road and parking",
+          "intro": "The DGT (Spain's traffic authority) ran a special traffic plan for the 2026 race, from 07:00 on Friday:",
+          "items": [
+            {
+              "text": "The CA-3104 was a reserved road with access control, open only to emergency vehicles, public transport and residents."
+            },
+            {
+              "text": "The CA-4103 stayed two-way, but could run one-way at peak entry and exit times."
+            },
+            {
+              "label": "Parking A (motorcycles, free)",
+              "text": "A-382 exit 3. There's also free outdoor motorcycle parking opposite Gates 1 and 2."
+            },
+            {
+              "label": "Parking B (cars, paid 3-day pass)",
+              "text": "via the CA-4103. Collect your vehicle pass first at the accreditation centre on the \"El Ciclista Vulnerable\" roundabout. It opens 06:00–21:00 on Friday, 06:00–23:00 on Saturday and 04:00–20:00 on Sunday, and isn't for motorhomes or campervans."
+            },
+            {
+              "label": "Parking C (cars, free, open 24 hours)",
+              "text": "A-382 exit 7. A free shuttle runs from here to near Venta la Cueva."
+            },
+            {
+              "label": "Parking D (cars, free)",
+              "text": "via the A-382 bypass at km 1.2."
+            }
+          ],
+          "body": "Each public car park has its own way in:\n\nParking inside the circuit isn't open to the public. Motorhomes can use the official campsite (paid, book ahead) or free parking at Parque González Hontoria (the Feria ground), which the city shuttle serves."
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "city-shuttle-buses",
+          "title": "City shuttle buses",
+          "intro": "Jerez city buses ran shuttles to the circuit for the 2026 race (24–26 April) from Rotonda del Minotauro and the Explanada de la Feria (IFECA). Each trip costs €2, and bus passes and ordinary tickets aren't valid.",
+          "items": [
+            {
+              "label": "Friday",
+              "text": "08:00 to 22:00, every 15 minutes."
+            },
+            {
+              "label": "Saturday",
+              "text": "06:00 to 22:00, every 10 minutes."
+            },
+            {
+              "label": "Sunday",
+              "text": "05:00 to 18:00 from Minotauro and 06:00 to 18:00 from the Feria, both every 10 minutes."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "parking-c-shuttle",
+          "title": "Parking C shuttle",
+          "intro": "The free shuttle from Parking C ran every 7 minutes from 07:30 to 20:30 on Friday. On Saturday it ran every 5 minutes from early morning to 20:30, and on Sunday every 5 minutes from 07:30 to 17:00.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Bring €2 per trip for the city shuttle. Passes don't work on it."
+            },
+            {
+              "text": "If you've bought Parking B, pick up your vehicle pass at the \"El Ciclista Vulnerable\" roundabout before you head for the car park."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "jerez-de-la-frontera-city-centre",
+          "title": "Jerez de la Frontera city centre",
+          "body": "about 10 km, around 15 minutes by road in clear traffic. Both shuttle stops are in Jerez."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at circuito de jerez angel nieto",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "circuito de jerez angel nieto",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at circuito de jerez angel nieto",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near circuito de jerez angel nieto",
+      "src": null
+    }
+  ]
+}

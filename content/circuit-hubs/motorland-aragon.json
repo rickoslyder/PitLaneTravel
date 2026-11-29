@@ -1,0 +1,178 @@
+{
+  "slug": "motorland-aragon",
+  "sources": [
+    "https://www.motorlandaragon.com/es/como-llegar",
+    "https://www.motorlandaragon.com/sites/default/files/2026-08/Bus%20Gratuito%20Motorland%202026_0.pdf"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Zaragoza Airport",
+        "code": "ZAZ",
+        "distance": "about 120 km",
+        "note": "around 1 hour 50 minutes by road in clear traffic. Hire a car, or take the Hife bus from Zaragoza to Alcañiz and then the free shuttle.",
+        "distanceSource": "editorial"
+      },
+      {
+        "name": "Barcelona El Prat",
+        "code": "BCN",
+        "distance": "about 232 km",
+        "note": "by road, by hire car. The circuit says it's under 4 hours away.",
+        "distanceSource": "editorial"
+      },
+      {
+        "name": "Valencia Airport",
+        "code": "VLC",
+        "distance": "about 240 km",
+        "note": "by road, by hire car. The circuit says it's under 4 hours away.",
+        "distanceSource": "editorial"
+      }
+    ],
+    "transitOptions": [
+      "Coach and rail",
+      "Free bus from Alcañiz",
+      "Night buses to the campsites"
+    ],
+    "stayAreas": [
+      {
+        "name": "Alcañiz",
+        "summary": "the nearest town, about 7 km, around 20 minutes by road in clear traffic, with the free shuttle to the circuit."
+      },
+      {
+        "name": "Official campsites",
+        "summary": "served by the night buses from Alcañiz."
+      },
+      {
+        "name": "Zaragoza",
+        "summary": "about 1 hour 30 minutes away, according to the circuit."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "MotorLand Aragón is just outside Alcañiz, in the province of Teruel in eastern Spain. It hosts the MotoGP Grand Prix of Aragon, provisional for 2027. The shuttle times below are from 2026, and the 2027 dates and timetables haven't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "kind": "airports"
+        },
+        {
+          "id": "coach-and-rail",
+          "title": "Coach and rail",
+          "intro": null,
+          "items": [
+            {
+              "text": "Hife runs direct buses from Zaragoza to Alcañiz."
+            },
+            {
+              "text": "From Barcelona, travel via Zaragoza (Alsa). From Madrid, travel via Zaragoza or Teruel."
+            },
+            {
+              "text": "The nearest rail stations are Zaragoza and Caspe."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "free-bus-from-alca-iz",
+          "title": "Free bus from Alcañiz",
+          "intro": "In 2026, Hife ran a free shuttle between Alcañiz and the circuit:",
+          "items": [
+            {
+              "label": "Friday",
+              "text": "09:00 to 16:00, about every 30 minutes"
+            },
+            {
+              "label": "Saturday",
+              "text": "07:30 to 17:00, about every 20 minutes"
+            },
+            {
+              "label": "Sunday",
+              "text": "07:00 to 18:00, about every 10 minutes."
+            }
+          ],
+          "body": "It stops at Colegio Concepción Gimeno Gil, Rotonda Trillero (C/ Bartolomé Esteban) and Karting MotorLand Aragón, and returns from the same stops."
+        },
+        {
+          "id": "night-buses-to-the-campsites",
+          "title": "Night buses to the campsites",
+          "intro": "Night circular routes A and B run from Alcañiz to the official campsites, including the Recinto ferial caravan area and Camping Municipal La Perca, at set evening times.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "On Sunday the free bus runs every 10 minutes, so it's the easiest way in from Alcañiz."
+            },
+            {
+              "text": "If you're camping, check the night bus times before you head into town."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "alca-iz",
+          "title": "Alcañiz",
+          "body": "the nearest town, about 7 km, around 20 minutes by road in clear traffic, with the free shuttle to the circuit."
+        },
+        {
+          "id": "official-campsites",
+          "title": "Official campsites",
+          "body": "served by the night buses from Alcañiz."
+        },
+        {
+          "id": "zaragoza",
+          "title": "Zaragoza",
+          "body": "about 1 hour 30 minutes away, according to the circuit."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at motorland aragon",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "motorland aragon",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at motorland aragon",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near motorland aragon",
+      "src": null
+    }
+  ]
+}

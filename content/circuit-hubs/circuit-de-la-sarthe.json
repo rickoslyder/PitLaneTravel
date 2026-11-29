@@ -1,0 +1,175 @@
+{
+  "slug": "circuit-de-la-sarthe",
+  "sources": [
+    "https://www.24h-lemans.com/en/practical-info/circuit-access/circuit-access",
+    "https://www.24h-lemans.com/fr/infos-pratiques/acces-circuit/acces-au-circuit",
+    "https://www.24h-lemans.com/fr/infos-pratiques/acces-circuit/parkings",
+    "https://www.24h-lemans.com/en/practical-info/circuit-access",
+    "https://en.sarthe.fr/how-get-circuit-des-24-heures-du-mans"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Paris-Charles de Gaulle",
+        "code": "CDG",
+        "distance": "about 239 km",
+        "note": "around 2 hours 40 minutes by road in clear traffic. Or take a TGV to Le Mans station, then tram T1.",
+        "distanceSource": "editorial"
+      },
+      {
+        "name": "Nantes Atlantique",
+        "code": "NTE",
+        "distance": "about 200 km",
+        "note": "around 2 hours 20 minutes by road in clear traffic. Hire a car and take the A11, or go by train through Nantes (Nantes to Le Mans is about 1 hour 20 minutes).",
+        "distanceSource": "editorial"
+      },
+      {
+        "name": "Le Mans-Arnage aerodrome",
+        "code": null,
+        "distance": null,
+        "note": "right beside the circuit, for business flights only.",
+        "distanceSource": "editorial"
+      }
+    ],
+    "transitOptions": [
+      "By train",
+      "By road and parking",
+      "Tram T1",
+      "Bus",
+      "Park-and-ride"
+    ],
+    "stayAreas": [
+      {
+        "name": "Le Mans city centre",
+        "summary": "the station area, about 6 km, around 10 minutes by road in clear traffic. Tram T1 runs to the Antarès terminus, 200 m from the East Gate."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Circuit de la Sarthe, home of the 24 Hours of Le Mans, is on the southern edge of Le Mans. The organiser says the full 2027 train, public transport and park-and-ride details are coming soon. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "kind": "airports"
+        },
+        {
+          "id": "by-train",
+          "title": "By train",
+          "intro": "Le Mans station is in the city centre. The organiser will share full train details for 2027 soon, and its access page links to booking the regional TER \"Billet Live\" ticket.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "by-road-and-parking",
+          "title": "By road and parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "Leave the A28 at exit 23 (Auvours – Le Mans Centre) or exit 24 (Parigné-l'Évêque), or the A11 at exit 9 (Le Mans Sud), or come in on the D323."
+            },
+            {
+              "text": "The paid car parks can be used on the days your ticket is valid. On test days, leaving with a day ticket is final. Route details come nearer the event."
+            },
+            {
+              "label": "Disabled (PRM) parking",
+              "text": "P3C is inside the circuit. Book a PRM parking ticket in advance on the ticketing site. It's booked per day, for cars only, and you need a CMI parking card."
+            },
+            {
+              "label": "Motorhomes",
+              "text": "there's no dedicated car park, so use the reception areas."
+            },
+            {
+              "label": "Motorcycles",
+              "text": "a motorcycle car park is provided, with details to come."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "tram-t1",
+          "title": "Tram T1",
+          "intro": "Take T1 towards Antarès – Stade Marie Marvingt to the terminus. The stop is 200 m from the East Gate.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "bus",
+          "title": "Bus",
+          "intro": "Bus line 10 or 5 runs to Centre des expositions for the North Gate.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "park-and-ride",
+          "title": "Park-and-ride",
+          "intro": "Park-and-ride car parks near the motorway exits have frequent shuttles to the circuit. The 2027 sites are \"coming soon\". The organiser also encourages car-sharing.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Traffic is heavy on race days. The organiser recommends Waze for live routing."
+            },
+            {
+              "text": "If you need PRM parking, book it for each day you're going."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "le-mans-city-centre",
+          "title": "Le Mans city centre",
+          "body": "the station area, about 6 km, around 10 minutes by road in clear traffic. Tram T1 runs to the Antarès terminus, 200 m from the East Gate."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at circuit de la sarthe",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "circuit de la sarthe",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at circuit de la sarthe",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near circuit de la sarthe",
+      "src": null
+    }
+  ]
+}
