@@ -4,8 +4,63 @@ import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import ReactMarkdown from "react-markdown"
 import type { Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
+import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
 import { guideAffiliateRel } from "@/lib/guide-links"
 import "@/styles/prose.css"
+import "@/styles/guide-tracker.css"
+
+type HastNode = {
+  type: string
+  tagName?: string
+  value?: string
+  properties?: Record<string, unknown>
+  children?: HastNode[]
+}
+
+function hastText(node: HastNode): string {
+  if (node.type === "text") return node.value ?? ""
+  return (node.children ?? []).map(hastText).join("")
+}
+
+function eachElement(
+  node: HastNode,
+  tagName: string,
+  fn: (n: HastNode) => void
+) {
+  for (const child of node.children ?? []) {
+    if (child.type !== "element") continue
+    if (child.tagName === tagName) fn(child)
+    eachElement(child, tagName, fn)
+  }
+}
+
+/**
+ * Copies each column heading onto its body cells as `data-label`, so a wide
+ * tracker table can be shown as one card per row on a phone.
+ */
+export function rehypeTableCellLabels() {
+  return (tree: HastNode) => {
+    eachElement(tree, "table", table => {
+      const labels: string[] = []
+      eachElement(table, "th", th => {
+        labels.push(hastText(th).trim())
+      })
+      eachElement(table, "tbody", tbody => {
+        eachElement(tbody, "tr", row => {
+          const cells = (row.children ?? []).filter(
+            child => child.type === "element" && child.tagName === "td"
+          )
+          cells.forEach((cell, index) => {
+            const label = labels[index]
+            if (label) {
+              cell.properties = { ...cell.properties, dataLabel: label }
+            }
+          })
+        })
+      })
+    })
+  }
+}
 
 function headingText(children: ReactNode): string {
   if (typeof children === "string" || typeof children === "number") {
@@ -27,7 +82,11 @@ function headingId(children: ReactNode): string {
     .replace(/\s+/g, "-")
 }
 
-function markdownComponents(fitWideTables: boolean): Components {
+function markdownComponents(
+  fitWideTables: boolean,
+  scrollWideTables: boolean,
+  scrollLabel?: string
+): Components {
   return {
     a: ({ href, children }) => {
       if (!href) return <>{children}</>
@@ -45,71 +104,62 @@ function markdownComponents(fitWideTables: boolean): Components {
       return <a href={href}>{children}</a>
     },
     ...demotedMarkdownHeadings,
-    h2: ({ children }) => <h2 id={headingId(children)}>{children}</h2>,
+    h2: ({ children }) => (
+      <h2 id={headingId(children)} className="text-h2">
+        {children}
+      </h2>
+    ),
     h3: ({ children }) => <h3 id={headingId(children)}>{children}</h3>,
-    table: ({ children }) => (
-      <div className="my-6 overflow-x-auto">
+    td: ({ children, ...props }) => (
+      <td {...props}>
+        <span className="guide-tracker-value">{children}</span>
+      </td>
+    ),
+    table: ({ children }) => {
+      const table = (
         <table
           className={
-            fitWideTables ? "guide-tracker w-full max-w-full" : undefined
+            fitWideTables
+              ? scrollWideTables
+                ? "guide-tracker guide-tracker-scroll"
+                : "guide-tracker w-full max-w-full"
+              : undefined
           }
         >
           {children}
         </table>
-      </div>
-    )
+      )
+      if (scrollLabel) {
+        return <GuideTableScroll label={scrollLabel}>{table}</GuideTableScroll>
+      }
+      return <div className="my-6 overflow-x-auto">{table}</div>
+    }
   }
 }
 
-const TRACKER_TABLE_STYLE = `
-table.guide-tracker:has(tr > th:nth-child(6):last-child) {
-  width: 100%;
-  max-width: 100%;
-  table-layout: fixed;
-}
-table.guide-tracker:has(tr > th:nth-child(6):last-child) th,
-table.guide-tracker:has(tr > th:nth-child(6):last-child) td,
-table.guide-tracker:has(tr > th:nth-child(6):last-child) a {
-  overflow-wrap: break-word;
-  word-break: break-word;
-  white-space: normal;
-  vertical-align: top;
-  hyphens: auto;
-}
-table.guide-tracker:has(tr > th:nth-child(6):last-child) th,
-table.guide-tracker:has(tr > th:nth-child(6):last-child) td {
-  overflow: hidden;
-  padding-inline: 0.25rem;
-}
-table.guide-tracker:has(tr > th:nth-child(6):last-child) th:first-child,
-table.guide-tracker:has(tr > th:nth-child(6):last-child) td:first-child {
-  padding-inline-start: 0;
-}
-table.guide-tracker:has(tr > th:nth-child(6):last-child) th:last-child,
-table.guide-tracker:has(tr > th:nth-child(6):last-child) td:last-child {
-  padding-inline-end: 0;
-}
-table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(1) { width: 20%; }
-table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(2) { width: 13%; }
-table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(3) { width: 14%; }
-table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(4) { width: 20%; }
-table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(5) { width: 21%; }
-table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(6) { width: 12%; }
-`
-
 export function GuideMarkdown({
   source,
-  fitWideTables = false
+  fitWideTables = false,
+  scrollWideTables = false,
+  scrollLabel
 }: {
   source: string
   fitWideTables?: boolean
+  /** From 640px, let five-column tables scroll inside this box. */
+  scrollWideTables?: boolean
+  /** When set, the table sits in a named, focusable scroll region. */
+  scrollLabel?: string
 }) {
   return (
     <div className="prose prose-neutral dark:prose-invert prose-headings:scroll-mt-24 prose-p:leading-relaxed prose-a:font-medium max-w-none">
-      {fitWideTables ? <style>{TRACKER_TABLE_STYLE}</style> : null}
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        components={markdownComponents(fitWideTables)}
+        rehypePlugins={fitWideTables ? [rehypeTableCellLabels] : []}
+        components={markdownComponents(
+          fitWideTables,
+          scrollWideTables,
+          scrollLabel
+        )}
       >
         {source}
       </ReactMarkdown>

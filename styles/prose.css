@@ -8,3 +8,8 @@ The global stylesheet does not include these rules.
 @config "../tailwind.prose.config.ts";
 @tailwind components;
 @tailwind utilities;
+
+/* Long official-source URLs must wrap, not clip, in a narrow column. */
+.prose h2[id="sources"] ~ * a {
+  overflow-wrap: anywhere;
+}

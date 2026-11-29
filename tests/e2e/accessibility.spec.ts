@@ -234,13 +234,6 @@ test.describe("accessibility", () => {
         exact: true
       })
     ).toBeVisible()
-    await expect(
-      page.getByRole("heading", {
-        level: 2,
-        name: "Race Calendar",
-        exact: true
-      })
-    ).toBeVisible()
     await expectSequentialHeadings(page, "/races")
   })
 

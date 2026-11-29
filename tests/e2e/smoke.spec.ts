@@ -40,7 +40,10 @@ test.describe("production smoke", () => {
     expect(response!.ok(), "/races should be HTTP success").toBeTruthy()
 
     await expect(
-      page.getByRole("heading", { name: "Race Calendar", exact: true })
+      page.getByRole("heading", {
+        name: "Motorsport Race Calendar",
+        exact: true
+      })
     ).toBeVisible()
     await expect(
       page.getByRole("heading", { name: E2E_RACE_NAME, exact: true })
