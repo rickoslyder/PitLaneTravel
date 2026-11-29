@@ -128,4 +128,23 @@ describe("site JSON-LD", () => {
       })?.eventStatus
     ).toBe("https://schema.org/EventCancelled")
   })
+
+  it("leaves out the end date of a one-day event", () => {
+    const oneDay = buildSportsEventJsonLd({
+      name: "Berlin E-Prix 2027",
+      startDate: "2027-05-08T00:00:00.000Z",
+      endDate: "2027-05-08T00:00:00.000Z",
+      url: "/races/berlin-e-prix-2027-race-1-formula-e-2027"
+    })
+    expect(oneDay?.startDate).toBe("2027-05-08T00:00:00.000Z")
+    expect(oneDay).not.toHaveProperty("endDate")
+
+    const weekend = buildSportsEventJsonLd({
+      name: "24 Hours of Le Mans 2026",
+      startDate: "2026-06-13T00:00:00.000Z",
+      endDate: "2026-06-14T00:00:00.000Z",
+      url: "/races/24-hours-of-le-mans-2026-wec-2026"
+    })
+    expect(weekend?.endDate).toBe("2026-06-14T00:00:00.000Z")
+  })
 })

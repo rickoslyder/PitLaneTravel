@@ -3,6 +3,7 @@ import path from "node:path"
 import { describe, expect, it } from "vitest"
 import {
   formatRaceCalendarDate,
+  formatRaceDateRange,
   formatSessionClock,
   raceTimeZoneLabel
 } from "./race-datetime"
@@ -96,5 +97,61 @@ describe("session time zone labels", () => {
     expect(
       raceTimeZoneLabel("America/Los_Angeles", "2026-06-15T12:00:00.000Z")
     ).toBe("PDT")
+  })
+})
+
+describe("formatRaceDateRange", () => {
+  it("shows a one-day event as a single date", () => {
+    expect(
+      formatRaceDateRange(
+        "2027-05-08T00:00:00.000Z",
+        "2027-05-08T00:00:00.000Z"
+      )
+    ).toBe("May 8, 2027")
+    expect(
+      formatRaceDateRange(
+        "2027-05-08T00:00:00.000Z",
+        "2027-05-08T00:00:00.000Z",
+        "Europe/Berlin"
+      )
+    ).toBe("May 8, 2027")
+  })
+
+  it("treats two instants on the same calendar day as one date", () => {
+    expect(
+      formatRaceDateRange(
+        "2026-11-22T04:00:00.000Z",
+        "2026-11-22T06:00:00.000Z",
+        "America/Los_Angeles"
+      )
+    ).toBe("Nov 21, 2026")
+  })
+
+  it("keeps the existing range format for same-month ranges", () => {
+    expect(
+      formatRaceDateRange(
+        "2026-06-10T00:00:00.000Z",
+        "2026-06-14T00:00:00.000Z"
+      )
+    ).toBe("Jun 10 - Jun 14, 2026")
+  })
+
+  it("keeps the existing range format across months", () => {
+    expect(
+      formatRaceDateRange(
+        "2026-08-28T00:00:00.000Z",
+        "2026-09-01T00:00:00.000Z"
+      )
+    ).toBe("Aug 28 - Sep 1, 2026")
+  })
+
+  it("falls back to whichever date is valid", () => {
+    expect(formatRaceDateRange("", "2026-06-14T00:00:00.000Z")).toBe(
+      "Jun 14, 2026"
+    )
+    expect(formatRaceDateRange("2026-06-10T00:00:00.000Z", "not a date")).toBe(
+      "Jun 10, 2026"
+    )
+    expect(formatRaceDateRange(null, null)).toBe("")
   })
 })
