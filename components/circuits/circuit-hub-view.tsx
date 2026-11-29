@@ -51,7 +51,7 @@ function Section({
 }) {
   return (
     <section aria-labelledby={id} className="min-w-0 space-y-4 border-t pt-8">
-      <h2 id={id} className="scroll-mt-24 text-2xl font-semibold">
+      <h2 id={id} className="text-h2 scroll-mt-24 font-semibold">
         {CIRCUIT_HUB_SECTION_LABELS[id]}
       </h2>
       {children}
@@ -161,10 +161,7 @@ function Hero({ hub }: { hub: CircuitHub }) {
   return (
     <section aria-labelledby="hero" className="min-w-0 space-y-4">
       <header className="max-w-3xl space-y-3">
-        <h1
-          id="hero"
-          className="scroll-mt-24 break-words text-4xl font-bold tracking-tight"
-        >
+        <h1 id="hero" className="text-h1 scroll-mt-24 break-words font-bold">
           {hub.name}
         </h1>
         {hub.place ? (
