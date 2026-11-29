@@ -202,111 +202,124 @@ export function RaceItinerary({ race }: RaceItineraryProps) {
   )
 
   return (
-    <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-      <TabsList>
-        <TabsTrigger value="create">Create Itinerary</TabsTrigger>
-        <TabsTrigger value="saved">Saved Itineraries</TabsTrigger>
-      </TabsList>
+    <Tabs
+      value={activeTab}
+      onValueChange={setActiveTab}
+      className="min-h-[500px] w-full"
+    >
+      <div
+        data-itinerary-sticky-chrome
+        className="bg-background/95 supports-[backdrop-filter]:bg-background/60 -mx-gutter px-gutter sticky z-30 space-y-4 py-2 backdrop-blur-md"
+        style={{
+          top: "calc(var(--site-header-height) + var(--race-tab-bar-height, 3.5rem))"
+        }}
+      >
+        <TabsList>
+          <TabsTrigger value="create">Create Itinerary</TabsTrigger>
+          <TabsTrigger value="saved">Saved Itineraries</TabsTrigger>
+        </TabsList>
+        {activeTab === "create" ? (
+          <div className="flex items-center justify-between">
+            <h3 className="text-lg font-semibold">Available Activities</h3>
+            <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+              <DialogTrigger asChild>
+                <Button>
+                  <Plus className="mr-2 size-4" />
+                  Create Itinerary
+                </Button>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>
+                    {editingItinerary ? "Edit" : "Create"} Itinerary
+                  </DialogTitle>
+                  <DialogDescription>
+                    Plan your activities for the race weekend
+                  </DialogDescription>
+                </DialogHeader>
 
-      <TabsContent value="create" className="space-y-4">
-        <div className="flex items-center justify-between">
-          <h3 className="text-lg font-semibold">Available Activities</h3>
-          <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-            <DialogTrigger asChild>
-              <Button>
-                <Plus className="mr-2 size-4" />
-                Create Itinerary
-              </Button>
-            </DialogTrigger>
-            <DialogContent>
-              <DialogHeader>
-                <DialogTitle>
-                  {editingItinerary ? "Edit" : "Create"} Itinerary
-                </DialogTitle>
-                <DialogDescription>
-                  Plan your activities for the race weekend
-                </DialogDescription>
-              </DialogHeader>
+                <div className="space-y-4">
+                  <div>
+                    <Label htmlFor="name">Name</Label>
+                    <Input
+                      id="name"
+                      value={name}
+                      onChange={e => setName(e.target.value)}
+                      placeholder="My Race Weekend"
+                    />
+                  </div>
 
-              <div className="space-y-4">
-                <div>
-                  <Label htmlFor="name">Name</Label>
-                  <Input
-                    id="name"
-                    value={name}
-                    onChange={e => setName(e.target.value)}
-                    placeholder="My Race Weekend"
-                  />
-                </div>
+                  <div>
+                    <Label htmlFor="description">Description (Optional)</Label>
+                    <Textarea
+                      id="description"
+                      value={description}
+                      onChange={e => setDescription(e.target.value)}
+                      placeholder="A brief description of your itinerary"
+                    />
+                  </div>
 
-                <div>
-                  <Label htmlFor="description">Description (Optional)</Label>
-                  <Textarea
-                    id="description"
-                    value={description}
-                    onChange={e => setDescription(e.target.value)}
-                    placeholder="A brief description of your itinerary"
-                  />
-                </div>
-
-                <div>
-                  <Label>Date</Label>
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <Button
-                        variant="outline"
-                        className={cn(
-                          "w-full justify-start text-left font-normal",
-                          !date && "text-muted-foreground"
-                        )}
-                      >
-                        <CalendarIcon className="mr-2 size-4" />
-                        {date ? format(date, "PPP") : "Pick a date"}
-                      </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar
-                        mode="single"
-                        selected={date}
-                        onSelect={setDate}
-                        initialFocus
-                      />
-                    </PopoverContent>
-                  </Popover>
-                </div>
-
-                <div>
-                  <Label>Selected Activities</Label>
-                  <div className="space-y-2">
-                    {selectedActivities.map(activity => (
-                      <div
-                        key={activity.id}
-                        className="flex items-center justify-between rounded border p-2"
-                      >
-                        <span>{activity.name}</span>
+                  <div>
+                    <Label>Date</Label>
+                    <Popover>
+                      <PopoverTrigger asChild>
                         <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => handleActivitySelect(activity)}
+                          variant="outline"
+                          className={cn(
+                            "w-full justify-start text-left font-normal",
+                            !date && "text-muted-foreground"
+                          )}
                         >
-                          <Trash className="size-4" />
+                          <CalendarIcon className="mr-2 size-4" />
+                          {date ? format(date, "PPP") : "Pick a date"}
                         </Button>
-                      </div>
-                    ))}
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar
+                          mode="single"
+                          selected={date}
+                          onSelect={setDate}
+                          initialFocus
+                        />
+                      </PopoverContent>
+                    </Popover>
+                  </div>
+
+                  <div>
+                    <Label>Selected Activities</Label>
+                    <div className="space-y-2">
+                      {selectedActivities.map(activity => (
+                        <div
+                          key={activity.id}
+                          className="flex items-center justify-between rounded border p-2"
+                        >
+                          <span>{activity.name}</span>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={() => handleActivitySelect(activity)}
+                          >
+                            <Trash className="size-4" />
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <DialogFooter>
-                <Button variant="outline" onClick={resetForm}>
-                  Cancel
-                </Button>
-                <Button onClick={handleSave}>Save</Button>
-              </DialogFooter>
-            </DialogContent>
-          </Dialog>
-        </div>
+                <DialogFooter>
+                  <Button variant="outline" onClick={resetForm}>
+                    Cancel
+                  </Button>
+                  <Button onClick={handleSave}>Save</Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </div>
+        ) : null}
+      </div>
 
+      <TabsContent value="create" className="space-y-4">
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {activities.map((activity: LocalAttraction) => (
             <div

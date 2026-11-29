@@ -18,6 +18,23 @@ interface RaceInfoTabProps {
   history?: SelectRaceHistory
 }
 
+export function raceInfoTabHasData(
+  race: RaceWithDetails,
+  history?: SelectRaceHistory
+): boolean {
+  const description = withGreatBritainEPrixAlias(
+    race.slug,
+    race.description?.trim()
+  )
+  return Boolean(
+    description ||
+      trackOverviewHasData(race.circuit?.details) ||
+      lapRecordHasData(race) ||
+      race.circuit?.track_map_url ||
+      history
+  )
+}
+
 export function RaceInfoTab({ race, history }: RaceInfoTabProps) {
   const baseDescription = race.description?.trim()
   const description = withGreatBritainEPrixAlias(race.slug, baseDescription)
