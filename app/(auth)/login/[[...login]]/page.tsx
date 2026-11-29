@@ -1,22 +1,25 @@
-/*
-<ai_context>
-This client page provides the login form from Clerk.
-</ai_context>
-*/
+import type { Metadata } from "next"
+import { PageIntro } from "@/components/design/page-intro"
+import { SiteBreadcrumb } from "@/components/site-breadcrumb"
+import { homeCrumb, planCrumb } from "@/lib/breadcrumbs"
+import { SignInForm } from "../../_components/clerk-forms"
 
-"use client"
-
-import { SignIn } from "@clerk/nextjs"
-import { dark } from "@clerk/themes"
-import { useTheme } from "next-themes"
+export const metadata: Metadata = {
+  title: "Sign in | PitLane Travel",
+  robots: { index: false, follow: false }
+}
 
 export default function LoginPage() {
-  const { theme } = useTheme()
-
   return (
-    <SignIn
-      forceRedirectUrl="/races"
-      appearance={{ baseTheme: theme === "dark" ? dark : undefined }}
-    />
+    <>
+      <SiteBreadcrumb
+        items={[homeCrumb, planCrumb, { name: "Sign in", path: "/login" }]}
+      />
+      <PageIntro
+        title="Sign in"
+        lede="Sign in to use My Trips, Trip Budget and Bookings."
+      />
+      <SignInForm />
+    </>
   )
 }
