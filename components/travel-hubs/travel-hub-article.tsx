@@ -4,6 +4,10 @@ import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
 import { regionLabelForTable } from "@/lib/guide-table-scroll"
 import { guideAffiliateRel } from "@/lib/guide-links"
 import type { TravelHub } from "@/lib/travel-hubs"
+import {
+  resolveTravelHubCircuitHref,
+  type TravelHubCircuitLinkContext
+} from "@/lib/travel-hub-circuit-links"
 import Link from "next/link"
 import ReactMarkdown from "react-markdown"
 import type { Components } from "react-markdown"
@@ -23,7 +27,10 @@ function isSafeHref(href: string): boolean {
   }
 }
 
-function markdownComponents(scrollLabel: string): Components {
+function markdownComponents(
+  scrollLabel: string,
+  circuitLinks?: TravelHubCircuitLinkContext
+): Components {
   return {
     ...demotedMarkdownHeadings,
     a: ({ href, children }) => {
@@ -32,7 +39,10 @@ function markdownComponents(scrollLabel: string): Components {
         return <a href={href}>{children}</a>
       }
       if (href.startsWith("/")) {
-        return <Link href={href}>{children}</Link>
+        const resolved = circuitLinks
+          ? resolveTravelHubCircuitHref(href, circuitLinks)
+          : href
+        return <Link href={resolved}>{children}</Link>
       }
       const affiliateRel = guideAffiliateRel(href)
       return (
@@ -55,7 +65,11 @@ function markdownComponents(scrollLabel: string): Components {
         {children}
       </h3>
     ),
-    tr: ({ id, children }) => <tr id={id}>{children}</tr>,
+    tr: ({ id, children }) => (
+      <tr id={id} className={id ? "scroll-mt-24" : undefined}>
+        {children}
+      </tr>
+    ),
     table: ({ children, ...props }) => {
       const heading = String(
         (props as { "data-region-title"?: string })["data-region-title"] ?? ""
@@ -69,13 +83,19 @@ function markdownComponents(scrollLabel: string): Components {
   }
 }
 
-export function TravelHubArticle({ hub }: { hub: TravelHub }) {
+export function TravelHubArticle({
+  hub,
+  circuitLinks
+}: {
+  hub: TravelHub
+  circuitLinks?: TravelHubCircuitLinkContext
+}) {
   return (
     <div className="prose prose-neutral dark:prose-invert prose-headings:scroll-mt-24 prose-p:leading-relaxed prose-a:font-medium max-w-none">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[rehypeRaw, rehypeTableSectionTitles]}
-        components={markdownComponents(hub.title)}
+        components={markdownComponents(hub.title, circuitLinks)}
       >
         {hub.body}
       </ReactMarkdown>

@@ -1,7 +1,7 @@
 ---
 slug: hotels
 title: "Where to stay for an F1, MotoGP, WEC, Formula E or IndyCar race"
-description: "City base, near the circuit or camping: how to choose where to stay for a race weekend, with a link to the where-to-stay section for every circuit."
+description: "City base, near the circuit or camping: how to choose where to stay for a race weekend, with a link to each circuit's where-to-stay section when it exists, or to the series page."
 sources:
   - https://www.motogp.com/en/calendar/2027
   - https://ciudadautodromo.com.ar/contacto/
@@ -40,7 +40,7 @@ sources:
 
 # Where to stay for a race weekend
 
-PitLane Travel doesn't sell rooms, run a hotel search or rank hotels. This page helps you decide what kind of base suits your trip, then links to the where-to-stay section of every circuit we cover.
+PitLane Travel doesn't sell rooms, run a hotel search or rank hotels. This page helps you decide what kind of base suits your trip, then links to each circuit's where-to-stay section when it exists, or to the series page.
 
 <h2 id="choose-a-base">City base, near the circuit or on site</h2>
 
@@ -65,7 +65,7 @@ Where a race date is still provisional, book a room you can cancel for free, and
 
 <h3 id="formula-1">Formula 1</h3>
 
-Circuits on the [Formula 1 calendar](/series/f1). Each link opens the where-to-stay section of that circuit's guide.
+Circuits on the [Formula 1 calendar](/series/f1). Each link opens the where-to-stay section of that circuit's guide when it exists, or the series page otherwise.
 
 - [Albert Park Circuit](/circuits/albert-park-circuit#where-to-stay), Melbourne, Australia · [F1 packages](/packages#australian-grand-prix)
 - [Autodromo Nazionale Monza](/circuits/autodromo-nazionale-monza#where-to-stay), Monza, Italy · [F1 packages](/packages#italian-grand-prix)
@@ -97,7 +97,7 @@ Circuits on the [Formula 1 calendar](/series/f1). Each link opens the where-to-s
 
 <h3 id="motogp">MotoGP</h3>
 
-Circuits on the [MotoGP calendar](/series/motogp). Each link opens the where-to-stay section of that circuit's guide.
+Circuits on the [MotoGP calendar](/series/motogp). Each link opens the where-to-stay section of that circuit's guide when it exists, or the series page otherwise.
 
 - [Adelaide Street Circuit](/circuits/adelaide-street-circuit#where-to-stay), Adelaide, Australia
 - [Autodromo Internazionale del Mugello](/circuits/autodromo-internazionale-del-mugello#where-to-stay), Scarperia e San Piero, Italy
@@ -105,7 +105,7 @@ Circuits on the [MotoGP calendar](/series/motogp). Each link opens the where-to-
 - [Autódromo Internacional Ayrton Senna](/circuits/autodromo-internacional-ayrton-senna#where-to-stay), Goiânia, Brazil
 - [Autódromo Internacional do Algarve](/circuits/autodromo-internacional-do-algarve#where-to-stay), Portimão, Portugal
 - [Autódromo Oscar y Juan Gálvez](/circuits/autodromo-oscar-y-juan-galvez#where-to-stay), Buenos Aires, Argentina
-- [Balaton Park Circuit](/circuits/balaton-park-circuit#where-to-stay), Balatonfőkajár, Hungary
+- [Balaton Park Circuit](/circuits/balaton-park-circuit#where-to-stay), Balatonfőkajár, Hungary (2026 MotoGP round)
 - [Bugatti Circuit](/circuits/bugatti-circuit#where-to-stay), Le Mans, France
 - [Chang International Circuit](/circuits/chang-international-circuit#where-to-stay), Buriram, Thailand
 - [Circuit Ricardo Tormo](/circuits/circuit-ricardo-tormo#where-to-stay), Cheste (Valencia), Spain
@@ -118,7 +118,7 @@ Circuits on the [MotoGP calendar](/series/motogp). Each link opens the where-to-
 - [MotorLand Aragón](/circuits/motorland-aragon#where-to-stay), Alcañiz, Spain
 - [Pertamina Mandalika International Circuit](/circuits/pertamina-mandalika-international-circuit#where-to-stay), Mandalika, Lombok, Indonesia
 - [Petronas Sepang International Circuit](/circuits/petronas-sepang-international-circuit#where-to-stay), Sepang, Malaysia
-- [Phillip Island Grand Prix Circuit](/circuits/phillip-island-grand-prix-circuit#where-to-stay), Ventnor, Phillip Island, Australia
+- [Phillip Island Grand Prix Circuit](/circuits/phillip-island-grand-prix-circuit#where-to-stay), Ventnor, Phillip Island, Australia (2026 MotoGP round)
 - [Red Bull Ring](/circuits/red-bull-ring#where-to-stay), Spielberg, Austria
 - [Sachsenring](/circuits/sachsenring#where-to-stay), Hohenstein-Ernstthal, Germany
 - [Silverstone Circuit](/circuits/silverstone-circuit#where-to-stay), United Kingdom
@@ -126,7 +126,7 @@ Circuits on the [MotoGP calendar](/series/motogp). Each link opens the where-to-
 
 <h3 id="wec">World Endurance Championship (WEC)</h3>
 
-Circuits on the [World Endurance Championship (WEC) calendar](/series/wec). Each link opens the where-to-stay section of that circuit's guide.
+Circuits on the [World Endurance Championship (WEC) calendar](/series/wec). Each link opens the where-to-stay section of that circuit's guide when it exists, or the series page otherwise.
 
 - [Autodromo Enzo e Dino Ferrari](/circuits/autodromo-enzo-e-dino-ferrari#where-to-stay), Imola, Italy
 - [Autódromo José Carlos Pace](/circuits/autodromo-jose-carlos-pace#where-to-stay), São Paulo, Brazil
@@ -139,7 +139,7 @@ Circuits on the [World Endurance Championship (WEC) calendar](/series/wec). Each
 
 <h3 id="formula-e">Formula E</h3>
 
-Circuits on the [Formula E calendar](/series/formula-e). Each link opens the where-to-stay section of that circuit's guide.
+Circuits on the [Formula E calendar](/series/formula-e). Each link opens the where-to-stay section of that circuit's guide when it exists, or the series page otherwise.
 
 - [Autódromo Hermanos Rodríguez](/circuits/autodromo-hermanos-rodriguez#where-to-stay), Mexico City, Mexico
 - [Brands Hatch](/circuits/brands-hatch#where-to-stay), West Kingsdown, Kent, United Kingdom
@@ -158,7 +158,7 @@ Circuits on the [Formula E calendar](/series/formula-e). Each link opens the whe
 
 <h3 id="indycar">IndyCar</h3>
 
-Circuits on the [IndyCar calendar](/series/indycar). Each link opens the where-to-stay section of that circuit's guide.
+Circuits on the [IndyCar calendar](/series/indycar). Each link opens the where-to-stay section of that circuit's guide when it exists, or the series page otherwise.
 
 - [Barber Motorsports Park](/circuits/barber-motorsports-park#where-to-stay), Birmingham, Alabama, United States
 - [Indianapolis Motor Speedway](/circuits/indianapolis-motor-speedway#where-to-stay), Indianapolis, Indiana, United States
@@ -196,7 +196,7 @@ Circuits on the [IndyCar calendar](/series/indycar). Each link opens the where-t
 <tr id="autodromo-oscar-y-juan-galvez"><td><a href="/circuits/autodromo-oscar-y-juan-galvez">Autódromo Oscar y Juan Gálvez</a></td><td>Buenos Aires, Argentina</td><td>MotoGP</td><td><a href="https://ciudadautodromo.com.ar/contacto/">Microcentro / San Nicolás (city centre)</a></td><td><a href="/circuits/autodromo-oscar-y-juan-galvez#where-to-stay">Where to stay</a></td></tr>
 <tr id="bahrain-international-circuit"><td><a href="/circuits/bahrain-international-circuit">Bahrain International Circuit</a></td><td>Sakhir, Bahrain</td><td>Formula 1, WEC</td><td><a href="/circuits/bahrain-international-circuit#where-to-stay">See circuit guide</a></td><td><a href="/circuits/bahrain-international-circuit#where-to-stay">Where to stay</a></td></tr>
 <tr id="baku-city-circuit"><td><a href="/circuits/baku-city-circuit">Baku City Circuit</a></td><td>Baku, Azerbaijan</td><td>Formula 1</td><td><a href="/circuits/baku-city-circuit#where-to-stay">See circuit guide</a></td><td><a href="/circuits/baku-city-circuit#where-to-stay">Where to stay</a></td></tr>
-<tr id="balaton-park-circuit"><td><a href="/circuits/balaton-park-circuit">Balaton Park Circuit</a></td><td>Balatonfőkajár, Hungary</td><td>MotoGP</td><td><a href="https://www.mavcsoport.hu/node/195294">Siófok (south shore of Lake Balaton)</a></td><td><a href="/circuits/balaton-park-circuit#where-to-stay">Where to stay</a></td></tr>
+<tr id="balaton-park-circuit"><td><a href="/circuits/balaton-park-circuit">Balaton Park Circuit</a></td><td>Balatonfőkajár, Hungary</td><td>MotoGP (2026)</td><td><a href="https://www.mavcsoport.hu/node/195294">Siófok (south shore of Lake Balaton)</a></td><td><a href="/circuits/balaton-park-circuit#where-to-stay">Where to stay</a></td></tr>
 <tr id="barber-motorsports-park"><td><a href="/circuits/barber-motorsports-park">Barber Motorsports Park</a></td><td>Birmingham, Alabama, United States</td><td>IndyCar</td><td><a href="https://inbirmingham.com/">Downtown Birmingham</a></td><td><a href="/circuits/barber-motorsports-park#where-to-stay">Where to stay</a></td></tr>
 <tr id="brands-hatch"><td><a href="/circuits/brands-hatch">Brands Hatch</a></td><td>West Kingsdown, Kent, United Kingdom</td><td>Formula E</td><td><a href="/circuits/brands-hatch#where-to-stay">See circuit guide</a></td><td><a href="/circuits/brands-hatch#where-to-stay">Where to stay</a></td></tr>
 <tr id="bugatti-circuit"><td><a href="/circuits/bugatti-circuit">Bugatti Circuit</a></td><td>Le Mans, France</td><td>MotoGP</td><td><a href="https://www.lemans-tourisme.com/en/sleep-in-le-mans/hotels.html">Le Mans city centre (near the station)</a></td><td><a href="/circuits/bugatti-circuit#where-to-stay">Where to stay</a></td></tr>
@@ -231,7 +231,7 @@ Circuits on the [IndyCar calendar](/series/indycar). Each link opens the where-t
 <tr id="nashville-superspeedway"><td><a href="/circuits/nashville-superspeedway">Nashville Superspeedway</a></td><td>Lebanon, Tennessee, United States</td><td>IndyCar</td><td><a href="https://www.musiccitygp.com/news-multimedia/news/2026/06/16/06-16-glt">Downtown Nashville</a></td><td><a href="/circuits/nashville-superspeedway#where-to-stay">Where to stay</a></td></tr>
 <tr id="pertamina-mandalika-international-circuit"><td><a href="/circuits/pertamina-mandalika-international-circuit">Pertamina Mandalika International Circuit</a></td><td>Mandalika, Lombok, Indonesia</td><td>MotoGP</td><td><a href="/circuits/pertamina-mandalika-international-circuit#where-to-stay">See circuit guide</a></td><td><a href="/circuits/pertamina-mandalika-international-circuit#where-to-stay">Where to stay</a></td></tr>
 <tr id="petronas-sepang-international-circuit"><td><a href="/circuits/petronas-sepang-international-circuit">Petronas Sepang International Circuit</a></td><td>Sepang, Malaysia</td><td>Formula 1, MotoGP</td><td><a href="/circuits/petronas-sepang-international-circuit#where-to-stay">See circuit guide</a></td><td><a href="/circuits/petronas-sepang-international-circuit#where-to-stay">Where to stay</a></td></tr>
-<tr id="phillip-island-grand-prix-circuit"><td><a href="/circuits/phillip-island-grand-prix-circuit">Phillip Island Grand Prix Circuit</a></td><td>Ventnor, Phillip Island, Australia</td><td>MotoGP</td><td><a href="https://www.motogp.com.au/travel/getting-here">Cowes</a></td><td><a href="/circuits/phillip-island-grand-prix-circuit#where-to-stay">Where to stay</a></td></tr>
+<tr id="phillip-island-grand-prix-circuit"><td><a href="/circuits/phillip-island-grand-prix-circuit">Phillip Island Grand Prix Circuit</a></td><td>Ventnor, Phillip Island, Australia</td><td>MotoGP (2026)</td><td><a href="https://www.motogp.com.au/travel/getting-here">Cowes</a></td><td><a href="/circuits/phillip-island-grand-prix-circuit#where-to-stay">Where to stay</a></td></tr>
 <tr id="phoenix-raceway"><td><a href="/circuits/phoenix-raceway">Phoenix Raceway</a></td><td>Avondale, Arizona, United States</td><td>IndyCar</td><td><a href="https://www.phoenixraceway.com/faqs/">Avondale / Goodyear</a></td><td><a href="/circuits/phoenix-raceway#where-to-stay">Where to stay</a></td></tr>
 <tr id="portland-international-raceway"><td><a href="/circuits/portland-international-raceway">Portland International Raceway</a></td><td>Portland, Oregon, United States</td><td>IndyCar</td><td><a href="https://www.raceportland.com/gettinghere">Hayden Island / Jantzen Beach</a></td><td><a href="/circuits/portland-international-raceway#where-to-stay">Where to stay</a></td></tr>
 <tr id="red-bull-ring"><td><a href="/circuits/red-bull-ring">Red Bull Ring</a></td><td>Spielberg, Austria</td><td>Formula 1, MotoGP</td><td><a href="/circuits/red-bull-ring#where-to-stay">See circuit guide</a></td><td><a href="/circuits/red-bull-ring#where-to-stay">Where to stay</a></td></tr>

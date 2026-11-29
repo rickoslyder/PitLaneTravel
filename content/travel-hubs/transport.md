@@ -1,7 +1,7 @@
 ---
 slug: transport
 title: "Getting to the circuit: shuttles, trains, driving and leaving after the race"
-description: "How to get from where you are staying to the circuit on race weekend, and home again, with a link to the getting-there and getting-around sections for every circuit."
+description: "How to get from where you are staying to the circuit on race weekend, and home again, with a link to each circuit's getting-there and getting-around sections when they exist, or to the series page."
 sources:
   - https://www.motogp.com/en/calendar/2027
   - https://ciudadautodromo.com.ar/contacto/
@@ -40,7 +40,7 @@ sources:
 
 # Getting to the circuit
 
-PitLane Travel doesn't sell transport or tickets for it. This page covers how to plan the journey to the track and back on race weekend, then links to the getting-there and getting-around sections of every circuit we cover.
+PitLane Travel doesn't sell transport or tickets for it. This page covers how to plan the journey to the track and back on race weekend, then links to each circuit's getting-there and getting-around sections when they exist, or to the series page.
 
 <h2 id="last-leg">The last leg: from your base to the gate</h2>
 
@@ -64,7 +64,7 @@ Getting out is usually slower than getting in. If you can, wait for the crowds t
 
 <h3 id="formula-1">Formula 1</h3>
 
-Circuits on the [Formula 1 calendar](/series/f1). Each link opens the getting-around section of that circuit's guide.
+Circuits on the [Formula 1 calendar](/series/f1). Each link opens the getting-around section of that circuit's guide when it exists, or the series page otherwise.
 
 - [Albert Park Circuit](/circuits/albert-park-circuit#getting-around-on-race-weekend), Melbourne, Australia · [F1 packages](/packages#australian-grand-prix)
 - [Autodromo Nazionale Monza](/circuits/autodromo-nazionale-monza#getting-around-on-race-weekend), Monza, Italy · [F1 packages](/packages#italian-grand-prix)
@@ -96,7 +96,7 @@ Circuits on the [Formula 1 calendar](/series/f1). Each link opens the getting-ar
 
 <h3 id="motogp">MotoGP</h3>
 
-Circuits on the [MotoGP calendar](/series/motogp). Each link opens the getting-around section of that circuit's guide.
+Circuits on the [MotoGP calendar](/series/motogp). Each link opens the getting-around section of that circuit's guide when it exists, or the series page otherwise.
 
 - [Adelaide Street Circuit](/circuits/adelaide-street-circuit#getting-around-on-race-weekend), Adelaide, Australia
 - [Autodromo Internazionale del Mugello](/circuits/autodromo-internazionale-del-mugello#getting-around-on-race-weekend), Scarperia e San Piero, Italy
@@ -104,7 +104,7 @@ Circuits on the [MotoGP calendar](/series/motogp). Each link opens the getting-a
 - [Autódromo Internacional Ayrton Senna](/circuits/autodromo-internacional-ayrton-senna#getting-around-on-race-weekend), Goiânia, Brazil
 - [Autódromo Internacional do Algarve](/circuits/autodromo-internacional-do-algarve#getting-around-on-race-weekend), Portimão, Portugal
 - [Autódromo Oscar y Juan Gálvez](/circuits/autodromo-oscar-y-juan-galvez#getting-around-on-race-weekend), Buenos Aires, Argentina
-- [Balaton Park Circuit](/circuits/balaton-park-circuit#getting-around-on-race-weekend), Balatonfőkajár, Hungary
+- [Balaton Park Circuit](/circuits/balaton-park-circuit#getting-around-on-race-weekend), Balatonfőkajár, Hungary (2026 MotoGP round)
 - [Bugatti Circuit](/circuits/bugatti-circuit#getting-around-on-race-weekend), Le Mans, France
 - [Chang International Circuit](/circuits/chang-international-circuit#getting-around-on-race-weekend), Buriram, Thailand
 - [Circuit Ricardo Tormo](/circuits/circuit-ricardo-tormo#getting-around-on-race-weekend), Cheste (Valencia), Spain
@@ -117,7 +117,7 @@ Circuits on the [MotoGP calendar](/series/motogp). Each link opens the getting-a
 - [MotorLand Aragón](/circuits/motorland-aragon#getting-around-on-race-weekend), Alcañiz, Spain
 - [Pertamina Mandalika International Circuit](/circuits/pertamina-mandalika-international-circuit#getting-around-on-race-weekend), Mandalika, Lombok, Indonesia
 - [Petronas Sepang International Circuit](/circuits/petronas-sepang-international-circuit#getting-around-on-race-weekend), Sepang, Malaysia
-- [Phillip Island Grand Prix Circuit](/circuits/phillip-island-grand-prix-circuit#getting-around-on-race-weekend), Ventnor, Phillip Island, Australia
+- [Phillip Island Grand Prix Circuit](/circuits/phillip-island-grand-prix-circuit#getting-around-on-race-weekend), Ventnor, Phillip Island, Australia (2026 MotoGP round)
 - [Red Bull Ring](/circuits/red-bull-ring#getting-around-on-race-weekend), Spielberg, Austria
 - [Sachsenring](/circuits/sachsenring#getting-around-on-race-weekend), Hohenstein-Ernstthal, Germany
 - [Silverstone Circuit](/circuits/silverstone-circuit#getting-around-on-race-weekend), United Kingdom
@@ -125,7 +125,7 @@ Circuits on the [MotoGP calendar](/series/motogp). Each link opens the getting-a
 
 <h3 id="wec">World Endurance Championship (WEC)</h3>
 
-Circuits on the [World Endurance Championship (WEC) calendar](/series/wec). Each link opens the getting-around section of that circuit's guide.
+Circuits on the [World Endurance Championship (WEC) calendar](/series/wec). Each link opens the getting-around section of that circuit's guide when it exists, or the series page otherwise.
 
 - [Autodromo Enzo e Dino Ferrari](/circuits/autodromo-enzo-e-dino-ferrari#getting-around-on-race-weekend), Imola, Italy
 - [Autódromo José Carlos Pace](/circuits/autodromo-jose-carlos-pace#getting-around-on-race-weekend), São Paulo, Brazil
@@ -138,7 +138,7 @@ Circuits on the [World Endurance Championship (WEC) calendar](/series/wec). Each
 
 <h3 id="formula-e">Formula E</h3>
 
-Circuits on the [Formula E calendar](/series/formula-e). Each link opens the getting-around section of that circuit's guide.
+Circuits on the [Formula E calendar](/series/formula-e). Each link opens the getting-around section of that circuit's guide when it exists, or the series page otherwise.
 
 - [Autódromo Hermanos Rodríguez](/circuits/autodromo-hermanos-rodriguez#getting-around-on-race-weekend), Mexico City, Mexico
 - [Brands Hatch](/circuits/brands-hatch#getting-around-on-race-weekend), West Kingsdown, Kent, United Kingdom
@@ -157,7 +157,7 @@ Circuits on the [Formula E calendar](/series/formula-e). Each link opens the get
 
 <h3 id="indycar">IndyCar</h3>
 
-Circuits on the [IndyCar calendar](/series/indycar). Each link opens the getting-around section of that circuit's guide.
+Circuits on the [IndyCar calendar](/series/indycar). Each link opens the getting-around section of that circuit's guide when it exists, or the series page otherwise.
 
 - [Barber Motorsports Park](/circuits/barber-motorsports-park#getting-around-on-race-weekend), Birmingham, Alabama, United States
 - [Indianapolis Motor Speedway](/circuits/indianapolis-motor-speedway#getting-around-on-race-weekend), Indianapolis, Indiana, United States
@@ -195,7 +195,7 @@ Circuits on the [IndyCar calendar](/series/indycar). Each link opens the getting
 <tr id="autodromo-oscar-y-juan-galvez"><td><a href="/circuits/autodromo-oscar-y-juan-galvez">Autódromo Oscar y Juan Gálvez</a></td><td>Buenos Aires, Argentina</td><td>MotoGP</td><td><a href="https://ciudadautodromo.com.ar/contacto/">Subte + Premetro</a></td><td><a href="/circuits/autodromo-oscar-y-juan-galvez#getting-there">Getting there</a></td><td><a href="/circuits/autodromo-oscar-y-juan-galvez#getting-around-on-race-weekend">Getting around on race weekend</a></td></tr>
 <tr id="bahrain-international-circuit"><td><a href="/circuits/bahrain-international-circuit">Bahrain International Circuit</a></td><td>Sakhir, Bahrain</td><td>Formula 1, WEC</td><td><a href="/circuits/bahrain-international-circuit#getting-around-on-race-weekend">See circuit guide</a></td><td><a href="/circuits/bahrain-international-circuit#getting-there">Getting there</a></td><td><a href="/circuits/bahrain-international-circuit#getting-around-on-race-weekend">Getting around on race weekend</a></td></tr>
 <tr id="baku-city-circuit"><td><a href="/circuits/baku-city-circuit">Baku City Circuit</a></td><td>Baku, Azerbaijan</td><td>Formula 1</td><td><a href="/circuits/baku-city-circuit#getting-around-on-race-weekend">See circuit guide</a></td><td><a href="/circuits/baku-city-circuit#getting-there">Getting there</a></td><td><a href="/circuits/baku-city-circuit#getting-around-on-race-weekend">Getting around on race weekend</a></td></tr>
-<tr id="balaton-park-circuit"><td><a href="/circuits/balaton-park-circuit">Balaton Park Circuit</a></td><td>Balatonfőkajár, Hungary</td><td>MotoGP</td><td><a href="https://www.mavcsoport.hu/node/195294">MotoGP Express train</a></td><td><a href="/circuits/balaton-park-circuit#getting-there">Getting there</a></td><td><a href="/circuits/balaton-park-circuit#getting-around-on-race-weekend">Getting around on race weekend</a></td></tr>
+<tr id="balaton-park-circuit"><td><a href="/circuits/balaton-park-circuit">Balaton Park Circuit</a></td><td>Balatonfőkajár, Hungary</td><td>MotoGP (2026)</td><td><a href="https://www.mavcsoport.hu/node/195294">MotoGP Express train</a></td><td><a href="/circuits/balaton-park-circuit#getting-there">Getting there</a></td><td><a href="/circuits/balaton-park-circuit#getting-around-on-race-weekend">Getting around on race weekend</a></td></tr>
 <tr id="barber-motorsports-park"><td><a href="/circuits/barber-motorsports-park">Barber Motorsports Park</a></td><td>Birmingham, Alabama, United States</td><td>IndyCar</td><td><a href="https://www.indyalabama.com/event-info/parking/">Offsite parking + free shuttle (Sunday)</a></td><td><a href="/circuits/barber-motorsports-park#getting-there">Getting there</a></td><td><a href="/circuits/barber-motorsports-park#getting-around-on-race-weekend">Getting around on race weekend</a></td></tr>
 <tr id="brands-hatch"><td><a href="/circuits/brands-hatch">Brands Hatch</a></td><td>West Kingsdown, Kent, United Kingdom</td><td>Formula E</td><td><a href="/circuits/brands-hatch#getting-around-on-race-weekend">See circuit guide</a></td><td><a href="/circuits/brands-hatch#getting-there">Getting there</a></td><td><a href="/circuits/brands-hatch#getting-around-on-race-weekend">Getting around on race weekend</a></td></tr>
 <tr id="bugatti-circuit"><td><a href="/circuits/bugatti-circuit">Bugatti Circuit</a></td><td>Le Mans, France</td><td>MotoGP</td><td><a href="https://www.gpfrancemoto.com/fr/infos-pratiques/venir-au-circuit">Bus 5</a></td><td><a href="/circuits/bugatti-circuit#getting-there">Getting there</a></td><td><a href="/circuits/bugatti-circuit#getting-around-on-race-weekend">Getting around on race weekend</a></td></tr>
@@ -230,7 +230,7 @@ Circuits on the [IndyCar calendar](/series/indycar). Each link opens the getting
 <tr id="nashville-superspeedway"><td><a href="/circuits/nashville-superspeedway">Nashville Superspeedway</a></td><td>Lebanon, Tennessee, United States</td><td>IndyCar</td><td><a href="https://www.musiccitygp.com/news-multimedia/news/2026/06/16/06-16-glt">Race-day shuttle (Gray Line)</a></td><td><a href="/circuits/nashville-superspeedway#getting-there">Getting there</a></td><td><a href="/circuits/nashville-superspeedway#getting-around-on-race-weekend">Getting around on race weekend</a></td></tr>
 <tr id="pertamina-mandalika-international-circuit"><td><a href="/circuits/pertamina-mandalika-international-circuit">Pertamina Mandalika International Circuit</a></td><td>Mandalika, Lombok, Indonesia</td><td>MotoGP</td><td><a href="/circuits/pertamina-mandalika-international-circuit#getting-around-on-race-weekend">See circuit guide</a></td><td><a href="/circuits/pertamina-mandalika-international-circuit#getting-there">Getting there</a></td><td><a href="/circuits/pertamina-mandalika-international-circuit#getting-around-on-race-weekend">Getting around on race weekend</a></td></tr>
 <tr id="petronas-sepang-international-circuit"><td><a href="/circuits/petronas-sepang-international-circuit">Petronas Sepang International Circuit</a></td><td>Sepang, Malaysia</td><td>Formula 1, MotoGP</td><td><a href="/circuits/petronas-sepang-international-circuit#getting-around-on-race-weekend">See circuit guide</a></td><td><a href="/circuits/petronas-sepang-international-circuit#getting-there">Getting there</a></td><td><a href="/circuits/petronas-sepang-international-circuit#getting-around-on-race-weekend">Getting around on race weekend</a></td></tr>
-<tr id="phillip-island-grand-prix-circuit"><td><a href="/circuits/phillip-island-grand-prix-circuit">Phillip Island Grand Prix Circuit</a></td><td>Ventnor, Phillip Island, Australia</td><td>MotoGP</td><td><a href="https://www.motogp.com.au/travel/getting-here">Grand Prix Shuttle (on-island)</a></td><td><a href="/circuits/phillip-island-grand-prix-circuit#getting-there">Getting there</a></td><td><a href="/circuits/phillip-island-grand-prix-circuit#getting-around-on-race-weekend">Getting around on race weekend</a></td></tr>
+<tr id="phillip-island-grand-prix-circuit"><td><a href="/circuits/phillip-island-grand-prix-circuit">Phillip Island Grand Prix Circuit</a></td><td>Ventnor, Phillip Island, Australia</td><td>MotoGP (2026)</td><td><a href="https://www.motogp.com.au/travel/getting-here">Grand Prix Shuttle (on-island)</a></td><td><a href="/circuits/phillip-island-grand-prix-circuit#getting-there">Getting there</a></td><td><a href="/circuits/phillip-island-grand-prix-circuit#getting-around-on-race-weekend">Getting around on race weekend</a></td></tr>
 <tr id="phoenix-raceway"><td><a href="/circuits/phoenix-raceway">Phoenix Raceway</a></td><td>Avondale, Arizona, United States</td><td>IndyCar</td><td><a href="https://www.phoenixraceway.com/faqs/">By car</a></td><td><a href="/circuits/phoenix-raceway#getting-there">Getting there</a></td><td><a href="/circuits/phoenix-raceway#getting-around-on-race-weekend">Getting around on race weekend</a></td></tr>
 <tr id="portland-international-raceway"><td><a href="/circuits/portland-international-raceway">Portland International Raceway</a></td><td>Portland, Oregon, United States</td><td>IndyCar</td><td><a href="https://www.raceportland.com/gettinghere">MAX Yellow Line</a></td><td><a href="/circuits/portland-international-raceway#getting-there">Getting there</a></td><td><a href="/circuits/portland-international-raceway#getting-around-on-race-weekend">Getting around on race weekend</a></td></tr>
 <tr id="red-bull-ring"><td><a href="/circuits/red-bull-ring">Red Bull Ring</a></td><td>Spielberg, Austria</td><td>Formula 1, MotoGP</td><td><a href="/circuits/red-bull-ring#getting-around-on-race-weekend">See circuit guide</a></td><td><a href="/circuits/red-bull-ring#getting-there">Getting there</a></td><td><a href="/circuits/red-bull-ring#getting-around-on-race-weekend">Getting around on race weekend</a></td></tr>
