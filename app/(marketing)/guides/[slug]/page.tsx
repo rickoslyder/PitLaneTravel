@@ -120,7 +120,11 @@ function scrollLabelFor(slug: string): string | undefined {
   return undefined
 }
 
-function renderGuideChunk(source: string, slug: string): ReactNode {
+function renderGuideChunk(
+  source: string,
+  slug: string,
+  sectionTitle?: string
+): ReactNode {
   if (slug === ABU_DHABI_GUIDE) {
     const headingAt = source.indexOf(STAY_HEADING)
     const introAt = source.indexOf(STAY_INTRO)
@@ -130,7 +134,7 @@ function renderGuideChunk(source: string, slug: string): ReactNode {
         <>
           <GuideMarkdown source={source.slice(0, cut)} />
           <YasMarinaLocator kind="stay-zones" />
-          {renderGuideChunk(source.slice(cut), slug)}
+          {renderGuideChunk(source.slice(cut), slug, sectionTitle)}
         </>
       )
     }
@@ -144,7 +148,7 @@ function renderGuideChunk(source: string, slug: string): ReactNode {
       <>
         <GuideMarkdown source={before} />
         <F1TicketSaleTable rows={f1TicketSales2027} />
-        {after ? renderGuideChunk(after, slug) : null}
+        {after ? renderGuideChunk(after, slug, sectionTitle) : null}
       </>
     )
   }
@@ -157,6 +161,7 @@ function renderGuideChunk(source: string, slug: string): ReactNode {
       }
       scrollWideTables={slug === "wec-2027-launch-week"}
       scrollLabel={scrollLabelFor(slug)}
+      sectionTitle={sectionTitle}
     />
   )
 }
@@ -175,7 +180,9 @@ function GuideBody({
     <GuideWithFigures
       routeKey={slug}
       source={source}
-      renderMarkdown={markdown => renderGuideChunk(markdown, slug)}
+      renderMarkdown={(markdown, _answerFirst, sectionTitle) =>
+        renderGuideChunk(markdown, slug, sectionTitle)
+      }
     />
   )
 }

@@ -6,6 +6,7 @@ import type { Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
 import { guideAffiliateRel } from "@/lib/guide-links"
+import { regionLabelForTable } from "@/lib/guide-table-scroll"
 import "@/styles/prose.css"
 import "@/styles/guide-tracker.css"
 
@@ -62,6 +63,30 @@ export function rehypeTableCellLabels() {
   }
 }
 
+/**
+ * Stamps each table with the heading just above it, so several tables
+ * on one guide can have unique scroll-region names.
+ */
+export function rehypeTableSectionTitles() {
+  return (tree: HastNode) => {
+    let lastHeading = ""
+    const walk = (node: HastNode) => {
+      if (node.type === "element") {
+        if (node.tagName === "h2" || node.tagName === "h3") {
+          lastHeading = hastText(node).trim()
+        } else if (node.tagName === "table" && lastHeading) {
+          node.properties = {
+            ...node.properties,
+            dataRegionTitle: lastHeading
+          }
+        }
+      }
+      for (const child of node.children ?? []) walk(child)
+    }
+    walk(tree)
+  }
+}
+
 function headingText(children: ReactNode): string {
   if (typeof children === "string" || typeof children === "number") {
     return String(children)
@@ -85,7 +110,8 @@ function headingId(children: ReactNode): string {
 function markdownComponents(
   fitWideTables: boolean,
   scrollWideTables: boolean,
-  scrollLabel?: string
+  scrollLabel?: string,
+  sectionTitle?: string
 ): Components {
   return {
     a: ({ href, children }) => {
@@ -110,12 +136,25 @@ function markdownComponents(
       </h2>
     ),
     h3: ({ children }) => <h3 id={headingId(children)}>{children}</h3>,
-    td: ({ children, ...props }) => (
-      <td {...props}>
+    tr: ({ children }) =>
+      fitWideTables ? <tr role="row">{children}</tr> : <tr>{children}</tr>,
+    th: ({ children }) =>
+      fitWideTables ? (
+        <th scope="col" role="columnheader">
+          {children}
+        </th>
+      ) : (
+        <th>{children}</th>
+      ),
+    td: ({ children, node: _node, ...props }) => (
+      <td {...props} role={fitWideTables ? "cell" : undefined}>
         <span className="guide-tracker-value">{children}</span>
       </td>
     ),
-    table: ({ children }) => {
+    table: ({ children, ...props }) => {
+      const heading = String(
+        (props as { "data-region-title"?: string })["data-region-title"] ?? ""
+      ).trim()
       const table = (
         <table
           className={
@@ -125,12 +164,19 @@ function markdownComponents(
                 : "guide-tracker w-full max-w-full"
               : undefined
           }
+          role={fitWideTables ? "table" : undefined}
         >
           {children}
         </table>
       )
       if (scrollLabel) {
-        return <GuideTableScroll label={scrollLabel}>{table}</GuideTableScroll>
+        return (
+          <GuideTableScroll
+            label={regionLabelForTable(scrollLabel, heading || sectionTitle)}
+          >
+            {table}
+          </GuideTableScroll>
+        )
       }
       return <div className="my-6 overflow-x-auto">{table}</div>
     }
@@ -141,7 +187,8 @@ export function GuideMarkdown({
   source,
   fitWideTables = false,
   scrollWideTables = false,
-  scrollLabel
+  scrollLabel,
+  sectionTitle
 }: {
   source: string
   fitWideTables?: boolean
@@ -149,16 +196,22 @@ export function GuideMarkdown({
   scrollWideTables?: boolean
   /** When set, the table sits in a named, focusable scroll region. */
   scrollLabel?: string
+  /** Fallback heading when a figure splits the heading from the table. */
+  sectionTitle?: string
 }) {
   return (
     <div className="prose prose-neutral dark:prose-invert prose-headings:scroll-mt-24 prose-p:leading-relaxed prose-a:font-medium max-w-none">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={fitWideTables ? [rehypeTableCellLabels] : []}
+        rehypePlugins={[
+          ...(fitWideTables ? [rehypeTableCellLabels] : []),
+          ...(scrollLabel ? [rehypeTableSectionTitles] : [])
+        ]}
         components={markdownComponents(
           fitWideTables,
           scrollWideTables,
-          scrollLabel
+          scrollLabel,
+          sectionTitle
         )}
       >
         {source}

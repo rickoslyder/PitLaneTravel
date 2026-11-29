@@ -107,21 +107,26 @@ table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(6) {
   outline-offset: 2px;
 }
 
+/* Hint and fade are toggled in JS from overflow, at every width including
+   phones. The fade also clears once the box is scrolled to the end. */
+.guide-tracker-scroll-frame[data-overflow="true"]:not(
+    [data-at-end="true"]
+  )::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 2rem;
+  pointer-events: none;
+  background: linear-gradient(
+    to left,
+    hsl(var(--background)) 0%,
+    transparent 100%
+  );
+}
+
 @media (min-width: 640px) {
-  .guide-tracker-scroll-frame::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 2rem;
-    pointer-events: none;
-    background: linear-gradient(
-      to left,
-      hsl(var(--background)) 0%,
-      transparent 100%
-    );
-  }
   /* :has() must be repeated so these beat the shared fixed-layout rules. */
   table.guide-tracker.guide-tracker-scroll:has(tr > th:nth-child(5)) {
     table-layout: auto;
