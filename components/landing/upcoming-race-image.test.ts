@@ -16,7 +16,7 @@ describe("upcoming race card image", () => {
     expect(source).toContain("RaceCircuitImage")
     expect(source).toContain("raceCardImage")
     expect(source).toContain("data-race-card")
-    expect(source).toContain("formatRaceWeekendLabel")
+    expect(source).toContain("formatRaceCalendarDate")
     expect(source).not.toContain("toLocaleDateString")
 
     const image = readFileSync(

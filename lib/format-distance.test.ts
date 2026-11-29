@@ -7,14 +7,14 @@ describe("formatDistanceKm", () => {
     expect(formatDistanceKm(44, { approximate: true })).toBe(
       "about 44 km (27 mi)"
     )
+    expect(formatDistanceKm(95)).toBe("95 km (59 mi)")
   })
 
   it("keeps the official kilometre figure and rounds only the miles", () => {
     expect(formatDistanceKm(81.8)).toBe("81.8 km (51 mi)")
     expect(formatDistanceKm(140)).toBe("140 km (87 mi)")
-    expect(formatDistanceKm(5)).toBe("5 km (3.1 mi)")
-    expect(formatDistanceKm(0.5)).toBe("0.5 km (0.3 mi)")
-    expect(formatDistanceKm(0.1)).toBe("0.1 km (0.1 mi)")
+    expect(formatDistanceKm(5)).toBe("5 km (3 mi)")
+    expect(formatDistanceKm(0.5)).toBe("0.5 km (0.5 mi)")
   })
 
   it("matches the official airport figures", () => {
@@ -25,11 +25,26 @@ describe("formatDistanceKm", () => {
       [140, "140 km (87 mi)"],
       [68, "68 km (42 mi)"],
       [88, "88 km (55 mi)"],
-      [5, "5 km (3.1 mi)"]
+      [5, "5 km (3 mi)"]
     ]
     for (const [km, label] of official) {
       expect(formatDistanceKm(km)).toBe(label)
     }
+  })
+
+  it("spells out miles in sentences", () => {
+    expect(formatDistanceKm(29, { approximate: true, style: "long" })).toBe(
+      "about 29 km (18 miles)"
+    )
+    expect(formatDistanceKm(15, { approximate: true, style: "long" })).toBe(
+      "about 15 km (9 miles)"
+    )
+    expect(formatDistanceKm(0.5, { style: "long" })).toBe(
+      "0.5 km (about 0.5 miles)"
+    )
+    expect(formatDistanceKm(1.6, { style: "long" })).toBe(
+      "1.6 km (about 1 mile)"
+    )
   })
 
   it("returns null for a missing or non-positive figure", () => {
@@ -40,20 +55,22 @@ describe("formatDistanceKm", () => {
 })
 
 describe("kmToMilesText", () => {
-  it("uses whole miles from 10 mi and one decimal below", () => {
-    expect(kmToMilesText(16.1)).toBe("10")
-    expect(kmToMilesText(16)).toBe("9.9")
-    expect(kmToMilesText(1)).toBe("0.6")
+  it("uses whole miles from 5 miles and half miles below, never under 0.5", () => {
+    expect(kmToMilesText(29)).toBe("18")
+    expect(kmToMilesText(8.1)).toBe("5")
+    expect(kmToMilesText(6)).toBe("3.5")
+    expect(kmToMilesText(1)).toBe("0.5")
+    expect(kmToMilesText(0.1)).toBe("0.5")
   })
 })
 
 describe("withMiles", () => {
   it("adds miles to worded figures and ranges", () => {
-    expect(withMiles("about 15–20 km")).toBe("about 15–20 km (9.3–12 mi)")
-    expect(withMiles("about 30 km from the centre")).toBe(
-      "about 30 km (19 mi) from the centre"
+    expect(withMiles("about 15–20 km")).toBe("about 15–20 km (9–12 mi)")
+    expect(withMiles("about 30 km from the centre", "long")).toBe(
+      "about 30 km (19 miles) from the centre"
     )
-    expect(withMiles("12-14 km")).toBe("12–14 km (7.5–8.7 mi)")
+    expect(withMiles("12-14 km")).toBe("12–14 km (7–9 mi)")
   })
 
   it("leaves speeds and figures that already carry miles alone", () => {

@@ -32,11 +32,9 @@ export function FanSayLines({
   if (lines.length === 0) return null
   return (
     <div data-fans-say="" className="min-w-0 text-base">
-      <FanReportBlock
-        compact
-        note="Fans say, in their own words. Not official."
-      >
-        <ul className="space-y-3 leading-relaxed">
+      <FanReportBlock compact note={null}>
+        <p className="text-sm font-semibold">What fans say</p>
+        <ul className="mt-2 space-y-3 leading-relaxed">
           {lines.map(line => (
             <li key={`${line.year}:${line.sourceUrl}:${line.text}`}>
               <p>{line.text}</p>

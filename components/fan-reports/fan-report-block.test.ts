@@ -18,8 +18,10 @@ describe("FanReportBlock", () => {
       createElement(FanReportBlock, null, createElement("p", null, "Tip"))
     )
     expect(FAN_REPORT_LABEL).toBe("Fan reports")
-    expect(html).toContain(">Fan reports</p>")
-    expect(html).toContain("Not official information.")
+    expect(html).toContain("Fan reports</span>")
+    expect(html).toContain("Not official guidance</span>")
+    expect(html).toContain("It isn&#x27;t official guidance.")
+    expect(html).toContain("border-dashed")
     expect(html).toContain("<p>Tip</p>")
     expect(html).not.toContain("sr-only")
   })
@@ -36,8 +38,8 @@ describe("FanReportBlock", () => {
     const compact = renderToStaticMarkup(
       createElement(FanReportBlock, { compact: true, note: null }, "Line")
     )
-    expect(compact).toContain(">Fan reports</p>")
-    expect(compact).not.toContain("Not official information.")
+    expect(compact).toContain("Fan reports</span>")
+    expect(compact).not.toContain("For times, prices and rules")
   })
 
   it("is used wherever fan tips or fan reports render", () => {

@@ -37,7 +37,7 @@ describe("displayDistanceKm", () => {
     expect(displayDistanceKm(81.8)).toBe("81.8 km (51 mi)")
     expect(displayDistanceKm("81.80")).toBe("81.8 km (51 mi)")
     expect(displayDistanceKm(290)).toBe("290 km (180 mi)")
-    expect(displayDistanceKm(14)).toBe("14 km (8.7 mi)")
+    expect(displayDistanceKm(14)).toBe("14 km (9 mi)")
   })
 
   it("returns null for missing or non-positive distances", () => {
@@ -54,17 +54,17 @@ describe("displayDistanceKm", () => {
       id: "5a181421-d911-4ace-9d49-da3ad4b78bc6",
       airportCode: "MEX"
     }
-    expect(displayDistanceKm("10", mex)).toBe("about 10 km (6.2 mi)")
-    expect(displayDistanceKm("10.00", mex)).toBe("about 10 km (6.2 mi)")
-    expect(displayDistanceKm(12, mex)).toBe("about 12 km (7.5 mi)")
-    expect(displayDistanceKm("10", { id: mex.id })).toBe("about 10 km (6.2 mi)")
+    expect(displayDistanceKm("10", mex)).toBe("about 10 km (6 mi)")
+    expect(displayDistanceKm("10.00", mex)).toBe("about 10 km (6 mi)")
+    expect(displayDistanceKm(12, mex)).toBe("about 12 km (7 mi)")
+    expect(displayDistanceKm("10", { id: mex.id })).toBe("about 10 km (6 mi)")
   })
 
   it("falls back to the airport code when no row id is available", () => {
     expect(displayDistanceKm("10", { airportCode: "MEX" })).toBe(
-      "about 10 km (6.2 mi)"
+      "about 10 km (6 mi)"
     )
-    expect(displayDistanceKm("5", { airportCode: "LAS" })).toBe("5 km (3.1 mi)")
+    expect(displayDistanceKm("5", { airportCode: "LAS" })).toBe("5 km (3 mi)")
   })
 
   it("leaves LAS and official distances without a listed id bare", () => {
@@ -73,7 +73,7 @@ describe("displayDistanceKm", () => {
         id: "94e49294-45be-44b5-b31b-d27026c8a628",
         airportCode: "LAS"
       })
-    ).toBe("5 km (3.1 mi)")
+    ).toBe("5 km (3 mi)")
     expect(displayDistanceKm(29, { id: "not-a-listed-row" })).toBe(
       "29 km (18 mi)"
     )
@@ -87,7 +87,7 @@ describe("displayDistanceKm", () => {
   it("does not let the code override an unlisted row id", () => {
     expect(
       displayDistanceKm("10", { id: "some-other-row", airportCode: "MEX" })
-    ).toBe("10 km (6.2 mi)")
+    ).toBe("10 km (6 mi)")
   })
 })
 

@@ -1,33 +1,42 @@
 import type { ReactNode } from "react"
 import { createElement } from "react"
-import { MessagesSquare } from "lucide-react"
+import { Users } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export const FAN_REPORT_LABEL = "Fan reports"
-export const FAN_REPORT_NOTE = "From fans who went. Not official information."
+export const FAN_REPORT_NOT_OFFICIAL = "Not official guidance"
+export const FAN_REPORT_NOTE =
+  "What fans told other fans after past races. It isn't official guidance. For times, prices and rules, use the official information above."
 
-/** The visible label every fan report carries. */
+const pill =
+  "bg-card inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-xs font-semibold"
+
+/** The two pills every fan report block carries. */
 export function FanReportLabel({ className }: { className?: string }) {
   return (
     <p
       data-fan-report-label=""
-      className={cn(
-        "bg-brand-tint text-foreground inline-flex items-center gap-1.5 rounded-full border border-[color:var(--brand)] px-2.5 py-0.5 text-xs font-semibold",
-        className
-      )}
+      className={cn("flex flex-wrap items-center gap-2", className)}
     >
-      <MessagesSquare aria-hidden="true" className="text-brand size-3.5" />
-      {FAN_REPORT_LABEL}
+      <span className={cn(pill, "text-brand border-brand")}>
+        <Users aria-hidden="true" className="size-3.5" />
+        {FAN_REPORT_LABEL}
+      </span>
+      <span className={cn(pill, "text-muted-foreground")}>
+        {FAN_REPORT_NOT_OFFICIAL}
+      </span>
     </p>
   )
 }
 
 /**
- * A labelled block for fan tips and fan reports, so they never read as
- * official facts. The label and the note are always visible.
+ * A labelled block for fan tips and fan reports, kept apart from official
+ * guidance: copper tint fill, dashed copper border, the "Fan reports" and
+ * "Not official guidance" pills, then the caller's heading and items.
  *
  * - `as="section"` with `labelledBy` for a block with its own heading.
- * - `compact` for a short list inside a card (no frame, smaller note).
+ * - `compact` for a short list inside a card (thinner frame, smaller note).
+ * - `note={null}` drops the standard line under the pills.
  */
 export function FanReportBlock({
   as = "div",
@@ -50,26 +59,22 @@ export function FanReportBlock({
       "data-fan-report-block": "",
       "aria-labelledby": labelledBy,
       className: cn(
-        "min-w-0",
-        compact
-          ? "border-t pt-4"
-          : "bg-card rounded-lg border border-l-4 border-l-[color:var(--brand)] p-5 sm:p-6",
+        "bg-brand-tint border-copper-300 min-w-0 rounded-lg border-2 border-dashed",
+        compact ? "p-3" : "p-5 sm:p-6",
         className
       )
     },
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-      <FanReportLabel />
-      {note ? (
-        <p
-          className={cn(
-            "text-muted-foreground",
-            compact ? "text-xs" : "text-sm"
-          )}
-        >
-          {note}
-        </p>
-      ) : null}
-    </div>,
+    <FanReportLabel />,
+    note ? (
+      <p
+        className={cn(
+          "text-muted-foreground mt-2",
+          compact ? "text-xs" : "text-sm"
+        )}
+      >
+        {note}
+      </p>
+    ) : null,
     <div className={compact ? "mt-2" : "mt-4"}>{children}</div>
   )
 }

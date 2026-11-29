@@ -473,7 +473,7 @@ function GettingAround({ hub }: { hub: CircuitHub }) {
       ) : null}
       {hub.leaving ? (
         <Subsection id="leaving">
-          <FanReportBlock note="Reports from fans at past Formula 1 events, not official timings.">
+          <FanReportBlock>
             <SlotBody slot={hub.leaving} />
           </FanReportBlock>
         </Subsection>

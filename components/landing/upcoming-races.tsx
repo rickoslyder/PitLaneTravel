@@ -7,7 +7,7 @@ import { ChevronLeft, ChevronRight, Flag } from "lucide-react"
 import Link from "next/link"
 import { useState, useSyncExternalStore } from "react"
 import { cn } from "@/lib/utils"
-import { formatRaceWeekendLabel } from "@/lib/race-datetime"
+import { formatRaceCalendarDate } from "@/lib/race-datetime"
 import { CoverageBadge } from "@/components/coverage/coverage-badge"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
 import { raceCardImage } from "@/lib/race-series-image"
@@ -135,7 +135,16 @@ export function UpcomingRaces({
                           {race.circuit?.location}
                         </p>
                         <p className="text-sm">
-                          {formatRaceWeekendLabel(race)}
+                          {formatRaceCalendarDate(
+                            race.date,
+                            {
+                              weekday: "long",
+                              month: "long",
+                              day: "numeric",
+                              year: "numeric"
+                            },
+                            race.circuit?.timezone_id
+                          )}
                         </p>
                       </CardContent>
                       <CardFooter className="p-4 pt-0">
