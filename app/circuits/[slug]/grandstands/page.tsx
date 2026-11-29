@@ -6,7 +6,6 @@ import { circuitsCrumb, homeCrumb } from "@/lib/breadcrumbs"
 import { notFound } from "next/navigation"
 import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { getRacesAtCircuitAction } from "@/actions/db/races-actions"
-import { GrandstandPriceLegend } from "@/components/grandstands/grandstand-card"
 import { GrandstandGuide } from "@/components/grandstands/grandstand-guide"
 import {
   GrandstandRaceGuideLink,
@@ -109,9 +108,6 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
               {FORMULA_E_LONDON_VENUE_NOTE}
             </p>
           )}
-          {ranked.some(stand => stand.priceTier) ? (
-            <GrandstandPriceLegend />
-          ) : null}
         </PageIntro>
       </div>
 
