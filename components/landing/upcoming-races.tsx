@@ -24,6 +24,7 @@ import {
 interface UpcomingRacesProps {
   races: RaceWithCircuitAndSeries[]
   coverageByRaceId?: Record<string, PublicCoverageSummary>
+  intro?: string
 }
 
 function subscribeUpcomingRacesViewport(onStoreChange: () => void) {
@@ -39,7 +40,11 @@ function getUpcomingRacesServerSnapshot() {
   return UPCOMING_RACES_SSR_VISIBLE_COUNT
 }
 
-export function UpcomingRaces({ races, coverageByRaceId }: UpcomingRacesProps) {
+export function UpcomingRaces({
+  races,
+  coverageByRaceId,
+  intro
+}: UpcomingRacesProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const visibleCount = useSyncExternalStore(
     subscribeUpcomingRacesViewport,
@@ -69,7 +74,7 @@ export function UpcomingRaces({ races, coverageByRaceId }: UpcomingRacesProps) {
         <div className="text-center">
           <h2 className="mb-4 text-4xl font-bold">Upcoming Races</h2>
           <p className="text-muted-foreground mx-auto mb-12 max-w-2xl text-lg">
-            Upcoming events from the public five-series calendar
+            {intro ?? "Upcoming events from the race calendar."}
           </p>
         </div>
 

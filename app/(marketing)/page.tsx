@@ -12,6 +12,10 @@ import {
   HeroSection,
   HeroStats
 } from "@/components/landing/hero"
+import {
+  buildHomePageCopy,
+  selectFeaturedCircuitRaces
+} from "@/lib/home-page-copy"
 import { getRacesAction } from "@/actions/db/races-actions"
 import { isActiveRaceStatus } from "@/lib/race-status"
 import { getPublicCoverageSummariesAction } from "@/actions/db/public-coverage-actions"
@@ -118,7 +122,9 @@ export default function HomePage() {
             <HomeHero racesPromise={racesPromise} />
           </Suspense>
         </HeroFrame>
-        <HeroStats />
+        <Suspense fallback={<HeroStats />}>
+          <HomeHeroStats racesPromise={racesPromise} />
+        </Suspense>
         <Suspense fallback={null}>
           <HomeBelow racesPromise={racesPromise} />
         </Suspense>
@@ -134,6 +140,14 @@ async function HomeHero({
 }) {
   const { siteWide } = await getPackagesAvailability()
   const copy = brandCopy(siteWide)
+  const { data: races } = await racesPromise
+  const upcomingRaces = (races ?? []).filter(race =>
+    isActiveRaceStatus(race.status)
+  )
+  const homeCopy = buildHomePageCopy(upcomingRaces, {
+    packagesLive: siteWide,
+    asOf: new Date()
+  })
 
   return (
     <>
@@ -149,12 +163,32 @@ async function HomeHero({
           __html: serializeJsonLd(buildWebSiteJsonLd(copy.description))
         }}
       />
-      <HeroSection packagesLive={siteWide}>
+      <HeroSection packagesLive={siteWide} homeCopy={homeCopy}>
         <Suspense fallback={<HeroCountdownFallback />}>
           <HomeCountdown racesPromise={racesPromise} />
         </Suspense>
       </HeroSection>
     </>
+  )
+}
+
+async function HomeHeroStats({
+  racesPromise
+}: {
+  racesPromise: ReturnType<typeof getRacesAction>
+}) {
+  const { siteWide } = await getPackagesAvailability()
+  const { data: races } = await racesPromise
+  const upcomingRaces = (races ?? []).filter(race =>
+    isActiveRaceStatus(race.status)
+  )
+  return (
+    <HeroStats
+      homeCopy={buildHomePageCopy(upcomingRaces, {
+        packagesLive: siteWide,
+        asOf: new Date()
+      })}
+    />
   )
 }
 
@@ -182,6 +216,11 @@ async function HomeBelow({
   const upcomingRaces = (races ?? []).filter(race =>
     isActiveRaceStatus(race.status)
   )
+  const homeCopy = buildHomePageCopy(upcomingRaces, {
+    packagesLive: siteWide,
+    asOf: new Date()
+  })
+  const featuredRaces = selectFeaturedCircuitRaces(upcomingRaces)
   const coverageResult = await getPublicCoverageSummariesAction(
     upcomingRaces.map(race => race.id)
   )
@@ -194,10 +233,14 @@ async function HomeBelow({
       <UpcomingRaces
         races={upcomingRaces || []}
         coverageByRaceId={coverageMap}
+        intro={homeCopy.upcomingIntro}
       />
       <WhyChooseFeaturesSection packagesLive={siteWide} />
-      <DynamicCircuitExplorer />
-      <FeaturesSection packagesLive={siteWide} />
+      <DynamicCircuitExplorer races={featuredRaces} />
+      <FeaturesSection
+        packagesLive={siteWide}
+        calendarDescription={homeCopy.calendarStat}
+      />
       <FaqSection packagesLive={siteWide} />
       <CtaSection />
     </>
