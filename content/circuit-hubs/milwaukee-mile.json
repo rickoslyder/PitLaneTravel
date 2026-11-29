@@ -34,11 +34,11 @@
       },
       {
         "name": "West Allis",
-        "summary": "the suburb where State Fair Park sits."
+        "summary": "The suburb where State Fair Park sits."
       },
       {
         "name": "Infield camping",
-        "summary": "race-weekend camping in the infield includes a campsite, four weekend passes and parking for one car."
+        "summary": "Race-weekend camping in the infield includes a campsite, four weekend passes and parking for one car."
       }
     ]
   },
@@ -137,12 +137,12 @@
         {
           "id": "west-allis",
           "title": "West Allis",
-          "body": "the suburb where State Fair Park sits."
+          "body": "The suburb where State Fair Park sits."
         },
         {
           "id": "infield-camping",
           "title": "Infield camping",
-          "body": "race-weekend camping in the infield includes a campsite, four weekend passes and parking for one car."
+          "body": "Race-weekend camping in the infield includes a campsite, four weekend passes and parking for one car."
         }
       ]
     }

@@ -25,11 +25,11 @@
     "stayAreas": [
       {
         "name": "Knittelfeld",
-        "summary": "the station with the free shuttle every 20 minutes."
+        "summary": "The station with the free shuttle every 20 minutes."
       },
       {
         "name": "Judenburg",
-        "summary": "the bus station with the free shuttle every 30 minutes."
+        "summary": "The bus station with the free shuttle every 30 minutes."
       }
     ]
   },
@@ -114,12 +114,12 @@
         {
           "id": "knittelfeld",
           "title": "Knittelfeld",
-          "body": "the station with the free shuttle every 20 minutes."
+          "body": "The station with the free shuttle every 20 minutes."
         },
         {
           "id": "judenburg",
           "title": "Judenburg",
-          "body": "the bus station with the free shuttle every 30 minutes."
+          "body": "The bus station with the free shuttle every 30 minutes."
         }
       ]
     }

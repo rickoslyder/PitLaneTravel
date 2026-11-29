@@ -44,7 +44,7 @@
     "stayAreas": [
       {
         "name": "Le Mans city centre",
-        "summary": "the station area. Tram T1 runs to the Antarès terminus, 200 m from the East Gate."
+        "summary": "The station area. Tram T1 runs to the Antarès terminus, 200 m from the East Gate."
       }
     ]
   },
@@ -163,7 +163,7 @@
         {
           "id": "le-mans-city-centre",
           "title": "Le Mans city centre",
-          "body": "the station area. Tram T1 runs to the Antarès terminus, 200 m from the East Gate."
+          "body": "The station area. Tram T1 runs to the Antarès terminus, 200 m from the East Gate."
         }
       ]
     }

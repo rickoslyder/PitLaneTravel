@@ -41,15 +41,15 @@
     "stayAreas": [
       {
         "name": "Hohenstein-Ernstthal",
-        "summary": "the town at the circuit, with the nearest station."
+        "summary": "The town at the circuit, with the nearest station."
       },
       {
         "name": "Chemnitz",
-        "summary": "the city to the east, via the A4 and B173."
+        "summary": "The city to the east, via the A4 and B173."
       },
       {
         "name": "Zwickau",
-        "summary": "the city to the south-west, with hotels on the circuit's own accommodation list."
+        "summary": "The city to the south-west, with hotels on the circuit's own accommodation list."
       }
     ]
   },
@@ -156,17 +156,17 @@
         {
           "id": "hohenstein-ernstthal",
           "title": "Hohenstein-Ernstthal",
-          "body": "the town at the circuit, with the nearest station."
+          "body": "The town at the circuit, with the nearest station."
         },
         {
           "id": "chemnitz",
           "title": "Chemnitz",
-          "body": "the city to the east, via the A4 and B173."
+          "body": "The city to the east, via the A4 and B173."
         },
         {
           "id": "zwickau",
           "title": "Zwickau",
-          "body": "the city to the south-west, with hotels on the circuit's own accommodation list."
+          "body": "The city to the south-west, with hotels on the circuit's own accommodation list."
         }
       ]
     }

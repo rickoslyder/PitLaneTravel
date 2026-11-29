@@ -24,11 +24,11 @@
     "stayAreas": [
       {
         "name": "Downtown Austin (Waterloo Park)",
-        "summary": "the COTA shuttle leaves from Waterloo Park, and CapMetro routes 2, 5, 7 and 10 stop there."
+        "summary": "The COTA shuttle leaves from Waterloo Park, and CapMetro routes 2, 5, 7 and 10 stop there."
       },
       {
         "name": "North-east Austin (Travis County Expo Center)",
-        "summary": "the COTA shuttle leaves from the Expo Center, with CapMetro 837 every 15 minutes."
+        "summary": "The COTA shuttle leaves from the Expo Center, with CapMetro 837 every 15 minutes."
       }
     ]
   },
@@ -137,12 +137,12 @@
         {
           "id": "downtown-austin-waterloo-park",
           "title": "Downtown Austin (Waterloo Park)",
-          "body": "the COTA shuttle leaves from Waterloo Park, and CapMetro routes 2, 5, 7 and 10 stop there."
+          "body": "The COTA shuttle leaves from Waterloo Park, and CapMetro routes 2, 5, 7 and 10 stop there."
         },
         {
           "id": "north-east-austin-travis-county-expo-center",
           "title": "North-east Austin (Travis County Expo Center)",
-          "body": "the COTA shuttle leaves from the Expo Center, with CapMetro 837 every 15 minutes."
+          "body": "The COTA shuttle leaves from the Expo Center, with CapMetro 837 every 15 minutes."
         }
       ]
     }

@@ -43,7 +43,7 @@
     "stayAreas": [
       {
         "name": "Utsunomiya station area",
-        "summary": "the main hub for the GP Express and the Light Line and Haga shuttle."
+        "summary": "The main hub for the GP Express and the Light Line and Haga shuttle."
       },
       {
         "name": "Mito",
@@ -51,7 +51,7 @@
       },
       {
         "name": "At the circuit",
-        "summary": "official overnight car and tent parking lets you stay on site."
+        "summary": "Official overnight car and tent parking lets you stay on site."
       }
     ]
   },
@@ -158,7 +158,7 @@
         {
           "id": "utsunomiya-station-area",
           "title": "Utsunomiya station area",
-          "body": "the main hub for the GP Express and the Light Line and Haga shuttle."
+          "body": "The main hub for the GP Express and the Light Line and Haga shuttle."
         },
         {
           "id": "mito",
@@ -168,7 +168,7 @@
         {
           "id": "at-the-circuit",
           "title": "At the circuit",
-          "body": "official overnight car and tent parking lets you stay on site."
+          "body": "Official overnight car and tent parking lets you stay on site."
         }
       ]
     }

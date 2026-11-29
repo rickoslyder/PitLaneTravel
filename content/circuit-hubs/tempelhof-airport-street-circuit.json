@@ -28,11 +28,11 @@
     "stayAreas": [
       {
         "name": "Kreuzberg and Tempelhof",
-        "summary": "the neighbourhoods around Tempelhofer Feld."
+        "summary": "The neighbourhoods around Tempelhofer Feld."
       },
       {
         "name": "Mitte (Friedrichstraße)",
-        "summary": "central Berlin."
+        "summary": "Central Berlin."
       }
     ]
   },
@@ -139,12 +139,12 @@
         {
           "id": "kreuzberg-and-tempelhof",
           "title": "Kreuzberg and Tempelhof",
-          "body": "the neighbourhoods around Tempelhofer Feld."
+          "body": "The neighbourhoods around Tempelhofer Feld."
         },
         {
           "id": "mitte-friedrichstra-e",
           "title": "Mitte (Friedrichstraße)",
-          "body": "central Berlin."
+          "body": "Central Berlin."
         }
       ]
     }

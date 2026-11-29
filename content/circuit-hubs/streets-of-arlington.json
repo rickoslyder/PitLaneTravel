@@ -30,7 +30,7 @@
     "stayAreas": [
       {
         "name": "Arlington Entertainment District",
-        "summary": "the circuit runs through the district, and the city's visitor bureau lists hotels nearby."
+        "summary": "The circuit runs through the district, and the city's visitor bureau lists hotels nearby."
       }
     ]
   },
@@ -122,7 +122,7 @@
         {
           "id": "arlington-entertainment-district",
           "title": "Arlington Entertainment District",
-          "body": "the circuit runs through the district, and the city's visitor bureau lists hotels nearby."
+          "body": "The circuit runs through the district, and the city's visitor bureau lists hotels nearby."
         }
       ]
     }

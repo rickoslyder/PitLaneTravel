@@ -39,15 +39,15 @@
     "stayAreas": [
       {
         "name": "Alcañiz",
-        "summary": "the nearest town, with the free shuttle to the circuit."
+        "summary": "The nearest town, with the free shuttle to the circuit."
       },
       {
         "name": "Official campsites",
-        "summary": "served by the night buses from Alcañiz."
+        "summary": "Served by the night buses from Alcañiz."
       },
       {
         "name": "Zaragoza",
-        "summary": "about 1 hour 30 minutes away, according to the circuit."
+        "summary": "About 1 hour 30 minutes away, according to the circuit."
       }
     ]
   },
@@ -156,17 +156,17 @@
         {
           "id": "alcaniz",
           "title": "Alcañiz",
-          "body": "the nearest town, with the free shuttle to the circuit."
+          "body": "The nearest town, with the free shuttle to the circuit."
         },
         {
           "id": "official-campsites",
           "title": "Official campsites",
-          "body": "served by the night buses from Alcañiz."
+          "body": "Served by the night buses from Alcañiz."
         },
         {
           "id": "zaragoza",
           "title": "Zaragoza",
-          "body": "about 1 hour 30 minutes away, according to the circuit."
+          "body": "About 1 hour 30 minutes away, according to the circuit."
         }
       ]
     }

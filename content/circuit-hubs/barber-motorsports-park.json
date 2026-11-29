@@ -32,11 +32,11 @@
     "stayAreas": [
       {
         "name": "Downtown Birmingham",
-        "summary": "city-centre hotels."
+        "summary": "City-centre hotels."
       },
       {
         "name": "Leeds, Alabama",
-        "summary": "the small city next to the circuit. It's home to the Sunday offsite car park and shuttle."
+        "summary": "The small city next to the circuit. It's home to the Sunday offsite car park and shuttle."
       }
     ]
   },
@@ -127,12 +127,12 @@
         {
           "id": "downtown-birmingham",
           "title": "Downtown Birmingham",
-          "body": "city-centre hotels."
+          "body": "City-centre hotels."
         },
         {
           "id": "leeds-alabama",
           "title": "Leeds, Alabama",
-          "body": "the small city next to the circuit. It's home to the Sunday offsite car park and shuttle."
+          "body": "The small city next to the circuit. It's home to the Sunday offsite car park and shuttle."
         }
       ]
     }

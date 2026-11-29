@@ -23,7 +23,7 @@
     "stayAreas": [
       {
         "name": "Yas Island",
-        "summary": "a number of hotels within 2 km of the circuit, including the Iconic Yas Hotel, with free island shuttles."
+        "summary": "A number of hotels within 2 km of the circuit, including the Iconic Yas Hotel, with free island shuttles."
       }
     ]
   },
@@ -101,7 +101,7 @@
         {
           "id": "yas-island",
           "title": "Yas Island",
-          "body": "a number of hotels within 2 km of the circuit, including the Iconic Yas Hotel, with free island shuttles."
+          "body": "A number of hotels within 2 km of the circuit, including the Iconic Yas Hotel, with free island shuttles."
         }
       ]
     }

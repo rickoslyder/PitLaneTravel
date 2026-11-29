@@ -23,31 +23,31 @@
     "stayAreas": [
       {
         "name": "Airport zone",
-        "summary": "named by the organiser as one of the closest areas to the circuit, quick by car and with public transport nearby."
+        "summary": "Named by the organiser as one of the closest areas to the circuit, quick by car and with public transport nearby."
       },
       {
         "name": "Centro Histórico",
-        "summary": "not the closest, but plenty of hotels and good public transport."
+        "summary": "Not the closest, but plenty of hotels and good public transport."
       },
       {
         "name": "Roma Norte",
-        "summary": "known for its nightlife, with public transport links towards Metro Line 9."
+        "summary": "Known for its nightlife, with public transport links towards Metro Line 9."
       },
       {
         "name": "Condesa",
-        "summary": "restaurants and parks, with a Ticket2Ride boarding point."
+        "summary": "Restaurants and parks, with a Ticket2Ride boarding point."
       },
       {
         "name": "Paseo de la Reforma",
-        "summary": "well placed, with Ticket2Ride from Reforma 222."
+        "summary": "Well placed, with Ticket2Ride from Reforma 222."
       },
       {
         "name": "Polanco",
-        "summary": "high-end hotels, restaurants and museums, with Ticket2Ride from Plaza Carso."
+        "summary": "High-end hotels, restaurants and museums, with Ticket2Ride from Plaza Carso."
       },
       {
         "name": "Coyoacán",
-        "summary": "a traditional, cultural choice, home to the Casa Azul and the Anahuacalli."
+        "summary": "A traditional, cultural choice, home to the Casa Azul and the Anahuacalli."
       }
     ]
   },
@@ -144,37 +144,37 @@
         {
           "id": "airport-zone",
           "title": "Airport zone",
-          "body": "named by the organiser as one of the closest areas to the circuit, quick by car and with public transport nearby."
+          "body": "Named by the organiser as one of the closest areas to the circuit, quick by car and with public transport nearby."
         },
         {
           "id": "centro-historico",
           "title": "Centro Histórico",
-          "body": "not the closest, but plenty of hotels and good public transport."
+          "body": "Not the closest, but plenty of hotels and good public transport."
         },
         {
           "id": "roma-norte",
           "title": "Roma Norte",
-          "body": "known for its nightlife, with public transport links towards Metro Line 9."
+          "body": "Known for its nightlife, with public transport links towards Metro Line 9."
         },
         {
           "id": "condesa",
           "title": "Condesa",
-          "body": "restaurants and parks, with a Ticket2Ride boarding point."
+          "body": "Restaurants and parks, with a Ticket2Ride boarding point."
         },
         {
           "id": "paseo-de-la-reforma",
           "title": "Paseo de la Reforma",
-          "body": "well placed, with Ticket2Ride from Reforma 222."
+          "body": "Well placed, with Ticket2Ride from Reforma 222."
         },
         {
           "id": "polanco",
           "title": "Polanco",
-          "body": "high-end hotels, restaurants and museums, with Ticket2Ride from Plaza Carso."
+          "body": "High-end hotels, restaurants and museums, with Ticket2Ride from Plaza Carso."
         },
         {
           "id": "coyoacan",
           "title": "Coyoacán",
-          "body": "a traditional, cultural choice, home to the Casa Azul and the Anahuacalli."
+          "body": "A traditional, cultural choice, home to the Casa Azul and the Anahuacalli."
         }
       ]
     }

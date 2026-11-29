@@ -23,15 +23,15 @@
     "stayAreas": [
       {
         "name": "Nice (Nice-Ville station)",
-        "summary": "about 30 minutes by train, every 15 minutes, or bus 600."
+        "summary": "About 30 minutes by train, every 15 minutes, or bus 600."
       },
       {
         "name": "Menton",
-        "summary": "11 minutes by train, or bus 600."
+        "summary": "11 Minutes by train, or bus 600."
       },
       {
         "name": "Ventimiglia (Italy)",
-        "summary": "about 30 minutes by train, every 15 minutes."
+        "summary": "About 30 minutes by train, every 15 minutes."
       }
     ]
   },
@@ -129,17 +129,17 @@
         {
           "id": "nice-nice-ville-station",
           "title": "Nice (Nice-Ville station)",
-          "body": "about 30 minutes by train, every 15 minutes, or bus 600."
+          "body": "About 30 minutes by train, every 15 minutes, or bus 600."
         },
         {
           "id": "menton",
           "title": "Menton",
-          "body": "11 minutes by train, or bus 600."
+          "body": "11 Minutes by train, or bus 600."
         },
         {
           "id": "ventimiglia-italy",
           "title": "Ventimiglia (Italy)",
-          "body": "about 30 minutes by train, every 15 minutes."
+          "body": "About 30 minutes by train, every 15 minutes."
         }
       ]
     }

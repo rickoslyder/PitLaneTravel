@@ -32,7 +32,7 @@
     "stayAreas": [
       {
         "name": "Downtown Long Beach",
-        "summary": "the circuit runs through downtown, so hotels here are within walking distance."
+        "summary": "The circuit runs through downtown, so hotels here are within walking distance."
       }
     ]
   },
@@ -131,7 +131,7 @@
         {
           "id": "downtown-long-beach",
           "title": "Downtown Long Beach",
-          "body": "the circuit runs through downtown, so hotels here are within walking distance."
+          "body": "The circuit runs through downtown, so hotels here are within walking distance."
         }
       ]
     }

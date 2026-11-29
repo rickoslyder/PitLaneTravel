@@ -23,7 +23,7 @@
     "stayAreas": [
       {
         "name": "Around Qatar University station",
-        "summary": "the start point for the free shuttle."
+        "summary": "The start point for the free shuttle."
       }
     ]
   },
@@ -118,7 +118,7 @@
         {
           "id": "around-qatar-university-station",
           "title": "Around Qatar University station",
-          "body": "the start point for the free shuttle."
+          "body": "The start point for the free shuttle."
         }
       ]
     }

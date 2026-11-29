@@ -34,7 +34,7 @@
     "stayAreas": [
       {
         "name": "Verviers (near Verviers-Central)",
-        "summary": "the nearest station, with the TEC shuttle to the circuit."
+        "summary": "The nearest station, with the TEC shuttle to the circuit."
       },
       {
         "name": "Liège (Guillemins)",
@@ -46,7 +46,7 @@
       },
       {
         "name": "Maastricht (Netherlands)",
-        "summary": "a City Shuttle departure town."
+        "summary": "A City Shuttle departure town."
       },
       {
         "name": "Brussels (Midi)",
@@ -146,7 +146,7 @@
         {
           "id": "verviers-near-verviers-central",
           "title": "Verviers (near Verviers-Central)",
-          "body": "the nearest station, with the TEC shuttle to the circuit."
+          "body": "The nearest station, with the TEC shuttle to the circuit."
         },
         {
           "id": "liege-guillemins",
@@ -161,7 +161,7 @@
         {
           "id": "maastricht-netherlands",
           "title": "Maastricht (Netherlands)",
-          "body": "a City Shuttle departure town."
+          "body": "A City Shuttle departure town."
         },
         {
           "id": "brussels-midi",

@@ -31,11 +31,11 @@
     "stayAreas": [
       {
         "name": "St Kilda Road / Southbank (near Anzac Station)",
-        "summary": "the closest base. Anzac Station is an 8-minute walk to Gate 5."
+        "summary": "The closest base. Anzac Station is an 8-minute walk to Gate 5."
       },
       {
         "name": "Melbourne CBD, Southern Cross / Spencer Street",
-        "summary": "the Spencer Street express tram runs to Gates 1 and 2, and SkyBus from Melbourne Airport ends at Southern Cross. Gate 2 is a 35-minute walk."
+        "summary": "The Spencer Street express tram runs to Gates 1 and 2, and SkyBus from Melbourne Airport ends at Southern Cross. Gate 2 is a 35-minute walk."
       },
       {
         "name": "Melbourne CBD, Flinders Street / Federation Square",
@@ -156,12 +156,12 @@
         {
           "id": "st-kilda-road-southbank-near-anzac-station",
           "title": "St Kilda Road / Southbank (near Anzac Station)",
-          "body": "the closest base. Anzac Station is an 8-minute walk to Gate 5."
+          "body": "The closest base. Anzac Station is an 8-minute walk to Gate 5."
         },
         {
           "id": "melbourne-cbd-southern-cross-spencer-street",
           "title": "Melbourne CBD, Southern Cross / Spencer Street",
-          "body": "the Spencer Street express tram runs to Gates 1 and 2, and SkyBus from Melbourne Airport ends at Southern Cross. Gate 2 is a 35-minute walk."
+          "body": "The Spencer Street express tram runs to Gates 1 and 2, and SkyBus from Melbourne Airport ends at Southern Cross. Gate 2 is a 35-minute walk."
         },
         {
           "id": "melbourne-cbd-flinders-street-federation-square",

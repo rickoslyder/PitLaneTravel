@@ -37,11 +37,11 @@
     "stayAreas": [
       {
         "name": "Lexington, Ohio",
-        "summary": "the village next to the track."
+        "summary": "The village next to the track."
       },
       {
         "name": "Bellville and Mansfield",
-        "summary": "the track's preferred hotel, the Quality Inn & Suites Bellville-Mansfield, is about 11 km (7 miles) away."
+        "summary": "The track's preferred hotel, the Quality Inn & Suites Bellville-Mansfield, is about 11 km (7 miles) away."
       }
     ]
   },
@@ -133,12 +133,12 @@
         {
           "id": "lexington-ohio",
           "title": "Lexington, Ohio",
-          "body": "the village next to the track."
+          "body": "The village next to the track."
         },
         {
           "id": "bellville-and-mansfield",
           "title": "Bellville and Mansfield",
-          "body": "the track's preferred hotel, the Quality Inn & Suites Bellville-Mansfield, is about 11 km (7 miles) away."
+          "body": "The track's preferred hotel, the Quality Inn & Suites Bellville-Mansfield, is about 11 km (7 miles) away."
         }
       ]
     }

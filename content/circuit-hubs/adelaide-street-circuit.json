@@ -23,15 +23,15 @@
     "stayAreas": [
       {
         "name": "East End (Adelaide CBD)",
-        "summary": "the closest part of the city to the circuit, and the best spot for the race-weekend atmosphere, and close enough to walk."
+        "summary": "The closest part of the city to the circuit, and the best spot for the race-weekend atmosphere, and close enough to walk."
       },
       {
         "name": "Adelaide CBD",
-        "summary": "central and walkable, with a wide range of hotels, restaurants and bars, within walking distance of the circuit."
+        "summary": "Central and walkable, with a wide range of hotels, restaurants and bars, within walking distance of the circuit."
       },
       {
         "name": "North Adelaide",
-        "summary": "leafy and relaxed, and still within easy reach."
+        "summary": "Leafy and relaxed, and still within easy reach."
       }
     ]
   },
@@ -102,17 +102,17 @@
         {
           "id": "east-end-adelaide-cbd",
           "title": "East End (Adelaide CBD)",
-          "body": "the closest part of the city to the circuit, and the best spot for the race-weekend atmosphere, and close enough to walk."
+          "body": "The closest part of the city to the circuit, and the best spot for the race-weekend atmosphere, and close enough to walk."
         },
         {
           "id": "adelaide-cbd",
           "title": "Adelaide CBD",
-          "body": "central and walkable, with a wide range of hotels, restaurants and bars, within walking distance of the circuit."
+          "body": "Central and walkable, with a wide range of hotels, restaurants and bars, within walking distance of the circuit."
         },
         {
           "id": "north-adelaide",
           "title": "North Adelaide",
-          "body": "leafy and relaxed, and still within easy reach."
+          "body": "Leafy and relaxed, and still within easy reach."
         }
       ]
     }

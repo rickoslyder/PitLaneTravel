@@ -24,15 +24,15 @@
     "stayAreas": [
       {
         "name": "Downtown Montréal (Berri-UQAM)",
-        "summary": "line 4 runs from Berri-UQAM to Jean-Drapeau."
+        "summary": "Line 4 runs from Berri-UQAM to Jean-Drapeau."
       },
       {
         "name": "Old Montréal / Old Port",
-        "summary": "the river shuttle leaves from the Jacques-Cartier pier."
+        "summary": "The river shuttle leaves from the Jacques-Cartier pier."
       },
       {
         "name": "Longueuil",
-        "summary": "line 4 from Longueuil–Université-de-Sherbrooke, and a river shuttle."
+        "summary": "Line 4 from Longueuil–Université-de-Sherbrooke, and a river shuttle."
       }
     ]
   },
@@ -137,17 +137,17 @@
         {
           "id": "downtown-montreal-berri-uqam",
           "title": "Downtown Montréal (Berri-UQAM)",
-          "body": "line 4 runs from Berri-UQAM to Jean-Drapeau."
+          "body": "Line 4 runs from Berri-UQAM to Jean-Drapeau."
         },
         {
           "id": "old-montreal-old-port",
           "title": "Old Montréal / Old Port",
-          "body": "the river shuttle leaves from the Jacques-Cartier pier."
+          "body": "The river shuttle leaves from the Jacques-Cartier pier."
         },
         {
           "id": "longueuil",
           "title": "Longueuil",
-          "body": "line 4 from Longueuil–Université-de-Sherbrooke, and a river shuttle."
+          "body": "Line 4 from Longueuil–Université-de-Sherbrooke, and a river shuttle."
         }
       ]
     }

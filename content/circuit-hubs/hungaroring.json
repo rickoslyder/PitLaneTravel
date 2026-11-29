@@ -21,7 +21,7 @@
     "stayAreas": [
       {
         "name": "Budapest, Örs vezér tér (Zugló / District X)",
-        "summary": "the start of the HÉV line to Kerepes for the fan bus."
+        "summary": "The start of the HÉV line to Kerepes for the fan bus."
       }
     ]
   },
@@ -92,7 +92,7 @@
         {
           "id": "budapest-ors-vezer-ter-zuglo-district-x",
           "title": "Budapest, Örs vezér tér (Zugló / District X)",
-          "body": "the start of the HÉV line to Kerepes for the fan bus."
+          "body": "The start of the HÉV line to Kerepes for the fan bus."
         }
       ]
     }

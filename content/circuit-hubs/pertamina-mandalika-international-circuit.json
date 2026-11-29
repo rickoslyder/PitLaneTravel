@@ -31,7 +31,7 @@
     "stayAreas": [
       {
         "name": "Mataram",
-        "summary": "the provincial capital, with a free shuttle from the Islamic Center."
+        "summary": "The provincial capital, with a free shuttle from the Islamic Center."
       }
     ]
   },
@@ -119,7 +119,7 @@
         {
           "id": "mataram",
           "title": "Mataram",
-          "body": "the provincial capital, with a free shuttle from the Islamic Center."
+          "body": "The provincial capital, with a free shuttle from the Islamic Center."
         }
       ]
     }

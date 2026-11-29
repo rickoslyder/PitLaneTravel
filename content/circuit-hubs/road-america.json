@@ -47,15 +47,15 @@
     "stayAreas": [
       {
         "name": "Elkhart Lake",
-        "summary": "the village next to the track."
+        "summary": "The village next to the track."
       },
       {
         "name": "Plymouth",
-        "summary": "on the Hwy 23 and Hwy 67 route."
+        "summary": "On the Hwy 23 and Hwy 67 route."
       },
       {
         "name": "Sheboygan",
-        "summary": "the lakeshore city off the I-43."
+        "summary": "The lakeshore city off the I-43."
       }
     ]
   },
@@ -164,17 +164,17 @@
         {
           "id": "elkhart-lake",
           "title": "Elkhart Lake",
-          "body": "the village next to the track."
+          "body": "The village next to the track."
         },
         {
           "id": "plymouth",
           "title": "Plymouth",
-          "body": "on the Hwy 23 and Hwy 67 route."
+          "body": "On the Hwy 23 and Hwy 67 route."
         },
         {
           "id": "sheboygan",
           "title": "Sheboygan",
-          "body": "the lakeshore city off the I-43."
+          "body": "The lakeshore city off the I-43."
         }
       ]
     }

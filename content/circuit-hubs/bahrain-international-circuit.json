@@ -22,7 +22,7 @@
     "stayAreas": [
       {
         "name": "Manama (Bahrain Bay / city centre)",
-        "summary": "the capital and main hotel base. Drive or take a taxi south to Sakhir."
+        "summary": "The capital and main hotel base. Drive or take a taxi south to Sakhir."
       },
       {
         "name": "Adliya",
@@ -30,7 +30,7 @@
       },
       {
         "name": "Al Juffair",
-        "summary": "a district of hotels and serviced apartments in Manama."
+        "summary": "A district of hotels and serviced apartments in Manama."
       }
     ]
   },
@@ -101,7 +101,7 @@
         {
           "id": "manama-bahrain-bay-city-centre",
           "title": "Manama (Bahrain Bay / city centre)",
-          "body": "the capital and main hotel base. Drive or take a taxi south to Sakhir."
+          "body": "The capital and main hotel base. Drive or take a taxi south to Sakhir."
         },
         {
           "id": "adliya",
@@ -111,7 +111,7 @@
         {
           "id": "al-juffair",
           "title": "Al Juffair",
-          "body": "a district of hotels and serviced apartments in Manama."
+          "body": "A district of hotels and serviced apartments in Manama."
         }
       ]
     }

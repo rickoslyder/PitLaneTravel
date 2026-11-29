@@ -27,11 +27,11 @@
       },
       {
         "name": "Plaza de Castilla",
-        "summary": "an event shuttle bus starts here."
+        "summary": "An event shuttle bus starts here."
       },
       {
         "name": "Avenida de América",
-        "summary": "an event shuttle bus starts here."
+        "summary": "An event shuttle bus starts here."
       }
     ]
   },
@@ -137,12 +137,12 @@
         {
           "id": "plaza-de-castilla",
           "title": "Plaza de Castilla",
-          "body": "an event shuttle bus starts here."
+          "body": "An event shuttle bus starts here."
         },
         {
           "id": "avenida-de-america",
           "title": "Avenida de América",
-          "body": "an event shuttle bus starts here."
+          "body": "An event shuttle bus starts here."
         }
       ]
     }

@@ -25,11 +25,11 @@
     "stayAreas": [
       {
         "name": "Swanley",
-        "summary": "trains from London Victoria, and the race-weekend shuttle bus leaves from the station."
+        "summary": "Trains from London Victoria, and the race-weekend shuttle bus leaves from the station."
       },
       {
         "name": "Central London (Victoria)",
-        "summary": "take the train to Swanley, then the shuttle bus."
+        "summary": "Take the train to Swanley, then the shuttle bus."
       }
     ]
   },
@@ -121,12 +121,12 @@
         {
           "id": "swanley",
           "title": "Swanley",
-          "body": "trains from London Victoria, and the race-weekend shuttle bus leaves from the station."
+          "body": "Trains from London Victoria, and the race-weekend shuttle bus leaves from the station."
         },
         {
           "id": "central-london-victoria",
           "title": "Central London (Victoria)",
-          "body": "take the train to Swanley, then the shuttle bus."
+          "body": "Take the train to Swanley, then the shuttle bus."
         }
       ]
     }

@@ -31,11 +31,11 @@
     "stayAreas": [
       {
         "name": "Assen",
-        "summary": "the town next to the circuit. There's the shuttle from Assen station."
+        "summary": "The town next to the circuit. There's the shuttle from Assen station."
       },
       {
         "name": "Groningen",
-        "summary": "the city to the north, on the A28 and the rail line."
+        "summary": "The city to the north, on the A28 and the rail line."
       }
     ]
   },
@@ -140,12 +140,12 @@
         {
           "id": "assen",
           "title": "Assen",
-          "body": "the town next to the circuit. There's the shuttle from Assen station."
+          "body": "The town next to the circuit. There's the shuttle from Assen station."
         },
         {
           "id": "groningen",
           "title": "Groningen",
-          "body": "the city to the north, on the A28 and the rail line."
+          "body": "The city to the north, on the A28 and the rail line."
         }
       ]
     }

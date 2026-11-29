@@ -27,7 +27,7 @@
       },
       {
         "name": "Cheste",
-        "summary": "the town next to the circuit."
+        "summary": "The town next to the circuit."
       }
     ]
   },
@@ -127,7 +127,7 @@
         {
           "id": "cheste",
           "title": "Cheste",
-          "body": "the town next to the circuit."
+          "body": "The town next to the circuit."
         }
       ]
     }
