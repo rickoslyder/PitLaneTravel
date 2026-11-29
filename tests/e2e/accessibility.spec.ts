@@ -1,5 +1,7 @@
 import type { Page } from "@playwright/test"
+import postgres from "postgres"
 import { racesPageDescription, racesPageTitle } from "@/app/races/metadata"
+import { findCircuitPhoto } from "@/data/circuit-photos"
 import {
   E2E_FAN_TIPS_ABU_DHABI_NAME,
   E2E_FAN_TIPS_ABU_DHABI_SLUG,
@@ -1159,5 +1161,101 @@ test.describe("circuit hub", () => {
         path
       ).toBeVisible()
     }
+  })
+})
+
+const PHOTO_CIRCUIT_ID = "b1070009-e2e0-4000-8000-000000000210"
+const PHOTO_RACE_ID = "b1070009-e2e0-4000-8000-000000000211"
+
+/** The same guard as the shared fixtures: a flagged, loopback database only. */
+async function onDisposableDatabase(
+  run: (sql: postgres.Sql) => Promise<void>
+): Promise<void> {
+  const url = process.env.DATABASE_URL
+  if (
+    process.env.PLAYWRIGHT_E2E_ALLOW_DISPOSABLE_DB !== "true" ||
+    !url ||
+    !["127.0.0.1", "localhost"].includes(new URL(url).hostname)
+  ) {
+    throw new Error("Refusing DB access: not a disposable loopback database")
+  }
+  const sql = postgres(url, { max: 1, onnotice: () => undefined })
+  try {
+    await run(sql)
+  } finally {
+    await sql.end({ timeout: 5 })
+  }
+}
+
+async function removePhotoCircuit(sql: postgres.Sql): Promise<void> {
+  await sql`DELETE FROM races WHERE id = ${PHOTO_RACE_ID}::uuid`
+  await sql`DELETE FROM circuits WHERE id = ${PHOTO_CIRCUIT_ID}::uuid`
+}
+
+test.describe("circuit hub photographs", () => {
+  // The shared catalogue has no hub for a photographed circuit, so this
+  // suite adds one and removes it again.
+  test.beforeAll(async () => {
+    await onDisposableDatabase(async sql => {
+      await removePhotoCircuit(sql)
+      await sql`
+        INSERT INTO circuits (id, name, location, country, latitude, longitude)
+        VALUES (
+          ${PHOTO_CIRCUIT_ID}::uuid, ${"Albert Park Circuit"},
+          ${"Melbourne"}, ${"Australia"}, ${"-37.8497000"}, ${"144.9680000"}
+        )
+      `
+      await sql`
+        INSERT INTO races (
+          id, circuit_id, series_id, name, date, season, round,
+          country, description, status, slug, is_sprint_weekend
+        )
+        SELECT
+          ${PHOTO_RACE_ID}::uuid, ${PHOTO_CIRCUIT_ID}::uuid, id,
+          ${"Synthetic Photograph Grand Prix"},
+          ${"2100-12-15T12:00:00.000Z"}::timestamptz, 2100, 1,
+          ${"Australia"},
+          ${"Disposable Playwright row for circuit photographs. Not a real event."},
+          ${"upcoming"}::race_status,
+          ${"plt-e2e-circuit-photograph"}, false
+        FROM series WHERE slug = ${"f1"}
+      `
+    })
+  })
+
+  test.afterAll(async () => {
+    await onDisposableDatabase(removePhotoCircuit)
+  })
+
+  test("the hero loads first, is credited and fits a 375px screen", async ({
+    page
+  }) => {
+    await page.setViewportSize({ width: 375, height: 812 })
+    const response = await page.goto("/circuits/albert-park-circuit")
+    expect(response?.ok()).toBeTruthy()
+
+    const photo = findCircuitPhoto("albert-park-circuit", "photo-hero")!
+    const hero = page.locator('section[aria-labelledby="hero"] figure')
+    const image = hero.locator("img")
+    await expect(image).toHaveAttribute("fetchpriority", "high")
+    await expect(image).toHaveAttribute("loading", "eager")
+    await expect(page.locator('main img[fetchpriority="high"]')).toHaveCount(1)
+    const credit = hero.locator("figcaption")
+    await expect(credit).toBeVisible()
+    await expect(credit).toContainText(photo.credit)
+    await expect(
+      credit.getByRole("link", { name: photo.licence, exact: true })
+    ).toHaveAttribute("href", photo.licenceUrl)
+
+    // The shell clips sideways overflow, so measure each photograph too.
+    const overflow = await page.evaluate(() => ({
+      document:
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
+      images: [...document.querySelectorAll("main figure img")].filter(
+        node => node.getBoundingClientRect().right > window.innerWidth
+      ).length
+    }))
+    expect(overflow).toEqual({ document: 0, images: 0 })
   })
 })
