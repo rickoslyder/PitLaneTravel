@@ -2,10 +2,14 @@ import { describe, expect, it } from "vitest"
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import {
+  circuitGuideLinkLabel,
   compareRaceEditionOrder,
   hubPathIfListed,
   resolveFinishedRaceFollowOn,
+  sameWeekendLinkText,
+  selectMovedVenueContinuation,
   selectNextEditionAtCircuit,
+  selectSameWeekendRace,
   type NextEditionRace
 } from "./finished-race-next-edition"
 
@@ -129,13 +133,32 @@ describe("selectNextEditionAtCircuit", () => {
     expect(selected?.slug).toBe("berlin-e-prix-2027-race-1-formula-e-2027")
   })
 
-  it("uses a later finished same-series race when no upcoming edition exists", () => {
+  it("does not treat a finished same-weekend race as the next edition", () => {
     const selected = selectNextEditionAtCircuit(
       berlin2026r1,
       [berlin2026r1, berlin2026r2],
       asOf
     )
-    expect(selected?.slug).toBe("berlin-e-prix-2026-race-2-formula-e-2026")
+    expect(selected).toBeUndefined()
+    expect(
+      selectSameWeekendRace(berlin2026r1, [berlin2026r1, berlin2026r2])?.slug
+    ).toBe("berlin-e-prix-2026-race-2-formula-e-2026")
+  })
+
+  it("can still use a later finished same-series race on a later weekend when no upcoming edition exists", () => {
+    const laterWeekend = race({
+      id: "berlin-2026-return",
+      slug: "berlin-e-prix-return-2026",
+      name: "Berlin E-Prix return 2026",
+      date: "2026-09-12T12:00:00.000Z",
+      status: "completed"
+    })
+    const selected = selectNextEditionAtCircuit(
+      berlin2026r1,
+      [berlin2026r1, laterWeekend],
+      asOf
+    )
+    expect(selected?.slug).toBe("berlin-e-prix-return-2026")
   })
 
   it("falls back to another series at the same circuit when the same series has no later race", () => {
@@ -192,7 +215,8 @@ describe("selectNextEditionAtCircuit", () => {
       status: "completed"
     })
     expect(compareRaceEditionOrder(b, a)).toBeGreaterThan(0)
-    expect(selectNextEditionAtCircuit(a, [a, b], asOf)?.id).toBe("dh-2")
+    expect(selectNextEditionAtCircuit(a, [a, b], asOf)).toBeUndefined()
+    expect(selectSameWeekendRace(a, [a, b])?.id).toBe("dh-2")
   })
 })
 
@@ -257,6 +281,169 @@ describe("resolveFinishedRaceFollowOn", () => {
     expect(source).not.toMatch(/slugMap|NEXT_EDITION|editionBySlug/)
     expect(source).not.toContain("indianapolis-500")
     expect(source).not.toContain("berlin-e-prix")
+  })
+})
+
+const excelId = "circuit-excel"
+const brandsId = "circuit-brands"
+const milwId = "circuit-milwaukee"
+
+const london2026r1 = race({
+  id: "london-2026-r1",
+  slug: "london-e-prix-2026-race-1-formula-e-2026",
+  name: "London E-Prix 2026 (Race 1)",
+  date: "2026-08-15T12:00:00.000Z",
+  weekend_start: "2026-08-15T00:00:00.000Z",
+  weekend_end: "2026-08-16T23:00:00.000Z",
+  status: "completed",
+  circuit_id: excelId,
+  circuit: { id: excelId, name: "ExCeL London Circuit" }
+})
+const london2026r2 = race({
+  id: "london-2026-r2",
+  slug: "london-e-prix-2026-race-2-formula-e-2026",
+  name: "London E-Prix 2026 (Race 2)",
+  date: "2026-08-16T12:00:00.000Z",
+  weekend_start: "2026-08-15T00:00:00.000Z",
+  weekend_end: "2026-08-16T23:00:00.000Z",
+  status: "completed",
+  circuit_id: excelId,
+  circuit: { id: excelId, name: "ExCeL London Circuit" }
+})
+const britain2027r1 = race({
+  id: "britain-2027-r1",
+  slug: "great-britain-e-prix-2027-race-1-formula-e-2027",
+  name: "Great Britain E-Prix 2027 (Brands Hatch) Race 1",
+  date: "2027-05-29T12:00:00.000Z",
+  status: "upcoming",
+  circuit_id: brandsId,
+  circuit: { id: brandsId, name: "Brands Hatch" }
+})
+const britain2027r2 = race({
+  id: "britain-2027-r2",
+  slug: "great-britain-e-prix-2027-race-2-formula-e-2027",
+  name: "Great Britain E-Prix 2027 (Brands Hatch) Race 2",
+  date: "2027-05-30T12:00:00.000Z",
+  status: "upcoming",
+  circuit_id: brandsId,
+  circuit: { id: brandsId, name: "Brands Hatch" }
+})
+const milwaukee2026r1 = race({
+  id: "milw-2026-r1",
+  slug: "snap-on-makers-and-fixers-250-2026-milwaukee-race-1-indycar-2026",
+  name: "Snap-on Makers and Fixers 250 2026 (Milwaukee Race 1)",
+  date: "2026-08-08T18:00:00.000Z",
+  weekend_start: "2026-08-08T00:00:00.000Z",
+  weekend_end: "2026-08-09T23:00:00.000Z",
+  status: "completed",
+  circuit_id: milwId,
+  circuit: { id: milwId, name: "Milwaukee Mile" },
+  series: { id: "series-indy", slug: "indycar", name: "IndyCar" }
+})
+const milwaukee2026r2 = race({
+  id: "milw-2026-r2",
+  slug: "snap-on-milwaukee-mile-250-2026-milwaukee-race-2-indycar-2026",
+  name: "Snap-on Milwaukee Mile 250 2026 (Milwaukee Race 2)",
+  date: "2026-08-09T18:00:00.000Z",
+  weekend_start: "2026-08-08T00:00:00.000Z",
+  weekend_end: "2026-08-09T23:00:00.000Z",
+  status: "completed",
+  circuit_id: milwId,
+  circuit: { id: milwId, name: "Milwaukee Mile" },
+  series: { id: "series-indy", slug: "indycar", name: "IndyCar" }
+})
+
+const listWithMoves = [
+  ...list,
+  london2026r1,
+  london2026r2,
+  britain2027r1,
+  britain2027r2,
+  milwaukee2026r1,
+  milwaukee2026r2
+]
+
+describe("selectSameWeekendRace and moved-venue continuation", () => {
+  it("picks Race 2 of the same weekend and the Brands Hatch 2027 edition for London Race 1", () => {
+    expect(selectSameWeekendRace(london2026r1, listWithMoves)?.slug).toBe(
+      "london-e-prix-2026-race-2-formula-e-2026"
+    )
+    expect(
+      selectNextEditionAtCircuit(london2026r1, listWithMoves, asOf)
+    ).toBeUndefined()
+    expect(
+      selectMovedVenueContinuation(london2026r1, listWithMoves, asOf)?.slug
+    ).toBe("great-britain-e-prix-2027-race-1-formula-e-2027")
+    const followOn = resolveFinishedRaceFollowOn(london2026r1, listWithMoves, {
+      circuitHubPath: "/circuits/excel-london-circuit",
+      asOf
+    })
+    expect(followOn.sameWeekend).toEqual({
+      href: "/races/london-e-prix-2026-race-2-formula-e-2026",
+      name: "London E-Prix 2026 (Race 2)"
+    })
+    expect(followOn.nextEdition).toEqual({
+      href: "/races/great-britain-e-prix-2027-race-1-formula-e-2027",
+      name: "Great Britain E-Prix 2027 (Brands Hatch) Race 1",
+      sameSeries: true
+    })
+    expect(followOn.circuitHub?.href).toBe("/circuits/excel-london-circuit")
+    expect(followOn.seriesCalendar.href).toBe("/series/formula-e")
+  })
+
+  it("still offers the Brands Hatch 2027 edition from London Race 2", () => {
+    const followOn = resolveFinishedRaceFollowOn(london2026r2, listWithMoves, {
+      circuitHubPath: "/circuits/excel-london-circuit",
+      asOf
+    })
+    expect(followOn.sameWeekend).toBeNull()
+    expect(followOn.nextEdition?.href).toBe(
+      "/races/great-britain-e-prix-2027-race-1-formula-e-2027"
+    )
+  })
+
+  it("keeps Milwaukee Race 2 as a same-weekend link when no 2027 edition is in the list", () => {
+    const followOn = resolveFinishedRaceFollowOn(
+      milwaukee2026r1,
+      listWithMoves,
+      { circuitHubPath: "/circuits/milwaukee-mile", asOf }
+    )
+    expect(followOn.sameWeekend).toEqual({
+      href: "/races/snap-on-milwaukee-mile-250-2026-milwaukee-race-2-indycar-2026",
+      name: "Snap-on Milwaukee Mile 250 2026 (Milwaukee Race 2)"
+    })
+    expect(followOn.nextEdition).toBeNull()
+    expect(followOn.circuitHub?.href).toBe("/circuits/milwaukee-mile")
+    expect(followOn.seriesCalendar.href).toBe("/series/indycar")
+  })
+
+  it("keeps an upcoming same-circuit edition as the next edition and still exposes Race 2 of that weekend", () => {
+    const followOn = resolveFinishedRaceFollowOn(berlin2026r1, list, {
+      circuitHubPath: "/circuits/tempelhof-airport-street-circuit",
+      asOf
+    })
+    expect(followOn.sameWeekend?.href).toBe(
+      "/races/berlin-e-prix-2026-race-2-formula-e-2026"
+    )
+    expect(followOn.nextEdition?.href).toBe(
+      "/races/berlin-e-prix-2027-race-1-formula-e-2027"
+    )
+  })
+})
+
+describe("link text helpers", () => {
+  it("names Race 2 of that weekend when the race title includes Race 2", () => {
+    expect(sameWeekendLinkText("London E-Prix 2026 (Race 2)")).toBe(
+      "See Race 2 of that weekend, the London E-Prix 2026 (Race 2)"
+    )
+  })
+
+  it("shortens a parenthetical circuit name in the hub link label", () => {
+    expect(
+      circuitGuideLinkLabel(
+        "Streets of Washington (temporary circuit around the National Mall)"
+      )
+    ).toBe("Visit the Streets of Washington circuit guide")
   })
 })
 

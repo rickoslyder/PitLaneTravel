@@ -93,7 +93,7 @@ describe("race hero fallback contrast", () => {
     expect(hero).toContain("raceHasFinished")
     expect(notice).toContain("This race has finished.")
     expect(notice).toContain("See the next edition, the ${next.name}")
-    expect(notice).toContain("Visit the ${hub.name} circuit guide")
+    expect(notice).toContain("circuitGuideLinkLabel(hub.name)")
     expect(notice).toContain(
       "See upcoming ${finishedSeriesLabel(series) || calendar.name} races"
     )

@@ -2,6 +2,8 @@ import Link from "next/link"
 import { seriesDisplayName, type SeriesDisplayInput } from "@/lib/series"
 import { cn } from "@/lib/utils"
 import {
+  circuitGuideLinkLabel,
+  sameWeekendLinkText,
   seriesCalendarPath,
   type FinishedRaceFollowOn
 } from "@/lib/finished-race-next-edition"
@@ -13,19 +15,20 @@ export function finishedSeriesLabel(
 }
 
 export type FinishedRaceNoticeLink = {
-  kind: "next-edition" | "circuit-hub" | "series-calendar"
+  kind: "same-weekend" | "next-edition" | "circuit-hub" | "series-calendar"
   href: string
   text: string
 }
 
 /**
- * Visible notice links: next edition plus the circuit hub when both exist;
- * otherwise the circuit hub or the series calendar.
+ * Visible notice links, kept additive: a same-weekend race and the next
+ * edition when they exist, the circuit hub, and the series calendar.
  */
 export function finishedRaceNoticeLinks(
   followOn: FinishedRaceFollowOn | null | undefined,
   series: SeriesDisplayInput | null | undefined
 ): FinishedRaceNoticeLink[] {
+  const sameWeekend = followOn?.sameWeekend
   const next = followOn?.nextEdition
   const hub = followOn?.circuitHub
   const calendar = followOn?.seriesCalendar ?? {
@@ -34,6 +37,13 @@ export function finishedRaceNoticeLinks(
   }
   const links: FinishedRaceNoticeLink[] = []
 
+  if (sameWeekend) {
+    links.push({
+      kind: "same-weekend",
+      href: sameWeekend.href,
+      text: sameWeekendLinkText(sameWeekend.name)
+    })
+  }
   if (next) {
     links.push({
       kind: "next-edition",
@@ -47,16 +57,14 @@ export function finishedRaceNoticeLinks(
     links.push({
       kind: "circuit-hub",
       href: hub.href,
-      text: `Visit the ${hub.name} circuit guide`
+      text: circuitGuideLinkLabel(hub.name)
     })
   }
-  if (links.length === 0) {
-    links.push({
-      kind: "series-calendar",
-      href: calendar.href,
-      text: `See upcoming ${finishedSeriesLabel(series) || calendar.name} races`
-    })
-  }
+  links.push({
+    kind: "series-calendar",
+    href: calendar.href,
+    text: `See upcoming ${finishedSeriesLabel(series) || calendar.name} races`
+  })
   return links
 }
 
