@@ -36,11 +36,14 @@ export function FanTipsBoxView({ tips }: { tips: FanTipsBox }) {
       aria-labelledby={headingId}
       className="max-w-page px-gutter mx-auto w-full min-w-0 pt-8"
     >
-      <FanReportBlock>
-        <h2 id={headingId} className="text-h2 font-semibold">
-          {tips.heading}
-        </h2>
-        <p className="text-muted-foreground mt-3 text-base italic">
+      <FanReportBlock
+        heading={
+          <h2 id={headingId} className="text-h2 font-semibold">
+            {tips.heading}
+          </h2>
+        }
+      >
+        <p className="text-muted-foreground text-base italic">
           <FanTipStatusParts parts={fanTipsStatusParts(tips)} />
         </p>
         {tips.leads.map(lead => (

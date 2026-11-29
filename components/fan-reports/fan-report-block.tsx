@@ -34,6 +34,7 @@ export function FanReportLabel({ className }: { className?: string }) {
  * guidance: copper tint fill, dashed copper border, the "Fan reports" and
  * "Not official guidance" pills, then the caller's heading and items.
  *
+ * - `heading` sits under the pills and above the standard line.
  * - `as="section"` with `labelledBy` for a block with its own heading.
  * - `compact` for a short list inside a card (thinner frame, smaller note).
  * - `note={null}` drops the standard line under the pills.
@@ -43,9 +44,11 @@ export function FanReportBlock({
   labelledBy,
   compact = false,
   note = FAN_REPORT_NOTE,
+  heading,
   className,
   children
 }: {
+  heading?: ReactNode
   as?: "div" | "section" | "aside"
   labelledBy?: string
   compact?: boolean
@@ -65,6 +68,7 @@ export function FanReportBlock({
       )
     },
     <FanReportLabel />,
+    heading ? <div className="mt-3">{heading}</div> : null,
     note ? (
       <p
         className={cn(

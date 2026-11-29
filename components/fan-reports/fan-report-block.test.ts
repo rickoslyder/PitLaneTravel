@@ -53,3 +53,19 @@ describe("FanReportBlock", () => {
     }
   })
 })
+
+describe("FanReportBlock order", () => {
+  it("puts the heading under the pills and the standard line under the heading", () => {
+    const html = renderToStaticMarkup(
+      createElement(FanReportBlock, {
+        heading: createElement("h2", null, "What fans say")
+      })
+    )
+    const pills = html.indexOf("Fan reports</span>")
+    const heading = html.indexOf("<h2>What fans say</h2>")
+    const line = html.indexOf("What fans told other fans")
+    expect(pills).toBeGreaterThan(-1)
+    expect(heading).toBeGreaterThan(pills)
+    expect(line).toBeGreaterThan(heading)
+  })
+})

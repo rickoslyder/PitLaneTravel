@@ -61,11 +61,14 @@ export function CircuitFansSay({
       aria-labelledby={headingId}
       className="max-w-reading min-w-0"
     >
-      <FanReportBlock>
-        <h2 id={headingId} className="text-h2 font-semibold">
-          Fans say
-        </h2>
-        <ul className="mt-4 list-disc space-y-3 pl-5 text-base">
+      <FanReportBlock
+        heading={
+          <h2 id={headingId} className="text-h2 font-semibold">
+            Fans say
+          </h2>
+        }
+      >
+        <ul className="list-disc space-y-3 pl-5 text-base">
           {notes.map(note =>
             note.kind === "fan" ? (
               <li key={`${note.year}:${note.sourceUrl}:${note.text}`}>

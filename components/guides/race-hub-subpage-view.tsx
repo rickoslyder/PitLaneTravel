@@ -173,14 +173,17 @@ export function RaceHubSubpageView({
 
           {(page.fanTips ?? []).length > 0 && (
             <section className="mt-10" aria-labelledby="fan-tips-heading">
-              <FanReportBlock>
-                <h2
-                  id="fan-tips-heading"
-                  className="text-2xl font-semibold tracking-tight"
-                >
-                  Fan tips
-                </h2>
-                <ul className="mt-4 list-disc space-y-2 pl-5">
+              <FanReportBlock
+                heading={
+                  <h2
+                    id="fan-tips-heading"
+                    className="text-2xl font-semibold tracking-tight"
+                  >
+                    Fan tips
+                  </h2>
+                }
+              >
+                <ul className="list-disc space-y-2 pl-5">
                   {(page.fanTips ?? []).map(tip => (
                     <li key={tip}>{tip}</li>
                   ))}
