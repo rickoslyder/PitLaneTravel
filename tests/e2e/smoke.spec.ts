@@ -434,7 +434,7 @@ test.describe("production smoke", () => {
     }
   })
 
-  test("sitemap lists /cancellation, leaves out /packages and /races/compare, and drops finished races", async ({
+  test("sitemap lists /cancellation and /packages, leaves out /races/compare, and drops finished races", async ({
     request
   }) => {
     // The production build runs before this fixture inserts races. A sitemap
@@ -444,7 +444,7 @@ test.describe("production smoke", () => {
     const xml = await response.text()
 
     expect(xml).toContain("https://www.pitlanetravel.com/cancellation")
-    expect(xml).not.toContain("https://www.pitlanetravel.com/packages")
+    expect(xml).toContain("https://www.pitlanetravel.com/packages")
     expect(xml).not.toContain("https://www.pitlanetravel.com/races/compare")
     expect(xml).toContain(
       `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
