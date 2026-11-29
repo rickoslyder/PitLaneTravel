@@ -12,10 +12,84 @@ import { listGuides } from "@/lib/guides"
 import { shortPageLabel } from "@/lib/guide-table-scroll"
 import { atAGlanceRows, raceHubSubpageRegistry } from "@/lib/race-hub-subpages"
 
-function tablesOutsideSharedWrapper(html: string): number {
-  const tables = (html.match(/<table\b/g) ?? []).length
-  const frames = (html.match(/guide-tracker-scroll-frame/g) ?? []).length
-  return tables - frames
+const VOID_TAGS = new Set([
+  "area",
+  "base",
+  "br",
+  "col",
+  "embed",
+  "hr",
+  "img",
+  "input",
+  "link",
+  "meta",
+  "param",
+  "source",
+  "track",
+  "wbr"
+])
+
+/**
+ * Walks the markup and records, for each <table>, the closest
+ * .guide-tracker-scroll-frame ancestor, then checks that every frame
+ * wraps exactly one table.
+ */
+function tableWrapperIssues(html: string): string[] {
+  const issues: string[] = []
+  const stack: { tag: string; isFrame: boolean; id: number }[] = []
+  const tablesPerFrame = new Map<number, number>()
+  let nextFrameId = 0
+  let tableIndex = 0
+
+  const tagRe = /<!--[\s\S]*?-->|<\/?([a-zA-Z][a-zA-Z0-9-]*)\b([^>]*)\/?>/g
+  let match: RegExpExecArray | null
+  while ((match = tagRe.exec(html))) {
+    const token = match[0]
+    if (token.startsWith("<!--")) continue
+    const tag = match[1].toLowerCase()
+    const attrs = match[2] ?? ""
+    const closing = token.startsWith("</")
+    const selfClosing = token.endsWith("/>") || VOID_TAGS.has(tag)
+
+    if (closing) {
+      for (let i = stack.length - 1; i >= 0; i--) {
+        if (stack[i].tag === tag) {
+          stack.length = i
+          break
+        }
+      }
+      continue
+    }
+
+    if (tag === "table") {
+      tableIndex += 1
+      const frame = [...stack].reverse().find(el => el.isFrame)
+      if (!frame) {
+        issues.push(
+          `table ${tableIndex} has no .guide-tracker-scroll-frame ancestor`
+        )
+      } else {
+        tablesPerFrame.set(frame.id, (tablesPerFrame.get(frame.id) ?? 0) + 1)
+      }
+    }
+
+    const isFrame = /\bguide-tracker-scroll-frame\b/.test(attrs)
+    if (!selfClosing) {
+      const id = isFrame ? nextFrameId++ : -1
+      if (isFrame) tablesPerFrame.set(id, tablesPerFrame.get(id) ?? 0)
+      stack.push({ tag, isFrame, id })
+    }
+  }
+
+  if (tableIndex === 0) issues.push("expected at least one table")
+  for (const [id, count] of tablesPerFrame) {
+    if (count !== 1) {
+      issues.push(
+        `frame ${id} wraps ${count} table${count === 1 ? "" : "s"}; expected exactly one`
+      )
+    }
+  }
+  return issues
 }
 
 describe("every guide and sub-guide table uses the shared wrapper", () => {
@@ -70,9 +144,7 @@ describe("every guide and sub-guide table uses the shared wrapper", () => {
     )
 
     const html = parts.join("\n")
-    const tables = (html.match(/<table\b/g) ?? []).length
-    expect(tables).toBeGreaterThan(0)
-    expect(tablesOutsideSharedWrapper(html)).toBe(0)
+    expect(tableWrapperIssues(html)).toEqual([])
     expect(html).not.toMatch(/my-6 overflow-x-auto[\s\S]*?<table/)
   })
 
