@@ -78,10 +78,7 @@ export function RaceHubArticle({
       return <p className="leading-relaxed">{children}</p>
     },
     h2: ({ children }) => (
-      <h2
-        id={headingId(children)}
-        className="text-2xl font-semibold tracking-tight"
-      >
+      <h2 id={headingId(children)} className="text-h2 font-semibold">
         {children}
       </h2>
     ),

@@ -60,8 +60,8 @@ function visibleFaqFromBody(
 function visibleFaqFromHtml(
   html: string
 ): Array<{ name: string; text: string }> {
-  const start = html.indexOf('<h2 id="faq">')
-  const end = html.indexOf('<h2 id="sources">', start)
+  const start = html.indexOf('<h2 id="faq"')
+  const end = html.indexOf('<h2 id="sources"', start)
   const section = html.slice(start, end)
   return [...section.matchAll(/<p>([\s\S]*?)<\/p>/g)]
     .map(match => match[1])

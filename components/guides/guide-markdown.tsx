@@ -45,7 +45,11 @@ function markdownComponents(fitWideTables: boolean): Components {
       return <a href={href}>{children}</a>
     },
     ...demotedMarkdownHeadings,
-    h2: ({ children }) => <h2 id={headingId(children)}>{children}</h2>,
+    h2: ({ children }) => (
+      <h2 id={headingId(children)} className="text-h2">
+        {children}
+      </h2>
+    ),
     h3: ({ children }) => <h3 id={headingId(children)}>{children}</h3>,
     table: ({ children }) => (
       <div className="my-6 overflow-x-auto">
@@ -71,10 +75,16 @@ table.guide-tracker:has(tr > th:nth-child(6):last-child) th,
 table.guide-tracker:has(tr > th:nth-child(6):last-child) td,
 table.guide-tracker:has(tr > th:nth-child(6):last-child) a {
   overflow-wrap: break-word;
-  word-break: break-word;
+  word-break: normal;
   white-space: normal;
   vertical-align: top;
+  -webkit-hyphens: auto;
   hyphens: auto;
+}
+@media (max-width: 639px) {
+  table.guide-tracker:has(tr > th:nth-child(6):last-child) th {
+    font-size: 0.8125rem;
+  }
 }
 table.guide-tracker:has(tr > th:nth-child(6):last-child) th,
 table.guide-tracker:has(tr > th:nth-child(6):last-child) td {
