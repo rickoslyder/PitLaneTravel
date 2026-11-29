@@ -438,7 +438,7 @@ test.describe("production smoke", () => {
   test("home, races, a race, and a guide publish canonical, og:image, and JSON-LD", async ({
     page
   }) => {
-    const ogImage = "https://www.pitlanetravel.com/images/home-hero.jpg"
+    const ogImage = "https://www.pitlanetravel.com/images/og-default.jpg"
 
     async function expectShareMetadata(canonical: string) {
       await expect(page.locator('link[rel="canonical"]')).toHaveCount(1)
