@@ -8,7 +8,9 @@ import type { HubCircuit, HubSeries } from "@/lib/circuit-hubs"
 import {
   buildCircuitHub,
   CIRCUIT_HUB_FAQ_QUESTIONS,
+  circuitHubHasGettingThere,
   circuitHubSeo,
+  isCircuitHubStub,
   type CircuitHubInput,
   type HubRaceInput
 } from "./circuit-hub-data"
@@ -779,5 +781,80 @@ describe("Mandalika hub photograph", () => {
     )
     expect(photo?.creditHtml).toContain("Box Repsol")
     expect(photo?.creditHtml.split(">CC BY 2.0</a>")).toHaveLength(2)
+  })
+})
+
+describe("circuitHubHasGettingThere", () => {
+  const longDistance = {
+    id: "t-long",
+    type: "long_distance",
+    name: "Long-distance rail",
+    description: "High-speed trains run from the capital."
+  }
+
+  it("matches the Getting there section built for the same rows", () => {
+    const cases: CircuitHubInput[] = [
+      bare(),
+      input(),
+      { ...bare(), locations: [airport()] },
+      { ...bare(), transport: [longDistance] },
+      { ...bare(), transport: TRANSPORT },
+      input({ circuit: circuit({ series: [MOTOGP] }), races: [] })
+    ]
+    for (const value of cases) {
+      const hub = buildCircuitHub(value)
+      const hasSection = hub.sections.some(
+        section => section.id === "getting-there"
+      )
+      expect(
+        circuitHubHasGettingThere({
+          circuit: value.circuit,
+          locations: value.locations,
+          transport: value.transport,
+          series: value.circuit.series
+        })
+      ).toBe(hasSection)
+      expect(
+        isCircuitHubStub({
+          circuit: value.circuit,
+          locations: value.locations,
+          transport: value.transport,
+          series: value.circuit.series
+        })
+      ).toBe(!hasSection)
+    }
+  })
+
+  it("treats a circuit with no airports or long-distance notes as a stub", () => {
+    expect(
+      isCircuitHubStub({
+        circuit: circuit({ name: "Example Circuit" }),
+        locations: [],
+        transport: TRANSPORT,
+        series: [F1]
+      })
+    ).toBe(true)
+  })
+
+  it("is not a stub when curated airports exist, even with no stored locations", () => {
+    expect(
+      isCircuitHubStub({
+        circuit: circuit({ name: "Brands Hatch" }),
+        locations: [],
+        transport: [],
+        series: [F1]
+      })
+    ).toBe(false)
+  })
+
+  it("is not a stub when only a long-distance note is present", () => {
+    expect(
+      isCircuitHubStub({
+        circuit: circuit({ name: "Example Circuit" }),
+        locations: [],
+        transport: [longDistance],
+        series: [F1]
+      })
+    ).toBe(false)
   })
 })

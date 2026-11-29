@@ -8,6 +8,7 @@ import { getRacesAction } from "@/actions/db/races-actions"
 import { getTransportInfoByCircuitAction } from "@/actions/db/transport-info-actions"
 import { CircuitHubView } from "@/components/circuits/circuit-hub-view"
 import { buildCircuitHub, circuitHubSeo } from "@/lib/circuit-hub-data"
+import { circuitHubRobots } from "@/lib/circuit-hub-visibility"
 import { pageSeo } from "@/lib/site-metadata"
 import { slugify } from "@/lib/series"
 
@@ -53,10 +54,12 @@ export async function generateMetadata({
 
   const { title, description } = circuitHubSeo(hub)
   const seo = pageSeo(hub.path)
+  const robots = circuitHubRobots(hub)
   return {
     title,
     description,
     ...seo,
+    ...(robots ? { robots } : {}),
     openGraph: { ...seo.openGraph, title, description }
   }
 }

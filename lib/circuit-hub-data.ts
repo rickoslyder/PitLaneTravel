@@ -484,7 +484,7 @@ function heroImage(
 }
 
 function buildAirports(
-  circuit: SelectCircuit,
+  circuit: Pick<SelectCircuit, "id" | "name">,
   locations: readonly SelectCircuitLocation[]
 ): CircuitHubAirport[] {
   const rows = airportsForCircuit({
@@ -716,6 +716,37 @@ function buildSources(input: {
   }
   add(`${input.name} website`, input.websiteUrl)
   return sources
+}
+
+/** Inputs needed to tell whether a hub has a Getting there section. */
+export type CircuitHubTravelInput = {
+  circuit: Pick<SelectCircuit, "id" | "name">
+  locations: readonly SelectCircuitLocation[]
+  transport: readonly TransportInfoRow[]
+  series?: readonly { slug: string }[]
+}
+
+/**
+ * True when the hub would render Getting there: at least one airport
+ * (from stored locations or the curated airport list) or one usable
+ * long-distance transport note. The same rule drives the on-page section.
+ */
+export function circuitHubHasGettingThere(
+  input: CircuitHubTravelInput
+): boolean {
+  const formulaOne = (input.series ?? []).some(
+    entry => entry.slug === FORMULA_ONE_SLUG
+  )
+  if (buildAirports(input.circuit, input.locations).length > 0) return true
+  for (const row of normalizeTransportList([...input.transport])) {
+    if (isLongDistance(row) && toTransportItem(row, formulaOne)) return true
+  }
+  return false
+}
+
+/** A hub with no Getting there section. Not a hard-coded slug list. */
+export function isCircuitHubStub(input: CircuitHubTravelInput): boolean {
+  return !circuitHubHasGettingThere(input)
 }
 
 /**

@@ -2,10 +2,15 @@ import { cache } from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { getHubCircuitsAction } from "@/actions/db/circuits-actions"
+import { getCircuitTravelAction } from "@/actions/db/circuit-travel-actions"
 import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { circuitsCrumb, homeCrumb } from "@/lib/breadcrumbs"
+import {
+  groupCircuitTravel,
+  listedHubCircuits
+} from "@/lib/circuit-hub-visibility"
 import {
   circuitIndexEntries,
   circuitIndexHref,
@@ -21,14 +26,21 @@ interface PageProps {
 
 /** Shared by `generateMetadata` and the page body. */
 const loadEntries = cache(async () => {
-  const [hubs, guided] = await Promise.all([
+  const [hubs, guided, travel] = await Promise.all([
     getHubCircuitsAction(),
-    getCircuitsWithGrandstandsAction()
+    getCircuitsWithGrandstandsAction(),
+    getCircuitTravelAction()
   ])
-  return circuitIndexEntries(
-    hubs.isSuccess ? hubs.data : [],
-    guided.isSuccess ? guided.data : []
-  )
+  const allHubs = hubs.isSuccess ? hubs.data : []
+  // If travel data cannot be read, keep the full list rather than hiding
+  // filled hubs that only have stored airports.
+  const listed = travel.isSuccess
+    ? listedHubCircuits(
+        allHubs,
+        groupCircuitTravel(travel.data.locations, travel.data.transport)
+      )
+    : allHubs
+  return circuitIndexEntries(listed, guided.isSuccess ? guided.data : [])
 })
 
 export async function generateMetadata({
@@ -86,11 +98,7 @@ export default async function CircuitsPage({ searchParams }: PageProps) {
       ) : null}
       <PageIntro
         title="Circuits"
-        lede={
-          <>
-            Pick a circuit to see its races and how to plan the trip.
-          </>
-        }
+        lede={<>Pick a circuit to see its races and how to plan the trip.</>}
       />
 
       {filters.length > 1 ? (
