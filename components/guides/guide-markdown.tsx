@@ -26,35 +26,89 @@ function headingId(children: ReactNode): string {
     .replace(/\s+/g, "-")
 }
 
-const components: Components = {
-  a: ({ href, children }) => {
-    if (!href) return <>{children}</>
-    if (href.startsWith("/")) {
-      return <Link href={href}>{children}</Link>
-    }
-    const rel = guideAffiliateRel(href)
-    if (rel) {
-      return (
-        <a href={href} target="_blank" rel={rel}>
+function markdownComponents(fitWideTables: boolean): Components {
+  return {
+    a: ({ href, children }) => {
+      if (!href) return <>{children}</>
+      if (href.startsWith("/")) {
+        return <Link href={href}>{children}</Link>
+      }
+      const rel = guideAffiliateRel(href)
+      if (rel) {
+        return (
+          <a href={href} target="_blank" rel={rel}>
+            {children}
+          </a>
+        )
+      }
+      return <a href={href}>{children}</a>
+    },
+    h2: ({ children }) => <h2 id={headingId(children)}>{children}</h2>,
+    h3: ({ children }) => <h3 id={headingId(children)}>{children}</h3>,
+    table: ({ children }) => (
+      <div className="my-6 overflow-x-auto">
+        <table
+          className={
+            fitWideTables ? "guide-tracker w-full max-w-full" : undefined
+          }
+        >
           {children}
-        </a>
-      )
-    }
-    return <a href={href}>{children}</a>
-  },
-  h2: ({ children }) => <h2 id={headingId(children)}>{children}</h2>,
-  h3: ({ children }) => <h3 id={headingId(children)}>{children}</h3>,
-  table: ({ children }) => (
-    <div className="my-6 overflow-x-auto">
-      <table>{children}</table>
-    </div>
-  )
+        </table>
+      </div>
+    )
+  }
 }
 
-export function GuideMarkdown({ source }: { source: string }) {
+const TRACKER_TABLE_STYLE = `
+table.guide-tracker:has(tr > th:nth-child(6):last-child) {
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
+}
+table.guide-tracker:has(tr > th:nth-child(6):last-child) th,
+table.guide-tracker:has(tr > th:nth-child(6):last-child) td,
+table.guide-tracker:has(tr > th:nth-child(6):last-child) a {
+  overflow-wrap: break-word;
+  word-break: break-word;
+  white-space: normal;
+  vertical-align: top;
+  hyphens: auto;
+}
+table.guide-tracker:has(tr > th:nth-child(6):last-child) th,
+table.guide-tracker:has(tr > th:nth-child(6):last-child) td {
+  overflow: hidden;
+  padding-inline: 0.25rem;
+}
+table.guide-tracker:has(tr > th:nth-child(6):last-child) th:first-child,
+table.guide-tracker:has(tr > th:nth-child(6):last-child) td:first-child {
+  padding-inline-start: 0;
+}
+table.guide-tracker:has(tr > th:nth-child(6):last-child) th:last-child,
+table.guide-tracker:has(tr > th:nth-child(6):last-child) td:last-child {
+  padding-inline-end: 0;
+}
+table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(1) { width: 20%; }
+table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(2) { width: 13%; }
+table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(3) { width: 14%; }
+table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(4) { width: 20%; }
+table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(5) { width: 21%; }
+table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(6) { width: 12%; }
+`
+
+export function GuideMarkdown({
+  source,
+  fitWideTables = false
+}: {
+  source: string
+  fitWideTables?: boolean
+}) {
   return (
     <div className="prose prose-neutral dark:prose-invert prose-headings:scroll-mt-24 prose-h1:text-3xl prose-h1:font-semibold prose-h1:tracking-tight sm:prose-h1:text-4xl prose-p:leading-relaxed prose-a:font-medium max-w-none">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+      {fitWideTables ? <style>{TRACKER_TABLE_STYLE}</style> : null}
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        components={markdownComponents(fitWideTables)}
+      >
         {source}
       </ReactMarkdown>
     </div>

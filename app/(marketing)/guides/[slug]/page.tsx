@@ -100,7 +100,12 @@ function renderGuideChunk(source: string, slug: string): ReactNode {
       </>
     )
   }
-  return <GuideMarkdown source={source} />
+  return (
+    <GuideMarkdown
+      source={source}
+      fitWideTables={slug === "2027-ticket-on-sale-dates-motogp-wec-formula-e"}
+    />
+  )
 }
 
 function GuideBody({
