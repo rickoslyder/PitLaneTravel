@@ -20,6 +20,7 @@ import {
   buildSubpageFaqJsonLd,
   type RaceHubSubpage
 } from "@/lib/race-hub-subpages"
+import { shortPageLabel } from "@/lib/guide-table-scroll"
 import { serializeJsonLd } from "@/lib/site-metadata"
 import Link from "next/link"
 
@@ -85,10 +86,12 @@ export function RaceHubSubpageView({
             <GuideWithFigures
               routeKey={`${page.hubSlug}/${page.slug}`}
               source={page.article}
-              renderMarkdown={(markdown, answerFirst) => (
+              renderMarkdown={(markdown, answerFirst, sectionTitle) => (
                 <RaceHubArticle
                   source={markdown}
                   markAnswerFirst={answerFirst}
+                  scrollLabel={shortPageLabel(page.title)}
+                  sectionTitle={sectionTitle}
                 />
               )}
             />

@@ -15,6 +15,12 @@ export function tableOverflowState(
 /**
  * Sentence-cases a heading fragment so region names start with a capital.
  */
+export function shortPageLabel(title: string): string {
+  const trimmed = title.trim()
+  const colon = trimmed.indexOf(":")
+  return sentenceCaseLabel(colon >= 0 ? trimmed.slice(0, colon) : trimmed)
+}
+
 export function sentenceCaseLabel(value: string): string {
   const trimmed = value.trim()
   if (!trimmed) return trimmed

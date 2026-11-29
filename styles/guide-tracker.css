@@ -102,6 +102,12 @@ table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(6) {
 .guide-tracker-scroll-wrap {
   max-width: 100%;
 }
+
+/* Within the 1px overflow tolerance the box is not a scroller: no clipped
+   glyphs, and Chrome does not insert an empty Tab stop. */
+.guide-tracker-scroll-frame[data-overflow="false"] > .guide-tracker-scroll-wrap {
+  overflow-x: visible;
+}
 .guide-tracker-scroll-wrap:focus-visible {
   outline: 2px solid hsl(var(--ring));
   outline-offset: 2px;

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react"
 import { tableOverflowState } from "@/lib/guide-table-scroll"
+import "@/styles/guide-tracker.css"
 
 /**
  * A labelled, keyboard-focusable box for a table that may scroll sideways.
