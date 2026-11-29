@@ -10,8 +10,9 @@
         "name": "Valencia Airport",
         "code": "VLC",
         "distance": "15 km",
-        "note": "around 20 minutes by road in clear traffic, by car or taxi via the A-3. By public transport, take Metrovalencia to Sant Isidre, then Cercanías line C-3.",
-        "distanceSource": "editorial"
+        "note": "by car or taxi via the A-3. By public transport, take Metrovalencia to Sant Isidre, then Cercanías line C-3.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -22,11 +23,11 @@
     "stayAreas": [
       {
         "name": "Valencia city",
-        "summary": "about 24 km, around 25 minutes by road in clear traffic. Cercanías C-3 runs from Sant Isidre to the circuit."
+        "summary": "Cercanías C-3 runs from Sant Isidre to the circuit."
       },
       {
         "name": "Cheste",
-        "summary": "the town next to the circuit, about 9 km, around 15 minutes by road in clear traffic."
+        "summary": "the town next to the circuit."
       }
     ]
   },
@@ -38,9 +39,16 @@
       "notice": null,
       "cards": [
         {
-          "id": "nearest-airports",
+          "id": "nearest-airport",
           "title": "Nearest airport",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Valencia Airport (VLC)",
+              "text": "15 km from the circuit, by car or taxi via the A-3. By public transport, take Metrovalencia to Sant Isidre, then Cercanías line C-3."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -114,12 +122,12 @@
         {
           "id": "valencia-city",
           "title": "Valencia city",
-          "body": "about 24 km, around 25 minutes by road in clear traffic. Cercanías C-3 runs from Sant Isidre to the circuit."
+          "body": "Cercanías C-3 runs from Sant Isidre to the circuit."
         },
         {
           "id": "cheste",
           "title": "Cheste",
-          "body": "the town next to the circuit, about 9 km, around 15 minutes by road in clear traffic."
+          "body": "the town next to the circuit."
         }
       ]
     }
@@ -127,22 +135,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at circuit ricardo tormo",
+      "alt": "Getting there at circuit-ricardo-tormo",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "circuit ricardo tormo",
+      "alt": "circuit-ricardo-tormo",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at circuit ricardo tormo",
+      "alt": "Getting around at circuit-ricardo-tormo",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near circuit ricardo tormo",
+      "alt": "Where to stay near circuit-ricardo-tormo",
       "src": null
     }
   ]

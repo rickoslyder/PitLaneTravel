@@ -10,16 +10,18 @@
       {
         "name": "Birmingham-Shuttlesworth International Airport",
         "code": "BHM",
-        "distance": "about 23 km",
-        "note": "(14 miles), around 25 minutes by road in clear traffic. Hire a car, or take a taxi or rideshare.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "about 14 miles (23 km) from the circuit. Hire a car, or take a taxi or rideshare.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Atlanta Hartsfield-Jackson International Airport",
         "code": "ATL",
-        "distance": "about 234 km",
-        "note": "(146 miles), around 2 hours 50 minutes by road in clear traffic. Hire a car and take the I-20.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car and take the I-20.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -30,11 +32,11 @@
     "stayAreas": [
       {
         "name": "Downtown Birmingham",
-        "summary": "city-centre hotels about 28 km, around 30 minutes by road in clear traffic."
+        "summary": "city-centre hotels."
       },
       {
         "name": "Leeds, Alabama",
-        "summary": "the small city next to the circuit, about 9 km, around 15 minutes by road in clear traffic. It's home to the Sunday offsite car park and shuttle."
+        "summary": "the small city next to the circuit. It's home to the Sunday offsite car park and shuttle."
       }
     ]
   },
@@ -48,7 +50,18 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Birmingham-Shuttlesworth International Airport (BHM)",
+              "text": "about 14 miles (23 km) from the circuit. Hire a car, or take a taxi or rideshare."
+            },
+            {
+              "label": "Atlanta Hartsfield-Jackson International Airport (ATL)",
+              "text": "Hire a car and take the I-20."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -114,12 +127,12 @@
         {
           "id": "downtown-birmingham",
           "title": "Downtown Birmingham",
-          "body": "city-centre hotels about 28 km, around 30 minutes by road in clear traffic."
+          "body": "city-centre hotels."
         },
         {
           "id": "leeds-alabama",
           "title": "Leeds, Alabama",
-          "body": "the small city next to the circuit, about 9 km, around 15 minutes by road in clear traffic. It's home to the Sunday offsite car park and shuttle."
+          "body": "the small city next to the circuit. It's home to the Sunday offsite car park and shuttle."
         }
       ]
     }
@@ -127,22 +140,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at barber motorsports park",
+      "alt": "Getting there at barber-motorsports-park",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "barber motorsports park",
+      "alt": "barber-motorsports-park",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at barber motorsports park",
+      "alt": "Getting around at barber-motorsports-park",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near barber motorsports park",
+      "alt": "Where to stay near barber-motorsports-park",
       "src": null
     }
   ]

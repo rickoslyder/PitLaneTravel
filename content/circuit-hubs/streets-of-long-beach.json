@@ -9,16 +9,18 @@
       {
         "name": "Long Beach Airport",
         "code": "LGB",
-        "distance": "about 9 km",
-        "note": "(5 miles), around 15 minutes by road in clear traffic. Take a taxi, rideshare or Long Beach Transit bus.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Take a taxi, rideshare or Long Beach Transit bus.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Los Angeles International",
         "code": "LAX",
-        "distance": "about 36 km",
-        "note": "(23 miles), around 35 minutes by road in clear traffic. Take a car or rideshare, or LA Metro rail on the A Line to Downtown Long Beach.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Take a car or rideshare, or LA Metro rail on the A Line to Downtown Long Beach.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -44,7 +46,18 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Long Beach Airport (LGB)",
+              "text": "Take a taxi, rideshare or Long Beach Transit bus."
+            },
+            {
+              "label": "Los Angeles International (LAX)",
+              "text": "Take a car or rideshare, or LA Metro rail on the A Line to Downtown Long Beach."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -126,22 +139,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at streets of long beach",
+      "alt": "Getting there at streets-of-long-beach",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "streets of long beach",
+      "alt": "streets-of-long-beach",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at streets of long beach",
+      "alt": "Getting around at streets-of-long-beach",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near streets of long beach",
+      "alt": "Where to stay near streets-of-long-beach",
       "src": null
     }
   ]

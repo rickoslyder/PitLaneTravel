@@ -11,22 +11,25 @@
         "name": "Florence Peretola",
         "code": "FLR",
         "distance": "about 35 km",
-        "note": "around 50 minutes by road in clear traffic. Hire a car, or take the tram to Firenze SMN and then a regional train to Borgo San Lorenzo.",
-        "distanceSource": "editorial"
+        "note": "Hire a car, or take the tram to Firenze SMN and then a regional train to Borgo San Lorenzo.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
       },
       {
         "name": "Bologna Guglielmo Marconi",
         "code": "BLQ",
         "distance": "about 80 km",
-        "note": "around 1 hour 15 minutes by road in clear traffic. Hire a car and take the A1 to the Barberino di Mugello exit.",
-        "distanceSource": "editorial"
+        "note": "Hire a car and take the A1 to the Barberino di Mugello exit.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
       },
       {
         "name": "Pisa International",
         "code": "PSA",
         "distance": "about 130 km",
-        "note": "around 1 hour 50 minutes by road in clear traffic. Or take the train to Florence, then a regional train to Borgo San Lorenzo.",
-        "distanceSource": "editorial"
+        "note": "Or take the train to Florence, then a regional train to Borgo San Lorenzo.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -36,15 +39,15 @@
     "stayAreas": [
       {
         "name": "Scarperia",
-        "summary": "the village next to the circuit, about 3 km, around 5 minutes by road in clear traffic. Several car parks are on its streets."
+        "summary": "the village next to the circuit. Several car parks are on its streets."
       },
       {
         "name": "Borgo San Lorenzo",
-        "summary": "about 6 km, around 15 minutes by road in clear traffic. Its station had the extra race-weekend trains from Florence and Faenza in 2026."
+        "summary": "Its station had the extra race-weekend trains from Florence and Faenza in 2026."
       },
       {
         "name": "Florence",
-        "summary": "about 34 km, around 40 minutes by road in clear traffic, with regional trains from Firenze SMN to Borgo San Lorenzo."
+        "summary": "with regional trains from Firenze SMN to Borgo San Lorenzo."
       }
     ]
   },
@@ -58,7 +61,22 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Florence Peretola (FLR)",
+              "text": "about 35 km from the circuit. Hire a car, or take the tram to Firenze SMN and then a regional train to Borgo San Lorenzo."
+            },
+            {
+              "label": "Bologna Guglielmo Marconi (BLQ)",
+              "text": "about 80 km from the circuit. Hire a car and take the A1 to the Barberino di Mugello exit."
+            },
+            {
+              "label": "Pisa International (PSA)",
+              "text": "about 130 km from the circuit. Or take the train to Florence, then a regional train to Borgo San Lorenzo."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -125,17 +143,17 @@
         {
           "id": "scarperia",
           "title": "Scarperia",
-          "body": "the village next to the circuit, about 3 km, around 5 minutes by road in clear traffic. Several car parks are on its streets."
+          "body": "the village next to the circuit. Several car parks are on its streets."
         },
         {
           "id": "borgo-san-lorenzo",
           "title": "Borgo San Lorenzo",
-          "body": "about 6 km, around 15 minutes by road in clear traffic. Its station had the extra race-weekend trains from Florence and Faenza in 2026."
+          "body": "Its station had the extra race-weekend trains from Florence and Faenza in 2026."
         },
         {
           "id": "florence",
           "title": "Florence",
-          "body": "about 34 km, around 40 minutes by road in clear traffic, with regional trains from Firenze SMN to Borgo San Lorenzo."
+          "body": "with regional trains from Firenze SMN to Borgo San Lorenzo."
         }
       ]
     }
@@ -143,22 +161,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at autodromo internazionale del mugello",
+      "alt": "Getting there at autodromo-internazionale-del-mugello",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "autodromo internazionale del mugello",
+      "alt": "autodromo-internazionale-del-mugello",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at autodromo internazionale del mugello",
+      "alt": "Getting around at autodromo-internazionale-del-mugello",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near autodromo internazionale del mugello",
+      "alt": "Where to stay near autodromo-internazionale-del-mugello",
       "src": null
     }
   ]

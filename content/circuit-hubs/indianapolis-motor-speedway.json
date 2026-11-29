@@ -10,16 +10,18 @@
       {
         "name": "Indianapolis International Airport",
         "code": "IND",
-        "distance": "about 22 km",
-        "note": "(13 miles), around 30 minutes by road in clear traffic. Go by car or rideshare, or on Indy 500 day take the official race-day shuttle from the airport lot.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Go by car or rideshare, or on Indy 500 day take the official race-day shuttle from the airport lot.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Chicago O'Hare International",
         "code": "ORD",
-        "distance": "about 323 km",
-        "note": "(200 miles), around 4 hours 20 minutes by road in clear traffic. Hire a car and take the I-65.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car and take the I-65.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -30,11 +32,11 @@
     "stayAreas": [
       {
         "name": "Speedway, Indiana",
-        "summary": "the town around the track, about 2 km, around 5 minutes by road in clear traffic. It's within walking distance."
+        "summary": "the town around the track. It's within walking distance."
       },
       {
         "name": "Downtown Indianapolis",
-        "summary": "about 9 km, around 15 minutes by road in clear traffic. It's home to the official race-day shuttle lot at 402 Kentucky Avenue."
+        "summary": "home to the official race-day shuttle lot at 402 Kentucky Avenue."
       }
     ]
   },
@@ -48,7 +50,18 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow much longer on Indy 500 day.",
+          "intro": null,
+          "items": [
+            {
+              "label": "Indianapolis International Airport (IND)",
+              "text": "Go by car or rideshare, or on Indy 500 day take the official race-day shuttle from the airport lot."
+            },
+            {
+              "label": "Chicago O'Hare International (ORD)",
+              "text": "Hire a car and take the I-65."
+            }
+          ],
+          "body": "Allow much longer on Indy 500 day.",
           "kind": "airports"
         },
         {
@@ -122,12 +135,12 @@
         {
           "id": "speedway-indiana",
           "title": "Speedway, Indiana",
-          "body": "the town around the track, about 2 km, around 5 minutes by road in clear traffic. It's within walking distance."
+          "body": "the town around the track. It's within walking distance."
         },
         {
           "id": "downtown-indianapolis",
           "title": "Downtown Indianapolis",
-          "body": "about 9 km, around 15 minutes by road in clear traffic. It's home to the official race-day shuttle lot at 402 Kentucky Avenue."
+          "body": "home to the official race-day shuttle lot at 402 Kentucky Avenue."
         }
       ]
     }
@@ -135,22 +148,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at indianapolis motor speedway",
+      "alt": "Getting there at indianapolis-motor-speedway",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "indianapolis motor speedway",
+      "alt": "indianapolis-motor-speedway",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at indianapolis motor speedway",
+      "alt": "Getting around at indianapolis-motor-speedway",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near indianapolis motor speedway",
+      "alt": "Where to stay near indianapolis-motor-speedway",
       "src": null
     }
   ]

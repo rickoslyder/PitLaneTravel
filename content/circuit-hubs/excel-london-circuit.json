@@ -11,23 +11,26 @@
       {
         "name": "London City Airport",
         "code": "LCY",
-        "distance": "about 2 km",
-        "note": "around 5 minutes by road in clear traffic. Take the DLR towards Custom House / Prince Regent.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Take the DLR towards Custom House / Prince Regent.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "London Heathrow",
         "code": "LHR",
         "distance": null,
-        "note": "the Elizabeth line runs direct to Custom House. If you drive, it's about 39 km, around 1 hour by road in clear traffic.",
-        "distanceSource": "editorial"
+        "note": "the Elizabeth line runs direct to Custom House.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "London Stansted",
         "code": "STN",
         "distance": null,
-        "note": "take the Stansted Express or another train to Stratford or Liverpool Street, then the Elizabeth line or DLR. If you drive, it's about 58 km, around 1 hour by road in clear traffic.",
-        "distanceSource": "editorial"
+        "note": "take the Stansted Express or another train to Stratford or Liverpool Street, then the Elizabeth line or DLR.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -40,11 +43,11 @@
       },
       {
         "name": "Canary Wharf",
-        "summary": "about 4 km, around 10 minutes by road in clear traffic, two stops from Custom House on the DLR or Elizabeth line."
+        "summary": "two stops from Custom House on the DLR or Elizabeth line."
       },
       {
         "name": "Stratford",
-        "summary": "about 7 km, around 15 minutes by road in clear traffic, an Elizabeth line and DLR hub with direct trains to Custom House."
+        "summary": "an Elizabeth line and DLR hub with direct trains to Custom House."
       }
     ]
   },
@@ -64,6 +67,21 @@
           "id": "nearest-airports",
           "title": "Nearest airports",
           "intro": null,
+          "items": [
+            {
+              "label": "London City Airport (LCY)",
+              "text": "Take the DLR towards Custom House / Prince Regent."
+            },
+            {
+              "label": "London Heathrow (LHR)",
+              "text": "the Elizabeth line runs direct to Custom House."
+            },
+            {
+              "label": "London Stansted (STN)",
+              "text": "take the Stansted Express or another train to Stratford or Liverpool Street, then the Elizabeth line or DLR."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -72,10 +90,12 @@
           "intro": null,
           "items": [
             {
-              "text": "**Custom House** (Elizabeth line and DLR) is about 200 m from the West Entrance."
+              "label": "Custom House",
+              "text": "(Elizabeth line and DLR) is about 200 m from the West Entrance."
             },
             {
-              "text": "**Prince Regent** (DLR) is about 200 m from the East Entrance."
+              "label": "Prince Regent",
+              "text": "(DLR) is about 200 m from the East Entrance."
             },
             {
               "text": "The two stations are about 1 km apart if you walk through the venue. The West and East Entrances are about 600 m apart."
@@ -121,12 +141,12 @@
         {
           "id": "canary-wharf",
           "title": "Canary Wharf",
-          "body": "about 4 km, around 10 minutes by road in clear traffic, two stops from Custom House on the DLR or Elizabeth line."
+          "body": "two stops from Custom House on the DLR or Elizabeth line."
         },
         {
           "id": "stratford",
           "title": "Stratford",
-          "body": "about 7 km, around 15 minutes by road in clear traffic, an Elizabeth line and DLR hub with direct trains to Custom House."
+          "body": "an Elizabeth line and DLR hub with direct trains to Custom House."
         }
       ]
     }
@@ -134,22 +154,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at excel london circuit",
+      "alt": "Getting there at excel-london-circuit",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "excel london circuit",
+      "alt": "excel-london-circuit",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at excel london circuit",
+      "alt": "Getting around at excel-london-circuit",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near excel london circuit",
+      "alt": "Where to stay near excel-london-circuit",
       "src": null
     }
   ]

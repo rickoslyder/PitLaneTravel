@@ -12,23 +12,26 @@
       {
         "name": "Paris-Charles de Gaulle",
         "code": "CDG",
-        "distance": "about 239 km",
-        "note": "around 2 hours 40 minutes by road in clear traffic. Or take a TGV to Le Mans station, then tram T1.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Take a TGV to Le Mans station, then tram T1.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Nantes Atlantique",
         "code": "NTE",
-        "distance": "about 200 km",
-        "note": "around 2 hours 20 minutes by road in clear traffic. Hire a car and take the A11, or go by train through Nantes (Nantes to Le Mans is about 1 hour 20 minutes).",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car and take the A11, or go by train through Nantes (Nantes to Le Mans is about 1 hour 20 minutes).",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Le Mans-Arnage aerodrome",
         "code": null,
         "distance": null,
         "note": "right beside the circuit, for business flights only.",
-        "distanceSource": "editorial"
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -41,7 +44,7 @@
     "stayAreas": [
       {
         "name": "Le Mans city centre",
-        "summary": "the station area, about 6 km, around 10 minutes by road in clear traffic. Tram T1 runs to the Antarès terminus, 200 m from the East Gate."
+        "summary": "the station area. Tram T1 runs to the Antarès terminus, 200 m from the East Gate."
       }
     ]
   },
@@ -55,7 +58,22 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Paris-Charles de Gaulle (CDG)",
+              "text": "Take a TGV to Le Mans station, then tram T1."
+            },
+            {
+              "label": "Nantes Atlantique (NTE)",
+              "text": "Hire a car and take the A11, or go by train through Nantes (Nantes to Le Mans is about 1 hour 20 minutes)."
+            },
+            {
+              "label": "Le Mans-Arnage aerodrome",
+              "text": "right beside the circuit, for business flights only."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -145,7 +163,7 @@
         {
           "id": "le-mans-city-centre",
           "title": "Le Mans city centre",
-          "body": "the station area, about 6 km, around 10 minutes by road in clear traffic. Tram T1 runs to the Antarès terminus, 200 m from the East Gate."
+          "body": "the station area. Tram T1 runs to the Antarès terminus, 200 m from the East Gate."
         }
       ]
     }
@@ -153,22 +171,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at circuit de la sarthe",
+      "alt": "Getting there at circuit-de-la-sarthe",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "circuit de la sarthe",
+      "alt": "circuit-de-la-sarthe",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at circuit de la sarthe",
+      "alt": "Getting around at circuit-de-la-sarthe",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near circuit de la sarthe",
+      "alt": "Where to stay near circuit-de-la-sarthe",
       "src": null
     }
   ]

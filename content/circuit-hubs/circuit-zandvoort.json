@@ -1,0 +1,173 @@
+{
+  "slug": "circuit-zandvoort",
+  "sources": [
+    "https://www.circuitzandvoort.nl/bereikbaarheid/",
+    "https://visitzandvoort.nl/bereikbaarheid/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Amsterdam Airport Schiphol",
+        "code": "AMS",
+        "distance": "about 27 km",
+        "note": "Take the train via Haarlem or Amsterdam to Zandvoort, then walk about 10 minutes.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By train",
+      "By bus",
+      "By road and parking",
+      "Train or bus, then walk"
+    ],
+    "stayAreas": [
+      {
+        "name": "Zandvoort (station area and beach)",
+        "summary": "a 10-minute walk from the station to the circuit."
+      },
+      {
+        "name": "Haarlem",
+        "summary": "about 15 minutes by train to Zandvoort, and bus 81 runs from Haarlem station to the main entrance."
+      },
+      {
+        "name": "Amsterdam (Centraal)",
+        "summary": "about 25 minutes by train to Zandvoort, or bus 80."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Circuit Zandvoort is in the dunes behind the beach at Zandvoort, on the Dutch coast west of Amsterdam. It's a former F1 Dutch Grand Prix venue and still hosts national and international racing. Some events have their own travel advice, so check the event page before you go. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Amsterdam Airport Schiphol (AMS)",
+              "text": "about 27 km from the circuit. Take the train via Haarlem or Amsterdam to Zandvoort, then walk about 10 minutes."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-train",
+          "title": "By train",
+          "intro": "Direct trains run from Amsterdam, Haarlem and The Hague. The circuit is a 10-minute walk from Zandvoort station: turn right towards Van Speijkstraat, go past the petrol station and along Burgemeester van Alphenstraat, and the entrance is on the right after 500 m.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "by-bus",
+          "title": "By bus",
+          "intro": null,
+          "items": [
+            {
+              "label": "Line 80",
+              "text": "direct from Amsterdam and Haarlem Spaarnwoude."
+            },
+            {
+              "label": "Line 81",
+              "text": "stops at Haarlem station and right outside the main entrance."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "by-road-and-parking",
+          "title": "By road and parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "Take the A9 to exit Haarlem-Zuid (N205), then the N201. Or take the A200 / N200."
+            },
+            {
+              "text": "Parking A is the standard visitor car park. It's paid at most events, and when it's full, it's full. Overflow goes to the municipal car parks."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "train-or-bus-then-walk",
+          "title": "Train or bus, then walk",
+          "intro": "The station is a 10-minute walk from the circuit, and bus 81 stops right at the main entrance, so you won't need a car once you're in Zandvoort.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Parking A fills up, so take the train or bus if you can."
+            },
+            {
+              "text": "Check the event's own travel advice, as some events have special arrangements."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "zandvoort-station-area-and-beach",
+          "title": "Zandvoort (station area and beach)",
+          "body": "a 10-minute walk from the station to the circuit."
+        },
+        {
+          "id": "haarlem",
+          "title": "Haarlem",
+          "body": "about 15 minutes by train to Zandvoort, and bus 81 runs from Haarlem station to the main entrance."
+        },
+        {
+          "id": "amsterdam-centraal",
+          "title": "Amsterdam (Centraal)",
+          "body": "about 25 minutes by train to Zandvoort, or bus 80."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at circuit-zandvoort",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "circuit-zandvoort",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at circuit-zandvoort",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near circuit-zandvoort",
+      "src": null
+    }
+  ]
+}

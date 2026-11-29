@@ -1,0 +1,155 @@
+{
+  "slug": "baku-city-circuit",
+  "sources": [
+    "https://www.fia.com/sites/default/files/media_kit_-_azgp_2026_0.pdf",
+    "https://www.airport.az/en/transport/aero-express/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Heydar Aliyev International",
+        "code": "GYD",
+        "distance": "about 23.7 km",
+        "note": "Take the Aero Express bus, which runs 24/7 between the airport and the city centre, to 28 May / Koroğlu metro. Then take the metro to Icheri Sheher or Sahil. Taxis are also available.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Baku Metro",
+      "Metro first"
+    ],
+    "stayAreas": [
+      {
+        "name": "Seaside Boulevard / Sahil",
+        "summary": "around Sahil metro, near the track and the seafront."
+      },
+      {
+        "name": "Old City (Icherisheher)",
+        "summary": "inside and around the walled Old City, next to Icheri Sheher metro."
+      },
+      {
+        "name": "28 May / Central Station",
+        "summary": "around 28 May metro, 700 m from the track. The airport bus ends here."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Baku City Circuit is a street track through the centre of Baku, running past the Old City and along the seafront boulevard. It hosts the F1 Azerbaijan Grand Prix. The details below are from the 2026 race, and race-week bus changes and road closures for 2027 haven't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Heydar Aliyev International (GYD)",
+              "text": "about 23.7 km from the circuit. Take the Aero Express bus, which runs 24/7 between the airport and the city centre, to 28 May / Koroğlu metro. Then take the metro to Icheri Sheher or Sahil. Taxis are also available."
+            }
+          ],
+          "body": "Allow extra time on race days.",
+          "kind": "airports"
+        },
+        {
+          "id": "baku-metro",
+          "title": "Baku Metro",
+          "intro": "The metro runs from 06:00 to midnight, with trains every 1–6 minutes at peak times. Pay with a BakıKart. The closest stations are:",
+          "items": [
+            {
+              "label": "Icheri Sheher",
+              "text": "near the track."
+            },
+            {
+              "label": "Sahil",
+              "text": "near the track."
+            },
+            {
+              "label": "28 May",
+              "text": "700 m from the track."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "metro-first",
+          "title": "Metro first",
+          "intro": "Because the circuit runs through the city centre, the metro is the simplest way to the gates. Icheri Sheher and Sahil put you closest to the track.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Get a BakıKart when you arrive, so you're ready for the metro and the airport bus."
+            },
+            {
+              "text": "The airport bus ends at 28 May, 700 m from the track."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": "The circuit is in the city centre, so hotels near the closest metro stations keep you within easy reach of the track.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "seaside-boulevard-sahil",
+          "title": "Seaside Boulevard / Sahil",
+          "body": "around Sahil metro, near the track and the seafront."
+        },
+        {
+          "id": "old-city-icherisheher",
+          "title": "Old City (Icherisheher)",
+          "body": "inside and around the walled Old City, next to Icheri Sheher metro."
+        },
+        {
+          "id": "28-may-central-station",
+          "title": "28 May / Central Station",
+          "body": "around 28 May metro, 700 m from the track. The airport bus ends here."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at baku-city-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "baku-city-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at baku-city-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near baku-city-circuit",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#azerbaijan-grand-prix"
+}

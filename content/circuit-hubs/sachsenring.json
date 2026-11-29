@@ -13,21 +13,24 @@
         "code": "LEJ",
         "distance": "about 150 km",
         "note": "by the recommended route: the A14 towards Dresden to the Nossen junction, then the A4 towards Eisenach. Hire a car, or take the train to Hohenstein-Ernstthal.",
-        "distanceSource": "editorial"
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
       },
       {
         "name": "Dresden",
         "code": "DRS",
         "distance": "about 95 km",
         "note": "Hire a car and take the A4 towards Eisenach.",
-        "distanceSource": "editorial"
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
       },
       {
         "name": "Prague Václav Havel",
         "code": "PRG",
-        "distance": "about 173 km",
-        "note": "around 2 hours 35 minutes by road in clear traffic, by hire car.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "by hire car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -38,15 +41,15 @@
     "stayAreas": [
       {
         "name": "Hohenstein-Ernstthal",
-        "summary": "the town at the circuit, with the nearest station. It's about 2.2 km, around 3 minutes by road in clear traffic."
+        "summary": "the town at the circuit, with the nearest station."
       },
       {
         "name": "Chemnitz",
-        "summary": "the city to the east, via the A4 and B173. It's about 19 km, around 28 minutes by road in clear traffic."
+        "summary": "the city to the east, via the A4 and B173."
       },
       {
         "name": "Zwickau",
-        "summary": "the city to the south-west, with hotels on the circuit's own accommodation list. It's about 21 km, around 25 minutes by road in clear traffic."
+        "summary": "the city to the south-west, with hotels on the circuit's own accommodation list."
       }
     ]
   },
@@ -60,7 +63,22 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Leipzig/Halle (LEJ)",
+              "text": "about 150 km by the recommended route: the A14 towards Dresden to the Nossen junction, then the A4 towards Eisenach. Hire a car, or take the train to Hohenstein-Ernstthal."
+            },
+            {
+              "label": "Dresden (DRS)",
+              "text": "about 95 km. Hire a car and take the A4 towards Eisenach."
+            },
+            {
+              "label": "Prague Václav Havel (PRG)",
+              "text": "by hire car."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -138,17 +156,17 @@
         {
           "id": "hohenstein-ernstthal",
           "title": "Hohenstein-Ernstthal",
-          "body": "the town at the circuit, with the nearest station. It's about 2.2 km, around 3 minutes by road in clear traffic."
+          "body": "the town at the circuit, with the nearest station."
         },
         {
           "id": "chemnitz",
           "title": "Chemnitz",
-          "body": "the city to the east, via the A4 and B173. It's about 19 km, around 28 minutes by road in clear traffic."
+          "body": "the city to the east, via the A4 and B173."
         },
         {
           "id": "zwickau",
           "title": "Zwickau",
-          "body": "the city to the south-west, with hotels on the circuit's own accommodation list. It's about 21 km, around 25 minutes by road in clear traffic."
+          "body": "the city to the south-west, with hotels on the circuit's own accommodation list."
         }
       ]
     }

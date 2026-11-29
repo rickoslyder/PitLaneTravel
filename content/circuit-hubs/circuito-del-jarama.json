@@ -10,9 +10,10 @@
       {
         "name": "Adolfo Suárez Madrid-Barajas",
         "code": "MAD",
-        "distance": "about 24 km",
-        "note": "around 20 minutes by road in clear traffic by taxi. By public transport, head for the Plaza de Castilla interchange and take bus 171. From Terminals 1–3, take Metro line 8, then line 9. From Terminal 4, take Cercanías C1, then Metro line 10.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "the closest major airport. Take a taxi, or by public transport, head for the Plaza de Castilla interchange and take bus 171. From Terminals 1–3, take Metro line 8, then line 9. From Terminal 4, take Cercanías C1, then Metro line 10.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -24,15 +25,15 @@
     "stayAreas": [
       {
         "name": "North Madrid (Plaza de Castilla / Chamartín)",
-        "summary": "about 25 km, around 25 minutes by road in clear traffic. It's a hub for Metro lines 1, 9 and 10, and buses 171, 193 and 195 leave from Plaza de Castilla."
+        "summary": "a hub for Metro lines 1, 9 and 10, and buses 171, 193 and 195 leave from Plaza de Castilla."
       },
       {
         "name": "Las Tablas (Distrito Telefónica)",
-        "summary": "about 19 km, around 20 minutes by road in clear traffic, on Metro line 10, and the starting point for the free E-Prix shuttle."
+        "summary": "on Metro line 10, and the starting point for the free E-Prix shuttle."
       },
       {
         "name": "San Sebastián de los Reyes and Alcobendas",
-        "summary": "the towns nearest the circuit. Their centres are about 16 km, around 15 minutes by road in clear traffic."
+        "summary": "the towns nearest the circuit. Their centres are."
       }
     ]
   },
@@ -44,9 +45,16 @@
       "notice": null,
       "cards": [
         {
-          "id": "nearest-airports",
+          "id": "nearest-airport",
           "title": "Nearest airport",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Adolfo Suárez Madrid-Barajas (MAD)",
+              "text": "the closest major airport. Take a taxi, or by public transport, head for the Plaza de Castilla interchange and take bus 171. From Terminals 1–3, take Metro line 8, then line 9. From Terminal 4, take Cercanías C1, then Metro line 10."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -126,19 +134,19 @@
       "notice": null,
       "cards": [
         {
-          "id": "north-madrid-plaza-de-castilla-chamart-n",
+          "id": "north-madrid-plaza-de-castilla-chamartin",
           "title": "North Madrid (Plaza de Castilla / Chamartín)",
-          "body": "about 25 km, around 25 minutes by road in clear traffic. It's a hub for Metro lines 1, 9 and 10, and buses 171, 193 and 195 leave from Plaza de Castilla."
+          "body": "a hub for Metro lines 1, 9 and 10, and buses 171, 193 and 195 leave from Plaza de Castilla."
         },
         {
-          "id": "las-tablas-distrito-telef-nica",
+          "id": "las-tablas-distrito-telefonica",
           "title": "Las Tablas (Distrito Telefónica)",
-          "body": "about 19 km, around 20 minutes by road in clear traffic, on Metro line 10, and the starting point for the free E-Prix shuttle."
+          "body": "on Metro line 10, and the starting point for the free E-Prix shuttle."
         },
         {
-          "id": "san-sebasti-n-de-los-reyes-and-alcobendas",
+          "id": "san-sebastian-de-los-reyes-and-alcobendas",
           "title": "San Sebastián de los Reyes and Alcobendas",
-          "body": "the towns nearest the circuit. Their centres are about 16 km, around 15 minutes by road in clear traffic."
+          "body": "the towns nearest the circuit. Their centres are."
         }
       ]
     }
@@ -146,22 +154,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at circuito del jarama",
+      "alt": "Getting there at circuito-del-jarama",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "circuito del jarama",
+      "alt": "circuito-del-jarama",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at circuito del jarama",
+      "alt": "Getting around at circuito-del-jarama",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near circuito del jarama",
+      "alt": "Where to stay near circuito-del-jarama",
       "src": null
     }
   ]

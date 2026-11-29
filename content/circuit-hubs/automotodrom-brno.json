@@ -10,23 +10,26 @@
       {
         "name": "Brno-Tuřany Airport",
         "code": "BRQ",
-        "distance": "about 27 km",
-        "note": "around 30 minutes by road in clear traffic. Take a taxi, or the airport bus to Brno main station, then tram 8 and the free shuttle C.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Take a taxi, or the airport bus to Brno main station, then tram 8 and the free shuttle C.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Vienna International Airport",
         "code": "VIE",
-        "distance": "about 159 km",
-        "note": "around 2 hours by road in clear traffic. Hire a car, or take a coach or train to Brno.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car, or take a coach or train to Brno.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Prague Václav Havel Airport",
         "code": "PRG",
-        "distance": "about 212 km",
-        "note": "around 2 hours 20 minutes by road in clear traffic. Hire a car and take the D1, or take the train to Brno.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car and take the D1, or take the train to Brno.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -39,11 +42,11 @@
     "stayAreas": [
       {
         "name": "Brno city centre",
-        "summary": "about 21 km, around 20 minutes by road in clear traffic. Take tram 8, P6 or P8 to Nemocnice Bohunice, then the free shuttle C."
+        "summary": "Take tram 8, P6 or P8 to Nemocnice Bohunice, then the free shuttle C."
       },
       {
         "name": "Žebětín, Popůvky and Troubsko",
-        "summary": "villages next to the circuit, about 5 km, around 10 minutes by road in clear traffic. It's served by the free circular Route Z."
+        "summary": "villages next to the circuit. It's served by the free circular Route Z."
       }
     ]
   },
@@ -57,7 +60,22 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Brno-Tuřany Airport (BRQ)",
+              "text": "Take a taxi, or the airport bus to Brno main station, then tram 8 and the free shuttle C."
+            },
+            {
+              "label": "Vienna International Airport (VIE)",
+              "text": "Hire a car, or take a coach or train to Brno."
+            },
+            {
+              "label": "Prague Václav Havel Airport (PRG)",
+              "text": "Hire a car and take the D1, or take the train to Brno."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -128,12 +146,12 @@
         {
           "id": "brno-city-centre",
           "title": "Brno city centre",
-          "body": "about 21 km, around 20 minutes by road in clear traffic. Take tram 8, P6 or P8 to Nemocnice Bohunice, then the free shuttle C."
+          "body": "Take tram 8, P6 or P8 to Nemocnice Bohunice, then the free shuttle C."
         },
         {
-          "id": "eb-t-n-pop-vky-and-troubsko",
+          "id": "zebetin-popuvky-and-troubsko",
           "title": "Žebětín, Popůvky and Troubsko",
-          "body": "villages next to the circuit, about 5 km, around 10 minutes by road in clear traffic. It's served by the free circular Route Z."
+          "body": "villages next to the circuit. It's served by the free circular Route Z."
         }
       ]
     }
@@ -141,22 +159,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at automotodrom brno",
+      "alt": "Getting there at automotodrom-brno",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "automotodrom brno",
+      "alt": "automotodrom-brno",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at automotodrom brno",
+      "alt": "Getting around at automotodrom-brno",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near automotodrom brno",
+      "alt": "Where to stay near automotodrom-brno",
       "src": null
     }
   ]

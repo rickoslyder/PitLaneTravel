@@ -13,15 +13,17 @@
         "name": "Budapest Ferenc Liszt International Airport",
         "code": "BUD",
         "distance": "120 km",
-        "note": "around 1 hour 25 minutes by road in clear traffic. Hire a car and take the M7, or take the train from Budapest-Kelenföld to Csajág and the free shuttle.",
-        "distanceSource": "editorial"
+        "note": "Hire a car and take the M7, or take the train from Budapest-Kelenföld to Csajág and the free shuttle.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
       },
       {
         "name": "Vienna International Airport",
         "code": "VIE",
         "distance": "203 km",
-        "note": "around 2 hours 50 minutes by road in clear traffic, by hire car.",
-        "distanceSource": "editorial"
+        "note": "by hire car.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -34,15 +36,15 @@
     "stayAreas": [
       {
         "name": "Siófok, on the south shore",
-        "summary": "about 24 km, around 20 minutes by road in clear traffic. There's the free race-day transfer from the station."
+        "summary": "There's the free race-day transfer from the station."
       },
       {
         "name": "Balatonfüred and Balatonalmádi, on the north shore",
-        "summary": "about 36 km, around 40 minutes by road in clear traffic. Katica InterRégió trains run to Csajág for the free shuttle."
+        "summary": "Katica InterRégió trains run to Csajág for the free shuttle."
       },
       {
         "name": "Budapest",
-        "summary": "97 km away, around 1 hour 5 minutes by road in clear traffic. There's the MotoGP Express from Kelenföld on Saturday and Sunday."
+        "summary": "97 km away. There's the MotoGP Express from Kelenföld on Saturday and Sunday."
       }
     ]
   },
@@ -61,7 +63,18 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Budapest Ferenc Liszt International Airport (BUD)",
+              "text": "120 km from the circuit. Hire a car and take the M7, or take the train from Budapest-Kelenföld to Csajág and the free shuttle."
+            },
+            {
+              "label": "Vienna International Airport (VIE)",
+              "text": "203 km from the circuit, by hire car."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -103,14 +116,14 @@
       "notice": null,
       "cards": [
         {
-          "id": "shuttle-from-csaj-g-station",
+          "id": "shuttle-from-csajag-station",
           "title": "Shuttle from Csajág station",
           "intro": "Free electric shuttle buses run from Csajág station to the circuit's G sector. The ride takes about 15 to 20 minutes.",
           "items": null,
           "body": null
         },
         {
-          "id": "transfer-from-si-fok",
+          "id": "transfer-from-siofok",
           "title": "Transfer from Siófok",
           "intro": "A free transfer bus for ticket holders left Siófok station three times a day, at 08:15, 10:15 and 12:15.",
           "items": null,
@@ -146,19 +159,19 @@
       "notice": null,
       "cards": [
         {
-          "id": "si-fok-on-the-south-shore",
+          "id": "siofok-on-the-south-shore",
           "title": "Siófok, on the south shore",
-          "body": "about 24 km, around 20 minutes by road in clear traffic. There's the free race-day transfer from the station."
+          "body": "There's the free race-day transfer from the station."
         },
         {
-          "id": "balatonf-red-and-balatonalm-di-on-the-north-shore",
+          "id": "balatonfured-and-balatonalmadi-on-the-north-shore",
           "title": "Balatonfüred and Balatonalmádi, on the north shore",
-          "body": "about 36 km, around 40 minutes by road in clear traffic. Katica InterRégió trains run to Csajág for the free shuttle."
+          "body": "Katica InterRégió trains run to Csajág for the free shuttle."
         },
         {
           "id": "budapest",
           "title": "Budapest",
-          "body": "97 km away, around 1 hour 5 minutes by road in clear traffic. There's the MotoGP Express from Kelenföld on Saturday and Sunday."
+          "body": "97 km away. There's the MotoGP Express from Kelenföld on Saturday and Sunday."
         }
       ]
     }
@@ -166,22 +179,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at balaton park circuit",
+      "alt": "Getting there at balaton-park-circuit",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "balaton park circuit",
+      "alt": "balaton-park-circuit",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at balaton park circuit",
+      "alt": "Getting around at balaton-park-circuit",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near balaton park circuit",
+      "alt": "Where to stay near balaton-park-circuit",
       "src": null
     }
   ]

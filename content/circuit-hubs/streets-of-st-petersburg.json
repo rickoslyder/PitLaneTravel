@@ -10,16 +10,18 @@
       {
         "name": "St. Pete–Clearwater International",
         "code": "PIE",
-        "distance": "about 22 km",
-        "note": "(13 miles), around 20 minutes by road in clear traffic. Hire a car, or take a taxi or rideshare.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car, or take a taxi or rideshare.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Tampa International",
         "code": "TPA",
-        "distance": "about 36 km",
-        "note": "(22 miles), around 30 minutes by road in clear traffic. Hire a car, or take a taxi or rideshare.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car, or take a taxi or rideshare.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -35,7 +37,7 @@
       },
       {
         "name": "St. Pete Beach",
-        "summary": "about 17 km, around 20 minutes by road in clear traffic. The SunRunner runs between the beach and downtown every 15 minutes at peak times."
+        "summary": "The SunRunner runs between the beach and downtown every 15 minutes at peak times."
       }
     ]
   },
@@ -49,7 +51,18 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "St. Pete–Clearwater International (PIE)",
+              "text": "Hire a car, or take a taxi or rideshare."
+            },
+            {
+              "label": "Tampa International (TPA)",
+              "text": "Hire a car, or take a taxi or rideshare."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -131,7 +144,7 @@
         {
           "id": "st-pete-beach",
           "title": "St. Pete Beach",
-          "body": "about 17 km, around 20 minutes by road in clear traffic. The SunRunner runs between the beach and downtown every 15 minutes at peak times."
+          "body": "The SunRunner runs between the beach and downtown every 15 minutes at peak times."
         }
       ]
     }
@@ -139,22 +152,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at streets of st petersburg",
+      "alt": "Getting there at streets-of-st-petersburg",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "streets of st petersburg",
+      "alt": "streets-of-st-petersburg",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at streets of st petersburg",
+      "alt": "Getting around at streets-of-st-petersburg",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near streets of st petersburg",
+      "alt": "Where to stay near streets-of-st-petersburg",
       "src": null
     }
   ]

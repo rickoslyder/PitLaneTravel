@@ -1,0 +1,158 @@
+{
+  "slug": "las-vegas-strip-circuit",
+  "sources": [
+    "https://www.f1lasvegasgp.com/a-z-guide/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Harry Reid International",
+        "code": "LAS",
+        "distance": "about 5 km",
+        "note": "Take a taxi or rideshare, and allow much longer for race-week road closures.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Parking and roads",
+      "Walk from your hotel",
+      "Las Vegas Monorail",
+      "Rideshare"
+    ],
+    "stayAreas": [
+      {
+        "name": "Park MGM / south-central Strip",
+        "summary": "an official rideshare point."
+      },
+      {
+        "name": "Paradise Road (Virgin Hotels / Hughes Center)",
+        "summary": "official rideshare points east of the circuit."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Las Vegas Strip Circuit runs along the Las Vegas Strip and nearby streets. It hosts the F1 Las Vegas Grand Prix. The details below are from the November 2026 race, and the 2027 race-week plan hasn't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Harry Reid International (LAS)",
+              "text": "about 5 km from the circuit. Take a taxi or rideshare, and allow much longer for race-week road closures."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "parking-and-roads",
+          "title": "Parking and roads",
+          "intro": null,
+          "items": [
+            {
+              "text": "There's no event parking, and parking around and inside the circuit is limited."
+            },
+            {
+              "text": "No camping, overnight parking or tailgating."
+            },
+            {
+              "text": "Clark County closes roads throughout race week."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "walk-from-your-hotel",
+          "title": "Walk from your hotel",
+          "intro": "Because of the road closures, the organiser encourages walking from nearby hotels. The F1 Las Vegas app shows the best walking route to each zone.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "las-vegas-monorail",
+          "title": "Las Vegas Monorail",
+          "intro": "In 2026 the Monorail ran non-stop, 24 hours a day, from 07:00 on Tuesday 17 November to 03:00 on Monday 23 November, with discounted tickets in advance. The organiser recommends it for getting from outside the event to sections inside the circuit.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "rideshare",
+          "title": "Rideshare",
+          "intro": "Designated pick-up and drop-off points are at Virgin Hotels Las Vegas, the (Howard) Hughes Center, Tuscany and Park MGM. Use the one closest to your zone.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Check your zone's walking route in the F1 Las Vegas app before you leave the hotel."
+            },
+            {
+              "text": "Buy Monorail tickets in advance for the discount."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "park-mgm-south-central-strip",
+          "title": "Park MGM / south-central Strip",
+          "body": "an official rideshare point."
+        },
+        {
+          "id": "paradise-road-virgin-hotels-hughes-center",
+          "title": "Paradise Road (Virgin Hotels / Hughes Center)",
+          "body": "official rideshare points east of the circuit."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at las-vegas-strip-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "las-vegas-strip-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at las-vegas-strip-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near las-vegas-strip-circuit",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#las-vegas-grand-prix"
+}

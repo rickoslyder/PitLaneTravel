@@ -10,16 +10,18 @@
       {
         "name": "Phoenix Sky Harbor International",
         "code": "PHX",
-        "distance": "about 41 km",
-        "note": "(26 miles), around 40 minutes by road in clear traffic. Hire a car or take a rideshare along the I-10 West to Exit 131 (Avondale Blvd), then head south for about 6 miles.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car or take a rideshare along the I-10 West to Exit 131 (Avondale Blvd), then head south for about 6 miles.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Phoenix-Mesa Gateway",
         "code": "AZA",
-        "distance": "about 78 km",
-        "note": "(48 miles), around 1 hour 10 minutes by road in clear traffic, by hire car.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "by hire car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -30,11 +32,11 @@
     "stayAreas": [
       {
         "name": "Avondale and Goodyear",
-        "summary": "the West Valley cities next to the track, around I-10 Exit 131, about 13 km, around 20 minutes by road in clear traffic."
+        "summary": "the West Valley cities next to the track, around I-10 Exit 131."
       },
       {
         "name": "Downtown Phoenix",
-        "summary": "about 34 km, around 35 minutes by road in clear traffic, along the I-10 West."
+        "summary": "along the I-10 West."
       }
     ]
   },
@@ -48,7 +50,18 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Phoenix Sky Harbor International (PHX)",
+              "text": "Hire a car or take a rideshare along the I-10 West to Exit 131 (Avondale Blvd), then head south for about 6 miles."
+            },
+            {
+              "label": "Phoenix-Mesa Gateway (AZA)",
+              "text": "by hire car."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -115,12 +128,12 @@
         {
           "id": "avondale-and-goodyear",
           "title": "Avondale and Goodyear",
-          "body": "the West Valley cities next to the track, around I-10 Exit 131, about 13 km, around 20 minutes by road in clear traffic."
+          "body": "the West Valley cities next to the track, around I-10 Exit 131."
         },
         {
           "id": "downtown-phoenix",
           "title": "Downtown Phoenix",
-          "body": "about 34 km, around 35 minutes by road in clear traffic, along the I-10 West."
+          "body": "along the I-10 West."
         }
       ]
     }
@@ -128,22 +141,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at phoenix raceway",
+      "alt": "Getting there at phoenix-raceway",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "phoenix raceway",
+      "alt": "phoenix-raceway",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at phoenix raceway",
+      "alt": "Getting around at phoenix-raceway",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near phoenix raceway",
+      "alt": "Where to stay near phoenix-raceway",
       "src": null
     }
   ]

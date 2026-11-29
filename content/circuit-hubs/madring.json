@@ -1,0 +1,173 @@
+{
+  "slug": "madring",
+  "sources": [
+    "https://www.madring.com/en/how-to-get-there"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Adolfo Suárez Madrid-Barajas",
+        "code": "MAD",
+        "distance": null,
+        "note": "Take Metro Line 8 to Feria de Madrid (MADRING South), Cercanías C-1 (Airport T4 – Chamartín) to Valdebebas (MADRING North), or a taxi.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Metro",
+      "Cercanías",
+      "No parking",
+      "Buses and shuttles"
+    ],
+    "stayAreas": [
+      {
+        "name": "Chamartín",
+        "summary": "Cercanías C-1 runs to Valdebebas for MADRING North."
+      },
+      {
+        "name": "Plaza de Castilla",
+        "summary": "an event shuttle bus starts here."
+      },
+      {
+        "name": "Avenida de América",
+        "summary": "an event shuttle bus starts here."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Madring is a new street and road circuit around the IFEMA exhibition centre in north-east Madrid, close to Barajas airport. It hosts the F1 Spanish Grand Prix. There's no parking on site, so plan on public transport. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Adolfo Suárez Madrid-Barajas (MAD)",
+              "text": "Take Metro Line 8 to Feria de Madrid (MADRING South), Cercanías C-1 (Airport T4 – Chamartín) to Valdebebas (MADRING North), or a taxi."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "metro",
+          "title": "Metro",
+          "intro": null,
+          "items": [
+            {
+              "label": "Line 8",
+              "text": "Feria de Madrid (IFEMA) and Mar de Cristal."
+            },
+            {
+              "label": "Line 4",
+              "text": "Canillas, Mar de Cristal and San Lorenzo."
+            }
+          ],
+          "body": "Check which station is closest to your gate."
+        },
+        {
+          "id": "cercanias",
+          "title": "Cercanías",
+          "intro": "Line C-1 (Airport T4 – Chamartín – Clara Campoamor) runs to Valdebebas for MADRING North. Line C-2 also serves the area.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "no-parking",
+          "title": "No parking",
+          "intro": "There's no parking on site, apart from spaces for people with reduced mobility (see the circuit's accessibility page). Taxis and private hire cars are available.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "buses-and-shuttles",
+          "title": "Buses and shuttles",
+          "intro": null,
+          "items": [
+            {
+              "text": "EMT buses 73, SE709, 122, 828 and 112 run to the IFEMA main entrance."
+            },
+            {
+              "text": "Event shuttle buses run from Plaza de Castilla, Canillejas, Avenida de América and the Metropolitano stadium."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Check whether your gate is on the MADRING North or South side before you pick a station."
+            },
+            {
+              "text": "Don't drive. There's no public parking."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "chamartin",
+          "title": "Chamartín",
+          "body": "Cercanías C-1 runs to Valdebebas for MADRING North."
+        },
+        {
+          "id": "plaza-de-castilla",
+          "title": "Plaza de Castilla",
+          "body": "an event shuttle bus starts here."
+        },
+        {
+          "id": "avenida-de-america",
+          "title": "Avenida de América",
+          "body": "an event shuttle bus starts here."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at madring",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "madring",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at madring",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near madring",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#spanish-grand-prix"
+}

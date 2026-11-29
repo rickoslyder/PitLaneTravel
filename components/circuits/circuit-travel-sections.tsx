@@ -15,6 +15,42 @@ import type {
 
 const LINK = "underline underline-offset-4"
 
+const BODY_PHOTO_SIZES = "(min-width: 720px) 672px, 100vw"
+
+function CatalogPhoto({ photo }: { photo: CircuitHub["gettingTherePhoto"] }) {
+  if (!photo) return null
+  return (
+    <figure className="max-w-reading min-w-0">
+      {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files with their own srcset */}
+      <img
+        src={photo.src}
+        srcSet={photo.srcSet}
+        sizes={BODY_PHOTO_SIZES}
+        width={photo.width}
+        height={photo.height}
+        alt={photo.alt}
+        loading="lazy"
+        decoding="async"
+        className="h-auto w-full rounded-lg"
+      />
+      <figcaption className="text-muted-foreground text-small break-words pt-1">
+        <span dangerouslySetInnerHTML={{ __html: photo.creditHtml }} />
+      </figcaption>
+    </figure>
+  )
+}
+
+function SectionImage({
+  slot,
+  fallback
+}: {
+  slot: CircuitTravelImageSlot | undefined
+  fallback: CircuitHub["gettingTherePhoto"]
+}) {
+  if (slot?.src) return <SlotImage slot={slot} />
+  return <CatalogPhoto photo={fallback} />
+}
+
 function SectionFrame({
   id,
   children
@@ -160,9 +196,15 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
         return (
           <SectionFrame key={section.id} id={id}>
             {section.id === "getting-there" ? (
-              <SlotImage slot={slot("getting-there") ?? slot("overview")} />
+              <SectionImage
+                slot={slot("getting-there") ?? slot("overview")}
+                fallback={hub.gettingTherePhoto ?? hub.overviewPhoto}
+              />
             ) : (
-              <SlotImage slot={slot(imageId as CircuitTravelImageSlot["id"])} />
+              <SectionImage
+                slot={slot(imageId as CircuitTravelImageSlot["id"])}
+                fallback={null}
+              />
             )}
             {section.intro ? (
               <p className="max-w-[70ch]">{section.intro}</p>

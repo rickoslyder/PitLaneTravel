@@ -1,0 +1,148 @@
+{
+  "slug": "suzuka-international-racing-course",
+  "sources": [
+    "https://www.suzukacircuit.jp/eng/f1/access/",
+    "https://www.suzukacircuit.jp/eng/f1/access/bus/shiroko.html"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Chubu Centrair International",
+        "code": "NGO",
+        "distance": "about 77 km",
+        "note": "Take the train via Nagoya and the Kintetsu line to Shiroko, then the shuttle bus.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By train",
+      "Shuttle bus from Kintetsu Shiroko",
+      "Reserved direct shuttle (Friday)"
+    ],
+    "stayAreas": [
+      {
+        "name": "Shiroko (Suzuka City)",
+        "summary": "the shuttle bus starts at Kintetsu Shiroko Station."
+      },
+      {
+        "name": "Nagoya",
+        "summary": "Kintetsu Limited Express towards Shiroko."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Suzuka Circuit is in Suzuka, Mie Prefecture, south-west of Nagoya. It hosts the F1 Japanese Grand Prix. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Chubu Centrair International (NGO)",
+              "text": "about 77 km from the circuit. Take the train via Nagoya and the Kintetsu line to Shiroko, then the shuttle bus."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-train",
+          "title": "By train",
+          "intro": null,
+          "items": [
+            {
+              "text": "Kintetsu Limited Express trains run from Nagoya and from Osaka and Kyoto towards Kintetsu Shiroko Station."
+            },
+            {
+              "text": "Avoid Ise Railway's Suzuka Circuit Ino Station. Waits there are expected to be over 3 hours, and the circuit strongly recommends using other stations."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "shuttle-bus-from-kintetsu-shiroko",
+          "title": "Shuttle bus from Kintetsu Shiroko",
+          "intro": "A shuttle bus runs from Kintetsu Shiroko Station to the circuit, with no reservation needed. A walking route also links Shiroko, Hiratacho Station and the circuit.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "reserved-direct-shuttle-friday",
+          "title": "Reserved direct shuttle (Friday)",
+          "intro": "On Friday 9 April 2027 only, a reserved-seat chartered bus runs from Kintetsu Shiroko East Exit to the circuit car park. It costs ¥2,500 return, with departures every 30 minutes from 07:30 to 10:30. It needs at least 20 bookings to run, and is operated by JTB.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Go via Kintetsu Shiroko, not Suzuka Circuit Ino."
+            },
+            {
+              "text": "Book the Friday reserved shuttle if you want a set departure time."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "shiroko-suzuka-city",
+          "title": "Shiroko (Suzuka City)",
+          "body": "the shuttle bus starts at Kintetsu Shiroko Station."
+        },
+        {
+          "id": "nagoya",
+          "title": "Nagoya",
+          "body": "Kintetsu Limited Express towards Shiroko."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at suzuka-international-racing-course",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "suzuka-international-racing-course",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at suzuka-international-racing-course",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near suzuka-international-racing-course",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#japanese-grand-prix"
+}

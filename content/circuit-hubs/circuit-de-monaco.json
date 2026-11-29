@@ -1,0 +1,170 @@
+{
+  "slug": "circuit-de-monaco",
+  "sources": [
+    "https://acm.mc/en/epreuves/formula-1-grand-prix-de-monaco/useful-infos/come-to-the-formula-1-grand-prix-de-monaco/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Nice Côte d'Azur",
+        "code": "NCE",
+        "distance": null,
+        "note": "Take the Line 80 LER express bus (Nice Airport – Monaco – Menton, €20.50), or the train from Nice.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By train",
+      "By bus",
+      "Parking",
+      "Trains along the coast"
+    ],
+    "stayAreas": [
+      {
+        "name": "Nice (Nice-Ville station)",
+        "summary": "about 30 minutes by train, every 15 minutes, or bus 600."
+      },
+      {
+        "name": "Menton",
+        "summary": "11 minutes by train, or bus 600."
+      },
+      {
+        "name": "Ventimiglia (Italy)",
+        "summary": "about 30 minutes by train, every 15 minutes."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Circuit de Monaco runs through the streets of Monte-Carlo and La Condamine, around the harbour. It hosts the F1 Monaco Grand Prix and the Monaco E-Prix. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Nice Côte d'Azur (NCE)",
+              "text": "Take the Line 80 LER express bus (Nice Airport – Monaco – Menton, €20.50), or the train from Nice."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-train",
+          "title": "By train",
+          "intro": "ZOU! regional trains take about 30 minutes from Nice and from Ventimiglia, with trains every 15 minutes, and 11 minutes from Menton. A ZOU! ticket is valid for its journey on any train that day.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "by-bus",
+          "title": "By bus",
+          "intro": null,
+          "items": [
+            {
+              "label": "Line 600",
+              "text": "Menton – Monaco – Nice, every 15–20 minutes. Line 601 runs at night."
+            },
+            {
+              "label": "Line 602",
+              "text": "Nice Vauban – Monaco (Tourism Office), about every 2 hours, Monday to Saturday."
+            },
+            {
+              "label": "Line 80 LER",
+              "text": "Nice Airport – Menton via Monaco, €20.50."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": "On 2027 event days, the Salines / Saint Antoine car park costs a flat €10, with a free shuttle to the circuit.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "trains-along-the-coast",
+          "title": "Trains along the coast",
+          "intro": "Trains link Monaco with Nice and Ventimiglia every 15 minutes, and Menton is 11 minutes away. Your ZOU! ticket is valid for its journey on any train that day, so you can head back whenever you're ready.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Buy a ZOU! ticket for the day and take any train back."
+            },
+            {
+              "text": "If you do drive, use the Salines / Saint Antoine car park and its free shuttle."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "nice-nice-ville-station",
+          "title": "Nice (Nice-Ville station)",
+          "body": "about 30 minutes by train, every 15 minutes, or bus 600."
+        },
+        {
+          "id": "menton",
+          "title": "Menton",
+          "body": "11 minutes by train, or bus 600."
+        },
+        {
+          "id": "ventimiglia-italy",
+          "title": "Ventimiglia (Italy)",
+          "body": "about 30 minutes by train, every 15 minutes."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at circuit-de-monaco",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "circuit-de-monaco",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at circuit-de-monaco",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near circuit-de-monaco",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#monaco-grand-prix"
+}

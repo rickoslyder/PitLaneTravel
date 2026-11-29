@@ -12,9 +12,10 @@
       {
         "name": "Kansas City International",
         "code": "MCI",
-        "distance": "about 38 km",
-        "note": "(24 miles), around 33 minutes by road in clear traffic. Hire a car, or take a taxi or rideshare.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car, or take a taxi or rideshare.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -28,15 +29,15 @@
     "stayAreas": [
       {
         "name": "Village West and Legends (Kansas City, KS)",
-        "summary": "the speedway's own district, about 2.7 km (1.7 miles), around 7 minutes by road in clear traffic. Hotel shuttles and rideshare use the Transportation Plaza near Gate C."
+        "summary": "the speedway's own district. Hotel shuttles and rideshare use the Transportation Plaza near Gate C."
       },
       {
         "name": "Downtown Kansas City, Kansas",
-        "summary": "about 22 km (14 miles), around 20 minutes by road in clear traffic. A car or rideshare is the practical way to the race."
+        "summary": "A car or rideshare is the practical way to the race."
       },
       {
         "name": "Downtown Kansas City, Missouri (Power & Light)",
-        "summary": "about 25 km (15 miles), around 25 minutes by road in clear traffic."
+        "summary": "the largest hotel base in the area."
       }
     ]
   },
@@ -48,9 +49,16 @@
       "notice": null,
       "cards": [
         {
-          "id": "nearest-airports",
+          "id": "nearest-airport",
           "title": "Nearest airport",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Kansas City International (MCI)",
+              "text": "Hire a car, or take a taxi or rideshare."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -159,17 +167,17 @@
         {
           "id": "village-west-and-legends-kansas-city-ks",
           "title": "Village West and Legends (Kansas City, KS)",
-          "body": "the speedway's own district, about 2.7 km (1.7 miles), around 7 minutes by road in clear traffic. Hotel shuttles and rideshare use the Transportation Plaza near Gate C."
+          "body": "the speedway's own district. Hotel shuttles and rideshare use the Transportation Plaza near Gate C."
         },
         {
           "id": "downtown-kansas-city-kansas",
           "title": "Downtown Kansas City, Kansas",
-          "body": "about 22 km (14 miles), around 20 minutes by road in clear traffic. A car or rideshare is the practical way to the race."
+          "body": "A car or rideshare is the practical way to the race."
         },
         {
           "id": "downtown-kansas-city-missouri-power-light",
           "title": "Downtown Kansas City, Missouri (Power & Light)",
-          "body": "about 25 km (15 miles), around 25 minutes by road in clear traffic."
+          "body": "the largest hotel base in the area."
         }
       ]
     }
@@ -177,22 +185,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at kansas speedway",
+      "alt": "Getting there at kansas-speedway",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "kansas speedway",
+      "alt": "kansas-speedway",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at kansas speedway",
+      "alt": "Getting around at kansas-speedway",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near kansas speedway",
+      "alt": "Where to stay near kansas-speedway",
       "src": null
     }
   ]

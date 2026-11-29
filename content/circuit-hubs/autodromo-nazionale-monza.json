@@ -1,0 +1,230 @@
+{
+  "slug": "autodromo-nazionale-monza",
+  "sources": [
+    "https://www.monzanet.it/en/how-to-reach-us/",
+    "https://www.trenord.it/fileadmin/contenuti/TRENORD/3-News/Trenord_Informa/Comunicati_stampa/2026/Trenord_260828_CS_GP_Monza_2026.pdf"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Milan Linate",
+        "code": "LIN",
+        "distance": "25 km",
+        "note": "Take the Starfly shuttle to Milano Centrale (every 30 minutes), then a train to Monza, or the Alimonza minibus to Monza.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Milan Bergamo Orio al Serio",
+        "code": "BGY",
+        "distance": "40 km",
+        "note": "Take the shuttle to Milano Centrale. The Alimonza minibus runs for groups of 6 or more.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Milan Malpensa",
+        "code": "MXP",
+        "distance": "about 50 km",
+        "note": "Take the Malpensa Express to Milano Cadorna, then continue to Monza, or the Alimonza minibus.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By train",
+      "By road",
+      "Race-weekend trains",
+      "Train and shuttle tickets"
+    ],
+    "stayAreas": [
+      {
+        "name": "Monza centre / station",
+        "summary": "extra trains from Milano Centrale, the Navetta Nera shuttle to Gate G, and buses 204 and 221 to entrances A and B."
+      },
+      {
+        "name": "Biassono / Lesmo",
+        "summary": "the village next to the park, at the closest station."
+      },
+      {
+        "name": "Milan, Porta Garibaldi / Isola",
+        "summary": "S7 and race-day direct trains to Biassono-Lesmo Parco."
+      },
+      {
+        "name": "Milan, Centrale",
+        "summary": "extra race-weekend trains to Monza, and the Starfly shuttle from Linate arrives here."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Autodromo Nazionale Monza is inside Monza Park, north-east of Milan. It hosts the F1 Italian Grand Prix. The train details below are from the September 2026 race, and the 2027 arrangements haven't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Milan Linate (LIN)",
+              "text": "25 km from the circuit. Take the Starfly shuttle to Milano Centrale (every 30 minutes), then a train to Monza, or the Alimonza minibus to Monza."
+            },
+            {
+              "label": "Milan Bergamo Orio al Serio (BGY)",
+              "text": "40 km from the circuit. Take the shuttle to Milano Centrale. The Alimonza minibus runs for groups of 6 or more."
+            },
+            {
+              "label": "Milan Malpensa (MXP)",
+              "text": "about 50 km from the circuit. Take the Malpensa Express to Milano Cadorna, then continue to Monza, or the Alimonza minibus."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-train",
+          "title": "By train",
+          "intro": null,
+          "items": [
+            {
+              "text": "Monza station is about 6.6 km from the circuit. From there, bus 204 runs from Corso Milano to Vedano (Porta Vedano, entrance A), and bus 221 runs to Biassono (Porta S. Maria delle Selve, entrance B)."
+            },
+            {
+              "text": "You can also take Metro M1 to Sesto 1º Maggio, then bus Z221 to Biassono-Vedano."
+            },
+            {
+              "text": "Biassono-Lesmo Parco is the closest station to the circuit."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "text": "Approach via Rondò dei Pini / Villa Reale for Porta Vedano."
+            },
+            {
+              "text": "From the A4, take the Agrate exit for Porta Villasanta, San Giorgio and Lesmo."
+            },
+            {
+              "text": "Taxis and NCC hire cars use dedicated vehicle gates. Monza taxi: 039 36379."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "race-weekend-trains",
+          "title": "Race-weekend trains",
+          "intro": "In 2026, Trenord added:",
+          "items": [
+            {
+              "text": "8 extra trains between Milano Centrale and Monza on Saturday and Sunday."
+            },
+            {
+              "text": "Later S7 trains between Milano Porta Garibaldi and Biassono-Lesmo Parco, running until 22:30."
+            },
+            {
+              "text": "21 direct non-stop trains from Porta Garibaldi to Biassono-Lesmo Parco on race day, with a €5 special ticket."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "train-and-shuttle-tickets",
+          "title": "Train and shuttle tickets",
+          "intro": null,
+          "items": [
+            {
+              "label": "Treno+Navetta Nera",
+              "text": "€10 return from any Milan station to Monza, plus the Linea Nera shuttle bus to Gate G."
+            },
+            {
+              "label": "GP Monza Trenord Day Pass",
+              "text": "€13 from anywhere in Lombardy to Monza or Biassono-Lesmo."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "On race day, the direct trains from Porta Garibaldi to Biassono-Lesmo Parco take you closest to the circuit."
+            },
+            {
+              "text": "From Monza station, the Navetta Nera shuttle goes straight to Gate G."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "monza-centre-station",
+          "title": "Monza centre / station",
+          "body": "extra trains from Milano Centrale, the Navetta Nera shuttle to Gate G, and buses 204 and 221 to entrances A and B."
+        },
+        {
+          "id": "biassono-lesmo",
+          "title": "Biassono / Lesmo",
+          "body": "the village next to the park, at the closest station."
+        },
+        {
+          "id": "milan-porta-garibaldi-isola",
+          "title": "Milan, Porta Garibaldi / Isola",
+          "body": "S7 and race-day direct trains to Biassono-Lesmo Parco."
+        },
+        {
+          "id": "milan-centrale",
+          "title": "Milan, Centrale",
+          "body": "extra race-weekend trains to Monza, and the Starfly shuttle from Linate arrives here."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at autodromo-nazionale-monza",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "autodromo-nazionale-monza",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at autodromo-nazionale-monza",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near autodromo-nazionale-monza",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#italian-grand-prix"
+}

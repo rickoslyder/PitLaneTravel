@@ -9,16 +9,18 @@
       {
         "name": "Groningen Airport Eelde",
         "code": "GRQ",
-        "distance": "about 27 km",
-        "note": "around 25 minutes by road in clear traffic, by taxi or hire car.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "by taxi or hire car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Amsterdam Schiphol",
         "code": "AMS",
         "distance": null,
-        "note": "take the NS train to Assen, then the shuttle bus. Check the NS journey planner for changes. If you drive, it's about 189 km, around 2 hours 30 minutes by road in clear traffic.",
-        "distanceSource": "editorial"
+        "note": "take the NS train to Assen, then the shuttle bus. Check the NS journey planner for changes.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -29,11 +31,11 @@
     "stayAreas": [
       {
         "name": "Assen",
-        "summary": "the town next to the circuit, about 7 km, around 10 minutes by road in clear traffic. There's the shuttle from Assen station."
+        "summary": "the town next to the circuit. There's the shuttle from Assen station."
       },
       {
         "name": "Groningen",
-        "summary": "the city to the north, on the A28 and the rail line, about 38 km, around 35 minutes by road in clear traffic."
+        "summary": "the city to the north, on the A28 and the rail line."
       }
     ]
   },
@@ -47,7 +49,18 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Groningen Airport Eelde (GRQ)",
+              "text": "by taxi or hire car."
+            },
+            {
+              "label": "Amsterdam Schiphol (AMS)",
+              "text": "take the NS train to Assen, then the shuttle bus. Check the NS journey planner for changes."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -127,12 +140,12 @@
         {
           "id": "assen",
           "title": "Assen",
-          "body": "the town next to the circuit, about 7 km, around 10 minutes by road in clear traffic. There's the shuttle from Assen station."
+          "body": "the town next to the circuit. There's the shuttle from Assen station."
         },
         {
           "id": "groningen",
           "title": "Groningen",
-          "body": "the city to the north, on the A28 and the rail line, about 38 km, around 35 minutes by road in clear traffic."
+          "body": "the city to the north, on the A28 and the rail line."
         }
       ]
     }
@@ -140,22 +153,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at tt circuit assen",
+      "alt": "Getting there at tt-circuit-assen",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "tt circuit assen",
+      "alt": "tt-circuit-assen",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at tt circuit assen",
+      "alt": "Getting around at tt-circuit-assen",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near tt circuit assen",
+      "alt": "Where to stay near tt-circuit-assen",
       "src": null
     }
   ]
