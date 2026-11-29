@@ -4,11 +4,18 @@ import { GuideWithFigures } from "@/components/guides/guide-with-figures"
 import { YasMarinaLocator } from "@/components/maps/yas-marina-locator"
 import { PlanByFanType } from "@/components/guides/plan-by-fan-type"
 import { motogpWecFormulaETicketSaleFaq } from "@/data/guides/2027-ticket-on-sale-dates-motogp-wec-formula-e-faq"
+import { leMans2027FirstTimerFaq } from "@/data/guides/24-hours-of-le-mans-2027-first-timer-guide-faq"
 import { abuDhabiGrandPrixTravelGuideFaq } from "@/data/guides/abu-dhabi-grand-prix-travel-guide-faq"
 import { azerbaijanGp2027Faq } from "@/data/guides/azerbaijan-grand-prix-2027-faq"
 import { f1TicketSaleFaq } from "@/data/guides/f1-2027-ticket-on-sale-faq"
 import { f1TicketSales2027 } from "@/data/guides/f1-2027-ticket-sales"
+import { f1HospitalityVsGrandstand2027Faq } from "@/data/guides/f1-hospitality-vs-grandstand-2027-faq"
+import { f1RaceTripCost2027Faq } from "@/data/guides/f1-race-trip-cost-2027-faq"
+import { f1TicketsAfterYouBuyFaq } from "@/data/guides/f1-tickets-after-you-buy-refunds-transfers-resale-faq"
+import { f1WhichDayToGoFaq } from "@/data/guides/f1-which-day-to-go-faq"
+import { motogp2027FirstTimerFaq } from "@/data/guides/motogp-2027-first-timer-guide-faq"
 import { wecLaunchWeekFaq } from "@/data/guides/wec-2027-launch-week-faq"
+import { whereToStayF1RaceWeekendFaq } from "@/data/guides/where-to-stay-f1-race-weekend-faq"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -49,7 +56,14 @@ const STAY_INTRO =
 const NEW_GUIDE_SLUGS = new Set([
   "wec-2027-launch-week",
   "azerbaijan-grand-prix-2027-tickets-travel",
-  "2027-ticket-on-sale-dates-motogp-wec-formula-e"
+  "2027-ticket-on-sale-dates-motogp-wec-formula-e",
+  "where-to-stay-f1-race-weekend",
+  "f1-which-day-to-go",
+  "f1-race-trip-cost-2027",
+  "f1-tickets-after-you-buy-refunds-transfers-resale",
+  "motogp-2027-first-timer-guide",
+  "24-hours-of-le-mans-2027-first-timer-guide",
+  "f1-hospitality-vs-grandstand-2027"
 ])
 
 function faqJsonLdForNewGuide(slug: string) {
@@ -62,6 +76,27 @@ function faqJsonLdForNewGuide(slug: string) {
   }
   if (slug === "2027-ticket-on-sale-dates-motogp-wec-formula-e") {
     return motogpWecFormulaETicketSaleFaq
+  }
+  if (slug === "where-to-stay-f1-race-weekend") {
+    return whereToStayF1RaceWeekendFaq
+  }
+  if (slug === "f1-which-day-to-go") {
+    return f1WhichDayToGoFaq
+  }
+  if (slug === "f1-race-trip-cost-2027") {
+    return f1RaceTripCost2027Faq
+  }
+  if (slug === "f1-tickets-after-you-buy-refunds-transfers-resale") {
+    return f1TicketsAfterYouBuyFaq
+  }
+  if (slug === "motogp-2027-first-timer-guide") {
+    return motogp2027FirstTimerFaq
+  }
+  if (slug === "24-hours-of-le-mans-2027-first-timer-guide") {
+    return leMans2027FirstTimerFaq
+  }
+  if (slug === "f1-hospitality-vs-grandstand-2027") {
+    return f1HospitalityVsGrandstand2027Faq
   }
   return null
 }
