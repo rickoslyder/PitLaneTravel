@@ -112,13 +112,13 @@ export function OfficialPackageRaceSection({
   const f1x = race.f1Experiences
   const store = race.f1Hospitality
   return (
-    <section
-      aria-labelledby={id}
-      className="scroll-mt-24 space-y-6 border-t pt-8"
-    >
+    <section aria-labelledby={id} className="space-y-6 border-t pt-8">
       <header className="space-y-2">
         <div className="flex flex-wrap items-center gap-3">
-          <h2 id={id} className="text-h2 text-foreground font-bold">
+          <h2
+            id={id}
+            className="text-h2 text-foreground scroll-mt-24 font-bold"
+          >
             {race.name}
           </h2>
           <AccessBadge race={race} />

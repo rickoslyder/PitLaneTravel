@@ -37,4 +37,12 @@ describe("packages page metadata", () => {
   it("is indexable now that packages are listed", () => {
     expect(source).not.toContain("index: false")
   })
+
+  it("keeps race titles below the sticky header after an in-page jump", () => {
+    const component = readFileSync(
+      path.join(process.cwd(), "components/packages/official-packages.tsx"),
+      "utf8"
+    )
+    expect(component).toMatch(/<h2[^>]*\bid=\{id\}[^>]*\bscroll-mt-24/)
+  })
 })
