@@ -27,7 +27,7 @@ function NoBreakCjk({ text }: { text: string }) {
 }
 
 /**
- * Address, nearest metro, hours and official-source links for one attraction.
+ * Address, metro, hours and official-source links for one attraction.
  * Shows only the fields that exist; renders nothing when there are none.
  */
 export function AttractionDetailsList({ details }: AttractionDetailsListProps) {
@@ -38,8 +38,10 @@ export function AttractionDetailsList({ details }: AttractionDetailsListProps) {
 
   return (
     // Cards are clickable to select an activity; keep detail clicks separate.
+    // The floating back-to-top button sits at the right edge on small screens;
+    // keep every line, including the official sources, clear of it.
     <div
-      className="border-border/60 mt-3 space-y-2 border-t pt-3 text-xs"
+      className="border-border/60 mt-3 space-y-2 border-t pt-3 text-xs max-sm:pr-9"
       data-attraction-details
       onClick={event => event.stopPropagation()}
     >
@@ -51,7 +53,7 @@ export function AttractionDetailsList({ details }: AttractionDetailsListProps) {
       )}
       {transit && (
         <p>
-          <span className="text-foreground font-medium">Nearest metro: </span>
+          <span className="text-foreground font-medium">Metro: </span>
           {transit}
         </p>
       )}
@@ -60,10 +62,8 @@ export function AttractionDetailsList({ details }: AttractionDetailsListProps) {
           <summary className="text-foreground min-h-6 cursor-pointer font-medium">
             Hours and tickets
           </summary>
-          {/* The floating back-to-top button sits at the right edge on small
-              screens; keep the open text clear of it. */}
-          <p className="mt-1 max-sm:pr-9" data-attraction-hours>
-            {hoursAndTickets}
+          <p className="mt-1" data-attraction-hours>
+            <NoBreakCjk text={hoursAndTickets} />
           </p>
         </details>
       )}

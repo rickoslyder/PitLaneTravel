@@ -16,16 +16,16 @@ describe("formatTransit", () => {
         station: "East Nanjing Road Station",
         lines: ["2", "10"]
       })
-    ).toBe("East Nanjing Road Station, Lines 2 and 10")
+    ).toBe("East Nanjing Road Station (Lines 2 and 10)")
     expect(
       formatTransit({ station: "Disney Resort Station", lines: ["11"] })
-    ).toBe("Disney Resort Station, Line 11")
+    ).toBe("Disney Resort Station (Line 11)")
     expect(
       formatTransit({
         station: "People's Square Station",
         lines: ["1", "2", "8"]
       })
-    ).toBe("People's Square Station, Lines 1, 2 and 8")
+    ).toBe("People's Square Station (Lines 1, 2 and 8)")
   })
 
   it("lists several stations with their own lines", () => {
@@ -39,7 +39,7 @@ describe("formatTransit", () => {
     )
     expect(
       formatTransit([{ station: "Disney Resort Station", lines: ["11"] }])
-    ).toBe("Disney Resort Station, Line 11")
+    ).toBe("Disney Resort Station (Line 11)")
   })
 
   it("does not invent a station when none is published", () => {
@@ -151,12 +151,12 @@ describe("Shanghai details file", () => {
     }
   })
 
-  it("names both Nanjing Road stations with their own lines", () => {
+  it("names the Nanjing Road metro stop", () => {
     const id = Object.entries(file.attractions).find(
       ([, entry]) => entry.name === "Nanjing Road Pedestrian Street"
     )![0]
     expect(attractionDetailsFor(SHANGHAI, id)?.transit).toBe(
-      "East Nanjing Road Station (Lines 2 and 10) or People's Square Station (Lines 1, 2 and 8)"
+      "East Nanjing Road Station (Lines 2 and 10)"
     )
   })
 
@@ -201,7 +201,8 @@ describe("Shanghai details file", () => {
       ])
     )
     const disney = byName["Shanghai Disney Resort"]?.hoursAndTickets ?? ""
-    expect(disney).toContain("vary by date")
+    expect(disney).toContain("ticket prices vary by date")
+    expect(byName["Yu Garden"]?.hoursAndTickets).toContain("上海豫园")
     expect(disney).toContain("23 December 2024")
     expect(disney).toContain("ages 3\u201311 inclusive")
     expect(disney).not.toMatch(/\d{1,2}[:.]\d{2}|\byuan\b|\u00a5|RMB/i)

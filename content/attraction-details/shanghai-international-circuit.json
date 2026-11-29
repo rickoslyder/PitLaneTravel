@@ -107,16 +107,10 @@
     "ce3192ab-73f6-41af-9e4e-468816e5035e": {
       "name": "Nanjing Road Pedestrian Street",
       "address": "East Nanjing Road, Huangpu District",
-      "metro": [
-        {
-          "station": "East Nanjing Road Station",
-          "lines": ["2", "10"]
-        },
-        {
-          "station": "People's Square Station",
-          "lines": ["1", "2", "8"]
-        }
-      ],
+      "metro": {
+        "station": "East Nanjing Road Station",
+        "lines": ["2", "10"]
+      },
       "hours_and_tickets": "Official municipal scenic-spots page: open 24/7. No admission fee is published (public street).",
       "sources": [
         {

@@ -9,7 +9,7 @@ import { slugify } from "@/lib/series"
 /** What the activity cards show. Every field is optional; nothing is invented. */
 export interface AttractionDetails {
   address?: string
-  /** Nearest metro, for example "East Nanjing Road Station, Lines 2 and 10". */
+  /** Metro, for example "East Nanjing Road Station (Lines 2 and 10)". */
   transit?: string
   hoursAndTickets?: string
   /** Official pages that state the facts shown. `covers` says which facts. */
@@ -35,14 +35,14 @@ function formatLines(lines: readonly string[]): string {
 function formatStop(stop: RawMetroStop | null | undefined): string | undefined {
   const lines = (stop?.lines ?? []).map(line => line.trim()).filter(Boolean)
   const station = clean(stop?.station)
-  if (station && lines.length) return `${station}, ${formatLines(lines)}`
+  if (station && lines.length) return `${station} (${formatLines(lines)})`
   if (station) return station
   if (lines.length) return `Metro ${formatLines(lines)}`
   return undefined
 }
 
 /**
- * One stop reads "East Nanjing Road Station, Lines 2 and 10". Several stops
+ * One stop reads "East Nanjing Road Station (Lines 2 and 10)". Several stops
  * read "East Nanjing Road Station (Lines 2 and 10) or People's Square Station
  * (Lines 1, 2 and 8)".
  */
@@ -50,14 +50,8 @@ export function formatTransit(
   metro: RawAttractionDetail["metro"]
 ): string | undefined {
   if (!Array.isArray(metro)) return formatStop(metro)
-  const stops = metro.filter(stop => formatStop(stop))
-  if (stops.length <= 1) return formatStop(stops[0])
-  const parts = stops.map(stop => {
-    const station = clean(stop.station)
-    const lines = (stop.lines ?? []).map(line => line.trim()).filter(Boolean)
-    if (station && lines.length) return `${station} (${formatLines(lines)})`
-    return formatStop(stop) as string
-  })
+  const parts = metro.map(stop => formatStop(stop)).filter(Boolean) as string[]
+  if (!parts.length) return undefined
   return parts.join(" or ")
 }
 

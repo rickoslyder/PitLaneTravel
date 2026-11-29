@@ -67,13 +67,40 @@ describe("AttractionDetailsList", () => {
     expect(html).toContain('<span class="whitespace-nowrap">游览指南</span>')
   })
 
-  it("keeps the open hours text clear of the back-to-top button", () => {
+  it("keeps the details clear of the back-to-top button", () => {
     const html = renderToStaticMarkup(
       createElement(AttractionDetailsList, {
-        details: { hoursAndTickets: "Open 9:00-17:00." }
+        details: {
+          hoursAndTickets: "Open 9:00-17:00.",
+          sources: [
+            {
+              label:
+                'Shanghai Municipal People\'s Government, "Shanghai Disney Resort to adopt new 6-tier pricing"',
+              url: "https://example.gov/pricing"
+            }
+          ]
+        }
       })
     )
-    expect(html).toContain("max-sm:pr-9")
+    const opening = html.slice(0, html.indexOf(">"))
+    expect(opening).toContain("data-attraction-details")
+    expect(opening).toContain("max-sm:pr-9")
+    expect(html).toContain("6-tier pricing")
+    expect(html).toContain("Government")
+  })
+
+  it("keeps 上海豫园 on one line", () => {
+    const html = renderToStaticMarkup(
+      createElement(AttractionDetailsList, {
+        details: {
+          hoursAndTickets:
+            "Tickets at the north and south gate windows or via the official “上海豫园” mini-program."
+        }
+      })
+    )
+    expect(html).toContain('<span class="whitespace-nowrap">上海豫园</span>')
+    expect(html).toContain("“")
+    expect(html).toContain("”")
   })
 
   it("links the official source safely", () => {
@@ -95,7 +122,8 @@ describe("AttractionDetailsList", () => {
     expect(html).toContain('rel="noopener noreferrer"')
     expect(html).toContain('target="_blank"')
     expect(html).toContain("Official source:")
-    expect(html).toContain("Nearest metro: ")
+    expect(html).toContain("Metro: ")
+    expect(html).not.toContain("Nearest")
     expect(html).toContain("Open 9:00-17:00.")
   })
 })
