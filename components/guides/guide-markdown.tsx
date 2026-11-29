@@ -81,7 +81,11 @@ function headingId(children: ReactNode): string {
     .replace(/\s+/g, "-")
 }
 
-function markdownComponents(fitWideTables: boolean): Components {
+function markdownComponents(
+  fitWideTables: boolean,
+  scrollWideTables: boolean,
+  scrollLabel: string
+): Components {
   return {
     a: ({ href, children }) => {
       if (!href) return <>{children}</>
@@ -106,10 +110,27 @@ function markdownComponents(fitWideTables: boolean): Components {
     ),
     h3: ({ children }) => <h3 id={headingId(children)}>{children}</h3>,
     table: ({ children }) => (
-      <div className="my-6 overflow-x-auto">
+      <div
+        className={
+          scrollWideTables
+            ? "guide-tracker-scroll-wrap my-6 overflow-x-auto"
+            : "my-6 overflow-x-auto"
+        }
+        {...(scrollWideTables
+          ? {
+              role: "region" as const,
+              "aria-label": scrollLabel,
+              tabIndex: 0
+            }
+          : {})}
+      >
         <table
           className={
-            fitWideTables ? "guide-tracker w-full max-w-full" : undefined
+            fitWideTables
+              ? scrollWideTables
+                ? "guide-tracker guide-tracker-scroll"
+                : "guide-tracker w-full max-w-full"
+              : undefined
           }
         >
           {children}
@@ -121,17 +142,26 @@ function markdownComponents(fitWideTables: boolean): Components {
 
 export function GuideMarkdown({
   source,
-  fitWideTables = false
+  fitWideTables = false,
+  scrollWideTables = false,
+  scrollLabel = "Table"
 }: {
   source: string
   fitWideTables?: boolean
+  /** From 640px, let five-column tables scroll inside this box. */
+  scrollWideTables?: boolean
+  scrollLabel?: string
 }) {
   return (
     <div className="prose prose-neutral dark:prose-invert prose-headings:scroll-mt-24 prose-p:leading-relaxed prose-a:font-medium max-w-none">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={fitWideTables ? [rehypeTableCellLabels] : []}
-        components={markdownComponents(fitWideTables)}
+        components={markdownComponents(
+          fitWideTables,
+          scrollWideTables,
+          scrollLabel
+        )}
       >
         {source}
       </ReactMarkdown>

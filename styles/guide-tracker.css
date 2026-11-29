@@ -49,14 +49,19 @@ table.guide-tracker:has(tr > th:nth-child(5)) td:last-child {
     border-bottom: 1px solid hsl(var(--border));
   }
   table.guide-tracker:has(tr > th:nth-child(5)) td {
-    display: grid;
-    grid-template-columns: 7.5rem 1fr;
-    gap: 0.75rem;
-    padding: 0.125rem 0 !important;
+    position: relative;
+    box-sizing: border-box;
+    display: block;
+    padding: 0.125rem 0 0.125rem 8.25rem !important;
     overflow: visible;
   }
   table.guide-tracker:has(tr > th:nth-child(5)) td::before {
     content: attr(data-label);
+    position: absolute;
+    top: 0.125rem;
+    left: 0;
+    width: 7.5rem;
+    padding-inline-end: 0.75rem;
     font-weight: 600;
   }
   table.guide-tracker:has(tr > th:nth-child(5)) td:first-child {
@@ -81,4 +86,33 @@ table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(5) {
 }
 table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(6) {
   width: 12%;
+}
+
+/* F1 on-sale and WEC launch tables: scroll inside the box from 640px,
+   instead of a fixed layout that breaks words mid-way. Cards stay below 640. */
+@media (min-width: 640px) {
+  .guide-tracker-scroll-wrap {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  .guide-tracker-scroll-wrap:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  table.guide-tracker.guide-tracker-scroll {
+    table-layout: auto;
+    width: max-content;
+    min-width: 100%;
+    max-width: none;
+  }
+  table.guide-tracker.guide-tracker-scroll th,
+  table.guide-tracker.guide-tracker-scroll td,
+  table.guide-tracker.guide-tracker-scroll a {
+    overflow: visible;
+    overflow-wrap: normal;
+    word-break: normal;
+    white-space: normal;
+    -webkit-hyphens: none;
+    hyphens: none;
+  }
 }

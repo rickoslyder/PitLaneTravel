@@ -142,6 +142,8 @@ function renderGuideChunk(source: string, slug: string): ReactNode {
         slug === "2027-ticket-on-sale-dates-motogp-wec-formula-e" ||
         slug === "wec-2027-launch-week"
       }
+      scrollWideTables={slug === "wec-2027-launch-week"}
+      scrollLabel="World Endurance Championship 2027 launch week"
     />
   )
 }

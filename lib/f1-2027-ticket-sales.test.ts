@@ -1,6 +1,9 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
+import { F1TicketSaleTable } from "@/components/guides/f1-ticket-sale-table"
 import { f1TicketSaleFaq } from "@/data/guides/f1-2027-ticket-on-sale-faq"
 import { f1TicketSales2027 } from "@/data/guides/f1-2027-ticket-sales"
 import { getGuide } from "./guides"
@@ -152,5 +155,21 @@ describe("2027 F1 ticket on-sale guide", () => {
       "utf8"
     )
     expect(source).not.toContain("<!--")
+  })
+})
+
+describe("F1 ticket on-sale table markup", () => {
+  const html = renderToStaticMarkup(
+    createElement(F1TicketSaleTable, { rows: f1TicketSales2027 })
+  )
+
+  it("is a keyboard-accessible scroll region with card labels on each cell", () => {
+    expect(html).toContain("guide-tracker-scroll-wrap")
+    expect(html).toContain("guide-tracker-scroll")
+    expect(html).toContain('role="region"')
+    expect(html).toContain('aria-label="Formula 1 2027 ticket on-sale dates"')
+    expect(html).toContain('tabindex="0"')
+    expect(html).toContain('data-label="Source + checked"')
+    expect(html).toContain("bahraingp.com release")
   })
 })

@@ -50,8 +50,13 @@ export function F1TicketSaleTable({
   rows: readonly F1TicketSaleRow[]
 }) {
   return (
-    <div className="my-6 overflow-x-auto">
-      <table className="guide-tracker w-full max-w-full">
+    <div
+      className="guide-tracker-scroll-wrap my-6 overflow-x-auto"
+      role="region"
+      aria-label="Formula 1 2027 ticket on-sale dates"
+      tabIndex={0}
+    >
+      <table className="guide-tracker guide-tracker-scroll">
         <thead>
           <tr>
             {COLUMNS.map(column => (
