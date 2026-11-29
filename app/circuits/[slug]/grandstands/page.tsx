@@ -80,7 +80,7 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
   const fanNotes = circuitFanNotes(slug)
 
   return (
-    <PageContainer className="pb-section min-w-0 space-y-8">
+    <PageContainer className="pb-section min-w-0 space-y-6">
       <SiteBreadcrumb
         items={[
           homeCrumb,
