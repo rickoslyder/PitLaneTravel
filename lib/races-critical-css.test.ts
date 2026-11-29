@@ -8,6 +8,7 @@ import {
 import { racesCriticalCss } from "@/lib/races-critical-css"
 import { buildRacesCriticalCss } from "@/lib/races-critical-css-build"
 import { racesCriticalUnblockScript } from "@/lib/races-critical-unblock"
+import { racesDeferredStylesheetNoscriptHtml } from "@/lib/races-deferred-stylesheets"
 
 const root = process.cwd()
 
@@ -84,6 +85,16 @@ describe("races critical css", () => {
     expect(read("app/layout.tsx")).toContain('data-races-defer=""')
     expect(read("app/layout.tsx")).toContain('media="print"')
     expect(read("app/layout.tsx")).toContain("<noscript")
+    expect(read("app/layout.tsx")).toContain(
+      "racesDeferredStylesheetNoscriptHtml"
+    )
+    expect(read("app/layout.tsx")).toMatch(
+      /<noscript[\s\S]*dangerouslySetInnerHTML/
+    )
+    expect(read("app/layout.tsx")).not.toMatch(/<noscript[^>]*>\s*<link/)
+    expect(read("app/layout.tsx")).not.toMatch(
+      /\{deferRacesCss \|\| deferInterFont \? \([\s\S]*<head>/
+    )
     expect(read("components/races/races-critical-css.tsx")).toContain(
       'media = "print"'
     )
@@ -113,5 +124,31 @@ describe("races critical css", () => {
     const html = renderToStaticMarkup(createElement(RacesCriticalCss))
     expect(html).toBe("")
     expect(html).not.toMatch(/<link|<style|<noscript/i)
+  })
+
+  it("emits noscript fallback as raw HTML so it matches the browser parser", async () => {
+    const href = "/_next/static/css/test.css"
+    expect(racesDeferredStylesheetNoscriptHtml(href)).toBe(
+      '<link rel="stylesheet" href="/_next/static/css/test.css">'
+    )
+    expect(
+      racesDeferredStylesheetNoscriptHtml("https://evil.example/x.css")
+    ).toBe("")
+    expect(
+      racesDeferredStylesheetNoscriptHtml('/_next/static/css/foo.css">')
+    ).toBe("")
+
+    const { createElement } = await import("react")
+    const { renderToStaticMarkup } = await import("react-dom/server")
+    const markup = renderToStaticMarkup(
+      createElement("noscript", {
+        dangerouslySetInnerHTML: {
+          __html: racesDeferredStylesheetNoscriptHtml(href)
+        }
+      })
+    )
+    expect(markup).toBe(
+      '<noscript><link rel="stylesheet" href="/_next/static/css/test.css"></noscript>'
+    )
   })
 })
