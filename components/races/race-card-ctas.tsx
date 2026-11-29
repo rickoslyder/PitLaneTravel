@@ -8,11 +8,13 @@ import {
   findTicketsAccessibleName,
   planYourTripAccessibleName
 } from "@/components/races/tickets/ticket-presentation"
+import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
 
 export function RaceCardCtas({
   raceName,
   raceHref,
   listingState,
+  slug,
   cancelled = false,
   fullWidth = true,
   onViewDetails
@@ -20,6 +22,7 @@ export function RaceCardCtas({
   raceName: string
   raceHref: string
   listingState?: TicketListingState
+  slug?: string | null
   cancelled?: boolean
   fullWidth?: boolean
   onViewDetails?: () => void
@@ -68,9 +71,11 @@ export function RaceCardCtas({
             {PLAN_YOUR_TRIP_LABEL}
           </Link>
         </Button>
-        <p className="text-muted-foreground text-center text-xs leading-5">
-          {TICKETS_NOT_LISTED_NOTE}
-        </p>
+        {showTicketsNotListedNote({ hasListings: false, slug }) ? (
+          <p className="text-muted-foreground text-center text-xs leading-5">
+            {TICKETS_NOT_LISTED_NOTE}
+          </p>
+        ) : null}
       </div>
     )
   }
