@@ -58,6 +58,35 @@ export function formatRaceCalendarDate(
   }).format(date)
 }
 
+/**
+ * A weekend range such as "Jun 10 - Jun 14, 2026". When the start and end fall
+ * on the same calendar day (a one-day event) it collapses to the single date
+ * "May 8, 2027". Same-day is judged in the same calendar zone the dates are
+ * formatted in, so the label never repeats a date.
+ */
+export function formatRaceDateRange(
+  start: RaceDateInput,
+  end: RaceDateInput,
+  timeZoneId?: string | null
+): string {
+  const dayKey = (value: RaceDateInput) =>
+    formatRaceCalendarDate(
+      value,
+      { year: "numeric", month: "numeric", day: "numeric" },
+      timeZoneId
+    )
+  const last = formatRaceCalendarDate(end, undefined, timeZoneId)
+  const first = formatRaceCalendarDate(
+    start,
+    { month: "short", day: "numeric" },
+    timeZoneId
+  )
+  if (!first || !last)
+    return last || formatRaceCalendarDate(start, undefined, timeZoneId)
+  if (dayKey(start) === dayKey(end)) return last
+  return `${first} - ${last}`
+}
+
 export function formatRaceCalendarMonth(
   value: RaceDateInput,
   timeZoneId?: string | null
@@ -83,7 +112,11 @@ export function addRaceCalendarDays(
   return next
 }
 
-function shortZoneName(timeZone: string, instant: Date, locale: string): string | undefined {
+function shortZoneName(
+  timeZone: string,
+  instant: Date,
+  locale: string
+): string | undefined {
   const parts = new Intl.DateTimeFormat(locale, {
     timeZone,
     timeZoneName: "short",

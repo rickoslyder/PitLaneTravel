@@ -20,6 +20,8 @@ import {
 } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Loader2, MapPin, Clock, DollarSign, Info } from "lucide-react"
+import { AttractionDetailsList } from "./attraction-details"
+import type { AttractionDetails } from "@/lib/attraction-details"
 
 interface LocalAttractionsProps {
   circuit: {
@@ -31,7 +33,9 @@ interface LocalAttractionsProps {
 }
 
 export default function LocalAttractions({ circuit }: LocalAttractionsProps) {
-  const [attractions, setAttractions] = useState<SelectLocalAttraction[]>([])
+  const [attractions, setAttractions] = useState<
+    Array<SelectLocalAttraction & { details?: AttractionDetails }>
+  >([])
   const [loading, setLoading] = useState(true)
   const [syncing, setSyncing] = useState(false)
   const [cityCenter, setCityCenter] = useState<SelectCircuitLocation | null>(
@@ -280,6 +284,7 @@ export default function LocalAttractions({ circuit }: LocalAttractionsProps) {
                   <Badge variant="secondary">Booking Required</Badge>
                 )}
               </div>
+              <AttractionDetailsList details={attraction.details} />
               {debug && (
                 <div className="text-muted-foreground mt-4 space-y-1 text-xs">
                   <p>ID: {attraction.id}</p>

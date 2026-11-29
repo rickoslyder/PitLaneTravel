@@ -48,6 +48,41 @@ describe("displayDistanceKm", () => {
     expect(displayDistanceKm("-5")).toBeNull()
     expect(displayDistanceKm("not a number")).toBeNull()
   })
+
+  it("prefixes map-measured rows with about at their current and later values", () => {
+    const mex = {
+      id: "5a181421-d911-4ace-9d49-da3ad4b78bc6",
+      airportCode: "MEX"
+    }
+    expect(displayDistanceKm("10", mex)).toBe("about 10 km")
+    expect(displayDistanceKm("10.00", mex)).toBe("about 10 km")
+    expect(displayDistanceKm(12, mex)).toBe("about 12 km")
+    expect(displayDistanceKm("10", { id: mex.id })).toBe("about 10 km")
+  })
+
+  it("falls back to the airport code when no row id is available", () => {
+    expect(displayDistanceKm("10", { airportCode: "MEX" })).toBe("about 10 km")
+    expect(displayDistanceKm("5", { airportCode: "LAS" })).toBe("5 km")
+  })
+
+  it("leaves LAS and official distances without a listed id bare", () => {
+    expect(
+      displayDistanceKm("5", {
+        id: "94e49294-45be-44b5-b31b-d27026c8a628",
+        airportCode: "LAS"
+      })
+    ).toBe("5 km")
+    expect(displayDistanceKm(29, { id: "not-a-listed-row" })).toBe("29 km")
+    expect(displayDistanceKm(50, { id: "not-a-listed-row" })).toBe("50 km")
+    expect(displayDistanceKm(29)).toBe("29 km")
+    expect(displayDistanceKm(50)).toBe("50 km")
+  })
+
+  it("does not let the code override an unlisted row id", () => {
+    expect(
+      displayDistanceKm("10", { id: "some-other-row", airportCode: "MEX" })
+    ).toBe("10 km")
+  })
 })
 
 describe("OFFICIAL_CIRCUIT_AIRPORTS", () => {

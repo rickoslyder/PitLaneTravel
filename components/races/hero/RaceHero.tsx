@@ -7,7 +7,10 @@ import {
   differenceInMinutes,
   differenceInSeconds
 } from "date-fns"
-import { formatRaceCalendarDate } from "@/lib/race-datetime"
+import {
+  formatRaceCalendarDate,
+  formatRaceDateRange
+} from "@/lib/race-datetime"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
 import { raceCardImage } from "@/lib/race-series-image"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
@@ -219,14 +222,11 @@ export function RaceHero({
               <CalendarDays className="size-3 sm:size-4" />
               <span>
                 {weekendStart && weekendEnd
-                  ? `${formatRaceCalendarDate(
+                  ? formatRaceDateRange(
                       weekendStart,
-                      {
-                        month: "short",
-                        day: "numeric"
-                      },
+                      weekendEnd,
                       race.circuit?.timezone_id
-                    )} - ${formatRaceCalendarDate(weekendEnd, undefined, race.circuit?.timezone_id)}`
+                    )
                   : formatRaceCalendarDate(
                       raceDate,
                       undefined,
