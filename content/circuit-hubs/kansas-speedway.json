@@ -1,0 +1,199 @@
+{
+  "slug": "kansas-speedway",
+  "sources": [
+    "https://www.indycar.com/news/2026/11/11-24-kansas-2027",
+    "https://www.kansasspeedway.com/transportation/",
+    "https://www.kansasspeedway.com/faqs/",
+    "https://www.kansasspeedway.com/fanguide/",
+    "https://www.kansasspeedway.com/wp-content/uploads/sites/1036/2026/09/15/KSC-26-1993969-Ride-Share-amp-Hotel-Shuttle-Map-F.pdf"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Kansas City International",
+        "code": "MCI",
+        "distance": "about 38 km",
+        "note": "(24 miles), around 33 minutes by road in clear traffic. Hire a car, or take a taxi or rideshare.",
+        "distanceSource": "editorial"
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking",
+      "Rideshare, taxis and hotel shuttles",
+      "After the race",
+      "Trams for campers",
+      "Public transport"
+    ],
+    "stayAreas": [
+      {
+        "name": "Village West and Legends (Kansas City, KS)",
+        "summary": "the speedway's own district, about 2.7 km (1.7 miles), around 7 minutes by road in clear traffic. Hotel shuttles and rideshare use the Transportation Plaza near Gate C."
+      },
+      {
+        "name": "Downtown Kansas City, Kansas",
+        "summary": "about 22 km (14 miles), around 20 minutes by road in clear traffic. A car or rideshare is the practical way to the race."
+      },
+      {
+        "name": "Downtown Kansas City, Missouri (Power & Light)",
+        "summary": "about 25 km (15 miles), around 25 minutes by road in clear traffic."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Kansas Speedway is a 1.5-mile oval at 400 Speedway Blvd, Kansas City, KS 66111, in the Village West district on the west side of Kansas City, Kansas. IndyCar returns on Saturday 8 May 2027, its first race here since 2010. The parking and traffic details below are the speedway's usual race-day rules. An IndyCar-specific plan for 2027 hasn't been published yet, so check for updates closer to the date. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airport",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "label": "From I-70",
+              "text": "take exit 410 (110th Street). You're routed to Speedway Boulevard, and attendants direct you to Talladega Drive."
+            },
+            {
+              "label": "From east of I-435",
+              "text": "take State Avenue west."
+            },
+            {
+              "label": "From I-435",
+              "text": "expect delays. Officials close the State Avenue exit when it backs up, so the speedway recommends the Parallel Parkway exit, then 110th Street (turn left near Target and JCPenney) back to State Avenue."
+            },
+            {
+              "text": "Use all lanes on State Avenue. Entry gates close from east to west as the lots fill."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "label": "General parking",
+              "text": "free, in grass lots, first come, first served."
+            },
+            {
+              "label": "Premium parking",
+              "text": "$35, in the paid grass lots closest to the grandstands. Passes are physical only, with no digital passes. They're mailed up to three weeks before the race, and after that they're sold in person at the box office at 400 Speedway Blvd."
+            },
+            {
+              "text": "Don't park south of Speedway Blvd."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "rideshare-taxis-and-hotel-shuttles",
+          "title": "Rideshare, taxis and hotel shuttles",
+          "intro": "Taxis, hotel shuttles and rideshare cars drop off and pick up at the Transportation Plaza, south of the grandstands near Gate C. They come in from Village West Parkway onto Martinsville Drive, then west on Daytona Drive and right onto Talladega Drive. After the race they leave via Daytona Drive east to Martinsville Drive, following the traffic attendants.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "after-the-race",
+          "title": "After the race",
+          "intro": "If you park in the Legends shopping area, you won't be able to cross State Avenue until the traffic clears, so the speedway recommends its own lots. Guest Services golf carts wait on Daytona Drive at the walkways from ticket gates A, B and C, and run to the red and white tents on California Drive.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "trams-for-campers",
+          "title": "Trams for campers",
+          "intro": "Speedway trams take camping guests to the grandstands all weekend.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "public-transport",
+          "title": "Public transport",
+          "intro": "There's no dedicated race-day transit to the speedway. Check RideKC for race-day service before you travel.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Arrive 2 to 3 hours before the race starts."
+            },
+            {
+              "text": "Want premium parking? Order the pass early. It's physical only, and after the mailing cut-off you'll need to collect it at the box office."
+            },
+            {
+              "text": "Coming from I-435, use the Parallel Parkway exit if State Avenue is backed up."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "village-west-and-legends-kansas-city-ks",
+          "title": "Village West and Legends (Kansas City, KS)",
+          "body": "the speedway's own district, about 2.7 km (1.7 miles), around 7 minutes by road in clear traffic. Hotel shuttles and rideshare use the Transportation Plaza near Gate C."
+        },
+        {
+          "id": "downtown-kansas-city-kansas",
+          "title": "Downtown Kansas City, Kansas",
+          "body": "about 22 km (14 miles), around 20 minutes by road in clear traffic. A car or rideshare is the practical way to the race."
+        },
+        {
+          "id": "downtown-kansas-city-missouri-power-light",
+          "title": "Downtown Kansas City, Missouri (Power & Light)",
+          "body": "about 25 km (15 miles), around 25 minutes by road in clear traffic."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at kansas speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "kansas speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at kansas speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near kansas speedway",
+      "src": null
+    }
+  ]
+}

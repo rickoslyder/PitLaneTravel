@@ -58,6 +58,7 @@ import { RaceSessionTable } from "@/components/races/tabs/RaceSessionTable"
 import type { CircuitTravelContent } from "@/lib/circuit-travel-content"
 import type { RaceFacts } from "@/lib/race-facts"
 import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
+import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { FanTipsSection } from "@/components/races/fan-tips/fan-tips-section"
 import { RaceKeyFacts } from "@/components/races/race-key-facts"
 import { WhereToSit } from "@/components/races/where-to-sit"
@@ -129,6 +130,8 @@ interface RaceDetailsPageProps {
   travelContent?: CircuitTravelContent | null
   hubHasTravel?: boolean
   raceFacts?: RaceFacts | null
+  /** Next edition, circuit hub, or series calendar for a finished race. */
+  finishedRaceFollowOn?: FinishedRaceFollowOn | null
 }
 
 interface TabOption {
@@ -176,7 +179,8 @@ export function RaceDetailsPage({
   reviewCount = 0,
   travelContent = null,
   hubHasTravel = false,
-  raceFacts = null
+  raceFacts = null,
+  finishedRaceFollowOn
 }: RaceDetailsPageProps) {
   const searchParams = useSearchParams()
   const { announce, announcerRef, Announcer } = useAnnouncer()
@@ -456,6 +460,7 @@ export function RaceDetailsPage({
           existingTripId={existingTripId}
           onTabChange={handleTabChange}
           ticketListings={ticketListings}
+          finishedRaceFollowOn={finishedRaceFollowOn}
         />
       ) : null}
 
@@ -624,6 +629,7 @@ export function RaceDetailsPage({
                   ) : finished ? (
                     <FinishedRaceNotice
                       series={race.series}
+                      followOn={finishedRaceFollowOn}
                       className="text-muted-foreground"
                     />
                   ) : (

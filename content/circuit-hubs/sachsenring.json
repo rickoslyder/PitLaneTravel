@@ -3,7 +3,8 @@
   "sources": [
     "https://www.adac-motorsport.de/motogp-sachsenring/news/2026/alle-infos-fu-r-fans/",
     "https://www.adac-motorsport.de/motogp-sachsenring/haeufig-gestellte-fragen-faq/",
-    "https://www.sachsenring.de/sachsenring-inside/service-fuer-sachsenring-kunden/anreise/"
+    "https://www.sachsenring.de/sachsenring-inside/service-fuer-sachsenring-kunden/anreise/",
+    "https://www.sachsenring.de/sachsenring-inside/der-sachsenring/pensionen-hotels/"
   ],
   "keyFacts": {
     "nearestAirports": [
@@ -42,6 +43,10 @@
       {
         "name": "Chemnitz",
         "summary": "the city to the east, via the A4 and B173. It's about 19 km, around 28 minutes by road in clear traffic."
+      },
+      {
+        "name": "Zwickau",
+        "summary": "the city to the south-west, with hotels on the circuit's own accommodation list. It's about 21 km, around 25 minutes by road in clear traffic."
       }
     ]
   },
@@ -139,6 +144,11 @@
           "id": "chemnitz",
           "title": "Chemnitz",
           "body": "the city to the east, via the A4 and B173. It's about 19 km, around 28 minutes by road in clear traffic."
+        },
+        {
+          "id": "zwickau",
+          "title": "Zwickau",
+          "body": "the city to the south-west, with hotels on the circuit's own accommodation list. It's about 21 km, around 25 minutes by road in clear traffic."
         }
       ]
     }

@@ -46,3 +46,18 @@ export function withGreatBritainEPrixAlias(
     ? `${base}\n\n${GREAT_BRITAIN_E_PRIX_ALSO_BILLED}`
     : GREAT_BRITAIN_E_PRIX_ALSO_BILLED
 }
+
+/**
+ * The 2026 London E-Prix at ExCeL and the 2027 Great Britain E-Prix at
+ * Brands Hatch are the same Formula E event after a venue move.
+ */
+export function isFormulaELondonVenueMove(
+  fromName: string | null | undefined,
+  toName: string | null | undefined
+): boolean {
+  if (!isEvergreenFormulaELondonVenue(fromName)) return false
+  if (!isEvergreenFormulaELondonVenue(toName)) return false
+  const from = fromName?.trim().toLowerCase() ?? ""
+  const to = toName?.trim().toLowerCase() ?? ""
+  return Boolean(from && to && from !== to)
+}

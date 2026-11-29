@@ -5,7 +5,8 @@ import { Suspense } from "react"
 import { getAuthedUserId } from "@/lib/auth"
 import {
   getRaceByIdAction,
-  getRaceBySlugAction
+  getRaceBySlugAction,
+  getRacesAction
 } from "@/actions/db/races-actions"
 import {
   getCircuitWithDetailsAction,
@@ -40,6 +41,12 @@ import { raceHasTicketListingsAction } from "@/actions/db/ticket-listing-actions
 import { publicTicketListingState } from "@/lib/public-ticket-status"
 import { grandstandHrefForRace } from "@/lib/circuit-race-links"
 import { circuitHubPath } from "@/lib/circuit-hubs"
+import {
+  hubPathIfListed,
+  resolveFinishedRaceFollowOn,
+  type FinishedRaceFollowOn,
+  type NextEditionRace
+} from "@/lib/finished-race-next-edition"
 import { raceCardImage } from "@/lib/race-series-image"
 import {
   RACE_HERO_LCP_PRELOAD_MEDIA,
@@ -92,6 +99,35 @@ const getRaceData = cache(async function getRaceData(id: string) {
     race: raceResult.data
   }
 })
+
+const getPublicRaceList = cache(async function getPublicRaceList() {
+  const result = await getRacesAction({ excludeCancelled: true })
+  return result.isSuccess ? result.data : []
+})
+
+const getHubCircuitIds = cache(async function getHubCircuitIds() {
+  const result = await getHubCircuitsAction()
+  return result.isSuccess
+    ? new Set(result.data.map(circuit => circuit.id))
+    : new Set<string>()
+})
+
+async function finishedRaceFollowOnFor(
+  race: NextEditionRace,
+  asOf: Date
+): Promise<FinishedRaceFollowOn> {
+  const [races, hubIds] = await Promise.all([
+    getPublicRaceList(),
+    getHubCircuitIds()
+  ])
+  return resolveFinishedRaceFollowOn(race, races, {
+    circuitHubPath: hubPathIfListed(
+      { id: race.circuit_id ?? race.circuit?.id, name: race.circuit?.name },
+      hubIds
+    ),
+    asOf
+  })
+}
 
 export async function generateMetadata({
   params
@@ -164,7 +200,13 @@ export default async function RacePage({
   }
 
   const raceRow = data.race
-  const hasTicketListings = await raceHasTicketListingsAction(raceRow.id)
+  const asOf = new Date()
+  const [hasTicketListings, finishedRaceFollowOn] = await Promise.all([
+    raceHasTicketListingsAction(raceRow.id),
+    raceHasFinished(raceRow, asOf)
+      ? finishedRaceFollowOnFor(raceRow, asOf)
+      : Promise.resolve(null)
+  ])
   const heroImage = raceCardImage(raceRow)
   const heroPreload = raceHeroLcpHref(heroImage.src)
   const racePath = raceRow.slug
@@ -210,6 +252,7 @@ export default async function RacePage({
           hasListings: hasTicketListings,
           slug: raceRow.slug
         })}
+        finishedRaceFollowOn={finishedRaceFollowOn}
       />
       <Suspense
         fallback={<div aria-hidden="true" style={{ minHeight: "50vh" }} />}
@@ -244,6 +287,7 @@ async function RaceDetailsLoaded({
     return notFound()
   }
   const circuitData = circuitResult.data
+  const asOf = new Date()
 
   const [
     historyResult,
@@ -252,7 +296,8 @@ async function RaceDetailsLoaded({
     hasTicketListings,
     grandstandsResult,
     hubCircuitsResult,
-    reviewsResult
+    reviewsResult,
+    finishedRaceFollowOn
   ] = await Promise.all([
     getRaceHistoryAction(raceRow.id),
     getPublicCoverageSummariesAction([raceRow.id]),
@@ -262,7 +307,10 @@ async function RaceDetailsLoaded({
     raceHasTicketListingsAction(raceRow.id),
     getGrandstandsByCircuitAction(circuitData.id),
     getHubCircuitsAction(),
-    getReviewsAction(raceRow.id)
+    getReviewsAction(raceRow.id),
+    raceHasFinished(raceRow, asOf)
+      ? finishedRaceFollowOnFor(raceRow, asOf)
+      : Promise.resolve(null)
   ])
   const coverage = coverageResult.isSuccess
     ? (coverageResult.data[0] ?? null)
@@ -385,6 +433,7 @@ async function RaceDetailsLoaded({
       travelContent={pageContent.travelContent}
       hubHasTravel={pageContent.hubHasTravel}
       raceFacts={pageContent.raceFacts}
+      finishedRaceFollowOn={finishedRaceFollowOn}
     />
   )
 }
