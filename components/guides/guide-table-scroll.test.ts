@@ -43,13 +43,13 @@ describe("regionLabelForTable", () => {
         "Two races in one trip",
         "The quick answer: the best two-race trips in 2027"
       )
-    ).toBe("Two races in one trip: the best two-race trips in 2027")
+    ).toBe("Two races in one trip: The best two-race trips in 2027")
     expect(
       regionLabelForTable(
         "Two races in one trip",
         "Key dates and official sources (checked 31 Oct 2026)"
       )
-    ).toBe("Two races in one trip: dates and sources")
+    ).toBe("Two races in one trip: Dates and sources")
     expect(regionLabelForTable("Formula 1 2027 ticket on-sale dates")).toBe(
       "Formula 1 2027 ticket on-sale dates"
     )
@@ -58,7 +58,18 @@ describe("regionLabelForTable", () => {
         "Which race to go to first",
         "How the five series compare as a trip"
       )
-    ).toBe("Which race to go to first: how the five series compare as a trip")
+    ).toBe("Which race to go to first: How the five series compare as a trip")
+    expect(
+      regionLabelForTable(
+        "Two races in one trip",
+        "Weekends that clash in 2027 (so you can only pick one)"
+      )
+    ).toBe(
+      "Two races in one trip: Weekends that clash in 2027 (so you can only pick one)"
+    )
+    expect(regionLabelForTable(undefined, "Grandstand prices and views")).toBe(
+      "Grandstand prices and views"
+    )
   })
 })
 
@@ -90,13 +101,13 @@ describe("GuideMarkdown scroll regions", () => {
       })
     )
     expect(html).toContain(
-      'aria-label="Two races in one trip: the best two-race trips in 2027"'
+      'aria-label="Two races in one trip: The best two-race trips in 2027"'
     )
     expect(html).toContain(
       'aria-label="Two races in one trip: Weekends that clash in 2027 (so you can only pick one)"'
     )
     expect(html).toContain(
-      'aria-label="Two races in one trip: dates and sources"'
+      'aria-label="Two races in one trip: Dates and sources"'
     )
     // role and tabindex are applied only after overflow is measured on the client.
     expect(html).not.toContain('role="region"')
@@ -117,6 +128,22 @@ describe("GuideMarkdown scroll regions", () => {
     expect(html).toContain('role="row"')
     expect(html).toContain('role="columnheader"')
     expect(html).toContain('role="cell"')
+  })
+
+  it("wraps every markdown table even when no page label is set", () => {
+    const html = renderToStaticMarkup(
+      createElement(GuideMarkdown, {
+        source: `## Choose your ticket
+
+| Decision | Option | What it is | Full rate |
+| --- | --- | --- | --- |
+| A | B | C | D |
+`
+      })
+    )
+    expect(html).toContain("guide-tracker-scroll-wrap")
+    expect(html).toContain('aria-label="Choose your ticket"')
+    expect(html).not.toContain("my-6 overflow-x-auto")
   })
 
   it("uses sectionTitle when the heading is in an earlier chunk", () => {
