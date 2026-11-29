@@ -32,6 +32,7 @@ describe("races page metadata", () => {
     const hero = readSource("components/races/HeroSection.tsx")
     const racesPage = readSource("components/races/RacesPage.tsx")
     expect(hero).toMatch(/<h1[^>]*>\s*Motorsport Race Calendar\s*<\/h1>/)
+    expect(hero).toMatch(/<h2 className="sr-only">Races<\/h2>/)
     expect(racesPage).not.toMatch(/Race Calendar/)
   })
 

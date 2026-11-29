@@ -10,6 +10,7 @@ export function HeroSection() {
             <h1 className="text-h1 text-foreground font-bold">
               Motorsport Race Calendar
             </h1>
+            <h2 className="sr-only">Races</h2>
             <p className="text-muted-foreground text-lead mt-6">
               Compare race weekends and plan the trip yourself. PitLane Travel
               does not currently sell race-weekend packages. It does not book or
