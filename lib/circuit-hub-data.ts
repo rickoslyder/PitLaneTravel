@@ -46,7 +46,11 @@ import {
 import { formatRaceCalendarDate } from "@/lib/race-datetime"
 import { guideSlugForRace } from "@/lib/race-guide-links"
 import { raceDatesLabel, ticketKeyFact } from "@/lib/race-key-facts"
-import { resolveRaceImage, type RaceImageCredit } from "@/lib/race-series-image"
+import {
+  raceCardPhotoCredit,
+  resolveRaceImage,
+  type RaceImageCredit
+} from "@/lib/race-series-image"
 import { slugify } from "@/lib/series"
 import { canonicalUrl } from "@/lib/site-metadata"
 import {
@@ -473,12 +477,7 @@ function heroImage(
       kind: "stored",
       src: photo.src,
       alt: photo.alt,
-      credit: {
-        author: photo.author,
-        licence: photo.licence,
-        licenceUrl: photo.licenceUrl,
-        commonsUrl: photo.commonsUrl
-      }
+      credit: raceCardPhotoCredit(photo)
     }
   }
   return null

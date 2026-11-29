@@ -23,7 +23,21 @@ export type RaceImageCredit = {
   author: string
   licence: string
   licenceUrl: string
+  /** The file page: Wikimedia Commons, or the site named in `sourceName`. */
   commonsUrl: string
+  /** The photo site, when the file page is not on Wikimedia Commons. */
+  sourceName?: string
+}
+
+/** The public credit for a photograph hosted on this site. */
+export function raceCardPhotoCredit(photo: RaceImageCredit): RaceImageCredit {
+  return {
+    author: photo.author,
+    licence: photo.licence,
+    licenceUrl: photo.licenceUrl,
+    commonsUrl: photo.commonsUrl,
+    ...(photo.sourceName ? { sourceName: photo.sourceName } : {})
+  }
 }
 
 export type RaceSeriesImageOverride = {
@@ -46,12 +60,7 @@ export type RaceSeriesImageOverride = {
  */
 export const RACE_SERIES_IMAGE_OVERRIDES: readonly RaceSeriesImageOverride[] =
   RACE_CARD_PHOTOS.flatMap(photo => {
-    const credit: RaceImageCredit = {
-      author: photo.author,
-      licence: photo.licence,
-      licenceUrl: photo.licenceUrl,
-      commonsUrl: photo.commonsUrl
-    }
+    const credit = raceCardPhotoCredit(photo)
     return photo.races.map(race => ({
       raceSlug: race.slug,
       imageUrl: photo.src,
@@ -75,12 +84,7 @@ export const CIRCUIT_IMAGE_CREDITS: ReadonlyMap<
             photo.circuitImageUrl,
             {
               alt: photo.alt,
-              credit: {
-                author: photo.author,
-                licence: photo.licence,
-                licenceUrl: photo.licenceUrl,
-                commonsUrl: photo.commonsUrl
-              }
+              credit: raceCardPhotoCredit(photo)
             }
           ] as const
         ]

@@ -4,6 +4,7 @@ import Link from "next/link"
 import { PageIntro } from "@/components/design/page-intro"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
+import { raceCardPhotoCredit } from "@/lib/race-series-image"
 
 type CreditedPhoto = {
   src: string
@@ -12,6 +13,7 @@ type CreditedPhoto = {
   licence: string
   licenceUrl: string
   commonsUrl: string
+  sourceName?: string
   usedOn: readonly { href: string; name: string }[]
 }
 
@@ -53,14 +55,7 @@ export default function ImageCreditsPage() {
                 />
               </div>
               <figcaption className="space-y-2">
-                <RacePhotoCredit
-                  credit={{
-                    author: photo.author,
-                    licence: photo.licence,
-                    licenceUrl: photo.licenceUrl,
-                    commonsUrl: photo.commonsUrl
-                  }}
-                />
+                <RacePhotoCredit credit={raceCardPhotoCredit(photo)} />
                 <p className="attribution">
                   Used on{" "}
                   {photo.usedOn.map((use, index) => (

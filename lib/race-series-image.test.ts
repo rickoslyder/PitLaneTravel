@@ -37,23 +37,33 @@ const VENUE_WORDS =
 
 describe("series-aware race photos", () => {
   it("ships licensed photographs from this site", () => {
-    expect(RACE_CARD_PHOTOS).toHaveLength(52)
-    expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(109)
+    expect(RACE_CARD_PHOTOS).toHaveLength(53)
+    expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(112)
     const srcs = new Set(
       RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.imageUrl)
     )
-    expect(srcs.size).toBe(52)
+    expect(srcs.size).toBe(53)
     for (const photo of RACE_CARD_PHOTOS) {
       expect(photo.src.startsWith("/images/race-cards/")).toBe(true)
       expect(photo.src.endsWith(".webp")).toBe(true)
       expect(photo.src).not.toMatch(/^https?:/)
-      expect(photo.commonsUrl).toMatch(
-        /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/
-      )
+      if (photo.sourceName === "Pexels") {
+        expect(photo.commonsUrl).toMatch(
+          /^https:\/\/www\.pexels\.com\/photo\/\d+\/$/
+        )
+        expect(photo.licence).toBe("Pexels License")
+        expect(photo.licenceUrl).toBe("https://www.pexels.com/license/")
+      } else {
+        expect(photo.sourceName).toBeUndefined()
+        expect(photo.commonsUrl).toMatch(
+          /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/
+        )
+      }
       expect(photo.author.trim().length).toBeGreaterThan(0)
       expect(photo.alt.trim().length).toBeGreaterThan(0)
       expect(
         photo.licence === "public domain" ||
+          photo.licence === "Pexels License" ||
           /^CC BY(?:-SA)? \d/.test(photo.licence) ||
           photo.licence.startsWith("CC0")
       ).toBe(true)
@@ -70,7 +80,7 @@ describe("series-aware race photos", () => {
       )
     }
     const slugs = RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.raceSlug)
-    expect(new Set(slugs).size).toBe(109)
+    expect(new Set(slugs).size).toBe(112)
     for (const gap of [
       "spanish-grand-prix-2027-f1-2027",
       "grand-prix-of-japan-2027-motogp-2027",
@@ -312,8 +322,8 @@ describe("series-aware race photos", () => {
 
   it("credits every stored Formula 1 venue photo by its site path", () => {
     const stored = RACE_CARD_PHOTOS.filter(photo => photo.circuitImageUrl)
-    expect(stored).toHaveLength(23)
-    expect(CIRCUIT_IMAGE_CREDITS.size).toBe(23)
+    expect(stored).toHaveLength(24)
+    expect(CIRCUIT_IMAGE_CREDITS.size).toBe(24)
     for (const photo of stored) {
       expect(photo.circuitImageUrl).toBe(photo.src)
       expect(photo.circuitImageUrl).toMatch(
@@ -355,10 +365,41 @@ describe("series-aware race photos", () => {
     expect(card.credit?.licence).toBe("CC BY-SA 4.0")
   })
 
-  it("leaves an uncredited stored photo without a credit", () => {
-    const card = raceCardImage({
+  it("credits the Jeddah photo to its photographer on Pexels", () => {
+    const listed = raceCardImage({
       name: "Saudi Arabian Grand Prix 2027",
       slug: "saudi-arabian-grand-prix-2027-f1-2027",
+      series: { slug: "f1", short_name: "F1", accent_color: null },
+      circuit: {
+        name: "Jeddah Corniche Circuit",
+        image_url: "https://cdn.example/old-uncredited.jpg"
+      }
+    })
+    expect(listed.src).toBe("/images/race-cards/jeddah-formula-1.webp")
+    expect(listed.credit).toEqual({
+      author: "Irfan Rahat",
+      licence: "Pexels License",
+      licenceUrl: "https://www.pexels.com/license/",
+      commonsUrl: "https://www.pexels.com/photo/12692700/",
+      sourceName: "Pexels"
+    })
+    const stored = raceCardImage({
+      name: "Saudi Arabian Grand Prix 2028",
+      slug: "saudi-arabian-grand-prix-2028-f1-2028",
+      series: { slug: "f1", short_name: "F1", accent_color: null },
+      circuit: {
+        name: "Jeddah Corniche Circuit",
+        image_url: "/images/race-cards/jeddah-formula-1.webp"
+      }
+    })
+    expect(stored.credit).toEqual(listed.credit)
+    expect(stored.alt).toBe(listed.alt)
+  })
+
+  it("leaves an uncredited stored photo without a credit", () => {
+    const card = raceCardImage({
+      name: "Saudi Arabian Grand Prix 2028",
+      slug: "saudi-arabian-grand-prix-2028-f1-2028",
       series: { slug: "f1", short_name: "F1", accent_color: null },
       circuit: {
         name: "Jeddah Corniche Circuit",

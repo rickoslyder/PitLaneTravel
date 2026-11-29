@@ -14,7 +14,10 @@ export type RaceCardPhoto = {
   author: string
   licence: string
   licenceUrl: string
+  /** The file page: Wikimedia Commons, or the site named in `sourceName`. */
   commonsUrl: string
+  /** The photo site, when the file page is not on Wikimedia Commons. */
+  sourceName?: string
   /** Shows a series' car at no particular venue, so circuit pages skip it. */
   anyVenue?: boolean
   /**
@@ -974,6 +977,30 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "japanese-grand-prix-2027-f1-2027",
         name: "Japanese Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/jeddah-formula-1.webp",
+    alt: "The floodlit Jeddah Corniche Circuit at night, curving past a Ferris wheel on the Red Sea waterfront",
+    author: "Irfan Rahat",
+    licence: "Pexels License",
+    licenceUrl: "https://www.pexels.com/license/",
+    commonsUrl: "https://www.pexels.com/photo/12692700/",
+    sourceName: "Pexels",
+    circuitImageUrl: "/images/race-cards/jeddah-formula-1.webp",
+    races: [
+      {
+        slug: "saudi-arabian-grand-prix-2025",
+        name: "Saudi Arabian Grand Prix 2025"
+      },
+      {
+        slug: "saudi-arabian-grand-prix-2026-f1-2026",
+        name: "Saudi Arabian Grand Prix 2026"
+      },
+      {
+        slug: "saudi-arabian-grand-prix-2027-f1-2027",
+        name: "Saudi Arabian Grand Prix 2027"
       }
     ]
   }
