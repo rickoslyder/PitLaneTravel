@@ -1,0 +1,205 @@
+{
+  "slug": "autodromo-hermanos-rodriguez",
+  "sources": [
+    "https://www.mexicogp.mx/informacion/transporte/",
+    "https://www.mexicogp.mx/donde-hospedarte"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Mexico City International Airport",
+        "code": "MEX",
+        "distance": null,
+        "note": "the closest major airport. Take a taxi or app ride. The organiser lists the airport zone as one of the closest places to stay.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Metro and Metrobús",
+      "Perimeter buses",
+      "Ticket2Ride shuttles"
+    ],
+    "stayAreas": [
+      {
+        "name": "Airport zone",
+        "summary": "named by the organiser as one of the closest areas to the circuit, quick by car and with public transport nearby."
+      },
+      {
+        "name": "Centro Histórico",
+        "summary": "not the closest, but plenty of hotels and good public transport."
+      },
+      {
+        "name": "Roma Norte",
+        "summary": "known for its nightlife, with public transport links towards Metro Line 9."
+      },
+      {
+        "name": "Condesa",
+        "summary": "restaurants and parks, with a Ticket2Ride boarding point."
+      },
+      {
+        "name": "Paseo de la Reforma",
+        "summary": "well placed, with Ticket2Ride from Reforma 222."
+      },
+      {
+        "name": "Polanco",
+        "summary": "high-end hotels, restaurants and museums, with Ticket2Ride from Plaza Carso."
+      },
+      {
+        "name": "Coyoacán",
+        "summary": "a traditional, cultural choice, home to the Casa Azul and the Anahuacalli."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Autódromo Hermanos Rodríguez is in the Magdalena Mixhuca sports complex, in the east of Mexico City and close to the airport. It hosts the F1 Mexico City Grand Prix. The transport details below are from the 2026 race, and the 2027 plan hasn't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Mexico City International Airport (MEX)",
+              "text": "the closest major airport. Take a taxi or app ride. The organiser lists the airport zone as one of the closest places to stay."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "metro-and-metrobus",
+          "title": "Metro and Metrobús",
+          "intro": null,
+          "items": [
+            {
+              "label": "Metro Line 9",
+              "text": "Velódromo, Ciudad Deportiva and Puebla stations are the main options, and the best one depends on your gate. A trip costs 5 pesos."
+            },
+            {
+              "label": "Metrobús Line 2",
+              "text": "Iztacalco and UPIICSA stations, depending on your gate. A trip costs 6 pesos."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "perimeter-buses",
+          "title": "Perimeter buses",
+          "intro": "Event buses run around the circuit perimeter from 07:00 to 20:00. Look for the blue sign on the windscreen. Stops are lettered, and you need your race ticket to ride.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "ticket2ride-shuttles",
+          "title": "Ticket2Ride shuttles",
+          "intro": "Private return shuttles ran from 13 points across the city in 2026, including Coapa, Condesa, Estadio Banorte, Hipódromo, Interlomas, Lindavista, Mundo E, Perisur, Plaza Carso, Reforma 222, Santa Fe and Venados.",
+          "items": [
+            {
+              "text": "350 pesos per person per day."
+            },
+            {
+              "text": "Boarding from 08:00, with the last departure at 08:30."
+            },
+            {
+              "text": "Return trips leave 1 hour after the last track activity. On Sunday, that's 1 hour after the trophy."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Check which Metro station is nearest your gate before you set off."
+            },
+            {
+              "text": "If you take Ticket2Ride, be at the boarding point by 08:30."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "airport-zone",
+          "title": "Airport zone",
+          "body": "named by the organiser as one of the closest areas to the circuit, quick by car and with public transport nearby."
+        },
+        {
+          "id": "centro-historico",
+          "title": "Centro Histórico",
+          "body": "not the closest, but plenty of hotels and good public transport."
+        },
+        {
+          "id": "roma-norte",
+          "title": "Roma Norte",
+          "body": "known for its nightlife, with public transport links towards Metro Line 9."
+        },
+        {
+          "id": "condesa",
+          "title": "Condesa",
+          "body": "restaurants and parks, with a Ticket2Ride boarding point."
+        },
+        {
+          "id": "paseo-de-la-reforma",
+          "title": "Paseo de la Reforma",
+          "body": "well placed, with Ticket2Ride from Reforma 222."
+        },
+        {
+          "id": "polanco",
+          "title": "Polanco",
+          "body": "high-end hotels, restaurants and museums, with Ticket2Ride from Plaza Carso."
+        },
+        {
+          "id": "coyoacan",
+          "title": "Coyoacán",
+          "body": "a traditional, cultural choice, home to the Casa Azul and the Anahuacalli."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at autodromo-hermanos-rodriguez",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "autodromo-hermanos-rodriguez",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at autodromo-hermanos-rodriguez",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near autodromo-hermanos-rodriguez",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#mexico-city-grand-prix"
+}

@@ -9,30 +9,34 @@
       {
         "name": "Milwaukee Mitchell International",
         "code": "MKE",
-        "distance": "about 102 km",
-        "note": "(63 miles). The track says it's within about 1 hour by road. Hire a car and take the I-43 north and Hwy 57.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "the track says it's within about 1 hour by road. Hire a car and take the I-43 north and Hwy 57.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Green Bay Austin Straubel International",
         "code": "GRB",
-        "distance": "about 90 km",
-        "note": "(56 miles). The track says it's within about 1 hour by road. Hire a car and take the I-43 south and Hwy 23.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "the track says it's within about 1 hour by road. Hire a car and take the I-43 south and Hwy 23.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Appleton International",
         "code": "ATW",
-        "distance": "about 105 km",
-        "note": "(65 miles), by hire car. The track says it's within about 45 minutes by road.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "by hire car. The track says it's within about 45 minutes by road.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Sheboygan County Memorial",
         "code": "SBM",
-        "distance": null,
-        "note": "about 10 minutes away, for private jets and small aircraft.",
-        "distanceSource": "editorial"
+        "distance": "about 10 minutes",
+        "note": "away, for private jets and small aircraft.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -43,15 +47,15 @@
     "stayAreas": [
       {
         "name": "Elkhart Lake",
-        "summary": "the village next to the track, about 5 km, around 10 minutes by road in clear traffic."
+        "summary": "the village next to the track."
       },
       {
         "name": "Plymouth",
-        "summary": "on the Hwy 23 and Hwy 67 route, about 8 km, around 10 minutes by road in clear traffic."
+        "summary": "on the Hwy 23 and Hwy 67 route."
       },
       {
         "name": "Sheboygan",
-        "summary": "the lakeshore city off the I-43, about 29 km, around 25 minutes by road in clear traffic."
+        "summary": "the lakeshore city off the I-43."
       }
     ]
   },
@@ -66,6 +70,25 @@
           "id": "nearest-airports",
           "title": "Nearest airports",
           "intro": "The track gives these drive times:",
+          "items": [
+            {
+              "label": "Milwaukee Mitchell International (MKE)",
+              "text": "the track says it's within about 1 hour by road. Hire a car and take the I-43 north and Hwy 57."
+            },
+            {
+              "label": "Green Bay Austin Straubel International (GRB)",
+              "text": "the track says it's within about 1 hour by road. Hire a car and take the I-43 south and Hwy 23."
+            },
+            {
+              "label": "Appleton International (ATW)",
+              "text": "by hire car. The track says it's within about 45 minutes by road."
+            },
+            {
+              "label": "Sheboygan County Memorial (SBM)",
+              "text": "about 10 minutes away, for private jets and small aircraft."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -141,17 +164,17 @@
         {
           "id": "elkhart-lake",
           "title": "Elkhart Lake",
-          "body": "the village next to the track, about 5 km, around 10 minutes by road in clear traffic."
+          "body": "the village next to the track."
         },
         {
           "id": "plymouth",
           "title": "Plymouth",
-          "body": "on the Hwy 23 and Hwy 67 route, about 8 km, around 10 minutes by road in clear traffic."
+          "body": "on the Hwy 23 and Hwy 67 route."
         },
         {
           "id": "sheboygan",
           "title": "Sheboygan",
-          "body": "the lakeshore city off the I-43, about 29 km, around 25 minutes by road in clear traffic."
+          "body": "the lakeshore city off the I-43."
         }
       ]
     }
@@ -159,22 +182,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at road america",
+      "alt": "Getting there at road-america",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "road america",
+      "alt": "road-america",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at road america",
+      "alt": "Getting around at road-america",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near road america",
+      "alt": "Where to stay near road-america",
       "src": null
     }
   ]

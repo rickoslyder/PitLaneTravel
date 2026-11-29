@@ -8,16 +8,18 @@
       {
         "name": "Federico Fellini Rimini Airport",
         "code": "RMI",
-        "distance": "about 17 km",
-        "note": "around 40 minutes by road in clear traffic, by taxi or car.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "by taxi or car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Bologna Guglielmo Marconi",
         "code": "BLQ",
-        "distance": "about 144 km",
-        "note": "around 1 hour 35 minutes by road in clear traffic, via the A14. Or take the train to Riccione or Rimini, then the event shuttle.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "via the A14. Or take the train to Riccione or Rimini, then the event shuttle.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -27,7 +29,7 @@
     "stayAreas": [
       {
         "name": "Rimini",
-        "summary": "10 km from the circuit, around 30 minutes by road in clear traffic."
+        "summary": "10 km from the circuit."
       }
     ]
   },
@@ -41,7 +43,18 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Federico Fellini Rimini Airport (RMI)",
+              "text": "by taxi or car."
+            },
+            {
+              "label": "Bologna Guglielmo Marconi (BLQ)",
+              "text": "via the A14. Or take the train to Riccione or Rimini, then the event shuttle."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -91,7 +104,7 @@
         {
           "id": "rimini",
           "title": "Rimini",
-          "body": "10 km from the circuit, around 30 minutes by road in clear traffic."
+          "body": "10 km from the circuit."
         }
       ]
     }
@@ -99,22 +112,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at misano world circuit marco simoncelli",
+      "alt": "Getting there at misano-world-circuit-marco-simoncelli",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "misano world circuit marco simoncelli",
+      "alt": "misano-world-circuit-marco-simoncelli",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at misano world circuit marco simoncelli",
+      "alt": "Getting around at misano-world-circuit-marco-simoncelli",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near misano world circuit marco simoncelli",
+      "alt": "Where to stay near misano-world-circuit-marco-simoncelli",
       "src": null
     }
   ]

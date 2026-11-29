@@ -1,0 +1,166 @@
+{
+  "slug": "marina-bay-street-circuit",
+  "sources": [
+    "https://www.lta.gov.sg/content/dam/ltagov/news/press/2026/260904_Transport_options_to_Marina_Centre_and_Padang_area_AnnexA.pdf",
+    "https://ticketing.formula1.com/singapore/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Singapore Changi",
+        "code": "SIN",
+        "distance": "about 35 minutes by MRT",
+        "note": "Take the MRT or a taxi.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "MRT by gate",
+      "Buses, taxis and private hire",
+      "On foot"
+    ],
+    "stayAreas": [
+      {
+        "name": "Marina Centre (Promenade)",
+        "summary": "Promenade MRT for Gate 2."
+      },
+      {
+        "name": "Civic District (City Hall)",
+        "summary": "City Hall MRT for Gates 3A, 3B and 7."
+      },
+      {
+        "name": "Marina Bay Sands / Bayfront",
+        "summary": "Bayfront MRT for Gate 8."
+      },
+      {
+        "name": "Raffles Place / CBD",
+        "summary": "Raffles Place MRT for Gates 4, 5 and 6."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Marina Bay Street Circuit runs through Singapore's Marina Bay and Civic District, right in the city centre. It hosts the F1 Singapore Grand Prix at night. The details below are from the Land Transport Authority's 2026 race notice, and gates may change for 2027. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Singapore Changi (SIN)",
+              "text": "about 35 minutes by MRT. Take the MRT or a taxi."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "mrt-by-gate",
+          "title": "MRT by gate",
+          "intro": null,
+          "items": null,
+          "body": "<table>\n  <thead>\n    <tr><th>Gate</th><th>MRT station</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Gate 1</td><td>Nicoll Highway (Circle Line)</td></tr>\n    <tr><td>Gate 2</td><td>Promenade (Circle and Downtown lines)</td></tr>\n    <tr><td>Gates 3A, 3B and 7</td><td>City Hall (North South and East West lines) and Esplanade (Circle Line)</td></tr>\n    <tr><td>Gates 4, 5 and 6</td><td>Raffles Place (North South and East West lines)</td></tr>\n    <tr><td>Gate 8</td><td>Bayfront (Circle and Downtown lines)</td></tr>\n  </tbody>\n</table>"
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "buses-taxis-and-private-hire",
+          "title": "Buses, taxis and private hire",
+          "intro": null,
+          "items": [
+            {
+              "text": "Buses are diverted around the road closures. Walk from stops outside the closed area, or switch to the MRT."
+            },
+            {
+              "text": "Taxis and private hire cars can only pick up and drop off at designated points. Outside track hours, taxis use the Access Lane."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "on-foot",
+          "title": "On foot",
+          "intro": "Most pedestrian routes stay open, except inside the F1 Circuit Park. Signs direct you around it.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Pick your MRT station by gate using the table above."
+            },
+            {
+              "text": "Walking is often quicker than a car inside the closure zone."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "marina-centre-promenade",
+          "title": "Marina Centre (Promenade)",
+          "body": "Promenade MRT for Gate 2."
+        },
+        {
+          "id": "civic-district-city-hall",
+          "title": "Civic District (City Hall)",
+          "body": "City Hall MRT for Gates 3A, 3B and 7."
+        },
+        {
+          "id": "marina-bay-sands-bayfront",
+          "title": "Marina Bay Sands / Bayfront",
+          "body": "Bayfront MRT for Gate 8."
+        },
+        {
+          "id": "raffles-place-cbd",
+          "title": "Raffles Place / CBD",
+          "body": "Raffles Place MRT for Gates 4, 5 and 6."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at marina-bay-street-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "marina-bay-street-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at marina-bay-street-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near marina-bay-street-circuit",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#singapore-grand-prix"
+}

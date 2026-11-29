@@ -8,23 +8,26 @@
       {
         "name": "John Glenn Columbus International",
         "code": "CMH",
-        "distance": "about 99 km",
-        "note": "(62 miles), around 1 hour 20 minutes by road in clear traffic. Hire a car and take the I-71 to exit 165 (OH-97).",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car and take the I-71 to exit 165 (OH-97).",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Cleveland Hopkins International",
         "code": "CLE",
-        "distance": "about 130 km",
-        "note": "(81 miles), around 1 hour 40 minutes by road in clear traffic. Hire a car and take the I-71 south.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car and take the I-71 south.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Mansfield Lahm Regional",
         "code": "MFD",
-        "distance": "about 28 km",
-        "note": "around 35 minutes by road in clear traffic, for small planes only.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "for small planes only.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -34,7 +37,7 @@
     "stayAreas": [
       {
         "name": "Lexington, Ohio",
-        "summary": "the village next to the track, about 6 km, around 10 minutes by road in clear traffic."
+        "summary": "the village next to the track."
       },
       {
         "name": "Bellville and Mansfield",
@@ -52,7 +55,22 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "John Glenn Columbus International (CMH)",
+              "text": "Hire a car and take the I-71 to exit 165 (OH-97)."
+            },
+            {
+              "label": "Cleveland Hopkins International (CLE)",
+              "text": "Hire a car and take the I-71 south."
+            },
+            {
+              "label": "Mansfield Lahm Regional (MFD)",
+              "text": "for small planes only."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -115,7 +133,7 @@
         {
           "id": "lexington-ohio",
           "title": "Lexington, Ohio",
-          "body": "the village next to the track, about 6 km, around 10 minutes by road in clear traffic."
+          "body": "the village next to the track."
         },
         {
           "id": "bellville-and-mansfield",
@@ -128,22 +146,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at mid ohio sports car course",
+      "alt": "Getting there at mid-ohio-sports-car-course",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "mid ohio sports car course",
+      "alt": "mid-ohio-sports-car-course",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at mid ohio sports car course",
+      "alt": "Getting around at mid-ohio-sports-car-course",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near mid ohio sports car course",
+      "alt": "Where to stay near mid-ohio-sports-car-course",
       "src": null
     }
   ]

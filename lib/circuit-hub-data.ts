@@ -611,6 +611,12 @@ function distanceKilometres(distance: string | null): number | null {
  * published copy may not sort by distance. When every distance is known,
  * the nearest row is chosen on its own.
  */
+function airportDistancePhrase(distance: string): string {
+  if (/from the circuit\b/i.test(distance)) return distance
+  if (/\bminutes?\b|\baccording to\b/i.test(distance)) return distance
+  return `${distance} from the circuit`
+}
+
 function nearestListedAirport(airports: readonly CircuitHubAirport[]): {
   airport: CircuitHubAirport
   known: boolean
@@ -1163,7 +1169,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     keyFacts.push({
       term: known ? "Nearest airport" : "Airport",
       text: airport.distance
-        ? `${airport.name}, ${airport.distance} from the circuit`
+        ? `${airport.name}, ${airportDistancePhrase(airport.distance)}`
         : airport.name,
       link: null
     })

@@ -13,16 +13,16 @@
         "name": "Shanghai Hongqiao International",
         "code": "SHA",
         "distance": "about 20 km",
-        "note": "around 30 minutes by road. Take a taxi or ride-hailing car, or the Metro (Line 2 or 10), then change to Line 11 for Shanghai Circuit station.",
+        "note": "Take a taxi or ride-hailing car, or the Metro (Line 2 or 10), then change to Line 11 for Shanghai Circuit station.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Shanghai Pudong International",
         "code": "PVG",
-        "distance": "about 70 km",
-        "note": "by road, so allow at least an hour. Take a taxi or ride-hailing car, or Metro Line 2, then change to Line 11.",
-        "distanceSource": "editorial",
+        "distance": null,
+        "note": "the farther of the two airports, so allow plenty of time. Take a taxi or ride-hailing car, or Metro Line 2, then change to Line 11.",
+        "distanceSource": "pending",
         "overridesStoredDistance": true
       }
     ],
@@ -35,11 +35,11 @@
     "stayAreas": [
       {
         "name": "Jiading New City",
-        "summary": "the Line 11 hub nearest the circuit, about 4 km, around 5 minutes by road in clear traffic. Volunteers helped here on race days."
+        "summary": "the Line 11 hub nearest the circuit. Volunteers helped here on race days."
       },
       {
         "name": "Central Shanghai (People's Square / Jing'an)",
-        "summary": "city-centre hotels, about 38 km, around 1 hour by road in clear traffic. Line 11, via the Jiaotong University or Longde Rd interchange, takes about an hour."
+        "summary": "city-centre hotels. Line 11, via the Jiaotong University or Longde Rd interchange, takes about an hour."
       }
     ]
   },
@@ -53,7 +53,18 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Shanghai Hongqiao International (SHA)",
+              "text": "about 20 km from the circuit. Take a taxi or ride-hailing car, or the Metro (Line 2 or 10), then change to Line 11 for Shanghai Circuit station."
+            },
+            {
+              "label": "Shanghai Pudong International (PVG)",
+              "text": "the farther of the two airports, so allow plenty of time. Take a taxi or ride-hailing car, or Metro Line 2, then change to Line 11."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -124,12 +135,12 @@
         {
           "id": "jiading-new-city",
           "title": "Jiading New City",
-          "body": "the Line 11 hub nearest the circuit, about 4 km, around 5 minutes by road in clear traffic. Volunteers helped here on race days."
+          "body": "the Line 11 hub nearest the circuit. Volunteers helped here on race days."
         },
         {
           "id": "central-shanghai-people-s-square-jing-an",
           "title": "Central Shanghai (People's Square / Jing'an)",
-          "body": "city-centre hotels, about 38 km, around 1 hour by road in clear traffic. Line 11, via the Jiaotong University or Longde Rd interchange, takes about an hour."
+          "body": "city-centre hotels. Line 11, via the Jiaotong University or Longde Rd interchange, takes about an hour."
         }
       ]
     }
@@ -137,22 +148,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at shanghai international circuit",
-      "src": "/images/circuits/shanghai-international-circuit/photo-getting-there-800.webp"
+      "alt": "Getting there at shanghai-international-circuit",
+      "src": null
     },
     {
       "id": "overview",
-      "alt": "shanghai international circuit",
-      "src": "/images/circuits/shanghai-international-circuit/photo-overview-800.webp"
+      "alt": "shanghai-international-circuit",
+      "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at shanghai international circuit",
+      "alt": "Getting around at shanghai-international-circuit",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near shanghai international circuit",
+      "alt": "Where to stay near shanghai-international-circuit",
       "src": null
     }
   ],

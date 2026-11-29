@@ -11,16 +11,18 @@
       {
         "name": "Toronto Pearson International",
         "code": "YYZ",
-        "distance": "about 46 km",
-        "note": "around 45 minutes by road in clear traffic. Hire a car or take a taxi, or take the UP Express or GO to Union Station, then the Stouffville line to Unionville GO.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car or take a taxi, or take the UP Express or GO to Union Station, then the Stouffville line to Unionville GO.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Billy Bishop Toronto City",
         "code": "YTZ",
-        "distance": "about 35 km",
-        "note": "around 35 minutes by road in clear traffic. Take a taxi to Union Station, then the GO Stouffville line.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Take a taxi to Union Station, then the GO Stouffville line.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -36,7 +38,7 @@
       },
       {
         "name": "Downtown Toronto (Union Station)",
-        "summary": "about 31 km, around 30 minutes by road in clear traffic. There's the GO Stouffville line from Union Station to Unionville GO."
+        "summary": "There's the GO Stouffville line from Union Station to Unionville GO."
       }
     ]
   },
@@ -51,6 +53,17 @@
           "id": "nearest-airports",
           "title": "Nearest airports",
           "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "items": [
+            {
+              "label": "Toronto Pearson International (YYZ)",
+              "text": "Hire a car or take a taxi, or take the UP Express or GO to Union Station, then the Stouffville line to Unionville GO."
+            },
+            {
+              "label": "Billy Bishop Toronto City (YTZ)",
+              "text": "Take a taxi to Union Station, then the GO Stouffville line."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -139,7 +152,7 @@
         {
           "id": "downtown-toronto-union-station",
           "title": "Downtown Toronto (Union Station)",
-          "body": "about 31 km, around 30 minutes by road in clear traffic. There's the GO Stouffville line from Union Station to Unionville GO."
+          "body": "There's the GO Stouffville line from Union Station to Unionville GO."
         }
       ]
     }
@@ -147,22 +160,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at streets of markham",
+      "alt": "Getting there at streets-of-markham",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "streets of markham",
+      "alt": "streets-of-markham",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at streets of markham",
+      "alt": "Getting around at streets-of-markham",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near streets of markham",
+      "alt": "Where to stay near streets-of-markham",
       "src": null
     }
   ]

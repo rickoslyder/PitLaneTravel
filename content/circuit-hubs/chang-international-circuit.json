@@ -8,23 +8,26 @@
       {
         "name": "Buriram Airport",
         "code": "BFV",
-        "distance": "about 42 km",
-        "note": "around 1 hour by road in clear traffic. Take a taxi or a hotel transfer. Flights arrive from Bangkok Don Mueang.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Take a taxi or a hotel transfer. Flights arrive from Bangkok Don Mueang.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Bangkok Don Mueang International",
         "code": "DMK",
         "distance": null,
         "note": "take a domestic flight to Buriram. By road it's about 400 km to Buriram town.",
-        "distanceSource": "editorial"
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Bangkok Suvarnabhumi",
         "code": "BKK",
-        "distance": "about 399 km",
-        "note": "around 5 hours 10 minutes by road in clear traffic. Hire a car or take a coach.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car or take a coach.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -33,7 +36,7 @@
     "stayAreas": [
       {
         "name": "Buriram town",
-        "summary": "the closest base, about 8 km, around 20 minutes by road in clear traffic. Hotels fill up with teams and fans, so book early. In 2026, local hotels cost roughly 200 to 800 baht a night, tourist hotels around 1,000 baht, and upscale hotels from 4,000 baht."
+        "summary": "the closest base. Hotels fill up with teams and fans, so book early. In 2026, local hotels cost roughly 200 to 800 baht a night, tourist hotels around 1,000 baht, and upscale hotels from 4,000 baht."
       }
     ]
   },
@@ -48,6 +51,21 @@
           "id": "nearest-airports",
           "title": "Nearest airports",
           "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "items": [
+            {
+              "label": "Buriram Airport (BFV)",
+              "text": "Take a taxi or a hotel transfer. Flights arrive from Bangkok Don Mueang."
+            },
+            {
+              "label": "Bangkok Don Mueang International (DMK)",
+              "text": "take a domestic flight to Buriram. By road it's about 400 km to Buriram town."
+            },
+            {
+              "label": "Bangkok Suvarnabhumi (BKK)",
+              "text": "Hire a car or take a coach."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -90,7 +108,7 @@
         {
           "id": "buriram-town",
           "title": "Buriram town",
-          "body": "the closest base, about 8 km, around 20 minutes by road in clear traffic. Hotels fill up with teams and fans, so book early. In 2026, local hotels cost roughly 200 to 800 baht a night, tourist hotels around 1,000 baht, and upscale hotels from 4,000 baht."
+          "body": "the closest base. Hotels fill up with teams and fans, so book early. In 2026, local hotels cost roughly 200 to 800 baht a night, tourist hotels around 1,000 baht, and upscale hotels from 4,000 baht."
         }
       ]
     }
@@ -98,22 +116,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at chang international circuit",
+      "alt": "Getting there at chang-international-circuit",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "chang international circuit",
+      "alt": "chang-international-circuit",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at chang international circuit",
+      "alt": "Getting around at chang-international-circuit",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near chang international circuit",
+      "alt": "Where to stay near chang-international-circuit",
       "src": null
     }
   ]

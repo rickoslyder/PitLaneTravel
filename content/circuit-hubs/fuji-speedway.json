@@ -10,23 +10,26 @@
       {
         "name": "Tokyo Haneda",
         "code": "HND",
-        "distance": "about 114 km",
-        "note": "around 1 hour 45 minutes by road in clear traffic. Hire a car and take the Tomei Expressway, or take the train to Gotemba, then the bus.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car and take the Tomei Expressway, or take the train to Gotemba, then the bus.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Mt. Fuji Shizuoka Airport",
         "code": "FSZ",
-        "distance": "about 121 km",
-        "note": "around 1 hour 45 minutes by road in clear traffic, by hire car.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "by hire car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Tokyo Narita",
         "code": "NRT",
-        "distance": "about 177 km",
-        "note": "around 2 hours 35 minutes by road in clear traffic. Hire a car, or take the train through Tokyo to Gotemba, then the bus.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car, or take the train through Tokyo to Gotemba, then the bus.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -37,11 +40,11 @@
     "stayAreas": [
       {
         "name": "Gotemba",
-        "summary": "the station town for the event bus and the regular bus, about 11 km, around 20 minutes by road in clear traffic."
+        "summary": "the station town for the event bus and the regular bus."
       },
       {
         "name": "Oyama (Suruga-Oyama Station)",
-        "summary": "the nearest rail station to the West Gate, about 8 km, around 15 minutes by road in clear traffic. It's served by bus."
+        "summary": "the nearest rail station to the West Gate. It's served by bus."
       }
     ]
   },
@@ -55,7 +58,22 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Tokyo Haneda (HND)",
+              "text": "Hire a car and take the Tomei Expressway, or take the train to Gotemba, then the bus."
+            },
+            {
+              "label": "Mt. Fuji Shizuoka Airport (FSZ)",
+              "text": "by hire car."
+            },
+            {
+              "label": "Tokyo Narita (NRT)",
+              "text": "Hire a car, or take the train through Tokyo to Gotemba, then the bus."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -138,12 +156,12 @@
         {
           "id": "gotemba",
           "title": "Gotemba",
-          "body": "the station town for the event bus and the regular bus, about 11 km, around 20 minutes by road in clear traffic."
+          "body": "the station town for the event bus and the regular bus."
         },
         {
           "id": "oyama-suruga-oyama-station",
           "title": "Oyama (Suruga-Oyama Station)",
-          "body": "the nearest rail station to the West Gate, about 8 km, around 15 minutes by road in clear traffic. It's served by bus."
+          "body": "the nearest rail station to the West Gate. It's served by bus."
         }
       ]
     }
@@ -151,22 +169,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at fuji speedway",
+      "alt": "Getting there at fuji-speedway",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "fuji speedway",
+      "alt": "fuji-speedway",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at fuji speedway",
+      "alt": "Getting around at fuji-speedway",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near fuji speedway",
+      "alt": "Where to stay near fuji-speedway",
       "src": null
     }
   ]

@@ -10,25 +10,26 @@
       {
         "name": "Jerez Airport",
         "code": "XRY",
-        "distance": "about 9 km, around 23 minutes by road in clear traffic",
+        "distance": null,
         "note": "by taxi or car.",
-        "distanceSource": "editorial",
+        "distanceSource": "pending",
         "overridesStoredDistance": true
       },
       {
         "name": "Seville Airport",
         "code": "SVQ",
-        "distance": "about 100 km",
-        "note": "around 1 hour 15 minutes by road in clear traffic. Hire a car and take the AP-4.",
-        "distanceSource": "editorial",
+        "distance": null,
+        "note": "Hire a car and take the AP-4.",
+        "distanceSource": "pending",
         "overridesStoredDistance": true
       },
       {
         "name": "Málaga Airport",
         "code": "AGP",
-        "distance": "about 228 km",
-        "note": "around 2 hours 50 minutes by road in clear traffic, by hire car.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "by hire car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -39,7 +40,7 @@
     "stayAreas": [
       {
         "name": "Jerez de la Frontera city centre",
-        "summary": "about 10 km, around 15 minutes by road in clear traffic. Both shuttle stops are in Jerez."
+        "summary": "Both shuttle stops are in Jerez."
       }
     ]
   },
@@ -53,7 +54,22 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Jerez Airport (XRY)",
+              "text": "by taxi or car."
+            },
+            {
+              "label": "Seville Airport (SVQ)",
+              "text": "Hire a car and take the AP-4."
+            },
+            {
+              "label": "Málaga Airport (AGP)",
+              "text": "by hire car."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -146,7 +162,7 @@
         {
           "id": "jerez-de-la-frontera-city-centre",
           "title": "Jerez de la Frontera city centre",
-          "body": "about 10 km, around 15 minutes by road in clear traffic. Both shuttle stops are in Jerez."
+          "body": "Both shuttle stops are in Jerez."
         }
       ]
     }
@@ -154,22 +170,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at circuito de jerez angel nieto",
+      "alt": "Getting there at circuito-de-jerez-angel-nieto",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "circuito de jerez angel nieto",
+      "alt": "circuito-de-jerez-angel-nieto",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at circuito de jerez angel nieto",
+      "alt": "Getting around at circuito-de-jerez-angel-nieto",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near circuito de jerez angel nieto",
+      "alt": "Where to stay near circuito-de-jerez-angel-nieto",
       "src": null
     }
   ]

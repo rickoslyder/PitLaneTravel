@@ -9,16 +9,18 @@
       {
         "name": "Buenos Aires Ezeiza International Airport",
         "code": "EZE",
-        "distance": "about 20 km",
-        "note": "around 20 minutes by road in clear traffic, by taxi, remis or app car.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "by taxi, remis or app car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Aeroparque Jorge Newbery",
         "code": "AEP",
-        "distance": "about 30 km",
-        "note": "around 30 minutes by road in clear traffic, by taxi or app car. You can also go by city bus or Subte through the centre.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "by taxi or app car. You can also go by city bus or Subte through the centre.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -29,11 +31,11 @@
     "stayAreas": [
       {
         "name": "Microcentro / San Nicolás",
-        "summary": "the central hotel district, about 18 km, around 20 minutes by road in clear traffic. Subte Line E runs from the centre to Plaza de los Virreyes for the Premetro."
+        "summary": "the central hotel district. Subte Line E runs from the centre to Plaza de los Virreyes for the Premetro."
       },
       {
         "name": "Palermo",
-        "summary": "a large hotel area in the north of the city, about 15 km, around 25 minutes by road in clear traffic. It's close to Aeroparque (AEP)."
+        "summary": "a large hotel area in the north of the city. It's close to Aeroparque (AEP)."
       }
     ]
   },
@@ -47,7 +49,18 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Buenos Aires Ezeiza International Airport (EZE)",
+              "text": "by taxi, remis or app car."
+            },
+            {
+              "label": "Aeroparque Jorge Newbery (AEP)",
+              "text": "by taxi or app car. You can also go by city bus or Subte through the centre."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -109,14 +122,14 @@
       "notice": null,
       "cards": [
         {
-          "id": "microcentro-san-nicol-s",
+          "id": "microcentro-san-nicolas",
           "title": "Microcentro / San Nicolás",
-          "body": "the central hotel district, about 18 km, around 20 minutes by road in clear traffic. Subte Line E runs from the centre to Plaza de los Virreyes for the Premetro."
+          "body": "the central hotel district. Subte Line E runs from the centre to Plaza de los Virreyes for the Premetro."
         },
         {
           "id": "palermo",
           "title": "Palermo",
-          "body": "a large hotel area in the north of the city, about 15 km, around 25 minutes by road in clear traffic. It's close to Aeroparque (AEP)."
+          "body": "a large hotel area in the north of the city. It's close to Aeroparque (AEP)."
         }
       ]
     }
@@ -124,22 +137,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at autodromo oscar y juan galvez",
+      "alt": "Getting there at autodromo-oscar-y-juan-galvez",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "autodromo oscar y juan galvez",
+      "alt": "autodromo-oscar-y-juan-galvez",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at autodromo oscar y juan galvez",
+      "alt": "Getting around at autodromo-oscar-y-juan-galvez",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near autodromo oscar y juan galvez",
+      "alt": "Where to stay near autodromo-oscar-y-juan-galvez",
       "src": null
     }
   ]

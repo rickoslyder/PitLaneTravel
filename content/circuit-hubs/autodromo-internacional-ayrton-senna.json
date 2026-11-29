@@ -8,16 +8,18 @@
       {
         "name": "Goiânia Santa Genoveva International Airport",
         "code": "GYN",
-        "distance": "about 16 km",
-        "note": "around 20 minutes by road in clear traffic. Take a taxi or app car, or a city bus to Terminal Praça da Bíblia, then the event shuttle bus.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Take a taxi or app car, or a city bus to Terminal Praça da Bíblia, then the event shuttle bus.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Brasília International Airport",
         "code": "BSB",
-        "distance": "about 206 km",
-        "note": "around 3 hours by road in clear traffic. Hire a car or take an intercity coach to Goiânia.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car or take an intercity coach to Goiânia.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -28,15 +30,15 @@
     "stayAreas": [
       {
         "name": "Setor Central (near Terminal Paulo Garcia)",
-        "summary": "central Goiânia, about 10 km, around 10 minutes by road in clear traffic."
+        "summary": "central Goiânia."
       },
       {
         "name": "Setor Leste Universitário (near Terminal Praça da Bíblia)",
-        "summary": "about 9 km, around 10 minutes by road in clear traffic. This is also the terminal the city bus from the airport serves."
+        "summary": "This is also the terminal the city bus from the airport serves."
       },
       {
         "name": "Setor Pedro Ludovico and Setor Marista (near Terminal Isidória)",
-        "summary": "about 9 km, around 10 minutes by road in clear traffic."
+        "summary": "Terminal Isidória was one of the official event-shuttle terminals."
       }
     ]
   },
@@ -50,7 +52,18 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Goiânia Santa Genoveva International Airport (GYN)",
+              "text": "Take a taxi or app car, or a city bus to Terminal Praça da Bíblia, then the event shuttle bus."
+            },
+            {
+              "label": "Brasília International Airport (BSB)",
+              "text": "Hire a car or take an intercity coach to Goiânia."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -118,23 +131,23 @@
     {
       "id": "where-to-stay",
       "label": "Where to stay",
-      "intro": null,
+      "intro": "Base yourself near one of the three shuttle terminals and you can ride straight to the circuit.",
       "notice": null,
       "cards": [
         {
           "id": "setor-central-near-terminal-paulo-garcia",
           "title": "Setor Central (near Terminal Paulo Garcia)",
-          "body": "central Goiânia, about 10 km, around 10 minutes by road in clear traffic."
+          "body": "central Goiânia."
         },
         {
-          "id": "setor-leste-universit-rio-near-terminal-pra-a-da-b-blia",
+          "id": "setor-leste-universitario-near-terminal-praca-da-biblia",
           "title": "Setor Leste Universitário (near Terminal Praça da Bíblia)",
-          "body": "about 9 km, around 10 minutes by road in clear traffic. This is also the terminal the city bus from the airport serves."
+          "body": "This is also the terminal the city bus from the airport serves."
         },
         {
-          "id": "setor-pedro-ludovico-and-setor-marista-near-terminal-isid-ria",
+          "id": "setor-pedro-ludovico-and-setor-marista-near-terminal-isidoria",
           "title": "Setor Pedro Ludovico and Setor Marista (near Terminal Isidória)",
-          "body": "about 9 km, around 10 minutes by road in clear traffic."
+          "body": "Terminal Isidória was one of the official event-shuttle terminals."
         }
       ]
     }
@@ -142,22 +155,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at autodromo internacional ayrton senna",
+      "alt": "Getting there at autodromo-internacional-ayrton-senna",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "autodromo internacional ayrton senna",
+      "alt": "autodromo-internacional-ayrton-senna",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at autodromo internacional ayrton senna",
+      "alt": "Getting around at autodromo-internacional-ayrton-senna",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near autodromo internacional ayrton senna",
+      "alt": "Where to stay near autodromo-internacional-ayrton-senna",
       "src": null
     }
   ]

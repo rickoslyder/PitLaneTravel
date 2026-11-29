@@ -11,14 +11,16 @@
         "code": "HND",
         "distance": null,
         "note": "the airport limousine bus takes about 25 minutes. You can also take a taxi or the train.",
-        "distanceSource": "editorial"
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Tokyo Narita",
         "code": "NRT",
         "distance": null,
         "note": "the airport limousine bus takes about 60 minutes.",
-        "distanceSource": "editorial"
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -32,7 +34,7 @@
       },
       {
         "name": "Shimbashi and Shiodome",
-        "summary": "central Tokyo, at the Yurikamome terminus, about 6 km, around 10 minutes by road in clear traffic."
+        "summary": "central Tokyo, at the Yurikamome terminus."
       }
     ]
   },
@@ -47,6 +49,17 @@
           "id": "nearest-airports",
           "title": "Nearest airports",
           "intro": null,
+          "items": [
+            {
+              "label": "Tokyo Haneda (HND)",
+              "text": "the airport limousine bus takes about 25 minutes. You can also take a taxi or the train."
+            },
+            {
+              "label": "Tokyo Narita (NRT)",
+              "text": "the airport limousine bus takes about 60 minutes."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -114,7 +127,7 @@
         {
           "id": "shimbashi-and-shiodome",
           "title": "Shimbashi and Shiodome",
-          "body": "central Tokyo, at the Yurikamome terminus, about 6 km, around 10 minutes by road in clear traffic."
+          "body": "central Tokyo, at the Yurikamome terminus."
         }
       ]
     }
@@ -122,22 +135,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at tokyo street circuit",
+      "alt": "Getting there at tokyo-street-circuit",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "tokyo street circuit",
+      "alt": "tokyo-street-circuit",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at tokyo street circuit",
+      "alt": "Getting around at tokyo-street-circuit",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near tokyo street circuit",
+      "alt": "Where to stay near tokyo-street-circuit",
       "src": null
     }
   ]

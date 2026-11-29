@@ -13,29 +13,33 @@
         "name": "Monterey Regional",
         "code": "MRY",
         "distance": null,
-        "note": "7 miles (11 km), around 30 minutes by road in clear traffic. Hire a car, or take a taxi or rideshare.",
-        "distanceSource": "editorial"
+        "note": "7 miles (11 km) from the track. Hire a car, or take a taxi or rideshare.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "San Jose Mineta International",
         "code": "SJC",
         "distance": null,
-        "note": "75 miles (121 km), around 1 hour 40 minutes by road in clear traffic, by hire car.",
-        "distanceSource": "editorial"
+        "note": "75 miles (121 km) from the track, by hire car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Oakland International",
         "code": "OAK",
         "distance": null,
-        "note": "106 miles (171 km), around 2 hours 15 minutes by road in clear traffic, by hire car.",
-        "distanceSource": "editorial"
+        "note": "106 miles (171 km) from the track, by hire car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "San Francisco International",
         "code": "SFO",
         "distance": null,
-        "note": "107 miles (172 km), around 2 hours 10 minutes by road in clear traffic, by hire car.",
-        "distanceSource": "editorial"
+        "note": "107 miles (172 km) from the track, by hire car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -45,11 +49,11 @@
     "stayAreas": [
       {
         "name": "Monterey",
-        "summary": "on the Monterey Peninsula, about 17 km, around 20 minutes by road in clear traffic."
+        "summary": "on the Monterey Peninsula."
       },
       {
         "name": "Salinas",
-        "summary": "east of the track along the Monterey-Salinas Hwy (68), about 20 km, around 20 minutes by road in clear traffic."
+        "summary": "east of the track along the Monterey-Salinas Hwy (68)."
       }
     ]
   },
@@ -63,7 +67,26 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "The track gives these distances:\n\n\nRoad times are for normal traffic. Allow longer on race days.",
+          "intro": "The track gives these distances:\n\nAllow longer on race days.",
+          "items": [
+            {
+              "label": "Monterey Regional (MRY)",
+              "text": "7 miles (11 km) from the track. Hire a car, or take a taxi or rideshare."
+            },
+            {
+              "label": "San Jose Mineta International (SJC)",
+              "text": "75 miles (121 km) from the track, by hire car."
+            },
+            {
+              "label": "Oakland International (OAK)",
+              "text": "106 miles (171 km) from the track, by hire car."
+            },
+            {
+              "label": "San Francisco International (SFO)",
+              "text": "107 miles (172 km) from the track, by hire car."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -93,14 +116,14 @@
             },
             {
               "label": "Preferred parking",
-              "text": "in the Green Lakebed area. It's day-use only and sold separately from admission."
+              "text": "in the Green Lakebed area. It's day-use only and sold separately from admission. - IMSA (30 April–2 May 2027): $85 for 3 days. - INDYCAR (3–5 September 2027): $110 for 3 days, or $55 a day."
             },
             {
               "label": "Overnight",
               "text": "you can't leave a vehicle overnight in general or preferred parking without a camping pass."
             }
           ],
-          "body": "- IMSA (30 April–2 May 2027): $85 for 3 days.\n  - INDYCAR (3–5 September 2027): $110 for 3 days, or $55 a day."
+          "body": null
         }
       ]
     },
@@ -135,12 +158,12 @@
         {
           "id": "monterey",
           "title": "Monterey",
-          "body": "on the Monterey Peninsula, about 17 km, around 20 minutes by road in clear traffic."
+          "body": "on the Monterey Peninsula."
         },
         {
           "id": "salinas",
           "title": "Salinas",
-          "body": "east of the track along the Monterey-Salinas Hwy (68), about 20 km, around 20 minutes by road in clear traffic."
+          "body": "east of the track along the Monterey-Salinas Hwy (68)."
         }
       ]
     }
@@ -148,22 +171,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at weathertech raceway laguna seca",
+      "alt": "Getting there at weathertech-raceway-laguna-seca",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "weathertech raceway laguna seca",
+      "alt": "weathertech-raceway-laguna-seca",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at weathertech raceway laguna seca",
+      "alt": "Getting around at weathertech-raceway-laguna-seca",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near weathertech raceway laguna seca",
+      "alt": "Where to stay near weathertech-raceway-laguna-seca",
       "src": null
     }
   ]

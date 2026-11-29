@@ -13,9 +13,10 @@
       {
         "name": "Berlin Brandenburg",
         "code": "BER",
-        "distance": "about 21 km",
-        "note": "around 20 minutes by road in clear traffic.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Berlin's airport. Take the S-Bahn S45 to Tempelhof, or a regional train to the Ring, or a taxi.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -27,11 +28,11 @@
     "stayAreas": [
       {
         "name": "Kreuzberg and Tempelhof",
-        "summary": "the neighbourhoods around Tempelhofer Feld, about 5 km, around 10 minutes by road in clear traffic."
+        "summary": "the neighbourhoods around Tempelhofer Feld."
       },
       {
         "name": "Mitte (Friedrichstraße)",
-        "summary": "central Berlin, about 8 km, around 15 minutes by road in clear traffic."
+        "summary": "central Berlin."
       }
     ]
   },
@@ -43,9 +44,16 @@
       "notice": null,
       "cards": [
         {
-          "id": "nearest-airports",
+          "id": "nearest-airport",
           "title": "Nearest airport",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Berlin Brandenburg (BER)",
+              "text": "Berlin's airport. Take the S-Bahn S45 to Tempelhof, or a regional train to the Ring, or a taxi."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -131,12 +139,12 @@
         {
           "id": "kreuzberg-and-tempelhof",
           "title": "Kreuzberg and Tempelhof",
-          "body": "the neighbourhoods around Tempelhofer Feld, about 5 km, around 10 minutes by road in clear traffic."
+          "body": "the neighbourhoods around Tempelhofer Feld."
         },
         {
           "id": "mitte-friedrichstra-e",
           "title": "Mitte (Friedrichstraße)",
-          "body": "central Berlin, about 8 km, around 15 minutes by road in clear traffic."
+          "body": "central Berlin."
         }
       ]
     }
@@ -144,22 +152,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at tempelhof airport street circuit",
+      "alt": "Getting there at tempelhof-airport-street-circuit",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "tempelhof airport street circuit",
+      "alt": "tempelhof-airport-street-circuit",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at tempelhof airport street circuit",
+      "alt": "Getting around at tempelhof-airport-street-circuit",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near tempelhof airport street circuit",
+      "alt": "Where to stay near tempelhof-airport-street-circuit",
       "src": null
     }
   ]
