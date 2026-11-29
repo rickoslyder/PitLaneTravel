@@ -47,7 +47,7 @@ export default function GuidesIndexPage() {
   const guides = listGuides()
 
   return (
-    <div className="max-w-reading px-gutter mx-auto w-full py-12 sm:py-16">
+    <div className="max-w-page px-gutter mx-auto w-full py-12 sm:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -70,7 +70,7 @@ export default function GuidesIndexPage() {
 
       <PageIntro className="mt-6 py-0" title="Guides" lede={description} />
 
-      <div className="mt-10 divide-y">
+      <div className="max-w-reading mt-10 divide-y">
         {guides.map(guide => (
           <article key={guide.slug} className="py-8 first:pt-0">
             <h2 className="text-xl font-semibold tracking-tight">

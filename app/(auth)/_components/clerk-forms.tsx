@@ -5,7 +5,7 @@ import { dark } from "@clerk/themes"
 import { useTheme } from "next-themes"
 
 // The page supplies the title, so Clerk's own card header is hidden.
-const elements = { header: "hidden" }
+const elements = { header: { display: "none" } }
 
 export function SignInForm() {
   const { theme } = useTheme()
