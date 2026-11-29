@@ -80,5 +80,6 @@ describe("RacePhotoCredit", () => {
     )
     expect(css).toMatch(/font-size:\s*12px/)
     expect(css).toMatch(/line-height:\s*1rem/)
+    expect(css).toMatch(/flex-direction:\s*column-reverse/)
   })
 })

@@ -72,7 +72,7 @@ export function RacePhotoCredit({
 
   return (
     <div
-      className="race-photo-credit pointer-events-auto flex min-w-0 max-w-full flex-col-reverse items-start gap-1 p-1.5"
+      className="race-photo-credit pointer-events-auto flex w-full min-w-0 max-w-full flex-col-reverse items-start gap-1 p-1.5"
       data-race-photo-credit=""
       data-state={open ? "open" : "closed"}
       onClick={event => event.stopPropagation()}

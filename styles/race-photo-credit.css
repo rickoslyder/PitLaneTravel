@@ -8,3 +8,13 @@
   background-color: #1c1916;
   color: #f6f1ea;
 }
+
+/* Keep the details stacked above the pill at every width. The panel
+   follows the button in the DOM so Tab reaches the links in order. */
+.race-photo-credit:not(.sr-only) {
+  display: flex;
+  flex-direction: column-reverse;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  width: 100%;
+}
