@@ -56,3 +56,57 @@ export function pinsForCircuits(
   }
   return pins
 }
+
+export function separatePins<T extends { x: number; y: number }>(
+  pins: readonly T[],
+  minDist = 16
+): T[] {
+  const out = pins.map(pin => ({ ...pin }))
+  for (let pass = 0; pass < 10; pass += 1) {
+    for (let i = 0; i < out.length; i += 1) {
+      for (let j = i + 1; j < out.length; j += 1) {
+        const dx = out[j].x - out[i].x
+        const dy = out[j].y - out[i].y
+        const dist = Math.hypot(dx, dy) || 0.01
+        if (dist >= minDist) continue
+        const push = (minDist - dist) / 2
+        const ux = dx / dist
+        const uy = dy / dist
+        out[i].x -= ux * push
+        out[i].y -= uy * push
+        out[j].x += ux * push
+        out[j].y += uy * push
+      }
+    }
+  }
+  return out
+}
+
+/** True when at least two European circuits would overlap on the world map. */
+export function europePinsOverlapOnWorld(
+  circuits: readonly {
+    longitude: number | null
+    latitude: number | null
+  }[],
+  minDist = 16
+): boolean {
+  const european = circuits.filter(
+    circuit =>
+      circuit.longitude != null &&
+      circuit.latitude != null &&
+      projectOnMap(EUROPE_MAP, circuit.longitude, circuit.latitude) != null
+  )
+  const pins = european.flatMap(circuit => {
+    if (circuit.longitude == null || circuit.latitude == null) return []
+    const point = projectOnMap(WORLD_MAP, circuit.longitude, circuit.latitude)
+    return point ? [point] : []
+  })
+  for (let i = 0; i < pins.length; i += 1) {
+    for (let j = i + 1; j < pins.length; j += 1) {
+      if (Math.hypot(pins[j].x - pins[i].x, pins[j].y - pins[i].y) < minDist) {
+        return true
+      }
+    }
+  }
+  return false
+}

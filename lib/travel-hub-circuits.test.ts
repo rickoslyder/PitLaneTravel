@@ -242,4 +242,36 @@ describe("buildTravelHubCircuits", () => {
     const sorted = [...names].sort(compareTravelHubCircuitNames)
     expect(names).toEqual(sorted)
   })
+
+  it("keeps the Writer Sarthe airports and LME note, without adding Nantes", () => {
+    const sarthe = flights.find(
+      circuit => circuit.slug === "circuit-de-la-sarthe"
+    )
+    expect(sarthe).toBeDefined()
+    const writerCodes = (sarthe?.writerAirports ?? []).map(
+      airport => airport.code
+    )
+    expect(writerCodes).toEqual(["CDG", "ORY"])
+    expect(sarthe?.writerNotes.join(" ")).toMatch(
+      /Le Mans-Arnage aerodrome.*LME.*business aviation only/
+    )
+    expect(
+      (sarthe?.writerAirports ?? []).some(airport => airport.code === "NTE")
+    ).toBe(false)
+    expect(sarthe?.writerNotes.join(" ")).not.toMatch(/\bNTE\b/)
+  })
+
+  it("gives Sepang a KUL badge and an official airport URL", () => {
+    const sepang = flights.find(
+      circuit => circuit.slug === "petronas-sepang-international-circuit"
+    )
+    const kul = [
+      ...(sepang?.writerAirports ?? []),
+      ...(sepang?.airports ?? [])
+    ].find(
+      airport => airport.code === "KUL" || /Kuala Lumpur/i.test(airport.name)
+    )
+    expect(kul?.code).toBe("KUL")
+    expect(kul?.href).toMatch(/klia\.com\.my|malaysiaairports/i)
+  })
 })

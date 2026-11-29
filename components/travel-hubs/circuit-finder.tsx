@@ -17,6 +17,7 @@ import type { TravelHubCircuitRecord } from "@/lib/travel-hub-circuits"
 import { TRAVEL_HUB_REGIONS } from "@/lib/region-for-country"
 import { TRAVEL_HUB_SERIES } from "@/lib/travel-hub-series"
 import type { TravelHubSlug } from "@/lib/travel-hubs"
+import { europePinsOverlapOnWorld } from "@/lib/travel-hub-maps"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
 import { cn } from "@/lib/utils"
 
@@ -81,6 +82,7 @@ export function CircuitFinder({
   const [activeIndex, setActiveIndex] = useState(0)
   const [highlight, setHighlight] = useState<string | null>(null)
   const [mapScope, setMapScope] = useState<"world" | "europe">("world")
+  const [mapScopeLocked, setMapScopeLocked] = useState(false)
   const [mapOpen, setMapOpen] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(false)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -215,9 +217,17 @@ export function CircuitFinder({
   const notesReady = circuits.filter(circuit => circuit.hasNotes).length
 
   useEffect(() => {
+    if (mapScopeLocked) return
     if (region === "Europe") setMapScope("europe")
     if (region !== "Europe" && region !== "all") setMapScope("world")
-  }, [region])
+  }, [region, mapScopeLocked])
+
+  useEffect(() => {
+    if (mapScopeLocked) return
+    if (region !== "all" && region !== "Europe") return
+    const visible = circuits.filter(circuit => visibleSet.has(circuit.slug))
+    if (europePinsOverlapOnWorld(visible)) setMapScope("europe")
+  }, [circuits, mapScopeLocked, region, visibleSet])
 
   useEffect(() => {
     const slim = toolbarRef.current
@@ -250,11 +260,11 @@ export function CircuitFinder({
       <div
         id="by-series"
         ref={stackRef}
-        className="bg-card/95 -mx-gutter border-border px-gutter top-[var(--site-header-height)] z-20 border-y backdrop-blur lg:sticky"
+        className="bg-card/95 -mx-gutter border-border px-gutter top-[var(--site-header-height)] z-20 border-y backdrop-blur max-lg:contents lg:sticky"
       >
         <div
           ref={toolbarRef}
-          className="bg-card/95 sticky top-[var(--site-header-height)] z-20 py-3 lg:static lg:bg-transparent lg:py-3"
+          className="bg-card/95 max-lg:-mx-gutter max-lg:border-border max-lg:px-gutter sticky top-[var(--site-header-height)] z-20 border-y py-2 backdrop-blur lg:static lg:border-0 lg:bg-transparent lg:px-0 lg:py-2 lg:backdrop-blur-none"
         >
           <div className="flex items-center gap-2">
             <div className="relative min-w-0 flex-1">
@@ -349,9 +359,12 @@ export function CircuitFinder({
         </div>
         <div
           id="circuit-filters"
-          className={cn("space-y-3 pb-3", !filtersOpen && "max-lg:hidden")}
+          className={cn(
+            "max-lg:bg-card max-lg:-mx-gutter max-lg:border-border max-lg:px-gutter space-y-3 pb-3 max-lg:border-b lg:flex lg:flex-nowrap lg:items-center lg:gap-3 lg:space-y-0 lg:pb-2",
+            !filtersOpen && "max-lg:hidden"
+          )}
         >
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-2">
             <div className="flex flex-wrap items-center gap-2">
               <label className="sr-only" htmlFor="region-filter">
                 {TRAVEL_HUB_UI.allRegions}
@@ -360,7 +373,7 @@ export function CircuitFinder({
                 id="region-filter"
                 value={region}
                 onChange={event => setRegion(event.target.value)}
-                className="border-input bg-background text-small focus-visible:ring-foreground h-11 rounded-md border px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                className="border-input bg-background text-small focus-visible:ring-foreground h-11 rounded-md border px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 lg:h-9"
               >
                 <option value="all">{TRAVEL_HUB_UI.allRegions}</option>
                 {TRAVEL_HUB_REGIONS.map(item => (
@@ -378,13 +391,13 @@ export function CircuitFinder({
                 />
                 {TRAVEL_HUB_UI.withTravelNotes}
               </label>
-              <div className="border-border bg-card ml-auto flex rounded-md border">
+              <div className="border-border bg-card ml-auto flex rounded-md border lg:ml-0">
                 <button
                   type="button"
                   aria-pressed={view === "cards"}
                   onClick={() => setView("cards")}
                   className={cn(
-                    "text-small focus-visible:ring-foreground inline-flex h-11 items-center gap-1.5 px-3 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+                    "text-small focus-visible:ring-foreground inline-flex h-11 items-center gap-1.5 px-3 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 lg:h-9",
                     view === "cards" && "bg-muted"
                   )}
                 >
@@ -396,7 +409,7 @@ export function CircuitFinder({
                   aria-pressed={view === "table"}
                   onClick={() => setView("table")}
                   className={cn(
-                    "text-small focus-visible:ring-foreground inline-flex h-11 items-center gap-1.5 px-3 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+                    "text-small focus-visible:ring-foreground inline-flex h-11 items-center gap-1.5 px-3 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 lg:h-9",
                     view === "table" && "bg-muted"
                   )}
                 >
@@ -407,7 +420,7 @@ export function CircuitFinder({
             </div>
           </div>
           <div
-            className="flex flex-wrap gap-2"
+            className="flex flex-wrap gap-2 lg:min-w-0 lg:flex-1 lg:flex-nowrap lg:overflow-x-auto"
             role="group"
             aria-label={TRAVEL_HUB_UI.allSeries}
           >
@@ -445,7 +458,7 @@ export function CircuitFinder({
               </button>
             ))}
           </div>
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3 lg:shrink-0">
             <p
               role="status"
               aria-live="polite"
@@ -485,7 +498,10 @@ export function CircuitFinder({
             visible={visibleSet}
             region={region}
             mapScope={mapScope}
-            onMapScope={setMapScope}
+            onMapScope={scope => {
+              setMapScopeLocked(true)
+              setMapScope(scope)
+            }}
             onSelectCircuit={revealCircuit}
             onSelectRegion={item => {
               setRegion(item)

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import type { SelectCircuitLocation } from "@/db/schema"
 import {
+  airportCoordinates,
   airportsForCircuit,
   curatedAirportMeta,
   displayAirportTransferTime,
@@ -8,6 +9,7 @@ import {
   displayTransferTime,
   OFFICIAL_CIRCUIT_AIRPORTS
 } from "./airport-transfer"
+import { officialAirportUrl } from "./official-airport-urls"
 
 describe("displayTransferTime", () => {
   it("treats generic hour placeholders as unknown", () => {
@@ -265,5 +267,35 @@ describe("curatedAirportMeta and displayAirportTransferTime", () => {
         transferTime: "About 53 minutes"
       })
     ).toBe("About 53 minutes")
+  })
+})
+
+describe("Japan and Singapore locator coordinates", () => {
+  it("plots NGO, NKM, SIN and XSP for the race locators", () => {
+    expect(airportCoordinates("NGO")).toEqual({
+      latitude: 34.858333,
+      longitude: 136.805278
+    })
+    expect(airportCoordinates("NKM")?.latitude).toBeCloseTo(35.255, 3)
+    expect(airportCoordinates("SIN")?.latitude).toBeCloseTo(1.36, 1)
+    expect(airportCoordinates("XSP")?.longitude).toBeCloseTo(103.868, 2)
+  })
+})
+
+describe("official airport URLs for previously unlinked codes", () => {
+  it("has a real official page for each listed code", () => {
+    const expected: Record<string, string> = {
+      BFV: "https://minisite.airports.go.th/buriram/home",
+      FSZ: "https://www.mtfuji-shizuokaairport.jp/english/",
+      GRB: "https://www.flygrb.com/",
+      GRQ: "https://www.groningenairport.nl/en",
+      GYN: "https://www4.infraero.gov.br/aeroportos/aeroporto-de-goiania-santa-genoveva/",
+      KUL: "https://www.klia.com.my/",
+      MFD: "https://mansfieldlahmairport.com/",
+      SBM: "https://www.sheboygancounty.com/departments/departments-r-z/transportation/airport"
+    }
+    for (const [code, href] of Object.entries(expected)) {
+      expect(officialAirportUrl(code)).toBe(href)
+    }
   })
 })

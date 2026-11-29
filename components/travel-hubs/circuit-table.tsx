@@ -46,7 +46,11 @@ function FactCell({
         </Link>
       )
     }
-    const parts: ReactNode[] = circuit.airports.map((airport, index) => (
+    const listed =
+      circuit.writerAirports.length > 0
+        ? circuit.writerAirports
+        : circuit.airports
+    const parts: ReactNode[] = listed.map((airport, index) => (
       <span key={airport.code ?? airport.name}>
         {index > 0 ? "; " : null}
         <AirportName
@@ -54,6 +58,14 @@ function FactCell({
           code={airport.code}
           href={airport.href}
         />
+        {!airport.href ? (
+          <>
+            {" "}
+            <span className="text-muted-foreground">
+              {TRAVEL_HUB_UI.notAddedYet}
+            </span>
+          </>
+        ) : null}
       </span>
     ))
     if (circuit.writerNotes.length > 0) {

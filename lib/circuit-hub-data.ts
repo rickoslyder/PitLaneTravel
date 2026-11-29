@@ -594,10 +594,16 @@ function withoutCitations(slot: FanTipSlot): FanTipSlot {
 }
 
 function airportSummary(airport: CircuitHubAirport): string | null {
-  const parts = [airport.transferTime, airport.transferMode]
+  const body = [airport.transferTime, airport.transferMode]
     .filter((part): part is string => part !== null)
-    .map(sentence)
-  return parts.length > 0 ? `From ${airport.name}: ${parts.join(" ")}` : null
+    .map(part => part.replace(/^and\s+/i, "").trim())
+    .filter(Boolean)
+    .join(" ")
+  if (!body) return null
+  if (/^by\b/i.test(body) || body.includes(":")) {
+    return `From ${airport.name}, ${body.charAt(0).toLowerCase()}${body.slice(1)}`
+  }
+  return `From ${airport.name}: ${sentence(body)}`
 }
 
 /** Kilometres from a display distance such as "about 95 km" or "14 km away". */

@@ -37,11 +37,11 @@ PitLane Travel doesn't sell flights and there's no flight search here. This page
 
 <h2 id="two-races">Two races, one trip: flying open-jaw</h2>
 
-If you're pairing two races, fly into the city nearest the first and home from the one nearest the second, so you don't double back. Between two European rounds, the train or coach can beat a short flight once you count airport time. You can compare rail and coach times and fares on <a href="https://omio.sjv.io/jR09OP" rel="sponsored nofollow">Omio</a> (affiliate). See [two races, one trip](/guides/two-races-one-trip-2027) for pairings that work.
+If you're pairing two races, fly into the city nearest the first and home from the one nearest the second, so you don't double back. Between two European rounds, the train or coach can beat a short flight once you count airport time. You can compare rail and coach times and fares on <a href="https://omio.sjv.io/jR09OP" rel="sponsored nofollow">Omio</a>. See [two races, one trip](/guides/two-races-one-trip-2027) for pairings that work.
 
 <h2 id="mobile-data">Phone data when you land</h2>
 
-Roaming can add up abroad, and you'll want maps and your mobile ticket working at the gate. Compare your network's roaming rate with an eSIM from a provider such as <a href="https://airalo.pxf.io/PzEM6e" rel="sponsored nofollow">Airalo</a> (affiliate) before you fly.
+Roaming can add up abroad, and you'll want maps and your mobile ticket working at the gate. Compare your network's roaming rate with an eSIM from a provider such as <a href="https://airalo.pxf.io/PzEM6e" rel="sponsored nofollow">Airalo</a> before you fly.
 
 <h2 id="by-series">Airports by series</h2>
 

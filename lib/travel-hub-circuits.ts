@@ -79,6 +79,7 @@ export type TravelHubCircuitRecord = {
   journeyNotes: string[]
   writerSeeGuide: boolean
   writerNotes: string[]
+  writerAirports: TravelHubAirportFact[]
   locatorSrc: string | null
   officialTravelPending: boolean
   pendingReason: string | null
@@ -147,6 +148,12 @@ function officialTransferNote(
   return null
 }
 
+function codeFromName(name: string, code: string | null): string | null {
+  if (code) return code
+  const match = /\(([A-Z]{3})\)/.exec(name)
+  return match?.[1] ?? null
+}
+
 function shouldOmitAirport(code: string | null, name: string): boolean {
   if (code && FLY_IN_CODES.has(code)) return true
   return /arnage/i.test(name)
@@ -158,17 +165,17 @@ function airportsFromContent(
   if (!travel) return []
   return travel.keyFacts.nearestAirports
     .filter(airport => !shouldOmitAirport(airport.code ?? null, airport.name))
-    .map((airport: CircuitTravelAirport) => ({
-      name: airport.name,
-      code: airport.code ?? null,
-      distance: officialDistance(airport.distance, airport.code ?? null),
-      transferTime: officialTransferNote(
-        airport.note ?? null,
-        airport.code ?? null
-      ),
-      href: airportHrefFor(airport.code ?? null),
-      note: airport.note ?? null
-    }))
+    .map((airport: CircuitTravelAirport) => {
+      const code = codeFromName(airport.name, airport.code ?? null)
+      return {
+        name: airport.name,
+        code,
+        distance: officialDistance(airport.distance, code),
+        transferTime: officialTransferNote(airport.note ?? null, code),
+        href: airportHrefFor(code),
+        note: airport.note ?? null
+      }
+    })
 }
 
 function airportsFromRow(
@@ -438,6 +445,7 @@ export function buildTravelHubCircuits(
       journeyNotes: row?.notes ?? [],
       writerSeeGuide: row?.seeGuide ?? false,
       writerNotes: row?.notes ?? [],
+      writerAirports: fromRow,
       locatorSrc: locatorSrcFor(slug),
       officialTravelPending: officialLinks.length === 0,
       pendingReason: pendingCopy(kind, hasNotes)

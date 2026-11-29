@@ -9,7 +9,7 @@ export function AirportRow({ airport }: { airport: TravelHubAirportFact }) {
     airport.note &&
     airport.note !== airport.transferTime &&
     airport.note !== airport.distance
-      ? airport.note
+      ? airport.note.replace(/^and\s+/i, "")
       : null
   const detail = [
     airport.distance ? formatTravelDistance(airport.distance) : null,
@@ -40,7 +40,13 @@ export function AirportRow({ airport }: { airport: TravelHubAirportFact }) {
               {airport.name}
             </a>
           ) : (
-            airport.name
+            <>
+              {airport.name}
+              <span className="text-muted-foreground">
+                {" "}
+                {TRAVEL_HUB_UI.notAddedYet}
+              </span>
+            </>
           )}
         </span>
         {detail ? (

@@ -6,6 +6,7 @@ import {
   EUROPE_MAP,
   WORLD_MAP,
   pinsForCircuits,
+  separatePins,
   type TravelHubMapOutline
 } from "@/lib/travel-hub-maps"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
@@ -24,13 +25,15 @@ function PinMapSvg({
   label: string
   onSelectCircuit?: (slug: string) => void
 }) {
-  const pins = pinsForCircuits(
-    map,
-    circuits.map(circuit => ({
-      slug: circuit.slug,
-      latitude: circuit.latitude,
-      longitude: circuit.longitude
-    }))
+  const pins = separatePins(
+    pinsForCircuits(
+      map,
+      circuits.map(circuit => ({
+        slug: circuit.slug,
+        latitude: circuit.latitude,
+        longitude: circuit.longitude
+      }))
+    )
   )
   const bySlug = new Map(circuits.map(circuit => [circuit.slug, circuit]))
 
@@ -72,12 +75,12 @@ function PinMapSvg({
           >
             <title>{circuit.name}</title>
             {circuit.hasNotes ? (
-              <circle cx={pin.x} cy={pin.y} r="7" className="fill-copper-700" />
+              <circle cx={pin.x} cy={pin.y} r="5" className="fill-copper-700" />
             ) : (
               <circle
                 cx={pin.x}
                 cy={pin.y}
-                r="7"
+                r="5"
                 className="fill-card stroke-copper-700"
                 strokeWidth="2"
               />

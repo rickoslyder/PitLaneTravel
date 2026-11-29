@@ -62,6 +62,29 @@ function isSeeGuide(label: string): boolean {
   return /^see circuit guide$/i.test(label)
 }
 
+const TITLE_ABBREVIATIONS = /\b(?:Mt|St|Ft|Mr|Mrs|Ms|Dr|Lt|Pt)\.$/i
+
+/** Split a Writer airport cell on semicolons or sentence breaks, keeping Mt./St./Ft. intact. */
+export function splitAirportCell(html: string): string[] {
+  const rough = html
+    .split(/;|(?<=\.)\s+(?=[A-Z<])/)
+    .map(chunk => chunk.trim())
+    .filter(Boolean)
+  const chunks: string[] = []
+  for (const part of rough) {
+    const previous = chunks[chunks.length - 1]
+    if (
+      previous &&
+      TITLE_ABBREVIATIONS.test(previous.replace(/<[^>]+>/g, " ").trim())
+    ) {
+      chunks[chunks.length - 1] = `${previous} ${part}`
+    } else {
+      chunks.push(part)
+    }
+  }
+  return chunks
+}
+
 /**
  * Le Mans-Arnage is business aviation only and must not appear as a
  * fly-in airport on the travel hubs.
@@ -71,7 +94,7 @@ function isBusinessAviationOnly(name: string, code: string | null): boolean {
   return /arnage/i.test(name) && /business aviation/i.test(name)
 }
 
-function parseAirportCell(html: string): {
+export function parseAirportCell(html: string): {
   airports: TravelHubAirportCell[]
   notes: string[]
 } {
@@ -80,10 +103,7 @@ function parseAirportCell(html: string): {
     return { airports: [], notes: [] }
   }
 
-  const chunks = html
-    .split(/;|(?<=\.)\s+(?=[A-Z<])/)
-    .map(chunk => chunk.trim())
-    .filter(Boolean)
+  const chunks = splitAirportCell(html)
 
   const airports: TravelHubAirportCell[] = []
   const notes: string[] = []
@@ -92,9 +112,6 @@ function parseAirportCell(html: string): {
   for (const chunk of chunks) {
     const chunkText = stripTags(chunk)
     if (!chunkText) continue
-    if (/business aviation only/i.test(chunkText)) {
-      continue
-    }
     const link = linksIn(chunk)[0]
     const codeMatch = CODE_RE.exec(chunkText)
     const code = codeMatch?.[1] ?? null

@@ -382,6 +382,28 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
   ]
 }
 
+const AIRPORT_COORDINATES: Record<
+  string,
+  { latitude: number; longitude: number }
+> = {
+  NGO: { latitude: 34.858333, longitude: 136.805278 },
+  NKM: { latitude: 35.255, longitude: 136.924167 },
+  SIN: { latitude: 1.364411, longitude: 103.991532 },
+  XSP: { latitude: 1.416947, longitude: 103.867653 }
+}
+
+export function airportCoordinates(
+  code: string | null | undefined
+): { latitude: number; longitude: number } | null {
+  if (!code) return null
+  const needle = code.trim().toUpperCase()
+  for (const list of Object.values(OFFICIAL_CIRCUIT_AIRPORTS)) {
+    const row = list.find(airport => airport.airportCode === needle)
+    if (row) return { latitude: row.latitude, longitude: row.longitude }
+  }
+  return AIRPORT_COORDINATES[needle] ?? null
+}
+
 export function curatedAirportMeta(
   circuitName: string | null | undefined,
   code: string | null | undefined

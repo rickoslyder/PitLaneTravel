@@ -33,9 +33,10 @@ function contrast(foreground: string, background: string): number {
 describe("AffiliateAdTag", () => {
   it("renders a visible Ad label that screen readers can announce", () => {
     const html = renderToStaticMarkup(createElement(AffiliateAdTag))
-    expect(html).toContain(">Ad<span")
-    expect(html).toContain(" (affiliate link)")
-    expect(html).toContain("sr-only")
+    expect(html).toContain(">Ad</span>")
+    expect(html).toContain('aria-label="Advertisement"')
+    expect(html).not.toContain(" (affiliate link)")
+    expect(html).not.toContain("sr-only")
     expect(html).not.toContain("(Ad)")
     expect(html).not.toContain("aria-hidden")
   })

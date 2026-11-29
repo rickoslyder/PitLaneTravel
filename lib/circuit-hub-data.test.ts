@@ -1031,9 +1031,12 @@ describe("published travel content on circuit hubs", () => {
       expect(at, code).toBeGreaterThanOrEqual(cursor)
       cursor = at + 1
     }
-    expect(
-      hub.keyFacts.find(fact => fact.term === "Getting there")?.text
-    ).toContain("From Leipzig/Halle (LEJ)")
+    const gettingThere = hub.keyFacts.find(
+      fact => fact.term === "Getting there"
+    )?.text
+    expect(gettingThere).toContain("From Leipzig/Halle (LEJ)")
+    expect(gettingThere).not.toMatch(/LEJ\):\s*by /i)
+    expect(gettingThere).not.toMatch(/::/)
   })
 
   it("does not call an airport nearest when a published distance is missing", () => {

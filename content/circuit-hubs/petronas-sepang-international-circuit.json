@@ -8,7 +8,7 @@
     "nearestAirports": [
       {
         "name": "Kuala Lumpur International (KUL), Terminals 1 and 2",
-        "code": null,
+        "code": "KUL",
         "distance": "14 km",
         "note": "away. On race weekend, an express bus runs from KLIA T1 (Level 1, Gate 4) and KLIA T2 to P BUS at the circuit, taking about 30 minutes. Taxis and e-hailing cars also run.",
         "distanceSource": "editorial",

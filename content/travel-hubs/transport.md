@@ -54,7 +54,7 @@ Street and city circuits are usually reachable by public transport, so you can s
 
 <h2 id="rail-and-coach">Rail and coach</h2>
 
-For European rounds you can reach by train or coach, compare times and fares on <a href="https://omio.sjv.io/jR09OP" rel="sponsored nofollow">Omio</a> (affiliate), then check the circuit guide for the final transfer from the station.
+For European rounds you can reach by train or coach, compare times and fares on <a href="https://omio.sjv.io/jR09OP" rel="sponsored nofollow">Omio</a>, then check the circuit guide for the final transfer from the station.
 
 <h2 id="leaving">Leaving after the race</h2>
 

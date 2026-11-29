@@ -18,10 +18,10 @@ export function AffiliateAdTag({ id }: { id?: string }) {
     {
       id,
       "data-affiliate-ad": "",
+      "aria-label": "Advertisement",
       className:
         "bg-muted text-muted-foreground inline-block shrink-0 whitespace-nowrap rounded-sm border px-1 align-middle text-xs font-semibold leading-4"
     },
-    "Ad",
-    createElement("span", { className: "sr-only" }, " (affiliate link)")
+    "Ad"
   )
 }
