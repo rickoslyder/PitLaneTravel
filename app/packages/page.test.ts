@@ -68,6 +68,11 @@ describe("packages option C (compact mobile)", () => {
     expect(page).toContain("overflow-x-auto")
     expect(page).toContain("md:flex-wrap")
     expect(page).toContain("md:overflow-visible")
+    // Fade, not a chevron overlay, with end padding so chips can scroll clear.
+    expect(page).toContain("pr-8")
+    expect(page).toContain("md:pr-0")
+    expect(page).toContain("bg-gradient-to-l")
+    expect(page).not.toContain("ChevronRight")
   })
 
   it("uses a real More options control and leaves hidden cards in the markup", () => {

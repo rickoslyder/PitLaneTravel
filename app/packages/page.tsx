@@ -1,6 +1,5 @@
 import { Metadata } from "next"
 import Link from "next/link"
-import { ChevronRight } from "lucide-react"
 import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import {
   OfficialPackageRaceSection,
@@ -84,7 +83,7 @@ export default function PackagesPage() {
           Jump to a race
         </p>
         <div className="relative mt-3">
-          <ul className="flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] md:flex-wrap md:overflow-visible md:pb-0 [&::-webkit-scrollbar]:hidden">
+          <ul className="flex gap-2 overflow-x-auto pb-1 pr-8 [-ms-overflow-style:none] [scrollbar-width:none] md:flex-wrap md:overflow-visible md:pb-0 md:pr-0 [&::-webkit-scrollbar]:hidden">
             {races.map(race => (
               <li key={race.round} className="shrink-0">
                 <a
@@ -104,10 +103,8 @@ export default function PackagesPage() {
           </ul>
           <div
             aria-hidden
-            className="from-background pointer-events-none absolute inset-y-0 right-0 flex w-8 items-center justify-end bg-gradient-to-l to-transparent md:hidden"
-          >
-            <ChevronRight className="text-muted-foreground size-4" />
-          </div>
+            className="from-background pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l to-transparent md:hidden"
+          />
         </div>
       </nav>
 
