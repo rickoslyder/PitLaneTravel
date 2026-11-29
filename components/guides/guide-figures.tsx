@@ -331,9 +331,9 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
     define({
       id: "b2-baku-locator",
       folder: "azerbaijan-grand-prix-2027-tickets-travel",
-      alt: "Two-part map of Baku. Left: Heydar Aliyev International Airport (GYD) northeast of the city centre, about 30 km by road. Right: the Baku City Circuit outline running along the seafront boulevard and around the Old City, with the Maiden Tower marked.",
+      alt: "Two-part map of Baku. Left: Heydar Aliyev International Airport (GYD) northeast of the city centre, about 30 km (19 miles) by road. Right: the Baku City Circuit outline running along the seafront boulevard and around the Old City, with the Maiden Tower marked.",
       caption:
-        "Locator only, not a route. About 30 km by road, per the F1 ticket store. Circuit: OpenStreetMap relation 11266687. © OpenStreetMap contributors (ODbL) · Made with Natural Earth.",
+        "Locator only, not a route. About 30 km (19 miles) by road, per the F1 ticket store. Circuit: OpenStreetMap relation 11266687. © OpenStreetMap contributors (ODbL) · Made with Natural Earth.",
       credit: mapCredit(),
       mobile: [800, 1676],
       desktop: [1600, 1345],

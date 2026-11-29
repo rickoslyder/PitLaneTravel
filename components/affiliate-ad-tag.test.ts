@@ -49,7 +49,12 @@ describe("AffiliateAdTag", () => {
     ).toBeGreaterThanOrEqual(4.5)
     const html = renderToStaticMarkup(createElement(AffiliateAdTag))
     expect(html).toContain("bg-muted text-muted-foreground")
-    expect(html).toContain("text-xs")
+    expect(html).toContain("ad-tag ")
+    const globals = readFileSync(
+      path.join(process.cwd(), "app/globals.css"),
+      "utf8"
+    )
+    expect(globals).toMatch(/\.ad-tag\s*\{[^}]*font-size:\s*12px/)
     expect(html).toContain("rounded-sm border")
   })
 })

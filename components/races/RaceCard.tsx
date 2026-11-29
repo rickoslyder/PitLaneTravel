@@ -35,7 +35,7 @@ interface RaceCardProps {
 
 function CancelledBadge() {
   return (
-    <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700 dark:bg-red-950 dark:text-red-300">
+    <span className="bg-destructive/10 text-destructive dark:bg-destructive dark:text-destructive-foreground inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold">
       Cancelled
     </span>
   )
@@ -117,7 +117,7 @@ export function RaceCard({
                 </div>
               </div>
               {isCancelled && race.cancellation_reason && (
-                <p className="text-xs text-red-600 dark:text-red-400">
+                <p className="text-destructive dark:text-destructive-foreground text-xs">
                   {race.cancellation_reason}
                 </p>
               )}
@@ -197,7 +197,7 @@ export function RaceCard({
             <span>{raceDateLabel}</span>
           </div>
           {isCancelled && race.cancellation_reason && (
-            <p className="text-xs text-red-600 dark:text-red-400">
+            <p className="text-destructive dark:text-destructive-foreground text-xs">
               {race.cancellation_reason}
             </p>
           )}

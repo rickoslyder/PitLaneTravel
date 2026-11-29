@@ -216,7 +216,7 @@ export function TicketCard({ ticket, index, raceDate }: TicketCardProps) {
                     ? "bg-green-500/10 text-green-500"
                     : ticket.availability === "limited"
                       ? "bg-yellow-500/10 text-yellow-500"
-                      : "bg-red-500/10 text-red-500"
+                      : "bg-destructive/10 text-destructive dark:bg-destructive dark:text-destructive-foreground"
                 )}
               >
                 {ticketAvailabilityLabel(ticket.availability)}

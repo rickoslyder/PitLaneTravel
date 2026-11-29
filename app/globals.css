@@ -30,6 +30,14 @@ Global styles for the app.
   color: inherit;
 }
 
+/* The affiliate "Ad" tag: 12px semibold, small enough not to distract and
+   still 6:1 or better on its muted fill in both themes. */
+.ad-tag {
+  font-size: 12px;
+  line-height: 1rem;
+  font-weight: 600;
+}
+
 @layer base {
   :root {
     /* Warm editorial paper and ink. Series colours stay off these tokens. */
