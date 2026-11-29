@@ -22,6 +22,7 @@ import {
   getStorageAdminClient,
   StorageNotConfiguredError
 } from "@/lib/supabase-storage-admin"
+import { fetchImportImage } from "@/lib/safe-image-fetch"
 import { ActionState } from "@/types"
 
 type SignedImageUpload = {
@@ -43,12 +44,11 @@ function storageFailure<T>(error: unknown): ActionState<T> {
   if (error instanceof StorageNotConfiguredError) {
     return failure(error.message)
   }
-  console.error("Admin image upload failed:", error)
-  return failure(
-    error instanceof Error
-      ? `Upload failed: ${error.message}`
-      : "Upload failed. Please try again."
+  console.error(
+    "Admin image upload failed:",
+    error instanceof Error ? error.message : "unknown error"
   )
+  return failure("Upload failed. Please try again.")
 }
 
 /**
@@ -86,8 +86,13 @@ export async function createAdminImageUploadAction(input: {
 
     try {
       const storage = getStorageAdminClient().storage.from(input.bucket)
-      const path = buildAdminImageObjectName(input.fileName, mimeType)
-      const { data, error } = await storage.createSignedUploadUrl(path)
+      const path = buildAdminImageObjectName(
+        String(input.fileName ?? ""),
+        mimeType
+      )
+      const { data, error } = await storage.createSignedUploadUrl(path, {
+        upsert: false
+      })
       if (error || !data) {
         throw error ?? new Error("No signed upload returned")
       }
@@ -130,44 +135,13 @@ export async function importAdminImageFromUrlAction(input: {
       return failure("Invalid URL format")
     }
 
-    let response: Response
-    try {
-      response = await fetch(url, { cache: "no-store", redirect: "follow" })
-    } catch (error) {
-      return failure(
-        `Failed to fetch image: ${error instanceof Error ? error.message : "network error"}`
-      )
+    const fetched = await fetchImportImage(url, {
+      maxBytes: adminImageMaxBytes(input.maxSizeMB)
+    })
+    if (!fetched.ok) {
+      return failure(fetched.message)
     }
-    if (!response.ok) {
-      return failure(
-        `Failed to fetch image: ${response.status} ${response.statusText}`
-      )
-    }
-
-    const mimeType = toAdminImageMimeType(response.headers.get("content-type"))
-    if (!mimeType) {
-      return failure(
-        `Invalid content type: ${response.headers.get("content-type") ?? "none"} (expected a JPEG, PNG or WebP image)`
-      )
-    }
-
-    const maxBytes = adminImageMaxBytes(input.maxSizeMB)
-    const declared = Number(response.headers.get("content-length"))
-    if (Number.isFinite(declared) && declared > maxBytes) {
-      return failure(
-        `File size (${formatMB(declared)}MB) exceeds limit of ${formatMB(maxBytes)}MB`
-      )
-    }
-
-    const bytes = await response.arrayBuffer()
-    if (bytes.byteLength === 0) {
-      return failure("Image data is empty")
-    }
-    if (bytes.byteLength > maxBytes) {
-      return failure(
-        `File size (${formatMB(bytes.byteLength)}MB) exceeds limit of ${formatMB(maxBytes)}MB`
-      )
-    }
+    const { bytes, mimeType } = fetched
 
     try {
       const storage = getStorageAdminClient().storage.from(input.bucket)

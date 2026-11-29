@@ -54,6 +54,11 @@ vi.mock("@/lib/supabase-storage-admin", () => {
   }
 })
 
+const fetchImportImage = vi.fn()
+vi.mock("@/lib/safe-image-fetch", () => ({
+  fetchImportImage: (...args: unknown[]) => fetchImportImage(...args)
+}))
+
 const { AuthError } = await import("@/lib/auth")
 const { createAdminImageUploadAction, importAdminImageFromUrlAction } =
   await import("./admin-image-upload-actions")
@@ -161,13 +166,21 @@ describe("createAdminImageUploadAction", () => {
 })
 
 describe("importAdminImageFromUrlAction", () => {
-  function stubFetch(body: Uint8Array, contentType: string, status = 200) {
-    const fetchMock = vi.fn(
-      async () =>
-        new Response(body, { status, headers: { "content-type": contentType } })
+  function stubFetch(
+    body: Uint8Array,
+    mimeType: string,
+    message = "Invalid content type (expected a JPEG, PNG or WebP image)"
+  ) {
+    fetchImportImage.mockImplementation(
+      async (url: URL, options: { maxBytes: number }) => {
+        if (!mimeType.startsWith("image/")) return { ok: false, message }
+        if (body.byteLength > options.maxBytes) {
+          return { ok: false, message: "File exceeds limit" }
+        }
+        return { ok: true, bytes: body, mimeType, finalUrl: url }
+      }
     )
-    vi.stubGlobal("fetch", fetchMock)
-    return fetchMock
+    return fetchImportImage
   }
 
   it("refuses non-admins without fetching anything", async () => {
@@ -217,6 +230,28 @@ describe("importAdminImageFromUrlAction", () => {
     const [objectName, , options] = upload.mock.calls[0]
     expect(objectName).toMatch(/^\d+-[a-z0-9]+-track-map\.webp$/)
     expect(options).toMatchObject({ contentType: "image/webp", upsert: false })
+  })
+
+  it("passes the capped size limit to the guarded fetch", async () => {
+    stubFetch(new Uint8Array([1]), "image/png")
+    await importAdminImageFromUrlAction({
+      bucket: "circuit_images",
+      url: "https://example.com/a.png",
+      maxSizeMB: 50
+    })
+    expect(fetchImportImage).toHaveBeenCalledTimes(1)
+    expect(fetchImportImage.mock.calls[0][1]).toMatchObject({
+      maxBytes: 5 * 1024 * 1024
+    })
+  })
+
+  it("uses the guarded fetch, never global fetch", () => {
+    const src = readFileSync(
+      path.resolve(__dirname, "admin-image-upload-actions.ts"),
+      "utf8"
+    )
+    expect(src).not.toMatch(/\bfetch\(/)
+    expect(src).toMatch(/fetchImportImage\(/)
   })
 
   it("rejects images over the size limit", async () => {
