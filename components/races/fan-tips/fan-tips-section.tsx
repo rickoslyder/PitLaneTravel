@@ -7,6 +7,7 @@ import {
   type FanTipsBox
 } from "@/content/fan-tips"
 import { FanReportBlock } from "@/components/fan-reports/fan-report-block"
+import { FanTipSlotSourceLine } from "@/components/races/fan-tips/fan-tip-slot-source"
 
 const EXTERNAL_LINK_REL = "noopener noreferrer"
 
@@ -53,14 +54,10 @@ export function FanTipsBoxView({ tips }: { tips: FanTipsBox }) {
         ))}
         {slots.map(slot => (
           <div key={slot.id} className="mt-6">
-            <h3 className="text-base font-semibold">
-              {slot.title}
-              {slot.edition ? (
-                <span className="text-muted-foreground ml-2 font-normal italic">
-                  {slot.edition}
-                </span>
-              ) : null}
-            </h3>
+            <h3 className="text-base font-semibold">{slot.title}</h3>
+            {slot.source ? (
+              <FanTipSlotSourceLine source={slot.source} className="mt-1" />
+            ) : null}
             <ul className="mt-2 list-disc space-y-2 pl-5 text-base leading-7">
               {slot.bullets
                 .filter(bullet => bullet.trim().length > 0)

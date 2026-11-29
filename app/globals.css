@@ -13,6 +13,23 @@ Global styles for the app.
 @tailwind components;
 @tailwind utilities;
 
+/* Credits and source lines: one shared, small, muted style so attribution
+   never competes with the content. 11px in the muted foreground colour
+   stays above 4.5:1 on the page and card backgrounds in both themes.
+   Long URLs break inside the line instead of widening the layout. */
+.attribution {
+  font-size: 11px;
+  line-height: 1rem;
+  font-weight: 400;
+  font-style: normal;
+  color: hsl(var(--muted-foreground));
+  overflow-wrap: anywhere;
+}
+
+.attribution a {
+  color: inherit;
+}
+
 @layer base {
   :root {
     /* Warm editorial paper and ink. Series colours stay off these tokens. */

@@ -37,8 +37,12 @@ export const qatarGrandPrix2026FanTips: FanTipsBox = {
     {
       id: "what-you-can-bring",
       title: "What you can bring",
-      edition:
-        "(Lusail 2026 ticket terms plus the 2024 itemised list. Lusail hasn't published a 2026 banned-items list.)",
+      source: {
+        label: "Lusail 2026 ticket terms",
+        href: "https://www.lcsc.qa/terms-conditions/formula-1-qatar-airways-grand-prix-qatar-2026-lic-ticket-terms-conditions",
+        detail:
+          "The 2024 itemised list fills the gaps, because Lusail hasn't published a 2026 banned-items list."
+      },
       bullets: [
         "No outside food or drink (baby food excepted), and no bottles, cans or glass (2026 terms). An empty non-glass water bottle was allowed in 2024. [17][18]",
         "Bags over 75 cm were banned in 2024 and every bag is searched. There were no lockers in 2024 and only one power bank was allowed, so pack light. [17][18]",
