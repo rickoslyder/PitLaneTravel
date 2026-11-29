@@ -670,7 +670,7 @@ export function segmentGuide(routeKey: string, source: string): GuideSegment[] {
         kind: "markdown",
         text,
         answerFirst: markdownCount === 0,
-        sectionTitle: lastHeadingIn(source, cut.index)
+        sectionTitle: lastHeadingIn(source, cursor)
       })
       markdownCount += 1
     }
@@ -684,7 +684,7 @@ export function segmentGuide(routeKey: string, source: string): GuideSegment[] {
       kind: "markdown",
       text: rest,
       answerFirst: markdownCount === 0,
-      sectionTitle: lastHeadingIn(source, source.length)
+      sectionTitle: lastHeadingIn(source, cursor)
     })
   }
   return segments
