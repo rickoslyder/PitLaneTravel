@@ -179,6 +179,7 @@ export interface CircuitHubStand {
   cover: string
   priceBand: string | null
   bestFor: string | null
+  photo: CircuitHubPhoto | null
 }
 
 export interface CircuitHubAirport {
@@ -251,6 +252,8 @@ export interface CircuitHub {
     websiteUrl: string | null
   }
   keyFacts: CircuitHubFact[]
+  overviewPhoto: CircuitHubPhoto | null
+  gettingTherePhoto: CircuitHubPhoto | null
   upcomingRaces: CircuitHubRace[]
   finishedRaces: CircuitHubRace[]
   tickets: CircuitHubTicket[]
@@ -270,6 +273,8 @@ export interface CircuitHub {
   fanTips: { box: FanTipsBox; slots: FanTipSlot[] } | null
   faqs: CircuitHubFaq[]
   sources: CircuitHubSource[]
+  /** Every licensed photograph the page shows, in page order. */
+  photoCredits: CircuitHubPhoto[]
   sections: CircuitHubSection[]
   geo: { latitude: number; longitude: number } | null
 }
@@ -708,7 +713,13 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
       view: formatViewRating(stand.viewRating) || null,
       cover: formatCoverSun(stand.covered, stand.sunExposure),
       priceBand: formatPriceTier(stand.priceTier) || null,
-      bestFor: formatBestFor(stand.bestFor) || null
+      bestFor: formatBestFor(stand.bestFor) || null,
+      photo: hubPhoto(
+        slug,
+        `photo-stand-${stand.slug}`,
+        `${stand.name} at ${name}`,
+        800
+      )
     }))
   const seating =
     stands.length > 0
@@ -825,18 +836,36 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     name
   })
 
+  const image = heroImage(circuit, slug)
+  const overviewPhoto = hubPhoto(
+    slug,
+    "photo-overview",
+    `${name} overview`,
+    800
+  )
+  const hasGettingThere = airports.length + longDistance.length > 0
+  const gettingTherePhoto = hasGettingThere
+    ? hubPhoto(slug, "photo-getting-there", `Travelling to ${name}`, 800)
+    : null
+  const photoCredits = [
+    image?.kind === "licensed" ? image : null,
+    overviewPhoto,
+    ...stands.map(stand => stand.photo),
+    gettingTherePhoto
+  ].filter((photo): photo is CircuitHubPhoto => photo !== null)
+
   const present: Record<CircuitHubSectionId, boolean> = {
     "key-facts": keyFacts.length > 0,
     races: upcomingRaces.length + finishedRaces.length > 0,
     tickets: tickets.length > 0,
     seating: seating !== null,
-    "getting-there": airports.length + longDistance.length > 0,
+    "getting-there": hasGettingThere,
     "getting-around":
       transportGroups.length + otherTransport.length > 0 || leaving !== null,
     "fan-tips": fanTips !== null,
     "know-before-you-go": whatToBring !== null,
     faq: faqs.length > 0,
-    sources: sources.length > 0
+    sources: sources.length + photoCredits.length > 0
   }
   const sections = (Object.keys(present) as CircuitHubSectionId[])
     .filter(id => present[id])
@@ -868,12 +897,14 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     crumbs: [homeCrumb, circuitsCrumb, { name, path }],
     place,
     hero: {
-      image: heroImage(circuit, slug),
+      image,
       nextRaces,
       guideHref: guide ? `/guides/${guide}` : null,
       websiteUrl
     },
     keyFacts,
+    overviewPhoto,
+    gettingTherePhoto,
     upcomingRaces,
     finishedRaces,
     tickets,
@@ -887,6 +918,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     fanTips,
     faqs,
     sources,
+    photoCredits,
     sections,
     geo:
       Number.isFinite(latitude) &&

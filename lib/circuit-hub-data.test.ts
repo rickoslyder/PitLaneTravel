@@ -2,6 +2,7 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { CircuitHubView } from "@/components/circuits/circuit-hub-view"
+import { findCircuitPhoto, type CircuitPhotoSlot } from "@/data/circuit-photos"
 import type { SelectCircuit, SelectGrandstand } from "@/db/schema"
 import {
   buildCircuitHub,
@@ -442,5 +443,105 @@ describe("circuit hub licensed hero", () => {
   it("uses the absolute 1200w file in structured data", () => {
     const place = jsonLd(html).find(data => data["@type"] === "Place")!
     expect(place.image).toBe(`https://www.pitlanetravel.com${base}-1200.webp`)
+  })
+})
+
+describe("circuit hub body photographs", () => {
+  const name = "Silverstone Circuit"
+  const slug = "silverstone-circuit"
+  const { hub, html } = render(
+    input({
+      circuit: circuit({ name }),
+      grandstands: [
+        { ...stand(), id: "photo", name: "Becketts", slug: "becketts" },
+        { ...stand(), id: "none", name: "Unpictured", slug: "unpictured" }
+      ]
+    })
+  )
+  const images = [...html.matchAll(/<img\b[^>]*>/g)].map(match => match[0])
+  const attribute = (tag: string, key: string) =>
+    decode(tag.match(new RegExp(`\\s${key}="([^"]*)"`, "i"))?.[1] ?? "")
+  const slots: CircuitPhotoSlot[] = [
+    "photo-hero",
+    "photo-overview",
+    "photo-stand-becketts",
+    "photo-getting-there"
+  ]
+  const photos = slots.map(slot => findCircuitPhoto(slug, slot)!)
+
+  it("places each photograph in page order with plain alt text", () => {
+    expect(images.map(tag => attribute(tag, "alt"))).toEqual([
+      name,
+      `${name} overview`,
+      `Becketts at ${name}`,
+      `Travelling to ${name}`
+    ])
+    expect(html.indexOf('id="key-facts"')).toBeLessThan(
+      html.indexOf(`alt="${name} overview"`)
+    )
+    const gettingThere = html.slice(html.indexOf('<h2 id="getting-there"'))
+    expect(gettingThere.indexOf("<img")).toBeLessThan(
+      gettingThere.indexOf("<h3")
+    )
+  })
+
+  it("loads only the hero eagerly and sizes every image", () => {
+    expect(images.map(tag => attribute(tag, "loading"))).toEqual([
+      "eager",
+      "lazy",
+      "lazy",
+      "lazy"
+    ])
+    expect(images.map(tag => attribute(tag, "fetchpriority"))).toEqual([
+      "high",
+      "",
+      "",
+      ""
+    ])
+    for (const tag of images) {
+      expect(attribute(tag, "decoding")).toBe("async")
+      expect(Number(attribute(tag, "width"))).toBeGreaterThan(0)
+      expect(Number(attribute(tag, "height"))).toBeGreaterThan(0)
+      expect(attribute(tag, "sizes")).not.toBe("")
+    }
+    expect(attribute(images[1], "srcSet")).toBe(
+      `/images/circuits/${slug}/photo-overview-800.webp 800w, /images/circuits/${slug}/photo-overview-1200.webp 1200w`
+    )
+    expect(attribute(images[2], "sizes")).toBe("320px")
+  })
+
+  it("credits every photograph beneath it and again under Sources", () => {
+    const captions = matches(html, /<figcaption[^>]*>(.*?)<\/figcaption>/g)
+    const sources = html.slice(html.indexOf('<h2 id="sources"'))
+    const listed = sources.slice(sources.indexOf("Photo credits</h3>"))
+    expect(captions).toHaveLength(photos.length)
+    expect(hub.photoCredits).toHaveLength(photos.length)
+    photos.forEach((photo, index) => {
+      for (const text of [captions[index], listed]) {
+        expect(decode(text)).toContain(photo.credit)
+        expect(decode(text)).toContain(`href="${photo.licenceUrl}"`)
+        expect(decode(text)).toContain(`>${photo.licence}</a>`)
+      }
+    })
+  })
+
+  it("shows nothing for a stand without a photograph", () => {
+    expect(findCircuitPhoto(slug, "photo-stand-unpictured")).toBeNull()
+    expect(hub.seating?.stands.map(entry => entry.photo !== null)).toEqual([
+      true,
+      false
+    ])
+    expect(html).not.toMatch(/photo-stand-unpictured|Unpictured at/)
+  })
+
+  it("adds no travel photograph or section without travel data", () => {
+    const { hub, html } = render({ ...bare(), circuit: circuit({ name }) })
+    expect(hub.gettingTherePhoto).toBeNull()
+    expect(html).not.toContain("photo-getting-there")
+    expect(hub.sections.map(section => section.id)).toContain("sources")
+    expect(hub.photoCredits.map(photo => photo.alt)).toEqual([
+      name,
+      `${name} overview`
+    ])
   })
 })

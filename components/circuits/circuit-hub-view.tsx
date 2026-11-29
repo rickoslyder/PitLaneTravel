@@ -22,6 +22,8 @@ import { cn } from "@/lib/utils"
 
 const LINK = "underline underline-offset-4"
 const TAP_LINK = `${LINK} inline-flex min-h-11 items-center`
+/** Body photographs stop at the `reading` width. */
+const BODY_PHOTO_SIZES = "(min-width: 720px) 672px, 100vw"
 
 function ExternalLink({
   href,
@@ -374,6 +376,13 @@ function Seating({ seating }: { seating: NonNullable<CircuitHub["seating"]> }) {
               key={stand.id}
               className="bg-card min-w-0 rounded-lg border p-4"
             >
+              {stand.photo ? (
+                <HubPhoto
+                  photo={stand.photo}
+                  sizes="320px"
+                  className="mb-2 max-w-80"
+                />
+              ) : null}
               <Link href={stand.href} className={`${TAP_LINK} font-medium`}>
                 {stand.name}
               </Link>
@@ -403,6 +412,13 @@ function GettingThere({ hub }: { hub: CircuitHub }) {
   )
   return (
     <Section id="getting-there">
+      {hub.gettingTherePhoto ? (
+        <HubPhoto
+          photo={hub.gettingTherePhoto}
+          sizes={BODY_PHOTO_SIZES}
+          className="max-w-reading"
+        />
+      ) : null}
       {hub.airports.length > 0 ? (
         <Subsection id="airports">
           <ul className="space-y-2">
@@ -523,24 +539,38 @@ function Faq({ hub }: { hub: CircuitHub }) {
 function Sources({ hub }: { hub: CircuitHub }) {
   return (
     <Section id="sources">
-      <details>
-        <summary className="min-h-11 cursor-pointer py-2 font-medium">
-          Show sources ({hub.sources.length})
-        </summary>
-        <ul className="space-y-3 pt-2">
-          {hub.sources.map(source => (
-            <li key={source.url} className="min-w-0 [overflow-wrap:anywhere]">
-              <p>
-                {source.label}
-                {source.checkedOn ? ` (checked ${source.checkedOn})` : null}
-              </p>
-              <ExternalLink href={source.url} className={`${LINK} text-sm`}>
-                {source.url}
-              </ExternalLink>
-            </li>
-          ))}
-        </ul>
-      </details>
+      {hub.sources.length > 0 ? (
+        <details>
+          <summary className="min-h-11 cursor-pointer py-2 font-medium">
+            Show sources ({hub.sources.length})
+          </summary>
+          <ul className="space-y-3 pt-2">
+            {hub.sources.map(source => (
+              <li key={source.url} className="min-w-0 [overflow-wrap:anywhere]">
+                <p>
+                  {source.label}
+                  {source.checkedOn ? ` (checked ${source.checkedOn})` : null}
+                </p>
+                <ExternalLink href={source.url} className={`${LINK} text-sm`}>
+                  {source.url}
+                </ExternalLink>
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
+      {hub.photoCredits.length > 0 ? (
+        <div className="space-y-3">
+          <h3 className="text-lg font-semibold">Photo credits</h3>
+          <ul className="text-muted-foreground text-small space-y-2">
+            {hub.photoCredits.map(photo => (
+              <li key={photo.src} className="break-words">
+                <CreditLine photo={photo} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
     </Section>
   )
 }
@@ -563,6 +593,13 @@ export function CircuitHubView({ hub }: { hub: CircuitHub }) {
       ))}
       <Hero hub={hub} />
       {has("key-facts") ? <KeyFacts hub={hub} /> : null}
+      {hub.overviewPhoto ? (
+        <HubPhoto
+          photo={hub.overviewPhoto}
+          sizes={BODY_PHOTO_SIZES}
+          className="max-w-reading"
+        />
+      ) : null}
       {navSections.length > 0 ? (
         <nav aria-label="On this page">
           <ul className="flex flex-wrap gap-x-6">
