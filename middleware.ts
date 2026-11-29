@@ -89,6 +89,15 @@ export default function middleware(req: NextRequest, event: NextFetchEvent) {
     return NextResponse.redirect(new URL("/circuits", req.url), 301)
   }
 
+  // After skipTrailingSlashRedirect, restore the usual slash hop here so a
+  // catch-all in next.config cannot outrun the 301s above on Vercel.
+  const { pathname } = req.nextUrl
+  if (pathname.length > 1 && pathname.endsWith("/")) {
+    const url = req.nextUrl.clone()
+    url.pathname = pathname.replace(/\/+$/, "")
+    return NextResponse.redirect(url, 308)
+  }
+
   if (
     shouldSkipClerkHandshake({
       method: req.method,
