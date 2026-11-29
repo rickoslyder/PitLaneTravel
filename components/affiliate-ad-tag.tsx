@@ -25,3 +25,8 @@ export function AffiliateAdTag({ id }: { id?: string }) {
     "Ad"
   )
 }
+
+/** Drop a written “(affiliate)” after a markdown link. The Ad tag is the label. */
+export function stripVisibleAffiliateSuffix(source: string): string {
+  return source.replace(/\]\((https?:\/\/[^)]+)\)\s*\(affiliate\)/gi, "]($1)")
+}

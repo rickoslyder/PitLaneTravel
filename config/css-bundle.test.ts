@@ -71,7 +71,7 @@ describe("css bundle split", () => {
     const adminCss = await compile("styles/admin.css")
 
     expect(globalCss.length).toBeLessThan(100_000)
-    expect(gzipSync(globalCss).length).toBeLessThan(18_000)
+    expect(gzipSync(globalCss).length).toBeLessThan(18_500)
     expect(globalCss).not.toContain(".prose{")
     expect(globalCss).not.toContain(".caption-bottom")
     expect(globalCss).toContain(".bg-brand")

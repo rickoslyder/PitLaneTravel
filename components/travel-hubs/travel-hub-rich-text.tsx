@@ -4,7 +4,10 @@ import rehypeRaw from "rehype-raw"
 import remarkGfm from "remark-gfm"
 import type { Components } from "react-markdown"
 import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
-import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
+import {
+  AffiliateAdTag,
+  stripVisibleAffiliateSuffix
+} from "@/components/affiliate-ad-tag"
 import { guideAffiliateRel } from "@/lib/guide-links"
 
 function isSafeHref(href: string): boolean {
@@ -75,7 +78,7 @@ export function TravelHubRichText({
         rehypePlugins={[rehypeRaw]}
         components={components}
       >
-        {source}
+        {stripVisibleAffiliateSuffix(source)}
       </ReactMarkdown>
     </div>
   )

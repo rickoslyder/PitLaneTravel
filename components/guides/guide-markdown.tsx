@@ -6,7 +6,10 @@ import type { Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
 import { guideAffiliateRel } from "@/lib/guide-links"
-import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
+import {
+  AffiliateAdTag,
+  stripVisibleAffiliateSuffix
+} from "@/components/affiliate-ad-tag"
 import { regionLabelForTable } from "@/lib/guide-table-scroll"
 import "@/styles/prose.css"
 import "@/styles/guide-tracker.css"
@@ -215,7 +218,7 @@ export function GuideMarkdown({
           sectionTitle
         )}
       >
-        {source}
+        {stripVisibleAffiliateSuffix(source)}
       </ReactMarkdown>
     </div>
   )
