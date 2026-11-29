@@ -7,6 +7,59 @@ import remarkGfm from "remark-gfm"
 import { guideAffiliateRel } from "@/lib/guide-links"
 import "@/styles/prose.css"
 
+type HastNode = {
+  type: string
+  tagName?: string
+  value?: string
+  properties?: Record<string, unknown>
+  children?: HastNode[]
+}
+
+function hastText(node: HastNode): string {
+  if (node.type === "text") return node.value ?? ""
+  return (node.children ?? []).map(hastText).join("")
+}
+
+function eachElement(
+  node: HastNode,
+  tagName: string,
+  fn: (n: HastNode) => void
+) {
+  for (const child of node.children ?? []) {
+    if (child.type !== "element") continue
+    if (child.tagName === tagName) fn(child)
+    eachElement(child, tagName, fn)
+  }
+}
+
+/**
+ * Copies each column heading onto its body cells as `data-label`, so a wide
+ * tracker table can be shown as one card per row on a phone.
+ */
+export function rehypeTableCellLabels() {
+  return (tree: HastNode) => {
+    eachElement(tree, "table", table => {
+      const labels: string[] = []
+      eachElement(table, "th", th => {
+        labels.push(hastText(th).trim())
+      })
+      eachElement(table, "tbody", tbody => {
+        eachElement(tbody, "tr", row => {
+          const cells = (row.children ?? []).filter(
+            child => child.type === "element" && child.tagName === "td"
+          )
+          cells.forEach((cell, index) => {
+            const label = labels[index]
+            if (label) {
+              cell.properties = { ...cell.properties, dataLabel: label }
+            }
+          })
+        })
+      })
+    })
+  }
+}
+
 function headingText(children: ReactNode): string {
   if (typeof children === "string" || typeof children === "number") {
     return String(children)
@@ -82,8 +135,37 @@ table.guide-tracker:has(tr > th:nth-child(6):last-child) a {
   hyphens: auto;
 }
 @media (max-width: 639px) {
-  table.guide-tracker:has(tr > th:nth-child(6):last-child) th {
-    font-size: 0.8125rem;
+  table.guide-tracker:has(tr > th:nth-child(6):last-child),
+  table.guide-tracker:has(tr > th:nth-child(6):last-child) tbody,
+  table.guide-tracker:has(tr > th:nth-child(6):last-child) tr,
+  table.guide-tracker:has(tr > th:nth-child(6):last-child) td {
+    display: block;
+    width: 100% !important;
+  }
+  table.guide-tracker:has(tr > th:nth-child(6):last-child) thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  table.guide-tracker:has(tr > th:nth-child(6):last-child) tr {
+    padding-block: 0.75rem;
+    border-bottom: 1px solid hsl(var(--border));
+  }
+  table.guide-tracker:has(tr > th:nth-child(6):last-child) td {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.75rem;
+    padding: 0.125rem 0 !important;
+  }
+  table.guide-tracker:has(tr > th:nth-child(6):last-child) td::before {
+    content: attr(data-label);
+    font-weight: 600;
+  }
+  table.guide-tracker:has(tr > th:nth-child(6):last-child) td:first-child {
+    font-weight: 600;
   }
 }
 table.guide-tracker:has(tr > th:nth-child(6):last-child) th,
@@ -119,6 +201,7 @@ export function GuideMarkdown({
       {fitWideTables ? <style>{TRACKER_TABLE_STYLE}</style> : null}
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
+        rehypePlugins={fitWideTables ? [rehypeTableCellLabels] : []}
         components={markdownComponents(fitWideTables)}
       >
         {source}
