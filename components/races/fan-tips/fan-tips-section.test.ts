@@ -50,7 +50,7 @@ function visibleText(tips: FanTipsBox) {
 }
 
 describe("fan tips slots", () => {
-  it("leaves out a slot that has no bullets, including its edition and note", () => {
+  it("leaves out a slot that has no bullets, including its source and note", () => {
     const tips: FanTipsBox = {
       raceSlug: "example-grand-prix",
       heading: "What fans wish they'd known: Example Grand Prix",
@@ -66,7 +66,10 @@ describe("fan tips slots", () => {
         {
           id: "queues",
           title: "Queues to expect",
-          edition: "(should not render)",
+          source: {
+            label: "should not render",
+            href: "https://example.com/should-not-render"
+          },
           bullets: [],
           note: "This empty-slot note must not render."
         },
@@ -146,7 +149,10 @@ describe("fan tips on race pages", () => {
     const qatarText = visibleText(qatar!)
     expect(qatarText).toContain(QATAR_STATUS)
     expect(qatarText).toContain(
-      "(Lusail 2026 ticket terms plus the 2024 itemised list. Lusail hasn't published a 2026 banned-items list.)"
+      "Official source: Lusail 2026 ticket terms. The 2024 itemised list fills the gaps, because Lusail hasn't published a 2026 banned-items list."
+    )
+    expect(markup(qatar!)).toContain(
+      'href="https://www.lcsc.qa/terms-conditions/formula-1-qatar-airways-grand-prix-qatar-2026-lic-ticket-terms-conditions"'
     )
     expect(qatarText).toContain(
       "Based on 16 fan reports from r/GrandPrixTravel, Nov 2024–Nov 2025. Fan reports last checked 31 Oct 2026. Calendar status re-checked 11 Nov 2026."
@@ -158,7 +164,13 @@ describe("fan tips on race pages", () => {
 
     const abuDhabiText = visibleText(abuDhabi!)
     expect(abuDhabiText).toContain(ABU_DHABI_STATUS)
-    expect(abuDhabiText).toContain("(abudhabigp.com 2026 FAQ)")
+    expect(abuDhabiText).toContain("Official source: abudhabigp.com 2026 FAQ.")
+    expect(markup(abuDhabi!)).toContain(
+      '<h3 class="text-base font-semibold">What you can bring</h3>'
+    )
+    expect(markup(abuDhabi!)).toContain(
+      'href="https://www.abudhabigp.com/en/faq"'
+    )
     expect(abuDhabiText).toContain(
       "Based on reports from 13 fans on r/GrandPrixTravel, Dec 2024–Feb 2026. Fan reports last checked 31 Oct 2026. Calendar status re-checked 11 Nov 2026."
     )
@@ -322,5 +334,31 @@ describe("fan report label", () => {
     expect(html).toContain("data-fan-report-block")
     expect(html).toContain("Fan reports</span>")
     expect(html).toContain("Not official guidance</span>")
+  })
+})
+
+describe("fan tips slot headings", () => {
+  it("keeps every source out of the slot heading and links it officially", () => {
+    for (const tips of [
+      fanTipsForRaceSlug(QATAR_SLUG)!,
+      fanTipsForRaceSlug(ABU_DHABI_SLUG)!,
+      fanTipsForRaceSlug(LAS_VEGAS_SLUG)!
+    ]) {
+      const html = markup(tips)
+      const headings = [...html.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map(
+        match => match[1]
+      )
+      expect(headings.length).toBeGreaterThan(0)
+      for (const heading of headings) {
+        expect(heading).not.toMatch(/[<(]/)
+      }
+      for (const slot of tips.slots) {
+        if (!slot.source) continue
+        expect(slot.title).not.toMatch(/\(/)
+        expect(slot.source.href).toMatch(/^https:\/\//)
+        expect(html).toContain(`href="${slot.source.href}"`)
+        expect(html).toContain(`>${slot.source.label}</a>`)
+      }
+    }
   })
 })
