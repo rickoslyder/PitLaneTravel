@@ -203,14 +203,38 @@ export function RaceDetailsPage({
     const bar = tabBarRef.current
     const region = tabsRegionRef.current
     if (!bar || !region) return
-    const publishHeight = () => {
-      const height = Math.ceil(bar.getBoundingClientRect().height)
-      region.style.setProperty("--race-tab-bar-height", `${height}px`)
+    const headerHeight = () => {
+      const raw = getComputedStyle(document.documentElement)
+        .getPropertyValue("--site-header-height")
+        .trim()
+      if (raw.endsWith("rem")) {
+        return (
+          parseFloat(raw) *
+          parseFloat(getComputedStyle(document.documentElement).fontSize)
+        )
+      }
+      if (raw.endsWith("px")) return parseFloat(raw)
+      return 64
     }
-    publishHeight()
-    const observer = new ResizeObserver(publishHeight)
+    const publish = () => {
+      const box = bar.getBoundingClientRect()
+      region.style.setProperty(
+        "--race-tab-bar-height",
+        `${Math.ceil(box.height)}px`
+      )
+      // When the tab bar is pushed off its sticky top at the end of a
+      // short page, hide itinerary chrome so it cannot show through the
+      // translucent header.
+      region.dataset.stuck = box.top + 0.5 >= headerHeight() ? "true" : "false"
+    }
+    publish()
+    const observer = new ResizeObserver(publish)
     observer.observe(bar)
-    return () => observer.disconnect()
+    window.addEventListener("scroll", publish, { passive: true })
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("scroll", publish)
+    }
   }, [visibleTabs])
 
   const [activeTab, setActiveTab] = useState(() =>
@@ -474,7 +498,8 @@ export function RaceDetailsPage({
 
       <div
         ref={tabsRegionRef}
-        className="max-w-page px-gutter mx-auto w-full py-8 sm:py-12"
+        data-stuck="true"
+        className="group/tabs max-w-page px-gutter mx-auto w-full py-8 sm:py-12"
       >
         <Tabs
           value={activeTab}

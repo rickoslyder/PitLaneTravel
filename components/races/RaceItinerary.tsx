@@ -213,7 +213,7 @@ export function RaceItinerary({ race }: RaceItineraryProps) {
     >
       <div
         data-itinerary-sticky-chrome
-        className="bg-background/95 supports-[backdrop-filter]:bg-background/60 -mx-gutter px-gutter sticky z-30 space-y-4 py-2 backdrop-blur-md"
+        className="bg-background/95 supports-[backdrop-filter]:bg-background/60 -mx-gutter px-gutter sticky z-30 space-y-4 py-2 backdrop-blur-md group-data-[stuck=false]/tabs:pointer-events-none group-data-[stuck=false]/tabs:invisible"
         style={{
           top: "calc(var(--site-header-height) + var(--race-tab-bar-height, 3.5rem))"
         }}
