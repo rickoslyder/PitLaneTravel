@@ -5,10 +5,12 @@ import { findCircuitPhoto } from "@/data/circuit-photos"
 import {
   E2E_FAN_TIPS_ABU_DHABI_NAME,
   E2E_FAN_TIPS_ABU_DHABI_SLUG,
+  E2E_IMAGELESS_CIRCUIT_NAME,
   E2E_RACE_SLUG,
   expect,
   test
 } from "./fixtures"
+import { slugify } from "../../lib/series"
 
 const SHELL_PATHS = [
   "/",
@@ -1264,5 +1266,55 @@ test.describe("circuit hub photographs", () => {
       ).length
     }))
     expect(overflow).toEqual({ document: 0, images: 0 })
+  })
+})
+
+test.describe("circuit hubs for every series", () => {
+  const formulaOneHub = "/circuits/synthetic-e2e-circuit"
+  const formulaEHub = `/circuits/${slugify(E2E_IMAGELESS_CIRCUIT_NAME)}`
+
+  test("a Formula E venue has a hub with no Formula 1 content", async ({
+    page
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await expectOneMain(page, formulaEHub)
+    await expectSequentialHeadings(page, formulaEHub)
+    await expect(
+      page.getByRole("heading", { level: 1, name: E2E_IMAGELESS_CIRCUIT_NAME })
+    ).toBeVisible()
+    await expect(page.getByText("Series: Formula E")).toBeVisible()
+    await expect(page.locator("h2#races")).toHaveCount(1)
+    await expect(page.locator("#seating, #fan-tips")).toHaveCount(0)
+    await expect(page.locator("main")).not.toContainText(
+      /grandstand|Formula 1/i
+    )
+  })
+
+  test.describe("without JavaScript", () => {
+    test.use({ javaScriptEnabled: false })
+
+    test("the index filters circuits by series", async ({ page }) => {
+      await page.setViewportSize({ width: 390, height: 844 })
+      await expectOneMain(page, "/circuits")
+      const filter = page.getByRole("navigation", { name: "Filter by series" })
+      const listed = (path: string) => page.locator(`main h2 a[href="${path}"]`)
+      await expect(listed(formulaOneHub)).toHaveCount(1)
+      await expect(listed(formulaEHub)).toHaveCount(1)
+
+      await filter.getByRole("link", { name: "MotoGP", exact: true }).click()
+      await expect(page).toHaveURL(/\/circuits\?series=motogp$/)
+      await expect(listed(formulaOneHub)).toHaveCount(1)
+      await expect(listed(formulaEHub)).toHaveCount(0)
+      await expect(
+        filter.getByRole("link", { name: "MotoGP", exact: true })
+      ).toHaveAttribute("aria-current", "page")
+      await expectSequentialHeadings(page, "/circuits?series=motogp")
+      const overflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth
+      )
+      expect(overflow).toBeLessThanOrEqual(0)
+    })
   })
 })
