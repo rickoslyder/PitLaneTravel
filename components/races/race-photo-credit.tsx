@@ -1,32 +1,26 @@
+"use client"
+
+import { Info } from "lucide-react"
+import { useId, useState } from "react"
 import type { RaceImageCredit } from "@/lib/race-series-image"
 import { cn } from "@/lib/utils"
+import "@/styles/race-photo-credit.css"
 
-/**
- * Public credit for a hosted race photograph.
- * Names the photographer and the licence, and links to both the licence and
- * the file page. The parent keeps it inside the existing image frame.
- */
-export function RacePhotoCredit({
+const linkClass = "underline underline-offset-2"
+
+function CreditLinks({
   credit,
-  visuallyHidden = false
+  className
 }: {
   credit: RaceImageCredit
-  visuallyHidden?: boolean
+  className?: string
 }) {
   return (
-    <p
-      className={cn(
-        "race-photo-credit",
-        visuallyHidden
-          ? "sr-only"
-          : "bg-[#1c1916] px-2 py-1 text-xs text-[#f6f1ea]"
-      )}
-      data-race-photo-credit=""
-    >
+    <>
       Photo: {credit.author},{" "}
       <a
         href={credit.licenceUrl}
-        className={visuallyHidden ? undefined : "underline underline-offset-2"}
+        className={className}
         rel="license noopener noreferrer"
         target="_blank"
       >
@@ -35,12 +29,94 @@ export function RacePhotoCredit({
       , via{" "}
       <a
         href={credit.commonsUrl}
-        className={visuallyHidden ? undefined : "underline underline-offset-2"}
+        className={className}
         rel="noopener noreferrer"
         target="_blank"
       >
         Wikimedia Commons
       </a>
-    </p>
+    </>
+  )
+}
+
+function creditSummary(credit: RaceImageCredit): string {
+  return `Photo: ${credit.author}, ${credit.licence}, via Wikimedia Commons`
+}
+
+/**
+ * Public credit for a hosted race photograph.
+ * A compact corner pill sits on the image; the full credit and its links
+ * appear on hover, keyboard focus, or a tap, so they are never hover-only.
+ */
+export function RacePhotoCredit({
+  credit,
+  visuallyHidden = false
+}: {
+  credit: RaceImageCredit
+  visuallyHidden?: boolean
+}) {
+  const [pinned, setPinned] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const [focused, setFocused] = useState(false)
+  const open = pinned || hovered || focused
+  const detailsId = useId()
+  const summary = creditSummary(credit)
+
+  if (visuallyHidden) {
+    return (
+      <p className="race-photo-credit sr-only" data-race-photo-credit="">
+        <CreditLinks credit={credit} />
+      </p>
+    )
+  }
+
+  return (
+    <div
+      className="race-photo-credit pointer-events-auto relative min-w-0 max-w-full p-1.5"
+      data-race-photo-credit=""
+      data-state={open ? "open" : "closed"}
+      onClick={event => event.stopPropagation()}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocusCapture={() => setFocused(true)}
+      onBlurCapture={event => {
+        const next = event.relatedTarget
+        if (next instanceof Node && event.currentTarget.contains(next)) return
+        setFocused(false)
+        setPinned(false)
+      }}
+      onKeyDown={event => {
+        if (event.key === "Escape") {
+          setPinned(false)
+          setFocused(false)
+          if (event.target instanceof HTMLElement) event.target.blur()
+        }
+      }}
+    >
+      <button
+        type="button"
+        className={cn(
+          "race-photo-credit-pill flex w-auto min-w-0 max-w-full items-center gap-1 rounded-full py-0.5 pl-2 pr-1.5 text-left"
+        )}
+        aria-expanded={open}
+        aria-controls={detailsId}
+        aria-label={
+          open ? "Hide photograph credit" : `Show photograph credit. ${summary}`
+        }
+        onClick={() => setPinned(current => !current)}
+      >
+        <span className="min-w-0 truncate">
+          Photo: {credit.author}, {credit.licence}
+        </span>
+        <Info aria-hidden="true" className="size-3 shrink-0" />
+      </button>
+      <div
+        id={detailsId}
+        hidden={!open}
+        className="race-photo-credit-details absolute inset-x-1.5 bottom-full z-10 mb-1 max-w-[min(100%,20rem)] rounded-md px-2 py-1.5"
+      >
+        <CreditLinks credit={credit} className={linkClass} />
+      </div>
+    </div>
   )
 }

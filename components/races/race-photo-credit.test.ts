@@ -1,0 +1,56 @@
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
+import { describe, expect, it } from "vitest"
+import { readFileSync } from "node:fs"
+import path from "node:path"
+import { RacePhotoCredit } from "@/components/races/race-photo-credit"
+
+const credit = {
+  author: "Morio",
+  licence: "CC BY-SA 4.0",
+  licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Pascal_Wehrlein_2024_Tokyo_Qualify-Duel.jpg"
+}
+
+describe("RacePhotoCredit", () => {
+  it("shows a truncated single-line pill and keeps the licence links in the details", () => {
+    const html = renderToStaticMarkup(
+      createElement(RacePhotoCredit, { credit })
+    )
+    expect(html).toContain("data-race-photo-credit")
+    expect(html).toContain('data-state="closed"')
+    expect(html).toContain("race-photo-credit-pill")
+    expect(html).toContain("min-w-0")
+    expect(html).toContain("truncate")
+    expect(html).toContain("rounded-full")
+    expect(html).toContain('aria-expanded="false"')
+    expect(html).toContain("Show photograph credit")
+    expect(html).toContain("Photo: Morio, CC BY-SA 4.0")
+    expect(html).toContain("https://creativecommons.org/licenses/by-sa/4.0")
+    expect(html).toContain("Wikimedia Commons")
+    expect(html).toContain("hidden")
+    expect(html).not.toMatch(/bg-\[#1c1916\] px-2 py-1 text-xs/)
+    expect(html).not.toMatch(/\/cursor\/|handoff|series_wrong_circuit/)
+  })
+
+  it("keeps the credit in the accessibility tree when it is visually hidden", () => {
+    const html = renderToStaticMarkup(
+      createElement(RacePhotoCredit, { credit, visuallyHidden: true })
+    )
+    expect(html).toContain("sr-only")
+    expect(html).toContain("Morio")
+    expect(html).toContain("https://creativecommons.org/licenses/by-sa/4.0")
+    expect(html).toContain("Wikimedia Commons")
+    expect(html).not.toContain("race-photo-credit-pill")
+  })
+
+  it("sets the credit type to 12px in CSS, below the type scale", () => {
+    const css = readFileSync(
+      path.join(process.cwd(), "styles/race-photo-credit.css"),
+      "utf8"
+    )
+    expect(css).toMatch(/font-size:\s*12px/)
+    expect(css).toMatch(/line-height:\s*1rem/)
+  })
+})
