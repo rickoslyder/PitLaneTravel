@@ -16,7 +16,9 @@ import {
   buildHomePageCopy,
   selectFeaturedCircuitRaces
 } from "@/lib/home-page-copy"
+import { circuitHistoryHref } from "@/lib/circuit-history-link"
 import { getRacesAction } from "@/actions/db/races-actions"
+import { getRaceIdsWithHistoryAction } from "@/actions/db/race-history-actions"
 import { isActiveRaceStatus } from "@/lib/race-status"
 import { getPublicCoverageSummariesAction } from "@/actions/db/public-coverage-actions"
 import { coverageByRaceId } from "@/lib/public-coverage"
@@ -231,6 +233,24 @@ async function HomeBelow({
     asOf: new Date()
   })
   const featuredRaces = selectFeaturedCircuitRaces(upcomingRaces)
+  const historyIdsResult = await getRaceIdsWithHistoryAction()
+  const historyRaceIds = new Set(
+    historyIdsResult.isSuccess ? historyIdsResult.data : []
+  )
+  const asOf = new Date()
+  const historyHrefByRaceId = Object.fromEntries(
+    featuredRaces
+      .map(race => {
+        const href = circuitHistoryHref(
+          races ?? [],
+          { id: race.circuit?.id ?? race.circuit_id, name: race.circuit?.name },
+          historyRaceIds,
+          asOf
+        )
+        return href ? [race.id, href] : null
+      })
+      .filter((entry): entry is [string, string] => entry != null)
+  )
   const coverageResult = await getPublicCoverageSummariesAction(
     upcomingRaces.map(race => race.id)
   )
@@ -252,7 +272,10 @@ async function HomeBelow({
           description: homeCopy.whyChooseDescription
         }}
       />
-      <DynamicCircuitExplorer races={featuredRaces} />
+      <DynamicCircuitExplorer
+        races={featuredRaces}
+        historyHrefByRaceId={historyHrefByRaceId}
+      />
       <FeaturesSection
         packagesLive={siteWide}
         calendarDescription={homeCopy.calendarStat}

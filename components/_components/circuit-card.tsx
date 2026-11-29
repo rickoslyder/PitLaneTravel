@@ -22,9 +22,10 @@ import {
 
 interface CircuitCardProps {
   race: RaceWithCircuitAndSeries
+  historyHref?: string | null
 }
 
-export function CircuitCard({ race }: CircuitCardProps) {
+export function CircuitCard({ race, historyHref }: CircuitCardProps) {
   const image = raceCardImage(race)
   return (
     <Card className="overflow-hidden">
@@ -86,11 +87,11 @@ export function CircuitCard({ race }: CircuitCardProps) {
             Plan Your {race.circuit?.name} Trip
           </Link>
         </Button>
-        <Button asChild className="mt-2 w-full" variant="outline">
-          <Link href={`/races/${race.slug}/history`}>
-            View Full Circuit History
-          </Link>
-        </Button>
+        {historyHref ? (
+          <Button asChild className="mt-2 w-full" variant="outline">
+            <Link href={historyHref}>View Full Circuit History</Link>
+          </Button>
+        ) : null}
       </CardContent>
     </Card>
   )

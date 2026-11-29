@@ -7,9 +7,11 @@ import { CircuitSelector } from "./_components/circuit-selector"
 import { CircuitExplorerHeader } from "./_components/circuit-explorer-header"
 
 export default function CircuitExplorer({
-  races
+  races,
+  historyHrefByRaceId
 }: {
   races: RaceWithCircuitAndSeries[]
+  historyHrefByRaceId?: Record<string, string>
 }) {
   const [selectedRace, setSelectedRace] =
     useState<RaceWithCircuitAndSeries | null>(races[0] ?? null)
@@ -38,7 +40,10 @@ export default function CircuitExplorer({
             </div>
 
             <div key={selectedRace.id} className="home-rise">
-              <CircuitCard race={selectedRace} />
+              <CircuitCard
+                race={selectedRace}
+                historyHref={historyHrefByRaceId?.[selectedRace.id]}
+              />
             </div>
 
             {/* Circuit selector appears on the right on larger screens */}

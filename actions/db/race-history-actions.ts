@@ -35,6 +35,24 @@ export async function getRaceHistoryAction(
   }
 }
 
+export async function getRaceIdsWithHistoryAction(): Promise<
+  ActionState<string[]>
+> {
+  try {
+    const rows = await db
+      .selectDistinct({ raceId: raceHistoryTable.raceId })
+      .from(raceHistoryTable)
+    return {
+      isSuccess: true,
+      message: "Race history ids retrieved successfully",
+      data: rows.map(row => row.raceId)
+    }
+  } catch (error) {
+    console.error("Error getting race history ids:", error)
+    return { isSuccess: false, message: "Failed to get race history ids" }
+  }
+}
+
 export async function createRaceHistoryAction(
   data: typeof raceHistoryTable.$inferInsert
 ): Promise<ActionState<typeof raceHistoryTable.$inferSelect>> {
@@ -94,9 +112,7 @@ export async function deleteRaceHistoryAction(
 ): Promise<ActionState<void>> {
   try {
     await requireAdmin()
-    await db
-      .delete(raceHistoryTable)
-      .where(eq(raceHistoryTable.raceId, raceId))
+    await db.delete(raceHistoryTable).where(eq(raceHistoryTable.raceId, raceId))
 
     revalidatePath(`/races/${raceId}`)
     revalidatePath(`/races/${raceId}/history`)
@@ -110,4 +126,4 @@ export async function deleteRaceHistoryAction(
     console.error("Error deleting race history:", error)
     return { isSuccess: false, message: "Failed to delete race history" }
   }
-} 
+}

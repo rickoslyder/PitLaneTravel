@@ -21,6 +21,8 @@ describe("marketing home race status filter", () => {
     expect(source).toMatch(/buildHeroCountdownSeed\s*\(/)
     expect(source).toMatch(/buildHomePageCopy\s*\(/)
     expect(source).toMatch(/selectFeaturedCircuitRaces\s*\(/)
+    expect(source).toMatch(/circuitHistoryHref\s*\(/)
+    expect(source).toMatch(/getRaceIdsWithHistoryAction\s*\(/)
     expect(source).not.toMatch(/endDate:/)
     expect(source).not.toMatch(/year:\s*2026/)
   })
@@ -36,5 +38,14 @@ describe("home featured circuits", () => {
     expect(explorer).not.toMatch(/bff9eaa9-fa00-4f9f-89cf-abfe3adcf84a/)
     expect(explorer).not.toMatch(/getRaceByIdAction/)
     expect(explorer).toMatch(/races:\s*RaceWithCircuitAndSeries\[\]/)
+  })
+
+  it("points the history button at a resolved href, not the upcoming race slug", () => {
+    const card = readFileSync(
+      path.join(process.cwd(), "components/_components/circuit-card.tsx"),
+      "utf8"
+    )
+    expect(card).toMatch(/historyHref/)
+    expect(card).not.toMatch(/`\/races\/\$\{race\.slug\}\/history`/)
   })
 })
