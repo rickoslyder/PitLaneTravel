@@ -6,6 +6,12 @@ import {
   type FanTipSlotId,
   type FanTipsBox
 } from "@/content/fan-tips"
+import {
+  circuitPhotoSrc,
+  circuitPhotoSrcSet,
+  findCircuitPhoto,
+  type CircuitPhotoSlot
+} from "@/data/circuit-photos"
 import { grandstandAnchorId } from "@/data/circuit-seating-maps/match"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
 import type {
@@ -216,6 +222,22 @@ export interface CircuitHubSection {
   label: string
 }
 
+/** A licensed photograph. `credit` is shown wherever the photograph is. */
+export interface CircuitHubPhoto {
+  src: string
+  srcSet: string
+  width: number
+  height: number
+  alt: string
+  credit: string
+  licence: string
+  licenceUrl: string
+}
+
+export type CircuitHubHeroImage =
+  | ({ kind: "licensed" } & CircuitHubPhoto)
+  | { kind: "stored"; src: string; alt: string; credit: RaceImageCredit }
+
 export interface CircuitHub {
   name: string
   slug: string
@@ -223,7 +245,7 @@ export interface CircuitHub {
   crumbs: readonly Crumb[]
   place: string
   hero: {
-    image: { src: string; alt: string; credit: RaceImageCredit } | null
+    image: CircuitHubHeroImage | null
     nextRaces: CircuitHubRace[]
     guideHref: string | null
     websiteUrl: string | null
@@ -356,7 +378,36 @@ function toHubRace(
   }
 }
 
-function heroImage(circuit: SelectCircuit): CircuitHub["hero"]["image"] {
+/** The licensed file for a slot, with `src` at the preferred width. */
+function hubPhoto(
+  circuitSlug: string,
+  slot: CircuitPhotoSlot,
+  alt: string,
+  preferredWidth: number
+): CircuitHubPhoto | null {
+  const photo = findCircuitPhoto(circuitSlug, slot)
+  const licenceUrl = httpsOnly(photo?.licenceUrl)
+  if (!photo || !licenceUrl) return null
+  const size =
+    photo.sizes.find(entry => entry.width === preferredWidth) ?? photo.sizes[0]
+  return {
+    src: circuitPhotoSrc(photo, size.width),
+    srcSet: circuitPhotoSrcSet(photo),
+    width: size.width,
+    height: size.height,
+    alt,
+    credit: photo.credit,
+    licence: photo.licence,
+    licenceUrl
+  }
+}
+
+function heroImage(
+  circuit: SelectCircuit,
+  slug: string
+): CircuitHubHeroImage | null {
+  const licensed = hubPhoto(slug, "photo-hero", circuit.name, 1200)
+  if (licensed) return { kind: "licensed", ...licensed }
   const src = resolveRaceImage({
     series: { slug: HUB_SERIES_SLUG },
     circuit: { name: circuit.name, image_url: circuit.imageUrl }
@@ -366,6 +417,7 @@ function heroImage(circuit: SelectCircuit): CircuitHub["hero"]["image"] {
   const photo = RACE_CARD_PHOTOS.find(entry => entry.src === src)
   if (!photo) return null
   return {
+    kind: "stored",
     src,
     alt: photo.alt,
     credit: {
@@ -816,7 +868,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     crumbs: [homeCrumb, circuitsCrumb, { name, path }],
     place,
     hero: {
-      image: heroImage(circuit),
+      image: heroImage(circuit, slug),
       nextRaces,
       guideHref: guide ? `/guides/${guide}` : null,
       websiteUrl

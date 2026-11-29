@@ -386,22 +386,61 @@ describe("circuit hub races", () => {
   })
 })
 
-describe("circuit hub photograph", () => {
+/** A circuit with no licensed photograph in the repository. */
+const unphotographed = (imageUrl: string) =>
+  circuit({ name: "Example Circuit", imageUrl })
+
+describe("circuit hub stored photograph", () => {
   it("stays hidden when no credit is recorded for the stored image", () => {
     const { hub, html } = render(
-      input({ circuit: circuit({ imageUrl: "https://example.com/yas.jpg" }) })
+      input({ circuit: unphotographed("https://example.com/yas.jpg") })
     )
     expect(hub.hero.image).toBeNull()
     expect(html).not.toContain("<img")
   })
 
   it("shows a credited image with the credit beside it", () => {
-    const { html } = render(
+    const { hub, html } = render(
       input({
-        circuit: circuit({ imageUrl: "/images/race-cards/formula-e-car.webp" })
+        circuit: unphotographed("/images/race-cards/formula-e-car.webp")
       })
     )
+    expect(hub.hero.image?.kind).toBe("stored")
     expect(html).toContain("<figcaption")
     expect(html).toContain("Photo: Morio")
+  })
+})
+
+describe("circuit hub licensed hero", () => {
+  const { hub, html } = render(
+    input({
+      circuit: circuit({
+        name: "Albert Park Circuit",
+        imageUrl: "/images/race-cards/formula-e-car.webp"
+      })
+    })
+  )
+  const base = "/images/circuits/albert-park-circuit/photo-hero"
+
+  it("is preferred over the stored circuit image", () => {
+    expect(hub.hero.image).toMatchObject({
+      kind: "licensed",
+      src: `${base}-1200.webp`,
+      width: 1200,
+      height: 675,
+      alt: "Albert Park Circuit"
+    })
+    expect(html).not.toContain("formula-e-car")
+  })
+
+  it("offers every width in the srcset", () => {
+    expect(hub.hero.image).toMatchObject({
+      srcSet: `${base}-768.webp 768w, ${base}-1200.webp 1200w, ${base}-1800.webp 1800w`
+    })
+  })
+
+  it("uses the absolute 1200w file in structured data", () => {
+    const place = jsonLd(html).find(data => data["@type"] === "Place")!
+    expect(place.image).toBe(`https://www.pitlanetravel.com${base}-1200.webp`)
   })
 })

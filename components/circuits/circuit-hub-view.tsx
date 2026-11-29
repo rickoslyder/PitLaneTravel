@@ -10,6 +10,7 @@ import {
   CIRCUIT_HUB_SECTION_LABELS,
   CIRCUIT_HUB_SUBSECTION_LABELS,
   type CircuitHub,
+  type CircuitHubPhoto,
   type CircuitHubRace,
   type CircuitHubSectionId,
   type CircuitHubSubsectionId,
@@ -17,6 +18,7 @@ import {
 } from "@/lib/circuit-hub-data"
 import { GRANDSTAND_PRICE_LEGEND } from "@/lib/grandstand-copy"
 import { serializeJsonLd } from "@/lib/site-metadata"
+import { cn } from "@/lib/utils"
 
 const LINK = "underline underline-offset-4"
 const TAP_LINK = `${LINK} inline-flex min-h-11 items-center`
@@ -73,6 +75,51 @@ function Subsection({
       </h3>
       {children}
     </div>
+  )
+}
+
+function CreditLine({ photo }: { photo: CircuitHubPhoto }) {
+  return (
+    <>
+      {photo.credit} ·{" "}
+      <ExternalLink href={photo.licenceUrl}>{photo.licence}</ExternalLink>
+    </>
+  )
+}
+
+/** A licensed photograph with its credit. Only the hero loads eagerly. */
+function HubPhoto({
+  photo,
+  sizes,
+  priority = false,
+  className,
+  imageClassName
+}: {
+  photo: CircuitHubPhoto
+  sizes: string
+  priority?: boolean
+  className?: string
+  imageClassName?: string
+}) {
+  return (
+    <figure className={cn("min-w-0", className)}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files with their own srcset */}
+      <img
+        src={photo.src}
+        srcSet={photo.srcSet}
+        sizes={sizes}
+        width={photo.width}
+        height={photo.height}
+        alt={photo.alt}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : undefined}
+        decoding="async"
+        className={cn("h-auto w-full rounded-lg", imageClassName)}
+      />
+      <figcaption className="text-muted-foreground text-small break-words pt-1">
+        <CreditLine photo={photo} />
+      </figcaption>
+    </figure>
   )
 }
 
@@ -196,7 +243,15 @@ function Hero({ hub }: { hub: CircuitHub }) {
           ) : null}
         </p>
       ) : null}
-      {image ? (
+      {image?.kind === "licensed" ? (
+        <HubPhoto
+          photo={image}
+          priority
+          sizes="(min-width: 1280px) 1232px, 100vw"
+          className="max-w-4xl"
+          imageClassName="aspect-video object-cover"
+        />
+      ) : image ? (
         <figure className="max-w-4xl">
           <Image
             src={image.src}
