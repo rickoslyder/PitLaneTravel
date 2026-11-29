@@ -11,7 +11,16 @@ import { lapRecordForRace } from "@/lib/lap-record"
 import { guideSlugForRace } from "@/lib/race-guide-links"
 import { raceDatesLabel } from "@/lib/race-key-facts"
 import { formatRaceCalendarDate } from "@/lib/race-datetime"
-import { seriesDisplayName, type SeriesDisplayInput } from "@/lib/series"
+import {
+  circuitPhotoSrc,
+  circuitPhotoSrcSet,
+  findCircuitPhoto
+} from "@/data/circuit-photos"
+import {
+  seriesDisplayName,
+  slugify,
+  type SeriesDisplayInput
+} from "@/lib/series"
 import {
   sessionHasRealTime,
   type RaceScheduleSession
@@ -39,6 +48,29 @@ export type RaceInfoFillFact = {
   text: string
 }
 
+export type RaceInfoFillCardKind = "airport" | "city" | "transit" | "stay"
+
+/** At-a-glance fact card for Getting there and Where to stay. */
+export type RaceInfoFillCard = {
+  kind: RaceInfoFillCardKind
+  label: string
+  title?: string
+  value?: string
+  detail?: string
+  href?: string
+  external?: boolean
+}
+
+export type RaceInfoFillImage = {
+  src: string
+  srcSet?: string
+  width: number
+  height: number
+  alt: string
+  credit?: string
+  sourcePageUrl?: string
+}
+
 export type RaceInfoFillLink = {
   label: string
   href: string
@@ -55,6 +87,8 @@ export type RaceInfoFillSection = {
   title: string
   paragraphs: string[]
   facts: RaceInfoFillFact[]
+  cards: RaceInfoFillCard[]
+  image?: RaceInfoFillImage | null
   sessions: RaceInfoFillSession[]
   links: RaceInfoFillLink[]
 }
@@ -205,14 +239,11 @@ function seriesCalendarHref(
   return series?.slug ? `/series/${series.slug}` : "/races"
 }
 
-function airportFact(
+function airportCard(
   circuitName: string | null | undefined,
-  airport: SelectCircuitLocation
-): {
-  paragraphs: string[]
-  facts: RaceInfoFillFact[]
-  source: RaceInfoFillLink | null
-} {
+  airport: SelectCircuitLocation,
+  index: number
+): { card: RaceInfoFillCard; source: RaceInfoFillLink | null } {
   const meta = curatedAirportMeta(circuitName, airport.airportCode)
   const distance =
     displayDistanceKm(airport.distanceFromCircuit) ??
@@ -221,36 +252,80 @@ function airportFact(
     displayAirportTransferTime(circuitName, airport) ??
     displayTransferTime(meta?.transferTime ?? null)
   const mode = clean(meta?.transferMode ?? null)
-  const facts: RaceInfoFillFact[] = []
   const airportName = clean(airport.name)
-  const term = airportName || "Nearest airport"
-  const text = distance
-    ? `${distance} from the circuit`
-    : airportName && term !== airportName
-      ? airportName
-      : clean(airport.airportCode) || "Nearest airport"
-  facts.push({ term, text })
-  if (transfer) facts.push({ term: "Transfer time", text: transfer })
-  if (mode) facts.push({ term: "How to get there", text: mode })
+  const label = index === 0 ? "Nearest airport" : "Airport"
+  const detail = [transfer, mode].filter(Boolean).join(" · ") || undefined
+  const card: RaceInfoFillCard = {
+    kind: "airport",
+    label,
+    title: airportName && airportName !== label ? airportName : undefined,
+    value: distance ?? undefined,
+    detail
+  }
   const source = meta?.sourceUrl
-    ? { label: `Source: ${airport.name}`, href: meta.sourceUrl, external: true }
+    ? {
+        label: `Source: ${airportName || "airport"}`,
+        href: meta.sourceUrl,
+        external: true
+      }
     : null
-  return { paragraphs: [], facts, source }
+  return { card, source }
 }
 
-function transportNotes(
+function transportCards(
   rows: TransportInfoRow[] | null | undefined
-): RaceInfoFillFact[] {
-  const items = normalizeTransportList(rows ?? [])
-  return items.flatMap(item => {
-    const parts = [
-      item.summary,
-      ...item.details.map(detail => `${detail.label}: ${detail.text}`),
-      ...item.options
-    ].filter((part): part is string => Boolean(part && part.trim()))
-    if (parts.length === 0) return []
-    return [{ term: item.label, text: parts.join(" ") }]
+): RaceInfoFillCard[] {
+  return normalizeTransportList(rows ?? []).flatMap(item => {
+    const detail =
+      clean(item.summary) ||
+      clean(item.details[0]?.text) ||
+      clean(item.options[0])
+    const title = clean(item.label)
+    if (!title && !detail) return []
+    return [
+      {
+        kind: "transit" as const,
+        label: "Transit",
+        title: title && title !== "Transit" ? title : undefined,
+        detail: detail || undefined
+      }
+    ]
   })
+}
+
+function cityCard(place: string): RaceInfoFillCard {
+  return { kind: "city", label: "City", value: place }
+}
+
+function stayCityCard(place: string): RaceInfoFillCard {
+  return { kind: "stay", label: "City", value: place }
+}
+
+function gettingThereImage(
+  circuitName: string | null
+): RaceInfoFillImage | null {
+  if (!circuitName) return null
+  const photo = findCircuitPhoto(slugify(circuitName), "photo-getting-there")
+  const licenceUrl = photo?.licenceUrl
+  const sourcePageUrl = photo?.sourcePageUrl
+  if (
+    !photo ||
+    !licenceUrl?.startsWith("https://") ||
+    !sourcePageUrl?.startsWith("https://")
+  ) {
+    return null
+  }
+  const size = photo.sizes.find(entry => entry.width === 800) ?? photo.sizes[0]
+  if (!size) return null
+  return {
+    src: circuitPhotoSrc(photo, size.width),
+    srcSet: circuitPhotoSrcSet(photo),
+    width: size.width,
+    height: size.height,
+    alt: `Travelling to ${circuitName}`,
+    credit: photo.credit,
+    sourcePageUrl
+  }
 }
 
 function sessionLabel(session: RaceInfoFillSessionInput): string {
@@ -362,12 +437,16 @@ function section(
     title,
     paragraphs: partial.paragraphs ?? [],
     facts: partial.facts ?? [],
+    cards: partial.cards ?? [],
+    image: partial.image ?? null,
     sessions: partial.sessions ?? [],
     links: partial.links ?? []
   }
   if (
     built.paragraphs.length === 0 &&
     built.facts.length === 0 &&
+    built.cards.length === 0 &&
+    !built.image &&
     built.sessions.length === 0 &&
     built.links.length === 0
   ) {
@@ -445,20 +524,16 @@ export function buildRaceInfoFill(
       : null
 
   const airports = airportsForCircuit(circuit)
-  const transportFacts = transportNotes(
+  const airportBlocks = airports.map((airport, index) =>
+    airportCard(circuit?.name, airport, index)
+  )
+  const transit = transportCards(
     (circuit?.transport_info ?? []) as TransportInfoRow[]
   )
-  const airportBlocks = airports.map(airport =>
-    airportFact(circuit?.name, airport)
-  )
-  const gettingFacts = [
-    ...airportBlocks.flatMap(block => block.facts),
-    ...transportFacts
-  ]
   const gettingSources = airportBlocks
     .map(block => block.source)
     .filter((link): link is RaceInfoFillLink => link !== null)
-  const hasGettingNotes = gettingFacts.length > 0
+  const hasTravelCards = airportBlocks.length > 0 || transit.length > 0
   const hubHasTravel = Boolean(
     circuit?.id &&
       circuit.name &&
@@ -469,29 +544,24 @@ export function buildRaceInfoFill(
         series: race.series?.slug ? [{ slug: race.series.slug }] : []
       })
   )
-  const cityLine =
-    place.city || place.place
-      ? `This race is in ${place.place ?? place.city}.`
-      : null
-  const gettingFallback = !hasGettingNotes
-    ? [
-        cityLine,
-        hubHasTravel && hubLink && hubName
-          ? `Travel notes are on the ${hubName} page.`
-          : null
-      ].filter((line): line is string => Boolean(line))
-    : []
+  const placeName = place.place ?? place.city
+  const gettingCards: RaceInfoFillCard[] = [
+    ...(placeName ? [cityCard(placeName)] : []),
+    ...airportBlocks.map(block => block.card),
+    ...transit
+  ]
   const gettingThere = section("getting-there", "Getting there", {
-    paragraphs: hasGettingNotes ? [] : gettingFallback,
-    facts: gettingFacts,
-    links: [
-      ...gettingSources,
-      ...(!hasGettingNotes && hubHasTravel && hubLink ? [hubLink] : [])
-    ]
+    paragraphs:
+      !hasTravelCards && hubHasTravel && hubLink && hubName
+        ? [`Travel notes are on the ${hubName} page.`]
+        : [],
+    cards: gettingCards,
+    image: gettingThereImage(hubName),
+    links: [...gettingSources, ...(hubHasTravel && hubLink ? [hubLink] : [])]
   })
 
   const whereToStay = section("where-to-stay", "Where to stay", {
-    paragraphs: cityLine ? [cityLine] : [],
+    cards: placeName ? [stayCityCard(placeName)] : [],
     links: []
   })
 

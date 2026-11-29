@@ -157,12 +157,9 @@ describe("buildRaceInfoFill", () => {
       })
     )
     const getting = fill.sections.find(s => s.id === "getting-there")!
-    expect(getting.facts.length).toBeGreaterThan(0)
-    expect(
-      getting.facts.some(fact =>
-        /Airport|km|Transfer/.test(fact.term + fact.text)
-      )
-    ).toBe(true)
+    const airports = getting.cards.filter(card => card.kind === "airport")
+    expect(airports.length).toBeGreaterThan(0)
+    expect(airports.some(card => /km/.test(card.value ?? ""))).toBe(true)
     expect(
       getting.links.some(
         link => link.external && link.href.startsWith("https://")
@@ -170,7 +167,7 @@ describe("buildRaceInfoFill", () => {
     ).toBe(true)
   })
 
-  it("names the city without promising travel notes on a stub hub", () => {
+  it("names the city on fact cards and does not promise travel notes on a stub hub", () => {
     const fill = buildRaceInfoFill(
       race({
         circuit_hub_path: "/circuits/streets-of-markham",
@@ -185,19 +182,23 @@ describe("buildRaceInfoFill", () => {
       })
     )
     const getting = fill.sections.find(s => s.id === "getting-there")!
-    expect(getting.paragraphs).toEqual(["This race is in Markham, Canada."])
-    expect(getting.paragraphs.join(" ")).not.toMatch(
-      /in our data|travel notes|circuit guide/
-    )
+    expect(getting.cards).toEqual([
+      { kind: "city", label: "City", value: "Markham, Canada" }
+    ])
+    expect(getting.paragraphs).toEqual([])
     expect(getting.links).toEqual([])
     const stay = fill.sections.find(s => s.id === "where-to-stay")!
-    expect(stay.paragraphs).toEqual(["This race is in Markham, Canada."])
-    expect(stay.paragraphs.join(" ")).not.toMatch(/in our data|venue notes/)
+    expect(stay.cards).toEqual([
+      { kind: "stay", label: "City", value: "Markham, Canada" }
+    ])
+    expect(stay.paragraphs).toEqual([])
     expect(stay.links).toEqual([])
-    expect(JSON.stringify(fill)).not.toMatch(/in our data/)
+    expect(JSON.stringify(fill)).not.toMatch(
+      /in our data|travel notes|venue notes/
+    )
   })
 
-  it("uses the airport name as the fact label and puts the distance in the value only", () => {
+  it("uses the airport name as the card title and puts the distance in the value only", () => {
     const fill = buildRaceInfoFill(
       race({
         circuit_hub_path: "/circuits/sachsenring",
@@ -212,18 +213,18 @@ describe("buildRaceInfoFill", () => {
       })
     )
     const getting = fill.sections.find(s => s.id === "getting-there")!
-    const airportFacts = getting.facts.filter(fact =>
-      /from the circuit/.test(fact.text)
-    )
-    expect(airportFacts.length).toBeGreaterThan(0)
-    for (const fact of airportFacts) {
-      expect(fact.term).not.toMatch(/\d/)
-      expect(
-        fact.term === "Nearest airport" || /airport/i.test(fact.term)
-      ).toBe(true)
-      expect(fact.text).toMatch(/from the circuit/)
-      expect(fact.text).not.toContain(fact.term)
+    const airports = getting.cards.filter(card => card.kind === "airport")
+    expect(airports.length).toBeGreaterThan(0)
+    expect(airports[0].label).toBe("Nearest airport")
+    for (const card of airports) {
+      expect(card.label).not.toMatch(/\d/)
+      expect(card.title).toBeTruthy()
+      expect(card.title).not.toMatch(/^\d/)
+      expect(card.value).toMatch(/km/)
+      expect(card.value).not.toContain(card.title ?? "")
+      expect(`${card.label} ${card.title}`).not.toContain(card.value ?? "")
     }
+    expect(getting.cards.some(card => card.kind === "city")).toBe(true)
   })
 
   it("uses stored session times when they exist, and otherwise only the weekend dates", () => {

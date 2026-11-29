@@ -16,9 +16,11 @@ import {
   buildRaceInfoFill,
   raceInfoFillHasData,
   type RaceInfoFill,
+  type RaceInfoFillCard,
   type RaceInfoFillOptions,
   type RaceInfoFillSection
 } from "@/lib/race-info-fill"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import "@/styles/prose.css"
 
 interface RaceInfoTabProps {
@@ -67,10 +69,78 @@ export function raceInfoTabHasData(
   return hasLegacyContent || raceInfoFillHasData(fill)
 }
 
+function InfoFactCard({ card }: { card: RaceInfoFillCard }) {
+  const showTitle = Boolean(card.title && card.title !== card.label)
+  return (
+    <Card data-info-card={card.kind} className="shadow-none">
+      <CardHeader className="space-y-1 p-4 pb-2">
+        <p className="text-muted-foreground text-sm font-medium">
+          {card.label}
+        </p>
+        {showTitle ? (
+          <CardTitle className="text-lg font-semibold leading-snug tracking-tight">
+            {card.title}
+          </CardTitle>
+        ) : null}
+      </CardHeader>
+      <CardContent className="p-4 pt-0">
+        {card.value ? (
+          <p className="text-xl font-semibold tracking-tight">{card.value}</p>
+        ) : null}
+        {card.detail ? (
+          <p className="text-muted-foreground mt-1 text-sm">{card.detail}</p>
+        ) : null}
+      </CardContent>
+    </Card>
+  )
+}
+
 function InfoFillSection({ section }: { section: RaceInfoFillSection }) {
   return (
     <section data-info-section={section.id} className="space-y-3">
       <h2 className="text-h2 font-bold">{section.title}</h2>
+      {section.image ? (
+        <figure data-info-image="" className="min-w-0">
+          {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP with its own srcset */}
+          <img
+            src={section.image.src}
+            srcSet={section.image.srcSet}
+            sizes="(min-width: 768px) 640px, 100vw"
+            width={section.image.width}
+            height={section.image.height}
+            alt={section.image.alt}
+            loading="lazy"
+            decoding="async"
+            className="h-auto w-full rounded-lg"
+          />
+          {section.image.credit ? (
+            <figcaption className="text-muted-foreground text-small break-words pt-1">
+              {section.image.sourcePageUrl ? (
+                <a
+                  href={section.image.sourcePageUrl}
+                  className="underline underline-offset-4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {section.image.credit}
+                </a>
+              ) : (
+                section.image.credit
+              )}
+            </figcaption>
+          ) : null}
+        </figure>
+      ) : null}
+      {section.cards.length > 0 ? (
+        <div className="grid gap-3 sm:grid-cols-2">
+          {section.cards.map((card, index) => (
+            <InfoFactCard
+              key={`${card.kind}:${card.label}:${card.title ?? card.value ?? index}`}
+              card={card}
+            />
+          ))}
+        </div>
+      ) : null}
       {section.paragraphs.map(paragraph => (
         <p key={paragraph} className="text-base">
           {paragraph}
