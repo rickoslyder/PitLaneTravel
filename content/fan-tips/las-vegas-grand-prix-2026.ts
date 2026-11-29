@@ -35,7 +35,7 @@ export const lasVegasGrandPrix2026FanTips: FanTipsBox = {
       id: "what-you-can-bring",
       title: "What you can bring",
       source: {
-        label: "2026 Las Vegas GP A–Z Guide",
+        label: "Las Vegas GP A–Z Guide (2026)",
         href: LAS_VEGAS_AZ_GUIDE_HREF,
         detail: "Last checked 31 Oct 2026."
       },

@@ -305,7 +305,11 @@ export function RaceHero({
         </div>
       </div>
       {showPhoto && cardImage.credit ? (
-        <div className="absolute inset-x-0 bottom-0 z-20">
+        <div
+          data-race-photo-credit-anchor=""
+          data-race-hero-credit=""
+          className="absolute inset-x-0 bottom-0 z-20"
+        >
           <RacePhotoCredit credit={cardImage.credit} />
         </div>
       ) : null}

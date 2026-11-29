@@ -32,14 +32,16 @@
 }
 
 /* Phones with the first-visit bar open: the series calendar's next card
-   peeks out just above the bar, so a bottom-left credit would sit under
-   it. Anchor the credit to the top-right of the photo instead (the series
-   badge is top-left), opening downwards. The credit stays visible. */
+   and the bottom of a race hero sit under the bar, so a bottom-left credit
+   would be covered. Anchor the credit to the top-right of the photo
+   instead (the series badge is top-left), opening downwards. The credit
+   stays visible. */
 @media (max-width: 639px) {
   html:has([data-analytics-consent-bar])
     [data-series-page]
     [data-race-card]
-    [data-race-photo-credit-anchor] {
+    [data-race-photo-credit-anchor],
+  html:has([data-analytics-consent-bar]) [data-race-hero-credit] {
     top: 0;
     bottom: auto;
   }
@@ -48,6 +50,9 @@
     [data-series-page]
     [data-race-card]
     [data-race-photo-credit-anchor]
+    .race-photo-credit:not(.sr-only),
+  html:has([data-analytics-consent-bar])
+    [data-race-hero-credit]
     .race-photo-credit:not(.sr-only) {
     flex-direction: column;
     align-items: flex-end;
