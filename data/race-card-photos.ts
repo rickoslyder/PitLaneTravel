@@ -518,5 +518,56 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
         name: "Grand Prix of Australia 2027"
       }
     ]
+  },
+  {
+    src: "/images/race-cards/lusail-grandstand-night.webp",
+    alt: "Spectators in the main grandstand at Lusail International Circuit under the floodlights",
+    author: "Trinidade",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    commonsUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
+    races: [
+      {
+        slug: "qatar-grand-prix-2026-f1-2026",
+        name: "Qatar Grand Prix 2026"
+      },
+      {
+        slug: "qatar-grand-prix-2027-f1-2027",
+        name: "Qatar Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/yas-marina-formula-1-night.webp",
+    alt: "Formula 1 cars racing at night at Yas Marina Circuit",
+    author: "JiteshJagadish",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Yas_Marina_circuit_by_night.jpg",
+    races: [
+      {
+        slug: "abu-dhabi-grand-prix-2026-f1-2026",
+        name: "Abu Dhabi Grand Prix 2026"
+      },
+      {
+        slug: "abu-dhabi-grand-prix-2027-f1-2027",
+        name: "Abu Dhabi Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/monaco-harbour-grand-prix.webp",
+    alt: "Monaco harbour and the circuit during the 2023 Monaco Grand Prix",
+    author: "Gabriel Hutchinson Photography",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl: "https://commons.wikimedia.org/wiki/File:Monaco_F1_2023.jpg",
+    races: [
+      {
+        slug: "monaco-grand-prix-2027-f1-2027",
+        name: "Monaco Grand Prix 2027"
+      }
+    ]
   }
 ]

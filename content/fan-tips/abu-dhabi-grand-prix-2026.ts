@@ -37,7 +37,10 @@ export const abuDhabiGrandPrix2026FanTips: FanTipsBox = {
     {
       id: "what-you-can-bring",
       title: "What you can bring",
-      edition: "(abudhabigp.com 2026 FAQ)",
+      source: {
+        label: "abudhabigp.com 2026 FAQ",
+        href: "https://www.abudhabigp.com/en/faq"
+      },
       bullets: [
         "No outside food or drink (baby food excepted). Refillable water containers allowed (2026 FAQ); other bottles, cans and flasks aren't. [17]",
         "No large backpacks, coolers or anything that won't fit under your seat. There's no cloakroom at the circuit (Jan 2025 terms). [17][18]",

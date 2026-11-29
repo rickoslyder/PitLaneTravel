@@ -82,8 +82,7 @@ export function fanTipsForRace(race: {
   const tips =
     (isF1 && race.circuitName
       ? FAN_TIPS_BY_CIRCUIT[race.circuitName]
-      : undefined) ??
-    (race.slug ? FAN_TIPS_BY_RACE_SLUG[race.slug] : undefined)
+      : undefined) ?? (race.slug ? FAN_TIPS_BY_RACE_SLUG[race.slug] : undefined)
   if (!tips) return null
   if (race.slug && race.slug === tips.raceSlug) return tips
   return withNeutralStatus(tips)
@@ -93,6 +92,7 @@ export { fanTipSlotHasContent, visibleFanTipSlots } from "./types"
 export type {
   FanTipSlot,
   FanTipSlotId,
+  FanTipSlotSource,
   FanTipSource,
   FanTipStatusPart,
   FanTipsBox
