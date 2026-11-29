@@ -290,9 +290,7 @@ export function siteCopy(live: boolean): SiteCopy {
           "Use the contact form and tell us which race you're asking about."
       }
     ],
-    faqTravelCategory: live
-      ? "Packages, VIP, flights and hotels"
-      : "Tickets, flights and hotels",
+    faqTravelCategory: live ? "Packages, VIP and travel" : "Tickets and travel",
     faqTravel: [
       ...(live
         ? [
@@ -346,8 +344,8 @@ export function siteCopy(live: boolean): SiteCopy {
         : [])
     ],
     helpFaqsDescription: live
-      ? "Tickets, packages, VIP, flights and hotels, answered."
-      : "Tickets, seats, flights and hotels, answered.",
+      ? "Tickets, packages, VIP and travel, answered."
+      : "Tickets, seats and travel, answered.",
     helpContactDescription: "Questions about a race? Send us a message.",
     helpAboutDescription: "Who we are and what we do.",
     helpTermsDescription: live

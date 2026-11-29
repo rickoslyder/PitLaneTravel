@@ -83,12 +83,14 @@ const nextConfig = {
         permanent: true
       },
       // Flights, hotels and transport now live on each circuit's page.
-      // Exact paths only: /flights/confirmation keeps working.
-      ...["/flights", "/hotels", "/transport"].map(source => ({
-        source,
-        destination: "/circuits",
-        statusCode: 301
-      }))
+      // Ship these redirects after those circuit pages are live, so visitors
+      // land on getting-there content. Exact paths only: /flights/confirmation
+      // keeps working. Trailing slashes go straight to /circuits, not via a
+      // second hop.
+      ...["/flights", "/hotels", "/transport"].flatMap(source => [
+        { source, destination: "/circuits", statusCode: 301 },
+        { source: `${source}/`, destination: "/circuits", statusCode: 301 }
+      ])
     ]
   },
   webpack(config) {

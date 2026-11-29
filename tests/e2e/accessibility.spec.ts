@@ -1092,7 +1092,12 @@ test.describe("site shell", () => {
 
   test("breadcrumbs are padded at 390px", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    for (const path of ["/races", "/circuits", "/plan", "/circuits/grandstands"]) {
+    for (const path of [
+      "/races",
+      "/circuits",
+      "/plan",
+      "/circuits/grandstands"
+    ]) {
       const response = await page.goto(path)
       expect(response?.ok(), path).toBeTruthy()
       const crumb = page.locator("[data-site-breadcrumb]").first()
@@ -1317,7 +1322,14 @@ test.describe("circuit hubs for every series", () => {
 })
 
 test.describe("retired travel tools", () => {
-  for (const path of ["/flights", "/hotels", "/transport"]) {
+  for (const path of [
+    "/flights",
+    "/hotels",
+    "/transport",
+    "/flights/",
+    "/hotels/",
+    "/transport/"
+  ]) {
     test(`${path} moves permanently to /circuits`, async ({ request }) => {
       const response = await request.get(path, { maxRedirects: 0 })
       expect(response.status(), path).toBe(301)

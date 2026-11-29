@@ -13,7 +13,6 @@ import {
   LifeBuoy,
   MapPin,
   MessageCircle,
-  Plane,
   ScrollText
 } from "lucide-react"
 import Link from "next/link"
@@ -130,7 +129,7 @@ export default async function HelpPage() {
         ) : null}
         <Button asChild variant="outline">
           <Link href="/circuits">
-            <Plane className="mr-2 size-4" />
+            <MapPin className="mr-2 size-4" />
             Circuit travel guides
           </Link>
         </Button>

@@ -8,12 +8,8 @@ Allow: /terms
 Allow: /races
 Allow: /races/map
 Allow: /races/*
-Allow: /flights
 Allow: /series/*
 Allow: /circuits/*
-Allow: /packages
-Allow: /transport
-Allow: /hotels
 
 # Prevent access to admin and authenticated routes
 Disallow: /admin/

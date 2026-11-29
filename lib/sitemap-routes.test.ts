@@ -148,4 +148,15 @@ describe("robots.txt", () => {
     )
     expect(sitemapLine?.endsWith(" ")).toBe(false)
   })
+
+  it("does not call out moved travel pages or the packages page", () => {
+    const robots = readFileSync(
+      path.join(process.cwd(), "public/robots.txt"),
+      "utf8"
+    )
+    // Those paths stay crawlable via "Allow: /" so a noindex or 301 can be seen.
+    expect(robots).not.toMatch(
+      /^\s*(Allow|Disallow):\s*\/(flights|hotels|transport|packages)\s*$/m
+    )
+  })
 })
