@@ -157,6 +157,37 @@ export function GrandstandComparison({
   return (
     <section className="min-w-0 space-y-8" data-grandstand-comparison="">
       <div className="space-y-4">
+        <div className="max-w-reading grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <FilterSelect
+            id="grandstand-filter-cover"
+            label="Cover"
+            value={filters.cover}
+            options={coverOptions}
+            onChange={value => setFilter("cover", value)}
+          />
+          <FilterSelect
+            id="grandstand-filter-price"
+            label="Price"
+            value={filters.price}
+            options={priceOptions}
+            onChange={value => setFilter("price", value)}
+          />
+          <FilterSelect
+            id="grandstand-filter-best-for"
+            label="Best for"
+            value={filters.bestFor}
+            options={bestForOptions}
+            onChange={value => setFilter("bestFor", value)}
+          />
+        </div>
+        <p
+          aria-live="polite"
+          aria-atomic="true"
+          data-comparison-count=""
+          className="text-muted-foreground text-small"
+        >
+          {comparisonCountLabel(visible.length, grandstands.length)}
+        </p>
         <div className="bg-card rounded-lg border">
           {/* Explicit roles keep the table semantics when `md` styles are off. */}
           <table
@@ -249,37 +280,6 @@ export function GrandstandComparison({
           </table>
         </div>
         <GrandstandLegend />
-        <div className="max-w-reading grid grid-cols-1 gap-3 sm:grid-cols-3">
-          <FilterSelect
-            id="grandstand-filter-cover"
-            label="Cover"
-            value={filters.cover}
-            options={coverOptions}
-            onChange={value => setFilter("cover", value)}
-          />
-          <FilterSelect
-            id="grandstand-filter-price"
-            label="Price"
-            value={filters.price}
-            options={priceOptions}
-            onChange={value => setFilter("price", value)}
-          />
-          <FilterSelect
-            id="grandstand-filter-best-for"
-            label="Best for"
-            value={filters.bestFor}
-            options={bestForOptions}
-            onChange={value => setFilter("bestFor", value)}
-          />
-        </div>
-        <p
-          aria-live="polite"
-          aria-atomic="true"
-          data-comparison-count=""
-          className="text-muted-foreground text-small"
-        >
-          {comparisonCountLabel(visible.length, grandstands.length)}
-        </p>
       </div>
       {children}
       {visible.length > 0 ? (

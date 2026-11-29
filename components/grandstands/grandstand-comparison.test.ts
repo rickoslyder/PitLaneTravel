@@ -128,7 +128,7 @@ describe("GrandstandComparison table", () => {
     expect(html).not.toContain("min-w-[")
   })
 
-  it("puts the table, then one key, then one column of stand sections", () => {
+  it("puts the filters, then the table, then one key, then one column of stand sections", () => {
     const html = render([stand()])
     const tableAt = html.indexOf("<table")
     const keyAt = html.indexOf("data-grandstand-legend")
@@ -136,9 +136,10 @@ describe("GrandstandComparison table", () => {
     const sectionsAt = html.indexOf("data-grandstand-sections")
 
     expect(tableAt).toBeGreaterThan(-1)
+    expect(filtersAt).toBeGreaterThan(-1)
+    expect(tableAt).toBeGreaterThan(filtersAt)
     expect(keyAt).toBeGreaterThan(tableAt)
-    expect(filtersAt).toBeGreaterThan(keyAt)
-    expect(sectionsAt).toBeGreaterThan(filtersAt)
+    expect(sectionsAt).toBeGreaterThan(keyAt)
     expect(html.split(GRANDSTAND_PRICE_LEGEND)).toHaveLength(2)
     expect(html.match(/data-grandstand-legend/g)).toHaveLength(1)
     expect(html).toContain('id="grandstand-club-corner"')
