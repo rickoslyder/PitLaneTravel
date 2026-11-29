@@ -241,6 +241,22 @@ test.describe("accessibility", () => {
     await expectSequentialHeadings(page, "/races")
   })
 
+  test("image credits headings run in order into the footer", async ({
+    page
+  }) => {
+    const response = await page.goto("/image-credits")
+    expect(response?.ok()).toBeTruthy()
+    await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
+    await expect(
+      page.getByRole("heading", {
+        level: 2,
+        name: "About PitLane Travel",
+        exact: true
+      })
+    ).toBeVisible()
+    await expectSequentialHeadings(page, "/image-credits")
+  })
+
   test("first series card CTAs stay clear of the consent bar on narrow screens", async ({
     page
   }) => {
