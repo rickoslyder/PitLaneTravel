@@ -1,0 +1,115 @@
+{
+  "race_slug": "grand-prix-of-hungary-2026-motogp-2026",
+  "series": "MotoGP",
+  "season": 2026,
+  "round": 8,
+  "circuit_slug": "balaton-park-circuit",
+  "weekend_start": "2026-06-05",
+  "weekend_end": "2026-06-07",
+  "sessions": [
+    {
+      "name": "Free Practice 1",
+      "start_local": "2026-06-05T10:45:00+02:00",
+      "start_utc": "2026-06-05T08:45:00Z",
+      "tz": "Europe/Budapest",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=4bd780c9-9da4-48c6-a69f-ebfd6bf8a425&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Practice",
+      "start_local": "2026-06-05T15:00:00+02:00",
+      "start_utc": "2026-06-05T13:00:00Z",
+      "tz": "Europe/Budapest",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=4bd780c9-9da4-48c6-a69f-ebfd6bf8a425&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Free Practice 2",
+      "start_local": "2026-06-06T10:10:00+02:00",
+      "start_utc": "2026-06-06T08:10:00Z",
+      "tz": "Europe/Budapest",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=4bd780c9-9da4-48c6-a69f-ebfd6bf8a425&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 1",
+      "start_local": "2026-06-06T10:50:00+02:00",
+      "start_utc": "2026-06-06T08:50:00Z",
+      "tz": "Europe/Budapest",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=4bd780c9-9da4-48c6-a69f-ebfd6bf8a425&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 2",
+      "start_local": "2026-06-06T11:15:00+02:00",
+      "start_utc": "2026-06-06T09:15:00Z",
+      "tz": "Europe/Budapest",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=4bd780c9-9da4-48c6-a69f-ebfd6bf8a425&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Tissot Sprint",
+      "start_local": "2026-06-06T15:00:00+02:00",
+      "start_utc": "2026-06-06T13:00:00Z",
+      "tz": "Europe/Budapest",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=4bd780c9-9da4-48c6-a69f-ebfd6bf8a425&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Warm Up",
+      "start_local": "2026-06-07T09:40:00+02:00",
+      "start_utc": "2026-06-07T07:40:00Z",
+      "tz": "Europe/Budapest",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=4bd780c9-9da4-48c6-a69f-ebfd6bf8a425&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Grand Prix race",
+      "start_local": "2026-06-07T14:00:00+02:00",
+      "start_utc": "2026-06-07T12:00:00Z",
+      "tz": "Europe/Budapest",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=4bd780c9-9da4-48c6-a69f-ebfd6bf8a425&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Marc Marquez",
+        "team": "Ducati Lenovo Team",
+        "time_or_gap": "42'55.325"
+      },
+      {
+        "pos": 2,
+        "driver": "Pedro Acosta",
+        "team": "Red Bull KTM Factory Racing",
+        "time_or_gap": "+1.343"
+      },
+      {
+        "pos": 3,
+        "driver": "Francesco Bagnaia",
+        "team": "Ducati Lenovo Team",
+        "time_or_gap": "+11.632"
+      }
+    ],
+    "pole": {
+      "driver": "Marc Marquez",
+      "team": "Ducati Lenovo Team",
+      "time": "1'36.785",
+      "note": "Pole = Q2 fastest (as printed on the race classification)"
+    },
+    "fastest_lap": {
+      "driver": "Marc Marquez",
+      "team": "Ducati Lenovo Team",
+      "time": "1'38.313",
+      "lap": 20
+    },
+    "classification_url": "https://www.motogp.com/en/gp-results/2026/hun/motogp/rac/classification",
+    "source_url": "https://resources.motogp.com/files/results/2026/HUN/MotoGP/RAC/Classification.pdf"
+  },
+  "circuit": {
+    "length_km": 4.075,
+    "laps": 26,
+    "lap_record": {
+      "time": "1'37.699",
+      "holder": "Marc Marquez",
+      "year": 2025,
+      "definition": "MotoGP race lap record (fastest lap set in a MotoGP race), per official circuit information sheet and race classification"
+    },
+    "source_url": "https://resources.motogp.com/files/results/2026/HUN/CircuitInformation.pdf"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "race_slug": "sao-paulo-e-prix-2025-formula-e-2026",
+  "series": "Formula E",
+  "season": "2025-26 (Season 12)",
+  "round": 1,
+  "circuit_slug": "sao-paulo-street-circuit",
+  "weekend_start": "2025-12-05",
+  "weekend_end": "2025-12-06",
+  "sessions": [
+    {
+      "name": "Free Practice 1",
+      "start_local": "2025-12-05T16:30:00-03:00",
+      "start_utc": "2025-12-05T19:30:00Z",
+      "tz": "America/Sao_Paulo",
+      "source_url": "https://www.fiaformulae.com/en/news/races/fp1-statement-2025-google-cloud-sao-paulo-e-prix",
+      "status": "cancelled"
+    },
+    {
+      "name": "Free Practice 2",
+      "start_local": "2025-12-06T07:10:00-03:00",
+      "start_utc": "2025-12-06T10:10:00Z",
+      "tz": "America/Sao_Paulo",
+      "source_url": "https://www.fiaformulae.com/en/news/races/fp1-statement-2025-google-cloud-sao-paulo-e-prix"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2025-12-06T09:40:00-03:00",
+      "start_utc": "2025-12-06T12:40:00Z",
+      "tz": "America/Sao_Paulo",
+      "source_url": "https://www.fiaformulae.com/en/news/races/fp1-statement-2025-google-cloud-sao-paulo-e-prix"
+    },
+    {
+      "name": "Race",
+      "start_local": "2025-12-06T14:05:00-03:00",
+      "start_utc": "2025-12-06T17:05:00Z",
+      "tz": "America/Sao_Paulo",
+      "source_url": "https://www.fiaformulae.com/en/news/races/fp1-statement-2025-google-cloud-sao-paulo-e-prix"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Jake Dennis",
+        "team": "Andretti Formula E",
+        "time_or_gap": "59:23.013"
+      },
+      {
+        "pos": 2,
+        "driver": "Oliver Rowland",
+        "team": "Nissan Formula E Team",
+        "time_or_gap": "+1.349"
+      },
+      {
+        "pos": 3,
+        "driver": "Nick Cassidy",
+        "team": "Citroën Racing",
+        "time_or_gap": "+1.876"
+      }
+    ],
+    "pole": {
+      "driver": "Jake Dennis",
+      "team": "Andretti Formula E",
+      "time": null,
+      "note": "Pascal Wehrlein (Porsche) was fastest in qualifying (1:09.812) but took a three-place grid penalty, so Jake Dennis started from pole.",
+      "source_url": "https://www.fiaformulae.com/en/news/races/quali-debrief"
+    },
+    "fastest_lap": {
+      "driver": "Norman Nato",
+      "team": "Nissan Formula E Team",
+      "time": "1:12.239",
+      "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=1-sao-paulo&session=race&q=fastest-lap"
+    },
+    "laps_completed": 30,
+    "laps_source_url": "https://www.fia.com/events/abb-fia-formula-e-world-championship/season-2025-2026/sao-paulo-e-prix/race-classifications",
+    "classification_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=1-sao-paulo&session=race",
+    "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=1-sao-paulo&session=race"
+  },
+  "circuit": {
+    "length_km": 2.933,
+    "laps": 30,
+    "lap_record": null,
+    "source_url": "https://www.fiaformulae.com/en/news/races/track-map-what-does-the-sao-paulo-e-prix-circuit-look-like"
+  }
+}

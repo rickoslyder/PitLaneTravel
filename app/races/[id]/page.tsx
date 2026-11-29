@@ -15,6 +15,7 @@ import { getGrandstandsByCircuitAction } from "@/actions/db/grandstands-actions"
 import { getUserTripForRaceAction } from "@/actions/db/trips-actions"
 import { notFound } from "next/navigation"
 import { RaceDetailsPage } from "@/components/races/RaceDetailsPage"
+import { loadRacePageContent } from "@/lib/load-race-page-content"
 import { RaceHeroIsland } from "@/components/races/race-hero-island"
 import { RaceTrail } from "@/components/races/race-trail"
 import { raceDetailTrail } from "@/lib/race-trail"
@@ -355,6 +356,8 @@ async function RaceDetailsLoaded({
       : null
   }
 
+  const pageContent = loadRacePageContent(raceWithDetails)
+
   return (
     <RaceDetailsPage
       race={raceWithDetails}
@@ -378,6 +381,10 @@ async function RaceDetailsLoaded({
             })
           : null
       }
+      scheduleSessions={pageContent.scheduleSessions}
+      travelContent={pageContent.travelContent}
+      hubHasTravel={pageContent.hubHasTravel}
+      raceFacts={pageContent.raceFacts}
     />
   )
 }

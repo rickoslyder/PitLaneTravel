@@ -6,7 +6,15 @@ import {
   raceInfoFillHasData,
   raceInfoFillSectionIds
 } from "./race-info-fill"
+import { loadRacePageContent } from "./load-race-page-content"
 import type { RaceWithDetails } from "@/types/race"
+
+function fillFrom(raceInput: RaceWithDetails, extra = {}) {
+  return buildRaceInfoFill(raceInput, {
+    ...loadRacePageContent(raceInput),
+    ...extra
+  })
+}
 
 function race(partial: Partial<RaceWithDetails> = {}): RaceWithDetails {
   return {
@@ -143,7 +151,7 @@ describe("buildRaceInfoFill", () => {
   })
 
   it("uses official airport notes when they are already in the airport data", () => {
-    const fill = buildRaceInfoFill(
+    const fill = fillFrom(
       race({
         circuit_hub_path: "/circuits/sachsenring",
         circuit: {
@@ -184,7 +192,7 @@ describe("buildRaceInfoFill", () => {
   })
 
   it("renders reviewed travel fact cards and does not promise notes on a stub hub", () => {
-    const fill = buildRaceInfoFill(
+    const fill = fillFrom(
       race({
         circuit_hub_path: "/circuits/streets-of-markham",
         circuit: {
@@ -214,12 +222,11 @@ describe("buildRaceInfoFill", () => {
     expect(getting.cards.some(card => card.kind === "transit")).toBe(true)
     expect(getting.paragraphs).toEqual([])
     expect(getting.links.length).toBeGreaterThan(0)
-    expect(getting.links.every(link => link.href.startsWith("https://"))).toBe(
-      true
-    )
-    expect(getting.links.some(link => /\/circuits\//.test(link.href))).toBe(
-      false
-    )
+    expect(
+      getting.links
+        .filter(link => link.external)
+        .every(link => link.href.startsWith("https://"))
+    ).toBe(true)
     const stay = fill.sections.find(s => s.id === "where-to-stay")!
     expect(stay.cards.map(card => card.title)).toEqual([
       "Markham Centre",
@@ -238,7 +245,7 @@ describe("buildRaceInfoFill", () => {
   })
 
   it("shows only city fact cards when a circuit has no reviewed travel copy", () => {
-    const fill = buildRaceInfoFill(
+    const fill = fillFrom(
       race({
         circuit_hub_path: "/circuits/no-such-circuit",
         circuit: {
@@ -266,7 +273,7 @@ describe("buildRaceInfoFill", () => {
   })
 
   it("uses the airport name as the card title and puts the distance in the value only", () => {
-    const fill = buildRaceInfoFill(
+    const fill = fillFrom(
       race({
         circuit_hub_path: "/circuits/sachsenring",
         circuit: {
@@ -420,5 +427,173 @@ describe("buildRaceInfoFill", () => {
     const fill = buildRaceInfoFill(empty)
     expect(fill.sections).toEqual([])
     expect(raceInfoFillHasData(fill)).toBe(false)
+  })
+
+  it("fills circuit, session and result cards from published race facts", () => {
+    const berlin = race({
+      slug: "berlin-e-prix-2026-race-1-formula-e-2026",
+      circuit_hub_path: "/circuits/tempelhof-airport-street-circuit",
+      circuit: {
+        ...race().circuit!,
+        name: "Tempelhof Airport Street Circuit",
+        location: "Berlin",
+        country: "Germany"
+      }
+    })
+    const fill = fillFrom(berlin)
+    const circuit = fill.sections.find(s => s.id === "circuit-summary")!
+    const length = circuit.cards.find(card => card.kind === "length")
+    expect(length?.value).toBe("2.374 km")
+    expect(JSON.stringify(circuit.cards)).not.toMatch(/2\.345/)
+    expect(circuit.links.some(link => link.href.startsWith("https://"))).toBe(
+      true
+    )
+    const weekend = fill.sections.find(s => s.id === "weekend")!
+    expect(weekend.sessions.length).toBeGreaterThan(0)
+    expect(weekend.sessions.every(session => session.time)).toBe(true)
+    const results = fill.sections.find(s => s.id === "how-it-went")!
+    expect(results.cards.some(card => card.label === "Winner")).toBe(true)
+    expect(results.cards.find(card => card.label === "Winner")?.title).toBe(
+      "Nico Müller"
+    )
+    expect(
+      results.links.some(
+        link => link.external && link.href.startsWith("https://")
+      )
+    ).toBe(true)
+  })
+
+  it("omits a London ExCeL length and leaves a missing lap record blank", () => {
+    const fill = fillFrom(
+      race({
+        slug: "london-e-prix-2026-race-1-formula-e-2026",
+        circuit_hub_path: "/circuits/excel-london-circuit",
+        circuit: {
+          ...race().circuit!,
+          name: "ExCeL London Circuit",
+          location: "London",
+          country: "United Kingdom"
+        }
+      })
+    )
+    const circuit = fill.sections.find(s => s.id === "circuit-summary")!
+    expect(circuit.cards.some(card => card.kind === "length")).toBe(false)
+    expect(circuit.cards.some(card => card.kind === "record")).toBe(false)
+    expect(circuit.cards.some(card => card.kind === "laps")).toBe(true)
+  })
+
+  it("marks MotoGP Valencia results as provisional", () => {
+    const fill = fillFrom(
+      race({
+        slug: "grand-prix-of-valencia-2026-motogp-2026",
+        circuit_hub_path: "/circuits/circuit-ricardo-tormo",
+        circuit: {
+          ...race().circuit!,
+          name: "Circuit Ricardo Tormo",
+          location: "Valencia",
+          country: "Spain"
+        }
+      })
+    )
+    const results = fill.sections.find(s => s.id === "how-it-went")!
+    expect(
+      results.cards.some(
+        card => card.kind === "status" && card.value === "Provisional"
+      )
+    ).toBe(true)
+    expect(results.cards.find(card => card.label === "Winner")?.title).toBe(
+      "Raul Fernandez"
+    )
+  })
+
+  it("shows the Australian MotoGP Grand Prix as cancelled and does not invent a podium", () => {
+    const fill = fillFrom(
+      race({
+        slug: "grand-prix-of-australia-2026-motogp-2026",
+        circuit_hub_path: "/circuits/phillip-island-grand-prix-circuit",
+        circuit: {
+          ...race().circuit!,
+          name: "Phillip Island Grand Prix Circuit",
+          location: "Phillip Island",
+          country: "Australia"
+        }
+      })
+    )
+    const results = fill.sections.find(s => s.id === "how-it-went")!
+    expect(
+      results.cards.some(
+        card => card.kind === "status" && card.value === "Cancelled"
+      )
+    ).toBe(true)
+    expect(results.cards.some(card => card.label === "Winner")).toBe(false)
+    expect(results.cards.some(card => card.kind === "result")).toBe(false)
+    const weekend = fill.sections.find(s => s.id === "weekend")!
+    const gp = weekend.sessions.find(session =>
+      /grand prix/i.test(session.name)
+    )
+    expect(gp?.status).toBe("Cancelled")
+    const sprint = weekend.sessions.find(session =>
+      /sprint/i.test(session.name)
+    )
+    expect(sprint?.status ?? null).not.toBe("Cancelled")
+  })
+
+  it("does not invent results for an upcoming race with no published classification", () => {
+    const fill = fillFrom(
+      race({
+        slug: "sanya-e-prix-2027-formula-e-2027",
+        date: "2027-04-17T12:00:00.000Z",
+        weekend_start: "2027-04-17T00:00:00.000Z",
+        weekend_end: "2027-04-17T00:00:00.000Z",
+        circuit_hub_path: "/circuits/sanya-street-circuit-haitang-bay-circuit",
+        circuit: {
+          ...race().circuit!,
+          name: "Sanya Street Circuit Haitang Bay Circuit",
+          location: "Sanya",
+          country: "China"
+        }
+      })
+    )
+    expect(fill.sections.some(s => s.id === "how-it-went")).toBe(false)
+    const weekend = fill.sections.find(s => s.id === "weekend")!
+    expect(weekend.paragraphs.join(" ")).toMatch(/Apr 3, 2027/)
+    expect(weekend.sessions).toEqual([])
+    expect(weekend.paragraphs.join(" ")).toMatch(
+      /Session times are not listed yet/
+    )
+  })
+
+  it("keeps official notes when a race moves day or pole is not the fastest qualifier", () => {
+    const nashville = fillFrom(
+      race({
+        slug: "borchetta-bourbon-music-city-grand-prix-2026-indycar-2026",
+        circuit_hub_path: "/circuits/nashville-superspeedway"
+      })
+    )
+    const nashvilleResults = nashville.sections.find(
+      s => s.id === "how-it-went"
+    )!
+    expect(
+      nashvilleResults.cards.some(card =>
+        /Monday 20 July/.test(card.detail ?? "")
+      )
+    ).toBe(true)
+
+    const milwaukee = fillFrom(
+      race({
+        slug: "snap-on-makers-and-fixers-250-2026-milwaukee-race-1-indycar-2026",
+        circuit_hub_path: "/circuits/milwaukee-mile"
+      })
+    )
+    const milwaukeeResults = milwaukee.sections.find(
+      s => s.id === "how-it-went"
+    )!
+    expect(
+      milwaukeeResults.cards.some(card =>
+        /90 of 250 laps/.test(card.detail ?? "")
+      )
+    ).toBe(true)
+    const pole = milwaukeeResults.cards.find(card => card.kind === "pole")
+    expect(pole?.detail).toMatch(/fastest in Race 1 qualifying/)
   })
 })

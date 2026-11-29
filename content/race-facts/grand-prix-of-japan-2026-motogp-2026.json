@@ -1,0 +1,115 @@
+{
+  "race_slug": "grand-prix-of-japan-2026-motogp-2026",
+  "series": "MotoGP",
+  "season": 2026,
+  "round": 16,
+  "circuit_slug": "mobility-resort-motegi",
+  "weekend_start": "2026-10-02",
+  "weekend_end": "2026-10-04",
+  "sessions": [
+    {
+      "name": "Free Practice 1",
+      "start_local": "2026-10-02T10:45:00+09:00",
+      "start_utc": "2026-10-02T01:45:00Z",
+      "tz": "Asia/Tokyo",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=5a671255-63ca-46e2-bd60-34134bb063b4&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Practice",
+      "start_local": "2026-10-02T15:00:00+09:00",
+      "start_utc": "2026-10-02T06:00:00Z",
+      "tz": "Asia/Tokyo",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=5a671255-63ca-46e2-bd60-34134bb063b4&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Free Practice 2",
+      "start_local": "2026-10-03T10:10:00+09:00",
+      "start_utc": "2026-10-03T01:10:00Z",
+      "tz": "Asia/Tokyo",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=5a671255-63ca-46e2-bd60-34134bb063b4&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 1",
+      "start_local": "2026-10-03T10:58:00+09:00",
+      "start_utc": "2026-10-03T01:58:00Z",
+      "tz": "Asia/Tokyo",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=5a671255-63ca-46e2-bd60-34134bb063b4&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 2",
+      "start_local": "2026-10-03T11:23:00+09:00",
+      "start_utc": "2026-10-03T02:23:00Z",
+      "tz": "Asia/Tokyo",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=5a671255-63ca-46e2-bd60-34134bb063b4&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Tissot Sprint",
+      "start_local": "2026-10-03T15:00:00+09:00",
+      "start_utc": "2026-10-03T06:00:00Z",
+      "tz": "Asia/Tokyo",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=5a671255-63ca-46e2-bd60-34134bb063b4&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Warm Up",
+      "start_local": "2026-10-04T09:35:00+09:00",
+      "start_utc": "2026-10-04T00:35:00Z",
+      "tz": "Asia/Tokyo",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=5a671255-63ca-46e2-bd60-34134bb063b4&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Grand Prix race",
+      "start_local": "2026-10-04T14:00:00+09:00",
+      "start_utc": "2026-10-04T05:00:00Z",
+      "tz": "Asia/Tokyo",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=5a671255-63ca-46e2-bd60-34134bb063b4&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Marc Marquez",
+        "team": "Ducati Lenovo Team",
+        "time_or_gap": "41'31.467"
+      },
+      {
+        "pos": 2,
+        "driver": "Jorge Martin",
+        "team": "Aprilia Racing",
+        "time_or_gap": "+1.363"
+      },
+      {
+        "pos": 3,
+        "driver": "Marco Bezzecchi",
+        "team": "Aprilia Racing",
+        "time_or_gap": "+2.252"
+      }
+    ],
+    "pole": {
+      "driver": "Jorge Martin",
+      "team": "Aprilia Racing",
+      "time": "1'42.371",
+      "note": "Pole = Q2 fastest (as printed on the race classification)"
+    },
+    "fastest_lap": {
+      "driver": "Enea Bastianini",
+      "team": "Red Bull KTM Tech3",
+      "time": "1'43.041",
+      "lap": 23
+    },
+    "classification_url": "https://www.motogp.com/en/gp-results/2026/jpn/motogp/rac/classification",
+    "source_url": "https://resources.motogp.com/files/results/2026/JPN/MotoGP/RAC/Classification.pdf"
+  },
+  "circuit": {
+    "length_km": 4.801,
+    "laps": 24,
+    "lap_record": {
+      "time": "1'43.041",
+      "holder": "Enea Bastianini",
+      "year": 2026,
+      "definition": "MotoGP race lap record (fastest lap set in a MotoGP race), per official circuit information sheet and race classification — new record set in this race"
+    },
+    "source_url": "https://resources.motogp.com/files/results/2026/JPN/CircuitInformation.pdf"
+  }
+}

@@ -30,6 +30,9 @@ interface RaceInfoTabProps {
   sessions?: RaceInfoFillOptions["sessions"]
   /** A result for this race only. Omitted when none is stored. */
   result?: RaceInfoFillOptions["result"]
+  travelContent?: RaceInfoFillOptions["travelContent"]
+  hubHasTravel?: boolean
+  raceFacts?: RaceInfoFillOptions["raceFacts"]
 }
 
 export function raceInfoContent(
@@ -55,7 +58,10 @@ export function raceInfoContent(
     omitCircuitStats:
       trackOverviewHasData(race.circuit?.details) || lapRecordHasData(race),
     sessions: options.sessions,
-    result: options.result
+    result: options.result,
+    travelContent: options.travelContent,
+    hubHasTravel: options.hubHasTravel,
+    raceFacts: options.raceFacts
   })
   return { hasLegacyContent, fill }
 }
@@ -89,6 +95,18 @@ function InfoFactCard({ card }: { card: RaceInfoFillCard }) {
         ) : null}
         {card.detail ? (
           <p className="text-muted-foreground mt-1 text-sm">{card.detail}</p>
+        ) : null}
+        {card.href && card.href.startsWith("https://") ? (
+          <p className="mt-2 text-sm">
+            <a
+              href={card.href}
+              className="underline underline-offset-4"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Official source
+            </a>
+          </p>
         ) : null}
       </CardContent>
     </Card>
@@ -157,14 +175,48 @@ function InfoFillSection({ section }: { section: RaceInfoFillSection }) {
         </dl>
       ) : null}
       {section.sessions.length > 0 ? (
-        <ul className="space-y-1">
-          {section.sessions.map(session => (
-            <li key={`${session.name}:${session.time}`}>
-              <span className="font-medium">{session.name}</span>
-              <span className="text-muted-foreground"> — {session.time}</span>
-            </li>
-          ))}
-        </ul>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-sm">
+            <thead>
+              <tr className="text-muted-foreground border-b">
+                <th className="py-2 pr-4 font-medium">Session</th>
+                <th className="py-2 pr-4 font-medium">Local time</th>
+                <th className="py-2 font-medium">Source</th>
+              </tr>
+            </thead>
+            <tbody>
+              {section.sessions.map(session => (
+                <tr
+                  key={`${session.name}:${session.time}`}
+                  data-session-status={session.status ?? "scheduled"}
+                  className="border-b last:border-0"
+                >
+                  <td className="py-2 pr-4 font-medium">
+                    {session.name}
+                    {session.status ? (
+                      <span className="text-muted-foreground ml-2 text-xs font-semibold uppercase tracking-wide">
+                        {session.status}
+                      </span>
+                    ) : null}
+                  </td>
+                  <td className="py-2 pr-4">{session.time}</td>
+                  <td className="py-2">
+                    {session.sourceUrl?.startsWith("https://") ? (
+                      <a
+                        href={session.sourceUrl}
+                        className="underline underline-offset-4"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Official source
+                      </a>
+                    ) : null}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       ) : null}
       {section.links.length > 0 ? (
         <ul className="space-y-1">
@@ -196,14 +248,23 @@ export function RaceInfoTab({
   race,
   history,
   sessions,
-  result
+  result,
+  travelContent,
+  hubHasTravel,
+  raceFacts
 }: RaceInfoTabProps) {
   const baseDescription = race.description?.trim()
   const description = withGreatBritainEPrixAlias(race.slug, baseDescription)
   const showCircuit =
     trackOverviewHasData(race.circuit?.details) || lapRecordHasData(race)
   const trackMapUrl = race.circuit?.track_map_url
-  const { fill } = raceInfoContent(race, history, { sessions, result })
+  const { fill } = raceInfoContent(race, history, {
+    sessions,
+    result,
+    travelContent,
+    hubHasTravel,
+    raceFacts
+  })
   const fillById = (id: RaceInfoFillSection["id"]) =>
     fill.sections.find(section => section.id === id)
   const later = (

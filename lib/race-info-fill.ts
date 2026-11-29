@@ -5,14 +5,19 @@ import {
   displayDistanceKm,
   displayTransferTime
 } from "@/lib/airport-transfer"
-import { circuitHubHasGettingThere } from "@/lib/circuit-hub-data"
-import {
-  applyStoredAirports,
-  getCircuitTravelContent,
-  type CircuitTravelAirport,
-  type CircuitTravelContent,
-  type StoredAirportInput
+import type {
+  CircuitTravelAirport,
+  CircuitTravelContent
 } from "@/lib/circuit-travel-content"
+import {
+  formatFactsWeekendLabel,
+  httpsSourceUrl,
+  officialSessionRows,
+  poleDiffersFromFastestQualifier,
+  raceFactsHasCancelledGrandPrix,
+  raceFactsHasListedResults,
+  type RaceFacts
+} from "@/lib/race-facts"
 import { raceHasFinished } from "@/lib/finished-race"
 import { lapRecordForRace } from "@/lib/lap-record"
 import { guideSlugForRace } from "@/lib/race-guide-links"
@@ -55,7 +60,18 @@ export type RaceInfoFillFact = {
   text: string
 }
 
-export type RaceInfoFillCardKind = "airport" | "city" | "transit" | "stay"
+export type RaceInfoFillCardKind =
+  | "airport"
+  | "city"
+  | "transit"
+  | "stay"
+  | "length"
+  | "laps"
+  | "record"
+  | "result"
+  | "pole"
+  | "lap"
+  | "status"
 
 /** At-a-glance fact card for Getting there and Where to stay. */
 export type RaceInfoFillCard = {
@@ -87,6 +103,8 @@ export type RaceInfoFillLink = {
 export type RaceInfoFillSession = {
   name: string
   time: string
+  status?: string | null
+  sourceUrl?: string | null
 }
 
 export type RaceInfoFillSection = {
@@ -128,6 +146,15 @@ export type RaceInfoFillOptions = {
   sessions?: readonly RaceInfoFillSessionInput[] | null
   /** A result for this race only. Omitted when the result is unknown. */
   result?: RaceInfoFillResult | null
+  /**
+   * Reviewed circuit travel copy, already merged with stored airport
+   * distances on the server. Never loaded in the client bundle.
+   */
+  travelContent?: CircuitTravelContent | null
+  /** True when the circuit hub page itself has a Getting there section. */
+  hubHasTravel?: boolean
+  /** Published official race facts for this slug, when a content file exists. */
+  raceFacts?: RaceFacts | null
 }
 
 const SERIES_GUIDES: Record<
@@ -244,30 +271,6 @@ function seriesCalendarHref(
   series: SeriesDisplayInput | null | undefined
 ): string {
   return series?.slug ? `/series/${series.slug}` : "/races"
-}
-
-function circuitContentSlug(race: RaceWithDetails): string | null {
-  const path = clean(race.circuit_hub_path)
-  if (path?.startsWith("/circuits/")) {
-    const slug = path.slice("/circuits/".length).replace(/\/+$/, "")
-    if (slug && !slug.includes("/")) return slug
-  }
-  const name = clean(race.circuit?.name)
-  return name ? slugify(name) : null
-}
-
-function storedAirportInput(
-  airport: SelectCircuitLocation,
-  circuitName: string | null | undefined
-): StoredAirportInput {
-  const meta = curatedAirportMeta(circuitName, airport.airportCode)
-  return {
-    name: airport.name,
-    code: airport.airportCode ?? null,
-    distance:
-      displayDistanceKm(airport.distanceFromCircuit) ??
-      displayDistanceKm(meta?.distanceKm ?? null)
-  }
 }
 
 function contentAirportCard(
@@ -567,6 +570,176 @@ function section(
  * Information-tab sections drawn only from stored race, circuit, hub and
  * guide data. Fields with no data are left out. Nothing is invented.
  */
+
+function sourceLink(
+  href: string | null | undefined,
+  label: string
+): RaceInfoFillLink | null {
+  const url = httpsSourceUrl(href)
+  if (!url) return null
+  return { label, href: url, external: true }
+}
+
+function pushUniqueLink(
+  links: RaceInfoFillLink[],
+  link: RaceInfoFillLink | null
+) {
+  if (!link || links.some(existing => existing.href === link.href)) return
+  links.push(link)
+}
+
+function factsCircuitCards(facts: RaceFacts): {
+  cards: RaceInfoFillCard[]
+  links: RaceInfoFillLink[]
+} {
+  const cards: RaceInfoFillCard[] = []
+  const links: RaceInfoFillLink[] = []
+  if (facts.circuit.length_km != null) {
+    cards.push({
+      kind: "length",
+      label: "Length",
+      value: `${facts.circuit.length_km} km`,
+      detail: clean(facts.circuit.note) ?? undefined
+    })
+  }
+  if (facts.circuit.laps != null) {
+    cards.push({
+      kind: "laps",
+      label: "Race distance",
+      value: `${facts.circuit.laps} laps`
+    })
+  }
+  const record = facts.circuit.lap_record
+  if (record?.time && record.holder) {
+    cards.push({
+      kind: "record",
+      label: "Lap record",
+      title: record.holder,
+      value: record.time,
+      detail: record.year ? String(record.year) : undefined
+    })
+  }
+  pushUniqueLink(
+    links,
+    sourceLink(facts.circuit.source_url, "Official circuit source")
+  )
+  return { cards, links }
+}
+
+function factsHowItWentSection(facts: RaceFacts): RaceInfoFillSection | null {
+  if (!raceFactsHasListedResults(facts)) return null
+  const cards: RaceInfoFillCard[] = []
+  const links: RaceInfoFillLink[] = []
+  if (facts.results.status === "provisional") {
+    cards.push({ kind: "status", label: "Results", value: "Provisional" })
+  }
+  if (raceFactsHasCancelledGrandPrix(facts)) {
+    cards.push({
+      kind: "status",
+      label: "Grand Prix",
+      value: "Cancelled",
+      detail: clean(facts.results.note) ?? undefined
+    })
+  } else if (clean(facts.results.note)) {
+    cards.push({
+      kind: "status",
+      label: "Race note",
+      detail: facts.results.note!.trim()
+    })
+  }
+  for (const place of facts.results.podium) {
+    cards.push({
+      kind: "result",
+      label: place.pos === 1 ? "Winner" : `P${place.pos}`,
+      title: place.driver,
+      value: clean(place.time_or_gap) ?? undefined,
+      detail: clean(place.team) ?? undefined
+    })
+  }
+  const pole = facts.results.pole
+  if (pole?.driver) {
+    const detail = [
+      clean(pole.team),
+      poleDiffersFromFastestQualifier(pole.note) ? pole.note!.trim() : null
+    ]
+      .filter(Boolean)
+      .join(" · ")
+    cards.push({
+      kind: "pole",
+      label: "Pole",
+      title: pole.driver,
+      value: clean(pole.time) ?? undefined,
+      detail: detail || undefined
+    })
+    pushUniqueLink(
+      links,
+      sourceLink(pole.source_url, "Official qualifying source")
+    )
+  }
+  const fastest = facts.results.fastest_lap
+  if (fastest?.driver) {
+    const detail = [
+      clean(fastest.team),
+      fastest.lap ? `Lap ${fastest.lap}` : null
+    ]
+      .filter(Boolean)
+      .join(" · ")
+    cards.push({
+      kind: "lap",
+      label: "Fastest lap",
+      title: fastest.driver,
+      value: clean(fastest.time) ?? undefined,
+      detail: detail || undefined
+    })
+    pushUniqueLink(
+      links,
+      sourceLink(fastest.source_url, "Official fastest-lap source")
+    )
+  }
+  if (facts.results.laps_completed != null) {
+    cards.push({
+      kind: "laps",
+      label: "Laps completed",
+      value: String(facts.results.laps_completed)
+    })
+  }
+  pushUniqueLink(
+    links,
+    sourceLink(facts.results.classification_url, "Official classification")
+  )
+  pushUniqueLink(
+    links,
+    sourceLink(facts.results.source_url, "Official results")
+  )
+  pushUniqueLink(
+    links,
+    sourceLink(facts.results.note_source_url, "Official race note")
+  )
+  return section("how-it-went", "How it went", { cards, links })
+}
+
+function factsSessionRows(facts: RaceFacts): RaceInfoFillSession[] {
+  return officialSessionRows(facts)
+    .map(session => ({
+      name: session.name,
+      time: formatRaceCalendarDate(
+        session.start_utc,
+        {
+          weekday: "short",
+          month: "short",
+          day: "numeric",
+          hour: "numeric",
+          minute: "2-digit",
+          timeZoneName: "short"
+        },
+        session.tz
+      ),
+      status: session.status === "cancelled" ? "Cancelled" : null,
+      sourceUrl: httpsSourceUrl(session.source_url)
+    }))
+    .filter(session => session.time)
+}
+
 export function buildRaceInfoFill(
   race: RaceWithDetails,
   options: RaceInfoFillOptions = {}
@@ -584,11 +757,21 @@ export function buildRaceInfoFill(
         ? { label: "Circuit guide", href: hub }
         : null
 
+  const publishedFacts = options.raceFacts ?? null
+  const publishedCircuit = publishedFacts
+    ? factsCircuitCards(publishedFacts)
+    : { cards: [] as RaceInfoFillCard[], links: [] as RaceInfoFillLink[] }
+  const hasPublishedLength = publishedCircuit.cards.some(
+    card => card.kind === "length"
+  )
+  const hasPublishedRecord = publishedCircuit.cards.some(
+    card => card.kind === "record"
+  )
   const facts: RaceInfoFillFact[] = []
   if (place.place) facts.push({ term: "Location", text: place.place })
   if (!options.omitCircuitStats && circuit?.details) {
     const details = circuit.details
-    if (details.length > 0) {
+    if (!hasPublishedLength && details.length > 0) {
       facts.push({ term: "Length", text: `${details.length} km` })
     }
     if (details.corners > 0) {
@@ -598,22 +781,24 @@ export function buildRaceInfoFill(
       facts.push({ term: "DRS zones", text: String(details.drs_zones) })
     }
   }
-  const record = !options.omitCircuitStats ? lapRecordForRace(race) : null
+  const record =
+    !hasPublishedRecord && !options.omitCircuitStats
+      ? lapRecordForRace(race)
+      : null
   if (record) {
     facts.push({
       term: "Lap record",
       text: `${record.time}, ${record.driver} (${record.year})`
     })
   }
-  const summaryLinks: RaceInfoFillLink[] = []
+  const summaryLinks: RaceInfoFillLink[] = [...publishedCircuit.links]
   if (record?.sourceUrl) {
-    summaryLinks.push({
-      label: "Official F1 lap record",
-      href: record.sourceUrl,
-      external: true
-    })
+    pushUniqueLink(
+      summaryLinks,
+      sourceLink(record.sourceUrl, "Official F1 lap record")
+    )
   }
-  if (hubLink) summaryLinks.push(hubLink)
+  if (hubLink) pushUniqueLink(summaryLinks, hubLink)
   const summaryIntro =
     hubName && place.place
       ? `${hubName} is in ${place.place}.`
@@ -621,27 +806,22 @@ export function buildRaceInfoFill(
         ? `This race is held in ${place.place}.`
         : null
   const circuitSummary =
-    summaryIntro || facts.length > 0 || summaryLinks.length > 0
+    summaryIntro ||
+    facts.length > 0 ||
+    publishedCircuit.cards.length > 0 ||
+    summaryLinks.length > 0
       ? section("circuit-summary", "The circuit", {
           paragraphs: summaryIntro ? [summaryIntro] : [],
           facts: facts.filter(
             fact => fact.term !== "Location" || !summaryIntro
           ),
+          cards: publishedCircuit.cards,
           links: summaryLinks
         })
       : null
 
   const airports = airportsForCircuit(circuit)
-  const travelContentRaw = (() => {
-    const slug = circuitContentSlug(race)
-    return slug ? getCircuitTravelContent(slug) : null
-  })()
-  const travelContent = travelContentRaw
-    ? applyStoredAirports(
-        travelContentRaw,
-        airports.map(airport => storedAirportInput(airport, circuit?.name))
-      )
-    : null
+  const travelContent = options.travelContent ?? null
   const airportBlocks = airports.map((airport, index) =>
     airportCard(circuit?.name, airport, index)
   )
@@ -667,16 +847,7 @@ export function buildRaceInfoFill(
         .filter((link): link is RaceInfoFillLink => link !== null)
   const hasTravelCards =
     travelAirportCards.length > 0 || travelTransitCards.length > 0
-  const hubHasTravel = Boolean(
-    circuit?.id &&
-      circuit.name &&
-      circuitHubHasGettingThere({
-        circuit: { id: circuit.id, name: circuit.name },
-        locations: circuit.locations ?? [],
-        transport: (circuit.transport_info ?? []) as TransportInfoRow[],
-        series: race.series?.slug ? [{ slug: race.series.slug }] : []
-      })
-  )
+  const hubHasTravel = Boolean(options.hubHasTravel)
   const placeName = place.place ?? place.city
   const gettingCards: RaceInfoFillCard[] = [
     ...(placeName ? [cityCard(placeName)] : []),
@@ -704,23 +875,36 @@ export function buildRaceInfoFill(
     links: []
   })
 
-  const dates = race.date
-    ? raceDatesLabel({
-        date: typeof race.date === "string" ? race.date : String(race.date),
-        weekend_start: race.weekend_start ? String(race.weekend_start) : null,
-        weekend_end: race.weekend_end ? String(race.weekend_end) : null,
-        circuit: { timezone_id: circuit?.timezone_id }
-      })
-    : ""
-  const knownSessions = (options.sessions ?? supportingSeriesSessions(race))
-    .filter(sessionHasRealTime)
-    .map(session => ({
-      name: sessionLabel(session),
-      time: sessionTimeText(session, circuit?.timezone_id)
-    }))
-    .filter(session => session.time)
+  const factsWeekend = formatFactsWeekendLabel(
+    publishedFacts?.weekend_start,
+    publishedFacts?.weekend_end
+  )
+  const dates =
+    factsWeekend ||
+    (race.date
+      ? raceDatesLabel({
+          date: typeof race.date === "string" ? race.date : String(race.date),
+          weekend_start: race.weekend_start ? String(race.weekend_start) : null,
+          weekend_end: race.weekend_end ? String(race.weekend_end) : null,
+          circuit: { timezone_id: circuit?.timezone_id }
+        })
+      : "")
+  const factSessions = publishedFacts ? factsSessionRows(publishedFacts) : []
+  const knownSessions =
+    factSessions.length > 0
+      ? factSessions
+      : (options.sessions ?? supportingSeriesSessions(race))
+          .filter(sessionHasRealTime)
+          .map(session => ({
+            name: sessionLabel(session),
+            time: sessionTimeText(session, circuit?.timezone_id)
+          }))
+          .filter(session => session.time)
+  const weekendIsSpan = factsWeekend
+    ? publishedFacts?.weekend_start !== publishedFacts?.weekend_end
+    : Boolean(race.weekend_start && race.weekend_end)
   const weekendLead = dates
-    ? race.weekend_start && race.weekend_end
+    ? weekendIsSpan
       ? `The race weekend is ${dates}.`
       : `The race is on ${dates}.`
     : ""
@@ -734,8 +918,9 @@ export function buildRaceInfoFill(
     sessions: knownSessions
   })
 
-  const howItWent =
-    raceHasFinished(race, new Date()) && options.result?.winner
+  const howItWent = publishedFacts
+    ? factsHowItWentSection(publishedFacts)
+    : raceHasFinished(race, new Date()) && options.result?.winner
       ? section("how-it-went", "How it went", {
           paragraphs: [
             options.result.team
