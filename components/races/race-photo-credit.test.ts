@@ -62,6 +62,29 @@ describe("RacePhotoCredit", () => {
     expect(html).toContain("md:max-w-full")
   })
 
+  it("notes the crop for Creative Commons BY licences in the details only", () => {
+    const html = renderToStaticMarkup(
+      createElement(RacePhotoCredit, { credit })
+    )
+    expect(html).toContain(
+      '<span class="min-w-0 truncate">Photo: Morio, CC BY-SA 4.0</span>'
+    )
+    expect(html).toContain("CC BY-SA 4.0</a> (cropped), via")
+    expect(html).toContain(
+      "Show photograph credit. Photo: Morio, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
+    )
+    const publicDomain = renderToStaticMarkup(
+      createElement(RacePhotoCredit, {
+        credit: {
+          ...credit,
+          licence: "public domain",
+          licenceUrl: "https://creativecommons.org/publicdomain/mark/1.0/"
+        }
+      })
+    )
+    expect(publicDomain).not.toContain("cropped")
+  })
+
   it("names the photo site instead of Wikimedia Commons when the file is elsewhere", () => {
     const html = renderToStaticMarkup(
       createElement(RacePhotoCredit, {
@@ -87,6 +110,7 @@ describe("RacePhotoCredit", () => {
       "Show photograph credit. Photo: Irfan Rahat / Pexels, Pexels License"
     )
     expect(html).not.toContain("Wikimedia Commons")
+    expect(html).not.toContain("cropped")
   })
 
   it("keeps the credit in the accessibility tree when it is visually hidden", () => {

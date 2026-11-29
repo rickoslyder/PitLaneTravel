@@ -4,7 +4,7 @@ import Link from "next/link"
 import { PageIntro } from "@/components/design/page-intro"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
-import { raceCardPhotoCredit } from "@/lib/race-series-image"
+import { creditNotesCrop, raceCardPhotoCredit } from "@/lib/race-series-image"
 
 type CreditedPhoto = {
   src: string
@@ -57,6 +57,9 @@ export default function ImageCreditsPage() {
               <figcaption className="space-y-2">
                 <RacePhotoCredit credit={raceCardPhotoCredit(photo)} />
                 <p className="attribution">
+                  {creditNotesCrop(photo)
+                    ? "Cropped from the original. "
+                    : null}
                   Used on{" "}
                   {photo.usedOn.map((use, index) => (
                     <span key={use.href}>

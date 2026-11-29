@@ -2,7 +2,7 @@
 
 import { Info } from "lucide-react"
 import { useId, useState } from "react"
-import type { RaceImageCredit } from "@/lib/race-series-image"
+import { creditNotesCrop, type RaceImageCredit } from "@/lib/race-series-image"
 import { cn } from "@/lib/utils"
 import "@/styles/race-photo-credit.css"
 
@@ -50,7 +50,7 @@ function CreditLinks({
       >
         {credit.licence}
       </a>
-      , via{" "}
+      {creditNotesCrop(credit) ? " (cropped)" : null}, via{" "}
       <a
         href={credit.commonsUrl}
         className={className}
@@ -66,7 +66,7 @@ function CreditLinks({
 function creditSummary(credit: RaceImageCredit): string {
   return credit.sourceName
     ? `Photo: ${credit.author} / ${credit.sourceName}, ${credit.licence}`
-    : `Photo: ${credit.author}, ${credit.licence}, via Wikimedia Commons`
+    : `Photo: ${credit.author}, ${credit.licence}${creditNotesCrop(credit) ? " (cropped)" : ""}, via Wikimedia Commons`
 }
 
 /** The short credit on the pill. */

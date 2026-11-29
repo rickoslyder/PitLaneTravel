@@ -29,6 +29,14 @@ export type RaceImageCredit = {
   sourceName?: string
 }
 
+/**
+ * Creative Commons BY and BY-SA ask for any changes to be indicated. Every
+ * site copy is cropped to 16:9, so those credits say so.
+ */
+export function creditNotesCrop(credit: Pick<RaceImageCredit, "licence">) {
+  return /^CC BY(?:-SA)? \d/.test(credit.licence.trim())
+}
+
 /** The public credit for a photograph hosted on this site. */
 export function raceCardPhotoCredit(photo: RaceImageCredit): RaceImageCredit {
   return {
