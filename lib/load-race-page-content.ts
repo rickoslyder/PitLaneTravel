@@ -47,6 +47,46 @@ function storedAirportInput(
   }
 }
 
+function officialDistancePhrase(distanceKm: number | null): string | null {
+  const distance = displayDistanceKm(distanceKm)
+  return distance ? `about ${distance}` : null
+}
+
+/**
+ * When published travel copy has no distance, fill the official curated
+ * figure and record its source. Draft overrides still block stored/DB
+ * numbers from appearing beside the card.
+ */
+function applyOfficialCuratedDistances(
+  content: CircuitTravelContent,
+  circuitName: string | null | undefined
+): CircuitTravelContent {
+  const sources = [...content.sources]
+  let changed = false
+  const nearestAirports = content.keyFacts.nearestAirports.map(row => {
+    if (clean(row.distance)) return row
+    const meta = curatedAirportMeta(circuitName, row.code ?? null)
+    const distance = officialDistancePhrase(meta?.distanceKm ?? null)
+    if (!distance || !meta?.sourceUrl?.startsWith("https://")) return row
+    if (!sources.includes(meta.sourceUrl)) sources.push(meta.sourceUrl)
+    changed = true
+    return {
+      ...row,
+      distance,
+      distanceSource: "official" as const
+    }
+  })
+  if (!changed) return content
+  return {
+    ...content,
+    sources,
+    keyFacts: {
+      ...content.keyFacts,
+      nearestAirports
+    }
+  }
+}
+
 export function loadTravelContentForRace(
   race: RaceWithDetails
 ): CircuitTravelContent | null {
@@ -54,9 +94,12 @@ export function loadTravelContentForRace(
   const raw = slug ? getCircuitTravelContent(slug) : null
   if (!raw) return null
   const airports = airportsForCircuit(race.circuit)
-  return applyStoredAirports(
-    raw,
-    airports.map(airport => storedAirportInput(airport, race.circuit?.name))
+  return applyOfficialCuratedDistances(
+    applyStoredAirports(
+      raw,
+      airports.map(airport => storedAirportInput(airport, race.circuit?.name))
+    ),
+    race.circuit?.name
   )
 }
 

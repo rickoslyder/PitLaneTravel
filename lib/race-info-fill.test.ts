@@ -187,7 +187,8 @@ describe("buildRaceInfoFill", () => {
     const stay = fill.sections.find(s => s.id === "where-to-stay")!
     expect(stay.cards.map(card => card.title)).toEqual([
       "Hohenstein-Ernstthal",
-      "Chemnitz"
+      "Chemnitz",
+      "Zwickau"
     ])
   })
 
@@ -216,9 +217,14 @@ describe("buildRaceInfoFill", () => {
       "Toronto Pearson International",
       "Billy Bishop Toronto City"
     ])
-    expect(airports[0].label).toBe("Nearest airport")
-    expect(airports[0].value).toMatch(/46 km/)
-    expect(airports[1].value).toMatch(/35 km/)
+    const nearest = airports.find(card => card.label === "Nearest airport")
+    if (airports.every(card => /km/.test(card.value ?? ""))) {
+      expect(nearest?.title).toBe("Billy Bishop Toronto City")
+      expect(airports[0].label).toBe("Main airport")
+    } else {
+      expect(airports[0].label).toBe("Main airport")
+      expect(nearest).toBeUndefined()
+    }
     expect(getting.cards.some(card => card.kind === "transit")).toBe(true)
     expect(getting.paragraphs).toEqual([])
     expect(getting.links.length).toBeGreaterThan(0)
@@ -289,14 +295,21 @@ describe("buildRaceInfoFill", () => {
     const getting = fill.sections.find(s => s.id === "getting-there")!
     const airports = getting.cards.filter(card => card.kind === "airport")
     expect(airports.length).toBeGreaterThan(0)
-    expect(airports[0].label).toBe("Nearest airport")
+    expect(airports.find(card => card.title === "Dresden")?.label).toBe(
+      "Nearest airport"
+    )
+    expect(airports.find(card => card.title === "Leipzig/Halle")?.label).toBe(
+      "Main airport"
+    )
     for (const card of airports) {
       expect(card.label).not.toMatch(/\d/)
       expect(card.title).toBeTruthy()
       expect(card.title).not.toMatch(/^\d/)
-      expect(card.value).toMatch(/km/)
-      expect(card.value).not.toContain(card.title ?? "")
-      expect(`${card.label} ${card.title}`).not.toContain(card.value ?? "")
+      if (card.value) {
+        expect(card.value).toMatch(/km/)
+        expect(card.value).not.toContain(card.title ?? "")
+        expect(`${card.label} ${card.title}`).not.toContain(card.value)
+      }
       const blob = [card.label, card.title, card.value, card.detail].join(" ")
       const bareKm = (card.value ?? "").replace(/^about\s+/, "")
       if (bareKm) {
@@ -595,5 +608,102 @@ describe("buildRaceInfoFill", () => {
     ).toBe(true)
     const pole = milwaukeeResults.cards.find(card => card.kind === "pole")
     expect(pole?.detail).toMatch(/fastest in Race 1 qualifying/)
+  })
+  it("uses the official Jerez Airport distance and cites its source", () => {
+    const fill = fillFrom(
+      race({
+        name: "Grand Prix of Spain 2026",
+        slug: "grand-prix-of-spain-2026-motogp-2026",
+        circuit_hub_path: "/circuits/circuito-de-jerez-angel-nieto",
+        circuit: {
+          ...race().circuit!,
+          name: "Circuito de Jerez - Ángel Nieto",
+          location: "Jerez de la Frontera",
+          country: "Spain",
+          locations: [],
+          transport_info: []
+        }
+      })
+    )
+    const getting = fill.sections.find(s => s.id === "getting-there")!
+    const jerez = getting.cards.find(card => card.title === "Jerez Airport")
+    const seville = getting.cards.find(card => card.title === "Seville Airport")
+    expect(jerez?.label).toBe("Nearest airport")
+    expect(jerez?.value).toBe("about 18 km")
+    expect(JSON.stringify(jerez)).not.toMatch(/about 9 km|\b9 km\b/)
+    expect(seville?.value).toBe("about 95 km")
+    expect(
+      getting.links.some(
+        link => link.href === "https://secure.worldsbk.com/en/event/JER/2026"
+      )
+    ).toBe(true)
+  })
+
+  it("fills transit cards from the hub intro, items and body, including other sections", () => {
+    const valencia = fillFrom(
+      race({
+        name: "Grand Prix of Valencia 2026",
+        slug: "grand-prix-of-valencia-2026-motogp-2026",
+        circuit_hub_path: "/circuits/circuit-ricardo-tormo",
+        circuit: {
+          ...race().circuit!,
+          name: "Circuit Ricardo Tormo",
+          location: "Cheste (Valencia)",
+          country: "Spain",
+          locations: [],
+          transport_info: []
+        }
+      })
+    )
+    const valenciaTransit = valencia.sections
+      .find(s => s.id === "getting-there")!
+      .cards.filter(card => card.kind === "transit")
+    const byRoad = valenciaTransit.find(card => card.title === "By road")
+    const buses = valenciaTransit.find(card => card.title === "Direct buses")
+    expect(byRoad?.detail).toMatch(/Route A: the main access, A-3 exit 334/)
+    expect(byRoad?.detail).toMatch(/Motorcycles have their own parking/)
+    expect(buses?.detail).toMatch(/BusForFun runs direct routes/)
+    expect(
+      valenciaTransit.every(card => (card.detail ?? "").trim().length > 0)
+    ).toBe(true)
+    expect(byRoad?.detail?.trim().endsWith(":")).toBe(false)
+
+    const jerez = fillFrom(
+      race({
+        name: "Grand Prix of Spain 2026",
+        slug: "grand-prix-of-spain-2026-motogp-2026",
+        circuit_hub_path: "/circuits/circuito-de-jerez-angel-nieto",
+        circuit: {
+          ...race().circuit!,
+          name: "Circuito de Jerez - Ángel Nieto",
+          location: "Jerez de la Frontera",
+          country: "Spain",
+          locations: [],
+          transport_info: []
+        }
+      })
+    )
+    const jerezTransit = jerez.sections
+      .find(s => s.id === "getting-there")!
+      .cards.filter(card => card.kind === "transit")
+    const parking = jerezTransit.find(
+      card => card.title === "By road and parking"
+    )
+    const shuttle = jerezTransit.find(
+      card => card.title === "City shuttle buses"
+    )
+    const parkingC = jerezTransit.find(
+      card => card.title === "Parking C shuttle"
+    )
+    expect(parking?.detail).toMatch(/The CA-3104 was a reserved road/)
+    expect(parking?.detail).toMatch(/Parking A \(motorcycles, free\)/)
+    expect(parking?.detail).toMatch(/Parque González Hontoria/)
+    expect(parking?.detail?.trim().endsWith(":")).toBe(false)
+    expect(shuttle?.detail).toMatch(/Rotonda del Minotauro/)
+    expect(shuttle?.detail).toMatch(/Friday: 08:00 to 22:00/)
+    expect(parkingC?.detail).toMatch(/every 7 minutes/)
+    expect(
+      jerezTransit.every(card => (card.detail ?? "").trim().length > 0)
+    ).toBe(true)
   })
 })

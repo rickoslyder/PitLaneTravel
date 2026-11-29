@@ -131,9 +131,9 @@ describe("airportsForCircuit", () => {
       name: "Circuito de Jerez - Ángel Nieto"
     })
     expect(jerez.map(a => a.airportCode)).toEqual(["XRY", "SVQ"])
-    expect(jerez[0].distanceFromCircuit).toBe("9")
-    expect(jerez[0].transferTime).toBe("About 23 minutes by road")
-    expect(jerez[1].distanceFromCircuit).toBe("100")
+    expect(jerez[0].distanceFromCircuit).toBe("18")
+    expect(jerez[0].transferTime).toBeNull()
+    expect(jerez[1].distanceFromCircuit).toBe("95")
     expect(jerez[1].transferTime).toBe("About 1 hour 15 minutes by road")
     expect(
       curatedAirportMeta("Circuito de Jerez - Ángel Nieto", "SVQ")?.transferMode

@@ -273,12 +273,50 @@ function seriesCalendarHref(
   return series?.slug ? `/series/${series.slug}` : "/races"
 }
 
+/** Kilometres from a display distance such as "about 95 km" or "14 km away". */
+function distanceKilometres(
+  distance: string | null | undefined
+): number | null {
+  if (!distance) return null
+  const match = /(\d+(?:\.\d+)?)\s*km\b/i.exec(distance)
+  if (!match) return null
+  const value = Number(match[1])
+  return Number.isFinite(value) && value > 0 ? value : null
+}
+
+/**
+ * Labels for airport cards. Keep editorial list order. The shortest known
+ * distance is "Nearest airport". If the first listed airport is not that
+ * one, it is "Main airport". When no distance is known, nobody is called
+ * nearest.
+ */
+function airportCardLabels(
+  airports: readonly { distance?: string | null }[]
+): string[] {
+  if (airports.length === 0) return []
+  if (airports.length === 1) return ["Nearest airport"]
+  const lengths = airports.map(airport =>
+    distanceKilometres(airport.distance ?? null)
+  )
+  const known = lengths
+    .map((km, index) => (km == null ? null : { index, km }))
+    .filter((row): row is { index: number; km: number } => row !== null)
+  const nearestIndex =
+    known.length > 0
+      ? known.reduce((best, row) => (row.km < best.km ? row : best)).index
+      : -1
+  return airports.map((_, index) => {
+    if (index === nearestIndex) return "Nearest airport"
+    if (index === 0) return "Main airport"
+    return "Airport"
+  })
+}
+
 function contentAirportCard(
   airport: CircuitTravelAirport,
-  index: number
+  label: string
 ): RaceInfoFillCard {
   const airportName = clean(airport.name)
-  const label = index === 0 ? "Nearest airport" : "Airport"
   return {
     kind: "airport",
     label,
@@ -288,27 +326,61 @@ function contentAirportCard(
   }
 }
 
+function travelCardDetail(
+  card: CircuitTravelContent["sections"][number]["cards"][number]
+): string | null {
+  const intro = clean(card.intro)
+  const items = (card.items ?? [])
+    .map(item => {
+      const label = clean(item.label)
+      const text = clean(item.text)
+      if (!text) return null
+      return label ? `${label}: ${text}` : text
+    })
+    .filter((line): line is string => Boolean(line))
+  const body = clean(card.body)
+  const parts: string[] = []
+  if (intro) parts.push(intro)
+  // A body that ends with a colon is a lead-in for the items, not a trailing stub.
+  if (body?.endsWith(":")) {
+    parts.push(body)
+    if (items.length) parts.push(items.join(" "))
+  } else {
+    if (items.length) parts.push(items.join(" "))
+    if (body) parts.push(body)
+  }
+  return clean(parts.join(" "))
+}
+
+function findTravelCard(
+  content: CircuitTravelContent,
+  title: string
+): CircuitTravelContent["sections"][number]["cards"][number] | undefined {
+  const needle = title.toLowerCase()
+  const id = slugify(title)
+  for (const section of content.sections) {
+    const match = section.cards.find(
+      card => card.title.toLowerCase() === needle || card.id === id
+    )
+    if (match) return match
+  }
+  return undefined
+}
+
 function contentTransitCards(
   content: CircuitTravelContent
 ): RaceInfoFillCard[] {
-  const getting = content.sections.find(
-    section => section.id === "getting-there"
-  )
   return content.keyFacts.transitOptions.flatMap(option => {
     const title = clean(option)
     if (!title) return []
-    const match = getting?.cards.find(
-      card =>
-        card.title.toLowerCase() === title.toLowerCase() ||
-        card.id === slugify(title)
-    )
-    const detail = clean(match?.intro) ?? undefined
+    const match = findTravelCard(content, title)
+    const detail = match ? travelCardDetail(match) : undefined
     return [
       {
         kind: "transit" as const,
         label: "Transit",
         title,
-        detail
+        detail: detail ?? undefined
       }
     ]
   })
@@ -353,7 +425,7 @@ function officialSourceLinks(
 function airportCard(
   circuitName: string | null | undefined,
   airport: SelectCircuitLocation,
-  index: number
+  label: string
 ): { card: RaceInfoFillCard; source: RaceInfoFillLink | null } {
   const meta = curatedAirportMeta(circuitName, airport.airportCode)
   const distance =
@@ -364,7 +436,6 @@ function airportCard(
     displayTransferTime(meta?.transferTime ?? null)
   const mode = clean(meta?.transferMode ?? null)
   const airportName = clean(airport.name)
-  const label = index === 0 ? "Nearest airport" : "Airport"
   const detail = [transfer, mode].filter(Boolean).join(" · ") || undefined
   const card: RaceInfoFillCard = {
     kind: "airport",
@@ -822,15 +893,28 @@ export function buildRaceInfoFill(
 
   const airports = airportsForCircuit(circuit)
   const travelContent = options.travelContent ?? null
+  const airportLabels = airportCardLabels(
+    airports.map(airport => ({
+      distance:
+        displayDistanceKm(airport.distanceFromCircuit) ??
+        displayDistanceKm(
+          curatedAirportMeta(circuit?.name, airport.airportCode)?.distanceKm ??
+            null
+        )
+    }))
+  )
   const airportBlocks = airports.map((airport, index) =>
-    airportCard(circuit?.name, airport, index)
+    airportCard(circuit?.name, airport, airportLabels[index] ?? "Airport")
   )
   const transit = transportCards(
     (circuit?.transport_info ?? []) as TransportInfoRow[]
   )
+  const contentAirportLabels = travelContent
+    ? airportCardLabels(travelContent.keyFacts.nearestAirports)
+    : []
   const contentAirportCards = travelContent
     ? travelContent.keyFacts.nearestAirports.map((airport, index) =>
-        contentAirportCard(airport, index)
+        contentAirportCard(airport, contentAirportLabels[index] ?? "Airport")
       )
     : []
   const contentTransit = travelContent ? contentTransitCards(travelContent) : []

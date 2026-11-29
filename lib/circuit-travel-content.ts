@@ -25,7 +25,7 @@ const airportSchema = z.object({
     .optional(),
   distance: z.string().min(1).nullable(),
   note: z.string().min(1).nullable().optional(),
-  distanceSource: z.enum(["editorial", "stored", "pending"]),
+  distanceSource: z.enum(["editorial", "stored", "pending", "official"]),
   overridesStoredDistance: z.boolean().optional()
 })
 
