@@ -93,9 +93,9 @@ export default function middleware(req: NextRequest, event: NextFetchEvent) {
   // catch-all in next.config cannot outrun the 301s above on Vercel.
   const { pathname } = req.nextUrl
   if (pathname.length > 1 && pathname.endsWith("/")) {
-    const url = req.nextUrl.clone()
-    url.pathname = pathname.replace(/\/+$/, "")
-    return NextResponse.redirect(url, 308)
+    const dest = new URL(req.url)
+    dest.pathname = pathname.replace(/\/+$/, "")
+    return NextResponse.redirect(dest, 308)
   }
 
   if (
