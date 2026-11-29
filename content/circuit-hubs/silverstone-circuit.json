@@ -9,7 +9,7 @@
       {
         "name": "London Luton",
         "code": "LTN",
-        "distance": "about 68 km",
+        "distance": "68 km",
         "note": "(42 miles) from the circuit. Take a car, or the train to Milton Keynes and then the station bus.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -17,7 +17,7 @@
       {
         "name": "Birmingham",
         "code": "BHX",
-        "distance": "about 88 km",
+        "distance": "88 km",
         "note": "(55 miles) from the circuit. Take a car.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -65,11 +65,11 @@
           "items": [
             {
               "label": "London Luton (LTN)",
-              "text": "about 68 km (42 miles) from the circuit. Take a car, or the train to Milton Keynes and then the station bus."
+              "text": "68 km (42 miles) from the circuit. Take a car, or the train to Milton Keynes and then the station bus."
             },
             {
               "label": "Birmingham (BHX)",
-              "text": "about 88 km (55 miles) from the circuit. Take a car."
+              "text": "88 km (55 miles) from the circuit. Take a car."
             }
           ],
           "body": null,

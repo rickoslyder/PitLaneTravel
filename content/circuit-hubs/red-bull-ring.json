@@ -10,7 +10,7 @@
       {
         "name": "Graz Airport",
         "code": "GRZ",
-        "distance": "about 88 km",
+        "distance": "88 km",
         "note": "Take a car, or the train via Graz to Knittelfeld and then the free shuttle.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -47,7 +47,7 @@
           "items": [
             {
               "label": "Graz Airport (GRZ)",
-              "text": "about 88 km from the circuit. Take a car, or the train via Graz to Knittelfeld and then the free shuttle."
+              "text": "88 km from the circuit. Take a car, or the train via Graz to Knittelfeld and then the free shuttle."
             }
           ],
           "body": null,

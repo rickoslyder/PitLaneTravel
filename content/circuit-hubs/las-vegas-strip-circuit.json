@@ -8,7 +8,7 @@
       {
         "name": "Harry Reid International",
         "code": "LAS",
-        "distance": "about 5 km",
+        "distance": "5 km",
         "note": "Take a taxi or rideshare, and allow much longer for race-week road closures.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -45,7 +45,7 @@
           "items": [
             {
               "label": "Harry Reid International (LAS)",
-              "text": "about 5 km from the circuit. Take a taxi or rideshare, and allow much longer for race-week road closures."
+              "text": "5 km from the circuit. Take a taxi or rideshare, and allow much longer for race-week road closures."
             }
           ],
           "body": null,

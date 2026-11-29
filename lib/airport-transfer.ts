@@ -255,8 +255,8 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       airportCode: "XRY",
       latitude: 36.7503641,
       longitude: -6.0662865,
-      distanceKm: 9,
-      transferTime: "About 23 minutes by road",
+      distanceKm: 18,
+      transferTime: null,
       transferMode: "By taxi or car",
       sourceUrl: JEREZ_SOURCE
     },
@@ -265,8 +265,8 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       airportCode: "SVQ",
       latitude: 37.42383,
       longitude: -5.90022,
-      distanceKm: 100,
-      transferTime: "About 1 hour 15 minutes by road",
+      distanceKm: 95,
+      transferTime: null,
       transferMode: "Hire a car and take the AP-4",
       sourceUrl: JEREZ_SOURCE
     }

@@ -10,7 +10,7 @@
       {
         "name": "Austin-Bergstrom International",
         "code": "AUS",
-        "distance": "about 16 km",
+        "distance": "16 km",
         "note": "(10 miles) from the circuit. Take a car, taxi or rideshare. Rideshare drop-off is via McAngus Rd.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -46,7 +46,7 @@
           "items": [
             {
               "label": "Austin-Bergstrom International (AUS)",
-              "text": "about 16 km (10 miles) from the circuit. Take a car, taxi or rideshare. Rideshare drop-off is via McAngus Rd."
+              "text": "16 km (10 miles) from the circuit. Take a car, taxi or rideshare. Rideshare drop-off is via McAngus Rd."
             }
           ],
           "body": null,

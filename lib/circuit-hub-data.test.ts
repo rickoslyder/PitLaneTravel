@@ -236,7 +236,7 @@ describe("circuit hub with data", () => {
     expect(html).toContain('href="/races/abu-dhabi-grand-prix-2027-f1-2027"')
     expect(html).toMatch(/checked \d{1,2} \w+ 2026/)
     expect(hub.keyFacts[3].text).toBe(
-      "Zayed International, Abu Dhabi (AUH), around 10 minutes by taxi, according to the circuit"
+      "Zayed International, Abu Dhabi (AUH), 10 minutes by taxi, according to the circuit"
     )
   })
 
@@ -933,7 +933,7 @@ describe("published travel content on circuit hubs", () => {
     ).toBe(true)
   })
 
-  it("shows the draft Jerez distances, not the old 18 km or 95 km figures", () => {
+  it("shows the official Jerez distances as 18 km and 95 km", () => {
     const { hub, html } = render(
       input({
         circuit: circuit({ name: "Circuito de Jerez - Ángel Nieto" }),
@@ -942,9 +942,13 @@ describe("published travel content on circuit hubs", () => {
       })
     )
     const packed = JSON.stringify(hub.travel?.keyFacts.nearestAirports)
+    expect(packed).toMatch(/\b18 km\b/)
+    expect(packed).toMatch(/\b95 km\b/)
     expect(packed).not.toMatch(/about 9 km/)
-    expect(packed).not.toMatch(/\b18 km\b/)
-    expect(packed).not.toMatch(/\b95 km\b/)
+    expect(packed).not.toMatch(/about 18 km/)
+    expect(packed).not.toMatch(/about 95 km/)
+    expect(html).toContain("18 km")
+    expect(html).toContain("95 km")
     expect(html).toContain("AP-4")
     expect(html).not.toContain("A4 and A-382")
   })
@@ -988,11 +992,11 @@ describe("published travel content on circuit hubs", () => {
     )
     const airports = hub.travel!.keyFacts.nearestAirports
     const byCode = Object.fromEntries(airports.map(row => [row.code, row]))
-    expect(byCode.SHA?.distance).toBe("about 20 km")
+    expect(byCode.SHA?.distance).toBe("20 km")
     expect(byCode.PVG?.distance).toBeNull()
     expect(byCode.WUX?.distance).toBe("77 km")
     expect(byCode.NTG?.distance).toBe("85 km")
-    expect(html).toContain("about 20 km")
+    expect(html).toContain("20 km")
     expect(html).not.toContain("about 70 km")
     expect(html).toContain("77 km")
     expect(html).not.toMatch(/\b19 km\b/)
@@ -1043,7 +1047,7 @@ describe("published travel content on circuit hubs", () => {
       "SBM"
     ])
     expect(hub.airports[0]?.distance).toBeNull()
-    expect(hub.airports[3]?.distance).toBe("about 10 minutes")
+    expect(hub.airports[3]?.distance).toBe("10 minutes")
     const fact = hub.keyFacts.find(
       entry => entry.term === "Airport" || entry.term === "Nearest airport"
     )

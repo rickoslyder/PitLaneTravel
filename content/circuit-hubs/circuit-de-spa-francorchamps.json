@@ -10,7 +10,7 @@
       {
         "name": "Liège Airport",
         "code": "LGG",
-        "distance": "about 50 km",
+        "distance": "50 km",
         "note": "Take a car or taxi, or the train to Liège-Guillemins and then the City Shuttle.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -18,7 +18,7 @@
       {
         "name": "Brussels Airport",
         "code": "BRU",
-        "distance": "about 140 km",
+        "distance": "140 km",
         "note": "Take the train to Brussels-Midi, then the City Shuttle.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -68,11 +68,11 @@
           "items": [
             {
               "label": "Liège Airport (LGG)",
-              "text": "about 50 km from the circuit. Take a car or taxi, or the train to Liège-Guillemins and then the City Shuttle."
+              "text": "50 km from the circuit. Take a car or taxi, or the train to Liège-Guillemins and then the City Shuttle."
             },
             {
               "label": "Brussels Airport (BRU)",
-              "text": "about 140 km from the circuit. Take the train to Brussels-Midi, then the City Shuttle."
+              "text": "140 km from the circuit. Take the train to Brussels-Midi, then the City Shuttle."
             }
           ],
           "body": null,

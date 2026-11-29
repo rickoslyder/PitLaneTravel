@@ -33,7 +33,7 @@
       {
         "name": "Sheboygan County Memorial",
         "code": "SBM",
-        "distance": "about 10 minutes",
+        "distance": "10 minutes",
         "note": "away, for private jets and small aircraft.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -85,7 +85,7 @@
             },
             {
               "label": "Sheboygan County Memorial (SBM)",
-              "text": "about 10 minutes away, for private jets and small aircraft."
+              "text": "10 minutes away, for private jets and small aircraft."
             }
           ],
           "body": null,

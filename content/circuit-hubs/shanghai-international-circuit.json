@@ -12,7 +12,7 @@
       {
         "name": "Shanghai Hongqiao International",
         "code": "SHA",
-        "distance": "about 20 km",
+        "distance": "20 km",
         "note": "Take a taxi or ride-hailing car, or the Metro (Line 2 or 10), then change to Line 11 for Shanghai Circuit station.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -57,7 +57,7 @@
           "items": [
             {
               "label": "Shanghai Hongqiao International (SHA)",
-              "text": "about 20 km from the circuit. Take a taxi or ride-hailing car, or the Metro (Line 2 or 10), then change to Line 11 for Shanghai Circuit station."
+              "text": "20 km from the circuit. Take a taxi or ride-hailing car, or the Metro (Line 2 or 10), then change to Line 11 for Shanghai Circuit station."
             },
             {
               "label": "Shanghai Pudong International (PVG)",

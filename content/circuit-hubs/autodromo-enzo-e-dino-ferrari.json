@@ -17,7 +17,7 @@
       {
         "name": "Forlì Airport",
         "code": "FRL",
-        "distance": "around 40 minutes by road",
+        "distance": "40 minutes by road",
         "note": "You can also take the train from Forlì to Imola.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -71,11 +71,11 @@
             },
             {
               "label": "Forlì Airport (FRL)",
-              "text": "around 40 minutes by road. You can also take the train from Forlì to Imola."
+              "text": "40 minutes by road. You can also take the train from Forlì to Imola."
             },
             {
               "label": "Federico Fellini Airport, Rimini (RMI)",
-              "text": "around 1 hour by road. You can also take the train from Rimini to Imola."
+              "text": "1 hour by road. You can also take the train from Rimini to Imola."
             }
           ],
           "body": null,

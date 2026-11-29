@@ -9,7 +9,7 @@
       {
         "name": "Heydar Aliyev International",
         "code": "GYD",
-        "distance": "about 23.7 km",
+        "distance": "23.7 km",
         "note": "Take the Aero Express bus, which runs 24/7 between the airport and the city centre, to 28 May / Koroğlu metro. Then take the metro to Icheri Sheher or Sahil. Taxis are also available.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -48,7 +48,7 @@
           "items": [
             {
               "label": "Heydar Aliyev International (GYD)",
-              "text": "about 23.7 km from the circuit. Take the Aero Express bus, which runs 24/7 between the airport and the city centre, to 28 May / Koroğlu metro. Then take the metro to Icheri Sheher or Sahil. Taxis are also available."
+              "text": "23.7 km from the circuit. Take the Aero Express bus, which runs 24/7 between the airport and the city centre, to 28 May / Koroğlu metro. Then take the metro to Icheri Sheher or Sahil. Taxis are also available."
             }
           ],
           "body": "Allow extra time on race days.",

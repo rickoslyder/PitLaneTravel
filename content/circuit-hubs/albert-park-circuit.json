@@ -8,7 +8,7 @@
       {
         "name": "Melbourne Airport",
         "code": "MEL",
-        "distance": "about 29 km",
+        "distance": "29 km",
         "note": "Take SkyBus Express to Southern Cross Station, then the Spencer Street express tram to Gates 1 and 2.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -16,7 +16,7 @@
       {
         "name": "Avalon Airport",
         "code": "AVV",
-        "distance": "about 59 km",
+        "distance": "59 km",
         "note": "Take SkyBus Avalon City Express to central Melbourne.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -61,11 +61,11 @@
           "items": [
             {
               "label": "Melbourne Airport (MEL)",
-              "text": "about 29 km from the circuit. Take SkyBus Express to Southern Cross Station, then the Spencer Street express tram to Gates 1 and 2."
+              "text": "29 km from the circuit. Take SkyBus Express to Southern Cross Station, then the Spencer Street express tram to Gates 1 and 2."
             },
             {
               "label": "Avalon Airport (AVV)",
-              "text": "about 59 km from the circuit. Take SkyBus Avalon City Express to central Melbourne."
+              "text": "59 km from the circuit. Take SkyBus Avalon City Express to central Melbourne."
             }
           ],
           "body": "Allow extra time on race days.",

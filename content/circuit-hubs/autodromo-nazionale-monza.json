@@ -25,7 +25,7 @@
       {
         "name": "Milan Malpensa",
         "code": "MXP",
-        "distance": "about 50 km",
+        "distance": "50 km",
         "note": "Take the Malpensa Express to Milano Cadorna, then continue to Monza, or the Alimonza minibus.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -78,7 +78,7 @@
             },
             {
               "label": "Milan Malpensa (MXP)",
-              "text": "about 50 km from the circuit. Take the Malpensa Express to Milano Cadorna, then continue to Monza, or the Alimonza minibus."
+              "text": "50 km from the circuit. Take the Malpensa Express to Milano Cadorna, then continue to Monza, or the Alimonza minibus."
             }
           ],
           "body": null,

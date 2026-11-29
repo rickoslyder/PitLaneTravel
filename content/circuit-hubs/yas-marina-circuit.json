@@ -9,7 +9,7 @@
       {
         "name": "Zayed International, Abu Dhabi",
         "code": "AUH",
-        "distance": "around 10 minutes by taxi, according to the circuit",
+        "distance": "10 minutes by taxi, according to the circuit",
         "note": null,
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -41,7 +41,7 @@
           "items": [
             {
               "label": "Zayed International, Abu Dhabi (AUH)",
-              "text": "around 10 minutes by taxi, according to the circuit."
+              "text": "10 minutes by taxi, according to the circuit."
             }
           ],
           "body": null,

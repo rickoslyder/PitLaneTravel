@@ -3,24 +3,25 @@
   "sources": [
     "https://www.jerez.es/motogp/lanzadera-bus",
     "https://circuitodejerez.com/motogp-2026/",
-    "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/nota_prensa/2026/20260424_26_Gran_Premio_Trafico_Vigilancia_ED04.pdf"
+    "https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/nota_prensa/2026/20260424_26_Gran_Premio_Trafico_Vigilancia_ED04.pdf",
+    "https://secure.worldsbk.com/en/event/JER/2026"
   ],
   "keyFacts": {
     "nearestAirports": [
       {
         "name": "Jerez Airport",
         "code": "XRY",
-        "distance": null,
+        "distance": "18 km",
         "note": "by taxi or car.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Seville Airport",
         "code": "SVQ",
-        "distance": null,
+        "distance": "95 km",
         "note": "Hire a car and take the AP-4.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
@@ -58,11 +59,11 @@
           "items": [
             {
               "label": "Jerez Airport (XRY)",
-              "text": "by taxi or car."
+              "text": "18 km to the circuit. By taxi or car."
             },
             {
               "label": "Seville Airport (SVQ)",
-              "text": "Hire a car and take the AP-4."
+              "text": "95 km to the circuit. Hire a car and take the AP-4."
             },
             {
               "label": "Málaga Airport (AGP)",

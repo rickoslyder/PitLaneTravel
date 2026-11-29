@@ -87,30 +87,34 @@ describe("circuit travel content loader", () => {
     expect(bike?.body).toMatch(/Check the 2027 rules before you ride/)
   })
 
-  it("omits unofficial Jerez distances and will not take stored figures alongside them", () => {
+  it("uses the official Jerez distances and will not show about 9 km or 100 km beside them", () => {
     const content = getCircuitTravelContent("circuito-de-jerez-angel-nieto")!
     const xry = content.keyFacts.nearestAirports.find(row => row.code === "XRY")
     const svq = content.keyFacts.nearestAirports.find(row => row.code === "SVQ")
-    expect(xry?.distance).toBeNull()
+    expect(xry?.distance).toBe("18 km")
     expect(xry?.overridesStoredDistance).toBe(true)
-    expect(svq?.distance).toBeNull()
+    expect(svq?.distance).toBe("95 km")
     expect(svq?.overridesStoredDistance).toBe(true)
+    expect(content.sources).toContain(
+      "https://secure.worldsbk.com/en/event/JER/2026"
+    )
 
     const merged = applyStoredAirports(content, [
-      { name: "Jerez Airport", code: "XRY", distance: "18 km" },
-      { name: "Seville Airport", code: "SVQ", distance: "95 km" }
+      { name: "Jerez Airport", code: "XRY", distance: "9 km" },
+      { name: "Seville Airport", code: "SVQ", distance: "100 km" }
     ])
     const packed = JSON.stringify(merged.keyFacts.nearestAirports)
-    expect(packed).not.toMatch(/\b18 km\b/)
-    expect(packed).not.toMatch(/\b95 km\b/)
+    expect(packed).toMatch(/\b18 km\b/)
+    expect(packed).toMatch(/\b95 km\b/)
     expect(packed).not.toMatch(/about 9 km/)
+    expect(packed).not.toMatch(/\b100 km\b/)
   })
 
   it("uses the official Shanghai Hongqiao distance and never shows stored 19 km or 40 km beside them", () => {
     const content = getCircuitTravelContent("shanghai-international-circuit")!
     const sha = content.keyFacts.nearestAirports.find(row => row.code === "SHA")
     const pvg = content.keyFacts.nearestAirports.find(row => row.code === "PVG")
-    expect(sha?.distance).toBe("about 20 km")
+    expect(sha?.distance).toBe("20 km")
     expect(sha?.overridesStoredDistance).toBe(true)
     expect(pvg?.distance).toBeNull()
     expect(pvg?.overridesStoredDistance).toBe(true)
@@ -140,7 +144,7 @@ describe("circuit travel content loader", () => {
     const airports = Object.fromEntries(
       merged.keyFacts.nearestAirports.map(row => [row.code, row])
     )
-    expect(airports.SHA?.distance).toBe("about 20 km")
+    expect(airports.SHA?.distance).toBe("20 km")
     expect(airports.PVG?.distance).toBeNull()
     expect(airports.WUX?.distance).toBe("77 km")
     expect(airports.NTG?.distance).toBe("85 km")
