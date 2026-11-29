@@ -43,6 +43,17 @@ export const fontScale: Record<string, FontSize> = {
   "9xl": typeScale.h1
 }
 
+/**
+ * One display size, used only by the home page hero over its photograph:
+ * 36px on phones growing to 72px on wide screens. Not part of the six.
+ */
+export const displayScale = {
+  display: [
+    "clamp(2.25rem, 1rem + 4.2vw, 4.5rem)",
+    { lineHeight: "1.05", letterSpacing: "-0.03em" }
+  ]
+} as const satisfies Record<string, FontSize>
+
 /** The three container widths. */
 export const containerWidths = {
   /** Page frame: header, footer, grids. */

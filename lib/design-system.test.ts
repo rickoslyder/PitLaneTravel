@@ -70,10 +70,17 @@ describe("design system", () => {
     }
   })
 
+  it("keeps the display size to the home hero", () => {
+    const users = publicSources.filter(file =>
+      /\btext-display\b/.test(read(file))
+    )
+    expect(users).toEqual(["components/landing/hero.tsx"])
+  })
+
   it("has three container widths", () => {
     expect(Object.keys(containerWidths)).toEqual(["page", "reading", "measure"])
     const config = read("tailwind.config.ts")
-    expect(config).toContain("fontSize: fontScale")
+    expect(config).toContain("fontSize: { ...fontScale, ...displayScale }")
     expect(config).toContain('"screen-2xl": containerWidths.page')
   })
 
@@ -108,7 +115,11 @@ describe("design system", () => {
       const tags = read(file).match(/<(?:motion\.)?h1\b[^>]*>/g) ?? []
       for (const tag of tags) {
         headings += 1
-        expect(tag, file).toMatch(/className="[^"]*\btext-h1\b/)
+        const size =
+          file === "components/landing/hero.tsx"
+            ? /className="[^"]*\btext-display\b/
+            : /className="[^"]*\btext-h1\b/
+        expect(tag, file).toMatch(size)
         expect(tag, file).toMatch(/className="[^"]*\bfont-bold\b/)
         expect(tag, file).not.toMatch(override)
       }

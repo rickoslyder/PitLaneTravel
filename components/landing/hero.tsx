@@ -153,7 +153,7 @@ export const HeroSection = ({
       </div>
 
       <div className="mb-1 sm:mb-6">
-        <h1 className="text-h1 font-bold text-white drop-shadow-2xl [text-shadow:_0_4px_24px_rgba(0,0,0,0.3)]">
+        <h1 className="text-display font-bold text-white drop-shadow-2xl [text-shadow:_0_4px_24px_rgba(0,0,0,0.3)]">
           Monaco. Le Mans. The Indy 500.
           <br />
           <span className="text-white drop-shadow-lg [text-shadow:_0_2px_10px_rgba(0,0,0,0.5)]">

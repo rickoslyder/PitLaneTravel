@@ -6,7 +6,11 @@ Configures Tailwind CSS for the app.
 
 import type { Config } from "tailwindcss"
 import { globalContent } from "./config/tailwind-content"
-import { containerWidths, fontScale } from "./config/design-tokens"
+import {
+  containerWidths,
+  displayScale,
+  fontScale
+} from "./config/design-tokens"
 
 const config = {
   darkMode: ["class"],
@@ -24,7 +28,7 @@ const config = {
     },
     // Six text sizes site-wide. Every Tailwind size key maps onto one of
     // them, so existing classes snap to the scale. See config/design-tokens.ts.
-    fontSize: fontScale,
+    fontSize: { ...fontScale, ...displayScale },
     extend: {
       maxWidth: {
         // Three container widths. Wider keys snap to `page`, the mid keys
