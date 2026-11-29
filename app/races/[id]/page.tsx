@@ -19,6 +19,7 @@ import { RaceHeroIsland } from "@/components/races/race-hero-island"
 import { RaceTrail } from "@/components/races/race-trail"
 import { raceDetailTrail } from "@/lib/race-trail"
 import LocalAttractions from "@/components/races/LocalAttractions"
+import { withAttractionDetails } from "@/lib/attraction-details"
 import { RaceWithDetails } from "@/types/race"
 import { getRaceHistoryAction } from "@/actions/db/race-history-actions"
 import { getReviewsAction } from "@/actions/db/community-actions"
@@ -317,7 +318,10 @@ async function RaceDetailsLoaded({
             created_at: location.createdAt.toISOString(),
             updated_at: location.updatedAt.toISOString()
           })),
-          local_attractions: circuitData.local_attractions?.map(attraction => ({
+          local_attractions: withAttractionDetails(
+            circuitData.name,
+            circuitData.local_attractions
+          ).map(attraction => ({
             id: attraction.id,
             circuit_id: attraction.circuitId,
             name: attraction.name,
@@ -338,6 +342,7 @@ async function RaceDetailsLoaded({
             price_range: attraction.price_range || null,
             f1_relevance: attraction.f1_relevance || null,
             peak_times: attraction.peak_times || null,
+            details: attraction.details,
             created_at: attraction.createdAt.toISOString(),
             updated_at: attraction.updatedAt.toISOString()
           })),
