@@ -23,6 +23,9 @@ const polyfillModule = require.resolve(
 const stripBaselinePolyfillsLoader = fileURLToPath(
   new URL("./config/strip-baseline-polyfills-loader.cjs", import.meta.url)
 )
+const reactHydrationReplayLoader = fileURLToPath(
+  new URL("./config/react-hydration-replay-loader.cjs", import.meta.url)
+)
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -119,6 +122,15 @@ const nextConfig = {
       test: /[\\/]posthog-js[\\/]dist[\\/].+\.js$/,
       enforce: "pre",
       loader: stripBaselinePolyfillsLoader
+    })
+    // The React DOM client bundled with Next 15.5 can lose its place when a
+    // host element is replayed during hydration, which shows up as an
+    // intermittent hydration mismatch on long pages. The loader adds React's
+    // upstream fix and does nothing once the bundled React has it.
+    config.module.rules.push({
+      test: /[\\/]next[\\/]dist[\\/]compiled[\\/]react-dom(?:-experimental)?[\\/]cjs[\\/]react-dom-(?:client|profiling)\.(?:production|profiling|development)\.js$/,
+      enforce: "pre",
+      loader: reactHydrationReplayLoader
     })
     config.plugins ??= []
     config.plugins.push(new RacesStylesheetManifestPlugin())

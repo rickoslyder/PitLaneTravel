@@ -18,11 +18,12 @@ const PACKAGE_ANCHORS = new Set(
 describe("circuit travel content loader", () => {
   const slugs = listCircuitTravelContentSlugs()
 
-  it("publishes all 44 circuit hubs as structured content, not notes files", () => {
-    expect(slugs).toHaveLength(44)
+  it("publishes all 45 circuit hubs as structured content, not notes files", () => {
+    expect(slugs).toHaveLength(45)
     expect(slugs).toContain("tempelhof-airport-street-circuit")
     expect(slugs).toContain("shanghai-international-circuit")
     expect(slugs).toContain("autodromo-internacional-do-algarve")
+    expect(slugs).toContain("kansas-speedway")
   })
 
   it("returns key facts, the three sections, image slots and https sources for every slug", () => {
@@ -191,6 +192,35 @@ describe("circuit travel content loader", () => {
       getCircuitTravelContent("autodromo-internazionale-del-mugello")
     )
     expect(mugello).not.toMatch(/shuttle/i)
+  })
+
+  it("lists Kansas Speedway without a packages link, round number or companion series", () => {
+    const kansas = getCircuitTravelContent("kansas-speedway")!
+    expect(kansas.packagesHref).toBeUndefined()
+    const text = JSON.stringify(kansas)
+    expect(text).not.toMatch(/\/packages/)
+    expect(text).not.toMatch(/\bRound \d/)
+    expect(
+      kansas.keyFacts.nearestAirports.some(airport => airport.code === "MCI")
+    ).toBe(true)
+    expect(kansas.keyFacts.stayAreas.map(area => area.name)).toEqual([
+      "Village West and Legends (Kansas City, KS)",
+      "Downtown Kansas City, Kansas",
+      "Downtown Kansas City, Missouri (Power & Light)"
+    ])
+  })
+
+  it("includes Zwickau in the Sachsenring stay areas", () => {
+    const sachsenring = getCircuitTravelContent("sachsenring")!
+    expect(sachsenring.keyFacts.stayAreas.map(area => area.name)).toEqual([
+      "Hohenstein-Ernstthal",
+      "Chemnitz",
+      "Zwickau"
+    ])
+    expect(sachsenring.keyFacts.stayAreas[2]?.summary).toMatch(/about 21 km/)
+    expect(sachsenring.sources).toContain(
+      "https://www.sachsenring.de/sachsenring-inside/der-sachsenring/pensionen-hotels/"
+    )
   })
 })
 

@@ -31,10 +31,20 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false)
   const isScrolledRef = useRef(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
+  // The server renders the header before Clerk loads, so <SignedOut> and
+  // <SignedIn> are empty in the HTML. On a warm load Clerk can finish loading
+  // while React is still hydrating a long page, and the auth buttons would
+  // then appear mid-hydration and fail to match the HTML (minified React error 418).
+  // Rendering them only after mount keeps hydration identical to the server.
+  const [hasMounted, setHasMounted] = useState(false)
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen)
   }
+
+  useEffect(() => {
+    setHasMounted(true)
+  }, [])
 
   useEffect(() => {
     if (!isMenuOpen) return
@@ -144,45 +154,49 @@ export default function Header() {
         <div className="flex h-9 items-center gap-2 lg:gap-4">
           <ThemeSwitcher />
 
-          <SignedOut>
-            <div className="hidden lg:block">
-              <SignInButton>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="text-sm lg:text-base"
-                >
-                  Login
-                </Button>
-              </SignInButton>
-            </div>
+          {hasMounted && (
+            <>
+              <SignedOut>
+                <div className="hidden lg:block">
+                  <SignInButton>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="text-sm lg:text-base"
+                    >
+                      Login
+                    </Button>
+                  </SignInButton>
+                </div>
 
-            <SignUpButton>
-              <Button
-                className="bg-foreground text-background hover:bg-foreground/90 hover:text-background whitespace-nowrap text-sm lg:text-base"
-                size="sm"
-              >
-                Sign Up
-              </Button>
-            </SignUpButton>
-          </SignedOut>
+                <SignUpButton>
+                  <Button
+                    className="bg-foreground text-background hover:bg-foreground/90 hover:text-background whitespace-nowrap text-sm lg:text-base"
+                    size="sm"
+                  >
+                    Sign Up
+                  </Button>
+                </SignUpButton>
+              </SignedOut>
 
-          <SignedIn>
-            <UserButton>
-              <UserButton.MenuItems>
-                <UserButton.Link
-                  label="My Trips"
-                  href="/trips"
-                  labelIcon={<Calendar className="size-4" />}
-                />
-                <UserButton.Link
-                  label="Trip Budget"
-                  href="/budget"
-                  labelIcon={<Wallet className="size-4" />}
-                />
-              </UserButton.MenuItems>
-            </UserButton>
-          </SignedIn>
+              <SignedIn>
+                <UserButton>
+                  <UserButton.MenuItems>
+                    <UserButton.Link
+                      label="My Trips"
+                      href="/trips"
+                      labelIcon={<Calendar className="size-4" />}
+                    />
+                    <UserButton.Link
+                      label="Trip Budget"
+                      href="/budget"
+                      labelIcon={<Wallet className="size-4" />}
+                    />
+                  </UserButton.MenuItems>
+                </UserButton>
+              </SignedIn>
+            </>
+          )}
 
           <div className="lg:hidden">
             <Button
