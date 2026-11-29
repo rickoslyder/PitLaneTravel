@@ -27,6 +27,22 @@ export function racesDeferredStylesheetNoscriptHtml(href: string): string {
   return `<link rel="stylesheet" href="${href}">`
 }
 
+/**
+ * Inline head script: attach deferred /races stylesheets to the document
+ * as raw DOM nodes during parse. A React <link rel="stylesheet"> in the
+ * head was duplicated during hydration (two media=print copies) and
+ * showed up as a text/HTML mismatch.
+ */
+export function racesInsertDeferredStylesheetsScript(hrefs: string[]): string {
+  const safe = hrefs.filter(
+    href =>
+      href.startsWith("/_next/static/css/") &&
+      !href.includes('"') &&
+      !href.includes("<") &&
+      !href.includes(">")
+  )
+  return `(function(){var hrefs=${JSON.stringify(safe)};for(var i=0;i<hrefs.length;i++){var href=hrefs[i];if(document.querySelector('link[data-races-defer][href="'+href+'"]'))continue;var l=document.createElement("link");l.rel="stylesheet";l.href=href;l.media="print";l.setAttribute("data-races-defer","");document.head.appendChild(l)}})();`
+}
 function armDeferredStylesheet(link: HTMLLinkElement): void {
   if (link.getAttribute("data-races-defer") === null) return
   if (link.getAttribute("data-races-armed") === "1") return

@@ -27,7 +27,10 @@ import {
   shouldDeferInterFont
 } from "@/lib/defer-inter-font"
 import { loadRacesStylesheetManifest } from "@/lib/races-stylesheet-manifest"
-import { racesDeferredStylesheetHrefs } from "@/lib/races-deferred-stylesheets"
+import {
+  racesDeferredStylesheetHrefs,
+  racesInsertDeferredStylesheetsScript
+} from "@/lib/races-deferred-stylesheets"
 import { getAuthedUserId } from "@/lib/auth"
 import { ClerkProvider } from "@clerk/nextjs"
 import type { Metadata } from "next"
@@ -167,15 +170,15 @@ export default async function RootLayout({
                 }}
               />
             ) : null}
-            {deferredStylesheets.map(href => (
-              <link
-                key={href}
-                rel="stylesheet"
-                href={href}
-                media="print"
-                data-races-defer=""
+            {deferredStylesheets.length ? (
+              <script
+                id="races-deferred-stylesheets"
+                dangerouslySetInnerHTML={{
+                  __html:
+                    racesInsertDeferredStylesheetsScript(deferredStylesheets)
+                }}
               />
-            ))}
+            ) : null}
           </head>
         ) : null}
         <body

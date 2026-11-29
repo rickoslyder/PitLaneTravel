@@ -9,6 +9,7 @@ import { racesCriticalCss } from "@/lib/races-critical-css"
 import { buildRacesCriticalCss } from "@/lib/races-critical-css-build"
 import {
   racesDeferredStylesheetNoscriptHtml,
+  racesInsertDeferredStylesheetsScript,
   promoteRacesDeferredStylesheets
 } from "@/lib/races-deferred-stylesheets"
 
@@ -78,8 +79,10 @@ describe("races critical css", () => {
     expect(read("app/races/page.tsx")).toContain("RacesCriticalCss")
     expect(read("app/races/page.tsx")).not.toContain("global-styles")
     expect(read("app/layout.tsx")).toContain("racesDeferredStylesheetHrefs")
-    expect(read("app/layout.tsx")).toContain('data-races-defer=""')
-    expect(read("app/layout.tsx")).toContain('media="print"')
+    expect(read("app/layout.tsx")).toContain(
+      "racesInsertDeferredStylesheetsScript"
+    )
+    expect(read("app/layout.tsx")).toContain("races-deferred-stylesheets")
     expect(read("app/layout.tsx")).not.toContain("<noscript")
     expect(read("app/layout.tsx")).toContain("<head>")
     expect(read("components/races/races-critical-css.tsx")).toContain(
@@ -141,6 +144,70 @@ describe("races critical css", () => {
     expect(markup).toBe(
       '<noscript><link rel="stylesheet" href="/_next/static/css/test.css"></noscript>'
     )
+  })
+
+  it("inserts each deferred stylesheet once as a raw head link", () => {
+    const href = "/_next/static/css/app.css"
+    const script = racesInsertDeferredStylesheetsScript([
+      href,
+      "https://evil.example/x.css",
+      '/_next/static/css/bad.css">'
+    ])
+    expect(script).toContain(href)
+    expect(script).not.toContain("evil.example")
+    expect(script).not.toContain("bad.css")
+
+    const links: {
+      href: string
+      media: string
+      rel: string
+      defer: boolean
+    }[] = []
+    const doc = {
+      querySelector(sel: string) {
+        const match = /href="([^"]+)"/.exec(sel)
+        if (!match) return null
+        return links.find(l => l.href === match[1]) ?? null
+      },
+      createElement(tag: string) {
+        if (tag !== "link") throw new Error(tag)
+        const link = {
+          rel: "",
+          href: "",
+          media: "",
+          attrs: {} as Record<string, string>,
+          setAttribute(name: string, value: string) {
+            this.attrs[name] = value
+          }
+        }
+        return link
+      },
+      head: {
+        appendChild(link: {
+          rel: string
+          href: string
+          media: string
+          attrs: Record<string, string>
+        }) {
+          links.push({
+            href: link.href,
+            media: link.media,
+            rel: link.rel,
+            defer: Object.prototype.hasOwnProperty.call(
+              link.attrs,
+              "data-races-defer"
+            )
+          })
+          return link
+        }
+      }
+    }
+    const run = new Function("document", script)
+    run(doc)
+    run(doc)
+    expect(links).toEqual([
+      { href, media: "print", rel: "stylesheet", defer: true }
+    ])
   })
 
   it("promotes only deferred stylesheets and leaves Next precedence links alone", () => {
