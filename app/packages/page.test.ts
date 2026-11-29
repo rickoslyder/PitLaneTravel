@@ -46,3 +46,35 @@ describe("packages page metadata", () => {
     expect(component).toMatch(/<h2[^>]*\bid=\{id\}[^>]*\bscroll-mt-24/)
   })
 })
+
+describe("packages option C (compact mobile)", () => {
+  const page = readFileSync(
+    path.join(process.cwd(), "app/packages/page.tsx"),
+    "utf8"
+  )
+  const options = readFileSync(
+    path.join(process.cwd(), "components/packages/more-package-options.tsx"),
+    "utf8"
+  )
+
+  it("keeps the long methodology on desktop and a shorter price line on mobile", () => {
+    expect(page).toMatch(/className="hidden md:block"/)
+    expect(page).toContain("For each race we list the lowest F1 Experiences")
+    expect(page).toMatch(/className="md:hidden"/)
+    expect(page).toContain("Prices are the &quot;from&quot; figure")
+  })
+
+  it("scrolls the jump row on mobile and wraps it from the md breakpoint", () => {
+    expect(page).toContain("overflow-x-auto")
+    expect(page).toContain("md:flex-wrap")
+    expect(page).toContain("md:overflow-visible")
+  })
+
+  it("uses a real More options control and leaves hidden cards in the markup", () => {
+    expect(options).toContain("aria-expanded")
+    expect(options).toContain("aria-controls")
+    expect(options).toContain("More options")
+    expect(options).toContain("{children}")
+    expect(options).toContain("hidden space-y-6 md:block")
+  })
+})
