@@ -255,7 +255,8 @@ test.describe("prepared geographic locators", () => {
     const before = await figure.boundingBox()
     expect(before).toBeTruthy()
 
-    // The table comes straight after the intro, inside the first phone screen.
+    // Filters and the result count sit between the intro and the table.
+    // The table still starts inside the first phone screen.
     const table = page.getByRole("table", {
       name: "Grandstands at Yas Marina Circuit"
     })
@@ -263,11 +264,20 @@ test.describe("prepared geographic locators", () => {
       .locator("main header")
       .filter({ has: page.getByRole("heading", { level: 1 }) })
       .boundingBox()
+    const filters = page.getByRole("button", {
+      name: "Filter stands",
+      exact: true
+    })
+    const filterBox = await filters.boundingBox()
     const tableBox = await table.boundingBox()
     expect(intro).toBeTruthy()
+    expect(filterBox).toBeTruthy()
     expect(tableBox).toBeTruthy()
     expect(tableBox!.y).toBeLessThan(812)
-    expect(tableBox!.y - (intro!.y + intro!.height)).toBeLessThan(48)
+    expect(filterBox!.y).toBeGreaterThan(intro!.y + intro!.height)
+    expect(tableBox!.y).toBeGreaterThan(filterBox!.y + filterBox!.height)
+    expect(filterBox!.y - (intro!.y + intro!.height)).toBeLessThan(48)
+    expect(tableBox!.y - (filterBox!.y + filterBox!.height)).toBeLessThan(96)
     await expect(
       table.getByRole("link", { name: "Main", exact: true })
     ).toHaveAttribute("href", "#grandstand-main")
