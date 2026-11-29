@@ -52,13 +52,17 @@ export default function PackagesPage() {
       <PageIntro title={copy.packagesHeading} lede={copy.packagesLede} />
 
       <div className="max-w-reading space-y-3">
-        <p>
+        <p className="hidden md:block">
           For each race we list the lowest F1 Experiences price first, then the
           circuit&apos;s own hospitality where it shows a price, then
           hospitality on the official F1 store. Prices are the &quot;from&quot;
           price each seller showed on {PACKAGES_CHECKED_ON}, in its own
           currency. They change often, so check the seller&apos;s page before
           you book.
+        </p>
+        <p className="md:hidden">
+          Prices are the &quot;from&quot; figure each official seller showed on{" "}
+          {PACKAGES_CHECKED_ON}, in its own currency.
         </p>
         <p>
           PitLane doesn&apos;t sell these packages. Every link goes straight to
@@ -78,24 +82,30 @@ export default function PackagesPage() {
         <p className="text-muted-foreground text-small font-medium uppercase tracking-wide">
           Jump to a race
         </p>
-        <ul className="mt-3 flex flex-wrap gap-2">
-          {races.map(race => (
-            <li key={race.round}>
-              <a
-                href={`#${raceAnchor(race)}`}
-                className="hover:bg-muted inline-flex rounded-full border px-3 py-1"
-              >
-                {race.name.replace(/ Grand Prix$/, "")}
-                {race.access !== "on-sale" ? (
-                  <span className="text-muted-foreground">
-                    &nbsp;·{" "}
-                    {race.access === "deposit-only" ? "deposit" : "waitlist"}
-                  </span>
-                ) : null}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="relative mt-3">
+          <ul className="flex gap-2 overflow-x-auto pb-1 pr-8 [-ms-overflow-style:none] [scrollbar-width:none] md:flex-wrap md:overflow-visible md:pb-0 md:pr-0 [&::-webkit-scrollbar]:hidden">
+            {races.map(race => (
+              <li key={race.round} className="shrink-0">
+                <a
+                  href={`#${raceAnchor(race)}`}
+                  className="hover:bg-muted inline-flex whitespace-nowrap rounded-full border px-3 py-1"
+                >
+                  {race.name.replace(/ Grand Prix$/, "")}
+                  {race.access !== "on-sale" ? (
+                    <span className="text-muted-foreground">
+                      &nbsp;·{" "}
+                      {race.access === "deposit-only" ? "deposit" : "waitlist"}
+                    </span>
+                  ) : null}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div
+            aria-hidden
+            className="from-background pointer-events-none absolute inset-y-0 right-0 w-8 bg-gradient-to-l to-transparent md:hidden"
+          />
+        </div>
       </nav>
 
       <div className="mt-10 space-y-10">
