@@ -237,6 +237,9 @@ test.describe("public coverage honesty", () => {
       expiredBadge.getByText("Current offers", { exact: true })
     ).toHaveCount(0)
     await expect(freshness).toBeVisible()
+    // CI has intermittently caught two tab panels for a moment during load;
+    // wait until exactly one remains before measuring it.
+    await expect(tabContent).toHaveCount(1)
     await expect(tabContent).toBeVisible()
 
     const expiredBadgeBox = await expiredBadge.boundingBox()
