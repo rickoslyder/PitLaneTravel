@@ -31,7 +31,7 @@ describe("RacePhotoCredit", () => {
     expect(html).toContain("Wikimedia Commons")
     expect(html).toContain("hidden")
     expect(html).toContain("flex-col-reverse")
-    expect(html).toContain("max-w-[12rem]")
+    expect(html).toContain("max-w-[min(100%,12rem)]")
     expect(html).toContain("md:max-w-full")
     expect(html.indexOf("race-photo-credit-pill")).toBeLessThan(
       html.indexOf("race-photo-credit-details")
@@ -58,7 +58,7 @@ describe("RacePhotoCredit", () => {
     expect(licence).toBeGreaterThan(details)
     expect(commons).toBeGreaterThan(licence)
     expect(html).toContain("flex-col-reverse")
-    expect(html).toContain("max-w-[12rem]")
+    expect(html).toContain("max-w-[min(100%,12rem)]")
     expect(html).toContain("md:max-w-full")
   })
 
@@ -81,6 +81,6 @@ describe("RacePhotoCredit", () => {
     expect(css).toMatch(/font-size:\s*12px/)
     expect(css).toMatch(/line-height:\s*1rem/)
     expect(css).toMatch(/flex-direction:\s*column-reverse/)
-    expect(css).toMatch(/max-width:\s*12rem/)
+    expect(css).toMatch(/max-width:\s*min\(\s*100%\s*,\s*12rem\s*\)/)
   })
 })

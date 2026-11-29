@@ -96,7 +96,7 @@ export function RacePhotoCredit({
       <button
         type="button"
         className={cn(
-          "race-photo-credit-pill flex w-auto min-w-0 max-w-[12rem] items-center gap-1 rounded-full py-0.5 pl-2 pr-1.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:max-w-full"
+          "race-photo-credit-pill flex w-auto min-w-0 max-w-[min(100%,12rem)] items-center gap-1 rounded-full py-0.5 pl-2 pr-1.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:max-w-full"
         )}
         aria-expanded={open}
         aria-controls={detailsId}
