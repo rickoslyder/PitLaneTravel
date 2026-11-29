@@ -179,18 +179,23 @@ export function RaceDetailsPage({
     season: race.season,
     seriesSlug: race.series?.slug
   })
-  const visibleTabs = useMemo(
-    () =>
-      TAB_OPTIONS.filter(tab =>
-        isRaceTabVisible(tab.value, {
-          scheduleSessions,
-          itineraryItems: race.circuit?.local_attractions,
-          reviewCount
-        })
-      ),
-    [scheduleSessions, race.circuit?.local_attractions, reviewCount]
-  )
   const infoHasData = raceInfoTabHasData(race, history)
+  const tabVisibility = {
+    scheduleSessions,
+    itineraryItems: race.circuit?.local_attractions,
+    reviewCount,
+    infoHasData
+  }
+  const visibleTabs = useMemo(
+    () => TAB_OPTIONS.filter(tab => isRaceTabVisible(tab.value, tabVisibility)),
+    // tabVisibility fields are listed so the memo stays explicit.
+    [
+      scheduleSessions,
+      race.circuit?.local_attractions,
+      reviewCount,
+      infoHasData
+    ]
+  )
   const tabsRegionRef = useRef<HTMLDivElement>(null)
   const tabBarRef = useRef<HTMLDivElement>(null)
 
@@ -209,11 +214,7 @@ export function RaceDetailsPage({
   }, [visibleTabs])
 
   const [activeTab, setActiveTab] = useState(() =>
-    resolveRaceTab(initialTab || searchParams.get("tab"), {
-      scheduleSessions,
-      itineraryItems: race.circuit?.local_attractions,
-      reviewCount
-    })
+    resolveRaceTab(initialTab || searchParams.get("tab"), tabVisibility)
   )
   const [isScrolled, setIsScrolled] = useState(false)
   const [showScrollTop, setShowScrollTop] = useState(false)
@@ -283,7 +284,8 @@ export function RaceDetailsPage({
     const input = {
       scheduleSessions,
       itineraryItems: race.circuit?.local_attractions,
-      reviewCount
+      reviewCount,
+      infoHasData
     }
     const known = (value: string | null | undefined): value is string =>
       Boolean(value && isRaceTabVisible(value, input))
@@ -550,10 +552,15 @@ export function RaceDetailsPage({
 
           <div
             id="tab-content"
-            className={cn(
-              "relative min-w-0 touch-pan-y",
-              (activeTab !== "info" || infoHasData) && "min-h-[500px]"
-            )}
+            className="relative min-w-0 touch-pan-y"
+            style={
+              activeTab !== "info" || infoHasData
+                ? {
+                    minHeight:
+                      "max(500px, calc(100dvh - var(--site-header-height) - var(--race-tab-bar-height, 3.5rem)))"
+                  }
+                : undefined
+            }
             role="tabpanel"
             aria-label={`${activeTabOption?.label} content`}
           >

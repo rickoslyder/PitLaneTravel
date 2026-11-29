@@ -4,6 +4,8 @@ import { afterEach, describe, expect, it, vi } from "vitest"
 import {
   DEFAULT_RACE_TAB,
   GENERIC_ITINERARY_NAMES,
+  firstVisibleRaceTab,
+  isRaceTabVisible,
   isRealItineraryItem,
   itineraryTabHasData,
   replaceRaceTabQuery,
@@ -95,6 +97,27 @@ describe("resolveRaceTab", () => {
     )
     expect(resolveRaceTab("unknown", full)).toBe(DEFAULT_RACE_TAB)
     expect(resolveRaceTab(undefined, full)).toBe(DEFAULT_RACE_TAB)
+  })
+
+  it("hides an empty Information tab and falls back to Tickets, then Travel", () => {
+    const emptyInfo = { infoHasData: false }
+    expect(isRaceTabVisible("info", emptyInfo)).toBe(false)
+    expect(isRaceTabVisible("tickets", emptyInfo)).toBe(true)
+    expect(isRaceTabVisible("travel", emptyInfo)).toBe(true)
+    expect(firstVisibleRaceTab(emptyInfo)).toBe("tickets")
+    expect(resolveRaceTab("info", emptyInfo)).toBe("tickets")
+    expect(resolveRaceTab("schedule", emptyInfo)).toBe("tickets")
+    expect(resolveRaceTab(undefined, emptyInfo)).toBe("tickets")
+    expect(resolveRaceTab("tickets", emptyInfo)).toBe("tickets")
+    expect(
+      firstVisibleRaceTab({
+        infoHasData: false,
+        itineraryItems: [{ name: "Ferrari World" }]
+      })
+    ).toBe("tickets")
+    expect(isRaceTabVisible("info", { infoHasData: true })).toBe(true)
+    expect(isRaceTabVisible("info", {})).toBe(true)
+    expect(resolveRaceTab("info", { infoHasData: true })).toBe("info")
   })
 })
 

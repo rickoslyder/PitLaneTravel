@@ -76,16 +76,15 @@ describe("race tab layout wiring", () => {
 
     expect(details).toMatch(/raceInfoTabHasData/)
     expect(details).toMatch(/infoHasData/)
-    expect(details).toMatch(/--race-tab-bar-height/)
     expect(details).toMatch(/ResizeObserver/)
-    expect(details).toMatch(
-      /activeTab !== "info" \|\| infoHasData\) && "min-h-\[500px\]"/
-    )
+    expect(details).toMatch(/100dvh/)
+    expect(details).toMatch(/--race-tab-bar-height/)
     expect(details).not.toMatch(/className="relative min-h-\[500px\] min-w-0/)
 
     expect(itinerary).toMatch(/data-itinerary-sticky-chrome/)
     expect(itinerary).toMatch(/--race-tab-bar-height/)
     expect(itinerary).toMatch(/sticky z-30/)
-    expect(itinerary).toMatch(/min-h-\[500px\]/)
+    expect(itinerary).toMatch(/100dvh/)
+    expect(itinerary).toMatch(/500px/)
   })
 })

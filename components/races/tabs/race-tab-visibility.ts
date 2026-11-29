@@ -1,12 +1,21 @@
 /**
- * Visibility rules for the Schedule, Itinerary and Reviews tabs on a race
- * page. Hidden tabs stay off the tab list so filler such as placeholder
- * session labels or a "0 reviews" summary is not shown.
+ * Visibility rules for race page tabs. Hidden tabs stay off the tab list
+ * so an empty Information panel, placeholder session labels, or a
+ * "0 reviews" summary is not shown.
  */
 
 export const DEFAULT_RACE_TAB = "info"
 
-export const CORE_RACE_TABS = ["info", "tickets", "travel"] as const
+export const RACE_TAB_ORDER = [
+  "info",
+  "tickets",
+  "travel",
+  "schedule",
+  "reviews",
+  "itinerary"
+] as const
+
+export const CORE_RACE_TABS = ["tickets", "travel"] as const
 
 export const OPTIONAL_RACE_TABS = ["schedule", "reviews", "itinerary"] as const
 
@@ -90,17 +99,28 @@ export type RaceTabVisibilityInput = {
   scheduleSessions?: readonly RaceScheduleSession[] | null
   itineraryItems?: readonly RaceItineraryItem[] | null
   reviewCount?: number | null
+  infoHasData?: boolean | null
 }
 
 export function isRaceTabVisible(
   tab: string,
   input: RaceTabVisibilityInput = {}
 ): boolean {
+  if (tab === "info") return input.infoHasData !== false
   if ((CORE_RACE_TABS as readonly string[]).includes(tab)) return true
   if (tab === "schedule") return scheduleTabHasData(input.scheduleSessions)
   if (tab === "itinerary") return itineraryTabHasData(input.itineraryItems)
   if (tab === "reviews") return reviewsTabHasData(input.reviewCount)
   return false
+}
+
+export function firstVisibleRaceTab(
+  input: RaceTabVisibilityInput = {}
+): string {
+  for (const tab of RACE_TAB_ORDER) {
+    if (isRaceTabVisible(tab, input)) return tab
+  }
+  return "tickets"
 }
 
 export function resolveRaceTab(
@@ -110,7 +130,7 @@ export function resolveRaceTab(
   if (requested && isRaceTabVisible(requested, input)) {
     return requested
   }
-  return DEFAULT_RACE_TAB
+  return firstVisibleRaceTab(input)
 }
 
 /**
