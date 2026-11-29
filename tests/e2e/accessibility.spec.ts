@@ -1337,3 +1337,22 @@ test.describe("retired travel tools", () => {
     })
   }
 })
+
+test.describe("renamed circuit slugs", () => {
+  const moves = [
+    ["/circuits/portimao", "/circuits/autodromo-internacional-do-algarve"],
+    ["/circuits/sepang", "/circuits/petronas-sepang-international-circuit"]
+  ] as const
+
+  for (const [source, destination] of moves) {
+    for (const path of [source, `${source}/`, `${source}/grandstands`]) {
+      test(`${path} moves permanently to ${destination}`, async ({
+        request
+      }) => {
+        const response = await request.get(path, { maxRedirects: 0 })
+        expect(response.status(), path).toBe(301)
+        expect(response.headers()["location"], path).toBe(destination)
+      })
+    }
+  }
+})

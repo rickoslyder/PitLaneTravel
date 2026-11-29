@@ -73,20 +73,41 @@ function signedOutAfterClerkFailure(req: NextRequest) {
   return continueWithPathname(req)
 }
 
-const movedTravelTools = new Set([
-  "/flights",
-  "/hotels",
-  "/transport",
-  "/flights/",
-  "/hotels/",
-  "/transport/"
+const permanentMoves = new Map<string, string>([
+  ["/flights", "/circuits"],
+  ["/hotels", "/circuits"],
+  ["/transport", "/circuits"],
+  ["/flights/", "/circuits"],
+  ["/hotels/", "/circuits"],
+  ["/transport/", "/circuits"],
+  ["/circuits/portimao", "/circuits/autodromo-internacional-do-algarve"],
+  ["/circuits/portimao/", "/circuits/autodromo-internacional-do-algarve"],
+  [
+    "/circuits/portimao/grandstands",
+    "/circuits/autodromo-internacional-do-algarve"
+  ],
+  [
+    "/circuits/portimao/grandstands/",
+    "/circuits/autodromo-internacional-do-algarve"
+  ],
+  ["/circuits/sepang", "/circuits/petronas-sepang-international-circuit"],
+  ["/circuits/sepang/", "/circuits/petronas-sepang-international-circuit"],
+  [
+    "/circuits/sepang/grandstands",
+    "/circuits/petronas-sepang-international-circuit"
+  ],
+  [
+    "/circuits/sepang/grandstands/",
+    "/circuits/petronas-sepang-international-circuit"
+  ]
 ])
 
 export default function middleware(req: NextRequest, event: NextFetchEvent) {
-  // Next would otherwise 308 /flights/ to /flights before the 301 in
+  // Next would otherwise 308 trailing slashes before the 301 in
   // next.config.mjs. Exact paths only, so /flights/confirmation is unchanged.
-  if (movedTravelTools.has(req.nextUrl.pathname)) {
-    return NextResponse.redirect(new URL("/circuits", req.url), 301)
+  const movedTo = permanentMoves.get(req.nextUrl.pathname)
+  if (movedTo) {
+    return NextResponse.redirect(new URL(movedTo, req.url), 301)
   }
 
   // After skipTrailingSlashRedirect, restore the usual slash hop here so a

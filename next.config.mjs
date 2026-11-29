@@ -93,6 +93,16 @@ const nextConfig = {
       ...["/flights", "/hotels", "/transport"].flatMap(source => [
         { source, destination: "/circuits", statusCode: 301 },
         { source: `${source}/`, destination: "/circuits", statusCode: 301 }
+      ]),
+      // Short slugs that were live before the hub pages, now official names.
+      ...[
+        ["/circuits/portimao", "/circuits/autodromo-internacional-do-algarve"],
+        ["/circuits/sepang", "/circuits/petronas-sepang-international-circuit"]
+      ].flatMap(([source, destination]) => [
+        { source, destination, statusCode: 301 },
+        { source: `${source}/`, destination, statusCode: 301 },
+        { source: `${source}/grandstands`, destination, statusCode: 301 },
+        { source: `${source}/grandstands/`, destination, statusCode: 301 }
       ])
     ]
   },
