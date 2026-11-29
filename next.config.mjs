@@ -26,6 +26,9 @@ const stripBaselinePolyfillsLoader = fileURLToPath(
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // So /flights/, /hotels/ and /transport/ can 301 in one hop. Next's default
+  // 308 would otherwise win. Other trailing slashes are redirected below.
+  skipTrailingSlashRedirect: true,
   // Do not set experimental.inlineCss. Next puts the whole Tailwind sheet in
   // a render-blocking <style> and again in the flight payload, which raises
   // mobile FCP and the /series/f1 main-thread time.
@@ -90,7 +93,14 @@ const nextConfig = {
       ...["/flights", "/hotels", "/transport"].flatMap(source => [
         { source, destination: "/circuits", statusCode: 301 },
         { source: `${source}/`, destination: "/circuits", statusCode: 301 }
-      ])
+      ]),
+      // Restore the default trailing-slash hop for every other path, now
+      // that skipTrailingSlashRedirect is on for the three routes above.
+      {
+        source: "/:path+/",
+        destination: "/:path+",
+        statusCode: 308
+      }
     ]
   },
   webpack(config) {
