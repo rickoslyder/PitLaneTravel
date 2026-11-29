@@ -4,6 +4,7 @@ export type TravelHubBullet = {
 }
 
 const BOLD_LEAD = /^\*\*(.+?)\*\*\s*/
+const COLON_LEAD = /^([^:]{2,80}):\s+/
 
 export function parseMarkdownBullets(body: string): TravelHubBullet[] {
   const bullets: TravelHubBullet[] = []
@@ -16,6 +17,14 @@ export function parseMarkdownBullets(body: string): TravelHubBullet[] {
       bullets.push({
         title: lead[1].replace(/\.$/, ""),
         text: item.slice(lead[0].length).trim()
+      })
+      continue
+    }
+    const colon = COLON_LEAD.exec(item)
+    if (colon && !item.slice(colon[0].length).startsWith("http")) {
+      bullets.push({
+        title: colon[1].trim(),
+        text: item.slice(colon[0].length).trim()
       })
     } else {
       bullets.push({ title: null, text: item })

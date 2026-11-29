@@ -1,4 +1,7 @@
+"use client"
+
 import type { TravelHubCircuitRecord } from "@/lib/travel-hub-circuits"
+import { TRAVEL_HUB_REGIONS } from "@/lib/region-for-country"
 import {
   EUROPE_MAP,
   WORLD_MAP,
@@ -12,12 +15,14 @@ function PinMapSvg({
   map,
   circuits,
   visible,
-  label
+  label,
+  onSelectCircuit
 }: {
   map: TravelHubMapOutline
   circuits: readonly TravelHubCircuitRecord[]
   visible: ReadonlySet<string>
   label: string
+  onSelectCircuit?: (slug: string) => void
 }) {
   const pins = pinsForCircuits(
     map,
@@ -33,7 +38,7 @@ function PinMapSvg({
     <svg
       viewBox={`0 0 ${map.w} ${map.h}`}
       className="h-auto w-full"
-      role="img"
+      role="group"
       aria-label={label}
     >
       <rect width={map.w} height={map.h} className="fill-muted" />
@@ -55,18 +60,24 @@ function PinMapSvg({
             href={`#${circuit.slug}`}
             aria-label={`${circuit.name}, ${circuit.where}: ${status}`}
             tabIndex={isVisible ? 0 : -1}
+            onClick={event => {
+              if (!onSelectCircuit) return
+              event.preventDefault()
+              onSelectCircuit(circuit.slug)
+            }}
             className={cn(
               "focus-visible:[&>circle]:stroke-foreground outline-none focus-visible:[&>circle]:stroke-2",
               !isVisible && "opacity-25"
             )}
           >
+            <title>{circuit.name}</title>
             {circuit.hasNotes ? (
-              <circle cx={pin.x} cy={pin.y} r="5" className="fill-copper-700" />
+              <circle cx={pin.x} cy={pin.y} r="7" className="fill-copper-700" />
             ) : (
               <circle
                 cx={pin.x}
                 cy={pin.y}
-                r="5"
+                r="7"
                 className="fill-card stroke-copper-700"
                 strokeWidth="2"
               />
@@ -81,49 +92,126 @@ function PinMapSvg({
 export function PinMaps({
   circuits,
   visible,
-  region
+  region,
+  onSelectCircuit,
+  onSelectRegion,
+  mapScope,
+  onMapScope
 }: {
   circuits: readonly TravelHubCircuitRecord[]
   visible: ReadonlySet<string>
   region: string
+  onSelectCircuit?: (slug: string) => void
+  onSelectRegion?: (region: string) => void
+  mapScope: "world" | "europe"
+  onMapScope: (scope: "world" | "europe") => void
 }) {
-  const showEurope = region === "Europe" || region === "all"
+  const map = mapScope === "europe" ? EUROPE_MAP : WORLD_MAP
+  const label =
+    mapScope === "europe"
+      ? "Europe map of race circuits"
+      : "World map of race circuits"
+
   return (
-    <div className="space-y-3">
-      <div className="border-border bg-card overflow-hidden rounded-lg border p-2">
+    <div className="grid gap-4 lg:grid-cols-[2.4fr_1fr]">
+      <div className="border-border bg-card min-w-0 overflow-hidden rounded-lg border p-2 sm:p-3">
+        <div
+          className="mb-2 flex flex-wrap gap-2"
+          role="group"
+          aria-label="Map extent"
+        >
+          <button
+            type="button"
+            aria-pressed={mapScope === "world"}
+            onClick={() => onMapScope("world")}
+            className={cn(
+              "text-small ring-border rounded-full px-3 py-1 font-medium ring-1",
+              mapScope === "world" &&
+                "bg-foreground text-background ring-foreground"
+            )}
+          >
+            World
+          </button>
+          <button
+            type="button"
+            aria-pressed={mapScope === "europe"}
+            onClick={() => onMapScope("europe")}
+            className={cn(
+              "text-small ring-border rounded-full px-3 py-1 font-medium ring-1",
+              mapScope === "europe" &&
+                "bg-foreground text-background ring-foreground"
+            )}
+          >
+            Europe
+          </button>
+        </div>
         <PinMapSvg
-          map={WORLD_MAP}
+          map={map}
           circuits={circuits}
           visible={visible}
-          label="World map of race circuits"
+          label={label}
+          onSelectCircuit={onSelectCircuit}
         />
+        <p className="text-muted-foreground text-small mt-2 leading-5">
+          <a
+            href={TRAVEL_HUB_UI.mapCreditHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-2"
+          >
+            {TRAVEL_HUB_UI.mapCredit}
+          </a>
+          {" · "}
+          {TRAVEL_HUB_UI.locatorCaption}
+          {" · "}
+          {TRAVEL_HUB_UI.solidPin}
+          {" · "}
+          {TRAVEL_HUB_UI.ringPin}
+        </p>
       </div>
-      {showEurope ? (
-        <div className="border-border bg-card overflow-hidden rounded-lg border p-2">
-          <PinMapSvg
-            map={EUROPE_MAP}
-            circuits={circuits}
-            visible={visible}
-            label="Europe map of race circuits"
-          />
-        </div>
-      ) : null}
-      <p className="text-muted-foreground text-small leading-5">
-        <a
-          href={TRAVEL_HUB_UI.mapCreditHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="underline underline-offset-2"
-        >
-          {TRAVEL_HUB_UI.mapCredit}
-        </a>
-        {" · "}
-        {TRAVEL_HUB_UI.locatorCaption}
-        {" · "}
-        {TRAVEL_HUB_UI.solidPin}
-        {" · "}
-        {TRAVEL_HUB_UI.ringPin}
-      </p>
+      <div>
+        <p className="text-small font-semibold">{TRAVEL_HUB_UI.jumpToRegion}</p>
+        <ul className="mt-2 space-y-1.5">
+          {TRAVEL_HUB_REGIONS.map(item => {
+            const inRegion = circuits.filter(circuit => circuit.region === item)
+            const withNotes = inRegion.filter(circuit => circuit.hasNotes)
+            const total = inRegion.length
+            const ready = withNotes.length
+            const width = total === 0 ? 0 : Math.round((ready / total) * 100)
+            return (
+              <li key={item}>
+                <button
+                  type="button"
+                  aria-pressed={region === item}
+                  onClick={() =>
+                    onSelectRegion?.(region === item ? "all" : item)
+                  }
+                  className={cn(
+                    "border-border bg-background hover:border-foreground w-full rounded-md border px-3 py-2 text-left",
+                    region === item && "border-foreground bg-card"
+                  )}
+                >
+                  <span className="text-small flex items-baseline justify-between">
+                    <span className="font-semibold">{item}</span>
+                    <span className="text-muted-foreground">
+                      {TRAVEL_HUB_UI.notesCount(ready, total)}
+                    </span>
+                  </span>
+                  <span
+                    className="bg-secondary mt-1.5 block h-1.5 overflow-hidden rounded-full"
+                    aria-hidden="true"
+                  >
+                    <span
+                      className="bg-copper-700 block h-full rounded-full"
+                      style={{ width: `${width}%` }}
+                    />
+                  </span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
     </div>
   )
 }

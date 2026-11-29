@@ -4,6 +4,7 @@ import rehypeRaw from "rehype-raw"
 import remarkGfm from "remark-gfm"
 import type { Components } from "react-markdown"
 import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
+import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
 import { guideAffiliateRel } from "@/lib/guide-links"
 
 function isSafeHref(href: string): boolean {
@@ -41,6 +42,12 @@ const components: Components = {
         className="underline underline-offset-2"
       >
         {children}
+        {affiliateRel ? (
+          <>
+            {" "}
+            <AffiliateAdTag />
+          </>
+        ) : null}
       </a>
     )
   },

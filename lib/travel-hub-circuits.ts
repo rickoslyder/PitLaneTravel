@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs"
+import path from "node:path"
 import {
   getCircuitTravelContent,
   listCircuitTravelContentSlugs,
@@ -5,6 +7,11 @@ import {
   type CircuitTravelContent,
   type CircuitTravelStayArea
 } from "@/lib/circuit-travel-content"
+import {
+  airportHrefFor,
+  officialTravelLabel,
+  officialTravelLinks
+} from "@/lib/official-airport-urls"
 import {
   regionForCountry,
   regionFromLocation,
@@ -69,6 +76,11 @@ export type TravelHubCircuitRecord = {
   stayAreas: TravelHubStayFact[]
   transport: TravelHubTransportFact | null
   transitOptions: string[]
+  journeyNotes: string[]
+  writerSeeGuide: boolean
+  writerNotes: string[]
+  locatorSrc: string | null
+  officialTravelPending: boolean
   pendingReason: string | null
 }
 
@@ -154,7 +166,7 @@ function airportsFromContent(
         airport.note ?? null,
         airport.code ?? null
       ),
-      href: null,
+      href: airportHrefFor(airport.code ?? null),
       note: airport.note ?? null
     }))
 }
@@ -170,7 +182,7 @@ function airportsFromRow(
       code: airport.code,
       distance: null,
       transferTime: null,
-      href: airport.href,
+      href: airportHrefFor(airport.code, airport.href),
       note: airport.note
     }))
 }
@@ -213,10 +225,39 @@ function stayFromContent(
   }))
 }
 
-function officialHttps(row: TravelHubTableRow | undefined): TravelHubLink[] {
-  return (
-    row?.officialLinks.filter(link => link.href.startsWith("https://")) ?? []
+function officialTravelFor(
+  row: TravelHubTableRow | undefined,
+  travel: CircuitTravelContent | null
+): TravelHubLink[] {
+  const fromRow = officialTravelLinks(row?.officialLinks ?? [])
+  if (fromRow.length > 0) return fromRow
+  const fromSources = officialTravelLinks(
+    (travel?.sources ?? [])
+      .filter(href => href.startsWith("https://"))
+      .map(href => ({ href, label: officialTravelLabel(href) }))
   )
+  return fromSources
+}
+
+function locatorSrcFor(slug: string): string | null {
+  const rel = `images/maps/locators/${slug}.svg`
+  return existsSync(path.join(process.cwd(), "public", rel)) ? `/${rel}` : null
+}
+
+function withCountry(where: string, country: string | null): string {
+  if (!where) return country ?? ""
+  if (!country) return where
+  if (where.toLowerCase().includes(country.toLowerCase())) return where
+  return `${where}, ${country}`
+}
+
+function countryFor(
+  slug: string,
+  country: string | null | undefined
+): string | null {
+  if (country && country.trim()) return country
+  if (slug === "kansas-speedway") return "United States"
+  return null
 }
 
 export function seasonChipForRaces(
@@ -325,13 +366,15 @@ export function buildTravelHubCircuits(
     if (!row && !circuit && !travel) continue
 
     const name = row?.name ?? circuit?.name ?? nameFromSlug(slug)
-    const where = row?.where ?? circuit?.location ?? ""
-    const country = circuit?.country ?? null
+    const country = countryFor(slug, circuit?.country)
+    const where = withCountry(row?.where ?? circuit?.location ?? "", country)
     const region =
       regionForCountry(country) ?? regionFromLocation(where) ?? null
     const series = parseHubSeriesList(row?.seriesLabel ?? "")
     const seriesLabel =
-      row?.seriesLabel ?? series.map(item => item.label).join(" · ")
+      row?.seriesLabel ||
+      series.map(item => item.label).join(" · ") ||
+      TRAVEL_HUB_UI.seriesNotListed
     const fromContent = airportsFromContent(travel)
     const fromRow = airportsFromRow(row)
     const airports = mergeAirports(fromContent, fromRow)
@@ -351,7 +394,7 @@ export function buildTravelHubCircuits(
         ? { label: travel.keyFacts.transitOptions[0], href: null }
         : null
 
-    const officialLinks = officialHttps(row)
+    const officialLinks = officialTravelFor(row, travel)
     const circuitRaces = racesBySlug.get(slug) ?? []
     const photo = findTravelCardPhoto(
       slug,
@@ -392,6 +435,11 @@ export function buildTravelHubCircuits(
       stayAreas,
       transport,
       transitOptions: travel?.keyFacts.transitOptions ?? [],
+      journeyNotes: row?.notes ?? [],
+      writerSeeGuide: row?.seeGuide ?? false,
+      writerNotes: row?.notes ?? [],
+      locatorSrc: locatorSrcFor(slug),
+      officialTravelPending: officialLinks.length === 0,
       pendingReason: pendingCopy(kind, hasNotes)
     })
   }

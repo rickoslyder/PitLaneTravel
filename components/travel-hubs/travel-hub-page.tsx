@@ -245,7 +245,7 @@ export async function TravelHubPage({ slug }: { slug: TravelHubSlug }) {
       {next ? <NextSteps title={next.title} body={next.body} /> : null}
       <SourcesDisclosure
         sources={hub.sources}
-        disclosure={hub.affiliateDisclosure}
+        disclosure={slug === "hotels" ? hub.affiliateDisclosure : null}
       />
     </article>
   )

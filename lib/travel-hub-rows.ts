@@ -24,6 +24,8 @@ export type TravelHubTableRow = {
   stayHref: string | null
   transportLabel: string | null
   transportHref: string | null
+  notes: string[]
+  seeGuide: boolean
   rawFactCell: string
 }
 
@@ -102,6 +104,7 @@ function parseAirportCell(html: string): {
       .replace(/\s*\([A-Z]{3}\)\s*$/, "")
       .trim()
     if (isBusinessAviationOnly(name, code) || code === "LME") {
+      notes.push(chunkText.replace(/\.\s*$/, ""))
       continue
     }
     if (!code && !link && !/airport/i.test(name)) {
@@ -182,6 +185,8 @@ function parseRow(
     stayHref: stay.href,
     transportLabel: transport.label,
     transportHref: transport.href,
+    notes,
+    seeGuide: isSeeGuide(stripTags(factCell)),
     rawFactCell: [...notes, stripTags(factCell)].filter(Boolean).join(" ")
   }
 }

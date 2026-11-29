@@ -611,8 +611,9 @@ function distanceKilometres(distance: string | null): number | null {
 
 /**
  * Airport named in the key facts. List order is the display order, which
- * published copy may not sort by distance. When every distance is known,
- * the nearest row is chosen on its own.
+ * published copy may not sort by distance. The shortest known distance is
+ * named "Nearest airport". If no distance is known, the first listed row
+ * is labelled "Airport".
  */
 function airportDistancePhrase(distance: string): string {
   if (/from the circuit\b/i.test(distance)) return distance
@@ -627,15 +628,20 @@ function nearestListedAirport(airports: readonly CircuitHubAirport[]): {
   const first = airports[0]
   if (!first) return null
   if (airports.length === 1) return { airport: first, known: true }
-  const lengths = airports.map(airport => distanceKilometres(airport.distance))
-  if (lengths.some(length => length == null)) {
+  const known = airports
+    .map((airport, index) => {
+      const km = distanceKilometres(airport.distance)
+      return km == null ? null : { airport, km, index }
+    })
+    .filter(
+      (row): row is { airport: CircuitHubAirport; km: number; index: number } =>
+        row !== null
+    )
+  if (known.length === 0) {
     return { airport: first, known: false }
   }
-  let best = 0
-  for (let index = 1; index < airports.length; index++) {
-    if (lengths[index]! < lengths[best]!) best = index
-  }
-  return { airport: airports[best]!, known: true }
+  const nearest = known.reduce((best, row) => (row.km < best.km ? row : best))
+  return { airport: nearest.airport, known: true }
 }
 
 /**

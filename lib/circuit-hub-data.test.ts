@@ -1011,18 +1011,18 @@ describe("published travel content on circuit hubs", () => {
     })
   }
 
-  it("keeps published airport order and only names a nearest airport when every distance is known", () => {
+  it("keeps published airport order and names the shortest known distance as nearest", () => {
     const { hub, html } = render(published("Sachsenring"))
     expect(hub.airports.map(airport => airport.key)).toEqual([
       "LEJ",
       "DRS",
       "PRG"
     ])
-    expect(
-      hub.keyFacts.find(fact => fact.term === "Nearest airport")
-    ).toBeUndefined()
-    const airportFact = hub.keyFacts.find(fact => fact.term === "Airport")
-    expect(airportFact?.text).toMatch(/Leipzig\/Halle \(LEJ\)/)
+    const airportFact = hub.keyFacts.find(
+      fact => fact.term === "Nearest airport"
+    )
+    expect(airportFact?.text).toMatch(/Dresden \(DRS\)/)
+    expect(airportFact?.text).toMatch(/95 km/)
     const card = html.indexOf("Nearest airports")
     expect(card).toBeGreaterThan(-1)
     let cursor = card

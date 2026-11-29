@@ -12,9 +12,9 @@ export function NextSteps({
 }) {
   const items = parseMarkdownBullets(body)
   return (
-    <section aria-labelledby={`${id}-title`}>
+    <section aria-labelledby={id}>
       <h2 id={id} className="text-h2 scroll-mt-hub font-semibold">
-        <span id={`${id}-title`}>{title}</span>
+        {title}
       </h2>
       <ol className="mt-4 grid gap-3 sm:grid-cols-3">
         {items.map((item, index) => (

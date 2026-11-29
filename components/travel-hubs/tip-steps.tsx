@@ -12,18 +12,17 @@ export function TipSteps({
   steps: readonly TravelHubBullet[]
 }) {
   return (
-    <section aria-labelledby={`${id}-title`}>
+    <section aria-labelledby={id}>
       <h2 id={id} className="text-h2 scroll-mt-hub font-semibold">
-        <span id={`${id}-title`}>{title}</span>
+        {title}
       </h2>
-      <div
+      <ol
         className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 sm:grid sm:grid-cols-5 sm:overflow-visible sm:pb-0"
         tabIndex={0}
-        role="region"
-        aria-label={title}
+        aria-label={`${title} steps`}
       >
         {steps.map((step, index) => (
-          <article
+          <li
             key={`${step.title ?? step.text}-${index}`}
             className="bg-card border-border w-[min(16.5rem,80vw)] shrink-0 snap-start rounded-lg border p-4 sm:w-auto"
           >
@@ -34,9 +33,9 @@ export function TipSteps({
               {step.title ?? `Step ${index + 1}`}
             </h3>
             <TravelHubRichText source={step.text} className="mt-2" />
-          </article>
+          </li>
         ))}
-      </div>
+      </ol>
       <p className="text-muted-foreground text-small mt-2 sm:hidden">
         {TRAVEL_HUB_UI.swipeSteps(steps.length)}
       </p>

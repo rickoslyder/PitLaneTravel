@@ -1,8 +1,23 @@
 import type { TravelHubAirportFact } from "@/lib/travel-hub-circuits"
+import { formatTravelDistance } from "@/lib/brand-format"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
 import { Hourglass } from "lucide-react"
 
 export function AirportRow({ airport }: { airport: TravelHubAirportFact }) {
+  const journey = airport.transferTime
+  const note =
+    airport.note &&
+    airport.note !== airport.transferTime &&
+    airport.note !== airport.distance
+      ? airport.note
+      : null
+  const detail = [
+    airport.distance ? formatTravelDistance(airport.distance) : null,
+    journey
+  ]
+    .filter(Boolean)
+    .join(" · ")
+
   return (
     <li className="flex items-start gap-2.5 py-1.5">
       {airport.code ? (
@@ -28,39 +43,31 @@ export function AirportRow({ airport }: { airport: TravelHubAirportFact }) {
             airport.name
           )}
         </span>
-        <span className="text-muted-foreground text-small mt-0.5 block leading-5">
-          {airport.distance ? <span>{airport.distance}</span> : null}
-          {airport.distance && airport.transferTime ? " · " : null}
-          {airport.transferTime ? <span>{airport.transferTime}</span> : null}
-          {!airport.distance && !airport.transferTime ? (
-            <span className="inline-flex items-center gap-1">
-              <Hourglass
-                className="text-copper-700 size-3.5"
-                aria-hidden="true"
-              />
-              {TRAVEL_HUB_UI.journeyTimeNotListed}
-            </span>
-          ) : !airport.transferTime ? (
-            <span className="inline-flex items-center gap-1">
-              {" · "}
-              <Hourglass
-                className="text-copper-700 size-3.5"
-                aria-hidden="true"
-              />
-              {TRAVEL_HUB_UI.journeyTimeNotListed}
-            </span>
-          ) : null}
-        </span>
+        {detail ? (
+          <span className="text-muted-foreground text-small mt-0.5 block leading-5">
+            {detail}
+          </span>
+        ) : null}
+        {note ? (
+          <span className="text-muted-foreground text-small mt-0.5 block leading-5">
+            {note}
+          </span>
+        ) : null}
       </span>
     </li>
   )
 }
 
 export function AirportList({
-  airports
+  airports,
+  journeyNotes = []
 }: {
   airports: TravelHubAirportFact[]
+  journeyNotes?: readonly string[]
 }) {
+  const hasTime =
+    airports.some(airport => airport.transferTime || airport.note) ||
+    journeyNotes.length > 0
   return (
     <div>
       <p className="text-muted-foreground text-small flex items-center gap-1.5 font-semibold uppercase tracking-wider">
@@ -71,6 +78,24 @@ export function AirportList({
           <AirportRow key={airport.code ?? airport.name} airport={airport} />
         ))}
       </ul>
+      {journeyNotes.length > 0 ? (
+        <ul className="mt-2 space-y-1">
+          {journeyNotes.map(note => (
+            <li
+              key={note}
+              className="text-muted-foreground text-small leading-5"
+            >
+              {note}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {!hasTime ? (
+        <p className="text-muted-foreground text-small mt-2 inline-flex items-center gap-1.5 leading-5">
+          <Hourglass className="text-copper-700 size-3.5" aria-hidden="true" />
+          {TRAVEL_HUB_UI.journeyTimesPending}
+        </p>
+      ) : null}
       <span className="sr-only">Distances are from the circuit.</span>
     </div>
   )

@@ -242,6 +242,16 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       transferTime: null,
       transferMode: "Via the A14 and A4",
       sourceUrl: SACHSENRING_SOURCE
+    },
+    {
+      name: "Prague Václav Havel Airport",
+      airportCode: "PRG",
+      latitude: 50.100833,
+      longitude: 14.26,
+      distanceKm: null,
+      transferTime: null,
+      transferMode: "By hire car",
+      sourceUrl: SACHSENRING_SOURCE
     }
   ],
   "Pertamina Mandalika International Circuit": [

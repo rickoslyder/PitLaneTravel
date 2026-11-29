@@ -8,6 +8,12 @@ export const TRAVEL_HUB_UI = {
   notAddedYet: "Not added yet.",
   notListedYet: "Not listed yet",
   journeyTimeNotListed: "Journey time not listed yet",
+  journeyTimesPending: "Official journey times have not been published.",
+  officialTravelPending: "Official travel information has not been added yet.",
+  seriesNotListed: "Series not listed yet",
+  filtersButton: (count: number) =>
+    count > 0 ? `Filters (${count})` : "Filters",
+
   racedIn2026: "Raced in 2026",
   round2026: "2026 round",
   jumpToRegion: "Jump to a region",

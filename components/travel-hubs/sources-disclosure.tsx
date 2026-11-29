@@ -1,4 +1,5 @@
 import { TravelHubRichText } from "@/components/travel-hubs/travel-hub-rich-text"
+import { sourceLabel } from "@/lib/official-airport-urls"
 
 export function SourcesDisclosure({
   sources,
@@ -18,25 +19,25 @@ export function SourcesDisclosure({
         />
       ) : null}
       {disclosureOnly ? null : (
-        <section aria-labelledby="sources-title">
-          <h2 id="sources" className="text-h3 scroll-mt-hub font-semibold">
-            <span id="sources-title">Sources</span>
-          </h2>
+        <details className="group">
+          <summary className="text-h3 scroll-mt-hub cursor-pointer font-semibold underline-offset-2 hover:underline">
+            Sources
+          </summary>
           <ul className="mt-3 space-y-1">
             {sources.map(href => (
-              <li key={href} className="text-small break-all">
+              <li key={href} className="text-small">
                 <a
                   href={href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline underline-offset-2"
                 >
-                  {href.replace(/^https:\/\//, "")}
+                  {sourceLabel(href)}
                 </a>
               </li>
             ))}
           </ul>
-        </section>
+        </details>
       )}
     </footer>
   )

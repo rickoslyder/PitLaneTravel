@@ -3,18 +3,65 @@ import type { TravelHubCircuitRecord } from "@/lib/travel-hub-circuits"
 import type { TravelHubSlug } from "@/lib/travel-hubs"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
 import { cn } from "@/lib/utils"
+import type { ReactNode } from "react"
 
-function factCell(
-  kind: TravelHubSlug,
+function AirportName({
+  name,
+  code,
+  href
+}: {
+  name: string
+  code: string | null
+  href: string | null
+}) {
+  const label = code ? `${name} (${code})` : name
+  if (!href) return <>{label}</>
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline underline-offset-2"
+    >
+      {label}
+    </a>
+  )
+}
+
+function FactCell({
+  kind,
+  circuit
+}: {
+  kind: TravelHubSlug
   circuit: TravelHubCircuitRecord
-): string {
+}): ReactNode {
   if (kind === "flights") {
-    if (circuit.airports.length === 0) return TRAVEL_HUB_UI.notListedYet
-    return circuit.airports
-      .map(airport =>
-        airport.code ? `${airport.name} (${airport.code})` : airport.name
+    if (circuit.writerSeeGuide) {
+      return (
+        <Link
+          href={circuit.sectionHref}
+          className="underline underline-offset-2"
+        >
+          See circuit guide
+        </Link>
       )
-      .join("; ")
+    }
+    const parts: ReactNode[] = circuit.airports.map((airport, index) => (
+      <span key={airport.code ?? airport.name}>
+        {index > 0 ? "; " : null}
+        <AirportName
+          name={airport.name}
+          code={airport.code}
+          href={airport.href}
+        />
+      </span>
+    ))
+    if (circuit.writerNotes.length > 0) {
+      if (parts.length > 0) parts.push("; ")
+      parts.push(<span key="notes">{circuit.writerNotes.join(". ")}</span>)
+    }
+    if (parts.length === 0) return TRAVEL_HUB_UI.notListedYet
+    return parts
   }
   if (kind === "hotels") {
     if (circuit.stayAreas.length === 0) return TRAVEL_HUB_UI.notListedYet
@@ -51,7 +98,7 @@ export function CircuitTable({
       )}
       tabIndex={0}
       role="region"
-      aria-label="All circuits A to Z"
+      aria-label="All circuits, A to Z"
     >
       <table className="text-small w-full min-w-[40rem] text-left">
         <thead className="bg-muted text-muted-foreground">
@@ -84,7 +131,9 @@ export function CircuitTable({
               </td>
               <td className="px-3 py-2">{circuit.where}</td>
               <td className="px-3 py-2">{circuit.seriesLabel}</td>
-              <td className="px-3 py-2">{factCell(kind, circuit)}</td>
+              <td className="px-3 py-2">
+                <FactCell kind={kind} circuit={circuit} />
+              </td>
               <td className="px-3 py-2">
                 <Link
                   href={circuit.sectionHref}

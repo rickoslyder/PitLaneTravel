@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { joinFactClauses } from "@/lib/copy-join"
 import Image from "next/image"
 import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -141,8 +142,9 @@ function AirportFacts({ travel }: { travel: CircuitTravelContent }) {
                 ? `${airport.name} (${airport.code})`
                 : airport.name}
             </span>
-            {airport.distance ? ` — ${airport.distance}` : null}
-            {airport.note ? `. ${airport.note}` : null}
+            {airport.distance || airport.note
+              ? ` — ${joinFactClauses(airport.distance, airport.note)}`
+              : null}
           </li>
         ))}
       </ul>

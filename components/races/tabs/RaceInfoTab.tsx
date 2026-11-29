@@ -1,3 +1,4 @@
+import { AirportLocatorMap } from "@/components/travel/airport-locator-map"
 import type { ReactNode } from "react"
 import Link from "next/link"
 import {
@@ -227,13 +228,7 @@ function AirportFactRow({ card }: { card: RaceInfoFillCard }) {
             </div>
           ) : null}
         </dl>
-        {card.detail ? (
-          <p className="text-small mt-1">{card.detail}</p>
-        ) : !card.value ? (
-          <p className="text-muted-foreground text-small mt-1">
-            {TRAVEL_HUB_UI.journeyTimeNotListed}
-          </p>
-        ) : null}
+        {card.detail ? <p className="text-small mt-1">{card.detail}</p> : null}
       </div>
     </li>
   )
@@ -359,11 +354,17 @@ const SECTION_ICONS: Partial<
 function InfoFillBody({
   section,
   cards,
-  showImage = true
+  showImage = true,
+  locator
 }: {
   section: RaceInfoFillSection
   cards?: RaceInfoFillCard[]
   showImage?: boolean
+  locator?: {
+    circuitName: string
+    latitude: number | null
+    longitude: number | null
+  } | null
 }) {
   const visibleCards = cards ?? section.cards
   const airportCards = visibleCards.filter(card => card.kind === "airport")
@@ -402,7 +403,19 @@ function InfoFillBody({
               ))}
             </ul>
           </div>
-          {showImage && section.image ? (
+          {locator && locator.latitude != null && locator.longitude != null ? (
+            <AirportLocatorMap
+              circuitName={locator.circuitName}
+              latitude={locator.latitude}
+              longitude={locator.longitude}
+              airports={airportCards.map(card => ({
+                name: card.title ?? card.label,
+                code: card.code,
+                label: card.label,
+                distance: card.value
+              }))}
+            />
+          ) : showImage && section.image ? (
             <InfoImage image={section.image} />
           ) : null}
         </div>
@@ -443,7 +456,8 @@ function InfoFillSection({
   showImage = true,
   headingId,
   heading,
-  icon
+  icon,
+  locator
 }: {
   section: RaceInfoFillSection
   cards?: RaceInfoFillCard[]
@@ -451,6 +465,11 @@ function InfoFillSection({
   headingId?: string
   heading?: string
   icon?: typeof Plane
+  locator?: {
+    circuitName: string
+    latitude: number | null
+    longitude: number | null
+  } | null
 }) {
   const Icon = icon ?? SECTION_ICONS[section.id]
   return (
@@ -471,7 +490,12 @@ function InfoFillSection({
       <SectionHeading id={headingId} icon={Icon}>
         {heading ?? section.title}
       </SectionHeading>
-      <InfoFillBody section={section} cards={cards} showImage={showImage} />
+      <InfoFillBody
+        section={section}
+        cards={cards}
+        showImage={showImage}
+        locator={locator}
+      />
     </section>
   )
 }
@@ -692,6 +716,11 @@ export function RaceInfoTab({
             section={{ ...gettingThere, links: gettingLinks }}
             cards={gettingAirportsAndCity}
             headingId="getting-there-h"
+            locator={{
+              circuitName: race.circuit?.name ?? "",
+              latitude: race.circuit?.latitude ?? null,
+              longitude: race.circuit?.longitude ?? null
+            }}
           />
         ) : null}
 

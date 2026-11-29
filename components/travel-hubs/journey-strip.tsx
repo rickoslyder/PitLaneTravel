@@ -12,15 +12,14 @@ export function JourneyStrip({
   steps: readonly TravelHubBullet[]
 }) {
   return (
-    <section aria-labelledby={`${id}-title`}>
+    <section aria-labelledby={id}>
       <h2 id={id} className="text-h2 scroll-mt-hub font-semibold">
-        <span id={`${id}-title`}>{title}</span>
+        {title}
       </h2>
       <ol
         className="mt-4 flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 md:grid md:grid-cols-3 md:overflow-visible md:pb-0"
         tabIndex={0}
-        role="region"
-        aria-label={title}
+        aria-label={`${title} steps`}
       >
         {steps.map((step, index) => (
           <li

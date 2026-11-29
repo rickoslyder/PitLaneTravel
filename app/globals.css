@@ -326,7 +326,7 @@ footer a,
 @layer utilities {
   .scroll-mt-hub {
     scroll-margin-top: calc(
-      var(--site-header-height) + var(--finder-toolbar-height) + 0.75rem
+      var(--site-header-height) + var(--finder-toolbar-height, 0px) + 1rem
     );
   }
 

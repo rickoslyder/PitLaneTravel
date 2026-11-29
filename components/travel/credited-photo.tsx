@@ -6,12 +6,14 @@ export function CreditedPhoto({
   photo,
   className,
   imageClassName,
-  priority = false
+  priority = false,
+  hideCaption = false
 }: {
   photo: LicensedHubPhoto
   className?: string
   imageClassName?: string
   priority?: boolean
+  hideCaption?: boolean
 }) {
   return (
     <figure className={cn("min-w-0", className)}>
@@ -26,10 +28,12 @@ export function CreditedPhoto({
           className={cn("size-full object-cover", imageClassName)}
         />
       </div>
-      <figcaption
-        className="text-muted-foreground text-small mt-1.5 leading-5"
-        dangerouslySetInnerHTML={{ __html: photo.creditHtml }}
-      />
+      {hideCaption ? null : (
+        <figcaption
+          className="text-muted-foreground text-small mt-1.5 leading-5"
+          dangerouslySetInnerHTML={{ __html: photo.creditHtml }}
+        />
+      )}
     </figure>
   )
 }

@@ -412,15 +412,16 @@ function officialSourceLinks(
   const links: RaceInfoFillLink[] = []
   const seen = new Set<string>()
   for (const href of content.sources) {
-    if (!href.startsWith("https://") || seen.has(href)) continue
-    seen.add(href)
-    let label = "Official source"
+    if (!href.startsWith("https://")) continue
+    let host = href
     try {
-      const host = new URL(href).hostname.replace(/^www\./, "")
-      if (host) label = `Source: ${host}`
+      host = new URL(href).hostname.replace(/^www\./, "").toLowerCase()
     } catch {
-      /* keep the generic label */
+      /* use the raw href as the key */
     }
+    if (seen.has(host)) continue
+    seen.add(host)
+    const label = host === href ? "Official source" : `Source: ${host}`
     links.push({ label, href, external: true })
   }
   return links
