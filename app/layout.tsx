@@ -28,10 +28,7 @@ import {
   shouldDeferInterFont
 } from "@/lib/defer-inter-font"
 import { loadRacesStylesheetManifest } from "@/lib/races-stylesheet-manifest"
-import {
-  racesDeferredStylesheetHrefs,
-  racesDeferredStylesheetNoscriptHtml
-} from "@/lib/races-deferred-stylesheets"
+import { racesDeferredStylesheetHrefs } from "@/lib/races-deferred-stylesheets"
 import { getAuthedUserId } from "@/lib/auth"
 import { ClerkProvider } from "@clerk/nextjs"
 import type { Metadata } from "next"
@@ -138,10 +135,8 @@ export default async function RootLayout({
         {deferRacesCss || deferInterFont ? (
           <head>
             {/*
-          These tags must live in a real <head> so SSR emits them there.
-          <noscript> uses raw HTML: with JS on, the parser keeps its
-          contents as a text node, not a <link> element.
-        */}
+              These tags must live in a real <head> so SSR emits them there.
+            */}
             {interFallbackCss ? (
               <style
                 data-inter-fallback=""
@@ -180,14 +175,6 @@ export default async function RootLayout({
                 href={href}
                 media="print"
                 data-races-defer=""
-              />
-            ))}
-            {deferredStylesheets.map(href => (
-              <noscript
-                key={`ns-${href}`}
-                dangerouslySetInnerHTML={{
-                  __html: racesDeferredStylesheetNoscriptHtml(href)
-                }}
               />
             ))}
             {deferRacesCss ? (

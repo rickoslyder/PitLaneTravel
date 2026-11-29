@@ -85,14 +85,7 @@ describe("races critical css", () => {
     expect(read("app/layout.tsx")).toContain("racesDeferredStylesheetHrefs")
     expect(read("app/layout.tsx")).toContain('data-races-defer=""')
     expect(read("app/layout.tsx")).toContain('media="print"')
-    expect(read("app/layout.tsx")).toContain("<noscript")
-    expect(read("app/layout.tsx")).toContain(
-      "racesDeferredStylesheetNoscriptHtml"
-    )
-    expect(read("app/layout.tsx")).toMatch(
-      /<noscript[\s\S]*dangerouslySetInnerHTML/
-    )
-    expect(read("app/layout.tsx")).not.toMatch(/<noscript[^>]*>\s*<link/)
+    expect(read("app/layout.tsx")).not.toContain("<noscript")
     expect(read("app/layout.tsx")).toContain("<head>")
     expect(read("components/races/races-critical-css.tsx")).toContain(
       'media = "print"'
