@@ -60,17 +60,26 @@ const DynamicCircuitExplorer = nextDynamic(
 export async function generateMetadata(): Promise<Metadata> {
   const availability = await getPackagesAvailability()
   const copy = brandCopy(availability.siteWide)
+  const { data: races } = await getRacesAction({ excludeCancelled: true })
+  const upcomingRaces = (races ?? []).filter(race =>
+    isActiveRaceStatus(race.status)
+  )
+  const homeCopy = buildHomePageCopy(upcomingRaces, {
+    packagesLive: availability.siteWide,
+    asOf: new Date(),
+    seriesKeywords: copy.seriesKeywords
+  })
   const homeTitle = `${copy.homeTitleTerms} | ${brand.name}`
   const seo = pageSeo("/")
 
   return {
     title: homeTitle,
-    description: copy.description,
-    keywords: copy.seriesKeywords.join(", "),
+    description: homeCopy.seoDescription,
+    keywords: homeCopy.seoKeywords.join(", "),
     alternates: seo.alternates,
     openGraph: {
       title: homeTitle,
-      description: copy.shortDescription,
+      description: homeCopy.seoShortDescription,
       type: "website",
       locale: "en_US",
       siteName: brand.name,
@@ -80,7 +89,7 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
       title: homeTitle,
-      description: copy.shortDescription
+      description: homeCopy.seoShortDescription
     }
   }
 }
@@ -139,7 +148,6 @@ async function HomeHero({
   racesPromise: ReturnType<typeof getRacesAction>
 }) {
   const { siteWide } = await getPackagesAvailability()
-  const copy = brandCopy(siteWide)
   const { data: races } = await racesPromise
   const upcomingRaces = (races ?? []).filter(race =>
     isActiveRaceStatus(race.status)
@@ -154,13 +162,15 @@ async function HomeHero({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(buildOrganizationJsonLd(copy.description))
+          __html: serializeJsonLd(
+            buildOrganizationJsonLd(homeCopy.seoDescription)
+          )
         }}
       />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(buildWebSiteJsonLd(copy.description))
+          __html: serializeJsonLd(buildWebSiteJsonLd(homeCopy.seoDescription))
         }}
       />
       <HeroSection packagesLive={siteWide} homeCopy={homeCopy}>
@@ -235,14 +245,23 @@ async function HomeBelow({
         coverageByRaceId={coverageMap}
         intro={homeCopy.upcomingIntro}
       />
-      <WhyChooseFeaturesSection packagesLive={siteWide} />
+      <WhyChooseFeaturesSection
+        packagesLive={siteWide}
+        calendarCard={{
+          title: homeCopy.whyChooseTitle,
+          description: homeCopy.whyChooseDescription
+        }}
+      />
       <DynamicCircuitExplorer races={featuredRaces} />
       <FeaturesSection
         packagesLive={siteWide}
         calendarDescription={homeCopy.calendarStat}
       />
-      <FaqSection packagesLive={siteWide} />
-      <CtaSection />
+      <FaqSection
+        packagesLive={siteWide}
+        championshipsAnswer={homeCopy.championshipsAnswer}
+      />
+      <CtaSection intro={homeCopy.ctaIntro} />
     </>
   )
 }

@@ -115,9 +115,29 @@ describe("buildHomePageCopy", () => {
     expect(copy.upcomingIntro).toBe(
       "9 upcoming races across Formula 1, MotoGP and Formula E, through 12 December 2027."
     )
+    expect(copy.ctaIntro).toBe(
+      "Open the Formula 1, MotoGP and Formula E calendar and start from a real event."
+    )
+    expect(copy.whyChooseTitle).toBe("Three series, one place")
+    expect(copy.whyChooseDescription).toBe(
+      "F1, MotoGP and Formula E on one calendar."
+    )
+    expect(copy.championshipsAnswer).toBe(
+      "The calendar currently has Formula 1, MotoGP and Formula E, this season and next, with seat guides, tickets and travel on each race page."
+    )
+    expect(copy.seoDescription).toBe(
+      "Tickets and race travel guides for Formula 1, MotoGP and Formula E. Where to sit, where to stay and the quickest way home after the flag."
+    )
+    expect(copy.seoShortDescription).toBe(
+      "Go like you've been before: tickets and race guides for Formula 1, MotoGP and Formula E."
+    )
+    expect(copy.seoKeywords).not.toEqual(
+      expect.arrayContaining(["IndyCar travel", "WEC travel"])
+    )
     expect(copy.headline).not.toMatch(/Le Mans/)
     expect(copy.headline).not.toMatch(/Indy 500/)
     expect(copy.seriesBadge).not.toMatch(/IndyCar|WEC/)
+    expect(copy.ctaIntro).not.toMatch(/five-series|IndyCar|WEC/)
     expect(copy.upcomingIntro).not.toMatch(/6 December 2026/)
   })
 
@@ -160,6 +180,32 @@ describe("buildHomePageCopy", () => {
     expect(copy.heroSubline).toBe(
       "Race packages and VIP hospitality for Formula 1 and MotoGP, plus tickets and race guides for Formula E. The seat, the hotel and the way home, already worked out."
     )
+    expect(copy.seoDescription).toBe(
+      "Race packages and VIP hospitality for Formula 1 and MotoGP, plus tickets and travel guides for Formula E. Where to sit, stay and get home."
+    )
+    expect(copy.championshipsAnswer).toContain(
+      "Race packages and VIP hospitality are for F1 and MotoGP."
+    )
+  })
+
+  it("drops keywords for series that are not on the upcoming calendar", () => {
+    const copy = buildHomePageCopy(upcomingNow, {
+      asOf,
+      seriesKeywords: [
+        "F1 travel",
+        "MotoGP travel",
+        "Formula E travel",
+        "IndyCar travel",
+        "WEC travel",
+        "race calendar"
+      ]
+    })
+    expect(copy.seoKeywords).toEqual([
+      "F1 travel",
+      "MotoGP travel",
+      "Formula E travel",
+      "race calendar"
+    ])
   })
 
   it("does not cap the upcoming range at the 2026 season finale", () => {

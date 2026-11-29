@@ -18,6 +18,13 @@ export type HomePageCopy = {
   heroSubline: string
   calendarStat: string
   upcomingIntro: string
+  ctaIntro: string
+  whyChooseTitle: string
+  whyChooseDescription: string
+  championshipsAnswer: string
+  seoDescription: string
+  seoShortDescription: string
+  seoKeywords: string[]
 }
 
 export const FEATURED_CIRCUIT_PROFILES = [
@@ -54,13 +61,37 @@ const BADGE_LABEL: Record<string, string> = {
   wec: "WEC"
 }
 
+const FALLBACK_SEO_KEYWORDS = [
+  "F1 travel",
+  "Formula 1 calendar",
+  "MotoGP travel",
+  "Formula E travel",
+  "grandstand guides",
+  "race calendar",
+  "race weekend planning",
+  "F1 tickets",
+  "MotoGP tickets",
+  "race travel guides"
+]
+
 export const HOME_PAGE_COPY_FALLBACK: HomePageCopy = {
   headline: "Formula 1. MotoGP. Formula E.",
   seriesBadge: "F1 · MotoGP · Formula E",
   heroSubline:
     "Tickets and race guides for Formula 1, MotoGP and Formula E. The seat, the hotel and the way home, already worked out.",
   calendarStat: "Formula 1, MotoGP and Formula E, this season and next.",
-  upcomingIntro: "Upcoming events from the race calendar."
+  upcomingIntro: "Upcoming events from the race calendar.",
+  ctaIntro:
+    "Open the Formula 1, MotoGP and Formula E calendar and start from a real event.",
+  whyChooseTitle: "Three series, one place",
+  whyChooseDescription: "F1, MotoGP and Formula E on one calendar.",
+  championshipsAnswer:
+    "The calendar currently has Formula 1, MotoGP and Formula E, this season and next, with seat guides, tickets and travel on each race page.",
+  seoDescription:
+    "Tickets and race travel guides for Formula 1, MotoGP and Formula E. Where to sit, where to stay and the quickest way home after the flag.",
+  seoShortDescription:
+    "Go like you've been before: tickets and race guides for Formula 1, MotoGP and Formula E.",
+  seoKeywords: [...FALLBACK_SEO_KEYWORDS]
 }
 
 function seriesSlug(race: HomePageRace): string | null {
@@ -193,21 +224,163 @@ function upcomingIntroFor(
   return `${count} upcoming ${noun}${across}${until}.`
 }
 
+const SERIES_COUNT_WORDS = [
+  "No series",
+  "One series",
+  "Two series",
+  "Three series",
+  "Four series",
+  "Five series"
+]
+
+function seriesCountLabel(count: number): string {
+  return SERIES_COUNT_WORDS[count] ?? `${count} series`
+}
+
+function seasonClause(races: readonly HomePageRace[], asOf: Date): string {
+  const years = new Set(
+    races
+      .map(race => yearOf(race.date))
+      .filter((year): year is number => year != null)
+  )
+  const thisYear = asOf.getUTCFullYear()
+  const hasThis = years.has(thisYear)
+  const hasNext = years.has(thisYear + 1)
+  if (hasThis && hasNext) return ", this season and next"
+  if (hasNext) return ", next season"
+  if (hasThis) return ", this season"
+  return ""
+}
+
+function ctaIntroFor(seriesNames: readonly string[]): string {
+  if (seriesNames.length === 0) {
+    return "Open the race calendar and start from a real event."
+  }
+  return `Open the ${andList(seriesNames)} calendar and start from a real event.`
+}
+
+function championshipsAnswerFor(
+  seriesNames: readonly string[],
+  races: readonly HomePageRace[],
+  asOf: Date,
+  packagesLive: boolean
+): string {
+  const names =
+    seriesNames.length > 0
+      ? andList(seriesNames)
+      : "Formula 1, MotoGP and Formula E"
+  const when =
+    seriesNames.length > 0
+      ? seasonClause(races, asOf)
+      : ", this season and next"
+  const base = `The calendar currently has ${names}${when}, with seat guides, tickets and travel on each race page.`
+  if (packagesLive) {
+    return `${base} Race packages and VIP hospitality are for F1 and MotoGP.`
+  }
+  return base
+}
+
+function seoDescriptionFor(
+  seriesNames: readonly string[],
+  packagesLive: boolean
+): string {
+  if (seriesNames.length === 0) return HOME_PAGE_COPY_FALLBACK.seoDescription
+  const packageSeries = seriesNames.filter(
+    name => name === "Formula 1" || name === "MotoGP"
+  )
+  const otherSeries = seriesNames.filter(
+    name => name !== "Formula 1" && name !== "MotoGP"
+  )
+  if (packagesLive && packageSeries.length > 0) {
+    if (otherSeries.length > 0) {
+      return `Race packages and VIP hospitality for ${andList(packageSeries)}, plus tickets and travel guides for ${andList(otherSeries)}. Where to sit, stay and get home.`
+    }
+    return `Race packages and VIP hospitality for ${andList(packageSeries)}, plus tickets and travel guides. Where to sit, stay and get home.`
+  }
+  return `Tickets and race travel guides for ${andList(seriesNames)}. Where to sit, where to stay and the quickest way home after the flag.`
+}
+
+function seoShortDescriptionFor(
+  seriesNames: readonly string[],
+  packagesLive: boolean
+): string {
+  if (seriesNames.length === 0)
+    return HOME_PAGE_COPY_FALLBACK.seoShortDescription
+  const packageSeries = seriesNames.filter(
+    name => name === "Formula 1" || name === "MotoGP"
+  )
+  const otherSeries = seriesNames.filter(
+    name => name !== "Formula 1" && name !== "MotoGP"
+  )
+  if (packagesLive && packageSeries.length > 0) {
+    if (otherSeries.length > 0) {
+      return `Go like you've been before: ${andList(packageSeries)} packages and VIP hospitality, plus tickets and race guides for ${andList(otherSeries)}.`
+    }
+    return `Go like you've been before: ${andList(packageSeries)} packages and VIP hospitality, plus tickets and race guides.`
+  }
+  return `Go like you've been before: tickets and race guides for ${andList(seriesNames)}.`
+}
+
+const KEYWORD_SERIES: { slug: string; pattern: RegExp }[] = [
+  { slug: "formula-e", pattern: /formula e|\bFE\b/i },
+  { slug: "f1", pattern: /\bF1\b|formula 1|formula one/i },
+  { slug: "motogp", pattern: /motogp/i },
+  { slug: "indycar", pattern: /indycar/i },
+  { slug: "wec", pattern: /\bWEC\b|le mans/i }
+]
+
+export function keywordsForListedSeries(
+  keywords: readonly string[],
+  seriesSlugs: readonly string[]
+): string[] {
+  const listed = new Set(seriesSlugs)
+  return keywords.filter(keyword => {
+    const mentioned = KEYWORD_SERIES.filter(entry =>
+      entry.pattern.test(keyword)
+    ).map(entry => entry.slug)
+    if (mentioned.length === 0) return true
+    return mentioned.every(slug => listed.has(slug))
+  })
+}
+
 export function buildHomePageCopy(
   races: readonly HomePageRace[],
-  options: { packagesLive?: boolean; asOf?: Date } = {}
+  options: {
+    packagesLive?: boolean
+    asOf?: Date
+    seriesKeywords?: readonly string[]
+  } = {}
 ): HomePageCopy {
   if (races.length === 0) return HOME_PAGE_COPY_FALLBACK
   const packagesLive = options.packagesLive ?? false
   const asOf = options.asOf ?? new Date()
   const slugs = uniqueSeriesSlugs(races)
   const seriesNames = slugs.map(seriesDisplayName)
+  const badgeNames = slugs.map(badgeLabel)
+  const seoKeywords = options.seriesKeywords
+    ? keywordsForListedSeries(options.seriesKeywords, slugs)
+    : keywordsForListedSeries(FALLBACK_SEO_KEYWORDS, slugs)
   return {
     headline: headlineFromRaces(races),
     seriesBadge: slugs.map(badgeLabel).join(" · "),
     heroSubline: heroSublineFor(seriesNames, packagesLive),
     calendarStat: calendarStatFor(seriesNames, races, asOf),
-    upcomingIntro: upcomingIntroFor(seriesNames, races)
+    upcomingIntro: upcomingIntroFor(seriesNames, races),
+    ctaIntro: ctaIntroFor(seriesNames),
+    whyChooseTitle: `${seriesCountLabel(seriesNames.length)}, one place`,
+    whyChooseDescription:
+      badgeNames.length > 0
+        ? `${andList(badgeNames)} on one calendar.`
+        : HOME_PAGE_COPY_FALLBACK.whyChooseDescription,
+    championshipsAnswer: championshipsAnswerFor(
+      seriesNames,
+      races,
+      asOf,
+      packagesLive
+    ),
+    seoDescription: seoDescriptionFor(seriesNames, packagesLive),
+    seoShortDescription: seoShortDescriptionFor(seriesNames, packagesLive),
+    seoKeywords
   }
 }
 
