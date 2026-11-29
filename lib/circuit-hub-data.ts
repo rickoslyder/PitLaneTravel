@@ -26,7 +26,14 @@ import {
   displayDistanceKm
 } from "@/lib/airport-transfer"
 import { circuitsCrumb, homeCrumb, type Crumb } from "@/lib/breadcrumbs"
-import { circuitHubPath, FORMULA_ONE_SLUG } from "@/lib/circuit-hubs"
+import {
+  circuitHubPath,
+  FORMULA_ONE_SLUG,
+  isHubRace,
+  listPhrase,
+  type HubCircuit,
+  type HubSeries
+} from "@/lib/circuit-hubs"
 import { racePagePath } from "@/lib/circuit-race-links"
 import { raceHasFinished } from "@/lib/finished-race"
 import {
@@ -82,7 +89,7 @@ export const CIRCUIT_HUB_SECTION_LABELS: Record<CircuitHubSectionId, string> = {
   seating: "Where to sit",
   "getting-there": "Getting there",
   "getting-around": "Getting around",
-  "fan-tips": "Fan tips",
+  "fan-tips": "Formula 1 fan tips",
   "know-before-you-go": "Know before you go",
   faq: "FAQ",
   sources: "Sources"
@@ -92,7 +99,7 @@ export const CIRCUIT_HUB_SUBSECTION_LABELS: Record<
   CircuitHubSubsectionId,
   string
 > = {
-  grandstands: "Grandstands",
+  grandstands: "Formula 1 grandstands",
   airports: "Airports",
   transfers: "Transfers",
   "long-distance": "Long-distance travel",
@@ -108,14 +115,18 @@ export const CIRCUIT_HUB_SUBSECTION_LABELS: Record<
 /** The core questions a hub answers when it holds the data. */
 export const CIRCUIT_HUB_FAQ_QUESTIONS = {
   carFree: "How do I get to the circuit without a car?",
-  leaving: "How long does it take to leave after the race?",
+  leaving: "How long does it take to leave after the Formula 1 race?",
   tickets: "Are tickets on sale, and where is the official seller?",
-  bag: "What size bag can I bring, and can I bring water?",
+  bag: "What size bag can I bring to the Formula 1 weekend, and can I bring water?",
   parking: "Is parking free, and do I need to book it?",
   taxi: "Can I rely on a taxi or rideshare after the race?"
 } as const
 
 export const CIRCUIT_HUB_FAQ_LIMIT = 8
+
+/** Printed beside transport notes where more than one series races. */
+export const CIRCUIT_HUB_TRANSPORT_NOTE =
+  "Shuttle, parking and access arrangements can differ between race weekends. Check with the organiser of your event."
 
 export interface HubRaceInput {
   id: string
@@ -131,7 +142,7 @@ export interface HubRaceInput {
 }
 
 export interface CircuitHubInput {
-  circuit: SelectCircuit
+  circuit: HubCircuit
   races: readonly HubRaceInput[]
   grandstands: readonly SelectGrandstand[]
   locations: readonly SelectCircuitLocation[]
@@ -248,6 +259,8 @@ export interface CircuitHub {
   path: string
   crumbs: readonly Crumb[]
   place: string
+  /** Series racing here from the first hub season, in display order. */
+  series: string[]
   hero: {
     image: CircuitHubHeroImage | null
     nextRaces: CircuitHubRace[]
@@ -260,17 +273,19 @@ export interface CircuitHub {
   upcomingRaces: CircuitHubRace[]
   finishedRaces: CircuitHubRace[]
   tickets: CircuitHubTicket[]
+  /** Formula 1 seating. Null where Formula 1 does not race. */
   seating: {
+    note: string
     summary: string
     guideHref: string
     stands: CircuitHubStand[]
-    formulaOneNote: boolean
     showPriceLegend: boolean
   } | null
   airports: CircuitHubAirport[]
   longDistance: CircuitHubTransportItem[]
   transportGroups: CircuitHubTransportGroup[]
   otherTransport: CircuitHubTransportItem[]
+  transportNote: string | null
   leaving: FanTipSlot | null
   whatToBring: FanTipSlot | null
   fanTips: { box: FanTipsBox; slots: FanTipSlot[] } | null
@@ -322,6 +337,7 @@ const SLOTS_SHOWN_ELSEWHERE: ReadonlySet<FanTipSlotId> = new Set([
 ])
 
 const CITATION_MARK = /\s*\[L?\d+\]/g
+const NAMES_FORMULA_ONE = /\bF1\b|\bformula[\s-]?(?:1|one)\b/i
 /** Stored transport rows carry no check date, so quoted prices are left out. */
 const QUOTED_PRICE =
   /[£$€¥]\s?\d|\b(?:AED|AUD|BHD|CAD|CHF|EUR|GBP|HUF|JPY|MXN|QAR|SAR|SGD|USD)\s?\d|\d\s?(?:AED|EUR|GBP|USD|QAR|euros?|pounds?|dollars?)\b/i
@@ -427,31 +443,44 @@ function hubPhoto(
   }
 }
 
+/**
+ * The licensed hero photograph when one is on file. Otherwise a credited
+ * stored photograph: where Formula 1 races, only its own photographs are used;
+ * elsewhere, only one filed against a race held here.
+ */
 function heroImage(
-  circuit: SelectCircuit,
-  slug: string
+  circuit: HubCircuit,
+  slug: string,
+  races: readonly HubRaceInput[],
+  formulaOne: boolean
 ): CircuitHubHeroImage | null {
   const licensed = hubPhoto(slug, "photo-hero", circuit.name, 1200)
   if (licensed) return { kind: "licensed", ...licensed }
-  const src = resolveRaceImage({
-    series: { slug: FORMULA_ONE_SLUG },
-    circuit: { name: circuit.name, image_url: circuit.imageUrl }
-  })
-  if (!src) return null
-  // A photograph is shown only when its credit is on record.
-  const photo = RACE_CARD_PHOTOS.find(entry => entry.src === src)
-  if (!photo) return null
-  return {
-    kind: "stored",
-    src,
-    alt: photo.alt,
-    credit: {
-      author: photo.author,
-      licence: photo.licence,
-      licenceUrl: photo.licenceUrl,
-      commonsUrl: photo.commonsUrl
+  for (const race of races) {
+    if (formulaOne && !isFormulaOne(race)) continue
+    const src = resolveRaceImage({
+      slug: race.slug,
+      series: race.series,
+      circuit: { name: circuit.name, image_url: circuit.imageUrl }
+    })
+    // A photograph is shown only when its credit is on record.
+    const photo = RACE_CARD_PHOTOS.find(
+      entry => entry.src === src && !entry.anyVenue
+    )
+    if (!photo) continue
+    return {
+      kind: "stored",
+      src: photo.src,
+      alt: photo.alt,
+      credit: {
+        author: photo.author,
+        licence: photo.licence,
+        licenceUrl: photo.licenceUrl,
+        commonsUrl: photo.commonsUrl
+      }
     }
   }
+  return null
 }
 
 function buildAirports(
@@ -485,16 +514,25 @@ function buildAirports(
   })
 }
 
+/** A note naming Formula 1 is left out where Formula 1 does not race. */
 function toTransportItem(
-  row: NormalizedTransportInfo
+  row: NormalizedTransportInfo,
+  formulaOne: boolean
 ): CircuitHubTransportItem | null {
+  const usable = (text: string | null) => {
+    const plain = plainText(text)
+    return plain && (formulaOne || !NAMES_FORMULA_ONE.test(plain))
+      ? plain
+      : null
+  }
+  if (!formulaOne && NAMES_FORMULA_ONE.test(row.label)) return null
   const item = {
     id: row.id,
     mode: row.mode.replace(/[\s-]+/g, "_"),
     label: row.label,
-    summary: plainText(row.summary),
-    details: row.details.filter(detail => plainText(detail.text)),
-    options: row.options.filter(option => plainText(option))
+    summary: usable(row.summary),
+    details: row.details.filter(detail => usable(detail.text)),
+    options: row.options.filter(option => usable(option))
   }
   if (!item.summary && !item.details.length && !item.options.length) return null
   return item
@@ -535,6 +573,7 @@ function airportSummary(airport: CircuitHubAirport): string | null {
 }
 
 function buildFaqs(input: {
+  series: readonly HubSeries[]
   airports: CircuitHubAirport[]
   groups: CircuitHubTransportGroup[]
   tickets: CircuitHubTicket[]
@@ -576,16 +615,24 @@ function buildFaqs(input: {
   if (exitReport) {
     faqs.push({
       question: CIRCUIT_HUB_FAQ_QUESTIONS.leaving,
-      answer: `Fan reports, not an official estimate. ${exitReport}`,
+      answer: `Formula 1 fan reports, not an official estimate. ${exitReport}`,
       sectionId: "leaving"
     })
   }
 
-  const ticket = input.tickets[0]
-  if (ticket) {
+  // The soonest weekend with a dated status in each series, in series order.
+  const tickets = input.series.flatMap(
+    series =>
+      input.tickets.find(ticket => ticket.seriesName === series.name) ?? []
+  )
+  if (tickets.length > 0) {
+    const statuses = tickets.map(
+      ticket =>
+        `Ticket status for the ${ticket.raceTitle} (${ticket.seriesName}), ${ticket.checkedOnLabel}: ${sentence(ticket.statusLabel)} The seller is the ${ticket.sellerName}.`
+    )
     faqs.push({
       question: CIRCUIT_HUB_FAQ_QUESTIONS.tickets,
-      answer: `Ticket status for the ${ticket.raceTitle}, ${ticket.checkedOnLabel}: ${sentence(ticket.statusLabel)} The seller is the ${ticket.sellerName}. ${brand.name} does not sell tickets.`,
+      answer: `${statuses.join(" ")} ${brand.name} does not sell tickets.`,
       sectionId: "tickets"
     })
   }
@@ -599,6 +646,7 @@ function buildFaqs(input: {
     faqs.push({
       question: CIRCUIT_HUB_FAQ_QUESTIONS.bag,
       answer: [
+        "For the Formula 1 weekend.",
         edition ? `Source: ${sentence(edition)}` : null,
         ...new Set([bag, water])
       ]
@@ -685,6 +733,8 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     .filter(race => race.status !== "cancelled")
     .sort((a, b) => startTime(a) - startTime(b))
   const open = scheduled.filter(race => !raceHasFinished(race, now))
+  const series = circuit.series
+  const formulaOne = series.some(entry => entry.slug === FORMULA_ONE_SLUG)
   const toRaces = (races: readonly HubRaceInput[]) =>
     races
       .map(race => toHubRace(race, timeZoneId, now))
@@ -700,10 +750,17 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   )
 
   const nextFormulaOne = open.find(isFormulaOne)
-  const nextRaces = toRaces(
-    [...new Set([open[0], nextFormulaOne])].filter(
-      (race): race is HubRaceInput => race !== undefined
+  const nextBySeries = series.flatMap(entry => {
+    const race = open.find(
+      candidate =>
+        candidate.series?.slug === entry.slug && racePagePath(candidate)
     )
+    return race ? [{ series: entry, race }] : []
+  })
+  const nextRaces = toRaces(
+    nextBySeries
+      .map(entry => entry.race)
+      .sort((a, b) => startTime(a) - startTime(b))
   )
 
   const tickets = open.flatMap<CircuitHubTicket>(race => {
@@ -741,13 +798,23 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
         800
       )
     }))
+  const otherSeries = series
+    .filter(entry => entry.slug !== FORMULA_ONE_SLUG)
+    .map(entry => entry.name)
   const seating =
-    stands.length > 0
+    formulaOne && stands.length > 0
       ? {
-          summary: `${stands.length} ${grandstandComparedPhrase(stands.length)} on view, cover, sun and price band.`,
+          note: [
+            "These grandstand notes describe Formula 1 seating.",
+            otherSeries.length > 0
+              ? `They are not a seating guide for other series racing here (${otherSeries.join(", ")}).`
+              : null
+          ]
+            .filter(Boolean)
+            .join(" "),
+          summary: `${stands.length} Formula 1 ${grandstandComparedPhrase(stands.length)} on view, cover, sun and price band.`,
           guideHref: `${path}/grandstands`,
           stands,
-          formulaOneNote: scheduled.some(race => !isFormulaOne(race)),
           showPriceLegend: stands.some(stand => stand.priceBand !== null)
         }
       : null
@@ -759,7 +826,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   const grouped = new Map<CircuitHubSubsectionId, CircuitHubTransportItem[]>()
   const otherTransport: CircuitHubTransportItem[] = []
   for (const row of normalized) {
-    const item = toTransportItem(row)
+    const item = toTransportItem(row, formulaOne)
     if (!item) continue
     if (isLongDistance(row)) {
       longDistance.push(item)
@@ -777,11 +844,13 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     return items ? [{ id, items }] : []
   })
 
-  const box = fanTipsForRace({
-    circuitName: name,
-    seriesSlug: FORMULA_ONE_SLUG,
-    slug: nextFormulaOne?.slug
-  })
+  const box = formulaOne
+    ? fanTipsForRace({
+        circuitName: name,
+        seriesSlug: FORMULA_ONE_SLUG,
+        slug: nextFormulaOne?.slug
+      })
+    : null
   const slots = visibleFanTipSlots(box?.slots ?? [])
     .map(withoutCitations)
     .filter(slot => slot.bullets.length > 0)
@@ -793,23 +862,22 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   const fanTips = box && remaining.length ? { box, slots: remaining } : null
 
   const keyFacts: CircuitHubFact[] = []
-  const next = upcomingRaces[0]
-  if (next) {
+  for (const { series: entry, race } of nextBySeries) {
+    const href = racePagePath(race)!
     keyFacts.push({
-      term: "Next race",
-      text: next.dates,
-      link: { label: next.title, href: next.href, external: false }
+      term: `Next ${entry.name} race`,
+      text: raceDatesLabel({ ...race, circuit: { timezone_id: timeZoneId } }),
+      link: { label: raceTitle(race), href, external: false }
     })
-  }
-  const ticket = tickets[0]
-  if (ticket) {
+    const ticket = tickets.find(item => item.raceHref === href)
+    if (!ticket) continue
     keyFacts.push({
-      term: "Tickets",
+      term: `${entry.name} tickets`,
       text: `${ticket.statusLabel} (${ticket.checkedOnLabel}) for the ${ticket.raceTitle}`,
       link: null
     })
     keyFacts.push({
-      term: "Official seller",
+      term: `${entry.name} official seller`,
       text: null,
       link: {
         label: ticket.sellerName,
@@ -842,6 +910,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
 
   const websiteUrl = httpsOnly(circuit.websiteUrl)
   const faqs = buildFaqs({
+    series,
     airports,
     groups: transportGroups,
     tickets,
@@ -856,7 +925,18 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     name
   })
 
-  const image = heroImage(circuit, slug)
+  const image = heroImage(
+    circuit,
+    slug,
+    [
+      ...open.filter(isHubRace),
+      ...scheduled
+        .filter(isHubRace)
+        .filter(race => raceHasFinished(race, now))
+        .reverse()
+    ],
+    formulaOne
+  )
   const overviewPhoto = hubPhoto(
     slug,
     "photo-overview",
@@ -891,7 +971,8 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     .filter(id => present[id])
     .map(id => ({ id, label: CIRCUIT_HUB_SECTION_LABELS[id] }))
 
-  const guideRace = nextFormulaOne ?? scheduled.filter(isFormulaOne).at(-1)
+  const hubRaces = scheduled.filter(isHubRace)
+  const guideRace = nextFormulaOne ?? hubRaces.filter(isFormulaOne).at(-1)
   const guide = guideRace
     ? guideSlugForRace({
         circuitName: name,
@@ -916,6 +997,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     path,
     crumbs: [homeCrumb, circuitsCrumb, { name, path }],
     place,
+    series: series.map(entry => entry.name),
     hero: {
       image,
       nextRaces,
@@ -933,6 +1015,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     longDistance,
     transportGroups,
     otherTransport,
+    transportNote: series.length > 1 ? CIRCUIT_HUB_TRANSPORT_NOTE : null,
     leaving,
     whatToBring,
     fanTips,
@@ -986,6 +1069,7 @@ export function buildCircuitHubJsonLd(
 
   const list = (
     id: CircuitHubSectionId,
+    label: string,
     items: Array<{ name: string; href: string }>
   ) => {
     if (items.length === 0) return
@@ -993,7 +1077,7 @@ export function buildCircuitHubJsonLd(
       "@context": "https://schema.org",
       "@type": "ItemList",
       "@id": `${url}#${id}`,
-      name: CIRCUIT_HUB_SECTION_LABELS[id],
+      name: label,
       itemListElement: items.map((item, index) => {
         const [pathname, hash] = item.href.split("#")
         return {
@@ -1007,9 +1091,14 @@ export function buildCircuitHubJsonLd(
   }
   list(
     "races",
+    CIRCUIT_HUB_SECTION_LABELS.races,
     hub.upcomingRaces.map(race => ({ name: race.title, href: race.href }))
   )
-  list("seating", hub.seating?.stands ?? [])
+  list(
+    "seating",
+    CIRCUIT_HUB_SUBSECTION_LABELS.grandstands,
+    hub.seating?.stands ?? []
+  )
 
   if (hub.faqs.length > 0) {
     output.push({
@@ -1036,11 +1125,6 @@ function addressParts(place: string): Record<string, string> {
   }
 }
 
-function listPhrase(items: string[]): string {
-  if (items.length < 2) return items.join("")
-  return `${items.slice(0, -1).join(", ")} and ${items.at(-1)}`
-}
-
 /** Title and description naming only what the page holds. */
 export function circuitHubSeo(hub: CircuitHub): {
   title: string
@@ -1048,13 +1132,15 @@ export function circuitHubSeo(hub: CircuitHub): {
 } {
   const has = (id: CircuitHubSectionId) =>
     hub.sections.some(section => section.id === id)
+  // Seating and tips cover Formula 1 only, so a shared venue says so.
+  const shared = hub.series.length > 1
   const topics = [
     has("races") ? "race dates" : null,
     has("tickets") ? "ticket status" : null,
-    has("seating") ? "where to sit" : null,
+    has("seating") ? (shared ? "Formula 1 seating" : "where to sit") : null,
     has("getting-there") ? "getting there" : null,
     has("getting-around") ? "getting around" : null,
-    has("fan-tips") ? "fan tips" : null
+    has("fan-tips") ? (shared ? "Formula 1 fan tips" : "fan tips") : null
   ].filter((topic): topic is string => topic !== null)
 
   const headline = topics.slice(0, 3)
@@ -1063,10 +1149,11 @@ export function circuitHubSeo(hub: CircuitHub): {
   const intro = topics.length
     ? `${listPhrase(topics)} for ${hub.name}${where}.`
     : `${hub.name}${where}.`
+  const racing = hub.series.length ? ` Series: ${listPhrase(hub.series)}.` : ""
   const dates = next ? ` Next: ${next.title}, ${next.dates}.` : ""
 
   return {
     title: `${hub.name}${headline.length ? `: ${listPhrase(headline)}` : ""} | ${brand.name}`,
-    description: `${intro.charAt(0).toUpperCase()}${intro.slice(1)}${dates}`
+    description: `${intro.charAt(0).toUpperCase()}${intro.slice(1)}${racing}${dates}`
   }
 }

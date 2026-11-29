@@ -3,7 +3,8 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { CircuitHubView } from "@/components/circuits/circuit-hub-view"
 import { findCircuitPhoto, type CircuitPhotoSlot } from "@/data/circuit-photos"
-import type { SelectCircuit, SelectGrandstand } from "@/db/schema"
+import type { SelectGrandstand } from "@/db/schema"
+import type { HubCircuit, HubSeries } from "@/lib/circuit-hubs"
 import {
   buildCircuitHub,
   CIRCUIT_HUB_FAQ_QUESTIONS,
@@ -15,8 +16,13 @@ import {
 const NOW = new Date("2026-11-28T12:00:00.000Z")
 const STAMP = new Date("2026-01-01T00:00:00.000Z")
 
-function circuit(overrides: Partial<SelectCircuit> = {}): SelectCircuit {
+const F1: HubSeries = { slug: "f1", name: "Formula 1", sortOrder: 0 }
+const MOTOGP: HubSeries = { slug: "motogp", name: "MotoGP", sortOrder: 2 }
+const WEC: HubSeries = { slug: "wec", name: "WEC", sortOrder: 4 }
+
+function circuit(overrides: Partial<HubCircuit> = {}): HubCircuit {
   return {
+    series: [F1],
     id: "circuit-1",
     name: "Yas Marina Circuit",
     location: "Yas Island",
@@ -212,9 +218,9 @@ describe("circuit hub with data", () => {
 
   it("answers the key facts from the rows, with a dated ticket status", () => {
     expect(hub.keyFacts.map(fact => fact.term)).toEqual([
-      "Next race",
-      "Tickets",
-      "Official seller",
+      "Next Formula 1 race",
+      "Formula 1 tickets",
+      "Formula 1 official seller",
       "Nearest airport",
       "Getting there"
     ])
@@ -347,6 +353,7 @@ describe("circuit hub races", () => {
   it("lists every series soonest first and leaves out cancelled races", () => {
     const { hub } = render(
       input({
+        circuit: circuit({ series: [F1, WEC] }),
         races: [
           race(),
           race({
@@ -383,7 +390,6 @@ describe("circuit hub races", () => {
       "wec",
       "race-2027"
     ])
-    expect(hub.seating?.formulaOneNote).toBe(true)
   })
 })
 
@@ -403,12 +409,165 @@ describe("circuit hub stored photograph", () => {
   it("shows a credited image with the credit beside it", () => {
     const { hub, html } = render(
       input({
-        circuit: unphotographed("/images/race-cards/formula-e-car.webp")
+        circuit: unphotographed(
+          "/images/race-cards/istanbul-park-formula-1.webp"
+        )
       })
     )
     expect(hub.hero.image?.kind).toBe("stored")
     expect(html).toContain("<figcaption")
-    expect(html).toContain("Photo: Morio")
+    expect(html).toContain("A Formula 1 car on track at Istanbul Park")
+  })
+
+  const venue = (
+    series: HubSeries[],
+    slugs: Array<[HubSeries, string]>,
+    imageUrl: string | null = "/images/race-cards/istanbul-park-formula-1.webp"
+  ) =>
+    buildCircuitHub(
+      input({
+        circuit: circuit({ name: "Example Circuit", series, imageUrl }),
+        races: slugs.map(([entry, slug]) =>
+          race({ id: slug, slug, series: entry })
+        )
+      })
+    ).hero.image?.src ?? null
+
+  it("shows another series its own photograph, never the stored F1 one", () => {
+    expect(venue([MOTOGP], [[MOTOGP, "some-motogp-race"]])).toBeNull()
+    expect(
+      venue([MOTOGP], [[MOTOGP, "grand-prix-of-indonesia-2027-motogp-2027"]])
+    ).toBe("/images/race-cards/mandalika-motogp.webp")
+  })
+
+  it("keeps other series' photographs off a Formula 1 venue", () => {
+    expect(
+      venue(
+        [F1, MOTOGP],
+        [
+          [F1, "some-f1-race"],
+          [MOTOGP, "grand-prix-of-indonesia-2027-motogp-2027"]
+        ],
+        null
+      )
+    ).toBeNull()
+  })
+
+  it("skips a car photograph that names no venue", () => {
+    const formulaE = { slug: "formula-e", name: "Formula E", sortOrder: 1 }
+    expect(
+      venue([formulaE], [[formulaE, "miami-e-prix-2027-formula-e-2027"]])
+    ).toBeNull()
+  })
+})
+
+describe("circuit hub series labelling", () => {
+  const motogpRace = race({
+    id: "motogp",
+    name: "Grand Prix of Qatar 2027",
+    slug: "grand-prix-of-qatar-2027-motogp-2027",
+    date: "2027-03-07T00:00:00.000Z",
+    weekend_start: null,
+    weekend_end: null,
+    series: MOTOGP
+  })
+  const wecRace = race({
+    id: "wec",
+    name: "Example 8 Hours 2027",
+    slug: "example-8-hours-2027-wec-2027",
+    date: "2027-04-01T00:00:00.000Z",
+    weekend_start: null,
+    weekend_end: null,
+    series: WEC
+  })
+
+  it("shows no Formula 1 seating, tips or guide where only others race", () => {
+    // Stored under a circuit name that has Formula 1 tips and a guide.
+    const { hub, html } = render(
+      input({
+        circuit: circuit({ series: [MOTOGP] }),
+        races: [
+          motogpRace,
+          race({
+            id: "old",
+            slug: "old-f1-race",
+            season: 2025,
+            status: "completed"
+          })
+        ],
+        transport: [
+          ...TRANSPORT,
+          {
+            id: "t-f1",
+            type: "shuttle",
+            name: "shuttle",
+            description: "Free shuttles run on Formula 1 weekends."
+          }
+        ]
+      })
+    )
+    expect(hub.seating).toBeNull()
+    expect(hub.fanTips).toBeNull()
+    expect(hub.leaving).toBeNull()
+    expect(hub.whatToBring).toBeNull()
+    expect(hub.hero.guideHref).toBeNull()
+    expect(html).not.toMatch(/grandstand|formula 1|\bF1\b|fan reports/i)
+    expect(html).toContain("Series: MotoGP")
+    expect(hub.keyFacts.map(fact => fact.term).slice(0, 3)).toEqual([
+      "Next MotoGP race",
+      "MotoGP tickets",
+      "MotoGP official seller"
+    ])
+    expect(html).toContain('href="https://tickets.motogp.com/en/"')
+    const seo = circuitHubSeo(hub)
+    expect(`${seo.title} ${seo.description}`).not.toMatch(
+      /where to sit|seating|fan tips|Formula 1/i
+    )
+    expect(seo.description).toContain("Series: MotoGP.")
+  })
+
+  it("labels Formula 1 content where series share a venue", () => {
+    const { hub, html } = render(
+      input({
+        circuit: circuit({ series: [F1, MOTOGP, WEC] }),
+        races: [race(), wecRace, motogpRace]
+      })
+    )
+    expect(hub.seating?.note).toBe(
+      "These grandstand notes describe Formula 1 seating. They are not a seating guide for other series racing here (MotoGP, WEC)."
+    )
+    expect(html).toContain("1 Formula 1 grandstand compared")
+    expect(html).toContain(">Formula 1 grandstands</h3>")
+    expect(html).toContain(">Formula 1 fan tips</h2>")
+    expect(html).toContain("These rules are for the Formula 1 weekend.")
+    expect(hub.transportNote).not.toBeNull()
+    expect(hub.hero.nextRaces.map(entry => entry.id)).toEqual([
+      "motogp",
+      "wec",
+      "race-2027"
+    ])
+    // One next race per series, Formula 1 first. No ticket row without data.
+    expect(
+      hub.keyFacts
+        .map(fact => fact.term)
+        .filter(term => /race|ticket/.test(term))
+    ).toEqual([
+      "Next Formula 1 race",
+      "Formula 1 tickets",
+      "Next MotoGP race",
+      "MotoGP tickets",
+      "Next WEC race"
+    ])
+    const tickets = hub.faqs.find(
+      faq => faq.question === CIRCUIT_HUB_FAQ_QUESTIONS.tickets
+    )!
+    expect(tickets.answer).toMatch(
+      /Abu Dhabi Grand Prix 2027 \(Formula 1\).*Grand Prix of Qatar 2027 \(MotoGP\)/
+    )
+    expect(tickets.answer).not.toContain("8 Hours")
+    expect(circuitHubSeo(hub).title).toBe(
+      "Yas Marina Circuit: race dates, ticket status and Formula 1 seating | PitLane Travel"
+    )
   })
 })
 
