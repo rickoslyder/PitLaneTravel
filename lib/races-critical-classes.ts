@@ -55,10 +55,10 @@ export const racesCriticalClassMarkup = `
 <div class="absolute inset-0 -z-10 size-full bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px]">
 <div class="bg-primary absolute inset-x-0 top-0 -z-10 m-auto size-[310px] rounded-full opacity-20 blur-[100px]"></div>
 </div>
-<div class="mx-auto max-w-7xl px-6 lg:px-8">
-<div class="mx-auto max-w-2xl text-center">
+<div class="max-w-page mx-auto w-full">
+<div class="max-w-reading">
 <h1 class="text-h1 text-foreground font-bold"></h1>
-<p class="text-muted-foreground mt-6 text-lg leading-8"></p>
+<p class="text-muted-foreground text-lead mt-6"></p>
 </div>
 </div>
 </div>
