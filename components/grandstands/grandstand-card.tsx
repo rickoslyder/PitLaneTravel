@@ -27,11 +27,11 @@ function Fact({
     <>
       <dt
         data-fact={fact}
-        className="text-muted-foreground text-xs font-medium uppercase tracking-[0.08em]"
+        className="text-muted-foreground text-small font-medium"
       >
         {label}
       </dt>
-      <dd className="text-foreground min-w-0 text-sm font-medium leading-snug">
+      <dd className="text-foreground text-small min-w-0 font-medium">
         {value ? <span aria-label={valueLabel}>{value}</span> : "—"}
       </dd>
     </>
@@ -64,10 +64,10 @@ export function GrandstandCard({
     <Card
       data-grandstand-card={grandstand.slug}
       data-grandstand-name={grandstand.name}
-      className="flex h-full flex-col overflow-hidden"
+      className="overflow-hidden"
     >
-      <div className="flex flex-1 flex-col gap-4 p-5">
-        <h3 className="text-foreground text-lg font-semibold leading-snug tracking-tight">
+      <div className="flex flex-col gap-4 p-4 sm:p-6">
+        <h3 className="text-foreground text-h3 font-semibold">
           {grandstand.name}
         </h3>
 
@@ -104,7 +104,7 @@ export function GrandstandCard({
               src={photo}
               alt={grandstand.name}
               fill
-              sizes="(max-width: 768px) 100vw, 24rem"
+              sizes="(max-width: 768px) 100vw, 42rem"
               className="object-cover"
             />
           </div>
@@ -122,11 +122,11 @@ export function GrandstandCard({
         ) : null}
 
         {pros.length > 0 || cons.length > 0 ? (
-          <div className="grid grid-cols-2 gap-4 border-t pt-4 text-sm">
+          <div className="grid gap-4 border-t pt-4 text-base sm:grid-cols-2">
             <div className="min-w-0">
               {pros.length > 0 ? (
                 <>
-                  <p className="text-muted-foreground text-xs font-medium uppercase tracking-[0.08em]">
+                  <p className="text-muted-foreground text-small font-medium">
                     Pros
                   </p>
                   <ul className="mt-2 space-y-1.5">
@@ -146,7 +146,7 @@ export function GrandstandCard({
             <div className="min-w-0">
               {cons.length > 0 ? (
                 <>
-                  <p className="text-muted-foreground text-xs font-medium uppercase tracking-[0.08em]">
+                  <p className="text-muted-foreground text-small font-medium">
                     Cons
                   </p>
                   <ul className="mt-2 space-y-1.5">

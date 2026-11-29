@@ -25,6 +25,9 @@ const PRICE_TIER_LABEL: Record<string, string> = {
 export const GRANDSTAND_PRICE_LEGEND =
   "Budget, Mid-range and Premium compare grandstands at the same circuit. They are relative bands, not ticket prices."
 
+/** Heading over the single column of stand sections. */
+export const GRANDSTAND_SECTIONS_HEADING = "Stand by stand"
+
 /**
  * Label on the grandstand card. The note beside it is already a complete
  * phrase ("Best views of …", "Best overall — …", "Best for first-timers — …"),

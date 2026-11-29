@@ -58,7 +58,7 @@ export function CircuitFansSay({
     <section
       data-fans-say-circuit=""
       aria-labelledby={headingId}
-      className="bg-card min-w-0 rounded-lg border p-5 sm:p-6"
+      className="bg-card max-w-reading min-w-0 rounded-lg border p-4 sm:p-6"
     >
       <h2 id={headingId} className="text-h2 font-semibold">
         Fans say
