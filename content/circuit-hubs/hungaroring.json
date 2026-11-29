@@ -8,9 +8,9 @@
       {
         "name": "Budapest Ferenc Liszt International",
         "code": "BUD",
-        "distance": null,
+        "distance": "about 34 km",
         "note": "Take a car or taxi.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],
@@ -39,7 +39,7 @@
           "items": [
             {
               "label": "Budapest Ferenc Liszt International (BUD)",
-              "text": "Take a car or taxi."
+              "text": "about 34 km from the circuit. Take a car or taxi."
             }
           ],
           "body": null,

@@ -9,9 +9,9 @@
       {
         "name": "Montréal-Trudeau International",
         "code": "YUL",
-        "distance": null,
+        "distance": "about 28 km",
         "note": "Take a car or taxi, or the 747 bus downtown and then metro line 4.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],
@@ -50,7 +50,7 @@
           "items": [
             {
               "label": "Montréal-Trudeau International (YUL)",
-              "text": "Take a car or taxi, or the 747 bus downtown and then metro line 4."
+              "text": "about 28 km from the circuit. Take a car or taxi, or the 747 bus downtown and then metro line 4."
             }
           ],
           "body": null,

@@ -10,8 +10,8 @@
       {
         "name": "Josep Tarradellas Barcelona-El Prat",
         "code": "BCN",
-        "distance": "around 40 minutes by road",
-        "note": "Take a car or taxi, or the train into Barcelona and then Rodalies R2 Nord to Montmeló.",
+        "distance": "about 44 km",
+        "note": "around 40 minutes by road. Take a car or taxi, or the train into Barcelona and then Rodalies R2 Nord to Montmeló.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
@@ -52,7 +52,7 @@
           "items": [
             {
               "label": "Josep Tarradellas Barcelona-El Prat (BCN)",
-              "text": "around 40 minutes by road. Take a car or taxi, or the train into Barcelona and then Rodalies R2 Nord to Montmeló."
+              "text": "about 44 km from the circuit, around 40 minutes by road. Take a car or taxi, or the train into Barcelona and then Rodalies R2 Nord to Montmeló."
             }
           ],
           "body": null,

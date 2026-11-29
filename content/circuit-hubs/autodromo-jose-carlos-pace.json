@@ -17,9 +17,9 @@
       {
         "name": "São Paulo/Guarulhos International",
         "code": "GRU",
-        "distance": null,
+        "distance": "about 50 km",
         "note": "Take a taxi or app ride, or rail to CPTM Line 9 and Estação Autódromo.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],
@@ -67,7 +67,7 @@
             },
             {
               "label": "São Paulo/Guarulhos International (GRU)",
-              "text": "Take a taxi or app ride, or rail to CPTM Line 9 and Estação Autódromo."
+              "text": "about 50 km from the circuit. Take a taxi or app ride, or rail to CPTM Line 9 and Estação Autódromo."
             }
           ],
           "body": null,

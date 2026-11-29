@@ -9,9 +9,9 @@
       {
         "name": "Bahrain International Airport",
         "code": "BAH",
-        "distance": null,
+        "distance": "about 38 km",
         "note": "Take a car, taxi or rideshare to Sakhir.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],
@@ -48,7 +48,7 @@
           "items": [
             {
               "label": "Bahrain International Airport (BAH)",
-              "text": "Take a car, taxi or rideshare to Sakhir."
+              "text": "about 38 km from the circuit. Take a car, taxi or rideshare to Sakhir."
             }
           ],
           "body": null,
