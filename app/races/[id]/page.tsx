@@ -36,6 +36,7 @@ import {
   serializeJsonLd
 } from "@/lib/site-metadata"
 import { raceHasTicketListingsAction } from "@/actions/db/ticket-listing-actions"
+import { publicTicketListingState } from "@/lib/public-ticket-status"
 import { grandstandHrefForRace } from "@/lib/circuit-race-links"
 import { circuitHubPath } from "@/lib/circuit-hubs"
 import { raceCardImage } from "@/lib/race-series-image"
@@ -204,7 +205,10 @@ export default async function RacePage({
       ) : null}
       <RaceHeroIsland
         race={raceRow}
-        ticketListings={hasTicketListings ? "listed" : "empty"}
+        ticketListings={publicTicketListingState({
+          hasListings: hasTicketListings,
+          slug: raceRow.slug
+        })}
       />
       <Suspense
         fallback={<div aria-hidden="true" style={{ minHeight: "50vh" }} />}
@@ -360,7 +364,10 @@ async function RaceDetailsLoaded({
       existingTripId={existingTripId}
       history={historyResult.isSuccess ? historyResult.data : undefined}
       coverage={coverage}
-      ticketListings={hasTicketListings ? "listed" : "empty"}
+      ticketListings={publicTicketListingState({
+        hasListings: hasTicketListings,
+        slug: raceRow.slug
+      })}
       reviewCount={reviewsResult.isSuccess ? reviewsResult.data.length : 0}
       grandstandHref={
         grandstandsResult.isSuccess
