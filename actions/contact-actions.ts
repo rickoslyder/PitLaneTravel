@@ -19,7 +19,7 @@ const limiter = rateLimit({
   uniqueTokenPerInterval: 500
 })
 
-export type ContactLogStatus =
+type ContactLogStatus =
   | "ok"
   | "rate_limited"
   | "validation_error"
@@ -28,10 +28,7 @@ export type ContactLogStatus =
   | "error"
 
 /** Server-log line for a contact submission. Status and request id only; never PII. */
-export function logContactForm(
-  status: ContactLogStatus,
-  requestId: string
-): void {
+function logContactForm(status: ContactLogStatus, requestId: string): void {
   console.log("contact_form", { status, requestId })
 }
 
