@@ -1,10 +1,11 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useMemo, useState, type ReactNode } from "react"
 import { CircuitFansSay } from "@/components/grandstands/circuit-fans-say"
 import { GrandstandComparison } from "@/components/grandstands/grandstand-comparison"
 import { CircuitSeatingMap } from "@/components/maps/circuit-seating-map"
 import type { CircuitFanNote } from "@/content/grandstand-fan-notes"
+import { showCircuitSeatingMap } from "@/data/circuit-seating-maps/match"
 import type { CircuitSeatingMapConfig } from "@/data/circuit-seating-maps/types"
 import type { SelectGrandstand } from "@/db/schema/grandstands-schema"
 import {
@@ -19,7 +20,8 @@ export function GrandstandGuide({
   map,
   trackMapUrl,
   grandstands,
-  fanNotes = null
+  fanNotes = null,
+  tickets
 }: {
   circuitName: string
   circuitSlug: string
@@ -27,6 +29,7 @@ export function GrandstandGuide({
   trackMapUrl?: string | null
   grandstands: SelectGrandstand[]
   fanNotes?: readonly CircuitFanNote[] | null
+  tickets?: ReactNode
 }) {
   const [filters, setFilters] = useState<GrandstandFilters>(
     EMPTY_GRANDSTAND_FILTERS
@@ -37,27 +40,30 @@ export function GrandstandGuide({
   )
 
   return (
-    <>
-      <CircuitSeatingMap
-        circuitName={circuitName}
-        circuitSlug={circuitSlug}
-        map={map}
-        trackMapUrl={trackMapUrl}
-        grandstands={visible.map(grandstand => ({
-          slug: grandstand.slug,
-          name: grandstand.name
-        }))}
-      />
+    <GrandstandComparison
+      circuitName={circuitName}
+      circuitSlug={circuitSlug}
+      grandstands={grandstands}
+      filters={filters}
+      onFiltersChange={setFilters}
+    >
+      {tickets}
+      {/* With no seating map and no track map, the slot stays empty. */}
+      {showCircuitSeatingMap({ map, trackMapUrl }) ? (
+        <CircuitSeatingMap
+          circuitName={circuitName}
+          circuitSlug={circuitSlug}
+          map={map}
+          trackMapUrl={trackMapUrl}
+          grandstands={visible.map(grandstand => ({
+            slug: grandstand.slug,
+            name: grandstand.name
+          }))}
+        />
+      ) : null}
       {fanNotes && fanNotes.length > 0 ? (
         <CircuitFansSay notes={fanNotes} />
       ) : null}
-      <GrandstandComparison
-        circuitName={circuitName}
-        circuitSlug={circuitSlug}
-        grandstands={grandstands}
-        filters={filters}
-        onFiltersChange={setFilters}
-      />
-    </>
+    </GrandstandComparison>
   )
 }

@@ -111,8 +111,6 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
         </PageIntro>
       </div>
 
-      <GrandstandTicketsCta race={raceLink} />
-
       <SeatingSyncProvider>
         <GrandstandGuide
           circuitName={circuit.name}
@@ -121,6 +119,7 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
           trackMapUrl={circuit.trackMapUrl}
           grandstands={ranked}
           fanNotes={fanNotes}
+          tickets={<GrandstandTicketsCta race={raceLink} />}
         />
       </SeatingSyncProvider>
     </PageContainer>
