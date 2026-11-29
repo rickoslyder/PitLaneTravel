@@ -119,6 +119,11 @@ Global styles for the app.
   body {
     @apply bg-background text-foreground;
   }
+  /* Keep the HTML hidden attribute ahead of Tailwind display utilities.
+     Circuit cards use flex, and without this they stayed in the layout. */
+  [hidden]:not([hidden="until-found"]) {
+    display: none !important;
+  }
   @media (min-width: 640px) {
     :root {
       --space-gutter: 1.5rem;

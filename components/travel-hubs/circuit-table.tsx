@@ -2,6 +2,7 @@ import Link from "next/link"
 import type { TravelHubCircuitRecord } from "@/lib/travel-hub-circuits"
 import type { TravelHubSlug } from "@/lib/travel-hubs"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
+import { cn } from "@/lib/utils"
 
 function factCell(
   kind: TravelHubSlug,
@@ -44,7 +45,10 @@ export function CircuitTable({
     <div
       id="all-circuits"
       hidden={hidden}
-      className="border-border overflow-x-auto rounded-lg border"
+      className={cn(
+        "border-border overflow-x-auto rounded-lg border",
+        hidden && "hidden"
+      )}
       tabIndex={0}
       role="region"
       aria-label="All circuits A to Z"
@@ -65,7 +69,10 @@ export function CircuitTable({
               key={circuit.slug}
               id={`row-${circuit.slug}`}
               hidden={hiddenSlugs.has(circuit.slug)}
-              className="scroll-mt-hub border-border border-t"
+              className={cn(
+                "scroll-mt-hub border-border border-t",
+                hiddenSlugs.has(circuit.slug) && "hidden"
+              )}
             >
               <td className="px-3 py-2">
                 <Link

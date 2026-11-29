@@ -104,7 +104,8 @@ export function CircuitCard({
       data-region={circuit.region ?? ""}
       data-notes={circuit.hasNotes ? "1" : "0"}
       className={cn(
-        "anchor card bg-card scroll-mt-hub border-border flex flex-col overflow-hidden rounded-lg border",
+        "anchor card bg-card scroll-mt-hub border-border overflow-hidden rounded-lg border",
+        hidden ? "hidden" : "flex flex-col",
         highlighted && "ring-foreground ring-2 ring-offset-2"
       )}
     >
