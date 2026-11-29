@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import {
+  CIRCUIT_IMAGE_CREDITS,
   RACE_SERIES_IMAGE_OVERRIDES,
   raceCardImage,
   raceImageAlt,
@@ -36,12 +37,12 @@ const VENUE_WORDS =
 
 describe("series-aware race photos", () => {
   it("ships licensed photographs from this site", () => {
-    expect(RACE_CARD_PHOTOS).toHaveLength(33)
-    expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(49)
+    expect(RACE_CARD_PHOTOS).toHaveLength(52)
+    expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(109)
     const srcs = new Set(
       RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.imageUrl)
     )
-    expect(srcs.size).toBe(33)
+    expect(srcs.size).toBe(52)
     for (const photo of RACE_CARD_PHOTOS) {
       expect(photo.src.startsWith("/images/race-cards/")).toBe(true)
       expect(photo.src.endsWith(".webp")).toBe(true)
@@ -69,7 +70,7 @@ describe("series-aware race photos", () => {
       )
     }
     const slugs = RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.raceSlug)
-    expect(new Set(slugs).size).toBe(49)
+    expect(new Set(slugs).size).toBe(109)
     for (const gap of [
       "spanish-grand-prix-2027-f1-2027",
       "grand-prix-of-japan-2027-motogp-2027",
@@ -307,5 +308,63 @@ describe("series-aware race photos", () => {
         country: "Portugal"
       })
     ).toBe("Imageless Formula E E-Prix at Imageless Port Circuit, Portugal")
+  })
+
+  it("credits every stored Formula 1 venue photo by its stored URL", () => {
+    const stored = RACE_CARD_PHOTOS.filter(photo => photo.circuitImageUrl)
+    expect(stored).toHaveLength(23)
+    expect(CIRCUIT_IMAGE_CREDITS.size).toBe(23)
+    for (const photo of stored) {
+      expect(photo.circuitImageUrl).toMatch(
+        /^https:\/\/vsszkzazjhvlecyryzon\.supabase\.co\/storage\/v1\/object\/public\/circuit_images\/commons-20261129-[a-z-]+\.jpg$/
+      )
+    }
+    const suzuka = stored.find(photo => photo.src.includes("suzuka"))!
+    const card = raceCardImage({
+      name: "Japanese Grand Prix 2028",
+      slug: "japanese-grand-prix-2028-f1-2028",
+      series: { slug: "f1", short_name: "F1", accent_color: null },
+      circuit: {
+        name: "Suzuka International Racing Course",
+        image_url: suzuka.circuitImageUrl
+      }
+    })
+    expect(card.src).toBe(suzuka.circuitImageUrl)
+    expect(card.credit).toEqual({
+      author: "Morio",
+      licence: "CC BY-SA 3.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+      commonsUrl: suzuka.commonsUrl
+    })
+    expect(card.alt).toBe(suzuka.alt)
+  })
+
+  it("credits the listed Formula 1 seasons at the swapped venues from this site", () => {
+    const card = raceCardImage({
+      name: "Belgian Grand Prix 2026",
+      slug: "belgian-grand-prix-2026-f1-2026",
+      series: { slug: "f1", short_name: "F1", accent_color: null },
+      circuit: {
+        name: "Circuit de Spa-Francorchamps",
+        image_url: "https://cdn.example/old-uncredited.jpg"
+      }
+    })
+    expect(card.src).toBe("/images/race-cards/spa-formula-1.webp")
+    expect(card.credit?.author).toBe("FrDr")
+    expect(card.credit?.licence).toBe("CC BY-SA 4.0")
+  })
+
+  it("leaves an uncredited stored photo without a credit", () => {
+    const card = raceCardImage({
+      name: "Saudi Arabian Grand Prix 2027",
+      slug: "saudi-arabian-grand-prix-2027-f1-2027",
+      series: { slug: "f1", short_name: "F1", accent_color: null },
+      circuit: {
+        name: "Jeddah Corniche Circuit",
+        image_url: "https://cdn.example/jeddah.jpg"
+      }
+    })
+    expect(card.src).toBe("https://cdn.example/jeddah.jpg")
+    expect(card.credit).toBeNull()
   })
 })

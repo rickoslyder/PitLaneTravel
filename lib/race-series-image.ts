@@ -60,6 +60,34 @@ export const RACE_SERIES_IMAGE_OVERRIDES: readonly RaceSeriesImageOverride[] =
     }))
   })
 
+/**
+ * Credits for Formula 1 venue photos stored in `circuits.image_url`, keyed by
+ * that URL. A card that falls through to the stored photo shows this credit.
+ */
+export const CIRCUIT_IMAGE_CREDITS: ReadonlyMap<
+  string,
+  { alt: string; credit: RaceImageCredit }
+> = new Map(
+  RACE_CARD_PHOTOS.flatMap(photo =>
+    photo.circuitImageUrl
+      ? [
+          [
+            photo.circuitImageUrl,
+            {
+              alt: photo.alt,
+              credit: {
+                author: photo.author,
+                licence: photo.licence,
+                licenceUrl: photo.licenceUrl,
+                commonsUrl: photo.commonsUrl
+              }
+            }
+          ] as const
+        ]
+      : []
+  )
+)
+
 export type RaceCardImageSource = {
   id?: string
   name?: string | null
@@ -203,7 +231,11 @@ export function raceCardImage(
     ? null
     : matchingOverride(source, overrides ?? RACE_SERIES_IMAGE_OVERRIDES)
   const credited =
-    override && src === usableImage(override.imageUrl) ? override : null
+    override && src === usableImage(override.imageUrl)
+      ? override
+      : src && !usableImage(source.raceImageUrl)
+        ? (CIRCUIT_IMAGE_CREDITS.get(src) ?? null)
+        : null
   const circuitName = clean(source.circuit?.name)
   const series = clean(source.series?.short_name)
   const country = clean(source.country) || clean(source.circuit?.country)

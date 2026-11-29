@@ -465,7 +465,8 @@ function heroImage(
     })
     // A photograph is shown only when its credit is on record.
     const photo = RACE_CARD_PHOTOS.find(
-      entry => entry.src === src && !entry.anyVenue
+      entry =>
+        (entry.src === src || entry.circuitImageUrl === src) && !entry.anyVenue
     )
     if (!photo) continue
     return {

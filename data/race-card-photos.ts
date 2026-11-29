@@ -17,6 +17,12 @@ export type RaceCardPhoto = {
   commonsUrl: string
   /** Shows a series' car at no particular venue, so circuit pages skip it. */
   anyVenue?: boolean
+  /**
+   * The same photograph as stored for the venue in `circuits.image_url`.
+   * Any Formula 1 card showing that stored file gets this credit, including
+   * seasons not listed in `races`.
+   */
+  circuitImageUrl?: string
   races: readonly RaceCardPhotoUse[]
 }
 
@@ -290,7 +296,11 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Formula_one_Circuit_Park_in_the_dunes_of_Zandvoort_in_the_Netherlands_(47856564401).jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-zandvoort.jpg",
     races: [
+      { slug: "dutch-grand-prix-2025", name: "Dutch Grand Prix 2025" },
+      { slug: "dutch-grand-prix-2026-f1-2026", name: "Dutch Grand Prix 2026" },
       {
         slug: "zandvoort-e-prix-2027-race-1-formula-e-2027",
         name: "Zandvoort E-Prix 2027 (Race 1)"
@@ -526,7 +536,10 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licence: "CC BY-SA 3.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     commonsUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-lusail.jpg",
     races: [
+      { slug: "qatar-grand-prix-2025", name: "Qatar Grand Prix 2025" },
       {
         slug: "qatar-grand-prix-2026-f1-2026",
         name: "Qatar Grand Prix 2026"
@@ -545,7 +558,10 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Yas_Marina_circuit_by_night.jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-yas-marina.jpg",
     races: [
+      { slug: "abu-dhabi-grand-prix-2025", name: "Abu Dhabi Grand Prix 2025" },
       {
         slug: "abu-dhabi-grand-prix-2026-f1-2026",
         name: "Abu Dhabi Grand Prix 2026"
@@ -563,10 +579,423 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl: "https://commons.wikimedia.org/wiki/File:Monaco_F1_2023.jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-monaco.jpg",
     races: [
+      { slug: "monaco-grand-prix-2025", name: "Monaco Grand Prix 2025" },
+      {
+        slug: "monaco-grand-prix-2026-f1-2026",
+        name: "Monaco Grand Prix 2026"
+      },
       {
         slug: "monaco-grand-prix-2027-f1-2027",
         name: "Monaco Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/albert-park-formula-1.webp",
+    alt: "Albert Park's main straight and grandstands, seen from above the team garages",
+    author: "AllAussieTraveller",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Albert_Park_circuit_main_straight,_pictured_from_above_teams%27_garages_in_2022.jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-albert-park.jpg",
+    races: [
+      {
+        slug: "australian-grand-prix-2025",
+        name: "Australian Grand Prix 2025"
+      },
+      {
+        slug: "australian-grand-prix-2026-f1-2026",
+        name: "Australian Grand Prix 2026"
+      },
+      {
+        slug: "australian-grand-prix-2027-f1-2027",
+        name: "Australian Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/imola-formula-1.webp",
+    alt: "An Alpine Formula 1 car on track at Imola, with Pirelli boards behind",
+    author: "Jmmuguerza",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:2025_Emilia_Romagna_Grand_Prix_01.jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-imola.jpg",
+    races: [
+      { slug: "imola-grand-prix-2025", name: "Emilia Romagna Grand Prix 2025" }
+    ]
+  },
+  {
+    src: "/images/race-cards/mexico-city-formula-1.webp",
+    alt: "The main straight and pit building at the Autódromo Hermanos Rodríguez",
+    author: "ProtoplasmaKid",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Main_straight_-_Mexican_Grand_Prix_16.JPG",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-mexico-city.jpg",
+    races: [
+      { slug: "mexico-grand-prix-2025", name: "Mexico City Grand Prix 2025" },
+      {
+        slug: "mexico-city-grand-prix-2026-f1-2026",
+        name: "Mexico City Grand Prix 2026"
+      },
+      {
+        slug: "mexico-city-grand-prix-2027-f1-2027",
+        name: "Mexico City Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/interlagos-formula-1.webp",
+    alt: "Formula 1 cars racing past a packed grandstand at Interlagos",
+    author: "Governo do Estado de São Paulo",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:F%C3%B3rmula_1_Heineken_Grande_Pr%C3%AAmio_de_S%C3%A3o_Paulo_2022_(52497099897).jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-interlagos.jpg",
+    races: [
+      { slug: "brazil-grand-prix-2025", name: "São Paulo Grand Prix 2025" },
+      {
+        slug: "brazilian-grand-prix-2026-f1-2026",
+        name: "Brazilian Grand Prix 2026"
+      },
+      {
+        slug: "brazilian-grand-prix-2027-f1-2027",
+        name: "Brazilian Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/monza-formula-1.webp",
+    alt: "An Alpine Formula 1 car on track at Monza",
+    author: "Eustace Bagge",
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Franco_Colapinto_2025_Italian_Grand_Prix_FP3.jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-monza.jpg",
+    races: [
+      { slug: "monza-grand-prix-2025", name: "Italian Grand Prix 2025" },
+      {
+        slug: "italian-grand-prix-2026-f1-2026",
+        name: "Italian Grand Prix 2026"
+      },
+      {
+        slug: "italian-grand-prix-2027-f1-2027",
+        name: "Italian Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/bahrain-formula-1.webp",
+    alt: "Formula 1 cars on the opening lap at Bahrain International Circuit",
+    author: "Habeed Hameed",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:First_lap_2014_Bahrain_Grand_Prix_(1).jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-bahrain.jpg",
+    races: [
+      { slug: "bahrain-grand-prix-2025", name: "Bahrain Grand Prix 2025" },
+      {
+        slug: "bahrain-grand-prix-2026-f1-2026",
+        name: "Bahrain Grand Prix 2026"
+      },
+      {
+        slug: "bahrain-grand-prix-2027-f1-2027",
+        name: "Bahrain Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/baku-formula-1.webp",
+    alt: "Formula 1 cars on the start-finish straight in Baku, with city towers behind",
+    author: "Press Service of the President of the Republic of Azerbaijan",
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_3.jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-baku.jpg",
+    races: [
+      {
+        slug: "azerbaijan-grand-prix-2025",
+        name: "Azerbaijan Grand Prix 2025"
+      },
+      {
+        slug: "azerbaijan-grand-prix-2026-f1-2026",
+        name: "Azerbaijan Grand Prix 2026"
+      },
+      {
+        slug: "azerbaijan-grand-prix-2027-f1-2027",
+        name: "Azerbaijan Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/barcelona-formula-1.webp",
+    alt: "An Aston Martin Formula 1 car at the Circuit de Barcelona-Catalunya",
+    author: "jtstewart",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:2024_Spanish_Grand_Prix_(53810013882).jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-barcelona.jpg",
+    races: [
+      { slug: "spanish-grand-prix-2025", name: "Spanish Grand Prix 2025" },
+      {
+        slug: "barcelona-grand-prix-2026-f1-2026",
+        name: "Barcelona Grand Prix 2026"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/spa-formula-1.webp",
+    alt: "Eau Rouge and Raidillon climbing into the forest at Spa-Francorchamps",
+    author: "FrDr",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Circuit_de_Spa-Francorchamps_03.jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-spa.jpg",
+    races: [
+      { slug: "belgian-grand-prix-2025", name: "Belgian Grand Prix 2025" },
+      {
+        slug: "belgian-grand-prix-2026-f1-2026",
+        name: "Belgian Grand Prix 2026"
+      },
+      {
+        slug: "belgian-grand-prix-2027-f1-2027",
+        name: "Belgian Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/montreal-formula-1.webp",
+    alt: "Formula 1 cars on the opening lap at Circuit Gilles Villeneuve, past the grandstands",
+    author: "Bassfish22",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Opening_lap_of_the_2025_Canadian_Grand_Prix_(cropped).jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-montreal.jpg",
+    races: [
+      { slug: "canada-grand-prix-2025", name: "Canadian Grand Prix 2025" },
+      {
+        slug: "canadian-grand-prix-2026-f1-2026",
+        name: "Canadian Grand Prix 2026"
+      },
+      {
+        slug: "canadian-grand-prix-2027-f1-2027",
+        name: "Canadian Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/cota-formula-1.webp",
+    alt: "The main straight and grandstand at Circuit of the Americas",
+    author: "Steve from Austin, TX, USA",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Circuit_of_the_Americas_-_Main_Straight.jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-cota.jpg",
+    races: [
+      { slug: "austin-grand-prix-2025", name: "United States Grand Prix 2025" },
+      {
+        slug: "united-states-grand-prix-2026-f1-2026",
+        name: "United States Grand Prix 2026"
+      },
+      {
+        slug: "united-states-grand-prix-2027-f1-2027",
+        name: "United States Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/hungaroring-formula-1.webp",
+    alt: "Fans on the main straight at the Hungaroring",
+    author: "Michał Obrochta",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Hungarian_Formula_1_GP_-_main_straight.jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-hungaroring.jpg",
+    races: [
+      { slug: "hungarian-grand-prix-2025", name: "Hungarian Grand Prix 2025" },
+      {
+        slug: "hungarian-grand-prix-2026-f1-2026",
+        name: "Hungarian Grand Prix 2026"
+      },
+      {
+        slug: "hungarian-grand-prix-2027-f1-2027",
+        name: "Hungarian Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/las-vegas-formula-1.webp",
+    alt: "A Red Bull Formula 1 car at night on the Las Vegas Strip Circuit",
+    author: "DHSgov",
+    licence: "public domain",
+    licenceUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Las_Vegas_Grand_Prix_(54941205212).jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-las-vegas.jpg",
+    races: [
+      { slug: "las-vegas-grand-prix-2025", name: "Las Vegas Grand Prix 2025" },
+      {
+        slug: "las-vegas-grand-prix-2026-f1-2026",
+        name: "Las Vegas Grand Prix 2026"
+      },
+      {
+        slug: "las-vegas-grand-prix-2027-f1-2027",
+        name: "Las Vegas Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/marina-bay-formula-1.webp",
+    alt: "Marina Bay Street Circuit grandstands with the Singapore skyline behind",
+    author: "Choo Yut Shing",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Singapore_Grand_Prix_F1_Race_(53185165012).jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-marina-bay.jpg",
+    races: [
+      { slug: "singapore-grand-prix-2025", name: "Singapore Grand Prix 2025" },
+      {
+        slug: "singapore-grand-prix-2026-f1-2026",
+        name: "Singapore Grand Prix 2026"
+      },
+      {
+        slug: "singapore-grand-prix-2027-f1-2027",
+        name: "Singapore Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/miami-formula-1.webp",
+    alt: "The start-finish straight and grandstands at Miami International Autodrome",
+    author: "Bassfish22",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Start-Finish_Straight_at_the_2024_Miami_Grand_Prix.jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-miami.jpg",
+    races: [
+      { slug: "miami-grand-prix-2025", name: "Miami Grand Prix 2025" },
+      { slug: "miami-grand-prix-2026-f1-2026", name: "Miami Grand Prix 2026" },
+      { slug: "miami-grand-prix-2027-f1-2027", name: "Miami Grand Prix 2027" }
+    ]
+  },
+  {
+    src: "/images/race-cards/red-bull-ring-formula-1.webp",
+    alt: "A Red Bull Formula 1 car on track at the Red Bull Ring",
+    author: "Lukas Raich",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2025_Nr._1_Verstappen.jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-red-bull-ring.jpg",
+    races: [
+      { slug: "austrian-grand-prix-2025", name: "Austrian Grand Prix 2025" },
+      {
+        slug: "austrian-grand-prix-2026-f1-2026",
+        name: "Austrian Grand Prix 2026"
+      },
+      {
+        slug: "austrian-grand-prix-2027-f1-2027",
+        name: "Austrian Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/shanghai-formula-1.webp",
+    alt: "Two Sauber Formula 1 cars on the grid at Shanghai International Circuit",
+    author: "Liauzh",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Bottas_%26_Zhou_on_the_grid_-_Sprint_race,_Chinese_GP_2024.jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-shanghai.jpg",
+    races: [
+      { slug: "chinese-grand-prix-2025", name: "Chinese Grand Prix 2025" },
+      {
+        slug: "chinese-grand-prix-2026-f1-2026",
+        name: "Chinese Grand Prix 2026"
+      },
+      {
+        slug: "chinese-grand-prix-2027-f1-2027",
+        name: "Chinese Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/silverstone-formula-1.webp",
+    alt: "Drivers wave to fans from the parade truck at Silverstone",
+    author: "Jen Ross",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:2024_British_Grand_Prix,_drivers_parade_(1).jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-silverstone.jpg",
+    races: [
+      { slug: "british-grand-prix-2025", name: "British Grand Prix 2025" },
+      {
+        slug: "british-grand-prix-2026-f1-2026",
+        name: "British Grand Prix 2026"
+      },
+      {
+        slug: "british-grand-prix-2027-f1-2027",
+        name: "British Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/suzuka-formula-1.webp",
+    alt: "Formula 1 cars on the opening lap at Suzuka",
+    author: "Morio",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:2012_Japanese_GP_opening_lap.jpg",
+    circuitImageUrl:
+      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-suzuka.jpg",
+    races: [
+      { slug: "japan-grand-prix-2025", name: "Japanese Grand Prix 2025" },
+      {
+        slug: "japanese-grand-prix-2026-f1-2026",
+        name: "Japanese Grand Prix 2026"
+      },
+      {
+        slug: "japanese-grand-prix-2027-f1-2027",
+        name: "Japanese Grand Prix 2027"
       }
     ]
   }
