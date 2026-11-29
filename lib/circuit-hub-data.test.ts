@@ -5,6 +5,7 @@ import { CircuitHubView } from "@/components/circuits/circuit-hub-view"
 import { findCircuitPhoto, type CircuitPhotoSlot } from "@/data/circuit-photos"
 import type { SelectGrandstand } from "@/db/schema"
 import type { HubCircuit, HubSeries } from "@/lib/circuit-hubs"
+import { listCircuitTravelContentSlugs } from "@/lib/circuit-travel-content"
 import {
   buildCircuitHub,
   CIRCUIT_HUB_FAQ_QUESTIONS,
@@ -217,6 +218,13 @@ describe("circuit hub with data", () => {
     for (const target of matches(html, /href="#([^"]+)"/g)) {
       expect(ids).toContain(target)
     }
+    for (const faq of hub.faqs) {
+      expect(ids).toContain(faq.sectionId)
+    }
+    expect(
+      hub.faqs.find(faq => faq.question === CIRCUIT_HUB_FAQ_QUESTIONS.carFree)
+        ?.sectionId
+    ).toBe("public-transport")
   })
 
   it("answers the key facts from the rows, with a dated ticket status", () => {
@@ -985,6 +993,102 @@ describe("published travel content on circuit hubs", () => {
     expect(html).toContain("77 km")
     expect(html).not.toMatch(/\b19 km\b/)
     expect(html).not.toMatch(/\b40 km\b/)
+  })
+
+  function published(name: string) {
+    return input({
+      circuit: circuit({ name, series: [MOTOGP] }),
+      races: [],
+      grandstands: [],
+      locations: [],
+      transport: []
+    })
+  }
+
+  it("chooses the nearest airport by distance when editorial rows are unsorted", () => {
+    const cases = [
+      {
+        name: "Sachsenring",
+        order: ["LEJ", "DRS", "PRG"],
+        nearest: "Dresden (DRS), about 95 km from the circuit"
+      },
+      {
+        name: "Mid-Ohio Sports Car Course",
+        order: ["CMH", "CLE", "MFD"],
+        nearest: "Mansfield Lahm Regional (MFD), about 28 km from the circuit"
+      },
+      {
+        name: "Streets of Markham",
+        order: ["YYZ", "YTZ"],
+        nearest: "Billy Bishop Toronto City (YTZ), about 35 km from the circuit"
+      }
+    ]
+    for (const item of cases) {
+      const { hub, html } = render(published(item.name))
+      expect(
+        hub.airports.map(airport => airport.key),
+        item.name
+      ).toEqual(item.order)
+      expect(
+        hub.keyFacts.find(fact => fact.term === "Nearest airport")?.text,
+        item.name
+      ).toBe(item.nearest)
+      const card = html.indexOf("Nearest airports")
+      expect(card, item.name).toBeGreaterThan(-1)
+      let cursor = card
+      for (const code of item.order) {
+        const at = html.indexOf(`(${code})`, cursor)
+        expect(at, `${item.name} ${code}`).toBeGreaterThanOrEqual(cursor)
+        cursor = at + 1
+      }
+    }
+    const sachsenring = render(published("Sachsenring"))
+    expect(
+      sachsenring.hub.keyFacts.find(fact => fact.term === "Getting there")?.text
+    ).toContain("From Leipzig/Halle (LEJ)")
+  })
+
+  it("does not call an airport nearest when a published distance is missing", () => {
+    const { hub } = render(published("Road America"))
+    expect(hub.airports.map(airport => airport.key)).toEqual([
+      "MKE",
+      "GRB",
+      "ATW",
+      "SBM"
+    ])
+    expect(hub.airports[3]?.distance).toBeNull()
+    const fact = hub.keyFacts.find(
+      entry => entry.term === "Airport" || entry.term === "Nearest airport"
+    )
+    expect(fact?.term).toBe("Airport")
+    expect(fact?.text).toBe(
+      "Milwaukee Mitchell International (MKE), about 102 km from the circuit"
+    )
+  })
+
+  it("points every FAQ at an anchor the page renders", () => {
+    const pages = [
+      render(input()),
+      ...listCircuitTravelContentSlugs().map(slug => render(published(slug)))
+    ]
+    for (const { hub, html } of pages) {
+      const ids = new Set(matches(html, /\sid="([^"]+)"/g))
+      for (const faq of hub.faqs) {
+        expect(ids, `${hub.name} ${faq.sectionId}`).toContain(faq.sectionId)
+      }
+    }
+  }, 30_000)
+
+  it("points the car-free FAQ at Getting there when Transfers is not rendered", () => {
+    const { hub, html } = render(published("MotorLand Aragón"))
+    const faq = hub.faqs.find(
+      entry => entry.question === CIRCUIT_HUB_FAQ_QUESTIONS.carFree
+    )
+    expect(faq?.sectionId).toBe("getting-there")
+    expect(html).toContain('href="#getting-there"')
+    expect(html).toContain("More under Getting there")
+    expect(html).not.toContain('href="#transfers"')
+    expect(html).not.toContain('id="transfers"')
   })
 
   it("keeps the Tempelhof bike rules labelled as the previous edition", () => {
