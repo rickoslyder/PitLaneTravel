@@ -15,6 +15,8 @@ export type RaceCardPhoto = {
   licence: string
   licenceUrl: string
   commonsUrl: string
+  /** Shows a series' car at no particular venue, so circuit pages skip it. */
+  anyVenue?: boolean
   races: readonly RaceCardPhotoUse[]
 }
 
@@ -55,6 +57,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
   },
   {
     src: "/images/race-cards/formula-e-car.webp",
+    anyVenue: true,
     alt: "A Formula E car on track",
     author: "Morio",
     licence: "CC BY-SA 4.0",
@@ -232,6 +235,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
   },
   {
     src: "/images/race-cards/formula-e-porsche.webp",
+    anyVenue: true,
     alt: "A Formula E car on track",
     author: "Matt Buck",
     licence: "CC BY-SA 2.0",

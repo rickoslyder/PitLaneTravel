@@ -1,34 +1,68 @@
-import { Metadata } from "next"
+import { cache } from "react"
+import type { Metadata } from "next"
 import Link from "next/link"
 import { getHubCircuitsAction } from "@/actions/db/circuits-actions"
 import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { circuitsCrumb, homeCrumb } from "@/lib/breadcrumbs"
-import { circuitIndexEntries } from "@/lib/circuit-index"
+import {
+  circuitIndexEntries,
+  circuitIndexHref,
+  circuitIndexSeo,
+  circuitIndexView
+} from "@/lib/circuit-index"
 import { grandstandComparedPhrase } from "@/lib/grandstand-copy"
 import { canonicalUrl, pageSeo, serializeJsonLd } from "@/lib/site-metadata"
 
-export const metadata: Metadata = {
-  title: "Circuits | PitLane Travel",
-  description:
-    "Every circuit we cover: race dates and travel pages for Formula 1 venues, and grandstand guides comparing the view, shade, price and what fans who sat there say.",
-  ...pageSeo("/circuits")
+interface PageProps {
+  searchParams: Promise<{ series?: string | string[] }>
 }
 
-/** Circuits index: each circuit's hub, and its grandstand guide if it has one. */
-export default async function CircuitsPage() {
+/** Shared by `generateMetadata` and the page body. */
+const loadEntries = cache(async () => {
   const [hubs, guided] = await Promise.all([
     getHubCircuitsAction(),
     getCircuitsWithGrandstandsAction()
   ])
-  const circuits = circuitIndexEntries(
+  return circuitIndexEntries(
     hubs.isSuccess ? hubs.data : [],
     guided.isSuccess ? guided.data : []
   )
+})
+
+export async function generateMetadata({
+  searchParams
+}: PageProps): Promise<Metadata> {
+  const { series } = await searchParams
+  const { title, description } = circuitIndexSeo(
+    circuitIndexView(await loadEntries(), series)
+  )
+  // Filtered lists share the canonical of the full index.
+  const seo = pageSeo("/circuits")
+  return {
+    title,
+    description,
+    ...seo,
+    openGraph: { ...seo.openGraph, title, description }
+  }
+}
+
+/** Circuits index: each circuit once, with its series and its pages. */
+export default async function CircuitsPage({ searchParams }: PageProps) {
+  const { series } = await searchParams
+  const {
+    filters,
+    selected,
+    entries: circuits
+  } = circuitIndexView(await loadEntries(), series)
   const hubItems = circuits.flatMap(circuit =>
     circuit.hubPath ? [{ name: circuit.name, path: circuit.hubPath }] : []
   )
+  const options = [
+    { slug: null, name: "All series" },
+    ...filters.map(({ slug, name }) => ({ slug, name }))
+  ]
 
   return (
     <PageContainer className="pb-section">
@@ -54,11 +88,32 @@ export default async function CircuitsPage() {
         title="Circuits"
         lede={
           <>
-            Pick a circuit to see its races and how to plan the trip, or compare
-            its grandstands.
+            Pick a circuit to see its races and how to plan the trip.
           </>
         }
       />
+
+      {filters.length > 1 ? (
+        <nav aria-label="Filter by series" className="pb-4">
+          <ul className="flex flex-wrap gap-x-6">
+            {options.map(option => (
+              <li key={option.slug ?? "all"}>
+                <Link
+                  href={circuitIndexHref(option.slug)}
+                  aria-current={
+                    option.slug === (selected?.slug ?? null)
+                      ? "page"
+                      : undefined
+                  }
+                  className="inline-flex min-h-11 items-center underline underline-offset-4 aria-[current=page]:font-semibold aria-[current=page]:no-underline"
+                >
+                  {option.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ) : null}
 
       {circuits.length > 0 ? (
         <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -77,12 +132,17 @@ export default async function CircuitsPage() {
                 )}
               </h2>
               <p className="text-muted-foreground text-sm">{circuit.place}</p>
+              {circuit.series.length > 0 ? (
+                <p className="text-sm">
+                  {circuit.series.map(item => item.name).join(" · ")}
+                </p>
+              ) : null}
               {circuit.grandstands ? (
                 <Link
                   href={circuit.grandstands.path}
                   className="mt-3 inline-flex min-h-11 items-center text-sm underline underline-offset-4"
                 >
-                  {circuit.grandstands.count}{" "}
+                  {circuit.grandstands.count} Formula 1{" "}
                   {grandstandComparedPhrase(circuit.grandstands.count)}
                 </Link>
               ) : null}

@@ -16,6 +16,7 @@ import {
   type CircuitHubSubsectionId,
   type CircuitHubTransportItem
 } from "@/lib/circuit-hub-data"
+import { listPhrase } from "@/lib/circuit-hubs"
 import { GRANDSTAND_PRICE_LEGEND } from "@/lib/grandstand-copy"
 import { serializeJsonLd } from "@/lib/site-metadata"
 import { cn } from "@/lib/utils"
@@ -211,6 +212,11 @@ function Hero({ hub }: { hub: CircuitHub }) {
         {hub.place ? (
           <p className="text-muted-foreground text-lg">{hub.place}</p>
         ) : null}
+        {hub.series.length > 0 ? (
+          <p className="text-muted-foreground">
+            Series: {listPhrase(hub.series)}
+          </p>
+        ) : null}
       </header>
       {nextRaces.length > 0 ? (
         <ul>
@@ -230,7 +236,7 @@ function Hero({ hub }: { hub: CircuitHub }) {
         <p className="flex flex-wrap gap-x-6">
           {guideHref ? (
             <Link href={guideHref} className={TAP_LINK}>
-              Read the travel guide
+              Read the Formula 1 travel guide
             </Link>
           ) : null}
           {websiteUrl ? (
@@ -255,7 +261,7 @@ function Hero({ hub }: { hub: CircuitHub }) {
             alt={image.alt}
             width={1600}
             height={900}
-            sizes="(min-width: 960px) 896px, 100vw"
+            sizes="(min-width: 1280px) 1232px, 100vw"
             priority
             className="aspect-video w-full rounded-lg object-cover"
           />
@@ -350,16 +356,12 @@ function Tickets({ hub }: { hub: CircuitHub }) {
 function Seating({ seating }: { seating: NonNullable<CircuitHub["seating"]> }) {
   return (
     <Section id="seating">
+      <p className="max-w-[70ch]">{seating.note}</p>
       <p className="max-w-[70ch]">{seating.summary}</p>
       <Link href={seating.guideHref} className={TAP_LINK}>
-        Full grandstand guide
+        Full Formula 1 grandstand guide
       </Link>
       <Subsection id="grandstands">
-        {seating.formulaOneNote ? (
-          <p className="text-muted-foreground max-w-[70ch] text-sm">
-            These grandstand notes describe Formula 1 seating.
-          </p>
-        ) : null}
         {seating.showPriceLegend ? (
           <p className="text-muted-foreground max-w-[70ch] text-sm">
             {GRANDSTAND_PRICE_LEGEND}
@@ -455,6 +457,11 @@ function GettingThere({ hub }: { hub: CircuitHub }) {
 function GettingAround({ hub }: { hub: CircuitHub }) {
   return (
     <Section id="getting-around">
+      {hub.transportNote ? (
+        <p className="text-muted-foreground max-w-[70ch] text-sm">
+          {hub.transportNote}
+        </p>
+      ) : null}
       {hub.transportGroups.map(group => (
         <Subsection key={group.id} id={group.id}>
           <TransportItems items={group.items} />
@@ -466,7 +473,7 @@ function GettingAround({ hub }: { hub: CircuitHub }) {
       {hub.leaving ? (
         <Subsection id="leaving">
           <p className="text-muted-foreground max-w-[70ch] text-sm">
-            Reports from fans at past events, not official timings.
+            Reports from fans at past Formula 1 events, not official timings.
           </p>
           <SlotBody slot={hub.leaving} />
         </Subsection>
@@ -617,6 +624,10 @@ export function CircuitHubView({ hub }: { hub: CircuitHub }) {
       {hub.whatToBring ? (
         <Section id="know-before-you-go">
           <Subsection id="what-to-bring">
+            <p className="text-muted-foreground max-w-[70ch] text-sm">
+              These rules are for the Formula 1 weekend. Other events can set
+              their own.
+            </p>
             <SlotBody slot={hub.whatToBring} />
           </Subsection>
         </Section>
