@@ -36,6 +36,10 @@ import {
 } from "@/lib/race-info-fill"
 import { raceKeyFacts } from "@/lib/race-key-facts"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
+import {
+  formatTravelDistance,
+  formatTravelMapDistance
+} from "@/lib/brand-format"
 import { cn } from "@/lib/utils"
 import "@/styles/prose.css"
 
@@ -224,7 +228,7 @@ function AirportFactRow({ card }: { card: RaceInfoFillCard }) {
           {card.value ? (
             <div>
               <dt className="sr-only">Distance</dt>
-              <dd>{card.value}</dd>
+              <dd>{formatTravelDistance(card.value)}</dd>
             </div>
           ) : null}
         </dl>
@@ -256,11 +260,13 @@ function InfoFactCard({ card }: { card: RaceInfoFillCard }) {
               : "mt-1 font-semibold"
           )}
         >
-          {card.value}
+          {formatTravelDistance(card.value)}
         </p>
       ) : null}
       {card.detail ? (
-        <p className="text-muted-foreground text-small mt-1">{card.detail}</p>
+        <p className="text-muted-foreground text-small mt-1">
+          {formatTravelDistance(card.detail)}
+        </p>
       ) : null}
       {card.href && card.href.startsWith("https://") ? (
         <p className="text-small mt-2">
@@ -439,7 +445,9 @@ function InfoFillBody({
               <dt className="text-muted-foreground text-small font-semibold uppercase tracking-wider">
                 {fact.term}
               </dt>
-              <dd className="mt-1 font-semibold leading-snug">{fact.text}</dd>
+              <dd className="mt-1 font-semibold leading-snug">
+                {formatTravelDistance(fact.text)}
+              </dd>
             </div>
           ))}
         </dl>

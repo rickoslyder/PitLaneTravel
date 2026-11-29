@@ -285,7 +285,7 @@ export function seasonChipForRaces(
     }
     return true
   })
-  return racedIn2026 ? "raced-in-2026" : "round-2026"
+  return racedIn2026 ? "raced-in-2026" : null
 }
 
 function sectionHrefFor(slug: string, kind: TravelHubSlug): string {

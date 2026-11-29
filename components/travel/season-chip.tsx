@@ -2,6 +2,7 @@ import {
   seasonChipLabel,
   type SeasonChip as SeasonChipKind
 } from "@/lib/travel-hub-season"
+import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
 import { cn } from "@/lib/utils"
 
 export function SeasonChip({
@@ -19,6 +20,7 @@ export function SeasonChip({
       )}
     >
       {seasonChipLabel(chip)}
+      <span className="sr-only">{TRAVEL_HUB_UI.racedIn2026Sr}</span>
     </span>
   )
 }

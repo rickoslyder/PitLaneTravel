@@ -236,7 +236,7 @@ describe("circuit hub with data", () => {
       "Nearest airport"
     ])
     expect(html).toContain('href="/races/abu-dhabi-grand-prix-2027-f1-2027"')
-    expect(html).toMatch(/checked \d{1,2} \w+ 2026/)
+    expect(html).toMatch(/checked [A-Z][a-z]+ \d{1,2}, 2026/)
     expect(hub.keyFacts[3].text).toBe(
       "Zayed International, Abu Dhabi (AUH), around 10 minutes by taxi, according to the circuit"
     )
@@ -992,8 +992,8 @@ describe("published travel content on circuit hubs", () => {
     const byCode = Object.fromEntries(airports.map(row => [row.code, row]))
     expect(byCode.SHA?.distance).toBe("about 20 km")
     expect(byCode.PVG?.distance).toBeNull()
-    expect(byCode.WUX?.distance).toBe("77 km")
-    expect(byCode.NTG?.distance).toBe("85 km")
+    expect(byCode.WUX?.distance).toBe("77 km (48 mi)")
+    expect(byCode.NTG?.distance).toBe("85 km (53 mi)")
     expect(html).toContain("about 20 km")
     expect(html).not.toContain("about 70 km")
     expect(html).toContain("77 km")

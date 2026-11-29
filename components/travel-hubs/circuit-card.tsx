@@ -1,5 +1,6 @@
 import Link from "next/link"
-import { MapPin } from "lucide-react"
+import { ArrowRight, MapPin } from "lucide-react"
+import { formatTravelDistance } from "@/lib/brand-format"
 import { AirportList } from "@/components/travel/airport-row"
 import { CreditedPhoto } from "@/components/travel/credited-photo"
 import { FactTile } from "@/components/travel/fact-tile"
@@ -29,8 +30,9 @@ function journeyLine(circuit: TravelHubCircuitRecord): string | null {
     first?.note,
     circuit.journeyNotes[0]
   ].filter((part): part is string => Boolean(part))
-  if (first?.distance && !parts.length) return first.distance
-  if (first?.distance && parts[0]) return `${first.distance} · ${parts[0]}`
+  const distance = first?.distance ? formatTravelDistance(first.distance) : null
+  if (distance && !parts.length) return distance
+  if (distance && parts[0]) return `${distance} · ${parts[0]}`
   return parts[0] ?? null
 }
 
@@ -217,41 +219,43 @@ export function CircuitCard({
             </div>
           </details>
         ) : null}
-        <p className="text-small flex flex-wrap gap-x-3 gap-y-1">
-          <Link
-            href={circuit.guideHref}
-            className="underline underline-offset-2"
-          >
-            {TRAVEL_HUB_UI.circuitPage}
-          </Link>
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
           <Link
             href={circuit.sectionHref}
-            className="underline underline-offset-2"
+            className="bg-brand text-brand-foreground hover:bg-brand-hover text-small inline-flex items-center gap-1 rounded-md px-3 py-2 font-medium"
           >
             {kind === "hotels"
               ? "Where to stay"
               : kind === "transport"
                 ? "Getting around"
                 : "Getting there"}
+            <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
+          </Link>
+          <Link
+            href={circuit.guideHref}
+            className="border-border bg-card hover:bg-secondary text-small inline-flex items-center gap-1 rounded-md border px-3 py-2 font-medium"
+          >
+            {TRAVEL_HUB_UI.circuitGuide}
+            <ArrowRight className="size-3.5 shrink-0" aria-hidden="true" />
           </Link>
           {official ? (
             <a
               href={official.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline underline-offset-2"
+              className="text-small underline underline-offset-2"
             >
               {officialLabel(circuit)}
             </a>
           ) : (
-            <span className="text-muted-foreground">
+            <span className="text-muted-foreground text-small">
               <span className="text-foreground font-semibold">
                 {TRAVEL_HUB_UI.notAddedYet}
               </span>{" "}
               {TRAVEL_HUB_UI.officialTravelPending}
             </span>
           )}
-        </p>
+        </div>
       </div>
     </article>
   )

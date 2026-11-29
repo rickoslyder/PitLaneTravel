@@ -4,7 +4,7 @@ export const TRAVEL_HUB_UI = {
   allRegions: "All regions",
   withTravelNotes: "With travel notes",
   travelNotes: "Travel notes",
-  travelNotesToCome: "Travel notes to come",
+  travelNotesToCome: "Notes pending",
   notAddedYet: "Not added yet.",
   notListedYet: "Not listed yet",
   journeyTimeNotListed: "Journey time not listed yet",
@@ -15,18 +15,20 @@ export const TRAVEL_HUB_UI = {
     count > 0 ? `Filters (${count})` : "Filters",
 
   racedIn2026: "Raced in 2026",
-  round2026: "2026 round",
+  racedIn2026Sr: ". No later race is listed on PitLane Travel yet.",
   jumpToRegion: "Jump to a region",
-  solidPin: "Solid pin: travel notes ready",
-  ringPin: "Ring: travel notes to come",
-  locatorCaption: "For finding the circuit, not for directions.",
-  officialTravel: "Official travel information",
+  solidPin: "Solid pin: travel notes",
+  ringPin: "Ring: notes pending",
+  locatorCaption: "For location only. Not for navigation.",
+  dashedLinesCaption:
+    "Dashed lines show direction, not routes. Distances are as listed.",
+  officialTravel: "Official travel page",
   officialVisitor: "Official visitor information",
   officialTransport: "Official transport information",
-  circuitPage: "Circuit page",
+  circuitGuide: "Circuit guide",
   clearFilters: "Clear filters",
   noFilterMatches: "No circuits match these filters.",
-  noPickerMatches: (query: string) => `No circuits or cities match ‘${query}’`,
+  noPickerMatches: (query: string) => `No circuits match “${query}”.`,
   showingCount: (shown: number, total: number) =>
     shown === 1
       ? `Showing 1 of ${total} circuits`
@@ -41,13 +43,14 @@ export const TRAVEL_HUB_UI = {
     if (count === 2) return "Swipe to see both steps."
     return `Swipe to see all ${count} steps.`
   },
+  moreAirports: (count: number) =>
+    count === 1 ? "1 more airport" : `${count} more airports`,
   mapCredit: "Map: Natural Earth (public domain)",
   mapCreditHref: "https://www.naturalearthdata.com/about/terms-of-use/",
-  airportNotesPending:
-    "Airport notes for this circuit are still being researched.",
-  stayNotesPending: "Stay notes for this circuit are still being researched.",
+  airportNotesPending: "Airport notes for this circuit are being checked.",
+  stayNotesPending: "Where-to-stay notes for this circuit are being written.",
   transportNotesPending:
-    "Transport notes for this circuit are still being researched.",
+    "Transport notes for this circuit are being researched.",
   researchedOrWritten: "are still being researched.",
   beingChecked: "Airport notes for this circuit are being checked."
 } as const

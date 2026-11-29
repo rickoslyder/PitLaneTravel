@@ -71,13 +71,12 @@ describe("seasonChipForRaces", () => {
     expect(seasonChipLabel("raced-in-2026")).toBe(TRAVEL_HUB_UI.racedIn2026)
   })
 
-  it("labels a still-current 2026-only calendar as 2026 round", () => {
+  it("does not chip a still-current 2026-only calendar", () => {
     expect(
       seasonChipForRaces([
         { season: 2026, status: "upcoming", date: "2026-12-15" }
       ])
-    ).toBe("round-2026")
-    expect(seasonChipLabel("round-2026")).toBe(TRAVEL_HUB_UI.round2026)
+    ).toBeNull()
   })
 
   it("does not chip a circuit that also has a later season", () => {

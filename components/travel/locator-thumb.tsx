@@ -62,6 +62,7 @@ export function LocatorThumb({
       )}
       {caption ? (
         <figcaption className="text-muted-foreground text-small mt-1.5 leading-5">
+          {TRAVEL_HUB_UI.locatorCaption}{" "}
           <a
             href={TRAVEL_HUB_UI.mapCreditHref}
             target="_blank"
@@ -70,8 +71,6 @@ export function LocatorThumb({
           >
             {TRAVEL_HUB_UI.mapCredit}
           </a>
-          {" · "}
-          {TRAVEL_HUB_UI.locatorCaption}
         </figcaption>
       ) : null}
     </figure>

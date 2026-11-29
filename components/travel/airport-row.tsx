@@ -50,7 +50,7 @@ export function AirportRow({ airport }: { airport: TravelHubAirportFact }) {
         ) : null}
         {note ? (
           <span className="text-muted-foreground text-small mt-0.5 block leading-5">
-            {note}
+            {formatTravelDistance(note, "long")}
           </span>
         ) : null}
       </span>
@@ -85,7 +85,7 @@ export function AirportList({
               key={note}
               className="text-muted-foreground text-small leading-5"
             >
-              {note}
+              {formatTravelDistance(note, "long")}
             </li>
           ))}
         </ul>

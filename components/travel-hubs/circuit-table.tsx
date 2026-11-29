@@ -135,16 +135,24 @@ export function CircuitTable({
                 <FactCell kind={kind} circuit={circuit} />
               </td>
               <td className="px-3 py-2">
-                <Link
-                  href={circuit.sectionHref}
-                  className="underline underline-offset-2"
-                >
-                  {kind === "hotels"
-                    ? "Where to stay"
-                    : kind === "transport"
-                      ? "Getting around"
-                      : "Getting there"}
-                </Link>
+                <span className="flex flex-col gap-1">
+                  <Link
+                    href={circuit.guideHref}
+                    className="underline underline-offset-2"
+                  >
+                    {TRAVEL_HUB_UI.circuitGuide}
+                  </Link>
+                  <Link
+                    href={circuit.sectionHref}
+                    className="underline underline-offset-2"
+                  >
+                    {kind === "hotels"
+                      ? "Where to stay"
+                      : kind === "transport"
+                        ? "Getting around"
+                        : "Getting there"}
+                  </Link>
+                </span>
               </td>
             </tr>
           ))}

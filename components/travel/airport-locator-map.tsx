@@ -6,6 +6,7 @@ import {
 } from "@/lib/travel-hub-maps"
 import { curatedAirportMeta } from "@/lib/airport-transfer"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
+import { formatTravelMapDistance } from "@/lib/brand-format"
 import { cn } from "@/lib/utils"
 
 export type LocatorAirportInput = {
@@ -177,7 +178,7 @@ export function AirportLocatorMap({
               : Math.max(2.6, view.w / 110)
           const caption = [
             point.code ?? (point.kind === "circuit" ? point.name : null),
-            point.distance
+            point.distance ? formatTravelMapDistance(point.distance) : null
           ]
             .filter(Boolean)
             .join(" · ")
@@ -207,6 +208,7 @@ export function AirportLocatorMap({
         })}
       </svg>
       <figcaption className="text-muted-foreground text-small mt-1.5 leading-5">
+        {TRAVEL_HUB_UI.dashedLinesCaption}{" "}
         <a
           href={TRAVEL_HUB_UI.mapCreditHref}
           target="_blank"
@@ -215,8 +217,6 @@ export function AirportLocatorMap({
         >
           {TRAVEL_HUB_UI.mapCredit}
         </a>
-        {" · "}
-        {TRAVEL_HUB_UI.locatorCaption}
       </figcaption>
     </figure>
   )

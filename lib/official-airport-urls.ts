@@ -200,7 +200,7 @@ export function officialTravelLabel(href: string): string {
     }
     return `Official site: ${host}`
   } catch {
-    return "Official travel information"
+    return "Official travel page"
   }
 }
 

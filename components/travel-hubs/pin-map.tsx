@@ -153,6 +153,7 @@ export function PinMaps({
           onSelectCircuit={onSelectCircuit}
         />
         <p className="text-muted-foreground text-small mt-2 leading-5">
+          {TRAVEL_HUB_UI.locatorCaption}{" "}
           <a
             href={TRAVEL_HUB_UI.mapCreditHref}
             target="_blank"
@@ -161,8 +162,6 @@ export function PinMaps({
           >
             {TRAVEL_HUB_UI.mapCredit}
           </a>
-          {" · "}
-          {TRAVEL_HUB_UI.locatorCaption}
           {" · "}
           {TRAVEL_HUB_UI.solidPin}
           {" · "}
