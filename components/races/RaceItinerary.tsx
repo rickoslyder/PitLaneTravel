@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { RaceWithDetails, LocalAttraction } from "@/types/race"
+import { AttractionDetailsList } from "./attraction-details"
 import { isRealItineraryItem } from "@/components/races/tabs/race-tab-visibility"
 import { useAuth } from "@clerk/nextjs"
 import { format } from "date-fns"
@@ -359,6 +360,8 @@ export function RaceItinerary({ race }: RaceItineraryProps) {
                   </div>
                 )}
                 {activity.description && <p>{activity.description}</p>}
+
+                <AttractionDetailsList details={activity.details} />
 
                 <div className="mt-4 flex flex-wrap gap-2">
                   {activity.booking_required && (
