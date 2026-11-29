@@ -48,6 +48,10 @@ describe("displayDistanceKm", () => {
     expect(displayDistanceKm("-5")).toBeNull()
     expect(displayDistanceKm("not a number")).toBeNull()
   })
+
+  it("keeps official distance phrases that are not a single figure", () => {
+    expect(displayDistanceKm("about 15–20 km")).toBe("about 15–20 km")
+  })
 })
 
 describe("OFFICIAL_CIRCUIT_AIRPORTS", () => {
@@ -117,6 +121,14 @@ describe("airportsForCircuit", () => {
 
     const istanbul = airportsForCircuit({ id: "c3", name: "Istanbul Park" })
     expect(istanbul.map(a => a.airportCode)).toEqual(["SAW", "IST"])
+    expect(istanbul[0].distanceFromCircuit).toBe("about 15–20 km")
+    expect(istanbul[0].transferTime).toBeNull()
+    expect(displayDistanceKm(istanbul[0].distanceFromCircuit)).toBe(
+      "about 15–20 km"
+    )
+    expect(curatedAirportMeta("Istanbul Park", "SAW")?.distanceLabel).toBe(
+      "about 15–20 km"
+    )
 
     const sepang = airportsForCircuit({
       id: "c4",
