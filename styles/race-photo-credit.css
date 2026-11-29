@@ -18,3 +18,11 @@
   align-items: flex-start;
   width: 100%;
 }
+
+/* Below md the closed pill is a 12rem corner chip. From md up it
+   shrinks to the credit text. */
+@media (max-width: 767px) {
+  .race-photo-credit-pill {
+    max-width: 12rem;
+  }
+}
