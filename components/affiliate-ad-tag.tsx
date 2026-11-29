@@ -2,7 +2,9 @@ import { createElement } from "react"
 
 /**
  * Always-visible affiliate marker: the word "Ad" on the same line as the
- * link, 12/16 px semibold (the `.ad-tag` rule in globals.css), muted text on the muted fill with a 1px border.
+ * link, 14/16 px semibold (`text-xs`, the smallest type-scale step), no-wrap,
+ * muted text on the muted fill with a 1px border. Screen readers hear
+ * "Ad (affiliate link)"; no aria-label on the span.
  * Light: #5C574F on #F3EFE8 (6.25:1). Dark: #D4CDC3 on #2A2622 (10.1:1).
  */
 export const affiliateAdColors = {
@@ -19,7 +21,7 @@ export function AffiliateAdTag({ id }: { id?: string }) {
       id,
       "data-affiliate-ad": "",
       className:
-        "ad-tag bg-muted text-muted-foreground inline-block shrink-0 whitespace-nowrap rounded-sm border px-1 align-middle"
+        "bg-muted text-muted-foreground inline-block shrink-0 whitespace-nowrap rounded-sm border px-1 align-middle text-xs font-semibold leading-4"
     },
     "Ad",
     createElement("span", { className: "sr-only" }, " (affiliate link)")

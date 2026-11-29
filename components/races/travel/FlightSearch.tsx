@@ -186,7 +186,7 @@ export function FlightSearch({
                         <Button
                           variant={
                             selectedDestination === airport.airportCode
-                              ? "default"
+                              ? "selected"
                               : "outline"
                           }
                           className="w-full justify-start"
