@@ -28,6 +28,7 @@ import {
   shouldDeferInterFont
 } from "@/lib/defer-inter-font"
 import { loadRacesStylesheetManifest } from "@/lib/races-stylesheet-manifest"
+import { racesDeferredStylesheetHrefs } from "@/lib/races-deferred-stylesheets"
 import { getAuthedUserId } from "@/lib/auth"
 import { ClerkProvider } from "@clerk/nextjs"
 import type { Metadata } from "next"
@@ -63,6 +64,9 @@ export default async function RootLayout({
   const pathname = (await headers()).get("x-pathname")
   const deferRacesCss = pathname === "/races" || pathname === "/races/"
   const fontManifest = loadRacesStylesheetManifest()
+  const deferredStylesheets = deferRacesCss
+    ? racesDeferredStylesheetHrefs()
+    : []
   const deferInterFont = shouldDeferInterFont(pathname, fontManifest.fontHref)
   const interFallbackCss = deferInterFont ? racesInlineFontCss() : ""
   const userId = await getAuthedUserId()
@@ -169,6 +173,20 @@ export default async function RootLayout({
                 }}
               />
             ) : null}
+            {deferredStylesheets.map(href => (
+              <link
+                key={href}
+                rel="stylesheet"
+                href={href}
+                media="print"
+                data-races-defer=""
+              />
+            ))}
+            {deferredStylesheets.map(href => (
+              <noscript key={`ns-${href}`}>
+                <link rel="stylesheet" href={href} />
+              </noscript>
+            ))}
           </head>
         ) : null}
         <body

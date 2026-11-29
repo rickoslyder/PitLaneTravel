@@ -80,14 +80,21 @@ describe("races critical css", () => {
     expect(read("app/races/layout.tsx")).not.toContain("global-styles")
     expect(read("app/races/page.tsx")).toContain("RacesCriticalCss")
     expect(read("app/races/page.tsx")).not.toContain("global-styles")
+    expect(read("app/layout.tsx")).toContain("racesDeferredStylesheetHrefs")
+    expect(read("app/layout.tsx")).toContain('data-races-defer=""')
+    expect(read("app/layout.tsx")).toContain('media="print"')
+    expect(read("app/layout.tsx")).toContain("<noscript")
     expect(read("components/races/races-critical-css.tsx")).toContain(
-      'media="print"'
+      'media = "print"'
     )
-    expect(read("components/races/races-critical-css.tsx")).toContain(
-      "<noscript>"
-    )
-    expect(read("components/races/races-critical-css.tsx")).toContain(
+    expect(read("components/races/races-critical-css.tsx")).not.toContain(
       "dangerouslySetInnerHTML"
+    )
+    expect(read("components/races/races-critical-css.tsx")).not.toContain(
+      "data-races-stylesheets"
+    )
+    expect(read("components/races/races-critical-css.tsx")).not.toContain(
+      "data-races-critical"
     )
     expect(read("app/(marketing)/page.tsx")).not.toContain("RacesCriticalCss")
     expect(read("app/series/[slug]/page.tsx")).not.toContain("RacesCriticalCss")
@@ -95,5 +102,16 @@ describe("races critical css", () => {
     expect(read("app/globals.css")).toContain(
       "@apply bg-background text-foreground"
     )
+  })
+
+  it("does not render stylesheet tags into the page body", async () => {
+    const { createElement } = await import("react")
+    const { renderToStaticMarkup } = await import("react-dom/server")
+    const { RacesCriticalCss } = await import(
+      "@/components/races/races-critical-css"
+    )
+    const html = renderToStaticMarkup(createElement(RacesCriticalCss))
+    expect(html).toBe("")
+    expect(html).not.toMatch(/<link|<style|<noscript/i)
   })
 })
