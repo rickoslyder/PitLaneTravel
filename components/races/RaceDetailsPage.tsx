@@ -53,6 +53,7 @@ import {
   resolveRaceTab,
   type RaceScheduleSession
 } from "@/components/races/tabs/race-tab-visibility"
+import { raceInfoTabHasData } from "@/components/races/tabs/RaceInfoTab"
 import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
 import { FanTipsSection } from "@/components/races/fan-tips/fan-tips-section"
 import { RaceKeyFacts } from "@/components/races/race-key-facts"
@@ -189,6 +190,24 @@ export function RaceDetailsPage({
       ),
     [scheduleSessions, race.circuit?.local_attractions, reviewCount]
   )
+  const infoHasData = raceInfoTabHasData(race, history)
+  const tabsRegionRef = useRef<HTMLDivElement>(null)
+  const tabBarRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const bar = tabBarRef.current
+    const region = tabsRegionRef.current
+    if (!bar || !region) return
+    const publishHeight = () => {
+      const height = Math.ceil(bar.getBoundingClientRect().height)
+      region.style.setProperty("--race-tab-bar-height", `${height}px`)
+    }
+    publishHeight()
+    const observer = new ResizeObserver(publishHeight)
+    observer.observe(bar)
+    return () => observer.disconnect()
+  }, [visibleTabs])
+
   const [activeTab, setActiveTab] = useState(() =>
     resolveRaceTab(initialTab || searchParams.get("tab"), {
       scheduleSessions,
@@ -451,13 +470,19 @@ export function RaceDetailsPage({
         seriesSlug={race.series?.slug}
       />
 
-      <div className="max-w-page px-gutter mx-auto w-full py-8 sm:py-12">
+      <div
+        ref={tabsRegionRef}
+        className="max-w-page px-gutter mx-auto w-full py-8 sm:py-12"
+      >
         <Tabs
           value={activeTab}
           onValueChange={handleTabChange}
           className="min-w-0 space-y-6 sm:space-y-8"
         >
-          <div className="sticky top-[var(--site-header-height)] z-40 min-w-0">
+          <div
+            ref={tabBarRef}
+            className="sticky top-[var(--site-header-height)] z-40 min-w-0"
+          >
             <div
               className={cn(
                 "bg-background/95 supports-[backdrop-filter]:bg-background/60 -mx-gutter border-b backdrop-blur-md transition-shadow duration-200",
@@ -525,7 +550,10 @@ export function RaceDetailsPage({
 
           <div
             id="tab-content"
-            className="relative min-h-[500px] min-w-0 touch-pan-y"
+            className={cn(
+              "relative min-w-0 touch-pan-y",
+              (activeTab !== "info" || infoHasData) && "min-h-[500px]"
+            )}
             role="tabpanel"
             aria-label={`${activeTabOption?.label} content`}
           >
