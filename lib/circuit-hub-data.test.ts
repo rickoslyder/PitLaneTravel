@@ -756,3 +756,28 @@ describe("licensed photograph catalogue", () => {
     expect(html).toContain("Club Corner (B/C)")
   })
 })
+
+describe("Mandalika hub photograph", () => {
+  it("uses the licensed Turn 10 hero with its CC BY 2.0 credit", () => {
+    const photo = findCircuitPhoto(
+      "pertamina-mandalika-international-circuit",
+      "photo-hero"
+    )
+    expect(photo?.author).toBe("Box Repsol")
+    expect(photo?.licence).toBe("CC BY 2.0")
+    expect(photo?.credit).toBe(
+      "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons"
+    )
+    expect(photo?.sourcePageUrl).toBe(
+      "https://commons.wikimedia.org/wiki/File:Turn_10_Mandalika_International_Circuit.jpg"
+    )
+    expect(photo?.licenceUrl).toBe(
+      "https://creativecommons.org/licenses/by/2.0"
+    )
+    expect(photo?.creditHtml).toContain(
+      "https://commons.wikimedia.org/wiki/File:Turn_10_Mandalika_International_Circuit.jpg"
+    )
+    expect(photo?.creditHtml).toContain("Box Repsol")
+    expect(photo?.creditHtml.split(">CC BY 2.0</a>")).toHaveLength(2)
+  })
+})

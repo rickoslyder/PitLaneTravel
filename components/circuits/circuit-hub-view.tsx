@@ -261,7 +261,7 @@ function Hero({ hub }: { hub: CircuitHub }) {
             alt={image.alt}
             width={1600}
             height={900}
-            sizes="(min-width: 960px) 896px, 100vw"
+            sizes="(min-width: 1280px) 1232px, 100vw"
             priority
             className="aspect-video w-full rounded-lg object-cover"
           />
