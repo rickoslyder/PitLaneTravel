@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react"
 import { GrandstandCard } from "@/components/grandstands/grandstand-card"
+import { GrandstandLegend } from "@/components/grandstands/grandstand-legend"
 import { fanLinesForStand } from "@/content/grandstand-fan-notes"
 import {
   focusGrandstand,
@@ -23,8 +24,7 @@ import {
   formatBestFor,
   formatCoverSun,
   formatPriceTier,
-  formatViewRating,
-  GRANDSTAND_METHOD_NOTE
+  formatViewRating
 } from "@/lib/grandstand-copy"
 import { slugify } from "@/lib/series"
 
@@ -111,9 +111,7 @@ export function GrandstandComparison({
 
   return (
     <section className="min-w-0 space-y-4" data-grandstand-comparison="">
-      <p className="text-muted-foreground max-w-measure text-base">
-        {GRANDSTAND_METHOD_NOTE}
-      </p>
+      <GrandstandLegend />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <FilterSelect
           id="grandstand-filter-cover"

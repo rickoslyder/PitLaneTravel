@@ -5,21 +5,12 @@ import type { GrandstandFanLine } from "@/content/grandstand-fan-notes"
 import { SelectGrandstand } from "@/db/schema/grandstands-schema"
 import {
   GRANDSTAND_CARD_BEST_FOR_LABEL,
-  GRANDSTAND_PRICE_LEGEND,
   formatBestFor,
   formatCoverSun,
   formatPriceTier,
   formatViewRating
 } from "@/lib/grandstand-copy"
 import { Check, X } from "lucide-react"
-
-export function GrandstandPriceLegend() {
-  return (
-    <p className="bg-muted/40 text-muted-foreground max-w-3xl rounded-md border px-3 py-2 text-sm">
-      {GRANDSTAND_PRICE_LEGEND}
-    </p>
-  )
-}
 
 function Fact({
   label,
@@ -142,7 +133,7 @@ export function GrandstandCard({
                     {pros.map(pro => (
                       <li key={pro} className="flex items-start gap-1.5">
                         <Check
-                          className="mt-0.5 size-3.5 shrink-0 text-green-700"
+                          className="text-success mt-0.5 size-3.5 shrink-0"
                           aria-hidden="true"
                         />
                         <span>{pro}</span>
@@ -162,7 +153,7 @@ export function GrandstandCard({
                     {cons.map(con => (
                       <li key={con} className="flex items-start gap-1.5">
                         <X
-                          className="mt-0.5 size-3.5 shrink-0 text-[#991b1b]"
+                          className="text-destructive mt-0.5 size-3.5 shrink-0"
                           aria-hidden="true"
                         />
                         <span>{con}</span>

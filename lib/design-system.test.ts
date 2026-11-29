@@ -43,7 +43,6 @@ const hexBaseline: Record<string, number> = {
   "app/packages/page.tsx": 2,
   "app/trips/[id]/_components/trip-header.tsx": 3,
   "components/affiliate-ad-tag.tsx": 9,
-  "components/grandstands/grandstand-card.tsx": 1,
   "components/grandstands/grandstand-comparison.tsx": 1,
   "components/landing/hero-photo.tsx": 11,
   "components/maps/circuit-seating-map.tsx": 9,
