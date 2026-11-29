@@ -49,7 +49,7 @@ export type FinishedRaceSeriesCalendar = {
 export type FinishedRaceFollowOn = {
   nextEdition: FinishedRaceNextEdition | null
   circuitHub: FinishedRaceCircuitHub | null
-  seriesCalendar: FinishedRaceSeriesCalendar | null
+  seriesCalendar: FinishedRaceSeriesCalendar
 }
 
 function instant(value: Date | string | null | undefined): number | null {
