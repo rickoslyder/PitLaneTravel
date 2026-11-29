@@ -1,0 +1,115 @@
+{
+  "race_slug": "grand-prix-of-the-netherlands-2026-dutch-tt-motogp-2026",
+  "series": "MotoGP",
+  "season": 2026,
+  "round": 10,
+  "circuit_slug": "tt-circuit-assen",
+  "weekend_start": "2026-06-26",
+  "weekend_end": "2026-06-28",
+  "sessions": [
+    {
+      "name": "Free Practice 1",
+      "start_local": "2026-06-26T10:45:00+02:00",
+      "start_utc": "2026-06-26T08:45:00Z",
+      "tz": "Europe/Amsterdam",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=83804cb1-a417-4213-b727-37f84b26d36e&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Practice",
+      "start_local": "2026-06-26T15:00:00+02:00",
+      "start_utc": "2026-06-26T13:00:00Z",
+      "tz": "Europe/Amsterdam",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=83804cb1-a417-4213-b727-37f84b26d36e&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Free Practice 2",
+      "start_local": "2026-06-27T10:10:00+02:00",
+      "start_utc": "2026-06-27T08:10:00Z",
+      "tz": "Europe/Amsterdam",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=83804cb1-a417-4213-b727-37f84b26d36e&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 1",
+      "start_local": "2026-06-27T10:50:00+02:00",
+      "start_utc": "2026-06-27T08:50:00Z",
+      "tz": "Europe/Amsterdam",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=83804cb1-a417-4213-b727-37f84b26d36e&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 2",
+      "start_local": "2026-06-27T11:15:00+02:00",
+      "start_utc": "2026-06-27T09:15:00Z",
+      "tz": "Europe/Amsterdam",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=83804cb1-a417-4213-b727-37f84b26d36e&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Tissot Sprint",
+      "start_local": "2026-06-27T15:00:00+02:00",
+      "start_utc": "2026-06-27T13:00:00Z",
+      "tz": "Europe/Amsterdam",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=83804cb1-a417-4213-b727-37f84b26d36e&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Warm Up",
+      "start_local": "2026-06-28T09:40:00+02:00",
+      "start_utc": "2026-06-28T07:40:00Z",
+      "tz": "Europe/Amsterdam",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=83804cb1-a417-4213-b727-37f84b26d36e&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Grand Prix race",
+      "start_local": "2026-06-28T14:00:00+02:00",
+      "start_utc": "2026-06-28T12:00:00Z",
+      "tz": "Europe/Amsterdam",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=83804cb1-a417-4213-b727-37f84b26d36e&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Ai Ogura",
+        "team": "SuperFile Trackhouse MotoGP Team",
+        "time_or_gap": "40'21.905"
+      },
+      {
+        "pos": 2,
+        "driver": "Raul Fernandez",
+        "team": "SuperFile Trackhouse MotoGP Team",
+        "time_or_gap": "+2.004"
+      },
+      {
+        "pos": 3,
+        "driver": "Jorge Martin",
+        "team": "Aprilia Racing",
+        "time_or_gap": "+3.512"
+      }
+    ],
+    "pole": {
+      "driver": "Jorge Martin",
+      "team": "Aprilia Racing",
+      "time": "1'30.812",
+      "note": "Pole = Q2 fastest (as printed on the race classification)"
+    },
+    "fastest_lap": {
+      "driver": "Ai Ogura",
+      "team": "SuperFile Trackhouse MotoGP Team",
+      "time": "1'32.483",
+      "lap": 15
+    },
+    "classification_url": "https://www.motogp.com/en/gp-results/2026/ned/motogp/rac/classification",
+    "source_url": "https://resources.motogp.com/files/results/2026/NED/MotoGP/RAC/Classification.pdf"
+  },
+  "circuit": {
+    "length_km": 4.542,
+    "laps": 26,
+    "lap_record": {
+      "time": "1'31.866",
+      "holder": "Francesco Bagnaia",
+      "year": 2024,
+      "definition": "MotoGP race lap record (fastest lap set in a MotoGP race), per official circuit information sheet and race classification"
+    },
+    "source_url": "https://resources.motogp.com/files/results/2026/NED/CircuitInformation.pdf"
+  }
+}

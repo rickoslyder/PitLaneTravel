@@ -1,0 +1,90 @@
+{
+  "race_slug": "indycar-grand-prix-of-monterey-2026-indycar-2026",
+  "series": "IndyCar",
+  "season": 2026,
+  "round": 18,
+  "circuit_slug": "weathertech-raceway-laguna-seca",
+  "weekend_start": "2026-09-04",
+  "weekend_end": "2026-09-06",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2026-09-04T14:00:00-07:00",
+      "start_utc": "2026-09-04T21:00:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.indycar.com/Schedule/2026/Laguna-Seca"
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2026-09-05T10:00:00-07:00",
+      "start_utc": "2026-09-05T17:00:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.indycar.com/Schedule/2026/Laguna-Seca"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-09-05T13:30:00-07:00",
+      "start_utc": "2026-09-05T20:30:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.indycar.com/Schedule/2026/Laguna-Seca"
+    },
+    {
+      "name": "Final Practice",
+      "start_local": "2026-09-05T17:00:00-07:00",
+      "start_utc": "2026-09-06T00:00:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.indycar.com/Schedule/2026/Laguna-Seca"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-09-06T11:30:00-07:00",
+      "start_utc": "2026-09-06T18:30:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.indycar.com/Schedule/2026/Laguna-Seca"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Scott McLaughlin",
+        "team": "Team Penske",
+        "time_or_gap": "1:59:29.6163"
+      },
+      {
+        "pos": 2,
+        "driver": "Kyle Kirkwood",
+        "team": "Andretti Global w/ Curb-Agajanian",
+        "time_or_gap": "+1.3739"
+      },
+      {
+        "pos": 3,
+        "driver": "Alexander Rossi",
+        "team": "ECR",
+        "time_or_gap": "+2.8108"
+      }
+    ],
+    "pole": {
+      "driver": "Scott McLaughlin",
+      "team": "Team Penske",
+      "time": "1:09.1363",
+      "session": "Qualifying - Firestone Fast 6"
+    },
+    "fastest_lap": {
+      "driver": "Rinus VeeKay",
+      "team": "Juncos Hollinger Racing",
+      "time": "1:11.6544"
+    },
+    "laps_completed": 95,
+    "classification_url": "https://www.indycar.com/results/ntt-indycar-series/2026/mission-foods-grand-prix-of-monterey/race",
+    "source_url": "https://www.indycar.com/results/ntt-indycar-series/2026/mission-foods-grand-prix-of-monterey/race"
+  },
+  "circuit": {
+    "length_km": 3.602,
+    "length_mi": 2.238,
+    "laps": 95,
+    "lap_record": null,
+    "source_url": "https://www.indycar.com/Schedule/2026/Laguna-Seca"
+  }
+}
