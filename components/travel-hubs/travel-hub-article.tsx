@@ -2,7 +2,6 @@ import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import { rehypeTableSectionTitles } from "@/components/guides/guide-markdown"
 import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
 import { regionLabelForTable } from "@/lib/guide-table-scroll"
-import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
 import { guideAffiliateRel } from "@/lib/guide-links"
 import type { TravelHub } from "@/lib/travel-hubs"
 import {
@@ -53,12 +52,6 @@ function markdownComponents(
           rel={affiliateRel ?? "noopener noreferrer"}
         >
           {children}
-          {affiliateRel ? (
-            <>
-              {" "}
-              <AffiliateAdTag />
-            </>
-          ) : null}
         </a>
       )
     },
