@@ -135,70 +135,71 @@ export default async function RootLayout({
       />
       <link rel="manifest" href="/site.webmanifest" />
       <html lang="en" suppressHydrationWarning>
-        {/*
-          Resource tags are siblings of <body>, not children of a React
-          <head>. React hoists style/link into the document head; an
-          explicit head list is also where Clerk and the browser insert
-          nodes, which becomes a text/HTML hydration mismatch on /races.
-          <noscript> must use raw HTML: with JS on, the parser keeps its
+        {deferRacesCss || deferInterFont ? (
+          <head>
+            {/*
+          These tags must live in a real <head> so SSR emits them there.
+          <noscript> uses raw HTML: with JS on, the parser keeps its
           contents as a text node, not a <link> element.
         */}
-        {interFallbackCss ? (
-          <style
-            data-inter-fallback=""
-            dangerouslySetInnerHTML={{ __html: interFallbackCss }}
-          />
+            {interFallbackCss ? (
+              <style
+                data-inter-fallback=""
+                dangerouslySetInnerHTML={{ __html: interFallbackCss }}
+              />
+            ) : null}
+            {deferInterFont ? (
+              <script
+                id="defer-inter-font"
+                dangerouslySetInnerHTML={{
+                  __html: deferInterFontScript(fontManifest.fontHref)
+                }}
+              />
+            ) : null}
+            {deferRacesCss && fontManifest.fontPreloadHref ? (
+              <link
+                rel="preload"
+                as="font"
+                href={fontManifest.fontPreloadHref}
+                crossOrigin="anonymous"
+                type="font/woff2"
+              />
+            ) : null}
+            {deferRacesCss ? (
+              <style
+                data-races-critical=""
+                dangerouslySetInnerHTML={{
+                  __html: `${racesInlineFontCss()}${racesCriticalCss}`
+                }}
+              />
+            ) : null}
+            {deferRacesCss ? (
+              <script
+                id="races-critical-css-unblock"
+                dangerouslySetInnerHTML={{
+                  __html: racesCriticalUnblockScript(fontManifest.fontHref)
+                }}
+              />
+            ) : null}
+            {deferredStylesheets.map(href => (
+              <link
+                key={href}
+                rel="stylesheet"
+                href={href}
+                media="print"
+                data-races-defer=""
+              />
+            ))}
+            {deferredStylesheets.map(href => (
+              <noscript
+                key={`ns-${href}`}
+                dangerouslySetInnerHTML={{
+                  __html: racesDeferredStylesheetNoscriptHtml(href)
+                }}
+              />
+            ))}
+          </head>
         ) : null}
-        {deferInterFont ? (
-          <script
-            id="defer-inter-font"
-            dangerouslySetInnerHTML={{
-              __html: deferInterFontScript(fontManifest.fontHref)
-            }}
-          />
-        ) : null}
-        {deferRacesCss && fontManifest.fontPreloadHref ? (
-          <link
-            rel="preload"
-            as="font"
-            href={fontManifest.fontPreloadHref}
-            crossOrigin="anonymous"
-            type="font/woff2"
-          />
-        ) : null}
-        {deferRacesCss ? (
-          <style
-            data-races-critical=""
-            dangerouslySetInnerHTML={{
-              __html: `${racesInlineFontCss()}${racesCriticalCss}`
-            }}
-          />
-        ) : null}
-        {deferRacesCss ? (
-          <script
-            id="races-critical-css-unblock"
-            dangerouslySetInnerHTML={{
-              __html: racesCriticalUnblockScript(fontManifest.fontHref)
-            }}
-          />
-        ) : null}
-        {deferredStylesheets.map(href => (
-          <link
-            key={href}
-            rel="stylesheet"
-            href={href}
-            media="print"
-            data-races-defer=""
-          />
-        ))}
-        {deferredStylesheets.map(href => (
-          <noscript
-            key={`ns-${href}`}
-            dangerouslySetInnerHTML={{
-              __html: racesDeferredStylesheetNoscriptHtml(href)
-            }}
-          />
-        ))}
         <body
           className={cn(
             "bg-background mx-auto min-h-screen w-full antialiased motion-safe:scroll-smooth"

@@ -92,9 +92,7 @@ describe("races critical css", () => {
       /<noscript[\s\S]*dangerouslySetInnerHTML/
     )
     expect(read("app/layout.tsx")).not.toMatch(/<noscript[^>]*>\s*<link/)
-    expect(read("app/layout.tsx")).not.toMatch(
-      /\{deferRacesCss \|\| deferInterFont \? \([\s\S]*<head>/
-    )
+    expect(read("app/layout.tsx")).toContain("<head>")
     expect(read("components/races/races-critical-css.tsx")).toContain(
       'media = "print"'
     )
