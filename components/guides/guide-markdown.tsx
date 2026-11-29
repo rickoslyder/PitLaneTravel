@@ -4,6 +4,7 @@ import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import ReactMarkdown from "react-markdown"
 import type { Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
+import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
 import { guideAffiliateRel } from "@/lib/guide-links"
 import "@/styles/prose.css"
 import "@/styles/guide-tracker.css"
@@ -84,7 +85,7 @@ function headingId(children: ReactNode): string {
 function markdownComponents(
   fitWideTables: boolean,
   scrollWideTables: boolean,
-  scrollLabel: string
+  scrollLabel?: string
 ): Components {
   return {
     a: ({ href, children }) => {
@@ -109,21 +110,13 @@ function markdownComponents(
       </h2>
     ),
     h3: ({ children }) => <h3 id={headingId(children)}>{children}</h3>,
-    table: ({ children }) => (
-      <div
-        className={
-          scrollWideTables
-            ? "guide-tracker-scroll-wrap my-6 overflow-x-auto"
-            : "my-6 overflow-x-auto"
-        }
-        {...(scrollWideTables
-          ? {
-              role: "region" as const,
-              "aria-label": scrollLabel,
-              tabIndex: 0
-            }
-          : {})}
-      >
+    td: ({ children, ...props }) => (
+      <td {...props}>
+        <span className="guide-tracker-value">{children}</span>
+      </td>
+    ),
+    table: ({ children }) => {
+      const table = (
         <table
           className={
             fitWideTables
@@ -135,8 +128,12 @@ function markdownComponents(
         >
           {children}
         </table>
-      </div>
-    )
+      )
+      if (scrollLabel) {
+        return <GuideTableScroll label={scrollLabel}>{table}</GuideTableScroll>
+      }
+      return <div className="my-6 overflow-x-auto">{table}</div>
+    }
   }
 }
 
@@ -144,12 +141,13 @@ export function GuideMarkdown({
   source,
   fitWideTables = false,
   scrollWideTables = false,
-  scrollLabel = "Table"
+  scrollLabel
 }: {
   source: string
   fitWideTables?: boolean
   /** From 640px, let five-column tables scroll inside this box. */
   scrollWideTables?: boolean
+  /** When set, the table sits in a named, focusable scroll region. */
   scrollLabel?: string
 }) {
   return (

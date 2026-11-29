@@ -165,10 +165,13 @@ describe("F1 ticket on-sale table markup", () => {
 
   it("is a keyboard-accessible scroll region with card labels on each cell", () => {
     expect(html).toContain("guide-tracker-scroll-wrap")
+    expect(html).toContain("guide-tracker-scroll-frame")
     expect(html).toContain("guide-tracker-scroll")
+    expect(html).toContain("guide-tracker-value")
     expect(html).toContain('role="region"')
     expect(html).toContain('aria-label="Formula 1 2027 ticket on-sale dates"')
     expect(html).toContain('tabindex="0"')
+    expect(html).toContain("Scroll sideways to see every column")
     expect(html).toContain('data-label="Source + checked"')
     expect(html).toContain("bahraingp.com release")
   })

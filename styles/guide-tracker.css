@@ -49,22 +49,27 @@ table.guide-tracker:has(tr > th:nth-child(5)) td:last-child {
     border-bottom: 1px solid hsl(var(--border));
   }
   table.guide-tracker:has(tr > th:nth-child(5)) td {
-    position: relative;
     box-sizing: border-box;
-    display: block;
-    padding: 0.125rem 0 0.125rem 8.25rem !important;
+    display: grid !important;
+    grid-template-columns: 7.5rem 1fr;
+    column-gap: 0.75rem;
+    align-items: start;
+    padding: 0.125rem 0 !important;
     overflow: visible;
   }
   table.guide-tracker:has(tr > th:nth-child(5)) td::before {
     content: attr(data-label);
-    position: absolute;
-    top: 0.125rem;
-    left: 0;
-    width: 7.5rem;
-    padding-inline-end: 0.75rem;
     font-weight: 600;
+    min-width: 0;
   }
-  table.guide-tracker:has(tr > th:nth-child(5)) td:first-child {
+  table.guide-tracker:has(tr > th:nth-child(5)) td > .guide-tracker-value {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  table.guide-tracker:has(tr > th:nth-child(5)) td:first-child,
+  table.guide-tracker:has(tr > th:nth-child(5))
+    td:first-child
+    > .guide-tracker-value {
     font-weight: 600;
   }
 }
@@ -90,30 +95,72 @@ table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(6) {
 
 /* F1 on-sale and WEC launch tables: scroll inside the box from 640px,
    instead of a fixed layout that breaks words mid-way. Cards stay below 640. */
+.guide-tracker-scroll-frame {
+  position: relative;
+  max-width: 100%;
+}
+.guide-tracker-scroll-wrap {
+  max-width: 100%;
+}
+.guide-tracker-scroll-wrap:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
 @media (min-width: 640px) {
-  .guide-tracker-scroll-wrap {
-    max-width: 100%;
-    overflow-x: auto;
-  }
-  .guide-tracker-scroll-wrap:focus-visible {
-    outline: 2px solid hsl(var(--ring));
-    outline-offset: 2px;
+  .guide-tracker-scroll-frame::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 2rem;
+    pointer-events: none;
+    background: linear-gradient(
+      to left,
+      hsl(var(--background)) 0%,
+      transparent 100%
+    );
   }
   /* :has() must be repeated so these beat the shared fixed-layout rules. */
   table.guide-tracker.guide-tracker-scroll:has(tr > th:nth-child(5)) {
     table-layout: auto;
-    width: max-content;
-    min-width: 100%;
+    width: 100%;
+    min-width: 56rem;
     max-width: none;
   }
   table.guide-tracker.guide-tracker-scroll:has(tr > th:nth-child(5)) th,
-  table.guide-tracker.guide-tracker-scroll:has(tr > th:nth-child(5)) td,
-  table.guide-tracker.guide-tracker-scroll:has(tr > th:nth-child(5)) a {
+  table.guide-tracker.guide-tracker-scroll:has(tr > th:nth-child(5)) td {
+    min-width: 9rem;
+    max-width: 22rem;
     overflow: visible;
     overflow-wrap: normal;
     word-break: normal;
     white-space: normal;
     -webkit-hyphens: none;
     hyphens: none;
+  }
+  table.guide-tracker.guide-tracker-scroll:has(tr > th:nth-child(5)) a {
+    overflow-wrap: normal;
+    word-break: normal;
+    -webkit-hyphens: none;
+    hyphens: none;
+  }
+  /* Official seller and source columns: keep domains on one piece. */
+  table.guide-tracker.guide-tracker-scroll:has(tr > th:nth-child(5)):not(
+      :has(tr > th:nth-child(6))
+    )
+    tr
+    > :nth-child(3),
+  table.guide-tracker.guide-tracker-scroll:has(tr > th:nth-child(5)):not(
+      :has(tr > th:nth-child(6))
+    )
+    tr
+    > :nth-child(5),
+  table.guide-tracker.guide-tracker-scroll:has(tr > th:nth-child(6):last-child)
+    tr
+    > :nth-child(5) {
+    min-width: 12rem;
+    overflow-wrap: normal;
   }
 }

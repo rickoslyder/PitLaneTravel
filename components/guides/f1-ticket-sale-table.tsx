@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import type { F1TicketSaleRow } from "@/data/guides/f1-2027-ticket-sales"
 import { guideAffiliateRel } from "@/lib/guide-links"
+import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
 import "@/styles/guide-tracker.css"
 
 const COLUMNS = [
@@ -50,12 +51,7 @@ export function F1TicketSaleTable({
   rows: readonly F1TicketSaleRow[]
 }) {
   return (
-    <div
-      className="guide-tracker-scroll-wrap my-6 overflow-x-auto"
-      role="region"
-      aria-label="Formula 1 2027 ticket on-sale dates"
-      tabIndex={0}
-    >
+    <GuideTableScroll label="Formula 1 2027 ticket on-sale dates">
       <table className="guide-tracker guide-tracker-scroll">
         <thead>
           <tr>
@@ -67,15 +63,31 @@ export function F1TicketSaleTable({
         <tbody>
           {rows.map(row => (
             <tr key={row.race}>
-              <td data-label={COLUMNS[0]}>{row.race}</td>
-              <td data-label={COLUMNS[1]}>{renderInline(row.onSaleDate)}</td>
-              <td data-label={COLUMNS[2]}>{row.seller}</td>
-              <td data-label={COLUMNS[3]}>{renderInline(row.status)}</td>
-              <td data-label={COLUMNS[4]}>{renderInline(row.source)}</td>
+              <td data-label={COLUMNS[0]}>
+                <span className="guide-tracker-value">{row.race}</span>
+              </td>
+              <td data-label={COLUMNS[1]}>
+                <span className="guide-tracker-value">
+                  {renderInline(row.onSaleDate)}
+                </span>
+              </td>
+              <td data-label={COLUMNS[2]}>
+                <span className="guide-tracker-value">{row.seller}</span>
+              </td>
+              <td data-label={COLUMNS[3]}>
+                <span className="guide-tracker-value">
+                  {renderInline(row.status)}
+                </span>
+              </td>
+              <td data-label={COLUMNS[4]}>
+                <span className="guide-tracker-value">
+                  {renderInline(row.source)}
+                </span>
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
-    </div>
+    </GuideTableScroll>
   )
 }
