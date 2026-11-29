@@ -1062,10 +1062,7 @@ const routes = [
   "/guides",
   "/plan",
   "/about",
-  "/faq",
-  "/flights",
-  "/hotels",
-  "/transport"
+  "/faq"
 ]
 
 const navLabels = ["Races", "Circuits", "Guides", "Plan", "About"]
@@ -1095,7 +1092,12 @@ test.describe("site shell", () => {
 
   test("breadcrumbs are padded at 390px", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 })
-    for (const path of ["/races", "/circuits", "/plan", "/flights"]) {
+    for (const path of [
+      "/races",
+      "/circuits",
+      "/plan",
+      "/circuits/grandstands"
+    ]) {
       const response = await page.goto(path)
       expect(response?.ok(), path).toBeTruthy()
       const crumb = page.locator("[data-site-breadcrumb]").first()
@@ -1317,4 +1319,40 @@ test.describe("circuit hubs for every series", () => {
       expect(overflow).toBeLessThanOrEqual(0)
     })
   })
+})
+
+test.describe("retired travel tools", () => {
+  for (const path of [
+    "/flights",
+    "/hotels",
+    "/transport",
+    "/flights/",
+    "/hotels/",
+    "/transport/"
+  ]) {
+    test(`${path} moves permanently to /circuits`, async ({ request }) => {
+      const response = await request.get(path, { maxRedirects: 0 })
+      expect(response.status(), path).toBe(301)
+      expect(response.headers()["location"], path).toBe("/circuits")
+    })
+  }
+})
+
+test.describe("renamed circuit slugs", () => {
+  const moves = [
+    ["/circuits/portimao", "/circuits/autodromo-internacional-do-algarve"],
+    ["/circuits/sepang", "/circuits/petronas-sepang-international-circuit"]
+  ] as const
+
+  for (const [source, destination] of moves) {
+    for (const path of [source, `${source}/`, `${source}/grandstands`]) {
+      test(`${path} moves permanently to ${destination}`, async ({
+        request
+      }) => {
+        const response = await request.get(path, { maxRedirects: 0 })
+        expect(response.status(), path).toBe(301)
+        expect(response.headers()["location"], path).toBe(destination)
+      })
+    }
+  }
 })

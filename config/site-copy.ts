@@ -290,9 +290,7 @@ export function siteCopy(live: boolean): SiteCopy {
           "Use the contact form and tell us which race you're asking about."
       }
     ],
-    faqTravelCategory: live
-      ? "Packages, VIP, flights and hotels"
-      : "Tickets, flights and hotels",
+    faqTravelCategory: live ? "Packages, VIP and travel" : "Tickets and travel",
     faqTravel: [
       ...(live
         ? [
@@ -329,10 +327,10 @@ export function siteCopy(live: boolean): SiteCopy {
         href: "/races/compare"
       },
       {
-        title: "Hotels",
+        title: "Circuits",
         description:
-          "Find somewhere to stay in the circuit's town or city. Check the distance to the track and book refundable where you can.",
-        href: "/hotels"
+          "Travel guides for each circuit: getting there, where to sit and what to know before you go.",
+        href: "/circuits"
       },
       ...(live
         ? [
@@ -346,8 +344,8 @@ export function siteCopy(live: boolean): SiteCopy {
         : [])
     ],
     helpFaqsDescription: live
-      ? "Tickets, packages, VIP, flights and hotels, answered."
-      : "Tickets, seats, flights and hotels, answered.",
+      ? "Tickets, packages, VIP and travel, answered."
+      : "Tickets, seats and travel, answered.",
     helpContactDescription: "Questions about a race? Send us a message.",
     helpAboutDescription: "Who we are and what we do.",
     helpTermsDescription: live

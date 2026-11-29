@@ -399,12 +399,13 @@ describe("#23 Go like you've been before copy", () => {
     expect(none.helpRoutes.map(route => route.title)).toEqual([
       "Race calendar",
       "Compare races",
-      "Hotels"
+      "Circuits"
     ])
     expect(help).toContain("Open contact form")
     expect(help).toContain("Race calendar")
-    expect(help).toContain("Flight search")
-    expect(help).toContain("Hotel search")
+    expect(help).toContain("Circuit travel guides")
+    expect(help).not.toContain('href="/flights"')
+    expect(help).not.toContain('href="/hotels"')
   })
 
   it("ships the circuit explorer line and grandstand metadata", () => {

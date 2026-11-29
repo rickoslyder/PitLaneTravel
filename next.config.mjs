@@ -26,6 +26,9 @@ const stripBaselinePolyfillsLoader = fileURLToPath(
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // So /flights/, /hotels/ and /transport/ can 301 in one hop. Next's default
+  // 308 would otherwise win. Other trailing slashes are handled in middleware.
+  skipTrailingSlashRedirect: true,
   // Do not set experimental.inlineCss. Next puts the whole Tailwind sheet in
   // a render-blocking <style> and again in the flight payload, which raises
   // mobile FCP and the /series/f1 main-thread time.
@@ -81,7 +84,26 @@ const nextConfig = {
         source: "/circuits/:slug/guide",
         destination: "/circuits/:slug",
         permanent: true
-      }
+      },
+      // Flights, hotels and transport now live on each circuit's page.
+      // Ship these redirects after those circuit pages are live, so visitors
+      // land on getting-there content. Exact paths only: /flights/confirmation
+      // keeps working. Trailing slashes go straight to /circuits, not via a
+      // second hop.
+      ...["/flights", "/hotels", "/transport"].flatMap(source => [
+        { source, destination: "/circuits", statusCode: 301 },
+        { source: `${source}/`, destination: "/circuits", statusCode: 301 }
+      ]),
+      // Short slugs that were live before the hub pages, now official names.
+      ...[
+        ["/circuits/portimao", "/circuits/autodromo-internacional-do-algarve"],
+        ["/circuits/sepang", "/circuits/petronas-sepang-international-circuit"]
+      ].flatMap(([source, destination]) => [
+        { source, destination, statusCode: 301 },
+        { source: `${source}/`, destination, statusCode: 301 },
+        { source: `${source}/grandstands`, destination, statusCode: 301 },
+        { source: `${source}/grandstands/`, destination, statusCode: 301 }
+      ])
     ]
   },
   webpack(config) {

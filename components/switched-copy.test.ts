@@ -131,7 +131,7 @@ describe("switched copy rendering", () => {
     it("renders both switch states from getPackagesAvailability", async () => {
       availability.mockResolvedValue({ siteWide: false, byRace: () => false })
       const none = html(await HelpPage())
-      expect(none).toContain("Tickets, seats, flights and hotels, answered.")
+      expect(none).toContain("Tickets, seats and travel, answered.")
       expect(none).not.toContain("Packages and VIP")
 
       availability.mockResolvedValue({ siteWide: true, byRace: () => true })

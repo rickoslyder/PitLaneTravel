@@ -73,7 +73,52 @@ function signedOutAfterClerkFailure(req: NextRequest) {
   return continueWithPathname(req)
 }
 
+const permanentMoves = new Map<string, string>([
+  ["/flights", "/circuits"],
+  ["/hotels", "/circuits"],
+  ["/transport", "/circuits"],
+  ["/flights/", "/circuits"],
+  ["/hotels/", "/circuits"],
+  ["/transport/", "/circuits"],
+  ["/circuits/portimao", "/circuits/autodromo-internacional-do-algarve"],
+  ["/circuits/portimao/", "/circuits/autodromo-internacional-do-algarve"],
+  [
+    "/circuits/portimao/grandstands",
+    "/circuits/autodromo-internacional-do-algarve"
+  ],
+  [
+    "/circuits/portimao/grandstands/",
+    "/circuits/autodromo-internacional-do-algarve"
+  ],
+  ["/circuits/sepang", "/circuits/petronas-sepang-international-circuit"],
+  ["/circuits/sepang/", "/circuits/petronas-sepang-international-circuit"],
+  [
+    "/circuits/sepang/grandstands",
+    "/circuits/petronas-sepang-international-circuit"
+  ],
+  [
+    "/circuits/sepang/grandstands/",
+    "/circuits/petronas-sepang-international-circuit"
+  ]
+])
+
 export default function middleware(req: NextRequest, event: NextFetchEvent) {
+  // Next would otherwise 308 trailing slashes before the 301 in
+  // next.config.mjs. Exact paths only, so /flights/confirmation is unchanged.
+  const movedTo = permanentMoves.get(req.nextUrl.pathname)
+  if (movedTo) {
+    return NextResponse.redirect(new URL(movedTo, req.url), 301)
+  }
+
+  // After skipTrailingSlashRedirect, restore the usual slash hop here so a
+  // catch-all in next.config cannot outrun the 301s above on Vercel.
+  const { pathname } = req.nextUrl
+  if (pathname.length > 1 && pathname.endsWith("/")) {
+    const dest = new URL(req.url)
+    dest.pathname = pathname.replace(/\/+$/, "")
+    return NextResponse.redirect(dest, 308)
+  }
+
   if (
     shouldSkipClerkHandshake({
       method: req.method,
