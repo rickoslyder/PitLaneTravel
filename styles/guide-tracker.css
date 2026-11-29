@@ -99,15 +99,16 @@ table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(6) {
     outline: 2px solid hsl(var(--ring));
     outline-offset: 2px;
   }
-  table.guide-tracker.guide-tracker-scroll {
+  /* :has() must be repeated so these beat the shared fixed-layout rules. */
+  table.guide-tracker.guide-tracker-scroll:has(tr > th:nth-child(5)) {
     table-layout: auto;
     width: max-content;
     min-width: 100%;
     max-width: none;
   }
-  table.guide-tracker.guide-tracker-scroll th,
-  table.guide-tracker.guide-tracker-scroll td,
-  table.guide-tracker.guide-tracker-scroll a {
+  table.guide-tracker.guide-tracker-scroll:has(tr > th:nth-child(5)) th,
+  table.guide-tracker.guide-tracker-scroll:has(tr > th:nth-child(5)) td,
+  table.guide-tracker.guide-tracker-scroll:has(tr > th:nth-child(5)) a {
     overflow: visible;
     overflow-wrap: normal;
     word-break: normal;
