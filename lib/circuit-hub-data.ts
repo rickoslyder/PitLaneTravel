@@ -223,14 +223,17 @@ export interface CircuitHubSection {
   label: string
 }
 
-/** A licensed photograph. `credit` is shown wherever the photograph is. */
+/** A licensed photograph. `creditHtml` is shown wherever the photograph is. */
 export interface CircuitHubPhoto {
   src: string
   srcSet: string
   width: number
   height: number
   alt: string
+  author: string
+  sourcePageUrl: string
   credit: string
+  creditHtml: string
   licence: string
   licenceUrl: string
 }
@@ -383,6 +386,19 @@ function toHubRace(
   }
 }
 
+/** Stand photographs use the stand name as alt text, except Club Corner,
+ *  where one photograph covers sections B and C and is captioned plainly. */
+function standPhotoAlt(
+  standSlug: string,
+  standName: string,
+  circuitName: string
+): string {
+  if (standSlug === "club-corner-b-c") {
+    return `Club Corner at ${circuitName}`
+  }
+  return `${standName} at ${circuitName}`
+}
+
 /** The licensed file for a slot, with `src` at the preferred width. */
 function hubPhoto(
   circuitSlug: string,
@@ -392,7 +408,8 @@ function hubPhoto(
 ): CircuitHubPhoto | null {
   const photo = findCircuitPhoto(circuitSlug, slot)
   const licenceUrl = httpsOnly(photo?.licenceUrl)
-  if (!photo || !licenceUrl) return null
+  const sourcePageUrl = httpsOnly(photo?.sourcePageUrl)
+  if (!photo || !licenceUrl || !sourcePageUrl) return null
   const size =
     photo.sizes.find(entry => entry.width === preferredWidth) ?? photo.sizes[0]
   return {
@@ -401,7 +418,10 @@ function hubPhoto(
     width: size.width,
     height: size.height,
     alt,
+    author: photo.author,
+    sourcePageUrl,
     credit: photo.credit,
+    creditHtml: photo.creditHtml,
     licence: photo.licence,
     licenceUrl
   }
@@ -717,7 +737,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
       photo: hubPhoto(
         slug,
         `photo-stand-${stand.slug}`,
-        `${stand.name} at ${name}`,
+        standPhotoAlt(stand.slug, stand.name, name),
         800
       )
     }))

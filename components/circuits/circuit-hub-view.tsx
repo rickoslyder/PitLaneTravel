@@ -81,12 +81,7 @@ function Subsection({
 }
 
 function CreditLine({ photo }: { photo: CircuitHubPhoto }) {
-  return (
-    <>
-      {photo.credit} ·{" "}
-      <ExternalLink href={photo.licenceUrl}>{photo.licence}</ExternalLink>
-    </>
-  )
+  return <span dangerouslySetInnerHTML={{ __html: photo.creditHtml }} />
 }
 
 /** A licensed photograph with its credit. Only the hero loads eagerly. */

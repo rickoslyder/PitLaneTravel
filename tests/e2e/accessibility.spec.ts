@@ -1242,10 +1242,17 @@ test.describe("circuit hub photographs", () => {
     await expect(page.locator('main img[fetchpriority="high"]')).toHaveCount(1)
     const credit = hero.locator("figcaption")
     await expect(credit).toBeVisible()
-    await expect(credit).toContainText(photo.credit)
+    await expect(credit).toContainText(`Photo: ${photo.author}`)
+    await expect(credit).toContainText(photo.licence)
+    await expect(
+      credit.getByRole("link", { name: photo.author, exact: true })
+    ).toHaveAttribute("href", photo.sourcePageUrl)
     await expect(
       credit.getByRole("link", { name: photo.licence, exact: true })
     ).toHaveAttribute("href", photo.licenceUrl)
+    await expect(
+      credit.getByRole("link", { name: "Wikimedia Commons", exact: true })
+    ).toHaveAttribute("href", photo.sourcePageUrl)
 
     // The shell clips sideways overflow, so measure each photograph too.
     const overflow = await page.evaluate(() => ({

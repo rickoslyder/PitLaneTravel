@@ -517,10 +517,15 @@ describe("circuit hub body photographs", () => {
     expect(captions).toHaveLength(photos.length)
     expect(hub.photoCredits).toHaveLength(photos.length)
     photos.forEach((photo, index) => {
+      const caption = decode(captions[index])
+      expect(caption.split(`>${photo.licence}</a>`)).toHaveLength(2)
       for (const text of [captions[index], listed]) {
-        expect(decode(text)).toContain(photo.credit)
-        expect(decode(text)).toContain(`href="${photo.licenceUrl}"`)
-        expect(decode(text)).toContain(`>${photo.licence}</a>`)
+        const html = decode(text)
+        expect(html).toContain(photo.creditHtml)
+        expect(html).toContain(`href="${photo.sourcePageUrl}"`)
+        expect(html).toContain(`>${photo.author}</a>`)
+        expect(html).toContain(`href="${photo.licenceUrl}"`)
+        expect(html).toContain(`>${photo.licence}</a>`)
       }
     })
   })
@@ -543,5 +548,52 @@ describe("circuit hub body photographs", () => {
       name,
       `${name} overview`
     ])
+  })
+})
+
+describe("licensed photograph catalogue", () => {
+  it("keys Portimão and Sepang to the hub slugs and omits dropped stands", () => {
+    expect(
+      findCircuitPhoto("autodromo-internacional-do-algarve", "photo-hero")
+    ).not.toBeNull()
+    expect(
+      findCircuitPhoto("petronas-sepang-international-circuit", "photo-hero")
+    ).not.toBeNull()
+    expect(findCircuitPhoto("portimao", "photo-hero")).toBeNull()
+    expect(findCircuitPhoto("sepang", "photo-hero")).toBeNull()
+    expect(
+      findCircuitPhoto("silverstone-circuit", "photo-stand-landostand-stowe")
+    ).toBeNull()
+    expect(
+      findCircuitPhoto(
+        "hungaroring",
+        "photo-stand-hungaroring-grandstand-formerly-super-gold"
+      )
+    ).toBeNull()
+    expect(
+      findCircuitPhoto(
+        "lusail-international-circuit",
+        "photo-stand-main-grandstand-zones-a-f-main-straight"
+      )
+    ).not.toBeNull()
+  })
+
+  it("captions the Club Corner photograph without a lettered section", () => {
+    const { html } = render(
+      input({
+        circuit: circuit({ name: "Silverstone Circuit" }),
+        grandstands: [
+          {
+            ...stand(),
+            id: "club",
+            name: "Club Corner (B/C)",
+            slug: "club-corner-b-c"
+          }
+        ]
+      })
+    )
+    expect(html).toContain('alt="Club Corner at Silverstone Circuit"')
+    expect(html).not.toContain("Club Corner (B/C) at")
+    expect(html).toContain("Club Corner (B/C)")
   })
 })
