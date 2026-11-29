@@ -17,6 +17,7 @@ import { toast } from "sonner"
 import { seriesDisplayName } from "@/lib/series"
 import { raceHasFinished } from "@/lib/finished-race"
 import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
+import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { useEffect, useState, useMemo } from "react"
 import type { TicketListingState } from "@/components/races/tickets/ticket-availability"
 import { TICKETS_NOT_LISTED_NOTE } from "@/components/races/tickets/ticket-presentation"
@@ -42,12 +43,14 @@ interface RaceHeroProps {
   existingTripId?: string
   onTabChange: (tab: string) => void
   ticketListings?: TicketListingState
+  finishedRaceFollowOn?: FinishedRaceFollowOn | null
 }
 
 export function RaceHero({
   race,
   onTabChange,
-  ticketListings = "listed"
+  ticketListings = "listed",
+  finishedRaceFollowOn
 }: RaceHeroProps) {
   const [timeLeft, setTimeLeft] = useState(() =>
     remainingUntil(new Date(race.date), new Date())
@@ -263,6 +266,7 @@ export function RaceHero({
               {finished ? (
                 <FinishedRaceNotice
                   series={race.series}
+                  followOn={finishedRaceFollowOn}
                   className="text-white"
                 />
               ) : (
