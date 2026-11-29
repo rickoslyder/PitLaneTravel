@@ -86,9 +86,11 @@ describe("fan tips slots", () => {
 
     const html = markup(tips)
     expect(fanTipsStatusText(tips)).toBe(
-      "On the official F1 calendar as of Oct 31, 2026. Status line stays."
+      "On the official F1 calendar as of October 31, 2026. Status line stays."
     )
-    expect(html).toContain("On the official F1 calendar as of Oct 31, 2026.")
+    expect(html).toContain(
+      "On the official F1 calendar as of October 31, 2026."
+    )
     expect(html).toContain("Getting out")
     expect(html).toContain("Leave before the podium. (2025)")
     expect(html).not.toContain("Queues to expect")
@@ -309,5 +311,16 @@ describe("fan tips series guard", () => {
         seriesSlug: "f1"
       })
     ).not.toBeNull()
+  })
+})
+
+describe("fan report label", () => {
+  it("wraps every fan-tips box in the labelled fan reports block", () => {
+    const html = renderToStaticMarkup(
+      createElement(FanTipsBoxView, { tips: qatarGrandPrix2026FanTips })
+    )
+    expect(html).toContain("data-fan-report-block")
+    expect(html).toContain(">Fan reports</p>")
+    expect(html).toContain("Not official information.")
   })
 })

@@ -1,0 +1,63 @@
+import { describe, expect, it } from "vitest"
+import { formatDistanceKm, kmToMilesText, withMiles } from "./format-distance"
+
+describe("formatDistanceKm", () => {
+  it("puts miles in brackets after the kilometre figure", () => {
+    expect(formatDistanceKm(29)).toBe("29 km (18 mi)")
+    expect(formatDistanceKm(44, { approximate: true })).toBe(
+      "about 44 km (27 mi)"
+    )
+  })
+
+  it("keeps the official kilometre figure and rounds only the miles", () => {
+    expect(formatDistanceKm(81.8)).toBe("81.8 km (51 mi)")
+    expect(formatDistanceKm(140)).toBe("140 km (87 mi)")
+    expect(formatDistanceKm(5)).toBe("5 km (3.1 mi)")
+    expect(formatDistanceKm(0.5)).toBe("0.5 km (0.3 mi)")
+    expect(formatDistanceKm(0.1)).toBe("0.1 km (0.1 mi)")
+  })
+
+  it("matches the official airport figures", () => {
+    const official: [number, string][] = [
+      [29, "29 km (18 mi)"],
+      [59, "59 km (37 mi)"],
+      [50, "50 km (31 mi)"],
+      [140, "140 km (87 mi)"],
+      [68, "68 km (42 mi)"],
+      [88, "88 km (55 mi)"],
+      [5, "5 km (3.1 mi)"]
+    ]
+    for (const [km, label] of official) {
+      expect(formatDistanceKm(km)).toBe(label)
+    }
+  })
+
+  it("returns null for a missing or non-positive figure", () => {
+    expect(formatDistanceKm(0)).toBeNull()
+    expect(formatDistanceKm(-3)).toBeNull()
+    expect(formatDistanceKm(Number.NaN)).toBeNull()
+  })
+})
+
+describe("kmToMilesText", () => {
+  it("uses whole miles from 10 mi and one decimal below", () => {
+    expect(kmToMilesText(16.1)).toBe("10")
+    expect(kmToMilesText(16)).toBe("9.9")
+    expect(kmToMilesText(1)).toBe("0.6")
+  })
+})
+
+describe("withMiles", () => {
+  it("adds miles to worded figures and ranges", () => {
+    expect(withMiles("about 15–20 km")).toBe("about 15–20 km (9.3–12 mi)")
+    expect(withMiles("about 30 km from the centre")).toBe(
+      "about 30 km (19 mi) from the centre"
+    )
+    expect(withMiles("12-14 km")).toBe("12–14 km (7.5–8.7 mi)")
+  })
+
+  it("leaves speeds and figures that already carry miles alone", () => {
+    expect(withMiles("top speed 340 km/h")).toBe("top speed 340 km/h")
+    expect(withMiles("29 km (18 mi)")).toBe("29 km (18 mi)")
+  })
+})

@@ -4,6 +4,7 @@ import {
   type CircuitFanNote,
   type GrandstandFanLine
 } from "@/content/grandstand-fan-notes"
+import { FanReportBlock } from "@/components/fan-reports/fan-report-block"
 
 const EXTERNAL_LINK_REL = "noopener noreferrer"
 
@@ -30,18 +31,20 @@ export function FanSayLines({
 }) {
   if (lines.length === 0) return null
   return (
-    <div data-fans-say="" className="min-w-0 border-t pt-4 text-base">
-      <p className="text-muted-foreground text-xs font-medium uppercase tracking-[0.08em]">
-        Fans say
-      </p>
-      <ul className="mt-2 space-y-3 leading-relaxed">
-        {lines.map(line => (
-          <li key={`${line.year}:${line.sourceUrl}:${line.text}`}>
-            <p>{line.text}</p>
-            <FanSayAttribution line={line} />
-          </li>
-        ))}
-      </ul>
+    <div data-fans-say="" className="min-w-0 text-base">
+      <FanReportBlock
+        compact
+        note="Fans say, in their own words. Not official."
+      >
+        <ul className="space-y-3 leading-relaxed">
+          {lines.map(line => (
+            <li key={`${line.year}:${line.sourceUrl}:${line.text}`}>
+              <p>{line.text}</p>
+              <FanSayAttribution line={line} />
+            </li>
+          ))}
+        </ul>
+      </FanReportBlock>
     </div>
   )
 }
@@ -58,45 +61,47 @@ export function CircuitFansSay({
     <section
       data-fans-say-circuit=""
       aria-labelledby={headingId}
-      className="bg-card max-w-reading min-w-0 rounded-lg border p-4 sm:p-6"
+      className="max-w-reading min-w-0"
     >
-      <h2 id={headingId} className="text-h2 font-semibold">
-        Fans say
-      </h2>
-      <ul className="mt-4 list-disc space-y-3 pl-5 text-base">
-        {notes.map(note =>
-          note.kind === "fan" ? (
-            <li key={`${note.year}:${note.sourceUrl}:${note.text}`}>
-              <p>{note.text}</p>
-              <FanSayAttribution line={note} />
-            </li>
-          ) : (
-            <li key="pit-lane-calendar">
-              <p>
-                {note.parts.map((part, index) =>
-                  typeof part === "string" ? (
-                    <Fragment key={index}>{part}</Fragment>
-                  ) : (
-                    <a
-                      key={index}
-                      href={part.href}
-                      target="_blank"
-                      rel={EXTERNAL_LINK_REL}
-                      className="break-all"
-                    >
-                      {part.text}
-                    </a>
-                  )
-                )}{" "}
-                ({note.label})
-              </p>
-            </li>
-          )
-        )}
-      </ul>
-      <p className="text-muted-foreground mt-4 border-t pt-4 text-base italic">
-        {GRANDSTAND_FAN_NOTE_FOOTER}
-      </p>
+      <FanReportBlock>
+        <h2 id={headingId} className="text-h2 font-semibold">
+          Fans say
+        </h2>
+        <ul className="mt-4 list-disc space-y-3 pl-5 text-base">
+          {notes.map(note =>
+            note.kind === "fan" ? (
+              <li key={`${note.year}:${note.sourceUrl}:${note.text}`}>
+                <p>{note.text}</p>
+                <FanSayAttribution line={note} />
+              </li>
+            ) : (
+              <li key="pit-lane-calendar">
+                <p>
+                  {note.parts.map((part, index) =>
+                    typeof part === "string" ? (
+                      <Fragment key={index}>{part}</Fragment>
+                    ) : (
+                      <a
+                        key={index}
+                        href={part.href}
+                        target="_blank"
+                        rel={EXTERNAL_LINK_REL}
+                        className="break-all"
+                      >
+                        {part.text}
+                      </a>
+                    )
+                  )}{" "}
+                  ({note.label})
+                </p>
+              </li>
+            )
+          )}
+        </ul>
+        <p className="text-muted-foreground mt-4 border-t pt-4 text-base italic">
+          {GRANDSTAND_FAN_NOTE_FOOTER}
+        </p>
+      </FanReportBlock>
     </section>
   )
 }

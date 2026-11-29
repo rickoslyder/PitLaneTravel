@@ -6,6 +6,7 @@ import {
   type FanTipStatusPart,
   type FanTipsBox
 } from "@/content/fan-tips"
+import { FanReportBlock } from "@/components/fan-reports/fan-report-block"
 
 const EXTERNAL_LINK_REL = "noopener noreferrer"
 
@@ -35,7 +36,7 @@ export function FanTipsBoxView({ tips }: { tips: FanTipsBox }) {
       aria-labelledby={headingId}
       className="max-w-page px-gutter mx-auto w-full min-w-0 pt-8"
     >
-      <div className="bg-card rounded-lg border p-5 sm:p-6">
+      <FanReportBlock>
         <h2 id={headingId} className="text-h2 font-semibold">
           {tips.heading}
         </h2>
@@ -85,7 +86,7 @@ export function FanTipsBoxView({ tips }: { tips: FanTipsBox }) {
             ))}
           </ul>
         </div>
-      </div>
+      </FanReportBlock>
     </section>
   )
 }

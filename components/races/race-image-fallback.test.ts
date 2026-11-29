@@ -13,7 +13,7 @@ import {
   RACE_FALLBACK_INK,
   RACE_FALLBACK_MUTED,
   RACE_FALLBACK_PAPER,
-  RACE_FALLBACK_RED,
+  RACE_FALLBACK_BRAND,
   RaceImageFallback
 } from "@/components/races/race-image-fallback"
 
@@ -81,9 +81,9 @@ describe("race image fallback", () => {
     expect(
       contrastRatio(RACE_FALLBACK_MUTED, RACE_FALLBACK_PAPER)
     ).toBeGreaterThanOrEqual(4.5)
-    expect(contrastRatio("#ffffff", RACE_FALLBACK_RED)).toBeGreaterThanOrEqual(
-      4.5
-    )
+    expect(
+      contrastRatio("#ffffff", RACE_FALLBACK_BRAND)
+    ).toBeGreaterThanOrEqual(4.5)
     for (const series of SERIES) {
       const text = readableTextOn(series.accentColor)
       expect(contrastRatio(text, series.accentColor)).toBeGreaterThanOrEqual(
@@ -106,7 +106,7 @@ describe("race image fallback", () => {
 
     expect(html).toContain("data-race-image-fallback")
     expect(html).toContain(RACE_FALLBACK_PAPER)
-    expect(html).toContain(RACE_FALLBACK_RED)
+    expect(html).toContain(RACE_FALLBACK_BRAND)
     expect(html).not.toContain(`background-color:${RACE_FALLBACK_INK}`)
     expect(html).toContain("Portuguese Grand Prix")
     expect(html).toContain("Portimão Circuit")

@@ -31,7 +31,7 @@ export function HeroPhoto() {
         <div className="absolute bottom-0 left-0 h-[70%] w-[46%] origin-bottom-left -skew-x-[8deg] bg-gradient-to-br from-[#5c1218] via-[#9b1c24] to-[#c4232c]" />
         <div className="absolute inset-x-0 bottom-0 h-[42%] bg-gradient-to-b from-[#3c4046] to-[#121316]" />
         <div className="absolute bottom-[22%] left-[28%] right-[6%] h-px bg-white/80" />
-        <div className="absolute bottom-[24%] right-[18%] h-3 w-20 rounded-sm bg-[#e10600] shadow-[0_0_28px_rgba(225,6,0,0.85)]" />
+        <div className="bg-brand absolute bottom-[24%] right-[18%] h-3 w-20 rounded-sm shadow-[0_0_28px_rgba(139,90,46,0.85)]" />
       </div>
       <div
         className="absolute inset-0"

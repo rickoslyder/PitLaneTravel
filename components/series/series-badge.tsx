@@ -1,7 +1,8 @@
 import { cn } from "@/lib/utils"
 import { readableTextOn } from "@/lib/color-contrast"
+import { BRAND_HEX } from "@/lib/brand-colors"
 
-const FALLBACK_SERIES_COLOR = "#e10600"
+const FALLBACK_SERIES_COLOR = BRAND_HEX
 
 interface SeriesBadgeProps {
   label: string

@@ -11,6 +11,7 @@ import {
 } from "@/actions/db/local-attractions-actions"
 import { getCityLocationAction } from "@/actions/db/circuit-locations-actions"
 import { Button } from "@/components/ui/button"
+import { formatDistanceKm } from "@/lib/format-distance"
 import {
   Card,
   CardContent,
@@ -86,7 +87,7 @@ export default function LocalAttractions({ circuit }: LocalAttractionsProps) {
 
   function formatDistance(distance: string | null | undefined): string {
     if (!distance) return "Distance unknown"
-    return `${Number(distance).toFixed(2)}km`
+    return formatDistanceKm(Number(distance)) ?? "Distance unknown"
   }
 
   function formatDuration(duration: string | null | undefined): string {

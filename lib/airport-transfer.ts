@@ -1,4 +1,5 @@
 import type { SelectCircuitLocation } from "@/db/schema"
+import { formatDistanceKm } from "@/lib/format-distance"
 
 const PLACEHOLDER_TRANSFER_TIME = /^\s*\d+\s*hour(\(s\))?s?\s*$/i
 
@@ -15,7 +16,8 @@ export function displayTransferTime(
 
 /**
  * Airport rows whose distance is measured from the map rather than an official
- * figure. These render as "about N km"; every other row keeps a bare "N km".
+ * figure. These render as "about N km (M mi)"; every other row keeps a bare
+ * "N km (M mi)".
  */
 const APPROXIMATE_DISTANCE_IDS = new Set<string>([
   "5a181421-d911-4ace-9d49-da3ad4b78bc6",
@@ -68,9 +70,9 @@ export function displayDistanceKm(
   if (value == null) return null
   const numeric = typeof value === "number" ? value : Number(value)
   if (!Number.isFinite(numeric) || numeric <= 0) return null
-  const rounded = Math.round(numeric * 100) / 100
-  const prefix = isApproximateDistance(identity) ? "about " : ""
-  return `${prefix}${rounded} km`
+  return formatDistanceKm(numeric, {
+    approximate: isApproximateDistance(identity)
+  })
 }
 
 export interface CuratedAirport {
