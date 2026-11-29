@@ -4,11 +4,9 @@ import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import ReactMarkdown from "react-markdown"
 import type { Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
-import {
-  GuideTableScroll,
-  regionLabelForTable
-} from "@/components/guides/guide-table-scroll"
+import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
 import { guideAffiliateRel } from "@/lib/guide-links"
+import { regionLabelForTable } from "@/lib/guide-table-scroll"
 import "@/styles/prose.css"
 import "@/styles/guide-tracker.css"
 

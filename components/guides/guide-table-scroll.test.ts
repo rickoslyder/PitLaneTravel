@@ -5,7 +5,7 @@ import { GuideMarkdown } from "@/components/guides/guide-markdown"
 import {
   regionLabelForTable,
   tableOverflowState
-} from "@/components/guides/guide-table-scroll"
+} from "@/lib/guide-table-scroll"
 
 describe("tableOverflowState", () => {
   it("is not overflowing when the table fits the box", () => {
