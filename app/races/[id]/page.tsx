@@ -176,7 +176,7 @@ export default async function RacePage({
   })
 
   return (
-    <div className="space-y-8 sm:container sm:py-8">
+    <div className="max-w-page sm:px-gutter mx-auto w-full space-y-8 sm:py-8">
       {heroPreload ? (
         <link
           rel="preload"
@@ -186,7 +186,9 @@ export default async function RacePage({
           fetchPriority="high"
         />
       ) : null}
-      <RaceTrail items={raceDetailTrail(raceRow.name, racePath)} />
+      <div className="px-4 sm:px-0">
+        <RaceTrail items={raceDetailTrail(raceRow.name, racePath)} />
+      </div>
       {sportsEvent ? (
         <script
           type="application/ld+json"

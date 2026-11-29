@@ -1,22 +1,29 @@
-/*
-<ai_context>
-This client page provides the signup form from Clerk.
-</ai_context>
-*/
+import type { Metadata } from "next"
+import { PageIntro } from "@/components/design/page-intro"
+import { SiteBreadcrumb } from "@/components/site-breadcrumb"
+import { homeCrumb, planCrumb } from "@/lib/breadcrumbs"
+import { SignUpForm } from "../../_components/clerk-forms"
 
-"use client"
-
-import { SignUp } from "@clerk/nextjs"
-import { dark } from "@clerk/themes"
-import { useTheme } from "next-themes"
+export const metadata: Metadata = {
+  title: "Create an account | PitLane Travel",
+  robots: { index: false, follow: false }
+}
 
 export default function SignUpPage() {
-  const { theme } = useTheme()
-
   return (
-    <SignUp
-      forceRedirectUrl="/races"
-      appearance={{ baseTheme: theme === "dark" ? dark : undefined }}
-    />
+    <>
+      <SiteBreadcrumb
+        items={[
+          homeCrumb,
+          planCrumb,
+          { name: "Create an account", path: "/signup" }
+        ]}
+      />
+      <PageIntro
+        title="Create an account"
+        lede="An account keeps your trips, budgets and bookings in one place."
+      />
+      <SignUpForm />
+    </>
   )
 }

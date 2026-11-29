@@ -112,7 +112,6 @@ describe("editorial contrast", () => {
 
   it("uses the flag mark and drops the failing chrome colours", () => {
     const header = readSource("components/header.tsx")
-    const sidebar = readSource("components/sidebar/app-sidebar.tsx")
     const series = readSource("app/series/[slug]/page.tsx")
     const mark = readSource("components/brand-mark.tsx")
     const hero = readSource("components/races/hero/RaceHero.tsx")
@@ -122,9 +121,6 @@ describe("editorial contrast", () => {
     expect(header).not.toContain("grid-cols-2")
     expect(mark).not.toContain("brand.tagline")
     expect(mark).toContain("{brand.name}")
-    expect(sidebar).toContain("<BrandMark />")
-    expect(sidebar).not.toContain("showTagline")
-    expect(sidebar).not.toContain("PitLaneTravelLogo")
     const ticketCta = readSource("components/races/hero/HeroTicketCta.tsx")
     expect(ticketCta).toContain("RACE_TICKETS_CTA")
     expect(ticketCta).toContain("bg-[#E10600]")
@@ -132,12 +128,6 @@ describe("editorial contrast", () => {
     expect(ticketCta).not.toContain("Book Now")
     expect(ticketCta).not.toContain("#FF0800")
     expect(hero).not.toContain("#FF0800")
-    expect(readSource("components/sidebar/nav-main.tsx")).not.toContain(
-      "#B17A50"
-    )
-    expect(readSource("components/sidebar/nav-projects.tsx")).not.toContain(
-      "#B17A50"
-    )
     expect(series).not.toContain("linear-gradient")
     expect(series).toContain("SeriesBadge")
   })

@@ -1,5 +1,6 @@
 "use server"
 
+import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import {
@@ -100,19 +101,19 @@ export default async function HelpPage() {
   ]
 
   return (
-    <div className="container mx-auto px-4 py-16">
-      {/* Hero Section */}
-      <div className="mb-16 text-center">
-        <div className="mb-6 inline-block rounded-full bg-red-100 p-3 dark:bg-red-900/30">
-          <LifeBuoy className="text-foreground size-6" />
-        </div>
-        <h1 className="mb-4 text-4xl font-bold">Help Center</h1>
-        <p className="text-muted-foreground mx-auto max-w-2xl text-lg">
-          {copy.helpSubtitle}
-        </p>
-      </div>
+    <PageContainer className="py-section">
+      <PageIntro
+        className="mb-10 py-0"
+        eyebrow={
+          <span className="inline-block rounded-full bg-red-100 p-3 dark:bg-red-900/30">
+            <LifeBuoy className="text-foreground size-6" />
+          </span>
+        }
+        title="Help Center"
+        lede={copy.helpSubtitle}
+      />
 
-      <div className="mx-auto mb-16 flex max-w-3xl flex-wrap justify-center gap-3">
+      <div className="mb-16 flex flex-wrap gap-3">
         <Button asChild>
           <Link href="/races">
             <Calendar className="mr-2 size-4" />
@@ -165,9 +166,9 @@ export default async function HelpPage() {
         </div>
       </div>
 
-      <div className="rounded-lg bg-gradient-to-r from-gray-50 to-white p-8 text-center dark:from-gray-800 dark:to-gray-900">
+      <div className="bg-muted rounded-lg p-8 text-center">
         <h2 className="mb-4 text-2xl font-bold">Still have a question?</h2>
-        <p className="text-muted-foreground mx-auto mb-6 max-w-2xl">
+        <p className="text-muted-foreground max-w-reading mx-auto mb-6">
           {copy.helpClosing}
         </p>
         <Link href="/contact">
@@ -177,6 +178,6 @@ export default async function HelpPage() {
           </Button>
         </Link>
       </div>
-    </div>
+    </PageContainer>
   )
 }

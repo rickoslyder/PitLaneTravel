@@ -1,4 +1,5 @@
 import { Metadata } from "next"
+import { PageIntro } from "@/components/design/page-intro"
 import { BudgetEstimator } from "@/components/budget/budget-estimator"
 
 export const metadata: Metadata = {
@@ -9,16 +10,11 @@ export const metadata: Metadata = {
 
 export default function BudgetPage() {
   return (
-    <div className="mx-auto max-w-3xl space-y-6 p-4 sm:p-8">
-      <header className="space-y-2">
-        <h1 className="text-3xl font-bold tracking-tight">
-          Race Weekend Budget Estimator
-        </h1>
-        <p className="text-muted-foreground">
-          Get a realistic all-in estimate for your trip. Adjust the inputs to
-          match your plans — figures are indicative and in GBP.
-        </p>
-      </header>
+    <div className="max-w-reading px-gutter pb-section mx-auto w-full space-y-6">
+      <PageIntro
+        title="Race Weekend Budget Estimator"
+        lede="Get a realistic all-in estimate for your trip. Adjust the inputs to match your plans — figures are indicative and in GBP."
+      />
       <BudgetEstimator />
     </div>
   )

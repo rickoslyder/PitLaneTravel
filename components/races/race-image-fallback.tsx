@@ -144,9 +144,9 @@ export function RaceImageFallback({
                 backgroundColor: background,
                 color: readableTextOn(background),
                 padding: compact ? "1px 5px" : "2px 8px",
-                fontSize: compact ? 9 : 11,
+                fontSize: compact ? 12 : 13,
                 fontWeight: 650,
-                letterSpacing: "0.08em",
+                letterSpacing: compact ? "0.04em" : "0.08em",
                 lineHeight: 1.35,
                 textTransform: "uppercase"
               }}
@@ -187,7 +187,7 @@ export function RaceImageFallback({
               style={{
                 ...clampLines(1),
                 marginTop: 4,
-                fontSize: 12,
+                fontSize: 13,
                 lineHeight: 1.3,
                 color: RACE_FALLBACK_MUTED
               }}
@@ -201,7 +201,7 @@ export function RaceImageFallback({
               style={{
                 ...clampLines(1),
                 marginTop: 2,
-                fontSize: 12,
+                fontSize: 13,
                 lineHeight: 1.3,
                 color: RACE_FALLBACK_MUTED
               }}

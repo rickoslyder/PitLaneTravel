@@ -1,6 +1,9 @@
 import { Binoculars } from "lucide-react"
 import { Metadata } from "next"
 import Link from "next/link"
+import { PageContainer, PageIntro } from "@/components/design/page-intro"
+import { SiteBreadcrumb } from "@/components/site-breadcrumb"
+import { circuitsCrumb, homeCrumb } from "@/lib/breadcrumbs"
 import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { siteCopy } from "@/config/site-copy"
 import { grandstandComparedPhrase } from "@/lib/grandstand-copy"
@@ -22,14 +25,19 @@ export default async function GrandstandsPage() {
   const copy = siteCopy(availability.siteWide)
 
   return (
-    <div className="mx-auto max-w-7xl space-y-10 p-4 sm:p-8">
-      <header className="space-y-3 text-center">
-        <Binoculars className="text-primary mx-auto size-12" />
-        <h1 className="text-4xl font-bold tracking-tight">Grandstand Guides</h1>
-        <p className="text-muted-foreground mx-auto max-w-2xl text-lg">
-          {copy.grandstandLede}
-        </p>
-      </header>
+    <PageContainer className="pb-section space-y-10">
+      <SiteBreadcrumb
+        items={[
+          homeCrumb,
+          circuitsCrumb,
+          { name: "Grandstands", path: "/circuits/grandstands" }
+        ]}
+      />
+      <PageIntro
+        eyebrow={<Binoculars className="text-primary size-12" />}
+        title="Grandstand Guides"
+        lede={copy.grandstandLede}
+      />
 
       {hasContent ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -68,6 +76,6 @@ export default async function GrandstandsPage() {
           </p>
         </div>
       )}
-    </div>
+    </PageContainer>
   )
 }

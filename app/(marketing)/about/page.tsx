@@ -6,6 +6,7 @@ This server page returns a simple "About Page" component as a (marketing) route.
 
 "use server"
 
+import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { siteCopy } from "@/config/site-copy"
@@ -18,28 +19,27 @@ export default async function AboutPage() {
   const { siteWide } = await getPackagesAvailability()
   const copy = siteCopy(siteWide)
   return (
-    <div className="container mx-auto px-4 py-16">
-      {/* Hero Section */}
-      <div className="mb-16 text-center">
-        <h1 className="mb-4 text-4xl font-bold md:text-5xl">
-          About PitLane Travel
-        </h1>
-        <p className="text-muted-foreground mx-auto mb-8 max-w-2xl text-lg">
-          {siteWide
+    <PageContainer className="py-section">
+      <PageIntro
+        className="mb-16 py-0"
+        title="About PitLane Travel"
+        lede={
+          siteWide
             ? "The best race weekends go to people who've done it before. They know which stand has the view, which hotel isn't stuck in race traffic and when to leave the circuit. PitLane Travel puts that know-how on the race page for Formula 1, MotoGP, IndyCar, WEC and Formula E. Then get the ticket to match or, for F1 and MotoGP, book a race package or VIP hospitality through PitLane, flights included if you want them."
-            : "The best race weekends go to people who've done it before. They know which stand has the view, which hotel isn't stuck in race traffic and when to leave the circuit. PitLane Travel puts that know-how on the race page for Formula 1, MotoGP, IndyCar, WEC and Formula E, so you can pick your race, your seat and your ticket knowing what you're getting."}
-        </p>
-        <Link href="/races">
+            : "The best race weekends go to people who've done it before. They know which stand has the view, which hotel isn't stuck in race traffic and when to leave the circuit. PitLane Travel puts that know-how on the race page for Formula 1, MotoGP, IndyCar, WEC and Formula E, so you can pick your race, your seat and your ticket knowing what you're getting."
+        }
+      >
+        <Link href="/races" className="inline-block">
           <Button>Find your race</Button>
         </Link>
-      </div>
+      </PageIntro>
 
       {/* Mission Section */}
       <div className="mb-16">
         <h2 className="mb-8 text-center text-3xl font-bold">What we do</h2>
-        <div className="text-muted-foreground mx-auto max-w-3xl text-center text-lg leading-relaxed">
+        <div className="text-muted-foreground max-w-measure mx-auto text-center text-lg leading-relaxed">
           <p>{copy.aboutMission}</p>
-          <div className="mx-auto mt-6 max-w-3xl text-left">
+          <div className="mt-6 text-left">
             <AffiliateDisclosure />
           </div>
         </div>
@@ -84,8 +84,12 @@ export default async function AboutPage() {
           <Card className="text-center">
             <CardContent className="pt-6">
               <Flag className="text-foreground mx-auto mb-4 size-8" />
-              <h3 className="mb-2 text-xl font-semibold">{copy.aboutBudget.title}</h3>
-              <p className="text-muted-foreground">{copy.aboutBudget.description}</p>
+              <h3 className="mb-2 text-xl font-semibold">
+                {copy.aboutBudget.title}
+              </h3>
+              <p className="text-muted-foreground">
+                {copy.aboutBudget.description}
+              </p>
             </CardContent>
           </Card>
         </div>
@@ -132,7 +136,7 @@ export default async function AboutPage() {
       </div>
 
       {/* CTA Section */}
-      <div className="rounded-lg bg-gradient-to-r from-gray-50 to-white p-8 text-center dark:from-gray-800 dark:to-gray-900">
+      <div className="bg-muted rounded-lg p-8 text-center">
         <h2 className="mb-4 text-2xl font-bold">Ready to go?</h2>
         <div className="flex justify-center gap-4">
           <Link href="/races">
@@ -149,6 +153,6 @@ export default async function AboutPage() {
           </Link>
         </div>
       </div>
-    </div>
+    </PageContainer>
   )
 }

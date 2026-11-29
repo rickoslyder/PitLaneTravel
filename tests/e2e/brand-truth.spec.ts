@@ -168,7 +168,10 @@ describe("PLT-008 brand truth", () => {
     it("keeps navigation, Clerk controls, and the theme switcher", () => {
       expect(header).toContain("ThemeSwitcher")
       expect(header).toMatch(/SignedIn|SignedOut|SignInButton|UserButton/)
-      expect(header).toContain("/races")
+      expect(header).toContain("primaryNav")
+      expect(
+        readFileSync(path.join(process.cwd(), "lib/site-nav.ts"), "utf8")
+      ).toContain('href: "/races"')
     })
 
     it("does not configure the brand tagline as a one-line truncation/ellipsis", () => {
@@ -412,7 +415,7 @@ describe("#23 Go like you've been before copy", () => {
       "Open a circuit to see the track, the grandstands and how to get there."
     )
     expect(grandstands).toContain("Grandstand Guides | PitLane Travel")
-    expect(grandstands).toContain(">Grandstand Guides<")
+    expect(grandstands).toContain('title="Grandstand Guides"')
     expect(grandstands).toContain(
       "Grandstand guides for F1, MotoGP, IndyCar, WEC and Formula E circuits: the view, the shade, the price and what fans who sat there say."
     )

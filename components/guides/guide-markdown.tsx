@@ -1,5 +1,6 @@
 import Link from "next/link"
 import type { ReactNode } from "react"
+import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import ReactMarkdown from "react-markdown"
 import type { Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
@@ -43,6 +44,7 @@ function markdownComponents(fitWideTables: boolean): Components {
       }
       return <a href={href}>{children}</a>
     },
+    ...demotedMarkdownHeadings,
     h2: ({ children }) => <h2 id={headingId(children)}>{children}</h2>,
     h3: ({ children }) => <h3 id={headingId(children)}>{children}</h3>,
     table: ({ children }) => (
@@ -103,7 +105,7 @@ export function GuideMarkdown({
   fitWideTables?: boolean
 }) {
   return (
-    <div className="prose prose-neutral dark:prose-invert prose-headings:scroll-mt-24 prose-h1:text-3xl prose-h1:font-semibold prose-h1:tracking-tight sm:prose-h1:text-4xl prose-p:leading-relaxed prose-a:font-medium max-w-none">
+    <div className="prose prose-neutral dark:prose-invert prose-headings:scroll-mt-24 prose-p:leading-relaxed prose-a:font-medium max-w-none">
       {fitWideTables ? <style>{TRACKER_TABLE_STYLE}</style> : null}
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}

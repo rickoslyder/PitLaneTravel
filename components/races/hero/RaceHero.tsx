@@ -200,7 +200,7 @@ export function RaceHero({
               {seriesHeading}
             </p>
           ) : null}
-          <h1 className="mt-2 break-words text-2xl font-bold tracking-tight text-white [text-shadow:_0_4px_24px_rgba(0,0,0,0.5)] sm:mt-4 sm:text-4xl lg:text-6xl">
+          <h1 className="text-h1 mt-2 break-words font-bold text-white [text-shadow:_0_4px_24px_rgba(0,0,0,0.5)] sm:mt-4">
             {race.name}
           </h1>
 
@@ -313,7 +313,7 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
       >
         {value.toString().padStart(2, "0")}
       </div>
-      <div className="text-[10px] text-white/70 sm:text-xs">{label}</div>
+      <div className="text-xs text-white/70">{label}</div>
     </div>
   )
 }

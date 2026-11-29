@@ -5,6 +5,7 @@ import { notFound, redirect } from "next/navigation"
 import { getTripAction } from "@/actions/db/trips-actions"
 import { getRaceByIdAction } from "@/actions/db/races-actions"
 import { getCircuitWithDetailsAction } from "@/actions/db/circuits-actions"
+import { PageContainer } from "@/components/design/page-intro"
 import { TripDetails } from "./_components/trip-details"
 import { RaceWithDetails, LocalAttraction, TransportInfo } from "@/types/race"
 import { SelectCircuitLocation, SelectLocalAttraction } from "@/db/schema"
@@ -176,8 +177,8 @@ export default async function TripPage({ params }: TripPageProps) {
   }
 
   return (
-    <div className="container py-8">
+    <PageContainer className="py-8">
       <TripDetails trip={trip} race={raceWithDetails} userId={userId} />
-    </div>
+    </PageContainer>
   )
 }

@@ -30,8 +30,8 @@ export function FanSayLines({
 }) {
   if (lines.length === 0) return null
   return (
-    <div data-fans-say="" className="min-w-0 border-t pt-4 text-sm">
-      <p className="text-muted-foreground text-[0.6875rem] font-medium uppercase tracking-[0.08em]">
+    <div data-fans-say="" className="min-w-0 border-t pt-4 text-base">
+      <p className="text-muted-foreground text-xs font-medium uppercase tracking-[0.08em]">
         Fans say
       </p>
       <ul className="mt-2 space-y-3 leading-relaxed">
@@ -60,10 +60,10 @@ export function CircuitFansSay({
       aria-labelledby={headingId}
       className="bg-card min-w-0 rounded-lg border p-5 sm:p-6"
     >
-      <h2 id={headingId} className="text-xl font-semibold tracking-tight">
+      <h2 id={headingId} className="text-h2 font-semibold">
         Fans say
       </h2>
-      <ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-6">
+      <ul className="mt-4 list-disc space-y-3 pl-5 text-base">
         {notes.map(note =>
           note.kind === "fan" ? (
             <li key={`${note.year}:${note.sourceUrl}:${note.text}`}>
@@ -94,7 +94,7 @@ export function CircuitFansSay({
           )
         )}
       </ul>
-      <p className="text-muted-foreground mt-4 border-t pt-4 text-sm italic leading-6">
+      <p className="text-muted-foreground mt-4 border-t pt-4 text-base italic">
         {GRANDSTAND_FAN_NOTE_FOOTER}
       </p>
     </section>

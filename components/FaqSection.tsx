@@ -18,10 +18,10 @@ export default function FaqSection({
 
   return (
     <section
-      className="mt-20 bg-gradient-to-b from-gray-50 to-white py-20 dark:from-gray-800 dark:to-gray-900"
+      className="bg-muted/60 py-section mt-20"
       aria-labelledby="faq-title"
     >
-      <div className="container mx-auto px-4">
+      <div className="max-w-page px-gutter mx-auto w-full">
         <div className="home-rise">
           <h2 id="faq-title" className="mb-4 text-center text-4xl font-bold">
             Frequently asked questions

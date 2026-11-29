@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react"
 import "@/styles/prose.css"
 import { useChat } from "ai/react"
+import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import ReactMarkdown from "react-markdown"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -304,7 +305,11 @@ Where would you like to go?`
                                 "prose-pre:max-w-[calc(100vw-24rem)] prose-pre:overflow-x-auto"
                               )}
                             >
-                              <ReactMarkdown>{message.content}</ReactMarkdown>
+                              <ReactMarkdown
+                                components={demotedMarkdownHeadings}
+                              >
+                                {message.content}
+                              </ReactMarkdown>
                             </div>
                           </div>
                           {message.role === "assistant" &&
@@ -467,107 +472,115 @@ Where would you like to go?`
 
           {tripDetails && (
             <>
-          <TabsContent value="planner" className="mt-4">
-            <div className="grid gap-4 md:grid-cols-2">
-              <Card>
-                <CardHeader>
-                  <CardTitle>Weather & Schedule</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <WeatherAndSchedule race={tripDetails.race} />
-                </CardContent>
-              </Card>
+              <TabsContent value="planner" className="mt-4">
+                <div className="grid gap-4 md:grid-cols-2">
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Weather & Schedule</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      <WeatherAndSchedule race={tripDetails.race} />
+                    </CardContent>
+                  </Card>
 
-              <Card>
-                <CardHeader>
-                  <CardTitle>Local Attractions</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  {tripDetails.race.circuit && (
-                    <LocalAttractions
-                      circuit={{
-                        id: tripDetails.race.circuit.id,
-                        name: tripDetails.race.circuit.name,
-                        latitude: String(tripDetails.race.circuit.latitude),
-                        longitude: String(tripDetails.race.circuit.longitude)
-                      }}
-                    />
+                  <Card>
+                    <CardHeader>
+                      <CardTitle>Local Attractions</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      {tripDetails.race.circuit && (
+                        <LocalAttractions
+                          circuit={{
+                            id: tripDetails.race.circuit.id,
+                            name: tripDetails.race.circuit.name,
+                            latitude: String(tripDetails.race.circuit.latitude),
+                            longitude: String(
+                              tripDetails.race.circuit.longitude
+                            )
+                          }}
+                        />
+                      )}
+                    </CardContent>
+                  </Card>
+                </div>
+              </TabsContent>
+
+              <TabsContent value="info" className="mt-4">
+                <div className="space-y-6">
+                  <div>
+                    <h3 className="flex items-center gap-2 font-medium">
+                      <Info className="size-4" />
+                      Race Information
+                    </h3>
+                    <p className="text-muted-foreground mt-1 text-sm">
+                      {tripDetails.race.description}
+                    </p>
+                  </div>
+
+                  {tripDetails.transportInfo && (
+                    <div>
+                      <h3 className="flex items-center gap-2 font-medium">
+                        <Car className="size-4" />
+                        Transport Options
+                      </h3>
+                      <div className="mt-1 grid gap-2">
+                        {tripDetails.transportInfo.map(transport => (
+                          <div key={transport.id} className="text-sm">
+                            <span className="font-medium">
+                              {transport.name}
+                            </span>
+                            <p className="text-muted-foreground">
+                              {transport.description}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
                   )}
-                </CardContent>
-              </Card>
-            </div>
-          </TabsContent>
 
-          <TabsContent value="info" className="mt-4">
-            <div className="space-y-6">
-              <div>
-                <h3 className="flex items-center gap-2 font-medium">
-                  <Info className="size-4" />
-                  Race Information
-                </h3>
-                <p className="text-muted-foreground mt-1 text-sm">
-                  {tripDetails.race.description}
-                </p>
-              </div>
-
-              {tripDetails.transportInfo && (
-                <div>
-                  <h3 className="flex items-center gap-2 font-medium">
-                    <Car className="size-4" />
-                    Transport Options
-                  </h3>
-                  <div className="mt-1 grid gap-2">
-                    {tripDetails.transportInfo.map(transport => (
-                      <div key={transport.id} className="text-sm">
-                        <span className="font-medium">{transport.name}</span>
-                        <p className="text-muted-foreground">
-                          {transport.description}
-                        </p>
+                  {tripDetails.localAttractions && (
+                    <div>
+                      <h3 className="flex items-center gap-2 font-medium">
+                        <Camera className="size-4" />
+                        Nearby Attractions
+                      </h3>
+                      <div className="mt-1 grid gap-2">
+                        {tripDetails.localAttractions.map(attraction => (
+                          <div key={attraction.id} className="text-sm">
+                            <span className="font-medium">
+                              {attraction.name}
+                            </span>
+                            <p className="text-muted-foreground">
+                              {attraction.description}
+                            </p>
+                          </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+                    </div>
+                  )}
 
-              {tripDetails.localAttractions && (
-                <div>
-                  <h3 className="flex items-center gap-2 font-medium">
-                    <Camera className="size-4" />
-                    Nearby Attractions
-                  </h3>
-                  <div className="mt-1 grid gap-2">
-                    {tripDetails.localAttractions.map(attraction => (
-                      <div key={attraction.id} className="text-sm">
-                        <span className="font-medium">{attraction.name}</span>
-                        <p className="text-muted-foreground">
-                          {attraction.description}
-                        </p>
+                  {tripDetails.tips && (
+                    <div>
+                      <h3 className="flex items-center gap-2 font-medium">
+                        <Sun className="size-4" />
+                        Travel Tips
+                      </h3>
+                      <div className="mt-1 grid gap-2">
+                        {tripDetails.tips.map(tip => (
+                          <div key={tip.id} className="text-sm">
+                            <Badge variant="outline" className="mb-1">
+                              {tip.category}
+                            </Badge>
+                            <p className="text-muted-foreground">
+                              {tip.content}
+                            </p>
+                          </div>
+                        ))}
                       </div>
-                    ))}
-                  </div>
+                    </div>
+                  )}
                 </div>
-              )}
-
-              {tripDetails.tips && (
-                <div>
-                  <h3 className="flex items-center gap-2 font-medium">
-                    <Sun className="size-4" />
-                    Travel Tips
-                  </h3>
-                  <div className="mt-1 grid gap-2">
-                    {tripDetails.tips.map(tip => (
-                      <div key={tip.id} className="text-sm">
-                        <Badge variant="outline" className="mb-1">
-                          {tip.category}
-                        </Badge>
-                        <p className="text-muted-foreground">{tip.content}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              )}
-            </div>
-          </TabsContent>
+              </TabsContent>
             </>
           )}
         </Tabs>

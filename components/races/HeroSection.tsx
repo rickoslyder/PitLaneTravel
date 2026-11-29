@@ -7,7 +7,7 @@ export function HeroSection() {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <div>
-            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
+            <h1 className="text-h1 text-foreground font-bold">
               Motorsport Race Calendar
             </h1>
             <p className="text-muted-foreground mt-6 text-lg leading-8">

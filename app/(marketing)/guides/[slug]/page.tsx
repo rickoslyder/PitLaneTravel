@@ -221,7 +221,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
 
   const faqJsonLd = faqJsonLdForNewGuide(guide.slug)
   const article = (
-    <article className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
+    <article className="max-w-reading px-gutter mx-auto w-full py-12 sm:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -271,7 +271,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
         </BreadcrumbList>
       </Breadcrumb>
 
-      <h1 className="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">
+      <h1 className="text-h1 text-foreground mt-6 font-bold">
         {guide.headline}
       </h1>
       <p className="text-muted-foreground mt-3 text-sm">

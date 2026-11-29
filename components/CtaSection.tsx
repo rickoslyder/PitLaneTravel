@@ -5,7 +5,7 @@ import Link from "next/link"
 export default function CtaSection() {
   return (
     <section className="bg-foreground text-background mt-20 py-20">
-      <div className="container mx-auto px-4">
+      <div className="max-w-page px-gutter mx-auto w-full">
         <div className="home-rise">
           <h2 className="mb-4 text-center text-4xl font-bold">
             Ready to compare race weekends?

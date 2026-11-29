@@ -44,7 +44,10 @@ export default async function RacesServerPage() {
   return (
     <>
       <RacesCriticalCss />
-      <div className="flex-1 space-y-4 p-4 pt-0" data-races-listing="">
+      <div
+        className="max-w-page px-gutter mx-auto w-full flex-1 space-y-4 pb-4"
+        data-races-listing=""
+      >
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -153,7 +153,7 @@ export const HeroSection = ({
       </div>
 
       <div className="mb-1 sm:mb-6">
-        <h1 className="text-3xl font-bold tracking-tighter text-white drop-shadow-2xl [text-shadow:_0_4px_24px_rgba(0,0,0,0.3)] sm:text-5xl md:text-6xl lg:text-7xl">
+        <h1 className="text-display font-bold text-white drop-shadow-2xl [text-shadow:_0_4px_24px_rgba(0,0,0,0.3)]">
           Monaco. Le Mans. The Indy 500.
           <br />
           <span className="text-white drop-shadow-lg [text-shadow:_0_2px_10px_rgba(0,0,0,0.5)]">
@@ -222,8 +222,8 @@ export const HeroSection = ({
 
 export function HeroStats() {
   return (
-    <section className="bg-background relative px-4 py-16">
-      <div className="container mx-auto grid grid-cols-1 gap-8 md:grid-cols-3">
+    <section className="bg-background relative py-16">
+      <div className="max-w-page px-gutter mx-auto grid w-full grid-cols-1 gap-8 md:grid-cols-3">
         <div className="flex flex-col items-center gap-2">
           <Calendar className="text-foreground size-8" />
           <h2 className="text-lg font-semibold">Every race, one calendar</h2>

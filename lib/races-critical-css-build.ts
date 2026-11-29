@@ -74,8 +74,16 @@ export function racesCriticalGlobals(css: string): {
   }
   const mediaOpen = css.indexOf("{", mediaAt)
   const media = css.slice(mediaAt, mediaOpen) + balancedBlock(css, mediaOpen)
+  // Pages are padded with --space-gutter, which widens from 640px.
+  const gutterAt = css.indexOf("@media (min-width: 640px)")
+  if (gutterAt === -1) {
+    throw new Error("Page gutter media query is missing from globals.css")
+  }
+  const gutterOpen = css.indexOf("{", gutterAt)
+  const gutter =
+    css.slice(gutterAt, gutterOpen) + balancedBlock(css, gutterOpen)
   return {
-    root: rootRule,
+    root: `${rootRule}\n${gutter}`,
     consent: `${bodyPad}\n${media}\n${shortPhoneHeroMargin}`
   }
 }

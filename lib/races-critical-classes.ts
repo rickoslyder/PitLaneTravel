@@ -29,7 +29,7 @@ export const racesCriticalClassMarkup = `
 </header>
 <div class="flex min-h-screen min-w-0 flex-col overflow-x-clip">
 <main class="min-w-0 flex-1">
-<div class="flex-1 space-y-4 p-4 pt-0">
+<div class="max-w-page px-gutter mx-auto w-full flex-1 space-y-4 pb-4">
 <div class="flex min-w-0 flex-col gap-2 py-3">
 <div class="flex min-w-0 items-start justify-between gap-2">
 <nav class="min-w-0">
@@ -57,7 +57,7 @@ export const racesCriticalClassMarkup = `
 </div>
 <div class="mx-auto max-w-7xl px-6 lg:px-8">
 <div class="mx-auto max-w-2xl text-center">
-<h1 class="text-4xl font-bold tracking-tight sm:text-6xl"></h1>
+<h1 class="text-h1 text-foreground font-bold"></h1>
 <p class="text-muted-foreground mt-6 text-lg leading-8"></p>
 </div>
 </div>

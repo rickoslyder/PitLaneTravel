@@ -33,17 +33,17 @@ export function FanTipsBoxView({ tips }: { tips: FanTipsBox }) {
     <section
       data-fan-tips=""
       aria-labelledby={headingId}
-      className="mx-auto w-full min-w-0 max-w-7xl px-4 pt-8 sm:px-6 lg:px-8"
+      className="max-w-page px-gutter mx-auto w-full min-w-0 pt-8"
     >
       <div className="bg-card rounded-lg border p-5 sm:p-6">
-        <h2 id={headingId} className="text-xl font-semibold tracking-tight">
+        <h2 id={headingId} className="text-h2 font-semibold">
           {tips.heading}
         </h2>
-        <p className="text-muted-foreground mt-3 text-sm italic leading-6">
+        <p className="text-muted-foreground mt-3 text-base italic">
           <FanTipStatusParts parts={fanTipsStatusParts(tips)} />
         </p>
         {tips.leads.map(lead => (
-          <p key={lead} className="mt-3 text-sm italic leading-6">
+          <p key={lead} className="mt-3 text-base italic">
             {lead}
           </p>
         ))}
@@ -65,14 +65,14 @@ export function FanTipsBoxView({ tips }: { tips: FanTipsBox }) {
                 ))}
             </ul>
             {slot.note ? (
-              <p className="text-muted-foreground mt-3 text-sm italic leading-6">
+              <p className="text-muted-foreground mt-3 text-base italic">
                 {slot.note}
               </p>
             ) : null}
           </div>
         ))}
         <div className="mt-6 border-t pt-4">
-          <p className="text-sm leading-6">
+          <p className="text-base">
             <span className="italic">{tips.footer}</span> Sources:
           </p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-sm leading-6">

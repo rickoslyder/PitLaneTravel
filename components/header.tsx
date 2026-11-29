@@ -20,25 +20,13 @@ import { useEffect, useRef, useState } from "react"
 import { ThemeSwitcher } from "./utilities/theme-switcher"
 import { brand } from "@/config/brand"
 import { isScrolledFromTop } from "@/lib/scroll-signals"
+import { activePrimaryHref, primaryNav } from "@/lib/site-nav"
+import { usePathname } from "next/navigation"
 
-const navLinks = [
-  { href: "/races", label: "Races" },
-  { href: "/guides", label: "Guides" },
-  { href: "/flights", label: "Flights" },
-  { href: "/packages", label: "Packages" },
-  // { href: "/meetups", label: "Meetups" },
-  // { href: "/experiences", label: "Experiences" },
-  { href: "/about", label: "About Us" }
-]
-
-export default function Header({
-  showPackagesLink = false
-}: {
-  showPackagesLink?: boolean
-}) {
-  const links = navLinks.filter(
-    link => showPackagesLink || link.href !== "/packages"
-  )
+export default function Header() {
+  const links = primaryNav
+  const pathname = usePathname()
+  const activeHref = activePrimaryHref(pathname)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const isScrolledRef = useRef(false)
@@ -116,7 +104,7 @@ export default function Header({
           : "bg-background"
       }`}
     >
-      <div className="mx-auto flex max-w-screen-2xl items-center justify-between p-2 sm:p-4">
+      <div className="max-w-page px-gutter mx-auto flex h-[var(--site-header-height)] items-center justify-between">
         <div className="flex min-w-0 items-center">
           <Link
             href="/"
@@ -145,7 +133,8 @@ export default function Header({
             <Link
               key={link.href}
               href={link.href}
-              className="whitespace-nowrap rounded-full px-2 py-1 text-sm hover:opacity-80 lg:px-3 lg:text-base"
+              aria-current={activeHref === link.href ? "page" : undefined}
+              className="aria-[current=page]:bg-secondary whitespace-nowrap rounded-full px-2 py-1 text-sm hover:opacity-80 lg:px-3 lg:text-base"
             >
               {link.label}
             </Link>
@@ -221,9 +210,9 @@ export default function Header({
         <nav
           id="mobile-nav"
           aria-label="Primary"
-          className="bg-background/95 fixed inset-0 top-[57px] backdrop-blur-sm lg:hidden"
+          className="bg-background fixed inset-0 top-[var(--site-header-height)] lg:hidden"
         >
-          <ul className="mx-auto max-w-screen-2xl space-y-4 p-6">
+          <ul className="max-w-page mx-auto space-y-4 p-6">
             <li>
               <Link
                 href="/"
@@ -237,7 +226,8 @@ export default function Header({
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="hover:text-primary/80 block text-lg font-medium"
+                  aria-current={activeHref === link.href ? "page" : undefined}
+                  className="hover:text-primary/80 block text-lg font-medium aria-[current=page]:underline aria-[current=page]:underline-offset-4"
                   onClick={toggleMenu}
                 >
                   {link.label}
