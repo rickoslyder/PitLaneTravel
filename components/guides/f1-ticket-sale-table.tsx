@@ -52,34 +52,36 @@ export function F1TicketSaleTable({
 }) {
   return (
     <GuideTableScroll label="Formula 1 2027 ticket on-sale dates">
-      <table className="guide-tracker guide-tracker-scroll">
+      <table className="guide-tracker guide-tracker-scroll" role="table">
         <thead>
-          <tr>
+          <tr role="row">
             {COLUMNS.map(column => (
-              <th key={column}>{column}</th>
+              <th key={column} scope="col" role="columnheader">
+                {column}
+              </th>
             ))}
           </tr>
         </thead>
         <tbody>
           {rows.map(row => (
-            <tr key={row.race}>
-              <td data-label={COLUMNS[0]}>
+            <tr key={row.race} role="row">
+              <td role="cell" data-label={COLUMNS[0]}>
                 <span className="guide-tracker-value">{row.race}</span>
               </td>
-              <td data-label={COLUMNS[1]}>
+              <td role="cell" data-label={COLUMNS[1]}>
                 <span className="guide-tracker-value">
                   {renderInline(row.onSaleDate)}
                 </span>
               </td>
-              <td data-label={COLUMNS[2]}>
+              <td role="cell" data-label={COLUMNS[2]}>
                 <span className="guide-tracker-value">{row.seller}</span>
               </td>
-              <td data-label={COLUMNS[3]}>
+              <td role="cell" data-label={COLUMNS[3]}>
                 <span className="guide-tracker-value">
                   {renderInline(row.status)}
                 </span>
               </td>
-              <td data-label={COLUMNS[4]}>
+              <td role="cell" data-label={COLUMNS[4]}>
                 <span className="guide-tracker-value">
                   {renderInline(row.source)}
                 </span>
