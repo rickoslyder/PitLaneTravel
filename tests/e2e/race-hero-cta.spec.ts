@@ -26,7 +26,7 @@ async function expectOneCanonical(page: Page) {
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(1)
 }
 
-async function redHeroLabels(page: Page): Promise<string[]> {
+async function brandHeroLabels(page: Page): Promise<string[]> {
   return page
     .locator("[data-race-hero-ctas] button, [data-race-hero-ctas] a")
     .evaluateAll(nodes =>
@@ -36,7 +36,7 @@ async function redHeroLabels(page: Page): Promise<string[]> {
             /\s+/g,
             ""
           )
-          return color === "rgb(225,6,0)"
+          return color === "rgb(139,90,46)"
         })
         .map(node => (node.textContent || "").replace(/\s+/g, " ").trim())
     )
@@ -57,7 +57,7 @@ async function expectCtasClearOfConsent(page: Page) {
 }
 
 test.describe("race hero CTAs", () => {
-  test("Abu Dhabi 2026 has one red Find tickets button that opens the tickets panel", async ({
+  test("Abu Dhabi 2026 has one copper Find tickets button that opens the tickets panel", async ({
     page
   }) => {
     const outboundHops: string[] = []
@@ -80,7 +80,7 @@ test.describe("race hero CTAs", () => {
         })
       ).toBeVisible()
       await expectCtasClearOfConsent(page)
-      expect(await redHeroLabels(page)).toEqual(["Find tickets"])
+      expect(await brandHeroLabels(page)).toEqual(["Find tickets"])
     }
 
     await expectOneCanonical(page)
@@ -170,7 +170,7 @@ test.describe("race hero CTAs", () => {
         })
       ).toBeVisible()
       await expectCtasClearOfConsent(page)
-      expect(await redHeroLabels(page)).toEqual(["Find tickets"])
+      expect(await brandHeroLabels(page)).toEqual(["Find tickets"])
       await expect(
         page.getByText("Tickets aren't listed yet", { exact: false })
       ).toHaveCount(0)
