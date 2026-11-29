@@ -5,6 +5,7 @@ import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { brand } from "@/config/brand"
 import { fanTipsStatusParts, type FanTipSlot } from "@/content/fan-tips"
+import { FanTipSlotSourceLine } from "@/components/races/fan-tips/fan-tip-slot-source"
 import {
   buildCircuitHubJsonLd,
   CIRCUIT_HUB_SECTION_LABELS,
@@ -184,9 +185,7 @@ function TransportItems({
 function SlotBody({ slot }: { slot: FanTipSlot }) {
   return (
     <>
-      {slot.edition ? (
-        <p className="text-muted-foreground text-sm">{slot.edition}</p>
-      ) : null}
+      {slot.source ? <FanTipSlotSourceLine source={slot.source} /> : null}
       <ul className="max-w-[70ch] list-disc space-y-2 break-words pl-5">
         {slot.bullets.map(bullet => (
           <li key={bullet}>{bullet}</li>

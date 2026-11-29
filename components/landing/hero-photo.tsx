@@ -1,13 +1,14 @@
+import { HOME_HERO_PHOTO } from "@/data/site-photos"
 import { HOME_HERO_MOBILE_AVIF_HREF } from "@/lib/home-hero-image"
 
 const HOME_HERO_SRC = "/images/home-hero.jpg"
-const HOME_HERO_ALT =
-  "Spectators in red shirts cheering from a grandstand as an open-wheel race car runs down the front straight under a bright sky"
+const HOME_HERO_ALT = HOME_HERO_PHOTO.alt.replace(/"/g, "&quot;")
 
 /**
- * Supabase image transformations are not enabled on this project, so the
- * storage render URL returns 403 and next/image reports a 502. The public
- * object is an 8.5MB 5824×3264 JPEG. This is that photo resized to 2400px.
+ * A licensed Wikimedia Commons photograph, credited on the hero and on
+ * /image-credits (see `HOME_HERO_PHOTO`). The JPEG is 2400px wide; the
+ * AVIF and WebP sizes are cut from the same file. next/image is not used
+ * because Supabase image transformations are not enabled on this project.
  * The painted scene underneath shows if the file fails to load.
  * Mobile LCP uses the prebuilt AVIF/WebP sources; the JPEG is the fallback.
  * The picture stays raw HTML so fetchpriority on the img survives React 18.

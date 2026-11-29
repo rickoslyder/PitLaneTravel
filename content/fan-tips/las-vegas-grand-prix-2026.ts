@@ -34,7 +34,11 @@ export const lasVegasGrandPrix2026FanTips: FanTipsBox = {
     {
       id: "what-you-can-bring",
       title: "What you can bring",
-      edition: "(2026 Las Vegas GP A–Z Guide, last checked 31 Oct 2026)",
+      source: {
+        label: "2026 Las Vegas GP A–Z Guide",
+        href: LAS_VEGAS_AZ_GUIDE_HREF,
+        detail: "Last checked 31 Oct 2026."
+      },
       bullets: [
         "Clear bags only, no larger than 12 x 6 x 12 inches, plus a small clutch up to 8 x 5 inches. No backpacks, hydration packs, coolers, seat cushions, or go-pro sticks or poles. [L1]",
         "Empty clear plastic water bottles and factory-sealed clear plastic water bottles up to 20 oz (600 ml) are allowed, and there are water-refill stations. No other outside food or drink, and no cans, cartons, or glass. [L1]",

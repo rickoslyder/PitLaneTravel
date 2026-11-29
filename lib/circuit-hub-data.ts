@@ -645,7 +645,10 @@ function buildFaqs(input: {
   )
   const water = input.whatToBring?.bullets.find(bullet => /water/i.test(bullet))
   if (input.whatToBring && bag && water) {
-    const edition = input.whatToBring.edition?.replace(/^\(|\)$/g, "")
+    const source = input.whatToBring.source
+    const edition = source
+      ? [source.label, source.detail].filter(Boolean).join(". ")
+      : null
     faqs.push({
       question: CIRCUIT_HUB_FAQ_QUESTIONS.bag,
       answer: [

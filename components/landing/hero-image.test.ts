@@ -1,6 +1,7 @@
 import { readFileSync, statSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
+import { HOME_HERO_PHOTO } from "@/data/site-photos"
 
 const root = process.cwd()
 
@@ -15,9 +16,19 @@ describe("home hero image", () => {
     const header = readFileSync(assetPath).subarray(0, 3)
 
     expect(source).toContain('"/images/home-hero.jpg"')
-    expect(source).toContain(
-      "Spectators in red shirts cheering from a grandstand as an open-wheel race car runs down the front straight under a bright sky"
+    expect(source).toContain("HOME_HERO_PHOTO.alt")
+    expect(HOME_HERO_PHOTO.src).toBe("/images/home-hero.jpg")
+    expect(HOME_HERO_PHOTO.alt).not.toMatch(/red shirts/)
+    expect(HOME_HERO_PHOTO.commonsUrl).toMatch(
+      /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/
     )
+    expect(HOME_HERO_PHOTO.licence).toMatch(/^CC BY(?:-SA)? \d/)
+    const frame = readFileSync(
+      path.join(root, "components/landing/hero-frame.tsx"),
+      "utf8"
+    )
+    expect(frame).toContain("<RacePhotoCredit")
+    expect(frame).toContain("HOME_HERO_PHOTO")
     expect(source).not.toContain("Hero Image")
     expect(source).not.toContain("supabaseLoader")
     expect(source).not.toContain("storage/v1/render/image")
