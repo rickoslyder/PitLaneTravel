@@ -108,4 +108,18 @@ describe("GuideMarkdown scroll regions", () => {
     expect(html).toContain('role="columnheader"')
     expect(html).toContain('role="cell"')
   })
+
+  it("uses sectionTitle when the heading is in an earlier chunk", () => {
+    const html = renderToStaticMarkup(
+      createElement(GuideMarkdown, {
+        source:
+          "| Weekend | Clashing events | Sources |\n| --- | --- | --- |\n| X | Y | Z |\n",
+        scrollLabel: "Two races in one trip",
+        sectionTitle: "Weekends that clash in 2027 (so you can only pick one)"
+      })
+    )
+    expect(html).toContain(
+      'aria-label="Two races in one trip: Weekends that clash in 2027 (so you can only pick one)"'
+    )
+  })
 })

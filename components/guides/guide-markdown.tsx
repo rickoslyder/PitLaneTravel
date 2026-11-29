@@ -110,7 +110,8 @@ function headingId(children: ReactNode): string {
 function markdownComponents(
   fitWideTables: boolean,
   scrollWideTables: boolean,
-  scrollLabel?: string
+  scrollLabel?: string,
+  sectionTitle?: string
 ): Components {
   return {
     a: ({ href, children }) => {
@@ -171,7 +172,7 @@ function markdownComponents(
       if (scrollLabel) {
         return (
           <GuideTableScroll
-            label={regionLabelForTable(scrollLabel, heading || undefined)}
+            label={regionLabelForTable(scrollLabel, heading || sectionTitle)}
           >
             {table}
           </GuideTableScroll>
@@ -186,7 +187,8 @@ export function GuideMarkdown({
   source,
   fitWideTables = false,
   scrollWideTables = false,
-  scrollLabel
+  scrollLabel,
+  sectionTitle
 }: {
   source: string
   fitWideTables?: boolean
@@ -194,6 +196,8 @@ export function GuideMarkdown({
   scrollWideTables?: boolean
   /** When set, the table sits in a named, focusable scroll region. */
   scrollLabel?: string
+  /** Fallback heading when a figure splits the heading from the table. */
+  sectionTitle?: string
 }) {
   return (
     <div className="prose prose-neutral dark:prose-invert prose-headings:scroll-mt-24 prose-p:leading-relaxed prose-a:font-medium max-w-none">
@@ -206,7 +210,8 @@ export function GuideMarkdown({
         components={markdownComponents(
           fitWideTables,
           scrollWideTables,
-          scrollLabel
+          scrollLabel,
+          sectionTitle
         )}
       >
         {source}

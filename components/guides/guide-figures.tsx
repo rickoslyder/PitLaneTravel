@@ -19,7 +19,12 @@ export type GuideAnchor =
 type GuideFigureDef = GuideFigureModel & { anchor: GuideAnchor }
 
 export type GuideSegment =
-  | { kind: "markdown"; text: string; answerFirst: boolean }
+  | {
+      kind: "markdown"
+      text: string
+      answerFirst: boolean
+      sectionTitle?: string
+    }
   | { kind: "figure"; figure: GuideFigureModel }
 
 const CC_BY_2 = "https://creativecommons.org/licenses/by/2.0"
@@ -632,6 +637,12 @@ function locate(source: string, anchor: GuideAnchor): number {
   return next < 0 ? source.length : next + 2
 }
 
+function lastHeadingIn(source: string, end: number): string | undefined {
+  const matches = [...source.slice(0, end).matchAll(/^#{2,3} (.+)$/gm)]
+  const title = matches.at(-1)?.[1]?.trim()
+  return title || undefined
+}
+
 export function segmentGuide(routeKey: string, source: string): GuideSegment[] {
   const figures = figuresByRoute[routeKey] ?? []
   const cuts = figures.map(figure => {
@@ -658,7 +669,8 @@ export function segmentGuide(routeKey: string, source: string): GuideSegment[] {
       segments.push({
         kind: "markdown",
         text,
-        answerFirst: markdownCount === 0
+        answerFirst: markdownCount === 0,
+        sectionTitle: lastHeadingIn(source, cut.index)
       })
       markdownCount += 1
     }
@@ -671,7 +683,8 @@ export function segmentGuide(routeKey: string, source: string): GuideSegment[] {
     segments.push({
       kind: "markdown",
       text: rest,
-      answerFirst: markdownCount === 0
+      answerFirst: markdownCount === 0,
+      sectionTitle: lastHeadingIn(source, source.length)
     })
   }
   return segments
