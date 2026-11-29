@@ -15,6 +15,7 @@ import { Label } from "@/components/ui/label"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { RaceWithDetails, LocalAttraction } from "@/types/race"
+import { isRealItineraryItem } from "@/components/races/tabs/race-tab-visibility"
 import { useAuth } from "@clerk/nextjs"
 import { format } from "date-fns"
 import { CalendarIcon, Clock, MapPin, Plus, Star, Trash } from "lucide-react"
@@ -196,6 +197,10 @@ export function RaceItinerary({ race }: RaceItineraryProps) {
     }
   }
 
+  const activities = (race.circuit?.local_attractions ?? []).filter(
+    isRealItineraryItem
+  )
+
   return (
     <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
       <TabsList>
@@ -303,7 +308,7 @@ export function RaceItinerary({ race }: RaceItineraryProps) {
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {race.circuit?.local_attractions?.map((activity: LocalAttraction) => (
+          {activities.map((activity: LocalAttraction) => (
             <div
               key={activity.id}
               className={cn(

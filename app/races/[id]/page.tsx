@@ -21,6 +21,7 @@ import { raceDetailTrail } from "@/lib/race-trail"
 import LocalAttractions from "@/components/races/LocalAttractions"
 import { RaceWithDetails } from "@/types/race"
 import { getRaceHistoryAction } from "@/actions/db/race-history-actions"
+import { getReviewsAction } from "@/actions/db/community-actions"
 import { getPublicCoverageSummariesAction } from "@/actions/db/public-coverage-actions"
 import { Metadata } from "next"
 import {
@@ -245,7 +246,8 @@ async function RaceDetailsLoaded({
     tripResult,
     hasTicketListings,
     grandstandsResult,
-    hubCircuitsResult
+    hubCircuitsResult,
+    reviewsResult
   ] = await Promise.all([
     getRaceHistoryAction(raceRow.id),
     getPublicCoverageSummariesAction([raceRow.id]),
@@ -254,7 +256,8 @@ async function RaceDetailsLoaded({
       : Promise.resolve(null),
     raceHasTicketListingsAction(raceRow.id),
     getGrandstandsByCircuitAction(circuitData.id),
-    getHubCircuitsAction()
+    getHubCircuitsAction(),
+    getReviewsAction(raceRow.id)
   ])
   const coverage = coverageResult.isSuccess
     ? (coverageResult.data[0] ?? null)
@@ -358,6 +361,7 @@ async function RaceDetailsLoaded({
       history={historyResult.isSuccess ? historyResult.data : undefined}
       coverage={coverage}
       ticketListings={hasTicketListings ? "listed" : "empty"}
+      reviewCount={reviewsResult.isSuccess ? reviewsResult.data.length : 0}
       grandstandHref={
         grandstandsResult.isSuccess
           ? grandstandHrefForRace({

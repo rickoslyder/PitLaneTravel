@@ -504,8 +504,8 @@ test.describe("production smoke", () => {
     await expectShareMetadata(
       `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
     )
-    await page.getByRole("tab", { name: "Schedule" }).click()
-    await expect(page).toHaveURL(/[?&]tab=schedule(?:&|$)/)
+    await page.getByRole("tab", { name: "Tickets" }).click()
+    await expect(page).toHaveURL(/[?&]tab=tickets(?:&|$)/)
     await expectShareMetadata(
       `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
     )
@@ -527,6 +527,35 @@ test.describe("production smoke", () => {
       "https://www.pitlanetravel.com/guides/which-race-first-2027"
     )
     expect(await jsonLdTypes()).toContain("Article")
+  })
+
+  test("hides empty schedule, itinerary and reviews tabs and falls back from a hidden tab link", async ({
+    page
+  }) => {
+    const response = await page.goto(`/races/${E2E_RACE_SLUG}?tab=schedule`)
+    expect(response?.ok()).toBeTruthy()
+    await expect(
+      page.getByRole("heading", { name: E2E_RACE_NAME, exact: true })
+    ).toBeVisible()
+
+    await expect(page.getByRole("tab", { name: "Information" })).toBeVisible()
+    await expect(page.getByRole("tab", { name: "Tickets" })).toBeVisible()
+    await expect(page.getByRole("tab", { name: "Travel" })).toBeVisible()
+    await expect(page.getByRole("tab", { name: "Schedule" })).toHaveCount(0)
+    await expect(page.getByRole("tab", { name: "Reviews" })).toHaveCount(0)
+    await expect(page.getByRole("tab", { name: "Itinerary" })).toHaveCount(0)
+
+    await expect(page).toHaveURL(/[?&]tab=info(?:&|$)/)
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1)
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
+    )
+    await expect(
+      page.getByText("Thursday session — check organizer")
+    ).toHaveCount(0)
+    await expect(page.getByText(/Based on 0 reviews/)).toHaveCount(0)
+    await expect(page.getByText("Karting Experience")).toHaveCount(0)
   })
 
   test("imageless race cards render the designed fallback, not placeholder.jpg", async ({
