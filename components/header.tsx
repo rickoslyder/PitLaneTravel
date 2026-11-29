@@ -210,7 +210,7 @@ export default function Header() {
         <nav
           id="mobile-nav"
           aria-label="Primary"
-          className="bg-background/95 fixed inset-0 top-[var(--site-header-height)] backdrop-blur-sm lg:hidden"
+          className="bg-background fixed inset-0 top-[var(--site-header-height)] lg:hidden"
         >
           <ul className="max-w-page mx-auto space-y-4 p-6">
             <li>
