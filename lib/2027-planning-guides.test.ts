@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs"
+import { readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
@@ -142,7 +142,7 @@ describe("2027 planning guides", () => {
     expect(sitemap).toContain("`${BASE_URL}/guides/${guide.slug}`")
   })
 
-  it("keeps approved titles, dates, video slots and public copy", () => {
+  it("keeps approved titles, dates and public copy", () => {
     for (const { slug, affiliates } of GUIDES) {
       const guide = getGuide(slug)
       expect(guide).not.toBeNull()
@@ -150,7 +150,12 @@ describe("2027 planning guides", () => {
       expect(guide!.publishedAt).toBe("2026-11-28")
       expect(guide!.updatedAt).toBe("2026-11-28")
       expect(guide!.author).toBe("PitLane Travel")
-      expect(guide!.body).toMatch(/\(video coming\)/)
+      expect(guide!.body).not.toMatch(/\(video coming\)/i)
+      expect(guide!.body).not.toMatch(/will sit here/i)
+      expect(guide!.body).not.toMatch(/no player on (this |the )?page/i)
+      expect(guide!.body).not.toMatch(/\]\(\/flights\)/)
+      expect(guide!.body).not.toMatch(/\]\(\/hotels\)/)
+      expect(guide!.body).not.toMatch(/\]\(\/transport\)/)
       expect(guide!.body).not.toContain("<iframe")
       expect(guide!.body).not.toContain("<video")
       expect(guide!.body).not.toContain("/go/")
@@ -241,7 +246,9 @@ describe("2027 planning guides", () => {
       for (const marker of PRIVATE_MARKERS) {
         expect(html).not.toContain(marker)
       }
-      expect(html).toContain("(video coming)")
+      expect(html).not.toContain("(video coming)")
+      expect(html).not.toMatch(/will sit here/i)
+      expect(html).not.toMatch(/href="\/(flights|hotels|transport)(?:\/|"|\?)/)
       expect(html).not.toContain("<iframe")
     }
   })
@@ -258,6 +265,29 @@ describe("2027 planning guides", () => {
         expect(html).not.toContain("pxf.io")
         expect(html).not.toContain("sjv.io")
       }
+    }
+  })
+
+  it("drops unfinished video placeholders and retired travel-tool links from every guide source", () => {
+    const roots = [
+      path.join(process.cwd(), "content/guides"),
+      path.join(process.cwd(), "content/race-hub-subpages")
+    ]
+    const files = roots.flatMap(root =>
+      readdirSync(root)
+        .filter(name => /\.(mdx?|ts)$/.test(name))
+        .map(name => path.join(root, name))
+    )
+    expect(files.length).toBeGreaterThan(10)
+    for (const file of files) {
+      const source = readFileSync(file, "utf8")
+      expect(source, file).not.toMatch(/\(video coming\)/i)
+      expect(source, file).not.toMatch(/will sit here/i)
+      expect(source, file).not.toMatch(/no player on (this |the )?page/i)
+      expect(source, file).not.toMatch(/nothing to play yet/i)
+      expect(source, file).not.toMatch(/\]\(\/flights\)/)
+      expect(source, file).not.toMatch(/\]\(\/hotels\)/)
+      expect(source, file).not.toMatch(/\]\(\/transport\)/)
     }
   })
 })
