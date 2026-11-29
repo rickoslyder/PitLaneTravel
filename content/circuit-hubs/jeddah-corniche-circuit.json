@@ -13,8 +13,8 @@
       {
         "name": "King Abdulaziz International",
         "code": "JED",
-        "distance": "around 30 minutes by road",
-        "note": "Take a car, taxi or ride-hailing car.",
+        "distance": "about 19 km",
+        "note": "around 30 minutes by road. Take a car, taxi or ride-hailing car.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
@@ -44,7 +44,7 @@
           "items": [
             {
               "label": "King Abdulaziz International (JED)",
-              "text": "around 30 minutes by road. Take a car, taxi or ride-hailing car."
+              "text": "about 19 km from the circuit, around 30 minutes by road. Take a car, taxi or ride-hailing car."
             }
           ],
           "body": null,

@@ -9,9 +9,9 @@
       {
         "name": "Amsterdam Airport Schiphol",
         "code": "AMS",
-        "distance": null,
+        "distance": "about 27 km",
         "note": "Take the train via Haarlem or Amsterdam to Zandvoort, then walk about 10 minutes.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],
@@ -50,7 +50,7 @@
           "items": [
             {
               "label": "Amsterdam Airport Schiphol (AMS)",
-              "text": "Take the train via Haarlem or Amsterdam to Zandvoort, then walk about 10 minutes."
+              "text": "about 27 km from the circuit. Take the train via Haarlem or Amsterdam to Zandvoort, then walk about 10 minutes."
             }
           ],
           "body": null,

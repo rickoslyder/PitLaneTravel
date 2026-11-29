@@ -9,9 +9,9 @@
       {
         "name": "Chubu Centrair International",
         "code": "NGO",
-        "distance": null,
+        "distance": "about 77 km",
         "note": "Take the train via Nagoya and the Kintetsu line to Shiroko, then the shuttle bus.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],
@@ -45,7 +45,7 @@
           "items": [
             {
               "label": "Chubu Centrair International (NGO)",
-              "text": "Take the train via Nagoya and the Kintetsu line to Shiroko, then the shuttle bus."
+              "text": "about 77 km from the circuit. Take the train via Nagoya and the Kintetsu line to Shiroko, then the shuttle bus."
             }
           ],
           "body": null,

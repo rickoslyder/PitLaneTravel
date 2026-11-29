@@ -9,9 +9,9 @@
       {
         "name": "Miami International",
         "code": "MIA",
-        "distance": null,
+        "distance": "about 22 km",
         "note": "Take a car, taxi or rideshare. Rideshare drops off at the off-site lots.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],
@@ -41,7 +41,7 @@
           "items": [
             {
               "label": "Miami International (MIA)",
-              "text": "Take a car, taxi or rideshare. Rideshare drops off at the off-site lots."
+              "text": "about 22 km from the circuit. Take a car, taxi or rideshare. Rideshare drops off at the off-site lots."
             }
           ],
           "body": null,

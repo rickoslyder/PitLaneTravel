@@ -9,9 +9,9 @@
       {
         "name": "Mexico City International Airport",
         "code": "MEX",
-        "distance": null,
-        "note": "the closest major airport. Take a taxi or app ride. The organiser lists the airport zone as one of the closest places to stay.",
-        "distanceSource": "pending",
+        "distance": "about 6 km",
+        "note": "Take a taxi or app ride. The organiser lists the airport zone as one of the closest places to stay.",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],
@@ -65,7 +65,7 @@
           "items": [
             {
               "label": "Mexico City International Airport (MEX)",
-              "text": "the closest major airport. Take a taxi or app ride. The organiser lists the airport zone as one of the closest places to stay."
+              "text": "about 6 km from the circuit. Take a taxi or app ride. The organiser lists the airport zone as one of the closest places to stay."
             }
           ],
           "body": null,
