@@ -573,7 +573,7 @@ describe("buildRaceInfoFill", () => {
     )
     expect(fill.sections.some(s => s.id === "how-it-went")).toBe(false)
     const weekend = fill.sections.find(s => s.id === "weekend")!
-    expect(weekend.paragraphs.join(" ")).toMatch(/Apr 3, 2027/)
+    expect(weekend.paragraphs.join(" ")).toMatch(/April 3, 2027/)
     expect(weekend.sessions).toEqual([])
     expect(weekend.paragraphs.join(" ")).toMatch(
       /Session times are not listed yet/
@@ -633,9 +633,9 @@ describe("buildRaceInfoFill", () => {
     const jerez = getting.cards.find(card => card.title === "Jerez Airport")
     const seville = getting.cards.find(card => card.title === "Seville Airport")
     expect(jerez?.label).toBe("Nearest airport")
-    expect(jerez?.value).toBe("about 18 km")
+    expect(jerez?.value).toBe("about 18 km (11 mi)")
     expect(JSON.stringify(jerez)).not.toMatch(/about 9 km|\b9 km\b/)
-    expect(seville?.value).toBe("about 95 km")
+    expect(seville?.value).toBe("about 95 km (59 mi)")
     expect(
       getting.links.some(
         link => link.href === "https://secure.worldsbk.com/en/event/JER/2026"
