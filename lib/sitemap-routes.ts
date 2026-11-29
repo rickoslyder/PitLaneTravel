@@ -4,9 +4,8 @@ import { SITE_ORIGIN } from "@/lib/site-metadata"
 export { SITE_ORIGIN }
 
 /**
- * Indexable static paths. /packages (no packages listed yet) and
- * /races/compare (an empty tool until races are picked) are noindexed and left
- * out. Finished races, cancelled
+ * Indexable static paths. /races/compare (an empty tool until races are
+ * picked) is noindexed and left out. Finished races, cancelled
  * races, and auth-gated routes stay out of the sitemap elsewhere.
  */
 export const SITEMAP_STATIC_PATHS = [
@@ -17,6 +16,7 @@ export const SITEMAP_STATIC_PATHS = [
   "/circuits/grandstands",
   "/plan",
   "/flights",
+  "/packages",
   "/hotels",
   "/transport",
   "/about",
@@ -47,6 +47,7 @@ export const SITEMAP_STATIC_ROUTE_META: Record<
   "/circuits/grandstands": { changeFrequency: "weekly", priority: 0.9 },
   "/plan": { changeFrequency: "monthly", priority: 0.7 },
   "/flights": { changeFrequency: "daily", priority: 0.8 },
+  "/packages": { changeFrequency: "weekly", priority: 0.7 },
   "/hotels": { changeFrequency: "weekly", priority: 0.7 },
   "/transport": { changeFrequency: "weekly", priority: 0.7 },
   "/about": { changeFrequency: "monthly", priority: 0.6 },

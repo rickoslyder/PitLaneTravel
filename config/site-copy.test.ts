@@ -126,7 +126,7 @@ describe("siteCopy", () => {
     )
     expect(live.packagesLede).toBe(none.packagesLede)
     expect(none.packagesLede).toBe(
-      "Race packages for F1 and MotoGP are on the way. In the meantime, find your race and get tickets."
+      "Travel packages for every 2027 Formula 1 race, sold by F1 Experiences, the circuits themselves and the official F1 store."
     )
   })
 

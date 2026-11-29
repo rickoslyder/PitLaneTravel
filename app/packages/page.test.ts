@@ -13,9 +13,11 @@ describe("packages page metadata", () => {
   const seo = pageSeo("/packages")
 
   it("publishes a unique title, description, canonical, and Open Graph tags", () => {
-    expect(copy.packagesTitle).toBe("Race Packages | PitLane Travel")
+    expect(copy.packagesTitle).toBe(
+      "Official F1 Packages 2027 | PitLane Travel"
+    )
     expect(copy.packagesDescription).toBe(
-      "Race packages for F1 and MotoGP are on the way. Find your race and get tickets in the meantime."
+      "Official 2027 Formula 1 travel packages for every race, from F1 Experiences, the circuits and the official F1 store, with each seller's from-price."
     )
     expect(seo.alternates.canonical).toBe(
       "https://www.pitlanetravel.com/packages"
@@ -32,7 +34,7 @@ describe("packages page metadata", () => {
     expect(source).toContain("twitter:")
   })
 
-  it("asks search engines not to index it until packages are listed", () => {
-    expect(source).toContain("robots: { index: false, follow: true }")
+  it("is indexable now that packages are listed", () => {
+    expect(source).not.toContain("index: false")
   })
 })
