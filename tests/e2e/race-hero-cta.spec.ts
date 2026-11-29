@@ -199,7 +199,7 @@ test.describe("race hero CTAs", () => {
 
     await expect(page).toHaveURL(/[?&]tab=tickets(?:&|$)/)
     await expect(page.locator("#tab-content")).toContainText(
-      "On sale (checked November 28, 2026).
+      "On sale (checked November 28, 2026)"
     )
     await expect(
       page.getByText("Tickets aren't listed yet", { exact: false })
