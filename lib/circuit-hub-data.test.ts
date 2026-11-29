@@ -401,10 +401,16 @@ describe("circuit hub races", () => {
 const unphotographed = (imageUrl: string) =>
   circuit({ name: "Example Circuit", imageUrl })
 
+/** A race whose slug has no licensed race-card photograph. */
+const unphotographedRaces = [race({ slug: "example-grand-prix-2027-f1-2027" })]
+
 describe("circuit hub stored photograph", () => {
   it("stays hidden when no credit is recorded for the stored image", () => {
     const { hub, html } = render(
-      input({ circuit: unphotographed("https://example.com/yas.jpg") })
+      input({
+        circuit: unphotographed("https://example.com/yas.jpg"),
+        races: unphotographedRaces
+      })
     )
     expect(hub.hero.image).toBeNull()
     expect(html).not.toContain("<img")
@@ -415,7 +421,8 @@ describe("circuit hub stored photograph", () => {
       input({
         circuit: unphotographed(
           "/images/race-cards/istanbul-park-formula-1.webp"
-        )
+        ),
+        races: unphotographedRaces
       })
     )
     expect(hub.hero.image?.kind).toBe("stored")

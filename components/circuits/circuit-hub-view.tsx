@@ -5,6 +5,7 @@ import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { brand } from "@/config/brand"
 import { fanTipsStatusParts, type FanTipSlot } from "@/content/fan-tips"
+import { FanTipSlotSourceLine } from "@/components/races/fan-tips/fan-tip-slot-source"
 import {
   buildCircuitHubJsonLd,
   CIRCUIT_HUB_SECTION_LABELS,
@@ -122,7 +123,7 @@ function HubPhoto({
         decoding="async"
         className={cn("h-auto w-full rounded-lg", imageClassName)}
       />
-      <figcaption className="text-muted-foreground text-small break-words pt-1">
+      <figcaption className="attribution pt-1">
         <CreditLine photo={photo} />
       </figcaption>
     </figure>
@@ -192,9 +193,7 @@ function TransportItems({
 function SlotBody({ slot }: { slot: FanTipSlot }) {
   return (
     <>
-      {slot.edition ? (
-        <p className="text-muted-foreground text-sm">{slot.edition}</p>
-      ) : null}
+      {slot.source ? <FanTipSlotSourceLine source={slot.source} /> : null}
       <ul className="max-w-[70ch] list-disc space-y-2 break-words pl-5">
         {slot.bullets.map(bullet => (
           <li key={bullet}>{bullet}</li>
@@ -572,7 +571,7 @@ function Sources({ hub }: { hub: CircuitHub }) {
       {hub.photoCredits.length > 0 ? (
         <div className="space-y-3">
           <h3 className="text-lg font-semibold">Photo credits</h3>
-          <ul className="text-muted-foreground text-small space-y-2">
+          <ul className="attribution space-y-2">
             {hub.photoCredits.map(photo => (
               <li key={photo.src} className="break-words">
                 <CreditLine photo={photo} />

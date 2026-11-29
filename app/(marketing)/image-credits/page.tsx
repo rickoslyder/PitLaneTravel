@@ -5,10 +5,29 @@ import { PageIntro } from "@/components/design/page-intro"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
 
+type CreditedPhoto = {
+  src: string
+  alt: string
+  author: string
+  licence: string
+  licenceUrl: string
+  commonsUrl: string
+  usedOn: readonly { href: string; name: string }[]
+}
+
+const PHOTOS: readonly CreditedPhoto[] = [
+  ...RACE_CARD_PHOTOS.map(photo => ({
+    ...photo,
+    usedOn: photo.races.map(race => ({
+      href: `/races/${race.slug}`,
+      name: race.name
+    }))
+  }))
+]
+
 export const metadata: Metadata = {
   title: "Photograph credits",
-  description:
-    "Photographers and licences for the race photographs on this site."
+  description: "Photographers and licences for the photographs on this site."
 }
 
 export default function ImageCreditsPage() {
@@ -20,7 +39,7 @@ export default function ImageCreditsPage() {
         lede="These photographs appear on race cards. Each credit names the photographer and the licence, and links to the licence and the file page."
       />
       <ul className="mt-10 space-y-10">
-        {RACE_CARD_PHOTOS.map(photo => (
+        {PHOTOS.map(photo => (
           <li key={photo.src}>
             <figure className="space-y-3">
               <div className="relative aspect-[16/9] overflow-hidden rounded-lg">
@@ -42,16 +61,16 @@ export default function ImageCreditsPage() {
                     commonsUrl: photo.commonsUrl
                   }}
                 />
-                <p className="text-sm">
+                <p className="attribution">
                   Used on{" "}
-                  {photo.races.map((race, index) => (
-                    <span key={race.slug}>
+                  {photo.usedOn.map((use, index) => (
+                    <span key={use.href}>
                       {index > 0 ? ", " : null}
                       <Link
-                        href={`/races/${race.slug}`}
+                        href={use.href}
                         className="underline underline-offset-2"
                       >
-                        {race.name}
+                        {use.name}
                       </Link>
                     </span>
                   ))}
@@ -62,6 +81,9 @@ export default function ImageCreditsPage() {
           </li>
         ))}
       </ul>
+      <p className="attribution mt-10" data-original-artwork="">
+        Original artwork: the home page hero image.
+      </p>
     </div>
   )
 }

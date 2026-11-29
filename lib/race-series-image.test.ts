@@ -36,12 +36,12 @@ const VENUE_WORDS =
 
 describe("series-aware race photos", () => {
   it("ships licensed photographs from this site", () => {
-    expect(RACE_CARD_PHOTOS).toHaveLength(30)
-    expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(44)
+    expect(RACE_CARD_PHOTOS).toHaveLength(33)
+    expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(49)
     const srcs = new Set(
       RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.imageUrl)
     )
-    expect(srcs.size).toBe(30)
+    expect(srcs.size).toBe(33)
     for (const photo of RACE_CARD_PHOTOS) {
       expect(photo.src.startsWith("/images/race-cards/")).toBe(true)
       expect(photo.src.endsWith(".webp")).toBe(true)
@@ -69,13 +69,44 @@ describe("series-aware race photos", () => {
       )
     }
     const slugs = RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.raceSlug)
-    expect(new Set(slugs).size).toBe(44)
+    expect(new Set(slugs).size).toBe(49)
     for (const gap of [
       "spanish-grand-prix-2027-f1-2027",
       "grand-prix-of-japan-2027-motogp-2027",
       "grand-prix-of-malaysia-2027-motogp-2027"
     ]) {
       expect(slugs).not.toContain(gap)
+    }
+  })
+
+  it("credits the Qatar, Abu Dhabi and Monaco Formula 1 cards with licensed photos", () => {
+    for (const [slug, src, author] of [
+      [
+        "qatar-grand-prix-2026-f1-2026",
+        "/images/race-cards/lusail-grandstand-night.webp",
+        "Trinidade"
+      ],
+      [
+        "abu-dhabi-grand-prix-2026-f1-2026",
+        "/images/race-cards/yas-marina-formula-1-night.webp",
+        "JiteshJagadish"
+      ],
+      [
+        "monaco-grand-prix-2027-f1-2027",
+        "/images/race-cards/monaco-harbour-grand-prix.webp",
+        "Gabriel Hutchinson Photography"
+      ]
+    ] as const) {
+      const image = raceCardImage({
+        slug,
+        series: { slug: "f1", short_name: "F1" },
+        circuit: { image_url: F1_PHOTO, name: "Circuit" }
+      })
+      expect(image.src).toBe(src)
+      expect(image.credit?.author).toBe(author)
+      expect(image.credit?.commonsUrl).toMatch(
+        /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/
+      )
     }
   })
 

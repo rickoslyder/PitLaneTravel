@@ -24,7 +24,7 @@ export type LocatorKeyItem = {
 
 export function LocatorCredits({ naturalEarth }: { naturalEarth: boolean }) {
   return (
-    <p>
+    <p className="attribution">
       <a className={locatorLinkClass} href={OSM_COPYRIGHT_HREF}>
         © OpenStreetMap contributors
       </a>
