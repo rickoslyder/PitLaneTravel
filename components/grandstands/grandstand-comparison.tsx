@@ -111,7 +111,7 @@ export function GrandstandComparison({
 
   return (
     <section className="min-w-0 space-y-4" data-grandstand-comparison="">
-      <p className="text-muted-foreground max-w-3xl text-sm leading-relaxed">
+      <p className="text-muted-foreground max-w-measure text-base">
         {GRANDSTAND_METHOD_NOTE}
       </p>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">

@@ -120,13 +120,11 @@ export function GrandstandCard({
         ) : null}
 
         {grandstand.description ? (
-          <p className="text-foreground text-sm leading-relaxed">
-            {grandstand.description}
-          </p>
+          <p className="text-foreground text-base">{grandstand.description}</p>
         ) : null}
 
         {views.length > 0 ? (
-          <p className="text-muted-foreground text-sm leading-relaxed">
+          <p className="text-muted-foreground text-base">
             <span className="text-foreground font-medium">Looks onto </span>
             {views.join(", ")}
           </p>

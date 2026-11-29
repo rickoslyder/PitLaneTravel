@@ -213,7 +213,7 @@ export default function LocalAttractions({ circuit }: LocalAttractionsProps) {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <div className="space-y-1">
-          <h2 className="text-2xl font-bold">Local Attractions</h2>
+          <h2 className="text-h2 font-bold">Local Attractions</h2>
           {cityCenter && (
             <p className="text-muted-foreground text-sm">
               City Center: {cityCenter.name} (

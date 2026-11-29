@@ -26,7 +26,7 @@ export function RaceKeyFacts({ race }: { race: RaceWithDetails }) {
       className="max-w-page px-gutter mx-auto w-full min-w-0 pt-8"
     >
       <div className="bg-card rounded-lg border p-5 sm:p-6">
-        <h2 id={HEADING_ID} className="text-xl font-semibold tracking-tight">
+        <h2 id={HEADING_ID} className="text-h2 font-semibold">
           Key facts
         </h2>
         <dl className="mt-3 space-y-2 text-sm leading-6">

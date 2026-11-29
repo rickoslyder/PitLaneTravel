@@ -105,7 +105,7 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
         >
           <GrandstandRaceGuideLink race={raceLink} />
           {londonVenue && (
-            <p className="text-muted-foreground max-w-reading text-sm">
+            <p className="text-muted-foreground max-w-reading text-base">
               {FORMULA_E_LONDON_VENUE_NOTE}
             </p>
           )}

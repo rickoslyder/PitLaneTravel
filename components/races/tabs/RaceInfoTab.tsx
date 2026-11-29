@@ -27,14 +27,14 @@ export function RaceInfoTab({ race, history }: RaceInfoTabProps) {
 
   return (
     <div className="space-y-6 overflow-hidden sm:space-y-8">
-      <div className="prose prose-sm sm:prose-base prose-gray dark:prose-invert max-w-none">
+      <div className="prose prose-base prose-gray dark:prose-invert max-w-none">
         {description && (
           <>
-            <h2 className="text-xl font-bold sm:text-2xl">About the Race</h2>
+            <h2 className="text-h2 font-bold">About the Race</h2>
             <div className="-mx-4 px-4 sm:mx-0 sm:px-0">
-              <div className="text-sm sm:text-base">
+              <div className="text-base">
                 <ReactMarkdown
-                  className="prose-p:break-words prose-sm sm:prose-base prose-gray dark:prose-invert max-w-none"
+                  className="prose-p:break-words prose-base prose-gray dark:prose-invert max-w-measure"
                   remarkPlugins={[remarkGfm]}
                   components={demotedMarkdownHeadings}
                 >
@@ -47,9 +47,7 @@ export function RaceInfoTab({ race, history }: RaceInfoTabProps) {
 
         {showCircuit && race.circuit && (
           <>
-            <h2 className="mt-8 text-xl font-bold sm:text-2xl">
-              Circuit Information
-            </h2>
+            <h2 className="text-h2 mt-8 font-bold">Circuit Information</h2>
             <div className="not-prose -mx-4 px-4 sm:mx-0 sm:px-0">
               <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
                 <TrackOverview circuit={race.circuit} />
@@ -61,7 +59,7 @@ export function RaceInfoTab({ race, history }: RaceInfoTabProps) {
 
         {trackMapUrl && (
           <>
-            <h2 className="mt-8 text-xl font-bold sm:text-2xl">Track Map</h2>
+            <h2 className="text-h2 mt-8 font-bold">Track Map</h2>
             <div className="not-prose -mx-4 sm:mx-0">
               <TrackMap
                 trackMapUrl={trackMapUrl}
@@ -73,9 +71,7 @@ export function RaceInfoTab({ race, history }: RaceInfoTabProps) {
 
         {history && (
           <>
-            <h2 className="mt-8 text-xl font-bold sm:text-2xl">
-              Circuit History
-            </h2>
+            <h2 className="text-h2 mt-8 font-bold">Circuit History</h2>
             <div className="not-prose -mx-4 sm:mx-0">
               <CircuitHistory
                 history={history}
