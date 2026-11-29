@@ -250,8 +250,8 @@ function sameAirport(
  * Merge stored or curated airport rows into file content.
  *
  * - Editorial rows marked `overridesStoredDistance` (Jerez XRY and SVQ,
- *   Shanghai SHA and PVG) keep the draft phrase and never show a stored
- *   figure alongside it.
+ *   Shanghai SHA and PVG, Kansas MCI) keep the draft phrase and never show
+ *   a stored figure alongside it.
  * - Rows whose distance is pending take the stored distance, when there
  *   is one.
  * - Stored airports missing from the draft (Shanghai Wuxi and Nantong,

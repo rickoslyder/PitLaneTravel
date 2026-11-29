@@ -444,7 +444,12 @@ export function buildTravelHubCircuits(
     })
   }
 
-  return records.sort((a, b) => a.name.localeCompare(b.name, "en"))
+  return records.sort((a, b) => compareTravelHubCircuitNames(a.name, b.name))
+}
+
+/** A–Z order that ignores case and accents, used by the cards and the table. */
+export function compareTravelHubCircuitNames(a: string, b: string): number {
+  return a.localeCompare(b, "en", { sensitivity: "base" })
 }
 
 export function travelHubStats(

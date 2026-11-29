@@ -4,7 +4,8 @@ import {
   buildTravelHubCircuits,
   seasonChipForRaces,
   seasonChipLabel,
-  travelHubStats
+  travelHubStats,
+  compareTravelHubCircuitNames
 } from "@/lib/travel-hub-circuits"
 import { TRAVEL_HUB_SLUGS } from "@/lib/travel-hubs"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
@@ -214,5 +215,32 @@ describe("buildTravelHubCircuits", () => {
     expect(packed.toLowerCase()).not.toMatch(
       /\b(agent id|bot id|sendtoagent|cloud agent)\b/
     )
+  })
+
+  it("labels Kansas Speedway as IndyCar from the Writer A–Z row", () => {
+    const kansas = flights.find(circuit => circuit.slug === "kansas-speedway")
+    expect(kansas?.seriesLabel).toBe("IndyCar")
+    expect(kansas?.series.map(item => item.slug)).toEqual(["indycar"])
+    expect(kansas?.where).toBe("Kansas City, Kansas, United States")
+    expect(kansas?.writerSeeGuide).toBe(true)
+  })
+
+  it("does not show a distance for Kansas City International", () => {
+    const kansas = flights.find(circuit => circuit.slug === "kansas-speedway")
+    const mci = kansas?.airports.find(airport => airport.code === "MCI")
+    expect(mci).toBeDefined()
+    expect(mci?.distance).toBeNull()
+  })
+
+  it("sorts circuit names without regard to case or accents", () => {
+    expect(
+      compareTravelHubCircuitNames("istanbul park", "Kansas Speedway")
+    ).toBeLessThan(0)
+    expect(
+      compareTravelHubCircuitNames("Kansas Speedway", "las vegas strip circuit")
+    ).toBeLessThan(0)
+    const names = flights.map(circuit => circuit.name)
+    const sorted = [...names].sort(compareTravelHubCircuitNames)
+    expect(names).toEqual(sorted)
   })
 })
