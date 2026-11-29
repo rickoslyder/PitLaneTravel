@@ -18,9 +18,10 @@ export type RaceCardPhoto = {
   /** Shows a series' car at no particular venue, so circuit pages skip it. */
   anyVenue?: boolean
   /**
-   * The same photograph as stored for the venue in `circuits.image_url`.
-   * Any Formula 1 card showing that stored file gets this credit, including
-   * seasons not listed in `races`.
+   * The value stored for the venue in `circuits.image_url`: this site's own
+   * copy of the photograph (the same path as `src`). Any Formula 1 card
+   * showing that stored image gets this credit, including seasons not listed
+   * in `races`.
    */
   circuitImageUrl?: string
   races: readonly RaceCardPhotoUse[]
@@ -296,8 +297,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Formula_one_Circuit_Park_in_the_dunes_of_Zandvoort_in_the_Netherlands_(47856564401).jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-zandvoort.jpg",
+    circuitImageUrl: "/images/race-cards/zandvoort-circuit.webp",
     races: [
       { slug: "dutch-grand-prix-2025", name: "Dutch Grand Prix 2025" },
       { slug: "dutch-grand-prix-2026-f1-2026", name: "Dutch Grand Prix 2026" },
@@ -536,8 +536,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licence: "CC BY-SA 3.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     commonsUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-lusail.jpg",
+    circuitImageUrl: "/images/race-cards/lusail-grandstand-night.webp",
     races: [
       { slug: "qatar-grand-prix-2025", name: "Qatar Grand Prix 2025" },
       {
@@ -558,8 +557,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Yas_Marina_circuit_by_night.jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-yas-marina.jpg",
+    circuitImageUrl: "/images/race-cards/yas-marina-formula-1-night.webp",
     races: [
       { slug: "abu-dhabi-grand-prix-2025", name: "Abu Dhabi Grand Prix 2025" },
       {
@@ -579,8 +577,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl: "https://commons.wikimedia.org/wiki/File:Monaco_F1_2023.jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-monaco.jpg",
+    circuitImageUrl: "/images/race-cards/monaco-harbour-grand-prix.webp",
     races: [
       { slug: "monaco-grand-prix-2025", name: "Monaco Grand Prix 2025" },
       {
@@ -601,8 +598,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Albert_Park_circuit_main_straight,_pictured_from_above_teams%27_garages_in_2022.jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-albert-park.jpg",
+    circuitImageUrl: "/images/race-cards/albert-park-formula-1.webp",
     races: [
       {
         slug: "australian-grand-prix-2025",
@@ -626,8 +622,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:2025_Emilia_Romagna_Grand_Prix_01.jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-imola.jpg",
+    circuitImageUrl: "/images/race-cards/imola-formula-1.webp",
     races: [
       { slug: "imola-grand-prix-2025", name: "Emilia Romagna Grand Prix 2025" }
     ]
@@ -640,8 +635,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Main_straight_-_Mexican_Grand_Prix_16.JPG",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-mexico-city.jpg",
+    circuitImageUrl: "/images/race-cards/mexico-city-formula-1.webp",
     races: [
       { slug: "mexico-grand-prix-2025", name: "Mexico City Grand Prix 2025" },
       {
@@ -662,8 +656,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:F%C3%B3rmula_1_Heineken_Grande_Pr%C3%AAmio_de_S%C3%A3o_Paulo_2022_(52497099897).jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-interlagos.jpg",
+    circuitImageUrl: "/images/race-cards/interlagos-formula-1.webp",
     races: [
       { slug: "brazil-grand-prix-2025", name: "São Paulo Grand Prix 2025" },
       {
@@ -684,8 +677,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Franco_Colapinto_2025_Italian_Grand_Prix_FP3.jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-monza.jpg",
+    circuitImageUrl: "/images/race-cards/monza-formula-1.webp",
     races: [
       { slug: "monza-grand-prix-2025", name: "Italian Grand Prix 2025" },
       {
@@ -706,8 +698,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:First_lap_2014_Bahrain_Grand_Prix_(1).jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-bahrain.jpg",
+    circuitImageUrl: "/images/race-cards/bahrain-formula-1.webp",
     races: [
       { slug: "bahrain-grand-prix-2025", name: "Bahrain Grand Prix 2025" },
       {
@@ -728,8 +719,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_3.jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-baku.jpg",
+    circuitImageUrl: "/images/race-cards/baku-formula-1.webp",
     races: [
       {
         slug: "azerbaijan-grand-prix-2025",
@@ -753,8 +743,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:2024_Spanish_Grand_Prix_(53810013882).jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-barcelona.jpg",
+    circuitImageUrl: "/images/race-cards/barcelona-formula-1.webp",
     races: [
       { slug: "spanish-grand-prix-2025", name: "Spanish Grand Prix 2025" },
       {
@@ -771,8 +760,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Circuit_de_Spa-Francorchamps_03.jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-spa.jpg",
+    circuitImageUrl: "/images/race-cards/spa-formula-1.webp",
     races: [
       { slug: "belgian-grand-prix-2025", name: "Belgian Grand Prix 2025" },
       {
@@ -793,8 +781,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Opening_lap_of_the_2025_Canadian_Grand_Prix_(cropped).jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-montreal.jpg",
+    circuitImageUrl: "/images/race-cards/montreal-formula-1.webp",
     races: [
       { slug: "canada-grand-prix-2025", name: "Canadian Grand Prix 2025" },
       {
@@ -815,8 +802,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Circuit_of_the_Americas_-_Main_Straight.jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-cota.jpg",
+    circuitImageUrl: "/images/race-cards/cota-formula-1.webp",
     races: [
       { slug: "austin-grand-prix-2025", name: "United States Grand Prix 2025" },
       {
@@ -837,8 +823,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Hungarian_Formula_1_GP_-_main_straight.jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-hungaroring.jpg",
+    circuitImageUrl: "/images/race-cards/hungaroring-formula-1.webp",
     races: [
       { slug: "hungarian-grand-prix-2025", name: "Hungarian Grand Prix 2025" },
       {
@@ -859,8 +844,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/publicdomain/mark/1.0/",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Las_Vegas_Grand_Prix_(54941205212).jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-las-vegas.jpg",
+    circuitImageUrl: "/images/race-cards/las-vegas-formula-1.webp",
     races: [
       { slug: "las-vegas-grand-prix-2025", name: "Las Vegas Grand Prix 2025" },
       {
@@ -881,8 +865,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Singapore_Grand_Prix_F1_Race_(53185165012).jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-marina-bay.jpg",
+    circuitImageUrl: "/images/race-cards/marina-bay-formula-1.webp",
     races: [
       { slug: "singapore-grand-prix-2025", name: "Singapore Grand Prix 2025" },
       {
@@ -903,8 +886,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Start-Finish_Straight_at_the_2024_Miami_Grand_Prix.jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-miami.jpg",
+    circuitImageUrl: "/images/race-cards/miami-formula-1.webp",
     races: [
       { slug: "miami-grand-prix-2025", name: "Miami Grand Prix 2025" },
       { slug: "miami-grand-prix-2026-f1-2026", name: "Miami Grand Prix 2026" },
@@ -919,8 +901,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:FIA_F1_Austria_2025_Nr._1_Verstappen.jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-red-bull-ring.jpg",
+    circuitImageUrl: "/images/race-cards/red-bull-ring-formula-1.webp",
     races: [
       { slug: "austrian-grand-prix-2025", name: "Austrian Grand Prix 2025" },
       {
@@ -941,8 +922,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Bottas_%26_Zhou_on_the_grid_-_Sprint_race,_Chinese_GP_2024.jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-shanghai.jpg",
+    circuitImageUrl: "/images/race-cards/shanghai-formula-1.webp",
     races: [
       { slug: "chinese-grand-prix-2025", name: "Chinese Grand Prix 2025" },
       {
@@ -963,8 +943,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:2024_British_Grand_Prix,_drivers_parade_(1).jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-silverstone.jpg",
+    circuitImageUrl: "/images/race-cards/silverstone-formula-1.webp",
     races: [
       { slug: "british-grand-prix-2025", name: "British Grand Prix 2025" },
       {
@@ -985,8 +964,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:2012_Japanese_GP_opening_lap.jpg",
-    circuitImageUrl:
-      "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_images/commons-20261129-suzuka.jpg",
+    circuitImageUrl: "/images/race-cards/suzuka-formula-1.webp",
     races: [
       { slug: "japan-grand-prix-2025", name: "Japanese Grand Prix 2025" },
       {

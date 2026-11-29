@@ -310,13 +310,14 @@ describe("series-aware race photos", () => {
     ).toBe("Imageless Formula E E-Prix at Imageless Port Circuit, Portugal")
   })
 
-  it("credits every stored Formula 1 venue photo by its stored URL", () => {
+  it("credits every stored Formula 1 venue photo by its site path", () => {
     const stored = RACE_CARD_PHOTOS.filter(photo => photo.circuitImageUrl)
     expect(stored).toHaveLength(23)
     expect(CIRCUIT_IMAGE_CREDITS.size).toBe(23)
     for (const photo of stored) {
+      expect(photo.circuitImageUrl).toBe(photo.src)
       expect(photo.circuitImageUrl).toMatch(
-        /^https:\/\/vsszkzazjhvlecyryzon\.supabase\.co\/storage\/v1\/object\/public\/circuit_images\/commons-20261129-[a-z-]+\.jpg$/
+        /^\/images\/race-cards\/[a-z0-9-]+\.webp$/
       )
     }
     const suzuka = stored.find(photo => photo.src.includes("suzuka"))!
