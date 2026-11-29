@@ -72,7 +72,7 @@ export function RacePhotoCredit({
 
   return (
     <div
-      className="race-photo-credit pointer-events-auto relative min-w-0 max-w-full p-1.5"
+      className="race-photo-credit pointer-events-auto flex min-w-0 max-w-full flex-col items-start p-1.5"
       data-race-photo-credit=""
       data-state={open ? "open" : "closed"}
       onClick={event => event.stopPropagation()}
@@ -93,10 +93,17 @@ export function RacePhotoCredit({
         }
       }}
     >
+      <div
+        id={detailsId}
+        hidden={!open}
+        className="race-photo-credit-details mb-1 max-w-[min(100%,20rem)] rounded-md px-2 py-1.5"
+      >
+        <CreditLinks credit={credit} className={linkClass} />
+      </div>
       <button
         type="button"
         className={cn(
-          "race-photo-credit-pill flex w-auto min-w-0 max-w-full items-center gap-1 rounded-full py-0.5 pl-2 pr-1.5 text-left"
+          "race-photo-credit-pill flex w-auto min-w-0 max-w-full items-center gap-1 rounded-full py-0.5 pl-2 pr-1.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
         )}
         aria-expanded={open}
         aria-controls={detailsId}
@@ -110,13 +117,6 @@ export function RacePhotoCredit({
         </span>
         <Info aria-hidden="true" className="size-3 shrink-0" />
       </button>
-      <div
-        id={detailsId}
-        hidden={!open}
-        className="race-photo-credit-details absolute inset-x-1.5 bottom-full z-10 mb-1 max-w-[min(100%,20rem)] rounded-md px-2 py-1.5"
-      >
-        <CreditLinks credit={credit} className={linkClass} />
-      </div>
     </div>
   )
 }
