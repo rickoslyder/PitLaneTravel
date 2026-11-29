@@ -243,7 +243,7 @@ test.describe("prepared geographic locators", () => {
     await expectShortDialogStillScrolls(page, "Expand stay-zone map")
   })
 
-  test("seating map sits above the grandstand comparisons", async ({
+  test("comparison table leads, then the seating map, then the stand sections", async ({
     page
   }) => {
     await installShiftObserver(page)
@@ -254,21 +254,51 @@ test.describe("prepared geographic locators", () => {
     const figure = page.locator('[data-locator="yas-marina-seating"]')
     const before = await figure.boundingBox()
     expect(before).toBeTruthy()
-    expect(before!.y).toBeLessThan(812)
+
+    // Filters and the result count sit between the intro and the table.
+    // The table still starts inside the first phone screen.
+    const table = page.getByRole("table", {
+      name: "Grandstands at Yas Marina Circuit"
+    })
+    const intro = await page
+      .locator("main header")
+      .filter({ has: page.getByRole("heading", { level: 1 }) })
+      .boundingBox()
+    const filters = page.getByRole("button", {
+      name: "Filter stands",
+      exact: true
+    })
+    const filterBox = await filters.boundingBox()
+    const tableBox = await table.boundingBox()
+    expect(intro).toBeTruthy()
+    expect(filterBox).toBeTruthy()
+    expect(tableBox).toBeTruthy()
+    expect(tableBox!.y).toBeLessThan(812)
+    expect(filterBox!.y).toBeGreaterThan(intro!.y + intro!.height)
+    expect(tableBox!.y).toBeGreaterThan(filterBox!.y + filterBox!.height)
+    expect(filterBox!.y - (intro!.y + intro!.height)).toBeLessThan(48)
+    expect(tableBox!.y - (filterBox!.y + filterBox!.height)).toBeLessThan(96)
+    await expect(
+      table.getByRole("link", { name: "Main", exact: true })
+    ).toHaveAttribute("href", "#grandstand-main")
 
     const aboveCards = await page.evaluate(() => {
+      const comparison = document.querySelector(
+        "[data-grandstand-comparison] table"
+      )
       const map = document.querySelector('[data-locator="yas-marina-seating"]')
       const card = [...document.querySelectorAll("h3")].find(
         heading => heading.textContent?.trim() === "Main"
       )
-      if (!map || !card) return false
-      return (
-        (map.compareDocumentPosition(card) &
-          Node.DOCUMENT_POSITION_FOLLOWING) !==
-        0
+      if (!comparison || !map || !card) return false
+      const following = Node.DOCUMENT_POSITION_FOLLOWING
+      return Boolean(
+        comparison.compareDocumentPosition(map) & following &&
+          map.compareDocumentPosition(card) & following
       )
     })
     expect(aboveCards).toBe(true)
+    await expect(page.locator("[data-grandstand-legend]")).toHaveCount(1)
     await expect(
       page.locator("main").getByRole("heading", { level: 3 })
     ).toHaveCount(6)
@@ -325,6 +355,20 @@ test.describe("prepared geographic locators", () => {
     expect(desktopWidth).toBeLessThanOrEqual(1232)
     await expectNoHorizontalOverflow(page, "seating map at desktop")
     await expectShortDialogStillScrolls(page, "Expand seating map")
+
+    // On a desktop screen the whole table is above the fold.
+    await page.setViewportSize({ width: 1440, height: 900 })
+    await page.goto(STANDS)
+    const desktopTable = await table.boundingBox()
+    expect(desktopTable).toBeTruthy()
+    expect(desktopTable!.y + desktopTable!.height).toBeLessThanOrEqual(900)
+    const columns = await page
+      .locator("[data-grandstand-slug]")
+      .evaluateAll(nodes =>
+        nodes.map(node => Math.round(node.getBoundingClientRect().x))
+      )
+    expect(columns).toHaveLength(6)
+    expect(new Set(columns).size).toBe(1)
   })
 
   test("seating pins follow the grandstand cards at phone and desktop widths", async ({
