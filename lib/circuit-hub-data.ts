@@ -26,7 +26,7 @@ import {
   displayDistanceKm
 } from "@/lib/airport-transfer"
 import { circuitsCrumb, homeCrumb, type Crumb } from "@/lib/breadcrumbs"
-import { circuitHubPath, HUB_SERIES_SLUG } from "@/lib/circuit-hubs"
+import { circuitHubPath, FORMULA_ONE_SLUG } from "@/lib/circuit-hubs"
 import { racePagePath } from "@/lib/circuit-race-links"
 import { raceHasFinished } from "@/lib/finished-race"
 import {
@@ -360,7 +360,7 @@ function startTime(race: HubRaceInput): number {
 }
 
 function isFormulaOne(race: HubRaceInput): boolean {
-  return race.series?.slug === HUB_SERIES_SLUG
+  return race.series?.slug === FORMULA_ONE_SLUG
 }
 
 function toHubRace(
@@ -434,7 +434,7 @@ function heroImage(
   const licensed = hubPhoto(slug, "photo-hero", circuit.name, 1200)
   if (licensed) return { kind: "licensed", ...licensed }
   const src = resolveRaceImage({
-    series: { slug: HUB_SERIES_SLUG },
+    series: { slug: FORMULA_ONE_SLUG },
     circuit: { name: circuit.name, image_url: circuit.imageUrl }
   })
   if (!src) return null
@@ -779,7 +779,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
 
   const box = fanTipsForRace({
     circuitName: name,
-    seriesSlug: HUB_SERIES_SLUG,
+    seriesSlug: FORMULA_ONE_SLUG,
     slug: nextFormulaOne?.slug
   })
   const slots = visibleFanTipSlots(box?.slots ?? [])
@@ -896,7 +896,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     ? guideSlugForRace({
         circuitName: name,
         season: guideRace.season,
-        seriesSlug: HUB_SERIES_SLUG
+        seriesSlug: FORMULA_ONE_SLUG
       })
     : null
 
