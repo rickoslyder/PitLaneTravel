@@ -16,7 +16,15 @@ import {
 import Image from "next/image"
 import { toast } from "sonner"
 import { createClientComponentClient } from "@supabase/auth-helpers-nextjs"
-import { uploadImageFromUrlAction } from "./upload-actions"
+import {
+  createAdminImageUploadAction,
+  importAdminImageFromUrlAction
+} from "@/actions/admin-image-upload-actions"
+import {
+  adminImageMaxBytes,
+  toAdminImageMimeType,
+  type AdminImageBucket
+} from "@/lib/admin-image-upload"
 import {
   Tooltip,
   TooltipContent,
@@ -28,19 +36,31 @@ interface ImageUploadProps {
   label: string
   imageUrl: string | null
   onImageChange: (url: string | null) => void
-  bucketName: "circuit_images" | "circuit_maps"
+  bucketName: AdminImageBucket
   accept?: string
   maxSize?: number // in MB
 }
 
 const SUPABASE_URL = "https://vsszkzazjhvlecyryzon.supabase.co"
 
+function errorText(error: unknown, fallback: string): string {
+  if (error instanceof Error) return error.message
+  if (typeof error === "object" && error !== null) return JSON.stringify(error)
+  return fallback
+}
+
+/*
+ * Uploads go through server actions that check the caller is an admin and
+ * write with the server's service-role client. The browser only sends a file
+ * to a one-time signed upload address for a new object name. Replacing or
+ * removing an image changes the field only; earlier files are never deleted.
+ */
 export default function ImageUpload({
   label,
   imageUrl,
   onImageChange,
   bucketName,
-  accept = "image/*",
+  accept = "image/jpeg,image/png,image/webp",
   maxSize = 5 // Default 5MB
 }: ImageUploadProps) {
   const [isUploading, setIsUploading] = useState(false)
@@ -54,26 +74,21 @@ export default function ImageUpload({
 
   async function migrateImage() {
     if (!imageUrl) return
+
     setIsMigrating(true)
     const migrationToast = toast.loading(
       "Migrating image to Supabase storage..."
     )
 
     try {
-      // Use the existing uploadFromUrl function
       await uploadFromUrl(imageUrl, migrationToast.toString())
       toast.success("Image migrated successfully!", { id: migrationToast })
     } catch (error) {
       console.error("Error migrating image:", error)
-      const errorMessage =
-        error instanceof Error
-          ? error.message
-          : typeof error === "object" && error !== null
-            ? JSON.stringify(error)
-            : "Failed to migrate image"
-      toast.error(`Error migrating image: ${errorMessage}`, {
-        id: migrationToast
-      })
+      toast.error(
+        `Error migrating image: ${errorText(error, "Failed to migrate image")}`,
+        { id: migrationToast }
+      )
     } finally {
       setIsMigrating(false)
     }
@@ -85,58 +100,34 @@ export default function ImageUpload({
     setIsUploading(true)
 
     try {
-      // Fetch and validate the image on the server
-      const result = await uploadImageFromUrlAction(url, bucketName, maxSize)
+      const result = await importAdminImageFromUrlAction({
+        bucket: bucketName,
+        url,
+        maxSizeMB: maxSize
+      })
+
       if (!result.isSuccess) {
+        if (toastId) throw new Error(result.message)
         toast.error(result.message, { id: uploadToast })
         return
       }
 
-      // Delete old file if exists
-      if (imageUrl?.startsWith(SUPABASE_URL)) {
-        const oldPath = new URL(imageUrl).pathname.split("/").pop()
-        if (oldPath) {
-          await supabase.storage.from(bucketName).remove([oldPath])
-        }
-      }
-
-      // Convert ArrayBuffer to Blob
-      const blob = new Blob([result.data.blob], { type: result.data.type })
-
-      // Upload new file
-      const fileName = `${Date.now()}-${url.split("/").pop() || "image"}`
-      const { data, error } = await supabase.storage
-        .from(bucketName)
-        .upload(fileName, blob)
-
-      if (error) {
-        throw new Error(error.message || "Failed to upload to storage")
-      }
-      if (!data) {
-        throw new Error("No data returned from storage upload")
-      }
-
-      // Get public URL
-      const {
-        data: { publicUrl }
-      } = supabase.storage.from(bucketName).getPublicUrl(data.path)
-
-      onImageChange(publicUrl)
+      onImageChange(result.data.publicUrl)
       setUrlInput("")
       setPreviewUrl(null)
-      setLastUploadedUrl(publicUrl)
+      setLastUploadedUrl(result.data.publicUrl)
+
       if (!toastId) {
         toast.success("Image uploaded successfully!", { id: uploadToast })
       }
     } catch (error) {
       console.error("Error uploading image:", error)
-      const errorMessage =
-        error instanceof Error
-          ? error.message
-          : typeof error === "object" && error !== null
-            ? JSON.stringify(error)
-            : "Failed to upload image"
-      toast.error(`Error uploading image: ${errorMessage}`, { id: uploadToast })
+      if (!toastId) {
+        toast.error(
+          `Error uploading image: ${errorText(error, "Failed to upload image")}`,
+          { id: uploadToast }
+        )
+      }
       throw error // Re-throw for migration handling
     } finally {
       setIsUploading(false)
@@ -147,14 +138,12 @@ export default function ImageUpload({
     const file = e.target.files?.[0]
     if (!file) return
 
-    // Validate file type
-    if (!file.type.startsWith("image/")) {
-      toast.error("Please upload an image file")
+    if (!toAdminImageMimeType(file.type)) {
+      toast.error("Please upload a JPEG, PNG or WebP image")
       return
     }
 
-    // Validate file size
-    if (file.size > maxSize * 1024 * 1024) {
+    if (file.size > adminImageMaxBytes(maxSize)) {
       toast.error(`File size must be less than ${maxSize}MB`)
       return
     }
@@ -163,63 +152,47 @@ export default function ImageUpload({
     const uploadToast = toast.loading("Uploading image...")
 
     try {
-      // Delete old file if exists
-      if (imageUrl?.startsWith(SUPABASE_URL)) {
-        const oldPath = new URL(imageUrl).pathname.split("/").pop()
-        if (oldPath) {
-          await supabase.storage.from(bucketName).remove([oldPath])
-        }
+      const signed = await createAdminImageUploadAction({
+        bucket: bucketName,
+        fileName: file.name,
+        contentType: file.type,
+        size: file.size,
+        maxSizeMB: maxSize
+      })
+      if (!signed.isSuccess) {
+        throw new Error(signed.message)
       }
 
-      // Upload new file
-      const fileName = `${Date.now()}-${file.name}`
-      const { data, error } = await supabase.storage
-        .from(bucketName)
-        .upload(fileName, file)
-
+      const { error } = await supabase.storage
+        .from(signed.data.bucket)
+        .uploadToSignedUrl(signed.data.path, signed.data.token, file, {
+          contentType: file.type
+        })
       if (error) throw error
 
-      // Get public URL
-      const {
-        data: { publicUrl }
-      } = supabase.storage.from(bucketName).getPublicUrl(data.path)
-
-      onImageChange(publicUrl)
-      setLastUploadedUrl(publicUrl)
+      onImageChange(signed.data.publicUrl)
+      setLastUploadedUrl(signed.data.publicUrl)
       toast.success("Image uploaded successfully!", { id: uploadToast })
     } catch (error) {
       console.error("Error uploading image:", error)
-      toast.error("Failed to upload image", { id: uploadToast })
+      toast.error(
+        `Failed to upload image: ${errorText(error, "Unknown error")}`,
+        { id: uploadToast }
+      )
     } finally {
       setIsUploading(false)
     }
   }
 
-  async function handleRemoveImage() {
-    if (!imageUrl) return
+  function handleRemoveImage() {
+    if (!imageUrl && !previewUrl) return
 
-    const removeToast = toast.loading("Removing image...")
-
-    try {
-      if (imageUrl.startsWith(SUPABASE_URL)) {
-        const path = new URL(imageUrl).pathname.split("/").pop()
-        if (path) {
-          const { error } = await supabase.storage
-            .from(bucketName)
-            .remove([path])
-          if (error) throw error
-        }
-      }
-
-      onImageChange(null)
-      setPreviewUrl(null)
-      setUrlInput("")
-      setLastUploadedUrl(null)
-      toast.success("Image removed successfully!", { id: removeToast })
-    } catch (error) {
-      console.error("Error removing image:", error)
-      toast.error("Failed to remove image", { id: removeToast })
-    }
+    // Clears the field only. The stored file is kept.
+    onImageChange(null)
+    setPreviewUrl(null)
+    setUrlInput("")
+    setLastUploadedUrl(null)
+    toast.success("Image removed from this circuit")
   }
 
   function handleUrlInputChange(e: React.ChangeEvent<HTMLInputElement>) {
