@@ -27,21 +27,49 @@ export function racesDeferredStylesheetNoscriptHtml(href: string): string {
   return `<link rel="stylesheet" href="${href}">`
 }
 
-/**
- * Inline head script: attach deferred /races stylesheets to the document
- * as raw DOM nodes during parse. A React <link rel="stylesheet"> in the
- * head was duplicated during hydration (two media=print copies) and
- * showed up as a text/HTML mismatch.
- */
-export function racesInsertDeferredStylesheetsScript(hrefs: string[]): string {
-  const safe = hrefs.filter(
-    href =>
-      href.startsWith("/_next/static/css/") &&
-      !href.includes('"') &&
-      !href.includes("<") &&
-      !href.includes(">")
+function isSafeCssHref(href: string): boolean {
+  return (
+    href.startsWith("/_next/static/css/") &&
+    !href.includes('"') &&
+    !href.includes("<") &&
+    !href.includes(">")
   )
-  return `(function(){var hrefs=${JSON.stringify(safe)};for(var i=0;i<hrefs.length;i++){var href=hrefs[i];if(document.querySelector('link[data-races-defer][href="'+href+'"]'))continue;var l=document.createElement("link");l.rel="stylesheet";l.href=href;l.media="print";l.setAttribute("data-races-defer","");document.head.appendChild(l)}})();`
+}
+
+function isSafeFontPreloadHref(href: string): boolean {
+  return (
+    href.startsWith("/_next/static/media/") &&
+    href.endsWith(".woff2") &&
+    !href.includes('"') &&
+    !href.includes("<") &&
+    !href.includes(">")
+  )
+}
+
+/**
+ * Inline head script: attach the /races critical style, font preload, and
+ * deferred Tailwind links as raw DOM nodes during parse. React-managed
+ * <style> and <link> tags in the head were being duplicated during
+ * hydration, which showed up as a text/HTML mismatch.
+ */
+export function racesInstallHeadResourcesScript(options: {
+  criticalCss: string
+  hrefs: string[]
+  fontPreloadHref?: string
+}): string {
+  const criticalCss = options.criticalCss.includes("</")
+    ? ""
+    : options.criticalCss
+  const hrefs = options.hrefs.filter(isSafeCssHref)
+  const fontPreloadHref =
+    options.fontPreloadHref && isSafeFontPreloadHref(options.fontPreloadHref)
+      ? options.fontPreloadHref
+      : ""
+  return `(function(){var head=document.head;var css=${JSON.stringify(criticalCss)};if(css&&!head.querySelector("style[data-races-critical]")){var s=document.createElement("style");s.setAttribute("data-races-critical","");s.appendChild(document.createTextNode(css));head.appendChild(s)}var preload=${JSON.stringify(fontPreloadHref)};if(preload&&!head.querySelector('link[rel="preload"][href="'+preload+'"]')){var p=document.createElement("link");p.rel="preload";p.as="font";p.href=preload;p.crossOrigin="anonymous";p.type="font/woff2";head.appendChild(p)}var hrefs=${JSON.stringify(hrefs)};for(var i=0;i<hrefs.length;i++){var href=hrefs[i];if(head.querySelector('link[data-races-defer][href="'+href+'"]'))continue;var l=document.createElement("link");l.rel="stylesheet";l.href=href;l.media="print";l.setAttribute("data-races-defer","");head.appendChild(l)}})();`
+}
+
+export function racesInsertDeferredStylesheetsScript(hrefs: string[]): string {
+  return racesInstallHeadResourcesScript({ criticalCss: "", hrefs })
 }
 function armDeferredStylesheet(link: HTMLLinkElement): void {
   if (link.getAttribute("data-races-defer") === null) return

@@ -29,7 +29,7 @@ import {
 import { loadRacesStylesheetManifest } from "@/lib/races-stylesheet-manifest"
 import {
   racesDeferredStylesheetHrefs,
-  racesInsertDeferredStylesheetsScript
+  racesInstallHeadResourcesScript
 } from "@/lib/races-deferred-stylesheets"
 import { getAuthedUserId } from "@/lib/auth"
 import { ClerkProvider } from "@clerk/nextjs"
@@ -153,29 +153,15 @@ export default async function RootLayout({
                 }}
               />
             ) : null}
-            {deferRacesCss && fontManifest.fontPreloadHref ? (
-              <link
-                rel="preload"
-                as="font"
-                href={fontManifest.fontPreloadHref}
-                crossOrigin="anonymous"
-                type="font/woff2"
-              />
-            ) : null}
             {deferRacesCss ? (
-              <style
-                data-races-critical=""
-                dangerouslySetInnerHTML={{
-                  __html: `${racesInlineFontCss()}${racesCriticalCss}`
-                }}
-              />
-            ) : null}
-            {deferredStylesheets.length ? (
               <script
-                id="races-deferred-stylesheets"
+                id="races-head-resources"
                 dangerouslySetInnerHTML={{
-                  __html:
-                    racesInsertDeferredStylesheetsScript(deferredStylesheets)
+                  __html: racesInstallHeadResourcesScript({
+                    criticalCss: `${racesInlineFontCss()}${racesCriticalCss}`,
+                    hrefs: deferredStylesheets,
+                    fontPreloadHref: fontManifest.fontPreloadHref
+                  })
                 }}
               />
             ) : null}
