@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import {
   racesCriticalClassMarkup,
   racesCriticalClassSources
@@ -65,13 +65,14 @@ describe("races critical css", () => {
   })
 
   it("defers stylesheets on /races only and does not turn inlineCss back on", () => {
-    const unblock = racesCriticalUnblockScript("/_next/static/css/font.css")
+    const unblock = racesCriticalUnblockScript()
     expect(unblock).toContain('path!=="/races"')
     expect(unblock).toContain('link.media="all"')
     expect(unblock).toContain("setTimeout(enable,0)")
-    expect(unblock).toContain("DOMContentLoaded")
-    expect(unblock).toContain('"/_next/static/css/font.css"')
-    expect(unblock).toContain("href===fontHref")
+    expect(unblock).toContain("link[data-races-defer]")
+    expect(unblock).toContain('data-races-defer")===null')
+    expect(unblock).not.toContain("MutationObserver")
+    expect(unblock).not.toContain("DOMContentLoaded")
     expect(read("next.config.mjs")).not.toContain("inlineCss: true")
     expect(read("app/layout.tsx")).toContain("races-critical-css-unblock")
     expect(read("app/layout.tsx")).not.toContain("globals.css")
@@ -148,5 +149,73 @@ describe("races critical css", () => {
     expect(markup).toBe(
       '<noscript><link rel="stylesheet" href="/_next/static/css/test.css"></noscript>'
     )
+  })
+
+  it("promotes only deferred stylesheets and leaves Next precedence links alone", () => {
+    const defer = {
+      tagName: "LINK",
+      media: "print",
+      rel: "stylesheet",
+      attrs: {
+        rel: "stylesheet",
+        "data-races-defer": "",
+        href: "/_next/static/css/app.css"
+      } as Record<string, string>,
+      listeners: {} as Record<string, () => void>,
+      sheet: {},
+      getAttribute(name: string) {
+        return Object.prototype.hasOwnProperty.call(this.attrs, name)
+          ? this.attrs[name]
+          : null
+      },
+      setAttribute(name: string, value: string) {
+        this.attrs[name] = value
+      },
+      addEventListener(type: string, fn: () => void) {
+        this.listeners[type] = fn
+      }
+    }
+    const precedence = {
+      tagName: "LINK",
+      media: "",
+      rel: "stylesheet",
+      attrs: {
+        rel: "stylesheet",
+        "data-precedence": "next",
+        href: "/_next/static/css/font.css?dpl=test"
+      } as Record<string, string>,
+      listeners: {} as Record<string, () => void>,
+      sheet: {},
+      getAttribute(name: string) {
+        return Object.prototype.hasOwnProperty.call(this.attrs, name)
+          ? this.attrs[name]
+          : null
+      },
+      setAttribute(name: string, value: string) {
+        this.attrs[name] = value
+      },
+      addEventListener(type: string, fn: () => void) {
+        this.listeners[type] = fn
+      }
+    }
+
+    const document = {
+      querySelectorAll(sel: string) {
+        if (sel === "link[data-races-defer]") return [defer]
+        return []
+      }
+    }
+
+    const script = racesCriticalUnblockScript()
+    const run = new Function("location", "document", script)
+    vi.useFakeTimers()
+    run({ pathname: "/races" }, document)
+    expect(defer.getAttribute("data-races-armed")).toBe("1")
+    vi.runAllTimers()
+    expect(defer.media).toBe("all")
+    vi.useRealTimers()
+    expect(precedence.media).toBe("")
+    expect(precedence.getAttribute("data-races-armed")).toBeNull()
+    expect(precedence.listeners.load).toBeUndefined()
   })
 })

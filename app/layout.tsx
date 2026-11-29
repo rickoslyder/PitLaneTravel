@@ -173,14 +173,6 @@ export default async function RootLayout({
                 }}
               />
             ) : null}
-            {deferRacesCss ? (
-              <script
-                id="races-critical-css-unblock"
-                dangerouslySetInnerHTML={{
-                  __html: racesCriticalUnblockScript(fontManifest.fontHref)
-                }}
-              />
-            ) : null}
             {deferredStylesheets.map(href => (
               <link
                 key={href}
@@ -198,6 +190,14 @@ export default async function RootLayout({
                 }}
               />
             ))}
+            {deferRacesCss ? (
+              <script
+                id="races-critical-css-unblock"
+                dangerouslySetInnerHTML={{
+                  __html: racesCriticalUnblockScript()
+                }}
+              />
+            ) : null}
           </head>
         ) : null}
         <body
