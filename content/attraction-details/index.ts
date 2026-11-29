@@ -13,9 +13,22 @@ export const ATTRACTION_DETAIL_FILES: Record<string, RawAttractionDetailFile> =
 export interface RawAttractionDetail {
   name?: string
   address?: string | null
-  metro?: { station?: string | null; lines?: string[] | null } | null
+  /** One station, or several when the place has more than one nearest station. */
+  metro?: RawMetroStop | RawMetroStop[] | null
   hours_and_tickets?: string | null
-  source?: { label?: string | null; url?: string | null } | null
+  /** Official pages that state the facts shown; `covers` says which. */
+  sources?: RawAttractionSource[] | null
+}
+
+export interface RawMetroStop {
+  station?: string | null
+  lines?: string[] | null
+}
+
+export interface RawAttractionSource {
+  label?: string | null
+  url?: string | null
+  covers?: string | null
 }
 
 export interface RawAttractionDetailFile {

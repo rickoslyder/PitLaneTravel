@@ -4,14 +4,37 @@ interface AttractionDetailsListProps {
   details?: AttractionDetails | null
 }
 
+const CJK_RUN = /([\u3000-\u303f\u3400-\u9fff\uff00-\uffef]+)/
+
 /**
- * Address, nearest metro, hours and an official-source link for one attraction.
+ * Keeps a quoted Chinese title on one line so a narrow card never breaks it
+ * in the middle of the title.
+ */
+function NoBreakCjk({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(CJK_RUN).map((part, index) =>
+        index % 2 === 1 ? (
+          <span key={index} className="whitespace-nowrap">
+            {part}
+          </span>
+        ) : (
+          part
+        )
+      )}
+    </>
+  )
+}
+
+/**
+ * Address, nearest metro, hours and official-source links for one attraction.
  * Shows only the fields that exist; renders nothing when there are none.
  */
 export function AttractionDetailsList({ details }: AttractionDetailsListProps) {
   if (!details) return null
-  const { address, transit, hoursAndTickets, source } = details
-  if (!address && !transit && !hoursAndTickets && !source) return null
+  const { address, transit, hoursAndTickets, sources } = details
+  const hasSources = Boolean(sources?.length)
+  if (!address && !transit && !hoursAndTickets && !hasSources) return null
 
   return (
     // Cards are clickable to select an activity; keep detail clicks separate.
@@ -37,21 +60,34 @@ export function AttractionDetailsList({ details }: AttractionDetailsListProps) {
           <summary className="text-foreground min-h-6 cursor-pointer font-medium">
             Hours and tickets
           </summary>
-          <p className="mt-1">{hoursAndTickets}</p>
+          {/* The floating back-to-top button sits at the right edge on small
+              screens; keep the open text clear of it. */}
+          <p className="mt-1 max-sm:pr-9" data-attraction-hours>
+            {hoursAndTickets}
+          </p>
         </details>
       )}
-      {source && (
-        <p>
-          <span className="text-foreground font-medium">Official source: </span>
-          <a
-            href={source.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-2"
-          >
-            {source.label}
-          </a>
-        </p>
+      {hasSources && (
+        <div>
+          <span className="text-foreground font-medium">
+            Official {sources!.length === 1 ? "source" : "sources"}:
+          </span>
+          <ul className="mt-1 list-inside list-disc space-y-1">
+            {sources!.map(source => (
+              <li key={source.url}>
+                <a
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2"
+                >
+                  <NoBreakCjk text={source.label} />
+                </a>
+                {source.covers ? ` (${source.covers})` : null}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
     </div>
   )

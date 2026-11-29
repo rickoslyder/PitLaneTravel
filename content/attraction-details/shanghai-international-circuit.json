@@ -7,140 +7,242 @@
       "address": "East Zhongshan No. 1 Road, Huangpu District",
       "metro": {
         "station": "East Nanjing Road Station",
-        "lines": [
-          "2",
-          "10"
-        ]
+        "lines": ["2", "10"]
       },
-      "source": {
-        "label": "Shanghai Municipal People's Government, \"The Bund\"",
-        "url": "https://english.shanghai.gov.cn/en-ScenicSpots/20231205/584672cc6d044eabb5f7f6fc9049a19f.html"
-      }
+      "sources": [
+        {
+          "label": "Official Shanghai China Travel Website (Meet in Shanghai), \"100 Recommended Tourist Attractions in Shanghai\"",
+          "url": "https://www.meet-in-shanghai.net/en/100-recommended-tourist-attractions-in-shanghai/",
+          "covers": "address"
+        },
+        {
+          "label": "Shanghai Municipal People's Government, \"Urban Discovery - Attractions along subway lines\"",
+          "url": "https://english.shanghai.gov.cn/en-240-hourtransfer-stayinShanghai/20240104/3b5c92d3c61a4cdc9aa65e1c970ed9a8.html",
+          "covers": "metro lines"
+        },
+        {
+          "label": "Shanghai Municipal People's Government, \"Shanghai Metro offers free luggage storage services\" (Shentong Metro Group station and line table)",
+          "url": "https://english.shanghai.gov.cn/en-EasyShanghai/20240726/03e801d21cbf4b12b5cbf898fd71f05e.html",
+          "covers": "station and lines"
+        }
+      ]
     },
     "43df176d-5206-4543-8487-754c6b8d3b17": {
       "name": "Yu Garden",
       "address": "North gate No. 168 Fuyou Road (groups and individual visitors); south gate No. 279 Yuyuan Old Street (individual visitors only), Huangpu District",
       "metro": {
         "station": "Yuyuan Garden Station",
-        "lines": [
-          "10",
-          "14"
-        ]
+        "lines": ["10", "14"]
       },
       "hours_and_tickets": "Official garden visitor notice: open 9:00–16:30, last entry 16:00, closed Mondays except national statutory holidays; Spring Festival hours follow a separate notice. Adult ticket 40 yuan in peak season (1 April–30 June and 1 September–30 November) and 30 yuan in off-season (1 July–31 August and 1 December–31 March). Half-price for eligible students (over 6 and up to 18, or full-time undergraduate and below) and visitors aged 60 or over, one concession ticket per person per day, with valid documents. Free for children 1.3 metres or under, or aged 6 or under, with an adult (one adult may accompany up to three children; not for tour groups), and for listed eligible groups with valid documents. Tickets at the north and south gate windows or via the official “上海豫园” mini-program.",
-      "source": {
-        "label": "Yuyuan Garden official site, \"游览指南\" (visitor notice)",
-        "url": "https://www.yugarden.com.cn/Page/WxyGarden/notice.html"
-      }
+      "sources": [
+        {
+          "label": "Yuyuan Garden official site, \"游览指南\" (visitor notice)",
+          "url": "https://www.yugarden.com.cn/Page/WxyGarden/notice.html",
+          "covers": "address, hours and tickets"
+        },
+        {
+          "label": "Shanghai Municipal People's Government, \"Urban Discovery - Attractions along subway lines\"",
+          "url": "https://english.shanghai.gov.cn/en-240-hourtransfer-stayinShanghai/20240104/3b5c92d3c61a4cdc9aa65e1c970ed9a8.html",
+          "covers": "metro lines"
+        },
+        {
+          "label": "Shanghai Municipal People's Government, \"Shanghai Metro offers free luggage storage services\" (Shentong Metro Group station and line table)",
+          "url": "https://english.shanghai.gov.cn/en-EasyShanghai/20240726/03e801d21cbf4b12b5cbf898fd71f05e.html",
+          "covers": "station and lines"
+        }
+      ]
     },
     "6cf7569e-7405-4fa9-ad4b-ec7c18ac8647": {
       "name": "Oriental Pearl Tower",
       "address": "No. 1 Century Avenue, Pudong New Area",
       "metro": {
         "station": "Lujiazui Station",
-        "lines": [
-          "2",
-          "14"
-        ]
+        "lines": ["2", "14"]
       },
-      "source": {
-        "label": "Shanghai Municipal People's Government, \"Oriental Pearl Tower\"",
-        "url": "https://english.shanghai.gov.cn/en-ScenicSpots/20231205/19a5f5184eca45728fd57a4d4c8efc61.html"
-      }
+      "sources": [
+        {
+          "label": "Shanghai Municipal People's Government, \"Oriental Pearl Tower\"",
+          "url": "https://english.shanghai.gov.cn/en-ScenicSpots/20231205/19a5f5184eca45728fd57a4d4c8efc61.html",
+          "covers": "address"
+        },
+        {
+          "label": "Shanghai Municipal People's Government, \"Urban Discovery - Attractions along subway lines\"",
+          "url": "https://english.shanghai.gov.cn/en-240-hourtransfer-stayinShanghai/20240104/3b5c92d3c61a4cdc9aa65e1c970ed9a8.html",
+          "covers": "metro lines"
+        },
+        {
+          "label": "Shanghai Municipal People's Government, \"Shanghai Metro offers free luggage storage services\" (Shentong Metro Group station and line table)",
+          "url": "https://english.shanghai.gov.cn/en-EasyShanghai/20240726/03e801d21cbf4b12b5cbf898fd71f05e.html",
+          "covers": "station and lines"
+        }
+      ]
     },
     "258f9c9d-d9ea-4ee9-8003-7d95acee85c0": {
       "name": "Shanghai Museum (People's Square)",
       "address": "No. 201 Renmin Avenue, Huangpu District. South gate on Wusheng Road; north gate is exit only.",
       "metro": {
         "station": "People's Square Station",
-        "lines": [
-          "1",
-          "2",
-          "8"
-        ]
+        "lines": ["1", "2", "8"]
       },
       "hours_and_tickets": "People's Square building: 9:00–17:00, last entry 16:00, closed Mondays except national holidays. From 9 July 2026 to 14 November 2027 the People's Square building hosts “The Summit of the World Tree: Ancient American Civilizations,” does not show other exhibitions, and all visitors must buy a ticket; entry is checked against a valid ID on the day. Official ticket types include early-bird, full-price, designated-day, concession and family tickets, sold via the museum WeChat mini-program, Trip.com (for overseas visitors), and an on-site box office. The official 8 May 2026 guide lists those types and says detailed ticket information would be announced later on official channels, so a numeric price is not stated here. A separate East branch at 1952 Century Avenue, Pudong New Area, is open 10:00–18:00, last entry 17:00, closed Tuesdays except national holidays; individual visitors may enter with an original valid ID without a general reservation (some galleries still need a special reservation).",
-      "source": {
-        "label": "Shanghai Museum, \"ADMISSION\" / visit information (People's Square)",
-        "url": "https://www.shanghaimuseum.net/mu/frontend/pg/en/service/visit-people"
-      }
+      "sources": [
+        {
+          "label": "Shanghai Museum, \"ADMISSION\" / visit information (People's Square)",
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/en/service/visit-people",
+          "covers": "People's Square address, hours, gates and metro"
+        },
+        {
+          "label": "Shanghai Museum, special-exhibition ticket guide \"世界树之巅：美洲古代文明大展\" (8 May 2026)",
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/article/id/I00005037",
+          "covers": "special-exhibition tickets"
+        },
+        {
+          "label": "Shanghai Museum, East visit information",
+          "url": "https://www.shanghaimuseum.net/mu/frontend/pg/en/service/visit-east",
+          "covers": "East branch address, hours and reservations"
+        }
+      ]
     },
     "ce3192ab-73f6-41af-9e4e-468816e5035e": {
       "name": "Nanjing Road Pedestrian Street",
       "address": "East Nanjing Road, Huangpu District",
-      "metro": {
-        "station": "East Nanjing Road Station or People's Square Station",
-        "lines": [
-          "1",
-          "2",
-          "10"
-        ]
-      },
+      "metro": [
+        {
+          "station": "East Nanjing Road Station",
+          "lines": ["2", "10"]
+        },
+        {
+          "station": "People's Square Station",
+          "lines": ["1", "2", "8"]
+        }
+      ],
       "hours_and_tickets": "Official municipal scenic-spots page: open 24/7. No admission fee is published (public street).",
-      "source": {
-        "label": "Shanghai Municipal People's Government, \"Nanjing Road Pedestrian Street\"",
-        "url": "https://english.shanghai.gov.cn/en-ScenicSpots/20231226/45172d56a204477195888159d4698ac8.html"
-      }
+      "sources": [
+        {
+          "label": "Shanghai Municipal People's Government, \"Nanjing Road Pedestrian Street\"",
+          "url": "https://english.shanghai.gov.cn/en-ScenicSpots/20231226/45172d56a204477195888159d4698ac8.html",
+          "covers": "hours"
+        },
+        {
+          "label": "Official Shanghai China Travel Website (Meet in Shanghai), \"100 Recommended Tourist Attractions in Shanghai\"",
+          "url": "https://www.meet-in-shanghai.net/en/100-recommended-tourist-attractions-in-shanghai/",
+          "covers": "address"
+        },
+        {
+          "label": "Shanghai Municipal People's Government, \"Urban Discovery - Attractions along subway lines\"",
+          "url": "https://english.shanghai.gov.cn/en-240-hourtransfer-stayinShanghai/20240104/3b5c92d3c61a4cdc9aa65e1c970ed9a8.html",
+          "covers": "metro lines"
+        },
+        {
+          "label": "Shanghai Municipal People's Government, \"Shanghai Metro offers free luggage storage services\" (Shentong Metro Group station and line table)",
+          "url": "https://english.shanghai.gov.cn/en-EasyShanghai/20240726/03e801d21cbf4b12b5cbf898fd71f05e.html",
+          "covers": "stations and lines"
+        }
+      ]
     },
     "2b4565f9-cbe2-43f7-8368-966ba7710b2d": {
       "name": "Tianzifang",
       "address": "Alley 210, Taikang Road, Huangpu District",
       "metro": {
         "station": null,
-        "lines": [
-          "9"
-        ]
+        "lines": ["9"]
       },
       "hours_and_tickets": "Official municipal scenic-spots page (updated 20 February 2025, sourced to Huangpu district government): open 24/7; admission free.",
-      "source": {
-        "label": "Shanghai Municipal People's Government, \"Tianzifang\"",
-        "url": "https://english.shanghai.gov.cn/en-ScenicSpots/20250220/07accc0710864d548ccc1edf621c353f.html"
-      }
+      "sources": [
+        {
+          "label": "Shanghai Municipal People's Government, \"Tianzifang\"",
+          "url": "https://english.shanghai.gov.cn/en-ScenicSpots/20250220/07accc0710864d548ccc1edf621c353f.html",
+          "covers": "address, hours and admission"
+        },
+        {
+          "label": "Shanghai Municipal People's Government, \"Urban Discovery - Attractions along subway lines\"",
+          "url": "https://english.shanghai.gov.cn/en-240-hourtransfer-stayinShanghai/20240104/3b5c92d3c61a4cdc9aa65e1c970ed9a8.html",
+          "covers": "metro line"
+        }
+      ]
     },
     "d67dec3d-c884-4889-9946-e6842350dad1": {
       "name": "Jing'an Temple",
       "address": "No. 1686–1760, West Nanjing Road, Jing'an District",
       "metro": {
         "station": "Jing'an Temple Station",
-        "lines": [
-          "2",
-          "7",
-          "14"
-        ]
+        "lines": ["2", "7", "14"]
       },
-      "source": {
-        "label": "Official Shanghai China Travel Website (Meet in Shanghai), \"Jing'an Temple\"",
-        "url": "https://www.meet-in-shanghai.net/en/jingan-district/jing%E2%80%99an-temple-129056/"
-      }
+      "sources": [
+        {
+          "label": "Official Shanghai China Travel Website (Meet in Shanghai), \"Jing'an Temple\"",
+          "url": "https://www.meet-in-shanghai.net/en/jingan-district/jing%E2%80%99an-temple-129056/",
+          "covers": "address"
+        },
+        {
+          "label": "Shanghai Municipal People's Government, \"Urban Discovery - Attractions along subway lines\"",
+          "url": "https://english.shanghai.gov.cn/en-240-hourtransfer-stayinShanghai/20240104/3b5c92d3c61a4cdc9aa65e1c970ed9a8.html",
+          "covers": "metro lines"
+        },
+        {
+          "label": "Shanghai Municipal People's Government, \"Shanghai Metro offers free luggage storage services\" (Shentong Metro Group station and line table)",
+          "url": "https://english.shanghai.gov.cn/en-EasyShanghai/20240726/03e801d21cbf4b12b5cbf898fd71f05e.html",
+          "covers": "station and lines"
+        }
+      ]
     },
     "9dedf0cd-0b1b-4ced-aec5-27a69ea088af": {
       "name": "Shanghai Disney Resort",
       "address": "No. 310 Huangzhao Road, Pudong New Area",
       "metro": {
         "station": "Disney Resort Station",
-        "lines": [
-          "11"
-        ]
+        "lines": ["11"]
       },
-      "source": {
-        "label": "Shanghai Municipal People's Government, \"Shanghai Disney Resort\"",
-        "url": "https://english.shanghai.gov.cn/en-ScenicSpots/20231208/a12fc68271154fcb95dba26c47c2c272.html"
-      }
+      "hours_and_tickets": "Park hours and ticket prices vary by date; check the official park calendar and the resort's official ticket pages. Real-name ticketing for Shanghai Disneyland (from 23 December 2024): buy with the visitor's own valid government ID (one ticket per ID per visit date) and present the same original ID at entry. Child tickets for ages 3–11 inclusive on the visit day; children under 3 admitted free.",
+      "sources": [
+        {
+          "label": "Shanghai Municipal People's Government, \"Shanghai Disney Resort 10th Birthday Special Summer Fun\"",
+          "url": "https://english.shanghai.gov.cn/en-Events/20260729/8a30c85d2bd94d80bbe12698e68fc8bf.html",
+          "covers": "address"
+        },
+        {
+          "label": "Shanghai Municipal People's Government, \"Urban Discovery - Attractions along subway lines\"",
+          "url": "https://english.shanghai.gov.cn/en-240-hourtransfer-stayinShanghai/20240104/3b5c92d3c61a4cdc9aa65e1c970ed9a8.html",
+          "covers": "metro line"
+        },
+        {
+          "label": "Shanghai Municipal People's Government, \"Shanghai Metro offers free luggage storage services\" (Shentong Metro Group station and line table)",
+          "url": "https://english.shanghai.gov.cn/en-EasyShanghai/20240726/03e801d21cbf4b12b5cbf898fd71f05e.html",
+          "covers": "station and line"
+        },
+        {
+          "label": "Shanghai Disney Resort, \"Park Hours and Show Time\" calendar",
+          "url": "https://www.shanghaidisneyresort.com/en/park-calendar/",
+          "covers": "park hours by date"
+        },
+        {
+          "label": "Shanghai Municipal People's Government, \"Shanghai Disney Resort to implement real-name ticketing policy from Dec 23\"",
+          "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20241121/16891d39bb1e4c0aa66e65254027adc3.html",
+          "covers": "real-name ticketing and child ages"
+        },
+        {
+          "label": "Shanghai Municipal People's Government, \"Shanghai Disney Resort to adopt new 6-tier pricing\"",
+          "url": "https://english.shanghai.gov.cn/en-Latest-WhatsNew/20240527/ac6f7bb490cb4e90a3696f60d4d5d41d.html",
+          "covers": "ticket prices by date"
+        }
+      ]
     },
     "9a497940-74b0-4d17-9406-b5cff73c76ec": {
       "name": "Zhujiajiao Ancient Town",
       "address": "Visitor centre at No. 555 Kezhiyuan Road, Zhujiajiao, Qingpu District",
       "metro": {
         "station": "Zhujiajiao Station",
-        "lines": [
-          "17"
-        ]
+        "lines": ["17"]
       },
       "hours_and_tickets": "Official town FAQ: the town is not a closed scenic area and can be visited all day. Paid sights and boats operate 08:30–17:00 daily unless a special notice says otherwise. Entry to the town is free. Three paid sights: Kezhi Garden 20 yuan, Hexin Garden 30 yuan, Shanghai Helong Art Museum 20 yuan, or a 60-yuan combined ticket.",
-      "source": {
-        "label": "Zhujiajiao Ancient Town official site, \"常见问题\" (FAQ)",
-        "url": "https://www.zhujiajiao.com/cn/questions/"
-      }
+      "sources": [
+        {
+          "label": "Zhujiajiao Ancient Town official site, \"常见问题\" (FAQ)",
+          "url": "https://www.zhujiajiao.com/cn/questions/",
+          "covers": "address, hours, tickets and metro"
+        }
+      ]
     }
   }
 }

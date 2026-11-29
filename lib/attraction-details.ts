@@ -1,7 +1,8 @@
 import {
   ATTRACTION_DETAIL_FILES,
   type RawAttractionDetail,
-  type RawAttractionDetailFile
+  type RawAttractionDetailFile,
+  type RawMetroStop
 } from "@/content/attraction-details"
 import { slugify } from "@/lib/series"
 
@@ -11,7 +12,14 @@ export interface AttractionDetails {
   /** Nearest metro, for example "East Nanjing Road Station, Lines 2 and 10". */
   transit?: string
   hoursAndTickets?: string
-  source?: { label: string; url: string }
+  /** Official pages that state the facts shown. `covers` says which facts. */
+  sources?: AttractionSource[]
+}
+
+export interface AttractionSource {
+  label: string
+  url: string
+  covers?: string
 }
 
 function clean(value: string | null | undefined): string | undefined {
@@ -24,31 +32,58 @@ function formatLines(lines: readonly string[]): string {
   return `Lines ${lines.slice(0, -1).join(", ")} and ${lines[lines.length - 1]}`
 }
 
-export function formatTransit(
-  metro: RawAttractionDetail["metro"]
-): string | undefined {
-  const lines = (metro?.lines ?? []).map(line => line.trim()).filter(Boolean)
-  const station = clean(metro?.station)
+function formatStop(stop: RawMetroStop | null | undefined): string | undefined {
+  const lines = (stop?.lines ?? []).map(line => line.trim()).filter(Boolean)
+  const station = clean(stop?.station)
   if (station && lines.length) return `${station}, ${formatLines(lines)}`
   if (station) return station
   if (lines.length) return `Metro ${formatLines(lines)}`
   return undefined
 }
 
+/**
+ * One stop reads "East Nanjing Road Station, Lines 2 and 10". Several stops
+ * read "East Nanjing Road Station (Lines 2 and 10) or People's Square Station
+ * (Lines 1, 2 and 8)".
+ */
+export function formatTransit(
+  metro: RawAttractionDetail["metro"]
+): string | undefined {
+  if (!Array.isArray(metro)) return formatStop(metro)
+  const stops = metro.filter(stop => formatStop(stop))
+  if (stops.length <= 1) return formatStop(stops[0])
+  const parts = stops.map(stop => {
+    const station = clean(stop.station)
+    const lines = (stop.lines ?? []).map(line => line.trim()).filter(Boolean)
+    if (station && lines.length) return `${station} (${formatLines(lines)})`
+    return formatStop(stop) as string
+  })
+  return parts.join(" or ")
+}
+
 /** Only absolute https links are published as sources. */
-function safeSource(
-  source: RawAttractionDetail["source"]
-): AttractionDetails["source"] {
-  const url = clean(source?.url)
-  const label = clean(source?.label)
-  if (!url || !label) return undefined
-  try {
-    const parsed = new URL(url)
-    if (parsed.protocol !== "https:") return undefined
-    return { label, url: parsed.toString() }
-  } catch {
-    return undefined
+function safeSources(
+  sources: RawAttractionDetail["sources"]
+): AttractionSource[] {
+  const safe: AttractionSource[] = []
+  for (const source of sources ?? []) {
+    const url = clean(source?.url)
+    const label = clean(source?.label)
+    if (!url || !label) continue
+    try {
+      const parsed = new URL(url)
+      if (parsed.protocol !== "https:") continue
+      const covers = clean(source?.covers)
+      safe.push(
+        covers
+          ? { label, url: parsed.toString(), covers }
+          : { label, url: parsed.toString() }
+      )
+    } catch {
+      continue
+    }
   }
+  return safe
 }
 
 export function normalizeAttractionDetail(
@@ -59,11 +94,11 @@ export function normalizeAttractionDetail(
   const address = clean(raw.address)
   const transit = formatTransit(raw.metro)
   const hours = clean(raw.hours_and_tickets)
-  const source = safeSource(raw.source)
+  const sources = safeSources(raw.sources)
   if (address) details.address = address
   if (transit) details.transit = transit
   if (hours) details.hoursAndTickets = hours
-  if (source) details.source = source
+  if (sources.length) details.sources = sources
   return Object.keys(details).length ? details : null
 }
 
