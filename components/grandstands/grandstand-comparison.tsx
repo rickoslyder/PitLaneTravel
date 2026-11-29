@@ -130,6 +130,7 @@ export function GrandstandComparison({
   const sync = useSeatingSync()
   const [uncontrolledFilters, setUncontrolledFilters] =
     useState<GrandstandFilters>(EMPTY_GRANDSTAND_FILTERS)
+  const [filtersOpen, setFiltersOpen] = useState(false)
   const filters = controlledFilters ?? uncontrolledFilters
   const visible = useMemo(
     () => filterGrandstands(grandstands, filters),
@@ -157,7 +158,22 @@ export function GrandstandComparison({
   return (
     <section className="min-w-0 space-y-8" data-grandstand-comparison="">
       <div className="space-y-4">
-        <div className="max-w-reading grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <button
+          type="button"
+          className="border-input bg-card text-foreground flex min-h-11 w-full items-center justify-between rounded-md border px-3 text-left font-medium sm:hidden"
+          aria-expanded={filtersOpen}
+          aria-controls="grandstand-filters"
+          onClick={() => setFiltersOpen(open => !open)}
+        >
+          Filter stands
+        </button>
+        <div
+          id="grandstand-filters"
+          className={cn(
+            "max-w-reading grid grid-cols-1 gap-3 sm:grid-cols-3",
+            !filtersOpen && "max-sm:hidden"
+          )}
+        >
           <FilterSelect
             id="grandstand-filter-cover"
             label="Cover"
