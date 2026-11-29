@@ -86,5 +86,6 @@ describe("race tab layout wiring", () => {
     expect(itinerary).toMatch(/data-itinerary-sticky-chrome/)
     expect(itinerary).toMatch(/--race-tab-bar-height/)
     expect(itinerary).toMatch(/sticky z-30/)
+    expect(itinerary).toMatch(/min-h-\[500px\]/)
   })
 })

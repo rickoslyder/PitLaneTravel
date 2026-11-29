@@ -202,7 +202,11 @@ export function RaceItinerary({ race }: RaceItineraryProps) {
   )
 
   return (
-    <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+    <Tabs
+      value={activeTab}
+      onValueChange={setActiveTab}
+      className="min-h-[500px] w-full"
+    >
       <div
         data-itinerary-sticky-chrome
         className="bg-background/95 supports-[backdrop-filter]:bg-background/60 -mx-gutter px-gutter sticky z-30 space-y-4 py-2 backdrop-blur-md"
