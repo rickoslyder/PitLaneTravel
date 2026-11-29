@@ -9,6 +9,7 @@ import {
   buildCircuitHub,
   CIRCUIT_HUB_FAQ_QUESTIONS,
   circuitHubHasGettingThere,
+  circuitHubHasTravelSection,
   circuitHubSeo,
   isCircuitHubStub,
   type CircuitHubInput,
@@ -856,5 +857,145 @@ describe("circuitHubHasGettingThere", () => {
         series: [F1]
       })
     ).toBe(false)
+  })
+})
+
+describe("published travel content on circuit hubs", () => {
+  it("treats a draft hub as filled even with no stored airports", () => {
+    const travel = {
+      circuit: circuit({ name: "Tempelhof Airport Street Circuit" }),
+      locations: [],
+      transport: [],
+      series: [F1]
+    }
+    expect(isCircuitHubStub(travel)).toBe(false)
+    expect(circuitHubHasGettingThere(travel)).toBe(true)
+    expect(circuitHubHasTravelSection(travel, "getting-there")).toBe(true)
+    expect(circuitHubHasTravelSection(travel, "getting-around")).toBe(true)
+    expect(circuitHubHasTravelSection(travel, "where-to-stay")).toBe(true)
+  })
+
+  it("renders stable travel section ids, including the Yas getting-around alias", () => {
+    const { hub, html } = render(
+      input({
+        circuit: circuit({ name: "Sachsenring" }),
+        locations: [],
+        transport: []
+      })
+    )
+    expect(hub.sections.map(section => section.id)).toEqual(
+      expect.arrayContaining([
+        "getting-there",
+        "getting-around",
+        "where-to-stay"
+      ])
+    )
+    expect(html).toContain('id="getting-there"')
+    expect(html).toContain('id="getting-around"')
+    expect(html).toContain('id="getting-around-on-race-weekend"')
+    expect(html).toContain('id="where-to-stay"')
+    expect(
+      hub.travel?.keyFacts.nearestAirports.some(row => row.code === "PRG")
+    ).toBe(true)
+  })
+
+  it("keeps Yas Marina on the stored sections and does not invent where to stay", () => {
+    const { hub, html } = render(input())
+    expect(html).toContain('id="getting-around"')
+    expect(html).toContain('id="getting-around-on-race-weekend"')
+    expect(hub.sections.some(section => section.id === "where-to-stay")).toBe(
+      false
+    )
+    expect(
+      circuitHubHasTravelSection(
+        {
+          circuit: input().circuit,
+          locations: input().locations,
+          transport: input().transport,
+          series: input().circuit.series
+        },
+        "where-to-stay"
+      )
+    ).toBe(false)
+  })
+
+  it("shows the draft Jerez distances, not the old 18 km or 95 km figures", () => {
+    const { hub, html } = render(
+      input({
+        circuit: circuit({ name: "Circuito de Jerez - Ángel Nieto" }),
+        locations: [],
+        transport: []
+      })
+    )
+    const packed = JSON.stringify(hub.travel?.keyFacts.nearestAirports)
+    expect(packed).toContain("about 9 km")
+    expect(packed).toContain("about 100 km")
+    expect(packed).not.toMatch(/\b18 km\b/)
+    expect(packed).not.toMatch(/\b95 km\b/)
+    expect(html).toContain("about 9 km")
+    expect(html).toContain("AP-4")
+    expect(html).not.toContain("A4 and A-382")
+  })
+
+  it("shows the draft Shanghai distances and not 19 km or 40 km beside them", () => {
+    const { hub, html } = render(
+      input({
+        circuit: circuit({ name: "Shanghai International Circuit" }),
+        locations: [
+          {
+            ...airport(),
+            id: "sha",
+            name: "Shanghai Hongqiao International Airport",
+            airportCode: "SHA",
+            distanceFromCircuit: "19"
+          },
+          {
+            ...airport(),
+            id: "pvg",
+            name: "Shanghai Pudong International Airport",
+            airportCode: "PVG",
+            distanceFromCircuit: "40"
+          },
+          {
+            ...airport(),
+            id: "wux",
+            name: "Sunan Shuofang International Airport",
+            airportCode: "WUX",
+            distanceFromCircuit: "77"
+          },
+          {
+            ...airport(),
+            id: "ntg",
+            name: "Nantong Xingdong Airport",
+            airportCode: "NTG",
+            distanceFromCircuit: "85"
+          }
+        ],
+        transport: []
+      })
+    )
+    const airports = hub.travel!.keyFacts.nearestAirports
+    const byCode = Object.fromEntries(airports.map(row => [row.code, row]))
+    expect(byCode.SHA?.distance).toBe("about 20 km")
+    expect(byCode.PVG?.distance).toBe("about 70 km")
+    expect(byCode.WUX?.distance).toBe("77 km")
+    expect(byCode.NTG?.distance).toBe("85 km")
+    expect(html).toContain("about 20 km")
+    expect(html).toContain("about 70 km")
+    expect(html).toContain("77 km")
+    expect(html).not.toMatch(/\b19 km\b/)
+    expect(html).not.toMatch(/\b40 km\b/)
+  })
+
+  it("keeps the Tempelhof bike rules labelled as the previous edition", () => {
+    const { html } = render(
+      input({
+        circuit: circuit({ name: "Tempelhof Airport Street Circuit" }),
+        locations: [],
+        transport: []
+      })
+    )
+    expect(html).toMatch(/previous edition/)
+    expect(html).toMatch(/2024–25/)
   })
 })

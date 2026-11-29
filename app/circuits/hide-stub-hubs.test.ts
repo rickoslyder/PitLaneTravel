@@ -33,7 +33,7 @@ describe("stub circuit hubs stay off lists and out of search", () => {
   it("noindexes stub hubs in metadata and does not hide the page itself", () => {
     expect(hub).toMatch(/circuitHubRobots\s*\(/)
     expect(hub).toMatch(/robots \? \{ robots \}/)
-    expect(hub).toMatch(/if \(!hub\) return notFound\(\)/)
+    expect(hub).toMatch(/if \(!\w+\) return notFound\(\)/)
     expect(hub).not.toMatch(/robots: \{ index: false/)
   })
 

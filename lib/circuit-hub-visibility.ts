@@ -8,6 +8,7 @@ import type { TransportInfoRow } from "@/lib/transport-info"
 export type { CircuitHubTravelInput }
 export {
   circuitHubHasGettingThere,
+  circuitHubHasTravelSection,
   isCircuitHubStub
 } from "@/lib/circuit-hub-data"
 

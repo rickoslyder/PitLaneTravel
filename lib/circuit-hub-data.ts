@@ -48,6 +48,13 @@ import { guideSlugForRace } from "@/lib/race-guide-links"
 import { raceDatesLabel, ticketKeyFact } from "@/lib/race-key-facts"
 import { resolveRaceImage, type RaceImageCredit } from "@/lib/race-series-image"
 import { slugify } from "@/lib/series"
+import {
+  applyStoredAirports,
+  getCircuitTravelContent,
+  getCircuitTravelSection,
+  type CircuitTravelContent,
+  type StoredAirportInput
+} from "@/lib/circuit-travel-content"
 import { canonicalUrl } from "@/lib/site-metadata"
 import {
   normalizeTransportList,
@@ -64,6 +71,7 @@ export type CircuitHubSectionId =
   | "seating"
   | "getting-there"
   | "getting-around"
+  | "where-to-stay"
   | "fan-tips"
   | "know-before-you-go"
   | "faq"
@@ -88,12 +96,27 @@ export const CIRCUIT_HUB_SECTION_LABELS: Record<CircuitHubSectionId, string> = {
   tickets: "Tickets",
   seating: "Where to sit",
   "getting-there": "Getting there",
-  "getting-around": "Getting around",
+  "getting-around": "Getting around on race weekend",
+  "where-to-stay": "Where to stay",
   "fan-tips": "Formula 1 fan tips",
   "know-before-you-go": "Know before you go",
   faq: "FAQ",
   sources: "Sources"
 }
+
+/** DOM id for a section heading. Getting around also keeps #getting-around. */
+export function circuitHubSectionHeadingId(id: CircuitHubSectionId): string {
+  return id === "getting-around" ? "getting-around-on-race-weekend" : id
+}
+
+export const CIRCUIT_HUB_TRAVEL_SECTION_IDS = [
+  "getting-there",
+  "getting-around",
+  "where-to-stay"
+] as const
+
+export type CircuitHubTravelSectionId =
+  (typeof CIRCUIT_HUB_TRAVEL_SECTION_IDS)[number]
 
 export const CIRCUIT_HUB_SUBSECTION_LABELS: Record<
   CircuitHubSubsectionId,
@@ -295,6 +318,8 @@ export interface CircuitHub {
   photoCredits: CircuitHubPhoto[]
   sections: CircuitHubSection[]
   geo: { latitude: number; longitude: number } | null
+  /** Structured travel copy, when a published content file exists. */
+  travel: CircuitTravelContent | null
 }
 
 const PUBLIC_MODES = new Set([
@@ -689,6 +714,7 @@ function buildSources(input: {
   fanTips: FanTipsBox | null
   websiteUrl: string | null
   name: string
+  officialSources?: readonly string[]
 }): CircuitHubSource[] {
   const sources: CircuitHubSource[] = []
   const add = (
@@ -715,6 +741,9 @@ function buildSources(input: {
     add(source.label, source.href)
   }
   add(`${input.name} website`, input.websiteUrl)
+  for (const href of input.officialSources ?? []) {
+    add("Official source", href)
+  }
   return sources
 }
 
@@ -731,9 +760,7 @@ export type CircuitHubTravelInput = {
  * (from stored locations or the curated airport list) or one usable
  * long-distance transport note. The same rule drives the on-page section.
  */
-export function circuitHubHasGettingThere(
-  input: CircuitHubTravelInput
-): boolean {
+function storedGettingThere(input: CircuitHubTravelInput): boolean {
   const formulaOne = (input.series ?? []).some(
     entry => entry.slug === FORMULA_ONE_SLUG
   )
@@ -742,6 +769,49 @@ export function circuitHubHasGettingThere(
     if (isLongDistance(row) && toTransportItem(row, formulaOne)) return true
   }
   return false
+}
+
+function storedGettingAround(input: CircuitHubTravelInput): boolean {
+  const formulaOne = (input.series ?? []).some(
+    entry => entry.slug === FORMULA_ONE_SLUG
+  )
+  for (const row of normalizeTransportList([...input.transport])) {
+    if (isLongDistance(row)) continue
+    if (toTransportItem(row, formulaOne)) return true
+  }
+  return false
+}
+
+/**
+ * True when the hub would render Getting there: published travel content,
+ * at least one airport (stored or curated), or a usable long-distance note.
+ * The same rule drives the on-page section, indexes and the sitemap.
+ */
+export function circuitHubHasGettingThere(
+  input: CircuitHubTravelInput
+): boolean {
+  const slug = slugify(input.circuit.name)
+  if (getCircuitTravelSection(slug, "getting-there")) return true
+  return storedGettingThere(input)
+}
+
+/**
+ * True when the hub page renders a given travel section. Used by travel-hub
+ * rows so they only link to an anchor that actually exists.
+ */
+export function circuitHubHasTravelSection(
+  input: CircuitHubTravelInput,
+  section: CircuitHubTravelSectionId
+): boolean {
+  const slug = slugify(input.circuit.name)
+  if (section === "getting-there") return circuitHubHasGettingThere(input)
+  if (section === "getting-around") {
+    return (
+      getCircuitTravelSection(slug, "getting-around-on-race-weekend") != null ||
+      storedGettingAround(input)
+    )
+  }
+  return getCircuitTravelSection(slug, "where-to-stay") != null
 }
 
 /** A hub with no Getting there section. Not a hard-coded slug list. */
@@ -753,6 +823,33 @@ export function isCircuitHubStub(input: CircuitHubTravelInput): boolean {
  * Everything a circuit hub shows, from supplied rows and repository content.
  * A field with no data is left out, and so is the section that would hold it.
  */
+
+function storedAirportsFromHub(
+  airports: readonly CircuitHubAirport[]
+): StoredAirportInput[] {
+  return airports.map(airport => {
+    const code = /\(([A-Z]{3})\)\s*$/.exec(airport.name)?.[1] ?? null
+    return {
+      name: airport.name.replace(/\s*\([A-Z]{3}\)\s*$/, ""),
+      code,
+      distance: airport.distance
+    }
+  })
+}
+
+function airportsFromTravelContent(
+  travel: CircuitTravelContent
+): CircuitHubAirport[] {
+  return travel.keyFacts.nearestAirports.map((airport, index) => ({
+    key: airport.code ?? `travel-airport-${index + 1}`,
+    name: airport.code ? `${airport.name} (${airport.code})` : airport.name,
+    distance: airport.distance,
+    transferTime: null,
+    transferMode: airport.note ?? null,
+    sourceUrl: null
+  }))
+}
+
 export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   const { circuit, now } = input
   const name = circuit.name
@@ -850,12 +947,12 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
         }
       : null
 
-  const airports = buildAirports(circuit, input.locations)
+  let airports = buildAirports(circuit, input.locations)
 
   const normalized = normalizeTransportList([...input.transport])
-  const longDistance: CircuitHubTransportItem[] = []
+  let longDistance: CircuitHubTransportItem[] = []
   const grouped = new Map<CircuitHubSubsectionId, CircuitHubTransportItem[]>()
-  const otherTransport: CircuitHubTransportItem[] = []
+  let otherTransport: CircuitHubTransportItem[] = []
   for (const row of normalized) {
     const item = toTransportItem(row, formulaOne)
     if (!item) continue
@@ -870,10 +967,23 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     }
     grouped.set(subsection, [...(grouped.get(subsection) ?? []), item])
   }
-  const transportGroups = AROUND_ORDER.flatMap(id => {
+  let transportGroups = AROUND_ORDER.flatMap(id => {
     const items = grouped.get(id)
     return items ? [{ id, items }] : []
   })
+
+  const publishedTravel = getCircuitTravelContent(slug)
+  const travel = publishedTravel
+    ? applyStoredAirports(publishedTravel, storedAirportsFromHub(airports))
+    : null
+  // Editorial copy replaces stored/curated airport and transport notes so
+  // dropped text and old distances cannot appear beside the published figures.
+  if (travel) {
+    airports = airportsFromTravelContent(travel)
+    longDistance = []
+    transportGroups = []
+    otherTransport = []
+  }
 
   const box = formulaOne
     ? fanTipsForRace({
@@ -953,7 +1063,8 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     airports,
     fanTips: box && slots.length ? box : null,
     websiteUrl,
-    name
+    name,
+    officialSources: travel?.sources ?? []
   })
 
   const image = heroImage(
@@ -974,7 +1085,8 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     `${name} overview`,
     800
   )
-  const hasGettingThere = airports.length + longDistance.length > 0
+  const hasGettingThere =
+    airports.length + longDistance.length > 0 || travel != null
   const gettingTherePhoto = hasGettingThere
     ? hubPhoto(slug, "photo-getting-there", `Travelling to ${name}`, 800)
     : null
@@ -992,7 +1104,10 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     seating: seating !== null,
     "getting-there": hasGettingThere,
     "getting-around":
-      transportGroups.length + otherTransport.length > 0 || leaving !== null,
+      travel != null ||
+      transportGroups.length + otherTransport.length > 0 ||
+      leaving !== null,
+    "where-to-stay": travel != null,
     "fan-tips": fanTips !== null,
     "know-before-you-go": whatToBring !== null,
     faq: faqs.length > 0,
@@ -1054,6 +1169,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     sources,
     photoCredits,
     sections,
+    travel,
     geo:
       Number.isFinite(latitude) &&
       Number.isFinite(longitude) &&
