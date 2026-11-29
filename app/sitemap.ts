@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next"
 import { getHubCircuitsAction } from "@/actions/db/circuits-actions"
+import { getCircuitTravelAction } from "@/actions/db/circuit-travel-actions"
 import { db } from "@/db/db"
 import {
   circuitsTable,
@@ -10,6 +11,10 @@ import {
 } from "@/db/schema"
 import { and, eq, isNotNull, ne } from "drizzle-orm"
 import { circuitHubPath } from "@/lib/circuit-hubs"
+import {
+  groupCircuitTravel,
+  listedHubCircuits
+} from "@/lib/circuit-hub-visibility"
 import { listGuides } from "@/lib/guides"
 import { publishedRaceHubSubpagePaths } from "@/lib/race-hub-subpages"
 import {
@@ -60,43 +65,57 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   try {
-    const [series, races, racesWithHistory, guidedCircuits, hubCircuits] =
-      await Promise.all([
-        db
-          .select({ slug: seriesTable.slug })
-          .from(seriesTable)
-          .where(eq(seriesTable.isActive, true)),
-        db
-          .select({
-            slug: racesTable.slug,
-            updatedAt: racesTable.updatedAt,
-            status: racesTable.status,
-            date: racesTable.date,
-            weekendEnd: racesTable.weekendEnd
-          })
-          .from(racesTable)
-          .where(
-            and(isNotNull(racesTable.slug), ne(racesTable.status, "cancelled"))
-          ),
-        // Only races with a history record: /races/<slug>/history 404s without one.
-        db
-          .selectDistinct({ slug: racesTable.slug })
-          .from(raceHistoryTable)
-          .innerJoin(racesTable, eq(raceHistoryTable.raceId, racesTable.id)),
-        // Only circuits that actually have a guide get a page worth indexing.
-        db
-          .selectDistinct({ name: circuitsTable.name })
-          .from(circuitsTable)
-          .innerJoin(
-            grandstandsTable,
-            eq(grandstandsTable.circuitId, circuitsTable.id)
-          ),
-        getHubCircuitsAction()
-      ])
-    // The action returns one circuit per hub URL.
-    const hubPaths = (hubCircuits.isSuccess ? hubCircuits.data : []).map(c =>
-      circuitHubPath(c.name)
-    )
+    const [
+      series,
+      races,
+      racesWithHistory,
+      guidedCircuits,
+      hubCircuits,
+      travel
+    ] = await Promise.all([
+      db
+        .select({ slug: seriesTable.slug })
+        .from(seriesTable)
+        .where(eq(seriesTable.isActive, true)),
+      db
+        .select({
+          slug: racesTable.slug,
+          updatedAt: racesTable.updatedAt,
+          status: racesTable.status,
+          date: racesTable.date,
+          weekendEnd: racesTable.weekendEnd
+        })
+        .from(racesTable)
+        .where(
+          and(isNotNull(racesTable.slug), ne(racesTable.status, "cancelled"))
+        ),
+      // Only races with a history record: /races/<slug>/history 404s without one.
+      db
+        .selectDistinct({ slug: racesTable.slug })
+        .from(raceHistoryTable)
+        .innerJoin(racesTable, eq(raceHistoryTable.raceId, racesTable.id)),
+      // Only circuits that actually have a guide get a page worth indexing.
+      db
+        .selectDistinct({ name: circuitsTable.name })
+        .from(circuitsTable)
+        .innerJoin(
+          grandstandsTable,
+          eq(grandstandsTable.circuitId, circuitsTable.id)
+        ),
+      getHubCircuitsAction(),
+      getCircuitTravelAction()
+    ])
+    // The action returns one circuit per hub URL. Stub hubs (no Getting there
+    // section) stay off the sitemap until travel data fills them; the pages
+    // themselves still resolve.
+    const hubs = hubCircuits.isSuccess ? hubCircuits.data : []
+    const listedHubs = travel.isSuccess
+      ? listedHubCircuits(
+          hubs,
+          groupCircuitTravel(travel.data.locations, travel.data.transport)
+        )
+      : hubs
+    const hubPaths = listedHubs.map(c => circuitHubPath(c.name))
 
     const now = new Date()
     // Finished weekends leave the sitemap on purpose via raceHasFinished

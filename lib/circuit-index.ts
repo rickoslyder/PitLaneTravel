@@ -79,15 +79,35 @@ export function circuitIndexHref(seriesSlug: string | null): string {
 }
 
 /**
- * The index for a `?series=` value. An unknown value shows every circuit.
+ * Holding copy when a known series has no listed hubs yet.
+ * The calendar link is the public series page, when that series exists.
+ */
+export function circuitIndexPendingGuidesCopy(series: HubSeries): {
+  message: string
+  calendarHref: string
+  calendarLabel: string
+} {
+  return {
+    message: `${series.name} circuit guides are being written.`,
+    calendarHref: `/series/${encodeURIComponent(series.slug)}`,
+    calendarLabel: `See the ${series.name} race calendar`
+  }
+}
+
+/**
+ * The index for a `?series=` value. An unknown value shows every listed
+ * circuit. Pass every hub, including hidden ones, as `seriesEntries` so
+ * series chips stay available when a series has no listed hubs yet. A
+ * known series with none listed stays selected and returns an empty list.
  * Another series' list carries no Formula 1 grandstand links.
  */
 export function circuitIndexView(
   entries: readonly CircuitIndexEntry[],
-  requested?: string | string[]
+  requested?: string | string[],
+  seriesEntries: readonly CircuitIndexEntry[] = entries
 ): CircuitIndexView {
   const series = new Map<string, HubSeries>()
-  for (const entry of entries) {
+  for (const entry of seriesEntries) {
     for (const item of entry.series) series.set(item.slug, item)
   }
   const filters = [...series.values()].sort(compareSeries)
