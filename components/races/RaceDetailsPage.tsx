@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import dynamic from "next/dynamic"
@@ -47,6 +47,12 @@ import {
   RACE_TAB_EVENT,
   takePendingRaceTab
 } from "@/lib/race-tab-event"
+import {
+  isRaceTabVisible,
+  replaceRaceTabQuery,
+  resolveRaceTab,
+  type RaceScheduleSession
+} from "@/components/races/tabs/race-tab-visibility"
 import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
 import { FanTipsSection } from "@/components/races/fan-tips/fan-tips-section"
 import { RaceKeyFacts } from "@/components/races/race-key-facts"
@@ -112,6 +118,10 @@ interface RaceDetailsPageProps {
    * HTML chunk. The panel then omits its own copy.
    */
   showHero?: boolean
+  /** Official session times. The Schedule tab is hidden without at least one. */
+  scheduleSessions?: RaceScheduleSession[]
+  /** Published review count. The Reviews tab is hidden unless this is greater than 0. */
+  reviewCount?: number
 }
 
 interface TabOption {
@@ -154,7 +164,9 @@ export function RaceDetailsPage({
   coverage,
   ticketListings = "listed",
   grandstandHref,
-  showHero = true
+  showHero = true,
+  scheduleSessions,
+  reviewCount = 0
 }: RaceDetailsPageProps) {
   const searchParams = useSearchParams()
   const { announce, announcerRef, Announcer } = useAnnouncer()
@@ -166,12 +178,24 @@ export function RaceDetailsPage({
     season: race.season,
     seriesSlug: race.series?.slug
   })
-  const [activeTab, setActiveTab] = useState(() => {
-    const tabFromUrl = initialTab || searchParams.get("tab")
-    return tabFromUrl && TAB_OPTIONS.some(tab => tab.value === tabFromUrl)
-      ? tabFromUrl
-      : "info"
-  })
+  const visibleTabs = useMemo(
+    () =>
+      TAB_OPTIONS.filter(tab =>
+        isRaceTabVisible(tab.value, {
+          scheduleSessions,
+          itineraryItems: race.circuit?.local_attractions,
+          reviewCount
+        })
+      ),
+    [scheduleSessions, race.circuit?.local_attractions, reviewCount]
+  )
+  const [activeTab, setActiveTab] = useState(() =>
+    resolveRaceTab(initialTab || searchParams.get("tab"), {
+      scheduleSessions,
+      itineraryItems: race.circuit?.local_attractions,
+      reviewCount
+    })
+  )
   const [isScrolled, setIsScrolled] = useState(false)
   const [showScrollTop, setShowScrollTop] = useState(false)
   const scrollFlagsRef = useRef({ isScrolled: false, showScrollTop: false })
@@ -209,19 +233,12 @@ export function RaceDetailsPage({
   const activeTabOption = TAB_OPTIONS.find(tab => tab.value === activeTab)
 
   const handleTabChange = (value: string) => {
-    const newTab = TAB_OPTIONS.find(tab => tab.value === value)
+    const newTab = visibleTabs.find(tab => tab.value === value)
     if (newTab && value !== activeTab) {
       setActiveTab(value)
-      const newParams = new URLSearchParams(window.location.search)
-      newParams.set("tab", value)
-      const query = newParams.toString()
-      // A soft navigation re-applies generateMetadata. Next 15.5 can leave
-      // the existing canonical link in the document and insert another.
-      window.history.replaceState(
-        window.history.state,
-        "",
-        `${window.location.pathname}${query ? `?${query}` : ""}`
-      )
+      // history.replaceState only: a Next soft navigation can insert a second
+      // canonical link when generateMetadata runs again.
+      replaceRaceTabQuery(value)
       // Announce tab change to screen readers
       announce(`Switched to ${newTab.label} tab`)
 
@@ -244,13 +261,26 @@ export function RaceDetailsPage({
   handleTabChangeRef.current = handleTabChange
 
   useEffect(() => {
+    const input = {
+      scheduleSessions,
+      itineraryItems: race.circuit?.local_attractions,
+      reviewCount
+    }
     const known = (value: string | null | undefined): value is string =>
-      Boolean(value && TAB_OPTIONS.some(tab => tab.value === value))
+      Boolean(value && isRaceTabVisible(value, input))
     const explicit = new URLSearchParams(window.location.search).get("tab")
-    if (known(explicit)) {
+    if (explicit) {
       // A ?tab= link wins over a tab remembered from this or another race.
+      // A hidden or unknown tab falls back to the overview, without a soft
+      // navigation that could insert a second canonical.
       clearPendingRaceTab()
-      if (explicit !== activeTab) handleTabChangeRef.current(explicit)
+      if (known(explicit)) {
+        if (explicit !== activeTab) handleTabChangeRef.current(explicit)
+      } else {
+        const fallback = resolveRaceTab(undefined, input)
+        if (activeTab !== fallback) setActiveTab(fallback)
+        replaceRaceTabQuery(fallback)
+      }
     } else {
       const pending = takePendingRaceTab(window.location.pathname)
       if (known(pending) && pending !== activeTab) {
@@ -273,7 +303,7 @@ export function RaceDetailsPage({
   // Handle keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      const currentIndex = TAB_OPTIONS.findIndex(tab => tab.value === activeTab)
+      const currentIndex = visibleTabs.findIndex(tab => tab.value === activeTab)
 
       if (e.target instanceof HTMLElement && e.target.tagName === "INPUT") {
         return // Don't handle if user is typing in an input
@@ -282,12 +312,12 @@ export function RaceDetailsPage({
       switch (e.key) {
         case "ArrowLeft":
           if (currentIndex > 0) {
-            handleTabChange(TAB_OPTIONS[currentIndex - 1].value)
+            handleTabChange(visibleTabs[currentIndex - 1].value)
           }
           break
         case "ArrowRight":
-          if (currentIndex < TAB_OPTIONS.length - 1) {
-            handleTabChange(TAB_OPTIONS[currentIndex + 1].value)
+          if (currentIndex < visibleTabs.length - 1) {
+            handleTabChange(visibleTabs[currentIndex + 1].value)
           }
           break
         case "Home":
@@ -300,7 +330,7 @@ export function RaceDetailsPage({
 
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [activeTab])
+  }, [activeTab, visibleTabs])
 
   useEffect(() => {
     if (consent !== "granted") {
@@ -315,13 +345,13 @@ export function RaceDetailsPage({
     const deltaX = event.changedTouches[0].clientX - startX
 
     if (Math.abs(deltaX) > SWIPE_THRESHOLD) {
-      const currentIndex = TAB_OPTIONS.findIndex(tab => tab.value === activeTab)
+      const currentIndex = visibleTabs.findIndex(tab => tab.value === activeTab)
       if (deltaX > 0 && currentIndex > 0) {
         // Swipe right - go to previous tab
-        handleTabChange(TAB_OPTIONS[currentIndex - 1].value)
-      } else if (deltaX < 0 && currentIndex < TAB_OPTIONS.length - 1) {
+        handleTabChange(visibleTabs[currentIndex - 1].value)
+      } else if (deltaX < 0 && currentIndex < visibleTabs.length - 1) {
         // Swipe left - go to next tab
-        handleTabChange(TAB_OPTIONS[currentIndex + 1].value)
+        handleTabChange(visibleTabs[currentIndex + 1].value)
       }
     }
   }
@@ -459,7 +489,7 @@ export function RaceDetailsPage({
                       className="w-[--radix-dropdown-menu-trigger-width]"
                       align="end"
                     >
-                      {TAB_OPTIONS.map((tab: TabOption) => (
+                      {visibleTabs.map((tab: TabOption) => (
                         <DropdownMenuItem
                           key={tab.value}
                           onClick={() => handleTabChange(tab.value)}
@@ -478,7 +508,7 @@ export function RaceDetailsPage({
                   className="hidden w-full min-w-0 flex-nowrap overflow-x-auto sm:flex"
                   aria-label="Race details tabs"
                 >
-                  {TAB_OPTIONS.map((tab: TabOption) => (
+                  {visibleTabs.map((tab: TabOption) => (
                     <TabsTrigger
                       key={tab.value}
                       value={tab.value}
