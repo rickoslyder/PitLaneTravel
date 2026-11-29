@@ -506,7 +506,10 @@ function buildAirports(
     return {
       key: row.id,
       name: code ? `${row.name} (${code})` : row.name,
-      distance: displayDistanceKm(row.distanceFromCircuit),
+      distance: displayDistanceKm(row.distanceFromCircuit, {
+        id: row.id,
+        airportCode: code
+      }),
       transferTime: displayAirportTransferTime(circuit.name, row),
       transferMode: clean(meta?.transferMode),
       sourceUrl: httpsOnly(meta?.sourceUrl)

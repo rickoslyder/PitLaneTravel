@@ -199,9 +199,19 @@ export function FlightSearch({
                             <div className="min-w-0 flex-1 truncate text-left">
                               <div className="truncate font-medium">
                                 {airport.airportCode}
-                                {displayDistanceKm(airport.distanceFromCircuit)
+                                {displayDistanceKm(
+                                  airport.distanceFromCircuit,
+                                  {
+                                    id: airport.id,
+                                    airportCode: airport.airportCode
+                                  }
+                                )
                                   ? ` (${displayDistanceKm(
-                                      airport.distanceFromCircuit
+                                      airport.distanceFromCircuit,
+                                      {
+                                        id: airport.id,
+                                        airportCode: airport.airportCode
+                                      }
                                     )})`
                                   : ""}
                               </div>
