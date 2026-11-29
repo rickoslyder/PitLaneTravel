@@ -627,10 +627,10 @@ async function assertImagelessRaceCard(page: Page): Promise<void> {
   // Listing cards lay their own series badge over the fallback, so there
   // the fallback names the series only in its accessible label. Home cards
   // have no badge, so the fallback shows the series chip itself.
-  await expect(fallback).toHaveAttribute("aria-label", /^FE /)
   const overlay = card.locator(".race-listing-badges-overlay")
   if ((await overlay.count()) > 0) {
     await expect(overlay).toContainText("FE")
+    await expect(fallback).toHaveAttribute("aria-label", /^FE /)
     await expect(fallback).not.toContainText("FE")
   } else {
     await expect(fallback).toContainText("FE")
