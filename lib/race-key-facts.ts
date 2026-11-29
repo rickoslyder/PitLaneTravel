@@ -36,7 +36,13 @@ function checkedOnLabel(checkedOn: string): string {
   return `checked ${format(parsed, "d MMMM yyyy")}`
 }
 
-function raceDates(race: RaceWithDetails): string {
+/** Weekend range, or the race date when no weekend is stored. */
+export function raceDatesLabel(race: {
+  date: string
+  weekend_start?: string | null
+  weekend_end?: string | null
+  circuit?: { timezone_id?: string | null } | null
+}): string {
   const timeZoneId = race.circuit?.timezone_id
   if (race.weekend_start && race.weekend_end) {
     const start = formatRaceCalendarDate(
@@ -60,23 +66,29 @@ function distinctLocation(
   return trimmed
 }
 
-export function raceKeyFacts(race: RaceWithDetails, now: Date): RaceKeyFacts {
-  const finished = raceHasFinished(race, now)
-  const entry = race.slug ? RACE_TICKET_STATUS[race.slug] : undefined
+/** The dated ticket fact shared by race pages and circuit hubs. */
+export function ticketKeyFact(
+  slug: string | null | undefined
+): RaceKeyFactsTicket | null {
+  const entry = slug ? RACE_TICKET_STATUS[slug] : undefined
+  if (!entry) return null
 
   return {
-    dates: raceDates(race),
+    label: TICKET_LABELS[entry.status],
+    checkedOnLabel: checkedOnLabel(entry.checkedOn),
+    sellerUrl: entry.sellerUrl,
+    sellerName: entry.sellerName
+  }
+}
+
+export function raceKeyFacts(race: RaceWithDetails, now: Date): RaceKeyFacts {
+  const finished = raceHasFinished(race, now)
+
+  return {
+    dates: raceDatesLabel(race),
     circuit: race.circuit?.name ?? null,
     location: distinctLocation(race.circuit?.name, race.circuit?.location),
-    ticket:
-      finished || !entry
-        ? null
-        : {
-            label: TICKET_LABELS[entry.status],
-            checkedOnLabel: checkedOnLabel(entry.checkedOn),
-            sellerUrl: entry.sellerUrl,
-            sellerName: entry.sellerName
-          },
+    ticket: finished ? null : ticketKeyFact(race.slug),
     finished
   }
 }

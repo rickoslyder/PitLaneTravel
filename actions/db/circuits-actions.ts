@@ -18,10 +18,12 @@ import {
   transportInfoTable,
   circuitLocationsTable,
   SelectCircuitLocation,
-  racesTable
+  racesTable,
+  seriesTable
 } from "@/db/schema"
 import { ActionState } from "@/types"
-import { eq, and, desc } from "drizzle-orm"
+import { eq, and, asc, desc, gte, inArray, ne } from "drizzle-orm"
+import { FIRST_HUB_SEASON, HUB_SERIES_SLUG } from "@/lib/circuit-hubs"
 import { getCircuitLocationsAction } from "./circuit-locations-actions"
 import { requireAdmin, AuthError } from "@/lib/auth"
 
@@ -82,6 +84,39 @@ export async function getCircuitsAction(): Promise<ActionState<SelectCircuit[]>>
   } catch (error) {
     console.error("Error getting circuits:", error)
     return { isSuccess: false, message: "Failed to get circuits" }
+  }
+}
+
+/** Circuits that have a public hub page, in name order. Public read. */
+export async function getHubCircuitsAction(): Promise<
+  ActionState<SelectCircuit[]>
+> {
+  try {
+    const hubCircuitIds = db
+      .select({ id: racesTable.circuitId })
+      .from(racesTable)
+      .innerJoin(seriesTable, eq(racesTable.seriesId, seriesTable.id))
+      .where(
+        and(
+          eq(seriesTable.slug, HUB_SERIES_SLUG),
+          ne(racesTable.status, "cancelled"),
+          gte(racesTable.season, FIRST_HUB_SEASON)
+        )
+      )
+    const circuits = await db
+      .select()
+      .from(circuitsTable)
+      .where(inArray(circuitsTable.id, hubCircuitIds))
+      .orderBy(asc(circuitsTable.name))
+
+    return {
+      isSuccess: true,
+      message: "Hub circuits retrieved successfully",
+      data: circuits
+    }
+  } catch (error) {
+    console.error("Error getting hub circuits:", error)
+    return { isSuccess: false, message: "Failed to get hub circuits" }
   }
 }
 

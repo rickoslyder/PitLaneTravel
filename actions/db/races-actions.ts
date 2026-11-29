@@ -86,6 +86,8 @@ export async function getRacesAction(filters?: {
   endDate?: string
   /** Series slug, e.g. "f1", "motogp". Omit for all series. */
   series?: string
+  /** One circuit's races, across every series. */
+  circuitId?: string
   /** Exclude races with status "cancelled" (e.g. for "upcoming" surfaces). */
   excludeCancelled?: boolean
 }): Promise<ActionState<RaceWithCircuitAndSeries[]>> {
@@ -145,6 +147,9 @@ export async function getRacesAction(filters?: {
         and(
           filters?.year ? eq(racesTable.season, filters.year) : undefined,
           filters?.series ? eq(seriesTable.slug, filters.series) : undefined,
+          filters?.circuitId
+            ? eq(racesTable.circuitId, filters.circuitId)
+            : undefined,
           filters?.startDate
             ? gte(racesTable.date, new Date(filters.startDate))
             : undefined,

@@ -52,6 +52,14 @@ function markup(value: RaceWithDetails) {
 }
 
 describe("RaceKeyFacts", () => {
+  it("links the circuit name to its hub only when the circuit has one", () => {
+    const path = "/circuits/bahrain-international-circuit"
+    expect(markup(race({ circuit_hub_path: path }))).toContain(
+      `href="${path}">Bahrain International Circuit</a>`
+    )
+    expect(markup(race())).not.toContain("/circuits/")
+  })
+
   it("renders the heading, dated status, and a plain official seller link", () => {
     const html = markup(race())
 

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next"
+import { getHubCircuitsAction } from "@/actions/db/circuits-actions"
 import { db } from "@/db/db"
 import {
   circuitsTable,
@@ -8,6 +9,7 @@ import {
   seriesTable
 } from "@/db/schema"
 import { and, eq, isNotNull, ne } from "drizzle-orm"
+import { circuitHubPath } from "@/lib/circuit-hubs"
 import { listGuides } from "@/lib/guides"
 import { publishedRaceHubSubpagePaths } from "@/lib/race-hub-subpages"
 import {
@@ -58,8 +60,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   try {
-    const [series, races, racesWithHistory, guidedCircuits] = await Promise.all(
-      [
+    const [series, races, racesWithHistory, guidedCircuits, hubCircuits] =
+      await Promise.all([
         db
           .select({ slug: seriesTable.slug })
           .from(seriesTable)
@@ -88,8 +90,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           .innerJoin(
             grandstandsTable,
             eq(grandstandsTable.circuitId, circuitsTable.id)
-          )
-      ]
+          ),
+        getHubCircuitsAction()
+      ])
+    // Two stored circuits can share a name; the hub URL is listed once.
+    const hubPaths = new Set(
+      (hubCircuits.isSuccess ? hubCircuits.data : []).map(c =>
+        circuitHubPath(c.name)
+      )
     )
 
     const now = new Date()
@@ -121,6 +129,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         url: `${BASE_URL}/series/${s.slug}`,
         changeFrequency: "weekly" as const,
         priority: 0.9
+      })),
+      ...[...hubPaths].map(pathname => ({
+        url: `${BASE_URL}${pathname}`,
+        changeFrequency: "weekly" as const,
+        priority: 0.8
       })),
       ...guidedCircuits.map(c => ({
         url: `${BASE_URL}/circuits/${slugify(c.name)}/grandstands`,

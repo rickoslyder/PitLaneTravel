@@ -1,3 +1,4 @@
+import Link from "next/link"
 import type { ReactNode } from "react"
 import { raceKeyFacts } from "@/lib/race-key-facts"
 import type { RaceWithDetails } from "@/types/race"
@@ -17,7 +18,7 @@ function Row({ term, children }: { term: string; children: ReactNode }) {
 
 export function RaceKeyFacts({ race }: { race: RaceWithDetails }) {
   const facts = raceKeyFacts(race, new Date())
-  const place = [facts.circuit, facts.location].filter(Boolean).join(", ")
+  const hubPath = race.circuit_hub_path
 
   return (
     <section
@@ -31,7 +32,19 @@ export function RaceKeyFacts({ race }: { race: RaceWithDetails }) {
         </h2>
         <dl className="mt-3 space-y-2 text-sm leading-6">
           {facts.dates ? <Row term="Dates">{facts.dates}</Row> : null}
-          {place ? <Row term="Circuit">{place}</Row> : null}
+          {facts.circuit || facts.location ? (
+            <Row term="Circuit">
+              {facts.circuit && hubPath ? (
+                <Link href={hubPath} className="underline underline-offset-4">
+                  {facts.circuit}
+                </Link>
+              ) : (
+                facts.circuit
+              )}
+              {facts.circuit && facts.location ? ", " : null}
+              {facts.location}
+            </Row>
+          ) : null}
           {facts.finished ? (
             <Row term="Tickets">This race has finished.</Row>
           ) : facts.ticket ? (
