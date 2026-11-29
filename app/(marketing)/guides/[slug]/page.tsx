@@ -36,6 +36,7 @@ import {
   raceLinkLabel,
   serializeJsonLd
 } from "@/lib/guides"
+import { shortPageLabel } from "@/lib/guide-table-scroll"
 import { DEFAULT_OG_IMAGE_URL, pageSeo } from "@/lib/site-metadata"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
@@ -132,11 +133,21 @@ function scrollLabelFor(slug: string): string | undefined {
   return undefined
 }
 
+const STAY_HEADING_TEXT = STAY_HEADING.replace(/^##\s+/, "")
+
+function pageLabelFor(slug: string, fallback?: string): string | undefined {
+  return (
+    scrollLabelFor(slug) ?? (fallback ? shortPageLabel(fallback) : undefined)
+  )
+}
+
 function renderGuideChunk(
   source: string,
   slug: string,
-  sectionTitle?: string
+  sectionTitle?: string,
+  pageLabel?: string
 ): ReactNode {
+  const scrollLabel = pageLabelFor(slug, pageLabel)
   if (slug === ABU_DHABI_GUIDE) {
     const headingAt = source.indexOf(STAY_HEADING)
     const introAt = source.indexOf(STAY_INTRO)
@@ -144,9 +155,18 @@ function renderGuideChunk(
       const cut = introAt + STAY_INTRO.length
       return (
         <>
-          <GuideMarkdown source={source.slice(0, cut)} />
+          <GuideMarkdown
+            source={source.slice(0, cut)}
+            scrollLabel={scrollLabel}
+            sectionTitle={sectionTitle}
+          />
           <YasMarinaLocator kind="stay-zones" />
-          {renderGuideChunk(source.slice(cut), slug, sectionTitle)}
+          {renderGuideChunk(
+            source.slice(cut),
+            slug,
+            STAY_HEADING_TEXT,
+            pageLabel
+          )}
         </>
       )
     }
@@ -158,9 +178,9 @@ function renderGuideChunk(
     const [before, after] = source.split(TICKET_SALE_TABLE)
     return (
       <>
-        <GuideMarkdown source={before} />
+        <GuideMarkdown source={before} scrollLabel={scrollLabel} />
         <F1TicketSaleTable rows={f1TicketSales2027} />
-        {after ? renderGuideChunk(after, slug, sectionTitle) : null}
+        {after ? renderGuideChunk(after, slug, sectionTitle, pageLabel) : null}
       </>
     )
   }
@@ -172,7 +192,7 @@ function renderGuideChunk(
         slug === "wec-2027-launch-week"
       }
       scrollWideTables={slug === "wec-2027-launch-week"}
-      scrollLabel={scrollLabelFor(slug)}
+      scrollLabel={scrollLabel}
       sectionTitle={sectionTitle}
     />
   )
@@ -193,7 +213,7 @@ function GuideBody({
       routeKey={slug}
       source={source}
       renderMarkdown={(markdown, _answerFirst, sectionTitle) =>
-        renderGuideChunk(markdown, slug, sectionTitle)
+        renderGuideChunk(markdown, slug, sectionTitle, headline)
       }
     />
   )

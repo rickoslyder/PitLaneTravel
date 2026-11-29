@@ -1,10 +1,13 @@
 import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
+import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
+import { rehypeTableSectionTitles } from "@/components/guides/guide-markdown"
+import { regionLabelForTable } from "@/lib/guide-table-scroll"
+import { AFFILIATE_LINK_REL } from "@/lib/race-hub-subpages"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import ReactMarkdown from "react-markdown"
 import type { Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
-import { AFFILIATE_LINK_REL } from "@/lib/race-hub-subpages"
 import "@/styles/prose.css"
 
 function headingText(children: ReactNode): string {
@@ -46,10 +49,14 @@ export function articleMarkdown(source: string): string {
 
 export function RaceHubArticle({
   source,
-  markAnswerFirst = true
+  markAnswerFirst = true,
+  scrollLabel,
+  sectionTitle
 }: {
   source: string
   markAnswerFirst?: boolean
+  scrollLabel?: string
+  sectionTitle?: string
 }) {
   let paragraph = 0
   const components: Components = {
@@ -87,13 +94,20 @@ export function RaceHubArticle({
         {children}
       </h3>
     ),
-    table: ({ children }) => (
-      <div className="my-6 overflow-x-auto">
-        <table className="w-full border-collapse text-left text-sm">
-          {children}
-        </table>
-      </div>
-    ),
+    table: ({ children, ...props }) => {
+      const heading = String(
+        (props as { "data-region-title"?: string })["data-region-title"] ?? ""
+      ).trim()
+      return (
+        <GuideTableScroll
+          label={regionLabelForTable(scrollLabel, heading || sectionTitle)}
+        >
+          <table className="w-full border-collapse text-left text-sm">
+            {children}
+          </table>
+        </GuideTableScroll>
+      )
+    },
     th: ({ children }) => (
       <th scope="col" className="border-b px-3 py-2 font-semibold">
         {children}
@@ -104,7 +118,11 @@ export function RaceHubArticle({
 
   return (
     <div className="prose prose-neutral dark:prose-invert max-w-none">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        rehypePlugins={[rehypeTableSectionTitles]}
+        components={components}
+      >
         {articleMarkdown(source)}
       </ReactMarkdown>
     </div>

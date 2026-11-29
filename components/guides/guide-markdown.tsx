@@ -169,16 +169,13 @@ function markdownComponents(
           {children}
         </table>
       )
-      if (scrollLabel) {
-        return (
-          <GuideTableScroll
-            label={regionLabelForTable(scrollLabel, heading || sectionTitle)}
-          >
-            {table}
-          </GuideTableScroll>
-        )
-      }
-      return <div className="my-6 overflow-x-auto">{table}</div>
+      return (
+        <GuideTableScroll
+          label={regionLabelForTable(scrollLabel, heading || sectionTitle)}
+        >
+          {table}
+        </GuideTableScroll>
+      )
     }
   }
 }
@@ -194,7 +191,7 @@ export function GuideMarkdown({
   fitWideTables?: boolean
   /** From 640px, let five-column tables scroll inside this box. */
   scrollWideTables?: boolean
-  /** When set, the table sits in a named, focusable scroll region. */
+  /** Optional page prefix for the table's region name. */
   scrollLabel?: string
   /** Fallback heading when a figure splits the heading from the table. */
   sectionTitle?: string
@@ -205,7 +202,7 @@ export function GuideMarkdown({
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[
           ...(fitWideTables ? [rehypeTableCellLabels] : []),
-          ...(scrollLabel ? [rehypeTableSectionTitles] : [])
+          rehypeTableSectionTitles
         ]}
         components={markdownComponents(
           fitWideTables,

@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest"
 import { GuideMarkdown } from "@/components/guides/guide-markdown"
 import {
   regionLabelForTable,
+  shortPageLabel,
   tableOverflowState
 } from "@/lib/guide-table-scroll"
 
@@ -43,13 +44,13 @@ describe("regionLabelForTable", () => {
         "Two races in one trip",
         "The quick answer: the best two-race trips in 2027"
       )
-    ).toBe("Two races in one trip: the best two-race trips in 2027")
+    ).toBe("Two races in one trip: The best two-race trips in 2027")
     expect(
       regionLabelForTable(
         "Two races in one trip",
         "Key dates and official sources (checked 31 Oct 2026)"
       )
-    ).toBe("Two races in one trip: dates and sources")
+    ).toBe("Two races in one trip: Dates and sources")
     expect(regionLabelForTable("Formula 1 2027 ticket on-sale dates")).toBe(
       "Formula 1 2027 ticket on-sale dates"
     )
@@ -58,7 +59,18 @@ describe("regionLabelForTable", () => {
         "Which race to go to first",
         "How the five series compare as a trip"
       )
-    ).toBe("Which race to go to first: how the five series compare as a trip")
+    ).toBe("Which race to go to first: How the five series compare as a trip")
+    expect(
+      regionLabelForTable(
+        "Two races in one trip",
+        "Weekends that clash in 2027 (so you can only pick one)"
+      )
+    ).toBe(
+      "Two races in one trip: Weekends that clash in 2027 (so you can only pick one)"
+    )
+    expect(regionLabelForTable(undefined, "Grandstand prices and views")).toBe(
+      "Grandstand prices and views"
+    )
   })
 })
 
@@ -90,13 +102,13 @@ describe("GuideMarkdown scroll regions", () => {
       })
     )
     expect(html).toContain(
-      'aria-label="Two races in one trip: the best two-race trips in 2027"'
+      'aria-label="Two races in one trip: The best two-race trips in 2027"'
     )
     expect(html).toContain(
       'aria-label="Two races in one trip: Weekends that clash in 2027 (so you can only pick one)"'
     )
     expect(html).toContain(
-      'aria-label="Two races in one trip: dates and sources"'
+      'aria-label="Two races in one trip: Dates and sources"'
     )
     // role and tabindex are applied only after overflow is measured on the client.
     expect(html).not.toContain('role="region"')
@@ -117,6 +129,37 @@ describe("GuideMarkdown scroll regions", () => {
     expect(html).toContain('role="row"')
     expect(html).toContain('role="columnheader"')
     expect(html).toContain('role="cell"')
+  })
+
+  it("wraps every markdown table even when no page label is set", () => {
+    const html = renderToStaticMarkup(
+      createElement(GuideMarkdown, {
+        source: `## Choose your ticket
+
+| Decision | Option | What it is | Full rate |
+| --- | --- | --- | --- |
+| A | B | C | D |
+`
+      })
+    )
+    expect(html).toContain("guide-tracker-scroll-wrap")
+    expect(html).toContain('aria-label="Choose your ticket"')
+    expect(html).not.toContain("my-6 overflow-x-auto")
+  })
+
+  it("names a table split from its heading using sectionTitle", () => {
+    const html = renderToStaticMarkup(
+      createElement(GuideMarkdown, {
+        source:
+          "| | Yas Island | Downtown Abu Dhabi | Dubai |\n| --- | --- | --- | --- |\n| Getting to the circuit | Walk | Taxi | Transfer |\n",
+        scrollLabel: "Abu Dhabi Grand Prix travel guide",
+        sectionTitle: "Where to stay: Yas Island vs downtown Abu Dhabi vs Dubai"
+      })
+    )
+    expect(html).toContain(
+      'aria-label="Abu Dhabi Grand Prix travel guide: Where to stay: Yas Island vs downtown Abu Dhabi vs Dubai"'
+    )
+    expect(html).not.toContain('aria-label="Table"')
   })
 
   it("uses sectionTitle when the heading is in an earlier chunk", () => {
@@ -149,5 +192,44 @@ describe("scroll labels for the remaining wide-table guides", () => {
     ]) {
       expect(page).toContain(`slug === "${slug}"`)
     }
+  })
+})
+
+describe("shortPageLabel", () => {
+  it("uses the part of the title before a colon", () => {
+    expect(
+      shortPageLabel(
+        "Abu Dhabi Grand Prix travel guide: dates, where to stay and getting to Yas Marina"
+      )
+    ).toBe("Abu Dhabi Grand Prix travel guide")
+    expect(
+      shortPageLabel(
+        "Abu Dhabi GP for first-timers: tickets, app, what to expect"
+      )
+    ).toBe("Abu Dhabi GP for first-timers")
+  })
+})
+
+describe("Abu Dhabi stay-zones table naming", () => {
+  const page = readFileSync(
+    path.join(process.cwd(), "app/(marketing)/guides/[slug]/page.tsx"),
+    "utf8"
+  )
+
+  it("passes the stay heading into the chunk after the locator", () => {
+    expect(page).toContain("STAY_HEADING_TEXT")
+    expect(page).toContain(
+      "Where to stay: Yas Island vs downtown Abu Dhabi vs Dubai"
+    )
+  })
+})
+
+describe("overflow tolerance", () => {
+  it("makes a non-overflowing wrapper a visible box, not a scroller", () => {
+    const css = readFileSync(
+      path.join(process.cwd(), "styles/guide-tracker.css"),
+      "utf8"
+    )
+    expect(css).toMatch(/data-overflow="false"[\s\S]*overflow-x:\s*visible/)
   })
 })
