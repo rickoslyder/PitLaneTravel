@@ -158,6 +158,7 @@ function renderGuideChunk(
           <GuideMarkdown
             source={source.slice(0, cut)}
             scrollLabel={scrollLabel}
+            sectionTitle={sectionTitle}
           />
           <YasMarinaLocator kind="stay-zones" />
           {renderGuideChunk(
