@@ -14,6 +14,7 @@ import {
 import {
   circuitIndexEntries,
   circuitIndexHref,
+  circuitIndexPendingGuidesCopy,
   circuitIndexSeo,
   circuitIndexView
 } from "@/lib/circuit-index"
@@ -32,6 +33,7 @@ const loadEntries = cache(async () => {
     getCircuitTravelAction()
   ])
   const allHubs = hubs.isSuccess ? hubs.data : []
+  const guidedCircuits = guided.isSuccess ? guided.data : []
   // If travel data cannot be read, keep the full list rather than hiding
   // filled hubs that only have stored airports.
   const listed = travel.isSuccess
@@ -40,15 +42,21 @@ const loadEntries = cache(async () => {
         groupCircuitTravel(travel.data.locations, travel.data.transport)
       )
     : allHubs
-  return circuitIndexEntries(listed, guided.isSuccess ? guided.data : [])
+  return {
+    // Listed hubs only: stubs stay off the index until they are filled.
+    entries: circuitIndexEntries(listed, guidedCircuits),
+    // Every hub, including hidden stubs, so series chips stay complete.
+    seriesEntries: circuitIndexEntries(allHubs, guidedCircuits)
+  }
 })
 
 export async function generateMetadata({
   searchParams
 }: PageProps): Promise<Metadata> {
   const { series } = await searchParams
+  const { entries, seriesEntries } = await loadEntries()
   const { title, description } = circuitIndexSeo(
-    circuitIndexView(await loadEntries(), series)
+    circuitIndexView(entries, series, seriesEntries)
   )
   // Filtered lists share the canonical of the full index.
   const seo = pageSeo("/circuits")
@@ -63,11 +71,15 @@ export async function generateMetadata({
 /** Circuits index: each circuit once, with its series and its pages. */
 export default async function CircuitsPage({ searchParams }: PageProps) {
   const { series } = await searchParams
+  const { entries, seriesEntries } = await loadEntries()
   const {
     filters,
     selected,
     entries: circuits
-  } = circuitIndexView(await loadEntries(), series)
+  } = circuitIndexView(entries, series, seriesEntries)
+  const pendingGuides = selected
+    ? circuitIndexPendingGuidesCopy(selected)
+    : null
   const hubItems = circuits.flatMap(circuit =>
     circuit.hubPath ? [{ name: circuit.name, path: circuit.hubPath }] : []
   )
@@ -157,6 +169,16 @@ export default async function CircuitsPage({ searchParams }: PageProps) {
             </li>
           ))}
         </ul>
+      ) : pendingGuides ? (
+        <p className="text-muted-foreground">
+          {pendingGuides.message}{" "}
+          <Link
+            href={pendingGuides.calendarHref}
+            className="text-foreground underline"
+          >
+            {pendingGuides.calendarLabel}
+          </Link>
+        </p>
       ) : (
         <p className="text-muted-foreground">
           <Link href="/races" className="text-foreground underline">

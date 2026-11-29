@@ -36,4 +36,13 @@ describe("stub circuit hubs stay off lists and out of search", () => {
     expect(hub).toMatch(/if \(!hub\) return notFound\(\)/)
     expect(hub).not.toMatch(/robots: \{ index: false/)
   })
+
+  it("keeps series chips from every hub and shows a pending-guides empty state", () => {
+    expect(index).toMatch(/seriesEntries:\s*circuitIndexEntries\(allHubs/)
+    expect(index).toMatch(
+      /circuitIndexView\(entries,\s*series,\s*seriesEntries\)/
+    )
+    expect(index).toMatch(/circuitIndexPendingGuidesCopy\(selected\)/)
+    expect(index).toMatch(/pendingGuides\.calendarHref/)
+  })
 })

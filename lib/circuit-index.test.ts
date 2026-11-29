@@ -3,6 +3,7 @@ import type { HubSeries } from "@/lib/circuit-hubs"
 import {
   circuitIndexEntries,
   circuitIndexHref,
+  circuitIndexPendingGuidesCopy,
   circuitIndexSeo,
   circuitIndexView
 } from "./circuit-index"
@@ -11,6 +12,11 @@ const F1: HubSeries = { slug: "f1", name: "Formula 1", sortOrder: 5 }
 const FE: HubSeries = { slug: "formula-e", name: "Formula E", sortOrder: 1 }
 const MOTOGP: HubSeries = { slug: "motogp", name: "MotoGP", sortOrder: 2 }
 const WEC: HubSeries = { slug: "wec", name: "WEC", sortOrder: 4 }
+const INDYCAR: HubSeries = {
+  slug: "indycar",
+  name: "IndyCar",
+  sortOrder: 3
+}
 
 function circuit(name: string) {
   return { id: name, name, location: "Town", country: "Country" }
@@ -101,6 +107,38 @@ describe("circuits index series filter", () => {
     expect(view.selected).toBeNull()
     expect(view.entries).toHaveLength(4)
   })
+
+  it("keeps a series chip when every hub for that series is hidden", () => {
+    const hidden = circuitIndexEntries(
+      [hub("Indianapolis Motor Speedway", INDYCAR)],
+      []
+    )
+    const allEntries = [...ENTRIES, ...hidden]
+    const view = circuitIndexView(ENTRIES, undefined, allEntries)
+    expect(view.filters.map(series => series.slug)).toEqual([
+      "f1",
+      "formula-e",
+      "motogp",
+      "indycar",
+      "wec"
+    ])
+    expect(names(view.entries)).toEqual(names(ENTRIES))
+  })
+
+  it("shows an empty list for a known series with no listed hubs", () => {
+    const hidden = circuitIndexEntries(
+      [hub("Indianapolis Motor Speedway", INDYCAR)],
+      []
+    )
+    const view = circuitIndexView(ENTRIES, "indycar", [...ENTRIES, ...hidden])
+    expect(view.selected).toEqual(INDYCAR)
+    expect(view.entries).toEqual([])
+    expect(
+      names(
+        circuitIndexView(ENTRIES, "motogp", [...ENTRIES, ...hidden]).entries
+      )
+    ).toEqual(["Sachsenring"])
+  })
 })
 
 describe("circuits index metadata", () => {
@@ -121,5 +159,30 @@ describe("circuits index metadata", () => {
     expect(circuitIndexSeo(circuitIndexView([])).description).toBe(
       "Circuit guides from PitLane Travel."
     )
+  })
+
+  it("keeps the series in the title when its listed hubs are empty", () => {
+    const hidden = circuitIndexEntries(
+      [hub("Indianapolis Motor Speedway", INDYCAR)],
+      []
+    )
+    expect(
+      circuitIndexSeo(
+        circuitIndexView(ENTRIES, "indycar", [...ENTRIES, ...hidden])
+      )
+    ).toEqual({
+      title: "IndyCar circuits | PitLane Travel",
+      description: "Circuit guides from PitLane Travel."
+    })
+  })
+})
+
+describe("pending circuit guides copy", () => {
+  it("names the series and points at its race calendar", () => {
+    expect(circuitIndexPendingGuidesCopy(INDYCAR)).toEqual({
+      message: "IndyCar circuit guides are being written.",
+      calendarHref: "/series/indycar",
+      calendarLabel: "See the IndyCar race calendar"
+    })
   })
 })
