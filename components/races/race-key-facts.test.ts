@@ -66,7 +66,7 @@ describe("RaceKeyFacts", () => {
     expect(html).toContain("Key facts")
     expect(html).toContain("Dates")
     expect(html).toContain("Circuit")
-    expect(html).toContain("On sale (checked 28 November 2026)")
+    expect(html).toContain("On sale (checked November 28, 2026)")
     expect(html).toContain("<a")
     expect(html).toContain('href="https://ticketing.formula1.com/bahrain/"')
     expect(html).toContain('target="_blank"')

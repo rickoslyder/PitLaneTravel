@@ -4,6 +4,8 @@ import { PlanByFanTypeList } from "@/components/guides/plan-by-fan-type"
 import { AtAGlanceTable } from "@/components/guides/at-a-glance-table"
 import { GuideVideoSlot } from "@/components/guides/guide-video-slot"
 import { AffiliateDisclosure } from "@/components/partners/affiliate-disclosure"
+import { FanReportBlock } from "@/components/fan-reports/fan-report-block"
+import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -117,11 +119,16 @@ export function RaceHubSubpageView({
           {partners.length > 0 && <AffiliateDisclosure partners={partners} />}
           {partners.length > 0 && (
             <ul className="mt-3 space-y-2 text-sm">
-              {(page.affiliateLinks ?? []).map(link => (
+              {(page.affiliateLinks ?? []).map((link, index) => (
                 <li key={link.href}>
-                  <a href={link.href} rel={AFFILIATE_LINK_REL}>
+                  <a
+                    href={link.href}
+                    rel={AFFILIATE_LINK_REL}
+                    aria-describedby={`affiliate-ad-${page.slug}-${index}`}
+                  >
                     {link.label}
-                  </a>
+                  </a>{" "}
+                  <AffiliateAdTag id={`affiliate-ad-${page.slug}-${index}`} />
                 </li>
               ))}
             </ul>
@@ -166,17 +173,22 @@ export function RaceHubSubpageView({
 
           {(page.fanTips ?? []).length > 0 && (
             <section className="mt-10" aria-labelledby="fan-tips-heading">
-              <h2
-                id="fan-tips-heading"
-                className="text-2xl font-semibold tracking-tight"
+              <FanReportBlock
+                heading={
+                  <h2
+                    id="fan-tips-heading"
+                    className="text-2xl font-semibold tracking-tight"
+                  >
+                    Fan tips
+                  </h2>
+                }
               >
-                Fan tips
-              </h2>
-              <ul className="mt-4 list-disc space-y-2 pl-5">
-                {(page.fanTips ?? []).map(tip => (
-                  <li key={tip}>{tip}</li>
-                ))}
-              </ul>
+                <ul className="list-disc space-y-2 pl-5">
+                  {(page.fanTips ?? []).map(tip => (
+                    <li key={tip}>{tip}</li>
+                  ))}
+                </ul>
+              </FanReportBlock>
             </section>
           )}
 

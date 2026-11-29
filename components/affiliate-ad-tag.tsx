@@ -1,14 +1,15 @@
 import { createElement } from "react"
 
 /**
- * Always-visible affiliate marker. Colors are chosen for 7:1 contrast on the
- * card surface: #575757 on white, #9C9C9C on the dark card (#0A0A0A).
+ * Always-visible affiliate marker: the word "Ad" on the same line as the
+ * link, 12/16 px semibold (the smallest type-scale step), muted text on the muted fill with a 1px border.
+ * Light: #5C574F on #F3EFE8 (6.25:1). Dark: #D4CDC3 on #2A2622 (10.1:1).
  */
 export const affiliateAdColors = {
-  light: "#575757",
-  dark: "#9C9C9C",
-  lightBackground: "#FFFFFF",
-  darkBackground: "#0A0A0A"
+  light: "#5c574f",
+  dark: "#d4cdc3",
+  lightBackground: "#f3efe8",
+  darkBackground: "#2a2622"
 } as const
 
 export function AffiliateAdTag({ id }: { id?: string }) {
@@ -16,8 +17,9 @@ export function AffiliateAdTag({ id }: { id?: string }) {
     "span",
     {
       id,
+      "data-affiliate-ad": "",
       className:
-        "shrink-0 text-xs font-medium leading-none text-[#575757] dark:text-[#9C9C9C]"
+        "bg-muted text-muted-foreground inline-block shrink-0 whitespace-nowrap rounded-sm border px-1 align-middle text-xs font-semibold leading-4"
     },
     "Ad",
     createElement("span", { className: "sr-only" }, " (affiliate link)")

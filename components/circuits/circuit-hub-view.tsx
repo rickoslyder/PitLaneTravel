@@ -5,6 +5,7 @@ import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { brand } from "@/config/brand"
 import { fanTipsStatusParts, type FanTipSlot } from "@/content/fan-tips"
+import { FanReportBlock } from "@/components/fan-reports/fan-report-block"
 import {
   buildCircuitHubJsonLd,
   CIRCUIT_HUB_SECTION_LABELS,
@@ -481,10 +482,9 @@ function GettingAround({ hub }: { hub: CircuitHub }) {
       ) : null}
       {hub.leaving ? (
         <Subsection id="leaving">
-          <p className="text-muted-foreground max-w-[70ch] text-sm">
-            Reports from fans at past Formula 1 events, not official timings.
-          </p>
-          <SlotBody slot={hub.leaving} />
+          <FanReportBlock>
+            <SlotBody slot={hub.leaving} />
+          </FanReportBlock>
         </Subsection>
       ) : null}
     </Section>
@@ -494,31 +494,33 @@ function GettingAround({ hub }: { hub: CircuitHub }) {
 function FanTips({ tips }: { tips: NonNullable<CircuitHub["fanTips"]> }) {
   return (
     <Section id="fan-tips">
-      <p className="max-w-[70ch]">
-        {fanTipsStatusParts(tips.box).map((part, index) => (
-          <Fragment key={index}>
-            {typeof part === "string" ? (
-              part.replace(/\s*\[L?\d+\]/g, "")
-            ) : (
-              <ExternalLink href={part.href}>{part.text}</ExternalLink>
-            )}
-          </Fragment>
-        ))}
-      </p>
-      {tips.box.leads.map(lead => (
-        <p key={lead} className="max-w-[70ch]">
-          {lead.replace(/\s*\[L?\d+\]/g, "")}
+      <FanReportBlock className="space-y-4">
+        <p className="max-w-[70ch]">
+          {fanTipsStatusParts(tips.box).map((part, index) => (
+            <Fragment key={index}>
+              {typeof part === "string" ? (
+                part.replace(/\s*\[L?\d+\]/g, "")
+              ) : (
+                <ExternalLink href={part.href}>{part.text}</ExternalLink>
+              )}
+            </Fragment>
+          ))}
         </p>
-      ))}
-      {tips.slots.map(slot => (
-        <div key={slot.id} className="space-y-3">
-          <h3 className="text-lg font-semibold">{slot.title}</h3>
-          <SlotBody slot={slot} />
-        </div>
-      ))}
-      <p className="text-muted-foreground max-w-[70ch] text-sm">
-        {tips.box.footer}
-      </p>
+        {tips.box.leads.map(lead => (
+          <p key={lead} className="max-w-[70ch]">
+            {lead.replace(/\s*\[L?\d+\]/g, "")}
+          </p>
+        ))}
+        {tips.slots.map(slot => (
+          <div key={slot.id} className="space-y-3">
+            <h3 className="text-lg font-semibold">{slot.title}</h3>
+            <SlotBody slot={slot} />
+          </div>
+        ))}
+        <p className="text-muted-foreground max-w-[70ch] text-sm">
+          {tips.box.footer}
+        </p>
+      </FanReportBlock>
     </Section>
   )
 }

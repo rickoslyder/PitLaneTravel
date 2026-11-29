@@ -4,7 +4,7 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import type { SeriesCalendarRace } from "@/lib/series-card-image"
 import { CalendarDays, MapPin } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { formatRaceCalendarDate } from "@/lib/race-datetime"
+import { formatRaceWeekendLabel } from "@/lib/race-datetime"
 import { raceHasFinished } from "@/lib/finished-race"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
 import { raceCardImage } from "@/lib/race-series-image"
@@ -51,11 +51,7 @@ export function RaceCard({
   imageSizes,
   listingState
 }: RaceCardProps) {
-  const raceDateLabel = formatRaceCalendarDate(
-    race.date,
-    undefined,
-    race.circuit?.timezone_id
-  )
+  const raceDateLabel = formatRaceWeekendLabel(race)
   const isCancelled = race.status === "cancelled"
   const finished = raceHasFinished(race, new Date())
   const cardListingState = isCancelled || finished ? undefined : listingState

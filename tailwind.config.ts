@@ -99,15 +99,19 @@ const config = {
         brand: {
           DEFAULT: "var(--brand)",
           foreground: "var(--brand-foreground)",
-          hover: "var(--brand-hover)"
+          hover: "var(--brand-hover)",
+          pressed: "var(--brand-pressed)",
+          tint: "var(--brand-tint)",
+          halo: "var(--brand-halo)"
         },
         copper: {
-          50: "#F8F1E9",
-          100: "#F3E6D8",
-          300: "#E0C3A0",
-          500: "#C9905F",
-          700: "#8B5A2E",
-          900: "#5C3A1C"
+          50: "#fbf4ec",
+          100: "#f5e9dc",
+          300: "#d9a273",
+          500: "#c9905f",
+          700: "#8b5a2e",
+          800: "#6f4522",
+          900: "#4a2f17"
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",

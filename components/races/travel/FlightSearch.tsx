@@ -206,13 +206,13 @@ export function FlightSearch({
                                     airportCode: airport.airportCode
                                   }
                                 )
-                                  ? ` (${displayDistanceKm(
+                                  ? ` · ${displayDistanceKm(
                                       airport.distanceFromCircuit,
                                       {
                                         id: airport.id,
                                         airportCode: airport.airportCode
                                       }
-                                    )})`
+                                    )}`
                                   : ""}
                               </div>
                               <div className="text-muted-foreground truncate text-xs">
@@ -265,8 +265,8 @@ export function FlightSearch({
                     }}
                     modifiersStyles={{
                       raceWeekend: {
-                        backgroundColor: "rgb(225, 6, 0, 0.1)",
-                        color: "rgb(225, 6, 0)",
+                        backgroundColor: "var(--brand-tint)",
+                        color: "var(--brand)",
                         fontWeight: "bold"
                       }
                     }}
@@ -308,8 +308,8 @@ export function FlightSearch({
                     }}
                     modifiersStyles={{
                       raceWeekend: {
-                        backgroundColor: "rgb(225, 6, 0, 0.1)",
-                        color: "rgb(225, 6, 0)",
+                        backgroundColor: "var(--brand-tint)",
+                        color: "var(--brand)",
                         fontWeight: "bold"
                       }
                     }}
