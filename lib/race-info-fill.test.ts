@@ -301,6 +301,10 @@ describe("buildRaceInfoFill", () => {
     expect(airports.find(card => card.title === "Leipzig/Halle")?.label).toBe(
       "Main airport"
     )
+    expect(airports.find(card => card.title === "Dresden")?.code).toBe("DRS")
+    expect(airports.find(card => card.title === "Leipzig/Halle")?.code).toBe(
+      "LEJ"
+    )
     for (const card of airports) {
       expect(card.label).not.toMatch(/\d/)
       expect(card.title).toBeTruthy()

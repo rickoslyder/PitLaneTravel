@@ -80,6 +80,8 @@ export type RaceInfoFillCard = {
   title?: string
   value?: string
   detail?: string
+  /** IATA code when the card is an airport and a code is already stored. */
+  code?: string
   href?: string
   external?: boolean
 }
@@ -317,12 +319,14 @@ function contentAirportCard(
   label: string
 ): RaceInfoFillCard {
   const airportName = clean(airport.name)
+  const code = airport.code?.trim()
   return {
     kind: "airport",
     label,
     title: airportName && airportName !== label ? airportName : undefined,
     value: clean(airport.distance) ?? undefined,
-    detail: clean(airport.note) ?? undefined
+    detail: clean(airport.note) ?? undefined,
+    code: code && /^[A-Z]{3}$/.test(code) ? code : undefined
   }
 }
 
@@ -437,12 +441,14 @@ function airportCard(
   const mode = clean(meta?.transferMode ?? null)
   const airportName = clean(airport.name)
   const detail = [transfer, mode].filter(Boolean).join(" · ") || undefined
+  const code = airport.airportCode?.trim()
   const card: RaceInfoFillCard = {
     kind: "airport",
     label,
     title: airportName && airportName !== label ? airportName : undefined,
     value: distance ?? undefined,
-    detail
+    detail,
+    code: code && /^[A-Z]{3}$/.test(code) ? code : undefined
   }
   const source = meta?.sourceUrl
     ? {

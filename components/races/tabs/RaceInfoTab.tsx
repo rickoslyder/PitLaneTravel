@@ -1,4 +1,15 @@
+import type { ReactNode } from "react"
 import Link from "next/link"
+import {
+  ArrowRight,
+  CalendarDays,
+  Flag,
+  Hotel,
+  Map as MapIcon,
+  Plane,
+  Route,
+  Ticket
+} from "lucide-react"
 import { RaceWithDetails } from "@/types/race"
 import { SelectRaceHistory } from "@/db/schema/race-history-schema"
 import {
@@ -17,10 +28,14 @@ import {
   raceInfoFillHasData,
   type RaceInfoFill,
   type RaceInfoFillCard,
+  type RaceInfoFillImage,
+  type RaceInfoFillLink,
   type RaceInfoFillOptions,
   type RaceInfoFillSection
 } from "@/lib/race-info-fill"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { raceKeyFacts } from "@/lib/race-key-facts"
+import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
+import { cn } from "@/lib/utils"
 import "@/styles/prose.css"
 
 interface RaceInfoTabProps {
@@ -75,83 +90,325 @@ export function raceInfoTabHasData(
   return hasLegacyContent || raceInfoFillHasData(fill)
 }
 
-function InfoFactCard({ card }: { card: RaceInfoFillCard }) {
-  const showTitle = Boolean(card.title && card.title !== card.label)
+function SectionHeading({
+  id,
+  icon: Icon,
+  children
+}: {
+  id?: string
+  icon?: typeof Plane
+  children: ReactNode
+}) {
   return (
-    <Card data-info-card={card.kind} className="shadow-none">
-      <CardHeader className="space-y-1 p-4 pb-2">
-        <p className="text-muted-foreground text-sm font-medium">
-          {card.label}
-        </p>
-        {showTitle ? (
-          <CardTitle className="text-lg font-semibold leading-snug tracking-tight">
-            {card.title}
-          </CardTitle>
-        ) : null}
-      </CardHeader>
-      <CardContent className="p-4 pt-0">
-        {card.value ? (
-          <p className="text-xl font-semibold tracking-tight">{card.value}</p>
-        ) : null}
-        {card.detail ? (
-          <p className="text-muted-foreground mt-1 text-sm">{card.detail}</p>
-        ) : null}
-        {card.href && card.href.startsWith("https://") ? (
-          <p className="mt-2 text-sm">
-            <a
-              href={card.href}
-              className="underline underline-offset-4"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Official source
-            </a>
-          </p>
-        ) : null}
-      </CardContent>
-    </Card>
+    <h2
+      id={id}
+      className={cn("text-h2 font-semibold", Icon && "flex items-center gap-2")}
+    >
+      {Icon ? (
+        <span className="bg-copper-100 text-copper-900 flex size-9 shrink-0 items-center justify-center rounded-full">
+          <Icon className="size-5" aria-hidden="true" />
+        </span>
+      ) : null}
+      {children}
+    </h2>
   )
 }
 
-function InfoFillSection({ section }: { section: RaceInfoFillSection }) {
+function GlanceTile({
+  label,
+  value,
+  detail,
+  icon: Icon
+}: {
+  label: string
+  value: string
+  detail?: ReactNode
+  icon: typeof Plane
+}) {
   return (
-    <section data-info-section={section.id} className="space-y-3">
-      <h2 className="text-h2 font-bold">{section.title}</h2>
-      {section.image ? (
-        <figure data-info-image="" className="min-w-0">
-          {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP with its own srcset */}
-          <img
-            src={section.image.src}
-            srcSet={section.image.srcSet}
-            sizes="(min-width: 768px) 640px, 100vw"
-            width={section.image.width}
-            height={section.image.height}
-            alt={section.image.alt}
-            loading="lazy"
-            decoding="async"
-            className="h-auto w-full rounded-lg"
-          />
-          {section.image.credit ? (
-            <figcaption className="text-muted-foreground text-small break-words pt-1">
-              {section.image.sourcePageUrl ? (
-                <a
-                  href={section.image.sourcePageUrl}
-                  className="underline underline-offset-4"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {section.image.credit}
-                </a>
-              ) : (
-                section.image.credit
-              )}
-            </figcaption>
-          ) : null}
-        </figure>
+    <div className="border-border bg-card rounded-lg border p-3">
+      <dt className="text-muted-foreground text-small flex items-center gap-1.5 font-semibold uppercase tracking-wider">
+        <Icon
+          className="text-copper-700 size-3.5 shrink-0"
+          aria-hidden="true"
+        />
+        {label}
+      </dt>
+      <dd className="mt-1 font-semibold leading-snug">{value}</dd>
+      {detail ? (
+        <dd className="text-muted-foreground text-small">{detail}</dd>
       ) : null}
-      {section.cards.length > 0 ? (
+    </div>
+  )
+}
+
+function OfficialLink({ link }: { link: RaceInfoFillLink }) {
+  const className =
+    "text-copper-700 hover:text-copper-900 font-medium underline underline-offset-2"
+  if (link.external) {
+    return (
+      <a
+        href={link.href}
+        className={className}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {link.label}
+      </a>
+    )
+  }
+  return (
+    <Link href={link.href} className={className}>
+      {link.label}
+    </Link>
+  )
+}
+
+function InfoImage({ image }: { image: RaceInfoFillImage }) {
+  return (
+    <figure
+      data-info-image=""
+      className="border-border bg-card min-w-0 overflow-hidden rounded-lg border"
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP with its own srcset */}
+      <img
+        src={image.src}
+        srcSet={image.srcSet}
+        sizes="(min-width: 1024px) 520px, 100vw"
+        width={image.width}
+        height={image.height}
+        alt={image.alt}
+        loading="lazy"
+        decoding="async"
+        className="h-auto w-full"
+      />
+      {image.credit ? (
+        <figcaption className="text-muted-foreground text-small border-border break-words border-t px-3 py-2">
+          {image.sourcePageUrl ? (
+            <a
+              href={image.sourcePageUrl}
+              className="underline underline-offset-2"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {image.credit}
+            </a>
+          ) : (
+            image.credit
+          )}
+        </figcaption>
+      ) : null}
+    </figure>
+  )
+}
+
+function AirportFactRow({ card }: { card: RaceInfoFillCard }) {
+  const name = card.title ?? card.label
+  return (
+    <li data-info-card={card.kind} className="flex gap-3 py-3">
+      {card.code ? (
+        <span className="border-copper-700/40 bg-copper-50 text-copper-900 text-small flex h-11 w-14 shrink-0 items-center justify-center rounded-md border font-mono font-bold tracking-wide">
+          {card.code}
+        </span>
+      ) : null}
+      <div className="min-w-0 flex-1">
+        <p className="font-semibold">{name}</p>
+        <dl className="text-small mt-0.5 flex flex-wrap gap-x-4 gap-y-1">
+          {card.label && card.label !== name ? (
+            <div>
+              <dt className="sr-only">Airport role</dt>
+              <dd className="text-muted-foreground">{card.label}</dd>
+            </div>
+          ) : null}
+          {card.value ? (
+            <div>
+              <dt className="sr-only">Distance</dt>
+              <dd>{card.value}</dd>
+            </div>
+          ) : null}
+        </dl>
+        {card.detail ? (
+          <p className="text-small mt-1">{card.detail}</p>
+        ) : !card.value ? (
+          <p className="text-muted-foreground text-small mt-1">
+            {TRAVEL_HUB_UI.journeyTimeNotListed}
+          </p>
+        ) : null}
+      </div>
+    </li>
+  )
+}
+
+function InfoFactCard({ card }: { card: RaceInfoFillCard }) {
+  const showTitle = Boolean(card.title && card.title !== card.label)
+  return (
+    <article
+      data-info-card={card.kind}
+      className="border-border bg-card rounded-lg border p-4"
+    >
+      <p className="text-muted-foreground text-small font-semibold uppercase tracking-wider">
+        {card.label}
+      </p>
+      {showTitle ? (
+        <p className="mt-1 font-semibold leading-snug">{card.title}</p>
+      ) : null}
+      {card.value ? (
+        <p
+          className={cn(
+            "leading-snug",
+            showTitle
+              ? "text-small text-muted-foreground mt-1"
+              : "mt-1 font-semibold"
+          )}
+        >
+          {card.value}
+        </p>
+      ) : null}
+      {card.detail ? (
+        <p className="text-muted-foreground text-small mt-1">{card.detail}</p>
+      ) : null}
+      {card.href && card.href.startsWith("https://") ? (
+        <p className="text-small mt-2">
+          <a
+            href={card.href}
+            className="text-copper-700 underline underline-offset-2"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Official source
+          </a>
+        </p>
+      ) : null}
+    </article>
+  )
+}
+
+function LinkList({ links }: { links: RaceInfoFillLink[] }) {
+  if (links.length === 0) return null
+  return (
+    <ul className="text-small space-y-1">
+      {links.map(link => (
+        <li key={link.href}>
+          <OfficialLink link={link} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+function SessionsTable({ section }: { section: RaceInfoFillSection }) {
+  if (section.sessions.length === 0) return null
+  return (
+    <div className="border-border overflow-x-auto rounded-lg border">
+      <table className="text-small w-full text-left">
+        <thead>
+          <tr className="text-muted-foreground border-b">
+            <th className="px-4 py-2 font-medium">Session</th>
+            <th className="px-4 py-2 font-medium">Local time</th>
+            <th className="px-4 py-2 font-medium">Source</th>
+          </tr>
+        </thead>
+        <tbody>
+          {section.sessions.map(session => (
+            <tr
+              key={`${session.name}:${session.time}`}
+              data-session-status={session.status ?? "scheduled"}
+              className="border-b last:border-0"
+            >
+              <td className="px-4 py-2 font-medium">
+                {session.name}
+                {session.status ? (
+                  <span className="text-muted-foreground text-small ml-2 font-semibold uppercase tracking-wide">
+                    {session.status}
+                  </span>
+                ) : null}
+              </td>
+              <td className="px-4 py-2">{session.time}</td>
+              <td className="px-4 py-2">
+                {session.sourceUrl?.startsWith("https://") ? (
+                  <a
+                    href={session.sourceUrl}
+                    className="text-copper-700 underline underline-offset-2"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Official source
+                  </a>
+                ) : null}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+const SECTION_ICONS: Partial<
+  Record<RaceInfoFillSection["id"] | "getting-around", typeof Plane>
+> = {
+  "getting-there": Plane,
+  "where-to-stay": Hotel,
+  weekend: CalendarDays,
+  "how-it-went": Flag,
+  guides: MapIcon,
+  "circuit-summary": MapIcon,
+  "getting-around": Route
+}
+
+function InfoFillBody({
+  section,
+  cards,
+  showImage = true
+}: {
+  section: RaceInfoFillSection
+  cards?: RaceInfoFillCard[]
+  showImage?: boolean
+}) {
+  const visibleCards = cards ?? section.cards
+  const airportCards = visibleCards.filter(card => card.kind === "airport")
+  const otherCards = visibleCards.filter(card => card.kind !== "airport")
+  const useAirportList = airportCards.length > 0
+
+  return (
+    <>
+      {showImage && section.image && !useAirportList ? (
+        <InfoImage image={section.image} />
+      ) : null}
+      {section.paragraphs.map(paragraph => (
+        <p key={paragraph} className="text-base">
+          {paragraph}
+        </p>
+      ))}
+      {useAirportList ? (
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
+          <div>
+            {otherCards.length > 0 ? (
+              <div className="mb-3 grid gap-3 sm:grid-cols-2">
+                {otherCards.map((card, index) => (
+                  <InfoFactCard
+                    key={`${card.kind}:${card.label}:${card.title ?? card.value ?? index}`}
+                    card={card}
+                  />
+                ))}
+              </div>
+            ) : null}
+            <ul className="divide-border divide-y">
+              {airportCards.map((card, index) => (
+                <AirportFactRow
+                  key={`${card.kind}:${card.label}:${card.title ?? card.value ?? index}`}
+                  card={card}
+                />
+              ))}
+            </ul>
+          </div>
+          {showImage && section.image ? (
+            <InfoImage image={section.image} />
+          ) : null}
+        </div>
+      ) : otherCards.length > 0 ? (
         <div className="grid gap-3 sm:grid-cols-2">
-          {section.cards.map((card, index) => (
+          {otherCards.map((card, index) => (
             <InfoFactCard
               key={`${card.kind}:${card.label}:${card.title ?? card.value ?? index}`}
               card={card}
@@ -159,88 +416,199 @@ function InfoFillSection({ section }: { section: RaceInfoFillSection }) {
           ))}
         </div>
       ) : null}
-      {section.paragraphs.map(paragraph => (
-        <p key={paragraph} className="text-base">
-          {paragraph}
-        </p>
-      ))}
       {section.facts.length > 0 ? (
-        <dl className="grid gap-2 sm:grid-cols-2">
+        <dl className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
           {section.facts.map(fact => (
-            <div key={`${fact.term}:${fact.text}`}>
-              <dt className="text-muted-foreground text-sm">{fact.term}</dt>
-              <dd className="text-base">{fact.text}</dd>
+            <div
+              key={`${fact.term}:${fact.text}`}
+              className="border-border bg-card rounded-lg border p-3"
+            >
+              <dt className="text-muted-foreground text-small font-semibold uppercase tracking-wider">
+                {fact.term}
+              </dt>
+              <dd className="mt-1 font-semibold leading-snug">{fact.text}</dd>
             </div>
           ))}
         </dl>
       ) : null}
-      {section.sessions.length > 0 ? (
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="text-muted-foreground border-b">
-                <th className="py-2 pr-4 font-medium">Session</th>
-                <th className="py-2 pr-4 font-medium">Local time</th>
-                <th className="py-2 font-medium">Source</th>
-              </tr>
-            </thead>
-            <tbody>
-              {section.sessions.map(session => (
-                <tr
-                  key={`${session.name}:${session.time}`}
-                  data-session-status={session.status ?? "scheduled"}
-                  className="border-b last:border-0"
-                >
-                  <td className="py-2 pr-4 font-medium">
-                    {session.name}
-                    {session.status ? (
-                      <span className="text-muted-foreground ml-2 text-xs font-semibold uppercase tracking-wide">
-                        {session.status}
-                      </span>
-                    ) : null}
-                  </td>
-                  <td className="py-2 pr-4">{session.time}</td>
-                  <td className="py-2">
-                    {session.sourceUrl?.startsWith("https://") ? (
-                      <a
-                        href={session.sourceUrl}
-                        className="underline underline-offset-4"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Official source
-                      </a>
-                    ) : null}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : null}
-      {section.links.length > 0 ? (
-        <ul className="space-y-1">
-          {section.links.map(link => (
-            <li key={link.href}>
-              {link.external ? (
-                <a
-                  href={link.href}
-                  className="underline underline-offset-4"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <Link href={link.href} className="underline underline-offset-4">
-                  {link.label}
-                </Link>
-              )}
-            </li>
-          ))}
-        </ul>
-      ) : null}
+      <SessionsTable section={section} />
+      <LinkList links={section.links} />
+    </>
+  )
+}
+
+function InfoFillSection({
+  section,
+  cards,
+  showImage = true,
+  headingId,
+  heading,
+  icon
+}: {
+  section: RaceInfoFillSection
+  cards?: RaceInfoFillCard[]
+  showImage?: boolean
+  headingId?: string
+  heading?: string
+  icon?: typeof Plane
+}) {
+  const Icon = icon ?? SECTION_ICONS[section.id]
+  return (
+    <section
+      data-info-section={section.id}
+      id={
+        section.id === "getting-there" || section.id === "where-to-stay"
+          ? section.id
+          : undefined
+      }
+      aria-labelledby={headingId}
+      className={cn(
+        "border-border space-y-4 border-t pt-8",
+        (section.id === "getting-there" || section.id === "where-to-stay") &&
+          "scroll-mt-race"
+      )}
+    >
+      <SectionHeading id={headingId} icon={Icon}>
+        {heading ?? section.title}
+      </SectionHeading>
+      <InfoFillBody section={section} cards={cards} showImage={showImage} />
     </section>
+  )
+}
+
+function CircuitGuideLink({ link }: { link: RaceInfoFillLink }) {
+  return (
+    <section className="border-border border-t pt-8">
+      {link.external ? (
+        <a
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="border-border bg-card hover:border-foreground flex items-center gap-3 rounded-lg border p-4"
+        >
+          <span className="bg-copper-100 text-copper-900 flex size-11 shrink-0 items-center justify-center rounded-full">
+            <MapIcon className="size-5" aria-hidden="true" />
+          </span>
+          <span>
+            <span className="text-muted-foreground text-small block">
+              Full circuit guide
+            </span>
+            <span className="font-semibold">{link.label}</span>
+          </span>
+          <ArrowRight className="ml-auto size-4 shrink-0" aria-hidden="true" />
+        </a>
+      ) : (
+        <Link
+          href={link.href}
+          className="border-border bg-card hover:border-foreground flex items-center gap-3 rounded-lg border p-4"
+        >
+          <span className="bg-copper-100 text-copper-900 flex size-11 shrink-0 items-center justify-center rounded-full">
+            <MapIcon className="size-5" aria-hidden="true" />
+          </span>
+          <span>
+            <span className="text-muted-foreground text-small block">
+              Full circuit guide
+            </span>
+            <span className="font-semibold">{link.label}</span>
+          </span>
+          <ArrowRight className="ml-auto size-4 shrink-0" aria-hidden="true" />
+        </Link>
+      )}
+    </section>
+  )
+}
+
+function GlanceGrid({
+  race,
+  fill
+}: {
+  race: RaceWithDetails
+  fill: RaceInfoFill
+}) {
+  const facts = race.date ? raceKeyFacts(race, new Date()) : null
+  const getting = fill.sections.find(section => section.id === "getting-there")
+  const nearest =
+    getting?.cards.find(card => card.label === "Nearest airport") ??
+    getting?.cards.find(card => card.kind === "airport")
+  const tiles: ReactNode[] = []
+
+  if (facts?.dates) {
+    tiles.push(
+      <GlanceTile
+        key="dates"
+        label="Dates"
+        value={facts.dates}
+        icon={CalendarDays}
+      />
+    )
+  }
+  if (facts?.circuit) {
+    tiles.push(
+      <GlanceTile
+        key="circuit"
+        label="Circuit"
+        value={facts.circuit}
+        detail={facts.location ?? undefined}
+        icon={Flag}
+      />
+    )
+  }
+  if (facts?.finished) {
+    tiles.push(
+      <GlanceTile
+        key="tickets"
+        label="Tickets"
+        value="This race has finished."
+        icon={Ticket}
+      />
+    )
+  } else if (facts?.ticket) {
+    tiles.push(
+      <GlanceTile
+        key="tickets"
+        label="Tickets"
+        value={facts.ticket.label}
+        detail={
+          <>
+            {facts.ticket.checkedOnLabel}
+            {" · "}
+            <a
+              href={facts.ticket.sellerUrl}
+              className="text-copper-700 underline underline-offset-2"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {facts.ticket.sellerName}
+            </a>
+          </>
+        }
+        icon={Ticket}
+      />
+    )
+  }
+  if (nearest) {
+    tiles.push(
+      <GlanceTile
+        key="airport"
+        label="Nearest airport"
+        value={
+          nearest.title
+            ? nearest.code
+              ? `${nearest.title} (${nearest.code})`
+              : nearest.title
+            : nearest.label
+        }
+        detail={nearest.value}
+        icon={Plane}
+      />
+    )
+  }
+
+  if (tiles.length === 0) return null
+  return (
+    <dl className="mt-4 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
+      {tiles}
+    </dl>
   )
 }
 
@@ -267,29 +635,45 @@ export function RaceInfoTab({
   })
   const fillById = (id: RaceInfoFillSection["id"]) =>
     fill.sections.find(section => section.id === id)
-  const later = (
-    [
-      "getting-there",
-      "where-to-stay",
-      "weekend",
-      "how-it-went",
-      "guides"
-    ] as const
-  )
-    .map(fillById)
-    .filter((section): section is RaceInfoFillSection => Boolean(section))
+
+  const gettingThere = fillById("getting-there")
+  const whereToStay = fillById("where-to-stay")
+  const weekend = fillById("weekend")
+  const howItWent = fillById("how-it-went")
+  const guides = fillById("guides")
+  const circuitSummary = fillById("circuit-summary")
+
+  const gettingAirportsAndCity = gettingThere
+    ? gettingThere.cards.filter(card => card.kind !== "transit")
+    : []
+  const transitCards = gettingThere
+    ? gettingThere.cards.filter(card => card.kind === "transit")
+    : []
+
+  const circuitGuide =
+    guides?.links.find(link => /circuit guide/i.test(link.label)) ??
+    gettingThere?.links.find(link => /circuit guide/i.test(link.label)) ??
+    null
+  const remainingGuideLinks = guides
+    ? guides.links.filter(link => link.href !== circuitGuide?.href)
+    : []
+  const gettingLinks = gettingThere
+    ? gettingThere.links.filter(link => link.href !== circuitGuide?.href)
+    : []
 
   return (
     <div
-      className="space-y-6 overflow-hidden sm:space-y-8"
+      className="space-y-0 overflow-hidden"
       data-info-sections={fill.sections.map(section => section.id).join(",")}
     >
-      <div className="prose prose-base prose-gray dark:prose-invert max-w-none">
-        {description && (
-          <>
-            <h2 className="text-h2 font-bold">About the Race</h2>
-            <div className="-mx-4 px-4 sm:mx-0 sm:px-0">
-              <div className="text-base">
+      <div className="space-y-10">
+        {description || race.date || race.circuit?.name ? (
+          <section aria-labelledby="about" className="scroll-mt-race">
+            <h2 id="about" className="text-h2 font-semibold">
+              About the Race
+            </h2>
+            {description ? (
+              <div className="mt-3">
                 <ReactMarkdown
                   className="prose-p:break-words prose-base prose-gray dark:prose-invert max-w-measure"
                   remarkPlugins={[remarkGfm]}
@@ -298,59 +682,87 @@ export function RaceInfoTab({
                   {description}
                 </ReactMarkdown>
               </div>
-            </div>
-          </>
-        )}
-
-        {fillById("circuit-summary") ? (
-          <div className="not-prose -mx-4 px-4 sm:mx-0 sm:px-0">
-            <InfoFillSection section={fillById("circuit-summary")!} />
-          </div>
+            ) : null}
+            <GlanceGrid race={race} fill={fill} />
+          </section>
         ) : null}
 
-        {showCircuit && race.circuit && (
-          <>
-            <h2 className="text-h2 mt-8 font-bold">Circuit Information</h2>
-            <div className="not-prose -mx-4 px-4 sm:mx-0 sm:px-0">
-              <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
-                <TrackOverview circuit={race.circuit} />
-                <LapRecord race={race} />
-              </div>
+        {gettingThere ? (
+          <InfoFillSection
+            section={{ ...gettingThere, links: gettingLinks }}
+            cards={gettingAirportsAndCity}
+            headingId="getting-there-h"
+          />
+        ) : null}
+
+        {whereToStay ? (
+          <InfoFillSection section={whereToStay} headingId="where-to-stay-h" />
+        ) : null}
+
+        {transitCards.length > 0 && gettingThere ? (
+          <section
+            id="getting-around"
+            data-info-section="getting-around"
+            aria-labelledby="getting-around-h"
+            className="border-border scroll-mt-race space-y-4 border-t pt-8"
+          >
+            <SectionHeading id="getting-around-h" icon={Route}>
+              Getting around on race weekend
+            </SectionHeading>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {transitCards.map((card, index) => (
+                <InfoFactCard
+                  key={`${card.kind}:${card.label}:${card.title ?? card.value ?? index}`}
+                  card={card}
+                />
+              ))}
             </div>
-          </>
+          </section>
+        ) : null}
+
+        {weekend ? <InfoFillSection section={weekend} /> : null}
+
+        {circuitSummary ? <InfoFillSection section={circuitSummary} /> : null}
+
+        {showCircuit && race.circuit && (
+          <section className="border-border space-y-4 border-t pt-8">
+            <h2 className="text-h2 font-semibold">Circuit Information</h2>
+            <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
+              <TrackOverview circuit={race.circuit} />
+              <LapRecord race={race} />
+            </div>
+          </section>
         )}
 
         {trackMapUrl && (
-          <>
-            <h2 className="text-h2 mt-8 font-bold">Track Map</h2>
-            <div className="not-prose -mx-4 sm:mx-0">
-              <TrackMap
-                trackMapUrl={trackMapUrl}
-                name={race.circuit?.name || race.name}
-              />
-            </div>
-          </>
+          <section className="border-border space-y-4 border-t pt-8">
+            <h2 className="text-h2 font-semibold">Track Map</h2>
+            <TrackMap
+              trackMapUrl={trackMapUrl}
+              name={race.circuit?.name || race.name}
+            />
+          </section>
         )}
 
         {history && (
-          <>
-            <h2 className="text-h2 mt-8 font-bold">Circuit History</h2>
-            <div className="not-prose -mx-4 sm:mx-0">
-              <CircuitHistory
-                history={history}
-                raceId={race.id}
-                raceSlug={race.slug || undefined}
-              />
-            </div>
-          </>
+          <section className="border-border space-y-4 border-t pt-8">
+            <h2 className="text-h2 font-semibold">Circuit History</h2>
+            <CircuitHistory
+              history={history}
+              raceId={race.id}
+              raceSlug={race.slug || undefined}
+            />
+          </section>
         )}
 
-        {later.length > 0 ? (
-          <div className="not-prose -mx-4 mt-8 space-y-8 px-4 sm:mx-0 sm:px-0">
-            {later.map(section => (
-              <InfoFillSection key={section.id} section={section} />
-            ))}
-          </div>
+        {howItWent ? <InfoFillSection section={howItWent} /> : null}
+
+        {circuitGuide ? <CircuitGuideLink link={circuitGuide} /> : null}
+
+        {remainingGuideLinks.length > 0 ? (
+          <InfoFillSection
+            section={{ ...guides!, links: remainingGuideLinks }}
+          />
         ) : null}
       </div>
     </div>

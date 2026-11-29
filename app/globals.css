@@ -324,6 +324,12 @@ footer a,
       var(--site-header-height) + var(--finder-toolbar-height) + 0.75rem
     );
   }
+
+  .scroll-mt-race {
+    scroll-margin-top: calc(
+      var(--site-header-height) + var(--race-tab-bar-height, 3.5rem) + 0.75rem
+    );
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
