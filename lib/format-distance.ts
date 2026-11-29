@@ -72,26 +72,36 @@ const KM_FIGURE =
 /**
  * Adds miles after every "N km" or "N–M km" in text that is already worded
  * for display, e.g. "about 15–20 km" becomes "about 15–20 km (9–12 mi)".
- * A figure that already carries miles in brackets is left alone, as are
- * speeds ("km/h"). Race names such as "Qatar 1812 km" are not distances, so
+ * A figure that already carries miles in brackets is left alone, as is a km
+ * figure that is the bracketed conversion of miles-first copy, and speeds
+ * ("km/h"). Running text through twice changes nothing. Race names such as "Qatar 1812 km" are not distances, so
  * only pass distance text in.
  */
+/** Text just before a km figure that is itself the conversion of a miles figure. */
+const AFTER_MILES = /\b(?:mi|miles?)\s*\(\s*(?:about\s+)?$/i
+
 export function withMiles(
   text: string,
   style: DistanceUnitStyle = "short"
 ): string {
-  return text.replace(KM_FIGURE, (match, about, first, dash, second) => {
-    const lead = about ?? ""
-    const a = Number(first)
-    if (!Number.isFinite(a) || a <= 0) return match
-    if (second == null) {
-      return `${lead}${first} km (${milesLabel(a, style, Boolean(about))})`
+  return text.replace(
+    KM_FIGURE,
+    (match, about, first, dash, second, offset) => {
+      // Miles-first copy ("about 14 miles (23 km)") is already converted.
+      const before = text.slice(0, offset as number)
+      if (AFTER_MILES.test(before)) return match
+      const lead = about ?? ""
+      const a = Number(first)
+      if (!Number.isFinite(a) || a <= 0) return match
+      if (second == null) {
+        return `${lead}${first} km (${milesLabel(a, style, Boolean(about))})`
+      }
+      const b = Number(second)
+      if (!Number.isFinite(b) || b <= 0) return match
+      const sep = "\u2013"
+      const unit =
+        style === "short" ? "mi" : kmToMiles(b) === 1 ? "mile" : "miles"
+      return `${lead}${first}${sep}${second} km (${kmToMiles(a)}${sep}${kmToMiles(b)} ${unit})`
     }
-    const b = Number(second)
-    if (!Number.isFinite(b) || b <= 0) return match
-    const sep = "\u2013"
-    const unit =
-      style === "short" ? "mi" : kmToMiles(b) === 1 ? "mile" : "miles"
-    return `${lead}${first}${sep}${second} km (${kmToMiles(a)}${sep}${kmToMiles(b)} ${unit})`
-  })
+  )
 }

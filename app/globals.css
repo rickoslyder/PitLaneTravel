@@ -66,6 +66,8 @@ Global styles for the app.
     --brand-pressed: #4a2f17;
     --brand-tint: #fbf4ec;
     --brand-halo: #f5e9dc;
+    /* Copper as text or a small fill: copper-700 on light, copper-300 on dark. */
+    --brand-text: #8b5a2e;
     /* Status: on-sale, on-sale-soon, informational. Text-safe on paper. */
     --success: 142 55% 26%;
     --success-foreground: 40 37.5% 96.9%;
@@ -119,6 +121,7 @@ Global styles for the app.
     --brand-pressed: #f5e9dc;
     --brand-tint: #2a2622;
     --brand-halo: #4a2f17;
+    --brand-text: #d9a273;
     --success: 142 45% 55%;
     --success-foreground: 30 11.1% 7.1%;
     --warning: 38 80% 60%;

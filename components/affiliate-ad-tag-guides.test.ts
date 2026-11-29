@@ -19,7 +19,7 @@ describe("Ad tag on guide affiliate links", () => {
       })
     )
     expect(html).toMatch(
-      /href="https:\/\/omio\.sjv\.io\/jR09OP"[^>]*>Omio<\/a> <span[^>]*>Ad<span class="sr-only"> \(affiliate link\)<\/span><\/span>/
+      /href="https:\/\/omio\.sjv\.io\/jR09OP"[^>]*>Omio<\/a>\u00a0<span[^>]*>Ad<span class="sr-only"> \(affiliate link\)<\/span><\/span>/
     )
     expect(html.match(/>Ad<span/g)?.length).toBe(1)
     expect(html).not.toContain("/go/")
@@ -39,9 +39,9 @@ describe("Ad tag on guide affiliate links", () => {
       'Set up an eSIM from <a href="https://airalo.pxf.io/PzEM6e" rel="sponsored nofollow">Airalo</a> before you fly. Team kit: the <a href="https://f1.pxf.io/5kEv72" rel="sponsored nofollow">F1 Store</a>. See [the official app](https://www.yasmarinacircuit.com/).'
     const html = renderToStaticMarkup(createElement(RaceHubArticle, { source }))
     expect(html).toMatch(
-      /href="https:\/\/airalo\.pxf\.io\/PzEM6e"[^>]*>Airalo<\/a> <span[^>]*data-affiliate-ad[^>]*>Ad<span class="sr-only"> \(affiliate link\)<\/span><\/span>/
+      /href="https:\/\/airalo\.pxf\.io\/PzEM6e"[^>]*>Airalo<\/a>\u00a0<span[^>]*data-affiliate-ad[^>]*>Ad<span class="sr-only"> \(affiliate link\)<\/span><\/span>/
     )
-    expect(html).toMatch(/>F1 Store<\/a> <span[^>]*data-affiliate-ad/)
+    expect(html).toMatch(/>F1 Store<\/a>\u00a0<span[^>]*data-affiliate-ad/)
     expect(html.match(/data-affiliate-ad/g)?.length).toBe(2)
   })
 

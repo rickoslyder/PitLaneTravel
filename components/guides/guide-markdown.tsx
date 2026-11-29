@@ -126,7 +126,9 @@ function markdownComponents(
           <>
             <a href={href} target="_blank" rel={rel}>
               {children}
-            </a>{" "}
+            </a>
+            {/* No-break space: the tag never wraps away from its link. */}
+            {"\u00a0"}
             <AffiliateAdTag />
           </>
         )

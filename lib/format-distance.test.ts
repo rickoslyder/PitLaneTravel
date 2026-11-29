@@ -78,3 +78,27 @@ describe("withMiles", () => {
     expect(withMiles("29 km (18 mi)")).toBe("29 km (18 mi)")
   })
 })
+
+describe("withMiles never double-converts", () => {
+  it("leaves miles-first rows and bracketed conversions alone", () => {
+    const miFirst = "about 14 miles (23 km)"
+    expect(withMiles(miFirst)).toBe(miFirst)
+    expect(withMiles(miFirst, "long")).toBe(miFirst)
+    expect(withMiles("14 mi (about 23 km)")).toBe("14 mi (about 23 km)")
+    expect(withMiles("about 23 km (14 miles)", "long")).toBe(
+      "about 23 km (14 miles)"
+    )
+    expect(withMiles("29 km (18 mi)")).toBe("29 km (18 mi)")
+  })
+
+  it("is idempotent", () => {
+    for (const text of [
+      "about 15–20 km from the city",
+      "the 1.1km back straight",
+      "Barber is about 14 miles (23 km) from the airport"
+    ]) {
+      const once = withMiles(text, "long")
+      expect(withMiles(once, "long")).toBe(once)
+    }
+  })
+})

@@ -38,7 +38,7 @@ function renderInline(text: string): ReactNode[] {
           </a>
         )
         if (rel) {
-          nodes.push(" ", <AffiliateAdTag key={`${key}-ad`} />)
+          nodes.push("\u00a0", <AffiliateAdTag key={`${key}-ad`} />)
         }
       }
     }

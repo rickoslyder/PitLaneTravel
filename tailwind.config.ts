@@ -102,7 +102,8 @@ const config = {
           hover: "var(--brand-hover)",
           pressed: "var(--brand-pressed)",
           tint: "var(--brand-tint)",
-          halo: "var(--brand-halo)"
+          halo: "var(--brand-halo)",
+          text: "var(--brand-text)"
         },
         copper: {
           50: "#fbf4ec",

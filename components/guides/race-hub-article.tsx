@@ -79,7 +79,9 @@ export function RaceHubArticle({
           <>
             <a href={href} rel={AFFILIATE_LINK_REL}>
               {children}
-            </a>{" "}
+            </a>
+            {/* No-break space: the tag never wraps away from its link. */}
+            {"\u00a0"}
             <AffiliateAdTag />
           </>
         )

@@ -127,7 +127,9 @@ export function RaceHubSubpageView({
                     aria-describedby={`affiliate-ad-${page.slug}-${index}`}
                   >
                     {link.label}
-                  </a>{" "}
+                  </a>
+                  {/* No-break space: the tag never wraps away from its link. */}
+                  {"\u00a0"}
                   <AffiliateAdTag id={`affiliate-ad-${page.slug}-${index}`} />
                 </li>
               ))}
