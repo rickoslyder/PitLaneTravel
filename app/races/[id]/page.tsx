@@ -205,7 +205,7 @@ export default async function RacePage({
       <RaceHeroIsland
         race={raceRow}
         ticketListings={publicTicketListingState({
-          hasListings,
+          hasListings: hasTicketListings,
           slug: raceRow.slug
         })}
       />
@@ -362,7 +362,7 @@ async function RaceDetailsLoaded({
       history={historyResult.isSuccess ? historyResult.data : undefined}
       coverage={coverage}
       ticketListings={publicTicketListingState({
-        hasListings,
+        hasListings: hasTicketListings,
         slug: raceRow.slug
       })}
       grandstandHref={
