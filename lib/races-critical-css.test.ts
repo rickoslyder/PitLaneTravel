@@ -7,8 +7,10 @@ import {
 } from "@/lib/races-critical-classes"
 import { racesCriticalCss } from "@/lib/races-critical-css"
 import { buildRacesCriticalCss } from "@/lib/races-critical-css-build"
-import { racesCriticalUnblockScript } from "@/lib/races-critical-unblock"
-import { racesDeferredStylesheetNoscriptHtml } from "@/lib/races-deferred-stylesheets"
+import {
+  racesDeferredStylesheetNoscriptHtml,
+  promoteRacesDeferredStylesheets
+} from "@/lib/races-deferred-stylesheets"
 
 const root = process.cwd()
 
@@ -65,16 +67,9 @@ describe("races critical css", () => {
   })
 
   it("defers stylesheets on /races only and does not turn inlineCss back on", () => {
-    const unblock = racesCriticalUnblockScript()
-    expect(unblock).toContain('path!=="/races"')
-    expect(unblock).toContain('link.media="all"')
-    expect(unblock).toContain("setTimeout(enable,0)")
-    expect(unblock).toContain("link[data-races-defer]")
-    expect(unblock).toContain('data-races-defer")===null')
-    expect(unblock).not.toContain("MutationObserver")
-    expect(unblock).not.toContain("DOMContentLoaded")
     expect(read("next.config.mjs")).not.toContain("inlineCss: true")
-    expect(read("app/layout.tsx")).toContain("races-critical-css-unblock")
+    expect(read("app/layout.tsx")).not.toContain("races-critical-css-unblock")
+    expect(read("app/layout.tsx")).not.toContain("racesCriticalUnblockScript")
     expect(read("app/layout.tsx")).not.toContain("globals.css")
     expect(read("app/layout.tsx")).not.toContain("global-styles")
     expect(read("app/(marketing)/layout.tsx")).toContain("global-styles")
@@ -88,8 +83,12 @@ describe("races critical css", () => {
     expect(read("app/layout.tsx")).not.toContain("<noscript")
     expect(read("app/layout.tsx")).toContain("<head>")
     expect(read("components/races/races-critical-css.tsx")).toContain(
+      "promoteRacesDeferredStylesheets"
+    )
+    expect(read("lib/races-deferred-stylesheets.ts")).toContain(
       'media = "print"'
     )
+    expect(read("lib/races-deferred-stylesheets.ts")).toContain('media = "all"')
     expect(read("components/races/races-critical-css.tsx")).not.toContain(
       "dangerouslySetInnerHTML"
     )
@@ -192,21 +191,30 @@ describe("races critical css", () => {
       }
     }
 
-    const document = {
-      querySelectorAll(sel: string) {
-        if (sel === "link[data-races-defer]") return [defer]
-        return []
+    const created: unknown[] = []
+    const doc = {
+      head: {
+        querySelectorAll(sel: string) {
+          if (sel === "link[data-races-defer]") return [defer]
+          return []
+        },
+        appendChild(node: unknown) {
+          created.push(node)
+          return node
+        }
+      },
+      createElement(tag: string) {
+        throw new Error(`should not create ${tag} when a defer link exists`)
       }
     }
 
-    const script = racesCriticalUnblockScript()
-    const run = new Function("location", "document", script)
     vi.useFakeTimers()
-    run({ pathname: "/races" }, document)
+    promoteRacesDeferredStylesheets(doc as unknown as Document)
     expect(defer.getAttribute("data-races-armed")).toBe("1")
     vi.runAllTimers()
     expect(defer.media).toBe("all")
     vi.useRealTimers()
+    expect(created).toEqual([])
     expect(precedence.media).toBe("")
     expect(precedence.getAttribute("data-races-armed")).toBeNull()
     expect(precedence.listeners.load).toBeUndefined()

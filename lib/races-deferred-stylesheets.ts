@@ -26,3 +26,47 @@ export function racesDeferredStylesheetNoscriptHtml(href: string): string {
   }
   return `<link rel="stylesheet" href="${href}">`
 }
+
+function armDeferredStylesheet(link: HTMLLinkElement): void {
+  if (link.getAttribute("data-races-defer") === null) return
+  if (link.getAttribute("data-races-armed") === "1") return
+  link.setAttribute("data-races-armed", "1")
+  const enable = () => {
+    link.media = "all"
+  }
+  link.addEventListener("load", () => {
+    setTimeout(enable, 0)
+  })
+  if (link.sheet) setTimeout(enable, 0)
+}
+
+/**
+ * Promote deferred /races stylesheets after hydration. The links are
+ * rendered with media=print in the document head so the first paint
+ * stays unblocked; flipping media before React hydrates them was a
+ * text/HTML mismatch.
+ *
+ * Also attaches any missing hrefs, which covers client navigation
+ * onto /races from a page that did not emit these links.
+ */
+export function promoteRacesDeferredStylesheets(
+  doc: Document = document
+): void {
+  const head = doc.head
+  const pending = new Set(racesDeferredStylesheetHrefs())
+  for (const node of head.querySelectorAll("link[data-races-defer]")) {
+    const link = node as HTMLLinkElement
+    const href = link.getAttribute("href")
+    if (href) pending.delete(href)
+    armDeferredStylesheet(link)
+  }
+  for (const href of pending) {
+    const link = doc.createElement("link")
+    link.rel = "stylesheet"
+    link.href = href
+    link.media = "print"
+    link.setAttribute("data-races-defer", "")
+    head.appendChild(link)
+    armDeferredStylesheet(link)
+  }
+}

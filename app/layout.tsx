@@ -20,7 +20,6 @@ import { cn } from "@/lib/utils"
 import { brand, brandCopy } from "@/config/brand"
 import { getPackagesAvailability } from "@/lib/packages-availability"
 import { DEFAULT_OG_IMAGE_URL, SITE_ORIGIN } from "@/lib/site-metadata"
-import { racesCriticalUnblockScript } from "@/lib/races-critical-unblock"
 import { racesCriticalCss } from "@/lib/races-critical-css"
 import { racesInlineFontCss } from "@/lib/races-critical-font"
 import {
@@ -177,14 +176,6 @@ export default async function RootLayout({
                 data-races-defer=""
               />
             ))}
-            {deferRacesCss ? (
-              <script
-                id="races-critical-css-unblock"
-                dangerouslySetInnerHTML={{
-                  __html: racesCriticalUnblockScript()
-                }}
-              />
-            ) : null}
           </head>
         ) : null}
         <body
