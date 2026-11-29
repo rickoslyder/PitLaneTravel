@@ -1,6 +1,9 @@
 import { Metadata } from "next"
 import Link from "next/link"
 import { Card } from "@/components/ui/card"
+import { PageContainer, PageIntro } from "@/components/design/page-intro"
+import { SiteBreadcrumb } from "@/components/site-breadcrumb"
+import { homeCrumb } from "@/lib/breadcrumbs"
 import { SERIES } from "@/config/series"
 
 export const metadata: Metadata = {
@@ -13,15 +16,16 @@ export default function SeriesIndexPage() {
   const series = [...SERIES].sort((a, b) => a.sortOrder - b.sortOrder)
 
   return (
-    <div className="mx-auto w-full max-w-screen-xl px-4 py-10 sm:px-6">
-      <h1 className="text-foreground text-3xl font-bold tracking-tight sm:text-4xl">
-        Racing series
-      </h1>
-      <p className="text-muted-foreground mt-3 max-w-2xl">
-        Travel and ticket guides for every racing series we cover.
-      </p>
+    <PageContainer className="pb-section">
+      <SiteBreadcrumb
+        items={[homeCrumb, { name: "Racing series", path: "/series" }]}
+      />
+      <PageIntro
+        title="Racing series"
+        lede="Travel and ticket guides for every racing series we cover."
+      />
 
-      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-2 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {series.map(entry => (
           <Card key={entry.slug} className="flex flex-col p-6">
             <div className="flex items-center gap-3">
@@ -49,6 +53,6 @@ export default function SeriesIndexPage() {
           </Card>
         ))}
       </div>
-    </div>
+    </PageContainer>
   )
 }
