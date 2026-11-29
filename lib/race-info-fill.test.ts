@@ -170,7 +170,7 @@ describe("buildRaceInfoFill", () => {
     ).toBe(true)
   })
 
-  it("falls back to the nearest city and the circuit hub when there are no travel notes", () => {
+  it("names the city without promising travel notes on a stub hub", () => {
     const fill = buildRaceInfoFill(
       race({
         circuit_hub_path: "/circuits/streets-of-markham",
@@ -185,14 +185,45 @@ describe("buildRaceInfoFill", () => {
       })
     )
     const getting = fill.sections.find(s => s.id === "getting-there")!
-    expect(getting.paragraphs.join(" ")).toMatch(/Markham/)
-    expect(getting.links).toContainEqual({
-      label: "Streets of Markham circuit guide",
-      href: "/circuits/streets-of-markham"
-    })
+    expect(getting.paragraphs).toEqual(["This race is in Markham, Canada."])
+    expect(getting.paragraphs.join(" ")).not.toMatch(
+      /in our data|travel notes|circuit guide/
+    )
+    expect(getting.links).toEqual([])
     const stay = fill.sections.find(s => s.id === "where-to-stay")!
-    expect(stay.paragraphs.join(" ")).toMatch(/Markham/)
-    expect(stay.links[0].href).toBe("/circuits/streets-of-markham")
+    expect(stay.paragraphs).toEqual(["This race is in Markham, Canada."])
+    expect(stay.paragraphs.join(" ")).not.toMatch(/in our data|venue notes/)
+    expect(stay.links).toEqual([])
+    expect(JSON.stringify(fill)).not.toMatch(/in our data/)
+  })
+
+  it("uses the airport name as the fact label and puts the distance in the value only", () => {
+    const fill = buildRaceInfoFill(
+      race({
+        circuit_hub_path: "/circuits/sachsenring",
+        circuit: {
+          ...race().circuit!,
+          name: "Sachsenring",
+          location: "Hohenstein-Ernstthal",
+          country: "Germany",
+          locations: [],
+          transport_info: []
+        }
+      })
+    )
+    const getting = fill.sections.find(s => s.id === "getting-there")!
+    const airportFacts = getting.facts.filter(fact =>
+      /from the circuit/.test(fact.text)
+    )
+    expect(airportFacts.length).toBeGreaterThan(0)
+    for (const fact of airportFacts) {
+      expect(fact.term).not.toMatch(/\d/)
+      expect(
+        fact.term === "Nearest airport" || /airport/i.test(fact.term)
+      ).toBe(true)
+      expect(fact.text).toMatch(/from the circuit/)
+      expect(fact.text).not.toContain(fact.term)
+    }
   })
 
   it("uses stored session times when they exist, and otherwise only the weekend dates", () => {
@@ -200,8 +231,9 @@ describe("buildRaceInfoFill", () => {
     const weekend = datesOnly.sections.find(s => s.id === "weekend")!
     expect(weekend.paragraphs.join(" ")).toMatch(/race weekend is/)
     expect(weekend.paragraphs.join(" ")).toMatch(
-      /Session times have not been published/
+      /Session times are not listed yet/
     )
+    expect(weekend.paragraphs.join(" ")).not.toMatch(/in our data/)
     expect(weekend.sessions).toEqual([])
 
     const withTimes = buildRaceInfoFill(race(), {
@@ -216,7 +248,9 @@ describe("buildRaceInfoFill", () => {
     expect(listed.sessions).toHaveLength(1)
     expect(listed.sessions[0].name).toBe("Qualifying")
     expect(listed.sessions[0].time).toMatch(/Jul/)
-    expect(listed.paragraphs.join(" ")).toMatch(/stored schedule/)
+    expect(listed.paragraphs.join(" ")).toMatch(
+      /Session times are listed below/
+    )
   })
 
   it("ignores placeholder session labels that are not real times", () => {
@@ -293,6 +327,9 @@ describe("buildRaceInfoFill", () => {
       "utf8"
     )
     expect(source).not.toMatch(/infoBySlug|RACE_INFO_MAP|berlin-e-prix-2026/)
+    expect(source).not.toMatch(
+      /in our data|have not been published in our data/
+    )
     expect(source).not.toContain("110th-running-of-the-indianapolis-500")
   })
 

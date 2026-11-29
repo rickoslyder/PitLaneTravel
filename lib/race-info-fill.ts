@@ -5,6 +5,7 @@ import {
   displayDistanceKm,
   displayTransferTime
 } from "@/lib/airport-transfer"
+import { circuitHubHasGettingThere } from "@/lib/circuit-hub-data"
 import { raceHasFinished } from "@/lib/finished-race"
 import { lapRecordForRace } from "@/lib/lap-record"
 import { guideSlugForRace } from "@/lib/race-guide-links"
@@ -221,13 +222,14 @@ function airportFact(
     displayTransferTime(meta?.transferTime ?? null)
   const mode = clean(meta?.transferMode ?? null)
   const facts: RaceInfoFillFact[] = []
-  const intro = distance
-    ? `${airport.name}, ${distance} from the circuit`
-    : airport.name
-  facts.push({
-    term: distance || (airport.airportCode ? "Nearest airport" : "Airport"),
-    text: intro
-  })
+  const airportName = clean(airport.name)
+  const term = airportName || "Nearest airport"
+  const text = distance
+    ? `${distance} from the circuit`
+    : airportName && term !== airportName
+      ? airportName
+      : clean(airport.airportCode) || "Nearest airport"
+  facts.push({ term, text })
   if (transfer) facts.push({ term: "Transfer time", text: transfer })
   if (mode) facts.push({ term: "How to get there", text: mode })
   const source = meta?.sourceUrl
@@ -457,13 +459,25 @@ export function buildRaceInfoFill(
     .map(block => block.source)
     .filter((link): link is RaceInfoFillLink => link !== null)
   const hasGettingNotes = gettingFacts.length > 0
+  const hubHasTravel = Boolean(
+    circuit?.id &&
+      circuit.name &&
+      circuitHubHasGettingThere({
+        circuit: { id: circuit.id, name: circuit.name },
+        locations: circuit.locations ?? [],
+        transport: (circuit.transport_info ?? []) as TransportInfoRow[],
+        series: race.series?.slug ? [{ slug: race.series.slug }] : []
+      })
+  )
+  const cityLine =
+    place.city || place.place
+      ? `This race is in ${place.place ?? place.city}.`
+      : null
   const gettingFallback = !hasGettingNotes
     ? [
-        place.city || place.place
-          ? `The nearest city in our data is ${place.city ?? place.place}.`
-          : null,
-        airports.length === 0 && hubLink
-          ? `See the circuit guide for travel notes when they are published.`
+        cityLine,
+        hubHasTravel && hubLink && hubName
+          ? `Travel notes are on the ${hubName} page.`
           : null
       ].filter((line): line is string => Boolean(line))
     : []
@@ -472,25 +486,13 @@ export function buildRaceInfoFill(
     facts: gettingFacts,
     links: [
       ...gettingSources,
-      ...(!hasGettingNotes && hubLink ? [hubLink] : [])
+      ...(!hasGettingNotes && hubHasTravel && hubLink ? [hubLink] : [])
     ]
   })
 
-  const stayNotes: string[] = []
-  // Circuit hubs have no where-to-stay section today. Use the city and hub only.
-  if (place.city || place.place) {
-    stayNotes.push(
-      `The nearest city in our data is ${place.city ?? place.place}.`
-    )
-  }
-  if (hubLink) {
-    stayNotes.push(
-      "See the circuit guide for venue notes, and the guides below when a stay guide applies to this series."
-    )
-  }
   const whereToStay = section("where-to-stay", "Where to stay", {
-    paragraphs: stayNotes,
-    links: hubLink ? [hubLink] : []
+    paragraphs: cityLine ? [cityLine] : [],
+    links: []
   })
 
   const dates = race.date
@@ -508,14 +510,15 @@ export function buildRaceInfoFill(
       time: sessionTimeText(session, circuit?.timezone_id)
     }))
     .filter(session => session.time)
-  const weekendParagraphs = dates
+  const weekendLead = dates
+    ? race.weekend_start && race.weekend_end
+      ? `The race weekend is ${dates}.`
+      : `The race is on ${dates}.`
+    : ""
+  const weekendParagraphs = weekendLead
     ? knownSessions.length > 0
-      ? [
-          `The race weekend is ${dates}. Session times below are from the stored schedule.`
-        ]
-      : [
-          `The race weekend is ${dates}. Session times have not been published in our data.`
-        ]
+      ? [`${weekendLead} Session times are listed below.`]
+      : [`${weekendLead} Session times are not listed yet.`]
     : []
   const weekend = section("weekend", "The race weekend", {
     paragraphs: weekendParagraphs,
