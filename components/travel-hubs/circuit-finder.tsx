@@ -232,10 +232,7 @@ export function CircuitFinder({
                 className="border-border bg-card absolute inset-x-0 top-12 z-40 max-h-80 overflow-auto rounded-md border py-1 shadow-lg"
               >
                 {pickerOptions.length === 0 ? (
-                  <li
-                    className="text-muted-foreground text-small px-3 py-2"
-                    aria-disabled="true"
-                  >
+                  <li className="text-muted-foreground text-small px-3 py-2">
                     {TRAVEL_HUB_UI.noPickerMatches(query.trim())}
                   </li>
                 ) : (

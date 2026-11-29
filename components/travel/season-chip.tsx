@@ -1,5 +1,7 @@
-import type { SeasonChip as SeasonChipKind } from "@/lib/travel-hub-circuits"
-import { seasonChipLabel } from "@/lib/travel-hub-circuits"
+import {
+  seasonChipLabel,
+  type SeasonChip as SeasonChipKind
+} from "@/lib/travel-hub-season"
 import { cn } from "@/lib/utils"
 
 export function SeasonChip({
