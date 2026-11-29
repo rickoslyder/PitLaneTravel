@@ -209,7 +209,10 @@ test.describe("race hero CTAs", () => {
     const response = await page.goto("/races")
     expect(response?.ok()).toBeTruthy()
     await expect(
-      page.getByRole("heading", { name: "Race Calendar", exact: true })
+      page.getByRole("heading", {
+        name: "Motorsport Race Calendar",
+        exact: true
+      })
     ).toBeVisible()
     await expectNoForbiddenCopy(page)
   })

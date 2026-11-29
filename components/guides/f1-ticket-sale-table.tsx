@@ -1,6 +1,15 @@
 import type { ReactNode } from "react"
 import type { F1TicketSaleRow } from "@/data/guides/f1-2027-ticket-sales"
 import { guideAffiliateRel } from "@/lib/guide-links"
+import "@/styles/guide-tracker.css"
+
+const COLUMNS = [
+  "Race (2027)",
+  "On-sale date (local / UK)",
+  "Official seller",
+  "Status",
+  "Source + checked"
+] as const
 
 function renderInline(text: string): ReactNode[] {
   const pattern = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g
@@ -42,24 +51,22 @@ export function F1TicketSaleTable({
 }) {
   return (
     <div className="my-6 overflow-x-auto">
-      <table>
+      <table className="guide-tracker w-full max-w-full">
         <thead>
           <tr>
-            <th>Race (2027)</th>
-            <th>On-sale date (local / UK)</th>
-            <th>Official seller</th>
-            <th>Status</th>
-            <th>Source + checked</th>
+            {COLUMNS.map(column => (
+              <th key={column}>{column}</th>
+            ))}
           </tr>
         </thead>
         <tbody>
           {rows.map(row => (
             <tr key={row.race}>
-              <td>{row.race}</td>
-              <td>{renderInline(row.onSaleDate)}</td>
-              <td>{row.seller}</td>
-              <td>{renderInline(row.status)}</td>
-              <td>{renderInline(row.source)}</td>
+              <td data-label={COLUMNS[0]}>{row.race}</td>
+              <td data-label={COLUMNS[1]}>{renderInline(row.onSaleDate)}</td>
+              <td data-label={COLUMNS[2]}>{row.seller}</td>
+              <td data-label={COLUMNS[3]}>{renderInline(row.status)}</td>
+              <td data-label={COLUMNS[4]}>{renderInline(row.source)}</td>
             </tr>
           ))}
         </tbody>

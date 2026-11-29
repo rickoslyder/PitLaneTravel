@@ -6,6 +6,7 @@ import type { Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { guideAffiliateRel } from "@/lib/guide-links"
 import "@/styles/prose.css"
+import "@/styles/guide-tracker.css"
 
 type HastNode = {
   type: string
@@ -118,77 +119,6 @@ function markdownComponents(fitWideTables: boolean): Components {
   }
 }
 
-const TRACKER_TABLE_STYLE = `
-table.guide-tracker:has(tr > th:nth-child(6):last-child) {
-  width: 100%;
-  max-width: 100%;
-  table-layout: fixed;
-}
-table.guide-tracker:has(tr > th:nth-child(6):last-child) th,
-table.guide-tracker:has(tr > th:nth-child(6):last-child) td,
-table.guide-tracker:has(tr > th:nth-child(6):last-child) a {
-  overflow-wrap: break-word;
-  word-break: normal;
-  white-space: normal;
-  vertical-align: top;
-  -webkit-hyphens: auto;
-  hyphens: auto;
-}
-@media (max-width: 639px) {
-  table.guide-tracker:has(tr > th:nth-child(6):last-child),
-  table.guide-tracker:has(tr > th:nth-child(6):last-child) tbody,
-  table.guide-tracker:has(tr > th:nth-child(6):last-child) tr,
-  table.guide-tracker:has(tr > th:nth-child(6):last-child) td {
-    display: block;
-    width: 100% !important;
-  }
-  table.guide-tracker:has(tr > th:nth-child(6):last-child) thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-  table.guide-tracker:has(tr > th:nth-child(6):last-child) tr {
-    padding-block: 0.75rem;
-    border-bottom: 1px solid hsl(var(--border));
-  }
-  table.guide-tracker:has(tr > th:nth-child(6):last-child) td {
-    display: grid;
-    grid-template-columns: 7.5rem 1fr;
-    gap: 0.75rem;
-    padding: 0.125rem 0 !important;
-  }
-  table.guide-tracker:has(tr > th:nth-child(6):last-child) td::before {
-    content: attr(data-label);
-    font-weight: 600;
-  }
-  table.guide-tracker:has(tr > th:nth-child(6):last-child) td:first-child {
-    font-weight: 600;
-  }
-}
-table.guide-tracker:has(tr > th:nth-child(6):last-child) th,
-table.guide-tracker:has(tr > th:nth-child(6):last-child) td {
-  overflow: hidden;
-  padding-inline: 0.25rem;
-}
-table.guide-tracker:has(tr > th:nth-child(6):last-child) th:first-child,
-table.guide-tracker:has(tr > th:nth-child(6):last-child) td:first-child {
-  padding-inline-start: 0;
-}
-table.guide-tracker:has(tr > th:nth-child(6):last-child) th:last-child,
-table.guide-tracker:has(tr > th:nth-child(6):last-child) td:last-child {
-  padding-inline-end: 0;
-}
-table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(1) { width: 20%; }
-table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(2) { width: 13%; }
-table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(3) { width: 14%; }
-table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(4) { width: 20%; }
-table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(5) { width: 21%; }
-table.guide-tracker:has(tr > th:nth-child(6):last-child) tr > :nth-child(6) { width: 12%; }
-`
-
 export function GuideMarkdown({
   source,
   fitWideTables = false
@@ -198,7 +128,6 @@ export function GuideMarkdown({
 }) {
   return (
     <div className="prose prose-neutral dark:prose-invert prose-headings:scroll-mt-24 prose-p:leading-relaxed prose-a:font-medium max-w-none">
-      {fitWideTables ? <style>{TRACKER_TABLE_STYLE}</style> : null}
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={fitWideTables ? [rehypeTableCellLabels] : []}

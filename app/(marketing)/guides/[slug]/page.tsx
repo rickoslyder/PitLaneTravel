@@ -138,7 +138,10 @@ function renderGuideChunk(source: string, slug: string): ReactNode {
   return (
     <GuideMarkdown
       source={source}
-      fitWideTables={slug === "2027-ticket-on-sale-dates-motogp-wec-formula-e"}
+      fitWideTables={
+        slug === "2027-ticket-on-sale-dates-motogp-wec-formula-e" ||
+        slug === "wec-2027-launch-week"
+      }
     />
   )
 }
@@ -305,7 +308,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
 
       {guide.relatedRaces.length > 0 && (
         <aside className="mt-12 border-t pt-8">
-          <h2 className="text-lg font-semibold">Race pages</h2>
+          <h3 className="text-h3 font-semibold">Race pages</h3>
           <ul className="mt-4 space-y-2">
             {guide.relatedRaces.map(raceSlug => (
               <li key={raceSlug}>
