@@ -1,3 +1,4 @@
+import Link from "next/link"
 import { RaceWithDetails } from "@/types/race"
 import { SelectRaceHistory } from "@/db/schema/race-history-schema"
 import {
@@ -11,39 +12,147 @@ import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { withGreatBritainEPrixAlias } from "@/config/formula-e-london"
+import {
+  buildRaceInfoFill,
+  raceInfoFillHasData,
+  type RaceInfoFill,
+  type RaceInfoFillOptions,
+  type RaceInfoFillSection
+} from "@/lib/race-info-fill"
 import "@/styles/prose.css"
 
 interface RaceInfoTabProps {
   race: RaceWithDetails
   history?: SelectRaceHistory
+  /** Official session times, when known. Placeholder day labels are ignored. */
+  sessions?: RaceInfoFillOptions["sessions"]
+  /** A result for this race only. Omitted when none is stored. */
+  result?: RaceInfoFillOptions["result"]
 }
 
-export function raceInfoTabHasData(
+export function raceInfoContent(
   race: RaceWithDetails,
-  history?: SelectRaceHistory
-): boolean {
+  history?: SelectRaceHistory,
+  options: RaceInfoFillOptions = {}
+): {
+  hasLegacyContent: boolean
+  fill: RaceInfoFill
+} {
   const description = withGreatBritainEPrixAlias(
     race.slug,
     race.description?.trim()
   )
-  return Boolean(
+  const hasLegacyContent = Boolean(
     description ||
       trackOverviewHasData(race.circuit?.details) ||
       lapRecordHasData(race) ||
       race.circuit?.track_map_url ||
       history
   )
+  const fill = buildRaceInfoFill(race, {
+    omitCircuitStats:
+      trackOverviewHasData(race.circuit?.details) || lapRecordHasData(race),
+    sessions: options.sessions,
+    result: options.result
+  })
+  return { hasLegacyContent, fill }
 }
 
-export function RaceInfoTab({ race, history }: RaceInfoTabProps) {
+export function raceInfoTabHasData(
+  race: RaceWithDetails,
+  history?: SelectRaceHistory,
+  options: RaceInfoFillOptions = {}
+): boolean {
+  const { hasLegacyContent, fill } = raceInfoContent(race, history, options)
+  return hasLegacyContent || raceInfoFillHasData(fill)
+}
+
+function InfoFillSection({ section }: { section: RaceInfoFillSection }) {
+  return (
+    <section data-info-section={section.id} className="space-y-3">
+      <h2 className="text-h2 font-bold">{section.title}</h2>
+      {section.paragraphs.map(paragraph => (
+        <p key={paragraph} className="text-base">
+          {paragraph}
+        </p>
+      ))}
+      {section.facts.length > 0 ? (
+        <dl className="grid gap-2 sm:grid-cols-2">
+          {section.facts.map(fact => (
+            <div key={`${fact.term}:${fact.text}`}>
+              <dt className="text-muted-foreground text-sm">{fact.term}</dt>
+              <dd className="text-base">{fact.text}</dd>
+            </div>
+          ))}
+        </dl>
+      ) : null}
+      {section.sessions.length > 0 ? (
+        <ul className="space-y-1">
+          {section.sessions.map(session => (
+            <li key={`${session.name}:${session.time}`}>
+              <span className="font-medium">{session.name}</span>
+              <span className="text-muted-foreground"> — {session.time}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {section.links.length > 0 ? (
+        <ul className="space-y-1">
+          {section.links.map(link => (
+            <li key={link.href}>
+              {link.external ? (
+                <a
+                  href={link.href}
+                  className="underline underline-offset-4"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <Link href={link.href} className="underline underline-offset-4">
+                  {link.label}
+                </Link>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </section>
+  )
+}
+
+export function RaceInfoTab({
+  race,
+  history,
+  sessions,
+  result
+}: RaceInfoTabProps) {
   const baseDescription = race.description?.trim()
   const description = withGreatBritainEPrixAlias(race.slug, baseDescription)
   const showCircuit =
     trackOverviewHasData(race.circuit?.details) || lapRecordHasData(race)
   const trackMapUrl = race.circuit?.track_map_url
+  const { fill } = raceInfoContent(race, history, { sessions, result })
+  const fillById = (id: RaceInfoFillSection["id"]) =>
+    fill.sections.find(section => section.id === id)
+  const later = (
+    [
+      "getting-there",
+      "where-to-stay",
+      "weekend",
+      "how-it-went",
+      "guides"
+    ] as const
+  )
+    .map(fillById)
+    .filter((section): section is RaceInfoFillSection => Boolean(section))
 
   return (
-    <div className="space-y-6 overflow-hidden sm:space-y-8">
+    <div
+      className="space-y-6 overflow-hidden sm:space-y-8"
+      data-info-sections={fill.sections.map(section => section.id).join(",")}
+    >
       <div className="prose prose-base prose-gray dark:prose-invert max-w-none">
         {description && (
           <>
@@ -61,6 +170,12 @@ export function RaceInfoTab({ race, history }: RaceInfoTabProps) {
             </div>
           </>
         )}
+
+        {fillById("circuit-summary") ? (
+          <div className="not-prose -mx-4 px-4 sm:mx-0 sm:px-0">
+            <InfoFillSection section={fillById("circuit-summary")!} />
+          </div>
+        ) : null}
 
         {showCircuit && race.circuit && (
           <>
@@ -98,6 +213,14 @@ export function RaceInfoTab({ race, history }: RaceInfoTabProps) {
             </div>
           </>
         )}
+
+        {later.length > 0 ? (
+          <div className="not-prose -mx-4 mt-8 space-y-8 px-4 sm:mx-0 sm:px-0">
+            {later.map(section => (
+              <InfoFillSection key={section.id} section={section} />
+            ))}
+          </div>
+        ) : null}
       </div>
     </div>
   )

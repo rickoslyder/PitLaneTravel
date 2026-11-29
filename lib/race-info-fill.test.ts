@@ -1,0 +1,314 @@
+import { readFileSync } from "node:fs"
+import path from "node:path"
+import { describe, expect, it } from "vitest"
+import {
+  buildRaceInfoFill,
+  raceInfoFillHasData,
+  raceInfoFillSectionIds
+} from "./race-info-fill"
+import type { RaceWithDetails } from "@/types/race"
+
+function race(partial: Partial<RaceWithDetails> = {}): RaceWithDetails {
+  return {
+    id: "race-1",
+    name: "Berlin E-Prix 2026 Race 1",
+    slug: "berlin-e-prix-2026-race-1-formula-e-2026",
+    date: "2026-07-11T12:00:00.000Z",
+    weekend_start: "2026-07-11T00:00:00.000Z",
+    weekend_end: "2026-07-12T00:00:00.000Z",
+    season: 2026,
+    status: "completed",
+    description: null,
+    circuit_hub_path: "/circuits/tempelhof-airport-street-circuit",
+    series: {
+      id: "s-fe",
+      name: "Formula E",
+      short_name: "FE",
+      slug: "formula-e",
+      event_noun: "E-Prix",
+      accent_color: null
+    },
+    circuit: {
+      id: "c-berlin",
+      name: "Tempelhof Airport Street Circuit",
+      location: "Berlin",
+      country: "Germany",
+      latitude: 0,
+      longitude: 0,
+      image_url: null,
+      track_map_url: null,
+      openf1_key: null,
+      openf1_short_name: null,
+      created_at: "",
+      updated_at: "",
+      timezone_id: "Europe/Berlin",
+      timezone_name: "Europe/Berlin",
+      website_url: null,
+      details: undefined,
+      locations: [],
+      transport_info: []
+    },
+    supporting_series: [],
+    ...partial
+  } as RaceWithDetails
+}
+
+describe("buildRaceInfoFill", () => {
+  it("builds a circuit summary from location and the hub path, without inventing layout or a result", () => {
+    const fill = buildRaceInfoFill(race())
+    const summary = fill.sections.find(
+      section => section.id === "circuit-summary"
+    )
+    expect(summary?.paragraphs[0]).toBe(
+      "Tempelhof Airport Street Circuit is in Berlin, Germany."
+    )
+    expect(summary?.facts.map(fact => fact.term)).not.toContain("Length")
+    expect(summary?.facts.map(fact => fact.term)).not.toContain("Layout")
+    expect(summary?.facts.map(fact => fact.term)).not.toContain("Lap record")
+    expect(summary?.links).toContainEqual({
+      label: "Tempelhof Airport Street Circuit circuit guide",
+      href: "/circuits/tempelhof-airport-street-circuit"
+    })
+    expect(raceInfoFillSectionIds(fill)).not.toContain("how-it-went")
+    expect(
+      fill.sections.find(section => section.id === "how-it-went")
+    ).toBeUndefined()
+  })
+
+  it("includes length, corners and a lap record only when those values are in the data", () => {
+    const fill = buildRaceInfoFill(
+      race({
+        series: {
+          id: "s-f1",
+          name: "Formula 1",
+          short_name: "F1",
+          slug: "f1",
+          event_noun: "Grand Prix",
+          accent_color: null
+        },
+        circuit: {
+          ...race().circuit!,
+          name: "Yas Marina Circuit",
+          location: "Abu Dhabi",
+          country: "United Arab Emirates",
+          details: {
+            id: "d1",
+            circuit_id: "c1",
+            length: 5.281,
+            corners: 16,
+            drs_zones: 2,
+            lap_record_time: "1:25.637",
+            lap_record_year: 2024,
+            lap_record_driver: "Kevin Magnussen",
+            created_at: "",
+            updated_at: ""
+          }
+        }
+      })
+    )
+    const facts = fill.sections.find(s => s.id === "circuit-summary")!.facts
+    expect(facts).toContainEqual({ term: "Length", text: "5.281 km" })
+    expect(facts).toContainEqual({ term: "Layout", text: "16 corners" })
+    expect(facts).toContainEqual({ term: "DRS zones", text: "2" })
+    expect(facts.some(fact => fact.term === "Lap record")).toBe(true)
+  })
+
+  it("omits circuit stats when the page already shows them", () => {
+    const fill = buildRaceInfoFill(
+      race({
+        circuit: {
+          ...race().circuit!,
+          details: {
+            id: "d1",
+            circuit_id: "c1",
+            length: 5.281,
+            corners: 16,
+            drs_zones: 2,
+            lap_record_time: null,
+            lap_record_year: null,
+            lap_record_driver: null,
+            created_at: "",
+            updated_at: ""
+          }
+        }
+      }),
+      { omitCircuitStats: true }
+    )
+    const terms = fill.sections
+      .find(section => section.id === "circuit-summary")!
+      .facts.map(fact => fact.term)
+    expect(terms).not.toContain("Length")
+    expect(terms).not.toContain("Layout")
+    expect(terms).not.toContain("DRS zones")
+  })
+
+  it("uses official airport notes when they are already in the airport data", () => {
+    const fill = buildRaceInfoFill(
+      race({
+        circuit_hub_path: "/circuits/sachsenring",
+        circuit: {
+          ...race().circuit!,
+          name: "Sachsenring",
+          location: "Hohenstein-Ernstthal",
+          country: "Germany",
+          locations: [],
+          transport_info: []
+        }
+      })
+    )
+    const getting = fill.sections.find(s => s.id === "getting-there")!
+    expect(getting.facts.length).toBeGreaterThan(0)
+    expect(
+      getting.facts.some(fact =>
+        /Airport|km|Transfer/.test(fact.term + fact.text)
+      )
+    ).toBe(true)
+    expect(
+      getting.links.some(
+        link => link.external && link.href.startsWith("https://")
+      )
+    ).toBe(true)
+  })
+
+  it("falls back to the nearest city and the circuit hub when there are no travel notes", () => {
+    const fill = buildRaceInfoFill(
+      race({
+        circuit_hub_path: "/circuits/streets-of-markham",
+        circuit: {
+          ...race().circuit!,
+          name: "Streets of Markham",
+          location: "Markham",
+          country: "Canada",
+          locations: [],
+          transport_info: []
+        }
+      })
+    )
+    const getting = fill.sections.find(s => s.id === "getting-there")!
+    expect(getting.paragraphs.join(" ")).toMatch(/Markham/)
+    expect(getting.links).toContainEqual({
+      label: "Streets of Markham circuit guide",
+      href: "/circuits/streets-of-markham"
+    })
+    const stay = fill.sections.find(s => s.id === "where-to-stay")!
+    expect(stay.paragraphs.join(" ")).toMatch(/Markham/)
+    expect(stay.links[0].href).toBe("/circuits/streets-of-markham")
+  })
+
+  it("uses stored session times when they exist, and otherwise only the weekend dates", () => {
+    const datesOnly = buildRaceInfoFill(race())
+    const weekend = datesOnly.sections.find(s => s.id === "weekend")!
+    expect(weekend.paragraphs.join(" ")).toMatch(/race weekend is/)
+    expect(weekend.paragraphs.join(" ")).toMatch(
+      /Session times have not been published/
+    )
+    expect(weekend.sessions).toEqual([])
+
+    const withTimes = buildRaceInfoFill(race(), {
+      sessions: [
+        {
+          name: "Qualifying",
+          startTime: "2026-07-11T14:00:00.000Z"
+        }
+      ]
+    })
+    const listed = withTimes.sections.find(s => s.id === "weekend")!
+    expect(listed.sessions).toHaveLength(1)
+    expect(listed.sessions[0].name).toBe("Qualifying")
+    expect(listed.sessions[0].time).toMatch(/Jul/)
+    expect(listed.paragraphs.join(" ")).toMatch(/stored schedule/)
+  })
+
+  it("ignores placeholder session labels that are not real times", () => {
+    const fill = buildRaceInfoFill(race(), {
+      sessions: [
+        { name: "Thursday session", time: "check organizer" },
+        { name: "Practice", time: "-" }
+      ]
+    })
+    expect(fill.sections.find(s => s.id === "weekend")!.sessions).toEqual([])
+  })
+
+  it("adds a how-it-went section only when a result for this race is supplied", () => {
+    const without = buildRaceInfoFill(race())
+    expect(raceInfoFillSectionIds(without)).not.toContain("how-it-went")
+
+    const withResult = buildRaceInfoFill(race(), {
+      result: { winner: "Nick Cassidy", team: "Jaguar TCS Racing" }
+    })
+    const section = withResult.sections.find(s => s.id === "how-it-went")!
+    expect(section.paragraphs[0]).toBe(
+      "Nick Cassidy won this race for Jaguar TCS Racing."
+    )
+  })
+
+  it("does not invent a result for a finished race when none is supplied", () => {
+    const fill = buildRaceInfoFill(race({ status: "completed" }))
+    expect(fill.sections.some(s => s.id === "how-it-went")).toBe(false)
+    expect(JSON.stringify(fill)).not.toMatch(/won this race/)
+  })
+
+  it("links series and circuit guides from published guide data, not a per-race slug map", () => {
+    const fe = buildRaceInfoFill(race())
+    const hrefs = fe.sections
+      .find(s => s.id === "guides")!
+      .links.map(l => l.href)
+    expect(hrefs).toContain("/circuits/tempelhof-airport-street-circuit")
+    expect(hrefs).toContain(
+      "/guides/2027-ticket-on-sale-dates-motogp-wec-formula-e"
+    )
+    expect(hrefs).toContain("/series/formula-e")
+
+    const leMans = buildRaceInfoFill(
+      race({
+        name: "24 Hours of Le Mans 2026",
+        slug: "24-hours-of-le-mans-2026-wec-2026",
+        series: {
+          id: "s-wec",
+          name: "WEC",
+          short_name: "WEC",
+          slug: "wec",
+          event_noun: "race",
+          accent_color: null
+        },
+        circuit_hub_path: "/circuits/circuit-de-la-sarthe",
+        circuit: {
+          ...race().circuit!,
+          name: "Circuit de la Sarthe",
+          location: "Le Mans",
+          country: "France"
+        }
+      })
+    )
+    const leMansHrefs = leMans.sections
+      .find(s => s.id === "guides")!
+      .links.map(l => l.href)
+    expect(leMansHrefs).toContain(
+      "/guides/24-hours-of-le-mans-2027-first-timer-guide"
+    )
+    expect(leMansHrefs).toContain("/guides/wec-2027-launch-week")
+
+    const source = readFileSync(
+      path.join(__dirname, "race-info-fill.ts"),
+      "utf8"
+    )
+    expect(source).not.toMatch(/infoBySlug|RACE_INFO_MAP|berlin-e-prix-2026/)
+    expect(source).not.toContain("110th-running-of-the-indianapolis-500")
+  })
+
+  it("returns no sections when the race has no location, dates, hub, guides or travel data", () => {
+    const empty = {
+      name: "Empty Race",
+      slug: "empty-race",
+      description: "   ",
+      circuit: {
+        name: "Empty Circuit",
+        details: null,
+        track_map_url: null
+      }
+    } as unknown as RaceWithDetails
+    const fill = buildRaceInfoFill(empty)
+    expect(fill.sections).toEqual([])
+    expect(raceInfoFillHasData(fill)).toBe(false)
+  })
+})
