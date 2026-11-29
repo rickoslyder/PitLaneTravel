@@ -6,7 +6,7 @@ export function StayAreaCard({ area }: { area: TravelHubStayFact }) {
     <li className="border-border bg-card rounded-md border px-3 py-2.5">
       <p className="text-small font-semibold leading-5">{area.name}</p>
       {area.summary ? (
-        <p className="text-muted-foreground mt-1 text-[0.8125rem] leading-5">
+        <p className="text-muted-foreground text-small mt-1 leading-5">
           {area.summary}
         </p>
       ) : null}

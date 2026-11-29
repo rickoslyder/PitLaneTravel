@@ -14,7 +14,7 @@ export function SourcesDisclosure({
       {disclosure ? (
         <TravelHubRichText
           source={`<small>${disclosure}</small>`}
-          className="text-muted-foreground text-[0.8125rem] leading-5"
+          className="text-muted-foreground text-small leading-5"
         />
       ) : null}
       {disclosureOnly ? null : (
@@ -44,7 +44,7 @@ export function SourcesDisclosure({
 
 export function AffiliateNote({ disclosure }: { disclosure: string }) {
   return (
-    <div className="text-muted-foreground text-[0.8125rem] leading-5">
+    <div className="text-muted-foreground text-small leading-5">
       <TravelHubRichText source={`<small>${disclosure}</small>`} />
     </div>
   )

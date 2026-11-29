@@ -290,7 +290,7 @@ export function CircuitFinder({
             <label className="text-small inline-flex shrink-0 items-center gap-2 font-medium">
               <input
                 type="checkbox"
-                className="size-4 accent-[#8B5A2E]"
+                className="accent-copper-700 size-4"
                 checked={notesOnly}
                 onChange={event => setNotesOnly(event.target.checked)}
               />

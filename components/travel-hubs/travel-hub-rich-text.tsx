@@ -3,6 +3,7 @@ import ReactMarkdown from "react-markdown"
 import rehypeRaw from "rehype-raw"
 import remarkGfm from "remark-gfm"
 import type { Components } from "react-markdown"
+import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import { guideAffiliateRel } from "@/lib/guide-links"
 
 function isSafeHref(href: string): boolean {
@@ -18,6 +19,7 @@ function isSafeHref(href: string): boolean {
 }
 
 const components: Components = {
+  ...demotedMarkdownHeadings,
   p: ({ children }) => (
     <p className="text-body text-foreground leading-7">{children}</p>
   ),

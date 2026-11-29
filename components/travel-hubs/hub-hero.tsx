@@ -19,7 +19,7 @@ export function HubHero({
     <header className="grid items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,28rem)]">
       <div className="min-w-0">
         <HubSwitcher current={hub.slug} />
-        <h1 className="text-h1 text-foreground mt-5 font-bold tracking-tight">
+        <h1 className="text-h1 text-foreground mt-5 font-bold">
           {hub.headline}
         </h1>
         <TravelHubRichText
@@ -32,7 +32,7 @@ export function HubHero({
               key={stat.label}
               className="border-border bg-card rounded-lg border px-3 py-2.5"
             >
-              <dt className="text-muted-foreground text-[0.8125rem] leading-5">
+              <dt className="text-muted-foreground text-small leading-5">
                 {stat.label}
               </dt>
               <dd className="text-h3 font-semibold">{stat.value}</dd>

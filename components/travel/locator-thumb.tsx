@@ -58,7 +58,7 @@ export function LocatorThumb({
         ) : null}
       </svg>
       {caption ? (
-        <figcaption className="text-muted-foreground mt-1.5 text-[0.8125rem] leading-5">
+        <figcaption className="text-muted-foreground text-small mt-1.5 leading-5">
           <a
             href={TRAVEL_HUB_UI.mapCreditHref}
             target="_blank"

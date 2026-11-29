@@ -10,7 +10,7 @@ export function TransportRow({
 }) {
   return (
     <div>
-      <p className="text-muted-foreground text-[0.8125rem] font-semibold uppercase tracking-wider">
+      <p className="text-muted-foreground text-small font-semibold uppercase tracking-wider">
         Last leg
       </p>
       <p className="text-small mt-1 font-medium leading-5">
@@ -32,7 +32,7 @@ export function TransportRow({
         )}
       </p>
       {extras && extras.length > 1 ? (
-        <ul className="text-muted-foreground mt-1 list-disc space-y-0.5 pl-5 text-[0.8125rem] leading-5">
+        <ul className="text-muted-foreground text-small mt-1 list-disc space-y-0.5 pl-5 leading-5">
           {extras.slice(1).map(item => (
             <li key={item}>{item}</li>
           ))}

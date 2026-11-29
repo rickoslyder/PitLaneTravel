@@ -8,7 +8,7 @@ export function AirportRow({ airport }: { airport: TravelHubAirportFact }) {
       {airport.code ? (
         <abbr
           title="IATA code"
-          className="border-copper-700/40 bg-copper-50 text-copper-900 rounded border px-1.5 py-px font-mono text-[0.8125rem] font-semibold tracking-wide no-underline"
+          className="border-copper-700/40 bg-copper-50 text-copper-900 text-small rounded border px-1.5 py-px font-mono font-semibold tracking-wide no-underline"
         >
           {airport.code}
         </abbr>
@@ -28,7 +28,7 @@ export function AirportRow({ airport }: { airport: TravelHubAirportFact }) {
             airport.name
           )}
         </span>
-        <span className="text-muted-foreground mt-0.5 block text-[0.8125rem] leading-5">
+        <span className="text-muted-foreground text-small mt-0.5 block leading-5">
           {airport.distance ? <span>{airport.distance}</span> : null}
           {airport.distance && airport.transferTime ? " · " : null}
           {airport.transferTime ? <span>{airport.transferTime}</span> : null}
@@ -63,7 +63,7 @@ export function AirportList({
 }) {
   return (
     <div>
-      <p className="text-muted-foreground flex items-center gap-1.5 text-[0.8125rem] font-semibold uppercase tracking-wider">
+      <p className="text-muted-foreground text-small flex items-center gap-1.5 font-semibold uppercase tracking-wider">
         Fly into
       </p>
       <ul className="divide-border divide-y">

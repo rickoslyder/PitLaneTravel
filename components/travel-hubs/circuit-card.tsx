@@ -139,14 +139,14 @@ export function CircuitCard({
           </p>
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
             {circuit.seriesLabel ? (
-              <span className="text-muted-foreground text-[0.8125rem] font-medium">
+              <span className="text-muted-foreground text-small font-medium">
                 {circuit.seriesLabel}
               </span>
             ) : null}
             {circuit.seasonChip ? (
               <SeasonChip chip={circuit.seasonChip} />
             ) : null}
-            <span className="bg-card/95 text-muted-foreground ring-border inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[0.8125rem] font-semibold ring-1">
+            <span className="bg-card/95 text-muted-foreground ring-border text-small inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 font-semibold ring-1">
               {circuit.hasNotes
                 ? TRAVEL_HUB_UI.travelNotes
                 : TRAVEL_HUB_UI.travelNotesToCome}

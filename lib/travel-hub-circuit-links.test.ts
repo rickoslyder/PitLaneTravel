@@ -50,7 +50,13 @@ describe("resolveTravelHubCircuitHref", () => {
         "/circuits/yas-marina-circuit#where-to-stay",
         context
       )
-    ).toBe("/series/f1")
+    ).toBe("/circuits/yas-marina-circuit#where-to-stay")
+    expect(
+      resolveTravelHubCircuitHref(
+        "/circuits/example-circuit#where-to-stay",
+        context
+      )
+    ).toBe("/circuits/example-circuit")
     expect(
       resolveTravelHubCircuitHref("/hotels#yas-marina-circuit", context)
     ).toBe("/hotels#yas-marina-circuit")

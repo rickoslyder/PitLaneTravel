@@ -27,7 +27,7 @@ export function CreditedPhoto({
         />
       </div>
       <figcaption
-        className="text-muted-foreground mt-1.5 text-[0.8125rem] leading-5"
+        className="text-muted-foreground text-small mt-1.5 leading-5"
         dangerouslySetInnerHTML={{ __html: photo.creditHtml }}
       />
     </figure>

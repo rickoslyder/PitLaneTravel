@@ -108,7 +108,7 @@ export function PinMaps({
           />
         </div>
       ) : null}
-      <p className="text-muted-foreground text-[0.8125rem] leading-5">
+      <p className="text-muted-foreground text-small leading-5">
         <a
           href={TRAVEL_HUB_UI.mapCreditHref}
           target="_blank"

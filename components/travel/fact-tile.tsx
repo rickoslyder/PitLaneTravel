@@ -17,7 +17,7 @@ export function FactTile({
 }) {
   return (
     <div className={cn("min-w-0", className)}>
-      <dt className="text-muted-foreground text-[0.8125rem] font-semibold uppercase tracking-wider">
+      <dt className="text-muted-foreground text-small font-semibold uppercase tracking-wider">
         {label}
       </dt>
       <dd className="text-small text-foreground mt-0.5 font-medium leading-5">

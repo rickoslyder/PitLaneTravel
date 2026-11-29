@@ -22,7 +22,7 @@ export function NextSteps({
             key={`${item.title ?? item.text}-${index}`}
             className="bg-card border-border rounded-lg border p-4"
           >
-            <p className="text-copper-700 text-[0.8125rem] font-semibold uppercase tracking-wider">
+            <p className="text-copper-700 text-small font-semibold uppercase tracking-wider">
               {index + 1}
             </p>
             <h3 className="mt-1 font-semibold leading-snug">

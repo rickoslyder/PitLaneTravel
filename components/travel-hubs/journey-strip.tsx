@@ -27,7 +27,7 @@ export function JourneyStrip({
             key={`${step.title ?? step.text}-${index}`}
             className="bg-card border-border w-[min(16.5rem,80vw)] shrink-0 snap-start rounded-lg border p-4 md:w-auto"
           >
-            <p className="text-copper-700 text-[0.8125rem] font-semibold uppercase tracking-wider">
+            <p className="text-copper-700 text-small font-semibold uppercase tracking-wider">
               {TRAVEL_HUB_UI.stepLabel(index + 1)}
             </p>
             <h3 className="text-lead mt-2 font-semibold leading-snug">
@@ -37,7 +37,7 @@ export function JourneyStrip({
           </li>
         ))}
       </ol>
-      <p className="text-muted-foreground mt-2 text-[0.8125rem] md:hidden">
+      <p className="text-muted-foreground text-small mt-2 md:hidden">
         {TRAVEL_HUB_UI.swipeSteps(steps.length)}
       </p>
     </section>
