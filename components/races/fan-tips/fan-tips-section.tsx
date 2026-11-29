@@ -57,7 +57,7 @@ export function FanTipsBoxView({ tips }: { tips: FanTipsBox }) {
                 </span>
               ) : null}
             </h3>
-            <ul className="mt-2 list-disc space-y-2 pl-5 text-sm leading-6">
+            <ul className="mt-2 list-disc space-y-2 pl-5 text-base leading-7">
               {slot.bullets
                 .filter(bullet => bullet.trim().length > 0)
                 .map(bullet => (
