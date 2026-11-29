@@ -321,7 +321,8 @@ test.describe("prepared geographic locators", () => {
       element => element.getBoundingClientRect().width
     )
     expect(desktopWidth).toBeGreaterThan(1000)
-    expect(desktopWidth).toBeLessThanOrEqual(1220)
+    // Page container: 80rem less the 1.5rem desktop gutter on each side.
+    expect(desktopWidth).toBeLessThanOrEqual(1232)
     await expectNoHorizontalOverflow(page, "seating map at desktop")
     await expectShortDialogStillScrolls(page, "Expand seating map")
   })
