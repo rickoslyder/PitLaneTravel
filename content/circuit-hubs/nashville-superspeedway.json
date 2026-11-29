@@ -10,9 +10,10 @@
       {
         "name": "Nashville International",
         "code": "BNA",
-        "distance": "about 47 km",
-        "note": "(29 miles), around 40 minutes by road in clear traffic. Hire a car or take a rideshare.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -23,11 +24,11 @@
     "stayAreas": [
       {
         "name": "Downtown Nashville",
-        "summary": "about 55 km, around 45 minutes by road in clear traffic. It's the starting point for the race-day shuttle at Music City Center."
+        "summary": "the starting point for the race-day shuttle at Music City Center."
       },
       {
         "name": "Lebanon, Tennessee",
-        "summary": "the city nearest the track, about 29 km, around 25 minutes by road in clear traffic."
+        "summary": "the city nearest the track."
       }
     ]
   },
@@ -39,9 +40,16 @@
       "notice": null,
       "cards": [
         {
-          "id": "nearest-airports",
+          "id": "nearest-airport",
           "title": "Nearest airport",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Nashville International (BNA)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -108,12 +116,12 @@
         {
           "id": "downtown-nashville",
           "title": "Downtown Nashville",
-          "body": "about 55 km, around 45 minutes by road in clear traffic. It's the starting point for the race-day shuttle at Music City Center."
+          "body": "the starting point for the race-day shuttle at Music City Center."
         },
         {
           "id": "lebanon-tennessee",
           "title": "Lebanon, Tennessee",
-          "body": "the city nearest the track, about 29 km, around 25 minutes by road in clear traffic."
+          "body": "the city nearest the track."
         }
       ]
     }
@@ -121,22 +129,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at nashville superspeedway",
+      "alt": "Getting there at nashville-superspeedway",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "nashville superspeedway",
+      "alt": "nashville-superspeedway",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at nashville superspeedway",
+      "alt": "Getting around at nashville-superspeedway",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near nashville superspeedway",
+      "alt": "Where to stay near nashville-superspeedway",
       "src": null
     }
   ]

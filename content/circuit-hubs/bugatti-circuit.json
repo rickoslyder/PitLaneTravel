@@ -10,29 +10,33 @@
         "name": "Paris-Charles de Gaulle",
         "code": "CDG",
         "distance": null,
-        "note": "about 1 hour 40 minutes by TGV to Le Mans station, then tram T1. If you drive, it's about 240 km.",
-        "distanceSource": "editorial"
+        "note": "about 1 hour 40 minutes by TGV to Le Mans station, then tram T1.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Paris-Orly",
         "code": "ORY",
         "distance": null,
-        "note": "about 1 hour 30 minutes by train to Le Mans, then tram T1. If you drive, it's about 204 km.",
-        "distanceSource": "editorial"
+        "note": "about 1 hour 30 minutes by train to Le Mans, then tram T1.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Nantes Atlantique",
         "code": "NTE",
-        "distance": "about 200 km",
-        "note": "around 2 hours 20 minutes by road in clear traffic. Hire a car and take the A11, or go by train.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car and take the A11, or go by train.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Le Mans-Arnage aerodrome",
         "code": null,
         "distance": null,
         "note": "right next to the circuit, for business and private flights only.",
-        "distanceSource": "editorial"
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -44,11 +48,11 @@
     "stayAreas": [
       {
         "name": "Le Mans city centre, near the station",
-        "summary": "about 8 km, around 15 minutes by road in clear traffic. Tram T1 runs from the station to the Antarès terminus by the East Gate."
+        "summary": "Tram T1 runs from the station to the Antarès terminus by the East Gate."
       },
       {
         "name": "South Le Mans and Arnage",
-        "summary": "the area right around the circuit, about 5 km, around 10 minutes by road in clear traffic."
+        "summary": "the area right around the circuit."
       }
     ]
   },
@@ -63,6 +67,25 @@
           "id": "nearest-airports",
           "title": "Nearest airports",
           "intro": null,
+          "items": [
+            {
+              "label": "Paris-Charles de Gaulle (CDG)",
+              "text": "about 1 hour 40 minutes by TGV to Le Mans station, then tram T1."
+            },
+            {
+              "label": "Paris-Orly (ORY)",
+              "text": "about 1 hour 30 minutes by train to Le Mans, then tram T1."
+            },
+            {
+              "label": "Nantes Atlantique (NTE)",
+              "text": "Hire a car and take the A11, or go by train."
+            },
+            {
+              "label": "Le Mans-Arnage aerodrome",
+              "text": "right next to the circuit, for business and private flights only."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -126,12 +149,12 @@
         {
           "id": "le-mans-city-centre-near-the-station",
           "title": "Le Mans city centre, near the station",
-          "body": "about 8 km, around 15 minutes by road in clear traffic. Tram T1 runs from the station to the Antarès terminus by the East Gate."
+          "body": "Tram T1 runs from the station to the Antarès terminus by the East Gate."
         },
         {
           "id": "south-le-mans-and-arnage",
           "title": "South Le Mans and Arnage",
-          "body": "the area right around the circuit, about 5 km, around 10 minutes by road in clear traffic."
+          "body": "the area right around the circuit."
         }
       ]
     }
@@ -139,22 +162,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at bugatti circuit",
+      "alt": "Getting there at bugatti-circuit",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "bugatti circuit",
+      "alt": "bugatti-circuit",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at bugatti circuit",
+      "alt": "Getting around at bugatti-circuit",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near bugatti circuit",
+      "alt": "Where to stay near bugatti-circuit",
       "src": null
     }
   ]

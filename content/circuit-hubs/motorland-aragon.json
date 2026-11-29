@@ -9,23 +9,26 @@
       {
         "name": "Zaragoza Airport",
         "code": "ZAZ",
-        "distance": "about 120 km",
-        "note": "around 1 hour 50 minutes by road in clear traffic. Hire a car, or take the Hife bus from Zaragoza to Alcañiz and then the free shuttle.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car, or take the Hife bus from Zaragoza to Alcañiz and then the free shuttle.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Barcelona El Prat",
         "code": "BCN",
-        "distance": "about 232 km",
-        "note": "by road, by hire car. The circuit says it's under 4 hours away.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "by hire car. The circuit says it's under 4 hours away.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Valencia Airport",
         "code": "VLC",
-        "distance": "about 240 km",
-        "note": "by road, by hire car. The circuit says it's under 4 hours away.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "by hire car. The circuit says it's under 4 hours away.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -36,7 +39,7 @@
     "stayAreas": [
       {
         "name": "Alcañiz",
-        "summary": "the nearest town, about 7 km, around 20 minutes by road in clear traffic, with the free shuttle to the circuit."
+        "summary": "the nearest town, with the free shuttle to the circuit."
       },
       {
         "name": "Official campsites",
@@ -59,6 +62,21 @@
           "id": "nearest-airports",
           "title": "Nearest airports",
           "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "items": [
+            {
+              "label": "Zaragoza Airport (ZAZ)",
+              "text": "Hire a car, or take the Hife bus from Zaragoza to Alcañiz and then the free shuttle."
+            },
+            {
+              "label": "Barcelona El Prat (BCN)",
+              "text": "by hire car. The circuit says it's under 4 hours away."
+            },
+            {
+              "label": "Valencia Airport (VLC)",
+              "text": "by hire car. The circuit says it's under 4 hours away."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -87,7 +105,7 @@
       "notice": null,
       "cards": [
         {
-          "id": "free-bus-from-alca-iz",
+          "id": "free-bus-from-alcaniz",
           "title": "Free bus from Alcañiz",
           "intro": "In 2026, Hife ran a free shuttle between Alcañiz and the circuit:",
           "items": [
@@ -136,9 +154,9 @@
       "notice": null,
       "cards": [
         {
-          "id": "alca-iz",
+          "id": "alcaniz",
           "title": "Alcañiz",
-          "body": "the nearest town, about 7 km, around 20 minutes by road in clear traffic, with the free shuttle to the circuit."
+          "body": "the nearest town, with the free shuttle to the circuit."
         },
         {
           "id": "official-campsites",
@@ -156,22 +174,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at motorland aragon",
+      "alt": "Getting there at motorland-aragon",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "motorland aragon",
+      "alt": "motorland-aragon",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at motorland aragon",
+      "alt": "Getting around at motorland-aragon",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near motorland aragon",
+      "alt": "Where to stay near motorland-aragon",
       "src": null
     }
   ]

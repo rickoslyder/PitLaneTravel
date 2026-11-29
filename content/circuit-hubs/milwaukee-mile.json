@@ -9,16 +9,18 @@
       {
         "name": "Milwaukee Mitchell International",
         "code": "MKE",
-        "distance": "about 18 km",
-        "note": "(11 miles), around 25 minutes by road in clear traffic. Go by car or rideshare, or by MCTS bus through downtown to Route 18 or 33.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Go by car or rideshare, or by MCTS bus through downtown to Route 18 or 33.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Chicago O'Hare International",
         "code": "ORD",
-        "distance": "about 135 km",
-        "note": "(84 miles), around 2 hours 10 minutes by road in clear traffic. Hire a car and take the I-94.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car and take the I-94.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -28,7 +30,7 @@
     "stayAreas": [
       {
         "name": "Downtown Milwaukee",
-        "summary": "about 11 km, around 15 minutes by road in clear traffic. There's MCTS Route 18 running to the fairgrounds."
+        "summary": "There's MCTS Route 18 running to the fairgrounds."
       },
       {
         "name": "West Allis",
@@ -50,7 +52,18 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Milwaukee Mitchell International (MKE)",
+              "text": "Go by car or rideshare, or by MCTS bus through downtown to Route 18 or 33."
+            },
+            {
+              "label": "Chicago O'Hare International (ORD)",
+              "text": "Hire a car and take the I-94."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -119,7 +132,7 @@
         {
           "id": "downtown-milwaukee",
           "title": "Downtown Milwaukee",
-          "body": "about 11 km, around 15 minutes by road in clear traffic. There's MCTS Route 18 running to the fairgrounds."
+          "body": "There's MCTS Route 18 running to the fairgrounds."
         },
         {
           "id": "west-allis",
@@ -137,22 +150,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at milwaukee mile",
+      "alt": "Getting there at milwaukee-mile",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "milwaukee mile",
+      "alt": "milwaukee-mile",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at milwaukee mile",
+      "alt": "Getting around at milwaukee-mile",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near milwaukee mile",
+      "alt": "Where to stay near milwaukee-mile",
       "src": null
     }
   ]

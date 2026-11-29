@@ -12,23 +12,26 @@
       {
         "name": "Ronald Reagan Washington National",
         "code": "DCA",
-        "distance": "about 6 km",
-        "note": "around 10 minutes by road in clear traffic. In 2026 the Metro Blue and Yellow lines ran from the airport to L'Enfant Plaza and Federal Center SW.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "In 2026 the Metro Blue and Yellow lines ran from the airport to L'Enfant Plaza and Federal Center SW.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Washington Dulles International",
         "code": "IAD",
         "distance": null,
-        "note": "the Metro Silver Line ran to Federal Triangle and Smithsonian. If you drive, it's about 49 km, around 1 hour by road in clear traffic.",
-        "distanceSource": "editorial"
+        "note": "the Metro Silver Line ran to Federal Triangle and Smithsonian.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Baltimore/Washington International",
         "code": "BWI",
         "distance": null,
-        "note": "fans took MARC or Amtrak to Union Station, then the Metro Red Line to Judiciary Sq or Metro Center. If you drive, it's about 54 km, around 50 minutes by road in clear traffic.",
-        "distanceSource": "editorial"
+        "note": "fans took MARC or Amtrak to Union Station, then the Metro Red Line to Judiciary Sq or Metro Center.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -64,6 +67,21 @@
           "id": "nearest-airports",
           "title": "Nearest airports",
           "intro": null,
+          "items": [
+            {
+              "label": "Ronald Reagan Washington National (DCA)",
+              "text": "In 2026 the Metro Blue and Yellow lines ran from the airport to L'Enfant Plaza and Federal Center SW."
+            },
+            {
+              "label": "Washington Dulles International (IAD)",
+              "text": "the Metro Silver Line ran to Federal Triangle and Smithsonian."
+            },
+            {
+              "label": "Baltimore/Washington International (BWI)",
+              "text": "fans took MARC or Amtrak to Union Station, then the Metro Red Line to Judiciary Sq or Metro Center."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -141,7 +159,7 @@
     {
       "id": "where-to-stay",
       "label": "Where to stay",
-      "intro": null,
+      "intro": "These areas were closest to the gates in 2026.",
       "notice": null,
       "cards": [
         {
@@ -160,22 +178,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at streets of washington temporary circuit around the national mall",
+      "alt": "Getting there at streets-of-washington-temporary-circuit-around-the-national-mall",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "streets of washington temporary circuit around the national mall",
+      "alt": "streets-of-washington-temporary-circuit-around-the-national-mall",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at streets of washington temporary circuit around the national mall",
+      "alt": "Getting around at streets-of-washington-temporary-circuit-around-the-national-mall",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near streets of washington temporary circuit around the national mall",
+      "alt": "Where to stay near streets-of-washington-temporary-circuit-around-the-national-mall",
       "src": null
     }
   ]

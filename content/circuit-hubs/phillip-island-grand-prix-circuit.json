@@ -11,16 +11,18 @@
       {
         "name": "Melbourne Airport",
         "code": "MEL",
-        "distance": "about 162 km",
-        "note": "around 2 hours 20 minutes by road in clear traffic. Hire a car, or take SkyBus to Southern Cross Station and then the official Catch-a-Coach.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car, or take SkyBus to Southern Cross Station and then the official Catch-a-Coach.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Avalon Airport",
         "code": "AVV",
-        "distance": "about 193 km",
-        "note": "around 2 hours 40 minutes by road in clear traffic, by hire car.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "by hire car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -32,19 +34,19 @@
     "stayAreas": [
       {
         "name": "Cowes",
-        "summary": "the island's main town, about 6 km, around 10 minutes by road in clear traffic. There's the Cowes Central shuttle and the V/Line coach terminus."
+        "summary": "the island's main town. There's the Cowes Central shuttle and the V/Line coach terminus."
       },
       {
         "name": "Rhyll and Silverleaves",
-        "summary": "about 10 km, around 10 minutes by road in clear traffic, on the Rhyll – Silverleaves shuttle route."
+        "summary": "on the Rhyll – Silverleaves shuttle route."
       },
       {
         "name": "San Remo and Cape Woolamai",
-        "summary": "about 14 km, around 15 minutes by road in clear traffic, on the San Remo – Cape Woolamai shuttle route."
+        "summary": "on the San Remo – Cape Woolamai shuttle route."
       },
       {
         "name": "Melbourne CBD",
-        "summary": "about 138 km, around 1 hour 55 minutes by road in clear traffic. There's Catch-a-Coach leaving from Southern Cross Station."
+        "summary": "There's Catch-a-Coach leaving from Southern Cross Station."
       }
     ]
   },
@@ -52,7 +54,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Phillip Island is about 140 km south-east of Melbourne, across the bridge at San Remo. It hosted the MotoGP Australian Grand Prix up to 2026, and also hosts WorldSBK. The travel plan below is the one used for the 2026 MotoGP race. Checked 29 November 2026.",
+      "intro": "Phillip Island is south-east of Melbourne, across the bridge at San Remo. It hosted the MotoGP Australian Grand Prix up to 2026, and also hosts WorldSBK. The travel plan below is the one used for the 2026 MotoGP race. Checked 29 November 2026.",
       "notice": {
         "title": "What's changed",
         "body": "from 2027 the Australian MotoGP moves to the new [Adelaide Street Circuit](/circuits/adelaide-street-circuit), on 12–14 November 2027, with the race on Sunday 14 November. Phillip Island isn't on the 2027 MotoGP calendar.",
@@ -63,7 +65,18 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Melbourne Airport (MEL)",
+              "text": "Hire a car, or take SkyBus to Southern Cross Station and then the official Catch-a-Coach."
+            },
+            {
+              "label": "Avalon Airport (AVV)",
+              "text": "by hire car."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -150,22 +163,22 @@
         {
           "id": "cowes",
           "title": "Cowes",
-          "body": "the island's main town, about 6 km, around 10 minutes by road in clear traffic. There's the Cowes Central shuttle and the V/Line coach terminus."
+          "body": "the island's main town. There's the Cowes Central shuttle and the V/Line coach terminus."
         },
         {
           "id": "rhyll-and-silverleaves",
           "title": "Rhyll and Silverleaves",
-          "body": "about 10 km, around 10 minutes by road in clear traffic, on the Rhyll – Silverleaves shuttle route."
+          "body": "on the Rhyll – Silverleaves shuttle route."
         },
         {
           "id": "san-remo-and-cape-woolamai",
           "title": "San Remo and Cape Woolamai",
-          "body": "about 14 km, around 15 minutes by road in clear traffic, on the San Remo – Cape Woolamai shuttle route."
+          "body": "on the San Remo – Cape Woolamai shuttle route."
         },
         {
           "id": "melbourne-cbd",
           "title": "Melbourne CBD",
-          "body": "about 138 km, around 1 hour 55 minutes by road in clear traffic. There's Catch-a-Coach leaving from Southern Cross Station."
+          "body": "There's Catch-a-Coach leaving from Southern Cross Station."
         }
       ]
     }
@@ -173,22 +186,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at phillip island grand prix circuit",
+      "alt": "Getting there at phillip-island-grand-prix-circuit",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "phillip island grand prix circuit",
+      "alt": "phillip-island-grand-prix-circuit",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at phillip island grand prix circuit",
+      "alt": "Getting around at phillip-island-grand-prix-circuit",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near phillip island grand prix circuit",
+      "alt": "Where to stay near phillip-island-grand-prix-circuit",
       "src": null
     }
   ]

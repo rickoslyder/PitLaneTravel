@@ -1,0 +1,199 @@
+{
+  "slug": "autodromo-enzo-e-dino-ferrari",
+  "sources": [
+    "https://www.autodromoimola.it/en/wec/how-to-reach-us/",
+    "https://visitareimola.it/eng/how-to-reach-moving-around-imola/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Bologna Guglielmo Marconi Airport",
+        "code": "BLQ",
+        "distance": "40 km",
+        "note": "about 35 minutes by road. By public transport, take the Marconi Express people mover to Bologna Centrale, then a direct train to Imola (about 20 minutes) and walk 20–25 minutes to the circuit.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Forlì Airport",
+        "code": "FRL",
+        "distance": "around 40 minutes by road",
+        "note": "You can also take the train from Forlì to Imola.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Federico Fellini Airport, Rimini",
+        "code": "RMI",
+        "distance": null,
+        "note": "around 1 hour by road. You can also take the train from Rimini to Imola.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By train",
+      "By road and parking",
+      "On foot from the station",
+      "Taxi",
+      "Camping and motorhomes"
+    ],
+    "stayAreas": [
+      {
+        "name": "Imola town centre",
+        "summary": "right by the circuit, with the main entrance a short walk away."
+      },
+      {
+        "name": "Around Imola station",
+        "summary": "a 20–25 minute walk to the circuit, with a taxi rank outside."
+      },
+      {
+        "name": "Bologna (near Bologna Centrale)",
+        "summary": "a bigger choice of hotels. Direct trains reach Imola in about 20 minutes, and the Marconi Express links Bologna Centrale with the airport."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Autodromo Internazionale Enzo e Dino Ferrari is on the edge of Imola's town centre, in Emilia-Romagna, between Bologna and the Adriatic coast. It hosts the FIA WEC 6 Hours of Imola and is a former F1 venue. Special trains and campsites are announced closer to each event. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "items": [
+            {
+              "label": "Bologna Guglielmo Marconi Airport (BLQ)",
+              "text": "40 km, about 35 minutes by road. By public transport, take the Marconi Express people mover to Bologna Centrale, then a direct train to Imola (about 20 minutes) and walk 20–25 minutes to the circuit."
+            },
+            {
+              "label": "Forlì Airport (FRL)",
+              "text": "around 40 minutes by road. You can also take the train from Forlì to Imola."
+            },
+            {
+              "label": "Federico Fellini Airport, Rimini (RMI)",
+              "text": "around 1 hour by road. You can also take the train from Rimini to Imola."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-train",
+          "title": "By train",
+          "intro": "Imola station (Piazzale Marabini) is about 2 km from the circuit, a 20–25 minute walk through the town centre. Trenitalia Tper is the circuit's mobility partner, and special trains are announced on the Trenitalia website closer to events.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "by-road-and-parking",
+          "title": "By road and parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "Take the A14 Bologna–Taranto motorway to the Imola exit. Event signs lead to the official car parks."
+            },
+            {
+              "text": "Some car parks can be booked in advance through ParkForFun."
+            },
+            {
+              "text": "Coaches use P20, via Guicciardini."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "on-foot-from-the-station",
+          "title": "On foot from the station",
+          "intro": "From the station it's about 700 m to the town centre, then about 900 m more to the main circuit entrance.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "taxi",
+          "title": "Taxi",
+          "intro": "There's a taxi rank at Piazzale Marabini 9/c, by the station.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "camping-and-motorhomes",
+          "title": "Camping and motorhomes",
+          "intro": "Temporary campsites depend on the event, and there were none for WEC in 2026. Motorhomes may park in the event car parks, but camping set-ups aren't allowed there. For questions, email campeggioimola@comune.imola.bo.it.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "The train and a short walk is the easiest way in. The station is close and the route goes through the town centre."
+            },
+            {
+              "text": "If you drive, book a car park ahead where you can."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "imola-town-centre",
+          "title": "Imola town centre",
+          "body": "right by the circuit, with the main entrance a short walk away."
+        },
+        {
+          "id": "around-imola-station",
+          "title": "Around Imola station",
+          "body": "a 20–25 minute walk to the circuit, with a taxi rank outside."
+        },
+        {
+          "id": "bologna-near-bologna-centrale",
+          "title": "Bologna (near Bologna Centrale)",
+          "body": "a bigger choice of hotels. Direct trains reach Imola in about 20 minutes, and the Marconi Express links Bologna Centrale with the airport."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at autodromo-enzo-e-dino-ferrari",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "autodromo-enzo-e-dino-ferrari",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at autodromo-enzo-e-dino-ferrari",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near autodromo-enzo-e-dino-ferrari",
+      "src": null
+    }
+  ]
+}

@@ -18,8 +18,8 @@ const PACKAGE_ANCHORS = new Set(
 describe("circuit travel content loader", () => {
   const slugs = listCircuitTravelContentSlugs()
 
-  it("publishes all 45 circuit hubs as structured content, not notes files", () => {
-    expect(slugs).toHaveLength(45)
+  it("publishes all 72 circuit hubs as structured content, not notes files", () => {
+    expect(slugs).toHaveLength(72)
     expect(slugs).toContain("tempelhof-airport-street-circuit")
     expect(slugs).toContain("shanghai-international-circuit")
     expect(slugs).toContain("autodromo-internacional-do-algarve")
@@ -35,7 +35,13 @@ describe("circuit travel content loader", () => {
         "getting-around-on-race-weekend",
         "where-to-stay"
       ])
-      expect(content!.keyFacts.stayAreas.length, slug).toBeGreaterThan(0)
+      const staySection = getCircuitTravelSection(slug, "where-to-stay")
+      expect(
+        content!.keyFacts.stayAreas.length > 0 ||
+          Boolean(staySection?.intro) ||
+          (staySection?.cards.length ?? 0) > 0,
+        slug
+      ).toBe(true)
       expect(content!.keyFacts.nearestAirports.length, slug).toBeGreaterThan(0)
       expect(content!.imageSlots.length, slug).toBeGreaterThan(0)
       expect(content!.sources.every(href => href.startsWith("https://"))).toBe(
@@ -57,23 +63,16 @@ describe("circuit travel content loader", () => {
     expect(getCircuitTravelContent("not-a-circuit")).toBeNull()
   })
 
-  it("keeps only the two approved packages anchors, and they exist on /packages", () => {
-    const algarve = getCircuitTravelContent(
-      "autodromo-internacional-do-algarve"
-    )!
-    const shanghai = getCircuitTravelContent("shanghai-international-circuit")!
-    expect(algarve.packagesHref).toBe("/packages#portuguese-grand-prix")
-    expect(shanghai.packagesHref).toBe("/packages#chinese-grand-prix")
-    expect(PACKAGE_ANCHORS.has("portuguese-grand-prix")).toBe(true)
-    expect(PACKAGE_ANCHORS.has("chinese-grand-prix")).toBe(true)
-    for (const slug of slugs) {
-      if (
-        slug === "autodromo-internacional-do-algarve" ||
-        slug === "shanghai-international-circuit"
-      ) {
-        continue
-      }
-      expect(getCircuitTravelContent(slug)!.packagesHref, slug).toBeUndefined()
+  it("only links packages anchors that exist on /packages", () => {
+    const hrefs = slugs
+      .map(slug => getCircuitTravelContent(slug)!.packagesHref)
+      .filter((href): href is string => Boolean(href))
+    expect(hrefs.length).toBeGreaterThan(2)
+    expect(hrefs).toContain("/packages#portuguese-grand-prix")
+    expect(hrefs).toContain("/packages#chinese-grand-prix")
+    for (const href of hrefs) {
+      const anchor = href.replace("/packages#", "")
+      expect(PACKAGE_ANCHORS.has(anchor), href).toBe(true)
     }
   })
 
@@ -88,43 +87,32 @@ describe("circuit travel content loader", () => {
     expect(bike?.body).toMatch(/Check the 2027 rules before you ride/)
   })
 
-  it("uses the draft Jerez distances and will not take stored figures alongside them", () => {
+  it("omits unofficial Jerez distances and will not take stored figures alongside them", () => {
     const content = getCircuitTravelContent("circuito-de-jerez-angel-nieto")!
     const xry = content.keyFacts.nearestAirports.find(row => row.code === "XRY")
     const svq = content.keyFacts.nearestAirports.find(row => row.code === "SVQ")
-    expect(xry?.distance).toBe(
-      "about 9 km, around 23 minutes by road in clear traffic"
-    )
+    expect(xry?.distance).toBeNull()
     expect(xry?.overridesStoredDistance).toBe(true)
-    expect(svq?.distance).toBe("about 100 km")
+    expect(svq?.distance).toBeNull()
     expect(svq?.overridesStoredDistance).toBe(true)
 
     const merged = applyStoredAirports(content, [
       { name: "Jerez Airport", code: "XRY", distance: "18 km" },
       { name: "Seville Airport", code: "SVQ", distance: "95 km" }
     ])
-    const mergedXry = merged.keyFacts.nearestAirports.find(
-      row => row.code === "XRY"
-    )
-    const mergedSvq = merged.keyFacts.nearestAirports.find(
-      row => row.code === "SVQ"
-    )
-    expect(mergedXry?.distance).toBe(
-      "about 9 km, around 23 minutes by road in clear traffic"
-    )
-    expect(mergedSvq?.distance).toBe("about 100 km")
     const packed = JSON.stringify(merged.keyFacts.nearestAirports)
     expect(packed).not.toMatch(/\b18 km\b/)
     expect(packed).not.toMatch(/\b95 km\b/)
+    expect(packed).not.toMatch(/about 9 km/)
   })
 
-  it("uses the draft Shanghai distances and never shows stored 19 km or 40 km beside them", () => {
+  it("uses the official Shanghai Hongqiao distance and never shows stored 19 km or 40 km beside them", () => {
     const content = getCircuitTravelContent("shanghai-international-circuit")!
     const sha = content.keyFacts.nearestAirports.find(row => row.code === "SHA")
     const pvg = content.keyFacts.nearestAirports.find(row => row.code === "PVG")
     expect(sha?.distance).toBe("about 20 km")
     expect(sha?.overridesStoredDistance).toBe(true)
-    expect(pvg?.distance).toBe("about 70 km")
+    expect(pvg?.distance).toBeNull()
     expect(pvg?.overridesStoredDistance).toBe(true)
 
     const merged = applyStoredAirports(content, [
@@ -153,7 +141,7 @@ describe("circuit travel content loader", () => {
       merged.keyFacts.nearestAirports.map(row => [row.code, row])
     )
     expect(airports.SHA?.distance).toBe("about 20 km")
-    expect(airports.PVG?.distance).toBe("about 70 km")
+    expect(airports.PVG?.distance).toBeNull()
     expect(airports.WUX?.distance).toBe("77 km")
     expect(airports.NTG?.distance).toBe("85 km")
     const packed = JSON.stringify(merged.keyFacts.nearestAirports)
@@ -217,7 +205,10 @@ describe("circuit travel content loader", () => {
       "Chemnitz",
       "Zwickau"
     ])
-    expect(sachsenring.keyFacts.stayAreas[2]?.summary).toMatch(/about 21 km/)
+    expect(sachsenring.keyFacts.stayAreas[2]?.summary).toMatch(
+      /south-west, with hotels on the circuit's own accommodation list/
+    )
+    expect(sachsenring.keyFacts.stayAreas[2]?.summary).not.toMatch(/\d+\s*km/)
     expect(sachsenring.sources).toContain(
       "https://www.sachsenring.de/sachsenring-inside/der-sachsenring/pensionen-hotels/"
     )

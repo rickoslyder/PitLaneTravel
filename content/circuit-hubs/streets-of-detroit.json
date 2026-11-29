@@ -8,9 +8,10 @@
       {
         "name": "Detroit Metropolitan Wayne County",
         "code": "DTW",
-        "distance": "about 38 km",
-        "note": "(23 miles), around 35 minutes by road in clear traffic. The Detroit Air Express (DAX) bus runs direct to downtown, or take a car or rideshare.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "The Detroit Air Express (DAX) bus runs direct to downtown, or take a car or rideshare.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -27,7 +28,7 @@
       },
       {
         "name": "Midtown and New Center",
-        "summary": "about 6 km, around 10 minutes by road in clear traffic. There's the free QLine to State Street near the venue."
+        "summary": "There's the free QLine to State Street near the venue."
       }
     ]
   },
@@ -39,9 +40,16 @@
       "notice": null,
       "cards": [
         {
-          "id": "nearest-airports",
+          "id": "nearest-airport",
           "title": "Nearest airport",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Detroit Metropolitan Wayne County (DTW)",
+              "text": "The Detroit Air Express (DAX) bus runs direct to downtown, or take a car or rideshare."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -136,7 +144,7 @@
         {
           "id": "midtown-and-new-center",
           "title": "Midtown and New Center",
-          "body": "about 6 km, around 10 minutes by road in clear traffic. There's the free QLine to State Street near the venue."
+          "body": "There's the free QLine to State Street near the venue."
         }
       ]
     }
@@ -144,22 +152,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at streets of detroit",
+      "alt": "Getting there at streets-of-detroit",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "streets of detroit",
+      "alt": "streets-of-detroit",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at streets of detroit",
+      "alt": "Getting around at streets-of-detroit",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near streets of detroit",
+      "alt": "Where to stay near streets-of-detroit",
       "src": null
     }
   ]

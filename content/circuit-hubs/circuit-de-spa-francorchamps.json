@@ -1,0 +1,197 @@
+{
+  "slug": "circuit-de-spa-francorchamps",
+  "sources": [
+    "https://www.spagrandprix.com/en/faqs/cat12_i-wish-to-come-by-train",
+    "https://www.spagrandprix.com/en/faqs/cat19_access-to-the-circuit-mobility",
+    "https://www.spa-francorchamps.be/assets/e70cff50-ae5d-4aaa-896b-54c8a953a357/all-plan-acces.pdf"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Liège Airport",
+        "code": "LGG",
+        "distance": "about 50 km",
+        "note": "Take a car or taxi, or the train to Liège-Guillemins and then the City Shuttle.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Brussels Airport",
+        "code": "BRU",
+        "distance": "about 140 km",
+        "note": "Take the train to Brussels-Midi, then the City Shuttle.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By train",
+      "Car parks",
+      "TEC shuttle from Verviers-Central",
+      "TEC buses 294 and 395",
+      "City Shuttles"
+    ],
+    "stayAreas": [
+      {
+        "name": "Verviers (near Verviers-Central)",
+        "summary": "the nearest station, with the TEC shuttle to the circuit."
+      },
+      {
+        "name": "Liège (Guillemins)",
+        "summary": "City Shuttle from Place des Guillemins at 07:30."
+      },
+      {
+        "name": "Aachen (Germany)",
+        "summary": "City Shuttle from Friedlandstraße 2 at 07:30."
+      },
+      {
+        "name": "Maastricht (Netherlands)",
+        "summary": "a City Shuttle departure town."
+      },
+      {
+        "name": "Brussels (Midi)",
+        "summary": "City Shuttle from Brussels-Midi at 06:30."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Circuit de Spa-Francorchamps is in the Ardennes hills of eastern Belgium, between Francorchamps and Stavelot. It hosts the F1 Belgian Grand Prix. The shuttle and car park details below are from the organiser's current travel guide, so check them again before race week. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Liège Airport (LGG)",
+              "text": "about 50 km from the circuit. Take a car or taxi, or the train to Liège-Guillemins and then the City Shuttle."
+            },
+            {
+              "label": "Brussels Airport (BRU)",
+              "text": "about 140 km from the circuit. Take the train to Brussels-Midi, then the City Shuttle."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-train",
+          "title": "By train",
+          "intro": "Verviers-Central is the nearest station. A TEC shuttle runs from there to the circuit (see below).",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "car-parks",
+          "title": "Car parks",
+          "intro": "All car parks open from 06:00 to 22:00, Friday to Sunday.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "tec-shuttle-from-verviers-central",
+          "title": "TEC shuttle from Verviers-Central",
+          "intro": "Shuttles run continuously from Verviers-Central station to the circuit from 07:30 to 13:00, and back from 16:30 to 19:30. They drop off and pick up on Rue de Sart in Francorchamps, before the Trou Hennet roundabout. Buy tickets at the TEC office at the station entrance.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "tec-buses-294-and-395",
+          "title": "TEC buses 294 and 395",
+          "intro": "These regular lines run from Verviers-Central to the circuit for €3.50 a journey, but not on Sunday, when they're diverted.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "city-shuttles",
+          "title": "City Shuttles",
+          "intro": "Paid return coaches run Friday to Sunday from towns across Belgium and its neighbours, arriving around 09:00:\n\nCity Shuttles also run from Maastricht, Eindhoven, Lille, Luxembourg, Mons and Namur.",
+          "items": null,
+          "body": "<table>\n  <thead>\n    <tr><th>From</th><th>Departs</th><th>Price</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Brussels-Midi</td><td>06:30</td><td>€63</td></tr>\n    <tr><td>Cologne (Ottoplatz 7)</td><td>07:00</td><td>€56</td></tr>\n    <tr><td>Aachen (Friedlandstraße 2)</td><td>07:30</td><td>€63</td></tr>\n    <tr><td>Liège (Place des Guillemins 11)</td><td>07:30</td><td>€63</td></tr>\n  </tbody>\n</table>"
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "On Sunday, use the TEC shuttle from Verviers-Central, as buses 294 and 395 don't run to the circuit."
+            },
+            {
+              "text": "The last TEC shuttle back leaves at 19:30."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "verviers-near-verviers-central",
+          "title": "Verviers (near Verviers-Central)",
+          "body": "the nearest station, with the TEC shuttle to the circuit."
+        },
+        {
+          "id": "liege-guillemins",
+          "title": "Liège (Guillemins)",
+          "body": "City Shuttle from Place des Guillemins at 07:30."
+        },
+        {
+          "id": "aachen-germany",
+          "title": "Aachen (Germany)",
+          "body": "City Shuttle from Friedlandstraße 2 at 07:30."
+        },
+        {
+          "id": "maastricht-netherlands",
+          "title": "Maastricht (Netherlands)",
+          "body": "a City Shuttle departure town."
+        },
+        {
+          "id": "brussels-midi",
+          "title": "Brussels (Midi)",
+          "body": "City Shuttle from Brussels-Midi at 06:30."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at circuit-de-spa-francorchamps",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "circuit-de-spa-francorchamps",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at circuit-de-spa-francorchamps",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near circuit-de-spa-francorchamps",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#belgian-grand-prix"
+}

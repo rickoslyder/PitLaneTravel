@@ -11,14 +11,16 @@
         "code": "FAO",
         "distance": "81.8 km",
         "note": "about 53 minutes by road via the A22 (exit 3).",
-        "distanceSource": "editorial"
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
       },
       {
         "name": "Lisbon Humberto Delgado Airport",
         "code": "LIS",
         "distance": "290 km",
         "note": "about 2 hours 30 minutes by road via the A2. Hire a car, or take the train to Portimão and the official shuttle (Route A).",
-        "distanceSource": "editorial"
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -29,11 +31,11 @@
     "stayAreas": [
       {
         "name": "Portimão",
-        "summary": "about 21 km, around 25 minutes by road in clear traffic. Shuttle Route A leaves from the bus terminal."
+        "summary": "Shuttle Route A leaves from the bus terminal."
       },
       {
         "name": "Lagos (Meia Praia)",
-        "summary": "about 18 km, around 25 minutes by road in clear traffic. Shuttle Route B leaves from Meia Praia."
+        "summary": "Shuttle Route B leaves from Meia Praia."
       }
     ]
   },
@@ -48,6 +50,17 @@
           "id": "nearest-airports",
           "title": "Nearest airports",
           "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "items": [
+            {
+              "label": "Faro Airport (FAO)",
+              "text": "81.8 km, about 53 minutes by road via the A22 (exit 3)."
+            },
+            {
+              "label": "Lisbon Humberto Delgado Airport (LIS)",
+              "text": "290 km, about 2 hours 30 minutes by road via the A2. Hire a car, or take the train to Portimão and the official shuttle (Route A)."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -124,14 +137,14 @@
       "notice": null,
       "cards": [
         {
-          "id": "portim-o",
+          "id": "portimao",
           "title": "Portimão",
-          "body": "about 21 km, around 25 minutes by road in clear traffic. Shuttle Route A leaves from the bus terminal."
+          "body": "Shuttle Route A leaves from the bus terminal."
         },
         {
           "id": "lagos-meia-praia",
           "title": "Lagos (Meia Praia)",
-          "body": "about 18 km, around 25 minutes by road in clear traffic. Shuttle Route B leaves from Meia Praia."
+          "body": "Shuttle Route B leaves from Meia Praia."
         }
       ]
     }
@@ -139,22 +152,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at autodromo internacional do algarve",
-      "src": "/images/circuits/autodromo-internacional-do-algarve/photo-getting-there-800.webp"
+      "alt": "Getting there at autodromo-internacional-do-algarve",
+      "src": null
     },
     {
       "id": "overview",
-      "alt": "autodromo internacional do algarve",
-      "src": "/images/circuits/autodromo-internacional-do-algarve/photo-overview-800.webp"
+      "alt": "autodromo-internacional-do-algarve",
+      "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at autodromo internacional do algarve",
+      "alt": "Getting around at autodromo-internacional-do-algarve",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near autodromo internacional do algarve",
+      "alt": "Where to stay near autodromo-internacional-do-algarve",
       "src": null
     }
   ],

@@ -8,16 +8,18 @@
       {
         "name": "São Paulo/Congonhas",
         "code": "CGH",
-        "distance": "about 16 km",
-        "note": "around 25 minutes by road in clear traffic, by taxi or app car.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "by taxi or app car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "São Paulo/Guarulhos International",
         "code": "GRU",
-        "distance": "about 23 km",
-        "note": "around 25 minutes by road in clear traffic, by taxi or app car.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "by taxi or app car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -26,7 +28,7 @@
     "stayAreas": [
       {
         "name": "Santana and Tietê",
-        "summary": "the area around Portuguesa-Tietê station on Metrô Line 1, about 3 km, around 5 minutes by road in clear traffic. The special bus boards here."
+        "summary": "the area around Portuguesa-Tietê station on Metrô Line 1. The special bus boards here."
       }
     ]
   },
@@ -40,11 +42,22 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "São Paulo/Congonhas (CGH)",
+              "text": "by taxi or app car."
+            },
+            {
+              "label": "São Paulo/Guarulhos International (GRU)",
+              "text": "by taxi or app car."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
-          "id": "metr-and-special-bus",
+          "id": "metro-and-special-bus",
           "title": "Metrô and special bus",
           "intro": "Take Metrô Line 1-Blue to Portuguesa-Tietê. For the 2025 E-Prix, SPTrans ran an express electric bus, line 179A/10 Metrô Tietê – Pq. Anhembi, on race day from 05:00 to 19:00, at the standard fare of R$5.00. You board at Av. Cruzeiro do Sul 1777, near the station. The bus drops off and picks up on Av. Olavo Fontoura, opposite Anhembi Gate 02.",
           "items": null,
@@ -81,9 +94,9 @@
       "notice": null,
       "cards": [
         {
-          "id": "santana-and-tiet",
+          "id": "santana-and-tiete",
           "title": "Santana and Tietê",
-          "body": "the area around Portuguesa-Tietê station on Metrô Line 1, about 3 km, around 5 minutes by road in clear traffic. The special bus boards here."
+          "body": "the area around Portuguesa-Tietê station on Metrô Line 1. The special bus boards here."
         }
       ]
     }
@@ -91,22 +104,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at sao paulo street circuit",
+      "alt": "Getting there at sao-paulo-street-circuit",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "sao paulo street circuit",
+      "alt": "sao-paulo-street-circuit",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at sao paulo street circuit",
+      "alt": "Getting around at sao-paulo-street-circuit",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near sao paulo street circuit",
+      "alt": "Where to stay near sao-paulo-street-circuit",
       "src": null
     }
   ]

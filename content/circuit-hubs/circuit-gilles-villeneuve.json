@@ -1,0 +1,178 @@
+{
+  "slug": "circuit-gilles-villeneuve",
+  "sources": [
+    "https://www.gpcanada.ca/en/event/getting-there/",
+    "https://www.parcjeandrapeau.com/en/getting-to-the-parc-metro-car-bike-river-shuttle/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Montréal-Trudeau International",
+        "code": "YUL",
+        "distance": null,
+        "note": "Take a car or taxi, or the 747 bus downtown and then metro line 4.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Metro line 4 (Yellow)",
+      "Taxi and Uber drop-off",
+      "River shuttle",
+      "Bikes"
+    ],
+    "stayAreas": [
+      {
+        "name": "Downtown Montréal (Berri-UQAM)",
+        "summary": "line 4 runs from Berri-UQAM to Jean-Drapeau."
+      },
+      {
+        "name": "Old Montréal / Old Port",
+        "summary": "the river shuttle leaves from the Jacques-Cartier pier."
+      },
+      {
+        "name": "Longueuil",
+        "summary": "line 4 from Longueuil–Université-de-Sherbrooke, and a river shuttle."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Circuit Gilles-Villeneuve is on Île Notre-Dame in Parc Jean-Drapeau, in the St Lawrence River across from central Montréal. It hosts the F1 Canadian Grand Prix. On race days, only vehicles with a parking pass can use the Concorde Bridge and Avenue Pierre-Dupuy. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Montréal-Trudeau International (YUL)",
+              "text": "Take a car or taxi, or the 747 bus downtown and then metro line 4."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "metro-line-4-yellow",
+          "title": "Metro line 4 (Yellow)",
+          "intro": "The metro is the best way to the circuit. Take line 4 to Jean-Drapeau station for the Main Gate (1).",
+          "items": [
+            {
+              "text": "Expect queues at the fare counters at Longueuil–Université-de-Sherbrooke, Berri-UQAM and Jean-Drapeau, so buy your return fare in advance."
+            },
+            {
+              "text": "Line 4 isn't accessible from Berri-UQAM for passengers with reduced mobility."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "taxi-and-uber-drop-off",
+          "title": "Taxi and Uber drop-off",
+          "intro": null,
+          "items": [
+            {
+              "label": "P8 (La Ronde)",
+              "text": "walk to the Main Gate (1)."
+            },
+            {
+              "label": "Grand Prix Hub, 1108 rue Marc-Cantin",
+              "text": "shuttle to the Casino Gate (2)."
+            },
+            {
+              "label": "151 rue de l'Écluse, Saint-Lambert",
+              "text": "walk to the Blue Zone Gate (3), for selected grandstands only."
+            }
+          ],
+          "body": "Vehicles without a parking pass can't use the Concorde Bridge or Avenue Pierre-Dupuy."
+        },
+        {
+          "id": "river-shuttle",
+          "title": "River shuttle",
+          "intro": "River shuttles run from Longueuil and from the Old Port of Montréal (Jacques-Cartier pier) to the Île Sainte-Hélène dock. From there, walk to the Main Gate (1).",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "bikes",
+          "title": "Bikes",
+          "intro": "There are BIXI stations and bike parking near the Jean-Drapeau metro exit (Main Gate), and at 2160 rue Pierre-Dupuy, with a shuttle to the Casino Gate.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Buy your metro return before race day to skip the queues."
+            },
+            {
+              "text": "Pick your drop-off by gate: P8 for Gate 1, rue Marc-Cantin for Gate 2, Saint-Lambert for Gate 3."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "downtown-montreal-berri-uqam",
+          "title": "Downtown Montréal (Berri-UQAM)",
+          "body": "line 4 runs from Berri-UQAM to Jean-Drapeau."
+        },
+        {
+          "id": "old-montreal-old-port",
+          "title": "Old Montréal / Old Port",
+          "body": "the river shuttle leaves from the Jacques-Cartier pier."
+        },
+        {
+          "id": "longueuil",
+          "title": "Longueuil",
+          "body": "line 4 from Longueuil–Université-de-Sherbrooke, and a river shuttle."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at circuit-gilles-villeneuve",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "circuit-gilles-villeneuve",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at circuit-gilles-villeneuve",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near circuit-gilles-villeneuve",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#canadian-grand-prix"
+}

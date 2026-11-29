@@ -12,22 +12,25 @@
         "name": "Tokyo Haneda",
         "code": "HND",
         "distance": null,
-        "note": "take the train to Tokyo Station, then the Shinkansen to Utsunomiya (about 50 minutes). From there it's about 50 minutes by hire car or taxi, or take the GP Express bus. If you drive, it's about 148 km, around 2 hours 25 minutes by road in clear traffic.",
-        "distanceSource": "editorial"
+        "note": "take the train to Tokyo Station, then the Shinkansen to Utsunomiya (about 50 minutes). From there it's about 50 minutes by hire car or taxi, or take the GP Express bus.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Tokyo Narita",
         "code": "NRT",
         "distance": null,
-        "note": "take the train through Tokyo to Utsunomiya, then the bus or shuttle. If you drive, it's about 125 km, around 2 hours 10 minutes by road in clear traffic.",
-        "distanceSource": "editorial"
+        "note": "take the train through Tokyo to Utsunomiya, then the bus or shuttle.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Ibaraki Airport",
         "code": "IBR",
         "distance": null,
-        "note": "go by car, or by JR to Mito Station and then the bus. If you drive, it's about 60 km, around 1 hour 15 minutes by road in clear traffic.",
-        "distanceSource": "editorial"
+        "note": "go by car, or by JR to Mito Station and then the bus.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -40,11 +43,11 @@
     "stayAreas": [
       {
         "name": "Utsunomiya station area",
-        "summary": "the main hub for the GP Express and the Light Line and Haga shuttle, about 36 km, around 40 minutes by road in clear traffic."
+        "summary": "the main hub for the GP Express and the Light Line and Haga shuttle."
       },
       {
         "name": "Mito",
-        "summary": "JR Mito Station has a direct GP bus and a weekend bus to the circuit. It's about 35 km, around 50 minutes by road in clear traffic."
+        "summary": "JR Mito Station has a direct GP bus and a weekend bus to the circuit."
       },
       {
         "name": "At the circuit",
@@ -62,7 +65,22 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Tokyo Haneda (HND)",
+              "text": "take the train to Tokyo Station, then the Shinkansen to Utsunomiya (about 50 minutes). From there it's about 50 minutes by hire car or taxi, or take the GP Express bus."
+            },
+            {
+              "label": "Tokyo Narita (NRT)",
+              "text": "take the train through Tokyo to Utsunomiya, then the bus or shuttle."
+            },
+            {
+              "label": "Ibaraki Airport (IBR)",
+              "text": "go by car, or by JR to Mito Station and then the bus."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -140,12 +158,12 @@
         {
           "id": "utsunomiya-station-area",
           "title": "Utsunomiya station area",
-          "body": "the main hub for the GP Express and the Light Line and Haga shuttle, about 36 km, around 40 minutes by road in clear traffic."
+          "body": "the main hub for the GP Express and the Light Line and Haga shuttle."
         },
         {
           "id": "mito",
           "title": "Mito",
-          "body": "JR Mito Station has a direct GP bus and a weekend bus to the circuit. It's about 35 km, around 50 minutes by road in clear traffic."
+          "body": "JR Mito Station has a direct GP bus and a weekend bus to the circuit."
         },
         {
           "id": "at-the-circuit",
@@ -158,22 +176,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at mobility resort motegi",
+      "alt": "Getting there at mobility-resort-motegi",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "mobility resort motegi",
+      "alt": "mobility-resort-motegi",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at mobility resort motegi",
+      "alt": "Getting around at mobility-resort-motegi",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near mobility resort motegi",
+      "alt": "Where to stay near mobility-resort-motegi",
       "src": null
     }
   ]

@@ -9,16 +9,18 @@
       {
         "name": "Dallas Fort Worth International",
         "code": "DFW",
-        "distance": "about 22 km",
-        "note": "(13 miles), around 25 minutes by road in clear traffic. Hire a car, or take a taxi or rideshare.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car, or take a taxi or rideshare.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       },
       {
         "name": "Dallas Love Field",
         "code": "DAL",
-        "distance": "about 36 km",
-        "note": "(22 miles), around 35 minutes by road in clear traffic. Hire a car, or take a taxi or rideshare.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Hire a car, or take a taxi or rideshare.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -42,7 +44,18 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Dallas Fort Worth International (DFW)",
+              "text": "Hire a car, or take a taxi or rideshare."
+            },
+            {
+              "label": "Dallas Love Field (DAL)",
+              "text": "Hire a car, or take a taxi or rideshare."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -117,22 +130,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at streets of arlington",
+      "alt": "Getting there at streets-of-arlington",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "streets of arlington",
+      "alt": "streets-of-arlington",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at streets of arlington",
+      "alt": "Getting around at streets-of-arlington",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near streets of arlington",
+      "alt": "Where to stay near streets-of-arlington",
       "src": null
     }
   ]

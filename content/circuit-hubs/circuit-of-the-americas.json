@@ -1,0 +1,173 @@
+{
+  "slug": "circuit-of-the-americas",
+  "sources": [
+    "https://circuitoftheamericas.com/ticket/shuttles/",
+    "https://www.capmetro.org/cota-f1",
+    "https://circuitoftheamericas.com/wp-content/uploads/2026_F1_USGP_Official_Media_Kit_A4_FINAL.pdf"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Austin-Bergstrom International",
+        "code": "AUS",
+        "distance": "about 16 km",
+        "note": "(10 miles) from the circuit. Take a car, taxi or rideshare. Rideshare drop-off is via McAngus Rd.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Rideshare",
+      "COTA shuttles",
+      "CapMetro to the shuttle hubs"
+    ],
+    "stayAreas": [
+      {
+        "name": "Downtown Austin (Waterloo Park)",
+        "summary": "the COTA shuttle leaves from Waterloo Park, and CapMetro routes 2, 5, 7 and 10 stop there."
+      },
+      {
+        "name": "North-east Austin (Travis County Expo Center)",
+        "summary": "the COTA shuttle leaves from the Expo Center, with CapMetro 837 every 15 minutes."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Circuit of The Americas is south-east of Austin, Texas, close to the airport. It hosts the F1 United States Grand Prix. The shuttle and bus details below are from the October 2026 race, and the 2027 plan hasn't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Austin-Bergstrom International (AUS)",
+              "text": "about 16 km (10 miles) from the circuit. Take a car, taxi or rideshare. Rideshare drop-off is via McAngus Rd."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "rideshare",
+          "title": "Rideshare",
+          "intro": "COTA Blvd is open only to permitted vehicles and buses. Uber and Lyft use McAngus Rd to reach the McAngus drop-off.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "cota-shuttles",
+          "title": "COTA shuttles",
+          "intro": "Round-trip shuttles run from two hubs, using a dedicated bus lane and dropping you at the front gate by the Grand Plaza:",
+          "items": [
+            {
+              "label": "Waterloo Park",
+              "text": "(downtown Austin)"
+            },
+            {
+              "label": "Travis County Expo Center",
+              "text": "(north-east Austin)"
+            },
+            {
+              "text": "The first bus left about 1 hour before gates opened."
+            },
+            {
+              "text": "The last inbound bus left at 18:30 on Friday and Saturday, and 14:00 on Sunday."
+            },
+            {
+              "text": "Return buses ran until 60 minutes after the music on Friday and Saturday."
+            },
+            {
+              "text": "Passes were sold in advance, up to 8 per transaction, with limited standby sales."
+            }
+          ],
+          "body": "In 2026:"
+        },
+        {
+          "id": "capmetro-to-the-shuttle-hubs",
+          "title": "CapMetro to the shuttle hubs",
+          "intro": null,
+          "items": [
+            {
+              "text": "Routes 2, 5, 7 and 10 run to Waterloo Park every 30 minutes."
+            },
+            {
+              "text": "Route 837 runs every 15 minutes to the Expo Center and near Waterloo Park."
+            },
+            {
+              "text": "Pay with the Umo app. CapMetro also lists Park & Ride options with travel times."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Buy shuttle passes in advance, as standby sales are limited."
+            },
+            {
+              "text": "On Sunday, the last shuttle to the circuit left at 14:00."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "downtown-austin-waterloo-park",
+          "title": "Downtown Austin (Waterloo Park)",
+          "body": "the COTA shuttle leaves from Waterloo Park, and CapMetro routes 2, 5, 7 and 10 stop there."
+        },
+        {
+          "id": "north-east-austin-travis-county-expo-center",
+          "title": "North-east Austin (Travis County Expo Center)",
+          "body": "the COTA shuttle leaves from the Expo Center, with CapMetro 837 every 15 minutes."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at circuit-of-the-americas",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "circuit-of-the-americas",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at circuit-of-the-americas",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near circuit-of-the-americas",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#united-states-grand-prix"
+}

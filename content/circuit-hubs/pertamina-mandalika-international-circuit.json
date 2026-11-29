@@ -10,16 +10,18 @@
       {
         "name": "Lombok Zainuddin Abdul Madjid International",
         "code": "LOP",
-        "distance": "about 25 km",
-        "note": "around 30 minutes by road via the BIL–Mandalika bypass. Take the free official shuttle, an official airport taxi or a hire car.",
-        "distanceSource": "editorial"
+        "distance": "around 30 minutes by road",
+        "note": "via the BIL–Mandalika bypass. Take the free official shuttle, an official airport taxi or a hire car.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
       },
       {
         "name": "Bali Ngurah Rai International",
         "code": "DPS",
         "distance": null,
         "note": "take a domestic flight to Lombok, or a fast boat or ferry to one of Lombok's harbours. Free event shuttles run from the harbours.",
-        "distanceSource": "editorial"
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -29,7 +31,7 @@
     "stayAreas": [
       {
         "name": "Mataram",
-        "summary": "the provincial capital, about 50 km, around 45 minutes by road in clear traffic, with a free shuttle from the Islamic Center."
+        "summary": "the provincial capital, with a free shuttle from the Islamic Center."
       }
     ]
   },
@@ -44,6 +46,17 @@
           "id": "nearest-airports",
           "title": "Nearest airports",
           "intro": null,
+          "items": [
+            {
+              "label": "Lombok Zainuddin Abdul Madjid International (LOP)",
+              "text": "around 30 minutes by road via the BIL–Mandalika bypass. Take the free official shuttle, an official airport taxi or a hire car."
+            },
+            {
+              "label": "Bali Ngurah Rai International (DPS)",
+              "text": "take a domestic flight to Lombok, or a fast boat or ferry to one of Lombok's harbours. Free event shuttles run from the harbours."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -106,7 +119,7 @@
         {
           "id": "mataram",
           "title": "Mataram",
-          "body": "the provincial capital, about 50 km, around 45 minutes by road in clear traffic, with a free shuttle from the Islamic Center."
+          "body": "the provincial capital, with a free shuttle from the Islamic Center."
         }
       ]
     }
@@ -114,22 +127,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at pertamina mandalika international circuit",
+      "alt": "Getting there at pertamina-mandalika-international-circuit",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "pertamina mandalika international circuit",
+      "alt": "pertamina-mandalika-international-circuit",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at pertamina mandalika international circuit",
+      "alt": "Getting around at pertamina-mandalika-international-circuit",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near pertamina mandalika international circuit",
+      "alt": "Where to stay near pertamina-mandalika-international-circuit",
       "src": null
     }
   ]

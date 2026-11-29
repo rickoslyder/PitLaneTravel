@@ -9,9 +9,10 @@
       {
         "name": "St. Louis Lambert International",
         "code": "STL",
-        "distance": "about 30 km",
-        "note": "(19 miles), around 30 minutes by road in clear traffic. Take the I-70 East across the Stan Musial Veterans Memorial Bridge, then the I-55 North, and leave at the IL-203 North exit.",
-        "distanceSource": "editorial"
+        "distance": null,
+        "note": "Take the I-70 East across the Stan Musial Veterans Memorial Bridge, then the I-55 North, and leave at the IL-203 North exit.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
@@ -21,7 +22,7 @@
     "stayAreas": [
       {
         "name": "Downtown St. Louis",
-        "summary": "about 11 km away. The track says it's about 5 minutes from downtown."
+        "summary": "the track says it's about 5 minutes from downtown."
       }
     ]
   },
@@ -33,9 +34,16 @@
       "notice": null,
       "cards": [
         {
-          "id": "nearest-airports",
+          "id": "nearest-airport",
           "title": "Nearest airport",
           "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "items": [
+            {
+              "label": "St. Louis Lambert International (STL)",
+              "text": "Take the I-70 East across the Stan Musial Veterans Memorial Bridge, then the I-55 North, and leave at the IL-203 North exit."
+            }
+          ],
+          "body": null,
           "kind": "airports"
         },
         {
@@ -106,7 +114,7 @@
         {
           "id": "downtown-st-louis",
           "title": "Downtown St. Louis",
-          "body": "about 11 km away. The track says it's about 5 minutes from downtown."
+          "body": "the track says it's about 5 minutes from downtown."
         }
       ]
     }
@@ -114,22 +122,22 @@
   "imageSlots": [
     {
       "id": "getting-there",
-      "alt": "Getting there at world wide technology raceway gateway",
+      "alt": "Getting there at world-wide-technology-raceway-gateway",
       "src": null
     },
     {
       "id": "overview",
-      "alt": "world wide technology raceway gateway",
+      "alt": "world-wide-technology-raceway-gateway",
       "src": null
     },
     {
       "id": "getting-around-on-race-weekend",
-      "alt": "Getting around at world wide technology raceway gateway",
+      "alt": "Getting around at world-wide-technology-raceway-gateway",
       "src": null
     },
     {
       "id": "where-to-stay",
-      "alt": "Where to stay near world wide technology raceway gateway",
+      "alt": "Where to stay near world-wide-technology-raceway-gateway",
       "src": null
     }
   ]

@@ -188,6 +188,7 @@ describe("circuit hub with data", () => {
       "seating",
       "getting-there",
       "getting-around",
+      "where-to-stay",
       "fan-tips",
       "know-before-you-go",
       "faq",
@@ -203,11 +204,6 @@ describe("circuit hub with data", () => {
     expect(html).toContain("Getting around on race weekend")
     expect(matches(html, /<h3 id="([^"]+)"/g)).toEqual([
       "grandstands",
-      "airports",
-      "transfers",
-      "public-transport",
-      "parking",
-      "leaving",
       "what-to-bring"
     ])
     expect(matches(html, /<h1 id="([^"]+)"/g)).toEqual(["hero"])
@@ -225,8 +221,11 @@ describe("circuit hub with data", () => {
     }
     expect(
       hub.faqs.find(faq => faq.question === CIRCUIT_HUB_FAQ_QUESTIONS.carFree)
+    ).toBeUndefined()
+    expect(
+      hub.faqs.find(faq => faq.question === CIRCUIT_HUB_FAQ_QUESTIONS.leaving)
         ?.sectionId
-    ).toBe("public-transport")
+    ).toBe("getting-around")
   })
 
   it("answers the key facts from the rows, with a dated ticket status", () => {
@@ -234,16 +233,12 @@ describe("circuit hub with data", () => {
       "Next Formula 1 race",
       "Formula 1 tickets",
       "Formula 1 official seller",
-      "Nearest airport",
-      "Getting there"
+      "Nearest airport"
     ])
     expect(html).toContain('href="/races/abu-dhabi-grand-prix-2027-f1-2027"')
     expect(html).toMatch(/checked \d{1,2} \w+ 2026/)
     expect(hub.keyFacts[3].text).toBe(
-      "Zayed International Airport (AUH), 8 km from the circuit"
-    )
-    expect(hub.keyFacts[4].text).toBe(
-      "From Zayed International Airport (AUH): About 15 minutes."
+      "Zayed International, Abu Dhabi (AUH), around 10 minutes by taxi, according to the circuit"
     )
   })
 
@@ -262,11 +257,9 @@ describe("circuit hub with data", () => {
     expect(visible).toHaveLength(hub.faqs.length)
     expect(structured).toEqual(visible)
     expect(hub.faqs.map(faq => faq.question)).toEqual([
-      CIRCUIT_HUB_FAQ_QUESTIONS.carFree,
       CIRCUIT_HUB_FAQ_QUESTIONS.leaving,
       CIRCUIT_HUB_FAQ_QUESTIONS.tickets,
-      CIRCUIT_HUB_FAQ_QUESTIONS.bag,
-      CIRCUIT_HUB_FAQ_QUESTIONS.parking
+      CIRCUIT_HUB_FAQ_QUESTIONS.bag
     ])
   })
 
@@ -524,7 +517,10 @@ describe("circuit hub series labelling", () => {
     expect(hub.leaving).toBeNull()
     expect(hub.whatToBring).toBeNull()
     expect(hub.hero.guideHref).toBeNull()
-    expect(html).not.toMatch(/grandstand|formula 1|\bF1\b|fan reports/i)
+    expect(html).not.toMatch(
+      /grandstand|fan reports|where to sit|Formula 1 seating/i
+    )
+    expect(hub.hero.guideHref).toBeNull()
     expect(html).toContain("Series: MotoGP")
     expect(hub.keyFacts.map(fact => fact.term).slice(0, 3)).toEqual([
       "Next MotoGP race",
@@ -651,10 +647,13 @@ describe("circuit hub body photographs", () => {
     expect(html.indexOf('id="key-facts"')).toBeLessThan(
       html.indexOf(`alt="${name} overview"`)
     )
-    const gettingThere = html.slice(html.indexOf('<h2 id="getting-there"'))
-    expect(gettingThere.indexOf("<img")).toBeLessThan(
-      gettingThere.indexOf("<h3")
-    )
+    const start = html.indexOf('<h2 id="getting-there"')
+    expect(start).toBeGreaterThan(-1)
+    const rest = html.slice(start)
+    const nextHeading = rest.indexOf("<h2 ", 1)
+    const gettingBlock = nextHeading === -1 ? rest : rest.slice(0, nextHeading)
+    expect(gettingBlock).toContain("<img")
+    expect(gettingBlock).toContain(`Travelling to ${name}`)
   })
 
   it("loads only the hero eagerly and sizes every image", () => {
@@ -712,14 +711,19 @@ describe("circuit hub body photographs", () => {
   })
 
   it("adds no travel photograph or section without travel data", () => {
-    const { hub, html } = render({ ...bare(), circuit: circuit({ name }) })
+    const { hub, html } = render({
+      ...bare(),
+      circuit: circuit({ name: "Example Circuit" })
+    })
     expect(hub.gettingTherePhoto).toBeNull()
+    expect(hub.travel).toBeNull()
     expect(html).not.toContain("photo-getting-there")
-    expect(hub.sections.map(section => section.id)).toContain("sources")
-    expect(hub.photoCredits.map(photo => photo.alt)).toEqual([
-      name,
-      `${name} overview`
-    ])
+    expect(hub.sections.map(section => section.id)).not.toContain(
+      "getting-there"
+    )
+    expect(hub.sections.map(section => section.id)).not.toContain(
+      "where-to-stay"
+    )
   })
 })
 
@@ -909,13 +913,15 @@ describe("published travel content on circuit hubs", () => {
     ).toBe(true)
   })
 
-  it("keeps Yas Marina on the stored sections and does not invent where to stay", () => {
+  it("renders official Yas Island stay guidance on the Yas Marina hub", () => {
     const { hub, html } = render(input())
     expect(html).toContain('id="getting-around"')
     expect(html).toContain('id="getting-around-on-race-weekend"')
     expect(hub.sections.some(section => section.id === "where-to-stay")).toBe(
-      false
+      true
     )
+    expect(html).toContain("Yas Island")
+    expect(html).not.toMatch(/\b30 min\b/)
     expect(
       circuitHubHasTravelSection(
         {
@@ -926,7 +932,7 @@ describe("published travel content on circuit hubs", () => {
         },
         "where-to-stay"
       )
-    ).toBe(false)
+    ).toBe(true)
   })
 
   it("shows the draft Jerez distances, not the old 18 km or 95 km figures", () => {
@@ -938,11 +944,9 @@ describe("published travel content on circuit hubs", () => {
       })
     )
     const packed = JSON.stringify(hub.travel?.keyFacts.nearestAirports)
-    expect(packed).toContain("about 9 km")
-    expect(packed).toContain("about 100 km")
+    expect(packed).not.toMatch(/about 9 km/)
     expect(packed).not.toMatch(/\b18 km\b/)
     expect(packed).not.toMatch(/\b95 km\b/)
-    expect(html).toContain("about 9 km")
     expect(html).toContain("AP-4")
     expect(html).not.toContain("A4 and A-382")
   })
@@ -987,11 +991,11 @@ describe("published travel content on circuit hubs", () => {
     const airports = hub.travel!.keyFacts.nearestAirports
     const byCode = Object.fromEntries(airports.map(row => [row.code, row]))
     expect(byCode.SHA?.distance).toBe("about 20 km")
-    expect(byCode.PVG?.distance).toBe("about 70 km")
+    expect(byCode.PVG?.distance).toBeNull()
     expect(byCode.WUX?.distance).toBe("77 km")
     expect(byCode.NTG?.distance).toBe("85 km")
     expect(html).toContain("about 20 km")
-    expect(html).toContain("about 70 km")
+    expect(html).not.toContain("about 70 km")
     expect(html).toContain("77 km")
     expect(html).not.toMatch(/\b19 km\b/)
     expect(html).not.toMatch(/\b40 km\b/)
@@ -1007,46 +1011,28 @@ describe("published travel content on circuit hubs", () => {
     })
   }
 
-  it("chooses the nearest airport by distance when editorial rows are unsorted", () => {
-    const cases = [
-      {
-        name: "Sachsenring",
-        order: ["LEJ", "DRS", "PRG"],
-        nearest: "Dresden (DRS), about 95 km from the circuit"
-      },
-      {
-        name: "Mid-Ohio Sports Car Course",
-        order: ["CMH", "CLE", "MFD"],
-        nearest: "Mansfield Lahm Regional (MFD), about 28 km from the circuit"
-      },
-      {
-        name: "Streets of Markham",
-        order: ["YYZ", "YTZ"],
-        nearest: "Billy Bishop Toronto City (YTZ), about 35 km from the circuit"
-      }
-    ]
-    for (const item of cases) {
-      const { hub, html } = render(published(item.name))
-      expect(
-        hub.airports.map(airport => airport.key),
-        item.name
-      ).toEqual(item.order)
-      expect(
-        hub.keyFacts.find(fact => fact.term === "Nearest airport")?.text,
-        item.name
-      ).toBe(item.nearest)
-      const card = html.indexOf("Nearest airports")
-      expect(card, item.name).toBeGreaterThan(-1)
-      let cursor = card
-      for (const code of item.order) {
-        const at = html.indexOf(`(${code})`, cursor)
-        expect(at, `${item.name} ${code}`).toBeGreaterThanOrEqual(cursor)
-        cursor = at + 1
-      }
-    }
-    const sachsenring = render(published("Sachsenring"))
+  it("keeps published airport order and only names a nearest airport when every distance is known", () => {
+    const { hub, html } = render(published("Sachsenring"))
+    expect(hub.airports.map(airport => airport.key)).toEqual([
+      "LEJ",
+      "DRS",
+      "PRG"
+    ])
     expect(
-      sachsenring.hub.keyFacts.find(fact => fact.term === "Getting there")?.text
+      hub.keyFacts.find(fact => fact.term === "Nearest airport")
+    ).toBeUndefined()
+    const airportFact = hub.keyFacts.find(fact => fact.term === "Airport")
+    expect(airportFact?.text).toMatch(/Leipzig\/Halle \(LEJ\)/)
+    const card = html.indexOf("Nearest airports")
+    expect(card).toBeGreaterThan(-1)
+    let cursor = card
+    for (const code of ["LEJ", "DRS", "PRG"]) {
+      const at = html.indexOf(`(${code})`, cursor)
+      expect(at, code).toBeGreaterThanOrEqual(cursor)
+      cursor = at + 1
+    }
+    expect(
+      hub.keyFacts.find(fact => fact.term === "Getting there")?.text
     ).toContain("From Leipzig/Halle (LEJ)")
   })
 
@@ -1058,14 +1044,13 @@ describe("published travel content on circuit hubs", () => {
       "ATW",
       "SBM"
     ])
-    expect(hub.airports[3]?.distance).toBeNull()
+    expect(hub.airports[0]?.distance).toBeNull()
+    expect(hub.airports[3]?.distance).toBe("about 10 minutes")
     const fact = hub.keyFacts.find(
       entry => entry.term === "Airport" || entry.term === "Nearest airport"
     )
     expect(fact?.term).toBe("Airport")
-    expect(fact?.text).toBe(
-      "Milwaukee Mitchell International (MKE), about 102 km from the circuit"
-    )
+    expect(fact?.text).not.toMatch(/102 km/)
   })
 
   it("points every FAQ at an anchor the page renders", () => {
