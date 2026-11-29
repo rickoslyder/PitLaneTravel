@@ -1,0 +1,219 @@
+import Link from "next/link"
+import { MapPin } from "lucide-react"
+import { AirportList } from "@/components/travel/airport-row"
+import { CreditedPhoto } from "@/components/travel/credited-photo"
+import { FactTile } from "@/components/travel/fact-tile"
+import { LocatorThumb } from "@/components/travel/locator-thumb"
+import { PendingNote } from "@/components/travel/pending-note"
+import { SeasonChip } from "@/components/travel/season-chip"
+import { StayAreaList } from "@/components/travel/stay-area-card"
+import { TransportRow } from "@/components/travel/transport-row"
+import type { TravelHubCircuitRecord } from "@/lib/travel-hub-circuits"
+import type { TravelHubSlug } from "@/lib/travel-hubs"
+import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
+import { cn } from "@/lib/utils"
+
+function officialLabel(_kind: TravelHubSlug) {
+  return TRAVEL_HUB_UI.officialTravel
+}
+
+function GlanceFacts({
+  kind,
+  circuit
+}: {
+  kind: TravelHubSlug
+  circuit: TravelHubCircuitRecord
+}) {
+  if (kind === "flights") {
+    const first = circuit.airports[0]
+    return (
+      <dl className="grid gap-3 sm:grid-cols-2">
+        <FactTile
+          label="Fly into"
+          pending={!first}
+          pendingLabel={TRAVEL_HUB_UI.notListedYet}
+        >
+          {first ? (
+            <>
+              {first.code ? (
+                <span className="font-mono">{first.code}</span>
+              ) : null}
+              {first.code ? " · " : null}
+              {first.name}
+            </>
+          ) : null}
+        </FactTile>
+        <FactTile
+          label="Journey"
+          pending={!first?.distance && !first?.transferTime}
+          pendingLabel={TRAVEL_HUB_UI.journeyTimeNotListed}
+        >
+          {[first?.distance, first?.transferTime].filter(Boolean).join(" · ")}
+        </FactTile>
+      </dl>
+    )
+  }
+
+  if (kind === "hotels") {
+    const first = circuit.stayAreas[0]
+    return (
+      <dl>
+        <FactTile
+          label="Stay in"
+          pending={!first}
+          pendingLabel={TRAVEL_HUB_UI.notListedYet}
+        >
+          {first?.name}
+        </FactTile>
+      </dl>
+    )
+  }
+
+  return (
+    <dl>
+      <FactTile
+        label="Last leg"
+        pending={!circuit.transport}
+        pendingLabel={TRAVEL_HUB_UI.notListedYet}
+      >
+        {circuit.transport?.label}
+      </FactTile>
+    </dl>
+  )
+}
+
+export function CircuitCard({
+  circuit,
+  kind,
+  hidden = false,
+  highlighted = false
+}: {
+  circuit: TravelHubCircuitRecord
+  kind: TravelHubSlug
+  hidden?: boolean
+  highlighted?: boolean
+}) {
+  const official = circuit.officialLinks[0]
+  return (
+    <article
+      id={circuit.slug}
+      hidden={hidden}
+      data-slug={circuit.slug}
+      data-name={`${circuit.name} ${circuit.where}`.toLowerCase()}
+      data-series={circuit.series.map(item => item.slug).join(" ")}
+      data-region={circuit.region ?? ""}
+      data-notes={circuit.hasNotes ? "1" : "0"}
+      className={cn(
+        "anchor card bg-card scroll-mt-hub border-border flex flex-col overflow-hidden rounded-lg border",
+        highlighted && "ring-foreground ring-2 ring-offset-2"
+      )}
+    >
+      <div className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-3 p-3 sm:grid-cols-1 sm:gap-0 sm:p-0">
+        {circuit.photo ? (
+          <CreditedPhoto
+            photo={circuit.photo}
+            className="sm:contents"
+            imageClassName="aspect-square sm:aspect-[16/9] sm:rounded-none"
+          />
+        ) : (
+          <LocatorThumb
+            name={circuit.name}
+            latitude={circuit.latitude}
+            longitude={circuit.longitude}
+            className="sm:m-0"
+            caption={false}
+          />
+        )}
+        <div className="min-w-0 sm:px-4 sm:pt-3">
+          <h3 className="text-lead sm:text-h3 font-semibold leading-snug">
+            <Link
+              href={circuit.guideHref}
+              className="focus-visible:ring-foreground hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+            >
+              {circuit.name}
+            </Link>
+          </h3>
+          <p className="text-muted-foreground text-small mt-0.5 flex items-center gap-1">
+            <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+            {circuit.where}
+          </p>
+          <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+            {circuit.seriesLabel ? (
+              <span className="text-muted-foreground text-[0.8125rem] font-medium">
+                {circuit.seriesLabel}
+              </span>
+            ) : null}
+            {circuit.seasonChip ? (
+              <SeasonChip chip={circuit.seasonChip} />
+            ) : null}
+            <span className="bg-card/95 text-muted-foreground ring-border inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2 py-0.5 text-[0.8125rem] font-semibold ring-1">
+              {circuit.hasNotes
+                ? TRAVEL_HUB_UI.travelNotes
+                : TRAVEL_HUB_UI.travelNotesToCome}
+            </span>
+          </div>
+        </div>
+      </div>
+      <div className="border-border flex flex-1 flex-col gap-3 border-t px-4 py-3">
+        {circuit.hasNotes ? (
+          <GlanceFacts kind={kind} circuit={circuit} />
+        ) : (
+          <PendingNote
+            message={circuit.pendingReason ?? TRAVEL_HUB_UI.researchedOrWritten}
+            href={official?.href}
+            hrefLabel={official ? officialLabel(kind) : null}
+          />
+        )}
+        {circuit.hasNotes ? (
+          <details className="group">
+            <summary className="text-small focus-visible:ring-foreground cursor-pointer list-none font-semibold underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2">
+              More on this circuit
+            </summary>
+            <div className="mt-3 space-y-3">
+              {kind === "flights" && circuit.airports.length > 0 ? (
+                <AirportList airports={circuit.airports} />
+              ) : null}
+              {kind === "hotels" && circuit.stayAreas.length > 0 ? (
+                <StayAreaList areas={circuit.stayAreas} />
+              ) : null}
+              {kind === "transport" && circuit.transport ? (
+                <TransportRow
+                  fact={circuit.transport}
+                  extras={circuit.transitOptions}
+                />
+              ) : null}
+            </div>
+          </details>
+        ) : null}
+        <p className="text-small flex flex-wrap gap-x-3 gap-y-1">
+          <Link
+            href={circuit.guideHref}
+            className="underline underline-offset-2"
+          >
+            {TRAVEL_HUB_UI.circuitPage}
+          </Link>
+          <Link
+            href={circuit.sectionHref}
+            className="underline underline-offset-2"
+          >
+            {kind === "hotels"
+              ? "Where to stay"
+              : kind === "transport"
+                ? "Getting around"
+                : "Getting there"}
+          </Link>
+          {official ? (
+            <a
+              href={official.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2"
+            >
+              {officialLabel(kind)}
+            </a>
+          ) : null}
+        </p>
+      </div>
+    </article>
+  )
+}

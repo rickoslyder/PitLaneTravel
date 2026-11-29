@@ -7,6 +7,7 @@ import { TravelHubArticle } from "@/components/travel-hubs/travel-hub-article"
 import { raceAnchor } from "@/components/packages/official-packages"
 import { OFFICIAL_PACKAGE_RACES } from "@/data/official-packages"
 import {
+  EXPECTED_TRAVEL_HUB_SECTIONS,
   getTravelHub,
   listTravelHubs,
   TRAVEL_HUB_SLUGS,
@@ -209,6 +210,17 @@ describe("travel hubs", () => {
         expect(line, `${slug} ${name}`).not.toMatch(/\/packages#/)
       }
     }
+  })
+  it("parses the expected section ids and an introduction", () => {
+    for (const slug of TRAVEL_HUB_SLUGS) {
+      const hub = getTravelHub(slug)
+      expect(hub.intro.length).toBeGreaterThan(0)
+      expect(hub.sections.map(section => section.id)).toEqual(
+        expect.arrayContaining([...EXPECTED_TRAVEL_HUB_SECTIONS[slug]])
+      )
+    }
+    expect(getTravelHub("flights").affiliateDisclosure).toMatch(/affiliate/i)
+    expect(getTravelHub("hotels").affiliateDisclosure).toBeNull()
   })
 })
 

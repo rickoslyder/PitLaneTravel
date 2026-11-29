@@ -28,6 +28,46 @@ export type TravelHub = {
   headline: string
   body: string
   pathname: `/${TravelHubSlug}`
+  intro: string
+  sections: TravelHubSection[]
+  affiliateDisclosure: string | null
+}
+
+export type TravelHubSection = {
+  id: string
+  title: string
+  body: string
+}
+
+export const EXPECTED_TRAVEL_HUB_SECTIONS: Record<
+  TravelHubSlug,
+  readonly string[]
+> = {
+  flights: [
+    "plan",
+    "two-races",
+    "mobile-data",
+    "by-series",
+    "all-circuits",
+    "next"
+  ],
+  hotels: [
+    "choose-a-base",
+    "book-flexible",
+    "before-you-book",
+    "by-series",
+    "all-circuits",
+    "next"
+  ],
+  transport: [
+    "last-leg",
+    "city-or-rural",
+    "rail-and-coach",
+    "leaving",
+    "by-series",
+    "all-circuits",
+    "next"
+  ]
 }
 
 function unquote(value: string): string {
@@ -96,6 +136,75 @@ function assertPublishableBody(body: string, filename: string) {
   }
 }
 
+const H2_RE = /<h2 id="([A-Za-z0-9-]+)">([\s\S]*?)<\/h2>/g
+
+function stripTags(value: string): string {
+  return value
+    .replace(/<[^>]+>/g, "")
+    .replace(/\s+/g, " ")
+    .trim()
+}
+
+function extractAffiliateDisclosure(body: string): {
+  body: string
+  affiliateDisclosure: string | null
+} {
+  const match = /<small>([\s\S]*?)<\/small>/.exec(body)
+  if (!match) return { body, affiliateDisclosure: null }
+  return {
+    body: (
+      body.slice(0, match.index) + body.slice(match.index + match[0].length)
+    ).trimEnd(),
+    affiliateDisclosure: match[1].trim()
+  }
+}
+
+export function parseTravelHubSections(
+  body: string,
+  filename: string,
+  slug: TravelHubSlug
+): { intro: string; sections: TravelHubSection[] } {
+  const headingRe = new RegExp(H2_RE.source, "g")
+  const matches = [...body.matchAll(headingRe)]
+  if (matches.length === 0) {
+    throw new Error(`${filename} is missing section headings`)
+  }
+
+  const intro = body.slice(0, matches[0].index).trim()
+  if (!intro) {
+    throw new Error(`${filename} is missing an introduction`)
+  }
+
+  const sections: TravelHubSection[] = matches.map((match, index) => {
+    const start = (match.index ?? 0) + match[0].length
+    const end = matches[index + 1]?.index ?? body.length
+    return {
+      id: match[1],
+      title: stripTags(match[2]),
+      body: body.slice(start, end).trim()
+    }
+  })
+
+  const expected = EXPECTED_TRAVEL_HUB_SECTIONS[slug]
+  const missing = expected.filter(
+    id => !sections.some(section => section.id === id)
+  )
+  if (missing.length > 0) {
+    throw new Error(
+      `${filename} is missing expected sections: ${missing.join(", ")}`
+    )
+  }
+
+  return { intro, sections }
+}
+
+export function getTravelHubSection(
+  hub: TravelHub,
+  id: string
+): TravelHubSection | null {
+  return hub.sections.find(section => section.id === id) ?? null
+}
+
 export function parseTravelHubSource(
   source: string,
   filename: string
@@ -136,6 +245,13 @@ export function parseTravelHubSource(
   const headline = headlineMatch[1].trim()
   const body = headlineMatch[2]
   assertPublishableBody(body, filename)
+  const { body: bodyWithoutDisclosure, affiliateDisclosure } =
+    extractAffiliateDisclosure(body)
+  const { intro, sections } = parseTravelHubSections(
+    bodyWithoutDisclosure,
+    filename,
+    parsed.data.slug
+  )
 
   return {
     slug: parsed.data.slug,
@@ -144,7 +260,10 @@ export function parseTravelHubSource(
     sources: parsed.data.sources,
     headline,
     body,
-    pathname: `/${parsed.data.slug}`
+    pathname: `/${parsed.data.slug}`,
+    intro,
+    sections,
+    affiliateDisclosure
   }
 }
 

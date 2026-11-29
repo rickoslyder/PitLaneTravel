@@ -101,6 +101,14 @@ const config = {
           foreground: "var(--brand-foreground)",
           hover: "var(--brand-hover)"
         },
+        copper: {
+          50: "#F8F1E9",
+          100: "#F3E6D8",
+          300: "#E0C3A0",
+          500: "#C9905F",
+          700: "#8B5A2E",
+          900: "#5C3A1C"
+        },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",
           foreground: "hsl(var(--sidebar-foreground))",
