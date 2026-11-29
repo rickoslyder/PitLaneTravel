@@ -89,7 +89,8 @@ export function TravelTab({ race }: TravelTabProps) {
               <div className="space-y-4">
                 {airports.map(airport => {
                   const distance = displayDistanceKm(
-                    airport.distanceFromCircuit
+                    airport.distanceFromCircuit,
+                    { id: airport.id, airportCode: airport.airportCode }
                   )
                   const transferTime = displayAirportTransferTime(circuitName, {
                     transferTime: airport.transferTime,

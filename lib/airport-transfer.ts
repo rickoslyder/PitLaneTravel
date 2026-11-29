@@ -13,8 +13,57 @@ export function displayTransferTime(
   return trimmed
 }
 
+/**
+ * Airport rows whose distance is measured from the map rather than an official
+ * figure. These render as "about N km"; every other row keeps a bare "N km".
+ */
+const APPROXIMATE_DISTANCE_IDS = new Set<string>([
+  "5a181421-d911-4ace-9d49-da3ad4b78bc6",
+  "37ddfd6f-e29d-4d5a-b4f2-0edd2bfa823d",
+  "efe8f770-2f40-44ae-9ee5-ea094ac2a9b2",
+  "78b94a7d-6640-4964-8dfd-0d11a32f9919",
+  "4d857039-f107-4570-af45-ff87f9f9ce7f",
+  "ee0ad07a-6408-4159-be03-66b73572894b",
+  "d7329de0-eea5-40af-99da-1da7ceeddcb0",
+  "175750d2-8ff6-488f-b861-6649ad61ec00",
+  "ef18489e-7936-4839-8011-af28973c7c9d",
+  "589f5eec-44b8-49f7-a1aa-720f6ce8a816",
+  "fe194c8b-ce4f-4a21-9608-05e97c566c6a"
+])
+
+const APPROXIMATE_DISTANCE_CODES = new Set<string>([
+  "MEX",
+  "GRU",
+  "BAH",
+  "YUL",
+  "AMS",
+  "BUD",
+  "MIA",
+  "NGO",
+  "JED",
+  "SIN",
+  "BCN"
+])
+
+export interface DistanceIdentity {
+  id?: string | null
+  airportCode?: string | null
+}
+
+function isApproximateDistance(
+  identity: DistanceIdentity | null | undefined
+): boolean {
+  if (!identity) return false
+  if (identity.id != null) return APPROXIMATE_DISTANCE_IDS.has(identity.id)
+  if (identity.airportCode != null) {
+    return APPROXIMATE_DISTANCE_CODES.has(identity.airportCode)
+  }
+  return false
+}
+
 export function displayDistanceKm(
-  value: string | number | null | undefined
+  value: string | number | null | undefined,
+  identity?: DistanceIdentity | null
 ): string | null {
   if (value == null) return null
   if (typeof value === "string") {
@@ -28,7 +77,8 @@ export function displayDistanceKm(
   const numeric = typeof value === "number" ? value : Number(value)
   if (!Number.isFinite(numeric) || numeric <= 0) return null
   const rounded = Math.round(numeric * 100) / 100
-  return `${rounded} km`
+  const prefix = isApproximateDistance(identity) ? "about " : ""
+  return `${prefix}${rounded} km`
 }
 
 export interface CuratedAirport {
