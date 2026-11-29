@@ -26,6 +26,9 @@ export function regionLabelForTable(
   if (/^key dates and official sources$/i.test(suffix)) {
     suffix = "dates and sources"
   }
+  if (/^How the five series compare as a trip$/i.test(suffix)) {
+    suffix = "how the five series compare as a trip"
+  }
   if (suffix.toLowerCase() === pageLabel.toLowerCase()) return pageLabel
   return `${pageLabel}: ${suffix}`
 }

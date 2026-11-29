@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs"
+import path from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
@@ -51,6 +53,12 @@ describe("regionLabelForTable", () => {
     expect(regionLabelForTable("Formula 1 2027 ticket on-sale dates")).toBe(
       "Formula 1 2027 ticket on-sale dates"
     )
+    expect(
+      regionLabelForTable(
+        "Which race to go to first",
+        "How the five series compare as a trip"
+      )
+    ).toBe("Which race to go to first: how the five series compare as a trip")
   })
 })
 
@@ -90,7 +98,9 @@ describe("GuideMarkdown scroll regions", () => {
     expect(html).toContain(
       'aria-label="Two races in one trip: dates and sources"'
     )
-    expect(html.split('role="region"')).toHaveLength(4)
+    // role and tabindex are applied only after overflow is measured on the client.
+    expect(html).not.toContain('role="region"')
+    expect(html).not.toContain('tabindex="0"')
   })
 
   it("keeps table semantics in card mode with explicit roles", () => {
@@ -121,5 +131,23 @@ describe("GuideMarkdown scroll regions", () => {
     expect(html).toContain(
       'aria-label="Two races in one trip: Weekends that clash in 2027 (so you can only pick one)"'
     )
+  })
+})
+
+describe("scroll labels for the remaining wide-table guides", () => {
+  const page = readFileSync(
+    path.join(process.cwd(), "app/(marketing)/guides/[slug]/page.tsx"),
+    "utf8"
+  )
+
+  it("puts hospitality, trip-cost, which-day and MotoGP first-timer tables in the scroll wrapper", () => {
+    for (const slug of [
+      "f1-hospitality-vs-grandstand-2027",
+      "f1-race-trip-cost-2027",
+      "f1-which-day-to-go",
+      "motogp-2027-first-timer-guide"
+    ]) {
+      expect(page).toContain(`slug === "${slug}"`)
+    }
   })
 })

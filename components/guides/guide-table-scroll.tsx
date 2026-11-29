@@ -66,9 +66,9 @@ export function GuideTableScroll({
         <div
           ref={wrapRef}
           className="guide-tracker-scroll-wrap overflow-x-auto"
-          role="region"
+          role={overflows ? "region" : undefined}
           aria-label={label}
-          tabIndex={0}
+          tabIndex={overflows ? 0 : undefined}
         >
           {children}
         </div>

@@ -117,6 +117,18 @@ function scrollLabelFor(slug: string): string | undefined {
   if (slug === "which-race-first-2027") {
     return "Which race to go to first"
   }
+  if (slug === "f1-hospitality-vs-grandstand-2027") {
+    return "F1 hospitality vs a grandstand seat"
+  }
+  if (slug === "f1-race-trip-cost-2027") {
+    return "F1 race trip cost"
+  }
+  if (slug === "f1-which-day-to-go") {
+    return "Which day to go to an F1 Grand Prix"
+  }
+  if (slug === "motogp-2027-first-timer-guide") {
+    return "MotoGP 2027 for first-timers"
+  }
   return undefined
 }
 
