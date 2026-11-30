@@ -540,7 +540,7 @@ describe("circuit hub series labelling", () => {
       "MotoGP tickets",
       "MotoGP official seller"
     ])
-    expect(html).toContain('href="https://tickets.motogp.com/en/"')
+    expect(html).toContain('href="https://tickets.lcsc.qa/"')
     const seo = circuitHubSeo(hub)
     expect(`${seo.title} ${seo.description}`).not.toMatch(
       /where to sit|seating|fan tips|Formula 1/i

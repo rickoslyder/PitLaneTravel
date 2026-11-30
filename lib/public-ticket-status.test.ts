@@ -16,6 +16,10 @@ const ON_SALE_FE = "mexico-city-e-prix-2027-formula-e-2027"
 const REGISTER_FE = "sanya-e-prix-2027-formula-e-2027"
 const ON_SALE_F1 = "bahrain-grand-prix-2027-f1-2027"
 const UNKNOWN = "plt-e2e-synthetic-grand-prix"
+const QATAR_MOTOGP = "grand-prix-of-qatar-2027-motogp-2027"
+const INDY_500 = "111th-running-of-the-indianapolis-500-2027-indycar-2027"
+const ABU_DHABI_2027 = "abu-dhabi-grand-prix-2027-f1-2027"
+const ABU_DHABI_2026 = "abu-dhabi-grand-prix-2026-f1-2026"
 
 function race(overrides: Partial<RaceWithDetails> = {}): RaceWithDetails {
   return {
@@ -143,6 +147,37 @@ describe("public ticket status helper", () => {
     expect(officialSellerHref(officialTicketStatusEntry(ON_SALE_F1))).toMatch(
       /^https:\/\/ticketing\.formula1\.com\/bahrain\//
     )
+  })
+
+  it("points the Qatar MotoGP, Indianapolis 500 and Abu Dhabi rows at the current sellers", () => {
+    const qatar = RACE_TICKET_STATUS[QATAR_MOTOGP]
+    expect(qatar.status).toBe("on_sale")
+    expect(qatar.checkedOn).toBe("2026-11-29")
+    expect(qatar.sellerUrl).toBe("https://tickets.lcsc.qa")
+    expect(qatar.sellerName).toBe("Lusail International Circuit ticket shop")
+    expect(officialSellerHref(qatar)).toBe("https://tickets.lcsc.qa/")
+
+    const indy = RACE_TICKET_STATUS[INDY_500]
+    expect(indy.status).toBe("on_sale")
+    expect(indy.checkedOn).toBe("2026-11-29")
+    expect(indy.sellerUrl).toBe("https://www.indianapolismotorspeedway.com")
+    expect(indy.sellerName).toBe("Indianapolis Motor Speedway")
+    expect(officialSellerHref(indy)).toBe(
+      "https://www.indianapolismotorspeedway.com/"
+    )
+
+    const abuDhabi2027 = RACE_TICKET_STATUS[ABU_DHABI_2027]
+    expect(abuDhabi2027.status).toBe("waitlist")
+    expect(abuDhabi2027.checkedOn).toBe("2026-11-29")
+    expect(abuDhabi2027.sellerUrl).toBe(
+      "https://ticketing.formula1.com/tickets/en/abu-dhabi/general-admission-f1-yas-marina-waitlist"
+    )
+    expect(abuDhabi2027.sellerName).toBe("Official F1 ticket store")
+    expect(officialSellerHref(abuDhabi2027)).toBe(
+      "https://ticketing.formula1.com/tickets/en/abu-dhabi/general-admission-f1-yas-marina-waitlist"
+    )
+
+    expect(RACE_TICKET_STATUS[ABU_DHABI_2026].status).toBe("on_sale")
   })
 
   it("keeps Key facts and the hero note in agreement for every catalogue slug", () => {
