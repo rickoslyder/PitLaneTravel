@@ -42,8 +42,7 @@ function clampLines(lines: number): CSSProperties {
 
 /**
  * The track doodle. It sits in the top row beside the flag, in its own flex
- * slot, so it can never run over the race name, venue or date below. It also
- * narrows with the card so the top row stays clear on the smallest cards.
+ * slot, so it can never run over the race name, venue or date below.
  */
 function FallbackMark() {
   return (
@@ -51,12 +50,7 @@ function FallbackMark() {
       aria-hidden="true"
       data-race-fallback-mark=""
       viewBox="0 0 160 96"
-      style={{
-        display: "block",
-        width: "clamp(30px, 12cqw, 44px)",
-        height: "auto",
-        flexShrink: 0
-      }}
+      style={{ display: "block", width: 44, height: "auto", flexShrink: 0 }}
     >
       <path
         d="M24 70c2-28 24-46 52-46h16c18 0 32 12 34 28 2 18-12 32-30 32-12 0-20-6-22-16-2-12 8-20 20-18"
@@ -119,8 +113,10 @@ export function RaceImageFallback({
         color: RACE_FALLBACK_INK,
         borderLeft: `4px solid ${RACE_FALLBACK_BRAND}`,
         boxShadow: "inset 0 0 0 1px rgba(28, 25, 22, 0.14)",
-        // The parent's aspect ratio is a minimum, not a fixed height, so the
-        // card grows with its type instead of clipping the date line.
+        // The parent frame is a flex column, so this fills the frame even
+        // when the aspect ratio gives it no definite height, and still grows
+        // with its type instead of clipping the date line.
+        flex: "1 1 auto",
         minHeight: "100%",
         // Type and padding scale with the card, so the date line always fits
         // inside the frame on the narrowest cards.
