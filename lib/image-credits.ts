@@ -163,7 +163,9 @@ function listPhotographs(): ImageCreditPhoto[] {
       licence: photo.licence,
       licenceUrl: photo.licenceUrl,
       commonsUrl: photo.sourcePageUrl,
-      ...pexelsSource(photo.sourcePageUrl),
+      ...(photo.sourceName
+        ? { sourceName: photo.sourceName }
+        : pexelsSource(photo.sourcePageUrl)),
       usedOn: [use]
     })
   }

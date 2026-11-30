@@ -269,6 +269,8 @@ export interface CircuitHubPhoto {
   width: number
   height: number
   alt: string
+  /** A visible caption, shown above the credit where the photo appears. */
+  caption?: string
   author: string
   sourcePageUrl: string
   credit: string
@@ -471,6 +473,7 @@ function hubPhoto(
     width: size.width,
     height: size.height,
     alt: photo.alt?.trim() || alt,
+    caption: photo.caption,
     author: photo.author,
     sourcePageUrl,
     credit: photo.credit,

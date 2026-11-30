@@ -980,6 +980,65 @@ describe("rights-safe photographs and stand photos", () => {
     }
   })
 
+  it("keys the COTA photo to the Turn 15 Grandstand and no other stand", () => {
+    const circuitSlug = "circuit-of-the-americas"
+    const caption =
+      "Turn 15 Grandstand at Circuit of the Americas, with the COTA Observation Tower behind it, photographed from Turn 12 during the 2013 United States Grand Prix."
+    const photo = findCircuitPhoto(
+      circuitSlug,
+      "photo-stand-turn-15-grandstand"
+    )
+    expect(photo).toMatchObject({
+      author: "Steve (mrlaugh)",
+      licence: "CC BY-SA 2.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+      credit: "Photo: Steve (mrlaugh), CC BY-SA 2.0 (cropped), via Flickr",
+      alt: "The packed Turn 15 Grandstand below the COTA Observation Tower at Circuit of the Americas, seen from Turn 12",
+      caption,
+      sourcePageUrl: "https://www.flickr.com/photos/mrlaugh/11243782573",
+      sourceName: "Flickr"
+    })
+    expect(photo?.sizes).toEqual([
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
+    ])
+    expectFiles(photo!)
+    for (const other of [
+      "turn-15-corner-grandstand",
+      "turn-12-grandstand",
+      "turn-1-grandstand",
+      "turn-19-grandstand"
+    ]) {
+      expect(findCircuitPhoto(circuitSlug, `photo-stand-${other}`)).toBeNull()
+    }
+
+    const listed = IMAGE_CREDIT_PHOTOS.find(
+      row =>
+        row.commonsUrl === "https://www.flickr.com/photos/mrlaugh/11243782573"
+    )
+    expect(listed).toMatchObject({
+      author: "Steve (mrlaugh)",
+      licence: "CC BY-SA 2.0",
+      sourceName: "Flickr"
+    })
+    expect(listed?.usedOn).toContainEqual({
+      href: "/circuits/circuit-of-the-americas",
+      name: "Circuit of The Americas"
+    })
+
+    const { hub, html } = render(
+      input({
+        circuit: circuit({ name: "Circuit of The Americas" }),
+        grandstands: [
+          { ...stand(), name: "Turn 15 Grandstand", slug: "turn-15-grandstand" }
+        ]
+      })
+    )
+    expect(hub.seating?.stands[0]?.photo?.caption).toBe(caption)
+    expect(html).toContain(caption)
+    expect(html).toContain("Turn 15 Grandstand at Circuit of the Americas")
+  })
+
   it("lists the new credits and drops the removed files", () => {
     for (const author of [
       "Anna Zvereva",

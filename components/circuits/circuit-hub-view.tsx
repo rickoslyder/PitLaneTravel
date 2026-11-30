@@ -129,6 +129,7 @@ function HubPhoto({
         className={cn("h-auto w-full rounded-lg", imageClassName)}
       />
       <figcaption className="attribution pt-1">
+        {photo.caption ? <span className="block">{photo.caption}</span> : null}
         <CreditLine photo={photo} />
       </figcaption>
     </figure>

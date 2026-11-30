@@ -21,14 +21,18 @@ export type CircuitPhoto = {
   /** Available widths, smallest first. Height is for the same width. */
   sizes: readonly { width: number; height: number }[]
   author: string
-  /** Wikimedia Commons or Pexels file page. */
+  /** Wikimedia Commons, Flickr or Pexels file page. */
   sourcePageUrl: string
+  /** The photo site, when the file page is not on Wikimedia Commons. */
+  sourceName?: string
   credit: string
   creditHtml: string
   licence: string
   licenceUrl: string
   /** Alt text for the photograph. Falls back to the slot's generic text. */
   alt?: string
+  /** A visible caption, shown above the credit where the photo appears. */
+  caption?: string
   /** Lists a non-hero slot on the public photograph credits page. */
   creditPage?: boolean
 }
@@ -726,6 +730,26 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:2019%E2%80%9320_FIA_World_Endurance_Championship_-_2020_Lone_Star_Le_Mans_-_Circuit_of_the_Americas.jpg" target="_blank" rel="noopener noreferrer">United Autosports</a>, via <a href="https://commons.wikimedia.org/wiki/File:2019%E2%80%9320_FIA_World_Endurance_Championship_-_2020_Lone_Star_Le_Mans_-_Circuit_of_the_Americas.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
     licence: "CC BY-SA 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    circuitSlug: "circuit-of-the-americas",
+    slot: "photo-stand-turn-15-grandstand",
+    sizes: [
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
+    ],
+    author: "Steve (mrlaugh)",
+    sourcePageUrl: "https://www.flickr.com/photos/mrlaugh/11243782573",
+    sourceName: "Flickr",
+    credit: "Photo: Steve (mrlaugh), CC BY-SA 2.0 (cropped), via Flickr",
+    creditHtml:
+      'Photo: <a href="https://www.flickr.com/photos/mrlaugh/11243782573" target="_blank" rel="noopener noreferrer">Steve (mrlaugh)</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a> (cropped), via <a href="https://www.flickr.com/photos/mrlaugh/11243782573" target="_blank" rel="noopener noreferrer">Flickr</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    alt: "The packed Turn 15 Grandstand below the COTA Observation Tower at Circuit of the Americas, seen from Turn 12",
+    caption:
+      "Turn 15 Grandstand at Circuit of the Americas, with the COTA Observation Tower behind it, photographed from Turn 12 during the 2013 United States Grand Prix.",
+    creditPage: true
   },
   {
     circuitSlug: "circuit-zandvoort",
