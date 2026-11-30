@@ -68,6 +68,14 @@ export function displayDistanceKm(
   identity?: DistanceIdentity | null
 ): string | null {
   if (value == null) return null
+  if (typeof value === "string") {
+    const trimmed = value.trim()
+    if (!trimmed) return null
+    // Official phrases such as "about 15–20 km" are already display-ready.
+    if (/\bkm\b/i.test(trimmed) && !/^\d+(\.\d+)?$/.test(trimmed)) {
+      return trimmed
+    }
+  }
   const numeric = typeof value === "number" ? value : Number(value)
   if (!Number.isFinite(numeric) || numeric <= 0) return null
   return formatDistanceKm(numeric, {
@@ -81,6 +89,8 @@ export interface CuratedAirport {
   latitude: number
   longitude: number
   distanceKm: number | null
+  /** Official distance already worded for display, used when a single km figure would be misleading. */
+  distanceLabel?: string
   transferTime: string | null
   transferMode: string | null
   sourceUrl: string
@@ -152,7 +162,8 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       latitude: 40.8986,
       longitude: 29.3092,
       distanceKm: null,
-      transferTime: "About 20 minutes",
+      distanceLabel: "about 15–20 km",
+      transferTime: null,
       transferMode: "By road",
       sourceUrl: ISTANBUL_SOURCE
     },
@@ -232,6 +243,16 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       distanceKm: 150,
       transferTime: null,
       transferMode: "Via the A14 and A4",
+      sourceUrl: SACHSENRING_SOURCE
+    },
+    {
+      name: "Prague Václav Havel Airport",
+      airportCode: "PRG",
+      latitude: 50.100833,
+      longitude: 14.26,
+      distanceKm: null,
+      transferTime: null,
+      transferMode: "By hire car",
       sourceUrl: SACHSENRING_SOURCE
     }
   ],
@@ -414,7 +435,8 @@ export function airportsForCircuit(
     latitude: String(airport.latitude),
     longitude: String(airport.longitude),
     distanceFromCircuit:
-      airport.distanceKm === null ? null : String(airport.distanceKm),
+      airport.distanceLabel ??
+      (airport.distanceKm === null ? null : String(airport.distanceKm)),
     transferTime: airport.transferTime,
     airportCode: airport.airportCode,
     timezone: null,

@@ -153,9 +153,6 @@ describe("2027 planning guides", () => {
       expect(guide!.body).not.toMatch(/\(video coming\)/i)
       expect(guide!.body).not.toMatch(/will sit here/i)
       expect(guide!.body).not.toMatch(/no player on (this |the )?page/i)
-      expect(guide!.body).not.toMatch(/\]\(\/flights\)/)
-      expect(guide!.body).not.toMatch(/\]\(\/hotels\)/)
-      expect(guide!.body).not.toMatch(/\]\(\/transport\)/)
       expect(guide!.body).not.toContain("<iframe")
       expect(guide!.body).not.toContain("<video")
       expect(guide!.body).not.toContain("/go/")
@@ -248,7 +245,6 @@ describe("2027 planning guides", () => {
       }
       expect(html).not.toContain("(video coming)")
       expect(html).not.toMatch(/will sit here/i)
-      expect(html).not.toMatch(/href="\/(flights|hotels|transport)(?:\/|"|\?)/)
       expect(html).not.toContain("<iframe")
     }
   })
@@ -268,7 +264,7 @@ describe("2027 planning guides", () => {
     }
   })
 
-  it("drops unfinished video placeholders and retired travel-tool links from every guide source", () => {
+  it("drops unfinished video placeholders from every guide source", () => {
     const roots = [
       path.join(process.cwd(), "content/guides"),
       path.join(process.cwd(), "content/race-hub-subpages")
@@ -285,9 +281,6 @@ describe("2027 planning guides", () => {
       expect(source, file).not.toMatch(/will sit here/i)
       expect(source, file).not.toMatch(/no player on (this |the )?page/i)
       expect(source, file).not.toMatch(/nothing to play yet/i)
-      expect(source, file).not.toMatch(/\]\(\/flights\)/)
-      expect(source, file).not.toMatch(/\]\(\/hotels\)/)
-      expect(source, file).not.toMatch(/\]\(\/transport\)/)
     }
   })
 })

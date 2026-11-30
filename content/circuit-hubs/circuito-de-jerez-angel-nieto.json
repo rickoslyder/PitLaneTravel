@@ -12,7 +12,7 @@
         "name": "Jerez Airport",
         "code": "XRY",
         "distance": "18 km",
-        "note": "by taxi or car.",
+        "note": "By taxi or car.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
@@ -28,7 +28,7 @@
         "name": "Málaga Airport",
         "code": "AGP",
         "distance": null,
-        "note": "by hire car.",
+        "note": "By hire car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       }
@@ -59,7 +59,7 @@
           "items": [
             {
               "label": "Jerez Airport (XRY)",
-              "text": "18 km to the circuit. By taxi or car."
+              "text": "18 km (11 mi) to the circuit. By taxi or car."
             },
             {
               "label": "Seville Airport (SVQ)",
@@ -67,7 +67,7 @@
             },
             {
               "label": "Málaga Airport (AGP)",
-              "text": "by hire car."
+              "text": "By hire car."
             }
           ],
           "body": null,

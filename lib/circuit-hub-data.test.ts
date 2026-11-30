@@ -215,6 +215,8 @@ describe("circuit hub with data", () => {
       "hero",
       ...ids
     ])
+    expect(html).toMatch(/<span id="getting-around-on-race-weekend"/)
+    expect(html).toContain("Getting around on race weekend")
     expect(matches(html, /<h3 id="([^"]+)"/g)).toEqual([
       "grandstands",
       "leaving",
@@ -250,7 +252,7 @@ describe("circuit hub with data", () => {
       "Nearest airport"
     ])
     expect(html).toContain('href="/races/abu-dhabi-grand-prix-2027-f1-2027"')
-    expect(html).toMatch(/checked \d{1,2} \w+ 2026/)
+    expect(html).toMatch(/checked [A-Z][a-z]+ \d{1,2}, 2026/)
     expect(hub.keyFacts[3].text).toBe(
       "Zayed International, Abu Dhabi (AUH), about 15 km (9 mi) from the circuit"
     )

@@ -10,7 +10,7 @@
         "name": "Buenos Aires Ezeiza International Airport",
         "code": "EZE",
         "distance": null,
-        "note": "by taxi, remis or app car.",
+        "note": "By taxi, remis or app car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       },
@@ -18,7 +18,7 @@
         "name": "Aeroparque Jorge Newbery",
         "code": "AEP",
         "distance": null,
-        "note": "by taxi or app car. You can also go by city bus or Subte through the centre.",
+        "note": "By taxi or app car. You can also go by city bus or Subte through the centre.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       }
@@ -53,11 +53,11 @@
           "items": [
             {
               "label": "Buenos Aires Ezeiza International Airport (EZE)",
-              "text": "by taxi, remis or app car."
+              "text": "By taxi, remis or app car."
             },
             {
               "label": "Aeroparque Jorge Newbery (AEP)",
-              "text": "by taxi or app car. You can also go by city bus or Subte through the centre."
+              "text": "By taxi or app car. You can also go by city bus or Subte through the centre."
             }
           ],
           "body": null,

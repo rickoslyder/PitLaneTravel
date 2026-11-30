@@ -77,13 +77,40 @@ describe("withMiles", () => {
     expect(withMiles("top speed 340 km/h")).toBe("top speed 340 km/h")
     expect(withMiles("29 km (18 mi)")).toBe("29 km (18 mi)")
   })
+
+  it("does not double-convert miles-first rows such as Barber and Laguna Seca", () => {
+    expect(
+      withMiles(
+        "about 14 miles (23 km) from the circuit. Hire a car, or take a taxi or rideshare."
+      )
+    ).toBe(
+      "about 14 miles (23 km) from the circuit. Hire a car, or take a taxi or rideshare."
+    )
+    expect(
+      withMiles(
+        "7 miles (11 km) from the track. Hire a car, or take a taxi or rideshare."
+      )
+    ).toBe(
+      "7 miles (11 km) from the track. Hire a car, or take a taxi or rideshare."
+    )
+    expect(withMiles("75 miles (121 km) from the track, by hire car.")).toBe(
+      "75 miles (121 km) from the track, by hire car."
+    )
+    expect(withMiles("106 miles (171 km) from the track, by hire car.")).toBe(
+      "106 miles (171 km) from the track, by hire car."
+    )
+    expect(withMiles("107 miles (172 km) from the track, by hire car.")).toBe(
+      "107 miles (172 km) from the track, by hire car."
+    )
+  })
 })
 
 describe("withMiles never double-converts", () => {
-  it("leaves miles-first rows and bracketed conversions alone", () => {
-    const miFirst = "about 14 miles (23 km)"
-    expect(withMiles(miFirst)).toBe(miFirst)
-    expect(withMiles(miFirst, "long")).toBe(miFirst)
+  it("leaves bracketed conversions of miles-first copy alone", () => {
+    expect(withMiles("about 14 miles (23 km)")).toBe("about 14 miles (23 km)")
+    expect(withMiles("about 14 miles (23 km)", "long")).toBe(
+      "about 14 miles (23 km)"
+    )
     expect(withMiles("14 mi (about 23 km)")).toBe("14 mi (about 23 km)")
     expect(withMiles("about 23 km (14 miles)", "long")).toBe(
       "about 23 km (14 miles)"

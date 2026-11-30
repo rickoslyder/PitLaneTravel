@@ -11,7 +11,7 @@
         "name": "Birmingham-Shuttlesworth International Airport",
         "code": "BHM",
         "distance": null,
-        "note": "about 14 miles (23 km) from the circuit. Hire a car, or take a taxi or rideshare.",
+        "note": "about 23 km (14 mi) from the circuit. Hire a car, or take a taxi or rideshare.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       },
@@ -54,7 +54,7 @@
           "items": [
             {
               "label": "Birmingham-Shuttlesworth International Airport (BHM)",
-              "text": "14 miles (23 km) from the circuit. Hire a car, or take a taxi or rideshare."
+              "text": "23 km (14 mi) from the circuit. Hire a car, or take a taxi or rideshare."
             },
             {
               "label": "Atlanta Hartsfield-Jackson International Airport (ATL)",

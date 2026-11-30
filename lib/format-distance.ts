@@ -74,11 +74,27 @@ const KM_FIGURE =
  * for display, e.g. "about 15–20 km" becomes "about 15–20 km (9–12 mi)".
  * A figure that already carries miles in brackets is left alone, as is a km
  * figure that is the bracketed conversion of miles-first copy, and speeds
- * ("km/h"). Running text through twice changes nothing. Race names such as "Qatar 1812 km" are not distances, so
- * only pass distance text in.
+ * ("km/h"). Running text through twice changes nothing. Race names such as
+ * "Qatar 1812 km" are not distances, so only pass distance text in.
  */
-/** Text just before a km figure that is itself the conversion of a miles figure. */
-const AFTER_MILES = /\b(?:mi|miles?)\s*\(\s*(?:about\s+)?$/i
+/**
+ * True when this "N km" is already a conversion: either miles follow in
+ * brackets, or the kilometres themselves sit in brackets after a miles figure.
+ */
+function kmAlreadyConverted(
+  source: string,
+  offset: number,
+  match: string
+): boolean {
+  const after = source.slice(offset + match.length)
+  if (/^\s*\(/.test(after)) return true
+  const before = source.slice(0, offset)
+  const open = before.lastIndexOf("(")
+  if (open >= 0 && !before.slice(open).includes(")")) {
+    if (/\b(?:miles?|mi)\s*$/i.test(before.slice(0, open))) return true
+  }
+  return false
+}
 
 export function withMiles(
   text: string,
@@ -86,10 +102,8 @@ export function withMiles(
 ): string {
   return text.replace(
     KM_FIGURE,
-    (match, about, first, dash, second, offset) => {
-      // Miles-first copy ("about 14 miles (23 km)") is already converted.
-      const before = text.slice(0, offset as number)
-      if (AFTER_MILES.test(before)) return match
+    (match, about, first, dash, second, offset, source) => {
+      if (kmAlreadyConverted(source, offset, match)) return match
       const lead = about ?? ""
       const a = Number(first)
       if (!Number.isFinite(a) || a <= 0) return match

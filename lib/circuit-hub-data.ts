@@ -109,7 +109,7 @@ export const CIRCUIT_HUB_SECTION_LABELS: Record<CircuitHubSectionId, string> = {
   sources: "Sources"
 }
 
-/** DOM id for a section heading. Getting around also keeps #getting-around. */
+/** DOM id for a section heading. The heading keeps #getting-around; #getting-around-on-race-weekend is an alias. */
 export function circuitHubSectionHeadingId(id: CircuitHubSectionId): string {
   return id === "getting-around" ? "getting-around-on-race-weekend" : id
 }
@@ -610,8 +610,9 @@ function distanceKilometres(distance: string | null): number | null {
 
 /**
  * Airport named in the key facts. List order is the display order, which
- * published copy may not sort by distance. When every distance is known,
- * the nearest row is chosen on its own.
+ * published copy may not sort by distance. The shortest known distance is
+ * named "Nearest airport". If no distance is known, the first listed row
+ * is labelled "Airport".
  */
 function airportDistancePhrase(distance: string): string {
   if (/from the circuit\b/i.test(distance)) return distance

@@ -74,12 +74,6 @@ function signedOutAfterClerkFailure(req: NextRequest) {
 }
 
 const permanentMoves = new Map<string, string>([
-  ["/flights", "/circuits"],
-  ["/hotels", "/circuits"],
-  ["/transport", "/circuits"],
-  ["/flights/", "/circuits"],
-  ["/hotels/", "/circuits"],
-  ["/transport/", "/circuits"],
   ["/circuits/portimao", "/circuits/autodromo-internacional-do-algarve"],
   ["/circuits/portimao/", "/circuits/autodromo-internacional-do-algarve"],
   [
@@ -99,11 +93,13 @@ const permanentMoves = new Map<string, string>([
   [
     "/circuits/sepang/grandstands/",
     "/circuits/petronas-sepang-international-circuit"
-  ]
+  ],
+  ["/hotels/transport", "/transport"],
+  ["/hotels/transport/", "/transport"]
 ])
 
 export default function middleware(req: NextRequest, event: NextFetchEvent) {
-  // Next would otherwise 308 trailing slashes before the 301 in
+  // Next would otherwise 308 trailing slashes before a 301 in
   // next.config.mjs. Exact paths only, so /flights/confirmation is unchanged.
   const movedTo = permanentMoves.get(req.nextUrl.pathname)
   if (movedTo) {
