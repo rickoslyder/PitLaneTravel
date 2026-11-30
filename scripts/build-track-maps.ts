@@ -22,6 +22,7 @@ import {
 import { join } from "node:path"
 import { BRAND_COLORS } from "@/lib/brand-colors"
 import { slugify } from "@/lib/series"
+import { TRACK_MAPS, type TrackMapRecord } from "@/data/track-maps"
 
 const ROOT = process.cwd()
 const OUT_DIR = join(ROOT, "public/images/track-maps")
@@ -82,6 +83,7 @@ const RELATION_IDS: Record<string, readonly number[]> = {
   "autodromo-enzo-e-dino-ferrari": [9291096],
   "autodromo-hermanos-rodriguez": [16251935, 10715575],
   "autodromo-internacional-ayrton-senna": [15921950],
+  "autodromo-internacional-do-algarve": [7509968],
   "autodromo-internazionale-del-mugello": [8487163],
   "autodromo-jose-carlos-pace": [6781071],
   "autodromo-nazionale-monza": [284565],
@@ -883,8 +885,30 @@ type RecordOut = {
   hasStart: boolean
 }
 
-function writeData(records: RecordOut[]) {
-  const rows = records
+function writeData(records: RecordOut[], only: Set<string> | null) {
+  let merged = records
+  if (only) {
+    const existing: RecordOut[] = (
+      TRACK_MAPS as readonly TrackMapRecord[]
+    ).map(record => ({
+      slug: record.slug,
+      name: record.name,
+      src: record.src,
+      author: record.author,
+      licence: record.licence,
+      licenceUrl: record.licenceUrl,
+      sourceUrl: record.sourceUrl,
+      note: record.note,
+      source: record.source as "openstreetmap",
+      lengthM: 0,
+      hasStart: false
+    }))
+    const bySlug = new Map(existing.map(record => [record.slug, record]))
+    for (const record of records) bySlug.set(record.slug, record)
+    merged = [...bySlug.values()]
+  }
+
+  const rows = merged
     .slice()
     .sort((a, b) => a.name.localeCompare(b.name, "en-GB"))
     .map(record => {
@@ -971,12 +995,26 @@ export const PREVIOUS_OFFICIAL_MAP_SLUGS = [
   writeFileSync(DATA_FILE, source)
 }
 
+function parseOnly(argv: string[]): Set<string> | null {
+  const arg = argv.find(flag => flag.startsWith("--only="))
+  if (!arg) return null
+  const slugs = arg
+    .slice("--only=".length)
+    .split(",")
+    .map(slug => slug.trim())
+    .filter(Boolean)
+  return slugs.length ? new Set(slugs) : null
+}
+
 async function main() {
+  const only = parseOnly(process.argv)
   mkdirSync(OUT_DIR, { recursive: true })
-  for (const file of readdirSync(OUT_DIR)) {
-    if (file.endsWith(".svg")) rmSync(join(OUT_DIR, file))
+  if (!only) {
+    for (const file of readdirSync(OUT_DIR)) {
+      if (file.endsWith(".svg")) rmSync(join(OUT_DIR, file))
+    }
   }
-  const jobs = loadCircuits()
+  const jobs = loadCircuits().filter(job => !only || only.has(job.slug))
   console.log(`circuits ${jobs.length}`)
   const records: RecordOut[] = []
   const gaps: { slug: string; name: string; reason: string }[] = []
@@ -1044,10 +1082,12 @@ async function main() {
     })
   }
 
-  writeData(records)
-  const missing = REQUIRED_SLUGS.filter(
-    slug => !records.some(record => record.slug === slug)
-  )
+  writeData(records, only)
+  const missing = only
+    ? []
+    : REQUIRED_SLUGS.filter(
+        slug => !records.some(record => record.slug === slug)
+      )
   console.log(`\nwritten ${records.length}`)
   console.log(`osm ${records.length}`)
   console.log(`commons 0`)

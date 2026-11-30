@@ -126,6 +126,27 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     ]
   },
   {
+    slug: "autodromo-internacional-do-algarve",
+    name: "Autódromo Internacional do Algarve",
+    src: "/images/track-maps/autodromo-internacional-do-algarve.svg",
+    author: "OpenStreetMap contributors",
+    licence: "ODbL",
+    licenceUrl: "https://opendatacommons.org/licenses/odbl/",
+    sourceUrl: "https://www.openstreetmap.org/relation/7509968",
+    note: "Simplified and redrawn from OpenStreetMap geometry. The start/finish mark is where OpenStreetMap marks it.",
+    source: "openstreetmap",
+    usedOn: [
+      {
+        href: "/circuits/autodromo-internacional-do-algarve",
+        name: "the circuit guide"
+      },
+      {
+        href: "/circuits/autodromo-internacional-do-algarve/grandstands",
+        name: "the grandstand guide"
+      }
+    ]
+  },
+  {
     slug: "autodromo-internazionale-del-mugello",
     name: "Autodromo Internazionale del Mugello",
     src: "/images/track-maps/autodromo-internazionale-del-mugello.svg",
