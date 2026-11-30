@@ -634,6 +634,25 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     creditPage: true
   },
   {
+    circuitSlug: "circuit-de-spa-francorchamps",
+    slot: "photo-stand-gold-1-pit-straight",
+    sizes: [
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
+    ],
+    author: "ph-stop",
+    sourcePageUrl: "https://www.flickr.com/photos/ph-stop/2851043587",
+    sourceName: "Flickr",
+    credit: "Photo: ph-stop, CC BY-SA 2.0 (cropped), via Flickr",
+    creditHtml:
+      'Photo: <a href="https://www.flickr.com/photos/ph-stop/2851043587" target="_blank" rel="noopener noreferrer">ph-stop</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a> (cropped), via <a href="https://www.flickr.com/photos/ph-stop/2851043587" target="_blank" rel="noopener noreferrer">Flickr</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    alt: "The covered Gold 1 grandstand opposite the pit lane at Spa-Francorchamps, full of fans, with crowds on the Raidillon hillside behind",
+    caption: "View from Gold 1 (2008)",
+    creditPage: true
+  },
+  {
     circuitSlug: "circuit-gilles-villeneuve",
     slot: "photo-getting-there",
     sizes: [

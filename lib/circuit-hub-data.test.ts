@@ -1039,6 +1039,74 @@ describe("rights-safe photographs and stand photos", () => {
     expect(html).toContain("Turn 15 Grandstand at Circuit of the Americas")
   })
 
+  it("keys the Spa Gold 1 photo to gold-1-pit-straight only", () => {
+    const circuitSlug = "circuit-de-spa-francorchamps"
+    const sourcePageUrl = "https://www.flickr.com/photos/ph-stop/2851043587"
+    const caption = "View from Gold 1 (2008)"
+    const photo = findCircuitPhoto(
+      circuitSlug,
+      "photo-stand-gold-1-pit-straight"
+    )
+    expect(photo).toMatchObject({
+      author: "ph-stop",
+      licence: "CC BY-SA 2.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+      credit: "Photo: ph-stop, CC BY-SA 2.0 (cropped), via Flickr",
+      alt: "The covered Gold 1 grandstand opposite the pit lane at Spa-Francorchamps, full of fans, with crowds on the Raidillon hillside behind",
+      caption,
+      sourcePageUrl,
+      sourceName: "Flickr"
+    })
+    expect(photo?.sizes).toEqual([
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
+    ])
+    expectFiles(photo!)
+    const spaStands = CIRCUIT_PHOTOS.filter(
+      entry =>
+        entry.circuitSlug === circuitSlug &&
+        entry.slot.startsWith("photo-stand-")
+    )
+    expect(
+      spaStands.filter(entry => entry.sourcePageUrl === sourcePageUrl)
+    ).toHaveLength(1)
+    expect(
+      findCircuitPhoto(circuitSlug, "photo-stand-gold-3-eau-rouge-raidillon")
+        ?.sourcePageUrl
+    ).not.toBe(sourcePageUrl)
+
+    const listed = IMAGE_CREDIT_PHOTOS.find(
+      row => row.commonsUrl === sourcePageUrl
+    )
+    expect(listed).toMatchObject({
+      author: "ph-stop",
+      licence: "CC BY-SA 2.0",
+      sourceName: "Flickr"
+    })
+    expect(listed?.usedOn).toContainEqual({
+      href: "/circuits/circuit-de-spa-francorchamps",
+      name: "Circuit de Spa-Francorchamps"
+    })
+
+    const { hub, html } = render(
+      input({
+        circuit: circuit({ name: "Circuit de Spa-Francorchamps" }),
+        grandstands: [
+          {
+            ...stand(),
+            name: "Gold 1 (Pit straight)",
+            slug: "gold-1-pit-straight"
+          }
+        ]
+      })
+    )
+    expect(hub.seating?.stands[0]?.photo?.caption).toBe(caption)
+    expect(html).toContain(caption)
+    expect(html).toContain(
+      "The covered Gold 1 grandstand opposite the pit lane at Spa-Francorchamps, full of fans, with crowds on the Raidillon hillside behind"
+    )
+  })
+
   it("lists the new credits and drops the removed files", () => {
     for (const author of [
       "Anna Zvereva",
