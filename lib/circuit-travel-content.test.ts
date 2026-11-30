@@ -5,6 +5,8 @@ import { raceAnchor } from "@/components/packages/official-packages"
 import { OFFICIAL_PACKAGE_RACES } from "@/data/official-packages"
 import {
   applyStoredAirports,
+  capitalizePhrase,
+  sortAirportsByDistance,
   getCircuitTravelContent,
   getCircuitTravelSection,
   listCircuitTravelContentSlugs,
@@ -116,7 +118,7 @@ describe("circuit travel content loader", () => {
     const pvg = content.keyFacts.nearestAirports.find(row => row.code === "PVG")
     expect(sha?.distance).toBe("20 km")
     expect(sha?.overridesStoredDistance).toBe(true)
-    expect(pvg?.distance).toBeNull()
+    expect(pvg?.distance).toBe("about 70 km")
     expect(pvg?.overridesStoredDistance).toBe(true)
 
     const merged = applyStoredAirports(content, [
@@ -145,7 +147,7 @@ describe("circuit travel content loader", () => {
       merged.keyFacts.nearestAirports.map(row => [row.code, row])
     )
     expect(airports.SHA?.distance).toBe("20 km")
-    expect(airports.PVG?.distance).toBeNull()
+    expect(airports.PVG?.distance).toBe("about 70 km")
     expect(airports.WUX?.distance).toBe("77 km")
     expect(airports.NTG?.distance).toBe("85 km")
     const packed = JSON.stringify(merged.keyFacts.nearestAirports)
@@ -229,5 +231,20 @@ describe("parseCircuitTravelContent", () => {
     expect(() =>
       parseCircuitTravelContent(tweaked, "sachsenring.json")
     ).toThrow(/slug does not match/)
+  })
+
+  it("sorts airports by kilometre distance and leaves unmeasured rows last", () => {
+    const sorted = sortAirportsByDistance([
+      { code: "SIN", distance: "about 21 km" },
+      { code: "XSP", distance: "14 km" },
+      { code: "ZZZ", distance: null },
+      { code: "CBG", distance: "82 km" }
+    ])
+    expect(sorted.map(row => row.code)).toEqual(["XSP", "SIN", "CBG", "ZZZ"])
+  })
+
+  it("capitalises a lowercase airport note without changing the rest", () => {
+    expect(capitalizePhrase("by hire car.")).toBe("By hire car.")
+    expect(capitalizePhrase("Hire a car.")).toBe("Hire a car.")
   })
 })

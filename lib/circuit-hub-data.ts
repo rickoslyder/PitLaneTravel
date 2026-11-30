@@ -54,6 +54,7 @@ import {
 import { slugify } from "@/lib/series"
 import {
   applyStoredAirports,
+  capitalizePhrase,
   getCircuitTravelContent,
   getCircuitTravelSection,
   type CircuitTravelContent,
@@ -324,6 +325,11 @@ export interface CircuitHub {
   geo: { latitude: number; longitude: number } | null
   /** Structured travel copy, when a published content file exists. */
   travel: CircuitTravelContent | null
+  /**
+   * Subsection ids from the stored layout that travel copy still has to
+   * keep as alias anchors, plus airports when the travel card is shown.
+   */
+  anchorAliases: readonly CircuitHubSubsectionId[]
 }
 
 const PUBLIC_MODES = new Set([
@@ -596,7 +602,7 @@ function withoutCitations(slot: FanTipSlot): FanTipSlot {
 function airportSummary(airport: CircuitHubAirport): string | null {
   const parts = [airport.transferTime, airport.transferMode]
     .filter((part): part is string => part !== null)
-    .map(sentence)
+    .map(part => sentence(capitalizePhrase(part)))
   return parts.length > 0 ? `From ${airport.name}: ${parts.join(" ")}` : null
 }
 
@@ -628,12 +634,18 @@ function nearestListedAirport(airports: readonly CircuitHubAirport[]): {
   if (!first) return null
   if (airports.length === 1) return { airport: first, known: true }
   const lengths = airports.map(airport => distanceKilometres(airport.distance))
-  if (lengths.some(length => length == null)) {
-    return { airport: first, known: false }
-  }
-  let best = 0
-  for (let index = 1; index < airports.length; index++) {
+  const measured = lengths.flatMap((length, index) =>
+    length == null ? [] : [index]
+  )
+  if (measured.length === 0) return { airport: first, known: false }
+  let best = measured[0]!
+  for (const index of measured) {
     if (lengths[index]! < lengths[best]!) best = index
+  }
+  // When the first listed airport has no kilometre figure, don't call
+  // another row the nearest: an unmeasured airport may be closer.
+  if (measured.length < airports.length && lengths[0] == null) {
+    return { airport: first, known: false }
   }
   return { airport: airports[best]!, known: true }
 }
@@ -681,6 +693,7 @@ function renderedAnchorIds(input: {
   hasTickets: boolean
   hasSeating: boolean
   hasFanTips: boolean
+  anchorAliases?: readonly CircuitHubSubsectionId[]
 }): Set<string> {
   const ids = new Set<string>()
   if (input.hasKeyFacts) ids.add("key-facts")
@@ -705,6 +718,9 @@ function renderedAnchorIds(input: {
       ids.add(id)
       if (id === "getting-around") ids.add("getting-around-on-race-weekend")
     }
+    if (input.airports.length > 0) ids.add("airports")
+    for (const id of input.anchorAliases ?? []) ids.add(id)
+    if (input.leaving) ids.add("leaving")
     return ids
   }
 
@@ -1117,6 +1133,13 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   const travel = publishedTravel
     ? applyStoredAirports(publishedTravel, storedAirportsFromHub(airports))
     : null
+  const storedAliases: CircuitHubSubsectionId[] = []
+  if (airports.length > 0) storedAliases.push("airports")
+  if (airports.some(airport => airport.transferTime || airport.transferMode)) {
+    storedAliases.push("transfers")
+  }
+  if (longDistance.length > 0) storedAliases.push("long-distance")
+  for (const group of transportGroups) storedAliases.push(group.id)
   // Editorial copy replaces stored/curated airport and transport notes so
   // dropped text and old distances cannot appear beside the published figures.
   if (travel) {
@@ -1142,6 +1165,15 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   const whatToBring = slot("what-you-can-bring")
   const remaining = slots.filter(entry => !SLOTS_SHOWN_ELSEWHERE.has(entry.id))
   const fanTips = box && remaining.length ? { box, slots: remaining } : null
+  const anchorAliases: CircuitHubSubsectionId[] = travel
+    ? [
+        ...new Set([
+          ...storedAliases,
+          ...(airports.length > 0 ? (["airports"] as const) : []),
+          ...(leaving ? (["leaving"] as const) : [])
+        ])
+      ]
+    : []
 
   const keyFacts: CircuitHubFact[] = []
   for (const { series: entry, race } of nextBySeries) {
@@ -1210,7 +1242,8 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
       hasRaces: upcomingRaces.length + finishedRaces.length > 0,
       hasTickets: tickets.length > 0,
       hasSeating: seating !== null,
-      hasFanTips: fanTips !== null
+      hasFanTips: fanTips !== null,
+      anchorAliases
     })
   })
   const sources = buildSources({
@@ -1325,6 +1358,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     photoCredits,
     sections,
     travel,
+    anchorAliases,
     geo:
       Number.isFinite(latitude) &&
       Number.isFinite(longitude) &&

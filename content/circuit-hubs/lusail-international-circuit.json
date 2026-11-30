@@ -9,8 +9,8 @@
       {
         "name": "Hamad International",
         "code": "DOH",
-        "distance": "34 minutes by road",
-        "note": "Or take the Doha Metro Red Line to Qatar University station, then the free shuttle. Or take a taxi.",
+        "distance": "about 30 km",
+        "note": "34 minutes by road. Or take the Doha Metro Red Line to Qatar University station, then the free shuttle. Or take a taxi.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
@@ -41,7 +41,7 @@
           "items": [
             {
               "label": "Hamad International (DOH)",
-              "text": "34 minutes by road. Or take the Doha Metro Red Line to Qatar University station, then the free shuttle. Or take a taxi."
+              "text": "About 30 km, then 34 minutes by road. Or take the Doha Metro Red Line to Qatar University station, then the free shuttle. Or take a taxi."
             }
           ],
           "body": null,

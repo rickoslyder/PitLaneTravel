@@ -20,9 +20,9 @@
       {
         "name": "Shanghai Pudong International",
         "code": "PVG",
-        "distance": null,
-        "note": "the farther of the two airports, so allow plenty of time. Take a taxi or ride-hailing car, or Metro Line 2, then change to Line 11.",
-        "distanceSource": "pending",
+        "distance": "about 70 km",
+        "note": "The farther of the two airports, so allow plenty of time. Take a taxi or ride-hailing car, or Metro Line 2, then change to Line 11.",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],
@@ -61,7 +61,7 @@
             },
             {
               "label": "Shanghai Pudong International (PVG)",
-              "text": "the farther of the two airports, so allow plenty of time. Take a taxi or ride-hailing car, or Metro Line 2, then change to Line 11."
+              "text": "About 70 km, the farther of the two airports, so allow plenty of time. Take a taxi or ride-hailing car, or Metro Line 2, then change to Line 11."
             }
           ],
           "body": null,

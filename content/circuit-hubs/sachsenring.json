@@ -9,14 +9,6 @@
   "keyFacts": {
     "nearestAirports": [
       {
-        "name": "Leipzig/Halle",
-        "code": "LEJ",
-        "distance": "150 km",
-        "note": "by the recommended route: the A14 towards Dresden to the Nossen junction, then the A4 towards Eisenach. Hire a car, or take the train to Hohenstein-Ernstthal.",
-        "distanceSource": "editorial",
-        "overridesStoredDistance": true
-      },
-      {
         "name": "Dresden",
         "code": "DRS",
         "distance": "95 km",
@@ -25,10 +17,18 @@
         "overridesStoredDistance": true
       },
       {
+        "name": "Leipzig/Halle",
+        "code": "LEJ",
+        "distance": "150 km",
+        "note": "By the recommended route: the A14 towards Dresden to the Nossen junction, then the A4 towards Eisenach. Hire a car, or take the train to Hohenstein-Ernstthal.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      },
+      {
         "name": "Prague Václav Havel",
         "code": "PRG",
         "distance": null,
-        "note": "by hire car.",
+        "note": "By hire car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       }
@@ -66,16 +66,16 @@
           "intro": "Allow longer on race days.",
           "items": [
             {
-              "label": "Leipzig/Halle (LEJ)",
-              "text": "150 km by the recommended route: the A14 towards Dresden to the Nossen junction, then the A4 towards Eisenach. Hire a car, or take the train to Hohenstein-Ernstthal."
-            },
-            {
               "label": "Dresden (DRS)",
               "text": "95 km. Hire a car and take the A4 towards Eisenach."
             },
             {
+              "label": "Leipzig/Halle (LEJ)",
+              "text": "150 km by the recommended route: the A14 towards Dresden to the Nossen junction, then the A4 towards Eisenach. Hire a car, or take the train to Hohenstein-Ernstthal."
+            },
+            {
               "label": "Prague Václav Havel (PRG)",
-              "text": "by hire car."
+              "text": "By hire car."
             }
           ],
           "body": null,

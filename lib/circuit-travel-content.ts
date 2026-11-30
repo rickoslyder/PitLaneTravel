@@ -223,6 +223,47 @@ function sameAirport(
   return left.name.trim().toLowerCase() === right.name.trim().toLowerCase()
 }
 
+/** Kilometres from a display distance such as "about 95 km" or "14 km away". */
+export function airportDistanceKilometres(
+  distance: string | null | undefined
+): number | null {
+  if (!distance) return null
+  const match = /(\d+(?:\.\d+)?)\s*km\b/i.exec(distance)
+  if (!match) return null
+  const value = Number(match[1])
+  return Number.isFinite(value) && value > 0 ? value : null
+}
+
+/** Capitalise the first letter, leaving the rest of the phrase as written. */
+export function capitalizePhrase(value: string): string {
+  const trimmed = value.trim()
+  if (!trimmed) return trimmed
+  const first = trimmed[0]
+  if (first !== first.toLocaleLowerCase()) return trimmed
+  return first.toLocaleUpperCase() + trimmed.slice(1)
+}
+
+/**
+ * Display order for airport cards: shorter published kilometre figures
+ * first, rows without a kilometre figure after them, original order otherwise.
+ */
+export function sortAirportsByDistance<T extends { distance?: string | null }>(
+  airports: readonly T[]
+): T[] {
+  return airports
+    .map((airport, index) => ({ airport, index }))
+    .sort((left, right) => {
+      const leftKm = airportDistanceKilometres(left.airport.distance)
+      const rightKm = airportDistanceKilometres(right.airport.distance)
+      if (leftKm == null && rightKm == null) return left.index - right.index
+      if (leftKm == null) return 1
+      if (rightKm == null) return -1
+      if (leftKm !== rightKm) return leftKm - rightKm
+      return left.index - right.index
+    })
+    .map(entry => entry.airport)
+}
+
 /**
  * Merge stored or curated airport rows into file content.
  *
