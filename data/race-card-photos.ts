@@ -1003,5 +1003,26 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
         name: "Saudi Arabian Grand Prix 2027"
       }
     ]
+  },
+  {
+    src: "/images/race-cards/madring-formula-1.webp",
+    alt: "A Formula 1 car on the Madring circuit in Madrid, with the grandstand and hospitality building behind the track",
+    author: "Daniel Gonzalez Aguilera",
+    licence: "All rights reserved, used pending permission",
+    licenceUrl:
+      "https://www.flickrhelp.com/hc/en-us/articles/10710266545556-Using-Flickr-images-shared-by-other-members",
+    commonsUrl: "https://www.flickr.com/photos/red5isalive/55524547585/",
+    sourceName: "Flickr",
+    circuitImageUrl: "/images/race-cards/madring-formula-1.webp",
+    races: [
+      {
+        slug: "spanish-grand-prix-2026-f1-2026",
+        name: "Spanish Grand Prix 2026"
+      },
+      {
+        slug: "spanish-grand-prix-2027-f1-2027",
+        name: "Spanish Grand Prix 2027"
+      }
+    ]
   }
 ]
