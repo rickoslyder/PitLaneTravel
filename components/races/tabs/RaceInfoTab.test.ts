@@ -16,9 +16,27 @@ const emptyRace = {
 } as unknown as RaceWithDetails
 
 describe("raceInfoTabHasData", () => {
-  it("is false when the information tab has no description, track data, map, or history", () => {
+  it("is false when there is no description, track data, map, history, or fillable circuit and weekend data", () => {
     expect(raceInfoTabHasData(emptyRace)).toBe(false)
     expect(raceInfoTabHasData(emptyRace, undefined)).toBe(false)
+  })
+
+  it("is true when the circuit location or race dates can fill the tab", () => {
+    const filled = {
+      ...emptyRace,
+      date: "2026-07-11T12:00:00.000Z",
+      weekend_start: "2026-07-11T00:00:00.000Z",
+      weekend_end: "2026-07-12T00:00:00.000Z",
+      circuit_hub_path: "/circuits/tempelhof-airport-street-circuit",
+      series: { slug: "formula-e", name: "Formula E" },
+      circuit: {
+        ...emptyRace.circuit!,
+        name: "Tempelhof Airport Street Circuit",
+        location: "Berlin",
+        country: "Germany"
+      }
+    } as typeof emptyRace
+    expect(raceInfoTabHasData(filled)).toBe(true)
   })
 
   it("is true when any of those sections has real content", () => {

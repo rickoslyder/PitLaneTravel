@@ -725,3 +725,41 @@ async function assertPageOmitsPlaceholderPhoto(
   const html = await page.content()
   expect(html, label).not.toContain("placeholder.jpg")
 }
+
+test("/races in dark mode computes every dark brand token, before and after the full sheet loads", async ({
+  page
+}) => {
+  await page.addInitScript(() => {
+    try {
+      window.localStorage.setItem("theme", "dark")
+    } catch {
+      // Storage blocked: the test below then fails on the dark class.
+    }
+  })
+  const brandTokens = () =>
+    page.evaluate(() => {
+      const style = getComputedStyle(document.documentElement)
+      return {
+        dark: document.documentElement.classList.contains("dark"),
+        brand: style.getPropertyValue("--brand").trim().toLowerCase(),
+        brandText: style.getPropertyValue("--brand-text").trim().toLowerCase(),
+        brandTint: style.getPropertyValue("--brand-tint").trim().toLowerCase()
+      }
+    })
+  const response = await page.goto("/races", { waitUntil: "domcontentloaded" })
+  expect(response?.ok()).toBeTruthy()
+  await expect(page.locator("html")).toHaveClass(/\bdark\b/)
+  expect(await brandTokens()).toEqual({
+    dark: true,
+    brand: "#d9a273",
+    brandText: "#d9a273",
+    brandTint: "#2a2622"
+  })
+  await page.waitForLoadState("networkidle")
+  expect(await brandTokens()).toEqual({
+    dark: true,
+    brand: "#d9a273",
+    brandText: "#d9a273",
+    brandTint: "#2a2622"
+  })
+})

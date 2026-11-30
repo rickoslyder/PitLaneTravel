@@ -1,0 +1,115 @@
+{
+  "race_slug": "grand-prix-of-malaysia-2026-motogp-2026",
+  "series": "MotoGP",
+  "season": 2026,
+  "round": 19,
+  "circuit_slug": "petronas-sepang-international-circuit",
+  "weekend_start": "2026-10-30",
+  "weekend_end": "2026-11-01",
+  "sessions": [
+    {
+      "name": "Free Practice 1",
+      "start_local": "2026-10-30T10:45:00+08:00",
+      "start_utc": "2026-10-30T02:45:00Z",
+      "tz": "Asia/Kuala_Lumpur",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Practice",
+      "start_local": "2026-10-30T15:00:00+08:00",
+      "start_utc": "2026-10-30T07:00:00Z",
+      "tz": "Asia/Kuala_Lumpur",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Free Practice 2",
+      "start_local": "2026-10-31T10:10:00+08:00",
+      "start_utc": "2026-10-31T02:10:00Z",
+      "tz": "Asia/Kuala_Lumpur",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 1",
+      "start_local": "2026-10-31T10:50:00+08:00",
+      "start_utc": "2026-10-31T02:50:00Z",
+      "tz": "Asia/Kuala_Lumpur",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 2",
+      "start_local": "2026-10-31T11:15:00+08:00",
+      "start_utc": "2026-10-31T03:15:00Z",
+      "tz": "Asia/Kuala_Lumpur",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Tissot Sprint",
+      "start_local": "2026-10-31T15:00:00+08:00",
+      "start_utc": "2026-10-31T07:00:00Z",
+      "tz": "Asia/Kuala_Lumpur",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Warm Up",
+      "start_local": "2026-11-01T10:40:00+08:00",
+      "start_utc": "2026-11-01T02:40:00Z",
+      "tz": "Asia/Kuala_Lumpur",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Grand Prix race",
+      "start_local": "2026-11-01T15:00:00+08:00",
+      "start_utc": "2026-11-01T07:00:00Z",
+      "tz": "Asia/Kuala_Lumpur",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=ea2ba334-b943-462f-aedb-084ac38408d1&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Marc Marquez",
+        "team": "Ducati Lenovo Team",
+        "time_or_gap": "40'14.236"
+      },
+      {
+        "pos": 2,
+        "driver": "Pedro Acosta",
+        "team": "Red Bull KTM Factory Racing",
+        "time_or_gap": "+4.172"
+      },
+      {
+        "pos": 3,
+        "driver": "Alex Marquez",
+        "team": "BK8 Gresini Racing MotoGP",
+        "time_or_gap": "+5.955"
+      }
+    ],
+    "pole": {
+      "driver": "Alex Marquez",
+      "team": "BK8 Gresini Racing MotoGP",
+      "time": "1'56.493",
+      "note": "Pole = Q2 fastest (as printed on the race classification)"
+    },
+    "fastest_lap": {
+      "driver": "Pedro Acosta",
+      "team": "Red Bull KTM Factory Racing",
+      "time": "1'59.261",
+      "lap": 2
+    },
+    "classification_url": "https://www.motogp.com/en/gp-results/2026/mal/motogp/rac/classification",
+    "source_url": "https://resources.motogp.com/files/results/2026/MAL/MotoGP/RAC/Classification.pdf"
+  },
+  "circuit": {
+    "length_km": 5.543,
+    "laps": 20,
+    "lap_record": {
+      "time": "1'58.873",
+      "holder": "Alex Marquez",
+      "year": 2025,
+      "definition": "MotoGP race lap record (fastest lap set in a MotoGP race), per official circuit information sheet and race classification"
+    },
+    "source_url": "https://resources.motogp.com/files/results/2026/MAL/CircuitInformation.pdf"
+  }
+}

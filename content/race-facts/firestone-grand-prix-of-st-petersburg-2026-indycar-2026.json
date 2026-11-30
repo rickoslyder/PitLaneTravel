@@ -1,0 +1,90 @@
+{
+  "race_slug": "firestone-grand-prix-of-st-petersburg-2026-indycar-2026",
+  "series": "IndyCar",
+  "season": 2026,
+  "round": 1,
+  "circuit_slug": "streets-of-st-petersburg",
+  "weekend_start": "2026-02-27",
+  "weekend_end": "2026-03-01",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2026-02-27T13:30:00-05:00",
+      "start_utc": "2026-02-27T18:30:00Z",
+      "tz": "America/New_York",
+      "source_url": "https://www.indycar.com/Schedule/2026/St-Petersburg"
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2026-02-28T09:30:00-05:00",
+      "start_utc": "2026-02-28T14:30:00Z",
+      "tz": "America/New_York",
+      "source_url": "https://www.indycar.com/Schedule/2026/St-Petersburg"
+    },
+    {
+      "name": "Qualifications",
+      "start_local": "2026-02-28T16:30:00-05:00",
+      "start_utc": "2026-02-28T21:30:00Z",
+      "tz": "America/New_York",
+      "source_url": "https://www.indycar.com/Schedule/2026/St-Petersburg"
+    },
+    {
+      "name": "Warmup",
+      "start_local": "2026-03-01T09:00:00-05:00",
+      "start_utc": "2026-03-01T14:00:00Z",
+      "tz": "America/New_York",
+      "source_url": "https://www.indycar.com/Schedule/2026/St-Petersburg"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-03-01T12:00:00-05:00",
+      "start_utc": "2026-03-01T17:00:00Z",
+      "tz": "America/New_York",
+      "source_url": "https://www.indycar.com/Schedule/2026/St-Petersburg"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Alex Palou",
+        "team": "Chip Ganassi Racing",
+        "time_or_gap": "1:52:21.6997"
+      },
+      {
+        "pos": 2,
+        "driver": "Scott McLaughlin",
+        "team": "Team Penske",
+        "time_or_gap": "+12.4948"
+      },
+      {
+        "pos": 3,
+        "driver": "Christian Lundgaard",
+        "team": "Arrow McLaren",
+        "time_or_gap": "+12.9154"
+      }
+    ],
+    "pole": {
+      "driver": "Scott McLaughlin",
+      "team": "Team Penske",
+      "time": "1:00.5426",
+      "session": "Qualifications - Firestone Fast 6"
+    },
+    "fastest_lap": {
+      "driver": "Kyle Kirkwood",
+      "team": "Andretti Global w/ Curb-Agajanian",
+      "time": "1:02.2131"
+    },
+    "laps_completed": 100,
+    "classification_url": "https://www.indycar.com/results/ntt-indycar-series/2026/firestone-grand-prix-of-st.-petersburg/race",
+    "source_url": "https://www.indycar.com/results/ntt-indycar-series/2026/firestone-grand-prix-of-st.-petersburg/race"
+  },
+  "circuit": {
+    "length_km": 2.897,
+    "length_mi": 1.8,
+    "laps": 100,
+    "lap_record": null,
+    "source_url": "https://www.indycar.com/Schedule/2026/St-Petersburg"
+  }
+}
