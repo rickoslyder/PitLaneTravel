@@ -330,7 +330,7 @@ async function RaceDetailsLoaded({
           latitude: Number(circuitData.latitude),
           longitude: Number(circuitData.longitude),
           image_url: circuitData.imageUrl,
-          track_map_url: circuitData.trackMapUrl,
+          track_map_url: null,
           openf1_key: circuitData.openf1Key,
           openf1_short_name: circuitData.openf1ShortName,
           timezone_id: circuitData.timezoneId,
