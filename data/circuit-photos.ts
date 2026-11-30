@@ -11,6 +11,7 @@
 export type CircuitPhotoSlot =
   | "photo-hero"
   | "photo-overview"
+  | "photo-overview-mobile"
   | "photo-getting-there"
   | `photo-stand-${string}`
 
@@ -26,6 +27,10 @@ export type CircuitPhoto = {
   creditHtml: string
   licence: string
   licenceUrl: string
+  /** Alt text for the photograph. Falls back to the slot's generic text. */
+  alt?: string
+  /** Lists a non-hero slot on the public photograph credits page. */
+  creditPage?: boolean
 }
 
 export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
@@ -87,8 +92,7 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 1800, height: 1012 }
     ],
     author: "Marcin Pultyn",
-    sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Imola_6h_2026.jpg",
+    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Imola_6h_2026.jpg",
     credit:
       "Photo: Marcin Pultyn, CC BY-SA 4.0, via Wikimedia Commons. Cropped from the original.",
     creditHtml:
@@ -149,17 +153,20 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     circuitSlug: "autodromo-hermanos-rodriguez",
     slot: "photo-stand-foro-sol-norte-grandstand-15-brown-zone-zona-cafe-stadium-section",
     sizes: [
-      { width: 800, height: 533 },
-      { width: 1200, height: 800 }
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
     ],
-    author: "Rivera0997",
+    author: "ProtoplasmaKid",
     sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Foro_Sol_Norte_in_FormulaE_M2018.jpg",
-    credit: "Photo: Rivera0997, CC BY-SA 4.0, via Wikimedia Commons",
+      "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez_01.jpg",
+    credit:
+      "Photo: ProtoplasmaKid, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Foro_Sol_Norte_in_FormulaE_M2018.jpg" target="_blank" rel="noopener noreferrer">Rivera0997</a>, via <a href="https://commons.wikimedia.org/wiki/File:Foro_Sol_Norte_in_FormulaE_M2018.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez_01.jpg" target="_blank" rel="noopener noreferrer">ProtoplasmaKid</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY-SA 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    alt: "Aerial view of the Foro Sol stadium section at the Autódromo Hermanos Rodríguez, with the track running through it",
+    creditPage: true
   },
   {
     circuitSlug: "autodromo-internacional-do-algarve",
@@ -259,6 +266,24 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/4.0"
   },
   {
+    circuitSlug: "autodromo-jose-carlos-pace",
+    slot: "photo-stand-grandstand-m-turn-1-senna-s-entry-opposite-the-pits",
+    sizes: [
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
+    ],
+    author: "Rivers085",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Interlagos_-big.jpg",
+    credit: "Photo: Rivers085, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Interlagos_-big.jpg" target="_blank" rel="noopener noreferrer">Rivers085</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Interlagos_-big.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    alt: "The view from Grandstand M at Interlagos across the main straight to the pit building",
+    creditPage: true
+  },
+  {
     circuitSlug: "autodromo-nazionale-monza",
     slot: "photo-getting-there",
     sizes: [
@@ -313,14 +338,16 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 800, height: 533 },
       { width: 1200, height: 800 }
     ],
-    author: "Dobroš",
+    author: "Anna Zvereva",
     sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Muharraq%CC%A0_18_Airport.jpg",
-    credit: "Photo: Dobroš, CC BY-SA 4.0, via Wikimedia Commons",
+      "https://commons.wikimedia.org/wiki/File:Gulf_Air_(Bahrain_Grand_Prix_2015_Livery),_A9C-AD,_Airbus_A320-214_(33760094128).jpg",
+    credit: "Photo: Anna Zvereva, CC BY-SA 2.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Muharraq%CC%A0_18_Airport.jpg" target="_blank" rel="noopener noreferrer">Dobroš</a>, via <a href="https://commons.wikimedia.org/wiki/File:Muharraq%CC%A0_18_Airport.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
-    licence: "CC BY-SA 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Gulf_Air_(Bahrain_Grand_Prix_2015_Livery),_A9C-AD,_Airbus_A320-214_(33760094128).jpg" target="_blank" rel="noopener noreferrer">Anna Zvereva</a>, via <a href="https://commons.wikimedia.org/wiki/File:Gulf_Air_(Bahrain_Grand_Prix_2015_Livery),_A9C-AD,_Airbus_A320-214_(33760094128).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    alt: "A Gulf Air Airbus A320 in Bahrain Grand Prix livery, in flight",
+    creditPage: true
   },
   {
     circuitSlug: "bahrain-international-circuit",
@@ -354,22 +381,6 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bahrain-International-Circuit-curve-19-vip-tower.JPG" target="_blank" rel="noopener noreferrer">Sjrake</a>, via <a href="https://commons.wikimedia.org/wiki/File:Bahrain-International-Circuit-curve-19-vip-tower.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
     licence: "CC BY-SA 3.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
-  },
-  {
-    circuitSlug: "bahrain-international-circuit",
-    slot: "photo-stand-main-grandstand",
-    sizes: [
-      { width: 800, height: 533 },
-      { width: 1200, height: 800 }
-    ],
-    author: "Andrew Griffith",
-    sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Bahrain_Grandstands_2010.jpg",
-    credit: "Photo: Andrew Griffith, CC BY 2.0, via Wikimedia Commons",
-    creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bahrain_Grandstands_2010.jpg" target="_blank" rel="noopener noreferrer">Andrew Griffith</a>, via <a href="https://commons.wikimedia.org/wiki/File:Bahrain_Grandstands_2010.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
   },
   {
     circuitSlug: "baku-city-circuit",
@@ -600,6 +611,25 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
   },
   {
+    circuitSlug: "circuit-de-spa-francorchamps",
+    slot: "photo-stand-gold-3-eau-rouge-raidillon",
+    sizes: [
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
+    ],
+    author: "United Autosports",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:2022_6_Hours_of_Spa-Francorchamps_-_Eau_Rouge_Corner_stands.jpg",
+    credit:
+      "Photo: United Autosports, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:2022_6_Hours_of_Spa-Francorchamps_-_Eau_Rouge_Corner_stands.jpg" target="_blank" rel="noopener noreferrer">United Autosports</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:2022_6_Hours_of_Spa-Francorchamps_-_Eau_Rouge_Corner_stands.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    alt: "The view from the stand at the top of Raidillon down into Eau Rouge and up the hill",
+    creditPage: true
+  },
+  {
     circuitSlug: "circuit-gilles-villeneuve",
     slot: "photo-getting-there",
     sizes: [
@@ -796,6 +826,59 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/4.0"
   },
   {
+    circuitSlug: "indianapolis-motor-speedway",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Michael Barera",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_May_2026_8.jpg",
+    credit:
+      "Photo: Michael Barera, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_May_2026_8.jpg" target="_blank" rel="noopener noreferrer">Michael Barera</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_May_2026_8.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    alt: "The Indianapolis Motor Speedway infield road course and grandstands, seen from a spectator stand on a sunny May day."
+  },
+  {
+    circuitSlug: "indianapolis-motor-speedway",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Kimaz2412",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_Aerial_August_2018.jpg",
+    credit: "Photo: Kimaz2412, CC BY 2.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_Aerial_August_2018.jpg" target="_blank" rel="noopener noreferrer">Kimaz2412</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_Aerial_August_2018.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    alt: "Aerial view of the Indianapolis Motor Speedway oval, with its grandstands, Pagoda, infield road course and golf course",
+    creditPage: true
+  },
+  {
+    circuitSlug: "indianapolis-motor-speedway",
+    slot: "photo-overview-mobile",
+    sizes: [{ width: 960, height: 1200 }],
+    author: "Michael Barera",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_May_2026_8.jpg",
+    credit:
+      "Photo: Michael Barera, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_May_2026_8.jpg" target="_blank" rel="noopener noreferrer">Michael Barera</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_May_2026_8.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    alt: "The Indianapolis Motor Speedway infield road course and grandstands, seen from a spectator stand on a sunny May day."
+  },
+  {
     circuitSlug: "istanbul-park",
     slot: "photo-getting-there",
     sizes: [
@@ -969,11 +1052,12 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     author: "Box Repsol",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg",
-    credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
+    credit: "Photo: Box Repsol, CC BY 2.0 (cropped), via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    alt: "2015 MotoGP action on the main straight at Lusail International Circuit"
   },
   {
     circuitSlug: "lusail-international-circuit",
@@ -985,11 +1069,12 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     author: "Box Repsol",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg",
-    credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
+    credit: "Photo: Box Repsol, CC BY 2.0 (cropped), via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    alt: "2015 MotoGP action on the main straight at Lusail International Circuit"
   },
   {
     circuitSlug: "lusail-international-circuit",
@@ -1001,11 +1086,12 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     author: "Box Repsol",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg",
-    credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
+    credit: "Photo: Box Repsol, CC BY 2.0 (cropped), via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    alt: "2015 MotoGP action on the main straight at Lusail International Circuit"
   },
   {
     circuitSlug: "madring",

@@ -12,7 +12,7 @@ import {
   formatRaceDateRange
 } from "@/lib/race-datetime"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
-import { raceCardImage } from "@/lib/race-series-image"
+import { raceCardImage, racePhotoCaption } from "@/lib/race-series-image"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { CalendarDays, MapPin, Share2, Timer } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -122,6 +122,7 @@ export function RaceHero({
   const seriesHeading = seriesDisplayName(race.series)
   const finished = raceHasFinished(race, new Date())
   const cardImage = raceCardImage(race)
+  const photoCaption = racePhotoCaption(race)
   const [photoFailed, setPhotoFailed] = useState(false)
   const showPhoto = Boolean(cardImage.src) && !photoFailed
 
@@ -313,6 +314,9 @@ export function RaceHero({
           data-race-hero-credit=""
           className="absolute inset-x-0 bottom-0 z-20"
         >
+          {photoCaption ? (
+            <p className="race-photo-caption">{photoCaption}</p>
+          ) : null}
           <RacePhotoCredit credit={cardImage.credit} />
         </div>
       ) : null}

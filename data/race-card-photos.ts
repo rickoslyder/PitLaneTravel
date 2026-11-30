@@ -160,6 +160,21 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     ]
   },
   {
+    src: "/images/race-cards/ims-infield-from-stands-2026.webp",
+    alt: "The Indianapolis Motor Speedway infield road course and grandstands, seen from a spectator stand on a sunny May day.",
+    author: "Michael Barera",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_May_2026_8.jpg",
+    races: [
+      {
+        slug: "111th-running-of-the-indianapolis-500-2027-indycar-2027",
+        name: "111th Running of the Indianapolis 500 2027"
+      }
+    ]
+  },
+  {
     src: "/images/race-cards/goiania-motogp.webp",
     alt: "MotoGP bikes on the circuit in Goiânia",
     author: "Boaventuravinicius",

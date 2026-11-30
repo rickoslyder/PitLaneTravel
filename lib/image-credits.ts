@@ -142,7 +142,7 @@ function listPhotographs(): ImageCreditPhoto[] {
   }
 
   for (const photo of CIRCUIT_PHOTOS) {
-    if (photo.slot !== "photo-hero") continue
+    if (photo.slot !== "photo-hero" && !photo.creditPage) continue
     const key = photographFileKey(photo.sourcePageUrl)
     const use: ImageCreditUse = {
       href: `/circuits/${photo.circuitSlug}`,
@@ -158,7 +158,7 @@ function listPhotographs(): ImageCreditPhoto[] {
     order.push(key)
     byFile.set(key, {
       src: heroSrc(photo),
-      alt: circuitCreditName(photo.circuitSlug),
+      alt: photo.alt ?? circuitCreditName(photo.circuitSlug),
       author: photo.author,
       licence: photo.licence,
       licenceUrl: photo.licenceUrl,

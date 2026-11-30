@@ -10,6 +10,7 @@ import {
   RACE_SERIES_IMAGE_OVERRIDES,
   raceCardImage,
   raceImageAlt,
+  racePhotoCaption,
   resolveRaceImage,
   type RaceSeriesImageOverride
 } from "@/lib/race-series-image"
@@ -41,12 +42,12 @@ const VENUE_WORDS =
 
 describe("series-aware race photos", () => {
   it("ships licensed photographs from this site", () => {
-    expect(RACE_CARD_PHOTOS).toHaveLength(52)
-    expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(112)
+    expect(RACE_CARD_PHOTOS).toHaveLength(53)
+    expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(113)
     const srcs = new Set(
       RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.imageUrl)
     )
-    expect(srcs.size).toBe(52)
+    expect(srcs.size).toBe(53)
     for (const photo of RACE_CARD_PHOTOS) {
       expect(photo.src.startsWith("/images/race-cards/")).toBe(true)
       expect(photo.src.endsWith(".webp")).toBe(true)
@@ -84,7 +85,7 @@ describe("series-aware race photos", () => {
       )
     }
     const slugs = RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.raceSlug)
-    expect(new Set(slugs).size).toBe(112)
+    expect(new Set(slugs).size).toBe(113)
     for (const gap of [
       "spanish-grand-prix-2027-f1-2027",
       "grand-prix-of-japan-2027-motogp-2027",
@@ -123,6 +124,47 @@ describe("series-aware race photos", () => {
         /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/
       )
     }
+  })
+
+  it("gives the Indianapolis 500 a credited from-the-stands hero", () => {
+    const image = raceCardImage({
+      slug: "111th-running-of-the-indianapolis-500-2027-indycar-2027",
+      series: { slug: "indycar", short_name: "IndyCar" },
+      circuit: { name: "Indianapolis Motor Speedway" }
+    })
+    expect(image.src).toBe(
+      "/images/race-cards/ims-infield-from-stands-2026.webp"
+    )
+    expect(image.credit).toMatchObject({
+      author: "Michael Barera",
+      licence: "CC BY-SA 4.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_May_2026_8.jpg"
+    })
+    expect(image.alt).toContain("seen from a spectator stand")
+  })
+
+  it("captions the Lusail photograph as 2015 MotoGP action on Formula 1 only", () => {
+    const qatar = {
+      slug: "qatar-grand-prix-2026-f1-2026",
+      series: { slug: "f1", short_name: "F1" },
+      circuit: { name: "Lusail International Circuit" }
+    }
+    expect(racePhotoCaption(qatar)).toBe("2015 MotoGP action")
+    expect(
+      racePhotoCaption({
+        slug: "grand-prix-of-qatar-2027-motogp-2027",
+        series: { slug: "motogp", short_name: "MotoGP" },
+        circuit: { name: "Lusail International Circuit" }
+      })
+    ).toBeNull()
+    expect(
+      racePhotoCaption({
+        slug: "monaco-grand-prix-2027-f1-2027",
+        series: { slug: "f1", short_name: "F1" },
+        circuit: { name: "Circuit de Monaco" }
+      })
+    ).toBeNull()
   })
 
   it("keeps the venue photo for Formula 1 and withholds it from other series", () => {
