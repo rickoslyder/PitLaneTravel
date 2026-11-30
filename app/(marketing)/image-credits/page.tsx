@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { PageIntro } from "@/components/design/page-intro"
+import { OpenStreetMapCredit } from "@/components/maps/openstreetmap-credit"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
 import { creditNotesCrop, raceCardPhotoCredit } from "@/lib/race-series-image"
@@ -61,6 +62,23 @@ export default function ImageCreditsPage() {
       <p className="attribution mt-10" data-original-artwork="">
         Original artwork: the home page hero image.
       </p>
+
+      <h2 className="text-h2 mt-16 font-bold" id="seating-maps">
+        Seating maps
+      </h2>
+      <div className="mt-3 space-y-2">
+        <p className="text-muted-foreground text-base">
+          The{" "}
+          <Link
+            href="/circuits/madring/grandstands"
+            className="underline underline-offset-2"
+          >
+            Madring grandstand map
+          </Link>{" "}
+          is our own drawing, based on OpenStreetMap data.
+        </p>
+        <OpenStreetMapCredit />
+      </div>
     </div>
   )
 }
