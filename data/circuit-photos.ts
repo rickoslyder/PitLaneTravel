@@ -950,15 +950,13 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 800, height: 533 },
       { width: 1200, height: 800 }
     ],
-    author: "Arne Müseler / www.arne-mueseler.com",
-    sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Hamad_International_Airport_Doha_Qatar_2.jpg",
-    credit:
-      "Photo: Arne Müseler / www.arne-mueseler.com, CC BY-SA 3.0 de, via Wikimedia Commons",
+    author: "Pit Lane Travel",
+    sourcePageUrl: "https://www.pitlanetravel.com/image-credits",
+    credit: "Graphic: Pit Lane Travel original artwork",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Hamad_International_Airport_Doha_Qatar_2.jpg" target="_blank" rel="noopener noreferrer">Arne Müseler / www.arne-mueseler.com</a>, via <a href="https://commons.wikimedia.org/wiki/File:Hamad_International_Airport_Doha_Qatar_2.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.en" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0 de</a>',
-    licence: "CC BY-SA 3.0 de",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+      'Graphic: <a href="https://www.pitlanetravel.com/image-credits" target="_blank" rel="noopener noreferrer">Pit Lane Travel</a> original artwork',
+    licence: "Original artwork",
+    licenceUrl: "https://www.pitlanetravel.com/image-credits"
   },
   {
     circuitSlug: "lusail-international-circuit",
@@ -968,14 +966,14 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 1200, height: 675 },
       { width: 1800, height: 1012 }
     ],
-    author: "Trinidade",
+    author: "Box Repsol",
     sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG",
-    credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
+      "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg",
+    credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG" target="_blank" rel="noopener noreferrer">Trinidade</a>, via <a href="https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
-    licence: "CC BY-SA 3.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
   },
   {
     circuitSlug: "lusail-international-circuit",
@@ -984,13 +982,14 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 800, height: 533 },
       { width: 1200, height: 800 }
     ],
-    author: "Trinidade",
-    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
-    credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
+    author: "Box Repsol",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg",
+    credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Trinidade</a>, via <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
-    licence: "CC BY-SA 3.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
   },
   {
     circuitSlug: "lusail-international-circuit",
@@ -999,13 +998,14 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 800, height: 533 },
       { width: 1200, height: 800 }
     ],
-    author: "Trinidade",
-    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
-    credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
+    author: "Box Repsol",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg",
+    credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Trinidade</a>, via <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
-    licence: "CC BY-SA 3.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
   },
   {
     circuitSlug: "madring",

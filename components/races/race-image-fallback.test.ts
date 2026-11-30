@@ -124,6 +124,53 @@ describe("race image fallback", () => {
     expect(html).not.toMatch(/ferrari|mclaren|mercedes/i)
   })
 
+  it("fills the frame as a flex item and still grows for a long name", () => {
+    const html = renderToStaticMarkup(
+      createElement(RaceImageFallback, {
+        title:
+          "One two three four five six seven eight nine ten eleven twelve thirteen",
+        circuitName: "Portimão Circuit",
+        series: "MotoGP",
+        country: "Portugal",
+        dateLabel: "Mar 22, 2027"
+      })
+    )
+
+    // The fallback is no longer an absolute, clipped layer over the frame.
+    const rootTag = html.slice(0, html.indexOf(">") + 1)
+    expect(rootTag).not.toContain("position:absolute")
+    expect(rootTag).not.toContain("overflow:hidden")
+    // It is a growing flex item, so it fills the frame and can make it taller.
+    expect(rootTag).toContain("flex:1 1 auto")
+    expect(rootTag).toContain("min-height:100%")
+    expect(html).toContain("data-race-fallback-copy")
+    expect(html).toContain("flex:1 1 auto")
+    // No fixed 100% height; only the minimum lets the copy fill then grow.
+    expect(html).not.toContain(";height:100%")
+
+    const fallback = readFileSync(
+      path.join(process.cwd(), "components/races/race-image-fallback.tsx"),
+      "utf8"
+    )
+    expect(fallback).not.toContain('"absolute inset-0 overflow-hidden"')
+    expect(fallback).toContain('flex: "1 1 auto"')
+    expect(fallback).toContain('minHeight: "100%"')
+
+    // The listing frame is a flex column for the fallback so it fills the
+    // aspect ratio, and only clips when a real photo is shown.
+    const listing = readFileSync(
+      path.join(process.cwd(), "components/races/race-listing-card-view.tsx"),
+      "utf8"
+    )
+    expect(listing).toContain('"flex flex-col"')
+    expect(listing).toContain('model.image ? "overflow-hidden"')
+    expect(listing).toContain('!model.image && "contents"')
+    expect(listing).not.toMatch(
+      /race-listing-photo relative aspect-\[16\/9\] overflow-hidden/
+    )
+    expect(listing).toContain("[data-race-photo-failed]{display:flex")
+  })
+
   it("omits a flag when the country is not already known", () => {
     const html = renderToStaticMarkup(
       createElement(RaceImageFallback, {

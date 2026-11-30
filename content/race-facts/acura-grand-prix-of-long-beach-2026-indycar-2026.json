@@ -1,0 +1,90 @@
+{
+  "race_slug": "acura-grand-prix-of-long-beach-2026-indycar-2026",
+  "series": "IndyCar",
+  "season": 2026,
+  "round": 5,
+  "circuit_slug": "streets-of-long-beach",
+  "weekend_start": "2026-04-17",
+  "weekend_end": "2026-04-19",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2026-04-17T15:00:00-07:00",
+      "start_utc": "2026-04-17T22:00:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.indycar.com/Schedule/2026/Long-Beach"
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2026-04-18T10:30:00-07:00",
+      "start_utc": "2026-04-18T17:30:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.indycar.com/Schedule/2026/Long-Beach"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-04-18T15:30:00-07:00",
+      "start_utc": "2026-04-18T22:30:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.indycar.com/Schedule/2026/Long-Beach"
+    },
+    {
+      "name": "Warmup",
+      "start_local": "2026-04-19T10:00:00-07:00",
+      "start_utc": "2026-04-19T17:00:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.indycar.com/Schedule/2026/Long-Beach"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-04-19T14:30:00-07:00",
+      "start_utc": "2026-04-19T21:30:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.indycar.com/Schedule/2026/Long-Beach"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Alex Palou",
+        "team": "Chip Ganassi Racing",
+        "time_or_gap": "1:49:09.5058"
+      },
+      {
+        "pos": 2,
+        "driver": "Felix Rosenqvist",
+        "team": "Meyer Shank w/ Curb-Agajanian",
+        "time_or_gap": "+3.9663"
+      },
+      {
+        "pos": 3,
+        "driver": "Scott Dixon",
+        "team": "Chip Ganassi Racing",
+        "time_or_gap": "+5.4463"
+      }
+    ],
+    "pole": {
+      "driver": "Felix Rosenqvist",
+      "team": "Meyer Shank w/ Curb-Agajanian",
+      "time": "1:07.4635",
+      "session": "Qualifying - Firestone Fast 6"
+    },
+    "fastest_lap": {
+      "driver": "Josef Newgarden",
+      "team": "Team Penske",
+      "time": "1:08.8328"
+    },
+    "laps_completed": 90,
+    "classification_url": "https://www.indycar.com/results/ntt-indycar-series/2026/acura-grand-prix-of-long-beach/race",
+    "source_url": "https://www.indycar.com/results/ntt-indycar-series/2026/acura-grand-prix-of-long-beach/race"
+  },
+  "circuit": {
+    "length_km": 3.167,
+    "length_mi": 1.968,
+    "laps": 90,
+    "lap_record": null,
+    "source_url": "https://www.indycar.com/Schedule/2026/Long-Beach"
+  }
+}

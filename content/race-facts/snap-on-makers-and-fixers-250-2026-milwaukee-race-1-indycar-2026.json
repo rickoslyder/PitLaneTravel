@@ -1,0 +1,87 @@
+{
+  "race_slug": "snap-on-makers-and-fixers-250-2026-milwaukee-race-1-indycar-2026",
+  "series": "IndyCar",
+  "season": 2026,
+  "round": 16,
+  "circuit_slug": "milwaukee-mile",
+  "weekend_start": "2026-08-28",
+  "weekend_end": "2026-08-30",
+  "sessions": [
+    {
+      "name": "Practice",
+      "start_local": "2026-08-28T17:00:00-05:00",
+      "start_utc": "2026-08-28T22:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race1"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-08-29T10:00:00-05:00",
+      "start_utc": "2026-08-29T15:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race1"
+    },
+    {
+      "name": "Race 2",
+      "start_local": "2026-08-30T12:00:00-05:00",
+      "start_utc": "2026-08-30T17:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race1"
+    },
+    {
+      "name": "Race 1 (resumption after Saturday rain red flag; approximate time)",
+      "start_local": "2026-08-30T17:00:00-05:00",
+      "start_utc": "2026-08-30T22:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race1"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Pato O'Ward",
+        "team": "Arrow McLaren",
+        "time_or_gap": "2:11:42.1669"
+      },
+      {
+        "pos": 2,
+        "driver": "David Malukas",
+        "team": "Team Penske",
+        "time_or_gap": "+1.7535"
+      },
+      {
+        "pos": 3,
+        "driver": "Rinus VeeKay",
+        "team": "Juncos Hollinger Racing",
+        "time_or_gap": "+2.8641"
+      }
+    ],
+    "pole": {
+      "driver": "Pato O'Ward",
+      "team": "Arrow McLaren",
+      "time": null,
+      "session": "Official starting line-up P1",
+      "note": "Scott McLaughlin (Team Penske) was fastest in Race 1 qualifying but cars 3, 10, 12, 76 and 77 took nine-place grid penalties, so Pato O'Ward started from P1.",
+      "source_url": "https://www.indycar.com/-/media/Files/2026/NICS/16-17-MIL/indycar-startinglineup-R1-MIL26.pdf"
+    },
+    "fastest_lap": {
+      "driver": "Pato O'Ward",
+      "team": "Arrow McLaren",
+      "time": "22.9156"
+    },
+    "laps_completed": 250,
+    "classification_url": "https://www.indycar.com/results/ntt-indycar-series/2026/snap-on-makers-and-fixers-250/race",
+    "source_url": "https://www.indycar.com/results/ntt-indycar-series/2026/snap-on-makers-and-fixers-250/race",
+    "note": "Red-flagged for rain after 90 of 250 laps on Saturday 29 August; completed on Sunday 30 August (resumed at about 6 p.m. ET, after Race 2).",
+    "note_source_url": "https://www.indycar.com/news/2026/08/08-30-sunday-sked"
+  },
+  "circuit": {
+    "length_km": 1.633,
+    "length_mi": 1.015,
+    "laps": 250,
+    "lap_record": null,
+    "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race1"
+  }
+}
