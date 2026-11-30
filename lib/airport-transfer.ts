@@ -1,4 +1,3 @@
-import airportCoordinateData from "@/data/airport-coordinates.json"
 import type { SelectCircuitLocation } from "@/db/schema"
 import { formatDistanceKm } from "@/lib/format-distance"
 
@@ -381,29 +380,6 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       sourceUrl: RICARDO_TORMO_SOURCE
     }
   ]
-}
-
-/** Generated from the OurAirports public-domain CSV by scripts/generate-airport-coordinates.ts. */
-const GENERATED_AIRPORT_COORDINATES = airportCoordinateData as Record<
-  string,
-  number[]
->
-
-export function airportCoordinates(
-  code: string | null | undefined
-): { latitude: number; longitude: number } | null {
-  if (!code) return null
-  const needle = code.trim().toUpperCase()
-  // Curated rows in OFFICIAL_CIRCUIT_AIRPORTS win over the generated list.
-  for (const list of Object.values(OFFICIAL_CIRCUIT_AIRPORTS)) {
-    const row = list.find(airport => airport.airportCode === needle)
-    if (row) return { latitude: row.latitude, longitude: row.longitude }
-  }
-  const generated = GENERATED_AIRPORT_COORDINATES[needle]
-  if (generated) {
-    return { latitude: generated[0], longitude: generated[1] }
-  }
-  return null
 }
 
 export function curatedAirportMeta(

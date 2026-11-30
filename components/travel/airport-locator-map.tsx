@@ -1,6 +1,7 @@
 import borderData from "@/data/travel-hub-maps/borders.json"
 import cityData from "@/data/travel-hub-maps/cities.json"
-import { airportCoordinates, curatedAirportMeta } from "@/lib/airport-transfer"
+import { airportCoordinates } from "@/lib/airport-coordinates"
+import { curatedAirportMeta } from "@/lib/airport-transfer"
 import { formatTravelMapDistance } from "@/lib/brand-format"
 import { cropLocatorView } from "@/lib/locator-crop"
 import { placeLocatorLabels } from "@/lib/locator-labels"

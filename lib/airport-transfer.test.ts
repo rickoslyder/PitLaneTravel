@@ -3,7 +3,6 @@ import path from "node:path"
 import { describe, expect, it } from "vitest"
 import type { SelectCircuitLocation } from "@/db/schema"
 import {
-  airportCoordinates,
   airportsForCircuit,
   curatedAirportMeta,
   displayAirportTransferTime,
@@ -11,6 +10,7 @@ import {
   displayTransferTime,
   OFFICIAL_CIRCUIT_AIRPORTS
 } from "./airport-transfer"
+import { airportCoordinates } from "./airport-coordinates"
 import { officialAirportUrl } from "./official-airport-urls"
 
 describe("displayTransferTime", () => {
