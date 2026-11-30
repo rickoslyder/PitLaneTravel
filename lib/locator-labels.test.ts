@@ -149,8 +149,8 @@ describe("every race page locator", () => {
         }
       }
     }
-    // An aerodrome with no IATA code and no stored coordinates.
-    expect([...unpinned]).toEqual(["no code Le Mans-Arnage aerodrome"])
+    // Every listed airport, including those with no IATA code, is pinned.
+    expect([...unpinned]).toEqual([])
   })
 
   it.each([343, 640])(

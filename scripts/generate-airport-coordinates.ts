@@ -8,11 +8,13 @@
  *
  * The output maps IATA code to [latitude, longitude] for every large and
  * medium airport that has an IATA code, plus any small airport whose IATA code
- * appears in this repo's travel content. Curated coordinates in
- * lib/airport-transfer.ts still take priority at lookup time.
+ * appears in this repo's travel content. Airports listed by name without an
+ * IATA code are keyed by their OurAirports ICAO ident instead. Curated
+ * coordinates in lib/airport-transfer.ts still take priority at lookup time.
  */
 import { readFileSync, readdirSync, writeFileSync } from "node:fs"
 import path from "node:path"
+import { AIRPORT_IDENT_BY_NAME } from "../lib/airport-idents"
 
 type CsvRow = Record<string, string>
 
@@ -103,10 +105,21 @@ function main(): void {
   const csvPath = process.argv[2] ?? "/tmp/airports.csv"
   const rows = parseCsv(readFileSync(csvPath, "utf8"))
   const wanted = repoAirportCodes()
+  const wantedIdents = new Set(
+    Object.values(AIRPORT_IDENT_BY_NAME).map(ident => ident.toUpperCase())
+  )
   const coordinates: Record<string, [number, number]> = {}
 
   for (const row of rows) {
+    const ident = (row.ident ?? "").trim().toUpperCase()
     const code = (row.iata_code ?? "").trim().toUpperCase()
+    const latitude = Number(row.latitude_deg)
+    const longitude = Number(row.longitude_deg)
+    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) continue
+    const round = (value: number) => Math.round(value * 10000) / 10000
+    if (wantedIdents.has(ident) && !coordinates[ident]) {
+      coordinates[ident] = [round(latitude), round(longitude)]
+    }
     if (!/^[A-Z]{3}$/.test(code)) continue
     const type = row.type
     const keep =
@@ -114,11 +127,7 @@ function main(): void {
       type === "medium_airport" ||
       (type === "small_airport" && wanted.has(code))
     if (!keep) continue
-    const latitude = Number(row.latitude_deg)
-    const longitude = Number(row.longitude_deg)
-    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) continue
     if (coordinates[code]) continue
-    const round = (value: number) => Math.round(value * 10000) / 10000
     coordinates[code] = [round(latitude), round(longitude)]
   }
 
@@ -134,7 +143,9 @@ function main(): void {
   const target = path.join(process.cwd(), "data/airport-coordinates.json")
   writeFileSync(target, output)
 
-  const missing = [...wanted].filter(code => !sorted[code]).sort()
+  const missing = [...wanted, ...wantedIdents]
+    .filter(key => !sorted[key])
+    .sort()
   console.log(`Wrote ${Object.keys(sorted).length} airports to ${target}`)
   if (missing.length) {
     console.log(`Repo codes not found in CSV: ${missing.join(", ")}`)

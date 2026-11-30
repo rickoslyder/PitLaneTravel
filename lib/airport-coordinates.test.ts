@@ -23,6 +23,13 @@ describe("airportCoordinates", () => {
       longitude: curated.longitude
     })
   })
+
+  it("resolves a listed airport with no IATA code by its ICAO ident", () => {
+    expect(airportCoordinates(null, "Le Mans-Arnage aerodrome")).toEqual({
+      latitude: 47.9486,
+      longitude: 0.2017
+    })
+  })
 })
 
 describe("airport coordinate data stays off the client", () => {

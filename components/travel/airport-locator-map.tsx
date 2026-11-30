@@ -95,7 +95,7 @@ export function locatorInput(
       const code = airport.code ?? null
       const meta = curatedAirportMeta(circuitName, code)
       const coords =
-        airportCoordinates(code) ??
+        airportCoordinates(code, airport.name) ??
         airportCoordinates(code ? RENAMED_AIRPORT_CODES[code] : null)
       const lat = airport.latitude ?? meta?.latitude ?? coords?.latitude ?? null
       const lon =
