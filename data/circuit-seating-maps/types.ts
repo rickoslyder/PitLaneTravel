@@ -33,6 +33,18 @@ export type SeatingPinPoint = {
   y: number
 }
 
+/**
+ * Optional phone-only adjustment for an artwork pin's invisible hit target.
+ * Offsets are CSS pixels from the drawn centre; the size is the hit circle
+ * diameter in CSS pixels. Both leave the drawn artwork untouched. Desktop
+ * always keeps the shared centred 44px target.
+ */
+export type SeatingPinMobileHit = {
+  offsetX?: number
+  offsetY?: number
+  size?: number
+}
+
 export type SeatingPin = {
   /** `grandstands.slug` for this stand. */
   slug: string
@@ -51,6 +63,8 @@ export type SeatingPin = {
   desktop: SeatingPinPoint
   /** Circle centre, in pixels, on `art.mobile`. */
   mobile: SeatingPinPoint
+  /** Optional phone-only hit-target adjustment; omitted keeps 44px centred. */
+  mobileHit?: SeatingPinMobileHit
 }
 
 export type CircuitSeatingMapConfig = {

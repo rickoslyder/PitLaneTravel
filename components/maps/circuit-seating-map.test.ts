@@ -434,7 +434,7 @@ describe("CircuitSeatingMap", () => {
       expect(html).not.toContain("acm.mc")
       expect(html).not.toContain("silverstone.co.uk")
       expect(html).not.toContain("monzanet.it")
-      expect(html).toContain("text-[#08797e]")
+      expect(html).toContain("text-brand-text")
       expect(html).toContain('type="image/webp"')
       expect(html).toContain("--pin-d:")
       expect(html).toContain("--pin-d-mobile:")
@@ -614,6 +614,42 @@ describe("Madring seating map", () => {
     }
   })
 
+  it("separates the adjacent mobile stand hit targets", () => {
+    const mobile = madringSeatingMap.art.mobile
+    const thirteen = madringSeatingMap.pins.find(
+      pin => pin.slug === "straight-13a-zone-e"
+    )!
+    const fourteen = madringSeatingMap.pins.find(
+      pin => pin.slug === "straight-14a-turn-14b-turn-15-valdebebas-s-curves"
+    )!
+    // The drawn centres are untouched, so desktop keeps its wide spacing.
+    expect(
+      Math.hypot(
+        thirteen.desktop.x - fourteen.desktop.x,
+        thirteen.desktop.y - fourteen.desktop.y
+      )
+    ).toBeGreaterThanOrEqual(44)
+
+    for (const [viewport, artWidth] of [
+      [320, 288],
+      [375, 343],
+      [390, 358]
+    ] as const) {
+      const scale = artWidth / mobile.width
+      const centre = (pin: typeof thirteen) => ({
+        x: pin.mobile.x * scale + (pin.mobileHit?.offsetX ?? 0),
+        y: pin.mobile.y * scale + (pin.mobileHit?.offsetY ?? 0)
+      })
+      const radius = (pin: typeof thirteen) => (pin.mobileHit?.size ?? 44) / 2
+      const a = centre(thirteen)
+      const b = centre(fourteen)
+      const distance = Math.hypot(a.x - b.x, a.y - b.y)
+      expect(distance, `${viewport}px`).toBeGreaterThanOrEqual(
+        radius(thirteen) + radius(fourteen)
+      )
+    }
+  })
+
   it("labels all ten stands and leaves two off the track", () => {
     for (const art of artwork) {
       const svg = read(art.svg).toString("utf8")
@@ -644,6 +680,11 @@ describe("Madring seating map", () => {
     expect(html).toContain('data-seating-pins="8"')
     expect(html).toContain("aspect-ratio:900/2240")
     expect(html).toContain("bg-transparent")
+    expect(html).toContain("--pin-x-mobile:calc(35.6667% - 3px)")
+    expect(html).toContain("--pin-y-mobile:calc(16.6786% - 7.5px)")
+    expect(html).toContain("--pin-x-mobile:calc(39.6333% + 3px)")
+    expect(html).toContain("--pin-y-mobile:calc(20.8036% + 7.5px)")
+    expect(html).toContain("max-sm:w-[var(--pin-hit-size-mobile)]")
     expect(
       html.match(/<button[^>]*data-seating-pin=[^>]*><\/button>/g)
     ).toHaveLength(8)

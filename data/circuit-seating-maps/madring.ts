@@ -41,9 +41,10 @@ function pin(
   label: string,
   detail: string,
   desktop: SeatingPin["desktop"],
-  mobile: SeatingPin["mobile"]
+  mobile: SeatingPin["mobile"],
+  mobileHit?: SeatingPin["mobileHit"]
 ): SeatingPin {
-  return { slug, grandstandName, label, detail, desktop, mobile }
+  return { slug, grandstandName, label, detail, desktop, mobile, mobileHit }
 }
 
 export const madringSeatingMap: CircuitSeatingMapConfig = {
@@ -113,7 +114,8 @@ export const madringSeatingMap: CircuitSeatingMapConfig = {
       "Straight 13A",
       "Zone E, braking into Turn 13",
       { x: 353.3, y: 395.5 },
-      { x: 321, y: 373.6 }
+      { x: 321, y: 373.6 },
+      { offsetX: -3, offsetY: -7.5 }
     ),
     pin(
       "straight-14a-turn-14b-turn-15-valdebebas-s-curves",
@@ -121,7 +123,8 @@ export const madringSeatingMap: CircuitSeatingMapConfig = {
       "Straight 14A, Turn 14B and Turn 15",
       "Valdebebas S-curves",
       { x: 392.8, y: 508.3 },
-      { x: 356.7, y: 466 }
+      { x: 356.7, y: 466 },
+      { offsetX: 3, offsetY: 7.5 }
     )
   ]
 }
