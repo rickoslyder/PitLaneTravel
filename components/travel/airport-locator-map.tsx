@@ -366,6 +366,15 @@ export function AirportLocatorMap({
           className="underline underline-offset-2"
         >
           {TRAVEL_HUB_UI.mapCredit}
+        </a>{" "}
+        ·{" "}
+        <a
+          href={TRAVEL_HUB_UI.airportCreditHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2"
+        >
+          {TRAVEL_HUB_UI.airportCredit}
         </a>
       </figcaption>
     </figure>

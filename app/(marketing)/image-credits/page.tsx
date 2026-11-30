@@ -74,6 +74,18 @@ export default function ImageCreditsPage() {
         </a>
         .
       </p>
+      <p className="attribution mt-2" data-airport-credit="">
+        Airport locations:{" "}
+        <a
+          href={TRAVEL_HUB_UI.airportCreditHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2"
+        >
+          OurAirports (public domain)
+        </a>
+        .
+      </p>
     </div>
   )
 }

@@ -54,6 +54,8 @@ export const TRAVEL_HUB_UI = {
     count === 1 ? "1 more airport" : `${count} more airports`,
   mapCredit: "Map: Natural Earth (public domain)",
   mapCreditHref: "https://www.naturalearthdata.com/about/terms-of-use/",
+  airportCredit: "Airports: OurAirports (public domain)",
+  airportCreditHref: "https://ourairports.com/data/",
   airportNotesPending: "Airport notes for this circuit are being checked.",
   stayNotesPending: "Where-to-stay notes for this circuit are being written.",
   transportNotesPending:
