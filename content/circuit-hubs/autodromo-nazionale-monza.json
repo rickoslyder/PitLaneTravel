@@ -25,7 +25,7 @@
       {
         "name": "Milan Malpensa",
         "code": "MXP",
-        "distance": "about 50 km",
+        "distance": "50 km",
         "note": "Take the Malpensa Express to Milano Cadorna, then continue to Monza, or the Alimonza minibus.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -40,11 +40,11 @@
     "stayAreas": [
       {
         "name": "Monza centre / station",
-        "summary": "extra trains from Milano Centrale, the Navetta Nera shuttle to Gate G, and buses 204 and 221 to entrances A and B."
+        "summary": "Extra trains from Milano Centrale, the Navetta Nera shuttle to Gate G, and buses 204 and 221 to entrances A and B."
       },
       {
         "name": "Biassono / Lesmo",
-        "summary": "the village next to the park, at the closest station."
+        "summary": "The village next to the park, at the closest station."
       },
       {
         "name": "Milan, Porta Garibaldi / Isola",
@@ -52,7 +52,7 @@
       },
       {
         "name": "Milan, Centrale",
-        "summary": "extra race-weekend trains to Monza, and the Starfly shuttle from Linate arrives here."
+        "summary": "Extra race-weekend trains to Monza, and the Starfly shuttle from Linate arrives here."
       }
     ]
   },
@@ -78,7 +78,7 @@
             },
             {
               "label": "Milan Malpensa (MXP)",
-              "text": "about 50 km from the circuit. Take the Malpensa Express to Milano Cadorna, then continue to Monza, or the Alimonza minibus."
+              "text": "50 km from the circuit. Take the Malpensa Express to Milano Cadorna, then continue to Monza, or the Alimonza minibus."
             }
           ],
           "body": null,
@@ -184,12 +184,12 @@
         {
           "id": "monza-centre-station",
           "title": "Monza centre / station",
-          "body": "extra trains from Milano Centrale, the Navetta Nera shuttle to Gate G, and buses 204 and 221 to entrances A and B."
+          "body": "Extra trains from Milano Centrale, the Navetta Nera shuttle to Gate G, and buses 204 and 221 to entrances A and B."
         },
         {
           "id": "biassono-lesmo",
           "title": "Biassono / Lesmo",
-          "body": "the village next to the park, at the closest station."
+          "body": "The village next to the park, at the closest station."
         },
         {
           "id": "milan-porta-garibaldi-isola",
@@ -199,7 +199,7 @@
         {
           "id": "milan-centrale",
           "title": "Milan, Centrale",
-          "body": "extra race-weekend trains to Monza, and the Starfly shuttle from Linate arrives here."
+          "body": "Extra race-weekend trains to Monza, and the Starfly shuttle from Linate arrives here."
         }
       ]
     }

@@ -9,7 +9,7 @@
       {
         "name": "London Luton",
         "code": "LTN",
-        "distance": "about 68 km",
+        "distance": "68 km",
         "note": "(42 miles) from the circuit. Take a car, or the train to Milton Keynes and then the station bus.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -17,7 +17,7 @@
       {
         "name": "Birmingham",
         "code": "BHX",
-        "distance": "about 88 km",
+        "distance": "88 km",
         "note": "(55 miles) from the circuit. Take a car.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -31,23 +31,23 @@
     "stayAreas": [
       {
         "name": "Towcester",
-        "summary": "the closest shuttle town, about 15 minutes by shuttle bus."
+        "summary": "The closest shuttle town, about 15 minutes by shuttle bus."
       },
       {
         "name": "Northampton",
-        "summary": "station bus or shuttle, about 40 minutes."
+        "summary": "Station bus or shuttle, about 40 minutes."
       },
       {
         "name": "Milton Keynes",
-        "summary": "station bus, about 45–50 minutes."
+        "summary": "Station bus, about 45–50 minutes."
       },
       {
         "name": "Banbury",
-        "summary": "station bus, about 45–50 minutes."
+        "summary": "Station bus, about 45–50 minutes."
       },
       {
         "name": "Oxford (Parkway)",
-        "summary": "station bus, about 50 minutes."
+        "summary": "Station bus, about 50 minutes."
       }
     ]
   },
@@ -65,11 +65,11 @@
           "items": [
             {
               "label": "London Luton (LTN)",
-              "text": "about 68 km (42 miles) from the circuit. Take a car, or the train to Milton Keynes and then the station bus."
+              "text": "68 km (42 miles) from the circuit. Take a car, or the train to Milton Keynes and then the station bus."
             },
             {
               "label": "Birmingham (BHX)",
-              "text": "about 88 km (55 miles) from the circuit. Take a car."
+              "text": "88 km (55 miles) from the circuit. Take a car."
             }
           ],
           "body": null,
@@ -129,27 +129,27 @@
         {
           "id": "towcester",
           "title": "Towcester",
-          "body": "the closest shuttle town, about 15 minutes by shuttle bus."
+          "body": "The closest shuttle town, about 15 minutes by shuttle bus."
         },
         {
           "id": "northampton",
           "title": "Northampton",
-          "body": "station bus or shuttle, about 40 minutes."
+          "body": "Station bus or shuttle, about 40 minutes."
         },
         {
           "id": "milton-keynes",
           "title": "Milton Keynes",
-          "body": "station bus, about 45–50 minutes."
+          "body": "Station bus, about 45–50 minutes."
         },
         {
           "id": "banbury",
           "title": "Banbury",
-          "body": "station bus, about 45–50 minutes."
+          "body": "Station bus, about 45–50 minutes."
         },
         {
           "id": "oxford-parkway",
           "title": "Oxford (Parkway)",
-          "body": "station bus, about 50 minutes."
+          "body": "Station bus, about 50 minutes."
         }
       ]
     }

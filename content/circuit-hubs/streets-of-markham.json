@@ -34,7 +34,7 @@
     "stayAreas": [
       {
         "name": "Markham Centre",
-        "summary": "the circuit is in the city's downtown core, so hotels here are within walking distance."
+        "summary": "The circuit is in the city's downtown core, so hotels here are within walking distance."
       },
       {
         "name": "Downtown Toronto (Union Station)",
@@ -147,7 +147,7 @@
         {
           "id": "markham-centre",
           "title": "Markham Centre",
-          "body": "the circuit is in the city's downtown core, so hotels here are within walking distance."
+          "body": "The circuit is in the city's downtown core, so hotels here are within walking distance."
         },
         {
           "id": "downtown-toronto-union-station",

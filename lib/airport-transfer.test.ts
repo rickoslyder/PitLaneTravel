@@ -33,11 +33,11 @@ describe("displayTransferTime", () => {
 
 describe("displayDistanceKm", () => {
   it("formats positive distances without trailing zeros", () => {
-    expect(displayDistanceKm("81.8")).toBe("81.8 km")
-    expect(displayDistanceKm(81.8)).toBe("81.8 km")
-    expect(displayDistanceKm("81.80")).toBe("81.8 km")
-    expect(displayDistanceKm(290)).toBe("290 km")
-    expect(displayDistanceKm(14)).toBe("14 km")
+    expect(displayDistanceKm("81.8")).toBe("81.8 km (51 mi)")
+    expect(displayDistanceKm(81.8)).toBe("81.8 km (51 mi)")
+    expect(displayDistanceKm("81.80")).toBe("81.8 km (51 mi)")
+    expect(displayDistanceKm(290)).toBe("290 km (180 mi)")
+    expect(displayDistanceKm(14)).toBe("14 km (9 mi)")
   })
 
   it("returns null for missing or non-positive distances", () => {
@@ -47,6 +47,47 @@ describe("displayDistanceKm", () => {
     expect(displayDistanceKm("0")).toBeNull()
     expect(displayDistanceKm("-5")).toBeNull()
     expect(displayDistanceKm("not a number")).toBeNull()
+  })
+
+  it("prefixes map-measured rows with about at their current and later values", () => {
+    const mex = {
+      id: "5a181421-d911-4ace-9d49-da3ad4b78bc6",
+      airportCode: "MEX"
+    }
+    expect(displayDistanceKm("10", mex)).toBe("about 10 km (6 mi)")
+    expect(displayDistanceKm("10.00", mex)).toBe("about 10 km (6 mi)")
+    expect(displayDistanceKm(12, mex)).toBe("about 12 km (7 mi)")
+    expect(displayDistanceKm("10", { id: mex.id })).toBe("about 10 km (6 mi)")
+  })
+
+  it("falls back to the airport code when no row id is available", () => {
+    expect(displayDistanceKm("10", { airportCode: "MEX" })).toBe(
+      "about 10 km (6 mi)"
+    )
+    expect(displayDistanceKm("5", { airportCode: "LAS" })).toBe("5 km (3 mi)")
+  })
+
+  it("leaves LAS and official distances without a listed id bare", () => {
+    expect(
+      displayDistanceKm("5", {
+        id: "94e49294-45be-44b5-b31b-d27026c8a628",
+        airportCode: "LAS"
+      })
+    ).toBe("5 km (3 mi)")
+    expect(displayDistanceKm(29, { id: "not-a-listed-row" })).toBe(
+      "29 km (18 mi)"
+    )
+    expect(displayDistanceKm(50, { id: "not-a-listed-row" })).toBe(
+      "50 km (31 mi)"
+    )
+    expect(displayDistanceKm(29)).toBe("29 km (18 mi)")
+    expect(displayDistanceKm(50)).toBe("50 km (31 mi)")
+  })
+
+  it("does not let the code override an unlisted row id", () => {
+    expect(
+      displayDistanceKm("10", { id: "some-other-row", airportCode: "MEX" })
+    ).toBe("10 km (6 mi)")
   })
 })
 
@@ -134,7 +175,7 @@ describe("airportsForCircuit", () => {
     expect(jerez[0].distanceFromCircuit).toBe("18")
     expect(jerez[0].transferTime).toBeNull()
     expect(jerez[1].distanceFromCircuit).toBe("95")
-    expect(jerez[1].transferTime).toBe("About 1 hour 15 minutes by road")
+    expect(jerez[1].transferTime).toBeNull()
     expect(
       curatedAirportMeta("Circuito de Jerez - Ángel Nieto", "SVQ")?.transferMode
     ).toBe("Hire a car and take the AP-4")

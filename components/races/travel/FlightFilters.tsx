@@ -144,7 +144,7 @@ export function FlightFilters({
             <Button
               key={airline}
               variant={
-                filters.airlines.includes(airline) ? "default" : "outline"
+                filters.airlines.includes(airline) ? "selected" : "outline"
               }
               size="sm"
               onClick={() => {

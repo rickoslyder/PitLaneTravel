@@ -34,15 +34,15 @@
     "stayAreas": [
       {
         "name": "Cowes",
-        "summary": "the island's main town. There's the Cowes Central shuttle and the V/Line coach terminus."
+        "summary": "The island's main town. There's the Cowes Central shuttle and the V/Line coach terminus."
       },
       {
         "name": "Rhyll and Silverleaves",
-        "summary": "on the Rhyll – Silverleaves shuttle route."
+        "summary": "On the Rhyll – Silverleaves shuttle route."
       },
       {
         "name": "San Remo and Cape Woolamai",
-        "summary": "on the San Remo – Cape Woolamai shuttle route."
+        "summary": "On the San Remo – Cape Woolamai shuttle route."
       },
       {
         "name": "Melbourne CBD",
@@ -163,17 +163,17 @@
         {
           "id": "cowes",
           "title": "Cowes",
-          "body": "the island's main town. There's the Cowes Central shuttle and the V/Line coach terminus."
+          "body": "The island's main town. There's the Cowes Central shuttle and the V/Line coach terminus."
         },
         {
           "id": "rhyll-and-silverleaves",
           "title": "Rhyll and Silverleaves",
-          "body": "on the Rhyll – Silverleaves shuttle route."
+          "body": "On the Rhyll – Silverleaves shuttle route."
         },
         {
           "id": "san-remo-and-cape-woolamai",
           "title": "San Remo and Cape Woolamai",
-          "body": "on the San Remo – Cape Woolamai shuttle route."
+          "body": "On the San Remo – Cape Woolamai shuttle route."
         },
         {
           "id": "melbourne-cbd",

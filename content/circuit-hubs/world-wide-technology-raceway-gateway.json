@@ -22,7 +22,7 @@
     "stayAreas": [
       {
         "name": "Downtown St. Louis",
-        "summary": "the track says it's about 5 minutes from downtown."
+        "summary": "The track says it's about 5 minutes from downtown."
       }
     ]
   },
@@ -114,7 +114,7 @@
         {
           "id": "downtown-st-louis",
           "title": "Downtown St. Louis",
-          "body": "the track says it's about 5 minutes from downtown."
+          "body": "The track says it's about 5 minutes from downtown."
         }
       ]
     }

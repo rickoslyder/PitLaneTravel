@@ -49,6 +49,11 @@ describe("races critical css", () => {
     expect(racesCriticalCss).toContain("max-height:740px")
     expect(racesCriticalCss).toContain("@layer utilities")
     expect(racesCriticalCss).not.toContain("</")
+    expect(racesCriticalCss).toContain("@layer base{:where(:root){")
+    expect(racesCriticalCss).toContain(".dark{--background:30 11.1% 7.1%")
+    expect(racesCriticalCss).toContain(
+      "--brand:#d9a273;--brand-foreground:#1c1916"
+    )
   })
 
   it("includes every static class on the hero and races header", () => {

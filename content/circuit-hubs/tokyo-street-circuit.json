@@ -30,11 +30,11 @@
     "stayAreas": [
       {
         "name": "Ariake and Odaiba",
-        "summary": "waterfront hotels next to Tokyo Big Sight, on the Yurikamome and Rinkai lines."
+        "summary": "Waterfront hotels next to Tokyo Big Sight, on the Yurikamome and Rinkai lines."
       },
       {
         "name": "Shimbashi and Shiodome",
-        "summary": "central Tokyo, at the Yurikamome terminus."
+        "summary": "Central Tokyo, at the Yurikamome terminus."
       }
     ]
   },
@@ -122,12 +122,12 @@
         {
           "id": "ariake-and-odaiba",
           "title": "Ariake and Odaiba",
-          "body": "waterfront hotels next to Tokyo Big Sight, on the Yurikamome and Rinkai lines."
+          "body": "Waterfront hotels next to Tokyo Big Sight, on the Yurikamome and Rinkai lines."
         },
         {
           "id": "shimbashi-and-shiodome",
           "title": "Shimbashi and Shiodome",
-          "body": "central Tokyo, at the Yurikamome terminus."
+          "body": "Central Tokyo, at the Yurikamome terminus."
         }
       ]
     }

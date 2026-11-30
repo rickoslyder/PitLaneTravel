@@ -56,7 +56,7 @@ const shortPhoneHeroMargin = `
 }
 `
 
-/** Light tokens plus the races consent rules. Dark theme and series-page rules stay out. */
+/** Light tokens plus the races consent rules. Series-page rules stay out; dark tokens are added after the build. */
 export function racesCriticalGlobals(css: string): {
   root: string
   consent: string
@@ -88,6 +88,33 @@ export function racesCriticalGlobals(css: string): {
   }
 }
 
+/**
+ * Dark tokens for the variables the critical sheet uses. The light tokens sit
+ * on `:where(:root)` (no specificity), so the full sheet's `.dark` still wins
+ * once it loads, and this block keeps dark mode right until then.
+ */
+export function racesCriticalDarkRule(
+  globals: string,
+  usedCss: string
+): string {
+  const dark = blockAfterSelector(globals, ".dark {")
+  if (!dark) throw new Error("Dark tokens are missing from globals.css")
+  const used = new Set(
+    Array.from(usedCss.matchAll(/var\((--[a-z0-9-]+)/g), m => m[1])
+  )
+  const body = dark.slice(dark.indexOf("{") + 1, dark.lastIndexOf("}"))
+  const declarations = body
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .split(";")
+    .map(part => part.trim())
+    .filter(part => {
+      const name = part.split(":")[0]?.trim()
+      return Boolean(name) && used.has(name)
+    })
+    .map(part => part.replace(/\s*:\s*/, ":"))
+  return `@layer base{.dark{${declarations.join(";")}}}`
+}
+
 export async function buildRacesCriticalCss(): Promise<string> {
   const globalsPath = path.join(root, "app/globals.css")
   const globals = readFileSync(globalsPath, "utf8")
@@ -105,7 +132,11 @@ export async function buildRacesCriticalCss(): Promise<string> {
     cascadeLayers()
   ]).process(input, { from: undefined })
 
-  const css = minifyCss(processed.css)
+  const light = minifyCss(processed.css).replace(
+    "@layer base{:root{",
+    "@layer base{:where(:root){"
+  )
+  const css = `${light}${racesCriticalDarkRule(globals, light)}`
   if (css.includes("</")) {
     throw new Error("Critical CSS cannot contain a closing tag")
   }

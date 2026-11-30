@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { raceKeyFacts } from "./race-key-facts"
+import { raceDatesLabel, raceKeyFacts } from "./race-key-facts"
 import type { RaceWithDetails } from "@/types/race"
 
 const NOW = new Date("2026-11-28T12:00:00.000Z")
@@ -79,7 +79,7 @@ describe("raceKeyFacts ticket status", () => {
     expect(facts.finished).toBe(false)
     expect(facts.ticket).toEqual({
       label: "On sale",
-      checkedOnLabel: "checked 28 November 2026",
+      checkedOnLabel: "checked November 28, 2026",
       sellerUrl: "https://ticketing.formula1.com/bahrain/",
       sellerName: "Official F1 ticket store"
     })
@@ -150,5 +150,50 @@ describe("raceKeyFacts ticket status", () => {
     )
     expect(facts.finished).toBe(true)
     expect(facts.ticket).toBeNull()
+  })
+})
+
+describe("raceDatesLabel", () => {
+  it("shows a weekend range", () => {
+    expect(
+      raceDatesLabel({
+        date: "2026-06-13T00:00:00.000Z",
+        weekend_start: "2026-06-10T00:00:00.000Z",
+        weekend_end: "2026-06-14T00:00:00.000Z"
+      })
+    ).toBe("June 10\u201314, 2026")
+  })
+
+  it("shows one date when the weekend starts and ends on the same day", () => {
+    expect(
+      raceDatesLabel({
+        date: "2027-05-08T00:00:00.000Z",
+        weekend_start: "2027-05-08T00:00:00.000Z",
+        weekend_end: "2027-05-08T00:00:00.000Z",
+        circuit: { timezone_id: "Europe/Berlin" }
+      })
+    ).toBe("May 8, 2027")
+  })
+
+  it("falls back to the race date when no weekend is stored", () => {
+    expect(
+      raceDatesLabel({
+        date: "2027-05-08T00:00:00.000Z",
+        weekend_start: null,
+        weekend_end: null
+      })
+    ).toBe("May 8, 2027")
+  })
+
+  it("feeds the race key facts for a one-day event", () => {
+    const facts = raceKeyFacts(
+      race({
+        date: "2027-05-08T00:00:00.000Z",
+        weekend_start: "2027-05-08T00:00:00.000Z",
+        weekend_end: "2027-05-08T00:00:00.000Z"
+      }),
+      NOW
+    )
+    expect(facts.dates).toBe("May 8, 2027")
   })
 })

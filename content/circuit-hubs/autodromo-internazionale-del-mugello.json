@@ -10,7 +10,7 @@
       {
         "name": "Florence Peretola",
         "code": "FLR",
-        "distance": "about 35 km",
+        "distance": "35 km",
         "note": "Hire a car, or take the tram to Firenze SMN and then a regional train to Borgo San Lorenzo.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -18,7 +18,7 @@
       {
         "name": "Bologna Guglielmo Marconi",
         "code": "BLQ",
-        "distance": "about 80 km",
+        "distance": "80 km",
         "note": "Hire a car and take the A1 to the Barberino di Mugello exit.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -26,7 +26,7 @@
       {
         "name": "Pisa International",
         "code": "PSA",
-        "distance": "about 130 km",
+        "distance": "130 km",
         "note": "Or take the train to Florence, then a regional train to Borgo San Lorenzo.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -39,7 +39,7 @@
     "stayAreas": [
       {
         "name": "Scarperia",
-        "summary": "the village next to the circuit. Several car parks are on its streets."
+        "summary": "The village next to the circuit. Several car parks are on its streets."
       },
       {
         "name": "Borgo San Lorenzo",
@@ -47,7 +47,7 @@
       },
       {
         "name": "Florence",
-        "summary": "with regional trains from Firenze SMN to Borgo San Lorenzo."
+        "summary": "With regional trains from Firenze SMN to Borgo San Lorenzo."
       }
     ]
   },
@@ -65,15 +65,15 @@
           "items": [
             {
               "label": "Florence Peretola (FLR)",
-              "text": "about 35 km from the circuit. Hire a car, or take the tram to Firenze SMN and then a regional train to Borgo San Lorenzo."
+              "text": "35 km from the circuit. Hire a car, or take the tram to Firenze SMN and then a regional train to Borgo San Lorenzo."
             },
             {
               "label": "Bologna Guglielmo Marconi (BLQ)",
-              "text": "about 80 km from the circuit. Hire a car and take the A1 to the Barberino di Mugello exit."
+              "text": "80 km from the circuit. Hire a car and take the A1 to the Barberino di Mugello exit."
             },
             {
               "label": "Pisa International (PSA)",
-              "text": "about 130 km from the circuit. Or take the train to Florence, then a regional train to Borgo San Lorenzo."
+              "text": "130 km from the circuit. Or take the train to Florence, then a regional train to Borgo San Lorenzo."
             }
           ],
           "body": null,
@@ -143,7 +143,7 @@
         {
           "id": "scarperia",
           "title": "Scarperia",
-          "body": "the village next to the circuit. Several car parks are on its streets."
+          "body": "The village next to the circuit. Several car parks are on its streets."
         },
         {
           "id": "borgo-san-lorenzo",
@@ -153,7 +153,7 @@
         {
           "id": "florence",
           "title": "Florence",
-          "body": "with regional trains from Firenze SMN to Borgo San Lorenzo."
+          "body": "With regional trains from Firenze SMN to Borgo San Lorenzo."
         }
       ]
     }

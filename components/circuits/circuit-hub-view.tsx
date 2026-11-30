@@ -5,6 +5,8 @@ import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { brand } from "@/config/brand"
 import { fanTipsStatusParts, type FanTipSlot } from "@/content/fan-tips"
+import { FanReportBlock } from "@/components/fan-reports/fan-report-block"
+import { FanTipSlotSourceLine } from "@/components/races/fan-tips/fan-tip-slot-source"
 import {
   buildCircuitHubJsonLd,
   CIRCUIT_HUB_SECTION_LABELS,
@@ -23,7 +25,11 @@ import {
   CircuitPicker,
   type CircuitPickerOption
 } from "@/components/circuits/circuit-picker"
-import { CircuitTravelSections } from "@/components/circuits/circuit-travel-sections"
+import { LocatorThumb } from "@/components/circuits/locator-thumb"
+import {
+  CircuitTravelFactCards,
+  CircuitTravelSections
+} from "@/components/circuits/circuit-travel-sections"
 import { cn } from "@/lib/utils"
 
 const LINK = "underline underline-offset-4"
@@ -122,7 +128,7 @@ function HubPhoto({
         decoding="async"
         className={cn("h-auto w-full rounded-lg", imageClassName)}
       />
-      <figcaption className="text-muted-foreground text-small break-words pt-1">
+      <figcaption className="attribution pt-1">
         <CreditLine photo={photo} />
       </figcaption>
     </figure>
@@ -192,9 +198,7 @@ function TransportItems({
 function SlotBody({ slot }: { slot: FanTipSlot }) {
   return (
     <>
-      {slot.edition ? (
-        <p className="text-muted-foreground text-sm">{slot.edition}</p>
-      ) : null}
+      {slot.source ? <FanTipSlotSourceLine source={slot.source} /> : null}
       <ul className="max-w-[70ch] list-disc space-y-2 break-words pl-5">
         {slot.bullets.map(bullet => (
           <li key={bullet}>{bullet}</li>
@@ -277,6 +281,13 @@ function Hero({ hub }: { hub: CircuitHub }) {
             <RacePhotoCredit credit={image.credit} />
           </figcaption>
         </figure>
+      ) : hub.geo ? (
+        <LocatorThumb
+          name={hub.name}
+          label={hub.place}
+          latitude={hub.geo.latitude}
+          longitude={hub.geo.longitude}
+        />
       ) : null}
     </section>
   )
@@ -480,10 +491,9 @@ function GettingAround({ hub }: { hub: CircuitHub }) {
       ) : null}
       {hub.leaving ? (
         <Subsection id="leaving">
-          <p className="text-muted-foreground max-w-[70ch] text-sm">
-            Reports from fans at past Formula 1 events, not official timings.
-          </p>
-          <SlotBody slot={hub.leaving} />
+          <FanReportBlock>
+            <SlotBody slot={hub.leaving} />
+          </FanReportBlock>
         </Subsection>
       ) : null}
     </Section>
@@ -493,31 +503,33 @@ function GettingAround({ hub }: { hub: CircuitHub }) {
 function FanTips({ tips }: { tips: NonNullable<CircuitHub["fanTips"]> }) {
   return (
     <Section id="fan-tips">
-      <p className="max-w-[70ch]">
-        {fanTipsStatusParts(tips.box).map((part, index) => (
-          <Fragment key={index}>
-            {typeof part === "string" ? (
-              part.replace(/\s*\[L?\d+\]/g, "")
-            ) : (
-              <ExternalLink href={part.href}>{part.text}</ExternalLink>
-            )}
-          </Fragment>
-        ))}
-      </p>
-      {tips.box.leads.map(lead => (
-        <p key={lead} className="max-w-[70ch]">
-          {lead.replace(/\s*\[L?\d+\]/g, "")}
+      <FanReportBlock className="space-y-4">
+        <p className="max-w-[70ch]">
+          {fanTipsStatusParts(tips.box).map((part, index) => (
+            <Fragment key={index}>
+              {typeof part === "string" ? (
+                part.replace(/\s*\[L?\d+\]/g, "")
+              ) : (
+                <ExternalLink href={part.href}>{part.text}</ExternalLink>
+              )}
+            </Fragment>
+          ))}
         </p>
-      ))}
-      {tips.slots.map(slot => (
-        <div key={slot.id} className="space-y-3">
-          <h3 className="text-lg font-semibold">{slot.title}</h3>
-          <SlotBody slot={slot} />
-        </div>
-      ))}
-      <p className="text-muted-foreground max-w-[70ch] text-sm">
-        {tips.box.footer}
-      </p>
+        {tips.box.leads.map(lead => (
+          <p key={lead} className="max-w-[70ch]">
+            {lead.replace(/\s*\[L?\d+\]/g, "")}
+          </p>
+        ))}
+        {tips.slots.map(slot => (
+          <div key={slot.id} className="space-y-3">
+            <h3 className="text-lg font-semibold">{slot.title}</h3>
+            <SlotBody slot={slot} />
+          </div>
+        ))}
+        <p className="text-muted-foreground max-w-[70ch] text-sm">
+          {tips.box.footer}
+        </p>
+      </FanReportBlock>
     </Section>
   )
 }
@@ -572,7 +584,7 @@ function Sources({ hub }: { hub: CircuitHub }) {
       {hub.photoCredits.length > 0 ? (
         <div className="space-y-3">
           <h3 className="text-lg font-semibold">Photo credits</h3>
-          <ul className="text-muted-foreground text-small space-y-2">
+          <ul className="attribution space-y-2">
             {hub.photoCredits.map(photo => (
               <li key={photo.src} className="break-words">
                 <CreditLine photo={photo} />
@@ -608,6 +620,10 @@ export function CircuitHubView({
         />
       ))}
       <Hero hub={hub} />
+      {circuitPicker.length > 0 ? (
+        <CircuitPicker circuits={circuitPicker} currentSlug={hub.slug} />
+      ) : null}
+      {hub.travel ? <CircuitTravelFactCards travel={hub.travel} /> : null}
       {has("key-facts") ? <KeyFacts hub={hub} /> : null}
       {hub.overviewPhoto ? (
         <HubPhoto
@@ -632,9 +648,6 @@ export function CircuitHubView({
       {has("races") ? <Races hub={hub} /> : null}
       {has("tickets") ? <Tickets hub={hub} /> : null}
       {hub.seating ? <Seating seating={hub.seating} /> : null}
-      {circuitPicker.length > 0 ? (
-        <CircuitPicker circuits={circuitPicker} currentSlug={hub.slug} />
-      ) : null}
       {hub.travel ? (
         <CircuitTravelSections hub={hub} />
       ) : (

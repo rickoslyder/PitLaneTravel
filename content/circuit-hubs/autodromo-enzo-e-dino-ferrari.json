@@ -17,7 +17,7 @@
       {
         "name": "Forlì Airport",
         "code": "FRL",
-        "distance": "around 40 minutes by road",
+        "distance": "40 minutes by road",
         "note": "You can also take the train from Forlì to Imola.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -41,15 +41,15 @@
     "stayAreas": [
       {
         "name": "Imola town centre",
-        "summary": "right by the circuit, with the main entrance a short walk away."
+        "summary": "Right by the circuit, with the main entrance a short walk away."
       },
       {
         "name": "Around Imola station",
-        "summary": "a 20–25 minute walk to the circuit, with a taxi rank outside."
+        "summary": "A 20–25 minute walk to the circuit, with a taxi rank outside."
       },
       {
         "name": "Bologna (near Bologna Centrale)",
-        "summary": "a bigger choice of hotels. Direct trains reach Imola in about 20 minutes, and the Marconi Express links Bologna Centrale with the airport."
+        "summary": "A bigger choice of hotels. Direct trains reach Imola in about 20 minutes, and the Marconi Express links Bologna Centrale with the airport."
       }
     ]
   },
@@ -71,11 +71,11 @@
             },
             {
               "label": "Forlì Airport (FRL)",
-              "text": "around 40 minutes by road. You can also take the train from Forlì to Imola."
+              "text": "40 minutes by road. You can also take the train from Forlì to Imola."
             },
             {
               "label": "Federico Fellini Airport, Rimini (RMI)",
-              "text": "around 1 hour by road. You can also take the train from Rimini to Imola."
+              "text": "1 hour by road. You can also take the train from Rimini to Imola."
             }
           ],
           "body": null,
@@ -159,17 +159,17 @@
         {
           "id": "imola-town-centre",
           "title": "Imola town centre",
-          "body": "right by the circuit, with the main entrance a short walk away."
+          "body": "Right by the circuit, with the main entrance a short walk away."
         },
         {
           "id": "around-imola-station",
           "title": "Around Imola station",
-          "body": "a 20–25 minute walk to the circuit, with a taxi rank outside."
+          "body": "A 20–25 minute walk to the circuit, with a taxi rank outside."
         },
         {
           "id": "bologna-near-bologna-centrale",
           "title": "Bologna (near Bologna Centrale)",
-          "body": "a bigger choice of hotels. Direct trains reach Imola in about 20 minutes, and the Marconi Express links Bologna Centrale with the airport."
+          "body": "A bigger choice of hotels. Direct trains reach Imola in about 20 minutes, and the Marconi Express links Bologna Centrale with the airport."
         }
       ]
     }

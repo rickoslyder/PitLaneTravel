@@ -29,7 +29,7 @@
     "stayAreas": [
       {
         "name": "Village West and Legends (Kansas City, KS)",
-        "summary": "the speedway's own district. Hotel shuttles and rideshare use the Transportation Plaza near Gate C."
+        "summary": "The speedway's own district. Hotel shuttles and rideshare use the Transportation Plaza near Gate C."
       },
       {
         "name": "Downtown Kansas City, Kansas",
@@ -37,7 +37,7 @@
       },
       {
         "name": "Downtown Kansas City, Missouri (Power & Light)",
-        "summary": "the largest hotel base in the area."
+        "summary": "The largest hotel base in the area."
       }
     ]
   },
@@ -167,7 +167,7 @@
         {
           "id": "village-west-and-legends-kansas-city-ks",
           "title": "Village West and Legends (Kansas City, KS)",
-          "body": "the speedway's own district. Hotel shuttles and rideshare use the Transportation Plaza near Gate C."
+          "body": "The speedway's own district. Hotel shuttles and rideshare use the Transportation Plaza near Gate C."
         },
         {
           "id": "downtown-kansas-city-kansas",
@@ -177,7 +177,7 @@
         {
           "id": "downtown-kansas-city-missouri-power-light",
           "title": "Downtown Kansas City, Missouri (Power & Light)",
-          "body": "the largest hotel base in the area."
+          "body": "The largest hotel base in the area."
         }
       ]
     }

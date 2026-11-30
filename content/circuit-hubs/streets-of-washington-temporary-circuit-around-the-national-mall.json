@@ -43,11 +43,11 @@
     "stayAreas": [
       {
         "name": "Penn Quarter and Downtown DC",
-        "summary": "right by the Stripes gates, near Archives, Gallery Place and Judiciary Sq stations."
+        "summary": "Right by the Stripes gates, near Archives, Gallery Place and Judiciary Sq stations."
       },
       {
         "name": "Southwest Waterfront and L'Enfant Plaza",
-        "summary": "near Gates 5 and 6, by L'Enfant Plaza and Federal Center SW stations."
+        "summary": "Near Gates 5 and 6, by L'Enfant Plaza and Federal Center SW stations."
       }
     ]
   },
@@ -165,12 +165,12 @@
         {
           "id": "penn-quarter-and-downtown-dc",
           "title": "Penn Quarter and Downtown DC",
-          "body": "right by the Stripes gates, near Archives, Gallery Place and Judiciary Sq stations."
+          "body": "Right by the Stripes gates, near Archives, Gallery Place and Judiciary Sq stations."
         },
         {
           "id": "southwest-waterfront-and-l-enfant-plaza",
           "title": "Southwest Waterfront and L'Enfant Plaza",
-          "body": "near Gates 5 and 6, by L'Enfant Plaza and Federal Center SW stations."
+          "body": "Near Gates 5 and 6, by L'Enfant Plaza and Federal Center SW stations."
         }
       ]
     }

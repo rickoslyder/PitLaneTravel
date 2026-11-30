@@ -9,8 +9,8 @@
       {
         "name": "Zayed International, Abu Dhabi",
         "code": "AUH",
-        "distance": "around 10 minutes by taxi, according to the circuit",
-        "note": null,
+        "distance": "about 15 km",
+        "note": "10 minutes by taxi, according to the circuit.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
@@ -23,7 +23,7 @@
     "stayAreas": [
       {
         "name": "Yas Island",
-        "summary": "a number of hotels within 2 km of the circuit, including the Iconic Yas Hotel, with free island shuttles."
+        "summary": "A number of hotels within 2 km of the circuit, including the Iconic Yas Hotel, with free island shuttles."
       }
     ]
   },
@@ -41,7 +41,7 @@
           "items": [
             {
               "label": "Zayed International, Abu Dhabi (AUH)",
-              "text": "around 10 minutes by taxi, according to the circuit."
+              "text": "About 15 km. 10 minutes by taxi, according to the circuit."
             }
           ],
           "body": null,
@@ -101,7 +101,7 @@
         {
           "id": "yas-island",
           "title": "Yas Island",
-          "body": "a number of hotels within 2 km of the circuit, including the Iconic Yas Hotel, with free island shuttles."
+          "body": "A number of hotels within 2 km of the circuit, including the Iconic Yas Hotel, with free island shuttles."
         }
       ]
     }

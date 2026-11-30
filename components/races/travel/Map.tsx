@@ -108,7 +108,10 @@ export default function Map({ center, airports, circuitName }: MapProps) {
                     </div>
                 `
 
-        const distance = displayDistanceKm(airport.distanceFromCircuit)
+        const distance = displayDistanceKm(airport.distanceFromCircuit, {
+          id: airport.id,
+          airportCode: airport.airportCode
+        })
         const transferTime = displayAirportTransferTime(circuitName, {
           transferTime: airport.transferTime,
           airportCode: airport.airportCode

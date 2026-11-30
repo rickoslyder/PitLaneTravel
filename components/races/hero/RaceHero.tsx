@@ -7,7 +7,10 @@ import {
   differenceInMinutes,
   differenceInSeconds
 } from "date-fns"
-import { formatRaceCalendarDate } from "@/lib/race-datetime"
+import {
+  formatRaceCalendarDate,
+  formatRaceDateRange
+} from "@/lib/race-datetime"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
 import { raceCardImage } from "@/lib/race-series-image"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
@@ -177,7 +180,10 @@ export function RaceHero({
         <div className="bg-primary absolute inset-x-0 top-0 -z-10 m-auto size-[310px] rounded-full opacity-20 blur-[100px]" />
       </div>
 
-      <div className="container relative flex h-full min-w-0 max-w-full flex-col items-center justify-start gap-3 p-4 sm:justify-center sm:gap-6 sm:px-6 sm:pb-28 sm:pt-0 lg:px-8">
+      <div
+        data-race-hero-content=""
+        className="container relative flex h-full min-w-0 max-w-full flex-col items-center justify-start gap-3 p-4 sm:justify-center sm:gap-6 sm:px-6 sm:pb-28 sm:pt-0 lg:px-8"
+      >
         <div className="mx-auto flex w-full max-w-4xl flex-col text-center">
           <div className="flex flex-wrap items-center justify-center gap-2">
             <Badge
@@ -219,14 +225,11 @@ export function RaceHero({
               <CalendarDays className="size-3 sm:size-4" />
               <span>
                 {weekendStart && weekendEnd
-                  ? `${formatRaceCalendarDate(
+                  ? formatRaceDateRange(
                       weekendStart,
-                      {
-                        month: "short",
-                        day: "numeric"
-                      },
+                      weekendEnd,
                       race.circuit?.timezone_id
-                    )} - ${formatRaceCalendarDate(weekendEnd, undefined, race.circuit?.timezone_id)}`
+                    )
                   : formatRaceCalendarDate(
                       raceDate,
                       undefined,
@@ -305,7 +308,11 @@ export function RaceHero({
         </div>
       </div>
       {showPhoto && cardImage.credit ? (
-        <div className="absolute inset-x-0 bottom-0 z-20">
+        <div
+          data-race-photo-credit-anchor=""
+          data-race-hero-credit=""
+          className="absolute inset-x-0 bottom-0 z-20"
+        >
           <RacePhotoCredit credit={cardImage.credit} />
         </div>
       ) : null}

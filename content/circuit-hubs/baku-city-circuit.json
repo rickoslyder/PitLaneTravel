@@ -9,7 +9,7 @@
       {
         "name": "Heydar Aliyev International",
         "code": "GYD",
-        "distance": "about 23.7 km",
+        "distance": "23.7 km",
         "note": "Take the Aero Express bus, which runs 24/7 between the airport and the city centre, to 28 May / Koroğlu metro. Then take the metro to Icheri Sheher or Sahil. Taxis are also available.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -22,15 +22,15 @@
     "stayAreas": [
       {
         "name": "Seaside Boulevard / Sahil",
-        "summary": "around Sahil metro, near the track and the seafront."
+        "summary": "Around Sahil metro, near the track and the seafront."
       },
       {
         "name": "Old City (Icherisheher)",
-        "summary": "inside and around the walled Old City, next to Icheri Sheher metro."
+        "summary": "Inside and around the walled Old City, next to Icheri Sheher metro."
       },
       {
         "name": "28 May / Central Station",
-        "summary": "around 28 May metro, 700 m from the track. The airport bus ends here."
+        "summary": "Around 28 May metro, 700 m from the track. The airport bus ends here."
       }
     ]
   },
@@ -48,7 +48,7 @@
           "items": [
             {
               "label": "Heydar Aliyev International (GYD)",
-              "text": "about 23.7 km from the circuit. Take the Aero Express bus, which runs 24/7 between the airport and the city centre, to 28 May / Koroğlu metro. Then take the metro to Icheri Sheher or Sahil. Taxis are also available."
+              "text": "23.7 km from the circuit. Take the Aero Express bus, which runs 24/7 between the airport and the city centre, to 28 May / Koroğlu metro. Then take the metro to Icheri Sheher or Sahil. Taxis are also available."
             }
           ],
           "body": "Allow extra time on race days.",
@@ -114,17 +114,17 @@
         {
           "id": "seaside-boulevard-sahil",
           "title": "Seaside Boulevard / Sahil",
-          "body": "around Sahil metro, near the track and the seafront."
+          "body": "Around Sahil metro, near the track and the seafront."
         },
         {
           "id": "old-city-icherisheher",
           "title": "Old City (Icherisheher)",
-          "body": "inside and around the walled Old City, next to Icheri Sheher metro."
+          "body": "Inside and around the walled Old City, next to Icheri Sheher metro."
         },
         {
           "id": "28-may-central-station",
           "title": "28 May / Central Station",
-          "body": "around 28 May metro, 700 m from the track. The airport bus ends here."
+          "body": "Around 28 May metro, 700 m from the track. The airport bus ends here."
         }
       ]
     }

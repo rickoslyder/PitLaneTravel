@@ -494,7 +494,7 @@ export function RaceDetailsPage({
         <div className="max-w-page px-gutter mx-auto w-full pt-6">
           <div
             role="status"
-            className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200"
+            className="border-destructive/30 bg-destructive/10 text-destructive dark:border-destructive dark:bg-destructive dark:text-destructive-foreground rounded-lg border p-4 text-sm"
           >
             <p className="font-semibold">This race has been cancelled.</p>
             <p className="mt-1">

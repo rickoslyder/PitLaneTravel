@@ -48,7 +48,7 @@ export function formatRaceCalendarDate(
   const formatOptions =
     options ??
     ({
-      month: "short",
+      month: "long",
       day: "numeric",
       year: "numeric"
     } satisfies Intl.DateTimeFormatOptions)
@@ -56,6 +56,136 @@ export function formatRaceCalendarDate(
     ...formatOptions,
     timeZone: raceCalendarZone(date, timeZoneId)
   }).format(date)
+}
+
+/** A calendar day: four-digit year, month 1–12, day of month. */
+export interface CalendarDay {
+  year: number
+  month: number
+  day: number
+}
+
+const MONTH_NAMES = [
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December"
+] as const
+
+const EN_DASH = "\u2013"
+
+function sameDay(a: CalendarDay, b: CalendarDay): boolean {
+  return a.year === b.year && a.month === b.month && a.day === b.day
+}
+
+function monthName(day: CalendarDay): string {
+  return MONTH_NAMES[day.month - 1] ?? ""
+}
+
+/** "March 21, 2027". */
+export function formatCalendarDay(day: CalendarDay): string {
+  return `${monthName(day)} ${day.day}, ${day.year}`
+}
+
+/**
+ * The one date-range format on the site, with an en dash and no spaces:
+ * - same month: "March 19–21, 2027"
+ * - across months: "March 30–April 1, 2027"
+ * - across years: "December 30, 2026–January 1, 2027"
+ * - one day: "March 21, 2027"
+ * An end before the start is treated as the same pair swapped.
+ */
+export function formatCalendarDayRange(
+  start: CalendarDay,
+  end: CalendarDay
+): string {
+  const [first, last] =
+    Date.UTC(end.year, end.month - 1, end.day) <
+    Date.UTC(start.year, start.month - 1, start.day)
+      ? [end, start]
+      : [start, end]
+  if (sameDay(first, last)) return formatCalendarDay(first)
+  if (first.year !== last.year) {
+    return `${formatCalendarDay(first)}${EN_DASH}${formatCalendarDay(last)}`
+  }
+  if (first.month !== last.month) {
+    return `${monthName(first)} ${first.day}${EN_DASH}${monthName(last)} ${last.day}, ${last.year}`
+  }
+  return `${monthName(first)} ${first.day}${EN_DASH}${last.day}, ${last.year}`
+}
+
+/** A `yyyy-MM-dd` string (or a longer ISO stamp) as "November 28, 2026". */
+export function formatIsoCalendarDay(value: string | null | undefined): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value?.trim() ?? "")
+  if (!match) return value?.trim() ?? ""
+  const day = {
+    year: Number(match[1]),
+    month: Number(match[2]),
+    day: Number(match[3])
+  }
+  if (day.month < 1 || day.month > 12 || day.day < 1 || day.day > 31) {
+    return value?.trim() ?? ""
+  }
+  return formatCalendarDay(day)
+}
+
+/** The calendar day of a stored race instant, in the same zone rule as above. */
+export function raceCalendarDay(
+  value: RaceDateInput,
+  timeZoneId?: string | null
+): CalendarDay | null {
+  const date = toInstant(value)
+  if (!date) return null
+  const parts = new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    timeZone: raceCalendarZone(date, timeZoneId)
+  }).formatToParts(date)
+  const pick = (type: Intl.DateTimeFormatPartTypes) =>
+    Number(parts.find(part => part.type === type)?.value)
+  const day = { year: pick("year"), month: pick("month"), day: pick("day") }
+  if (![day.year, day.month, day.day].every(Number.isFinite)) return null
+  return day
+}
+
+/**
+ * A race weekend such as "June 10–14, 2026", or "May 8, 2027" for a one-day
+ * event. Each end is read in its own calendar zone (see raceCalendarZone), so
+ * the label never repeats a date. A missing end falls back to the other one.
+ */
+export function formatRaceDateRange(
+  start: RaceDateInput,
+  end: RaceDateInput,
+  timeZoneId?: string | null
+): string {
+  const first = raceCalendarDay(start, timeZoneId)
+  const last = raceCalendarDay(end, timeZoneId)
+  if (first && last) return formatCalendarDayRange(first, last)
+  const only = last ?? first
+  return only ? formatCalendarDay(only) : ""
+}
+
+/** The weekend range when one is stored, otherwise the race day. */
+export function formatRaceWeekendLabel(race: {
+  date?: RaceDateInput
+  weekend_start?: string | null
+  weekend_end?: string | null
+  circuit?: { timezone_id?: string | null } | null
+}): string {
+  const timeZoneId = race.circuit?.timezone_id
+  if (race.weekend_start && race.weekend_end) {
+    return formatRaceDateRange(race.weekend_start, race.weekend_end, timeZoneId)
+  }
+  return formatRaceCalendarDate(race.date, undefined, timeZoneId)
 }
 
 export function formatRaceCalendarMonth(
@@ -83,7 +213,11 @@ export function addRaceCalendarDays(
   return next
 }
 
-function shortZoneName(timeZone: string, instant: Date, locale: string): string | undefined {
+function shortZoneName(
+  timeZone: string,
+  instant: Date,
+  locale: string
+): string | undefined {
   const parts = new Intl.DateTimeFormat(locale, {
     timeZone,
     timeZoneName: "short",

@@ -3,12 +3,12 @@ import Image from "next/image"
 import Link from "next/link"
 import { PageIntro } from "@/components/design/page-intro"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
-import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
+import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
+import { creditNotesCrop, raceCardPhotoCredit } from "@/lib/race-series-image"
 
 export const metadata: Metadata = {
   title: "Photograph credits",
-  description:
-    "Photographers and licences for the race photographs on this site."
+  description: "Photographers and licences for the photographs on this site."
 }
 
 export default function ImageCreditsPage() {
@@ -17,10 +17,10 @@ export default function ImageCreditsPage() {
       <PageIntro
         className="py-0"
         title="Photograph credits"
-        lede="These photographs appear on race cards. Each credit names the photographer and the licence, and links to the licence and the file page."
+        lede="These photographs appear on race cards and circuit hubs. Each credit names the photographer and the licence, and links to the licence and the file page."
       />
       <ul className="mt-10 space-y-10">
-        {RACE_CARD_PHOTOS.map(photo => (
+        {IMAGE_CREDIT_PHOTOS.map(photo => (
           <li key={photo.src}>
             <figure className="space-y-3">
               <div className="relative aspect-[16/9] overflow-hidden rounded-lg">
@@ -34,24 +34,20 @@ export default function ImageCreditsPage() {
                 />
               </div>
               <figcaption className="space-y-2">
-                <RacePhotoCredit
-                  credit={{
-                    author: photo.author,
-                    licence: photo.licence,
-                    licenceUrl: photo.licenceUrl,
-                    commonsUrl: photo.commonsUrl
-                  }}
-                />
-                <p className="text-sm">
+                <RacePhotoCredit credit={raceCardPhotoCredit(photo)} />
+                <p className="attribution">
+                  {creditNotesCrop(photo)
+                    ? "Cropped from the original. "
+                    : null}
                   Used on{" "}
-                  {photo.races.map((race, index) => (
-                    <span key={race.slug}>
+                  {photo.usedOn.map((use, index) => (
+                    <span key={use.href}>
                       {index > 0 ? ", " : null}
                       <Link
-                        href={`/races/${race.slug}`}
+                        href={use.href}
                         className="underline underline-offset-2"
                       >
-                        {race.name}
+                        {use.name}
                       </Link>
                     </span>
                   ))}
@@ -62,6 +58,9 @@ export default function ImageCreditsPage() {
           </li>
         ))}
       </ul>
+      <p className="attribution mt-10" data-original-artwork="">
+        Original artwork: the home page hero image.
+      </p>
     </div>
   )
 }

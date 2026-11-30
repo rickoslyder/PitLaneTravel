@@ -13,6 +13,23 @@ Global styles for the app.
 @tailwind components;
 @tailwind utilities;
 
+/* Credits and source lines: one shared, small, muted style so attribution
+   never competes with the content. 11px in the muted foreground colour
+   stays above 4.5:1 on the page and card backgrounds in both themes.
+   Long URLs break inside the line instead of widening the layout. */
+.attribution {
+  font-size: 11px;
+  line-height: 1rem;
+  font-weight: 400;
+  font-style: normal;
+  color: hsl(var(--muted-foreground));
+  overflow-wrap: anywhere;
+}
+
+.attribution a {
+  color: inherit;
+}
+
 @layer base {
   :root {
     /* Warm editorial paper and ink. Series colours stay off these tokens. */
@@ -41,10 +58,16 @@ Global styles for the app.
     --chart-3: 32 7% 52%;
     --chart-4: 34 10% 64%;
     --chart-5: 36 12% 76%;
-    /* #e10600 is the primary-button colour only. See --brand. */
-    --brand: #e10600;
+    /* Copper is the brand colour: primary buttons and key accents only.
+       --brand on paper is text-safe (5.5:1); white on it is 5.83:1. */
+    --brand: #8b5a2e;
     --brand-foreground: #ffffff;
-    --brand-hover: #b50500;
+    --brand-hover: #6f4522;
+    --brand-pressed: #4a2f17;
+    --brand-tint: #fbf4ec;
+    --brand-halo: #f5e9dc;
+    /* Copper as text or a small fill: copper-700 on light, copper-300 on dark. */
+    --brand-text: #8b5a2e;
     /* Status: on-sale, on-sale-soon, informational. Text-safe on paper. */
     --success: 142 55% 26%;
     --success-foreground: 40 37.5% 96.9%;
@@ -91,9 +114,14 @@ Global styles for the app.
     --chart-3: 32 6% 48%;
     --chart-4: 30 6% 36%;
     --chart-5: 30 8% 24%;
-    --brand: #e10600;
-    --brand-foreground: #ffffff;
-    --brand-hover: #b50500;
+    /* Light copper with ink text on the dark ground. */
+    --brand: #d9a273;
+    --brand-foreground: #1c1916;
+    --brand-hover: #c9905f;
+    --brand-pressed: #f5e9dc;
+    --brand-tint: #2a2622;
+    --brand-halo: #4a2f17;
+    --brand-text: #d9a273;
     --success: 142 45% 55%;
     --success-foreground: 30 11.1% 7.1%;
     --warning: 38 80% 60%;

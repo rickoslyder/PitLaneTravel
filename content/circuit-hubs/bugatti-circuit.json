@@ -52,7 +52,7 @@
       },
       {
         "name": "South Le Mans and Arnage",
-        "summary": "the area right around the circuit."
+        "summary": "The area right around the circuit."
       }
     ]
   },
@@ -70,11 +70,11 @@
           "items": [
             {
               "label": "Paris-Charles de Gaulle (CDG)",
-              "text": "about 1 hour 40 minutes by TGV to Le Mans station, then tram T1."
+              "text": "1 hour 40 minutes by TGV to Le Mans station, then tram T1."
             },
             {
               "label": "Paris-Orly (ORY)",
-              "text": "about 1 hour 30 minutes by train to Le Mans, then tram T1."
+              "text": "1 hour 30 minutes by train to Le Mans, then tram T1."
             },
             {
               "label": "Nantes Atlantique (NTE)",
@@ -154,7 +154,7 @@
         {
           "id": "south-le-mans-and-arnage",
           "title": "South Le Mans and Arnage",
-          "body": "the area right around the circuit."
+          "body": "The area right around the circuit."
         }
       ]
     }

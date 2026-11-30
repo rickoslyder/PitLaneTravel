@@ -10,7 +10,7 @@
       {
         "name": "Austin-Bergstrom International",
         "code": "AUS",
-        "distance": "about 16 km",
+        "distance": "16 km",
         "note": "(10 miles) from the circuit. Take a car, taxi or rideshare. Rideshare drop-off is via McAngus Rd.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -24,11 +24,11 @@
     "stayAreas": [
       {
         "name": "Downtown Austin (Waterloo Park)",
-        "summary": "the COTA shuttle leaves from Waterloo Park, and CapMetro routes 2, 5, 7 and 10 stop there."
+        "summary": "The COTA shuttle leaves from Waterloo Park, and CapMetro routes 2, 5, 7 and 10 stop there."
       },
       {
         "name": "North-east Austin (Travis County Expo Center)",
-        "summary": "the COTA shuttle leaves from the Expo Center, with CapMetro 837 every 15 minutes."
+        "summary": "The COTA shuttle leaves from the Expo Center, with CapMetro 837 every 15 minutes."
       }
     ]
   },
@@ -46,7 +46,7 @@
           "items": [
             {
               "label": "Austin-Bergstrom International (AUS)",
-              "text": "about 16 km (10 miles) from the circuit. Take a car, taxi or rideshare. Rideshare drop-off is via McAngus Rd."
+              "text": "16 km (10 miles) from the circuit. Take a car, taxi or rideshare. Rideshare drop-off is via McAngus Rd."
             }
           ],
           "body": null,
@@ -137,12 +137,12 @@
         {
           "id": "downtown-austin-waterloo-park",
           "title": "Downtown Austin (Waterloo Park)",
-          "body": "the COTA shuttle leaves from Waterloo Park, and CapMetro routes 2, 5, 7 and 10 stop there."
+          "body": "The COTA shuttle leaves from Waterloo Park, and CapMetro routes 2, 5, 7 and 10 stop there."
         },
         {
           "id": "north-east-austin-travis-county-expo-center",
           "title": "North-east Austin (Travis County Expo Center)",
-          "body": "the COTA shuttle leaves from the Expo Center, with CapMetro 837 every 15 minutes."
+          "body": "The COTA shuttle leaves from the Expo Center, with CapMetro 837 every 15 minutes."
         }
       ]
     }

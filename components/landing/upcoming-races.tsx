@@ -69,7 +69,7 @@ export function UpcomingRaces({
   const visibleRaces = races.slice(currentIndex, currentIndex + visibleCount)
 
   return (
-    <section className="bg-background py-20">
+    <section data-home-upcoming="" className="bg-background py-20">
       <div className="max-w-page px-gutter mx-auto w-full">
         <div className="text-center">
           <h2 className="mb-4 text-4xl font-bold">Upcoming Races</h2>
@@ -140,7 +140,8 @@ export function UpcomingRaces({
                             {
                               weekday: "long",
                               month: "long",
-                              day: "numeric"
+                              day: "numeric",
+                              year: "numeric"
                             },
                             race.circuit?.timezone_id
                           )}

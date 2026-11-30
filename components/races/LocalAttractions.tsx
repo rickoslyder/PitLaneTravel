@@ -11,6 +11,7 @@ import {
 } from "@/actions/db/local-attractions-actions"
 import { getCityLocationAction } from "@/actions/db/circuit-locations-actions"
 import { Button } from "@/components/ui/button"
+import { formatDistanceKm } from "@/lib/format-distance"
 import {
   Card,
   CardContent,
@@ -20,6 +21,8 @@ import {
 } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Loader2, MapPin, Clock, DollarSign, Info } from "lucide-react"
+import { AttractionDetailsList } from "./attraction-details"
+import type { AttractionDetails } from "@/lib/attraction-details"
 
 interface LocalAttractionsProps {
   circuit: {
@@ -31,7 +34,9 @@ interface LocalAttractionsProps {
 }
 
 export default function LocalAttractions({ circuit }: LocalAttractionsProps) {
-  const [attractions, setAttractions] = useState<SelectLocalAttraction[]>([])
+  const [attractions, setAttractions] = useState<
+    Array<SelectLocalAttraction & { details?: AttractionDetails }>
+  >([])
   const [loading, setLoading] = useState(true)
   const [syncing, setSyncing] = useState(false)
   const [cityCenter, setCityCenter] = useState<SelectCircuitLocation | null>(
@@ -82,7 +87,7 @@ export default function LocalAttractions({ circuit }: LocalAttractionsProps) {
 
   function formatDistance(distance: string | null | undefined): string {
     if (!distance) return "Distance unknown"
-    return `${Number(distance).toFixed(2)}km`
+    return formatDistanceKm(Number(distance)) ?? "Distance unknown"
   }
 
   function formatDuration(duration: string | null | undefined): string {
@@ -280,6 +285,7 @@ export default function LocalAttractions({ circuit }: LocalAttractionsProps) {
                   <Badge variant="secondary">Booking Required</Badge>
                 )}
               </div>
+              <AttractionDetailsList details={attraction.details} />
               {debug && (
                 <div className="text-muted-foreground mt-4 space-y-1 text-xs">
                   <p>ID: {attraction.id}</p>

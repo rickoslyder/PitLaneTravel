@@ -186,7 +186,7 @@ export function FlightSearch({
                         <Button
                           variant={
                             selectedDestination === airport.airportCode
-                              ? "default"
+                              ? "selected"
                               : "outline"
                           }
                           className="w-full justify-start"
@@ -199,10 +199,20 @@ export function FlightSearch({
                             <div className="min-w-0 flex-1 truncate text-left">
                               <div className="truncate font-medium">
                                 {airport.airportCode}
-                                {displayDistanceKm(airport.distanceFromCircuit)
-                                  ? ` (${displayDistanceKm(
-                                      airport.distanceFromCircuit
-                                    )})`
+                                {displayDistanceKm(
+                                  airport.distanceFromCircuit,
+                                  {
+                                    id: airport.id,
+                                    airportCode: airport.airportCode
+                                  }
+                                )
+                                  ? ` · ${displayDistanceKm(
+                                      airport.distanceFromCircuit,
+                                      {
+                                        id: airport.id,
+                                        airportCode: airport.airportCode
+                                      }
+                                    )}`
                                   : ""}
                               </div>
                               <div className="text-muted-foreground truncate text-xs">
@@ -255,8 +265,8 @@ export function FlightSearch({
                     }}
                     modifiersStyles={{
                       raceWeekend: {
-                        backgroundColor: "rgb(225, 6, 0, 0.1)",
-                        color: "rgb(225, 6, 0)",
+                        backgroundColor: "var(--brand-tint)",
+                        color: "var(--brand)",
                         fontWeight: "bold"
                       }
                     }}
@@ -298,8 +308,8 @@ export function FlightSearch({
                     }}
                     modifiersStyles={{
                       raceWeekend: {
-                        backgroundColor: "rgb(225, 6, 0, 0.1)",
-                        color: "rgb(225, 6, 0)",
+                        backgroundColor: "var(--brand-tint)",
+                        color: "var(--brand)",
                         fontWeight: "bold"
                       }
                     }}
