@@ -11,7 +11,7 @@ const EXTERNAL_LINK_REL = "noopener noreferrer"
 export function FanSayAttribution({ line }: { line: GrandstandFanLine }) {
   return (
     <p className="text-muted-foreground mt-1 text-xs leading-relaxed">
-      F1 fans, {line.year};{" "}
+      Fan report · {line.year} ·{" "}
       <a
         href={line.sourceUrl}
         target="_blank"
@@ -64,7 +64,7 @@ export function CircuitFansSay({
       <FanReportBlock
         heading={
           <h2 id={headingId} className="text-h2 font-semibold">
-            Fans say
+            What fans say
           </h2>
         }
       >

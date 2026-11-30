@@ -64,7 +64,7 @@ export const abuDhabiGrandPrixTravelGuideFaq = {
       name: "How much are Abu Dhabi GP tickets?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "As of 16 November 2026, most F1 Tickets grandstands are sold out, including West, North Straight, West Straight and Abu Dhabi Hill. Sunset Lounge and Shams Suite were still listed on F1 Tickets. The official promoter site lists the South Grandstand from AED 2,095. Other promoter starting prices were last checked 31 October 2026 and may have changed. Prices change, so recheck them on the official sites."
+        text: "As of November 16, 2026, most F1 Tickets grandstands are sold out, including West, North Straight, West Straight and Abu Dhabi Hill. Sunset Lounge and Shams Suite were still listed on F1 Tickets. The official promoter site lists the South Grandstand from AED 2,095. Other promoter starting prices were last checked October 31, 2026 and may have changed. Prices change, so recheck them on the official sites."
       }
     },
     {
@@ -80,7 +80,7 @@ export const abuDhabiGrandPrixTravelGuideFaq = {
       name: "Is the 2026 race definitely going ahead?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "As of 31 Oct 2026, it's on the official F1 calendar with unchanged dates, and dates are subject to that calendar. Media report an unconfirmed Imola contingency. Check formula1.com and book flexible or refundable travel."
+        text: "As of October 31, 2026, it's on the official F1 calendar with unchanged dates, and dates are subject to that calendar. Media report an unconfirmed Imola contingency. Check formula1.com and book flexible or refundable travel."
       }
     },
     {
@@ -88,7 +88,7 @@ export const abuDhabiGrandPrixTravelGuideFaq = {
       name: "How do I get back from Yas Marina after the race?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Fan reports from 2024–2025 describe long waits at Yas Mall for taxis and ride-hail. Plan your exit in advance: stay for the concert, eat on the island, or agree a pick-up point away from the main gates."
+        text: "Fans who went in 2024 and 2025 reported long waits at Yas Mall for taxis and ride-hail (see What fans say). Plan your exit in advance: stay for the concert, eat on the island, or agree a pick-up point away from the main gates."
       }
     },
     {
@@ -96,7 +96,7 @@ export const abuDhabiGrandPrixTravelGuideFaq = {
       name: "Can I do the Abu Dhabi GP as a day trip from Dubai?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Fans report roughly 1 to 1.5 hours each way by car (2024–2025); we found no official time. Expect a late return, and keep bookings refundable."
+        text: "Yes. We found no official journey time. Fans who drove in 2024 and 2025 reported roughly 1 to 1.5 hours each way by car (see What fans say). Expect a late return, and keep bookings refundable."
       }
     },
     {
@@ -104,7 +104,7 @@ export const abuDhabiGrandPrixTravelGuideFaq = {
       name: "Can I go to Qatar and Abu Dhabi on one trip?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. In 2026 the races are a week apart (29 November and 6 December), and in 2027 they're back to back (3–5 and 10–12 December). Dates are subject to the official F1 calendar, so book flexible or refundable travel."
+        text: "Yes. In 2026 Qatar was on November 29 and Abu Dhabi is on December 6, a week apart. In 2027 they're back to back: December 3–5 and December 10–12. Dates are subject to the official F1 calendar, so book flexible or refundable travel."
       }
     }
   ]

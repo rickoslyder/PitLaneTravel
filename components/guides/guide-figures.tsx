@@ -118,7 +118,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       folder: FIRST_TIMERS,
       alt: "Three things for a first Abu Dhabi Grand Prix: your ticket is only in the official Abu Dhabi GP app, with no screenshots; it includes Fanzones and general admission to the after-race concerts; and the race starts at 17:00 local time and ends under floodlights.",
       caption:
-        "The three things that matter most on a first visit. Checked against the organiser\u2019s FAQ, 16 Nov 2026.",
+        "The three things that matter most on a first visit. Checked against the organiser\u2019s FAQ, November 16, 2026.",
       credit: illustration(),
       mobile: [800, 1334],
       desktop: [1600, 1438],
@@ -129,7 +129,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       folder: FIRST_TIMERS,
       alt: "Abu Dhabi race weekend rhythm, local time: Thursday 3 December, Fanzones at Main and West Oasis and no F1 sessions; Friday, Practice 1 at 13:30 and Practice 2 at 17:00; Saturday, Practice 3 at 14:30 and Qualifying at 18:00; Sunday, the race at 17:00. Concert gates at Etihad Live open at 18:00 each night.",
       caption:
-        "Race weekend rhythm, local time (UTC+4). Circuit gate times are not published officially. Sources: formula1.com; Abu Dhabi GP FAQ; checked 16 Nov 2026.",
+        "Race weekend rhythm, local time (UTC+4). Circuit gate times are not published officially. Sources: formula1.com; Abu Dhabi GP FAQ; checked November 16, 2026.",
       credit: illustration(),
       mobile: [800, 1412],
       desktop: [1600, 1618],
@@ -140,7 +140,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       folder: FIRST_TIMERS,
       alt: "What an Abu Dhabi GP ticket includes. Every ticket: your seat or area, Fanzones and Oasis areas, and general admission to the after-race concerts. Three- and four-day tickets add one Yas Island theme-park or teamLab Phenomena day and museum entry, valid 2 to 7 December. Single-day and W Hotel or Yas Marina hospitality tickets get no extras.",
       caption:
-        "What your ticket includes, 2026. Source: abudhabigp.com ticket inclusions, checked 16 Nov 2026.",
+        "What your ticket includes, 2026. Source: abudhabigp.com ticket inclusions, checked November 16, 2026.",
       credit: illustration(),
       mobile: [800, 1332],
       desktop: [1600, 1253],
@@ -156,7 +156,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       folder: WHAT_TO_BRING,
       alt: "Illustrated packing list for Yas Marina: a small bag that fits under a seat, an empty refillable bottle, sunscreen, a hat and sunglasses, ear protection, a light layer for after sunset, comfortable shoes, a charged phone with the Abu Dhabi GP app, and photo ID if buying alcohol. Leave behind outside food and drink, umbrellas, chairs, large backpacks, GoPros and drones.",
       caption:
-        "What to pack for a December race day at Yas Marina. Based on the organiser\u2019s 2026 FAQ, checked 16 Nov 2026.",
+        "What to pack for a December race day at Yas Marina. Based on the organiser\u2019s 2026 FAQ, checked November 16, 2026.",
       credit: illustration(),
       mobile: [800, 1834],
       desktop: [1600, 1830],
@@ -178,7 +178,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       folder: WHAT_TO_BRING,
       alt: "Camera rule at Yas Marina: a stills camera is allowed if the body and lens together are 30 cm or shorter. Phones are allowed for personal photos. Video cameras and GoPro-type devices are banned, and professional kit needs prior consent.",
       caption:
-        "The 30 cm limit includes the lens. Source: Abu Dhabi GP FAQ and conditions of entry, checked 16 Nov 2026.",
+        "The 30 cm limit includes the lens. Source: Abu Dhabi GP FAQ and conditions of entry, checked November 16, 2026.",
       credit: illustration(),
       mobile: [800, 1232],
       desktop: [1600, 1468],
@@ -208,7 +208,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       folder: WITH_KIDS,
       alt: "Kids Go Free Friday, 4 December 2026: one 4-day ticket holder aged 21 or over can bring up to four children aged 3 to 12 free. Under-3s go free with no ticket, and ear protection is highly recommended.",
       caption:
-        "Kids Go Free Friday, 4 Dec 2026. Terms apply, and covered zones are not published. Source: abudhabigp.com ticket inclusions, checked 16 Nov 2026.",
+        "Kids Go Free Friday, 4 Dec 2026. Terms apply, and covered zones are not published. Source: abudhabigp.com ticket inclusions, checked November 16, 2026.",
       credit: illustration(),
       mobile: [800, 1116],
       desktop: [1600, 1278],
@@ -286,7 +286,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       folder: "abu-dhabi-grand-prix-travel-guide",
       alt: "Three ways to plan your exit after the Abu Dhabi race: stay for the concert at Etihad Live, eat on the island while queues ease, or agree a pick-up point away from the main gates. Fans reported long post-race waits at Yas Mall in 2024 and 2025.",
       caption:
-        "Pick one before the race starts. Our judgement, based on the 2024–2025 fan reports cited in this guide; 2026 arrangements may differ.",
+        "Pick one before the race starts. Our judgement, based on fan reports from the 2024 and 2025 races; 2026 arrangements may differ.",
       credit: illustration(),
       mobile: [800, 1398],
       desktop: [1600, 1258],
@@ -362,9 +362,9 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
     define({
       id: "hero-status-board",
       folder: "f1-2027-ticket-on-sale-dates",
-      alt: "2027 F1 ticket status for all 24 races as of 9 November 2026. On sale: Bahrain, Saudi Arabia, Australia, Miami, Monaco, Britain, Austria, Belgium, Hungary, Italy, Madrid, Azerbaijan, Austin and São Paulo. Sale date set: Japan 15 November, Singapore 11 November, Mexico City 11 November. Portugal phase 2 to be confirmed. Not announced: China, Türkiye, Las Vegas, Qatar and Abu Dhabi. Canada’s public sale postponed.",
+      alt: "2027 F1 ticket status for all 24 races as of November 9, 2026. On sale: Bahrain, Saudi Arabia, Australia, Miami, Monaco, Britain, Austria, Belgium, Hungary, Italy, Madrid, Azerbaijan, Austin and São Paulo. Sale date set: Japan 15 November, Singapore 11 November, Mexico City 11 November. Portugal phase 2 to be confirmed. Not announced: China, Türkiye, Las Vegas, Qatar and Abu Dhabi. Canada’s public sale postponed.",
       caption:
-        "2027 ticket status for every race, as of 9 Nov 2026. Some dates have since passed; check each promoter. Portugal, Hungary’s opening date and São Paulo’s phases are reported, not confirmed.",
+        "2027 ticket status for every race, as of November 9, 2026. Some dates have since passed; check each promoter. Portugal, Hungary’s opening date and São Paulo’s phases are reported, not confirmed.",
       credit: illustration(),
       mobile: [800, 1880],
       desktop: [1600, 2235],
@@ -416,7 +416,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       folder: "two-races-one-trip-2027",
       alt: "Timeline from April to September 2027 of the eight best two-race pairings, with free days between events: 1 Monaco F1 then Le Mans; 2 MotoGP Mugello then Monaco; 3 Formula E Brands Hatch then Monaco; 4 Monza then Misano; 5 Zandvoort then Assen; 6 Canada, the Indy 500 and Detroit; 7 Long Beach, MotoGP Austin and Miami; 8 Silverstone then Sachsenring or Austria. Provisional dates are hatched.",
       caption:
-        "The eight pairings on one 2027 timeline. Hatched bars are provisional dates. Sources: official series calendars, checked 31 Oct 2026.",
+        "The eight pairings on one 2027 timeline. Hatched bars are provisional dates. Sources: official series calendars, checked October 31, 2026.",
       credit: illustration(),
       mobile: [800, 1664],
       desktop: [1600, 1913],

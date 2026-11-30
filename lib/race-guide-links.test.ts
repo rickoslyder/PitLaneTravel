@@ -87,9 +87,7 @@ describe("Abu Dhabi guide", () => {
     expect(sources).not.toMatch(/^2\. /m)
     expect(sources).not.toMatch(/^30\. /m)
     expect(sources).not.toMatch(/^40\. /m)
-    expect(guide!.body).toContain(
-      "Fan tips are based on fan reports in r/GrandPrixTravel"
-    )
+    expect(guide!.body).toContain("Based on fan reports on r/GrandPrixTravel")
     expect(guide!.body).toContain("## Sources")
     expect(guide!.body).not.toContain("## Date verification")
     expect(guide!.body).not.toMatch(/\bHOLD\b/)

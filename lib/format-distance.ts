@@ -2,11 +2,11 @@
  * One distance format for the site: kilometres first, miles in brackets.
  *
  * - Tiles, rows and tables (short): "29 km (18 mi)", "about 44 km (27 mi)".
- * - Sentences (long): "about 29 km (18 miles)", "500 m (about 0.5 miles)".
+ * - Sentences (long): "about 29 km (18 miles)", "500 m (about 0.3 miles)".
  *
  * Kilometres keep the figure as given, so an official number is never
  * rounded. Miles are a conversion: whole miles from 5 miles up, and below
- * that the nearest half mile, never less than 0.5.
+ * that one decimal place.
  */
 
 export const KM_PER_MILE = 1.609344
@@ -22,7 +22,7 @@ function trimNumber(value: number, decimals: number): string {
 export function kmToMiles(km: number): number {
   const miles = km / KM_PER_MILE
   if (miles >= 5) return Math.round(miles)
-  return Math.max(0.5, Math.round(miles * 2) / 2)
+  return Math.round(miles * 10) / 10
 }
 
 /** Miles for a kilometre figure, as display text without the unit. */
@@ -64,6 +64,17 @@ export function formatDistanceKm(
   const prefix = approximate ? "about " : ""
   const miles = milesLabel(km, options.style ?? "short", approximate)
   return `${prefix}${kmText(km)} km (${miles})`
+}
+
+export function formatDistanceMetres(
+  metres: number,
+  options: FormatDistanceOptions = {}
+): string | null {
+  if (!Number.isFinite(metres) || metres <= 0) return null
+  const approximate = Boolean(options.approximate)
+  const prefix = approximate ? "about " : ""
+  const miles = milesLabel(metres / 1000, options.style ?? "short", approximate)
+  return `${prefix}${trimNumber(metres, 2)} m (${miles})`
 }
 
 const KM_FIGURE =

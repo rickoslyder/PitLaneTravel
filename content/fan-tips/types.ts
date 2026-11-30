@@ -23,6 +23,16 @@ export type FanTipStatusPart =
       href: string
     }
 
+export type FanTipReport = {
+  when: string
+  posts: FanTipSource[]
+}
+
+export type FanTipBullet = string | { text: string; report: FanTipReport }
+
+export const bulletText = (b: FanTipBullet): string =>
+  typeof b === "string" ? b : b.text
+
 /**
  * Official source for a slot, shown as a linked source line under the
  * slot heading. Never part of the heading text.
@@ -41,9 +51,24 @@ export type FanTipSlot = {
   title: string
   /** Official source, shown under the slot title. */
   source?: FanTipSlotSource
-  bullets: string[]
+  bullets: FanTipBullet[]
   /** Note that belongs to the slot, such as a rules-can-change line. */
   note?: string
+}
+
+export type FanTipKnowGroup = {
+  id: string
+  title: string
+  intro?: string
+  bullets: readonly (readonly FanTipStatusPart[])[]
+  note?: string
+  sources: FanTipSource[]
+  sourceDetail?: string
+}
+
+export type FanTipKnowBeforeYouGo = {
+  intro: string
+  groups: FanTipKnowGroup[]
 }
 
 type FanTipsBoxBase = {
@@ -51,10 +76,16 @@ type FanTipsBoxBase = {
   heading: string
   /** ISO date the race was last checked on the official F1 calendar. */
   calendarVerifiedOn: string
-  leads: string[]
+  leads: FanTipBullet[]
   slots: FanTipSlot[]
   footer: string
   sources: FanTipSource[]
+  officialSources?: FanTipSource[]
+  knowBeforeYouGo?: FanTipKnowBeforeYouGo
+  keyFact?: {
+    term: string
+    text: string
+  }
 }
 
 /**
@@ -80,7 +111,7 @@ export type FanTipsBox = FanTipsBoxBase &
   (FanTipsComposedStatus | FanTipsAuthoredStatus)
 
 export function fanTipSlotHasContent(slot: FanTipSlot): boolean {
-  return slot.bullets.some(bullet => bullet.trim().length > 0)
+  return slot.bullets.some(bullet => bulletText(bullet).trim().length > 0)
 }
 
 /** Empty slots are left out. A title, source, or note with no bullets is not a slot. */

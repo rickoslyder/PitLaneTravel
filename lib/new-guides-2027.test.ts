@@ -128,7 +128,7 @@ describe("WEC Launch Week and Baku 2027 guides", () => {
       "Azerbaijan Grand Prix 2027 Tickets: Best Grandstands"
     )
     expect(baku!.description).toBe(
-      "Compare every grandstand's price and view, and plan your trip to the 24–26 September race, with promoter prices checked 28 Nov 2026."
+      "Compare every grandstand's price and view, and plan your trip to the 24–26 September race, with promoter prices checked November 28, 2026."
     )
     expect(baku!.headline).toBe(
       "Azerbaijan Grand Prix 2027 tickets: best grandstands and planning your trip"
@@ -139,7 +139,7 @@ describe("WEC Launch Week and Baku 2027 guides", () => {
       expect(guide.updatedAt).toBe("2026-11-28")
       expect(guide.author).toBe("PitLane Travel")
       expect(guide.body).toContain(
-        "**Last checked: Saturday 28 November 2026.**"
+        "**Last checked: Saturday, November 28, 2026.**"
       )
       for (const marker of PRIVATE_MARKERS) {
         expect(guide.body).not.toContain(marker)

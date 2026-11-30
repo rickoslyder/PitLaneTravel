@@ -219,7 +219,7 @@ export function parseRaceHubSubpage(input: unknown): RaceHubSubpage {
   }
 
   const stamp = checkedStamp(page.checkedOn)
-  const longStamp = "Checked 16 November 2026"
+  const longStamp = "Checked November 16, 2026"
   const hasStamp =
     page.overview.includes(stamp) || page.overview.includes(longStamp)
   if (!hasStamp) {
