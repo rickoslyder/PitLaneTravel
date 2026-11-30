@@ -266,7 +266,7 @@ export function CircuitFinder({
           ref={toolbarRef}
           className="bg-card/95 max-lg:-mx-gutter max-lg:border-border max-lg:px-gutter sticky top-[var(--site-header-height)] z-20 border-y py-2 backdrop-blur lg:static lg:flex lg:flex-nowrap lg:items-center lg:gap-3 lg:border-0 lg:bg-transparent lg:px-0 lg:py-2 lg:backdrop-blur-none"
         >
-          <div className="flex items-center gap-2 lg:w-56 lg:shrink-0 xl:w-64">
+          <div className="flex items-center gap-2 lg:w-48 lg:shrink-0">
             <div className="relative min-w-0 flex-1">
               <Search
                 className="text-muted-foreground pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2"
@@ -419,7 +419,7 @@ export function CircuitFinder({
               </div>
             </div>
             <div
-              className="flex min-w-0 flex-nowrap gap-2 overflow-x-auto [scrollbar-width:thin] max-lg:flex-wrap lg:flex-1"
+              className="flex min-w-0 flex-nowrap gap-2 overflow-x-auto [scrollbar-width:thin] max-lg:flex-wrap lg:min-w-[16rem] lg:flex-1"
               role="group"
               aria-label={TRAVEL_HUB_UI.allSeries}
             >
