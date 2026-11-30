@@ -25,6 +25,7 @@ import {
 import { ChevronDown, LucideIcon } from "lucide-react"
 import { RaceHero } from "./hero/RaceHero"
 import type { TicketListingState } from "./tickets/ticket-availability"
+import type { TicketData } from "./tickets/use-tickets"
 import { SelectRaceHistory } from "@/db/schema/race-history-schema"
 import { captureAnalyticsEvent } from "@/lib/analytics/capture"
 import { useAnalyticsConsent } from "@/lib/analytics-consent"
@@ -126,6 +127,8 @@ interface RaceDetailsPageProps {
   reviewCount?: number
   /** Next edition, circuit hub, or series calendar for a finished race. */
   finishedRaceFollowOn?: FinishedRaceFollowOn | null
+  /** Ticket rows already loaded on the server. The tickets tab does not wait on a client fetch. */
+  tickets?: TicketData
 }
 
 interface TabOption {
@@ -171,7 +174,8 @@ export function RaceDetailsPage({
   showHero = true,
   scheduleSessions,
   reviewCount = 0,
-  finishedRaceFollowOn
+  finishedRaceFollowOn,
+  tickets
 }: RaceDetailsPageProps) {
   const searchParams = useSearchParams()
   const { announce, announcerRef, Announcer } = useAnnouncer()
@@ -614,7 +618,7 @@ export function RaceDetailsPage({
                       className="text-muted-foreground"
                     />
                   ) : (
-                    <TicketSection race={race} />
+                    <TicketSection race={race} tickets={tickets} />
                   )}
                 </TabsContent>
               )}

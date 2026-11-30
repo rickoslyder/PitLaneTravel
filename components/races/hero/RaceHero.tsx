@@ -25,6 +25,7 @@ import { useEffect, useState, useMemo } from "react"
 import type { TicketListingState } from "@/components/races/tickets/ticket-availability"
 import { TICKETS_NOT_LISTED_NOTE } from "@/components/races/tickets/ticket-presentation"
 import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
+import { heroTicketNote } from "@/lib/race-ticket-sale"
 import { HeroTicketCta } from "./HeroTicketCta"
 
 function remainingUntil(target: Date, now: Date) {
@@ -301,7 +302,11 @@ export function RaceHero({
               slug: race.slug
             }) ? (
               <p className="max-w-md text-center text-sm leading-6 text-white/80">
-                {TICKETS_NOT_LISTED_NOTE}
+                {heroTicketNote({
+                  slug: race.slug,
+                  seriesSlug: race.series?.slug,
+                  season: race.season
+                }) ?? TICKETS_NOT_LISTED_NOTE}
               </p>
             ) : null}
           </div>

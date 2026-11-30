@@ -3,6 +3,7 @@
 import Image from "next/image"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Map } from "lucide-react"
+import { circuitMapEmptyCopy } from "@/data/circuit-seating-maps/match"
 
 interface TrackMapProps {
   trackMapUrl?: string | null
@@ -11,7 +12,21 @@ interface TrackMapProps {
 
 export function TrackMap({ trackMapUrl, name }: TrackMapProps) {
   if (!trackMapUrl) {
-    return null
+    return (
+      <Card data-track-map="empty">
+        <CardHeader>
+          <div className="flex items-center gap-2">
+            <Map className="text-primary size-5" aria-hidden="true" />
+            <CardTitle>{name}</CardTitle>
+          </div>
+        </CardHeader>
+        <CardContent>
+          <p className="text-muted-foreground text-sm">
+            {circuitMapEmptyCopy(name)}
+          </p>
+        </CardContent>
+      </Card>
+    )
   }
 
   return (

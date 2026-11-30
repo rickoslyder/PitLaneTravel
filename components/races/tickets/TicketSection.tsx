@@ -19,10 +19,11 @@ import { TicketCardSkeleton } from "./TicketCardSkeleton"
 import { officialTicketOffer } from "@/config/official-ticket-sellers"
 import { raceHasFinished } from "@/lib/finished-race"
 import { raceKeyFacts } from "@/lib/race-key-facts"
+import { raceTicketState } from "@/lib/race-ticket-sale"
 import "@/styles/prose.css"
 import { hasTicketListings } from "./ticket-availability"
 import { OfficialTicketLink, TicketsEmptyState } from "./TicketsEmptyState"
-import { useTickets } from "./use-tickets"
+import type { TicketData } from "./use-tickets"
 import {
   ticketSectionIntro,
   ticketShowsBuyButton,
@@ -33,10 +34,18 @@ import { AffiliateDisclosure } from "@/components/partners/affiliate-disclosure"
 
 type Ticket = SelectTicket & { features: any[]; currentPrice: any }
 
-export function TicketSection({ race }: { race: RaceWithDetails }) {
+const EMPTY_TICKETS: TicketData = { tickets: [], packages: [] }
+
+export function TicketSection({
+  race,
+  tickets = EMPTY_TICKETS
+}: {
+  race: RaceWithDetails
+  tickets?: TicketData
+}) {
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedType, setSelectedType] = useState<string>("all")
-  const { data, loading } = useTickets(race.id)
+  const data = tickets
 
   const filteredTickets = data?.tickets?.filter((ticket: Ticket) => {
     const matchesSearch =
@@ -79,23 +88,16 @@ export function TicketSection({ race }: { race: RaceWithDetails }) {
     )
   )
 
-  if (loading) {
-    return (
-      <div className="space-y-8">
-        <div className="prose prose-gray dark:prose-invert max-w-none">
-          <h2>Race Tickets</h2>
-          <p>Loading tickets...</p>
-        </div>
-        <div className="grid gap-6 lg:grid-cols-3">
-          {[1, 2, 3].map(i => (
-            <TicketCardSkeleton key={i} />
-          ))}
-        </div>
-      </div>
-    )
-  }
-
   if (!hasTicketListings(data)) {
+    const ticketState = raceTicketState({
+      hasListings: false,
+      slug: race.slug,
+      seriesSlug: race.series?.slug,
+      season: race.season
+    })
+    if (ticketState.kind === "on_sale" || ticketState.kind === "not_on_sale") {
+      return <TicketsEmptyState raceName={race.name} notice={ticketState} />
+    }
     return (
       <TicketsEmptyState
         raceName={race.name}
