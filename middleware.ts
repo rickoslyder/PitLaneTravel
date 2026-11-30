@@ -93,7 +93,9 @@ const permanentMoves = new Map<string, string>([
   [
     "/circuits/sepang/grandstands/",
     "/circuits/petronas-sepang-international-circuit"
-  ]
+  ],
+  ["/hotels/transport", "/transport"],
+  ["/hotels/transport/", "/transport"]
 ])
 
 export default function middleware(req: NextRequest, event: NextFetchEvent) {
