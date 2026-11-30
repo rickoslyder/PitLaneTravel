@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Autódromo José Carlos Pace</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M687.9 585.7L780.4 941.9L800.1 979.1L834.3 992.0L894.7 945.4L960.7 975.6L1029.8 972.4L1075.6 944.4L1109.0 893.3L1247.0 385.2L1246.2 345.9L1221.4 327.3L1141.3 313.1L1082.6 324.7L1040.2 363.4L871.9 590.7L830.7 606.8L772.7 593.9L741.9 559.0L727.3 438.7L753.8 425.6L816.9 452.6L841.9 436.9L848.9 412.3L771.5 313.2L759.3 236.8L789.1 229.2L878.4 311.0L936.3 314.3L981.2 283.9L1066.0 145.2L1051.0 119.6L967.1 88.0L852.4 110.6L767.9 158.0L729.5 214.6L673.0 452.5L687.9 585.7Z" stroke-width="20"/>
+  
+</svg>

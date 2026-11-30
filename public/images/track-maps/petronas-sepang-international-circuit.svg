@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Petronas Sepang International Circuit</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M942.3 109.3L984.2 322.3L1024.6 376.7L1079.7 399.3L1117.2 397.1L1225.5 324.2L1289.8 322.0L1335.4 353.7L1514.9 562.8L1470.0 663.2L1020.2 711.8L1019.1 734.9L1097.4 786.1L1114.7 827.2L1106.1 914.6L1072.0 978.6L1050.5 992.0L1021.3 986.0L811.5 816.3L772.1 812.5L667.2 859.9L592.2 857.4L524.2 812.6L514.2 756.7L1335.4 599.7L1362.6 573.7L1352.4 540.6L1321.1 532.0L442.4 599.8L415.2 591.0L405.1 567.2L425.5 534.2L486.1 546.7L506.2 532.2L461.6 442.3L456.0 374.7L477.1 292.2L514.9 248.7L918.2 88.0L942.3 109.3Z" stroke-width="20"/>
+  <path class="trace" d="M1021.5 589.2 L1016.2 521.4" stroke-width="28"/>
+</svg>

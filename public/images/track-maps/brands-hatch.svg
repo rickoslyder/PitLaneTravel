@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Brands Hatch</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1108.7 238.3L1103.4 377.5L1083.2 402.8L1043.0 389.0L1033.5 257.7L1009.1 198.6L983.9 183.7L862.0 214.6L726.1 286.1L694.6 322.5L692.5 372.6L732.7 401.4L932.0 451.8L1341.0 659.2L1364.9 702.5L1365.9 743.1L1290.0 953.8L1260.0 982.0L1150.3 992.0L1005.8 930.4L940.1 850.8L976.2 651.2L969.5 619.8L590.1 476.2L554.1 418.7L564.9 343.5L624.6 259.2L930.0 102.5L1019.8 88.0L1064.7 101.2L1099.4 157.5L1108.7 238.3Z" stroke-width="20"/>
+  <path class="trace" d="M791.3 135.5 L822.3 196.0" stroke-width="28"/>
+</svg>

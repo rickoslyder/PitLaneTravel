@@ -1,4 +1,5 @@
 import type { SeatingPin } from "@/data/circuit-seating-maps/types"
+import { trackMapForSlug } from "@/data/track-maps"
 
 export type SeatingGrandstandRef = {
   slug: string
@@ -74,8 +75,10 @@ export function hasTrackMapUrl(
 export function showCircuitSeatingMap(input: {
   map: unknown
   trackMapUrl?: string | null
+  circuitSlug?: string | null
 }): boolean {
   if (input.map) return true
+  if (trackMapForSlug(input.circuitSlug)) return true
   return hasTrackMapUrl(input.trackMapUrl)
 }
 
