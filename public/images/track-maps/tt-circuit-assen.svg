@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>TT Circuit Assen</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M966.8 422.2L970.8 378.0L1002.5 366.3L1031.0 318.9L1318.7 88.0L1335.8 91.3L1412.3 154.9L1426.1 262.2L1417.6 283.4L1386.5 297.1L1344.4 277.7L1336.1 244.8L1362.0 190.0L1352.9 172.3L1333.8 175.7L1274.6 301.0L1051.2 615.0L997.8 626.7L958.9 662.2L943.7 813.6L929.3 834.4L904.7 844.7L642.9 848.6L616.5 870.7L585.7 985.7L557.3 992.0L512.5 964.4L493.9 929.6L494.3 897.9L586.7 752.9L776.5 664.3L852.2 652.5L941.9 596.3L960.0 555.5L966.8 422.2Z" stroke-width="20"/>
+  
+</svg>

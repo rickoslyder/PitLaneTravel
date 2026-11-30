@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Red Bull Ring</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1636.7 557.7L1682.2 715.8L1637.7 761.9L1461.8 827.8L840.6 992.0L637.5 704.5L473.2 378.8L237.8 109.4L312.8 90.9L475.4 88.0L869.9 155.0L1152.5 178.1L1159.7 214.3L1123.1 269.5L1017.9 336.0L945.7 346.1L726.8 313.7L654.3 349.8L635.7 389.6L644.6 446.3L734.1 600.5L780.0 633.2L852.2 624.7L939.6 538.9L1047.0 501.1L1569.2 491.0L1618.2 519.7L1636.7 557.7Z" stroke-width="20"/>
+  
+</svg>

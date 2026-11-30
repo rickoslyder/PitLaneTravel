@@ -2,8 +2,10 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import Image from "next/image"
 import Link from "next/link"
+import { TrackMapArt, TrackMapCredit } from "@/components/maps/track-map-figure"
+import { trackMapForSlug } from "@/data/track-maps"
+import { slugify } from "@/lib/series"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
 import { raceCardImage } from "@/lib/race-series-image"
 import { RaceWithCircuitAndSeries } from "@/types/database"
@@ -27,6 +29,9 @@ interface CircuitCardProps {
 
 export function CircuitCard({ race, historyHref }: CircuitCardProps) {
   const image = raceCardImage(race)
+  const trackMap = trackMapForSlug(
+    race.circuit?.name ? slugify(race.circuit.name) : null
+  )
   return (
     <Card className="overflow-hidden">
       <div className="relative h-64 w-full overflow-hidden">
@@ -44,30 +49,30 @@ export function CircuitCard({ race, historyHref }: CircuitCardProps) {
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle className="text-2xl">{race.circuit?.name}</CardTitle>
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button variant="ghost" size="sm">
-                View Track Map
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="max-w-3xl">
-              <DialogHeader>
-                <DialogTitle>{race.circuit?.name} Track Map</DialogTitle>
-                <DialogDescription>
-                  Circuit layout and key features
-                </DialogDescription>
-              </DialogHeader>
-              <div className="relative aspect-video w-full overflow-hidden rounded-lg">
-                <Image
-                  src={race.circuit?.track_map_url || ""}
-                  alt={`${race.circuit?.name} track layout`}
-                  fill
-                  className="object-contain"
-                  sizes="(max-width: 768px) 100vw, 80vw"
-                />
-              </div>
-            </DialogContent>
-          </Dialog>
+          {trackMap ? (
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button variant="ghost" size="sm">
+                  View Track Map
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-3xl">
+                <DialogHeader>
+                  <DialogTitle>{race.circuit?.name} Track Map</DialogTitle>
+                  <DialogDescription>
+                    Circuit layout drawn from open map data
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="relative aspect-video w-full overflow-hidden rounded-lg">
+                  <TrackMapArt
+                    src={trackMap.src}
+                    alt={`${race.circuit?.name} track layout`}
+                  />
+                </div>
+                <TrackMapCredit map={trackMap} />
+              </DialogContent>
+            </Dialog>
+          ) : null}
         </div>
       </CardHeader>
       <CardContent>

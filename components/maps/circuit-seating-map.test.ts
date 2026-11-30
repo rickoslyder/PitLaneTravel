@@ -19,6 +19,7 @@ import { monzaSeatingMap } from "@/data/circuit-seating-maps/autodromo-nazionale
 import { monacoSeatingMap } from "@/data/circuit-seating-maps/circuit-de-monaco"
 import { silverstoneSeatingMap } from "@/data/circuit-seating-maps/silverstone-circuit"
 import { yasMarinaSeatingMap } from "@/data/circuit-seating-maps/yas-marina-circuit"
+import { trackMapForSlug } from "@/data/track-maps"
 import { slugify } from "@/lib/series"
 
 const root = process.cwd()
@@ -352,7 +353,9 @@ describe("CircuitSeatingMap", () => {
     expect(enabled[0]).toContain(`data-seating-pin="${visible.slug}"`)
   })
 
-  it("renders a track map with a grandstand list and no pins", () => {
+  it("renders a licensed track map with a grandstand list and no pins", () => {
+    const local = trackMapForSlug("silverstone-circuit")
+    expect(local).toBeTruthy()
     const html = renderToStaticMarkup(
       createElement(CircuitSeatingMap, {
         circuitName: "Silverstone Circuit",
@@ -376,7 +379,11 @@ describe("CircuitSeatingMap", () => {
     expect(html).toContain(">Jump to a grandstand<")
     expect(html).toContain(">Club Corner (B/C)<")
     expect(html).toContain(">Woodcote<")
-    expect(html).toContain(encodeURIComponent(TRACK_MAP))
+    expect(html).toContain(local!.src)
+    expect(html).toContain("https://www.openstreetmap.org/copyright")
+    expect(html).not.toContain(TRACK_MAP)
+    expect(html).not.toContain("circuit_maps")
+    expect(html).not.toContain("formula1.com")
     expect(html).toContain("aspect-[16/9]")
     expect(html).not.toContain("data-seating-pin=")
     expect(html).not.toContain("Expand seating map")
@@ -388,8 +395,8 @@ describe("CircuitSeatingMap", () => {
   it("renders an empty state with no image when no map is available", () => {
     const html = renderToStaticMarkup(
       createElement(CircuitSeatingMap, {
-        circuitName: "Madring",
-        circuitSlug: "madring",
+        circuitName: "Nowhere Circuit",
+        circuitSlug: "nowhere-circuit",
         map: null,
         trackMapUrl: " ",
         grandstands: [{ slug: "gold-1", name: "Gold 1" }]
@@ -397,7 +404,7 @@ describe("CircuitSeatingMap", () => {
     )
 
     expect(html).toContain('data-circuit-map="empty"')
-    expect(html).toContain("No circuit map for Madring.")
+    expect(html).toContain("No circuit map for Nowhere Circuit.")
     expect(html).not.toMatch(/<img\b/)
     expect(html).not.toContain("data-seating-pin=")
     expect(html).not.toContain("seating map")
@@ -453,7 +460,11 @@ describe("CircuitSeatingMap", () => {
   })
 
   it("draws desktop markers on the expanded seating artwork", () => {
-    for (const map of [monacoSeatingMap, silverstoneSeatingMap, monzaSeatingMap]) {
+    for (const map of [
+      monacoSeatingMap,
+      silverstoneSeatingMap,
+      monzaSeatingMap
+    ]) {
       const html = renderToStaticMarkup(
         createElement(ExpandedSeatingArtwork, {
           map,
