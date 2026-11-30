@@ -1,0 +1,157 @@
+{
+  "slug": "tokyo-street-circuit",
+  "sources": [
+    "https://www.bigsight.jp/english/visitor/access/",
+    "https://www.bigsight.jp/visitor/company/newsrelease/2026/ldimoo00000000o6.html"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Tokyo Haneda",
+        "code": "HND",
+        "distance": null,
+        "note": "the airport limousine bus takes about 25 minutes. You can also take a taxi or the train.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Tokyo Narita",
+        "code": "NRT",
+        "distance": null,
+        "note": "the airport limousine bus takes about 60 minutes.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Train and water bus",
+      "Road restrictions"
+    ],
+    "stayAreas": [
+      {
+        "name": "Ariake and Odaiba",
+        "summary": "Waterfront hotels next to Tokyo Big Sight, on the Yurikamome and Rinkai lines."
+      },
+      {
+        "name": "Shimbashi and Shiodome",
+        "summary": "Central Tokyo, at the Yurikamome terminus."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Tokyo Street Circuit runs around Tokyo Big Sight, the exhibition centre in Ariake on Tokyo Bay. It hosts the Formula E Tokyo E-Prix, provisional for 2027. The 2027 details haven't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": null,
+          "items": [
+            {
+              "label": "Tokyo Haneda (HND)",
+              "text": "the airport limousine bus takes about 25 minutes. You can also take a taxi or the train."
+            },
+            {
+              "label": "Tokyo Narita (NRT)",
+              "text": "the airport limousine bus takes about 60 minutes."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "train-and-water-bus",
+          "title": "Train and water bus",
+          "intro": null,
+          "items": [
+            {
+              "label": "Yurikamome",
+              "text": "get off at Tokyo Big Sight Station, about a 3-minute walk."
+            },
+            {
+              "label": "Rinkai Line",
+              "text": "get off at Kokusai-Tenjijo Station, about a 7-minute walk."
+            },
+            {
+              "label": "Water bus",
+              "text": "get off at Ariake Terminal, about a 2-minute walk."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "road-restrictions",
+          "title": "Road restrictions",
+          "intro": "During the 2026 E-Prix (25–26 July), traffic was restricted on the roads around Tokyo Big Sight. The details were published on the official event site.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": "Take the train. Both the Yurikamome and the Rinkai Line stop within a few minutes' walk of the venue.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Don't plan to drive. Roads around the venue were restricted on race weekend."
+            },
+            {
+              "text": "From central Tokyo, the Yurikamome runs from Shimbashi straight to Tokyo Big Sight Station."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "ariake-and-odaiba",
+          "title": "Ariake and Odaiba",
+          "body": "Waterfront hotels next to Tokyo Big Sight, on the Yurikamome and Rinkai lines."
+        },
+        {
+          "id": "shimbashi-and-shiodome",
+          "title": "Shimbashi and Shiodome",
+          "body": "Central Tokyo, at the Yurikamome terminus."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at tokyo-street-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "tokyo-street-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at tokyo-street-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near tokyo-street-circuit",
+      "src": null
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "slug": "streets-of-detroit",
+  "sources": [
+    "https://www.detroitgp.com/plan-your-visit/parking"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Detroit Metropolitan Wayne County",
+        "code": "DTW",
+        "distance": null,
+        "note": "The Detroit Air Express (DAX) bus runs direct to downtown, or take a car or rideshare.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Parking",
+      "Road closures",
+      "Detroit People Mover (free)",
+      "QLine (free)",
+      "Rideshare and bus drop-off"
+    ],
+    "stayAreas": [
+      {
+        "name": "Downtown Detroit",
+        "summary": "The venue is downtown, and the People Mover loops the district."
+      },
+      {
+        "name": "Midtown and New Center",
+        "summary": "There's the free QLine to State Street near the venue."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Detroit Grand Prix runs on the streets of downtown Detroit, by the riverfront and the Renaissance Center. Free public transport runs right into the venue, and driving in means dealing with closed roads and garages. The details below are from 2026, and the 2027 plan hasn't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Detroit Metropolitan Wayne County (DTW)",
+              "text": "The Detroit Air Express (DAX) bus runs direct to downtown, or take a car or rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "Franklin Garage, between Franklin St and Woodbridge, is the only public parking structure inside the venue. It's sold in advance with an admission ticket."
+            },
+            {
+              "text": "The Millender, Center, Port Atwater, Beaubien and River East garages are closed to the public."
+            },
+            {
+              "text": "For other downtown lots, use the Park Detroit app."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "road-closures",
+          "title": "Road closures",
+          "intro": "Downtown streets around the venue close for race weekend. The confirmed list of closures is pending, so check the City of Detroit's race-weekend notice before you drive in.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "detroit-people-mover-free",
+          "title": "Detroit People Mover (free)",
+          "intro": "The People Mover is free and accessible. Get off at Financial District, Millender or Renaissance Center, all inside the venue. Race-weekend operating hours are pending, so check them before you travel.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "qline-free",
+          "title": "QLine (free)",
+          "intro": "The free QLine streetcar runs along Woodward Avenue from Midtown, New Center and North End. Get off at State Street. It lets you park outside downtown and ride in.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "rideshare-and-bus-drop-off",
+          "title": "Rideshare and bus drop-off",
+          "intro": null,
+          "items": [
+            {
+              "label": "West",
+              "text": "West Fort Street, between Washington and Shelby."
+            },
+            {
+              "label": "East",
+              "text": "Riopelle, between Jefferson and Woodbridge."
+            }
+          ],
+          "body": "A third designated location is also used."
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Park outside downtown and take the free QLine or People Mover in."
+            },
+            {
+              "text": "If you want to park inside the venue, buy a Franklin Garage pass with your ticket."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "downtown-detroit",
+          "title": "Downtown Detroit",
+          "body": "The venue is downtown, and the People Mover loops the district."
+        },
+        {
+          "id": "midtown-and-new-center",
+          "title": "Midtown and New Center",
+          "body": "There's the free QLine to State Street near the venue."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at streets-of-detroit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "streets-of-detroit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at streets-of-detroit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near streets-of-detroit",
+      "src": null
+    }
+  ]
+}

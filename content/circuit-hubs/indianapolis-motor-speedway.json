@@ -1,0 +1,170 @@
+{
+  "slug": "indianapolis-motor-speedway",
+  "sources": [
+    "https://www.indianapolismotorspeedway.com/events/indy500/plan-ahead/transportation-services",
+    "https://www.indianapolismotorspeedway.com/events/indy500/plan-ahead/directions",
+    "https://www.indianapolismotorspeedway.com/news-multimedia/news/2026/05/19/05-19-500-planahead-ims"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Indianapolis International Airport",
+        "code": "IND",
+        "distance": null,
+        "note": "Go by car or rideshare, or on Indy 500 day take the official race-day shuttle from the airport lot.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Chicago O'Hare International",
+        "code": "ORD",
+        "distance": null,
+        "note": "Hire a car and take the I-65.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Road and parking",
+      "Official race-day shuttles (Indy 500)",
+      "Rideshare and bikes"
+    ],
+    "stayAreas": [
+      {
+        "name": "Speedway, Indiana",
+        "summary": "The town around the track. It's within walking distance."
+      },
+      {
+        "name": "Downtown Indianapolis",
+        "summary": "Home to the official race-day shuttle lot at 402 Kentucky Avenue."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Indianapolis Motor Speedway is in the town of Speedway, west of downtown Indianapolis. It hosts the Indianapolis 500 and NASCAR's Brickyard 400. The shuttle, parking and road-closure details below are from the 2026 Indy 500. The 2027 plan hasn't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": null,
+          "items": [
+            {
+              "label": "Indianapolis International Airport (IND)",
+              "text": "Go by car or rideshare, or on Indy 500 day take the official race-day shuttle from the airport lot."
+            },
+            {
+              "label": "Chicago O'Hare International (ORD)",
+              "text": "Hire a car and take the I-65."
+            }
+          ],
+          "body": "Allow much longer on Indy 500 day.",
+          "kind": "airports"
+        },
+        {
+          "id": "road-and-parking",
+          "title": "Road and parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "Official car parks are along 16th Street and Crawfordsville Road, and at the Main Gate (enter at Gate 2 from 16th Street)."
+            },
+            {
+              "text": "In 2026, roads between 16th Street and Olin Avenue closed from about 11:00, and northbound Polco Street was closed from 10th Street."
+            },
+            {
+              "text": "After the race, cars may be held in the car parks for up to two hours."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "official-race-day-shuttles-indy-500",
+          "title": "Official race-day shuttles (Indy 500)",
+          "intro": "Paid return shuttles, on school buses, run from two car parks:",
+          "items": [
+            {
+              "text": "Indianapolis International Airport, 1904 S High School Road"
+            },
+            {
+              "text": "downtown, 402 Kentucky Avenue."
+            }
+          ],
+          "body": "Parking at either lot costs $20 per vehicle on top of the shuttle pass. Lots open at 06:00. Shuttles run to the track from 07:00 until about 12:30, using the Main Gate lot. They head back from 50 laps to go until two hours after the finish. The 2026 shuttle passes sold out, so buy early."
+        },
+        {
+          "id": "rideshare-and-bikes",
+          "title": "Rideshare and bikes",
+          "intro": "Rideshare drop-off and post-race pick-up is at 10th and Polco Streets. Bike parking is at Gates 1, 6 and 9.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "If you drive, expect to wait in the car park for up to two hours after the race."
+            },
+            {
+              "text": "Book shuttle passes as soon as they go on sale."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "speedway-indiana",
+          "title": "Speedway, Indiana",
+          "body": "The town around the track. It's within walking distance."
+        },
+        {
+          "id": "downtown-indianapolis",
+          "title": "Downtown Indianapolis",
+          "body": "Home to the official race-day shuttle lot at 402 Kentucky Avenue."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at indianapolis-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "indianapolis-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at indianapolis-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near indianapolis-motor-speedway",
+      "src": null
+    }
+  ]
+}

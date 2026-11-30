@@ -1,0 +1,163 @@
+{
+  "slug": "phoenix-raceway",
+  "sources": [
+    "https://www.phoenixraceway.com/faqs/",
+    "https://www.phoenixraceway.com/parkingdirections/",
+    "https://www.phoenixraceway.com/wp-content/uploads/sites/1035/2026/02/10/PARKING-TRAM-CAMPING-SHUTTLE-ROUTE-MAP.pdf"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Phoenix Sky Harbor International",
+        "code": "PHX",
+        "distance": null,
+        "note": "Hire a car or take a rideshare along the I-10 West to Exit 131 (Avondale Blvd), then head south for about 6 miles.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Phoenix-Mesa Gateway",
+        "code": "AZA",
+        "distance": null,
+        "note": "by hire car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking",
+      "Trams"
+    ],
+    "stayAreas": [
+      {
+        "name": "Avondale and Goodyear",
+        "summary": "The West Valley cities next to the track, around I-10 Exit 131."
+      },
+      {
+        "name": "Downtown Phoenix",
+        "summary": "Along the I-10 West."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Phoenix Raceway is in Avondale, in Phoenix's West Valley, about six miles south of the I-10. It's a NASCAR venue and has hosted IndyCar in the past, though not in recent seasons. There's no public transport to the track, so plan on a car or rideshare. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Phoenix Sky Harbor International (PHX)",
+              "text": "Hire a car or take a rideshare along the I-10 West to Exit 131 (Avondale Blvd), then head south for about 6 miles."
+            },
+            {
+              "label": "Phoenix-Mesa Gateway (AZA)",
+              "text": "by hire car."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": "The address is 7602 Jimmie Johnson Dr, just south of Avondale Blvd and Southern Rd, about six miles south of I-10 Exit 131. For live traffic, check az511.com.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "Free parking is at Entries J, K, L and M, with trams from Cotton Lane and Harvick Lane."
+            },
+            {
+              "text": "El Mirage and some other lots need a parking pass."
+            },
+            {
+              "text": "Lots and prices vary by event."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "trams",
+          "title": "Trams",
+          "intro": "Trams run from the free car parks on Cotton Lane and Harvick Lane. The track publishes a map of parking, tram, camping and shuttle routes for each season.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Download the official parking and tram map before you go."
+            },
+            {
+              "text": "Check which lots your event uses, as they change from event to event."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "avondale-and-goodyear",
+          "title": "Avondale and Goodyear",
+          "body": "The West Valley cities next to the track, around I-10 Exit 131."
+        },
+        {
+          "id": "downtown-phoenix",
+          "title": "Downtown Phoenix",
+          "body": "Along the I-10 West."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at phoenix-raceway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "phoenix-raceway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at phoenix-raceway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near phoenix-raceway",
+      "src": null
+    }
+  ]
+}

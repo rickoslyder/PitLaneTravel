@@ -1,0 +1,174 @@
+{
+  "slug": "streets-of-st-petersburg",
+  "sources": [
+    "https://gpstpete.com/knowbeforeyougo",
+    "https://www.gpstpete.com/plan-your-visit/a-z-info-guide",
+    "https://www.stpete.org/news_detail_T30_R1602.php"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "St. Pete–Clearwater International",
+        "code": "PIE",
+        "distance": null,
+        "note": "Hire a car, or take a taxi or rideshare.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Tampa International",
+        "code": "TPA",
+        "distance": null,
+        "note": "Hire a car, or take a taxi or rideshare.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Parking",
+      "SunRunner",
+      "Free shuttle from Tropicana Field",
+      "Looper trolley"
+    ],
+    "stayAreas": [
+      {
+        "name": "Downtown St. Petersburg",
+        "summary": "The circuit is downtown, and the Looper trolley links downtown hotels."
+      },
+      {
+        "name": "St. Pete Beach",
+        "summary": "The SunRunner runs between the beach and downtown every 15 minutes at peak times."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Firestone Grand Prix of St. Petersburg runs on the streets of downtown St. Petersburg, Florida, around Albert Whitted Park on the waterfront. The details below are from 2026, and the 2027 details haven't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "St. Pete–Clearwater International (PIE)",
+              "text": "Hire a car, or take a taxi or rideshare."
+            },
+            {
+              "label": "Tampa International (TPA)",
+              "text": "Hire a car, or take a taxi or rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "label": "Tropicana Field Lots 6 and 7",
+              "text": "$30 a day, card only, first come, first served. Enter at 3rd Ave S and Dr MLK Jr St S. A free shuttle runs from here to the circuit."
+            },
+            {
+              "label": "City garages",
+              "text": "$25 a day. The new Central Garage at 1398 1st Ave N has more than 500 spaces and is near the SunRunner stops."
+            },
+            {
+              "label": "Motorcycles",
+              "text": "park on 1st St S."
+            }
+          ],
+          "body": "The organiser points to the City of St. Petersburg for road closures."
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "sunrunner",
+          "title": "SunRunner",
+          "intro": "The organiser names the PSTA SunRunner bus rapid transit as the official way to get to the race. Get off at 1st Ave N and 1st St S for Gate 1, or at the 6th Ave S station near Gate 5. Group passes are discounted with a promo code in the Flamingo Fares app.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "free-shuttle-from-tropicana-field",
+          "title": "Free shuttle from Tropicana Field",
+          "intro": "In 2026 a free bus and trolley shuttle ran from 10th St (between 2nd and 3rd Ave S) to 2nd St (between 5th and 6th Ave S). It ran from 06:30 to 19:00 on Friday, 06:30 to 21:00 on Saturday and 06:30 to 17:30 on Sunday.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "looper-trolley",
+          "title": "Looper trolley",
+          "intro": "The free Looper Downtown Trolley and the Central Avenue Shuttle run between Grand Central Station and the Pier over the race weekend.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Bring a card if you park at Tropicana Field. It's card only."
+            },
+            {
+              "text": "Staying at the beach? The SunRunner takes you straight downtown."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "downtown-st-petersburg",
+          "title": "Downtown St. Petersburg",
+          "body": "The circuit is downtown, and the Looper trolley links downtown hotels."
+        },
+        {
+          "id": "st-pete-beach",
+          "title": "St. Pete Beach",
+          "body": "The SunRunner runs between the beach and downtown every 15 minutes at peak times."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at streets-of-st-petersburg",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "streets-of-st-petersburg",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at streets-of-st-petersburg",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near streets-of-st-petersburg",
+      "src": null
+    }
+  ]
+}

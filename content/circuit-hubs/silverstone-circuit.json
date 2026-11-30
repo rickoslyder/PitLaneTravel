@@ -1,0 +1,180 @@
+{
+  "slug": "silverstone-circuit",
+  "sources": [
+    "https://www.silverstone.co.uk/events/formula-1-british-grand-prix/getting-here",
+    "https://www.silverstone.co.uk/visit-eat-stay/getting-here"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "London Luton",
+        "code": "LTN",
+        "distance": "68 km",
+        "note": "(42 miles) from the circuit. Take a car, or the train to Milton Keynes and then the station bus.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Birmingham",
+        "code": "BHX",
+        "distance": "88 km",
+        "note": "(55 miles) from the circuit. Take a car.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Train and station bus",
+      "Park & Ride",
+      "Shuttle bus transfers"
+    ],
+    "stayAreas": [
+      {
+        "name": "Towcester",
+        "summary": "The closest shuttle town, about 15 minutes by shuttle bus."
+      },
+      {
+        "name": "Northampton",
+        "summary": "Station bus or shuttle, about 40 minutes."
+      },
+      {
+        "name": "Milton Keynes",
+        "summary": "Station bus, about 45–50 minutes."
+      },
+      {
+        "name": "Banbury",
+        "summary": "Station bus, about 45–50 minutes."
+      },
+      {
+        "name": "Oxford (Parkway)",
+        "summary": "Station bus, about 50 minutes."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Silverstone is on the Northamptonshire–Buckinghamshire border, between Towcester and Brackley. It hosts the F1 British Grand Prix and MotoGP's British Grand Prix. The bus and shuttle details below are for the 2027 British Grand Prix. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "London Luton (LTN)",
+              "text": "68 km (42 miles) from the circuit. Take a car, or the train to Milton Keynes and then the station bus."
+            },
+            {
+              "label": "Birmingham (BHX)",
+              "text": "88 km (55 miles) from the circuit. Take a car."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "train-and-station-bus",
+          "title": "Train and station bus",
+          "intro": "Buses run from four stations to a drop-off 2 minutes from the Abbey and Brooklands entrances. It's £8 per person per day, return. Book before 31 March 2027 for the cheapest prices.",
+          "items": null,
+          "body": "<table>\n  <thead>\n    <tr><th>Station</th><th>Bus journey</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Northampton</td><td>40 min</td></tr>\n    <tr><td>Milton Keynes</td><td>50 min</td></tr>\n    <tr><td>Banbury</td><td>50 min</td></tr>\n    <tr><td>Oxford Parkway</td><td>50 min</td></tr>\n  </tbody>\n</table>"
+        },
+        {
+          "id": "park-ride",
+          "title": "Park & Ride",
+          "intro": "Park & Ride runs from Sixfields, Hinton and Bicester. It's £8 per person per day, plus a £10 vehicle pass.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "shuttle-bus-transfers",
+          "title": "Shuttle bus transfers",
+          "intro": "Shuttle buses run from 11 towns, at £10 per person per day, return. Average journey times are Towcester 15 minutes, Buckingham 20, Brackley 25, Sixfields 35, Northampton, Bicester and Hinton 40, Milton Keynes and Banbury 45, Oxford Parkway 50 and Coventry 80.",
+          "items": null,
+          "body": "<table>\n  <thead>\n    <tr><th>Day (2027)</th><th>To the circuit</th><th>From the circuit</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Thursday</td><td>10:30–19:30</td><td>17:00–23:00</td></tr>\n    <tr><td>Friday and Saturday</td><td>06:30–14:00</td><td>17:00–23:00</td></tr>\n    <tr><td>Sunday</td><td>05:30–14:00</td><td>16:30–22:30</td></tr>\n  </tbody>\n</table>"
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Book station buses before 31 March 2027 for the best price."
+            },
+            {
+              "text": "On Sunday, the last shuttle to the circuit leaves at 14:00."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "towcester",
+          "title": "Towcester",
+          "body": "The closest shuttle town, about 15 minutes by shuttle bus."
+        },
+        {
+          "id": "northampton",
+          "title": "Northampton",
+          "body": "Station bus or shuttle, about 40 minutes."
+        },
+        {
+          "id": "milton-keynes",
+          "title": "Milton Keynes",
+          "body": "Station bus, about 45–50 minutes."
+        },
+        {
+          "id": "banbury",
+          "title": "Banbury",
+          "body": "Station bus, about 45–50 minutes."
+        },
+        {
+          "id": "oxford-parkway",
+          "title": "Oxford (Parkway)",
+          "body": "Station bus, about 50 minutes."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at silverstone-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "silverstone-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at silverstone-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near silverstone-circuit",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#british-grand-prix"
+}

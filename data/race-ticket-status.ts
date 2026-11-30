@@ -158,8 +158,9 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "abu-dhabi-grand-prix-2027-f1-2027": {
     status: "waitlist",
-    checkedOn: CHECKED_ON,
-    sellerUrl: "https://ticketing.formula1.com/abu-dhabi/",
+    checkedOn: "2026-11-29",
+    sellerUrl:
+      "https://ticketing.formula1.com/tickets/en/abu-dhabi/general-admission-f1-yas-marina-waitlist",
     sellerName: "Official F1 ticket store"
   },
   "abu-dhabi-grand-prix-2026-f1-2026": {
@@ -247,10 +248,10 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-qatar-2027-motogp-2027": {
-    status: "coming_soon",
-    checkedOn: CHECKED_ON,
-    sellerUrl: "https://tickets.motogp.com/en/",
-    sellerName: "Official MotoGP ticket store"
+    status: "on_sale",
+    checkedOn: "2026-11-29",
+    sellerUrl: "https://tickets.lcsc.qa",
+    sellerName: "Lusail International Circuit ticket shop"
   },
   "grand-prix-of-spain-2027-motogp-2027": {
     status: "coming_soon",
@@ -431,5 +432,11 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     checkedOn: CHECKED_ON,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
+  },
+  "111th-running-of-the-indianapolis-500-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: "2026-11-29",
+    sellerUrl: "https://www.indianapolismotorspeedway.com",
+    sellerName: "Indianapolis Motor Speedway"
   }
 }

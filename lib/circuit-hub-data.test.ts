@@ -1,14 +1,31 @@
+import { existsSync, readFileSync } from "node:fs"
+import path from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn() })
+}))
 import { CircuitHubView } from "@/components/circuits/circuit-hub-view"
-import { findCircuitPhoto, type CircuitPhotoSlot } from "@/data/circuit-photos"
+import { RacePhotoCredit } from "@/components/races/race-photo-credit"
+import {
+  CIRCUIT_PHOTOS,
+  findCircuitPhoto,
+  type CircuitPhotoSlot
+} from "@/data/circuit-photos"
+import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
+import { IMAGE_CREDIT_PHOTOS, circuitCreditName } from "@/lib/image-credits"
+import { creditNotesCrop, raceCardPhotoCredit } from "@/lib/race-series-image"
+import { slugify } from "@/lib/series"
 import type { SelectGrandstand } from "@/db/schema"
 import type { HubCircuit, HubSeries } from "@/lib/circuit-hubs"
+import { listCircuitTravelContentSlugs } from "@/lib/circuit-travel-content"
 import {
   buildCircuitHub,
   CIRCUIT_HUB_FAQ_QUESTIONS,
   circuitHubHasGettingThere,
+  circuitHubHasTravelSection,
   circuitHubSeo,
   isCircuitHubStub,
   type CircuitHubInput,
@@ -186,6 +203,7 @@ describe("circuit hub with data", () => {
       "seating",
       "getting-there",
       "getting-around",
+      "where-to-stay",
       "fan-tips",
       "know-before-you-go",
       "faq",
@@ -199,10 +217,6 @@ describe("circuit hub with data", () => {
     ])
     expect(matches(html, /<h3 id="([^"]+)"/g)).toEqual([
       "grandstands",
-      "airports",
-      "transfers",
-      "public-transport",
-      "parking",
       "leaving",
       "what-to-bring"
     ])
@@ -216,6 +230,16 @@ describe("circuit hub with data", () => {
     for (const target of matches(html, /href="#([^"]+)"/g)) {
       expect(ids).toContain(target)
     }
+    for (const faq of hub.faqs) {
+      expect(ids).toContain(faq.sectionId)
+    }
+    expect(
+      hub.faqs.find(faq => faq.question === CIRCUIT_HUB_FAQ_QUESTIONS.carFree)
+    ).toBeUndefined()
+    expect(
+      hub.faqs.find(faq => faq.question === CIRCUIT_HUB_FAQ_QUESTIONS.leaving)
+        ?.sectionId
+    ).toBe("leaving")
   })
 
   it("answers the key facts from the rows, with a dated ticket status", () => {
@@ -223,17 +247,17 @@ describe("circuit hub with data", () => {
       "Next Formula 1 race",
       "Formula 1 tickets",
       "Formula 1 official seller",
-      "Nearest airport",
-      "Getting there"
+      "Nearest airport"
     ])
     expect(html).toContain('href="/races/abu-dhabi-grand-prix-2027-f1-2027"')
     expect(html).toMatch(/checked \d{1,2} \w+ 2026/)
     expect(hub.keyFacts[3].text).toBe(
-      "Zayed International Airport (AUH), 8 km (5 mi) from the circuit"
+      "Zayed International, Abu Dhabi (AUH), about 15 km (9 mi) from the circuit"
     )
-    expect(hub.keyFacts[4].text).toBe(
-      "From Zayed International Airport (AUH): About 15 minutes."
-    )
+    expect(
+      hub.keyFacts.find(fact => fact.term === "Getting there")
+    ).toBeUndefined()
+    expect(html).toContain("10 minutes by taxi, according to the circuit")
   })
 
   it("keeps FAQ JSON-LD character-identical to the visible text", () => {
@@ -251,11 +275,9 @@ describe("circuit hub with data", () => {
     expect(visible).toHaveLength(hub.faqs.length)
     expect(structured).toEqual(visible)
     expect(hub.faqs.map(faq => faq.question)).toEqual([
-      CIRCUIT_HUB_FAQ_QUESTIONS.carFree,
       CIRCUIT_HUB_FAQ_QUESTIONS.leaving,
       CIRCUIT_HUB_FAQ_QUESTIONS.tickets,
-      CIRCUIT_HUB_FAQ_QUESTIONS.bag,
-      CIRCUIT_HUB_FAQ_QUESTIONS.parking
+      CIRCUIT_HUB_FAQ_QUESTIONS.bag
     ])
   })
 
@@ -533,14 +555,17 @@ describe("circuit hub series labelling", () => {
     expect(hub.leaving).toBeNull()
     expect(hub.whatToBring).toBeNull()
     expect(hub.hero.guideHref).toBeNull()
-    expect(html).not.toMatch(/grandstand|formula 1|\bF1\b|fan reports/i)
+    expect(html).not.toMatch(
+      /grandstand|fan reports|where to sit|Formula 1 seating/i
+    )
+    expect(hub.hero.guideHref).toBeNull()
     expect(html).toContain("Series: MotoGP")
     expect(hub.keyFacts.map(fact => fact.term).slice(0, 3)).toEqual([
       "Next MotoGP race",
       "MotoGP tickets",
       "MotoGP official seller"
     ])
-    expect(html).toContain('href="https://tickets.motogp.com/en/"')
+    expect(html).toContain('href="https://tickets.lcsc.qa/"')
     const seo = circuitHubSeo(hub)
     expect(`${seo.title} ${seo.description}`).not.toMatch(
       /where to sit|seating|fan tips|Formula 1/i
@@ -660,10 +685,13 @@ describe("circuit hub body photographs", () => {
     expect(html.indexOf('id="key-facts"')).toBeLessThan(
       html.indexOf(`alt="${name} overview"`)
     )
-    const gettingThere = html.slice(html.indexOf('<h2 id="getting-there"'))
-    expect(gettingThere.indexOf("<img")).toBeLessThan(
-      gettingThere.indexOf("<h3")
-    )
+    const start = html.indexOf('<h2 id="getting-there"')
+    expect(start).toBeGreaterThan(-1)
+    const rest = html.slice(start)
+    const nextHeading = rest.indexOf("<h2 ", 1)
+    const gettingBlock = nextHeading === -1 ? rest : rest.slice(0, nextHeading)
+    expect(gettingBlock).toContain("<img")
+    expect(gettingBlock).toContain(`Travelling to ${name}`)
   })
 
   it("loads only the hero eagerly and sizes every image", () => {
@@ -721,14 +749,19 @@ describe("circuit hub body photographs", () => {
   })
 
   it("adds no travel photograph or section without travel data", () => {
-    const { hub, html } = render({ ...bare(), circuit: circuit({ name }) })
+    const { hub, html } = render({
+      ...bare(),
+      circuit: circuit({ name: "Example Circuit" })
+    })
     expect(hub.gettingTherePhoto).toBeNull()
+    expect(hub.travel).toBeNull()
     expect(html).not.toContain("photo-getting-there")
-    expect(hub.sections.map(section => section.id)).toContain("sources")
-    expect(hub.photoCredits.map(photo => photo.alt)).toEqual([
-      name,
-      `${name} overview`
-    ])
+    expect(hub.sections.map(section => section.id)).not.toContain(
+      "getting-there"
+    )
+    expect(hub.sections.map(section => section.id)).not.toContain(
+      "where-to-stay"
+    )
   })
 })
 
@@ -804,6 +837,261 @@ describe("Mandalika hub photograph", () => {
   })
 })
 
+describe("Imola hub photograph", () => {
+  const slug = "autodromo-enzo-e-dino-ferrari"
+  const photo = findCircuitPhoto(slug, "photo-hero")
+
+  function webpSize(file: string): { width: number; height: number } {
+    const bytes = readFileSync(file)
+    expect(bytes.subarray(12, 16).toString("ascii")).toBe("VP8 ")
+    return {
+      width: bytes.readUInt16LE(26) & 0x3fff,
+      height: bytes.readUInt16LE(28) & 0x3fff
+    }
+  }
+
+  it("lists the cropped venue hero before Hermanos Rodríguez", () => {
+    const slugs = CIRCUIT_PHOTOS.map(entry => entry.circuitSlug)
+    const index = slugs.indexOf(slug)
+    expect(index).toBe(slugs.lastIndexOf("albert-park-circuit") + 1)
+    expect(index).toBeLessThan(slugs.indexOf("autodromo-hermanos-rodriguez"))
+    expect(slugs.filter(entry => entry === slug)).toHaveLength(1)
+    expect(photo?.author).toBe("Marcin Pultyn")
+    expect(photo?.licence).toBe("CC BY-SA 4.0")
+    expect(photo?.licenceUrl).toBe(
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    )
+    expect(photo?.sourcePageUrl).toBe(
+      "https://commons.wikimedia.org/wiki/File:Imola_6h_2026.jpg"
+    )
+    expect(photo?.sizes).toEqual([
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ])
+    expect(photo?.credit).toBe(
+      "Photo: Marcin Pultyn, CC BY-SA 4.0, via Wikimedia Commons. Cropped from the original."
+    )
+    expect(photo?.creditHtml).toContain("Marcin Pultyn")
+    expect(photo?.creditHtml).toContain(photo?.sourcePageUrl)
+    expect(photo?.creditHtml).toContain(
+      'href="https://creativecommons.org/licenses/by-sa/4.0"'
+    )
+    expect(photo?.creditHtml).toContain("Cropped from the original.")
+    expect(photo?.creditHtml.split(">CC BY-SA 4.0</a>")).toHaveLength(2)
+  })
+
+  it("ships the three hero sizes and leaves the race card in place", () => {
+    for (const size of photo!.sizes) {
+      const file = path.join(
+        process.cwd(),
+        "public",
+        "images",
+        "circuits",
+        slug,
+        `photo-hero-${size.width}.webp`
+      )
+      expect(existsSync(file)).toBe(true)
+      expect(webpSize(file)).toEqual(size)
+    }
+    const raceCard = RACE_CARD_PHOTOS.find(entry =>
+      entry.src.endsWith("/imola-formula-1.webp")
+    )
+    expect(raceCard?.src).toBe("/images/race-cards/imola-formula-1.webp")
+    expect(raceCard?.author).toBe("Jmmuguerza")
+    expect(
+      findCircuitPhoto("autodromo-nazionale-monza", "photo-hero")
+    ).toMatchObject({
+      author: "crash71100",
+      licence: "CC0",
+      sourcePageUrl:
+        "https://commons.wikimedia.org/wiki/File:Autodromo_Nazionale_di_Monza,_first_chicane_-_Flickr_-_crash71100.jpg"
+    })
+    expect(findCircuitPhoto("madring", "photo-hero")?.sourcePageUrl).toBe(
+      "https://commons.wikimedia.org/wiki/File:IFEMA_(Campo_de_las_Naciones)_01.jpg"
+    )
+  })
+})
+
+describe("image credit listing", () => {
+  it("lists every circuit hero, including Imola, without repeating a shared file", () => {
+    const heroes = CIRCUIT_PHOTOS.filter(entry => entry.slot === "photo-hero")
+    const hrefs = IMAGE_CREDIT_PHOTOS.flatMap(entry =>
+      entry.usedOn.map(use => use.href)
+    )
+    for (const hero of heroes) {
+      const href = `/circuits/${hero.circuitSlug}`
+      expect(hrefs.filter(item => item === href)).toEqual([href])
+      expect(slugify(circuitCreditName(hero.circuitSlug))).toBe(
+        hero.circuitSlug
+      )
+    }
+    expect(new Set(IMAGE_CREDIT_PHOTOS.map(entry => entry.src)).size).toBe(
+      IMAGE_CREDIT_PHOTOS.length
+    )
+
+    const imola = IMAGE_CREDIT_PHOTOS.find(entry =>
+      entry.usedOn.some(
+        use => use.href === "/circuits/autodromo-enzo-e-dino-ferrari"
+      )
+    )
+    expect(imola).toMatchObject({
+      src: "/images/circuits/autodromo-enzo-e-dino-ferrari/photo-hero-1200.webp",
+      alt: "Autodromo Enzo e Dino Ferrari",
+      author: "Marcin Pultyn",
+      licence: "CC BY-SA 4.0",
+      commonsUrl: "https://commons.wikimedia.org/wiki/File:Imola_6h_2026.jpg"
+    })
+    expect(imola?.usedOn).toEqual([
+      {
+        href: "/circuits/autodromo-enzo-e-dino-ferrari",
+        name: "Autodromo Enzo e Dino Ferrari"
+      }
+    ])
+    expect(creditNotesCrop(imola!)).toBe(true)
+    const credit = renderToStaticMarkup(
+      createElement(RacePhotoCredit, { credit: raceCardPhotoCredit(imola!) })
+    )
+    expect(credit).toContain("Marcin Pultyn")
+    expect(credit).toContain("CC BY-SA 4.0 (cropped)")
+    expect(credit).toContain("Wikimedia Commons")
+
+    for (const [href, src] of [
+      [
+        "/circuits/yas-marina-circuit",
+        "/images/race-cards/yas-marina-formula-1-night.webp"
+      ],
+      [
+        "/circuits/pertamina-mandalika-international-circuit",
+        "/images/race-cards/mandalika-motogp.webp"
+      ],
+      [
+        "/circuits/jeddah-corniche-circuit",
+        "/images/race-cards/jeddah-formula-1.webp"
+      ]
+    ] as const) {
+      const rows = IMAGE_CREDIT_PHOTOS.filter(entry =>
+        entry.usedOn.some(use => use.href === href)
+      )
+      expect(rows).toHaveLength(1)
+      expect(rows[0]?.src).toBe(src)
+      expect(rows[0]?.usedOn.some(use => use.href.startsWith("/races/"))).toBe(
+        true
+      )
+    }
+
+    const monza = IMAGE_CREDIT_PHOTOS.find(entry =>
+      entry.src.includes("/autodromo-nazionale-monza/photo-hero-")
+    )
+    expect(monza?.licence).toBe("CC0")
+    expect(creditNotesCrop(monza!)).toBe(false)
+    const sepang = IMAGE_CREDIT_PHOTOS.find(
+      entry => entry.author === "Postmortem"
+    )
+    expect(sepang?.licence).toBe("Public domain")
+    expect(creditNotesCrop(sepang!)).toBe(false)
+
+    const page = readFileSync(
+      path.join(process.cwd(), "app/(marketing)/image-credits/page.tsx"),
+      "utf8"
+    )
+    expect(page).toContain("race cards and circuit hubs")
+    expect(page).toContain("IMAGE_CREDIT_PHOTOS")
+    expect(page).toContain('? "Cropped from the original. "')
+    expect(page).toContain("RacePhotoCredit")
+    expect(page).toContain('className="attribution"')
+    expect(page).not.toMatch(/\/cursor\/|handoff/)
+  })
+})
+
+describe("Monza hub photograph", () => {
+  const slug = "autodromo-nazionale-monza"
+  const file =
+    "https://commons.wikimedia.org/wiki/File:Autodromo_Nazionale_di_Monza,_first_chicane_-_Flickr_-_crash71100.jpg"
+  const photo = findCircuitPhoto(slug, "photo-hero")
+
+  function webpSize(filePath: string): { width: number; height: number } {
+    const bytes = readFileSync(filePath)
+    expect(bytes.subarray(12, 16).toString("ascii")).toBe("VP8 ")
+    return {
+      width: bytes.readUInt16LE(26) & 0x3fff,
+      height: bytes.readUInt16LE(28) & 0x3fff
+    }
+  }
+
+  it("credits the first-chicane photograph and keeps the other Monza slots", () => {
+    expect(photo?.author).toBe("crash71100")
+    expect(photo?.licence).toBe("CC0")
+    expect(photo?.licenceUrl).toBe(
+      "https://creativecommons.org/publicdomain/zero/1.0/"
+    )
+    expect(photo?.sourcePageUrl).toBe(file)
+    expect(photo?.credit).toBe("Photo: crash71100, CC0, via Wikimedia Commons")
+    expect(photo?.creditHtml).toContain(`href="${file}"`)
+    expect(photo?.creditHtml).toContain(">crash71100</a>")
+    expect(photo?.creditHtml.split(">CC0</a>")).toHaveLength(2)
+    expect(photo?.creditHtml).not.toContain("Variante_bassa")
+    expect(photo?.sizes).toEqual([
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ])
+    expect(findCircuitPhoto(slug, "photo-getting-there")).toMatchObject({
+      author: "DeCampo94",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:S11_monzaFS.jpg"
+    })
+    expect(findCircuitPhoto(slug, "photo-overview")).toMatchObject({
+      author: "Gzzz",
+      sourcePageUrl:
+        "https://commons.wikimedia.org/wiki/File:Race_Club_Italian_Grand_Prix_2026.jpg"
+    })
+    const raceCard = RACE_CARD_PHOTOS.find(
+      entry => entry.src === "/images/race-cards/monza-formula-1.webp"
+    )
+    expect(raceCard).toMatchObject({
+      author: "Eustace Bagge",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Franco_Colapinto_2025_Italian_Grand_Prix_FP3.jpg"
+    })
+  })
+
+  it("shows that credit on the hub and ships the cropped hero sizes", () => {
+    const { hub, html } = render(
+      input({
+        circuit: circuit({
+          name: "Autodromo Nazionale Monza",
+          imageUrl: "/images/race-cards/monza-formula-1.webp"
+        })
+      })
+    )
+    expect(hub.hero.image).toMatchObject({
+      kind: "licensed",
+      src: `/images/circuits/${slug}/photo-hero-1200.webp`,
+      width: 1200,
+      height: 675,
+      alt: "Autodromo Nazionale Monza",
+      author: "crash71100",
+      sourcePageUrl: file
+    })
+    expect(html).toContain("crash71100")
+    expect(html).toContain(file)
+    expect(html).not.toContain("monza-formula-1")
+    expect(html).not.toContain("Variante_bassa")
+    for (const size of photo!.sizes) {
+      const image = path.join(
+        process.cwd(),
+        "public",
+        "images",
+        "circuits",
+        slug,
+        `photo-hero-${size.width}.webp`
+      )
+      expect(existsSync(image)).toBe(true)
+      expect(webpSize(image)).toEqual(size)
+    }
+  })
+})
+
 describe("circuitHubHasGettingThere", () => {
   const longDistance = {
     id: "t-long",
@@ -876,5 +1164,361 @@ describe("circuitHubHasGettingThere", () => {
         series: [F1]
       })
     ).toBe(false)
+  })
+})
+
+describe("published travel content on circuit hubs", () => {
+  it("treats a draft hub as filled even with no stored airports", () => {
+    const travel = {
+      circuit: circuit({ name: "Tempelhof Airport Street Circuit" }),
+      locations: [],
+      transport: [],
+      series: [F1]
+    }
+    expect(isCircuitHubStub(travel)).toBe(false)
+    expect(circuitHubHasGettingThere(travel)).toBe(true)
+    expect(circuitHubHasTravelSection(travel, "getting-there")).toBe(true)
+    expect(circuitHubHasTravelSection(travel, "getting-around")).toBe(true)
+    expect(circuitHubHasTravelSection(travel, "where-to-stay")).toBe(true)
+  })
+
+  it("renders stable travel section ids, including the Yas getting-around alias", () => {
+    const { hub, html } = render(
+      input({
+        circuit: circuit({ name: "Sachsenring" }),
+        locations: [],
+        transport: []
+      })
+    )
+    expect(hub.sections.map(section => section.id)).toEqual(
+      expect.arrayContaining([
+        "getting-there",
+        "getting-around",
+        "where-to-stay"
+      ])
+    )
+    expect(html).toContain('id="getting-there"')
+    expect(html).toContain('id="getting-around"')
+    expect(html).toContain('id="getting-around-on-race-weekend"')
+    expect(html).toContain('id="where-to-stay"')
+    expect(
+      hub.travel?.keyFacts.nearestAirports.some(row => row.code === "PRG")
+    ).toBe(true)
+  })
+
+  it("renders official Yas Island stay guidance on the Yas Marina hub", () => {
+    const { hub, html } = render(input())
+    expect(html).toContain('id="getting-around"')
+    expect(html).toContain('id="getting-around-on-race-weekend"')
+    expect(hub.sections.some(section => section.id === "where-to-stay")).toBe(
+      true
+    )
+    expect(html).toContain("Yas Island")
+    expect(html).not.toMatch(/\b30 min\b/)
+    expect(
+      circuitHubHasTravelSection(
+        {
+          circuit: input().circuit,
+          locations: input().locations,
+          transport: input().transport,
+          series: input().circuit.series
+        },
+        "where-to-stay"
+      )
+    ).toBe(true)
+  })
+
+  it("shows the official Jerez distances as 18 km and 95 km", () => {
+    const { hub, html } = render(
+      input({
+        circuit: circuit({ name: "Circuito de Jerez - Ángel Nieto" }),
+        locations: [],
+        transport: []
+      })
+    )
+    const packed = JSON.stringify(hub.travel?.keyFacts.nearestAirports)
+    expect(packed).toMatch(/\b18 km\b/)
+    expect(packed).toMatch(/\b95 km\b/)
+    expect(packed).not.toMatch(/about 9 km/)
+    expect(packed).not.toMatch(/about 18 km/)
+    expect(packed).not.toMatch(/about 95 km/)
+    expect(html).toContain("18 km")
+    expect(html).toContain("95 km")
+    expect(html).toContain("AP-4")
+    expect(html).not.toContain("A4 and A-382")
+  })
+
+  it("shows the draft Shanghai distances and not 19 km or 40 km beside them", () => {
+    const { hub, html } = render(
+      input({
+        circuit: circuit({ name: "Shanghai International Circuit" }),
+        locations: [
+          {
+            ...airport(),
+            id: "sha",
+            name: "Shanghai Hongqiao International Airport",
+            airportCode: "SHA",
+            distanceFromCircuit: "19"
+          },
+          {
+            ...airport(),
+            id: "pvg",
+            name: "Shanghai Pudong International Airport",
+            airportCode: "PVG",
+            distanceFromCircuit: "40"
+          },
+          {
+            ...airport(),
+            id: "wux",
+            name: "Sunan Shuofang International Airport",
+            airportCode: "WUX",
+            distanceFromCircuit: "77"
+          },
+          {
+            ...airport(),
+            id: "ntg",
+            name: "Nantong Xingdong Airport",
+            airportCode: "NTG",
+            distanceFromCircuit: "85"
+          }
+        ],
+        transport: []
+      })
+    )
+    const airports = hub.travel!.keyFacts.nearestAirports
+    const byCode = Object.fromEntries(airports.map(row => [row.code, row]))
+    expect(byCode.SHA?.distance).toBe("20 km (12 mi)")
+    expect(byCode.PVG?.distance).toBe("about 70 km (43 mi)")
+    expect(byCode.WUX?.distance).toBe("77 km (48 mi)")
+    expect(byCode.NTG?.distance).toBe("85 km (53 mi)")
+    expect(html).toContain("20 km")
+    expect(html).toContain("about 70 km")
+    expect(html).toContain("77 km")
+    expect(html).not.toMatch(/\b19 km\b/)
+    expect(html).not.toMatch(/\b40 km\b/)
+  })
+
+  function published(name: string) {
+    return input({
+      circuit: circuit({ name, series: [MOTOGP] }),
+      races: [],
+      grandstands: [],
+      locations: [],
+      transport: []
+    })
+  }
+
+  it("names Dresden as the nearest Sachsenring airport and lists it first", () => {
+    const { hub, html } = render(published("Sachsenring"))
+    expect(hub.airports.map(airport => airport.key)).toEqual([
+      "DRS",
+      "LEJ",
+      "PRG"
+    ])
+    const nearest = hub.keyFacts.find(fact => fact.term === "Nearest airport")
+    expect(nearest?.text).toMatch(
+      /Dresden \(DRS\), 95 km \(59 mi\) from the circuit/
+    )
+    expect(hub.keyFacts.find(fact => fact.term === "Airport")).toBeUndefined()
+    const card = html.indexOf("Nearest airports")
+    expect(card).toBeGreaterThan(-1)
+    let cursor = card
+    for (const code of ["DRS", "LEJ", "PRG"]) {
+      const at = html.indexOf(`(${code})`, cursor)
+      expect(at, code).toBeGreaterThanOrEqual(cursor)
+      cursor = at + 1
+    }
+    expect(
+      hub.keyFacts.find(fact => fact.term === "Getting there")
+    ).toBeUndefined()
+  })
+
+  it("does not call an airport nearest when a published distance is missing", () => {
+    const { hub } = render(published("Road America"))
+    expect(hub.airports.map(airport => airport.key)).toEqual([
+      "MKE",
+      "GRB",
+      "ATW",
+      "SBM"
+    ])
+    expect(hub.airports[0]?.distance).toBeNull()
+    expect(hub.airports[3]?.distance).toBe("10 minutes")
+    const fact = hub.keyFacts.find(
+      entry => entry.term === "Airport" || entry.term === "Nearest airport"
+    )
+    expect(fact?.term).toBe("Airport")
+    expect(fact?.text).not.toMatch(/102 km/)
+  })
+
+  it("points every FAQ at an anchor the page renders", () => {
+    const pages = [
+      render(input()),
+      ...listCircuitTravelContentSlugs().map(slug => render(published(slug)))
+    ]
+    for (const { hub, html } of pages) {
+      const ids = new Set(matches(html, /\sid="([^"]+)"/g))
+      for (const faq of hub.faqs) {
+        expect(ids, `${hub.name} ${faq.sectionId}`).toContain(faq.sectionId)
+      }
+    }
+  }, 30_000)
+
+  it("points the car-free FAQ at Getting there when Transfers is not rendered", () => {
+    const { hub, html } = render(published("MotorLand Aragón"))
+    const faq = hub.faqs.find(
+      entry => entry.question === CIRCUIT_HUB_FAQ_QUESTIONS.carFree
+    )
+    expect(faq?.sectionId).toBe("getting-there")
+    expect(html).toContain('href="#getting-there"')
+    expect(html).toContain("More under Getting there")
+    expect(html).not.toContain('href="#transfers"')
+    expect(html).not.toContain('id="transfers"')
+  })
+
+  it("renders the labelled Leaving after the race block on Yas Marina", () => {
+    const { html, hub } = render(input())
+    expect(hub.leaving).not.toBeNull()
+    expect(html).toContain('id="leaving"')
+    expect(html).toContain("Leaving after the race")
+    expect(html).toContain(
+      "Reports from fans at past Formula 1 events, not official timings."
+    )
+  })
+
+  it("keeps stored travel subsection ids as alias anchors on travel hubs", () => {
+    const { html } = render(input())
+    for (const id of ["airports", "transfers", "public-transport", "parking"]) {
+      expect(html, id).toContain(`id="${id}"`)
+    }
+  })
+
+  it("sorts the airport card by distance and capitalises the following note", () => {
+    const { html } = render(published("Sachsenring"))
+    expect(html).not.toMatch(/km\. by /)
+    expect(html).not.toMatch(/\): by /)
+    expect(html).toContain("95 km (59 mi). Hire a car")
+    expect(html).toContain("150 km (93 mi). By the recommended route")
+    expect(html).toContain("Prague")
+    expect(html).toContain("By hire car")
+    expect(html).toMatch(/\(PRG\)<\/span>\. By hire car/)
+    expect(html).not.toMatch(/\) \. /)
+    expect(decode(html)).not.toMatch(/\) \. /)
+  })
+
+  it("does not call Guarulhos the nearest airport when Congonhas has no distance", () => {
+    const { hub } = render(published("Autódromo José Carlos Pace"))
+    const fact = hub.keyFacts.find(
+      entry => entry.term === "Airport" || entry.term === "Nearest airport"
+    )
+    expect(fact?.term).toBe("Airport")
+    expect(fact?.text).toMatch(/Congonhas/)
+    expect(fact?.text).not.toMatch(/Guarulhos/)
+  })
+
+  it("lists the official transfer sources on Misano, Aragón and Mandalika", () => {
+    const cases = [
+      [
+        "Misano World Circuit Marco Simoncelli",
+        "https://www.motogp.com/en/news/2026/09/09/destination-misano-old-towns-motogp-fan-dreams-and-more/1089206"
+      ],
+      [
+        "MotorLand Aragón",
+        "https://www.motogp.com/en/calendar/2026/event/spain/86abdbde-5e3d-45b1-a1f0-f74044a90eb3?tab=overview"
+      ],
+      [
+        "Pertamina Mandalika International Circuit",
+        "https://injourney.id/media-publication/article/bandara-lombok-lokasi-fasilitas-dan-akses-ke-mandalika"
+      ]
+    ] as const
+    for (const [name, url] of cases) {
+      const { hub, html } = render(published(name))
+      expect(
+        hub.sources.map(source => source.url),
+        name
+      ).toContain(url)
+      expect(html, name).toContain(url)
+    }
+  })
+
+  it("restores the official Mandalika bypass time", () => {
+    const { hub, html } = render(
+      published("Pertamina Mandalika International Circuit")
+    )
+    const lop = hub.airports.find(airport => airport.key === "LOP")
+    expect(lop?.distance).toBe("about 25–30 minutes")
+    expect(html).toContain("about 25–30 minutes")
+    expect(html).toContain("BIL–Mandalika bypass")
+    expect(html).not.toMatch(/30 minutes by road/)
+  })
+
+  it("shows a locator thumb when the hub has coordinates but no photograph", () => {
+    const { html, hub } = render(
+      input({
+        circuit: circuit({
+          name: "Example Circuit",
+          latitude: "51.2000000",
+          longitude: "13.7000000",
+          websiteUrl: null
+        }),
+        races: [],
+        grandstands: [],
+        locations: [],
+        transport: []
+      })
+    )
+    expect(hub.hero.image).toBeNull()
+    expect(hub.geo).toEqual({ latitude: 51.2, longitude: 13.7 })
+    expect(decode(html)).toContain("We don't have a photo of this circuit yet.")
+    expect(decode(html)).toContain("Map: Natural Earth (public domain)")
+    expect(decode(html)).toContain("For location only. Not for navigation.")
+  })
+
+  it("keeps a credited photograph when one is on file", () => {
+    const { html, hub } = render(input())
+    expect(hub.hero.image ?? hub.overviewPhoto).not.toBeNull()
+    expect(decode(html)).not.toContain(
+      "We don't have a photo of this circuit yet."
+    )
+  })
+
+  it("places the circuit picker with the facts, not mid-page before Getting there", () => {
+    const { hub } = render(published("Sachsenring"))
+    const html = renderToStaticMarkup(
+      createElement(CircuitHubView, {
+        hub,
+        circuitPicker: [
+          {
+            name: "Sachsenring",
+            slug: "sachsenring",
+            path: "/circuits/sachsenring"
+          },
+          {
+            name: "Misano World Circuit Marco Simoncelli",
+            slug: "misano-world-circuit-marco-simoncelli",
+            path: "/circuits/misano-world-circuit-marco-simoncelli"
+          }
+        ]
+      })
+    )
+    const picker = html.indexOf("Choose a circuit")
+    const cards = html.indexOf("Nearest airports")
+    const facts = html.indexOf('id="key-facts"')
+    const gettingThere = html.indexOf('id="getting-there"')
+    expect(picker).toBeGreaterThan(-1)
+    expect(cards).toBeGreaterThan(picker)
+    expect(facts).toBeGreaterThan(cards)
+    expect(gettingThere).toBeGreaterThan(facts)
+  })
+
+  it("keeps the Tempelhof bike rules labelled as the previous edition", () => {
+    const { html } = render(
+      input({
+        circuit: circuit({ name: "Tempelhof Airport Street Circuit" }),
+        locations: [],
+        transport: []
+      })
+    )
+    expect(html).toMatch(/previous edition/)
+    expect(html).toMatch(/2024–25/)
   })
 })

@@ -173,6 +173,12 @@ describe("airportsForCircuit", () => {
     })
     expect(jerez.map(a => a.airportCode)).toEqual(["XRY", "SVQ"])
     expect(jerez[0].distanceFromCircuit).toBe("18")
+    expect(jerez[0].transferTime).toBeNull()
+    expect(jerez[1].distanceFromCircuit).toBe("95")
+    expect(jerez[1].transferTime).toBeNull()
+    expect(
+      curatedAirportMeta("Circuito de Jerez - Ángel Nieto", "SVQ")?.transferMode
+    ).toBe("Hire a car and take the AP-4")
 
     const brandsHatch = airportsForCircuit({
       id: "c6",

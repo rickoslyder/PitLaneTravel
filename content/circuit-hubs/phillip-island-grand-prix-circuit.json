@@ -1,0 +1,208 @@
+{
+  "slug": "phillip-island-grand-prix-circuit",
+  "sources": [
+    "https://www.motogp.com.au/travel/getting-here",
+    "https://www.motogp.com.au/travel/catch-a-coach",
+    "https://www.motogp.com/en/calendar/2027",
+    "https://www.motogp.com/en/news/2026/09/25/2027-motogp-calendar-revealed/1092589"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Melbourne Airport",
+        "code": "MEL",
+        "distance": null,
+        "note": "Hire a car, or take SkyBus to Southern Cross Station and then the official Catch-a-Coach.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Avalon Airport",
+        "code": "AVV",
+        "distance": null,
+        "note": "by hire car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Official coaches (Catch-a-Coach)",
+      "Train, coach and ferry",
+      "Helicopter",
+      "Grand Prix Shuttle"
+    ],
+    "stayAreas": [
+      {
+        "name": "Cowes",
+        "summary": "The island's main town. There's the Cowes Central shuttle and the V/Line coach terminus."
+      },
+      {
+        "name": "Rhyll and Silverleaves",
+        "summary": "On the Rhyll – Silverleaves shuttle route."
+      },
+      {
+        "name": "San Remo and Cape Woolamai",
+        "summary": "On the San Remo – Cape Woolamai shuttle route."
+      },
+      {
+        "name": "Melbourne CBD",
+        "summary": "There's Catch-a-Coach leaving from Southern Cross Station."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Phillip Island is south-east of Melbourne, across the bridge at San Remo. It hosted the MotoGP Australian Grand Prix up to 2026, and also hosts WorldSBK. The travel plan below is the one used for the 2026 MotoGP race. Checked 29 November 2026.",
+      "notice": {
+        "title": "What's changed",
+        "body": "from 2027 the Australian MotoGP moves to the new [Adelaide Street Circuit](/circuits/adelaide-street-circuit), on 12–14 November 2027, with the race on Sunday 14 November. Phillip Island isn't on the 2027 MotoGP calendar.",
+        "href": "/circuits/adelaide-street-circuit",
+        "hrefLabel": "Adelaide Street Circuit"
+      },
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Melbourne Airport (MEL)",
+              "text": "Hire a car, or take SkyBus to Southern Cross Station and then the official Catch-a-Coach."
+            },
+            {
+              "label": "Avalon Airport (AVV)",
+              "text": "by hire car."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "official-coaches-catch-a-coach",
+          "title": "Official coaches (Catch-a-Coach)",
+          "intro": "Pre-booked coaches run to the circuit from Melbourne CBD (Southern Cross Station), Cranbourne, Clayton, Ringwood and Traralgon (via Warragul). They drop off and pick up at Gate 3 on Gap Road from Friday to Sunday, and at Gate 1 on Thursday and Monday. In 2026 a sample fare was A$35 one way or A$70 return, plus a A$5.85 handling fee per booking.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "train-coach-and-ferry",
+          "title": "Train, coach and ferry",
+          "intro": null,
+          "items": [
+            {
+              "text": "A V/Line coach runs from Dandenong Station to Cowes, connecting with V/Line trains from Melbourne, Dandenong and Cranbourne. Bookings are essential."
+            },
+            {
+              "text": "The South Coast bus runs from Cape Paterson, Inverloch and Wonthaggi to the circuit."
+            },
+            {
+              "text": "Western Port Ferries run to the island."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "helicopter",
+          "title": "Helicopter",
+          "intro": "Helicopter transfers from Melbourne reach the circuit in under an hour, landing at the helipad by Gate 7.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "grand-prix-shuttle",
+          "title": "Grand Prix Shuttle",
+          "intro": "Four Grand Prix Shuttle routes run to and from Gate 1 until 18:00:",
+          "items": [
+            {
+              "text": "Cowes Central"
+            },
+            {
+              "text": "Cowes West – Ventnor"
+            },
+            {
+              "text": "San Remo – Cape Woolamai"
+            },
+            {
+              "text": "Rhyll – Silverleaves."
+            }
+          ],
+          "body": "An evening shuttle runs from the Visitor Centre car park to Cowes Central from 18:00 to midnight."
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Book Catch-a-Coach and the V/Line coach early. Both are pre-booked."
+            },
+            {
+              "text": "Note your gate: coaches use Gate 3 on Gap Road from Friday to Sunday, but the island shuttles use Gate 1."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "cowes",
+          "title": "Cowes",
+          "body": "The island's main town. There's the Cowes Central shuttle and the V/Line coach terminus."
+        },
+        {
+          "id": "rhyll-and-silverleaves",
+          "title": "Rhyll and Silverleaves",
+          "body": "On the Rhyll – Silverleaves shuttle route."
+        },
+        {
+          "id": "san-remo-and-cape-woolamai",
+          "title": "San Remo and Cape Woolamai",
+          "body": "On the San Remo – Cape Woolamai shuttle route."
+        },
+        {
+          "id": "melbourne-cbd",
+          "title": "Melbourne CBD",
+          "body": "There's Catch-a-Coach leaving from Southern Cross Station."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at phillip-island-grand-prix-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "phillip-island-grand-prix-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at phillip-island-grand-prix-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near phillip-island-grand-prix-circuit",
+      "src": null
+    }
+  ]
+}
