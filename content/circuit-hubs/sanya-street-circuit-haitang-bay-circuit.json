@@ -1,0 +1,135 @@
+{
+  "slug": "sanya-street-circuit-haitang-bay-circuit",
+  "sources": [
+    "https://en.sanyaairport.com/enjcbs.jhtml",
+    "https://en.hainan.gov.cn/englishsite/ibizn/202606/c6ffc2739f114d0b9266a4f42b4a3c9a.shtml"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Sanya Phoenix International",
+        "code": "SYX",
+        "distance": null,
+        "note": "Take a taxi, or Airport Bus Line 2 to the Haitang Bay hotels and Duty-Free City.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Haikou Meilan International",
+        "code": "HAK",
+        "distance": null,
+        "note": "Take the high-speed train on the Hainan Eastern Ring line to Sanya, or drive.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Airport Bus Line 2",
+      "Free shuttle from Duty-Free City"
+    ],
+    "stayAreas": [
+      {
+        "name": "Haitang Bay",
+        "summary": "The resort hotel strip where the circuit runs. It's served by Airport Bus Line 2."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Sanya Street Circuit runs through Haitang Bay, the resort strip north-east of Sanya city on Hainan Island, near Sanya International Duty-Free City. It hosts the Formula E Sanya E-Prix, provisional for 2027. No official spectator transport plan has been published for 2027 yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Sanya Phoenix International (SYX)",
+              "text": "Take a taxi, or Airport Bus Line 2 to the Haitang Bay hotels and Duty-Free City."
+            },
+            {
+              "label": "Haikou Meilan International (HAK)",
+              "text": "Take the high-speed train on the Hainan Eastern Ring line to Sanya, or drive."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "airport-bus-line-2",
+          "title": "Airport Bus Line 2",
+          "intro": "Line 2 runs from Sanya Airport to the Haitang Bay (Linwang Town) junction, 301 Hospital, the Haitang Bay hotels, Haichang Fantasy Town and Sanya International Duty-Free City. There are 13 departures a day between 10:00 and 20:00.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "free-shuttle-from-duty-free-city",
+          "title": "Free shuttle from Duty-Free City",
+          "intro": "For the 2026 E-Prix, the Sanya International Duty-Free Shopping Complex ran a free shuttle to the race venue. Check whether it's running again for 2027.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "The last airport bus leaves at 20:00, so book a taxi if you land later."
+            },
+            {
+              "text": "Stay on the Haitang Bay strip and you're only a few minutes from the circuit."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "haitang-bay",
+          "title": "Haitang Bay",
+          "body": "The resort hotel strip where the circuit runs. It's served by Airport Bus Line 2."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at sanya-street-circuit-haitang-bay-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "sanya-street-circuit-haitang-bay-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at sanya-street-circuit-haitang-bay-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near sanya-street-circuit-haitang-bay-circuit",
+      "src": null
+    }
+  ]
+}

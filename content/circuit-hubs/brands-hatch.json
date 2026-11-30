@@ -1,0 +1,156 @@
+{
+  "slug": "brands-hatch",
+  "sources": [
+    "https://formulae.msv.com/plan-your-visit/getting-there",
+    "https://www.brandshatch.co.uk/about/how-to-find-us",
+    "https://www.fiaformulae.com/en/calendar"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "London Gatwick",
+        "code": "LGW",
+        "distance": null,
+        "note": "a 30–45 minute drive.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By train",
+      "By road",
+      "By bus",
+      "Swanley station shuttle"
+    ],
+    "stayAreas": [
+      {
+        "name": "Swanley",
+        "summary": "Trains from London Victoria, and the race-weekend shuttle bus leaves from the station."
+      },
+      {
+        "name": "Central London (Victoria)",
+        "summary": "Take the train to Swanley, then the shuttle bus."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Brands Hatch is in Kent, on the A20 near West Kingsdown, south-east of London. Formula E's London E-Prix moves here from [ExCeL London](/circuits/excel-london-circuit), with two rounds on 29–30 May 2027. Shuttle times for 2027 will be confirmed closer to the event, so the details below are from the circuit's current E-Prix guide. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "items": [
+            {
+              "label": "London Gatwick (LGW)",
+              "text": "a 30–45 minute drive."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-train",
+          "title": "By train",
+          "intro": "Regular trains run from London Victoria to Swanley, and there's a taxi rank in the station car park.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "text": "The circuit is on the A20 near West Kingsdown, 3 miles from M25 junction 3 (Swanley)."
+            },
+            {
+              "text": "Use the postcode TN15 6FS in your sat nav for the spectator car parks."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "by-bus",
+          "title": "By bus",
+          "intro": "Go Coach route 429 runs Monday to Saturday between West Kingsdown and Dartford, past the circuit.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "swanley-station-shuttle",
+          "title": "Swanley station shuttle",
+          "intro": "On the E-Prix weekend, a shuttle bus runs regularly on Saturday and Sunday from Swanley station to Brands Hatch. It costs £5 return per person per day, and you add it as an optional extra when you buy your tickets.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Add the shuttle when you buy your tickets if you're coming by train."
+            },
+            {
+              "text": "Driving? Set your sat nav to TN15 6FS so you end up at the spectator car parks."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "swanley",
+          "title": "Swanley",
+          "body": "Trains from London Victoria, and the race-weekend shuttle bus leaves from the station."
+        },
+        {
+          "id": "central-london-victoria",
+          "title": "Central London (Victoria)",
+          "body": "Take the train to Swanley, then the shuttle bus."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at brands-hatch",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "brands-hatch",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at brands-hatch",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near brands-hatch",
+      "src": null
+    }
+  ]
+}

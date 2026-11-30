@@ -1,0 +1,161 @@
+{
+  "slug": "streets-of-long-beach",
+  "sources": [
+    "https://gplb.com/directions",
+    "https://www.visitlongbeach.com/events/annual-events/grand-prix/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Long Beach Airport",
+        "code": "LGB",
+        "distance": null,
+        "note": "Take a taxi, rideshare or Long Beach Transit bus.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Los Angeles International",
+        "code": "LAX",
+        "distance": null,
+        "note": "Take a car or rideshare, or LA Metro rail on the A Line to Downtown Long Beach.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Rail and bus",
+      "Parking",
+      "Road closures",
+      "Rideshare and taxi"
+    ],
+    "stayAreas": [
+      {
+        "name": "Downtown Long Beach",
+        "summary": "The circuit runs through downtown, so hotels here are within walking distance."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Grand Prix of Long Beach runs on the streets of downtown Long Beach, California, around the Convention Center and the waterfront. It hosts IndyCar's Acura Grand Prix of Long Beach and IMSA. Parking prices for 2027 haven't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Long Beach Airport (LGB)",
+              "text": "Take a taxi, rideshare or Long Beach Transit bus."
+            },
+            {
+              "label": "Los Angeles International (LAX)",
+              "text": "Take a car or rideshare, or LA Metro rail on the A Line to Downtown Long Beach."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "rail-and-bus",
+          "title": "Rail and bus",
+          "intro": "The LA Metro A Line (formerly the Blue Line) and Metrolink give rail access to downtown Long Beach. Long Beach Transit buses and the free Passport downtown shuttle also serve the circuit.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "Reserved event parking is pre-paid through the Grand Prix ticket office, at Pike Parking (Chestnut Ave and Seaside Way) and Shoreline Parking (enter off the 710 at Broadway)."
+            },
+            {
+              "text": "City and private lots downtown are also available."
+            },
+            {
+              "text": "There's no tailgating or overnight camping in the reserved lots."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "road-closures",
+          "title": "Road closures",
+          "intro": "Main streets such as Shoreline Drive close for the race. Some cross streets, including Ocean Blvd, stay open.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "rideshare-and-taxi",
+          "title": "Rideshare and taxi",
+          "intro": "The official drop-off point is on First Street, between Elm Avenue and Long Beach Boulevard. For GPS, use Long Beach Convention & Entertainment Center, 300 East Ocean Blvd, Long Beach, CA 90802.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Pre-pay for reserved parking if you're driving, as Shoreline Drive is closed."
+            },
+            {
+              "text": "Coming from LAX or Los Angeles, the A Line drops you in downtown Long Beach, a short walk from the circuit."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "downtown-long-beach",
+          "title": "Downtown Long Beach",
+          "body": "The circuit runs through downtown, so hotels here are within walking distance."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at streets-of-long-beach",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "streets-of-long-beach",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at streets-of-long-beach",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near streets-of-long-beach",
+      "src": null
+    }
+  ]
+}

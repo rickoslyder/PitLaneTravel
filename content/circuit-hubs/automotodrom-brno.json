@@ -1,0 +1,181 @@
+{
+  "slug": "automotodrom-brno",
+  "sources": [
+    "https://www.motogpczechia.com/en/transport",
+    "https://www.motogpczechia.com/en/parking",
+    "https://www.dpmb.cz/posileni-dopravy-na-grand-prix-ceske-republiky-2026"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Brno-Tuřany Airport",
+        "code": "BRQ",
+        "distance": null,
+        "note": "Take a taxi, or the airport bus to Brno main station, then tram 8 and the free shuttle C.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Vienna International Airport",
+        "code": "VIE",
+        "distance": null,
+        "note": "Hire a car, or take a coach or train to Brno.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Prague Václav Havel Airport",
+        "code": "PRG",
+        "distance": null,
+        "note": "Hire a car and take the D1, or take the train to Brno.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking",
+      "Tram to the shuttle hub",
+      "Free shuttle C",
+      "Free circular bus Z"
+    ],
+    "stayAreas": [
+      {
+        "name": "Brno city centre",
+        "summary": "Take tram 8, P6 or P8 to Nemocnice Bohunice, then the free shuttle C."
+      },
+      {
+        "name": "Žebětín, Popůvky and Troubsko",
+        "summary": "Villages next to the circuit. It's served by the free circular Route Z."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Automotodrom Brno is west of the city, off the D1 motorway. The organiser's pages are headed 2027 but still show the hours and prices from the 19–21 June 2026 Grand Prix, so treat them as a guide until the 2027 details are confirmed. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Brno-Tuřany Airport (BRQ)",
+              "text": "Take a taxi, or the airport bus to Brno main station, then tram 8 and the free shuttle C."
+            },
+            {
+              "label": "Vienna International Airport (VIE)",
+              "text": "Hire a car, or take a coach or train to Brno."
+            },
+            {
+              "label": "Prague Václav Havel Airport (PRG)",
+              "text": "Hire a car and take the D1, or take the train to Brno."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": "Leave the D1 at exit 182 Kývalka and follow the \"Grand Prix\" and \"Paddock\" signs. You can also come in on road 602 through Bosonohy, or through Žebětín.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": "Official car parks are at the Main Entrance, Ostrovačice 1 and 2, and Žebětín 1 and 2, with a motorcycle area by Grandstand D. In 2026 a car cost CZK 300 (EUR 13) a day and a coach CZK 1,000 (EUR 42). In heavy rain, parking moves to the Stará dálnice site and then Rosice, served by shuttle routes P and X.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "tram-to-the-shuttle-hub",
+          "title": "Tram to the shuttle hub",
+          "intro": "From central Brno, take tram 8 (it calls at the main railway station) or the extra race-weekend lines P6 and P8 to Nemocnice Bohunice. Normal fares apply on the trams.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "free-shuttle-c",
+          "title": "Free shuttle C",
+          "intro": "The free Route C shuttle runs both ways between Nemocnice Bohunice and the circuit (stops Autodrom and Start). In 2026 it ran from about 06:30 to 22:00 on Friday and Saturday, and until about 19:00 on Sunday. It serves grandstands B, C, D, F and T1–T6.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "free-circular-bus-z",
+          "title": "Free circular bus Z",
+          "intro": "The free circular Route Z links the circuit with Popůvky, Troubsko, Žebětín and Camp Žebětín, including the Žebětín car parks.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "If you're driving, set off early on Sunday."
+            },
+            {
+              "text": "Check which grandstand you're in before you choose a route: shuttle C serves B, C, D, F and T1–T6."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "brno-city-centre",
+          "title": "Brno city centre",
+          "body": "Take tram 8, P6 or P8 to Nemocnice Bohunice, then the free shuttle C."
+        },
+        {
+          "id": "zebetin-popuvky-and-troubsko",
+          "title": "Žebětín, Popůvky and Troubsko",
+          "body": "Villages next to the circuit. It's served by the free circular Route Z."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at automotodrom-brno",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "automotodrom-brno",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at automotodrom-brno",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near automotodrom-brno",
+      "src": null
+    }
+  ]
+}

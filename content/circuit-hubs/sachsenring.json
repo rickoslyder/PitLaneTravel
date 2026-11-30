@@ -1,0 +1,196 @@
+{
+  "slug": "sachsenring",
+  "sources": [
+    "https://www.adac-motorsport.de/motogp-sachsenring/news/2026/alle-infos-fu-r-fans/",
+    "https://www.adac-motorsport.de/motogp-sachsenring/haeufig-gestellte-fragen-faq/",
+    "https://www.sachsenring.de/sachsenring-inside/service-fuer-sachsenring-kunden/anreise/",
+    "https://www.sachsenring.de/sachsenring-inside/der-sachsenring/pensionen-hotels/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Dresden",
+        "code": "DRS",
+        "distance": "95 km",
+        "note": "Hire a car and take the A4 towards Eisenach.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Leipzig/Halle",
+        "code": "LEJ",
+        "distance": "150 km",
+        "note": "By the recommended route: the A14 towards Dresden to the Nossen junction, then the A4 towards Eisenach. Hire a car, or take the train to Hohenstein-Ernstthal.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Prague Václav Havel",
+        "code": "PRG",
+        "distance": null,
+        "note": "By hire car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By train",
+      "By road and parking",
+      "Free shuttle from P12"
+    ],
+    "stayAreas": [
+      {
+        "name": "Hohenstein-Ernstthal",
+        "summary": "The town at the circuit, with the nearest station."
+      },
+      {
+        "name": "Chemnitz",
+        "summary": "The city to the east, via the A4 and B173."
+      },
+      {
+        "name": "Zwickau",
+        "summary": "The city to the south-west, with hotels on the circuit's own accommodation list."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Sachsenring is at Hohenstein-Ernstthal in Saxony, Germany, between Chemnitz and Zwickau. It hosts the MotoGP Grand Prix of Germany, provisional for 2027. The parking and shuttle details below are from 2026, and the 2027 plan hasn't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Dresden (DRS)",
+              "text": "95 km. Hire a car and take the A4 towards Eisenach."
+            },
+            {
+              "label": "Leipzig/Halle (LEJ)",
+              "text": "150 km by the recommended route: the A14 towards Dresden to the Nossen junction, then the A4 towards Eisenach. Hire a car, or take the train to Hohenstein-Ernstthal."
+            },
+            {
+              "label": "Prague Václav Havel (PRG)",
+              "text": "By hire car."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-train",
+          "title": "By train",
+          "intro": "Hohenstein-Ernstthal station is the nearest to the circuit. The walking time to the main entrance is pending.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "by-road-and-parking",
+          "title": "By road and parking",
+          "intro": null,
+          "items": [
+            {
+              "label": "From the west",
+              "text": "take the A4 towards Chemnitz, leave at Wüstenbrand, and follow the B180 to the free P12 car park. A free shuttle bus runs from there to the main entrance on Goldbachstraße."
+            },
+            {
+              "label": "From the south, north or north-east",
+              "text": "take the A72 to the Stollberg-Nord exit, then the B180."
+            },
+            {
+              "label": "Motorcycles",
+              "text": "park at P3, Autohaus Schmidt (Am Sachsenring 1, Bernsdorf) on the B180. Tickets are sold on site only."
+            },
+            {
+              "label": "Bicycles",
+              "text": "there are two free bike parks, at P11 and the Goldbachstraße main entrance."
+            },
+            {
+              "label": "Campers",
+              "text": "take the A4 to the Hohenstein-Ernstthal exit and the B180 to the Camping Village behind grandstand T13. Motorhomes can't use P12."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "free-shuttle-from-p12",
+          "title": "Free shuttle from P12",
+          "intro": "The free shuttle bus runs from the P12 car park on the B180 to the Goldbachstraße main entrance.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Coming by train? Get off at Hohenstein-Ernstthal, the station nearest the circuit."
+            },
+            {
+              "text": "If you're bringing a motorhome, head for the Camping Village, not P12."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "hohenstein-ernstthal",
+          "title": "Hohenstein-Ernstthal",
+          "body": "The town at the circuit, with the nearest station."
+        },
+        {
+          "id": "chemnitz",
+          "title": "Chemnitz",
+          "body": "The city to the east, via the A4 and B173."
+        },
+        {
+          "id": "zwickau",
+          "title": "Zwickau",
+          "body": "The city to the south-west, with hotels on the circuit's own accommodation list."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at sachsenring",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "sachsenring",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at sachsenring",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near sachsenring",
+      "src": null
+    }
+  ]
+}

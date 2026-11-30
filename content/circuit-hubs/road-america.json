@@ -1,0 +1,204 @@
+{
+  "slug": "road-america",
+  "sources": [
+    "https://www.roadamerica.com/faq",
+    "https://www.roadamerica.com/directionsparking"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Milwaukee Mitchell International",
+        "code": "MKE",
+        "distance": null,
+        "note": "the track says it's within about 1 hour by road. Hire a car and take the I-43 north and Hwy 57.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Green Bay Austin Straubel International",
+        "code": "GRB",
+        "distance": null,
+        "note": "the track says it's within about 1 hour by road. Hire a car and take the I-43 south and Hwy 23.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Appleton International",
+        "code": "ATW",
+        "distance": null,
+        "note": "by hire car. The track says it's within about 45 minutes by road.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Sheboygan County Memorial",
+        "code": "SBM",
+        "distance": "10 minutes",
+        "note": "away, for private jets and small aircraft.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking",
+      "On-site shuttles"
+    ],
+    "stayAreas": [
+      {
+        "name": "Elkhart Lake",
+        "summary": "The village next to the track."
+      },
+      {
+        "name": "Plymouth",
+        "summary": "On the Hwy 23 and Hwy 67 route."
+      },
+      {
+        "name": "Sheboygan",
+        "summary": "The lakeshore city off the I-43."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Road America is in Elkhart Lake, Wisconsin, between Milwaukee and Green Bay. It hosts IndyCar's XPEL Grand Prix, IMSA and NASCAR Xfinity. There's no public transport to the track, so plan to drive. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "The track gives these drive times:",
+          "items": [
+            {
+              "label": "Milwaukee Mitchell International (MKE)",
+              "text": "the track says it's within about 1 hour by road. Hire a car and take the I-43 north and Hwy 57."
+            },
+            {
+              "label": "Green Bay Austin Straubel International (GRB)",
+              "text": "the track says it's within about 1 hour by road. Hire a car and take the I-43 south and Hwy 23."
+            },
+            {
+              "label": "Appleton International (ATW)",
+              "text": "by hire car. The track says it's within about 45 minutes by road."
+            },
+            {
+              "label": "Sheboygan County Memorial (SBM)",
+              "text": "10 minutes away, for private jets and small aircraft."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": "The address is N7390 State Hwy 67, Plymouth, WI 53073.",
+          "items": [
+            {
+              "label": "From Milwaukee",
+              "text": "take the I-43 north, Hwy 57 north, then County Rd J west and Hwy 67 north."
+            },
+            {
+              "label": "From Green Bay",
+              "text": "take the I-43 south, Hwy 23 west to Plymouth, then Hwy 67 north."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "General parking is free with admission."
+            },
+            {
+              "text": "Paid Preferred Parking is near the VIP Tower."
+            },
+            {
+              "text": "The Corvette Corral is by Turn 3."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "on-site-shuttles",
+          "title": "On-site shuttles",
+          "intro": "Free shuttles run around the facility from 08:00 to 16:00, including for guests with disabilities.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Arrive early. With no public transport, everyone comes in by road."
+            },
+            {
+              "text": "Use the free shuttles to get between corners on a big site."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "elkhart-lake",
+          "title": "Elkhart Lake",
+          "body": "The village next to the track."
+        },
+        {
+          "id": "plymouth",
+          "title": "Plymouth",
+          "body": "On the Hwy 23 and Hwy 67 route."
+        },
+        {
+          "id": "sheboygan",
+          "title": "Sheboygan",
+          "body": "The lakeshore city off the I-43."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at road-america",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "road-america",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at road-america",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near road-america",
+      "src": null
+    }
+  ]
+}
