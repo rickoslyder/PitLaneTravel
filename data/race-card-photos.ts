@@ -66,6 +66,36 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     ]
   },
   {
+    src: "/images/race-cards/austin-cota-tower-view.webp",
+    alt: "Circuit of the Americas seen from the observation tower, with the track winding through Turns 3 to 16 under a clear blue sky.",
+    author: "pedrik",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Circuit_of_the_Americas,_Austin,_TX_(30066328424).jpg",
+    races: [
+      {
+        slug: "austin-e-prix-2027-formula-e-2027",
+        name: "Austin E-Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/miami-hard-rock-stadium-exterior.webp",
+    alt: "Hard Rock Stadium in Miami Gardens, the centrepiece of the Miami International Autodrome, seen from its paved forecourt under a cloudy sky.",
+    author: "Bobak Ha'Eri",
+    licence: "CC BY 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/3.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:2026-0119_CFP_NCG_pregame_view_-_exterior.jpeg",
+    races: [
+      {
+        slug: "miami-e-prix-2027-formula-e-2027",
+        name: "Miami E-Prix 2027"
+      }
+    ]
+  },
+  {
     src: "/images/race-cards/formula-e-car.webp",
     anyVenue: true,
     alt: "A Formula E car on track",
@@ -75,8 +105,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Pascal_Wehrlein_2024_Tokyo_Qualify-Duel.jpg",
     races: [
-      { slug: "austin-e-prix-2027-formula-e-2027", name: "Austin E-Prix 2027" },
-      { slug: "miami-e-prix-2027-formula-e-2027", name: "Miami E-Prix 2027" },
       { slug: "sanya-e-prix-2027-formula-e-2027", name: "Sanya E-Prix 2027" },
       {
         slug: "jeddah-e-prix-2027-race-1-formula-e-2027",
