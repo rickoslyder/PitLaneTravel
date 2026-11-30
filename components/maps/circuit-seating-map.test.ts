@@ -625,7 +625,9 @@ describe("Madring seating map", () => {
       }
       expect(svg).toContain("Not placed on this schematic")
       expect(svg).toContain("For location only. Not for navigation.")
-      expect(svg).toContain("500 m (0.3 mi)")
+      expect(svg).toContain("500 m (0.3 miles)")
+      expect(svg).toContain("5.414 km (3.364 miles)")
+      expect(svg).not.toMatch(/\bmi\b/)
       expect(svg).toContain("© OpenStreetMap contributors, ODbL")
       expect(svg).toContain("openstreetmap.org/copyright")
     }
