@@ -46,7 +46,11 @@ import {
 import { formatRaceCalendarDate } from "@/lib/race-datetime"
 import { guideSlugForRace } from "@/lib/race-guide-links"
 import { raceDatesLabel, ticketKeyFact } from "@/lib/race-key-facts"
-import { resolveRaceImage, type RaceImageCredit } from "@/lib/race-series-image"
+import {
+  raceCardPhotoCredit,
+  resolveRaceImage,
+  type RaceImageCredit
+} from "@/lib/race-series-image"
 import { slugify } from "@/lib/series"
 import {
   applyStoredAirports,
@@ -490,19 +494,15 @@ function heroImage(
     })
     // A photograph is shown only when its credit is on record.
     const photo = RACE_CARD_PHOTOS.find(
-      entry => entry.src === src && !entry.anyVenue
+      entry =>
+        (entry.src === src || entry.circuitImageUrl === src) && !entry.anyVenue
     )
     if (!photo) continue
     return {
       kind: "stored",
       src: photo.src,
       alt: photo.alt,
-      credit: {
-        author: photo.author,
-        licence: photo.licence,
-        licenceUrl: photo.licenceUrl,
-        commonsUrl: photo.commonsUrl
-      }
+      credit: raceCardPhotoCredit(photo)
     }
   }
   return null

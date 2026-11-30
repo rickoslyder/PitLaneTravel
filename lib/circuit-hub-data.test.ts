@@ -432,6 +432,19 @@ describe("circuit hub stored photograph", () => {
     expect(html).toContain("A Formula 1 car on track at Istanbul Park")
   })
 
+  it("gives structured data the absolute URL of a stored site path", () => {
+    const { html } = render(
+      input({
+        circuit: unphotographed("/images/race-cards/suzuka-formula-1.webp"),
+        races: unphotographedRaces
+      })
+    )
+    const place = jsonLd(html).find(data => data["@type"] === "Place")!
+    expect(place.image).toBe(
+      "https://www.pitlanetravel.com/images/race-cards/suzuka-formula-1.webp"
+    )
+  })
+
   const venue = (
     series: HubSeries[],
     slugs: Array<[HubSeries, string]>,

@@ -2,7 +2,7 @@
 
 import { Info } from "lucide-react"
 import { useId, useState } from "react"
-import type { RaceImageCredit } from "@/lib/race-series-image"
+import { creditNotesCrop, type RaceImageCredit } from "@/lib/race-series-image"
 import { cn } from "@/lib/utils"
 import "@/styles/race-photo-credit.css"
 
@@ -15,6 +15,30 @@ function CreditLinks({
   credit: RaceImageCredit
   className?: string
 }) {
+  if (credit.sourceName) {
+    return (
+      <>
+        Photo:{" "}
+        <a
+          href={credit.commonsUrl}
+          className={className}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {credit.author} / {credit.sourceName}
+        </a>
+        ,{" "}
+        <a
+          href={credit.licenceUrl}
+          className={className}
+          rel="license noopener noreferrer"
+          target="_blank"
+        >
+          {credit.licence}
+        </a>
+      </>
+    )
+  }
   return (
     <>
       Photo: {credit.author},{" "}
@@ -26,7 +50,7 @@ function CreditLinks({
       >
         {credit.licence}
       </a>
-      , via{" "}
+      {creditNotesCrop(credit) ? " (cropped)" : null}, via{" "}
       <a
         href={credit.commonsUrl}
         className={className}
@@ -40,7 +64,16 @@ function CreditLinks({
 }
 
 function creditSummary(credit: RaceImageCredit): string {
-  return `Photo: ${credit.author}, ${credit.licence}, via Wikimedia Commons`
+  return credit.sourceName
+    ? `Photo: ${credit.author} / ${credit.sourceName}, ${credit.licence}`
+    : `Photo: ${credit.author}, ${credit.licence}${creditNotesCrop(credit) ? " (cropped)" : ""}, via Wikimedia Commons`
+}
+
+/** The short credit on the pill. */
+function creditLabel(credit: RaceImageCredit): string {
+  return credit.sourceName
+    ? `Photo: ${credit.author} / ${credit.sourceName}`
+    : `Photo: ${credit.author}, ${credit.licence}`
 }
 
 /**
@@ -105,9 +138,7 @@ export function RacePhotoCredit({
         }
         onClick={() => setPinned(current => !current)}
       >
-        <span className="min-w-0 truncate">
-          Photo: {credit.author}, {credit.licence}
-        </span>
+        <span className="min-w-0 truncate">{creditLabel(credit)}</span>
         <Info aria-hidden="true" className="size-3 shrink-0" />
       </button>
       <div
