@@ -652,7 +652,7 @@ describe("Madring seating map", () => {
     expect(madringSeatingMap.note).toContain(credit)
 
     const line = html.match(
-      /<p class="attribution text-\[11px\]"[^>]*>(.*?)<\/p>/
+      /<p(?=[^>]*class="attribution")(?=[^>]*data-map-credit="openstreetmap")[^>]*>(.*?)<\/p>/
     )?.[1]
     expect(textOf(line ?? "")).toBe(credit)
     expect(line).toContain(`href="${copyright}"`)

@@ -3,7 +3,7 @@ import { locatorLinkClass } from "@/components/maps/locator-frame"
 /** Attribution for map artwork drawn from OpenStreetMap data. */
 export function OpenStreetMapCredit() {
   return (
-    <p className="attribution text-[11px]" data-map-credit="openstreetmap">
+    <p className="attribution" data-map-credit="openstreetmap">
       ©{" "}
       <a
         className={locatorLinkClass}
