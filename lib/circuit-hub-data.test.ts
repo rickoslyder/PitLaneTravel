@@ -1,8 +1,11 @@
+import { existsSync, readFileSync } from "node:fs"
+import path from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { CircuitHubView } from "@/components/circuits/circuit-hub-view"
 import { findCircuitPhoto, type CircuitPhotoSlot } from "@/data/circuit-photos"
+import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
 import type { SelectGrandstand } from "@/db/schema"
 import type { HubCircuit, HubSeries } from "@/lib/circuit-hubs"
 import {
@@ -801,6 +804,94 @@ describe("Mandalika hub photograph", () => {
     )
     expect(photo?.creditHtml).toContain("Box Repsol")
     expect(photo?.creditHtml.split(">CC BY 2.0</a>")).toHaveLength(2)
+  })
+})
+
+describe("Monza hub photograph", () => {
+  const slug = "autodromo-nazionale-monza"
+  const file =
+    "https://commons.wikimedia.org/wiki/File:Autodromo_Nazionale_di_Monza,_first_chicane_-_Flickr_-_crash71100.jpg"
+  const photo = findCircuitPhoto(slug, "photo-hero")
+
+  function webpSize(filePath: string): { width: number; height: number } {
+    const bytes = readFileSync(filePath)
+    expect(bytes.subarray(12, 16).toString("ascii")).toBe("VP8 ")
+    return {
+      width: bytes.readUInt16LE(26) & 0x3fff,
+      height: bytes.readUInt16LE(28) & 0x3fff
+    }
+  }
+
+  it("credits the first-chicane photograph and keeps the other Monza slots", () => {
+    expect(photo?.author).toBe("crash71100")
+    expect(photo?.licence).toBe("CC0")
+    expect(photo?.licenceUrl).toBe(
+      "https://creativecommons.org/publicdomain/zero/1.0/"
+    )
+    expect(photo?.sourcePageUrl).toBe(file)
+    expect(photo?.credit).toBe("Photo: crash71100, CC0, via Wikimedia Commons")
+    expect(photo?.creditHtml).toContain(`href="${file}"`)
+    expect(photo?.creditHtml).toContain(">crash71100</a>")
+    expect(photo?.creditHtml.split(">CC0</a>")).toHaveLength(2)
+    expect(photo?.creditHtml).not.toContain("Variante_bassa")
+    expect(photo?.sizes).toEqual([
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ])
+    expect(findCircuitPhoto(slug, "photo-getting-there")).toMatchObject({
+      author: "DeCampo94",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:S11_monzaFS.jpg"
+    })
+    expect(findCircuitPhoto(slug, "photo-overview")).toMatchObject({
+      author: "Gzzz",
+      sourcePageUrl:
+        "https://commons.wikimedia.org/wiki/File:Race_Club_Italian_Grand_Prix_2026.jpg"
+    })
+    const raceCard = RACE_CARD_PHOTOS.find(
+      entry => entry.src === "/images/race-cards/monza-formula-1.webp"
+    )
+    expect(raceCard).toMatchObject({
+      author: "Eustace Bagge",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Franco_Colapinto_2025_Italian_Grand_Prix_FP3.jpg"
+    })
+  })
+
+  it("shows that credit on the hub and ships the cropped hero sizes", () => {
+    const { hub, html } = render(
+      input({
+        circuit: circuit({
+          name: "Autodromo Nazionale Monza",
+          imageUrl: "/images/race-cards/monza-formula-1.webp"
+        })
+      })
+    )
+    expect(hub.hero.image).toMatchObject({
+      kind: "licensed",
+      src: `/images/circuits/${slug}/photo-hero-1200.webp`,
+      width: 1200,
+      height: 675,
+      alt: "Autodromo Nazionale Monza",
+      author: "crash71100",
+      sourcePageUrl: file
+    })
+    expect(html).toContain("crash71100")
+    expect(html).toContain(file)
+    expect(html).not.toContain("monza-formula-1")
+    expect(html).not.toContain("Variante_bassa")
+    for (const size of photo!.sizes) {
+      const image = path.join(
+        process.cwd(),
+        "public",
+        "images",
+        "circuits",
+        slug,
+        `photo-hero-${size.width}.webp`
+      )
+      expect(existsSync(image)).toBe(true)
+      expect(webpSize(image)).toEqual(size)
+    }
   })
 })
 

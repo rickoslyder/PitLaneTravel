@@ -263,11 +263,12 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 1200, height: 675 },
       { width: 1800, height: 1012 }
     ],
-    author: "Danysan1",
-    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Variante_bassa.jpg",
-    credit: "Photo: Danysan1, CC0, via Wikimedia Commons",
+    author: "crash71100",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Autodromo_Nazionale_di_Monza,_first_chicane_-_Flickr_-_crash71100.jpg",
+    credit: "Photo: crash71100, CC0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Variante_bassa.jpg" target="_blank" rel="noopener noreferrer">Danysan1</a>, via <a href="https://commons.wikimedia.org/wiki/File:Variante_bassa.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Autodromo_Nazionale_di_Monza,_first_chicane_-_Flickr_-_crash71100.jpg" target="_blank" rel="noopener noreferrer">crash71100</a>, via <a href="https://commons.wikimedia.org/wiki/File:Autodromo_Nazionale_di_Monza,_first_chicane_-_Flickr_-_crash71100.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>',
     licence: "CC0",
     licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
   },
