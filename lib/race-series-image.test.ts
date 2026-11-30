@@ -41,12 +41,12 @@ const VENUE_WORDS =
 
 describe("series-aware race photos", () => {
   it("ships licensed photographs from this site", () => {
-    expect(RACE_CARD_PHOTOS).toHaveLength(53)
+    expect(RACE_CARD_PHOTOS).toHaveLength(55)
     expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(112)
     const srcs = new Set(
       RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.imageUrl)
     )
-    expect(srcs.size).toBe(53)
+    expect(srcs.size).toBe(55)
     for (const photo of RACE_CARD_PHOTOS) {
       expect(photo.src.startsWith("/images/race-cards/")).toBe(true)
       expect(photo.src.endsWith(".webp")).toBe(true)
@@ -262,20 +262,20 @@ describe("series-aware race photos", () => {
   })
 
   it("keeps a true description when the photograph is not the card's venue", () => {
-    const austin = raceCardImage({
-      name: "Austin E-Prix 2027",
-      slug: "austin-e-prix-2027-formula-e-2027",
+    const sanya = raceCardImage({
+      name: "Sanya E-Prix 2027",
+      slug: "sanya-e-prix-2027-formula-e-2027",
       series: { slug: "formula-e", short_name: "FE" },
       circuit: {
-        name: "Circuit of The Americas",
+        name: "Sanya Street Circuit",
         image_url: F1_PHOTO
       }
     })
-    expect(austin.src).toBe("/images/race-cards/formula-e-car.webp")
-    expect(austin.alt).toBe("A Formula E car on track")
-    expect(austin.alt).not.toMatch(VENUE_WORDS)
-    expect(austin.credit?.licence).toBe("CC BY-SA 4.0")
-    expect(austin.credit?.licenceUrl).toBe(
+    expect(sanya.src).toBe("/images/race-cards/formula-e-car.webp")
+    expect(sanya.alt).toBe("A Formula E car on track")
+    expect(sanya.alt).not.toMatch(VENUE_WORDS)
+    expect(sanya.credit?.licence).toBe("CC BY-SA 4.0")
+    expect(sanya.credit?.licenceUrl).toBe(
       "https://creativecommons.org/licenses/by-sa/4.0"
     )
 
@@ -311,6 +311,39 @@ describe("series-aware race photos", () => {
     expect(credit).toContain("https://creativecommons.org/licenses/by-sa/4.0")
     expect(credit).toContain("Wikimedia Commons")
     expect(credit).not.toMatch(/\/cursor\/|handoff|series_wrong_circuit/)
+  })
+
+  it("shows credited venue photographs on the Austin and Miami E-Prix cards", () => {
+    const austin = raceCardImage({
+      name: "Austin E-Prix 2027",
+      slug: "austin-e-prix-2027-formula-e-2027",
+      series: { slug: "formula-e", short_name: "FE" },
+      circuit: { name: "Circuit of The Americas", image_url: F1_PHOTO }
+    })
+    expect(austin.src).toBe("/images/race-cards/austin-cota-tower-view.webp")
+    expect(austin.alt).toBe(
+      "Circuit of the Americas seen from the observation tower, with the track winding through Turns 3 to 16 under a clear blue sky."
+    )
+    expect(austin.credit?.author).toBe("pedrik")
+    expect(austin.credit?.licence).toBe("CC BY 2.0")
+
+    const miami = raceCardImage({
+      name: "Miami E-Prix 2027",
+      slug: "miami-e-prix-2027-formula-e-2027",
+      series: { slug: "formula-e", short_name: "FE" },
+      circuit: {
+        name: "Miami International Autodrome",
+        image_url: F1_PHOTO
+      }
+    })
+    expect(miami.src).toBe(
+      "/images/race-cards/miami-hard-rock-stadium-exterior.webp"
+    )
+    expect(miami.alt).toBe(
+      "Hard Rock Stadium in Miami Gardens, the centrepiece of the Miami International Autodrome, seen from its paved forecourt under a cloudy sky."
+    )
+    expect(miami.credit?.author).toBe("Bobak Ha'Eri")
+    expect(miami.credit?.licence).toBe("CC BY 3.0")
   })
 
   it("does not repeat the series when the race name already contains it", () => {
