@@ -3,29 +3,8 @@ import Image from "next/image"
 import Link from "next/link"
 import { PageIntro } from "@/components/design/page-intro"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
-import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
+import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
 import { creditNotesCrop, raceCardPhotoCredit } from "@/lib/race-series-image"
-
-type CreditedPhoto = {
-  src: string
-  alt: string
-  author: string
-  licence: string
-  licenceUrl: string
-  commonsUrl: string
-  sourceName?: string
-  usedOn: readonly { href: string; name: string }[]
-}
-
-const PHOTOS: readonly CreditedPhoto[] = [
-  ...RACE_CARD_PHOTOS.map(photo => ({
-    ...photo,
-    usedOn: photo.races.map(race => ({
-      href: `/races/${race.slug}`,
-      name: race.name
-    }))
-  }))
-]
 
 export const metadata: Metadata = {
   title: "Photograph credits",
@@ -38,10 +17,10 @@ export default function ImageCreditsPage() {
       <PageIntro
         className="py-0"
         title="Photograph credits"
-        lede="These photographs appear on race cards. Each credit names the photographer and the licence, and links to the licence and the file page."
+        lede="These photographs appear on race cards and circuit hubs. Each credit names the photographer and the licence, and links to the licence and the file page."
       />
       <ul className="mt-10 space-y-10">
-        {PHOTOS.map(photo => (
+        {IMAGE_CREDIT_PHOTOS.map(photo => (
           <li key={photo.src}>
             <figure className="space-y-3">
               <div className="relative aspect-[16/9] overflow-hidden rounded-lg">
