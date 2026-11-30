@@ -41,8 +41,40 @@ function clampLines(lines: number): CSSProperties {
 }
 
 /**
+ * The track doodle. It sits in the top row beside the flag, in its own flex
+ * slot, so it can never run over the race name, venue or date below.
+ */
+function FallbackMark() {
+  return (
+    <svg
+      aria-hidden="true"
+      data-race-fallback-mark=""
+      viewBox="0 0 160 96"
+      style={{ display: "block", width: 44, height: "auto", flexShrink: 0 }}
+    >
+      <path
+        d="M24 70c2-28 24-46 52-46h16c18 0 32 12 34 28 2 18-12 32-30 32-12 0-20-6-22-16-2-12 8-20 20-18"
+        fill="none"
+        stroke={RACE_FALLBACK_BRAND}
+        strokeWidth="6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M36 74c18 10 62 12 92-8"
+        fill="none"
+        stroke={RACE_FALLBACK_INK}
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        opacity="0.35"
+      />
+    </svg>
+  )
+}
+
+/**
  * Designed stand-in when a race has no series-correct photo.
- * Paper and red, with the race name, series, country, and date.
+ * Paper and copper, with the race name, series, country, and date.
  * Venue files in track_map_url are dark diagrams, so this draws a line
  * instead of painting those files. The parent's aspect ratio holds the frame.
  */
@@ -84,37 +116,6 @@ export function RaceImageFallback({
       aria-label={label}
       data-race-image-fallback=""
     >
-      {!compact ? (
-        <svg
-          aria-hidden="true"
-          data-race-fallback-mark=""
-          viewBox="0 0 160 96"
-          style={{
-            position: "absolute",
-            right: 12,
-            bottom: 10,
-            width: "34%",
-            height: "auto"
-          }}
-        >
-          <path
-            d="M24 70c2-28 24-46 52-46h16c18 0 32 12 34 28 2 18-12 32-30 32-12 0-20-6-22-16-2-12 8-20 20-18"
-            fill="none"
-            stroke={RACE_FALLBACK_BRAND}
-            strokeWidth="4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M36 74c18 10 62 12 92-8"
-            fill="none"
-            stroke={RACE_FALLBACK_INK}
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            opacity="0.35"
-          />
-        </svg>
-      ) : null}
       <div
         aria-hidden="true"
         data-race-fallback-copy=""
@@ -157,18 +158,28 @@ export function RaceImageFallback({
           ) : (
             <span />
           )}
-          {flag ? (
-            <span
-              data-country-flag=""
-              style={{
-                marginLeft: "auto",
-                fontSize: compact ? 14 : 18,
-                lineHeight: 1
-              }}
-            >
-              {flag}
-            </span>
-          ) : null}
+          <span
+            style={{
+              marginLeft: "auto",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "0.5rem",
+              flexShrink: 0
+            }}
+          >
+            {!compact ? <FallbackMark /> : null}
+            {flag ? (
+              <span
+                data-country-flag=""
+                style={{
+                  fontSize: compact ? 14 : 18,
+                  lineHeight: 1
+                }}
+              >
+                {flag}
+              </span>
+            ) : null}
+          </span>
         </div>
         <div>
           <p
