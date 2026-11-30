@@ -1,0 +1,115 @@
+{
+  "race_slug": "grand-prix-of-indonesia-2026-motogp-2026",
+  "series": "MotoGP",
+  "season": 2026,
+  "round": 17,
+  "circuit_slug": "pertamina-mandalika-international-circuit",
+  "weekend_start": "2026-10-09",
+  "weekend_end": "2026-10-11",
+  "sessions": [
+    {
+      "name": "Free Practice 1",
+      "start_local": "2026-10-09T10:45:00+08:00",
+      "start_utc": "2026-10-09T02:45:00Z",
+      "tz": "Asia/Makassar",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=275ca55d-45d3-440f-ad59-17d6b3e6b2d3&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Practice",
+      "start_local": "2026-10-09T15:35:00+08:00",
+      "start_utc": "2026-10-09T07:35:00Z",
+      "tz": "Asia/Makassar",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=275ca55d-45d3-440f-ad59-17d6b3e6b2d3&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Free Practice 2",
+      "start_local": "2026-10-10T10:10:00+08:00",
+      "start_utc": "2026-10-10T02:10:00Z",
+      "tz": "Asia/Makassar",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=275ca55d-45d3-440f-ad59-17d6b3e6b2d3&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 1",
+      "start_local": "2026-10-10T10:55:00+08:00",
+      "start_utc": "2026-10-10T02:55:00Z",
+      "tz": "Asia/Makassar",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=275ca55d-45d3-440f-ad59-17d6b3e6b2d3&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 2",
+      "start_local": "2026-10-10T11:20:00+08:00",
+      "start_utc": "2026-10-10T03:20:00Z",
+      "tz": "Asia/Makassar",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=275ca55d-45d3-440f-ad59-17d6b3e6b2d3&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Tissot Sprint",
+      "start_local": "2026-10-10T15:00:00+08:00",
+      "start_utc": "2026-10-10T07:00:00Z",
+      "tz": "Asia/Makassar",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=275ca55d-45d3-440f-ad59-17d6b3e6b2d3&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Warm Up",
+      "start_local": "2026-10-11T10:40:00+08:00",
+      "start_utc": "2026-10-11T02:40:00Z",
+      "tz": "Asia/Makassar",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=275ca55d-45d3-440f-ad59-17d6b3e6b2d3&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Grand Prix race",
+      "start_local": "2026-10-11T15:00:00+08:00",
+      "start_utc": "2026-10-11T07:00:00Z",
+      "tz": "Asia/Makassar",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=275ca55d-45d3-440f-ad59-17d6b3e6b2d3&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Marco Bezzecchi",
+        "team": "Aprilia Racing",
+        "time_or_gap": "40'46.582"
+      },
+      {
+        "pos": 2,
+        "driver": "Raul Fernandez",
+        "team": "SuperFile Trackhouse MotoGP Team",
+        "time_or_gap": "+4.260"
+      },
+      {
+        "pos": 3,
+        "driver": "Jorge Martin",
+        "team": "Aprilia Racing",
+        "time_or_gap": "+6.890"
+      }
+    ],
+    "pole": {
+      "driver": "Raul Fernandez",
+      "team": "SuperFile Trackhouse MotoGP Team",
+      "time": "1'28.852",
+      "note": "Pole = Q2 fastest (as printed on the race classification)"
+    },
+    "fastest_lap": {
+      "driver": "Marco Bezzecchi",
+      "team": "Aprilia Racing",
+      "time": "1'29.960",
+      "lap": 19
+    },
+    "classification_url": "https://www.motogp.com/en/gp-results/2026/ina/motogp/rac/classification",
+    "source_url": "https://resources.motogp.com/files/results/2026/INA/MotoGP/RAC/Classification.pdf"
+  },
+  "circuit": {
+    "length_km": 4.301,
+    "laps": 27,
+    "lap_record": {
+      "time": "1'29.960",
+      "holder": "Marco Bezzecchi",
+      "year": 2026,
+      "definition": "MotoGP race lap record (fastest lap set in a MotoGP race), per official circuit information sheet and race classification — new record set in this race"
+    },
+    "source_url": "https://resources.motogp.com/files/results/2026/INA/CircuitInformation.pdf"
+  }
+}

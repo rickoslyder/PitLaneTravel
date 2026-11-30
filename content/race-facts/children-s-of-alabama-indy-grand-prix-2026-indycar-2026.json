@@ -1,0 +1,90 @@
+{
+  "race_slug": "children-s-of-alabama-indy-grand-prix-2026-indycar-2026",
+  "series": "IndyCar",
+  "season": 2026,
+  "round": 4,
+  "circuit_slug": "barber-motorsports-park",
+  "weekend_start": "2026-03-27",
+  "weekend_end": "2026-03-29",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2026-03-27T14:30:00-05:00",
+      "start_utc": "2026-03-27T19:30:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Barber"
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2026-03-28T10:00:00-05:00",
+      "start_utc": "2026-03-28T15:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Barber"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-03-28T13:30:00-05:00",
+      "start_utc": "2026-03-28T18:30:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Barber"
+    },
+    {
+      "name": "Warmup",
+      "start_local": "2026-03-29T09:00:00-05:00",
+      "start_utc": "2026-03-29T14:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Barber"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-03-29T12:00:00-05:00",
+      "start_utc": "2026-03-29T17:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Barber"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Alex Palou",
+        "team": "Chip Ganassi Racing",
+        "time_or_gap": "1:45:57.8223"
+      },
+      {
+        "pos": 2,
+        "driver": "Christian Lundgaard",
+        "team": "Arrow McLaren",
+        "time_or_gap": "+13.2775"
+      },
+      {
+        "pos": 3,
+        "driver": "Graham Rahal",
+        "team": "Rahal Letterman Lanigan Racing",
+        "time_or_gap": "+14.2877"
+      }
+    ],
+    "pole": {
+      "driver": "Alex Palou",
+      "team": "Chip Ganassi Racing",
+      "time": "1:06.2341",
+      "session": "Qualifying - Firestone Fast 6"
+    },
+    "fastest_lap": {
+      "driver": "Christian Lundgaard",
+      "team": "Arrow McLaren",
+      "time": "1:08.6127"
+    },
+    "laps_completed": 90,
+    "classification_url": "https://www.indycar.com/results/ntt-indycar-series/2026/childrens-of-alabama-indy-grand-prix/race",
+    "source_url": "https://www.indycar.com/results/ntt-indycar-series/2026/childrens-of-alabama-indy-grand-prix/race"
+  },
+  "circuit": {
+    "length_km": 3.701,
+    "length_mi": 2.3,
+    "laps": 90,
+    "lap_record": null,
+    "source_url": "https://www.indycar.com/Schedule/2026/Barber"
+  }
+}

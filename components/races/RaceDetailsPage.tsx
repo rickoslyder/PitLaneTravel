@@ -54,6 +54,9 @@ import {
   type RaceScheduleSession
 } from "@/components/races/tabs/race-tab-visibility"
 import { raceInfoTabHasData } from "@/components/races/tabs/RaceInfoTab"
+import { RaceSessionTable } from "@/components/races/tabs/RaceSessionTable"
+import type { CircuitTravelContent } from "@/lib/circuit-travel-content"
+import type { RaceFacts } from "@/lib/race-facts"
 import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
 import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { FanTipsSection } from "@/components/races/fan-tips/fan-tips-section"
@@ -124,6 +127,9 @@ interface RaceDetailsPageProps {
   scheduleSessions?: RaceScheduleSession[]
   /** Published review count. The Reviews tab is hidden unless this is greater than 0. */
   reviewCount?: number
+  travelContent?: CircuitTravelContent | null
+  hubHasTravel?: boolean
+  raceFacts?: RaceFacts | null
   /** Next edition, circuit hub, or series calendar for a finished race. */
   finishedRaceFollowOn?: FinishedRaceFollowOn | null
 }
@@ -171,6 +177,9 @@ export function RaceDetailsPage({
   showHero = true,
   scheduleSessions,
   reviewCount = 0,
+  travelContent = null,
+  hubHasTravel = false,
+  raceFacts = null,
   finishedRaceFollowOn
 }: RaceDetailsPageProps) {
   const searchParams = useSearchParams()
@@ -183,7 +192,11 @@ export function RaceDetailsPage({
     season: race.season,
     seriesSlug: race.series?.slug
   })
-  const infoHasData = raceInfoTabHasData(race, history)
+  const infoHasData = raceInfoTabHasData(race, history, {
+    travelContent,
+    hubHasTravel,
+    raceFacts
+  })
   const tabVisibility = {
     scheduleSessions,
     itineraryItems: race.circuit?.local_attractions,
@@ -597,7 +610,13 @@ export function RaceDetailsPage({
             <ErrorBoundary>
               {activeTab === "info" && (
                 <TabsContent value="info" className="mt-4">
-                  <RaceInfoTab race={race} history={history} />
+                  <RaceInfoTab
+                    race={race}
+                    history={history}
+                    travelContent={travelContent}
+                    hubHasTravel={hubHasTravel}
+                    raceFacts={raceFacts}
+                  />
                 </TabsContent>
               )}
               {activeTab === "tickets" && (
@@ -632,7 +651,13 @@ export function RaceDetailsPage({
               )}
               {activeTab === "schedule" && (
                 <TabsContent value="schedule" className="mt-4">
-                  <WeatherAndSchedule race={race} />
+                  <div className="space-y-6">
+                    <RaceSessionTable sessions={raceFacts?.sessions ?? []} />
+                    <WeatherAndSchedule
+                      race={race}
+                      showGenericSchedule={false}
+                    />
+                  </div>
                 </TabsContent>
               )}
               {activeTab === "reviews" && (

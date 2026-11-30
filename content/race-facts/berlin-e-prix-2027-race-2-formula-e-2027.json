@@ -1,0 +1,26 @@
+{
+  "race_slug": "berlin-e-prix-2027-race-2-formula-e-2027",
+  "series": "Formula E",
+  "season": "2027 (Season 13)",
+  "round": 11,
+  "circuit_slug": "tempelhof-airport-street-circuit",
+  "weekend_start": "2027-05-09",
+  "weekend_end": "2027-05-09",
+  "sessions": [],
+  "results": {
+    "status": "n/a",
+    "note": "Future race; no results yet.",
+    "podium": [],
+    "pole": null,
+    "fastest_lap": null,
+    "classification_url": null,
+    "source_url": "https://www.fiaformulae.com/en/calendar"
+  },
+  "circuit": {
+    "length_km": 2.374,
+    "laps": null,
+    "lap_record": null,
+    "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix",
+    "note": "Length is from the 2025-26 event; the 2027 layout may change (new GEN4 car era)."
+  }
+}

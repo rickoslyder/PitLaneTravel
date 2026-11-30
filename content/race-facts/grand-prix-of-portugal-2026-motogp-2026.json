@@ -1,0 +1,115 @@
+{
+  "race_slug": "grand-prix-of-portugal-2026-motogp-2026",
+  "series": "MotoGP",
+  "season": 2026,
+  "round": 21,
+  "circuit_slug": "autodromo-internacional-do-algarve",
+  "weekend_start": "2026-11-20",
+  "weekend_end": "2026-11-22",
+  "sessions": [
+    {
+      "name": "Free Practice 1",
+      "start_local": "2026-11-20T10:45:00+00:00",
+      "start_utc": "2026-11-20T10:45:00Z",
+      "tz": "Europe/Lisbon",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=4b3882a8-24b2-4321-aa12-d1847c989438&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Practice",
+      "start_local": "2026-11-20T15:00:00+00:00",
+      "start_utc": "2026-11-20T15:00:00Z",
+      "tz": "Europe/Lisbon",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=4b3882a8-24b2-4321-aa12-d1847c989438&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Free Practice 2",
+      "start_local": "2026-11-21T10:10:00+00:00",
+      "start_utc": "2026-11-21T10:10:00Z",
+      "tz": "Europe/Lisbon",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=4b3882a8-24b2-4321-aa12-d1847c989438&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 1",
+      "start_local": "2026-11-21T10:50:00+00:00",
+      "start_utc": "2026-11-21T10:50:00Z",
+      "tz": "Europe/Lisbon",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=4b3882a8-24b2-4321-aa12-d1847c989438&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 2",
+      "start_local": "2026-11-21T11:20:00+00:00",
+      "start_utc": "2026-11-21T11:20:00Z",
+      "tz": "Europe/Lisbon",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=4b3882a8-24b2-4321-aa12-d1847c989438&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Tissot Sprint",
+      "start_local": "2026-11-21T14:30:00+00:00",
+      "start_utc": "2026-11-21T14:30:00Z",
+      "tz": "Europe/Lisbon",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=4b3882a8-24b2-4321-aa12-d1847c989438&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Warm Up",
+      "start_local": "2026-11-22T09:00:00+00:00",
+      "start_utc": "2026-11-22T09:00:00Z",
+      "tz": "Europe/Lisbon",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=4b3882a8-24b2-4321-aa12-d1847c989438&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Grand Prix race",
+      "start_local": "2026-11-22T13:00:00+00:00",
+      "start_utc": "2026-11-22T13:00:00Z",
+      "tz": "Europe/Lisbon",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=4b3882a8-24b2-4321-aa12-d1847c989438&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Marco Bezzecchi",
+        "team": "Aprilia Racing",
+        "time_or_gap": "41'30.802"
+      },
+      {
+        "pos": 2,
+        "driver": "Jorge Martin",
+        "team": "Aprilia Racing",
+        "time_or_gap": "+3.845"
+      },
+      {
+        "pos": 3,
+        "driver": "Raul Fernandez",
+        "team": "SuperFile Trackhouse MotoGP Team",
+        "time_or_gap": "+5.711"
+      }
+    ],
+    "pole": {
+      "driver": "Marco Bezzecchi",
+      "team": "Aprilia Racing",
+      "time": "1'37.201",
+      "note": "Pole = Q2 fastest (as printed on the race classification)"
+    },
+    "fastest_lap": {
+      "driver": "Marco Bezzecchi",
+      "team": "Aprilia Racing",
+      "time": "1'39.121",
+      "lap": 15
+    },
+    "classification_url": "https://www.motogp.com/en/gp-results/2026/por/motogp/rac/classification",
+    "source_url": "https://resources.motogp.com/files/results/2026/POR/MotoGP/RAC/Classification.pdf"
+  },
+  "circuit": {
+    "length_km": 4.592,
+    "laps": 25,
+    "lap_record": {
+      "time": "1'38.237",
+      "holder": "Pedro Acosta",
+      "year": 2025,
+      "definition": "MotoGP race lap record (fastest lap set in a MotoGP race), per official circuit information sheet and race classification"
+    },
+    "source_url": "https://resources.motogp.com/files/results/2026/POR/CircuitInformation.pdf"
+  }
+}
