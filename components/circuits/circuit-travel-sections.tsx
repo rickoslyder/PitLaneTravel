@@ -340,9 +340,7 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
       })}
       {hub.leaving &&
       !travel.sections.some(
-        section =>
-          section.id === "getting-around-on-race-weekend" ||
-          section.id === "getting-around"
+        section => section.id === "getting-around-on-race-weekend"
       ) ? (
         <section
           aria-labelledby="leaving"
