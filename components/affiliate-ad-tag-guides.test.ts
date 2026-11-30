@@ -18,11 +18,13 @@ describe("Ad tag on guide affiliate links", () => {
       })
     )
     expect(html).toMatch(
-      /href="https:\/\/omio\.sjv\.io\/jR09OP"[^>]*>Omio<\/a> <span[^>]*aria-label="Advertisement"[^>]*>Ad<\/span>/
+      /href="https:\/\/omio\.sjv\.io\/jR09OP"[^>]*>Omio<\/a> <span[^>]*data-affiliate-ad[^>]*>Ad<span[^>]*> \(affiliate link\)<\/span><\/span>/
     )
-    expect(html).not.toContain("(affiliate)")
-    expect(html).not.toContain("sr-only")
-    expect(html.match(/>Ad<\/span>/g)?.length).toBe(1)
+    expect(html).not.toContain("(affiliate).")
+    expect(html).toContain("sr-only")
+    expect(html).toContain(" (affiliate link)")
+    expect(html).toContain("whitespace-nowrap")
+    expect(html.match(/data-affiliate-ad/g)?.length).toBe(1)
     expect(html).not.toContain("/go/")
   })
 

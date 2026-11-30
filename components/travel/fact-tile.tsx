@@ -24,7 +24,7 @@ export function FactTile({
         {pending ? (
           <span className="text-muted-foreground inline-flex items-center gap-1 font-normal">
             <Hourglass
-              className="text-copper-700 size-3.5 shrink-0"
+              className="text-brand-text size-3.5 shrink-0"
               aria-hidden="true"
             />
             {pendingLabel}

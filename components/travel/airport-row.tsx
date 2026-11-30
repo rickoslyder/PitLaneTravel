@@ -1,5 +1,8 @@
 import type { TravelHubAirportFact } from "@/lib/travel-hub-circuits"
-import { formatTravelDistance } from "@/lib/brand-format"
+import {
+  formatTravelDistance,
+  sentenceCaseTravelNote
+} from "@/lib/brand-format"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
 import { Hourglass } from "lucide-react"
 
@@ -9,7 +12,7 @@ export function AirportRow({ airport }: { airport: TravelHubAirportFact }) {
     airport.note &&
     airport.note !== airport.transferTime &&
     airport.note !== airport.distance
-      ? airport.note.replace(/^and\s+/i, "")
+      ? sentenceCaseTravelNote(airport.note)
       : null
   const detail = [
     airport.distance ? formatTravelDistance(airport.distance) : null,
@@ -98,7 +101,7 @@ export function AirportList({
       ) : null}
       {!hasTime ? (
         <p className="text-muted-foreground text-small mt-2 inline-flex items-center gap-1.5 leading-5">
-          <Hourglass className="text-copper-700 size-3.5" aria-hidden="true" />
+          <Hourglass className="text-brand-text size-3.5" aria-hidden="true" />
           {TRAVEL_HUB_UI.journeyTimesPending}
         </p>
       ) : null}

@@ -128,7 +128,7 @@ function SpriteLocator({
             cx={pin.x}
             cy={pin.y}
             r={Math.max(3, view.w / 36)}
-            className="fill-copper-700"
+            className="fill-brand-text"
           />
           {pinLabel ? (
             <text

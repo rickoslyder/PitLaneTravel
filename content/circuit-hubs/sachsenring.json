@@ -12,7 +12,7 @@
         "name": "Leipzig/Halle",
         "code": "LEJ",
         "distance": "about 150 km",
-        "note": "by the recommended route: the A14 towards Dresden to the Nossen junction, then the A4 towards Eisenach. Hire a car, or take the train to Hohenstein-Ernstthal.",
+        "note": "By the recommended route: the A14 towards Dresden to the Nossen junction, then the A4 towards Eisenach. Hire a car, or take the train to Hohenstein-Ernstthal.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
@@ -28,7 +28,7 @@
         "name": "Prague Václav Havel",
         "code": "PRG",
         "distance": null,
-        "note": "by hire car.",
+        "note": "By hire car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       }
@@ -75,7 +75,7 @@
             },
             {
               "label": "Prague Václav Havel (PRG)",
-              "text": "by hire car."
+              "text": "By hire car."
             }
           ],
           "body": null,

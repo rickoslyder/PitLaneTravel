@@ -26,7 +26,7 @@
         "name": "Appleton International",
         "code": "ATW",
         "distance": null,
-        "note": "by hire car. The track says it's within about 45 minutes by road.",
+        "note": "By hire car. The track says it's within about 45 minutes by road.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       },
@@ -81,7 +81,7 @@
             },
             {
               "label": "Appleton International (ATW)",
-              "text": "by hire car. The track says it's within about 45 minutes by road."
+              "text": "By hire car. The track says it's within about 45 minutes by road."
             },
             {
               "label": "Sheboygan County Memorial (SBM)",

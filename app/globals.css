@@ -61,6 +61,7 @@ Global styles for the app.
     /* Copper is the brand colour: primary buttons and key accents only.
        --brand on paper is text-safe (5.5:1); white on it is 5.83:1. */
     --brand: #8b5a2e;
+    --brand-text: #8b5a2e;
     --brand-foreground: #ffffff;
     --brand-hover: #6f4522;
     --brand-pressed: #4a2f17;
@@ -115,6 +116,7 @@ Global styles for the app.
     --chart-5: 30 8% 24%;
     /* Light copper with ink text on the dark ground. */
     --brand: #d9a273;
+    --brand-text: #d9a273;
     --brand-foreground: #1c1916;
     --brand-hover: #c9905f;
     --brand-pressed: #f5e9dc;

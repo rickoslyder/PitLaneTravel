@@ -59,9 +59,23 @@ export function pinsForCircuits(
 
 export function separatePins<T extends { x: number; y: number }>(
   pins: readonly T[],
-  minDist = 16
+  minDist = 16,
+  options: { maxOffset?: number } = {}
 ): T[] {
+  const origin = pins.map(pin => ({ x: pin.x, y: pin.y }))
   const out = pins.map(pin => ({ ...pin }))
+  const maxOffset = options.maxOffset
+  const clamp = () => {
+    if (maxOffset == null) return
+    for (let i = 0; i < out.length; i += 1) {
+      const dx = out[i].x - origin[i].x
+      const dy = out[i].y - origin[i].y
+      const dist = Math.hypot(dx, dy)
+      if (dist <= maxOffset || dist === 0) continue
+      out[i].x = origin[i].x + (dx / dist) * maxOffset
+      out[i].y = origin[i].y + (dy / dist) * maxOffset
+    }
+  }
   for (let pass = 0; pass < 10; pass += 1) {
     for (let i = 0; i < out.length; i += 1) {
       for (let j = i + 1; j < out.length; j += 1) {
@@ -78,6 +92,7 @@ export function separatePins<T extends { x: number; y: number }>(
         out[j].y += uy * push
       }
     }
+    clamp()
   }
   return out
 }

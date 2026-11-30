@@ -21,7 +21,7 @@
         "name": "Vienna International Airport",
         "code": "VIE",
         "distance": "203 km",
-        "note": "by hire car.",
+        "note": "By hire car.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
       }

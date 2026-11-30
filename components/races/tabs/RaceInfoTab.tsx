@@ -38,7 +38,8 @@ import { raceKeyFacts } from "@/lib/race-key-facts"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
 import {
   formatTravelDistance,
-  formatTravelMapDistance
+  formatTravelMapDistance,
+  formatUkDatesInText
 } from "@/lib/brand-format"
 import { cn } from "@/lib/utils"
 import "@/styles/prose.css"
@@ -134,7 +135,7 @@ function GlanceTile({
     <div className="border-border bg-card rounded-lg border p-3">
       <dt className="text-muted-foreground text-small flex items-center gap-1.5 font-semibold uppercase tracking-wider">
         <Icon
-          className="text-copper-700 size-3.5 shrink-0"
+          className="text-brand-text size-3.5 shrink-0"
           aria-hidden="true"
         />
         {label}
@@ -149,7 +150,7 @@ function GlanceTile({
 
 function OfficialLink({ link }: { link: RaceInfoFillLink }) {
   const className =
-    "text-copper-700 hover:text-copper-900 font-medium underline underline-offset-2"
+    "text-brand-text hover:text-brand-hover font-medium underline underline-offset-2"
   if (link.external) {
     return (
       <a
@@ -272,7 +273,7 @@ function InfoFactCard({ card }: { card: RaceInfoFillCard }) {
         <p className="text-small mt-2">
           <a
             href={card.href}
-            className="text-copper-700 underline underline-offset-2"
+            className="text-brand-text underline underline-offset-2"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -329,7 +330,7 @@ function SessionsTable({ section }: { section: RaceInfoFillSection }) {
                 {session.sourceUrl?.startsWith("https://") ? (
                   <a
                     href={session.sourceUrl}
-                    className="text-copper-700 underline underline-offset-2"
+                    className="text-brand-text underline underline-offset-2"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
@@ -606,7 +607,7 @@ function GlanceGrid({
             {" · "}
             <a
               href={facts.ticket.sellerUrl}
-              className="text-copper-700 underline underline-offset-2"
+              className="text-brand-text underline underline-offset-2"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -630,7 +631,9 @@ function GlanceGrid({
               : nearest.title
             : nearest.label
         }
-        detail={nearest.value}
+        detail={
+          nearest.value ? formatTravelDistance(nearest.value) : nearest.value
+        }
         icon={Plane}
       />
     )
@@ -654,17 +657,21 @@ export function RaceInfoTab({
   raceFacts
 }: RaceInfoTabProps) {
   const baseDescription = race.description?.trim()
-  const description = withGreatBritainEPrixAlias(race.slug, baseDescription)
+  const description =
+    formatUkDatesInText(
+      withGreatBritainEPrixAlias(race.slug, baseDescription) ?? ""
+    ) || null
   const showCircuit =
     trackOverviewHasData(race.circuit?.details) || lapRecordHasData(race)
   const trackMapUrl = race.circuit?.track_map_url
-  const { fill } = raceInfoContent(race, history, {
+  const { fill: rawFill } = raceInfoContent(race, history, {
     sessions,
     result,
     travelContent,
     hubHasTravel,
     raceFacts
   })
+  const fill = formatRaceInfoFillDates(rawFill)
   const fillById = (id: RaceInfoFillSection["id"]) =>
     fill.sections.find(section => section.id === id)
 
@@ -804,4 +811,32 @@ export function RaceInfoTab({
       </div>
     </div>
   )
+}
+
+function formatRaceInfoFillDates(fill: RaceInfoFill): RaceInfoFill {
+  const text = (value: string) => formatUkDatesInText(value)
+  return {
+    sections: fill.sections.map(section => ({
+      ...section,
+      title: text(section.title),
+      paragraphs: section.paragraphs.map(text),
+      facts: section.facts.map(fact => ({
+        ...fact,
+        term: text(fact.term),
+        text: text(fact.text)
+      })),
+      cards: section.cards.map(card => ({
+        ...card,
+        label: text(card.label),
+        title: card.title ? text(card.title) : card.title,
+        value: card.value ? text(card.value) : card.value,
+        detail: card.detail ? text(card.detail) : card.detail
+      })),
+      sessions: section.sessions.map(session => ({
+        ...session,
+        name: text(session.name),
+        time: text(session.time)
+      }))
+    }))
+  }
 }

@@ -26,7 +26,7 @@ export function TipSteps({
             key={`${step.title ?? step.text}-${index}`}
             className="bg-card border-border w-[min(16.5rem,80vw)] shrink-0 snap-start rounded-lg border p-4 sm:w-auto"
           >
-            <p className="text-copper-700 text-small font-semibold uppercase tracking-wider">
+            <p className="text-brand-text text-small font-semibold uppercase tracking-wider">
               {TRAVEL_HUB_UI.stepLabel(index + 1)}
             </p>
             <h3 className="text-lead mt-2 font-semibold leading-snug">

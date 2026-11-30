@@ -25,16 +25,18 @@ function PinMapSvg({
   label: string
   onSelectCircuit?: (slug: string) => void
 }) {
-  const pins = separatePins(
-    pinsForCircuits(
-      map,
-      circuits.map(circuit => ({
-        slug: circuit.slug,
-        latitude: circuit.latitude,
-        longitude: circuit.longitude
-      }))
-    )
+  const rawPins = pinsForCircuits(
+    map,
+    circuits.map(circuit => ({
+      slug: circuit.slug,
+      latitude: circuit.latitude,
+      longitude: circuit.longitude
+    }))
   )
+  // The world map is too tight for repulsion: a 16-unit nudge walks whole
+  // clusters into a false lattice. Keep geographic positions there.
+  const pins =
+    map === WORLD_MAP ? rawPins : separatePins(rawPins, 16, { maxOffset: 10 })
   const bySlug = new Map(circuits.map(circuit => [circuit.slug, circuit]))
 
   return (
@@ -44,6 +46,14 @@ function PinMapSvg({
       role="group"
       aria-label={label}
     >
+      <style>
+        {`
+          .travel-hub-pin { r: 8; }
+          @media (max-width: 1023px) {
+            .travel-hub-pin { r: 22; }
+          }
+        `}
+      </style>
       <rect width={map.w} height={map.h} className="fill-muted" />
       <path
         d={map.d}
@@ -75,14 +85,19 @@ function PinMapSvg({
           >
             <title>{circuit.name}</title>
             {circuit.hasNotes ? (
-              <circle cx={pin.x} cy={pin.y} r="5" className="fill-copper-700" />
+              <circle
+                cx={pin.x}
+                cy={pin.y}
+                r="8"
+                className="travel-hub-pin fill-brand-text"
+              />
             ) : (
               <circle
                 cx={pin.x}
                 cy={pin.y}
-                r="5"
-                className="fill-card stroke-copper-700"
-                strokeWidth="2"
+                r="8"
+                className="travel-hub-pin fill-card stroke-brand-text"
+                strokeWidth="2.5"
               />
             )}
           </a>
@@ -204,7 +219,7 @@ export function PinMaps({
                     aria-hidden="true"
                   >
                     <span
-                      className="bg-copper-700 block h-full rounded-full"
+                      className="bg-brand-text block h-full rounded-full"
                       style={{ width: `${width}%` }}
                     />
                   </span>

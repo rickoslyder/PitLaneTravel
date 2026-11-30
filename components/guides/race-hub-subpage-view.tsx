@@ -5,7 +5,7 @@ import { AtAGlanceTable } from "@/components/guides/at-a-glance-table"
 import { GuideVideoSlot } from "@/components/guides/guide-video-slot"
 import { AffiliateDisclosure } from "@/components/partners/affiliate-disclosure"
 import { FanReportBlock } from "@/components/fan-reports/fan-report-block"
-import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
+import { AffiliateAdTag, AffiliateAdWrap } from "@/components/affiliate-ad-tag"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -121,14 +121,16 @@ export function RaceHubSubpageView({
             <ul className="mt-3 space-y-2 text-sm">
               {(page.affiliateLinks ?? []).map((link, index) => (
                 <li key={link.href}>
-                  <a
-                    href={link.href}
-                    rel={AFFILIATE_LINK_REL}
-                    aria-describedby={`affiliate-ad-${page.slug}-${index}`}
-                  >
-                    {link.label}
-                  </a>{" "}
-                  <AffiliateAdTag id={`affiliate-ad-${page.slug}-${index}`} />
+                  <AffiliateAdWrap>
+                    <a
+                      href={link.href}
+                      rel={AFFILIATE_LINK_REL}
+                      aria-describedby={`affiliate-ad-${page.slug}-${index}`}
+                    >
+                      {link.label}
+                    </a>{" "}
+                    <AffiliateAdTag id={`affiliate-ad-${page.slug}-${index}`} />
+                  </AffiliateAdWrap>
                 </li>
               ))}
             </ul>

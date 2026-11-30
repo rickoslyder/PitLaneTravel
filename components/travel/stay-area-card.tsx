@@ -1,4 +1,8 @@
 import type { TravelHubStayFact } from "@/lib/travel-hub-circuits"
+import {
+  formatTravelDistance,
+  sentenceCaseTravelNote
+} from "@/lib/brand-format"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
 
 export function StayAreaCard({ area }: { area: TravelHubStayFact }) {
@@ -7,7 +11,7 @@ export function StayAreaCard({ area }: { area: TravelHubStayFact }) {
       <p className="text-small font-semibold leading-5">{area.name}</p>
       {area.summary ? (
         <p className="text-muted-foreground text-small mt-1 leading-5">
-          {area.summary}
+          {sentenceCaseTravelNote(formatTravelDistance(area.summary, "long"))}
         </p>
       ) : null}
       {area.href ? (

@@ -77,4 +77,30 @@ describe("withMiles", () => {
     expect(withMiles("top speed 340 km/h")).toBe("top speed 340 km/h")
     expect(withMiles("29 km (18 mi)")).toBe("29 km (18 mi)")
   })
+
+  it("does not double-convert miles-first rows such as Barber and Laguna Seca", () => {
+    expect(
+      withMiles(
+        "about 14 miles (23 km) from the circuit. Hire a car, or take a taxi or rideshare."
+      )
+    ).toBe(
+      "about 14 miles (23 km) from the circuit. Hire a car, or take a taxi or rideshare."
+    )
+    expect(
+      withMiles(
+        "7 miles (11 km) from the track. Hire a car, or take a taxi or rideshare."
+      )
+    ).toBe(
+      "7 miles (11 km) from the track. Hire a car, or take a taxi or rideshare."
+    )
+    expect(withMiles("75 miles (121 km) from the track, by hire car.")).toBe(
+      "75 miles (121 km) from the track, by hire car."
+    )
+    expect(withMiles("106 miles (171 km) from the track, by hire car.")).toBe(
+      "106 miles (171 km) from the track, by hire car."
+    )
+    expect(withMiles("107 miles (172 km) from the track, by hire car.")).toBe(
+      "107 miles (172 km) from the track, by hire car."
+    )
+  })
 })

@@ -23,7 +23,7 @@
     "stayAreas": [
       {
         "name": "Hayden Island and Jantzen Beach",
-        "summary": "the official partner hotel, the Holiday Inn Portland-Columbia Riverfront, is about 2 miles (3 km) from the track."
+        "summary": "the official partner hotel, the Holiday Inn Portland-Columbia Riverfront, is about 3 km (2 mi) from the track."
       },
       {
         "name": "Downtown Portland",
@@ -114,7 +114,7 @@
         {
           "id": "hayden-island-and-jantzen-beach",
           "title": "Hayden Island and Jantzen Beach",
-          "body": "the official partner hotel, the Holiday Inn Portland-Columbia Riverfront, is about 2 miles (3 km) from the track."
+          "body": "the official partner hotel, the Holiday Inn Portland-Columbia Riverfront, is about 3 km (2 mi) from the track."
         },
         {
           "id": "downtown-portland",

@@ -135,6 +135,7 @@
     "zustand": "^5.0.2"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "1.62.1",
     "@swc-node/register": "^1.10.9",
     "@tailwindcss/typography": "^0.5.15",

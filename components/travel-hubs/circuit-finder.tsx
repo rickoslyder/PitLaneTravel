@@ -264,9 +264,9 @@ export function CircuitFinder({
       >
         <div
           ref={toolbarRef}
-          className="bg-card/95 max-lg:-mx-gutter max-lg:border-border max-lg:px-gutter sticky top-[var(--site-header-height)] z-20 border-y py-2 backdrop-blur lg:static lg:border-0 lg:bg-transparent lg:px-0 lg:py-2 lg:backdrop-blur-none"
+          className="bg-card/95 max-lg:-mx-gutter max-lg:border-border max-lg:px-gutter sticky top-[var(--site-header-height)] z-20 border-y py-2 backdrop-blur lg:static lg:flex lg:flex-nowrap lg:items-center lg:gap-3 lg:border-0 lg:bg-transparent lg:px-0 lg:py-2 lg:backdrop-blur-none"
         >
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 lg:w-56 lg:shrink-0 xl:w-64">
             <div className="relative min-w-0 flex-1">
               <Search
                 className="text-muted-foreground pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2"
@@ -356,127 +356,127 @@ export function CircuitFinder({
               {TRAVEL_HUB_UI.filtersButton(filterCount)}
             </button>
           </div>
-        </div>
-        <div
-          id="circuit-filters"
-          className={cn(
-            "max-lg:bg-card max-lg:-mx-gutter max-lg:border-border max-lg:px-gutter space-y-3 pb-3 max-lg:border-b lg:flex lg:flex-nowrap lg:items-center lg:gap-3 lg:space-y-0 lg:pb-2",
-            !filtersOpen && "max-lg:hidden"
-          )}
-        >
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-2">
-            <div className="flex flex-wrap items-center gap-2">
-              <label className="sr-only" htmlFor="region-filter">
-                {TRAVEL_HUB_UI.allRegions}
-              </label>
-              <select
-                id="region-filter"
-                value={region}
-                onChange={event => setRegion(event.target.value)}
-                className="border-input bg-background text-small focus-visible:ring-foreground h-11 rounded-md border px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 lg:h-9"
-              >
-                <option value="all">{TRAVEL_HUB_UI.allRegions}</option>
-                {TRAVEL_HUB_REGIONS.map(item => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
-              <label className="text-small inline-flex shrink-0 items-center gap-2 font-medium">
-                <input
-                  type="checkbox"
-                  className="accent-copper-700 size-4"
-                  checked={notesOnly}
-                  onChange={event => setNotesOnly(event.target.checked)}
-                />
-                {TRAVEL_HUB_UI.withTravelNotes}
-              </label>
-              <div className="border-border bg-card ml-auto flex rounded-md border lg:ml-0">
-                <button
-                  type="button"
-                  aria-pressed={view === "cards"}
-                  onClick={() => setView("cards")}
-                  className={cn(
-                    "text-small focus-visible:ring-foreground inline-flex h-11 items-center gap-1.5 px-3 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 lg:h-9",
-                    view === "cards" && "bg-muted"
-                  )}
+          <div
+            id="circuit-filters"
+            className={cn(
+              "max-lg:bg-card max-lg:-mx-gutter max-lg:border-border max-lg:px-gutter space-y-3 pb-3 max-lg:border-b lg:flex lg:min-w-0 lg:flex-1 lg:flex-nowrap lg:items-center lg:gap-2 lg:space-y-0 lg:pb-0",
+              !filtersOpen && "max-lg:hidden"
+            )}
+          >
+            <div className="flex flex-col gap-3 lg:shrink-0 lg:flex-row lg:items-center lg:gap-2">
+              <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
+                <label className="sr-only" htmlFor="region-filter">
+                  {TRAVEL_HUB_UI.allRegions}
+                </label>
+                <select
+                  id="region-filter"
+                  value={region}
+                  onChange={event => setRegion(event.target.value)}
+                  className="border-input bg-background text-small focus-visible:ring-foreground h-11 rounded-md border px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 lg:h-9"
                 >
-                  <LayoutGrid className="size-4" aria-hidden="true" />
-                  Cards
-                </button>
-                <button
-                  type="button"
-                  aria-pressed={view === "table"}
-                  onClick={() => setView("table")}
-                  className={cn(
-                    "text-small focus-visible:ring-foreground inline-flex h-11 items-center gap-1.5 px-3 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 lg:h-9",
-                    view === "table" && "bg-muted"
-                  )}
-                >
-                  <List className="size-4" aria-hidden="true" />
-                  Table
-                </button>
+                  <option value="all">{TRAVEL_HUB_UI.allRegions}</option>
+                  {TRAVEL_HUB_REGIONS.map(item => (
+                    <option key={item} value={item}>
+                      {item}
+                    </option>
+                  ))}
+                </select>
+                <label className="text-small inline-flex shrink-0 items-center gap-2 font-medium">
+                  <input
+                    type="checkbox"
+                    className="accent-brand-text size-4"
+                    checked={notesOnly}
+                    onChange={event => setNotesOnly(event.target.checked)}
+                  />
+                  {TRAVEL_HUB_UI.withTravelNotes}
+                </label>
+                <div className="border-border bg-card ml-auto flex rounded-md border lg:ml-0">
+                  <button
+                    type="button"
+                    aria-pressed={view === "cards"}
+                    onClick={() => setView("cards")}
+                    className={cn(
+                      "text-small focus-visible:ring-foreground inline-flex h-11 items-center gap-1.5 px-3 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 lg:h-9",
+                      view === "cards" && "bg-muted"
+                    )}
+                  >
+                    <LayoutGrid className="size-4" aria-hidden="true" />
+                    Cards
+                  </button>
+                  <button
+                    type="button"
+                    aria-pressed={view === "table"}
+                    onClick={() => setView("table")}
+                    className={cn(
+                      "text-small focus-visible:ring-foreground inline-flex h-11 items-center gap-1.5 px-3 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 lg:h-9",
+                      view === "table" && "bg-muted"
+                    )}
+                  >
+                    <List className="size-4" aria-hidden="true" />
+                    Table
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-          <div
-            className="flex flex-wrap gap-2 lg:min-w-0 lg:flex-1 lg:flex-nowrap lg:overflow-x-auto"
-            role="group"
-            aria-label={TRAVEL_HUB_UI.allSeries}
-          >
-            <button
-              type="button"
-              id="all-series"
-              aria-pressed={series === "all"}
-              onClick={() => setSeries("all")}
-              className={cn(
-                "text-small ring-border focus-visible:ring-foreground rounded-full px-3 py-1 font-medium ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
-                series === "all" &&
-                  "bg-foreground text-background ring-foreground"
-              )}
+            <div
+              className="flex min-w-0 flex-nowrap gap-2 overflow-x-auto [scrollbar-width:thin] max-lg:flex-wrap lg:flex-1"
+              role="group"
+              aria-label={TRAVEL_HUB_UI.allSeries}
             >
-              {TRAVEL_HUB_UI.allSeries}
-            </button>
-            {TRAVEL_HUB_SERIES.map(item => (
               <button
-                key={item.slug}
                 type="button"
-                id={item.id}
-                aria-pressed={series === item.slug}
-                onClick={() =>
-                  setSeries(current =>
-                    current === item.slug ? "all" : item.slug
-                  )
-                }
+                id="all-series"
+                aria-pressed={series === "all"}
+                onClick={() => setSeries("all")}
                 className={cn(
-                  "text-small ring-border focus-visible:ring-foreground rounded-full px-3 py-1 font-medium ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
-                  series === item.slug &&
+                  "text-small ring-border focus-visible:ring-foreground shrink-0 rounded-full px-3 py-1 font-medium ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+                  series === "all" &&
                     "bg-foreground text-background ring-foreground"
                 )}
               >
-                {item.label}
+                {TRAVEL_HUB_UI.allSeries}
               </button>
-            ))}
-          </div>
-          <div className="flex flex-wrap items-center gap-3 lg:shrink-0">
-            <p
-              role="status"
-              aria-live="polite"
-              className="text-small font-medium"
-            >
-              {TRAVEL_HUB_UI.showingCount(filtered.length, circuits.length)}
-              {" · "}
-              {TRAVEL_HUB_UI.notesCount(notesReady, circuits.length)}
-            </p>
-            {filtersActive ? (
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="text-small focus-visible:ring-foreground font-medium underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+              {TRAVEL_HUB_SERIES.map(item => (
+                <button
+                  key={item.slug}
+                  type="button"
+                  id={item.id}
+                  aria-pressed={series === item.slug}
+                  onClick={() =>
+                    setSeries(current =>
+                      current === item.slug ? "all" : item.slug
+                    )
+                  }
+                  className={cn(
+                    "text-small ring-border focus-visible:ring-foreground shrink-0 rounded-full px-3 py-1 font-medium ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
+                    series === item.slug &&
+                      "bg-foreground text-background ring-foreground"
+                  )}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex flex-wrap items-center gap-3 lg:shrink-0">
+              <p
+                role="status"
+                aria-live="polite"
+                className="text-small font-medium"
               >
-                {TRAVEL_HUB_UI.clearFilters}
-              </button>
-            ) : null}
+                {TRAVEL_HUB_UI.showingCount(filtered.length, circuits.length)}
+                {" · "}
+                {TRAVEL_HUB_UI.notesCount(notesReady, circuits.length)}
+              </p>
+              {filtersActive ? (
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="text-small focus-visible:ring-foreground font-medium underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+                >
+                  {TRAVEL_HUB_UI.clearFilters}
+                </button>
+              ) : null}
+            </div>
           </div>
         </div>
       </div>

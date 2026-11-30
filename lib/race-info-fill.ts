@@ -1,3 +1,4 @@
+import { withMiles } from "@/lib/format-distance"
 import {
   airportsForCircuit,
   curatedAirportMeta,
@@ -676,7 +677,7 @@ function factsCircuitCards(facts: RaceFacts): {
     cards.push({
       kind: "length",
       label: "Length",
-      value: `${facts.circuit.length_km} km`,
+      value: withMiles(`${facts.circuit.length_km} km`),
       detail: clean(facts.circuit.note) ?? undefined
     })
   }
@@ -850,7 +851,10 @@ export function buildRaceInfoFill(
   if (!options.omitCircuitStats && circuit?.details) {
     const details = circuit.details
     if (!hasPublishedLength && details.length > 0) {
-      facts.push({ term: "Length", text: `${details.length} km` })
+      facts.push({
+        term: "Length",
+        text: withMiles(`${details.length} km`)
+      })
     }
     if (details.corners > 0) {
       facts.push({ term: "Layout", text: `${details.corners} corners` })

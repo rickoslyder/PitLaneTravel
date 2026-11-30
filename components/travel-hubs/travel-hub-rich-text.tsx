@@ -6,6 +6,7 @@ import type { Components } from "react-markdown"
 import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import {
   AffiliateAdTag,
+  AffiliateAdWrap,
   stripVisibleAffiliateSuffix
 } from "@/components/affiliate-ad-tag"
 import { guideAffiliateRel } from "@/lib/guide-links"
@@ -37,7 +38,7 @@ const components: Components = {
       )
     }
     const affiliateRel = guideAffiliateRel(href)
-    return (
+    const link = (
       <a
         href={href}
         target="_blank"
@@ -45,13 +46,13 @@ const components: Components = {
         className="underline underline-offset-2"
       >
         {children}
-        {affiliateRel ? (
-          <>
-            {" "}
-            <AffiliateAdTag />
-          </>
-        ) : null}
       </a>
+    )
+    if (!affiliateRel) return link
+    return (
+      <AffiliateAdWrap>
+        {link} <AffiliateAdTag />
+      </AffiliateAdWrap>
     )
   },
   ul: ({ children }) => (

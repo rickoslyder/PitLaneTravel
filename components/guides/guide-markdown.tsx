@@ -8,6 +8,7 @@ import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
 import { guideAffiliateRel } from "@/lib/guide-links"
 import {
   AffiliateAdTag,
+  AffiliateAdWrap,
   stripVisibleAffiliateSuffix
 } from "@/components/affiliate-ad-tag"
 import { regionLabelForTable } from "@/lib/guide-table-scroll"
@@ -126,12 +127,12 @@ function markdownComponents(
       const rel = guideAffiliateRel(href)
       if (rel) {
         return (
-          <>
+          <AffiliateAdWrap>
             <a href={href} target="_blank" rel={rel}>
               {children}
             </a>{" "}
             <AffiliateAdTag />
-          </>
+          </AffiliateAdWrap>
         )
       }
       return <a href={href}>{children}</a>

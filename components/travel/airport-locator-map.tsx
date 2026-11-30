@@ -2,6 +2,7 @@ import borderData from "@/data/travel-hub-maps/borders.json"
 import cityData from "@/data/travel-hub-maps/cities.json"
 import { airportCoordinates, curatedAirportMeta } from "@/lib/airport-transfer"
 import { formatTravelMapDistance } from "@/lib/brand-format"
+import { cropLocatorView } from "@/lib/locator-crop"
 import { placeLocatorLabels } from "@/lib/locator-labels"
 import {
   EUROPE_MAP,
@@ -49,43 +50,6 @@ function pickMap(
     point => projectOnMap(EUROPE_MAP, point.longitude!, point.latitude!) != null
   )
   return allOnEurope ? EUROPE_MAP : WORLD_MAP
-}
-
-function crop(
-  map: TravelHubMapOutline,
-  points: { x: number; y: number }[]
-): { x: number; y: number; w: number; h: number } {
-  const xs = points.map(point => point.x)
-  const ys = points.map(point => point.y)
-  const minX = Math.min(...xs)
-  const maxX = Math.max(...xs)
-  const minY = Math.min(...ys)
-  const maxY = Math.max(...ys)
-  const padX = Math.max(55, (maxX - minX) * 0.7, 100)
-  const padY = Math.max(45, (maxY - minY) * 0.7, 80)
-  const x = Math.max(0, minX - padX)
-  const y = Math.max(0, minY - padY)
-  const w = Math.min(map.w - x, maxX + padX - x)
-  const h = Math.min(map.h - y, maxY + padY - y)
-  const aspect = 16 / 10
-  if (w / h > aspect) {
-    const nextH = w / aspect
-    const extra = (nextH - h) / 2
-    return {
-      x,
-      y: Math.max(0, y - extra),
-      w,
-      h: Math.min(map.h, nextH)
-    }
-  }
-  const nextW = h * aspect
-  const extra = (nextW - w) / 2
-  return {
-    x: Math.max(0, x - extra),
-    y,
-    w: Math.min(map.w, nextW),
-    h
-  }
 }
 
 function pathForRing(
@@ -168,12 +132,31 @@ export function AirportLocatorMap({
     })
   }
 
-  const view = crop(map, plotted)
+  const farthestAirportKm = plotted.reduce<number | null>((farthest, point) => {
+    if (point.kind !== "airport" || !point.distance) return farthest
+    const match = point.distance.match(/(\d+(?:\.\d+)?)\s?(km|mi|miles?)\b/i)
+    if (!match) return farthest
+    let km = Number(match[1])
+    if (!Number.isFinite(km) || km <= 0) return farthest
+    if (/^mi/i.test(match[2])) km = km * 1.609344
+    return farthest == null ? km : Math.max(farthest, km)
+  }, null)
+  const view = cropLocatorView(
+    map,
+    [
+      { x: circuitPoint.x, y: circuitPoint.y, latitude },
+      ...plotted
+        .filter(point => point.kind === "airport")
+        .map(point => ({ x: point.x, y: point.y }))
+    ],
+    { farthestAirportKm }
+  )
   const landId =
     map === EUROPE_MAP
       ? "travel-europe-locator-land"
       : "travel-world-locator-land"
-  const fontSize = Math.max(7.5, Math.min(14, view.w / 28))
+  const fontSize = view.w / 32
+  const pinRadius = Math.max(view.w / 110, view.w / 90)
   const labels = placeLocatorLabels(
     plotted.map(point => ({
       x: point.x,
@@ -187,7 +170,7 @@ export function AirportLocatorMap({
     })),
     {
       fontSize,
-      pinR: Math.max(2.6, view.w / 100),
+      pinR: pinRadius,
       view
     }
   )
@@ -205,12 +188,19 @@ export function AirportLocatorMap({
     ) {
       return []
     }
-    const tooClose = plotted.some(
-      pin => Math.hypot(pin.x - point.x, pin.y - point.y) < fontSize * 2.2
-    )
-    if (tooClose) return []
     return [{ ...city, ...point }]
   })
+  const cityLabels = placeLocatorLabels(
+    [
+      ...plotted.map((point, index) => ({
+        x: point.x,
+        y: point.y,
+        text: labels[index]?.text ?? point.name
+      })),
+      ...cities.map(city => ({ x: city.x, y: city.y, text: city.name }))
+    ],
+    { fontSize, pinR: pinRadius, view }
+  ).slice(plotted.length)
 
   return (
     <figure className={cn("min-w-0", className)}>
@@ -248,34 +238,37 @@ export function AirportLocatorMap({
               y1={circuitPoint.y}
               x2={point.x}
               y2={point.y}
-              className="stroke-copper-700/70"
+              className="stroke-brand-text/70"
               strokeWidth={Math.max(0.7, view.w / 280)}
               strokeDasharray="3 3"
             />
           ))}
-        {cities.map(city => (
-          <g key={city.name}>
-            <circle
-              cx={city.x}
-              cy={city.y}
-              r={Math.max(1.1, view.w / 220)}
-              className="fill-foreground/55"
-            />
-            <text
-              x={city.x + 3}
-              y={city.y - 2}
-              className="fill-foreground/70"
-              fontSize={Math.max(6.5, view.w / 36)}
-            >
-              {city.name}
-            </text>
-          </g>
-        ))}
+        {cities.map((city, index) => {
+          const label = cityLabels[index]
+          return (
+            <g key={city.name}>
+              <circle
+                cx={city.x}
+                cy={city.y}
+                r={Math.max(view.w / 280, view.w / 220)}
+                className="fill-foreground/55"
+              />
+              {label ? (
+                <text
+                  x={label.x}
+                  y={label.y}
+                  textAnchor={label.anchor}
+                  className="fill-foreground/70"
+                  fontSize={fontSize}
+                >
+                  {label.text}
+                </text>
+              ) : null}
+            </g>
+          )
+        })}
         {plotted.map((point, index) => {
-          const pinR =
-            point.kind === "circuit"
-              ? Math.max(3.2, view.w / 90)
-              : Math.max(2.6, view.w / 110)
+          const pinR = point.kind === "circuit" ? view.w / 90 : view.w / 110
           const label = labels[index]
           return (
             <g key={`${point.kind}-${point.code ?? point.name}`}>
@@ -296,7 +289,7 @@ export function AirportLocatorMap({
                 className={
                   point.kind === "circuit"
                     ? "fill-foreground"
-                    : "fill-copper-700"
+                    : "fill-brand-text"
                 }
               />
               {label ? (

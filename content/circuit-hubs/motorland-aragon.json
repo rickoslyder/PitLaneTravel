@@ -18,7 +18,7 @@
         "name": "Barcelona El Prat",
         "code": "BCN",
         "distance": null,
-        "note": "by hire car. The circuit says it's under 4 hours away.",
+        "note": "By hire car. The circuit says it's under 4 hours away.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       },
@@ -26,7 +26,7 @@
         "name": "Valencia Airport",
         "code": "VLC",
         "distance": null,
-        "note": "by hire car. The circuit says it's under 4 hours away.",
+        "note": "By hire car. The circuit says it's under 4 hours away.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       }
@@ -69,11 +69,11 @@
             },
             {
               "label": "Barcelona El Prat (BCN)",
-              "text": "by hire car. The circuit says it's under 4 hours away."
+              "text": "By hire car. The circuit says it's under 4 hours away."
             },
             {
               "label": "Valencia Airport (VLC)",
-              "text": "by hire car. The circuit says it's under 4 hours away."
+              "text": "By hire car. The circuit says it's under 4 hours away."
             }
           ],
           "body": null,

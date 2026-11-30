@@ -115,7 +115,7 @@ describe("buildRaceInfoFill", () => {
       })
     )
     const facts = fill.sections.find(s => s.id === "circuit-summary")!.facts
-    expect(facts).toContainEqual({ term: "Length", text: "5.281 km" })
+    expect(facts).toContainEqual({ term: "Length", text: "5.281 km (3.5 mi)" })
     expect(facts).toContainEqual({ term: "Layout", text: "16 corners" })
     expect(facts).toContainEqual({ term: "DRS zones", text: "2" })
     expect(facts.some(fact => fact.term === "Lap record")).toBe(true)
@@ -460,7 +460,7 @@ describe("buildRaceInfoFill", () => {
     const fill = fillFrom(berlin)
     const circuit = fill.sections.find(s => s.id === "circuit-summary")!
     const length = circuit.cards.find(card => card.kind === "length")
-    expect(length?.value).toBe("2.374 km")
+    expect(length?.value).toBe("2.374 km (1.5 mi)")
     expect(JSON.stringify(circuit.cards)).not.toMatch(/2\.345/)
     expect(circuit.links.some(link => link.href.startsWith("https://"))).toBe(
       true

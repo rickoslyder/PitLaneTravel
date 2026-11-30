@@ -10,7 +10,7 @@
         "name": "Valencia Airport",
         "code": "VLC",
         "distance": "15 km",
-        "note": "by car or taxi via the A-3. By public transport, take Metrovalencia to Sant Isidre, then Cercanías line C-3.",
+        "note": "By car or taxi via the A-3. By public transport, take Metrovalencia to Sant Isidre, then Cercanías line C-3.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
       }

@@ -13,7 +13,7 @@ export function PendingNote({
   return (
     <div className="border-muted-foreground/30 bg-muted text-muted-foreground text-small flex gap-2 rounded-md border border-dashed px-3 py-2.5">
       <Hourglass
-        className="text-copper-700 mt-0.5 size-4 shrink-0"
+        className="text-brand-text mt-0.5 size-4 shrink-0"
         aria-hidden="true"
       />
       <div>

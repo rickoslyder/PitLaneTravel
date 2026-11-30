@@ -1386,3 +1386,42 @@ test.describe("renamed circuit slugs", () => {
     }
   }
 })
+
+test.describe("dark mode contrast", () => {
+  test("axe color-contrast on /flights and /transport in the dark theme", async ({
+    page
+  }) => {
+    const AxeBuilder = (await import("@axe-core/playwright")).default
+
+    async function openDark(path: string) {
+      await page.goto(path)
+      const toggle = page.getByRole("button", {
+        name: /Switch to (dark|light) theme/
+      })
+      await expect(toggle).toBeVisible()
+      const label = await toggle.getAttribute("aria-label")
+      if (label === "Switch to dark theme") {
+        await toggle.click()
+      }
+      await expect(page.locator("html")).toHaveClass(/dark/)
+    }
+
+    for (const path of ["/flights", "/transport"] as const) {
+      await openDark(path)
+      const results = await new AxeBuilder({ page })
+        .withRules(["color-contrast"])
+        .analyze()
+      const brandHits = results.violations.flatMap(violation =>
+        violation.nodes.filter(node =>
+          /brand-text|copper-700|Step\s*\d/i.test(
+            `${node.html} ${node.target.join(" ")} ${node.failureSummary ?? ""}`
+          )
+        )
+      )
+      expect(
+        brandHits,
+        `${path} dark contrast: ${JSON.stringify(brandHits, null, 2)}`
+      ).toEqual([])
+    }
+  })
+})

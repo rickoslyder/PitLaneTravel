@@ -76,22 +76,45 @@ const KM_FIGURE =
  * speeds ("km/h"). Race names such as "Qatar 1812 km" are not distances, so
  * only pass distance text in.
  */
+/**
+ * True when this "N km" is already a conversion: either miles follow in
+ * brackets, or the kilometres themselves sit in brackets after a miles figure.
+ */
+function kmAlreadyConverted(
+  source: string,
+  offset: number,
+  match: string
+): boolean {
+  const after = source.slice(offset + match.length)
+  if (/^\s*\(/.test(after)) return true
+  const before = source.slice(0, offset)
+  const open = before.lastIndexOf("(")
+  if (open >= 0 && !before.slice(open).includes(")")) {
+    if (/\b(?:miles?|mi)\s*$/i.test(before.slice(0, open))) return true
+  }
+  return false
+}
+
 export function withMiles(
   text: string,
   style: DistanceUnitStyle = "short"
 ): string {
-  return text.replace(KM_FIGURE, (match, about, first, dash, second) => {
-    const lead = about ?? ""
-    const a = Number(first)
-    if (!Number.isFinite(a) || a <= 0) return match
-    if (second == null) {
-      return `${lead}${first} km (${milesLabel(a, style, Boolean(about))})`
+  return text.replace(
+    KM_FIGURE,
+    (match, about, first, dash, second, offset, source) => {
+      if (kmAlreadyConverted(source, offset, match)) return match
+      const lead = about ?? ""
+      const a = Number(first)
+      if (!Number.isFinite(a) || a <= 0) return match
+      if (second == null) {
+        return `${lead}${first} km (${milesLabel(a, style, Boolean(about))})`
+      }
+      const b = Number(second)
+      if (!Number.isFinite(b) || b <= 0) return match
+      const sep = "\u2013"
+      const unit =
+        style === "short" ? "mi" : kmToMiles(b) === 1 ? "mile" : "miles"
+      return `${lead}${first}${sep}${second} km (${kmToMiles(a)}${sep}${kmToMiles(b)} ${unit})`
     }
-    const b = Number(second)
-    if (!Number.isFinite(b) || b <= 0) return match
-    const sep = "\u2013"
-    const unit =
-      style === "short" ? "mi" : kmToMiles(b) === 1 ? "mile" : "miles"
-    return `${lead}${first}${sep}${second} km (${kmToMiles(a)}${sep}${kmToMiles(b)} ${unit})`
-  })
+  )
 }
