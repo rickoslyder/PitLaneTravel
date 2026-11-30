@@ -13,6 +13,13 @@ import { CircuitCard } from "@/components/travel-hubs/circuit-card"
 import { TravelMapSprite } from "@/components/travel/locator-thumb"
 import { CircuitTable } from "@/components/travel-hubs/circuit-table"
 import { PinMaps } from "@/components/travel-hubs/pin-map"
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger
+} from "@/components/ui/sheet"
 import type { TravelHubCircuitRecord } from "@/lib/travel-hub-circuits"
 import { TRAVEL_HUB_REGIONS } from "@/lib/region-for-country"
 import { TRAVEL_HUB_SERIES } from "@/lib/travel-hub-series"
@@ -63,6 +70,191 @@ function filterCircuits(
     if (!matchesQuery(circuit, state.query)) return false
     return true
   })
+}
+
+type FilterDraft = {
+  series: string
+  region: string
+  notesOnly: boolean
+  query: string
+  view: View
+}
+
+const CHIP_CLASS =
+  "text-small ring-border focus-visible:ring-foreground shrink-0 rounded-full px-3 py-1 font-medium ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+const CHIP_ON = "bg-foreground text-background ring-foreground"
+
+/**
+ * The phone filters, in a bottom sheet. Choices are held here and take effect
+ * on Apply; Close, Escape and a tap outside leave the page as it was.
+ */
+function FilterSheetBody({
+  circuits,
+  initial,
+  onApply,
+  onClose
+}: {
+  circuits: readonly TravelHubCircuitRecord[]
+  initial: FilterDraft
+  onApply: (draft: FilterDraft) => void
+  onClose: () => void
+}) {
+  const [draft, setDraft] = useState(initial)
+  const update = (change: Partial<FilterDraft>) =>
+    setDraft(current => ({ ...current, ...change }))
+  const matches = filterCircuits(circuits, {
+    ...draft,
+    query: draft.query.trim().toLowerCase()
+  }).length
+  const active =
+    draft.series !== "all" ||
+    draft.region !== "all" ||
+    draft.notesOnly ||
+    draft.query.trim().length > 0
+
+  return (
+    <>
+      <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 pb-4">
+        <div className="flex flex-wrap items-center gap-3">
+          <label className="sr-only" htmlFor="sheet-region-filter">
+            {TRAVEL_HUB_UI.allRegions}
+          </label>
+          <select
+            id="sheet-region-filter"
+            value={draft.region}
+            onChange={event => update({ region: event.target.value })}
+            className="border-input bg-background text-small focus-visible:ring-foreground h-11 rounded-md border px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+          >
+            <option value="all">{TRAVEL_HUB_UI.allRegions}</option>
+            {TRAVEL_HUB_REGIONS.map(item => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+          <label className="text-small inline-flex h-11 shrink-0 items-center gap-2 font-medium">
+            <input
+              type="checkbox"
+              className="accent-brand-text size-4"
+              checked={draft.notesOnly}
+              onChange={event => update({ notesOnly: event.target.checked })}
+            />
+            {TRAVEL_HUB_UI.withTravelNotes}
+          </label>
+        </div>
+        <div
+          className="flex min-w-0 flex-wrap gap-2"
+          role="group"
+          aria-label={TRAVEL_HUB_UI.allSeries}
+        >
+          <button
+            type="button"
+            aria-pressed={draft.series === "all"}
+            onClick={() => update({ series: "all" })}
+            className={cn(CHIP_CLASS, draft.series === "all" && CHIP_ON)}
+          >
+            {TRAVEL_HUB_UI.allSeries}
+          </button>
+          {TRAVEL_HUB_SERIES.map(item => (
+            <button
+              key={item.slug}
+              type="button"
+              aria-pressed={draft.series === item.slug}
+              onClick={() =>
+                update({
+                  series: draft.series === item.slug ? "all" : item.slug
+                })
+              }
+              className={cn(CHIP_CLASS, draft.series === item.slug && CHIP_ON)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+        <div className="border-border bg-card inline-flex rounded-md border">
+          <ViewButtons view={draft.view} onView={view => update({ view })} />
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <p
+            role="status"
+            aria-live="polite"
+            className="text-small font-medium"
+          >
+            {TRAVEL_HUB_UI.showingCount(matches, circuits.length)}
+          </p>
+          {active ? (
+            <button
+              type="button"
+              onClick={() =>
+                update({
+                  series: "all",
+                  region: "all",
+                  notesOnly: false,
+                  query: ""
+                })
+              }
+              className="text-small focus-visible:ring-foreground font-medium underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+            >
+              {TRAVEL_HUB_UI.clearFilters}
+            </button>
+          ) : null}
+        </div>
+      </div>
+      <div className="border-border flex gap-3 border-t p-4">
+        <button
+          type="button"
+          onClick={onClose}
+          className="text-small border-input bg-background focus-visible:ring-foreground h-11 flex-1 rounded-md border font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+        >
+          {TRAVEL_HUB_UI.close}
+        </button>
+        <button
+          type="button"
+          onClick={() => onApply(draft)}
+          className="bg-foreground text-small text-background focus-visible:ring-foreground h-11 flex-1 rounded-md font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+        >
+          {TRAVEL_HUB_UI.applyFilters}
+        </button>
+      </div>
+    </>
+  )
+}
+
+function ViewButtons({
+  view,
+  onView
+}: {
+  view: View
+  onView: (view: View) => void
+}) {
+  return (
+    <>
+      <button
+        type="button"
+        aria-pressed={view === "cards"}
+        onClick={() => onView("cards")}
+        className={cn(
+          "text-small focus-visible:ring-foreground inline-flex h-11 items-center gap-1.5 px-3 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 lg:h-9",
+          view === "cards" && "bg-muted"
+        )}
+      >
+        <LayoutGrid className="size-4" aria-hidden="true" />
+        Cards
+      </button>
+      <button
+        type="button"
+        aria-pressed={view === "table"}
+        onClick={() => onView("table")}
+        className={cn(
+          "text-small focus-visible:ring-foreground inline-flex h-11 items-center gap-1.5 px-3 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 lg:h-9",
+          view === "table" && "bg-muted"
+        )}
+      >
+        <List className="size-4" aria-hidden="true" />
+        Table
+      </button>
+    </>
+  )
 }
 
 export function CircuitFinder({
@@ -216,6 +408,16 @@ export function CircuitFinder({
   )
   const notesReady = circuits.filter(circuit => circuit.hasNotes).length
 
+  // The sheet belongs to the phone layout only.
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)")
+    const close = () => {
+      if (desktop.matches) setFiltersOpen(false)
+    }
+    desktop.addEventListener("change", close)
+    return () => desktop.removeEventListener("change", close)
+  }, [])
+
   useEffect(() => {
     if (mapScopeLocked) return
     if (region === "Europe") setMapScope("europe")
@@ -346,22 +548,47 @@ export function CircuitFinder({
                 </ul>
               ) : null}
             </div>
-            <button
-              type="button"
-              className="text-small border-input bg-background inline-flex h-11 shrink-0 items-center rounded-md border px-3 font-medium lg:hidden"
-              aria-expanded={filtersOpen}
-              aria-controls="circuit-filters"
-              onClick={() => setFiltersOpen(open => !open)}
-            >
-              {TRAVEL_HUB_UI.filtersButton(filterCount)}
-            </button>
+            <Sheet open={filtersOpen} onOpenChange={setFiltersOpen}>
+              <SheetTrigger asChild>
+                <button
+                  type="button"
+                  className="text-small border-input bg-background inline-flex h-11 shrink-0 items-center rounded-md border px-3 font-medium lg:hidden"
+                >
+                  {TRAVEL_HUB_UI.filtersButton(filterCount)}
+                </button>
+              </SheetTrigger>
+              <SheetContent
+                side="bottom"
+                className="flex max-h-[85dvh] flex-col gap-3 rounded-t-xl p-0 lg:hidden"
+              >
+                <div className="px-4 pr-12 pt-4">
+                  <SheetTitle>{TRAVEL_HUB_UI.filtersTitle}</SheetTitle>
+                  <SheetDescription>
+                    {TRAVEL_HUB_UI.filtersHint}
+                  </SheetDescription>
+                </div>
+                <FilterSheetBody
+                  circuits={circuits}
+                  initial={{ series, region, notesOnly, query, view }}
+                  onApply={draft => {
+                    setSeries(draft.series)
+                    setRegion(draft.region)
+                    setNotesOnly(draft.notesOnly)
+                    setView(draft.view)
+                    if (draft.query !== query) {
+                      setQuery(draft.query)
+                      setShowAll(false)
+                    }
+                    setFiltersOpen(false)
+                  }}
+                  onClose={() => setFiltersOpen(false)}
+                />
+              </SheetContent>
+            </Sheet>
           </div>
           <div
             id="circuit-filters"
-            className={cn(
-              "max-lg:bg-card max-lg:-mx-gutter max-lg:border-border max-lg:px-gutter space-y-3 pb-3 max-lg:border-b lg:flex lg:min-w-0 lg:flex-1 lg:flex-nowrap lg:items-center lg:gap-2 lg:space-y-0 lg:pb-0",
-              !filtersOpen && "max-lg:hidden"
-            )}
+            className="space-y-3 pb-3 max-lg:hidden lg:flex lg:min-w-0 lg:flex-1 lg:flex-nowrap lg:items-center lg:gap-2 lg:space-y-0 lg:pb-0"
           >
             <div className="flex flex-col gap-3 lg:shrink-0 lg:flex-row lg:items-center lg:gap-2">
               <div className="flex flex-wrap items-center gap-2 lg:flex-nowrap">
@@ -391,30 +618,7 @@ export function CircuitFinder({
                   {TRAVEL_HUB_UI.withTravelNotes}
                 </label>
                 <div className="border-border bg-card ml-auto flex rounded-md border lg:ml-0">
-                  <button
-                    type="button"
-                    aria-pressed={view === "cards"}
-                    onClick={() => setView("cards")}
-                    className={cn(
-                      "text-small focus-visible:ring-foreground inline-flex h-11 items-center gap-1.5 px-3 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 lg:h-9",
-                      view === "cards" && "bg-muted"
-                    )}
-                  >
-                    <LayoutGrid className="size-4" aria-hidden="true" />
-                    Cards
-                  </button>
-                  <button
-                    type="button"
-                    aria-pressed={view === "table"}
-                    onClick={() => setView("table")}
-                    className={cn(
-                      "text-small focus-visible:ring-foreground inline-flex h-11 items-center gap-1.5 px-3 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 lg:h-9",
-                      view === "table" && "bg-muted"
-                    )}
-                  >
-                    <List className="size-4" aria-hidden="true" />
-                    Table
-                  </button>
+                  <ViewButtons view={view} onView={setView} />
                 </div>
               </div>
             </div>
@@ -435,45 +639,6 @@ export function CircuitFinder({
                   </option>
                 ))}
               </select>
-            </div>
-            <div
-              className="flex min-w-0 flex-wrap gap-2 lg:hidden"
-              role="group"
-              aria-label={TRAVEL_HUB_UI.allSeries}
-            >
-              <button
-                type="button"
-                id="all-series"
-                aria-pressed={series === "all"}
-                onClick={() => setSeries("all")}
-                className={cn(
-                  "text-small ring-border focus-visible:ring-foreground shrink-0 rounded-full px-3 py-1 font-medium ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
-                  series === "all" &&
-                    "bg-foreground text-background ring-foreground"
-                )}
-              >
-                {TRAVEL_HUB_UI.allSeries}
-              </button>
-              {TRAVEL_HUB_SERIES.map(item => (
-                <button
-                  key={item.slug}
-                  type="button"
-                  id={item.id}
-                  aria-pressed={series === item.slug}
-                  onClick={() =>
-                    setSeries(current =>
-                      current === item.slug ? "all" : item.slug
-                    )
-                  }
-                  className={cn(
-                    "text-small ring-border focus-visible:ring-foreground shrink-0 rounded-full px-3 py-1 font-medium ring-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2",
-                    series === item.slug &&
-                      "bg-foreground text-background ring-foreground"
-                  )}
-                >
-                  {item.label}
-                </button>
-              ))}
             </div>
             <div className="flex flex-wrap items-center gap-3 lg:shrink-0">
               <p

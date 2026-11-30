@@ -14,6 +14,13 @@ export const TRAVEL_HUB_UI = {
   filtersButton: (count: number) =>
     count > 0 ? `Filters (${count})` : "Filters",
 
+  applyFilters: "Apply",
+  close: "Close",
+  filtersTitle: "Filters",
+  filtersHint: "Choose region, series, travel notes and view.",
+  clusterTitle: (count: number) => `${count} circuits close together`,
+  showOnEuropeMap: "Show the Europe map",
+  outsideFilters: "Outside your filters",
   racedIn2026: "Raced in 2026",
   racedIn2026Sr: ". No later race is listed on PitLane Travel yet.",
   jumpToRegion: "Jump to a region",

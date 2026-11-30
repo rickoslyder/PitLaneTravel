@@ -1,16 +1,37 @@
+/**
+ * "Getting there" locator for a race page: the circuit, its airports and the
+ * cities around them over a static basemap.
+ *
+ * Sizing. Strokes, pin radii and label fonts are real CSS pixels at every
+ * width: the live SVG has no viewBox, so one user unit is one pixel, and pins
+ * sit at percentage positions. One SVG is built per design width in
+ * LOCATOR_VARIANTS (288, 343, 344, 480 and 600 px) and a container query
+ * shows the one that matches the map's width. Fonts are 11 px on phones up to
+ * 375 px wide and 12 px above that.
+ *
+ * Basemap. Land, lakes and borders come from a static SVG per circuit in
+ * public/maps/locators/, referenced with <use> so the browser caches it and
+ * the theme still colours it. See data/travel-hub-maps/README.md.
+ */
+import basemapData from "@/data/travel-hub-maps/locator-basemaps.json"
 import borderData from "@/data/travel-hub-maps/borders.json"
-import cityData from "@/data/travel-hub-maps/cities.json"
 import { airportCoordinates } from "@/lib/airport-coordinates"
 import { curatedAirportMeta } from "@/lib/airport-transfer"
-import { formatTravelMapDistance } from "@/lib/brand-format"
-import { cropLocatorView } from "@/lib/locator-crop"
-import { placeLocatorLabels } from "@/lib/locator-labels"
 import {
-  EUROPE_MAP,
-  WORLD_MAP,
-  projectOnMap,
-  type TravelHubMapOutline
-} from "@/lib/travel-hub-maps"
+  EARTH_KM_PER_DEG,
+  LOCATOR_VARIANTS,
+  kmPerDegreeLongitude,
+  layoutLocator,
+  projectLocatorKm,
+  type LocatorAirport,
+  type LocatorCropView,
+  type LocatorInput,
+  type LocatorLayout,
+  type LocatorOrigin,
+  type LocatorPin
+} from "@/lib/locator-crop"
+import { slugify } from "@/lib/series"
+import { WORLD_MAP } from "@/lib/travel-hub-maps"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
 import { cn } from "@/lib/utils"
 
@@ -23,65 +44,283 @@ export type LocatorAirportInput = {
   longitude?: number | null
 }
 
-type Plotted = {
-  name: string
-  code: string | null
-  label: string | null
-  distance: string | null
-  x: number
-  y: number
-  kind: "circuit" | "airport"
+/** Origin and coverage, in kilometres, of one committed basemap file. */
+export type LocatorBasemap = LocatorOrigin & {
+  west: number
+  north: number
+  east: number
+  south: number
 }
 
-type City = { name: string; longitude: number; latitude: number }
-
+const BASEMAPS = basemapData as Record<string, LocatorBasemap>
 const BORDER_RINGS = (borderData as { rings: [number, number][][] }).rings
-const CITIES = cityData as City[]
+/**
+ * Codes still on stored airport rows that the generated coordinate list now
+ * files under a newer one. Palm Beach International went from PBI to DJT.
+ */
+const RENAMED_AIRPORT_CODES: Record<string, string> = { PBI: "DJT" }
+/** Basemap files use units of 100 m. */
+const UNITS_PER_KM = 10
 
-function pickMap(
-  longitude: number,
-  latitude: number,
-  airports: readonly LocatorAirportInput[]
-): TravelHubMapOutline {
-  const points = [
-    { longitude, latitude },
-    ...airports.filter(item => item.longitude != null && item.latitude != null)
-  ]
-  const allOnEurope = points.every(
-    point => projectOnMap(EUROPE_MAP, point.longitude!, point.latitude!) != null
-  )
-  return allOnEurope ? EUROPE_MAP : WORLD_MAP
+export function locatorBasemap(circuitName: string) {
+  const slug = slugify(circuitName)
+  const basemap = BASEMAPS[slug]
+  return basemap ? { ...basemap, href: `/maps/locators/${slug}.svg` } : null
 }
 
-function pathForRing(
-  map: TravelHubMapOutline,
-  ring: [number, number][],
-  view: { x: number; y: number; w: number; h: number }
-): string | null {
-  const parts: string[] = []
-  let drawing = false
-  let anyInView = false
-  for (const [longitude, latitude] of ring) {
-    const point = projectOnMap(map, longitude, latitude)
-    if (!point) {
-      drawing = false
-      continue
-    }
-    const inView =
-      point.x >= view.x - view.w * 0.1 &&
-      point.x <= view.x + view.w * 1.1 &&
-      point.y >= view.y - view.h * 0.1 &&
-      point.y <= view.y + view.h * 1.1
-    if (inView) anyInView = true
-    if (!drawing) {
-      parts.push(`M${point.x.toFixed(2)} ${point.y.toFixed(2)}`)
-      drawing = true
-    } else {
-      parts.push(`L${point.x.toFixed(2)} ${point.y.toFixed(2)}`)
-    }
+export function basemapCovers(
+  basemap: LocatorBasemap,
+  view: LocatorCropView
+): boolean {
+  return (
+    view.x >= basemap.west &&
+    view.y >= basemap.north &&
+    view.x + view.w <= basemap.east &&
+    view.y + view.h <= basemap.south
+  )
+}
+
+/** The airports that can be pinned, with their coordinates filled in. */
+export function locatorInput(
+  circuitName: string,
+  latitude: number,
+  longitude: number,
+  airports: readonly LocatorAirportInput[]
+): LocatorInput {
+  return {
+    circuitName,
+    latitude,
+    longitude,
+    airports: airports.flatMap((airport): LocatorAirport[] => {
+      const code = airport.code ?? null
+      const meta = curatedAirportMeta(circuitName, code)
+      const coords =
+        airportCoordinates(code) ??
+        airportCoordinates(code ? RENAMED_AIRPORT_CODES[code] : null)
+      const lat = airport.latitude ?? meta?.latitude ?? coords?.latitude ?? null
+      const lon =
+        airport.longitude ?? meta?.longitude ?? coords?.longitude ?? null
+      if (lat == null || lon == null) return []
+      return [
+        {
+          name: airport.name,
+          code,
+          distance: airport.distance ?? null,
+          latitude: lat,
+          longitude: lon
+        }
+      ]
+    })
   }
-  if (!anyInView || parts.length < 2) return null
-  return parts.join(" ")
+}
+
+export function locatorLayouts(input: LocatorInput): LocatorLayout[] {
+  const origin = locatorBasemap(input.circuitName)
+  return LOCATOR_VARIANTS.map(variant =>
+    layoutLocator(input, variant, { origin })
+  )
+}
+
+/**
+ * Shows exactly one variant for the container's width. No quotes or ">" so
+ * the text survives HTML escaping inside <style>.
+ */
+const VARIANT_CSS = [
+  ".airport-locator{container-type:inline-size}",
+  ".airport-locator [data-variant]{display:none}",
+  ...LOCATOR_VARIANTS.map(variant => {
+    const rule = `.airport-locator [data-variant=${variant.key}]{display:block}`
+    if (variant.minWidth === 0) return rule
+    return `@container (min-width:${variant.minWidth}px){.airport-locator [data-variant]{display:none}${rule}}`
+  })
+].join("")
+
+/**
+ * The 50m world outline, for a circuit that has no basemap file yet or whose
+ * airports reach beyond it.
+ */
+function FallbackLand({ origin }: { origin: LocatorOrigin }) {
+  const [west, east, , north] = WORLD_MAP.bbox
+  const unitsPerDegree = WORLD_MAP.w / (east - west)
+  const perLongitude = kmPerDegreeLongitude(origin.latitude) * UNITS_PER_KM
+  const perLatitude = EARTH_KM_PER_DEG * UNITS_PER_KM
+  const matrix = [
+    perLongitude / unitsPerDegree,
+    0,
+    0,
+    perLatitude / unitsPerDegree,
+    (west - origin.longitude) * perLongitude,
+    (origin.latitude - north) * perLatitude
+  ]
+  const borders = BORDER_RINGS.map(ring =>
+    ring
+      .map(([longitude, latitude], index) => {
+        const point = projectLocatorKm(origin, longitude, latitude)
+        return `${index ? "L" : "M"}${Math.round(point.x * UNITS_PER_KM)} ${Math.round(point.y * UNITS_PER_KM)}`
+      })
+      .join("")
+  ).join("")
+  return (
+    <>
+      <path
+        d={WORLD_MAP.d}
+        transform={`matrix(${matrix.join(" ")})`}
+        className={LAND_CLASS}
+        strokeWidth={1}
+        vectorEffect="non-scaling-stroke"
+      />
+      <path
+        d={borders}
+        fill="none"
+        className={BORDER_CLASS}
+        strokeWidth={0.75}
+        vectorEffect="non-scaling-stroke"
+      />
+    </>
+  )
+}
+
+const LAND_CLASS =
+  "fill-copper-100 stroke-copper-700/50 dark:fill-copper-900/60 dark:stroke-copper-300/50"
+const BORDER_CLASS = "stroke-copper-800/60 dark:stroke-copper-300/60"
+
+function percent(value: number, total: number): string {
+  return `${Math.round((value / total) * 1e5) / 1e3}%`
+}
+
+function LocatorSvg({
+  layout,
+  circuitName,
+  latitude,
+  longitude
+}: {
+  layout: LocatorLayout
+  circuitName: string
+  latitude: number
+  longitude: number
+}) {
+  const { width, height, view, pins, variant } = layout
+  const basemap = locatorBasemap(circuitName)
+  const circuit = pins.find(pin => pin.kind === "circuit")!
+  const at = (pin: LocatorPin) => ({
+    x: percent(pin.x, width),
+    y: percent(pin.y, height)
+  })
+  // Cities first, so airports and the circuit are drawn over them.
+  const drawOrder = [...pins].sort(
+    (a, b) => Number(a.kind !== "city") - Number(b.kind !== "city")
+  )
+
+  return (
+    <div
+      data-variant={variant.key}
+      className="bg-muted relative overflow-hidden rounded-lg"
+      style={{ aspectRatio: `${width} / ${height}` }}
+    >
+      <svg
+        className="absolute inset-0 size-full"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <svg
+          width="100%"
+          height="100%"
+          viewBox={[view.x, view.y, view.w, view.h]
+            .map(value => Math.round(value * UNITS_PER_KM * 100) / 100)
+            .join(" ")}
+          preserveAspectRatio="none"
+        >
+          {basemap && basemapCovers(basemap, view) ? (
+            <>
+              <use
+                href={`${basemap.href}#land`}
+                className={LAND_CLASS}
+                strokeWidth={1}
+              />
+              <use
+                href={`${basemap.href}#borders`}
+                className={BORDER_CLASS}
+                strokeWidth={0.75}
+              />
+            </>
+          ) : (
+            <FallbackLand origin={basemap ?? { latitude, longitude }} />
+          )}
+        </svg>
+        {pins
+          .filter(pin => pin.kind === "airport")
+          .map(pin => (
+            <line
+              key={pin.id}
+              x1={at(circuit).x}
+              y1={at(circuit).y}
+              x2={at(pin).x}
+              y2={at(pin).y}
+              className="stroke-brand-text"
+              strokeOpacity={0.7}
+              strokeWidth={1}
+              strokeDasharray="3 3"
+            />
+          ))}
+        {drawOrder.map(pin =>
+          pin.label?.leader ? (
+            <svg key={pin.id} {...at(pin)} overflow="visible">
+              <line
+                {...pin.label.leader}
+                className="stroke-foreground/60"
+                strokeWidth={0.75}
+              />
+            </svg>
+          ) : null
+        )}
+        {drawOrder.map(pin => (
+          <svg key={pin.id} {...at(pin)} overflow="visible">
+            <circle
+              data-locator-pin={pin.kind}
+              r={pin.r}
+              className={
+                pin.kind === "circuit"
+                  ? "fill-foreground"
+                  : pin.kind === "airport"
+                    ? "fill-brand-text"
+                    : "fill-foreground/60"
+              }
+            />
+          </svg>
+        ))}
+        {drawOrder.map(pin =>
+          pin.label ? (
+            <svg key={pin.id} {...at(pin)} overflow="visible">
+              <text
+                data-locator-label={pin.kind}
+                textAnchor={pin.label.anchor}
+                fontSize={variant.fontSize}
+                fontWeight={pin.kind === "city" ? 400 : 600}
+                className={cn(
+                  "stroke-card",
+                  pin.kind === "city" ? "fill-foreground/80" : "fill-foreground"
+                )}
+                strokeWidth={3}
+                strokeLinejoin="round"
+                paintOrder="stroke"
+              >
+                {pin.label.lines.map((line, index) => (
+                  <tspan
+                    key={index}
+                    x={pin.label!.textX}
+                    y={pin.label!.baselines[index]}
+                  >
+                    {/* The space keeps the lines apart as plain text. */}
+                    {index < pin.label!.lines.length - 1 ? `${line} ` : line}
+                  </tspan>
+                ))}
+              </text>
+            </svg>
+          ) : null
+        )}
+      </svg>
+    </div>
+  )
 }
 
 export function AirportLocatorMap({
@@ -98,217 +337,26 @@ export function AirportLocatorMap({
   className?: string
 }) {
   if (latitude == null || longitude == null) return null
-  const map = pickMap(longitude, latitude, airports)
-  const circuitPoint = projectOnMap(map, longitude, latitude)
-  if (!circuitPoint) return null
-
-  const plotted: Plotted[] = [
-    {
-      name: circuitName,
-      code: null,
-      label: "Circuit",
-      distance: null,
-      x: circuitPoint.x,
-      y: circuitPoint.y,
-      kind: "circuit"
-    }
-  ]
-  for (const airport of airports) {
-    const meta = curatedAirportMeta(circuitName, airport.code ?? null)
-    const coords = airportCoordinates(airport.code ?? null)
-    const lat = airport.latitude ?? meta?.latitude ?? coords?.latitude ?? null
-    const lon =
-      airport.longitude ?? meta?.longitude ?? coords?.longitude ?? null
-    if (lat == null || lon == null) continue
-    const point = projectOnMap(map, lon, lat)
-    if (!point) continue
-    plotted.push({
-      name: airport.name,
-      code: airport.code ?? null,
-      label: airport.label ?? null,
-      distance: airport.distance ?? null,
-      x: point.x,
-      y: point.y,
-      kind: "airport"
-    })
-  }
-
-  const farthestAirportKm = plotted.reduce<number | null>((farthest, point) => {
-    if (point.kind !== "airport" || !point.distance) return farthest
-    const match = point.distance.match(/(\d+(?:\.\d+)?)\s?(km|mi|miles?)\b/i)
-    if (!match) return farthest
-    let km = Number(match[1])
-    if (!Number.isFinite(km) || km <= 0) return farthest
-    if (/^mi/i.test(match[2])) km = km * 1.609344
-    return farthest == null ? km : Math.max(farthest, km)
-  }, null)
-  const view = cropLocatorView(
-    map,
-    [
-      { x: circuitPoint.x, y: circuitPoint.y, latitude },
-      ...plotted
-        .filter(point => point.kind === "airport")
-        .map(point => ({ x: point.x, y: point.y }))
-    ],
-    { farthestAirportKm }
-  )
-  const landId =
-    map === EUROPE_MAP
-      ? "travel-europe-locator-land"
-      : "travel-world-locator-land"
-  const fontSize = view.w / 32
-  const pinRadius = Math.max(view.w / 110, view.w / 90)
-  const labels = placeLocatorLabels(
-    plotted.map(point => ({
-      x: point.x,
-      y: point.y,
-      text: [
-        point.code ?? (point.kind === "circuit" ? point.name : null),
-        point.distance ? formatTravelMapDistance(point.distance) : null
-      ]
-        .filter(Boolean)
-        .join(" · ")
-    })),
-    {
-      fontSize,
-      pinR: pinRadius,
-      view
-    }
-  )
-  const borderPaths = BORDER_RINGS.map(ring =>
-    pathForRing(map, ring, view)
-  ).filter((path): path is string => path != null)
-  const cities = CITIES.flatMap(city => {
-    const point = projectOnMap(map, city.longitude, city.latitude)
-    if (!point) return []
-    if (
-      point.x < view.x ||
-      point.x > view.x + view.w ||
-      point.y < view.y ||
-      point.y > view.y + view.h
-    ) {
-      return []
-    }
-    return [{ ...city, ...point }]
-  })
-  const cityLabels = placeLocatorLabels(
-    [
-      ...plotted.map((point, index) => ({
-        x: point.x,
-        y: point.y,
-        text: labels[index]?.text ?? point.name
-      })),
-      ...cities.map(city => ({ x: city.x, y: city.y, text: city.name }))
-    ],
-    { fontSize, pinR: pinRadius, view }
-  ).slice(plotted.length)
+  const input = locatorInput(circuitName, latitude, longitude, airports)
 
   return (
     <figure className={cn("min-w-0", className)}>
-      <svg
-        viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
-        className="bg-muted h-auto w-full rounded-lg"
+      <style>{VARIANT_CSS}</style>
+      <div
+        className="airport-locator"
         role="img"
         aria-label={`Airports for ${circuitName}`}
       >
-        <defs>
-          <path id={landId} d={map.d} />
-        </defs>
-        <rect
-          x={view.x}
-          y={view.y}
-          width={view.w}
-          height={view.h}
-          className="fill-muted"
-        />
-        <use href={`#${landId}`} className="fill-copper-100" />
-        {borderPaths.map((d, index) => (
-          <path
-            key={`border-${index}`}
-            d={d}
-            className="stroke-copper-800/55 fill-none"
-            strokeWidth={Math.max(0.45, view.w / 420)}
+        {locatorLayouts(input).map(layout => (
+          <LocatorSvg
+            key={layout.variant.key}
+            layout={layout}
+            circuitName={circuitName}
+            latitude={latitude}
+            longitude={longitude}
           />
         ))}
-        {plotted
-          .filter(point => point.kind === "airport")
-          .map(point => (
-            <line
-              key={`line-${point.code ?? point.name}`}
-              x1={circuitPoint.x}
-              y1={circuitPoint.y}
-              x2={point.x}
-              y2={point.y}
-              className="stroke-brand-text/70"
-              strokeWidth={Math.max(0.7, view.w / 280)}
-              strokeDasharray="3 3"
-            />
-          ))}
-        {cities.map((city, index) => {
-          const label = cityLabels[index]
-          return (
-            <g key={city.name}>
-              <circle
-                cx={city.x}
-                cy={city.y}
-                r={Math.max(view.w / 280, view.w / 220)}
-                className="fill-foreground/55"
-              />
-              {label ? (
-                <text
-                  x={label.x}
-                  y={label.y}
-                  textAnchor={label.anchor}
-                  className="fill-foreground/70"
-                  fontSize={fontSize}
-                >
-                  {label.text}
-                </text>
-              ) : null}
-            </g>
-          )
-        })}
-        {plotted.map((point, index) => {
-          const pinR = point.kind === "circuit" ? view.w / 90 : view.w / 110
-          const label = labels[index]
-          return (
-            <g key={`${point.kind}-${point.code ?? point.name}`}>
-              {label?.leader ? (
-                <line
-                  x1={label.leader.x1}
-                  y1={label.leader.y1}
-                  x2={label.leader.x2}
-                  y2={label.leader.y2}
-                  className="stroke-foreground/40"
-                  strokeWidth={Math.max(0.4, view.w / 400)}
-                />
-              ) : null}
-              <circle
-                cx={point.x}
-                cy={point.y}
-                r={pinR}
-                className={
-                  point.kind === "circuit"
-                    ? "fill-foreground"
-                    : "fill-brand-text"
-                }
-              />
-              {label ? (
-                <text
-                  x={label.x}
-                  y={label.y}
-                  textAnchor={label.anchor}
-                  className="fill-foreground"
-                  fontSize={fontSize}
-                  fontWeight={600}
-                >
-                  {label.text}
-                </text>
-              ) : null}
-            </g>
-          )
-        })}
-      </svg>
+      </div>
       <figcaption className="text-muted-foreground text-small mt-1.5 leading-5">
         {TRAVEL_HUB_UI.dashedLinesCaption}{" "}
         <a

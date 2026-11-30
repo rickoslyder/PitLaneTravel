@@ -97,6 +97,60 @@ export function separatePins<T extends { x: number; y: number }>(
   return out
 }
 
+/**
+ * Closest two pin centres, in CSS pixels, drawn separately on the world map.
+ * Wide enough for a 24 px target around each.
+ */
+export const WORLD_CLUSTER_PX = 24
+
+export type PinCluster<T> = {
+  /** Mean position of the members. */
+  x: number
+  y: number
+  members: T[]
+}
+
+/**
+ * Group pins until no two group centres are closer than `minDist`. The closest
+ * pair merges first, so the result does not depend on input order beyond ties,
+ * and every pin belongs to exactly one group.
+ */
+export function clusterPins<T extends { x: number; y: number }>(
+  pins: readonly T[],
+  minDist: number
+): PinCluster<T>[] {
+  const clusters: PinCluster<T>[] = pins.map(pin => ({
+    x: pin.x,
+    y: pin.y,
+    members: [pin]
+  }))
+  for (;;) {
+    let first = -1
+    let second = -1
+    let closest = minDist
+    for (let i = 0; i < clusters.length; i += 1) {
+      for (let j = i + 1; j < clusters.length; j += 1) {
+        const gap = Math.hypot(
+          clusters[j]!.x - clusters[i]!.x,
+          clusters[j]!.y - clusters[i]!.y
+        )
+        if (gap >= closest) continue
+        first = i
+        second = j
+        closest = gap
+      }
+    }
+    if (first < 0) return clusters
+    const [absorbed] = clusters.splice(second, 1)
+    const members = [...clusters[first]!.members, ...absorbed!.members]
+    clusters[first] = {
+      x: members.reduce((sum, pin) => sum + pin.x, 0) / members.length,
+      y: members.reduce((sum, pin) => sum + pin.y, 0) / members.length,
+      members
+    }
+  }
+}
+
 /** True when at least two European circuits would overlap on the world map. */
 export function europePinsOverlapOnWorld(
   circuits: readonly {
