@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import type { F1TicketSaleRow } from "@/data/guides/f1-2027-ticket-sales"
 import { guideAffiliateRel } from "@/lib/guide-links"
-import { AffiliateAdTag, AffiliateAdWrap } from "@/components/affiliate-ad-tag"
+import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
 import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
 import "@/styles/guide-tracker.css"
 
@@ -28,9 +28,9 @@ function renderInline(text: string): ReactNode[] {
       const link = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(token)
       if (link) {
         const rel = guideAffiliateRel(link[2])
-        const anchor = (
+        nodes.push(
           <a
-            key={rel ? undefined : key}
+            key={key}
             href={link[2]}
             {...(rel ? { target: "_blank", rel } : {})}
           >
@@ -38,13 +38,7 @@ function renderInline(text: string): ReactNode[] {
           </a>
         )
         if (rel) {
-          nodes.push(
-            <AffiliateAdWrap key={key}>
-              {anchor} <AffiliateAdTag />
-            </AffiliateAdWrap>
-          )
-        } else {
-          nodes.push(anchor)
+          nodes.push("\u00a0", <AffiliateAdTag key={`${key}-ad`} />)
         }
       }
     }

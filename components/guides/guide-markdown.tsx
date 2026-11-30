@@ -6,11 +6,7 @@ import type { Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
 import { guideAffiliateRel } from "@/lib/guide-links"
-import {
-  AffiliateAdTag,
-  AffiliateAdWrap,
-  stripVisibleAffiliateSuffix
-} from "@/components/affiliate-ad-tag"
+import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
 import { regionLabelForTable } from "@/lib/guide-table-scroll"
 import "@/styles/prose.css"
 import "@/styles/guide-tracker.css"
@@ -127,12 +123,14 @@ function markdownComponents(
       const rel = guideAffiliateRel(href)
       if (rel) {
         return (
-          <AffiliateAdWrap>
+          <>
             <a href={href} target="_blank" rel={rel}>
               {children}
-            </a>{" "}
+            </a>
+            {/* No-break space: the tag never wraps away from its link. */}
+            {"\u00a0"}
             <AffiliateAdTag />
-          </AffiliateAdWrap>
+          </>
         )
       }
       return <a href={href}>{children}</a>
@@ -219,7 +217,7 @@ export function GuideMarkdown({
           sectionTitle
         )}
       >
-        {stripVisibleAffiliateSuffix(source)}
+        {source}
       </ReactMarkdown>
     </div>
   )

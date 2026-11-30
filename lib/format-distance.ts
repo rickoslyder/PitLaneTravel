@@ -72,9 +72,10 @@ const KM_FIGURE =
 /**
  * Adds miles after every "N km" or "N–M km" in text that is already worded
  * for display, e.g. "about 15–20 km" becomes "about 15–20 km (9–12 mi)".
- * A figure that already carries miles in brackets is left alone, as are
- * speeds ("km/h"). Race names such as "Qatar 1812 km" are not distances, so
- * only pass distance text in.
+ * A figure that already carries miles in brackets is left alone, as is a km
+ * figure that is the bracketed conversion of miles-first copy, and speeds
+ * ("km/h"). Running text through twice changes nothing. Race names such as
+ * "Qatar 1812 km" are not distances, so only pass distance text in.
  */
 /**
  * True when this "N km" is already a conversion: either miles follow in

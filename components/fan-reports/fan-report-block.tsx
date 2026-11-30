@@ -18,7 +18,7 @@ export function FanReportLabel({ className }: { className?: string }) {
       data-fan-report-label=""
       className={cn("flex flex-wrap items-center gap-2", className)}
     >
-      <span className={cn(pill, "text-brand border-brand")}>
+      <span className={cn(pill, "text-brand-text border-brand-text")}>
         <Users aria-hidden="true" className="size-3.5" />
         {FAN_REPORT_LABEL}
       </span>

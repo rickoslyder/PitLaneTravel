@@ -1,3 +1,4 @@
+import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
 import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
 import { rehypeTableSectionTitles } from "@/components/guides/guide-markdown"
@@ -39,10 +40,18 @@ function isSponsoredHref(href: string): boolean {
   }
 }
 
+const SPONSORED_ANCHOR =
+  /<a href="([^"]+)" rel="sponsored nofollow">([^<]+)<\/a>/g
+
+/** Hrefs the approved copy marks rel="sponsored", so each gets an Ad tag. */
+export function sponsoredHrefs(source: string): Set<string> {
+  return new Set(Array.from(source.matchAll(SPONSORED_ANCHOR), m => m[1]))
+}
+
 /** HTML anchors in the approved copy become markdown links with the same rel. */
 export function articleMarkdown(source: string): string {
   return source.replace(
-    /<a href="([^"]+)" rel="sponsored nofollow">([^<]+)<\/a>/g,
+    SPONSORED_ANCHOR,
     (_, href, label) => `[${label}](${href})`
   )
 }
@@ -59,16 +68,22 @@ export function RaceHubArticle({
   sectionTitle?: string
 }) {
   let paragraph = 0
+  const sponsored = sponsoredHrefs(source)
   const components: Components = {
     ...demotedMarkdownHeadings,
     a: ({ href, children }) => {
       if (!href) return <>{children}</>
       if (href.startsWith("/")) return <Link href={href}>{children}</Link>
-      if (isSponsoredHref(href)) {
+      if (isSponsoredHref(href) || sponsored.has(href)) {
         return (
-          <a href={href} rel={AFFILIATE_LINK_REL}>
-            {children}
-          </a>
+          <>
+            <a href={href} rel={AFFILIATE_LINK_REL}>
+              {children}
+            </a>
+            {/* No-break space: the tag never wraps away from its link. */}
+            {"\u00a0"}
+            <AffiliateAdTag />
+          </>
         )
       }
       return <a href={href}>{children}</a>

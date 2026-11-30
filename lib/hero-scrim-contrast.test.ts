@@ -97,9 +97,8 @@ describe("race hero fallback contrast", () => {
     expect(notice).toContain(
       "See upcoming ${finishedSeriesLabel(series) || calendar.name} races"
     )
-    expect(page).toContain("index: false")
-    expect(page).toContain("follow: true")
-    expect(sitemap).toContain("isSitemapIndexableRace")
-    expect(sitemapRoutes).toContain("raceHasFinished")
+    expect(page).not.toContain("index: false")
+    expect(sitemap).toContain("sitemapRaceDetailEntries")
+    expect(sitemapRoutes).not.toContain("raceHasFinished")
   })
 })
