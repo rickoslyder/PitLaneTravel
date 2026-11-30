@@ -418,8 +418,26 @@ export function CircuitFinder({
                 </div>
               </div>
             </div>
+            <div className="hidden lg:block lg:shrink-0">
+              <label className="sr-only" htmlFor="series-filter">
+                {TRAVEL_HUB_UI.allSeries}
+              </label>
+              <select
+                id="series-filter"
+                value={series}
+                onChange={event => setSeries(event.target.value)}
+                className="border-input bg-background text-small focus-visible:ring-foreground h-9 rounded-md border px-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
+              >
+                <option value="all">{TRAVEL_HUB_UI.allSeries}</option>
+                {TRAVEL_HUB_SERIES.map(item => (
+                  <option key={item.slug} value={item.slug}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
+            </div>
             <div
-              className="flex min-w-0 flex-nowrap gap-2 overflow-x-auto [scrollbar-width:thin] max-lg:flex-wrap lg:min-w-[16rem] lg:flex-1"
+              className="flex min-w-0 flex-wrap gap-2 lg:hidden"
               role="group"
               aria-label={TRAVEL_HUB_UI.allSeries}
             >
