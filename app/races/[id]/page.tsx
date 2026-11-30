@@ -151,14 +151,6 @@ export async function generateMetadata({
     circuitLocation: circuit?.location
   })
 
-  const finished = raceHasFinished(
-    {
-      status: race.status,
-      date: race.date,
-      weekend_end: race.weekend_end
-    },
-    new Date()
-  )
   const seo = pageSeo(race.slug ? `/races/${race.slug}` : `/races/${id}`)
 
   return {
@@ -170,8 +162,7 @@ export async function generateMetadata({
       description: copy.openGraph.description,
       url: seo.openGraph.url,
       images: seo.openGraph.images
-    },
-    ...(finished ? { robots: { index: false, follow: true } } : {})
+    }
   }
 }
 
