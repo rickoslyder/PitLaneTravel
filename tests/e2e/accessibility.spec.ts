@@ -1394,6 +1394,15 @@ test.describe("dark mode contrast", () => {
     const AxeBuilder = (await import("@axe-core/playwright")).default
 
     async function openDark(path: string) {
+      // Start each path from the light theme so SSR and hydration match.
+      // A dark localStorage value from a previous path would mismatch.
+      await page.evaluate(() => {
+        try {
+          localStorage.setItem("theme", "light")
+        } catch {
+          // First navigation may have no origin yet.
+        }
+      }).catch(() => undefined)
       await page.goto(path)
       const toggle = page.getByRole("button", {
         name: /Switch to (dark|light) theme/
