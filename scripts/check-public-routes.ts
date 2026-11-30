@@ -6,7 +6,7 @@ import { parseString } from "xml2js"
 export const SCHEMA_VERSION = 1
 export const SCENARIO_SCHEMA_VERSION = 1
 export const MIN_ROUTES = 1
-export const MAX_ROUTES = 250
+export const MAX_ROUTES = 1000
 export const PROBE_CONCURRENCY = 4
 export const PROBE_TIMEOUT_MS = 10_000
 export const SITEMAP_TIMEOUT_MS = 15_000

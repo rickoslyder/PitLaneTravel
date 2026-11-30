@@ -10,7 +10,6 @@ import {
   seriesTable
 } from "@/db/schema"
 import { and, eq, isNotNull, ne } from "drizzle-orm"
-import { circuitHubPath } from "@/lib/circuit-hubs"
 import {
   groupCircuitTravel,
   listedHubCircuits
@@ -18,26 +17,27 @@ import {
 import { listGuides } from "@/lib/guides"
 import { publishedRaceHubSubpagePaths } from "@/lib/race-hub-subpages"
 import {
-  isSitemapIndexableRace,
   SITEMAP_STATIC_PATHS,
   SITEMAP_STATIC_ROUTE_META,
   SITE_ORIGIN,
+  sitemapCircuitHubEntries,
+  sitemapRaceDetailEntries,
+  sitemapRaceHistoryEntries,
   staticSitemapUrl
 } from "@/lib/sitemap-routes"
 import { slugify } from "@/lib/series"
 
 const BASE_URL = SITE_ORIGIN
 
-// Read the live races table on each request. A build-time snapshot, or the
-// previous daily ISR window (`revalidate = 86400`), kept a calendar import out
-// of the sitemap until the next deploy or the next revalidation. force-dynamic
-// picks up new rows with no code change. Finished races are still omitted.
+// Read the live tables on each request. There is no ISR window: force-dynamic
+// puts a newly finished race, its history page, or a newly filled hub into the
+// next response. A build-time snapshot would keep them out until the next deploy.
 export const dynamic = "force-dynamic"
 
 /**
- * Sitemap from the live database. Auth-gated routes (trips, bookings, budget)
- * and cancelled races are deliberately excluded. Finished races are excluded
- * by isSitemapIndexableRace. There is no season, series, or row limit.
+ * Sitemap from the live database. Auth-gated routes (trips, bookings, budget),
+ * cancelled races, and noindexed stub circuit hubs stay out. Past and upcoming
+ * races with a slug are included. There is no season, series, or row limit.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Static paths live in lib/sitemap-routes.ts.
@@ -81,9 +81,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         .select({
           slug: racesTable.slug,
           updatedAt: racesTable.updatedAt,
-          status: racesTable.status,
-          date: racesTable.date,
-          weekendEnd: racesTable.weekendEnd
+          status: racesTable.status
         })
         .from(racesTable)
         .where(
@@ -91,7 +89,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         ),
       // Only races with a history record: /races/<slug>/history 404s without one.
       db
-        .selectDistinct({ slug: racesTable.slug })
+        .select({
+          slug: racesTable.slug,
+          status: racesTable.status,
+          updatedAt: raceHistoryTable.updatedAt
+        })
         .from(raceHistoryTable)
         .innerJoin(racesTable, eq(raceHistoryTable.raceId, racesTable.id)),
       // Only circuits that actually have a guide get a page worth indexing.
@@ -105,9 +107,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       getHubCircuitsAction(),
       getCircuitTravelAction()
     ])
-    // The action returns one circuit per hub URL. Stub hubs (no Getting there
-    // section) stay off the sitemap until travel data fills them; the pages
-    // themselves still resolve.
+    // The action returns one circuit per hub URL: a circuit with at least one
+    // non-cancelled race. Stub hubs (no Getting there section) are noindexed
+    // until travel data fills them, so they stay off the sitemap. The pages
+    // themselves still return 200. If travel data cannot be read, keep every
+    // hub rather than hiding ones that are filled only by stored airports.
     const hubs = hubCircuits.isSuccess ? hubCircuits.data : []
     const listedHubs = travel.isSuccess
       ? listedHubCircuits(
@@ -115,28 +119,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           groupCircuitTravel(travel.data.locations, travel.data.transport)
         )
       : hubs
-    const hubPaths = listedHubs.map(c => circuitHubPath(c.name))
-
-    const now = new Date()
-    // Finished weekends leave the sitemap on purpose via raceHasFinished
-    // (see isSitemapIndexableRace). The race-detail count falls as rounds end.
-    const indexableRaces = races.filter(race =>
-      isSitemapIndexableRace(
-        {
-          slug: race.slug,
-          status: race.status,
-          date: race.date,
-          weekendEnd: race.weekendEnd
-        },
-        now
-      )
-    )
-    const indexableSlugs = new Set(indexableRaces.map(race => race.slug))
-    const finishedSlugs = new Set(
-      races
-        .filter(race => race.slug && !indexableSlugs.has(race.slug))
-        .map(race => race.slug)
-    )
 
     return [
       ...staticRoutes,
@@ -147,31 +129,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "weekly" as const,
         priority: 0.9
       })),
-      ...hubPaths.map(pathname => ({
-        url: `${BASE_URL}${pathname}`,
-        changeFrequency: "weekly" as const,
-        priority: 0.8
-      })),
+      ...sitemapCircuitHubEntries(listedHubs),
       ...guidedCircuits.map(c => ({
         url: `${BASE_URL}/circuits/${slugify(c.name)}/grandstands`,
         changeFrequency: "monthly" as const,
         priority: 0.8
       })),
-      ...indexableRaces.map(r => ({
-        url: `${BASE_URL}/races/${r.slug}`,
-        lastModified: r.updatedAt,
-        changeFrequency: "weekly" as const,
-        priority: 0.9
-      })),
-      // Only races that actually have a history record — the page 404s otherwise, and a
-      // sitemap full of 404s damages crawl trust.
-      ...racesWithHistory
-        .filter(r => r.slug && !finishedSlugs.has(r.slug))
-        .map(r => ({
-          url: `${BASE_URL}/races/${r.slug}/history`,
-          changeFrequency: "monthly" as const,
-          priority: 0.6
-        }))
+      // Past and upcoming races. History URLs are only races that have a
+      // history row — the page 404s otherwise.
+      ...sitemapRaceDetailEntries(races),
+      ...sitemapRaceHistoryEntries(racesWithHistory)
     ]
   } catch (error) {
     // A DB outage must not fail the build; serve the static routes at minimum.
