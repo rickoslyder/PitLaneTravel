@@ -79,7 +79,7 @@ describe("raceKeyFacts ticket status", () => {
     expect(facts.finished).toBe(false)
     expect(facts.ticket).toEqual({
       label: "On sale",
-      checkedOnLabel: "checked 28 November 2026",
+      checkedOnLabel: "checked November 28, 2026",
       sellerUrl: "https://ticketing.formula1.com/bahrain/",
       sellerName: "Official F1 ticket store"
     })
@@ -161,7 +161,7 @@ describe("raceDatesLabel", () => {
         weekend_start: "2026-06-10T00:00:00.000Z",
         weekend_end: "2026-06-14T00:00:00.000Z"
       })
-    ).toBe("Jun 10 - Jun 14, 2026")
+    ).toBe("June 10\u201314, 2026")
   })
 
   it("shows one date when the weekend starts and ends on the same day", () => {

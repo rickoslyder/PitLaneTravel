@@ -18,7 +18,7 @@ export default async function ContactPage() {
       <PageIntro
         className="mb-12 py-0"
         eyebrow={
-          <span className="inline-block rounded-full bg-red-100 p-3 dark:bg-red-900/30">
+          <span className="bg-brand-tint inline-block rounded-full p-3">
             <Mail className="text-foreground size-6" />
           </span>
         }
@@ -33,7 +33,7 @@ export default async function ContactPage() {
             <h2 className="mb-6 text-2xl font-semibold">Get in Touch</h2>
             <div className="space-y-6">
               <div className="flex items-start gap-4">
-                <div className="rounded-full bg-red-100 p-2 dark:bg-red-900/30">
+                <div className="bg-brand-tint rounded-full p-2">
                   <Mail className="text-foreground size-5" />
                 </div>
                 <div>

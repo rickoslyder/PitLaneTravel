@@ -202,7 +202,8 @@ describe("grandstand fan-note render", () => {
     const text = visibleText(html)
     expect(text).toContain(LANDOSTAND)
     expect(text).toContain("F1 fans, 2026")
-    expect(text).toContain("Fans say")
+    expect(text).toContain("What fans say")
+    expect(text).toContain("Fan reports")
     expect(html).toContain(
       'href="https://www.reddit.com/comments/1waka4w/_/p8iohh1/"'
     )
@@ -337,7 +338,8 @@ describe("grandstand fan-note render", () => {
     expect(text).not.toMatch(/last checked/i)
     expect(text).toContain(LANDOSTAND)
     expect(text).toContain("F1 fans, 2026")
-    expect(text).toContain("Fans say")
+    expect(text).toContain("What fans say")
+    expect(text).toContain("Fan reports")
     expect(html).toContain('href="#grandstand-landostand-stowe"')
     expect(html).not.toContain("Becketts")
     expect(text).not.toContain("most expansive view")

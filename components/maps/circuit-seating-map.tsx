@@ -213,8 +213,8 @@ function SeatingPins({
             }}
             className={
               overlay
-                ? `pointer-events-auto absolute left-[var(--pin-x)] top-[var(--pin-y)] flex aspect-square w-[var(--pin-d)] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#b64a27] p-0 text-[10px] font-bold leading-none text-white ring-2 ring-[#f7f4eb] hover:ring-[#e10600] focus-visible:outline-none focus-visible:ring-[#e10600] disabled:pointer-events-none disabled:opacity-40 data-[active=true]:ring-[#e10600] sm:text-[13px] ${desktopOnly ? "" : "max-sm:left-[var(--pin-x-mobile)] max-sm:top-[var(--pin-y-mobile)] max-sm:w-[var(--pin-d-mobile)]"}`
-                : `pointer-events-auto absolute left-[var(--pin-x)] top-[var(--pin-y)] size-11 -translate-x-1/2 -translate-y-1/2 rounded-full bg-transparent p-0 hover:ring-2 hover:ring-inset hover:ring-[#e10600] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#e10600] disabled:pointer-events-none disabled:opacity-40 data-[active=true]:ring-2 data-[active=true]:ring-inset data-[active=true]:ring-[#e10600] ${desktopOnly ? "" : "max-sm:left-[var(--pin-x-mobile)] max-sm:top-[var(--pin-y-mobile)]"}`
+                ? `hover:ring-brand focus-visible:ring-brand data-[active=true]:ring-brand pointer-events-auto absolute left-[var(--pin-x)] top-[var(--pin-y)] flex aspect-square w-[var(--pin-d)] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#b64a27] p-0 text-[10px] font-bold leading-none text-white ring-2 ring-[#f7f4eb] focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40 sm:text-[13px] ${desktopOnly ? "" : "max-sm:left-[var(--pin-x-mobile)] max-sm:top-[var(--pin-y-mobile)] max-sm:w-[var(--pin-d-mobile)]"}`
+                : `hover:ring-brand focus-visible:ring-brand data-[active=true]:ring-brand pointer-events-auto absolute left-[var(--pin-x)] top-[var(--pin-y)] size-11 -translate-x-1/2 -translate-y-1/2 rounded-full bg-transparent p-0 hover:ring-2 hover:ring-inset focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-40 data-[active=true]:ring-2 data-[active=true]:ring-inset ${desktopOnly ? "" : "max-sm:left-[var(--pin-x-mobile)] max-sm:top-[var(--pin-y-mobile)]"}`
             }
           >
             {overlay ? pin.label : null}
@@ -385,7 +385,7 @@ function TrackMapOnly({
                     <button
                       type="button"
                       data-active={active ? "true" : "false"}
-                      className={`text-foreground inline-flex min-h-11 items-center text-left font-medium underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e10600] ${active ? "underline" : ""}`}
+                      className={`text-foreground focus-visible:ring-brand inline-flex min-h-11 items-center text-left font-medium underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 ${active ? "underline" : ""}`}
                       onPointerEnter={event => {
                         if (event.pointerType === "touch") return
                         sync?.setHoverSlug(grandstand.slug)

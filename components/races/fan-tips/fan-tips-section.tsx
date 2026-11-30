@@ -6,6 +6,7 @@ import {
   type FanTipStatusPart,
   type FanTipsBox
 } from "@/content/fan-tips"
+import { FanReportBlock } from "@/components/fan-reports/fan-report-block"
 import { FanTipSlotSourceLine } from "@/components/races/fan-tips/fan-tip-slot-source"
 
 const EXTERNAL_LINK_REL = "noopener noreferrer"
@@ -36,11 +37,14 @@ export function FanTipsBoxView({ tips }: { tips: FanTipsBox }) {
       aria-labelledby={headingId}
       className="max-w-page px-gutter mx-auto w-full min-w-0 pt-8"
     >
-      <div className="bg-card rounded-lg border p-5 sm:p-6">
-        <h2 id={headingId} className="text-h2 font-semibold">
-          {tips.heading}
-        </h2>
-        <p className="text-muted-foreground mt-3 text-base italic">
+      <FanReportBlock
+        heading={
+          <h2 id={headingId} className="text-h2 font-semibold">
+            {tips.heading}
+          </h2>
+        }
+      >
+        <p className="text-muted-foreground text-base italic">
           <FanTipStatusParts parts={fanTipsStatusParts(tips)} />
         </p>
         {tips.leads.map(lead => (
@@ -82,7 +86,7 @@ export function FanTipsBoxView({ tips }: { tips: FanTipsBox }) {
             ))}
           </ul>
         </div>
-      </div>
+      </FanReportBlock>
     </section>
   )
 }

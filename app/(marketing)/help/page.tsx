@@ -104,7 +104,7 @@ export default async function HelpPage() {
       <PageIntro
         className="mb-10 py-0"
         eyebrow={
-          <span className="inline-block rounded-full bg-red-100 p-3 dark:bg-red-900/30">
+          <span className="bg-brand-tint inline-block rounded-full p-3">
             <LifeBuoy className="text-foreground size-6" />
           </span>
         }

@@ -10,7 +10,7 @@ import {
 } from "@/components/races/tickets/ticket-presentation"
 
 const primaryClassName =
-  "group relative bg-[#E10600] px-4 py-2 text-sm font-medium text-white transition-all duration-300 hover:scale-105 hover:bg-[#b50500] hover:shadow-[0_0_30px_rgba(225,6,0,0.4)] sm:p-6 sm:text-base"
+  "group relative bg-brand text-brand-foreground hover:bg-brand-hover active:bg-brand-pressed px-4 py-2 text-sm font-medium transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_rgba(139,90,46,0.4)] sm:p-6 sm:text-base"
 
 const quietClassName =
   "border-white/40 bg-white/10 px-4 py-2 text-sm font-medium text-white shadow-none backdrop-blur-md hover:bg-white/20 hover:text-white sm:p-6 sm:text-base"

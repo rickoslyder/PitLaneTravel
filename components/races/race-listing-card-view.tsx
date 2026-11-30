@@ -130,7 +130,7 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
         />
       ) : null}
       {model.cancelled ? (
-        <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700 dark:bg-red-950 dark:text-red-300">
+        <span className="bg-destructive/10 text-destructive dark:bg-destructive dark:text-destructive-foreground inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold">
           Cancelled
         </span>
       ) : null}
@@ -195,7 +195,8 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
               <RaceImageFallback
                 title={model.fallbackTitle}
                 circuitName={model.fallbackCircuit}
-                series={model.fallbackSeries}
+                // The card already lays its series badge over this corner.
+                series={model.seriesLabel ? null : model.fallbackSeries}
                 accentColor={model.fallbackAccent}
                 country={model.fallbackCountry}
                 dateLabel={model.fallbackDate}
@@ -231,7 +232,7 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
               <span>{model.dateLabel}</span>
             </div>
             {model.cancelled && model.cancellationReason ? (
-              <p className="race-listing-reason text-xs text-red-600 dark:text-red-400">
+              <p className="race-listing-reason text-destructive dark:text-destructive-foreground text-xs">
                 {model.cancellationReason}
               </p>
             ) : null}

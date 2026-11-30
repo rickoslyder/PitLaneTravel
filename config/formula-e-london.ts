@@ -4,7 +4,7 @@
  * guides, and other venue text that is not a single 2026 race row.
  */
 export const FORMULA_E_LONDON_VENUE_NOTE =
-  "Formula E London moves to Brands Hatch for Season 13 (29-30 May 2027, provisional)."
+  "Formula E London moves to Brands Hatch for Season 13 (May 29–30, 2027, provisional)."
 
 export function isEvergreenFormulaELondonVenue(
   value: string | null | undefined

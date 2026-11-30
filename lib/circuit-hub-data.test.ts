@@ -229,7 +229,7 @@ describe("circuit hub with data", () => {
     expect(html).toContain('href="/races/abu-dhabi-grand-prix-2027-f1-2027"')
     expect(html).toMatch(/checked \d{1,2} \w+ 2026/)
     expect(hub.keyFacts[3].text).toBe(
-      "Zayed International Airport (AUH), 8 km from the circuit"
+      "Zayed International Airport (AUH), 8 km (5 mi) from the circuit"
     )
     expect(hub.keyFacts[4].text).toBe(
       "From Zayed International Airport (AUH): About 15 minutes."

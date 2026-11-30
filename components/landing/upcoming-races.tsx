@@ -140,7 +140,8 @@ export function UpcomingRaces({
                             {
                               weekday: "long",
                               month: "long",
-                              day: "numeric"
+                              day: "numeric",
+                              year: "numeric"
                             },
                             race.circuit?.timezone_id
                           )}

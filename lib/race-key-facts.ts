@@ -1,4 +1,3 @@
-import { format, parseISO } from "date-fns"
 import { type RaceTicketStatus } from "@/data/race-ticket-status"
 import {
   officialSellerHref,
@@ -6,8 +5,8 @@ import {
 } from "@/lib/public-ticket-status"
 import { raceHasFinished } from "@/lib/finished-race"
 import {
-  formatRaceCalendarDate,
-  formatRaceDateRange
+  formatIsoCalendarDay,
+  formatRaceWeekendLabel
 } from "@/lib/race-datetime"
 import type { RaceWithDetails } from "@/types/race"
 
@@ -33,11 +32,9 @@ const TICKET_LABELS: Record<RaceTicketStatus, string> = {
   register_interest: "Register interest (not on general sale yet)"
 }
 
-/** `2026-11-28` becomes "28 November 2026". */
+/** `2026-11-28` becomes "checked November 28, 2026". */
 function checkedOnLabel(checkedOn: string): string {
-  const parsed = parseISO(checkedOn)
-  if (Number.isNaN(parsed.getTime())) return checkedOn
-  return `checked ${format(parsed, "d MMMM yyyy")}`
+  return `checked ${formatIsoCalendarDay(checkedOn)}`
 }
 
 /** Weekend range, or the race date when no weekend is stored. */
@@ -47,11 +44,7 @@ export function raceDatesLabel(race: {
   weekend_end?: string | null
   circuit?: { timezone_id?: string | null } | null
 }): string {
-  const timeZoneId = race.circuit?.timezone_id
-  if (race.weekend_start && race.weekend_end) {
-    return formatRaceDateRange(race.weekend_start, race.weekend_end, timeZoneId)
-  }
-  return formatRaceCalendarDate(race.date, undefined, timeZoneId)
+  return formatRaceWeekendLabel(race)
 }
 
 function distinctLocation(
