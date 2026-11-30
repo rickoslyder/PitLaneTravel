@@ -156,7 +156,14 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
     >
       <div className="race-listing-main contents">
         <CardHeader className="race-listing-header pb-4">
-          <div className="race-listing-photo relative aspect-[16/9] overflow-hidden rounded-lg">
+          <div
+            className={cn(
+              "race-listing-photo relative aspect-[16/9] rounded-lg",
+              // The photo fills and clips to the frame. The fallback stays in
+              // flow, so the aspect ratio is a minimum and the frame can grow.
+              model.image && "overflow-hidden"
+            )}
+          >
             <div className="race-listing-badges-overlay absolute left-2 top-2 z-10 flex gap-1.5">
               {badges}
             </div>
@@ -197,6 +204,8 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
                 circuitName={model.fallbackCircuit}
                 // The card already lays its series badge over this corner.
                 series={model.seriesLabel ? null : model.fallbackSeries}
+                // The frame no longer clips the fallback, so round it here.
+                className="rounded-lg"
                 accentColor={model.fallbackAccent}
                 country={model.fallbackCountry}
                 dateLabel={model.fallbackDate}
@@ -262,6 +271,7 @@ export const raceListingListStyles = `
 [data-race-view="list"] .race-listing-content{padding-bottom:.5rem;row-gap:.375rem}
 [data-race-view="list"] .race-listing-title-row > [data-coverage-badge]{margin-top:0}
 .race-listing-title-row > [data-coverage-badge]{margin-top:.625rem}
+.race-listing-photo[data-race-photo-failed]{overflow:visible !important}
 .race-listing-photo[data-race-photo-failed] .race-listing-img,
 .race-listing-photo[data-race-photo-failed] .race-photo-credit{display:none !important}
 .race-listing-photo[data-race-photo-failed] > .hidden{display:block !important}

@@ -42,7 +42,8 @@ function clampLines(lines: number): CSSProperties {
 
 /**
  * The track doodle. It sits in the top row beside the flag, in its own flex
- * slot, so it can never run over the race name, venue or date below.
+ * slot, so it can never run over the race name, venue or date below. It also
+ * narrows with the card so the top row stays clear on the smallest cards.
  */
 function FallbackMark() {
   return (
@@ -50,7 +51,12 @@ function FallbackMark() {
       aria-hidden="true"
       data-race-fallback-mark=""
       viewBox="0 0 160 96"
-      style={{ display: "block", width: 44, height: "auto", flexShrink: 0 }}
+      style={{
+        display: "block",
+        width: "clamp(30px, 12cqw, 44px)",
+        height: "auto",
+        flexShrink: 0
+      }}
     >
       <path
         d="M24 70c2-28 24-46 52-46h16c18 0 32 12 34 28 2 18-12 32-30 32-12 0-20-6-22-16-2-12 8-20 20-18"
@@ -76,7 +82,9 @@ function FallbackMark() {
  * Designed stand-in when a race has no series-correct photo.
  * Paper and copper, with the race name, series, country, and date.
  * Venue files in track_map_url are dark diagrams, so this draws a line
- * instead of painting those files. The parent's aspect ratio holds the frame.
+ * instead of painting those files. It sits in normal flow, so the parent's
+ * aspect ratio is a minimum: long names grow the frame instead of spilling
+ * below it, and the frame is never clipped.
  */
 export function RaceImageFallback({
   title,
@@ -103,7 +111,7 @@ export function RaceImageFallback({
 
   return (
     <div
-      className={cn("absolute inset-0 overflow-hidden", className)}
+      className={cn("relative flex w-full flex-col", className)}
       style={{
         backgroundColor: RACE_FALLBACK_PAPER,
         backgroundImage:
@@ -111,6 +119,9 @@ export function RaceImageFallback({
         color: RACE_FALLBACK_INK,
         borderLeft: `4px solid ${RACE_FALLBACK_BRAND}`,
         boxShadow: "inset 0 0 0 1px rgba(28, 25, 22, 0.14)",
+        // The parent's aspect ratio is a minimum, not a fixed height, so the
+        // card grows with its type instead of clipping the date line.
+        minHeight: "100%",
         // Type and padding scale with the card, so the date line always fits
         // inside the frame on the narrowest cards.
         containerType: "inline-size"
@@ -126,7 +137,7 @@ export function RaceImageFallback({
           position: "relative",
           zIndex: 1,
           display: "flex",
-          height: "100%",
+          flex: "1 1 auto",
           flexDirection: "column",
           justifyContent: "space-between",
           padding: compact
