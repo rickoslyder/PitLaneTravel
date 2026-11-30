@@ -24,15 +24,15 @@
     "stayAreas": [
       {
         "name": "Zandvoort (station area and beach)",
-        "summary": "a 10-minute walk from the station to the circuit."
+        "summary": "A 10-minute walk from the station to the circuit."
       },
       {
         "name": "Haarlem",
-        "summary": "about 15 minutes by train to Zandvoort, and bus 81 runs from Haarlem station to the main entrance."
+        "summary": "About 15 minutes by train to Zandvoort, and bus 81 runs from Haarlem station to the main entrance."
       },
       {
         "name": "Amsterdam (Centraal)",
-        "summary": "about 25 minutes by train to Zandvoort, or bus 80."
+        "summary": "About 25 minutes by train to Zandvoort, or bus 80."
       }
     ]
   },
@@ -133,17 +133,17 @@
         {
           "id": "zandvoort-station-area-and-beach",
           "title": "Zandvoort (station area and beach)",
-          "body": "a 10-minute walk from the station to the circuit."
+          "body": "A 10-minute walk from the station to the circuit."
         },
         {
           "id": "haarlem",
           "title": "Haarlem",
-          "body": "about 15 minutes by train to Zandvoort, and bus 81 runs from Haarlem station to the main entrance."
+          "body": "About 15 minutes by train to Zandvoort, and bus 81 runs from Haarlem station to the main entrance."
         },
         {
           "id": "amsterdam-centraal",
           "title": "Amsterdam (Centraal)",
-          "body": "about 25 minutes by train to Zandvoort, or bus 80."
+          "body": "About 25 minutes by train to Zandvoort, or bus 80."
         }
       ]
     }

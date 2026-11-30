@@ -30,7 +30,7 @@
     "stayAreas": [
       {
         "name": "Haitang Bay",
-        "summary": "the resort hotel strip where the circuit runs. It's served by Airport Bus Line 2."
+        "summary": "The resort hotel strip where the circuit runs. It's served by Airport Bus Line 2."
       }
     ]
   },
@@ -105,7 +105,7 @@
         {
           "id": "haitang-bay",
           "title": "Haitang Bay",
-          "body": "the resort hotel strip where the circuit runs. It's served by Airport Bus Line 2."
+          "body": "The resort hotel strip where the circuit runs. It's served by Airport Bus Line 2."
         }
       ]
     }

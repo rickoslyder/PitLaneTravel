@@ -31,11 +31,11 @@
     "stayAreas": [
       {
         "name": "Microcentro / San Nicolás",
-        "summary": "the central hotel district. Subte Line E runs from the centre to Plaza de los Virreyes for the Premetro."
+        "summary": "The central hotel district. Subte Line E runs from the centre to Plaza de los Virreyes for the Premetro."
       },
       {
         "name": "Palermo",
-        "summary": "a large hotel area in the north of the city. It's close to Aeroparque (AEP)."
+        "summary": "A large hotel area in the north of the city. It's close to Aeroparque (AEP)."
       }
     ]
   },
@@ -124,12 +124,12 @@
         {
           "id": "microcentro-san-nicolas",
           "title": "Microcentro / San Nicolás",
-          "body": "the central hotel district. Subte Line E runs from the centre to Plaza de los Virreyes for the Premetro."
+          "body": "The central hotel district. Subte Line E runs from the centre to Plaza de los Virreyes for the Premetro."
         },
         {
           "id": "palermo",
           "title": "Palermo",
-          "body": "a large hotel area in the north of the city. It's close to Aeroparque (AEP)."
+          "body": "A large hotel area in the north of the city. It's close to Aeroparque (AEP)."
         }
       ]
     }

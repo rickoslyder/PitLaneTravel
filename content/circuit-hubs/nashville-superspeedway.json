@@ -24,11 +24,11 @@
     "stayAreas": [
       {
         "name": "Downtown Nashville",
-        "summary": "the starting point for the race-day shuttle at Music City Center."
+        "summary": "The starting point for the race-day shuttle at Music City Center."
       },
       {
         "name": "Lebanon, Tennessee",
-        "summary": "the city nearest the track."
+        "summary": "The city nearest the track."
       }
     ]
   },
@@ -116,12 +116,12 @@
         {
           "id": "downtown-nashville",
           "title": "Downtown Nashville",
-          "body": "the starting point for the race-day shuttle at Music City Center."
+          "body": "The starting point for the race-day shuttle at Music City Center."
         },
         {
           "id": "lebanon-tennessee",
           "title": "Lebanon, Tennessee",
-          "body": "the city nearest the track."
+          "body": "The city nearest the track."
         }
       ]
     }

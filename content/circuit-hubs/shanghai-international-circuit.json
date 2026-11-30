@@ -12,7 +12,7 @@
       {
         "name": "Shanghai Hongqiao International",
         "code": "SHA",
-        "distance": "about 20 km",
+        "distance": "20 km",
         "note": "Take a taxi or ride-hailing car, or the Metro (Line 2 or 10), then change to Line 11 for Shanghai Circuit station.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -20,9 +20,9 @@
       {
         "name": "Shanghai Pudong International",
         "code": "PVG",
-        "distance": null,
-        "note": "the farther of the two airports, so allow plenty of time. Take a taxi or ride-hailing car, or Metro Line 2, then change to Line 11.",
-        "distanceSource": "pending",
+        "distance": "about 70 km",
+        "note": "The farther of the two airports, so allow plenty of time. Take a taxi or ride-hailing car, or Metro Line 2, then change to Line 11.",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],
@@ -35,11 +35,11 @@
     "stayAreas": [
       {
         "name": "Jiading New City",
-        "summary": "the Line 11 hub nearest the circuit. Volunteers helped here on race days."
+        "summary": "The Line 11 hub nearest the circuit. Volunteers helped here on race days."
       },
       {
         "name": "Central Shanghai (People's Square / Jing'an)",
-        "summary": "city-centre hotels. Line 11, via the Jiaotong University or Longde Rd interchange, takes about an hour."
+        "summary": "City-centre hotels. Line 11, via the Jiaotong University or Longde Rd interchange, takes about an hour."
       }
     ]
   },
@@ -57,11 +57,11 @@
           "items": [
             {
               "label": "Shanghai Hongqiao International (SHA)",
-              "text": "about 20 km from the circuit. Take a taxi or ride-hailing car, or the Metro (Line 2 or 10), then change to Line 11 for Shanghai Circuit station."
+              "text": "20 km from the circuit. Take a taxi or ride-hailing car, or the Metro (Line 2 or 10), then change to Line 11 for Shanghai Circuit station."
             },
             {
               "label": "Shanghai Pudong International (PVG)",
-              "text": "the farther of the two airports, so allow plenty of time. Take a taxi or ride-hailing car, or Metro Line 2, then change to Line 11."
+              "text": "About 70 km, the farther of the two airports, so allow plenty of time. Take a taxi or ride-hailing car, or Metro Line 2, then change to Line 11."
             }
           ],
           "body": null,
@@ -135,12 +135,12 @@
         {
           "id": "jiading-new-city",
           "title": "Jiading New City",
-          "body": "the Line 11 hub nearest the circuit. Volunteers helped here on race days."
+          "body": "The Line 11 hub nearest the circuit. Volunteers helped here on race days."
         },
         {
           "id": "central-shanghai-people-s-square-jing-an",
           "title": "Central Shanghai (People's Square / Jing'an)",
-          "body": "city-centre hotels. Line 11, via the Jiaotong University or Longde Rd interchange, takes about an hour."
+          "body": "City-centre hotels. Line 11, via the Jiaotong University or Longde Rd interchange, takes about an hour."
         }
       ]
     }

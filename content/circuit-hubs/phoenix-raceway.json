@@ -32,11 +32,11 @@
     "stayAreas": [
       {
         "name": "Avondale and Goodyear",
-        "summary": "the West Valley cities next to the track, around I-10 Exit 131."
+        "summary": "The West Valley cities next to the track, around I-10 Exit 131."
       },
       {
         "name": "Downtown Phoenix",
-        "summary": "along the I-10 West."
+        "summary": "Along the I-10 West."
       }
     ]
   },
@@ -128,12 +128,12 @@
         {
           "id": "avondale-and-goodyear",
           "title": "Avondale and Goodyear",
-          "body": "the West Valley cities next to the track, around I-10 Exit 131."
+          "body": "The West Valley cities next to the track, around I-10 Exit 131."
         },
         {
           "id": "downtown-phoenix",
           "title": "Downtown Phoenix",
-          "body": "along the I-10 West."
+          "body": "Along the I-10 West."
         }
       ]
     }

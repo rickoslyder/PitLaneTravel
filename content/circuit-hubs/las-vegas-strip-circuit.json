@@ -8,7 +8,7 @@
       {
         "name": "Harry Reid International",
         "code": "LAS",
-        "distance": "about 5 km",
+        "distance": "5 km",
         "note": "Take a taxi or rideshare, and allow much longer for race-week road closures.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -23,11 +23,11 @@
     "stayAreas": [
       {
         "name": "Park MGM / south-central Strip",
-        "summary": "an official rideshare point."
+        "summary": "An official rideshare point."
       },
       {
         "name": "Paradise Road (Virgin Hotels / Hughes Center)",
-        "summary": "official rideshare points east of the circuit."
+        "summary": "Official rideshare points east of the circuit."
       }
     ]
   },
@@ -45,7 +45,7 @@
           "items": [
             {
               "label": "Harry Reid International (LAS)",
-              "text": "about 5 km from the circuit. Take a taxi or rideshare, and allow much longer for race-week road closures."
+              "text": "5 km from the circuit. Take a taxi or rideshare, and allow much longer for race-week road closures."
             }
           ],
           "body": null,
@@ -122,12 +122,12 @@
         {
           "id": "park-mgm-south-central-strip",
           "title": "Park MGM / south-central Strip",
-          "body": "an official rideshare point."
+          "body": "An official rideshare point."
         },
         {
           "id": "paradise-road-virgin-hotels-hughes-center",
           "title": "Paradise Road (Virgin Hotels / Hughes Center)",
-          "body": "official rideshare points east of the circuit."
+          "body": "Official rideshare points east of the circuit."
         }
       ]
     }

@@ -26,7 +26,7 @@
     "stayAreas": [
       {
         "name": "Montmeló",
-        "summary": "the nearest station, with the free circuit bus to Gate 6."
+        "summary": "The nearest station, with the free circuit bus to Gate 6."
       },
       {
         "name": "Barcelona city centre (Arc de Triomf / Estació del Nord)",
@@ -34,7 +34,7 @@
       },
       {
         "name": "Lloret de Mar (Costa Brava)",
-        "summary": "weekend Sagalés coaches run to Gate 3."
+        "summary": "Weekend Sagalés coaches run to Gate 3."
       }
     ]
   },
@@ -142,7 +142,7 @@
         {
           "id": "montmelo",
           "title": "Montmeló",
-          "body": "the nearest station, with the free circuit bus to Gate 6."
+          "body": "The nearest station, with the free circuit bus to Gate 6."
         },
         {
           "id": "barcelona-city-centre-arc-de-triomf-estacio-del-nord",
@@ -152,7 +152,7 @@
         {
           "id": "lloret-de-mar-costa-brava",
           "title": "Lloret de Mar (Costa Brava)",
-          "body": "weekend Sagalés coaches run to Gate 3."
+          "body": "Weekend Sagalés coaches run to Gate 3."
         }
       ]
     }

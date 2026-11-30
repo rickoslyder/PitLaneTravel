@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { z } from "zod"
+import { withMiles } from "@/lib/format-distance"
 
 export const CIRCUIT_TRAVEL_CONTENT_DIR = path.join(
   process.cwd(),
@@ -246,17 +247,65 @@ function sameAirport(
   return left.name.trim().toLowerCase() === right.name.trim().toLowerCase()
 }
 
+/** Kilometres from a display distance such as "about 95 km" or "14 km away". */
+export function airportDistanceKilometres(
+  distance: string | null | undefined
+): number | null {
+  if (!distance) return null
+  const match = /(\d+(?:\.\d+)?)\s*km\b/i.exec(distance)
+  if (!match) return null
+  const value = Number(match[1])
+  return Number.isFinite(value) && value > 0 ? value : null
+}
+
+/** Capitalise the first letter, leaving the rest of the phrase as written. */
+export function capitalizePhrase(value: string): string {
+  const trimmed = value.trim()
+  if (!trimmed) return trimmed
+  const first = trimmed[0]
+  if (first !== first.toLocaleLowerCase()) return trimmed
+  return first.toLocaleUpperCase() + trimmed.slice(1)
+}
+
+/**
+ * Display order for airport cards: shorter published kilometre figures
+ * first, rows without a kilometre figure after them, original order otherwise.
+ */
+export function sortAirportsByDistance<T extends { distance?: string | null }>(
+  airports: readonly T[]
+): T[] {
+  return airports
+    .map((airport, index) => ({ airport, index }))
+    .sort((left, right) => {
+      const leftKm = airportDistanceKilometres(left.airport.distance)
+      const rightKm = airportDistanceKilometres(right.airport.distance)
+      if (leftKm == null && rightKm == null) return left.index - right.index
+      if (leftKm == null) return 1
+      if (rightKm == null) return -1
+      if (leftKm !== rightKm) return leftKm - rightKm
+      return left.index - right.index
+    })
+    .map(entry => entry.airport)
+}
+
 /**
  * Merge stored or curated airport rows into file content.
  *
- * - Editorial rows marked `overridesStoredDistance` (Jerez XRY and SVQ,
- *   Shanghai SHA and PVG, Kansas MCI) keep the draft phrase and never show
- *   a stored figure alongside it.
+ * - Editorial rows marked `overridesStoredDistance` keep their published
+ *   phrase and never show a stored figure alongside it.
  * - Rows whose distance is pending take the stored distance, when there
  *   is one.
  * - Stored airports missing from the draft (Shanghai Wuxi and Nantong,
  *   Aragón Reus) are appended, using the stored distance.
  */
+
+function withMilesIfPresent(
+  distance: string | null | undefined
+): string | null {
+  if (!distance) return distance ?? null
+  return withMiles(distance)
+}
+
 export function applyStoredAirports(
   content: CircuitTravelContent,
   airports: readonly StoredAirportInput[]
@@ -265,7 +314,10 @@ export function applyStoredAirports(
     editorial => {
       const stored = airports.find(row => sameAirport(editorial, row))
       if (editorial.overridesStoredDistance) {
-        return { ...editorial }
+        return {
+          ...editorial,
+          distance: withMilesIfPresent(editorial.distance)
+        }
       }
       if (
         stored?.distance &&
@@ -273,11 +325,14 @@ export function applyStoredAirports(
       ) {
         return {
           ...editorial,
-          distance: stored.distance,
+          distance: withMilesIfPresent(stored.distance),
           distanceSource: "stored"
         }
       }
-      return { ...editorial }
+      return {
+        ...editorial,
+        distance: withMilesIfPresent(editorial.distance)
+      }
     }
   )
 
@@ -286,7 +341,7 @@ export function applyStoredAirports(
     resolved.push({
       name: stored.name,
       code: stored.code ?? null,
-      distance: stored.distance,
+      distance: withMilesIfPresent(stored.distance),
       note: null,
       distanceSource: "stored"
     })

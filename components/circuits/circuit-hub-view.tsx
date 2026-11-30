@@ -26,7 +26,11 @@ import {
   CircuitPicker,
   type CircuitPickerOption
 } from "@/components/circuits/circuit-picker"
-import { CircuitTravelSections } from "@/components/circuits/circuit-travel-sections"
+import { LocatorThumb } from "@/components/circuits/locator-thumb"
+import {
+  CircuitTravelFactCards,
+  CircuitTravelSections
+} from "@/components/circuits/circuit-travel-sections"
 import { cn } from "@/lib/utils"
 
 const LINK = "underline underline-offset-4"
@@ -278,6 +282,13 @@ function Hero({ hub }: { hub: CircuitHub }) {
             <RacePhotoCredit credit={image.credit} />
           </figcaption>
         </figure>
+      ) : hub.geo ? (
+        <LocatorThumb
+          name={hub.name}
+          label={hub.place}
+          latitude={hub.geo.latitude}
+          longitude={hub.geo.longitude}
+        />
       ) : null}
     </section>
   )
@@ -610,6 +621,10 @@ export function CircuitHubView({
         />
       ))}
       <Hero hub={hub} />
+      {circuitPicker.length > 0 ? (
+        <CircuitPicker circuits={circuitPicker} currentSlug={hub.slug} />
+      ) : null}
+      {hub.travel ? <CircuitTravelFactCards travel={hub.travel} /> : null}
       {has("key-facts") ? <KeyFacts hub={hub} /> : null}
       {hub.overviewPhoto ? (
         <HubPhoto
@@ -637,9 +652,6 @@ export function CircuitHubView({
       {has("races") ? <Races hub={hub} /> : null}
       {has("tickets") ? <Tickets hub={hub} /> : null}
       {hub.seating ? <Seating seating={hub.seating} /> : null}
-      {circuitPicker.length > 0 ? (
-        <CircuitPicker circuits={circuitPicker} currentSlug={hub.slug} />
-      ) : null}
       {hub.travel ? (
         <CircuitTravelSections hub={hub} />
       ) : (

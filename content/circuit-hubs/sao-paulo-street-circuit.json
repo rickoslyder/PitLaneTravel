@@ -28,7 +28,7 @@
     "stayAreas": [
       {
         "name": "Santana and Tietê",
-        "summary": "the area around Portuguesa-Tietê station on Metrô Line 1. The special bus boards here."
+        "summary": "The area around Portuguesa-Tietê station on Metrô Line 1. The special bus boards here."
       }
     ]
   },
@@ -96,7 +96,7 @@
         {
           "id": "santana-and-tiete",
           "title": "Santana and Tietê",
-          "body": "the area around Portuguesa-Tietê station on Metrô Line 1. The special bus boards here."
+          "body": "The area around Portuguesa-Tietê station on Metrô Line 1. The special bus boards here."
         }
       ]
     }

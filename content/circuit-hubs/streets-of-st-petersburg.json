@@ -33,7 +33,7 @@
     "stayAreas": [
       {
         "name": "Downtown St. Petersburg",
-        "summary": "the circuit is downtown, and the Looper trolley links downtown hotels."
+        "summary": "The circuit is downtown, and the Looper trolley links downtown hotels."
       },
       {
         "name": "St. Pete Beach",
@@ -139,7 +139,7 @@
         {
           "id": "downtown-st-petersburg",
           "title": "Downtown St. Petersburg",
-          "body": "the circuit is downtown, and the Looper trolley links downtown hotels."
+          "body": "The circuit is downtown, and the Looper trolley links downtown hotels."
         },
         {
           "id": "st-pete-beach",

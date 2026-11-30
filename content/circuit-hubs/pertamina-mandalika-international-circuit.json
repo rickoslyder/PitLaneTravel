@@ -3,14 +3,15 @@
   "sources": [
     "https://gpticket.themandalikagp.com/motogp-mandalika/en/event-guide/",
     "https://inp.polri.go.id/artikel/west-nusa-tenggara-police-manage-mandalika-motogp-2026-traffic-and-parking-routes",
-    "https://www.themandalikagp.com/page/about/about-us"
+    "https://www.themandalikagp.com/page/about/about-us",
+    "https://injourney.id/media-publication/article/bandara-lombok-lokasi-fasilitas-dan-akses-ke-mandalika"
   ],
   "keyFacts": {
     "nearestAirports": [
       {
         "name": "Lombok Zainuddin Abdul Madjid International",
         "code": "LOP",
-        "distance": "around 30 minutes by road",
+        "distance": "about 25–30 minutes",
         "note": "via the BIL–Mandalika bypass. Take the free official shuttle, an official airport taxi or a hire car.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -31,7 +32,7 @@
     "stayAreas": [
       {
         "name": "Mataram",
-        "summary": "the provincial capital, with a free shuttle from the Islamic Center."
+        "summary": "The provincial capital, with a free shuttle from the Islamic Center."
       }
     ]
   },
@@ -49,7 +50,7 @@
           "items": [
             {
               "label": "Lombok Zainuddin Abdul Madjid International (LOP)",
-              "text": "around 30 minutes by road via the BIL–Mandalika bypass. Take the free official shuttle, an official airport taxi or a hire car."
+              "text": "about 25–30 minutes via the BIL–Mandalika bypass. Take the free official shuttle, an official airport taxi or a hire car."
             },
             {
               "label": "Bali Ngurah Rai International (DPS)",
@@ -119,7 +120,7 @@
         {
           "id": "mataram",
           "title": "Mataram",
-          "body": "the provincial capital, with a free shuttle from the Islamic Center."
+          "body": "The provincial capital, with a free shuttle from the Islamic Center."
         }
       ]
     }

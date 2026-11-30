@@ -30,7 +30,7 @@
     "stayAreas": [
       {
         "name": "Setor Central (near Terminal Paulo Garcia)",
-        "summary": "central Goiânia."
+        "summary": "Central Goiânia."
       },
       {
         "name": "Setor Leste Universitário (near Terminal Praça da Bíblia)",
@@ -137,7 +137,7 @@
         {
           "id": "setor-central-near-terminal-paulo-garcia",
           "title": "Setor Central (near Terminal Paulo Garcia)",
-          "body": "central Goiânia."
+          "body": "Central Goiânia."
         },
         {
           "id": "setor-leste-universitario-near-terminal-praca-da-biblia",

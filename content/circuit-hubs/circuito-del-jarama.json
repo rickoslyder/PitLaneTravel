@@ -25,15 +25,15 @@
     "stayAreas": [
       {
         "name": "North Madrid (Plaza de Castilla / Chamartín)",
-        "summary": "a hub for Metro lines 1, 9 and 10, and buses 171, 193 and 195 leave from Plaza de Castilla."
+        "summary": "A hub for Metro lines 1, 9 and 10, and buses 171, 193 and 195 leave from Plaza de Castilla."
       },
       {
         "name": "Las Tablas (Distrito Telefónica)",
-        "summary": "on Metro line 10, and the starting point for the free E-Prix shuttle."
+        "summary": "On Metro line 10, and the starting point for the free E-Prix shuttle."
       },
       {
         "name": "San Sebastián de los Reyes and Alcobendas",
-        "summary": "the towns nearest the circuit. Their centres are."
+        "summary": "The towns nearest the circuit. Their centres are."
       }
     ]
   },
@@ -136,17 +136,17 @@
         {
           "id": "north-madrid-plaza-de-castilla-chamartin",
           "title": "North Madrid (Plaza de Castilla / Chamartín)",
-          "body": "a hub for Metro lines 1, 9 and 10, and buses 171, 193 and 195 leave from Plaza de Castilla."
+          "body": "A hub for Metro lines 1, 9 and 10, and buses 171, 193 and 195 leave from Plaza de Castilla."
         },
         {
           "id": "las-tablas-distrito-telefonica",
           "title": "Las Tablas (Distrito Telefónica)",
-          "body": "on Metro line 10, and the starting point for the free E-Prix shuttle."
+          "body": "On Metro line 10, and the starting point for the free E-Prix shuttle."
         },
         {
           "id": "san-sebastian-de-los-reyes-and-alcobendas",
           "title": "San Sebastián de los Reyes and Alcobendas",
-          "body": "the towns nearest the circuit. Their centres are."
+          "body": "The towns nearest the circuit. Their centres are."
         }
       ]
     }

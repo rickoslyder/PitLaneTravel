@@ -24,7 +24,7 @@
     "stayAreas": [
       {
         "name": "Downtown Detroit",
-        "summary": "the venue is downtown, and the People Mover loops the district."
+        "summary": "The venue is downtown, and the People Mover loops the district."
       },
       {
         "name": "Midtown and New Center",
@@ -139,7 +139,7 @@
         {
           "id": "downtown-detroit",
           "title": "Downtown Detroit",
-          "body": "the venue is downtown, and the People Mover loops the district."
+          "body": "The venue is downtown, and the People Mover loops the district."
         },
         {
           "id": "midtown-and-new-center",

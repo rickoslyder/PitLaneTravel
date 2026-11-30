@@ -40,11 +40,11 @@
     "stayAreas": [
       {
         "name": "Gotemba",
-        "summary": "the station town for the event bus and the regular bus."
+        "summary": "The station town for the event bus and the regular bus."
       },
       {
         "name": "Oyama (Suruga-Oyama Station)",
-        "summary": "the nearest rail station to the West Gate. It's served by bus."
+        "summary": "The nearest rail station to the West Gate. It's served by bus."
       }
     ]
   },
@@ -156,12 +156,12 @@
         {
           "id": "gotemba",
           "title": "Gotemba",
-          "body": "the station town for the event bus and the regular bus."
+          "body": "The station town for the event bus and the regular bus."
         },
         {
           "id": "oyama-suruga-oyama-station",
           "title": "Oyama (Suruga-Oyama Station)",
-          "body": "the nearest rail station to the West Gate. It's served by bus."
+          "body": "The nearest rail station to the West Gate. It's served by bus."
         }
       ]
     }

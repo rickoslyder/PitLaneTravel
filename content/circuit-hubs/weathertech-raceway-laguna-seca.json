@@ -49,11 +49,11 @@
     "stayAreas": [
       {
         "name": "Monterey",
-        "summary": "on the Monterey Peninsula."
+        "summary": "On the Monterey Peninsula."
       },
       {
         "name": "Salinas",
-        "summary": "east of the track along the Monterey-Salinas Hwy (68)."
+        "summary": "East of the track along the Monterey-Salinas Hwy (68)."
       }
     ]
   },
@@ -158,12 +158,12 @@
         {
           "id": "monterey",
           "title": "Monterey",
-          "body": "on the Monterey Peninsula."
+          "body": "On the Monterey Peninsula."
         },
         {
           "id": "salinas",
           "title": "Salinas",
-          "body": "east of the track along the Monterey-Salinas Hwy (68)."
+          "body": "East of the track along the Monterey-Salinas Hwy (68)."
         }
       ]
     }

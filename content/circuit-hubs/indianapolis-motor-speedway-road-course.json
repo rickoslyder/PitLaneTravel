@@ -32,11 +32,11 @@
     "stayAreas": [
       {
         "name": "Speedway, Indiana",
-        "summary": "the town around the track. It's within walking distance."
+        "summary": "The town around the track. It's within walking distance."
       },
       {
         "name": "Downtown Indianapolis",
-        "summary": "home to the official race-day shuttle lot at 402 Kentucky Avenue."
+        "summary": "Home to the official race-day shuttle lot at 402 Kentucky Avenue."
       }
     ]
   },
@@ -125,12 +125,12 @@
         {
           "id": "speedway-indiana",
           "title": "Speedway, Indiana",
-          "body": "the town around the track. It's within walking distance."
+          "body": "The town around the track. It's within walking distance."
         },
         {
           "id": "downtown-indianapolis",
           "title": "Downtown Indianapolis",
-          "body": "home to the official race-day shuttle lot at 402 Kentucky Avenue."
+          "body": "Home to the official race-day shuttle lot at 402 Kentucky Avenue."
         }
       ]
     }

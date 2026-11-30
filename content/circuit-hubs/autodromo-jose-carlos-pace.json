@@ -33,19 +33,19 @@
     "stayAreas": [
       {
         "name": "Pinheiros",
-        "summary": "a boarding station for the express train, about 25 minutes non-stop to Cidade Dutra."
+        "summary": "A boarding station for the express train, about 25 minutes non-stop to Cidade Dutra."
       },
       {
         "name": "Morumbi (Morumbi Claro station)",
-        "summary": "an express-train boarding station on Line 9."
+        "summary": "An express-train boarding station on Line 9."
       },
       {
         "name": "Alto de Pinheiros / Villa Lobos",
-        "summary": "express-train boarding at Villa Lobos-Jaguaré."
+        "summary": "Express-train boarding at Villa Lobos-Jaguaré."
       },
       {
         "name": "Santo Amaro (Line 9)",
-        "summary": "on regular Line 9 towards Estação Autódromo, with the accessible vans at Jurubatuba."
+        "summary": "On regular Line 9 towards Estação Autódromo, with the accessible vans at Jurubatuba."
       }
     ]
   },
@@ -141,22 +141,22 @@
         {
           "id": "pinheiros",
           "title": "Pinheiros",
-          "body": "a boarding station for the express train, about 25 minutes non-stop to Cidade Dutra."
+          "body": "A boarding station for the express train, about 25 minutes non-stop to Cidade Dutra."
         },
         {
           "id": "morumbi-morumbi-claro-station",
           "title": "Morumbi (Morumbi Claro station)",
-          "body": "an express-train boarding station on Line 9."
+          "body": "An express-train boarding station on Line 9."
         },
         {
           "id": "alto-de-pinheiros-villa-lobos",
           "title": "Alto de Pinheiros / Villa Lobos",
-          "body": "express-train boarding at Villa Lobos-Jaguaré."
+          "body": "Express-train boarding at Villa Lobos-Jaguaré."
         },
         {
           "id": "santo-amaro-line-9",
           "title": "Santo Amaro (Line 9)",
-          "body": "on regular Line 9 towards Estação Autódromo, with the accessible vans at Jurubatuba."
+          "body": "On regular Line 9 towards Estação Autódromo, with the accessible vans at Jurubatuba."
         }
       ]
     }

@@ -23,7 +23,7 @@
     "stayAreas": [
       {
         "name": "Shiroko (Suzuka City)",
-        "summary": "the shuttle bus starts at Kintetsu Shiroko Station."
+        "summary": "The shuttle bus starts at Kintetsu Shiroko Station."
       },
       {
         "name": "Nagoya",
@@ -112,7 +112,7 @@
         {
           "id": "shiroko-suzuka-city",
           "title": "Shiroko (Suzuka City)",
-          "body": "the shuttle bus starts at Kintetsu Shiroko Station."
+          "body": "The shuttle bus starts at Kintetsu Shiroko Station."
         },
         {
           "id": "nagoya",

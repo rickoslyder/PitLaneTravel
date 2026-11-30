@@ -339,7 +339,7 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       latitude: 37.42383,
       longitude: -5.90022,
       distanceKm: 95,
-      transferTime: "About 1 hour 15 minutes by road",
+      transferTime: null,
       transferMode: "Hire a car and take the AP-4",
       sourceUrl: JEREZ_SOURCE
     }

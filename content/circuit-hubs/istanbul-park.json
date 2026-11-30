@@ -8,7 +8,7 @@
       {
         "name": "Istanbul Sabiha Gökçen International",
         "code": "SAW",
-        "distance": "about 15–20 km",
+        "distance": "15–20 km",
         "note": "Take a car or taxi.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -41,7 +41,7 @@
           "items": [
             {
               "label": "Istanbul Sabiha Gökçen International (SAW)",
-              "text": "about 15–20 km from the circuit. Take a car or taxi."
+              "text": "15–20 km from the circuit. Take a car or taxi."
             },
             {
               "label": "Istanbul Airport (IST)",

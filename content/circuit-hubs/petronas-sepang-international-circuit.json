@@ -23,15 +23,15 @@
     "stayAreas": [
       {
         "name": "KLIA and Sepang",
-        "summary": "airport hotels, about 30 minutes from the circuit by express bus."
+        "summary": "Airport hotels, about 30 minutes from the circuit by express bus."
       },
       {
         "name": "Putrajaya",
-        "summary": "about 1 hour by express bus from Putrajaya Sentral."
+        "summary": "About 1 hour by express bus from Putrajaya Sentral."
       },
       {
         "name": "Kuala Lumpur (KL Sentral)",
-        "summary": "about 1 hour 15 minutes by express bus from KL Sentral."
+        "summary": "About 1 hour 15 minutes by express bus from KL Sentral."
       }
     ]
   },
@@ -128,17 +128,17 @@
         {
           "id": "klia-and-sepang",
           "title": "KLIA and Sepang",
-          "body": "airport hotels, about 30 minutes from the circuit by express bus."
+          "body": "Airport hotels, about 30 minutes from the circuit by express bus."
         },
         {
           "id": "putrajaya",
           "title": "Putrajaya",
-          "body": "about 1 hour by express bus from Putrajaya Sentral."
+          "body": "About 1 hour by express bus from Putrajaya Sentral."
         },
         {
           "id": "kuala-lumpur-kl-sentral",
           "title": "Kuala Lumpur (KL Sentral)",
-          "body": "about 1 hour 15 minutes by express bus from KL Sentral."
+          "body": "About 1 hour 15 minutes by express bus from KL Sentral."
         }
       ]
     }

@@ -167,12 +167,12 @@ describe("buildRaceInfoFill", () => {
     const getting = fill.sections.find(s => s.id === "getting-there")!
     const airports = getting.cards.filter(card => card.kind === "airport")
     expect(airports.map(card => card.title)).toEqual([
-      "Leipzig/Halle",
       "Dresden",
+      "Leipzig/Halle",
       "Prague Václav Havel"
     ])
-    expect(airports[0].value).toBe("about 150 km")
-    expect(airports[1].value).toBe("about 95 km")
+    expect(airports[0].value).toBe("95 km (59 mi)")
+    expect(airports[1].value).toBe("150 km (93 mi)")
     expect(airports.some(card => /km/.test(card.value ?? ""))).toBe(true)
     expect(
       getting.links.some(
@@ -299,7 +299,7 @@ describe("buildRaceInfoFill", () => {
       "Nearest airport"
     )
     expect(airports.find(card => card.title === "Leipzig/Halle")?.label).toBe(
-      "Main airport"
+      "Airport"
     )
     expect(airports.find(card => card.title === "Dresden")?.code).toBe("DRS")
     expect(airports.find(card => card.title === "Leipzig/Halle")?.code).toBe(
@@ -633,9 +633,9 @@ describe("buildRaceInfoFill", () => {
     const jerez = getting.cards.find(card => card.title === "Jerez Airport")
     const seville = getting.cards.find(card => card.title === "Seville Airport")
     expect(jerez?.label).toBe("Nearest airport")
-    expect(jerez?.value).toBe("about 18 km (11 mi)")
+    expect(jerez?.value).toBe("18 km (11 mi)")
     expect(JSON.stringify(jerez)).not.toMatch(/about 9 km|\b9 km\b/)
-    expect(seville?.value).toBe("about 95 km (59 mi)")
+    expect(seville?.value).toBe("95 km (59 mi)")
     expect(
       getting.links.some(
         link => link.href === "https://secure.worldsbk.com/en/event/JER/2026"
