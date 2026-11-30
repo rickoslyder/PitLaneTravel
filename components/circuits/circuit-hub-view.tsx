@@ -21,6 +21,15 @@ import {
 import { listPhrase } from "@/lib/circuit-hubs"
 import { GRANDSTAND_PRICE_LEGEND } from "@/lib/grandstand-copy"
 import { serializeJsonLd } from "@/lib/site-metadata"
+import {
+  CircuitPicker,
+  type CircuitPickerOption
+} from "@/components/circuits/circuit-picker"
+import { LocatorThumb } from "@/components/circuits/locator-thumb"
+import {
+  CircuitTravelFactCards,
+  CircuitTravelSections
+} from "@/components/circuits/circuit-travel-sections"
 import { cn } from "@/lib/utils"
 
 const LINK = "underline underline-offset-4"
@@ -58,6 +67,9 @@ function Section({
 }) {
   return (
     <section aria-labelledby={id} className="min-w-0 space-y-4 border-t pt-8">
+      {id === "getting-around" ? (
+        <span id="getting-around-on-race-weekend" className="scroll-mt-24" />
+      ) : null}
       <h2 id={id} className="text-h2 scroll-mt-24 font-semibold">
         {CIRCUIT_HUB_SECTION_LABELS[id]}
       </h2>
@@ -269,6 +281,13 @@ function Hero({ hub }: { hub: CircuitHub }) {
             <RacePhotoCredit credit={image.credit} />
           </figcaption>
         </figure>
+      ) : hub.geo ? (
+        <LocatorThumb
+          name={hub.name}
+          label={hub.place}
+          latitude={hub.geo.latitude}
+          longitude={hub.geo.longitude}
+        />
       ) : null}
     </section>
   )
@@ -579,7 +598,13 @@ function Sources({ hub }: { hub: CircuitHub }) {
 }
 
 /** Server-rendered circuit hub. A section with no data is not rendered. */
-export function CircuitHubView({ hub }: { hub: CircuitHub }) {
+export function CircuitHubView({
+  hub,
+  circuitPicker = []
+}: {
+  hub: CircuitHub
+  circuitPicker?: readonly CircuitPickerOption[]
+}) {
   const has = (id: CircuitHubSectionId) =>
     hub.sections.some(section => section.id === id)
   const navSections = hub.sections.filter(section => section.id !== "key-facts")
@@ -595,6 +620,10 @@ export function CircuitHubView({ hub }: { hub: CircuitHub }) {
         />
       ))}
       <Hero hub={hub} />
+      {circuitPicker.length > 0 ? (
+        <CircuitPicker circuits={circuitPicker} currentSlug={hub.slug} />
+      ) : null}
+      {hub.travel ? <CircuitTravelFactCards travel={hub.travel} /> : null}
       {has("key-facts") ? <KeyFacts hub={hub} /> : null}
       {hub.overviewPhoto ? (
         <HubPhoto
@@ -619,8 +648,14 @@ export function CircuitHubView({ hub }: { hub: CircuitHub }) {
       {has("races") ? <Races hub={hub} /> : null}
       {has("tickets") ? <Tickets hub={hub} /> : null}
       {hub.seating ? <Seating seating={hub.seating} /> : null}
-      {has("getting-there") ? <GettingThere hub={hub} /> : null}
-      {has("getting-around") ? <GettingAround hub={hub} /> : null}
+      {hub.travel ? (
+        <CircuitTravelSections hub={hub} />
+      ) : (
+        <>
+          {has("getting-there") ? <GettingThere hub={hub} /> : null}
+          {has("getting-around") ? <GettingAround hub={hub} /> : null}
+        </>
+      )}
       {hub.fanTips ? <FanTips tips={hub.fanTips} /> : null}
       {hub.whatToBring ? (
         <Section id="know-before-you-go">

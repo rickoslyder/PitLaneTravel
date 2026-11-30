@@ -309,7 +309,7 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       longitude: -6.0662865,
       distanceKm: 18,
       transferTime: null,
-      transferMode: "By road via the A-382",
+      transferMode: "By taxi or car",
       sourceUrl: JEREZ_SOURCE
     },
     {
@@ -319,7 +319,7 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       longitude: -5.90022,
       distanceKm: 95,
       transferTime: null,
-      transferMode: "By road via the A4 and A-382",
+      transferMode: "Hire a car and take the AP-4",
       sourceUrl: JEREZ_SOURCE
     }
   ],

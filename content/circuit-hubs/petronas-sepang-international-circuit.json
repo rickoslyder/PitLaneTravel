@@ -1,0 +1,168 @@
+{
+  "slug": "petronas-sepang-international-circuit",
+  "sources": [
+    "https://sepangcircuit.com/media/pdf/MGP_Spectator_Guide.pdf",
+    "https://www.sepangcircuit.com/our-story"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Kuala Lumpur International (KUL), Terminals 1 and 2",
+        "code": null,
+        "distance": "14 km",
+        "note": "away. On race weekend, an express bus runs from KLIA T1 (Level 1, Gate 4) and KLIA T2 to P BUS at the circuit, taking about 30 minutes. Taxis and e-hailing cars also run.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Parking",
+      "Express buses to P BUS",
+      "Taxis and e-hailing"
+    ],
+    "stayAreas": [
+      {
+        "name": "KLIA and Sepang",
+        "summary": "Airport hotels, about 30 minutes from the circuit by express bus."
+      },
+      {
+        "name": "Putrajaya",
+        "summary": "About 1 hour by express bus from Putrajaya Sentral."
+      },
+      {
+        "name": "Kuala Lumpur (KL Sentral)",
+        "summary": "About 1 hour 15 minutes by express bus from KL Sentral."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Petronas Sepang International Circuit is next to Kuala Lumpur International Airport, south of Kuala Lumpur. It hosts the MotoGP Grand Prix of Malaysia, provisional for 2027. The bus and parking details below are from the 2026 race (30 October to 1 November), and the 2027 guide hasn't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Kuala Lumpur International (KUL), Terminals 1 and 2",
+              "text": "14 km away. On race weekend, an express bus runs from KLIA T1 (Level 1, Gate 4) and KLIA T2 to P BUS at the circuit, taking about 30 minutes. Taxis and e-hailing cars also run."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": "Parking is first come, first served.",
+          "items": [
+            {
+              "label": "Cars",
+              "text": "Premier (Bay 1, PX) RM100 a day, Premium (Helipad, Bays 2–3) RM50, Standard (PZ, Bays 4–17) RM20, and Valet RM170."
+            },
+            {
+              "label": "Motorbikes",
+              "text": "Premier RM30, Standard (Bay 12) RM10."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "express-buses-to-p-bus",
+          "title": "Express buses to P BUS",
+          "intro": "Race-weekend buses run to P BUS every 30 to 45 minutes from:",
+          "items": [
+            {
+              "text": "KLIA T1 and T2 (about 30 minutes)"
+            },
+            {
+              "text": "Putrajaya Sentral (about 1 hour)"
+            },
+            {
+              "text": "KL Sentral, from the bus terminal on the LG floor basement (about 1 hour 15 minutes)."
+            }
+          ],
+          "body": "Return buses leave from about 16:00 to 19:00."
+        },
+        {
+          "id": "taxis-and-e-hailing",
+          "title": "Taxis and e-hailing",
+          "intro": "The pick-up and drop-off points are at Bay 1 and Bay 2. A free shuttle inside the circuit runs to the paddock and seating areas.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "The last buses back leave at about 19:00, so don't plan to stay much later."
+            },
+            {
+              "text": "Parking is first come, first served, so arrive early if you're driving."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "klia-and-sepang",
+          "title": "KLIA and Sepang",
+          "body": "Airport hotels, about 30 minutes from the circuit by express bus."
+        },
+        {
+          "id": "putrajaya",
+          "title": "Putrajaya",
+          "body": "About 1 hour by express bus from Putrajaya Sentral."
+        },
+        {
+          "id": "kuala-lumpur-kl-sentral",
+          "title": "Kuala Lumpur (KL Sentral)",
+          "body": "About 1 hour 15 minutes by express bus from KL Sentral."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at petronas-sepang-international-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "petronas-sepang-international-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at petronas-sepang-international-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near petronas-sepang-international-circuit",
+      "src": null
+    }
+  ]
+}

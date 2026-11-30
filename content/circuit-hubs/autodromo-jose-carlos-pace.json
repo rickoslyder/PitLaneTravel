@@ -1,0 +1,187 @@
+{
+  "slug": "autodromo-jose-carlos-pace",
+  "sources": [
+    "https://f1saopaulo.com.br/mobilidade/",
+    "https://f1saopaulo.com.br/noticias/gp-sao-paulo-2026-informacoes-uteis/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "São Paulo/Congonhas",
+        "code": "CGH",
+        "distance": null,
+        "note": "Take a taxi or app ride.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "São Paulo/Guarulhos International",
+        "code": "GRU",
+        "distance": "about 50 km",
+        "note": "Take a taxi or app ride, or rail to CPTM Line 9 and Estação Autódromo.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "No parking, roads closed",
+      "Trem Expresso GPSP",
+      "CPTM Line 9 (regular service)",
+      "Executive buses",
+      "Accessible transfers"
+    ],
+    "stayAreas": [
+      {
+        "name": "Pinheiros",
+        "summary": "A boarding station for the express train, about 25 minutes non-stop to Cidade Dutra."
+      },
+      {
+        "name": "Morumbi (Morumbi Claro station)",
+        "summary": "An express-train boarding station on Line 9."
+      },
+      {
+        "name": "Alto de Pinheiros / Villa Lobos",
+        "summary": "Express-train boarding at Villa Lobos-Jaguaré."
+      },
+      {
+        "name": "Santo Amaro (Line 9)",
+        "summary": "On regular Line 9 towards Estação Autódromo, with the accessible vans at Jurubatuba."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Autódromo José Carlos Pace, better known as Interlagos, is in the south of São Paulo. It hosts the F1 São Paulo Grand Prix. The mobility details below are from the 2026 race, and the 2027 plan hasn't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "São Paulo/Congonhas (CGH)",
+              "text": "Take a taxi or app ride."
+            },
+            {
+              "label": "São Paulo/Guarulhos International (GRU)",
+              "text": "about 50 km from the circuit. Take a taxi or app ride, or rail to CPTM Line 9 and Estação Autódromo."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "no-parking-roads-closed",
+          "title": "No parking, roads closed",
+          "intro": "There's no parking at Interlagos during the event, and driving isn't recommended. The city's traffic authority (CET) closes the surrounding roads to everyone except accredited vehicles.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "trem-expresso-gpsp",
+          "title": "Trem Expresso GPSP",
+          "intro": "Timed express trains run non-stop from Pinheiros, Morumbi Claro and Villa Lobos-Jaguaré to Estação Cidade Dutra, in about 25 minutes. They run at half capacity, and a return costs R$35 through the Passaporte Mobilidade. Cidade Dutra is the closer station to the gates:",
+          "items": null,
+          "body": "<table>\n  <thead>\n    <tr><th>Gate</th><th>Distance from Cidade Dutra</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>N and R</td><td>1 km</td></tr>\n    <tr><td>K and H</td><td>1.1 km</td></tr>\n    <tr><td>D and M</td><td>1.6 km</td></tr>\n    <tr><td>8 and B</td><td>1.8 km</td></tr>\n    <tr><td>A</td><td>2.2 km</td></tr>\n    <tr><td>T and Heineken Village</td><td>2.6 km</td></tr>\n  </tbody>\n</table>"
+        },
+        {
+          "id": "cptm-line-9-regular-service",
+          "title": "CPTM Line 9 (regular service)",
+          "intro": "Regular Line 9 trains run to Estação Autódromo from 04:00 to midnight, at R$5.40 a trip. Circular buses link the station with the main gates (not Gate G or the Fanzone), at R$5.30 on Friday and Saturday and free on Sunday.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "executive-buses",
+          "title": "Executive buses",
+          "intro": "Shift runs exclusive executive buses for R$215, including the return. The meeting point is Praça Enzo Ferrari, near the circuit.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "accessible-transfers",
+          "title": "Accessible transfers",
+          "intro": "Azul Mob vans run from Estação Jurubatuba (Line 9) to the circuit for people with disabilities or reduced mobility. An accessible shuttle runs inside the circuit from P9.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Leave the car behind. There's no event parking and the roads are closed."
+            },
+            {
+              "text": "The express train is the quickest way in. Buy your return through the Passaporte Mobilidade before race day."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "pinheiros",
+          "title": "Pinheiros",
+          "body": "A boarding station for the express train, about 25 minutes non-stop to Cidade Dutra."
+        },
+        {
+          "id": "morumbi-morumbi-claro-station",
+          "title": "Morumbi (Morumbi Claro station)",
+          "body": "An express-train boarding station on Line 9."
+        },
+        {
+          "id": "alto-de-pinheiros-villa-lobos",
+          "title": "Alto de Pinheiros / Villa Lobos",
+          "body": "Express-train boarding at Villa Lobos-Jaguaré."
+        },
+        {
+          "id": "santo-amaro-line-9",
+          "title": "Santo Amaro (Line 9)",
+          "body": "On regular Line 9 towards Estação Autódromo, with the accessible vans at Jurubatuba."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at autodromo-jose-carlos-pace",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "autodromo-jose-carlos-pace",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at autodromo-jose-carlos-pace",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near autodromo-jose-carlos-pace",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#sao-paulo-grand-prix"
+}

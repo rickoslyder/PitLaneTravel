@@ -1,0 +1,142 @@
+{
+  "slug": "adelaide-street-circuit",
+  "sources": [
+    "https://www.samsb.sa.gov.au/adelaide-street-circuit",
+    "https://adelaidegrandfinal.com.au/latest-news/visiting-from-interstate-or-overseas-plan-the-ultimate-bp-adelaide-grand-final-weekend",
+    "https://www.motogp.com/en/news/2026/09/25/2027-motogp-calendar-revealed/1092589"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Adelaide Airport",
+        "code": "ADL",
+        "distance": null,
+        "note": "Take a taxi, rideshare or an Adelaide Metro bus.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Public transport",
+      "Free travel with your ticket"
+    ],
+    "stayAreas": [
+      {
+        "name": "East End (Adelaide CBD)",
+        "summary": "The closest part of the city to the circuit, and the best spot for the race-weekend atmosphere, and close enough to walk."
+      },
+      {
+        "name": "Adelaide CBD",
+        "summary": "Central and walkable, with a wide range of hotels, restaurants and bars, within walking distance of the circuit."
+      },
+      {
+        "name": "North Adelaide",
+        "summary": "Leafy and relaxed, and still within easy reach."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Adelaide Street Circuit runs through the parklands on the eastern edge of Adelaide's city centre, around Victoria Park. It hosts the bp Adelaide Grand Final for Supercars, and the MotoGP Australian Grand Prix moves here from [Phillip Island](/circuits/phillip-island-grand-prix-circuit) on 14 November 2027. The MotoGP travel plan hasn't been published yet, so the details below are from the Supercars event on the same circuit. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Adelaide Airport (ADL)",
+              "text": "Take a taxi, rideshare or an Adelaide Metro bus."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "public-transport",
+          "title": "Public transport",
+          "intro": "Public transport is the recommended way to the circuit, and the state's event body says that will stay the same for MotoGP. Detailed transport plans will be announced closer to 2027. Road closures will be managed in a similar way to the Supercars weekend.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "free-travel-with-your-ticket",
+          "title": "Free travel with your ticket",
+          "intro": "At the bp Adelaide Grand Final, ticket holders travel free to and from the event on any Adelaide Metro bus, train or tram, and on the HomeStart bus shuttle. Just show your event ticket. MotoGP arrangements for 2027 haven't been confirmed.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Stay in the city and walk. The circuit sits right next to the CBD."
+            },
+            {
+              "text": "Check the MotoGP transport plan once it's published, as gates and road closures may differ from the Supercars weekend."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "east-end-adelaide-cbd",
+          "title": "East End (Adelaide CBD)",
+          "body": "The closest part of the city to the circuit, and the best spot for the race-weekend atmosphere, and close enough to walk."
+        },
+        {
+          "id": "adelaide-cbd",
+          "title": "Adelaide CBD",
+          "body": "Central and walkable, with a wide range of hotels, restaurants and bars, within walking distance of the circuit."
+        },
+        {
+          "id": "north-adelaide",
+          "title": "North Adelaide",
+          "body": "Leafy and relaxed, and still within easy reach."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at adelaide-street-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "adelaide-street-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at adelaide-street-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near adelaide-street-circuit",
+      "src": null
+    }
+  ]
+}

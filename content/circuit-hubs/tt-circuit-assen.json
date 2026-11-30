@@ -1,0 +1,175 @@
+{
+  "slug": "tt-circuit-assen",
+  "sources": [
+    "https://www.ttcircuit.com/bezoek-en-verblijf/bereikbaarheid",
+    "https://www.rijkswaterstaat.nl/nieuws/archief/2026/06/verkeersmaatregelen-tt-assen-2026"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Groningen Airport Eelde",
+        "code": "GRQ",
+        "distance": null,
+        "note": "by taxi or hire car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Amsterdam Schiphol",
+        "code": "AMS",
+        "distance": null,
+        "note": "take the NS train to Assen, then the shuttle bus. Check the NS journey planner for changes.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By train and bus",
+      "By road and parking",
+      "Shuttle from Assen station"
+    ],
+    "stayAreas": [
+      {
+        "name": "Assen",
+        "summary": "The town next to the circuit. There's the shuttle from Assen station."
+      },
+      {
+        "name": "Groningen",
+        "summary": "The city to the north, on the A28 and the rail line."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "TT Circuit Assen is just south of the town of Assen in the north of the Netherlands, and hosts the MotoGP Dutch TT (provisional for 2027). The traffic plan below is from 2026, and the 2027 plan hasn't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Groningen Airport Eelde (GRQ)",
+              "text": "by taxi or hire car."
+            },
+            {
+              "label": "Amsterdam Schiphol (AMS)",
+              "text": "take the NS train to Assen, then the shuttle bus. Check the NS journey planner for changes."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-train-and-bus",
+          "title": "By train and bus",
+          "intro": null,
+          "items": [
+            {
+              "text": "During the TT, shuttle buses run every 5 minutes between Assen NS station and the circuit. Check in and out with an OV-chipkaart or a bank card. NS runs extra-long trains."
+            },
+            {
+              "text": "All year, city bus line 1 runs from Assen NS station to the circuit (stop Jack Middelburgplein, on the north side). During the TT, shuttles run all weekend to the Noordlus."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "by-road-and-parking",
+          "title": "By road and parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "Switch off your sat-nav near the circuit and follow the signs."
+            },
+            {
+              "text": "Motorcycles are routed via the special exit Assen (32)."
+            },
+            {
+              "text": "Cars from Hoogeveen use exits Beilen (30), Westerbork (31) or Assen-Zuid (31a). Cars from the north and the N33 use exit Assen (32)."
+            },
+            {
+              "text": "In 2026, the western Assen-Zuid exit from the north was closed for the three days."
+            },
+            {
+              "text": "Parking is free. The largest paved car park is at the Noordlus entrance. On race Sunday in 2026, car parks opened at 06:00."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "shuttle-from-assen-station",
+          "title": "Shuttle from Assen station",
+          "intro": "The shuttle from Assen NS station is the easiest way in. It runs every 5 minutes during the TT, and you pay with an OV-chipkaart or a bank card.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Follow the road signs, not your sat-nav. The exits are set for race traffic."
+            },
+            {
+              "text": "Car parks opened at 06:00 on race Sunday in 2026. Arrive early for the Noordlus car park."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "assen",
+          "title": "Assen",
+          "body": "The town next to the circuit. There's the shuttle from Assen station."
+        },
+        {
+          "id": "groningen",
+          "title": "Groningen",
+          "body": "The city to the north, on the A28 and the rail line."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at tt-circuit-assen",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "tt-circuit-assen",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at tt-circuit-assen",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near tt-circuit-assen",
+      "src": null
+    }
+  ]
+}
