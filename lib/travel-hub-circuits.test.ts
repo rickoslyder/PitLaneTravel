@@ -272,6 +272,6 @@ describe("buildTravelHubCircuits", () => {
       airport => airport.code === "KUL" || /Kuala Lumpur/i.test(airport.name)
     )
     expect(kul?.code).toBe("KUL")
-    expect(kul?.href).toMatch(/klia\.com\.my|malaysiaairports/i)
+    expect(kul?.href).toBe("https://www.malaysiaairports.com.my/en/klia1")
   })
 })

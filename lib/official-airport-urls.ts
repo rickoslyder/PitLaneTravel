@@ -58,7 +58,7 @@ const OFFICIAL_AIRPORT_URLS: Record<string, string> = {
   IND: "https://www.ind.com/",
   IST: "https://www.istairport.com/",
   JED: "https://www.jed-airport.com/",
-  KUL: "https://www.klia.com.my/",
+  KUL: "https://www.malaysiaairports.com.my/en/klia1",
   LAS: "https://www.harryreidairport.com/",
   LAX: "https://www.flylax.com/",
   LCY: "https://www.londoncityairport.com/",

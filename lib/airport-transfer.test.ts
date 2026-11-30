@@ -290,7 +290,7 @@ describe("official airport URLs for previously unlinked codes", () => {
       GRB: "https://www.flygrb.com/",
       GRQ: "https://www.groningenairport.nl/en",
       GYN: "https://www4.infraero.gov.br/aeroportos/aeroporto-de-goiania-santa-genoveva/",
-      KUL: "https://www.klia.com.my/",
+      KUL: "https://www.malaysiaairports.com.my/en/klia1",
       MFD: "https://mansfieldlahmairport.com/",
       SBM: "https://www.sheboygancounty.com/departments/departments-r-z/transportation/airport"
     }
