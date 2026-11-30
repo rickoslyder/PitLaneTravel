@@ -74,6 +74,8 @@ export type CircuitSeatingMapConfig = {
   caption?: "yas-marina-seating"
   /** Short public note under the map. */
   note?: string
+  /** Small source line directly under the map. */
+  credit?: "openstreetmap"
   expandLabel?: string
   title?: string
   dialogDescription?: string

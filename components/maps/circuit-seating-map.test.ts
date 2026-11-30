@@ -3,11 +3,15 @@ import path from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
+import ImageCreditsPage from "@/app/(marketing)/image-credits/page"
 import {
   CircuitSeatingMap,
   ExpandedSeatingArtwork
 } from "@/components/maps/circuit-seating-map"
-import { listCircuitSeatingMaps } from "@/data/circuit-seating-maps"
+import {
+  getCircuitSeatingMap,
+  listCircuitSeatingMaps
+} from "@/data/circuit-seating-maps"
 import {
   activeSlugForPin,
   isPinActive,
@@ -17,6 +21,7 @@ import {
 } from "@/data/circuit-seating-maps/match"
 import { monzaSeatingMap } from "@/data/circuit-seating-maps/autodromo-nazionale-monza"
 import { monacoSeatingMap } from "@/data/circuit-seating-maps/circuit-de-monaco"
+import { madringSeatingMap } from "@/data/circuit-seating-maps/madring"
 import { silverstoneSeatingMap } from "@/data/circuit-seating-maps/silverstone-circuit"
 import { yasMarinaSeatingMap } from "@/data/circuit-seating-maps/yas-marina-circuit"
 import { slugify } from "@/lib/series"
@@ -39,6 +44,7 @@ describe("circuit seating map data", () => {
     expect(maps.map(map => map.circuitSlug).sort()).toEqual([
       "autodromo-nazionale-monza",
       "circuit-de-monaco",
+      "madring",
       "silverstone-circuit",
       "yas-marina-circuit"
     ])
@@ -57,6 +63,8 @@ describe("circuit seating map data", () => {
         expect(pin.mobile.x).toBeLessThan(map.art.mobile.width)
         expect(pin.mobile.y).toBeGreaterThan(0)
         expect(pin.mobile.y).toBeLessThan(map.art.mobile.height)
+        // Madring stores its own slugs; they are listed in its tests below.
+        if (map === madringSeatingMap) continue
         const previousName = pin.alsoNames?.[0]
         expect(pin.slug).toBe(slugify(previousName ?? pin.grandstandName))
       }
@@ -453,7 +461,11 @@ describe("CircuitSeatingMap", () => {
   })
 
   it("draws desktop markers on the expanded seating artwork", () => {
-    for (const map of [monacoSeatingMap, silverstoneSeatingMap, monzaSeatingMap]) {
+    for (const map of [
+      monacoSeatingMap,
+      silverstoneSeatingMap,
+      monzaSeatingMap
+    ]) {
       const html = renderToStaticMarkup(
         createElement(ExpandedSeatingArtwork, {
           map,
@@ -476,5 +488,182 @@ describe("CircuitSeatingMap", () => {
         )
       }
     }
+  })
+})
+
+describe("Madring seating map", () => {
+  // Headings and slugs from the published grandstand guide.
+  const placed = [
+    [
+      "straight-1a-1b-1c-main-straight-zone-a-gold",
+      "Straight 1A, 1B and 1C — main straight (Zone A, Gold)",
+      "Straight 1A, 1B and 1C"
+    ],
+    ["straight-3-zone-c", "Straight 3 (Zone C)", "Straight 3"],
+    ["turn-4a-turns-4-and-5", "Turn 4A — Turns 4 and 5", "Turn 4A"],
+    [
+      "turn-10-las-carcavas-zone-e",
+      "Turn 10 — Las Cárcavas (Zone E)",
+      "Turn 10"
+    ],
+    [
+      "monumental-12a-12b-la-monumental",
+      "Monumental 12A and 12B — La Monumental",
+      "Monumental 12A and 12B"
+    ],
+    [
+      "monumental-12c-exit-of-la-monumental",
+      "Monumental 12C — exit of La Monumental",
+      "Monumental 12C"
+    ],
+    ["straight-13a-zone-e", "Straight 13A (Zone E)", "Straight 13A"],
+    [
+      "straight-14a-turn-14b-turn-15-valdebebas-s-curves",
+      "Straight 14A, Turn 14B and Turn 15 — Valdebebas S-curves",
+      "Straight 14A, Turn 14B and Turn 15"
+    ]
+  ]
+  const unplaced = [
+    [
+      "silver-6-7-8-bunker-technical-turns-6-11",
+      "Silver 6, 7 & 8 — Bunker / Technical (Turns 6–11)",
+      "Silver 6, 7 & 8"
+    ],
+    ["pelouse-zone-e", "Pelouse (Zone E)", "Pelouse"]
+  ]
+  const credit = "© OpenStreetMap contributors, ODbL"
+  const copyright = "https://www.openstreetmap.org/copyright"
+  const artwork = [madringSeatingMap.art.desktop, madringSeatingMap.art.mobile]
+
+  const read = (src: string) => readFileSync(path.join(root, "public", src))
+  const escape = (text: string) => text.replaceAll("&", "&amp;")
+  const textOf = (html: string) => html.replace(/<[^>]+>/g, "")
+
+  function render() {
+    return renderToStaticMarkup(
+      createElement(CircuitSeatingMap, {
+        circuitName: "Madring",
+        circuitSlug: "madring",
+        map: getCircuitSeatingMap("madring"),
+        grandstands: [...placed, ...unplaced].map(([slug, name]) => ({
+          slug,
+          name
+        }))
+      })
+    )
+  }
+
+  it("pins the placed stands by their guide slug and heading", () => {
+    expect(getCircuitSeatingMap("madring")).toBe(madringSeatingMap)
+    expect(
+      madringSeatingMap.pins.map(pin => [
+        pin.slug,
+        pin.grandstandName,
+        pin.label
+      ])
+    ).toEqual(placed)
+  })
+
+  it("ships artwork at the declared sizes", () => {
+    expect(artwork.map(art => [art.width, art.height])).toEqual([
+      [1600, 1200],
+      [900, 2240]
+    ])
+    for (const art of artwork) {
+      const svg = read(art.svg).toString("utf8")
+      expect(svg).toContain(
+        `width="${art.width}" height="${art.height}" viewBox="0 0 ${art.width} ${art.height}"`
+      )
+
+      const png = read(art.png)
+      expect(png.toString("ascii", 12, 16)).toBe("IHDR")
+      expect([png.readUInt32BE(16), png.readUInt32BE(20)]).toEqual([
+        art.width,
+        art.height
+      ])
+
+      // Lossy WebP: 14-bit dimensions in the VP8 frame header.
+      const webp = read(art.webp!)
+      expect(webp.toString("ascii", 12, 16)).toBe("VP8 ")
+      expect([
+        webp.readUInt16LE(26) & 0x3fff,
+        webp.readUInt16LE(28) & 0x3fff
+      ]).toEqual([art.width, art.height])
+    }
+  })
+
+  it("puts each pin on its numbered circle", () => {
+    for (const size of ["desktop", "mobile"] as const) {
+      const svg = read(madringSeatingMap.art[size].svg).toString("utf8")
+      const drawn = [
+        ...svg.matchAll(
+          /<circle cx="([\d.]+)" cy="([\d.]+)" r="22"[^>]*\/><text[^>]*>(\d+)<\/text>/g
+        )
+      ].map(match => ({
+        number: Number(match[3]),
+        x: Number(match[1]),
+        y: Number(match[2])
+      }))
+
+      expect(drawn).toEqual(
+        madringSeatingMap.pins.map((pin, index) => ({
+          number: index + 1,
+          ...pin[size]
+        }))
+      )
+    }
+  })
+
+  it("labels all ten stands and leaves two off the track", () => {
+    for (const art of artwork) {
+      const svg = read(art.svg).toString("utf8")
+      for (const [, , label] of [...placed, ...unplaced]) {
+        expect(svg).toContain(`>${escape(label)}</text>`)
+        expect(svg.match(/<desc[^>]*>(.*?)<\/desc>/)?.[1]).toContain(
+          escape(label)
+        )
+      }
+      expect(svg).toContain("Not placed on this schematic")
+      expect(svg).toContain("For location only. Not for navigation.")
+      expect(svg).toContain("500 m (0.3 mi)")
+      expect(svg).toContain("© OpenStreetMap contributors, ODbL")
+      expect(svg).toContain("openstreetmap.org/copyright")
+    }
+    for (const [slug, , label] of unplaced) {
+      expect(madringSeatingMap.pins.map(pin => pin.slug)).not.toContain(slug)
+      expect(madringSeatingMap.alt).toContain(label)
+      expect(madringSeatingMap.note).toContain(label)
+    }
+  })
+
+  it("renders the note, the credit and no second set of numbers", () => {
+    const html = render()
+
+    expect(html).toContain('data-seating-pins="8"')
+    expect(html).toContain("aspect-ratio:900/2240")
+    expect(html).toContain("bg-transparent")
+    expect(
+      html.match(/<button[^>]*data-seating-pin=[^>]*><\/button>/g)
+    ).toHaveLength(8)
+    expect(madringSeatingMap.note).toContain("positions are approximate")
+    expect(madringSeatingMap.note).toContain(
+      "official venue map is not published yet"
+    )
+    expect(madringSeatingMap.note).toContain(credit)
+
+    const line = html.match(
+      /<p class="attribution text-\[11px\]"[^>]*>(.*?)<\/p>/
+    )?.[1]
+    expect(textOf(line ?? "")).toBe(credit)
+    expect(line).toContain(`href="${copyright}"`)
+  })
+
+  it("lists the same credit on the photograph credits page", () => {
+    const html = renderToStaticMarkup(createElement(ImageCreditsPage))
+    const section = html.slice(html.indexOf('id="seating-maps"'))
+
+    expect(section).toContain('href="/circuits/madring/grandstands"')
+    expect(section).toContain(`href="${copyright}"`)
+    expect(textOf(section)).toContain(credit)
   })
 })

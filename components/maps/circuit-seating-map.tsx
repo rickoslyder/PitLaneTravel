@@ -16,6 +16,7 @@ import {
   LocatorInlineArt,
   seatingKeyTitleClass
 } from "@/components/maps/locator-frame"
+import { OpenStreetMapCredit } from "@/components/maps/openstreetmap-credit"
 import { YasMarinaSeatingDetails } from "@/components/maps/yas-marina-seating-caption"
 import { focusGrandstand, useSeatingSync } from "@/components/maps/seating-sync"
 import {
@@ -81,6 +82,7 @@ function MapDetails({ map }: { map: CircuitSeatingMapConfig }) {
   }
   return (
     <>
+      {map.credit === "openstreetmap" ? <OpenStreetMapCredit /> : null}
       {map.note ? <p>{map.note}</p> : null}
       <LocatorAreaKey
         title={map.keyTitle ?? "Grandstands"}
