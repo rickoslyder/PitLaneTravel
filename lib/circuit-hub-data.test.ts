@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs"
+import { existsSync, readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
@@ -11,11 +11,16 @@ import { CircuitHubView } from "@/components/circuits/circuit-hub-view"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import {
   CIRCUIT_PHOTOS,
+  circuitPhotoSrc,
   findCircuitPhoto,
   type CircuitPhotoSlot
 } from "@/data/circuit-photos"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
-import { IMAGE_CREDIT_PHOTOS, circuitCreditName } from "@/lib/image-credits"
+import {
+  IMAGE_CREDIT_PHOTOS,
+  circuitCreditName,
+  photographFileKey
+} from "@/lib/image-credits"
 import { creditNotesCrop, raceCardPhotoCredit } from "@/lib/race-series-image"
 import { slugify } from "@/lib/series"
 import type { SelectGrandstand } from "@/db/schema"
@@ -310,7 +315,13 @@ describe("circuit hub with data", () => {
     expect(text).not.toMatch(/public_transport|\{&quot;|\[&quot;/)
     expect(text).not.toContain("Airport code")
     expect(text).not.toMatch(/\[L?\d+\]/)
-    expect(text).not.toMatch(/coming soon|\/go\/|\/api\/redirect/i)
+    expect(text).not.toMatch(/\/go\/|\/api\/redirect/i)
+    const comingSoon = text.match(/[^<>]*\bcoming soon\b[^<>]*/gi) ?? []
+    expect(
+      comingSoon.every(line =>
+        line.trim().startsWith("Photo of this stand coming soon.")
+      )
+    ).toBe(true)
     for (const href of matches(text, /<a [^>]*href="([^"]+)"/g)) {
       expect(href).toMatch(/^(https:\/\/|\/|#)/)
     }
@@ -739,13 +750,14 @@ describe("circuit hub body photographs", () => {
     })
   })
 
-  it("shows nothing for a stand without a photograph", () => {
+  it("shows a coming-soon line for a stand without a photograph", () => {
     expect(findCircuitPhoto(slug, "photo-stand-unpictured")).toBeNull()
     expect(hub.seating?.stands.map(entry => entry.photo !== null)).toEqual([
       true,
       false
     ])
     expect(html).not.toMatch(/photo-stand-unpictured|Unpictured at/)
+    expect(html).toContain("Photo of this stand coming soon.")
   })
 
   it("adds no travel photograph or section without travel data", () => {
@@ -809,6 +821,364 @@ describe("licensed photograph catalogue", () => {
     expect(html).toContain('alt="Club Corner at Silverstone Circuit"')
     expect(html).not.toContain("Club Corner (B/C) at")
     expect(html).toContain("Club Corner (B/C)")
+  })
+})
+
+describe("rights-safe photographs and stand photos", () => {
+  function webpSize(file: string): { width: number; height: number } {
+    const bytes = readFileSync(file)
+    expect(bytes.subarray(12, 16).toString("ascii")).toBe("VP8 ")
+    return {
+      width: bytes.readUInt16LE(26) & 0x3fff,
+      height: bytes.readUInt16LE(28) & 0x3fff
+    }
+  }
+
+  function expectFiles(
+    photo: NonNullable<ReturnType<typeof findCircuitPhoto>>
+  ) {
+    for (const size of photo.sizes) {
+      const file = path.join(
+        process.cwd(),
+        "public",
+        circuitPhotoSrc(photo, size.width)
+      )
+      expect(existsSync(file)).toBe(true)
+      expect(webpSize(file)).toEqual(size)
+    }
+  }
+
+  it("replaces Bahrain's airport interior with the Gulf Air livery", () => {
+    const photo = findCircuitPhoto(
+      "bahrain-international-circuit",
+      "photo-getting-there"
+    )
+    expect(photo).toMatchObject({
+      author: "Anna Zvereva",
+      licence: "CC BY-SA 2.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+      credit: "Photo: Anna Zvereva, CC BY-SA 2.0, via Wikimedia Commons",
+      alt: "A Gulf Air Airbus A320 in Bahrain Grand Prix livery, in flight",
+      sourcePageUrl:
+        "https://commons.wikimedia.org/wiki/File:Gulf_Air_(Bahrain_Grand_Prix_2015_Livery),_A9C-AD,_Airbus_A320-214_(33760094128).jpg"
+    })
+    expect(photo?.sizes).toEqual([
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ])
+    expectFiles(photo!)
+    expect(
+      findCircuitPhoto(
+        "bahrain-international-circuit",
+        "photo-stand-main-grandstand"
+      )
+    ).toBeNull()
+    for (const old of ["800", "1200"]) {
+      expect(
+        existsSync(
+          path.join(
+            process.cwd(),
+            "public/images/circuits/bahrain-international-circuit",
+            `photo-stand-main-grandstand-${old}.webp`
+          )
+        )
+      ).toBe(false)
+    }
+  })
+
+  it("shows the IMS aerial on wide overviews and from the stands below 768px", () => {
+    const { hub, html } = render(
+      input({
+        circuit: circuit({ name: "Indianapolis Motor Speedway" })
+      })
+    )
+    expect(hub.hero.image).toMatchObject({
+      kind: "licensed",
+      src: "/images/circuits/indianapolis-motor-speedway/photo-hero-1200.webp",
+      author: "Michael Barera",
+      alt: "The Indianapolis Motor Speedway infield road course and grandstands, seen from a spectator stand on a sunny May day."
+    })
+    expect(hub.overviewPhoto).toMatchObject({
+      src: "/images/circuits/indianapolis-motor-speedway/photo-overview-800.webp",
+      author: "Kimaz2412",
+      alt: "Aerial view of the Indianapolis Motor Speedway oval, with its grandstands, Pagoda, infield road course and golf course"
+    })
+    expect(hub.overviewPhotoMobile).toMatchObject({
+      src: "/images/circuits/indianapolis-motor-speedway/photo-overview-mobile-960.webp",
+      author: "Michael Barera",
+      alt: "The Indianapolis Motor Speedway infield road course and grandstands, seen from a spectator stand on a sunny May day."
+    })
+    expect(html).toContain("hidden md:block")
+    expect(html).toContain("md:hidden")
+    expect(html).toContain(
+      "/images/circuits/indianapolis-motor-speedway/photo-overview-800.webp"
+    )
+    expect(html).toContain(
+      "/images/circuits/indianapolis-motor-speedway/photo-overview-mobile-960.webp"
+    )
+    for (const slot of [
+      "photo-hero",
+      "photo-overview",
+      "photo-overview-mobile"
+    ] as const) {
+      expectFiles(findCircuitPhoto("indianapolis-motor-speedway", slot)!)
+    }
+  })
+
+  it("adds the three approved stand photographs by their stored slugs", () => {
+    const expected = [
+      {
+        circuitSlug: "autodromo-jose-carlos-pace",
+        slot: "photo-stand-grandstand-m-turn-1-senna-s-entry-opposite-the-pits",
+        author: "Rivers085",
+        licence: "CC BY-SA 3.0",
+        credit:
+          "Photo: Rivers085, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
+        alt: "The view from Grandstand M at Interlagos across the main straight to the pit building",
+        sourcePageUrl:
+          "https://commons.wikimedia.org/wiki/File:Interlagos_-big.jpg"
+      },
+      {
+        circuitSlug: "circuit-de-spa-francorchamps",
+        slot: "photo-stand-gold-3-eau-rouge-raidillon",
+        author: "United Autosports",
+        licence: "CC BY-SA 2.0",
+        credit:
+          "Photo: United Autosports, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+        alt: "The view from the stand at the top of Raidillon down into Eau Rouge and up the hill",
+        sourcePageUrl:
+          "https://commons.wikimedia.org/wiki/File:2022_6_Hours_of_Spa-Francorchamps_-_Eau_Rouge_Corner_stands.jpg"
+      },
+      {
+        circuitSlug: "autodromo-hermanos-rodriguez",
+        slot: "photo-stand-foro-sol-norte-grandstand-15-brown-zone-zona-cafe-stadium-section",
+        author: "ProtoplasmaKid",
+        licence: "CC BY-SA 4.0",
+        credit:
+          "Photo: ProtoplasmaKid, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        alt: "Aerial view of the Foro Sol stadium section at the Autódromo Hermanos Rodríguez, with the track running through it",
+        sourcePageUrl:
+          "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez_01.jpg"
+      }
+    ] as const
+    for (const entry of expected) {
+      const photo = findCircuitPhoto(entry.circuitSlug, entry.slot)
+      expect(photo).toMatchObject(entry)
+      expect(photo?.sizes).toEqual([
+        { width: 800, height: 450 },
+        { width: 1200, height: 675 }
+      ])
+      expectFiles(photo!)
+      const listed = IMAGE_CREDIT_PHOTOS.find(
+        row => row.commonsUrl === entry.sourcePageUrl
+      )
+      expect(
+        listed?.usedOn.some(
+          use => use.href === `/circuits/${entry.circuitSlug}`
+        )
+      ).toBe(true)
+    }
+  })
+
+  it("keys the COTA photo to the Turn 15 Grandstand and no other stand", () => {
+    const circuitSlug = "circuit-of-the-americas"
+    const caption =
+      "Turn 15 Grandstand at Circuit of the Americas, with the COTA Observation Tower behind it, photographed from Turn 12 during the 2013 United States Grand Prix."
+    const photo = findCircuitPhoto(
+      circuitSlug,
+      "photo-stand-turn-15-grandstand"
+    )
+    expect(photo).toMatchObject({
+      author: "Steve (mrlaugh)",
+      licence: "CC BY-SA 2.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+      credit: "Photo: Steve (mrlaugh), CC BY-SA 2.0 (cropped), via Flickr",
+      alt: "The packed Turn 15 Grandstand below the COTA Observation Tower at Circuit of the Americas, seen from Turn 12",
+      caption,
+      sourcePageUrl: "https://www.flickr.com/photos/mrlaugh/11243782573",
+      sourceName: "Flickr"
+    })
+    expect(photo?.sizes).toEqual([
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
+    ])
+    expectFiles(photo!)
+    for (const other of [
+      "turn-15-corner-grandstand",
+      "turn-12-grandstand",
+      "turn-1-grandstand",
+      "turn-19-grandstand"
+    ]) {
+      expect(findCircuitPhoto(circuitSlug, `photo-stand-${other}`)).toBeNull()
+    }
+
+    const listed = IMAGE_CREDIT_PHOTOS.find(
+      row =>
+        row.commonsUrl === "https://www.flickr.com/photos/mrlaugh/11243782573"
+    )
+    expect(listed).toMatchObject({
+      author: "Steve (mrlaugh)",
+      licence: "CC BY-SA 2.0",
+      sourceName: "Flickr"
+    })
+    expect(listed?.usedOn).toContainEqual({
+      href: "/circuits/circuit-of-the-americas",
+      name: "Circuit of The Americas"
+    })
+
+    const { hub, html } = render(
+      input({
+        circuit: circuit({ name: "Circuit of The Americas" }),
+        grandstands: [
+          { ...stand(), name: "Turn 15 Grandstand", slug: "turn-15-grandstand" }
+        ]
+      })
+    )
+    expect(hub.seating?.stands[0]?.photo?.caption).toBe(caption)
+    expect(html).toContain(caption)
+    expect(html).toContain("Turn 15 Grandstand at Circuit of the Americas")
+  })
+
+  it("keys the Spa Gold 1 photo to gold-1-pit-straight only", () => {
+    const circuitSlug = "circuit-de-spa-francorchamps"
+    const sourcePageUrl = "https://www.flickr.com/photos/ph-stop/2851043587"
+    const caption = "View from Gold 1 (2008)"
+    const photo = findCircuitPhoto(
+      circuitSlug,
+      "photo-stand-gold-1-pit-straight"
+    )
+    expect(photo).toMatchObject({
+      author: "ph-stop",
+      licence: "CC BY-SA 2.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+      credit: "Photo: ph-stop, CC BY-SA 2.0 (cropped), via Flickr",
+      alt: "The covered Gold 1 grandstand opposite the pit lane at Spa-Francorchamps, full of fans, with crowds on the Raidillon hillside behind",
+      caption,
+      sourcePageUrl,
+      sourceName: "Flickr"
+    })
+    expect(photo?.sizes).toEqual([
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
+    ])
+    expectFiles(photo!)
+    const spaStands = CIRCUIT_PHOTOS.filter(
+      entry =>
+        entry.circuitSlug === circuitSlug &&
+        entry.slot.startsWith("photo-stand-")
+    )
+    expect(
+      spaStands.filter(entry => entry.sourcePageUrl === sourcePageUrl)
+    ).toHaveLength(1)
+    expect(
+      findCircuitPhoto(circuitSlug, "photo-stand-gold-3-eau-rouge-raidillon")
+        ?.sourcePageUrl
+    ).not.toBe(sourcePageUrl)
+
+    const listed = IMAGE_CREDIT_PHOTOS.find(
+      row => row.commonsUrl === sourcePageUrl
+    )
+    expect(listed).toMatchObject({
+      author: "ph-stop",
+      licence: "CC BY-SA 2.0",
+      sourceName: "Flickr"
+    })
+    expect(listed?.usedOn).toContainEqual({
+      href: "/circuits/circuit-de-spa-francorchamps",
+      name: "Circuit de Spa-Francorchamps"
+    })
+
+    const { hub, html } = render(
+      input({
+        circuit: circuit({ name: "Circuit de Spa-Francorchamps" }),
+        grandstands: [
+          {
+            ...stand(),
+            name: "Gold 1 (Pit straight)",
+            slug: "gold-1-pit-straight"
+          }
+        ]
+      })
+    )
+    expect(hub.seating?.stands[0]?.photo?.caption).toBe(caption)
+    expect(html).toContain(caption)
+    expect(html).toContain(
+      "The covered Gold 1 grandstand opposite the pit lane at Spa-Francorchamps, full of fans, with crowds on the Raidillon hillside behind"
+    )
+  })
+
+  it("lists the new credits and drops the removed files", () => {
+    for (const author of [
+      "Anna Zvereva",
+      "Kimaz2412",
+      "Rivers085",
+      "United Autosports"
+    ]) {
+      expect(IMAGE_CREDIT_PHOTOS.some(row => row.author === author)).toBe(true)
+    }
+    for (const commonsUrl of [
+      "https://commons.wikimedia.org/wiki/File:Muharraq%CC%A0_18_Airport.jpg",
+      "https://commons.wikimedia.org/wiki/File:Bahrain_Grandstands_2010.jpg",
+      "https://commons.wikimedia.org/wiki/File:Foro_Sol_Norte_in_FormulaE_M2018.jpg"
+    ]) {
+      expect(
+        IMAGE_CREDIT_PHOTOS.some(row => row.commonsUrl === commonsUrl)
+      ).toBe(false)
+    }
+  })
+
+  it("labels Lusail photos as 2015 MotoGP action and marks the crop", () => {
+    for (const slot of [
+      "photo-hero",
+      "photo-overview",
+      "photo-stand-main-grandstand-zones-a-f-main-straight"
+    ] as const) {
+      const photo = findCircuitPhoto("lusail-international-circuit", slot)
+      expect(photo?.credit).toBe(
+        "Photo: Box Repsol, CC BY 2.0 (cropped), via Wikimedia Commons"
+      )
+      expect(photo?.creditHtml).toContain("CC BY 2.0</a> (cropped)")
+      expect(photo?.alt).toContain("2015 MotoGP action")
+    }
+    const { hub, html } = render(
+      input({
+        circuit: circuit({ name: "Lusail International Circuit" }),
+        grandstands: [
+          {
+            ...stand(),
+            name: "Main Grandstand (Zones A–F, main straight)",
+            slug: "main-grandstand-zones-a-f-main-straight"
+          }
+        ]
+      })
+    )
+    expect(hub.hero.image?.alt).toBe(
+      "2015 MotoGP action on the main straight at Lusail International Circuit"
+    )
+    expect(hub.overviewPhoto?.alt).toBe(
+      "2015 MotoGP action on the main straight at Lusail International Circuit"
+    )
+    expect(hub.seating?.stands[0]?.photo?.alt).toBe(
+      "2015 MotoGP action on the main straight at Lusail International Circuit"
+    )
+    expect(html).toContain("2015 MotoGP action")
+    expect(html).toContain("CC BY 2.0</a> (cropped)")
+  })
+
+  it("does not reference the Raccordement photograph in data files", () => {
+    const files: string[] = []
+    const walk = (dir: string) => {
+      for (const entry of readdirSync(dir, { withFileTypes: true })) {
+        const file = path.join(dir, entry.name)
+        if (entry.isDirectory()) walk(file)
+        else if (/\.(ts|json)$/.test(entry.name)) files.push(file)
+      }
+    }
+    walk(path.join(process.cwd(), "data"))
+    expect(files.length).toBeGreaterThan(0)
+    for (const file of files) {
+      expect(readFileSync(file, "utf8")).not.toMatch(/raccordement/i)
+    }
   })
 })
 
@@ -916,12 +1286,14 @@ describe("Imola hub photograph", () => {
 describe("image credit listing", () => {
   it("lists every circuit hero, including Imola, without repeating a shared file", () => {
     const heroes = CIRCUIT_PHOTOS.filter(entry => entry.slot === "photo-hero")
-    const hrefs = IMAGE_CREDIT_PHOTOS.flatMap(entry =>
-      entry.usedOn.map(use => use.href)
-    )
     for (const hero of heroes) {
       const href = `/circuits/${hero.circuitSlug}`
-      expect(hrefs.filter(item => item === href)).toEqual([href])
+      const key = photographFileKey(hero.sourcePageUrl)
+      const rows = IMAGE_CREDIT_PHOTOS.filter(
+        entry => photographFileKey(entry.commonsUrl) === key
+      )
+      expect(rows).toHaveLength(1)
+      expect(rows[0].usedOn.some(use => use.href === href)).toBe(true)
       expect(slugify(circuitCreditName(hero.circuitSlug))).toBe(
         hero.circuitSlug
       )
@@ -929,6 +1301,11 @@ describe("image credit listing", () => {
     expect(new Set(IMAGE_CREDIT_PHOTOS.map(entry => entry.src)).size).toBe(
       IMAGE_CREDIT_PHOTOS.length
     )
+    expect(
+      new Set(
+        IMAGE_CREDIT_PHOTOS.map(entry => photographFileKey(entry.commonsUrl))
+      ).size
+    ).toBe(IMAGE_CREDIT_PHOTOS.length)
 
     const imola = IMAGE_CREDIT_PHOTOS.find(entry =>
       entry.usedOn.some(

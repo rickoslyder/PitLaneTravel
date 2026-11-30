@@ -291,3 +291,21 @@ export function firstRaceIdWithImage(
 ): string | undefined {
   return races.find(race => race.id && resolveRaceImage(race))?.id
 }
+
+/**
+ * A short caption for a hosted photograph that shows another series at the
+ * same circuit. Formula 1 cards at Lusail show 2015 MotoGP action, so the
+ * card says so rather than implying it is Formula 1.
+ */
+const RACE_PHOTO_CAPTIONS: Readonly<Record<string, string>> = {
+  "/images/race-cards/lusail-motogp.webp": "2015 MotoGP action"
+}
+
+export function racePhotoCaption(
+  source: RaceCardImageSource,
+  overrides?: readonly RaceSeriesImageOverride[]
+): string | null {
+  if (!seriesUsesCircuitPhoto(source.series)) return null
+  const src = resolveRaceImage(source, overrides)
+  return src ? (RACE_PHOTO_CAPTIONS[src] ?? null) : null
+}

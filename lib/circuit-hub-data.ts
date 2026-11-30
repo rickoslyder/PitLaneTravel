@@ -269,6 +269,8 @@ export interface CircuitHubPhoto {
   width: number
   height: number
   alt: string
+  /** A visible caption, shown above the credit where the photo appears. */
+  caption?: string
   author: string
   sourcePageUrl: string
   credit: string
@@ -297,6 +299,8 @@ export interface CircuitHub {
   }
   keyFacts: CircuitHubFact[]
   overviewPhoto: CircuitHubPhoto | null
+  /** A narrow-viewport replacement for the overview, when the file needs one. */
+  overviewPhotoMobile: CircuitHubPhoto | null
   gettingTherePhoto: CircuitHubPhoto | null
   upcomingRaces: CircuitHubRace[]
   finishedRaces: CircuitHubRace[]
@@ -468,7 +472,8 @@ function hubPhoto(
     srcSet: circuitPhotoSrcSet(photo),
     width: size.width,
     height: size.height,
-    alt,
+    alt: photo.alt?.trim() || alt,
+    caption: photo.caption,
     author: photo.author,
     sourcePageUrl,
     credit: photo.credit,
@@ -1269,6 +1274,12 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     `${name} overview`,
     800
   )
+  const overviewPhotoMobile = hubPhoto(
+    slug,
+    "photo-overview-mobile",
+    `${name} overview`,
+    960
+  )
   const hasGettingThere =
     airports.length + longDistance.length > 0 || travel != null
   const gettingTherePhoto = hasGettingThere
@@ -1336,6 +1347,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     },
     keyFacts,
     overviewPhoto,
+    overviewPhotoMobile,
     gettingTherePhoto,
     upcomingRaces,
     finishedRaces,

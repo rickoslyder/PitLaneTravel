@@ -19,6 +19,8 @@ import {
   type CircuitTravelContent,
   type CircuitTravelImageSlot
 } from "@/lib/circuit-travel-content"
+import { findCircuitRouteGraphic } from "@/data/circuit-route-graphics"
+import { CircuitRouteGraphic } from "@/components/circuits/circuit-route-graphic"
 
 const LINK = "underline underline-offset-4"
 
@@ -54,7 +56,7 @@ function CatalogPhoto({ photo }: { photo: CircuitHub["gettingTherePhoto"] }) {
         decoding="async"
         className="h-auto w-full rounded-lg"
       />
-      <figcaption className="text-muted-foreground text-small break-words pt-1">
+      <figcaption className="attribution pt-1">
         <span dangerouslySetInnerHTML={{ __html: photo.creditHtml }} />
       </figcaption>
     </figure>
@@ -63,12 +65,26 @@ function CatalogPhoto({ photo }: { photo: CircuitHub["gettingTherePhoto"] }) {
 
 function SectionImage({
   slot,
-  fallback
+  fallback,
+  fallbackMobile
 }: {
   slot: CircuitTravelImageSlot | undefined
   fallback: CircuitHub["gettingTherePhoto"]
+  fallbackMobile?: CircuitHub["overviewPhotoMobile"]
 }) {
   if (slot?.src) return <SlotImage slot={slot} />
+  if (fallback && fallbackMobile) {
+    return (
+      <>
+        <div className="hidden md:block">
+          <CatalogPhoto photo={fallback} />
+        </div>
+        <div className="md:hidden">
+          <CatalogPhoto photo={fallbackMobile} />
+        </div>
+      </>
+    )
+  }
   return <CatalogPhoto photo={fallback} />
 }
 
@@ -267,6 +283,13 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
   const slot = (id: CircuitTravelImageSlot["id"]) =>
     travel.imageSlots.find(entry => entry.id === id)
 
+  const gettingThereSlot = slot("getting-there") ?? slot("overview")
+  const routeGraphic: ReturnType<typeof findCircuitRouteGraphic> =
+    !gettingThereSlot?.src &&
+    hub.gettingTherePhoto?.credit.startsWith("Graphic:")
+      ? findCircuitRouteGraphic(hub.slug)
+      : null
+
   const aliasesFor = (group: readonly CircuitHubSubsectionId[]) =>
     (hub.anchorAliases ?? []).filter(
       id => group.includes(id) && id !== "leaving"
@@ -298,10 +321,20 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
         return (
           <SectionFrame key={section.id} id={id} aliases={aliases}>
             {section.id === "getting-there" ? (
-              <SectionImage
-                slot={slot("getting-there") ?? slot("overview")}
-                fallback={hub.gettingTherePhoto ?? hub.overviewPhoto}
-              />
+              routeGraphic ? (
+                <CircuitRouteGraphic
+                  graphic={routeGraphic}
+                  creditHtml={hub.gettingTherePhoto?.creditHtml ?? ""}
+                />
+              ) : (
+                <SectionImage
+                  slot={gettingThereSlot}
+                  fallback={hub.gettingTherePhoto ?? hub.overviewPhoto}
+                  fallbackMobile={
+                    hub.gettingTherePhoto ? null : hub.overviewPhotoMobile
+                  }
+                />
+              )
             ) : (
               <SectionImage
                 slot={slot(imageId as CircuitTravelImageSlot["id"])}

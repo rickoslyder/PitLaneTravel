@@ -129,9 +129,34 @@ function HubPhoto({
         className={cn("h-auto w-full rounded-lg", imageClassName)}
       />
       <figcaption className="attribution pt-1">
+        {photo.caption ? <span className="block">{photo.caption}</span> : null}
         <CreditLine photo={photo} />
       </figcaption>
     </figure>
+  )
+}
+
+/** A photograph with a different file below 768px, credited with each image. */
+function ResponsiveHubPhoto({
+  photo,
+  mobilePhoto,
+  sizes,
+  className
+}: {
+  photo: CircuitHubPhoto
+  mobilePhoto: CircuitHubPhoto
+  sizes: string
+  className?: string
+}) {
+  return (
+    <>
+      <div className={cn("hidden md:block", className)}>
+        <HubPhoto photo={photo} sizes={sizes} />
+      </div>
+      <div className={cn("md:hidden", className)}>
+        <HubPhoto photo={mobilePhoto} sizes={sizes} />
+      </div>
+    </>
   )
 }
 
@@ -398,7 +423,11 @@ function Seating({ seating }: { seating: NonNullable<CircuitHub["seating"]> }) {
                   sizes="320px"
                   className="mb-2 max-w-80"
                 />
-              ) : null}
+              ) : (
+                <p className="text-muted-foreground mb-2 text-xs">
+                  Photo of this stand coming soon.
+                </p>
+              )}
               <Link href={stand.href} className={`${TAP_LINK} font-medium`}>
                 {stand.name}
               </Link>
@@ -626,11 +655,20 @@ export function CircuitHubView({
       {hub.travel ? <CircuitTravelFactCards travel={hub.travel} /> : null}
       {has("key-facts") ? <KeyFacts hub={hub} /> : null}
       {hub.overviewPhoto ? (
-        <HubPhoto
-          photo={hub.overviewPhoto}
-          sizes={BODY_PHOTO_SIZES}
-          className="max-w-reading"
-        />
+        hub.overviewPhotoMobile ? (
+          <ResponsiveHubPhoto
+            photo={hub.overviewPhoto}
+            mobilePhoto={hub.overviewPhotoMobile}
+            sizes={BODY_PHOTO_SIZES}
+            className="max-w-reading"
+          />
+        ) : (
+          <HubPhoto
+            photo={hub.overviewPhoto}
+            sizes={BODY_PHOTO_SIZES}
+            className="max-w-reading"
+          />
+        )
       ) : null}
       {navSections.length > 0 ? (
         <nav aria-label="On this page">
