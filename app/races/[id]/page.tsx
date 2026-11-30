@@ -38,6 +38,11 @@ import {
   serializeJsonLd
 } from "@/lib/site-metadata"
 import { raceHasTicketListingsAction } from "@/actions/db/ticket-listing-actions"
+import { getRaceTicketsAction } from "@/actions/db/tickets-actions"
+import { getRacePackagesAction } from "@/actions/db/ticket-packages-actions"
+import { loadTrackMapCatalogue } from "@/lib/load-track-map-catalogue"
+import { resolveTrackMapUrl } from "@/lib/licensed-track-map"
+import type { TicketData } from "@/components/races/tickets/use-tickets"
 import { publicTicketListingState } from "@/lib/public-ticket-status"
 import { grandstandHrefForRace } from "@/lib/circuit-race-links"
 import { circuitHubPath } from "@/lib/circuit-hubs"
@@ -289,6 +294,7 @@ async function RaceDetailsLoaded({
   const circuitData = circuitResult.data
   const asOf = new Date()
 
+  const trackMapCatalogue = loadTrackMapCatalogue()
   const [
     historyResult,
     coverageResult,
@@ -297,7 +303,9 @@ async function RaceDetailsLoaded({
     grandstandsResult,
     hubCircuitsResult,
     reviewsResult,
-    finishedRaceFollowOn
+    finishedRaceFollowOn,
+    ticketsResult,
+    packagesResult
   ] = await Promise.all([
     getRaceHistoryAction(raceRow.id),
     getPublicCoverageSummariesAction([raceRow.id]),
@@ -310,7 +318,9 @@ async function RaceDetailsLoaded({
     getReviewsAction(raceRow.id),
     raceHasFinished(raceRow, asOf)
       ? finishedRaceFollowOnFor(raceRow, asOf)
-      : Promise.resolve(null)
+      : Promise.resolve(null),
+    getRaceTicketsAction(raceRow.id),
+    getRacePackagesAction(raceRow.id)
   ])
   const coverage = coverageResult.isSuccess
     ? (coverageResult.data[0] ?? null)
@@ -339,7 +349,11 @@ async function RaceDetailsLoaded({
           latitude: Number(circuitData.latitude),
           longitude: Number(circuitData.longitude),
           image_url: circuitData.imageUrl,
-          track_map_url: circuitData.trackMapUrl,
+          track_map_url: resolveTrackMapUrl({
+            circuitName: circuitData.name,
+            storedUrl: circuitData.trackMapUrl,
+            catalogue: trackMapCatalogue
+          }),
           openf1_key: circuitData.openf1Key,
           openf1_short_name: circuitData.openf1ShortName,
           timezone_id: circuitData.timezoneId,
@@ -422,6 +436,14 @@ async function RaceDetailsLoaded({
         slug: raceRow.slug
       })}
       reviewCount={reviewsResult.isSuccess ? reviewsResult.data.length : 0}
+      tickets={{
+        tickets: (ticketsResult.isSuccess
+          ? (ticketsResult.data ?? [])
+          : []) as TicketData["tickets"],
+        packages: (packagesResult.isSuccess
+          ? (packagesResult.data ?? [])
+          : []) as TicketData["packages"]
+      }}
       grandstandHref={
         grandstandsResult.isSuccess
           ? grandstandHrefForRace({
