@@ -1,12 +1,13 @@
-import { raceHasFinished, type FinishedRaceInput } from "@/lib/finished-race"
+import { circuitHubPath } from "@/lib/circuit-hubs"
 import { SITE_ORIGIN } from "@/lib/site-metadata"
 
 export { SITE_ORIGIN }
 
 /**
  * Indexable static paths. /races/compare (an empty tool until races are
- * picked) is noindexed and left out. Finished races, cancelled
- * races, and auth-gated routes stay out of the sitemap elsewhere.
+ * picked) is noindexed and left out. Cancelled races, noindexed stub
+ * circuit hubs, and auth-gated routes stay out of the sitemap elsewhere.
+ * Past race pages stay in.
  */
 export const SITEMAP_STATIC_PATHS = [
   "/",
@@ -58,18 +59,115 @@ export function staticSitemapUrl(path: SitemapStaticPath): string {
   return path === "/" ? SITE_ORIGIN : `${SITE_ORIGIN}${path}`
 }
 
+export type SitemapChangeFrequency = "daily" | "weekly" | "monthly" | "yearly"
+
+export type SitemapLink = {
+  url: string
+  lastModified?: Date
+  changeFrequency: SitemapChangeFrequency
+  priority: number
+}
+
+export type SitemapRaceRow = {
+  slug: string | null
+  status?: string | null
+  updatedAt?: Date | string | null
+}
+
 /**
- * A race detail URL belongs in the sitemap when it has a slug, is not
- * cancelled, and has not finished. Finished weekends drop off on purpose:
- * raceHasFinished treats status "completed", a past weekend end, or a missing
- * weekend end plus 24 hours after the race date as finished. The race-detail
- * count falls as rounds end. That is this filter, not a missing URL.
+ * A race detail or history URL belongs in the sitemap when the race has a
+ * slug and is not cancelled. Past weekends stay listed beside upcoming races.
+ * The race page does not noindex them.
  */
-export function isSitemapIndexableRace(
-  race: { slug: string | null } & FinishedRaceInput,
-  now: Date
-): boolean {
+export function isSitemapIndexableRace(race: {
+  slug: string | null
+  status?: string | null
+}): boolean {
   if (!race.slug) return false
-  if (race.status === "cancelled") return false
-  return !raceHasFinished(race, now)
+  return race.status !== "cancelled"
+}
+
+/** Production canonical: www origin, path only, no query or hash. */
+export function isCanonicalSitemapUrl(url: string): boolean {
+  if (url === SITE_ORIGIN) return true
+  if (!url.startsWith(`${SITE_ORIGIN}/`)) return false
+  const path = url.slice(SITE_ORIGIN.length)
+  if (path.includes("?") || path.includes("#") || path.includes("//")) {
+    return false
+  }
+  return !path.endsWith("/")
+}
+
+function modifiedAt(value: Date | string | null | undefined): Date | undefined {
+  if (value == null) return undefined
+  const date = value instanceof Date ? value : new Date(value)
+  return Number.isNaN(date.getTime()) ? undefined : date
+}
+
+function putLink(links: Map<string, SitemapLink>, link: SitemapLink) {
+  const existing = links.get(link.url)
+  if (!existing) {
+    links.set(link.url, link)
+    return
+  }
+  const next = link.lastModified?.getTime() ?? -1
+  const prev = existing.lastModified?.getTime() ?? -1
+  if (next > prev) existing.lastModified = link.lastModified
+}
+
+/** One canonical race URL per slug, including races that have already finished. */
+export function sitemapRaceDetailEntries(
+  races: readonly SitemapRaceRow[]
+): SitemapLink[] {
+  const links = new Map<string, SitemapLink>()
+  for (const race of races) {
+    if (!isSitemapIndexableRace(race) || !race.slug) continue
+    const lastModified = modifiedAt(race.updatedAt)
+    putLink(links, {
+      url: `${SITE_ORIGIN}/races/${race.slug}`,
+      changeFrequency: "weekly",
+      priority: 0.9,
+      ...(lastModified ? { lastModified } : {})
+    })
+  }
+  return [...links.values()]
+}
+
+/**
+ * History pages exist only when a history row does. Past races are included.
+ * Cancelled races stay out, matching the race detail rule.
+ */
+export function sitemapRaceHistoryEntries(
+  races: readonly SitemapRaceRow[]
+): SitemapLink[] {
+  const links = new Map<string, SitemapLink>()
+  for (const race of races) {
+    if (!isSitemapIndexableRace(race) || !race.slug) continue
+    const lastModified = modifiedAt(race.updatedAt)
+    putLink(links, {
+      url: `${SITE_ORIGIN}/races/${race.slug}/history`,
+      changeFrequency: "monthly",
+      priority: 0.6,
+      ...(lastModified ? { lastModified } : {})
+    })
+  }
+  return [...links.values()]
+}
+
+/**
+ * Circuit hub URLs for hubs the circuit page would index. Callers pass hubs
+ * that already have a race, after dropping noindexed stubs.
+ */
+export function sitemapCircuitHubEntries(
+  hubs: readonly { name: string; updatedAt?: Date | string | null }[]
+): SitemapLink[] {
+  return hubs.map(hub => {
+    const lastModified = modifiedAt(hub.updatedAt)
+    return {
+      url: `${SITE_ORIGIN}${circuitHubPath(hub.name)}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.8,
+      ...(lastModified ? { lastModified } : {})
+    }
+  })
 }
