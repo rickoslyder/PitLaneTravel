@@ -1388,7 +1388,7 @@ test.describe("renamed circuit slugs", () => {
 })
 
 test.describe("dark mode contrast", () => {
-  test("axe color-contrast on /flights and /transport in the dark theme", async ({
+  test("axe color-contrast on the travel hubs and a race Info tab in the dark theme", async ({
     page
   }) => {
     const AxeBuilder = (await import("@axe-core/playwright")).default
@@ -1415,22 +1415,37 @@ test.describe("dark mode contrast", () => {
       await expect(page.locator("html")).toHaveClass(/dark/)
     }
 
-    for (const path of ["/flights", "/transport"] as const) {
-      await openDark(path)
+    async function brandContrastHits() {
       const results = await new AxeBuilder({ page })
         .withRules(["color-contrast"])
         .analyze()
-      const brandHits = results.violations.flatMap(violation =>
+      return results.violations.flatMap(violation =>
         violation.nodes.filter(node =>
           /brand-text|copper-700|Step\s*\d/i.test(
             `${node.html} ${node.target.join(" ")} ${node.failureSummary ?? ""}`
           )
         )
       )
+    }
+
+    for (const path of ["/flights", "/hotels", "/transport"] as const) {
+      await openDark(path)
+      const brandHits = await brandContrastHits()
       expect(
         brandHits,
         `${path} dark contrast: ${JSON.stringify(brandHits, null, 2)}`
       ).toEqual([])
     }
+
+    const racePath = `/races/${E2E_RACE_SLUG}`
+    await openDark(racePath)
+    const infoTab = page.getByRole("tab", { name: "Information", exact: true })
+    await infoTab.click()
+    await expect(infoTab).toHaveAttribute("data-state", "active")
+    const raceBrandHits = await brandContrastHits()
+    expect(
+      raceBrandHits,
+      `${racePath}?tab=info dark contrast: ${JSON.stringify(raceBrandHits, null, 2)}`
+    ).toEqual([])
   })
 })
