@@ -114,7 +114,7 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
     expect(guide!.publishedAt).toBe("2026-10-31")
     expect(guide!.updatedAt).toBe("2026-11-16")
     expect(guide!.body).toContain(
-      '**Official "from" prices, checked 16 Nov 2026:**'
+      '**Official "from" prices, checked November 16, 2026:**'
     )
     expect(guide!.body).not.toContain("General admission | AED 745")
     expect(guide!.body).not.toContain("AED 745")
@@ -135,22 +135,22 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
     )
     expect(guide!.body).not.toContain("AED 9,795")
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | West Grandstand | — | Sold out (checked 16 November 2026) |"
+      "| F1 Tickets [8] | West Grandstand | — | Sold out (checked November 16, 2026) |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | Abu Dhabi Hill | — | Sold out (checked 16 November 2026) |"
+      "| F1 Tickets [8] | Abu Dhabi Hill | — | Sold out (checked November 16, 2026) |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | North Straight Grandstand | — | Sold out (checked 16 November 2026) |"
+      "| F1 Tickets [8] | North Straight Grandstand | — | Sold out (checked November 16, 2026) |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | West Straight Grandstand | — | Sold out (checked 16 November 2026) |"
+      "| F1 Tickets [8] | West Straight Grandstand | — | Sold out (checked November 16, 2026) |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | Sunset Lounge | — | Still listed (checked 16 November 2026) |"
+      "| F1 Tickets [8] | Sunset Lounge | — | Still listed (checked November 16, 2026) |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | Shams Suite | — | Still listed (checked 16 November 2026) |"
+      "| F1 Tickets [8] | Shams Suite | — | Still listed (checked November 16, 2026) |"
     )
     expect(guide!.body).not.toContain("No longer listed")
     expect(guide!.body).toContain(

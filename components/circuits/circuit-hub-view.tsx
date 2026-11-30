@@ -1,11 +1,15 @@
-import { Fragment, type ReactNode } from "react"
+import { type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { brand } from "@/config/brand"
-import { fanTipsStatusParts, type FanTipSlot } from "@/content/fan-tips"
+import { bulletText, type FanTipSlot } from "@/content/fan-tips"
 import { FanReportBlock } from "@/components/fan-reports/fan-report-block"
+import {
+  FanReportLine,
+  KnowBeforeYouGoGroups
+} from "@/components/races/fan-tips/fan-tips-section"
 import { FanTipSlotSourceLine } from "@/components/races/fan-tips/fan-tip-slot-source"
 import {
   buildCircuitHubJsonLd,
@@ -36,6 +40,10 @@ const LINK = "underline underline-offset-4"
 const TAP_LINK = `${LINK} inline-flex min-h-11 items-center`
 /** Body photographs stop at the `reading` width. */
 const BODY_PHOTO_SIZES = "(min-width: 720px) 672px, 100vw"
+const KNOW_GROUPS_SHOWN_ELSEWHERE: ReadonlySet<string> = new Set([
+  "what-you-can-bring",
+  "parking"
+])
 
 function ExternalLink({
   href,
@@ -201,7 +209,12 @@ function SlotBody({ slot }: { slot: FanTipSlot }) {
       {slot.source ? <FanTipSlotSourceLine source={slot.source} /> : null}
       <ul className="max-w-[70ch] list-disc space-y-2 break-words pl-5">
         {slot.bullets.map(bullet => (
-          <li key={bullet}>{bullet}</li>
+          <li key={bulletText(bullet)}>
+            {bulletText(bullet)}
+            {typeof bullet === "string" ? null : (
+              <FanReportLine report={bullet.report} />
+            )}
+          </li>
         ))}
       </ul>
       {slot.note ? (
@@ -501,24 +514,21 @@ function GettingAround({ hub }: { hub: CircuitHub }) {
 }
 
 function FanTips({ tips }: { tips: NonNullable<CircuitHub["fanTips"]> }) {
+  const fanLeads = tips.box.leads.filter(lead => typeof lead !== "string")
+  const otherLeads = tips.box.leads.filter(lead => typeof lead === "string")
   return (
     <Section id="fan-tips">
-      <FanReportBlock className="space-y-4">
-        <p className="max-w-[70ch]">
-          {fanTipsStatusParts(tips.box).map((part, index) => (
-            <Fragment key={index}>
-              {typeof part === "string" ? (
-                part.replace(/\s*\[L?\d+\]/g, "")
-              ) : (
-                <ExternalLink href={part.href}>{part.text}</ExternalLink>
-              )}
-            </Fragment>
-          ))}
+      {otherLeads.map(lead => (
+        <p key={lead} className="max-w-[70ch] italic">
+          {lead}
         </p>
-        {tips.box.leads.map(lead => (
-          <p key={lead} className="max-w-[70ch]">
-            {lead.replace(/\s*\[L?\d+\]/g, "")}
-          </p>
+      ))}
+      <FanReportBlock className="space-y-4">
+        {fanLeads.map(lead => (
+          <div key={bulletText(lead)} className="max-w-[70ch]">
+            <p className="italic">{bulletText(lead)}</p>
+            <FanReportLine report={lead.report} />
+          </div>
         ))}
         {tips.slots.map(slot => (
           <div key={slot.id} className="space-y-3">
@@ -666,6 +676,15 @@ export function CircuitHubView({
             </p>
             <SlotBody slot={hub.whatToBring} />
           </Subsection>
+          {hub.fanTips ? (
+            <KnowBeforeYouGoGroups
+              groups={
+                hub.fanTips.box.knowBeforeYouGo?.groups.filter(
+                  group => !KNOW_GROUPS_SHOWN_ELSEWHERE.has(group.id)
+                ) ?? []
+              }
+            />
+          ) : null}
         </Section>
       ) : null}
       {has("faq") ? <Faq hub={hub} /> : null}

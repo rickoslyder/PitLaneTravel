@@ -245,13 +245,24 @@ describe("circuit hub with data", () => {
   it("answers the key facts from the rows, with a dated ticket status", () => {
     expect(hub.keyFacts.map(fact => fact.term)).toEqual([
       "Next Formula 1 race",
+      "Official F1 calendar",
       "Formula 1 tickets",
       "Formula 1 official seller",
-      "Nearest airport"
+      "Nearest airport",
+      "Parking at Yas Mall"
     ])
+    expect(hub.keyFacts[1]).toEqual({
+      term: "Official F1 calendar",
+      text: "On the official F1 calendar as Round 23, with the race on Sunday, December 6, 2026. Checked November 11, 2026. Check formula1.com before booking non-refundable travel.",
+      link: null
+    })
+    expect(hub.keyFacts[5].text).toMatch(
+      /^Normally the first 4 hours a day are free.*Yas Mall, ticketless parking and ticketless parking FAQ, checked October 31, 2026\.$/
+    )
     expect(html).toContain('href="/races/abu-dhabi-grand-prix-2027-f1-2027"')
-    expect(html).toMatch(/checked \d{1,2} \w+ 2026/)
-    expect(hub.keyFacts[3].text).toBe(
+    expect(html).toMatch(/checked [A-Z][a-z]+ \d{1,2}, 2026/)
+    expect(html).not.toMatch(/checked \d{1,2} [A-Z][a-z]+ 2026/)
+    expect(hub.keyFacts[4].text).toBe(
       "Zayed International, Abu Dhabi (AUH), about 15 km (9 mi) from the circuit"
     )
     expect(
@@ -585,7 +596,7 @@ describe("circuit hub series labelling", () => {
     )
     expect(html).toContain("1 Formula 1 grandstand compared")
     expect(html).toContain(">Formula 1 grandstands</h3>")
-    expect(html).toContain(">Formula 1 fan tips</h2>")
+    expect(html).toContain(">What fans say</h2>")
     expect(html).toContain("These rules are for the Formula 1 weekend.")
     expect(hub.transportNote).not.toBeNull()
     expect(hub.hero.nextRaces.map(entry => entry.id)).toEqual([

@@ -55,6 +55,9 @@ function withNeutralStatus(tips: FanTipsBox): FanTipsBox {
     slots: tips.slots,
     footer: tips.footer,
     sources: tips.sources,
+    officialSources: tips.officialSources,
+    knowBeforeYouGo: tips.knowBeforeYouGo,
+    keyFact: tips.keyFact,
     status: NEUTRAL_STATUS
   }
 }
@@ -88,8 +91,12 @@ export function fanTipsForRace(race: {
   return withNeutralStatus(tips)
 }
 
-export { fanTipSlotHasContent, visibleFanTipSlots } from "./types"
+export { bulletText, fanTipSlotHasContent, visibleFanTipSlots } from "./types"
 export type {
+  FanTipBullet,
+  FanTipKnowBeforeYouGo,
+  FanTipKnowGroup,
+  FanTipReport,
   FanTipSlot,
   FanTipSlotId,
   FanTipSlotSource,

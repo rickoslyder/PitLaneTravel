@@ -31,14 +31,14 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Japan (9–11 Apr, sprint)",
-    "onSaleDate": "**General sale opened Sun 15 Nov 2026, 11:00 JST / 02:00 UK** (checked 28 Nov 2026)",
+    "onSaleDate": "**General sale opened Sun 15 Nov 2026, 11:00 JST / 02:00 UK** (checked November 28, 2026)",
     "seller": "Suzuka Circuit (MobilityStation)",
     "status": "**Confirmed**",
     "source": "[suzukacircuit.jp](https://www.suzukacircuit.jp/eng/f1/ticket/) · 28 Nov"
   },
   {
     "race": "China (16–18 Apr)",
-    "onSaleDate": "Not announced (checked 28 Nov 2026)",
+    "onSaleDate": "Not announced (checked November 28, 2026)",
     "seller": "Shanghai promoter / F1 store",
     "status": "**Not announced**",
     "source": "[F1 store: waitlist, no date](https://ticketing.formula1.com/china/) · 28 Nov"
@@ -52,7 +52,7 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Canada (21–23 May, sprint)",
-    "onSaleDate": "Public sale **postponed** from 24 Sep 2026. No new date (checked 28 Nov 2026). Presale tickets stand",
+    "onSaleDate": "Public sale **postponed** from 24 Sep 2026. No new date (checked November 28, 2026). Presale tickets stand",
     "seller": "Grand Prix du Canada",
     "status": "**Confirmed** (postponed)",
     "source": "[gpcanada.ca](https://www.gpcanada.ca/en/2027-tickets/) · 28 Nov"
@@ -115,35 +115,35 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Azerbaijan (24–26 Sep)",
-    "onSaleDate": "A 15% discount was advertised until 30 Nov 2026 (checked 28 Nov 2026); adult Filarmoniya $420, Khazar $440, Azneft $690 and Absheron C $1,150, including 18% VAT. Opening date not stated; F1 store shows \"Tickets on sale now\"",
+    "onSaleDate": "A 15% discount was advertised until 30 Nov 2026 (checked November 28, 2026); adult Filarmoniya $420, Khazar $440, Azneft $690 and Absheron C $1,150, including 18% VAT. Opening date not stated; F1 store shows \"Tickets on sale now\"",
     "seller": "Baku City Circuit",
     "status": "On sale: **Confirmed**. Date: not stated",
     "source": "[bakucitycircuit.com](https://www.bakucitycircuit.com/buy-now) (15% until 30.11.2026); [F1 store](https://ticketing.formula1.com/azerbaijan/) · 28 Nov"
   },
   {
     "race": "Türkiye (1–3 Oct)",
-    "onSaleDate": "Not announced (checked 28 Nov 2026). Pre-registration is open",
+    "onSaleDate": "Not announced (checked November 28, 2026). Pre-registration is open",
     "seller": "TOSFED / F1 store",
     "status": "**Not announced**",
     "source": "[turkishgp.tosfed.org.tr](https://turkishgp.tosfed.org.tr/en/); [F1 store](https://ticketing.formula1.com/turkiye/) · 28 Nov"
   },
   {
     "race": "Singapore (8–10 Oct)",
-    "onSaleDate": "**General sale opened Wed 11 Nov 2026, 10:00 SGT / 02:00 UK** (as of 2 Nov 2026). Ticket page lists 2027 tickets (checked 28 Nov 2026)",
+    "onSaleDate": "**General sale opened Wed 11 Nov 2026, 10:00 SGT / 02:00 UK** (as of November 2, 2026). Ticket page lists 2027 tickets (checked November 28, 2026)",
     "seller": "Singapore GP",
     "status": "**Confirmed**",
     "source": "[singaporegp.sg/en/tickets](https://singaporegp.sg/en/tickets/) (Grandstands tab) · 2 Nov; page 28 Nov"
   },
   {
     "race": "United States, Austin (22–24 Oct)",
-    "onSaleDate": "On sale (\"secure your spot now\"). No opening date published (checked 28 Nov 2026)",
+    "onSaleDate": "On sale (\"secure your spot now\"). No opening date published (checked November 28, 2026)",
     "seller": "Circuit of the Americas",
     "status": "On sale: **Confirmed**. Date: not stated",
     "source": "[circuitoftheamericas.com](https://www.circuitoftheamericas.com/event/f1/tickets/) · 28 Nov"
   },
   {
     "race": "Mexico City (29–31 Oct)",
-    "onSaleDate": "DPO holders (2026 seat renewals) had Thu 5–Fri 6 Nov 2026, from 09:00 / 15:00 UK. Banamex presale and Banorte early sale ran Mon 9–Tue 10 Nov 2026, from 10:00 / 16:00 UK. **General sale opened Wed 11 Nov 2026, from 10:00 Mexico City time / 16:00 UK.** Limit 8 per transaction (checked 28 Nov 2026)",
+    "onSaleDate": "DPO holders (2026 seat renewals) had Thu 5–Fri 6 Nov 2026, from 09:00 / 15:00 UK. Banamex presale and Banorte early sale ran Mon 9–Tue 10 Nov 2026, from 10:00 / 16:00 UK. **General sale opened Wed 11 Nov 2026, from 10:00 Mexico City time / 16:00 UK.** Limit 8 per transaction (checked November 28, 2026)",
     "seller": "Mexico GP (CIE), official ticket site via Ticketmaster",
     "status": "**Confirmed**",
     "source": "[mexicogp.mx news, 3 Nov](https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/); [@mexicogp, 3 Nov](https://x.com/mexicogp/status/2117648118002905100) · 3 Nov; store 28 Nov"
@@ -157,21 +157,21 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Las Vegas (18–20 Nov; Saturday race)",
-    "onSaleDate": "Not announced (checked 2 Nov 2026)",
+    "onSaleDate": "Not announced (checked November 2, 2026)",
     "seller": "LVGP / F1 store",
     "status": "**Not announced**",
     "source": "[f1lasvegasgp.com](https://www.f1lasvegasgp.com/) (2026 only); [F1 store](https://ticketing.formula1.com/las-vegas/) · 2 Nov"
   },
   {
     "race": "Qatar (3–5 Dec, sprint)",
-    "onSaleDate": "Not announced (checked 28 Nov 2026)",
+    "onSaleDate": "Not announced (checked November 28, 2026)",
     "seller": "Lusail International Circuit / F1 store",
     "status": "**Not announced**",
     "source": "[lcsc.qa](https://www.lcsc.qa/) (2026 only); [F1 store](https://ticketing.formula1.com/qatar/) · 28 Nov"
   },
   {
     "race": "Abu Dhabi (10–12 Dec, sprint)",
-    "onSaleDate": "Not announced (checked 28 Nov 2026)",
+    "onSaleDate": "Not announced (checked November 28, 2026)",
     "seller": "Yas Marina Circuit / F1 store",
     "status": "**Not announced**",
     "source": "[yasmarinacircuit.com](https://www.yasmarinacircuit.com/en/formula1) (2026 only); [F1 store](https://ticketing.formula1.com/abu-dhabi/) · 28 Nov"

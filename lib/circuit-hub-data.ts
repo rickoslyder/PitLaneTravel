@@ -1,6 +1,9 @@
 import { brand } from "@/config/brand"
 import {
+  bulletText,
   fanTipsForRace,
+  fanTipsForRaceSlug,
+  fanTipsStatusText,
   visibleFanTipSlots,
   type FanTipSlot,
   type FanTipSlotId,
@@ -103,7 +106,7 @@ export const CIRCUIT_HUB_SECTION_LABELS: Record<CircuitHubSectionId, string> = {
   "getting-there": "Getting there",
   "getting-around": "Getting around on race weekend",
   "where-to-stay": "Where to stay",
-  "fan-tips": "Formula 1 fan tips",
+  "fan-tips": "What fans say",
   "know-before-you-go": "Know before you go",
   faq: "FAQ",
   sources: "Sources"
@@ -594,8 +597,12 @@ function withoutCitations(slot: FanTipSlot): FanTipSlot {
   return {
     ...slot,
     bullets: slot.bullets
-      .map(bullet => bullet.replace(CITATION_MARK, "").trim())
-      .filter(Boolean)
+      .map(bullet =>
+        typeof bullet === "string"
+          ? bullet.replace(CITATION_MARK, "").trim()
+          : { ...bullet, text: bullet.text.replace(CITATION_MARK, "").trim() }
+      )
+      .filter(b => bulletText(b).length > 0)
   }
 }
 
@@ -782,13 +789,15 @@ function buildFaqs(input: {
     })
   }
 
-  const exitReport = input.leaving?.bullets.find(
-    bullet => DURATION.test(bullet) && /after|queue|shuttle|bus/i.test(bullet)
-  )
+  const exitReport = input.leaving?.bullets.find(bullet => {
+    const text = bulletText(bullet)
+    return DURATION.test(text) && /after|queue|shuttle|bus/i.test(text)
+  })
   if (exitReport) {
     faqs.push({
       question: CIRCUIT_HUB_FAQ_QUESTIONS.leaving,
-      answer: `Formula 1 fan reports, not an official estimate. ${exitReport}`,
+      answer:
+        "Use the official shuttle, taxi and public transport options under Getting around. Fans' reports about leaving after the race are in What fans say.",
       sectionId: faqSectionId("leaving", input.anchors)
     })
   }
@@ -811,9 +820,11 @@ function buildFaqs(input: {
   }
 
   const bag = input.whatToBring?.bullets.find(bullet =>
-    /\bbags?\b|backpacks?/i.test(bullet)
+    /\bbags?\b|backpacks?/i.test(bulletText(bullet))
   )
-  const water = input.whatToBring?.bullets.find(bullet => /water/i.test(bullet))
+  const water = input.whatToBring?.bullets.find(bullet =>
+    /water/i.test(bulletText(bullet))
+  )
   if (input.whatToBring && bag && water) {
     const source = input.whatToBring.source
     const edition = source
@@ -824,7 +835,7 @@ function buildFaqs(input: {
       answer: [
         "For the Formula 1 weekend.",
         edition ? `Source: ${sentence(edition)}` : null,
-        ...new Set([bag, water])
+        ...new Set([bulletText(bag), bulletText(water)])
       ]
         .filter(Boolean)
         .join(" "),
@@ -888,7 +899,7 @@ function buildSources(input: {
   for (const airport of input.airports) {
     add(`Getting to the circuit from ${airport.name}`, airport.sourceUrl)
   }
-  for (const source of input.fanTips?.sources ?? []) {
+  for (const source of input.fanTips?.officialSources ?? []) {
     add(source.label, source.href)
   }
   add(`${input.name} website`, input.websiteUrl)
@@ -1159,6 +1170,14 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   const whatToBring = slot("what-you-can-bring")
   const remaining = slots.filter(entry => !SLOTS_SHOWN_ELSEWHERE.has(entry.id))
   const fanTips = box && remaining.length ? { box, slots: remaining } : null
+  const authoredBox = box ? (fanTipsForRaceSlug(box.raceSlug) ?? box) : null
+  const calendarFact: CircuitHubFact | null = authoredBox
+    ? {
+        term: "Official F1 calendar",
+        text: fanTipsStatusText(authoredBox),
+        link: null
+      }
+    : null
   const anchorAliases: CircuitHubSubsectionId[] = travel
     ? [
         ...new Set([
@@ -1177,6 +1196,9 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
       text: raceDatesLabel({ ...race, circuit: { timezone_id: timeZoneId } }),
       link: { label: raceTitle(race), href, external: false }
     })
+    if (entry.slug === FORMULA_ONE_SLUG && calendarFact) {
+      keyFacts.push(calendarFact)
+    }
     const ticket = tickets.find(item => item.raceHref === href)
     if (!ticket) continue
     keyFacts.push({
@@ -1193,6 +1215,9 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
         external: true
       }
     })
+  }
+  if (calendarFact && !keyFacts.includes(calendarFact)) {
+    keyFacts.push(calendarFact)
   }
   const nearest = nearestListedAirport(airports)
   if (nearest) {
@@ -1216,6 +1241,9 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     : null
   if (gettingThere) {
     keyFacts.push({ term: "Getting there", text: gettingThere, link: null })
+  }
+  if (authoredBox?.keyFact) {
+    keyFacts.push({ ...authoredBox.keyFact, link: null })
   }
 
   const websiteUrl = httpsOnly(circuit.websiteUrl)
@@ -1472,7 +1500,11 @@ export function circuitHubSeo(hub: CircuitHub): {
     has("seating") ? (shared ? "Formula 1 seating" : "where to sit") : null,
     has("getting-there") ? "getting there" : null,
     has("getting-around") ? "getting around" : null,
-    has("fan-tips") ? (shared ? "Formula 1 fan tips" : "fan tips") : null
+    has("fan-tips")
+      ? shared
+        ? "what Formula 1 fans say"
+        : "what fans say"
+      : null
   ].filter((topic): topic is string => topic !== null)
 
   const headline = topics.slice(0, 3)

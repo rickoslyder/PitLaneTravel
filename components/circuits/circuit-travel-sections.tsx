@@ -2,6 +2,7 @@ import type { ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { FanReportLine } from "@/components/races/fan-tips/fan-tips-section"
 import { FanTipSlotSourceLine } from "@/components/races/fan-tips/fan-tip-slot-source"
 import {
   CIRCUIT_HUB_SECTION_LABELS,
@@ -10,7 +11,7 @@ import {
   type CircuitHubSectionId,
   type CircuitHubSubsectionId
 } from "@/lib/circuit-hub-data"
-import type { FanTipSlot } from "@/content/fan-tips"
+import { bulletText, type FanTipSlot } from "@/content/fan-tips"
 import {
   capitalizePhrase,
   sortAirportsByDistance,
@@ -211,7 +212,12 @@ function LeavingBlock({ slot }: { slot: FanTipSlot }) {
       {slot.source ? <FanTipSlotSourceLine source={slot.source} /> : null}
       <ul className="max-w-[70ch] list-disc space-y-2 break-words pl-5">
         {slot.bullets.map(bullet => (
-          <li key={bullet}>{bullet}</li>
+          <li key={bulletText(bullet)}>
+            {bulletText(bullet)}
+            {typeof bullet === "string" ? null : (
+              <FanReportLine report={bullet.report} />
+            )}
+          </li>
         ))}
       </ul>
       {slot.note ? (

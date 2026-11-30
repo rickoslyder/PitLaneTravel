@@ -15,7 +15,7 @@ export const wecLaunchWeekFaq = {
       "name": "How much could you save in WEC Launch Week?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depended on the circuit, because each one set its own offer. Fuji, for example, advertised 25% off its three-day general admission pass at ¥9,000 (as of 8 Nov 2026)."
+        "text": "It depended on the circuit, because each one set its own offer. Fuji, for example, advertised 25% off its three-day general admission pass at ¥9,000 (as of November 8, 2026)."
       }
     },
     {
@@ -23,7 +23,7 @@ export const wecLaunchWeekFaq = {
       "name": "Is Silverstone back on the WEC calendar in 2027?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. The 6 Hours of Silverstone returns on 23–25 April 2027, its first WEC round since 2019, with weekend admission from £95 when sales opened in June 2026 (checked 28 Nov 2026)."
+        "text": "Yes. The 6 Hours of Silverstone returns on 23–25 April 2027, its first WEC round since 2019, with weekend admission from £95 when sales opened in June 2026 (checked November 28, 2026)."
       }
     },
     {
@@ -31,7 +31,7 @@ export const wecLaunchWeekFaq = {
       "name": "Are 2027 Le Mans 24 Hours tickets on sale?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. General sale opened on Friday 6 November 2026 after an ACO member presale. The Week pass costs €126, or €75 for ACO members (checked 28 Nov 2026)."
+        "text": "Yes. General sale opened on Friday 6 November 2026 after an ACO member presale. The Week pass costs €126, or €75 for ACO members (checked November 28, 2026)."
       }
     },
     {

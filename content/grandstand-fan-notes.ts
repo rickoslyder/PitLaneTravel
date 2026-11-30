@@ -5,20 +5,20 @@ grandstand pages. Keys are the circuit slug and slugify(stored stand name).
 Spa Silver 1 was deliberately omitted.
 */
 
-export const GRANDSTAND_FAN_SOURCE_LABEL = "archived Reddit copy" as const
+export const GRANDSTAND_FAN_SOURCE_LABEL = "Reddit" as const
 
 export const GRANDSTAND_FAN_NOTE_FOOTER =
   "Fan lines are labelled with the event year and link to archived Reddit copy."
 
 export const F1_2026_CALENDAR_HREF = "https://www.formula1.com/en/racing/2026"
 
-export const PIT_LANE_NOTE_LABEL = "Pit Lane note, not a fan line" as const
+export const PIT_LANE_NOTE_LABEL = "PitLane Travel note, not a fan line" as const
 
 export const ABU_DHABI_CALENDAR_NOTE =
-  "The 2026 Abu Dhabi Grand Prix is on the official F1 calendar as of 11 November 2026, as Round 23, with the race on Sunday 6 December. Check formula1.com (https://www.formula1.com/en/racing/2026) before booking non-refundable travel. If you can, book refundable or flexible fares, and a hotel you can cancel for free."
+  "On the official F1 calendar as Round 23, with the race on Sunday, December 6, 2026. Checked November 11, 2026. Check formula1.com before booking non-refundable travel. If you can, book refundable or flexible fares, and a hotel you can cancel for free."
 
 export const QATAR_CALENDAR_NOTE =
-  "The 2026 Qatar Grand Prix is on the official F1 calendar as of 11 November 2026, as Round 22, with the race on Sunday 29 November. Check formula1.com (https://www.formula1.com/en/racing/2026) before booking non-refundable travel. If you can, book refundable or flexible fares, and a hotel you can cancel for free."
+  "The 2026 Qatar Grand Prix was Round 22 of the official F1 calendar, with the race on Sunday, November 29, 2026. The 2027 Qatar Grand Prix is on the official F1 calendar as Round 23, December 3–5, 2027, with the race on Sunday, December 5. It's a sprint weekend. Session times are still to be confirmed. Checked November 29, 2026. Check formula1.com before booking non-refundable travel. If you can, book refundable or flexible fares, and a hotel you can cancel for free."
 
 /** Stored stands that stay without a Fans say block. */
 export const GRANDSTAND_FAN_NOTE_GAPS = [
@@ -67,7 +67,7 @@ function circuitFan(line: GrandstandFanLine): CircuitFanNote {
 }
 
 function calendarNote(sentence: string): CircuitFanNote {
-  const start = sentence.indexOf(F1_2026_CALENDAR_HREF)
+  const start = sentence.indexOf("formula1.com")
   if (start < 0) {
     throw new Error("calendar note is missing the official calendar link")
   }
@@ -75,8 +75,8 @@ function calendarNote(sentence: string): CircuitFanNote {
     kind: "pit-lane",
     parts: [
       sentence.slice(0, start),
-      { text: F1_2026_CALENDAR_HREF, href: F1_2026_CALENDAR_HREF },
-      sentence.slice(start + F1_2026_CALENDAR_HREF.length)
+      { text: "formula1.com", href: F1_2026_CALENDAR_HREF },
+      sentence.slice(start + "formula1.com".length)
     ],
     label: PIT_LANE_NOTE_LABEL
   }
@@ -89,7 +89,7 @@ const STAND_LINES: Record<
   "silverstone-circuit": {
     "landostand-stowe": [
       fan(
-        "One fan called it one of the best seats at the circuit for about £600, and said its price wasn't dynamic. The downside: it's on the opposite side from the coaches.",
+        "One fan called it one of the best seats at the circuit, said they paid about £600, and said its price wasn't dynamic. The downside: it's on the opposite side from the coaches.",
         2026,
         "https://www.reddit.com/comments/1waka4w/_/p8iohh1/"
       )
@@ -101,7 +101,7 @@ const STAND_LINES: Record<
         "https://www.reddit.com/comments/1lt4z6r/_/n1se58l/"
       ),
       fan(
-        "One fan saw the Club Corner three-day price rise from £629 when announced to £809 before general sale.",
+        "One fan said the Club Corner three-day price rose from £629 when it was announced to £809 before general sale.",
         2026,
         "https://redd.it/1nkxw1m"
       )
@@ -120,7 +120,7 @@ const STAND_LINES: Record<
         "https://www.reddit.com/comments/1lt4z6r/_/n1q23ne/"
       ),
       fan(
-        "The same fan, who has an ankle issue, took about 45 minutes to walk there from Entrance 19 and the park-and-ride drop-off.",
+        "The same fan, who has an ankle issue, said it took them about 45 minutes to walk there from Entrance 19 and the park-and-ride drop-off.",
         2025,
         "https://www.reddit.com/comments/1lt4z6r/_/n1q23ne/"
       )
@@ -174,7 +174,7 @@ const STAND_LINES: Record<
     ],
     "family-grandstand-t6-7-chicane": [
       fan(
-        "One fan paid about CAD 450–470 for the turn 6/7 family grandstand and called it reasonable, but it was very hot with no shade, so they'll bring bigger water bottles.",
+        "One fan said they paid about CAD 450–470 for the turn 6/7 family grandstand and called it reasonable, but it was very hot with no shade, so they'll bring bigger water bottles.",
         2025,
         "https://www.reddit.com/comments/1ld66lz/_/mybnlll/"
       )
@@ -200,14 +200,14 @@ const STAND_LINES: Record<
         "https://www.reddit.com/comments/1maqxss/_/n5h6fx4/"
       ),
       fan(
-        "The same fan took 45 minutes on Saturday to get to the fan zone because of the narrow Eau Rouge tunnel.",
+        "The same fan said it took them 45 minutes on Saturday to get to the fan zone because of the narrow Eau Rouge tunnel.",
         2025,
         "https://www.reddit.com/comments/1maqxss/_/n5h6fx4/"
       )
     ],
     "gold-8-la-source-turn-1": [
       fan(
-        "One fan said Gold 8 is the closest stand to the exit for the shuttle buses, though it was still a 30-minute walk to the Verviers shuttle.",
+        "One fan said Gold 8 is the closest stand to the exit for the shuttle buses, though they said it was still a 30-minute walk to the Verviers shuttle.",
         2025,
         "https://www.reddit.com/comments/1maqxss/_/n5hg4f5/"
       ),
@@ -411,7 +411,7 @@ const CIRCUIT_NOTES: Record<string, readonly CircuitFanNote[]> = {
   "circuit-de-spa-francorchamps": [
     circuitFan(
       fan(
-        "17-27: a stand for fans aged 17–27 with unassigned seating. One group arriving 30 minutes before the sprint found it full, and half of them watched from the grass outside.",
+        "17-27: a stand for fans aged 17–27 with unassigned seating. One fan said their group arrived 30 minutes before the sprint and found it full, and half of them watched from the grass outside.",
         2025,
         "https://redd.it/1m9rko6"
       )
@@ -453,7 +453,6 @@ const CIRCUIT_NOTES: Record<string, readonly CircuitFanNote[]> = {
     )
   ],
   "yas-marina-circuit": [
-    calendarNote(ABU_DHABI_CALENDAR_NOTE),
     circuitFan(
       fan(
         "Hospitality: one 360 at Sixteen guest found the views fantastic, but fewer than half of guests got a track-facing seat.",
@@ -463,7 +462,7 @@ const CIRCUIT_NOTES: Record<string, readonly CircuitFanNote[]> = {
     ),
     circuitFan(
       fan(
-        "Hospitality: one Horizon Terrace guest, who paid about €2,400 for two, called the race view poor and relied on a single big screen.",
+        "Hospitality: one Horizon Terrace guest, who said they paid about €2,400 for two, called the race view poor and relied on a single big screen.",
         2025,
         "https://www.reddit.com/comments/1pgkmfc/_/nstzu9t/"
       )
@@ -490,7 +489,7 @@ const CIRCUIT_NOTES: Record<string, readonly CircuitFanNote[]> = {
       )
     )
   ],
-  "lusail-international-circuit": [calendarNote(QATAR_CALENDAR_NOTE)]
+  "lusail-international-circuit": []
 }
 
 export function standLevelFanNotes(): ReadonlyArray<{

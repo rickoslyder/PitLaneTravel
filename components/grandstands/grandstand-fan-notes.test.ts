@@ -52,7 +52,7 @@ const FORBIDDEN = [
 ]
 
 const LANDOSTAND =
-  "One fan called it one of the best seats at the circuit for about £600, and said its price wasn't dynamic. The downside: it's on the opposite side from the coaches."
+  "One fan called it one of the best seats at the circuit, said they paid about £600, and said its price wasn't dynamic. The downside: it's on the opposite side from the coaches."
 const GS1_GRILLE =
   "One fan said double-letter rows (AA, BB) are closest to the track, and single-letter rows sit higher, with a view over the grille and onto the track."
 const NEAR_GS34 =
@@ -191,7 +191,7 @@ describe("grandstand fan-note keys", () => {
 })
 
 describe("grandstand fan-note render", () => {
-  it("renders stand-level lines with the year label and archived source link", () => {
+  it("renders stand-level lines with the item line and the Reddit source link", () => {
     const lines = fanLinesForStand("silverstone-circuit", "landostand-stowe")
     const html = markup(
       createElement(GrandstandCard, {
@@ -201,13 +201,13 @@ describe("grandstand fan-note render", () => {
     )
     const text = visibleText(html)
     expect(text).toContain(LANDOSTAND)
-    expect(text).toContain("F1 fans, 2026")
+    expect(text).toContain("Fan report · 2026 · Reddit")
     expect(text).toContain("What fans say")
     expect(text).toContain("Fan reports")
     expect(html).toContain(
       'href="https://www.reddit.com/comments/1waka4w/_/p8iohh1/"'
     )
-    expect(html).toContain(">archived Reddit copy<")
+    expect(html).toContain(">Reddit<")
     expect(html).toContain('target="_blank"')
     expect(html).toContain('rel="noopener noreferrer"')
 
@@ -223,11 +223,11 @@ describe("grandstand fan-note render", () => {
       )
     )
     expect(gs1).toContain(GS1_GRILLE)
-    expect(gs1).toContain("F1 fans, 2025")
+    expect(gs1).toContain("Fan report · 2025")
     expect(gs1).not.toContain("fence")
   })
 
-  it("renders circuit-level lines, the GS34 general-admission note, and the calendar sentences", () => {
+  it("renders circuit-level lines and the GS34 general-admission note", () => {
     const montreal = circuitFanNotes("circuit-gilles-villeneuve")
     expect(montreal).not.toBeNull()
     const montrealHtml = markup(
@@ -235,34 +235,29 @@ describe("grandstand fan-note render", () => {
     )
     const montrealText = visibleText(montrealHtml)
     expect(montrealText).toContain(NEAR_GS34)
-    expect(montrealText).toContain("F1 fans, 2025")
+    expect(montrealText).toContain("Fan report · 2025")
     expect(montrealText).toContain(GRANDSTAND_FAN_NOTE_FOOTER)
     expect(montrealHtml).toContain('href="https://redd.it/1lcpjt9"')
 
-    for (const [slug, sentence] of [
-      ["yas-marina-circuit", ABU_DHABI_CALENDAR_NOTE],
-      ["lusail-international-circuit", QATAR_CALENDAR_NOTE]
-    ] as const) {
-      const notes = circuitFanNotes(slug)
-      expect(notes).not.toBeNull()
-      const html = markup(createElement(CircuitFansSay, { notes: notes! }))
-      const text = visibleText(html)
-      expect(text).toContain(sentence)
-      expect(text).toContain(`(${PIT_LANE_NOTE_LABEL})`)
-      expect(text).toContain(
-        "If you can, book refundable or flexible fares, and a hotel you can cancel for free."
-      )
-      expect(html).toContain(`href="${F1_2026_CALENDAR_HREF}"`)
-      expect(html).toContain(`>${F1_2026_CALENDAR_HREF}<`)
-      expect(text).not.toContain("F1 has confirmed")
-      expect(text).not.toContain("F1 has said it is monitoring")
-      assertClean(text)
-    }
+    const yasMarina = circuitFanNotes("yas-marina-circuit")
+    expect(yasMarina).not.toBeNull()
+    const yasMarinaText = visibleText(
+      markup(createElement(CircuitFansSay, { notes: yasMarina! }))
+    )
+    expect(yasMarinaText).toContain("Fan report · 2025 · Reddit")
+    expect(yasMarinaText).not.toContain(PIT_LANE_NOTE_LABEL)
+    expect(yasMarinaText).not.toContain("official F1 calendar")
 
-    expect(ABU_DHABI_CALENDAR_NOTE).toContain("Sunday 6 December")
+    expect(circuitFanNotes("lusail-international-circuit")).toBeNull()
+
+    expect(ABU_DHABI_CALENDAR_NOTE).toContain("Sunday, December 6, 2026")
     expect(ABU_DHABI_CALENDAR_NOTE).toContain("Round 23")
-    expect(QATAR_CALENDAR_NOTE).toContain("Sunday 29 November")
+    expect(QATAR_CALENDAR_NOTE).toContain("Sunday, November 29, 2026")
     expect(QATAR_CALENDAR_NOTE).toContain("Round 22")
+    expect(QATAR_CALENDAR_NOTE).toContain("December 3–5, 2027")
+    expect(`${ABU_DHABI_CALENDAR_NOTE} ${QATAR_CALENDAR_NOTE}`).not.toContain(
+      F1_2026_CALENDAR_HREF
+    )
   })
 
   it("leaves Montreal GS34, Platine and Spa Combes without a Fans say block", () => {
@@ -308,9 +303,9 @@ describe("grandstand fan-note render", () => {
     const html = markup(createElement(CircuitFansSay, { notes: notes! }))
     const text = visibleText(html)
     expect(text).toContain('call it "Area 17-27"')
-    expect(text).toContain("F1 fans, 2025")
-    expect(text).not.toContain("F1 fans, 17")
-    expect(text).not.toContain("F1 fans, 27")
+    expect(text).toContain("Fan report · 2025")
+    expect(text).not.toContain("Fan report · 17")
+    expect(text).not.toContain("Fan report · 27")
   })
 
   it("does not render a circuit note for a circuit outside this set", () => {
@@ -337,7 +332,7 @@ describe("grandstand fan-note render", () => {
     expect(html).toContain(GRANDSTAND_METHOD_NOTE)
     expect(text).not.toMatch(/last checked/i)
     expect(text).toContain(LANDOSTAND)
-    expect(text).toContain("F1 fans, 2026")
+    expect(text).toContain("Fan report · 2026")
     expect(text).toContain("What fans say")
     expect(text).toContain("Fan reports")
     expect(html).toContain('href="#grandstand-landostand-stowe"')

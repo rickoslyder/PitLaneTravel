@@ -80,7 +80,7 @@ describe("2027 MotoGP, WEC and Formula E on-sale dates guide", () => {
       "2027 ticket on-sale dates: MotoGP, WEC and Formula E"
     )
     expect(guide!.description).toBe(
-      "What is on sale now and what opens next for 2027 MotoGP, WEC and Formula E rounds, with official links. Updated weekly; checked 28 Nov 2026."
+      "What is on sale now and what opens next for 2027 MotoGP, WEC and Formula E rounds, with official links. Updated weekly; checked November 28, 2026."
     )
     expect(guide!.headline).toBe(
       "2027 ticket on-sale dates: MotoGP, WEC and Formula E"
