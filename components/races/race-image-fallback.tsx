@@ -110,7 +110,10 @@ export function RaceImageFallback({
           "linear-gradient(165deg, #fffdfb 0%, #faf8f4 46%, #f3ebe3 100%)",
         color: RACE_FALLBACK_INK,
         borderLeft: `4px solid ${RACE_FALLBACK_BRAND}`,
-        boxShadow: "inset 0 0 0 1px rgba(28, 25, 22, 0.14)"
+        boxShadow: "inset 0 0 0 1px rgba(28, 25, 22, 0.14)",
+        // Type and padding scale with the card, so the date line always fits
+        // inside the frame on the narrowest cards.
+        containerType: "inline-size"
       }}
       role="img"
       aria-label={label}
@@ -126,7 +129,9 @@ export function RaceImageFallback({
           height: "100%",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: compact ? "0.375rem" : "0.8rem 0.9rem 0.75rem"
+          padding: compact
+            ? "0.375rem"
+            : "clamp(0.5rem, 4cqw, 0.8rem) clamp(0.6rem, 4.5cqw, 0.9rem) clamp(0.45rem, 3.6cqw, 0.75rem)"
         }}
       >
         <div
@@ -186,7 +191,7 @@ export function RaceImageFallback({
             style={{
               ...clampLines(compact ? 2 : 3),
               fontWeight: 650,
-              fontSize: compact ? 10 : 16,
+              fontSize: compact ? 10 : "clamp(14px, 6.8cqw, 16px)",
               lineHeight: 1.15,
               letterSpacing: "-0.01em"
             }}
@@ -199,7 +204,7 @@ export function RaceImageFallback({
               style={{
                 ...clampLines(1),
                 marginTop: 4,
-                fontSize: 13,
+                fontSize: "clamp(12px, 5.6cqw, 13px)",
                 lineHeight: 1.3,
                 color: RACE_FALLBACK_MUTED
               }}
@@ -213,7 +218,7 @@ export function RaceImageFallback({
               style={{
                 ...clampLines(1),
                 marginTop: 2,
-                fontSize: 13,
+                fontSize: "clamp(12px, 5.6cqw, 13px)",
                 lineHeight: 1.3,
                 color: RACE_FALLBACK_MUTED
               }}
