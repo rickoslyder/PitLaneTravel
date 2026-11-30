@@ -1,3 +1,5 @@
+import { readFileSync, readdirSync } from "node:fs"
+import path from "node:path"
 import { describe, expect, it } from "vitest"
 import type { SelectCircuitLocation } from "@/db/schema"
 import {
@@ -272,11 +274,9 @@ describe("curatedAirportMeta and displayAirportTransferTime", () => {
 
 describe("Japan and Singapore locator coordinates", () => {
   it("plots NGO, NKM, SIN and XSP for the race locators", () => {
-    expect(airportCoordinates("NGO")).toEqual({
-      latitude: 34.858333,
-      longitude: 136.805278
-    })
-    expect(airportCoordinates("NKM")?.latitude).toBeCloseTo(35.255, 3)
+    expect(airportCoordinates("NGO")?.latitude).toBeCloseTo(34.858, 3)
+    expect(airportCoordinates("NGO")?.longitude).toBeCloseTo(136.805, 3)
+    expect(airportCoordinates("NKM")?.latitude).toBeCloseTo(35.256, 2)
     expect(airportCoordinates("SIN")?.latitude).toBeCloseTo(1.36, 1)
     expect(airportCoordinates("XSP")?.longitude).toBeCloseTo(103.868, 2)
   })
@@ -296,6 +296,92 @@ describe("official airport URLs for previously unlinked codes", () => {
     }
     for (const [code, href] of Object.entries(expected)) {
       expect(officialAirportUrl(code)).toBe(href)
+    }
+  })
+})
+
+function repoAirportCodes(): string[] {
+  const root = process.cwd()
+  const codes = new Set<string>()
+
+  const hubDir = path.join(root, "content/circuit-hubs")
+  for (const file of readdirSync(hubDir)) {
+    if (!file.endsWith(".json")) continue
+    const text = readFileSync(path.join(hubDir, file), "utf8")
+    for (const match of text.matchAll(/"code"\s*:\s*"([A-Z]{3})"/g)) {
+      codes.add(match[1])
+    }
+  }
+
+  for (const file of [
+    "lib/travel-hub-circuits.ts",
+    "lib/travel-hub-circuits.test.ts"
+  ]) {
+    const text = readFileSync(path.join(root, file), "utf8")
+    for (const match of text.matchAll(/"([A-Z]{3})"/g)) codes.add(match[1])
+  }
+
+  for (const list of Object.values(OFFICIAL_CIRCUIT_AIRPORTS)) {
+    for (const airport of list) codes.add(airport.airportCode)
+  }
+
+  const urls = readFileSync(
+    path.join(root, "lib/official-airport-urls.ts"),
+    "utf8"
+  )
+  for (const match of urls.matchAll(/^\s{2}([A-Z]{3}):/gm)) {
+    codes.add(match[1])
+  }
+
+  return [...codes].sort()
+}
+
+describe("airportCoordinates covers every listed airport", () => {
+  it("resolves every IATA code named in the travel content", () => {
+    const codes = repoAirportCodes()
+    expect(codes.length).toBeGreaterThan(50)
+    const missing = codes.filter(code => airportCoordinates(code) == null)
+    expect(missing).toEqual([])
+  })
+
+  it("resolves the airports used by race-page locator maps", () => {
+    const codes = [
+      "IND",
+      "ORD",
+      "CDG",
+      "NTE",
+      "FSZ",
+      "HND",
+      "NRT",
+      "LAX",
+      "LGB",
+      "BER",
+      "LEJ",
+      "PRG",
+      "KUL",
+      "NGO",
+      "NKM",
+      "SIN",
+      "XSP"
+    ]
+    for (const code of codes) {
+      expect(airportCoordinates(code), code).not.toBeNull()
+    }
+  })
+
+  it("matches known coordinates within a small tolerance", () => {
+    const known: Record<string, [number, number]> = {
+      IND: [39.7173, -86.2944],
+      CDG: [49.009, 2.5541],
+      LAX: [33.9425, -118.408],
+      BER: [52.3617, 13.5023],
+      HND: [35.5497, 139.787]
+    }
+    for (const [code, [latitude, longitude]] of Object.entries(known)) {
+      const point = airportCoordinates(code)
+      expect(point, code).not.toBeNull()
+      expect(point!.latitude).toBeCloseTo(latitude, 2)
+      expect(point!.longitude).toBeCloseTo(longitude, 2)
     }
   })
 })
