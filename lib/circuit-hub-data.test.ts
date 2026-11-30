@@ -4,8 +4,16 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { CircuitHubView } from "@/components/circuits/circuit-hub-view"
-import { findCircuitPhoto, type CircuitPhotoSlot } from "@/data/circuit-photos"
+import { RacePhotoCredit } from "@/components/races/race-photo-credit"
+import {
+  CIRCUIT_PHOTOS,
+  findCircuitPhoto,
+  type CircuitPhotoSlot
+} from "@/data/circuit-photos"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
+import { IMAGE_CREDIT_PHOTOS, circuitCreditName } from "@/lib/image-credits"
+import { creditNotesCrop, raceCardPhotoCredit } from "@/lib/race-series-image"
+import { slugify } from "@/lib/series"
 import type { SelectGrandstand } from "@/db/schema"
 import type { HubCircuit, HubSeries } from "@/lib/circuit-hubs"
 import {
@@ -543,7 +551,7 @@ describe("circuit hub series labelling", () => {
       "MotoGP tickets",
       "MotoGP official seller"
     ])
-    expect(html).toContain('href="https://tickets.motogp.com/en/"')
+    expect(html).toContain('href="https://tickets.lcsc.qa/"')
     const seo = circuitHubSeo(hub)
     expect(`${seo.title} ${seo.description}`).not.toMatch(
       /where to sit|seating|fan tips|Formula 1/i
@@ -804,6 +812,173 @@ describe("Mandalika hub photograph", () => {
     )
     expect(photo?.creditHtml).toContain("Box Repsol")
     expect(photo?.creditHtml.split(">CC BY 2.0</a>")).toHaveLength(2)
+  })
+})
+
+describe("Imola hub photograph", () => {
+  const slug = "autodromo-enzo-e-dino-ferrari"
+  const photo = findCircuitPhoto(slug, "photo-hero")
+
+  function webpSize(file: string): { width: number; height: number } {
+    const bytes = readFileSync(file)
+    expect(bytes.subarray(12, 16).toString("ascii")).toBe("VP8 ")
+    return {
+      width: bytes.readUInt16LE(26) & 0x3fff,
+      height: bytes.readUInt16LE(28) & 0x3fff
+    }
+  }
+
+  it("lists the cropped venue hero before Hermanos Rodríguez", () => {
+    const slugs = CIRCUIT_PHOTOS.map(entry => entry.circuitSlug)
+    const index = slugs.indexOf(slug)
+    expect(index).toBe(slugs.lastIndexOf("albert-park-circuit") + 1)
+    expect(index).toBeLessThan(slugs.indexOf("autodromo-hermanos-rodriguez"))
+    expect(slugs.filter(entry => entry === slug)).toHaveLength(1)
+    expect(photo?.author).toBe("Marcin Pultyn")
+    expect(photo?.licence).toBe("CC BY-SA 4.0")
+    expect(photo?.licenceUrl).toBe(
+      "https://creativecommons.org/licenses/by-sa/4.0"
+    )
+    expect(photo?.sourcePageUrl).toBe(
+      "https://commons.wikimedia.org/wiki/File:Imola_6h_2026.jpg"
+    )
+    expect(photo?.sizes).toEqual([
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ])
+    expect(photo?.credit).toBe(
+      "Photo: Marcin Pultyn, CC BY-SA 4.0, via Wikimedia Commons. Cropped from the original."
+    )
+    expect(photo?.creditHtml).toContain("Marcin Pultyn")
+    expect(photo?.creditHtml).toContain(photo?.sourcePageUrl)
+    expect(photo?.creditHtml).toContain(
+      'href="https://creativecommons.org/licenses/by-sa/4.0"'
+    )
+    expect(photo?.creditHtml).toContain("Cropped from the original.")
+    expect(photo?.creditHtml.split(">CC BY-SA 4.0</a>")).toHaveLength(2)
+  })
+
+  it("ships the three hero sizes and leaves the race card in place", () => {
+    for (const size of photo!.sizes) {
+      const file = path.join(
+        process.cwd(),
+        "public",
+        "images",
+        "circuits",
+        slug,
+        `photo-hero-${size.width}.webp`
+      )
+      expect(existsSync(file)).toBe(true)
+      expect(webpSize(file)).toEqual(size)
+    }
+    const raceCard = RACE_CARD_PHOTOS.find(entry =>
+      entry.src.endsWith("/imola-formula-1.webp")
+    )
+    expect(raceCard?.src).toBe("/images/race-cards/imola-formula-1.webp")
+    expect(raceCard?.author).toBe("Jmmuguerza")
+    expect(
+      findCircuitPhoto("autodromo-nazionale-monza", "photo-hero")
+    ).toMatchObject({
+      author: "crash71100",
+      licence: "CC0",
+      sourcePageUrl:
+        "https://commons.wikimedia.org/wiki/File:Autodromo_Nazionale_di_Monza,_first_chicane_-_Flickr_-_crash71100.jpg"
+    })
+    expect(findCircuitPhoto("madring", "photo-hero")?.sourcePageUrl).toBe(
+      "https://commons.wikimedia.org/wiki/File:IFEMA_(Campo_de_las_Naciones)_01.jpg"
+    )
+  })
+})
+
+describe("image credit listing", () => {
+  it("lists every circuit hero, including Imola, without repeating a shared file", () => {
+    const heroes = CIRCUIT_PHOTOS.filter(entry => entry.slot === "photo-hero")
+    const hrefs = IMAGE_CREDIT_PHOTOS.flatMap(entry =>
+      entry.usedOn.map(use => use.href)
+    )
+    for (const hero of heroes) {
+      const href = `/circuits/${hero.circuitSlug}`
+      expect(hrefs.filter(item => item === href)).toEqual([href])
+      expect(slugify(circuitCreditName(hero.circuitSlug))).toBe(
+        hero.circuitSlug
+      )
+    }
+    expect(new Set(IMAGE_CREDIT_PHOTOS.map(entry => entry.src)).size).toBe(
+      IMAGE_CREDIT_PHOTOS.length
+    )
+
+    const imola = IMAGE_CREDIT_PHOTOS.find(entry =>
+      entry.usedOn.some(
+        use => use.href === "/circuits/autodromo-enzo-e-dino-ferrari"
+      )
+    )
+    expect(imola).toMatchObject({
+      src: "/images/circuits/autodromo-enzo-e-dino-ferrari/photo-hero-1200.webp",
+      alt: "Autodromo Enzo e Dino Ferrari",
+      author: "Marcin Pultyn",
+      licence: "CC BY-SA 4.0",
+      commonsUrl: "https://commons.wikimedia.org/wiki/File:Imola_6h_2026.jpg"
+    })
+    expect(imola?.usedOn).toEqual([
+      {
+        href: "/circuits/autodromo-enzo-e-dino-ferrari",
+        name: "Autodromo Enzo e Dino Ferrari"
+      }
+    ])
+    expect(creditNotesCrop(imola!)).toBe(true)
+    const credit = renderToStaticMarkup(
+      createElement(RacePhotoCredit, { credit: raceCardPhotoCredit(imola!) })
+    )
+    expect(credit).toContain("Marcin Pultyn")
+    expect(credit).toContain("CC BY-SA 4.0 (cropped)")
+    expect(credit).toContain("Wikimedia Commons")
+
+    for (const [href, src] of [
+      [
+        "/circuits/yas-marina-circuit",
+        "/images/race-cards/yas-marina-formula-1-night.webp"
+      ],
+      [
+        "/circuits/pertamina-mandalika-international-circuit",
+        "/images/race-cards/mandalika-motogp.webp"
+      ],
+      [
+        "/circuits/jeddah-corniche-circuit",
+        "/images/race-cards/jeddah-formula-1.webp"
+      ]
+    ] as const) {
+      const rows = IMAGE_CREDIT_PHOTOS.filter(entry =>
+        entry.usedOn.some(use => use.href === href)
+      )
+      expect(rows).toHaveLength(1)
+      expect(rows[0]?.src).toBe(src)
+      expect(rows[0]?.usedOn.some(use => use.href.startsWith("/races/"))).toBe(
+        true
+      )
+    }
+
+    const monza = IMAGE_CREDIT_PHOTOS.find(entry =>
+      entry.src.includes("/autodromo-nazionale-monza/photo-hero-")
+    )
+    expect(monza?.licence).toBe("CC0")
+    expect(creditNotesCrop(monza!)).toBe(false)
+    const sepang = IMAGE_CREDIT_PHOTOS.find(
+      entry => entry.author === "Postmortem"
+    )
+    expect(sepang?.licence).toBe("Public domain")
+    expect(creditNotesCrop(sepang!)).toBe(false)
+
+    const page = readFileSync(
+      path.join(process.cwd(), "app/(marketing)/image-credits/page.tsx"),
+      "utf8"
+    )
+    expect(page).toContain("race cards and circuit hubs")
+    expect(page).toContain("IMAGE_CREDIT_PHOTOS")
+    expect(page).toContain('? "Cropped from the original. "')
+    expect(page).toContain("RacePhotoCredit")
+    expect(page).toContain('className="attribution"')
+    expect(page).not.toMatch(/\/cursor\/|handoff/)
   })
 })
 
