@@ -7,8 +7,6 @@ import {
 import { LapRecord, lapRecordHasData } from "../track-info/LapRecord"
 import { CircuitHistory } from "../history/CircuitHistory"
 import { TrackMap } from "../track-map"
-import { trackMapForSlug } from "@/data/track-maps"
-import { slugify } from "@/lib/series"
 import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
@@ -33,8 +31,7 @@ export function raceInfoTabHasData(
     description ||
       trackOverviewHasData(race.circuit?.details) ||
       lapRecordHasData(race) ||
-      race.circuit?.track_map_url ||
-      (circuitName && trackMapForSlug(slugify(circuitName))) ||
+      circuitName ||
       history
   )
 }
@@ -45,9 +42,7 @@ export function RaceInfoTab({ race, history }: RaceInfoTabProps) {
   const showCircuit =
     trackOverviewHasData(race.circuit?.details) || lapRecordHasData(race)
   const circuitName = race.circuit?.name ?? null
-  const localMap = trackMapForSlug(circuitName ? slugify(circuitName) : null)
-  const trackMapUrl = race.circuit?.track_map_url
-  const showTrackMap = Boolean(localMap || trackMapUrl?.trim())
+  const showTrackMap = Boolean(race.circuit)
 
   return (
     <div className="space-y-6 overflow-hidden sm:space-y-8">
@@ -86,7 +81,6 @@ export function RaceInfoTab({ race, history }: RaceInfoTabProps) {
             <h2 className="text-h2 mt-8 font-bold">Track Map</h2>
             <div className="not-prose -mx-4 sm:mx-0">
               <TrackMap
-                trackMapUrl={trackMapUrl}
                 circuitName={circuitName}
                 name={race.circuit?.name || race.name}
               />

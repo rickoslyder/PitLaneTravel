@@ -3,20 +3,17 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Map } from "lucide-react"
 import { TrackMapArt, TrackMapCredit } from "@/components/maps/track-map-figure"
-import { RaceImageFallback } from "@/components/races/race-image-fallback"
+import { TrackMapPlaceholder } from "@/components/races/track-map-placeholder"
 import { trackMapForSlug } from "@/data/track-maps"
 import { slugify } from "@/lib/series"
 
 interface TrackMapProps {
-  trackMapUrl?: string | null
   name: string
   circuitName?: string | null
 }
 
-export function TrackMap({ trackMapUrl, name, circuitName }: TrackMapProps) {
+export function TrackMap({ name, circuitName }: TrackMapProps) {
   const local = trackMapForSlug(circuitName ? slugify(circuitName) : null)
-  const legacyUrl = trackMapUrl?.trim()
-  if (!local && !legacyUrl) return null
 
   return (
     <Card>
@@ -31,11 +28,7 @@ export function TrackMap({ trackMapUrl, name, circuitName }: TrackMapProps) {
           {local ? (
             <TrackMapArt src={local.src} alt={`${name} track map`} />
           ) : (
-            <RaceImageFallback
-              title={name}
-              circuitName={circuitName ?? name}
-              alt={`${name} track map`}
-            />
+            <TrackMapPlaceholder />
           )}
         </div>
         {local ? <TrackMapCredit map={local} /> : null}

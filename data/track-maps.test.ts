@@ -61,8 +61,7 @@ describe("track map catalogue", () => {
       const html = renderToStaticMarkup(
         createElement(TrackMap, {
           name: map!.name,
-          circuitName: map!.name,
-          trackMapUrl: OFFICIAL
+          circuitName: map!.name
         })
       )
       expect(html, slug).toContain(map!.src)
@@ -82,11 +81,11 @@ describe("track map catalogue", () => {
     const html = renderToStaticMarkup(
       createElement(TrackMap, {
         name: "Nowhere Circuit",
-        circuitName: "Nowhere Circuit",
-        trackMapUrl: OFFICIAL
+        circuitName: "Nowhere Circuit"
       })
     )
-    expect(html).toContain("data-race-image-fallback")
+    expect(html).toContain("data-track-map-placeholder")
+    expect(html).not.toContain("data-track-map-art")
     expect(renderedSources(html).join(" ")).not.toMatch(
       /circuit_maps|formula1\.com/
     )

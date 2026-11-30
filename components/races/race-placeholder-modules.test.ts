@@ -24,7 +24,8 @@ describe("race page placeholder modules", () => {
     expect(lap).not.toMatch(/Speed Zones/)
     expect(info).not.toMatch(/YouTubeEmbed|gYzVprg_NNs/)
     expect(info).toMatch(/description\?\.trim\(\)/)
-    expect(info).toMatch(/track_map_url/)
+    expect(info).toMatch(/showTrackMap/)
+    expect(info).not.toMatch(/track_map_url/)
 
     expect(trackOverviewHasData(undefined)).toBe(false)
     expect(

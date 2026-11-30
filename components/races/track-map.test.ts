@@ -1,23 +1,52 @@
+import { readFileSync } from "node:fs"
+import path from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { TrackMap } from "@/components/races/track-map"
 import { trackMapForSlug } from "@/data/track-maps"
 
-const ABU_DHABI_MAP =
-  "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_maps/abu_dhabi_circuit.png"
+const root = process.cwd()
+
+const GAP_CIRCUITS: Array<{ slug: string; name: string }> = [
+  {
+    slug: "autodromo-internacional-do-algarve",
+    name: "Autódromo Internacional do Algarve"
+  },
+  { slug: "excel-london-circuit", name: "ExCeL London Circuit" },
+  {
+    slug: "sanya-street-circuit-haitang-bay-circuit",
+    name: "Sanya Street Circuit (Haitang Bay Circuit)"
+  },
+  { slug: "streets-of-arlington", name: "Streets of Arlington" },
+  { slug: "streets-of-long-beach", name: "Streets of Long Beach" },
+  { slug: "streets-of-markham", name: "Streets of Markham" },
+  {
+    slug: "streets-of-washington-temporary-circuit-around-the-national-mall",
+    name: "Streets of Washington (temporary circuit around the National Mall)"
+  },
+  {
+    slug: "tempelhof-airport-street-circuit",
+    name: "Tempelhof Airport Street Circuit"
+  },
+  { slug: "tokyo-street-circuit", name: "Tokyo Street Circuit" }
+]
 
 describe("TrackMap", () => {
-  it("renders nothing without a map url or a licensed drawing", () => {
-    expect(
-      renderToStaticMarkup(
-        createElement(TrackMap, {
-          trackMapUrl: null,
-          name: "Nowhere",
-          circuitName: "Nowhere Circuit"
-        })
-      )
-    ).toBe("")
+  it("renders a designed placeholder when the circuit has no drawing", () => {
+    const html = renderToStaticMarkup(
+      createElement(TrackMap, {
+        name: "Sanya Street Circuit (Haitang Bay Circuit)",
+        circuitName: "Sanya Street Circuit (Haitang Bay Circuit)"
+      })
+    )
+
+    expect(html).toContain("data-track-map-placeholder")
+    expect(html).toContain("Track map coming soon")
+    expect(html).toContain("We are drawing this layout from open map data.")
+    expect(html).toContain('aria-hidden="true"')
+    expect(html).not.toContain("data-track-map-credit")
+    expect(html).not.toContain("data-track-map-art")
   })
 
   it("serves the licensed drawing, lazy, inside the 16:9 frame", () => {
@@ -25,7 +54,6 @@ describe("TrackMap", () => {
     expect(local).toBeTruthy()
     const html = renderToStaticMarkup(
       createElement(TrackMap, {
-        trackMapUrl: ABU_DHABI_MAP,
         circuitName: "Yas Marina Circuit",
         name: "Yas Marina Circuit"
       })
@@ -39,8 +67,47 @@ describe("TrackMap", () => {
     expect(html).toContain(local!.src)
     expect(html).toContain("https://www.openstreetmap.org/copyright")
     expect(html).toContain('class="attribution"')
+    expect(html).not.toContain("data-track-map-placeholder")
     expect(html).not.toContain("circuit_maps")
     expect(html).not.toContain("formula1.com")
-    expect(html).not.toContain(encodeURIComponent(ABU_DHABI_MAP))
+  })
+
+  it("gives every circuit a drawing or a placeholder, never an official graphic", () => {
+    for (const circuit of GAP_CIRCUITS) {
+      const local = trackMapForSlug(circuit.slug)
+      const html = renderToStaticMarkup(
+        createElement(TrackMap, {
+          name: circuit.name,
+          circuitName: circuit.name
+        })
+      )
+      if (local) {
+        expect(html, circuit.slug).toContain(local.src)
+        expect(html, circuit.slug).toContain("data-track-map-credit")
+      } else {
+        expect(html, circuit.slug).toContain("data-track-map-placeholder")
+        expect(html, circuit.slug).toContain("Track map coming soon")
+      }
+      expect(html, circuit.slug).not.toContain("circuit_maps")
+      expect(html, circuit.slug).not.toContain("formula1.com")
+    }
+  })
+
+  it("stops serialising the legacy official map url to the page", () => {
+    const racePage = readFileSync(
+      path.join(root, "app/races/[id]/page.tsx"),
+      "utf8"
+    )
+    const tripPage = readFileSync(
+      path.join(root, "app/trips/[id]/page.tsx"),
+      "utf8"
+    )
+
+    expect(racePage).toMatch(/track_map_url:\s*null/)
+    expect(tripPage).toMatch(/track_map_url:\s*null/)
+    expect(racePage).not.toMatch(/track_map_url:\s*circuitData\.trackMapUrl/)
+    expect(tripPage).not.toMatch(
+      /track_map_url:\s*circuitResult\.data\.trackMapUrl/
+    )
   })
 })
