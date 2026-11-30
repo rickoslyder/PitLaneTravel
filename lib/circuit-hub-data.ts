@@ -599,13 +599,6 @@ function withoutCitations(slot: FanTipSlot): FanTipSlot {
   }
 }
 
-function airportSummary(airport: CircuitHubAirport): string | null {
-  const parts = [airport.transferTime, airport.transferMode]
-    .filter((part): part is string => part !== null)
-    .map(part => sentence(capitalizePhrase(part)))
-  return parts.length > 0 ? `From ${airport.name}: ${parts.join(" ")}` : null
-}
-
 /** Kilometres from a display distance such as "about 95 km" or "14 km away". */
 function distanceKilometres(distance: string | null): number | null {
   if (!distance) return null
@@ -783,7 +776,8 @@ function buildFaqs(input: {
   } else if (railAirport) {
     faqs.push({
       question: CIRCUIT_HUB_FAQ_QUESTIONS.carFree,
-      answer: airportSummary(railAirport)!,
+      answer:
+        "Yes. Getting there lists public transport, shuttles and transfer notes from the listed airports.",
       sectionId: faqSectionId("transfers", input.anchors)
     })
   }
@@ -1200,7 +1194,6 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
       }
     })
   }
-  const listedAirport = airports[0]
   const nearest = nearestListedAirport(airports)
   if (nearest) {
     const { airport, known } = nearest
@@ -1215,9 +1208,12 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   const publicItem = transportGroups.find(
     entry => entry.id === "public-transport" || entry.id === "shuttles"
   )?.items[0]
-  const gettingThere =
-    (listedAirport ? airportSummary(listedAirport) : null) ??
-    (publicItem ? `${publicItem.label}: ${transportText(publicItem)}` : null)
+  // Airport transfer notes already appear on the nearest-airports card
+  // and in Getting there. Only add a key fact when it carries a distinct
+  // public-transport or shuttle line.
+  const gettingThere = publicItem
+    ? `${publicItem.label}: ${transportText(publicItem)}`
+    : null
   if (gettingThere) {
     keyFacts.push({ term: "Getting there", text: gettingThere, link: null })
   }

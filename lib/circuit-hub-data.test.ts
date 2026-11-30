@@ -1,6 +1,10 @@
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
+
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn() })
+}))
 import { CircuitHubView } from "@/components/circuits/circuit-hub-view"
 import { findCircuitPhoto, type CircuitPhotoSlot } from "@/data/circuit-photos"
 import type { SelectGrandstand } from "@/db/schema"
@@ -232,17 +236,17 @@ describe("circuit hub with data", () => {
       "Next Formula 1 race",
       "Formula 1 tickets",
       "Formula 1 official seller",
-      "Nearest airport",
-      "Getting there"
+      "Nearest airport"
     ])
     expect(html).toContain('href="/races/abu-dhabi-grand-prix-2027-f1-2027"')
     expect(html).toMatch(/checked \d{1,2} \w+ 2026/)
     expect(hub.keyFacts[3].text).toBe(
       "Zayed International, Abu Dhabi (AUH), about 15 km from the circuit"
     )
-    expect(hub.keyFacts[4].text).toMatch(
-      /From Zayed International, Abu Dhabi \(AUH\): 10 minutes by taxi, according to the circuit/
-    )
+    expect(
+      hub.keyFacts.find(fact => fact.term === "Getting there")
+    ).toBeUndefined()
+    expect(html).toContain("10 minutes by taxi, according to the circuit")
   })
 
   it("keeps FAQ JSON-LD character-identical to the visible text", () => {
@@ -1057,8 +1061,8 @@ describe("published travel content on circuit hubs", () => {
       cursor = at + 1
     }
     expect(
-      hub.keyFacts.find(fact => fact.term === "Getting there")?.text
-    ).toContain("From Dresden (DRS)")
+      hub.keyFacts.find(fact => fact.term === "Getting there")
+    ).toBeUndefined()
   })
 
   it("does not call an airport nearest when a published distance is missing", () => {
@@ -1128,6 +1132,9 @@ describe("published travel content on circuit hubs", () => {
     expect(html).toContain("150 km. By the recommended route")
     expect(html).toContain("Prague")
     expect(html).toContain("By hire car")
+    expect(html).toMatch(/\(PRG\)<\/span>\. By hire car/)
+    expect(html).not.toMatch(/\) \. /)
+    expect(decode(html)).not.toMatch(/\) \. /)
   })
 
   it("does not call Guarulhos the nearest airport when Congonhas has no distance", () => {
@@ -1138,6 +1145,101 @@ describe("published travel content on circuit hubs", () => {
     expect(fact?.term).toBe("Airport")
     expect(fact?.text).toMatch(/Congonhas/)
     expect(fact?.text).not.toMatch(/Guarulhos/)
+  })
+
+  it("lists the official transfer sources on Misano, Aragón and Mandalika", () => {
+    const cases = [
+      [
+        "Misano World Circuit Marco Simoncelli",
+        "https://www.motogp.com/en/news/2026/09/09/destination-misano-old-towns-motogp-fan-dreams-and-more/1089206"
+      ],
+      [
+        "MotorLand Aragón",
+        "https://www.motogp.com/en/calendar/2026/event/spain/86abdbde-5e3d-45b1-a1f0-f74044a90eb3?tab=overview"
+      ],
+      [
+        "Pertamina Mandalika International Circuit",
+        "https://injourney.id/media-publication/article/bandara-lombok-lokasi-fasilitas-dan-akses-ke-mandalika"
+      ]
+    ] as const
+    for (const [name, url] of cases) {
+      const { hub, html } = render(published(name))
+      expect(
+        hub.sources.map(source => source.url),
+        name
+      ).toContain(url)
+      expect(html, name).toContain(url)
+    }
+  })
+
+  it("restores the official Mandalika bypass time", () => {
+    const { hub, html } = render(
+      published("Pertamina Mandalika International Circuit")
+    )
+    const lop = hub.airports.find(airport => airport.key === "LOP")
+    expect(lop?.distance).toBe("about 25–30 minutes")
+    expect(html).toContain("about 25–30 minutes")
+    expect(html).toContain("BIL–Mandalika bypass")
+    expect(html).not.toMatch(/30 minutes by road/)
+  })
+
+  it("shows a locator thumb when the hub has coordinates but no photograph", () => {
+    const { html, hub } = render(
+      input({
+        circuit: circuit({
+          name: "Example Circuit",
+          latitude: "51.2000000",
+          longitude: "13.7000000",
+          websiteUrl: null
+        }),
+        races: [],
+        grandstands: [],
+        locations: [],
+        transport: []
+      })
+    )
+    expect(hub.hero.image).toBeNull()
+    expect(hub.geo).toEqual({ latitude: 51.2, longitude: 13.7 })
+    expect(decode(html)).toContain("We don't have a photo of this circuit yet.")
+    expect(decode(html)).toContain("Map: Natural Earth (public domain)")
+    expect(decode(html)).toContain("For location only. Not for navigation.")
+  })
+
+  it("keeps a credited photograph when one is on file", () => {
+    const { html, hub } = render(input())
+    expect(hub.hero.image ?? hub.overviewPhoto).not.toBeNull()
+    expect(decode(html)).not.toContain(
+      "We don't have a photo of this circuit yet."
+    )
+  })
+
+  it("places the circuit picker with the facts, not mid-page before Getting there", () => {
+    const { hub } = render(published("Sachsenring"))
+    const html = renderToStaticMarkup(
+      createElement(CircuitHubView, {
+        hub,
+        circuitPicker: [
+          {
+            name: "Sachsenring",
+            slug: "sachsenring",
+            path: "/circuits/sachsenring"
+          },
+          {
+            name: "Misano World Circuit Marco Simoncelli",
+            slug: "misano-world-circuit-marco-simoncelli",
+            path: "/circuits/misano-world-circuit-marco-simoncelli"
+          }
+        ]
+      })
+    )
+    const picker = html.indexOf("Choose a circuit")
+    const cards = html.indexOf("Nearest airports")
+    const facts = html.indexOf('id="key-facts"')
+    const gettingThere = html.indexOf('id="getting-there"')
+    expect(picker).toBeGreaterThan(-1)
+    expect(cards).toBeGreaterThan(picker)
+    expect(facts).toBeGreaterThan(cards)
+    expect(gettingThere).toBeGreaterThan(facts)
   })
 
   it("keeps the Tempelhof bike rules labelled as the previous edition", () => {

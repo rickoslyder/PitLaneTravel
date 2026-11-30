@@ -168,16 +168,18 @@ function AirportFacts({ travel }: { travel: CircuitTravelContent }) {
   return (
     <FactCard title="Nearest airports">
       <ul className="space-y-2">
-        {airports.map((airport, index) => (
-          <li key={airport.code ?? `${airport.name}-${index}`}>
-            <span className="font-medium">
-              {airport.code
-                ? `${airport.name} (${airport.code})`
-                : airport.name}
-            </span>
-            {airportCardRemainder(airport)}
-          </li>
-        ))}
+        {airports.map((airport, index) => {
+          const label = airport.code
+            ? `${airport.name} (${airport.code})`
+            : airport.name
+          const remainder = airportCardRemainder(airport)
+          return (
+            <li key={airport.code ?? `${airport.name}-${index}`}>
+              <span className="font-medium">{label}</span>
+              {remainder}
+            </li>
+          )
+        })}
       </ul>
     </FactCard>
   )
@@ -221,6 +223,43 @@ function LeavingBlock({ slot }: { slot: FanTipSlot }) {
   )
 }
 
+export function CircuitTravelFactCards({
+  travel
+}: {
+  travel: CircuitTravelContent
+}) {
+  const hasTransit = travel.keyFacts.transitOptions.length > 0
+  const hasStay = travel.keyFacts.stayAreas.length > 0
+  const hasAirports = travel.keyFacts.nearestAirports.length > 0
+  if (!hasAirports && !hasTransit && !hasStay) return null
+  return (
+    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <AirportFacts travel={travel} />
+      {hasTransit ? (
+        <FactCard title="Getting around">
+          <ul className="list-disc space-y-1 pl-5">
+            {travel.keyFacts.transitOptions.map(option => (
+              <li key={option}>{option}</li>
+            ))}
+          </ul>
+        </FactCard>
+      ) : null}
+      {hasStay ? (
+        <FactCard title="Where to stay">
+          <ul className="space-y-2">
+            {travel.keyFacts.stayAreas.map(area => (
+              <li key={area.name}>
+                <span className="font-medium">{area.name}</span>
+                {area.summary ? ` — ${area.summary}` : null}
+              </li>
+            ))}
+          </ul>
+        </FactCard>
+      ) : null}
+    </div>
+  )
+}
+
 export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
   const travel = hub.travel
   if (!travel) return null
@@ -235,31 +274,6 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        <AirportFacts travel={travel} />
-        {travel.keyFacts.transitOptions.length > 0 ? (
-          <FactCard title="Getting around">
-            <ul className="list-disc space-y-1 pl-5">
-              {travel.keyFacts.transitOptions.map(option => (
-                <li key={option}>{option}</li>
-              ))}
-            </ul>
-          </FactCard>
-        ) : null}
-        {travel.keyFacts.stayAreas.length > 0 ? (
-          <FactCard title="Where to stay">
-            <ul className="space-y-2">
-              {travel.keyFacts.stayAreas.map(area => (
-                <li key={area.name}>
-                  <span className="font-medium">{area.name}</span>
-                  {area.summary ? ` — ${area.summary}` : null}
-                </li>
-              ))}
-            </ul>
-          </FactCard>
-        ) : null}
-      </div>
-
       {travel.sections.map(section => {
         const id: CircuitHubSectionId =
           section.id === "getting-around-on-race-weekend"
