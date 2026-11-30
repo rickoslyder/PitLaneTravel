@@ -386,7 +386,7 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
 /** Generated from the OurAirports public-domain CSV by scripts/generate-airport-coordinates.ts. */
 const GENERATED_AIRPORT_COORDINATES = airportCoordinateData as Record<
   string,
-  [latitude: number, longitude: number]
+  number[]
 >
 
 export function airportCoordinates(
