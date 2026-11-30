@@ -2,11 +2,12 @@ import type { CSSProperties } from "react"
 import { countryFlagEmoji } from "@/lib/country-flag"
 import { readableTextOn } from "@/lib/color-contrast"
 import { cn } from "@/lib/utils"
+import { BRAND_HEX } from "@/lib/brand-colors"
 
-/** Warm paper, editorial ink, and the site red. */
+/** Warm paper, editorial ink, and the brand copper. */
 export const RACE_FALLBACK_PAPER = "#faf8f4"
 export const RACE_FALLBACK_INK = "#1c1916"
-export const RACE_FALLBACK_RED = "#e10600"
+export const RACE_FALLBACK_BRAND = BRAND_HEX
 export const RACE_FALLBACK_MUTED = "#3f3832"
 
 export interface RaceImageFallbackProps {
@@ -25,7 +26,7 @@ export interface RaceImageFallbackProps {
 
 function badgeColor(accent: string | null | undefined): string {
   const value = accent?.trim()
-  if (!value || !/^#[0-9a-fA-F]{6}$/.test(value)) return RACE_FALLBACK_RED
+  if (!value || !/^#[0-9a-fA-F]{6}$/.test(value)) return RACE_FALLBACK_BRAND
   return value
 }
 
@@ -76,7 +77,7 @@ export function RaceImageFallback({
         backgroundImage:
           "linear-gradient(165deg, #fffdfb 0%, #faf8f4 46%, #f3ebe3 100%)",
         color: RACE_FALLBACK_INK,
-        borderLeft: `4px solid ${RACE_FALLBACK_RED}`,
+        borderLeft: `4px solid ${RACE_FALLBACK_BRAND}`,
         boxShadow: "inset 0 0 0 1px rgba(28, 25, 22, 0.14)"
       }}
       role="img"
@@ -99,7 +100,7 @@ export function RaceImageFallback({
           <path
             d="M24 70c2-28 24-46 52-46h16c18 0 32 12 34 28 2 18-12 32-30 32-12 0-20-6-22-16-2-12 8-20 20-18"
             fill="none"
-            stroke={RACE_FALLBACK_RED}
+            stroke={RACE_FALLBACK_BRAND}
             strokeWidth="4"
             strokeLinecap="round"
             strokeLinejoin="round"

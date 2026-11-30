@@ -143,9 +143,9 @@ function formatThroughDate(iso: string): string | null {
   if (!Number.isFinite(time)) return null
   const date = new Date(time)
   const day = date.getUTCDate()
-  const month = date.toLocaleString("en-GB", { month: "long", timeZone: "UTC" })
+  const month = date.toLocaleString("en-US", { month: "long", timeZone: "UTC" })
   const year = date.getUTCFullYear()
-  return `${day} ${month} ${year}`
+  return `${month} ${day}, ${year}`
 }
 
 function headlineFromRaces(races: readonly HomePageRace[]): string {

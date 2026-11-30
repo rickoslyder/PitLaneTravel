@@ -67,6 +67,7 @@ async function querySeriesCalendar(
       },
       now
     ),
+    weekend_start: row.weekendStart?.toISOString() ?? null,
     weekend_end: row.weekendEnd?.toISOString() ?? null,
     cancellation_reason: row.cancellationReason,
     series: row.seriesShortName

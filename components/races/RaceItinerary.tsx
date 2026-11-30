@@ -28,6 +28,7 @@ import {
   PopoverTrigger
 } from "@/components/ui/popover"
 import { cn } from "@/lib/utils"
+import { formatDistanceKm } from "@/lib/format-distance"
 import {
   createItineraryAction,
   deleteItineraryAction,
@@ -347,12 +348,16 @@ export function RaceItinerary({ race }: RaceItineraryProps) {
               </div>
 
               <div className="text-muted-foreground space-y-2 text-sm">
-                {activity.distance_from_circuit && (
+                {activity.distance_from_circuit &&
+                formatDistanceKm(Number(activity.distance_from_circuit)) ? (
                   <div className="flex items-center">
                     <MapPin className="mr-2 size-4" />
-                    {activity.distance_from_circuit}km from circuit
+                    {formatDistanceKm(
+                      Number(activity.distance_from_circuit)
+                    )}{" "}
+                    from the circuit
                   </div>
-                )}
+                ) : null}
                 {activity.estimated_duration && (
                   <div className="flex items-center">
                     <Clock className="mr-2 size-4" />

@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { z } from "zod"
+import { withMiles } from "@/lib/format-distance"
 
 export const CIRCUIT_TRAVEL_CONTENT_DIR = path.join(
   process.cwd(),
@@ -274,6 +275,14 @@ export function sortAirportsByDistance<T extends { distance?: string | null }>(
  * - Stored airports missing from the draft (Shanghai Wuxi and Nantong,
  *   Aragón Reus) are appended, using the stored distance.
  */
+
+function withMilesIfPresent(
+  distance: string | null | undefined
+): string | null {
+  if (!distance) return distance ?? null
+  return withMiles(distance)
+}
+
 export function applyStoredAirports(
   content: CircuitTravelContent,
   airports: readonly StoredAirportInput[]
@@ -282,7 +291,10 @@ export function applyStoredAirports(
     editorial => {
       const stored = airports.find(row => sameAirport(editorial, row))
       if (editorial.overridesStoredDistance) {
-        return { ...editorial }
+        return {
+          ...editorial,
+          distance: withMilesIfPresent(editorial.distance)
+        }
       }
       if (
         stored?.distance &&
@@ -290,11 +302,14 @@ export function applyStoredAirports(
       ) {
         return {
           ...editorial,
-          distance: stored.distance,
+          distance: withMilesIfPresent(stored.distance),
           distanceSource: "stored"
         }
       }
-      return { ...editorial }
+      return {
+        ...editorial,
+        distance: withMilesIfPresent(editorial.distance)
+      }
     }
   )
 
@@ -303,7 +318,7 @@ export function applyStoredAirports(
     resolved.push({
       name: stored.name,
       code: stored.code ?? null,
-      distance: stored.distance,
+      distance: withMilesIfPresent(stored.distance),
       note: null,
       distanceSource: "stored"
     })

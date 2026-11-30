@@ -437,7 +437,7 @@ test.describe("production smoke", () => {
     }
   })
 
-  test("sitemap lists /cancellation and /packages, leaves out /races/compare, and drops finished races", async ({
+  test("sitemap lists /cancellation, /packages, and finished races, and leaves out /races/compare", async ({
     request
   }) => {
     // The production build runs before this fixture inserts races. A sitemap
@@ -452,7 +452,7 @@ test.describe("production smoke", () => {
     expect(xml).toContain(
       `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
     )
-    expect(xml).not.toContain(
+    expect(xml).toContain(
       `https://www.pitlanetravel.com/races/${E2E_RACE_COMPLETED_SLUG}`
     )
     expect(xml).not.toContain(
@@ -624,7 +624,17 @@ async function assertImagelessRaceCard(page: Page): Promise<void> {
   const fallback = card.locator("[data-race-image-fallback]")
   await expect(fallback).toBeVisible()
   await expect(fallback).toContainText(E2E_IMAGELESS_CIRCUIT_NAME)
-  await expect(fallback).toContainText("FE")
+  // Listing cards lay their own series badge over the fallback, so there
+  // the fallback names the series only in its accessible label. Home cards
+  // have no badge, so the fallback shows the series chip itself.
+  const overlay = card.locator(".race-listing-badges-overlay")
+  if ((await overlay.count()) > 0) {
+    await expect(overlay).toContainText("FE")
+    await expect(fallback).toHaveAttribute("aria-label", /^FE /)
+    await expect(fallback).not.toContainText("FE")
+  } else {
+    await expect(fallback).toContainText("FE")
+  }
   await expect(fallback.locator("[data-country-flag]")).toHaveText("🇵🇹")
   await expect(card.locator("img")).toHaveCount(0)
 }

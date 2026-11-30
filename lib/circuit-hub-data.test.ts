@@ -241,7 +241,7 @@ describe("circuit hub with data", () => {
     expect(html).toContain('href="/races/abu-dhabi-grand-prix-2027-f1-2027"')
     expect(html).toMatch(/checked \d{1,2} \w+ 2026/)
     expect(hub.keyFacts[3].text).toBe(
-      "Zayed International, Abu Dhabi (AUH), about 15 km from the circuit"
+      "Zayed International, Abu Dhabi (AUH), about 15 km (9 mi) from the circuit"
     )
     expect(
       hub.keyFacts.find(fact => fact.term === "Getting there")
@@ -1021,10 +1021,10 @@ describe("published travel content on circuit hubs", () => {
     )
     const airports = hub.travel!.keyFacts.nearestAirports
     const byCode = Object.fromEntries(airports.map(row => [row.code, row]))
-    expect(byCode.SHA?.distance).toBe("20 km")
-    expect(byCode.PVG?.distance).toBe("about 70 km")
-    expect(byCode.WUX?.distance).toBe("77 km")
-    expect(byCode.NTG?.distance).toBe("85 km")
+    expect(byCode.SHA?.distance).toBe("20 km (12 mi)")
+    expect(byCode.PVG?.distance).toBe("about 70 km (43 mi)")
+    expect(byCode.WUX?.distance).toBe("77 km (48 mi)")
+    expect(byCode.NTG?.distance).toBe("85 km (53 mi)")
     expect(html).toContain("20 km")
     expect(html).toContain("about 70 km")
     expect(html).toContain("77 km")
@@ -1050,7 +1050,9 @@ describe("published travel content on circuit hubs", () => {
       "PRG"
     ])
     const nearest = hub.keyFacts.find(fact => fact.term === "Nearest airport")
-    expect(nearest?.text).toMatch(/Dresden \(DRS\), 95 km from the circuit/)
+    expect(nearest?.text).toMatch(
+      /Dresden \(DRS\), 95 km \(59 mi\) from the circuit/
+    )
     expect(hub.keyFacts.find(fact => fact.term === "Airport")).toBeUndefined()
     const card = html.indexOf("Nearest airports")
     expect(card).toBeGreaterThan(-1)
@@ -1128,8 +1130,8 @@ describe("published travel content on circuit hubs", () => {
     const { html } = render(published("Sachsenring"))
     expect(html).not.toMatch(/km\. by /)
     expect(html).not.toMatch(/\): by /)
-    expect(html).toContain("95 km. Hire a car")
-    expect(html).toContain("150 km. By the recommended route")
+    expect(html).toContain("95 km (59 mi). Hire a car")
+    expect(html).toContain("150 km (93 mi). By the recommended route")
     expect(html).toContain("Prague")
     expect(html).toContain("By hire car")
     expect(html).toMatch(/\(PRG\)<\/span>\. By hire car/)

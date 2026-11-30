@@ -113,7 +113,7 @@ describe("buildHomePageCopy", () => {
       "Formula 1, MotoGP and Formula E, this season and next."
     )
     expect(copy.upcomingIntro).toBe(
-      "9 upcoming races across Formula 1, MotoGP and Formula E, through 12 December 2027."
+      "9 upcoming races across Formula 1, MotoGP and Formula E, through December 12, 2027."
     )
     expect(copy.ctaIntro).toBe(
       "Open the Formula 1, MotoGP and Formula E calendar and start from a real event."
@@ -210,7 +210,7 @@ describe("buildHomePageCopy", () => {
 
   it("does not cap the upcoming range at the 2026 season finale", () => {
     const copy = buildHomePageCopy(upcomingNow, { asOf })
-    expect(copy.upcomingIntro).toContain("through 12 December 2027")
+    expect(copy.upcomingIntro).toContain("through December 12, 2027")
     expect(upcomingNow.some(item => item.date.startsWith("2027-12-12"))).toBe(
       true
     )

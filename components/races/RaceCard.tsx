@@ -4,7 +4,7 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import type { SeriesCalendarRace } from "@/lib/series-card-image"
 import { CalendarDays, MapPin } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { formatRaceCalendarDate } from "@/lib/race-datetime"
+import { formatRaceWeekendLabel } from "@/lib/race-datetime"
 import { raceHasFinished } from "@/lib/finished-race"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
 import { raceCardImage } from "@/lib/race-series-image"
@@ -35,7 +35,7 @@ interface RaceCardProps {
 
 function CancelledBadge() {
   return (
-    <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700 dark:bg-red-950 dark:text-red-300">
+    <span className="bg-destructive/10 text-destructive dark:bg-destructive dark:text-destructive-foreground inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold">
       Cancelled
     </span>
   )
@@ -51,11 +51,7 @@ export function RaceCard({
   imageSizes,
   listingState
 }: RaceCardProps) {
-  const raceDateLabel = formatRaceCalendarDate(
-    race.date,
-    undefined,
-    race.circuit?.timezone_id
-  )
+  const raceDateLabel = formatRaceWeekendLabel(race)
   const isCancelled = race.status === "cancelled"
   const finished = raceHasFinished(race, new Date())
   const cardListingState = isCancelled || finished ? undefined : listingState
@@ -121,7 +117,7 @@ export function RaceCard({
                 </div>
               </div>
               {isCancelled && race.cancellation_reason && (
-                <p className="text-xs text-red-600 dark:text-red-400">
+                <p className="text-destructive dark:text-destructive-foreground text-xs">
                   {race.cancellation_reason}
                 </p>
               )}
@@ -201,7 +197,7 @@ export function RaceCard({
             <span>{raceDateLabel}</span>
           </div>
           {isCancelled && race.cancellation_reason && (
-            <p className="text-xs text-red-600 dark:text-red-400">
+            <p className="text-destructive dark:text-destructive-foreground text-xs">
               {race.cancellation_reason}
             </p>
           )}

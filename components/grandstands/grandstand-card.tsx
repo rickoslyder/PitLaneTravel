@@ -11,6 +11,7 @@ import {
   formatViewRating
 } from "@/lib/grandstand-copy"
 import { Check, X } from "lucide-react"
+import { withMiles } from "@/lib/format-distance"
 
 function Fact({
   label,
@@ -54,11 +55,15 @@ export function GrandstandCard({
   const view = formatViewRating(grandstand.viewRating)
   const priceTier = formatPriceTier(grandstand.priceTier)
   const photo = standPhoto(grandstand.imageUrl)
+  // Stand copy is prose, so any distance in it gets miles in words.
   const views = (grandstand.viewsOf ?? [])
-    .map(viewOf => viewOf.trim())
+    .map(viewOf => withMiles(viewOf.trim(), "long"))
     .filter(Boolean)
-  const pros = grandstand.pros ?? []
-  const cons = grandstand.cons ?? []
+  const pros = (grandstand.pros ?? []).map(pro => withMiles(pro, "long"))
+  const cons = (grandstand.cons ?? []).map(con => withMiles(con, "long"))
+  const description = grandstand.description
+    ? withMiles(grandstand.description, "long")
+    : null
 
   return (
     <Card
@@ -110,8 +115,8 @@ export function GrandstandCard({
           </div>
         ) : null}
 
-        {grandstand.description ? (
-          <p className="text-foreground text-base">{grandstand.description}</p>
+        {description ? (
+          <p className="text-foreground text-base">{description}</p>
         ) : null}
 
         {views.length > 0 ? (

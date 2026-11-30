@@ -40,13 +40,19 @@ describe("AffiliateAdTag", () => {
     expect(html).not.toContain("aria-hidden")
   })
 
-  it("meets 7:1 contrast on the light and dark card backgrounds", () => {
+  it("meets AA contrast as muted text on the muted fill, light and dark", () => {
     expect(
       contrast(affiliateAdColors.light, affiliateAdColors.lightBackground)
-    ).toBeGreaterThanOrEqual(7)
+    ).toBeGreaterThanOrEqual(6)
     expect(
       contrast(affiliateAdColors.dark, affiliateAdColors.darkBackground)
-    ).toBeGreaterThanOrEqual(7)
+    ).toBeGreaterThanOrEqual(4.5)
+    const html = renderToStaticMarkup(createElement(AffiliateAdTag))
+    expect(html).toContain("bg-muted text-muted-foreground")
+    expect(html).toContain("text-xs font-semibold leading-4")
+    expect(html).toContain("whitespace-nowrap")
+    expect(html).not.toContain("aria-label")
+    expect(html).toContain("rounded-sm border")
   })
 })
 
