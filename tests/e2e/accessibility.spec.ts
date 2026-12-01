@@ -395,8 +395,7 @@ test.describe("accessibility", () => {
       .toBe(true)
 
     const html = await page.content()
-    expect(html).toContain("<noscript>")
-    expect(html).toContain('media="print"')
+    expect(html).toContain('data-races-defer=""')
     expect(html).toContain('data-races-critical=""')
 
     const below = await page.evaluate(() => {
