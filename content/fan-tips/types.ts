@@ -51,6 +51,8 @@ type FanTipsBoxBase = {
   heading: string
   /** ISO date the race was last checked on the official F1 calendar. */
   calendarVerifiedOn: string
+  /** Optional line shown under the standard fan-report note. */
+  reportsNote?: string
   leads: string[]
   slots: FanTipSlot[]
   footer: string

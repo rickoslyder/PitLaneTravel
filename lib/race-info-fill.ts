@@ -234,7 +234,7 @@ const CIRCUIT_GUIDES: Record<
 
 const GUIDE_TITLES: Record<string, string> = {
   "abu-dhabi-grand-prix-travel-guide":
-    "Abu Dhabi Grand Prix 2026: Dates, Hotels & Getting There"
+    "Abu Dhabi Grand Prix 2027: Dates, Tickets & Getting There"
 }
 
 function clean(value: string | null | undefined): string | null {

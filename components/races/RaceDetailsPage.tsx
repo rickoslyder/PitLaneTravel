@@ -62,6 +62,8 @@ import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { FanTipsSection } from "@/components/races/fan-tips/fan-tips-section"
 import { RaceKeyFacts } from "@/components/races/race-key-facts"
 import { WhereToSit } from "@/components/races/where-to-sit"
+import { AbuDhabi2026PostRace } from "@/components/races/abu-dhabi-2026-post-race"
+import { ABU_DHABI_2026_RACE_SLUG } from "@/data/races/abu-dhabi-grand-prix-2026-result"
 
 // Create a loading component
 function TabLoadingSpinner() {
@@ -505,7 +507,11 @@ export function RaceDetailsPage({
         </div>
       )}
 
-      <RaceKeyFacts race={race} />
+      {race.slug === ABU_DHABI_2026_RACE_SLUG ? (
+        <AbuDhabi2026PostRace />
+      ) : (
+        <RaceKeyFacts race={race} />
+      )}
 
       <FanTipsSection
         slug={race.slug}
