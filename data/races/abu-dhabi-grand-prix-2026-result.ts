@@ -9,8 +9,7 @@
 
 export const ABU_DHABI_2026_RACE_SLUG = "abu-dhabi-grand-prix-2026-f1-2026"
 
-export const PROVISIONAL_RESULT_LABEL =
-  "Provisional result, pending the official FIA classification."
+export const RESULT_STATUS_LABEL = "Final result, subject to appeal."
 
 export type ChampionshipDriverRow = {
   position: number
@@ -30,27 +29,27 @@ export const ABU_DHABI_2026_DRIVERS_ROW_4: ChampionshipDriverRow = {
   position: 4,
   driver: "Lando Norris",
   team: "McLaren",
-  points: 286
+  points: 284
 }
 
 /** Sensitive row: constructors' championship row 3. */
 export const ABU_DHABI_2026_CONSTRUCTORS_ROW_3: ChampionshipTeamRow = {
   position: 3,
-  team: "McLaren",
-  points: 486
+  team: "Red Bull Racing",
+  points: 485
 }
 
 /** Sensitive row: constructors' championship row 4. */
 export const ABU_DHABI_2026_CONSTRUCTORS_ROW_4: ChampionshipTeamRow = {
   position: 4,
-  team: "Red Bull Racing",
-  points: 485
+  team: "McLaren",
+  points: 484
 }
 
 export const ABU_DHABI_2026_DRIVERS_CHAMPIONSHIP: ChampionshipDriverRow[] = [
   { position: 1, driver: "Kimi Antonelli", team: "Mercedes", points: 442 },
   { position: 2, driver: "Max Verstappen", team: "Red Bull Racing", points: 341 },
-  { position: 3, driver: "George Russell", team: "Mercedes", points: 292 },
+  { position: 3, driver: "George Russell", team: "Mercedes", points: 294 },
   ABU_DHABI_2026_DRIVERS_ROW_4,
   { position: 5, driver: "Lewis Hamilton", team: "Ferrari", points: 283 },
   { position: 6, driver: "Charles Leclerc", team: "Ferrari", points: 262 },
@@ -61,7 +60,7 @@ export const ABU_DHABI_2026_DRIVERS_CHAMPIONSHIP: ChampionshipDriverRow[] = [
 ]
 
 export const ABU_DHABI_2026_CONSTRUCTORS_CHAMPIONSHIP: ChampionshipTeamRow[] = [
-  { position: 1, team: "Mercedes", points: 734 },
+  { position: 1, team: "Mercedes", points: 736 },
   { position: 2, team: "Ferrari", points: 545 },
   ABU_DHABI_2026_CONSTRUCTORS_ROW_3,
   ABU_DHABI_2026_CONSTRUCTORS_ROW_4,
@@ -79,15 +78,15 @@ export const ABU_DHABI_2026_CONSTRUCTORS_CHAMPIONSHIP: ChampionshipTeamRow[] = [
  * only has to be edited once.
  */
 export const ABU_DHABI_2026_CONSTRUCTORS_P3_SENTENCE =
-  `Before the race, ${ABU_DHABI_2026_CONSTRUCTORS_ROW_4.team} and ${ABU_DHABI_2026_CONSTRUCTORS_ROW_3.team} were tied on 456 points for third place in the constructors' championship. ` +
-  `${ABU_DHABI_2026_CONSTRUCTORS_ROW_3.team} finished third on ${ABU_DHABI_2026_CONSTRUCTORS_ROW_3.points} points, one point ahead of ${ABU_DHABI_2026_CONSTRUCTORS_ROW_4.team} on ${ABU_DHABI_2026_CONSTRUCTORS_ROW_4.points}.`
+  `Before the race, Red Bull Racing and McLaren were tied on 456 points for third place in the constructors' championship. ` +
+  `${ABU_DHABI_2026_CONSTRUCTORS_ROW_3.team} finished third on ${ABU_DHABI_2026_CONSTRUCTORS_ROW_3.points} points, one point ahead of ${ABU_DHABI_2026_CONSTRUCTORS_ROW_4.team} on ${ABU_DHABI_2026_CONSTRUCTORS_ROW_4.points}. ${RESULT_STATUS_LABEL}`
 
 export const ABU_DHABI_2026_STATUS_LINE =
   "Race finished · Sunday, December 6, 2026 · Round 23 of 23"
 
 export const ABU_DHABI_2026_SUMMARY = [
   "The 2026 Abu Dhabi Grand Prix was the final round of the season, at Yas Marina Circuit on Yas Island, from December 4–6, 2026. The race started at 17:00 local time (13:00 UTC) on Sunday, December 6, in daylight, and finished under floodlights.",
-  `Max Verstappen won for Red Bull Racing, 1.672 seconds ahead of Oscar Piastri, with Kimi Antonelli third, 2.315 seconds behind the winner. ${PROVISIONAL_RESULT_LABEL}`,
+  `Max Verstappen won for Red Bull Racing, 1.672 seconds ahead of Oscar Piastri, with Kimi Antonelli third, 2.315 seconds behind the winner. ${RESULT_STATUS_LABEL}`,
   "Both titles were already decided before the weekend. Kimi Antonelli (Mercedes) clinched the drivers' championship at the Mexico City Grand Prix, where he finished third. He is Formula 1's 36th World Champion and its youngest, at 20 years and 68 days. Mercedes clinched the constructors' championship at the São Paulo Grand Prix, its first since 2021 and its ninth in total. Max Verstappen was confirmed as runner-up in the drivers' championship after the Qatar Grand Prix."
 ] as const
 
@@ -106,6 +105,17 @@ export const ABU_DHABI_2026_RACE_RESULT = {
     team: "Mercedes",
     gap: "+2.315s"
   },
+  fourth: {
+    driver: "George Russell",
+    team: "Mercedes",
+    gap: "+9.533s"
+  },
+  fifth: {
+    driver: "Lando Norris",
+    team: "McLaren",
+    gap: "+13.790s",
+    note: "after a five-second penalty"
+  },
   pole: {
     driver: "Isack Hadjar",
     team: "Red Bull Racing",
@@ -123,7 +133,7 @@ export const ABU_DHABI_2026_RACE_RESULT = {
 } as const
 
 export const ABU_DHABI_2026_WHAT_HAPPENED =
-  "Verstappen took the lead on the penultimate lap. There were two virtual safety-car periods: one early on, after Arvid Lindblad (Racing Bulls) retired following a collision with Pierre Gasly, and another when Gabriel Bortoleto (Audi) stopped. Valtteri Bottas (Cadillac) also retired, with a suspected hydraulics issue. There was no full safety car and no red flag. Liam Lawson was given a five-second time penalty for going off the track and dropped from 10th to 13th."
+  "Verstappen took the lead on the penultimate lap. There were two virtual safety-car periods: one early on, after Arvid Lindblad (Racing Bulls) retired following a collision with Pierre Gasly, and another when Gabriel Bortoleto (Audi) stopped. Valtteri Bottas (Cadillac) also retired, with a suspected hydraulics issue. There was no full safety car and no red flag. Liam Lawson was given a five-second time penalty for going off the track and dropped from 10th to 13th. Lando Norris was given a five-second time penalty for leaving the track at Turn 6 and gaining a lasting advantage, which dropped him from fourth to fifth. McLaren has lodged a notice of intention to appeal that penalty."
 
 export const ABU_DHABI_2026_CHECKED_ON = "December 6, 2026"
 
@@ -133,12 +143,20 @@ export const ABU_DHABI_2026_OFFICIAL_RESULT_LINKS = [
     href: "https://www.formula1.com/en/results/2026/races/1302/united-arab-emirates/race-result"
   },
   {
-    label: "Formula 1 race report",
-    href: "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW"
+    label: "FIA, final race classification",
+    href: "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_final_race_classification.pdf"
   },
   {
-    label: "FIA, provisional race classification",
-    href: "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_provisional_race_classification.pdf"
+    label: "FIA, Norris penalty decision",
+    href: "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_1_-_leaving_the_track_and_gaining_an_advantage.pdf"
+  },
+  {
+    label: "FIA, championship points",
+    href: "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_championship_points.pdf"
+  },
+  {
+    label: "Formula 1 race report",
+    href: "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW"
   }
 ] as const
 
@@ -150,6 +168,10 @@ export const ABU_DHABI_2026_CHAMPIONSHIP_SOURCES = [
   {
     label: "formula1.com, 2026 team standings",
     href: "https://www.formula1.com/en/results/2026/team"
+  },
+  {
+    label: "FIA, championship points",
+    href: "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_championship_points.pdf"
   }
 ] as const
 

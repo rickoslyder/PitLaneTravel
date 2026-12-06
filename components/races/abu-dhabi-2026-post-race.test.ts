@@ -2,7 +2,7 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { AbuDhabi2026PostRace } from "./abu-dhabi-2026-post-race"
-import { PROVISIONAL_RESULT_LABEL } from "@/data/races/abu-dhabi-grand-prix-2026-result"
+import { RESULT_STATUS_LABEL } from "@/data/races/abu-dhabi-grand-prix-2026-result"
 
 function markup() {
   return renderToStaticMarkup(createElement(AbuDhabi2026PostRace))
@@ -16,24 +16,34 @@ function text(html: string) {
 }
 
 describe("Abu Dhabi 2026 completed-state block", () => {
-  it("renders the status line and the provisional label in each specified place", () => {
+  it("renders the status line and the result-status label in each specified place", () => {
     const html = markup()
     expect(html).toContain("data-abu-dhabi-2026-post-race")
     expect(text(html)).toContain(
       "Race finished · Sunday, December 6, 2026 · Round 23 of 23"
     )
-    const occurrences = html.split(PROVISIONAL_RESULT_LABEL).length - 1
+    const occurrences = html.split(RESULT_STATUS_LABEL).length - 1
     expect(occurrences).toBe(4)
+    expect(text(html)).toContain(
+      "Before the race, Red Bull Racing and McLaren were tied on 456 points"
+    )
+    expect(text(html)).toContain(
+      "Red Bull Racing finished third on 485 points, one point ahead of McLaren on 484. Final result, subject to appeal."
+    )
   })
 
-  it("renders the drivers and constructors standings rows", () => {
+  it("renders the fourth and fifth places and the standings rows", () => {
     const body = text(markup())
+    expect(body).toContain("George Russell")
+    expect(body).toContain("+9.533s")
     expect(body).toContain("Lando Norris")
-    expect(body).toContain("286")
+    expect(body).toContain("+13.790s")
+    expect(body).toContain("after a five-second penalty")
+    expect(body).toContain("284")
     expect(body).toContain("McLaren")
-    expect(body).toContain("486")
-    expect(body).toContain("Red Bull Racing")
     expect(body).toContain("485")
+    expect(body).toContain("Red Bull Racing")
+    expect(body).toContain("484")
     expect(body).toContain("Haas F1 Team")
     expect(body).toContain("Cadillac")
   })

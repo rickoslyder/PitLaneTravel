@@ -17,7 +17,7 @@ import {
   ABU_DHABI_2026_STATUS_LINE,
   ABU_DHABI_2026_SUMMARY,
   ABU_DHABI_2026_WHAT_HAPPENED,
-  PROVISIONAL_RESULT_LABEL
+  RESULT_STATUS_LABEL
 } from "@/data/races/abu-dhabi-grand-prix-2026-result"
 
 const SECTION_CLASS = "max-w-page px-gutter mx-auto w-full min-w-0 pt-8"
@@ -46,13 +46,13 @@ function ExternalLink({
   )
 }
 
-function ProvisionalNote({ className }: { className?: string }) {
+function ResultStatusNote({ className }: { className?: string }) {
   return (
     <p
-      data-provisional-result=""
+      data-result-status=""
       className={`text-muted-foreground text-sm italic ${className ?? ""}`}
     >
-      {PROVISIONAL_RESULT_LABEL}
+      {RESULT_STATUS_LABEL}
     </p>
   )
 }
@@ -88,7 +88,7 @@ export function AbuDhabi2026PostRace() {
           <SectionHeading>
             <span id="abu-dhabi-result">Race result</span>
           </SectionHeading>
-          <ProvisionalNote className="mt-2" />
+          <ResultStatusNote className="mt-2" />
           <div className="mt-4 overflow-x-auto">
             <table className={TABLE_CLASS}>
               <tbody>
@@ -119,6 +119,27 @@ export function AbuDhabi2026PostRace() {
                     {ABU_DHABI_2026_RACE_RESULT.third.driver} (
                     {ABU_DHABI_2026_RACE_RESULT.third.team}),{" "}
                     {ABU_DHABI_2026_RACE_RESULT.third.gap}
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" className="border-b py-2 pr-4 font-medium">
+                    Fourth
+                  </th>
+                  <td className={TD_CLASS}>
+                    {ABU_DHABI_2026_RACE_RESULT.fourth.driver} (
+                    {ABU_DHABI_2026_RACE_RESULT.fourth.team}),{" "}
+                    {ABU_DHABI_2026_RACE_RESULT.fourth.gap}
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row" className="border-b py-2 pr-4 font-medium">
+                    Fifth
+                  </th>
+                  <td className={TD_CLASS}>
+                    {ABU_DHABI_2026_RACE_RESULT.fifth.driver} (
+                    {ABU_DHABI_2026_RACE_RESULT.fifth.team}),{" "}
+                    {ABU_DHABI_2026_RACE_RESULT.fifth.gap}{" "}
+                    {ABU_DHABI_2026_RACE_RESULT.fifth.note}
                   </td>
                 </tr>
                 <tr>
@@ -183,7 +204,7 @@ export function AbuDhabi2026PostRace() {
           <SectionHeading>
             <span id="abu-dhabi-standings">Championship standings</span>
           </SectionHeading>
-          <ProvisionalNote className="mt-2" />
+          <ResultStatusNote className="mt-2" />
           <p className="text-muted-foreground mt-2 text-sm leading-6">
             Sources:{" "}
             {ABU_DHABI_2026_CHAMPIONSHIP_SOURCES.map((source, index) => (
@@ -252,7 +273,6 @@ export function AbuDhabi2026PostRace() {
           <p className="mt-4 text-base leading-7">
             {ABU_DHABI_2026_CONSTRUCTORS_P3_SENTENCE}
           </p>
-          <ProvisionalNote className="mt-2" />
         </div>
       </section>
 

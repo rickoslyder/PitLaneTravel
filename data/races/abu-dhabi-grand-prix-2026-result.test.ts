@@ -11,7 +11,7 @@ import {
   ABU_DHABI_2026_RACE_SLUG,
   ABU_DHABI_2026_SUMMARY,
   ABU_DHABI_2026_WHAT_HAPPENED,
-  PROVISIONAL_RESULT_LABEL
+  RESULT_STATUS_LABEL
 } from "./abu-dhabi-grand-prix-2026-result"
 
 describe("2026 Abu Dhabi result module", () => {
@@ -20,7 +20,7 @@ describe("2026 Abu Dhabi result module", () => {
       position: 4,
       driver: "Lando Norris",
       team: "McLaren",
-      points: 286
+      points: 284
     })
     expect(ABU_DHABI_2026_DRIVERS_CHAMPIONSHIP).toHaveLength(10)
     const hamilton = ABU_DHABI_2026_DRIVERS_CHAMPIONSHIP.find(
@@ -39,13 +39,13 @@ describe("2026 Abu Dhabi result module", () => {
   it("defines constructors rows 3–4 once and uses them in the P3 sentence", () => {
     expect(ABU_DHABI_2026_CONSTRUCTORS_ROW_3).toEqual({
       position: 3,
-      team: "McLaren",
-      points: 486
+      team: "Red Bull Racing",
+      points: 485
     })
     expect(ABU_DHABI_2026_CONSTRUCTORS_ROW_4).toEqual({
       position: 4,
-      team: "Red Bull Racing",
-      points: 485
+      team: "McLaren",
+      points: 484
     })
     expect(ABU_DHABI_2026_CONSTRUCTORS_CHAMPIONSHIP).toHaveLength(11)
     expect(ABU_DHABI_2026_CONSTRUCTORS_CHAMPIONSHIP[2]).toBe(
@@ -55,7 +55,7 @@ describe("2026 Abu Dhabi result module", () => {
       ABU_DHABI_2026_CONSTRUCTORS_ROW_4
     )
     expect(ABU_DHABI_2026_CONSTRUCTORS_P3_SENTENCE).toBe(
-      "Before the race, Red Bull Racing and McLaren were tied on 456 points for third place in the constructors' championship. McLaren finished third on 486 points, one point ahead of Red Bull Racing on 485."
+      "Before the race, Red Bull Racing and McLaren were tied on 456 points for third place in the constructors' championship. Red Bull Racing finished third on 485 points, one point ahead of McLaren on 484. Final result, subject to appeal."
     )
     expect(ABU_DHABI_2026_CONSTRUCTORS_P3_SENTENCE).toContain(
       `${ABU_DHABI_2026_CONSTRUCTORS_ROW_3.points} points`
@@ -65,11 +65,9 @@ describe("2026 Abu Dhabi result module", () => {
     )
   })
 
-  it("uses the provisional label once as a shared string", () => {
-    expect(PROVISIONAL_RESULT_LABEL).toBe(
-      "Provisional result, pending the official FIA classification."
-    )
-    expect(ABU_DHABI_2026_SUMMARY[1]).toContain(PROVISIONAL_RESULT_LABEL)
+  it("uses the result-status label once as a shared string", () => {
+    expect(RESULT_STATUS_LABEL).toBe("Final result, subject to appeal.")
+    expect(ABU_DHABI_2026_SUMMARY[1]).toContain(RESULT_STATUS_LABEL)
     expect(ABU_DHABI_2026_RACE_SLUG).toBe(
       "abu-dhabi-grand-prix-2026-f1-2026"
     )
@@ -83,16 +81,18 @@ describe("2026 Abu Dhabi result module", () => {
     expect(values).not.toContain("feet")
   })
 
-  it("carries the what-happened paragraph and the three official result links", () => {
+  it("carries the what-happened paragraph and the five official result links", () => {
     expect(ABU_DHABI_2026_WHAT_HAPPENED).toMatch(
       /^Verstappen took the lead on the penultimate lap\./
     )
-    expect(ABU_DHABI_2026_OFFICIAL_RESULT_LINKS).toHaveLength(3)
+    expect(ABU_DHABI_2026_OFFICIAL_RESULT_LINKS).toHaveLength(5)
     expect(ABU_DHABI_2026_OFFICIAL_RESULT_LINKS.map(link => link.href)).toEqual(
       [
         "https://www.formula1.com/en/results/2026/races/1302/united-arab-emirates/race-result",
-        "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW",
-        "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_provisional_race_classification.pdf"
+        "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_final_race_classification.pdf",
+        "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_1_-_leaving_the_track_and_gaining_an_advantage.pdf",
+        "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_championship_points.pdf",
+        "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW"
       ]
     )
   })
