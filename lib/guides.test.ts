@@ -93,7 +93,7 @@ describe("guide content loader", () => {
     }
     expect(getGuide("which-race-first-2027")?.publishedAt).toBe("2026-10-31")
     expect(getGuide("f1-2027-ticket-on-sale-dates")?.updatedAt).toBe(
-      "2026-11-09"
+      "2026-11-28"
     )
   })
 
@@ -157,7 +157,9 @@ describe("guide content loader", () => {
       expect(guide.body).not.toContain("\nNotes:\n")
       expect(guide.body).not.toContain("(TBD)")
       expect(guide.body).not.toContain("Editor:")
-      expect(guide.body).toContain("## Date verification (checked 31 Oct 2026)")
+      expect(guide.body).toContain(
+        "## Key dates and official sources (checked 31 Oct 2026)"
+      )
       expect(guide.body).toContain("## Sources")
     }
   })

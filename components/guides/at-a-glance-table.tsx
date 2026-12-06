@@ -1,3 +1,5 @@
+import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
+
 export type AtAGlanceRow = {
   topic: string
   verdict: string
@@ -11,7 +13,7 @@ export function AtAGlanceTable({
   rows: readonly AtAGlanceRow[]
 }) {
   return (
-    <div className="my-6 overflow-x-auto">
+    <GuideTableScroll label={caption}>
       <table className="w-full border-collapse text-left text-sm">
         <caption className="mb-3 caption-top text-left text-base font-semibold">
           {caption}
@@ -37,6 +39,6 @@ export function AtAGlanceTable({
           ))}
         </tbody>
       </table>
-    </div>
+    </GuideTableScroll>
   )
 }

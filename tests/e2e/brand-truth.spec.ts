@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { brand, brandCopy } from "@/config/brand"
@@ -41,7 +41,6 @@ const competingSpellings = ["Pit Lane Travel", "Pitlane Travel", "Pit-Lane Trave
 const staleF1Companion = "Your F1 Travel Companion"
 
 const legacyExceptionFiles = [
-  "components/Footer.tsx",
   "logos/PitLaneTravelLogo.tsx",
   "emails/confirmation-email.tsx",
   "app/races/metadata.ts",
@@ -169,7 +168,10 @@ describe("PLT-008 brand truth", () => {
     it("keeps navigation, Clerk controls, and the theme switcher", () => {
       expect(header).toContain("ThemeSwitcher")
       expect(header).toMatch(/SignedIn|SignedOut|SignInButton|UserButton/)
-      expect(header).toContain("/races")
+      expect(header).toContain("primaryNav")
+      expect(
+        readFileSync(path.join(process.cwd(), "lib/site-nav.ts"), "utf8")
+      ).toContain('href: "/races"')
     })
 
     it("does not configure the brand tagline as a one-line truncation/ellipsis", () => {
@@ -285,7 +287,6 @@ describe("PLT-008 brand truth", () => {
       const thisSpec = readSource("tests/e2e/brand-truth.spec.ts")
       expect(thisSpec).not.toMatch(/from ["']node:fs\/promises["']/)
       expect(legacyExceptionFiles).toEqual([
-        "components/Footer.tsx",
         "logos/PitLaneTravelLogo.tsx",
         "emails/confirmation-email.tsx",
         "app/races/metadata.ts",
@@ -303,18 +304,21 @@ describe("#23 Go like you've been before copy", () => {
     expect(brand.tagline).toBe("Go like you've been before.")
   })
 
-  it("renders the tagline from the legacy footer", () => {
-    const footer = readSource("components/Footer.tsx")
-    expect(footer).toContain("{brand.tagline}")
-    expect(footer).not.toContain("Your ultimate motorsport travel companion")
+  it("renders the tagline from the header and drops the unused legacy footer", () => {
+    expect(existsSync(path.join(process.cwd(), "components/Footer.tsx"))).toBe(false)
+    expect(readSource("components/header.tsx")).toContain("{brand.tagline}")
   })
 
   it("ships the hero headline, calendar label, and the first two strips", () => {
     const hero = readSource("components/landing/hero.tsx")
-    expect(hero).toContain("Monaco. Le Mans. The Indy 500.")
+    expect(hero).toContain("homeCopy.headline")
+    expect(hero).toContain("homeCopy.seriesBadge")
+    expect(hero).toContain("homeCopy.calendarStat")
     expect(hero).toContain("Find your race")
     expect(hero).toContain("Every race, one calendar")
-    expect(hero).toContain("Five series, this season and next.")
+    expect(hero).toContain("Go like you&apos;ve been before.")
+    expect(hero).not.toContain("Monaco. Le Mans. The Indy 500.")
+    expect(hero).not.toContain("Five series, this season and next.")
     expect(hero).toContain("Know your seat")
     expect(hero).toContain("What each grandstand looks onto, before you buy.")
   })
@@ -399,12 +403,13 @@ describe("#23 Go like you've been before copy", () => {
     expect(none.helpRoutes.map(route => route.title)).toEqual([
       "Race calendar",
       "Compare races",
-      "Hotels"
+      "Circuits"
     ])
     expect(help).toContain("Open contact form")
     expect(help).toContain("Race calendar")
-    expect(help).toContain("Flight search")
-    expect(help).toContain("Hotel search")
+    expect(help).toContain("Circuit travel guides")
+    expect(help).not.toContain('href="/flights"')
+    expect(help).not.toContain('href="/hotels"')
   })
 
   it("ships the circuit explorer line and grandstand metadata", () => {
@@ -415,7 +420,7 @@ describe("#23 Go like you've been before copy", () => {
       "Open a circuit to see the track, the grandstands and how to get there."
     )
     expect(grandstands).toContain("Grandstand Guides | PitLane Travel")
-    expect(grandstands).toContain(">Grandstand Guides<")
+    expect(grandstands).toContain('title="Grandstand Guides"')
     expect(grandstands).toContain(
       "Grandstand guides for F1, MotoGP, IndyCar, WEC and Formula E circuits: the view, the shade, the price and what fans who sat there say."
     )
@@ -440,7 +445,6 @@ describe("#23 Go like you've been before copy", () => {
       "components/header.tsx",
       "app/(marketing)/layout.tsx",
       "app/not-found.tsx",
-      "components/Footer.tsx",
       "app/_components/not-found-content.tsx",
       "components/landing/hero.tsx",
       "components/landing/features.tsx",

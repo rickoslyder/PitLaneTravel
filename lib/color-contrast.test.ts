@@ -99,12 +99,47 @@ describe("editorial contrast", () => {
     expect(contrastRatio("#ffffff", "#00843d")).toBeGreaterThanOrEqual(4.5)
   })
 
-  it("keeps #e10600 on the primary button token with a darker hover", () => {
-    expect(token(light, "brand")).toBe("#e10600")
+  it("uses copper on the primary button token, with hover and pressed shades that clear AA", () => {
+    const dark = css.slice(css.indexOf(".dark"))
+    const paper = tokenHex(light, "background")
+    const card = tokenHex(light, "card")
+    const darkPaper = tokenHex(dark, "background")
+    const darkCard = tokenHex(dark, "card")
+
+    expect(token(light, "brand")).toBe("#8b5a2e")
     expect(token(light, "brand-foreground")).toBe("#ffffff")
-    expect(token(light, "brand-hover")).toBe("#b50500")
-    expect(contrastRatio("#ffffff", "#e10600")).toBeGreaterThanOrEqual(4.5)
-    expect(contrastRatio("#ffffff", "#b50500")).toBeGreaterThanOrEqual(4.5)
+    expect(token(light, "brand-hover")).toBe("#6f4522")
+    expect(token(light, "brand-pressed")).toBe("#4a2f17")
+    expect(css).not.toMatch(/#e10600|#b50500/i)
+
+    // Buttons: label on fill, every state.
+    for (const fill of ["#8b5a2e", "#6f4522", "#4a2f17"]) {
+      expect(contrastRatio("#ffffff", fill)).toBeGreaterThanOrEqual(4.5)
+    }
+    // Copper text and links on paper and card.
+    expect(contrastRatio("#8b5a2e", paper)).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio("#8b5a2e", card)).toBeGreaterThanOrEqual(4.5)
+    // Copper as a UI boundary on paper (focus and selection rings).
+    expect(contrastRatio("#8b5a2e", paper)).toBeGreaterThanOrEqual(3)
+
+    // Dark mode: light copper fill with ink text, also used as text.
+    expect(token(dark, "brand")).toBe("#d9a273")
+    expect(token(dark, "brand-foreground")).toBe("#1c1916")
+    expect(token(dark, "brand-hover")).toBe("#c9905f")
+    for (const fill of ["#d9a273", "#c9905f", "#f5e9dc"]) {
+      expect(contrastRatio("#1c1916", fill)).toBeGreaterThanOrEqual(4.5)
+    }
+    expect(contrastRatio("#d9a273", darkPaper)).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio("#d9a273", darkCard)).toBeGreaterThanOrEqual(4.5)
+
+    // Tint fills keep ink text readable.
+    expect(
+      contrastRatio(tokenHex(light, "foreground"), "#fbf4ec")
+    ).toBeGreaterThanOrEqual(4.5)
+    expect(
+      contrastRatio(tokenHex(dark, "foreground"), "#2a2622")
+    ).toBeGreaterThanOrEqual(4.5)
+
     expect(readSource("components/ui/button.tsx")).toContain(
       "bg-brand text-brand-foreground hover:bg-brand-hover"
     )
@@ -112,7 +147,6 @@ describe("editorial contrast", () => {
 
   it("uses the flag mark and drops the failing chrome colours", () => {
     const header = readSource("components/header.tsx")
-    const sidebar = readSource("components/sidebar/app-sidebar.tsx")
     const series = readSource("app/series/[slug]/page.tsx")
     const mark = readSource("components/brand-mark.tsx")
     const hero = readSource("components/races/hero/RaceHero.tsx")
@@ -122,22 +156,14 @@ describe("editorial contrast", () => {
     expect(header).not.toContain("grid-cols-2")
     expect(mark).not.toContain("brand.tagline")
     expect(mark).toContain("{brand.name}")
-    expect(sidebar).toContain("<BrandMark />")
-    expect(sidebar).not.toContain("showTagline")
-    expect(sidebar).not.toContain("PitLaneTravelLogo")
     const ticketCta = readSource("components/races/hero/HeroTicketCta.tsx")
     expect(ticketCta).toContain("RACE_TICKETS_CTA")
-    expect(ticketCta).toContain("bg-[#E10600]")
-    expect(ticketCta).toContain("hover:bg-[#b50500]")
+    expect(ticketCta).toContain("bg-brand text-brand-foreground")
+    expect(ticketCta).toContain("hover:bg-brand-hover")
+    expect(ticketCta).not.toMatch(/#e10600|#b50500/i)
     expect(ticketCta).not.toContain("Book Now")
     expect(ticketCta).not.toContain("#FF0800")
     expect(hero).not.toContain("#FF0800")
-    expect(readSource("components/sidebar/nav-main.tsx")).not.toContain(
-      "#B17A50"
-    )
-    expect(readSource("components/sidebar/nav-projects.tsx")).not.toContain(
-      "#B17A50"
-    )
     expect(series).not.toContain("linear-gradient")
     expect(series).toContain("SeriesBadge")
   })

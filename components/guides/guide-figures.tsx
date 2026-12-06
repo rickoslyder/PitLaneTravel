@@ -19,7 +19,12 @@ export type GuideAnchor =
 type GuideFigureDef = GuideFigureModel & { anchor: GuideAnchor }
 
 export type GuideSegment =
-  | { kind: "markdown"; text: string; answerFirst: boolean }
+  | {
+      kind: "markdown"
+      text: string
+      answerFirst: boolean
+      sectionTitle?: string
+    }
   | { kind: "figure"; figure: GuideFigureModel }
 
 const CC_BY_2 = "https://creativecommons.org/licenses/by/2.0"
@@ -326,9 +331,9 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
     define({
       id: "b2-baku-locator",
       folder: "azerbaijan-grand-prix-2027-tickets-travel",
-      alt: "Two-part map of Baku. Left: Heydar Aliyev International Airport (GYD) northeast of the city centre, about 30 km by road. Right: the Baku City Circuit outline running along the seafront boulevard and around the Old City, with the Maiden Tower marked.",
+      alt: "Two-part map of Baku. Left: Heydar Aliyev International Airport (GYD) northeast of the city centre, about 30 km (19 miles) by road. Right: the Baku City Circuit outline running along the seafront boulevard and around the Old City, with the Maiden Tower marked.",
       caption:
-        "Locator only, not a route. About 30 km by road, per the F1 ticket store. Circuit: OpenStreetMap relation 11266687. © OpenStreetMap contributors (ODbL) · Made with Natural Earth.",
+        "Locator only, not a route. About 30 km (19 miles) by road, per the F1 ticket store. Circuit: OpenStreetMap relation 11266687. © OpenStreetMap contributors (ODbL) · Made with Natural Earth.",
       credit: mapCredit(),
       mobile: [800, 1676],
       desktop: [1600, 1345],
@@ -632,6 +637,12 @@ function locate(source: string, anchor: GuideAnchor): number {
   return next < 0 ? source.length : next + 2
 }
 
+function lastHeadingIn(source: string, end: number): string | undefined {
+  const matches = [...source.slice(0, end).matchAll(/^#{2,3} (.+)$/gm)]
+  const title = matches.at(-1)?.[1]?.trim()
+  return title || undefined
+}
+
 export function segmentGuide(routeKey: string, source: string): GuideSegment[] {
   const figures = figuresByRoute[routeKey] ?? []
   const cuts = figures.map(figure => {
@@ -658,7 +669,8 @@ export function segmentGuide(routeKey: string, source: string): GuideSegment[] {
       segments.push({
         kind: "markdown",
         text,
-        answerFirst: markdownCount === 0
+        answerFirst: markdownCount === 0,
+        sectionTitle: lastHeadingIn(source, cursor)
       })
       markdownCount += 1
     }
@@ -671,7 +683,8 @@ export function segmentGuide(routeKey: string, source: string): GuideSegment[] {
     segments.push({
       kind: "markdown",
       text: rest,
-      answerFirst: markdownCount === 0
+      answerFirst: markdownCount === 0,
+      sectionTitle: lastHeadingIn(source, cursor)
     })
   }
   return segments

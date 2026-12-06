@@ -3,8 +3,8 @@ import { brand } from "@/config/brand"
 
 export const SITE_ORIGIN = "https://www.pitlanetravel.com"
 
-/** Existing home hero. Reused as the default Open Graph image. */
-export const DEFAULT_OG_IMAGE_PATH = "/images/home-hero.jpg"
+/** Home hero cropped to 1200x630 and kept under 300KB for link previews. */
+export const DEFAULT_OG_IMAGE_PATH = "/images/og-default.jpg"
 export const DEFAULT_OG_IMAGE_URL = `${SITE_ORIGIN}${DEFAULT_OG_IMAGE_PATH}`
 
 const DEFAULT_OG_IMAGE = {
@@ -113,7 +113,13 @@ export function buildSportsEventJsonLd(input: SportsEventJsonLdInput) {
   const locality = input.addressLocality?.trim()
   const country = input.addressCountry?.trim()
   const sport = input.sport?.trim()
-  const endDate = input.endDate?.trim()
+  const rawEndDate = input.endDate?.trim()
+  // A one-day event has no separate end: drop an end that is the same instant.
+  const endDate =
+    rawEndDate &&
+    new Date(rawEndDate).getTime() === new Date(startDate).getTime()
+      ? undefined
+      : rawEndDate
 
   return {
     "@context": "https://schema.org" as const,

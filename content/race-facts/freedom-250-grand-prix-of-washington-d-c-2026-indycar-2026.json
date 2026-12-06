@@ -1,0 +1,97 @@
+{
+  "race_slug": "freedom-250-grand-prix-of-washington-d-c-2026-indycar-2026",
+  "series": "IndyCar",
+  "season": 2026,
+  "round": 15,
+  "circuit_slug": "streets-of-washington-temporary-circuit-around-the-national-mall",
+  "weekend_start": "2026-08-22",
+  "weekend_end": "2026-08-23",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2026-08-22T09:00:00-04:00",
+      "start_utc": "2026-08-22T13:00:00Z",
+      "tz": "America/New_York",
+      "source_url": "https://www.indycar.com/Schedule/2026/Washington-DC"
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2026-08-22T13:00:00-04:00",
+      "start_utc": "2026-08-22T17:00:00Z",
+      "tz": "America/New_York",
+      "source_url": "https://www.indycar.com/Schedule/2026/Washington-DC"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-08-22T17:00:00-04:00",
+      "start_utc": "2026-08-22T21:00:00Z",
+      "tz": "America/New_York",
+      "source_url": "https://www.indycar.com/Schedule/2026/Washington-DC"
+    },
+    {
+      "name": "Warmup",
+      "start_local": "2026-08-23T09:00:00-04:00",
+      "start_utc": "2026-08-23T13:00:00Z",
+      "tz": "America/New_York",
+      "source_url": "https://www.indycar.com/Schedule/2026/Washington-DC"
+    },
+    {
+      "name": "Pre-Race Show",
+      "start_local": "2026-08-23T11:30:00-04:00",
+      "start_utc": "2026-08-23T15:30:00Z",
+      "tz": "America/New_York",
+      "source_url": "https://www.indycar.com/Schedule/2026/Washington-DC"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-08-23T13:00:00-04:00",
+      "start_utc": "2026-08-23T17:00:00Z",
+      "tz": "America/New_York",
+      "source_url": "https://www.indycar.com/Schedule/2026/Washington-DC"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Kyle Kirkwood",
+        "team": "Andretti Global w/ Curb-Agajanian",
+        "time_or_gap": "2:40:42.9548"
+      },
+      {
+        "pos": 2,
+        "driver": "Christian Lundgaard",
+        "team": "Arrow McLaren",
+        "time_or_gap": "+3.0906"
+      },
+      {
+        "pos": 3,
+        "driver": "Will Power",
+        "team": "Andretti Global",
+        "time_or_gap": "+4.1842"
+      }
+    ],
+    "pole": {
+      "driver": "Alex Palou",
+      "team": "Chip Ganassi Racing",
+      "time": "56.8993",
+      "session": "Qualifying - Firestone Fast 6"
+    },
+    "fastest_lap": {
+      "driver": "Will Power",
+      "team": "Andretti Global",
+      "time": "57.9495"
+    },
+    "laps_completed": 147,
+    "classification_url": "https://www.indycar.com/results/ntt-indycar-series/2026/freedom-250-grand-prix-of-washington-dc/race",
+    "source_url": "https://www.indycar.com/results/ntt-indycar-series/2026/freedom-250-grand-prix-of-washington-dc/race"
+  },
+  "circuit": {
+    "length_km": 2.736,
+    "length_mi": 1.7,
+    "laps": 147,
+    "lap_record": null,
+    "source_url": "https://www.indycar.com/Schedule/2026/Washington-DC"
+  }
+}

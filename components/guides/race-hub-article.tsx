@@ -1,9 +1,14 @@
+import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
+import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
+import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
+import { rehypeTableSectionTitles } from "@/components/guides/guide-markdown"
+import { regionLabelForTable } from "@/lib/guide-table-scroll"
+import { AFFILIATE_LINK_REL } from "@/lib/race-hub-subpages"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import ReactMarkdown from "react-markdown"
 import type { Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
-import { AFFILIATE_LINK_REL } from "@/lib/race-hub-subpages"
 import "@/styles/prose.css"
 
 function headingText(children: ReactNode): string {
@@ -35,31 +40,50 @@ function isSponsoredHref(href: string): boolean {
   }
 }
 
+const SPONSORED_ANCHOR =
+  /<a href="([^"]+)" rel="sponsored nofollow">([^<]+)<\/a>/g
+
+/** Hrefs the approved copy marks rel="sponsored", so each gets an Ad tag. */
+export function sponsoredHrefs(source: string): Set<string> {
+  return new Set(Array.from(source.matchAll(SPONSORED_ANCHOR), m => m[1]))
+}
+
 /** HTML anchors in the approved copy become markdown links with the same rel. */
 export function articleMarkdown(source: string): string {
   return source.replace(
-    /<a href="([^"]+)" rel="sponsored nofollow">([^<]+)<\/a>/g,
+    SPONSORED_ANCHOR,
     (_, href, label) => `[${label}](${href})`
   )
 }
 
 export function RaceHubArticle({
   source,
-  markAnswerFirst = true
+  markAnswerFirst = true,
+  scrollLabel,
+  sectionTitle
 }: {
   source: string
   markAnswerFirst?: boolean
+  scrollLabel?: string
+  sectionTitle?: string
 }) {
   let paragraph = 0
+  const sponsored = sponsoredHrefs(source)
   const components: Components = {
+    ...demotedMarkdownHeadings,
     a: ({ href, children }) => {
       if (!href) return <>{children}</>
       if (href.startsWith("/")) return <Link href={href}>{children}</Link>
-      if (isSponsoredHref(href)) {
+      if (isSponsoredHref(href) || sponsored.has(href)) {
         return (
-          <a href={href} rel={AFFILIATE_LINK_REL}>
-            {children}
-          </a>
+          <>
+            <a href={href} rel={AFFILIATE_LINK_REL}>
+              {children}
+            </a>
+            {/* No-break space: the tag never wraps away from its link. */}
+            {"\u00a0"}
+            <AffiliateAdTag />
+          </>
         )
       }
       return <a href={href}>{children}</a>
@@ -76,10 +100,7 @@ export function RaceHubArticle({
       return <p className="leading-relaxed">{children}</p>
     },
     h2: ({ children }) => (
-      <h2
-        id={headingId(children)}
-        className="text-2xl font-semibold tracking-tight"
-      >
+      <h2 id={headingId(children)} className="text-h2 font-semibold">
         {children}
       </h2>
     ),
@@ -88,13 +109,20 @@ export function RaceHubArticle({
         {children}
       </h3>
     ),
-    table: ({ children }) => (
-      <div className="my-6 overflow-x-auto">
-        <table className="w-full border-collapse text-left text-sm">
-          {children}
-        </table>
-      </div>
-    ),
+    table: ({ children, ...props }) => {
+      const heading = String(
+        (props as { "data-region-title"?: string })["data-region-title"] ?? ""
+      ).trim()
+      return (
+        <GuideTableScroll
+          label={regionLabelForTable(scrollLabel, heading || sectionTitle)}
+        >
+          <table className="w-full border-collapse text-left text-sm">
+            {children}
+          </table>
+        </GuideTableScroll>
+      )
+    },
     th: ({ children }) => (
       <th scope="col" className="border-b px-3 py-2 font-semibold">
         {children}
@@ -105,7 +133,11 @@ export function RaceHubArticle({
 
   return (
     <div className="prose prose-neutral dark:prose-invert max-w-none">
-      <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+      <ReactMarkdown
+        remarkPlugins={[remarkGfm]}
+        rehypePlugins={[rehypeTableSectionTitles]}
+        components={components}
+      >
         {articleMarkdown(source)}
       </ReactMarkdown>
     </div>

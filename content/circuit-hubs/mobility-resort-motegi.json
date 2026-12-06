@@ -1,0 +1,198 @@
+{
+  "slug": "mobility-resort-motegi",
+  "sources": [
+    "https://www.mr-motegi.jp/eng/access_m/",
+    "https://www.mr-motegi.jp/eng/motogp/access/",
+    "https://www.mr-motegi.jp/eng/motogp/access/gpexpress.html",
+    "https://www.mr-motegi.jp/eng/motogp/stay/parking.html"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Tokyo Haneda",
+        "code": "HND",
+        "distance": null,
+        "note": "take the train to Tokyo Station, then the Shinkansen to Utsunomiya (about 50 minutes). From there it's about 50 minutes by hire car or taxi, or take the GP Express bus.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Tokyo Narita",
+        "code": "NRT",
+        "distance": null,
+        "note": "take the train through Tokyo to Utsunomiya, then the bus or shuttle.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Ibaraki Airport",
+        "code": "IBR",
+        "distance": null,
+        "note": "go by car, or by JR to Mito Station and then the bus.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking",
+      "Motegi GP Express",
+      "Light Line and Haga shuttle",
+      "Regular bus"
+    ],
+    "stayAreas": [
+      {
+        "name": "Utsunomiya station area",
+        "summary": "The main hub for the GP Express and the Light Line and Haga shuttle."
+      },
+      {
+        "name": "Mito",
+        "summary": "JR Mito Station has a direct GP bus and a weekend bus to the circuit."
+      },
+      {
+        "name": "At the circuit",
+        "summary": "Official overnight car and tent parking lets you stay on site."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Mobility Resort Motegi is in the hills of Tochigi, north-east of Tokyo, and hosts the MotoGP Grand Prix of Japan (provisional for 2027). There's no station at the circuit, so you'll finish the trip by bus or car. Prices and timetables below are from 2026, and the 2027 figures haven't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Tokyo Haneda (HND)",
+              "text": "take the train to Tokyo Station, then the Shinkansen to Utsunomiya (about 50 minutes). From there it's about 50 minutes by hire car or taxi, or take the GP Express bus."
+            },
+            {
+              "label": "Tokyo Narita (NRT)",
+              "text": "take the train through Tokyo to Utsunomiya, then the bus or shuttle."
+            },
+            {
+              "label": "Ibaraki Airport (IBR)",
+              "text": "go by car, or by JR to Mito Station and then the bus."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "text": "For the North Gate, leave the Jōban Expressway at Mito IC or Mito-Kita Smart IC."
+            },
+            {
+              "text": "For the South Gate, leave the Kita-Kanto Expressway at Moka IC."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": "On-site car parking sold out in 2026. The off-site Honda Motor Co. car park, about 30 minutes from Moka IC, has a free shuttle bus to the circuit. You can leave your car there overnight on Saturday.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "motegi-gp-express",
+          "title": "Motegi GP Express",
+          "intro": "The GP Express is a reservation-only direct bus from the East Exit of JR Utsunomiya Station to the circuit (¥4,000 one way in 2026). Direct buses also run from Haga, Motegi, Mito, Tsukuba, Tokyo and Shinjuku.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "light-line-and-haga-shuttle",
+          "title": "Light Line and Haga shuttle",
+          "intro": "Take the Haga-Utsunomiya LRT (Light Line) from Utsunomiya Station East Exit to the Haga Town Industrial Park Management Center, which takes about 40 minutes. From there a dedicated bus takes about 30 minutes to the circuit.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "regular-bus",
+          "title": "Regular bus",
+          "intro": "A weekend and holiday bus runs from the North Exit of Mito Station, with an 08:35 departure listed. Extra services run during events.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Book the GP Express in advance, as it's reservation-only."
+            },
+            {
+              "text": "If you're driving, plan on the off-site car park and shuttle, since on-site parking sold out in 2026."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "utsunomiya-station-area",
+          "title": "Utsunomiya station area",
+          "body": "The main hub for the GP Express and the Light Line and Haga shuttle."
+        },
+        {
+          "id": "mito",
+          "title": "Mito",
+          "body": "JR Mito Station has a direct GP bus and a weekend bus to the circuit."
+        },
+        {
+          "id": "at-the-circuit",
+          "title": "At the circuit",
+          "body": "Official overnight car and tent parking lets you stay on site."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at mobility-resort-motegi",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "mobility-resort-motegi",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at mobility-resort-motegi",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near mobility-resort-motegi",
+      "src": null
+    }
+  ]
+}

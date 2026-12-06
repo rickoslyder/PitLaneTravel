@@ -1,0 +1,193 @@
+{
+  "slug": "weathertech-raceway-laguna-seca",
+  "sources": [
+    "https://weathertechraceway.com/pages/how-to-get-here",
+    "https://weathertechraceway.com/pages/ticket-information",
+    "https://weathertechraceway.com/blogs/news/weathertech-raceway-laguna-seca-announces-tickets-on-sale-new-hospitality-experiences-and-limited-time-poster-with-purchase-promotion",
+    "https://tickets.weathertechraceway.com/event/preferred-parking-IMSA-2027",
+    "https://tickets.weathertechraceway.com/event/preferred-parking-indycar-grand-prix-of-monterey-september-3-5-2027"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Monterey Regional",
+        "code": "MRY",
+        "distance": null,
+        "note": "7 miles (11 km) from the track. Hire a car, or take a taxi or rideshare.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "San Jose Mineta International",
+        "code": "SJC",
+        "distance": null,
+        "note": "75 miles (121 km) from the track, by hire car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Oakland International",
+        "code": "OAK",
+        "distance": null,
+        "note": "106 miles (171 km) from the track, by hire car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "San Francisco International",
+        "code": "SFO",
+        "distance": null,
+        "note": "107 miles (172 km) from the track, by hire car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Monterey",
+        "summary": "On the Monterey Peninsula."
+      },
+      {
+        "name": "Salinas",
+        "summary": "East of the track along the Monterey-Salinas Hwy (68)."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "WeatherTech Raceway Laguna Seca is in the hills between Monterey and Salinas, California. It hosts IndyCar, IMSA, WorldSBK and MotoAmerica. There's no public transport or official shuttle to the track, so plan to drive. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "The track gives these distances:\n\nAllow longer on race days.",
+          "items": [
+            {
+              "label": "Monterey Regional (MRY)",
+              "text": "7 miles (11 km) from the track. Hire a car, or take a taxi or rideshare."
+            },
+            {
+              "label": "San Jose Mineta International (SJC)",
+              "text": "75 miles (121 km) from the track, by hire car."
+            },
+            {
+              "label": "Oakland International (OAK)",
+              "text": "106 miles (171 km) from the track, by hire car."
+            },
+            {
+              "label": "San Francisco International (SFO)",
+              "text": "107 miles (172 km) from the track, by hire car."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "label": "On event days",
+              "text": "head for S Boundary Rd, Monterey, CA 93940."
+            },
+            {
+              "label": "On non-event days",
+              "text": "the address is 1021 Monterey-Salinas Hwy, Salinas, CA 93908."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "label": "General parking",
+              "text": "in Purple 10, reached through the South Boundary Road entrance. The 2026 Grounds & Paddock Pass included general parking, so check your ticket."
+            },
+            {
+              "label": "Preferred parking",
+              "text": "in the Green Lakebed area. It's day-use only and sold separately from admission. - IMSA (30 April–2 May 2027): $85 for 3 days. - INDYCAR (3–5 September 2027): $110 for 3 days, or $55 a day."
+            },
+            {
+              "label": "Overnight",
+              "text": "you can't leave a vehicle overnight in general or preferred parking without a camping pass."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": "There's no official shuttle, so you'll drive in and walk around the track from the car park.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Use the event-day address (S Boundary Rd), not the main Salinas address."
+            },
+            {
+              "text": "Leave plenty of time from the Bay Area airports. They're all over 75 miles away."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "monterey",
+          "title": "Monterey",
+          "body": "On the Monterey Peninsula."
+        },
+        {
+          "id": "salinas",
+          "title": "Salinas",
+          "body": "East of the track along the Monterey-Salinas Hwy (68)."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at weathertech-raceway-laguna-seca",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "weathertech-raceway-laguna-seca",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at weathertech-raceway-laguna-seca",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near weathertech-raceway-laguna-seca",
+      "src": null
+    }
+  ]
+}

@@ -23,7 +23,29 @@ export type RaceImageCredit = {
   author: string
   licence: string
   licenceUrl: string
+  /** The file page: Wikimedia Commons, or the site named in `sourceName`. */
   commonsUrl: string
+  /** The photo site, when the file page is not on Wikimedia Commons. */
+  sourceName?: string
+}
+
+/**
+ * Creative Commons BY and BY-SA ask for any changes to be indicated. Every
+ * site copy is cropped to 16:9, so those credits say so.
+ */
+export function creditNotesCrop(credit: Pick<RaceImageCredit, "licence">) {
+  return /^CC BY(?:-SA)? \d/.test(credit.licence.trim())
+}
+
+/** The public credit for a photograph hosted on this site. */
+export function raceCardPhotoCredit(photo: RaceImageCredit): RaceImageCredit {
+  return {
+    author: photo.author,
+    licence: photo.licence,
+    licenceUrl: photo.licenceUrl,
+    commonsUrl: photo.commonsUrl,
+    ...(photo.sourceName ? { sourceName: photo.sourceName } : {})
+  }
 }
 
 export type RaceSeriesImageOverride = {
@@ -46,12 +68,7 @@ export type RaceSeriesImageOverride = {
  */
 export const RACE_SERIES_IMAGE_OVERRIDES: readonly RaceSeriesImageOverride[] =
   RACE_CARD_PHOTOS.flatMap(photo => {
-    const credit: RaceImageCredit = {
-      author: photo.author,
-      licence: photo.licence,
-      licenceUrl: photo.licenceUrl,
-      commonsUrl: photo.commonsUrl
-    }
+    const credit = raceCardPhotoCredit(photo)
     return photo.races.map(race => ({
       raceSlug: race.slug,
       imageUrl: photo.src,
@@ -59,6 +76,29 @@ export const RACE_SERIES_IMAGE_OVERRIDES: readonly RaceSeriesImageOverride[] =
       credit
     }))
   })
+
+/**
+ * Credits for Formula 1 venue photos stored in `circuits.image_url`, keyed by
+ * that URL. A card that falls through to the stored photo shows this credit.
+ */
+export const CIRCUIT_IMAGE_CREDITS: ReadonlyMap<
+  string,
+  { alt: string; credit: RaceImageCredit }
+> = new Map(
+  RACE_CARD_PHOTOS.flatMap(photo =>
+    photo.circuitImageUrl
+      ? [
+          [
+            photo.circuitImageUrl,
+            {
+              alt: photo.alt,
+              credit: raceCardPhotoCredit(photo)
+            }
+          ] as const
+        ]
+      : []
+  )
+)
 
 export type RaceCardImageSource = {
   id?: string
@@ -203,7 +243,11 @@ export function raceCardImage(
     ? null
     : matchingOverride(source, overrides ?? RACE_SERIES_IMAGE_OVERRIDES)
   const credited =
-    override && src === usableImage(override.imageUrl) ? override : null
+    override && src === usableImage(override.imageUrl)
+      ? override
+      : src && !usableImage(source.raceImageUrl)
+        ? (CIRCUIT_IMAGE_CREDITS.get(src) ?? null)
+        : null
   const circuitName = clean(source.circuit?.name)
   const series = clean(source.series?.short_name)
   const country = clean(source.country) || clean(source.circuit?.country)

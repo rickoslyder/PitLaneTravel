@@ -28,14 +28,12 @@ describe("races page metadata", () => {
     expect(metadata.openGraph?.title).toBe(racesPageTitle)
   })
 
-  it("keeps one calendar h1 and demotes the second heading", () => {
+  it("keeps one calendar heading", () => {
     const hero = readSource("components/races/HeroSection.tsx")
     const racesPage = readSource("components/races/RacesPage.tsx")
     expect(hero).toMatch(/<h1[^>]*>\s*Motorsport Race Calendar\s*<\/h1>/)
-    expect(racesPage).toMatch(
-      /<h2 className="mb-6 text-center text-2xl font-bold">Race Calendar<\/h2>/
-    )
-    expect(racesPage).not.toMatch(/<h1[^>]*>Race Calendar<\/h1>/)
+    expect(hero).toMatch(/<h2 className="sr-only">Races<\/h2>/)
+    expect(racesPage).not.toMatch(/Race Calendar/)
   })
 
   it("renders the calendar in the same response as the h1", () => {

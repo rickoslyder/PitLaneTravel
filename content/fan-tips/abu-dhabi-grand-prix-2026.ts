@@ -4,6 +4,7 @@ export const abuDhabiGrandPrix2026FanTips: FanTipsBox = {
   raceSlug: "abu-dhabi-grand-prix-2026-f1-2026",
   heading: "What fans wish they'd known: Abu Dhabi Grand Prix",
   calendarVerifiedOn: "2026-11-11",
+  reportsNote: "These reports are from the 2024 and 2025 races.",
   status: [
     "The 2026 Abu Dhabi Grand Prix was held on Sunday 6 December 2026. The 2027 race is scheduled for 10–12 December 2027; check ",
     {
@@ -37,7 +38,10 @@ export const abuDhabiGrandPrix2026FanTips: FanTipsBox = {
     {
       id: "what-you-can-bring",
       title: "What you can bring",
-      edition: "(abudhabigp.com 2026 FAQ)",
+      source: {
+        label: "abudhabigp.com 2026 FAQ",
+        href: "https://www.abudhabigp.com/en/faq"
+      },
       bullets: [
         "No outside food or drink (baby food excepted). Refillable water containers allowed (2026 FAQ); other bottles, cans and flasks aren't. [17]",
         "No large backpacks, coolers or anything that won't fit under your seat. There's no cloakroom at the circuit (Jan 2025 terms). [17][18]",

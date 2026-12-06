@@ -1,17 +1,24 @@
 "use server"
 
+import { PageIntro } from "@/components/design/page-intro"
 import "@/styles/prose.css"
+
+import { EmailLink } from "@/components/email-link"
 
 export default async function CancellationPage() {
   return (
-    <div className="container mx-auto px-4 py-20">
-      <div className="prose prose-gray dark:prose-invert mx-auto max-w-4xl">
-        <h1>Cancellation Policy</h1>
-        <p className="lead">
-          This policy explains how cancellations are handled for bookings made
-          through PitLane Travel's F1 planning platform.
-        </p>
-
+    <div className="max-w-measure px-gutter py-section mx-auto w-full">
+      <PageIntro
+        className="py-0"
+        title="Cancellation Policy"
+        lede={
+          <>
+            This policy explains how cancellations are handled for bookings made
+            through PitLane Travel's F1 planning platform.
+          </>
+        }
+      />
+      <div className="prose prose-gray dark:prose-invert mt-8 max-w-none">
         <div className="rounded-lg border-l-4 border-yellow-500 bg-yellow-50 p-4 text-yellow-800 dark:bg-yellow-900/30 dark:text-yellow-200">
           <p className="font-semibold">Important Notice:</p>
           <p>
@@ -88,10 +95,7 @@ export default async function CancellationPage() {
         <p>
           For platform-related questions about cancellations:
           <br />
-          Email:{" "}
-          <a href="mailto:support@pitlanetravel.com">
-            support@pitlanetravel.com
-          </a>
+          Email: <EmailLink email="support@pitlanetravel.com" />
           <br />
           For specific booking cancellations, please contact your service
           provider directly.

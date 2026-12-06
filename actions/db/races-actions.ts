@@ -8,7 +8,9 @@ import { and, eq, gte, lte, ne, sql } from "drizzle-orm"
 import { InsertRace, SelectRace } from "@/db/schema/races-schema"
 import { AuthError, requireAdmin } from "@/lib/auth"
 import type { CircuitRaceCandidate } from "@/lib/circuit-race-links"
+import { sanitizeCircuitLocations } from "@/lib/circuit-location-sanitize"
 import { deriveRaceStatus } from "@/lib/race-status"
+import { describeRaceUniqueViolation } from "@/lib/race-unique-violation"
 import type { RaceStatusValue } from "@/services/providers/types"
 
 const UUID_RE =
@@ -18,17 +20,6 @@ function isUuid(value: string): boolean {
   return UUID_RE.test(value)
 }
 
-/** Postgres unique-violation error code. */
-const PG_UNIQUE_VIOLATION = "23505"
-
-function isUniqueViolation(error: unknown): boolean {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    (error as { code?: string }).code === PG_UNIQUE_VIOLATION
-  )
-}
 
 function presentSeries(
   series: {
@@ -85,6 +76,8 @@ export async function getRacesAction(filters?: {
   endDate?: string
   /** Series slug, e.g. "f1", "motogp". Omit for all series. */
   series?: string
+  /** One circuit's races, across every series. */
+  circuitId?: string
   /** Exclude races with status "cancelled" (e.g. for "upcoming" surfaces). */
   excludeCancelled?: boolean
 }): Promise<ActionState<RaceWithCircuitAndSeries[]>> {
@@ -144,6 +137,9 @@ export async function getRacesAction(filters?: {
         and(
           filters?.year ? eq(racesTable.season, filters.year) : undefined,
           filters?.series ? eq(seriesTable.slug, filters.series) : undefined,
+          filters?.circuitId
+            ? eq(racesTable.circuitId, filters.circuitId)
+            : undefined,
           filters?.startDate
             ? gte(racesTable.date, new Date(filters.startDate))
             : undefined,
@@ -230,7 +226,9 @@ export async function getRacesAction(filters?: {
           updated_at: race.circuit.updated_at.toISOString(),
           website_url: race.circuit.website_url,
           track_map_url: race.circuit.track_map_url,
-          locations: locationsByCircuitId[race.circuit.id] || []
+          locations: sanitizeCircuitLocations(
+            locationsByCircuitId[race.circuit.id] || []
+          )
         } : null,
         supporting_series: seriesByRaceId[race.id] || []
       }))
@@ -434,11 +432,12 @@ export async function createRaceAction(
     if (error instanceof AuthError) {
       return { isSuccess: false, message: error.message }
     }
-    if (isUniqueViolation(error)) {
-      return {
-        isSuccess: false,
-        message: `Round ${data.round} is already taken by another race in this series and season. Cancelled races keep their slot — give this race a different round.`
-      }
+    const conflict = describeRaceUniqueViolation(error, {
+      operation: "create",
+      round: data.round
+    })
+    if (conflict) {
+      return { isSuccess: false, message: conflict }
     }
     console.error("Error creating race:", error)
     return { isSuccess: false, message: "Failed to create race" }
@@ -482,12 +481,12 @@ export async function updateRaceAction(
     if (error instanceof AuthError) {
       return { isSuccess: false, message: error.message }
     }
-    if (isUniqueViolation(error)) {
-      return {
-        isSuccess: false,
-        message:
-          "That round is already taken by an active race in this series and season. Un-cancelling a race requires giving it a round that isn't already in use."
-      }
+    const conflict = describeRaceUniqueViolation(error, {
+      operation: "update",
+      round: data.round
+    })
+    if (conflict) {
+      return { isSuccess: false, message: conflict }
     }
     console.error("Error updating race:", error)
     return { isSuccess: false, message: "Failed to update race" }

@@ -92,10 +92,13 @@ describe("race hero fallback contrast", () => {
     expect(hero).not.toContain("fallback={cardImage.fallback}")
     expect(hero).toContain("raceHasFinished")
     expect(notice).toContain("This race has finished.")
-    expect(notice).toContain("See upcoming {seriesName} races.")
-    expect(page).toContain("index: false")
-    expect(page).toContain("follow: true")
-    expect(sitemap).toContain("isSitemapIndexableRace")
-    expect(sitemapRoutes).toContain("raceHasFinished")
+    expect(notice).toContain("See the next edition, the ${next.name}")
+    expect(notice).toContain("circuitGuideLinkLabel(hub.name)")
+    expect(notice).toContain(
+      "See upcoming ${finishedSeriesLabel(series) || calendar.name} races"
+    )
+    expect(page).not.toContain("index: false")
+    expect(sitemap).toContain("sitemapRaceDetailEntries")
+    expect(sitemapRoutes).not.toContain("raceHasFinished")
   })
 })

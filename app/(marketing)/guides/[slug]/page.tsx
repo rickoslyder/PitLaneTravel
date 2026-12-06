@@ -3,11 +3,19 @@ import { GuideMarkdown } from "@/components/guides/guide-markdown"
 import { GuideWithFigures } from "@/components/guides/guide-with-figures"
 import { YasMarinaLocator } from "@/components/maps/yas-marina-locator"
 import { PlanByFanType } from "@/components/guides/plan-by-fan-type"
+import { motogpWecFormulaETicketSaleFaq } from "@/data/guides/2027-ticket-on-sale-dates-motogp-wec-formula-e-faq"
+import { leMans2027FirstTimerFaq } from "@/data/guides/24-hours-of-le-mans-2027-first-timer-guide-faq"
 import { abuDhabiGrandPrixTravelGuideFaq } from "@/data/guides/abu-dhabi-grand-prix-travel-guide-faq"
 import { azerbaijanGp2027Faq } from "@/data/guides/azerbaijan-grand-prix-2027-faq"
 import { f1TicketSaleFaq } from "@/data/guides/f1-2027-ticket-on-sale-faq"
 import { f1TicketSales2027 } from "@/data/guides/f1-2027-ticket-sales"
+import { f1HospitalityVsGrandstand2027Faq } from "@/data/guides/f1-hospitality-vs-grandstand-2027-faq"
+import { f1RaceTripCost2027Faq } from "@/data/guides/f1-race-trip-cost-2027-faq"
+import { f1TicketsAfterYouBuyFaq } from "@/data/guides/f1-tickets-after-you-buy-refunds-transfers-resale-faq"
+import { f1WhichDayToGoFaq } from "@/data/guides/f1-which-day-to-go-faq"
+import { motogp2027FirstTimerFaq } from "@/data/guides/motogp-2027-first-timer-guide-faq"
 import { wecLaunchWeekFaq } from "@/data/guides/wec-2027-launch-week-faq"
+import { whereToStayF1RaceWeekendFaq } from "@/data/guides/where-to-stay-f1-race-weekend-faq"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -28,6 +36,7 @@ import {
   raceLinkLabel,
   serializeJsonLd
 } from "@/lib/guides"
+import { shortPageLabel } from "@/lib/guide-table-scroll"
 import { DEFAULT_OG_IMAGE_URL, pageSeo } from "@/lib/site-metadata"
 import type { Metadata } from "next"
 import type { ReactNode } from "react"
@@ -47,7 +56,15 @@ const STAY_INTRO =
 
 const NEW_GUIDE_SLUGS = new Set([
   "wec-2027-launch-week",
-  "azerbaijan-grand-prix-2027-tickets-travel"
+  "azerbaijan-grand-prix-2027-tickets-travel",
+  "2027-ticket-on-sale-dates-motogp-wec-formula-e",
+  "where-to-stay-f1-race-weekend",
+  "f1-which-day-to-go",
+  "f1-race-trip-cost-2027",
+  "f1-tickets-after-you-buy-refunds-transfers-resale",
+  "motogp-2027-first-timer-guide",
+  "24-hours-of-le-mans-2027-first-timer-guide",
+  "f1-hospitality-vs-grandstand-2027"
 ])
 
 function faqJsonLdForNewGuide(slug: string) {
@@ -58,6 +75,30 @@ function faqJsonLdForNewGuide(slug: string) {
   if (slug === "azerbaijan-grand-prix-2027-tickets-travel") {
     return azerbaijanGp2027Faq
   }
+  if (slug === "2027-ticket-on-sale-dates-motogp-wec-formula-e") {
+    return motogpWecFormulaETicketSaleFaq
+  }
+  if (slug === "where-to-stay-f1-race-weekend") {
+    return whereToStayF1RaceWeekendFaq
+  }
+  if (slug === "f1-which-day-to-go") {
+    return f1WhichDayToGoFaq
+  }
+  if (slug === "f1-race-trip-cost-2027") {
+    return f1RaceTripCost2027Faq
+  }
+  if (slug === "f1-tickets-after-you-buy-refunds-transfers-resale") {
+    return f1TicketsAfterYouBuyFaq
+  }
+  if (slug === "motogp-2027-first-timer-guide") {
+    return motogp2027FirstTimerFaq
+  }
+  if (slug === "24-hours-of-le-mans-2027-first-timer-guide") {
+    return leMans2027FirstTimerFaq
+  }
+  if (slug === "f1-hospitality-vs-grandstand-2027") {
+    return f1HospitalityVsGrandstand2027Faq
+  }
   return null
 }
 
@@ -67,7 +108,46 @@ function bodyWithoutHeadline(body: string, headline: string): string {
   return body.slice(prefix.length).replace(/^\n+/, "")
 }
 
-function renderGuideChunk(source: string, slug: string): ReactNode {
+function scrollLabelFor(slug: string): string | undefined {
+  if (slug === "wec-2027-launch-week") {
+    return "World Endurance Championship 2027 launch week"
+  }
+  if (slug === "two-races-one-trip-2027") {
+    return "Two races in one trip"
+  }
+  if (slug === "which-race-first-2027") {
+    return "Which race to go to first"
+  }
+  if (slug === "f1-hospitality-vs-grandstand-2027") {
+    return "F1 hospitality vs a grandstand seat"
+  }
+  if (slug === "f1-race-trip-cost-2027") {
+    return "F1 race trip cost"
+  }
+  if (slug === "f1-which-day-to-go") {
+    return "Which day to go to an F1 Grand Prix"
+  }
+  if (slug === "motogp-2027-first-timer-guide") {
+    return "MotoGP 2027 for first-timers"
+  }
+  return undefined
+}
+
+const STAY_HEADING_TEXT = STAY_HEADING.replace(/^##\s+/, "")
+
+function pageLabelFor(slug: string, fallback?: string): string | undefined {
+  return (
+    scrollLabelFor(slug) ?? (fallback ? shortPageLabel(fallback) : undefined)
+  )
+}
+
+function renderGuideChunk(
+  source: string,
+  slug: string,
+  sectionTitle?: string,
+  pageLabel?: string
+): ReactNode {
+  const scrollLabel = pageLabelFor(slug, pageLabel)
   if (slug === ABU_DHABI_GUIDE) {
     const headingAt = source.indexOf(STAY_HEADING)
     const introAt = source.indexOf(STAY_INTRO)
@@ -75,9 +155,18 @@ function renderGuideChunk(source: string, slug: string): ReactNode {
       const cut = introAt + STAY_INTRO.length
       return (
         <>
-          <GuideMarkdown source={source.slice(0, cut)} />
+          <GuideMarkdown
+            source={source.slice(0, cut)}
+            scrollLabel={scrollLabel}
+            sectionTitle={sectionTitle}
+          />
           <YasMarinaLocator kind="stay-zones" />
-          {renderGuideChunk(source.slice(cut), slug)}
+          {renderGuideChunk(
+            source.slice(cut),
+            slug,
+            STAY_HEADING_TEXT,
+            pageLabel
+          )}
         </>
       )
     }
@@ -89,13 +178,24 @@ function renderGuideChunk(source: string, slug: string): ReactNode {
     const [before, after] = source.split(TICKET_SALE_TABLE)
     return (
       <>
-        <GuideMarkdown source={before} />
+        <GuideMarkdown source={before} scrollLabel={scrollLabel} />
         <F1TicketSaleTable rows={f1TicketSales2027} />
-        {after ? renderGuideChunk(after, slug) : null}
+        {after ? renderGuideChunk(after, slug, sectionTitle, pageLabel) : null}
       </>
     )
   }
-  return <GuideMarkdown source={source} />
+  return (
+    <GuideMarkdown
+      source={source}
+      fitWideTables={
+        slug === "2027-ticket-on-sale-dates-motogp-wec-formula-e" ||
+        slug === "wec-2027-launch-week"
+      }
+      scrollWideTables={slug === "wec-2027-launch-week"}
+      scrollLabel={scrollLabel}
+      sectionTitle={sectionTitle}
+    />
+  )
 }
 
 function GuideBody({
@@ -112,7 +212,9 @@ function GuideBody({
     <GuideWithFigures
       routeKey={slug}
       source={source}
-      renderMarkdown={markdown => renderGuideChunk(markdown, slug)}
+      renderMarkdown={(markdown, _answerFirst, sectionTitle) =>
+        renderGuideChunk(markdown, slug, sectionTitle, headline)
+      }
     />
   )
 }
@@ -176,7 +278,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
 
   const faqJsonLd = faqJsonLdForNewGuide(guide.slug)
   const article = (
-    <article className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
+    <article className="max-w-reading px-gutter mx-auto w-full py-12 sm:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -226,7 +328,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
         </BreadcrumbList>
       </Breadcrumb>
 
-      <h1 className="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">
+      <h1 className="text-h1 text-foreground mt-6 font-bold">
         {guide.headline}
       </h1>
       <p className="text-muted-foreground mt-3 text-sm">
@@ -260,7 +362,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
 
       {guide.relatedRaces.length > 0 && (
         <aside className="mt-12 border-t pt-8">
-          <h2 className="text-lg font-semibold">Race pages</h2>
+          <h3 className="text-h3 font-semibold">Race pages</h3>
           <ul className="mt-4 space-y-2">
             {guide.relatedRaces.map(raceSlug => (
               <li key={raceSlug}>

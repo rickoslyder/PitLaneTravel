@@ -5,21 +5,13 @@ import type { GrandstandFanLine } from "@/content/grandstand-fan-notes"
 import { SelectGrandstand } from "@/db/schema/grandstands-schema"
 import {
   GRANDSTAND_CARD_BEST_FOR_LABEL,
-  GRANDSTAND_PRICE_LEGEND,
   formatBestFor,
   formatCoverSun,
   formatPriceTier,
   formatViewRating
 } from "@/lib/grandstand-copy"
 import { Check, X } from "lucide-react"
-
-export function GrandstandPriceLegend() {
-  return (
-    <p className="bg-muted/40 text-muted-foreground max-w-3xl rounded-md border px-3 py-2 text-sm">
-      {GRANDSTAND_PRICE_LEGEND}
-    </p>
-  )
-}
+import { withMiles } from "@/lib/format-distance"
 
 function Fact({
   label,
@@ -36,11 +28,11 @@ function Fact({
     <>
       <dt
         data-fact={fact}
-        className="text-muted-foreground text-[0.6875rem] font-medium uppercase tracking-[0.08em]"
+        className="text-muted-foreground text-small font-medium"
       >
         {label}
       </dt>
-      <dd className="text-foreground min-w-0 text-sm font-medium leading-snug">
+      <dd className="text-foreground text-small min-w-0 font-medium">
         {value ? <span aria-label={valueLabel}>{value}</span> : "—"}
       </dd>
     </>
@@ -63,20 +55,24 @@ export function GrandstandCard({
   const view = formatViewRating(grandstand.viewRating)
   const priceTier = formatPriceTier(grandstand.priceTier)
   const photo = standPhoto(grandstand.imageUrl)
+  // Stand copy is prose, so any distance in it gets miles in words.
   const views = (grandstand.viewsOf ?? [])
-    .map(viewOf => viewOf.trim())
+    .map(viewOf => withMiles(viewOf.trim(), "long"))
     .filter(Boolean)
-  const pros = grandstand.pros ?? []
-  const cons = grandstand.cons ?? []
+  const pros = (grandstand.pros ?? []).map(pro => withMiles(pro, "long"))
+  const cons = (grandstand.cons ?? []).map(con => withMiles(con, "long"))
+  const description = grandstand.description
+    ? withMiles(grandstand.description, "long")
+    : null
 
   return (
     <Card
       data-grandstand-card={grandstand.slug}
       data-grandstand-name={grandstand.name}
-      className="flex h-full flex-col overflow-hidden"
+      className="overflow-hidden"
     >
-      <div className="flex flex-1 flex-col gap-4 p-5">
-        <h3 className="text-foreground text-lg font-semibold leading-snug tracking-tight">
+      <div className="flex flex-col gap-4 p-4 sm:p-6">
+        <h3 className="text-foreground text-h3 font-semibold">
           {grandstand.name}
         </h3>
 
@@ -113,38 +109,36 @@ export function GrandstandCard({
               src={photo}
               alt={grandstand.name}
               fill
-              sizes="(max-width: 768px) 100vw, 24rem"
+              sizes="(max-width: 768px) 100vw, 42rem"
               className="object-cover"
             />
           </div>
         ) : null}
 
-        {grandstand.description ? (
-          <p className="text-foreground text-sm leading-relaxed">
-            {grandstand.description}
-          </p>
+        {description ? (
+          <p className="text-foreground text-base">{description}</p>
         ) : null}
 
         {views.length > 0 ? (
-          <p className="text-muted-foreground text-sm leading-relaxed">
+          <p className="text-muted-foreground text-base">
             <span className="text-foreground font-medium">Looks onto </span>
             {views.join(", ")}
           </p>
         ) : null}
 
         {pros.length > 0 || cons.length > 0 ? (
-          <div className="grid grid-cols-2 gap-4 border-t pt-4 text-sm">
+          <div className="grid gap-4 border-t pt-4 text-base sm:grid-cols-2">
             <div className="min-w-0">
               {pros.length > 0 ? (
                 <>
-                  <p className="text-muted-foreground text-[0.6875rem] font-medium uppercase tracking-[0.08em]">
+                  <p className="text-muted-foreground text-small font-medium">
                     Pros
                   </p>
                   <ul className="mt-2 space-y-1.5">
                     {pros.map(pro => (
                       <li key={pro} className="flex items-start gap-1.5">
                         <Check
-                          className="mt-0.5 size-3.5 shrink-0 text-green-700"
+                          className="text-success mt-0.5 size-3.5 shrink-0"
                           aria-hidden="true"
                         />
                         <span>{pro}</span>
@@ -157,14 +151,14 @@ export function GrandstandCard({
             <div className="min-w-0">
               {cons.length > 0 ? (
                 <>
-                  <p className="text-muted-foreground text-[0.6875rem] font-medium uppercase tracking-[0.08em]">
+                  <p className="text-muted-foreground text-small font-medium">
                     Cons
                   </p>
                   <ul className="mt-2 space-y-1.5">
                     {cons.map(con => (
                       <li key={con} className="flex items-start gap-1.5">
                         <X
-                          className="mt-0.5 size-3.5 shrink-0 text-[#991b1b]"
+                          className="text-destructive mt-0.5 size-3.5 shrink-0"
                           aria-hidden="true"
                         />
                         <span>{con}</span>

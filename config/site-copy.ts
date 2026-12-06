@@ -93,7 +93,8 @@ const featureCards = (live: boolean): CopyCard[] => [
       }
     : {
         title: "Buy tickets safely",
-        description: "Official sellers versus resale, and how to tell them apart."
+        description:
+          "Official sellers versus resale, and how to tell them apart."
       },
   {
     title: "Getting there and back",
@@ -225,7 +226,8 @@ export function siteCopy(live: boolean): SiteCopy {
         {
           title: "See your seat before you buy",
           description: "The view, the shade and what each stand looks onto.",
-          details: "Every line is dated and sourced, so you know how current it is."
+          details:
+            "Every line is dated and sourced, so you know how current it is."
         },
         live
           ? {
@@ -284,12 +286,11 @@ export function siteCopy(live: boolean): SiteCopy {
       },
       {
         question: "How do I contact someone?",
-        answer: "Use the contact form and tell us which race you're asking about."
+        answer:
+          "Use the contact form and tell us which race you're asking about."
       }
     ],
-    faqTravelCategory: live
-      ? "Packages, VIP, flights and hotels"
-      : "Tickets, flights and hotels",
+    faqTravelCategory: live ? "Packages, VIP and travel" : "Tickets and travel",
     faqTravel: [
       ...(live
         ? [
@@ -326,10 +327,10 @@ export function siteCopy(live: boolean): SiteCopy {
         href: "/races/compare"
       },
       {
-        title: "Hotels",
+        title: "Circuits",
         description:
-          "Find somewhere to stay in the circuit's town or city. Check the distance to the track and book refundable where you can.",
-        href: "/hotels"
+          "Travel guides for each circuit: getting there, where to sit and what to know before you go.",
+        href: "/circuits"
       },
       ...(live
         ? [
@@ -343,8 +344,8 @@ export function siteCopy(live: boolean): SiteCopy {
         : [])
     ],
     helpFaqsDescription: live
-      ? "Tickets, packages, VIP, flights and hotels, answered."
-      : "Tickets, seats, flights and hotels, answered.",
+      ? "Tickets, packages, VIP and travel, answered."
+      : "Tickets, seats and travel, answered.",
     helpContactDescription: "Questions about a race? Send us a message.",
     helpAboutDescription: "Who we are and what we do.",
     helpTermsDescription: live
@@ -358,11 +359,11 @@ export function siteCopy(live: boolean): SiteCopy {
     grandstandLede: live
       ? "Choose your seat before you buy. Compare the view, the shade, the price and what each stand looks onto, then get tickets for that stand or, at F1 and MotoGP races, a package."
       : "Choose your seat before you buy. Compare the view, the shade, the price and what each stand looks onto, then get tickets for that stand.",
-    packagesTitle: "Race Packages | PitLane Travel",
+    packagesTitle: "Official F1 Packages 2027 | PitLane Travel",
     packagesDescription:
-      "Race packages for F1 and MotoGP are on the way. Find your race and get tickets in the meantime.",
-    packagesHeading: "Race packages",
+      "Official 2027 Formula 1 travel packages for every race, from F1 Experiences, the circuits and the official F1 store, with each seller's from-price.",
+    packagesHeading: "Official F1 packages for 2027",
     packagesLede:
-      "Race packages for F1 and MotoGP are on the way. In the meantime, find your race and get tickets."
+      "Travel packages for every 2027 Formula 1 race, sold by F1 Experiences, the circuits themselves and the official F1 store."
   }
 }

@@ -40,7 +40,10 @@ test.describe("production smoke", () => {
     expect(response!.ok(), "/races should be HTTP success").toBeTruthy()
 
     await expect(
-      page.getByRole("heading", { name: "Race Calendar", exact: true })
+      page.getByRole("heading", {
+        name: "Motorsport Race Calendar",
+        exact: true
+      })
     ).toBeVisible()
     await expect(
       page.getByRole("heading", { name: E2E_RACE_NAME, exact: true })
@@ -57,7 +60,7 @@ test.describe("production smoke", () => {
     await expect(
       page.getByRole("heading", { name: E2E_RACE_NAME, exact: true })
     ).toBeVisible()
-    await expect(page.getByText("E2E Fixture City")).toBeVisible()
+    await expect(page.getByText("E2E Fixture City").first()).toBeVisible()
   })
 
   test("race page does not scroll sideways at 375 or 768", async ({ page }) => {
@@ -109,8 +112,13 @@ test.describe("production smoke", () => {
 
     const guidePath = `/races/${E2E_RACE_SLUG}`
     const ticketsPath = `${guidePath}?tab=tickets`
-    const response = await page.goto("/circuits/synthetic-e2e-circuit/grandstands")
-    expect(response?.ok(), "seeded grandstands should be HTTP success").toBeTruthy()
+    const response = await page.goto(
+      "/circuits/synthetic-e2e-circuit/grandstands"
+    )
+    expect(
+      response?.ok(),
+      "seeded grandstands should be HTTP success"
+    ).toBeTruthy()
 
     const tickets = page.getByRole("link", {
       name: "Tickets for this race",
@@ -124,7 +132,9 @@ test.describe("production smoke", () => {
     await expect(tickets).toHaveAttribute("href", ticketsPath)
     await expect(guide).toBeVisible()
     await expect(guide).toHaveAttribute("href", guidePath)
-    await expect(page.getByText("PitLane Travel does not sell tickets.")).toBeVisible()
+    await expect(
+      page.getByText("PitLane Travel does not sell tickets.")
+    ).toBeVisible()
 
     await tickets.click()
     await expect(page).toHaveURL(
@@ -137,7 +147,10 @@ test.describe("production smoke", () => {
     expect(outboundHops).toEqual([])
 
     const quiet = await page.goto("/circuits/yas-marina-circuit/grandstands")
-    expect(quiet?.ok(), "Yas Marina grandstands should be HTTP success").toBeTruthy()
+    expect(
+      quiet?.ok(),
+      "Yas Marina grandstands should be HTTP success"
+    ).toBeTruthy()
     await expect(
       page.getByRole("heading", {
         name: "Best grandstands at Yas Marina Circuit",
@@ -147,7 +160,9 @@ test.describe("production smoke", () => {
     await expect(
       page.getByRole("link", { name: "Tickets for this race", exact: true })
     ).toHaveCount(0)
-    await expect(page.getByRole("link", { name: /^Part of the / })).toHaveCount(0)
+    await expect(page.getByRole("link", { name: /^Part of the / })).toHaveCount(
+      0
+    )
     expect(outboundHops).toEqual([])
   })
 
@@ -164,7 +179,9 @@ test.describe("production smoke", () => {
     await expect(where).toContainText(E2E_CIRCUIT_NAME)
 
     await where.click()
-    await expect(page).toHaveURL(/\/circuits\/synthetic-e2e-circuit\/grandstands$/)
+    await expect(page).toHaveURL(
+      /\/circuits\/synthetic-e2e-circuit\/grandstands$/
+    )
     await expect(
       page.getByRole("heading", {
         name: `Best grandstands at ${E2E_CIRCUIT_NAME}`,
@@ -177,14 +194,21 @@ test.describe("production smoke", () => {
     await expect(
       page.getByRole("heading", { name: E2E_IMAGELESS_RACE_NAME, exact: true })
     ).toBeVisible()
-    await expect(page.getByRole("link", { name: /^Where to sit/ })).toHaveCount(0)
+    await expect(page.getByRole("link", { name: /^Where to sit/ })).toHaveCount(
+      0
+    )
 
     const otherSeries = await page.goto(`/races/${E2E_RACE_IN_PROGRESS_SLUG}`)
     expect(otherSeries?.ok()).toBeTruthy()
     await expect(
-      page.getByRole("heading", { name: E2E_RACE_IN_PROGRESS_NAME, exact: true })
+      page.getByRole("heading", {
+        name: E2E_RACE_IN_PROGRESS_NAME,
+        exact: true
+      })
     ).toBeVisible()
-    await expect(page.getByRole("link", { name: /^Where to sit/ })).toHaveCount(0)
+    await expect(page.getByRole("link", { name: /^Where to sit/ })).toHaveCount(
+      0
+    )
   })
 
   test("race compare is served and can pick the seeded race", async ({
@@ -243,7 +267,7 @@ test.describe("production smoke", () => {
     ).toBeVisible()
     await expect(
       page.getByRole("link", {
-        name: "WEC 2027 Launch Week (10–16 Nov): Which Round to Book",
+        name: "WEC 2027 Tickets: Which Round to Book",
         exact: true
       })
     ).toBeVisible()
@@ -297,10 +321,10 @@ test.describe("production smoke", () => {
     const cases = [
       {
         path: "/guides/wec-2027-launch-week",
-        heading: "WEC 2027 Launch Week: which round to book, and what it costs",
+        heading: "WEC 2027 tickets: which round to book, and what it cost",
         disclosure:
           "This page has two affiliate links: Airalo (eSIMs) and Omio (trains and buses).",
-        faq: "When is WEC Launch Week 2026?",
+        faq: "When was WEC Launch Week 2026?",
         omio: true,
         faqCount: 5
       },
@@ -413,7 +437,7 @@ test.describe("production smoke", () => {
     }
   })
 
-  test("sitemap lists /packages and /cancellation, and drops finished races", async ({
+  test("sitemap lists /cancellation, /packages, and finished races, and leaves out /races/compare", async ({
     request
   }) => {
     // The production build runs before this fixture inserts races. A sitemap
@@ -424,10 +448,11 @@ test.describe("production smoke", () => {
 
     expect(xml).toContain("https://www.pitlanetravel.com/cancellation")
     expect(xml).toContain("https://www.pitlanetravel.com/packages")
+    expect(xml).not.toContain("https://www.pitlanetravel.com/races/compare")
     expect(xml).toContain(
       `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
     )
-    expect(xml).not.toContain(
+    expect(xml).toContain(
       `https://www.pitlanetravel.com/races/${E2E_RACE_COMPLETED_SLUG}`
     )
     expect(xml).not.toContain(
@@ -438,7 +463,7 @@ test.describe("production smoke", () => {
   test("home, races, a race, and a guide publish canonical, og:image, and JSON-LD", async ({
     page
   }) => {
-    const ogImage = "https://www.pitlanetravel.com/images/home-hero.jpg"
+    const ogImage = "https://www.pitlanetravel.com/images/og-default.jpg"
 
     async function expectShareMetadata(canonical: string) {
       await expect(page.locator('link[rel="canonical"]')).toHaveCount(1)
@@ -479,8 +504,8 @@ test.describe("production smoke", () => {
     await expectShareMetadata(
       `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
     )
-    await page.getByRole("tab", { name: "Schedule" }).click()
-    await expect(page).toHaveURL(/[?&]tab=schedule(?:&|$)/)
+    await page.getByRole("tab", { name: "Tickets" }).click()
+    await expect(page).toHaveURL(/[?&]tab=tickets(?:&|$)/)
     await expectShareMetadata(
       `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
     )
@@ -502,6 +527,35 @@ test.describe("production smoke", () => {
       "https://www.pitlanetravel.com/guides/which-race-first-2027"
     )
     expect(await jsonLdTypes()).toContain("Article")
+  })
+
+  test("hides empty schedule, itinerary and reviews tabs and falls back from a hidden tab link", async ({
+    page
+  }) => {
+    const response = await page.goto(`/races/${E2E_RACE_SLUG}?tab=schedule`)
+    expect(response?.ok()).toBeTruthy()
+    await expect(
+      page.getByRole("heading", { name: E2E_RACE_NAME, exact: true })
+    ).toBeVisible()
+
+    await expect(page.getByRole("tab", { name: "Information" })).toBeVisible()
+    await expect(page.getByRole("tab", { name: "Tickets" })).toBeVisible()
+    await expect(page.getByRole("tab", { name: "Travel" })).toBeVisible()
+    await expect(page.getByRole("tab", { name: "Schedule" })).toHaveCount(0)
+    await expect(page.getByRole("tab", { name: "Reviews" })).toHaveCount(0)
+    await expect(page.getByRole("tab", { name: "Itinerary" })).toHaveCount(0)
+
+    await expect(page).toHaveURL(/[?&]tab=info(?:&|$)/)
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1)
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
+    )
+    await expect(
+      page.getByText("Thursday session — check organizer")
+    ).toHaveCount(0)
+    await expect(page.getByText(/Based on 0 reviews/)).toHaveCount(0)
+    await expect(page.getByText("Karting Experience")).toHaveCount(0)
   })
 
   test("imageless race cards render the designed fallback, not placeholder.jpg", async ({
@@ -570,7 +624,17 @@ async function assertImagelessRaceCard(page: Page): Promise<void> {
   const fallback = card.locator("[data-race-image-fallback]")
   await expect(fallback).toBeVisible()
   await expect(fallback).toContainText(E2E_IMAGELESS_CIRCUIT_NAME)
-  await expect(fallback).toContainText("FE")
+  // Listing cards lay their own series badge over the fallback, so there
+  // the fallback names the series only in its accessible label. Home cards
+  // have no badge, so the fallback shows the series chip itself.
+  const overlay = card.locator(".race-listing-badges-overlay")
+  if ((await overlay.count()) > 0) {
+    await expect(overlay).toContainText("FE")
+    await expect(fallback).toHaveAttribute("aria-label", /^FE /)
+    await expect(fallback).not.toContainText("FE")
+  } else {
+    await expect(fallback).toContainText("FE")
+  }
   await expect(fallback.locator("[data-country-flag]")).toHaveText("🇵🇹")
   await expect(card.locator("img")).toHaveCount(0)
 }
@@ -661,3 +725,41 @@ async function assertPageOmitsPlaceholderPhoto(
   const html = await page.content()
   expect(html, label).not.toContain("placeholder.jpg")
 }
+
+test("/races in dark mode computes every dark brand token, before and after the full sheet loads", async ({
+  page
+}) => {
+  await page.addInitScript(() => {
+    try {
+      window.localStorage.setItem("theme", "dark")
+    } catch {
+      // Storage blocked: the test below then fails on the dark class.
+    }
+  })
+  const brandTokens = () =>
+    page.evaluate(() => {
+      const style = getComputedStyle(document.documentElement)
+      return {
+        dark: document.documentElement.classList.contains("dark"),
+        brand: style.getPropertyValue("--brand").trim().toLowerCase(),
+        brandText: style.getPropertyValue("--brand-text").trim().toLowerCase(),
+        brandTint: style.getPropertyValue("--brand-tint").trim().toLowerCase()
+      }
+    })
+  const response = await page.goto("/races", { waitUntil: "domcontentloaded" })
+  expect(response?.ok()).toBeTruthy()
+  await expect(page.locator("html")).toHaveClass(/\bdark\b/)
+  expect(await brandTokens()).toEqual({
+    dark: true,
+    brand: "#d9a273",
+    brandText: "#d9a273",
+    brandTint: "#2a2622"
+  })
+  await page.waitForLoadState("networkidle")
+  expect(await brandTokens()).toEqual({
+    dark: true,
+    brand: "#d9a273",
+    brandText: "#d9a273",
+    brandTint: "#2a2622"
+  })
+})

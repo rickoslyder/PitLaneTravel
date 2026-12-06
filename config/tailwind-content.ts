@@ -47,25 +47,10 @@ export const adminOnlyModules = [
 
 /**
  * No production importer. Scanning them only adds utilities to the
- * public sheet. FlightSearchForm is the only importer of date-picker,
- * and nothing imports FlightSearchForm.
+ * public sheet. Nothing imports date-picker.
  */
 export const unreferencedModules = [
   "./app/components/ui/circuit-select.tsx",
-  "./components/Footer.tsx",
-  "./components/HeroSectionFromV0.tsx",
-  "./components/PerformanceMonitor.tsx",
-  "./components/flight-search.tsx",
-  "./components/magicui/animated-gradient-text.tsx",
-  "./components/magicui/hero-video-dialog.tsx",
-  "./components/races/race-countdown/RaceCountdown.tsx",
-  "./components/races/similar-races/SimilarRaces.tsx",
-  "./components/races/travel/BookingConfirmation.tsx",
-  "./components/races/travel/FlightSearchForm.tsx",
-  "./components/races/travel/PassengerForm.tsx",
-  "./components/races/travel/SeatMap.tsx",
-  "./components/sidebar/team-switcher.tsx",
-  "./components/skeletons/testimonial-section-skeleton.tsx",
   "./components/trip-planner-button.tsx",
   "./components/ui/aspect-ratio.tsx",
   "./components/ui/carousel.tsx",

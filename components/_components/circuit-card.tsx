@@ -7,6 +7,7 @@ import Link from "next/link"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
 import { raceCardImage } from "@/lib/race-series-image"
 import { RaceWithCircuitAndSeries } from "@/types/database"
+import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import "@/styles/prose.css"
@@ -18,12 +19,14 @@ import {
   DialogTitle,
   DialogTrigger
 } from "@/components/ui/dialog"
+import { formatDisplayDates } from "@/lib/brand-format"
 
 interface CircuitCardProps {
   race: RaceWithCircuitAndSeries
+  historyHref?: string | null
 }
 
-export function CircuitCard({ race }: CircuitCardProps) {
+export function CircuitCard({ race, historyHref }: CircuitCardProps) {
   const image = raceCardImage(race)
   return (
     <Card className="overflow-hidden">
@@ -73,8 +76,13 @@ export function CircuitCard({ race }: CircuitCardProps) {
           id={`${race.id}-description`}
           className="prose prose-sm dark:prose-invert mb-4"
         >
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>
-            {race.description || `Experience the thrill of the ${race.name}.`}
+          <ReactMarkdown
+            remarkPlugins={[remarkGfm]}
+            components={demotedMarkdownHeadings}
+          >
+            {race.description
+              ? formatDisplayDates(race.description)
+              : `Experience the thrill of the ${race.name}.`}
           </ReactMarkdown>
         </div>
         <Button asChild className="w-full">
@@ -82,11 +90,11 @@ export function CircuitCard({ race }: CircuitCardProps) {
             Plan Your {race.circuit?.name} Trip
           </Link>
         </Button>
-        <Button asChild className="mt-2 w-full" variant="outline">
-          <Link href={`/races/${race.slug}/history`}>
-            View Full Circuit History
-          </Link>
-        </Button>
+        {historyHref ? (
+          <Button asChild className="mt-2 w-full" variant="outline">
+            <Link href={historyHref}>View Full Circuit History</Link>
+          </Button>
+        ) : null}
       </CardContent>
     </Card>
   )

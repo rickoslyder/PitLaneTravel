@@ -4,8 +4,8 @@ import {
 } from "@/components/races/race-listing-card-view"
 import type { TicketListingState } from "@/components/races/tickets/ticket-availability"
 import {
-  formatRaceCalendarDate,
-  formatRaceCalendarMonth
+  formatRaceCalendarMonth,
+  formatRaceWeekendLabel
 } from "@/lib/race-datetime"
 import { raceCardImage } from "@/lib/race-series-image"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
@@ -61,12 +61,9 @@ export function toListingCardModel(
     location: race.circuit?.location ?? "",
     month: formatRaceCalendarMonth(race.date),
     dateIso: dateIso(race.date),
-    dateLabel: formatRaceCalendarDate(
-      race.date,
-      undefined,
-      race.circuit?.timezone_id
-    ),
+    dateLabel: formatRaceWeekendLabel(race),
     href,
+    slug: race.slug,
     cancelled,
     cancellationReason: race.cancellation_reason ?? null,
     coverage,

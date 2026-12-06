@@ -15,7 +15,7 @@ export function PlanByFanTypeList({
 
   return (
     <nav aria-label="Plan by fan type" className="mt-12 border-t pt-8">
-      <h2 className="text-lg font-semibold">Plan by fan type</h2>
+      <h3 className="text-h3 font-semibold">Plan by fan type</h3>
       {links.length > 0 && (
         <ul className="mt-4 space-y-2">
           {links.map(link => (

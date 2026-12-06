@@ -2,7 +2,10 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import type { SelectGrandstand } from "@/db/schema/grandstands-schema"
-import { GRANDSTAND_METHOD_NOTE } from "@/lib/grandstand-copy"
+import {
+  GRANDSTAND_METHOD_NOTE,
+  GRANDSTAND_PRICE_LEGEND
+} from "@/lib/grandstand-copy"
 import { GrandstandComparison } from "./grandstand-comparison"
 
 function stand(overrides: Partial<SelectGrandstand> = {}): SelectGrandstand {
@@ -40,7 +43,7 @@ function render(grandstands: SelectGrandstand[]): string {
 }
 
 describe("GrandstandComparison table", () => {
-  it("renders a labelled table of the existing facts and a card link", () => {
+  it("renders a labelled table of the existing facts and a section link", () => {
     const html = render([
       stand(),
       stand({
@@ -50,6 +53,7 @@ describe("GrandstandComparison table", () => {
         covered: false,
         sunExposure: "afternoon",
         viewRating: 3,
+        hasBigScreen: false,
         priceTier: "budget",
         bestFor: "Best for first-timers — the opening corner"
       })
@@ -58,13 +62,47 @@ describe("GrandstandComparison table", () => {
     expect(html).toContain("<table")
     expect(html).toContain("<caption")
     expect(html).toContain("Grandstands at Silverstone Circuit")
+    expect(html).toContain("guide-tracker-scroll-frame")
+    expect(html).toContain('aria-label="Grandstands at Silverstone Circuit"')
+    expect(html).toContain('data-overflow="false"')
     expect(html).toContain('scope="col"')
     expect(html).toContain('scope="row"')
     expect(html).toContain(">Name<")
-    expect(html).toContain(">Cover<")
-    expect(html).toContain(">View<")
-    expect(html).toContain(">Price<")
-    expect(html).toContain(">Best for<")
+    const table = html.slice(html.indexOf("<table"), html.indexOf("</table>"))
+    expect(
+      [...table.matchAll(/<th[^>]*scope="col"[^>]*>([^<]*)</g)].map(m => m[1])
+    ).toEqual(["Name", "View", "Covered", "Big screen", "Price", "Best for"])
+    const rows = table
+      .split("<tbody")[1]
+      .split("</tr>")
+      .slice(0, 2)
+      .map(row =>
+        row
+          .replace(/<span aria-hidden="true"[^>]*>[^<]*<\/span>/g, "")
+          .split(/<\/t[hd]>/)
+          .map(chunk => chunk.replace(/^.*<t[hd][^>]*>/, ""))
+          .map(chunk => chunk.replace(/<[^>]+>/g, ""))
+          .filter(Boolean)
+      )
+    expect(rows).toEqual([
+      [
+        "Club Corner",
+        "5/5",
+        "Yes",
+        "Yes",
+        "Premium",
+        "Best overall — the finish"
+      ],
+      [
+        "Copse",
+        "3/5",
+        "No",
+        "No",
+        "Budget",
+        "Best for first-timers — the opening corner"
+      ]
+    ])
+    // Sun exposure stays on the stand section.
     expect(html).toContain("Covered, Shaded")
     expect(html).toContain("5/5")
     expect(html).toContain("Premium")
@@ -73,6 +111,12 @@ describe("GrandstandComparison table", () => {
     expect(html).toContain("Budget")
     expect(html).toContain('href="#grandstand-club-corner"')
     expect(html).toContain('href="#grandstand-copse"')
+    expect(html).toContain("Filter stands")
+    expect(html).not.toContain("applied")
+    expect(html).toContain("lucide-chevron-down")
+    expect(html).toContain('aria-controls="grandstand-filters"')
+    expect(html).toContain("aria-expanded")
+    expect(html).toContain('id="grandstand-filters"')
     expect(html).toContain('for="grandstand-filter-cover"')
     expect(html).toContain('for="grandstand-filter-price"')
     expect(html).toContain('for="grandstand-filter-best-for"')
@@ -89,7 +133,28 @@ describe("GrandstandComparison table", () => {
     expect(html).not.toMatch(/[£$€]/)
     expect(html).not.toContain("/go/")
     expect(html).not.toContain("/api/redirect/")
-    expect(html).toContain("overflow-x-auto")
-    expect(html).toContain("sticky")
+    expect(html).not.toContain("min-w-[")
+  })
+
+  it("puts the filters, then the table, then one key, then one column of stand sections", () => {
+    const html = render([stand()])
+    const tableAt = html.indexOf("<table")
+    const keyAt = html.indexOf("data-grandstand-legend")
+    const disclosureAt = html.indexOf("Filter stands")
+    const filtersAt = html.indexOf("grandstand-filter-cover")
+    const countAt = html.indexOf("data-comparison-count")
+    const sectionsAt = html.indexOf("data-grandstand-sections")
+
+    expect(tableAt).toBeGreaterThan(-1)
+    expect(disclosureAt).toBeGreaterThan(-1)
+    expect(filtersAt).toBeGreaterThan(disclosureAt)
+    expect(countAt).toBeGreaterThan(filtersAt)
+    expect(tableAt).toBeGreaterThan(countAt)
+    expect(keyAt).toBeGreaterThan(tableAt)
+    expect(sectionsAt).toBeGreaterThan(keyAt)
+    expect(html.split(GRANDSTAND_PRICE_LEGEND)).toHaveLength(2)
+    expect(html.match(/data-grandstand-legend/g)).toHaveLength(1)
+    expect(html).toContain('id="grandstand-club-corner"')
+    expect(html.slice(sectionsAt)).not.toMatch(/grid-cols-3|md:grid-cols-2/)
   })
 })

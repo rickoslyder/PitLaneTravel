@@ -1,24 +1,27 @@
 import { RaceWithDetails } from "@/types/race"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { SelectCircuitLocation } from "@/db/schema"
+import { normalizeTransportList } from "@/lib/transport-info"
 import { FlightSearch } from "../travel/FlightSearch"
+import {
+  airportsForCircuit,
+  curatedAirportMeta,
+  displayAirportTransferTime,
+  displayDistanceKm
+} from "@/lib/airport-transfer"
 
 interface TravelTabProps {
   race: RaceWithDetails
 }
 
 export function TravelTab({ race }: TravelTabProps) {
+  const airports = airportsForCircuit(race.circuit)
+  const circuitName = race.circuit?.name
+
   return (
     <div className="space-y-8">
       <FlightSearch
         race={race}
-        nearestAirports={
-          race.circuit?.locations?.filter(
-            (loc): loc is SelectCircuitLocation =>
-              (loc.type === "airport" && typeof loc.address === "string") ||
-              loc.address === null
-          ) || []
-        }
+        nearestAirports={airports}
         onSearch={async searchParams => {
           const response = await fetch("/api/flights/search", {
             method: "POST",
@@ -32,25 +35,39 @@ export function TravelTab({ race }: TravelTabProps) {
         }}
       />
       <div className="grid gap-6 md:grid-cols-2">
-        {race.circuit?.transport_info &&
-          race.circuit.transport_info.length > 0 && (
+        {(() => {
+          const transport = normalizeTransportList(
+            race.circuit?.transport_info ?? []
+          )
+          if (transport.length === 0) return null
+          return (
             <Card>
               <CardHeader>
                 <CardTitle>Transport Options</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  {race.circuit.transport_info.map(transport => (
-                    <div key={transport.id}>
-                      <h4 className="font-medium">{transport.name}</h4>
-                      {transport.description && (
-                        <p className="text-muted-foreground">
-                          {transport.description}
-                        </p>
+                  {transport.map(item => (
+                    <div key={item.id}>
+                      <h4 className="font-medium">{item.label}</h4>
+                      {item.summary && (
+                        <p className="text-muted-foreground">{item.summary}</p>
                       )}
-                      {transport.options && transport.options.length > 0 && (
+                      {item.details.length > 0 && (
                         <ul className="text-muted-foreground mt-2 list-inside list-disc">
-                          {transport.options.map((option, index) => (
+                          {item.details.map((detail, index) => (
+                            <li key={index}>
+                              <span className="font-medium">
+                                {detail.label}:
+                              </span>{" "}
+                              {detail.text}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                      {item.options.length > 0 && (
+                        <ul className="text-muted-foreground mt-2 list-inside list-disc">
+                          {item.options.map((option, index) => (
                             <li key={index}>{option}</li>
                           ))}
                         </ul>
@@ -60,37 +77,58 @@ export function TravelTab({ race }: TravelTabProps) {
                 </div>
               </CardContent>
             </Card>
-          )}
+          )
+        })()}
 
-        {race.circuit?.locations &&
-          race.circuit.locations.filter(loc => loc.type === "airport").length >
-            0 && (
-            <Card>
-              <CardHeader>
-                <CardTitle>Nearest Airports</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {race.circuit.locations
-                    .filter(
-                      (loc): loc is SelectCircuitLocation =>
-                        (loc.type === "airport" &&
-                          typeof loc.address === "string") ||
-                        loc.address === null
-                    )
-                    .map(airport => (
-                      <div key={airport.placeId || airport.id}>
-                        <h4 className="font-medium">{airport.name}</h4>
-                        <div className="text-muted-foreground space-y-1">
-                          <p>Distance: {airport.distanceFromCircuit}km</p>
-                          <p>Transfer Time: {airport.description}</p>
-                        </div>
+        {airports.length > 0 && (
+          <Card>
+            <CardHeader>
+              <CardTitle>Nearest Airports</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-4">
+                {airports.map(airport => {
+                  const distance = displayDistanceKm(
+                    airport.distanceFromCircuit,
+                    { id: airport.id, airportCode: airport.airportCode }
+                  )
+                  const transferTime = displayAirportTransferTime(circuitName, {
+                    transferTime: airport.transferTime,
+                    airportCode: airport.airportCode
+                  })
+                  const meta = curatedAirportMeta(
+                    circuitName,
+                    airport.airportCode
+                  )
+
+                  return (
+                    <div key={airport.placeId || airport.id}>
+                      <h4 className="font-medium">
+                        {airport.name}
+                        {airport.airportCode ? ` (${airport.airportCode})` : ""}
+                      </h4>
+                      <div className="text-muted-foreground space-y-1">
+                        {distance && <p>Distance: {distance}</p>}
+                        {transferTime && <p>Transfer time: {transferTime}</p>}
+                        {meta?.transferMode && <p>How: {meta.transferMode}</p>}
+                        {meta?.sourceUrl && (
+                          <a
+                            href={meta.sourceUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-xs underline"
+                          >
+                            Source
+                          </a>
+                        )}
                       </div>
-                    ))}
-                </div>
-              </CardContent>
-            </Card>
-          )}
+                    </div>
+                  )
+                })}
+              </div>
+            </CardContent>
+          </Card>
+        )}
       </div>
     </div>
   )

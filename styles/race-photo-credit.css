@@ -1,0 +1,89 @@
+/* Same 11px size as the shared .attribution style, so the credit stays
+   one line and the overlay covers as little of the photograph as possible.
+   Muted light text on dark ink keeps well above 4.5:1 over any photo. */
+.race-photo-credit-pill,
+.race-photo-credit-details {
+  font-size: 11px;
+  line-height: 0.875rem;
+  background-color: rgb(28 25 22 / 0.85);
+  color: #ddd5ca;
+}
+
+.race-photo-credit-pill {
+  white-space: nowrap;
+}
+
+/* Keep the details stacked above the pill at every width. The panel
+   follows the button in the DOM so Tab reaches the links in order. */
+.race-photo-credit:not(.sr-only) {
+  display: flex;
+  flex-direction: column-reverse;
+  flex-wrap: nowrap;
+  align-items: flex-start;
+  width: 100%;
+}
+
+/* Below md the closed pill is a 12rem corner chip, but never wider
+   than the photograph. From md up it shrinks to the credit text. */
+@media (max-width: 767px) {
+  .race-photo-credit-pill {
+    max-width: min(100%, 12rem);
+  }
+}
+
+/* Phones with the first-visit bar open: the series calendar's next card
+   and the bottom of a race hero sit under the bar, so a bottom-left credit
+   would be covered. Anchor the credit to the top-right of the photo
+   instead (the series badge is top-left), opening downwards. The credit
+   stays visible. */
+@media (max-width: 639px) {
+  html:has([data-analytics-consent-bar])
+    [data-series-page]
+    [data-race-card]
+    [data-race-photo-credit-anchor],
+  html:has([data-analytics-consent-bar]) [data-race-hero-credit] {
+    top: 0;
+    bottom: auto;
+  }
+
+  html:has([data-analytics-consent-bar])
+    [data-series-page]
+    [data-race-card]
+    [data-race-photo-credit-anchor]
+    .race-photo-credit:not(.sr-only),
+  html:has([data-analytics-consent-bar])
+    [data-race-hero-credit]
+    .race-photo-credit:not(.sr-only) {
+    flex-direction: column;
+    align-items: flex-end;
+  }
+
+  /* The top-right credit is one 14px line plus padding. Start the hero
+     copy below it so the status badge is never under the credit. */
+  html:has([data-analytics-consent-bar])
+    :has(> [data-race-hero-credit])
+    > [data-race-hero-content] {
+    padding-top: 2.25rem;
+  }
+}
+
+/* Home "Upcoming Races": the first-visit bar runs along the bottom on
+   phones and sits in the bottom-left corner on wider screens, so it can
+   cover a bottom-left card credit at any width. Use the same top-right
+   anchor as the series calendar while the bar is open. */
+html:has([data-analytics-consent-bar])
+  [data-home-upcoming]
+  [data-race-card]
+  [data-race-photo-credit-anchor] {
+  top: 0;
+  bottom: auto;
+}
+
+html:has([data-analytics-consent-bar])
+  [data-home-upcoming]
+  [data-race-card]
+  [data-race-photo-credit-anchor]
+  .race-photo-credit:not(.sr-only) {
+  flex-direction: column;
+  align-items: flex-end;
+}

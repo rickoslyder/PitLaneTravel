@@ -1,0 +1,115 @@
+{
+  "race_slug": "grand-prix-of-aragon-2026-motogp-2026",
+  "series": "MotoGP",
+  "season": 2026,
+  "round": 13,
+  "circuit_slug": "motorland-aragon",
+  "weekend_start": "2026-08-28",
+  "weekend_end": "2026-08-30",
+  "sessions": [
+    {
+      "name": "Free Practice 1",
+      "start_local": "2026-08-28T10:45:00+02:00",
+      "start_utc": "2026-08-28T08:45:00Z",
+      "tz": "Europe/Madrid",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=23b7a561-17e4-4aa6-9be3-2529a5b69938&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Practice",
+      "start_local": "2026-08-28T15:00:00+02:00",
+      "start_utc": "2026-08-28T13:00:00Z",
+      "tz": "Europe/Madrid",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=23b7a561-17e4-4aa6-9be3-2529a5b69938&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Free Practice 2",
+      "start_local": "2026-08-29T10:10:00+02:00",
+      "start_utc": "2026-08-29T08:10:00Z",
+      "tz": "Europe/Madrid",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=23b7a561-17e4-4aa6-9be3-2529a5b69938&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 1",
+      "start_local": "2026-08-29T10:50:00+02:00",
+      "start_utc": "2026-08-29T08:50:00Z",
+      "tz": "Europe/Madrid",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=23b7a561-17e4-4aa6-9be3-2529a5b69938&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 2",
+      "start_local": "2026-08-29T11:15:00+02:00",
+      "start_utc": "2026-08-29T09:15:00Z",
+      "tz": "Europe/Madrid",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=23b7a561-17e4-4aa6-9be3-2529a5b69938&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Tissot Sprint",
+      "start_local": "2026-08-29T15:00:00+02:00",
+      "start_utc": "2026-08-29T13:00:00Z",
+      "tz": "Europe/Madrid",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=23b7a561-17e4-4aa6-9be3-2529a5b69938&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Warm Up",
+      "start_local": "2026-08-30T09:40:00+02:00",
+      "start_utc": "2026-08-30T07:40:00Z",
+      "tz": "Europe/Madrid",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=23b7a561-17e4-4aa6-9be3-2529a5b69938&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Grand Prix race",
+      "start_local": "2026-08-30T14:00:00+02:00",
+      "start_utc": "2026-08-30T12:00:00Z",
+      "tz": "Europe/Madrid",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=23b7a561-17e4-4aa6-9be3-2529a5b69938&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Marc Marquez",
+        "team": "Ducati Lenovo Team",
+        "time_or_gap": "41'10.969"
+      },
+      {
+        "pos": 2,
+        "driver": "Pedro Acosta",
+        "team": "Red Bull KTM Factory Racing",
+        "time_or_gap": "+1.754"
+      },
+      {
+        "pos": 3,
+        "driver": "Marco Bezzecchi",
+        "team": "Aprilia Racing",
+        "time_or_gap": "+3.629"
+      }
+    ],
+    "pole": {
+      "driver": "Marco Bezzecchi",
+      "team": "Aprilia Racing",
+      "time": "1'44.962",
+      "note": "Pole = Q2 fastest (as printed on the race classification)"
+    },
+    "fastest_lap": {
+      "driver": "Marc Marquez",
+      "team": "Ducati Lenovo Team",
+      "time": "1'46.736",
+      "lap": 14
+    },
+    "classification_url": "https://www.motogp.com/en/gp-results/2026/ara/motogp/rac/classification",
+    "source_url": "https://resources.motogp.com/files/results/2026/ARA/MotoGP/RAC/Classification.pdf"
+  },
+  "circuit": {
+    "length_km": 5.077,
+    "laps": 23,
+    "lap_record": {
+      "time": "1'46.705",
+      "holder": "Marc Marquez",
+      "year": 2025,
+      "definition": "MotoGP race lap record (fastest lap set in a MotoGP race), per official circuit information sheet and race classification"
+    },
+    "source_url": "https://resources.motogp.com/files/results/2026/ARA/CircuitInformation.pdf"
+  }
+}

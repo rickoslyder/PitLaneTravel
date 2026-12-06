@@ -1,0 +1,1587 @@
+/**
+ * Licensed circuit photographs for the circuit hubs.
+ *
+ * Files live in public/images/circuits/<circuit slug>/<slot>-<width>.webp.
+ * `creditHtml` is the visible credit: the author and the source are linked to
+ * the file page, and the licence is named once. `credit` is the same line as
+ * plain text. Generated from the photo manifest; edit there and regenerate
+ * rather than by hand.
+ */
+
+export type CircuitPhotoSlot =
+  | "photo-hero"
+  | "photo-overview"
+  | "photo-getting-there"
+  | `photo-stand-${string}`
+
+export type CircuitPhoto = {
+  circuitSlug: string
+  slot: CircuitPhotoSlot
+  /** Available widths, smallest first. Height is for the same width. */
+  sizes: readonly { width: number; height: number }[]
+  author: string
+  /** Wikimedia Commons or Pexels file page. */
+  sourcePageUrl: string
+  credit: string
+  creditHtml: string
+  licence: string
+  licenceUrl: string
+}
+
+export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
+  {
+    circuitSlug: "albert-park-circuit",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Philip Mallis",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:A-class_tram_-232_on_Canterbury_Road,_Albert_Park_(49540010121).jpg",
+    credit: "Photo: Philip Mallis, CC BY-SA 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:A-class_tram_-232_on_Canterbury_Road,_Albert_Park_(49540010121).jpg" target="_blank" rel="noopener noreferrer">Philip Mallis</a>, via <a href="https://commons.wikimedia.org/wiki/File:A-class_tram_-232_on_Canterbury_Road,_Albert_Park_(49540010121).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    circuitSlug: "albert-park-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Chris Phutully",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:2014_Melbourne_Grand_Prix_(From_Eureka_Skydeck).jpg",
+    credit: "Photo: Chris Phutully, CC BY 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:2014_Melbourne_Grand_Prix_(From_Eureka_Skydeck).jpg" target="_blank" rel="noopener noreferrer">Chris Phutully</a>, via <a href="https://commons.wikimedia.org/wiki/File:2014_Melbourne_Grand_Prix_(From_Eureka_Skydeck).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "albert-park-circuit",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Bob T",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Aerial_perspective_of_Albert_Park_Lake.jpg",
+    credit: "Photo: Bob T, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Aerial_perspective_of_Albert_Park_Lake.jpg" target="_blank" rel="noopener noreferrer">Bob T</a>, via <a href="https://commons.wikimedia.org/wiki/File:Aerial_perspective_of_Albert_Park_Lake.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "autodromo-enzo-e-dino-ferrari",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Marcin Pultyn",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Imola_6h_2026.jpg",
+    credit:
+      "Photo: Marcin Pultyn, CC BY-SA 4.0, via Wikimedia Commons. Cropped from the original.",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Imola_6h_2026.jpg" target="_blank" rel="noopener noreferrer">Marcin Pultyn</a>, via <a href="https://commons.wikimedia.org/wiki/File:Imola_6h_2026.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Cropped from the original.',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "autodromo-hermanos-rodriguez",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "ProtoplasmaKid",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_estaci%C3%B3n_Ciudad_Deportiva_01.jpg",
+    credit: "Photo: ProtoplasmaKid, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_estaci%C3%B3n_Ciudad_Deportiva_01.jpg" target="_blank" rel="noopener noreferrer">ProtoplasmaKid</a>, via <a href="https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_estaci%C3%B3n_Ciudad_Deportiva_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "autodromo-hermanos-rodriguez",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "ProtoplasmaKid",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez_01.jpg",
+    credit: "Photo: ProtoplasmaKid, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez_01.jpg" target="_blank" rel="noopener noreferrer">ProtoplasmaKid</a>, via <a href="https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "autodromo-hermanos-rodriguez",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "ProtoplasmaKid",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_Ciudad_Deportiva_Magdalena_Mixhuca.jpg",
+    credit: "Photo: ProtoplasmaKid, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_Ciudad_Deportiva_Magdalena_Mixhuca.jpg" target="_blank" rel="noopener noreferrer">ProtoplasmaKid</a>, via <a href="https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_de_la_Ciudad_Deportiva_Magdalena_Mixhuca.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "autodromo-hermanos-rodriguez",
+    slot: "photo-stand-foro-sol-norte-grandstand-15-brown-zone-zona-cafe-stadium-section",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Rivera0997",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Foro_Sol_Norte_in_FormulaE_M2018.jpg",
+    credit: "Photo: Rivera0997, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Foro_Sol_Norte_in_FormulaE_M2018.jpg" target="_blank" rel="noopener noreferrer">Rivera0997</a>, via <a href="https://commons.wikimedia.org/wiki/File:Foro_Sol_Norte_in_FormulaE_M2018.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "autodromo-internacional-do-algarve",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Lesbardd",
+    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Faro01LB.jpg",
+    credit: "Photo: Lesbardd, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Faro01LB.jpg" target="_blank" rel="noopener noreferrer">Lesbardd</a>, via <a href="https://commons.wikimedia.org/wiki/File:Faro01LB.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "autodromo-internacional-do-algarve",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Klugschnacker",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Internacional_do_Algarve_(2012-09-23),_by_Klugschnacker_in_Wikipedia_(16).JPG",
+    credit: "Photo: Klugschnacker, CC BY-SA 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Internacional_do_Algarve_(2012-09-23),_by_Klugschnacker_in_Wikipedia_(16).JPG" target="_blank" rel="noopener noreferrer">Klugschnacker</a>, via <a href="https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Internacional_do_Algarve_(2012-09-23),_by_Klugschnacker_in_Wikipedia_(16).JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    circuitSlug: "autodromo-internacional-do-algarve",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Klugschnacker",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:F%C3%B3ia,_Blick_vom_Berg_(2012-09-26),_by_Klugschnacker_in_Wikipedia_(18).JPG",
+    credit: "Photo: Klugschnacker, CC BY-SA 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:F%C3%B3ia,_Blick_vom_Berg_(2012-09-26),_by_Klugschnacker_in_Wikipedia_(18).JPG" target="_blank" rel="noopener noreferrer">Klugschnacker</a>, via <a href="https://commons.wikimedia.org/wiki/File:F%C3%B3ia,_Blick_vom_Berg_(2012-09-26),_by_Klugschnacker_in_Wikipedia_(18).JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    circuitSlug: "autodromo-jose-carlos-pace",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Geogast",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_station_%E2%80%A2_entrada_%E2%80%A2_1.jpg",
+    credit: "Photo: Geogast, CC BY 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_station_%E2%80%A2_entrada_%E2%80%A2_1.jpg" target="_blank" rel="noopener noreferrer">Geogast</a>, via <a href="https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_station_%E2%80%A2_entrada_%E2%80%A2_1.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    circuitSlug: "autodromo-jose-carlos-pace",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "ProtoplasmaKid",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Jos%C3%A9_Carlos_Pace_02.jpg",
+    credit: "Photo: ProtoplasmaKid, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Jos%C3%A9_Carlos_Pace_02.jpg" target="_blank" rel="noopener noreferrer">ProtoplasmaKid</a>, via <a href="https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Jos%C3%A9_Carlos_Pace_02.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "autodromo-jose-carlos-pace",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Boaventuravinicius",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_de_Interlagos_em_Fevereiro_de_2026_(58762).jpg",
+    credit: "Photo: Boaventuravinicius, CC BY 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_de_Interlagos_em_Fevereiro_de_2026_(58762).jpg" target="_blank" rel="noopener noreferrer">Boaventuravinicius</a>, via <a href="https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_de_Interlagos_em_Fevereiro_de_2026_(58762).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    circuitSlug: "autodromo-nazionale-monza",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "DeCampo94",
+    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:S11_monzaFS.jpg",
+    credit: "Photo: DeCampo94, CC BY-SA 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:S11_monzaFS.jpg" target="_blank" rel="noopener noreferrer">DeCampo94</a>, via <a href="https://commons.wikimedia.org/wiki/File:S11_monzaFS.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    circuitSlug: "autodromo-nazionale-monza",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "crash71100",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Autodromo_Nazionale_di_Monza,_first_chicane_-_Flickr_-_crash71100.jpg",
+    credit: "Photo: crash71100, CC0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Autodromo_Nazionale_di_Monza,_first_chicane_-_Flickr_-_crash71100.jpg" target="_blank" rel="noopener noreferrer">crash71100</a>, via <a href="https://commons.wikimedia.org/wiki/File:Autodromo_Nazionale_di_Monza,_first_chicane_-_Flickr_-_crash71100.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>',
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    circuitSlug: "autodromo-nazionale-monza",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Gzzz",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Race_Club_Italian_Grand_Prix_2026.jpg",
+    credit: "Photo: Gzzz, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Race_Club_Italian_Grand_Prix_2026.jpg" target="_blank" rel="noopener noreferrer">Gzzz</a>, via <a href="https://commons.wikimedia.org/wiki/File:Race_Club_Italian_Grand_Prix_2026.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "bahrain-international-circuit",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Dobroš",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Muharraq%CC%A0_18_Airport.jpg",
+    credit: "Photo: Dobroš, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Muharraq%CC%A0_18_Airport.jpg" target="_blank" rel="noopener noreferrer">Dobroš</a>, via <a href="https://commons.wikimedia.org/wiki/File:Muharraq%CC%A0_18_Airport.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "bahrain-international-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Derek Morrison",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit_back_straight.jpg",
+    credit: "Photo: Derek Morrison, CC BY 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit_back_straight.jpg" target="_blank" rel="noopener noreferrer">Derek Morrison</a>, via <a href="https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit_back_straight.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "bahrain-international-circuit",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Sjrake",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Bahrain-International-Circuit-curve-19-vip-tower.JPG",
+    credit: "Photo: Sjrake, CC BY-SA 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bahrain-International-Circuit-curve-19-vip-tower.JPG" target="_blank" rel="noopener noreferrer">Sjrake</a>, via <a href="https://commons.wikimedia.org/wiki/File:Bahrain-International-Circuit-curve-19-vip-tower.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    circuitSlug: "bahrain-international-circuit",
+    slot: "photo-stand-main-grandstand",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Andrew Griffith",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Bahrain_Grandstands_2010.jpg",
+    credit: "Photo: Andrew Griffith, CC BY 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bahrain_Grandstands_2010.jpg" target="_blank" rel="noopener noreferrer">Andrew Griffith</a>, via <a href="https://commons.wikimedia.org/wiki/File:Bahrain_Grandstands_2010.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "baku-city-circuit",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Aleksandr Zykov",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Heydar_Aliyev_International_Airport,_Baku_(38828861384).jpg",
+    credit: "Photo: Aleksandr Zykov, CC BY-SA 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Heydar_Aliyev_International_Airport,_Baku_(38828861384).jpg" target="_blank" rel="noopener noreferrer">Aleksandr Zykov</a>, via <a href="https://commons.wikimedia.org/wiki/File:Heydar_Aliyev_International_Airport,_Baku_(38828861384).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    circuitSlug: "baku-city-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "President.az",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_7.jpg",
+    credit: "Photo: President.az, CC BY 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_7.jpg" target="_blank" rel="noopener noreferrer">President.az</a>, via <a href="https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_7.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    circuitSlug: "baku-city-circuit",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "President.az",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_4.jpg",
+    credit: "Photo: President.az, CC BY 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_4.jpg" target="_blank" rel="noopener noreferrer">President.az</a>, via <a href="https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_4.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    circuitSlug: "circuit-de-barcelona-catalunya",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Pere López",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Estaci%C3%B3_de_Montmel%C3%B3_P1180258.JPG",
+    credit: "Photo: Pere López, CC BY-SA 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Estaci%C3%B3_de_Montmel%C3%B3_P1180258.JPG" target="_blank" rel="noopener noreferrer">Pere López</a>, via <a href="https://commons.wikimedia.org/wiki/File:Estaci%C3%B3_de_Montmel%C3%B3_P1180258.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    circuitSlug: "circuit-de-barcelona-catalunya",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Ank Kumar",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Barcelona,_Circuit_de_Catalunya_(Ank_kumar)_06.jpg",
+    credit: "Photo: Ank Kumar, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Barcelona,_Circuit_de_Catalunya_(Ank_kumar)_06.jpg" target="_blank" rel="noopener noreferrer">Ank Kumar</a>, via <a href="https://commons.wikimedia.org/wiki/File:Barcelona,_Circuit_de_Catalunya_(Ank_kumar)_06.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "circuit-de-barcelona-catalunya",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "jtstewart",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:2024_Spanish_Grand_Prix_(53810942051).jpg",
+    credit: "Photo: jtstewart, CC BY-SA 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:2024_Spanish_Grand_Prix_(53810942051).jpg" target="_blank" rel="noopener noreferrer">jtstewart</a>, via <a href="https://commons.wikimedia.org/wiki/File:2024_Spanish_Grand_Prix_(53810942051).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    circuitSlug: "circuit-de-barcelona-catalunya",
+    slot: "photo-stand-main-grandstand-tribuna-principal",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Alberto-g-rovi",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Tribuna_principal-montmelo-2012.JPG",
+    credit: "Photo: Alberto-g-rovi, CC BY-SA 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Tribuna_principal-montmelo-2012.JPG" target="_blank" rel="noopener noreferrer">Alberto-g-rovi</a>, via <a href="https://commons.wikimedia.org/wiki/File:Tribuna_principal-montmelo-2012.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    circuitSlug: "circuit-de-monaco",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "CAPTAIN RAJU",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Monaco-Monte-Carlo_railway_station_in_2021.03.jpg",
+    credit: "Photo: CAPTAIN RAJU, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Monaco-Monte-Carlo_railway_station_in_2021.03.jpg" target="_blank" rel="noopener noreferrer">CAPTAIN RAJU</a>, via <a href="https://commons.wikimedia.org/wiki/File:Monaco-Monte-Carlo_railway_station_in_2021.03.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "circuit-de-monaco",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Nick Karvounis",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Spring_time_in_Monte_Carlo,_Monaco_(Unsplash).jpg",
+    credit: "Photo: Nick Karvounis, CC0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Spring_time_in_Monte_Carlo,_Monaco_(Unsplash).jpg" target="_blank" rel="noopener noreferrer">Nick Karvounis</a>, via <a href="https://commons.wikimedia.org/wiki/File:Spring_time_in_Monte_Carlo,_Monaco_(Unsplash).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>',
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    circuitSlug: "circuit-de-monaco",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Alexander Migl",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Fairmont_Hairpin_Monaco_IMG_1012.jpg",
+    credit: "Photo: Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Fairmont_Hairpin_Monaco_IMG_1012.jpg" target="_blank" rel="noopener noreferrer">Alexander Migl</a>, via <a href="https://commons.wikimedia.org/wiki/File:Fairmont_Hairpin_Monaco_IMG_1012.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "circuit-de-monaco",
+    slot: "photo-stand-grandstand-k-tabac-port-hercule",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Alexander Migl",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Tabac_Curve_Monaco_IMG_1154.jpg",
+    credit: "Photo: Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Tabac_Curve_Monaco_IMG_1154.jpg" target="_blank" rel="noopener noreferrer">Alexander Migl</a>, via <a href="https://commons.wikimedia.org/wiki/File:Tabac_Curve_Monaco_IMG_1154.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "circuit-de-spa-francorchamps",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Japplemedia",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg",
+    credit: "Photo: Japplemedia, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg" target="_blank" rel="noopener noreferrer">Japplemedia</a>, via <a href="https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "circuit-de-spa-francorchamps",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "United Autosports",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:2022_4_Hours_of_Spa-Francorchamps_-_Circuit.jpg",
+    credit: "Photo: United Autosports, CC BY-SA 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:2022_4_Hours_of_Spa-Francorchamps_-_Circuit.jpg" target="_blank" rel="noopener noreferrer">United Autosports</a>, via <a href="https://commons.wikimedia.org/wiki/File:2022_4_Hours_of_Spa-Francorchamps_-_Circuit.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    circuitSlug: "circuit-de-spa-francorchamps",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Nathanael Majoros",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Spa-Francorchamps_overview.jpg",
+    credit: "Photo: Nathanael Majoros, CC BY-SA 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Spa-Francorchamps_overview.jpg" target="_blank" rel="noopener noreferrer">Nathanael Majoros</a>, via <a href="https://commons.wikimedia.org/wiki/File:Spa-Francorchamps_overview.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    circuitSlug: "circuit-gilles-villeneuve",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Jean Gagnon",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Station_Jean-Drapeau_05.jpg",
+    credit: "Photo: Jean Gagnon, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Station_Jean-Drapeau_05.jpg" target="_blank" rel="noopener noreferrer">Jean Gagnon</a>, via <a href="https://commons.wikimedia.org/wiki/File:Station_Jean-Drapeau_05.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "circuit-gilles-villeneuve",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Hayden Soloviev",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_in_2026.jpg",
+    credit: "Photo: Hayden Soloviev, CC BY 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_in_2026.jpg" target="_blank" rel="noopener noreferrer">Hayden Soloviev</a>, via <a href="https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_in_2026.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    circuitSlug: "circuit-gilles-villeneuve",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Tsunami330",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_NAPA_200.JPG",
+    credit: "Photo: Tsunami330, CC BY-SA 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_NAPA_200.JPG" target="_blank" rel="noopener noreferrer">Tsunami330</a>, via <a href="https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_NAPA_200.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    circuitSlug: "circuit-of-the-americas",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Larry D. Moore",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Barbara_Jordan_Terminal_Expansion_2021.jpg",
+    credit: "Photo: Larry D. Moore, CC BY 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Barbara_Jordan_Terminal_Expansion_2021.jpg" target="_blank" rel="noopener noreferrer">Larry D. Moore</a>, via <a href="https://commons.wikimedia.org/wiki/File:Barbara_Jordan_Terminal_Expansion_2021.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    circuitSlug: "circuit-of-the-americas",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Zach Catanzareti Photo",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Circuit_of_the_americas_cota_(52781066233).jpg",
+    credit: "Photo: Zach Catanzareti Photo, CC BY 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Circuit_of_the_americas_cota_(52781066233).jpg" target="_blank" rel="noopener noreferrer">Zach Catanzareti Photo</a>, via <a href="https://commons.wikimedia.org/wiki/File:Circuit_of_the_americas_cota_(52781066233).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "circuit-of-the-americas",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "United Autosports",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:2019%E2%80%9320_FIA_World_Endurance_Championship_-_2020_Lone_Star_Le_Mans_-_Circuit_of_the_Americas.jpg",
+    credit: "Photo: United Autosports, CC BY-SA 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:2019%E2%80%9320_FIA_World_Endurance_Championship_-_2020_Lone_Star_Le_Mans_-_Circuit_of_the_Americas.jpg" target="_blank" rel="noopener noreferrer">United Autosports</a>, via <a href="https://commons.wikimedia.org/wiki/File:2019%E2%80%9320_FIA_World_Endurance_Championship_-_2020_Lone_Star_Le_Mans_-_Circuit_of_the_Americas.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    circuitSlug: "circuit-zandvoort",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Sneeuwvlakte",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Station_Zandvoort_aan_Zee_(2022).jpg",
+    credit: "Photo: Sneeuwvlakte, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Station_Zandvoort_aan_Zee_(2022).jpg" target="_blank" rel="noopener noreferrer">Sneeuwvlakte</a>, via <a href="https://commons.wikimedia.org/wiki/File:Station_Zandvoort_aan_Zee_(2022).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "circuit-zandvoort",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "dronepicr",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Circuit_Zandvoort_motorsport_race_track_in_the_Netherlands_(46940292845).jpg",
+    credit: "Photo: dronepicr, CC BY 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Circuit_Zandvoort_motorsport_race_track_in_the_Netherlands_(46940292845).jpg" target="_blank" rel="noopener noreferrer">dronepicr</a>, via <a href="https://commons.wikimedia.org/wiki/File:Circuit_Zandvoort_motorsport_race_track_in_the_Netherlands_(46940292845).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "circuit-zandvoort",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Steve Knight",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Zandvoort_motor_racing_circuit.jpg",
+    credit: "Photo: Steve Knight, CC BY 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Zandvoort_motor_racing_circuit.jpg" target="_blank" rel="noopener noreferrer">Steve Knight</a>, via <a href="https://commons.wikimedia.org/wiki/File:Zandvoort_motor_racing_circuit.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "hungaroring",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "DavidivardiIL",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Ferenc_Liszt_International_Airport_Budapest.jpg",
+    credit: "Photo: DavidivardiIL, CC BY 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Ferenc_Liszt_International_Airport_Budapest.jpg" target="_blank" rel="noopener noreferrer">DavidivardiIL</a>, via <a href="https://commons.wikimedia.org/wiki/File:Ferenc_Liszt_International_Airport_Budapest.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    circuitSlug: "hungaroring",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "VargaA",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Hungaroring_2020.jpg",
+    credit: "Photo: VargaA, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Hungaroring_2020.jpg" target="_blank" rel="noopener noreferrer">VargaA</a>, via <a href="https://commons.wikimedia.org/wiki/File:Hungaroring_2020.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "hungaroring",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "LoMit",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Hungaroring_-_view_from_gate_3_09-2022.jpg",
+    credit: "Photo: LoMit, CC BY 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Hungaroring_-_view_from_gate_3_09-2022.jpg" target="_blank" rel="noopener noreferrer">LoMit</a>, via <a href="https://commons.wikimedia.org/wiki/File:Hungaroring_-_view_from_gate_3_09-2022.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    circuitSlug: "istanbul-park",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "aveaoz",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Sabiha_Gokcen_Airport,_Metro_Entry.jpg",
+    credit: "Photo: aveaoz, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Sabiha_Gokcen_Airport,_Metro_Entry.jpg" target="_blank" rel="noopener noreferrer">aveaoz</a>, via <a href="https://commons.wikimedia.org/wiki/File:Sabiha_Gokcen_Airport,_Metro_Entry.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "istanbul-park",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Adbar",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Istanbul_Park_aerial.jpg",
+    credit: "Photo: Adbar, CC BY-SA 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Istanbul_Park_aerial.jpg" target="_blank" rel="noopener noreferrer">Adbar</a>, via <a href="https://commons.wikimedia.org/wiki/File:Istanbul_Park_aerial.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    circuitSlug: "istanbul-park",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Homonihilis",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Istanbul_park_turn_1_and_pit_lane_exit.JPG",
+    credit: "Photo: Homonihilis, CC BY 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Istanbul_park_turn_1_and_pit_lane_exit.JPG" target="_blank" rel="noopener noreferrer">Homonihilis</a>, via <a href="https://commons.wikimedia.org/wiki/File:Istanbul_park_turn_1_and_pit_lane_exit.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>',
+    licence: "CC BY 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/3.0"
+  },
+  {
+    circuitSlug: "jeddah-corniche-circuit",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "CAPTAIN RAJU",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:King_Abdulaziz_International_Airport_in_2022.01.jpg",
+    credit: "Photo: CAPTAIN RAJU, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:King_Abdulaziz_International_Airport_in_2022.01.jpg" target="_blank" rel="noopener noreferrer">CAPTAIN RAJU</a>, via <a href="https://commons.wikimedia.org/wiki/File:King_Abdulaziz_International_Airport_in_2022.01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "jeddah-corniche-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Irfan Rahat",
+    sourcePageUrl:
+      "https://www.pexels.com/photo/speedway-in-saudi-arabia-at-night-12692700/",
+    credit: "Photo: Irfan Rahat via Pexels",
+    creditHtml:
+      'Photo: <a href="https://www.pexels.com/photo/speedway-in-saudi-arabia-at-night-12692700/" target="_blank" rel="noopener noreferrer">Irfan Rahat</a> via <a href="https://www.pexels.com/photo/speedway-in-saudi-arabia-at-night-12692700/" target="_blank" rel="noopener noreferrer">Pexels</a> · <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a>',
+    licence: "Pexels License",
+    licenceUrl: "https://www.pexels.com/license/"
+  },
+  {
+    circuitSlug: "jeddah-corniche-circuit",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Ilmarry",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:MOSQUE-ON-WATER.jpg",
+    credit: "Photo: Ilmarry, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:MOSQUE-ON-WATER.jpg" target="_blank" rel="noopener noreferrer">Ilmarry</a>, via <a href="https://commons.wikimedia.org/wiki/File:MOSQUE-ON-WATER.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "las-vegas-strip-circuit",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Another Believer",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Harry_Reid_International_Airport,_2025_-_01.jpg",
+    credit: "Photo: Another Believer, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Harry_Reid_International_Airport,_2025_-_01.jpg" target="_blank" rel="noopener noreferrer">Another Believer</a>, via <a href="https://commons.wikimedia.org/wiki/File:Harry_Reid_International_Airport,_2025_-_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "las-vegas-strip-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Carol M. Highsmith",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Night_aerial_view,_Las_Vegas,_Nevada,_04649u.jpg",
+    credit: "Photo: Carol M. Highsmith, public domain, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Night_aerial_view,_Las_Vegas,_Nevada,_04649u.jpg" target="_blank" rel="noopener noreferrer">Carol M. Highsmith</a>, via <a href="https://commons.wikimedia.org/wiki/File:Night_aerial_view,_Las_Vegas,_Nevada,_04649u.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:Night_aerial_view,_Las_Vegas,_Nevada,_04649u.jpg" target="_blank" rel="noopener noreferrer">Public domain</a>',
+    licence: "Public domain",
+    licenceUrl:
+      "https://commons.wikimedia.org/wiki/File:Night_aerial_view,_Las_Vegas,_Nevada,_04649u.jpg"
+  },
+  {
+    circuitSlug: "las-vegas-strip-circuit",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Notdjey",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Las_Vegas_by_night_2019_-_45946529144.jpg",
+    credit: "Photo: Notdjey, CC BY 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Las_Vegas_by_night_2019_-_45946529144.jpg" target="_blank" rel="noopener noreferrer">Notdjey</a>, via <a href="https://commons.wikimedia.org/wiki/File:Las_Vegas_by_night_2019_-_45946529144.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "lusail-international-circuit",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Pit Lane Travel",
+    sourcePageUrl: "https://www.pitlanetravel.com/image-credits",
+    credit: "Graphic: Pit Lane Travel original artwork",
+    creditHtml:
+      'Graphic: <a href="https://www.pitlanetravel.com/image-credits" target="_blank" rel="noopener noreferrer">Pit Lane Travel</a> original artwork',
+    licence: "Original artwork",
+    licenceUrl: "https://www.pitlanetravel.com/image-credits"
+  },
+  {
+    circuitSlug: "lusail-international-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Box Repsol",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg",
+    credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "lusail-international-circuit",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Box Repsol",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg",
+    credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "lusail-international-circuit",
+    slot: "photo-stand-main-grandstand-zones-a-f-main-straight",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Box Repsol",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg",
+    credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "madring",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Zarateman",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Madrid_-_Estaci%C3%B3n_de_Feria_de_Madrid_06.jpg",
+    credit: "Photo: Zarateman, CC0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Madrid_-_Estaci%C3%B3n_de_Feria_de_Madrid_06.jpg" target="_blank" rel="noopener noreferrer">Zarateman</a>, via <a href="https://commons.wikimedia.org/wiki/File:Madrid_-_Estaci%C3%B3n_de_Feria_de_Madrid_06.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>',
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    circuitSlug: "madring",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Luis García",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:IFEMA_(Campo_de_las_Naciones)_01.jpg",
+    credit: "Photo: Luis García, CC BY-SA 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:IFEMA_(Campo_de_las_Naciones)_01.jpg" target="_blank" rel="noopener noreferrer">Luis García</a>, via <a href="https://commons.wikimedia.org/wiki/File:IFEMA_(Campo_de_las_Naciones)_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    circuitSlug: "marina-bay-street-circuit",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "ZKang123",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:CC4_DT15_Promenade_MRT_Exit_C_20201026_153443.jpg",
+    credit: "Photo: ZKang123, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:CC4_DT15_Promenade_MRT_Exit_C_20201026_153443.jpg" target="_blank" rel="noopener noreferrer">ZKang123</a>, via <a href="https://commons.wikimedia.org/wiki/File:CC4_DT15_Promenade_MRT_Exit_C_20201026_153443.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "marina-bay-street-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Dietmar Rabich",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Singapore_(SG),_View_from_Marina_Bay_Sands,_Singapore_Flyer_--_2019_--_4720.jpg",
+    credit: "Photo: Dietmar Rabich, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Singapore_(SG),_View_from_Marina_Bay_Sands,_Singapore_Flyer_--_2019_--_4720.jpg" target="_blank" rel="noopener noreferrer">Dietmar Rabich</a>, via <a href="https://commons.wikimedia.org/wiki/File:Singapore_(SG),_View_from_Marina_Bay_Sands,_Singapore_Flyer_--_2019_--_4720.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "marina-bay-street-circuit",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Daniel Case",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Singapore_Grand_Prix_course_along_Marina_Bay_waterfront.jpg",
+    credit: "Photo: Daniel Case, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Singapore_Grand_Prix_course_along_Marina_Bay_waterfront.jpg" target="_blank" rel="noopener noreferrer">Daniel Case</a>, via <a href="https://commons.wikimedia.org/wiki/File:Singapore_Grand_Prix_course_along_Marina_Bay_waterfront.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "marina-bay-street-circuit",
+    slot: "photo-stand-marina-bay-grandstand-zone-1-all-zone",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Calistemon",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Marina_Bay_Street_Circuit_Grand_Stand.JPG",
+    credit: "Photo: Calistemon, CC BY-SA 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Marina_Bay_Street_Circuit_Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Calistemon</a>, via <a href="https://commons.wikimedia.org/wiki/File:Marina_Bay_Street_Circuit_Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    circuitSlug: "marina-bay-street-circuit",
+    slot: "photo-stand-padang-a-padang-b-grandstands-zone-4",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Choo Yut Shing",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Singapore_Grand_Prix_F1_Race_(53186252033).jpg",
+    credit: "Photo: Choo Yut Shing, CC BY 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Singapore_Grand_Prix_F1_Race_(53186252033).jpg" target="_blank" rel="noopener noreferrer">Choo Yut Shing</a>, via <a href="https://commons.wikimedia.org/wiki/File:Singapore_Grand_Prix_F1_Race_(53186252033).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "miami-international-autodrome",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Quintin Soloviev",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Miami_International_Airport_in_2026.jpg",
+    credit: "Photo: Quintin Soloviev, CC BY 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Miami_International_Airport_in_2026.jpg" target="_blank" rel="noopener noreferrer">Quintin Soloviev</a>, via <a href="https://commons.wikimedia.org/wiki/File:Aerial_view_of_Miami_International_Airport_in_2026.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    circuitSlug: "miami-international-autodrome",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Bassfish22",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Miami_Grand_Prix_startfinish.jpg",
+    credit: "Photo: Bassfish22, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Miami_Grand_Prix_startfinish.jpg" target="_blank" rel="noopener noreferrer">Bassfish22</a>, via <a href="https://commons.wikimedia.org/wiki/File:Miami_Grand_Prix_startfinish.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "miami-international-autodrome",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "CBP Photography",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:200127-H-PX819-0092.jpg",
+    credit: "Photo: CBP Photography, public domain, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:200127-H-PX819-0092.jpg" target="_blank" rel="noopener noreferrer">CBP Photography</a>, via <a href="https://commons.wikimedia.org/wiki/File:200127-H-PX819-0092.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:200127-H-PX819-0092.jpg" target="_blank" rel="noopener noreferrer">Public domain</a>',
+    licence: "Public domain",
+    licenceUrl:
+      "https://commons.wikimedia.org/wiki/File:200127-H-PX819-0092.jpg"
+  },
+  {
+    circuitSlug: "pertamina-mandalika-international-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Box Repsol",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Turn_10_Mandalika_International_Circuit.jpg",
+    credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Turn_10_Mandalika_International_Circuit.jpg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, via <a href="https://commons.wikimedia.org/wiki/File:Turn_10_Mandalika_International_Circuit.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "petronas-sepang-international-circuit",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Craig",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:KLIA_MTB%26Tower.jpg",
+    credit: "Photo: Craig, public domain, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:KLIA_MTB%26Tower.jpg" target="_blank" rel="noopener noreferrer">Craig</a>, via <a href="https://commons.wikimedia.org/wiki/File:KLIA_MTB%26Tower.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:KLIA_MTB%26Tower.jpg" target="_blank" rel="noopener noreferrer">Public domain</a>',
+    licence: "Public domain",
+    licenceUrl: "https://commons.wikimedia.org/wiki/File:KLIA_MTB%26Tower.jpg"
+  },
+  {
+    circuitSlug: "petronas-sepang-international-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Postmortem",
+    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Sepang_tribune.jpg",
+    credit: "Photo: Postmortem, public domain, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Sepang_tribune.jpg" target="_blank" rel="noopener noreferrer">Postmortem</a>, via <a href="https://commons.wikimedia.org/wiki/File:Sepang_tribune.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:Sepang_tribune.jpg" target="_blank" rel="noopener noreferrer">Public domain</a>',
+    licence: "Public domain",
+    licenceUrl: "https://commons.wikimedia.org/wiki/File:Sepang_tribune.jpg"
+  },
+  {
+    circuitSlug: "petronas-sepang-international-circuit",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "mondayblues",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Sepang_International_Circuit.JPG",
+    credit: "Photo: mondayblues, CC BY-SA 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Sepang_International_Circuit.JPG" target="_blank" rel="noopener noreferrer">mondayblues</a>, via <a href="https://commons.wikimedia.org/wiki/File:Sepang_International_Circuit.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    circuitSlug: "red-bull-ring",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Robert Kropf",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:2022-04-21_Knittelfeld_Bahnhof4.jpg",
+    credit: "Photo: Robert Kropf, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:2022-04-21_Knittelfeld_Bahnhof4.jpg" target="_blank" rel="noopener noreferrer">Robert Kropf</a>, via <a href="https://commons.wikimedia.org/wiki/File:2022-04-21_Knittelfeld_Bahnhof4.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "red-bull-ring",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Vanessa Machelett",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Luftaufnahme_(c)Red_Bull_Ring.jpg",
+    credit: "Photo: Vanessa Machelett, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Luftaufnahme_(c)Red_Bull_Ring.jpg" target="_blank" rel="noopener noreferrer">Vanessa Machelett</a>, via <a href="https://commons.wikimedia.org/wiki/File:Luftaufnahme_(c)Red_Bull_Ring.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "red-bull-ring",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "United Autosports",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Ua-elms-rbr-2018-119.jpg",
+    credit: "Photo: United Autosports, CC BY-SA 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Ua-elms-rbr-2018-119.jpg" target="_blank" rel="noopener noreferrer">United Autosports</a>, via <a href="https://commons.wikimedia.org/wiki/File:Ua-elms-rbr-2018-119.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    circuitSlug: "shanghai-international-circuit",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "4084470 0.smil",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Exit_No._5_of_Shanghai_Circuit_Sta._of_Line_11_20250330.jpg",
+    credit: "Photo: 4084470 0.smil, CC BY 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Exit_No._5_of_Shanghai_Circuit_Sta._of_Line_11_20250330.jpg" target="_blank" rel="noopener noreferrer">4084470 0.smil</a>, via <a href="https://commons.wikimedia.org/wiki/File:Exit_No._5_of_Shanghai_Circuit_Sta._of_Line_11_20250330.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    circuitSlug: "shanghai-international-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Ericbenjaming",
+    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:RTT_2018.jpg",
+    credit: "Photo: Ericbenjaming, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:RTT_2018.jpg" target="_blank" rel="noopener noreferrer">Ericbenjaming</a>, via <a href="https://commons.wikimedia.org/wiki/File:RTT_2018.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "shanghai-international-circuit",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "CyberCop",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Formula_1_Circuit_(Shanghai)_-_panoramio.jpg",
+    credit: "Photo: CyberCop, CC BY 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Formula_1_Circuit_(Shanghai)_-_panoramio.jpg" target="_blank" rel="noopener noreferrer">CyberCop</a>, via <a href="https://commons.wikimedia.org/wiki/File:Formula_1_Circuit_(Shanghai)_-_panoramio.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>',
+    licence: "CC BY 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/3.0"
+  },
+  {
+    circuitSlug: "silverstone-circuit",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "mattbuck",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Northampton_railway_station_MMB_10.jpg",
+    credit: "Photo: mattbuck, CC BY-SA 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Northampton_railway_station_MMB_10.jpg" target="_blank" rel="noopener noreferrer">mattbuck</a>, via <a href="https://commons.wikimedia.org/wiki/File:Northampton_railway_station_MMB_10.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    circuitSlug: "silverstone-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Jen Ross",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:2018_FIA_Formula_2_Championship,_Silverstone_Circuit_(29870831308).jpg",
+    credit: "Photo: Jen Ross, CC BY 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:2018_FIA_Formula_2_Championship,_Silverstone_Circuit_(29870831308).jpg" target="_blank" rel="noopener noreferrer">Jen Ross</a>, via <a href="https://commons.wikimedia.org/wiki/File:2018_FIA_Formula_2_Championship,_Silverstone_Circuit_(29870831308).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "silverstone-circuit",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Jen Ross",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Silverstone,_British_GP_2021_(51349999834).jpg",
+    credit: "Photo: Jen Ross, CC BY 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Silverstone,_British_GP_2021_(51349999834).jpg" target="_blank" rel="noopener noreferrer">Jen Ross</a>, via <a href="https://commons.wikimedia.org/wiki/File:Silverstone,_British_GP_2021_(51349999834).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "silverstone-circuit",
+    slot: "photo-stand-abbey-a-b",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1198, height: 799 }
+    ],
+    author: "Ian S",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Stand_at_Abbey,_Silverstone_-_geograph.org.uk_-_4591009.jpg",
+    credit: "Photo: Ian S, CC BY-SA 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Stand_at_Abbey,_Silverstone_-_geograph.org.uk_-_4591009.jpg" target="_blank" rel="noopener noreferrer">Ian S</a>, via <a href="https://commons.wikimedia.org/wiki/File:Stand_at_Abbey,_Silverstone_-_geograph.org.uk_-_4591009.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    circuitSlug: "silverstone-circuit",
+    slot: "photo-stand-becketts",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1198, height: 799 }
+    ],
+    author: "Ian S",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Becketts_Stand_at_Becketts_Corner,_Silverstone_-_geograph.org.uk_-_4588294.jpg",
+    credit: "Photo: Ian S, CC BY-SA 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Becketts_Stand_at_Becketts_Corner,_Silverstone_-_geograph.org.uk_-_4588294.jpg" target="_blank" rel="noopener noreferrer">Ian S</a>, via <a href="https://commons.wikimedia.org/wiki/File:Becketts_Stand_at_Becketts_Corner,_Silverstone_-_geograph.org.uk_-_4588294.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    circuitSlug: "silverstone-circuit",
+    slot: "photo-stand-club-corner-b-c",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1198, height: 799 }
+    ],
+    author: "Ian S",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Club_Corner_Stand_at_Silverstone_-_geograph.org.uk_-_4589977.jpg",
+    credit: "Photo: Ian S, CC BY-SA 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Club_Corner_Stand_at_Silverstone_-_geograph.org.uk_-_4589977.jpg" target="_blank" rel="noopener noreferrer">Ian S</a>, via <a href="https://commons.wikimedia.org/wiki/File:Club_Corner_Stand_at_Silverstone_-_geograph.org.uk_-_4589977.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    circuitSlug: "silverstone-circuit",
+    slot: "photo-stand-copse-a-b-c",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1198, height: 799 }
+    ],
+    author: "Ian S",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Copse_A_Stand,_Silverstone_-_geograph.org.uk_-_4586496.jpg",
+    credit: "Photo: Ian S, CC BY-SA 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Copse_A_Stand,_Silverstone_-_geograph.org.uk_-_4586496.jpg" target="_blank" rel="noopener noreferrer">Ian S</a>, via <a href="https://commons.wikimedia.org/wiki/File:Copse_A_Stand,_Silverstone_-_geograph.org.uk_-_4586496.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    circuitSlug: "suzuka-international-racing-course",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Pksois23",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Suzuka_circuit_ino_station_2026.jpg",
+    credit: "Photo: Pksois23, CC0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Suzuka_circuit_ino_station_2026.jpg" target="_blank" rel="noopener noreferrer">Pksois23</a>, via <a href="https://commons.wikimedia.org/wiki/File:Suzuka_circuit_ino_station_2026.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>',
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    circuitSlug: "suzuka-international-racing-course",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Wata0929",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Suzukacircuit_main-straight.jpg",
+    credit: "Photo: Wata0929, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Suzukacircuit_main-straight.jpg" target="_blank" rel="noopener noreferrer">Wata0929</a>, via <a href="https://commons.wikimedia.org/wiki/File:Suzukacircuit_main-straight.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "suzuka-international-racing-course",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Morio",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Suzuka_Circuit_11th_corner_Hairpin_2011.jpg",
+    credit: "Photo: Morio, CC BY-SA 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Suzuka_Circuit_11th_corner_Hairpin_2011.jpg" target="_blank" rel="noopener noreferrer">Morio</a>, via <a href="https://commons.wikimedia.org/wiki/File:Suzuka_Circuit_11th_corner_Hairpin_2011.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    circuitSlug: "suzuka-international-racing-course",
+    slot: "photo-stand-grandstand-v2-main-straight",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "gundam2345",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:%E9%88%B4%E9%B9%BF%E3%82%B5%E3%83%BC%E3%82%AD%E3%83%83%E3%83%88_-_panoramio_-_gundam2345_(3).jpg",
+    credit: "Photo: gundam2345, CC BY 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:%E9%88%B4%E9%B9%BF%E3%82%B5%E3%83%BC%E3%82%AD%E3%83%83%E3%83%88_-_panoramio_-_gundam2345_(3).jpg" target="_blank" rel="noopener noreferrer">gundam2345</a>, via <a href="https://commons.wikimedia.org/wiki/File:%E9%88%B4%E9%B9%BF%E3%82%B5%E3%83%BC%E3%82%AD%E3%83%83%E3%83%88_-_panoramio_-_gundam2345_(3).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>',
+    licence: "CC BY 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/3.0"
+  },
+  {
+    circuitSlug: "yas-marina-circuit",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Oleg Yunakov",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Zayed_International_Airport_-_01.jpg",
+    credit: "Photo: Oleg Yunakov, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Zayed_International_Airport_-_01.jpg" target="_blank" rel="noopener noreferrer">Oleg Yunakov</a>, via <a href="https://commons.wikimedia.org/wiki/File:Zayed_International_Airport_-_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "yas-marina-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "JiteshJagadish",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Yas_Marina_circuit_by_night.jpg",
+    credit: "Photo: JiteshJagadish, CC BY 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Yas_Marina_circuit_by_night.jpg" target="_blank" rel="noopener noreferrer">JiteshJagadish</a>, via <a href="https://commons.wikimedia.org/wiki/File:Yas_Marina_circuit_by_night.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "yas-marina-circuit",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "Jamie C2009",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:GP2_2011_Final_Abu_Dhabi_008.jpg",
+    credit: "Photo: Jamie C2009, CC BY 2.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:GP2_2011_Final_Abu_Dhabi_008.jpg" target="_blank" rel="noopener noreferrer">Jamie C2009</a>, via <a href="https://commons.wikimedia.org/wiki/File:GP2_2011_Final_Abu_Dhabi_008.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  }
+]
+
+export function circuitPhotoSrc(
+  photo: Pick<CircuitPhoto, "circuitSlug" | "slot">,
+  width: number
+): string {
+  return `/images/circuits/${photo.circuitSlug}/${photo.slot}-${width}.webp`
+}
+
+export function circuitPhotoSrcSet(photo: CircuitPhoto): string {
+  return photo.sizes
+    .map(size => `${circuitPhotoSrc(photo, size.width)} ${size.width}w`)
+    .join(", ")
+}
+
+export function findCircuitPhoto(
+  circuitSlug: string,
+  slot: CircuitPhotoSlot
+): CircuitPhoto | null {
+  return (
+    CIRCUIT_PHOTOS.find(
+      photo => photo.circuitSlug === circuitSlug && photo.slot === slot
+    ) ?? null
+  )
+}

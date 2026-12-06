@@ -5,19 +5,26 @@ import { Suspense } from "react"
 import { getAuthedUserId } from "@/lib/auth"
 import {
   getRaceByIdAction,
-  getRaceBySlugAction
+  getRaceBySlugAction,
+  getRacesAction
 } from "@/actions/db/races-actions"
-import { getCircuitWithDetailsAction } from "@/actions/db/circuits-actions"
+import {
+  getCircuitWithDetailsAction,
+  getHubCircuitsAction
+} from "@/actions/db/circuits-actions"
 import { getGrandstandsByCircuitAction } from "@/actions/db/grandstands-actions"
 import { getUserTripForRaceAction } from "@/actions/db/trips-actions"
 import { notFound } from "next/navigation"
 import { RaceDetailsPage } from "@/components/races/RaceDetailsPage"
+import { loadRacePageContent } from "@/lib/load-race-page-content"
 import { RaceHeroIsland } from "@/components/races/race-hero-island"
 import { RaceTrail } from "@/components/races/race-trail"
 import { raceDetailTrail } from "@/lib/race-trail"
 import LocalAttractions from "@/components/races/LocalAttractions"
+import { withAttractionDetails } from "@/lib/attraction-details"
 import { RaceWithDetails } from "@/types/race"
 import { getRaceHistoryAction } from "@/actions/db/race-history-actions"
+import { getReviewsAction } from "@/actions/db/community-actions"
 import { getPublicCoverageSummariesAction } from "@/actions/db/public-coverage-actions"
 import { Metadata } from "next"
 import {
@@ -32,7 +39,15 @@ import {
   serializeJsonLd
 } from "@/lib/site-metadata"
 import { raceHasTicketListingsAction } from "@/actions/db/ticket-listing-actions"
+import { publicTicketListingState } from "@/lib/public-ticket-status"
 import { grandstandHrefForRace } from "@/lib/circuit-race-links"
+import { circuitHubPath } from "@/lib/circuit-hubs"
+import {
+  hubPathIfListed,
+  resolveFinishedRaceFollowOn,
+  type FinishedRaceFollowOn,
+  type NextEditionRace
+} from "@/lib/finished-race-next-edition"
 import { raceCardImage } from "@/lib/race-series-image"
 import {
   RACE_HERO_LCP_PRELOAD_MEDIA,
@@ -86,6 +101,35 @@ const getRaceData = cache(async function getRaceData(id: string) {
   }
 })
 
+const getPublicRaceList = cache(async function getPublicRaceList() {
+  const result = await getRacesAction({ excludeCancelled: true })
+  return result.isSuccess ? result.data : []
+})
+
+const getHubCircuitIds = cache(async function getHubCircuitIds() {
+  const result = await getHubCircuitsAction()
+  return result.isSuccess
+    ? new Set(result.data.map(circuit => circuit.id))
+    : new Set<string>()
+})
+
+async function finishedRaceFollowOnFor(
+  race: NextEditionRace,
+  asOf: Date
+): Promise<FinishedRaceFollowOn> {
+  const [races, hubIds] = await Promise.all([
+    getPublicRaceList(),
+    getHubCircuitIds()
+  ])
+  return resolveFinishedRaceFollowOn(race, races, {
+    circuitHubPath: hubPathIfListed(
+      { id: race.circuit_id ?? race.circuit?.id, name: race.circuit?.name },
+      hubIds
+    ),
+    asOf
+  })
+}
+
 export async function generateMetadata({
   params
 }: RacePageProps): Promise<Metadata> {
@@ -108,14 +152,6 @@ export async function generateMetadata({
     circuitLocation: circuit?.location
   })
 
-  const finished = raceHasFinished(
-    {
-      status: race.status,
-      date: race.date,
-      weekend_end: race.weekend_end
-    },
-    new Date()
-  )
   const seo = pageSeo(race.slug ? `/races/${race.slug}` : `/races/${id}`)
 
   return {
@@ -127,8 +163,7 @@ export async function generateMetadata({
       description: copy.openGraph.description,
       url: seo.openGraph.url,
       images: seo.openGraph.images
-    },
-    ...(finished ? { robots: { index: false, follow: true } } : {})
+    }
   }
 }
 
@@ -157,7 +192,13 @@ export default async function RacePage({
   }
 
   const raceRow = data.race
-  const hasTicketListings = await raceHasTicketListingsAction(raceRow.id)
+  const asOf = new Date()
+  const [hasTicketListings, finishedRaceFollowOn] = await Promise.all([
+    raceHasTicketListingsAction(raceRow.id),
+    raceHasFinished(raceRow, asOf)
+      ? finishedRaceFollowOnFor(raceRow, asOf)
+      : Promise.resolve(null)
+  ])
   const heroImage = raceCardImage(raceRow)
   const heroPreload = raceHeroLcpHref(heroImage.src)
   const racePath = raceRow.slug
@@ -176,7 +217,7 @@ export default async function RacePage({
   })
 
   return (
-    <div className="space-y-8 sm:container sm:py-8">
+    <div className="max-w-page sm:px-gutter mx-auto w-full space-y-8 sm:py-8">
       {heroPreload ? (
         <link
           rel="preload"
@@ -186,7 +227,9 @@ export default async function RacePage({
           fetchPriority="high"
         />
       ) : null}
-      <RaceTrail items={raceDetailTrail(raceRow.name, racePath)} />
+      <div className="px-4 sm:px-0">
+        <RaceTrail items={raceDetailTrail(raceRow.name, racePath)} />
+      </div>
       {sportsEvent ? (
         <script
           type="application/ld+json"
@@ -197,7 +240,11 @@ export default async function RacePage({
       ) : null}
       <RaceHeroIsland
         race={raceRow}
-        ticketListings={hasTicketListings ? "listed" : "empty"}
+        ticketListings={publicTicketListingState({
+          hasListings: hasTicketListings,
+          slug: raceRow.slug
+        })}
+        finishedRaceFollowOn={finishedRaceFollowOn}
       />
       <Suspense
         fallback={<div aria-hidden="true" style={{ minHeight: "50vh" }} />}
@@ -232,13 +279,17 @@ async function RaceDetailsLoaded({
     return notFound()
   }
   const circuitData = circuitResult.data
+  const asOf = new Date()
 
   const [
     historyResult,
     coverageResult,
     tripResult,
     hasTicketListings,
-    grandstandsResult
+    grandstandsResult,
+    hubCircuitsResult,
+    reviewsResult,
+    finishedRaceFollowOn
   ] = await Promise.all([
     getRaceHistoryAction(raceRow.id),
     getPublicCoverageSummariesAction([raceRow.id]),
@@ -246,7 +297,12 @@ async function RaceDetailsLoaded({
       ? getUserTripForRaceAction(userId, raceRow.id)
       : Promise.resolve(null),
     raceHasTicketListingsAction(raceRow.id),
-    getGrandstandsByCircuitAction(circuitData.id)
+    getGrandstandsByCircuitAction(circuitData.id),
+    getHubCircuitsAction(),
+    getReviewsAction(raceRow.id),
+    raceHasFinished(raceRow, asOf)
+      ? finishedRaceFollowOnFor(raceRow, asOf)
+      : Promise.resolve(null)
   ])
   const coverage = coverageResult.isSuccess
     ? (coverageResult.data[0] ?? null)
@@ -261,6 +317,11 @@ async function RaceDetailsLoaded({
   const raceWithDetails: RaceWithDetails = {
     ...raceRow,
     status: raceRow.status,
+    circuit_hub_path:
+      hubCircuitsResult.isSuccess &&
+      hubCircuitsResult.data.some(hub => hub.id === circuitData.id)
+        ? circuitHubPath(circuitData.name)
+        : null,
     circuit: circuitData
       ? {
           id: circuitData.id,
@@ -297,7 +358,10 @@ async function RaceDetailsLoaded({
             created_at: location.createdAt.toISOString(),
             updated_at: location.updatedAt.toISOString()
           })),
-          local_attractions: circuitData.local_attractions?.map(attraction => ({
+          local_attractions: withAttractionDetails(
+            circuitData.name,
+            circuitData.local_attractions
+          ).map(attraction => ({
             id: attraction.id,
             circuit_id: attraction.circuitId,
             name: attraction.name,
@@ -318,6 +382,7 @@ async function RaceDetailsLoaded({
             price_range: attraction.price_range || null,
             f1_relevance: attraction.f1_relevance || null,
             peak_times: attraction.peak_times || null,
+            details: attraction.details,
             created_at: attraction.createdAt.toISOString(),
             updated_at: attraction.updatedAt.toISOString()
           })),
@@ -335,6 +400,8 @@ async function RaceDetailsLoaded({
       : null
   }
 
+  const pageContent = loadRacePageContent(raceWithDetails)
+
   return (
     <RaceDetailsPage
       race={raceWithDetails}
@@ -344,7 +411,11 @@ async function RaceDetailsLoaded({
       existingTripId={existingTripId}
       history={historyResult.isSuccess ? historyResult.data : undefined}
       coverage={coverage}
-      ticketListings={hasTicketListings ? "listed" : "empty"}
+      ticketListings={publicTicketListingState({
+        hasListings: hasTicketListings,
+        slug: raceRow.slug
+      })}
+      reviewCount={reviewsResult.isSuccess ? reviewsResult.data.length : 0}
       grandstandHref={
         grandstandsResult.isSuccess
           ? grandstandHrefForRace({
@@ -354,6 +425,11 @@ async function RaceDetailsLoaded({
             })
           : null
       }
+      scheduleSessions={pageContent.scheduleSessions}
+      travelContent={pageContent.travelContent}
+      hubHasTravel={pageContent.hubHasTravel}
+      raceFacts={pageContent.raceFacts}
+      finishedRaceFollowOn={finishedRaceFollowOn}
     />
   )
 }

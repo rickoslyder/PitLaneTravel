@@ -1,6 +1,9 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
+import { F1TicketSaleTable } from "@/components/guides/f1-ticket-sale-table"
 import { f1TicketSaleFaq } from "@/data/guides/f1-2027-ticket-on-sale-faq"
 import { f1TicketSales2027 } from "@/data/guides/f1-2027-ticket-sales"
 import { getGuide } from "./guides"
@@ -51,7 +54,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(guide!.body).not.toContain("buying-f1-tickets-safely")
     expect(guide!.body).toContain("Our only affiliate link here is to Airalo")
     expect(guide!.body).toContain("https://airalo.pxf.io/PzEM6e")
-    expect(guide!.updatedAt).toBe("2026-11-09")
+    expect(guide!.updatedAt).toBe("2026-11-28")
 
     const buckets = {
       Confirmed: 0,
@@ -81,7 +84,7 @@ describe("2027 F1 ticket on-sale guide", () => {
         .map(row => row.race.split(" (")[0])
     ).toEqual(["China", "Türkiye", "Las Vegas", "Qatar", "Abu Dhabi"])
     expect(guide!.body).toContain(
-      "**Count on 9 Nov 2026:** 16 Confirmed, 3 Reported (Portugal, Hungary's opening date, and São Paulo's phase dates) and 5 Not announced."
+      "**Count on 28 Nov 2026:** 16 Confirmed, 3 Reported (Portugal, Hungary's opening date, and São Paulo's phase dates) and 5 Not announced."
     )
     const nextSales = guide!.body.split("## Next sales to watch")[1] ?? ""
     expect(nextSales.indexOf("**Suzuka:")).toBeLessThan(
@@ -152,5 +155,30 @@ describe("2027 F1 ticket on-sale guide", () => {
       "utf8"
     )
     expect(source).not.toContain("<!--")
+  })
+})
+
+describe("F1 ticket on-sale table markup", () => {
+  const html = renderToStaticMarkup(
+    createElement(F1TicketSaleTable, { rows: f1TicketSales2027 })
+  )
+
+  it("is a keyboard-accessible scroll region with card labels on each cell", () => {
+    expect(html).toContain("guide-tracker-scroll-wrap")
+    expect(html).toContain("guide-tracker-scroll-frame")
+    expect(html).toContain("guide-tracker-scroll")
+    expect(html).toContain("guide-tracker-value")
+    expect(html).toContain('aria-label="Formula 1 2027 ticket on-sale dates"')
+    expect(html).not.toContain('role="region"')
+    expect(html).not.toContain('tabindex="0"')
+    expect(html).toContain('role="table"')
+    expect(html).toContain('role="row"')
+    expect(html).toContain('role="columnheader"')
+    expect(html).toContain('role="cell"')
+    expect(html).toContain('data-overflow="false"')
+    // The hint is client-only, after a ResizeObserver check for overflow.
+    expect(html).not.toContain("Scroll sideways to see every column")
+    expect(html).toContain('data-label="Source + checked"')
+    expect(html).toContain("bahraingp.com release")
   })
 })

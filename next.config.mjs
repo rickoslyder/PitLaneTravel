@@ -23,9 +23,15 @@ const polyfillModule = require.resolve(
 const stripBaselinePolyfillsLoader = fileURLToPath(
   new URL("./config/strip-baseline-polyfills-loader.cjs", import.meta.url)
 )
+const reactHydrationReplayLoader = fileURLToPath(
+  new URL("./config/react-hydration-replay-loader.cjs", import.meta.url)
+)
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // So /flights/, /hotels/ and /transport/ can 301 in one hop. Next's default
+  // 308 would otherwise win. Other trailing slashes are handled in middleware.
+  skipTrailingSlashRedirect: true,
   // Do not set experimental.inlineCss. Next puts the whole Tailwind sheet in
   // a render-blocking <style> and again in the flight payload, which raises
   // mobile FCP and the /series/f1 main-thread time.
@@ -35,7 +41,10 @@ const nextConfig = {
     "/guides": ["./content/guides/**/*"],
     "/guides/[slug]": ["./content/guides/**/*"],
     "/guides/[slug]/[subpage]": ["./content/guides/**/*"],
-    "/sitemap.xml": ["./content/guides/**/*"]
+    "/circuits": ["./content/circuit-hubs/**/*"],
+    "/circuits/[slug]": ["./content/circuit-hubs/**/*"],
+    "/races/[slug]": ["./content/circuit-hubs/**/*"],
+    "/sitemap.xml": ["./content/guides/**/*", "./content/circuit-hubs/**/*"]
   },
   images: {
     formats: ["image/avif", "image/webp"],
@@ -65,7 +74,42 @@ const nextConfig = {
         source: "/blog/:path*",
         destination: "/guides",
         permanent: true
-      }
+      },
+      // Old dashboard-sidebar links that never had pages.
+      {
+        source: "/circuits/guide",
+        destination: "/circuits",
+        permanent: true
+      },
+      {
+        source: "/circuits/weather",
+        destination: "/circuits",
+        permanent: true
+      },
+      {
+        source: "/circuits/:slug/guide",
+        destination: "/circuits/:slug",
+        permanent: true
+      },
+      // Flights, hotels and transport now live on each circuit's page.
+      // Ship these redirects after those circuit pages are live, so visitors
+      // land on getting-there content. Exact paths only: /flights/confirmation
+      // keeps working. Trailing slashes go straight to /circuits, not via a
+      // second hop.
+      ...["/flights", "/hotels", "/transport"].flatMap(source => [
+        { source, destination: "/circuits", statusCode: 301 },
+        { source: `${source}/`, destination: "/circuits", statusCode: 301 }
+      ]),
+      // Short slugs that were live before the hub pages, now official names.
+      ...[
+        ["/circuits/portimao", "/circuits/autodromo-internacional-do-algarve"],
+        ["/circuits/sepang", "/circuits/petronas-sepang-international-circuit"]
+      ].flatMap(([source, destination]) => [
+        { source, destination, statusCode: 301 },
+        { source: `${source}/`, destination, statusCode: 301 },
+        { source: `${source}/grandstands`, destination, statusCode: 301 },
+        { source: `${source}/grandstands/`, destination, statusCode: 301 }
+      ])
     ]
   },
   webpack(config) {
@@ -79,6 +123,15 @@ const nextConfig = {
       test: /[\\/]posthog-js[\\/]dist[\\/].+\.js$/,
       enforce: "pre",
       loader: stripBaselinePolyfillsLoader
+    })
+    // The React DOM client bundled with Next 15.5 can lose its place when a
+    // host element is replayed during hydration, which shows up as an
+    // intermittent hydration mismatch on long pages. The loader adds React's
+    // upstream fix and does nothing once the bundled React has it.
+    config.module.rules.push({
+      test: /[\\/]next[\\/]dist[\\/]compiled[\\/]react-dom(?:-experimental)?[\\/]cjs[\\/]react-dom-(?:client|profiling)\.(?:production|profiling|development)\.js$/,
+      enforce: "pre",
+      loader: reactHydrationReplayLoader
     })
     config.plugins ??= []
     config.plugins.push(new RacesStylesheetManifestPlugin())

@@ -90,7 +90,8 @@ test.describe("what fans wish they'd known", () => {
     await expect(
       abuDhabiBox.getByRole("heading", {
         level: 3,
-        name: "What you can bring"
+        name: "What you can bring",
+        exact: true
       })
     ).toBeVisible()
     await expect(abuDhabiBox).toContainText(

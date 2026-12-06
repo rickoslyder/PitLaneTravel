@@ -5,7 +5,8 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import type { SelectGrandstand } from "@/db/schema/grandstands-schema"
 import { formatBestFor } from "@/lib/grandstand-copy"
-import { GrandstandCard, GrandstandPriceLegend } from "./grandstand-card"
+import { GrandstandCard } from "./grandstand-card"
+import { GrandstandLegend } from "./grandstand-legend"
 
 function stand(overrides: Partial<SelectGrandstand> = {}): SelectGrandstand {
   return {
@@ -193,7 +194,7 @@ describe("GrandstandCard public copy", () => {
   })
 
   it("shows the price-band legend without amounts", () => {
-    const html = renderToStaticMarkup(createElement(GrandstandPriceLegend))
+    const html = renderToStaticMarkup(createElement(GrandstandLegend))
     expect(html).toContain("Budget, Mid-range and Premium")
     expect(html).toContain("not ticket prices")
     expect(html).not.toMatch(/[£$€]/)

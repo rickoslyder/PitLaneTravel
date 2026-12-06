@@ -24,6 +24,7 @@ import {
 interface UpcomingRacesProps {
   races: RaceWithCircuitAndSeries[]
   coverageByRaceId?: Record<string, PublicCoverageSummary>
+  intro?: string
 }
 
 function subscribeUpcomingRacesViewport(onStoreChange: () => void) {
@@ -39,7 +40,11 @@ function getUpcomingRacesServerSnapshot() {
   return UPCOMING_RACES_SSR_VISIBLE_COUNT
 }
 
-export function UpcomingRaces({ races, coverageByRaceId }: UpcomingRacesProps) {
+export function UpcomingRaces({
+  races,
+  coverageByRaceId,
+  intro
+}: UpcomingRacesProps) {
   const [currentIndex, setCurrentIndex] = useState(0)
   const visibleCount = useSyncExternalStore(
     subscribeUpcomingRacesViewport,
@@ -64,12 +69,12 @@ export function UpcomingRaces({ races, coverageByRaceId }: UpcomingRacesProps) {
   const visibleRaces = races.slice(currentIndex, currentIndex + visibleCount)
 
   return (
-    <section className="bg-background py-20">
-      <div className="container mx-auto px-4">
+    <section data-home-upcoming="" className="bg-background py-20">
+      <div className="max-w-page px-gutter mx-auto w-full">
         <div className="text-center">
           <h2 className="mb-4 text-4xl font-bold">Upcoming Races</h2>
           <p className="text-muted-foreground mx-auto mb-12 max-w-2xl text-lg">
-            Upcoming events from the public five-series calendar
+            {intro ?? "Upcoming events from the race calendar."}
           </p>
         </div>
 
@@ -135,7 +140,8 @@ export function UpcomingRaces({ races, coverageByRaceId }: UpcomingRacesProps) {
                             {
                               weekday: "long",
                               month: "long",
-                              day: "numeric"
+                              day: "numeric",
+                              year: "numeric"
                             },
                             race.circuit?.timezone_id
                           )}

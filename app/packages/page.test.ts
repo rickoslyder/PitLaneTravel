@@ -13,9 +13,11 @@ describe("packages page metadata", () => {
   const seo = pageSeo("/packages")
 
   it("publishes a unique title, description, canonical, and Open Graph tags", () => {
-    expect(copy.packagesTitle).toBe("Race Packages | PitLane Travel")
+    expect(copy.packagesTitle).toBe(
+      "Official F1 Packages 2027 | PitLane Travel"
+    )
     expect(copy.packagesDescription).toBe(
-      "Race packages for F1 and MotoGP are on the way. Find your race and get tickets in the meantime."
+      "Official 2027 Formula 1 travel packages for every race, from F1 Experiences, the circuits and the official F1 store, with each seller's from-price."
     )
     expect(seo.alternates.canonical).toBe(
       "https://www.pitlanetravel.com/packages"
@@ -32,9 +34,52 @@ describe("packages page metadata", () => {
     expect(source).toContain("twitter:")
   })
 
-  it("does not set a robots directive", () => {
-    expect(source).not.toMatch(/\brobots\b/)
-    expect(source).not.toMatch(/noindex/)
-    expect(source).not.toMatch(/index:\s*false/)
+  it("is indexable now that packages are listed", () => {
+    expect(source).not.toContain("index: false")
+  })
+
+  it("keeps race titles below the sticky header after an in-page jump", () => {
+    const component = readFileSync(
+      path.join(process.cwd(), "components/packages/official-packages.tsx"),
+      "utf8"
+    )
+    expect(component).toMatch(/<h2[^>]*\bid=\{id\}[^>]*\bscroll-mt-24/)
+  })
+})
+
+describe("packages option C (compact mobile)", () => {
+  const page = readFileSync(
+    path.join(process.cwd(), "app/packages/page.tsx"),
+    "utf8"
+  )
+  const options = readFileSync(
+    path.join(process.cwd(), "components/packages/more-package-options.tsx"),
+    "utf8"
+  )
+
+  it("keeps the long methodology on desktop and a shorter price line on mobile", () => {
+    expect(page).toMatch(/className="hidden md:block"/)
+    expect(page).toContain("For each race we list the lowest F1 Experiences")
+    expect(page).toMatch(/className="md:hidden"/)
+    expect(page).toContain("Prices are the &quot;from&quot; figure")
+  })
+
+  it("scrolls the jump row on mobile and wraps it from the md breakpoint", () => {
+    expect(page).toContain("overflow-x-auto")
+    expect(page).toContain("md:flex-wrap")
+    expect(page).toContain("md:overflow-visible")
+    // Fade, not a chevron overlay, with end padding so chips can scroll clear.
+    expect(page).toContain("pr-8")
+    expect(page).toContain("md:pr-0")
+    expect(page).toContain("bg-gradient-to-l")
+    expect(page).not.toContain("ChevronRight")
+  })
+
+  it("uses a real More options control and leaves hidden cards in the markup", () => {
+    expect(options).toContain("aria-expanded")
+    expect(options).toContain("aria-controls")
+    expect(options).toContain("More options")
+    expect(options).toContain("{children}")
+    expect(options).toContain("hidden space-y-6 md:block")
   })
 })

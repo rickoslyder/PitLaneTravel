@@ -1,5 +1,6 @@
 "use server"
 
+import { PageContainer } from "@/components/design/page-intro"
 import { getAuthedUserId } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import { getFlightBookingByIdAction } from "@/actions/db/flight-bookings-actions"
@@ -34,8 +35,8 @@ export default async function FlightConfirmationPage({
   }
 
   return (
-    <div className="container py-8">
+    <PageContainer className="py-8">
       <BookingConfirmationPage booking={result.data} />
-    </div>
+    </PageContainer>
   )
 }

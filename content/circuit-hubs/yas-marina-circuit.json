@@ -1,0 +1,132 @@
+{
+  "slug": "yas-marina-circuit",
+  "sources": [
+    "https://www.yasmarinacircuit.com/en/faq",
+    "https://www.abudhabigp.com/en/faq"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Zayed International, Abu Dhabi",
+        "code": "AUH",
+        "distance": "about 15 km",
+        "note": "10 minutes by taxi, according to the circuit.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Taxi and ride-hailing",
+      "Free shuttles on Yas Island",
+      "Yas Express"
+    ],
+    "stayAreas": [
+      {
+        "name": "Yas Island",
+        "summary": "A number of hotels within 2 km of the circuit, including the Iconic Yas Hotel, with free island shuttles."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Yas Marina Circuit is on Yas Island, north-east of Abu Dhabi city. It hosts the F1 Abu Dhabi Grand Prix. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "items": [
+            {
+              "label": "Zayed International, Abu Dhabi (AUH)",
+              "text": "About 15 km. 10 minutes by taxi, according to the circuit."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "taxi-and-ride-hailing",
+          "title": "Taxi and ride-hailing",
+          "intro": "Call Abu Dhabi taxis on 600 53 53 53, or use the Careem or Uber apps.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "free-shuttles-on-yas-island",
+          "title": "Free shuttles on Yas Island",
+          "intro": "During the Grand Prix, free circuit shuttles run around Yas Island. The Abu Dhabi GP app shows your nearest stop. If you park at Yas Mall, shuttle buses take you to the circuit, and all of them have wheelchair ramps.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "yas-express",
+          "title": "Yas Express",
+          "intro": "Outside event times, the free Yas Express island shuttle runs daily from 09:00 to 21:00.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Check the Abu Dhabi GP app for the nearest shuttle stop to your hotel."
+            },
+            {
+              "text": "Parking at Yas Mall? Use the shuttle buses to the circuit."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "yas-island",
+          "title": "Yas Island",
+          "body": "A number of hotels within 2 km of the circuit, including the Iconic Yas Hotel, with free island shuttles."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at yas-marina-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "yas-marina-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at yas-marina-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near yas-marina-circuit",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#abu-dhabi-grand-prix"
+}

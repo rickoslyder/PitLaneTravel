@@ -1,4 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { kmToMilesText } from "@/lib/format-distance"
 import { RaceWithDetails } from "@/types/race"
 
 interface TrackOverviewProps {
@@ -36,7 +37,7 @@ export function TrackOverview({ circuit }: TrackOverviewProps) {
                     {details.length}
                   </div>
                   <div className="text-muted-foreground text-xs sm:text-sm">
-                    km
+                    km ({kmToMilesText(Number(details.length))} mi)
                   </div>
                 </div>
               </div>

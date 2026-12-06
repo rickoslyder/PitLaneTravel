@@ -6,6 +6,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator
 } from "@/components/ui/breadcrumb"
+import { PageIntro } from "@/components/design/page-intro"
 import { brand } from "@/config/brand"
 import {
   buildGuidesIndexBreadcrumbJsonLd,
@@ -46,7 +47,7 @@ export default function GuidesIndexPage() {
   const guides = listGuides()
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:py-16">
+    <div className="max-w-page px-gutter mx-auto w-full py-12 sm:py-16">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -67,16 +68,9 @@ export default function GuidesIndexPage() {
         </BreadcrumbList>
       </Breadcrumb>
 
-      <header className="mt-6">
-        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
-          Guides
-        </h1>
-        <p className="text-muted-foreground mt-4 text-lg leading-relaxed">
-          {description}
-        </p>
-      </header>
+      <PageIntro className="mt-6 py-0" title="Guides" lede={description} />
 
-      <div className="mt-10 divide-y">
+      <div className="max-w-reading mt-10 divide-y">
         {guides.map(guide => (
           <article key={guide.slug} className="py-8 first:pt-0">
             <h2 className="text-xl font-semibold tracking-tight">

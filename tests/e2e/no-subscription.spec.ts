@@ -15,7 +15,7 @@ const activePublicChromeFiles = [
   "app/(marketing)/layout.tsx",
   "app/not-found.tsx",
   "components/header.tsx",
-  "components/Footer.tsx"
+  "components/site-footer.tsx"
 ] as const
 
 const preservedStripeFiles = [
@@ -125,7 +125,7 @@ describe("PLT-007 disable valueless subscription surface", () => {
         "app/(marketing)/layout.tsx",
         "app/not-found.tsx",
         "components/header.tsx",
-        "components/Footer.tsx"
+        "components/site-footer.tsx"
       ])
     })
 

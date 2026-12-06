@@ -70,6 +70,7 @@ import { HeroSection, HeroStats } from "@/components/landing/hero"
 import FaqSection from "@/components/FaqSection"
 import WhyChooseFeaturesSection from "@/components/WhyChooseFeaturesSection"
 import Header from "@/components/header"
+import { SiteFooter } from "@/components/site-footer"
 import HelpPage from "@/app/(marketing)/help/page"
 
 function html(element: ReturnType<typeof createElement>): string {
@@ -114,11 +115,26 @@ describe("switched copy rendering", () => {
     )
   })
 
-  it("shows the Packages nav link only when asked", () => {
-    const hidden = html(createElement(Header))
-    const shown = html(createElement(Header, { showPackagesLink: true }))
+  it("keeps Packages out of the top nav and lists it in the footer only when live", () => {
+    expect(html(createElement(Header))).not.toContain('href="/packages"')
+    const hidden = html(createElement(SiteFooter, { packagesLive: false }))
+    const shown = html(createElement(SiteFooter, { packagesLive: true }))
     expect(hidden).not.toContain('href="/packages"')
     expect(shown).toContain('href="/packages"')
+  })
+
+  it("titles the footer columns with h2 so they follow any page h1 in order", () => {
+    const footer = html(createElement(SiteFooter, { packagesLive: false }))
+    expect(footer).not.toMatch(/<h[3-6][\s>]/)
+    for (const title of [
+      "About PitLane Travel",
+      "Championships",
+      "Explore",
+      "Support",
+      "Legal"
+    ]) {
+      expect(footer).toMatch(new RegExp(`<h2[^>]*>${title}</h2>`))
+    }
   })
 
   describe("help page", () => {
@@ -129,7 +145,7 @@ describe("switched copy rendering", () => {
     it("renders both switch states from getPackagesAvailability", async () => {
       availability.mockResolvedValue({ siteWide: false, byRace: () => false })
       const none = html(await HelpPage())
-      expect(none).toContain("Tickets, seats, flights and hotels, answered.")
+      expect(none).toContain("Tickets, seats and travel, answered.")
       expect(none).not.toContain("Packages and VIP")
 
       availability.mockResolvedValue({ siteWide: true, byRace: () => true })

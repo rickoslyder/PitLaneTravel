@@ -190,4 +190,21 @@ describe("guide figures", () => {
     expect(guideFigureAssetPaths().join("\n")).not.toContain("price-ladder")
     expect(ids).toHaveLength(33)
   })
+
+  it("names the clash table from the heading before the figure, not the later Sources heading", () => {
+    const clash = segmentGuide(
+      "two-races-one-trip-2027",
+      guideSource("two-races-one-trip-2027")
+    ).find(
+      segment =>
+        segment.kind === "markdown" &&
+        segment.text.includes("| Weekend | Clashing events | Sources |")
+    )
+    expect(clash?.kind).toBe("markdown")
+    if (!clash || clash.kind !== "markdown") return
+    expect(clash.sectionTitle).toBe(
+      "Weekends that clash in 2027 (so you can only pick one)"
+    )
+    expect(clash.sectionTitle).not.toBe("Sources")
+  })
 })

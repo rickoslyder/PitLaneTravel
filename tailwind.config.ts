@@ -6,6 +6,11 @@ Configures Tailwind CSS for the app.
 
 import type { Config } from "tailwindcss"
 import { globalContent } from "./config/tailwind-content"
+import {
+  containerWidths,
+  displayScale,
+  fontScale
+} from "./config/design-tokens"
 
 const config = {
   darkMode: ["class"],
@@ -16,12 +21,35 @@ const config = {
   theme: {
     container: {
       center: true,
-      padding: "2rem",
+      padding: { DEFAULT: "1rem", sm: "1.5rem" },
       screens: {
-        "2xl": "1400px"
+        "2xl": containerWidths.page
       }
     },
+    // Six text sizes site-wide. Every Tailwind size key maps onto one of
+    // them, so existing classes snap to the scale. See config/design-tokens.ts.
+    fontSize: { ...fontScale, ...displayScale },
     extend: {
+      maxWidth: {
+        // Three container widths. Wider keys snap to `page`, the mid keys
+        // to `reading`. Small keys (sm, md, lg) stay for dialogs and cards.
+        page: containerWidths.page,
+        reading: containerWidths.reading,
+        measure: containerWidths.measure,
+        xl: containerWidths.reading,
+        "2xl": containerWidths.reading,
+        "3xl": containerWidths.reading,
+        "4xl": containerWidths.page,
+        "5xl": containerWidths.page,
+        "6xl": containerWidths.page,
+        "7xl": containerWidths.page,
+        "screen-xl": containerWidths.page,
+        "screen-2xl": containerWidths.page
+      },
+      spacing: {
+        gutter: "var(--space-gutter)",
+        section: "var(--space-section)"
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -56,10 +84,35 @@ const config = {
           DEFAULT: "hsl(var(--card))",
           foreground: "hsl(var(--card-foreground))"
         },
+        success: {
+          DEFAULT: "hsl(var(--success))",
+          foreground: "hsl(var(--success-foreground))"
+        },
+        warning: {
+          DEFAULT: "hsl(var(--warning))",
+          foreground: "hsl(var(--warning-foreground))"
+        },
+        info: {
+          DEFAULT: "hsl(var(--info))",
+          foreground: "hsl(var(--info-foreground))"
+        },
         brand: {
           DEFAULT: "var(--brand)",
           foreground: "var(--brand-foreground)",
-          hover: "var(--brand-hover)"
+          hover: "var(--brand-hover)",
+          pressed: "var(--brand-pressed)",
+          tint: "var(--brand-tint)",
+          halo: "var(--brand-halo)",
+          text: "var(--brand-text)"
+        },
+        copper: {
+          50: "#fbf4ec",
+          100: "#f5e9dc",
+          300: "#d9a273",
+          500: "#c9905f",
+          700: "#8b5a2e",
+          800: "#6f4522",
+          900: "#4a2f17"
         },
         sidebar: {
           DEFAULT: "hsl(var(--sidebar-background))",

@@ -14,7 +14,7 @@ export function ViewSwitcher({ viewType, onViewChange }: ViewSwitcherProps) {
   return (
     <div className="flex items-center gap-2">
       <Button
-        variant={viewType === "grid" ? "default" : "ghost"}
+        variant={viewType === "grid" ? "selected" : "ghost"}
         size="icon"
         onClick={() => onViewChange("grid")}
         aria-label="Grid view"
@@ -23,7 +23,7 @@ export function ViewSwitcher({ viewType, onViewChange }: ViewSwitcherProps) {
         <LayoutGrid className="size-4" />
       </Button>
       <Button
-        variant={viewType === "list" ? "default" : "ghost"}
+        variant={viewType === "list" ? "selected" : "ghost"}
         size="icon"
         onClick={() => onViewChange("list")}
         aria-label="List view"

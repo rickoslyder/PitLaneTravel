@@ -1,0 +1,144 @@
+{
+  "slug": "world-wide-technology-raceway-gateway",
+  "sources": [
+    "https://wwtraceway.com/map-directions/",
+    "https://wwtraceway.com/indycar-race-day-routes/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "St. Louis Lambert International",
+        "code": "STL",
+        "distance": null,
+        "note": "Take the I-70 East across the Stan Musial Veterans Memorial Bridge, then the I-55 North, and leave at the IL-203 North exit.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Race-day parking (IndyCar)"
+    ],
+    "stayAreas": [
+      {
+        "name": "Downtown St. Louis",
+        "summary": "The track says it's about 5 minutes from downtown."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "World Wide Technology Raceway is in Madison, Illinois, across the Mississippi from St. Louis and about 5 minutes from downtown. It hosts IndyCar's Bommarito 500 and NASCAR. There's no public transport or shuttle to the track, so plan to drive. 2027 parking prices haven't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "items": [
+            {
+              "label": "St. Louis Lambert International (STL)",
+              "text": "Take the I-70 East across the Stan Musial Veterans Memorial Bridge, then the I-55 North, and leave at the IL-203 North exit."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": "The address is 700 Raceway Blvd., Madison, IL 62060. From the I-55/70, take the IL-203 North and turn left at the first light (Ohio) into the track.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-parking-indycar",
+          "title": "Race-day parking (IndyCar)",
+          "intro": null,
+          "items": [
+            {
+              "label": "Suite/VIP, Brown South",
+              "text": "advance purchase only."
+            },
+            {
+              "label": "Orange (general, accessible and camping)",
+              "text": "enter via Collinsville Road (Dirtplex entry). It's $20 cash on the day if you don't have a hang tag."
+            },
+            {
+              "label": "Purple (general and infield north lot)",
+              "text": "advance purchase only, about 600 ft past the main gate."
+            },
+            {
+              "label": "\"North 40\" lot",
+              "text": "$10 cash on the day."
+            },
+            {
+              "label": "Motorcycles",
+              "text": "$10 cash."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": "There's no official shuttle, so you'll drive in and walk from your lot.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Bring cash. The on-the-day lots and motorcycle parking are cash only."
+            },
+            {
+              "text": "Buy Purple or Brown South parking in advance, as it isn't sold on the day."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "downtown-st-louis",
+          "title": "Downtown St. Louis",
+          "body": "The track says it's about 5 minutes from downtown."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at world-wide-technology-raceway-gateway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "world-wide-technology-raceway-gateway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at world-wide-technology-raceway-gateway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near world-wide-technology-raceway-gateway",
+      "src": null
+    }
+  ]
+}

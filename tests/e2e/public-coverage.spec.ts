@@ -82,7 +82,7 @@ async function filterPublicCoverageCards(page: Page): Promise<void> {
   expect(response!.ok(), "/races should be HTTP success").toBeTruthy()
 
   await expect(
-    page.getByRole("heading", { name: "Race Calendar", exact: true })
+    page.getByRole("heading", { name: "Motorsport Race Calendar", exact: true })
   ).toBeVisible()
   await expect(
     page.getByRole("button", { name: "Upcoming", exact: true })
@@ -237,6 +237,9 @@ test.describe("public coverage honesty", () => {
       expiredBadge.getByText("Current offers", { exact: true })
     ).toHaveCount(0)
     await expect(freshness).toBeVisible()
+    // CI has intermittently caught two tab panels for a moment during load;
+    // wait until exactly one remains before measuring it.
+    await expect(tabContent).toHaveCount(1)
     await expect(tabContent).toBeVisible()
 
     const expiredBadgeBox = await expiredBadge.boundingBox()

@@ -1,6 +1,17 @@
 import type { ReactNode } from "react"
 import type { F1TicketSaleRow } from "@/data/guides/f1-2027-ticket-sales"
 import { guideAffiliateRel } from "@/lib/guide-links"
+import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
+import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
+import "@/styles/guide-tracker.css"
+
+const COLUMNS = [
+  "Race (2027)",
+  "On-sale date (local / UK)",
+  "Official seller",
+  "Status",
+  "Source + checked"
+] as const
 
 function renderInline(text: string): ReactNode[] {
   const pattern = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g
@@ -26,6 +37,9 @@ function renderInline(text: string): ReactNode[] {
             {link[1]}
           </a>
         )
+        if (rel) {
+          nodes.push("\u00a0", <AffiliateAdTag key={`${key}-ad`} />)
+        }
       }
     }
     key += 1
@@ -41,29 +55,45 @@ export function F1TicketSaleTable({
   rows: readonly F1TicketSaleRow[]
 }) {
   return (
-    <div className="my-6 overflow-x-auto">
-      <table>
+    <GuideTableScroll label="Formula 1 2027 ticket on-sale dates">
+      <table className="guide-tracker guide-tracker-scroll" role="table">
         <thead>
-          <tr>
-            <th>Race (2027)</th>
-            <th>On-sale date (local / UK)</th>
-            <th>Official seller</th>
-            <th>Status</th>
-            <th>Source + checked</th>
+          <tr role="row">
+            {COLUMNS.map(column => (
+              <th key={column} scope="col" role="columnheader">
+                {column}
+              </th>
+            ))}
           </tr>
         </thead>
         <tbody>
           {rows.map(row => (
-            <tr key={row.race}>
-              <td>{row.race}</td>
-              <td>{renderInline(row.onSaleDate)}</td>
-              <td>{row.seller}</td>
-              <td>{renderInline(row.status)}</td>
-              <td>{renderInline(row.source)}</td>
+            <tr key={row.race} role="row">
+              <td role="cell" data-label={COLUMNS[0]}>
+                <span className="guide-tracker-value">{row.race}</span>
+              </td>
+              <td role="cell" data-label={COLUMNS[1]}>
+                <span className="guide-tracker-value">
+                  {renderInline(row.onSaleDate)}
+                </span>
+              </td>
+              <td role="cell" data-label={COLUMNS[2]}>
+                <span className="guide-tracker-value">{row.seller}</span>
+              </td>
+              <td role="cell" data-label={COLUMNS[3]}>
+                <span className="guide-tracker-value">
+                  {renderInline(row.status)}
+                </span>
+              </td>
+              <td role="cell" data-label={COLUMNS[4]}>
+                <span className="guide-tracker-value">
+                  {renderInline(row.source)}
+                </span>
+              </td>
             </tr>
           ))}
         </tbody>
       </table>
-    </div>
+    </GuideTableScroll>
   )
 }

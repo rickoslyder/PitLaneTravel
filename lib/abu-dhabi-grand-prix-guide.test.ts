@@ -60,8 +60,8 @@ function visibleFaqFromBody(
 function visibleFaqFromHtml(
   html: string
 ): Array<{ name: string; text: string }> {
-  const start = html.indexOf('<h2 id="faq">')
-  const end = html.indexOf('<h2 id="sources">', start)
+  const start = html.indexOf('<h2 id="faq"')
+  const end = html.indexOf('<h2 id="sources"', start)
   const section = html.slice(start, end)
   return [...section.matchAll(/<p>([\s\S]*?)<\/p>/g)]
     .map(match => match[1])
@@ -112,9 +112,9 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
     const guide = getGuide(SLUG)
     expect(guide).not.toBeNull()
     expect(guide!.publishedAt).toBe("2026-10-31")
-    expect(guide!.updatedAt).toBe("2026-12-07")
+    expect(guide!.updatedAt).toBe("2026-12-06")
     expect(guide!.body).toContain(
-      '**Official 2026 "from" prices, checked 16 Nov 2026:**'
+      '**What 2026 tickets cost: official "from" prices, checked November 16, 2026.** 2027 prices haven\'t been published yet. Use these only as a guide to the price range.'
     )
     expect(guide!.body).toContain(
       "These are 2026 prices. 2027 prices hadn't been published when we last checked (28 Nov 2026)."
@@ -206,7 +206,7 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
       breadcrumb
     )
     expect(article.datePublished).toBe("2026-10-31")
-    expect(article.dateModified).toBe("2026-12-07")
+    expect(article.dateModified).toBe("2026-12-06")
     expect(article["@type"]).toBe("Article")
     expect(breadcrumb["@type"]).toBe("BreadcrumbList")
 

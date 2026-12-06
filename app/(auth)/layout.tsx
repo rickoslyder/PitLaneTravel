@@ -1,12 +1,13 @@
 /*
 <ai_context>
-This server layout provides a centered layout for (auth) pages.
+Sign-in and sign-up pages sit inside the same site shell as every other page:
+header, breadcrumb, one page title and footer, with Clerk's embedded form below.
 </ai_context>
 */
 
-"use server"
-
 import "@/app/global-styles"
+import { PageContainer } from "@/components/design/page-intro"
+import { PublicShell } from "@/components/public-shell"
 
 interface AuthLayoutProps {
   children: React.ReactNode
@@ -14,12 +15,8 @@ interface AuthLayoutProps {
 
 export default async function AuthLayout({ children }: AuthLayoutProps) {
   return (
-    <main
-      id="main-content"
-      tabIndex={-1}
-      className="flex h-screen items-center justify-center"
-    >
-      {children}
-    </main>
+    <PublicShell>
+      <PageContainer className="pb-section">{children}</PageContainer>
+    </PublicShell>
   )
 }

@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import dynamic from "next/dynamic"
@@ -47,9 +47,23 @@ import {
   RACE_TAB_EVENT,
   takePendingRaceTab
 } from "@/lib/race-tab-event"
+import {
+  isRaceTabVisible,
+  replaceRaceTabQuery,
+  resolveRaceTab,
+  type RaceScheduleSession
+} from "@/components/races/tabs/race-tab-visibility"
+import { raceInfoTabHasData } from "@/components/races/tabs/RaceInfoTab"
+import { RaceSessionTable } from "@/components/races/tabs/RaceSessionTable"
+import type { CircuitTravelContent } from "@/lib/circuit-travel-content"
+import type { RaceFacts } from "@/lib/race-facts"
 import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
+import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { FanTipsSection } from "@/components/races/fan-tips/fan-tips-section"
+import { RaceKeyFacts } from "@/components/races/race-key-facts"
 import { WhereToSit } from "@/components/races/where-to-sit"
+import { AbuDhabi2026PostRace } from "@/components/races/abu-dhabi-2026-post-race"
+import { ABU_DHABI_2026_RACE_SLUG } from "@/data/races/abu-dhabi-grand-prix-2026-result"
 
 // Create a loading component
 function TabLoadingSpinner() {
@@ -111,6 +125,15 @@ interface RaceDetailsPageProps {
    * HTML chunk. The panel then omits its own copy.
    */
   showHero?: boolean
+  /** Official session times. The Schedule tab is hidden without at least one. */
+  scheduleSessions?: RaceScheduleSession[]
+  /** Published review count. The Reviews tab is hidden unless this is greater than 0. */
+  reviewCount?: number
+  travelContent?: CircuitTravelContent | null
+  hubHasTravel?: boolean
+  raceFacts?: RaceFacts | null
+  /** Next edition, circuit hub, or series calendar for a finished race. */
+  finishedRaceFollowOn?: FinishedRaceFollowOn | null
 }
 
 interface TabOption {
@@ -153,19 +176,89 @@ export function RaceDetailsPage({
   coverage,
   ticketListings = "listed",
   grandstandHref,
-  showHero = true
+  showHero = true,
+  scheduleSessions,
+  reviewCount = 0,
+  travelContent = null,
+  hubHasTravel = false,
+  raceFacts = null,
+  finishedRaceFollowOn
 }: RaceDetailsPageProps) {
   const searchParams = useSearchParams()
   const { announce, announcerRef, Announcer } = useAnnouncer()
   const consent = useAnalyticsConsent()
   const finished = raceHasFinished(race, new Date())
-  const guideSlug = guideSlugForRace(race.slug)
-  const [activeTab, setActiveTab] = useState(() => {
-    const tabFromUrl = initialTab || searchParams.get("tab")
-    return tabFromUrl && TAB_OPTIONS.some(tab => tab.value === tabFromUrl)
-      ? tabFromUrl
-      : "info"
+  const guideSlug = guideSlugForRace({
+    slug: race.slug,
+    circuitName: race.circuit?.name,
+    season: race.season,
+    seriesSlug: race.series?.slug
   })
+  const infoHasData = raceInfoTabHasData(race, history, {
+    travelContent,
+    hubHasTravel,
+    raceFacts
+  })
+  const tabVisibility = {
+    scheduleSessions,
+    itineraryItems: race.circuit?.local_attractions,
+    reviewCount,
+    infoHasData
+  }
+  const visibleTabs = useMemo(
+    () => TAB_OPTIONS.filter(tab => isRaceTabVisible(tab.value, tabVisibility)),
+    // tabVisibility fields are listed so the memo stays explicit.
+    [
+      scheduleSessions,
+      race.circuit?.local_attractions,
+      reviewCount,
+      infoHasData
+    ]
+  )
+  const tabsRegionRef = useRef<HTMLDivElement>(null)
+  const tabBarRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const bar = tabBarRef.current
+    const region = tabsRegionRef.current
+    if (!bar || !region) return
+    const headerHeight = () => {
+      const raw = getComputedStyle(document.documentElement)
+        .getPropertyValue("--site-header-height")
+        .trim()
+      if (raw.endsWith("rem")) {
+        return (
+          parseFloat(raw) *
+          parseFloat(getComputedStyle(document.documentElement).fontSize)
+        )
+      }
+      if (raw.endsWith("px")) return parseFloat(raw)
+      return 64
+    }
+    const publish = () => {
+      const box = bar.getBoundingClientRect()
+      region.style.setProperty(
+        "--race-tab-bar-height",
+        `${Math.ceil(box.height)}px`
+      )
+      // When the tab bar is pushed off its sticky top at the end of a
+      // short page, hide itinerary chrome so it cannot show through the
+      // translucent header.
+      region.dataset.stuck = box.top + 0.5 >= headerHeight() ? "true" : "false"
+    }
+    publish()
+    const observer = new ResizeObserver(publish)
+    observer.observe(bar)
+    window.addEventListener("scroll", publish, { passive: true })
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("scroll", publish)
+    }
+  }, [visibleTabs])
+
+  const [activeTab, setActiveTab] = useState(() =>
+    resolveRaceTab(initialTab || searchParams.get("tab"), tabVisibility)
+  )
   const [isScrolled, setIsScrolled] = useState(false)
   const [showScrollTop, setShowScrollTop] = useState(false)
   const scrollFlagsRef = useRef({ isScrolled: false, showScrollTop: false })
@@ -203,19 +296,12 @@ export function RaceDetailsPage({
   const activeTabOption = TAB_OPTIONS.find(tab => tab.value === activeTab)
 
   const handleTabChange = (value: string) => {
-    const newTab = TAB_OPTIONS.find(tab => tab.value === value)
+    const newTab = visibleTabs.find(tab => tab.value === value)
     if (newTab && value !== activeTab) {
       setActiveTab(value)
-      const newParams = new URLSearchParams(window.location.search)
-      newParams.set("tab", value)
-      const query = newParams.toString()
-      // A soft navigation re-applies generateMetadata. Next 15.5 can leave
-      // the existing canonical link in the document and insert another.
-      window.history.replaceState(
-        window.history.state,
-        "",
-        `${window.location.pathname}${query ? `?${query}` : ""}`
-      )
+      // history.replaceState only: a Next soft navigation can insert a second
+      // canonical link when generateMetadata runs again.
+      replaceRaceTabQuery(value)
       // Announce tab change to screen readers
       announce(`Switched to ${newTab.label} tab`)
 
@@ -238,13 +324,27 @@ export function RaceDetailsPage({
   handleTabChangeRef.current = handleTabChange
 
   useEffect(() => {
+    const input = {
+      scheduleSessions,
+      itineraryItems: race.circuit?.local_attractions,
+      reviewCount,
+      infoHasData
+    }
     const known = (value: string | null | undefined): value is string =>
-      Boolean(value && TAB_OPTIONS.some(tab => tab.value === value))
+      Boolean(value && isRaceTabVisible(value, input))
     const explicit = new URLSearchParams(window.location.search).get("tab")
-    if (known(explicit)) {
+    if (explicit) {
       // A ?tab= link wins over a tab remembered from this or another race.
+      // A hidden or unknown tab falls back to the overview, without a soft
+      // navigation that could insert a second canonical.
       clearPendingRaceTab()
-      if (explicit !== activeTab) handleTabChangeRef.current(explicit)
+      if (known(explicit)) {
+        if (explicit !== activeTab) handleTabChangeRef.current(explicit)
+      } else {
+        const fallback = resolveRaceTab(undefined, input)
+        if (activeTab !== fallback) setActiveTab(fallback)
+        replaceRaceTabQuery(fallback)
+      }
     } else {
       const pending = takePendingRaceTab(window.location.pathname)
       if (known(pending) && pending !== activeTab) {
@@ -267,7 +367,7 @@ export function RaceDetailsPage({
   // Handle keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      const currentIndex = TAB_OPTIONS.findIndex(tab => tab.value === activeTab)
+      const currentIndex = visibleTabs.findIndex(tab => tab.value === activeTab)
 
       if (e.target instanceof HTMLElement && e.target.tagName === "INPUT") {
         return // Don't handle if user is typing in an input
@@ -276,12 +376,12 @@ export function RaceDetailsPage({
       switch (e.key) {
         case "ArrowLeft":
           if (currentIndex > 0) {
-            handleTabChange(TAB_OPTIONS[currentIndex - 1].value)
+            handleTabChange(visibleTabs[currentIndex - 1].value)
           }
           break
         case "ArrowRight":
-          if (currentIndex < TAB_OPTIONS.length - 1) {
-            handleTabChange(TAB_OPTIONS[currentIndex + 1].value)
+          if (currentIndex < visibleTabs.length - 1) {
+            handleTabChange(visibleTabs[currentIndex + 1].value)
           }
           break
         case "Home":
@@ -294,7 +394,7 @@ export function RaceDetailsPage({
 
     window.addEventListener("keydown", handleKeyDown)
     return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [activeTab])
+  }, [activeTab, visibleTabs])
 
   useEffect(() => {
     if (consent !== "granted") {
@@ -309,13 +409,13 @@ export function RaceDetailsPage({
     const deltaX = event.changedTouches[0].clientX - startX
 
     if (Math.abs(deltaX) > SWIPE_THRESHOLD) {
-      const currentIndex = TAB_OPTIONS.findIndex(tab => tab.value === activeTab)
+      const currentIndex = visibleTabs.findIndex(tab => tab.value === activeTab)
       if (deltaX > 0 && currentIndex > 0) {
         // Swipe right - go to previous tab
-        handleTabChange(TAB_OPTIONS[currentIndex - 1].value)
-      } else if (deltaX < 0 && currentIndex < TAB_OPTIONS.length - 1) {
+        handleTabChange(visibleTabs[currentIndex - 1].value)
+      } else if (deltaX < 0 && currentIndex < visibleTabs.length - 1) {
         // Swipe left - go to next tab
-        handleTabChange(TAB_OPTIONS[currentIndex + 1].value)
+        handleTabChange(visibleTabs[currentIndex + 1].value)
       }
     }
   }
@@ -362,11 +462,12 @@ export function RaceDetailsPage({
           existingTripId={existingTripId}
           onTabChange={handleTabChange}
           ticketListings={ticketListings}
+          finishedRaceFollowOn={finishedRaceFollowOn}
         />
       ) : null}
 
       {coverage && (
-        <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+        <div className="max-w-page px-gutter mx-auto w-full pt-6">
           <div className="space-y-2">
             <CoverageBadge summary={coverage} />
             <FreshnessNote summary={coverage} />
@@ -375,7 +476,7 @@ export function RaceDetailsPage({
       )}
 
       {guideSlug && (
-        <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+        <div className="max-w-page px-gutter mx-auto w-full pt-6">
           <Link
             href={`/guides/${guideSlug}`}
             className="text-sm font-medium underline underline-offset-4"
@@ -386,16 +487,16 @@ export function RaceDetailsPage({
       )}
 
       {grandstandHref ? (
-        <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+        <div className="max-w-page px-gutter mx-auto w-full pt-6">
           <WhereToSit href={grandstandHref} circuitName={race.circuit?.name} />
         </div>
       ) : null}
 
       {race.status === "cancelled" && (
-        <div className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
+        <div className="max-w-page px-gutter mx-auto w-full pt-6">
           <div
             role="status"
-            className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-800 dark:border-red-900 dark:bg-red-950 dark:text-red-200"
+            className="border-destructive/30 bg-destructive/10 text-destructive dark:border-destructive dark:bg-destructive dark:text-destructive-foreground rounded-lg border p-4 text-sm"
           >
             <p className="font-semibold">This race has been cancelled.</p>
             <p className="mt-1">
@@ -406,24 +507,42 @@ export function RaceDetailsPage({
         </div>
       )}
 
-      <FanTipsSection raceSlug={race.slug} />
+      {race.slug === ABU_DHABI_2026_RACE_SLUG ? (
+        <AbuDhabi2026PostRace />
+      ) : (
+        <RaceKeyFacts race={race} />
+      )}
 
-      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+      <FanTipsSection
+        slug={race.slug}
+        season={race.season}
+        circuitName={race.circuit?.name}
+        seriesSlug={race.series?.slug}
+      />
+
+      <div
+        ref={tabsRegionRef}
+        data-stuck="true"
+        className="group/tabs max-w-page px-gutter mx-auto w-full py-8 sm:py-12"
+      >
         <Tabs
           value={activeTab}
           onValueChange={handleTabChange}
           className="min-w-0 space-y-6 sm:space-y-8"
         >
-          <div className="sticky top-[3.5rem] z-50 min-w-0">
+          <div
+            ref={tabBarRef}
+            className="sticky top-[var(--site-header-height)] z-40 min-w-0"
+          >
             <div
               className={cn(
-                "bg-background/95 supports-[backdrop-filter]:bg-background/60 -mx-4 border-b backdrop-blur-md transition-shadow duration-200 sm:-mx-6 lg:-mx-8",
+                "bg-background/95 supports-[backdrop-filter]:bg-background/60 -mx-gutter border-b backdrop-blur-md transition-shadow duration-200",
                 isScrolled && "shadow-md"
               )}
               role="navigation"
               aria-label="Race details navigation"
             >
-              <div className="mx-auto min-w-0 max-w-7xl px-4 py-1.5 sm:px-6 sm:py-2 lg:px-8">
+              <div className="max-w-page px-gutter mx-auto w-full min-w-0 py-1.5 sm:py-2">
                 {/* Mobile Dropdown */}
                 <div className="w-full sm:hidden">
                   <DropdownMenu>
@@ -446,7 +565,7 @@ export function RaceDetailsPage({
                       className="w-[--radix-dropdown-menu-trigger-width]"
                       align="end"
                     >
-                      {TAB_OPTIONS.map((tab: TabOption) => (
+                      {visibleTabs.map((tab: TabOption) => (
                         <DropdownMenuItem
                           key={tab.value}
                           onClick={() => handleTabChange(tab.value)}
@@ -465,7 +584,7 @@ export function RaceDetailsPage({
                   className="hidden w-full min-w-0 flex-nowrap overflow-x-auto sm:flex"
                   aria-label="Race details tabs"
                 >
-                  {TAB_OPTIONS.map((tab: TabOption) => (
+                  {visibleTabs.map((tab: TabOption) => (
                     <TabsTrigger
                       key={tab.value}
                       value={tab.value}
@@ -482,14 +601,28 @@ export function RaceDetailsPage({
 
           <div
             id="tab-content"
-            className="relative min-h-[500px] min-w-0 touch-pan-y"
+            className="relative min-w-0 touch-pan-y"
+            style={
+              activeTab !== "info" || infoHasData
+                ? {
+                    minHeight:
+                      "max(500px, calc(100dvh - var(--site-header-height) - var(--race-tab-bar-height, 3.5rem)))"
+                  }
+                : undefined
+            }
             role="tabpanel"
             aria-label={`${activeTabOption?.label} content`}
           >
             <ErrorBoundary>
               {activeTab === "info" && (
                 <TabsContent value="info" className="mt-4">
-                  <RaceInfoTab race={race} history={history} />
+                  <RaceInfoTab
+                    race={race}
+                    history={history}
+                    travelContent={travelContent}
+                    hubHasTravel={hubHasTravel}
+                    raceFacts={raceFacts}
+                  />
                 </TabsContent>
               )}
               {activeTab === "tickets" && (
@@ -502,6 +635,7 @@ export function RaceDetailsPage({
                   ) : finished ? (
                     <FinishedRaceNotice
                       series={race.series}
+                      followOn={finishedRaceFollowOn}
                       className="text-muted-foreground"
                     />
                   ) : (
@@ -523,7 +657,13 @@ export function RaceDetailsPage({
               )}
               {activeTab === "schedule" && (
                 <TabsContent value="schedule" className="mt-4">
-                  <WeatherAndSchedule race={race} />
+                  <div className="space-y-6">
+                    <RaceSessionTable sessions={raceFacts?.sessions ?? []} />
+                    <WeatherAndSchedule
+                      race={race}
+                      showGenericSchedule={false}
+                    />
+                  </div>
                 </TabsContent>
               )}
               {activeTab === "reviews" && (

@@ -1,6 +1,7 @@
 "use server"
 
 import { db } from "@/db/db"
+import { sanitizeCircuitLocations } from "@/lib/circuit-location-sanitize"
 import {
   InsertCircuit,
   SelectCircuit,
@@ -17,10 +18,16 @@ import {
   transportInfoTable,
   circuitLocationsTable,
   SelectCircuitLocation,
-  racesTable
+  racesTable,
+  seriesTable
 } from "@/db/schema"
 import { ActionState } from "@/types"
-import { eq, and, desc } from "drizzle-orm"
+import { eq, and, desc, gte, ne } from "drizzle-orm"
+import {
+  FIRST_HUB_SEASON,
+  hubCircuitsFromRows,
+  type HubCircuit
+} from "@/lib/circuit-hubs"
 import { getCircuitLocationsAction } from "./circuit-locations-actions"
 import { requireAdmin, AuthError } from "@/lib/auth"
 
@@ -81,6 +88,43 @@ export async function getCircuitsAction(): Promise<ActionState<SelectCircuit[]>>
   } catch (error) {
     console.error("Error getting circuits:", error)
     return { isSuccess: false, message: "Failed to get circuits" }
+  }
+}
+
+/** Circuits that have a public hub page, in name order. Public read. */
+export async function getHubCircuitsAction(): Promise<
+  ActionState<HubCircuit[]>
+> {
+  try {
+    const rows = await db
+      .selectDistinct({
+        circuit: circuitsTable,
+        season: racesTable.season,
+        status: racesTable.status,
+        series: {
+          slug: seriesTable.slug,
+          name: seriesTable.name,
+          sortOrder: seriesTable.sortOrder
+        }
+      })
+      .from(racesTable)
+      .innerJoin(circuitsTable, eq(racesTable.circuitId, circuitsTable.id))
+      .innerJoin(seriesTable, eq(racesTable.seriesId, seriesTable.id))
+      .where(
+        and(
+          ne(racesTable.status, "cancelled"),
+          gte(racesTable.season, FIRST_HUB_SEASON)
+        )
+      )
+
+    return {
+      isSuccess: true,
+      message: "Hub circuits retrieved successfully",
+      data: hubCircuitsFromRows(rows)
+    }
+  } catch (error) {
+    console.error("Error getting hub circuits:", error)
+    return { isSuccess: false, message: "Failed to get hub circuits" }
   }
 }
 
@@ -195,7 +239,7 @@ export async function getCircuitAirportsAction(
     return {
       isSuccess: true,
       message: "Circuit airports retrieved successfully",
-      data: airports
+      data: sanitizeCircuitLocations(airports)
     }
   } catch (error) {
     console.error("Error getting circuit airports:", error)
@@ -274,7 +318,7 @@ export async function getCircuitWithDetailsAction(
           code: location.placeId || "",
           name: location.name,
           distance: location.distanceFromCircuit?.toString() || "0",
-          transferTime: location.description || "Unknown",
+          transferTime: location.transferTime || "Unknown",
           latitude: location.latitude.toString(),
           longitude: location.longitude.toString(),
           createdAt: location.createdAt,

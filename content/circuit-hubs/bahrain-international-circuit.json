@@ -1,0 +1,142 @@
+{
+  "slug": "bahrain-international-circuit",
+  "sources": [
+    "https://www.bahraingp.com/blog/news/bic-collaborates-with-rehc-to-open-new-parking-venue-for-f1-ticket-holders-who-do-not-have-a-car-pass/",
+    "https://www.bahrain.com/en/accommodation"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Bahrain International Airport",
+        "code": "BAH",
+        "distance": "about 38 km",
+        "note": "Take a car, taxi or rideshare to Sakhir.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road and parking",
+      "Park-and-ride"
+    ],
+    "stayAreas": [
+      {
+        "name": "Manama (Bahrain Bay / city centre)",
+        "summary": "The capital and main hotel base. Drive or take a taxi south to Sakhir."
+      },
+      {
+        "name": "Adliya",
+        "summary": "Manama's restaurant and nightlife quarter."
+      },
+      {
+        "name": "Al Juffair",
+        "summary": "A district of hotels and serviced apartments in Manama."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Bahrain International Circuit is at Sakhir, in the desert south of Manama. It hosts the F1 Bahrain Grand Prix. Transport plans for the 2027 race haven't been published yet, so the parking details below are from 2025. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Bahrain International Airport (BAH)",
+              "text": "about 38 km from the circuit. Take a car, taxi or rideshare to Sakhir."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road-and-parking",
+          "title": "By road and parking",
+          "intro": "Only ticket holders with the right car pass can drive into the area around the circuit or use the venue car parks. Check your ticket for a car pass before you plan to drive.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "park-and-ride",
+          "title": "Park-and-ride",
+          "intro": "In 2025, a car park at the Rashid Equestrian and Horseracing Club (REHC) served ticket holders without a car pass. Shuttle buses ran from there to the circuit every 10 minutes all weekend. Check whether it runs again for 2027.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "No car pass? Plan on a taxi, rideshare or the park-and-ride rather than driving to the circuit."
+            },
+            {
+              "text": "Most hotels are in Manama, so allow time for the drive south."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "manama-bahrain-bay-city-centre",
+          "title": "Manama (Bahrain Bay / city centre)",
+          "body": "The capital and main hotel base. Drive or take a taxi south to Sakhir."
+        },
+        {
+          "id": "adliya",
+          "title": "Adliya",
+          "body": "Manama's restaurant and nightlife quarter."
+        },
+        {
+          "id": "al-juffair",
+          "title": "Al Juffair",
+          "body": "A district of hotels and serviced apartments in Manama."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at bahrain-international-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "bahrain-international-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at bahrain-international-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near bahrain-international-circuit",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#bahrain-grand-prix"
+}

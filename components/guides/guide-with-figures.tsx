@@ -9,7 +9,11 @@ export function GuideWithFigures({
 }: {
   routeKey: string
   source: string
-  renderMarkdown: (markdown: string, answerFirst: boolean) => ReactNode
+  renderMarkdown: (
+    markdown: string,
+    answerFirst: boolean,
+    sectionTitle?: string
+  ) => ReactNode
 }) {
   const segments = segmentGuide(routeKey, source)
   return (
@@ -19,7 +23,11 @@ export function GuideWithFigures({
           <GuideFigure key={segment.figure.id} figure={segment.figure} />
         ) : (
           <Fragment key={`${routeKey}-md-${index}`}>
-            {renderMarkdown(segment.text, segment.answerFirst)}
+            {renderMarkdown(
+              segment.text,
+              segment.answerFirst,
+              segment.sectionTitle
+            )}
           </Fragment>
         )
       )}

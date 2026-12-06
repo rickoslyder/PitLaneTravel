@@ -29,7 +29,9 @@ describe("races critical css", () => {
   it("stays under 15KB and matches the Tailwind subset", async () => {
     expect(Buffer.byteLength(racesCriticalCss)).toBeLessThan(15 * 1024)
     expect(racesCriticalCss).toBe(await buildRacesCriticalCss())
-    expect(racesCriticalCss).toContain(".text-4xl{")
+    expect(racesCriticalCss).toContain(".text-h1{")
+    expect(racesCriticalCss).toContain(".px-gutter{")
+    expect(racesCriticalCss).toContain("--space-gutter:1.5rem")
     expect(racesCriticalCss).toContain(".border-brand{")
     expect(racesCriticalCss).toContain(".overflow-x-clip{")
     expect(racesCriticalCss).not.toContain(".h-14{")
@@ -47,6 +49,28 @@ describe("races critical css", () => {
     expect(racesCriticalCss).toContain("max-height:740px")
     expect(racesCriticalCss).toContain("@layer utilities")
     expect(racesCriticalCss).not.toContain("</")
+    expect(racesCriticalCss).toContain("@layer base{:where(:root){")
+    expect(racesCriticalCss).toContain(".dark{--background:30 11.1% 7.1%")
+    expect(racesCriticalCss).toContain(
+      "--brand:#d9a273;--brand-foreground:#1c1916"
+    )
+  })
+
+  it("ships every dark brand token so /races is on-brand before the full sheet loads", () => {
+    const globals = read("app/globals.css")
+    const darkStart = globals.indexOf(".dark {")
+    const darkBody = globals.slice(darkStart, globals.indexOf("}", darkStart))
+    const brandTokens = [
+      ...darkBody.matchAll(/(--brand[a-z-]*)\s*:\s*([^;]+);/g)
+    ].map(match => `${match[1]}:${match[2].trim()}`)
+    expect(brandTokens.length).toBeGreaterThanOrEqual(7)
+    const criticalDark = racesCriticalCss.slice(
+      racesCriticalCss.indexOf(".dark{")
+    )
+    for (const token of brandTokens) {
+      expect(criticalDark, token).toContain(token)
+    }
+    expect(criticalDark).toContain("--brand-text:#d9a273")
   })
 
   it("includes every static class on the hero and races header", () => {
@@ -55,7 +79,9 @@ describe("races critical css", () => {
         expect(racesCriticalClassMarkup, `${file} ${token}`).toContain(token)
       }
     }
-    expect(racesCriticalClassMarkup).toContain("flex-1 space-y-4 p-4 pt-0")
+    expect(racesCriticalClassMarkup).toContain(
+      "max-w-page px-gutter mx-auto w-full flex-1 space-y-4 pb-4"
+    )
     expect(racesCriticalClassMarkup).toContain("z-[60]")
   })
 

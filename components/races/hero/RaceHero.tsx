@@ -7,7 +7,10 @@ import {
   differenceInMinutes,
   differenceInSeconds
 } from "date-fns"
-import { formatRaceCalendarDate } from "@/lib/race-datetime"
+import {
+  formatRaceCalendarDate,
+  formatRaceDateRange
+} from "@/lib/race-datetime"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
 import { raceCardImage } from "@/lib/race-series-image"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
@@ -17,9 +20,11 @@ import { toast } from "sonner"
 import { seriesDisplayName } from "@/lib/series"
 import { raceHasFinished } from "@/lib/finished-race"
 import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
+import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { useEffect, useState, useMemo } from "react"
 import type { TicketListingState } from "@/components/races/tickets/ticket-availability"
 import { TICKETS_NOT_LISTED_NOTE } from "@/components/races/tickets/ticket-presentation"
+import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
 import { HeroTicketCta } from "./HeroTicketCta"
 
 function remainingUntil(target: Date, now: Date) {
@@ -41,12 +46,14 @@ interface RaceHeroProps {
   existingTripId?: string
   onTabChange: (tab: string) => void
   ticketListings?: TicketListingState
+  finishedRaceFollowOn?: FinishedRaceFollowOn | null
 }
 
 export function RaceHero({
   race,
   onTabChange,
-  ticketListings = "listed"
+  ticketListings = "listed",
+  finishedRaceFollowOn
 }: RaceHeroProps) {
   const [timeLeft, setTimeLeft] = useState(() =>
     remainingUntil(new Date(race.date), new Date())
@@ -173,7 +180,10 @@ export function RaceHero({
         <div className="bg-primary absolute inset-x-0 top-0 -z-10 m-auto size-[310px] rounded-full opacity-20 blur-[100px]" />
       </div>
 
-      <div className="container relative flex h-full min-w-0 max-w-full flex-col items-center justify-start gap-3 p-4 sm:justify-center sm:gap-6 sm:px-6 sm:pb-28 sm:pt-0 lg:px-8">
+      <div
+        data-race-hero-content=""
+        className="container relative flex h-full min-w-0 max-w-full flex-col items-center justify-start gap-3 p-4 sm:justify-center sm:gap-6 sm:px-6 sm:pb-28 sm:pt-0 lg:px-8"
+      >
         <div className="mx-auto flex w-full max-w-4xl flex-col text-center">
           <div className="flex flex-wrap items-center justify-center gap-2">
             <Badge
@@ -200,7 +210,7 @@ export function RaceHero({
               {seriesHeading}
             </p>
           ) : null}
-          <h1 className="mt-2 break-words text-2xl font-bold tracking-tight text-white [text-shadow:_0_4px_24px_rgba(0,0,0,0.5)] sm:mt-4 sm:text-4xl lg:text-6xl">
+          <h1 className="text-h1 mt-2 break-words font-bold text-white [text-shadow:_0_4px_24px_rgba(0,0,0,0.5)] sm:mt-4">
             {race.name}
           </h1>
 
@@ -215,14 +225,11 @@ export function RaceHero({
               <CalendarDays className="size-3 sm:size-4" />
               <span>
                 {weekendStart && weekendEnd
-                  ? `${formatRaceCalendarDate(
+                  ? formatRaceDateRange(
                       weekendStart,
-                      {
-                        month: "short",
-                        day: "numeric"
-                      },
+                      weekendEnd,
                       race.circuit?.timezone_id
-                    )} - ${formatRaceCalendarDate(weekendEnd, undefined, race.circuit?.timezone_id)}`
+                    )
                   : formatRaceCalendarDate(
                       raceDate,
                       undefined,
@@ -262,6 +269,7 @@ export function RaceHero({
               {finished ? (
                 <FinishedRaceNotice
                   series={race.series}
+                  followOn={finishedRaceFollowOn}
                   className="text-white"
                 />
               ) : (
@@ -287,7 +295,11 @@ export function RaceHero({
             </div>
             {!finished &&
             race.status !== "cancelled" &&
-            ticketListings === "empty" ? (
+            ticketListings === "empty" &&
+            showTicketsNotListedNote({
+              hasListings: false,
+              slug: race.slug
+            }) ? (
               <p className="max-w-md text-center text-sm leading-6 text-white/80">
                 {TICKETS_NOT_LISTED_NOTE}
               </p>
@@ -296,7 +308,11 @@ export function RaceHero({
         </div>
       </div>
       {showPhoto && cardImage.credit ? (
-        <div className="absolute inset-x-0 bottom-0 z-20">
+        <div
+          data-race-photo-credit-anchor=""
+          data-race-hero-credit=""
+          className="absolute inset-x-0 bottom-0 z-20"
+        >
           <RacePhotoCredit credit={cardImage.credit} />
         </div>
       ) : null}
@@ -313,7 +329,7 @@ function CountdownUnit({ value, label }: { value: number; label: string }) {
       >
         {value.toString().padStart(2, "0")}
       </div>
-      <div className="text-[10px] text-white/70 sm:text-xs">{label}</div>
+      <div className="text-xs text-white/70">{label}</div>
     </div>
   )
 }

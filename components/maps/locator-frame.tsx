@@ -6,8 +6,8 @@ const OSM_DERIVED_HREF = "/data/maps/yas-marina-osm-derived.json"
 
 export const locatorLinkClass = "text-foreground underline underline-offset-2"
 
-/** Small-label teal shared by the seating maps. */
-export const seatingKeyTitleClass = "font-medium text-[#08797e]"
+/** Small brand-text heading shared by the seating maps. */
+export const seatingKeyTitleClass = "font-medium text-brand-text"
 
 export type LocatorArt = {
   svg: string
@@ -24,7 +24,7 @@ export type LocatorKeyItem = {
 
 export function LocatorCredits({ naturalEarth }: { naturalEarth: boolean }) {
   return (
-    <p>
+    <p className="attribution">
       <a className={locatorLinkClass} href={OSM_COPYRIGHT_HREF}>
         © OpenStreetMap contributors
       </a>

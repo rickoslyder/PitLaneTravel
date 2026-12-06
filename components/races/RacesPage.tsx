@@ -6,6 +6,7 @@ import {
 } from "@/components/races/race-listing-card-view"
 import type { TicketListingState } from "@/components/races/tickets/ticket-availability"
 import { raceHasFinished } from "@/lib/finished-race"
+import { publicTicketListingState } from "@/lib/public-ticket-status"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
 import { racesForTiming, type RaceTiming } from "@/lib/race-calendar-window"
 import { seriesTabs } from "@/lib/race-listing-filter"
@@ -40,7 +41,10 @@ export function RacesPage({
     if (race.status === "cancelled" || raceHasFinished(race, now)) {
       return undefined
     }
-    return ticketed.has(race.id) ? "listed" : "empty"
+    return publicTicketListingState({
+      hasListings: ticketed.has(race.id),
+      slug: race.slug
+    })
   }
 
   const modelFor = (race: RaceWithCircuitAndSeries, timing: RaceTiming) =>
@@ -56,7 +60,6 @@ export function RacesPage({
       <style>{raceListingListStyles}</style>
       <div className="space-y-8" data-races-listing-body="">
         <div className="bg-card mx-auto max-w-7xl rounded-lg p-6 shadow">
-          <h2 className="mb-6 text-center text-2xl font-bold">Race Calendar</h2>
           <RaceCalendarControls
             series={tabs}
             upcomingCount={upcoming.length}

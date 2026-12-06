@@ -12,7 +12,11 @@ import {
 } from "next/server"
 import { parseClerkAuthorizedParties } from "@/lib/clerk-authorized-parties"
 import { clerkMiddlewareNetworklessOptions } from "@/lib/clerk-middleware-options"
-import { shouldSkipClerkHandshake } from "@/lib/clerk-public-document"
+import {
+  clerkAuthFailureFallback,
+  presentedClerkCredentials,
+  shouldSkipClerkHandshake
+} from "@/lib/clerk-public-document"
 
 // Routes that require an authenticated session. Server actions and route handlers
 // still enforce their own authorization (see lib/auth.ts); this is defense-in-depth.
@@ -56,7 +60,65 @@ const clerk = clerkMiddleware(
   }
 )
 
+function signedOutAfterClerkFailure(req: NextRequest) {
+  const fallback = clerkAuthFailureFallback({
+    pathname: req.nextUrl.pathname,
+    isProtected: isProtectedRoute(req)
+  })
+  if (fallback.type === "redirect") {
+    const signIn = new URL(fallback.pathname, req.url)
+    signIn.searchParams.set("redirect_url", fallback.redirectUrl)
+    return NextResponse.redirect(signIn)
+  }
+  return continueWithPathname(req)
+}
+
+const permanentMoves = new Map<string, string>([
+  ["/flights", "/circuits"],
+  ["/hotels", "/circuits"],
+  ["/transport", "/circuits"],
+  ["/flights/", "/circuits"],
+  ["/hotels/", "/circuits"],
+  ["/transport/", "/circuits"],
+  ["/circuits/portimao", "/circuits/autodromo-internacional-do-algarve"],
+  ["/circuits/portimao/", "/circuits/autodromo-internacional-do-algarve"],
+  [
+    "/circuits/portimao/grandstands",
+    "/circuits/autodromo-internacional-do-algarve"
+  ],
+  [
+    "/circuits/portimao/grandstands/",
+    "/circuits/autodromo-internacional-do-algarve"
+  ],
+  ["/circuits/sepang", "/circuits/petronas-sepang-international-circuit"],
+  ["/circuits/sepang/", "/circuits/petronas-sepang-international-circuit"],
+  [
+    "/circuits/sepang/grandstands",
+    "/circuits/petronas-sepang-international-circuit"
+  ],
+  [
+    "/circuits/sepang/grandstands/",
+    "/circuits/petronas-sepang-international-circuit"
+  ]
+])
+
 export default function middleware(req: NextRequest, event: NextFetchEvent) {
+  // Next would otherwise 308 trailing slashes before the 301 in
+  // next.config.mjs. Exact paths only, so /flights/confirmation is unchanged.
+  const movedTo = permanentMoves.get(req.nextUrl.pathname)
+  if (movedTo) {
+    return NextResponse.redirect(new URL(movedTo, req.url), 301)
+  }
+
+  // After skipTrailingSlashRedirect, restore the usual slash hop here so a
+  // catch-all in next.config cannot outrun the 301s above on Vercel.
+  const { pathname } = req.nextUrl
+  if (pathname.length > 1 && pathname.endsWith("/")) {
+    const dest = new URL(req.url)
+    dest.pathname = pathname.replace(/\/+$/, "")
+    return NextResponse.redirect(dest, 308)
+  }
+
   if (
     shouldSkipClerkHandshake({
       method: req.method,
@@ -68,7 +130,25 @@ export default function middleware(req: NextRequest, event: NextFetchEvent) {
   ) {
     return continueWithPathname(req)
   }
-  return clerk(req, event)
+
+  const hasCredentials = presentedClerkCredentials(
+    req.headers.get("cookie"),
+    req.headers.get("authorization")
+  )
+
+  return Promise.resolve(clerk(req, event))
+    .then(res => {
+      if (hasCredentials && res && res.status >= 500) {
+        return signedOutAfterClerkFailure(req)
+      }
+      return res
+    })
+    .catch(error => {
+      if (hasCredentials) {
+        return signedOutAfterClerkFailure(req)
+      }
+      throw error
+    })
 }
 
 // Keep the matcher pattern for static assets

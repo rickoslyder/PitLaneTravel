@@ -6,7 +6,7 @@ import Link from "next/link"
 export default function NotFoundContent() {
   return (
     <div className="home-rise space-y-4">
-      <h1 className="text-4xl font-bold tracking-tight">404</h1>
+      <h1 className="text-h1 text-foreground font-bold">404</h1>
       <h2 className="text-muted-foreground text-2xl font-semibold">
         Page not found
       </h2>

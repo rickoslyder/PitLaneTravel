@@ -13,6 +13,7 @@ import {
   findTicketsAccessibleName,
   planYourTripAccessibleName
 } from "@/components/races/tickets/ticket-presentation"
+import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
 import type { RaceTiming } from "@/lib/race-calendar-window"
 import { cn } from "@/lib/utils"
@@ -39,6 +40,7 @@ export type ListingCardModel = {
   dateIso: string
   dateLabel: string
   href: string
+  slug?: string | null
   cancelled: boolean
   cancellationReason: string | null
   coverage?: PublicCoverageSummary
@@ -92,9 +94,14 @@ function ListingCtas({ model }: { model: ListingCardModel }) {
         >
           {PLAN_YOUR_TRIP_LABEL}
         </a>
-        <p className="text-muted-foreground text-center text-xs leading-5">
-          {TICKETS_NOT_LISTED_NOTE}
-        </p>
+        {showTicketsNotListedNote({
+          hasListings: false,
+          slug: model.slug
+        }) ? (
+          <p className="text-muted-foreground text-center text-xs leading-5">
+            {TICKETS_NOT_LISTED_NOTE}
+          </p>
+        ) : null}
       </div>
     )
   }
@@ -123,7 +130,7 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
         />
       ) : null}
       {model.cancelled ? (
-        <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700 dark:bg-red-950 dark:text-red-300">
+        <span className="bg-destructive/10 text-destructive dark:bg-destructive dark:text-destructive-foreground inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold">
           Cancelled
         </span>
       ) : null}
@@ -149,7 +156,15 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
     >
       <div className="race-listing-main contents">
         <CardHeader className="race-listing-header pb-4">
-          <div className="race-listing-photo relative aspect-[16/9] overflow-hidden rounded-lg">
+          <div
+            className={cn(
+              "race-listing-photo relative aspect-[16/9] rounded-lg",
+              // The photo fills and clips to the frame. The fallback makes
+              // the frame a flex column so it fills the aspect ratio and can
+              // still grow with its type.
+              model.image ? "overflow-hidden" : "flex flex-col"
+            )}
+          >
             <div className="race-listing-badges-overlay absolute left-2 top-2 z-10 flex gap-1.5">
               {badges}
             </div>
@@ -177,15 +192,28 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
               />
             ) : null}
             {model.image && model.photoCredit ? (
-              <div className="absolute inset-x-0 bottom-0 z-10">
+              <div
+                data-race-photo-credit-anchor=""
+                className="absolute inset-x-0 bottom-0 z-10"
+              >
                 <RacePhotoCredit credit={model.photoCredit} />
               </div>
             ) : null}
-            <div className={cn(model.image && "hidden")}>
+            <div
+              className={cn(
+                // Let the fallback be the frame's flex item so it fills the
+                // aspect ratio instead of sitting at its content height.
+                !model.image && "contents",
+                model.image && "hidden"
+              )}
+            >
               <RaceImageFallback
                 title={model.fallbackTitle}
                 circuitName={model.fallbackCircuit}
-                series={model.fallbackSeries}
+                // The card already lays its series badge over this corner.
+                series={model.seriesLabel ? null : model.fallbackSeries}
+                // The frame no longer clips the fallback, so round it here.
+                className="rounded-lg"
                 accentColor={model.fallbackAccent}
                 country={model.fallbackCountry}
                 dateLabel={model.fallbackDate}
@@ -221,7 +249,7 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
               <span>{model.dateLabel}</span>
             </div>
             {model.cancelled && model.cancellationReason ? (
-              <p className="race-listing-reason text-xs text-red-600 dark:text-red-400">
+              <p className="race-listing-reason text-destructive dark:text-destructive-foreground text-xs">
                 {model.cancellationReason}
               </p>
             ) : null}
@@ -251,9 +279,10 @@ export const raceListingListStyles = `
 [data-race-view="list"] .race-listing-content{padding-bottom:.5rem;row-gap:.375rem}
 [data-race-view="list"] .race-listing-title-row > [data-coverage-badge]{margin-top:0}
 .race-listing-title-row > [data-coverage-badge]{margin-top:.625rem}
+.race-listing-photo[data-race-photo-failed]{display:flex;flex-direction:column;overflow:visible !important}
 .race-listing-photo[data-race-photo-failed] .race-listing-img,
 .race-listing-photo[data-race-photo-failed] .race-photo-credit{display:none !important}
-.race-listing-photo[data-race-photo-failed] > .hidden{display:block !important}
+.race-listing-photo[data-race-photo-failed] > .hidden{display:contents !important}
 [data-race-view="list"] .race-photo-credit{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 [data-race-view="list"] .race-listing-photo [data-race-fallback-copy]{padding:.375rem !important}
 [data-race-view="list"] .race-listing-photo [data-race-image-fallback] p{font-size:10px !important;line-height:1.15 !important;-webkit-line-clamp:2}
