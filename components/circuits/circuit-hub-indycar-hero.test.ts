@@ -121,22 +121,20 @@ describe("the dated credit on /image-credits", () => {
   const photo =
     INDYCAR_VENUE_PHOTOS["circuit-de-barcelona-catalunya"]!["getting-there"]!
   const line =
-    "Photo: Government of Catalonia, 31 August 2023, via Wikimedia Commons"
+    "Photo: Government of Catalonia, Generalitat de Catalunya legal notice, August 31, 2023, via Wikimedia Commons"
 
   it("reads exactly as the source asks, with both links", () => {
     const html = renderToStaticMarkup(createElement(ImageCreditsPage))
     const entry = html
       .split("<li")
-      .find(item => item.includes("31 August 2023"))!
+      .find(item => item.includes("August 31, 2023"))!
     expect(entry).toContain(`<span class="min-w-0">${line}</span>`)
     const details = entry.slice(entry.indexOf("race-photo-credit-details"))
-    const [visible, licence] = details
-      .slice(details.indexOf(">") + 1)
-      .split('<span class="block">')
-    expect(text(visible)).toBe(line)
+    const visible = details.slice(details.indexOf(">") + 1)
+    expect(text(visible.slice(0, visible.indexOf("</div>")))).toBe(line)
     expect(visible).toContain(`href="${photo.commonsUrl}"`)
-    expect(licence).toContain(`href="${photo.licenceUrl}"`)
-    expect(licence).toContain(">Generalitat de Catalunya legal notice</a>")
+    expect(visible).toContain(`href="${photo.licenceUrl}"`)
+    expect(visible).toContain(">Generalitat de Catalunya legal notice</a>")
     expect(text(entry)).not.toMatch(/cropped/i)
   })
 })

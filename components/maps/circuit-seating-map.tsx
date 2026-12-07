@@ -17,6 +17,8 @@ import {
   seatingKeyTitleClass
 } from "@/components/maps/locator-frame"
 import { OpenStreetMapCredit } from "@/components/maps/openstreetmap-credit"
+import { TrackMapArt, TrackMapCredit } from "@/components/maps/track-map-figure"
+import { trackMapForSlug, type TrackMapRecord } from "@/data/track-maps"
 import { YasMarinaSeatingDetails } from "@/components/maps/yas-marina-seating-caption"
 import { focusGrandstand, useSeatingSync } from "@/components/maps/seating-sync"
 import {
@@ -367,12 +369,13 @@ function CircuitMapEmpty({
 function TrackMapOnly({
   circuitName,
   circuitSlug,
-  trackMapUrl,
+  diagram,
   grandstands
 }: {
   circuitName: string
   circuitSlug: string
-  trackMapUrl: string
+  /** The licensed outline when there is one, otherwise the stored diagram. */
+  diagram: TrackMapRecord | string
   grandstands: readonly SeatingGrandstandRef[]
 }) {
   const sync = useSeatingSync()
@@ -385,16 +388,21 @@ function TrackMapOnly({
       className="my-6 max-w-full"
     >
       <div className="bg-card relative aspect-[16/9] w-full overflow-hidden rounded-lg border">
-        <Image
-          src={trackMapUrl}
-          alt={circuitMapAlt(circuitName)}
-          fill
-          sizes="(max-width: 640px) 100vw, 76rem"
-          className="object-contain"
-        />
+        {typeof diagram === "string" ? (
+          <Image
+            src={diagram}
+            alt={circuitMapAlt(circuitName)}
+            fill
+            sizes="(max-width: 640px) 100vw, 76rem"
+            className="object-contain"
+          />
+        ) : (
+          <TrackMapArt src={diagram.src} alt={circuitMapAlt(circuitName)} />
+        )}
       </div>
       <figcaption className="text-muted-foreground mt-3 space-y-3 text-sm leading-relaxed">
         <p>{circuitMapCaption(circuitName)}</p>
+        {typeof diagram === "string" ? null : <TrackMapCredit map={diagram} />}
         {grandstands.length > 0 ? (
           <div>
             <p className="text-foreground font-medium">Jump to a grandstand</p>
@@ -445,7 +453,10 @@ export function CircuitSeatingMap({
   if (map?.art) {
     return <IllustratedMap map={map} grandstands={grandstands} />
   }
-  if (!hasTrackMapUrl(trackMapUrl)) {
+  const diagram =
+    trackMapForSlug(circuitSlug) ??
+    (hasTrackMapUrl(trackMapUrl) ? trackMapUrl.trim() : null)
+  if (!diagram) {
     return (
       <CircuitMapEmpty circuitName={circuitName} circuitSlug={circuitSlug} />
     )
@@ -454,7 +465,7 @@ export function CircuitSeatingMap({
     <TrackMapOnly
       circuitName={circuitName}
       circuitSlug={circuitSlug}
-      trackMapUrl={trackMapUrl.trim()}
+      diagram={diagram}
       grandstands={grandstands}
     />
   )

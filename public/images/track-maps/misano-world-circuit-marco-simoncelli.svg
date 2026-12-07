@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Misano World Circuit Marco Simoncelli</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M529.2 328.7L1122.7 88.0L1447.1 145.1L1581.6 255.5L1598.4 289.8L1560.2 447.5L1520.3 468.7L1456.0 240.9L1193.5 158.3L1153.2 160.3L866.8 763.4L834.7 783.9L722.0 788.3L685.4 933.5L624.2 976.5L556.6 992.0L334.2 972.9L321.6 937.0L377.3 880.9L486.8 915.0L524.6 899.2L779.4 629.8L986.0 297.2L954.7 262.1L886.9 270.2L545.3 444.7L472.9 440.6L450.5 410.3L466.2 364.8L529.2 328.7Z" stroke-width="20"/>
+  <path class="trace" d="M1047.9 461.2 L986.5 432.0" stroke-width="28"/>
+</svg>

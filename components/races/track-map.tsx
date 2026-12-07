@@ -4,18 +4,30 @@ import Image from "next/image"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Map } from "lucide-react"
 import { TrackMapArt, TrackMapCredit } from "@/components/maps/track-map-figure"
-import { TRACK_MAPS } from "@/data/track-maps"
+import { raceTrackMap } from "@/lib/race-track-map"
 
 interface TrackMapProps {
   trackMapUrl?: string | null
   name: string
+  circuitName?: string | null
+  seriesSlug: string | null | undefined
 }
 
-export function TrackMap({ trackMapUrl, name }: TrackMapProps) {
-  if (!trackMapUrl) {
+export function TrackMap({
+  trackMapUrl,
+  name,
+  circuitName,
+  seriesSlug
+}: TrackMapProps) {
+  const diagram = raceTrackMap({
+    seriesSlug,
+    circuitName,
+    storedUrl: trackMapUrl
+  })
+  if (!diagram) {
     return null
   }
-  const licensed = TRACK_MAPS.find(map => map.src === trackMapUrl)
+  const alt = `${name} track map`
 
   return (
     <Card>
@@ -27,19 +39,21 @@ export function TrackMap({ trackMapUrl, name }: TrackMapProps) {
       </CardHeader>
       <CardContent className="space-y-2">
         <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg">
-          {licensed ? (
-            <TrackMapArt src={licensed.src} alt={`${name} track map`} />
+          {diagram.kind === "licensed" ? (
+            <TrackMapArt src={diagram.map.src} alt={alt} />
           ) : (
             <Image
-              src={trackMapUrl}
-              alt={`${name} track map`}
+              src={diagram.src}
+              alt={alt}
               fill
               sizes="(max-width: 768px) 100vw, 48rem"
               className="object-contain"
             />
           )}
         </div>
-        {licensed ? <TrackMapCredit map={licensed} /> : null}
+        {diagram.kind === "licensed" ? (
+          <TrackMapCredit map={diagram.map} />
+        ) : null}
       </CardContent>
     </Card>
   )

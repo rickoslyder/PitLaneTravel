@@ -49,7 +49,7 @@ test.describe("what fans wish they'd known", () => {
       qatarBox.getByRole("heading", { level: 3, name: "Getting out" })
     ).toBeVisible()
     await expect(qatarBox).toContainText(
-      "The 2026 Qatar Grand Prix is on the official F1 calendar as of 11 November 2026, as Round 22, with the race on Sunday 29 November. Check formula1.com before booking non-refundable travel."
+      "The 2026 Qatar Grand Prix is on the official F1 calendar as of November 11, 2026, as Round 22, with the race on Sunday, November 29. Check formula1.com before booking non-refundable travel."
     )
     await expect(
       qatarBox.getByText(
@@ -66,7 +66,7 @@ test.describe("what fans wish they'd known", () => {
     await expect(qatarCalendar).toHaveAttribute("rel", "noopener noreferrer")
     await expect(
       qatarBox.getByText(
-        "Based on 16 fan reports from r/GrandPrixTravel, Nov 2024–Nov 2025. Fan reports last checked 31 Oct 2026. Calendar status re-checked 11 Nov 2026."
+        "Based on 16 fan reports from r/GrandPrixTravel, Nov 2024–Nov 2025. Fan reports last checked October 31, 2026. Calendar status re-checked November 11, 2026."
       )
     ).toBeVisible()
     const qatarSource = qatarBox.getByRole("link", { name: "2024 race thread" })
@@ -95,7 +95,7 @@ test.describe("what fans wish they'd known", () => {
       })
     ).toBeVisible()
     await expect(abuDhabiBox).toContainText(
-      "The 2026 Abu Dhabi Grand Prix was held on Sunday 6 December 2026. The 2027 race is scheduled for 10–12 December 2027; check formula1.com before booking non-refundable travel."
+      "The 2026 Abu Dhabi Grand Prix was held on Sunday, December 6, 2026. The 2027 race is scheduled for December 10–12, 2027; check formula1.com before booking non-refundable travel."
     )
     await expect(
       abuDhabiBox.getByText(
@@ -115,7 +115,7 @@ test.describe("what fans wish they'd known", () => {
     await expect(abuDhabiCalendar).toHaveAttribute("rel", "noopener noreferrer")
     await expect(
       abuDhabiBox.getByText(
-        "Based on reports from 13 fans on r/GrandPrixTravel, Dec 2024–Feb 2026. Fan reports last checked 31 Oct 2026. Calendar status re-checked 11 Nov 2026."
+        "Based on reports from 13 fans on r/GrandPrixTravel, Dec 2024–Feb 2026. Fan reports last checked October 31, 2026. Calendar status re-checked November 11, 2026."
       )
     ).toBeVisible()
     const abuDhabiSource = abuDhabiBox.getByRole("link", {
@@ -142,7 +142,7 @@ test.describe("what fans wish they'd known", () => {
     })
     await expect(lasVegasBox).toBeVisible()
     await expect(lasVegasBox).toContainText(
-      "On the official F1 calendar as of 11 November 2026. Race: Saturday 21 November, 8 PM local. The promoter's ticket terms say all sales are final. [L2]"
+      "On the official F1 calendar as of November 11, 2026. Race: Saturday, November 21, 8 PM local. The promoter's ticket terms say all sales are final. [L2]"
     )
     await expect(
       lasVegasBox.getByRole("heading", { level: 3, name: "Getting out" })
@@ -179,9 +179,9 @@ test.describe("what fans wish they'd known", () => {
 
 const F1_2026_CALENDAR = "https://www.formula1.com/en/racing/2026"
 const ABU_DHABI_CALENDAR =
-  "The 2026 Abu Dhabi Grand Prix is on the official F1 calendar as of 11 November 2026, as Round 23, with the race on Sunday 6 December. Check formula1.com (https://www.formula1.com/en/racing/2026) before booking non-refundable travel. If you can, book refundable or flexible fares, and a hotel you can cancel for free."
+  "The 2026 Abu Dhabi Grand Prix is on the official F1 calendar as of November 11, 2026, as Round 23, with the race on Sunday, December 6. Check formula1.com (https://www.formula1.com/en/racing/2026) before booking non-refundable travel. If you can, book refundable or flexible fares, and a hotel you can cancel for free."
 const QATAR_CALENDAR =
-  "The 2026 Qatar Grand Prix is on the official F1 calendar as of 11 November 2026, as Round 22, with the race on Sunday 29 November. Check formula1.com (https://www.formula1.com/en/racing/2026) before booking non-refundable travel. If you can, book refundable or flexible fares, and a hotel you can cancel for free."
+  "The 2026 Qatar Grand Prix is on the official F1 calendar as of November 11, 2026, as Round 22, with the race on Sunday, November 29. Check formula1.com (https://www.formula1.com/en/racing/2026) before booking non-refundable travel. If you can, book refundable or flexible fares, and a hotel you can cancel for free."
 
 test.describe("grandstand fans say", () => {
   test("renders fan lines on the five grandstand pages and leaves the gaps blank", async ({

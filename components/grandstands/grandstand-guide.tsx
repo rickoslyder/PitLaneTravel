@@ -49,7 +49,7 @@ export function GrandstandGuide({
     >
       {tickets}
       {/* With no seating map and no track map, the slot stays empty. */}
-      {showCircuitSeatingMap({ map, trackMapUrl }) ? (
+      {showCircuitSeatingMap({ map, trackMapUrl, circuitSlug }) ? (
         <CircuitSeatingMap
           circuitName={circuitName}
           circuitSlug={circuitSlug}

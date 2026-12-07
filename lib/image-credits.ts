@@ -48,6 +48,7 @@ const CIRCUIT_NAMES = [
   "Bahrain International Circuit",
   "Baku City Circuit",
   "Circuit de Barcelona-Catalunya",
+  "Circuit de la Sarthe",
   "Circuit de Monaco",
   "Circuit de Spa-Francorchamps",
   "Circuit Gilles Villeneuve",
@@ -157,11 +158,21 @@ function listPhotographs(): ImageCreditPhoto[] {
       href: `/circuits/${photo.circuitSlug}`,
       name: circuitCreditName(photo.circuitSlug)
     }
+    const uses: ImageCreditUse[] = [
+      ...(photo.racePages ?? []).map(race => ({
+        href: `/races/${race.slug}`,
+        name: race.name
+      })),
+      use
+    ]
     const existing = byFile.get(key)
     if (existing) {
-      if (!existing.usedOn.some(item => item.href === use.href)) {
-        existing.usedOn = [...existing.usedOn, use]
-      }
+      existing.usedOn = [
+        ...existing.usedOn,
+        ...uses.filter(
+          added => !existing.usedOn.some(item => item.href === added.href)
+        )
+      ]
       continue
     }
     order.push(key)
@@ -173,7 +184,7 @@ function listPhotographs(): ImageCreditPhoto[] {
       licenceUrl: photo.licenceUrl,
       commonsUrl: photo.sourcePageUrl,
       ...pexelsSource(photo.sourcePageUrl),
-      usedOn: [use]
+      usedOn: uses
     })
   }
 

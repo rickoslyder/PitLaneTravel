@@ -4,7 +4,6 @@
  * Client-safe: no server-only imports.
  */
 
-import { trackMapForSlug } from "@/data/track-maps"
 import { slugify } from "@/lib/series"
 import { transportRowsForSeries } from "@/lib/series-travel-content"
 import type { RaceWithDetails } from "@/types/race"
@@ -104,7 +103,7 @@ function withSeriesTransport(race: RaceWithDetails): RaceWithDetails {
 }
 
 /**
- * Track figures, diagram, transport and description for the race page panels.
+ * Track figures, transport and description for the race page panels.
  */
 export function withRacePageOverrides(input: RaceWithDetails): RaceWithDetails {
   const race = withSeriesTransport(input)
@@ -118,8 +117,6 @@ export function withRacePageOverrides(input: RaceWithDetails): RaceWithDetails {
     ...named,
     circuit: {
       ...named.circuit,
-      // The stored diagram is the Formula 1 graphic with DRS zones drawn in.
-      track_map_url: trackMapForSlug(slugify(named.circuit.name))?.src ?? null,
       details: details
         ? {
             ...details,

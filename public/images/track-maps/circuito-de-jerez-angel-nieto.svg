@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Circuito de Jerez - Ángel Nieto</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M725.7 455.0L837.1 469.7L1022.8 692.6L1064.8 691.7L1070.9 658.5L849.9 125.9L875.2 89.5L1055.1 88.0L1075.1 123.9L1014.8 178.0L998.3 218.6L1005.4 344.6L1024.7 392.1L1089.2 434.5L1365.3 476.7L1404.9 515.3L1410.7 578.2L1370.0 638.1L949.3 975.0L910.9 992.0L889.1 957.8L968.5 799.9L975.0 744.3L836.2 558.0L780.9 546.1L723.9 575.9L625.2 791.7L585.5 790.7L509.8 728.8L509.3 706.0L611.0 502.2L662.5 507.5L725.7 455.0Z" stroke-width="20"/>
+  
+</svg>

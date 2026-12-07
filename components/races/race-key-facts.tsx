@@ -1,3 +1,4 @@
+import { finishedRaceSentence } from "@/lib/replaced-rounds"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import { formatDistanceKm } from "@/lib/format-distance"
@@ -144,7 +145,7 @@ export function RaceKeyFacts({
             </Row>
           ) : null}
           {facts.finished ? (
-            <Row term="Tickets">This race has finished.</Row>
+            <Row term="Tickets">{finishedRaceSentence(race.slug)}</Row>
           ) : facts.ticket ? (
             <Row term="Tickets">
               {facts.ticket.label} ({facts.ticket.checkedOnLabel}).{" "}
