@@ -111,6 +111,22 @@ describe("formatDayFirstDatesInText", () => {
     ).toBe("Wednesday, December 9, 2026 at 16:00 CET")
   })
 
+  it("moves weekday ranges, 'to' ranges and dotted dates to month-first", () => {
+    expect(
+      formatDayFirstDatesInText("had Thu 5–Fri 6 Nov 2026, from 09:00")
+    ).toBe("had Thu, Nov 5–Fri, Nov 6, 2026, from 09:00")
+    expect(formatDayFirstDatesInText("ran Mon 9–Tue 10 Nov 2026")).toBe(
+      "ran Mon, Nov 9–Tue, Nov 10, 2026"
+    )
+    expect(formatDayFirstDatesInText("valid 2 to 7 December")).toBe(
+      "valid December 2 to 7"
+    )
+    expect(formatDayFirstDatesInText("13 to 16 May")).toBe("May 13 to 16")
+    expect(formatDayFirstDatesInText("15% until 30.11.2026")).toBe(
+      "15% until November 30, 2026"
+    )
+  })
+
   it("leaves month-first dates unchanged", () => {
     expect(formatDayFirstDatesInText("March 14, 2026")).toBe("March 14, 2026")
     expect(formatDayFirstDatesInText("Nov 28")).toBe("Nov 28")

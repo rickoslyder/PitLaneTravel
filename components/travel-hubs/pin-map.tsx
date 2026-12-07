@@ -270,7 +270,7 @@ function ClusterList({
           <button
             type="button"
             onClick={onClose}
-            className="text-small font-medium underline underline-offset-2"
+            className="text-small -my-2 inline-flex min-h-11 min-w-11 items-center justify-center px-2 font-medium underline underline-offset-2"
           >
             {TRAVEL_HUB_UI.close}
           </button>
@@ -281,7 +281,6 @@ function ClusterList({
           <li key={circuit.slug}>
             <a
               href={`#${circuit.slug}`}
-              aria-label={circuitLabel(circuit)}
               onClick={event => {
                 onClose()
                 if (!onSelectCircuit) return

@@ -384,12 +384,39 @@ export function formatDayFirstDatesInText(text: string): string {
     `\\b(\\d{1,2})\\s*([\\u2013-])\\s*(\\d{1,2})\\s+(${MONTH_TOKEN})\\b(?:\\s+(\\d{4}))?`,
     "gi"
   )
+  const weekdayRange = new RegExp(
+    `\\b(${WEEKDAY_TOKEN})\\s+(\\d{1,2})\\s*([\\u2013-])\\s*(${WEEKDAY_TOKEN})\\s+(\\d{1,2})\\s+(${MONTH_TOKEN})\\b(?:\\s+(\\d{4}))?`,
+    "gi"
+  )
+  const toRange = new RegExp(
+    `\\b(\\d{1,2})\\s+to\\s+(\\d{1,2})\\s+(${MONTH_TOKEN})\\b(?:\\s+(\\d{4}))?`,
+    "gi"
+  )
+  const dotted = /\b(\d{1,2})\.(\d{1,2})\.(\d{4})\b/g
   const single = new RegExp(
     `\\b(\\d{1,2})\\s+(${MONTH_TOKEN})\\b(?:\\s+(\\d{4}))?`,
     "gi"
   )
 
   let out = text.replace(
+    weekdayRange,
+    (
+      _match,
+      firstDay: string,
+      first: string,
+      dash: string,
+      secondDay: string,
+      second: string,
+      month: string,
+      year?: string
+    ) =>
+      `${firstDay}, ${monthLabel(month)} ${first}${dash}${secondDay}, ${withYear(
+        `${monthLabel(month)} ${second}`,
+        year
+      )}`
+  )
+  // "2 to 7 December" -> "December 2 to 7". Also before the single-date rule.
+  out = out.replace(
     weekday,
     (_match, dayName: string, day: string, month: string, year?: string) =>
       `${dayName}, ${withYear(`${monthLabel(month)} ${day}`, year)}`
@@ -431,10 +458,27 @@ export function formatDayFirstDatesInText(text: string): string {
       year?: string
     ) => withYear(`${monthLabel(month)} ${start}${dash}${end}`, year)
   )
+  // "Thu 5–Fri 6 Nov 2026" -> "Thu, Nov 5–Fri, Nov 6, 2026". Runs before the
+  // single-date rule, which would otherwise move only the second date.
+  out = out.replace(
+    toRange,
+    (_match, first: string, second: string, month: string, year?: string) =>
+      withYear(`${monthLabel(month)} ${first} to ${second}`, year)
+  )
   out = out.replace(
     single,
     (_match, day: string, month: string, year?: string) =>
       withYear(`${monthLabel(month)} ${day}`, year)
+  )
+  // Dotted European dates, day.month.year: "30.11.2026" -> "November 30, 2026".
+  out = out.replace(
+    dotted,
+    (match, day: string, month: string, year: string) => {
+      const index = Number(month)
+      const name = MONTH_NAMES[index - 1]
+      if (!name || Number(day) < 1 || Number(day) > 31) return match
+      return `${name} ${Number(day)}, ${year}`
+    }
   )
   return out
 }
