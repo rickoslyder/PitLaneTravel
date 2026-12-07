@@ -71,6 +71,8 @@ export function RaceCircuitImage({
         accentColor={fallback?.accentColor}
         country={fallback?.country}
         dateLabel={fallback?.dateLabel}
+        circuitType={fallback?.circuitType}
+        ticketLabel={fallback?.ticketLabel}
         alt={fallback?.alt || alt}
         compact={compact}
       />
