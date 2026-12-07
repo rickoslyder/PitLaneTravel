@@ -1,0 +1,57 @@
+/* Ticket and seat status colours. Light mode uses the brand's status
+   colours on their tints; dark mode uses the lighter set on the card ink.
+   Every chip also carries an icon and a word. */
+.ticket-status-chip {
+  border: 1px solid currentColor;
+  background-color: var(--status-bg);
+  color: var(--status-fg);
+}
+
+.ticket-status-chip[data-tone="success"] {
+  --status-fg: #1e6739;
+  --status-bg: #e6f1ea;
+}
+
+.ticket-status-chip[data-tone="warning"] {
+  --status-fg: #97560c;
+  --status-bg: #fbf0e2;
+}
+
+.ticket-status-chip[data-tone="info"] {
+  --status-fg: #215a83;
+  --status-bg: #e5eef5;
+}
+
+.ticket-status-chip[data-tone="danger"] {
+  --status-fg: #b81e1e;
+  --status-bg: #fbe9e9;
+}
+
+.ticket-status-chip[data-tone="neutral"] {
+  --status-fg: #5c574f;
+  --status-bg: #f3efe8;
+}
+
+.dark .ticket-status-chip[data-tone] {
+  --status-bg: #1c1916;
+}
+
+.dark .ticket-status-chip[data-tone="success"] {
+  --status-fg: #8fd3a6;
+}
+
+.dark .ticket-status-chip[data-tone="warning"] {
+  --status-fg: #edb66f;
+}
+
+.dark .ticket-status-chip[data-tone="info"] {
+  --status-fg: #9cc8ea;
+}
+
+.dark .ticket-status-chip[data-tone="danger"] {
+  --status-fg: #f3a0a0;
+}
+
+.dark .ticket-status-chip[data-tone="neutral"] {
+  --status-fg: #d4cdc3;
+}

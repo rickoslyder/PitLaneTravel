@@ -56,3 +56,19 @@ export function countryFromPlace(
     .filter(Boolean)
   return parts.length > 1 ? parts[parts.length - 1] : null
 }
+
+/**
+ * The locator's next-race line, with the year written once: the dates carry
+ * it, so it is taken out of the race title.
+ */
+export function nextRaceChipText(title: string, dates: string): string {
+  let name = title
+  for (const year of dates.match(/\b(?:19|20)\d{2}\b/g) ?? []) {
+    name = name.replace(new RegExp(`\\b${year}\\b`, "g"), "")
+  }
+  name = name
+    .replace(/\s{2,}/g, " ")
+    .replace(/\s+([,:])/g, "$1")
+    .replace(/^[\s,–-]+|[\s,–-]+$/g, "")
+  return `Next race: ${name || title}, ${dates}`
+}

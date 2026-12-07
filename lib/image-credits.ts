@@ -3,7 +3,7 @@
  *
  * Race-card photos come first. Circuit-hub heroes follow, except when the
  * same file is already credited on a race card: that row gains a circuit link
- * instead of a second copy.
+ * instead of a second copy. Photos placed inside a guide close the list.
  */
 
 import {
@@ -11,7 +11,12 @@ import {
   circuitPhotoSrc,
   type CircuitPhoto
 } from "@/data/circuit-photos"
+import { INDY_500_FIRST_TIMER_PHOTOS } from "@/data/guides/indycar-guide-photos"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
+import {
+  INDYCAR_VENUE_PHOTOS,
+  type IndyCarPhotoImage
+} from "@/data/indycar-venue-photos"
 import { slugify } from "@/lib/series"
 
 export type ImageCreditUse = {
@@ -142,7 +147,7 @@ function listPhotographs(): ImageCreditPhoto[] {
   }
 
   for (const photo of CIRCUIT_PHOTOS) {
-    if (photo.slot !== "photo-hero") continue
+    if (photo.slot !== "photo-hero" && !photo.creditPage) continue
     const key = photographFileKey(photo.sourcePageUrl)
     const use: ImageCreditUse = {
       href: `/circuits/${photo.circuitSlug}`,
@@ -158,7 +163,7 @@ function listPhotographs(): ImageCreditPhoto[] {
     order.push(key)
     byFile.set(key, {
       src: heroSrc(photo),
-      alt: circuitCreditName(photo.circuitSlug),
+      alt: photo.alt ?? circuitCreditName(photo.circuitSlug),
       author: photo.author,
       licence: photo.licence,
       licenceUrl: photo.licenceUrl,
@@ -168,7 +173,101 @@ function listPhotographs(): ImageCreditPhoto[] {
     })
   }
 
+  for (const [slug, set] of Object.entries(INDYCAR_VENUE_PHOTOS)) {
+    for (const [slot, photo] of Object.entries(set) as [
+      string,
+      IndyCarPhotoImage
+    ][]) {
+      const key = photographFileKey(photo.commonsUrl)
+      const uses = indyCarPhotoUses(slug, slot)
+      const existing = byFile.get(key)
+      if (existing) {
+        existing.usedOn = [
+          ...existing.usedOn,
+          ...uses.filter(
+            use => !existing.usedOn.some(item => item.href === use.href)
+          )
+        ]
+        continue
+      }
+      order.push(key)
+      byFile.set(key, {
+        src: photo.src,
+        alt: photo.alt,
+        author: photo.author,
+        licence: photo.licence,
+        licenceUrl: photo.licenceUrl,
+        commonsUrl: photo.commonsUrl,
+        usedOn: uses
+      })
+    }
+  }
+
+  for (const photo of Object.values(INDY_500_FIRST_TIMER_PHOTOS)) {
+    const key = photographFileKey(photo.commonsUrl)
+    const existing = byFile.get(key)
+    if (existing) {
+      if (
+        !existing.usedOn.some(
+          item => item.href === INDY_500_FIRST_TIMER_USE.href
+        )
+      ) {
+        existing.usedOn = [...existing.usedOn, INDY_500_FIRST_TIMER_USE]
+      }
+      continue
+    }
+    order.push(key)
+    byFile.set(key, {
+      src: photo.src,
+      alt: photo.alt,
+      author: photo.author,
+      licence: photo.licence,
+      licenceUrl: photo.licenceUrl,
+      commonsUrl: photo.commonsUrl,
+      usedOn: [INDY_500_FIRST_TIMER_USE]
+    })
+  }
+
   return order.map(key => byFile.get(key)!)
+}
+
+const INDY_500_FIRST_TIMER_USE: ImageCreditUse = {
+  href: "/guides/indianapolis-500-2027-first-timer-guide",
+  name: "Indianapolis 500 2027 first-timer guide"
+}
+
+const INDYCAR_RACE_PAGES: Readonly<Record<string, ImageCreditUse>> = {
+  "indianapolis-motor-speedway": {
+    href: "/races/111th-running-of-the-indianapolis-500-2027-indycar-2027",
+    name: "Indianapolis 500 2027"
+  },
+  "circuit-de-barcelona-catalunya": {
+    href: "/races/grand-prix-of-barcelona-2027-indycar-2027",
+    name: "IndyCar Grand Prix of Barcelona 2027"
+  }
+}
+
+/** Where an IndyCar photograph appears: the race page, and maybe the circuit. */
+function indyCarPhotoUses(slug: string, slot: string): ImageCreditUse[] {
+  const race = INDYCAR_RACE_PAGES[slug]
+  const onCircuit =
+    slug === "circuit-de-barcelona-catalunya" &&
+    (slot === "hero" || slot === "overview")
+  const onGuide =
+    slug === "indianapolis-motor-speedway" &&
+    (slot === "hero" || slot === "hero-mobile")
+  return [
+    ...(race ? [race] : []),
+    ...(onGuide ? [INDY_500_FIRST_TIMER_USE] : []),
+    ...(onCircuit
+      ? [
+          {
+            href: `/circuits/${slug}#indycar`,
+            name: `IndyCar at ${circuitCreditName(slug)}`
+          }
+        ]
+      : [])
+  ]
 }
 
 export const IMAGE_CREDIT_PHOTOS: readonly ImageCreditPhoto[] =

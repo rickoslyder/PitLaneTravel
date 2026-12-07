@@ -18,6 +18,10 @@ import { notFound } from "next/navigation"
 import { RaceDetailsPage } from "@/components/races/RaceDetailsPage"
 import { loadRacePageContent } from "@/lib/load-race-page-content"
 import { RaceHeroIsland } from "@/components/races/race-hero-island"
+import {
+  indyCarHeroModel,
+  indyCarKeyFactsDates
+} from "@/components/indycar/indycar-hero-model"
 import { RaceTrail } from "@/components/races/race-trail"
 import { raceDetailTrail } from "@/lib/race-trail"
 import LocalAttractions from "@/components/races/LocalAttractions"
@@ -199,8 +203,10 @@ export default async function RacePage({
       ? finishedRaceFollowOnFor(raceRow, asOf)
       : Promise.resolve(null)
   ])
+  const venueHero = indyCarHeroModel(raceRow)
   const heroImage = raceCardImage(raceRow)
-  const heroPreload = raceHeroLcpHref(heroImage.src)
+  // A venue hero has its own art-directed photographs.
+  const heroPreload = venueHero ? null : raceHeroLcpHref(heroImage.src)
   const racePath = raceRow.slug
     ? `/races/${raceRow.slug}`
     : `/races/${resolvedParams.id}`
@@ -228,7 +234,15 @@ export default async function RacePage({
         />
       ) : null}
       <div className="px-4 sm:px-0">
-        <RaceTrail items={raceDetailTrail(raceRow.name, racePath)} />
+        <RaceTrail
+          items={raceDetailTrail(
+            // A venue page writes the series as its own heading does.
+            venueHero
+              ? raceRow.name.replace(/^INDYCAR\b/, "IndyCar")
+              : raceRow.name,
+            racePath
+          )}
+        />
       </div>
       {sportsEvent ? (
         <script
@@ -245,6 +259,7 @@ export default async function RacePage({
           slug: raceRow.slug
         })}
         finishedRaceFollowOn={finishedRaceFollowOn}
+        venue={venueHero}
       />
       <Suspense
         fallback={<div aria-hidden="true" style={{ minHeight: "50vh" }} />}
@@ -404,6 +419,9 @@ async function RaceDetailsLoaded({
 
   return (
     <RaceDetailsPage
+      indyCarGuide={Boolean(indyCarHeroModel(raceRow))}
+      indyCarKeyFactsDates={indyCarKeyFactsDates(raceRow)}
+      hasTicketRows={hasTicketListings}
       race={raceWithDetails}
       showHero={false}
       initialTab={initialTab}

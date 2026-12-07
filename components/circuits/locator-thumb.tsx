@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react"
 import Link from "next/link"
 import { CalendarDays, MapPin } from "lucide-react"
 import { CircuitTypeGlyph } from "@/components/circuits/circuit-type-glyph"
@@ -5,9 +6,10 @@ import {
   CIRCUIT_TYPE_LABELS,
   type CircuitType
 } from "@/data/indycar-circuit-types"
-import { locatorGeometry } from "@/lib/circuit-locator"
+import { locatorGeometry, nextRaceChipText } from "@/lib/circuit-locator"
 import { WORLD_MAP, projectOnMap } from "@/lib/travel-hub-maps"
 import { cn } from "@/lib/utils"
+import "@/styles/circuit-locator.css"
 
 const LOCATOR_CAPTION = "We don't have a photo of this circuit yet."
 const MAP_NAV_NOTE = "For location only. Not for navigation."
@@ -112,7 +114,9 @@ export function LocatorThumb({
                   href={nextRace.href}
                   className={cn(
                     CHIP,
-                    "hover:bg-accent min-h-11 underline-offset-2 hover:underline"
+                    // A modest radius: this chip wraps on a phone, and a
+                    // full pill turns three lines into a blob.
+                    "hover:bg-accent min-h-11 rounded-xl underline-offset-2 hover:underline"
                   )}
                 >
                   <CalendarDays
@@ -120,7 +124,7 @@ export function LocatorThumb({
                     className="size-3.5 shrink-0"
                   />
                   <span className="min-w-0 break-words">
-                    Next race: {nextRace.title}, {nextRace.dates}
+                    {nextRaceChipText(nextRace.title, nextRace.dates)}
                   </span>
                 </Link>
               </li>
@@ -179,7 +183,9 @@ function SpriteLocator({
         />
         <use
           href="#circuit-world-land"
-          className="fill-secondary stroke-border"
+          // In dark mode the land fill and the sea share a token, so lift
+          // both the land and its coastline.
+          className="fill-secondary stroke-border dark:fill-border dark:stroke-muted-foreground"
           strokeWidth="0.5"
         />
         {pin ? (
@@ -204,16 +210,15 @@ function SpriteLocator({
       {geometry.pin && pinLabel ? (
         <span
           data-locator-label=""
-          className={cn(
-            "bg-background/95 text-foreground absolute max-w-[52%] rounded-md border px-2 py-1 text-xs font-semibold leading-4 shadow-sm",
-            geometry.labelSide === "right"
-              ? "ml-3.5 -translate-y-1/2"
-              : "-ml-3.5 -translate-x-full -translate-y-1/2"
-          )}
-          style={{
-            left: `${geometry.pin.left}%`,
-            top: `${Math.min(86, Math.max(14, geometry.pin.top))}%`
-          }}
+          data-side={geometry.labelSide}
+          data-dock={geometry.pin.top > 60 ? "top" : "bottom"}
+          className="locator-label bg-background/95 text-foreground rounded-md border px-2 py-1 text-xs font-semibold leading-4 shadow-sm"
+          style={
+            {
+              "--pin-left": `${geometry.pin.left}%`,
+              "--pin-top": `${Math.min(86, Math.max(14, geometry.pin.top))}%`
+            } as CSSProperties
+          }
         >
           {pinLabel}
         </span>

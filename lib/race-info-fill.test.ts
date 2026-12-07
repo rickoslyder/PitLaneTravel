@@ -171,8 +171,8 @@ describe("buildRaceInfoFill", () => {
       "Leipzig/Halle",
       "Prague Václav Havel"
     ])
-    expect(airports[0].value).toBe("95 km (59 mi)")
-    expect(airports[1].value).toBe("150 km (93 mi)")
+    expect(airports[0].value).toBe("95 km (59 miles)")
+    expect(airports[1].value).toBe("150 km (93 miles)")
     expect(airports.some(card => /km/.test(card.value ?? ""))).toBe(true)
     expect(
       getting.links.some(
@@ -426,6 +426,61 @@ describe("buildRaceInfoFill", () => {
     expect(source).not.toContain("110th-running-of-the-indianapolis-500")
   })
 
+  it("lists the two IndyCar guides on IndyCar race pages only", () => {
+    const indyCar = buildRaceInfoFill(
+      race({
+        name: "111th Running of the Indianapolis 500",
+        slug: "111th-running-of-the-indianapolis-500-2027-indycar-2027",
+        date: "2027-05-30T16:30:00.000Z",
+        weekend_start: "2027-05-28T00:00:00.000Z",
+        weekend_end: "2027-05-30T00:00:00.000Z",
+        season: 2027,
+        status: "upcoming",
+        circuit_hub_path: "/circuits/indianapolis-motor-speedway",
+        series: {
+          id: "s-indy",
+          name: "IndyCar",
+          short_name: "IndyCar",
+          slug: "indycar",
+          event_noun: "race",
+          accent_color: null
+        },
+        circuit: {
+          ...race().circuit!,
+          name: "Indianapolis Motor Speedway",
+          location: "Speedway",
+          country: "United States"
+        }
+      })
+    )
+    const guides = indyCar.sections.find(s => s.id === "guides")!
+    const labels = Object.fromEntries(
+      guides.links.map(link => [link.href, link.label])
+    )
+    expect(Object.keys(labels)).toEqual(
+      expect.arrayContaining([
+        "/circuits/indianapolis-motor-speedway",
+        "/guides/indianapolis-500-2027-first-timer-guide",
+        "/guides/indycar-2027-ticket-on-sale-dates",
+        "/guides/which-race-first-2027",
+        "/series/indycar"
+      ])
+    )
+    expect(labels["/guides/indianapolis-500-2027-first-timer-guide"]).toBe(
+      "Indianapolis 500 2027 first-timer guide"
+    )
+    expect(labels["/guides/indycar-2027-ticket-on-sale-dates"]).toBe(
+      "IndyCar 2027 tickets: on-sale dates and prices for every race"
+    )
+
+    const formulaE = buildRaceInfoFill(race()).sections.find(
+      s => s.id === "guides"
+    )!
+    expect(formulaE.links.map(link => link.href)).not.toContain(
+      "/guides/indycar-2027-ticket-on-sale-dates"
+    )
+  })
+
   it("returns no sections when the race has no location, dates, hub, guides or travel data", () => {
     const empty = {
       name: "Empty Race",
@@ -629,9 +684,9 @@ describe("buildRaceInfoFill", () => {
     const jerez = getting.cards.find(card => card.title === "Jerez Airport")
     const seville = getting.cards.find(card => card.title === "Seville Airport")
     expect(jerez?.label).toBe("Nearest airport")
-    expect(jerez?.value).toBe("18 km (11 mi)")
+    expect(jerez?.value).toBe("18 km (11 miles)")
     expect(JSON.stringify(jerez)).not.toMatch(/about 9 km|\b9 km\b/)
-    expect(seville?.value).toBe("95 km (59 mi)")
+    expect(seville?.value).toBe("95 km (59 miles)")
     expect(
       getting.links.some(
         link => link.href === "https://secure.worldsbk.com/en/event/JER/2026"

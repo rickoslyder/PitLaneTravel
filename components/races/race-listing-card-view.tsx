@@ -14,7 +14,7 @@ import {
   planYourTripAccessibleName
 } from "@/components/races/tickets/ticket-presentation"
 import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
-import { ticketTileLabel } from "@/lib/race-tile"
+import { ticketChip } from "@/lib/race-tile"
 import type { CircuitType } from "@/data/indycar-circuit-types"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
 import type { RaceTiming } from "@/lib/race-calendar-window"
@@ -124,6 +124,12 @@ function ListingCtas({ model }: { model: ListingCardModel }) {
 }
 
 export function ListingCardView({ model }: { model: ListingCardModel }) {
+  const chip = ticketChip({
+    slug: model.slug,
+    listingState: model.listingState,
+    finished: model.timing === "past",
+    cancelled: model.cancelled
+  })
   const badges = (
     <>
       {model.seriesLabel ? (
@@ -221,12 +227,8 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
                 country={model.fallbackCountry}
                 dateLabel={model.dateLabel || model.fallbackDate}
                 circuitType={model.fallbackCircuitType}
-                ticketLabel={ticketTileLabel({
-                  slug: model.slug,
-                  listingState: model.listingState,
-                  finished: model.timing === "past",
-                  cancelled: model.cancelled
-                })}
+                ticketLabel={chip?.label ?? null}
+                ticketStatus={chip?.status ?? null}
                 alt={model.fallbackAlt}
               />
             </div>

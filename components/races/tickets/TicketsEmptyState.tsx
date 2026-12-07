@@ -13,18 +13,26 @@ import {
 export function OfficialTicketLink({
   href,
   label,
-  note
+  note,
+  linkClassName
 }: {
   href: string
   label: string
   note: string
+  /** Styles the link, for a page that shows it as its ticket button. */
+  linkClassName?: string
 }) {
   const safeHref = plainOfficialTicketHref(href)
   if (!safeHref) return null
 
   return (
     <div className="space-y-2" data-official-ticket-store="">
-      <a href={safeHref} target="_blank" rel="noopener noreferrer">
+      <a
+        href={safeHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={linkClassName}
+      >
         {label}
       </a>
       <p className="text-muted-foreground max-w-md text-sm leading-6">{note}</p>

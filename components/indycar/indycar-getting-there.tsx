@@ -1,0 +1,210 @@
+import Link from "next/link"
+import { BedDouble, Plane, TriangleAlert } from "lucide-react"
+import { FactCard, TravelCard } from "@/components/circuits/travel-cards"
+import type {
+  IndyCarListItem,
+  IndyCarVenue
+} from "@/content/indycar-venues/types"
+import type { CircuitType } from "@/data/indycar-circuit-types"
+import { INDYCAR_VENUE_MAPS } from "@/data/indycar-venue-maps"
+import { INDYCAR_VENUE_PHOTOS } from "@/data/indycar-venue-photos"
+import { IndyCarParagraphs } from "./indycar-blocks"
+import { indyCarRoadDistance, indyCarSectionHref } from "./indycar-format"
+import { IndyCarIconMark } from "./indycar-icon"
+import { IndyCarGettingThereMap, IndyCarMapCredit } from "./indycar-map"
+import { IndyCarPhotoFigure } from "./indycar-photo"
+import { SourceLink } from "./indycar-section"
+import { IndyCarMapSlot, IndyCarPhotoSlot } from "./indycar-states"
+import { indyCarPlainText } from "./indycar-text"
+
+export const STREET_CIRCUIT_NOTE =
+  "This is a street circuit: the race runs on public roads, which close to traffic for it. Check the organiser's road closures before you travel."
+
+function cardItem(item: IndyCarListItem) {
+  return typeof item === "string"
+    ? { text: item }
+    : {
+        label: item.lead.replace(/:$/, ""),
+        text: indyCarPlainText(item.text)
+      }
+}
+
+/**
+ * Getting there: our map and its key, airports, where to base yourself, one
+ * card per way of travelling, and a photo or the space held for one.
+ */
+export function IndyCarGettingThere({
+  venue,
+  circuitType
+}: {
+  venue: IndyCarVenue
+  circuitType: CircuitType | null
+}) {
+  const template = venue.template
+  const maps = INDYCAR_VENUE_MAPS[venue.slug]
+  const photo = INDYCAR_VENUE_PHOTOS[venue.slug]?.["getting-there"]
+  const airports = template?.airports ?? []
+  const stays = template?.stayAreas ?? []
+  const farthest = Math.max(1, ...stays.map(area => area.distanceKm ?? 0))
+
+  return (
+    <div className="min-w-0 space-y-4">
+      {circuitType === "street" ? (
+        <p
+          data-indycar-street-note=""
+          className="border-warning bg-card flex max-w-[70ch] items-start gap-2 rounded-lg border p-4"
+        >
+          <TriangleAlert aria-hidden="true" className="mt-1 size-4 shrink-0" />
+          <span>{STREET_CIRCUIT_NOTE}</span>
+        </p>
+      ) : null}
+      <div className="indycar-split">
+        <figure className="bg-card min-w-0 self-start overflow-hidden rounded-lg border">
+          {maps ? (
+            <IndyCarGettingThereMap slug={venue.slug} map={maps.gettingThere} />
+          ) : (
+            <div className="p-3">
+              <IndyCarMapSlot size="gettingThere" />
+            </div>
+          )}
+          <figcaption className="space-y-3 p-4">
+            {template && template.mapKey.length > 0 ? (
+              <ol aria-label="Map key" className="space-y-3">
+                {template.mapKey.map((pin, index) => (
+                  <li key={pin.title} className="flex gap-3">
+                    <span
+                      aria-hidden="true"
+                      className="bg-brand text-brand-foreground inline-flex size-6 shrink-0 items-center justify-center rounded-full text-sm font-bold"
+                    >
+                      {index + 1}
+                    </span>
+                    <div className="min-w-0 break-words">
+                      <p className="font-semibold">{pin.title}</p>
+                      <p className="text-muted-foreground text-sm">
+                        {pin.text}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            ) : null}
+            {maps ? <IndyCarMapCredit note="Map: our drawing." /> : null}
+          </figcaption>
+        </figure>
+        <div className="min-w-0 space-y-4">
+          {airports.length > 0 ? (
+            <FactCard title="Airports">
+              <ul className="divide-y" data-indycar-airports="">
+                {airports.map(airport => (
+                  <li key={airport.code} className="flex gap-3 py-2">
+                    <Plane
+                      aria-hidden="true"
+                      className="mt-1 size-4 shrink-0"
+                    />
+                    <div className="min-w-0 break-words">
+                      <p className="font-semibold">
+                        {airport.name} ({airport.code})
+                      </p>
+                      {airport.distanceKm === null ? null : (
+                        <p>{indyCarRoadDistance(airport.distanceKm)}</p>
+                      )}
+                      {airport.notes.map(note => (
+                        <p key={note} className="text-muted-foreground">
+                          {note}
+                        </p>
+                      ))}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </FactCard>
+          ) : null}
+          {stays.length > 0 ? (
+            <FactCard title="Where to base yourself">
+              <ul className="space-y-3" data-indycar-stays="">
+                {stays.map(area => (
+                  <li key={area.name} className="min-w-0 space-y-1">
+                    <p className="flex items-start gap-2">
+                      <BedDouble
+                        aria-hidden="true"
+                        className="mt-1 size-4 shrink-0"
+                      />
+                      <span className="min-w-0 break-words">
+                        <span className="font-semibold">{area.name}</span>
+                        {area.distanceKm === null
+                          ? null
+                          : `: ${indyCarRoadDistance(area.distanceKm)}`}
+                      </span>
+                    </p>
+                    {area.distanceKm === null ? null : (
+                      <span
+                        aria-hidden="true"
+                        className="bg-muted block h-2.5 overflow-hidden rounded-full border"
+                      >
+                        <span
+                          className="bg-brand block h-full"
+                          style={{
+                            width: `${Math.max(4, (area.distanceKm / farthest) * 100)}%`
+                          }}
+                        />
+                      </span>
+                    )}
+                    {area.note ? (
+                      <p className="text-muted-foreground break-words">
+                        {area.note}
+                      </p>
+                    ) : null}
+                  </li>
+                ))}
+              </ul>
+              <p className="text-muted-foreground mt-3">
+                Distances by road are map figures, not official figures.
+              </p>
+            </FactCard>
+          ) : null}
+        </div>
+      </div>
+      <div className="grid min-w-0 gap-4 md:grid-cols-2">
+        {photo ? (
+          <IndyCarPhotoFigure photo={photo} />
+        ) : (
+          <IndyCarPhotoSlot className="self-start" />
+        )}
+        {template && template.travelNotes.length > 0 ? (
+          <IndyCarParagraphs paragraphs={template.travelNotes} />
+        ) : null}
+      </div>
+      {template && template.travelModes.length > 0 ? (
+        <ul className="grid min-w-0 gap-4 md:grid-cols-2">
+          {template.travelModes.map(mode => (
+            <li key={mode.id} className="min-w-0 break-words">
+              <TravelCard
+                icon={
+                  <IndyCarIconMark
+                    name={mode.icon}
+                    className="text-brand-text mr-2 inline size-5 align-text-bottom"
+                  />
+                }
+                footer={
+                  mode.sourceUrl ? <SourceLink href={mode.sourceUrl} /> : null
+                }
+                card={{
+                  id: mode.id,
+                  title: mode.title,
+                  intro: mode.intro ?? undefined,
+                  items: mode.items.map(cardItem)
+                }}
+              />
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      <Link
+        href={indyCarSectionHref(venue.slug)}
+        className="inline-flex min-h-11 items-center font-medium underline underline-offset-4"
+      >
+        Full IndyCar guide for {venue.name}
+      </Link>
+    </div>
+  )
+}
