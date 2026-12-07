@@ -81,6 +81,9 @@ describe("grid race card frame on a narrow phone", () => {
     )
     expect(css).toMatch(
       /:has\(> \[data-race-image-fallback\]\)\s*\{\s*overflow: visible;/
-    )
+    ) // Compact layouts (the first-visit bar on series pages) must not shorten
+    // a designed tile, or its chips spill over the card text.
+    expect(css).toMatch(/max-height: none !important/)
+    expect(css).toMatch(/flex-shrink: 0 !important/)
   })
 })
