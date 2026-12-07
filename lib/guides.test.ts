@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
+import { brand } from "@/config/brand"
 import {
   buildArticleJsonLd,
   buildGuideBreadcrumbJsonLd,
@@ -10,6 +11,7 @@ import {
   raceLinkLabel,
   readingMinutesFromMarkdown,
   serializeJsonLd,
+  stripTrailingBrandSuffix,
   type ArticleJsonLd,
   type BreadcrumbListJsonLd
 } from "./guides"
@@ -355,5 +357,27 @@ describe("guide JSON-LD shape", () => {
     expect(serialized).not.toContain("</")
     expect(serialized).toContain("\\u003c")
     expect(JSON.parse(serialized)).toEqual({ headline: "</script><script>" })
+  })
+
+  it("does not repeat the brand in a guide title", () => {
+    for (const guide of listGuides()) {
+      const documentTitle = `${guide.title} | ${brand.name}`
+      const occurrences = documentTitle.split(brand.name).length - 1
+      expect(occurrences, `${guide.slug} document title`).toBe(1)
+      expect(guide.title, `${guide.slug} title`).not.toContain(brand.name)
+    }
+  })
+
+  it("strips a trailing brand suffix from a guide title", () => {
+    expect(
+      stripTrailingBrandSuffix(
+        "IndyCar Phoenix 2027: Würth 250 planner and parking | PitLane Travel"
+      )
+    ).toBe("IndyCar Phoenix 2027: Würth 250 planner and parking")
+    expect(
+      stripTrailingBrandSuffix(
+        "IndyCar Phoenix 2027: Würth 250 planner and parking | PitLane Travel | PitLane Travel"
+      )
+    ).toBe("IndyCar Phoenix 2027: Würth 250 planner and parking")
   })
 })
