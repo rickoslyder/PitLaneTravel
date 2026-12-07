@@ -26,6 +26,12 @@ function isLed(paragraph: IndyCarParagraph): paragraph is IndyCarLedText {
   return typeof paragraph !== "string" && !Array.isArray(paragraph)
 }
 
+function ListItem({ item }: { item: IndyCarListItem }) {
+  if (typeof item === "string") return item
+  if (Array.isArray(item)) return <IndyCarText text={item} />
+  return <IndyCarLedText item={item} />
+}
+
 function Paragraphs({ paragraphs }: { paragraphs: IndyCarParagraph[] }) {
   return (
     <div className="max-w-[70ch] space-y-3">
@@ -55,7 +61,7 @@ function List({
       <ul className="list-disc space-y-2 break-words pl-5">
         {items.map((item, index) => (
           <li key={index}>
-            {typeof item === "string" ? item : <IndyCarLedText item={item} />}
+            <ListItem item={item} />
           </li>
         ))}
       </ul>

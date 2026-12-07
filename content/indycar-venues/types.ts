@@ -40,7 +40,8 @@ export type IndyCarParagraph = string | IndyCarSegment[] | IndyCarLedText
 /** One row of an at-a-glance table. */
 export interface IndyCarFactRow {
   label: string
-  text: string
+  /** The fact, as plain text or with its links. */
+  text: IndyCarText
   /** True for a value of a sentence or more. It takes the full row. */
   wide?: boolean
   /** The official page the fact was read from, when it names one. */
@@ -53,8 +54,11 @@ export interface IndyCarAtAGlance {
   note?: IndyCarText | null
 }
 
-/** A list item: a sentence, or a term with its text, as in "Layout: oval". */
-export type IndyCarListItem = string | IndyCarLedText
+/**
+ * A list item: a sentence, text with its links, or a term with its text, as
+ * in "Layout: oval".
+ */
+export type IndyCarListItem = string | IndyCarSegment[] | IndyCarLedText
 
 export interface IndyCarScheduleItem {
   /** Local clock time as published, for example "10:30 a.m.". */
@@ -116,7 +120,8 @@ export interface IndyCarFanCard {
 export interface IndyCarFanBlock {
   intro: string
   cards: IndyCarFanCard[]
-  footer?: string
+  /** Where the reports come from, as plain text or with its links. */
+  footer?: IndyCarText
 }
 
 /**

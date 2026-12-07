@@ -468,7 +468,7 @@ describe("IndyCar race page guide", () => {
     const race = {
       seriesSlug: "indycar",
       season: 2027,
-      circuitHubPath: "/circuits/road-america"
+      circuitHubPath: `/circuits/${FIXTURE_SLUG}`
     }
     expect(render(createElement(IndyCarRaceSummary, race))).toBe("")
     expect(
@@ -483,10 +483,15 @@ describe("IndyCar race page guide", () => {
 describe("the built guides on their pages", () => {
   const venues = INDYCAR_VENUES.filter(venue => venue.status === "built")
 
-  it("render both halves for the Indianapolis 500 and Barcelona", () => {
+  it("render both halves for every built guide", () => {
     expect(venues.map(venue => venue.slug)).toEqual([
+      "indianapolis-motor-speedway-road-course",
       "indianapolis-motor-speedway",
-      "circuit-de-barcelona-catalunya"
+      "streets-of-detroit",
+      "road-america",
+      "mid-ohio-sports-car-course",
+      "circuit-de-barcelona-catalunya",
+      "streets-of-markham"
     ])
     for (const venue of venues) {
       const racePage = render(createElement(IndyCarRaceSummaryCard, { venue }))
@@ -570,6 +575,39 @@ describe("the built guides on their pages", () => {
       'href="https://www.indycar.com/-/media/IndyCar/Schedules/TrackMaps/Barcelona_TrackMap.jpg" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">IndyCar&#x27;s official track map</a>'
     )
     expect(circuitPage).not.toContain("indycar-fans-say")
+  })
+
+  it("links the road-course guide to the speedway's guide, in a tile and in the fan footer", () => {
+    const racePage = render(
+      createElement(IndyCarRaceSummaryCard, {
+        venue: getBuiltIndyCarVenue("indianapolis-motor-speedway-road-course")!
+      })
+    )
+    const circuitPage = render(
+      createElement(IndyCarCircuitBlock, {
+        venue: getBuiltIndyCarVenue("indianapolis-motor-speedway-road-course")!
+      })
+    )
+    expect(racePage).toContain(
+      '<a class="underline underline-offset-4" href="/circuits/indianapolis-motor-speedway#indycar-fans-say">Indianapolis Motor Speedway guide</a> on the Indianapolis 500 page.'
+    )
+    expect(circuitPage).toContain(
+      '<a class="underline underline-offset-4" href="/circuits/indianapolis-motor-speedway#indycar">Indianapolis Motor Speedway guide</a>'
+    )
+    expect(circuitPage).toContain(
+      "Airport, downtown and Speedway town distances"
+    )
+  })
+
+  it("renders a link inside a list item", () => {
+    const html = render(
+      createElement(IndyCarRaceSummaryCard, {
+        venue: getBuiltIndyCarVenue("road-america")!
+      })
+    )
+    expect(html).toContain(
+      'Check the <a href="https://roadamerica.tixonlinenow.com/indycar/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">ticket store</a> for the current price.'
+    )
   })
 })
 
