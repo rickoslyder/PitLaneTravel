@@ -22,6 +22,15 @@ const HTTPS = /^https:\/\//
 const CHECKED_ON = "2026-12-07"
 const IMS_SLUG = "indianapolis-motor-speedway"
 const BARCELONA_SLUG = "circuit-de-barcelona-catalunya"
+/** Batch A: the five venue guides built after Indianapolis and Barcelona. */
+export const BATCH_A_SLUGS = [
+  "streets-of-st-petersburg",
+  "phoenix-raceway",
+  "streets-of-arlington",
+  "barber-motorsports-park",
+  "streets-of-long-beach"
+]
+const BUILT_SLUGS = [IMS_SLUG, BARCELONA_SLUG, ...BATCH_A_SLUGS]
 const RACE_PAGE_SECTIONS = [
   "summary",
   "schedule",
@@ -193,8 +202,11 @@ describe("IndyCar venue registry", () => {
     }
   })
 
-  it("keeps every venue but the two built guides pending, with no facts", () => {
-    expect(INDYCAR_VENUES.filter(venue => venue.status === "built").map(v => v.slug)).toEqual([
+  it("keeps every venue but the seven built guides pending, with no facts", () => {
+    expect(
+      INDYCAR_VENUES.filter(venue => venue.status === "built").map(v => v.slug)
+    ).toEqual([
+      ...BATCH_A_SLUGS,
       IMS_SLUG,
       BARCELONA_SLUG
     ])
@@ -210,7 +222,7 @@ describe("IndyCar venue registry", () => {
   })
 
   it("gives each built venue a race page and a circuit guide with every section", () => {
-    for (const slug of [IMS_SLUG, BARCELONA_SLUG]) {
+    for (const slug of BUILT_SLUGS) {
       const venue = getBuiltIndyCarVenue(slug)!
       const { racePage, circuitGuide } = venue
       expect(venue.eventName, slug).toBeTruthy()
@@ -236,7 +248,7 @@ describe("IndyCar venue registry", () => {
   })
 
   it("checks every source page and tip on December 7, 2026", () => {
-    for (const slug of [IMS_SLUG, BARCELONA_SLUG]) {
+    for (const slug of BUILT_SLUGS) {
       const venue = getBuiltIndyCarVenue(slug)!
       for (const guide of [venue.racePage!, venue.circuitGuide!]) {
         expect(guide.sources.intro).toBe(
@@ -375,6 +387,15 @@ describe("IndyCar guide source files", () => {
     const names = sourceFiles.map(file => path.basename(file))
     expect(names).toContain("indianapolis-motor-speedway.ts")
     expect(names).toContain("circuit-de-barcelona-catalunya.ts")
+    for (const file of [
+      "streets-of-st-petersburg.ts",
+      "phoenix-raceway.ts",
+      "streets-of-arlington.ts",
+      "barber-motorsports-park.ts",
+      "streets-of-long-beach.ts"
+    ]) {
+      expect(names).toContain(file)
+    }
     expect(names).toContain("types.ts")
     expect(names).toContain("index.ts")
     expect(names.some(name => name.endsWith(".test.ts"))).toBe(false)
@@ -394,7 +415,7 @@ describe("IndyCar guide source files", () => {
   })
 
   it("wire no photograph: no image file or photo host in the venue data", () => {
-    for (const slug of [IMS_SLUG, BARCELONA_SLUG]) {
+    for (const slug of BUILT_SLUGS) {
       const text = JSON.stringify(getBuiltIndyCarVenue(slug))
       expect(text).not.toMatch(/commons\.wikimedia|upload\.wikimedia|\.webp|"src"/)
     }
@@ -443,7 +464,7 @@ describe("IndyCar venue lookups", () => {
     expect(getBuiltIndyCarVenueForRace({ ...race, circuitHubPath: null }, registry)).toBeNull()
   })
 
-  it("finds both real 2027 IndyCar races", () => {
+  it("finds every built venue's real 2027 IndyCar race", () => {
     expect(
       getBuiltIndyCarVenueForRace({
         seriesSlug: "indycar",
@@ -458,6 +479,16 @@ describe("IndyCar venue lookups", () => {
         circuitHubPath: `/circuits/${BARCELONA_SLUG}`
       })?.eventName
     ).toBe(BARCELONA.BARCELONA_2027_DISPLAY_TITLE)
+    for (const slug of BATCH_A_SLUGS) {
+      expect(
+        getBuiltIndyCarVenueForRace({
+          seriesSlug: "indycar",
+          season: 2027,
+          circuitHubPath: `/circuits/${slug}`
+        }),
+        slug
+      ).toBe(getBuiltIndyCarVenue(slug))
+    }
   })
 
   it("flags a built entry with unsourced facts or internal wording", () => {

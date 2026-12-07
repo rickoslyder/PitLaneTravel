@@ -483,8 +483,13 @@ describe("IndyCar race page guide", () => {
 describe("the built guides on their pages", () => {
   const venues = INDYCAR_VENUES.filter(venue => venue.status === "built")
 
-  it("render both halves for the Indianapolis 500 and Barcelona", () => {
+  it("render both halves for every built guide", () => {
     expect(venues.map(venue => venue.slug)).toEqual([
+      "streets-of-st-petersburg",
+      "phoenix-raceway",
+      "streets-of-arlington",
+      "barber-motorsports-park",
+      "streets-of-long-beach",
       "indianapolis-motor-speedway",
       "circuit-de-barcelona-catalunya"
     ])
