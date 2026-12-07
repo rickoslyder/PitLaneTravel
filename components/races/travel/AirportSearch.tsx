@@ -29,6 +29,8 @@ interface AirportSearchProps {
   onValueChange: (value: string) => void
   placeholder?: string
   disabled?: boolean
+  /** The picker's accessible name: a combobox takes none from its text. */
+  label?: string
 }
 
 const MAX_RECENT_AIRPORTS = 5
@@ -37,7 +39,8 @@ export function AirportSearch({
   value,
   onValueChange,
   placeholder = "Search airports...",
-  disabled = false
+  disabled = false,
+  label = "Airport"
 }: AirportSearchProps) {
   const [open, setOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState("")
@@ -160,6 +163,11 @@ export function AirportSearch({
           variant="outline"
           role="combobox"
           aria-expanded={open}
+          aria-label={
+            selectedAirport
+              ? `${label}: ${selectedAirport.name} (${selectedAirport.code})`
+              : label
+          }
           className="w-full justify-between"
           disabled={disabled}
         >

@@ -40,6 +40,18 @@ const TICKET_LABELS: Record<RaceTicketStatus, string> = {
   sold_out: "Sold out at the official seller"
 }
 
+/**
+ * The checked on-sale fact that outranks stored ticket rows, or null when the
+ * rows stand.
+ */
+export function checkedListingStatus(
+  slug: string | null | undefined
+): RaceKeyFactsTicket | null {
+  const entry = officialTicketStatusEntry(slug)
+  if (!entry?.replacesStoredListing || entry.status !== "on_sale") return null
+  return ticketKeyFact(slug)
+}
+
 /** `2026-11-28` becomes "checked November 28, 2026". */
 function checkedOnLabel(checkedOn: string): string {
   return `checked ${formatIsoCalendarDay(checkedOn)}`

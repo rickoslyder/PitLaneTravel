@@ -52,7 +52,12 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     sourceUrl: "https://www.openstreetmap.org/#map=16/52.96166667/6.52333333",
     note: "Simplified and redrawn from OpenStreetMap geometry.",
     source: "openstreetmap",
-    usedOn: [{ href: "/circuits/tt-circuit-assen", name: "the circuit guide" }]
+    usedOn: [
+      {
+        href: "/circuits/tt-circuit-assen",
+        name: "the TT Circuit Assen circuit guide"
+      }
+    ]
   }
 ]
 

@@ -65,7 +65,35 @@ export function withPublicRaceName<
   return name ? { ...race, name } : race
 }
 
+export const NETHERLANDS_MOTOGP_2027_SLUG =
+  "grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027"
+
+/** First day of a weekend whose stored row holds only the race date. */
+const WEEKEND_STARTS: Record<string, string> = {
+  [NETHERLANDS_MOTOGP_2027_SLUG]: "2027-06-25T12:00:00.000Z"
+}
+
+/** The official weekend range, until the stored row has one of its own. */
+export function withCheckedWeekend<
+  T extends {
+    slug?: string | null
+    date: string
+    weekend_start?: string | null
+    weekend_end?: string | null
+  }
+>(race: T): T {
+  const start = race.slug ? WEEKEND_STARTS[race.slug] : undefined
+  if (!start || race.weekend_start) return race
+  return {
+    ...race,
+    weekend_start: start,
+    weekend_end: race.weekend_end ?? race.date
+  }
+}
+
 const DESCRIPTIONS: Record<string, string> = {
+  [NETHERLANDS_MOTOGP_2027_SLUG]:
+    "The 2027 Dutch TT is on June 25–27, 2027 at TT Circuit Assen, on the [official MotoGP calendar](https://www.motogp.com/en/calendar/2027), checked December 7, 2026. Under [MotoGP's 2027 weekend format](https://www.motogp.com/en/news/2026/10/07/motogp-introduces-new-weekend-format-from-2027/1174695), Friday has practice and Sprint qualifying, Saturday has practice, Grand Prix qualifying and the Sprint, and the Grand Prix is on Sunday. Session times have not been announced yet.",
   [GERMANY_MOTOGP_2027_SLUG]:
     "The 2027 Grand Prix of Germany is on July 9–11, 2027 on the [official MotoGP calendar](https://www.motogp.com/en/calendar/2027), checked December 7, 2026. Session times have not been announced yet."
 }

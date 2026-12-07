@@ -33,6 +33,11 @@ export interface RaceTicketStatusEntry {
   /** The official announcement that gives `onSaleDate`. */
   onSaleSourceUrl?: string
   prices?: RaceTicketPrices
+  /**
+   * This check is newer than the stored ticket rows, so the Tickets tab shows
+   * it in place of a row that still says "not on sale".
+   */
+  replacesStoredListing?: boolean
 }
 
 const CHECKED_ON = "2026-11-28"
@@ -332,7 +337,8 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     status: "on_sale",
     checkedOn: "2026-12-07",
     sellerUrl: "https://tickets.motogp.com/en/21141-netherlands/",
-    sellerName: "Official MotoGP ticket store"
+    sellerName: "Official MotoGP ticket store",
+    replacesStoredListing: true
   },
   "totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027": {
     status: "on_sale",
