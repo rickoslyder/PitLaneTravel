@@ -1,11 +1,19 @@
 import { cache } from "react"
+import Image from "next/image"
 import { Metadata } from "next"
 import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { circuitsCrumb, homeCrumb } from "@/lib/breadcrumbs"
 import { notFound } from "next/navigation"
+import { getCircuitsAction } from "@/actions/db/circuits-actions"
 import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { getRacesAtCircuitAction } from "@/actions/db/races-actions"
+import {
+  CHANG_GRANDSTAND_PAGE_PHOTO,
+  CHANG_GRANDSTAND_SOURCES,
+  changGrandstandAccessNote
+} from "@/content/chang-grandstands"
+import { mergeSeedGrandstands } from "@/lib/grandstand-seed-fallback"
 import { GrandstandGuide } from "@/components/grandstands/grandstand-guide"
 import {
   GrandstandRaceGuideLink,
@@ -32,8 +40,12 @@ interface PageProps {
  * circuit: without it each request loads every circuit and all ~145 grandstands twice.
  */
 const findCircuit = cache(async (slug: string) => {
-  const { data: circuits } = await getCircuitsWithGrandstandsAction()
-  return (circuits ?? []).find(c => slugify(c.name) === slug) ?? null
+  const [{ data: circuits }, { data: allCircuits }] = await Promise.all([
+    getCircuitsWithGrandstandsAction(),
+    getCircuitsAction()
+  ])
+  const merged = mergeSeedGrandstands(circuits ?? [], allCircuits ?? [])
+  return merged.find(c => slugify(c.name) === slug) ?? null
 })
 
 export async function generateMetadata({
@@ -78,6 +90,7 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
     isEvergreenFormulaELondonVenue(circuit.name) ||
     isEvergreenFormulaELondonVenue(circuit.location)
   const fanNotes = circuitFanNotes(slug)
+  const isChang = slug === "chang-international-circuit"
 
   return (
     <PageContainer className="pb-section min-w-0 space-y-6">
@@ -110,6 +123,67 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
           )}
         </PageIntro>
       </div>
+
+      {isChang ? (
+        <>
+          <p className="text-muted-foreground max-w-reading text-base">
+            {changGrandstandAccessNote()}
+          </p>
+          <figure className="min-w-0">
+            <Image
+              src={CHANG_GRANDSTAND_PAGE_PHOTO.src}
+              alt={CHANG_GRANDSTAND_PAGE_PHOTO.alt}
+              width={CHANG_GRANDSTAND_PAGE_PHOTO.width}
+              height={CHANG_GRANDSTAND_PAGE_PHOTO.height}
+              className="h-auto w-full rounded-lg"
+            />
+            <figcaption className="attribution pt-1">
+              Photo:{" "}
+              <a
+                href={CHANG_GRANDSTAND_PAGE_PHOTO.sourceUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {CHANG_GRANDSTAND_PAGE_PHOTO.author}
+              </a>
+              ,{" "}
+              <a
+                href={CHANG_GRANDSTAND_PAGE_PHOTO.licenceUrl}
+                rel="license noopener noreferrer"
+                target="_blank"
+              >
+                {CHANG_GRANDSTAND_PAGE_PHOTO.licence}
+              </a>
+              , via{" "}
+              <a
+                href={CHANG_GRANDSTAND_PAGE_PHOTO.sourceUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Wikimedia Commons
+              </a>
+              . {CHANG_GRANDSTAND_PAGE_PHOTO.caption}
+            </figcaption>
+          </figure>
+          <p className="attribution">
+            Sources:{" "}
+            {CHANG_GRANDSTAND_SOURCES.map((source, index) => (
+              <span key={source.href}>
+                {index > 0 ? ", " : null}
+                <a
+                  href={source.href}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  className="underline underline-offset-2"
+                >
+                  {source.label}
+                </a>
+              </span>
+            ))}
+            .
+          </p>
+        </>
+      ) : null}
 
       <SeatingSyncProvider>
         <GrandstandGuide
