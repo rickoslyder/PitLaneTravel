@@ -330,13 +330,12 @@ function indyCarVenueName(slug: string): string {
 }
 
 /**
- * Where an IndyCar photograph appears: the race page, and the circuit block
- * for a hero and overview it shows.
+ * Where an IndyCar photograph appears: the race page, and, for a hero, an
+ * overview or a getting-there photograph, the circuit's IndyCar block.
  */
 function indyCarPhotoUses(slug: string, slot: string): ImageCreditUse[] {
   const onCircuit =
-    Boolean(INDYCAR_VENUE_PHOTOS[slug]?.overview) &&
-    (slot === "hero" || slot === "overview")
+    slot === "hero" || slot === "overview" || slot === "getting-there"
   const onGuide =
     slug === "indianapolis-motor-speedway" &&
     (slot === "hero" || slot === "hero-mobile")

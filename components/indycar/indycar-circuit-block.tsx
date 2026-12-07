@@ -11,18 +11,13 @@ import { IndyCarAtAGlance } from "./indycar-at-a-glance"
 import { IndyCarGuideSection } from "./indycar-blocks"
 import { IndyCarFanReports } from "./indycar-fan-reports"
 import { IndyCarFaq } from "./indycar-faq"
+import { IndyCarPhotoFigure } from "./indycar-photo"
 import { IndyCarSection } from "./indycar-section"
 import { IndyCarSources } from "./indycar-sources"
 import { IndyCarVenuePhotos } from "./indycar-venue-photos"
 import { IndyCarVenuePicker } from "./indycar-venue-picker"
 import { IndyCarPhotoSlot } from "./indycar-states"
 import { INDYCAR_VENUE_PHOTOS } from "@/data/indycar-venue-photos"
-
-/** A block with its own photographs, still waiting for a getting-there one. */
-function holdsGettingTherePhoto(slug: string): boolean {
-  const set = INDYCAR_VENUE_PHOTOS[slug]
-  return Boolean(set?.overview && !set["getting-there"])
-}
 
 function listNames(names: readonly string[]): string {
   if (names.length < 2) return names.join("")
@@ -44,6 +39,7 @@ export function IndyCarCircuitBlock({
   if (!venue || venue.status !== "built") return null
   const guide = venue.circuitGuide
   if (!guide) return null
+  const gettingTherePhoto = INDYCAR_VENUE_PHOTOS[venue.slug]?.["getting-there"]
   const headingId = "indycar-block-heading"
   const anchor = INDYCAR_CIRCUIT_ANCHOR
   const section = (value: IndyCarContentSection) => (
@@ -88,9 +84,13 @@ export function IndyCarCircuitBlock({
       </IndyCarSection>
       {section(guide.trackFacts)}
       {section(guide.gettingThere)}
-      {holdsGettingTherePhoto(venue.slug) ? (
-        <IndyCarPhotoSlot className="max-w-reading" />
-      ) : null}
+      <div data-indycar-place="getting-there" className="max-w-reading">
+        {gettingTherePhoto ? (
+          <IndyCarPhotoFigure photo={gettingTherePhoto} />
+        ) : (
+          <IndyCarPhotoSlot />
+        )}
+      </div>
       {section(guide.gettingAround)}
       {section(guide.whereToStay)}
       {section(guide.whereToSit)}

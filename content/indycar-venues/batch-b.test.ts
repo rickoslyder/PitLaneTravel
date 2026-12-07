@@ -15,7 +15,7 @@ import {
   type IndyCarPhotoImage
 } from "@/data/indycar-venue-photos"
 import { RACE_TICKET_STATUS } from "@/data/race-ticket-status"
-import { IMAGE_CREDIT_PHOTOS, circuitCreditName } from "@/lib/image-credits"
+import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
 import { KM_PER_MILE, formatDistanceKm } from "@/lib/format-distance"
 import { FORBIDDEN_PUBLIC_COPY } from "@/lib/public-content-hygiene"
 import { getBuiltIndyCarVenue, getBuiltIndyCarVenueForRace } from "./index"
@@ -1006,14 +1006,10 @@ describe.each([...BATCH_B])("$slug photographs", ({ slug, venue }) => {
     expect(Object.keys(RACE_TICKET_STATUS)).toContain(vetted.raceSlug)
     const uses = [
       { href: `/races/${vetted.raceSlug}`, name: vetted.title },
-      ...(vetted.overview
-        ? [
-            {
-              href: `/circuits/${slug}#indycar`,
-              name: `IndyCar at ${circuitCreditName(slug)}`
-            }
-          ]
-        : [])
+      {
+        href: `/circuits/${slug}#indycar`,
+        name: `IndyCar at ${getBuiltIndyCarVenue(slug)!.name}`
+      }
     ]
     for (const photo of Object.values(set)) {
       const entries = IMAGE_CREDIT_PHOTOS.filter(

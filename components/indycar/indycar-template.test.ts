@@ -265,7 +265,9 @@ describe("Barcelona page", () => {
     const speedway = renderToStaticMarkup(
       createElement(IndyCarCircuitBlock, { venue: IMS })
     )
-    expect(speedway).not.toContain("<img")
+    // The speedway has a hero and a getting-there photo; its overview is held.
+    expect(speedway.match(/data-indycar-photo=/g)).toHaveLength(2)
+    expect(speedway.match(/data-indycar-slot="photo"/g)).toHaveLength(1)
   })
 })
 
@@ -592,19 +594,12 @@ describe("Batch C photographs", () => {
       expect(listed, slug).toHaveLength(overview ? 2 : 1)
       for (const photo of listed) {
         const hrefs = photo.usedOn.map(use => use.href)
-        // The circuit block shows photographs only beside an overview.
-        expect(hrefs.includes(`/circuits/${slug}#indycar`), slug).toBe(
-          Boolean(overview)
-        )
+        expect(hrefs, slug).toContain(`/circuits/${slug}#indycar`)
         for (const race of races) expect(hrefs, slug).toContain(race)
         expect(
           photo.usedOn.find(use => use.href === `/circuits/${slug}#indycar`)
             ?.name
-        ).toBe(
-          overview
-            ? `IndyCar at ${getBuiltIndyCarVenue(slug)!.name}`
-            : undefined
-        )
+        ).toBe(`IndyCar at ${getBuiltIndyCarVenue(slug)!.name}`)
       }
     }
   })
@@ -646,7 +641,7 @@ describe("Batch C photographs", () => {
         createElement(IndyCarCircuitBlock, { venue })
       )
       expect(circuit.match(/data-indycar-photo=/g)?.length ?? 0, slug).toBe(
-        overview ? 2 : 0
+        overview ? 2 : 1
       )
     }
   })

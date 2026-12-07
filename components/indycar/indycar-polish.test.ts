@@ -36,7 +36,8 @@ const INDY_500 = "111th-running-of-the-indianapolis-500-2027-indycar-2027"
 const IMS_SLUG = "indianapolis-motor-speedway"
 const MONTHS =
   "January|February|March|April|May|June|July|August|September|October|November|December"
-const TWENTY_FOUR_HOUR = /\b([01]\d|2[0-3]):[0-5]\d\b(?!\s?[AP]M)/g
+// Not part of an elapsed race time such as 2:11:42.
+const TWENTY_FOUR_HOUR = /(?<!\d:)\b([01]\d|2[0-3]):[0-5]\d\b(?!\s?[AP]M)/g
 const DAY_FIRST = new RegExp(`\\b\\d{1,2}(–\\d{1,2})? (${MONTHS})\\b`, "g")
 
 const visibleText = (html: string) =>

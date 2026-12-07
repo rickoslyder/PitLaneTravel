@@ -774,18 +774,18 @@ describe("withIndyCarFaqJsonLd", () => {
 })
 
 describe("IndyCarVenuePhotos", () => {
-  it("renders cleared photographs with a small credit, and nothing without photos", () => {
+  it("renders cleared photographs with a small credit, and holds the places without them", () => {
     const html = render(
       createElement(IndyCarVenuePhotos, { venue: FIXTURE_VENUE })
     )
     expect(html).toContain('class="attribution pt-1"')
     expect(html).toContain("Example Photographer")
-    expect(
-      render(
-        createElement(IndyCarVenuePhotos, {
-          venue: { ...FIXTURE_VENUE, photos: [] }
-        })
-      )
-    ).toBe("")
+    const empty = render(
+      createElement(IndyCarVenuePhotos, {
+        venue: { ...FIXTURE_VENUE, photos: [] }
+      })
+    )
+    expect(empty.match(/data-indycar-slot="photo"/g)).toHaveLength(2)
+    expect(empty).not.toContain("<img")
   })
 })
