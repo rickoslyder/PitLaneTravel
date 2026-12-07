@@ -325,9 +325,8 @@ describe("IndyCar template structure", () => {
       expect(html).toContain(`id="${id}"`)
       expect(html).toContain(`href="#${id}"`)
     }
-    expect(html).toContain('data-placeholder="hero"')
-    expect(html).toContain("Race photo coming soon.")
-    expect(html).toContain('data-circuit-glyph="oval"')
+    expect(html).toContain("icg-hero-photo")
+    expect(html).not.toContain('data-placeholder="hero"')
     expect(html).toContain('aria-label="Largest cooler allowed: 46 × 38')
     expect(html).toContain("Re-entry rule: not on PitLane Travel yet")
     expect(html).toContain("Bag size limit: not on PitLane Travel yet")
@@ -368,7 +367,7 @@ describe("IndyCar template structure", () => {
     for (const phrase of [
       "1904 S High School Road",
       "402 Kentucky Avenue",
-      "Both lots open at 06:00 local time and cost US$20 a vehicle.",
+      "Both lots open at 6:00 AM ET and cost US$20 a vehicle.",
       "On Race Day, drop-off and pick-up is at the corner of 10th and Polco Streets."
     ]) {
       expect(body).toContain(phrase)

@@ -25,6 +25,11 @@ export function indyCarVenueForRaceRow(race: HeroRace): IndyCarVenue | null {
   })
 }
 
+/** The venue guide's "Dates" line for the key facts, when it has one. */
+export function indyCarKeyFactsDates(race: HeroRace): string | null {
+  return indyCarVenueForRaceRow(race)?.template?.keyFactsDates ?? null
+}
+
 /** Hero data of a venue race page, or null for every other race. */
 export function indyCarHeroModel(race: HeroRace): RaceVenueHero | null {
   const venue = indyCarVenueForRaceRow(race)

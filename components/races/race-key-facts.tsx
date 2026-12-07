@@ -18,14 +18,18 @@ function Row({ term, children }: { term: string; children: ReactNode }) {
 
 export function RaceKeyFacts({
   race,
-  embedded = false
+  embedded = false,
+  dates
 }: {
   race: RaceWithDetails
+  /** A fuller "Dates" line from a venue guide, in place of the stored one. */
+  dates?: string | null
   /** Inside a page section: no page gutter, and a subsection heading. */
   embedded?: boolean
 }) {
   const facts = raceKeyFacts(race, new Date())
   const hubPath = race.circuit_hub_path
+  const datesText = dates ?? facts.dates
 
   return (
     <section
@@ -48,7 +52,7 @@ export function RaceKeyFacts({
           </h2>
         )}
         <dl className="mt-3 space-y-2 text-sm leading-6">
-          {facts.dates ? <Row term="Dates">{facts.dates}</Row> : null}
+          {datesText ? <Row term="Dates">{datesText}</Row> : null}
           {facts.circuit || facts.location ? (
             <Row term="Circuit">
               {facts.circuit && hubPath ? (

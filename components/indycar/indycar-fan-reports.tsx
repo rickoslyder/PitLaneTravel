@@ -42,15 +42,18 @@ function Report({ label, links }: { label: string; links: IndyCarLink[] }) {
  */
 export function IndyCarFanReports({
   fan,
-  anchorPrefix
+  anchorPrefix,
+  labelPrefixId
 }: {
   fan: IndyCarFanSection
   anchorPrefix: string
+  labelPrefixId?: string
 }) {
   return (
     <IndyCarSection
       id={indyCarSectionId(anchorPrefix, fan.key)}
       title={fan.title}
+      labelPrefixId={labelPrefixId}
     >
       {fan.cards.length === 0 ? (
         <IndyCarPendingNote

@@ -147,7 +147,7 @@ function listPhotographs(): ImageCreditPhoto[] {
   }
 
   for (const photo of CIRCUIT_PHOTOS) {
-    if (photo.slot !== "photo-hero") continue
+    if (photo.slot !== "photo-hero" && !photo.creditPage) continue
     const key = photographFileKey(photo.sourcePageUrl)
     const use: ImageCreditUse = {
       href: `/circuits/${photo.circuitSlug}`,
@@ -163,7 +163,7 @@ function listPhotographs(): ImageCreditPhoto[] {
     order.push(key)
     byFile.set(key, {
       src: heroSrc(photo),
-      alt: circuitCreditName(photo.circuitSlug),
+      alt: photo.alt ?? circuitCreditName(photo.circuitSlug),
       author: photo.author,
       licence: photo.licence,
       licenceUrl: photo.licenceUrl,
@@ -205,14 +205,14 @@ function listPhotographs(): ImageCreditPhoto[] {
 
   for (const photo of Object.values(INDY_500_FIRST_TIMER_PHOTOS)) {
     const key = photographFileKey(photo.commonsUrl)
-    const guideUse = {
-      href: "/guides/indianapolis-500-2027-first-timer-guide",
-      name: "Indianapolis 500 2027 first-timer guide"
-    }
     const existing = byFile.get(key)
     if (existing) {
-      if (!existing.usedOn.some(item => item.href === guideUse.href)) {
-        existing.usedOn = [...existing.usedOn, guideUse]
+      if (
+        !existing.usedOn.some(
+          item => item.href === INDY_500_FIRST_TIMER_USE.href
+        )
+      ) {
+        existing.usedOn = [...existing.usedOn, INDY_500_FIRST_TIMER_USE]
       }
       continue
     }
@@ -224,16 +224,16 @@ function listPhotographs(): ImageCreditPhoto[] {
       licence: photo.licence,
       licenceUrl: photo.licenceUrl,
       commonsUrl: photo.commonsUrl,
-      usedOn: [
-        {
-          href: "/guides/indianapolis-500-2027-first-timer-guide",
-          name: "Indianapolis 500 2027 first-timer guide"
-        }
-      ]
+      usedOn: [INDY_500_FIRST_TIMER_USE]
     })
   }
 
   return order.map(key => byFile.get(key)!)
+}
+
+const INDY_500_FIRST_TIMER_USE: ImageCreditUse = {
+  href: "/guides/indianapolis-500-2027-first-timer-guide",
+  name: "Indianapolis 500 2027 first-timer guide"
 }
 
 const INDYCAR_RACE_PAGES: Readonly<Record<string, ImageCreditUse>> = {
@@ -276,8 +276,12 @@ function indyCarPhotoUses(slug: string, slot: string): ImageCreditUse[] {
   const onCircuit =
     Boolean(INDYCAR_VENUE_PHOTOS[slug]?.overview) &&
     (slot === "hero" || slot === "overview")
+  const onGuide =
+    slug === "indianapolis-motor-speedway" &&
+    (slot === "hero" || slot === "hero-mobile")
   return [
     ...(race ? [race] : []),
+    ...(onGuide ? [INDY_500_FIRST_TIMER_USE] : []),
     ...(onCircuit
       ? [
           {

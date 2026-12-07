@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { RaceWithCircuitAndSeries } from "@/types/database"
 import { TransformedFlightOffer } from "@/types/duffel"
+import { withCheckedAirportDistance } from "@/lib/airport-transfer"
 import { FlightSearch } from "@/components/races/travel/FlightSearch"
 import { FlightOffers } from "@/components/races/travel/FlightOffers"
 import { FlightFilters } from "@/components/races/travel/FlightFilters"
@@ -101,9 +102,11 @@ export function FlightSearchContainer({
         <FlightSearch
           race={selectedRace}
           nearestAirports={
-            selectedRace.circuit?.locations?.filter(
-              loc => loc.type === "airport"
-            ) || []
+            selectedRace.circuit?.locations
+              ?.filter(loc => loc.type === "airport")
+              .map(loc =>
+                withCheckedAirportDistance(selectedRace.circuit?.name, loc)
+              ) || []
           }
           onSearch={handleSearch}
         />
