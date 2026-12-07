@@ -20,6 +20,7 @@ import { INDYCAR_VENUE_MAPS } from "@/data/indycar-venue-maps"
 import {
   INDYCAR_OVERVIEW_MOBILE_SRC,
   INDYCAR_VENUE_PHOTOS,
+  INDYCAR_WHERE_TO_SIT_MOBILE_SRC,
   type IndyCarPhotoImage
 } from "@/data/indycar-venue-photos"
 import { ticketKeyFact } from "@/lib/race-key-facts"
@@ -182,6 +183,7 @@ export function IndyCarRaceTemplate({
   const template = venue.template ?? null
   const maps = INDYCAR_VENUE_MAPS[venue.slug]
   const overview = INDYCAR_VENUE_PHOTOS[venue.slug]?.overview
+  const seated = INDYCAR_VENUE_PHOTOS[venue.slug]?.["where-to-sit"]
   const checked = checkedDate(venue)
   const seller = ticketKeyFact(raceSlug)
   const chip = ticketChip({ slug: raceSlug, finished: closed })
@@ -377,7 +379,12 @@ export function IndyCarRaceTemplate({
             />
           ) : null}
           <div className="grid min-w-0 gap-4 md:grid-cols-2">
-            {overview ? (
+            {seated ? (
+              <IndyCarPhotoFigure
+                photo={seated}
+                mobileSrc={INDYCAR_WHERE_TO_SIT_MOBILE_SRC[venue.slug]}
+              />
+            ) : overview ? (
               <IndyCarPhotoFigure
                 photo={overview}
                 mobileSrc={INDYCAR_OVERVIEW_MOBILE_SRC[venue.slug]}

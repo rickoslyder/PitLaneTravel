@@ -7,8 +7,8 @@ import {
 } from "@/content/indycar-venues"
 import { INDYCAR_2027_TRACKER } from "@/data/guides/indycar-2027-ticket-tracker"
 import {
-  INDYCAR_OVERVIEW_MOBILE_SRC,
-  INDYCAR_VENUE_PHOTOS
+  INDYCAR_VENUE_PHOTOS,
+  indyCarPhotoCreditLine
 } from "@/data/indycar-venue-photos"
 import { RaceHero } from "@/components/races/hero/RaceHero"
 import type { RaceWithDetails } from "@/types/race"
@@ -24,10 +24,10 @@ vi.mock("next/navigation", () => ({
 
 /**
  * Batch A on the venue template: St. Petersburg, Phoenix, Arlington, Barber
- * and Long Beach. Each has a cleared hero photograph and all but St.
- * Petersburg an overview; none has a getting-there photograph or a drawn map
- * yet, and no 2027 session time is published, so these pages show the
- * template's held places and pending states beside their finished ones.
+ * and Long Beach. Each has cleared hero, overview and getting-there
+ * photographs, St. Petersburg a where-to-sit one too, and no drawn map yet.
+ * No 2027 session time is published, so these pages show the template's
+ * pending states beside their finished ones.
  */
 
 const SLUGS = [
@@ -114,40 +114,19 @@ describe("batch A venue race pages", () => {
     }
   })
 
-  it("show only the cleared photographs, and hold the places of the rest", () => {
+  it("shows the cleared photographs in every place", () => {
     for (const [index, venue] of venues.entries()) {
       const html = pages[index]
       const set = photos(venue)
-      // No batch A venue has a getting-there photograph yet.
-      expect(set["getting-there"], venue.slug).toBeUndefined()
       const travel = html.slice(
         html.indexOf('id="indycar-race-getting-there"'),
         html.indexOf('id="indycar-race-weekend"')
       )
-      expect(
-        travel.match(/data-indycar-slot="photo"/g),
-        venue.slug
-      ).toHaveLength(1)
-      expect(travel, venue.slug).not.toContain("data-indycar-photo=")
-      // St. Petersburg has no overview; the other four show theirs.
-      if (set.overview) {
-        expect(html, venue.slug).toContain(`src="${set.overview.src}"`)
-        expect(html, venue.slug).toContain(
-          INDYCAR_OVERVIEW_MOBILE_SRC[venue.slug]
-        )
-        expect(
-          html.match(/data-indycar-slot="photo"/g),
-          venue.slug
-        ).toHaveLength(1)
-      } else {
-        expect(venue.slug).toBe("streets-of-st-petersburg")
-        expect(html, venue.slug).not.toContain("<img")
-        expect(
-          html.match(/data-indycar-slot="photo"/g),
-          venue.slug
-        ).toHaveLength(2)
-        expect(visible(html), venue.slug).toContain("Photo coming soon")
-      }
+      expect(travel, venue.slug).toContain(`src="${set["getting-there"]!.src}"`)
+      expect(travel, venue.slug).not.toContain('data-indycar-slot="photo"')
+      const seated = set["where-to-sit"] ?? set.overview
+      expect(html, venue.slug).toContain(`src="${seated!.src}"`)
+      expect(html, venue.slug).not.toContain("Photo coming soon")
       // No batch A map is drawn yet.
       const maps = venue.template!.seating ? 3 : 2
       expect(html.match(/data-indycar-slot="map"/g), venue.slug).toHaveLength(
@@ -168,9 +147,7 @@ describe("batch A venue race pages", () => {
         expect(
           visible(credits).replace(/\s+([,.])/g, "$1"),
           venue.slug
-        ).toContain(
-          `Photo: ${photo.author}, ${photo.licence} (cropped), via Wikimedia Commons`
-        )
+        ).toContain(indyCarPhotoCreditLine(photo))
       }
     }
   })
@@ -390,25 +367,24 @@ describe("batch A hero and circuit block", () => {
     }
   })
 
-  it("shows a photograph or a placeholder in every circuit page place", () => {
+  it("shows a photograph in every circuit page place", () => {
     for (const venue of venues) {
       const block = renderToStaticMarkup(
         createElement(IndyCarCircuitBlock, { venue })
       )
       expect(block, venue.slug).toContain(`IndyCar at ${venue.name}`)
       const set = photos(venue)
-      const cleared = set.overview ? [set.hero!, set.overview] : [set.hero!]
+      const cleared = [set.hero!, set.overview!, set["getting-there"]!]
       expect(block.match(/data-indycar-photo=/g), venue.slug).toHaveLength(
         cleared.length
       )
       for (const photo of cleared) {
         expect(block, venue.slug).toContain(photo.src)
       }
-      // Hero, overview and getting there: the rest are held.
       expect(
-        block.match(/data-indycar-slot="photo"/g),
+        block.match(/data-indycar-slot="photo"/g) ?? [],
         venue.slug
-      ).toHaveLength(3 - cleared.length)
+      ).toHaveLength(0)
       expect(visible(block), venue.slug).not.toMatch(/\bundefined\b|\bNaN\b/)
     }
   })

@@ -1079,6 +1079,33 @@ const CLEARED: Record<string, Record<string, ClearedText>> = {
         "https://commons.wikimedia.org/wiki/File:2012_Honda_Grand_Prix_of_St._Petersburg_Progress_Energy_Corners.jpg",
       caption: "The St. Petersburg street circuit from above, 2012.",
       alt: "The St. Petersburg street circuit from above, with barriers lining the downtown streets, Al Lang Stadium and the marina on Tampa Bay behind."
+    },
+    "getting-there": {
+      author: "GRALISTAIR",
+      licence: "CC BY-SA 4.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:St_Pete_Clearwater_airport.jpg",
+      caption:
+        "The entrance sign at St. Pete-Clearwater International Airport (2023).",
+      alt: "St. Pete-Clearwater International Airport entrance sign with palm trees and blue sky."
+    },
+    overview: {
+      author: "Newpilot",
+      licence: "CC BY-SA 3.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Aerial_Photo_-_Albert_Whitted_Airport_-_Florida_USA.jpg",
+      caption:
+        "Albert Whitted Airport on the St. Petersburg waterfront (2008). The circuit uses a stretch of its runway.",
+      alt: "Aerial view of the Albert Whitted Airport runway and waterfront in St. Petersburg, Florida."
+    },
+    "where-to-sit": {
+      author: "Valder137",
+      licence: "CC BY 2.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Crowd_heads_to_Seats_Prerace_GPSP_27March2011_(14676597956).jpg",
+      caption:
+        "The crowd heads for the seats before the race at the Honda Grand Prix of St. Petersburg (2011).",
+      alt: "Crowds walk along a spectator concourse at the St. Petersburg Grand Prix, with a Ferris wheel and a domed building behind."
     }
   },
   [PHOENIX_SLUG]: {
@@ -1088,6 +1115,15 @@ const CLEARED: Record<string, Record<string, ClearedText>> = {
       commonsUrl: "https://commons.wikimedia.org/wiki/File:PIR_A.jpg",
       caption: "Phoenix Raceway from the hillside, 2017.",
       alt: "Phoenix Raceway’s oval seen from a hillside, with the infield and desert mountains behind (2017)."
+    },
+    "getting-there": {
+      author: "K50 Dude",
+      licence: "CC BY 3.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Terminal_3_at_Sky_Harbor_Airport.JPG",
+      caption:
+        "Phoenix Sky Harbor International Airport: Terminal 3 and the control tower (2008).",
+      alt: "Phoenix Sky Harbor control tower and Terminal 3 roadways at dusk."
     },
     overview: {
       author: "Marine 69-71",
@@ -1108,6 +1144,14 @@ const CLEARED: Record<string, Record<string, ClearedText>> = {
         "Globe Life Field in Arlington’s Entertainment District, 2025. Not a race photo.",
       alt: "The entrance plaza of Globe Life Field in Arlington, Texas, with baseball sculptures and the stadium facade (2025)."
     },
+    "getting-there": {
+      author: "Squeamish at English Wikipedia",
+      licence: "CC BY-SA 3.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:20110123_DFW_terminal_D.jpg",
+      caption: "Terminal D at Dallas Fort Worth International Airport (2011).",
+      alt: "Dallas Fort Worth International Airport Terminal D and its hotel seen across the apron."
+    },
     overview: {
       author: "Michael Barera",
       licence: "CC BY-SA 4.0",
@@ -1125,6 +1169,15 @@ const CLEARED: Record<string, Record<string, ClearedText>> = {
         "https://commons.wikimedia.org/wiki/File:Barber_Motorsports_Park,_Birmingham,_Alabama.jpg",
       caption: "Barber Motorsports Park from the air, 2017.",
       alt: "Aerial view of Barber Motorsports Park, with the museum building, car park and road course in forest (2017)."
+    },
+    "getting-there": {
+      author: "Cullen Steber",
+      licence: "CC BY-SA 4.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Barber_Motorsports_Park_Enterance.jpg",
+      caption:
+        "The entrance to Barber Motorsports Park and its museum, Birmingham, Alabama (2020).",
+      alt: "High view down the tree-lined entrance road to Barber Motorsports Park, with the Barber sign beside the road."
     },
     overview: {
       author: "formulanone",
@@ -1144,6 +1197,14 @@ const CLEARED: Record<string, Record<string, ClearedText>> = {
       caption: "The Long Beach Grand Prix, 2022.",
       alt: "IndyCars race along a Long Beach street, with a grandstand and palm trees behind (2022)."
     },
+    "getting-there": {
+      author: "OrdinaryScarlett",
+      licence: "CC0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Downtown_Long_Beach_station_platform,_November_2023.jpg",
+      caption: "Downtown Long Beach station on the Metro A Line (2023).",
+      alt: "Platform at Downtown Long Beach station with the Metro \"M\" sign and a waiting train."
+    },
     overview: {
       author: "Vision360media",
       licence: "CC BY-SA 4.0",
@@ -1160,7 +1221,6 @@ const NOT_IN_A_SLOT = [
   "david_malukas_at_phoenix_raceway.jpg",
   "phoenix_raceway_2025.jpg",
   "2012_indy_grand_prix_of_alabama.jpg",
-  "barber_motorsports_park_enterance.jpg",
   "view_to_the_w_(3545229366).jpg"
 ]
 
@@ -1174,25 +1234,23 @@ const batchAPhotos = () =>
   )
 
 describe("batch A photographs", () => {
-  it("give every venue a hero, four an overview, and none a getting-there photo", () => {
+  it("give every venue a hero, an overview and a getting-there photo", () => {
     for (const slug of BATCH_A_SLUGS) {
       const set = INDYCAR_VENUE_PHOTOS[slug]
       expect(set?.hero, slug).toBeDefined()
       expect(set?.["hero-mobile"], slug).toBeDefined()
       // The phone crop is the same photograph as the hero.
       expect(set!.hero!.commonsUrl, slug).toBe(set!["hero-mobile"]!.commonsUrl)
-      expect(set?.["getting-there"], slug).toBeUndefined()
-      if (slug === ST_PETERSBURG_SLUG) {
-        expect(set?.overview, slug).toBeUndefined()
-        expect(INDYCAR_OVERVIEW_MOBILE_SRC[slug], slug).toBeUndefined()
-      } else {
-        expect(set?.overview, slug).toBeDefined()
-        expect(INDYCAR_OVERVIEW_MOBILE_SRC[slug], slug).toContain(
-          `/images/circuits/${slug}/indycar-overview-mobile.webp`
-        )
-      }
+      expect(set?.["getting-there"], slug).toBeDefined()
+      expect(set?.overview, slug).toBeDefined()
+      expect(INDYCAR_OVERVIEW_MOBILE_SRC[slug], slug).toContain(
+        `/images/circuits/${slug}/`
+      )
     }
-    expect(batchAPhotos()).toHaveLength(14)
+    expect(
+      INDYCAR_VENUE_PHOTOS[ST_PETERSBURG_SLUG]?.["where-to-sit"]
+    ).toBeDefined()
+    expect(batchAPhotos()).toHaveLength(21)
   })
 
   it("carry the cleared credit, caption and alt text exactly", () => {
@@ -1283,8 +1341,9 @@ describe("batch A photographs", () => {
         )
       }
     }
-    // Five heroes of three files, and four overviews of three.
-    expect(seen.size).toBe(5 * 3 + 4 * 3)
+    // Heroes, phone crops, overviews with a phone crop, getting-there
+    // photographs, and St. Petersburg's where-to-sit file.
+    expect(seen.size).toBe(5 * 3 + 5 * 3 + 5 * 2 + 1)
   })
 
   it("list every photograph on the credits page, with where it is used", () => {

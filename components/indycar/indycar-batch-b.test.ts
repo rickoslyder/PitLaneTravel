@@ -11,6 +11,7 @@ import {
 import {
   INDYCAR_OVERVIEW_MOBILE_SRC,
   INDYCAR_VENUE_PHOTOS,
+  INDYCAR_WHERE_TO_SIT_MOBILE_SRC,
   indyCarPhotoCreditLine,
   type IndyCarPhotoImage
 } from "@/data/indycar-venue-photos"
@@ -60,9 +61,9 @@ const BATCH_B = [
     slug: "mid-ohio-sports-car-course",
     round: 12,
     views: true,
-    overview: false,
+    overview: true,
     hero: "mid-ohio-tower-and-course-2012",
-    overviewSrc: ""
+    overviewSrc: "/images/circuits/mid-ohio-sports-car-course"
   },
   {
     slug: "streets-of-markham",
@@ -118,7 +119,7 @@ function imageSources(html: string): string[] {
 
 describe.each([...BATCH_B])(
   "$slug on the templates",
-  ({ slug, round, views, overview, hero, overviewSrc }) => {
+  ({ slug, round, views, hero }) => {
     const venue = getBuiltIndyCarVenue(slug)!
     const template = venue.template!
     const html = page(venue)
@@ -133,16 +134,14 @@ describe.each([...BATCH_B])(
       expect(template).not.toBeNull()
     })
 
-    it("shows eight tiles and holds the place of every missing map and photo", () => {
+    it("shows eight tiles and holds the place of every missing map", () => {
       expect(html.match(/data-tile-state=/g)).toHaveLength(8)
       expect(
         html.match(/data-indycar-slot="map"/g)?.length
       ).toBeGreaterThanOrEqual(2)
-      // Getting there has no photograph; Where to sit has none without an overview.
-      expect(html.match(/data-indycar-slot="photo"/g)).toHaveLength(
-        overview ? 1 : 2
-      )
-      expect(photos?.["getting-there"]).toBeUndefined()
+      // Every photograph place is filled.
+      expect(html.match(/data-indycar-slot="photo"/g) ?? []).toHaveLength(0)
+      expect(photos?.["getting-there"]).toBeDefined()
       expect(template.tiles.filter(tile => !tile.value).length).toBeGreaterThan(
         0
       )
@@ -153,12 +152,14 @@ describe.each([...BATCH_B])(
       const set = INDYCAR_VENUE_PHOTOS[slug]!
       expect(set.hero).toBeDefined()
       expect(set["hero-mobile"]).toBeDefined()
-      expect(Boolean(set.overview)).toBe(overview)
-      expect(set["getting-there"]).toBeUndefined()
+      expect(set.overview).toBeDefined()
+      expect(set["getting-there"]).toBeDefined()
       expect(set["hero-mobile"]?.commonsUrl).toBe(set.hero!.commonsUrl)
       expect(set["hero-mobile"]?.caption).toBe(set.hero!.caption)
 
-      const shown: IndyCarPhotoImage[] = overview ? [overviewPhoto!] : []
+      const seated = set["where-to-sit"]
+      const primary = seated ?? overviewPhoto!
+      const shown: IndyCarPhotoImage[] = [primary, set["getting-there"]!]
       const images = html.match(/<img[^>]*>/g) ?? []
       expect(images).toHaveLength(shown.length)
       for (const photo of shown) {
@@ -166,13 +167,15 @@ describe.each([...BATCH_B])(
         expect(text).toContain(photo.caption)
         expect(words(html)).toContain(indyCarPhotoCreditLine(photo))
       }
-      if (overviewPhoto) {
-        expect(imageSources(html)).toContain(overviewPhoto.src)
-        expect(imageSources(html)).toContain(INDYCAR_OVERVIEW_MOBILE_SRC[slug])
-        expect(imageSources(html)).toContain(
-          overviewPhoto.srcSet!.split(",")[0].trim().split(" ")[0]
-        )
-      }
+      expect(imageSources(html)).toContain(primary.src)
+      expect(imageSources(html)).toContain(
+        seated
+          ? INDYCAR_WHERE_TO_SIT_MOBILE_SRC[slug]
+          : INDYCAR_OVERVIEW_MOBILE_SRC[slug]
+      )
+      expect(imageSources(html)).toContain(
+        primary.srcSet!.split(",")[0].trim().split(" ")[0]
+      )
       // Hosted here: nothing loads from another site.
       expect(html).not.toMatch(/src="https?:/)
     })
@@ -241,11 +244,13 @@ describe.each([...BATCH_B])(
       }
     })
 
-    it("adds its cleared photographs to the circuit block, and keeps the getting-there place", () => {
+    it("adds its cleared photographs to the circuit block", () => {
       const circuit = block(venue)
-      const shown = (
-        overview ? [heroPhoto!, overviewPhoto!] : [heroPhoto!]
-      ) as IndyCarPhotoImage[]
+      const shown = [
+        heroPhoto!,
+        overviewPhoto!,
+        INDYCAR_VENUE_PHOTOS[slug]!["getting-there"]!
+      ]
       expect(circuit.match(/data-indycar-photo=/g)?.length ?? 0).toBe(
         shown.length
       )
@@ -253,10 +258,7 @@ describe.each([...BATCH_B])(
         expect(circuit).toContain(`alt="${photo.alt}"`)
         expect(words(circuit)).toContain(indyCarPhotoCreditLine(photo))
       }
-      // The getting-there place is held, and the overview's when there is none.
-      expect(circuit.match(/data-indycar-slot="photo"/g)?.length ?? 0).toBe(
-        overview ? 1 : 2
-      )
+      expect(circuit.match(/data-indycar-slot="photo"/g) ?? []).toHaveLength(0)
       expect(circuit).not.toMatch(/src="https?:/)
     })
 

@@ -666,13 +666,13 @@ describe("the batch C guides on their pages", () => {
       expect(visible, slug).toContain("Not on PitLane Travel yet.")
       expect(html, slug).not.toContain("data-fan-report-block")
       expect(html, slug).not.toContain("/go/")
-      // No cleared getting-there photograph yet: its place is still held.
+      // The cleared getting-there photograph fills its place.
       const travel = html.slice(
         html.indexOf('id="indycar-race-getting-there"'),
         html.indexOf('id="indycar-race-weekend"')
       )
-      expect(travel, slug).toContain('data-indycar-slot="photo"')
-      expect(travel, slug).not.toContain("data-indycar-photo=")
+      expect(travel, slug).not.toContain('data-indycar-slot="photo"')
+      expect(travel, slug).toContain("data-indycar-photo=")
       const hero = indyCarHeroModel({
         season: 2027,
         series: { slug: "indycar" },

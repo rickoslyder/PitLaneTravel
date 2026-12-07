@@ -806,6 +806,8 @@ const VETTED: Record<
     title: string
     hero: VettedPhoto & { credit: string }
     overview?: VettedPhoto & { credit: string }
+    gettingThere?: VettedPhoto & { credit: string }
+    whereToSit?: VettedPhoto & { credit: string }
   }
 > = {
   "indianapolis-motor-speedway-road-course": {
@@ -833,6 +835,16 @@ const VETTED: Record<
       alt: "IndyCars at the start of the 2026 Sonsio Grand Prix at Indianapolis Motor Speedway, seen from a grandstand with the crowd behind.",
       credit:
         "Photo: Michael Barera, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
+    },
+    gettingThere: {
+      author: "momentcaptured1",
+      licence: "CC BY 2.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_Entrance_(5871853796).jpg",
+      caption: "The entrance arch at Indianapolis Motor Speedway (2011).",
+      alt: "Visitors walk under the Indianapolis Motor Speedway entrance arch topped with the wing-and-wheel logo.",
+      credit:
+        "Photo: momentcaptured1, CC BY 2.0 (cropped), via Wikimedia Commons"
     }
   },
   "streets-of-detroit": {
@@ -858,6 +870,17 @@ const VETTED: Record<
       alt: "Hart Plaza and the downtown Detroit skyline on a foggy day (December 2025).",
       credit:
         "Photo: Michael Barera, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
+    },
+    gettingThere: {
+      author: "42-BRT",
+      licence: "CC BY-SA 4.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Renaissance_Center_station_on_Detroit_People_Mover,_exterior_with_train_(2025)_(3).jpg",
+      caption:
+        "Renaissance Center station on the Detroit People Mover, which runs free around downtown (2025).",
+      alt: "Detroit People Mover station in front of the Renaissance Center towers.",
+      credit:
+        "Photo: 42-BRT, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
     }
   },
   "road-america": {
@@ -883,6 +906,16 @@ const VETTED: Record<
       alt: "The Road America frontstretch and pit lane seen from a bridge under a blue sky (2007).",
       credit:
         "Photo: Royal Broil, CC BY-SA 2.0 (cropped), via Wikimedia Commons"
+    },
+    gettingThere: {
+      author: "Royalbroil",
+      licence: "CC BY-SA 2.5",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:ElkhartLakeWisconsinDowntown2.jpg",
+      caption: "Elkhart Lake, the village beside Road America (2007).",
+      alt: "Main street of Elkhart Lake, Wisconsin, with brick buildings and trees.",
+      credit:
+        "Photo: Royalbroil, CC BY-SA 2.5 (cropped), via Wikimedia Commons"
     }
   },
   "mid-ohio-sports-car-course": {
@@ -898,6 +931,36 @@ const VETTED: Record<
       alt: "The timing tower and the main straight at Mid-Ohio Sports Car Course during the 2012 IndyCar weekend.",
       credit:
         "Photo: redlegsfan21, CC BY-SA 2.0 (cropped), via Wikimedia Commons"
+    },
+    overview: {
+      author: "YellowstoneTrinity",
+      licence: "CC0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:OWard_MidOhio_2024_FastSix.jpg",
+      caption:
+        "An IndyCar at speed at Mid-Ohio Sports Car Course during the 2024 Honda Indy 200.",
+      alt: "IndyCar in black and orange cornering on the Mid-Ohio road course with a grass bank beyond the kerb.",
+      credit: "Photo: YellowstoneTrinity, CC0, via Wikimedia Commons"
+    },
+    gettingThere: {
+      author: "Analogue Kid",
+      licence: "CC BY-SA 4.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:John_Glenn_International_Airport_Departure_level.jpg",
+      caption:
+        "The departures hall at John Glenn Columbus International Airport, the nearest major airport to Mid-Ohio (2017).",
+      alt: "Departures hall at John Glenn Columbus International Airport with check-in desks and a bright, curved ceiling.",
+      credit:
+        "Photo: Analogue Kid, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
+    },
+    whereToSit: {
+      author: "YellowstoneTrinity",
+      licence: "CC0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Rinus_Veekay_Mid_Ohio_2024.jpg",
+      caption: "An IndyCar passes the grass banks at Mid-Ohio Sports Car Course (2024).",
+      alt: "Green IndyCar on the Mid-Ohio circuit with a grass bank and fence behind.",
+      credit: "Photo: YellowstoneTrinity, CC0, via Wikimedia Commons"
     }
   },
   "streets-of-markham": {
@@ -923,6 +986,16 @@ const VETTED: Record<
       alt: "Enterprise Boulevard in Markham on a clear day, outside race week (October 2025).",
       credit:
         "Photo: Dillan Payne, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
+    },
+    gettingThere: {
+      author: "Dillan Payne",
+      licence: "CC BY-SA 4.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Unionville_GO_Station,_October_24_2026_(01).jpg",
+      caption: "Unionville GO Station in Markham, Ontario (2026).",
+      alt: "Brick and green-roofed Unionville GO Station building with traffic cones in front.",
+      credit:
+        "Photo: Dillan Payne, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
     }
   }
 }
@@ -941,18 +1014,33 @@ describe.each([...BATCH_B])("$slug photographs", ({ slug, venue }) => {
   const set = INDYCAR_VENUE_PHOTOS[slug]!
   const slots = Object.keys(set) as (keyof typeof set)[]
 
-  it("fill only the slots that were cleared, and leave the rest as placeholders", () => {
+  it("fill only the slots that were cleared", () => {
     expect(slots.sort()).toEqual(
-      ["hero", "hero-mobile", ...(vetted.overview ? ["overview"] : [])].sort()
+      [
+        "hero",
+        "hero-mobile",
+        "getting-there",
+        ...(vetted.overview ? ["overview"] : []),
+        ...(vetted.whereToSit ? ["where-to-sit"] : [])
+      ].sort()
     )
-    expect(set["getting-there"]).toBeUndefined()
     expect(venue.photos).toEqual([])
   })
 
   it("say only what was vetted: caption, alt text, author and licence", () => {
     for (const slot of slots as string[]) {
-      const { credit, ...photo } =
-        slot === "overview" ? vetted.overview! : vetted.hero
+      const source =
+        slot === "hero-mobile"
+          ? vetted.hero
+          : slot === "overview"
+            ? vetted.overview
+            : slot === "getting-there"
+              ? vetted.gettingThere
+              : slot === "where-to-sit"
+                ? vetted.whereToSit
+                : vetted.hero
+      expect(source, `${slug} ${slot}`).toBeDefined()
+      const { credit, ...photo } = source!
       expect(set[slot as keyof typeof set], `${slug} ${slot}`).toMatchObject(photo)
       expect(indyCarPhotoCreditLine(set[slot as keyof typeof set]!), slot).toBe(credit)
     }
@@ -962,7 +1050,7 @@ describe.each([...BATCH_B])("$slug photographs", ({ slug, venue }) => {
     expect(set["hero-mobile"]?.src).toBe(`${CARDS_DIR}/${vetted.heroFile}-mobile.webp`)
     expect(set.hero?.src).toBe(`${CARDS_DIR}/${vetted.heroFile}-1800.webp`)
     if (vetted.overview) {
-      expect(set.overview?.src).toBe(`${CIRCUITS_DIR}/${slug}/indycar-overview-1800.webp`)
+      expect(set.overview?.src).toContain(`${CIRCUITS_DIR}/${slug}/`)
     }
     for (const photo of Object.values(set)) {
       expect(photo!.width).toBe(photo!.height === 1200 ? 960 : 1800)
@@ -1011,12 +1099,14 @@ describe.each([...BATCH_B])("$slug photographs", ({ slug, venue }) => {
         name: `IndyCar at ${getBuiltIndyCarVenue(slug)!.name}`
       }
     ]
-    for (const photo of Object.values(set)) {
+    for (const [slot, photo] of Object.entries(set)) {
       const entries = IMAGE_CREDIT_PHOTOS.filter(
         entry => entry.commonsUrl === photo!.commonsUrl
       )
       expect(entries).toHaveLength(1)
-      expect(entries[0].usedOn).toEqual(uses)
+      expect(entries[0].usedOn).toEqual(
+        slot === "where-to-sit" ? [uses[0]] : uses
+      )
       expect(entries[0].author).toBe(photo!.author)
       expect(entries[0].licence).toBe(photo!.licence)
     }
@@ -1035,13 +1125,15 @@ describe("the limits the vetting set", () => {
   it("describe no Markham layout, and use no Toronto photograph", () => {
     const set = INDYCAR_VENUE_PHOTOS["streets-of-markham"]!
     for (const photo of Object.values(set)) {
-      expect(photo!.caption).not.toMatch(/2027|2026/)
+      expect(photo!.caption).not.toMatch(/2027/)
       expect(photo!.commonsUrl).not.toMatch(/toronto/i)
     }
   })
 
-  it("leave Mid-Ohio's overview empty rather than use a sponsor-led car", () => {
-    expect(INDYCAR_VENUE_PHOTOS["mid-ohio-sports-car-course"]!.overview).toBeUndefined()
+  it("use Mid-Ohio's cleared overview and where-to-sit photographs", () => {
+    const set = INDYCAR_VENUE_PHOTOS["mid-ohio-sports-car-course"]!
+    expect(set.overview).toBeDefined()
+    expect(set["where-to-sit"]).toBeDefined()
   })
 })
 
