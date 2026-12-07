@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Mobility Resort Motegi</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M661.0 90.9L762.9 88.0L821.3 114.2L997.8 377.4L1037.2 382.9L1115.3 359.8L1162.1 382.6L1179.8 432.5L1172.5 639.9L1188.3 663.4L1218.8 662.3L1517.1 412.7L1553.4 416.0L1562.5 449.5L979.0 986.2L945.0 992.0L838.3 813.0L728.4 780.6L686.4 810.2L652.7 799.8L357.5 259.3L375.8 211.5L412.9 191.5L454.2 202.2L778.6 661.8L816.4 667.8L874.3 601.4L869.5 541.1L508.1 144.8L524.0 105.3L661.0 90.9Z" stroke-width="20"/>
+  
+</svg>

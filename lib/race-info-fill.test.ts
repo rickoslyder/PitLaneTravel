@@ -650,7 +650,7 @@ describe("buildRaceInfoFill", () => {
     )!
     expect(
       nashvilleResults.cards.some(card =>
-        /Monday 20 July/.test(card.detail ?? "")
+        /Monday, July 20/.test(card.detail ?? "")
       )
     ).toBe(true)
 

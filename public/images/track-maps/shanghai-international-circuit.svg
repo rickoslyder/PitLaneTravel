@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Shanghai International Circuit</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1032.2 822.5L616.2 917.8L569.4 904.0L536.6 863.5L538.1 811.0L564.6 785.7L610.1 793.7L606.8 850.9L632.4 873.9L662.4 853.1L673.1 804.5L502.9 594.8L438.5 414.6L444.7 393.4L506.8 427.6L622.4 610.6L681.4 645.0L726.8 644.3L769.6 623.3L835.1 512.6L872.5 487.0L937.7 502.1L993.8 590.9L1020.2 586.3L1061.1 531.9L861.3 189.8L843.3 184.1L802.0 220.1L763.0 194.7L756.7 130.3L806.3 88.0L873.6 94.2L911.9 125.6L1481.5 986.3L1463.8 992.0L1412.9 959.1L1269.3 766.7L1032.2 822.5Z" stroke-width="20"/>
+  
+</svg>

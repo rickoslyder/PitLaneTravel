@@ -191,7 +191,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Track",
-        text: "4.4 km (2.73 miles), 14 turns",
+        text: "4.4 km (2.7 miles), 14 turns",
         sourceUrl: INDYCAR_EVENT
       },
       {
@@ -557,7 +557,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Length",
-        text: "4.4 km (2.73 miles)",
+        text: "4.4 km (2.7 miles)",
         sourceUrl: INDYCAR_EVENT
       },
       { label: "Turns", text: "14", sourceUrl: INDYCAR_EVENT },
@@ -587,7 +587,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Length:",
-              text: "4.4 km (2.73 miles), as published by IndyCar."
+              text: "4.4 km (2.7 miles), as published by IndyCar."
             },
             { lead: "Turns:", text: "14." },
             {
@@ -722,7 +722,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How long is the track?",
-      answer: "4.4 km (2.73 miles), with 14 turns."
+      answer: "4.4 km (2.7 miles), with 14 turns."
     },
     {
       question: "Where do rideshares drop off?",

@@ -484,7 +484,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Length",
-        text: "3.17 km (1.967 miles), 12 turns",
+        text: "3.17 km (2 miles), 12 turns",
         sourceUrl: INDYCAR_EVENT_2027
       },
       {
@@ -526,7 +526,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Length:",
-              text: "3.17 km (1.967 miles), as published by IndyCar. The organiser gives 1.964 miles."
+              text: "3.17 km (2 miles), as published by IndyCar. The organiser gives 1.964 miles."
             },
             { lead: "Turns:", text: "12." },
             {
@@ -684,7 +684,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How long is the track?",
-      answer: "3.17 km (1.967 miles), with 12 turns."
+      answer: "3.17 km (2 miles), with 12 turns."
     },
     { question: "Is there a lap record?", answer: "Not listed yet." }
   ],

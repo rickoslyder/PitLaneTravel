@@ -50,9 +50,14 @@ function validDay(day: string): boolean {
 const DAY_FIRST =
   /\b(\d{1,2})(?:\s*[-\u2013]\s*(\d{1,2}))?\s+([A-Za-z]{3,9}\.?)\s+(\d{4})\b/g
 
+/** A weekday written straight before a day-first date, with no comma. */
+const WEEKDAY_BEFORE_DAY_FIRST =
+  /\b(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)\s+(?=\d{1,2}(?:\s*[-\u2013]\s*\d{1,2})?\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{4}\b)/g
+
 /** Rewrites day-first dates in display text as month-first US dates. */
 export function formatDisplayDates(text: string): string {
-  return text.replace(DAY_FIRST, (match, first, second, word, year) => {
+  const spaced = text.replace(WEEKDAY_BEFORE_DAY_FIRST, "$1, ")
+  return spaced.replace(DAY_FIRST, (match, first, second, word, year) => {
     const month = monthName(word)
     if (!month || !validDay(first)) return match
     if (second != null) {

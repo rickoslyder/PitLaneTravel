@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Albert Park Circuit</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M835.4 714.7L761.9 639.6L773.1 597.8L762.5 560.4L645.6 434.9L587.5 333.9L592.9 325.0L657.2 308.2L657.1 201.2L666.7 189.2L732.3 143.3L850.2 88.0L881.6 116.9L962.2 136.6L991.0 162.5L1006.3 192.2L1021.2 299.3L969.9 461.9L974.3 516.9L988.9 557.7L1019.9 602.3L1088.9 663.8L1160.4 662.4L1268.4 759.0L1289.9 803.8L1332.5 964.0L1201.4 992.0L1182.7 977.0L1127.4 889.9L1084.1 932.3L1054.0 932.5L835.4 714.7Z" stroke-width="20"/>
+  <path class="trace" d="M872.8 799.9 L920.8 751.8" stroke-width="28"/>
+</svg>

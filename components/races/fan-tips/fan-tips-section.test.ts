@@ -18,13 +18,13 @@ const ABU_DHABI_SLUG = "abu-dhabi-grand-prix-2026-f1-2026"
 const LAS_VEGAS_SLUG = "las-vegas-grand-prix-2026-f1-2026"
 const F1_2026_CALENDAR_HREF = "https://www.formula1.com/en/racing/2026"
 const QATAR_STATUS =
-  "The 2026 Qatar Grand Prix is on the official F1 calendar as of 11 November 2026, as Round 22, with the race on Sunday 29 November. Check formula1.com before booking non-refundable travel."
+  "The 2026 Qatar Grand Prix is on the official F1 calendar as of November 11, 2026, as Round 22, with the race on Sunday, November 29. Check formula1.com before booking non-refundable travel."
 const ABU_DHABI_STATUS =
-  "The 2026 Abu Dhabi Grand Prix was held on Sunday 6 December 2026. The 2027 race is scheduled for 10–12 December 2027; check formula1.com before booking non-refundable travel."
+  "The 2026 Abu Dhabi Grand Prix was held on Sunday, December 6, 2026. The 2027 race is scheduled for December 10–12, 2027; check formula1.com before booking non-refundable travel."
 const ABU_DHABI_CALENDAR_HREF =
   "https://www.formula1.com/en/racing/2027/united-arab-emirates"
 const LAS_VEGAS_STATUS =
-  "On the official F1 calendar as of 11 November 2026. Race: Saturday 21 November, 8 PM local. The promoter's ticket terms say all sales are final. [L2]"
+  "On the official F1 calendar as of November 11, 2026. Race: Saturday, November 21, 8 PM local. The promoter's ticket terms say all sales are final. [L2]"
 const FLEXIBLE_BOOKING_LEAD =
   "If you can, book refundable or flexible fares, and a hotel you can cancel for free."
 const PUBLISH_DATE_PLACEHOLDER = "[" + "publish date" + "]"
@@ -81,7 +81,7 @@ describe("fan tips slots", () => {
           bullets: ["   "]
         }
       ],
-      footer: "Based on 1 fan report. Last checked 31 Oct 2026.",
+      footer: "Based on 1 fan report. Last checked October 31, 2026.",
       sources: [{ label: "Example thread", href: "https://redd.it/example" }]
     }
 
@@ -124,8 +124,8 @@ describe("fan tips on race pages", () => {
     expect(abuDhabi).toBe(abuDhabiGrandPrix2026FanTips)
 
     const boxes = [
-      [qatar!, F1_2026_CALENDAR_HREF, "11 November 2026"],
-      [abuDhabi!, ABU_DHABI_CALENDAR_HREF, "6 December 2026"]
+      [qatar!, F1_2026_CALENDAR_HREF, "November 11, 2026"],
+      [abuDhabi!, ABU_DHABI_CALENDAR_HREF, "December 6, 2026"]
     ] as const
     for (const [tips, calendarHref, statusDate] of boxes) {
       expect(tips.calendarVerifiedOn).toBe("2026-11-11")
@@ -161,7 +161,7 @@ describe("fan tips on race pages", () => {
       'href="https://www.lcsc.qa/terms-conditions/formula-1-qatar-airways-grand-prix-qatar-2026-lic-ticket-terms-conditions"'
     )
     expect(qatarText).toContain(
-      "Based on 16 fan reports from r/GrandPrixTravel, Nov 2024–Nov 2025. Fan reports last checked 31 Oct 2026. Calendar status re-checked 11 Nov 2026."
+      "Based on 16 fan reports from r/GrandPrixTravel, Nov 2024–Nov 2025. Fan reports last checked October 31, 2026. Calendar status re-checked November 11, 2026."
     )
     expect(qatarText).toContain(
       `${FLEXIBLE_BOOKING_LEAD} In 2025 one fan's five-star Doha hotel booking was cancelled a week before the race, and the same fan passed on reports of another hotel doing the same. (2025; fan report, r/GrandPrixTravel, Nov 2025) [15][16]`
@@ -184,12 +184,12 @@ describe("fan tips on race pages", () => {
       'href="https://www.abudhabigp.com/en/faq"'
     )
     expect(abuDhabiText).toContain(
-      "Based on reports from 13 fans on r/GrandPrixTravel, Dec 2024–Feb 2026. Fan reports last checked 31 Oct 2026. Calendar status re-checked 11 Nov 2026."
+      "Based on reports from 13 fans on r/GrandPrixTravel, Dec 2024–Feb 2026. Fan reports last checked October 31, 2026. Calendar status re-checked November 11, 2026."
     )
     expect(abuDhabiText).toContain(FLEXIBLE_BOOKING_LEAD)
   })
 
-  it("renders the Las Vegas box with the authored 11 November 2026 status", () => {
+  it("renders the Las Vegas box with the authored November 11, 2026 status", () => {
     const lasVegas = fanTipsForRaceSlug(LAS_VEGAS_SLUG)
     expect(lasVegas).toBe(lasVegasGrandPrix2026FanTips)
     expect(lasVegas?.calendarVerifiedOn).toBe("2026-11-11")
@@ -216,9 +216,9 @@ describe("fan tips on race pages", () => {
 
   it("does not render a bracketed placeholder", () => {
     const boxes = [
-      [fanTipsForRaceSlug(QATAR_SLUG), "11 November 2026"],
-      [fanTipsForRaceSlug(ABU_DHABI_SLUG), "6 December 2026"],
-      [fanTipsForRaceSlug(LAS_VEGAS_SLUG), "11 November 2026"]
+      [fanTipsForRaceSlug(QATAR_SLUG), "November 11, 2026"],
+      [fanTipsForRaceSlug(ABU_DHABI_SLUG), "December 6, 2026"],
+      [fanTipsForRaceSlug(LAS_VEGAS_SLUG), "November 11, 2026"]
     ] as const
     for (const [tips, statusDate] of boxes) {
       const text = visibleText(tips!)
@@ -271,7 +271,7 @@ describe("fan tips keyed by circuit", () => {
       expect(tips!.leads).toEqual(testCase.authored.leads)
       expect(tips!.slots).toEqual(testCase.authored.slots)
       expect(fanTipsStatusText(tips!)).toBe(NEUTRAL_STATUS)
-      expect(visibleText(tips!)).not.toContain("11 November 2026")
+      expect(visibleText(tips!)).not.toContain("as of November 11, 2026")
 
       const html = markup(tips!)
       expect(html).toContain(`href="${NEUTRAL_CALENDAR_HREF}"`)

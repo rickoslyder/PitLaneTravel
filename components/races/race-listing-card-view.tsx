@@ -9,10 +9,10 @@ import type { TicketListingState } from "@/components/races/tickets/ticket-avail
 import {
   PLAN_YOUR_TRIP_LABEL,
   RACE_TICKETS_CTA,
-  TICKETS_NOT_LISTED_NOTE,
   findTicketsAccessibleName,
   planYourTripAccessibleName
 } from "@/components/races/tickets/ticket-presentation"
+import { TicketNote } from "@/components/races/tickets/ticket-note"
 import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
 import { ticketChip } from "@/lib/race-tile"
 import type { CircuitType } from "@/data/indycar-circuit-types"
@@ -44,6 +44,7 @@ export type ListingCardModel = {
   dateLabel: string
   href: string
   slug?: string | null
+  season?: number | null
   cancelled: boolean
   cancellationReason: string | null
   coverage?: PublicCoverageSummary
@@ -102,9 +103,12 @@ function ListingCtas({ model }: { model: ListingCardModel }) {
           hasListings: false,
           slug: model.slug
         }) ? (
-          <p className="text-muted-foreground text-center text-xs leading-5">
-            {TICKETS_NOT_LISTED_NOTE}
-          </p>
+          <TicketNote
+            slug={model.slug}
+            seriesSlug={model.seriesSlug}
+            season={model.season}
+            className="text-muted-foreground text-center text-xs leading-5"
+          />
         ) : null}
       </div>
     )

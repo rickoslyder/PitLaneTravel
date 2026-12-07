@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Pertamina Mandalika International Circuit</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M741.2 961.8L753.7 777.7L869.6 724.7L899.9 682.5L884.2 485.0L859.4 450.7L779.9 437.7L716.6 389.7L617.9 240.8L609.2 174.9L626.2 121.1L649.8 93.8L676.8 106.5L670.4 219.1L696.9 236.4L1229.4 88.0L1254.8 94.2L1272.9 123.3L1277.5 270.7L1256.9 297.5L1213.2 304.4L1194.5 347.9L1231.1 399.1L1309.2 465.8L1310.8 638.0L1206.6 756.6L1104.9 774.8L994.8 877.4L782.6 992.0L749.2 985.8L741.2 961.8Z" stroke-width="20"/>
+  
+</svg>
