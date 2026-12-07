@@ -21,6 +21,15 @@ export function IndyCarPhotoCreditLine({
 }: {
   photo: IndyCarPhotoImage
 }) {
+  if (photo.creditDate) {
+    return (
+      <>
+        Photo: <External href={photo.commonsUrl}>{photo.author}</External>,{" "}
+        {photo.creditDate}, via{" "}
+        <External href={photo.commonsUrl}>Wikimedia Commons</External>
+      </>
+    )
+  }
   return (
     <>
       Photo: <External href={photo.commonsUrl}>{photo.author}</External>,{" "}

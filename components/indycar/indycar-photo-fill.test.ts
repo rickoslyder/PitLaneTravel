@@ -90,7 +90,7 @@ const CLEARED: ReadonlyArray<
   [
     "circuit-de-barcelona-catalunya",
     "getting-there",
-    "/images/circuits/circuit-de-barcelona-catalunya/barcelona-montmelo-station-2012-hero-1800.webp"
+    "/images/circuits/circuit-de-barcelona-catalunya/montmelo-circuit-aerial-car-parks-2023-hero-1800.webp"
   ],
   [
     "indianapolis-motor-speedway-road-course",
@@ -105,7 +105,7 @@ const CLEARED: ReadonlyArray<
   [
     "mid-ohio-sports-car-course",
     "getting-there",
-    "/images/circuits/mid-ohio-sports-car-course/columbus-john-glenn-airport-departures-2017-hero-1800.webp"
+    "/images/circuits/mid-ohio-sports-car-course/mid-ohio-turn-8-autumn-2019-hero-1800.webp"
   ],
   [
     "milwaukee-mile",
@@ -115,7 +115,7 @@ const CLEARED: ReadonlyArray<
   [
     "phoenix-raceway",
     "getting-there",
-    "/images/circuits/phoenix-raceway/phoenix-sky-harbor-terminal-3-2008-hero-1800.webp"
+    "/images/circuits/phoenix-raceway/phoenix-raceway-fans-walking-to-grandstand-2020-hero-1800.webp"
   ],
   [
     "portland-international-raceway",
@@ -125,7 +125,7 @@ const CLEARED: ReadonlyArray<
   [
     "road-america",
     "getting-there",
-    "/images/circuits/road-america/elkhart-lake-village-2007-hero-1800.webp"
+    "/images/circuits/road-america/road-america-hillside-viewing-area-2023-hero-1800.webp"
   ],
   [
     "streets-of-arlington",
@@ -155,7 +155,7 @@ const CLEARED: ReadonlyArray<
   [
     "weathertech-raceway-laguna-seca",
     "getting-there",
-    "/images/circuits/weathertech-raceway-laguna-seca/monterey-regional-airport-sunrise-2015-hero-1800.webp"
+    "/images/circuits/weathertech-raceway-laguna-seca/laguna-seca-parking-and-paddock-bridge-2011-hero-1800.webp"
   ],
   [
     "world-wide-technology-raceway-gateway",
@@ -170,7 +170,7 @@ const CLEARED: ReadonlyArray<
   [
     "mid-ohio-sports-car-course",
     "overview",
-    "/images/circuits/mid-ohio-sports-car-course/mid-ohio-indycar-oward-2024-hero-1800.webp"
+    "/images/circuits/mid-ohio-sports-car-course/mid-ohio-start-finish-tower-2014-hero-1800.webp"
   ],
   [
     "portland-international-raceway",
@@ -200,7 +200,7 @@ const CLEARED: ReadonlyArray<
   [
     "mid-ohio-sports-car-course",
     "where-to-sit",
-    "/images/circuits/mid-ohio-sports-car-course/mid-ohio-indycar-veekay-2024-hero-1800.webp"
+    "/images/circuits/mid-ohio-sports-car-course/mid-ohio-esses-spectator-bank-2014-hero-1800.webp"
   ]
 ]
 
@@ -225,6 +225,24 @@ describe.each(built.map(venue => [venue.slug, venue] as const))(
     })
   }
 )
+
+describe("the Barcelona getting-there credit", () => {
+  it("names the source and date instead of a licence", () => {
+    const html = circuitOutput("circuit-de-barcelona-catalunya")
+    const from = html.indexOf('data-indycar-place="getting-there"')
+    const place = html.slice(from, html.indexOf("<section", from))
+    const start = place.indexOf('<p class="attribution">')
+    const credit = place
+      .slice(start, place.indexOf("</p>", start))
+      .replace(/<[^>]+>/g, "")
+      .replace(/&#x27;/g, "'")
+      .replace(/&amp;/g, "&")
+      .trim()
+    expect(credit).toBe(
+      "Photo: Government of Catalonia, 31 August 2023, via Wikimedia Commons"
+    )
+  })
+})
 
 describe("the cleared photographs are on the page", () => {
   it.each(CLEARED)("%s %s shows %s", (slug, slot, src) => {

@@ -1117,13 +1117,13 @@ const CLEARED: Record<string, Record<string, ClearedText>> = {
       alt: "Phoenix Raceway’s oval seen from a hillside, with the infield and desert mountains behind (2017)."
     },
     "getting-there": {
-      author: "K50 Dude",
-      licence: "CC BY 3.0",
+      author: "Zach Catanzareti Photo",
+      licence: "CC BY 2.0",
       commonsUrl:
-        "https://commons.wikimedia.org/wiki/File:Terminal_3_at_Sky_Harbor_Airport.JPG",
+        "https://commons.wikimedia.org/wiki/File:Fans_enter_phoenix_raceway_(50582617977).jpg",
       caption:
-        "Phoenix Sky Harbor International Airport: Terminal 3 and the control tower (2008).",
-      alt: "Phoenix Sky Harbor control tower and Terminal 3 roadways at dusk."
+        "Fans walk in towards the grandstands at Phoenix Raceway on race day (2020).",
+      alt: "Fans walking along the paved concourse towards the tall grandstand at Phoenix Raceway on a sunny day."
     },
     overview: {
       author: "Marine 69-71",

@@ -908,14 +908,15 @@ const VETTED: Record<
         "Photo: Royal Broil, CC BY-SA 2.0 (cropped), via Wikimedia Commons"
     },
     gettingThere: {
-      author: "Royalbroil",
-      licence: "CC BY-SA 2.5",
+      author: "Michael Barera",
+      licence: "CC BY-SA 4.0",
       commonsUrl:
-        "https://commons.wikimedia.org/wiki/File:ElkhartLakeWisconsinDowntown2.jpg",
-      caption: "Elkhart Lake, the village beside Road America (2007).",
-      alt: "Main street of Elkhart Lake, Wisconsin, with brick buildings and trees.",
+        "https://commons.wikimedia.org/wiki/File:Road_America_June_2023_03_(turn_5).jpg",
+      caption:
+        "Spectators and golf carts on the grass banks above the track at Road America (2023).",
+      alt: "Grass bank at Road America with golf carts, a canopy and camp chairs, looking across the track to the wooded hill beyond.",
       credit:
-        "Photo: Royalbroil, CC BY-SA 2.5 (cropped), via Wikimedia Commons"
+        "Photo: Michael Barera, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
     }
   },
   "mid-ohio-sports-car-course": {
@@ -933,34 +934,36 @@ const VETTED: Record<
         "Photo: redlegsfan21, CC BY-SA 2.0 (cropped), via Wikimedia Commons"
     },
     overview: {
-      author: "YellowstoneTrinity",
-      licence: "CC0",
+      author: "Todd Fowler",
+      licence: "CC BY-SA 2.0",
       commonsUrl:
-        "https://commons.wikimedia.org/wiki/File:OWard_MidOhio_2024_FastSix.jpg",
+        "https://commons.wikimedia.org/wiki/File:Finish_Line_(15508353985).jpg",
       caption:
-        "An IndyCar at speed at Mid-Ohio Sports Car Course during the 2024 Honda Indy 200.",
-      alt: "IndyCar in black and orange cornering on the Mid-Ohio road course with a grass bank beyond the kerb.",
-      credit: "Photo: YellowstoneTrinity, CC0, via Wikimedia Commons"
+        "The start/finish tower and pit lane at Mid-Ohio Sports Car Course (2014).",
+      alt: "Red-roofed timing tower beside the Mid-Ohio start/finish straight, with the pit wall and trees behind.",
+      credit:
+        "Photo: Todd Fowler, CC BY-SA 2.0 (cropped), via Wikimedia Commons"
     },
     gettingThere: {
-      author: "Analogue Kid",
-      licence: "CC BY-SA 4.0",
-      commonsUrl:
-        "https://commons.wikimedia.org/wiki/File:John_Glenn_International_Airport_Departure_level.jpg",
-      caption:
-        "The departures hall at John Glenn Columbus International Airport, the nearest major airport to Mid-Ohio (2017).",
-      alt: "Departures hall at John Glenn Columbus International Airport with check-in desks and a bright, curved ceiling.",
-      credit:
-        "Photo: Analogue Kid, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
-    },
-    whereToSit: {
-      author: "YellowstoneTrinity",
+      author: "Robert Yorde",
       licence: "CC0",
       commonsUrl:
-        "https://commons.wikimedia.org/wiki/File:Rinus_Veekay_Mid_Ohio_2024.jpg",
-      caption: "An IndyCar passes the grass banks at Mid-Ohio Sports Car Course (2024).",
-      alt: "Green IndyCar on the Mid-Ohio circuit with a grass bank and fence behind.",
-      credit: "Photo: YellowstoneTrinity, CC0, via Wikimedia Commons"
+        "https://commons.wikimedia.org/wiki/File:Over_the_Hill_(49012864917).jpg",
+      caption:
+        "Autumn at Mid-Ohio Sports Car Course, in the Ohio countryside near Lexington (2019).",
+      alt: "A sports racer on the Mid-Ohio circuit under autumn-coloured trees, seen over a grass verge.",
+      credit: "Photo: Robert Yorde, CC0, via Wikimedia Commons"
+    },
+    whereToSit: {
+      author: "Todd Fowler",
+      licence: "CC BY-SA 2.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Entering_the_Esses_(15508203675).jpg",
+      caption:
+        "Spectators on the grass bank watch the cars through the Esses at Mid-Ohio Sports Car Course (2014).",
+      alt: "Crowd in camp chairs on a grass bank at Mid-Ohio watching cars on the track, with a grandstand in the distance.",
+      credit:
+        "Photo: Todd Fowler, CC BY-SA 2.0 (cropped), via Wikimedia Commons"
     }
   },
   "streets-of-markham": {
