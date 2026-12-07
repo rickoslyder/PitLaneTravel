@@ -112,7 +112,7 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
     const guide = getGuide(SLUG)
     expect(guide).not.toBeNull()
     expect(guide!.publishedAt).toBe("2026-10-31")
-    expect(guide!.updatedAt).toBe("2026-12-06")
+    expect(guide!.updatedAt).toBe("2026-12-07")
     expect(guide!.body).toContain(
       '**What 2026 tickets cost: official "from" prices, checked November 16, 2026.** 2027 prices haven\'t been published yet. Use these only as a guide to the price range.'
     )
@@ -206,7 +206,7 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
       breadcrumb
     )
     expect(article.datePublished).toBe("2026-10-31")
-    expect(article.dateModified).toBe("2026-12-06")
+    expect(article.dateModified).toBe("2026-12-07")
     expect(article["@type"]).toBe("Article")
     expect(breadcrumb["@type"]).toBe("BreadcrumbList")
 

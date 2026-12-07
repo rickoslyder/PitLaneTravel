@@ -31,7 +31,7 @@ const COPY = {
   "first-timers": {
     title: "Abu Dhabi GP for first-timers: tickets, app, what to expect",
     description:
-      "First Abu Dhabi Grand Prix? How app-only tickets work, what's included, how the concerts work, December weather and UK visa rules. Checked 16 Nov 2026.",
+      "First Abu Dhabi Grand Prix? How app-only tickets work, what's included, how the concerts work, December weather and UK visa rules. Checked 7 Dec 2026.",
     headline:
       "Abu Dhabi Grand Prix for first-timers: tickets, timings and what to expect at Yas Marina",
     breadcrumbLabel: "First-timers"
@@ -148,7 +148,9 @@ describe("Abu Dhabi fan-type sub-page copy", () => {
       expect(article["@type"]).toBe("Article")
       expect(article.headline).toBe(page.headline)
       expect(article.description).toBe(page.description)
-      expect(article.dateModified).toBe("2026-11-16")
+      expect(article.dateModified).toBe(
+        page.slug === "first-timers" ? "2026-12-07" : "2026-11-16"
+      )
       expect(article.mainEntityOfPage["@id"]).toBe(
         `https://www.pitlanetravel.com/guides/${HUB}/${page.slug}`
       )
