@@ -426,7 +426,7 @@ describe("buildRaceInfoFill", () => {
     expect(source).not.toContain("110th-running-of-the-indianapolis-500")
   })
 
-  it("lists the two IndyCar guides on IndyCar race pages only", () => {
+  it("lists the IndyCar guides on IndyCar race pages only", () => {
     const indyCar = buildRaceInfoFill(
       race({
         name: "111th Running of the Indianapolis 500",
@@ -462,6 +462,7 @@ describe("buildRaceInfoFill", () => {
         "/circuits/indianapolis-motor-speedway",
         "/guides/indianapolis-500-2027-first-timer-guide",
         "/guides/indycar-2027-ticket-on-sale-dates",
+        "/guides/indycar-race-trip-cost-2027",
         "/guides/which-race-first-2027",
         "/series/indycar"
       ])
@@ -472,6 +473,9 @@ describe("buildRaceInfoFill", () => {
     expect(labels["/guides/indycar-2027-ticket-on-sale-dates"]).toBe(
       "IndyCar 2027 tickets: on-sale dates and prices for every race"
     )
+    expect(labels["/guides/indycar-race-trip-cost-2027"]).toBe(
+      "How much does an IndyCar race trip cost in 2027?"
+    )
 
     const formulaE = buildRaceInfoFill(race()).sections.find(
       s => s.id === "guides"
@@ -479,6 +483,39 @@ describe("buildRaceInfoFill", () => {
     expect(formulaE.links.map(link => link.href)).not.toContain(
       "/guides/indycar-2027-ticket-on-sale-dates"
     )
+    expect(formulaE.links.map(link => link.href)).not.toContain(
+      "/guides/indycar-race-trip-cost-2027"
+    )
+  })
+
+  it("links the trip-cost guide from every 2027 IndyCar circuit page", () => {
+    const source = readFileSync(
+      path.join(__dirname, "race-info-fill.ts"),
+      "utf8"
+    )
+    // One circuit guide entry per 2027 IndyCar circuit, all to the same guide.
+    const circuitNames = [
+      "Streets of St. Petersburg",
+      "Phoenix Raceway",
+      "Streets of Arlington",
+      "Barber Motorsports Park",
+      "Streets of Long Beach",
+      "Kansas Speedway",
+      "Indianapolis Motor Speedway road course",
+      "Indianapolis Motor Speedway",
+      "Streets of Detroit",
+      "World Wide Technology Raceway",
+      "Road America",
+      "Mid-Ohio Sports Car Course",
+      "Circuit de Barcelona-Catalunya",
+      "Portland International Raceway",
+      "Streets of Markham",
+      "Milwaukee Mile",
+      "WeatherTech Raceway Laguna Seca"
+    ]
+    for (const name of circuitNames) {
+      expect(source, name).toContain(`"${name}": [INDYCAR_TRIP_COST_GUIDE]`)
+    }
   })
 
   it("returns no sections when the race has no location, dates, hub, guides or travel data", () => {
