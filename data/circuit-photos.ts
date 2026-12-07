@@ -324,7 +324,7 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       "https://commons.wikimedia.org/wiki/File:Muharraq%CC%A0_18_Airport.jpg",
     credit: "Photo: Dobroš, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Muharraq%CC%A0_18_Airport.jpg" target="_blank" rel="noopener noreferrer">Dobroš</a>, via <a href="https://commons.wikimedia.org/wiki/File:Muharraq%CC%A0_18_Airport.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Muharraq%CC%A0_18_Airport.jpg" target="_blank" rel="noopener noreferrer">Dobroš</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Muharraq%CC%A0_18_Airport.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
   },
@@ -341,7 +341,7 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       "https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit_back_straight.jpg",
     credit: "Photo: Derek Morrison, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit_back_straight.jpg" target="_blank" rel="noopener noreferrer">Derek Morrison</a>, via <a href="https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit_back_straight.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit_back_straight.jpg" target="_blank" rel="noopener noreferrer">Derek Morrison</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit_back_straight.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by/2.0"
   },
@@ -357,7 +357,7 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       "https://commons.wikimedia.org/wiki/File:Bahrain-International-Circuit-curve-19-vip-tower.JPG",
     credit: "Photo: Sjrake, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bahrain-International-Circuit-curve-19-vip-tower.JPG" target="_blank" rel="noopener noreferrer">Sjrake</a>, via <a href="https://commons.wikimedia.org/wiki/File:Bahrain-International-Circuit-curve-19-vip-tower.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bahrain-International-Circuit-curve-19-vip-tower.JPG" target="_blank" rel="noopener noreferrer">Sjrake</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Bahrain-International-Circuit-curve-19-vip-tower.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY-SA 3.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
   },
@@ -373,7 +373,7 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       "https://commons.wikimedia.org/wiki/File:Bahrain_Grandstands_2010.jpg",
     credit: "Photo: Andrew Griffith, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bahrain_Grandstands_2010.jpg" target="_blank" rel="noopener noreferrer">Andrew Griffith</a>, via <a href="https://commons.wikimedia.org/wiki/File:Bahrain_Grandstands_2010.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bahrain_Grandstands_2010.jpg" target="_blank" rel="noopener noreferrer">Andrew Griffith</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Bahrain_Grandstands_2010.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by/2.0"
   },
@@ -1164,7 +1164,7 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg",
     credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by/2.0"
   },
@@ -1180,7 +1180,7 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       "https://commons.wikimedia.org/wiki/File:Madrid_-_Estaci%C3%B3n_de_Feria_de_Madrid_06.jpg",
     credit: "Photo: Zarateman, CC0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Madrid_-_Estaci%C3%B3n_de_Feria_de_Madrid_06.jpg" target="_blank" rel="noopener noreferrer">Zarateman</a>, via <a href="https://commons.wikimedia.org/wiki/File:Madrid_-_Estaci%C3%B3n_de_Feria_de_Madrid_06.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Madrid_-_Estaci%C3%B3n_de_Feria_de_Madrid_06.jpg" target="_blank" rel="noopener noreferrer">Zarateman</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Madrid_-_Estaci%C3%B3n_de_Feria_de_Madrid_06.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC0",
     licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
   },
@@ -1197,7 +1197,7 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       "https://commons.wikimedia.org/wiki/File:IFEMA_(Campo_de_las_Naciones)_01.jpg",
     credit: "Photo: Luis García, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:IFEMA_(Campo_de_las_Naciones)_01.jpg" target="_blank" rel="noopener noreferrer">Luis García</a>, via <a href="https://commons.wikimedia.org/wiki/File:IFEMA_(Campo_de_las_Naciones)_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:IFEMA_(Campo_de_las_Naciones)_01.jpg" target="_blank" rel="noopener noreferrer">Luis García</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:IFEMA_(Campo_de_las_Naciones)_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY-SA 3.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
   },

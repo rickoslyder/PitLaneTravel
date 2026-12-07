@@ -54,7 +54,10 @@ function CatalogPhoto({ photo }: { photo: CircuitHub["gettingTherePhoto"] }) {
         decoding="async"
         className="h-auto w-full rounded-lg"
       />
-      <figcaption className="text-muted-foreground text-small break-words pt-1">
+      <figcaption className="attribution pt-1">
+        {photo.caption ? (
+          <span className="block pb-0.5">{photo.caption}</span>
+        ) : null}
         <span dangerouslySetInnerHTML={{ __html: photo.creditHtml }} />
       </figcaption>
     </figure>

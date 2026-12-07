@@ -131,12 +131,15 @@ function InfoFillSection({ section }: { section: RaceInfoFillSection }) {
             decoding="async"
             className="h-auto w-full rounded-lg"
           />
-          {section.image.credit ? (
-            <figcaption className="text-muted-foreground text-small break-words pt-1">
-              {section.image.sourcePageUrl ? (
+          {section.image.caption || section.image.credit ? (
+            <figcaption className="attribution pt-1">
+              {section.image.caption ? (
+                <span className="block pb-0.5">{section.image.caption}</span>
+              ) : null}
+              {section.image.credit && section.image.sourcePageUrl ? (
                 <a
                   href={section.image.sourcePageUrl}
-                  className="underline underline-offset-4"
+                  className="underline underline-offset-2"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
