@@ -1111,6 +1111,289 @@ describe("Monza hub photograph", () => {
   })
 })
 
+describe("free-source photographs for Chang, Lusail and Madring", () => {
+  function webpSize(file: string): { width: number; height: number } {
+    const bytes = readFileSync(file)
+    expect(bytes.subarray(12, 16).toString("ascii")).toBe("VP8 ")
+    return {
+      width: bytes.readUInt16LE(26) & 0x3fff,
+      height: bytes.readUInt16LE(28) & 0x3fff
+    }
+  }
+
+  function fileFor(slug: string, slot: CircuitPhotoSlot, width: number) {
+    return path.join(
+      process.cwd(),
+      "public",
+      "images",
+      "circuits",
+      slug,
+      `${slot}-${width}.webp`
+    )
+  }
+
+  const chang = "chang-international-circuit"
+  const lusail = "lusail-international-circuit"
+  const madring = "madring"
+
+  it("wires the Chang hero, overview, mobile and getting-there, with captions", () => {
+    const hero = findCircuitPhoto(chang, "photo-hero")
+    expect(hero).toMatchObject({
+      author: "::::=UT=::::",
+      licence: "CC BY-SA 3.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+      sourcePageUrl:
+        "https://commons.wikimedia.org/wiki/File:Isan,_Mueang_Buri_Ram_District,_Buri_Ram_31000,_Thailand_-_panoramio_(8).jpg",
+      credit: "Photo: ::::=UT=::::, CC BY-SA 3.0, via Wikimedia Commons",
+      sizes: [
+        { width: 768, height: 432 },
+        { width: 1200, height: 675 },
+        { width: 1800, height: 1012 }
+      ]
+    })
+    expect(hero?.creditPage).toBeUndefined()
+    expect(hero?.caption).toBe(
+      "Looking down the main straight from a grandstand at Chang International Circuit, Buriram, 2015."
+    )
+    expect(hero?.alt).toBe(
+      "View from under a grandstand roof over the empty main straight and infield at Chang International Circuit in Buriram, with blue sky and cloud beyond."
+    )
+    expect(hero?.creditHtml).toContain(">::::=UT=::::</a>")
+
+    const overview = findCircuitPhoto(chang, "photo-overview")
+    expect(overview).toMatchObject({
+      author: "Box Repsol",
+      licence: "CC BY 2.0",
+      sourcePageUrl: "https://www.flickr.com/photos/box_repsol/38505981650/",
+      credit: "Photo: Box Repsol, CC BY 2.0, via Flickr",
+      creditPage: true,
+      sizes: [
+        { width: 800, height: 450 },
+        { width: 1200, height: 675 },
+        { width: 1800, height: 1012 }
+      ]
+    })
+    expect(overview?.creditHtml).toContain(">Flickr</a>")
+    expect(overview?.caption).toBe(
+      "The start-finish straight and infield at Chang International Circuit during the February 2018 MotoGP test."
+    )
+
+    const mobile = findCircuitPhoto(chang, "photo-overview-mobile")
+    expect(mobile).toMatchObject({
+      author: "Box Repsol",
+      licence: "CC BY 2.0",
+      sourcePageUrl: "https://www.flickr.com/photos/box_repsol/38505981650/",
+      sizes: [{ width: 960, height: 1200 }]
+    })
+    expect(mobile?.creditPage).toBeUndefined()
+    expect(mobile?.alt).toBe(overview?.alt)
+
+    const gettingThere = findCircuitPhoto(chang, "photo-getting-there")
+    expect(gettingThere).toMatchObject({
+      author: "Thanapas.som",
+      licence: "CC BY-SA 4.0",
+      sourcePageUrl:
+        "https://commons.wikimedia.org/wiki/File:Buriram_Airport_2020.jpg",
+      credit: "Photo: Thanapas.som, CC BY-SA 4.0, via Wikimedia Commons",
+      creditPage: true
+    })
+    expect(gettingThere?.caption).toBe(
+      "Buriram Airport terminal at dusk, 2020."
+    )
+
+    for (const slot of [
+      "photo-hero",
+      "photo-overview",
+      "photo-getting-there"
+    ] as const) {
+      for (const size of findCircuitPhoto(chang, slot)!.sizes) {
+        const file = fileFor(chang, slot, size.width)
+        expect(existsSync(file)).toBe(true)
+        expect(webpSize(file)).toEqual(size)
+      }
+    }
+    const mobileFile = fileFor(chang, "photo-overview-mobile", 960)
+    expect(existsSync(mobileFile)).toBe(true)
+    expect(webpSize(mobileFile)).toEqual({ width: 960, height: 1200 })
+  })
+
+  it("replaces the Lusail hero, overview and getting-there but keeps the stand", () => {
+    const hero = findCircuitPhoto(lusail, "photo-hero")
+    expect(hero).toMatchObject({
+      author: "Box Repsol",
+      licence: "CC BY 2.0",
+      sourcePageUrl:
+        "https://commons.wikimedia.org/wiki/File:2012_Qatar_Grand_Prix_start.jpg",
+      credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons"
+    })
+    expect(hero?.caption).toBe(
+      "The MotoGP start at Losail International Circuit, now Lusail, in 2012."
+    )
+
+    const overview = findCircuitPhoto(lusail, "photo-overview")
+    expect(overview).toMatchObject({
+      author: "Trinidade",
+      licence: "CC BY-SA 3.0",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
+      credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
+      creditPage: true,
+      sizes: [
+        { width: 800, height: 450 },
+        { width: 1200, height: 675 },
+        { width: 1800, height: 1012 }
+      ]
+    })
+    expect(findCircuitPhoto(lusail, "photo-overview-mobile")).toMatchObject({
+      author: "Trinidade",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
+      sizes: [{ width: 960, height: 1200 }]
+    })
+
+    const gettingThere = findCircuitPhoto(lusail, "photo-getting-there")
+    expect(gettingThere).toMatchObject({
+      author: "Randwick",
+      licence: "CC0",
+      sourcePageUrl:
+        "https://commons.wikimedia.org/wiki/File:Doha_Metro_Red_Line.jpg",
+      credit: "Photo: Randwick, CC0, via Wikimedia Commons",
+      creditPage: true
+    })
+    expect(gettingThere?.credit).not.toBe(
+      "Graphic: Pit Lane Travel original artwork"
+    )
+
+    expect(
+      findCircuitPhoto(
+        lusail,
+        "photo-stand-main-grandstand-zones-a-f-main-straight"
+      )
+    ).toMatchObject({
+      author: "Box Repsol",
+      licence: "CC BY 2.0",
+      sourcePageUrl:
+        "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg"
+    })
+    expect(
+      findCircuitPhoto(
+        lusail,
+        "photo-stand-main-grandstand-zones-a-f-main-straight"
+      )?.sourcePageUrl
+    ).not.toBe("https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG")
+
+    for (const slot of [
+      "photo-hero",
+      "photo-overview",
+      "photo-getting-there"
+    ] as const) {
+      for (const size of findCircuitPhoto(lusail, slot)!.sizes) {
+        const file = fileFor(lusail, slot, size.width)
+        expect(existsSync(file)).toBe(true)
+        expect(webpSize(file)).toEqual(size)
+      }
+    }
+    expect(webpSize(fileFor(lusail, "photo-overview-mobile", 960))).toEqual({
+      width: 960,
+      height: 1200
+    })
+  })
+
+  it("adds a Madring overview of the IFEMA entrance without touching the hero", () => {
+    const hero = findCircuitPhoto(madring, "photo-hero")
+    expect(hero).toMatchObject({
+      author: "Luis García",
+      licence: "CC BY-SA 3.0",
+      sourcePageUrl:
+        "https://commons.wikimedia.org/wiki/File:IFEMA_(Campo_de_las_Naciones)_01.jpg"
+    })
+    expect(hero?.sourcePageUrl).not.toContain("55009249127")
+    expect(findCircuitPhoto(madring, "photo-getting-there")?.author).toBe(
+      "Zarateman"
+    )
+
+    const overview = findCircuitPhoto(madring, "photo-overview")
+    expect(overview).toMatchObject({
+      author: "Txemari. (Navarra)",
+      licence: "CC BY-SA 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+      sourcePageUrl:
+        "https://commons.wikimedia.org/wiki/File:IFEMA_(Madrid)_Espa%C3%B1a._(55009249127).jpg",
+      credit: "Photo: Txemari. (Navarra), CC BY-SA 4.0, via Wikimedia Commons",
+      creditPage: true,
+      sizes: [
+        { width: 800, height: 450 },
+        { width: 1200, height: 675 },
+        { width: 1800, height: 1012 }
+      ]
+    })
+    expect(overview?.caption).toBe(
+      "The IFEMA Madrid exhibition centre entrance, the complex that Madring is built around, November 2025."
+    )
+    expect(overview?.caption).not.toMatch(/circuit|track/i)
+    expect(overview?.alt).not.toMatch(/\bcircuit\b|\btrack\b/i)
+    expect(findCircuitPhoto(madring, "photo-overview-mobile")).toMatchObject({
+      author: "Txemari. (Navarra)",
+      sizes: [{ width: 960, height: 1200 }]
+    })
+
+    for (const size of overview!.sizes) {
+      const file = fileFor(madring, "photo-overview", size.width)
+      expect(existsSync(file)).toBe(true)
+      expect(webpSize(file)).toEqual(size)
+    }
+    expect(webpSize(fileFor(madring, "photo-overview-mobile", 960))).toEqual({
+      width: 960,
+      height: 1200
+    })
+  })
+
+  it("lists the new heroes and credited sub-photos, without duplicate srcs", () => {
+    expect(new Set(IMAGE_CREDIT_PHOTOS.map(entry => entry.src)).size).toBe(
+      IMAGE_CREDIT_PHOTOS.length
+    )
+
+    const changHero = IMAGE_CREDIT_PHOTOS.find(entry =>
+      entry.commonsUrl.includes("panoramio_(8)")
+    )
+    expect(changHero).toMatchObject({
+      src: "/images/circuits/chang-international-circuit/photo-hero-1200.webp",
+      author: "::::=UT=::::",
+      licence: "CC BY-SA 3.0"
+    })
+    const changOverview = IMAGE_CREDIT_PHOTOS.find(
+      entry =>
+        entry.commonsUrl ===
+        "https://www.flickr.com/photos/box_repsol/38505981650/"
+    )
+    expect(changOverview).toMatchObject({
+      author: "Box Repsol",
+      sourceName: "Flickr",
+      licence: "CC BY 2.0"
+    })
+    expect(
+      IMAGE_CREDIT_PHOTOS.find(entry =>
+        entry.commonsUrl.endsWith("Buriram_Airport_2020.jpg")
+      )
+    ).toMatchObject({ author: "Thanapas.som" })
+
+    for (const commonsUrl of [
+      "https://commons.wikimedia.org/wiki/File:2012_Qatar_Grand_Prix_start.jpg",
+      "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
+      "https://commons.wikimedia.org/wiki/File:Doha_Metro_Red_Line.jpg",
+      "https://commons.wikimedia.org/wiki/File:IFEMA_(Madrid)_Espa%C3%B1a._(55009249127).jpg"
+    ]) {
+      expect(
+        IMAGE_CREDIT_PHOTOS.some(entry => entry.commonsUrl === commonsUrl)
+      ).toBe(true)
+    }
+    const changUses = IMAGE_CREDIT_PHOTOS.filter(entry =>
+      entry.usedOn.some(
+        use => use.href === "/circuits/chang-international-circuit"
+      )
+    )
+    expect(changUses).toHaveLength(3)
+  })
+})
+
 describe("circuitHubHasGettingThere", () => {
   const longDistance = {
     id: "t-long",

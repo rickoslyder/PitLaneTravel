@@ -1021,5 +1021,65 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
         name: "Saudi Arabian Grand Prix 2027"
       }
     ]
+  },
+  {
+    src: "/images/race-cards/chang-circuit-track-view-2018.webp",
+    alt: "A MotoGP rider passes below a grandstand roof on the main straight at Chang International Circuit, with the infield and run-off areas beyond.",
+    author: "Box Repsol",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    commonsUrl: "https://www.flickr.com/photos/box_repsol/38505982610/",
+    sourceName: "Flickr",
+    races: [
+      {
+        slug: "grand-prix-of-thailand-2026-motogp-2026",
+        name: "Grand Prix of Thailand 2026"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/lusail-sunset-floodlights-2021.webp",
+    alt: "A MotoGP rider leans through a corner at sunset, with the low sun and rows of floodlight towers silhouetted along the horizon.",
+    author: "Box Repsol",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    commonsUrl: "https://www.flickr.com/photos/box_repsol/51008967553/",
+    sourceName: "Flickr",
+    races: [
+      {
+        slug: "grand-prix-of-qatar-2026-motogp-2026",
+        name: "Grand Prix of Qatar 2026"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/bahrain-wec-start-2022.webp",
+    alt: "A tightly packed field of prototype and GT cars rounds the first corner at the start of the 8 Hours of Bahrain, with headlights on in the haze.",
+    author: "United Autosports",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:2022_8_Hours_of_Bahrain_-_The_start_of_the_race.jpg",
+    races: [
+      {
+        slug: "bapco-energies-8-hours-of-bahrain-2026-wec-2026",
+        name: "Bapco Energies 8 Hours of Bahrain 2026"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/bahrain-wec-race-2022.webp",
+    alt: "A group of Le Mans Prototype cars heads down the Sakhir straight in the opening laps of the 8 Hours of Bahrain.",
+    author: "United Autosports",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:2022_8_Hours_of_Bahrain_-_The_race.jpg",
+    races: [
+      {
+        slug: "bapco-energies-8-hours-of-bahrain-2027-wec-2027",
+        name: "Bapco Energies 8 Hours of Bahrain 2027"
+      }
+    ]
   }
 ]

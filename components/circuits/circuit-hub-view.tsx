@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
+import { GrandstandDiagramFigure } from "@/components/maps/grandstand-diagram"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { NightHeroCredit, NightHeroImage } from "@/components/photos/night-hero"
 import { brand } from "@/config/brand"
@@ -138,6 +139,9 @@ function HubPhoto({
         className={cn("h-auto w-full rounded-lg", imageClassName)}
       />
       <figcaption className="attribution pt-1">
+        {photo.caption ? (
+          <span className="block pb-0.5">{photo.caption}</span>
+        ) : null}
         <CreditLine photo={photo} />
       </figcaption>
     </figure>
@@ -473,7 +477,7 @@ function Seating({ seating }: { seating: NonNullable<CircuitHub["seating"]> }) {
           {seating.stands.map(stand => (
             <li
               key={stand.id}
-              className="bg-card min-w-0 rounded-lg border p-4"
+              className="bg-card min-w-0 rounded-lg border p-4 sm:has-[details[open]]:col-span-2"
             >
               {stand.photo ? (
                 <HubPhoto
@@ -496,6 +500,9 @@ function Seating({ seating }: { seating: NonNullable<CircuitHub["seating"]> }) {
               </p>
               {stand.bestFor ? (
                 <p className="text-sm">{stand.bestFor}</p>
+              ) : null}
+              {stand.diagram ? (
+                <GrandstandDiagramFigure diagram={stand.diagram} />
               ) : null}
             </li>
           ))}

@@ -114,6 +114,33 @@ describe("RacePhotoCredit", () => {
     expect(html).not.toContain("cropped")
   })
 
+  it("renders Flickr credits comma-style and links author and Flickr to the photo page", () => {
+    const photoPage = "https://www.flickr.com/photos/box_repsol/38505982610/"
+    const html = renderToStaticMarkup(
+      createElement(RacePhotoCredit, {
+        credit: {
+          author: "Box Repsol",
+          licence: "CC BY 2.0",
+          licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+          commonsUrl: photoPage,
+          sourceName: "Flickr"
+        }
+      })
+    )
+    expect(html).toContain(
+      '<span class="min-w-0">Photo: Box Repsol, CC BY 2.0</span>'
+    )
+    expect(html).toContain(
+      `href="${photoPage}" class="underline underline-offset-2" rel="noopener noreferrer" target="_blank">Box Repsol</a>, <a href="https://creativecommons.org/licenses/by/2.0" class="underline underline-offset-2" rel="license noopener noreferrer" target="_blank">CC BY 2.0</a>, via <a href="${photoPage}" class="underline underline-offset-2" rel="noopener noreferrer" target="_blank">Flickr</a>`
+    )
+    expect(html).toContain(
+      "Show photograph credit. Photo: Box Repsol, CC BY 2.0, via Flickr"
+    )
+    expect(html).not.toContain("Box Repsol / Flickr")
+    expect(html).not.toContain("Wikimedia Commons")
+    expect(html).not.toContain("cropped")
+  })
+
   it("keeps the credit in the accessibility tree when it is visually hidden", () => {
     const html = renderToStaticMarkup(
       createElement(RacePhotoCredit, { credit, visuallyHidden: true })

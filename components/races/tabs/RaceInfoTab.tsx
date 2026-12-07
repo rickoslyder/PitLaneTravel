@@ -203,9 +203,12 @@ function InfoImage({ image }: { image: RaceInfoFillImage }) {
         decoding="async"
         className="h-auto w-full"
       />
-      {image.credit ? (
-        <figcaption className="text-muted-foreground text-small border-border break-words border-t px-3 py-2">
-          {image.sourcePageUrl ? (
+      {image.caption || image.credit ? (
+        <figcaption className="attribution border-border border-t px-3 py-2">
+          {image.caption ? (
+            <span className="block pb-0.5">{image.caption}</span>
+          ) : null}
+          {image.credit && image.sourcePageUrl ? (
             <a
               href={image.sourcePageUrl}
               className="underline underline-offset-2"

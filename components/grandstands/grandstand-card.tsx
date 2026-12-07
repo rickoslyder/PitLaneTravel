@@ -1,7 +1,9 @@
 import Image from "next/image"
 import { FanSayLines } from "@/components/grandstands/circuit-fans-say"
+import { GrandstandDiagramFigure } from "@/components/maps/grandstand-diagram"
 import { Card } from "@/components/ui/card"
 import type { GrandstandFanLine } from "@/content/grandstand-fan-notes"
+import type { GrandstandDiagram } from "@/data/grandstand-diagrams"
 import { SelectGrandstand } from "@/db/schema/grandstands-schema"
 import {
   GRANDSTAND_CARD_BEST_FOR_LABEL,
@@ -45,10 +47,12 @@ function standPhoto(imageUrl: string | null | undefined): string {
 
 export function GrandstandCard({
   grandstand,
-  fanLines = []
+  fanLines = [],
+  diagram = null
 }: {
   grandstand: SelectGrandstand
   fanLines?: readonly GrandstandFanLine[]
+  diagram?: GrandstandDiagram | null
 }) {
   const bestFor = formatBestFor(grandstand.bestFor)
   const cover = formatCoverSun(grandstand.covered, grandstand.sunExposure)
@@ -125,6 +129,8 @@ export function GrandstandCard({
             {views.join(", ")}
           </p>
         ) : null}
+
+        {diagram ? <GrandstandDiagramFigure diagram={diagram} /> : null}
 
         {pros.length > 0 || cons.length > 0 ? (
           <div className="grid gap-4 border-t pt-4 text-base sm:grid-cols-2">

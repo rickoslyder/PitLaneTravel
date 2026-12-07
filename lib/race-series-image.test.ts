@@ -41,12 +41,12 @@ const VENUE_WORDS =
 
 describe("series-aware race photos", () => {
   it("ships licensed photographs from this site", () => {
-    expect(RACE_CARD_PHOTOS).toHaveLength(54)
-    expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(112)
+    expect(RACE_CARD_PHOTOS).toHaveLength(58)
+    expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(116)
     const srcs = new Set(
       RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.imageUrl)
     )
-    expect(srcs.size).toBe(54)
+    expect(srcs.size).toBe(58)
     for (const photo of RACE_CARD_PHOTOS) {
       expect(photo.src.startsWith("/images/race-cards/")).toBe(true)
       expect(photo.src.endsWith(".webp")).toBe(true)
@@ -57,6 +57,11 @@ describe("series-aware race photos", () => {
         )
         expect(photo.licence).toBe("Pexels License")
         expect(photo.licenceUrl).toBe("https://www.pexels.com/license/")
+      } else if (photo.sourceName === "Flickr") {
+        expect(photo.commonsUrl).toMatch(
+          /^https:\/\/www\.flickr\.com\/photos\/[^/]+\/\d+\/?$/
+        )
+        expect(photo.licence).toMatch(/^CC BY(?:-SA)? \d/)
       } else {
         expect(photo.sourceName).toBeUndefined()
         expect(photo.commonsUrl).toMatch(
@@ -84,8 +89,9 @@ describe("series-aware race photos", () => {
       )
     }
     const slugs = RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.raceSlug)
-    expect(new Set(slugs).size).toBe(112)
+    expect(new Set(slugs).size).toBe(116)
     for (const gap of [
+      "spanish-grand-prix-2026-f1-2026",
       "spanish-grand-prix-2027-f1-2027",
       "grand-prix-of-japan-2027-motogp-2027",
       "grand-prix-of-malaysia-2027-motogp-2027"
@@ -499,13 +505,16 @@ describe("races at venues with a swapped photo", () => {
   })
 
   it("keeps the Barcelona photo off the Spanish Grand Prix in Madrid", () => {
-    const card = raceCardImage({
-      name: "Spanish Grand Prix 2027",
-      slug: "spanish-grand-prix-2027-f1-2027",
-      series: { slug: "f1", short_name: "F1", accent_color: null },
-      circuit: { name: "Madring", image_url: null }
-    })
-    expect(card.src).toBeNull()
-    expect(card.credit).toBeNull()
+    for (const season of ["2026", "2027"]) {
+      const card = raceCardImage({
+        name: `Spanish Grand Prix ${season}`,
+        slug: `spanish-grand-prix-${season}-f1-${season}`,
+        series: { slug: "f1", short_name: "F1", accent_color: null },
+        circuit: { name: "Madring", image_url: null }
+      })
+      expect(card.src).toBeNull()
+      expect(card.src).not.toBe("/images/race-cards/madring-formula-1.webp")
+      expect(card.credit).toBeNull()
+    }
   })
 })

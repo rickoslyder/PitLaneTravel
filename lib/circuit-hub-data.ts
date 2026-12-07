@@ -16,6 +16,10 @@ import {
 } from "@/data/circuit-photos"
 import { grandstandAnchorId } from "@/data/circuit-seating-maps/match"
 import {
+  grandstandDiagram,
+  type GrandstandDiagram
+} from "@/data/grandstand-diagrams"
+import {
   INDYCAR_VENUE_PHOTOS,
   type IndyCarPhotoImage
 } from "@/data/indycar-venue-photos"
@@ -226,6 +230,7 @@ export interface CircuitHubStand {
   priceBand: string | null
   bestFor: string | null
   photo: CircuitHubPhoto | null
+  diagram: GrandstandDiagram | null
 }
 
 export interface CircuitHubAirport {
@@ -278,6 +283,8 @@ export interface CircuitHubPhoto {
   width: number
   height: number
   alt: string
+  /** A short caption, where the photograph needs one above its credit. */
+  caption?: string
   author: string
   sourcePageUrl: string
   credit: string
@@ -492,6 +499,7 @@ function hubPhoto(
     width: size.width,
     height: size.height,
     alt: photo.alt?.trim() || alt,
+    ...(photo.caption?.trim() ? { caption: photo.caption.trim() } : {}),
     author: photo.author,
     sourcePageUrl,
     credit: photo.credit,
@@ -1165,7 +1173,8 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
         `photo-stand-${stand.slug}`,
         standPhotoAlt(stand.slug, stand.name, name),
         800
-      )
+      ),
+      diagram: grandstandDiagram(slug, stand.slug)
     }))
   const otherSeries = series
     .filter(entry => entry.slug !== FORMULA_ONE_SLUG)

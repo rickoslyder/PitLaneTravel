@@ -94,6 +94,8 @@ export type RaceInfoFillImage = {
   width: number
   height: number
   alt: string
+  /** Shown above the credit, for photographs that need one. */
+  caption?: string
   credit?: string
   sourcePageUrl?: string
 }
@@ -522,6 +524,7 @@ function gettingThereImage(
     width: size.width,
     height: size.height,
     alt: `Travelling to ${circuitName}`,
+    ...(photo.caption?.trim() ? { caption: photo.caption.trim() } : {}),
     credit: photo.credit,
     sourcePageUrl
   }

@@ -3,6 +3,7 @@
 import { ChevronDown } from "lucide-react"
 import { useMemo, useState, type ReactNode } from "react"
 import { GrandstandCard } from "@/components/grandstands/grandstand-card"
+import { grandstandDiagram } from "@/data/grandstand-diagrams"
 import { GrandstandLegend } from "@/components/grandstands/grandstand-legend"
 import { fanLinesForStand } from "@/content/grandstand-fan-notes"
 import {
@@ -331,6 +332,11 @@ export function GrandstandComparison({
                   circuitSlug
                     ? fanLinesForStand(circuitSlug, slugify(grandstand.name))
                     : []
+                }
+                diagram={
+                  circuitSlug
+                    ? grandstandDiagram(circuitSlug, grandstand.slug)
+                    : null
                 }
               />
             </GrandstandCardFrame>
