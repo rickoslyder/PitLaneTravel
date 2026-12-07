@@ -84,7 +84,7 @@ describe("2027 F1 ticket on-sale guide", () => {
         .map(row => row.race.split(" (")[0])
     ).toEqual(["China", "Türkiye", "Las Vegas", "Qatar", "Abu Dhabi"])
     expect(guide!.body).toContain(
-      "**Count on 28 Nov 2026:** 16 Confirmed, 3 Reported (Portugal, Hungary's opening date, and São Paulo's phase dates) and 5 Not announced."
+      "**Count on Nov 28, 2026:** 16 Confirmed, 3 Reported (Portugal, Hungary's opening date, and São Paulo's phase dates) and 5 Not announced."
     )
     const nextSales = guide!.body.split("## Next sales to watch")[1] ?? ""
     expect(nextSales.indexOf("**Suzuka:")).toBeLessThan(

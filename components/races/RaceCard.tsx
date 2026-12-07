@@ -5,6 +5,7 @@ import type { SeriesCalendarRace } from "@/lib/series-card-image"
 import { CalendarDays, MapPin } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { formatRaceWeekendLabel } from "@/lib/race-datetime"
+import { formatDayFirstDatesInText } from "@/lib/format-date"
 import { raceHasFinished } from "@/lib/finished-race"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
 import { raceCardImage } from "@/lib/race-series-image"
@@ -137,7 +138,7 @@ export function RaceCard({
               </div>
               {isCancelled && race.cancellation_reason && (
                 <p className="text-destructive dark:text-destructive-foreground text-xs">
-                  {race.cancellation_reason}
+                  {formatDayFirstDatesInText(race.cancellation_reason)}
                 </p>
               )}
             </div>
@@ -226,7 +227,7 @@ export function RaceCard({
           </div>
           {isCancelled && race.cancellation_reason && (
             <p className="text-destructive dark:text-destructive-foreground text-xs">
-              {race.cancellation_reason}
+              {formatDayFirstDatesInText(race.cancellation_reason)}
             </p>
           )}
         </div>

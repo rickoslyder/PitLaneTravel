@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest"
 import {
   formatCalendarDay,
   formatCalendarDayRange,
-  formatIsoCalendarDay
+  formatIsoCalendarDay,
+  formatDayFirstDatesInText
 } from "./format-date"
 
 describe("formatCalendarDay", () => {
@@ -81,5 +82,38 @@ describe("formatIsoCalendarDay", () => {
     expect(formatIsoCalendarDay("2026-13-01")).toBe("2026-13-01")
     expect(formatIsoCalendarDay(null)).toBe("")
     expect(formatIsoCalendarDay(undefined)).toBe("")
+  })
+})
+
+describe("formatDayFirstDatesInText", () => {
+  it("moves day-first dates in copy to month-first", () => {
+    expect(
+      formatDayFirstDatesInText(
+        "announced 14 March 2026. On 26 July 2026 the race moved, and it ran on 4 October 2026."
+      )
+    ).toBe(
+      "announced March 14, 2026. On July 26, 2026 the race moved, and it ran on October 4, 2026."
+    )
+    expect(formatDayFirstDatesInText("28 Nov")).toBe("Nov 28")
+    expect(formatDayFirstDatesInText("13–15 May")).toBe("May 13–15")
+    expect(formatDayFirstDatesInText("26–27 June 2027")).toBe(
+      "June 26–27, 2027"
+    )
+    expect(formatDayFirstDatesInText("opened on 9 and 10 November")).toBe(
+      "opened on November 9 and 10"
+    )
+    expect(formatDayFirstDatesInText("6 and 8–13 Jun")).toBe("Jun 6 and 8–13")
+    expect(
+      formatDayFirstDatesInText("phases ran on 9, 12 and 16 November")
+    ).toBe("phases ran on November 9, 12 and 16")
+    expect(
+      formatDayFirstDatesInText("Wednesday 9 December 2026 at 16:00 CET")
+    ).toBe("Wednesday, December 9, 2026 at 16:00 CET")
+  })
+
+  it("leaves month-first dates unchanged", () => {
+    expect(formatDayFirstDatesInText("March 14, 2026")).toBe("March 14, 2026")
+    expect(formatDayFirstDatesInText("Nov 28")).toBe("Nov 28")
+    expect(formatDayFirstDatesInText("May 13–15")).toBe("May 13–15")
   })
 })

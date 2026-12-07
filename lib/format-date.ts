@@ -16,5 +16,6 @@ export {
   formatCalendarDay,
   formatCalendarDayRange,
   formatIsoCalendarDay,
+  formatDayFirstDatesInText,
   type CalendarDay
 } from "@/lib/race-datetime"

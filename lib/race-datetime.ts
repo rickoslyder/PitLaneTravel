@@ -288,3 +288,153 @@ export function formatRaceSessionDateTime(
   }).format(date)
   return `${clock} ${raceTimeZoneLabel(timeZone, date)}`
 }
+
+const MONTH_INDEX: Record<string, number> = {
+  january: 1,
+  jan: 1,
+  february: 2,
+  feb: 2,
+  march: 3,
+  mar: 3,
+  april: 4,
+  apr: 4,
+  may: 5,
+  june: 6,
+  jun: 6,
+  july: 7,
+  jul: 7,
+  august: 8,
+  aug: 8,
+  september: 9,
+  sept: 9,
+  sep: 9,
+  october: 10,
+  oct: 10,
+  november: 11,
+  nov: 11,
+  december: 12,
+  dec: 12
+}
+
+const MONTH_ABBR = [
+  "Jan",
+  "Feb",
+  "Mar",
+  "Apr",
+  "May",
+  "Jun",
+  "Jul",
+  "Aug",
+  "Sep",
+  "Oct",
+  "Nov",
+  "Dec"
+] as const
+
+const MONTH_TOKEN =
+  "January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec"
+
+const WEEKDAY_TOKEN =
+  "Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|Mon|Tue|Tues|Wed|Thu|Thur|Thurs|Fri|Sat|Sun"
+
+/** Keep a full month name full, and an abbreviation abbreviated. */
+function monthLabel(token: string): string {
+  const month = MONTH_INDEX[token.toLowerCase()]
+  if (!month) return token
+  const full = MONTH_NAMES[month - 1] ?? token
+  if (token.toLowerCase() === full.toLowerCase()) return full
+  if (token.toLowerCase() === "sept") return "Sept"
+  return MONTH_ABBR[month - 1] ?? token
+}
+
+function withYear(label: string, year: string | undefined): string {
+  return year ? `${label}, ${year}` : label
+}
+
+/**
+ * Rewrite day-first English dates in already-written copy to US month-first.
+ * The month keeps its spelling (full or abbreviated) and the year stays when
+ * it is present. Dates that are already month-first are left alone.
+ *
+ * - "14 March 2026" -> "March 14, 2026"
+ * - "28 Nov" -> "Nov 28"
+ * - "13–15 May" -> "May 13–15"
+ * - "9 and 10 November" -> "November 9 and 10"
+ * - "6 and 8–13 Jun" -> "Jun 6 and 8–13"
+ * - "Wednesday 9 December 2026" -> "Wednesday, December 9, 2026"
+ */
+export function formatDayFirstDatesInText(text: string): string {
+  const weekday = new RegExp(
+    `\\b(${WEEKDAY_TOKEN})\\s+(\\d{1,2})\\s+(${MONTH_TOKEN})\\b(?:\\s+(\\d{4}))?`,
+    "gi"
+  )
+  const dayAndRange = new RegExp(
+    `\\b(\\d{1,2})\\s+and\\s+(\\d{1,2})\\s*([\\u2013-])\\s*(\\d{1,2})\\s+(${MONTH_TOKEN})\\b(?:\\s+(\\d{4}))?`,
+    "gi"
+  )
+  const dayList = new RegExp(
+    `\\b(\\d{1,2}(?:,\\s+\\d{1,2})+)\\s+and\\s+(\\d{1,2})\\s+(${MONTH_TOKEN})\\b(?:\\s+(\\d{4}))?`,
+    "gi"
+  )
+  const dayAndDay = new RegExp(
+    `\\b(\\d{1,2})\\s+and\\s+(\\d{1,2})\\s+(${MONTH_TOKEN})\\b(?:\\s+(\\d{4}))?`,
+    "gi"
+  )
+  const range = new RegExp(
+    `\\b(\\d{1,2})\\s*([\\u2013-])\\s*(\\d{1,2})\\s+(${MONTH_TOKEN})\\b(?:\\s+(\\d{4}))?`,
+    "gi"
+  )
+  const single = new RegExp(
+    `\\b(\\d{1,2})\\s+(${MONTH_TOKEN})\\b(?:\\s+(\\d{4}))?`,
+    "gi"
+  )
+
+  let out = text.replace(
+    weekday,
+    (_match, dayName: string, day: string, month: string, year?: string) =>
+      `${dayName}, ${withYear(`${monthLabel(month)} ${day}`, year)}`
+  )
+  out = out.replace(
+    dayAndRange,
+    (
+      _match,
+      first: string,
+      rangeStart: string,
+      dash: string,
+      rangeEnd: string,
+      month: string,
+      year?: string
+    ) =>
+      withYear(
+        `${monthLabel(month)} ${first} and ${rangeStart}${dash}${rangeEnd}`,
+        year
+      )
+  )
+  out = out.replace(
+    dayList,
+    (_match, leading: string, last: string, month: string, year?: string) =>
+      withYear(`${monthLabel(month)} ${leading} and ${last}`, year)
+  )
+  out = out.replace(
+    dayAndDay,
+    (_match, first: string, second: string, month: string, year?: string) =>
+      withYear(`${monthLabel(month)} ${first} and ${second}`, year)
+  )
+  out = out.replace(
+    range,
+    (
+      _match,
+      start: string,
+      dash: string,
+      end: string,
+      month: string,
+      year?: string
+    ) => withYear(`${monthLabel(month)} ${start}${dash}${end}`, year)
+  )
+  out = out.replace(
+    single,
+    (_match, day: string, month: string, year?: string) =>
+      withYear(`${monthLabel(month)} ${day}`, year)
+  )
+  return out
+}
