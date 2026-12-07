@@ -1,0 +1,85 @@
+import { describe, expect, it } from "vitest"
+import {
+  formatCalendarDay,
+  formatCalendarDayRange,
+  formatIsoCalendarDay
+} from "./format-date"
+
+describe("formatCalendarDay", () => {
+  it("writes a single day month first with the full month", () => {
+    expect(formatCalendarDay({ year: 2027, month: 5, day: 15 })).toBe(
+      "May 15, 2027"
+    )
+    expect(formatCalendarDay({ year: 2026, month: 9, day: 16 })).toBe(
+      "September 16, 2026"
+    )
+  })
+})
+
+describe("formatCalendarDayRange", () => {
+  it("keeps the month once for a same-month range", () => {
+    expect(
+      formatCalendarDayRange(
+        { year: 2027, month: 7, day: 9 },
+        { year: 2027, month: 7, day: 11 }
+      )
+    ).toBe("July 9\u201311, 2027")
+  })
+
+  it("names both months across a month boundary", () => {
+    expect(
+      formatCalendarDayRange(
+        { year: 2027, month: 3, day: 30 },
+        { year: 2027, month: 4, day: 1 }
+      )
+    ).toBe("March 30\u2013April 1, 2027")
+  })
+
+  it("names both years across a year boundary", () => {
+    expect(
+      formatCalendarDayRange(
+        { year: 2026, month: 12, day: 31 },
+        { year: 2027, month: 1, day: 2 }
+      )
+    ).toBe("December 31, 2026\u2013January 2, 2027")
+  })
+
+  it("collapses a one-day range and swaps a reversed pair", () => {
+    const day = { year: 2027, month: 5, day: 15 }
+    expect(formatCalendarDayRange(day, day)).toBe("May 15, 2027")
+    expect(
+      formatCalendarDayRange(
+        { year: 2027, month: 3, day: 21 },
+        { year: 2027, month: 3, day: 19 }
+      )
+    ).toBe("March 19\u201321, 2027")
+  })
+
+  it("never uses a hyphen or spaces around the dash", () => {
+    const label = formatCalendarDayRange(
+      { year: 2027, month: 7, day: 9 },
+      { year: 2027, month: 7, day: 11 }
+    )
+    expect(label).not.toMatch(/ - |-| \u2013 /)
+  })
+})
+
+describe("formatIsoCalendarDay", () => {
+  it("formats a date-only ISO string month first", () => {
+    expect(formatIsoCalendarDay("2026-11-28")).toBe("November 28, 2026")
+    expect(formatIsoCalendarDay("2026-09-16")).toBe("September 16, 2026")
+  })
+
+  it("accepts a longer ISO stamp and its leading date", () => {
+    expect(formatIsoCalendarDay("2026-11-28T00:00:00.000Z")).toBe(
+      "November 28, 2026"
+    )
+  })
+
+  it("returns the input unchanged when it is not a real calendar day", () => {
+    expect(formatIsoCalendarDay("not a date")).toBe("not a date")
+    expect(formatIsoCalendarDay("2026-13-01")).toBe("2026-13-01")
+    expect(formatIsoCalendarDay(null)).toBe("")
+    expect(formatIsoCalendarDay(undefined)).toBe("")
+  })
+})

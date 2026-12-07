@@ -1,8 +1,8 @@
 import { readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
-import { format, parseISO } from "date-fns"
 import { z } from "zod"
 import { brand } from "@/config/brand"
+import { formatIsoCalendarDay } from "@/lib/format-date"
 import { serializeJsonLd, SITE_ORIGIN } from "@/lib/site-metadata"
 
 export { serializeJsonLd, SITE_ORIGIN }
@@ -227,8 +227,9 @@ export function absoluteUrl(pathname: string): string {
   return `${SITE_ORIGIN}${pathname.startsWith("/") ? pathname : `/${pathname}`}`
 }
 
+/** "September 16, 2026" — the site-wide month-first date for a guide stamp. */
 export function formatGuideDate(isoDateValue: string): string {
-  return format(parseISO(isoDateValue), "d MMM yyyy")
+  return formatIsoCalendarDay(isoDateValue)
 }
 
 export function raceLinkLabel(slug: string): string {

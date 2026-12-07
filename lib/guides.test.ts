@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import {
   buildArticleJsonLd,
   buildGuideBreadcrumbJsonLd,
+  formatGuideDate,
   getGuide,
   listGuides,
   parseGuideSource,
@@ -297,6 +298,14 @@ A sentence.
         "grand-prix-of-san-marino-and-the-rimini-riviera-2026-motogp-2026"
       )
     ).toBe("Grand Prix of San Marino and the Rimini Riviera")
+  })
+})
+
+describe("formatGuideDate", () => {
+  it("writes a guide stamp month first with the full month", () => {
+    expect(formatGuideDate("2026-09-16")).toBe("September 16, 2026")
+    expect(formatGuideDate("2026-11-28")).toBe("November 28, 2026")
+    expect(formatGuideDate("2026-12-07")).toBe("December 7, 2026")
   })
 })
 
