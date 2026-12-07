@@ -1011,10 +1011,13 @@ export function buildRaceInfoFill(
       ? `The race weekend is ${dates}.`
       : `The race is on ${dates}.`
     : ""
+  const sessionsNote = clean(publishedFacts?.sessions_note)
   const weekendParagraphs = weekendLead
-    ? knownSessions.length > 0
-      ? [`${weekendLead} Session times are listed below.`]
-      : [`${weekendLead} Session times are not listed yet.`]
+    ? sessionsNote
+      ? [`${weekendLead} ${sessionsNote}`]
+      : knownSessions.length > 0
+        ? [`${weekendLead} Session times are listed below.`]
+        : [`${weekendLead} Session times are not listed yet.`]
     : []
   const weekend = section("weekend", "The race weekend", {
     paragraphs: weekendParagraphs,

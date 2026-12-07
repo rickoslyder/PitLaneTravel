@@ -1,4 +1,7 @@
-import { type RaceTicketStatus } from "@/data/race-ticket-status"
+import {
+  type RaceTicketPrices,
+  type RaceTicketStatus
+} from "@/data/race-ticket-status"
 import {
   officialSellerHref,
   officialTicketStatusEntry
@@ -15,6 +18,8 @@ export interface RaceKeyFactsTicket {
   checkedOnLabel: string
   sellerUrl: string
   sellerName: string
+  prices?: RaceTicketPrices
+  onSaleSourceUrl?: string
 }
 
 export interface RaceKeyFacts {
@@ -68,11 +73,18 @@ export function ticketKeyFact(
   const sellerUrl = officialSellerHref(entry)
   if (!entry || !sellerUrl) return null
 
+  const since =
+    entry.status === "on_sale" && entry.onSaleDate
+      ? ` since ${formatIsoCalendarDay(entry.onSaleDate)}`
+      : ""
+
   return {
-    label: TICKET_LABELS[entry.status],
+    label: `${TICKET_LABELS[entry.status]}${since}`,
     checkedOnLabel: checkedOnLabel(entry.checkedOn),
     sellerUrl,
-    sellerName: entry.sellerName
+    sellerName: entry.sellerName,
+    ...(entry.prices ? { prices: entry.prices } : {}),
+    ...(entry.onSaleSourceUrl ? { onSaleSourceUrl: entry.onSaleSourceUrl } : {})
   }
 }
 

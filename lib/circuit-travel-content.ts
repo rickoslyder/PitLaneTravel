@@ -64,6 +64,14 @@ const sectionSchema = z.object({
   cards: z.array(cardSchema)
 })
 
+/** Says which event the copy is about, where more than one series races. */
+const scopeSchema = z.object({
+  label: z.string().min(1),
+  note: z.string().min(1),
+  href: z.string().regex(/^\/races\/[a-z0-9-]+$/),
+  hrefLabel: z.string().min(1)
+})
+
 const imageSlotSchema = z.object({
   id: z.enum([
     "getting-there",
@@ -89,7 +97,8 @@ const contentSchema = z
     packagesHref: z
       .string()
       .regex(/^\/packages#[a-z0-9-]+$/)
-      .optional()
+      .optional(),
+    scope: scopeSchema.optional()
   })
   .strict()
 
