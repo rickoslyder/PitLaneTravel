@@ -136,7 +136,7 @@ export const GRANDSTAND_CARD_OVERRIDES: Record<
         "Weak live sightlines — fencing and distance mean you watch mostly on screens",
         "Open-air seating only"
       ],
-      note: "Open-air, non-reserved seating on the grassy hill.",
+      note: "Open-air, non-reserved seating on the grassy hill, with giant screens for enhanced viewing.",
       sources: cited(ABU_DHABI_HILL_PAGE_DEC_2)
     }
   }
