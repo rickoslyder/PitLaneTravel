@@ -1,8 +1,11 @@
+import { factText, paragraphsOf, travelMode } from "./template-data"
 import type {
+  IndyCarCircuitGuide,
   IndyCarFanBlock,
   IndyCarLink,
   IndyCarRacePage,
   IndyCarSourceLink,
+  IndyCarTemplate,
   IndyCarVenue
 } from "./types"
 
@@ -527,6 +530,360 @@ const RACE_PAGE: IndyCarRacePage = {
   }
 }
 
+const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
+  atAGlance: {
+    rows: [
+      { label: "Circuit", text: "Barber Motorsports Park" },
+      { label: "Where", text: `${PARK_ADDRESS}, USA`, wide: true },
+      { label: "Type", text: "Permanent road course" },
+      {
+        label: "Length",
+        text: "3.7 km (2.3 miles)",
+        sourceUrl: INDYCAR_EVENT_2026
+      },
+      { label: "Turns", text: "17", sourceUrl: INDYCAR_EVENT_2026 },
+      {
+        label: "Elevation change",
+        text: "About 24 m",
+        sourceUrl: INDYCAR_EVENT_2026
+      },
+      {
+        label: "Track width",
+        text: "About 14 m",
+        sourceUrl: INDYCAR_EVENT_2026
+      },
+      {
+        label: "Race in 2027",
+        text: "IndyCar race at Barber, April 2–4",
+        wide: true,
+        sourceUrl: INDYCAR_EVENT
+      },
+      {
+        label: "Nearest airport",
+        text: "Birmingham airport, about 23 km (14 miles)",
+        wide: true
+      },
+      {
+        label: "Getting around",
+        text: "Free trams inside the park, with eight stops",
+        wide: true,
+        sourceUrl: FAN_INFORMATION
+      }
+    ]
+  },
+  trackFacts: {
+    key: "track-facts",
+    title: "Track facts",
+    sourceUrl: INDYCAR_EVENT_2026,
+    blocks: [
+      {
+        list: {
+          items: [
+            {
+              lead: "Length:",
+              text: "3.7 km (2.3 miles), as published by IndyCar."
+            },
+            { lead: "Turns:", text: "17." },
+            { lead: "Elevation change:", text: "about 24 m." },
+            { lead: "Width:", text: "about 14 m." },
+            {
+              lead: "Race distance:",
+              text: "90 laps in 2026, 333 km (207 miles). The 2027 distance: Not announced yet."
+            },
+            { lead: "Seating:", text: "hillsides. No reserved grandstands." },
+            { lead: "Lap record:", text: "Not listed yet." }
+          ]
+        }
+      }
+    ]
+  },
+  gettingThere: {
+    key: "getting-there",
+    title: "Getting there",
+    sourceUrl: PARKING,
+    blocks: [
+      { paragraphs: [`The park is at ${PARK_ADDRESS}.`] },
+      {
+        list: {
+          title: "Airport",
+          items: [
+            {
+              lead: "Birmingham airport:",
+              text: "about 23 km (14 miles), the organiser's figure. Car hire, taxi or rideshare."
+            }
+          ]
+        }
+      },
+      {
+        list: {
+          title: "Parking",
+          items: [
+            "Each ticket order includes one free on-site parking pass.",
+            {
+              lead: "Free off-site Sunday parking",
+              text: "at The Shops of Grand River in Leeds, with frequent shuttles from 07:00 to 19:00."
+            },
+            { lead: "Rideshare drop-off", text: "is near Lot E." },
+            {
+              lead: "Camping:",
+              text: "Upper Lot D for tents and RVs. RVs can also pick their own spot on Hilltop and at Turn 14."
+            }
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          { lead: "Other airports, train and bus:", text: "Not listed yet." }
+        ]
+      }
+    ]
+  },
+  gettingAround: {
+    key: "getting-around",
+    title: "Getting around on race weekend",
+    blocks: [
+      {
+        list: {
+          items: [
+            {
+              lead: "Free trams",
+              text: "run inside the park, with eight stops. The organiser suggests using them to explore."
+            },
+            {
+              lead: "Shuttles",
+              text: "run from the Sunday off-site parking at The Shops of Grand River. No alcohol on the shuttles."
+            },
+            {
+              lead: "Accessible viewing",
+              text: "is near Turn 14, by Lot E."
+            },
+            { lead: "Gate times for 2027:", text: "Not listed yet." }
+          ]
+        }
+      }
+    ]
+  },
+  whereToStay: {
+    key: "where-to-stay",
+    title: "Where to stay",
+    blocks: [
+      {
+        paragraphs: [
+          "The organiser points fans to the Greater Birmingham Convention and Visitors Bureau and inBirmingham for places to stay."
+        ]
+      },
+      {
+        list: {
+          items: [
+            {
+              lead: "Camping at the park:",
+              text: "Thursday, April 1 to Monday, April 5, 2027. Prices: Not listed yet."
+            },
+            {
+              lead: "Leeds:",
+              text: "the free Sunday off-site parking is at The Shops of Grand River in Leeds. Distance and drive time: Not listed yet."
+            },
+            {
+              lead: "Greater Birmingham:",
+              text: "the Convention and Visitors Bureau and inBirmingham list places to stay. Distances and drive times to the park: Not listed yet."
+            }
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          "Hotel names, rates and availability: not listed in this guide."
+        ]
+      }
+    ]
+  },
+  whereToSit: {
+    key: "where-to-sit",
+    title: "Where to sit",
+    blocks: [
+      {
+        paragraphs: ["Hillsides and viewing areas are on the race page above."]
+      }
+    ]
+  },
+  faq: [
+    {
+      question: "Where is Barber Motorsports Park?",
+      answer: `${PARK_ADDRESS}.`
+    },
+    {
+      question: "How far is Birmingham airport?",
+      answer: "About 23 km (14 miles)."
+    },
+    {
+      question: "Is there a shuttle?",
+      answer:
+        "On Sunday, free shuttles run from The Shops of Grand River in Leeds, from 07:00 to 19:00. Free trams run inside the park."
+    },
+    {
+      question: "How long is the track?",
+      answer: "3.7 km (2.3 miles), with 17 turns."
+    },
+    { question: "Is there a lap record?", answer: "Not listed yet." },
+    {
+      question: "Can I camp?",
+      answer: "Yes, from Thursday, April 1 to Monday, April 5, 2027."
+    }
+  ],
+  sources: {
+    intro: "Official pages, checked December 7, 2026.",
+    items: [
+      {
+        publisher: "Indy Grand Prix of Alabama",
+        text: [
+          source("fan information", FAN_INFORMATION),
+          ", ",
+          source("parking", PARKING),
+          " and ",
+          source("ticket types", TICKET_TYPES)
+        ]
+      },
+      {
+        publisher: "IndyCar",
+        text: [
+          source("Barber 2026 event page", INDYCAR_EVENT_2026),
+          ", the source for the track length, turns, elevation change and width"
+        ]
+      }
+    ],
+    notes: ["Distances by road are map figures, not official figures."]
+  }
+}
+
+const RACE_START = `Race start: ${factText(RACE_PAGE.atAGlance, "Race start")}`
+
+const TEMPLATE: IndyCarTemplate = {
+  race: {
+    currency: "USD",
+    laps: null,
+    distanceKm: null,
+    startTime: null,
+    scheduleProvisional: true,
+    lowestPrice: { amount: null, currency: "USD", blankReason: "checkout_only" }
+  },
+  heroDateText: "April 2–4, 2027",
+  placeText: "Birmingham, Alabama, USA",
+  tiles: [
+    {
+      icon: "calendar",
+      label: "Race day",
+      value: factText(RACE_PAGE.atAGlance, "Race day"),
+      meta: RACE_START
+    },
+    {
+      icon: "calendar",
+      label: "Race weekend",
+      value: "April 2–4, 2027",
+      meta: "Friday to Sunday"
+    },
+    {
+      icon: "gauge",
+      label: "Track",
+      value: `Road course, ${factText(CIRCUIT_GUIDE.atAGlance, "Length")}`,
+      meta: "17 turns"
+    },
+    {
+      icon: "flag",
+      label: "Laps and distance",
+      value: factText(RACE_PAGE.atAGlance, "Distance"),
+      state: "pending"
+    },
+    {
+      icon: "plane",
+      label: "Nearest airport",
+      value: "Birmingham airport",
+      meta: "About 23 km (14 miles)"
+    },
+    {
+      icon: "ticket",
+      label: "Tickets",
+      value: "On sale since November 10, 2026",
+      meta: "Prices: Not listed yet.",
+      state: "warn"
+    },
+    { icon: "users", label: "Children", value: "15 and under free" },
+    {
+      icon: "parking",
+      label: "Parking",
+      value: "One free on-site parking pass",
+      meta: "With each ticket order"
+    }
+  ],
+  tileRowLabels: [
+    "Race weekend",
+    "Race day",
+    "Race start",
+    "Distance",
+    "Track",
+    "Tickets",
+    "Children",
+    "Parking"
+  ],
+  trackCaption: factText(CIRCUIT_GUIDE.atAGlance, "Length"),
+  priceCards: [
+    {
+      title: "General admission",
+      price: null,
+      blankReason: "checkout_only",
+      summary: "Includes the Fan Zone and the Kids Zone.",
+      includes: [
+        { included: true, text: "Children 15 and under are free." },
+        {
+          included: true,
+          text: "Each ticket order includes one free on-site parking pass."
+        },
+        { included: true, text: `${BARBER_MILITARY_OFFER_TEXT}.` }
+      ],
+      featured: true
+    },
+    {
+      title: "Garage Pass",
+      price: null,
+      blankReason: "checkout_only",
+      summary: "A paid upgrade. It is not included in general admission.",
+      includes: []
+    }
+  ],
+  sellerCta: "Buy from the organiser",
+  seating: null,
+  mapKey: [],
+  airports: [],
+  stayAreas: [
+    {
+      name: "Leeds",
+      distanceKm: null,
+      note: "The free Sunday off-site parking is at The Shops of Grand River in Leeds. Distance and drive time: Not listed yet."
+    },
+    {
+      name: "Greater Birmingham",
+      distanceKm: null,
+      note: "The Convention and Visitors Bureau and inBirmingham list places to stay. Distances and drive times to the park: Not listed yet."
+    }
+  ],
+  travelModes: [
+    travelMode(CIRCUIT_GUIDE.gettingThere, "plane", "Airport"),
+    travelMode(CIRCUIT_GUIDE.gettingThere, "parking", "Parking"),
+    {
+      id: "race-weekend",
+      icon: "bus",
+      title: CIRCUIT_GUIDE.gettingAround.title,
+      items: CIRCUIT_GUIDE.gettingAround.blocks.flatMap(block =>
+        "list" in block ? block.list.items : []
+      ),
+      sourceUrl: CIRCUIT_GUIDE.gettingAround.sourceUrl
+    }
+  ],
+  travelNotes: [
+    ...paragraphsOf(CIRCUIT_GUIDE.gettingThere).slice(1),
+    ...paragraphsOf(CIRCUIT_GUIDE.whereToStay)
+  ]
+}
+
 export const BARBER_MOTORSPORTS_PARK: IndyCarVenue = {
   slug: "barber-motorsports-park",
   name: "Barber Motorsports Park",
@@ -535,231 +892,7 @@ export const BARBER_MOTORSPORTS_PARK: IndyCarVenue = {
   weekend: { start: "2027-04-02", end: "2027-04-04" },
   raceDays: ["2027-04-04"],
   racePage: RACE_PAGE,
-  circuitGuide: {
-    atAGlance: {
-      rows: [
-        { label: "Circuit", text: "Barber Motorsports Park" },
-        { label: "Where", text: `${PARK_ADDRESS}, USA`, wide: true },
-        { label: "Type", text: "Permanent road course" },
-        {
-          label: "Length",
-          text: "3.7 km (2.3 miles)",
-          sourceUrl: INDYCAR_EVENT_2026
-        },
-        { label: "Turns", text: "17", sourceUrl: INDYCAR_EVENT_2026 },
-        {
-          label: "Elevation change",
-          text: "About 24 m",
-          sourceUrl: INDYCAR_EVENT_2026
-        },
-        {
-          label: "Track width",
-          text: "About 14 m",
-          sourceUrl: INDYCAR_EVENT_2026
-        },
-        {
-          label: "Race in 2027",
-          text: "IndyCar race at Barber, April 2–4",
-          wide: true,
-          sourceUrl: INDYCAR_EVENT
-        },
-        {
-          label: "Nearest airport",
-          text: "Birmingham airport, about 23 km (14 miles)",
-          wide: true
-        },
-        {
-          label: "Getting around",
-          text: "Free trams inside the park, with eight stops",
-          wide: true,
-          sourceUrl: FAN_INFORMATION
-        }
-      ]
-    },
-    trackFacts: {
-      key: "track-facts",
-      title: "Track facts",
-      sourceUrl: INDYCAR_EVENT_2026,
-      blocks: [
-        {
-          list: {
-            items: [
-              {
-                lead: "Length:",
-                text: "3.7 km (2.3 miles), as published by IndyCar."
-              },
-              { lead: "Turns:", text: "17." },
-              { lead: "Elevation change:", text: "about 24 m." },
-              { lead: "Width:", text: "about 14 m." },
-              {
-                lead: "Race distance:",
-                text: "90 laps in 2026, 333 km (207 miles). The 2027 distance: Not announced yet."
-              },
-              { lead: "Seating:", text: "hillsides. No reserved grandstands." },
-              { lead: "Lap record:", text: "Not listed yet." }
-            ]
-          }
-        }
-      ]
-    },
-    gettingThere: {
-      key: "getting-there",
-      title: "Getting there",
-      sourceUrl: PARKING,
-      blocks: [
-        { paragraphs: [`The park is at ${PARK_ADDRESS}.`] },
-        {
-          list: {
-            title: "Airport",
-            items: [
-              {
-                lead: "Birmingham airport:",
-                text: "about 23 km (14 miles), the organiser's figure. Car hire, taxi or rideshare."
-              }
-            ]
-          }
-        },
-        {
-          list: {
-            title: "Parking",
-            items: [
-              "Each ticket order includes one free on-site parking pass.",
-              {
-                lead: "Free off-site Sunday parking",
-                text: "at The Shops of Grand River in Leeds, with frequent shuttles from 07:00 to 19:00."
-              },
-              { lead: "Rideshare drop-off", text: "is near Lot E." },
-              {
-                lead: "Camping:",
-                text: "Upper Lot D for tents and RVs. RVs can also pick their own spot on Hilltop and at Turn 14."
-              }
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            { lead: "Other airports, train and bus:", text: "Not listed yet." }
-          ]
-        }
-      ]
-    },
-    gettingAround: {
-      key: "getting-around",
-      title: "Getting around on race weekend",
-      blocks: [
-        {
-          list: {
-            items: [
-              {
-                lead: "Free trams",
-                text: "run inside the park, with eight stops. The organiser suggests using them to explore."
-              },
-              {
-                lead: "Shuttles",
-                text: "run from the Sunday off-site parking at The Shops of Grand River. No alcohol on the shuttles."
-              },
-              {
-                lead: "Accessible viewing",
-                text: "is near Turn 14, by Lot E."
-              },
-              { lead: "Gate times for 2027:", text: "Not listed yet." }
-            ]
-          }
-        }
-      ]
-    },
-    whereToStay: {
-      key: "where-to-stay",
-      title: "Where to stay",
-      blocks: [
-        {
-          paragraphs: [
-            "The organiser points fans to the Greater Birmingham Convention and Visitors Bureau and inBirmingham for places to stay."
-          ]
-        },
-        {
-          list: {
-            items: [
-              {
-                lead: "Camping at the park:",
-                text: "Thursday, April 1 to Monday, April 5, 2027. Prices: Not listed yet."
-              },
-              {
-                lead: "Leeds:",
-                text: "the free Sunday off-site parking is at The Shops of Grand River in Leeds. Distance and drive time: Not listed yet."
-              },
-              {
-                lead: "Greater Birmingham:",
-                text: "the Convention and Visitors Bureau and inBirmingham list places to stay. Distances and drive times to the park: Not listed yet."
-              }
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            "Hotel names, rates and availability: not listed in this guide."
-          ]
-        }
-      ]
-    },
-    whereToSit: {
-      key: "where-to-sit",
-      title: "Where to sit",
-      blocks: [
-        {
-          paragraphs: [
-            "Hillsides and viewing areas are on the race page above."
-          ]
-        }
-      ]
-    },
-    faq: [
-      {
-        question: "Where is Barber Motorsports Park?",
-        answer: `${PARK_ADDRESS}.`
-      },
-      {
-        question: "How far is Birmingham airport?",
-        answer: "About 23 km (14 miles)."
-      },
-      {
-        question: "Is there a shuttle?",
-        answer:
-          "On Sunday, free shuttles run from The Shops of Grand River in Leeds, from 07:00 to 19:00. Free trams run inside the park."
-      },
-      {
-        question: "How long is the track?",
-        answer: "3.7 km (2.3 miles), with 17 turns."
-      },
-      { question: "Is there a lap record?", answer: "Not listed yet." },
-      {
-        question: "Can I camp?",
-        answer: "Yes, from Thursday, April 1 to Monday, April 5, 2027."
-      }
-    ],
-    sources: {
-      intro: "Official pages, checked December 7, 2026.",
-      items: [
-        {
-          publisher: "Indy Grand Prix of Alabama",
-          text: [
-            source("fan information", FAN_INFORMATION),
-            ", ",
-            source("parking", PARKING),
-            " and ",
-            source("ticket types", TICKET_TYPES)
-          ]
-        },
-        {
-          publisher: "IndyCar",
-          text: [
-            source("Barber 2026 event page", INDYCAR_EVENT_2026),
-            ", the source for the track length, turns, elevation change and width"
-          ]
-        }
-      ],
-      notes: ["Distances by road are map figures, not official figures."]
-    }
-  },
+  circuitGuide: CIRCUIT_GUIDE,
+  template: TEMPLATE,
   photos: []
 }

@@ -142,8 +142,11 @@ export function IndyCarPriceSteps({
   const windows = indyCarPriceWindows(stands)
   if (windows.length === 0) return null
   const max = Math.max(...windows.map(window => window.high))
+  // A window with one price says it once, not as a range of itself.
   const range = (window: IndyCarPriceWindow) =>
-    `${indyCarPrice(window.low, currency)} to ${indyCarPrice(window.high, currency)}`
+    window.low === window.high
+      ? indyCarPrice(window.low, currency)
+      : `${indyCarPrice(window.low, currency)} to ${indyCarPrice(window.high, currency)}`
 
   if (windows.length === 1) {
     return (

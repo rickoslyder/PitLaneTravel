@@ -330,7 +330,10 @@ export function IndyCarRaceTemplate({
             <IndyCarPriceSteps
               stands={picker.stands}
               currency={template.race.currency}
-              note={`From the stands still on sale${checked ? ` on ${checked}` : ""}, at face value before fees.`}
+              note={
+                picker.priceNote ??
+                `From the stands still on sale${checked ? ` on ${checked}` : ""}, at face value before fees.`
+              }
             />
           ) : null}
           <IndyCarBlocks
@@ -362,7 +365,7 @@ export function IndyCarRaceTemplate({
                   : null
               }
               currency={template.race.currency}
-              tableTitle="Race Day reserved seats"
+              tableTitle={picker.tableTitle ?? "Race Day reserved seats"}
               checkedOn={checked}
             />
           ) : null}

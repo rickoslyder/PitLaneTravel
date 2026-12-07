@@ -2,11 +2,14 @@ import { readFileSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { FORBIDDEN_PUBLIC_COPY } from "@/lib/public-content-hygiene"
+import { circuitTypeForSlug } from "@/data/indycar-circuit-types"
+import { INDYCAR_2027_TRACKER } from "@/data/guides/indycar-2027-ticket-tracker"
 import {
   getBuiltIndyCarVenue,
   type IndyCarBlock,
   type IndyCarContentSection,
   type IndyCarFanTip,
+  type IndyCarPriceCard,
   type IndyCarSourceLink,
   type IndyCarVenue
 } from "./index"
@@ -364,11 +367,21 @@ describe("Phoenix guide", () => {
 
   it("ends the US$89 offer on December 25, 2026, wherever the price appears", () => {
     expect(PHOENIX.PHOENIX_OFFER_ENDS).toBe("December 25, 2026")
-    const priced = strings(venue).filter(text => text.includes("US$89"))
-    expect(priced.length).toBeGreaterThanOrEqual(3)
-    for (const text of priced) {
+    const template = venue.template!
+    // A tile shows its value and its meta together, so both are read together.
+    const shown = [
+      ...strings(venue).filter(
+        text => !template || !strings(template).includes(text)
+      ),
+      ...template.tiles.map(tile => `${tile.value ?? ""} ${tile.meta ?? ""}`)
+    ].filter(text => text.includes("US$89"))
+    expect(shown.length).toBeGreaterThanOrEqual(4)
+    for (const text of shown) {
       expect(text).toContain(PHOENIX.PHOENIX_OFFER_ENDS)
     }
+    const offered = template.priceCards.filter(card => card.price === 89)
+    expect(offered).toHaveLength(1)
+    expect(strings(offered[0]).join(" ")).toContain(PHOENIX.PHOENIX_OFFER_ENDS)
     const official = officialText(venue)
     expect(official).toContain(
       "Single-day Saturday ticket and per-section prices"
@@ -379,7 +392,7 @@ describe("Phoenix guide", () => {
   it("uses the official facts for the support race, the Open Test and the address", () => {
     const official = officialText(venue)
     expect(official).not.toContain("O'Reilly Series race")
-    expect(official.split("O'Reilly Auto Parts Series race").length).toBe(5)
+    expect(official.split("O'Reilly Auto Parts Series race").length).toBe(7)
     const days = blocks(venue).flatMap(block =>
       "days" in block ? block.days : []
     )
@@ -532,7 +545,7 @@ describe("Barber guide", () => {
     expect(offer).toContain("free general admission on Friday")
     expect(offer).toContain("20% off general admission on Saturday and Sunday")
     const official = officialText(venue)
-    expect(official.split(offer).length).toBe(3)
+    expect(official.split(offer).length).toBe(4)
     const answer = race.faq.find(
       item =>
         item.question ===
@@ -554,8 +567,17 @@ describe("Barber guide", () => {
     expect(race.fansSay.cards).toHaveLength(4)
     expect(race.fansSay.footer).toContain("reports from 4 fans")
     // Prices are not published, so no price is shown as one.
-    const priced = officialText(venue).match(/US\$\d+/g) ?? []
+    const priced = textOf(venue).match(/US\$\d+/g) ?? []
     expect(priced).toEqual([])
+    expect(venue.template!.priceCards.map(card => card.price)).toEqual([
+      null,
+      null
+    ])
+    expect(
+      venue.template!.priceCards.every(
+        card => card.blankReason === "checkout_only"
+      )
+    ).toBe(true)
   })
 })
 
@@ -654,5 +676,372 @@ describe("Long Beach guide", () => {
     expect(race.fansSay.footer).toContain("reports from 7 fans")
     expect(officialText(venue)).toContain("US$129")
     expect(officialText(venue)).toContain("US$59")
+  })
+})
+
+/** The on-sale tracker's row for a venue's race, by its circuit. */
+function trackerRow(venue: IndyCarVenue) {
+  const row = INDYCAR_2027_TRACKER.find(item => item.circuitSlug === venue.slug)
+  expect(row, venue.slug).toBeDefined()
+  return row!
+}
+
+/** Lowercased words of a text, without punctuation. */
+const words = (text: string) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9$]+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+
+const pairs = (text: string) => {
+  const list = words(text)
+  return list.slice(0, -1).map((word, index) => `${word} ${list[index + 1]}`)
+}
+
+/**
+ * How much of a template line is the guide's own wording: the share of its
+ * word pairs that the guide prints side by side.
+ */
+function ownWording(line: string, guide: string): number {
+  const known = new Set(pairs(guide))
+  const own = pairs(line)
+  return own.length === 0
+    ? 1
+    : own.filter(pair => known.has(pair)).length / own.length
+}
+
+/** A tile reads as its value and its meta together. */
+function tileText(tile: {
+  value: string | null
+  meta?: string | null
+}): string {
+  return `${tile.value ?? ""} ${tile.meta ?? ""}`.trim()
+}
+
+function cardText(card: IndyCarPriceCard): string {
+  return [
+    card.title,
+    card.summary,
+    ...card.includes.map(item => item.text),
+    card.foot
+  ]
+    .filter(Boolean)
+    .join(" ")
+}
+
+describe("batch A templates", () => {
+  const venues = BATCH_A_SLUGS.map(slug => getBuiltIndyCarVenue(slug)!)
+  const STREET_SLUGS = [ST_PETERSBURG_SLUG, ARLINGTON_SLUG, LONG_BEACH_SLUG]
+
+  it("give every venue the race data the database does not hold", () => {
+    for (const venue of venues) {
+      const race = venue.template!.race
+      expect(race.currency, venue.slug).toBe("USD")
+      // The 2027 distance and start time are not published for any of them.
+      expect(race.laps, venue.slug).toBeNull()
+      expect(race.distanceKm, venue.slug).toBeNull()
+      expect(race.startTime, venue.slug).toBeNull()
+      expect(race.scheduleProvisional, venue.slug).toBe(true)
+      // The lowest price is the on-sale tracker's, never a figure of our own.
+      const row = trackerRow(venue)
+      expect(race.lowestPrice.amount, venue.slug).toBe(row.lowestPrice)
+      expect(race.lowestPrice.currency, venue.slug).toBe("USD")
+      expect(race.lowestPrice.blankReason, venue.slug).toBe(
+        row.priceBlankReason ?? null
+      )
+      expect(row.status, venue.slug).toBe("on_sale")
+    }
+  })
+
+  it("show eight tiles, each labelled once, and mark the gaps as pending", () => {
+    for (const venue of venues) {
+      const template = venue.template!
+      expect(template.tiles, venue.slug).toHaveLength(8)
+      const labels = template.tiles.map(tile => tile.label)
+      expect(new Set(labels).size, venue.slug).toBe(8)
+      const rows = venue.racePage!.atAGlance.rows.map(row => row.label)
+      // A tile stands in for a row it repeats, so that row is not listed twice.
+      for (const label of template.tileRowLabels) {
+        expect(rows, `${venue.slug}: ${label}`).toContain(label)
+      }
+      const pending = template.tiles.filter(
+        tile => tile.value === null || tile.state === "pending"
+      )
+      expect(pending.length, venue.slug).toBeGreaterThan(0)
+      for (const tile of pending) {
+        expect(tileText(tile), `${venue.slug}: ${tile.label}`).toMatch(
+          /Not (?:announced|listed) yet/
+        )
+      }
+      // Nothing the tiles say is a fan's price or an invented figure.
+      for (const tile of template.tiles) {
+        expect(tile.value, `${venue.slug}: ${tile.label}`).not.toMatch(/\$$/)
+      }
+    }
+  })
+
+  it("quote the tiles, captions and cards from the guide's own lines", () => {
+    for (const venue of venues) {
+      const template = venue.template!
+      const guide = officialText(venue)
+      const rowText = (label: string) =>
+        venue.racePage!.atAGlance.rows.find(row => row.label === label)?.text ??
+        ""
+      const raceDay = template.tiles.find(tile => tile.label === "Race day")!
+      expect(raceDay.value).toBe(rowText("Race day"))
+      expect(raceDay.meta).toBe(`Race start: ${rowText("Race start")}`)
+      // The weekend tile says how the weekend runs.
+      expect(
+        template.tiles.find(tile => tile.label === "Race weekend")!.meta
+      ).toMatch(/^(Friday to Sunday|A NASCAR weekend)$/)
+      const weekend = template.tiles.find(
+        tile => tile.label === "Race weekend"
+      )!.value
+      // "March 5–7, 2027": the race weekend, written month first.
+      expect(weekend, venue.slug).toMatch(/^[A-Z][a-z]+ \d{1,2}–\d{1,2}, 2027$/)
+      expect(template.heroDateText, venue.slug).toBe(weekend)
+      expect(template.placeText, venue.slug).toMatch(/, USA$/)
+      // Every priced card is a price the guide already prints.
+      for (const card of template.priceCards) {
+        if (card.price === null) {
+          expect(card.blankReason, card.title).not.toBeNull()
+          expect(guide, `${venue.slug}: ${card.title}`).toMatch(
+            /Not listed yet|Prices: Not listed yet/
+          )
+        } else {
+          expect(guide, `${venue.slug}: ${card.title}`).toContain(
+            `US$${card.price}`
+          )
+          expect(card.blankReason ?? null, card.title).toBeNull()
+        }
+      }
+      expect(
+        template.priceCards.some(card => card.featured),
+        venue.slug
+      ).toBe(true)
+      expect(template.sellerCta).toMatch(/^Buy from the /)
+
+      // The template adds layout, not prose: every line it shows is the
+      // guide's own wording, or made of it.
+      const lines = [
+        ...template.tiles.flatMap(tile => [tile.value ?? "", tile.meta ?? ""]),
+        ...template.priceCards.flatMap(card => [
+          card.title,
+          card.summary ?? "",
+          ...card.includes.map(item => item.text),
+          card.foot ?? ""
+        ]),
+        ...template.stayAreas.flatMap(area => [area.name, area.note ?? ""]),
+        ...template.airports.flatMap(airport => [
+          airport.name,
+          ...airport.notes
+        ]),
+        ...(template.seating
+          ? [
+              template.seating.mapNote,
+              template.seating.callout ?? "",
+              template.seating.tableTitle ?? "",
+              ...template.seating.zones.flatMap(zone => [
+                zone.label,
+                zone.note ?? ""
+              ])
+            ]
+          : []),
+        ...template.travelModes.flatMap(mode => [mode.intro ?? ""]),
+        template.sellerCta
+      ].filter(text => text.trim().length > 0)
+      for (const line of lines) {
+        const label = `${venue.slug}: ${line}`
+        if (line.length < 20) {
+          // A short label is a name the guide uses.
+          expect(
+            guide.toLowerCase().includes(line.toLowerCase()) ||
+              guide.toLowerCase().includes(`${line.toLowerCase()}es`) ||
+              guide.toLowerCase().includes(`${line.toLowerCase()}s`),
+            label
+          ).toBe(true)
+        } else {
+          expect(ownWording(line, guide), label).toBeGreaterThanOrEqual(0.5)
+        }
+      }
+      // A tile stands in for a row, under a label the guide uses.
+      const templateLabels = [
+        "Race day",
+        "Race weekend",
+        "Track",
+        "Laps and distance",
+        "Nearest airport",
+        "Tickets from",
+        "Children"
+      ]
+      const rows = [
+        ...venue.racePage!.atAGlance.rows,
+        ...venue.circuitGuide!.atAGlance.rows
+      ].map(row => row.label)
+      for (const tile of template.tiles) {
+        expect(
+          rows.includes(tile.label) || templateLabels.includes(tile.label),
+          `${venue.slug}: ${tile.label}`
+        ).toBe(true)
+      }
+    }
+  })
+
+  it("keep fan-quoted prices out of the tiles and cards", () => {
+    for (const venue of venues) {
+      const shown = strings(venue.template).join("\n")
+      // Every dollar figure is written with its currency, as the organiser does.
+      expect(shown.replace(/US\$/g, ""), venue.slug).not.toContain("$")
+      // Prices fans mentioned stay in the fan blocks.
+      for (const priced of ["$125", "90 bucks"]) {
+        expect(shown, `${venue.slug}: ${priced}`).not.toContain(priced)
+      }
+      if (venue.slug === PHOENIX_SLUG) {
+        expect(shown).not.toContain("$50")
+        expect(shown).not.toContain("$135")
+      }
+    }
+  })
+
+  it("place every named stand in a zone the venue itself names", () => {
+    for (const venue of venues) {
+      const seating = venue.template!.seating
+      if (!seating) continue
+      const zones = seating.zones.map(zone => zone.id)
+      expect(new Set(zones).size, venue.slug).toBe(zones.length)
+      expect(seating.pick, venue.slug).toBe("zone")
+      expect(seating.stands.length, venue.slug).toBeGreaterThan(0)
+      // The table is not called "Race Day" when the stands are not sold by day.
+      expect(seating.tableTitle, venue.slug).toBeTruthy()
+      for (const stand of seating.stands) {
+        expect(
+          stand.positionConfidence === "unmapped",
+          `${venue.slug}: ${stand.name}`
+        ).toBe(stand.zoneId === null)
+        if (stand.zoneId) {
+          expect(zones, `${venue.slug}: ${stand.name}`).toContain(stand.zoneId)
+          expect(stand.positionConfidence).toBe("official")
+        }
+        for (const price of stand.prices) {
+          expect(price.low, stand.name).toBeLessThanOrEqual(price.high!)
+          expect(officialText(venue), `${venue.slug}: ${stand.name}`).toContain(
+            price.text.replace(/^.*?: US\$/, "US$").split(" ")[0]
+          )
+        }
+      }
+    }
+  })
+
+  it("price each Long Beach stand only with figures its ticket row prints", () => {
+    const venue = getBuiltIndyCarVenue(LONG_BEACH_SLUG)!
+    const rows = blocks(venue)
+      .flatMap(block => ("table" in block ? block.table.rows : []))
+      .filter(row => row.includes("Reserved seats"))
+    expect(rows.length).toBeGreaterThan(0)
+    const figures = (text: string) => text.match(/US\$\d+/g) ?? []
+    for (const stand of venue.template!.seating!.stands) {
+      const number = stand.name.split(" ").at(-1)!
+      const own = rows.filter(row =>
+        new RegExp(`(?:^|[^\\d])${number}(?!\\d)`).test(row[2])
+      )
+      expect(own.length, stand.name).toBeGreaterThan(0)
+      const printed = new Set(own.flatMap(row => figures(row.join(" "))))
+      for (const figure of figures(stand.prices[0].text)) {
+        expect(printed.has(figure), `${stand.name}: ${figure}`).toBe(true)
+      }
+      // Adult prices only set the range; juniors are named in the text.
+      const adult = stand.prices[0]
+      expect(printed.has(`US$${adult.low}`), stand.name).toBe(true)
+      expect(printed.has(`US$${adult.high}`), stand.name).toBe(true)
+    }
+  })
+
+  it("name only stands the guide names", () => {
+    for (const venue of venues) {
+      const seating = venue.template!.seating
+      if (!seating) continue
+      const whereToSit = strings(venue.racePage!.whereToSit)
+        .join(" ")
+        .toLowerCase()
+      for (const stand of seating.stands) {
+        for (const word of words(stand.name)) {
+          expect(
+            whereToSit.includes(word) ||
+              whereToSit.includes(`${word}s`) ||
+              /^\d+a?$/.test(word),
+            `${venue.slug}: ${stand.name} (${word})`
+          ).toBe(true)
+        }
+      }
+    }
+  })
+
+  it("have no seating picker where the organiser has placed no stand", () => {
+    expect(getBuiltIndyCarVenue(PHOENIX_SLUG)!.template!.seating).toBeNull()
+    expect(getBuiltIndyCarVenue(BARBER_SLUG)!.template!.seating).toBeNull()
+    for (const slug of [ST_PETERSBURG_SLUG, ARLINGTON_SLUG, LONG_BEACH_SLUG]) {
+      expect(getBuiltIndyCarVenue(slug)!.template!.seating, slug).not.toBeNull()
+    }
+  })
+
+  it("draw travel cards from the guide and hold photo and map places", () => {
+    for (const venue of venues) {
+      const template = venue.template!
+      const ids = template.travelModes.map(mode => mode.id)
+      expect(new Set(ids).size, venue.slug).toBe(ids.length)
+      for (const mode of template.travelModes) {
+        expect(
+          mode.items.length,
+          `${venue.slug}: ${mode.title}`
+        ).toBeGreaterThan(0)
+        // Every card item is a line of the circuit guide.
+        for (const item of mode.items) {
+          const text =
+            typeof item === "string" ? item : `${item.lead} ${item.text}`
+          expect(JSON.stringify(venue.circuitGuide), text).toContain(
+            typeof item === "string" ? item : item.lead
+          )
+        }
+      }
+      for (const airport of template.airports) {
+        expect(airport.code).toMatch(/^[A-Z]{3}$/)
+        expect(
+          JSON.stringify(venue.circuitGuide),
+          `${venue.slug}: ${airport.code}`
+        ).toContain(`(${airport.code})`)
+      }
+      // Distances the guide writes with a decimal under 5 miles are kept in
+      // the guide's words, not re-converted.
+      for (const area of template.stayAreas) {
+        if (area.distanceKm !== null) {
+          expect(
+            JSON.stringify(venue.circuitGuide),
+            `${venue.slug}: ${area.name}`
+          ).toContain(`about ${area.distanceKm.toFixed(1)} km`)
+        }
+      }
+      // No batch A photograph or map is cleared yet.
+      expect(venue.photos, venue.slug).toEqual([])
+      expect(template.mapKey, venue.slug).toEqual([])
+    }
+  })
+
+  it("call the three street circuits street circuits, in the hero and on the page", () => {
+    for (const venue of venues) {
+      const type = circuitTypeForSlug(venue.slug)
+      expect(type === "street", venue.slug).toBe(
+        STREET_SLUGS.includes(venue.slug)
+      )
+      const track = venue.template!.tiles.find(tile => tile.label === "Track")!
+      expect(track.value, venue.slug).toMatch(
+        type === "street"
+          ? /^Temporary street circuit, /
+          : type === "oval"
+            ? / oval$/
+            : /^Road course, /
+      )
+    }
   })
 })

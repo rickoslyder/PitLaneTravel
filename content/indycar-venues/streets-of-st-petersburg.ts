@@ -1,8 +1,14 @@
+import { factText, paragraphsOf, travelMode } from "./template-data"
 import type {
+  IndyCarCircuitGuide,
+  IndyCarContentSection,
   IndyCarFanBlock,
   IndyCarLink,
   IndyCarRacePage,
   IndyCarSourceLink,
+  IndyCarStandRow,
+  IndyCarTemplate,
+  IndyCarTravelMode,
   IndyCarVenue
 } from "./types"
 
@@ -628,6 +634,507 @@ const RACE_PAGE: IndyCarRacePage = {
   }
 }
 
+const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
+  atAGlance: {
+    rows: [
+      { label: "Circuit", text: "Streets of St. Petersburg" },
+      {
+        label: "Where",
+        text: "Downtown St. Petersburg, Florida, USA",
+        wide: true
+      },
+      {
+        label: "Type",
+        text: "Temporary street circuit, including a stretch of Albert Whitted Airport runway",
+        wide: true
+      },
+      {
+        label: "Length",
+        text: "2.9 km (1.8 miles)",
+        sourceUrl: INDYCAR_EVENT_2026
+      },
+      {
+        label: "Turns",
+        text: "14 (five left, nine right)",
+        sourceUrl: INDYCAR_EVENT_2026
+      },
+      {
+        label: "Race in 2027",
+        text: RACE_IN_2027,
+        wide: true,
+        sourceUrl: INDYCAR_EVENT
+      },
+      {
+        label: "Nearest airports",
+        text: "Tampa International Airport (TPA), about 35.6 km (22 miles). St. Pete–Clearwater International Airport (PIE), about 21.5 km (13 miles).",
+        wide: true
+      },
+      {
+        label: "Public transport",
+        text: "SunRunner bus, with stops at Gate 1 and near Gate 5",
+        wide: true,
+        sourceUrl: TRAVEL_OPTIONS
+      }
+    ]
+  },
+  trackFacts: {
+    key: "track-facts",
+    title: "Track facts",
+    sourceUrl: INDYCAR_EVENT_2026,
+    blocks: [
+      {
+        list: {
+          items: [
+            {
+              lead: "Length:",
+              text: "2.9 km (1.8 miles), as published by IndyCar."
+            },
+            { lead: "Turns:", text: "14, five left and nine right." },
+            {
+              lead: "Layout:",
+              text: "a long front straight, then a tight right at Turn 1 and a quick left at Turn 2, where IndyCar says many drivers have run into trouble. Two other long straights give overtaking chances."
+            },
+            {
+              lead: "Setting:",
+              text: "the streets of downtown St. Petersburg and a section of Albert Whitted Airport runway."
+            },
+            {
+              lead: "Race distance:",
+              text: "not announced for 2027. The 2026 race was 100 laps, about 290 km (180 miles)."
+            },
+            { lead: "Lap record:", text: "Not listed yet." }
+          ]
+        }
+      }
+    ]
+  },
+  gettingThere: {
+    key: "getting-there",
+    title: "Getting there",
+    sourceUrl: TRAVEL_OPTIONS,
+    blocks: [
+      {
+        paragraphs: [
+          "The circuit is at 1st Street S and 5th Avenue S, in downtown St. Petersburg."
+        ]
+      },
+      {
+        list: {
+          title: "Airports",
+          items: [
+            {
+              lead: "Tampa International Airport (TPA):",
+              text: "about 35.6 km (22 miles), about 31 minutes by road. Car hire, taxi or rideshare."
+            },
+            {
+              lead: "St. Pete–Clearwater International Airport (PIE):",
+              text: "about 21.5 km (13 miles), about 21 minutes by road. Car hire, taxi or rideshare."
+            },
+            "These are map figures in normal traffic, not official figures. Race-day traffic will be slower."
+          ]
+        }
+      },
+      {
+        list: {
+          title: "Car",
+          items: [
+            "From Tampa and Clearwater, take I-275 south to I-175 east. Leave at exit 22 and keep left onto 5th Avenue S.",
+            "From the south, take I-275 north over the Sunshine Skyway Bridge to I-175 east."
+          ]
+        }
+      },
+      {
+        list: {
+          title: "Bus and trolley",
+          items: [
+            {
+              lead: "SunRunner",
+              text: "(PSTA bus rapid transit) is the official transport. It stops at Gate 1 (1st Avenue N and 1st Street S) and at the 6th Avenue S station near Gate 5, with service until midnight."
+            },
+            "The Looper trolley is free and runs through the weekend.",
+            "In 2026 you could buy a four-person Group Pass for US$3 in the Flamingo Fares app, with a promo code valid only on race weekend. Whether it returns in 2027: Not listed yet."
+          ]
+        }
+      },
+      {
+        list: {
+          title: "Gates",
+          items: [
+            { lead: "Gate 1:", text: "1st Avenue S and 1st Street S." },
+            {
+              lead: "Gate 5:",
+              text: "5th Avenue S and 2nd Street N. Will Call is at the Gate 5 booth."
+            },
+            { lead: "Gate 6:", text: "the 24-hour credential gate." },
+            "All gates are accessible. A hand stamp and your digital ticket allow re-entry."
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          '2026 prices are shown for reference. The 2027 prices are not published yet. For 2027 the organiser says only that city garages "will be available".'
+        ]
+      },
+      {
+        list: {
+          title: "Parking",
+          items: [
+            "Tropicana Field lots 6 and 7: US$30 a day in 2026, cashless, with a free shuttle. The 2026 shuttle ran 06:30–19:00 on Friday and 06:30–21:00 on Saturday. Sunday hours: Not listed yet.",
+            "City garages: US$25 a day in 2026, including the Central Garage at 1398 1st Avenue N.",
+            "Motorcycle parking: US$10 in 2026.",
+            "Accessible parking: the USF garage for Gate 5, and the SouthCore garage for Gate 1."
+          ]
+        }
+      }
+    ]
+  },
+  gettingAround: {
+    key: "getting-around",
+    title: "Getting around on race weekend",
+    blocks: [
+      {
+        list: {
+          items: [
+            {
+              lead: "SunRunner and the Looper trolley",
+              text: "are the organiser's official ways to reach the gates. See above."
+            },
+            {
+              lead: "Walking:",
+              text: "ground-level track crossings open at set times. Otherwise use the walkover bridges."
+            },
+            { lead: "Gate times for 2027:", text: "Not listed yet." }
+          ]
+        }
+      }
+    ]
+  },
+  whereToStay: {
+    key: "where-to-stay",
+    title: "Where to stay",
+    blocks: [
+      {
+        paragraphs: [
+          "Pick an area, then check how you'll get to the gates. Distances are by road, from a map."
+        ]
+      },
+      {
+        list: {
+          items: [
+            {
+              lead: "Downtown St. Petersburg:",
+              text: "the circuit is in downtown, about 1.0 km (0.6 miles) away, around Albert Whitted Park. The free Looper trolley links downtown hotels."
+            },
+            {
+              lead: "St. Pete Beach:",
+              text: "about 17.0 km (11 miles), about 18 minutes by car. How to get to the gates from here: Not listed yet."
+            }
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          "Hotel names, rates and availability: not listed in this guide. The organiser points fans to Visit St. Pete/Clearwater and Discover Downtown for hotels and restaurants."
+        ]
+      }
+    ]
+  },
+  whereToSit: {
+    key: "where-to-sit",
+    title: "Where to sit",
+    blocks: [
+      {
+        paragraphs: [
+          "Grandstands and viewing areas are on the race page above."
+        ]
+      }
+    ]
+  },
+  faq: [
+    {
+      question: "How do I get to the circuit?",
+      answer:
+        "Take the SunRunner bus to Gate 1 or the 6th Avenue S station near Gate 5, or the free Looper trolley. Service runs until midnight."
+    },
+    {
+      question: "How far is Tampa airport?",
+      answer:
+        "About 35.6 km (22 miles), about 31 minutes by road in normal traffic."
+    },
+    {
+      question: "Where do I park?",
+      answer:
+        "City garages will be available in 2027. In 2026 they were US$25 a day. Tropicana Field lots 6 and 7 were US$30 a day with a free shuttle. The 2027 prices are not published yet."
+    },
+    { question: "Which gate is Will Call?", answer: "The Gate 5 booth." },
+    {
+      question: "Can I cross the track?",
+      answer:
+        "At ground-level crossings when they are open, which is at set times. Otherwise use the walkover bridges."
+    },
+    {
+      question: "How long is the track?",
+      answer: "2.9 km (1.8 miles), with 14 turns."
+    }
+  ],
+  sources: {
+    intro: "Official pages, checked December 7, 2026.",
+    items: [
+      {
+        publisher: "Grand Prix of St. Petersburg",
+        text: [
+          source("travel options", TRAVEL_OPTIONS),
+          ", ",
+          source("A–Z info guide", A_Z_GUIDE),
+          ", ",
+          source("know before you go (2026 edition)", KNOW_BEFORE_YOU_GO_2026)
+        ]
+      },
+      {
+        publisher: "IndyCar",
+        text: [
+          source("St. Petersburg 2026 event page", INDYCAR_EVENT_2026),
+          ", the source for the track length, turns and layout"
+        ]
+      }
+    ],
+    notes: ["Distances by road are map figures, not official figures."]
+  }
+}
+
+const RACE_START = `Race start: ${factText(RACE_PAGE.atAGlance, "Race start")}`
+
+/** Grandstands as the organiser's seating guide places them. No stand has its own price yet. */
+const STAND_ZONE: Record<string, string> = {
+  "Pit Lane Grandstand 3": "pit-lane",
+  "Pit Lane Grandstand 4": "pit-lane",
+  "Pit Lane Grandstand 5": "pit-lane",
+  "Pit Lane Grandstand 6": "pit-lane",
+  "Pit Lane Grandstand 7": "pit-lane",
+  "Turn 1 grandstand": "t1",
+  "Turn 10 grandstand": "t10"
+}
+
+const STANDS: IndyCarStandRow[] = Object.keys(STAND_ZONE).map(name => ({
+  name,
+  zoneId: STAND_ZONE[name],
+  positionConfidence: "official",
+  status: "on_sale",
+  prices: [],
+  cover: null
+}))
+
+const listTitled = (section: IndyCarContentSection, title: string) =>
+  section.blocks.flatMap(block =>
+    "list" in block && block.list.title === title ? block.list.items : []
+  )
+
+/** The Parking card opens with the guide's line about last year's prices. */
+const PARKING_CARD: IndyCarTravelMode = {
+  id: "parking",
+  icon: "parking",
+  title: "Parking",
+  intro: String(paragraphsOf(CIRCUIT_GUIDE.gettingThere)[1]),
+  items: listTitled(CIRCUIT_GUIDE.gettingThere, "Parking"),
+  sourceUrl: CIRCUIT_GUIDE.gettingThere.sourceUrl
+}
+
+const TEMPLATE: IndyCarTemplate = {
+  race: {
+    currency: "USD",
+    laps: null,
+    distanceKm: null,
+    startTime: null,
+    scheduleProvisional: true,
+    lowestPrice: { amount: 95, currency: "USD", blankReason: null }
+  },
+  heroDateText: "March 5–7, 2027",
+  placeText: factText(CIRCUIT_GUIDE.atAGlance, "Where"),
+  tiles: [
+    {
+      icon: "calendar",
+      label: "Race day",
+      value: factText(RACE_PAGE.atAGlance, "Race day"),
+      meta: RACE_START
+    },
+    {
+      icon: "calendar",
+      label: "Race weekend",
+      value: "March 5–7, 2027",
+      meta: "Friday to Sunday"
+    },
+    {
+      icon: "gauge",
+      label: "Track",
+      value: `Temporary street circuit, ${factText(CIRCUIT_GUIDE.atAGlance, "Length")}`,
+      meta: factText(CIRCUIT_GUIDE.atAGlance, "Turns")
+    },
+    {
+      icon: "flag",
+      label: "Laps and distance",
+      value: factText(RACE_PAGE.atAGlance, "Distance"),
+      state: "pending"
+    },
+    {
+      icon: "plane",
+      label: "Nearest airport",
+      value: "St. Pete–Clearwater International Airport (PIE)",
+      meta: "About 21.5 km (13 miles), about 21 minutes by road"
+    },
+    {
+      icon: "ticket",
+      label: "Tickets from",
+      value: "US$95 general admission",
+      meta: factText(RACE_PAGE.atAGlance, "Three-day tickets")
+    },
+    {
+      icon: "ticket",
+      label: "Single-day tickets",
+      value: "Not listed yet",
+      state: "pending"
+    },
+    {
+      icon: "ticket",
+      label: "Paddock",
+      value: factText(RACE_PAGE.atAGlance, "Paddock")
+    }
+  ],
+  tileRowLabels: [
+    "Race weekend",
+    "Race day",
+    "Race start",
+    "Distance",
+    "Three-day tickets",
+    "Single-day tickets",
+    "Paddock"
+  ],
+  trackCaption: factText(CIRCUIT_GUIDE.atAGlance, "Length"),
+  priceCards: [
+    {
+      title: "Three-day grandstand ticket",
+      price: 150,
+      from: true,
+      unit: "adult, three days",
+      summary: "The organiser lists three price tiers.",
+      includes: [
+        {
+          included: true,
+          text: "A grandstand ticket includes a reserved seat on Saturday and Sunday."
+        },
+        {
+          included: true,
+          text: "On Friday, grandstands are first come, first served for everyone."
+        },
+        { included: true, text: "Taxes and fees included." }
+      ],
+      foot: "Three-day grandstand tickets are US$150 to US$185 for adults. Junior (12 and under) prices are lower.",
+      footLink: { text: "Compare the grandstands", sectionKey: "where-to-sit" },
+      featured: true
+    },
+    {
+      title: "Three-day general admission",
+      price: 95,
+      unit: "adult, three days",
+      includes: [
+        { included: true, text: "Junior (12 and under) US$85." },
+        { included: true, text: "Taxes and fees included." }
+      ],
+      foot: "The paddock is open to all fans on Green Flag Friday."
+    },
+    {
+      title: "Paddock pass",
+      price: 55,
+      from: true,
+      unit: "single day",
+      summary:
+        "Firestone INDYCAR Paddock, two days: US$85. Pit and Firestone INDYCAR Paddock, three days: US$170.",
+      includes: [
+        {
+          included: false,
+          text: "Ages 18 and over. Only with a three-day grandstand ticket."
+        }
+      ]
+    },
+    {
+      title: "Single-day ticket",
+      price: null,
+      blankReason: "not_on_sale",
+      summary: "Not listed yet. Only three-day tickets are on the ticket page.",
+      includes: []
+    }
+  ],
+  sellerCta: "Buy from the organiser",
+  seating: {
+    pick: "zone",
+    zones: [
+      {
+        id: "pit-lane",
+        label: "Pit lane, front stretch",
+        note: "Grandstand 3 is at the pit entrance, Grandstand 4 is at the start/finish line and Grandstand 7 is at the pit exit."
+      },
+      {
+        id: "t1",
+        label: "Turn 1",
+        note: "The organiser says this is where the most passing happens."
+      },
+      {
+        id: "t10",
+        label: "Turn 10",
+        note: "It overlooks the Bayshore Drive braking zone."
+      }
+    ],
+    stands: STANDS,
+    mapNote:
+      "This comes from the organiser's seating guide. The guide may not yet reflect 2027, so check it again before you buy.",
+    callout:
+      "A grandstand ticket includes a reserved seat on Saturday and Sunday. On Friday, grandstands are first come, first served for everyone.",
+    tableTitle: "Grandstands"
+  },
+  mapKey: [],
+  airports: [
+    {
+      code: "PIE",
+      name: "St. Pete–Clearwater International Airport",
+      distanceKm: 21.5,
+      notes: ["About 21 minutes by road. Car hire, taxi or rideshare."]
+    },
+    {
+      code: "TPA",
+      name: "Tampa International Airport",
+      distanceKm: 35.6,
+      notes: ["About 31 minutes by road. Car hire, taxi or rideshare."]
+    }
+  ],
+  stayAreas: [
+    {
+      name: "Downtown St. Petersburg",
+      distanceKm: null,
+      note: "The circuit is in downtown, about 1.0 km (0.6 miles) away, around Albert Whitted Park. The free Looper trolley links downtown hotels."
+    },
+    {
+      name: "St. Pete Beach",
+      distanceKm: 17,
+      note: "About 18 minutes by car. How to get to the gates from here: Not listed yet."
+    }
+  ],
+  travelModes: [
+    travelMode(CIRCUIT_GUIDE.gettingThere, "car", "Car"),
+    travelMode(CIRCUIT_GUIDE.gettingThere, "bus", "Bus and trolley"),
+    PARKING_CARD,
+    travelMode(CIRCUIT_GUIDE.gettingThere, "ticket", "Gates"),
+    {
+      id: "race-weekend",
+      icon: "bus",
+      title: CIRCUIT_GUIDE.gettingAround.title,
+      items: CIRCUIT_GUIDE.gettingAround.blocks.flatMap(block =>
+        "list" in block ? block.list.items : []
+      ),
+      sourceUrl: CIRCUIT_GUIDE.gettingAround.sourceUrl
+    }
+  ],
+  travelNotes: [...paragraphsOf(CIRCUIT_GUIDE.whereToStay)]
+}
+
 export const STREETS_OF_ST_PETERSBURG: IndyCarVenue = {
   slug: "streets-of-st-petersburg",
   name: "Streets of St. Petersburg",
@@ -636,272 +1143,7 @@ export const STREETS_OF_ST_PETERSBURG: IndyCarVenue = {
   weekend: { start: "2027-03-05", end: "2027-03-07" },
   raceDays: ["2027-03-07"],
   racePage: RACE_PAGE,
-  circuitGuide: {
-    atAGlance: {
-      rows: [
-        { label: "Circuit", text: "Streets of St. Petersburg" },
-        {
-          label: "Where",
-          text: "Downtown St. Petersburg, Florida, USA",
-          wide: true
-        },
-        {
-          label: "Type",
-          text: "Temporary street circuit, including a stretch of Albert Whitted Airport runway",
-          wide: true
-        },
-        {
-          label: "Length",
-          text: "2.9 km (1.8 miles)",
-          sourceUrl: INDYCAR_EVENT_2026
-        },
-        {
-          label: "Turns",
-          text: "14 (five left, nine right)",
-          sourceUrl: INDYCAR_EVENT_2026
-        },
-        {
-          label: "Race in 2027",
-          text: RACE_IN_2027,
-          wide: true,
-          sourceUrl: INDYCAR_EVENT
-        },
-        {
-          label: "Nearest airports",
-          text: "Tampa International Airport (TPA), about 35.6 km (22 miles). St. Pete–Clearwater International Airport (PIE), about 21.5 km (13 miles).",
-          wide: true
-        },
-        {
-          label: "Public transport",
-          text: "SunRunner bus, with stops at Gate 1 and near Gate 5",
-          wide: true,
-          sourceUrl: TRAVEL_OPTIONS
-        }
-      ]
-    },
-    trackFacts: {
-      key: "track-facts",
-      title: "Track facts",
-      sourceUrl: INDYCAR_EVENT_2026,
-      blocks: [
-        {
-          list: {
-            items: [
-              {
-                lead: "Length:",
-                text: "2.9 km (1.8 miles), as published by IndyCar."
-              },
-              { lead: "Turns:", text: "14, five left and nine right." },
-              {
-                lead: "Layout:",
-                text: "a long front straight, then a tight right at Turn 1 and a quick left at Turn 2, where IndyCar says many drivers have run into trouble. Two other long straights give overtaking chances."
-              },
-              {
-                lead: "Setting:",
-                text: "the streets of downtown St. Petersburg and a section of Albert Whitted Airport runway."
-              },
-              {
-                lead: "Race distance:",
-                text: "not announced for 2027. The 2026 race was 100 laps, about 290 km (180 miles)."
-              },
-              { lead: "Lap record:", text: "Not listed yet." }
-            ]
-          }
-        }
-      ]
-    },
-    gettingThere: {
-      key: "getting-there",
-      title: "Getting there",
-      sourceUrl: TRAVEL_OPTIONS,
-      blocks: [
-        {
-          paragraphs: [
-            "The circuit is at 1st Street S and 5th Avenue S, in downtown St. Petersburg."
-          ]
-        },
-        {
-          list: {
-            title: "Airports",
-            items: [
-              {
-                lead: "Tampa International Airport (TPA):",
-                text: "about 35.6 km (22 miles), about 31 minutes by road. Car hire, taxi or rideshare."
-              },
-              {
-                lead: "St. Pete–Clearwater International Airport (PIE):",
-                text: "about 21.5 km (13 miles), about 21 minutes by road. Car hire, taxi or rideshare."
-              },
-              "These are map figures in normal traffic, not official figures. Race-day traffic will be slower."
-            ]
-          }
-        },
-        {
-          list: {
-            title: "Car",
-            items: [
-              "From Tampa and Clearwater, take I-275 south to I-175 east. Leave at exit 22 and keep left onto 5th Avenue S.",
-              "From the south, take I-275 north over the Sunshine Skyway Bridge to I-175 east."
-            ]
-          }
-        },
-        {
-          list: {
-            title: "Bus and trolley",
-            items: [
-              {
-                lead: "SunRunner",
-                text: "(PSTA bus rapid transit) is the official transport. It stops at Gate 1 (1st Avenue N and 1st Street S) and at the 6th Avenue S station near Gate 5, with service until midnight."
-              },
-              "The Looper trolley is free and runs through the weekend.",
-              "In 2026 you could buy a four-person Group Pass for US$3 in the Flamingo Fares app, with a promo code valid only on race weekend. Whether it returns in 2027: Not listed yet."
-            ]
-          }
-        },
-        {
-          list: {
-            title: "Gates",
-            items: [
-              { lead: "Gate 1:", text: "1st Avenue S and 1st Street S." },
-              {
-                lead: "Gate 5:",
-                text: "5th Avenue S and 2nd Street N. Will Call is at the Gate 5 booth."
-              },
-              { lead: "Gate 6:", text: "the 24-hour credential gate." },
-              "All gates are accessible. A hand stamp and your digital ticket allow re-entry."
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            '2026 prices are shown for reference. The 2027 prices are not published yet. For 2027 the organiser says only that city garages "will be available".'
-          ]
-        },
-        {
-          list: {
-            title: "Parking",
-            items: [
-              "Tropicana Field lots 6 and 7: US$30 a day in 2026, cashless, with a free shuttle. The 2026 shuttle ran 06:30–19:00 on Friday and 06:30–21:00 on Saturday. Sunday hours: Not listed yet.",
-              "City garages: US$25 a day in 2026, including the Central Garage at 1398 1st Avenue N.",
-              "Motorcycle parking: US$10 in 2026.",
-              "Accessible parking: the USF garage for Gate 5, and the SouthCore garage for Gate 1."
-            ]
-          }
-        }
-      ]
-    },
-    gettingAround: {
-      key: "getting-around",
-      title: "Getting around on race weekend",
-      blocks: [
-        {
-          list: {
-            items: [
-              {
-                lead: "SunRunner and the Looper trolley",
-                text: "are the organiser's official ways to reach the gates. See above."
-              },
-              {
-                lead: "Walking:",
-                text: "ground-level track crossings open at set times. Otherwise use the walkover bridges."
-              },
-              { lead: "Gate times for 2027:", text: "Not listed yet." }
-            ]
-          }
-        }
-      ]
-    },
-    whereToStay: {
-      key: "where-to-stay",
-      title: "Where to stay",
-      blocks: [
-        {
-          paragraphs: [
-            "Pick an area, then check how you'll get to the gates. Distances are by road, from a map."
-          ]
-        },
-        {
-          list: {
-            items: [
-              {
-                lead: "Downtown St. Petersburg:",
-                text: "the circuit is in downtown, about 1.0 km (0.6 miles) away, around Albert Whitted Park. The free Looper trolley links downtown hotels."
-              },
-              {
-                lead: "St. Pete Beach:",
-                text: "about 17.0 km (11 miles), about 18 minutes by car. How to get to the gates from here: Not listed yet."
-              }
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            "Hotel names, rates and availability: not listed in this guide. The organiser points fans to Visit St. Pete/Clearwater and Discover Downtown for hotels and restaurants."
-          ]
-        }
-      ]
-    },
-    whereToSit: {
-      key: "where-to-sit",
-      title: "Where to sit",
-      blocks: [
-        {
-          paragraphs: [
-            "Grandstands and viewing areas are on the race page above."
-          ]
-        }
-      ]
-    },
-    faq: [
-      {
-        question: "How do I get to the circuit?",
-        answer:
-          "Take the SunRunner bus to Gate 1 or the 6th Avenue S station near Gate 5, or the free Looper trolley. Service runs until midnight."
-      },
-      {
-        question: "How far is Tampa airport?",
-        answer:
-          "About 35.6 km (22 miles), about 31 minutes by road in normal traffic."
-      },
-      {
-        question: "Where do I park?",
-        answer:
-          "City garages will be available in 2027. In 2026 they were US$25 a day. Tropicana Field lots 6 and 7 were US$30 a day with a free shuttle. The 2027 prices are not published yet."
-      },
-      { question: "Which gate is Will Call?", answer: "The Gate 5 booth." },
-      {
-        question: "Can I cross the track?",
-        answer:
-          "At ground-level crossings when they are open, which is at set times. Otherwise use the walkover bridges."
-      },
-      {
-        question: "How long is the track?",
-        answer: "2.9 km (1.8 miles), with 14 turns."
-      }
-    ],
-    sources: {
-      intro: "Official pages, checked December 7, 2026.",
-      items: [
-        {
-          publisher: "Grand Prix of St. Petersburg",
-          text: [
-            source("travel options", TRAVEL_OPTIONS),
-            ", ",
-            source("A–Z info guide", A_Z_GUIDE),
-            ", ",
-            source("know before you go (2026 edition)", KNOW_BEFORE_YOU_GO_2026)
-          ]
-        },
-        {
-          publisher: "IndyCar",
-          text: [
-            source("St. Petersburg 2026 event page", INDYCAR_EVENT_2026),
-            ", the source for the track length, turns and layout"
-          ]
-        }
-      ],
-      notes: ["Distances by road are map figures, not official figures."]
-    }
-  },
+  circuitGuide: CIRCUIT_GUIDE,
+  template: TEMPLATE,
   photos: []
 }

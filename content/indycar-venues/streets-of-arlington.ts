@@ -1,8 +1,13 @@
+import { factText, paragraphsOf, priceRange, travelMode } from "./template-data"
 import type {
+  IndyCarCircuitGuide,
   IndyCarFanBlock,
   IndyCarLink,
+  IndyCarParagraph,
   IndyCarRacePage,
   IndyCarSourceLink,
+  IndyCarStandRow,
+  IndyCarTemplate,
   IndyCarVenue
 } from "./types"
 
@@ -540,6 +545,453 @@ const RACE_PAGE: IndyCarRacePage = {
   }
 }
 
+const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
+  atAGlance: {
+    rows: [
+      { label: "Circuit", text: "Streets of Arlington" },
+      { label: "Where", text: WHERE, wide: true, sourceUrl: INDYCAR_EVENT },
+      {
+        label: "Type",
+        text: "Temporary street circuit through the sports and entertainment district",
+        wide: true
+      },
+      {
+        label: "Length",
+        text: "4.4 km (2.73 miles)",
+        sourceUrl: INDYCAR_EVENT
+      },
+      { label: "Turns", text: "14", sourceUrl: INDYCAR_EVENT },
+      { label: "First race", text: "March 15, 2026", sourceUrl: RACE_REPORT },
+      {
+        label: "Race in 2027",
+        text: "IndyCar race at Arlington, March 19–21",
+        wide: true,
+        sourceUrl: INDYCAR_EVENT
+      },
+      {
+        label: "Parking",
+        text: "Digital pass, tied to grandstands, no in-and-out",
+        wide: true,
+        sourceUrl: PARKING_TICKETS
+      },
+      { label: "Nearest airports", text: "Not listed yet" }
+    ]
+  },
+  trackFacts: {
+    key: "track-facts",
+    title: "Track facts",
+    sourceUrl: INDYCAR_EVENT,
+    blocks: [
+      {
+        list: {
+          items: [
+            {
+              lead: "Length:",
+              text: "4.4 km (2.73 miles), as published by IndyCar."
+            },
+            { lead: "Turns:", text: "14." },
+            {
+              lead: "Layout:",
+              text: "a split pit lane, and a technical horseshoe section beside AT&T Stadium."
+            },
+            {
+              lead: "Setting:",
+              text: "a temporary street circuit through the city's sports and entertainment district."
+            },
+            {
+              lead: "Race distance:",
+              text: "not announced for 2027. The 2026 race was 70 laps."
+            },
+            { lead: "Lap record:", text: "Not listed yet." }
+          ]
+        }
+      }
+    ]
+  },
+  gettingThere: {
+    key: "getting-there",
+    title: "Getting there",
+    sourceUrl: PARKING,
+    blocks: [
+      {
+        list: {
+          title: "Parking",
+          items: [
+            "Parking is a digital pass in the ticketing app. Lots are tied to grandstands, and there is no in-and-out.",
+            "Prices: Friday US$40 and Saturday US$45. Sunday and weekend parking: Not listed yet.",
+            {
+              lead: "RV parking at AT&T Stadium:",
+              text: "US$300 for the weekend. Check-in is Friday at 08:00 and you leave by 17:00 on Monday, March 22. There are no hookups. There is a dump station. Spaces are about 6 × 12 m."
+            }
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          {
+            lead: "Rideshare",
+            text: "From the city's 2026 guide, so check it again for 2027:"
+          }
+        ]
+      },
+      {
+        list: {
+          items: [
+            {
+              lead: "Lot 15",
+              text: "at AT&T Stadium, from I-30 exit 27B (Center Street)."
+            },
+            { lead: "Lot D,", text: "Globe Life Field Car Park D." }
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          { lead: "Airports, train and bus:", text: "Not listed yet." }
+        ]
+      }
+    ]
+  },
+  gettingAround: {
+    key: "getting-around",
+    title: "Getting around on race weekend",
+    blocks: [
+      {
+        list: {
+          items: [
+            {
+              lead: "Arlington Trolley:",
+              text: "the city runs a trolley in the entertainment district. Its hotel programme gives hotel guests free trolley access."
+            },
+            { lead: "Rideshare lots:", text: "see above." },
+            {
+              lead: "Gate times and 2027 parking maps:",
+              text: "Not listed yet."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  whereToStay: {
+    key: "where-to-stay",
+    title: "Where to stay",
+    sourceUrl: CVB_HOTELS,
+    blocks: [
+      {
+        paragraphs: [
+          "The organiser's site points fans to the Arlington Convention and Visitors Bureau's hotel listings."
+        ]
+      },
+      {
+        list: {
+          items: [
+            {
+              lead: "Entertainment District:",
+              text: "near the circuit. The Arlington Trolley hotel programme gives hotel guests free trolley access."
+            },
+            {
+              lead: "Elsewhere in the region:",
+              text: "drive times: Not listed yet."
+            }
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          "Hotel names, rates and availability: not listed in this guide."
+        ]
+      }
+    ]
+  },
+  whereToSit: {
+    key: "where-to-sit",
+    title: "Where to sit",
+    blocks: [
+      {
+        paragraphs: [
+          "Grandstands and viewing areas are on the race page above."
+        ]
+      }
+    ]
+  },
+  faq: [
+    {
+      question: "Where is the circuit?",
+      answer: "Around AT&T Stadium and Globe Life Field in Arlington, Texas."
+    },
+    {
+      question: "How long is the track?",
+      answer: "4.4 km (2.73 miles), with 14 turns."
+    },
+    {
+      question: "Where do rideshares drop off?",
+      answer:
+        "In 2026 the drop-off points were Lot 15 at AT&T Stadium and Lot D at Globe Life Field."
+    },
+    {
+      question: "Can I bring a bag?",
+      answer:
+        "Yes, if it is clear and within the size limits. See the race page."
+    },
+    {
+      question: "Can I camp or stay in an RV?",
+      answer:
+        "RV parking is at AT&T Stadium, US$300 for the weekend, with no hookups."
+    },
+    {
+      question: "Is there a lap record?",
+      answer: "Not listed yet. The first race was in 2026."
+    }
+  ],
+  sources: {
+    intro: "Official pages, checked December 7, 2026.",
+    items: [
+      {
+        publisher: "Grand Prix of Arlington",
+        text: [
+          source("parking", PARKING),
+          ", ",
+          source("parking tickets", PARKING_TICKETS),
+          ", ",
+          source("RV parking", RV_PARKING),
+          " and ",
+          source("maps", MAPS)
+        ]
+      },
+      {
+        publisher: "IndyCar",
+        text: [
+          source("Arlington 2027 event page", INDYCAR_EVENT),
+          ", the source for the track length, turns and layout"
+        ]
+      },
+      {
+        publisher: "Arlington Convention and Visitors Bureau",
+        text: [
+          source("hotels", CVB_HOTELS),
+          " and ",
+          source(
+            "Grand Prix of Arlington, know before you go (2026 edition)",
+            CVB_KNOW_BEFORE_YOU_GO_2026
+          )
+        ]
+      }
+    ]
+  }
+}
+
+const RACE_START = `Race start: ${factText(RACE_PAGE.atAGlance, "Race start")}`
+
+/** The three grandstand groups the organiser names, and their stands. */
+const STAND_ZONE: Record<string, string> = {
+  "Grandstand 1": "pit-lane",
+  "Grandstand 2": "pit-lane",
+  "Grandstand 3": "horseshoe",
+  "Grandstand 4A": "horseshoe",
+  "Grandstand 4B": "horseshoe",
+  "Grandstand 5": "horseshoe",
+  "Grandstand 6": "horseshoe",
+  "Grandstand 7": "speed-trap",
+  "Grandstand 8": "speed-trap",
+  "Grandstand 9": "speed-trap"
+}
+
+/** One price for the reserved tier, so every named stand shows it. */
+const RESERVED_WEEKEND_PRICE = {
+  label: "Three-day weekend",
+  text: "US$190",
+  ...priceRange("US$190")
+}
+
+const STANDS: IndyCarStandRow[] = Object.keys(STAND_ZONE).map(name => ({
+  name,
+  zoneId: STAND_ZONE[name],
+  positionConfidence: "official",
+  status: "on_sale",
+  prices: [RESERVED_WEEKEND_PRICE],
+  cover: null
+}))
+
+/** The text of a bold-led paragraph, without its lead. */
+function ledText(paragraph: IndyCarParagraph | undefined): string | undefined {
+  if (!paragraph || typeof paragraph === "string" || Array.isArray(paragraph)) {
+    return undefined
+  }
+  const { text } = paragraph
+  return typeof text === "string"
+    ? text
+    : text
+        .map(segment => (typeof segment === "string" ? segment : segment.text))
+        .join("")
+}
+
+const TEMPLATE: IndyCarTemplate = {
+  race: {
+    currency: "USD",
+    laps: null,
+    distanceKm: null,
+    startTime: null,
+    scheduleProvisional: true,
+    lowestPrice: { amount: 20, currency: "USD", blankReason: null }
+  },
+  heroDateText: "March 19–21, 2027",
+  placeText: "Arlington, Texas, USA",
+  tiles: [
+    {
+      icon: "calendar",
+      label: "Race day",
+      value: factText(RACE_PAGE.atAGlance, "Race day"),
+      meta: RACE_START
+    },
+    {
+      icon: "calendar",
+      label: "Race weekend",
+      value: "March 19–21, 2027",
+      meta: "Friday to Sunday"
+    },
+    {
+      icon: "gauge",
+      label: "Track",
+      value: `Temporary street circuit, ${factText(CIRCUIT_GUIDE.atAGlance, "Length")}`,
+      meta: "14 turns"
+    },
+    {
+      icon: "flag",
+      label: "Laps and distance",
+      value: factText(RACE_PAGE.atAGlance, "Distance"),
+      state: "pending"
+    },
+    {
+      icon: "plane",
+      label: "Nearest airport",
+      value: "Not listed yet",
+      state: "pending"
+    },
+    {
+      icon: "ticket",
+      label: "Tickets from",
+      value: "US$20 general admission",
+      meta: 'Friday. Prices are "starting at" prices, before fees.'
+    },
+    {
+      icon: "users",
+      label: "Children",
+      value: "12 and under free",
+      meta: factText(RACE_PAGE.atAGlance, "Children")
+    },
+    {
+      icon: "flag",
+      label: "TV",
+      value: "FOX in the US",
+      meta: "Broadcast time not announced yet."
+    }
+  ],
+  tileRowLabels: [
+    "Race weekend",
+    "Race day",
+    "Race start",
+    "Distance",
+    "Track",
+    "Children",
+    "TV"
+  ],
+  trackCaption: factText(CIRCUIT_GUIDE.atAGlance, "Length"),
+  priceCards: [
+    {
+      title: "General admission, three-day weekend",
+      price: 150,
+      from: true,
+      unit: "three days",
+      includes: [
+        {
+          included: true,
+          text: "Children 12 and under are free in general admission with a paying adult, all weekend."
+        }
+      ],
+      foot: 'Prices are "starting at" prices, before fees.'
+    },
+    {
+      title: "General admission, Sunday",
+      price: 100,
+      from: true,
+      unit: "Sunday",
+      includes: [],
+      foot: "Friday US$20. Saturday US$55."
+    },
+    {
+      title: "Reserved seat, three-day weekend",
+      price: 190,
+      from: true,
+      unit: "three days",
+      includes: [],
+      footLink: { text: "Compare the grandstands", sectionKey: "where-to-sit" },
+      featured: true
+    },
+    {
+      title: "Reserved seat, Sunday",
+      price: 135,
+      from: true,
+      unit: "Sunday",
+      includes: [],
+      foot: "Friday US$25. Saturday US$60."
+    }
+  ],
+  sellerCta: "Buy from the organiser",
+  seating: {
+    pick: "zone",
+    zones: [
+      { id: "pit-lane", label: "Pit Lane" },
+      { id: "horseshoe", label: "Horseshoe" },
+      { id: "speed-trap", label: "Speed Trap" }
+    ],
+    stands: STANDS,
+    mapNote:
+      "The organiser names these grandstands. The ticket pages give one price for the reserved tier, not a price for each grandstand.",
+    tableTitle: "Reserved seats"
+  },
+  mapKey: [],
+  airports: [],
+  stayAreas: [
+    {
+      name: "Entertainment District",
+      distanceKm: null,
+      note: "Near the circuit. The Arlington Trolley hotel programme gives hotel guests free trolley access."
+    },
+    {
+      name: "Elsewhere in the region",
+      distanceKm: null,
+      note: "Drive times: Not listed yet."
+    }
+  ],
+  travelModes: [
+    travelMode(CIRCUIT_GUIDE.gettingThere, "parking", "Parking"),
+    {
+      id: "rideshare",
+      icon: "rideshare",
+      title: "Rideshare",
+      intro: ledText(paragraphsOf(CIRCUIT_GUIDE.gettingThere)[0]),
+      items: CIRCUIT_GUIDE.gettingThere.blocks.flatMap(block =>
+        "list" in block ? block.list.items : []
+      ),
+      sourceUrl: CIRCUIT_GUIDE.gettingThere.sourceUrl
+    },
+    {
+      id: "race-weekend",
+      icon: "bus",
+      title: CIRCUIT_GUIDE.gettingAround.title,
+      items: CIRCUIT_GUIDE.gettingAround.blocks.flatMap(block =>
+        "list" in block ? block.list.items : []
+      ),
+      sourceUrl: CIRCUIT_GUIDE.gettingAround.sourceUrl
+    }
+  ],
+  travelNotes: [
+    ...paragraphsOf(CIRCUIT_GUIDE.gettingThere).slice(1),
+    ...paragraphsOf(CIRCUIT_GUIDE.whereToStay)
+  ]
+}
+
 export const STREETS_OF_ARLINGTON: IndyCarVenue = {
   slug: "streets-of-arlington",
   name: "Streets of Arlington",
@@ -548,240 +1000,7 @@ export const STREETS_OF_ARLINGTON: IndyCarVenue = {
   weekend: { start: "2027-03-19", end: "2027-03-21" },
   raceDays: ["2027-03-21"],
   racePage: RACE_PAGE,
-  circuitGuide: {
-    atAGlance: {
-      rows: [
-        { label: "Circuit", text: "Streets of Arlington" },
-        { label: "Where", text: WHERE, wide: true, sourceUrl: INDYCAR_EVENT },
-        {
-          label: "Type",
-          text: "Temporary street circuit through the sports and entertainment district",
-          wide: true
-        },
-        {
-          label: "Length",
-          text: "4.4 km (2.73 miles)",
-          sourceUrl: INDYCAR_EVENT
-        },
-        { label: "Turns", text: "14", sourceUrl: INDYCAR_EVENT },
-        { label: "First race", text: "March 15, 2026", sourceUrl: RACE_REPORT },
-        {
-          label: "Race in 2027",
-          text: "IndyCar race at Arlington, March 19–21",
-          wide: true,
-          sourceUrl: INDYCAR_EVENT
-        },
-        {
-          label: "Parking",
-          text: "Digital pass, tied to grandstands, no in-and-out",
-          wide: true,
-          sourceUrl: PARKING_TICKETS
-        },
-        { label: "Nearest airports", text: "Not listed yet" }
-      ]
-    },
-    trackFacts: {
-      key: "track-facts",
-      title: "Track facts",
-      sourceUrl: INDYCAR_EVENT,
-      blocks: [
-        {
-          list: {
-            items: [
-              {
-                lead: "Length:",
-                text: "4.4 km (2.73 miles), as published by IndyCar."
-              },
-              { lead: "Turns:", text: "14." },
-              {
-                lead: "Layout:",
-                text: "a split pit lane, and a technical horseshoe section beside AT&T Stadium."
-              },
-              {
-                lead: "Setting:",
-                text: "a temporary street circuit through the city's sports and entertainment district."
-              },
-              {
-                lead: "Race distance:",
-                text: "not announced for 2027. The 2026 race was 70 laps."
-              },
-              { lead: "Lap record:", text: "Not listed yet." }
-            ]
-          }
-        }
-      ]
-    },
-    gettingThere: {
-      key: "getting-there",
-      title: "Getting there",
-      sourceUrl: PARKING,
-      blocks: [
-        {
-          list: {
-            title: "Parking",
-            items: [
-              "Parking is a digital pass in the ticketing app. Lots are tied to grandstands, and there is no in-and-out.",
-              "Prices: Friday US$40 and Saturday US$45. Sunday and weekend parking: Not listed yet.",
-              {
-                lead: "RV parking at AT&T Stadium:",
-                text: "US$300 for the weekend. Check-in is Friday at 08:00 and you leave by 17:00 on Monday, March 22. There are no hookups. There is a dump station. Spaces are about 6 × 12 m."
-              }
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            {
-              lead: "Rideshare",
-              text: "From the city's 2026 guide, so check it again for 2027:"
-            }
-          ]
-        },
-        {
-          list: {
-            items: [
-              {
-                lead: "Lot 15",
-                text: "at AT&T Stadium, from I-30 exit 27B (Center Street)."
-              },
-              { lead: "Lot D,", text: "Globe Life Field Car Park D." }
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            { lead: "Airports, train and bus:", text: "Not listed yet." }
-          ]
-        }
-      ]
-    },
-    gettingAround: {
-      key: "getting-around",
-      title: "Getting around on race weekend",
-      blocks: [
-        {
-          list: {
-            items: [
-              {
-                lead: "Arlington Trolley:",
-                text: "the city runs a trolley in the entertainment district. Its hotel programme gives hotel guests free trolley access."
-              },
-              { lead: "Rideshare lots:", text: "see above." },
-              {
-                lead: "Gate times and 2027 parking maps:",
-                text: "Not listed yet."
-              }
-            ]
-          }
-        }
-      ]
-    },
-    whereToStay: {
-      key: "where-to-stay",
-      title: "Where to stay",
-      sourceUrl: CVB_HOTELS,
-      blocks: [
-        {
-          paragraphs: [
-            "The organiser's site points fans to the Arlington Convention and Visitors Bureau's hotel listings."
-          ]
-        },
-        {
-          list: {
-            items: [
-              {
-                lead: "Entertainment District:",
-                text: "near the circuit. The Arlington Trolley hotel programme gives hotel guests free trolley access."
-              },
-              {
-                lead: "Elsewhere in the region:",
-                text: "drive times: Not listed yet."
-              }
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            "Hotel names, rates and availability: not listed in this guide."
-          ]
-        }
-      ]
-    },
-    whereToSit: {
-      key: "where-to-sit",
-      title: "Where to sit",
-      blocks: [
-        {
-          paragraphs: [
-            "Grandstands and viewing areas are on the race page above."
-          ]
-        }
-      ]
-    },
-    faq: [
-      {
-        question: "Where is the circuit?",
-        answer: "Around AT&T Stadium and Globe Life Field in Arlington, Texas."
-      },
-      {
-        question: "How long is the track?",
-        answer: "4.4 km (2.73 miles), with 14 turns."
-      },
-      {
-        question: "Where do rideshares drop off?",
-        answer:
-          "In 2026 the drop-off points were Lot 15 at AT&T Stadium and Lot D at Globe Life Field."
-      },
-      {
-        question: "Can I bring a bag?",
-        answer:
-          "Yes, if it is clear and within the size limits. See the race page."
-      },
-      {
-        question: "Can I camp or stay in an RV?",
-        answer:
-          "RV parking is at AT&T Stadium, US$300 for the weekend, with no hookups."
-      },
-      {
-        question: "Is there a lap record?",
-        answer: "Not listed yet. The first race was in 2026."
-      }
-    ],
-    sources: {
-      intro: "Official pages, checked December 7, 2026.",
-      items: [
-        {
-          publisher: "Grand Prix of Arlington",
-          text: [
-            source("parking", PARKING),
-            ", ",
-            source("parking tickets", PARKING_TICKETS),
-            ", ",
-            source("RV parking", RV_PARKING),
-            " and ",
-            source("maps", MAPS)
-          ]
-        },
-        {
-          publisher: "IndyCar",
-          text: [
-            source("Arlington 2027 event page", INDYCAR_EVENT),
-            ", the source for the track length, turns and layout"
-          ]
-        },
-        {
-          publisher: "Arlington Convention and Visitors Bureau",
-          text: [
-            source("hotels", CVB_HOTELS),
-            " and ",
-            source(
-              "Grand Prix of Arlington, know before you go (2026 edition)",
-              CVB_KNOW_BEFORE_YOU_GO_2026
-            )
-          ]
-        }
-      ]
-    }
-  },
+  circuitGuide: CIRCUIT_GUIDE,
+  template: TEMPLATE,
   photos: []
 }

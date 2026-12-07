@@ -1,8 +1,15 @@
+import { factText, paragraphsOf, travelMode } from "./template-data"
 import type {
+  IndyCarCircuitGuide,
+  IndyCarContentSection,
   IndyCarFanBlock,
   IndyCarLink,
+  IndyCarParagraph,
   IndyCarRacePage,
   IndyCarSourceLink,
+  IndyCarStandRow,
+  IndyCarTemplate,
+  IndyCarTravelMode,
   IndyCarVenue
 } from "./types"
 
@@ -681,6 +688,556 @@ const RACE_PAGE: IndyCarRacePage = {
   }
 }
 
+const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
+  atAGlance: {
+    rows: [
+      { label: "Circuit", text: "Streets of Long Beach" },
+      {
+        label: "Where",
+        text: "Around the Long Beach Convention Center, Long Beach, California, USA",
+        wide: true
+      },
+      { label: "Type", text: "Temporary street circuit" },
+      {
+        label: "Length",
+        text: "3.2 km (1.968 miles)",
+        sourceUrl: INDYCAR_EVENT
+      },
+      { label: "Turns", text: "11", sourceUrl: INDYCAR_EVENT },
+      {
+        label: "Race in 2027",
+        text: "IndyCar race at Long Beach, April 16–18",
+        wide: true,
+        sourceUrl: INDYCAR_EVENT
+      },
+      { label: "Venue address for GPS", text: VENUE_ADDRESS, wide: true },
+      {
+        label: "Nearest airports",
+        text: "Long Beach Airport (LGB), about 8.5 km (5 miles). Los Angeles International Airport (LAX), about 36.3 km (23 miles).",
+        wide: true
+      },
+      {
+        label: "Public transport",
+        text: "Long Beach Transit, Metro A Line and Metrolink are linked from the organiser's directions page",
+        wide: true,
+        sourceUrl: DIRECTIONS
+      }
+    ]
+  },
+  trackFacts: {
+    key: "track-facts",
+    title: "Track facts",
+    sourceUrl: INDYCAR_EVENT,
+    blocks: [
+      {
+        list: {
+          items: [
+            {
+              lead: "Length:",
+              text: "3.2 km (1.968 miles), as published by IndyCar."
+            },
+            { lead: "Turns:", text: "11." },
+            {
+              lead: "Layout:",
+              text: "a temporary street circuit that encircles the Long Beach Convention Center and runs down Shoreline Drive. IndyCar notes numerous overtaking spots."
+            },
+            {
+              lead: "Race distance:",
+              text: "not announced for 2027. The 2026 race was 90 laps."
+            },
+            {
+              lead: "History:",
+              text: "Long Beach held its first Grand Prix, for Formula 5000, in 1975. Formula One raced there before CART arrived in 1984. The IndyCar Series has raced there since 2009, and Acura became title sponsor in 2019. Penske Entertainment bought the Grand Prix Association in November 2024."
+            },
+            { lead: "Lap record:", text: "Not listed yet." }
+          ]
+        }
+      }
+    ]
+  },
+  gettingThere: {
+    key: "getting-there",
+    title: "Getting there",
+    sourceUrl: DIRECTIONS,
+    blocks: [
+      {
+        paragraphs: [
+          `The organiser recommends rideshare, taxi, train, bus or bike. The venue address for GPS is ${VENUE_ADDRESS}.`
+        ]
+      },
+      {
+        list: {
+          title: "Airports",
+          items: [
+            {
+              lead: "Long Beach Airport (LGB):",
+              text: "about 8.5 km (5 miles), about 14 minutes by road. Taxi, rideshare or Long Beach Transit bus."
+            },
+            {
+              lead: "Los Angeles International Airport (LAX):",
+              text: "about 36.3 km (23 miles), about 33 minutes by road. Car, rideshare, or the Metro A Line rail to downtown Long Beach."
+            },
+            "These are map figures in normal traffic, not official figures. Race-weekend traffic will be slower."
+          ]
+        }
+      },
+      {
+        list: {
+          title: "Train and bus",
+          items: [
+            "The organiser's directions page links to Long Beach Transit, Aqualink and The Passport, the Metro A Line and Metrolink.",
+            "It also links to the GoActive LB bike hub.",
+            "Routes and times: Not listed yet."
+          ]
+        }
+      },
+      {
+        list: {
+          title: "Rideshare and taxi",
+          items: [
+            "The official drop-off is on First Street, between Elm Avenue and Long Beach Boulevard."
+          ]
+        }
+      },
+      { paragraphs: ["Official event parking for 2027. No RVs or buses."] },
+      {
+        list: {
+          title: "Parking",
+          items: [
+            {
+              lead: "Pike Parking:",
+              text: "US$80 for three days. At Ocean Boulevard and Chestnut Avenue."
+            },
+            {
+              lead: "Shoreline Parking:",
+              text: "US$70 for three days, or US$35 for a single Friday, Saturday or Sunday. On the west end of Shoreline Drive."
+            },
+            LONG_BEACH_RESERVED_LOTS_TEXT
+          ]
+        }
+      },
+      {
+        list: {
+          title: "Entries",
+          items: [
+            "The 2027 map shows four entries: Red (the Pike), Yellow (Pine Avenue), Green (Long Beach Boulevard, where the ticket office is) and Blue (Shoreline Drive).",
+            "In 2026 the ticket entries were Aquarium Way, Promenade and Ocean, Long Beach Boulevard, Shoreline Drive and Alamitos, and Marina. Booths and gates opened at 07:30.",
+            "Tickets are e-tickets, with a print-at-home option. You can ask for hard-stock tickets by phone."
+          ]
+        }
+      }
+    ]
+  },
+  gettingAround: {
+    key: "getting-around",
+    title: "Getting around on race weekend",
+    blocks: [
+      {
+        list: {
+          items: [
+            {
+              lead: "On foot or by transit.",
+              text: "The organiser recommends rideshare, taxi, train, bus or bike. The circuit is walkable from downtown hotels."
+            },
+            {
+              lead: "Drop-off point.",
+              text: "Rideshare and taxis use First Street, between Elm Avenue and Long Beach Boulevard."
+            },
+            { lead: "Accessible grandstands:", text: "7, 16, 26 and 31." },
+            { lead: "Gate times for 2027:", text: "Not listed yet." }
+          ]
+        }
+      }
+    ]
+  },
+  whereToStay: {
+    key: "where-to-stay",
+    title: "Where to stay",
+    sourceUrl: DINING_AND_ACCOMMODATIONS,
+    blocks: [
+      {
+        paragraphs: [
+          "Pick an area, then check how you'll get to the entries. Distances are by road, from a map."
+        ]
+      },
+      {
+        list: {
+          items: [
+            {
+              lead: "Downtown Long Beach:",
+              text: "the circuit runs through downtown around the Convention Center. It is about 1.0 km (0.6 miles) away, and walkable from downtown hotels."
+            },
+            {
+              lead: "Belmont Shore and East Long Beach:",
+              text: "Not listed yet."
+            }
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          "Hotel names, rates and availability: not listed in this guide. The organiser has an official list of hotels on its accommodation page."
+        ]
+      }
+    ]
+  },
+  whereToSit: {
+    key: "where-to-sit",
+    title: "Where to sit",
+    blocks: [
+      { paragraphs: ["Grandstands and prices are on the race page above."] }
+    ]
+  },
+  faq: [
+    { question: "What is the venue address?", answer: `${VENUE_ADDRESS}.` },
+    {
+      question: "How do I get there without a car?",
+      answer:
+        "The organiser recommends train, bus, bike, rideshare or taxi. Its directions page links to Long Beach Transit, the Metro A Line and Metrolink."
+    },
+    {
+      question: "Where do rideshares drop off?",
+      answer: "On First Street, between Elm Avenue and Long Beach Boulevard."
+    },
+    {
+      question: "How much is parking?",
+      answer:
+        "Pike Parking is US$80 for three days. Shoreline Parking is US$70 for three days or US$35 for a single day."
+    },
+    {
+      question: "How far is Long Beach Airport?",
+      answer: "About 8.5 km (5 miles), about 14 minutes by road."
+    },
+    {
+      question: "How long is the track?",
+      answer: "3.2 km (1.968 miles), with 11 turns."
+    },
+    {
+      question: "Can I tailgate or camp?",
+      answer:
+        "No. The official lots allow no tailgating and no overnight camping."
+    }
+  ],
+  sources: {
+    intro: "Official pages, checked December 7, 2026.",
+    items: [
+      {
+        publisher: "Grand Prix of Long Beach",
+        text: [
+          source("directions", DIRECTIONS),
+          ", ",
+          source("circuit map", LONG_BEACH_CIRCUIT_MAP_URL),
+          ", ",
+          source("tickets", TICKETS),
+          ", ",
+          source("FAQ", FAQ_PAGE),
+          ", ",
+          source("track history", TRACK_HISTORY),
+          ", ",
+          source("dining and accommodations", DINING_AND_ACCOMMODATIONS),
+          " and the ",
+          source("2026 fan guide", FAN_GUIDE_2026)
+        ]
+      },
+      {
+        publisher: "IndyCar",
+        text: [
+          source("Long Beach 2027 event page", INDYCAR_EVENT),
+          ", the source for the track length, turns and layout"
+        ]
+      }
+    ],
+    notes: ["Distances by road are map figures, not official figures."]
+  }
+}
+
+const RACE_START = `Race start: ${factText(RACE_PAGE.atAGlance, "Race start")}`
+
+/** The text of a bold-led paragraph, without its lead. */
+function ledText(paragraph: IndyCarParagraph | undefined): string | undefined {
+  if (!paragraph || typeof paragraph === "string" || Array.isArray(paragraph)) {
+    return undefined
+  }
+  const { text } = paragraph
+  return typeof text === "string"
+    ? text
+    : text
+        .map(segment => (typeof segment === "string" ? segment : segment.text))
+        .join("")
+}
+
+const listTitled = (section: IndyCarContentSection, title: string) =>
+  section.blocks.flatMap(block =>
+    "list" in block && block.list.title === title ? block.list.items : []
+  )
+
+/** The Parking card opens with the guide's line about this year's parking. */
+const PARKING_CARD: IndyCarTravelMode = {
+  id: "parking",
+  icon: "parking",
+  title: "Parking",
+  intro: ledText(paragraphsOf(CIRCUIT_GUIDE.gettingThere)[1]),
+  items: listTitled(CIRCUIT_GUIDE.gettingThere, "Parking"),
+  sourceUrl: CIRCUIT_GUIDE.gettingThere.sourceUrl
+}
+
+/**
+ * The three-day and Sunday prices of one grandstand, by rows where the
+ * organiser prices them that way. `low` and `high` are the adult prices.
+ */
+const stand = (
+  name: string,
+  zoneId: string,
+  text: string,
+  low: number,
+  high: number = low
+): IndyCarStandRow => ({
+  name,
+  zoneId,
+  positionConfidence: "official",
+  status: "on_sale",
+  prices: [{ label: "Adult", text, low, high }],
+  cover: null
+})
+
+const UPPER_ROWS =
+  "US$147 adult in the upper rows, US$129 in the lower six rows. Junior US$129 and US$102"
+
+const THREE_DAYS_ALL_ROWS = "Three days: US$232 adult, US$184 junior"
+const THREE_DAYS_BY_ROWS =
+  "Three days: US$232 adult in the upper rows, US$184 in the lower six rows. Junior US$184 and US$145"
+const SUNDAY_ALL_ROWS = "Sunday: US$147 adult, US$129 junior"
+
+/** Grandstands as the organiser's pages and 2027 circuit map place them. */
+const STANDS: IndyCarStandRow[] = [
+  stand("Grandstand 29", "front", THREE_DAYS_BY_ROWS, 184, 232),
+  stand("Grandstand 30", "front", SUNDAY_ALL_ROWS, 147),
+  stand("Grandstand 31", "front", `Sunday: ${UPPER_ROWS}`, 129, 147),
+  stand("Grandstand 40", "t1", THREE_DAYS_ALL_ROWS, 232),
+  stand(
+    "Grandstand 36",
+    "t1",
+    "Sunday: US$147 adult, US$129 junior. Saturday: US$129 adult",
+    129,
+    147
+  ),
+  stand("Grandstand 5", "pike", THREE_DAYS_ALL_ROWS, 232),
+  stand("Grandstand 6", "pike", SUNDAY_ALL_ROWS, 147),
+  stand("Grandstand 7", "pike", THREE_DAYS_ALL_ROWS, 232),
+  stand(
+    "Grandstand 16",
+    "t9",
+    `Sunday: ${UPPER_ROWS}. Saturday: US$147 adult`,
+    129,
+    147
+  ),
+  stand("Grandstand 18", "t9", THREE_DAYS_ALL_ROWS, 232),
+  stand(
+    "Grandstand 24",
+    "t11",
+    `Sunday: ${UPPER_ROWS}. Saturday: US$147 adult`,
+    129,
+    147
+  ),
+  stand("Grandstand 25", "t11", THREE_DAYS_BY_ROWS, 184, 232),
+  stand(
+    "Grandstand 26",
+    "linden",
+    `Sunday: ${UPPER_ROWS}. Saturday: US$129 adult`,
+    129,
+    147
+  ),
+  stand("Grandstand 27", "linden", THREE_DAYS_BY_ROWS, 184, 232)
+]
+
+const TEMPLATE: IndyCarTemplate = {
+  race: {
+    currency: "USD",
+    laps: null,
+    distanceKm: null,
+    startTime: null,
+    scheduleProvisional: true,
+    lowestPrice: { amount: 59, currency: "USD", blankReason: null }
+  },
+  heroDateText: "April 16–18, 2027",
+  placeText: "Long Beach, California, USA",
+  tiles: [
+    {
+      icon: "calendar",
+      label: "Race day",
+      value: factText(RACE_PAGE.atAGlance, "Race day"),
+      meta: RACE_START
+    },
+    {
+      icon: "calendar",
+      label: "Race weekend",
+      value: "April 16–18, 2027",
+      meta: "Friday to Sunday"
+    },
+    {
+      icon: "gauge",
+      label: "Track",
+      value: `Temporary street circuit, ${factText(CIRCUIT_GUIDE.atAGlance, "Length")}`,
+      meta: "11 turns"
+    },
+    {
+      icon: "flag",
+      label: "Laps and distance",
+      value: factText(RACE_PAGE.atAGlance, "Distance"),
+      state: "pending"
+    },
+    {
+      icon: "plane",
+      label: "Nearest airport",
+      value: "Long Beach Airport (LGB)",
+      meta: "About 8.5 km (5 miles), about 14 minutes by road"
+    },
+    {
+      icon: "ticket",
+      label: "Tickets from",
+      value: "US$59 general admission",
+      meta: "Friday. All prices include fees."
+    },
+    {
+      icon: "users",
+      label: "Children",
+      value: "One junior (12 and under) free",
+      meta: "With a ticket-bearing adult in general admission."
+    },
+    {
+      icon: "ticket",
+      label: "Race-day general admission",
+      value: "US$115 for Sunday",
+      meta: "Admission only, no seating."
+    }
+  ],
+  tileRowLabels: [
+    "Race weekend",
+    "Race day",
+    "Race start",
+    "Distance",
+    "Cheapest day ticket",
+    "Children",
+    "Race-day general admission"
+  ],
+  trackCaption: factText(CIRCUIT_GUIDE.atAGlance, "Length"),
+  priceCards: [
+    {
+      title: "General admission, three days",
+      price: 154,
+      unit: "three days",
+      includes: [
+        {
+          included: true,
+          text: "Unreserved seating on Friday and Saturday only."
+        },
+        {
+          included: true,
+          text: "One junior (12 and under) is free with a ticket-bearing adult."
+        },
+        { included: true, text: "All prices include fees." }
+      ]
+    },
+    {
+      title: "General admission, Friday",
+      price: 59,
+      unit: "Friday",
+      summary: "The cheapest day ticket.",
+      includes: [],
+      foot: "Saturday US$115. Sunday US$115. Admission only, no seating."
+    },
+    {
+      title: "Reserved seat, three days",
+      price: 184,
+      from: true,
+      unit: "three days",
+      summary:
+        "Three-day admission with a reserved seat on Saturday or Sunday.",
+      includes: [
+        {
+          included: false,
+          text: "Anyone sitting in grandstand seats needs a reserved seat ticket, whatever their age."
+        }
+      ],
+      footLink: { text: "Compare the grandstands", sectionKey: "where-to-sit" },
+      featured: true
+    },
+    {
+      title: "Reserved seat, Sunday",
+      price: 129,
+      from: true,
+      unit: "Sunday",
+      includes: []
+    }
+  ],
+  sellerCta: "Buy from the organiser",
+  seating: {
+    pick: "zone",
+    zones: [
+      { id: "front", label: "Front straight, start/finish line" },
+      { id: "t1", label: "Near Turn 1" },
+      { id: "pike", label: "Pike side of Shoreline Drive" },
+      { id: "t9", label: "Turn 9–10 end" },
+      { id: "t11", label: "Turn 11" },
+      { id: "linden", label: "Linden Avenue and Shoreline Drive" }
+    ],
+    stands: STANDS,
+    mapNote:
+      "This comes from the organiser's official pages and its 2027 circuit map. The organiser gives no view descriptions. Check the official circuit map before you buy.",
+    callout: "Accessible grandstands: 7, 16, 26 and 31.",
+    tableTitle: "Reserved seats",
+    priceNote:
+      "From the stands still on sale on December 7, 2026. All prices include fees."
+  },
+  mapKey: [],
+  airports: [
+    {
+      code: "LGB",
+      name: "Long Beach Airport",
+      distanceKm: 8.5,
+      notes: [
+        "About 14 minutes by road. Taxi, rideshare or Long Beach Transit bus."
+      ]
+    },
+    {
+      code: "LAX",
+      name: "Los Angeles International Airport",
+      distanceKm: 36.3,
+      notes: [
+        "About 33 minutes by road. Car, rideshare, or the Metro A Line rail to downtown Long Beach."
+      ]
+    }
+  ],
+  stayAreas: [
+    {
+      name: "Downtown Long Beach",
+      distanceKm: null,
+      note: "The circuit runs through downtown around the Convention Center. It is about 1.0 km (0.6 miles) away, and walkable from downtown hotels."
+    },
+    {
+      name: "Belmont Shore and East Long Beach",
+      distanceKm: null,
+      note: "Not listed yet."
+    }
+  ],
+  travelModes: [
+    travelMode(CIRCUIT_GUIDE.gettingThere, "train", "Train and bus"),
+    travelMode(CIRCUIT_GUIDE.gettingThere, "rideshare", "Rideshare and taxi"),
+    PARKING_CARD,
+    travelMode(CIRCUIT_GUIDE.gettingThere, "ticket", "Entries"),
+    {
+      id: "race-weekend",
+      icon: "bus",
+      title: CIRCUIT_GUIDE.gettingAround.title,
+      items: CIRCUIT_GUIDE.gettingAround.blocks.flatMap(block =>
+        "list" in block ? block.list.items : []
+      ),
+      sourceUrl: CIRCUIT_GUIDE.gettingAround.sourceUrl
+    }
+  ],
+  travelNotes: [...paragraphsOf(CIRCUIT_GUIDE.whereToStay)]
+}
+
 export const STREETS_OF_LONG_BEACH: IndyCarVenue = {
   slug: "streets-of-long-beach",
   name: "Streets of Long Beach",
@@ -689,267 +1246,7 @@ export const STREETS_OF_LONG_BEACH: IndyCarVenue = {
   weekend: { start: "2027-04-16", end: "2027-04-18" },
   raceDays: ["2027-04-18"],
   racePage: RACE_PAGE,
-  circuitGuide: {
-    atAGlance: {
-      rows: [
-        { label: "Circuit", text: "Streets of Long Beach" },
-        {
-          label: "Where",
-          text: "Around the Long Beach Convention Center, Long Beach, California, USA",
-          wide: true
-        },
-        { label: "Type", text: "Temporary street circuit" },
-        {
-          label: "Length",
-          text: "3.2 km (1.968 miles)",
-          sourceUrl: INDYCAR_EVENT
-        },
-        { label: "Turns", text: "11", sourceUrl: INDYCAR_EVENT },
-        {
-          label: "Race in 2027",
-          text: "IndyCar race at Long Beach, April 16–18",
-          wide: true,
-          sourceUrl: INDYCAR_EVENT
-        },
-        { label: "Venue address for GPS", text: VENUE_ADDRESS, wide: true },
-        {
-          label: "Nearest airports",
-          text: "Long Beach Airport (LGB), about 8.5 km (5 miles). Los Angeles International Airport (LAX), about 36.3 km (23 miles).",
-          wide: true
-        },
-        {
-          label: "Public transport",
-          text: "Long Beach Transit, Metro A Line and Metrolink are linked from the organiser's directions page",
-          wide: true,
-          sourceUrl: DIRECTIONS
-        }
-      ]
-    },
-    trackFacts: {
-      key: "track-facts",
-      title: "Track facts",
-      sourceUrl: INDYCAR_EVENT,
-      blocks: [
-        {
-          list: {
-            items: [
-              {
-                lead: "Length:",
-                text: "3.2 km (1.968 miles), as published by IndyCar."
-              },
-              { lead: "Turns:", text: "11." },
-              {
-                lead: "Layout:",
-                text: "a temporary street circuit that encircles the Long Beach Convention Center and runs down Shoreline Drive. IndyCar notes numerous overtaking spots."
-              },
-              {
-                lead: "Race distance:",
-                text: "not announced for 2027. The 2026 race was 90 laps."
-              },
-              {
-                lead: "History:",
-                text: "Long Beach held its first Grand Prix, for Formula 5000, in 1975. Formula One raced there before CART arrived in 1984. The IndyCar Series has raced there since 2009, and Acura became title sponsor in 2019. Penske Entertainment bought the Grand Prix Association in November 2024."
-              },
-              { lead: "Lap record:", text: "Not listed yet." }
-            ]
-          }
-        }
-      ]
-    },
-    gettingThere: {
-      key: "getting-there",
-      title: "Getting there",
-      sourceUrl: DIRECTIONS,
-      blocks: [
-        {
-          paragraphs: [
-            `The organiser recommends rideshare, taxi, train, bus or bike. The venue address for GPS is ${VENUE_ADDRESS}.`
-          ]
-        },
-        {
-          list: {
-            title: "Airports",
-            items: [
-              {
-                lead: "Long Beach Airport (LGB):",
-                text: "about 8.5 km (5 miles), about 14 minutes by road. Taxi, rideshare or Long Beach Transit bus."
-              },
-              {
-                lead: "Los Angeles International Airport (LAX):",
-                text: "about 36.3 km (23 miles), about 33 minutes by road. Car, rideshare, or the Metro A Line rail to downtown Long Beach."
-              },
-              "These are map figures in normal traffic, not official figures. Race-weekend traffic will be slower."
-            ]
-          }
-        },
-        {
-          list: {
-            title: "Train and bus",
-            items: [
-              "The organiser's directions page links to Long Beach Transit, Aqualink and The Passport, the Metro A Line and Metrolink.",
-              "It also links to the GoActive LB bike hub.",
-              "Routes and times: Not listed yet."
-            ]
-          }
-        },
-        {
-          list: {
-            title: "Rideshare and taxi",
-            items: [
-              "The official drop-off is on First Street, between Elm Avenue and Long Beach Boulevard."
-            ]
-          }
-        },
-        { paragraphs: ["Official event parking for 2027. No RVs or buses."] },
-        {
-          list: {
-            title: "Parking",
-            items: [
-              {
-                lead: "Pike Parking:",
-                text: "US$80 for three days. At Ocean Boulevard and Chestnut Avenue."
-              },
-              {
-                lead: "Shoreline Parking:",
-                text: "US$70 for three days, or US$35 for a single Friday, Saturday or Sunday. On the west end of Shoreline Drive."
-              },
-              LONG_BEACH_RESERVED_LOTS_TEXT
-            ]
-          }
-        },
-        {
-          list: {
-            title: "Entries",
-            items: [
-              "The 2027 map shows four entries: Red (the Pike), Yellow (Pine Avenue), Green (Long Beach Boulevard, where the ticket office is) and Blue (Shoreline Drive).",
-              "In 2026 the ticket entries were Aquarium Way, Promenade and Ocean, Long Beach Boulevard, Shoreline Drive and Alamitos, and Marina. Booths and gates opened at 07:30.",
-              "Tickets are e-tickets, with a print-at-home option. You can ask for hard-stock tickets by phone."
-            ]
-          }
-        }
-      ]
-    },
-    gettingAround: {
-      key: "getting-around",
-      title: "Getting around on race weekend",
-      blocks: [
-        {
-          list: {
-            items: [
-              {
-                lead: "On foot or by transit.",
-                text: "The organiser recommends rideshare, taxi, train, bus or bike. The circuit is walkable from downtown hotels."
-              },
-              {
-                lead: "Drop-off point.",
-                text: "Rideshare and taxis use First Street, between Elm Avenue and Long Beach Boulevard."
-              },
-              { lead: "Accessible grandstands:", text: "7, 16, 26 and 31." },
-              { lead: "Gate times for 2027:", text: "Not listed yet." }
-            ]
-          }
-        }
-      ]
-    },
-    whereToStay: {
-      key: "where-to-stay",
-      title: "Where to stay",
-      sourceUrl: DINING_AND_ACCOMMODATIONS,
-      blocks: [
-        {
-          paragraphs: [
-            "Pick an area, then check how you'll get to the entries. Distances are by road, from a map."
-          ]
-        },
-        {
-          list: {
-            items: [
-              {
-                lead: "Downtown Long Beach:",
-                text: "the circuit runs through downtown around the Convention Center. It is about 1.0 km (0.6 miles) away, and walkable from downtown hotels."
-              },
-              {
-                lead: "Belmont Shore and East Long Beach:",
-                text: "Not listed yet."
-              }
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            "Hotel names, rates and availability: not listed in this guide. The organiser has an official list of hotels on its accommodation page."
-          ]
-        }
-      ]
-    },
-    whereToSit: {
-      key: "where-to-sit",
-      title: "Where to sit",
-      blocks: [
-        { paragraphs: ["Grandstands and prices are on the race page above."] }
-      ]
-    },
-    faq: [
-      { question: "What is the venue address?", answer: `${VENUE_ADDRESS}.` },
-      {
-        question: "How do I get there without a car?",
-        answer:
-          "The organiser recommends train, bus, bike, rideshare or taxi. Its directions page links to Long Beach Transit, the Metro A Line and Metrolink."
-      },
-      {
-        question: "Where do rideshares drop off?",
-        answer: "On First Street, between Elm Avenue and Long Beach Boulevard."
-      },
-      {
-        question: "How much is parking?",
-        answer:
-          "Pike Parking is US$80 for three days. Shoreline Parking is US$70 for three days or US$35 for a single day."
-      },
-      {
-        question: "How far is Long Beach Airport?",
-        answer: "About 8.5 km (5 miles), about 14 minutes by road."
-      },
-      {
-        question: "How long is the track?",
-        answer: "3.2 km (1.968 miles), with 11 turns."
-      },
-      {
-        question: "Can I tailgate or camp?",
-        answer:
-          "No. The official lots allow no tailgating and no overnight camping."
-      }
-    ],
-    sources: {
-      intro: "Official pages, checked December 7, 2026.",
-      items: [
-        {
-          publisher: "Grand Prix of Long Beach",
-          text: [
-            source("directions", DIRECTIONS),
-            ", ",
-            source("circuit map", LONG_BEACH_CIRCUIT_MAP_URL),
-            ", ",
-            source("tickets", TICKETS),
-            ", ",
-            source("FAQ", FAQ_PAGE),
-            ", ",
-            source("track history", TRACK_HISTORY),
-            ", ",
-            source("dining and accommodations", DINING_AND_ACCOMMODATIONS),
-            " and the ",
-            source("2026 fan guide", FAN_GUIDE_2026)
-          ]
-        },
-        {
-          publisher: "IndyCar",
-          text: [
-            source("Long Beach 2027 event page", INDYCAR_EVENT),
-            ", the source for the track length, turns and layout"
-          ]
-        }
-      ],
-      notes: ["Distances by road are map figures, not official figures."]
-    }
-  },
+  circuitGuide: CIRCUIT_GUIDE,
+  template: TEMPLATE,
   photos: []
 }

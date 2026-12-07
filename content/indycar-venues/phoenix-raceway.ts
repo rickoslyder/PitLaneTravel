@@ -1,8 +1,12 @@
+import { factText, paragraphsOf, priceRange, travelMode } from "./template-data"
 import type {
+  IndyCarCircuitGuide,
   IndyCarFanBlock,
   IndyCarLink,
   IndyCarRacePage,
   IndyCarSourceLink,
+  IndyCarStandRow,
+  IndyCarTemplate,
   IndyCarVenue
 } from "./types"
 
@@ -504,6 +508,335 @@ const RACE_PAGE: IndyCarRacePage = {
   }
 }
 
+const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
+  atAGlance: {
+    rows: [
+      { label: "Circuit", text: "Phoenix Raceway" },
+      {
+        label: "Where",
+        text: "Avondale, Arizona, USA, about 10 km (6 miles) south of I-10. Venue address: 7602 Jimmie Johnson Dr., Avondale, AZ 85323",
+        wide: true
+      },
+      {
+        label: "Type",
+        text: "One-mile oval, asphalt",
+        wide: true,
+        sourceUrl: ABOUT
+      },
+      { label: "Length", text: "1.6 km (1 mile)", sourceUrl: INDYCAR_EVENT },
+      { label: "Banking", text: "0 to 11 degrees", sourceUrl: ABOUT },
+      { label: "Opened", text: "1964", sourceUrl: ABOUT },
+      {
+        label: "Race in 2027",
+        text: "IndyCar race at Phoenix, Saturday, March 13",
+        wide: true,
+        sourceUrl: INDYCAR_PAGE
+      },
+      {
+        label: "Parking",
+        text: "Free general parking, with a tram",
+        wide: true,
+        sourceUrl: PARKING
+      },
+      {
+        label: "Camping",
+        text: "On site (Dunes, Trails and Flats)",
+        wide: true
+      }
+    ]
+  },
+  trackFacts: {
+    key: "track-facts",
+    title: "Track facts",
+    sourceUrl: ABOUT,
+    blocks: [
+      {
+        list: {
+          items: [
+            { lead: "Length:", text: "a one-mile (1.6 km) oval, asphalt." },
+            { lead: "Banking:", text: "0 to 11 degrees." },
+            { lead: "Opened:", text: "1964." },
+            {
+              lead: "Record:",
+              text: "the track describes Arie Luyendyk's 1996 qualifying lap of 183.599 mph (295.5 km/h) as a one-lap world record on a true one-mile oval."
+            },
+            {
+              lead: "IndyCar race:",
+              text: "250 laps in 2026. The 2027 distance: Not announced yet."
+            },
+            {
+              lead: "IndyCar at this track:",
+              text: "the 2026 race was the first since 2018. A record 565 on-track passes were made."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  gettingThere: {
+    key: "getting-there",
+    title: "Getting there",
+    sourceUrl: PARKING,
+    blocks: [
+      { paragraphs: ["The track is about 10 km (6 miles) south of I-10."] },
+      {
+        list: {
+          title: "Car",
+          items: [
+            {
+              lead: "General admission parking:",
+              text: "take Loop 202 exit 76 (Buckeye Road). From I-10 westbound, exits 126 (Estrella Parkway) and 128 (Litchfield) also lead to general parking."
+            },
+            {
+              lead: "Parking pass holders and accessible parking:",
+              text: "take Loop 202 exit 73 (Broadway)."
+            }
+          ]
+        }
+      },
+      {
+        list: {
+          title: "Parking",
+          items: [
+            {
+              lead: "Free general parking:",
+              text: "Entries J, K, L and M, with a tram from Cotton Lane and Harvick Lane."
+            },
+            {
+              lead: "Paid parking:",
+              text: "Preferred (Entry G), Premium and Curve (Entry E), El Mirage Road (Entry F) and motorcycles (Entry I). Prices: Not listed yet."
+            },
+            { lead: "Rideshare and taxi:", text: "drop-off at Entry E." }
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          { lead: "Airports:", text: "Not listed yet." },
+          { lead: "Public transport to the track:", text: "Not listed yet." }
+        ]
+      }
+    ]
+  },
+  gettingAround: {
+    key: "getting-around",
+    title: "Getting around on race weekend",
+    sourceUrl: PARKING,
+    blocks: [
+      {
+        list: {
+          items: [
+            {
+              lead: "Tram:",
+              text: "the free general parking lots have a tram from Cotton Lane and Harvick Lane."
+            },
+            { lead: "Rideshare and taxi:", text: "drop-off is at Entry E." },
+            {
+              lead: "The 2027 plan:",
+              text: "gate times, tram hours and parking prices for race weekend are Not listed yet."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  whereToStay: {
+    key: "where-to-stay",
+    title: "Where to stay",
+    blocks: [
+      { paragraphs: ["The track's site has no official hotel list."] },
+      {
+        list: {
+          items: [
+            {
+              lead: "On site:",
+              text: "camping in the Dunes, Trails and Flats areas. Prices aren't published online. You can ring the track on 866-408-7223."
+            },
+            { lead: "Hotel areas and drive times:", text: "Not listed yet." }
+          ]
+        }
+      }
+    ]
+  },
+  whereToSit: {
+    key: "where-to-sit",
+    title: "Where to sit",
+    blocks: [
+      {
+        paragraphs: ["Sections and admission types are on the race page above."]
+      }
+    ]
+  },
+  faq: [
+    {
+      question: "How far is the track from I-10?",
+      answer: "About 10 km (6 miles) south of I-10."
+    },
+    {
+      question: "Is parking free?",
+      answer:
+        "General parking is free at Entries J, K, L and M, with a tram. Paid lots are at other entries. Their prices are not listed yet."
+    },
+    { question: "Where do rideshares drop off?", answer: "At Entry E." },
+    { question: "How long is the oval?", answer: "1.6 km (1 mile)." },
+    { question: "When did the track open?", answer: "1964." },
+    {
+      question: "Can I camp at the track?",
+      answer:
+        "Yes. On-site camping is available in the Dunes, Trails and Flats areas."
+    }
+  ],
+  sources: {
+    intro: "Official pages, checked December 7, 2026.",
+    items: [
+      {
+        publisher: "Phoenix Raceway",
+        text: [
+          source("About Phoenix Raceway", ABOUT),
+          ", ",
+          source("parking and directions", PARKING),
+          " and ",
+          source("FAQs", FAQS)
+        ]
+      },
+      {
+        publisher: "IndyCar",
+        text: [source("Phoenix 2027 event page", INDYCAR_EVENT)]
+      }
+    ]
+  }
+}
+
+const RACE_START = `Race start: ${factText(RACE_PAGE.atAGlance, "Race start")}`
+
+const TEMPLATE: IndyCarTemplate = {
+  race: {
+    currency: "USD",
+    laps: null,
+    distanceKm: null,
+    startTime: null,
+    scheduleProvisional: true,
+    lowestPrice: { amount: 89, currency: "USD", blankReason: null }
+  },
+  heroDateText: "March 12–14, 2027",
+  placeText: "Avondale, Arizona, USA",
+  tiles: [
+    {
+      icon: "calendar",
+      label: "Race day",
+      value: factText(RACE_PAGE.atAGlance, "Race day"),
+      meta: RACE_START
+    },
+    {
+      icon: "calendar",
+      label: "Race weekend",
+      value: "March 12–14, 2027",
+      meta: "A NASCAR weekend"
+    },
+    {
+      icon: "gauge",
+      label: "Track",
+      value: factText(RACE_PAGE.atAGlance, "Track"),
+      meta: `Banking ${factText(CIRCUIT_GUIDE.atAGlance, "Banking")}`
+    },
+    {
+      icon: "flag",
+      label: "Laps and distance",
+      value: factText(RACE_PAGE.atAGlance, "Distance"),
+      state: "pending"
+    },
+    {
+      icon: "plane",
+      label: "Nearest airport",
+      value: "Not listed yet",
+      state: "pending"
+    },
+    {
+      icon: "ticket",
+      label: "Tickets from",
+      value: "US$89 two-day ticket",
+      meta: `Saturday and Sunday. A holiday offer until ${PHOENIX_OFFER_ENDS}.`
+    },
+    {
+      icon: "users",
+      label: "Children",
+      value: "Youth 17 and under free",
+      meta: "In sections 155–165 on Saturday with a paid adult. Youth tickets from US$10 in select seats, with an adult."
+    },
+    {
+      icon: "parking",
+      label: "Parking",
+      value: factText(CIRCUIT_GUIDE.atAGlance, "Parking")
+    }
+  ],
+  tileRowLabels: [
+    "Race weekend",
+    "Race day",
+    "Race start",
+    "Distance",
+    "Track",
+    "Two-day ticket"
+  ],
+  trackCaption: factText(CIRCUIT_GUIDE.atAGlance, "Type"),
+  priceCards: [
+    {
+      title: "Two-day ticket, Saturday and Sunday",
+      price: 89,
+      from: true,
+      unit: "two days",
+      summary: `A holiday offer until ${PHOENIX_OFFER_ENDS}.`,
+      includes: [
+        {
+          included: true,
+          text: `Saturday: IndyCar race and ${SATURDAY_SUPPORT_RACE}.`
+        },
+        { included: true, text: "Sunday: NASCAR Cup race." }
+      ],
+      featured: true
+    },
+    {
+      title: "Saturday ticket",
+      price: null,
+      blankReason: "not_on_sale",
+      summary: `It covers the IndyCar race and the ${SATURDAY_SUPPORT_RACE}.`,
+      includes: []
+    }
+  ],
+  sellerCta: "Buy from the track",
+  seating: null,
+  mapKey: [],
+  airports: [],
+  stayAreas: [
+    {
+      name: "On site",
+      distanceKm: null,
+      note: "Camping in the Dunes, Trails and Flats areas. Prices aren't published online. You can ring the track on 866-408-7223."
+    },
+    {
+      name: "Hotel areas and drive times",
+      distanceKm: null,
+      note: "Not listed yet."
+    }
+  ],
+  travelModes: [
+    travelMode(CIRCUIT_GUIDE.gettingThere, "car", "Car"),
+    travelMode(CIRCUIT_GUIDE.gettingThere, "parking", "Parking"),
+    {
+      id: "race-weekend",
+      icon: "bus",
+      title: CIRCUIT_GUIDE.gettingAround.title,
+      items: CIRCUIT_GUIDE.gettingAround.blocks.flatMap(block =>
+        "list" in block ? block.list.items : []
+      ),
+      sourceUrl: CIRCUIT_GUIDE.gettingAround.sourceUrl
+    }
+  ],
+  travelNotes: [
+    ...paragraphsOf(CIRCUIT_GUIDE.gettingThere).slice(1),
+    ...paragraphsOf(CIRCUIT_GUIDE.whereToStay)
+  ]
+}
+
 export const PHOENIX_RACEWAY: IndyCarVenue = {
   slug: "phoenix-raceway",
   name: "Phoenix Raceway",
@@ -512,205 +845,7 @@ export const PHOENIX_RACEWAY: IndyCarVenue = {
   weekend: { start: "2027-03-12", end: "2027-03-14" },
   raceDays: ["2027-03-13"],
   racePage: RACE_PAGE,
-  circuitGuide: {
-    atAGlance: {
-      rows: [
-        { label: "Circuit", text: "Phoenix Raceway" },
-        {
-          label: "Where",
-          text: "Avondale, Arizona, USA, about 10 km (6 miles) south of I-10. Venue address: 7602 Jimmie Johnson Dr., Avondale, AZ 85323",
-          wide: true
-        },
-        {
-          label: "Type",
-          text: "One-mile oval, asphalt",
-          wide: true,
-          sourceUrl: ABOUT
-        },
-        { label: "Length", text: "1.6 km (1 mile)", sourceUrl: INDYCAR_EVENT },
-        { label: "Banking", text: "0 to 11 degrees", sourceUrl: ABOUT },
-        { label: "Opened", text: "1964", sourceUrl: ABOUT },
-        {
-          label: "Race in 2027",
-          text: "IndyCar race at Phoenix, Saturday, March 13",
-          wide: true,
-          sourceUrl: INDYCAR_PAGE
-        },
-        {
-          label: "Parking",
-          text: "Free general parking, with a tram",
-          wide: true,
-          sourceUrl: PARKING
-        },
-        {
-          label: "Camping",
-          text: "On site (Dunes, Trails and Flats)",
-          wide: true
-        }
-      ]
-    },
-    trackFacts: {
-      key: "track-facts",
-      title: "Track facts",
-      sourceUrl: ABOUT,
-      blocks: [
-        {
-          list: {
-            items: [
-              { lead: "Length:", text: "a one-mile (1.6 km) oval, asphalt." },
-              { lead: "Banking:", text: "0 to 11 degrees." },
-              { lead: "Opened:", text: "1964." },
-              {
-                lead: "Record:",
-                text: "the track describes Arie Luyendyk's 1996 qualifying lap of 183.599 mph (295.5 km/h) as a one-lap world record on a true one-mile oval."
-              },
-              {
-                lead: "IndyCar race:",
-                text: "250 laps in 2026. The 2027 distance: Not announced yet."
-              },
-              {
-                lead: "IndyCar at this track:",
-                text: "the 2026 race was the first since 2018. A record 565 on-track passes were made."
-              }
-            ]
-          }
-        }
-      ]
-    },
-    gettingThere: {
-      key: "getting-there",
-      title: "Getting there",
-      sourceUrl: PARKING,
-      blocks: [
-        { paragraphs: ["The track is about 10 km (6 miles) south of I-10."] },
-        {
-          list: {
-            title: "Car",
-            items: [
-              {
-                lead: "General admission parking:",
-                text: "take Loop 202 exit 76 (Buckeye Road). From I-10 westbound, exits 126 (Estrella Parkway) and 128 (Litchfield) also lead to general parking."
-              },
-              {
-                lead: "Parking pass holders and accessible parking:",
-                text: "take Loop 202 exit 73 (Broadway)."
-              }
-            ]
-          }
-        },
-        {
-          list: {
-            title: "Parking",
-            items: [
-              {
-                lead: "Free general parking:",
-                text: "Entries J, K, L and M, with a tram from Cotton Lane and Harvick Lane."
-              },
-              {
-                lead: "Paid parking:",
-                text: "Preferred (Entry G), Premium and Curve (Entry E), El Mirage Road (Entry F) and motorcycles (Entry I). Prices: Not listed yet."
-              },
-              { lead: "Rideshare and taxi:", text: "drop-off at Entry E." }
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            { lead: "Airports:", text: "Not listed yet." },
-            { lead: "Public transport to the track:", text: "Not listed yet." }
-          ]
-        }
-      ]
-    },
-    gettingAround: {
-      key: "getting-around",
-      title: "Getting around on race weekend",
-      sourceUrl: PARKING,
-      blocks: [
-        {
-          list: {
-            items: [
-              {
-                lead: "Tram:",
-                text: "the free general parking lots have a tram from Cotton Lane and Harvick Lane."
-              },
-              { lead: "Rideshare and taxi:", text: "drop-off is at Entry E." },
-              {
-                lead: "The 2027 plan:",
-                text: "gate times, tram hours and parking prices for race weekend are Not listed yet."
-              }
-            ]
-          }
-        }
-      ]
-    },
-    whereToStay: {
-      key: "where-to-stay",
-      title: "Where to stay",
-      blocks: [
-        { paragraphs: ["The track's site has no official hotel list."] },
-        {
-          list: {
-            items: [
-              {
-                lead: "On site:",
-                text: "camping in the Dunes, Trails and Flats areas. Prices aren't published online. You can ring the track on 866-408-7223."
-              },
-              { lead: "Hotel areas and drive times:", text: "Not listed yet." }
-            ]
-          }
-        }
-      ]
-    },
-    whereToSit: {
-      key: "where-to-sit",
-      title: "Where to sit",
-      blocks: [
-        {
-          paragraphs: [
-            "Sections and admission types are on the race page above."
-          ]
-        }
-      ]
-    },
-    faq: [
-      {
-        question: "How far is the track from I-10?",
-        answer: "About 10 km (6 miles) south of I-10."
-      },
-      {
-        question: "Is parking free?",
-        answer:
-          "General parking is free at Entries J, K, L and M, with a tram. Paid lots are at other entries. Their prices are not listed yet."
-      },
-      { question: "Where do rideshares drop off?", answer: "At Entry E." },
-      { question: "How long is the oval?", answer: "1.6 km (1 mile)." },
-      { question: "When did the track open?", answer: "1964." },
-      {
-        question: "Can I camp at the track?",
-        answer:
-          "Yes. On-site camping is available in the Dunes, Trails and Flats areas."
-      }
-    ],
-    sources: {
-      intro: "Official pages, checked December 7, 2026.",
-      items: [
-        {
-          publisher: "Phoenix Raceway",
-          text: [
-            source("About Phoenix Raceway", ABOUT),
-            ", ",
-            source("parking and directions", PARKING),
-            " and ",
-            source("FAQs", FAQS)
-          ]
-        },
-        {
-          publisher: "IndyCar",
-          text: [source("Phoenix 2027 event page", INDYCAR_EVENT)]
-        }
-      ]
-    }
-  },
+  circuitGuide: CIRCUIT_GUIDE,
+  template: TEMPLATE,
   photos: []
 }
