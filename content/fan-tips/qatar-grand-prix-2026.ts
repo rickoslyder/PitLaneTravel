@@ -5,7 +5,7 @@ export const qatarGrandPrix2026FanTips: FanTipsBox = {
   heading: "What fans wish they'd known: Qatar Grand Prix",
   calendarVerifiedOn: "2026-11-11",
   status: [
-    "The 2026 Qatar Grand Prix is on the official F1 calendar as of 11 November 2026, as Round 22, with the race on Sunday 29 November. Check ",
+    "The 2026 Qatar Grand Prix is on the official F1 calendar as of November 11, 2026, as Round 22, with the race on Sunday, November 29. Check ",
     {
       text: "formula1.com",
       href: "https://www.formula1.com/en/racing/2026"
@@ -84,7 +84,7 @@ export const qatarGrandPrix2026FanTips: FanTipsBox = {
     }
   ],
   footer:
-    "Based on 16 fan reports from r/GrandPrixTravel, Nov 2024–Nov 2025. Fan reports last checked 31 Oct 2026. Calendar status re-checked 11 Nov 2026.",
+    "Based on 16 fan reports from r/GrandPrixTravel, Nov 2024–Nov 2025. Fan reports last checked October 31, 2026. Calendar status re-checked November 11, 2026.",
   sources: [
     { label: "2024 race thread", href: "https://redd.it/1h4b6e8" },
     { label: "2025 race thread", href: "https://redd.it/1pas7t8" },

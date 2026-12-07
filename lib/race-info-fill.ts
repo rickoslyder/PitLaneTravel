@@ -19,6 +19,8 @@ import {
   type RaceFacts
 } from "@/lib/race-facts"
 import { raceHasFinished } from "@/lib/finished-race"
+import { withMiles } from "@/lib/format-distance"
+import { INDYCAR_TRACK_FACTS } from "@/data/series-track-facts"
 import { lapRecordForRace } from "@/lib/lap-record"
 import { guideSlugForRace } from "@/lib/race-guide-links"
 import { raceDatesLabel } from "@/lib/race-key-facts"
@@ -667,6 +669,15 @@ function pushUniqueLink(
   links.push(link)
 }
 
+/** The published kilometres as given, with miles. Ovals keep their official figure. */
+function publishedLengthText(km: number, miles: number | null | undefined) {
+  const text = withMiles(`${km} km`)
+  const official = Object.values(INDYCAR_TRACK_FACTS).find(
+    fact => fact.officialMiles && Number(fact.officialMiles) === miles
+  )?.officialMiles
+  return official ? `${text}, officially ${official} miles` : text
+}
+
 function factsCircuitCards(facts: RaceFacts): {
   cards: RaceInfoFillCard[]
   links: RaceInfoFillLink[]
@@ -677,7 +688,10 @@ function factsCircuitCards(facts: RaceFacts): {
     cards.push({
       kind: "length",
       label: "Length",
-      value: `${facts.circuit.length_km} km`,
+      value: publishedLengthText(
+        facts.circuit.length_km,
+        facts.circuit.length_mi
+      ),
       detail: clean(facts.circuit.note) ?? undefined
     })
   }
@@ -851,7 +865,7 @@ export function buildRaceInfoFill(
   if (!options.omitCircuitStats && circuit?.details) {
     const details = circuit.details
     if (!hasPublishedLength && details.length > 0) {
-      facts.push({ term: "Length", text: `${details.length} km` })
+      facts.push({ term: "Length", text: withMiles(`${details.length} km`) })
     }
     if (details.corners > 0) {
       facts.push({ term: "Layout", text: `${details.corners} corners` })

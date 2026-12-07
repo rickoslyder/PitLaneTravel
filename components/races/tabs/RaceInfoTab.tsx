@@ -11,6 +11,7 @@ import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { withGreatBritainEPrixAlias } from "@/config/formula-e-london"
 import { formatDisplayDates } from "@/lib/brand-format"
+import { replacedRoundDescription } from "@/lib/replaced-rounds"
 import { raceTrackMap } from "@/lib/race-track-map"
 import {
   buildRaceInfoFill,
@@ -60,7 +61,7 @@ export function raceInfoContent(
 } {
   const description = withGreatBritainEPrixAlias(
     race.slug,
-    race.description?.trim()
+    replacedRoundDescription(race.slug, race.description?.trim())
   )
   const showCircuit =
     raceCircuitFacts(race, options).length > 0 || lapRecordHasData(race)
@@ -266,7 +267,10 @@ export function RaceInfoTab({
   raceFacts
 }: RaceInfoTabProps) {
   const baseDescription = race.description?.trim()
-  const description = withGreatBritainEPrixAlias(race.slug, baseDescription)
+  const description = withGreatBritainEPrixAlias(
+    race.slug,
+    replacedRoundDescription(race.slug, baseDescription)
+  )
   const facts = raceCircuitFacts(race, { raceFacts })
   const hasLapRecord = lapRecordHasData(race)
   const showCircuit = facts.length > 0 || hasLapRecord

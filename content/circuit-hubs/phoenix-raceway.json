@@ -12,7 +12,7 @@
         "name": "Phoenix Sky Harbor International",
         "code": "PHX",
         "distance": null,
-        "note": "Hire a car or take a rideshare along the I-10 West to Exit 131 (Avondale Blvd), then head south for about 6 miles.",
+        "note": "Hire a car or take a rideshare along the I-10 West to Exit 131 (Avondale Blvd), then head south for about 10 km (6 miles).",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       },
@@ -55,7 +55,7 @@
           "items": [
             {
               "label": "Phoenix Sky Harbor International (PHX)",
-              "text": "Hire a car or take a rideshare along the I-10 West to Exit 131 (Avondale Blvd), then head south for about 6 miles."
+              "text": "Hire a car or take a rideshare along the I-10 West to Exit 131 (Avondale Blvd), then head south for about 10 km (6 miles)."
             },
             {
               "label": "Phoenix-Mesa Gateway (AZA)",

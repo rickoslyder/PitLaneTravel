@@ -116,6 +116,24 @@ describe("TrackMap outside Formula 1", () => {
     }
   })
 
+  it("draws the licensed outline when nothing is stored, outside Formula 1", () => {
+    const circuitName = "Circuit de la Sarthe"
+    expect(
+      raceTrackMap({ seriesSlug: "wec", circuitName, storedUrl: null })
+    ).toMatchObject({
+      kind: "licensed",
+      map: { slug: "circuit-de-la-sarthe" }
+    })
+    for (const seriesSlug of ["f1", null]) {
+      expect(
+        raceTrackMap({ seriesSlug, circuitName, storedUrl: null })
+      ).toBeNull()
+    }
+    expect(
+      trackMapForSlug("circuit-de-la-sarthe")!.usedOn.map(use => use.href)
+    ).toContain("/races/24-hours-of-le-mans-2027-wec-2027")
+  })
+
   it("keeps the stored diagram on Formula 1 pages", () => {
     const storedUrl = `${BUCKET}/spain_circuit.png`
     expect(

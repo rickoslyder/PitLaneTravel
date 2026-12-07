@@ -2,7 +2,8 @@
  * On-sale facts for 2027 MotoGP, WEC and Formula E rounds.
  * Taken from the guide
  * content/guides/2027-ticket-on-sale-dates-motogp-wec-formula-e.mdx
- * (checked 28 Nov 2026). A round with no opening date keeps onSaleDate null.
+ * (checked November 28, 2026; Assen re-checked December 7, 2026). A round with
+ * no opening date keeps onSaleDate null.
  */
 
 export type SeriesTicketSaleStatus = "on_sale" | "not_on_sale"
@@ -95,7 +96,7 @@ function buildSeriesTicketSales(): Record<string, SeriesTicketSale> {
   assign(
     sales,
     ["grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027"],
-    notOnSale(MOTOGP, "https://tickets.motogp.com/en/21141-netherlands/")
+    onSale(MOTOGP, "https://tickets.motogp.com/en/21141-netherlands/")
   )
   assign(
     sales,
@@ -184,7 +185,8 @@ function buildSeriesTicketSales(): Record<string, SeriesTicketSale> {
     ["totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027"],
     onSale(
       "Ticketmaster Belgium",
-      "https://www.ticketmaster.be/artist/totalenergies-6-hours-of-spa-francorchamps-tickets/965907"
+      "https://www.ticketmaster.be/artist/totalenergies-6-hours-of-spa-francorchamps-tickets/965907",
+      "2026-06-16"
     )
   )
   assign(

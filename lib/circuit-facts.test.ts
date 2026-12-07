@@ -1,8 +1,11 @@
-import { readFileSync } from "node:fs"
+import { readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { INDYCAR_VENUES } from "@/content/indycar-venues"
-import { INDYCAR_TRACK_FACTS } from "@/data/series-track-facts"
+import {
+  INDYCAR_TRACK_FACTS,
+  MOTOGP_TRACK_FACTS
+} from "@/data/series-track-facts"
 import { withMiles } from "@/lib/format-distance"
 import { circuitFacts, wecRaceFormat } from "./circuit-facts"
 
@@ -207,9 +210,12 @@ describe("circuit facts by series", () => {
 
   it("shows no unrounded mile figure in any IndyCar venue guide", () => {
     for (const venue of INDYCAR_VENUES) {
-      expect(JSON.stringify(venue), venue.slug).not.toMatch(
-        /\d\.\d{2,}[ -]miles?\b/
-      )
+      // Official oval lengths and the Portland organiser's own figure are
+      // quoted as published, beside the rounded conversion.
+      const converted = JSON.stringify(venue)
+        .replace(/officially (1\.015|1\.25) miles/g, "")
+        .replace("The organiser gives 1.964 miles.", "")
+      expect(converted, venue.slug).not.toMatch(/\d\.\d{2,}[ -]miles?\b/)
     }
   })
 
@@ -225,5 +231,41 @@ describe("circuit facts by series", () => {
         )
       )
     }
+  })
+})
+
+describe("official oval lengths and MotoGP circuit sheets", () => {
+  it.each([
+    ["Milwaukee Mile", "1.015"],
+    ["World Wide Technology Raceway (Gateway)", "1.25"]
+  ])("keeps the official %s figure beside the conversion", (name, miles) => {
+    const [length] = circuitFacts({
+      seriesSlug: "indycar",
+      circuitName: name,
+      season: 2027
+    })
+    expect(length.officialMiles).toBe(miles)
+  })
+
+  it("matches each MotoGP length to the published 2026 race facts", () => {
+    const folder = path.join(process.cwd(), "content/race-facts")
+    const published = readdirSync(folder)
+      .filter(name => name.endsWith("-motogp-2026.json"))
+      .map(
+        name =>
+          JSON.parse(readFileSync(path.join(folder, name), "utf8")).circuit
+            ?.length_km
+      )
+    for (const [slug, fact] of Object.entries(MOTOGP_TRACK_FACTS)) {
+      expect(published, slug).toContain(fact.km)
+    }
+  })
+
+  it("fills a 2027 MotoGP round, and nothing for 2026", () => {
+    const input = { seriesSlug: "motogp", circuitName: "TT Circuit Assen" }
+    expect(
+      circuitFacts({ ...input, season: 2027 }).map(fact => fact.value)
+    ).toEqual(["4.542", "18"])
+    expect(circuitFacts({ ...input, season: 2026 })).toEqual([])
   })
 })

@@ -23,7 +23,7 @@ function FactValue({ fact }: { fact: CircuitFact }) {
       {figure}
       <div className="text-muted-foreground text-xs sm:text-sm">
         {fact.unit === "km" && fact.km
-          ? `km (${milesText(fact.km)})`
+          ? `km (${milesText(fact.km)})${fact.officialMiles ? `, officially ${fact.officialMiles} miles` : ""}`
           : fact.unit}
       </div>
     </div>

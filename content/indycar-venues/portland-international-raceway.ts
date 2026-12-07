@@ -526,7 +526,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Length:",
-              text: "3.17 km (2 miles), as published by IndyCar."
+              text: "3.17 km (2 miles), as published by IndyCar. The organiser gives 1.964 miles."
             },
             { lead: "Turns:", text: "12." },
             {

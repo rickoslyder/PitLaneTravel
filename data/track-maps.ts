@@ -388,6 +388,10 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
       {
         href: "/circuits/circuit-de-la-sarthe/grandstands",
         name: "the grandstand guide"
+      },
+      {
+        href: "/races/24-hours-of-le-mans-2027-wec-2027",
+        name: "the 24 Hours of Le Mans 2027 race page"
       }
     ]
   },

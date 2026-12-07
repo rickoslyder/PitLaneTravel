@@ -173,7 +173,8 @@ function raceDetail(race: CircuitHubRace): string {
     race.dates,
     race.sprint ? "Sprint weekend" : null,
     race.state === "live" ? "On now" : null,
-    race.state === "finished" ? "Finished" : null
+    race.state === "finished" ? "Finished" : null,
+    race.state === "cancelled" ? "Cancelled" : null
   ]
     .filter(Boolean)
     .join(" · ")

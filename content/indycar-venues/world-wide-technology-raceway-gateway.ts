@@ -515,7 +515,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Layout",
-        text: "2.0 km (1.2 miles) oval, egg-shaped, with varying banking",
+        text: "2.0 km (1.2 miles) oval, officially 1.25 miles, egg-shaped, with varying banking",
         wide: true,
         sourceUrl: INDYCAR_EVENT_2027
       },
@@ -554,7 +554,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Layout:",
-              text: "a 2.0 km (1.2 miles) oval, egg-shaped, with varying banking."
+              text: "a 2.0 km (1.2 miles) oval, officially 1.25 miles, egg-shaped, with varying banking."
             },
             {
               lead: "Race distance:",
@@ -725,7 +725,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       question: "Can I camp?",
       answer: "Yes. The raceway has camping. IndyCar weekend prices: Not listed yet."
     },
-    { question: "How long is the track?", answer: "2.0 km (1.2 miles)." }
+    { question: "How long is the track?", answer: "2.0 km (1.2 miles), officially 1.25 miles." }
   ],
   sources: {
     intro: "Official pages, checked December 7, 2026.",

@@ -582,6 +582,7 @@ export function RaceDetailsPage({
                 />
               ) : finished ? (
                 <FinishedRaceNotice
+                  raceSlug={race.slug}
                   series={race.series}
                   followOn={finishedRaceFollowOn}
                   className="text-muted-foreground"
@@ -735,6 +736,7 @@ export function RaceDetailsPage({
                     />
                   ) : finished ? (
                     <FinishedRaceNotice
+                      raceSlug={race.slug}
                       series={race.series}
                       followOn={finishedRaceFollowOn}
                       className="text-muted-foreground"

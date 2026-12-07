@@ -42,6 +42,7 @@ import {
 } from "@/lib/circuit-hubs"
 import { racePagePath } from "@/lib/circuit-race-links"
 import { raceHasFinished } from "@/lib/finished-race"
+import { roundWasReplaced } from "@/lib/replaced-rounds"
 import {
   formatBestFor,
   formatCoverSun,
@@ -191,7 +192,7 @@ export interface CircuitHubRace {
   dates: string
   href: string
   sprint: boolean
-  state: "upcoming" | "live" | "finished"
+  state: "upcoming" | "live" | "finished" | "cancelled"
 }
 
 export interface CircuitHubLink {
@@ -448,7 +449,9 @@ function toHubRace(
     href,
     sprint: race.is_sprint_weekend,
     state: finished
-      ? "finished"
+      ? roundWasReplaced(race.slug)
+        ? "cancelled"
+        : "finished"
       : race.status === "in_progress"
         ? "live"
         : "upcoming"

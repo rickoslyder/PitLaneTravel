@@ -10,6 +10,8 @@ import {
 } from "@/data/indycar-circuit-types"
 import {
   INDYCAR_TRACK_FACTS,
+  MOTOGP_TRACK_FACTS,
+  MOTOGP_TRACK_FACTS_FROM_SEASON,
   WEC_LAP_LENGTH_KM
 } from "@/data/series-track-facts"
 import { slugify } from "@/lib/series"
@@ -20,6 +22,8 @@ export interface CircuitFact {
   /** "km" adds the site miles bracket. "turns" is the suffix under the figure. */
   unit?: "km" | "turns"
   km?: number
+  /** An official figure in miles, shown after the converted bracket. */
+  officialMiles?: string
 }
 
 export interface CircuitFactDetails {
@@ -158,15 +162,18 @@ export function circuitFacts(input: {
       (input.season ?? 0) >= INDYCAR_VENUE_FACTS_FROM_SEASON
         ? INDYCAR_TRACK_FACTS[circuit]
         : undefined
+    const officialMiles = INDYCAR_TRACK_FACTS[circuit]?.officialMiles
+    const official = officialMiles ? { officialMiles } : {}
     if (venue && !input.hasPublishedLength) {
       facts.push({
         label: "Length",
         value: venue.km,
         unit: "km",
-        km: Number(venue.km)
+        km: Number(venue.km),
+        ...official
       })
     } else if (length) {
-      facts.push(lengthFact(length, "Length"))
+      facts.push({ ...lengthFact(length, "Length"), ...official })
     }
     const turns = venue?.turns ?? corners
     if (turns) facts.push(turnsFact(turns, "Turns"))
@@ -175,9 +182,14 @@ export function circuitFacts(input: {
     return facts
   }
 
-  if (length) facts.push(lengthFact(length, "Length"))
-  if (corners)
-    facts.push(turnsFact(corners, series === "f1" ? "Corners" : "Turns"))
+  const motogp =
+    series === "motogp" && (input.season ?? 0) >= MOTOGP_TRACK_FACTS_FROM_SEASON
+      ? MOTOGP_TRACK_FACTS[circuit]
+      : undefined
+  const lap = length ?? (input.hasPublishedLength ? null : (motogp?.km ?? null))
+  const turns = corners ?? motogp?.turns
+  if (lap) facts.push(lengthFact(lap, "Length"))
+  if (turns) facts.push(turnsFact(turns, series === "f1" ? "Corners" : "Turns"))
 
   if (series === "f1") {
     const drs = positive(details?.drs_zones)

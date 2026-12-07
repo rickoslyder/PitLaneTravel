@@ -38,6 +38,7 @@ import { cn } from "@/lib/utils"
 import { toast } from "sonner"
 import { seriesDisplayName } from "@/lib/series"
 import { raceHasFinished } from "@/lib/finished-race"
+import { roundWasReplaced } from "@/lib/replaced-rounds"
 import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
 import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { useEffect, useState, useMemo } from "react"
@@ -138,7 +139,7 @@ export function RaceHero({
       case "upcoming":
         return "Upcoming"
       case "completed":
-        return "Completed"
+        return roundWasReplaced(race.slug) ? "Cancelled" : "Completed"
       case "cancelled":
         return "Cancelled"
       default:
@@ -287,6 +288,7 @@ export function RaceHero({
             >
               {finished ? (
                 <FinishedRaceNotice
+                  raceSlug={race.slug}
                   series={race.series}
                   followOn={finishedRaceFollowOn}
                   className="text-white"
@@ -465,6 +467,7 @@ export function RaceHero({
             <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4">
               {finished ? (
                 <FinishedRaceNotice
+                  raceSlug={race.slug}
                   series={race.series}
                   followOn={finishedRaceFollowOn}
                   className="text-white"

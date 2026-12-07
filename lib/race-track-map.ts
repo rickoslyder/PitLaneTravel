@@ -3,8 +3,9 @@
  *
  * The stored circuit diagrams for shared venues are Formula 1 graphics, with
  * Formula 1 overtaking-zone labels drawn into the image. Only Formula 1 pages
- * use them. Every other series gets the licensed outline in data/track-maps.ts.
- * A page with no stored diagram stays without one.
+ * use them. Every other series gets the licensed outline in data/track-maps.ts,
+ * whether or not a diagram is stored. A Formula 1 page, or a page whose series
+ * is unknown, stays without a diagram when none is stored.
  */
 
 import { trackMapForSlug, type TrackMapRecord } from "@/data/track-maps"
@@ -30,13 +31,12 @@ export function raceTrackMap(input: {
   storedUrl: string | null | undefined
 }): RaceTrackMap | null {
   const src = input.storedUrl?.trim()
-  if (!src) return null
-  if (input.seriesSlug?.trim().toLowerCase() === "f1") {
-    return { kind: "stored", src }
-  }
+  const series = input.seriesSlug?.trim().toLowerCase()
+  if (series === "f1") return src ? { kind: "stored", src } : null
+  if (!series && !src) return null
   const map = trackMapForSlug(
     input.circuitName ? slugify(input.circuitName) : null
   )
   if (map) return { kind: "licensed", map }
-  return isFormula1Diagram(src) ? null : { kind: "stored", src }
+  return src && !isFormula1Diagram(src) ? { kind: "stored", src } : null
 }
