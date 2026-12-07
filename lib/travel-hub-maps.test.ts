@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import circuitData from "@/data/travel-hub-maps/locator-circuits.json"
 import {
+  EUROPE_MAP,
   WORLD_CLUSTER_PX,
   WORLD_MAP,
   clusterPins,
@@ -47,6 +48,31 @@ describe("clusterPins", () => {
 
   it("returns nothing for no pins", () => {
     expect(clusterPins([], 24)).toEqual([])
+  })
+
+  it("groups the coincident Bugatti and Sarthe pins into one Europe cluster", () => {
+    const pins = pinsForCircuits(EUROPE_MAP, [
+      {
+        slug: "bugatti-circuit",
+        latitude: 47.9333333,
+        longitude: 0.2333333
+      },
+      {
+        slug: "circuit-de-la-sarthe",
+        latitude: 47.9333333,
+        longitude: 0.2333333
+      }
+    ])
+    expect(pins).toHaveLength(2)
+    expect([pins[0]!.x, pins[0]!.y]).toEqual([pins[1]!.x, pins[1]!.y])
+
+    const minDist = (WORLD_CLUSTER_PX * EUROPE_MAP.w) / 320
+    const clusters = clusterPins(pins, minDist)
+    expect(clusters).toHaveLength(1)
+    expect(clusters[0]!.members.map(member => member.slug).sort()).toEqual([
+      "bugatti-circuit",
+      "circuit-de-la-sarthe"
+    ])
   })
 
   it.each([320, 343, 800, 900])(

@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import {
   buildArticleJsonLd,
   buildGuideBreadcrumbJsonLd,
+  formatGuideDate,
   getGuide,
   listGuides,
   parseGuideSource,
@@ -153,7 +154,7 @@ describe("guide content loader", () => {
       ])
     )
     expect(
-      two!.body.match(/16–18 April, with the race on Sunday 18 April \[18\]/)
+      two!.body.match(/April 16–18, with the race on Sunday, April 18 \[18\]/)
     ).toHaveLength(1)
     expect(which!.body).toContain(
       "[Two Races, One Trip: Best Cross-Series Pairings for 2027](/guides/two-races-one-trip-2027)"
@@ -194,7 +195,7 @@ describe("guide content loader", () => {
       expect(guide.body).not.toContain("(TBD)")
       expect(guide.body).not.toContain("Editor:")
       expect(guide.body).toContain(
-        "## Key dates and official sources (checked 31 Oct 2026)"
+        "## Key dates and official sources (checked Oct 31, 2026)"
       )
       expect(guide.body).toContain("## Sources")
     }
@@ -297,6 +298,14 @@ A sentence.
         "grand-prix-of-san-marino-and-the-rimini-riviera-2026-motogp-2026"
       )
     ).toBe("Grand Prix of San Marino and the Rimini Riviera")
+  })
+})
+
+describe("formatGuideDate", () => {
+  it("writes a guide stamp month first with the full month", () => {
+    expect(formatGuideDate("2026-09-16")).toBe("September 16, 2026")
+    expect(formatGuideDate("2026-11-28")).toBe("November 28, 2026")
+    expect(formatGuideDate("2026-12-07")).toBe("December 7, 2026")
   })
 })
 

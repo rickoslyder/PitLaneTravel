@@ -82,15 +82,16 @@ export type SitemapRaceRow = {
 
 /**
  * A race detail or history URL belongs in the sitemap when the race has a
- * slug and is not cancelled. Past weekends stay listed beside upcoming races.
- * The race page does not noindex them.
+ * slug. Past weekends stay listed beside upcoming races, and cancelled races
+ * stay listed too: their pages are still published (HTTP 200, self-canonical,
+ * no robots noindex), so leaving them out made the sitemap disagree with the
+ * page. The race page does not noindex them.
  */
 export function isSitemapIndexableRace(race: {
   slug: string | null
   status?: string | null
 }): boolean {
-  if (!race.slug) return false
-  return race.status !== "cancelled"
+  return race.slug != null
 }
 
 /** Production canonical: www origin, path only, no query or hash. */
@@ -141,7 +142,7 @@ export function sitemapRaceDetailEntries(
 
 /**
  * History pages exist only when a history row does. Past races are included.
- * Cancelled races stay out, matching the race detail rule.
+ * Cancelled races with a history row stay in, matching the race detail rule.
  */
 export function sitemapRaceHistoryEntries(
   races: readonly SitemapRaceRow[]

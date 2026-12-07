@@ -122,13 +122,13 @@ describe("WEC Launch Week and Baku 2027 guides", () => {
 
     expect(wec!.title).toBe("WEC 2027 Tickets: Which Round to Book")
     expect(wec!.description).toBe(
-      "All nine 2027 WEC rounds compared: dates, cheapest official tickets and which race suits you, from Silverstone's return to Le Mans, after Launch Week ran 10–16 November 2026."
+      "All nine 2027 WEC rounds compared: dates, cheapest official tickets and which race suits you, from Silverstone's return to Le Mans, after Launch Week ran November 10–16, 2026."
     )
     expect(baku!.title).toBe(
       "Azerbaijan Grand Prix 2027 Tickets: Best Grandstands"
     )
     expect(baku!.description).toBe(
-      "Compare every grandstand's price and view, and plan your trip to the 24–26 September race, with promoter prices checked 28 Nov 2026."
+      "Compare every grandstand's price and view, and plan your trip to the September 24–26 race, with promoter prices checked Nov 28, 2026."
     )
     expect(baku!.headline).toBe(
       "Azerbaijan Grand Prix 2027 tickets: best grandstands and planning your trip"
@@ -139,7 +139,7 @@ describe("WEC Launch Week and Baku 2027 guides", () => {
       expect(guide.updatedAt).toBe("2026-11-28")
       expect(guide.author).toBe("PitLane Travel")
       expect(guide.body).toContain(
-        "**Last checked: Saturday 28 November 2026.**"
+        "**Last checked: Saturday, November 28, 2026.**"
       )
       for (const marker of PRIVATE_MARKERS) {
         expect(guide.body).not.toContain(marker)
@@ -147,8 +147,8 @@ describe("WEC Launch Week and Baku 2027 guides", () => {
       expect(guide.body).not.toContain("```")
     }
 
-    expect(wec!.body.match(/Not shown \(8 Nov\)/g)).toHaveLength(11)
-    expect(wec!.body).toContain("**¥9,000 (25% off), 10–16 Nov**")
+    expect(wec!.body.match(/Not shown \(Nov 8\)/g)).toHaveLength(11)
+    expect(wec!.body).toContain("**¥9,000 (25% off), Nov 10–16**")
     expect(wec!.body).toContain("June early-bird from-price")
     expect(baku!.body).not.toMatch(/early[- ]bird/i)
     expect(baku!.body).toContain(

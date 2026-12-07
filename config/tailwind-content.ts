@@ -50,6 +50,10 @@ export const adminOnlyModules = [
  * public sheet. Nothing imports date-picker.
  */
 export const unreferencedModules = [
+  // Unused shadcn sidebar. Nothing imports it, including the admin routes
+  // (admin uses app/admin/_components/admin-sidebar.tsx). Drop it from this
+  // list if it is ever imported, so its utilities are scanned again.
+  "./components/ui/sidebar.tsx",
   "./app/components/ui/circuit-select.tsx",
   "./components/trip-planner-button.tsx",
   "./components/ui/aspect-ratio.tsx",

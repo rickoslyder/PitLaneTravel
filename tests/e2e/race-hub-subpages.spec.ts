@@ -92,7 +92,7 @@ test.describe("Abu Dhabi fan-type sub-pages", () => {
       expect(html).not.toContain("VideoObject")
       expect(html).not.toContain("SportsEvent")
       expect(html).not.toContain("f1-2027-general-admission-vs-grandstand")
-      expect(html).toContain("was held on Sunday 6 December 2026")
+      expect(html).toContain("was held on Sunday, December 6, 2026")
 
       const blocks = await page
         .locator('script[type="application/ld+json"]')

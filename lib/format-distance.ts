@@ -92,8 +92,12 @@ const AFTER_MILES = /\b(?:mi|miles?)\s*\(\s*(?:about\s+)?$/i
 /** A miles figure written with the abbreviation "mi". */
 const MI_UNIT = /(\d+(?:\.\d+)?)\s*mi\b/gi
 
-/** Spell out a miles figure that still uses "mi", e.g. "18 mi" → "18 miles". */
-function normaliseMi(text: string): string {
+/**
+ * Spell out a miles figure that still uses "mi", e.g. "18 mi" → "18 miles",
+ * "1 mi" → "1 mile". The figure itself is kept as written. Use this, rather
+ * than withMiles, for published copy that should only lose the abbreviation.
+ */
+export function spellOutMiles(text: string): string {
   return text.replace(MI_UNIT, (_match, value: string) => {
     const unit = Number(value) === 1 ? "mile" : "miles"
     return `${value} ${unit}`
@@ -104,7 +108,7 @@ export function withMiles(
   text: string,
   style: DistanceUnitStyle = "short"
 ): string {
-  return normaliseMi(
+  return spellOutMiles(
     text.replace(KM_FIGURE, (match, about, first, dash, second, offset) => {
       // Miles-first copy ("about 14 miles (23 km)") is already converted.
       const before = text.slice(0, offset as number)

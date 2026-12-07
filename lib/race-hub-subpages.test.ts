@@ -31,7 +31,7 @@ const COPY = {
   "first-timers": {
     title: "Abu Dhabi GP for first-timers: tickets, app, what to expect",
     description:
-      "First Abu Dhabi Grand Prix? How app-only tickets work, what's included, how the concerts work, December weather and UK visa rules. Checked 7 Dec 2026.",
+      "First Abu Dhabi Grand Prix? How app-only tickets work, what's included, how the concerts work, December weather and UK visa rules. Checked December 7, 2026.",
     headline:
       "Abu Dhabi Grand Prix for first-timers: tickets, timings and what to expect at Yas Marina",
     breadcrumbLabel: "First-timers"
@@ -39,7 +39,7 @@ const COPY = {
   "with-kids": {
     title: "Abu Dhabi GP with kids: tickets, ages and ear protection",
     description:
-      "Taking children to the Abu Dhabi GP? Who needs a ticket, 12+ and 21+ areas, baby food, ear protection and getting around Yas Island. Checked 16 Nov 2026.",
+      "Taking children to the Abu Dhabi GP? Who needs a ticket, 12+ and 21+ areas, baby food, ear protection and getting around Yas Island. Checked November 16, 2026.",
     headline:
       "Abu Dhabi Grand Prix with kids: child tickets, age limits, ear protection and food rules",
     breadcrumbLabel: "With kids"
@@ -47,7 +47,7 @@ const COPY = {
   "what-to-bring": {
     title: "What can you bring to the Abu Dhabi GP? Yas Marina rules",
     description:
-      "Abu Dhabi GP bag, camera, flag and water rules, the full Yas Marina banned list, no cloakroom, and a December packing list. Checked 16 Nov 2026.",
+      "Abu Dhabi GP bag, camera, flag and water rules, the full Yas Marina banned list, no cloakroom, and a December packing list. Checked November 16, 2026.",
     headline:
       "What you can bring to the Abu Dhabi Grand Prix: Yas Marina banned items, bags and cameras",
     breadcrumbLabel: "What to bring"
@@ -94,7 +94,7 @@ describe("Abu Dhabi fan-type sub-page copy", () => {
       expect(page.breadcrumbLabel).toBe(COPY[slug].breadcrumbLabel)
       expect(page.hubBreadcrumbLabel).toBe("Abu Dhabi GP")
       expect(page.article).toContain(
-        "The 2026 Abu Dhabi Grand Prix was held on Sunday 6 December 2026."
+        "The 2026 Abu Dhabi Grand Prix was held on Sunday, December 6, 2026."
       )
       expect(page.article).not.toContain("when this was drafted")
       expect(page.article).not.toContain(GA_VS_GRANDSTAND_SLUG)
@@ -250,7 +250,7 @@ describe("Abu Dhabi fan-type sub-page copy", () => {
 })
 
 describe("race hub sub-page template rules", () => {
-  const overview = `${Array.from({ length: 66 }, (_, index) => `word${index}`).join(" ")} checked 16 Nov 2026`
+  const overview = `${Array.from({ length: 66 }, (_, index) => `word${index}`).join(" ")} checked November 16, 2026`
 
   function draftPage(overrides: Record<string, unknown> = {}) {
     return {
@@ -289,7 +289,7 @@ describe("race hub sub-page template rules", () => {
     ).toThrow(/year/)
     expect(() =>
       parseRaceHubSubpage(
-        draftPage({ overview: "Too short, checked 16 Nov 2026." })
+        draftPage({ overview: "Too short, checked November 16, 2026." })
       )
     ).toThrow(/60–90/)
     expect(() =>

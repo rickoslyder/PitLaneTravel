@@ -53,4 +53,19 @@ describe("ticket tile label", () => {
       })
     ).toBeNull()
   })
+
+  it("labels the coming-soon state as not on sale yet", () => {
+    expect(TICKET_TILE_LABELS.coming_soon).toBe("Tickets not on sale yet")
+  })
+
+  it("never puts 'coming soon' on a ticket chip label", () => {
+    const labels = [
+      ...Object.values(TICKET_TILE_LABELS),
+      TICKETS_LISTED_TILE_LABEL,
+      TICKETS_NOT_LISTED_TILE_LABEL
+    ]
+    for (const label of labels) {
+      expect(label, label).not.toMatch(/coming soon/i)
+    }
+  })
 })

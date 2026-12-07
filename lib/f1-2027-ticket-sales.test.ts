@@ -23,7 +23,7 @@ function visibleFaq(body: string): Array<{ name: string; text: string }> {
   })
 }
 
-/** Same partition as the 3 Nov count: a row that names both labels counts as Reported. */
+/** Same partition as the Nov 3 count: a row that names both labels counts as Reported. */
 function statusBucket(
   status: string
 ): "Confirmed" | "Reported" | "Not announced" {
@@ -74,9 +74,9 @@ describe("2027 F1 ticket on-sale guide", () => {
         .filter(row => statusBucket(row.status) === "Reported")
         .map(row => row.race)
     ).toEqual([
-      "Portugal (18–20 Jun)",
-      "Hungary (30 Jul–1 Aug)",
-      "São Paulo (5–7 Nov, sprint)"
+      "Portugal (Jun 18–20)",
+      "Hungary (Jul 30–Aug 1)",
+      "São Paulo (Nov 5–7, sprint)"
     ])
     expect(
       f1TicketSales2027
@@ -84,7 +84,7 @@ describe("2027 F1 ticket on-sale guide", () => {
         .map(row => row.race.split(" (")[0])
     ).toEqual(["China", "Türkiye", "Las Vegas", "Qatar", "Abu Dhabi"])
     expect(guide!.body).toContain(
-      "**Count on 28 Nov 2026:** 16 Confirmed, 3 Reported (Portugal, Hungary's opening date, and São Paulo's phase dates) and 5 Not announced."
+      "**Count on Nov 28, 2026:** 16 Confirmed, 3 Reported (Portugal, Hungary's opening date, and São Paulo's phase dates) and 5 Not announced."
     )
     const nextSales = guide!.body.split("## Next sales to watch")[1] ?? ""
     expect(nextSales.indexOf("**Suzuka:")).toBeLessThan(
@@ -104,9 +104,9 @@ describe("2027 F1 ticket on-sale guide", () => {
       row.race.startsWith("Mexico City")
     )
     expect(mexico?.status).toBe("**Confirmed**")
-    expect(mexico?.onSaleDate).toContain("5–Fri 6 Nov")
-    expect(mexico?.onSaleDate).toContain("9–Tue 10 Nov")
-    expect(mexico?.onSaleDate).toContain("11 Nov 2026")
+    expect(mexico?.onSaleDate).toContain("Thu, Nov 5–Fri, Nov 6")
+    expect(mexico?.onSaleDate).toContain("Mon, Nov 9–Tue, Nov 10")
+    expect(mexico?.onSaleDate).toContain("Nov 11, 2026")
     expect(mexico?.onSaleDate).toContain("Limit 8 per transaction")
     expect(mexico?.seller).toContain("Ticketmaster")
 
@@ -117,13 +117,13 @@ describe("2027 F1 ticket on-sale guide", () => {
       "On sale: **Confirmed**. Phase dates: **Reported**"
     )
     expect(saoPaulo?.onSaleDate).toContain(
-      "Porto Bank cardholders from Mon 9 Nov 2026, 12:00 BRT / 15:00 UK (reported)"
+      "Porto Bank cardholders from Mon, Nov 9, 2026, 12:00 BRT / 15:00 UK (reported)"
     )
     expect(saoPaulo?.onSaleDate).toContain(
-      "Amex Thu 12 Nov 2026, 12:00 BRT / 15:00 UK (reported)"
+      "Amex Thu, Nov 12, 2026, 12:00 BRT / 15:00 UK (reported)"
     )
     expect(saoPaulo?.onSaleDate).toContain(
-      "General sale Mon 16 Nov 2026, 12:00 BRT / 15:00 UK (reported)"
+      "General sale Mon, Nov 16, 2026, 12:00 BRT / 15:00 UK (reported)"
     )
     expect(saoPaulo?.onSaleDate).toContain("Limit 4 per CPF (reported)")
     expect(saoPaulo?.onSaleDate).toContain("Eventim")
