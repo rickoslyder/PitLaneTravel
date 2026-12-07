@@ -42,6 +42,7 @@ import {
   formatUkDatesInText
 } from "@/lib/brand-format"
 import { cn } from "@/lib/utils"
+import { CardTable } from "@/components/circuits/card-table"
 import "@/styles/prose.css"
 
 interface RaceInfoTabProps {
@@ -244,7 +245,7 @@ function InfoFactCard({ card }: { card: RaceInfoFillCard }) {
   return (
     <article
       data-info-card={card.kind}
-      className="border-border bg-card rounded-lg border p-4"
+      className="border-border bg-card min-w-0 rounded-lg border p-4"
     >
       <p className="text-muted-foreground text-small font-semibold uppercase tracking-wider">
         {card.label}
@@ -267,6 +268,16 @@ function InfoFactCard({ card }: { card: RaceInfoFillCard }) {
       {card.detail ? (
         <p className="text-muted-foreground text-small mt-1">
           {formatTravelDistance(card.detail)}
+        </p>
+      ) : null}
+      {card.table ? (
+        <div className="mt-2">
+          <CardTable table={card.table} caption={card.title ?? card.label} />
+        </div>
+      ) : null}
+      {card.afterTable ? (
+        <p className="text-muted-foreground text-small mt-1">
+          {formatTravelDistance(card.afterTable)}
         </p>
       ) : null}
       {card.href && card.href.startsWith("https://") ? (
@@ -830,7 +841,12 @@ function formatRaceInfoFillDates(fill: RaceInfoFill): RaceInfoFill {
         label: text(card.label),
         title: card.title ? text(card.title) : card.title,
         value: card.value ? text(card.value) : card.value,
-        detail: card.detail ? text(card.detail) : card.detail
+        detail: card.detail ? text(card.detail) : card.detail,
+        afterTable: card.afterTable ? text(card.afterTable) : card.afterTable,
+        table: card.table && {
+          columns: card.table.columns.map(text),
+          rows: card.table.rows.map(row => row.map(text))
+        }
       })),
       sessions: section.sessions.map(session => ({
         ...session,

@@ -315,7 +315,11 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
               {section.cards
                 .filter(card => card.kind !== "airports")
                 .map(card => (
-                  <TravelCard key={card.id} card={card} />
+                  <TravelCard
+                    key={card.id}
+                    card={card}
+                    scope={travel.scope?.label}
+                  />
                 ))}
             </div>
             {id === "where-to-stay" && travel.packagesHref ? (

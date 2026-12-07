@@ -6,6 +6,7 @@ import {
   displayDistanceKm,
   displayTransferTime
 } from "@/lib/airport-transfer"
+import { aroundTable, type CircuitCardTable } from "@/lib/circuit-card-table"
 import type {
   CircuitTravelAirport,
   CircuitTravelContent
@@ -85,6 +86,10 @@ export type RaceInfoFillCard = {
   code?: string
   href?: string
   external?: boolean
+  /** A fare or time table that belongs after the detail. */
+  table?: CircuitCardTable
+  /** Text that follows the table. */
+  afterTable?: string
 }
 
 export type RaceInfoFillImage = {
@@ -387,13 +392,19 @@ function contentTransitCards(
     const title = clean(option)
     if (!title) return []
     const match = findTravelCard(content, title)
-    const detail = match ? travelCardDetail(match) : undefined
+    const table = match?.table
+    const intro = table ? aroundTable(match.intro) : null
+    const detail = match
+      ? travelCardDetail(intro ? { ...match, intro: intro.lead } : match)
+      : undefined
     return [
       {
         kind: "transit" as const,
         label: "Transit",
         title,
-        detail: detail ?? undefined
+        detail: detail ?? undefined,
+        table,
+        afterTable: intro?.rest ?? undefined
       }
     ]
   })

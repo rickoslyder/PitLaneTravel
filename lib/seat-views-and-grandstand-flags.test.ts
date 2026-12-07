@@ -14,6 +14,7 @@ import {
 import { circuitPhotoSrc, findCircuitPhoto } from "@/data/circuit-photos"
 import { SEAT_VIEWS, seatViewForStand, seatViewSrc } from "@/data/seat-views"
 import type { SelectGrandstand } from "@/db/schema/grandstands-schema"
+import { houseCreditHtml } from "@/lib/circuit-photo-credit"
 import {
   coverFilterOptions,
   filterGrandstands,
@@ -269,6 +270,18 @@ describe("image credits", () => {
       expect(
         existsSync(path.join(process.cwd(), "public", entries[0]!.src))
       ).toBe(true)
+    }
+  })
+
+  it("writes the Assen credits as author, licence, source", () => {
+    for (const slot of ["photo-hero", "photo-overview"] as const) {
+      const photo = findCircuitPhoto("tt-circuit-assen", slot)!
+      expect(houseCreditHtml(photo.creditHtml)).toBe(photo.creditHtml)
+      expect(photo.creditHtml.replace(/<[^>]+>/g, "")).toBe(photo.credit)
+      expect(photo.creditHtml).toContain(`>${photo.author}</a>`)
+      expect(photo.credit).toBe(
+        `Photo: ${photo.author}, ${photo.licence} (cropped), via Wikimedia Commons`
+      )
     }
   })
 

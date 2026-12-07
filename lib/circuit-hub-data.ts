@@ -69,6 +69,8 @@ import {
   type StoredAirportInput
 } from "@/lib/circuit-travel-content"
 import { canonicalUrl } from "@/lib/site-metadata"
+import { withCheckedWeekend } from "@/lib/race-page-overrides"
+import { houseCreditHtml } from "@/lib/circuit-photo-credit"
 import {
   normalizeTransportList,
   type NormalizedTransportInfo,
@@ -494,7 +496,7 @@ function hubPhoto(
     author: photo.author,
     sourcePageUrl,
     credit: photo.credit,
-    creditHtml: photo.creditHtml,
+    creditHtml: houseCreditHtml(photo.creditHtml),
     licence: photo.licence,
     licenceUrl,
     ...(photo.caption ? { caption: photo.caption } : {})
@@ -1109,6 +1111,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   const timeZoneId = circuit.timezoneId
 
   const scheduled = input.races
+    .map(race => withCheckedWeekend(race))
     .filter(race => race.status !== "cancelled")
     .sort((a, b) => startTime(a) - startTime(b))
   const open = scheduled.filter(race => !raceHasFinished(race, now))
