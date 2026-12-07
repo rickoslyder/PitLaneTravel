@@ -74,7 +74,13 @@ describe("missing race image", () => {
 })
 
 describe("race image fallback", () => {
-  it("keeps ink and muted type on paper, and badge text, at or above 4.5:1", () => {
+  it("keeps tile type on copper in both modes, and badge text, at or above 4.5:1", () => {
+    // Light: white on the copper gradient (copper-700 to copper-900).
+    expect(contrastRatio("#ffffff", "#8b5a2e")).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio("#ffffff", "#4a2f17")).toBeGreaterThanOrEqual(4.5)
+    // Dark: the page foreground on the dark copper gradient.
+    expect(contrastRatio("#f5e9dc", "#4a2f17")).toBeGreaterThanOrEqual(4.5)
+    expect(contrastRatio("#f5e9dc", "#2a2622")).toBeGreaterThanOrEqual(4.5)
     expect(
       contrastRatio(RACE_FALLBACK_INK, RACE_FALLBACK_PAPER)
     ).toBeGreaterThanOrEqual(4.5)
@@ -105,8 +111,8 @@ describe("race image fallback", () => {
     )
 
     expect(html).toContain("data-race-image-fallback")
-    expect(html).toContain(RACE_FALLBACK_PAPER)
-    expect(html).toContain(RACE_FALLBACK_BRAND)
+    expect(html).toContain("from-copper-700 to-copper-900")
+    expect(html).toContain("dark:from-brand-halo dark:to-brand-tint")
     expect(html).not.toContain(`background-color:${RACE_FALLBACK_INK}`)
     expect(html).toContain("Portuguese Grand Prix")
     expect(html).toContain("Portimão Circuit")
@@ -299,5 +305,77 @@ describe("race image fallback", () => {
     ])
     expect(races).not.toContain("data-races-series-filters")
     expect(grid).not.toContain("data-races-series-filters")
+  })
+})
+
+describe("designed race tile", () => {
+  const tile = renderToStaticMarkup(
+    createElement(RaceImageFallback, {
+      title: "Grand Prix of Long Beach 2027",
+      circuitName: "Streets of Long Beach",
+      series: null,
+      accentColor: "#0033a0",
+      country: "United States",
+      dateLabel: "Apr 16–18, 2027",
+      circuitType: "street",
+      ticketLabel: "Tickets not listed yet"
+    })
+  )
+
+  it("draws the circuit-type glyph, label, flag, venue, date and ticket chip", () => {
+    expect(tile).toContain('data-circuit-glyph="street"')
+    expect(tile).toContain("Street circuit")
+    expect(tile).toContain("🇺🇸")
+    expect(tile).toContain("Streets of Long Beach")
+    expect(tile).toContain("United States · Apr 16–18, 2027")
+    expect(tile).toContain("Tickets not listed yet")
+    expect(tile).toContain("border-left:4px solid #0033a0")
+  })
+
+  it("hides the decorative glyph and keeps one accessible name", () => {
+    expect(tile).toMatch(/<svg[^>]*aria-hidden="true"[^>]*data-circuit-glyph/)
+    expect(tile.match(/role="img"/g)).toHaveLength(1)
+    expect(tile).toContain("data-race-fallback-copy")
+    expect(tile).not.toMatch(/animate|transition|@keyframes/)
+  })
+
+  it("falls back to the generic racing line with no type label", () => {
+    const unknown = renderToStaticMarkup(
+      createElement(RaceImageFallback, {
+        title: "Fixture Grand Prix",
+        series: "IndyCar",
+        country: "Fixtureland"
+      })
+    )
+    expect(unknown).toContain('data-circuit-glyph="generic"')
+    expect(unknown).not.toContain("Street circuit")
+    expect(unknown).not.toContain("Road course")
+    expect(unknown).not.toContain("Oval")
+  })
+
+  it("draws a distinct glyph for each circuit type", () => {
+    const paths = new Set(
+      (["oval", "road", "street"] as const).map(circuitType => {
+        const html = renderToStaticMarkup(
+          createElement(RaceImageFallback, { title: "Race", circuitType })
+        )
+        return html.match(/<path d="([^"]+)" stroke-width="6"/)?.[1]
+      })
+    )
+    expect(paths.size).toBe(3)
+    expect(paths.has(undefined)).toBe(false)
+  })
+
+  it("leaves compact list thumbnails without the glyph and chips", () => {
+    const compact = renderToStaticMarkup(
+      createElement(RaceImageFallback, {
+        title: "Race",
+        circuitType: "oval",
+        ticketLabel: "Tickets on sale",
+        compact: true
+      })
+    )
+    expect(compact).not.toContain("data-circuit-glyph")
+    expect(compact).not.toContain("Tickets on sale")
   })
 })

@@ -12,6 +12,10 @@
  */
 
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
+import {
+  circuitTypeForName,
+  type CircuitType
+} from "@/data/indycar-circuit-types"
 import { formatRaceCalendarDate } from "@/lib/race-datetime"
 import { isMissingRaceImage } from "@/lib/race-image"
 import { slugify } from "@/lib/series"
@@ -131,6 +135,8 @@ export type RaceCardFallback = {
   accentColor: string | null
   country: string | null
   dateLabel: string | null
+  /** Layout family from data, or null when none is on file. */
+  circuitType: CircuitType | null
   alt: string
 }
 
@@ -280,6 +286,7 @@ export function raceCardImage(
       accentColor: clean(source.series?.accent_color),
       country,
       dateLabel,
+      circuitType: circuitTypeForName(circuitName),
       alt: described
     }
   }

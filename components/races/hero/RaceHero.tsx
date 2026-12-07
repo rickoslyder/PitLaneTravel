@@ -12,6 +12,7 @@ import {
   formatRaceDateRange
 } from "@/lib/race-datetime"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
+import { CircuitTypeGlyph } from "@/components/circuits/circuit-type-glyph"
 import { raceCardImage } from "@/lib/race-series-image"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { CalendarDays, MapPin, Share2, Timer } from "lucide-react"
@@ -162,15 +163,17 @@ export function RaceHero({
           <div className="absolute inset-0 bg-black/30" />
         </div>
       ) : (
-        <div className="absolute inset-0" data-race-hero-fallback="">
-          <img
-            src="/assets/placeholder.jpg"
-            alt=""
-            className="size-full object-cover"
-            decoding="async"
+        <div
+          className="from-copper-800 to-copper-900 absolute inset-0 bg-gradient-to-br"
+          data-race-hero-fallback=""
+          data-circuit-type={cardImage.fallback.circuitType ?? undefined}
+        >
+          <CircuitTypeGlyph
+            type={cardImage.fallback.circuitType}
+            className="text-copper-300 absolute right-[-6%] top-[8%] w-[70%] max-w-xl opacity-25 sm:right-[4%] sm:w-[46%]"
           />
           <div
-            className="absolute inset-0 bg-black/70"
+            className="absolute inset-0 bg-black/30"
             data-race-hero-scrim=""
           />
         </div>
