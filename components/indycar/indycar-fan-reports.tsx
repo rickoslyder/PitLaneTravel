@@ -6,6 +6,7 @@ import type {
 import { FanReportBlock } from "@/components/fan-reports/fan-report-block"
 import { indyCarSectionId } from "./indycar-format"
 import { IndyCarSection } from "./indycar-section"
+import { IndyCarPendingNote } from "./indycar-states"
 import { IndyCarText } from "./indycar-text"
 
 const LINK = "underline underline-offset-4"
@@ -52,7 +53,12 @@ export function IndyCarFanReports({
       title={fan.title}
     >
       {fan.cards.length === 0 ? (
-        <p className="max-w-[70ch] break-words">{fan.intro}</p>
+        <IndyCarPendingNote
+          title="Not on PitLane Travel yet."
+          className="max-w-[70ch]"
+        >
+          <p>{fan.intro}</p>
+        </IndyCarPendingNote>
       ) : (
         <FanReportBlock note={fan.intro}>
           <ul className="space-y-3" data-indycar-fan-reports="">

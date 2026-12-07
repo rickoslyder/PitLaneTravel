@@ -73,6 +73,7 @@ export function RaceCircuitImage({
         dateLabel={fallback?.dateLabel}
         circuitType={fallback?.circuitType}
         ticketLabel={fallback?.ticketLabel}
+        ticketStatus={fallback?.ticketStatus}
         alt={fallback?.alt || alt}
         compact={compact}
       />

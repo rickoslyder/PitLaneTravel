@@ -62,6 +62,8 @@ import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { FanTipsSection } from "@/components/races/fan-tips/fan-tips-section"
 import { RaceKeyFacts } from "@/components/races/race-key-facts"
 import { WhereToSit } from "@/components/races/where-to-sit"
+import { VENUE_TICKETS_ANCHOR } from "@/components/races/hero/race-venue-hero"
+import { circuitHubPath } from "@/lib/circuit-hubs"
 import { AbuDhabi2026PostRace } from "@/components/races/abu-dhabi-2026-post-race"
 import { ABU_DHABI_2026_RACE_SLUG } from "@/data/races/abu-dhabi-grand-prix-2026-result"
 
@@ -140,6 +142,10 @@ interface RaceDetailsPageProps {
   raceFacts?: RaceFacts | null
   /** Next edition, circuit hub, or series calendar for a finished race. */
   finishedRaceFollowOn?: FinishedRaceFollowOn | null
+  /** This race has an IndyCar venue page: its sections replace the cards. */
+  indyCarGuide?: boolean
+  /** The catalogue holds ticket or package rows for this race. */
+  hasTicketRows?: boolean
 }
 
 interface TabOption {
@@ -188,7 +194,9 @@ export function RaceDetailsPage({
   travelContent = null,
   hubHasTravel = false,
   raceFacts = null,
-  finishedRaceFollowOn
+  finishedRaceFollowOn,
+  indyCarGuide = false,
+  hasTicketRows = false
 }: RaceDetailsPageProps) {
   const searchParams = useSearchParams()
   const { announce, announcerRef, Announcer } = useAnnouncer()
@@ -211,8 +219,25 @@ export function RaceDetailsPage({
     reviewCount,
     infoHasData
   }
+  // A venue page shows tickets as a section of the page, not as a tab.
+  const onPage = (tab: string | null | undefined) =>
+    indyCarGuide && tab === "tickets"
+  const shownTab = (requested: string | null | undefined) => {
+    const tab = resolveRaceTab(
+      onPage(requested) ? undefined : requested,
+      tabVisibility
+    )
+    return onPage(tab) ? "travel" : tab
+  }
+  const showTicketsSection = () =>
+    requestAnimationFrame(() =>
+      document.getElementById(VENUE_TICKETS_ANCHOR)?.scrollIntoView()
+    )
   const visibleTabs = useMemo(
-    () => TAB_OPTIONS.filter(tab => isRaceTabVisible(tab.value, tabVisibility)),
+    () =>
+      TAB_OPTIONS.filter(
+        tab => !onPage(tab.value) && isRaceTabVisible(tab.value, tabVisibility)
+      ),
     // tabVisibility fields are listed so the memo stays explicit.
     [
       scheduleSessions,
@@ -263,7 +288,7 @@ export function RaceDetailsPage({
   }, [visibleTabs])
 
   const [activeTab, setActiveTab] = useState(() =>
-    resolveRaceTab(initialTab || searchParams.get("tab"), tabVisibility)
+    shownTab(initialTab || searchParams.get("tab"))
   )
   const [isScrolled, setIsScrolled] = useState(false)
   const [showScrollTop, setShowScrollTop] = useState(false)
@@ -302,6 +327,10 @@ export function RaceDetailsPage({
   const activeTabOption = TAB_OPTIONS.find(tab => tab.value === activeTab)
 
   const handleTabChange = (value: string) => {
+    if (onPage(value)) {
+      showTicketsSection()
+      return
+    }
     const newTab = visibleTabs.find(tab => tab.value === value)
     if (newTab && value !== activeTab) {
       setActiveTab(value)
@@ -339,7 +368,10 @@ export function RaceDetailsPage({
     const known = (value: string | null | undefined): value is string =>
       Boolean(value && isRaceTabVisible(value, input))
     const explicit = new URLSearchParams(window.location.search).get("tab")
-    if (explicit) {
+    if (onPage(explicit)) {
+      clearPendingRaceTab()
+      showTicketsSection()
+    } else if (explicit) {
       // A ?tab= link wins over a tab remembered from this or another race.
       // A hidden or unknown tab falls back to the overview, without a soft
       // navigation that could insert a second canonical.
@@ -347,13 +379,15 @@ export function RaceDetailsPage({
       if (known(explicit)) {
         if (explicit !== activeTab) handleTabChangeRef.current(explicit)
       } else {
-        const fallback = resolveRaceTab(undefined, input)
+        const fallback = shownTab(undefined)
         if (activeTab !== fallback) setActiveTab(fallback)
         replaceRaceTabQuery(fallback)
       }
     } else {
       const pending = takePendingRaceTab(window.location.pathname)
-      if (known(pending) && pending !== activeTab) {
+      if (onPage(pending)) {
+        showTicketsSection()
+      } else if (known(pending) && pending !== activeTab) {
         handleTabChangeRef.current(pending)
       }
     }
@@ -492,7 +526,7 @@ export function RaceDetailsPage({
         </div>
       )}
 
-      {grandstandHref ? (
+      {grandstandHref && !indyCarGuide ? (
         <div className="max-w-page px-gutter mx-auto w-full pt-6">
           <WhereToSit href={grandstandHref} circuitName={race.circuit?.name} />
         </div>
@@ -515,24 +549,68 @@ export function RaceDetailsPage({
 
       {race.slug === ABU_DHABI_2026_RACE_SLUG ? (
         <AbuDhabi2026PostRace />
-      ) : (
+      ) : indyCarGuide ? null : (
         <RaceKeyFacts race={race} />
       )}
 
-      {race.series?.slug === "indycar" && race.season === 2027 ? (
-        <IndyCarRaceSummary
-          seriesSlug={race.series.slug}
+      {indyCarGuide ? (
+        <div className="pt-4">
+          <IndyCarRaceSummary
+            seriesSlug={race.series?.slug}
+            season={race.season}
+            circuitHubPath={
+              race.circuit?.name ? circuitHubPath(race.circuit.name) : null
+            }
+            raceName={race.name}
+            raceSlug={race.slug}
+            closed={finished || race.status === "cancelled"}
+            keyFacts={<RaceKeyFacts race={race} embedded />}
+            ticketNotice={
+              race.status === "cancelled" ? (
+                <CancelledTabNotice
+                  what="Tickets are not on sale"
+                  reason={race.cancellation_reason}
+                />
+              ) : finished ? (
+                <FinishedRaceNotice
+                  series={race.series}
+                  followOn={finishedRaceFollowOn}
+                  className="text-muted-foreground"
+                />
+              ) : null
+            }
+            ticketRows={
+              hasTicketRows && !finished && race.status !== "cancelled" ? (
+                <TicketSection race={race} embedded />
+              ) : null
+            }
+            seatingLink={
+              grandstandHref ? (
+                <WhereToSit
+                  href={grandstandHref}
+                  circuitName={race.circuit?.name}
+                />
+              ) : null
+            }
+            fanTips={
+              <FanTipsSection
+                slug={race.slug}
+                season={race.season}
+                circuitName={race.circuit?.name}
+                seriesSlug={race.series?.slug}
+              />
+            }
+            sessions={raceFacts?.sessions}
+          />
+        </div>
+      ) : (
+        <FanTipsSection
+          slug={race.slug}
           season={race.season}
-          circuitHubPath={race.circuit_hub_path}
+          circuitName={race.circuit?.name}
+          seriesSlug={race.series?.slug}
         />
-      ) : null}
-
-      <FanTipsSection
-        slug={race.slug}
-        season={race.season}
-        circuitName={race.circuit?.name}
-        seriesSlug={race.series?.slug}
-      />
+      )}
 
       <div
         ref={tabsRegionRef}

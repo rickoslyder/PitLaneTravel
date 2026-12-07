@@ -18,7 +18,7 @@ export default function ImageCreditsPage() {
       <PageIntro
         className="py-0"
         title="Photograph credits"
-        lede="These photographs appear on race cards and circuit hubs. Each credit names the photographer and the licence, and links to the licence and the file page."
+        lede="These photographs appear on race cards and circuit hubs, and in guides. Each credit names the photographer and the licence, and links to the licence and the file page."
       />
       <ul className="mt-10 space-y-10">
         {IMAGE_CREDIT_PHOTOS.map(photo => (
@@ -76,6 +76,24 @@ export default function ImageCreditsPage() {
             Madring grandstand map
           </Link>{" "}
           is our own drawing, based on OpenStreetMap data.
+        </p>
+        <p className="text-muted-foreground text-base">
+          The venue maps on the{" "}
+          <Link
+            href="/races/111th-running-of-the-indianapolis-500-2027-indycar-2027"
+            className="underline underline-offset-2"
+          >
+            Indianapolis 500
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/races/grand-prix-of-barcelona-2027-indycar-2027"
+            className="underline underline-offset-2"
+          >
+            Barcelona IndyCar
+          </Link>{" "}
+          pages are our own drawings, based on OpenStreetMap data. For location
+          only. Not for navigation.
         </p>
         <OpenStreetMapCredit />
       </div>

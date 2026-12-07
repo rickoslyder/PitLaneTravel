@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs"
+import path from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
@@ -41,5 +43,44 @@ describe("grid race card badge", () => {
     expect(html).toContain("Tickets on sale")
     const tile = html.slice(html.indexOf("data-race-image-fallback"))
     expect(tile).toMatch(/Apr(?:il)? 16/)
+  })
+})
+
+describe("grid race card frame on a narrow phone", () => {
+  const media = (html: string) =>
+    /<div data-race-card-media="" class="([^"]*)"/.exec(html)![1].split(" ")
+
+  it("lets the frame grow around the designed tile, so no chip is cut off", () => {
+    const html = renderToStaticMarkup(
+      createElement(RaceCard, { race, listingState: "empty" })
+    )
+    expect(media(html)).toContain("aspect-[16/9]")
+    expect(media(html)).toContain("flex-col")
+    expect(media(html)).not.toContain("overflow-hidden")
+    expect(html).toContain('data-circuit-glyph="street"')
+    expect(html).toContain("Street circuit")
+    expect(html).toContain('data-ticket-status="on_sale"')
+    expect(html).toContain("Tickets on sale")
+  })
+
+  it("still clips a photograph, and releases the clip for a failed one", () => {
+    const html = renderToStaticMarkup(
+      createElement(RaceCard, {
+        race: {
+          ...race,
+          series: { ...race.series!, slug: "f1" },
+          circuit: { ...race.circuit!, image_url: "/images/photo.webp" }
+        }
+      })
+    )
+    expect(media(html)).toContain("overflow-hidden")
+    expect(media(html)).toContain("race-card-media")
+    const css = readFileSync(
+      path.join(process.cwd(), "styles/race-card-media.css"),
+      "utf8"
+    )
+    expect(css).toMatch(
+      /:has\(> \[data-race-image-fallback\]\)\s*\{\s*overflow: visible;/
+    )
   })
 })

@@ -7,6 +7,9 @@ export type RaceTicketStatus =
   | "waitlist"
   | "coming_soon"
   | "register_interest"
+  /** Only existing holders or a presale can buy. */
+  | "renewals_or_presale_only"
+  | "sold_out"
 
 export interface RaceTicketStatusEntry {
   status: RaceTicketStatus

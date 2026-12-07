@@ -2,6 +2,7 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { LocatorThumb } from "@/components/circuits/locator-thumb"
+import { nextRaceChipText } from "@/lib/circuit-locator"
 
 function render(props: Partial<Parameters<typeof LocatorThumb>[0]> = {}) {
   return renderToStaticMarkup(
@@ -36,7 +37,7 @@ describe("interim circuit hero", () => {
     expect(html).toContain("Street circuit")
     expect(html).toContain("🇺🇸")
     expect(html).toContain(
-      "Next race: Grand Prix of Long Beach 2027, April 16–18, 2027"
+      "Next race: Grand Prix of Long Beach, April 16–18, 2027"
     )
     expect(html).toContain('data-circuit-glyph="street"')
     expect(html).toContain('aria-label="Circuit at a glance"')
@@ -62,5 +63,60 @@ describe("interim circuit hero", () => {
     expect(bare).toContain('data-circuit-glyph="generic"')
     expect(bare).not.toContain("Circuit type")
     expect(bare).not.toContain("Next race:")
+  })
+})
+
+describe("next race chip", () => {
+  it.each([
+    [
+      "111th Indianapolis 500 presented by Gainbridge 2027",
+      "May 28–30, 2027",
+      "Next race: 111th Indianapolis 500 presented by Gainbridge, May 28–30, 2027"
+    ],
+    [
+      "Spanish Grand Prix 2027",
+      "June 4–6, 2027",
+      "Next race: Spanish Grand Prix, June 4–6, 2027"
+    ],
+    [
+      "Grand Prix of Catalonia 2027",
+      "September 10–12, 2027",
+      "Next race: Grand Prix of Catalonia, September 10–12, 2027"
+    ],
+    [
+      "Jeddah E-Prix 2027 Race 1",
+      "February 12, 2027",
+      "Next race: Jeddah E-Prix Race 1, February 12, 2027"
+    ],
+    [
+      "24 Hours of Le Mans 2027",
+      "June 12–13, 2027",
+      "Next race: 24 Hours of Le Mans, June 12–13, 2027"
+    ]
+  ])("writes the year of %s once", (title, dates, expected) => {
+    const text = nextRaceChipText(title, dates)
+    expect(text).toBe(expected)
+    expect(text.match(/2027/g)).toHaveLength(1)
+  })
+
+  it("keeps a year the dates do not carry", () => {
+    expect(nextRaceChipText("Race 2027", "To be announced")).toBe(
+      "Next race: Race 2027, To be announced"
+    )
+  })
+
+  it("wraps with a modest radius, not as a full pill", () => {
+    const html = render()
+    const link = /<a class="([^"]*)" href="\/races\//.exec(html)![1].split(" ")
+    expect(link).toContain("rounded-xl")
+    expect(link).not.toContain("rounded-full")
+  })
+
+  it("pads the pin label off the edge and lifts the dark land", () => {
+    const html = render()
+    expect(html).toContain("locator-label")
+    expect(html).toMatch(/data-dock="(?:top|bottom)"/)
+    expect(html).toContain("dark:stroke-muted-foreground")
+    expect(html).toContain("dark:fill-border")
   })
 })
