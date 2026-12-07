@@ -144,6 +144,8 @@ interface RaceDetailsPageProps {
   finishedRaceFollowOn?: FinishedRaceFollowOn | null
   /** This race has an IndyCar venue page: its sections replace the cards. */
   indyCarGuide?: boolean
+  /** The venue guide's "Dates" line for the key facts. */
+  indyCarKeyFactsDates?: string | null
   /** The catalogue holds ticket or package rows for this race. */
   hasTicketRows?: boolean
 }
@@ -196,6 +198,7 @@ export function RaceDetailsPage({
   raceFacts = null,
   finishedRaceFollowOn,
   indyCarGuide = false,
+  indyCarKeyFactsDates = null,
   hasTicketRows = false
 }: RaceDetailsPageProps) {
   const searchParams = useSearchParams()
@@ -564,7 +567,9 @@ export function RaceDetailsPage({
             raceName={race.name}
             raceSlug={race.slug}
             closed={finished || race.status === "cancelled"}
-            keyFacts={<RaceKeyFacts race={race} embedded />}
+            keyFacts={
+              <RaceKeyFacts race={race} embedded dates={indyCarKeyFactsDates} />
+            }
             ticketNotice={
               race.status === "cancelled" ? (
                 <CancelledTabNotice

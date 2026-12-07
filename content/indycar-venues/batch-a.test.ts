@@ -564,7 +564,10 @@ describe("Barber guide", () => {
     )
     expect(
       tickets.some(
-        item => typeof item !== "string" && String(item.text).includes(offer)
+        item =>
+          typeof item !== "string" &&
+          "text" in item &&
+          String(item.text).includes(offer)
       )
     ).toBe(true)
   })
@@ -1005,11 +1008,10 @@ describe("batch A templates", () => {
         ).toBeGreaterThan(0)
         // Every card item is a line of the circuit guide.
         for (const item of mode.items) {
-          const text =
-            typeof item === "string" ? item : `${item.lead} ${item.text}`
-          expect(JSON.stringify(venue.circuitGuide), text).toContain(
-            typeof item === "string" ? item : item.lead
-          )
+          const line =
+            typeof item === "string" ? item : "lead" in item ? item.lead : null
+          expect(line, `${venue.slug}: ${mode.title}`).not.toBeNull()
+          expect(JSON.stringify(venue.circuitGuide), line!).toContain(line!)
         }
       }
       for (const airport of template.airports) {
@@ -1311,13 +1313,11 @@ describe("batch A photographs", () => {
         expect(
           hrefs.includes(onCircuit),
           `${slug}: ${slot} on the circuit page`
-        ).toBe(Boolean(set.overview))
-        if (hrefs.includes(onCircuit)) {
-          expect(
-            rows[0].usedOn.find(use => use.href === onCircuit)?.name,
-            slug
-          ).toBe(`IndyCar at ${getBuiltIndyCarVenue(slug)!.name}`)
-        }
+        ).toBe(true)
+        expect(
+          rows[0].usedOn.find(use => use.href === onCircuit)?.name,
+          slug
+        ).toBe(`IndyCar at ${getBuiltIndyCarVenue(slug)!.name}`)
       }
     }
   })

@@ -7,6 +7,7 @@ import { FanReportBlock } from "@/components/fan-reports/fan-report-block"
 import { indyCarSectionId } from "./indycar-format"
 import { IndyCarSection } from "./indycar-section"
 import { IndyCarPendingNote } from "./indycar-states"
+import { IndyCarText } from "./indycar-text"
 
 const LINK = "underline underline-offset-4"
 
@@ -41,15 +42,18 @@ function Report({ label, links }: { label: string; links: IndyCarLink[] }) {
  */
 export function IndyCarFanReports({
   fan,
-  anchorPrefix
+  anchorPrefix,
+  labelPrefixId
 }: {
   fan: IndyCarFanSection
   anchorPrefix: string
+  labelPrefixId?: string
 }) {
   return (
     <IndyCarSection
       id={indyCarSectionId(anchorPrefix, fan.key)}
       title={fan.title}
+      labelPrefixId={labelPrefixId}
     >
       {fan.cards.length === 0 ? (
         <IndyCarPendingNote
@@ -80,7 +84,7 @@ export function IndyCarFanReports({
           </ul>
           {fan.footer ? (
             <p className="text-muted-foreground mt-4 border-t pt-4 italic">
-              {fan.footer}
+              <IndyCarText text={fan.footer} />
             </p>
           ) : null}
         </FanReportBlock>

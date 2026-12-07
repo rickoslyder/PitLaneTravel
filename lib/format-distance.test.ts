@@ -3,29 +3,29 @@ import { formatDistanceKm, kmToMilesText, withMiles } from "./format-distance"
 
 describe("formatDistanceKm", () => {
   it("puts miles in brackets after the kilometre figure", () => {
-    expect(formatDistanceKm(29)).toBe("29 km (18 mi)")
+    expect(formatDistanceKm(29)).toBe("29 km (18 miles)")
     expect(formatDistanceKm(44, { approximate: true })).toBe(
-      "about 44 km (27 mi)"
+      "about 44 km (27 miles)"
     )
-    expect(formatDistanceKm(95)).toBe("95 km (59 mi)")
+    expect(formatDistanceKm(95)).toBe("95 km (59 miles)")
   })
 
   it("keeps the official kilometre figure and rounds only the miles", () => {
-    expect(formatDistanceKm(81.8)).toBe("81.8 km (51 mi)")
-    expect(formatDistanceKm(140)).toBe("140 km (87 mi)")
-    expect(formatDistanceKm(5)).toBe("5 km (3 mi)")
-    expect(formatDistanceKm(0.5)).toBe("0.5 km (0.5 mi)")
+    expect(formatDistanceKm(81.8)).toBe("81.8 km (51 miles)")
+    expect(formatDistanceKm(140)).toBe("140 km (87 miles)")
+    expect(formatDistanceKm(5)).toBe("5 km (3 miles)")
+    expect(formatDistanceKm(0.5)).toBe("0.5 km (0.5 miles)")
   })
 
   it("matches the official airport figures", () => {
     const official: [number, string][] = [
-      [29, "29 km (18 mi)"],
-      [59, "59 km (37 mi)"],
-      [50, "50 km (31 mi)"],
-      [140, "140 km (87 mi)"],
-      [68, "68 km (42 mi)"],
-      [88, "88 km (55 mi)"],
-      [5, "5 km (3 mi)"]
+      [29, "29 km (18 miles)"],
+      [59, "59 km (37 miles)"],
+      [50, "50 km (31 miles)"],
+      [140, "140 km (87 miles)"],
+      [68, "68 km (42 miles)"],
+      [88, "88 km (55 miles)"],
+      [5, "5 km (3 miles)"]
     ]
     for (const [km, label] of official) {
       expect(formatDistanceKm(km)).toBe(label)
@@ -66,11 +66,11 @@ describe("kmToMilesText", () => {
 
 describe("withMiles", () => {
   it("adds miles to worded figures and ranges", () => {
-    expect(withMiles("about 15–20 km")).toBe("about 15–20 km (9–12 mi)")
+    expect(withMiles("about 15–20 km")).toBe("about 15–20 km (9–12 miles)")
     expect(withMiles("about 30 km from the centre", "long")).toBe(
       "about 30 km (19 miles) from the centre"
     )
-    expect(withMiles("12-14 km")).toBe("12–14 km (7–9 mi)")
+    expect(withMiles("12-14 km")).toBe("12–14 km (7–9 miles)")
   })
 
   it("leaves speeds and figures that already carry miles alone", () => {

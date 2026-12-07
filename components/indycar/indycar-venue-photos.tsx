@@ -5,35 +5,44 @@ import {
 } from "@/data/indycar-venue-photos"
 import { hasItems } from "./indycar-format"
 import { IndyCarPhotoFigure } from "./indycar-photo"
+import { IndyCarPhotoSlot } from "./indycar-states"
 
 /**
- * The IndyCar block's own photographs on a circuit page. The venue's race-day
- * hero and its overview, where both are cleared for the circuit; a circuit
- * page without them keeps the pictures it already has above.
+ * The IndyCar block's own photographs on a circuit page: the venue's hero and
+ * its overview. A photograph that is not cleared yet keeps its place.
  */
 export function IndyCarVenuePhotos({ venue }: { venue: IndyCarVenue }) {
   const cleared = INDYCAR_VENUE_PHOTOS[venue.slug]
-  const set = cleared?.overview ? cleared : null
+  const hero = cleared?.hero
+  const heroMobile = cleared?.["hero-mobile"]
+  const overview = cleared?.overview
   const own = hasItems(venue.photos) ? venue.photos : null
-  if (!set && !own) return null
   return (
     <ul data-indycar-photos="" className="grid gap-3 md:grid-cols-2">
-      {set?.hero ? (
-        <li className="min-w-0">
+      <li data-indycar-place="hero" className="min-w-0">
+        {hero ? (
           <IndyCarPhotoFigure
-            photo={set.hero}
-            mobileSrc={set["hero-mobile"]?.src}
+            photo={hero}
+            // The phone file is used only when it is a crop of this photograph,
+            // so the caption and credit always match the picture shown.
+            mobileSrc={
+              heroMobile?.commonsUrl === hero.commonsUrl ? heroMobile.src : null
+            }
           />
-        </li>
-      ) : null}
-      {set?.overview ? (
-        <li className="min-w-0">
+        ) : (
+          <IndyCarPhotoSlot />
+        )}
+      </li>
+      <li data-indycar-place="overview" className="min-w-0">
+        {overview ? (
           <IndyCarPhotoFigure
-            photo={set.overview}
+            photo={overview}
             mobileSrc={INDYCAR_OVERVIEW_MOBILE_SRC[venue.slug]}
           />
-        </li>
-      ) : null}
+        ) : (
+          <IndyCarPhotoSlot />
+        )}
+      </li>
       {own?.map(photo => (
         <li key={photo.src} className="min-w-0">
           <figure className="min-w-0">

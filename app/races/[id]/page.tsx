@@ -18,7 +18,10 @@ import { notFound } from "next/navigation"
 import { RaceDetailsPage } from "@/components/races/RaceDetailsPage"
 import { loadRacePageContent } from "@/lib/load-race-page-content"
 import { RaceHeroIsland } from "@/components/races/race-hero-island"
-import { indyCarHeroModel } from "@/components/indycar/indycar-hero-model"
+import {
+  indyCarHeroModel,
+  indyCarKeyFactsDates
+} from "@/components/indycar/indycar-hero-model"
 import { RaceTrail } from "@/components/races/race-trail"
 import { raceDetailTrail } from "@/lib/race-trail"
 import LocalAttractions from "@/components/races/LocalAttractions"
@@ -231,7 +234,15 @@ export default async function RacePage({
         />
       ) : null}
       <div className="px-4 sm:px-0">
-        <RaceTrail items={raceDetailTrail(raceRow.name, racePath)} />
+        <RaceTrail
+          items={raceDetailTrail(
+            // A venue page writes the series as its own heading does.
+            venueHero
+              ? raceRow.name.replace(/^INDYCAR\b/, "IndyCar")
+              : raceRow.name,
+            racePath
+          )}
+        />
       </div>
       {sportsEvent ? (
         <script
@@ -409,6 +420,7 @@ async function RaceDetailsLoaded({
   return (
     <RaceDetailsPage
       indyCarGuide={Boolean(indyCarHeroModel(raceRow))}
+      indyCarKeyFactsDates={indyCarKeyFactsDates(raceRow)}
       hasTicketRows={hasTicketListings}
       race={raceWithDetails}
       showHero={false}

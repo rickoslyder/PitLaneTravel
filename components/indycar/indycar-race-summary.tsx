@@ -47,7 +47,7 @@ import {
   IndyCarPendingNote,
   IndyCarPhotoSlot
 } from "./indycar-states"
-import { IndyCarText } from "./indycar-text"
+import { indyCarPlainText, IndyCarText } from "./indycar-text"
 
 /** The page sections, in order. */
 export const INDYCAR_RACE_PARTS = [
@@ -188,9 +188,14 @@ export function IndyCarRaceTemplate({
   const tiles: IndyCarTile[] =
     template?.tiles ??
     page.atAGlance.rows.map(row => ({
-      icon: "flag",
+      icon: "flag" as const,
       label: row.label,
-      value: row.text.trim() || null
+      value:
+        typeof row.text === "string"
+          ? row.text.trim() || null
+          : row.text.length > 0
+            ? indyCarPlainText(row.text)
+            : null
     }))
   const moreFacts = template
     ? page.atAGlance.rows.filter(
@@ -281,7 +286,9 @@ export function IndyCarRaceTemplate({
                   <dt className="text-muted-foreground shrink-0 font-medium sm:w-48">
                     {row.label}
                   </dt>
-                  <dd className="min-w-0 break-words">{row.text}</dd>
+                  <dd className="min-w-0 break-words">
+                    <IndyCarText text={row.text} />
+                  </dd>
                 </div>
               ))}
             </dl>

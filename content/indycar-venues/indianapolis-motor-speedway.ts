@@ -111,7 +111,7 @@ export const IMS_FAN_BLOCK_TEXT: IndyCarFanBlock = {
   cards: [
     {
       title: "Arrive early",
-      text: 'Fans say race-day traffic builds early, and that the pre-race ceremonies are part of the day. One fan\'s advice in 2025 was, "I would not recommend arriving after 9am. We usually get there between 6 and 7am. If you arrive much after 9am, there will be a lot of traffic once you are within 5 miles of the track." Another said, "leave EARLY race day. traffic gets insane at like 7am. so be there early." A 2024 visitor who arrived at 09:00 said they "had to sit in traffic for about an hour to get to a place to park."',
+      text: 'Fans say race-day traffic builds early, and that the pre-race ceremonies are part of the day. One fan\'s advice in 2025 was, "I would not recommend arriving after 9am. We usually get there between 6 and 7am. If you arrive much after 9am, there will be a lot of traffic once you are within 5 miles of the track." Another said, "leave EARLY race day. traffic gets insane at like 7am. so be there early." A 2024 visitor who arrived at 9:00 AM said they "had to sit in traffic for about an hour to get to a place to park."',
       reports: [
         {
           label: "Fan report · May 2025",
@@ -457,7 +457,7 @@ const MONTH_OF_MAY_DAYS: IndyCarScheduleDay[] = [
   {
     date: "2027-05-31",
     dateText: "May 31",
-    items: [{ text: "Victory Celebration, 17:00 local time. US$400." }]
+    items: [{ text: "Victory Celebration, 5:00 PM ET. US$400." }]
   }
 ]
 
@@ -516,7 +516,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Start time",
-        text: "Not announced yet. In 2026 the race was scheduled for 12:30 local time (Eastern Time).",
+        text: "Not announced yet. In 2026 the race was scheduled for 12:30 PM ET.",
         wide: true,
         sourceUrl: MONTH_OF_MAY
       },
@@ -618,8 +618,8 @@ const RACE_PAGE: IndyCarRacePage = {
             "Badges don't cover Race Day. You also need a Race Day ticket.",
             "Tickets are mailed from March, or you can use digital tickets in the IMS App.",
             "Group tickets are available for 20 or more people. Email the speedway's ticket sales team at sales@brickyard.com.",
-            "IMS runs an official fan marketplace for parking and camping. It closes on March 1, 2027, at 16:00 local time.",
-            "Ticket Office: 4790 W. 16th Street, Indianapolis. Phone +1 317 492 6700, Monday to Friday, 09:00–17:00 local time.",
+            "IMS runs an official fan marketplace for parking and camping. It closes on March 1, 2027, at 4:00 PM ET.",
+            "Ticket Office: 4790 W. 16th Street, Indianapolis. Phone +1 317 492 6700, Monday to Friday, 9:00 AM–5:00 PM ET.",
             "Accessible tickets and parking: ask the Ticket Office or email ada@brickyard.com."
           ]
         }
@@ -716,7 +716,7 @@ const RACE_PAGE: IndyCarRacePage = {
         tips: [
           tip(
             "Arrive early.",
-            "In 2026 the gates opened at 06:00 local time and the speedway asked fans to arrive as early as that. Be at the gate nearest your seat before 10:00 local time. Allow at least 45 minutes to get through the gate and to your seat, as well as the walk.",
+            "In 2026 the gates opened at 6:00 AM ET and the speedway asked fans to arrive as early as that. Be at the gate nearest your seat before 10:00 AM ET. Allow at least 45 minutes to get through the gate and to your seat, as well as the walk.",
             "IMS Indy 500 plan-ahead release",
             PLAN_AHEAD_RELEASE
           ),
@@ -813,7 +813,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does it start?",
       answer:
-        "The 2027 start time hasn't been announced yet. In 2026 it was scheduled for 12:30 local time."
+        "The 2027 start time hasn't been announced yet. In 2026 it was scheduled for 12:30 PM ET."
     },
     {
       question: "How much are tickets?",
@@ -1064,7 +1064,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             "Two lots: Indianapolis International Airport lot (1904 S High School Road) and a downtown lot (402 Kentucky Avenue).",
             "Shuttle pass: US$50. Parking at the lot is US$20 a vehicle and is not included. The airport lot takes cards only. The downtown lot takes cash or card.",
-            "Lots open at 06:00 local time. Shuttles to the speedway run from 07:00 to about 12:30 local time. Return shuttles leave from 50 laps to go and keep running until two hours after the race.",
+            "Lots open at 6:00 AM ET. Shuttles to the speedway run from 7:00 AM to about 12:30 PM ET. Return shuttles leave from 50 laps to go and keep running until two hours after the race.",
             "Shuttles drop you at the Main Gate lot, across from Gate 2.",
             "Everyone needs a pass. Vans with ramps are available.",
             IMS_SHUTTLE_PASS_TEXT
@@ -1094,8 +1094,8 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             "All parking is pre-purchased only. The parking page shows a banner saying 2027 Race Day parking is sold out. In the same table, some lots (Lot 1C, the bus lot and motorcycle parking) still showed Buy Now. Check the official parking page. Checked December 7, 2026.",
             "Lots are on Georgetown Road, 16th Street and 30th Street.",
-            "Roads between 16th Street and Olin Avenue close to inbound traffic from about 11:00 local time on race day.",
-            "In 2026, Georgetown Road south of 25th Street closed at 05:00 local time.",
+            "Roads between 16th Street and Olin Avenue close to inbound traffic from about 11:00 AM ET on race day.",
+            "In 2026, Georgetown Road south of 25th Street closed at 5:00 AM ET.",
             'The speedway\'s 2027 map notes the 16th Street bridge over the White River is closed. The 2027 parking map is "coming soon".',
             "Other May days: Legends Day has free parking in the infield, and paid parking in Lot 2 (US$10). Qualifying weekend has free parking at Turn 3 and in Lot 7, and paid parking in Lot 2, the Main Gate lot and Lot 3G (US$15). Practice has free parking in the infield and Lot 7. Part of the speedway's parking page still shows 2026 dates, so check the date before you buy.",
             "After the race, expect to be held in the lot for around two hours, until the crowd on foot has cleared."
@@ -1146,8 +1146,8 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           title: "Camping at the speedway (Indianapolis 500 only)",
           items: [
             "RV and tent camping in lots on Georgetown Road, 16th Street and 30th Street.",
-            "Four-day passes run Thursday to Sunday, May 27–30, 2027. Check-in is from 07:00 local time on Thursday. Leave by 12:00 local time on Monday, May 31.",
-            "Staging starts at 15:00 local time on Wednesday, May 26, in Lot 1C or the Main Gate lot.",
+            "Four-day passes run Thursday to Sunday, May 27–30, 2027. Check-in is from 7:00 AM ET on Thursday. Leave by 12:00 PM ET on Monday, May 31.",
+            "Staging starts at 3:00 PM ET on Wednesday, May 26, in Lot 1C or the Main Gate lot.",
             "Qualifying-weekend camping runs Friday to Sunday, May 21–23, 2027.",
             "An RV pass includes six wristbands. A tent pass includes four.",
             "Almost every lot is sold out. On December 7, 2026, only Lot 1C wasn't marked sold out.",
@@ -1306,6 +1306,7 @@ const TEMPLATE: IndyCarTemplate = {
     lowestPrice: { amount: 55, currency: "USD", blankReason: null }
   },
   heroDateText: "Sunday, May 30, 2027",
+  keyFactsDates: `Race day Sunday, May 30, 2027. Month of May: ${factText(RACE_PAGE.atAGlance, "Month of May at the speedway")}.`,
   placeText: "Speedway, Indiana, USA",
   tiles: [
     {
@@ -1339,7 +1340,7 @@ const TEMPLATE: IndyCarTemplate = {
     },
     {
       icon: "ticket",
-      label: "Tickets from",
+      label: "Race day from",
       value: "US$55 general admission",
       meta: "Reserved seats from US$86"
     },

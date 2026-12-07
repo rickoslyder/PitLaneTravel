@@ -392,8 +392,13 @@ export default async function GuidePage({ params }: GuidePageProps) {
       <PlanByFanType hubSlug={guide.slug} />
 
       {guide.relatedRaces.length > 0 && (
-        <aside className="mt-12 border-t pt-8">
-          <h3 className="text-h3 font-semibold">Race pages</h3>
+        <section
+          aria-labelledby="guide-race-pages-heading"
+          className="mt-12 border-t pt-8"
+        >
+          <h3 id="guide-race-pages-heading" className="text-h3 font-semibold">
+            Race pages
+          </h3>
           <ul className="mt-4 space-y-2">
             {guide.relatedRaces.map(raceSlug => (
               <li key={raceSlug}>
@@ -403,7 +408,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
               </li>
             ))}
           </ul>
-        </aside>
+        </section>
       )}
     </article>
   )

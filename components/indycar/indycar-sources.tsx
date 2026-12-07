@@ -47,16 +47,19 @@ export function IndyCarSourceList({
 /** The pages behind a guide, collapsed by default. */
 export function IndyCarSources({
   sources,
-  anchorPrefix = INDYCAR_CIRCUIT_ANCHOR
+  anchorPrefix = INDYCAR_CIRCUIT_ANCHOR,
+  labelPrefixId
 }: {
   sources: IndyCarSourcesData
   anchorPrefix?: string
+  labelPrefixId?: string
 }) {
   if (sources.items.length === 0) return null
   return (
     <IndyCarSection
       id={indyCarSectionId(anchorPrefix, "sources")}
       title="Sources"
+      labelPrefixId={labelPrefixId}
     >
       <details data-indycar-sources="">
         <summary className="min-h-11 cursor-pointer py-2 font-medium">

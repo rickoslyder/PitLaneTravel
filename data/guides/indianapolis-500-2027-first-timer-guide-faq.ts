@@ -9,7 +9,7 @@ export const indianapolis5002027FirstTimerFaq = {
       name: "What time should I arrive for the Indianapolis 500?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Be at the gate nearest your seat before 10:00 local time. Allow at least 45 minutes to get through the gate and to your seat."
+        text: "Be at the gate nearest your seat before 10:00 AM ET. Allow at least 45 minutes to get through the gate and to your seat."
       }
     },
     {
@@ -17,7 +17,7 @@ export const indianapolis5002027FirstTimerFaq = {
       name: "What time does the race start?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: 'The speedway says "around 12:30" local time. The 2027 start time isn\'t confirmed. In 2026 it was scheduled for 12:30 and the green flag came at 12:45.'
+        text: 'The speedway says "around 12:30 PM" ET. The 2027 start time isn\'t confirmed. In 2026 it was scheduled for 12:30 PM and the green flag came at 12:45 PM.'
       }
     },
     {

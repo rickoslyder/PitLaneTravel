@@ -390,22 +390,25 @@ describe("batch A hero and circuit block", () => {
     }
   })
 
-  it("shows the hero and overview on each circuit page, or nothing without them", () => {
+  it("shows a photograph or a placeholder in every circuit page place", () => {
     for (const venue of venues) {
       const block = renderToStaticMarkup(
         createElement(IndyCarCircuitBlock, { venue })
       )
       expect(block, venue.slug).toContain(`IndyCar at ${venue.name}`)
       const set = photos(venue)
-      if (set.overview) {
-        expect(block.match(/data-indycar-photo=/g), venue.slug).toHaveLength(2)
-        expect(block, venue.slug).toContain(set.overview.src)
-        // The getting-there photograph's place is still held.
-        expect(block, venue.slug).toContain('data-indycar-slot="photo"')
-      } else {
-        expect(block, venue.slug).not.toContain("<img")
-        expect(block, venue.slug).not.toContain("data-indycar-photo=")
+      const cleared = set.overview ? [set.hero!, set.overview] : [set.hero!]
+      expect(block.match(/data-indycar-photo=/g), venue.slug).toHaveLength(
+        cleared.length
+      )
+      for (const photo of cleared) {
+        expect(block, venue.slug).toContain(photo.src)
       }
+      // Hero, overview and getting there: the rest are held.
+      expect(
+        block.match(/data-indycar-slot="photo"/g),
+        venue.slug
+      ).toHaveLength(3 - cleared.length)
       expect(visible(block), venue.slug).not.toMatch(/\bundefined\b|\bNaN\b/)
     }
   })

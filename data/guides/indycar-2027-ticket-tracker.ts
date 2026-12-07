@@ -292,7 +292,7 @@ const ROWS: readonly Row[] = [
     currency: "USD",
     lowestPrice: 35,
     lowestBuys:
-      "Thursday (June 24) general admission, with general parking, 07:00–19:00",
+      "Thursday (June 24) general admission, with general parking, 7:00 AM–7:00 PM",
     lowestRaceDayPrice: 85,
     sellerName: "Official Road America ticket page",
     sellerUrl: "https://roadamerica.tixonlinenow.com/indycar/"

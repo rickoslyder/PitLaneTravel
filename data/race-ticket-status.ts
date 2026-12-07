@@ -439,7 +439,7 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "111th-running-of-the-indianapolis-500-2027-indycar-2027": {
     status: "on_sale",
-    checkedOn: "2026-11-29",
+    checkedOn: CHECKED_ON_INDY_2027,
     sellerUrl: "https://www.indianapolismotorspeedway.com",
     sellerName: "Indianapolis Motor Speedway"
   },
