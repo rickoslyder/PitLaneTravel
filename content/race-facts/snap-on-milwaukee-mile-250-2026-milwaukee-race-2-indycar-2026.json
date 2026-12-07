@@ -1,0 +1,69 @@
+{
+  "race_slug": "snap-on-milwaukee-mile-250-2026-milwaukee-race-2-indycar-2026",
+  "series": "IndyCar",
+  "season": 2026,
+  "round": 17,
+  "circuit_slug": "milwaukee-mile",
+  "weekend_start": "2026-08-29",
+  "weekend_end": "2026-08-30",
+  "sessions": [
+    {
+      "name": "Qualifying",
+      "start_local": "2026-08-29T10:00:00-05:00",
+      "start_utc": "2026-08-29T15:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race2"
+    },
+    {
+      "name": "Race 2",
+      "start_local": "2026-08-30T12:00:00-05:00",
+      "start_utc": "2026-08-30T17:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race2"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Pato O'Ward",
+        "team": "Arrow McLaren",
+        "time_or_gap": "1:57:50.2411"
+      },
+      {
+        "pos": 2,
+        "driver": "Scott McLaughlin",
+        "team": "Team Penske",
+        "time_or_gap": "+0.7916"
+      },
+      {
+        "pos": 3,
+        "driver": "Christian Lundgaard",
+        "team": "Arrow McLaren",
+        "time_or_gap": "+2.7457"
+      }
+    ],
+    "pole": {
+      "driver": "Alex Palou",
+      "team": "Chip Ganassi Racing",
+      "time": null,
+      "session": "Qualifying - Race 2"
+    },
+    "fastest_lap": {
+      "driver": "Alex Palou",
+      "team": "Chip Ganassi Racing",
+      "time": "23.4287"
+    },
+    "laps_completed": 250,
+    "classification_url": "https://www.indycar.com/results/ntt-indycar-series/2026/snap-on-milwaukee-mile-250/race",
+    "source_url": "https://www.indycar.com/results/ntt-indycar-series/2026/snap-on-milwaukee-mile-250/race"
+  },
+  "circuit": {
+    "length_km": 1.633,
+    "length_mi": 1.015,
+    "laps": 250,
+    "lap_record": null,
+    "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race2"
+  }
+}

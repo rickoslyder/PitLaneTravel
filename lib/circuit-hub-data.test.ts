@@ -252,7 +252,7 @@ describe("circuit hub with data", () => {
     expect(html).toContain('href="/races/abu-dhabi-grand-prix-2027-f1-2027"')
     expect(html).toMatch(/checked \d{1,2} \w+ 2026/)
     expect(hub.keyFacts[3].text).toBe(
-      "Zayed International, Abu Dhabi (AUH), about 15 km (9 mi) from the circuit"
+      "Zayed International, Abu Dhabi (AUH), about 15 km (9 miles) from the circuit"
     )
     expect(
       hub.keyFacts.find(fact => fact.term === "Getting there")
@@ -921,7 +921,14 @@ describe("image credit listing", () => {
     )
     for (const hero of heroes) {
       const href = `/circuits/${hero.circuitSlug}`
-      expect(hrefs.filter(item => item === href)).toEqual([href])
+      // Once per photograph: the hero, plus any other one the page lists.
+      const listed = CIRCUIT_PHOTOS.filter(
+        entry =>
+          entry.circuitSlug === hero.circuitSlug && entry.creditPage === true
+      )
+      expect(hrefs.filter(item => item === href)).toHaveLength(
+        1 + listed.length
+      )
       expect(slugify(circuitCreditName(hero.circuitSlug))).toBe(
         hero.circuitSlug
       )
@@ -1287,10 +1294,10 @@ describe("published travel content on circuit hubs", () => {
     )
     const airports = hub.travel!.keyFacts.nearestAirports
     const byCode = Object.fromEntries(airports.map(row => [row.code, row]))
-    expect(byCode.SHA?.distance).toBe("20 km (12 mi)")
-    expect(byCode.PVG?.distance).toBe("about 70 km (43 mi)")
-    expect(byCode.WUX?.distance).toBe("77 km (48 mi)")
-    expect(byCode.NTG?.distance).toBe("85 km (53 mi)")
+    expect(byCode.SHA?.distance).toBe("20 km (12 miles)")
+    expect(byCode.PVG?.distance).toBe("about 70 km (43 miles)")
+    expect(byCode.WUX?.distance).toBe("77 km (48 miles)")
+    expect(byCode.NTG?.distance).toBe("85 km (53 miles)")
     expect(html).toContain("20 km")
     expect(html).toContain("about 70 km")
     expect(html).toContain("77 km")
@@ -1317,7 +1324,7 @@ describe("published travel content on circuit hubs", () => {
     ])
     const nearest = hub.keyFacts.find(fact => fact.term === "Nearest airport")
     expect(nearest?.text).toMatch(
-      /Dresden \(DRS\), 95 km \(59 mi\) from the circuit/
+      /Dresden \(DRS\), 95 km \(59 miles\) from the circuit/
     )
     expect(hub.keyFacts.find(fact => fact.term === "Airport")).toBeUndefined()
     const card = html.indexOf("Nearest airports")
@@ -1375,6 +1382,79 @@ describe("published travel content on circuit hubs", () => {
     expect(html).not.toContain('id="transfers"')
   })
 
+  it("answers the car-free question from the published airport transfer row", () => {
+    const cases = [
+      [
+        "Streets of Detroit",
+        "Detroit Metropolitan Wayne County (DTW) to the circuit: The Detroit Air Express (DAX) bus runs direct to downtown, or take a car or rideshare. Source: detroitgp.com."
+      ],
+      [
+        "Streets of Long Beach",
+        "Long Beach Airport (LGB) to the circuit: Take a taxi, rideshare or Long Beach Transit bus. Source: gplb.com."
+      ],
+      [
+        "Portland International Raceway",
+        "Portland International (PDX) to the circuit: By light rail, take the MAX Red Line to Gateway or Rose Quarter, then change to the MAX Yellow Line to Delta Park/Vanport. You can also take a car or rideshare. Source: raceportland.com."
+      ],
+      [
+        "Milwaukee Mile",
+        "Milwaukee Mitchell International (MKE) to the circuit: Go by car or rideshare, or by MCTS bus through downtown to Route 18 or 33. Source: wistatefair.com."
+      ],
+      [
+        "Streets of Washington (temporary circuit around the National Mall)",
+        "Ronald Reagan Washington National (DCA) to the circuit: In 2026 the Metro Blue and Yellow lines ran from the airport to L'Enfant Plaza and Federal Center SW. Source: wmata.com."
+      ],
+      [
+        "Circuit de Barcelona-Catalunya",
+        "Josep Tarradellas Barcelona-El Prat (BCN) to the circuit: Around 40 minutes by road. Take a car or taxi, or the train into Barcelona and then Rodalies R2 Nord to Montmeló. Source: circuitcat.com."
+      ],
+      [
+        "Circuit de Monaco",
+        "Nice Côte d'Azur (NCE) to the circuit: Take the Line 80 LER express bus (Nice Airport – Monaco – Menton, €20.50), or the train from Nice. Source: acm.mc."
+      ],
+      [
+        "Silverstone Circuit",
+        "London Luton (LTN) to the circuit: Take a car, or the train to Milton Keynes and then the station bus. Source: silverstone.co.uk."
+      ]
+    ] as const
+    for (const [name, answer] of cases) {
+      const { hub } = render(published(name))
+      const faq = hub.faqs.find(
+        entry => entry.question === CIRCUIT_HUB_FAQ_QUESTIONS.carFree
+      )
+      expect(faq?.answer, name).toBe(answer)
+    }
+  })
+
+  it("never answers a hub FAQ with a bare yes", () => {
+    const pages = [
+      render(input()),
+      ...listCircuitTravelContentSlugs().map(slug => render(published(slug)))
+    ]
+    for (const { hub } of pages) {
+      for (const faq of hub.faqs) {
+        expect(faq.answer, `${hub.name}: ${faq.question}`).not.toMatch(/^Yes\b/)
+        expect(
+          faq.answer.length,
+          `${hub.name}: ${faq.question}`
+        ).toBeGreaterThan(20)
+      }
+    }
+  }, 30_000)
+
+  it("sources every published car-free answer on the airport transfer row", () => {
+    for (const slug of listCircuitTravelContentSlugs()) {
+      const { hub } = render(published(slug))
+      const carFree = hub.faqs.find(
+        entry => entry.question === CIRCUIT_HUB_FAQ_QUESTIONS.carFree
+      )
+      if (!carFree) continue
+      expect(carFree.answer, slug).toMatch(/ to the circuit: /)
+      expect(carFree.answer, slug).toMatch(/ Source: [a-z0-9.-]+\.$/)
+      expect(carFree.answer, slug).not.toMatch(/^Yes\b/)
+    }
+  }, 30_000)
+
   it("renders the labelled Leaving after the race block on Yas Marina", () => {
     const { html, hub } = render(input())
     expect(hub.leaving).not.toBeNull()
@@ -1396,8 +1476,8 @@ describe("published travel content on circuit hubs", () => {
     const { html } = render(published("Sachsenring"))
     expect(html).not.toMatch(/km\. by /)
     expect(html).not.toMatch(/\): by /)
-    expect(html).toContain("95 km (59 mi). Hire a car")
-    expect(html).toContain("150 km (93 mi). By the recommended route")
+    expect(html).toContain("95 km (59 miles). Hire a car")
+    expect(html).toContain("150 km (93 miles). By the recommended route")
     expect(html).toContain("Prague")
     expect(html).toContain("By hire car")
     expect(html).toMatch(/\(PRG\)<\/span>\. By hire car/)

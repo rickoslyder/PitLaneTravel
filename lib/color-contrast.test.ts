@@ -168,3 +168,112 @@ describe("editorial contrast", () => {
     expect(series).toContain("SeriesBadge")
   })
 })
+
+describe("race hero status pill", () => {
+  const css = readSource("app/globals.css")
+  const light = css.slice(css.indexOf(":root"), css.indexOf(".dark"))
+  const dark = css.slice(css.indexOf(".dark"))
+  const hero = readSource("components/races/hero/RaceHero.tsx")
+  const body = hero.slice(
+    hero.indexOf("const getStatusColor"),
+    hero.indexOf("const getStatusText")
+  )
+  const pills = [...body.matchAll(/return "([^"]+)"/g)].map(match =>
+    match[1].split(" ")
+  )
+
+  /** The colour a utility paints in one theme. */
+  function paint(name: string, theme: string): string {
+    if (name === "white") return "#ffffff"
+    if (name.startsWith("[#")) return name.slice(1, -1)
+    return tokenHex(theme, name)
+  }
+
+  /** The last matching utility wins; a `dark:` one beats the base in dark. */
+  function colour(
+    classes: string[],
+    prefix: "bg" | "text",
+    theme: string,
+    variants: string[]
+  ): string {
+    for (const variant of variants) {
+      const found = classes.find(
+        item =>
+          item.startsWith(`${variant}${prefix}-`) &&
+          !item.slice(variant.length + prefix.length + 1).includes(":")
+      )
+      if (found) {
+        return paint(found.slice(variant.length + prefix.length + 1), theme)
+      }
+    }
+    throw new Error(`No ${prefix} colour in ${classes.join(" ")}`)
+  }
+
+  it("covers every status and the fallback", () => {
+    expect(pills).toHaveLength(5)
+    for (const status of [
+      "in_progress",
+      "upcoming",
+      "completed",
+      "cancelled"
+    ]) {
+      expect(body).toContain(`case "${status}"`)
+    }
+  })
+
+  it.each([
+    ["light", light, [""], ["hover:", ""]],
+    ["dark", dark, ["dark:", ""], ["dark:hover:", "hover:", "dark:", ""]]
+  ] as const)(
+    "clears 4.5:1 in %s mode, at rest and on hover",
+    (_name, theme, rest, hover) => {
+      for (const classes of pills) {
+        const text = colour(classes, "text", theme, [""])
+        for (const variants of [rest, hover]) {
+          const fill = colour(classes, "bg", theme, [...variants])
+          expect(
+            contrastRatio(text, fill),
+            `${classes.join(" ")} (${text} on ${fill})`
+          ).toBeGreaterThanOrEqual(4.5)
+        }
+      }
+    }
+  )
+})
+
+describe("ticket status chips", () => {
+  const css = readSource("styles/ticket-status-chip.css")
+  const value = (selector: string, name: string) =>
+    new RegExp(
+      `${selector.replace(/[.[\]"=]/g, "\\$&")}\\s*\\{[^}]*--status-${name}: (#[0-9a-f]{6})`
+    ).exec(css)?.[1]
+
+  it("uses the signed-off dark colours on the card ink", () => {
+    expect(value('.dark .ticket-status-chip[data-tone="success"]', "fg")).toBe(
+      "#8fd3a6"
+    )
+    expect(value('.dark .ticket-status-chip[data-tone="warning"]', "fg")).toBe(
+      "#edb66f"
+    )
+    expect(value('.dark .ticket-status-chip[data-tone="info"]', "fg")).toBe(
+      "#9cc8ea"
+    )
+    expect(value(".dark .ticket-status-chip[data-tone]", "bg")).toBe("#1c1916")
+  })
+
+  it.each(["success", "warning", "info", "danger", "neutral"])(
+    "clears 4.5:1 for %s in both themes",
+    tone => {
+      const light = `\n.ticket-status-chip[data-tone="${tone}"]`
+      expect(
+        contrastRatio(value(light, "fg")!, value(light, "bg")!)
+      ).toBeGreaterThanOrEqual(4.5)
+      expect(
+        contrastRatio(
+          value(`.dark .ticket-status-chip[data-tone="${tone}"]`, "fg")!,
+          "#1c1916"
+        )
+      ).toBeGreaterThanOrEqual(4.5)
+    }
+  )
+})

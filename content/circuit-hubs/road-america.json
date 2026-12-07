@@ -63,7 +63,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Road America is in Elkhart Lake, Wisconsin, between Milwaukee and Green Bay. It hosts IndyCar's XPEL Grand Prix, IMSA and NASCAR Xfinity. There's no public transport to the track, so plan to drive. Checked 29 November 2026.",
+      "intro": "Road America is in Elkhart Lake, Wisconsin, between Milwaukee and Green Bay. It hosts IndyCar's XPEL Grand Prix, IMSA and NASCAR Xfinity. There's no public transport to the track, so plan to drive. Checked November 29, 2026.",
       "notice": null,
       "cards": [
         {
@@ -135,7 +135,7 @@
         {
           "id": "on-site-shuttles",
           "title": "On-site shuttles",
-          "intro": "Free shuttles run around the facility from 08:00 to 16:00, including for guests with disabilities.",
+          "intro": "Free shuttles run around the facility from 8:00 AM to 4:00 PM, including for guests with disabilities.",
           "items": null,
           "body": null
         },

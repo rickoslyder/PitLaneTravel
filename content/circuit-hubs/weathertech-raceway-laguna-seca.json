@@ -2,6 +2,7 @@
   "slug": "weathertech-raceway-laguna-seca",
   "sources": [
     "https://weathertechraceway.com/pages/how-to-get-here",
+    "https://www.indycar.com/Schedule/2026/Laguna-Seca",
     "https://weathertechraceway.com/pages/ticket-information",
     "https://weathertechraceway.com/blogs/news/weathertech-raceway-laguna-seca-announces-tickets-on-sale-new-hospitality-experiences-and-limited-time-poster-with-purchase-promotion",
     "https://tickets.weathertechraceway.com/event/preferred-parking-IMSA-2027",
@@ -61,7 +62,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "WeatherTech Raceway Laguna Seca is in the hills between Monterey and Salinas, California. It hosts IndyCar, IMSA, WorldSBK and MotoAmerica. There's no public transport or official shuttle to the track, so plan to drive. Checked 29 November 2026.",
+      "intro": "WeatherTech Raceway Laguna Seca is in the hills between Monterey and Salinas, California. It hosts IndyCar, IMSA, WorldSBK and MotoAmerica, and IndyCar has raced there in 2019 and every year from 2021 to 2026. There's no public transport or official shuttle to the track, so plan to drive. Checked November 29, 2026.",
       "notice": null,
       "cards": [
         {
@@ -116,7 +117,7 @@
             },
             {
               "label": "Preferred parking",
-              "text": "in the Green Lakebed area. It's day-use only and sold separately from admission. - IMSA (30 April–2 May 2027): $85 for 3 days. - INDYCAR (3–5 September 2027): $110 for 3 days, or $55 a day."
+              "text": "in the Green Lakebed area. It's day-use only and sold separately from admission. - IMSA (April 30–May 2, 2027): $85 for 3 days. - INDYCAR (September 3–5, 2027): $110 for 3 days, or $55 a day."
             },
             {
               "label": "Overnight",

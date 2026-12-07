@@ -1,0 +1,9 @@
+[out:json][timeout:90];
+(
+ way["highway"~"^(motorway|trunk|primary)$"](39.70,-86.33,39.83,-86.12);
+ way["highway"]["name"~"^(West 16th Street|Georgetown Road|Crawfordsville Road|South High School Road|West 10th Street|Polco Street|West 30th Street)$"](39.70,-86.33,39.83,-86.12);
+ way["highway"="raceway"](39.78,-86.25,39.81,-86.22);
+ way["aeroway"="runway"](39.69,-86.32,39.74,-86.26);
+ way["waterway"="river"](39.70,-86.33,39.83,-86.12);
+);
+out geom;

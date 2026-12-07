@@ -4,7 +4,8 @@
     "https://www.gotransit.com/en/partners-and-promotions/event-go-to-markham-indy",
     "https://www.markham.ca/about-the-city-of-markham/events/ontario-honda-dealers-indy-markham",
     "https://hondaindy.com/festival/info/fanguide",
-    "https://www.indycar.com/News/2025/09/09-03-Markham-2026"
+    "https://www.indycar.com/News/2025/09/09-03-Markham-2026",
+    "https://www.cbc.ca/news/canada/toronto/markham-indy-race-president-apologizes-after-botched-opening-day-9.7312896"
   ],
   "keyFacts": {
     "nearestAirports": [
@@ -46,7 +47,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "The Streets of Markham circuit is in Markham Centre, the city's downtown core, north of Toronto. It runs between Kennedy Road, Enterprise Boulevard, the Unionville GO tracks and Highway 407, and hosts IndyCar's Ontario Honda Dealers Indy at Markham. The promoter, Green Savoree Toronto, posts event updates and tickets at hondaindy.com. The transit and parking details below are from 2026. Checked 29 November 2026.",
+      "intro": "The Streets of Markham circuit is in Markham Centre, the city's downtown core, north of Toronto. It runs between Kennedy Road, Enterprise Boulevard, the Unionville GO tracks and Highway 407, and hosts IndyCar's Ontario Honda Dealers Indy at Markham. The 2026 race was its first IndyCar weekend, and the Friday on-track sessions that year were cancelled because the new circuit was not finished. The promoter, Green Savoree Toronto, posts event updates and tickets at hondaindy.com. The transit and parking details below are from 2026. Checked November 29, 2026.",
       "notice": null,
       "cards": [
         {
@@ -87,7 +88,7 @@
           "items": [
             {
               "label": "Green Remington South",
-              "text": "beside the West Gate and the Turn 5 Remington Grandstand. A 3-day pass cost $150, sold online only until 27 July 2026."
+              "text": "beside the West Gate and the Turn 5 Remington Grandstand. A 3-day pass cost $150, sold online only until July 27, 2026."
             },
             {
               "label": "Red Enterprise",
@@ -115,7 +116,7 @@
         {
           "id": "free-shuttles-from-city-lots",
           "title": "Free shuttles from city lots",
-          "intro": "Shuttles run about every 15 minutes from the IBM lot and Markham Civic Centre. In 2026 they ran from 08:00 until about 21:30 to 22:00 on Friday and Saturday, and until about 16:40 on Sunday.",
+          "intro": "Shuttles run about every 15 minutes from the IBM lot and Markham Civic Centre. In 2026 they ran from 8:00 AM until about 9:30 PM to 10:00 PM on Friday and Saturday, and until about 4:40 PM on Sunday.",
           "items": null,
           "body": null
         },

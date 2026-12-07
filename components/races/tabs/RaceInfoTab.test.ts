@@ -13,6 +13,17 @@ const noCircuitRace = {
   circuit: null
 } as unknown as RaceWithDetails
 
+const emptyRace = {
+  name: "Empty Race",
+  slug: "empty-race",
+  description: "   ",
+  circuit: {
+    name: "Empty Circuit",
+    details: null,
+    track_map_url: null
+  }
+} as unknown as RaceWithDetails
+
 const mapOnlyRace = {
   name: "Sanya E-Prix 2026",
   slug: "sanya-e-prix-2026",
@@ -42,6 +53,24 @@ describe("raceInfoTabHasData", () => {
     expect(html).toContain("data-track-map-placeholder")
     expect(html).toContain("Track map coming soon")
     expect(html).not.toContain("data-track-map-credit")
+  })
+
+  it("is true when the circuit location or race dates can fill the tab", () => {
+    const filled = {
+      ...emptyRace,
+      date: "2026-07-11T12:00:00.000Z",
+      weekend_start: "2026-07-11T00:00:00.000Z",
+      weekend_end: "2026-07-12T00:00:00.000Z",
+      circuit_hub_path: "/circuits/tempelhof-airport-street-circuit",
+      series: { slug: "formula-e", name: "Formula E" },
+      circuit: {
+        ...emptyRace.circuit!,
+        name: "Tempelhof Airport Street Circuit",
+        location: "Berlin",
+        country: "Germany"
+      }
+    } as typeof emptyRace
+    expect(raceInfoTabHasData(filled)).toBe(true)
   })
 
   it("is true when any of those sections has real content", () => {

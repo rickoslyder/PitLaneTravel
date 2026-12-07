@@ -95,7 +95,7 @@ test.describe("what fans wish they'd known", () => {
       })
     ).toBeVisible()
     await expect(abuDhabiBox).toContainText(
-      "The 2026 Abu Dhabi Grand Prix is on the official F1 calendar as of 11 November 2026, as Round 23, with the race on Sunday 6 December. Check formula1.com before booking non-refundable travel."
+      "The 2026 Abu Dhabi Grand Prix was held on Sunday 6 December 2026. The 2027 race is scheduled for 10–12 December 2027; check formula1.com before booking non-refundable travel."
     )
     await expect(
       abuDhabiBox.getByText(
@@ -109,7 +109,7 @@ test.describe("what fans wish they'd known", () => {
     })
     await expect(abuDhabiCalendar).toHaveAttribute(
       "href",
-      "https://www.formula1.com/en/racing/2026"
+      "https://www.formula1.com/en/racing/2027/united-arab-emirates"
     )
     await expect(abuDhabiCalendar).toHaveAttribute("target", "_blank")
     await expect(abuDhabiCalendar).toHaveAttribute("rel", "noopener noreferrer")

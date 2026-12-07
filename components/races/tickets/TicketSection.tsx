@@ -33,7 +33,14 @@ import { AffiliateDisclosure } from "@/components/partners/affiliate-disclosure"
 
 type Ticket = SelectTicket & { features: any[]; currentPrice: any }
 
-export function TicketSection({ race }: { race: RaceWithDetails }) {
+export function TicketSection({
+  race,
+  embedded = false
+}: {
+  race: RaceWithDetails
+  /** Inside a page section that already has its own heading. */
+  embedded?: boolean
+}) {
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedType, setSelectedType] = useState<string>("all")
   const { data, loading } = useTickets(race.id)
@@ -66,6 +73,8 @@ export function TicketSection({ race }: { race: RaceWithDetails }) {
         season: race.season
       })
 
+  const Heading = embedded ? "h3" : "h2"
+
   const catalogueAffiliates = affiliatePartnersOnPage(data?.tickets ?? [])
   const affiliatePartners = affiliatePartnersOnPage(
     (filteredTickets ?? []).filter(
@@ -83,7 +92,7 @@ export function TicketSection({ race }: { race: RaceWithDetails }) {
     return (
       <div className="space-y-8">
         <div className="prose prose-gray dark:prose-invert max-w-none">
-          <h2>Race Tickets</h2>
+          {embedded ? <h3>Race Tickets</h3> : <h2>Race Tickets</h2>}
           <p>Loading tickets...</p>
         </div>
         <div className="grid gap-6 lg:grid-cols-3">
@@ -110,9 +119,9 @@ export function TicketSection({ race }: { race: RaceWithDetails }) {
   return (
     <div className="space-y-8">
       <div className="prose prose-gray dark:prose-invert max-w-none">
-        <h2>
+        <Heading>
           {catalogueAffiliates.length > 0 ? "Tickets" : "Official tickets"}
-        </h2>
+        </Heading>
         <p>{ticketSectionIntro(race.name, catalogueAffiliates.length > 0)}</p>
       </div>
 

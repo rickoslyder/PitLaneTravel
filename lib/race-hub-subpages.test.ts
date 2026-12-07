@@ -94,7 +94,7 @@ describe("Abu Dhabi fan-type sub-page copy", () => {
       expect(page.breadcrumbLabel).toBe(COPY[slug].breadcrumbLabel)
       expect(page.hubBreadcrumbLabel).toBe("Abu Dhabi GP")
       expect(page.article).toContain(
-        "on the official F1 calendar as of 16 November 2026"
+        "The 2026 Abu Dhabi Grand Prix was held on Sunday 6 December 2026."
       )
       expect(page.article).not.toContain("when this was drafted")
       expect(page.article).not.toContain(GA_VS_GRANDSTAND_SLUG)
@@ -119,7 +119,7 @@ describe("Abu Dhabi fan-type sub-page copy", () => {
       "other support races"
     )
     expect(pageBySlug("what-to-bring").article).toContain(
-      "That ban doesn't name phones, and the organiser's conditions of entry (January 2025 edition) allow mobile phones and permit recordings for private, non-commercial use only."
+      "That ban didn't name phones, and the organiser's conditions of entry (January 2025 edition) allowed mobile phones and permitted recordings for private, non-commercial use only."
     )
     expect(publishedRaceHubSubpagePaths()).toEqual(
       SLUGS.map(slug => raceHubSubpagePath(HUB, slug))
@@ -196,7 +196,7 @@ describe("Abu Dhabi fan-type sub-page copy", () => {
     expect(types).toEqual(["Article", "BreadcrumbList", "FAQPage"])
 
     const bring = renderView(pageBySlug("what-to-bring"))
-    expect(bring).toContain("That ban doesn")
+    expect(bring).toContain("That ban didn")
     expect(bring).toContain(
       'href="https://f1.pxf.io/5kEv72" rel="sponsored nofollow"'
     )

@@ -1,4 +1,11 @@
 import type { CSSProperties } from "react"
+import { CircuitTypeGlyph } from "@/components/circuits/circuit-type-glyph"
+import { TicketStatusIcon } from "@/components/races/ticket-status-icon"
+import type { TicketChipStatus } from "@/lib/race-tile"
+import {
+  CIRCUIT_TYPE_LABELS,
+  type CircuitType
+} from "@/data/indycar-circuit-types"
 import { countryFlagEmoji } from "@/lib/country-flag"
 import { readableTextOn } from "@/lib/color-contrast"
 import { cn } from "@/lib/utils"
@@ -17,6 +24,12 @@ export interface RaceImageFallbackProps {
   accentColor?: string | null
   country?: string | null
   dateLabel?: string | null
+  /** Layout family, when known. Unknown draws the generic racing line. */
+  circuitType?: CircuitType | null
+  /** Ticket-status chip text. Omitted when there is nothing to say. */
+  ticketLabel?: string | null
+  /** Picks the chip's icon, so the status is never colour alone. */
+  ticketStatus?: TicketChipStatus | null
   /** Accessible name. Visible type is the same facts. */
   alt?: string | null
   /** Square list thumbnails. Grid and home cards use the panel. */
@@ -40,11 +53,19 @@ function clampLines(lines: number): CSSProperties {
   }
 }
 
+const TILE_CHIP =
+  "inline-flex items-center rounded-full border border-white/25 bg-black/25 px-2 py-0.5 font-semibold text-white dark:border-white/15 dark:bg-black/30 dark:text-foreground"
+
+const TILE_CHIP_STYLE: CSSProperties = { fontSize: 12, lineHeight: "16px" }
+
 /**
- * Designed stand-in when a race has no series-correct photo.
- * Paper and red, with the race name, series, country, and date.
- * Venue files in track_map_url are dark diagrams, so this draws a line
- * instead of painting those files. The parent's aspect ratio holds the frame.
+ * Designed stand-in when a race has no series-correct photo: a copper
+ * gradient (deep copper in light mode, dark copper in dark mode) with a
+ * circuit-type glyph, the race, venue, country flag and date, and the ticket
+ * status. The glyph sits in the top row, in its own flex slot, so it can
+ * never run over the type below. The tile sits in normal flow, so the
+ * parent's aspect ratio is a minimum: long names grow the frame instead of
+ * spilling below it, and the frame is never clipped. Nothing animates.
  */
 export function RaceImageFallback({
   title,
@@ -53,6 +74,9 @@ export function RaceImageFallback({
   accentColor,
   country,
   dateLabel,
+  circuitType = null,
+  ticketLabel,
+  ticketStatus,
   alt,
   compact = false,
   className
@@ -63,6 +87,8 @@ export function RaceImageFallback({
   const when = dateLabel?.trim() || null
   const meta = [country?.trim(), when].filter(Boolean).join(" · ")
   const background = badgeColor(accentColor)
+  const ticket = ticketLabel?.trim() || null
+  const typeLabel = circuitType ? CIRCUIT_TYPE_LABELS[circuitType] : null
   const label =
     alt?.trim() ||
     [seriesLabel, title, place, country?.trim(), when]
@@ -71,50 +97,28 @@ export function RaceImageFallback({
 
   return (
     <div
-      className={cn("absolute inset-0 overflow-hidden", className)}
+      className={cn(
+        "from-copper-700 to-copper-900 relative flex w-full flex-col bg-gradient-to-br text-white",
+        "dark:from-brand-halo dark:to-brand-tint dark:text-foreground",
+        className
+      )}
       style={{
-        backgroundColor: RACE_FALLBACK_PAPER,
-        backgroundImage:
-          "linear-gradient(165deg, #fffdfb 0%, #faf8f4 46%, #f3ebe3 100%)",
-        color: RACE_FALLBACK_INK,
-        borderLeft: `4px solid ${RACE_FALLBACK_BRAND}`,
-        boxShadow: "inset 0 0 0 1px rgba(28, 25, 22, 0.14)"
+        borderLeft: `4px solid ${background}`,
+        boxShadow: "inset 0 0 0 1px rgba(255, 255, 255, 0.12)",
+        // The parent frame is a flex column, so this fills the frame even
+        // when the aspect ratio gives it no definite height, and still grows
+        // with its type instead of clipping the date line.
+        flex: "1 1 auto",
+        minHeight: "100%",
+        // Type and padding scale with the card, so the date line always fits
+        // inside the frame on the narrowest cards.
+        containerType: "inline-size"
       }}
       role="img"
       aria-label={label}
       data-race-image-fallback=""
+      data-circuit-type={circuitType ?? undefined}
     >
-      {!compact ? (
-        <svg
-          aria-hidden="true"
-          data-race-fallback-mark=""
-          viewBox="0 0 160 96"
-          style={{
-            position: "absolute",
-            right: 12,
-            bottom: 10,
-            width: "34%",
-            height: "auto"
-          }}
-        >
-          <path
-            d="M24 70c2-28 24-46 52-46h16c18 0 32 12 34 28 2 18-12 32-30 32-12 0-20-6-22-16-2-12 8-20 20-18"
-            fill="none"
-            stroke={RACE_FALLBACK_BRAND}
-            strokeWidth="4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M36 74c18 10 62 12 92-8"
-            fill="none"
-            stroke={RACE_FALLBACK_INK}
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            opacity="0.35"
-          />
-        </svg>
-      ) : null}
       <div
         aria-hidden="true"
         data-race-fallback-copy=""
@@ -122,10 +126,13 @@ export function RaceImageFallback({
           position: "relative",
           zIndex: 1,
           display: "flex",
-          height: "100%",
+          flex: "1 1 auto",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: compact ? "0.375rem" : "0.8rem 0.9rem 0.75rem"
+          gap: compact ? 0 : "0.5rem",
+          padding: compact
+            ? "0.375rem"
+            : "clamp(0.5rem, 4cqw, 0.8rem) clamp(0.6rem, 4.5cqw, 0.9rem) clamp(0.45rem, 3.6cqw, 0.75rem)"
         }}
       >
         <div
@@ -157,25 +164,42 @@ export function RaceImageFallback({
           ) : (
             <span />
           )}
-          {flag ? (
-            <span
-              data-country-flag=""
-              style={{
-                marginLeft: "auto",
-                fontSize: compact ? 14 : 18,
-                lineHeight: 1
-              }}
-            >
-              {flag}
-            </span>
-          ) : null}
+          <span
+            style={{
+              marginLeft: "auto",
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "0.5rem",
+              flexShrink: 0
+            }}
+          >
+            {!compact ? (
+              <span
+                data-race-fallback-mark=""
+                className="text-brand-halo dark:text-brand block w-14 shrink-0"
+              >
+                <CircuitTypeGlyph type={circuitType} />
+              </span>
+            ) : null}
+            {flag ? (
+              <span
+                data-country-flag=""
+                style={{
+                  fontSize: compact ? 14 : 18,
+                  lineHeight: 1
+                }}
+              >
+                {flag}
+              </span>
+            ) : null}
+          </span>
         </div>
         <div>
           <p
             style={{
-              ...clampLines(compact ? 2 : 3),
+              ...clampLines(2),
               fontWeight: 650,
-              fontSize: compact ? 10 : 16,
+              fontSize: compact ? 10 : "clamp(14px, 6.8cqw, 16px)",
               lineHeight: 1.15,
               letterSpacing: "-0.01em"
             }}
@@ -185,12 +209,12 @@ export function RaceImageFallback({
           {place && !compact ? (
             <p
               data-race-fallback-detail=""
+              className="dark:text-foreground/90 text-white/90"
               style={{
                 ...clampLines(1),
                 marginTop: 4,
-                fontSize: 13,
-                lineHeight: 1.3,
-                color: RACE_FALLBACK_MUTED
+                fontSize: "clamp(12px, 5.6cqw, 13px)",
+                lineHeight: 1.3
               }}
             >
               {place}
@@ -199,16 +223,38 @@ export function RaceImageFallback({
           {meta && !compact ? (
             <p
               data-race-fallback-detail=""
+              className="dark:text-foreground/90 text-white/90"
               style={{
                 ...clampLines(1),
                 marginTop: 2,
-                fontSize: 13,
-                lineHeight: 1.3,
-                color: RACE_FALLBACK_MUTED
+                fontSize: "clamp(12px, 5.6cqw, 13px)",
+                lineHeight: 1.3
               }}
             >
               {meta}
             </p>
+          ) : null}
+          {!compact && (typeLabel || ticket) ? (
+            <div
+              data-race-fallback-detail=""
+              className="mt-2 flex flex-wrap gap-1.5"
+            >
+              {typeLabel ? (
+                <span className={TILE_CHIP} style={TILE_CHIP_STYLE}>
+                  {typeLabel}
+                </span>
+              ) : null}
+              {ticket ? (
+                <span
+                  className={cn(TILE_CHIP, "gap-1")}
+                  style={TILE_CHIP_STYLE}
+                  data-ticket-status={ticketStatus ?? undefined}
+                >
+                  <TicketStatusIcon status={ticketStatus} />
+                  {ticket}
+                </span>
+              ) : null}
+            </div>
           ) : null}
         </div>
       </div>

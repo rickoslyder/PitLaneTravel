@@ -1,6 +1,8 @@
 import { F1TicketSaleTable } from "@/components/guides/f1-ticket-sale-table"
 import { GuideMarkdown } from "@/components/guides/guide-markdown"
 import { GuideWithFigures } from "@/components/guides/guide-with-figures"
+import { IndycarFirstTimerGuide } from "@/components/guides/indycar-first-timer"
+import { IndycarOnSaleTracker } from "@/components/guides/indycar-tracker"
 import { YasMarinaLocator } from "@/components/maps/yas-marina-locator"
 import { PlanByFanType } from "@/components/guides/plan-by-fan-type"
 import { motogpWecFormulaETicketSaleFaq } from "@/data/guides/2027-ticket-on-sale-dates-motogp-wec-formula-e-faq"
@@ -13,9 +15,12 @@ import { f1HospitalityVsGrandstand2027Faq } from "@/data/guides/f1-hospitality-v
 import { f1RaceTripCost2027Faq } from "@/data/guides/f1-race-trip-cost-2027-faq"
 import { f1TicketsAfterYouBuyFaq } from "@/data/guides/f1-tickets-after-you-buy-refunds-transfers-resale-faq"
 import { f1WhichDayToGoFaq } from "@/data/guides/f1-which-day-to-go-faq"
+import { indianapolis5002027FirstTimerFaq } from "@/data/guides/indianapolis-500-2027-first-timer-guide-faq"
+import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on-sale-dates-faq"
 import { motogp2027FirstTimerFaq } from "@/data/guides/motogp-2027-first-timer-guide-faq"
 import { wecLaunchWeekFaq } from "@/data/guides/wec-2027-launch-week-faq"
 import { whereToStayF1RaceWeekendFaq } from "@/data/guides/where-to-stay-f1-race-weekend-faq"
+import { resolveGuideFacts } from "@/lib/guide-facts"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -49,6 +54,8 @@ interface GuidePageProps {
 
 const TICKET_SALE_TABLE = "{{f1-2027-ticket-sales}}"
 const ABU_DHABI_GUIDE = "abu-dhabi-grand-prix-travel-guide"
+const INDY_500_FIRST_TIMER_GUIDE = "indianapolis-500-2027-first-timer-guide"
+const INDYCAR_ON_SALE_GUIDE = "indycar-2027-ticket-on-sale-dates"
 const STAY_HEADING =
   "## Where to stay: Yas Island vs downtown Abu Dhabi vs Dubai"
 const STAY_INTRO =
@@ -64,7 +71,9 @@ const NEW_GUIDE_SLUGS = new Set([
   "f1-tickets-after-you-buy-refunds-transfers-resale",
   "motogp-2027-first-timer-guide",
   "24-hours-of-le-mans-2027-first-timer-guide",
-  "f1-hospitality-vs-grandstand-2027"
+  "f1-hospitality-vs-grandstand-2027",
+  INDY_500_FIRST_TIMER_GUIDE,
+  INDYCAR_ON_SALE_GUIDE
 ])
 
 function faqJsonLdForNewGuide(slug: string) {
@@ -99,6 +108,19 @@ function faqJsonLdForNewGuide(slug: string) {
   if (slug === "f1-hospitality-vs-grandstand-2027") {
     return f1HospitalityVsGrandstand2027Faq
   }
+  if (slug === INDY_500_FIRST_TIMER_GUIDE) {
+    return indianapolis5002027FirstTimerFaq
+  }
+  if (slug === INDYCAR_ON_SALE_GUIDE) {
+    return indycar2027TicketOnSaleFaq
+  }
+  return null
+}
+
+/** Guides with their own layout, drawn from the same guide file. */
+function guideTemplate(slug: string) {
+  if (slug === INDY_500_FIRST_TIMER_GUIDE) return IndycarFirstTimerGuide
+  if (slug === INDYCAR_ON_SALE_GUIDE) return IndycarOnSaleTracker
   return null
 }
 
@@ -207,7 +229,7 @@ function GuideBody({
   headline: string
   slug: string
 }) {
-  const source = bodyWithoutHeadline(body, headline)
+  const source = resolveGuideFacts(bodyWithoutHeadline(body, headline))
   return (
     <GuideWithFigures
       routeKey={slug}
@@ -277,8 +299,11 @@ export default async function GuidePage({ params }: GuidePageProps) {
   if (!guide) notFound()
 
   const faqJsonLd = faqJsonLdForNewGuide(guide.slug)
+  const Template = guideTemplate(guide.slug)
   const article = (
-    <article className="max-w-reading px-gutter mx-auto w-full py-12 sm:py-16">
+    <article
+      className={`${Template ? "max-w-page" : "max-w-reading"} px-gutter mx-auto w-full py-12 sm:py-16`}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -328,41 +353,52 @@ export default async function GuidePage({ params }: GuidePageProps) {
         </BreadcrumbList>
       </Breadcrumb>
 
-      <h1 className="text-h1 text-foreground mt-6 font-bold">
-        {guide.headline}
-      </h1>
-      <p className="text-muted-foreground mt-3 text-sm">
-        <time dateTime={guide.publishedAt}>
-          {formatGuideDate(guide.publishedAt)}
-        </time>
-        {guide.updatedAt !== guide.publishedAt && (
-          <>
+      {Template ? (
+        <Template guide={guide} />
+      ) : (
+        <>
+          <h1 className="text-h1 text-foreground mt-6 font-bold">
+            {guide.headline}
+          </h1>
+          <p className="text-muted-foreground mt-3 text-sm">
+            <time dateTime={guide.publishedAt}>
+              {formatGuideDate(guide.publishedAt)}
+            </time>
+            {guide.updatedAt !== guide.publishedAt && (
+              <>
+                <span aria-hidden="true"> · </span>
+                <span>
+                  Updated{" "}
+                  <time dateTime={guide.updatedAt}>
+                    {formatGuideDate(guide.updatedAt)}
+                  </time>
+                </span>
+              </>
+            )}
             <span aria-hidden="true"> · </span>
-            <span>
-              Updated{" "}
-              <time dateTime={guide.updatedAt}>
-                {formatGuideDate(guide.updatedAt)}
-              </time>
-            </span>
-          </>
-        )}
-        <span aria-hidden="true"> · </span>
-        <span>{guide.readingMinutes} min read</span>
-      </p>
+            <span>{guide.readingMinutes} min read</span>
+          </p>
 
-      <div className="mt-8">
-        <GuideBody
-          body={guide.body}
-          headline={guide.headline}
-          slug={guide.slug}
-        />
-      </div>
+          <div className="mt-8">
+            <GuideBody
+              body={guide.body}
+              headline={guide.headline}
+              slug={guide.slug}
+            />
+          </div>
+        </>
+      )}
 
       <PlanByFanType hubSlug={guide.slug} />
 
       {guide.relatedRaces.length > 0 && (
-        <aside className="mt-12 border-t pt-8">
-          <h3 className="text-h3 font-semibold">Race pages</h3>
+        <section
+          aria-labelledby="guide-race-pages-heading"
+          className="mt-12 border-t pt-8"
+        >
+          <h3 id="guide-race-pages-heading" className="text-h3 font-semibold">
+            Race pages
+          </h3>
           <ul className="mt-4 space-y-2">
             {guide.relatedRaces.map(raceSlug => (
               <li key={raceSlug}>
@@ -372,7 +408,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
               </li>
             ))}
           </ul>
-        </aside>
+        </section>
       )}
     </article>
   )

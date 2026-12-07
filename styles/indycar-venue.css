@@ -1,0 +1,203 @@
+/* IndyCar venue pages: the inline venue maps and the stacked tables. */
+
+.indycar-map {
+  --map-bg: #f6f2eb;
+  --map-zone: #d9a273;
+  --map-fg: #1c1916;
+  --map-mfg: #5c574f;
+  --map-card: #fffcf8;
+  --map-brand: #8b5a2e;
+  --map-brand-fg: #ffffff;
+}
+
+.dark .indycar-map {
+  --map-bg: #1a1714;
+  --map-zone: #8b5a2e;
+  --map-fg: #f6f3ee;
+  --map-mfg: #d4cdc3;
+  --map-card: #1c1916;
+  --map-brand: #d9a273;
+  --map-brand-fg: #1c1916;
+}
+
+.indycar-map .m-bg {
+  fill: var(--map-bg);
+}
+.indycar-map .m-track,
+.indycar-map .m-track-base,
+.indycar-map .m-zone {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.indycar-map .m-track {
+  stroke: var(--map-brand);
+  stroke-width: 6;
+}
+.indycar-map .m-track-base {
+  stroke: var(--map-fg);
+  stroke-width: 7;
+}
+.indycar-map .m-zone {
+  stroke: var(--map-zone);
+  stroke-width: 13;
+}
+.indycar-map .m-zone[data-on] {
+  stroke: var(--map-brand);
+  stroke-width: 19;
+}
+.indycar-map .m-pin circle {
+  fill: var(--map-brand);
+  stroke: var(--map-card);
+  stroke-width: 2.5;
+}
+.indycar-map .m-pin text {
+  fill: var(--map-brand-fg);
+}
+.indycar-map .m-ink,
+.indycar-map .m-ink-fill {
+  fill: var(--map-fg);
+}
+.indycar-map .m-muted,
+.indycar-map .m-muted-fill {
+  fill: var(--map-mfg);
+}
+.indycar-map .m-halo {
+  fill: none;
+  stroke: var(--map-bg);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.indycar-map .m-arrow {
+  stroke: var(--map-mfg);
+  stroke-width: 2.5;
+}
+
+/* Included and not included, each also carrying an icon and spoken words. */
+.indycar-yes {
+  color: #1e6739;
+}
+.indycar-no {
+  color: #b81e1e;
+}
+.dark .indycar-yes {
+  color: #8fd3a6;
+}
+.dark .indycar-no {
+  color: #f3a0a0;
+}
+
+/* Tables become stacked label and value cards below 768px. They never
+   scroll sideways. */
+.indycar-rt tr[hidden] {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .indycar-rt thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .indycar-rt,
+  .indycar-rt tbody,
+  .indycar-rt tbody tr,
+  .indycar-rt tbody th,
+  .indycar-rt tbody td {
+    display: block;
+    width: 100%;
+  }
+
+  .indycar-rt tbody tr[hidden] {
+    display: none;
+  }
+
+  .indycar-rt tbody tr {
+    padding: 0.75rem 0.875rem;
+  }
+
+  .indycar-rt tbody th,
+  .indycar-rt tbody td {
+    padding: 0.125rem 0;
+    text-align: left;
+  }
+
+  .indycar-rt td[data-l]::before {
+    content: attr(data-l) ": ";
+    color: hsl(var(--muted-foreground));
+    font-size: 0.875rem;
+  }
+}
+
+/* Layouts used only on venue pages, kept out of the public utility sheet. */
+.indycar-glance,
+.indycar-picker,
+.indycar-split {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1024px) {
+  .indycar-glance {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+  .indycar-picker {
+    grid-template-columns: minmax(0, 520px) minmax(0, 1fr);
+  }
+  .indycar-split {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+}
+
+/* Slots are the size of what they stand in for. */
+.indycar-slot-outline {
+  aspect-ratio: 320 / 220;
+}
+.indycar-slot-travel {
+  aspect-ratio: 600 / 640;
+}
+.indycar-photo-art {
+  aspect-ratio: 4 / 5;
+}
+
+@media (min-width: 768px) {
+  .indycar-slot-travel {
+    aspect-ratio: 1200 / 700;
+  }
+  .indycar-photo-art {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+.indycar-featured {
+  border-color: var(--brand);
+  border-top-width: 3px;
+}
+
+.indycar-callout {
+  border-left: 3px solid var(--brand);
+}
+
+[data-state="closed"] > .indycar-faq-answer {
+  display: none;
+}
+
+.indycar-nav-list {
+  scrollbar-width: none;
+}
+.indycar-nav-list::-webkit-scrollbar {
+  display: none;
+}
+
+/* Selected toggles and the current section are ink, not copper. */
+.indycar-nav-chip[aria-current="true"],
+.indycar-toggle[aria-pressed="true"] {
+  background-color: hsl(var(--foreground));
+  color: hsl(var(--background));
+}

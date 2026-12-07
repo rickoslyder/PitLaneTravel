@@ -3,6 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { PageIntro } from "@/components/design/page-intro"
 import { TrackMapArt, TrackMapCredit } from "@/components/maps/track-map-figure"
+import { OpenStreetMapCredit } from "@/components/maps/openstreetmap-credit"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { TRACK_MAPS } from "@/data/track-maps"
 import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
@@ -20,7 +21,7 @@ export default function ImageCreditsPage() {
       <PageIntro
         className="py-0"
         title="Photograph credits"
-        lede="These photographs appear on race cards and circuit hubs. Each credit names the photographer and the licence, and links to the licence and the file page."
+        lede="These photographs appear on race cards and circuit hubs, and in guides. Each credit names the photographer and the licence, and links to the licence and the file page."
       />
       <ul className="mt-10 space-y-10">
         {IMAGE_CREDIT_PHOTOS.map(photo => (
@@ -107,6 +108,41 @@ export default function ImageCreditsPage() {
           </li>
         ))}
       </ul>
+
+      <h2 className="text-h2 mt-16 font-bold" id="seating-maps">
+        Seating maps
+      </h2>
+      <div className="mt-3 space-y-2">
+        <p className="text-muted-foreground text-base">
+          The{" "}
+          <Link
+            href="/circuits/madring/grandstands"
+            className="underline underline-offset-2"
+          >
+            Madring grandstand map
+          </Link>{" "}
+          is our own drawing, based on OpenStreetMap data.
+        </p>
+        <p className="text-muted-foreground text-base">
+          The venue maps on the{" "}
+          <Link
+            href="/races/111th-running-of-the-indianapolis-500-2027-indycar-2027"
+            className="underline underline-offset-2"
+          >
+            Indianapolis 500
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/races/grand-prix-of-barcelona-2027-indycar-2027"
+            className="underline underline-offset-2"
+          >
+            Barcelona IndyCar
+          </Link>{" "}
+          pages are our own drawings, based on OpenStreetMap data. For location
+          only. Not for navigation.
+        </p>
+        <OpenStreetMapCredit />
+      </div>
     </div>
   )
 }
