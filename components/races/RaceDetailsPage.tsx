@@ -62,6 +62,7 @@ import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
 import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { FanTipsSection } from "@/components/races/fan-tips/fan-tips-section"
 import { RaceKeyFacts } from "@/components/races/race-key-facts"
+import { RaceSeatViews } from "@/components/races/race-seat-views"
 import { WhereToSit } from "@/components/races/where-to-sit"
 import { VENUE_TICKETS_ANCHOR } from "@/components/races/hero/race-venue-hero"
 import { circuitHubPath } from "@/lib/circuit-hubs"
@@ -537,6 +538,7 @@ export function RaceDetailsPage({
       {grandstandHref && !indyCarGuide ? (
         <div className="max-w-page px-gutter mx-auto w-full pt-6">
           <WhereToSit href={grandstandHref} circuitName={race.circuit?.name} />
+          <RaceSeatViews circuitName={race.circuit?.name} />
         </div>
       ) : null}
 

@@ -1,9 +1,16 @@
 import { formatBestFor, formatSunExposure } from "@/lib/grandstand-copy"
+import {
+  ROOF_COVER_LABEL,
+  roofStatus,
+  type RoofStatus
+} from "@/lib/grandstand-flags"
 
 export type ComparableGrandstand = {
   slug: string
   name: string
   covered: boolean
+  /** Set where a checked override says more than yes or no. */
+  roof?: RoofStatus
   sunExposure: string | null
   viewRating: number | null
   priceTier: string | null
@@ -21,6 +28,13 @@ export const EMPTY_GRANDSTAND_FILTERS: GrandstandFilters = {
   price: "",
   bestFor: ""
 }
+
+const ROOF_FILTERS: ReadonlyArray<{ value: string; roof: RoofStatus }> = [
+  { value: "covered", roof: "yes" },
+  { value: "partly", roof: "partly" },
+  { value: "uncovered", roof: "no" },
+  { value: "unconfirmed", roof: "unconfirmed" }
+]
 
 const SUN_FILTERS: ReadonlyArray<{ value: string; label: string }> = [
   { value: "shaded", label: "Shaded" },
@@ -51,8 +65,8 @@ export function grandstandMatchesFilters(
   grandstand: ComparableGrandstand,
   filters: GrandstandFilters
 ): boolean {
-  if (filters.cover === "covered" && !grandstand.covered) return false
-  if (filters.cover === "uncovered" && grandstand.covered) return false
+  const roofFilter = ROOF_FILTERS.find(option => option.value === filters.cover)
+  if (roofFilter && roofStatus(grandstand) !== roofFilter.roof) return false
   const sunFilter = SUN_FILTERS.find(option => option.value === filters.cover)
   if (
     sunFilter &&
@@ -93,13 +107,13 @@ function withAny(options: FilterOption[]): FilterOption[] {
 export function coverFilterOptions(
   grandstands: readonly ComparableGrandstand[]
 ): FilterOption[] {
-  const options: FilterOption[] = []
-  if (grandstands.some(grandstand => grandstand.covered)) {
-    options.push({ value: "covered", label: "Covered" })
-  }
-  if (grandstands.some(grandstand => !grandstand.covered)) {
-    options.push({ value: "uncovered", label: "Uncovered" })
-  }
+  const roofs = new Set(grandstands.map(roofStatus))
+  const options: FilterOption[] = ROOF_FILTERS.filter(option =>
+    roofs.has(option.roof)
+  ).map(option => ({
+    value: option.value,
+    label: ROOF_COVER_LABEL[option.roof]
+  }))
   const suns = new Set(
     grandstands.map(grandstand => formatSunExposure(grandstand.sunExposure))
   )

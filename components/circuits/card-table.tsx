@@ -1,3 +1,4 @@
+import "@/styles/card-table.css"
 import type { CircuitCardTable } from "@/lib/circuit-card-table"
 import { withMiles } from "@/lib/format-distance"
 
@@ -15,9 +16,9 @@ export function CardTable({
       role="group"
       aria-label={caption}
       tabIndex={0}
-      className="max-w-[70ch] overflow-x-auto rounded-md border"
+      className="card-table-wrap max-w-[70ch] overflow-x-auto rounded-md border"
     >
-      <table className="text-foreground w-full text-left text-sm">
+      <table className="card-table text-foreground w-full text-left text-sm">
         <caption className="sr-only">{caption}</caption>
         <thead>
           <tr className="border-b">
@@ -36,12 +37,17 @@ export function CardTable({
                   <th
                     key={index}
                     scope="row"
+                    data-column={table.columns[index]}
                     className="px-2 py-1.5 align-top font-medium"
                   >
                     {cell}
                   </th>
                 ) : (
-                  <td key={index} className="px-2 py-1.5 align-top">
+                  <td
+                    key={index}
+                    data-column={table.columns[index]}
+                    className="px-2 py-1.5 align-top"
+                  >
                     {withMiles(cell)}
                   </td>
                 )

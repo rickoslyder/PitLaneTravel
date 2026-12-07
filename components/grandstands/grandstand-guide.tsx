@@ -4,10 +4,10 @@ import { useMemo, useState, type ReactNode } from "react"
 import { CircuitFansSay } from "@/components/grandstands/circuit-fans-say"
 import { GrandstandComparison } from "@/components/grandstands/grandstand-comparison"
 import { CircuitSeatingMap } from "@/components/maps/circuit-seating-map"
+import type { PublicGrandstand } from "@/content/grandstand-card-overrides"
 import type { CircuitFanNote } from "@/content/grandstand-fan-notes"
 import { showCircuitSeatingMap } from "@/data/circuit-seating-maps/match"
 import type { CircuitSeatingMapConfig } from "@/data/circuit-seating-maps/types"
-import type { SelectGrandstand } from "@/db/schema/grandstands-schema"
 import {
   EMPTY_GRANDSTAND_FILTERS,
   filterGrandstands,
@@ -27,7 +27,7 @@ export function GrandstandGuide({
   circuitSlug: string
   map: CircuitSeatingMapConfig | null
   trackMapUrl?: string | null
-  grandstands: SelectGrandstand[]
+  grandstands: PublicGrandstand[]
   fanNotes?: readonly CircuitFanNote[] | null
   tickets?: ReactNode
 }) {

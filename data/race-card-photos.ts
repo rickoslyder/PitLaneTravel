@@ -8,6 +8,14 @@ export type RaceCardPhotoUse = {
   name: string
 }
 
+export type RaceCardPhotoHero = {
+  /** 1800px wide, 16:9. */
+  wide: string
+  /** 4:5, below 768px. */
+  mobile: string
+  caption: string
+}
+
 export type RaceCardPhoto = {
   src: string
   alt: string
@@ -27,6 +35,8 @@ export type RaceCardPhoto = {
    * in `races`.
    */
   circuitImageUrl?: string
+  /** Separate crops and a caption for the race page hero. */
+  hero?: RaceCardPhotoHero
   races: readonly RaceCardPhotoUse[]
 }
 
@@ -1019,6 +1029,27 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "saudi-arabian-grand-prix-2027-f1-2027",
         name: "Saudi Arabian Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/spa-wec-hypercar-start-2024.webp",
+    alt: "A pack of WEC Hypercars in red, yellow, blue and white spreads across the Spa-Francorchamps track at the start of the 6 Hours race, with red-and-yellow kerbs in the foreground.",
+    author: "MarcelX42",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:2024_6_Hours_of_Spa-Francorchamps_(DSC08756).jpg",
+    hero: {
+      wide: "/images/race-cards/spa-wec-hypercar-start-2024-hero-1800.webp",
+      mobile: "/images/race-cards/spa-wec-hypercar-start-2024-mobile.webp",
+      caption:
+        "The Hypercar field at the start of the 6 Hours of Spa-Francorchamps (2024)."
+    },
+    races: [
+      {
+        slug: "totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027",
+        name: "6 Hours of Spa-Francorchamps 2027"
       }
     ]
   }

@@ -12,6 +12,7 @@ import {
   GrandstandTicketsCta
 } from "@/components/grandstands/grandstand-race-links"
 import { SeatingSyncProvider } from "@/components/maps/seating-sync"
+import { withGrandstandOverrides } from "@/content/grandstand-card-overrides"
 import { circuitFanNotes } from "@/content/grandstand-fan-notes"
 import { getCircuitSeatingMap } from "@/data/circuit-seating-maps"
 import { upcomingRaceLink } from "@/lib/circuit-race-links"
@@ -70,7 +71,7 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
     ? upcomingRaceLink(races.data, new Date())
     : null
 
-  const ranked = [...circuit.grandstands].sort(
+  const ranked = withGrandstandOverrides(slug, circuit.grandstands).sort(
     (a, b) => (b.viewRating ?? 0) - (a.viewRating ?? 0)
   )
   const preparedMap = getCircuitSeatingMap(slug)
