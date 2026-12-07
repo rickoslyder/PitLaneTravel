@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { kmToMiles, milesUnit } from "@/lib/format-distance"
+import { withMiles } from "@/lib/format-distance"
 import { RaceWithDetails } from "@/types/race"
 
 interface TrackOverviewProps {
@@ -34,11 +34,13 @@ export function TrackOverview({ circuit }: TrackOverviewProps) {
                 </div>
                 <div className="flex items-baseline gap-1">
                   <div className="text-lg font-bold sm:text-xl lg:text-3xl">
-                    {details.length}
+                    {withMiles(`${details.length} km`).split(" ")[0]}
                   </div>
                   <div className="text-muted-foreground text-xs sm:text-sm">
-                    km ({kmToMiles(Number(details.length))}{" "}
-                    {milesUnit(kmToMiles(Number(details.length)))})
+                    {withMiles(`${details.length} km`)
+                      .split(" ")
+                      .slice(1)
+                      .join(" ")}
                   </div>
                 </div>
               </div>

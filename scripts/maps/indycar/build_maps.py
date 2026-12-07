@@ -110,7 +110,7 @@ def ims_getting_there(W, H, fs, idp):
     o.append(f'<circle cx="{dt[0]:.1f}" cy="{dt[1]:.1f}" r="{fs*0.35:.1f}" class="m-ink-fill"/>')
     for x, y, n in ((lot_air[0], lot_air[1], 1), (lot_dt[0], lot_dt[1]+fs*0.2, 2), (rs[0], rs[1], 3)):
         o.append(pin(x, y, n, fs))
-    o.append(scale_bar(P, 20, H-22, 2, '2 km (about 1 mile)', fs*0.8))
+    o.append(scale_bar(P, 20, H-22, 2, '2 km (about 1.2 miles)', fs*0.8))
     o.append(north(W-28, 34, fs*0.8))
     o.append('</svg>')
     return ''.join(o)

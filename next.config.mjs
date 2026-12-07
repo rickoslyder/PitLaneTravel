@@ -29,8 +29,9 @@ const reactHydrationReplayLoader = fileURLToPath(
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // So /flights/, /hotels/ and /transport/ can 301 in one hop. Next's default
-  // 308 would otherwise win. Other trailing slashes are handled in middleware.
+  // So renamed-circuit 301s can land in one hop. Next's default 308 would
+  // otherwise win. Other trailing slashes, including /flights/, /hotels/ and
+  // /transport/, are handled in middleware.
   skipTrailingSlashRedirect: true,
   // Do not set experimental.inlineCss. Next puts the whole Tailwind sheet in
   // a render-blocking <style> and again in the flight payload, which raises
@@ -44,7 +45,14 @@ const nextConfig = {
     "/circuits": ["./content/circuit-hubs/**/*"],
     "/circuits/[slug]": ["./content/circuit-hubs/**/*"],
     "/races/[slug]": ["./content/circuit-hubs/**/*"],
-    "/sitemap.xml": ["./content/guides/**/*", "./content/circuit-hubs/**/*"]
+    "/flights": ["./content/travel-hubs/**/*"],
+    "/hotels": ["./content/travel-hubs/**/*"],
+    "/transport": ["./content/travel-hubs/**/*"],
+    "/sitemap.xml": [
+      "./content/guides/**/*",
+      "./content/circuit-hubs/**/*",
+      "./content/travel-hubs/**/*"
+    ]
   },
   images: {
     formats: ["image/avif", "image/webp"],
@@ -91,15 +99,6 @@ const nextConfig = {
         destination: "/circuits/:slug",
         permanent: true
       },
-      // Flights, hotels and transport now live on each circuit's page.
-      // Ship these redirects after those circuit pages are live, so visitors
-      // land on getting-there content. Exact paths only: /flights/confirmation
-      // keeps working. Trailing slashes go straight to /circuits, not via a
-      // second hop.
-      ...["/flights", "/hotels", "/transport"].flatMap(source => [
-        { source, destination: "/circuits", statusCode: 301 },
-        { source: `${source}/`, destination: "/circuits", statusCode: 301 }
-      ]),
       // Short slugs that were live before the hub pages, now official names.
       ...[
         ["/circuits/portimao", "/circuits/autodromo-internacional-do-algarve"],

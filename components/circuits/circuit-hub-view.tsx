@@ -11,6 +11,7 @@ import {
   buildCircuitHubJsonLd,
   CIRCUIT_HUB_SECTION_LABELS,
   CIRCUIT_HUB_SUBSECTION_LABELS,
+  circuitHubSectionHeadingId,
   type CircuitHub,
   type CircuitHubPhoto,
   type CircuitHubRace,
@@ -704,7 +705,10 @@ export function CircuitHubView({
           <ul className="flex flex-wrap gap-x-6">
             {navSections.map(section => (
               <li key={section.id}>
-                <a href={`#${section.id}`} className={TAP_LINK}>
+                <a
+                  href={`#${circuitHubSectionHeadingId(section.id)}`}
+                  className={TAP_LINK}
+                >
                   {section.label}
                 </a>
               </li>

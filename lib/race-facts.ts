@@ -1,5 +1,10 @@
 /** Public, already-published race facts. Safe to import from client code. */
 
+import {
+  formatCalendarDayRange,
+  formatIsoCalendarDay
+} from "@/lib/race-datetime"
+
 export type RaceFactsSessionStatus = "cancelled"
 
 export type RaceFactsSession = {
@@ -81,19 +86,19 @@ export type RaceFacts = {
 
 const DATE_ONLY = /^(\d{4})-(\d{2})-(\d{2})$/
 
+function calendarDayFromIso(value: string) {
+  const match = DATE_ONLY.exec(value.trim())
+  if (!match) return null
+  return {
+    year: Number(match[1]),
+    month: Number(match[2]),
+    day: Number(match[3])
+  }
+}
+
 /** Format a calendar date (YYYY-MM-DD) without shifting it across time zones. */
 export function formatFactsCalendarDate(value: string): string {
-  const match = DATE_ONLY.exec(value.trim())
-  if (!match) return ""
-  const date = new Date(
-    Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3]), 12)
-  )
-  return new Intl.DateTimeFormat("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC"
-  }).format(date)
+  return calendarDayFromIso(value) ? formatIsoCalendarDay(value.trim()) : ""
 }
 
 export function formatFactsWeekendLabel(
@@ -101,10 +106,10 @@ export function formatFactsWeekendLabel(
   end: string | null | undefined
 ): string {
   if (!start || !end) return ""
-  const startLabel = formatFactsCalendarDate(start)
-  const endLabel = formatFactsCalendarDate(end)
-  if (!startLabel || !endLabel) return ""
-  return start === end ? startLabel : `${startLabel} - ${endLabel}`
+  const first = calendarDayFromIso(start)
+  const last = calendarDayFromIso(end)
+  if (!first || !last) return ""
+  return formatCalendarDayRange(first, last)
 }
 
 export function httpsSourceUrl(href: string | null | undefined): string | null {
