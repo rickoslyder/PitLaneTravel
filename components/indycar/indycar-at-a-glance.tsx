@@ -15,7 +15,11 @@ export function IndyCarAtAGlance({
   atAGlance: IndyCarAtAGlance
   showSources?: boolean
 }) {
-  const rows = atAGlance.rows.filter(row => row.label.trim() && row.text.trim())
+  const rows = atAGlance.rows.filter(
+    row =>
+      row.label.trim() &&
+      (typeof row.text === "string" ? row.text.trim() : row.text.length > 0)
+  )
   if (rows.length === 0) return null
   const sourced = rows.filter(row => row.sourceUrl)
 
@@ -37,7 +41,9 @@ export function IndyCarAtAGlance({
             <dt className="text-muted-foreground text-xs font-medium">
               {row.label}
             </dt>
-            <dd className="mt-1 break-words font-semibold">{row.text}</dd>
+            <dd className="mt-1 break-words font-semibold">
+              <IndyCarText text={row.text} />
+            </dd>
           </div>
         ))}
       </dl>

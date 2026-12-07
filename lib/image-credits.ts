@@ -244,14 +244,37 @@ const INDYCAR_RACE_PAGES: Readonly<Record<string, ImageCreditUse>> = {
   "circuit-de-barcelona-catalunya": {
     href: "/races/grand-prix-of-barcelona-2027-indycar-2027",
     name: "IndyCar Grand Prix of Barcelona 2027"
+  },
+  "indianapolis-motor-speedway-road-course": {
+    href: "/races/sonsio-grand-prix-2027-indycar-2027",
+    name: "Indianapolis road course 2027"
+  },
+  "streets-of-detroit": {
+    href: "/races/detroit-grand-prix-2027-indycar-2027",
+    name: "Detroit Grand Prix 2027"
+  },
+  "road-america": {
+    href: "/races/grand-prix-at-road-america-2027-indycar-2027",
+    name: "Road America 2027"
+  },
+  "mid-ohio-sports-car-course": {
+    href: "/races/indy-at-mid-ohio-2027-indycar-2027",
+    name: "Mid-Ohio 2027"
+  },
+  "streets-of-markham": {
+    href: "/races/indy-at-markham-2027-indycar-2027",
+    name: "Markham 2027"
   }
 }
 
-/** Where an IndyCar photograph appears: the race page, and maybe the circuit. */
+/**
+ * Where an IndyCar photograph appears: the race page, and the circuit block
+ * for a hero and overview it shows.
+ */
 function indyCarPhotoUses(slug: string, slot: string): ImageCreditUse[] {
   const race = INDYCAR_RACE_PAGES[slug]
   const onCircuit =
-    slug === "circuit-de-barcelona-catalunya" &&
+    Boolean(INDYCAR_VENUE_PHOTOS[slug]?.overview) &&
     (slot === "hero" || slot === "overview")
   const onGuide =
     slug === "indianapolis-motor-speedway" &&

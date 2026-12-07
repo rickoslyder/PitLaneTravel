@@ -28,6 +28,12 @@ function isLed(paragraph: IndyCarParagraph): paragraph is IndyCarLedText {
   return typeof paragraph !== "string" && !Array.isArray(paragraph)
 }
 
+function ListItem({ item }: { item: IndyCarListItem }) {
+  if (typeof item === "string") return item
+  if (Array.isArray(item)) return <IndyCarText text={item} />
+  return <IndyCarLedText item={item} />
+}
+
 /** A paragraph that only says what is missing reads as a pending note. */
 function isGap(paragraph: IndyCarParagraph): boolean {
   return typeof paragraph === "string" && paragraph.startsWith("Not listed yet")
@@ -72,7 +78,7 @@ function List({
       <ul className="list-disc space-y-2 break-words pl-5">
         {items.map((item, index) => (
           <li key={index}>
-            {typeof item === "string" ? item : <IndyCarLedText item={item} />}
+            <ListItem item={item} />
           </li>
         ))}
       </ul>
