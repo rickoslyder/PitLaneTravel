@@ -12,6 +12,9 @@ import { f1HospitalityVsGrandstand2027Faq } from "@/data/guides/f1-hospitality-v
 import { f1RaceTripCost2027Faq } from "@/data/guides/f1-race-trip-cost-2027-faq"
 import { f1TicketsAfterYouBuyFaq } from "@/data/guides/f1-tickets-after-you-buy-refunds-transfers-resale-faq"
 import { f1WhichDayToGoFaq } from "@/data/guides/f1-which-day-to-go-faq"
+import { INDY_500_FIRST_TIMER_FAN_REPORTS } from "@/data/guides/indianapolis-500-2027-first-timer-guide-fan-reports"
+import { indianapolis5002027FirstTimerFaq } from "@/data/guides/indianapolis-500-2027-first-timer-guide-faq"
+import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on-sale-dates-faq"
 import { motogp2027FirstTimerFaq } from "@/data/guides/motogp-2027-first-timer-guide-faq"
 import { whereToStayF1RaceWeekendFaq } from "@/data/guides/where-to-stay-f1-race-weekend-faq"
 import {
@@ -110,6 +113,15 @@ function visibleFaq(body: string): Array<{ name: string; text: string }> {
       }
       return []
     })
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#x27;")
 }
 
 function jsonLdBlocks(html: string): Array<Record<string, unknown>> {
@@ -288,6 +300,133 @@ describe("2027 planning guides", () => {
       expect(source, file).not.toMatch(/\]\(\/flights\)/)
       expect(source, file).not.toMatch(/\]\(\/hotels\)/)
       expect(source, file).not.toMatch(/\]\(\/transport\)/)
+    }
+  })
+})
+
+describe("IndyCar 2027 guides", () => {
+  const INDYCAR_GUIDES = [
+    {
+      slug: "indianapolis-500-2027-first-timer-guide",
+      title: "Indianapolis 500 2027 first-timer guide",
+      faq: indianapolis5002027FirstTimerFaq,
+      faqCount: 8
+    },
+    {
+      slug: "indycar-2027-ticket-on-sale-dates",
+      title: "IndyCar 2027 tickets: on-sale dates and prices for every race",
+      faq: indycar2027TicketOnSaleFaq,
+      faqCount: 6
+    }
+  ] as const
+
+  it("registers both guides for the hub and the sitemap", async () => {
+    const slugs = listGuides().map(guide => guide.slug)
+    const staticSlugs = generateStaticParams().map(item => item.slug)
+    const indexHtml = renderToStaticMarkup(await GuidesIndexPage())
+
+    for (const { slug, title } of INDYCAR_GUIDES) {
+      expect(slugs).toContain(slug)
+      expect(staticSlugs).toContain(slug)
+      expect(indexHtml).toContain(`href="/guides/${slug}"`)
+      expect(indexHtml).toContain(title)
+
+      const guide = getGuide(slug)
+      expect(guide).not.toBeNull()
+      expect(guide!.title).toBe(title)
+      expect(guide!.publishedAt).toBe("2026-12-07")
+      expect(guide!.updatedAt).toBe("2026-12-07")
+      expect(guide!.author).toBe("PitLane Travel")
+      expect(guide!.readingMinutes).toBeGreaterThan(5)
+      expect(guide!.body).toContain("Checked December 7, 2026.")
+      expect(guide!.body).not.toContain("/go/")
+      expect(guide!.body).not.toContain("/api/redirect/")
+      expect(guide!.body).not.toContain("<!--")
+      expect(guide!.body).not.toContain("<table")
+      expect(guide!.body).not.toContain("<a ")
+      expect(guide!.body).not.toContain("<iframe")
+      expect(guide!.body).not.toContain("<video")
+      expect(guide!.body).not.toMatch(/\]\(\/(flights|hotels|transport)\)/)
+
+      const canonical = `https://www.pitlanetravel.com/guides/${slug}`
+      const metadata = await generateMetadata({
+        params: Promise.resolve({ slug })
+      })
+      expect(metadata.alternates).toEqual({ canonical })
+      expect(metadata.robots).toEqual({ index: true, follow: true })
+      const article = buildArticleJsonLd(guide!)
+      expect(article.datePublished).toBe("2026-12-07")
+      expect(article.dateModified).toBe("2026-12-07")
+      expect(article.mainEntityOfPage["@id"]).toBe(canonical)
+      expect(
+        buildGuideBreadcrumbJsonLd(guide!).itemListElement[2]
+      ).toMatchObject({ position: 3, name: title, item: canonical })
+    }
+  })
+
+  it("renders one article with Article, BreadcrumbList and FAQPage only", async () => {
+    for (const { slug, faq, faqCount } of INDYCAR_GUIDES) {
+      const html = await renderGuide(slug)
+      expect(html.match(/<article[\s>]/g)).toHaveLength(1)
+      expect(html).not.toContain("{{")
+      expect(html).not.toContain("pxf.io")
+      expect(html).not.toContain("sjv.io")
+      expect(html).not.toContain("/go/")
+      expect(html).not.toContain("/api/redirect/")
+      const blocks = jsonLdBlocks(html)
+      expect(blocks.map(block => block["@type"]).sort()).toEqual([
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ])
+      const pageFaq = blocks.find(block => block["@type"] === "FAQPage") as {
+        mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>
+      }
+      expect(pageFaq.mainEntity).toHaveLength(faqCount)
+      expect(pageFaq.mainEntity.map(entity => entity.name)).toEqual(
+        faq.mainEntity.map(entity => entity.name)
+      )
+    }
+  })
+
+  it("wraps every table in the shared scroll region named for the guide", async () => {
+    const firstTimer = await renderGuide(
+      "indianapolis-500-2027-first-timer-guide"
+    )
+    expect(firstTimer).toContain(
+      'aria-label="Indy 500 2027 for first-timers: At a glance"'
+    )
+    expect(firstTimer).toContain(
+      'aria-label="Indy 500 2027 for first-timers: Pick your day"'
+    )
+    const tracker = await renderGuide("indycar-2027-ticket-on-sale-dates")
+    expect(tracker).toContain(
+      'aria-label="IndyCar 2027 ticket on-sale dates: All 18 races"'
+    )
+    expect(tracker).toContain("guide-tracker-scroll")
+    expect(tracker).toContain('data-label="Lowest race-day price"')
+    expect(tracker).toContain('role="table"')
+  })
+
+  it("shows the Indianapolis 500 fan reports as labelled, attributed cards", async () => {
+    const html = await renderGuide("indianapolis-500-2027-first-timer-guide")
+    expect(html).toContain("Fan reports</span>")
+    expect(html).toContain("Not official guidance</span>")
+    expect(html).toContain("What fans say: Indianapolis 500")
+    expect(html).toContain(escapeHtml(INDY_500_FIRST_TIMER_FAN_REPORTS.note))
+    expect(html).toContain(escapeHtml(INDY_500_FIRST_TIMER_FAN_REPORTS.footer))
+    expect(INDY_500_FIRST_TIMER_FAN_REPORTS.items.length).toBeGreaterThan(1)
+    for (const item of INDY_500_FIRST_TIMER_FAN_REPORTS.items) {
+      expect(html).toContain(escapeHtml(item.title))
+      expect(html).toContain(escapeHtml(item.body))
+      for (const report of item.reports) {
+        expect(html).toContain(`Fan report · ${report.date} ·`)
+        for (const source of report.sources) {
+          expect(html).toContain(
+            `href="${source.href}" target="_blank" rel="noopener noreferrer"`
+          )
+        }
+      }
     }
   })
 })

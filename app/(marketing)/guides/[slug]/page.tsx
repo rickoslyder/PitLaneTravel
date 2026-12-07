@@ -1,4 +1,5 @@
 import { F1TicketSaleTable } from "@/components/guides/f1-ticket-sale-table"
+import { GuideFanReports } from "@/components/guides/guide-fan-reports"
 import { GuideMarkdown } from "@/components/guides/guide-markdown"
 import { GuideWithFigures } from "@/components/guides/guide-with-figures"
 import { YasMarinaLocator } from "@/components/maps/yas-marina-locator"
@@ -13,9 +14,13 @@ import { f1HospitalityVsGrandstand2027Faq } from "@/data/guides/f1-hospitality-v
 import { f1RaceTripCost2027Faq } from "@/data/guides/f1-race-trip-cost-2027-faq"
 import { f1TicketsAfterYouBuyFaq } from "@/data/guides/f1-tickets-after-you-buy-refunds-transfers-resale-faq"
 import { f1WhichDayToGoFaq } from "@/data/guides/f1-which-day-to-go-faq"
+import { INDY_500_FIRST_TIMER_FAN_REPORTS } from "@/data/guides/indianapolis-500-2027-first-timer-guide-fan-reports"
+import { indianapolis5002027FirstTimerFaq } from "@/data/guides/indianapolis-500-2027-first-timer-guide-faq"
+import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on-sale-dates-faq"
 import { motogp2027FirstTimerFaq } from "@/data/guides/motogp-2027-first-timer-guide-faq"
 import { wecLaunchWeekFaq } from "@/data/guides/wec-2027-launch-week-faq"
 import { whereToStayF1RaceWeekendFaq } from "@/data/guides/where-to-stay-f1-race-weekend-faq"
+import { resolveGuideFacts } from "@/lib/guide-facts"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -49,6 +54,9 @@ interface GuidePageProps {
 
 const TICKET_SALE_TABLE = "{{f1-2027-ticket-sales}}"
 const ABU_DHABI_GUIDE = "abu-dhabi-grand-prix-travel-guide"
+const INDY_500_FIRST_TIMER_GUIDE = "indianapolis-500-2027-first-timer-guide"
+const INDYCAR_ON_SALE_GUIDE = "indycar-2027-ticket-on-sale-dates"
+const FAN_REPORTS_SLOT = "{{indy-500-fan-reports}}"
 const STAY_HEADING =
   "## Where to stay: Yas Island vs downtown Abu Dhabi vs Dubai"
 const STAY_INTRO =
@@ -64,7 +72,9 @@ const NEW_GUIDE_SLUGS = new Set([
   "f1-tickets-after-you-buy-refunds-transfers-resale",
   "motogp-2027-first-timer-guide",
   "24-hours-of-le-mans-2027-first-timer-guide",
-  "f1-hospitality-vs-grandstand-2027"
+  "f1-hospitality-vs-grandstand-2027",
+  INDY_500_FIRST_TIMER_GUIDE,
+  INDYCAR_ON_SALE_GUIDE
 ])
 
 function faqJsonLdForNewGuide(slug: string) {
@@ -99,6 +109,12 @@ function faqJsonLdForNewGuide(slug: string) {
   if (slug === "f1-hospitality-vs-grandstand-2027") {
     return f1HospitalityVsGrandstand2027Faq
   }
+  if (slug === INDY_500_FIRST_TIMER_GUIDE) {
+    return indianapolis5002027FirstTimerFaq
+  }
+  if (slug === INDYCAR_ON_SALE_GUIDE) {
+    return indycar2027TicketOnSaleFaq
+  }
   return null
 }
 
@@ -129,6 +145,12 @@ function scrollLabelFor(slug: string): string | undefined {
   }
   if (slug === "motogp-2027-first-timer-guide") {
     return "MotoGP 2027 for first-timers"
+  }
+  if (slug === INDY_500_FIRST_TIMER_GUIDE) {
+    return "Indy 500 2027 for first-timers"
+  }
+  if (slug === INDYCAR_ON_SALE_GUIDE) {
+    return "IndyCar 2027 ticket on-sale dates"
   }
   return undefined
 }
@@ -184,14 +206,30 @@ function renderGuideChunk(
       </>
     )
   }
+  if (
+    slug === INDY_500_FIRST_TIMER_GUIDE &&
+    source.includes(FAN_REPORTS_SLOT)
+  ) {
+    const [before, after] = source.split(FAN_REPORTS_SLOT)
+    return (
+      <>
+        <GuideMarkdown source={before} scrollLabel={scrollLabel} />
+        <GuideFanReports block={INDY_500_FIRST_TIMER_FAN_REPORTS} />
+        {after ? renderGuideChunk(after, slug, sectionTitle, pageLabel) : null}
+      </>
+    )
+  }
   return (
     <GuideMarkdown
       source={source}
       fitWideTables={
         slug === "2027-ticket-on-sale-dates-motogp-wec-formula-e" ||
-        slug === "wec-2027-launch-week"
+        slug === "wec-2027-launch-week" ||
+        slug === INDYCAR_ON_SALE_GUIDE
       }
-      scrollWideTables={slug === "wec-2027-launch-week"}
+      scrollWideTables={
+        slug === "wec-2027-launch-week" || slug === INDYCAR_ON_SALE_GUIDE
+      }
       scrollLabel={scrollLabel}
       sectionTitle={sectionTitle}
     />
@@ -207,7 +245,7 @@ function GuideBody({
   headline: string
   slug: string
 }) {
-  const source = bodyWithoutHeadline(body, headline)
+  const source = resolveGuideFacts(bodyWithoutHeadline(body, headline))
   return (
     <GuideWithFigures
       routeKey={slug}
