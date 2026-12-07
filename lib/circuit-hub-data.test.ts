@@ -1375,6 +1375,79 @@ describe("published travel content on circuit hubs", () => {
     expect(html).not.toContain('id="transfers"')
   })
 
+  it("answers the car-free question from the published airport transfer row", () => {
+    const cases = [
+      [
+        "Streets of Detroit",
+        "Detroit Metropolitan Wayne County (DTW) to the circuit: The Detroit Air Express (DAX) bus runs direct to downtown, or take a car or rideshare. Source: detroitgp.com."
+      ],
+      [
+        "Streets of Long Beach",
+        "Long Beach Airport (LGB) to the circuit: Take a taxi, rideshare or Long Beach Transit bus. Source: gplb.com."
+      ],
+      [
+        "Portland International Raceway",
+        "Portland International (PDX) to the circuit: By light rail, take the MAX Red Line to Gateway or Rose Quarter, then change to the MAX Yellow Line to Delta Park/Vanport. You can also take a car or rideshare. Source: raceportland.com."
+      ],
+      [
+        "Milwaukee Mile",
+        "Milwaukee Mitchell International (MKE) to the circuit: Go by car or rideshare, or by MCTS bus through downtown to Route 18 or 33. Source: wistatefair.com."
+      ],
+      [
+        "Streets of Washington (temporary circuit around the National Mall)",
+        "Ronald Reagan Washington National (DCA) to the circuit: In 2026 the Metro Blue and Yellow lines ran from the airport to L'Enfant Plaza and Federal Center SW. Source: wmata.com."
+      ],
+      [
+        "Circuit de Barcelona-Catalunya",
+        "Josep Tarradellas Barcelona-El Prat (BCN) to the circuit: Around 40 minutes by road. Take a car or taxi, or the train into Barcelona and then Rodalies R2 Nord to Montmeló. Source: circuitcat.com."
+      ],
+      [
+        "Circuit de Monaco",
+        "Nice Côte d'Azur (NCE) to the circuit: Take the Line 80 LER express bus (Nice Airport – Monaco – Menton, €20.50), or the train from Nice. Source: acm.mc."
+      ],
+      [
+        "Silverstone Circuit",
+        "London Luton (LTN) to the circuit: Take a car, or the train to Milton Keynes and then the station bus. Source: silverstone.co.uk."
+      ]
+    ] as const
+    for (const [name, answer] of cases) {
+      const { hub } = render(published(name))
+      const faq = hub.faqs.find(
+        entry => entry.question === CIRCUIT_HUB_FAQ_QUESTIONS.carFree
+      )
+      expect(faq?.answer, name).toBe(answer)
+    }
+  })
+
+  it("never answers a hub FAQ with a bare yes", () => {
+    const pages = [
+      render(input()),
+      ...listCircuitTravelContentSlugs().map(slug => render(published(slug)))
+    ]
+    for (const { hub } of pages) {
+      for (const faq of hub.faqs) {
+        expect(faq.answer, `${hub.name}: ${faq.question}`).not.toMatch(/^Yes\b/)
+        expect(
+          faq.answer.length,
+          `${hub.name}: ${faq.question}`
+        ).toBeGreaterThan(20)
+      }
+    }
+  }, 30_000)
+
+  it("sources every published car-free answer on the airport transfer row", () => {
+    for (const slug of listCircuitTravelContentSlugs()) {
+      const { hub } = render(published(slug))
+      const carFree = hub.faqs.find(
+        entry => entry.question === CIRCUIT_HUB_FAQ_QUESTIONS.carFree
+      )
+      if (!carFree) continue
+      expect(carFree.answer, slug).toMatch(/ to the circuit: /)
+      expect(carFree.answer, slug).toMatch(/ Source: [a-z0-9.-]+\.$/)
+      expect(carFree.answer, slug).not.toMatch(/^Yes\b/)
+    }
+  }, 30_000)
+
   it("renders the labelled Leaving after the race block on Yas Marina", () => {
     const { html, hub } = render(input())
     expect(hub.leaving).not.toBeNull()

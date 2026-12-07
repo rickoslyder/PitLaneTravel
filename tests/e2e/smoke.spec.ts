@@ -633,7 +633,10 @@ async function assertImagelessRaceCard(page: Page): Promise<void> {
     await expect(fallback).toHaveAttribute("aria-label", /^FE /)
     await expect(fallback).not.toContainText("FE")
   } else {
-    await expect(fallback).toContainText("FE")
+    // Grid cards paint their own series badge over the tile and the tile
+    // leaves its chip out, so the series shows once on the card either way.
+    await expect(card).toContainText("FE")
+    await expect(fallback).toHaveAttribute("aria-label", /^FE /)
   }
   await expect(fallback.locator("[data-country-flag]")).toHaveText("🇵🇹")
   await expect(card.locator("img")).toHaveCount(0)

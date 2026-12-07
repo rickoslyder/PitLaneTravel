@@ -26,6 +26,9 @@ import {
   type CircuitPickerOption
 } from "@/components/circuits/circuit-picker"
 import { LocatorThumb } from "@/components/circuits/locator-thumb"
+import { circuitTypeForSlug } from "@/data/indycar-circuit-types"
+import { countryFromPlace } from "@/lib/circuit-locator"
+import { countryFlagEmoji } from "@/lib/country-flag"
 import {
   CircuitTravelFactCards,
   CircuitTravelSections
@@ -287,6 +290,17 @@ function Hero({ hub }: { hub: CircuitHub }) {
           label={hub.place}
           latitude={hub.geo.latitude}
           longitude={hub.geo.longitude}
+          circuitType={circuitTypeForSlug(hub.slug)}
+          flag={countryFlagEmoji(countryFromPlace(hub.place))}
+          nextRace={
+            nextRaces[0]
+              ? {
+                  title: nextRaces[0].title,
+                  dates: nextRaces[0].dates,
+                  href: nextRaces[0].href
+                }
+              : null
+          }
         />
       ) : null}
     </section>
