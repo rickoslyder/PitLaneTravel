@@ -1,0 +1,123 @@
+import { RacePhotoCredit } from "@/components/races/race-photo-credit"
+import type { IndyCarPhotoImage } from "@/data/indycar-venue-photos"
+import { cn } from "@/lib/utils"
+
+/** A one-pixel image, so the size not on screen downloads nothing. */
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACw="
+
+function Photo({
+  photo,
+  hideAt,
+  className,
+  onError
+}: {
+  photo: IndyCarPhotoImage
+  /** Media query where this crop is not shown. */
+  hideAt: string
+  className: string
+  onError: () => void
+}) {
+  return (
+    <picture className="contents">
+      <source media={hideAt} srcSet={BLANK} />
+      <img
+        src={photo.src}
+        srcSet={photo.srcSet}
+        sizes="(min-width: 1280px) 1232px, 100vw"
+        width={photo.width}
+        height={photo.height}
+        alt={photo.alt}
+        fetchPriority="high"
+        decoding="async"
+        onError={onError}
+        className={cn("absolute inset-0 size-full object-cover", className)}
+      />
+    </picture>
+  )
+}
+
+/** The phone crop under 768px, the wide one from there up. */
+export function RaceVenueHeroImages({
+  photo,
+  mobilePhoto,
+  onError
+}: {
+  photo: IndyCarPhotoImage
+  mobilePhoto: IndyCarPhotoImage | null
+  onError: () => void
+}) {
+  return (
+    <>
+      <Photo
+        photo={mobilePhoto ?? photo}
+        hideAt="(min-width: 768px)"
+        className="md:hidden"
+        onError={onError}
+      />
+      <Photo
+        photo={photo}
+        hideAt="(max-width: 767px)"
+        className="hidden md:block"
+        onError={onError}
+      />
+    </>
+  )
+}
+
+function Credit({
+  photo,
+  className
+}: {
+  photo: IndyCarPhotoImage
+  className: string
+}) {
+  return (
+    <div
+      data-race-photo-credit-anchor=""
+      data-race-credit-top=""
+      className={cn("absolute right-0 top-0 z-20 max-w-full", className)}
+    >
+      <RacePhotoCredit
+        credit={{
+          author: photo.author,
+          authorUrl: photo.commonsUrl,
+          licence: photo.licence,
+          licenceUrl: photo.licenceUrl,
+          commonsUrl: photo.commonsUrl
+        }}
+      />
+    </div>
+  )
+}
+
+/** Each crop carries its own credit, top right. */
+export function RaceVenueHeroCredits({
+  photo,
+  mobilePhoto
+}: {
+  photo: IndyCarPhotoImage
+  mobilePhoto: IndyCarPhotoImage | null
+}) {
+  return (
+    <>
+      <Credit photo={mobilePhoto ?? photo} className="md:hidden" />
+      <Credit photo={photo} className="hidden md:block" />
+    </>
+  )
+}
+
+/** The captions under the hero, matching the crop on screen. */
+export function RaceVenueHeroCaption({
+  photo,
+  mobilePhoto
+}: {
+  photo: IndyCarPhotoImage
+  mobilePhoto: IndyCarPhotoImage | null
+}) {
+  return (
+    <p className="attribution px-4 pt-1 sm:px-0" data-race-hero-caption="">
+      <span className="md:hidden">{(mobilePhoto ?? photo).caption}</span>
+      <span className="hidden md:inline">{photo.caption}</span>
+    </p>
+  )
+}

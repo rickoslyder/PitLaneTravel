@@ -31,6 +31,8 @@ export type RaceImageCredit = {
   commonsUrl: string
   /** The photo site, when the file page is not on Wikimedia Commons. */
   sourceName?: string
+  /** Links the photographer's name, where the credit asks for it. */
+  authorUrl?: string
 }
 
 /**
@@ -48,7 +50,8 @@ export function raceCardPhotoCredit(photo: RaceImageCredit): RaceImageCredit {
     licence: photo.licence,
     licenceUrl: photo.licenceUrl,
     commonsUrl: photo.commonsUrl,
-    ...(photo.sourceName ? { sourceName: photo.sourceName } : {})
+    ...(photo.sourceName ? { sourceName: photo.sourceName } : {}),
+    ...(photo.authorUrl ? { authorUrl: photo.authorUrl } : {})
   }
 }
 

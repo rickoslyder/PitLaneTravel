@@ -1,10 +1,16 @@
+import { formatDistanceKm } from "@/lib/format-distance"
+import { factText, paragraphsOf, priceRange, travelMode } from "./template-data"
 import type {
+  IndyCarCircuitGuide,
   IndyCarFanBlock,
   IndyCarLink,
   IndyCarRacePage,
   IndyCarScheduleDay,
   IndyCarSourceLink,
   IndyCarStandCard,
+  IndyCarStandRow,
+  IndyCarStandStatus,
+  IndyCarTemplate,
   IndyCarVenue
 } from "./types"
 
@@ -16,8 +22,7 @@ import type {
 
 const CHECKED_ON = "2026-12-07"
 
-const ims = (path: string) =>
-  `https://www.indianapolismotorspeedway.com${path}`
+const ims = (path: string) => `https://www.indianapolismotorspeedway.com${path}`
 
 const RACE_DAY_TICKETS = ims("/events/indy500/buy-tickets/tickets-race-day")
 const TICKET_PRICES = ims("/events/indy500/buy-tickets/ticket-prices")
@@ -47,7 +52,9 @@ const PLAN_AHEAD = ims("/events/indy500/plan-ahead")
 const LODGING = ims("/events/indy500/plan-ahead/lodging")
 const PREMIUM = ims("/events/indy500/buy-tickets/premium")
 const MASTER_MAP = ims("/-/media/IMS/maps/2027/master/27IMSMaster.pdf")
-const RACE_REPORT = ims("/news-multimedia/news/2026/05/24/05-24-500-race-lead-ims")
+const RACE_REPORT = ims(
+  "/news-multimedia/news/2026/05/24/05-24-500-race-lead-ims"
+)
 const PLAN_AHEAD_RELEASE = ims(
   "/news-multimedia/news/2026/05/19/05-19-500-planahead-ims"
 )
@@ -68,18 +75,21 @@ const cells = (row: string) => row.split(" | ")
 export const INDY500_2027_DISPLAY_TITLE = "Indianapolis 500 2027"
 
 /** Open: the Silver Badge benefit and price row of the ticket table. */
-export const IMS_SILVER_BADGE_TEXT = "Silver Badge | As Bronze, plus pit lane | US$650"
+export const IMS_SILVER_BADGE_TEXT =
+  "Silver Badge | As Bronze, plus pit lane | US$650"
 
 /** Cooler size line. Open: centimetres first, or inches first. */
 export const IMS_COOLER_SIZE_TEXT = "46 × 38 × 38 cm (18 × 15 × 15 inches)"
 
 /** The Open Test line of the month of May schedule. */
-export const IMS_OPEN_TEST_TEXT = "Open Test. Moved from May 4–5. It isn't a ticketed speedway event, and 2027 fan entry isn't published yet."
+export const IMS_OPEN_TEST_TEXT =
+  "Open Test. Moved from May 4–5. It isn't a ticketed speedway event, and 2027 fan entry isn't published yet."
 /** Whether the race page shows the Open Test line. */
 export const SHOW_IMS_OPEN_TEST_ON_RACE_PAGE = true
 
 /** Open: the Race Day shuttle pass line, which changes with availability. */
-export const IMS_SHUTTLE_PASS_TEXT = "Airport and downtown Race Day shuttle passes are on sale at US$50 each. Checked December 7, 2026. You can't buy a pass at the pick-up lots on Race Day. The passes sold out before race day in 2026, so don't wait."
+export const IMS_SHUTTLE_PASS_TEXT =
+  "Airport and downtown Race Day shuttle passes are on sale at US$50 each. Checked December 7, 2026. You can't buy a pass at the pick-up lots on Race Day. The passes sold out before race day in 2026, so don't wait."
 
 /** Where the race page sends fans for the full bring list. */
 export const IMS_FIRST_TIMER_GUIDE_PATH =
@@ -110,23 +120,38 @@ export const IMS_FAN_BLOCK_TEXT: IndyCarFanBlock = {
             link("r/INDYCAR", `${REDDIT_500_TIPS_2025}mrutw36/`)
           ]
         },
-        { label: "Fan report · May 2024", links: [link("Autosport Forums", AUTOSPORT_2024)] }
+        {
+          label: "Fan report · May 2024",
+          links: [link("Autosport Forums", AUTOSPORT_2024)]
+        }
       ]
     },
     {
       title: "Long walks",
       text: 'The grounds are huge, and fans talk about long walks from the car park, even from a prepaid lot. One 2025 tip was, "If you have not paid for parking in advance, plan to walk a mile or so to and from the car." A fan in their 70s, visiting in 2026, said the walk to the front gates was "Approximately 2 miles" (about 3 km). Another, the same year, wrote, "Be prepared to walk, for what seems like miles."',
       reports: [
-        { label: "Fan report · May 2025", links: [link("r/INDYCAR", `${REDDIT_500_TIPS_2025}mrv0zmg/`)] },
-        { label: "Fan report · June 2026", links: [link("Tripadvisor", TRIPADVISOR_500)] }
+        {
+          label: "Fan report · May 2025",
+          links: [link("r/INDYCAR", `${REDDIT_500_TIPS_2025}mrv0zmg/`)]
+        },
+        {
+          label: "Fan report · June 2026",
+          links: [link("Tripadvisor", TRIPADVISOR_500)]
+        }
       ]
     },
     {
       title: "Getting out takes around two hours",
       text: 'Two-hour waits in the car park come up again and again. One 2024 visitor said it was "2 hours to leave the park." A 2026 visitor wrote, "Once at the car we had to sit and wait two hours to get out of the parking lot." A 2025 tip was to stay in the stand after the flag: "my strategy is to just chill in my seat for an hour, watch all the post race stuff on the Jumbotron, and the winner drive around the track. Then I walk to my car. In the end I don\'t think it makes any difference on how fast I get out but makes for much less stress."',
       reports: [
-        { label: "Fan report · June 2024", links: [link("Tripadvisor", TRIPADVISOR_500)] },
-        { label: "Fan report · June 2026", links: [link("Tripadvisor", TRIPADVISOR_500)] },
+        {
+          label: "Fan report · June 2024",
+          links: [link("Tripadvisor", TRIPADVISOR_500)]
+        },
+        {
+          label: "Fan report · June 2026",
+          links: [link("Tripadvisor", TRIPADVISOR_500)]
+        },
         {
           label: "Fan report · May 2025",
           links: [link("r/INDYCAR", `${REDDIT_500_TIPS_2025}mrvan7s/`)]
@@ -137,18 +162,36 @@ export const IMS_FAN_BLOCK_TEXT: IndyCarFanBlock = {
       title: "Heat, sun and weather",
       text: 'Many grandstands have no cover. One fan said, "Although there have been races with cool weather, it is often hot and sunny. Not many of the seats are covered. […] Bring a hat, plenty of sunscreen and water." Another, in 2024, said, "it can get really hot in Indiana in late May," and a regular said, "Normally around 80F I\'d say, but I\'ve seen it in the 50s on race day and at least in the 90s." One 2024 visitor "took cover in one of the tunnels during the rain delay."',
       reports: [
-        { label: "Fan report · May 2025", links: [link("r/INDYCAR", `${REDDIT_500_TIPS_2025}mrv0zmg/`)] },
-        { label: "Fan report · May 2024", links: [link("Autosport Forums", AUTOSPORT_2024)] },
-        { label: "Fan report · June 2024", links: [link("Tripadvisor", TRIPADVISOR_500)] }
+        {
+          label: "Fan report · May 2025",
+          links: [link("r/INDYCAR", `${REDDIT_500_TIPS_2025}mrv0zmg/`)]
+        },
+        {
+          label: "Fan report · May 2024",
+          links: [link("Autosport Forums", AUTOSPORT_2024)]
+        },
+        {
+          label: "Fan report · June 2024",
+          links: [link("Tripadvisor", TRIPADVISOR_500)]
+        }
       ]
     },
     {
       title: "Ear protection and your own food",
       text: 'Fans say it is loud close to the cars, and that bringing your own food beats the concession queues. One wrote, "If you are close to the action it will be extremely loud. I highly recommend ear protection wherever your seats may be." Another said, "better be safe than sorry: Bring along at least ear plugs!" On food, a 2024 visitor said, "The track lets you bring in your own food so take advantage," and another wrote, "bring your own drinks and food (the concession stand options are not great and the lines were long)."',
       reports: [
-        { label: "Fan report · May 2025", links: [link("r/INDYCAR", `${REDDIT_500_TIPS_2025}mrv0zmg/`)] },
-        { label: "Fan report · May 2024", links: [link("Autosport Forums", AUTOSPORT_2024)] },
-        { label: "Fan report · June 2024", links: [link("Tripadvisor", TRIPADVISOR_500)] }
+        {
+          label: "Fan report · May 2025",
+          links: [link("r/INDYCAR", `${REDDIT_500_TIPS_2025}mrv0zmg/`)]
+        },
+        {
+          label: "Fan report · May 2024",
+          links: [link("Autosport Forums", AUTOSPORT_2024)]
+        },
+        {
+          label: "Fan report · June 2024",
+          links: [link("Tripadvisor", TRIPADVISOR_500)]
+        }
       ]
     },
     {
@@ -158,14 +201,23 @@ export const IMS_FAN_BLOCK_TEXT: IndyCarFanBlock = {
         {
           label: "Fan report · September 2024",
           links: [
-            link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1fdt62u/best_seats_at_indy/lmie8dd/"),
-            link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1fdt62u/best_seats_at_indy/lmk4ncj/")
+            link(
+              "r/INDYCAR",
+              "https://www.reddit.com/r/INDYCAR/comments/1fdt62u/best_seats_at_indy/lmie8dd/"
+            ),
+            link(
+              "r/INDYCAR",
+              "https://www.reddit.com/r/INDYCAR/comments/1fdt62u/best_seats_at_indy/lmk4ncj/"
+            )
           ]
         },
         {
           label: "Fan report · January 2018",
           links: [
-            link("TrackForum", "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/219868-looking-for-seating-advice-for-indianapolis-500")
+            link(
+              "TrackForum",
+              "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/219868-looking-for-seating-advice-for-indianapolis-500"
+            )
           ]
         }
       ]
@@ -176,13 +228,26 @@ export const IMS_FAN_BLOCK_TEXT: IndyCarFanBlock = {
       reports: [
         {
           label: "Fan report · April 2022",
-          links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/u89lbu/first_time_going_to_indy500/i5lyrmv/")]
+          links: [
+            link(
+              "r/INDYCAR",
+              "https://www.reddit.com/r/INDYCAR/comments/u89lbu/first_time_going_to_indy500/i5lyrmv/"
+            )
+          ]
         },
         {
           label: "Fan report · May 2023",
-          links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/13r27c1/deleted_by_user/jljwp04/")]
+          links: [
+            link(
+              "r/INDYCAR",
+              "https://www.reddit.com/r/INDYCAR/comments/13r27c1/deleted_by_user/jljwp04/"
+            )
+          ]
         },
-        { label: "Fan report · June 2024", links: [link("Tripadvisor", TRIPADVISOR_500)] }
+        {
+          label: "Fan report · June 2024",
+          links: [link("Tripadvisor", TRIPADVISOR_500)]
+        }
       ]
     }
   ],
@@ -199,12 +264,21 @@ export const IMS_ROAD_COURSE_FAN_BLOCK_TEXT: IndyCarFanBlock = {
       title: "A quieter weekend than the 500",
       text: 'Fans describe the road-course race as calmer and less crowded than the Indianapolis 500. One 2024 visitor wrote, "We walked straight through the front gates, scanned our tickets and didn\'t have to wait. There was no wait for food or the bathrooms. […] The day was just so easy and relaxed." A 2025 comment said, "Not very many people there. No lines anywhere. […] Parking relatively easy also." Another fan put the crowd at "Only about 40,000 people there which is small for IMS."',
       reports: [
-        { label: "Fan report · May 2024", links: [link("Tripadvisor", TRIPADVISOR_IMS)] },
+        {
+          label: "Fan report · May 2024",
+          links: [link("Tripadvisor", TRIPADVISOR_IMS)]
+        },
         {
           label: "Fan report · January 2025",
           links: [
-            link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1i0wlse/indy_grand_prix_tips/m71fx4m/"),
-            link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1i0wlse/indy_grand_prix_tips/m73pb4x/")
+            link(
+              "r/INDYCAR",
+              "https://www.reddit.com/r/INDYCAR/comments/1i0wlse/indy_grand_prix_tips/m71fx4m/"
+            ),
+            link(
+              "r/INDYCAR",
+              "https://www.reddit.com/r/INDYCAR/comments/1i0wlse/indy_grand_prix_tips/m73pb4x/"
+            )
           ]
         }
       ]
@@ -216,14 +290,28 @@ export const IMS_ROAD_COURSE_FAN_BLOCK_TEXT: IndyCarFanBlock = {
         {
           label: "Fan report · January 2024",
           links: [
-            link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/196x3hd/where_to_sit_for_sonsio_grand_prix/khwq2ns/"),
-            link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/196x3hd/where_to_sit_for_sonsio_grand_prix/khwql9f/")
+            link(
+              "r/INDYCAR",
+              "https://www.reddit.com/r/INDYCAR/comments/196x3hd/where_to_sit_for_sonsio_grand_prix/khwq2ns/"
+            ),
+            link(
+              "r/INDYCAR",
+              "https://www.reddit.com/r/INDYCAR/comments/196x3hd/where_to_sit_for_sonsio_grand_prix/khwql9f/"
+            )
           ]
         },
-        { label: "Fan report · May 2024", links: [link("Tripadvisor", TRIPADVISOR_IMS)] },
+        {
+          label: "Fan report · May 2024",
+          links: [link("Tripadvisor", TRIPADVISOR_IMS)]
+        },
         {
           label: "Fan report · December 2025",
-          links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1pi98n2/sonsio_grand_prix_advice/nt4blhv/")]
+          links: [
+            link(
+              "r/INDYCAR",
+              "https://www.reddit.com/r/INDYCAR/comments/1pi98n2/sonsio_grand_prix_advice/nt4blhv/"
+            )
+          ]
         }
       ]
     },
@@ -231,7 +319,10 @@ export const IMS_ROAD_COURSE_FAN_BLOCK_TEXT: IndyCarFanBlock = {
       title: "Getting there",
       text: 'The same 2024 Stand E visitor said, "We decided to Uber to and from the track. We had our driver drop us off and pick us up in Speedway, IN. It helped to avoid all the traffic ans confusion with parking."',
       reports: [
-        { label: "Fan report · May 2024", links: [link("Tripadvisor", TRIPADVISOR_IMS)] }
+        {
+          label: "Fan report · May 2024",
+          links: [link("Tripadvisor", TRIPADVISOR_IMS)]
+        }
       ]
     }
   ],
@@ -275,16 +366,21 @@ const STANDS_ON_SALE: IndyCarStandCard[] = [
     "Benches with backs"
   ]),
   stand("Pit Road Terrace", "US$144", "US$150", "US$155", ["Not listed yet"]),
-  stand(
-    "Northeast Vista, turn (sections 1–25)",
-    "US$150",
-    "US$155",
-    "US$160"
-  ),
+  stand("Northeast Vista, turn (sections 1–25)", "US$150", "US$155", "US$160"),
   stand("Northwest Vista", "US$155", "US$166", "US$166"),
   stand("Southeast Vista", "US$155", "US$166", "US$166"),
   stand("C Stand", "US$166", "US$171", "US$171", ["Not listed yet"])
 ]
+
+/** Sold out in all three windows on December 7, 2026. */
+const SOLD_OUT_STANDS: { name: string }[] = [
+  "A Stand",
+  "B Stand",
+  "E Stand",
+  "Paddock",
+  "Southwest Vista",
+  "Vista decks"
+].map(name => ({ name }))
 
 const MONTH_OF_MAY_DAYS: IndyCarScheduleDay[] = [
   ...(SHOW_IMS_OPEN_TEST_ON_RACE_PAGE
@@ -407,7 +503,11 @@ const RACE_PAGE: IndyCarRacePage = {
         text: "200 laps, about 805 km (500 miles)",
         sourceUrl: INDYCAR_EVENT
       },
-      { label: "Track", text: "4 km (2.5-mile) oval", sourceUrl: INDYCAR_EVENT },
+      {
+        label: "Track",
+        text: "4 km (2.5-mile) oval",
+        sourceUrl: INDYCAR_EVENT
+      },
       {
         label: "Month of May at the speedway",
         text: "May 18–30, 2027",
@@ -484,16 +584,28 @@ const RACE_PAGE: IndyCarRacePage = {
         table: {
           columns: ["Day", "Ticket", "Price"],
           rows: [
-            cells("Practice (May 18–21 and 24) | General admission | US$25 a day"),
-            cells("Armed Forces Qualifying (May 22–23) | General admission | US$30 a day"),
+            cells(
+              "Practice (May 18–21 and 24) | General admission | US$25 a day"
+            ),
+            cells(
+              "Armed Forces Qualifying (May 22–23) | General admission | US$30 a day"
+            ),
             cells("Carb Day (May 28) | General admission | US$40"),
             cells("Legends Day (May 29) | General admission | US$20"),
-            cells("Race Day (May 30) | General admission, infield mounds only | US$55 (US$70 at event-day pricing)"),
+            cells(
+              "Race Day (May 30) | General admission, infield mounds only | US$55 (US$70 at event-day pricing)"
+            ),
             cells("Race Day (May 30) | Reserved seat | From US$86"),
-            cells("Snake Pit (May 30) | Wristband, 18 and over. Not valid for gate admission. | US$50"),
-            cells("Carb Day concert pit | Wristband. Not valid for gate admission. | US$35"),
+            cells(
+              "Snake Pit (May 30) | Wristband, 18 and over. Not valid for gate admission. | US$50"
+            ),
+            cells(
+              "Carb Day concert pit | Wristband. Not valid for gate admission. | US$35"
+            ),
             cells("Victory Celebration (May 31) | Ticket | US$400"),
-            cells("Bronze Badge | Gate admission and garage access on May 14, 18–24 and 28–29 | US$170"),
+            cells(
+              "Bronze Badge | Gate admission and garage access on May 14, 18–24 and 28–29 | US$170"
+            ),
             cells(IMS_SILVER_BADGE_TEXT)
           ]
         }
@@ -583,13 +695,13 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         list: {
           items: [
-          `A cooler up to ${IMS_COOLER_SIZE_TEXT}, hard or soft. Food and drink are allowed. No glass.`,
-          "Beer and wine are allowed in non-glass containers.",
-          "Walking shoes, sunscreen and hearing protection.",
-          "Card or phone payment. The speedway is cashless.",
-          "Binoculars, scanners and headsets are allowed.",
-          "Collapsible chairs and wagons are allowed on Race Day.",
-          "Leave bags and luggage that are too large at your hotel or camp. Bags are searched at the gate."
+            `A cooler up to ${IMS_COOLER_SIZE_TEXT}, hard or soft. Food and drink are allowed. No glass.`,
+            "Beer and wine are allowed in non-glass containers.",
+            "Walking shoes, sunscreen and hearing protection.",
+            "Card or phone payment. The speedway is cashless.",
+            "Binoculars, scanners and headsets are allowed.",
+            "Collapsible chairs and wagons are allowed on Race Day.",
+            "Leave bags and luggage that are too large at your hotel or camp. Bags are searched at the gate."
           ]
         }
       }
@@ -658,34 +770,36 @@ const RACE_PAGE: IndyCarRacePage = {
     title: "Last year's race: 2026",
     sourceUrl: RACE_REPORT,
     blocks: [
-      { paragraphs: ["The 110th Indianapolis 500 was on Sunday, May 24, 2026."] },
+      {
+        paragraphs: ["The 110th Indianapolis 500 was on Sunday, May 24, 2026."]
+      },
       {
         list: {
           items: [
-          {
-            lead: "Winner:",
-            text: "Felix Rosenqvist, by 0.0233 seconds over David Malukas. It is the closest finish in the race's history. The old record was 0.043 seconds, in 1992."
-          },
-          {
-            lead: "Next:",
-            text: "Scott McLaughlin was third, Pato O'Ward fourth and Marcus Armstrong fifth."
-          },
-          {
-            lead: "Pole:",
-            text: "Alex Palou. He led 59 laps, a race high, and finished seventh."
-          },
-          {
-            lead: "Race facts:",
-            text: "70 lead changes, an event record. 7 cautions. 0.4360 seconds covered the top five."
-          },
-          {
-            lead: "Crowd:",
-            text: "the speedway described it as a capacity crowd of 350,000."
-          },
-          {
-            lead: "Winners before that:",
-            text: "Alex Palou (2025), Josef Newgarden (2024 and 2023), Marcus Ericsson (2022), Helio Castroneves (2021)."
-          }
+            {
+              lead: "Winner:",
+              text: "Felix Rosenqvist, by 0.0233 seconds over David Malukas. It is the closest finish in the race's history. The old record was 0.043 seconds, in 1992."
+            },
+            {
+              lead: "Next:",
+              text: "Scott McLaughlin was third, Pato O'Ward fourth and Marcus Armstrong fifth."
+            },
+            {
+              lead: "Pole:",
+              text: "Alex Palou. He led 59 laps, a race high, and finished seventh."
+            },
+            {
+              lead: "Race facts:",
+              text: "70 lead changes, an event record. 7 cautions. 0.4360 seconds covered the top five."
+            },
+            {
+              lead: "Crowd:",
+              text: "the speedway described it as a capacity crowd of 350,000."
+            },
+            {
+              lead: "Winners before that:",
+              text: "Alex Palou (2025), Josef Newgarden (2024 and 2023), Marcus Ericsson (2022), Helio Castroneves (2021)."
+            }
           ]
         }
       }
@@ -823,59 +937,55 @@ const RACE_PAGE: IndyCarRacePage = {
   }
 }
 
-export const INDIANAPOLIS_MOTOR_SPEEDWAY: IndyCarVenue = {
-  slug: "indianapolis-motor-speedway",
-  name: "Indianapolis Motor Speedway",
-  status: "built",
-  eventName: INDY500_2027_DISPLAY_TITLE,
-  weekend: { start: "2027-05-18", end: "2027-05-30" },
-  raceDays: ["2027-05-30"],
-  racePage: RACE_PAGE,
-  circuitGuide: {
-    atAGlance: {
-      rows: [
-        { label: "Circuit", text: "Indianapolis Motor Speedway" },
-        {
-          label: "Where",
-          text: "Speedway, Indiana, USA",
-          sourceUrl: INDYCAR_EVENT
-        },
-        { label: "Track", text: "4 km (2.5-mile) oval", sourceUrl: INDYCAR_EVENT },
-        { label: "Site", text: "About 253 acres", sourceUrl: FAMILY_GUIDE },
-        {
-          label: "Races in 2027",
-          text: "Indianapolis road course, May 14–15. Indianapolis 500, May 30.",
-          wide: true,
-          sourceUrl: MONTH_OF_MAY
-        },
-        {
-          label: "Official names",
-          text: "Sonsio Grand Prix (road course). 111th Running of the Indianapolis 500 presented by Gainbridge.",
-          wide: true,
-          sourceUrl: MONTH_OF_MAY
-        },
-        {
-          label: "Nearest airport",
-          text: "Indianapolis International Airport (IND), about 21.6 km (13 miles)",
-          wide: true
-        },
-        {
-          label: "Downtown Indianapolis",
-          text: "About 8.6 km (5 miles)",
-          wide: true
-        },
-        { label: "Town of Speedway", text: "About 2.4 km (1.5 miles)" },
-        { label: "Seating capacity", text: "Not listed yet" }
-      ]
-    },
-    trackFacts: {
-      key: "track-facts",
-      title: "Track facts",
-      sourceUrl: INDYCAR_EVENT,
-      blocks: [
-        {
-          list: {
-            items: [
+const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
+  atAGlance: {
+    rows: [
+      { label: "Circuit", text: "Indianapolis Motor Speedway" },
+      {
+        label: "Where",
+        text: "Speedway, Indiana, USA",
+        sourceUrl: INDYCAR_EVENT
+      },
+      {
+        label: "Track",
+        text: "4 km (2.5-mile) oval",
+        sourceUrl: INDYCAR_EVENT
+      },
+      { label: "Site", text: "About 253 acres", sourceUrl: FAMILY_GUIDE },
+      {
+        label: "Races in 2027",
+        text: "Indianapolis road course, May 14–15. Indianapolis 500, May 30.",
+        wide: true,
+        sourceUrl: MONTH_OF_MAY
+      },
+      {
+        label: "Official names",
+        text: "Sonsio Grand Prix (road course). 111th Running of the Indianapolis 500 presented by Gainbridge.",
+        wide: true,
+        sourceUrl: MONTH_OF_MAY
+      },
+      {
+        label: "Nearest airport",
+        text: "Indianapolis International Airport (IND), about 21.6 km (13 miles)",
+        wide: true
+      },
+      {
+        label: "Downtown Indianapolis",
+        text: "About 8.6 km (5 miles)",
+        wide: true
+      },
+      { label: "Town of Speedway", text: "About 2.4 km (1.5 miles)" },
+      { label: "Seating capacity", text: "Not listed yet" }
+    ]
+  },
+  trackFacts: {
+    key: "track-facts",
+    title: "Track facts",
+    sourceUrl: INDYCAR_EVENT,
+    blocks: [
+      {
+        list: {
+          items: [
             {
               lead: "Layout:",
               text: "2.5-mile oval with four corners, each banked 9°12′."
@@ -894,24 +1004,24 @@ export const INDIANAPOLIS_MOTOR_SPEEDWAY: IndyCarVenue = {
               text: "2025 Alex Palou. 2024 and 2023 Josef Newgarden. 2022 Marcus Ericsson. 2021 Helio Castroneves."
             },
             { lead: "Lap record:", text: "Not listed yet." }
-            ]
-          }
-        }
-      ]
-    },
-    gettingThere: {
-      key: "getting-there",
-      title: "Getting there",
-      sourceUrl: TRANSPORT,
-      blocks: [
-        {
-          paragraphs: [
-            "Distances below are by road, from a map, in free-flowing traffic. Race-day traffic is much slower."
           ]
-        },
-        {
-          list: {
-            items: [
+        }
+      }
+    ]
+  },
+  gettingThere: {
+    key: "getting-there",
+    title: "Getting there",
+    sourceUrl: TRANSPORT,
+    blocks: [
+      {
+        paragraphs: [
+          "Distances below are by road, from a map, in free-flowing traffic. Race-day traffic is much slower."
+        ]
+      },
+      {
+        list: {
+          items: [
             {
               lead: "Indianapolis International Airport (IND):",
               text: "about 21.6 km (13 miles), about 27 minutes by car."
@@ -928,85 +1038,85 @@ export const INDIANAPOLIS_MOTOR_SPEEDWAY: IndyCarVenue = {
               lead: "Chicago O'Hare International Airport (ORD):",
               text: "about 322.6 km (200 miles), about 4 hours 20 minutes by car. A long-distance gateway only. Not for race morning."
             }
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            "The speedway runs paid shuttles on Race Day from the airport lot and a downtown lot. See the next section."
           ]
         }
-      ]
-    },
-    gettingAround: {
-      key: "getting-around",
-      title: "Getting around on race weekend",
-      sourceUrl: TRANSPORT,
-      blocks: [
-        {
-          paragraphs: [
-            "This is the speedway's current plan for the Indianapolis 500. Some of its wording is still from 2026. The speedway hasn't published a 2027 plan yet, so check again in spring 2027."
+      },
+      {
+        paragraphs: [
+          "The speedway runs paid shuttles on Race Day from the airport lot and a downtown lot. See the next section."
+        ]
+      }
+    ]
+  },
+  gettingAround: {
+    key: "getting-around",
+    title: "Getting around on race weekend",
+    sourceUrl: TRANSPORT,
+    blocks: [
+      {
+        paragraphs: [
+          "This is the speedway's current plan for the Indianapolis 500. Some of its wording is still from 2026. The speedway hasn't published a 2027 plan yet, so check again in spring 2027."
+        ]
+      },
+      {
+        list: {
+          title: "Race-day shuttle (Indianapolis 500 only)",
+          items: [
+            "Two lots: Indianapolis International Airport lot (1904 S High School Road) and a downtown lot (402 Kentucky Avenue).",
+            "Shuttle pass: US$50. Parking at the lot is US$20 a vehicle and is not included. The airport lot takes cards only. The downtown lot takes cash or card.",
+            "Lots open at 06:00 local time. Shuttles to the speedway run from 07:00 to about 12:30 local time. Return shuttles leave from 50 laps to go and keep running until two hours after the race.",
+            "Shuttles drop you at the Main Gate lot, across from Gate 2.",
+            "Everyone needs a pass. Vans with ramps are available.",
+            IMS_SHUTTLE_PASS_TEXT
           ]
-        },
-        {
-          list: {
-            title: "Race-day shuttle (Indianapolis 500 only)",
-            items: [
-              "Two lots: Indianapolis International Airport lot (1904 S High School Road) and a downtown lot (402 Kentucky Avenue).",
-              "Shuttle pass: US$50. Parking at the lot is US$20 a vehicle and is not included. The airport lot takes cards only. The downtown lot takes cash or card.",
-              "Lots open at 06:00 local time. Shuttles to the speedway run from 07:00 to about 12:30 local time. Return shuttles leave from 50 laps to go and keep running until two hours after the race.",
-              "Shuttles drop you at the Main Gate lot, across from Gate 2.",
-              "Everyone needs a pass. Vans with ramps are available.",
-              IMS_SHUTTLE_PASS_TEXT
-            ]
-          }
-        },
-        {
-          list: {
-            title: "Rideshare and taxi",
-            items: [
-              "Drop-off and pick-up on Indianapolis 500 race day is at 10th and Polco Streets.",
-              "On other May days it is at Lot 3P."
-            ]
-          }
-        },
-        {
-          list: {
-            title: "Bikes",
-            items: [
-              "Bike parking is outside Gates 1, 6 and 9. Bikes aren't allowed inside the gates."
-            ]
-          }
-        },
-        {
-          list: {
-            title: "Driving and parking",
-            items: [
-              "All parking is pre-purchased only. The parking page shows a banner saying 2027 Race Day parking is sold out. In the same table, some lots (Lot 1C, the bus lot and motorcycle parking) still showed Buy Now. Check the official parking page. Checked December 7, 2026.",
-              "Lots are on Georgetown Road, 16th Street and 30th Street.",
-              "Roads between 16th Street and Olin Avenue close to inbound traffic from about 11:00 local time on race day.",
-              "In 2026, Georgetown Road south of 25th Street closed at 05:00 local time.",
-              'The speedway\'s 2027 map notes the 16th Street bridge over the White River is closed. The 2027 parking map is "coming soon".',
-              "Other May days: Legends Day has free parking in the infield, and paid parking in Lot 2 (US$10). Qualifying weekend has free parking at Turn 3 and in Lot 7, and paid parking in Lot 2, the Main Gate lot and Lot 3G (US$15). Practice has free parking in the infield and Lot 7. Part of the speedway's parking page still shows 2026 dates, so check the date before you buy.",
-              "After the race, expect to be held in the lot for around two hours, until the crowd on foot has cleared."
-            ]
-          }
         }
-      ]
-    },
-    whereToStay: {
-      key: "where-to-stay",
-      title: "Where to stay",
-      sourceUrl: LODGING,
-      blocks: [
-        {
-          paragraphs: [
-            "Pick an area first, then check how you'll reach the speedway."
+      },
+      {
+        list: {
+          title: "Rideshare and taxi",
+          items: [
+            "Drop-off and pick-up on Indianapolis 500 race day is at 10th and Polco Streets.",
+            "On other May days it is at Lot 3P."
           ]
-        },
-        {
-          list: {
-            items: [
+        }
+      },
+      {
+        list: {
+          title: "Bikes",
+          items: [
+            "Bike parking is outside Gates 1, 6 and 9. Bikes aren't allowed inside the gates."
+          ]
+        }
+      },
+      {
+        list: {
+          title: "Driving and parking",
+          items: [
+            "All parking is pre-purchased only. The parking page shows a banner saying 2027 Race Day parking is sold out. In the same table, some lots (Lot 1C, the bus lot and motorcycle parking) still showed Buy Now. Check the official parking page. Checked December 7, 2026.",
+            "Lots are on Georgetown Road, 16th Street and 30th Street.",
+            "Roads between 16th Street and Olin Avenue close to inbound traffic from about 11:00 local time on race day.",
+            "In 2026, Georgetown Road south of 25th Street closed at 05:00 local time.",
+            'The speedway\'s 2027 map notes the 16th Street bridge over the White River is closed. The 2027 parking map is "coming soon".',
+            "Other May days: Legends Day has free parking in the infield, and paid parking in Lot 2 (US$10). Qualifying weekend has free parking at Turn 3 and in Lot 7, and paid parking in Lot 2, the Main Gate lot and Lot 3G (US$15). Practice has free parking in the infield and Lot 7. Part of the speedway's parking page still shows 2026 dates, so check the date before you buy.",
+            "After the race, expect to be held in the lot for around two hours, until the crowd on foot has cleared."
+          ]
+        }
+      }
+    ]
+  },
+  whereToStay: {
+    key: "where-to-stay",
+    title: "Where to stay",
+    sourceUrl: LODGING,
+    blocks: [
+      {
+        paragraphs: [
+          "Pick an area first, then check how you'll reach the speedway."
+        ]
+      },
+      {
+        list: {
+          items: [
             {
               lead: "Downtown Indianapolis:",
               text: "about 8.6 km (5 miles) from the speedway, about 15 minutes by car. The downtown shuttle lot is here."
@@ -1019,128 +1129,389 @@ export const INDIANAPOLIS_MOTOR_SPEEDWAY: IndyCarVenue = {
               lead: "Near the airport:",
               text: "about 21.6 km (13 miles) from the speedway, about 27 minutes by car. The airport shuttle lot is here."
             }
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            [
-              "For accommodation listings, the speedway points fans to ",
-              link("Visit Indy", VISIT_INDY),
-              ", the official visitor organisation."
-            ]
-          ]
-        },
-        {
-          list: {
-            title: "Camping at the speedway (Indianapolis 500 only)",
-            items: [
-              "RV and tent camping in lots on Georgetown Road, 16th Street and 30th Street.",
-              "Four-day passes run Thursday to Sunday, May 27–30, 2027. Check-in is from 07:00 local time on Thursday. Leave by 12:00 local time on Monday, May 31.",
-              "Staging starts at 15:00 local time on Wednesday, May 26, in Lot 1C or the Main Gate lot.",
-              "Qualifying-weekend camping runs Friday to Sunday, May 21–23, 2027.",
-              "An RV pass includes six wristbands. A tent pass includes four.",
-              "Almost every lot is sold out. On December 7, 2026, only Lot 1C wasn't marked sold out.",
-              "Camping prices: Not listed yet."
-            ]
-          }
-        }
-      ]
-    },
-    whereToSit: {
-      key: "where-to-sit",
-      title: "Where to sit",
-      blocks: [
-        {
-          paragraphs: [
-            "Grandstand prices and sold-out lists are on the race page above."
           ]
         }
-      ]
-    },
-    fansSay: {
-      key: "fans-say",
-      title: "What fans say: Indianapolis road course",
-      ...IMS_ROAD_COURSE_FAN_BLOCK_TEXT
-    },
-    faq: [
-      {
-        question: "How far is the speedway from Indianapolis airport?",
-        answer:
-          "About 21.6 km (13 miles) by road, about 27 minutes by car in free-flowing traffic."
       },
       {
-        question: "Can I walk to the speedway from the town of Speedway?",
-        answer:
-          "The town is about 2.4 km (1.5 miles) away. The speedway describes it as walk-in distance. Allow extra time on race day."
+        paragraphs: [
+          [
+            "For accommodation listings, the speedway points fans to ",
+            link("Visit Indy", VISIT_INDY),
+            ", the official visitor organisation."
+          ]
+        ]
       },
       {
-        question: "Can I camp at the speedway?",
-        answer:
-          "Yes, for the Indianapolis 500 and the qualifying weekend. Almost every camping lot is sold out for 2027. Checked December 7, 2026."
-      },
-      {
-        question: "Is there a museum?",
-        answer:
-          "Yes. Entry is separate from race tickets: adults US$25, youth 6–16 US$18, children 5 and under free."
-      },
-      {
-        question: "Does the speedway take cash?",
-        answer:
-          "No. It is cashless, so bring a card or use tap to pay. There is a cash-to-card machine in Pagoda Plaza."
+        list: {
+          title: "Camping at the speedway (Indianapolis 500 only)",
+          items: [
+            "RV and tent camping in lots on Georgetown Road, 16th Street and 30th Street.",
+            "Four-day passes run Thursday to Sunday, May 27–30, 2027. Check-in is from 07:00 local time on Thursday. Leave by 12:00 local time on Monday, May 31.",
+            "Staging starts at 15:00 local time on Wednesday, May 26, in Lot 1C or the Main Gate lot.",
+            "Qualifying-weekend camping runs Friday to Sunday, May 21–23, 2027.",
+            "An RV pass includes six wristbands. A tent pass includes four.",
+            "Almost every lot is sold out. On December 7, 2026, only Lot 1C wasn't marked sold out.",
+            "Camping prices: Not listed yet."
+          ]
+        }
       }
-    ],
-    sources: {
-      intro: "Official pages, checked December 7, 2026.",
-      items: [
-        {
-          publisher: "Indianapolis Motor Speedway",
-          text: [
-            source("Transportation options", TRANSPORT),
-            " and ",
-            source("Directions by day", DIRECTIONS)
-          ]
-        },
-        {
-          publisher: "Indianapolis Motor Speedway",
-          text: [
-            source("Indy 500 parking info", PARKING),
-            ", ",
-            source("Camping", CAMPING),
-            " and ",
-            source("Race Day shuttle passes", SHUTTLES)
-          ]
-        },
-        {
-          publisher: "Indianapolis Motor Speedway",
-          text: [source("Shuttle FAQs", SHUTTLE_FAQS)]
-        },
-        {
-          publisher: "Indianapolis Motor Speedway",
-          text: [
-            source("Lodging", LODGING),
-            ", ",
-            source("Family guide", FAMILY_GUIDE),
-            " and ",
-            source("Plan ahead", PLAN_AHEAD)
-          ]
-        },
-        {
-          publisher: "Indianapolis Motor Speedway",
-          text: [
-            source("2027 master map (PDF)", MASTER_MAP),
-            " and the ",
-            source("2026 Indianapolis 500 race report", RACE_REPORT)
-          ]
-        },
-        {
-          publisher: "IndyCar",
-          text: [source("Indianapolis 500 event page", INDYCAR_EVENT)]
-        },
-        { publisher: "Visit Indy", text: [source("visitindy.com", VISIT_INDY)] }
-      ],
-      notes: ["Distances by road are map figures, not official figures."]
-    }
+    ]
   },
+  whereToSit: {
+    key: "where-to-sit",
+    title: "Where to sit",
+    blocks: [
+      {
+        paragraphs: [
+          "Grandstand prices and sold-out lists are on the race page above."
+        ]
+      }
+    ]
+  },
+  fansSay: {
+    key: "fans-say",
+    title: "What fans say: Indianapolis road course",
+    ...IMS_ROAD_COURSE_FAN_BLOCK_TEXT
+  },
+  faq: [
+    {
+      question: "How far is the speedway from Indianapolis airport?",
+      answer:
+        "About 21.6 km (13 miles) by road, about 27 minutes by car in free-flowing traffic."
+    },
+    {
+      question: "Can I walk to the speedway from the town of Speedway?",
+      answer:
+        "The town is about 2.4 km (1.5 miles) away. The speedway describes it as walk-in distance. Allow extra time on race day."
+    },
+    {
+      question: "Can I camp at the speedway?",
+      answer:
+        "Yes, for the Indianapolis 500 and the qualifying weekend. Almost every camping lot is sold out for 2027. Checked December 7, 2026."
+    },
+    {
+      question: "Is there a museum?",
+      answer:
+        "Yes. Entry is separate from race tickets: adults US$25, youth 6–16 US$18, children 5 and under free."
+    },
+    {
+      question: "Does the speedway take cash?",
+      answer:
+        "No. It is cashless, so bring a card or use tap to pay. There is a cash-to-card machine in Pagoda Plaza."
+    }
+  ],
+  sources: {
+    intro: "Official pages, checked December 7, 2026.",
+    items: [
+      {
+        publisher: "Indianapolis Motor Speedway",
+        text: [
+          source("Transportation options", TRANSPORT),
+          " and ",
+          source("Directions by day", DIRECTIONS)
+        ]
+      },
+      {
+        publisher: "Indianapolis Motor Speedway",
+        text: [
+          source("Indy 500 parking info", PARKING),
+          ", ",
+          source("Camping", CAMPING),
+          " and ",
+          source("Race Day shuttle passes", SHUTTLES)
+        ]
+      },
+      {
+        publisher: "Indianapolis Motor Speedway",
+        text: [source("Shuttle FAQs", SHUTTLE_FAQS)]
+      },
+      {
+        publisher: "Indianapolis Motor Speedway",
+        text: [
+          source("Lodging", LODGING),
+          ", ",
+          source("Family guide", FAMILY_GUIDE),
+          " and ",
+          source("Plan ahead", PLAN_AHEAD)
+        ]
+      },
+      {
+        publisher: "Indianapolis Motor Speedway",
+        text: [
+          source("2027 master map (PDF)", MASTER_MAP),
+          " and the ",
+          source("2026 Indianapolis 500 race report", RACE_REPORT)
+        ]
+      },
+      {
+        publisher: "IndyCar",
+        text: [source("Indianapolis 500 event page", INDYCAR_EVENT)]
+      },
+      { publisher: "Visit Indy", text: [source("visitindy.com", VISIT_INDY)] }
+    ],
+    notes: ["Distances by road are map figures, not official figures."]
+  }
+}
+
+/** Where each stand sits, from the speedway's 2027 map. Null: not mapped. */
+const STAND_ZONES: Record<string, string | null> = {
+  "South Terrace": null,
+  "North Vista": "north",
+  "Northeast Vista, backstretch (sections 26–37)": "back",
+  "G Stand": "t2",
+  "South Vista": "south",
+  "H Stand": "front",
+  "J Stand": "front",
+  "Tower Terrace": "front",
+  "Pit Road Terrace": null,
+  "Northeast Vista, turn (sections 1–25)": "t3",
+  "Northwest Vista": "t4",
+  "Southeast Vista": "t2",
+  "C Stand": "front",
+  "A Stand": "front",
+  "B Stand": "front",
+  "E Stand": "t1",
+  Paddock: "front",
+  "Southwest Vista": "t1",
+  "Vista decks": null
+}
+
+const standRow = (
+  name: string,
+  status: IndyCarStandStatus,
+  prices: IndyCarStandCard["prices"],
+  cover: string | null
+): IndyCarStandRow => {
+  const zoneId = STAND_ZONES[name] ?? null
+  return {
+    name,
+    zoneId,
+    positionConfidence: zoneId ? "approximate" : "unmapped",
+    status,
+    prices: prices.map(price => ({ ...price, ...priceRange(price.text) })),
+    cover
+  }
+}
+
+const LAPS = 200
+const RACE_DISTANCE_KM = 805
+
+const TEMPLATE: IndyCarTemplate = {
+  race: {
+    currency: "USD",
+    laps: LAPS,
+    distanceKm: RACE_DISTANCE_KM,
+    startTime: null,
+    scheduleProvisional: false,
+    lowestPrice: { amount: 55, currency: "USD", blankReason: null }
+  },
+  heroDateText: "Sunday, May 30, 2027",
+  placeText: "Speedway, Indiana, USA",
+  tiles: [
+    {
+      icon: "calendar",
+      label: "Race day",
+      value: "Sunday, May 30, 2027",
+      meta: factText(RACE_PAGE.atAGlance, "Start time")
+    },
+    {
+      icon: "calendar",
+      label: "Month of May",
+      value: factText(RACE_PAGE.atAGlance, "Month of May at the speedway"),
+      meta: "Practice, qualifying, Carb Day and Legends Day"
+    },
+    {
+      icon: "gauge",
+      label: "Track",
+      value: factText(RACE_PAGE.atAGlance, "Track"),
+      meta: "Four corners, each banked 9°12′"
+    },
+    {
+      icon: "flag",
+      label: "Race distance",
+      value: `${LAPS} laps, ${formatDistanceKm(RACE_DISTANCE_KM, { approximate: true, style: "long" })}`
+    },
+    {
+      icon: "plane",
+      label: "Nearest airport",
+      value: "Indianapolis International Airport (IND)",
+      meta: "About 21.6 km (13 miles)"
+    },
+    {
+      icon: "ticket",
+      label: "Tickets from",
+      value: "US$55 general admission",
+      meta: "Reserved seats from US$86"
+    },
+    {
+      icon: "users",
+      label: "Children",
+      value: "15 and under free",
+      meta: "With a paying adult in general admission areas. A reserved seat needs a ticket at any age."
+    },
+    {
+      icon: "parking",
+      label: "Race Day parking",
+      value: "Sold-out banner on the parking page",
+      meta: "Some lots still showed Buy Now (checked December 7, 2026)",
+      state: "warn"
+    }
+  ],
+  tileRowLabels: [
+    "Race day",
+    "Start time",
+    "Month of May at the speedway",
+    "Track",
+    "Distance",
+    "Reserved seats",
+    "Children",
+    "Race Day parking"
+  ],
+  trackCaption: factText(RACE_PAGE.atAGlance, "Track"),
+  priceCards: [
+    {
+      title: "General admission, Race Day",
+      price: 55,
+      summary: "Infield mounds only, first come, first served.",
+      includes: [
+        {
+          included: true,
+          text: "15 and under free with a paying adult in general admission areas."
+        },
+        {
+          included: true,
+          text: "Collapsible chairs and wagons are allowed on Race Day."
+        },
+        { included: false, text: "No grandstand access." }
+      ],
+      foot: "US$70 at event-day pricing."
+    },
+    {
+      title: "Reserved seat, Race Day",
+      price: 86,
+      from: true,
+      summary: "Reserved seats come with a guaranteed seat.",
+      includes: [
+        {
+          included: true,
+          text: "A reserved seat includes general admission access to the mounds."
+        },
+        {
+          included: false,
+          text: "Many grandstands are sold out in all three price windows."
+        }
+      ],
+      footLink: { text: "Compare the stands", sectionKey: "where-to-sit" },
+      featured: true
+    },
+    {
+      title: "Snake Pit wristband",
+      price: 50,
+      summary: "Wristband, 18 and over.",
+      includes: [{ included: false, text: "Not valid for gate admission." }],
+      foot: "Snake Pit line-up is not announced yet."
+    }
+  ],
+  sellerCta: "Buy from the Speedway",
+  seating: {
+    pick: "zone",
+    zones: [
+      { id: "front", label: "Main straight (pit side)" },
+      { id: "t1", label: "Turn 1" },
+      { id: "south", label: "South short chute" },
+      { id: "t2", label: "Turn 2" },
+      { id: "back", label: "Backstretch" },
+      { id: "t3", label: "Turn 3" },
+      { id: "north", label: "North short chute" },
+      { id: "t4", label: "Turn 4" }
+    ],
+    stands: [
+      ...STANDS_ON_SALE.map(item =>
+        standRow(item.name, "on_sale", item.prices, item.facts.join(" "))
+      ),
+      ...SOLD_OUT_STANDS.map(item => standRow(item.name, "sold_out", [], null))
+    ],
+    mapNote:
+      "Zones are approximate and placed from the stand list the Speedway publishes.",
+    callout:
+      "A reserved seat includes general admission access to the mounds. Expect a lot of stairs in the stands."
+  },
+  mapKey: [
+    { title: "Airport shuttle lot", text: "1904 S High School Road." },
+    { title: "Downtown shuttle lot", text: "402 Kentucky Avenue." },
+    {
+      title: "Rideshare and taxi point",
+      text: "10th and Polco Streets, on Indianapolis 500 race day."
+    }
+  ],
+  airports: [
+    {
+      code: "IND",
+      name: "Indianapolis International Airport",
+      distanceKm: 21.6,
+      notes: [
+        "About 27 minutes by car.",
+        "Race-day shuttle from the airport lot."
+      ]
+    },
+    {
+      code: "ORD",
+      name: "Chicago O'Hare International Airport",
+      distanceKm: 322.6,
+      notes: [
+        "About 4 hours 20 minutes by car.",
+        "A long-distance gateway only. Not for race morning."
+      ]
+    }
+  ],
+  stayAreas: [
+    {
+      name: "Town of Speedway",
+      distanceKm: 2.4,
+      note: "About 5 minutes by car. Within walking distance."
+    },
+    {
+      name: "Downtown Indianapolis",
+      distanceKm: 8.6,
+      note: "About 15 minutes by car. The downtown shuttle lot is here."
+    },
+    {
+      name: "Near the airport",
+      distanceKm: 21.6,
+      note: "About 27 minutes by car. The airport shuttle lot is here."
+    }
+  ],
+  travelModes: [
+    travelMode(
+      CIRCUIT_GUIDE.gettingAround,
+      "bus",
+      "Race-day shuttle (Indianapolis 500 only)"
+    ),
+    travelMode(CIRCUIT_GUIDE.gettingAround, "car", "Driving and parking"),
+    travelMode(CIRCUIT_GUIDE.gettingAround, "rideshare", "Rideshare and taxi"),
+    travelMode(CIRCUIT_GUIDE.gettingAround, "bike", "Bikes"),
+    travelMode(
+      CIRCUIT_GUIDE.whereToStay,
+      "camping",
+      "Camping at the speedway (Indianapolis 500 only)"
+    )
+  ],
+  travelNotes: [
+    ...paragraphsOf(CIRCUIT_GUIDE.gettingAround),
+    ...paragraphsOf(CIRCUIT_GUIDE.gettingThere).slice(1),
+    ...paragraphsOf(CIRCUIT_GUIDE.whereToStay)
+  ]
+}
+
+export const INDIANAPOLIS_MOTOR_SPEEDWAY: IndyCarVenue = {
+  slug: "indianapolis-motor-speedway",
+  name: "Indianapolis Motor Speedway",
+  status: "built",
+  eventName: INDY500_2027_DISPLAY_TITLE,
+  weekend: { start: "2027-05-18", end: "2027-05-30" },
+  raceDays: ["2027-05-30"],
+  racePage: RACE_PAGE,
+  circuitGuide: CIRCUIT_GUIDE,
+  template: TEMPLATE,
   photos: []
 }

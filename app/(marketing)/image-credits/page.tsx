@@ -77,6 +77,24 @@ export default function ImageCreditsPage() {
           </Link>{" "}
           is our own drawing, based on OpenStreetMap data.
         </p>
+        <p className="text-muted-foreground text-base">
+          The venue maps on the{" "}
+          <Link
+            href="/races/111th-running-of-the-indianapolis-500-2027-indycar-2027"
+            className="underline underline-offset-2"
+          >
+            Indianapolis 500
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/races/grand-prix-of-barcelona-2027-indycar-2027"
+            className="underline underline-offset-2"
+          >
+            Barcelona IndyCar
+          </Link>{" "}
+          pages are our own drawings, based on OpenStreetMap data. For location
+          only. Not for navigation.
+        </p>
         <OpenStreetMapCredit />
       </div>
     </div>

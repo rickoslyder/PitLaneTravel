@@ -7,6 +7,8 @@ export type * from "./types"
 /** Series slug and season the venue guides cover. */
 export const INDYCAR_SERIES_SLUG = "indycar"
 export const INDYCAR_VENUE_SEASON = 2027
+/** Races on the 2027 calendar. */
+export const INDYCAR_2027_ROUNDS = 18
 
 /**
  * One entry per 2027 IndyCar circuit, keyed by circuit hub slug. A venue is

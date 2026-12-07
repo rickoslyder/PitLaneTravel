@@ -200,6 +200,169 @@ export interface IndyCarCircuitGuide {
   sources: IndyCarSources
 }
 
+/**
+ * Layout data for the race page template. Everything here is file-based; none
+ * of it is a database column. Words that appear in the guide are read from
+ * the guide, so the two cannot drift apart.
+ */
+
+export type IndyCarCurrency = "USD" | "EUR"
+
+/** How sure we are of where a stand sits. Unmapped stands get no zone. */
+export type IndyCarPositionConfidence = "official" | "approximate" | "unmapped"
+
+export type IndyCarStandStatus = "on_sale" | "sold_out"
+
+/** Why a price cell is empty. */
+export type IndyCarPriceBlankReason = "checkout_only" | "not_on_sale"
+
+export interface IndyCarLowestPrice {
+  /** Face value, or null when none is published. */
+  amount: number | null
+  currency: IndyCarCurrency
+  blankReason: IndyCarPriceBlankReason | null
+}
+
+/** A time of day, as written, and whether it can still change. */
+export interface IndyCarTimeFact {
+  text: string
+  provisional: boolean
+}
+
+export interface IndyCarRaceData {
+  /** Currency of every price of this race. */
+  currency: IndyCarCurrency
+  laps: number | null
+  /** Race distance in kilometres. */
+  distanceKm: number | null
+  startTime: IndyCarTimeFact | null
+  /** True while the published schedule can still change. */
+  scheduleProvisional: boolean
+  lowestPrice: IndyCarLowestPrice
+}
+
+export type IndyCarIcon =
+  | "bike"
+  | "bus"
+  | "calendar"
+  | "camping"
+  | "car"
+  | "flag"
+  | "gauge"
+  | "parking"
+  | "plane"
+  | "rideshare"
+  | "ticket"
+  | "train"
+  | "users"
+
+/** One at-a-glance tile. A null value is a gap, shown as a pending tile. */
+export interface IndyCarTile {
+  icon: IndyCarIcon
+  label: string
+  value: string | null
+  meta?: string | null
+  state?: "pending" | "warn"
+}
+
+export interface IndyCarPriceCard {
+  title: string
+  price: number | null
+  blankReason?: IndyCarPriceBlankReason | null
+  /** True when the price is the cheapest of several. */
+  from?: boolean
+  /** What the price buys, such as "three days". */
+  unit?: string | null
+  summary?: string | null
+  includes: { included: boolean; text: string }[]
+  foot?: string | null
+  /** A link to another section of the same page. */
+  footLink?: { text: string; sectionKey: string } | null
+  featured?: boolean
+}
+
+export interface IndyCarZone {
+  /** Matches `data-zone` on the venue's zone map. */
+  id: string
+  label: string
+  note?: string | null
+}
+
+export interface IndyCarStandPrice {
+  /** The sales window, as written. */
+  label: string
+  text: string
+  low: number | null
+  high: number | null
+}
+
+export interface IndyCarStandRow {
+  name: string
+  zoneId: string | null
+  positionConfidence: IndyCarPositionConfidence
+  status: IndyCarStandStatus
+  prices: IndyCarStandPrice[]
+  cover: string | null
+}
+
+export interface IndyCarSeating {
+  /** "zone" filters a stand table; "view" only highlights the map. */
+  pick: "zone" | "view"
+  zones: IndyCarZone[]
+  stands: IndyCarStandRow[]
+  mapNote: string
+  callout?: string | null
+}
+
+export interface IndyCarMapPin {
+  title: string
+  text: string
+}
+
+export interface IndyCarAirport {
+  code: string
+  name: string
+  distanceKm: number | null
+  notes: string[]
+}
+
+export interface IndyCarStayArea {
+  name: string
+  distanceKm: number | null
+  note?: string | null
+}
+
+export interface IndyCarTravelMode {
+  id: string
+  icon: IndyCarIcon
+  title: string
+  intro?: string | null
+  items: IndyCarListItem[]
+  sourceUrl?: string | null
+}
+
+export interface IndyCarTemplate {
+  race: IndyCarRaceData
+  /** The date chip of the hero. */
+  heroDateText: string
+  /** The place chip of the hero. */
+  placeText: string
+  tiles: IndyCarTile[]
+  /** At-a-glance rows the tiles already say; the rest are listed below. */
+  tileRowLabels: string[]
+  trackCaption: string | null
+  priceCards: IndyCarPriceCard[]
+  /** The button to the official seller. */
+  sellerCta: string
+  seating: IndyCarSeating | null
+  mapKey: IndyCarMapPin[]
+  airports: IndyCarAirport[]
+  stayAreas: IndyCarStayArea[]
+  travelModes: IndyCarTravelMode[]
+  /** Lines under the travel cards. */
+  travelNotes: IndyCarParagraph[]
+}
+
 export interface IndyCarWeekend {
   /** First and last day of the event, `yyyy-MM-dd`. */
   start: string
@@ -220,6 +383,8 @@ export interface IndyCarVenue {
   /** Filled for a built venue. */
   racePage?: IndyCarRacePage | null
   circuitGuide?: IndyCarCircuitGuide | null
+  /** Race page layout data. Without it the template shows its pending states. */
+  template?: IndyCarTemplate | null
   /** Empty until a person has cleared each image. */
   photos?: CircuitHubPhoto[] | null
 }

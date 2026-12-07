@@ -69,6 +69,10 @@ describe("race hero fallback contrast", () => {
       path.join(root, "components/races/hero/RaceHero.tsx"),
       "utf8"
     )
+    const fallback = readFileSync(
+      path.join(root, "components/races/race-hero-fallback.tsx"),
+      "utf8"
+    )
     const notice = readFileSync(
       path.join(root, "components/races/finished-race-notice.tsx"),
       "utf8"
@@ -84,11 +88,14 @@ describe("race hero fallback contrast", () => {
     )
 
     expect(hero).not.toContain("placeholder.jpg")
-    expect(hero).toContain("from-copper-800 to-copper-900")
-    expect(hero).toContain("<CircuitTypeGlyph")
-    expect(hero).toContain("bg-black/30")
-    expect(hero).toContain("data-race-hero-fallback")
-    expect(hero).toContain("data-race-hero-scrim")
+    expect(hero).toContain("<RaceHeroFallback")
+    expect(hero).toContain("<RacePhotoComingSoon")
+    expect(fallback).toContain("from-copper-800 to-copper-900")
+    expect(fallback).toContain("<CircuitTypeGlyph")
+    expect(fallback).toContain("bg-black/30")
+    expect(fallback).toContain("data-race-hero-fallback")
+    expect(fallback).toContain("data-race-hero-scrim")
+    expect(fallback).toContain("Race photo coming soon.")
     expect(hero).toContain(
       "const showPhoto = Boolean(cardImage.src) && !photoFailed"
     )

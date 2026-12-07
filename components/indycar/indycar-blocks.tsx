@@ -9,9 +9,11 @@ import type {
 import { indyCarSectionId } from "./indycar-format"
 import { IndyCarFanTips } from "./indycar-fan-tips"
 import { IndyCarSection, SourceLink } from "./indycar-section"
+import { IndyCarPendingNote } from "./indycar-states"
 import { IndyCarText } from "./indycar-text"
 import { IndyCarScheduleDays } from "./indycar-weekend-schedule"
 import { IndyCarWhereToWatch } from "./indycar-where-to-watch"
+import "@/styles/indycar-venue.css"
 
 /** "Lead: text", with the lead in bold. */
 export function IndyCarLedText({ item }: { item: IndyCarLedText }) {
@@ -26,18 +28,33 @@ function isLed(paragraph: IndyCarParagraph): paragraph is IndyCarLedText {
   return typeof paragraph !== "string" && !Array.isArray(paragraph)
 }
 
-function Paragraphs({ paragraphs }: { paragraphs: IndyCarParagraph[] }) {
+/** A paragraph that only says what is missing reads as a pending note. */
+function isGap(paragraph: IndyCarParagraph): boolean {
+  return typeof paragraph === "string" && paragraph.startsWith("Not listed yet")
+}
+
+export function IndyCarParagraphs({
+  paragraphs
+}: {
+  paragraphs: readonly IndyCarParagraph[]
+}) {
   return (
     <div className="max-w-[70ch] space-y-3">
-      {paragraphs.map((paragraph, index) => (
-        <p key={index} className="break-words">
-          {isLed(paragraph) ? (
-            <IndyCarLedText item={paragraph} />
-          ) : (
-            <IndyCarText text={paragraph} />
-          )}
-        </p>
-      ))}
+      {paragraphs.map((paragraph, index) =>
+        isGap(paragraph) ? (
+          <IndyCarPendingNote key={index}>
+            {paragraph as string}
+          </IndyCarPendingNote>
+        ) : (
+          <p key={index} className="break-words">
+            {isLed(paragraph) ? (
+              <IndyCarLedText item={paragraph} />
+            ) : (
+              <IndyCarText text={paragraph} />
+            )}
+          </p>
+        )
+      )}
     </div>
   )
 }
@@ -63,18 +80,20 @@ function List({
   )
 }
 
-function Table({ table }: { table: IndyCarTable }) {
+function Table({ table, caption }: { table: IndyCarTable; caption: string }) {
   return (
     <div
       data-indycar-table=""
-      className="max-w-[70ch] overflow-x-auto rounded-lg border"
+      className="bg-card min-w-0 overflow-hidden rounded-lg border"
     >
-      <table className="w-full text-sm">
+      <table role="table" className="indycar-rt w-full text-sm">
+        <caption className="sr-only">{caption}</caption>
         {table.columns ? (
-          <thead className="bg-muted/50">
-            <tr>
+          <thead role="rowgroup" className="bg-muted/50">
+            <tr role="row">
               {table.columns.map((column, index) => (
                 <th
+                  role="columnheader"
                   key={index}
                   scope="col"
                   className="px-3 py-2 text-left font-medium"
@@ -85,20 +104,26 @@ function Table({ table }: { table: IndyCarTable }) {
             </tr>
           </thead>
         ) : null}
-        <tbody>
+        <tbody role="rowgroup">
           {table.rows.map((row, rowIndex) => (
-            <tr key={rowIndex} className="border-t">
+            <tr role="row" key={rowIndex} className="border-t">
               {row.map((cell, cellIndex) =>
                 cellIndex === 0 ? (
                   <th
+                    role="rowheader"
                     key={cellIndex}
                     scope="row"
-                    className="px-3 py-2 text-left align-top font-medium"
+                    className="break-words px-3 py-2 text-left align-top font-medium"
                   >
                     {cell}
                   </th>
                 ) : (
-                  <td key={cellIndex} className="px-3 py-2 align-top">
+                  <td
+                    role="cell"
+                    key={cellIndex}
+                    data-l={table.columns?.[cellIndex]}
+                    className="break-words px-3 py-2 align-top"
+                  >
                     {cell}
                   </td>
                 )
@@ -112,13 +137,23 @@ function Table({ table }: { table: IndyCarTable }) {
 }
 
 /** A section's parts, in reading order. */
-export function IndyCarBlocks({ blocks }: { blocks: readonly IndyCarBlock[] }) {
+export function IndyCarBlocks({
+  blocks,
+  caption = "IndyCar",
+  raceDays
+}: {
+  blocks: readonly IndyCarBlock[]
+  /** Names the tables of these blocks. */
+  caption?: string
+  /** Marks these schedule days as race days. */
+  raceDays?: readonly string[] | null
+}) {
   return (
     <>
       {blocks.map((block, index) => {
         const key = `${Object.keys(block)[0]}-${index}`
         if ("paragraphs" in block) {
-          return <Paragraphs key={key} paragraphs={block.paragraphs} />
+          return <IndyCarParagraphs key={key} paragraphs={block.paragraphs} />
         }
         if ("list" in block) {
           return (
@@ -126,10 +161,16 @@ export function IndyCarBlocks({ blocks }: { blocks: readonly IndyCarBlock[] }) {
           )
         }
         if ("table" in block) {
-          return <Table key={key} table={block.table} />
+          return <Table key={key} table={block.table} caption={caption} />
         }
         if ("days" in block) {
-          return <IndyCarScheduleDays key={key} days={block.days} />
+          return (
+            <IndyCarScheduleDays
+              key={key}
+              days={block.days}
+              raceDays={raceDays}
+            />
+          )
         }
         if ("stands" in block) {
           return <IndyCarWhereToWatch key={key} stands={block.stands} />
@@ -156,7 +197,7 @@ export function IndyCarGuideSection({
       id={indyCarSectionId(anchorPrefix, section.key)}
       title={section.title}
     >
-      <IndyCarBlocks blocks={section.blocks} />
+      <IndyCarBlocks blocks={section.blocks} caption={section.title} />
       {section.sourceUrl ? <SourceLink href={section.sourceUrl} /> : null}
     </IndyCarSection>
   )
