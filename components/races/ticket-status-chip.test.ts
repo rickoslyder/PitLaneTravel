@@ -88,7 +88,8 @@ describe("race page ticket chip", () => {
     expect(html).toContain("Tickets on sale")
     expect(html).toContain("Road course")
     expect(html).toContain("data-race-hero-fallback")
-    expect(html).toContain("Race photo coming soon.")
+    expect(html).not.toMatch(/coming soon\./i)
+    expect(html).toContain("data-race-hero-outline")
   })
 })
 

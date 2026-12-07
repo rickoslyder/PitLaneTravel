@@ -570,6 +570,10 @@ export function RaceDetailsPage({
             }
             raceName={race.name}
             raceSlug={race.slug}
+            coordinates={{
+              latitude: race.circuit?.latitude,
+              longitude: race.circuit?.longitude
+            }}
             closed={finished || race.status === "cancelled"}
             keyFacts={
               <RaceKeyFacts race={race} embedded dates={indyCarKeyFactsDates} />

@@ -16,12 +16,12 @@ vi.mock("next/navigation", () => ({
 }))
 
 /**
- * Every photo place on an IndyCar page holds a photograph or a placeholder,
- * whichever of the others the venue has.
+ * Every photo place on an IndyCar page holds a photograph, or the venue's
+ * outline or series card, whichever of the others the venue has.
  */
 
 const PHOTO = "data-indycar-photo="
-const PLACEHOLDER = 'data-indycar-slot="photo"'
+const STAND_IN = "data-indycar-art="
 const PLACES = ["hero", "overview", "getting-there"] as const
 
 /** Circuits whose stored name differs from the guide's venue name. */
@@ -69,7 +69,7 @@ describe.each(built.map(venue => [venue.slug, venue] as const))(
       for (const name of PLACES) {
         const held = place(html, name)
         expect(count(held, PHOTO), name).toBe(set?.[name] ? 1 : 0)
-        expect(count(held, PLACEHOLDER), name).toBe(set?.[name] ? 0 : 1)
+        expect(count(held, STAND_IN), name).toBe(set?.[name] ? 0 : 1)
         if (set?.[name]) expect(held, name).toContain(`src="${set[name].src}"`)
       }
     })
@@ -94,7 +94,7 @@ describe.each(built.map(venue => [venue.slug, venue] as const))(
         })
       )
       if (set?.hero) expect(hero).toContain(`src="${set.hero.src}"`)
-      else expect(hero).toContain("photo coming soon")
+      expect(hero).not.toMatch(/photo coming soon/i)
 
       const html = render(createElement(IndyCarRaceTemplate, { venue }))
       const places = {
@@ -112,17 +112,18 @@ describe.each(built.map(venue => [venue.slug, venue] as const))(
       for (const [name, held] of Object.entries(places)) {
         const photo = set?.[name as keyof typeof places]
         expect(count(held, PHOTO), name).toBe(photo ? 1 : 0)
-        expect(count(held, PLACEHOLDER), name).toBe(photo ? 0 : 1)
+        if (!photo) expect(held, name).toContain(STAND_IN)
       }
+      expect(html).not.toMatch(/photo coming soon|permission to publish/i)
     })
   }
 )
 
 describe("a built venue with no photograph", () => {
-  it("holds all three places on the circuit block", () => {
+  it("fills all three places on the circuit block", () => {
     const html = block(FIXTURE_VENUE)
     for (const name of PLACES) {
-      expect(count(place(html, name), PLACEHOLDER), name).toBe(1)
+      expect(count(place(html, name), STAND_IN), name).toBe(1)
     }
     expect(html).not.toContain(PHOTO)
   })

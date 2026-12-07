@@ -155,21 +155,15 @@
   }
 }
 
-/* Slots are the size of what they stand in for. */
-.indycar-slot-outline {
+/* The box of a track drawing. */
+.indycar-art-outline {
   aspect-ratio: 320 / 220;
-}
-.indycar-slot-travel {
-  aspect-ratio: 600 / 640;
 }
 .indycar-photo-art {
   aspect-ratio: 4 / 5;
 }
 
 @media (min-width: 768px) {
-  .indycar-slot-travel {
-    aspect-ratio: 1200 / 700;
-  }
   .indycar-photo-art {
     aspect-ratio: 16 / 9;
   }

@@ -1,0 +1,16 @@
+/* The OpenStreetMap credit on a race hero: muted light text on dark ink, so it
+   reads over the art in either theme. */
+.race-hero-map-credit.attribution {
+  width: fit-content;
+  max-width: calc(100% - 0.75rem);
+  margin: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.375rem;
+  background-color: rgb(28 25 22 / 0.85);
+  color: #ddd5ca;
+}
+
+.race-hero-map-credit a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

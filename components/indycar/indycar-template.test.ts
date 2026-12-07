@@ -256,7 +256,7 @@ describe("Barcelona page", () => {
     expect(travel).toContain(
       `src="${INDYCAR_VENUE_PHOTOS[BCN.slug]["getting-there"]!.src}"`
     )
-    expect(travel).not.toContain('data-indycar-slot="photo"')
+    expect(travel).toContain("data-indycar-photo=")
   })
 
   it("adds all its photos to the circuit page block", () => {
@@ -264,23 +264,24 @@ describe("Barcelona page", () => {
       createElement(IndyCarCircuitBlock, { venue: BCN })
     )
     expect(block.match(/data-indycar-photo=/g)).toHaveLength(3)
-    expect(block).not.toContain('data-indycar-slot="photo"')
+    expect(block).not.toContain('data-indycar-art="card"')
     const speedway = renderToStaticMarkup(
       createElement(IndyCarCircuitBlock, { venue: IMS })
     )
     expect(speedway.match(/data-indycar-photo=/g)).toHaveLength(3)
-    expect(speedway).not.toContain('data-indycar-slot="photo"')
+    expect(speedway).not.toContain('data-indycar-art="card"')
   })
 })
 
 describe("missing and empty states", () => {
-  it("keeps every section for a venue with no photo, map or template", () => {
+  it("fills every section for a venue with no photo, map or template", () => {
     const html = page(FIXTURE_VENUE)
     expect(html.match(/data-indycar-part=/g)).toHaveLength(8)
-    expect(html).toContain('data-indycar-slot="map"')
-    expect(html).toContain('data-indycar-slot="photo"')
+    // The fixture venue has no outline either: the series card stands in.
+    expect(html).toContain('data-indycar-art="card"')
+    expect(html).toContain("data-race-image-fallback")
     expect(visible(html)).toContain("Not on PitLane Travel yet")
-    expect(visible(html)).toContain("Getting-there map being drawn")
+    expect(visible(html)).not.toMatch(/being drawn|coming soon\./i)
     expect(visible(html)).toContain("2027 session times: not published yet.")
     expect(html).not.toContain("<img")
   })
@@ -640,7 +641,7 @@ describe("Batch C photographs", () => {
         html.indexOf('id="indycar-race-weekend"')
       )
       expect(travel, slug).toContain(`src="${set["getting-there"]!.src}"`)
-      expect(travel, slug).not.toContain('data-indycar-slot="photo"')
+      expect(travel, slug).toContain("data-indycar-photo=")
       const sit = html.slice(
         html.indexOf('id="indycar-race-where-to-sit"'),
         html.indexOf('id="indycar-race-getting-there"')
@@ -655,7 +656,7 @@ describe("Batch C photographs", () => {
             : INDYCAR_OVERVIEW_MOBILE_SRC[slug]
         }"`
       )
-      expect(sit, slug).not.toContain('data-indycar-slot="photo"')
+      expect(sit, slug).toContain("data-indycar-photo=")
       const text = plain(sit)
       expect(text, slug).toContain(seated.caption)
       expect(text, slug).toContain(indyCarPhotoCreditLine(seated))
