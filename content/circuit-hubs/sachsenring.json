@@ -4,7 +4,9 @@
     "https://www.adac-motorsport.de/motogp-sachsenring/news/2026/alle-infos-fu-r-fans/",
     "https://www.adac-motorsport.de/motogp-sachsenring/haeufig-gestellte-fragen-faq/",
     "https://www.sachsenring.de/sachsenring-inside/service-fuer-sachsenring-kunden/anreise/",
-    "https://www.sachsenring.de/sachsenring-inside/der-sachsenring/pensionen-hotels/"
+    "https://www.sachsenring.de/sachsenring-inside/der-sachsenring/pensionen-hotels/",
+    "https://www.sachsenring-circuit.com/service/anfahrt",
+    "https://www.sachsenring-circuit.com/sachsenring/fahrsicherheitszentrum"
   ],
   "keyFacts": {
     "nearestAirports": [
@@ -49,7 +51,7 @@
       },
       {
         "name": "Zwickau",
-        "summary": "The city to the south-west, with hotels on the circuit's own accommodation list."
+        "summary": "The city to the south-west, with hotels on the accommodation list from Fahrsicherheitszentrum Sachsenring, the driving safety centre."
       }
     ]
   },
@@ -57,7 +59,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "The Sachsenring is at Hohenstein-Ernstthal in Saxony, Germany, between Chemnitz and Zwickau. It hosts the MotoGP Grand Prix of Germany, provisional for 2027. The parking and shuttle details below are from 2026, and the 2027 plan hasn't been published yet. Checked November 29, 2026.",
+      "intro": "The Sachsenring is at Hohenstein-Ernstthal in Saxony, Germany, between Chemnitz and Zwickau. It hosts the MotoGP Grand Prix of Germany, on July 9–11, 2027. The parking and shuttle details below are from 2026, and the 2027 plan hasn't been published yet. Checked November 29, 2026.",
       "notice": null,
       "cards": [
         {
@@ -84,7 +86,7 @@
         {
           "id": "by-train",
           "title": "By train",
-          "intro": "Hohenstein-Ernstthal station is the nearest to the circuit. The walking time to the main entrance is pending.",
+          "intro": "Hohenstein-Ernstthal station is the nearest to the circuit. The walk to the main-entrance area on Goldbachstraße is about 1.57 km (1 mile), measured with OpenStreetMap foot routing on December 7, 2026, from the station (Am Bahnhof) to the circuit side of Goldbachstraße in Oberlungwitz. Map data © OpenStreetMap contributors, ODbL.",
           "items": null,
           "body": null
         },
@@ -166,7 +168,7 @@
         {
           "id": "zwickau",
           "title": "Zwickau",
-          "body": "The city to the south-west, with hotels on the circuit's own accommodation list."
+          "body": "The city to the south-west, with hotels on the accommodation list from Fahrsicherheitszentrum Sachsenring, the driving safety centre."
         }
       ]
     }

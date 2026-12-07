@@ -46,6 +46,7 @@ import type { TicketListingState } from "@/components/races/tickets/ticket-avail
 import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
 import { TicketNote } from "@/components/races/tickets/ticket-note"
 import { HeroTicketCta } from "./HeroTicketCta"
+import { hidesPhotoPendingNote } from "@/lib/race-page-overrides"
 
 function remainingUntil(target: Date, now: Date) {
   const difference = target.getTime() - now.getTime()
@@ -484,7 +485,7 @@ export function RaceHero({
               {shareButton}
             </div>
             {notListedNote}
-            {showPhoto || night ? null : (
+            {showPhoto || night || hidesPhotoPendingNote(race.slug) ? null : (
               <RacePhotoComingSoon className="mt-1" />
             )}
           </div>
