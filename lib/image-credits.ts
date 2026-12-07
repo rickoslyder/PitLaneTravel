@@ -68,6 +68,7 @@ const CIRCUIT_NAMES = [
   "Streets of St. Petersburg",
   "Silverstone Circuit",
   "Suzuka International Racing Course",
+  "TT Circuit Assen",
   "Yas Marina Circuit"
 ] as const
 

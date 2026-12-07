@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs"
+import path from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
@@ -203,15 +205,30 @@ describe("2027 6 Hours of Spa race page", () => {
     ).toBe(rows)
   })
 
-  it("uses the no-photo hero without a photo note", () => {
+  it("uses the licensed WEC photograph with its crops, caption and credit", () => {
     const html = renderToStaticMarkup(
       createElement(RaceHero, {
         race: spaWecRace(),
         onTabChange: () => undefined
       })
     )
-    expect(html).toContain("data-race-hero-fallback")
+    expect(html).not.toContain("data-race-hero-fallback")
     expect(html).not.toContain("photo coming soon")
+    for (const file of [
+      "spa-wec-hypercar-start-2024.webp",
+      "spa-wec-hypercar-start-2024-hero-1800.webp",
+      "spa-wec-hypercar-start-2024-mobile.webp"
+    ]) {
+      expect(html).toContain(`/images/race-cards/${file}`)
+      expect(
+        existsSync(path.join(process.cwd(), "public/images/race-cards", file))
+      ).toBe(true)
+    }
+    expect(html).toContain(
+      "The Hypercar field at the start of the 6 Hours of Spa-Francorchamps (2024)."
+    )
+    expect(html).toContain("MarcelX42")
+    expect(html).toContain("CC BY-SA 4.0</a> (cropped), via")
   })
 })
 

@@ -11,7 +11,10 @@
  * reads a new database column, so the cards work before any later migration.
  */
 
-import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
+import {
+  RACE_CARD_PHOTOS,
+  type RaceCardPhotoHero
+} from "@/data/race-card-photos"
 import {
   circuitTypeForName,
   type CircuitType
@@ -70,6 +73,7 @@ export type RaceSeriesImageOverride = {
   /** What the photograph shows. Used instead of the card caption. */
   alt?: string
   credit?: RaceImageCredit
+  hero?: RaceCardPhotoHero
 }
 
 /**
@@ -83,7 +87,8 @@ export const RACE_SERIES_IMAGE_OVERRIDES: readonly RaceSeriesImageOverride[] =
       raceSlug: race.slug,
       imageUrl: photo.src,
       alt: photo.alt,
-      credit
+      credit,
+      ...(photo.hero ? { hero: photo.hero } : {})
     }))
   })
 
@@ -150,6 +155,8 @@ export type RaceCardImage = {
   src: string | null
   alt: string
   credit: RaceImageCredit | null
+  /** Race page hero crops, where the photograph has its own. */
+  hero?: RaceCardPhotoHero
   fallback: RaceCardFallback
 }
 
@@ -281,10 +288,12 @@ export function raceCardImage(
     dateLabel
   })
   const alt = credited?.alt?.trim() || described
+  const hero = override && credited === override ? override.hero : undefined
   return {
     src,
     alt,
     credit: credited?.credit ?? null,
+    ...(hero ? { hero } : {}),
     fallback: {
       title,
       circuitName: circuitName && circuitName !== title ? circuitName : null,

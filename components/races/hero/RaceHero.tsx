@@ -43,7 +43,6 @@ import type { TicketListingState } from "@/components/races/tickets/ticket-avail
 import { TICKETS_NOT_LISTED_NOTE } from "@/components/races/tickets/ticket-presentation"
 import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
 import { HeroTicketCta } from "./HeroTicketCta"
-import { hidesPhotoPendingNote } from "@/lib/race-page-overrides"
 
 function remainingUntil(target: Date, now: Date) {
   const difference = target.getTime() - now.getTime()
@@ -319,21 +318,38 @@ export function RaceHero({
     )
   }
 
-  return (
+  const heroArt = showPhoto ? cardImage.hero : undefined
+  const standardHero = (
     // A minimum height, not a fixed one: the chips and the no-photo line must
     // never be clipped on a short phone.
     <div className="relative flex min-h-[max(75vh,500px)] w-full min-w-0 flex-col overflow-hidden">
       {showPhoto ? (
         <div className="absolute inset-0">
-          <RaceCircuitImage
-            src={cardImage.src}
-            alt={cardImage.alt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-            onLoadError={() => setPhotoFailed(true)}
-          />
+          {heroArt ? (
+            <picture className="contents">
+              <source media="(max-width: 767px)" srcSet={heroArt.mobile} />
+              {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP crops */}
+              <img
+                src={cardImage.src!}
+                srcSet={`${cardImage.src} 1600w, ${heroArt.wide} 1800w`}
+                sizes="100vw"
+                alt={cardImage.alt}
+                fetchPriority="high"
+                onError={() => setPhotoFailed(true)}
+                className="absolute inset-0 size-full object-cover"
+              />
+            </picture>
+          ) : (
+            <RaceCircuitImage
+              src={cardImage.src}
+              alt={cardImage.alt}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+              onLoadError={() => setPhotoFailed(true)}
+            />
+          )}
           <div className="from-background/90 via-background/25 absolute inset-0 bg-gradient-to-t to-transparent" />
           <div className="absolute inset-0 bg-black/30" />
         </div>
@@ -462,9 +478,7 @@ export function RaceHero({
               {shareButton}
             </div>
             {notListedNote}
-            {showPhoto || hidesPhotoPendingNote(race.slug) ? null : (
-              <RacePhotoComingSoon className="mt-1" />
-            )}
+            {showPhoto ? null : <RacePhotoComingSoon className="mt-1" />}
           </div>
         </div>
       </div>
@@ -477,6 +491,16 @@ export function RaceHero({
           <RacePhotoCredit credit={cardImage.credit} />
         </div>
       ) : null}
+    </div>
+  )
+
+  if (!heroArt) return standardHero
+  return (
+    <div className="w-full min-w-0">
+      {standardHero}
+      <p className="attribution px-4 pt-1 sm:px-0" data-race-hero-caption="">
+        {heroArt.caption}
+      </p>
     </div>
   )
 }

@@ -1,0 +1,305 @@
+import { existsSync, readFileSync } from "node:fs"
+import path from "node:path"
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
+import { describe, expect, it } from "vitest"
+import ImageCreditsPage from "@/app/(marketing)/image-credits/page"
+import { GrandstandCard } from "@/components/grandstands/grandstand-card"
+import { GrandstandComparison } from "@/components/grandstands/grandstand-comparison"
+import { RaceSeatViews } from "@/components/races/race-seat-views"
+import {
+  GRANDSTAND_CARD_OVERRIDES,
+  withGrandstandOverrides
+} from "@/content/grandstand-card-overrides"
+import { circuitPhotoSrc, findCircuitPhoto } from "@/data/circuit-photos"
+import { SEAT_VIEWS, seatViewForStand, seatViewSrc } from "@/data/seat-views"
+import type { SelectGrandstand } from "@/db/schema/grandstands-schema"
+import {
+  coverFilterOptions,
+  filterGrandstands,
+  EMPTY_GRANDSTAND_FILTERS
+} from "@/lib/grandstand-comparison"
+import { formatCoverSun } from "@/lib/grandstand-copy"
+import {
+  ROOF_CELL_LABEL,
+  SCREEN_CARD_LABEL,
+  roofStatus,
+  screenStatus
+} from "@/lib/grandstand-flags"
+import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
+import { slugify } from "@/lib/series"
+
+type SeedStand = Partial<SelectGrandstand> & {
+  name: string
+  roof?: string
+  bigScreen?: string
+}
+
+const SEED = JSON.parse(
+  readFileSync(path.join(process.cwd(), "data/seeds/grandstands.json"), "utf8")
+) as { circuits: Record<string, SeedStand[]> }
+
+const SPA = "circuit-de-spa-francorchamps"
+const YAS = "yas-marina-circuit"
+
+/** A stored row as it stood before the corrections: every flag wrong. */
+function row(slug: string, extra: Partial<SelectGrandstand> = {}) {
+  return {
+    id: slug,
+    circuitId: "circuit",
+    name: slug,
+    slug,
+    description: null,
+    viewRating: 4,
+    covered: true,
+    hasBigScreen: false,
+    priceTier: "mid",
+    typicalPrice: null,
+    priceCurrency: "GBP",
+    bestFor: null,
+    pros: ["Full roof"],
+    cons: ["No big screen"],
+    viewsOf: [],
+    sunExposure: "shaded",
+    imageUrl: null,
+    createdAt: new Date("2026-01-01T00:00:00Z"),
+    updatedAt: new Date("2026-01-01T00:00:00Z"),
+    ...extra
+  } as SelectGrandstand
+}
+
+function corrected(circuitSlug: string, slug: string) {
+  return withGrandstandOverrides(circuitSlug, [row(slug)])[0]!
+}
+
+describe("roof and screen status", () => {
+  it("falls back to the stored yes or no", () => {
+    expect(roofStatus({ covered: true })).toBe("yes")
+    expect(roofStatus({ covered: false })).toBe("no")
+    expect(screenStatus({ hasBigScreen: true })).toBe("yes")
+    expect(screenStatus({ hasBigScreen: false })).toBe("no")
+  })
+
+  it("lets a checked value say partly or not confirmed", () => {
+    expect(roofStatus({ covered: false, roof: "partly" })).toBe("partly")
+    expect(screenStatus({ hasBigScreen: false, screen: "unconfirmed" })).toBe(
+      "unconfirmed"
+    )
+    expect(ROOF_CELL_LABEL.unconfirmed).toBe("Not confirmed")
+    expect(SCREEN_CARD_LABEL.unconfirmed).toBe("Not confirmed")
+    expect(formatCoverSun("unconfirmed", null)).toBe("Roof not confirmed")
+    expect(formatCoverSun("partly", null)).toBe("Partly covered")
+  })
+})
+
+describe("grandstand card corrections", () => {
+  it("sets the Spa and Yas values", () => {
+    const values = (circuit: string) =>
+      Object.fromEntries(
+        Object.keys(GRANDSTAND_CARD_OVERRIDES[circuit]!).map(slug => {
+          const stand = corrected(circuit, slug)
+          return [slug, [roofStatus(stand), screenStatus(stand)]]
+        })
+      )
+    expect(values(SPA)).toEqual({
+      "gold-8-la-source-turn-1": ["yes", "yes"],
+      "silver-3-pouhon": ["yes", "yes"],
+      "combes-1-4": ["partly", "yes"]
+    })
+    expect(values(YAS)).toEqual({
+      "main-grandstand-start-finish-pits-podium": ["unconfirmed", "yes"],
+      "west-grandstand-turn-6": ["unconfirmed", "yes"],
+      "north-grandstand-turn-5-hairpin": ["unconfirmed", "yes"],
+      "south-grandstand-turn-9": ["unconfirmed", "yes"],
+      "marina-grandstand-turns-8-9-marina-section": [
+        "unconfirmed",
+        "unconfirmed"
+      ],
+      "abu-dhabi-hill-general-admission": ["no", "yes"]
+    })
+  })
+
+  it("leaves other stands and circuits as stored", () => {
+    const stored = row("gold-1-pit-straight")
+    expect(withGrandstandOverrides(SPA, [stored])[0]).toBe(stored)
+    const elsewhere = row("silver-3-pouhon")
+    expect(withGrandstandOverrides("silverstone-circuit", [elsewhere])[0]).toBe(
+      elsewhere
+    )
+  })
+
+  it("agrees with the seed file", () => {
+    for (const [circuitName, stands] of Object.entries(SEED.circuits)) {
+      const overrides = GRANDSTAND_CARD_OVERRIDES[slugify(circuitName)]
+      if (!overrides) continue
+      for (const [slug, override] of Object.entries(overrides)) {
+        const seed = stands.find(stand => slugify(stand.name) === slug)!
+        expect(seed, slug).toBeDefined()
+        expect(seed.covered, slug).toBe(override.roof === "yes")
+        expect(seed.hasBigScreen, slug).toBe(override.screen === "yes")
+        if (override.pros) expect(seed.pros).toEqual(override.pros)
+        if (override.cons) expect(seed.cons).toEqual(override.cons)
+        if (override.sunExposure === null) {
+          expect(seed.sunExposure).toBeUndefined()
+        }
+      }
+    }
+  })
+
+  it("shows Not confirmed on the card, with no roof or shade claim", () => {
+    const slug = "marina-grandstand-turns-8-9-marina-section"
+    const html = renderToStaticMarkup(
+      createElement(GrandstandCard, { grandstand: corrected(YAS, slug) })
+    )
+    expect(html).toMatch(/data-fact="cover"[\s\S]*?>Not confirmed</)
+    expect(html).toMatch(/data-fact="screen"[\s\S]*?>Not confirmed</)
+    expect(html).toContain("Roof not confirmed; check the official page.")
+    expect(html).toContain("marina-grandstand-4day")
+    expect(html).not.toMatch(/Full roof|Shaded/)
+  })
+
+  it("shows the tri-state values in the comparison and its filter", () => {
+    const stands = [
+      corrected(SPA, "combes-1-4"),
+      corrected(YAS, "west-grandstand-turn-6"),
+      corrected(SPA, "gold-8-la-source-turn-1")
+    ]
+    const html = renderToStaticMarkup(
+      createElement(GrandstandComparison, {
+        circuitName: "Test circuit",
+        grandstands: stands
+      })
+    )
+    expect(html).toContain(">Partly covered</td>")
+    expect(html).toContain(">Not confirmed</td>")
+    expect(coverFilterOptions(stands).map(option => option.label)).toEqual([
+      "Any",
+      "Covered",
+      "Partly covered",
+      "Roof not confirmed",
+      // The stored sun label on rows the corrections do not touch.
+      "Shaded"
+    ])
+    expect(
+      filterGrandstands(stands, {
+        ...EMPTY_GRANDSTAND_FILTERS,
+        cover: "covered"
+      }).map(stand => stand.slug)
+    ).toEqual(["gold-8-la-source-turn-1"])
+  })
+})
+
+describe("seat-view diagrams", () => {
+  it("ships all eight files for each of the nine stands", () => {
+    expect(SEAT_VIEWS).toHaveLength(9)
+    for (const view of SEAT_VIEWS) {
+      for (const size of ["1600x900", "960x1200"] as const) {
+        for (const theme of ["light", "dark"] as const) {
+          for (const format of ["svg", "webp"] as const) {
+            const src = seatViewSrc(view, size, theme, format)
+            expect(existsSync(path.join(process.cwd(), "public", src))).toBe(
+              true
+            )
+          }
+        }
+      }
+      expect(view.caption).toMatch(/^Where .+ sits and what you'll see$/)
+      expect(seatViewForStand(view.circuitSlug, view.standSlug)).toBe(view)
+    }
+  })
+
+  it("renders both themes, both sizes and the credit line", () => {
+    const html = renderToStaticMarkup(
+      createElement(RaceSeatViews, {
+        circuitName: "Circuit de Spa-Francorchamps"
+      })
+    )
+    expect(html.match(/data-seat-view="/g)).toHaveLength(3)
+    for (const file of [
+      "spa-gold-8-1600x900-light.webp",
+      "spa-gold-8-1600x900-dark.svg",
+      "spa-gold-8-960x1200-light.svg",
+      "spa-gold-8-960x1200-dark.webp"
+    ]) {
+      expect(html).toContain(`/images/seat-views/${file}`)
+    }
+    expect(html).toContain("https://www.openstreetmap.org/copyright")
+    expect(html).toContain("Sun and shade are estimates.")
+  })
+
+  it("renders nothing for a circuit without diagrams", () => {
+    expect(
+      renderToStaticMarkup(
+        createElement(RaceSeatViews, { circuitName: "Silverstone Circuit" })
+      )
+    ).toBe("")
+  })
+})
+
+describe("image credits", () => {
+  const photographs = [
+    [
+      "MarcelX42",
+      "CC BY-SA 4.0",
+      "https://commons.wikimedia.org/wiki/File:2024_6_Hours_of_Spa-Francorchamps_(DSC08756).jpg",
+      "/races/totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027"
+    ],
+    [
+      "Box Repsol",
+      "CC BY 2.0",
+      "https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez_leads_the_group_2019_Assen.jpeg",
+      "/circuits/tt-circuit-assen"
+    ],
+    [
+      "Algont",
+      "CC BY-SA 3.0",
+      "https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg",
+      "/circuits/tt-circuit-assen"
+    ]
+  ] as const
+
+  it("lists the three photographs once each", () => {
+    for (const [author, licence, commonsUrl, href] of photographs) {
+      const entries = IMAGE_CREDIT_PHOTOS.filter(
+        entry => entry.commonsUrl === commonsUrl
+      )
+      expect(entries).toHaveLength(1)
+      expect(entries[0]).toMatchObject({ author, licence })
+      expect(entries[0]!.usedOn.map(use => use.href)).toEqual([href])
+      expect(
+        existsSync(path.join(process.cwd(), "public", entries[0]!.src))
+      ).toBe(true)
+    }
+  })
+
+  it("ships every Assen crop", () => {
+    for (const [slot, width] of [
+      ["photo-hero", 1600],
+      ["photo-hero", 1800],
+      ["photo-hero-mobile", 960],
+      ["photo-overview", 1600],
+      ["photo-overview", 1800],
+      ["photo-overview-mobile", 960]
+    ] as const) {
+      const photo = findCircuitPhoto("tt-circuit-assen", slot)!
+      expect(
+        existsSync(
+          path.join(process.cwd(), "public", circuitPhotoSrc(photo, width))
+        )
+      ).toBe(true)
+    }
+  })
+
+  it("lists the OpenStreetMap diagrams with the track maps", () => {
+    const html = renderToStaticMarkup(createElement(ImageCreditsPage))
+    const trackMaps = html.slice(
+      html.indexOf('id="track-maps"'),
+      html.indexOf('id="seating-maps"')
+    )
+    expect(trackMaps).toContain("Spa-Francorchamps seat-view diagrams")
+    expect(trackMaps).toContain("Yas Marina seat-view diagrams")
+    for (const view of SEAT_VIEWS) expect(trackMaps).toContain(view.label)
+    expect(trackMaps).toContain("https://www.openstreetmap.org/copyright")
+    expect(trackMaps).toContain("ODbL")
+  })
+})

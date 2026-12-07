@@ -1,7 +1,8 @@
 /**
  * Licensed circuit photographs for the circuit hubs.
  *
- * Files live in public/images/circuits/<circuit slug>/<slot>-<width>.webp.
+ * Files live in public/images/circuits/<circuit slug>/<slot>-<width>.webp,
+ * or are named by `file` where a set is given.
  * `creditHtml` is the visible credit: the author and the source are linked to
  * the file page, and the licence is named once. `credit` is the same line as
  * plain text. Generated from the photo manifest; edit there and regenerate
@@ -10,6 +11,7 @@
 
 export type CircuitPhotoSlot =
   | "photo-hero"
+  | "photo-hero-mobile"
   | "photo-overview"
   | "photo-overview-mobile"
   | "photo-getting-there"
@@ -31,6 +33,13 @@ export type CircuitPhoto = {
   alt?: string
   /** Lists a photograph other than a hero on the image credits page. */
   creditPage?: boolean
+  /**
+   * A set named by subject rather than slot, in the circuit's folder:
+   * `<file>.webp` (1600), `<file>-hero-1800.webp` and `<file>-mobile.webp` (960).
+   */
+  file?: string
+  /** Shown under the photograph. */
+  caption?: string
 }
 
 export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
@@ -1616,13 +1625,93 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:GP2_2011_Final_Abu_Dhabi_008.jpg" target="_blank" rel="noopener noreferrer">Jamie C2009</a>, via <a href="https://commons.wikimedia.org/wiki/File:GP2_2011_Final_Abu_Dhabi_008.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
     licence: "CC BY 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "tt-circuit-assen",
+    slot: "photo-hero",
+    file: "assen-motogp-leaders-2019",
+    sizes: [
+      { width: 1600, height: 900 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Box Repsol",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez_leads_the_group_2019_Assen.jpeg",
+    credit: "Photo: Box Repsol, CC BY 2.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: Box Repsol, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="license noopener noreferrer">CC BY 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez_leads_the_group_2019_Assen.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    alt: "MotoGP riders lean through a corner at TT Circuit Assen in front of the packed main grandstand and its glass hospitality deck.",
+    caption:
+      "MotoGP riders pass the main grandstand at TT Circuit Assen (2019)."
+  },
+  {
+    circuitSlug: "tt-circuit-assen",
+    slot: "photo-hero-mobile",
+    file: "assen-motogp-leaders-2019",
+    sizes: [{ width: 960, height: 1200 }],
+    author: "Box Repsol",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez_leads_the_group_2019_Assen.jpeg",
+    credit: "Photo: Box Repsol, CC BY 2.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: Box Repsol, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="license noopener noreferrer">CC BY 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez_leads_the_group_2019_Assen.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    alt: "MotoGP riders lean through a corner at TT Circuit Assen in front of the packed main grandstand and its glass hospitality deck.",
+    caption:
+      "MotoGP riders pass the main grandstand at TT Circuit Assen (2019)."
+  },
+  {
+    circuitSlug: "tt-circuit-assen",
+    slot: "photo-overview",
+    file: "assen-main-grandstand-2006",
+    sizes: [
+      { width: 1600, height: 900 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Algont",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg",
+    credit: "Photo: Algont, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: Algont, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="license noopener noreferrer">CC BY-SA 3.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    alt: "The wave-roofed main grandstand at TT Circuit Assen with its blue, white and orange seats, and a few motorcycles on the track in front.",
+    caption:
+      "The main grandstand at TT Circuit Assen, seen during a 2006 training session.",
+    creditPage: true
+  },
+  {
+    circuitSlug: "tt-circuit-assen",
+    slot: "photo-overview-mobile",
+    file: "assen-main-grandstand-2006",
+    sizes: [{ width: 960, height: 1200 }],
+    author: "Algont",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg",
+    credit: "Photo: Algont, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: Algont, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="license noopener noreferrer">CC BY-SA 3.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    alt: "The wave-roofed main grandstand at TT Circuit Assen with its blue, white and orange seats, and a few motorcycles on the track in front.",
+    caption:
+      "The main grandstand at TT Circuit Assen, seen during a 2006 training session."
   }
 ]
 
 export function circuitPhotoSrc(
-  photo: Pick<CircuitPhoto, "circuitSlug" | "slot">,
+  photo: Pick<CircuitPhoto, "circuitSlug" | "slot" | "file">,
   width: number
 ): string {
+  if (photo.file) {
+    const suffix =
+      width === 960 ? "-mobile" : width === 1800 ? "-hero-1800" : ""
+    return `/images/circuits/${photo.circuitSlug}/${photo.file}${suffix}.webp`
+  }
   return `/images/circuits/${photo.circuitSlug}/${photo.slot}-${width}.webp`
 }
 

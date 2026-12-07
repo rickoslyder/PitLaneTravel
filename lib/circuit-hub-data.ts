@@ -12,7 +12,9 @@ import {
   findCircuitPhoto,
   type CircuitPhotoSlot
 } from "@/data/circuit-photos"
+import { withGrandstandOverrides } from "@/content/grandstand-card-overrides"
 import { grandstandAnchorId } from "@/data/circuit-seating-maps/match"
+import { seatViewForStand, type SeatView } from "@/data/seat-views"
 import { circuitHubExtras } from "@/data/circuit-hub-extras"
 import {
   INDYCAR_VENUE_PHOTOS,
@@ -48,6 +50,7 @@ import {
   formatViewRating,
   grandstandComparedPhrase
 } from "@/lib/grandstand-copy"
+import { roofStatus } from "@/lib/grandstand-flags"
 import { formatRaceCalendarDate } from "@/lib/race-datetime"
 import { guideSlugForRace } from "@/lib/race-guide-links"
 import { raceDatesLabel, ticketKeyFact } from "@/lib/race-key-facts"
@@ -224,6 +227,9 @@ export interface CircuitHubStand {
   priceBand: string | null
   bestFor: string | null
   photo: CircuitHubPhoto | null
+  /** A correction or seating statement from the checked card override. */
+  note: string | null
+  seatView: SeatView | null
 }
 
 export interface CircuitHubAirport {
@@ -280,10 +286,11 @@ export interface CircuitHubPhoto {
   creditHtml: string
   licence: string
   licenceUrl: string
+  caption?: string
 }
 
 export type CircuitHubHeroImage =
-  | ({ kind: "licensed" } & CircuitHubPhoto)
+  | ({ kind: "licensed"; mobile?: CircuitHubPhoto } & CircuitHubPhoto)
   | {
       kind: "indycar"
       src: string
@@ -489,7 +496,8 @@ function hubPhoto(
     credit: photo.credit,
     creditHtml: photo.creditHtml,
     licence: photo.licence,
-    licenceUrl
+    licenceUrl,
+    ...(photo.caption ? { caption: photo.caption } : {})
   }
 }
 
@@ -505,7 +513,10 @@ function heroImage(
   formulaOne: boolean
 ): CircuitHubHeroImage | null {
   const licensed = hubPhoto(slug, "photo-hero", circuit.name, 1200)
-  if (licensed) return { kind: "licensed", ...licensed }
+  if (licensed) {
+    const mobile = hubPhoto(slug, "photo-hero-mobile", circuit.name, 960)
+    return { kind: "licensed", ...licensed, ...(mobile ? { mobile } : {}) }
+  }
   const venuePhotos = INDYCAR_VENUE_PHOTOS[slug]
   const hero = venuePhotos?.hero
   if (hero) {
@@ -1149,14 +1160,14 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     ]
   })
 
-  const stands = [...input.grandstands]
+  const stands = withGrandstandOverrides(slug, input.grandstands)
     .sort((a, b) => (b.viewRating ?? 0) - (a.viewRating ?? 0))
     .map<CircuitHubStand>(stand => ({
       id: stand.id,
       name: stand.name,
       href: `${path}/grandstands#${grandstandAnchorId(stand.slug)}`,
       view: formatViewRating(stand.viewRating) || null,
-      cover: formatCoverSun(stand.covered, stand.sunExposure),
+      cover: formatCoverSun(roofStatus(stand), stand.sunExposure),
       priceBand: formatPriceTier(stand.priceTier) || null,
       bestFor: formatBestFor(stand.bestFor) || null,
       photo: hubPhoto(
@@ -1164,7 +1175,9 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
         `photo-stand-${stand.slug}`,
         standPhotoAlt(stand.slug, stand.name, name),
         800
-      )
+      ),
+      note: stand.note ?? null,
+      seatView: seatViewForStand(slug, stand.slug)
     }))
   const otherSeries = series
     .filter(entry => entry.slug !== FORMULA_ONE_SLUG)
