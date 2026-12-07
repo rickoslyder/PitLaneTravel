@@ -31,7 +31,7 @@ export const leMans2027FirstTimerFaq = {
       name: "Is there camping at the 24 Hours of Le Mans?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes, official camping next to the circuit, in 14 areas. On December 7, 2026 the ACO's page said the campsites were fully booked and pointed people to the official resale platform. Buyers on that platform are limited to two campsite tickets, and there are no extra fees."
+        text: "Yes, official camping next to the circuit, in 14 areas. On December 7, 2026 the ACO's page said the campsites were fully booked and pointed people to the official resale platform. Buyers on that platform are limited to two campsite tickets, and there are no extra fees. On December 7, 2026 its campsite listings were sold out, or said no tickets were being resold right now."
       }
     },
     {
@@ -95,7 +95,7 @@ export const leMans2027FirstTimerFaq = {
       name: "How do I get to the circuit?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "By road, take the A11 from Paris and use the park-and-ride sites at the motorway exits. 2027 park-and-ride locations, times and prices are not listed yet. By tram, the ACO's French circuit-access page says to take line T1 towards Antarès - Stade Marie Marvingt and get off at the terminus, 200 metres from the East gate. Train and public bus details: not listed yet."
+        text: "By road, take the A11 from Paris and use the park-and-ride sites at the motorway exits. 2027 park-and-ride locations, times and prices are not listed yet. By tram, the ACO's French circuit-access page says to take line T1 towards Antarès - Stade Marie Marvingt and get off at the terminus, 200 metres from the East gate. By train, TER Pays de la Loire lists €5 per journey for June 9–13, 2027; the timetable is not listed yet. Public bus details: not listed yet."
       }
     }
   ]

@@ -71,7 +71,7 @@ export const f1TicketsAfterYouBuyFaq = {
       name: "Is ticket touting illegal in the UK?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Not yet. The government said on December 1, 2026 that it will bring a bill to Parliament within weeks to make reselling tickets to live events for profit illegal, and that the planned ban covers sport as well as music, comedy and theatre. The bill's name and stage are not listed yet. Reselling can already break the seller's terms and lead to cancelled tickets."
+        text: "Not yet. The government said on December 1, 2026 that it will bring a bill to Parliament within weeks to make reselling tickets to live events for profit illegal, and that the planned ban covers sport as well as music, comedy and theatre. No bill is before Parliament yet, and the bill's name and stage are not listed yet. Reselling can already break the seller's terms and lead to cancelled tickets."
       }
     },
     {
