@@ -20,7 +20,7 @@
         "name": "Avalon Airport",
         "code": "AVV",
         "distance": null,
-        "note": "by hire car.",
+        "note": "By hire car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       }
@@ -73,7 +73,7 @@
             },
             {
               "label": "Avalon Airport (AVV)",
-              "text": "by hire car."
+              "text": "By hire car."
             }
           ],
           "body": null,

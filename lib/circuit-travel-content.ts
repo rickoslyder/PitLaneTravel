@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { z } from "zod"
 import { withMiles } from "@/lib/format-distance"
@@ -111,6 +111,7 @@ export type StoredAirportInput = {
 
 const cache = new Map<string, CircuitTravelContent>()
 let slugList: string[] | null = null
+let allLoaded = false
 
 function assertPublishable(content: CircuitTravelContent, filename: string) {
   if (!content.sources.every(href => href.startsWith("https://"))) {
@@ -150,8 +151,18 @@ export function parseCircuitTravelContent(
   return parsed.data
 }
 
+function loadFile(filename: string): CircuitTravelContent {
+  const source = readFileSync(
+    path.join(CIRCUIT_TRAVEL_CONTENT_DIR, filename),
+    "utf8"
+  )
+  const content = parseCircuitTravelContent(source, filename)
+  cache.set(content.slug, content)
+  return content
+}
+
 function loadAll(): Map<string, CircuitTravelContent> {
-  if (cache.size > 0) return cache
+  if (allLoaded) return cache
   const files = readdirSync(CIRCUIT_TRAVEL_CONTENT_DIR).filter(name =>
     name.endsWith(".json")
   )
@@ -165,25 +176,27 @@ function loadAll(): Map<string, CircuitTravelContent> {
     )
   }
   for (const filename of files) {
-    const source = readFileSync(
-      path.join(CIRCUIT_TRAVEL_CONTENT_DIR, filename),
-      "utf8"
-    )
-    const content = parseCircuitTravelContent(source, filename)
-    cache.set(content.slug, content)
+    const slug = filename.replace(/\.json$/, "")
+    if (!cache.has(slug)) loadFile(filename)
   }
   slugList = [...cache.keys()].sort()
+  allLoaded = true
   return cache
 }
 
 /** Every published circuit slug that has travel content. */
 export function listCircuitTravelContentSlugs(): string[] {
-  loadAll()
-  return slugList ?? []
+  if (slugList) return slugList
+  slugList = readdirSync(CIRCUIT_TRAVEL_CONTENT_DIR)
+    .filter(name => name.endsWith(".json") && !name.endsWith(".notes.json"))
+    .map(name => name.replace(/\.json$/, ""))
+    .sort()
+  return slugList
 }
 
 export function hasCircuitTravelContent(slug: string): boolean {
-  return loadAll().has(slug)
+  if (cache.has(slug)) return true
+  return listCircuitTravelContentSlugs().includes(slug)
 }
 
 /**
@@ -195,7 +208,17 @@ export function hasCircuitTravelContent(slug: string): boolean {
 export function getCircuitTravelContent(
   slug: string
 ): CircuitTravelContent | null {
-  return loadAll().get(slug) ?? null
+  if (cache.has(slug)) return cache.get(slug) ?? null
+  if (allLoaded) return null
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null
+  const filename = `${slug}.json`
+  const filepath = path.join(CIRCUIT_TRAVEL_CONTENT_DIR, filename)
+  try {
+    if (!existsSync(filepath)) return null
+  } catch {
+    return null
+  }
+  return loadFile(filename)
 }
 
 export function getCircuitTravelSection(

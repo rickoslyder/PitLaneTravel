@@ -3,8 +3,10 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 
 import { CircuitTravelSections } from "@/components/circuits/circuit-travel-sections"
+import { RaceInfoTab } from "@/components/races/tabs/RaceInfoTab"
 import { CIRCUIT_PHOTOS, findCircuitPhoto } from "@/data/circuit-photos"
 import type { CircuitHub } from "@/lib/circuit-hub-data"
+import type { RaceWithDetails } from "@/types/race"
 
 const CAPTIONS = [
   ["chang-international-circuit", "Buriram Airport terminal at dusk, 2020."],
@@ -35,6 +37,29 @@ describe("getting-there photograph captions", () => {
     expect(html).toContain(
       `<figcaption class="attribution pt-1"><span class="block pb-0.5">${text}</span><span>Photo: `
     )
+  })
+})
+
+describe("race Information tab getting-there photograph", () => {
+  const names = {
+    "chang-international-circuit": "Chang International Circuit",
+    "lusail-international-circuit": "Lusail International Circuit"
+  }
+
+  it.each(CAPTIONS)("captions and credits the %s photo", (slug, text) => {
+    const photo = findCircuitPhoto(slug, "photo-getting-there")!
+    const race = {
+      name: "Race",
+      slug: "race",
+      date: "2026-11-08T16:00:00.000Z",
+      circuit: { name: names[slug], location: "Town", country: "Country" }
+    } as unknown as RaceWithDetails
+    const html = renderToStaticMarkup(createElement(RaceInfoTab, { race }))
+    const figure = html.slice(html.indexOf('data-info-image=""'))
+    expect(figure).toContain(
+      `<figcaption class="attribution border-border border-t px-3 py-2"><span class="block pb-0.5">${text}</span><a href="${photo.sourcePageUrl}"`
+    )
+    expect(figure).toContain(`>${photo.credit}</a></figcaption>`)
   })
 })
 

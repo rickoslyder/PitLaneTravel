@@ -9,7 +9,7 @@
         "name": "São Paulo/Congonhas",
         "code": "CGH",
         "distance": null,
-        "note": "by taxi or app car.",
+        "note": "By taxi or app car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       },
@@ -17,7 +17,7 @@
         "name": "São Paulo/Guarulhos International",
         "code": "GRU",
         "distance": null,
-        "note": "by taxi or app car.",
+        "note": "By taxi or app car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       }
@@ -46,11 +46,11 @@
           "items": [
             {
               "label": "São Paulo/Congonhas (CGH)",
-              "text": "by taxi or app car."
+              "text": "By taxi or app car."
             },
             {
               "label": "São Paulo/Guarulhos International (GRU)",
-              "text": "by taxi or app car."
+              "text": "By taxi or app car."
             }
           ],
           "body": null,

@@ -6,6 +6,7 @@ import { OpenStreetMapCredit } from "@/components/maps/openstreetmap-credit"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
 import { creditNotesCrop, raceCardPhotoCredit } from "@/lib/race-series-image"
+import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
 
 export const metadata: Metadata = {
   title: "Photograph credits",
@@ -62,7 +63,30 @@ export default function ImageCreditsPage() {
       <p className="attribution mt-10" data-original-artwork="">
         Original artwork: the home page hero image.
       </p>
-
+      <p className="attribution mt-2" data-map-credit="">
+        Airport locator basemaps:{" "}
+        <a
+          href={TRAVEL_HUB_UI.mapCreditHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2"
+        >
+          Natural Earth (public domain)
+        </a>
+        .
+      </p>
+      <p className="attribution mt-2" data-airport-credit="">
+        Airport locations:{" "}
+        <a
+          href={TRAVEL_HUB_UI.airportCreditHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2"
+        >
+          OurAirports (public domain)
+        </a>
+        .
+      </p>
       <h2 className="text-h2 mt-16 font-bold" id="seating-maps">
         Seating maps
       </h2>
