@@ -18,6 +18,7 @@ import { notFound } from "next/navigation"
 import { RaceDetailsPage } from "@/components/races/RaceDetailsPage"
 import { loadRacePageContent } from "@/lib/load-race-page-content"
 import { RaceHeroIsland } from "@/components/races/race-hero-island"
+import { raceNightHero } from "@/data/circuit-photos"
 import {
   indyCarHeroModel,
   indyCarKeyFactsDates
@@ -263,6 +264,7 @@ export default async function RacePage({
         })}
         finishedRaceFollowOn={finishedRaceFollowOn}
         venue={venueHero}
+        nightPhoto={raceNightHero(raceRow.slug)}
       />
       <Suspense
         fallback={<div aria-hidden="true" style={{ minHeight: "50vh" }} />}

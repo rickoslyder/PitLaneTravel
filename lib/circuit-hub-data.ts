@@ -10,6 +10,8 @@ import {
   circuitPhotoSrc,
   circuitPhotoSrcSet,
   findCircuitPhoto,
+  nightHeroPhoto,
+  type NightHeroPhoto,
   type CircuitPhotoSlot
 } from "@/data/circuit-photos"
 import { grandstandAnchorId } from "@/data/circuit-seating-maps/match"
@@ -268,6 +270,8 @@ export interface CircuitHubSection {
 
 /** A licensed photograph. `creditHtml` is shown wherever the photograph is. */
 export interface CircuitHubPhoto {
+  /** Set for a night photograph, which the hero shows behind the title. */
+  night?: NightHeroPhoto
   src: string
   srcSet: string
   width: number
@@ -477,7 +481,9 @@ function hubPhoto(
   if (!photo || !licenceUrl || !sourcePageUrl) return null
   const size =
     photo.sizes.find(entry => entry.width === preferredWidth) ?? photo.sizes[0]
+  const night = nightHeroPhoto(photo)
   return {
+    ...(night ? { night } : {}),
     src: circuitPhotoSrc(photo, size.width),
     srcSet: circuitPhotoSrcSet(photo),
     width: size.width,
