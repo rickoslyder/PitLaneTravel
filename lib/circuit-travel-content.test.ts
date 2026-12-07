@@ -65,6 +65,13 @@ describe("circuit travel content loader", () => {
     expect(getCircuitTravelContent("not-a-circuit")).toBeNull()
   })
 
+  it("spells out miles rather than the mi abbreviation in public copy", () => {
+    for (const slug of slugs) {
+      const content = getCircuitTravelContent(slug)!
+      expect(JSON.stringify(content), slug).not.toMatch(/\d\s+mi\)/)
+    }
+  })
+
   it("only links packages anchors that exist on /packages", () => {
     const hrefs = slugs
       .map(slug => getCircuitTravelContent(slug)!.packagesHref)

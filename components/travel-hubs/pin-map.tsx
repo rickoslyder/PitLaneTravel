@@ -10,7 +10,6 @@ import {
   clusterPins,
   pinsForCircuits,
   projectOnMap,
-  separatePins,
   type TravelHubMapOutline
 } from "@/lib/travel-hub-maps"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
@@ -67,18 +66,18 @@ function PinMapSvg({
       longitude: circuit.longitude
     }))
   )
-  // The world map is too tight for repulsion: a 16-unit nudge walks whole
+  // Both maps are too tight for repulsion: a 16-unit nudge walks whole
   // clusters into a false lattice. Pins that would collide share one counted
-  // marker there instead.
+  // marker instead. On Europe this keeps coincident pins (Bugatti/Sarthe) and,
+  // at narrow widths, the Imola/Mugello/Misano, UK and Spanish clusters
+  // reachable instead of stacked.
   const isWorld = map === WORLD_MAP
   /** Map units per CSS pixel. */
   const unit = map.w / mapPx
-  const clusters = isWorld ? clusterPins(rawPins, WORLD_CLUSTER_PX * unit) : []
-  const pins = isWorld
-    ? clusters.flatMap(cluster =>
-        cluster.members.length === 1 ? cluster.members : []
-      )
-    : separatePins(rawPins, 16, { maxOffset: 10 })
+  const clusters = clusterPins(rawPins, WORLD_CLUSTER_PX * unit)
+  const pins = clusters.flatMap(cluster =>
+    cluster.members.length === 1 ? cluster.members : []
+  )
   const bySlug = new Map(circuits.map(circuit => [circuit.slug, circuit]))
 
   return (
@@ -224,7 +223,7 @@ function ClusterList({
   circuits: readonly TravelHubCircuitRecord[]
   visible: ReadonlySet<string>
   onSelectCircuit?: (slug: string) => void
-  onShowEurope: () => void
+  onShowEurope?: () => void
   onClose: () => void
 }) {
   const ref = useRef<HTMLDivElement>(null)
@@ -259,7 +258,7 @@ function ClusterList({
           {TRAVEL_HUB_UI.clusterTitle(members.length)}
         </p>
         <div className="flex gap-3">
-          {allInEurope ? (
+          {allInEurope && onShowEurope ? (
             <button
               type="button"
               onClick={onShowEurope}
@@ -330,7 +329,7 @@ export function PinMaps({
       : "World map of race circuits"
   const [openCluster, setOpenCluster] = useState<OpenCluster | null>(null)
   const clusterTrigger = useRef<SVGGElement | null>(null)
-  const shownCluster = mapScope === "world" ? openCluster : null
+  const shownCluster = openCluster
   const closeCluster = () => {
     setOpenCluster(null)
     clusterTrigger.current?.focus({ preventScroll: true })
@@ -389,10 +388,14 @@ export function PinMaps({
             circuits={circuits}
             visible={visible}
             onSelectCircuit={onSelectCircuit}
-            onShowEurope={() => {
-              setOpenCluster(null)
-              onMapScope("europe")
-            }}
+            onShowEurope={
+              mapScope === "world"
+                ? () => {
+                    setOpenCluster(null)
+                    onMapScope("europe")
+                  }
+                : undefined
+            }
             onClose={closeCluster}
           />
         ) : null}
