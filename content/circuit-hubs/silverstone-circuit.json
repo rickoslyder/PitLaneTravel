@@ -55,7 +55,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Silverstone is on the Northamptonshire–Buckinghamshire border, between Towcester and Brackley. It hosts the F1 British Grand Prix and MotoGP's British Grand Prix. The bus and shuttle details below are for the 2027 British Grand Prix. Checked 29 November 2026.",
+      "intro": "Silverstone is on the Northamptonshire–Buckinghamshire border, between Towcester and Brackley. It hosts the F1 British Grand Prix and MotoGP's British Grand Prix. The bus and shuttle details below are for the 2027 British Grand Prix. Checked November 29, 2026.",
       "notice": null,
       "cards": [
         {
@@ -78,7 +78,7 @@
         {
           "id": "train-and-station-bus",
           "title": "Train and station bus",
-          "intro": "Buses run from four stations to a drop-off 2 minutes from the Abbey and Brooklands entrances. It's £8 per person per day, return. Book before 31 March 2027 for the cheapest prices.",
+          "intro": "Buses run from four stations to a drop-off 2 minutes from the Abbey and Brooklands entrances. It's £8 per person per day, return. Book before March 31, 2027 for the cheapest prices.",
           "items": null,
           "body": "<table>\n  <thead>\n    <tr><th>Station</th><th>Bus journey</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Northampton</td><td>40 min</td></tr>\n    <tr><td>Milton Keynes</td><td>50 min</td></tr>\n    <tr><td>Banbury</td><td>50 min</td></tr>\n    <tr><td>Oxford Parkway</td><td>50 min</td></tr>\n  </tbody>\n</table>"
         },
@@ -110,7 +110,7 @@
           "intro": null,
           "items": [
             {
-              "text": "Book station buses before 31 March 2027 for the best price."
+              "text": "Book station buses before March 31, 2027 for the best price."
             },
             {
               "text": "On Sunday, the last shuttle to the circuit leaves at 14:00."

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Bugatti Circuit</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M854.0 246.2L960.6 177.5L1033.2 95.0L1070.1 88.0L1094.6 99.7L1108.4 130.8L1100.5 162.0L931.3 324.2L939.2 362.9L983.6 369.5L1047.8 335.3L1222.5 151.2L1245.3 151.8L1266.4 185.9L942.1 580.3L937.2 607.9L957.2 640.3L958.3 666.6L893.0 873.9L851.4 885.4L800.5 849.2L767.0 851.0L743.3 879.2L710.5 992.0L671.7 989.6L653.6 971.1L666.5 608.9L686.0 495.2L734.2 381.4L850.0 303.0L854.0 246.2Z" stroke-width="20"/>
+  <path class="trace" d="M624.0 846.3 L692.0 848.8" stroke-width="28"/>
+</svg>
