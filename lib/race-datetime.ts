@@ -415,6 +415,31 @@ export function formatDayFirstDatesInText(text: string): string {
         year
       )}`
   )
+  // "Friday 4 June to midday on Monday 14 June 2027" ->
+  // "Friday, June 4 to midday on Monday, June 14, 2027". After the weekday-range
+  // rule, and before the single weekday and single-date rules.
+  const weekdayToWeekday = new RegExp(
+    `\\b(${WEEKDAY_TOKEN})\\s+(\\d{1,2})(?:\\s+(${MONTH_TOKEN})\\b)?(\\s+\\d{4})?(\\s+to\\s+(?:midday on\\s+|noon on\\s+)?(?:${WEEKDAY_TOKEN})),?\\s+(\\d{1,2})\\s+(${MONTH_TOKEN})\\b(?:\\s+(\\d{4}))?`,
+    "gi"
+  )
+  out = out.replace(
+    weekdayToWeekday,
+    (
+      _match,
+      firstDay: string,
+      first: string,
+      firstMonth: string,
+      firstYear: string | undefined,
+      middle: string,
+      second: string,
+      secondMonth: string,
+      secondYear: string | undefined
+    ) =>
+      `${firstDay}, ${withYear(`${monthLabel(firstMonth ?? secondMonth)} ${first}`, firstYear?.trim())}${middle}, ${withYear(
+        `${monthLabel(secondMonth)} ${second}`,
+        secondYear
+      )}`
+  )
   // "2 to 7 December" -> "December 2 to 7". Also before the single-date rule.
   out = out.replace(
     weekday,

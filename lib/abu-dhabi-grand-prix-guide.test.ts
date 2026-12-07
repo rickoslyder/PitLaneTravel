@@ -117,7 +117,7 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
       '**What 2026 tickets cost: official "from" prices, checked November 16, 2026.** 2027 prices haven\'t been published yet. Use these only as a guide to the price range.'
     )
     expect(guide!.body).toContain(
-      "These are 2026 prices. 2027 prices hadn't been published when we last checked (28 Nov 2026)."
+      "These are 2026 prices. 2027 prices hadn't been published when we last checked (Nov 28, 2026)."
     )
     expect(guide!.body).not.toContain("General admission | AED 745")
     expect(guide!.body).not.toContain("AED 745")

@@ -44,7 +44,7 @@ const WEC_INTERNAL = [
   "/races/6-hours-of-fuji-2026-wec-2026",
   "/races/6-hours-of-imola-2026-wec-2026",
   "/races/lone-star-le-mans-2026-wec-2026",
-  "/races/totalenergies-6-hours-of-spa-francorchamps-2026-wec-2026",
+  "/races/totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027",
   "/series/wec"
 ]
 
@@ -122,13 +122,13 @@ describe("WEC Launch Week and Baku 2027 guides", () => {
 
     expect(wec!.title).toBe("WEC 2027 Tickets: Which Round to Book")
     expect(wec!.description).toBe(
-      "All nine 2027 WEC rounds compared: dates, cheapest official tickets and which race suits you, from Silverstone's return to Le Mans, after Launch Week ran 10–16 November 2026."
+      "All nine 2027 WEC rounds compared: dates, cheapest official tickets and which race suits you, from Silverstone's return to Le Mans, after Launch Week ran November 10–16, 2026."
     )
     expect(baku!.title).toBe(
       "Azerbaijan Grand Prix 2027 Tickets: Best Grandstands"
     )
     expect(baku!.description).toBe(
-      "Compare every grandstand's price and view, and plan your trip to the 24–26 September race, with promoter prices checked 28 Nov 2026."
+      "Compare every grandstand's price and view, and plan your trip to the September 24–26 race, with promoter prices checked Nov 28, 2026."
     )
     expect(baku!.headline).toBe(
       "Azerbaijan Grand Prix 2027 tickets: best grandstands and planning your trip"

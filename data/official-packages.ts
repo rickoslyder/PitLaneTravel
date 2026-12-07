@@ -8,7 +8,7 @@
  * https links to the seller, with no affiliate or tracking parameters.
  */
 
-export const PACKAGES_CHECKED_ON = "28 Nov 2026"
+export const PACKAGES_CHECKED_ON = "Nov 28, 2026"
 export const PACKAGES_CHECKED_ON_ISO = "2026-11-28"
 
 export type PackageAccess = "on-sale" | "deposit-only" | "waitlist-only"
@@ -58,7 +58,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "Bahrain",
     circuit: "Bahrain International Circuit",
     city: "Sakhir",
-    dates: "12–14 Mar 2027",
+    dates: "Mar 12–14, 2027",
     circuitSlug: "bahrain-international-circuit",
     access: "on-sale",
     f1Experiences: {
@@ -109,7 +109,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "Saudi Arabia",
     circuit: "Jeddah Corniche Circuit",
     city: "Jeddah",
-    dates: "19–21 Mar 2027",
+    dates: "Mar 19–21, 2027",
     circuitSlug: "jeddah-corniche-circuit",
     access: "on-sale",
     f1Experiences: {
@@ -165,7 +165,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "Australia",
     circuit: "Albert Park Circuit",
     city: "Melbourne",
-    dates: "2–4 Apr 2027",
+    dates: "Apr 2–4, 2027",
     circuitSlug: "albert-park-circuit",
     access: "on-sale",
     f1Experiences: {
@@ -223,7 +223,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "Japan",
     circuit: "Suzuka Circuit",
     city: "Suzuka",
-    dates: "9–11 Apr 2027",
+    dates: "Apr 9–11, 2027",
     circuitSlug: "suzuka-international-racing-course",
     access: "on-sale",
     f1Experiences: {
@@ -288,7 +288,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "China",
     circuit: "Shanghai International Circuit",
     city: "Shanghai",
-    dates: "16–18 Apr 2027",
+    dates: "Apr 16–18, 2027",
     circuitSlug: "shanghai-international-circuit",
     access: "on-sale",
     f1Experiences: {
@@ -330,7 +330,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "United States",
     circuit: "Miami International Autodrome",
     city: "Miami Gardens",
-    dates: "30 Apr–2 May 2027",
+    dates: "Apr 30–May 2, 2027",
     circuitSlug: "miami-international-autodrome",
     access: "on-sale",
     f1Experiences: {
@@ -390,7 +390,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "Canada",
     circuit: "Circuit Gilles Villeneuve",
     city: "Montréal",
-    dates: "21–23 May 2027",
+    dates: "May 21–23, 2027",
     circuitSlug: "circuit-gilles-villeneuve",
     access: "on-sale",
     f1Experiences: {
@@ -445,7 +445,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "Monaco",
     circuit: "Circuit de Monaco",
     city: "Monte Carlo",
-    dates: "4–6 Jun 2027",
+    dates: "Jun 4–6, 2027",
     circuitSlug: "circuit-de-monaco",
     access: "on-sale",
     f1Experiences: {
@@ -487,7 +487,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "Portugal",
     circuit: "Algarve International Circuit",
     city: "Portimão",
-    dates: "18–20 Jun 2027",
+    dates: "Jun 18–20, 2027",
     circuitSlug: null,
     access: "on-sale",
     f1Experiences: {
@@ -547,7 +547,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "United Kingdom",
     circuit: "Silverstone Circuit",
     city: "Silverstone",
-    dates: "2–4 Jul 2027",
+    dates: "Jul 2–4, 2027",
     circuitSlug: "silverstone-circuit",
     access: "on-sale",
     f1Experiences: {
@@ -616,7 +616,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "Austria",
     circuit: "Red Bull Ring",
     city: "Spielberg",
-    dates: "9–11 Jul 2027",
+    dates: "Jul 9–11, 2027",
     circuitSlug: "red-bull-ring",
     access: "on-sale",
     f1Experiences: {
@@ -684,7 +684,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "Belgium",
     circuit: "Circuit de Spa-Francorchamps",
     city: "Stavelot",
-    dates: "23–25 Jul 2027",
+    dates: "Jul 23–25, 2027",
     circuitSlug: "circuit-de-spa-francorchamps",
     access: "on-sale",
     f1Experiences: {
@@ -749,7 +749,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "Hungary",
     circuit: "Hungaroring",
     city: "Budapest",
-    dates: "30 Jul–1 Aug 2027",
+    dates: "Jul 30–Aug 1, 2027",
     circuitSlug: "hungaroring",
     access: "on-sale",
     f1Experiences: {
@@ -800,7 +800,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "Italy",
     circuit: "Autodromo Nazionale Monza",
     city: "Monza",
-    dates: "3–5 Sep 2027",
+    dates: "Sep 3–5, 2027",
     circuitSlug: "autodromo-nazionale-monza",
     access: "on-sale",
     f1Experiences: {
@@ -851,7 +851,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "Spain",
     circuit: "Madring",
     city: "Madrid",
-    dates: "10–12 Sep 2027",
+    dates: "Sep 10–12, 2027",
     circuitSlug: "madring",
     access: "on-sale",
     f1Experiences: {
@@ -915,7 +915,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "Azerbaijan",
     circuit: "Baku City Circuit",
     city: "Baku",
-    dates: "24–26 Sep 2027",
+    dates: "Sep 24–26, 2027",
     circuitSlug: "baku-city-circuit",
     access: "on-sale",
     f1Experiences: {
@@ -971,7 +971,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "Türkiye",
     circuit: "Istanbul Park",
     city: "Istanbul",
-    dates: "1–3 Oct 2027",
+    dates: "Oct 1–3, 2027",
     circuitSlug: null,
     access: "on-sale",
     f1Experiences: {
@@ -1008,7 +1008,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "Singapore",
     circuit: "Marina Bay Street Circuit",
     city: "Singapore",
-    dates: "8–10 Oct 2027",
+    dates: "Oct 8–10, 2027",
     circuitSlug: "marina-bay-street-circuit",
     access: "waitlist-only",
     f1Experiences: {
@@ -1042,7 +1042,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "United States",
     circuit: "Circuit of The Americas",
     city: "Austin",
-    dates: "22–24 Oct 2027",
+    dates: "Oct 22–24, 2027",
     circuitSlug: "circuit-of-the-americas",
     access: "on-sale",
     f1Experiences: {
@@ -1093,7 +1093,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "Mexico",
     circuit: "Autódromo Hermanos Rodríguez",
     city: "Mexico City",
-    dates: "29–31 Oct 2027",
+    dates: "Oct 29–31, 2027",
     circuitSlug: "autodromo-hermanos-rodriguez",
     access: "on-sale",
     f1Experiences: {
@@ -1148,7 +1148,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "Brazil",
     circuit: "Autódromo José Carlos Pace (Interlagos)",
     city: "São Paulo",
-    dates: "5–7 Nov 2027",
+    dates: "Nov 5–7, 2027",
     circuitSlug: "autodromo-jose-carlos-pace",
     access: "on-sale",
     f1Experiences: {
@@ -1218,7 +1218,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "United States",
     circuit: "Las Vegas Strip Circuit",
     city: "Las Vegas",
-    dates: "18–20 Nov 2027",
+    dates: "Nov 18–20, 2027",
     circuitSlug: "las-vegas-strip-circuit",
     access: "deposit-only",
     f1Experiences: {
@@ -1240,7 +1240,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "Qatar",
     circuit: "Lusail International Circuit",
     city: "Lusail",
-    dates: "3–5 Dec 2027",
+    dates: "Dec 3–5, 2027",
     circuitSlug: "lusail-international-circuit",
     access: "deposit-only",
     f1Experiences: {
@@ -1262,7 +1262,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     country: "United Arab Emirates",
     circuit: "Yas Marina Circuit",
     city: "Abu Dhabi",
-    dates: "10–12 Dec 2027",
+    dates: "Dec 10–12, 2027",
     circuitSlug: "yas-marina-circuit",
     access: "deposit-only",
     f1Experiences: {

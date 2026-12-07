@@ -94,7 +94,7 @@ describe("Abu Dhabi fan-type sub-page copy", () => {
       expect(page.breadcrumbLabel).toBe(COPY[slug].breadcrumbLabel)
       expect(page.hubBreadcrumbLabel).toBe("Abu Dhabi GP")
       expect(page.article).toContain(
-        "The 2026 Abu Dhabi Grand Prix was held on Sunday 6 December 2026."
+        "The 2026 Abu Dhabi Grand Prix was held on Sunday, December 6, 2026."
       )
       expect(page.article).not.toContain("when this was drafted")
       expect(page.article).not.toContain(GA_VS_GRANDSTAND_SLUG)
