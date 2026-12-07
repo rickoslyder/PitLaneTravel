@@ -4,18 +4,26 @@ export const f1TicketsAfterYouBuyFaq = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "What happens to my F1 ticket if the race is cancelled?",
+      name: "Are F1 tickets refundable?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Official F1 ticketing terms say that if an event is officially cancelled, postponed or held behind closed doors, the default is a cash refund to your original payment method of the total price, less any non-recoverable payment processing and shipping costs. You can ask customer support for an alternative solution. If a race is postponed or rescheduled, the seller contacts affected customers directly with the options the promoter provides. Checked 28 November 2026."
+        text: "Not if you change your mind or can't go. The F1 ticket store says all sales are final. You may get money back if the event is cancelled, postponed or held behind closed doors, and each race's promoter sets its own rules for that."
       }
     },
     {
       "@type": "Question",
-      name: "Do I get a refund if the Silverstone race is stopped early?",
+      name: "Are F1 tickets transferable?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Under Silverstone's refund policy for the Sunday race, you get 100 per cent of the Sunday ticket or its share of a weekend ticket if the race is fully cancelled, postponed or not held, or if the leader completes fewer than two laps without a safety car or virtual safety car; 75 per cent if the leader completes two laps but under 25 per cent of the distance; 50 per cent from 25 to under 50; and 25 per cent from 50 to under 75. At 75 per cent or more there is no refund. The policy applies where ticket protection was not bought. Checked 28 November 2026."
+        text: "At the F1 ticket store, yes, through the official transfer feature where it's switched on for your race, and you can't charge more than you paid. At Silverstone you send the ticket by email in the Silverstone Tickets app, and the person has 48 hours to accept. At the Red Bull Ring the official pages differ: the 2027 event terms say tickets are strictly non-transferable, and the ticket shop FAQ says you are welcome to pass them on. Check with the promoter before you rely on a transfer."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Can I resell my F1 ticket?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Not on unofficial sites or social media, even at face value. The F1 ticket store and Silverstone can cancel tickets sold that way without a refund. The only permitted route is an official resale platform run by the seller. Silverstone's 2027 terms say that as of July 2026 it does not have a ticket resale platform for 2027."
       }
     },
     {
@@ -23,31 +31,63 @@ export const f1TicketsAfterYouBuyFaq = {
       name: "Can I give my F1 ticket to a friend?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Only the official way, and not if it is your only Silverstone ticket. Official F1 ticketing terms allow transfers through the official transfer function where it is enabled, before the cut-off, at no more than face value, and a hospitality ticket can only move as a whole package. Silverstone says tickets can be transferred to friends or family in the Silverstone app, but at least one ticket per day must stay with the original purchaser, so a single-ticket booking cannot be transferred. The recipient has 48 hours to accept, or the ticket returns. Checked 28 November 2026."
+        text: "Yes, using the official transfer. Tickets are for one named person, and you stay responsible for the person you send it to following the terms."
       }
     },
     {
       "@type": "Question",
-      name: "Can I sell my F1 ticket if I cannot go?",
+      name: "What happens to my ticket if the race date changes?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No, not through unauthorised channels, and not at any price. Official F1 ticketing terms prohibit selling, auctioning or advertising a ticket on secondary platforms, social media or classified sites, even at face value. Silverstone says a ticket found to have been resold can mean the whole order is cancelled without a refund and entry refused. Checked 28 November 2026."
+        text: "Silverstone says that if the date of an event changes, tickets are issued for the new date, without a refund or exchange for that reason. F1's help pages say you're buying for the event, not for fixed dates."
       }
     },
     {
       "@type": "Question",
-      name: "What should I do if my digital F1 ticket is lost or has the wrong name?",
+      name: "What happens if it rains and the race is stopped?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Check your tickets as soon as you receive them and tell the seller promptly about any error in the event, name, date, category or quantity. If a digital ticket is lost, deleted or compromised, contact customer support quickly: the official terms say the seller may, at its discretion, reissue a replacement and void the original. Checked 28 November 2026."
+        text: "Check your promoter's terms. Silverstone pays a share of the Sunday ticket back if the race leader completes less than 75 per cent of the scheduled distance. At Spa, stopping the event early before the Sunday F1 race brings no compensation."
       }
     },
     {
       "@type": "Question",
-      name: "Does Silverstone's Booking Protection pay out if I cannot attend?",
+      name: "Do I get my booking fee back?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Silverstone says that if you bought Booking Protection and can no longer attend, you may be able to submit a claim to the insurer, XCover, and that claims are assessed under your policy terms. If you did not add it at purchase, Silverstone says it cannot help with refund or resale requests. Checked 28 November 2026."
+        text: "The F1 ticket store says payment processing costs and shipping fees are non-refundable unless the law says otherwise. Citizens Advice says you might not get booking or card fees back."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Can I get my hotel or flights refunded if the race is cancelled?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "The F1 terms say the seller isn't liable for travel or accommodation costs. Check the terms on those bookings."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Is ticket touting illegal in the UK?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Not yet. The government said on December 1, 2026 that it will bring a bill to Parliament within weeks to make reselling tickets to live events for profit illegal, and that the planned ban covers sport as well as music, comedy and theatre. The bill's name and stage are not listed yet. Reselling can already break the seller's terms and lead to cancelled tickets."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "How do I know a ticket seller is official?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "F1 says genuine tickets come from Formula1.com, race promoters and appointed agents. Start from the race page on formula1.com or the circuit's own site."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "What should I do if I can't go?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Contact the seller that issued the ticket. Ask whether an official transfer or resale feature exists for your race, and check the refund terms before you pay for anything else."
       }
     }
   ]
