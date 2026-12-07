@@ -63,6 +63,7 @@ const CIRCUIT_NAMES = [
   "Petronas Sepang International Circuit",
   "Red Bull Ring",
   "Shanghai International Circuit",
+  "Streets of St. Petersburg",
   "Silverstone Circuit",
   "Suzuka International Racing Course",
   "Yas Marina Circuit"
@@ -244,15 +245,39 @@ const INDYCAR_RACE_PAGES: Readonly<Record<string, ImageCreditUse>> = {
   "circuit-de-barcelona-catalunya": {
     href: "/races/grand-prix-of-barcelona-2027-indycar-2027",
     name: "IndyCar Grand Prix of Barcelona 2027"
+  },
+  "streets-of-st-petersburg": {
+    href: "/races/grand-prix-of-st-petersburg-2027-indycar-2027",
+    name: "IndyCar St. Petersburg 2027"
+  },
+  "phoenix-raceway": {
+    href: "/races/indycar-at-phoenix-2027-indycar-2027",
+    name: "IndyCar Phoenix 2027"
+  },
+  "streets-of-arlington": {
+    href: "/races/grand-prix-of-arlington-2027-indycar-2027",
+    name: "IndyCar Arlington 2027"
+  },
+  "barber-motorsports-park": {
+    href: "/races/indy-grand-prix-at-barber-2027-indycar-2027",
+    name: "IndyCar Barber 2027"
+  },
+  "streets-of-long-beach": {
+    href: "/races/grand-prix-of-long-beach-2027-indycar-2027",
+    name: "IndyCar Long Beach 2027"
   }
 }
 
-/** Where an IndyCar photograph appears: the race page, and maybe the circuit. */
+/**
+ * Where an IndyCar photograph appears: the race page, and the circuit page
+ * for the hero and the overview. The IndyCar block on a circuit page shows
+ * those two once an overview has been cleared.
+ */
 function indyCarPhotoUses(slug: string, slot: string): ImageCreditUse[] {
   const race = INDYCAR_RACE_PAGES[slug]
   const onCircuit =
-    slug === "circuit-de-barcelona-catalunya" &&
-    (slot === "hero" || slot === "overview")
+    (slot === "hero" || slot === "overview") &&
+    Boolean(INDYCAR_VENUE_PHOTOS[slug]?.overview)
   return [
     ...(race ? [race] : []),
     ...(onCircuit

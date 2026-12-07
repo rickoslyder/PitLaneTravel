@@ -342,11 +342,21 @@ describe("IndyCar photographs", () => {
       .map(indyCarPhotoCreditLine)
     expect([...new Set(lines)].sort()).toEqual(
       [
+        // Indianapolis and Barcelona
         "Photo: Jota Bemba Stratos, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: Michael Barera, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: Susan M Dunn, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: United Autosports, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
-        "Photo: Wilnel José Verdú Guerrero, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
+        "Photo: Wilnel José Verdú Guerrero, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        // St. Petersburg, Phoenix, Arlington, Barber and Long Beach
+        "Photo: John O'Neill, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
+        "Photo: NWSPhoenix, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Marine 69-71, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: BullDawg2021, CC BY 4.0 (cropped), via Wikimedia Commons",
+        "Photo: BarberVintageMotorsportsMuseum, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: formulanone, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+        "Photo: sachoben, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+        "Photo: Vision360media, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
       ].sort()
     )
   })

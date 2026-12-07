@@ -375,7 +375,7 @@ const RACE_PAGE: IndyCarRacePage = {
             },
             {
               lead: "Alcohol:",
-              text: "guests must be 21 or over. None is served before 10:00 on Sunday."
+              text: "guests must be 21 or over. None is served before 10:00 AM on Sunday."
             }
           ]
         }
@@ -621,7 +621,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             "Prices: Friday US$40 and Saturday US$45. Sunday and weekend parking: Not listed yet.",
             {
               lead: "RV parking at AT&T Stadium:",
-              text: "US$300 for the weekend. Check-in is Friday at 08:00 and you leave by 17:00 on Monday, March 22. There are no hookups. There is a dump station. Spaces are about 6 × 12 m."
+              text: "US$300 for the weekend. Check-in is Friday at 8:00 AM and you leave by 5:00 PM on Monday, March 22. There are no hookups. There is a dump station. Spaces are about 6 × 12 m."
             }
           ]
         }

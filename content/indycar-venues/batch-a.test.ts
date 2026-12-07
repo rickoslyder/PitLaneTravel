@@ -1,8 +1,15 @@
+import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { FORBIDDEN_PUBLIC_COPY } from "@/lib/public-content-hygiene"
 import { circuitTypeForSlug } from "@/data/indycar-circuit-types"
+import {
+  INDYCAR_OVERVIEW_MOBILE_SRC,
+  INDYCAR_VENUE_PHOTOS,
+  type IndyCarPhotoImage
+} from "@/data/indycar-venue-photos"
+import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
 import { INDYCAR_2027_TRACKER } from "@/data/guides/indycar-2027-ticket-tracker"
 import {
   getBuiltIndyCarVenue,
@@ -1042,6 +1049,346 @@ describe("batch A templates", () => {
             ? / oval$/
             : /^Road course, /
       )
+    }
+  })
+})
+
+/** Pixel size read from a WebP header, without decoding the picture. */
+function webpSize(file: string): [number, number] {
+  const bytes = readFileSync(path.join(process.cwd(), "public", file))
+  expect(bytes.subarray(0, 4).toString("ascii"), file).toBe("RIFF")
+  expect(bytes.subarray(8, 12).toString("ascii"), file).toBe("WEBP")
+  expect(bytes.subarray(12, 16).toString("ascii"), file).toBe("VP8 ")
+  return [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff]
+}
+
+type ClearedText = Pick<
+  IndyCarPhotoImage,
+  "author" | "licence" | "commonsUrl" | "caption" | "alt"
+>
+
+/** The cleared photographs, as the vetting record words them. */
+const CLEARED: Record<string, Record<string, ClearedText>> = {
+  [ST_PETERSBURG_SLUG]: {
+    hero: {
+      author: "John O'Neill",
+      licence: "CC BY-SA 3.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:2012_Honda_Grand_Prix_of_St._Petersburg_Progress_Energy_Corners.jpg",
+      caption: "The St. Petersburg street circuit from above, 2012.",
+      alt: "The St. Petersburg street circuit from above, with barriers lining the downtown streets, Al Lang Stadium and the marina on Tampa Bay behind."
+    }
+  },
+  [PHOENIX_SLUG]: {
+    hero: {
+      author: "NWSPhoenix",
+      licence: "CC BY-SA 4.0",
+      commonsUrl: "https://commons.wikimedia.org/wiki/File:PIR_A.jpg",
+      caption: "Phoenix Raceway from the hillside, 2017.",
+      alt: "Phoenix Raceway’s oval seen from a hillside, with the infield and desert mountains behind (2017)."
+    },
+    overview: {
+      author: "Marine 69-71",
+      licence: "CC BY-SA 4.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Avondale-Phoenix_International_Raceway.jpg",
+      caption: "Phoenix Raceway from Monument Hill, 2016.",
+      alt: "The Phoenix Raceway oval and infield seen from Monument Hill, with mountains beyond (2016)."
+    }
+  },
+  [ARLINGTON_SLUG]: {
+    hero: {
+      author: "BullDawg2021",
+      licence: "CC BY 4.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Globe_Life_Field_exterior_2025.jpg",
+      caption:
+        "Globe Life Field in Arlington’s Entertainment District, 2025. Not a race photo.",
+      alt: "The entrance plaza of Globe Life Field in Arlington, Texas, with baseball sculptures and the stadium facade (2025)."
+    },
+    overview: {
+      author: "Michael Barera",
+      licence: "CC BY-SA 4.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Arlington_June_2020_1_(AT%26T_Stadium).jpg",
+      caption: "AT&T Stadium in Arlington, 2020.",
+      alt: "AT&T Stadium seen from the street through trees (2020)."
+    }
+  },
+  [BARBER_SLUG]: {
+    hero: {
+      author: "BarberVintageMotorsportsMuseum",
+      licence: "CC BY-SA 4.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Barber_Motorsports_Park,_Birmingham,_Alabama.jpg",
+      caption: "Barber Motorsports Park from the air, 2017.",
+      alt: "Aerial view of Barber Motorsports Park, with the museum building, car park and road course in forest (2017)."
+    },
+    overview: {
+      author: "formulanone",
+      licence: "CC BY-SA 2.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Barber_Motorsports_Park_Aerial_(34804699780).jpg",
+      caption: "The Barber road course and pit complex from the air, 2013.",
+      alt: "Aerial view of the Barber Motorsports Park road course and pit complex, surrounded by trees (2013)."
+    }
+  },
+  [LONG_BEACH_SLUG]: {
+    hero: {
+      author: "sachoben",
+      licence: "CC BY-SA 2.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Grandstand_(52031234230).jpg",
+      caption: "The Long Beach Grand Prix, 2022.",
+      alt: "IndyCars race along a Long Beach street, with a grandstand and palm trees behind (2022)."
+    },
+    overview: {
+      author: "Vision360media",
+      licence: "CC BY-SA 4.0",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Choura_Events_Large_Rental_Tent_Built_on_Top_of_Hotel_in_Long_Beach_during_the_Acura_Grand_Prix_of_Long_Beach.jpg",
+      caption: "The Long Beach waterfront from a hotel, 2023.",
+      alt: "The Long Beach waterfront, marina and beach from a high viewpoint, with a hospitality tent on a rooftop (2023)."
+    }
+  }
+}
+
+/** Cleared for support only, or waiting on a check: never in a page slot. */
+const NOT_IN_A_SLOT = [
+  "david_malukas_at_phoenix_raceway.jpg",
+  "phoenix_raceway_2025.jpg",
+  "2012_indy_grand_prix_of_alabama.jpg",
+  "barber_motorsports_park_enterance.jpg",
+  "view_to_the_w_(3545229366).jpg"
+]
+
+const batchAPhotos = () =>
+  BATCH_A_SLUGS.flatMap(slug =>
+    Object.entries(INDYCAR_VENUE_PHOTOS[slug] ?? {}).map(([slot, photo]) => ({
+      slug,
+      slot,
+      photo
+    }))
+  )
+
+describe("batch A photographs", () => {
+  it("give every venue a hero, four an overview, and none a getting-there photo", () => {
+    for (const slug of BATCH_A_SLUGS) {
+      const set = INDYCAR_VENUE_PHOTOS[slug]
+      expect(set?.hero, slug).toBeDefined()
+      expect(set?.["hero-mobile"], slug).toBeDefined()
+      // The phone crop is the same photograph as the hero.
+      expect(set!.hero!.commonsUrl, slug).toBe(set!["hero-mobile"]!.commonsUrl)
+      expect(set?.["getting-there"], slug).toBeUndefined()
+      if (slug === ST_PETERSBURG_SLUG) {
+        expect(set?.overview, slug).toBeUndefined()
+        expect(INDYCAR_OVERVIEW_MOBILE_SRC[slug], slug).toBeUndefined()
+      } else {
+        expect(set?.overview, slug).toBeDefined()
+        expect(INDYCAR_OVERVIEW_MOBILE_SRC[slug], slug).toContain(
+          `/images/circuits/${slug}/indycar-overview-mobile.webp`
+        )
+      }
+    }
+    expect(batchAPhotos()).toHaveLength(14)
+  })
+
+  it("carry the cleared credit, caption and alt text exactly", () => {
+    for (const { slug, slot, photo } of batchAPhotos()) {
+      // The phone crop is the hero's photograph, with the hero's words.
+      const cleared = CLEARED[slug][slot === "hero-mobile" ? "hero" : slot]
+      expect(cleared, `${slug}: ${slot}`).toBeDefined()
+      expect(photo, `${slug}: ${slot}`).toMatchObject(cleared)
+    }
+    for (const slug of BATCH_A_SLUGS) {
+      expect(Object.keys(CLEARED[slug]).sort(), slug).toEqual(
+        Object.keys(INDYCAR_VENUE_PHOTOS[slug] ?? {})
+          .filter(slot => slot !== "hero-mobile")
+          .sort()
+      )
+    }
+  })
+
+  it("date every photograph in its caption, as the old ones must be", () => {
+    for (const { slug, slot, photo } of batchAPhotos()) {
+      expect(photo.caption, `${slug}: ${slot}`).toMatch(/\b20\d\d\b/)
+    }
+    // Arlington's hero is a landmark, and says so in words.
+    const arlington = INDYCAR_VENUE_PHOTOS[ARLINGTON_SLUG]!
+    expect(arlington.hero!.caption).toContain("Not a race photo.")
+    expect(arlington.hero!.alt).toContain("Globe Life Field")
+    // Long Beach's hero is the 2022 race, never the seating photograph.
+    expect(
+      INDYCAR_VENUE_PHOTOS[LONG_BEACH_SLUG]!.hero!.commonsUrl.toLowerCase()
+    ).toContain("grandstand_(52031234230)")
+  })
+
+  it("keep the support, action and entrance photographs out of every slot", () => {
+    const registered = batchAPhotos()
+      .map(({ photo }) => photo.commonsUrl.toLowerCase())
+      .join("\n")
+    for (const file of NOT_IN_A_SLOT) {
+      expect(registered, file).not.toContain(file)
+    }
+  })
+
+  it("host each file once, at the size the registry declares", () => {
+    const seen = new Set<string>()
+    const hashes = new Map<string, string>()
+    for (const { slug, slot, photo } of batchAPhotos()) {
+      const candidates = (photo.srcSet ?? "")
+        .split(", ")
+        .filter(Boolean)
+        .map(item => item.split(" "))
+      // One entry's own files: its main file, and any it offers in a srcSet.
+      const own = new Set([photo.src, ...candidates.map(([file]) => file)])
+      // An overview's phone crop is kept in the mobile map.
+      const mobile =
+        slot === "overview" ? INDYCAR_OVERVIEW_MOBILE_SRC[slug] : undefined
+      if (mobile) own.add(mobile)
+      // The main file is the size the registry declares for the slot. A
+      // srcSet candidate is sized by its descriptor: 1600 or 1800 wide.
+      const byWidth: Record<string, [number, number]> = {
+        "1600w": [1600, 900],
+        "1800w": [1800, 1012]
+      }
+      for (const file of own) {
+        expect(file, `${slug}: ${slot}`).toMatch(/^\/images\//)
+        // No two entries point at the same file.
+        expect(seen.has(file), `used by two entries: ${file}`).toBe(false)
+        seen.add(file)
+        const declared = candidates.find(([name]) => name === file)?.[1]
+        const expected =
+          file === mobile
+            ? ([960, 1200] as [number, number])
+            : file === photo.src || !declared
+              ? ([photo.width, photo.height] as [number, number])
+              : byWidth[declared]
+        expect(webpSize(file), `${slug}: ${slot} ${file}`).toEqual(expected)
+        const hash = createHash("sha256")
+          .update(readFileSync(path.join(process.cwd(), "public", file)))
+          .digest("hex")
+        // The same picture is not stored a second time under another name.
+        expect(hashes.has(hash), `${file} duplicates ${hashes.get(hash)}`).toBe(
+          false
+        )
+        hashes.set(hash, file)
+      }
+      if (slot === "hero") {
+        expect(photo.src, slug).toMatch(/-hero-1800\.webp$/)
+        expect(photo.srcSet, slug).toContain(
+          `${photo.src.replace(/-hero-1800\.webp$/, ".webp")} 1600w`
+        )
+      }
+    }
+    // Five heroes of three files, and four overviews of three.
+    expect(seen.size).toBe(5 * 3 + 4 * 3)
+  })
+
+  it("list every photograph on the credits page, with where it is used", () => {
+    const racePages: Record<string, string> = {
+      [ST_PETERSBURG_SLUG]:
+        "/races/grand-prix-of-st-petersburg-2027-indycar-2027",
+      [PHOENIX_SLUG]: "/races/indycar-at-phoenix-2027-indycar-2027",
+      [ARLINGTON_SLUG]: "/races/grand-prix-of-arlington-2027-indycar-2027",
+      [BARBER_SLUG]: "/races/indy-grand-prix-at-barber-2027-indycar-2027",
+      [LONG_BEACH_SLUG]: "/races/grand-prix-of-long-beach-2027-indycar-2027"
+    }
+    for (const slug of BATCH_A_SLUGS) {
+      const set = INDYCAR_VENUE_PHOTOS[slug]!
+      const race = trackerRow(getBuiltIndyCarVenue(slug)!)
+      expect(racePages[slug], slug).toBe(`/races/${race.raceSlug}`)
+      const onCircuit = `/circuits/${slug}#indycar`
+      for (const slot of ["hero", "overview"] as const) {
+        const photo = set[slot]
+        if (!photo) continue
+        const rows = IMAGE_CREDIT_PHOTOS.filter(
+          entry => entry.commonsUrl === photo.commonsUrl
+        )
+        expect(rows, `${slug}: ${slot}`).toHaveLength(1)
+        const hrefs = rows[0].usedOn.map(use => use.href)
+        expect(hrefs, `${slug}: ${slot}`).toContain(racePages[slug])
+        expect(
+          hrefs.includes(onCircuit),
+          `${slug}: ${slot} on the circuit page`
+        ).toBe(Boolean(set.overview))
+        if (hrefs.includes(onCircuit)) {
+          expect(
+            rows[0].usedOn.find(use => use.href === onCircuit)?.name,
+            slug
+          ).toBe(`IndyCar at ${getBuiltIndyCarVenue(slug)!.name}`)
+        }
+      }
+    }
+  })
+
+  it("name no review code or working path in the photograph registry", () => {
+    const text = readFileSync(
+      path.join(process.cwd(), "data/indycar-venue-photos.ts"),
+      "utf8"
+    )
+    expect(text).not.toMatch(/\b[A-Z]{3}\d{2}\b/)
+    expect(text).not.toMatch(/\/workspace|derivatives|vetting|\breview\b/i)
+    for (const { photo } of batchAPhotos()) {
+      for (const file of [photo.src, ...(photo.srcSet?.split(", ") ?? [])]) {
+        expect(file).not.toMatch(/\b[A-Z]{3}\d{2}\b/)
+      }
+    }
+  })
+})
+
+describe("batch A copy formats", () => {
+  const MONTHS =
+    "January|February|March|April|May|June|July|August|September|October|November|December"
+  const withoutUrls = (text: string) => text.replace(/https?:\/\/\S+/g, "")
+  const texts = () =>
+    BATCH_A_SLUGS.flatMap(slug => [
+      withoutUrls(JSON.stringify(getBuiltIndyCarVenue(slug))),
+      ...Object.values(INDYCAR_VENUE_PHOTOS[slug] ?? {}).flatMap(photo => [
+        photo.caption,
+        photo.alt
+      ])
+    ])
+
+  it("write clock times in the US 12-hour form, never on a 24-hour clock", () => {
+    for (const text of texts()) {
+      // The conversion's own pattern: an HH:MM that is not already AM or PM.
+      expect(text).not.toMatch(
+        /(^|[^\d:/.])((?:[01]\d|2[0-3]):[0-5]\d)(?!\d|[.:]\d)(?!\s?(?:AM|PM))/
+      )
+      // Every time of day carries AM or PM, or runs on into a range whose
+      // end does. A race duration is not a time of day.
+      expect(text).not.toMatch(
+        /(?<![\d:])(\d{1,2}:\d{2})(?![\d.:\-–])(?!\s?(?:AM|PM)\b)/
+      )
+    }
+    // The conversion changed these lines, and they read correctly now.
+    const barber = textOf(getBuiltIndyCarVenue(BARBER_SLUG)!)
+    expect(barber).toContain("warm-up, 9:00 AM. Race, 12:00 PM.")
+    expect(barber).toContain("from 7:00 AM to 7:00 PM")
+    const longBeach = textOf(getBuiltIndyCarVenue(LONG_BEACH_SLUG)!)
+    expect(longBeach).toContain("Race, 2:45 PM–5:00 PM (90 laps).")
+    expect(longBeach).toContain("Reserved lots open at 7:00 AM.")
+  })
+
+  it("write dates month first", () => {
+    for (const text of texts()) {
+      expect(text).not.toMatch(new RegExp(`\\b\\d{1,2} (?:${MONTHS})\\b`))
+      expect(text).not.toMatch(
+        /\b\d{1,2} (?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\b/
+      )
+      expect(text).not.toMatch(
+        /\b(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day \d{1,2} [A-Z][a-z]+\b/
+      )
+      expect(text).not.toMatch(/\bthe \d{1,2}(?:st|nd|rd|th) of\b/i)
+    }
+    const stPete = textOf(getBuiltIndyCarVenue(ST_PETERSBURG_SLUG)!)
+    expect(stPete).toContain("Sunday, March 7, 2027")
+  })
+
+  it("write miles in full", () => {
+    for (const text of texts()) {
+      expect(text).not.toMatch(/\d\s?mi\b/)
     }
   })
 })

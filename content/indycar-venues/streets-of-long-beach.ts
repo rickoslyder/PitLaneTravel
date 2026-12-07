@@ -291,15 +291,15 @@ const RACE_PAGE: IndyCarRacePage = {
           rows: [
             [
               "Friday, April 17, 2026",
-              "Gates 07:30. IMSA practice. IndyCar practice 1, 15:00–16:30. Free autograph session, 17:15–18:15. Concert, 18:30–20:00."
+              "Gates 7:30 AM. IMSA practice. IndyCar practice 1, 3:00 PM–4:30 PM. Free autograph session, 5:15 PM–6:15 PM. Concert, 6:30 PM–8:00 PM."
             ],
             [
               "Saturday, April 18, 2026",
-              "IndyCar practice 2, 10:30–12:00. IMSA race, 13:00–15:00. IndyCar qualifying and Fast Six, 15:30–17:00. Concert, 18:30."
+              "IndyCar practice 2, 10:30 AM–12:00 PM. IMSA race, 1:00 PM–3:00 PM. IndyCar qualifying and Fast Six, 3:30 PM–5:00 PM. Concert, 6:30 PM."
             ],
             [
               "Sunday, April 19, 2026",
-              'IndyCar warm-up, 10:00–10:30. Pre-race from 13:30. "Drivers, start your engines" at 14:40. Race, 14:45–17:00 (90 laps).'
+              'IndyCar warm-up, 10:00 AM–10:30 AM. Pre-race from 1:30 PM. "Drivers, start your engines" at 2:40 PM. Race, 2:45 PM–5:00 PM (90 laps).'
             ]
           ]
         }
@@ -550,13 +550,13 @@ const RACE_PAGE: IndyCarRacePage = {
           ),
           tip(
             "Check the gate times.",
-            "In 2026 the booths and gates opened at 07:30. The 2027 times: Not listed yet.",
+            "In 2026 the booths and gates opened at 7:30 AM. The 2027 times: Not listed yet.",
             FAN_GUIDE_2026_LABEL,
             FAN_GUIDE_2026
           ),
           tip(
             "Use the free extras.",
-            "In 2026 these were the free concerts (Friday and Saturday at 18:30, with that day's race ticket), the AAA Travel Lifestyle Expo, Bistro Row and the Food Truck Experience.",
+            "In 2026 these were the free concerts (Friday and Saturday at 6:30 PM, with that day's race ticket), the AAA Travel Lifestyle Expo, Bistro Row and the Food Truck Experience.",
             FAN_GUIDE_2026_LABEL,
             FAN_GUIDE_2026
           ),
@@ -821,7 +821,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           title: "Entries",
           items: [
             "The 2027 map shows four entries: Red (the Pike), Yellow (Pine Avenue), Green (Long Beach Boulevard, where the ticket office is) and Blue (Shoreline Drive).",
-            "In 2026 the ticket entries were Aquarium Way, Promenade and Ocean, Long Beach Boulevard, Shoreline Drive and Alamitos, and Marina. Booths and gates opened at 07:30.",
+            "In 2026 the ticket entries were Aquarium Way, Promenade and Ocean, Long Beach Boulevard, Shoreline Drive and Alamitos, and Marina. Booths and gates opened at 7:30 AM.",
             "Tickets are e-tickets, with a print-at-home option. You can ask for hard-stock tickets by phone."
           ]
         }

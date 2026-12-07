@@ -6,6 +6,11 @@ import {
   type IndyCarVenue
 } from "@/content/indycar-venues"
 import { INDYCAR_2027_TRACKER } from "@/data/guides/indycar-2027-ticket-tracker"
+import {
+  INDYCAR_OVERVIEW_MOBILE_SRC,
+  INDYCAR_VENUE_PHOTOS
+} from "@/data/indycar-venue-photos"
+import { RaceHero } from "@/components/races/hero/RaceHero"
 import type { RaceWithDetails } from "@/types/race"
 import { indyCarHeroModel } from "./indycar-hero-model"
 import { IndyCarCircuitBlock } from "./indycar-circuit-block"
@@ -19,9 +24,10 @@ vi.mock("next/navigation", () => ({
 
 /**
  * Batch A on the venue template: St. Petersburg, Phoenix, Arlington, Barber
- * and Long Beach. None has a cleared photograph or a drawn map yet, and no
- * 2027 session time is published, so these pages show the template's held
- * places and pending states more than its finished ones.
+ * and Long Beach. Each has a cleared hero photograph and all but St.
+ * Petersburg an overview; none has a getting-there photograph or a drawn map
+ * yet, and no 2027 session time is published, so these pages show the
+ * template's held places and pending states beside their finished ones.
  */
 
 const SLUGS = [
@@ -44,6 +50,7 @@ const visible = (html: string) =>
     .replace(/<svg[\s\S]*?<\/svg>/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&#x27;/g, "'")
+    .replace(/&amp;/g, "&")
     .replace(/\s+/g, " ")
     .trim()
 
@@ -51,6 +58,7 @@ const venues = SLUGS.map(slug => getBuiltIndyCarVenue(slug)!)
 const slugOf = (venue: IndyCarVenue) =>
   INDYCAR_2027_TRACKER.find(row => row.circuitSlug === venue.slug)!.raceSlug
 const pages = venues.map(venue => page(venue, slugOf(venue)))
+const photos = (venue: IndyCarVenue) => INDYCAR_VENUE_PHOTOS[venue.slug]!
 
 describe("batch A venue race pages", () => {
   it("are built on the template, with every part and the anchor nav", () => {
@@ -106,23 +114,64 @@ describe("batch A venue race pages", () => {
     }
   })
 
-  it("hold a photograph's place and a map's place, and wire no photo", () => {
+  it("show only the cleared photographs, and hold the places of the rest", () => {
     for (const [index, venue] of venues.entries()) {
       const html = pages[index]
-      expect(html, venue.slug).not.toContain("<img")
-      expect(html.match(/data-indycar-slot="photo"/g), venue.slug).toHaveLength(
-        2
+      const set = photos(venue)
+      // No batch A venue has a getting-there photograph yet.
+      expect(set["getting-there"], venue.slug).toBeUndefined()
+      const travel = html.slice(
+        html.indexOf('id="indycar-race-getting-there"'),
+        html.indexOf('id="indycar-race-weekend"')
       )
+      expect(
+        travel.match(/data-indycar-slot="photo"/g),
+        venue.slug
+      ).toHaveLength(1)
+      expect(travel, venue.slug).not.toContain("data-indycar-photo=")
+      // St. Petersburg has no overview; the other four show theirs.
+      if (set.overview) {
+        expect(html, venue.slug).toContain(`src="${set.overview.src}"`)
+        expect(html, venue.slug).toContain(
+          INDYCAR_OVERVIEW_MOBILE_SRC[venue.slug]
+        )
+        expect(
+          html.match(/data-indycar-slot="photo"/g),
+          venue.slug
+        ).toHaveLength(1)
+      } else {
+        expect(venue.slug).toBe("streets-of-st-petersburg")
+        expect(html, venue.slug).not.toContain("<img")
+        expect(
+          html.match(/data-indycar-slot="photo"/g),
+          venue.slug
+        ).toHaveLength(2)
+        expect(visible(html), venue.slug).toContain("Photo coming soon")
+      }
+      // No batch A map is drawn yet.
       const maps = venue.template!.seating ? 3 : 2
       expect(html.match(/data-indycar-slot="map"/g), venue.slug).toHaveLength(
         maps
       )
-      expect(visible(html), venue.slug).toContain("Photo coming soon")
       expect(visible(html), venue.slug).toContain("Track map being drawn")
       expect(visible(html), venue.slug).toContain(
         "Getting-there map being drawn"
       )
       expect(html, venue.slug).not.toContain("OpenStreetMap contributors")
+      // Each photograph on the page is credited under its caption.
+      const credits = html.slice(html.indexOf('data-indycar-credits=""'))
+      for (const photo of new Set(Object.values(set))) {
+        expect(visible(credits), `${venue.slug}: ${photo.caption}`).toContain(
+          photo.caption
+        )
+        // A credit links its three parts, so the links' edges are closed up.
+        expect(
+          visible(credits).replace(/\s+([,.])/g, "$1"),
+          venue.slug
+        ).toContain(
+          `Photo: ${photo.author}, ${photo.licence} (cropped), via Wikimedia Commons`
+        )
+      }
     }
   })
 
@@ -300,7 +349,7 @@ describe("batch A hero and circuit block", () => {
       circuit: { name: venue.name, location: "" }
     }) as unknown as RaceWithDetails
 
-  it("gives each race the venue hero, with its round, type and no photograph", () => {
+  it("gives each race the venue hero, with its round, its type and its photograph", () => {
     const types: Record<string, string | null> = {
       "streets-of-st-petersburg": "street",
       "phoenix-raceway": "oval",
@@ -311,6 +360,7 @@ describe("batch A hero and circuit block", () => {
     for (const venue of venues) {
       const hero = indyCarHeroModel(row(venue))
       const template = venue.template!
+      const set = photos(venue)
       expect(hero, venue.slug).toMatchObject({
         title: venue.racePage!.title,
         eyebrow: `IndyCar · Round ${row(venue).round} of 18`,
@@ -318,25 +368,44 @@ describe("batch A hero and circuit block", () => {
         dateText: template.heroDateText,
         placeText: template.placeText,
         circuitType: types[venue.slug],
-        photo: null,
-        mobilePhoto: null
+        photo: set.hero,
+        mobilePhoto: set["hero-mobile"]
       })
+      const html = renderToStaticMarkup(
+        createElement(RaceHero, {
+          race: row(venue),
+          onTabChange: () => undefined,
+          ticketListings: "listed",
+          venue: hero
+        })
+      )
+      expect(html.match(/<h1/g), venue.slug).toHaveLength(1)
+      expect(html, venue.slug).toContain(set.hero!.src)
+      expect(html, venue.slug).toContain(set["hero-mobile"]!.src)
+      expect(html, venue.slug).toContain(`alt="${set.hero!.alt}"`)
+      expect(visible(html), venue.slug).toContain(set.hero!.caption)
+      expect(html, venue.slug).toContain("data-race-credit-top")
+      expect(html, venue.slug).toContain("data-race-ticket-chip")
+      expect(html, venue.slug).not.toContain("data-race-hero-fallback")
     }
   })
 
-  it("still renders the IndyCar block on each circuit page, without a photo", () => {
+  it("shows the hero and overview on each circuit page, or nothing without them", () => {
     for (const venue of venues) {
       const block = renderToStaticMarkup(
         createElement(IndyCarCircuitBlock, { venue })
       )
       expect(block, venue.slug).toContain(`IndyCar at ${venue.name}`)
-      expect(block, venue.slug).not.toContain("<img")
-      // The fan reports sit on the race page, one block per venue.
-      const race = pages[SLUGS.indexOf(venue.slug as (typeof SLUGS)[number])]
-      expect(race.match(/data-indycar-fan-reports/g), venue.slug).toHaveLength(
-        1
-      )
-      expect(visible(race), venue.slug).toContain("Based on reports from")
+      const set = photos(venue)
+      if (set.overview) {
+        expect(block.match(/data-indycar-photo=/g), venue.slug).toHaveLength(2)
+        expect(block, venue.slug).toContain(set.overview.src)
+        // The getting-there photograph's place is still held.
+        expect(block, venue.slug).toContain('data-indycar-slot="photo"')
+      } else {
+        expect(block, venue.slug).not.toContain("<img")
+        expect(block, venue.slug).not.toContain("data-indycar-photo=")
+      }
       expect(visible(block), venue.slug).not.toMatch(/\bundefined\b|\bNaN\b/)
     }
   })

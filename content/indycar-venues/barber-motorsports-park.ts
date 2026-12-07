@@ -221,7 +221,7 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             date: "2027-04-01",
             dateText: "Thursday, April 1",
-            items: [{ text: "Camping opens at 15:00 local time." }]
+            items: [{ text: "Camping opens at 3:00 PM local time." }]
           },
           {
             date: "2027-04-02",
@@ -248,14 +248,14 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         list: {
           items: [
-            { lead: "Friday, March 27, 2026:", text: "practice, 14:30." },
+            { lead: "Friday, March 27, 2026:", text: "practice, 2:30 PM." },
             {
               lead: "Saturday, March 28, 2026:",
-              text: "practice, 10:00. Qualifying, 13:30."
+              text: "practice, 10:00 AM. Qualifying, 1:30 PM."
             },
             {
               lead: "Sunday, March 29, 2026:",
-              text: "warm-up, 09:00. Race, 12:00."
+              text: "warm-up, 9:00 AM. Race, 12:00 PM."
             }
           ]
         }
@@ -274,7 +274,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "Buy from the organiser through the official site. Tickets went on sale on Tuesday, November 10, 2026, at 10:00 local time."
+          "Buy from the organiser through the official site. Tickets went on sale on Tuesday, November 10, 2026, at 10:00 AM local time."
         ]
       },
       {
@@ -299,7 +299,7 @@ const RACE_PAGE: IndyCarRacePage = {
             },
             {
               lead: "Camping:",
-              text: "Thursday, April 1, 15:00 to Monday, April 5, 10:00 local time. Tents and RVs go in Upper Lot D. RVs can also pick their own spot on Hilltop and at Turn 14. Camping prices: Not listed yet."
+              text: "Thursday, April 1, 3:00 PM to Monday, April 5, 10:00 AM local time. Tents and RVs go in Upper Lot D. RVs can also pick their own spot on Hilltop and at Turn 14. Camping prices: Not listed yet."
             }
           ]
         }
@@ -401,7 +401,7 @@ const RACE_PAGE: IndyCarRacePage = {
           ),
           tip(
             "Park off site on Sunday for free.",
-            "The Shops of Grand River in Leeds has free parking, with frequent shuttles from 07:00 to 19:00.",
+            "The Shops of Grand River in Leeds has free parking, with frequent shuttles from 7:00 AM to 7:00 PM.",
             PARKING_LABEL,
             PARKING
           ),
@@ -494,7 +494,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "Can I camp?",
       answer:
-        "Yes. Camping runs from 15:00 on Thursday, April 1 to 10:00 on Monday, April 5, 2027."
+        "Yes. Camping runs from 3:00 PM on Thursday, April 1 to 10:00 AM on Monday, April 5, 2027."
     },
     {
       question: "Is there a discount for military or first responders?",
@@ -621,7 +621,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             "Each ticket order includes one free on-site parking pass.",
             {
               lead: "Free off-site Sunday parking",
-              text: "at The Shops of Grand River in Leeds, with frequent shuttles from 07:00 to 19:00."
+              text: "at The Shops of Grand River in Leeds, with frequent shuttles from 7:00 AM to 7:00 PM."
             },
             { lead: "Rideshare drop-off", text: "is near Lot E." },
             {
@@ -718,7 +718,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     {
       question: "Is there a shuttle?",
       answer:
-        "On Sunday, free shuttles run from The Shops of Grand River in Leeds, from 07:00 to 19:00. Free trams run inside the park."
+        "On Sunday, free shuttles run from The Shops of Grand River in Leeds, from 7:00 AM to 7:00 PM. Free trams run inside the park."
     },
     {
       question: "How long is the track?",

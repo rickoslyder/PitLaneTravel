@@ -301,7 +301,7 @@ const RACE_PAGE: IndyCarRacePage = {
         list: {
           items: [
             "A 5K run on the track, Thursday, February 26, 2026.",
-            "A free INDYCAR Party in the Park, Thursday, February 26, 2026, 16:00–19:00 local time, in North Straub Park."
+            "A free INDYCAR Party in the Park, Thursday, February 26, 2026, 4:00 PM–7:00 PM local time, in North Straub Park."
           ]
         }
       },
@@ -779,7 +779,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         list: {
           title: "Parking",
           items: [
-            "Tropicana Field lots 6 and 7: US$30 a day in 2026, cashless, with a free shuttle. The 2026 shuttle ran 06:30–19:00 on Friday and 06:30–21:00 on Saturday. Sunday hours: Not listed yet.",
+            "Tropicana Field lots 6 and 7: US$30 a day in 2026, cashless, with a free shuttle. The 2026 shuttle ran 6:30 AM–7:00 PM on Friday and 6:30 AM–9:00 PM on Saturday. Sunday hours: Not listed yet.",
             "City garages: US$25 a day in 2026, including the Central Garage at 1398 1st Avenue N.",
             "Motorcycle parking: US$10 in 2026.",
             "Accessible parking: the USF garage for Gate 5, and the SouthCore garage for Gate 1."
