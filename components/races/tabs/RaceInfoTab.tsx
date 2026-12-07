@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { Fragment } from "react"
 import { RaceWithDetails } from "@/types/race"
 import { SelectRaceHistory } from "@/db/schema/race-history-schema"
 import {
@@ -21,6 +22,9 @@ import {
   type RaceInfoFillSection
 } from "@/lib/race-info-fill"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { WhatFansSay } from "@/components/races/what-fans-say/what-fans-say"
+import { OfficialAccessNote } from "@/components/races/what-fans-say/official-access-note"
+import { officialAccessNoteForRaceSlug } from "@/content/race-official-access-notes"
 import "@/styles/prose.css"
 
 interface RaceInfoTabProps {
@@ -278,6 +282,7 @@ export function RaceInfoTab({
   )
     .map(fillById)
     .filter((section): section is RaceInfoFillSection => Boolean(section))
+  const officialAccessNote = officialAccessNoteForRaceSlug(race.slug)
 
   return (
     <div
@@ -348,8 +353,14 @@ export function RaceInfoTab({
         {later.length > 0 ? (
           <div className="not-prose -mx-4 mt-8 space-y-8 px-4 sm:mx-0 sm:px-0">
             {later.map(section => (
-              <InfoFillSection key={section.id} section={section} />
+              <Fragment key={section.id}>
+                <InfoFillSection section={section} />
+                {section.id === "getting-there" && officialAccessNote ? (
+                  <OfficialAccessNote paragraphs={officialAccessNote} />
+                ) : null}
+              </Fragment>
             ))}
+            <WhatFansSay slug={race.slug} />
           </div>
         ) : null}
       </div>
