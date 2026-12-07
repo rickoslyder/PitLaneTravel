@@ -139,7 +139,7 @@ describe("WEC Launch Week and Baku 2027 guides", () => {
       expect(guide.updatedAt).toBe("2026-11-28")
       expect(guide.author).toBe("PitLane Travel")
       expect(guide.body).toContain(
-        "**Last checked: Saturday 28 November 2026.**"
+        "**Last checked: Saturday, November 28, 2026.**"
       )
       for (const marker of PRIVATE_MARKERS) {
         expect(guide.body).not.toContain(marker)
@@ -147,8 +147,8 @@ describe("WEC Launch Week and Baku 2027 guides", () => {
       expect(guide.body).not.toContain("```")
     }
 
-    expect(wec!.body.match(/Not shown \(8 Nov\)/g)).toHaveLength(11)
-    expect(wec!.body).toContain("**¥9,000 (25% off), 10–16 Nov**")
+    expect(wec!.body.match(/Not shown \(Nov 8\)/g)).toHaveLength(11)
+    expect(wec!.body).toContain("**¥9,000 (25% off), Nov 10–16**")
     expect(wec!.body).toContain("June early-bird from-price")
     expect(baku!.body).not.toMatch(/early[- ]bird/i)
     expect(baku!.body).toContain(

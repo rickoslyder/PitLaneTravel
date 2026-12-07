@@ -127,6 +127,35 @@ describe("formatDayFirstDatesInText", () => {
     )
   })
 
+  it("moves weekday-to-weekday 'to' ranges to month-first", () => {
+    expect(formatDayFirstDatesInText("Fri 24 to Sun 26 Sep 2027")).toBe(
+      "Fri, Sep 24 to Sun, Sep 26, 2027"
+    )
+    expect(
+      formatDayFirstDatesInText(
+        "from Friday 4 June to midday on Monday 14 June 2027"
+      )
+    ).toBe("from Friday, June 4 to midday on Monday, June 14, 2027")
+    expect(
+      formatDayFirstDatesInText(
+        "open from Thursday 8 July to Monday 12 July 2027"
+      )
+    ).toBe("open from Thursday, July 8 to Monday, July 12, 2027")
+  })
+
+  it("handles weekday-to-weekday ranges without a year, and leaves month-first ones", () => {
+    expect(formatDayFirstDatesInText("Fri 24 to Sun 26 Sep")).toBe(
+      "Fri, Sep 24 to Sun, Sep 26"
+    )
+    expect(
+      formatDayFirstDatesInText(
+        "the areas are open from Friday, June 4 to midday on Monday, June 14, 2027"
+      )
+    ).toBe(
+      "the areas are open from Friday, June 4 to midday on Monday, June 14, 2027"
+    )
+  })
+
   it("leaves month-first dates unchanged", () => {
     expect(formatDayFirstDatesInText("March 14, 2026")).toBe("March 14, 2026")
     expect(formatDayFirstDatesInText("Nov 28")).toBe("Nov 28")

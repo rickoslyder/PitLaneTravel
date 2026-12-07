@@ -122,38 +122,38 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
     expect(guide!.body).not.toContain("General admission | AED 745")
     expect(guide!.body).not.toContain("AED 745")
     expect(guide!.body).toContain(
-      "| Promoter [5] | Grandstands | AED 1,895 | Listed 31 October 2026; re-check 2027 before you buy |"
+      "| Promoter [5] | Grandstands | AED 1,895 | Listed October 31, 2026; re-check 2027 before you buy |"
     )
     expect(guide!.body).toContain(
       "| Promoter [5] | South Grandstand | AED 2,095 | Was on sale |"
     )
     expect(guide!.body).toContain(
-      "| Promoter [5] | Premium | AED 2,995 | Listed 31 October 2026; re-check 2027 before you buy |"
+      "| Promoter [5] | Premium | AED 2,995 | Listed October 31, 2026; re-check 2027 before you buy |"
     )
     expect(guide!.body).toContain(
-      "| Promoter [5] | Premium hospitality | AED 7,995 | Listed 31 October 2026; re-check 2027 before you buy |"
+      "| Promoter [5] | Premium hospitality | AED 7,995 | Listed October 31, 2026; re-check 2027 before you buy |"
     )
     expect(guide!.body).toContain(
-      "| Promoter [5] | Upgrades and concerts | AED 295 | Listed 31 October 2026; re-check 2027 before you buy |"
+      "| Promoter [5] | Upgrades and concerts | AED 295 | Listed October 31, 2026; re-check 2027 before you buy |"
     )
     expect(guide!.body).not.toContain("AED 9,795")
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | West Grandstand | — | Sold out (checked 16 November 2026) |"
+      "| F1 Tickets [8] | West Grandstand | — | Sold out (checked November 16, 2026) |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | Abu Dhabi Hill | — | Sold out (checked 16 November 2026) |"
+      "| F1 Tickets [8] | Abu Dhabi Hill | — | Sold out (checked November 16, 2026) |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | North Straight Grandstand | — | Sold out (checked 16 November 2026) |"
+      "| F1 Tickets [8] | North Straight Grandstand | — | Sold out (checked November 16, 2026) |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | West Straight Grandstand | — | Sold out (checked 16 November 2026) |"
+      "| F1 Tickets [8] | West Straight Grandstand | — | Sold out (checked November 16, 2026) |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | Sunset Lounge | — | Was still listed (checked 16 November 2026) |"
+      "| F1 Tickets [8] | Sunset Lounge | — | Was still listed (checked November 16, 2026) |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | Shams Suite | — | Was still listed (checked 16 November 2026) |"
+      "| F1 Tickets [8] | Shams Suite | — | Was still listed (checked November 16, 2026) |"
     )
     expect(guide!.body).not.toContain("No longer listed")
     expect(guide!.body).toContain(
