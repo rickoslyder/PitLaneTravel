@@ -14,7 +14,7 @@
         "name": "Monterey Regional",
         "code": "MRY",
         "distance": null,
-        "note": "7 miles (11 km) from the track. Hire a car, or take a taxi or rideshare.",
+        "note": "11 km (7 mi) from the track. Hire a car, or take a taxi or rideshare.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       },
@@ -22,7 +22,7 @@
         "name": "San Jose Mineta International",
         "code": "SJC",
         "distance": null,
-        "note": "75 miles (121 km) from the track, by hire car.",
+        "note": "121 km (75 mi) from the track, by hire car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       },
@@ -30,7 +30,7 @@
         "name": "Oakland International",
         "code": "OAK",
         "distance": null,
-        "note": "106 miles (171 km) from the track, by hire car.",
+        "note": "171 km (106 mi) from the track, by hire car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       },
@@ -38,7 +38,7 @@
         "name": "San Francisco International",
         "code": "SFO",
         "distance": null,
-        "note": "107 miles (172 km) from the track, by hire car.",
+        "note": "172 km (107 mi) from the track, by hire car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       }
@@ -72,19 +72,19 @@
           "items": [
             {
               "label": "Monterey Regional (MRY)",
-              "text": "7 miles (11 km) from the track. Hire a car, or take a taxi or rideshare."
+              "text": "11 km (7 mi) from the track. Hire a car, or take a taxi or rideshare."
             },
             {
               "label": "San Jose Mineta International (SJC)",
-              "text": "75 miles (121 km) from the track, by hire car."
+              "text": "121 km (75 mi) from the track, by hire car."
             },
             {
               "label": "Oakland International (OAK)",
-              "text": "106 miles (171 km) from the track, by hire car."
+              "text": "171 km (106 mi) from the track, by hire car."
             },
             {
               "label": "San Francisco International (SFO)",
-              "text": "107 miles (172 km) from the track, by hire car."
+              "text": "172 km (107 mi) from the track, by hire car."
             }
           ],
           "body": null,
@@ -143,7 +143,7 @@
               "text": "Use the event-day address (S Boundary Rd), not the main Salinas address."
             },
             {
-              "text": "Leave plenty of time from the Bay Area airports. They're all over 75 miles away."
+              "text": "Leave plenty of time from the Bay Area airports. They're all over 121 km (75 mi) away."
             }
           ],
           "body": null

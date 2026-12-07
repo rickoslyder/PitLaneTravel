@@ -10,7 +10,7 @@
         "name": "Groningen Airport Eelde",
         "code": "GRQ",
         "distance": null,
-        "note": "by taxi or hire car.",
+        "note": "By taxi or hire car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       },
@@ -53,7 +53,7 @@
           "items": [
             {
               "label": "Groningen Airport Eelde (GRQ)",
-              "text": "by taxi or hire car."
+              "text": "By taxi or hire car."
             },
             {
               "label": "Amsterdam Schiphol (AMS)",
