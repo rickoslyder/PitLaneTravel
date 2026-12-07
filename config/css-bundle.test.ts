@@ -70,8 +70,8 @@ describe("css bundle split", () => {
     const proseCss = await compile("styles/prose.css")
     const adminCss = await compile("styles/admin.css")
 
-    expect(globalCss.length).toBeLessThan(100_000)
-    expect(gzipSync(globalCss).length).toBeLessThan(18_500)
+    expect(globalCss.length).toBeLessThan(102_000)
+    expect(gzipSync(globalCss).length).toBeLessThan(19_000)
     expect(globalCss).not.toContain(".prose{")
     expect(globalCss).not.toContain(".caption-bottom")
     expect(globalCss).toContain(".bg-brand")

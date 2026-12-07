@@ -53,16 +53,16 @@ describe("formatDisplayDates", () => {
 
 describe("formatTravelDistance", () => {
   it("adds miles after a kilometre figure", () => {
-    expect(formatTravelDistance("29 km")).toBe("29 km (18 mi)")
+    expect(formatTravelDistance("29 km")).toBe("29 km (18 miles)")
     expect(formatTravelDistance("about 29 km", "long")).toBe(
       "about 29 km (18 miles)"
     )
   })
 
   it("formats map tags with a middle dot instead of brackets", () => {
-    expect(formatTravelMapDistance("29 km")).toBe("29 km · 18 mi")
+    expect(formatTravelMapDistance("29 km")).toBe("29 km · 18 miles")
     expect(formatTravelMapDistance("about 15–20 km")).toBe(
-      "about 15–20 km · 9–12 mi"
+      "about 15–20 km · 9–12 miles"
     )
   })
 })

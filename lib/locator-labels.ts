@@ -561,7 +561,7 @@ function isWide(lines: readonly string[]): boolean {
 }
 
 /**
- * "NGO · about 77 km (48 mi)", or "LEJ · Leipzig about 150 km (93 mi)" once an
+ * "NGO · about 77 km (48 miles)", or "LEJ · Leipzig about 150 km (93 miles)" once an
  * airport and its city share a label, followed by narrower settings of the
  * same words.
  */

@@ -1,5 +1,5 @@
 import type { SelectCircuitLocation } from "@/db/schema"
-import { formatDistanceKm } from "@/lib/format-distance"
+import { formatDistanceKm, withMiles } from "@/lib/format-distance"
 
 const PLACEHOLDER_TRANSFER_TIME = /^\s*\d+\s*hour(\(s\))?s?\s*$/i
 
@@ -71,9 +71,11 @@ export function displayDistanceKm(
   if (typeof value === "string") {
     const trimmed = value.trim()
     if (!trimmed) return null
-    // Official phrases such as "about 15–20 km" are already display-ready.
+    // Official phrases such as "about 15–20 km" are worded already; route them
+    // through the shared formatter so they still gain miles and follow the same
+    // rounding and unit rules.
     if (/\bkm\b/i.test(trimmed) && !/^\d+(\.\d+)?$/.test(trimmed)) {
-      return trimmed
+      return withMiles(trimmed)
     }
   }
   const numeric = typeof value === "number" ? value : Number(value)

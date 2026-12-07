@@ -53,8 +53,10 @@ describe("displayDistanceKm", () => {
     expect(displayDistanceKm("not a number")).toBeNull()
   })
 
-  it("keeps official distance phrases that are not a single figure", () => {
-    expect(displayDistanceKm("about 15–20 km")).toBe("about 15–20 km")
+  it("routes official distance phrases through the shared formatter", () => {
+    expect(displayDistanceKm("about 15–20 km")).toBe(
+      "about 15–20 km (9–12 miles)"
+    )
   })
 
   it("prefixes map-measured rows with about at their current and later values", () => {
@@ -75,7 +77,7 @@ describe("displayDistanceKm", () => {
       "about 10 km (6 miles)"
     )
     expect(displayDistanceKm("5", { airportCode: "LAS" })).toBe(
-      "5 km (3 miles)"
+      "5 km (3.1 miles)"
     )
   })
 
@@ -85,7 +87,7 @@ describe("displayDistanceKm", () => {
         id: "94e49294-45be-44b5-b31b-d27026c8a628",
         airportCode: "LAS"
       })
-    ).toBe("5 km (3 miles)")
+    ).toBe("5 km (3.1 miles)")
     expect(displayDistanceKm(29, { id: "not-a-listed-row" })).toBe(
       "29 km (18 miles)"
     )
@@ -173,7 +175,7 @@ describe("airportsForCircuit", () => {
     expect(istanbul[0].distanceFromCircuit).toBe("about 15–20 km")
     expect(istanbul[0].transferTime).toBeNull()
     expect(displayDistanceKm(istanbul[0].distanceFromCircuit)).toBe(
-      "about 15–20 km"
+      "about 15–20 km (9–12 miles)"
     )
     expect(curatedAirportMeta("Istanbul Park", "SAW")?.distanceLabel).toBe(
       "about 15–20 km"

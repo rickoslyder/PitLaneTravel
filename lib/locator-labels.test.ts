@@ -307,7 +307,7 @@ describe("placeLocatorLabels", () => {
 
   it("keeps the DRS distance label off the Sachsenring pin", () => {
     const placed = placeLocatorLabels(
-      [pin("Sachsenring", 100, 80), pin("DRS · 95 km (59 mi)", 118, 78)],
+      [pin("Sachsenring", 100, 80), pin("DRS · 95 km (59 miles)", 118, 78)],
       options
     )
     expect(placed.every(label => label.fits)).toBe(true)
@@ -358,9 +358,9 @@ describe("airport and city labels", () => {
         code: "LEJ",
         name: "Leipzig/Halle Airport",
         city: "Leipzig",
-        distance: "150 km (93 mi)"
+        distance: "150 km (93 miles)"
       })[0]
-    ).toEqual(["LEJ · Leipzig 150 km (93 mi)"])
+    ).toEqual(["LEJ · Leipzig 150 km (93 miles)"])
   })
 
   it("merges Leipzig and Prague with their airports on the Sachsenring map", () => {
