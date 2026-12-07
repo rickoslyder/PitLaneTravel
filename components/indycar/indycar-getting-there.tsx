@@ -21,12 +21,12 @@ export const STREET_CIRCUIT_NOTE =
   "This is a street circuit: the race runs on public roads, which close to traffic for it. Check the organiser's road closures before you travel."
 
 function cardItem(item: IndyCarListItem) {
-  return typeof item === "string"
-    ? { text: item }
-    : {
-        label: item.lead.replace(/:$/, ""),
-        text: indyCarPlainText(item.text)
-      }
+  if (typeof item === "string") return { text: item }
+  if (Array.isArray(item)) return { text: indyCarPlainText(item) }
+  return {
+    label: item.lead.replace(/:$/, ""),
+    text: indyCarPlainText(item.text)
+  }
 }
 
 /**

@@ -4,6 +4,8 @@
  * Captions describe only what the picture shows and carry its year.
  */
 
+import { creditNotesCrop } from "@/lib/race-series-image"
+
 export type IndyCarPhotoImage = {
   alt: string
   caption: string
@@ -37,6 +39,18 @@ const CC_BY_SA_2 = {
   licence: "CC BY-SA 2.0",
   licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
 }
+const CC_BY_SA_2_5 = {
+  licence: "CC BY-SA 2.5",
+  licenceUrl: "https://creativecommons.org/licenses/by-sa/2.5/"
+}
+const CC_BY_4 = {
+  licence: "CC BY 4.0",
+  licenceUrl: "https://creativecommons.org/licenses/by/4.0/"
+}
+const CC0 = {
+  licence: "CC0",
+  licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
+}
 const CC_BY_SA_3 = {
   licence: "CC BY-SA 3.0",
   licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
@@ -48,11 +62,74 @@ const CC_BY_3 = {
 
 const IMS = "/images/circuits/indianapolis-motor-speedway"
 const BCN = "/images/circuits/circuit-de-barcelona-catalunya"
+const CARDS = "/images/race-cards"
+const ROAD_COURSE = "/images/circuits/indianapolis-motor-speedway-road-course"
+const DETROIT = "/images/circuits/streets-of-detroit"
+const ROAD_AMERICA = "/images/circuits/road-america"
+const MARKHAM = "/images/circuits/streets-of-markham"
 const KANSAS = "/images/circuits/kansas-speedway"
 const GATEWAY = "/images/circuits/world-wide-technology-raceway-gateway"
 const MILWAUKEE = "/images/circuits/milwaukee-mile"
 const LAGUNA_SECA = "/images/circuits/weathertech-raceway-laguna-seca"
-const CARDS = "/images/race-cards"
+
+const BARCELONA_PIT_STRAIGHT = {
+  ...CC_BY_SA_2,
+  author: "United Autosports",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:2022_4_Hours_of_Barcelona_-_Main_Stand.jpg",
+  alt: "Racing cars on the pit straight at Circuit de Barcelona-Catalunya, with a grandstand, the timing tower and hills in the distance (2022).",
+  caption:
+    "Racing cars on the pit straight at Circuit de Barcelona-Catalunya, with a grandstand, the timing tower and hills in the distance (2022)."
+}
+
+/** The field heading into the first corner as the 2026 road-course race starts. */
+const ROAD_COURSE_TURN_1_START = {
+  ...CC_BY_SA_4,
+  author: "Michael Barera",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:2026_Sonsio_Grand_Prix_10_(start).jpg",
+  alt: "The field heads into the first corner at the start of the 2026 Sonsio Grand Prix at Indianapolis Motor Speedway, with grandstands and a video board behind.",
+  caption:
+    "The field into turn 1 at the 2026 Sonsio Grand Prix, Indianapolis Motor Speedway."
+}
+
+/** The Detroit skyline from the riverfront: a city view, not the circuit. */
+const DETROIT_SKYLINE = {
+  ...CC0,
+  author: "TheWxResearcher",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Detroit_Skyline_Panorama_from_Riverwalk_2026-04-28_1251.jpg",
+  alt: "The Detroit skyline and Renaissance Center beyond grass and the riverfront on a bright spring day (2026).",
+  caption:
+    "Downtown Detroit and the Renaissance Center from the riverfront, 2026."
+}
+
+/** The hill at Road America under the sign bridge, in autumn. */
+const ROAD_AMERICA_HILL = {
+  ...CC_BY_SA_2_5,
+  author: "Royalbroil",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:RoadAmericaTurn5Fall2007.jpg",
+  alt: "Cars on the hill at Road America in autumn, with a sign bridge over the track and trees in fall colour (2007).",
+  caption: "The hill section at Road America in autumn, 2007."
+}
+
+const MID_OHIO_TOWER = {
+  ...CC_BY_SA_2,
+  author: "redlegsfan21",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Mid-Ohio_Sports_Car_Course_(16168219601).jpg",
+  alt: "The timing tower and the main straight at Mid-Ohio Sports Car Course during the 2012 IndyCar weekend.",
+  caption: "The tower and straight at Mid-Ohio Sports Car Course, 2012."
+}
+
+const MARKHAM_AERIAL = {
+  ...CC_BY_4,
+  author: "Canmenwalker",
+  commonsUrl: "https://commons.wikimedia.org/wiki/File:Downtown_Markham_2025.jpg",
+  alt: "Downtown Markham from the air, with towers, a motorway interchange and parkland (September 2025).",
+  caption: "Downtown Markham from the air, 2025."
+}
 
 /** The hero and its phone crop share one photograph. */
 const KANSAS_FRONT_STRETCH = {
@@ -97,16 +174,6 @@ const LAGUNA_SECA_CORKSCREW = {
     "https://commons.wikimedia.org/wiki/File:Laguna_Seca's_Corkscrew_-_2014_(2).jpg",
   alt: "The Corkscrew at WeatherTech Raceway Laguna Seca seen from above, with golden hills beyond (2014).",
   caption: "The Corkscrew at Laguna Seca, 2014."
-}
-
-const BARCELONA_PIT_STRAIGHT = {
-  ...CC_BY_SA_2,
-  author: "United Autosports",
-  commonsUrl:
-    "https://commons.wikimedia.org/wiki/File:2022_4_Hours_of_Barcelona_-_Main_Stand.jpg",
-  alt: "Racing cars on the pit straight at Circuit de Barcelona-Catalunya, with a grandstand, the timing tower and hills in the distance (2022).",
-  caption:
-    "Racing cars on the pit straight at Circuit de Barcelona-Catalunya, with a grandstand, the timing tower and hills in the distance (2022)."
 }
 
 export const INDYCAR_VENUE_PHOTOS: Readonly<
@@ -176,6 +243,131 @@ export const INDYCAR_VENUE_PHOTOS: Readonly<
         "Aerial view of the first corners at Circuit de Barcelona-Catalunya, with the hills beyond (2023).",
       src: `${BCN}/indycar-overview-1800.webp`,
       srcSet: `${BCN}/indycar-overview-1600.webp 1600w, ${BCN}/indycar-overview-1800.webp 1800w`,
+      width: 1800,
+      height: 1012
+    }
+  },
+  "indianapolis-motor-speedway-road-course": {
+    hero: {
+      ...ROAD_COURSE_TURN_1_START,
+      src: `${CARDS}/ims-road-course-turn-1-start-2026-1800.webp`,
+      srcSet: `${CARDS}/ims-road-course-turn-1-start-2026.webp 1600w, ${CARDS}/ims-road-course-turn-1-start-2026-1800.webp 1800w`,
+      width: 1800,
+      height: 1012
+    },
+    "hero-mobile": {
+      ...ROAD_COURSE_TURN_1_START,
+      src: `${CARDS}/ims-road-course-turn-1-start-2026-mobile.webp`,
+      width: 960,
+      height: 1200
+    },
+    overview: {
+      ...CC_BY_SA_4,
+      author: "Michael Barera",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:2026_Sonsio_Grand_Prix_01_(start).jpg",
+      alt: "IndyCars at the start of the 2026 Sonsio Grand Prix at Indianapolis Motor Speedway, seen from a grandstand with the crowd behind.",
+      caption:
+        "The start of the 2026 Sonsio Grand Prix at Indianapolis Motor Speedway.",
+      src: `${ROAD_COURSE}/indycar-overview-1800.webp`,
+      srcSet: `${ROAD_COURSE}/indycar-overview-1600.webp 1600w, ${ROAD_COURSE}/indycar-overview-1800.webp 1800w`,
+      width: 1800,
+      height: 1012
+    }
+  },
+  "streets-of-detroit": {
+    hero: {
+      ...DETROIT_SKYLINE,
+      src: `${CARDS}/detroit-skyline-riverwalk-2026-1800.webp`,
+      srcSet: `${CARDS}/detroit-skyline-riverwalk-2026.webp 1600w, ${CARDS}/detroit-skyline-riverwalk-2026-1800.webp 1800w`,
+      width: 1800,
+      height: 1012
+    },
+    "hero-mobile": {
+      ...DETROIT_SKYLINE,
+      src: `${CARDS}/detroit-skyline-riverwalk-2026-mobile.webp`,
+      width: 960,
+      height: 1200
+    },
+    overview: {
+      ...CC_BY_SA_4,
+      author: "Michael Barera",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Detroit_December_2025_17_(Philip_A._Hart_Plaza_and_city_skyline).jpg",
+      alt: "Hart Plaza and the downtown Detroit skyline on a foggy day (December 2025).",
+      caption: "Hart Plaza and downtown Detroit, December 2025.",
+      src: `${DETROIT}/indycar-overview-1800.webp`,
+      srcSet: `${DETROIT}/indycar-overview-1600.webp 1600w, ${DETROIT}/indycar-overview-1800.webp 1800w`,
+      width: 1800,
+      height: 1012
+    }
+  },
+  "road-america": {
+    hero: {
+      ...ROAD_AMERICA_HILL,
+      src: `${CARDS}/road-america-hill-autumn-2007-1800.webp`,
+      srcSet: `${CARDS}/road-america-hill-autumn-2007.webp 1600w, ${CARDS}/road-america-hill-autumn-2007-1800.webp 1800w`,
+      width: 1800,
+      height: 1012
+    },
+    "hero-mobile": {
+      ...ROAD_AMERICA_HILL,
+      src: `${CARDS}/road-america-hill-autumn-2007-mobile.webp`,
+      width: 960,
+      height: 1200
+    },
+    overview: {
+      ...CC_BY_SA_2,
+      author: "Royal Broil",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:10.27.07_Road_America_-_frontstretch,_pit_lane.jpg",
+      alt: "The Road America frontstretch and pit lane seen from a bridge under a blue sky (2007).",
+      caption: "The frontstretch and pit lane at Road America, 2007.",
+      src: `${ROAD_AMERICA}/indycar-overview-1800.webp`,
+      srcSet: `${ROAD_AMERICA}/indycar-overview-1600.webp 1600w, ${ROAD_AMERICA}/indycar-overview-1800.webp 1800w`,
+      width: 1800,
+      height: 1012
+    }
+  },
+  "mid-ohio-sports-car-course": {
+    hero: {
+      ...MID_OHIO_TOWER,
+      src: `${CARDS}/mid-ohio-tower-and-course-2012-1800.webp`,
+      srcSet: `${CARDS}/mid-ohio-tower-and-course-2012.webp 1600w, ${CARDS}/mid-ohio-tower-and-course-2012-1800.webp 1800w`,
+      width: 1800,
+      height: 1012
+    },
+    "hero-mobile": {
+      ...MID_OHIO_TOWER,
+      src: `${CARDS}/mid-ohio-tower-and-course-2012-mobile.webp`,
+      width: 960,
+      height: 1200
+    }
+  },
+  "streets-of-markham": {
+    hero: {
+      ...MARKHAM_AERIAL,
+      src: `${CARDS}/markham-downtown-aerial-2025-1800.webp`,
+      srcSet: `${CARDS}/markham-downtown-aerial-2025.webp 1600w, ${CARDS}/markham-downtown-aerial-2025-1800.webp 1800w`,
+      width: 1800,
+      height: 1012
+    },
+    "hero-mobile": {
+      ...MARKHAM_AERIAL,
+      src: `${CARDS}/markham-downtown-aerial-2025-mobile.webp`,
+      width: 960,
+      height: 1200
+    },
+    overview: {
+      ...CC_BY_SA_4,
+      author: "Dillan Payne",
+      commonsUrl:
+        "https://commons.wikimedia.org/wiki/File:Enterprise_Boulevard_in_Markham,_October_25_2025_(01).jpg",
+      alt: "Enterprise Boulevard in Markham on a clear day, outside race week (October 2025).",
+      caption:
+        "Enterprise Boulevard in Markham, photographed in October 2025.",
+      src: `${MARKHAM}/indycar-overview-1800.webp`,
+      srcSet: `${MARKHAM}/indycar-overview-1600.webp 1600w, ${MARKHAM}/indycar-overview-1800.webp 1800w`,
       width: 1800,
       height: 1012
     }
@@ -309,13 +501,21 @@ export const INDYCAR_VENUE_PHOTOS: Readonly<
 /** The overview has its own crop for phones. */
 export const INDYCAR_OVERVIEW_MOBILE_SRC: Readonly<Record<string, string>> = {
   "circuit-de-barcelona-catalunya": `${BCN}/indycar-overview-mobile.webp`,
+  "indianapolis-motor-speedway-road-course": `${ROAD_COURSE}/indycar-overview-mobile.webp`,
+  "streets-of-detroit": `${DETROIT}/indycar-overview-mobile.webp`,
+  "road-america": `${ROAD_AMERICA}/indycar-overview-mobile.webp`,
+  "streets-of-markham": `${MARKHAM}/indycar-overview-mobile.webp`,
   "kansas-speedway": `${KANSAS}/kansas-speedway-aerial-2021-mobile.webp`,
   "world-wide-technology-raceway-gateway": `${GATEWAY}/gateway-spotter-tower-2014-mobile.webp`,
   "milwaukee-mile": `${MILWAUKEE}/milwaukee-mile-state-fair-park-2023-mobile.webp`,
   "weathertech-raceway-laguna-seca": `${LAGUNA_SECA}/laguna-seca-circuit-overview-2014-mobile.webp`
 }
 
-/** The credit as one line of plain text. */
+/**
+ * The credit as one line of plain text. CC BY and BY-SA licences ask for the
+ * crop to be said; CC0 asks for nothing.
+ */
 export function indyCarPhotoCreditLine(photo: IndyCarPhotoImage): string {
-  return `Photo: ${photo.author}, ${photo.licence} (cropped), via Wikimedia Commons`
+  const cropped = creditNotesCrop(photo) ? " (cropped)" : ""
+  return `Photo: ${photo.author}, ${photo.licence}${cropped}, via Wikimedia Commons`
 }

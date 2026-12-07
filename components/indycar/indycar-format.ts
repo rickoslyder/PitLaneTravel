@@ -51,10 +51,11 @@ export function hasItems<T>(
 
 const CURRENCY_MARK: Record<IndyCarCurrency, string> = {
   USD: "US$",
-  EUR: "€"
+  EUR: "€",
+  CAD: "C$"
 }
 
-/** "US$55" or "€95", as the guides write prices. */
+/** "US$55", "€95" or "C$90", as the guides write prices. */
 export function indyCarPrice(
   amount: number,
   currency: IndyCarCurrency

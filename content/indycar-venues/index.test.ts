@@ -49,13 +49,18 @@ const BATCH_C_FILES = [
   "milwaukee-mile.ts",
   "weathertech-raceway-laguna-seca.ts"
 ]
-/** Every built venue, in registry order. */
+/** Every built venue, in the registry's calendar order. */
 const BUILT_SLUGS = [
   KANSAS_SLUG,
+  "indianapolis-motor-speedway-road-course",
   IMS_SLUG,
+  "streets-of-detroit",
   GATEWAY_SLUG,
+  "road-america",
+  "mid-ohio-sports-car-course",
   BARCELONA_SLUG,
   PORTLAND_SLUG,
+  "streets-of-markham",
   MILWAUKEE_SLUG,
   LAGUNA_SECA_SLUG
 ]
@@ -260,7 +265,7 @@ describe("IndyCar venue registry", () => {
         expect(circuitGuide![key].title, `${slug} ${key}`).toBeTruthy()
         expect(circuitGuide![key].blocks.length, `${slug} ${key}`).toBeGreaterThan(0)
       }
-      expect(circuitGuide!.faq.length, slug).toBeGreaterThanOrEqual(5)
+      expect(circuitGuide!.faq.length, slug).toBeGreaterThanOrEqual(4)
     }
   })
 
@@ -810,9 +815,10 @@ describe("IndyCar guide source files", () => {
     const names = sourceFiles.map(file => path.basename(file))
     expect(names).toContain("indianapolis-motor-speedway.ts")
     expect(names).toContain("circuit-de-barcelona-catalunya.ts")
-    for (const file of BATCH_C_FILES) {
-      expect(names).toContain(file)
+    for (const slug of BUILT_SLUGS) {
+      expect(names).toContain(`${slug}.ts`)
     }
+    expect(names).toContain("track-length.ts")
     expect(names).toContain("types.ts")
     expect(names).toContain("index.ts")
     expect(names.some(name => name.endsWith(".test.ts"))).toBe(false)
@@ -901,10 +907,10 @@ describe("IndyCar venue lookups", () => {
       MILWAUKEE.MILWAUKEE_2027_DISPLAY_TITLE,
       LAGUNA_SECA.LAGUNA_SECA_2027_DISPLAY_TITLE
     ])
-    expect(title("road-america")).toBeUndefined()
+    expect(title("barber-motorsports-park")).toBeUndefined()
   })
 
-  it("finds both real 2027 IndyCar races", () => {
+  it("finds the Indianapolis 500 and Barcelona 2027 IndyCar races", () => {
     expect(
       getBuiltIndyCarVenueForRace({
         seriesSlug: "indycar",

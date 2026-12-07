@@ -342,9 +342,15 @@ describe("IndyCar photographs", () => {
       .map(indyCarPhotoCreditLine)
     expect([...new Set(lines)].sort()).toEqual(
       [
+        "Photo: Canmenwalker, CC BY 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Dillan Payne, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: Jota Bemba Stratos, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: Michael Barera, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: redlegsfan21, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+        "Photo: Royal Broil, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+        "Photo: Royalbroil, CC BY-SA 2.5 (cropped), via Wikimedia Commons",
         "Photo: Susan M Dunn, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: TheWxResearcher, CC0, via Wikimedia Commons",
         "Photo: United Autosports, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
         "Photo: Wilnel José Verdú Guerrero, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: Balaji, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
