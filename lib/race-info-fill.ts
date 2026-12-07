@@ -224,10 +224,19 @@ const SERIES_GUIDES: Record<
       title: "IndyCar 2027 tickets: on-sale dates and prices for every race"
     },
     {
+      slug: "indycar-race-trip-cost-2027",
+      title: "How much does an IndyCar race trip cost in 2027?"
+    },
+    {
       slug: "which-race-first-2027",
       title: "Your First Race: F1, MotoGP, Le Mans, Formula E or Indy 500?"
     }
   ]
+}
+
+const INDYCAR_TRIP_COST_GUIDE = {
+  slug: "indycar-race-trip-cost-2027",
+  title: "How much does an IndyCar race trip cost in 2027?"
 }
 
 const CIRCUIT_GUIDES: Record<
@@ -246,7 +255,24 @@ const CIRCUIT_GUIDES: Record<
       slug: "azerbaijan-grand-prix-2027-tickets-travel",
       title: "Azerbaijan Grand Prix 2027 Tickets: Best Grandstands"
     }
-  ]
+  ],
+  "Streets of St. Petersburg": [INDYCAR_TRIP_COST_GUIDE],
+  "Phoenix Raceway": [INDYCAR_TRIP_COST_GUIDE],
+  "Streets of Arlington": [INDYCAR_TRIP_COST_GUIDE],
+  "Barber Motorsports Park": [INDYCAR_TRIP_COST_GUIDE],
+  "Streets of Long Beach": [INDYCAR_TRIP_COST_GUIDE],
+  "Kansas Speedway": [INDYCAR_TRIP_COST_GUIDE],
+  "Indianapolis Motor Speedway road course": [INDYCAR_TRIP_COST_GUIDE],
+  "Indianapolis Motor Speedway": [INDYCAR_TRIP_COST_GUIDE],
+  "Streets of Detroit": [INDYCAR_TRIP_COST_GUIDE],
+  "World Wide Technology Raceway": [INDYCAR_TRIP_COST_GUIDE],
+  "Road America": [INDYCAR_TRIP_COST_GUIDE],
+  "Mid-Ohio Sports Car Course": [INDYCAR_TRIP_COST_GUIDE],
+  "Circuit de Barcelona-Catalunya": [INDYCAR_TRIP_COST_GUIDE],
+  "Portland International Raceway": [INDYCAR_TRIP_COST_GUIDE],
+  "Streets of Markham": [INDYCAR_TRIP_COST_GUIDE],
+  "Milwaukee Mile": [INDYCAR_TRIP_COST_GUIDE],
+  "WeatherTech Raceway Laguna Seca": [INDYCAR_TRIP_COST_GUIDE]
 }
 
 const GUIDE_TITLES: Record<string, string> = {
