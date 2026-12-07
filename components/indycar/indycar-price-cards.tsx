@@ -13,6 +13,15 @@ import {
 } from "./indycar-format"
 import "@/styles/indycar-venue.css"
 
+/**
+ * The small text after the price, such as "from, two days". The price
+ * already carries its currency mark ("US$89", "€95"), so the currency code
+ * is not repeated here.
+ */
+function priceSuffix(card: IndyCarPriceCard): string {
+  return [card.from ? "from" : null, card.unit].filter(Boolean).join(", ")
+}
+
 /** One card per ticket: the price, what it buys and what it leaves out. */
 export function IndyCarPriceCards({
   cards,
@@ -49,11 +58,11 @@ export function IndyCarPriceCards({
           ) : (
             <p className="text-2xl font-bold tabular-nums">
               {indyCarPrice(card.price, currency)}
-              <span className="text-muted-foreground ml-1.5 text-sm font-medium">
-                {[currency, card.from ? "from" : null, card.unit]
-                  .filter(Boolean)
-                  .join(", ")}
-              </span>
+              {priceSuffix(card) ? (
+                <span className="text-muted-foreground ml-1.5 text-sm font-medium">
+                  {priceSuffix(card)}
+                </span>
+              ) : null}
             </p>
           )}
           {card.summary ? (
