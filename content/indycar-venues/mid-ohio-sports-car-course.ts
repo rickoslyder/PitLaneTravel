@@ -53,7 +53,7 @@ const cells = (row: string) => row.split(" | ")
 export const MID_OHIO_2027_DISPLAY_TITLE = "Mid-Ohio 2027"
 
 const START_TIME_ANSWER =
-  "Not listed yet. The 2026 race started at 12:30 Eastern Time. That is a pattern, not a 2027 time."
+  "Not listed yet. The 2026 race started at 12:30 PM Eastern Time. That is a pattern, not a 2027 time."
 
 const RACE_PAGE: IndyCarRacePage = {
   title: MID_OHIO_2027_DISPLAY_TITLE,
@@ -100,7 +100,7 @@ const RACE_PAGE: IndyCarRacePage = {
         wide: true
       },
       { label: "Children", text: "12 and under free with a ticketed adult" },
-      { label: "Gates", text: "Gate 1 opens at 07:00" },
+      { label: "Gates", text: "Gate 1 opens at 7:00 AM" },
       { label: "Official seller", text: "Mid-Ohio Sports Car Course" }
     ],
     note: [
@@ -158,17 +158,17 @@ const RACE_PAGE: IndyCarRacePage = {
         table: {
           columns: ["Day", "2026 programme"],
           rows: [
-            cells("Friday, July 3, 2026 | 15:00 IndyCar practice 1"),
+            cells("Friday, July 3, 2026 | 3:00 PM IndyCar practice 1"),
             cells(
-              "Saturday, July 4, 2026 | 10:00 IndyCar practice 2. 17:15 IndyCar qualifying"
+              "Saturday, July 4, 2026 | 10:00 AM IndyCar practice 2. 5:15 PM IndyCar qualifying"
             ),
-            cells("Sunday, July 5, 2026 | 09:00 warm-up. 12:30 race")
+            cells("Sunday, July 5, 2026 | 9:00 AM warm-up. 12:30 PM race")
           ]
         }
       },
       {
         paragraphs: [
-          "Gate 1 opens at 07:00. Visitors who aren't camping must be off the premises by 19:00."
+          "Gate 1 opens at 7:00 AM. Visitors who aren't camping must be off the premises by 7:00 PM."
         ]
       }
     ]
@@ -662,8 +662,8 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             "Primitive sites. No hookups. No camping in the infield or in the parking lots.",
             "About 93 sq m per site, with a maximum of three units.",
             "A weekend ticket is required.",
-            "Entry on Thursday at 09:00 (season pass) or 17:00 (everyone else). Load-in after 21:00 is staged until 07:00.",
-            "Quiet hours are 22:00–06:00. Stay until 10:00 on Monday.",
+            "Entry on Thursday at 9:00 AM (season pass) or 5:00 PM (everyone else). Load-in after 9:00 PM is staged until 7:00 AM.",
+            "Quiet hours are 10:00 PM–6:00 AM. Stay until 10:00 AM on Monday.",
             "Showers and dump stations are on site."
           ]
         }
@@ -786,7 +786,7 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "calendar",
       label: "Gates",
       value: factText(RACE_PAGE.atAGlance, "Gates"),
-      meta: "Visitors who aren't camping must be off the premises by 19:00."
+      meta: "Visitors who aren't camping must be off the premises by 7:00 PM."
     }
   ],
   tileRowLabels: [

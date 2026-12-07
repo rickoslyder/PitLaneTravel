@@ -152,10 +152,10 @@ const RACE_PAGE: IndyCarRacePage = {
           rows: [
             cells("Friday, August 14, 2026 | The on-track sessions did not take place."),
             cells(
-              "Saturday, August 15, 2026 | 08:30 gates. 08:50 USF2000 race. 10:05–11:30 IndyCar practice 2. 11:55 Radical race. 13:05 USF Pro 2000 race. 14:25–16:00 IndyCar qualifying. 16:45–18:05 NASCAR Canada race. Evening concert by The Glorious Sons."
+              "Saturday, August 15, 2026 | 8:30 AM gates. 8:50 AM USF2000 race. 10:05 AM–11:30 AM IndyCar practice 2. 11:55 AM Radical race. 1:05 PM USF Pro 2000 race. 2:25 PM–4:00 PM IndyCar qualifying. 4:45 PM–6:05 PM NASCAR Canada race. Evening concert by The Glorious Sons."
             ),
             cells(
-              "Sunday, August 16, 2026 | 08:40 IndyCar warm-up. 09:25 USF2000. 10:25 USF Pro 2000. 11:30 driver introductions. 12:22 IndyCar race, 90 laps. 15:00 Radical race."
+              "Sunday, August 16, 2026 | 8:40 AM IndyCar warm-up. 9:25 AM USF2000. 10:25 AM USF Pro 2000. 11:30 AM driver introductions. 12:22 PM IndyCar race, 90 laps. 3:00 PM Radical race."
             )
           ]
         }

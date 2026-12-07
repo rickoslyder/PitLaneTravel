@@ -105,7 +105,7 @@ const FRIDAY_PROGRAMME =
 const SATURDAY_PROGRAMME =
   "Race day. INDY NXT on track. IndyCar race. Times: Not listed yet."
 const START_TIME_ANSWER =
-  "Not listed yet. The 2026 race started at 16:30 Eastern Time. That is a pattern, not a 2027 time."
+  "Not listed yet. The 2026 race started at 4:30 PM Eastern Time. That is a pattern, not a 2027 time."
 
 const RACE_PAGE: IndyCarRacePage = {
   title: IMS_ROAD_COURSE_2027_DISPLAY_TITLE,
@@ -209,10 +209,10 @@ const RACE_PAGE: IndyCarRacePage = {
           columns: ["Day", "2026 programme"],
           rows: [
             cells(
-              "Friday, May 8, 2026 | 08:00 INDY NXT practice. 09:00 IndyCar practice 1. 12:00 INDY NXT qualifying. 13:00 IndyCar practice 2. 16:06 INDY NXT race 1."
+              "Friday, May 8, 2026 | 8:00 AM INDY NXT practice. 9:00 AM IndyCar practice 1. 12:00 PM INDY NXT qualifying. 1:00 PM IndyCar practice 2. 4:06 PM INDY NXT race 1."
             ),
             cells(
-              "Saturday, May 9, 2026 | IndyCar qualifying (moved to Saturday after rain; session at 10:45). 14:36 INDY NXT race 2. 16:30 IndyCar race, 85 laps."
+              "Saturday, May 9, 2026 | IndyCar qualifying (moved to Saturday after rain; session at 10:45 AM). 2:36 PM INDY NXT race 2. 4:30 PM IndyCar race, 85 laps."
             )
           ]
         }
@@ -335,7 +335,7 @@ const RACE_PAGE: IndyCarRacePage = {
           title: "Delivery and contact",
           items: [
             "Tickets are mailed from March.",
-            "Speedway ticket office: 317-492-6700, Monday to Friday, 09:00–17:00 Eastern Time. 4790 W 16th Street, Indianapolis, IN 46222."
+            "Speedway ticket office: 317-492-6700, Monday to Friday, 9:00 AM–5:00 PM Eastern Time. 4790 W 16th Street, Indianapolis, IN 46222."
           ]
         }
       }
@@ -774,7 +774,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "Road closures:",
-              text: "the speedway lists closures between 16th Street and Olin Avenue from about 15:00, and no northbound Polco Street from 10th Street. The page still shows 2026 information."
+              text: "the speedway lists closures between 16th Street and Olin Avenue from about 3:00 PM, and no northbound Polco Street from 10th Street. The page still shows 2026 information."
             },
             { lead: "Rideshare and taxi:", text: "drop-off and pick-up at Lot 3P." },
             {
@@ -838,14 +838,14 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             { lead: "Tents:", text: "Lots 2 and 4." },
             {
               lead: "Staging:",
-              text: "Wednesday, May 12 from 15:00 in the Main Gate Lot, via Polco Street."
+              text: "Wednesday, May 12 from 3:00 PM in the Main Gate Lot, via Polco Street."
             },
             {
               lead: "Load-in:",
-              text: "from 07:00 on Thursday, May 13 (three-day pass). Infield Turn 4 load-in is 07:00–20:00 on Thursday and Friday, and 07:00–16:00 on Saturday."
+              text: "from 7:00 AM on Thursday, May 13 (three-day pass). Infield Turn 4 load-in is 7:00 AM–8:00 PM on Thursday and Friday, and 7:00 AM–4:00 PM on Saturday."
             },
-            "Arrive at your site between 01:00 and gate opening.",
-            "Leave by 12:00 on Sunday, May 16.",
+            "Arrive at your site between 1:00 AM and gate opening.",
+            "Leave by 12:00 PM on Sunday, May 16.",
             { lead: "Camping prices:", text: "Not listed yet." }
           ]
         }

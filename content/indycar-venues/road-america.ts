@@ -137,7 +137,7 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             date: "2027-06-24",
             dateText: "Thursday, June 24",
-            items: [{ text: "Event opens. Gates open 07:00. Programme: Not listed yet." }]
+            items: [{ text: "Event opens. Gates open 7:00 AM. Programme: Not listed yet." }]
           },
           {
             date: "2027-06-25",
@@ -156,7 +156,7 @@ const RACE_PAGE: IndyCarRacePage = {
           }
         ]
       },
-      { paragraphs: ["Gates open at 07:00. Closing times: Not listed yet."] }
+      { paragraphs: ["Gates open at 7:00 AM. Closing times: Not listed yet."] }
     ]
   },
   tickets: {
@@ -600,7 +600,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
               text: "take Highway 23 east to Highway 67 north."
             },
             {
-              lead: "Gates open at 07:00:",
+              lead: "Gates open at 7:00 AM:",
               text: "the Main Gate on Highway 67. Gates 3 and 4 on County Road J (Gate 3 is for credentials and golf carts, and Gate 4 is for camping). Gate 5 on Highway 67, Saturday and Sunday only."
             }
           ]
@@ -739,7 +739,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       question: "How long is the track?",
       answer: `${ROAD_AMERICA_TRACK_LENGTH_TEXT}, with 14 turns.`
     },
-    { question: "When do the gates open?", answer: "At 07:00." },
+    { question: "When do the gates open?", answer: "At 7:00 AM." },
     {
       question: "Can I camp?",
       answer: "Yes. There are more than 1,000 sites. Each needs a full-event ticket."
@@ -972,7 +972,7 @@ const TEMPLATE: IndyCarTemplate = {
         "From Green Bay or Minneapolis:",
         "From Milwaukee or Chicago:",
         "From the west:",
-        "Gates open at 07:00:"
+        "Gates open at 7:00 AM:"
       ])
     },
     {

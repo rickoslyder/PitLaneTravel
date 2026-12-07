@@ -8,7 +8,12 @@ import {
   CIRCUIT_TYPE_LABELS,
   circuitTypeForSlug
 } from "@/data/indycar-circuit-types"
-import { INDYCAR_VENUE_PHOTOS } from "@/data/indycar-venue-photos"
+import {
+  INDYCAR_OVERVIEW_MOBILE_SRC,
+  INDYCAR_VENUE_PHOTOS,
+  indyCarPhotoCreditLine,
+  type IndyCarPhotoImage
+} from "@/data/indycar-venue-photos"
 import { FORBIDDEN_PUBLIC_COPY } from "@/lib/public-content-hygiene"
 import type { RaceWithDetails } from "@/types/race"
 import { INDYCAR_MISSING_VALUE } from "./indycar-fact-tile"
@@ -22,26 +27,70 @@ vi.mock("next/navigation", () => ({
 }))
 
 /**
- * The second batch of venue guides on the race page and hero templates:
- * no photograph or map yet, so every one of them holds its place.
+ * The second batch of venue guides on the race page and hero templates. A
+ * cleared photograph fills its slot; every other slot holds its place.
  */
 
 const BATCH_B = [
-  { slug: "indianapolis-motor-speedway-road-course", round: 7, views: false },
-  { slug: "streets-of-detroit", round: 9, views: true },
-  { slug: "road-america", round: 11, views: true },
-  { slug: "mid-ohio-sports-car-course", round: 12, views: true },
-  { slug: "streets-of-markham", round: 15, views: false }
+  {
+    slug: "indianapolis-motor-speedway-road-course",
+    round: 7,
+    views: false,
+    overview: true,
+    hero: "ims-road-course-turn-1-start-2026",
+    overviewSrc: "/images/circuits/indianapolis-motor-speedway-road-course"
+  },
+  {
+    slug: "streets-of-detroit",
+    round: 9,
+    views: true,
+    overview: true,
+    hero: "detroit-skyline-riverwalk-2026",
+    overviewSrc: "/images/circuits/streets-of-detroit"
+  },
+  {
+    slug: "road-america",
+    round: 11,
+    views: true,
+    overview: true,
+    hero: "road-america-hill-autumn-2007",
+    overviewSrc: "/images/circuits/road-america"
+  },
+  {
+    slug: "mid-ohio-sports-car-course",
+    round: 12,
+    views: true,
+    overview: false,
+    hero: "mid-ohio-tower-and-course-2012",
+    overviewSrc: ""
+  },
+  {
+    slug: "streets-of-markham",
+    round: 15,
+    views: false,
+    overview: true,
+    hero: "markham-downtown-aerial-2025",
+    overviewSrc: "/images/circuits/streets-of-markham"
+  }
 ] as const
 
 const render = (element: ReactElement) => renderToStaticMarkup(element)
 const page = (venue: IndyCarVenue) =>
   render(createElement(IndyCarRaceTemplate, { venue }))
+const block = (venue: IndyCarVenue) =>
+  render(createElement(IndyCarCircuitBlock, { venue }))
 const visible = (html: string) =>
   html
     .replace(/<svg[\s\S]*?<\/svg>/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&#x27;/g, "'")
+    .replace(/&amp;/g, "&")
+/** The words only, so a credit made of links reads as one line. */
+const words = (html: string) =>
+  html
+    .replace(/<[^>]+>/g, "")
+    .replace(/&#x27;/g, "'")
+    .replace(/&amp;/g, "&")
 
 const raceRow = (venue: IndyCarVenue, round: number) =>
   ({
@@ -57,34 +106,75 @@ const raceRow = (venue: IndyCarVenue, round: number) =>
     circuit: { name: venue.name, location: venue.name }
   }) as unknown as RaceWithDetails
 
+/** Every file an `<img>` or `<source>` points at. */
+function imageSources(html: string): string[] {
+  return [...html.matchAll(/(?:src|srcSet)="([^"]+)"/g)].flatMap(match =>
+    match[1]
+      .split(",")
+      .map(part => part.trim().split(/\s+/)[0])
+      .filter(src => src.startsWith("/images/"))
+  )
+}
+
 describe.each([...BATCH_B])(
   "$slug on the templates",
-  ({ slug, round, views }) => {
+  ({ slug, round, views, overview, hero, overviewSrc }) => {
     const venue = getBuiltIndyCarVenue(slug)!
     const template = venue.template!
     const html = page(venue)
     const text = visible(html)
     const street = circuitTypeForSlug(slug) === "street"
+    const photos = INDYCAR_VENUE_PHOTOS[slug]
+    const heroPhoto = photos?.hero
+    const overviewPhoto = photos?.overview
 
     it("is found for its stored circuit name", () => {
       expect(venue.status).toBe("built")
       expect(template).not.toBeNull()
     })
 
-    it("shows eight tiles and holds the place of every missing photo and map", () => {
+    it("shows eight tiles and holds the place of every missing map and photo", () => {
       expect(html.match(/data-tile-state=/g)).toHaveLength(8)
       expect(
         html.match(/data-indycar-slot="map"/g)?.length
       ).toBeGreaterThanOrEqual(2)
-      expect(
-        html.match(/data-indycar-slot="photo"/g)?.length
-      ).toBeGreaterThanOrEqual(2)
-      expect(html).not.toContain("<img")
-      expect(INDYCAR_VENUE_PHOTOS[slug]).toBeUndefined()
+      // Getting there has no photograph; Where to sit has none without an overview.
+      expect(html.match(/data-indycar-slot="photo"/g)).toHaveLength(
+        overview ? 1 : 2
+      )
+      expect(photos?.["getting-there"]).toBeUndefined()
       expect(template.tiles.filter(tile => !tile.value).length).toBeGreaterThan(
         0
       )
       expect(text).toContain(INDYCAR_MISSING_VALUE)
+    })
+
+    it("shows only the cleared photographs, each with its caption and credit", () => {
+      const set = INDYCAR_VENUE_PHOTOS[slug]!
+      expect(set.hero).toBeDefined()
+      expect(set["hero-mobile"]).toBeDefined()
+      expect(Boolean(set.overview)).toBe(overview)
+      expect(set["getting-there"]).toBeUndefined()
+      expect(set["hero-mobile"]?.commonsUrl).toBe(set.hero!.commonsUrl)
+      expect(set["hero-mobile"]?.caption).toBe(set.hero!.caption)
+
+      const shown: IndyCarPhotoImage[] = overview ? [overviewPhoto!] : []
+      const images = html.match(/<img[^>]*>/g) ?? []
+      expect(images).toHaveLength(shown.length)
+      for (const photo of shown) {
+        expect(html).toContain(`alt="${photo.alt}"`)
+        expect(text).toContain(photo.caption)
+        expect(words(html)).toContain(indyCarPhotoCreditLine(photo))
+      }
+      if (overviewPhoto) {
+        expect(imageSources(html)).toContain(overviewPhoto.src)
+        expect(imageSources(html)).toContain(INDYCAR_OVERVIEW_MOBILE_SRC[slug])
+        expect(imageSources(html)).toContain(
+          overviewPhoto.srcSet!.split(",")[0].trim().split(" ")[0]
+        )
+      }
+      // Hosted here: nothing loads from another site.
+      expect(html).not.toMatch(/src="https?:/)
     })
 
     it("prices in its own currency, or says why there is no price", () => {
@@ -143,45 +233,70 @@ describe.each([...BATCH_B])(
     })
 
     it("carries no redirect link and no internal wording", () => {
-      for (const source of [
-        html,
-        render(createElement(IndyCarCircuitBlock, { venue }))
-      ]) {
+      for (const source of [html, block(venue)]) {
         expect(source).not.toMatch(/\/go\/|\/api\/redirect\//)
-        expect(source).not.toContain("<img")
         for (const { label, pattern } of FORBIDDEN_PUBLIC_COPY) {
           expect(visible(source), label).not.toMatch(pattern)
         }
       }
     })
 
-    it("gives the race page hero its title, chips and circuit type, with no photo", () => {
-      const hero = indyCarHeroModel(raceRow(venue, round))
-      expect(hero).toMatchObject({
+    it("adds its cleared photographs to the circuit block, and keeps the getting-there place", () => {
+      const circuit = block(venue)
+      const shown = (
+        overview ? [heroPhoto!, overviewPhoto!] : []
+      ) as IndyCarPhotoImage[]
+      expect(circuit.match(/data-indycar-photo=/g)?.length ?? 0).toBe(
+        shown.length
+      )
+      for (const photo of shown) {
+        expect(circuit).toContain(`alt="${photo.alt}"`)
+        expect(words(circuit)).toContain(indyCarPhotoCreditLine(photo))
+      }
+      // The getting-there place is held once the block has photographs of its own.
+      expect(circuit.match(/data-indycar-slot="photo"/g)?.length ?? 0).toBe(
+        overview ? 1 : 0
+      )
+      expect(circuit).not.toMatch(/src="https?:/)
+    })
+
+    it("gives the race page hero its title, chips, circuit type and cleared photograph", () => {
+      const model = indyCarHeroModel(raceRow(venue, round))
+      expect(model).toMatchObject({
         title: venue.racePage!.title,
         eyebrow: `IndyCar · Round ${round} of 18`,
         lead: venue.racePage!.statusText,
         dateText: template.heroDateText,
         placeText: template.placeText,
         circuitType: circuitTypeForSlug(slug),
-        photo: null,
-        mobilePhoto: null
+        photo: heroPhoto,
+        mobilePhoto: INDYCAR_VENUE_PHOTOS[slug]!["hero-mobile"]
       })
-      expect(hero?.photo ?? null).toBeNull()
       const heroHtml = render(
         createElement(RaceHero, {
           race: raceRow(venue, round),
           onTabChange: () => undefined,
           ticketListings: "listed",
-          venue: hero
+          venue: model
         })
       )
       expect(heroHtml.match(/<h1/g)).toHaveLength(1)
-      expect(heroHtml).toContain("data-race-hero-fallback")
+      expect(heroHtml).toContain("data-race-credit-top")
+      expect(heroHtml).toContain(
+        `Show photograph credit. ${indyCarPhotoCreditLine(heroPhoto!)}`
+      )
+      expect(heroHtml).toContain("data-race-hero-caption")
+      expect(heroHtml).not.toContain("data-race-hero-fallback")
       expect(visible(heroHtml)).toContain(
         CIRCUIT_TYPE_LABELS[circuitTypeForSlug(slug)!]
       )
-      expect(heroHtml).not.toMatch(/\.webp|\.jpg/)
+      expect(visible(heroHtml)).toContain(heroPhoto!.caption)
+      const sources = imageSources(heroHtml)
+      expect(sources).toContain(`/images/race-cards/${hero}-1800.webp`)
+      expect(sources).toContain(`/images/race-cards/${hero}-mobile.webp`)
+      // Hosted here, never loaded from another site.
+      expect(heroHtml).not.toMatch(/src="https?:/)
+      for (const src of sources) expect(src).toMatch(/^\/images\/.+\.webp$/)
     })
   }
 )

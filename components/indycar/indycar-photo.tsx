@@ -1,4 +1,5 @@
 import type { IndyCarPhotoImage } from "@/data/indycar-venue-photos"
+import { creditNotesCrop } from "@/lib/race-series-image"
 import "@/styles/indycar-venue.css"
 
 const LINK = "underline underline-offset-2"
@@ -11,7 +12,10 @@ function External({ href, children }: { href: string; children: string }) {
   )
 }
 
-/** "Photo: {author}, {licence} (cropped), via Wikimedia Commons", linked. */
+/**
+ * "Photo: {author}, {licence} (cropped), via Wikimedia Commons", linked. CC BY
+ * and BY-SA licences ask for the crop to be said; CC0 asks for nothing.
+ */
 export function IndyCarPhotoCreditLine({
   photo
 }: {
@@ -20,8 +24,9 @@ export function IndyCarPhotoCreditLine({
   return (
     <>
       Photo: <External href={photo.commonsUrl}>{photo.author}</External>,{" "}
-      <External href={photo.licenceUrl}>{photo.licence}</External> (cropped),
-      via <External href={photo.commonsUrl}>Wikimedia Commons</External>
+      <External href={photo.licenceUrl}>{photo.licence}</External>
+      {creditNotesCrop(photo) ? " (cropped)" : null}, via{" "}
+      <External href={photo.commonsUrl}>Wikimedia Commons</External>
     </>
   )
 }

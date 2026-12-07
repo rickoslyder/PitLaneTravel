@@ -125,7 +125,7 @@ const RACE_PAGE: IndyCarRacePage = {
       { label: "Race day", text: "Sunday, June 6, 2027" },
       {
         label: "Race start",
-        text: "Not listed yet. In 2026 the green flag was at 12:52.",
+        text: "Not listed yet. In 2026 the green flag was at 12:52 PM.",
         wide: true
       },
       {
@@ -146,7 +146,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Ticket line",
-        text: "888-811-PRIX (7749), Monday to Friday, 09:00–17:00 Eastern Time. tickets@detroitgp.com",
+        text: "888-811-PRIX (7749), Monday to Friday, 9:00 AM–5:00 PM Eastern Time. tickets@detroitgp.com",
         wide: true
       },
       { label: "Official seller", text: "The Detroit Grand Prix" }
@@ -199,20 +199,20 @@ const RACE_PAGE: IndyCarRacePage = {
           columns: ["Day", "2026 programme"],
           rows: [
             cells(
-              "Friday, May 29, 2026 | 08:00 IMSA practice 1. 11:30 IMSA practice 2. 12:30 IndyCar autograph session. 14:00 INDY NXT practice 1. 15:05–16:25 IndyCar practice 1. 16:50 and 17:10 IMSA qualifying. 18:30–20:30 Cruise Night."
+              "Friday, May 29, 2026 | 8:00 AM IMSA practice 1. 11:30 AM IMSA practice 2. 12:30 PM IndyCar autograph session. 2:00 PM INDY NXT practice 1. 3:05 PM–4:25 PM IndyCar practice 1. 4:50 PM and 5:10 PM IMSA qualifying. 6:30 PM–8:30 PM Cruise Night."
             ),
             cells(
-              "Saturday, May 30, 2026 | 08:00 INDY NXT practice 2. 09:05–10:25 IndyCar practice 2. 12:00 INDY NXT qualifying. 13:05–14:30 IndyCar qualifying. 15:00 IMSA grid walk. 16:10–17:50 IMSA race."
+              "Saturday, May 30, 2026 | 8:00 AM INDY NXT practice 2. 9:05 AM–10:25 AM IndyCar practice 2. 12:00 PM INDY NXT qualifying. 1:05 PM–2:30 PM IndyCar qualifying. 3:00 PM IMSA grid walk. 4:10 PM–5:50 PM IMSA race."
             ),
             cells(
-              "Sunday, May 31, 2026 | 09:30 IndyCar warm-up. 10:36 INDY NXT race, 45 laps. 12:00 driver introductions. 12:45 start your engines. 12:52 IndyCar green flag, 100 laps. About 14:55 post-race ceremonies."
+              "Sunday, May 31, 2026 | 9:30 AM IndyCar warm-up. 10:36 AM INDY NXT race, 45 laps. 12:00 PM driver introductions. 12:45 PM start your engines. 12:52 PM IndyCar green flag, 100 laps. About 2:55 PM post-race ceremonies."
             )
           ]
         }
       },
       {
         paragraphs: [
-          "In 2026 the box offices opened at 07:30. The free fan areas at Spirit Plaza, Hart Plaza and Woodward were open 08:00–18:00 on Friday and Saturday, and 08:00–16:00 on Sunday."
+          "In 2026 the box offices opened at 7:30 AM. The free fan areas at Spirit Plaza, Hart Plaza and Woodward were open 8:00 AM–6:00 PM on Friday and Saturday, and 8:00 AM–4:00 PM on Sunday."
         ]
       }
     ]
@@ -566,7 +566,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        "Not listed yet. The 2026 race started at 12:52. That is a pattern, not a 2027 time."
+        "Not listed yet. The 2026 race started at 12:52 PM. That is a pattern, not a 2027 time."
     },
     {
       question: "How much are tickets?",
@@ -732,7 +732,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "Parking:",
-              text: "only the Franklin Garage is public inside the venue, in advance and with an admission ticket. The Millender, Center, Port Atwater, Beaubien and River East garages are closed to the public. In 2026 the Huntington Place lot was open Friday to Sunday, 06:00–22:00, at US$35 on arrival. 2027 parking prices: Not listed yet."
+              text: "only the Franklin Garage is public inside the venue, in advance and with an admission ticket. The Millender, Center, Port Atwater, Beaubien and River East garages are closed to the public. In 2026 the Huntington Place lot was open Friday to Sunday, 6:00 AM–10:00 PM, at US$35 on arrival. 2027 parking prices: Not listed yet."
             },
             { lead: "Parking app:", text: "use the Park Detroit app." },
             {
