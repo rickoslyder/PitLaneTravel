@@ -4,6 +4,7 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import ImageCreditsPage from "@/app/(marketing)/image-credits/page"
+import { CircuitSeatingMap } from "@/components/maps/circuit-seating-map"
 import { TrackMap } from "@/components/races/track-map"
 import {
   PREVIOUS_OFFICIAL_MAP_SLUGS,
@@ -13,6 +14,8 @@ import {
 import { slugify } from "@/lib/series"
 
 const root = process.cwd()
+const OFFICIAL =
+  "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_maps/abu_dhabi_circuit.png"
 
 function renderedSources(html: string): string[] {
   return [...html.matchAll(/\bsrc="([^"]+)"/g)].map(match =>
@@ -86,6 +89,20 @@ describe("track map catalogue", () => {
     expect(html).toContain("data-track-map-facts")
     expect(html).not.toContain("data-track-map-art")
     expect(renderedSources(html).join(" ")).not.toMatch(
+      /circuit_maps|formula1\.com/
+    )
+
+    const grandstand = renderToStaticMarkup(
+      createElement(CircuitSeatingMap, {
+        circuitName: "Nowhere Circuit",
+        circuitSlug: "nowhere-circuit",
+        map: null,
+        trackMapUrl: OFFICIAL,
+        grandstands: []
+      })
+    )
+    expect(grandstand).toContain('data-circuit-map="placeholder"')
+    expect(renderedSources(grandstand).join(" ")).not.toMatch(
       /circuit_maps|formula1\.com/
     )
   })

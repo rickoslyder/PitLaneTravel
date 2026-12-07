@@ -2,6 +2,8 @@
 
 import { useRef, type CSSProperties, type KeyboardEvent } from "react"
 import Image from "next/image"
+import { RaceImageFallback } from "@/components/races/race-image-fallback"
+import { TrackMapArt, TrackMapCredit } from "@/components/maps/track-map-figure"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -17,8 +19,6 @@ import {
   seatingKeyTitleClass
 } from "@/components/maps/locator-frame"
 import { OpenStreetMapCredit } from "@/components/maps/openstreetmap-credit"
-import { TrackMapArt, TrackMapCredit } from "@/components/maps/track-map-figure"
-import { trackMapForSlug, type TrackMapRecord } from "@/data/track-maps"
 import { YasMarinaSeatingDetails } from "@/components/maps/yas-marina-seating-caption"
 import { focusGrandstand, useSeatingSync } from "@/components/maps/seating-sync"
 import {
@@ -37,6 +37,7 @@ import type {
   CircuitSeatingMapConfig,
   SeatingPin
 } from "@/data/circuit-seating-maps/types"
+import { trackMapForSlug } from "@/data/track-maps"
 
 export type { SeatingGrandstandRef }
 
@@ -369,40 +370,40 @@ function CircuitMapEmpty({
 function TrackMapOnly({
   circuitName,
   circuitSlug,
-  diagram,
   grandstands
 }: {
   circuitName: string
   circuitSlug: string
-  /** The licensed outline when there is one, otherwise the stored diagram. */
-  diagram: TrackMapRecord | string
   grandstands: readonly SeatingGrandstandRef[]
 }) {
   const sync = useSeatingSync()
+  const local = trackMapForSlug(circuitSlug)
 
   return (
     <figure
       data-circuit-seating-map={circuitSlug}
-      data-circuit-map="circuit"
+      data-circuit-map={local ? "circuit" : "placeholder"}
       data-seating-pins="0"
       className="my-6 max-w-full"
     >
       <div className="bg-card relative aspect-[16/9] w-full overflow-hidden rounded-lg border">
-        {typeof diagram === "string" ? (
-          <Image
-            src={diagram}
-            alt={circuitMapAlt(circuitName)}
-            fill
-            sizes="(max-width: 640px) 100vw, 76rem"
-            className="object-contain"
-          />
+        {local ? (
+          <TrackMapArt src={local.src} alt={circuitMapAlt(circuitName)} />
         ) : (
-          <TrackMapArt src={diagram.src} alt={circuitMapAlt(circuitName)} />
+          <RaceImageFallback
+            title={circuitName}
+            circuitName={circuitName}
+            alt={circuitMapAlt(circuitName)}
+          />
         )}
       </div>
       <figcaption className="text-muted-foreground mt-3 space-y-3 text-sm leading-relaxed">
-        <p>{circuitMapCaption(circuitName)}</p>
-        {typeof diagram === "string" ? null : <TrackMapCredit map={diagram} />}
+        {local ? <TrackMapCredit map={local} /> : null}
+        <p>
+          {local
+            ? circuitMapCaption(circuitName)
+            : circuitMapEmptyCopy(circuitName)}
+        </p>
         {grandstands.length > 0 ? (
           <div>
             <p className="text-foreground font-medium">Jump to a grandstand</p>
@@ -453,10 +454,8 @@ export function CircuitSeatingMap({
   if (map?.art) {
     return <IllustratedMap map={map} grandstands={grandstands} />
   }
-  const diagram =
-    trackMapForSlug(circuitSlug) ??
-    (hasTrackMapUrl(trackMapUrl) ? trackMapUrl.trim() : null)
-  if (!diagram) {
+  const local = trackMapForSlug(circuitSlug)
+  if (!local && !hasTrackMapUrl(trackMapUrl)) {
     return (
       <CircuitMapEmpty circuitName={circuitName} circuitSlug={circuitSlug} />
     )
@@ -465,7 +464,6 @@ export function CircuitSeatingMap({
     <TrackMapOnly
       circuitName={circuitName}
       circuitSlug={circuitSlug}
-      diagram={diagram}
       grandstands={grandstands}
     />
   )
