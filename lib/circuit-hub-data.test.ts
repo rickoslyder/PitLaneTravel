@@ -478,8 +478,18 @@ describe("circuit hub stored photograph", () => {
   it("skips a car photograph that names no venue", () => {
     const formulaE = { slug: "formula-e", name: "Formula E", sortOrder: 1 }
     expect(
-      venue([formulaE], [[formulaE, "miami-e-prix-2027-formula-e-2027"]])
+      venue([formulaE], [[formulaE, "sanya-e-prix-2027-formula-e-2027"]])
     ).toBeNull()
+  })
+
+  it("shows the credited venue photographs on the Formula E circuit hub", () => {
+    const formulaE = { slug: "formula-e", name: "Formula E", sortOrder: 1 }
+    expect(
+      venue([formulaE], [[formulaE, "austin-e-prix-2027-formula-e-2027"]])
+    ).toBe("/images/race-cards/austin-cota-tower-view.webp")
+    expect(
+      venue([formulaE], [[formulaE, "miami-e-prix-2027-formula-e-2027"]])
+    ).toBe("/images/race-cards/miami-hard-rock-stadium-exterior.webp")
   })
 })
 
