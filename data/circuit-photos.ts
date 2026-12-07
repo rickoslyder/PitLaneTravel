@@ -29,6 +29,8 @@ export type CircuitPhoto = {
   licenceUrl: string
   /** Describes this photograph. Without it, the page writes a generic one. */
   alt?: string
+  /** A short caption shown above the credit, for photographs that need one. */
+  caption?: string
   /** Lists a photograph other than a hero on the image credits page. */
   creditPage?: boolean
 }
@@ -423,6 +425,81 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_4.jpg" target="_blank" rel="noopener noreferrer">President.az</a>, via <a href="https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_4.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
     licence: "CC BY 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    circuitSlug: "chang-international-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "::::=UT=::::",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Isan,_Mueang_Buri_Ram_District,_Buri_Ram_31000,_Thailand_-_panoramio_(8).jpg",
+    credit: "Photo: ::::=UT=::::, CC BY-SA 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Isan,_Mueang_Buri_Ram_District,_Buri_Ram_31000,_Thailand_-_panoramio_(8).jpg" target="_blank" rel="noopener noreferrer">::::=UT=::::</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Isan,_Mueang_Buri_Ram_District,_Buri_Ram_31000,_Thailand_-_panoramio_(8).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    alt: "View from under a grandstand roof over the empty main straight and infield at Chang International Circuit in Buriram, with blue sky and cloud beyond.",
+    caption:
+      "Looking down the main straight from a grandstand at Chang International Circuit, Buriram, 2015."
+  },
+  {
+    circuitSlug: "chang-international-circuit",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Box Repsol",
+    sourcePageUrl: "https://www.flickr.com/photos/box_repsol/38505981650/",
+    credit: "Photo: Box Repsol, CC BY 2.0, via Flickr",
+    creditHtml:
+      'Photo: <a href="https://www.flickr.com/photos/box_repsol/38505981650/" target="_blank" rel="noopener noreferrer">Box Repsol</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, via <a href="https://www.flickr.com/photos/box_repsol/38505981650/" target="_blank" rel="noopener noreferrer">Flickr</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    alt: "Fans on a grandstand terrace watch a MotoGP rider cross the start-finish line, with the infield loop and back section of Chang International Circuit behind.",
+    caption:
+      "The start-finish straight and infield at Chang International Circuit during the February 2018 MotoGP test.",
+    creditPage: true
+  },
+  {
+    circuitSlug: "chang-international-circuit",
+    slot: "photo-overview-mobile",
+    sizes: [{ width: 960, height: 1200 }],
+    author: "Box Repsol",
+    sourcePageUrl: "https://www.flickr.com/photos/box_repsol/38505981650/",
+    credit: "Photo: Box Repsol, CC BY 2.0, via Flickr",
+    creditHtml:
+      'Photo: <a href="https://www.flickr.com/photos/box_repsol/38505981650/" target="_blank" rel="noopener noreferrer">Box Repsol</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, via <a href="https://www.flickr.com/photos/box_repsol/38505981650/" target="_blank" rel="noopener noreferrer">Flickr</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    alt: "Fans on a grandstand terrace watch a MotoGP rider cross the start-finish line, with the infield loop and back section of Chang International Circuit behind.",
+    caption:
+      "The start-finish straight and infield at Chang International Circuit during the February 2018 MotoGP test."
+  },
+  {
+    circuitSlug: "chang-international-circuit",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Thanapas.som",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Buriram_Airport_2020.jpg",
+    credit: "Photo: Thanapas.som, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Buriram_Airport_2020.jpg" target="_blank" rel="noopener noreferrer">Thanapas.som</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Buriram_Airport_2020.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    alt: "The low terminal building at Buriram Airport at dusk, with its Thai-script roof sign and lit entrance.",
+    caption: "Buriram Airport terminal at dusk, 2020.",
+    creditPage: true
   },
   {
     circuitSlug: "circuit-de-barcelona-catalunya",
@@ -1004,16 +1081,21 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     circuitSlug: "lusail-international-circuit",
     slot: "photo-getting-there",
     sizes: [
-      { width: 800, height: 533 },
-      { width: 1200, height: 800 }
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
     ],
-    author: "Pit Lane Travel",
-    sourcePageUrl: "https://www.pitlanetravel.com/image-credits",
-    credit: "Graphic: Pit Lane Travel original artwork",
+    author: "Randwick",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Doha_Metro_Red_Line.jpg",
+    credit: "Photo: Randwick, CC0, via Wikimedia Commons",
     creditHtml:
-      'Graphic: <a href="https://www.pitlanetravel.com/image-credits" target="_blank" rel="noopener noreferrer">Pit Lane Travel</a> original artwork',
-    licence: "Original artwork",
-    licenceUrl: "https://www.pitlanetravel.com/image-credits"
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Doha_Metro_Red_Line.jpg" target="_blank" rel="noopener noreferrer">Randwick</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Doha_Metro_Red_Line.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    alt: "A grey Doha Metro Red Line train approaches along an elevated track with the Doha skyline behind it.",
+    caption: "A Doha Metro Red Line train, 2024.",
+    creditPage: true
   },
   {
     circuitSlug: "lusail-international-circuit",
@@ -1025,28 +1107,50 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     ],
     author: "Box Repsol",
     sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg",
+      "https://commons.wikimedia.org/wiki/File:2012_Qatar_Grand_Prix_start.jpg",
     credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:2012_Qatar_Grand_Prix_start.jpg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:2012_Qatar_Grand_Prix_start.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    alt: "A pack of MotoGP bikes accelerates away from the start line under floodlights at night, with spectators along the pit wall and a grandstand behind.",
+    caption:
+      "The MotoGP start at Losail International Circuit, now Lusail, in 2012."
   },
   {
     circuitSlug: "lusail-international-circuit",
     slot: "photo-overview",
     sizes: [
-      { width: 800, height: 533 },
-      { width: 1200, height: 800 }
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
     ],
-    author: "Box Repsol",
-    sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg",
-    credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
+    author: "Trinidade",
+    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
+    credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Trinidade</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    alt: "Spectators in a roofed grandstand look along the floodlit straight and pit lane of Losail International Circuit at night.",
+    caption:
+      "Fans watch the MotoGP race under the floodlights at Losail, now Lusail, in 2013.",
+    creditPage: true
+  },
+  {
+    circuitSlug: "lusail-international-circuit",
+    slot: "photo-overview-mobile",
+    sizes: [{ width: 960, height: 1200 }],
+    author: "Trinidade",
+    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
+    credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Trinidade</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    alt: "Spectators in a roofed grandstand look along the floodlit straight and pit lane of Losail International Circuit at night.",
+    caption:
+      "Fans watch the MotoGP race under the floodlights at Losail, now Lusail, in 2013."
   },
   {
     circuitSlug: "lusail-international-circuit",
@@ -1096,6 +1200,43 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:IFEMA_(Campo_de_las_Naciones)_01.jpg" target="_blank" rel="noopener noreferrer">Luis García</a>, via <a href="https://commons.wikimedia.org/wiki/File:IFEMA_(Campo_de_las_Naciones)_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
     licence: "CC BY-SA 3.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    circuitSlug: "madring",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Txemari. (Navarra)",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:IFEMA_(Madrid)_Espa%C3%B1a._(55009249127).jpg",
+    credit: "Photo: Txemari. (Navarra), CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:IFEMA_(Madrid)_Espa%C3%B1a._(55009249127).jpg" target="_blank" rel="noopener noreferrer">Txemari. (Navarra)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:IFEMA_(Madrid)_Espa%C3%B1a._(55009249127).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    alt: "The glass-fronted IFEMA Madrid exhibition pavilion with its red logo and a large video screen, seen across a hedge and a slip road under a blue sky.",
+    caption:
+      "The IFEMA Madrid exhibition centre entrance, the complex that Madring is built around, November 2025.",
+    creditPage: true
+  },
+  {
+    circuitSlug: "madring",
+    slot: "photo-overview-mobile",
+    sizes: [{ width: 960, height: 1200 }],
+    author: "Txemari. (Navarra)",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:IFEMA_(Madrid)_Espa%C3%B1a._(55009249127).jpg",
+    credit: "Photo: Txemari. (Navarra), CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:IFEMA_(Madrid)_Espa%C3%B1a._(55009249127).jpg" target="_blank" rel="noopener noreferrer">Txemari. (Navarra)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:IFEMA_(Madrid)_Espa%C3%B1a._(55009249127).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    alt: "The glass-fronted IFEMA Madrid exhibition pavilion with its red logo and a large video screen, seen across a hedge and a slip road under a blue sky.",
+    caption:
+      "The IFEMA Madrid exhibition centre entrance, the complex that Madring is built around, November 2025."
   },
   {
     circuitSlug: "marina-bay-street-circuit",
