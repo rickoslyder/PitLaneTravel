@@ -16,8 +16,12 @@ import { f1RaceTripCost2027Faq } from "@/data/guides/f1-race-trip-cost-2027-faq"
 import { f1TicketsAfterYouBuyFaq } from "@/data/guides/f1-tickets-after-you-buy-refunds-transfers-resale-faq"
 import { f1WhichDayToGoFaq } from "@/data/guides/f1-which-day-to-go-faq"
 import { indianapolis5002027FirstTimerFaq } from "@/data/guides/indianapolis-500-2027-first-timer-guide-faq"
+import { hondaIndy200MidOhio2027Faq } from "@/data/guides/honda-indy-200-mid-ohio-2027-planner-faq"
 import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on-sale-dates-faq"
+import { indycarPhoenix2027Faq } from "@/data/guides/indycar-phoenix-2027-planner-faq"
 import { motogp2027FirstTimerFaq } from "@/data/guides/motogp-2027-first-timer-guide-faq"
+import { motogpSachsenring2027Faq } from "@/data/guides/motogp-sachsenring-2027-tickets-travel-guide-faq"
+import { sixHoursOfSpa2027Faq } from "@/data/guides/6-hours-of-spa-2027-tickets-planner-faq"
 import { wecLaunchWeekFaq } from "@/data/guides/wec-2027-launch-week-faq"
 import { whereToStayF1RaceWeekendFaq } from "@/data/guides/where-to-stay-f1-race-weekend-faq"
 import { resolveGuideFacts } from "@/lib/guide-facts"
@@ -73,7 +77,11 @@ const NEW_GUIDE_SLUGS = new Set([
   "24-hours-of-le-mans-2027-first-timer-guide",
   "f1-hospitality-vs-grandstand-2027",
   INDY_500_FIRST_TIMER_GUIDE,
-  INDYCAR_ON_SALE_GUIDE
+  INDYCAR_ON_SALE_GUIDE,
+  "6-hours-of-spa-2027-tickets-planner",
+  "motogp-sachsenring-2027-tickets-travel-guide",
+  "honda-indy-200-mid-ohio-2027-planner",
+  "indycar-phoenix-2027-planner"
 ])
 
 function faqJsonLdForNewGuide(slug: string) {
@@ -113,6 +121,18 @@ function faqJsonLdForNewGuide(slug: string) {
   }
   if (slug === INDYCAR_ON_SALE_GUIDE) {
     return indycar2027TicketOnSaleFaq
+  }
+  if (slug === "6-hours-of-spa-2027-tickets-planner") {
+    return sixHoursOfSpa2027Faq
+  }
+  if (slug === "motogp-sachsenring-2027-tickets-travel-guide") {
+    return motogpSachsenring2027Faq
+  }
+  if (slug === "honda-indy-200-mid-ohio-2027-planner") {
+    return hondaIndy200MidOhio2027Faq
+  }
+  if (slug === "indycar-phoenix-2027-planner") {
+    return indycarPhoenix2027Faq
   }
   return null
 }
