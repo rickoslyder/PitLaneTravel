@@ -40,7 +40,7 @@ export const abuDhabiGrandPrixTravelGuideFaq = {
       name: "When is the Abu Dhabi Grand Prix?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The 2026 Abu Dhabi Grand Prix runs Friday 4 to Sunday 6 December at Yas Marina Circuit, with the race at 17:00 local time (13:00 UTC) on Sunday 6 December, as the final round of the season. The 2027 race is scheduled for 10–12 December 2027 and will be a Sprint weekend. Dates were checked against formula1.com on 31 Oct 2026; check there before you book."
+        text: "The 2027 Abu Dhabi Grand Prix is on December 10–12, 2027, at Yas Marina Circuit, and it will be a Sprint weekend. Session times haven't been announced yet. The 2026 race was held on Sunday, December 6, 2026, as the final round of the season. Dates checked against formula1.com on December 7, 2026; check there before you book."
       }
     },
     {
@@ -48,7 +48,7 @@ export const abuDhabiGrandPrixTravelGuideFaq = {
       name: "Where should I stay for the Abu Dhabi Grand Prix?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Stay on Yas Island if you can afford it and find a room. You're closest to the circuit and avoid the worst of the post-race traffic. Downtown Abu Dhabi is the middle option, with more choice and a taxi or bus 190 ride to Yas. Dubai usually has the most hotel choice, but it adds a much longer transfer each day, which matters after a late-finishing race."
+        text: "Stay on Yas Island if you can afford it and find a room. You were closest to the circuit and avoided the worst of the post-race traffic. Downtown Abu Dhabi is the middle option, with more choice and a taxi or bus 190 ride to Yas. Dubai usually has the most hotel choice, but it adds a much longer transfer each day, which matters after a late-finishing race."
       }
     },
     {
@@ -56,7 +56,7 @@ export const abuDhabiGrandPrixTravelGuideFaq = {
       name: "How do I get to Yas Marina Circuit?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "By taxi or ride-hail, by bus 190 from Abu Dhabi Bus Station, or by car to Yas Mall (paid parking) and then the race-weekend shuttle, which the transport authority ran from there in 2025. From Dubai, take the bus from Al Ghubaiba to Abu Dhabi Bus Station, then route 190, or go by road."
+        text: "By taxi or ride-hail, by bus 190 from Abu Dhabi Bus Station, or by car to Yas Mall (paid parking) and then the race-weekend shuttle, which the transport authority ran from there in 2025. The 2027 plan hasn't been announced yet. From Dubai, take the bus from Al Ghubaiba to Abu Dhabi Bus Station, then route 190, or go by road."
       }
     },
     {
@@ -64,7 +64,7 @@ export const abuDhabiGrandPrixTravelGuideFaq = {
       name: "How much are Abu Dhabi GP tickets?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "As of 16 November 2026, most F1 Tickets grandstands are sold out, including West, North Straight, West Straight and Abu Dhabi Hill. Sunset Lounge and Shams Suite were still listed on F1 Tickets. The official promoter site lists the South Grandstand from AED 2,095. Other promoter starting prices were last checked 31 October 2026 and may have changed. Prices change, so recheck them on the official sites."
+        text: "2027 prices haven't been published yet. General admission is on a waitlist on the official F1 ticket store. For a guide to the price range: in 2026, most F1 Tickets grandstands had sold out by November 16, 2026, including West, North Straight, West Straight and Abu Dhabi Hill, and the official promoter site listed the South Grandstand from AED 2,095. Check prices on the official sites before you buy."
       }
     },
     {
@@ -77,10 +77,10 @@ export const abuDhabiGrandPrixTravelGuideFaq = {
     },
     {
       "@type": "Question",
-      name: "Is the 2026 race definitely going ahead?",
+      name: "Did the 2026 race go ahead?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "As of 31 Oct 2026, it's on the official F1 calendar with unchanged dates, and dates are subject to that calendar. Media report an unconfirmed Imola contingency. Check formula1.com and book flexible or refundable travel."
+        text: "Yes. It was held as scheduled, on Sunday, December 6, 2026. The 2027 race is on the official F1 calendar for December 10–12, 2027."
       }
     },
     {
@@ -96,7 +96,7 @@ export const abuDhabiGrandPrixTravelGuideFaq = {
       name: "Can I do the Abu Dhabi GP as a day trip from Dubai?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. Fans report roughly 1 to 1.5 hours each way by car (2024–2025); we found no official time. Expect a late return, and keep bookings refundable."
+        text: "Yes. Fans reported roughly 1 to 1.5 hours each way by car (2024–2025); we found no official time. Expect a late return, and keep bookings refundable."
       }
     },
     {
@@ -104,7 +104,7 @@ export const abuDhabiGrandPrixTravelGuideFaq = {
       name: "Can I go to Qatar and Abu Dhabi on one trip?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. In 2026 the races are a week apart (29 November and 6 December), and in 2027 they're back to back (3–5 and 10–12 December). Dates are subject to the official F1 calendar, so book flexible or refundable travel."
+        text: "Yes. In 2027 the races are back to back: Qatar on December 3–5 and Abu Dhabi on December 10–12. In 2026 they were a week apart (November 29 and December 6). Dates are subject to the official F1 calendar, so book flexible or refundable travel."
       }
     }
   ]

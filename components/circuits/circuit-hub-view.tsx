@@ -21,6 +21,22 @@ import {
 import { listPhrase } from "@/lib/circuit-hubs"
 import { GRANDSTAND_PRICE_LEGEND } from "@/lib/grandstand-copy"
 import { serializeJsonLd } from "@/lib/site-metadata"
+import {
+  CircuitPicker,
+  type CircuitPickerOption
+} from "@/components/circuits/circuit-picker"
+import { LocatorThumb } from "@/components/circuits/locator-thumb"
+import { circuitTypeForSlug } from "@/data/indycar-circuit-types"
+import { countryFromPlace } from "@/lib/circuit-locator"
+import { countryFlagEmoji } from "@/lib/country-flag"
+import {
+  CircuitTravelFactCards,
+  CircuitTravelSections
+} from "@/components/circuits/circuit-travel-sections"
+import { IndyCarCircuitBlock } from "@/components/indycar/indycar-circuit-block"
+import { withIndyCarFaqJsonLd } from "@/components/indycar/indycar-json-ld"
+import { IndyCarPhotoFigure } from "@/components/indycar/indycar-photo"
+import { getBuiltIndyCarVenue } from "@/content/indycar-venues"
 import { cn } from "@/lib/utils"
 
 const LINK = "underline underline-offset-4"
@@ -58,6 +74,9 @@ function Section({
 }) {
   return (
     <section aria-labelledby={id} className="min-w-0 space-y-4 border-t pt-8">
+      {id === "getting-around" ? (
+        <span id="getting-around-on-race-weekend" className="scroll-mt-24" />
+      ) : null}
       <h2 id={id} className="text-h2 scroll-mt-24 font-semibold">
         {CIRCUIT_HUB_SECTION_LABELS[id]}
       </h2>
@@ -120,6 +139,30 @@ function HubPhoto({
         <CreditLine photo={photo} />
       </figcaption>
     </figure>
+  )
+}
+
+/** A photograph with a different file below 768px, credited with each image. */
+function ResponsiveHubPhoto({
+  photo,
+  mobilePhoto,
+  sizes,
+  className
+}: {
+  photo: CircuitHubPhoto
+  mobilePhoto: CircuitHubPhoto
+  sizes: string
+  className?: string
+}) {
+  return (
+    <>
+      <div className={cn("hidden md:block", className)}>
+        <HubPhoto photo={photo} sizes={sizes} />
+      </div>
+      <div className={cn("md:hidden", className)}>
+        <HubPhoto photo={mobilePhoto} sizes={sizes} />
+      </div>
+    </>
   )
 }
 
@@ -254,6 +297,15 @@ function Hero({ hub }: { hub: CircuitHub }) {
           className="max-w-4xl"
           imageClassName="aspect-video object-cover"
         />
+      ) : image?.kind === "indycar" ? (
+        <div className="max-w-4xl">
+          <IndyCarPhotoFigure
+            photo={image.photo}
+            mobileSrc={image.mobileSrc}
+            sizes="(min-width: 960px) 896px, 100vw"
+            priority
+          />
+        </div>
       ) : image ? (
         <figure className="max-w-4xl">
           <Image
@@ -269,6 +321,24 @@ function Hero({ hub }: { hub: CircuitHub }) {
             <RacePhotoCredit credit={image.credit} />
           </figcaption>
         </figure>
+      ) : hub.geo ? (
+        <LocatorThumb
+          name={hub.name}
+          label={hub.place}
+          latitude={hub.geo.latitude}
+          longitude={hub.geo.longitude}
+          circuitType={circuitTypeForSlug(hub.slug)}
+          flag={countryFlagEmoji(countryFromPlace(hub.place))}
+          nextRace={
+            nextRaces[0]
+              ? {
+                  title: nextRaces[0].title,
+                  dates: nextRaces[0].dates,
+                  href: nextRaces[0].href
+                }
+              : null
+          }
+        />
       ) : null}
     </section>
   )
@@ -579,15 +649,28 @@ function Sources({ hub }: { hub: CircuitHub }) {
 }
 
 /** Server-rendered circuit hub. A section with no data is not rendered. */
-export function CircuitHubView({ hub }: { hub: CircuitHub }) {
+export function CircuitHubView({
+  hub,
+  circuitPicker = []
+}: {
+  hub: CircuitHub
+  circuitPicker?: readonly CircuitPickerOption[]
+}) {
   const has = (id: CircuitHubSectionId) =>
     hub.sections.some(section => section.id === id)
   const navSections = hub.sections.filter(section => section.id !== "key-facts")
+  const indycar = getBuiltIndyCarVenue(hub.slug)
+  const otherSeries = hub.series.filter(name => !/indycar/i.test(name))
+  const jsonLd = withIndyCarFaqJsonLd(
+    buildCircuitHubJsonLd(hub),
+    indycar,
+    hub.path
+  )
 
   return (
     <div className="mx-auto w-full min-w-0 max-w-screen-xl space-y-8 px-4 pb-16 text-base sm:px-6">
       <SiteBreadcrumb items={hub.crumbs} />
-      {buildCircuitHubJsonLd(hub).map(data => (
+      {jsonLd.map(data => (
         <script
           key={String(data["@id"])}
           type="application/ld+json"
@@ -595,15 +678,28 @@ export function CircuitHubView({ hub }: { hub: CircuitHub }) {
         />
       ))}
       <Hero hub={hub} />
+      {circuitPicker.length > 0 ? (
+        <CircuitPicker circuits={circuitPicker} currentSlug={hub.slug} />
+      ) : null}
+      {hub.travel ? <CircuitTravelFactCards travel={hub.travel} /> : null}
       {has("key-facts") ? <KeyFacts hub={hub} /> : null}
       {hub.overviewPhoto ? (
-        <HubPhoto
-          photo={hub.overviewPhoto}
-          sizes={BODY_PHOTO_SIZES}
-          className="max-w-reading"
-        />
+        hub.overviewPhotoMobile ? (
+          <ResponsiveHubPhoto
+            photo={hub.overviewPhoto}
+            mobilePhoto={hub.overviewPhotoMobile}
+            sizes={BODY_PHOTO_SIZES}
+            className="max-w-reading"
+          />
+        ) : (
+          <HubPhoto
+            photo={hub.overviewPhoto}
+            sizes={BODY_PHOTO_SIZES}
+            className="max-w-reading"
+          />
+        )
       ) : null}
-      {navSections.length > 0 ? (
+      {navSections.length > 0 || indycar ? (
         <nav aria-label="On this page">
           <ul className="flex flex-wrap gap-x-6">
             {navSections.map(section => (
@@ -613,14 +709,28 @@ export function CircuitHubView({ hub }: { hub: CircuitHub }) {
                 </a>
               </li>
             ))}
+            {indycar ? (
+              <li>
+                <a href="#indycar" className={TAP_LINK}>
+                  IndyCar
+                </a>
+              </li>
+            ) : null}
           </ul>
         </nav>
       ) : null}
       {has("races") ? <Races hub={hub} /> : null}
       {has("tickets") ? <Tickets hub={hub} /> : null}
       {hub.seating ? <Seating seating={hub.seating} /> : null}
-      {has("getting-there") ? <GettingThere hub={hub} /> : null}
-      {has("getting-around") ? <GettingAround hub={hub} /> : null}
+      <IndyCarCircuitBlock venue={indycar} otherSeries={otherSeries} />
+      {hub.travel ? (
+        <CircuitTravelSections hub={hub} />
+      ) : (
+        <>
+          {has("getting-there") ? <GettingThere hub={hub} /> : null}
+          {has("getting-around") ? <GettingAround hub={hub} /> : null}
+        </>
+      )}
       {hub.fanTips ? <FanTips tips={hub.fanTips} /> : null}
       {hub.whatToBring ? (
         <Section id="know-before-you-go">

@@ -44,6 +44,11 @@ export function FanTipsBoxView({ tips }: { tips: FanTipsBox }) {
           </h2>
         }
       >
+        {tips.reportsNote ? (
+          <p className="text-muted-foreground text-base italic">
+            {tips.reportsNote}
+          </p>
+        ) : null}
         <p className="text-muted-foreground text-base italic">
           <FanTipStatusParts parts={fanTipsStatusParts(tips)} />
         </p>

@@ -1,0 +1,123 @@
+{
+  "slug": "hungaroring",
+  "sources": [
+    "https://hungaroring.hu/site/en/media/news/public-transport"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Budapest Ferenc Liszt International",
+        "code": "BUD",
+        "distance": "about 34 km",
+        "note": "Take a car or taxi.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "HÉV train and free fan bus",
+      "Tickets for the HÉV"
+    ],
+    "stayAreas": [
+      {
+        "name": "Budapest, Örs vezér tér (Zugló / District X)",
+        "summary": "The start of the HÉV line to Kerepes for the fan bus."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Hungaroring is at Mogyoród, north-east of Budapest. It hosts the F1 Hungarian Grand Prix. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Budapest Ferenc Liszt International (BUD)",
+              "text": "about 34 km from the circuit. Take a car or taxi."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "hev-train-and-free-fan-bus",
+          "title": "HÉV train and free fan bus",
+          "intro": "On race weekend, the HÉV suburban train runs from Örs vezér tér to Kerepes, with extra carriages and more trains than usual. From Kerepes, free Volánbusz fan buses run to Gate 3, timed to meet the HÉV in both directions.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "tickets-for-the-hev",
+          "title": "Tickets for the HÉV",
+          "intro": "Budapest passes are only valid as far as Ilonatelep. Buy a supplementary ticket to Kerepes, ideally in advance.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Get your supplementary HÉV ticket before you travel."
+            },
+            {
+              "text": "The fan buses drop you at Gate 3."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "budapest-ors-vezer-ter-zuglo-district-x",
+          "title": "Budapest, Örs vezér tér (Zugló / District X)",
+          "body": "The start of the HÉV line to Kerepes for the fan bus."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at hungaroring",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "hungaroring",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at hungaroring",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near hungaroring",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#hungarian-grand-prix"
+}

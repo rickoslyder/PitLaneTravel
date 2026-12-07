@@ -14,6 +14,8 @@ import {
   planYourTripAccessibleName
 } from "@/components/races/tickets/ticket-presentation"
 import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
+import { ticketChip } from "@/lib/race-tile"
+import type { CircuitType } from "@/data/indycar-circuit-types"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
 import type { RaceTiming } from "@/lib/race-calendar-window"
 import { cn } from "@/lib/utils"
@@ -53,6 +55,7 @@ export type ListingCardModel = {
   fallbackAccent?: string | null
   fallbackCountry: string | null
   fallbackDate?: string | null
+  fallbackCircuitType?: CircuitType | null
   fallbackAlt?: string | null
 }
 
@@ -121,6 +124,12 @@ function ListingCtas({ model }: { model: ListingCardModel }) {
 }
 
 export function ListingCardView({ model }: { model: ListingCardModel }) {
+  const chip = ticketChip({
+    slug: model.slug,
+    listingState: model.listingState,
+    finished: model.timing === "past",
+    cancelled: model.cancelled
+  })
   const badges = (
     <>
       {model.seriesLabel ? (
@@ -156,7 +165,15 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
     >
       <div className="race-listing-main contents">
         <CardHeader className="race-listing-header pb-4">
-          <div className="race-listing-photo relative aspect-[16/9] overflow-hidden rounded-lg">
+          <div
+            className={cn(
+              "race-listing-photo relative aspect-[16/9] rounded-lg",
+              // The photo fills and clips to the frame. The fallback makes
+              // the frame a flex column so it fills the aspect ratio and can
+              // still grow with its type.
+              model.image ? "overflow-hidden" : "flex flex-col"
+            )}
+          >
             <div className="race-listing-badges-overlay absolute left-2 top-2 z-10 flex gap-1.5">
               {badges}
             </div>
@@ -191,15 +208,27 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
                 <RacePhotoCredit credit={model.photoCredit} />
               </div>
             ) : null}
-            <div className={cn(model.image && "hidden")}>
+            <div
+              className={cn(
+                // Let the fallback be the frame's flex item so it fills the
+                // aspect ratio instead of sitting at its content height.
+                !model.image && "contents",
+                model.image && "hidden"
+              )}
+            >
               <RaceImageFallback
                 title={model.fallbackTitle}
                 circuitName={model.fallbackCircuit}
                 // The card already lays its series badge over this corner.
                 series={model.seriesLabel ? null : model.fallbackSeries}
+                // The frame no longer clips the fallback, so round it here.
+                className="rounded-lg"
                 accentColor={model.fallbackAccent}
                 country={model.fallbackCountry}
-                dateLabel={model.fallbackDate}
+                dateLabel={model.dateLabel || model.fallbackDate}
+                circuitType={model.fallbackCircuitType}
+                ticketLabel={chip?.label ?? null}
+                ticketStatus={chip?.status ?? null}
                 alt={model.fallbackAlt}
               />
             </div>
@@ -262,9 +291,10 @@ export const raceListingListStyles = `
 [data-race-view="list"] .race-listing-content{padding-bottom:.5rem;row-gap:.375rem}
 [data-race-view="list"] .race-listing-title-row > [data-coverage-badge]{margin-top:0}
 .race-listing-title-row > [data-coverage-badge]{margin-top:.625rem}
+.race-listing-photo[data-race-photo-failed]{display:flex;flex-direction:column;overflow:visible !important}
 .race-listing-photo[data-race-photo-failed] .race-listing-img,
 .race-listing-photo[data-race-photo-failed] .race-photo-credit{display:none !important}
-.race-listing-photo[data-race-photo-failed] > .hidden{display:block !important}
+.race-listing-photo[data-race-photo-failed] > .hidden{display:contents !important}
 [data-race-view="list"] .race-photo-credit{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 [data-race-view="list"] .race-listing-photo [data-race-fallback-copy]{padding:.375rem !important}
 [data-race-view="list"] .race-listing-photo [data-race-image-fallback] p{font-size:10px !important;line-height:1.15 !important;-webkit-line-clamp:2}

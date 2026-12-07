@@ -1,0 +1,191 @@
+{
+  "slug": "fuji-speedway",
+  "sources": [
+    "https://fujispeedway.jp/motorsports/service/z6av24_yxd2",
+    "https://en.fujimotorsportsforest.jp/motorsports/ticket-detail/g_6lk99h3uy",
+    "https://fujimotorsportsforest.jp/motorsports/ticket/2026-wec-rd6"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Tokyo Haneda",
+        "code": "HND",
+        "distance": null,
+        "note": "Hire a car and take the Tomei Expressway, or take the train to Gotemba, then the bus.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Mt. Fuji Shizuoka Airport",
+        "code": "FSZ",
+        "distance": null,
+        "note": "by hire car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Tokyo Narita",
+        "code": "NRT",
+        "distance": null,
+        "note": "Hire a car, or take the train through Tokyo to Gotemba, then the bus.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By train and bus",
+      "Parking (2026 WEC)",
+      "Event bus from Gotemba Station"
+    ],
+    "stayAreas": [
+      {
+        "name": "Gotemba",
+        "summary": "The station town for the event bus and the regular bus."
+      },
+      {
+        "name": "Oyama (Suruga-Oyama Station)",
+        "summary": "The nearest rail station to the West Gate. It's served by bus."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Fuji Speedway is in Oyama, Shizuoka, at the foot of Mount Fuji. It hosts the FIA WEC 6 Hours of Fuji, as well as Super Formula and Super GT. The event bus and parking details below are from the 2026 WEC weekend, and the 2027 details haven't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Tokyo Haneda (HND)",
+              "text": "Hire a car and take the Tomei Expressway, or take the train to Gotemba, then the bus."
+            },
+            {
+              "label": "Mt. Fuji Shizuoka Airport (FSZ)",
+              "text": "by hire car."
+            },
+            {
+              "label": "Tokyo Narita (NRT)",
+              "text": "Hire a car, or take the train through Tokyo to Gotemba, then the bus."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-train-and-bus",
+          "title": "By train and bus",
+          "intro": "The nearest stations are Gotemba and Suruga-Oyama. On Saturdays, Sundays and public holidays, the Fujikyu route bus (Fuji Cemetery line) runs to the circuit. Get off at \"FUJI SPEEDWAY West Gate\". The East Gate stop means a 40-minute steep walk uphill. The times below are the 2026 WEC weekend timetable.",
+          "items": [
+            {
+              "label": "From Gotemba Station",
+              "text": "¥570 one way. Buses leave at 09:40 (arriving 10:03) and 10:35 (arriving 10:58). The bus back leaves the West Gate at 14:03 and reaches Gotemba at 14:30."
+            },
+            {
+              "label": "From Suruga-Oyama Station",
+              "text": "¥660, a 14-minute ride. Departures run through the day from 08:35, and buses return to Oyama Station from 10:03 until 16:03."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "parking-2026-wec",
+          "title": "Parking (2026 WEC)",
+          "intro": "Same-day parking was sold at the entrance gate, first come, first served, and cost extra on top of admission.",
+          "items": [
+            {
+              "label": "Friday only",
+              "text": "car ¥1,500, motorcycle ¥1,000."
+            },
+            {
+              "label": "From Saturday opening to the end of the final race",
+              "text": "car ¥3,000, motorcycle ¥1,500."
+            },
+            {
+              "label": "From 18:00 Saturday to the end of the final race",
+              "text": "car ¥2,000, motorcycle ¥1,000."
+            },
+            {
+              "label": "Buses",
+              "text": "¥4,000 a day."
+            }
+          ],
+          "body": "Advance designated car parks cost ¥7,700 to ¥38,000 and all sold out. No 2027 parking prices have been published."
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "event-bus-from-gotemba-station",
+          "title": "Event bus from Gotemba Station",
+          "intro": "For the 2026 WEC weekend, Fuji Kyuko ran direct buses from Gotemba Station to Fuji Speedway. Adults paid ¥720 one way or ¥1,350 return, and children ¥360 or ¥680. Buses ran to the circuit from 07:00, with the last arriving at 11:00, and came back from 14:00 to 18:30. Direct buses also ran from Kaisei Station (adults ¥1,540) and Shin-Matsuda Station (adults ¥1,430).",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "The last event bus reached the circuit at 11:00, so set off early."
+            },
+            {
+              "text": "If you're driving, arrive early. Same-day parking was first come, first served."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "gotemba",
+          "title": "Gotemba",
+          "body": "The station town for the event bus and the regular bus."
+        },
+        {
+          "id": "oyama-suruga-oyama-station",
+          "title": "Oyama (Suruga-Oyama Station)",
+          "body": "The nearest rail station to the West Gate. It's served by bus."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at fuji-speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "fuji-speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at fuji-speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near fuji-speedway",
+      "src": null
+    }
+  ]
+}

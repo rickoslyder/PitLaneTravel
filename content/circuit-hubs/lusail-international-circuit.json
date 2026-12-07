@@ -1,0 +1,149 @@
+{
+  "slug": "lusail-international-circuit",
+  "sources": [
+    "https://www.lcsc.qa/formula1-2026/spectators-guide",
+    "https://visitqatar.com/intl-en/things-to-do/adventure-sports/sports-venues/lusail-international-circuit"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Hamad International",
+        "code": "DOH",
+        "distance": "about 30 km",
+        "note": "34 minutes by road. Or take the Doha Metro Red Line to Qatar University station, then the free shuttle. Or take a taxi.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road and parking",
+      "Free Metro and shuttle",
+      "Taxi and Uber"
+    ],
+    "stayAreas": [
+      {
+        "name": "Around Qatar University station",
+        "summary": "The start point for the free shuttle."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Lusail International Circuit is in Lusail, north of Doha. It hosts the F1 Qatar Grand Prix and MotoGP's Qatar Grand Prix. The details below are from the organiser's 2026 F1 spectator guide, and the 2027 guide hasn't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "items": [
+            {
+              "label": "Hamad International (DOH)",
+              "text": "About 30 km, then 34 minutes by road. Or take the Doha Metro Red Line to Qatar University station, then the free shuttle. Or take a taxi."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road-and-parking",
+          "title": "By road and parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "Parking at the circuit is free."
+            },
+            {
+              "text": "Take Exit 29B on Al Khor Coastal Road or Exit 16 on Al Shamal Road (Exit 32 for some car parks), then follow the signs and marshals."
+            },
+            {
+              "text": "Expect congestion. Car-sharing is encouraged."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "free-metro-and-shuttle",
+          "title": "Free Metro and shuttle",
+          "intro": "Ticket holders ride the Doha Metro and the shuttle buses free all weekend. Take the Red Line to Qatar University station, then the free shuttle, mostly electric buses, to the gates.\n\nIn 2026 the Metro ran from 05:00 until 01:30 or 02:00, and the shuttles ran into the early hours, depending on the day. Check the spectator guide for each day's times.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "taxi-and-uber",
+          "title": "Taxi and Uber",
+          "intro": null,
+          "items": [
+            {
+              "text": "Karwa taxis and Uber can drop off at the venue."
+            },
+            {
+              "text": "To leave, only Karwa taxis are available. Uber and Badr-Go have specific requirements, and signs lead from the Fan Zone to the Uber rank."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Use the free Metro and shuttle. Your ticket covers both."
+            },
+            {
+              "text": "If you're driving, allow for congestion on the way in and out."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "around-qatar-university-station",
+          "title": "Around Qatar University station",
+          "body": "The start point for the free shuttle."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at lusail-international-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "lusail-international-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at lusail-international-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near lusail-international-circuit",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#qatar-grand-prix"
+}

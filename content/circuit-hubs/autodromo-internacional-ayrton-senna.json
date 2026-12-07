@@ -1,0 +1,177 @@
+{
+  "slug": "autodromo-internacional-ayrton-senna",
+  "sources": [
+    "https://goias.gov.br/esporte/governo-de-goias-estrutura-operacao-especial-de-mobilidade-para-o-motogp-em-goiania/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Goiânia Santa Genoveva International Airport",
+        "code": "GYN",
+        "distance": null,
+        "note": "Take a taxi or app car, or a city bus to Terminal Praça da Bíblia, then the event shuttle bus.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Brasília International Airport",
+        "code": "BSB",
+        "distance": null,
+        "note": "Hire a car or take an intercity coach to Goiânia.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Road and parking",
+      "Event shuttle buses",
+      "Taxis and app cars"
+    ],
+    "stayAreas": [
+      {
+        "name": "Setor Central (near Terminal Paulo Garcia)",
+        "summary": "Central Goiânia."
+      },
+      {
+        "name": "Setor Leste Universitário (near Terminal Praça da Bíblia)",
+        "summary": "This is also the terminal the city bus from the airport serves."
+      },
+      {
+        "name": "Setor Pedro Ludovico and Setor Marista (near Terminal Isidória)",
+        "summary": "Terminal Isidória was one of the official event-shuttle terminals."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The circuit sits on the GO-020 on the eastern edge of Goiânia. The travel plan below is the one the Goiás state government ran for the 2026 MotoGP Grand Prix of Brazil. The 2027 plan hasn't been published yet, so check again before race week. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Goiânia Santa Genoveva International Airport (GYN)",
+              "text": "Take a taxi or app car, or a city bus to Terminal Praça da Bíblia, then the event shuttle bus."
+            },
+            {
+              "label": "Brasília International Airport (BSB)",
+              "text": "Hire a car or take an intercity coach to Goiânia."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "road-and-parking",
+          "title": "Road and parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "On competition days in 2026 the GO-020 was closed to traffic from 05:00 to 20:00 around the circuit: from km 0.5 (the Av. José Hermano junction) to km 6.2 (Av. Primeira Marginal Leste) towards Bela Vista, and from km 11 (GO-536) to km 3.1 (under the Av. Alphaville viaduct) in the other direction."
+            },
+            {
+              "text": "There was no driving to the gate. About 13,500 park-and-ride spaces were set up at Estádio Serra Dourada, Centro Cultural Oscar Niemeyer, Universidade Paulista (Unip) and around Praça Cívica, with shuttle buses to the circuit. The shuttle ride took about 15 minutes on average."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "event-shuttle-buses",
+          "title": "Event shuttle buses",
+          "intro": "Public transport was the recommended way in. Special RMTC event bus lines ran continuously to the circuit from three public-transport terminals and from the official car parks:",
+          "items": [
+            {
+              "text": "Terminal Isidória (Setor Pedro Ludovico)"
+            },
+            {
+              "text": "Terminal Praça da Bíblia (Setor Leste Universitário)"
+            },
+            {
+              "text": "Terminal Paulo Garcia (Setor Central)"
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "taxis-and-app-cars",
+          "title": "Taxis and app cars",
+          "intro": "Taxis and ride-hailing cars had to use the official drop-off and pick-up points. The main app-car zone was by the Paço Municipal.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "With the GO-020 closed from 05:00, plan to arrive by shuttle rather than by car."
+            },
+            {
+              "text": "Agree your pick-up point before you leave, as app cars can only stop in the official zones."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": "Base yourself near one of the three shuttle terminals and you can ride straight to the circuit.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "setor-central-near-terminal-paulo-garcia",
+          "title": "Setor Central (near Terminal Paulo Garcia)",
+          "body": "Central Goiânia."
+        },
+        {
+          "id": "setor-leste-universitario-near-terminal-praca-da-biblia",
+          "title": "Setor Leste Universitário (near Terminal Praça da Bíblia)",
+          "body": "This is also the terminal the city bus from the airport serves."
+        },
+        {
+          "id": "setor-pedro-ludovico-and-setor-marista-near-terminal-isidoria",
+          "title": "Setor Pedro Ludovico and Setor Marista (near Terminal Isidória)",
+          "body": "Terminal Isidória was one of the official event-shuttle terminals."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at autodromo-internacional-ayrton-senna",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "autodromo-internacional-ayrton-senna",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at autodromo-internacional-ayrton-senna",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near autodromo-internacional-ayrton-senna",
+      "src": null
+    }
+  ]
+}

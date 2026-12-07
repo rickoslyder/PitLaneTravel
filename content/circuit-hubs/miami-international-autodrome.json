@@ -1,0 +1,142 @@
+{
+  "slug": "miami-international-autodrome",
+  "sources": [
+    "https://f1miamigp.com/rideshare/",
+    "https://f1miamigp.com/transportation/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Miami International",
+        "code": "MIA",
+        "distance": "about 22 km",
+        "note": "Take a car, taxi or rideshare. Rideshare drops off at the off-site lots.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Parking",
+      "Free shuttle from Brightline Aventura",
+      "Rideshare"
+    ],
+    "stayAreas": [
+      {
+        "name": "Aventura",
+        "summary": "Brightline Aventura Station has the official free shuttle to Gate 3."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Miami International Autodrome is laid out around Hard Rock Stadium in Miami Gardens, north of downtown Miami. It hosts the F1 Miami Grand Prix. The details below are from the 2026 race, and the 2027 plan hasn't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Miami International (MIA)",
+              "text": "about 22 km from the circuit. Take a car, taxi or rideshare. Rideshare drops off at the off-site lots."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": "Parking must be bought in advance. You can't buy it when you arrive.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "free-shuttle-from-brightline-aventura",
+          "title": "Free shuttle from Brightline Aventura",
+          "intro": "This is the organiser's recommended way in. Get to Brightline Aventura Station (19796 West Dixie Hwy) and take the free shuttle to Entry Gate 3. Shuttles run every 10 minutes, with times varying by day. To get back, use the South Shuttles – Brightline from Gate 3.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "rideshare",
+          "title": "Rideshare",
+          "intro": null,
+          "items": [
+            {
+              "text": "All rideshare lots are off-site, so set your pick-up to a specific lot."
+            },
+            {
+              "text": "Lot 21 (695 NW 199 St) is a 1.4-mile walk to Gate 14B."
+            },
+            {
+              "text": "Expect surge pricing and long waits."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Buy parking before you travel, or use the free Brightline Aventura shuttle."
+            },
+            {
+              "text": "After the race, expect long rideshare waits. The shuttle back to Aventura avoids them."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "aventura",
+          "title": "Aventura",
+          "body": "Brightline Aventura Station has the official free shuttle to Gate 3."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at miami-international-autodrome",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "miami-international-autodrome",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at miami-international-autodrome",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near miami-international-autodrome",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#miami-grand-prix"
+}

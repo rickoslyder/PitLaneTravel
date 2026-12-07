@@ -47,7 +47,8 @@ describe("FanReportBlock", () => {
       "components/races/fan-tips/fan-tips-section.tsx",
       "components/circuits/circuit-hub-view.tsx",
       "components/grandstands/circuit-fans-say.tsx",
-      "components/guides/race-hub-subpage-view.tsx"
+      "components/guides/race-hub-subpage-view.tsx",
+      "components/guides/guide-fan-reports.tsx"
     ]) {
       expect(read(file), file).toContain("<FanReportBlock")
     }

@@ -1,0 +1,150 @@
+{
+  "slug": "pertamina-mandalika-international-circuit",
+  "sources": [
+    "https://gpticket.themandalikagp.com/motogp-mandalika/en/event-guide/",
+    "https://inp.polri.go.id/artikel/west-nusa-tenggara-police-manage-mandalika-motogp-2026-traffic-and-parking-routes",
+    "https://www.themandalikagp.com/page/about/about-us",
+    "https://injourney.id/media-publication/article/bandara-lombok-lokasi-fasilitas-dan-akses-ke-mandalika"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Lombok Zainuddin Abdul Madjid International",
+        "code": "LOP",
+        "distance": "about 25–30 minutes",
+        "note": "via the BIL–Mandalika bypass. Take the free official shuttle, an official airport taxi or a hire car.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Bali Ngurah Rai International",
+        "code": "DPS",
+        "distance": null,
+        "note": "take a domestic flight to Lombok, or a fast boat or ferry to one of Lombok's harbours. Free event shuttles run from the harbours.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Traffic and parking routes",
+      "Free shuttles"
+    ],
+    "stayAreas": [
+      {
+        "name": "Mataram",
+        "summary": "The provincial capital, with a free shuttle from the Islamic Center."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Pertamina Mandalika International Circuit is on the south coast of Lombok, Indonesia. It hosts the MotoGP Grand Prix of Indonesia, provisional for 2027. The organiser, the Mandalika Grand Prix Association, sells official tickets at gpticket.themandalikagp.com. The shuttle and traffic details below are from 2026, and the 2027 shuttle schedule hasn't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": null,
+          "items": [
+            {
+              "label": "Lombok Zainuddin Abdul Madjid International (LOP)",
+              "text": "about 25–30 minutes via the BIL–Mandalika bypass. Take the free official shuttle, an official airport taxi or a hire car."
+            },
+            {
+              "label": "Bali Ngurah Rai International (DPS)",
+              "text": "take a domestic flight to Lombok, or a fast boat or ferry to one of Lombok's harbours. Free event shuttles run from the harbours."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "traffic-and-parking-routes",
+          "title": "Traffic and parking routes",
+          "intro": "In 2026, police set routes by wristband colour. Red wristbands (Grandstands A, B, C and H) went from the BIZAM roundabout along the BIL–Mandalika bypass to the East/Awang car parks and shuttles. Other colours had their own routes.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "free-shuttles",
+          "title": "Free shuttles",
+          "intro": "Free shuttles run to the circuit from the airport, the harbours and the Islamic Center in Mataram. If you drive, park in your designated area and take the shuttle that matches your wristband colour:",
+          "items": [
+            {
+              "label": "Red",
+              "text": "Gate 1"
+            },
+            {
+              "label": "Blue",
+              "text": "Gate 2"
+            },
+            {
+              "label": "Green",
+              "text": "Gate 3."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Check your wristband colour first. It decides your route, car park, shuttle and gate."
+            },
+            {
+              "text": "Flying into Lombok saves the boat trip from Bali."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "mataram",
+          "title": "Mataram",
+          "body": "The provincial capital, with a free shuttle from the Islamic Center."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at pertamina-mandalika-international-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "pertamina-mandalika-international-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at pertamina-mandalika-international-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near pertamina-mandalika-international-circuit",
+      "src": null
+    }
+  ]
+}

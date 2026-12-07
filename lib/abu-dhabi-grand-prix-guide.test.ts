@@ -112,26 +112,29 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
     const guide = getGuide(SLUG)
     expect(guide).not.toBeNull()
     expect(guide!.publishedAt).toBe("2026-10-31")
-    expect(guide!.updatedAt).toBe("2026-11-16")
+    expect(guide!.updatedAt).toBe("2026-12-07")
     expect(guide!.body).toContain(
-      '**Official "from" prices, checked 16 Nov 2026:**'
+      '**What 2026 tickets cost: official "from" prices, checked November 16, 2026.** 2027 prices haven\'t been published yet. Use these only as a guide to the price range.'
+    )
+    expect(guide!.body).toContain(
+      "These are 2026 prices. 2027 prices hadn't been published when we last checked (28 Nov 2026)."
     )
     expect(guide!.body).not.toContain("General admission | AED 745")
     expect(guide!.body).not.toContain("AED 745")
     expect(guide!.body).toContain(
-      "| Promoter [5] | Grandstands | AED 1,895 | Listed 31 October 2026; re-check before you buy |"
+      "| Promoter [5] | Grandstands | AED 1,895 | Listed 31 October 2026; re-check 2027 before you buy |"
     )
     expect(guide!.body).toContain(
-      "| Promoter [5] | South Grandstand | AED 2,095 | On sale |"
+      "| Promoter [5] | South Grandstand | AED 2,095 | Was on sale |"
     )
     expect(guide!.body).toContain(
-      "| Promoter [5] | Premium | AED 2,995 | Listed 31 October 2026; re-check before you buy |"
+      "| Promoter [5] | Premium | AED 2,995 | Listed 31 October 2026; re-check 2027 before you buy |"
     )
     expect(guide!.body).toContain(
-      "| Promoter [5] | Premium hospitality | AED 7,995 | Listed 31 October 2026; re-check before you buy |"
+      "| Promoter [5] | Premium hospitality | AED 7,995 | Listed 31 October 2026; re-check 2027 before you buy |"
     )
     expect(guide!.body).toContain(
-      "| Promoter [5] | Upgrades and concerts | AED 295 | Listed 31 October 2026; re-check before you buy |"
+      "| Promoter [5] | Upgrades and concerts | AED 295 | Listed 31 October 2026; re-check 2027 before you buy |"
     )
     expect(guide!.body).not.toContain("AED 9,795")
     expect(guide!.body).toContain(
@@ -147,14 +150,14 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
       "| F1 Tickets [8] | West Straight Grandstand | — | Sold out (checked 16 November 2026) |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | Sunset Lounge | — | Still listed (checked 16 November 2026) |"
+      "| F1 Tickets [8] | Sunset Lounge | — | Was still listed (checked 16 November 2026) |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | Shams Suite | — | Still listed (checked 16 November 2026) |"
+      "| F1 Tickets [8] | Shams Suite | — | Was still listed (checked 16 November 2026) |"
     )
     expect(guide!.body).not.toContain("No longer listed")
     expect(guide!.body).toContain(
-      "For seats sold out or no longer listed on F1 Tickets, check the promoter: the South Grandstand is listed from AED 2,095."
+      "For seats sold out or no longer listed on F1 Tickets in 2026, the promoter listed the South Grandstand from AED 2,095."
     )
     expect(guide!.body).not.toContain("€379.28")
     expect(guide!.body).not.toContain("€736.24")
@@ -203,7 +206,7 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
       breadcrumb
     )
     expect(article.datePublished).toBe("2026-10-31")
-    expect(article.dateModified).toBe("2026-11-16")
+    expect(article.dateModified).toBe("2026-12-07")
     expect(article["@type"]).toBe("Article")
     expect(breadcrumb["@type"]).toBe("BreadcrumbList")
 

@@ -89,7 +89,8 @@ export function racesCriticalGlobals(css: string): {
 }
 
 /**
- * Dark tokens for the variables the critical sheet uses. The light tokens sit
+ * Dark tokens for the variables the critical sheet uses, plus every brand
+ * token. The light tokens sit
  * on `:where(:root)` (no specificity), so the full sheet's `.dark` still wins
  * once it loads, and this block keeps dark mode right until then.
  */
@@ -109,7 +110,9 @@ export function racesCriticalDarkRule(
     .map(part => part.trim())
     .filter(part => {
       const name = part.split(":")[0]?.trim()
-      return Boolean(name) && used.has(name)
+      // Every brand token ships, used here or not: the full sheet can stay
+      // at media=print for a while, and the page must be on-brand meanwhile.
+      return Boolean(name) && (used.has(name) || name.startsWith("--brand"))
     })
     .map(part => part.replace(/\s*:\s*/, ":"))
   return `@layer base{.dark{${declarations.join(";")}}}`

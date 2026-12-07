@@ -1,0 +1,162 @@
+{
+  "slug": "barber-motorsports-park",
+  "sources": [
+    "https://www.indyalabama.com/event-info/fan-information/",
+    "https://www.indyalabama.com/event-info/parking/",
+    "https://inbirmingham.com/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Birmingham-Shuttlesworth International Airport",
+        "code": "BHM",
+        "distance": null,
+        "note": "about 14 miles (23 km) from the circuit. Hire a car, or take a taxi or rideshare.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Atlanta Hartsfield-Jackson International Airport",
+        "code": "ATL",
+        "distance": null,
+        "note": "Hire a car and take the I-20.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Parking",
+      "Rideshare",
+      "Free trams"
+    ],
+    "stayAreas": [
+      {
+        "name": "Downtown Birmingham",
+        "summary": "City-centre hotels."
+      },
+      {
+        "name": "Leeds, Alabama",
+        "summary": "The small city next to the circuit. It's home to the Sunday offsite car park and shuttle."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Barber Motorsports Park is east of Birmingham, Alabama, next to the city of Leeds. It hosts IndyCar's Children's of Alabama Indy Grand Prix. The 2027 race weekend is April 2–4, and the parking and shuttle details below are from the organiser's 2027 pages. Checked November 29, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Birmingham-Shuttlesworth International Airport (BHM)",
+              "text": "14 miles (23 km) from the circuit. Hire a car, or take a taxi or rideshare."
+            },
+            {
+              "label": "Atlanta Hartsfield-Jackson International Airport (ATL)",
+              "text": "Hire a car and take the I-20."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "label": "Onsite",
+              "text": "each ticket order includes one free onsite parking pass. You reserve it at checkout, while passes last, and space is limited."
+            },
+            {
+              "label": "Offsite on Sunday, April 4",
+              "text": "free parking at The Shops of Grand River, 6200 Grand River Blvd E, Leeds, AL 35094, with free shuttles every few minutes from 7:00 AM to 7:00 PM."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "rideshare",
+          "title": "Rideshare",
+          "intro": "Rideshare cars can enter the park if you show the rideshare app and a rideshare pass, which you need to get in advance. Drop-off is near Lot E.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "free-trams",
+          "title": "Free trams",
+          "intro": "Free trams run around the park from 7:30 AM until an hour after the last track session. They stop at eight points: Main Gate, Lot E / Fan Zone, Lot D / Turn 14, Turns 15/16 camping, the Garage, Lots B/C, Lot A and the museum.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Reserve your free parking pass when you buy tickets. Passes are limited."
+            },
+            {
+              "text": "On Sunday, the offsite car park in Leeds with its shuttle saves queuing for onsite spaces."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "downtown-birmingham",
+          "title": "Downtown Birmingham",
+          "body": "City-centre hotels."
+        },
+        {
+          "id": "leeds-alabama",
+          "title": "Leeds, Alabama",
+          "body": "The small city next to the circuit. It's home to the Sunday offsite car park and shuttle."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at barber-motorsports-park",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "barber-motorsports-park",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at barber-motorsports-park",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near barber-motorsports-park",
+      "src": null
+    }
+  ]
+}

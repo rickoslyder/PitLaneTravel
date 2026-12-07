@@ -1,0 +1,150 @@
+{
+  "slug": "red-bull-ring",
+  "sources": [
+    "https://www.redbullring.com/de/events-tickets/formel-1/anreise/formel-1-anreise-bahn/",
+    "https://www.redbullring.com/de/events-tickets/formel-1/anreise/formel-1-anreise-regionales-bus-shuttle/",
+    "https://www.redbullring.com/de/events-tickets/formel-1/anreise/formel-1-anreise-flugzeug/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Graz Airport",
+        "code": "GRZ",
+        "distance": "88 km",
+        "note": "Take a car, or the train via Graz to Knittelfeld and then the free shuttle.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By train",
+      "F1 Freizeit-Ticket",
+      "Free shuttle buses",
+      "Nightline Murtal"
+    ],
+    "stayAreas": [
+      {
+        "name": "Knittelfeld",
+        "summary": "The station with the free shuttle every 20 minutes."
+      },
+      {
+        "name": "Judenburg",
+        "summary": "The bus station with the free shuttle every 30 minutes."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Red Bull Ring is at Spielberg, in the Murtal valley of Styria, Austria. It hosts the F1 Austrian Grand Prix and MotoGP's Austrian Grand Prix. The shuttle details below are from the circuit's current F1 travel pages. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Graz Airport (GRZ)",
+              "text": "88 km from the circuit. Take a car, or the train via Graz to Knittelfeld and then the free shuttle."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-train",
+          "title": "By train",
+          "intro": "ÖBB trains run from across Austria to Knittelfeld, where a free shuttle bus takes you to the circuit.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "f1-freizeit-ticket",
+          "title": "F1 Freizeit-Ticket",
+          "intro": "The F1 Freizeit-Ticket costs €14 a day (Friday, Saturday or Sunday). It covers regional trains, trams and buses across the Verbund Steiermark network. It doesn't cover Railjet, EC, IC, D or Nightjet trains, or buses 311 and 321 to Vienna.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "free-shuttle-buses",
+          "title": "Free shuttle buses",
+          "intro": "Both run Friday to Sunday, there and back. On Sunday they finish at 20:00.",
+          "items": null,
+          "body": "<table>\n  <thead>\n    <tr><th>From</th><th>07:00–20:00</th><th>20:00–23:00</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Knittelfeld station</td><td>Every 20 min</td><td>Every 30 min</td></tr>\n    <tr><td>Judenburg bus station (Postgasse), via Burg / Stadlhof</td><td>Every 30 min</td><td>Every 60 min</td></tr>\n  </tbody>\n</table>"
+        },
+        {
+          "id": "nightline-murtal",
+          "title": "Nightline Murtal",
+          "intro": "On Friday and Saturday, Nightline Murtal buses run arrivals from 20:00 to 23:00 and departures from 01:00 to 04:00.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Buy the Freizeit-Ticket if you're coming by regional train, and check your train isn't a Railjet or IC."
+            },
+            {
+              "text": "On Sunday the shuttles stop at 20:00, so don't linger too long after the race."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "knittelfeld",
+          "title": "Knittelfeld",
+          "body": "The station with the free shuttle every 20 minutes."
+        },
+        {
+          "id": "judenburg",
+          "title": "Judenburg",
+          "body": "The bus station with the free shuttle every 30 minutes."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at red-bull-ring",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "red-bull-ring",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at red-bull-ring",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near red-bull-ring",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#austrian-grand-prix"
+}

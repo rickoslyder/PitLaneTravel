@@ -31,7 +31,7 @@ const COPY = {
   "first-timers": {
     title: "Abu Dhabi GP for first-timers: tickets, app, what to expect",
     description:
-      "First Abu Dhabi Grand Prix? How app-only tickets work, what's included, how the concerts work, December weather and UK visa rules. Checked 16 Nov 2026.",
+      "First Abu Dhabi Grand Prix? How app-only tickets work, what's included, how the concerts work, December weather and UK visa rules. Checked 7 Dec 2026.",
     headline:
       "Abu Dhabi Grand Prix for first-timers: tickets, timings and what to expect at Yas Marina",
     breadcrumbLabel: "First-timers"
@@ -94,7 +94,7 @@ describe("Abu Dhabi fan-type sub-page copy", () => {
       expect(page.breadcrumbLabel).toBe(COPY[slug].breadcrumbLabel)
       expect(page.hubBreadcrumbLabel).toBe("Abu Dhabi GP")
       expect(page.article).toContain(
-        "on the official F1 calendar as of 16 November 2026"
+        "The 2026 Abu Dhabi Grand Prix was held on Sunday 6 December 2026."
       )
       expect(page.article).not.toContain("when this was drafted")
       expect(page.article).not.toContain(GA_VS_GRANDSTAND_SLUG)
@@ -119,7 +119,7 @@ describe("Abu Dhabi fan-type sub-page copy", () => {
       "other support races"
     )
     expect(pageBySlug("what-to-bring").article).toContain(
-      "That ban doesn't name phones, and the organiser's conditions of entry (January 2025 edition) allow mobile phones and permit recordings for private, non-commercial use only."
+      "That ban didn't name phones, and the organiser's conditions of entry (January 2025 edition) allowed mobile phones and permitted recordings for private, non-commercial use only."
     )
     expect(publishedRaceHubSubpagePaths()).toEqual(
       SLUGS.map(slug => raceHubSubpagePath(HUB, slug))
@@ -148,7 +148,9 @@ describe("Abu Dhabi fan-type sub-page copy", () => {
       expect(article["@type"]).toBe("Article")
       expect(article.headline).toBe(page.headline)
       expect(article.description).toBe(page.description)
-      expect(article.dateModified).toBe("2026-11-16")
+      expect(article.dateModified).toBe(
+        page.slug === "first-timers" ? "2026-12-07" : "2026-11-16"
+      )
       expect(article.mainEntityOfPage["@id"]).toBe(
         `https://www.pitlanetravel.com/guides/${HUB}/${page.slug}`
       )
@@ -196,7 +198,7 @@ describe("Abu Dhabi fan-type sub-page copy", () => {
     expect(types).toEqual(["Article", "BreadcrumbList", "FAQPage"])
 
     const bring = renderView(pageBySlug("what-to-bring"))
-    expect(bring).toContain("That ban doesn")
+    expect(bring).toContain("That ban didn")
     expect(bring).toContain(
       'href="https://f1.pxf.io/5kEv72" rel="sponsored nofollow"'
     )

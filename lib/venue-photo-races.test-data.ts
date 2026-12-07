@@ -572,8 +572,7 @@ export const VENUE_STORED_PHOTOS: Readonly<Record<string, string>> = {
   "Circuit Zandvoort": "/images/race-cards/zandvoort-circuit.webp",
   Hungaroring: "/images/race-cards/hungaroring-formula-1.webp",
   "Las Vegas Strip Circuit": "/images/race-cards/las-vegas-formula-1.webp",
-  "Lusail International Circuit":
-    "/images/race-cards/lusail-grandstand-night.webp",
+  "Lusail International Circuit": "/images/race-cards/lusail-motogp.webp",
   "Marina Bay Street Circuit": "/images/race-cards/marina-bay-formula-1.webp",
   "Miami International Autodrome": "/images/race-cards/miami-formula-1.webp",
   "Red Bull Ring": "/images/race-cards/red-bull-ring-formula-1.webp",

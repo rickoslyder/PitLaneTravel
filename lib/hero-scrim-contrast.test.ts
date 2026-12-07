@@ -50,8 +50,9 @@ describe("race hero fallback contrast", () => {
   it("keeps white hero text at or above 4.5:1 on the dark scrim", () => {
     const worstBackground = scrimmed(0.7, "#ffffff")
     const tileBackground = scrimmed(0.7, "#14161a")
+    const copperTile = scrimmed(0.3, "#6f4522")
 
-    for (const background of [worstBackground, tileBackground]) {
+    for (const background of [worstBackground, tileBackground, copperTile]) {
       expect(contrast("#ffffff", background)).toBeGreaterThanOrEqual(4.5)
       expect(
         contrast(over("#ffffff", 0.9, background), background)
@@ -62,10 +63,14 @@ describe("race hero fallback contrast", () => {
     }
   })
 
-  it("uses the illustrated track tile and a black/70 scrim when the hero has no photo", () => {
+  it("uses the designed copper tile with a circuit glyph when the hero has no photo", () => {
     const root = process.cwd()
     const hero = readFileSync(
       path.join(root, "components/races/hero/RaceHero.tsx"),
+      "utf8"
+    )
+    const fallback = readFileSync(
+      path.join(root, "components/races/race-hero-fallback.tsx"),
       "utf8"
     )
     const notice = readFileSync(
@@ -82,9 +87,15 @@ describe("race hero fallback contrast", () => {
       "utf8"
     )
 
-    expect(hero).toContain('src="/assets/placeholder.jpg"')
-    expect(hero).toContain("bg-black/70")
-    expect(hero).toContain("data-race-hero-scrim")
+    expect(hero).not.toContain("placeholder.jpg")
+    expect(hero).toContain("<RaceHeroFallback")
+    expect(hero).toContain("<RacePhotoComingSoon")
+    expect(fallback).toContain("from-copper-800 to-copper-900")
+    expect(fallback).toContain("<CircuitTypeGlyph")
+    expect(fallback).toContain("bg-black/30")
+    expect(fallback).toContain("data-race-hero-fallback")
+    expect(fallback).toContain("data-race-hero-scrim")
+    expect(fallback).toContain("Race photo coming soon.")
     expect(hero).toContain(
       "const showPhoto = Boolean(cardImage.src) && !photoFailed"
     )

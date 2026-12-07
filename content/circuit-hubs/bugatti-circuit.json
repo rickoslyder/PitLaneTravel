@@ -1,0 +1,184 @@
+{
+  "slug": "bugatti-circuit",
+  "sources": [
+    "https://www.gpfrancemoto.com/fr/infos-pratiques/venir-au-circuit",
+    "https://www.lemans-tourisme.com/en/sleep-in-le-mans/hotels.html"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Paris-Charles de Gaulle",
+        "code": "CDG",
+        "distance": null,
+        "note": "about 1 hour 40 minutes by TGV to Le Mans station, then tram T1.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Paris-Orly",
+        "code": "ORY",
+        "distance": null,
+        "note": "about 1 hour 30 minutes by train to Le Mans, then tram T1.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Nantes Atlantique",
+        "code": "NTE",
+        "distance": null,
+        "note": "Hire a car and take the A11, or go by train.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Le Mans-Arnage aerodrome",
+        "code": null,
+        "distance": null,
+        "note": "right next to the circuit, for business and private flights only.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By train",
+      "By road",
+      "Tram T1",
+      "Bus 5"
+    ],
+    "stayAreas": [
+      {
+        "name": "Le Mans city centre, near the station",
+        "summary": "Tram T1 runs from the station to the Antarès terminus by the East Gate."
+      },
+      {
+        "name": "South Le Mans and Arnage",
+        "summary": "The area right around the circuit."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Bugatti Circuit is on the south side of Le Mans and hosts the MotoGP Grand Prix of France, provisionally 14–16 May 2027. Paris is about 1 hour by fast train, and the tram runs from Le Mans station almost to the gate. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": null,
+          "items": [
+            {
+              "label": "Paris-Charles de Gaulle (CDG)",
+              "text": "1 hour 40 minutes by TGV to Le Mans station, then tram T1."
+            },
+            {
+              "label": "Paris-Orly (ORY)",
+              "text": "1 hour 30 minutes by train to Le Mans, then tram T1."
+            },
+            {
+              "label": "Nantes Atlantique (NTE)",
+              "text": "Hire a car and take the A11, or go by train."
+            },
+            {
+              "label": "Le Mans-Arnage aerodrome",
+              "text": "right next to the circuit, for business and private flights only."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-train",
+          "title": "By train",
+          "intro": "Paris Montparnasse to Le Mans takes about 54 minutes. There are also direct trains from Rennes and Nantes (1 hour 15 minutes), Lille (2 hours 30 minutes) and Lyon (3 hours).",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": "Paris is 205 km away, about 2 hours 10 minutes on the A11. Motorway tolls are waived for motorcycles from 10:00 on Friday to 10:00 on Monday on listed sections of the A11, A28, A81 and A85. The organiser recommends Waze for live traffic.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "tram-t1",
+          "title": "Tram T1",
+          "intro": "Take tram line 1 towards \"Antarès\" to the terminus, Antarès – Stade Marie Marvingt. The East Gate (Porte Est) is 150 m away on foot.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "bus-5",
+          "title": "Bus 5",
+          "intro": "Bus line 5 runs to its terminus, Oasis – Centre des expositions. From there it's about 15 minutes on foot to the Panorama Gate or the North Gate.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "The tram is the simplest way in from the station, and it drops you closest to the East Gate."
+            },
+            {
+              "text": "If you're riding in, check which motorway sections are toll-free for motorcycles before you set off."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "le-mans-city-centre-near-the-station",
+          "title": "Le Mans city centre, near the station",
+          "body": "Tram T1 runs from the station to the Antarès terminus by the East Gate."
+        },
+        {
+          "id": "south-le-mans-and-arnage",
+          "title": "South Le Mans and Arnage",
+          "body": "The area right around the circuit."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at bugatti-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "bugatti-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at bugatti-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near bugatti-circuit",
+      "src": null
+    }
+  ]
+}
