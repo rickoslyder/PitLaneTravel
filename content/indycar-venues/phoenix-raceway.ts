@@ -29,6 +29,8 @@ const ABOUT = pr("/about-phoenix-raceway/")
 const INDYCAR_EVENT = "https://www.indycar.com/Schedule/2027/Phoenix"
 const TITLE_SPONSOR =
   "https://www.indycar.com/news/2026/12/12-02-phoenix-wurth250"
+const WURTH_TITLE_NEWS =
+  "https://www.phoenixraceway.com/news/2026/12/04/wurth-named-title-sponsor-of-ntt-indycar-series-race-at-phoenix-raceway/"
 const RACE_REPORT =
   "https://www.indycar.com/news/2026/03/03-07-nics-race-phoenix"
 const TRACKSIDEONLINE_2018 =
@@ -209,10 +211,19 @@ const RACE_PAGE: IndyCarRacePage = {
         days: [
           {
             date: "2027-02-23",
-            dateText: "February 23–24, 2027",
+            dateText: "Tuesday, February 23, 2027",
             items: [
               {
-                text: "Unser INDYCAR Open Test. February 24 is free to the public. Times: Not listed yet."
+                text: "Unser Open Test, rookie running, 1:00 PM–5:00 PM local time (Mountain Standard Time)."
+              }
+            ]
+          },
+          {
+            date: "2027-02-24",
+            dateText: "Wednesday, February 24, 2027",
+            items: [
+              {
+                text: "Unser Open Test, all cars, 12:00 PM–4:00 PM and 6:00 PM–9:00 PM local time. Public access is not yet announced."
               }
             ]
           },
@@ -237,6 +248,15 @@ const RACE_PAGE: IndyCarRacePage = {
               { text: "NASCAR Cup race. Not part of the IndyCar race day." }
             ]
           }
+        ]
+      },
+      {
+        paragraphs: [
+          [
+            "Check the ",
+            link("official announcement", WURTH_TITLE_NEWS),
+            " for the Unser Open Test."
+          ]
         ]
       }
     ]
@@ -275,7 +295,7 @@ const RACE_PAGE: IndyCarRacePage = {
         list: {
           title: "Families and discounts",
           items: [
-            "Youth 17 and under are free in sections 155–165 on Saturday with a paid adult.",
+            "Youth 17 and under are free in sections 155–165 on Saturday, March 13, 2027, with an adult ticket purchase.",
             "Youth tickets from US$10 in select seats, with an adult.",
             "GOVX: 20% off select tickets for military, first responders, educators and healthcare workers."
           ]
@@ -455,11 +475,11 @@ const RACE_PAGE: IndyCarRacePage = {
       question: "How much are tickets?",
       answer: `Two-day tickets start at US$89 as a holiday offer until ${PHOENIX_OFFER_ENDS}. The single-day Saturday price is not listed yet.`
     },
-    {
-      question: "Can children get in free?",
-      answer:
-        "Youth 17 and under are free in sections 155–165 on Saturday with a paid adult. Youth tickets start at US$10 in select seats."
-    },
+      {
+        question: "Can children get in free?",
+        answer:
+          "Youth 17 and under are free in sections 155–165 on Saturday, March 13, 2027, with an adult ticket purchase. Youth tickets start at US$10 in select seats."
+      },
     {
       question: "Can I sit on the hillside?",
       answer: "Not on Saturday. Hillside admission is Sunday only."
@@ -490,8 +510,10 @@ const RACE_PAGE: IndyCarRacePage = {
           source("family", FAMILY),
           ", ",
           source("FAQs", FAQS),
+          ", ",
+          source("parking and directions", PARKING),
           " and ",
-          source("parking and directions", PARKING)
+          source("Würth title sponsor news, December 4, 2026", WURTH_TITLE_NEWS)
         ]
       },
       {
@@ -761,7 +783,7 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "users",
       label: "Children",
       value: "Youth 17 and under free",
-      meta: "In sections 155–165 on Saturday with a paid adult. Youth tickets from US$10 in select seats, with an adult."
+      meta: "In sections 155–165 on Saturday, March 13, 2027, with an adult ticket purchase. Youth tickets from US$10 in select seats, with an adult."
     },
     {
       icon: "parking",
