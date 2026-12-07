@@ -2,6 +2,7 @@ import { Fragment, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
+import { GrandstandDiagramFigure } from "@/components/maps/grandstand-diagram"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { brand } from "@/config/brand"
 import { fanTipsStatusParts, type FanTipSlot } from "@/content/fan-tips"
@@ -444,7 +445,7 @@ function Seating({ seating }: { seating: NonNullable<CircuitHub["seating"]> }) {
           {seating.stands.map(stand => (
             <li
               key={stand.id}
-              className="bg-card min-w-0 rounded-lg border p-4"
+              className="bg-card min-w-0 rounded-lg border p-4 sm:has-[details[open]]:col-span-2"
             >
               {stand.photo ? (
                 <HubPhoto
@@ -467,6 +468,9 @@ function Seating({ seating }: { seating: NonNullable<CircuitHub["seating"]> }) {
               </p>
               {stand.bestFor ? (
                 <p className="text-sm">{stand.bestFor}</p>
+              ) : null}
+              {stand.diagram ? (
+                <GrandstandDiagramFigure diagram={stand.diagram} />
               ) : null}
             </li>
           ))}

@@ -95,6 +95,24 @@ export default function ImageCreditsPage() {
           pages are our own drawings, based on OpenStreetMap data. For location
           only. Not for navigation.
         </p>
+        <p className="text-muted-foreground text-base">
+          The where-it-sits diagrams on the{" "}
+          <Link
+            href="/circuits/lusail-international-circuit/grandstands"
+            className="underline underline-offset-2"
+          >
+            Lusail
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/circuits/bahrain-international-circuit/grandstands"
+            className="underline underline-offset-2"
+          >
+            Bahrain
+          </Link>{" "}
+          grandstand guides are our own drawings on OpenStreetMap outlines,
+          ODbL. Not for navigation.
+        </p>
         <OpenStreetMapCredit />
       </div>
     </div>
