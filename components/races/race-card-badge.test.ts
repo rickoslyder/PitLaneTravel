@@ -38,7 +38,7 @@ describe("grid race card badge", () => {
   it("feeds the tile the circuit type, the card's date and the ticket status", () => {
     expect(html).toContain('data-circuit-glyph="street"')
     expect(html).toContain("Street circuit")
-    expect(html).toContain("Tickets not listed yet")
+    expect(html).toContain("Tickets on sale")
     const tile = html.slice(html.indexOf("data-race-image-fallback"))
     expect(tile).toMatch(/Apr(?:il)? 16/)
   })
