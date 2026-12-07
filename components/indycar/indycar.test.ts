@@ -575,7 +575,7 @@ describe("the built guides on their pages", () => {
     expect(racePage).toContain("The schedule is provisional.")
     expect(racePage).not.toContain("Fan reports</span>")
     expect(racePage).not.toContain("data-indycar-where-to-watch")
-    expect(circuitPage).toContain("4.657 km (2.894 miles)")
+    expect(circuitPage).toContain("4.657 km (2.9 miles)")
     expect(circuitPage).toContain(
       "This section covers IndyCar only. Formula 1 and MotoGP race here too"
     )

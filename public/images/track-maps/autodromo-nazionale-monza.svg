@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Autodromo Nazionale Monza</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1217.2 119.5L1222.4 225.6L1070.6 313.5L867.5 490.4L865.4 532.2L837.9 571.4L794.4 969.5L771.5 992.0L738.5 987.1L716.6 967.6L701.1 931.9L697.6 818.2L736.7 407.8L755.4 400.2L742.6 338.3L746.8 273.0L763.9 222.1L805.0 180.9L862.6 157.9L1045.2 143.4L1056.6 125.1L1183.1 88.0L1207.4 96.5L1217.2 119.5Z" stroke-width="20"/>
+  
+</svg>

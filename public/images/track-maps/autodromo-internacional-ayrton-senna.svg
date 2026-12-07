@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Autódromo Internacional Ayrton Senna</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M923.6 641.1L539.7 246.3L527.9 185.6L578.9 116.4L638.8 88.6L680.0 88.0L944.0 164.5L1087.7 323.8L1095.2 353.8L1081.8 397.2L1024.1 421.4L984.4 403.3L921.4 274.6L876.3 240.7L708.5 195.6L679.1 215.6L678.3 266.8L799.8 351.6L976.5 554.3L1062.2 581.3L1081.8 570.2L1103.4 516.8L1122.1 510.2L1222.7 553.3L1392.1 929.2L1388.2 966.1L1308.9 992.0L1250.7 972.8L923.6 641.1Z" stroke-width="20"/>
+  
+</svg>

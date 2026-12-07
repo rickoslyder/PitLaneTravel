@@ -133,15 +133,18 @@ describe("2027 6 Hours of Spa race page", () => {
   it("replaces the Formula 1 diagram with the licensed map and drops DRS", () => {
     const race = withRacePageOverrides(spaWecRace())
     expect(race.circuit?.details).toMatchObject({ corners: 20, drs_zones: 0 })
-    expect(race.circuit?.track_map_url).toBe(
-      "/images/track-maps/circuit-de-spa-francorchamps.svg"
-    )
     const html = renderToStaticMarkup(
       createElement(TrackMap, {
         trackMapUrl: race.circuit?.track_map_url,
-        name: "Circuit de Spa-Francorchamps"
+        name: "Circuit de Spa-Francorchamps",
+        circuitName: race.circuit?.name,
+        seriesSlug: race.series?.slug
       })
     )
+    expect(html).toContain(
+      "/images/track-maps/circuit-de-spa-francorchamps.svg"
+    )
+    expect(html).not.toContain("circuit_maps")
     expect(html).toContain("OpenStreetMap contributors")
     expect(html).toContain("https://www.openstreetmap.org/copyright")
     expect(html).toContain("ODbL")
@@ -182,6 +185,10 @@ describe("2027 6 Hours of Spa race page", () => {
     expect(html).not.toMatch(F1_ONLY)
     expect(html).not.toContain("DRS Zones")
     expect(html).not.toContain("circuit_maps")
+    // The series template's WEC facts, with this page's published figures.
+    for (const fact of ["Lap length", "7.004", "4.4 miles", "Race format"]) {
+      expect(html).toContain(fact)
+    }
     expect(html).toContain("Shuttles and parking")
     expect(html).toContain(
       "/images/track-maps/circuit-de-spa-francorchamps.svg"

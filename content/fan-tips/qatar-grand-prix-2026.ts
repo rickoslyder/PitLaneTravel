@@ -5,7 +5,7 @@ export const qatarGrandPrix2026FanTips: FanTipsBox = {
   heading: "What fans wish they'd known: Qatar Grand Prix",
   calendarVerifiedOn: "2026-11-11",
   status: [
-    "The 2026 Qatar Grand Prix is on the official F1 calendar as of 11 November 2026, as Round 22, with the race on Sunday 29 November. Check ",
+    "The 2026 Qatar Grand Prix is on the official F1 calendar as of November 11, 2026, as Round 22, with the race on Sunday, November 29. Check ",
     {
       text: "formula1.com",
       href: "https://www.formula1.com/en/racing/2026"
@@ -22,7 +22,7 @@ export const qatarGrandPrix2026FanTips: FanTipsBox = {
       bullets: [
         "In 2024 the Friday Uber queue barely moved, so the organisers stopped Uber pick-ups for the rest of the weekend and sent people to the metro shuttle. Several fans said taxis and Ubers were close to impossible after sessions. By Sunday there were enough buses: one fan queued about 5 minutes, another left at 9:10pm and was back near the Pearl by 10:35pm. (2024; fan reports, r/GrandPrixTravel, Dec 2024) [1][2][3][4]",
         "In 2025 fans said the free shuttle had a queue but moved. T2 is far from the shuttles: one fan took an hour to get on a bus after qualifying, and on race night waited an hour on benches and then walked straight on. (2025; fan reports, r/GrandPrixTravel, Nov–Dec 2025) [5][13][6]",
-        "If walking is hard for you, plan for it. The internal shuttle to the grandstands stopped early in 2024 (6pm Friday and Saturday, 4pm Sunday, in one report). A fan with a relative of reduced mobility was left with about 2 km (1 mile) to walk to the taxi area, then more. (2024; fan reports, r/GrandPrixTravel, Nov–Dec 2024) [4][7]"
+        "If walking is hard for you, plan for it. The internal shuttle to the grandstands stopped early in 2024 (6pm Friday and Saturday, 4pm Sunday, in one report). A fan with a relative of reduced mobility was left with about 2 km (1.2 miles) to walk to the taxi area, then more. (2024; fan reports, r/GrandPrixTravel, Nov–Dec 2024) [4][7]"
       ]
     },
     {
@@ -84,7 +84,7 @@ export const qatarGrandPrix2026FanTips: FanTipsBox = {
     }
   ],
   footer:
-    "Based on 16 fan reports from r/GrandPrixTravel, Nov 2024–Nov 2025. Fan reports last checked 31 Oct 2026. Calendar status re-checked 11 Nov 2026.",
+    "Based on 16 fan reports from r/GrandPrixTravel, Nov 2024–Nov 2025. Fan reports last checked October 31, 2026. Calendar status re-checked November 11, 2026.",
   sources: [
     { label: "2024 race thread", href: "https://redd.it/1h4b6e8" },
     { label: "2025 race thread", href: "https://redd.it/1pas7t8" },

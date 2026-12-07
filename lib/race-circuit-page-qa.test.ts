@@ -9,13 +9,6 @@ vi.mock("@clerk/nextjs", () => ({
   useUser: () => ({ user: null, isLoaded: true })
 }))
 
-const rows = vi.hoisted(() => ({ tickets: [] as unknown[] }))
-vi.mock("@/components/races/tickets/use-tickets", () => ({
-  useTickets: () => ({
-    data: { tickets: rows.tickets, packages: [] },
-    loading: false
-  })
-}))
 vi.mock("@/actions/db/currency-actions", () => ({
   convertPriceAction: vi.fn()
 }))
@@ -31,7 +24,10 @@ import { CircuitHubView } from "@/components/circuits/circuit-hub-view"
 import { RaceTicketStatusChip } from "@/components/races/ticket-status-chip"
 import { RaceInfoTab } from "@/components/races/tabs/RaceInfoTab"
 import { TicketSection } from "@/components/races/tickets/TicketSection"
+import type { TicketData } from "@/components/races/tickets/use-tickets"
 import { FlightSearch } from "@/components/races/travel/FlightSearch"
+import { RACE_TICKET_STATUS } from "@/data/race-ticket-status"
+import { seriesTicketSale } from "@/data/series-ticket-on-sale"
 import { TRACK_MAPS } from "@/data/track-maps"
 import { buildCircuitHub } from "@/lib/circuit-hub-data"
 import type { HubCircuit } from "@/lib/circuit-hubs"
@@ -100,6 +96,15 @@ function dutchRace(slug = NETHERLANDS_MOTOGP_2027_SLUG): RaceWithDetails {
   } as unknown as RaceWithDetails & { date: string })
 }
 
+const STALE_TICKETS = {
+  tickets: [STALE_ROW],
+  packages: []
+} as unknown as TicketData
+
+function ticketsTab(race: RaceWithDetails, tickets = STALE_TICKETS) {
+  return renderToStaticMarkup(createElement(TicketSection, { race, tickets }))
+}
+
 const text = (html: string) =>
   html
     .replace(/<[^>]+>/g, " ")
@@ -108,9 +113,8 @@ const text = (html: string) =>
 
 describe("Dutch TT tickets", () => {
   it("shows the same on-sale status and seller as the hero and Information tab", () => {
-    rows.tickets = [STALE_ROW]
     const race = withRacePageOverrides(dutchRace())
-    const tickets = renderToStaticMarkup(createElement(TicketSection, { race }))
+    const tickets = ticketsTab(race)
     const chip = renderToStaticMarkup(
       createElement(RaceTicketStatusChip, {
         slug: race.slug,
@@ -133,23 +137,42 @@ describe("Dutch TT tickets", () => {
   })
 
   it("leaves another race's stored row as it is", () => {
-    rows.tickets = [STALE_ROW]
-    const html = renderToStaticMarkup(
-      createElement(TicketSection, {
-        race: dutchRace("grand-prix-of-spain-2027-motogp-2027")
-      })
-    )
+    const html = ticketsTab(dutchRace("grand-prix-of-spain-2027-motogp-2027"))
     expect(html).toContain("Not on sale yet")
   })
 
   it("names the filter and keeps day pills readable", () => {
-    rows.tickets = [STALE_ROW]
-    const html = renderToStaticMarkup(
-      createElement(TicketSection, { race: dutchRace() })
-    )
+    const html = ticketsTab(dutchRace())
     expect(html).toContain('aria-label="Ticket type"')
     expect(html).not.toMatch(/capitalize[^"]*opacity-50/)
     expect(html).toContain("not included")
+  })
+})
+
+describe("2027 ticket lists", () => {
+  it("agree on status, date and seller for the Dutch TT and Spa WEC", () => {
+    for (const slug of [NETHERLANDS_MOTOGP_2027_SLUG, SPA_WEC_2027_SLUG]) {
+      const checked = RACE_TICKET_STATUS[slug]
+      const series = seriesTicketSale(slug)!
+      expect(series.status, slug).toBe(checked.status)
+      expect(series.sellerUrl, slug).toBe(checked.sellerUrl)
+      expect(series.onSaleDate, slug).toBe(checked.onSaleDate ?? null)
+    }
+  })
+
+  it("keeps the dated Spa status and seller on an empty Tickets tab", () => {
+    const race = {
+      ...dutchRace(SPA_WEC_2027_SLUG),
+      name: "TotalEnergies 6 Hours of Spa-Francorchamps 2027",
+      date: "2027-05-15T12:00:00.000Z",
+      series: { slug: "wec", name: "WEC", short_name: "WEC" }
+    } as RaceWithDetails
+    const html = ticketsTab(race, { tickets: [], packages: [] })
+    expect(text(html)).toContain(
+      "On sale since June 16, 2026 (checked December 7, 2026)"
+    )
+    expect(html).toContain("Ticketmaster Belgium")
+    expect(html).toContain('href="https://www.ticketmaster.be/')
   })
 })
 

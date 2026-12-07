@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Balaton Park Circuit</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M556.4 739.3L835.7 211.4L834.2 114.4L939.3 88.0L1013.6 150.1L1011.9 209.7L1243.0 341.0L1362.0 475.3L1422.6 623.0L1493.8 970.0L1469.3 992.0L1432.4 977.3L1410.0 839.8L1351.4 819.7L1248.5 443.1L1199.3 377.6L1148.8 351.8L976.8 360.5L912.1 306.1L878.2 306.3L582.4 854.3L552.8 864.6L508.1 852.1L431.3 751.9L426.2 700.0L459.6 625.7L484.2 609.9L514.6 621.6L525.1 729.3L556.4 739.3Z" stroke-width="20"/>
+  
+</svg>

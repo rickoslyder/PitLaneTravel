@@ -259,9 +259,9 @@ describe("grandstand fan-note render", () => {
       assertClean(text)
     }
 
-    expect(ABU_DHABI_CALENDAR_NOTE).toContain("Sunday 6 December")
+    expect(ABU_DHABI_CALENDAR_NOTE).toContain("Sunday, December 6")
     expect(ABU_DHABI_CALENDAR_NOTE).toContain("Round 23")
-    expect(QATAR_CALENDAR_NOTE).toContain("Sunday 29 November")
+    expect(QATAR_CALENDAR_NOTE).toContain("Sunday, November 29")
     expect(QATAR_CALENDAR_NOTE).toContain("Round 22")
   })
 

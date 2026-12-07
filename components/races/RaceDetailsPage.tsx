@@ -25,6 +25,7 @@ import {
 import { ChevronDown, LucideIcon } from "lucide-react"
 import { RaceHero } from "./hero/RaceHero"
 import type { TicketListingState } from "./tickets/ticket-availability"
+import type { TicketData } from "./tickets/use-tickets"
 import { SelectRaceHistory } from "@/db/schema/race-history-schema"
 import { captureAnalyticsEvent } from "@/lib/analytics/capture"
 import { useAnalyticsConsent } from "@/lib/analytics-consent"
@@ -143,6 +144,8 @@ interface RaceDetailsPageProps {
   raceFacts?: RaceFacts | null
   /** Next edition, circuit hub, or series calendar for a finished race. */
   finishedRaceFollowOn?: FinishedRaceFollowOn | null
+  /** Ticket rows already loaded on the server. The tickets tab does not wait on a client fetch. */
+  tickets?: TicketData
   /** This race has an IndyCar venue page: its sections replace the cards. */
   indyCarGuide?: boolean
   /** The venue guide's "Dates" line for the key facts. */
@@ -194,6 +197,7 @@ export function RaceDetailsPage({
   showHero = true,
   scheduleSessions,
   reviewCount = 0,
+  tickets,
   travelContent = null,
   hubHasTravel = false,
   raceFacts = null,
@@ -581,6 +585,7 @@ export function RaceDetailsPage({
                 />
               ) : finished ? (
                 <FinishedRaceNotice
+                  raceSlug={race.slug}
                   series={race.series}
                   followOn={finishedRaceFollowOn}
                   className="text-muted-foreground"
@@ -589,7 +594,7 @@ export function RaceDetailsPage({
             }
             ticketRows={
               hasTicketRows && !finished && race.status !== "cancelled" ? (
-                <TicketSection race={race} embedded />
+                <TicketSection race={race} tickets={tickets} embedded />
               ) : null
             }
             seatingLink={
@@ -734,12 +739,13 @@ export function RaceDetailsPage({
                     />
                   ) : finished ? (
                     <FinishedRaceNotice
+                      raceSlug={race.slug}
                       series={race.series}
                       followOn={finishedRaceFollowOn}
                       className="text-muted-foreground"
                     />
                   ) : (
-                    <TicketSection race={race} />
+                    <TicketSection race={race} tickets={tickets} />
                   )}
                 </TabsContent>
               )}
