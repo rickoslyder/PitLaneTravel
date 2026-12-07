@@ -98,6 +98,12 @@ const ReviewSection = dynamic(
   () => import("./reviews/ReviewSection").then(mod => mod.ReviewSection),
   { loading: () => <TabLoadingSpinner /> }
 )
+// Venue data loads only on 2027 IndyCar race pages.
+const IndyCarRaceSummary = dynamic(() =>
+  import("@/components/indycar/indycar-race-summary").then(
+    mod => mod.IndyCarRaceSummary
+  )
+)
 const RaceItinerary = dynamic(
   () => import("./RaceItinerary").then(mod => mod.RaceItinerary),
   { loading: () => <TabLoadingSpinner /> }
@@ -512,6 +518,14 @@ export function RaceDetailsPage({
       ) : (
         <RaceKeyFacts race={race} />
       )}
+
+      {race.series?.slug === "indycar" && race.season === 2027 ? (
+        <IndyCarRaceSummary
+          seriesSlug={race.series.slug}
+          season={race.season}
+          circuitHubPath={race.circuit_hub_path}
+        />
+      ) : null}
 
       <FanTipsSection
         slug={race.slug}
