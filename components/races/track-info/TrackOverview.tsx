@@ -1,78 +1,96 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { withMiles } from "@/lib/format-distance"
-import { RaceWithDetails } from "@/types/race"
+import {
+  circuitFacts,
+  type CircuitFact,
+  type CircuitFactDetails
+} from "@/lib/circuit-facts"
+import type { RaceWithDetails } from "@/types/race"
+import { cn } from "@/lib/utils"
+
+/** "km (3.3 miles)" beside the published figure, plus any official miles. */
+function kmUnit(fact: CircuitFact): string {
+  const unit = withMiles(`${fact.value} km`).slice(fact.value.length + 1)
+  return fact.officialMiles
+    ? `${unit}, officially ${fact.officialMiles} miles`
+    : unit
+}
+
+function FactValue({ fact }: { fact: CircuitFact }) {
+  const figure = (
+    <div className="text-lg font-bold sm:text-xl lg:text-3xl">{fact.value}</div>
+  )
+  if (!fact.unit) return figure
+  return (
+    <div className="flex items-baseline gap-1">
+      {figure}
+      <div className="text-muted-foreground text-xs sm:text-sm">
+        {fact.unit === "km" ? kmUnit(fact) : fact.unit}
+      </div>
+    </div>
+  )
+}
 
 interface TrackOverviewProps {
   circuit: NonNullable<RaceWithDetails["circuit"]>
+  seriesSlug?: string | null
+  raceName?: string | null
+  season?: number | null
+  /** The page already shows a published lap length, so add none here. */
+  hasPublishedLength?: boolean
 }
 
 export function trackOverviewHasData(
-  details: NonNullable<RaceWithDetails["circuit"]>["details"]
+  details: CircuitFactDetails | null | undefined,
+  options?: { seriesSlug?: string | null; raceName?: string | null }
 ): boolean {
-  if (!details) return false
-  return details.length > 0 || details.corners > 0 || details.drs_zones > 0
+  return circuitFacts({ ...options, details }).length > 0
 }
 
-export function TrackOverview({ circuit }: TrackOverviewProps) {
-  if (!trackOverviewHasData(circuit.details)) return null
-  const details = circuit.details!
+export function TrackOverview({
+  circuit,
+  seriesSlug,
+  raceName,
+  season,
+  hasPublishedLength
+}: TrackOverviewProps) {
+  const facts = circuitFacts({
+    seriesSlug,
+    raceName,
+    circuitName: circuit.name,
+    season,
+    details: circuit.details,
+    hasPublishedLength
+  })
+  if (facts.length === 0) return null
 
   return (
-    <Card className="overflow-hidden">
+    <Card className="overflow-hidden" data-circuit-facts="">
       <CardHeader className="p-3 sm:p-4 lg:p-6">
         <CardTitle className="text-base sm:text-lg lg:text-xl">
           Track Overview
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3 p-3 sm:space-y-4 sm:p-4 lg:space-y-6 lg:p-6">
-        {(details.length > 0 || details.corners > 0) && (
-          <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:gap-4">
-            {details.length > 0 && (
-              <div className="space-y-1 sm:space-y-1.5 lg:space-y-2">
-                <div className="text-muted-foreground text-xs sm:text-sm">
-                  Length
-                </div>
-                <div className="flex items-baseline gap-1">
-                  <div className="text-lg font-bold sm:text-xl lg:text-3xl">
-                    {withMiles(`${details.length} km`).split(" ")[0]}
-                  </div>
-                  <div className="text-muted-foreground text-xs sm:text-sm">
-                    {withMiles(`${details.length} km`)
-                      .split(" ")
-                      .slice(1)
-                      .join(" ")}
-                  </div>
-                </div>
+        <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:gap-4">
+          {facts.map((fact, index) => (
+            <div
+              key={fact.label}
+              className={cn(
+                "space-y-1 sm:space-y-1.5 lg:space-y-2",
+                // An odd last fact takes the whole row, so no cell is empty.
+                facts.length % 2 === 1 &&
+                  index === facts.length - 1 &&
+                  "col-span-2"
+              )}
+            >
+              <div className="text-muted-foreground text-xs sm:text-sm">
+                {fact.label}
               </div>
-            )}
-            {details.corners > 0 && (
-              <div className="space-y-1 sm:space-y-1.5 lg:space-y-2">
-                <div className="text-muted-foreground text-xs sm:text-sm">
-                  Corners
-                </div>
-                <div className="flex items-baseline gap-1">
-                  <div className="text-lg font-bold sm:text-xl lg:text-3xl">
-                    {details.corners}
-                  </div>
-                  <div className="text-muted-foreground text-xs sm:text-sm">
-                    turns
-                  </div>
-                </div>
-              </div>
-            )}
-          </div>
-        )}
-
-        {details.drs_zones > 0 && (
-          <div className="space-y-1 sm:space-y-1.5 lg:space-y-2">
-            <div className="text-muted-foreground text-xs sm:text-sm">
-              DRS Zones
+              <FactValue fact={fact} />
             </div>
-            <div className="text-lg font-bold sm:text-xl lg:text-3xl">
-              {details.drs_zones}
-            </div>
-          </div>
-        )}
+          ))}
+        </div>
       </CardContent>
     </Card>
   )

@@ -4,6 +4,7 @@ import Link from "next/link"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { GrandstandDiagramFigure } from "@/components/maps/grandstand-diagram"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
+import { NightHeroCredit, NightHeroImage } from "@/components/photos/night-hero"
 import { brand } from "@/config/brand"
 import { fanTipsStatusParts, type FanTipSlot } from "@/content/fan-tips"
 import { FanReportBlock } from "@/components/fan-reports/fan-report-block"
@@ -177,7 +178,8 @@ function raceDetail(race: CircuitHubRace): string {
     race.dates,
     race.sprint ? "Sprint weekend" : null,
     race.state === "live" ? "On now" : null,
-    race.state === "finished" ? "Finished" : null
+    race.state === "finished" ? "Finished" : null,
+    race.state === "cancelled" ? "Cancelled" : null
   ]
     .filter(Boolean)
     .join(" · ")
@@ -249,23 +251,52 @@ function SlotBody({ slot }: { slot: FanTipSlot }) {
   )
 }
 
+function HeroHeading({
+  hub,
+  onPhoto = false
+}: {
+  hub: CircuitHub
+  /** Light text, for a heading set over a darkened photograph. */
+  onPhoto?: boolean
+}) {
+  const muted = onPhoto ? "text-white/90" : "text-muted-foreground"
+  return (
+    <header
+      className={cn(
+        "max-w-3xl space-y-3",
+        onPhoto && "relative px-4 pt-16 text-white md:px-8"
+      )}
+    >
+      <h1 id="hero" className="text-h1 scroll-mt-24 break-words font-bold">
+        {hub.name}
+      </h1>
+      {hub.place ? <p className={cn(muted, "text-lg")}>{hub.place}</p> : null}
+      {hub.series.length > 0 ? (
+        <p className={muted}>Series: {listPhrase(hub.series)}</p>
+      ) : null}
+    </header>
+  )
+}
+
 function Hero({ hub }: { hub: CircuitHub }) {
   const { image, nextRaces, guideHref, websiteUrl } = hub.hero
+  const night = image?.kind === "licensed" ? image.night : undefined
   return (
     <section aria-labelledby="hero" className="min-w-0 space-y-4">
-      <header className="max-w-3xl space-y-3">
-        <h1 id="hero" className="text-h1 scroll-mt-24 break-words font-bold">
-          {hub.name}
-        </h1>
-        {hub.place ? (
-          <p className="text-muted-foreground text-lg">{hub.place}</p>
-        ) : null}
-        {hub.series.length > 0 ? (
-          <p className="text-muted-foreground">
-            Series: {listPhrase(hub.series)}
-          </p>
-        ) : null}
-      </header>
+      {night ? (
+        <div
+          className="relative flex aspect-[4/5] w-full max-w-4xl flex-col justify-end overflow-hidden rounded-lg bg-black md:aspect-video"
+          data-night-hero=""
+        >
+          <NightHeroImage photo={night} />
+          <HeroHeading hub={hub} onPhoto />
+          <div className="relative mt-2 px-2 md:px-6">
+            <NightHeroCredit photo={night} />
+          </div>
+        </div>
+      ) : (
+        <HeroHeading hub={hub} />
+      )}
       {nextRaces.length > 0 ? (
         <ul>
           {nextRaces.map(race => (
@@ -294,7 +325,7 @@ function Hero({ hub }: { hub: CircuitHub }) {
           ) : null}
         </p>
       ) : null}
-      {image?.kind === "licensed" ? (
+      {night ? null : image?.kind === "licensed" ? (
         <HubPhoto
           photo={image}
           priority

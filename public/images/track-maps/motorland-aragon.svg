@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>MotorLand Aragón</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M371.9 104.4L337.4 130.3L319.7 167.4L334.6 316.8L382.8 446.0L460.1 548.8L566.2 506.9L605.3 508.2L727.8 601.6L708.6 671.8L715.4 686.3L1099.5 822.5L1125.5 788.9L1215.8 822.9L1288.1 889.2L1599.9 992.0L1600.3 978.8L1544.6 938.7L1512.9 788.4L1136.1 480.4L1117.0 482.9L1049.9 558.7L1011.1 573.4L962.7 568.4L844.5 522.1L824.2 484.5L792.7 305.7L718.6 245.0L683.3 253.5L656.5 356.1L618.7 403.2L546.4 450.1L504.7 453.8L458.0 203.6L471.7 182.0L522.8 162.6L525.8 141.0L456.8 92.9L400.6 88.0L371.9 104.4Z" stroke-width="20"/>
+  <path class="trace" d="M1263.5 628.4 L1306.5 575.8" stroke-width="28"/>
+</svg>

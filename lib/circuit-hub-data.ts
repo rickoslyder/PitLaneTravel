@@ -10,6 +10,8 @@ import {
   circuitPhotoSrc,
   circuitPhotoSrcSet,
   findCircuitPhoto,
+  nightHeroPhoto,
+  type NightHeroPhoto,
   type CircuitPhotoSlot
 } from "@/data/circuit-photos"
 import { grandstandAnchorId } from "@/data/circuit-seating-maps/match"
@@ -44,6 +46,7 @@ import {
 } from "@/lib/circuit-hubs"
 import { racePagePath } from "@/lib/circuit-race-links"
 import { raceHasFinished } from "@/lib/finished-race"
+import { roundWasReplaced } from "@/lib/replaced-rounds"
 import {
   formatBestFor,
   formatCoverSun,
@@ -193,7 +196,7 @@ export interface CircuitHubRace {
   dates: string
   href: string
   sprint: boolean
-  state: "upcoming" | "live" | "finished"
+  state: "upcoming" | "live" | "finished" | "cancelled"
 }
 
 export interface CircuitHubLink {
@@ -273,6 +276,8 @@ export interface CircuitHubSection {
 
 /** A licensed photograph. `creditHtml` is shown wherever the photograph is. */
 export interface CircuitHubPhoto {
+  /** Set for a night photograph, which the hero shows behind the title. */
+  night?: NightHeroPhoto
   src: string
   srcSet: string
   width: number
@@ -451,7 +456,9 @@ function toHubRace(
     href,
     sprint: race.is_sprint_weekend,
     state: finished
-      ? "finished"
+      ? roundWasReplaced(race.slug)
+        ? "cancelled"
+        : "finished"
       : race.status === "in_progress"
         ? "live"
         : "upcoming"
@@ -484,7 +491,9 @@ function hubPhoto(
   if (!photo || !licenceUrl || !sourcePageUrl) return null
   const size =
     photo.sizes.find(entry => entry.width === preferredWidth) ?? photo.sizes[0]
+  const night = nightHeroPhoto(photo)
   return {
+    ...(night ? { night } : {}),
     src: circuitPhotoSrc(photo, size.width),
     srcSet: circuitPhotoSrcSet(photo),
     width: size.width,

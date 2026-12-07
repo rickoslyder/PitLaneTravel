@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Yas Marina Circuit</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M808.5 478.8L745.7 683.7L781.5 684.3L802.0 757.1L825.2 793.1L982.4 919.6L1127.1 992.0L1158.7 988.7L1174.3 953.3L1154.3 918.6L1022.2 901.7L961.2 858.1L946.9 795.7L1006.5 779.2L1004.4 720.5L971.2 714.9L876.1 727.8L849.5 722.7L803.0 644.6L809.6 616.9L1082.2 577.8L1096.5 563.8L1070.7 450.9L1001.3 418.4L972.0 383.8L969.2 359.9L987.6 263.9L965.3 96.3L946.7 88.0L932.1 102.3L808.5 478.8Z" stroke-width="20"/>
+  
+</svg>

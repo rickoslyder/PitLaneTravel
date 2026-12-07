@@ -3,7 +3,9 @@ import Image from "next/image"
 import Link from "next/link"
 import { PageIntro } from "@/components/design/page-intro"
 import { OpenStreetMapCredit } from "@/components/maps/openstreetmap-credit"
+import { TrackMapCredit } from "@/components/maps/track-map-figure"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
+import { TRACK_MAPS } from "@/data/track-maps"
 import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
 import { creditNotesCrop, raceCardPhotoCredit } from "@/lib/race-series-image"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
@@ -12,6 +14,9 @@ export const metadata: Metadata = {
   title: "Photograph credits",
   description: "Photographers and licences for the photographs on this site."
 }
+
+/** Every outline carries the same OpenStreetMap credit. */
+const OUTLINE_CREDIT = TRACK_MAPS.find(map => map.source === "openstreetmap")!
 
 export default function ImageCreditsPage() {
   return (
@@ -138,6 +143,18 @@ export default function ImageCreditsPage() {
           ODbL. Not for navigation.
         </p>
         <OpenStreetMapCredit />
+      </div>
+
+      <h2 className="text-h2 mt-16 font-bold" id="track-diagrams">
+        Track diagrams
+      </h2>
+      <div className="mt-3 space-y-2">
+        <p className="text-muted-foreground text-base">
+          The circuit outlines on race pages, grandstand guides and the home
+          page are drawn from OpenStreetMap data, under the Open Database
+          Licence (ODbL).
+        </p>
+        <TrackMapCredit map={OUTLINE_CREDIT} />
       </div>
     </div>
   )
