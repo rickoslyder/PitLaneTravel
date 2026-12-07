@@ -10,7 +10,7 @@
         "name": "Federico Fellini Rimini Airport",
         "code": "RMI",
         "distance": null,
-        "note": "by taxi or car.",
+        "note": "By taxi or car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       },
@@ -48,7 +48,7 @@
           "items": [
             {
               "label": "Federico Fellini Rimini Airport (RMI)",
-              "text": "by taxi or car."
+              "text": "By taxi or car."
             },
             {
               "label": "Bologna Guglielmo Marconi (BLQ)",

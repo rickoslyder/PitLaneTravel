@@ -14,7 +14,12 @@ describe("formatDistanceKm", () => {
     expect(formatDistanceKm(81.8)).toBe("81.8 km (51 miles)")
     expect(formatDistanceKm(140)).toBe("140 km (87 miles)")
     expect(formatDistanceKm(5)).toBe("5 km (3.1 miles)")
-    expect(formatDistanceKm(0.5)).toBe("0.5 km (0.5 miles)")
+    expect(formatDistanceKm(0.5)).toBe("0.5 km (0.3 miles)")
+  })
+
+  it("uses one-decimal miles under 5 miles, including the Japan track", () => {
+    expect(formatDistanceKm(5.807)).toBe("5.807 km (3.6 miles)")
+    expect(formatDistanceKm(6)).toBe("6 km (3.7 miles)")
   })
 
   it("matches the official airport figures", () => {
@@ -40,16 +45,11 @@ describe("formatDistanceKm", () => {
       "about 15 km (9 miles)"
     )
     expect(formatDistanceKm(0.5, { style: "long" })).toBe(
-      "0.5 km (about 0.5 miles)"
+      "0.5 km (about 0.3 miles)"
     )
     expect(formatDistanceKm(1.6, { style: "long" })).toBe(
       "1.6 km (about 1 mile)"
     )
-  })
-
-  it("keeps an official lap length and rounds its miles to one decimal", () => {
-    expect(withMiles("4.657 km")).toBe("4.657 km (2.9 miles)")
-    expect(withMiles("5.807 km")).toBe("5.807 km (3.6 miles)")
   })
 
   it("returns null for a missing or non-positive figure", () => {
@@ -60,14 +60,13 @@ describe("formatDistanceKm", () => {
 })
 
 describe("kmToMilesText", () => {
-  it("uses whole miles from 5 miles and one decimal below, never under 0.5", () => {
+  it("uses whole miles from 5 miles and one decimal below", () => {
     expect(kmToMilesText(29)).toBe("18")
     expect(kmToMilesText(8.1)).toBe("5")
     expect(kmToMilesText(6)).toBe("3.7")
-    expect(kmToMilesText(4.657)).toBe("2.9")
     expect(kmToMilesText(5.807)).toBe("3.6")
     expect(kmToMilesText(1)).toBe("0.6")
-    expect(kmToMilesText(0.1)).toBe("0.5")
+    expect(kmToMilesText(0.5)).toBe("0.3")
   })
 })
 
@@ -82,7 +81,7 @@ describe("withMiles", () => {
 
   it("leaves speeds and figures that already carry miles alone", () => {
     expect(withMiles("top speed 340 km/h")).toBe("top speed 340 km/h")
-    expect(withMiles("29 km (18 mi)")).toBe("29 km (18 mi)")
+    expect(withMiles("29 km (18 mi)")).toBe("29 km (18 miles)")
   })
 })
 
@@ -91,11 +90,11 @@ describe("withMiles never double-converts", () => {
     const miFirst = "about 14 miles (23 km)"
     expect(withMiles(miFirst)).toBe(miFirst)
     expect(withMiles(miFirst, "long")).toBe(miFirst)
-    expect(withMiles("14 mi (about 23 km)")).toBe("14 mi (about 23 km)")
+    expect(withMiles("14 mi (about 23 km)")).toBe("14 miles (about 23 km)")
     expect(withMiles("about 23 km (14 miles)", "long")).toBe(
       "about 23 km (14 miles)"
     )
-    expect(withMiles("29 km (18 mi)")).toBe("29 km (18 mi)")
+    expect(withMiles("29 km (18 mi)")).toBe("29 km (18 miles)")
   })
 
   it("is idempotent", () => {

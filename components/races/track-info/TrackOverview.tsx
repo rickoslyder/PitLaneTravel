@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { kmToMiles, milesUnit } from "@/lib/format-distance"
+import { withMiles } from "@/lib/format-distance"
 import {
   circuitFacts,
   type CircuitFact,
@@ -8,9 +8,12 @@ import {
 import type { RaceWithDetails } from "@/types/race"
 import { cn } from "@/lib/utils"
 
-function milesText(km: number): string {
-  const miles = kmToMiles(km)
-  return `${miles} ${milesUnit(miles)}`
+/** "km (3.3 miles)" beside the published figure, plus any official miles. */
+function kmUnit(fact: CircuitFact): string {
+  const unit = withMiles(`${fact.value} km`).slice(fact.value.length + 1)
+  return fact.officialMiles
+    ? `${unit}, officially ${fact.officialMiles} miles`
+    : unit
 }
 
 function FactValue({ fact }: { fact: CircuitFact }) {
@@ -22,9 +25,7 @@ function FactValue({ fact }: { fact: CircuitFact }) {
     <div className="flex items-baseline gap-1">
       {figure}
       <div className="text-muted-foreground text-xs sm:text-sm">
-        {fact.unit === "km" && fact.km
-          ? `km (${milesText(fact.km)})${fact.officialMiles ? `, officially ${fact.officialMiles} miles` : ""}`
-          : fact.unit}
+        {fact.unit === "km" ? kmUnit(fact) : fact.unit}
       </div>
     </div>
   )

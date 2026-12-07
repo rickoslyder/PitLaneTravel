@@ -307,6 +307,42 @@ describe("series race page server HTML", () => {
     }
   )
 
+  it("says a moved 2026 WEC round did not take place", () => {
+    const row = {
+      ...race({
+        name: "Qatar 1812km 2026",
+        slug: "qatar-1812km-2026-wec-2026",
+        seriesSlug: "wec",
+        circuitName: "Lusail International Circuit"
+      }),
+      date: "2026-10-24T00:00:00.000Z",
+      season: 2026,
+      status: "completed" as const,
+      description:
+        "Note: PROVISIONAL - relocation to Barcelona reported, not yet official"
+    }
+    const html = serverHtml(row)
+
+    expect(html).toContain("This race did not take place.")
+    expect(html).not.toContain("This race has finished.")
+    expect(html).not.toMatch(/PROVISIONAL|not yet official/)
+    expect(html).toContain("6 Hours of Barcelona")
+  })
+
+  it("keeps the weekday comma and day ranges in About the Race", () => {
+    const html = serverHtml({
+      ...race({
+        name: "Grand Prix of Austria 2027",
+        slug: "grand-prix-of-austria-2027-motogp-2027",
+        seriesSlug: "motogp"
+      }),
+      description: "Moved to Sunday 6 December 2026, from 29–30 May 2027."
+    })
+
+    expect(html).toContain("Sunday, December 6, 2026")
+    expect(html).toContain("May 29–30, 2027")
+  })
+
   it("writes About the Race dates month first and leaves the stored note alone", () => {
     const stored =
       "Calendar published on 16 Sep 2026 and checked again on 25 Sep 2026."

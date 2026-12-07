@@ -20,7 +20,7 @@
         "name": "Phoenix-Mesa Gateway",
         "code": "AZA",
         "distance": null,
-        "note": "by hire car.",
+        "note": "By hire car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       }
@@ -59,7 +59,7 @@
             },
             {
               "label": "Phoenix-Mesa Gateway (AZA)",
-              "text": "by hire car."
+              "text": "By hire car."
             }
           ],
           "body": null,

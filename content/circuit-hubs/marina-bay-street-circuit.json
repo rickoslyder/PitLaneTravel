@@ -10,7 +10,7 @@
         "name": "Singapore Changi",
         "code": "SIN",
         "distance": "about 21 km",
-        "note": "and about 35 minutes by MRT. Take the MRT or a taxi.",
+        "note": "About 35 minutes by MRT. Take the MRT or a taxi.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
       }

@@ -1,3 +1,4 @@
+import { withMiles } from "@/lib/format-distance"
 import {
   airportsForCircuit,
   curatedAirportMeta,
@@ -19,7 +20,6 @@ import {
   type RaceFacts
 } from "@/lib/race-facts"
 import { raceHasFinished } from "@/lib/finished-race"
-import { withMiles } from "@/lib/format-distance"
 import { INDYCAR_TRACK_FACTS } from "@/data/series-track-facts"
 import { lapRecordForRace } from "@/lib/lap-record"
 import { guideSlugForRace } from "@/lib/race-guide-links"
@@ -82,6 +82,8 @@ export type RaceInfoFillCard = {
   title?: string
   value?: string
   detail?: string
+  /** IATA code when the card is an airport and a code is already stored. */
+  code?: string
   href?: string
   external?: boolean
 }
@@ -327,12 +329,14 @@ function contentAirportCard(
   label: string
 ): RaceInfoFillCard {
   const airportName = clean(airport.name)
+  const code = airport.code?.trim()
   return {
     kind: "airport",
     label,
     title: airportName && airportName !== label ? airportName : undefined,
     value: clean(airport.distance) ?? undefined,
-    detail: clean(airport.note) ?? undefined
+    detail: clean(airport.note) ?? undefined,
+    code: code && /^[A-Z]{3}$/.test(code) ? code : undefined
   }
 }
 
@@ -418,15 +422,16 @@ function officialSourceLinks(
   const links: RaceInfoFillLink[] = []
   const seen = new Set<string>()
   for (const href of content.sources) {
-    if (!href.startsWith("https://") || seen.has(href)) continue
-    seen.add(href)
-    let label = "Official source"
+    if (!href.startsWith("https://")) continue
+    let host = href
     try {
-      const host = new URL(href).hostname.replace(/^www\./, "")
-      if (host) label = `Source: ${host}`
+      host = new URL(href).hostname.replace(/^www\./, "").toLowerCase()
     } catch {
-      /* keep the generic label */
+      /* use the raw href as the key */
     }
+    if (seen.has(host)) continue
+    seen.add(host)
+    const label = host === href ? "Official source" : `Source: ${host}`
     links.push({ label, href, external: true })
   }
   return links
@@ -447,12 +452,14 @@ function airportCard(
   const mode = clean(meta?.transferMode ?? null)
   const airportName = clean(airport.name)
   const detail = [transfer, mode].filter(Boolean).join(" · ") || undefined
+  const code = airport.airportCode?.trim()
   const card: RaceInfoFillCard = {
     kind: "airport",
     label,
     title: airportName && airportName !== label ? airportName : undefined,
     value: distance ?? undefined,
-    detail
+    detail,
+    code: code && /^[A-Z]{3}$/.test(code) ? code : undefined
   }
   const source = meta?.sourceUrl
     ? {
@@ -865,7 +872,10 @@ export function buildRaceInfoFill(
   if (!options.omitCircuitStats && circuit?.details) {
     const details = circuit.details
     if (!hasPublishedLength && details.length > 0) {
-      facts.push({ term: "Length", text: withMiles(`${details.length} km`) })
+      facts.push({
+        term: "Length",
+        text: withMiles(`${details.length} km`)
+      })
     }
     if (details.corners > 0) {
       facts.push({ term: "Layout", text: `${details.corners} corners` })

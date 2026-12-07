@@ -304,6 +304,10 @@ describe("buildRaceInfoFill", () => {
     expect(airports.find(card => card.title === "Leipzig/Halle")?.label).toBe(
       "Airport"
     )
+    expect(airports.find(card => card.title === "Dresden")?.code).toBe("DRS")
+    expect(airports.find(card => card.title === "Leipzig/Halle")?.code).toBe(
+      "LEJ"
+    )
     for (const card of airports) {
       expect(card.label).not.toMatch(/\d/)
       expect(card.title).toBeTruthy()
@@ -627,7 +631,7 @@ describe("buildRaceInfoFill", () => {
     )
     expect(fill.sections.some(s => s.id === "how-it-went")).toBe(false)
     const weekend = fill.sections.find(s => s.id === "weekend")!
-    expect(weekend.paragraphs.join(" ")).toMatch(/Apr 3, 2027/)
+    expect(weekend.paragraphs.join(" ")).toMatch(/April 3, 2027/)
     expect(weekend.sessions).toEqual([])
     expect(weekend.paragraphs.join(" ")).toMatch(
       /Session times are not listed yet/
