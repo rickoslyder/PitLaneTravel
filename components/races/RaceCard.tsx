@@ -8,12 +8,14 @@ import { formatRaceWeekendLabel } from "@/lib/race-datetime"
 import { raceHasFinished } from "@/lib/finished-race"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
 import { raceCardImage } from "@/lib/race-series-image"
-import { ticketTileLabel } from "@/lib/race-tile"
+import { ticketChip } from "@/lib/race-tile"
+import { isMissingRaceImage } from "@/lib/race-image"
 import { CoverageBadge } from "@/components/coverage/coverage-badge"
 import { SeriesBadge } from "@/components/series/series-badge"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
 import type { TicketListingState } from "@/components/races/tickets/ticket-availability"
 import { RaceCardCtas } from "@/components/races/race-card-ctas"
+import "@/styles/race-card-media.css"
 
 interface RaceCardProps {
   /** The race to display */
@@ -58,18 +60,21 @@ export function RaceCard({
   const cardListingState = isCancelled || finished ? undefined : listingState
   const raceHref = `/races/${race.slug || race.id}`
   const image = raceCardImage(race)
+  const hasPhoto = !isMissingRaceImage(image.src)
+  const chip = ticketChip({
+    slug: race.slug,
+    listingState: cardListingState,
+    finished,
+    cancelled: isCancelled
+  })
   const tileFallback = {
     ...image.fallback,
     // The card paints its own series badge over the tile's top-left corner,
     // so the tile must not draw a second one beneath it.
     series: race.series ? null : image.fallback.series,
     dateLabel: raceDateLabel || image.fallback.dateLabel,
-    ticketLabel: ticketTileLabel({
-      slug: race.slug,
-      listingState: cardListingState,
-      finished,
-      cancelled: isCancelled
-    })
+    ticketLabel: chip?.label ?? null,
+    ticketStatus: chip?.status ?? null
   }
 
   if (variant === "list") {
@@ -164,7 +169,16 @@ export function RaceCard({
       onClick={onClick}
     >
       <CardHeader className="pb-4">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-lg">
+        <div
+          data-race-card-media=""
+          className={cn(
+            // 16:9 is the minimum for the designed tile: on a narrow phone
+            // the frame grows so the glyph and chips are never cut off. Only
+            // a photograph is clipped to the frame.
+            "race-card-media relative flex aspect-[16/9] flex-col rounded-lg",
+            hasPhoto && "overflow-hidden"
+          )}
+        >
           <div className="absolute left-2 top-2 z-10 flex gap-1.5">
             {race.series ? (
               <SeriesBadge

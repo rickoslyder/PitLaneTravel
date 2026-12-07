@@ -18,10 +18,7 @@ import { IndyCarFanReports } from "./indycar-fan-reports"
 import { IndyCarFaq } from "./indycar-faq"
 import { seriesGrandstandsLabel } from "./indycar-format"
 import { withIndyCarFaqJsonLd } from "./indycar-json-ld"
-import {
-  IndyCarRaceSummary,
-  IndyCarRaceSummaryCard
-} from "./indycar-race-summary"
+import { IndyCarRaceSummary, IndyCarRaceTemplate } from "./indycar-race-summary"
 import { IndyCarSources } from "./indycar-sources"
 import { indyCarPlainText, IndyCarText } from "./indycar-text"
 import { IndyCarVenuePhotos } from "./indycar-venue-photos"
@@ -118,12 +115,10 @@ describe("IndyCarBlocks", () => {
     const html = render(
       createElement(IndyCarBlocks, { blocks: [page.tickets.blocks[1]] })
     )
-    expect(html).toContain('scope="col"')
-    expect(html).toContain(
-      '<th scope="col" class="px-3 py-2 text-left font-medium">Price</th>'
-    )
-    expect(html).toContain('<th scope="row"')
-    expect(html).toContain('<td class="px-3 py-2 align-top">US$55</td>')
+    expect(html).toContain('<caption class="sr-only">IndyCar</caption>')
+    expect(html).toMatch(/<th role="columnheader" scope="col"[^>]*>Price<\/th>/)
+    expect(html).toContain('<th role="rowheader" scope="row"')
+    expect(html).toMatch(/<td role="cell" data-l="Price"[^>]*>US\$55<\/td>/)
   })
 
   it("renders a card per schedule day, with the dates as written", () => {
@@ -275,7 +270,8 @@ describe("FAQ, sources and fan reports", () => {
       "We&#x27;re still collecting fan reports for this race."
     )
     expect(html).not.toContain("Fan reports")
-    expect(html).not.toContain("border-dashed")
+    expect(html).not.toContain("data-fan-report-block")
+    expect(html).toContain("Not on PitLane Travel yet.")
   })
 })
 
@@ -415,30 +411,35 @@ describe("IndyCarCircuitBlock", () => {
 })
 
 describe("IndyCar race page guide", () => {
-  it("shows the race, its status, every section in order and a link to the circuit guide", () => {
+  it("shows every section in order, each named by its heading, and a link to the circuit guide", () => {
     const html = render(
-      createElement(IndyCarRaceSummaryCard, { venue: FIXTURE_VENUE })
+      createElement(IndyCarRaceTemplate, { venue: FIXTURE_VENUE })
     )
-    expect(html).toContain("Fixture 200 2027")
-    expect(html).toContain("<strong>Status:</strong> Tickets on sale.")
     const titles = [
       ...html.matchAll(
-        /<h3 id="indycar-race-[a-z-]+-heading"[^>]*>(.*?)<\/h3>/g
+        /<h2 id="indycar-race-[a-z-]+-heading"[^>]*>(.*?)<\/h2>/g
       )
     ].map(m => m[1])
     expect(titles).toEqual([
-      "Summary",
       "At a glance",
-      "Weekend schedule",
       "Tickets",
       "Where to sit",
-      "What to bring",
-      "Race-day tips",
-      "What fans say: Fixture 200",
-      "Last year&#x27;s race: 2026",
+      "Getting there",
+      "Race weekend",
+      "Fan tips",
       "FAQ",
-      "Sources"
+      "Sources and photo credits"
     ])
+    for (const title of [
+      "Summary",
+      "Race-day tips",
+      "What to bring",
+      "What fans say: Fixture 200",
+      "Last year&#x27;s race: 2026"
+    ]) {
+      expect(html, title).toContain(`>${title}</h3>`)
+    }
+    expect(html).not.toContain("<h1")
     expect(html).toContain(`href="/circuits/${FIXTURE_SLUG}#indycar"`)
     expect(html).not.toContain("/go/")
     expect(html).not.toContain("/api/redirect/")
@@ -446,18 +447,18 @@ describe("IndyCar race page guide", () => {
 
   it("renders nothing for a pending venue, or one without a race page", () => {
     expect(
-      render(createElement(IndyCarRaceSummaryCard, { venue: FIXTURE_PENDING }))
+      render(createElement(IndyCarRaceTemplate, { venue: FIXTURE_PENDING }))
     ).toBe("")
     expect(
       render(
-        createElement(IndyCarRaceSummaryCard, {
+        createElement(IndyCarRaceTemplate, {
           venue: { ...FIXTURE_VENUE, status: "pending" }
         })
       )
     ).toBe("")
     expect(
       render(
-        createElement(IndyCarRaceSummaryCard, {
+        createElement(IndyCarRaceTemplate, {
           venue: { ...FIXTURE_VENUE, racePage: null }
         })
       )
@@ -494,15 +495,11 @@ describe("the built guides on their pages", () => {
       "circuit-de-barcelona-catalunya"
     ])
     for (const venue of venues) {
-      const racePage = render(createElement(IndyCarRaceSummaryCard, { venue }))
+      const racePage = render(createElement(IndyCarRaceTemplate, { venue }))
       const circuitPage = render(createElement(IndyCarCircuitBlock, { venue }))
-      expect(racePage).toContain(
-        `<h2 id="indycar-race-heading" class="text-h2 font-semibold">${venue.racePage!.title}</h2>`
-      )
+      expect(racePage).toContain('data-indycar-race-summary=""')
       expect(circuitPage).toContain(`IndyCar at ${venue.name}`)
       for (const html of [racePage, circuitPage]) {
-        expect(html).not.toContain("<img")
-        expect(html).not.toContain("data-indycar-photos")
         const visible = html.replace(/<[^>]+>/g, " ")
         for (const { label, pattern } of FORBIDDEN_PUBLIC_COPY) {
           expect(visible, `${venue.slug}: ${label}`).not.toMatch(pattern)
@@ -516,7 +513,7 @@ describe("the built guides on their pages", () => {
 
   it("links the Indianapolis 500 race page to the first-timer guide and shows the Open Test line", () => {
     const html = render(
-      createElement(IndyCarRaceSummaryCard, {
+      createElement(IndyCarRaceTemplate, {
         venue: getBuiltIndyCarVenue("indianapolis-motor-speedway")!
       })
     )
@@ -531,6 +528,7 @@ describe("the built guides on their pages", () => {
     expect(html).toContain(
       "111th Running of the Indianapolis 500 presented by Gainbridge"
     )
+    // Eight tiles, then the rows the tiles do not say.
     expect(html.match(/data-fact=/g)?.length).toBe(13)
     expect(html).toContain("Fan reports</span>")
     expect(html).toContain("Based on reports from 16 fans")
@@ -549,7 +547,7 @@ describe("the built guides on their pages", () => {
 
   it("keeps the Barcelona guide to the three zones and the provisional schedule", () => {
     const venue = getBuiltIndyCarVenue("circuit-de-barcelona-catalunya")!
-    const racePage = render(createElement(IndyCarRaceSummaryCard, { venue }))
+    const racePage = render(createElement(IndyCarRaceTemplate, { venue }))
     const circuitPage = render(
       createElement(IndyCarCircuitBlock, {
         venue,

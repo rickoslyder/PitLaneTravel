@@ -1,5 +1,10 @@
+import { existsSync } from "node:fs"
+import path from "node:path"
 import { describe, expect, it } from "vitest"
-import { getGuide } from "./guides"
+import { indianapolis5002027FirstTimerFaq } from "@/data/guides/indianapolis-500-2027-first-timer-guide-faq"
+import { INDY_500_FIRST_TIMER_FAN_REPORTS } from "@/data/guides/indianapolis-500-2027-first-timer-guide-fan-reports"
+import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on-sale-dates-faq"
+import { getGuide, raceLinkLabel } from "./guides"
 import { guideSlugForRace } from "./race-guide-links"
 
 describe("race page guide links", () => {
@@ -126,5 +131,165 @@ describe("guideSlugForRace series guard", () => {
         seriesSlug: "f1"
       })
     ).toBe("abu-dhabi-grand-prix-travel-guide")
+  })
+})
+
+describe("IndyCar 2027 guides", () => {
+  const FIRST_TIMER = "indianapolis-500-2027-first-timer-guide"
+  const ON_SALE = "indycar-2027-ticket-on-sale-dates"
+  const INDYCAR_2027_RACE_PAGES = [
+    "grand-prix-of-st-petersburg-2027-indycar-2027",
+    "indycar-at-phoenix-2027-indycar-2027",
+    "grand-prix-of-arlington-2027-indycar-2027",
+    "indy-grand-prix-at-barber-2027-indycar-2027",
+    "grand-prix-of-long-beach-2027-indycar-2027",
+    "indycar-at-kansas-speedway-2027-indycar-2027",
+    "sonsio-grand-prix-2027-indycar-2027",
+    "111th-running-of-the-indianapolis-500-2027-indycar-2027",
+    "detroit-grand-prix-2027-indycar-2027",
+    "indy-at-world-wide-technology-raceway-2027-indycar-2027",
+    "grand-prix-at-road-america-2027-indycar-2027",
+    "indy-at-mid-ohio-2027-indycar-2027",
+    "grand-prix-of-barcelona-2027-indycar-2027",
+    "grand-prix-of-portland-2027-indycar-2027",
+    "indy-at-markham-2027-indycar-2027",
+    "milwaukee-mile-race-1-2027-indycar-2027",
+    "milwaukee-mile-race-2-2027-indycar-2027",
+    "grand-prix-of-monterey-2027-indycar-2027"
+  ] as const
+  const PRIVATE_NAMES = [
+    "Scout",
+    "Grawk",
+    "Writer",
+    "Studio",
+    "Grok",
+    "T3",
+    "audit",
+    "/workspace",
+    "earmarked",
+    "agent"
+  ]
+
+  function internalLinks(body: string, prefix: string): string[] {
+    return [
+      ...body.matchAll(new RegExp(`\\]\\((${prefix}[^)\\s]+)\\)`, "g"))
+    ].map(match => match[1])
+  }
+
+  it("links every race to its 2027 race page and never to a 2026 page", () => {
+    for (const slug of [FIRST_TIMER, ON_SALE]) {
+      const guide = getGuide(slug)
+      expect(guide).not.toBeNull()
+      const raceLinks = internalLinks(guide!.body, "/races/")
+      expect(raceLinks.length).toBeGreaterThan(0)
+      for (const href of raceLinks) {
+        expect(href).toMatch(/^\/races\/[a-z0-9-]+-2027-indycar-2027$/)
+      }
+      expect(guide!.body).not.toMatch(/\]\(\/races\/[^)\s]*2026/)
+      for (const raceSlug of guide!.relatedRaces) {
+        expect(raceSlug).toMatch(/-2027-indycar-2027$/)
+      }
+    }
+
+    const tracker = getGuide(ON_SALE)!
+    const racePages = new Set(internalLinks(tracker.body, "/races/"))
+    expect([...racePages].sort()).toEqual(
+      INDYCAR_2027_RACE_PAGES.map(slug => `/races/${slug}`).sort()
+    )
+    expect(
+      INDYCAR_2027_RACE_PAGES.map(slug => raceLinkLabel(slug)).every(
+        label => label.length > 0
+      )
+    ).toBe(true)
+    expect(getGuide(FIRST_TIMER)!.relatedRaces).toEqual([
+      "111th-running-of-the-indianapolis-500-2027-indycar-2027",
+      "sonsio-grand-prix-2027-indycar-2027"
+    ])
+  })
+
+  it("links only circuit pages that exist in the repository", () => {
+    const circuits = new Set<string>()
+    for (const slug of [FIRST_TIMER, ON_SALE]) {
+      const guide = getGuide(slug)
+      expect(guide).not.toBeNull()
+      const circuitLinks = internalLinks(guide!.body, "/circuits/")
+      for (const href of circuitLinks) {
+        expect(href).toMatch(/^\/circuits\/[a-z0-9-]+$/)
+        expect(href).not.toContain("/grandstands")
+        circuits.add(href.slice("/circuits/".length))
+      }
+    }
+    expect(circuits.size).toBe(17)
+    for (const circuitSlug of circuits) {
+      expect(
+        existsSync(
+          path.join(
+            process.cwd(),
+            "content",
+            "circuit-hubs",
+            `${circuitSlug}.json`
+          )
+        ),
+        circuitSlug
+      ).toBe(true)
+    }
+  })
+
+  it("keeps the organiser links exactly as written, including bot-protected pages", () => {
+    const tracker = getGuide(ON_SALE)!.body
+    const firstTimer = getGuide(FIRST_TIMER)!.body
+    const organiserLinks = [
+      "https://www.phoenixraceway.com/events/spring-cup-race/",
+      "https://www.kansasspeedway.com/events/cup-spring/",
+      "https://roadamerica.tixonlinenow.com/indycar/",
+      "https://gpstpete.com/buy-tickets/ticket-options",
+      "https://wwtraceway.com/",
+      "https://indycarbarcelona.circuitcat.com/en/home/",
+      "https://www.hondaindy.com/tickets/"
+    ]
+    for (const href of organiserLinks) {
+      expect(tracker).toContain(`](${href})`)
+    }
+    expect(
+      tracker.match(
+        /\]\(https:\/\/wistatefair\.com\/wsfp\/indycar-landing-page\)/g
+      )
+    ).toHaveLength(3)
+    expect(tracker).not.toContain("indycar-landing-page/)")
+    expect(firstTimer).toContain(
+      "](https://www.indianapolismotorspeedway.com/events/indy500/buy-tickets/tickets-race-day)"
+    )
+    expect(firstTimer).toContain("](https://www.visitindy.com)")
+    for (const item of INDY_500_FIRST_TIMER_FAN_REPORTS.items) {
+      for (const report of item.reports) {
+        for (const source of report.sources) {
+          expect(source.href).toMatch(/^https:\/\//)
+        }
+      }
+    }
+    for (const body of [tracker, firstTimer]) {
+      expect(body).not.toContain("/go/")
+      expect(body).not.toContain("/api/redirect/")
+      expect(body).not.toMatch(
+        /pxf\.io|sjv\.io|prf\.hn|stubhub|ticketmaster\.com|seatgeek|viagogo/
+      )
+      expect(body).not.toContain("affiliate")
+    }
+  })
+
+  it("names no internal tool, working note or 2026 race page", () => {
+    const texts = [
+      getGuide(FIRST_TIMER)!.body,
+      getGuide(ON_SALE)!.body,
+      JSON.stringify(indianapolis5002027FirstTimerFaq),
+      JSON.stringify(indycar2027TicketOnSaleFaq),
+      JSON.stringify(INDY_500_FIRST_TIMER_FAN_REPORTS)
+    ]
+    for (const text of texts) {
+      const lowered = text.toLowerCase()
+      for (const needle of PRIVATE_NAMES) {
+        expect(lowered, needle).not.toContain(needle.toLowerCase())
+      }
+    }
   })
 })

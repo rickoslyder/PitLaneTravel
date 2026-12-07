@@ -41,7 +41,20 @@ function CreditLinks({
   }
   return (
     <>
-      Photo: {credit.author},{" "}
+      Photo:{" "}
+      {credit.authorUrl ? (
+        <a
+          href={credit.authorUrl}
+          className={className}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {credit.author}
+        </a>
+      ) : (
+        credit.author
+      )}
+      ,{" "}
       <a
         href={credit.licenceUrl}
         className={className}

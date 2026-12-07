@@ -87,3 +87,10 @@ html:has([data-analytics-consent-bar])
   flex-direction: column;
   align-items: flex-end;
 }
+
+/* A credit anchored to the top of a photograph opens downwards, from the
+   right-hand corner. */
+[data-race-credit-top] .race-photo-credit:not(.sr-only) {
+  flex-direction: column;
+  align-items: flex-end;
+}

@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react"
 import { CircuitTypeGlyph } from "@/components/circuits/circuit-type-glyph"
+import { TicketStatusIcon } from "@/components/races/ticket-status-icon"
+import type { TicketChipStatus } from "@/lib/race-tile"
 import {
   CIRCUIT_TYPE_LABELS,
   type CircuitType
@@ -26,6 +28,8 @@ export interface RaceImageFallbackProps {
   circuitType?: CircuitType | null
   /** Ticket-status chip text. Omitted when there is nothing to say. */
   ticketLabel?: string | null
+  /** Picks the chip's icon, so the status is never colour alone. */
+  ticketStatus?: TicketChipStatus | null
   /** Accessible name. Visible type is the same facts. */
   alt?: string | null
   /** Square list thumbnails. Grid and home cards use the panel. */
@@ -72,6 +76,7 @@ export function RaceImageFallback({
   dateLabel,
   circuitType = null,
   ticketLabel,
+  ticketStatus,
   alt,
   compact = false,
   className
@@ -240,7 +245,12 @@ export function RaceImageFallback({
                 </span>
               ) : null}
               {ticket ? (
-                <span className={TILE_CHIP} style={TILE_CHIP_STYLE}>
+                <span
+                  className={cn(TILE_CHIP, "gap-1")}
+                  style={TILE_CHIP_STYLE}
+                  data-ticket-status={ticketStatus ?? undefined}
+                >
+                  <TicketStatusIcon status={ticketStatus} />
                   {ticket}
                 </span>
               ) : null}

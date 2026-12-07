@@ -1,0 +1,9 @@
+/* A designed tile is never clipped: its frame grows past 16:9 instead, even
+   where it stands in for a photograph that failed to load. */
+.race-card-media > [data-race-image-fallback] {
+  border-radius: var(--radius);
+}
+
+.race-card-media:has(> [data-race-image-fallback]) {
+  overflow: visible;
+}

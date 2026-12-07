@@ -1,0 +1,10 @@
+[out:json][timeout:120];
+(
+ way["highway"~"^(motorway|trunk)$"](41.27,2.03,41.64,2.33);
+ way["railway"="rail"]["usage"="main"](41.27,2.03,41.64,2.33);
+ way["highway"="raceway"](41.555,2.24,41.58,2.27);
+ way["aeroway"="runway"](41.28,2.05,41.31,2.11);
+ way["natural"="coastline"](41.27,2.03,41.64,2.33);
+ node["railway"="station"]["name"~"Montmel|Granollers Centre|Barcelona-Sants|Passeig de Gr"](41.27,2.03,41.64,2.33);
+);
+out geom;

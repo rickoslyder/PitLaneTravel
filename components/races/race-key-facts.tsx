@@ -16,7 +16,14 @@ function Row({ term, children }: { term: string; children: ReactNode }) {
   )
 }
 
-export function RaceKeyFacts({ race }: { race: RaceWithDetails }) {
+export function RaceKeyFacts({
+  race,
+  embedded = false
+}: {
+  race: RaceWithDetails
+  /** Inside a page section: no page gutter, and a subsection heading. */
+  embedded?: boolean
+}) {
   const facts = raceKeyFacts(race, new Date())
   const hubPath = race.circuit_hub_path
 
@@ -24,12 +31,22 @@ export function RaceKeyFacts({ race }: { race: RaceWithDetails }) {
     <section
       aria-labelledby={HEADING_ID}
       data-race-key-facts=""
-      className="max-w-page px-gutter mx-auto w-full min-w-0 pt-8"
+      className={
+        embedded
+          ? "w-full min-w-0"
+          : "max-w-page px-gutter mx-auto w-full min-w-0 pt-8"
+      }
     >
       <div className="bg-card rounded-lg border p-5 sm:p-6">
-        <h2 id={HEADING_ID} className="text-h2 font-semibold">
-          Key facts
-        </h2>
+        {embedded ? (
+          <h3 id={HEADING_ID} className="text-lg font-semibold">
+            Key facts
+          </h3>
+        ) : (
+          <h2 id={HEADING_ID} className="text-h2 font-semibold">
+            Key facts
+          </h2>
+        )}
         <dl className="mt-3 space-y-2 text-sm leading-6">
           {facts.dates ? <Row term="Dates">{facts.dates}</Row> : null}
           {facts.circuit || facts.location ? (
