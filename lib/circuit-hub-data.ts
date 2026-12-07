@@ -742,6 +742,58 @@ function renderedAnchorIds(input: {
   return ids
 }
 
+/**
+ * Short public label for an official source URL: its host, as in
+ * gplb.com or silverstone.co.uk. The full URL stays in Sources.
+ */
+function officialSourceLabel(url: string): string {
+  return /^https:\/\/(?:www\.)?([^/?#]+)/i.exec(url)?.[1] ?? url
+}
+
+/**
+ * The transfer note as a sentence. Notes written to follow the airport
+ * card's distance figure repeat it, so that lead-in is dropped.
+ */
+function airportTransferSentence(mode: string | null): string | null {
+  const trimmed = clean(mode)
+  if (!trimmed) return null
+  const withoutDistanceLead = trimmed
+    .replace(
+      /^\(\s*\d+(?:\.\d+)?\s*(?:km|mi|mile|miles)\s*\)\s*from the circuit\.\s*/i,
+      ""
+    )
+    .replace(/^away[.,]\s*/i, "")
+    .trim()
+  const text = withoutDistanceLead || trimmed
+  return capitalizePhrase(sentence(text))
+}
+
+/**
+ * The car-free answer when the hub has no public-transport or shuttle
+ * note of its own: the transfer row for the first airport with a rail,
+ * metro, tram, bus or ferry link, its journey time and an official
+ * source.
+ */
+function airportTransferAnswer(
+  airport: CircuitHubAirport,
+  fallbackSourceUrl: string | null
+): string {
+  const note = airportTransferSentence(airport.transferMode)
+  const time = clean(airport.transferTime)
+  const sourceUrl = httpsOnly(airport.sourceUrl ?? fallbackSourceUrl)
+  return [
+    note ? `${airport.name} to the circuit: ${note}` : airport.name,
+    time
+      ? `Journey time: ${sentence(
+          `${time.charAt(0).toLocaleLowerCase()}${time.slice(1)}`
+        )}`
+      : null,
+    sourceUrl ? `Source: ${officialSourceLabel(sourceUrl)}.` : null
+  ]
+    .filter(part => part !== null)
+    .join(" ")
+}
+
 function buildFaqs(input: {
   series: readonly HubSeries[]
   airports: CircuitHubAirport[]
@@ -750,6 +802,8 @@ function buildFaqs(input: {
   leaving: FanTipSlot | null
   whatToBring: FanTipSlot | null
   anchors: ReadonlySet<string>
+  /** Official source for the airport-transfer answer when the hub has one. */
+  transferSourceUrl: string | null
 }): CircuitHubFaq[] {
   const faqs: CircuitHubFaq[] = []
   const group = (id: CircuitHubSubsectionId) =>
@@ -776,8 +830,7 @@ function buildFaqs(input: {
   } else if (railAirport) {
     faqs.push({
       question: CIRCUIT_HUB_FAQ_QUESTIONS.carFree,
-      answer:
-        "Yes. Getting there lists public transport, shuttles and transfer notes from the listed airports.",
+      answer: airportTransferAnswer(railAirport, input.transferSourceUrl),
       sectionId: faqSectionId("transfers", input.anchors)
     })
   }
@@ -1226,6 +1279,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     tickets,
     leaving,
     whatToBring,
+    transferSourceUrl: travel?.sources[0] ?? null,
     anchors: renderedAnchorIds({
       travel,
       airports,
