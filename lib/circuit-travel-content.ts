@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { z } from "zod"
-import { withMiles } from "@/lib/format-distance"
+import { spellOutMiles, withMiles } from "@/lib/format-distance"
 
 export const CIRCUIT_TRAVEL_CONTENT_DIR = path.join(
   process.cwd(),
@@ -148,8 +148,44 @@ export function parseCircuitTravelContent(
     throw new Error(`${filename} slug does not match the filename`)
   }
   assertPublishable(parsed.data, filename)
-  return parsed.data
+  // Published travel copy spells out miles ("14 mi" → "14 miles") wherever it
+  // is shown: circuit hubs and the race pages that reuse this content.
+  return spellOutMilesInCopy(parsed.data)
 }
+
+/**
+ * Walks published travel content and spells out the "mi" abbreviation in every
+ * text field. Distances are otherwise unchanged. URLs, image paths and slugs
+ * are left alone.
+ */
+function spellOutMilesInCopy<T>(value: T, key?: string): T {
+  if (typeof value === "string") {
+    if (key && NON_COPY_KEYS.has(key)) return value
+    return spellOutMiles(value) as T
+  }
+  if (Array.isArray(value)) {
+    return value.map(item => spellOutMilesInCopy(item, key)) as T
+  }
+  if (value && typeof value === "object") {
+    const out: Record<string, unknown> = {}
+    for (const [k, v] of Object.entries(value)) {
+      out[k] = spellOutMilesInCopy(v, k)
+    }
+    return out as T
+  }
+  return value
+}
+
+const NON_COPY_KEYS = new Set([
+  "slug",
+  "href",
+  "packagesHref",
+  "url",
+  "src",
+  "srcSet",
+  "image",
+  "sources"
+])
 
 function loadFile(filename: string): CircuitTravelContent {
   const source = readFileSync(

@@ -31,7 +31,7 @@ export const motogpWecFormulaETicketSaleFaq = {
       name: "When did MotoGP 2027 tickets go on sale in Thailand and Qatar?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Thai government information says ticket sales for the March 5–7 Thailand round launched on November 9, 2026, with a 30 per cent early-bird discount on selected tickets from 9 to November 15. Lusail International Circuit announced on November 10, 2026 that tickets for the March 12–14 Qatar MotoGP were on sale, and sells them at tickets.lcsc.qa. Checked on the official announcements on November 28, 2026."
+        text: "Thai government information says ticket sales for the March 5–7 Thailand round launched on November 9, 2026, with a 30 per cent early-bird discount on selected tickets from November 9 to 15. Lusail International Circuit announced on November 10, 2026 that tickets for the March 12–14 Qatar MotoGP were on sale, and sells them at tickets.lcsc.qa. Checked on the official announcements on November 28, 2026."
       }
     },
     {
