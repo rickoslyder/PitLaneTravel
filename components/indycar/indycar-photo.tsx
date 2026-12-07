@@ -25,6 +25,7 @@ export function IndyCarPhotoCreditLine({
     return (
       <>
         Photo: <External href={photo.commonsUrl}>{photo.author}</External>,{" "}
+        <External href={photo.licenceUrl}>{photo.licence}</External>,{" "}
         {photo.creditDate}, via{" "}
         <External href={photo.commonsUrl}>Wikimedia Commons</External>
       </>

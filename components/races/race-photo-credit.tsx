@@ -27,6 +27,15 @@ function CreditLinks({
         >
           {credit.author}
         </a>
+        ,{" "}
+        <a
+          href={credit.licenceUrl}
+          className={className}
+          rel="license noopener noreferrer"
+          target="_blank"
+        >
+          {credit.licence}
+        </a>
         , {credit.creditDate}, via{" "}
         <a
           href={credit.commonsUrl}
@@ -36,16 +45,6 @@ function CreditLinks({
         >
           Wikimedia Commons
         </a>
-        <span className="block">
-          <a
-            href={credit.licenceUrl}
-            className={className}
-            rel="license noopener noreferrer"
-            target="_blank"
-          >
-            {credit.licence}
-          </a>
-        </span>
       </>
     )
   }
@@ -110,9 +109,9 @@ function CreditLinks({
   )
 }
 
-/** The wording a source asks for, with its date in place of a licence. */
+/** The wording a source asks for: its licence notice and its date. */
 function datedCredit(credit: RaceImageCredit): string {
-  return `Photo: ${credit.author}, ${credit.creditDate}, via Wikimedia Commons`
+  return `Photo: ${credit.author}, ${credit.licence}, ${credit.creditDate}, via Wikimedia Commons`
 }
 
 function creditSummary(credit: RaceImageCredit): string {

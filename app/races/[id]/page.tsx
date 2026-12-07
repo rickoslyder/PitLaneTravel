@@ -18,6 +18,7 @@ import { notFound } from "next/navigation"
 import { RaceDetailsPage } from "@/components/races/RaceDetailsPage"
 import { loadRacePageContent } from "@/lib/load-race-page-content"
 import { RaceHeroIsland } from "@/components/races/race-hero-island"
+import { raceNightHero } from "@/data/circuit-photos"
 import {
   indyCarHeroModel,
   indyCarKeyFactsDates
@@ -43,6 +44,9 @@ import {
   serializeJsonLd
 } from "@/lib/site-metadata"
 import { raceHasTicketListingsAction } from "@/actions/db/ticket-listing-actions"
+import { getRaceTicketsAction } from "@/actions/db/tickets-actions"
+import { getRacePackagesAction } from "@/actions/db/ticket-packages-actions"
+import type { TicketData } from "@/components/races/tickets/use-tickets"
 import { publicTicketListingState } from "@/lib/public-ticket-status"
 import { grandstandHrefForRace } from "@/lib/circuit-race-links"
 import { circuitHubPath } from "@/lib/circuit-hubs"
@@ -260,6 +264,7 @@ export default async function RacePage({
         })}
         finishedRaceFollowOn={finishedRaceFollowOn}
         venue={venueHero}
+        nightPhoto={raceNightHero(raceRow.slug)}
       />
       <Suspense
         fallback={<div aria-hidden="true" style={{ minHeight: "50vh" }} />}
@@ -304,7 +309,9 @@ async function RaceDetailsLoaded({
     grandstandsResult,
     hubCircuitsResult,
     reviewsResult,
-    finishedRaceFollowOn
+    finishedRaceFollowOn,
+    ticketsResult,
+    packagesResult
   ] = await Promise.all([
     getRaceHistoryAction(raceRow.id),
     getPublicCoverageSummariesAction([raceRow.id]),
@@ -317,7 +324,9 @@ async function RaceDetailsLoaded({
     getReviewsAction(raceRow.id),
     raceHasFinished(raceRow, asOf)
       ? finishedRaceFollowOnFor(raceRow, asOf)
-      : Promise.resolve(null)
+      : Promise.resolve(null),
+    getRaceTicketsAction(raceRow.id),
+    getRacePackagesAction(raceRow.id)
   ])
   const coverage = coverageResult.isSuccess
     ? (coverageResult.data[0] ?? null)
@@ -434,6 +443,14 @@ async function RaceDetailsLoaded({
         slug: raceRow.slug
       })}
       reviewCount={reviewsResult.isSuccess ? reviewsResult.data.length : 0}
+      tickets={{
+        tickets: (ticketsResult.isSuccess
+          ? (ticketsResult.data ?? [])
+          : []) as TicketData["tickets"],
+        packages: (packagesResult.isSuccess
+          ? (packagesResult.data ?? [])
+          : []) as TicketData["packages"]
+      }}
       grandstandHref={
         grandstandsResult.isSuccess
           ? grandstandHrefForRace({

@@ -64,6 +64,7 @@ export function toListingCardModel(
     dateLabel: formatRaceWeekendLabel(race),
     href,
     slug: race.slug,
+    season: race.season,
     cancelled,
     cancellationReason: race.cancellation_reason ?? null,
     coverage,

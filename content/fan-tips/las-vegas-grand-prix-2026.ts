@@ -7,7 +7,7 @@ export const lasVegasGrandPrix2026FanTips: FanTipsBox = {
   heading: "What fans wish they'd known: Las Vegas Grand Prix",
   calendarVerifiedOn: "2026-11-11",
   status: [
-    "On the official F1 calendar as of 11 November 2026. Race: Saturday 21 November, 8 PM local. The promoter's ticket terms say all sales are final. [L2]"
+    "On the official F1 calendar as of November 11, 2026. Race: Saturday, November 21, 8 PM local. The promoter's ticket terms say all sales are final. [L2]"
   ],
   leads: [],
   slots: [
@@ -37,7 +37,7 @@ export const lasVegasGrandPrix2026FanTips: FanTipsBox = {
       source: {
         label: "Las Vegas GP A–Z Guide (2026)",
         href: LAS_VEGAS_AZ_GUIDE_HREF,
-        detail: "Last checked 31 Oct 2026."
+        detail: "Last checked October 31, 2026."
       },
       bullets: [
         "Clear bags only, no larger than 12 x 6 x 12 inches, plus a small clutch up to 8 x 5 inches. No backpacks, hydration packs, coolers, seat cushions, or go-pro sticks or poles. [L1]",
@@ -80,7 +80,7 @@ export const lasVegasGrandPrix2026FanTips: FanTipsBox = {
     }
   ],
   footer:
-    "Based on reports from 34 fans on r/GrandPrixTravel, Nov 2024–Nov 2025. Last checked 31 Oct 2026.",
+    "Based on reports from 34 fans on r/GrandPrixTravel, Nov 2024–Nov 2025. Last checked October 31, 2026.",
   sources: [
     { label: "2024 race thread", href: "https://redd.it/1gz5qv9" },
     {

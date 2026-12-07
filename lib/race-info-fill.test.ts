@@ -115,7 +115,10 @@ describe("buildRaceInfoFill", () => {
       })
     )
     const facts = fill.sections.find(s => s.id === "circuit-summary")!.facts
-    expect(facts).toContainEqual({ term: "Length", text: "5.281 km" })
+    expect(facts).toContainEqual({
+      term: "Length",
+      text: "5.281 km (3.3 miles)"
+    })
     expect(facts).toContainEqual({ term: "Layout", text: "16 corners" })
     expect(facts).toContainEqual({ term: "DRS zones", text: "2" })
     expect(facts.some(fact => fact.term === "Lap record")).toBe(true)
@@ -300,6 +303,10 @@ describe("buildRaceInfoFill", () => {
     )
     expect(airports.find(card => card.title === "Leipzig/Halle")?.label).toBe(
       "Airport"
+    )
+    expect(airports.find(card => card.title === "Dresden")?.code).toBe("DRS")
+    expect(airports.find(card => card.title === "Leipzig/Halle")?.code).toBe(
+      "LEJ"
     )
     for (const card of airports) {
       expect(card.label).not.toMatch(/\d/)
@@ -511,7 +518,7 @@ describe("buildRaceInfoFill", () => {
     const fill = fillFrom(berlin)
     const circuit = fill.sections.find(s => s.id === "circuit-summary")!
     const length = circuit.cards.find(card => card.kind === "length")
-    expect(length?.value).toBe("2.374 km")
+    expect(length?.value).toBe("2.374 km (1.5 miles)")
     expect(JSON.stringify(circuit.cards)).not.toMatch(/2\.345/)
     expect(circuit.links.some(link => link.href.startsWith("https://"))).toBe(
       true
@@ -624,7 +631,7 @@ describe("buildRaceInfoFill", () => {
     )
     expect(fill.sections.some(s => s.id === "how-it-went")).toBe(false)
     const weekend = fill.sections.find(s => s.id === "weekend")!
-    expect(weekend.paragraphs.join(" ")).toMatch(/Apr 3, 2027/)
+    expect(weekend.paragraphs.join(" ")).toMatch(/April 3, 2027/)
     expect(weekend.sessions).toEqual([])
     expect(weekend.paragraphs.join(" ")).toMatch(
       /Session times are not listed yet/
@@ -643,7 +650,7 @@ describe("buildRaceInfoFill", () => {
     )!
     expect(
       nashvilleResults.cards.some(card =>
-        /Monday 20 July/.test(card.detail ?? "")
+        /Monday, July 20/.test(card.detail ?? "")
       )
     ).toBe(true)
 

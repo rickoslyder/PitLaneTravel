@@ -227,7 +227,7 @@ describe.each(built.map(venue => [venue.slug, venue] as const))(
 )
 
 describe("the Barcelona getting-there credit", () => {
-  it("names the source and date instead of a licence", () => {
+  it("names the source, its legal notice and the date", () => {
     const html = circuitOutput("circuit-de-barcelona-catalunya")
     const from = html.indexOf('data-indycar-place="getting-there"')
     const place = html.slice(from, html.indexOf("<section", from))
@@ -239,7 +239,7 @@ describe("the Barcelona getting-there credit", () => {
       .replace(/&amp;/g, "&")
       .trim()
     expect(credit).toBe(
-      "Photo: Government of Catalonia, 31 August 2023, via Wikimedia Commons"
+      "Photo: Government of Catalonia, Generalitat de Catalunya legal notice, August 31, 2023, via Wikimedia Commons"
     )
   })
 })

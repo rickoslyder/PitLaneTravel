@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Hungaroring</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1026.2 980.3L565.3 618.8L555.7 600.7L580.4 581.7L671.7 593.2L849.6 720.1L893.0 712.8L902.8 678.9L858.7 577.5L972.9 345.0L1024.4 275.9L993.2 130.1L1008.5 99.1L1039.0 88.0L1099.8 120.7L1191.3 215.9L1179.5 255.9L1214.8 371.5L1292.9 388.2L1313.7 405.9L1303.9 547.8L1364.3 666.3L1348.0 704.3L1167.3 901.5L1147.9 897.3L1047.6 801.3L1009.7 806.5L1007.7 845.5L1097.2 917.0L1106.8 940.7L1102.0 967.8L1081.0 987.7L1054.3 992.0L1026.2 980.3Z" stroke-width="20"/>
+  
+</svg>

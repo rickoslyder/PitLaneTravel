@@ -215,6 +215,8 @@ describe("circuit hub with data", () => {
       "hero",
       ...ids
     ])
+    expect(html).toMatch(/<span id="getting-around-on-race-weekend"/)
+    expect(html).toContain("Getting around on race weekend")
     expect(matches(html, /<h3 id="([^"]+)"/g)).toEqual([
       "grandstands",
       "leaving",
@@ -250,7 +252,7 @@ describe("circuit hub with data", () => {
       "Nearest airport"
     ])
     expect(html).toContain('href="/races/abu-dhabi-grand-prix-2027-f1-2027"')
-    expect(html).toMatch(/checked \d{1,2} \w+ 2026/)
+    expect(html).toMatch(/checked [A-Z][a-z]+ \d{1,2}, 2026/)
     expect(hub.keyFacts[3].text).toBe(
       "Zayed International, Abu Dhabi (AUH), about 15 km (9 miles) from the circuit"
     )
@@ -500,8 +502,18 @@ describe("circuit hub stored photograph", () => {
   it("skips a car photograph that names no venue", () => {
     const formulaE = { slug: "formula-e", name: "Formula E", sortOrder: 1 }
     expect(
-      venue([formulaE], [[formulaE, "miami-e-prix-2027-formula-e-2027"]])
+      venue([formulaE], [[formulaE, "sanya-e-prix-2027-formula-e-2027"]])
     ).toBeNull()
+  })
+
+  it("shows the credited venue photographs on the Formula E circuit hub", () => {
+    const formulaE = { slug: "formula-e", name: "Formula E", sortOrder: 1 }
+    expect(
+      venue([formulaE], [[formulaE, "austin-e-prix-2027-formula-e-2027"]])
+    ).toBe("/images/race-cards/austin-cota-tower-view.webp")
+    expect(
+      venue([formulaE], [[formulaE, "miami-e-prix-2027-formula-e-2027"]])
+    ).toBe("/images/race-cards/miami-hard-rock-stadium-exterior.webp")
   })
 })
 

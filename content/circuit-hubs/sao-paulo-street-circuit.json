@@ -9,7 +9,7 @@
         "name": "São Paulo/Congonhas",
         "code": "CGH",
         "distance": null,
-        "note": "by taxi or app car.",
+        "note": "By taxi or app car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       },
@@ -17,7 +17,7 @@
         "name": "São Paulo/Guarulhos International",
         "code": "GRU",
         "distance": null,
-        "note": "by taxi or app car.",
+        "note": "By taxi or app car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       }
@@ -36,7 +36,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "The São Paulo Street Circuit runs around the Anhembi Sambadrome in the north of the city, and hosts the Formula E São Paulo E-Prix (provisional for 2027). The 2027 transport plan hasn't been published yet. The bus details below are from the December 2025 E-Prix. Checked 29 November 2026.",
+      "intro": "The São Paulo Street Circuit runs around the Anhembi Sambadrome in the north of the city, and hosts the Formula E São Paulo E-Prix (provisional for 2027). The 2027 transport plan hasn't been published yet. The bus details below are from the December 2025 E-Prix. Checked November 29, 2026.",
       "notice": null,
       "cards": [
         {
@@ -46,11 +46,11 @@
           "items": [
             {
               "label": "São Paulo/Congonhas (CGH)",
-              "text": "by taxi or app car."
+              "text": "By taxi or app car."
             },
             {
               "label": "São Paulo/Guarulhos International (GRU)",
-              "text": "by taxi or app car."
+              "text": "By taxi or app car."
             }
           ],
           "body": null,

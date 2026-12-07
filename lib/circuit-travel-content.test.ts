@@ -202,6 +202,19 @@ describe("circuit travel content loader", () => {
       "Downtown Kansas City, Kansas",
       "Downtown Kansas City, Missouri (Power & Light)"
     ])
+    const mci = kansas.keyFacts.nearestAirports.find(row => row.code === "MCI")
+    expect(mci?.distance).toBeNull()
+    expect(mci?.overridesStoredDistance).toBe(true)
+    const merged = applyStoredAirports(kansas, [
+      { name: "Kansas City International", code: "MCI", distance: "99 km" }
+    ])
+    const mergedMci = merged.keyFacts.nearestAirports.find(
+      row => row.code === "MCI"
+    )
+    expect(mergedMci?.distance).toBeNull()
+    expect(JSON.stringify(merged.keyFacts.nearestAirports)).not.toMatch(
+      /\b99 km\b/
+    )
   })
 
   it("includes Zwickau in the Sachsenring stay areas", () => {

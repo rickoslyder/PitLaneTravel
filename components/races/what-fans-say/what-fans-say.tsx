@@ -39,11 +39,15 @@ export function WhatFansSay({ slug }: { slug?: string | null }) {
   if (!block) return null
   const headingId = "what-fans-say"
   return (
-    <section data-what-fans-say="" aria-labelledby={headingId}>
+    <section
+      data-what-fans-say=""
+      aria-labelledby={headingId}
+      className="scroll-mt-race"
+    >
       <FanReportBlock
         as="div"
         heading={
-          <h2 id={headingId} className="text-h2 font-semibold">
+          <h2 id={headingId} className="text-h2 scroll-mt-race font-semibold">
             {block.heading}
           </h2>
         }

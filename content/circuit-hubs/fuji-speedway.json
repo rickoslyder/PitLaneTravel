@@ -19,7 +19,7 @@
         "name": "Mt. Fuji Shizuoka Airport",
         "code": "FSZ",
         "distance": null,
-        "note": "by hire car.",
+        "note": "By hire car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       },
@@ -52,7 +52,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Fuji Speedway is in Oyama, Shizuoka, at the foot of Mount Fuji. It hosts the FIA WEC 6 Hours of Fuji, as well as Super Formula and Super GT. The event bus and parking details below are from the 2026 WEC weekend, and the 2027 details haven't been published yet. Checked 29 November 2026.",
+      "intro": "Fuji Speedway is in Oyama, Shizuoka, at the foot of Mount Fuji. It hosts the FIA WEC 6 Hours of Fuji, as well as Super Formula and Super GT. The event bus and parking details below are from the 2026 WEC weekend, and the 2027 details haven't been published yet. Checked November 29, 2026.",
       "notice": null,
       "cards": [
         {
@@ -66,7 +66,7 @@
             },
             {
               "label": "Mt. Fuji Shizuoka Airport (FSZ)",
-              "text": "by hire car."
+              "text": "By hire car."
             },
             {
               "label": "Tokyo Narita (NRT)",

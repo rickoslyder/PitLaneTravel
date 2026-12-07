@@ -127,9 +127,9 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
     define({
       id: "b2-weekend-rhythm",
       folder: FIRST_TIMERS,
-      alt: "Abu Dhabi race weekend rhythm, local time: Thursday 3 December, Fanzones at Main and West Oasis and no F1 sessions; Friday, Practice 1 at 13:30 and Practice 2 at 17:00; Saturday, Practice 3 at 14:30 and Qualifying at 18:00; Sunday, the race at 17:00. Concert gates at Etihad Live open at 18:00 each night.",
+      alt: "2026 Abu Dhabi race weekend rhythm, a recap, local time: Thursday, December 3, Fanzones at Main and West Oasis and no F1 sessions; Friday, Practice 1 at 13:30 and Practice 2 at 17:00; Saturday, Practice 3 at 14:30 and Qualifying at 18:00; Sunday, the race at 17:00. Concert gates at Etihad Live opened at 18:00 each night.",
       caption:
-        "Race weekend rhythm, local time (UTC+4). Circuit gate times are not published officially. Sources: formula1.com; Abu Dhabi GP FAQ; checked 16 Nov 2026.",
+        "The 2026 race weekend rhythm, a recap, local time (UTC+4). Circuit gate times are not published officially. Sources: formula1.com; Abu Dhabi GP FAQ.",
       credit: illustration(),
       mobile: [800, 1412],
       desktop: [1600, 1618],
@@ -273,9 +273,9 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
     define({
       id: "b1-session-times",
       folder: "abu-dhabi-grand-prix-travel-guide",
-      alt: "Abu Dhabi Grand Prix 2026 schedule in local time (UTC+4): Friday 4 December, Practice 1 at 13:30 and Practice 2 at 17:00; Saturday 5 December, Practice 3 at 14:30 and Qualifying at 18:00; Sunday 6 December, the 58-lap race at 17:00. Thursday 3 December is a ticket-holder day with no F1 sessions.",
+      alt: "2026 Abu Dhabi Grand Prix session timetable, a recap, in local time (UTC+4): Friday, December 4, Practice 1 at 13:30 and Practice 2 at 17:00; Saturday, December 5, Practice 3 at 14:30 and Qualifying at 18:00; Sunday, December 6, the 58-lap race at 17:00. Thursday, December 3 was a ticket-holder day with no F1 sessions.",
       caption:
-        "2026 session start times, local (UTC+4) with UTC. Source: formula1.com, as cited in this guide; re-check before you travel.",
+        "The 2026 session timetable, a recap. Local (UTC+4) with UTC. Source: formula1.com, as cited in this guide.",
       credit: illustration(),
       mobile: [800, 1306],
       desktop: [1600, 1170],
@@ -286,7 +286,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       folder: "abu-dhabi-grand-prix-travel-guide",
       alt: "Three ways to plan your exit after the Abu Dhabi race: stay for the concert at Etihad Live, eat on the island while queues ease, or agree a pick-up point away from the main gates. Fans reported long post-race waits at Yas Mall in 2024 and 2025.",
       caption:
-        "Pick one before the race starts. Our judgement, based on the 2024–2025 fan reports cited in this guide; 2026 arrangements may differ.",
+        "Pick one before the race starts. Our judgement, based on the 2024–2025 fan reports cited in this guide; 2027 arrangements may differ.",
       credit: illustration(),
       mobile: [800, 1398],
       desktop: [1600, 1258],

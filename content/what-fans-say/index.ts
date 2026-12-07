@@ -73,7 +73,7 @@ const BAHRAIN: WhatFansSayBlock = {
       }
     },
     {
-      text: "One fan at the 2025 race said a taxi from the circuit with no meter on tried to charge about three and a half times the fare for the same trip in the other direction, and the police were involved. Separate comments said ride-hail cars weren't let in on Sunday night, when taxis were given priority, and that on Saturday a hotel car could get no closer than about 2.2 km (1.4 miles).",
+      text: "One fan at the 2025 race said a taxi from the circuit with no meter on tried to charge about three and a half times the fare for the same trip in the other direction, and the police were involved. In later comments, the same fan said ride-hail cars weren't let in on Sunday night, when taxis were given priority, and that on Saturday a hotel car could get no closer than about 1.4 miles.",
       credit: {
         label: "Fan report · April 2025 · r/GrandPrixTravel: ",
         links: [
@@ -130,7 +130,7 @@ const SAUDI_ARABIA: WhatFansSayBlock = {
   heading: "What fans say: getting to the circuit",
   items: [
     {
-      text: "One fan at the 2025 race said the best plan was to be dropped off at Red Sea Mall, get something to eat and walk over, then leave as early as you're willing to and take a state taxi. They were about 10 km (6 miles) from the circuit, and said to expect 100 SAR.",
+      text: "One fan at the 2025 race said the best plan was to be dropped off at Red Sea Mall, get something to eat and walk over, then leave as early as you're willing to and take a state taxi. They were about 6 miles from the circuit, and said to expect 100 SAR.",
       credit: {
         label: "Fan report · April 2025 · ",
         links: [
@@ -141,7 +141,9 @@ const SAUDI_ARABIA: WhatFansSayBlock = {
         ]
       }
     }
-  ]
+  ],
+  footer:
+    "Based on 1 fan post on r/GrandPrixTravel, April 2025, about the 2025 race. Last checked November 29, 2026."
 }
 
 const AUSTRALIA: WhatFansSayBlock = {
@@ -181,7 +183,7 @@ const AUSTRALIA: WhatFansSayBlock = {
       }
     },
     {
-      text: "One fan at the 2025 race said the weather on race day, with rain, made the grandstands miserable. A fan at the 2026 race found their seat in the Senna stand was under cover.",
+      text: "One fan at the 2025 race said the weather on race day, with rain followed by cold down to 12°C (54°F) and mud, made the grandstands miserable. A fan at the 2026 race found their seat in the Senna stand was under cover.",
       credit: {
         label: "Fan report · March 2025 and March 2026 · r/GrandPrixTravel: ",
         links: [

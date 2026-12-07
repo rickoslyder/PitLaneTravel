@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Adelaide Street Circuit</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M410.0 278.5L578.0 276.5L589.8 460.9L936.3 440.6L1070.6 511.7L1115.7 515.8L1489.7 992.0L1512.7 970.7L1499.1 810.0L1332.1 635.8L1272.7 490.1L1379.6 415.8L1498.8 428.3L1535.9 408.4L1198.3 113.6L1019.1 88.0L384.1 94.0L391.9 280.0Z" stroke-width="20"/>
+  
+</svg>

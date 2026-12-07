@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>São Paulo Street Circuit</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1682.8 494.0L1432.8 476.6L1230.7 512.5L1203.2 669.8L198.8 690.9L174.7 643.7L88.0 628.9L98.8 596.9L783.4 582.7L909.2 554.6L963.3 602.4L1014.8 532.9L1793.3 389.1L1832.0 400.6L1824.0 501.7L1682.8 494.0Z" stroke-width="20"/>
+  
+</svg>

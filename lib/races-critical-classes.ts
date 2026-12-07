@@ -98,6 +98,7 @@ export const racesCriticalClassMarkup = `
 <div class="space-y-2.5 p-6 pt-0">
 <h3 class="line-clamp-2 font-semibold"></h3>
 <div class="text-muted-foreground flex flex-col gap-2 text-sm">
+<span class="bg-muted text-muted-foreground inline-block shrink-0 whitespace-nowrap rounded-sm border px-1 align-middle text-[11px] font-semibold leading-4"></span>
 <div class="flex items-center gap-1"><svg class="size-3.5"></svg></div>
 </div>
 </div>

@@ -12,7 +12,7 @@
         "name": "Jerez Airport",
         "code": "XRY",
         "distance": "18 km",
-        "note": "by taxi or car.",
+        "note": "By taxi or car.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
@@ -28,7 +28,7 @@
         "name": "Málaga Airport",
         "code": "AGP",
         "distance": null,
-        "note": "by hire car.",
+        "note": "By hire car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       }
@@ -49,7 +49,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "The Circuito de Jerez – Ángel Nieto is east of Jerez de la Frontera, in Andalusia. It hosts the MotoGP Grand Prix of Spain, provisional for 2027. The shuttle and parking details below are from the 2026 race. Checked 29 November 2026.",
+      "intro": "The Circuito de Jerez – Ángel Nieto is east of Jerez de la Frontera, in Andalusia. It hosts the MotoGP Grand Prix of Spain, provisional for 2027. The shuttle and parking details below are from the 2026 race. Checked November 29, 2026.",
       "notice": null,
       "cards": [
         {
@@ -59,7 +59,7 @@
           "items": [
             {
               "label": "Jerez Airport (XRY)",
-              "text": "18 km to the circuit. By taxi or car."
+              "text": "18 km (11 mi) to the circuit. By taxi or car."
             },
             {
               "label": "Seville Airport (SVQ)",
@@ -67,7 +67,7 @@
             },
             {
               "label": "Málaga Airport (AGP)",
-              "text": "by hire car."
+              "text": "By hire car."
             }
           ],
           "body": null,
@@ -114,7 +114,7 @@
         {
           "id": "city-shuttle-buses",
           "title": "City shuttle buses",
-          "intro": "Jerez city buses ran shuttles to the circuit for the 2026 race (24–26 April) from Rotonda del Minotauro and the Explanada de la Feria (IFECA). Each trip costs €2, and bus passes and ordinary tickets aren't valid.",
+          "intro": "Jerez city buses ran shuttles to the circuit for the 2026 race (April 24–26) from Rotonda del Minotauro and the Explanada de la Feria (IFECA). Each trip costs €2, and bus passes and ordinary tickets aren't valid.",
           "items": [
             {
               "label": "Friday",

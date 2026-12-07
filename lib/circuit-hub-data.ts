@@ -10,6 +10,8 @@ import {
   circuitPhotoSrc,
   circuitPhotoSrcSet,
   findCircuitPhoto,
+  nightHeroPhoto,
+  type NightHeroPhoto,
   type CircuitPhotoSlot
 } from "@/data/circuit-photos"
 import { grandstandAnchorId } from "@/data/circuit-seating-maps/match"
@@ -40,6 +42,7 @@ import {
 } from "@/lib/circuit-hubs"
 import { racePagePath } from "@/lib/circuit-race-links"
 import { raceHasFinished } from "@/lib/finished-race"
+import { roundWasReplaced } from "@/lib/replaced-rounds"
 import {
   formatBestFor,
   formatCoverSun,
@@ -113,7 +116,7 @@ export const CIRCUIT_HUB_SECTION_LABELS: Record<CircuitHubSectionId, string> = {
   sources: "Sources"
 }
 
-/** DOM id for a section heading. Getting around also keeps #getting-around. */
+/** DOM id for a section heading. The heading keeps #getting-around; #getting-around-on-race-weekend is an alias. */
 export function circuitHubSectionHeadingId(id: CircuitHubSectionId): string {
   return id === "getting-around" ? "getting-around-on-race-weekend" : id
 }
@@ -189,7 +192,7 @@ export interface CircuitHubRace {
   dates: string
   href: string
   sprint: boolean
-  state: "upcoming" | "live" | "finished"
+  state: "upcoming" | "live" | "finished" | "cancelled"
 }
 
 export interface CircuitHubLink {
@@ -268,6 +271,8 @@ export interface CircuitHubSection {
 
 /** A licensed photograph. `creditHtml` is shown wherever the photograph is. */
 export interface CircuitHubPhoto {
+  /** Set for a night photograph, which the hero shows behind the title. */
+  night?: NightHeroPhoto
   src: string
   srcSet: string
   width: number
@@ -444,7 +449,9 @@ function toHubRace(
     href,
     sprint: race.is_sprint_weekend,
     state: finished
-      ? "finished"
+      ? roundWasReplaced(race.slug)
+        ? "cancelled"
+        : "finished"
       : race.status === "in_progress"
         ? "live"
         : "upcoming"
@@ -477,7 +484,9 @@ function hubPhoto(
   if (!photo || !licenceUrl || !sourcePageUrl) return null
   const size =
     photo.sizes.find(entry => entry.width === preferredWidth) ?? photo.sizes[0]
+  const night = nightHeroPhoto(photo)
   return {
+    ...(night ? { night } : {}),
     src: circuitPhotoSrc(photo, size.width),
     srcSet: circuitPhotoSrcSet(photo),
     width: size.width,
@@ -637,8 +646,9 @@ function distanceKilometres(distance: string | null): number | null {
 
 /**
  * Airport named in the key facts. List order is the display order, which
- * published copy may not sort by distance. When every distance is known,
- * the nearest row is chosen on its own.
+ * published copy may not sort by distance. The shortest known distance is
+ * named "Nearest airport". If no distance is known, the first listed row
+ * is labelled "Airport".
  */
 function airportDistancePhrase(distance: string): string {
   if (/from the circuit\b/i.test(distance)) return distance

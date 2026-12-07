@@ -149,6 +149,8 @@ export function RaceCard({
             raceHref={raceHref}
             listingState={cardListingState}
             slug={race.slug}
+            seriesSlug={race.series?.slug}
+            season={race.season}
             cancelled={isCancelled}
             fullWidth={false}
             onViewDetails={onClick}
@@ -237,6 +239,8 @@ export function RaceCard({
           raceHref={raceHref}
           listingState={cardListingState}
           slug={race.slug}
+          seriesSlug={race.series?.slug}
+          season={race.season}
           cancelled={isCancelled}
           onViewDetails={onClick}
         />

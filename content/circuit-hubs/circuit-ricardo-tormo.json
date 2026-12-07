@@ -10,7 +10,7 @@
         "name": "Valencia Airport",
         "code": "VLC",
         "distance": "15 km",
-        "note": "by car or taxi via the A-3. By public transport, take Metrovalencia to Sant Isidre, then Cercanías line C-3.",
+        "note": "By car or taxi via the A-3. By public transport, take Metrovalencia to Sant Isidre, then Cercanías line C-3.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
@@ -35,7 +35,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Circuit Ricardo Tormo is at Cheste, west of Valencia, just off the A-3. It hosts the MotoGP Grand Prix of the Valencian Community, provisional for 2027. The 2027 details haven't been published yet. Checked 29 November 2026.",
+      "intro": "Circuit Ricardo Tormo is at Cheste, west of Valencia, just off the A-3. It hosts the MotoGP Grand Prix of the Valencian Community, provisional for 2027. The 2027 details haven't been published yet. Checked November 29, 2026.",
       "notice": null,
       "cards": [
         {

@@ -110,11 +110,14 @@ describe("race information tab wiring", () => {
       "utf8"
     )
     expect(source).toContain("officialAccessNoteForRaceSlug")
-    expect(source).toContain(
-      'section.id === "getting-there" && officialAccessNote'
-    )
+    const gettingThereAt = source.indexOf('headingId="getting-there-h"')
+    const noteAt = source.indexOf("<OfficialAccessNote")
+    const whereToStayAt = source.indexOf('headingId="where-to-stay-h"')
+    expect(gettingThereAt).toBeGreaterThan(-1)
+    expect(noteAt).toBeGreaterThan(gettingThereAt)
+    expect(whereToStayAt).toBeGreaterThan(noteAt)
     expect(source).toMatch(
-      /<InfoFillSection section=\{section\} \/>[\s\S]*<WhatFansSay slug=\{race.slug\} \/>/
+      /<InfoFillSection\s+section=\{\{ \.\.\.guides!,[\s\S]*<WhatFansSay slug=\{race.slug\} \/>/
     )
     expect(source.indexOf("<OfficialAccessNote")).toBeLessThan(
       source.indexOf("<WhatFansSay slug={race.slug}")

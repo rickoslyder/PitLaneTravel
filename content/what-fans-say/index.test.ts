@@ -23,7 +23,8 @@ const EXPECTED: Record<
   [SAUDI_ARABIA]: {
     heading: "What fans say: getting to the circuit",
     items: 1,
-    footer: null
+    footer:
+      "Based on 1 fan post on r/GrandPrixTravel, April 2025, about the 2025 race. Last checked November 29, 2026."
   },
   [AUSTRALIA]: {
     heading: "What fans say: Australian Grand Prix",
