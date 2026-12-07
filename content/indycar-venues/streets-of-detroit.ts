@@ -73,7 +73,7 @@ export const DETROIT_2027_DISPLAY_TITLE = "Detroit Grand Prix 2027"
 
 /** Track length as IndyCar publishes it, in miles. */
 export const DETROIT_TRACK_LENGTH_MILES = 1.645
-/** The same length, kilometres first: "2.647 km (1.645 miles)". */
+/** The same length, kilometres first: "2.647 km (1.6 miles)". */
 export const DETROIT_TRACK_LENGTH_TEXT = publishedTrackLength(
   DETROIT_TRACK_LENGTH_MILES
 )

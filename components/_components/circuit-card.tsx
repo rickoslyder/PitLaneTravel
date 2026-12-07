@@ -2,10 +2,8 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import Image from "next/image"
 import Link from "next/link"
-import { TrackMapArt, TrackMapCredit } from "@/components/maps/track-map-figure"
-import { trackMapForSlug } from "@/data/track-maps"
-import { slugify } from "@/lib/series"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
 import { raceCardImage } from "@/lib/race-series-image"
 import { RaceWithCircuitAndSeries } from "@/types/database"
@@ -21,18 +19,62 @@ import {
   DialogTitle,
   DialogTrigger
 } from "@/components/ui/dialog"
-import { formatDisplayDates } from "@/lib/brand-format"
+import { TrackMapArt, TrackMapCredit } from "@/components/maps/track-map-figure"
+import { raceDescriptionForDisplay } from "@/lib/race-description"
+import { raceTrackMap, type RaceTrackMap } from "@/lib/race-track-map"
 
 interface CircuitCardProps {
   race: RaceWithCircuitAndSeries
   historyHref?: string | null
 }
 
+/** The dialog contents, with the licence credit under an outline. */
+export function TrackMapDialogBody({
+  circuitName,
+  diagram
+}: {
+  circuitName: string | null | undefined
+  diagram: RaceTrackMap
+}) {
+  const alt = `${circuitName} track layout`
+  return (
+    <>
+      <DialogHeader>
+        <DialogTitle>{circuitName} Track Map</DialogTitle>
+        <DialogDescription>
+          {diagram.kind === "licensed"
+            ? "Circuit layout"
+            : "Circuit layout and key features"}
+        </DialogDescription>
+      </DialogHeader>
+      <div className="relative aspect-video w-full overflow-hidden rounded-lg">
+        {diagram.kind === "licensed" ? (
+          <TrackMapArt src={diagram.map.src} alt={alt} />
+        ) : (
+          <Image
+            src={diagram.src}
+            alt={alt}
+            fill
+            className="object-contain"
+            sizes="(max-width: 768px) 100vw, 80vw"
+          />
+        )}
+      </div>
+      {diagram.kind === "licensed" ? (
+        <TrackMapCredit map={diagram.map} />
+      ) : null}
+    </>
+  )
+}
+
 export function CircuitCard({ race, historyHref }: CircuitCardProps) {
   const image = raceCardImage(race)
-  const trackMap = trackMapForSlug(
-    race.circuit?.name ? slugify(race.circuit.name) : null
-  )
+  const diagram = raceTrackMap({
+    seriesSlug: race.series?.slug,
+    circuitName: race.circuit?.name,
+    storedUrl: race.circuit?.track_map_url
+  })
+  const description = raceDescriptionForDisplay(race.slug, race.description)
   return (
     <Card className="overflow-hidden">
       <div className="relative h-64 w-full overflow-hidden">
@@ -50,7 +92,7 @@ export function CircuitCard({ race, historyHref }: CircuitCardProps) {
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle className="text-2xl">{race.circuit?.name}</CardTitle>
-          {trackMap ? (
+          {diagram ? (
             <Dialog>
               <DialogTrigger asChild>
                 <Button variant="ghost" size="sm">
@@ -58,19 +100,10 @@ export function CircuitCard({ race, historyHref }: CircuitCardProps) {
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-3xl">
-                <DialogHeader>
-                  <DialogTitle>{race.circuit?.name} Track Map</DialogTitle>
-                  <DialogDescription>
-                    Circuit layout drawn from open map data
-                  </DialogDescription>
-                </DialogHeader>
-                <div className="relative aspect-video w-full overflow-hidden rounded-lg">
-                  <TrackMapArt
-                    src={trackMap.src}
-                    alt={`${race.circuit?.name} track layout`}
-                  />
-                </div>
-                <TrackMapCredit map={trackMap} />
+                <TrackMapDialogBody
+                  circuitName={race.circuit?.name}
+                  diagram={diagram}
+                />
               </DialogContent>
             </Dialog>
           ) : null}
@@ -85,9 +118,7 @@ export function CircuitCard({ race, historyHref }: CircuitCardProps) {
             remarkPlugins={[remarkGfm]}
             components={demotedMarkdownHeadings}
           >
-            {race.description
-              ? formatDisplayDates(race.description)
-              : `Experience the thrill of the ${race.name}.`}
+            {description || `Experience the thrill of the ${race.name}.`}
           </ReactMarkdown>
         </div>
         <Button asChild className="w-full">

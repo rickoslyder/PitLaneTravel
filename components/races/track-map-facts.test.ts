@@ -46,7 +46,7 @@ describe("TrackMapFacts", () => {
       })
     )
     expect(html).toContain("Road course")
-    expect(html).toContain("no single tagged Grand Prix or MotoGP racing line")
+    expect(html).toContain("map of the Grand Prix layout yet")
     expect(html).not.toContain("Length")
     expect(html).not.toContain("Turns")
   })

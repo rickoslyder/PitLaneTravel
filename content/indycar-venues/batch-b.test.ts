@@ -16,7 +16,7 @@ import {
 } from "@/data/indycar-venue-photos"
 import { RACE_TICKET_STATUS } from "@/data/race-ticket-status"
 import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
-import { KM_PER_MILE, formatDistanceKm } from "@/lib/format-distance"
+import { KM_PER_MILE, kmToMiles } from "@/lib/format-distance"
 import { FORBIDDEN_PUBLIC_COPY } from "@/lib/public-content-hygiene"
 import { getBuiltIndyCarVenue, getBuiltIndyCarVenueForRace } from "./index"
 import {
@@ -343,37 +343,27 @@ describe("Indianapolis road course pointers", () => {
   })
 })
 
-const LENGTH_SHAPE = /^(\d+\.\d{3}) km \((\d+\.\d{3}) miles\)$/
+const LENGTH_SHAPE = /^(\d+\.\d{3}) km \((\d+(?:\.\d)?) miles\)$/
 
 describe("published track lengths", () => {
   it.each([
-    ["Detroit", DETROIT_TRACK_LENGTH_MILES, DETROIT_TRACK_LENGTH_TEXT, "2.647 km (1.645 miles)"],
+    ["Detroit", DETROIT_TRACK_LENGTH_MILES, DETROIT_TRACK_LENGTH_TEXT, "2.647 km (1.6 miles)"],
     [
       "Road America",
       ROAD_AMERICA_TRACK_LENGTH_MILES,
       ROAD_AMERICA_TRACK_LENGTH_TEXT,
-      "6.460 km (4.014 miles)"
+      "6.460 km (4 miles)"
     ]
   ] as const)(
-    "%s shows IndyCar's exact figure, kilometres first",
-    (_name, miles, shown, exact) => {
-      expect(shown).toBe(exact)
-      expect(publishedTrackLength(miles)).toBe(exact)
+    "%s keeps the exact kilometres and the site's rounded miles",
+    (_name, miles, shown, expected) => {
+      expect(shown).toBe(expected)
+      expect(publishedTrackLength(miles)).toBe(expected)
       const match = LENGTH_SHAPE.exec(shown)!
-      expect(Number(match[2])).toBe(miles)
+      expect(Number(match[2])).toBe(kmToMiles(Number(match[1])))
       expect(Math.abs(Number(match[1]) - miles * KM_PER_MILE)).toBeLessThan(0.001)
     }
   )
-
-  it("keeps the site's distance format, miles spelled out", () => {
-    for (const shown of [DETROIT_TRACK_LENGTH_TEXT, ROAD_AMERICA_TRACK_LENGTH_TEXT]) {
-      const km = Number(LENGTH_SHAPE.exec(shown)![1])
-      // The formatter's rounded form of the same length, for comparison.
-      expect(formatDistanceKm(km, { style: "long" })).toMatch(
-        /^\d+(?:\.\d+)? km \((?:about )?\d+(?:\.\d+)? miles\)$/
-      )
-    }
-  })
 
   it.each([
     ["Detroit", STREETS_OF_DETROIT, DETROIT_TRACK_LENGTH_TEXT, 9],
@@ -642,7 +632,13 @@ describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
     expect(template.heroDateText).toBe(factText(race.atAGlance, "Race day"))
     expect(template.placeText.length).toBeGreaterThan(0)
     expect(guide).toContain(template.placeText)
-    expect(template.trackCaption).toBe(factText(circuit.atAGlance, "Length"))
+    // Markham shows a facts card, so its caption names the location instead
+    // of repeating the length already listed in the card.
+    if (slug === "streets-of-markham") {
+      expect(template.trackCaption).toBe("In Markham Centre")
+    } else {
+      expect(template.trackCaption).toBe(factText(circuit.atAGlance, "Length"))
+    }
     expect(template.sellerCta.length).toBeGreaterThan(0)
   })
 

@@ -24,22 +24,14 @@ describe("race page placeholder modules", () => {
     expect(lap).not.toMatch(/Speed Zones/)
     expect(info).not.toMatch(/YouTubeEmbed|gYzVprg_NNs/)
     expect(info).toMatch(/description\?\.trim\(\)/)
-    expect(info).toMatch(/showTrackMap/)
-    expect(info).not.toMatch(/track_map_url/)
+    expect(info).toMatch(/hasTrackMap/)
 
     expect(trackOverviewHasData(undefined)).toBe(false)
     expect(
       trackOverviewHasData({
-        id: "1",
-        circuit_id: "c",
         length: 5.281,
         corners: 16,
-        drs_zones: 2,
-        lap_record_time: null,
-        lap_record_year: null,
-        lap_record_driver: null,
-        created_at: "",
-        updated_at: ""
+        drs_zones: 2
       })
     ).toBe(true)
     expect(

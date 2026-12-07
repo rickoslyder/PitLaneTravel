@@ -4,6 +4,7 @@
  */
 
 import { officialTicketStatusEntry } from "@/lib/public-ticket-status"
+import { seriesTicketSale } from "@/data/series-ticket-on-sale"
 import type { RaceTicketStatus } from "@/data/race-ticket-status"
 
 export const TICKET_TILE_LABELS: Record<RaceTicketStatus, string> = {
@@ -50,6 +51,15 @@ export function ticketChip(options: TicketChipOptions): TicketChip | null {
   }
   if (entry) return official(entry.status)
   if (options.listingState === "empty") {
+    // The series on-sale guide, so the chip agrees with the line under it.
+    const sale = seriesTicketSale(options.slug)
+    if (sale) {
+      const open =
+        sale.status === "on_sale" &&
+        (!sale.onSaleDate ||
+          sale.onSaleDate <= new Date().toISOString().slice(0, 10))
+      return official(open ? "on_sale" : "coming_soon")
+    }
     return { status: "not_listed", label: TICKETS_NOT_LISTED_TILE_LABEL }
   }
   return null

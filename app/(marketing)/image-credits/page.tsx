@@ -16,6 +16,9 @@ export const metadata: Metadata = {
     "Photographers and licences for the photographs on this site, and the sources for the track maps."
 }
 
+/** Every outline carries the same OpenStreetMap credit. */
+const OUTLINE_CREDIT = TRACK_MAPS.find(map => map.source === "openstreetmap")!
+
 export default function ImageCreditsPage() {
   return (
     <div className="max-w-reading px-gutter py-section mx-auto w-full">
@@ -167,6 +170,18 @@ export default function ImageCreditsPage() {
           only. Not for navigation.
         </p>
         <OpenStreetMapCredit />
+      </div>
+
+      <h2 className="text-h2 mt-16 font-bold" id="track-diagrams">
+        Track diagrams
+      </h2>
+      <div className="mt-3 space-y-2">
+        <p className="text-muted-foreground text-base">
+          The circuit outlines on race pages, grandstand guides and the home
+          page are drawn from OpenStreetMap data, under the Open Database
+          Licence (ODbL).
+        </p>
+        <TrackMapCredit map={OUTLINE_CREDIT} />
       </div>
     </div>
   )

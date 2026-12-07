@@ -59,7 +59,7 @@ export const ROAD_AMERICA_2027_DISPLAY_TITLE = "Road America 2027"
 
 /** Track length as IndyCar publishes it, in miles. */
 export const ROAD_AMERICA_TRACK_LENGTH_MILES = 4.014
-/** The same length, kilometres first: "6.460 km (4.014 miles)". */
+/** The same length, kilometres first: "6.460 km (4 miles)". */
 export const ROAD_AMERICA_TRACK_LENGTH_TEXT = publishedTrackLength(
   ROAD_AMERICA_TRACK_LENGTH_MILES
 )
@@ -528,7 +528,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest airport",
-        text: "Sheboygan County Memorial Airport (SBM) for small aircraft, about 18.5 km (12 miles)",
+        text: "Sheboygan County Memorial Airport (SBM) for small aircraft, about 18.5 km (11 miles)",
         wide: true
       },
       {
@@ -625,7 +625,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             ],
             [
               "Sheboygan County Memorial (SBM), small aircraft",
-              "18.5 km (12 miles)",
+              "18.5 km (11 miles)",
               "About 10 minutes"
             ]
           ]

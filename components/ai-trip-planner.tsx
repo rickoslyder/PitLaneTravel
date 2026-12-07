@@ -1,5 +1,6 @@
 "use client"
 
+import { formatDisplayDates } from "@/lib/brand-format"
 import { useState, useEffect, useRef } from "react"
 import "@/styles/prose.css"
 import { useChat } from "ai/react"
@@ -513,7 +514,7 @@ Where would you like to go?`
                       Race Information
                     </h3>
                     <p className="text-muted-foreground mt-1 text-sm">
-                      {tripDetails.race.description}
+                      {formatDisplayDates(tripDetails.race.description ?? "")}
                     </p>
                   </div>
 

@@ -1,0 +1,31 @@
+/* A night photograph keeps light text readable: a dark scrim, heaviest where
+   the title and details sit. */
+.night-hero-scrim {
+  background: linear-gradient(
+    to top,
+    rgb(0 0 0 / 0.86),
+    rgb(0 0 0 / 0.66) 55%,
+    rgb(0 0 0 / 0.5)
+  );
+}
+
+/* The 11px credit pill of the other race photographs, with the full line. */
+.night-hero-credit {
+  position: relative;
+  width: fit-content;
+  max-width: calc(100% - 0.75rem);
+  margin: 0.375rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 0.5625rem;
+  font-size: 11px;
+  line-height: 0.875rem;
+  overflow-wrap: anywhere;
+  background-color: rgb(28 25 22 / 0.85);
+  color: #ddd5ca;
+}
+
+.night-hero-credit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

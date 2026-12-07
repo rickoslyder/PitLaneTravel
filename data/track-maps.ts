@@ -388,6 +388,10 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
       {
         href: "/circuits/circuit-de-la-sarthe/grandstands",
         name: "the grandstand guide"
+      },
+      {
+        href: "/races/24-hours-of-le-mans-2027-wec-2027",
+        name: "the 24 Hours of Le Mans 2027 race page"
       }
     ]
   },
@@ -1235,23 +1239,22 @@ export function trackMapForSlug(
 }
 
 /**
- * Why a circuit with no licensed drawing shows a facts card instead of a map.
- * Visitor-facing wording. The default covers the temporary street circuits,
- * where OpenStreetMap has no tagged race route; overrides describe cases where
- * the facility is mapped but no single racing line is tagged.
+ * Why a circuit's Track Map slot shows a facts card instead of a drawing.
+ * Visitor-facing wording. The default covers any layout without a diagram;
+ * overrides describe a circuit whose facility is mapped but has no single
+ * published racing line.
  */
 export const DEFAULT_NO_MAP_REASON =
-  "OpenStreetMap has no tagged race route for this layout, so a licensed map cannot be drawn yet."
+  "We don't have a map of this layout yet. The key facts are below."
 
 export const TRACK_MAP_GAP_REASONS: Readonly<Record<string, string>> = {
   "autodromo-oscar-y-juan-galvez":
-    "OpenStreetMap maps the circuit and its raceway segments, but has no single tagged Grand Prix or MotoGP racing line, so a licensed map cannot be drawn without guessing a layout."
+    "We don't have a map of the Grand Prix layout yet. The key facts are below."
 }
 
-/** The visitor-facing reason a circuit has no drawing, or null when it has one. */
+/** The visitor-facing reason a circuit has no drawing. */
 export function noMapReason(slug: string | null | undefined): string | null {
   if (!slug) return null
-  if (BY_SLUG.has(slug)) return null
   return TRACK_MAP_GAP_REASONS[slug] ?? DEFAULT_NO_MAP_REASON
 }
 

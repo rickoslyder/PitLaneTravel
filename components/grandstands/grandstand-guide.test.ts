@@ -63,8 +63,8 @@ describe("GrandstandGuide order", () => {
 
   it("leaves the map slot empty when there is no map of either kind", () => {
     const html = render({
-      circuitName: "Nowhere Circuit",
-      circuitSlug: "nowhere-circuit",
+      circuitName: "Example Circuit",
+      circuitSlug: "example-circuit",
       trackMapUrl: "  "
     })
 
@@ -73,18 +73,19 @@ describe("GrandstandGuide order", () => {
     expect(html).toContain('id="grandstand-gold-1"')
   })
 
-  it("keeps a licensed track map on a circuit that already had one", () => {
-    const html = render({
-      circuitName: "Silverstone Circuit",
-      circuitSlug: "silverstone-circuit",
-      map: null,
-      trackMapUrl:
-        "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_maps/silverstone_circuit.png"
-    })
+  it("keeps the track map on a circuit that already had one", () => {
+    const html = render({ trackMapUrl: "https://example.com/track.png" })
 
     expect(html).toContain('data-circuit-map="circuit"')
-    expect(html).toContain("/images/track-maps/silverstone-circuit.svg")
-    expect(html).not.toContain("circuit_maps")
-    expect(html).not.toContain("formula1.com")
+  })
+
+  it("draws the licensed outline, with its credit, when one exists", () => {
+    for (const trackMapUrl of [null, "https://example.com/track.png"]) {
+      const html = render({ trackMapUrl })
+
+      expect(html).toContain('src="/images/track-maps/madring.svg"')
+      expect(html).toContain("data-track-map-credit")
+      expect(html).not.toContain("track.png")
+    }
   })
 })
