@@ -10,7 +10,7 @@ import type { RaceTicketStatus } from "@/data/race-ticket-status"
 export const TICKET_TILE_LABELS: Record<RaceTicketStatus, string> = {
   on_sale: "Tickets on sale",
   waitlist: "Waitlist open",
-  coming_soon: "Tickets coming soon",
+  coming_soon: "Tickets not on sale yet",
   register_interest: "Register interest",
   renewals_or_presale_only: "Renewals or presale only",
   sold_out: "Tickets sold out"

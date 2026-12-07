@@ -211,7 +211,7 @@ describe("series race page server HTML", () => {
       expect(html, slug).toMatch(/On sale (from |at )|Tickets not on sale yet/)
       expect(html, slug).not.toContain("listed yet. Check back")
       expect(ticketChip({ slug, listingState: "empty" })?.label, slug).toMatch(
-        /^Tickets (on sale|coming soon)$/
+        /^Tickets (on sale|not on sale yet)$/
       )
     }
   })
