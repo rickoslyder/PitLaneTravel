@@ -474,7 +474,7 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   "indycar-at-kansas-speedway-2027-indycar-2027": {
     status: "on_sale",
     checkedOn: CHECKED_ON_INDY_2027,
-    sellerUrl: "https://www.kansasspeedway.com/",
+    sellerUrl: "https://www.kansasspeedway.com/events/cup-spring/",
     sellerName: "Kansas Speedway"
   },
   "indycar-at-phoenix-2027-indycar-2027": {
@@ -520,6 +520,12 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     sellerUrl: "https://www.detroitgp.com/buy-tickets/renew",
     sellerName: "Chevrolet Detroit Grand Prix ticket applications"
   },
+  "grand-prix-of-portland-2027-indycar-2027": {
+    status: "coming_soon",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://raceportland.com/indycar/tickets-2/indycar-pricing",
+    sellerName: "Race Portland"
+  },
   "indy-at-markham-2027-indycar-2027": {
     status: "coming_soon",
     checkedOn: CHECKED_ON_INDY_2027,
@@ -529,13 +535,13 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   "milwaukee-mile-race-1-2027-indycar-2027": {
     status: "coming_soon",
     checkedOn: CHECKED_ON_INDY_2027,
-    sellerUrl: "https://wistatefair.com/wsfp/event/indycar-weekend/",
+    sellerUrl: "https://wistatefair.com/wsfp/event/indycar-weekend",
     sellerName: "Wisconsin State Fair Park"
   },
   "milwaukee-mile-race-2-2027-indycar-2027": {
     status: "coming_soon",
     checkedOn: CHECKED_ON_INDY_2027,
-    sellerUrl: "https://wistatefair.com/wsfp/event/indycar-weekend/",
+    sellerUrl: "https://wistatefair.com/wsfp/event/indycar-weekend",
     sellerName: "Wisconsin State Fair Park"
   }
 }

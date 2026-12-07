@@ -216,6 +216,7 @@ const INDY_2027_REGISTER_INTEREST = ["detroit-grand-prix-2027-indycar-2027"]
 
 const INDY_2027_COMING_SOON = [
   "indy-at-markham-2027-indycar-2027",
+  "grand-prix-of-portland-2027-indycar-2027",
   "milwaukee-mile-race-1-2027-indycar-2027",
   "milwaukee-mile-race-2-2027-indycar-2027"
 ]
