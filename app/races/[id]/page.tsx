@@ -16,7 +16,12 @@ import { getGrandstandsByCircuitAction } from "@/actions/db/grandstands-actions"
 import { getUserTripForRaceAction } from "@/actions/db/trips-actions"
 import { notFound } from "next/navigation"
 import { RaceDetailsPage } from "@/components/races/RaceDetailsPage"
+import { loadRacePageContent } from "@/lib/load-race-page-content"
 import { RaceHeroIsland } from "@/components/races/race-hero-island"
+import {
+  indyCarHeroModel,
+  indyCarKeyFactsDates
+} from "@/components/indycar/indycar-hero-model"
 import { RaceTrail } from "@/components/races/race-trail"
 import { raceDetailTrail } from "@/lib/race-trail"
 import LocalAttractions from "@/components/races/LocalAttractions"
@@ -40,8 +45,6 @@ import {
 import { raceHasTicketListingsAction } from "@/actions/db/ticket-listing-actions"
 import { getRaceTicketsAction } from "@/actions/db/tickets-actions"
 import { getRacePackagesAction } from "@/actions/db/ticket-packages-actions"
-import { loadTrackMapCatalogue } from "@/lib/load-track-map-catalogue"
-import { resolveTrackMapUrl } from "@/lib/licensed-track-map"
 import type { TicketData } from "@/components/races/tickets/use-tickets"
 import { publicTicketListingState } from "@/lib/public-ticket-status"
 import { grandstandHrefForRace } from "@/lib/circuit-race-links"
@@ -203,8 +206,10 @@ export default async function RacePage({
       ? finishedRaceFollowOnFor(raceRow, asOf)
       : Promise.resolve(null)
   ])
+  const venueHero = indyCarHeroModel(raceRow)
   const heroImage = raceCardImage(raceRow)
-  const heroPreload = raceHeroLcpHref(heroImage.src)
+  // A venue hero has its own art-directed photographs.
+  const heroPreload = venueHero ? null : raceHeroLcpHref(heroImage.src)
   const racePath = raceRow.slug
     ? `/races/${raceRow.slug}`
     : `/races/${resolvedParams.id}`
@@ -232,7 +237,15 @@ export default async function RacePage({
         />
       ) : null}
       <div className="px-4 sm:px-0">
-        <RaceTrail items={raceDetailTrail(raceRow.name, racePath)} />
+        <RaceTrail
+          items={raceDetailTrail(
+            // A venue page writes the series as its own heading does.
+            venueHero
+              ? raceRow.name.replace(/^INDYCAR\b/, "IndyCar")
+              : raceRow.name,
+            racePath
+          )}
+        />
       </div>
       {sportsEvent ? (
         <script
@@ -249,6 +262,7 @@ export default async function RacePage({
           slug: raceRow.slug
         })}
         finishedRaceFollowOn={finishedRaceFollowOn}
+        venue={venueHero}
       />
       <Suspense
         fallback={<div aria-hidden="true" style={{ minHeight: "50vh" }} />}
@@ -285,7 +299,6 @@ async function RaceDetailsLoaded({
   const circuitData = circuitResult.data
   const asOf = new Date()
 
-  const trackMapCatalogue = loadTrackMapCatalogue()
   const [
     historyResult,
     coverageResult,
@@ -340,11 +353,7 @@ async function RaceDetailsLoaded({
           latitude: Number(circuitData.latitude),
           longitude: Number(circuitData.longitude),
           image_url: circuitData.imageUrl,
-          track_map_url: resolveTrackMapUrl({
-            circuitName: circuitData.name,
-            storedUrl: circuitData.trackMapUrl,
-            catalogue: trackMapCatalogue
-          }),
+          track_map_url: circuitData.trackMapUrl,
           openf1_key: circuitData.openf1Key,
           openf1_short_name: circuitData.openf1ShortName,
           timezone_id: circuitData.timezoneId,
@@ -413,8 +422,13 @@ async function RaceDetailsLoaded({
       : null
   }
 
+  const pageContent = loadRacePageContent(raceWithDetails)
+
   return (
     <RaceDetailsPage
+      indyCarGuide={Boolean(indyCarHeroModel(raceRow))}
+      indyCarKeyFactsDates={indyCarKeyFactsDates(raceRow)}
+      hasTicketRows={hasTicketListings}
       race={raceWithDetails}
       showHero={false}
       initialTab={initialTab}
@@ -444,6 +458,10 @@ async function RaceDetailsLoaded({
             })
           : null
       }
+      scheduleSessions={pageContent.scheduleSessions}
+      travelContent={pageContent.travelContent}
+      hubHasTravel={pageContent.hubHasTravel}
+      raceFacts={pageContent.raceFacts}
       finishedRaceFollowOn={finishedRaceFollowOn}
     />
   )

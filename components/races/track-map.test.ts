@@ -7,13 +7,12 @@ const ABU_DHABI_MAP =
   "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_maps/abu_dhabi_circuit.png"
 
 describe("TrackMap", () => {
-  it("fills an empty slot with the circuit map placeholder", () => {
-    const html = renderToStaticMarkup(
-      createElement(TrackMap, { trackMapUrl: null, name: "Yas Marina" })
-    )
-    expect(html).toContain('data-track-map="empty"')
-    expect(html).toContain("No circuit map for Yas Marina.")
-    expect(html).not.toContain("formula1.com")
+  it("renders nothing without a map url", () => {
+    expect(
+      renderToStaticMarkup(
+        createElement(TrackMap, { trackMapUrl: null, name: "Yas Marina" })
+      )
+    ).toBe("")
   })
 
   it("serves the circuit map through next/image, lazy, inside the 16:9 frame", () => {

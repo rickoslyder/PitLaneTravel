@@ -3,12 +3,25 @@
  * A missing value is left out. DRS is a Formula 1 field only.
  */
 
+import {
+  CIRCUIT_TYPE_LABELS,
+  circuitTypeForName,
+  type CircuitType
+} from "@/data/indycar-circuit-types"
+import {
+  INDYCAR_TRACK_FACTS,
+  WEC_LAP_LENGTH_KM
+} from "@/data/series-track-facts"
+import { slugify } from "@/lib/series"
+
 export interface CircuitFact {
   label: string
   value: string
   /** "km" adds the site miles bracket. "turns" is the suffix under the figure. */
   unit?: "km" | "turns"
   km?: number
+  /** Published miles, unit included. Used in place of a conversion. */
+  miles?: string
 }
 
 export interface CircuitFactDetails {
@@ -29,11 +42,8 @@ export interface CircuitFactDetails {
 
 const EMPTY_TEXT = /^(?:n\/?a|none|unknown|not available|tbc|tbd|—|-|\?)$/i
 
-const TRACK_TYPES: Record<string, string> = {
-  oval: "Oval",
-  road: "Road",
-  street: "Street"
-}
+/** The season the IndyCar venue guides cover. */
+const INDYCAR_VENUE_FACTS_FROM_SEASON = 2027
 
 function seriesSlug(value: string | null | undefined): string {
   return value?.trim().toLowerCase() ?? ""
@@ -61,21 +71,32 @@ function countText(value: number): string {
   return String(Math.round(value))
 }
 
-/** 6 Hours, 8 Hours or 24 Hours written on the race name. */
+/**
+ * 6, 8 or 24 hours, or a set distance such as "1812 km", as written on the
+ * race name. The distance names the race format, so it is not converted.
+ */
 export function wecRaceFormat(
   raceName: string | null | undefined
 ): string | null {
-  const match = /\b(6|8|24)[\s-]*hours?\b/i.exec(raceName ?? "")
-  if (!match) return null
-  return `${match[1]} hours`
+  const name = raceName ?? ""
+  const hours = /\b(6|8|24)[\s-]*hours?\b/i.exec(name)
+  if (hours) return `${hours[1]} hours`
+  const distance = /\b(\d{3,4})\s?km\b/i.exec(name)
+  return distance ? `${distance[1]} km` : null
 }
 
 function trackTypeLabel(
-  details: CircuitFactDetails | null | undefined
+  details: CircuitFactDetails | null | undefined,
+  circuitName: string | null | undefined
 ): string | null {
-  const raw = text(details?.track_type) ?? text(details?.trackType)
-  if (!raw) return null
-  return TRACK_TYPES[raw.toLowerCase()] ?? null
+  const raw = (
+    text(details?.track_type) ?? text(details?.trackType)
+  )?.toLowerCase()
+  const type =
+    raw && raw in CIRCUIT_TYPE_LABELS
+      ? (raw as CircuitType)
+      : circuitTypeForName(circuitName)
+  return type ? CIRCUIT_TYPE_LABELS[type] : null
 }
 
 function attackMode(
@@ -110,66 +131,89 @@ function turnsFact(count: number, label: string): CircuitFact {
 export function circuitFacts(input: {
   seriesSlug?: string | null
   raceName?: string | null
+  circuitName?: string | null
+  season?: number | null
   details?: CircuitFactDetails | null
+  /** The page already shows a published lap length, so add none here. */
+  hasPublishedLength?: boolean
 }): CircuitFact[] {
   const series = seriesSlug(input.seriesSlug)
   const details = input.details
   const length = positive(details?.length)
   const corners = positive(details?.corners)
+  const circuit = input.circuitName ? slugify(input.circuitName) : ""
   const facts: CircuitFact[] = []
 
   if (series === "wec") {
-    if (length) facts.push(lengthFact(length, "Lap length"))
+    const lap =
+      length ??
+      (input.hasPublishedLength ? null : (WEC_LAP_LENGTH_KM[circuit] ?? null))
+    if (lap) facts.push(lengthFact(lap, "Lap length"))
+    if (corners) facts.push(turnsFact(corners, "Turns"))
     const format = wecRaceFormat(input.raceName)
     if (format) facts.push({ label: "Race format", value: format })
     return facts
   }
 
-  if (series === "f1") {
-    if (length) facts.push(lengthFact(length, "Length"))
-    if (corners) facts.push(turnsFact(corners, "Corners"))
-    const drs = positive(details?.drs_zones)
-    if (drs) facts.push({ label: "DRS Zones", value: countText(drs) })
-    return facts
-  }
-
-  if (series === "formula-e") {
-    if (length) facts.push(lengthFact(length, "Length"))
-    if (corners) facts.push(turnsFact(corners, "Turns"))
-    const zones = attackMode(details)
-    if (zones) facts.push({ label: "Attack mode", value: countText(zones) })
-    return facts
-  }
-
-  if (series === "motogp") {
-    if (length) facts.push(lengthFact(length, "Length"))
-    if (corners) facts.push(turnsFact(corners, "Turns"))
-    const record = motogpLapRecord(details)
-    if (record) facts.push({ label: "MotoGP lap record", value: record })
-    return facts
-  }
-
   if (series === "indycar") {
-    if (length) facts.push(lengthFact(length, "Length"))
-    if (corners) facts.push(turnsFact(corners, "Turns"))
-    const type = trackTypeLabel(details)
+    const venue =
+      (input.season ?? 0) >= INDYCAR_VENUE_FACTS_FROM_SEASON
+        ? INDYCAR_TRACK_FACTS[circuit]
+        : undefined
+    if (venue && !input.hasPublishedLength) {
+      facts.push({
+        label: "Length",
+        value: venue.km,
+        unit: "km",
+        km: Number(venue.km),
+        miles: venue.miles
+      })
+    } else if (length) {
+      facts.push(lengthFact(length, "Length"))
+    }
+    const turns = venue?.turns ?? corners
+    if (turns) facts.push(turnsFact(turns, "Turns"))
+    const type = trackTypeLabel(details, input.circuitName)
     if (type) facts.push({ label: "Track type", value: type })
     return facts
   }
 
   if (length) facts.push(lengthFact(length, "Length"))
-  if (corners) facts.push(turnsFact(corners, "Turns"))
+  if (corners)
+    facts.push(turnsFact(corners, series === "f1" ? "Corners" : "Turns"))
+
+  if (series === "f1") {
+    const drs = positive(details?.drs_zones)
+    if (drs) facts.push({ label: "DRS Zones", value: countText(drs) })
+  } else if (series === "formula-e") {
+    const zones = attackMode(details)
+    if (zones) facts.push({ label: "Attack mode", value: countText(zones) })
+  } else if (series === "motogp") {
+    const record = motogpLapRecord(details)
+    if (record) facts.push({ label: "MotoGP lap record", value: record })
+  }
+
   return facts
 }
 
-export function circuitFactsForRace(race: {
-  name?: string | null
-  series?: { slug?: string | null } | null
-  circuit?: { details?: CircuitFactDetails | null } | null
-}): CircuitFact[] {
+export function circuitFactsForRace(
+  race: {
+    name?: string | null
+    season?: number | null
+    series?: { slug?: string | null } | null
+    circuit?: {
+      name?: string | null
+      details?: CircuitFactDetails | null
+    } | null
+  },
+  options: { hasPublishedLength?: boolean } = {}
+): CircuitFact[] {
   return circuitFacts({
     seriesSlug: race.series?.slug,
     raceName: race.name,
-    details: race.circuit?.details
+    circuitName: race.circuit?.name,
+    season: race.season,
+    details: race.circuit?.details,
+    hasPublishedLength: options.hasPublishedLength
   })
 }

@@ -1,0 +1,202 @@
+{
+  "slug": "albert-park-circuit",
+  "sources": [
+    "https://www.grandprix.com.au/en/event/getting-here"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Melbourne Airport",
+        "code": "MEL",
+        "distance": "29 km",
+        "note": "Take SkyBus Express to Southern Cross Station, then the Spencer Street express tram to Gates 1 and 2.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Avalon Airport",
+        "code": "AVV",
+        "distance": "59 km",
+        "note": "Take SkyBus Avalon City Express to central Melbourne.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "No public parking",
+      "Free shuttle trams and trains",
+      "Taxi and rideshare",
+      "Walking back to the city"
+    ],
+    "stayAreas": [
+      {
+        "name": "St Kilda Road / Southbank (near Anzac Station)",
+        "summary": "The closest base. Anzac Station is an 8-minute walk to Gate 5."
+      },
+      {
+        "name": "Melbourne CBD, Southern Cross / Spencer Street",
+        "summary": "The Spencer Street express tram runs to Gates 1 and 2, and SkyBus from Melbourne Airport ends at Southern Cross. Gate 2 is a 35-minute walk."
+      },
+      {
+        "name": "Melbourne CBD, Flinders Street / Federation Square",
+        "summary": "St Kilda Road shuttle trams run to Gates 5, 8, 9 and 10."
+      },
+      {
+        "name": "St Kilda (Fitzroy Street)",
+        "summary": "Gate 10 is on Fitzroy St, with a taxi rank and rideshare bays."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Albert Park Circuit runs around Albert Park Lake, just south of Melbourne's city centre. It hosts the F1 Australian Grand Prix. The travel details below are from the 2026 race, and the 2027 plan hasn't been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": null,
+          "items": [
+            {
+              "label": "Melbourne Airport (MEL)",
+              "text": "29 km from the circuit. Take SkyBus Express to Southern Cross Station, then the Spencer Street express tram to Gates 1 and 2."
+            },
+            {
+              "label": "Avalon Airport (AVV)",
+              "text": "59 km from the circuit. Take SkyBus Avalon City Express to central Melbourne."
+            }
+          ],
+          "body": "Allow extra time on race days.",
+          "kind": "airports"
+        },
+        {
+          "id": "no-public-parking",
+          "title": "No public parking",
+          "intro": "There is strictly no public parking at Albert Park Circuit. Plan to arrive by tram, train, taxi or rideshare, or on foot.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "free-shuttle-trams-and-trains",
+          "title": "Free shuttle trams and trains",
+          "intro": "Trams and trains between the city and Albert Park are free for ticket holders. High-frequency shuttle trams run from four stations:",
+          "items": [
+            {
+              "label": "Southern Cross",
+              "text": "Spencer Street express tram to Gates 1 and 2."
+            },
+            {
+              "label": "Flagstaff",
+              "text": "dedicated shuttle tram to Gate 3."
+            },
+            {
+              "label": "Flinders Street",
+              "text": "St Kilda Road trams to Gates 5, 8, 9 and 10."
+            },
+            {
+              "label": "Anzac (Metro Tunnel)",
+              "text": "Cranbourne, Pakenham and Sunbury line trains. Use Exit 3, then it's an 8-minute walk to Gate 5. Train travel between State Library, Town Hall and Anzac is free for ticket holders."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "taxi-and-rideshare",
+          "title": "Taxi and rideshare",
+          "intro": null,
+          "items": [
+            {
+              "text": "Taxi ranks are at Gates 1, 2, 3, 5, 8 and 10, on Canterbury Rd, Albert Rd, St Kilda Rd and Fitzroy St."
+            },
+            {
+              "text": "Rideshare bays are at Gates 1, 2, 3, 8 and 10."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "walking-back-to-the-city",
+          "title": "Walking back to the city",
+          "intro": "Official average walk times from the gates:",
+          "items": null,
+          "body": "<table>\n  <thead>\n    <tr><th>From</th><th>To</th><th>Distance</th><th>Walk</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Gate 5</td><td>Anzac Station</td><td>500 m</td><td>8 min</td></tr>\n    <tr><td>Gate 2</td><td>Melbourne CBD</td><td>3.5 km</td><td>35 min</td></tr>\n    <tr><td>Gate 1</td><td>Melbourne CBD</td><td>4.0 km</td><td>40 min</td></tr>\n    <tr><td>Gate 10</td><td>Melbourne CBD</td><td>5.5 km</td><td>60 min</td></tr>\n  </tbody>\n</table>"
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Don't drive. There's no public parking, and the trams are free with your ticket."
+            },
+            {
+              "text": "Pick your tram by gate: Southern Cross for Gates 1 and 2, Flagstaff for Gate 3, Flinders Street for Gates 5 and 8 to 10."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "st-kilda-road-southbank-near-anzac-station",
+          "title": "St Kilda Road / Southbank (near Anzac Station)",
+          "body": "The closest base. Anzac Station is an 8-minute walk to Gate 5."
+        },
+        {
+          "id": "melbourne-cbd-southern-cross-spencer-street",
+          "title": "Melbourne CBD, Southern Cross / Spencer Street",
+          "body": "The Spencer Street express tram runs to Gates 1 and 2, and SkyBus from Melbourne Airport ends at Southern Cross. Gate 2 is a 35-minute walk."
+        },
+        {
+          "id": "melbourne-cbd-flinders-street-federation-square",
+          "title": "Melbourne CBD, Flinders Street / Federation Square",
+          "body": "St Kilda Road shuttle trams run to Gates 5, 8, 9 and 10."
+        },
+        {
+          "id": "st-kilda-fitzroy-street",
+          "title": "St Kilda (Fitzroy Street)",
+          "body": "Gate 10 is on Fitzroy St, with a taxi rank and rideshare bays."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at albert-park-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "albert-park-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at albert-park-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near albert-park-circuit",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#australian-grand-prix"
+}

@@ -1,0 +1,201 @@
+{
+  "slug": "balaton-park-circuit",
+  "sources": [
+    "https://www.balatonparkcircuit.com/location",
+    "https://motogpbalaton.hu/site/en/location/accessibility",
+    "https://www.mavcsoport.hu/node/195294",
+    "https://www.motogp.com/en/calendar/2027",
+    "https://www.motogp.com/en/news/2026/09/25/2027-motogp-calendar-revealed/1092589"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Budapest Ferenc Liszt International Airport",
+        "code": "BUD",
+        "distance": "120 km",
+        "note": "Hire a car and take the M7, or take the train from Budapest-Kelenföld to Csajág and the free shuttle.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Vienna International Airport",
+        "code": "VIE",
+        "distance": "203 km",
+        "note": "by hire car.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By train",
+      "By road and parking",
+      "Shuttle from Csajág station",
+      "Transfer from Siófok",
+      "Regular bus"
+    ],
+    "stayAreas": [
+      {
+        "name": "Siófok, on the south shore",
+        "summary": "There's the free race-day transfer from the station."
+      },
+      {
+        "name": "Balatonfüred and Balatonalmádi, on the north shore",
+        "summary": "Katica InterRégió trains run to Csajág for the free shuttle."
+      },
+      {
+        "name": "Budapest",
+        "summary": "97 Km away. There's the MotoGP Express from Kelenföld on Saturday and Sunday."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Balaton Park is at the eastern end of Lake Balaton, just off the M7, 97 km from central Budapest. Checked 29 November 2026.",
+      "notice": {
+        "title": "What's changed",
+        "body": "Balaton Park isn't on the 2027 MotoGP calendar. The calendar lists 22 Grands Prix and no Hungarian round. It hosted the MotoGP Grand Prix of Hungary in 2026, and the arrangements below are from that event.",
+        "href": null,
+        "hrefLabel": null
+      },
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Budapest Ferenc Liszt International Airport (BUD)",
+              "text": "120 km from the circuit. Hire a car and take the M7, or take the train from Budapest-Kelenföld to Csajág and the free shuttle."
+            },
+            {
+              "label": "Vienna International Airport (VIE)",
+              "text": "203 km from the circuit, by hire car."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-train",
+          "title": "By train",
+          "intro": "On Saturday and Sunday in 2026 the MotoGP Express left Budapest-Kelenföld at 07:11, stopped only at Székesfehérvár, and ran to Csajág. It was free for race-ticket holders. Return trains left at 18:20 on Saturday and 16:20 on Sunday, after the main race.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "by-road-and-parking",
+          "title": "By road and parking",
+          "intro": "Parking was free, in colour-coded areas:",
+          "items": [
+            {
+              "label": "Yellow",
+              "text": "Main Grandstand and Tribunes A and B. M7 exit 90, then Route 710."
+            },
+            {
+              "label": "Green",
+              "text": "Tribunes D, F and G. M7 exit 80 (Lepsény / Polgárdi)."
+            },
+            {
+              "label": "Blue",
+              "text": "motorcycles, via Airport Road, with free storage."
+            },
+            {
+              "text": "A free caravan area."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "shuttle-from-csajag-station",
+          "title": "Shuttle from Csajág station",
+          "intro": "Free electric shuttle buses run from Csajág station to the circuit's G sector. The ride takes about 15 to 20 minutes.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "transfer-from-siofok",
+          "title": "Transfer from Siófok",
+          "intro": "A free transfer bus for ticket holders left Siófok station three times a day, at 08:15, 10:15 and 12:15.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "regular-bus",
+          "title": "Regular bus",
+          "intro": "Bus 7323 runs from Balatonakarattya railway station to the Balatonfőkajár tüzép stop. From there it's about 1.3 km on foot.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Park in the area that matches your tribune, as the yellow and green areas use different motorway exits."
+            },
+            {
+              "text": "The Sunday train back leaves at 16:20, so don't plan to stay late."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "siofok-on-the-south-shore",
+          "title": "Siófok, on the south shore",
+          "body": "There's the free race-day transfer from the station."
+        },
+        {
+          "id": "balatonfured-and-balatonalmadi-on-the-north-shore",
+          "title": "Balatonfüred and Balatonalmádi, on the north shore",
+          "body": "Katica InterRégió trains run to Csajág for the free shuttle."
+        },
+        {
+          "id": "budapest",
+          "title": "Budapest",
+          "body": "97 Km away. There's the MotoGP Express from Kelenföld on Saturday and Sunday."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at balaton-park-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "balaton-park-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at balaton-park-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near balaton-park-circuit",
+      "src": null
+    }
+  ]
+}

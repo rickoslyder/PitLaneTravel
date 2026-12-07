@@ -55,11 +55,18 @@ import {
   type RaceScheduleSession
 } from "@/components/races/tabs/race-tab-visibility"
 import { raceInfoTabHasData } from "@/components/races/tabs/RaceInfoTab"
+import { RaceSessionTable } from "@/components/races/tabs/RaceSessionTable"
+import type { CircuitTravelContent } from "@/lib/circuit-travel-content"
+import type { RaceFacts } from "@/lib/race-facts"
 import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
 import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { FanTipsSection } from "@/components/races/fan-tips/fan-tips-section"
 import { RaceKeyFacts } from "@/components/races/race-key-facts"
 import { WhereToSit } from "@/components/races/where-to-sit"
+import { VENUE_TICKETS_ANCHOR } from "@/components/races/hero/race-venue-hero"
+import { circuitHubPath } from "@/lib/circuit-hubs"
+import { AbuDhabi2026PostRace } from "@/components/races/abu-dhabi-2026-post-race"
+import { ABU_DHABI_2026_RACE_SLUG } from "@/data/races/abu-dhabi-grand-prix-2026-result"
 
 // Create a loading component
 function TabLoadingSpinner() {
@@ -94,6 +101,12 @@ const ReviewSection = dynamic(
   () => import("./reviews/ReviewSection").then(mod => mod.ReviewSection),
   { loading: () => <TabLoadingSpinner /> }
 )
+// Venue data loads only on 2027 IndyCar race pages.
+const IndyCarRaceSummary = dynamic(() =>
+  import("@/components/indycar/indycar-race-summary").then(
+    mod => mod.IndyCarRaceSummary
+  )
+)
 const RaceItinerary = dynamic(
   () => import("./RaceItinerary").then(mod => mod.RaceItinerary),
   { loading: () => <TabLoadingSpinner /> }
@@ -125,10 +138,19 @@ interface RaceDetailsPageProps {
   scheduleSessions?: RaceScheduleSession[]
   /** Published review count. The Reviews tab is hidden unless this is greater than 0. */
   reviewCount?: number
+  travelContent?: CircuitTravelContent | null
+  hubHasTravel?: boolean
+  raceFacts?: RaceFacts | null
   /** Next edition, circuit hub, or series calendar for a finished race. */
   finishedRaceFollowOn?: FinishedRaceFollowOn | null
   /** Ticket rows already loaded on the server. The tickets tab does not wait on a client fetch. */
   tickets?: TicketData
+  /** This race has an IndyCar venue page: its sections replace the cards. */
+  indyCarGuide?: boolean
+  /** The venue guide's "Dates" line for the key facts. */
+  indyCarKeyFactsDates?: string | null
+  /** The catalogue holds ticket or package rows for this race. */
+  hasTicketRows?: boolean
 }
 
 interface TabOption {
@@ -174,8 +196,14 @@ export function RaceDetailsPage({
   showHero = true,
   scheduleSessions,
   reviewCount = 0,
+  tickets,
+  travelContent = null,
+  hubHasTravel = false,
+  raceFacts = null,
   finishedRaceFollowOn,
-  tickets
+  indyCarGuide = false,
+  indyCarKeyFactsDates = null,
+  hasTicketRows = false
 }: RaceDetailsPageProps) {
   const searchParams = useSearchParams()
   const { announce, announcerRef, Announcer } = useAnnouncer()
@@ -187,15 +215,36 @@ export function RaceDetailsPage({
     season: race.season,
     seriesSlug: race.series?.slug
   })
-  const infoHasData = raceInfoTabHasData(race, history)
+  const infoHasData = raceInfoTabHasData(race, history, {
+    travelContent,
+    hubHasTravel,
+    raceFacts
+  })
   const tabVisibility = {
     scheduleSessions,
     itineraryItems: race.circuit?.local_attractions,
     reviewCount,
     infoHasData
   }
+  // A venue page shows tickets as a section of the page, not as a tab.
+  const onPage = (tab: string | null | undefined) =>
+    indyCarGuide && tab === "tickets"
+  const shownTab = (requested: string | null | undefined) => {
+    const tab = resolveRaceTab(
+      onPage(requested) ? undefined : requested,
+      tabVisibility
+    )
+    return onPage(tab) ? "travel" : tab
+  }
+  const showTicketsSection = () =>
+    requestAnimationFrame(() =>
+      document.getElementById(VENUE_TICKETS_ANCHOR)?.scrollIntoView()
+    )
   const visibleTabs = useMemo(
-    () => TAB_OPTIONS.filter(tab => isRaceTabVisible(tab.value, tabVisibility)),
+    () =>
+      TAB_OPTIONS.filter(
+        tab => !onPage(tab.value) && isRaceTabVisible(tab.value, tabVisibility)
+      ),
     // tabVisibility fields are listed so the memo stays explicit.
     [
       scheduleSessions,
@@ -246,7 +295,7 @@ export function RaceDetailsPage({
   }, [visibleTabs])
 
   const [activeTab, setActiveTab] = useState(() =>
-    resolveRaceTab(initialTab || searchParams.get("tab"), tabVisibility)
+    shownTab(initialTab || searchParams.get("tab"))
   )
   const [isScrolled, setIsScrolled] = useState(false)
   const [showScrollTop, setShowScrollTop] = useState(false)
@@ -285,6 +334,10 @@ export function RaceDetailsPage({
   const activeTabOption = TAB_OPTIONS.find(tab => tab.value === activeTab)
 
   const handleTabChange = (value: string) => {
+    if (onPage(value)) {
+      showTicketsSection()
+      return
+    }
     const newTab = visibleTabs.find(tab => tab.value === value)
     if (newTab && value !== activeTab) {
       setActiveTab(value)
@@ -322,7 +375,10 @@ export function RaceDetailsPage({
     const known = (value: string | null | undefined): value is string =>
       Boolean(value && isRaceTabVisible(value, input))
     const explicit = new URLSearchParams(window.location.search).get("tab")
-    if (explicit) {
+    if (onPage(explicit)) {
+      clearPendingRaceTab()
+      showTicketsSection()
+    } else if (explicit) {
       // A ?tab= link wins over a tab remembered from this or another race.
       // A hidden or unknown tab falls back to the overview, without a soft
       // navigation that could insert a second canonical.
@@ -330,13 +386,15 @@ export function RaceDetailsPage({
       if (known(explicit)) {
         if (explicit !== activeTab) handleTabChangeRef.current(explicit)
       } else {
-        const fallback = resolveRaceTab(undefined, input)
+        const fallback = shownTab(undefined)
         if (activeTab !== fallback) setActiveTab(fallback)
         replaceRaceTabQuery(fallback)
       }
     } else {
       const pending = takePendingRaceTab(window.location.pathname)
-      if (known(pending) && pending !== activeTab) {
+      if (onPage(pending)) {
+        showTicketsSection()
+      } else if (known(pending) && pending !== activeTab) {
         handleTabChangeRef.current(pending)
       }
     }
@@ -475,7 +533,7 @@ export function RaceDetailsPage({
         </div>
       )}
 
-      {grandstandHref ? (
+      {grandstandHref && !indyCarGuide ? (
         <div className="max-w-page px-gutter mx-auto w-full pt-6">
           <WhereToSit href={grandstandHref} circuitName={race.circuit?.name} />
         </div>
@@ -496,14 +554,72 @@ export function RaceDetailsPage({
         </div>
       )}
 
-      <RaceKeyFacts race={race} />
+      {race.slug === ABU_DHABI_2026_RACE_SLUG ? (
+        <AbuDhabi2026PostRace />
+      ) : indyCarGuide ? null : (
+        <RaceKeyFacts race={race} />
+      )}
 
-      <FanTipsSection
-        slug={race.slug}
-        season={race.season}
-        circuitName={race.circuit?.name}
-        seriesSlug={race.series?.slug}
-      />
+      {indyCarGuide ? (
+        <div className="pt-4">
+          <IndyCarRaceSummary
+            seriesSlug={race.series?.slug}
+            season={race.season}
+            circuitHubPath={
+              race.circuit?.name ? circuitHubPath(race.circuit.name) : null
+            }
+            raceName={race.name}
+            raceSlug={race.slug}
+            closed={finished || race.status === "cancelled"}
+            keyFacts={
+              <RaceKeyFacts race={race} embedded dates={indyCarKeyFactsDates} />
+            }
+            ticketNotice={
+              race.status === "cancelled" ? (
+                <CancelledTabNotice
+                  what="Tickets are not on sale"
+                  reason={race.cancellation_reason}
+                />
+              ) : finished ? (
+                <FinishedRaceNotice
+                  series={race.series}
+                  followOn={finishedRaceFollowOn}
+                  className="text-muted-foreground"
+                />
+              ) : null
+            }
+            ticketRows={
+              hasTicketRows && !finished && race.status !== "cancelled" ? (
+                <TicketSection race={race} tickets={tickets} embedded />
+              ) : null
+            }
+            seatingLink={
+              grandstandHref ? (
+                <WhereToSit
+                  href={grandstandHref}
+                  circuitName={race.circuit?.name}
+                />
+              ) : null
+            }
+            fanTips={
+              <FanTipsSection
+                slug={race.slug}
+                season={race.season}
+                circuitName={race.circuit?.name}
+                seriesSlug={race.series?.slug}
+              />
+            }
+            sessions={raceFacts?.sessions}
+          />
+        </div>
+      ) : (
+        <FanTipsSection
+          slug={race.slug}
+          season={race.season}
+          circuitName={race.circuit?.name}
+          seriesSlug={race.series?.slug}
+        />
+      )}
 
       <div
         ref={tabsRegionRef}
@@ -601,7 +717,13 @@ export function RaceDetailsPage({
             <ErrorBoundary>
               {activeTab === "info" && (
                 <TabsContent value="info" className="mt-4">
-                  <RaceInfoTab race={race} history={history} />
+                  <RaceInfoTab
+                    race={race}
+                    history={history}
+                    travelContent={travelContent}
+                    hubHasTravel={hubHasTravel}
+                    raceFacts={raceFacts}
+                  />
                 </TabsContent>
               )}
               {activeTab === "tickets" && (
@@ -636,7 +758,13 @@ export function RaceDetailsPage({
               )}
               {activeTab === "schedule" && (
                 <TabsContent value="schedule" className="mt-4">
-                  <WeatherAndSchedule race={race} />
+                  <div className="space-y-6">
+                    <RaceSessionTable sessions={raceFacts?.sessions ?? []} />
+                    <WeatherAndSchedule
+                      race={race}
+                      showGenericSchedule={false}
+                    />
+                  </div>
                 </TabsContent>
               )}
               {activeTab === "reviews" && (

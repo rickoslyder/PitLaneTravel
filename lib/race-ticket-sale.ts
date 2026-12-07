@@ -89,6 +89,9 @@ export function raceTicketState(input: {
     return notOnSaleNotice(guide.sellerName, guide.sellerUrl)
   }
 
+  // A checked official status for this race beats the series-wide fallback.
+  if (ticketKeyFact(input.slug)) return { kind: "catalogue" }
+
   const series = input.seriesSlug?.trim().toLowerCase() ?? ""
   if (SERIES_WITH_SALE_COPY.has(series)) {
     const offer = officialTicketOffer({
@@ -98,24 +101,21 @@ export function raceTicketState(input: {
     return notOnSaleNotice(offer?.label ?? null, offer?.href ?? null)
   }
 
-  if (ticketKeyFact(input.slug)) return { kind: "catalogue" }
   return { kind: "unlisted", message: TICKETS_NOT_LISTED_NOTE }
 }
 
 /**
- * Hero sentence for IndyCar, WEC, MotoGP and Formula E when the page would
- * otherwise say tickets are not listed. Other series keep the existing note.
+ * Hero and card sentence for IndyCar, WEC, MotoGP and Formula E when the page
+ * would otherwise say tickets are not listed. Other series keep the existing
+ * note.
  */
-export function heroTicketNote(input: {
+export function seriesTicketNotice(input: {
   slug?: string | null
   seriesSlug?: string | null
   season?: number | null
-}): string | null {
+}): RaceTicketNotice | null {
   const series = input.seriesSlug?.trim().toLowerCase()
   if (!series || !SERIES_WITH_SALE_COPY.has(series)) return null
   const state = raceTicketState({ hasListings: false, ...input })
-  if (state.kind === "on_sale" || state.kind === "not_on_sale") {
-    return state.message
-  }
-  return null
+  return state.kind === "on_sale" || state.kind === "not_on_sale" ? state : null
 }

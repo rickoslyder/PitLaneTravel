@@ -1,0 +1,84 @@
+{
+  "race_slug": "borchetta-bourbon-music-city-grand-prix-2026-indycar-2026",
+  "series": "IndyCar",
+  "season": 2026,
+  "round": 12,
+  "circuit_slug": "nashville-superspeedway",
+  "weekend_start": "2026-07-18",
+  "weekend_end": "2026-07-20",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2026-07-18T09:00:00-05:00",
+      "start_utc": "2026-07-18T14:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Nashville"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-07-18T14:00:00-05:00",
+      "start_utc": "2026-07-18T19:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Nashville"
+    },
+    {
+      "name": "Final Practice",
+      "start_local": "2026-07-18T17:00:00-05:00",
+      "start_utc": "2026-07-18T22:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Nashville"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-07-20T14:00:00-05:00",
+      "start_utc": "2026-07-20T19:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Nashville"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Alex Palou",
+        "team": "Chip Ganassi Racing",
+        "time_or_gap": "1:51:38.7603"
+      },
+      {
+        "pos": 2,
+        "driver": "Josef Newgarden",
+        "team": "Team Penske",
+        "time_or_gap": "+0.8731"
+      },
+      {
+        "pos": 3,
+        "driver": "David Malukas",
+        "team": "Team Penske",
+        "time_or_gap": "+1.2198"
+      }
+    ],
+    "pole": {
+      "driver": "Kyle Kirkwood",
+      "team": "Andretti Global w/ Curb-Agajanian",
+      "time": null,
+      "session": "Qualifying"
+    },
+    "fastest_lap": {
+      "driver": "Scott McLaughlin",
+      "team": "Team Penske",
+      "time": "24.1178"
+    },
+    "laps_completed": 225,
+    "classification_url": "https://www.indycar.com/results/ntt-indycar-series/2026/borchetta-bourbon-music-city-grand-prix/race",
+    "source_url": "https://www.indycar.com/results/ntt-indycar-series/2026/borchetta-bourbon-music-city-grand-prix/race",
+    "note": "Race moved from Sunday 19 July to Monday 20 July 2026 because of rain."
+  },
+  "circuit": {
+    "length_km": 2.14,
+    "length_mi": 1.33,
+    "laps": 225,
+    "lap_record": null,
+    "source_url": "https://www.indycar.com/Schedule/2026/Nashville"
+  }
+}

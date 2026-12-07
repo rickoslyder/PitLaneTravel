@@ -1,0 +1,97 @@
+{
+  "race_slug": "ontario-honda-dealers-indy-at-markham-2026-indycar-2026",
+  "series": "IndyCar",
+  "season": 2026,
+  "round": 14,
+  "circuit_slug": "streets-of-markham",
+  "weekend_start": "2026-08-15",
+  "weekend_end": "2026-08-16",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2026-08-15T10:00:00-04:00",
+      "start_utc": "2026-08-15T14:00:00Z",
+      "tz": "America/Toronto",
+      "source_url": "https://www.indycar.com/Schedule/2026/Markham"
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2026-08-15T14:30:00-04:00",
+      "start_utc": "2026-08-15T18:30:00Z",
+      "tz": "America/Toronto",
+      "source_url": "https://www.indycar.com/Schedule/2026/Markham"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-08-15T18:30:00-04:00",
+      "start_utc": "2026-08-15T22:30:00Z",
+      "tz": "America/Toronto",
+      "source_url": "https://www.indycar.com/Schedule/2026/Markham"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-08-15T19:00:00-04:00",
+      "start_utc": "2026-08-15T23:00:00Z",
+      "tz": "America/Toronto",
+      "source_url": "https://www.indycar.com/Schedule/2026/Markham"
+    },
+    {
+      "name": "Warmup",
+      "start_local": "2026-08-16T08:30:00-04:00",
+      "start_utc": "2026-08-16T12:30:00Z",
+      "tz": "America/Toronto",
+      "source_url": "https://www.indycar.com/Schedule/2026/Markham"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-08-16T12:00:00-04:00",
+      "start_utc": "2026-08-16T16:00:00Z",
+      "tz": "America/Toronto",
+      "source_url": "https://www.indycar.com/Schedule/2026/Markham"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Marcus Ericsson",
+        "team": "Andretti Global",
+        "time_or_gap": "2:16:22.2341"
+      },
+      {
+        "pos": 2,
+        "driver": "Romain Grosjean",
+        "team": "Dale Coyne Racing",
+        "time_or_gap": "+7.5305"
+      },
+      {
+        "pos": 3,
+        "driver": "Will Power",
+        "team": "Andretti Global",
+        "time_or_gap": "+10.5582"
+      }
+    ],
+    "pole": {
+      "driver": "Louis Foster",
+      "team": "Rahal Letterman Lanigan Racing",
+      "time": "1:13.2383",
+      "session": "Qualifying - Firestone Fast 6"
+    },
+    "fastest_lap": {
+      "driver": "Marcus Ericsson",
+      "team": "Andretti Global",
+      "time": "1:14.2690"
+    },
+    "laps_completed": 90,
+    "classification_url": "https://www.indycar.com/results/ntt-indycar-series/2026/ontario-honda-dealers-indy-at-markham/race",
+    "source_url": "https://www.indycar.com/results/ntt-indycar-series/2026/ontario-honda-dealers-indy-at-markham/race"
+  },
+  "circuit": {
+    "length_km": 3.524,
+    "length_mi": 2.19,
+    "laps": 90,
+    "lap_record": null,
+    "source_url": "https://www.indycar.com/Schedule/2026/Markham"
+  }
+}

@@ -3,7 +3,7 @@ import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { SERIES_TICKET_SALES } from "@/data/series-ticket-on-sale"
 import { formatIsoCalendarDay } from "@/lib/race-datetime"
-import { raceTicketState } from "./race-ticket-sale"
+import { raceTicketState, seriesTicketNotice } from "./race-ticket-sale"
 
 const GUIDE = readFileSync(
   path.join(
@@ -84,7 +84,7 @@ describe("series ticket sale state", () => {
 
     const indy = raceTicketState({
       hasListings: false,
-      slug: "grand-prix-of-st-petersburg-2027-indycar-2027",
+      slug: "an-indycar-race-with-no-checked-status",
       seriesSlug: "indycar",
       season: 2027
     })
@@ -93,6 +93,30 @@ describe("series ticket sale state", () => {
       message: "Tickets not on sale yet",
       href: null
     })
+  })
+
+  it("uses a checked official status before the series fallback", () => {
+    expect(
+      raceTicketState({
+        hasListings: false,
+        slug: "grand-prix-of-st-petersburg-2027-indycar-2027",
+        seriesSlug: "indycar",
+        season: 2027
+      })
+    ).toEqual({ kind: "catalogue" })
+  })
+
+  it("never gives a WEC round the not-listed note", () => {
+    const wec = Object.keys(SERIES_TICKET_SALES).filter(slug =>
+      slug.endsWith("-wec-2027")
+    )
+    expect(wec).toHaveLength(9)
+    for (const slug of [...wec, "a-wec-round-outside-the-guide"]) {
+      const notice = seriesTicketNotice({ slug, seriesSlug: "wec" })
+      expect(notice?.message, slug).toMatch(
+        /^(On sale (from .+ )?at .+|Tickets not on sale yet)$/
+      )
+    }
   })
 
   it("prefers ticket tiers when rows exist and leaves Formula 1 catalogue copy alone", () => {

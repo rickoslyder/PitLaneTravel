@@ -1,15 +1,18 @@
 import { describe, expect, it } from "vitest"
 import { azerbaijanGp2027Faq } from "@/data/guides/azerbaijan-grand-prix-2027-faq"
 import { f1TicketSaleFaq } from "@/data/guides/f1-2027-ticket-on-sale-faq"
+import { indianapolis5002027FirstTimerFaq } from "@/data/guides/indianapolis-500-2027-first-timer-guide-faq"
+import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on-sale-dates-faq"
 import { wecLaunchWeekFaq } from "@/data/guides/wec-2027-launch-week-faq"
+import { resolveGuideFacts } from "@/lib/guide-facts"
 import { getGuide } from "./guides"
 
 function visibleFaq(body: string): Array<{ name: string; text: string }> {
   const heading = body.match(/\n## FAQs?\n/)
   if (!heading || heading.index === undefined) return []
   const start = heading.index + heading[0].length
-  const changeLog = body.indexOf("\n## Change log\n", start)
-  const faq = body.slice(start, changeLog >= 0 ? changeLog : body.length)
+  const nextHeading = body.indexOf("\n## ", start)
+  const faq = body.slice(start, nextHeading >= 0 ? nextHeading : body.length)
   return faq
     .split(/\n\*\*/)
     .map(block => block.trim())
@@ -37,6 +40,14 @@ describe("2027 ticket guide FAQ sync", () => {
       {
         slug: "azerbaijan-grand-prix-2027-tickets-travel",
         faq: azerbaijanGp2027Faq
+      },
+      {
+        slug: "indianapolis-500-2027-first-timer-guide",
+        faq: indianapolis5002027FirstTimerFaq
+      },
+      {
+        slug: "indycar-2027-ticket-on-sale-dates",
+        faq: indycar2027TicketOnSaleFaq
       }
     ] as const
 
@@ -44,12 +55,28 @@ describe("2027 ticket guide FAQ sync", () => {
       const guide = getGuide(slug)
       expect(guide).not.toBeNull()
       expect(faq["@type"]).toBe("FAQPage")
-      const visible = visibleFaq(guide!.body)
+      const visible = visibleFaq(resolveGuideFacts(guide!.body))
       expect(visible).toHaveLength(faq.mainEntity.length)
       faq.mainEntity.forEach((entity, index) => {
         expect(entity.name).toBe(visible[index].name)
         expect(entity.acceptedAnswer.text).toBe(visible[index].text)
       })
     }
+  })
+
+  it("reads each FAQ section only up to the next heading", () => {
+    const tracker = getGuide("indycar-2027-ticket-on-sale-dates")!
+    const visible = visibleFaq(resolveGuideFacts(tracker.body))
+    expect(visible.map(item => item.name)).toEqual([
+      "Which IndyCar races have tickets on sale for 2027?",
+      "Which races aren't on sale yet?",
+      "Why is the price blank for some races?",
+      "What is the cheapest IndyCar ticket?",
+      "Is there a single-day ticket for St. Petersburg?",
+      "Where should I buy?"
+    ])
+    expect(visible.at(-1)!.text).not.toContain("Sources")
+    expect(indycar2027TicketOnSaleFaq.mainEntity).toHaveLength(6)
+    expect(indianapolis5002027FirstTimerFaq.mainEntity).toHaveLength(8)
   })
 })

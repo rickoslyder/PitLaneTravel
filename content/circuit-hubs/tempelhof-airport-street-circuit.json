@@ -1,0 +1,174 @@
+{
+  "slug": "tempelhof-airport-street-circuit",
+  "sources": [
+    "https://www.fiaformulae.com",
+    "https://www.fiaformulae.com/en/tickets",
+    "https://www.fiaformulae.com/en/ticketing-faqs",
+    "https://www.thf-berlin.de/aktuelles/veranstaltungen/veranstaltung/formula-e-festival-berlin-2026-hankook-berlin-e-prix",
+    "https://www.bvg.de/en/connections/station-overview/s-u-tempelhof",
+    "https://www.fiaformulae.com/de/events/2024-25/berlin/directions"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Berlin Brandenburg",
+        "code": "BER",
+        "distance": null,
+        "note": "Berlin's airport. Take the S-Bahn S45 to Tempelhof, or a regional train to the Ring, or a taxi.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By U-Bahn and S-Bahn",
+      "Entrance",
+      "Parking",
+      "By bike"
+    ],
+    "stayAreas": [
+      {
+        "name": "Kreuzberg and Tempelhof",
+        "summary": "The neighbourhoods around Tempelhofer Feld."
+      },
+      {
+        "name": "Mitte (Friedrichstraße)",
+        "summary": "Central Berlin."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The circuit is laid out on the apron of Berlin's former Tempelhof Airport, at the edge of Tempelhofer Feld park. The 2027 Berlin E-Prix is on 8–9 May 2027. Formula E's ticket page lists it as \"Register Interest\", and no 2027 getting-there page has been published yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Berlin Brandenburg (BER)",
+              "text": "Berlin's airport. Take the S-Bahn S45 to Tempelhof, or a regional train to the Ring, or a taxi."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-u-bahn-and-s-bahn",
+          "title": "By U-Bahn and S-Bahn",
+          "intro": "The details below are from the 2026 race.",
+          "items": [
+            {
+              "label": "U6 Paradestraße",
+              "text": "about 5 minutes on foot to the entrance."
+            },
+            {
+              "label": "S+U Tempelhof",
+              "text": "about 4 minutes on foot. It's served by the S41, S42, S46, S47 and U6."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "entrance",
+          "title": "Entrance",
+          "intro": "In 2026 the spectator entrance was Tempelhofer Feld West, Tempelhofer Damm 59, 12101 Berlin. That's on the park side, not the old airport's main hall at Platz der Luftbrücke.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": "In 2026 parking was limited, and the venue recommended coming by public transport.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": "Formula E recommends public transport for its races, with event-specific advice on each race's calendar page. The 2027 Berlin details haven't been published yet.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "by-bike",
+          "title": "By bike",
+          "intro": "There was bike parking on site in 2026. At the previous edition, in the 2024–25 season, Formula E's travel page said:",
+          "items": [
+            {
+              "text": "you could cycle to the park, but bikes weren't allowed inside the event"
+            },
+            {
+              "text": "you could lock up your bike around the park"
+            },
+            {
+              "text": "bike-sharing was available at the West and South-West entrances."
+            }
+          ],
+          "body": "Check the 2027 rules before you ride."
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Use the U6 or S-Bahn. Both stations are a few minutes' walk from the entrance."
+            },
+            {
+              "text": "Head for Tempelhofer Damm 59, not the old terminal building."
+            },
+            {
+              "text": "Check the Berlin race page on the Formula E site nearer May for the official travel advice."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "kreuzberg-and-tempelhof",
+          "title": "Kreuzberg and Tempelhof",
+          "body": "The neighbourhoods around Tempelhofer Feld."
+        },
+        {
+          "id": "mitte-friedrichstra-e",
+          "title": "Mitte (Friedrichstraße)",
+          "body": "Central Berlin."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at tempelhof-airport-street-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "tempelhof-airport-street-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at tempelhof-airport-street-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near tempelhof-airport-street-circuit",
+      "src": null
+    }
+  ]
+}

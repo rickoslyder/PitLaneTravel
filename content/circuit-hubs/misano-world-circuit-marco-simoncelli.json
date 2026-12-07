@@ -1,0 +1,135 @@
+{
+  "slug": "misano-world-circuit-marco-simoncelli",
+  "sources": [
+    "https://www.misanocircuit.com/faq",
+    "https://www.motogp.com/en/news/2026/09/09/destination-misano-old-towns-motogp-fan-dreams-and-more/1089206"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Federico Fellini Rimini Airport",
+        "code": "RMI",
+        "distance": null,
+        "note": "by taxi or car.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Bologna Guglielmo Marconi",
+        "code": "BLQ",
+        "distance": null,
+        "note": "via the A14. Or take the train to Riccione or Rimini, then the event shuttle.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Parking",
+      "Event shuttles"
+    ],
+    "stayAreas": [
+      {
+        "name": "Rimini",
+        "summary": "10 Km from the circuit."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Misano World Circuit Marco Simoncelli is at Via Daijiro Kato 10, Misano Adriatico, on Italy's Adriatic coast, 10 km from Rimini. It hosts the MotoGP Grand Prix of San Marino, provisional for 2027. You can get there by car, motorcycle or public transport. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Federico Fellini Rimini Airport (RMI)",
+              "text": "by taxi or car."
+            },
+            {
+              "label": "Bologna Guglielmo Marconi (BLQ)",
+              "text": "via the A14. Or take the train to Riccione or Rimini, then the event shuttle."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": "There are several marked car parks around the circuit. They fill quickly on the main weekends, so arrive early.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "event-shuttles",
+          "title": "Event shuttles",
+          "intro": "During MotoGP, shuttle services and dedicated bus lines run to the circuit. The 2027 routes and times haven't been published yet.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Arrive early if you're driving, as the car parks fill quickly."
+            },
+            {
+              "text": "Check the shuttle routes nearer the race before you choose where to stay."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "rimini",
+          "title": "Rimini",
+          "body": "10 Km from the circuit."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at misano-world-circuit-marco-simoncelli",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "misano-world-circuit-marco-simoncelli",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at misano-world-circuit-marco-simoncelli",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near misano-world-circuit-marco-simoncelli",
+      "src": null
+    }
+  ]
+}

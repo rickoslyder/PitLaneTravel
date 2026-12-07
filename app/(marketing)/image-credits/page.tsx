@@ -2,30 +2,10 @@ import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
 import { PageIntro } from "@/components/design/page-intro"
+import { OpenStreetMapCredit } from "@/components/maps/openstreetmap-credit"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
-import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
+import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
 import { creditNotesCrop, raceCardPhotoCredit } from "@/lib/race-series-image"
-
-type CreditedPhoto = {
-  src: string
-  alt: string
-  author: string
-  licence: string
-  licenceUrl: string
-  commonsUrl: string
-  sourceName?: string
-  usedOn: readonly { href: string; name: string }[]
-}
-
-const PHOTOS: readonly CreditedPhoto[] = [
-  ...RACE_CARD_PHOTOS.map(photo => ({
-    ...photo,
-    usedOn: photo.races.map(race => ({
-      href: `/races/${race.slug}`,
-      name: race.name
-    }))
-  }))
-]
 
 export const metadata: Metadata = {
   title: "Photograph credits",
@@ -38,10 +18,10 @@ export default function ImageCreditsPage() {
       <PageIntro
         className="py-0"
         title="Photograph credits"
-        lede="These photographs appear on race cards. Each credit names the photographer and the licence, and links to the licence and the file page."
+        lede="These photographs appear on race cards and circuit hubs, and in guides. Each credit names the photographer and the licence, and links to the licence and the file page."
       />
       <ul className="mt-10 space-y-10">
-        {PHOTOS.map(photo => (
+        {IMAGE_CREDIT_PHOTOS.map(photo => (
           <li key={photo.src}>
             <figure className="space-y-3">
               <div className="relative aspect-[16/9] overflow-hidden rounded-lg">
@@ -82,6 +62,41 @@ export default function ImageCreditsPage() {
       <p className="attribution mt-10" data-original-artwork="">
         Original artwork: the home page hero image.
       </p>
+
+      <h2 className="text-h2 mt-16 font-bold" id="seating-maps">
+        Seating maps
+      </h2>
+      <div className="mt-3 space-y-2">
+        <p className="text-muted-foreground text-base">
+          The{" "}
+          <Link
+            href="/circuits/madring/grandstands"
+            className="underline underline-offset-2"
+          >
+            Madring grandstand map
+          </Link>{" "}
+          is our own drawing, based on OpenStreetMap data.
+        </p>
+        <p className="text-muted-foreground text-base">
+          The venue maps on the{" "}
+          <Link
+            href="/races/111th-running-of-the-indianapolis-500-2027-indycar-2027"
+            className="underline underline-offset-2"
+          >
+            Indianapolis 500
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/races/grand-prix-of-barcelona-2027-indycar-2027"
+            className="underline underline-offset-2"
+          >
+            Barcelona IndyCar
+          </Link>{" "}
+          pages are our own drawings, based on OpenStreetMap data. For location
+          only. Not for navigation.
+        </p>
+        <OpenStreetMapCredit />
+      </div>
     </div>
   )
 }

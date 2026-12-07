@@ -2,14 +2,21 @@ import { readFileSync } from "node:fs"
 import path from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
 import {
   RaceInfoTab,
   raceInfoTabHasData
 } from "@/components/races/tabs/RaceInfoTab"
-import { TicketsEmptyState } from "@/components/races/tickets/TicketsEmptyState"
-import { raceTicketState } from "@/lib/race-ticket-sale"
+import { RaceCardCtas } from "@/components/races/race-card-ctas"
+import { TicketSection } from "@/components/races/tickets/TicketSection"
+import { SERIES_TICKET_SALES } from "@/data/series-ticket-on-sale"
+import { ticketChip } from "@/lib/race-tile"
 import type { RaceWithDetails } from "@/types/race"
+
+vi.mock("server-only", () => ({}))
+vi.mock("@clerk/nextjs", () => ({
+  useAuth: () => ({ userId: null })
+}))
 
 function race(overrides: {
   name: string
@@ -19,6 +26,7 @@ function race(overrides: {
   corners?: number
   drs?: number
   trackMapUrl?: string | null
+  circuitName?: string
 }): RaceWithDetails {
   return {
     id: "race-1",
@@ -48,7 +56,7 @@ function race(overrides: {
     },
     circuit: {
       id: "circuit-1",
-      name: "Example Circuit",
+      name: overrides.circuitName ?? "Example Circuit",
       location: "Example City",
       country: "Example",
       latitude: 0,
@@ -88,23 +96,10 @@ function serverHtml(row: RaceWithDetails): string {
   const infoHtml = info
     ? renderToStaticMarkup(createElement(RaceInfoTab, { race: row }))
     : ""
-  const state = raceTicketState({
-    hasListings: false,
-    slug: row.slug,
-    seriesSlug: row.series?.slug,
-    season: row.season
-  })
-  const ticketHtml =
-    state.kind === "on_sale" || state.kind === "not_on_sale"
-      ? renderToStaticMarkup(
-          createElement(TicketsEmptyState, {
-            raceName: row.name,
-            notice: state
-          })
-        )
-      : ""
-  const active = info ? infoHtml : ticketHtml
-  return `${tabs.join(" ")}\n${active}\n${ticketHtml}`
+  const ticketHtml = renderToStaticMarkup(
+    createElement(TicketSection, { race: row })
+  )
+  return `${tabs.join(" ")}\n${infoHtml}\n${ticketHtml}`
 }
 
 describe("series race page server HTML", () => {
@@ -117,45 +112,104 @@ describe("series race page server HTML", () => {
     expect(source).not.toContain("useTickets")
   })
 
-  it("renders an IndyCar page with circuit facts, no DRS, and no loading tickets", () => {
+  it("renders an IndyCar page with circuit facts, track type, and no DRS", () => {
     const html = serverHtml(
       race({
         name: "Grand Prix of Barcelona 2027",
         slug: "grand-prix-of-barcelona-2027-indycar-2027",
         seriesSlug: "indycar",
-        length: 4.657,
-        corners: 14,
+        circuitName: "Circuit de Barcelona-Catalunya",
+        length: 4.675,
+        corners: 16,
         drs: 2
       })
     )
     expect(html).toContain("Information")
-    expect(html).toContain("Length")
+    expect(html).toContain("km (2.894 miles)")
     expect(html).toContain("Turns")
+    expect(html).toContain("Track type")
+    expect(html).toContain("Road course")
     expect(html).not.toMatch(/DRS/i)
     expect(html).not.toContain("Loading tickets")
-    expect(html).toContain("Tickets not on sale yet")
+    expect(html).toContain("On sale (checked December 7, 2026)")
+    expect(html).not.toContain("listed yet. Check back")
   })
 
-  it("renders Le Mans with the 24 hour format, a map slot, and the official seller", () => {
+  it("renders Le Mans with lap length, the 24 hour format and the official seller", () => {
     const html = serverHtml(
       race({
         name: "24 Hours of Le Mans 2027",
         slug: "24-hours-of-le-mans-2027-wec-2027",
         seriesSlug: "wec",
+        circuitName: "Circuit de la Sarthe",
         drs: 0
       })
     )
     expect(html).toContain("Information")
+    expect(html).toContain("Lap length")
+    expect(html).toContain("13.626")
     expect(html).toContain("Race format")
     expect(html).toContain("24 hours")
-    expect(html).toContain("Track Map")
-    expect(html).toContain("No circuit map for")
+    expect(html).not.toContain("No circuit map")
     expect(html).not.toMatch(/DRS/i)
     expect(html).not.toContain("Loading tickets")
+    expect(html).not.toContain("listed yet. Check back")
     expect(html).toContain("On sale at ")
-    expect(html).toContain("24h-lemans.com")
     expect(html).toContain("https://www.24h-lemans.com/en/tickets")
-    expect(html).not.toContain("formula1.com")
+  })
+
+  it("keeps a stored circuit diagram on every series", () => {
+    const html = serverHtml(
+      race({
+        name: "6 Hours of Imola 2027",
+        slug: "6-hours-of-imola-2027-wec-2027",
+        seriesSlug: "wec",
+        length: 4.909,
+        corners: 19,
+        drs: 1,
+        trackMapUrl: "https://cdn.example.com/maps/imola.png"
+      })
+    )
+    expect(html).toContain("Track Map")
+    expect(html).toContain("imola.png")
+    expect(html).not.toContain("No circuit map")
+    expect(html).not.toContain("DRS Zones")
+  })
+
+  it("still shows DRS zones on a Formula 1 page", () => {
+    const html = serverHtml(
+      race({
+        name: "Bahrain Grand Prix 2027",
+        slug: "bahrain-grand-prix-2027-f1-2027",
+        seriesSlug: "f1",
+        length: 5.412,
+        corners: 15,
+        drs: 3
+      })
+    )
+    expect(html).toContain("DRS Zones")
+  })
+
+  it("puts an on-sale status, not the not-listed note, on WEC race cards", () => {
+    for (const slug of Object.keys(SERIES_TICKET_SALES).filter(key =>
+      key.endsWith("-wec-2027")
+    )) {
+      const html = renderToStaticMarkup(
+        createElement(RaceCardCtas, {
+          raceName: "A WEC round",
+          raceHref: `/races/${slug}`,
+          listingState: "empty",
+          slug,
+          seriesSlug: "wec",
+          season: 2027
+        })
+      )
+      expect(html, slug).toMatch(/On sale (from |at )|Tickets not on sale yet/)
+      expect(html, slug).not.toContain("listed yet. Check back")
+      expect(ticketChip({ slug, listingState: "empty" })?.label, slug).toMatch(
+        /^Tickets (on sale|coming soon)$/
+      )
+    }
   })
 
   it("renders a MotoGP page without DRS and without a loading ticket state", () => {
@@ -186,9 +240,7 @@ describe("series race page server HTML", () => {
         seriesSlug: "formula-e",
         length: 4.304,
         corners: 17,
-        drs: 3,
-        trackMapUrl:
-          "https://www.formula1.com/content/dam/fom-website/Circuit%20maps/Mexico.png"
+        drs: 3
       })
     )
     expect(html).toContain("Information")
@@ -196,8 +248,6 @@ describe("series race page server HTML", () => {
     expect(html).toContain("Turns")
     expect(html).not.toContain("Attack mode")
     expect(html).not.toMatch(/DRS/i)
-    expect(html).not.toContain("formula1.com")
-    expect(html).toContain("No circuit map for")
     expect(html).not.toContain("Loading tickets")
     expect(html).toContain("On sale at ")
     expect(html).toContain("Formula E")

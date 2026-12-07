@@ -38,10 +38,13 @@ const EMPTY_TICKETS: TicketData = { tickets: [], packages: [] }
 
 export function TicketSection({
   race,
-  tickets = EMPTY_TICKETS
+  tickets = EMPTY_TICKETS,
+  embedded = false
 }: {
   race: RaceWithDetails
   tickets?: TicketData
+  /** Inside a page section that already has its own heading. */
+  embedded?: boolean
 }) {
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedType, setSelectedType] = useState<string>("all")
@@ -74,6 +77,8 @@ export function TicketSection({
         seriesSlug: race.series?.slug,
         season: race.season
       })
+
+  const Heading = embedded ? "h3" : "h2"
 
   const catalogueAffiliates = affiliatePartnersOnPage(data?.tickets ?? [])
   const affiliatePartners = affiliatePartnersOnPage(
@@ -112,9 +117,9 @@ export function TicketSection({
   return (
     <div className="space-y-8">
       <div className="prose prose-gray dark:prose-invert max-w-none">
-        <h2>
+        <Heading>
           {catalogueAffiliates.length > 0 ? "Tickets" : "Official tickets"}
-        </h2>
+        </Heading>
         <p>{ticketSectionIntro(race.name, catalogueAffiliates.length > 0)}</p>
       </div>
 

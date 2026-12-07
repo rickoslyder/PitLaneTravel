@@ -11,6 +11,7 @@ import type { CircuitRaceCandidate } from "@/lib/circuit-race-links"
 import { sanitizeCircuitLocations } from "@/lib/circuit-location-sanitize"
 import { deriveRaceStatus } from "@/lib/race-status"
 import { describeRaceUniqueViolation } from "@/lib/race-unique-violation"
+import { applyIndycar2027Overlay } from "@/lib/indycar-2027-weekends"
 import type { RaceStatusValue } from "@/services/providers/types"
 
 const UUID_RE =
@@ -209,7 +210,7 @@ export async function getRacesAction(filters?: {
     return {
       isSuccess: true,
       message: "Races retrieved successfully",
-      data: races.map(race => ({
+      data: races.map(race => applyIndycar2027Overlay({
         ...race,
         date: race.date.toISOString(),
         created_at: race.created_at.toISOString(),
@@ -322,7 +323,7 @@ export async function getRaceByIdAction(id: string): Promise<ActionState<RaceWit
     return {
       isSuccess: true,
       message: "Race retrieved successfully",
-      data: {
+      data: applyIndycar2027Overlay({
         ...race,
         date: race.date.toISOString(),
         created_at: race.created_at.toISOString(),
@@ -348,7 +349,7 @@ export async function getRaceByIdAction(id: string): Promise<ActionState<RaceWit
           race_id: series.raceId,
           openf1_session_key: series.openf1SessionKey
         }))
-      }
+      })
     }
   } catch (error) {
     console.error("[Races] Error getting race:", error)
@@ -572,7 +573,7 @@ export async function getRaceBySlugAction(slug: string): Promise<ActionState<Rac
     return {
       isSuccess: true,
       message: "Race retrieved successfully",
-      data: {
+      data: applyIndycar2027Overlay({
         ...race,
         date: race.date.toISOString(),
         created_at: race.created_at.toISOString(),
@@ -598,7 +599,7 @@ export async function getRaceBySlugAction(slug: string): Promise<ActionState<Rac
           race_id: series.raceId,
           openf1_session_key: series.openf1SessionKey
         }))
-      }
+      })
     }
   } catch (error) {
     console.error("[Races] Error getting race:", error)

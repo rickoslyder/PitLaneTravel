@@ -1,36 +1,66 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { kmToMilesText } from "@/lib/format-distance"
-import { circuitFacts, type CircuitFactDetails } from "@/lib/circuit-facts"
-import { RaceWithDetails } from "@/types/race"
+import { kmToMiles, milesUnit } from "@/lib/format-distance"
+import {
+  circuitFacts,
+  type CircuitFact,
+  type CircuitFactDetails
+} from "@/lib/circuit-facts"
+import type { RaceWithDetails } from "@/types/race"
+import { cn } from "@/lib/utils"
+
+function milesText(fact: CircuitFact & { km: number }): string {
+  if (fact.miles) return fact.miles
+  const miles = kmToMiles(fact.km)
+  return `${miles} ${milesUnit(miles)}`
+}
+
+function FactValue({ fact }: { fact: CircuitFact }) {
+  const figure = (
+    <div className="text-lg font-bold sm:text-xl lg:text-3xl">{fact.value}</div>
+  )
+  if (!fact.unit) return figure
+  return (
+    <div className="flex items-baseline gap-1">
+      {figure}
+      <div className="text-muted-foreground text-xs sm:text-sm">
+        {fact.unit === "km" && fact.km
+          ? `km (${milesText({ ...fact, km: fact.km })})`
+          : fact.unit}
+      </div>
+    </div>
+  )
+}
 
 interface TrackOverviewProps {
   circuit: NonNullable<RaceWithDetails["circuit"]>
   seriesSlug?: string | null
   raceName?: string | null
+  season?: number | null
+  /** The page already shows a published lap length, so add none here. */
+  hasPublishedLength?: boolean
 }
 
 export function trackOverviewHasData(
   details: CircuitFactDetails | null | undefined,
   options?: { seriesSlug?: string | null; raceName?: string | null }
 ): boolean {
-  return (
-    circuitFacts({
-      seriesSlug: options?.seriesSlug,
-      raceName: options?.raceName,
-      details
-    }).length > 0
-  )
+  return circuitFacts({ ...options, details }).length > 0
 }
 
 export function TrackOverview({
   circuit,
   seriesSlug,
-  raceName
+  raceName,
+  season,
+  hasPublishedLength
 }: TrackOverviewProps) {
   const facts = circuitFacts({
     seriesSlug,
     raceName,
-    details: circuit.details
+    circuitName: circuit.name,
+    season,
+    details: circuit.details,
+    hasPublishedLength
   })
   if (facts.length === 0) return null
 
@@ -43,37 +73,21 @@ export function TrackOverview({
       </CardHeader>
       <CardContent className="space-y-3 p-3 sm:space-y-4 sm:p-4 lg:space-y-6 lg:p-6">
         <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:gap-4">
-          {facts.map(fact => (
+          {facts.map((fact, index) => (
             <div
               key={fact.label}
-              className="space-y-1 sm:space-y-1.5 lg:space-y-2"
+              className={cn(
+                "space-y-1 sm:space-y-1.5 lg:space-y-2",
+                // An odd last fact takes the whole row, so no cell is empty.
+                facts.length % 2 === 1 &&
+                  index === facts.length - 1 &&
+                  "col-span-2"
+              )}
             >
               <div className="text-muted-foreground text-xs sm:text-sm">
                 {fact.label}
               </div>
-              {fact.unit === "km" && fact.km ? (
-                <div className="flex items-baseline gap-1">
-                  <div className="text-lg font-bold sm:text-xl lg:text-3xl">
-                    {fact.value}
-                  </div>
-                  <div className="text-muted-foreground text-xs sm:text-sm">
-                    km ({kmToMilesText(fact.km)} mi)
-                  </div>
-                </div>
-              ) : fact.unit ? (
-                <div className="flex items-baseline gap-1">
-                  <div className="text-lg font-bold sm:text-xl lg:text-3xl">
-                    {fact.value}
-                  </div>
-                  <div className="text-muted-foreground text-xs sm:text-sm">
-                    {fact.unit}
-                  </div>
-                </div>
-              ) : (
-                <div className="text-lg font-bold sm:text-xl lg:text-3xl">
-                  {fact.value}
-                </div>
-              )}
+              <FactValue fact={fact} />
             </div>
           ))}
         </div>

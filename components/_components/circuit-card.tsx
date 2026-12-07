@@ -19,6 +19,7 @@ import {
   DialogTitle,
   DialogTrigger
 } from "@/components/ui/dialog"
+import { formatDisplayDates } from "@/lib/brand-format"
 
 interface CircuitCardProps {
   race: RaceWithCircuitAndSeries
@@ -79,7 +80,9 @@ export function CircuitCard({ race, historyHref }: CircuitCardProps) {
             remarkPlugins={[remarkGfm]}
             components={demotedMarkdownHeadings}
           >
-            {race.description || `Experience the thrill of the ${race.name}.`}
+            {race.description
+              ? formatDisplayDates(race.description)
+              : `Experience the thrill of the ${race.name}.`}
           </ReactMarkdown>
         </div>
         <Button asChild className="w-full">

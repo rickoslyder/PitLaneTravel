@@ -28,7 +28,7 @@ const PAGES = [
       "What you can bring to the Abu Dhabi Grand Prix: Yas Marina banned items, bags and cameras",
     crumb: "What to bring",
     sentence:
-      "That ban doesn't name phones, and the organiser's conditions of entry (January 2025 edition) allow mobile phones and permit recordings for private, non-commercial use only.",
+      "That ban didn't name phones, and the organiser's conditions of entry (January 2025 edition) allowed mobile phones and permitted recordings for private, non-commercial use only.",
     affiliate: "https://f1.pxf.io/5kEv72"
   }
 ] as const
@@ -92,9 +92,7 @@ test.describe("Abu Dhabi fan-type sub-pages", () => {
       expect(html).not.toContain("VideoObject")
       expect(html).not.toContain("SportsEvent")
       expect(html).not.toContain("f1-2027-general-admission-vs-grandstand")
-      expect(html).toContain(
-        "on the official F1 calendar as of 16 November 2026"
-      )
+      expect(html).toContain("was held on Sunday 6 December 2026")
 
       const blocks = await page
         .locator('script[type="application/ld+json"]')

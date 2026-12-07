@@ -1,4 +1,8 @@
+import { readFileSync } from "node:fs"
+import path from "node:path"
 import { describe, expect, it } from "vitest"
+import { INDYCAR_VENUES } from "@/content/indycar-venues"
+import { INDYCAR_TRACK_FACTS } from "@/data/series-track-facts"
 import { circuitFacts, wecRaceFormat } from "./circuit-facts"
 
 const shared = {
@@ -93,7 +97,8 @@ describe("circuit facts by series", () => {
     expect(wecRaceFormat("Bapco Energies 8 Hours of Bahrain 2027")).toBe(
       "8 hours"
     )
-    expect(wecRaceFormat("Qatar 1812km 2027")).toBeNull()
+    expect(wecRaceFormat("Qatar 1812km 2027")).toBe("1812 km")
+    expect(wecRaceFormat("Qatar 1812 km 2026")).toBe("1812 km")
     expect(wecRaceFormat("Lone Star Le Mans 2027")).toBeNull()
 
     const leMans = circuitFacts({
@@ -108,9 +113,13 @@ describe("circuit facts by series", () => {
       raceName: "6 Hours of Imola 2027",
       details: shared
     })
-    expect(imola.map(fact => fact.label)).toEqual(["Lap length", "Race format"])
+    expect(imola.map(fact => fact.label)).toEqual([
+      "Lap length",
+      "Turns",
+      "Race format"
+    ])
     expect(imola[0]).toMatchObject({ value: "5.412", unit: "km" })
-    expect(imola[1]?.value).toBe("6 hours")
+    expect(imola[2]?.value).toBe("6 hours")
   })
 
   it("shows IndyCar length, turns and track type, and drops an empty type", () => {
@@ -151,5 +160,61 @@ describe("circuit facts by series", () => {
         details: { length: null, corners: null, drs_zones: 3 }
       })
     ).toEqual([])
+  })
+
+  it("fills Le Mans and Fuji lap lengths from the published race facts", () => {
+    for (const [circuitName, slug] of [
+      ["Circuit de la Sarthe", "24-hours-of-le-mans-2026-wec-2026"],
+      ["Fuji Speedway", "6-hours-of-fuji-2026-wec-2026"]
+    ]) {
+      const published = JSON.parse(
+        readFileSync(
+          path.join(process.cwd(), `content/race-facts/${slug}.json`),
+          "utf8"
+        )
+      ).circuit.length_km
+      const [lap] = circuitFacts({ seriesSlug: "wec", circuitName })
+      expect(lap).toMatchObject({ label: "Lap length", km: published })
+      expect(
+        circuitFacts({
+          seriesSlug: "wec",
+          circuitName,
+          hasPublishedLength: true
+        })
+      ).toEqual([])
+    }
+  })
+
+  it("gives every 2027 IndyCar venue its length and track type", () => {
+    expect(Object.keys(INDYCAR_TRACK_FACTS).sort()).toEqual(
+      INDYCAR_VENUES.map(venue => venue.slug).sort()
+    )
+    for (const venue of INDYCAR_VENUES) {
+      const facts = circuitFacts({
+        seriesSlug: "indycar",
+        // A stored circuit name slugifies to the venue slug.
+        circuitName: venue.slug,
+        season: 2027,
+        details: { drs_zones: 2 }
+      })
+      const labels = facts.map(fact => fact.label)
+      expect(labels, venue.slug).toContain("Length")
+      expect(labels, venue.slug).toContain("Track type")
+      expect(labels.join()).not.toMatch(/DRS/i)
+    }
+  })
+
+  it("copies IndyCar figures exactly from the venue guides", () => {
+    for (const venue of INDYCAR_VENUES) {
+      const fact = INDYCAR_TRACK_FACTS[venue.slug]
+      const guide = JSON.stringify(venue).replace(/-mile\)/g, " miles)")
+      expect(guide, venue.slug).toContain(`${fact.km} km (${fact.miles})`)
+      if (!fact.turns) continue
+      expect(guide, venue.slug).toMatch(
+        new RegExp(
+          `\\b${fact.turns} turns|"Turns","text":"${fact.turns}\\b|Turns:","text":"${fact.turns}\\.${fact.turns === 4 ? "|four corners" : ""}`
+        )
+      )
+    }
   })
 })

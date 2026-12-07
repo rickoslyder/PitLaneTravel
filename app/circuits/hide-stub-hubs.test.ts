@@ -30,10 +30,17 @@ describe("stub circuit hubs stay off lists and out of search", () => {
     )
   })
 
+  it("builds hub pages statically and skips the full travel-table query", () => {
+    expect(hub).toMatch(/export const revalidate = 3600/)
+    expect(hub).toMatch(/export async function generateStaticParams/)
+    expect(hub).toMatch(/listCircuitTravelContentSlugs/)
+    expect(hub).not.toMatch(/getCircuitTravelAction/)
+  })
+
   it("noindexes stub hubs in metadata and does not hide the page itself", () => {
     expect(hub).toMatch(/circuitHubRobots\s*\(/)
     expect(hub).toMatch(/robots \? \{ robots \}/)
-    expect(hub).toMatch(/if \(!hub\) return notFound\(\)/)
+    expect(hub).toMatch(/if \(!\w+\) return notFound\(\)/)
     expect(hub).not.toMatch(/robots: \{ index: false/)
   })
 

@@ -1,0 +1,90 @@
+{
+  "race_slug": "sonsio-grand-prix-2026-grand-prix-of-indianapolis-indycar-2026",
+  "series": "IndyCar",
+  "season": 2026,
+  "round": 6,
+  "circuit_slug": "indianapolis-motor-speedway-road-course",
+  "weekend_start": "2026-05-08",
+  "weekend_end": "2026-05-09",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2026-05-08T09:00:00-04:00",
+      "start_utc": "2026-05-08T13:00:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis"
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2026-05-08T13:00:00-04:00",
+      "start_utc": "2026-05-08T17:00:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-05-09T10:30:00-04:00",
+      "start_utc": "2026-05-09T14:30:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-05-09T11:30:00-04:00",
+      "start_utc": "2026-05-09T15:30:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-05-09T16:30:00-04:00",
+      "start_utc": "2026-05-09T20:30:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Christian Lundgaard",
+        "team": "Arrow McLaren",
+        "time_or_gap": "1:55:40.2894"
+      },
+      {
+        "pos": 2,
+        "driver": "David Malukas",
+        "team": "Team Penske",
+        "time_or_gap": "+4.6713"
+      },
+      {
+        "pos": 3,
+        "driver": "Graham Rahal",
+        "team": "Rahal Letterman Lanigan Racing",
+        "time_or_gap": "+7.9142"
+      }
+    ],
+    "pole": {
+      "driver": "Alex Palou",
+      "team": "Chip Ganassi Racing",
+      "time": "1:09.7487",
+      "session": "Qualifying - Firestone Fast 6"
+    },
+    "fastest_lap": {
+      "driver": "Alex Palou",
+      "team": "Chip Ganassi Racing",
+      "time": "1:12.1221"
+    },
+    "laps_completed": 85,
+    "classification_url": "https://www.indycar.com/results/ntt-indycar-series/2026/sonsio-grand-prix/race",
+    "source_url": "https://www.indycar.com/results/ntt-indycar-series/2026/sonsio-grand-prix/race"
+  },
+  "circuit": {
+    "length_km": 3.925,
+    "length_mi": 2.439,
+    "laps": 85,
+    "lap_record": null,
+    "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis"
+  }
+}
