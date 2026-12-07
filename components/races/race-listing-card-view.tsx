@@ -14,6 +14,8 @@ import {
   planYourTripAccessibleName
 } from "@/components/races/tickets/ticket-presentation"
 import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
+import { ticketTileLabel } from "@/lib/race-tile"
+import type { CircuitType } from "@/data/indycar-circuit-types"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
 import type { RaceTiming } from "@/lib/race-calendar-window"
 import { cn } from "@/lib/utils"
@@ -53,6 +55,7 @@ export type ListingCardModel = {
   fallbackAccent?: string | null
   fallbackCountry: string | null
   fallbackDate?: string | null
+  fallbackCircuitType?: CircuitType | null
   fallbackAlt?: string | null
 }
 
@@ -216,7 +219,14 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
                 className="rounded-lg"
                 accentColor={model.fallbackAccent}
                 country={model.fallbackCountry}
-                dateLabel={model.fallbackDate}
+                dateLabel={model.dateLabel || model.fallbackDate}
+                circuitType={model.fallbackCircuitType}
+                ticketLabel={ticketTileLabel({
+                  slug: model.slug,
+                  listingState: model.listingState,
+                  finished: model.timing === "past",
+                  cancelled: model.cancelled
+                })}
                 alt={model.fallbackAlt}
               />
             </div>
