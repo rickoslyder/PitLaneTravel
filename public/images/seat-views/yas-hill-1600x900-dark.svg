@@ -34,8 +34,8 @@
 <text x="698.8" y="537.6" text-anchor="middle" font-size="19" font-weight="700" fill="#17140F">Abu Dhabi Hill</text>
 </g>
 <polygon points="940,68 929,100 940,94 951,100" fill="#A89F92"/><text x="940" y="122" text-anchor="middle" font-size="16" font-weight="700" fill="#A89F92">N</text>
-<rect x="48" y="48" width="322" height="74" rx="8" fill="#211C16" fill-opacity=".9"/>
-<line x1="58" y1="74" x2="189.6" y2="74" stroke="#A89F92" stroke-width="4"/><text x="199.6" y="80" font-size="16" fill="#A89F92">100 m / 330 ft</text>
+<rect x="48" y="48" width="310" height="74" rx="8" fill="#211C16" fill-opacity=".9"/>
+<line x1="58" y1="74" x2="178.4" y2="74" stroke="#A89F92" stroke-width="4"/><text x="188.4" y="80" font-size="16" fill="#A89F92">100 yd</text>
 <text x="58" y="106" font-size="16" font-weight="700" fill="#D9A273">Position approximate</text>
 <text x="1020" y="64" font-size="19" font-weight="700" letter-spacing=".08em" fill="#D9A273">YAS MARINA · F1 ABU DHABI GP</text>
 <text x="1020" y="118" font-size="34" font-weight="700" fill="#F2ECE4">Where Abu Dhabi Hill sits</text>
@@ -50,13 +50,16 @@
 <text x="1020" y="431" font-size="23" fill="#F2ECE4">ahead of you. Race start 17:00 is</text>
 <text x="1020" y="460" font-size="23" fill="#F2ECE4">assumed; the sun sets about half an hour</text>
 <text x="1020" y="490" font-size="23" fill="#F2ECE4">later.</text>
-<text x="1020" y="519" font-size="23" fill="#F2ECE4">No official page states a roof, so no</text>
-<text x="1020" y="549" font-size="23" fill="#F2ECE4">shade is shown.</text>
-<text x="1020" y="584.6400000000001" font-size="18" font-weight="700" letter-spacing=".06em" fill="#D9A273">OFFICIAL PAGE</text>
-<text x="1020" y="624" font-size="23" fill="#F2ECE4">Location only. No official page states</text>
-<text x="1020" y="654" font-size="23" fill="#F2ECE4">screens or shade for the hill, so none</text>
-<text x="1020" y="683" font-size="23" fill="#F2ECE4">are shown.</text>
-<text x="1020" y="825" font-size="18" fill="#A89F92">Track outline: © OpenStreetMap contributors, ODbL.</text>
-<text x="1020" y="850" font-size="18" fill="#A89F92">Facts: 2026 event map, read 7 Dec 2026.</text>
+<text x="1020" y="525.76" font-size="18" font-weight="700" letter-spacing=".06em" fill="#D9A273">OFFICIAL PAGE (ARCHIVED)</text>
+<text x="1020" y="565" font-size="23" fill="#F2ECE4">Views: Panoramic views of Turns 2 to 6</text>
+<text x="1020" y="595" font-size="23" fill="#F2ECE4">from the iconic grassy hill. Giant</text>
+<text x="1020" y="624" font-size="23" fill="#F2ECE4">screens for enhanced viewing.</text>
+<text x="1020" y="654" font-size="23" fill="#F2ECE4">Seating: Open-air, non-reserved seating</text>
+<text x="1020" y="683" font-size="23" fill="#F2ECE4">on the grassy hill.</text>
+<text x="1020" y="752" font-size="18" fill="#A89F92">Track outline: © OpenStreetMap contributors, ODbL.</text>
+<text x="1020" y="777" font-size="18" fill="#A89F92">Facts (archived): web.archive.org/web/</text>
+<text x="1020" y="801" font-size="18" fill="#A89F92">20261202125413/www.abudhabigp.com/en/</text>
+<text x="1020" y="825" font-size="18" fill="#A89F92">formula1/tickets-2026/abudhabi-hill-4day,</text>
+<text x="1020" y="850" font-size="18" fill="#A89F92">archived Dec 2, 2026.</text>
 <text x="1020" y="874" font-size="18" fill="#A89F92">Sun and shade are estimates; race time assumed.</text>
 </svg>

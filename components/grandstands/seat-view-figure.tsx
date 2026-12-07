@@ -101,10 +101,7 @@ export function SeatViewDisclosure({
           className="block dark:hidden"
         />
         <ThemedDrawing view={view} theme="dark" className="hidden dark:block" />
-        <figcaption className="space-y-1">
-          {view.correction ? (
-            <p className="text-sm">{view.correction}</p>
-          ) : null}
+        <figcaption>
           <SeatViewCredit view={view} />
         </figcaption>
       </figure>

@@ -36,8 +36,8 @@
 <text x="333.0" y="453.2" text-anchor="middle" font-size="19" font-weight="700" fill="#17140F">West</text>
 </g>
 <polygon points="940,68 929,100 940,94 951,100" fill="#A89F92"/><text x="940" y="122" text-anchor="middle" font-size="16" font-weight="700" fill="#A89F92">N</text>
-<rect x="48" y="48" width="312" height="40" rx="8" fill="#211C16" fill-opacity=".9"/>
-<line x1="58" y1="74" x2="180.0" y2="74" stroke="#A89F92" stroke-width="4"/><text x="190.0" y="80" font-size="16" fill="#A89F92">100 m / 330 ft</text>
+<rect x="48" y="48" width="302" height="40" rx="8" fill="#211C16" fill-opacity=".9"/>
+<line x1="58" y1="74" x2="169.6" y2="74" stroke="#A89F92" stroke-width="4"/><text x="179.6" y="80" font-size="16" fill="#A89F92">100 yd</text>
 <text x="1020" y="64" font-size="19" font-weight="700" letter-spacing=".08em" fill="#D9A273">YAS MARINA · F1 ABU DHABI GP</text>
 <text x="1020" y="118" font-size="34" font-weight="700" fill="#F2ECE4">Where West Grandstand</text>
 <text x="1020" y="158" font-size="34" font-weight="700" fill="#F2ECE4">(Turn 6) sits and what</text>
@@ -51,11 +51,14 @@
 <text x="1020" y="442" font-size="23" fill="#F2ECE4">17:00: sun south-west (241°), 6° up,</text>
 <text x="1020" y="471" font-size="23" fill="#F2ECE4">behind you. Race start 17:00 is assumed;</text>
 <text x="1020" y="500" font-size="23" fill="#F2ECE4">the sun sets about half an hour later.</text>
-<text x="1020" y="530" font-size="23" fill="#F2ECE4">No official page states a roof, so no</text>
-<text x="1020" y="559" font-size="23" fill="#F2ECE4">shade is shown.</text>
-<text x="1020" y="595.32" font-size="18" font-weight="700" letter-spacing=".06em" fill="#D9A273">OFFICIAL PAGE</text>
-<text x="1020" y="635" font-size="23" fill="#F2ECE4">Seat-back seating and giant TV screens.</text>
-<text x="1020" y="825" font-size="18" fill="#A89F92">Track outline: © OpenStreetMap contributors, ODbL.</text>
-<text x="1020" y="850" font-size="18" fill="#A89F92">Facts: F1 Experiences; 2026 event map, read 7 Dec 2026.</text>
+<text x="1020" y="536.44" font-size="18" font-weight="700" letter-spacing=".06em" fill="#D9A273">SEATING AND SCREENS</text>
+<text x="1020" y="576" font-size="23" fill="#F2ECE4">Seat-back seating and giant TV screens.</text>
+<text x="1020" y="704" font-size="18" fill="#A89F92">Track outline: © OpenStreetMap contributors, ODbL.</text>
+<text x="1020" y="728" font-size="18" fill="#A89F92">Facts (archived): web.archive.org/web/</text>
+<text x="1020" y="752" font-size="18" fill="#A89F92">20261125094218/www.abudhabigp.com/en/</text>
+<text x="1020" y="777" font-size="18" fill="#A89F92">formula1/tickets-2026,</text>
+<text x="1020" y="801" font-size="18" fill="#A89F92">archived Nov 25, 2026.</text>
+<text x="1020" y="825" font-size="18" fill="#A89F92">Screens and seating: f1experiences.com/blog/</text>
+<text x="1020" y="850" font-size="18" fill="#A89F92">where-to-watch-the-action-at-the-abu-dhabi-gp.</text>
 <text x="1020" y="874" font-size="18" fill="#A89F92">Sun and shade are estimates; race time assumed.</text>
 </svg>

@@ -4,7 +4,15 @@
  * public/images/seat-views/<stem>-<size>-<theme>.{svg,webp}.
  */
 
-export type SeatViewSource = { name: string; url: string }
+import {
+  ABU_DHABI_F1_EXPERIENCES,
+  ABU_DHABI_HILL_PAGE_DEC_2,
+  ABU_DHABI_LISTING_NOV_25,
+  ABU_DHABI_LISTING_OCT_29,
+  type StandSource
+} from "@/data/abu-dhabi-stand-sources"
+
+export type SeatViewSource = StandSource
 
 export type SeatView = {
   /** File name stem. */
@@ -18,8 +26,6 @@ export type SeatView = {
   alt: string
   /** Where the stand facts come from. */
   sources: readonly SeatViewSource[]
-  /** Said under the figure where the drawing's own text is out of date. */
-  correction?: string
 }
 
 export type SeatViewSize = "1600x900" | "960x1200"
@@ -37,22 +43,6 @@ function spaSource(path: string): SeatViewSource[] {
   ]
 }
 
-function yasSources(path: string, f1Experiences = true): SeatViewSource[] {
-  const official = {
-    name: "abudhabigp.com",
-    url: `https://www.abudhabigp.com/en/formula1/tickets-2026/${path}`
-  }
-  return f1Experiences
-    ? [
-        official,
-        {
-          name: "F1 Experiences",
-          url: "https://f1experiences.com/blog/where-to-watch-the-action-at-the-abu-dhabi-gp"
-        }
-      ]
-    : [official]
-}
-
 export const SEAT_VIEWS: readonly SeatView[] = [
   {
     stem: "spa-gold-8",
@@ -60,7 +50,7 @@ export const SEAT_VIEWS: readonly SeatView[] = [
     standSlug: "gold-8-la-source-turn-1",
     label: "Gold 8",
     caption: "Where Gold 8 (La Source / Turn 1) sits and what you'll see",
-    alt: "Diagram of the Spa-Francorchamps track near La Source. A copper dashed circle marks Gold 8, about 60 metres before the hairpin on the start straight. A wide shaded arc opens east over the start straight and the La Source hairpin. Sun markers at 15:00 and 16:30 sit to the south-south-west.",
+    alt: "Diagram of the Spa-Francorchamps track near La Source. A copper dashed circle marks Gold 8, about 65 yards before the hairpin on the start straight. A wide shaded arc opens east over the start straight and the La Source hairpin. Sun markers at 15:00 and 16:30 sit to the south-south-west.",
     sources: spaSource("gold-8-source-start")
   },
   {
@@ -88,7 +78,7 @@ export const SEAT_VIEWS: readonly SeatView[] = [
     label: "Main Grandstand",
     caption: "Where Main Grandstand (start/finish) sits and what you'll see",
     alt: "Diagram of Yas Marina Circuit at the start/finish straight. The Main Grandstand building outline sits north of the straight. A shaded arc opens south over the straight and the pit lane. A sun marker at 17:00 sits to the west-south-west.",
-    sources: yasSources("main-grandstand-4day")
+    sources: [ABU_DHABI_LISTING_NOV_25, ABU_DHABI_F1_EXPERIENCES]
   },
   {
     stem: "yas-west",
@@ -97,7 +87,7 @@ export const SEAT_VIEWS: readonly SeatView[] = [
     label: "West Grandstand",
     caption: "Where West Grandstand (Turn 6) sits and what you'll see",
     alt: "Diagram of Yas Marina Circuit on its west side. The West Grandstand building outline sits at the Turn 6-7 chicane. A shaded arc opens east over the chicane and the end of the back straight. A sun marker at 17:00 sits to the west-south-west, behind the stand.",
-    sources: yasSources("west-grandstand-4day")
+    sources: [ABU_DHABI_LISTING_NOV_25, ABU_DHABI_F1_EXPERIENCES]
   },
   {
     stem: "yas-north",
@@ -106,7 +96,7 @@ export const SEAT_VIEWS: readonly SeatView[] = [
     label: "North Grandstand",
     caption: "Where North Grandstand (Turn 5 hairpin) sits and what you'll see",
     alt: "Diagram of Yas Marina Circuit at its north end. The North Grandstand building outline curves round the outside of the Turn 5 hairpin. A shaded arc opens south over the hairpin and the start of the back straight. A sun marker at 17:00 sits to the west-south-west.",
-    sources: yasSources("north-grandstand-4day")
+    sources: [ABU_DHABI_LISTING_NOV_25, ABU_DHABI_F1_EXPERIENCES]
   },
   {
     stem: "yas-south",
@@ -115,7 +105,7 @@ export const SEAT_VIEWS: readonly SeatView[] = [
     label: "South Grandstand",
     caption: "Where South Grandstand (Turn 9) sits and what you'll see",
     alt: "Diagram of Yas Marina Circuit at its south end. The South Grandstand building outline sits near the Turn 9 hairpin. A shaded arc opens north-east over the straight and the hairpin. A sun marker at 17:00 sits to the west-south-west.",
-    sources: yasSources("south-grandstand-4day")
+    sources: [ABU_DHABI_LISTING_OCT_29, ABU_DHABI_F1_EXPERIENCES]
   },
   {
     stem: "yas-marina",
@@ -124,7 +114,7 @@ export const SEAT_VIEWS: readonly SeatView[] = [
     label: "Marina Grandstand",
     caption: "Where Marina Grandstand (Turns 8-9) sits and what you'll see",
     alt: "Diagram of Yas Marina Circuit along the marina. The Marina Grandstand building outline sits beside the long straight towards the Turn 9 hairpin. A shaded arc opens north-east over the straight. A sun marker at 17:00 sits to the west-south-west.",
-    sources: yasSources("marina-grandstand-4day", false)
+    sources: [ABU_DHABI_LISTING_OCT_29]
   },
   {
     stem: "yas-hill",
@@ -133,9 +123,7 @@ export const SEAT_VIEWS: readonly SeatView[] = [
     label: "Abu Dhabi Hill",
     caption: "Where Abu Dhabi Hill sits and what you'll see",
     alt: "Diagram of Yas Marina Circuit infield. A copper dashed circle marks the approximate area of Abu Dhabi Hill, inside the track beside the back straight. A shaded arc opens west-north-west over the straight. A sun marker at 17:00 sits to the west-south-west.",
-    sources: yasSources("abudhabi-hill-4day", false),
-    correction:
-      "The official ticket page does list giant screens and open-air, unreserved seating for the hill, which the text inside this drawing says are not stated."
+    sources: [ABU_DHABI_HILL_PAGE_DEC_2]
   }
 ]
 

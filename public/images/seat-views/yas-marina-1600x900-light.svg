@@ -38,26 +38,26 @@
 <text x="293.4" y="577.2" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">Marina</text>
 </g>
 <polygon points="940,68 929,100 940,94 951,100" fill="#5C574F"/><text x="940" y="122" text-anchor="middle" font-size="16" font-weight="700" fill="#5C574F">N</text>
-<rect x="48" y="48" width="304" height="40" rx="8" fill="#F3EFE8" fill-opacity=".9"/>
-<line x1="58" y1="74" x2="172.4" y2="74" stroke="#5C574F" stroke-width="4"/><text x="182.4" y="80" font-size="16" fill="#5C574F">100 m / 330 ft</text>
+<rect x="48" y="48" width="295" height="40" rx="8" fill="#F3EFE8" fill-opacity=".9"/>
+<line x1="58" y1="74" x2="162.6" y2="74" stroke="#5C574F" stroke-width="4"/><text x="172.6" y="80" font-size="16" fill="#5C574F">100 yd</text>
 <text x="1020" y="64" font-size="19" font-weight="700" letter-spacing=".08em" fill="#8B5A2E">YAS MARINA · F1 ABU DHABI GP</text>
 <text x="1020" y="118" font-size="34" font-weight="700" fill="#1C1916">Where Marina Grandstand</text>
 <text x="1020" y="158" font-size="34" font-weight="700" fill="#1C1916">(Turns 8-9) sits and what</text>
 <text x="1020" y="198" font-size="34" font-weight="700" fill="#1C1916">you'll see</text>
 <text x="1020" y="238.36" font-size="18" font-weight="700" letter-spacing=".06em" fill="#8B5A2E">WHAT YOU SEE</text>
 <text x="1020" y="278" font-size="23" fill="#1C1916">The Marina Grandstand sits beside the</text>
-<text x="1020" y="307" font-size="23" fill="#1C1916">marina section. Our reading of the map:</text>
-<text x="1020" y="337" font-size="23" fill="#1C1916">it faces the straight into Turn 9.</text>
+<text x="1020" y="307" font-size="23" fill="#1C1916">marina section. From our outline: it</text>
+<text x="1020" y="337" font-size="23" fill="#1C1916">faces the straight into Turn 9.</text>
 <text x="1020" y="372.68" font-size="18" font-weight="700" letter-spacing=".06em" fill="#8B5A2E">SUN, ESTIMATED</text>
 <text x="1020" y="412" font-size="23" fill="#1C1916">17:00: sun south-west (241°), 6° up,</text>
 <text x="1020" y="442" font-size="23" fill="#1C1916">behind you. Race start 17:00 is assumed;</text>
 <text x="1020" y="471" font-size="23" fill="#1C1916">the sun sets about half an hour later.</text>
-<text x="1020" y="500" font-size="23" fill="#1C1916">No official page states a roof, so no</text>
-<text x="1020" y="530" font-size="23" fill="#1C1916">shade is shown.</text>
-<text x="1020" y="565.88" font-size="18" font-weight="700" letter-spacing=".06em" fill="#8B5A2E">OFFICIAL PAGE</text>
-<text x="1020" y="605" font-size="23" fill="#1C1916">Location only. No official page states</text>
-<text x="1020" y="635" font-size="23" fill="#1C1916">its roof or screens, so none are shown.</text>
-<text x="1020" y="825" font-size="18" fill="#5C574F">Track outline: © OpenStreetMap contributors, ODbL.</text>
-<text x="1020" y="850" font-size="18" fill="#5C574F">Facts: 2026 event map, read 7 Dec 2026.</text>
+<text x="1020" y="507.0" font-size="18" font-weight="700" letter-spacing=".06em" fill="#8B5A2E">OFFICIAL LISTING (ARCHIVED)</text>
+<text x="1020" y="546" font-size="23" fill="#1C1916">Panoramic views.</text>
+<text x="1020" y="752" font-size="18" fill="#5C574F">Track outline: © OpenStreetMap contributors, ODbL.</text>
+<text x="1020" y="777" font-size="18" fill="#5C574F">Facts (archived): web.archive.org/web/</text>
+<text x="1020" y="801" font-size="18" fill="#5C574F">20261029190635/www.abudhabigp.com/en/</text>
+<text x="1020" y="825" font-size="18" fill="#5C574F">formula1/tickets-2026,</text>
+<text x="1020" y="850" font-size="18" fill="#5C574F">archived Oct 29, 2026.</text>
 <text x="1020" y="874" font-size="18" fill="#5C574F">Sun and shade are estimates; race time assumed.</text>
 </svg>

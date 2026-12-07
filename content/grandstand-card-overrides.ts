@@ -5,6 +5,13 @@
  * read on December 7, 2026. Sun remarks are our own estimates.
  */
 
+import {
+  ABU_DHABI_F1_EXPERIENCES,
+  ABU_DHABI_HILL_PAGE_DEC_2,
+  ABU_DHABI_LISTING_NOV_25,
+  ABU_DHABI_LISTING_OCT_29,
+  type StandSource
+} from "@/data/abu-dhabi-stand-sources"
 import type { SelectGrandstand } from "@/db/schema/grandstands-schema"
 import type { RoofStatus, ScreenStatus } from "@/lib/grandstand-flags"
 
@@ -30,19 +37,10 @@ export type PublicGrandstand = SelectGrandstand & {
 }
 
 const SPA = "https://www.spagrandprix.com/en"
-const ABU_DHABI = "https://www.abudhabigp.com/en/formula1/tickets-2026"
-const F1_EXPERIENCES: GrandstandSource = {
-  label: "F1 Experiences guide (screens)",
-  url: "https://f1experiences.com/blog/where-to-watch-the-action-at-the-abu-dhabi-gp"
-}
-
 const ROOF_NOT_CONFIRMED = "Roof not confirmed; check the official page."
 
-function officialPage(path: string): GrandstandSource {
-  return {
-    label: "Official Abu Dhabi GP ticket page",
-    url: `${ABU_DHABI}/${path}`
-  }
+function cited(...sources: StandSource[]): GrandstandSource[] {
+  return sources.map(source => ({ label: source.name, url: source.url }))
 }
 
 export const GRANDSTAND_CARD_OVERRIDES: Record<
@@ -88,14 +86,14 @@ export const GRANDSTAND_CARD_OVERRIDES: Record<
         "South-facing, so we estimate it gets the most sun; premium price"
       ],
       note: ROOF_NOT_CONFIRMED,
-      sources: [officialPage("main-grandstand-4day"), F1_EXPERIENCES]
+      sources: cited(ABU_DHABI_LISTING_NOV_25, ABU_DHABI_F1_EXPERIENCES)
     },
     "west-grandstand-turn-6": {
       roof: "unconfirmed",
       screen: "yes",
       sunExposure: null,
       note: ROOF_NOT_CONFIRMED,
-      sources: [officialPage("west-grandstand-4day"), F1_EXPERIENCES]
+      sources: cited(ABU_DHABI_LISTING_NOV_25, ABU_DHABI_F1_EXPERIENCES)
     },
     "north-grandstand-turn-5-hairpin": {
       roof: "unconfirmed",
@@ -106,7 +104,7 @@ export const GRANDSTAND_CARD_OVERRIDES: Record<
         "We estimate some entry-facing seats catch late sun"
       ],
       note: ROOF_NOT_CONFIRMED,
-      sources: [officialPage("north-grandstand-4day"), F1_EXPERIENCES]
+      sources: cited(ABU_DHABI_LISTING_NOV_25, ABU_DHABI_F1_EXPERIENCES)
     },
     "south-grandstand-turn-9": {
       roof: "unconfirmed",
@@ -118,7 +116,7 @@ export const GRANDSTAND_CARD_OVERRIDES: Record<
         "Sections 5-8 Level 4 give the best sightlines and screen view"
       ],
       note: ROOF_NOT_CONFIRMED,
-      sources: [officialPage("south-grandstand-4day"), F1_EXPERIENCES]
+      sources: cited(ABU_DHABI_LISTING_OCT_29, ABU_DHABI_F1_EXPERIENCES)
     },
     "marina-grandstand-turns-8-9-marina-section": {
       roof: "unconfirmed",
@@ -129,17 +127,17 @@ export const GRANDSTAND_CARD_OVERRIDES: Record<
         "North-east facing, so we estimate the sun is behind you"
       ],
       note: ROOF_NOT_CONFIRMED,
-      sources: [officialPage("marina-grandstand-4day")]
+      sources: cited(ABU_DHABI_LISTING_OCT_29)
     },
     "abu-dhabi-hill-general-admission": {
       roof: "no",
       screen: "yes",
       cons: [
         "Weak live sightlines — fencing and distance mean you watch mostly on screens",
-        "Open-air, with no roof"
+        "Open-air seating only"
       ],
-      note: "Open-air, unreserved seating on the grassy hill.",
-      sources: [officialPage("abudhabi-hill-4day")]
+      note: "Open-air, non-reserved seating on the grassy hill.",
+      sources: cited(ABU_DHABI_HILL_PAGE_DEC_2)
     }
   }
 }

@@ -52,8 +52,8 @@
 <text x="329.5" y="494.9" text-anchor="middle" font-size="19" font-weight="700" fill="#17140F">Gold 8</text>
 </g>
 <polygon points="940,68 929,100 940,94 951,100" fill="#A89F92"/><text x="940" y="122" text-anchor="middle" font-size="16" font-weight="700" fill="#A89F92">N</text>
-<rect x="48" y="48" width="307" height="74" rx="8" fill="#211C16" fill-opacity=".9"/>
-<line x1="58" y1="74" x2="175.4" y2="74" stroke="#A89F92" stroke-width="4"/><text x="185.4" y="80" font-size="16" fill="#A89F92">100 m / 330 ft</text>
+<rect x="48" y="48" width="297" height="74" rx="8" fill="#211C16" fill-opacity=".9"/>
+<line x1="58" y1="74" x2="165.4" y2="74" stroke="#A89F92" stroke-width="4"/><text x="175.4" y="80" font-size="16" fill="#A89F92">100 yd</text>
 <text x="58" y="106" font-size="16" font-weight="700" fill="#D9A273">Position approximate</text>
 <text x="1020" y="64" font-size="19" font-weight="700" letter-spacing=".08em" fill="#D9A273">SPA-FRANCORCHAMPS · F1 BELGIAN GP</text>
 <text x="1020" y="118" font-size="34" font-weight="700" fill="#F2ECE4">Where Gold 8 (La Source /</text>
@@ -73,6 +73,6 @@
 <text x="1020" y="595.32" font-size="18" font-weight="700" letter-spacing=".06em" fill="#D9A273">OFFICIAL PAGE</text>
 <text x="1020" y="635" font-size="23" fill="#F2ECE4">Covered, numbered seat, giant screen.</text>
 <text x="1020" y="825" font-size="18" fill="#A89F92">Track outline: © OpenStreetMap contributors, ODbL.</text>
-<text x="1020" y="850" font-size="18" fill="#A89F92">Facts: spagrandprix.com, read 7 Dec 2026.</text>
-<text x="1020" y="874" font-size="18" fill="#A89F92">Sun and shade are estimates; race time assumed.</text>
+<text x="1020" y="850" font-size="18" fill="#A89F92">Facts: spagrandprix.com,</text>
+<text x="1020" y="874" font-size="18" fill="#A89F92">read Dec 7, 2026. Sun and shade are estimates; race time assumed.</text>
 </svg>

@@ -50,8 +50,8 @@
 <text x="589.2" y="513.7" text-anchor="middle" font-size="26" font-weight="700" fill="#FFFFFF">Combes 1–4</text>
 </g>
 <polygon points="880,218 869,250 880,244 891,250" fill="#5C574F"/><text x="880" y="272" text-anchor="middle" font-size="24" font-weight="700" fill="#5C574F">N</text>
-<rect x="48" y="198" width="284" height="74" rx="8" fill="#F3EFE8" fill-opacity=".9"/>
-<line x1="58" y1="224" x2="151.7" y2="224" stroke="#5C574F" stroke-width="4"/><text x="161.7" y="230" font-size="24" fill="#5C574F">100 m / 330 ft</text>
+<rect x="48" y="198" width="276" height="74" rx="8" fill="#F3EFE8" fill-opacity=".9"/>
+<line x1="58" y1="224" x2="143.7" y2="224" stroke="#5C574F" stroke-width="4"/><text x="153.7" y="230" font-size="24" fill="#5C574F">100 yd</text>
 <text x="58" y="256" font-size="24" font-weight="700" fill="#8B5A2E">Position approximate</text>
 <text x="40" y="64" font-size="26" font-weight="700" letter-spacing=".06em" fill="#8B5A2E">SPA-FRANCORCHAMPS · F1 BELGIAN GP</text>
 <text x="40" y="116" font-size="42" font-weight="700" fill="#1C1916">Where Combes (1-4) sits and what</text>
@@ -63,6 +63,7 @@
 <text x="40" y="921" font-size="30" fill="#1C1916">left. Roof: 3 covered, 2 partly.</text>
 <text x="40" y="959.1999999999999" font-size="24" font-weight="700" letter-spacing=".06em" fill="#8B5A2E">OFFICIAL PAGES</text>
 <text x="40" y="1008" font-size="30" fill="#1C1916">Numbered seats and a giant screen.</text>
-<text x="40" y="1138" font-size="28" fill="#5C574F">Track: © OpenStreetMap contributors, ODbL.</text>
-<text x="40" y="1174" font-size="28" fill="#5C574F">Facts: spagrandprix.com. Sun is an estimate.</text>
+<text x="40" y="1101" font-size="28" fill="#5C574F">Track: © OpenStreetMap contributors, ODbL.</text>
+<text x="40" y="1138" font-size="28" fill="#5C574F">Facts: spagrandprix.com.</text>
+<text x="40" y="1174" font-size="28" fill="#5C574F">Sun is an estimate.</text>
 </svg>

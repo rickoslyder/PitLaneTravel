@@ -512,11 +512,19 @@ function Seating({ seating }: { seating: NonNullable<CircuitHub["seating"]> }) {
             {GRANDSTAND_PRICE_LEGEND}
           </p>
         ) : null}
-        <ul className="grid gap-3 sm:grid-cols-2">
+        {/* Diagrams need the full reading width, so those lists are one column. */}
+        <ul
+          className={cn(
+            "grid gap-3",
+            seating.stands.some(stand => stand.seatView)
+              ? "max-w-reading"
+              : "sm:grid-cols-2"
+          )}
+        >
           {seating.stands.map(stand => (
             <li
               key={stand.id}
-              className="bg-card min-w-0 rounded-lg border p-4 sm:has-[details[open]]:col-span-2"
+              className="bg-card min-w-0 rounded-lg border p-4"
             >
               {stand.photo ? (
                 <HubPhoto

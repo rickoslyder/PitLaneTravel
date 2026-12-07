@@ -45,8 +45,8 @@
 <text x="390.2" y="412.4" text-anchor="middle" font-size="26" font-weight="700" fill="#17140F">Silver 3</text>
 </g>
 <polygon points="880,218 869,250 880,244 891,250" fill="#A89F92"/><text x="880" y="272" text-anchor="middle" font-size="24" font-weight="700" fill="#A89F92">N</text>
-<rect x="48" y="198" width="296" height="74" rx="8" fill="#211C16" fill-opacity=".9"/>
-<line x1="58" y1="224" x2="163.7" y2="224" stroke="#A89F92" stroke-width="4"/><text x="173.7" y="230" font-size="24" fill="#A89F92">100 m / 330 ft</text>
+<rect x="48" y="198" width="287" height="74" rx="8" fill="#211C16" fill-opacity=".9"/>
+<line x1="58" y1="224" x2="154.7" y2="224" stroke="#A89F92" stroke-width="4"/><text x="164.7" y="230" font-size="24" fill="#A89F92">100 yd</text>
 <text x="58" y="256" font-size="24" font-weight="700" fill="#D9A273">Position approximate</text>
 <text x="40" y="64" font-size="26" font-weight="700" letter-spacing=".06em" fill="#D9A273">SPA-FRANCORCHAMPS · F1 BELGIAN GP</text>
 <text x="40" y="116" font-size="42" font-weight="700" fill="#F2ECE4">Where Silver 3 (Pouhon) sits and what</text>
@@ -59,6 +59,7 @@
 <text x="40" y="960" font-size="30" fill="#F2ECE4">right. Newly covered, per the official page.</text>
 <text x="40" y="997.5999999999999" font-size="24" font-weight="700" letter-spacing=".06em" fill="#D9A273">OFFICIAL PAGE</text>
 <text x="40" y="1046" font-size="30" fill="#F2ECE4">Covered, numbered seat, giant screen.</text>
-<text x="40" y="1138" font-size="28" fill="#A89F92">Track: © OpenStreetMap contributors, ODbL.</text>
-<text x="40" y="1174" font-size="28" fill="#A89F92">Facts: spagrandprix.com. Sun is an estimate.</text>
+<text x="40" y="1101" font-size="28" fill="#A89F92">Track: © OpenStreetMap contributors, ODbL.</text>
+<text x="40" y="1138" font-size="28" fill="#A89F92">Facts: spagrandprix.com.</text>
+<text x="40" y="1174" font-size="28" fill="#A89F92">Sun is an estimate.</text>
 </svg>

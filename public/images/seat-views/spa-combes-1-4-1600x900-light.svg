@@ -50,8 +50,8 @@
 <text x="683.1" y="519.8" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">Combes 1–4</text>
 </g>
 <polygon points="940,68 929,100 940,94 951,100" fill="#5C574F"/><text x="940" y="122" text-anchor="middle" font-size="16" font-weight="700" fill="#5C574F">N</text>
-<rect x="48" y="48" width="339" height="74" rx="8" fill="#F3EFE8" fill-opacity=".9"/>
-<line x1="58" y1="74" x2="206.6" y2="74" stroke="#5C574F" stroke-width="4"/><text x="216.6" y="80" font-size="16" fill="#5C574F">100 m / 330 ft</text>
+<rect x="48" y="48" width="326" height="74" rx="8" fill="#F3EFE8" fill-opacity=".9"/>
+<line x1="58" y1="74" x2="193.9" y2="74" stroke="#5C574F" stroke-width="4"/><text x="203.9" y="80" font-size="16" fill="#5C574F">100 yd</text>
 <text x="58" y="106" font-size="16" font-weight="700" fill="#8B5A2E">Position approximate</text>
 <text x="1020" y="64" font-size="19" font-weight="700" letter-spacing=".08em" fill="#8B5A2E">SPA-FRANCORCHAMPS · F1 BELGIAN GP</text>
 <text x="1020" y="118" font-size="34" font-weight="700" fill="#1C1916">Where Combes (1-4) sits</text>
@@ -70,6 +70,6 @@
 <text x="1020" y="565" font-size="23" fill="#1C1916">All four list numbered seats and a giant</text>
 <text x="1020" y="595" font-size="23" fill="#1C1916">screen.</text>
 <text x="1020" y="825" font-size="18" fill="#5C574F">Track outline: © OpenStreetMap contributors, ODbL.</text>
-<text x="1020" y="850" font-size="18" fill="#5C574F">Facts: spagrandprix.com, read 7 Dec 2026.</text>
-<text x="1020" y="874" font-size="18" fill="#5C574F">Sun and shade are estimates; race time assumed.</text>
+<text x="1020" y="850" font-size="18" fill="#5C574F">Facts: spagrandprix.com,</text>
+<text x="1020" y="874" font-size="18" fill="#5C574F">read Dec 7, 2026. Sun and shade are estimates; race time assumed.</text>
 </svg>

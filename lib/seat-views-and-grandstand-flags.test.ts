@@ -6,13 +6,19 @@ import { describe, expect, it } from "vitest"
 import ImageCreditsPage from "@/app/(marketing)/image-credits/page"
 import { GrandstandCard } from "@/components/grandstands/grandstand-card"
 import { GrandstandComparison } from "@/components/grandstands/grandstand-comparison"
+import { SeatViewDisclosure } from "@/components/grandstands/seat-view-figure"
 import { RaceSeatViews } from "@/components/races/race-seat-views"
 import {
   GRANDSTAND_CARD_OVERRIDES,
   withGrandstandOverrides
 } from "@/content/grandstand-card-overrides"
 import { circuitPhotoSrc, findCircuitPhoto } from "@/data/circuit-photos"
-import { SEAT_VIEWS, seatViewForStand, seatViewSrc } from "@/data/seat-views"
+import {
+  SEAT_VIEWS,
+  seatViewForStand,
+  seatViewsForCircuit,
+  seatViewSrc
+} from "@/data/seat-views"
 import type { SelectGrandstand } from "@/db/schema/grandstands-schema"
 import { houseCreditHtml } from "@/lib/circuit-photo-credit"
 import {
@@ -155,7 +161,8 @@ describe("grandstand card corrections", () => {
     expect(html).toMatch(/data-fact="cover"[\s\S]*?>Not confirmed</)
     expect(html).toMatch(/data-fact="screen"[\s\S]*?>Not confirmed</)
     expect(html).toContain("Roof not confirmed; check the official page.")
-    expect(html).toContain("marina-grandstand-4day")
+    expect(html).toContain("web.archive.org/web/20261029190635/")
+    expect(html).toContain("(archived Oct 29, 2026)")
     expect(html).not.toMatch(/Full roof|Shaded/)
   })
 
@@ -228,6 +235,45 @@ describe("seat-view diagrams", () => {
     expect(html).toContain("Sun and shade are estimates.")
   })
 
+  it("cites each Yas stand's archived source", () => {
+    const stamps = Object.fromEntries(
+      SEAT_VIEWS.filter(view => view.circuitSlug === YAS).map(view => [
+        view.stem,
+        view.sources.map(
+          source =>
+            source.url.match(/web\.archive\.org\/web\/(\d{8})/)?.[1] ??
+            new URL(source.url).hostname
+        )
+      ])
+    )
+    expect(stamps).toEqual({
+      "yas-main": ["20261125", "f1experiences.com"],
+      "yas-west": ["20261125", "f1experiences.com"],
+      "yas-north": ["20261125", "f1experiences.com"],
+      "yas-south": ["20261029", "f1experiences.com"],
+      "yas-marina": ["20261029"],
+      "yas-hill": ["20261202"]
+    })
+    for (const view of seatViewsForCircuit(YAS)) {
+      const card = GRANDSTAND_CARD_OVERRIDES[YAS]![view.standSlug]!
+      expect(card.sources.map(source => source.url)).toEqual(
+        view.sources.map(source => source.url)
+      )
+    }
+  })
+
+  it("puts only the credit under the Hill figure", () => {
+    const html = renderToStaticMarkup(
+      createElement(SeatViewDisclosure, {
+        view: seatViewForStand(YAS, "abu-dhabi-hill-general-admission")!
+      })
+    )
+    const caption = html.slice(html.indexOf("<figcaption"))
+    expect(caption.match(/<p\b/g)).toHaveLength(1)
+    expect(caption).toContain("(archived Dec 2, 2026)")
+    expect(html).not.toContain("unreserved")
+  })
+
   it("renders nothing for a circuit without diagrams", () => {
     expect(
       renderToStaticMarkup(
@@ -286,29 +332,29 @@ describe("image credits", () => {
   })
 
   it("ships every Assen crop", () => {
-    for (const [slot, width] of [
-      ["photo-hero", 1600],
-      ["photo-hero", 1800],
-      ["photo-hero-mobile", 960],
-      ["photo-overview", 1600],
-      ["photo-overview", 1800],
-      ["photo-overview-mobile", 960]
-    ] as const) {
-      const photo = findCircuitPhoto("tt-circuit-assen", slot)!
-      expect(
-        existsSync(
-          path.join(process.cwd(), "public", circuitPhotoSrc(photo, width))
-        )
-      ).toBe(true)
+    const hero = findCircuitPhoto("tt-circuit-assen", "photo-hero")!
+    const files = [
+      circuitPhotoSrc(hero, 1600),
+      circuitPhotoSrc(hero, 1800),
+      `/images/circuits/tt-circuit-assen/${hero.mobile!.file}`,
+      ...(["photo-overview", "photo-overview-mobile"] as const).flatMap(
+        slot => {
+          const photo = findCircuitPhoto("tt-circuit-assen", slot)!
+          return photo.sizes.map(size => circuitPhotoSrc(photo, size.width))
+        }
+      )
+    ]
+    expect(files).toHaveLength(6)
+    expect(new Set(files).size).toBe(6)
+    for (const file of files) {
+      expect(file).toContain("/assen-")
+      expect(existsSync(path.join(process.cwd(), "public", file))).toBe(true)
     }
   })
 
   it("lists the OpenStreetMap diagrams with the track maps", () => {
     const html = renderToStaticMarkup(createElement(ImageCreditsPage))
-    const trackMaps = html.slice(
-      html.indexOf('id="track-maps"'),
-      html.indexOf('id="seating-maps"')
-    )
+    const trackMaps = html.slice(html.indexOf('id="track-diagrams"'))
     expect(trackMaps).toContain("Spa-Francorchamps seat-view diagrams")
     expect(trackMaps).toContain("Yas Marina seat-view diagrams")
     for (const view of SEAT_VIEWS) expect(trackMaps).toContain(view.label)
