@@ -1,0 +1,172 @@
+{
+  "slug": "milwaukee-mile",
+  "sources": [
+    "https://wistatefair.com/wsfp/getting-here-parking/",
+    "https://www.visitmilwaukee.org/blog/posts/post/indycar-weekend-guide/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Milwaukee Mitchell International",
+        "code": "MKE",
+        "distance": null,
+        "note": "Go by car or rideshare, or by MCTS bus through downtown to Route 18 or 33.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Chicago O'Hare International",
+        "code": "ORD",
+        "distance": null,
+        "note": "Hire a car and take the I-94.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By bus",
+      "By road and parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Downtown Milwaukee",
+        "summary": "There's MCTS Route 18 running to the fairgrounds."
+      },
+      {
+        "name": "West Allis",
+        "summary": "The suburb where State Fair Park sits."
+      },
+      {
+        "name": "Infield camping",
+        "summary": "Race-weekend camping in the infield includes a campsite, four weekend passes and parking for one car."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Milwaukee Mile is inside Wisconsin State Fair Park in West Allis, west of downtown Milwaukee. It hosts the Snap-on INDYCAR Weekend. The 2027 event details haven't been published yet. Checked November 29, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Milwaukee Mitchell International (MKE)",
+              "text": "Go by car or rideshare, or by MCTS bus through downtown to Route 18 or 33."
+            },
+            {
+              "label": "Chicago O'Hare International (ORD)",
+              "text": "Hire a car and take the I-94."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-bus",
+          "title": "By bus",
+          "intro": "Two Milwaukee County Transit System (MCTS) routes serve State Fair Park:",
+          "items": [
+            {
+              "label": "Route 18",
+              "text": "downtown to State Fair via National and Greenfield Avenues, with stops near 81st and 84th Streets."
+            },
+            {
+              "label": "Route 33",
+              "text": "along Vliet Street, Glenview Avenue and 84th Street, stopping near Greenfield Avenue."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "by-road-and-parking",
+          "title": "By road and parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "The address is 640 S. 84th St., West Allis. From the I-94, take the 84th Street exit south."
+            },
+            {
+              "text": "Infield, general and accessible parking at State Fair Park can be booked in advance."
+            },
+            {
+              "text": "Motorcycle parking is first come, first served, and bike parking is free."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": "The MCTS buses and the State Fair Park car parks above are the official ways in. The official guides don't list a separate race shuttle.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Book parking in advance, especially if you want the infield."
+            },
+            {
+              "text": "If you're staying downtown, Route 18 takes you straight to the fairgrounds."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "downtown-milwaukee",
+          "title": "Downtown Milwaukee",
+          "body": "There's MCTS Route 18 running to the fairgrounds."
+        },
+        {
+          "id": "west-allis",
+          "title": "West Allis",
+          "body": "The suburb where State Fair Park sits."
+        },
+        {
+          "id": "infield-camping",
+          "title": "Infield camping",
+          "body": "Race-weekend camping in the infield includes a campsite, four weekend passes and parking for one car."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at milwaukee-mile",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "milwaukee-mile",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at milwaukee-mile",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near milwaukee-mile",
+      "src": null
+    }
+  ]
+}

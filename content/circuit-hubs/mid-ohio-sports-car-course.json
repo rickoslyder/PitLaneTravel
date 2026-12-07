@@ -1,0 +1,168 @@
+{
+  "slug": "mid-ohio-sports-car-course",
+  "sources": [
+    "https://www.midohio.com/info-m"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "John Glenn Columbus International",
+        "code": "CMH",
+        "distance": null,
+        "note": "Hire a car and take the I-71 to exit 165 (OH-97).",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Cleveland Hopkins International",
+        "code": "CLE",
+        "distance": null,
+        "note": "Hire a car and take the I-71 south.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Mansfield Lahm Regional",
+        "code": "MFD",
+        "distance": null,
+        "note": "for small planes only.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Lexington, Ohio",
+        "summary": "The village next to the track."
+      },
+      {
+        "name": "Bellville and Mansfield",
+        "summary": "The track's preferred hotel, the Quality Inn & Suites Bellville-Mansfield, is about 11 km (7 miles) away."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Mid-Ohio is in Lexington, Ohio, between Columbus and Cleveland, just off the I-71. It hosts IndyCar's Honda Indy 200, IMSA and MotoAmerica. There's no public transport or shuttle to the track, so plan to drive. Checked November 29, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "John Glenn Columbus International (CMH)",
+              "text": "Hire a car and take the I-71 to exit 165 (OH-97)."
+            },
+            {
+              "label": "Cleveland Hopkins International (CLE)",
+              "text": "Hire a car and take the I-71 south."
+            },
+            {
+              "label": "Mansfield Lahm Regional (MFD)",
+              "text": "for small planes only."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": "The address is 7721 Steam Corners Road (County Road 37), Lexington, OH 44904, off the I-71. The track gives drive times of about 1 hour from Columbus and about 1 hour 20 minutes from Cleveland.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "There's plenty of free parking on site for standard cars."
+            },
+            {
+              "text": "Infield Parking Passes for the Honda Indy 200 are limited, and you need a spectator ticket as well."
+            },
+            {
+              "text": "Motorcycles can park in the infield without a pass."
+            },
+            {
+              "text": "Disabled parking is in the infield and along the Boulevard."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": "There's no official shuttle or public transport to Mid-Ohio, so a car is the only way in.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Buy an Infield Parking Pass early if you want one, as numbers are limited."
+            },
+            {
+              "text": "If you're riding in, motorcycles get into the infield with no pass needed."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "lexington-ohio",
+          "title": "Lexington, Ohio",
+          "body": "The village next to the track."
+        },
+        {
+          "id": "bellville-and-mansfield",
+          "title": "Bellville and Mansfield",
+          "body": "The track's preferred hotel, the Quality Inn & Suites Bellville-Mansfield, is about 11 km (7 miles) away."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at mid-ohio-sports-car-course",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "mid-ohio-sports-car-course",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at mid-ohio-sports-car-course",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near mid-ohio-sports-car-course",
+      "src": null
+    }
+  ]
+}

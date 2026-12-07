@@ -15,6 +15,40 @@ function CreditLinks({
   credit: RaceImageCredit
   className?: string
 }) {
+  if (credit.creditDate) {
+    return (
+      <>
+        Photo:{" "}
+        <a
+          href={credit.commonsUrl}
+          className={className}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {credit.author}
+        </a>
+        , {credit.creditDate}, via{" "}
+        <a
+          href={credit.commonsUrl}
+          className={className}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          Wikimedia Commons
+        </a>
+        <span className="block">
+          <a
+            href={credit.licenceUrl}
+            className={className}
+            rel="license noopener noreferrer"
+            target="_blank"
+          >
+            {credit.licence}
+          </a>
+        </span>
+      </>
+    )
+  }
   if (credit.sourceName) {
     return (
       <>
@@ -41,7 +75,20 @@ function CreditLinks({
   }
   return (
     <>
-      Photo: {credit.author},{" "}
+      Photo:{" "}
+      {credit.authorUrl ? (
+        <a
+          href={credit.authorUrl}
+          className={className}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {credit.author}
+        </a>
+      ) : (
+        credit.author
+      )}
+      ,{" "}
       <a
         href={credit.licenceUrl}
         className={className}
@@ -63,7 +110,13 @@ function CreditLinks({
   )
 }
 
+/** The wording a source asks for, with its date in place of a licence. */
+function datedCredit(credit: RaceImageCredit): string {
+  return `Photo: ${credit.author}, ${credit.creditDate}, via Wikimedia Commons`
+}
+
 function creditSummary(credit: RaceImageCredit): string {
+  if (credit.creditDate) return datedCredit(credit)
   return credit.sourceName
     ? `Photo: ${credit.author} / ${credit.sourceName}, ${credit.licence}`
     : `Photo: ${credit.author}, ${credit.licence}${creditNotesCrop(credit) ? " (cropped)" : ""}, via Wikimedia Commons`
@@ -71,6 +124,7 @@ function creditSummary(credit: RaceImageCredit): string {
 
 /** The short credit on the pill. */
 function creditLabel(credit: RaceImageCredit): string {
+  if (credit.creditDate) return datedCredit(credit)
   return credit.sourceName
     ? `Photo: ${credit.author} / ${credit.sourceName}`
     : `Photo: ${credit.author}, ${credit.licence}`
@@ -129,7 +183,7 @@ export function RacePhotoCredit({
       <button
         type="button"
         className={cn(
-          "race-photo-credit-pill flex w-auto min-w-0 max-w-[min(100%,12rem)] items-center gap-1 rounded-full py-0.5 pl-2 pr-1.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:max-w-full"
+          "race-photo-credit-pill flex w-auto min-w-0 max-w-[min(100%,12rem)] items-center gap-1 py-0.5 pl-2 pr-1.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:max-w-full"
         )}
         aria-expanded={open}
         aria-controls={detailsId}
@@ -138,7 +192,7 @@ export function RacePhotoCredit({
         }
         onClick={() => setPinned(current => !current)}
       >
-        <span className="min-w-0 truncate">{creditLabel(credit)}</span>
+        <span className="min-w-0">{creditLabel(credit)}</span>
         <Info aria-hidden="true" className="size-3 shrink-0" />
       </button>
       <div

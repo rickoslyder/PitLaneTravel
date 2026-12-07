@@ -1,5 +1,5 @@
-/* Same 11px size as the shared .attribution style, so the credit stays
-   one line and the overlay covers as little of the photograph as possible.
+/* Same 11px size as the shared .attribution style, so the overlay covers as
+   little of the photograph as possible.
    Muted light text on dark ink keeps well above 4.5:1 over any photo. */
 .race-photo-credit-pill,
 .race-photo-credit-details {
@@ -9,8 +9,18 @@
   color: #ddd5ca;
 }
 
+/* A long name breaks and the credit grows in height, so nothing is cut off. */
+.race-photo-credit-pill,
+.race-photo-credit-details {
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Half the height of a one-line pill, so one line stays fully rounded and a
+   wrapped credit keeps its text inside the corners. */
 .race-photo-credit-pill {
-  white-space: nowrap;
+  border-radius: 0.5625rem;
 }
 
 /* Keep the details stacked above the pill at every width. The panel
@@ -58,12 +68,12 @@
     align-items: flex-end;
   }
 
-  /* The top-right credit is one 14px line plus padding. Start the hero
-     copy below it so the status badge is never under the credit. */
+  /* The top-right credit is up to three 14px lines plus padding. Start the
+     hero copy below it so the status badge is never under the credit. */
   html:has([data-analytics-consent-bar])
     :has(> [data-race-hero-credit])
     > [data-race-hero-content] {
-    padding-top: 2.25rem;
+    padding-top: 3.75rem;
   }
 }
 
@@ -84,6 +94,13 @@ html:has([data-analytics-consent-bar])
   [data-race-card]
   [data-race-photo-credit-anchor]
   .race-photo-credit:not(.sr-only) {
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* A credit anchored to the top of a photograph opens downwards, from the
+   right-hand corner. */
+[data-race-credit-top] .race-photo-credit:not(.sr-only) {
   flex-direction: column;
   align-items: flex-end;
 }

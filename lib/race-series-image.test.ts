@@ -41,12 +41,12 @@ const VENUE_WORDS =
 
 describe("series-aware race photos", () => {
   it("ships licensed photographs from this site", () => {
-    expect(RACE_CARD_PHOTOS).toHaveLength(55)
+    expect(RACE_CARD_PHOTOS).toHaveLength(54)
     expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(112)
     const srcs = new Set(
       RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.imageUrl)
     )
-    expect(srcs.size).toBe(55)
+    expect(srcs.size).toBe(54)
     for (const photo of RACE_CARD_PHOTOS) {
       expect(photo.src.startsWith("/images/race-cards/")).toBe(true)
       expect(photo.src.endsWith(".webp")).toBe(true)
@@ -98,8 +98,8 @@ describe("series-aware race photos", () => {
     for (const [slug, src, author] of [
       [
         "qatar-grand-prix-2026-f1-2026",
-        "/images/race-cards/lusail-grandstand-night.webp",
-        "Trinidade"
+        "/images/race-cards/lusail-motogp.webp",
+        "Box Repsol"
       ],
       [
         "abu-dhabi-grand-prix-2026-f1-2026",

@@ -1,0 +1,15 @@
+/* A designed tile is never clipped: its frame grows past 16:9 instead, even
+   where it stands in for a photograph that failed to load. */
+.race-card-media > [data-race-image-fallback] {
+  border-radius: var(--radius);
+  /* Never shrink below the tile's own content: the frame grows instead. */
+  flex-shrink: 0 !important;
+}
+
+/* Compact layouts (e.g. while the first-visit bar is open) may shorten photo
+   frames, but a designed tile keeps its full height so its chips show. */
+.race-card-media:has(> [data-race-image-fallback]) {
+  overflow: visible;
+  aspect-ratio: 16 / 9 !important;
+  max-height: none !important;
+}

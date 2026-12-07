@@ -1,0 +1,84 @@
+{
+  "race_slug": "sanya-e-prix-2026-formula-e-2026",
+  "series": "Formula E",
+  "season": "2025-26 (Season 12)",
+  "round": 11,
+  "circuit_slug": "sanya-street-circuit-haitang-bay-circuit",
+  "weekend_start": "2026-06-19",
+  "weekend_end": "2026-06-20",
+  "sessions": [
+    {
+      "name": "Free Practice 1",
+      "start_local": "2026-06-19T16:30:00+08:00",
+      "start_utc": "2026-06-19T08:30:00Z",
+      "tz": "Asia/Shanghai",
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-lianxin-sanya-e-prix"
+    },
+    {
+      "name": "Free Practice 2",
+      "start_local": "2026-06-20T08:30:00+08:00",
+      "start_utc": "2026-06-20T00:30:00Z",
+      "tz": "Asia/Shanghai",
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-lianxin-sanya-e-prix"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-06-20T10:40:00+08:00",
+      "start_utc": "2026-06-20T02:40:00Z",
+      "tz": "Asia/Shanghai",
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-lianxin-sanya-e-prix"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-06-20T15:05:00+08:00",
+      "start_utc": "2026-06-20T07:05:00Z",
+      "tz": "Asia/Shanghai",
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-lianxin-sanya-e-prix"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Jake Dennis",
+        "team": "Andretti Formula E",
+        "time_or_gap": "1:09:08.646"
+      },
+      {
+        "pos": 2,
+        "driver": "Josep Maria Martí",
+        "team": "CUPRA KIRO",
+        "time_or_gap": "+2.104"
+      },
+      {
+        "pos": 3,
+        "driver": "Nyck De Vries",
+        "team": "Mahindra Racing",
+        "time_or_gap": "+2.855"
+      }
+    ],
+    "pole": {
+      "driver": "Jake Dennis",
+      "team": "Andretti Formula E",
+      "time": "1:05.502",
+      "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=11-sanya-fenghuang-international-apt&session=qualifying"
+    },
+    "fastest_lap": {
+      "driver": "Nyck De Vries",
+      "team": "Mahindra Racing",
+      "time": "1:08.455",
+      "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=11-sanya-fenghuang-international-apt&session=race&q=fastest-lap"
+    },
+    "laps_completed": 39,
+    "laps_source_url": "https://www.fia.com/events/abb-fia-formula-e-world-championship/season-2025-2026/sanya-e-prix/race-classifications",
+    "classification_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=11-sanya-fenghuang-international-apt&session=race",
+    "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=11-sanya-fenghuang-international-apt&session=race"
+  },
+  "circuit": {
+    "length_km": 2.52,
+    "laps": 39,
+    "lap_record": null,
+    "source_url": "https://www.fia.com/news/abb-fia-formula-e-world-championship-returns-sanya-opening-round-asian-triple-header"
+  }
+}

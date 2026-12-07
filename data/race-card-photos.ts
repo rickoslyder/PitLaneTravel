@@ -164,13 +164,23 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
   },
   {
     src: "/images/race-cards/lusail-motogp.webp",
-    alt: "MotoGP riders racing at night at Lusail International Circuit",
+    alt: "2015 MotoGP action at Lusail International Circuit",
     author: "Box Repsol",
     licence: "CC BY 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg",
+    circuitImageUrl: "/images/race-cards/lusail-motogp.webp",
     races: [
+      { slug: "qatar-grand-prix-2025", name: "Qatar Grand Prix 2025" },
+      {
+        slug: "qatar-grand-prix-2026-f1-2026",
+        name: "Qatar Grand Prix 2026"
+      },
+      {
+        slug: "qatar-grand-prix-2027-f1-2027",
+        name: "Qatar Grand Prix 2027"
+      },
       {
         slug: "grand-prix-of-qatar-2027-motogp-2027",
         name: "Grand Prix of Qatar 2027"
@@ -557,26 +567,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "grand-prix-of-australia-2027-motogp-2027",
         name: "Grand Prix of Australia 2027"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/lusail-grandstand-night.webp",
-    alt: "Spectators in the main grandstand at Lusail International Circuit under the floodlights",
-    author: "Trinidade",
-    licence: "CC BY-SA 3.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
-    commonsUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
-    circuitImageUrl: "/images/race-cards/lusail-grandstand-night.webp",
-    races: [
-      { slug: "qatar-grand-prix-2025", name: "Qatar Grand Prix 2025" },
-      {
-        slug: "qatar-grand-prix-2026-f1-2026",
-        name: "Qatar Grand Prix 2026"
-      },
-      {
-        slug: "qatar-grand-prix-2027-f1-2027",
-        name: "Qatar Grand Prix 2027"
       }
     ]
   },

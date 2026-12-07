@@ -1,0 +1,125 @@
+{
+  "slug": "jeddah-corniche-circuit",
+  "sources": [
+    "https://jeddahcircuit.com/en/plan-your-visit",
+    "https://www.visitsaudi.com/en/jeddah",
+    "https://www.formula1.com/en/racing/2027",
+    "https://www.formula1.com/en/racing/2027/saudi-arabia",
+    "https://ticketing.formula1.com/saudi-arabia/",
+    "https://www.prnewswire.com/news-releases/jeddah-historic-district-launches-first-three-heritage-hotels-with-unesco-world-heritage-status-302091799.html"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "King Abdulaziz International",
+        "code": "JED",
+        "distance": "about 19 km",
+        "note": "around 30 minutes by road. Take a car, taxi or ride-hailing car.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road and parking",
+      "Car, taxi or coach"
+    ],
+    "stayAreas": [
+      {
+        "name": "Al-Balad (historic Jeddah)",
+        "summary": "The historic old town, which has a few boutique heritage hotels. Check availability early, as rooms are few."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Jeddah Corniche Circuit runs along the North Corniche on Jeddah's Red Sea waterfront. It hosts the F1 Saudi Arabian Grand Prix, Round 2 of the 2027 season, on 19–21 March 2027. Session times haven't been confirmed yet. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "items": [
+            {
+              "label": "King Abdulaziz International (JED)",
+              "text": "about 19 km from the circuit, around 30 minutes by road. Take a car, taxi or ride-hailing car."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road-and-parking",
+          "title": "By road and parking",
+          "intro": "You can reach the circuit by private car, taxi or ride-hailing, or on an organised coach. There are several types of parking on site.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "car-taxi-or-coach",
+          "title": "Car, taxi or coach",
+          "intro": "The circuit lists private car, taxi, ride-hailing and organised coaches as the ways to get there, so plan your trip around one of those.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Check your parking type before you set off, as the circuit has several."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "al-balad-historic-jeddah",
+          "title": "Al-Balad (historic Jeddah)",
+          "body": "The historic old town, which has a few boutique heritage hotels. Check availability early, as rooms are few."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at jeddah-corniche-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "jeddah-corniche-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at jeddah-corniche-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near jeddah-corniche-circuit",
+      "src": null
+    }
+  ],
+  "packagesHref": "/packages#saudi-arabian-grand-prix"
+}

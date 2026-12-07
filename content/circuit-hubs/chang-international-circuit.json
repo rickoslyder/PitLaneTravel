@@ -1,0 +1,138 @@
+{
+  "slug": "chang-international-circuit",
+  "sources": [
+    "https://www.motogp.com/en/news/2026/02/10/destination-guide-for-thailand-grand-prix/873292"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Buriram Airport",
+        "code": "BFV",
+        "distance": null,
+        "note": "Take a taxi or a hotel transfer. Flights arrive from Bangkok Don Mueang.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Bangkok Don Mueang International",
+        "code": "DMK",
+        "distance": null,
+        "note": "take a domestic flight to Buriram. By road it's about 400 km to Buriram town.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Bangkok Suvarnabhumi",
+        "code": "BKK",
+        "distance": null,
+        "note": "Hire a car or take a coach.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road from Bangkok"
+    ],
+    "stayAreas": [
+      {
+        "name": "Buriram town",
+        "summary": "The closest base. Hotels fill up with teams and fans, so book early. In 2026, local hotels cost roughly 200 to 800 baht a night, tourist hotels around 1,000 baht, and upscale hotels from 4,000 baht."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Chang International Circuit is just outside Buriram town in north-east Thailand. It hosts the MotoGP Grand Prix of Thailand, provisionally on 5–7 March 2027. No official race-weekend shuttle or parking plan has been published. Checked 29 November 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "items": [
+            {
+              "label": "Buriram Airport (BFV)",
+              "text": "Take a taxi or a hotel transfer. Flights arrive from Bangkok Don Mueang."
+            },
+            {
+              "label": "Bangkok Don Mueang International (DMK)",
+              "text": "take a domestic flight to Buriram. By road it's about 400 km to Buriram town."
+            },
+            {
+              "label": "Bangkok Suvarnabhumi (BKK)",
+              "text": "Hire a car or take a coach."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road-from-bangkok",
+          "title": "By road from Bangkok",
+          "intro": "Buriram town is about 400 km north-east of Bangkok, around five hours by car.",
+          "items": null,
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": "No official shuttle or parking details have been published for race weekend. Plan on a taxi or a hotel transfer from Buriram town.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Ask your hotel about transfers to the circuit when you book."
+            },
+            {
+              "text": "If you're flying from Bangkok, book the domestic flight early."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "buriram-town",
+          "title": "Buriram town",
+          "body": "The closest base. Hotels fill up with teams and fans, so book early. In 2026, local hotels cost roughly 200 to 800 baht a night, tourist hotels around 1,000 baht, and upscale hotels from 4,000 baht."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at chang-international-circuit",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "chang-international-circuit",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at chang-international-circuit",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near chang-international-circuit",
+      "src": null
+    }
+  ]
+}

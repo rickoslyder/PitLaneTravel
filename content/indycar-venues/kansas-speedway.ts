@@ -1,0 +1,779 @@
+import { factText, paragraphsOf, priceRange, travelMode } from "./template-data"
+import type {
+  IndyCarCircuitGuide,
+  IndyCarFanTip,
+  IndyCarLink,
+  IndyCarRacePage,
+  IndyCarSourceLink,
+  IndyCarTemplate,
+  IndyCarVenue
+} from "./types"
+
+/**
+ * Kansas Speedway: the 2027 IndyCar at Kansas race page, then the circuit's
+ * IndyCar guide. Prices and what is on sale are as of December 7, 2026, and
+ * the schedule is provisional.
+ */
+
+const CHECKED_ON = "2026-12-07"
+
+const SPEEDWAY = "https://www.kansasspeedway.com/"
+const SPRING_WEEKEND = "https://www.kansasspeedway.com/events/nos-spring/"
+const PARKING =
+  "https://www.kansasspeedway.com/accordions/parking-directions-rideshare/"
+const FAQS = "https://www.kansasspeedway.com/faqs/"
+const MAPS = "https://www.kansasspeedway.com/maps/"
+const TRACK_HISTORY = "https://www.kansasspeedway.com/track-history/"
+const INDYCAR_KANSAS_2027 =
+  "https://www.indycar.com/news/2026/11/11-24-kansas-2027"
+const NASCAR_WEEKEND =
+  "https://www.nascar.com/news-media/2026/11/24/kansas-speedway-2027-indycar-nascar-weekend-schedule/"
+const HONDA_2010_REPORT =
+  "https://hondanews.com/en-US/releases/release-34edea4c57a7a902a0337f004c34ba1d-road-runner-turbo-indy-300-race-report"
+
+const source = (text: string, url: string): IndyCarSourceLink => ({
+  text,
+  url,
+  checkedOn: CHECKED_ON
+})
+const link = (text: string, url: string): IndyCarLink => ({ text, url })
+const cells = (row: string) => row.split(" | ")
+const tip = (
+  lead: string,
+  text: string,
+  sourceLabel: string,
+  sourceUrl: string
+): IndyCarFanTip => ({ lead, text, sourceLabel, sourceUrl, dated: CHECKED_ON })
+
+/** The race title as the race page shows it. Open: no official race name yet. */
+export const KANSAS_2027_DISPLAY_TITLE = "IndyCar at Kansas 2027"
+
+/** Open: the FanWalk line, which follows the spring weekend listing. */
+export const KANSAS_FANWALK_TEXT =
+  "from US$15 (current listing on the spring weekend page). It is only valid with grandstand admission, and only on days that are not NASCAR Cup Series race days. Saturday, May 8 is one of those days."
+
+/** Open: the premium parking line. */
+export const KANSAS_PREMIUM_PARKING_TEXT = "from US$35 (current listing on the FAQ)."
+
+const RACE_PAGE: IndyCarRacePage = {
+  title: KANSAS_2027_DISPLAY_TITLE,
+  statusText:
+    "IndyCar returns to Kansas Speedway on Saturday, May 8, 2027. Session times and grandstand prices are not published yet.",
+  summary: {
+    key: "summary",
+    title: "Summary",
+    blocks: [
+      {
+        paragraphs: [
+          "IndyCar races at Kansas Speedway on Saturday, May 8, 2027. It is round 6 of 18 on the 2027 calendar and the first IndyCar race at the speedway since 2010.",
+          "The race shares a weekend with NASCAR. Saturday, May 8 also has a NASCAR Truck Series race. The race is on FOX.",
+          "The race slots in between Long Beach (April 18) and the Indianapolis road course (May 15). To make room for Kansas, the Indy 500 Open Test moved to Thursday and Friday, April 29–30, 2027."
+        ]
+      }
+    ]
+  },
+  atAGlance: {
+    rows: [
+      {
+        label: "Race",
+        text: "IndyCar at Kansas Speedway. Round 6 of 18.",
+        wide: true,
+        sourceUrl: INDYCAR_KANSAS_2027
+      },
+      {
+        label: "Venue",
+        text: "Kansas Speedway, Kansas City, Kansas",
+        wide: true,
+        sourceUrl: SPEEDWAY
+      },
+      {
+        label: "Race weekend",
+        text: "Friday, May 7 to Sunday, May 9, 2027 (a joint weekend with NASCAR)",
+        wide: true,
+        sourceUrl: NASCAR_WEEKEND
+      },
+      {
+        label: "IndyCar race day",
+        text: "Saturday, May 8, 2027",
+        sourceUrl: INDYCAR_KANSAS_2027
+      },
+      {
+        label: "Race start",
+        text: "Not listed yet. Session and start times haven't been announced.",
+        wide: true,
+        sourceUrl: NASCAR_WEEKEND
+      },
+      { label: "Distance", text: "Not announced yet" },
+      { label: "On TV", text: "FOX", sourceUrl: INDYCAR_KANSAS_2027 },
+      {
+        label: "Track",
+        text: "2.4 km (1.5-mile) tri-oval",
+        sourceUrl: TRACK_HISTORY
+      },
+      {
+        label: "Tickets",
+        text: "Grandstand prices: Not listed yet",
+        wide: true,
+        sourceUrl: SPEEDWAY
+      },
+      {
+        label: "Parking",
+        text: "Free general parking (the FAQ says it is always free). Premium parking from US$35 (current listing).",
+        wide: true,
+        sourceUrl: FAQS
+      },
+      {
+        label: "Last IndyCar race here",
+        text: "May 1, 2010",
+        sourceUrl: HONDA_2010_REPORT
+      }
+    ],
+    note: [
+      link("Find tickets", SPEEDWAY),
+      " on the speedway's official site (opens in a new tab)."
+    ]
+  },
+  schedule: {
+    key: "schedule",
+    title: "Race weekend schedule",
+    sourceUrl: NASCAR_WEEKEND,
+    blocks: [
+      {
+        paragraphs: [
+          'Session and start times aren\'t announced. NASCAR says tune-in times will follow "in the coming weeks".'
+        ]
+      },
+      {
+        days: [
+          {
+            date: "2027-05-07",
+            dateText: "Friday, May 7",
+            items: [{ text: "ARCA race" }]
+          },
+          {
+            date: "2027-05-08",
+            dateText: "Saturday, May 8",
+            items: [{ text: "IndyCar race and a NASCAR Truck Series race" }]
+          },
+          {
+            date: "2027-05-09",
+            dateText: "Sunday, May 9",
+            items: [{ text: "NASCAR Cup Series race (the AdventHealth 400)" }]
+          }
+        ]
+      },
+      {
+        paragraphs: [
+          "Gate times, practice, qualifying and the IndyCar start time: Not listed yet."
+        ]
+      }
+    ]
+  },
+  tickets: {
+    key: "tickets",
+    title: "Tickets",
+    sourceUrl: SPEEDWAY,
+    blocks: [
+      {
+        paragraphs: [
+          "Buy from the official seller, Kansas Speedway, through its own site. Tickets are on sale, but the speedway's pages don't list a price for the May 8 grandstand seats yet."
+        ]
+      },
+      { paragraphs: [{ lead: "Grandstand tickets:", text: "Not listed yet." }] },
+      {
+        paragraphs: [
+          "Add-ons and parking from the speedway's general FAQ and its spring weekend page (the page that lists IndyCar on Saturday, May 8):"
+        ]
+      },
+      {
+        list: {
+          items: [
+            { lead: "FanWalk:", text: KANSAS_FANWALK_TEXT },
+            { lead: "Premium parking:", text: KANSAS_PREMIUM_PARKING_TEXT },
+            { lead: "General parking:", text: "free. The FAQ says it is always free." },
+            {
+              lead: "GOVX discount:",
+              text: "15% (current listing on the spring weekend page)."
+            }
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          {
+            lead: "Children:",
+            text: "The FAQ says children aged 12 and under are free with an accompanying adult for the NASCAR Truck Series and the NASCAR O'Reilly Auto Parts Series. It doesn't say whether that covers IndyCar day. Not listed yet."
+          }
+        ]
+      }
+    ]
+  },
+  whereToSit: {
+    key: "where-to-sit",
+    title: "Where to sit",
+    sourceUrl: MAPS,
+    blocks: [
+      { paragraphs: ["Grandstands run along the frontstretch."] },
+      {
+        list: {
+          items: [
+            { lead: "Lower grandstands:", text: "sections 101–160." },
+            { lead: "Upper grandstands:", text: "sections 200–254." },
+            { lead: "Seats:", text: "every grandstand seat has a back." },
+            { lead: "Gates:", text: "A (east), B (centre) and C (west)." }
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          "Not listed yet: price and view for each section, and which sections the IndyCar ticket covers."
+        ]
+      }
+    ]
+  },
+  whatToBring: {
+    key: "what-to-bring",
+    title: "What to bring",
+    sourceUrl: FAQS,
+    blocks: [
+      { paragraphs: ["From the speedway's FAQ (an all-event page):"] },
+      {
+        list: {
+          items: [
+            {
+              lead: "Bags:",
+              text: "up to 46 × 46 × 36 cm (18 × 18 × 14 inches). Two per person."
+            },
+            {
+              lead: "Cooler:",
+              text: "one soft-sided cooler per person, up to 36 × 36 × 36 cm (14 × 14 × 14 inches)."
+            },
+            {
+              lead: "Food and drink:",
+              text: "allowed. Alcohol is allowed in your cooler. No glass."
+            },
+            { lead: "Seat cushions:", text: "allowed, without metal." },
+            {
+              lead: "Umbrellas:",
+              text: "allowed, but not open in the grandstands."
+            },
+            {
+              lead: "Not allowed:",
+              text: "hard coolers, collapsible chairs, tripods and drones."
+            },
+            {
+              lead: "Payment:",
+              text: "the speedway is cashless. Cash is not accepted."
+            }
+          ]
+        }
+      },
+      { paragraphs: ["Mobile tickets and guest Wi-Fi: Not listed yet."] }
+    ]
+  },
+  raceDayTips: {
+    key: "race-day-tips",
+    title: "Race-day tips",
+    blocks: [
+      {
+        paragraphs: ["From the speedway's FAQ and its parking and directions page:"]
+      },
+      {
+        tips: [
+          tip(
+            "Parking is on grass lots.",
+            "General parking is free and first come, first served. How early to arrive: Not listed yet.",
+            "Kansas Speedway FAQ",
+            FAQS
+          ),
+          tip(
+            "Need help?",
+            "Text KSFAN, then your location and the issue, to 69050.",
+            "Kansas Speedway FAQ",
+            FAQS
+          ),
+          tip(
+            "Rideshare:",
+            "use the Transportation Plaza near Gate C.",
+            "Kansas Speedway parking, directions and rideshare",
+            PARKING
+          )
+        ]
+      }
+    ]
+  },
+  fansSay: {
+    key: "fans-say",
+    title: "What fans say: IndyCar at Kansas",
+    intro:
+      "We're still collecting fan reports for this race. Until then, the tips above come from the speedway's own pages.",
+    cards: []
+  },
+  lastRace: {
+    key: "last-race",
+    title: "Last year's race: 2026",
+    sourceUrl: HONDA_2010_REPORT,
+    blocks: [
+      {
+        paragraphs: [
+          "IndyCar did not race at Kansas in 2026. The last IndyCar race here was on Saturday, May 1, 2010: the Road Runner Turbo Indy 300, 200 laps."
+        ]
+      },
+      {
+        table: {
+          columns: ["2010 result", "Driver"],
+          rows: [
+            [
+              "1",
+              "Scott Dixon. He led 167 laps and averaged 265.1 km/h (164.741 mph)."
+            ],
+            ["2", "Dario Franchitti"],
+            ["3", "Tony Kanaan"],
+            ["4", "Helio Castroneves"],
+            ["5", "Ryan Hunter-Reay"]
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          "Kansas hosted two of the 10 closest finishes in IndyCar history: Buddy Rice by 0.0051 seconds in 2004, and Tony Kanaan by 0.012 seconds in 2005.",
+          "On November 20, 2026, IndyCar ran an aero test at Kansas. Pato O'Ward and Will Power did 257 combined laps, the first IndyCar laps at the speedway since 2010."
+        ]
+      }
+    ]
+  },
+  faq: [
+    {
+      question: "When is the IndyCar race at Kansas?",
+      answer:
+        "Saturday, May 8, 2027. The race weekend is May 7–9, 2027, shared with NASCAR."
+    },
+    {
+      question: "What time does the race start?",
+      answer: "Not listed yet. The start time hasn't been announced."
+    },
+    {
+      question: "How much are tickets?",
+      answer:
+        "Not listed yet. The speedway hasn't published grandstand prices for May 8."
+    },
+    {
+      question: "Is parking free?",
+      answer:
+        "Yes. The FAQ says general parking is always free. Premium parking is from US$35 (current listing)."
+    },
+    {
+      question: "Can I bring a cooler?",
+      answer:
+        "Yes. One soft-sided cooler per person, up to 36 × 36 × 36 cm (14 × 14 × 14 inches). Alcohol is allowed in it. No glass."
+    },
+    {
+      question: "Can I bring a chair?",
+      answer: "Collapsible chairs aren't allowed. Seat cushions without metal are."
+    },
+    {
+      question: "When did IndyCar last race at Kansas?",
+      answer: "On May 1, 2010. Scott Dixon won."
+    },
+    {
+      question: "Which TV channel shows the race?",
+      answer: "FOX."
+    }
+  ],
+  sources: {
+    intro: "Official pages, checked December 7, 2026.",
+    items: [
+      {
+        publisher: "IndyCar",
+        text: [
+          source(
+            "Kansas returns to the IndyCar calendar for 2027, November 24, 2026",
+            INDYCAR_KANSAS_2027
+          )
+        ]
+      },
+      {
+        publisher: "NASCAR",
+        text: [
+          source(
+            "Kansas Speedway 2027 IndyCar and NASCAR weekend schedule, November 24, 2026",
+            NASCAR_WEEKEND
+          )
+        ]
+      },
+      {
+        publisher: "Kansas Speedway",
+        text: [
+          source("official site", SPEEDWAY),
+          ", ",
+          source("spring race weekend page", SPRING_WEEKEND),
+          ", ",
+          source("parking, directions and rideshare", PARKING),
+          ", ",
+          source("FAQ", FAQS),
+          " and ",
+          source("maps", MAPS)
+        ]
+      },
+      {
+        publisher: "Honda",
+        text: [
+          source(
+            "Road Runner Turbo Indy 300 race report, May 1, 2010",
+            HONDA_2010_REPORT
+          )
+        ]
+      }
+    ]
+  }
+}
+
+const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
+  atAGlance: {
+    rows: [
+      { label: "Circuit", text: "Kansas Speedway" },
+      {
+        label: "Where",
+        text: "400 Speedway Blvd, Kansas City, Kansas 66111",
+        wide: true,
+        sourceUrl: PARKING
+      },
+      {
+        label: "Layout",
+        text: "2.4 km (1.5-mile) tri-oval",
+        sourceUrl: TRACK_HISTORY
+      },
+      {
+        label: "Banking",
+        text: "17–20 degrees in the turns",
+        sourceUrl: TRACK_HISTORY
+      },
+      {
+        label: "Size",
+        text: "Over 1,200 acres (about 490 hectares)",
+        sourceUrl: TRACK_HISTORY
+      },
+      {
+        label: "Race in 2027",
+        text: "IndyCar at Kansas, Saturday, May 8",
+        wide: true,
+        sourceUrl: INDYCAR_KANSAS_2027
+      },
+      {
+        label: "Gates",
+        text: "A (east), B (centre) and C (west)",
+        sourceUrl: MAPS
+      },
+      { label: "Nearest airport", text: "Not listed yet" }
+    ]
+  },
+  trackFacts: {
+    key: "track-facts",
+    title: "Track facts",
+    sourceUrl: TRACK_HISTORY,
+    blocks: [
+      {
+        list: {
+          items: [
+            { lead: "Layout:", text: "a 2.4 km (1.5-mile) tri-oval." },
+            {
+              lead: "Banking:",
+              text: "17–20 degrees in the turns, 9–11 degrees on the frontstretch and 5 degrees on the backstretch."
+            },
+            { lead: "Size:", text: "over 1,200 acres (about 490 hectares)." },
+            {
+              lead: "Grandstands:",
+              text: "lower sections 101–160 and upper sections 200–254, along the frontstretch."
+            },
+            { lead: "Seats:", text: "every grandstand seat has a back." },
+            { lead: "Race distance:", text: "Not announced yet." },
+            { lead: "Capacity:", text: "Not listed yet." },
+            {
+              lead: "Last IndyCar race here:",
+              text: "May 1, 2010. Scott Dixon won."
+            },
+            {
+              lead: "Track map:",
+              text: [link("speedway maps", MAPS), " (opens in a new tab)."]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  gettingThere: {
+    key: "getting-there",
+    title: "Getting there",
+    sourceUrl: PARKING,
+    blocks: [
+      { paragraphs: ["Address: 400 Speedway Blvd, Kansas City, Kansas 66111."] },
+      {
+        list: {
+          title: "Driving and parking",
+          items: [
+            { lead: "From I-70:", text: "take exit 410 (110th Street)." },
+            {
+              lead: "Other approaches:",
+              text: "State Avenue, and I-435 and Parallel Parkway."
+            },
+            {
+              lead: "Parking:",
+              text: "free grass lots, first come, first served. How early to arrive: Not listed yet."
+            }
+          ]
+        }
+      },
+      {
+        list: {
+          items: [
+            {
+              lead: "Rideshare:",
+              text: "the Transportation Plaza near Gate C."
+            },
+            {
+              lead: "Airport:",
+              text: "Not listed yet. We haven't confirmed an official distance."
+            },
+            { lead: "Train or bus:", text: "Not listed yet." }
+          ]
+        }
+      }
+    ]
+  },
+  gettingAround: {
+    key: "getting-around",
+    title: "Getting around on race weekend",
+    sourceUrl: FAQS,
+    blocks: [
+      {
+        paragraphs: [
+          "Gate A is on the east side, Gate B in the centre and Gate C on the west.",
+          "General parking is free. The FAQ says it is always free. Premium parking is from US$35 (current listing)."
+        ]
+      },
+      {
+        list: {
+          title: "Rideshare",
+          items: [
+            "Rideshare drop-off and pick-up is at the Transportation Plaza near Gate C."
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          "The speedway is cashless.",
+          "Shuttles and an IndyCar-day traffic plan: Not listed yet."
+        ]
+      }
+    ]
+  },
+  whereToStay: {
+    key: "where-to-stay",
+    title: "Where to stay",
+    blocks: [
+      {
+        paragraphs: [
+          "Not listed yet. The speedway hasn't published an official place-to-stay list, and we haven't confirmed which areas are closest."
+        ]
+      }
+    ]
+  },
+  whereToSit: {
+    key: "where-to-sit",
+    title: "Where to sit",
+    blocks: [
+      { paragraphs: ["Seats and prices are on the race page above."] }
+    ]
+  },
+  faq: [
+    {
+      question: "Where is Kansas Speedway?",
+      answer: "At 400 Speedway Blvd, Kansas City, Kansas 66111."
+    },
+    {
+      question: "Which highway exit do I take?",
+      answer:
+        "I-70 exit 410 (110th Street). State Avenue and I-435 with Parallel Parkway also lead to the speedway."
+    },
+    {
+      question: "Is parking free?",
+      answer:
+        "Yes. The FAQ says general parking is always free. It is on grass lots, first come, first served. Premium parking is from US$35 (current listing)."
+    },
+    { question: "How early should I arrive?", answer: "Not listed yet." },
+    {
+      question: "Where do rideshares stop?",
+      answer: "At the Transportation Plaza near Gate C."
+    },
+    {
+      question: "How big is the track?",
+      answer: "A 2.4 km (1.5-mile) tri-oval."
+    },
+    { question: "Is there a lap record?", answer: "Not listed yet." }
+  ],
+  sources: {
+    intro: "Official pages, checked December 7, 2026.",
+    items: [
+      {
+        publisher: "Kansas Speedway",
+        text: [
+          source("parking, directions and rideshare", PARKING),
+          ", ",
+          source("FAQ", FAQS),
+          ", ",
+          source("maps", MAPS),
+          " and ",
+          source("track history", TRACK_HISTORY)
+        ]
+      },
+      {
+        publisher: "IndyCar",
+        text: [
+          source(
+            "Kansas returns to the IndyCar calendar for 2027, November 24, 2026",
+            INDYCAR_KANSAS_2027
+          )
+        ]
+      },
+      {
+        publisher: "Honda",
+        text: [
+          source(
+            "Road Runner Turbo Indy 300 race report, May 1, 2010",
+            HONDA_2010_REPORT
+          )
+        ]
+      }
+    ]
+  }
+}
+
+const START_TIME = {
+  text: factText(RACE_PAGE.atAGlance, "Race start"),
+  provisional: true
+}
+
+const TEMPLATE: IndyCarTemplate = {
+  race: {
+    currency: "USD",
+    laps: null,
+    distanceKm: null,
+    startTime: START_TIME,
+    scheduleProvisional: true,
+    lowestPrice: { amount: null, currency: "USD", blankReason: "checkout_only" }
+  },
+  heroDateText: "May 7–9, 2027",
+  placeText: "Kansas City, Kansas, USA",
+  tiles: [
+    {
+      icon: "calendar",
+      label: "Race day",
+      value: factText(RACE_PAGE.atAGlance, "IndyCar race day"),
+      meta: START_TIME.text,
+      state: "warn"
+    },
+    {
+      icon: "calendar",
+      label: "Race weekend",
+      value: "May 7–9, 2027",
+      meta: "A joint weekend with NASCAR"
+    },
+    {
+      icon: "gauge",
+      label: "Track",
+      value: factText(RACE_PAGE.atAGlance, "Track"),
+      meta: factText(CIRCUIT_GUIDE.atAGlance, "Banking")
+    },
+    {
+      icon: "flag",
+      label: "Distance",
+      value: factText(RACE_PAGE.atAGlance, "Distance"),
+      state: "pending"
+    },
+    {
+      icon: "ticket",
+      label: "Tickets",
+      value: factText(RACE_PAGE.atAGlance, "Tickets"),
+      state: "pending"
+    },
+    {
+      icon: "parking",
+      label: "Parking",
+      value: "Free general parking",
+      meta: "The FAQ says it is always free. Premium parking from US$35 (current listing)."
+    },
+    {
+      icon: "flag",
+      label: "Last IndyCar race here",
+      value: factText(RACE_PAGE.atAGlance, "Last IndyCar race here")
+    },
+    { icon: "flag", label: "On TV", value: factText(RACE_PAGE.atAGlance, "On TV") }
+  ],
+  tileRowLabels: [
+    "IndyCar race day",
+    "Race weekend",
+    "Track",
+    "Distance",
+    "Tickets",
+    "Parking",
+    "Last IndyCar race here",
+    "On TV",
+    "Race start"
+  ],
+  trackCaption: factText(RACE_PAGE.atAGlance, "Track"),
+  priceCards: [
+    {
+      title: "FanWalk",
+      price: priceRange(KANSAS_FANWALK_TEXT).low,
+      from: true,
+      summary:
+        "Only valid with grandstand admission, and only on days that are not NASCAR Cup Series race days.",
+      includes: [
+        { included: true, text: "Saturday, May 8 is one of those days." }
+      ],
+      foot: "Current listing on the spring weekend page."
+    },
+    {
+      title: "Premium parking",
+      price: priceRange(KANSAS_PREMIUM_PARKING_TEXT).low,
+      from: true,
+      summary: "General parking is free. The FAQ says it is always free.",
+      includes: [],
+      foot: "Current listing on the FAQ."
+    }
+  ],
+  sellerCta: "Buy from the speedway",
+  seating: null,
+  mapKey: [
+    {
+      title: "Transportation Plaza",
+      text: "Rideshare drop-off and pick-up, near Gate C."
+    },
+    { title: "Gates", text: "A (east), B (centre) and C (west)." },
+    { title: "Parking", text: "Free grass lots, first come, first served." }
+  ],
+  airports: [],
+  stayAreas: [],
+  travelModes: [
+    travelMode(CIRCUIT_GUIDE.gettingThere, "car", "Driving and parking"),
+    travelMode(CIRCUIT_GUIDE.gettingAround, "rideshare", "Rideshare")
+  ],
+  travelNotes: [
+    ...paragraphsOf(CIRCUIT_GUIDE.gettingAround),
+    ...paragraphsOf(CIRCUIT_GUIDE.whereToStay),
+    ...paragraphsOf(CIRCUIT_GUIDE.gettingThere).slice(1)
+  ]
+}
+
+export const KANSAS_SPEEDWAY: IndyCarVenue = {
+  slug: "kansas-speedway",
+  name: "Kansas Speedway",
+  status: "built",
+  eventName: KANSAS_2027_DISPLAY_TITLE,
+  weekend: { start: "2027-05-07", end: "2027-05-09" },
+  raceDays: ["2027-05-08"],
+  racePage: RACE_PAGE,
+  circuitGuide: CIRCUIT_GUIDE,
+  template: TEMPLATE,
+  photos: []
+}

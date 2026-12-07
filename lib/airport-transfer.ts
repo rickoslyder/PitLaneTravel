@@ -16,8 +16,8 @@ export function displayTransferTime(
 
 /**
  * Airport rows whose distance is measured from the map rather than an official
- * figure. These render as "about N km (M mi)"; every other row keeps a bare
- * "N km (M mi)".
+ * figure. These render as "about N km (M miles)"; every other row keeps a bare
+ * "N km (M miles)".
  */
 const APPROXIMATE_DISTANCE_IDS = new Set<string>([
   "5a181421-d911-4ace-9d49-da3ad4b78bc6",
@@ -309,7 +309,7 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       longitude: -6.0662865,
       distanceKm: 18,
       transferTime: null,
-      transferMode: "By road via the A-382",
+      transferMode: "By taxi or car",
       sourceUrl: JEREZ_SOURCE
     },
     {
@@ -319,7 +319,7 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       longitude: -5.90022,
       distanceKm: 95,
       transferTime: null,
-      transferMode: "By road via the A4 and A-382",
+      transferMode: "Hire a car and take the AP-4",
       sourceUrl: JEREZ_SOURCE
     }
   ],
@@ -384,6 +384,28 @@ export function displayAirportTransferTime(
   return displayTransferTime(meta?.transferTime ?? null)
 }
 
+/**
+ * Re-measured road distances that replace a stored airport figure, so every
+ * block of a page quotes the same number. The stored row is not changed.
+ */
+const CHECKED_AIRPORT_DISTANCE_KM: Record<string, Record<string, number>> = {
+  "Circuit de Barcelona-Catalunya": { BCN: 44.9 }
+}
+
+export function withCheckedAirportDistance<
+  T extends {
+    airportCode?: string | null
+    distanceFromCircuit?: string | null
+  }
+>(circuitName: string | null | undefined, airport: T): T {
+  const checked = circuitName
+    ? CHECKED_AIRPORT_DISTANCE_KM[circuitName]?.[airport.airportCode ?? ""]
+    : undefined
+  return checked === undefined
+    ? airport
+    : { ...airport, distanceFromCircuit: String(checked) }
+}
+
 interface CircuitLike {
   id: string
   name: string
@@ -398,7 +420,11 @@ export function airportsForCircuit(
   const dbAirports = (circuit.locations ?? []).filter(
     location => location.type === "airport"
   )
-  if (dbAirports.length > 0) return dbAirports
+  if (dbAirports.length > 0) {
+    return dbAirports.map(airport =>
+      withCheckedAirportDistance(circuit.name, airport)
+    )
+  }
 
   const curated = OFFICIAL_CIRCUIT_AIRPORTS[circuit.name]
   if (!curated) return []

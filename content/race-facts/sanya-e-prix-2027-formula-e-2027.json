@@ -1,0 +1,26 @@
+{
+  "race_slug": "sanya-e-prix-2027-formula-e-2027",
+  "series": "Formula E",
+  "season": "2027 (Season 13)",
+  "round": 5,
+  "circuit_slug": "sanya-street-circuit-haitang-bay-circuit",
+  "weekend_start": "2027-04-03",
+  "weekend_end": "2027-04-03",
+  "sessions": [],
+  "results": {
+    "status": "n/a",
+    "note": "Future race; no results yet.",
+    "podium": [],
+    "pole": null,
+    "fastest_lap": null,
+    "classification_url": null,
+    "source_url": "https://www.fiaformulae.com/en/calendar"
+  },
+  "circuit": {
+    "length_km": 2.52,
+    "laps": null,
+    "lap_record": null,
+    "source_url": "https://www.fia.com/news/abb-fia-formula-e-world-championship-returns-sanya-opening-round-asian-triple-header",
+    "note": "Length is from the 2025-26 event; the 2027 layout may change (new GEN4 car era)."
+  }
+}
