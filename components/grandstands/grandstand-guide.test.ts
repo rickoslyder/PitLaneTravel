@@ -62,7 +62,11 @@ describe("GrandstandGuide order", () => {
   })
 
   it("leaves the map slot empty when there is no map of either kind", () => {
-    const html = render({ trackMapUrl: "  " })
+    const html = render({
+      circuitName: "Example Circuit",
+      circuitSlug: "example-circuit",
+      trackMapUrl: "  "
+    })
 
     expect(html).not.toContain("data-circuit-seating-map")
     expect(html).not.toContain("No circuit map")
@@ -73,5 +77,15 @@ describe("GrandstandGuide order", () => {
     const html = render({ trackMapUrl: "https://example.com/track.png" })
 
     expect(html).toContain('data-circuit-map="circuit"')
+  })
+
+  it("draws the licensed outline, with its credit, when one exists", () => {
+    for (const trackMapUrl of [null, "https://example.com/track.png"]) {
+      const html = render({ trackMapUrl })
+
+      expect(html).toContain('src="/images/track-maps/madring.svg"')
+      expect(html).toContain("data-track-map-credit")
+      expect(html).not.toContain("track.png")
+    }
   })
 })

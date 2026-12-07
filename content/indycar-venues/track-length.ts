@@ -1,11 +1,10 @@
-import { KM_PER_MILE } from "@/lib/format-distance"
+import { KM_PER_MILE, withMiles } from "@/lib/format-distance"
 
 /**
  * A track length that IndyCar publishes in miles, in the site's distance
- * format: kilometres first, miles in brackets, "miles" spelled out. A
- * published length is exact, so neither figure is rounded.
+ * format: kilometres first to three decimals, then miles in brackets as
+ * lib/format-distance rounds them.
  */
 export function publishedTrackLength(miles: number): string {
-  const km = miles * KM_PER_MILE
-  return `${km.toFixed(3)} km (${miles.toFixed(3)} miles)`
+  return withMiles(`${(miles * KM_PER_MILE).toFixed(3)} km`)
 }

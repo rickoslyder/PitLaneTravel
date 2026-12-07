@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Phoenix Raceway</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1146.4 887.2L980.0 973.9L858.2 992.0L473.5 880.1L315.4 732.3L298.6 512.4L361.8 420.3L470.0 356.3L1246.1 88.0L1418.4 97.7L1541.9 177.8L1611.0 270.6L1621.4 513.6L1478.9 697.2L1146.4 887.2L1169.5 836.5Z" stroke-width="20"/>
+  
+</svg>

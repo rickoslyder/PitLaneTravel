@@ -357,7 +357,7 @@ describe("IndyCar photographs", () => {
         "Photo: Dillan Payne, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: Finetooth, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
         "Photo: GRALISTAIR, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
-        "Photo: Government of Catalonia, 31 August 2023, via Wikimedia Commons",
+        "Photo: Government of Catalonia, Generalitat de Catalunya legal notice, August 31, 2023, via Wikimedia Commons",
         "Photo: John O'Neill, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
         "Photo: Jota Bemba Stratos, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: Lectrician2, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
