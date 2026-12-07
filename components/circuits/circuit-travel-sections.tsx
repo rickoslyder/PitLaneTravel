@@ -182,6 +182,20 @@ function LeavingBlock({ slot }: { slot: FanTipSlot }) {
   )
 }
 
+function ScopeLabel({ travel }: { travel: CircuitTravelContent }) {
+  const scope = travel.scope
+  if (!scope) return null
+  return (
+    <p className="max-w-[70ch] text-sm" data-travel-scope="">
+      <span className="font-semibold">{scope.label}.</span> {scope.note}{" "}
+      <Link href={scope.href} className={LINK}>
+        {scope.hrefLabel}
+      </Link>
+      .
+    </p>
+  )
+}
+
 export function CircuitTravelFactCards({
   travel
 }: {
@@ -191,7 +205,7 @@ export function CircuitTravelFactCards({
   const hasStay = travel.keyFacts.stayAreas.length > 0
   const hasAirports = travel.keyFacts.nearestAirports.length > 0
   if (!hasAirports && !hasTransit && !hasStay) return null
-  return (
+  const cards = (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <AirportFacts travel={travel} />
       {hasTransit ? (
@@ -215,6 +229,13 @@ export function CircuitTravelFactCards({
           </ul>
         </FactCard>
       ) : null}
+    </div>
+  )
+  if (!travel.scope) return cards
+  return (
+    <div className="space-y-3">
+      <ScopeLabel travel={travel} />
+      {cards}
     </div>
   )
 }
@@ -256,6 +277,7 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
               : []
         return (
           <SectionFrame key={section.id} id={id} aliases={aliases}>
+            <ScopeLabel travel={travel} />
             {section.id === "getting-there" ? (
               <SectionImage
                 slot={slot("getting-there") ?? slot("overview")}
@@ -293,7 +315,11 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
               {section.cards
                 .filter(card => card.kind !== "airports")
                 .map(card => (
-                  <TravelCard key={card.id} card={card} />
+                  <TravelCard
+                    key={card.id}
+                    card={card}
+                    scope={travel.scope?.label}
+                  />
                 ))}
             </div>
             {id === "where-to-stay" && travel.packagesHref ? (

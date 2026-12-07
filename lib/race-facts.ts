@@ -80,6 +80,8 @@ export type RaceFacts = {
   weekend_start?: string | null
   weekend_end?: string | null
   sessions: RaceFactsSession[]
+  /** Said instead of "Session times are listed below" for a partial list. */
+  sessions_note?: string | null
   results: RaceFactsResults
   circuit: RaceFactsCircuit
 }

@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { z } from "zod"
+import { parseCardTable } from "@/lib/circuit-card-table"
 import { withMiles } from "@/lib/format-distance"
 
 export const CIRCUIT_TRAVEL_CONTENT_DIR = path.join(
@@ -46,7 +47,13 @@ const cardSchema = z.object({
   intro: z.string().min(1).nullable().optional(),
   items: z.array(cardItemSchema).nullable().optional(),
   body: z.string().min(1).nullable().optional(),
-  kind: z.enum(["airports"]).optional()
+  kind: z.enum(["airports"]).optional(),
+  table: z
+    .object({
+      columns: z.array(z.string()).min(1),
+      rows: z.array(z.array(z.string()))
+    })
+    .optional()
 })
 
 const noticeSchema = z.object({
@@ -62,6 +69,14 @@ const sectionSchema = z.object({
   intro: z.string().min(1).nullable().optional(),
   notice: noticeSchema.nullable().optional(),
   cards: z.array(cardSchema)
+})
+
+/** Says which event the copy is about, where more than one series races. */
+const scopeSchema = z.object({
+  label: z.string().min(1),
+  note: z.string().min(1),
+  href: z.string().regex(/^\/races\/[a-z0-9-]+$/),
+  hrefLabel: z.string().min(1)
 })
 
 const imageSlotSchema = z.object({
@@ -89,7 +104,8 @@ const contentSchema = z
     packagesHref: z
       .string()
       .regex(/^\/packages#[a-z0-9-]+$/)
-      .optional()
+      .optional(),
+    scope: scopeSchema.optional()
   })
   .strict()
 
@@ -129,6 +145,27 @@ function assertPublishable(content: CircuitTravelContent, filename: string) {
   }
 }
 
+/** Reads HTML tables out of card bodies, and refuses any other markup. */
+function readCardTables(
+  content: CircuitTravelContent,
+  filename: string
+): CircuitTravelContent {
+  const sections = content.sections.map(section => ({
+    ...section,
+    cards: section.cards.map(card => {
+      const parsed = card.body ? parseCardTable(card.body) : null
+      const read = parsed
+        ? { ...card, body: parsed.text, table: parsed.table }
+        : card
+      if (/<\/?[a-z]/i.test(JSON.stringify(read))) {
+        throw new Error(`${filename} has markup that would print as text`)
+      }
+      return read
+    })
+  }))
+  return { ...content, sections }
+}
+
 export function parseCircuitTravelContent(
   source: string,
   filename: string
@@ -148,7 +185,7 @@ export function parseCircuitTravelContent(
     throw new Error(`${filename} slug does not match the filename`)
   }
   assertPublishable(parsed.data, filename)
-  return parsed.data
+  return readCardTables(parsed.data, filename)
 }
 
 function loadFile(filename: string): CircuitTravelContent {

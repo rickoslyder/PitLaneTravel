@@ -15,6 +15,7 @@ import {
   type CircuitPhotoSlot
 } from "@/data/circuit-photos"
 import { grandstandAnchorId } from "@/data/circuit-seating-maps/match"
+import { circuitHubExtras } from "@/data/circuit-hub-extras"
 import {
   INDYCAR_VENUE_PHOTOS,
   type IndyCarPhotoImage
@@ -68,6 +69,8 @@ import {
   type StoredAirportInput
 } from "@/lib/circuit-travel-content"
 import { canonicalUrl } from "@/lib/site-metadata"
+import { withCheckedWeekend } from "@/lib/race-page-overrides"
+import { houseCreditHtml } from "@/lib/circuit-photo-credit"
 import {
   normalizeTransportList,
   type NormalizedTransportInfo,
@@ -495,7 +498,7 @@ function hubPhoto(
     author: photo.author,
     sourcePageUrl,
     credit: photo.credit,
-    creditHtml: photo.creditHtml,
+    creditHtml: houseCreditHtml(photo.creditHtml),
     licence: photo.licence,
     licenceUrl
   }
@@ -841,6 +844,8 @@ function buildFaqs(input: {
   anchors: ReadonlySet<string>
   /** Official source for the airport-transfer answer when the hub has one. */
   transferSourceUrl: string | null
+  /** The event the transfer notes are about, when the hub says so. */
+  scopeLabel?: string | null
 }): CircuitHubFaq[] {
   const faqs: CircuitHubFaq[] = []
   const group = (id: CircuitHubSubsectionId) =>
@@ -867,7 +872,12 @@ function buildFaqs(input: {
   } else if (railAirport) {
     faqs.push({
       question: CIRCUIT_HUB_FAQ_QUESTIONS.carFree,
-      answer: airportTransferAnswer(railAirport, input.transferSourceUrl),
+      answer: [
+        input.scopeLabel ? sentence(input.scopeLabel) : null,
+        airportTransferAnswer(railAirport, input.transferSourceUrl)
+      ]
+        .filter(Boolean)
+        .join(" "),
       sectionId: faqSectionId("transfers", input.anchors)
     })
   }
@@ -1099,6 +1109,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   const timeZoneId = circuit.timezoneId
 
   const scheduled = input.races
+    .map(race => withCheckedWeekend(race))
     .filter(race => race.status !== "cancelled")
     .sort((a, b) => startTime(a) - startTime(b))
   const open = scheduled.filter(race => !raceHasFinished(race, now))
@@ -1284,6 +1295,10 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
       }
     })
   }
+  const extras = circuitHubExtras(slug)
+  for (const fact of extras?.facts ?? []) {
+    keyFacts.push({ term: fact.term, text: fact.text, link: null })
+  }
   const nearest = nearestListedAirport(airports)
   if (nearest) {
     const { airport, known } = nearest
@@ -1317,6 +1332,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     leaving,
     whatToBring,
     transferSourceUrl: travel?.sources[0] ?? null,
+    scopeLabel: travel?.scope?.label ?? null,
     anchors: renderedAnchorIds({
       travel,
       airports,
@@ -1328,7 +1344,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
       hasKeyFacts: keyFacts.length > 0,
       hasRaces: upcomingRaces.length + finishedRaces.length > 0,
       hasTickets: tickets.length > 0,
-      hasSeating: seating !== null,
+      hasSeating: seating !== null || extras !== null,
       hasFanTips: fanTips !== null,
       anchorAliases
     })
@@ -1339,7 +1355,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     fanTips: box && slots.length ? box : null,
     websiteUrl,
     name,
-    officialSources: travel?.sources ?? []
+    officialSources: [...(travel?.sources ?? []), ...(extras?.sources ?? [])]
   })
 
   const image = heroImage(
@@ -1382,7 +1398,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     "key-facts": keyFacts.length > 0,
     races: upcomingRaces.length + finishedRaces.length > 0,
     tickets: tickets.length > 0,
-    seating: seating !== null,
+    seating: seating !== null || extras !== null,
     "getting-there": hasGettingThere,
     "getting-around":
       travel != null ||

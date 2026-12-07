@@ -58,6 +58,11 @@ import {
 } from "@/lib/finished-race-next-edition"
 import { raceCardImage } from "@/lib/race-series-image"
 import {
+  withCheckedWeekend,
+  withPublicRaceName,
+  withRacePageOverrides
+} from "@/lib/race-page-overrides"
+import {
   RACE_HERO_LCP_PRELOAD_MEDIA,
   raceHeroLcpHref
 } from "@/lib/race-hero-lcp"
@@ -105,7 +110,7 @@ const getRaceData = cache(async function getRaceData(id: string) {
   }
 
   return {
-    race: raceResult.data
+    race: withCheckedWeekend(withPublicRaceName(raceResult.data))
   }
 })
 
@@ -426,12 +431,14 @@ async function RaceDetailsLoaded({
 
   const pageContent = loadRacePageContent(raceWithDetails)
 
+  const pageRace = withRacePageOverrides(raceWithDetails)
+
   return (
     <RaceDetailsPage
       indyCarGuide={Boolean(indyCarHeroModel(raceRow))}
       indyCarKeyFactsDates={indyCarKeyFactsDates(raceRow)}
       hasTicketRows={hasTicketListings}
-      race={raceWithDetails}
+      race={pageRace}
       showHero={false}
       initialTab={initialTab}
       userId={userId}

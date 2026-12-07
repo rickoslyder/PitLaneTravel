@@ -225,7 +225,7 @@ describe("circuit travel content loader", () => {
       "Zwickau"
     ])
     expect(sachsenring.keyFacts.stayAreas[2]?.summary).toMatch(
-      /south-west, with hotels on the circuit's own accommodation list/
+      /south-west, with hotels on the accommodation list from Fahrsicherheitszentrum Sachsenring/
     )
     expect(sachsenring.keyFacts.stayAreas[2]?.summary).not.toMatch(/\d+\s*km/)
     expect(sachsenring.sources).toContain(

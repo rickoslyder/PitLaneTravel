@@ -104,6 +104,16 @@ export function TicketsEmptyState({
           )}
         </p>
       )}
+      {!notice && ticket?.prices ? (
+        <a
+          href={ticket.sellerUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-sm underline underline-offset-4"
+        >
+          {ticket.sellerName}
+        </a>
+      ) : null}
       {officialTicketUrl && officialLinkLabel && officialLinkNote ? (
         <OfficialTicketLink
           href={officialTicketUrl}
