@@ -1,8 +1,11 @@
+import { factText, ledItems, noteParagraphs } from "./template-data"
 import type {
+  IndyCarCircuitGuide,
   IndyCarFanTip,
   IndyCarLink,
   IndyCarRacePage,
   IndyCarSourceLink,
+  IndyCarTemplate,
   IndyCarVenue
 } from "./types"
 
@@ -386,6 +389,368 @@ const RACE_PAGE: IndyCarRacePage = {
   }
 }
 
+const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
+  atAGlance: {
+    rows: [
+      { label: "Circuit", text: "Streets of Markham, a temporary street circuit" },
+      {
+        label: "Where",
+        text: "Markham Centre, Markham, Ontario, Canada",
+        wide: true
+      },
+      { label: "Address", text: "16 Main Street, Unionville, ON L3R 0W7" },
+      { label: "Length", text: "3.52 km (2.19 miles), 12 turns" },
+      {
+        label: "Pit lane",
+        text: "Double-sided, in the Unionville GO car park"
+      },
+      { label: "Designer", text: "Tony Cotman" },
+      {
+        label: "Race in 2027",
+        text: "IndyCar race, August 13–15 (IndyCar's calendar)",
+        wide: true,
+        sourceUrl: INDYCAR_EVENT_2027
+      },
+      {
+        label: "Nearest big airports",
+        text: "Toronto Pearson (YYZ), about 45.8 km (28 miles) and Billy Bishop Toronto City (YTZ), about 34.6 km (22 miles)",
+        wide: true
+      },
+      { label: "Nearest station", text: "Unionville GO" }
+    ]
+  },
+  trackFacts: {
+    key: "track-facts",
+    title: "Track facts",
+    blocks: [
+      {
+        list: {
+          items: [
+            { lead: "Length:", text: "3.52 km (2.19 miles)." },
+            { lead: "Turns:", text: "12." },
+            {
+              lead: "Type:",
+              text: "a temporary street circuit, built in Markham Centre."
+            },
+            {
+              lead: "Boundaries:",
+              text: "between Kennedy Road, Enterprise Boulevard, the Unionville GO tracks and Highway 407."
+            },
+            {
+              lead: "Pit lane:",
+              text: "double-sided, in the Unionville GO car park."
+            },
+            { lead: "Designer:", text: "Tony Cotman." },
+            {
+              lead: "2027 layout:",
+              text: "Not listed yet. The 2026 map is a reference only."
+            },
+            {
+              lead: "Race distance:",
+              text: "90 laps in 2026. 2027: Not listed yet."
+            },
+            { lead: "Lap record:", text: "Not listed yet." },
+            {
+              lead: "Track map:",
+              text: [
+                link("IndyCar's Markham event page", INDYCAR_EVENT_2027),
+                " has the official map (opens in a new tab)."
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  gettingThere: {
+    key: "getting-there",
+    title: "Getting there",
+    blocks: [
+      {
+        list: {
+          items: [
+            { lead: "Address:", text: "16 Main Street, Unionville, ON L3R 0W7." },
+            {
+              lead: "GO Transit:",
+              text: "take the Stouffville Line to Unionville GO, steps from the circuit. In 2026, parking and pick-up and drop-off at Unionville GO were closed from the Wednesday before the race. 2027: Not listed yet."
+            },
+            {
+              lead: "Local buses:",
+              text: "YRT routes 1 and 8, and Viva Purple, run to Main Street Unionville."
+            },
+            {
+              lead: "Rideshare:",
+              text: "the 2026 drop-off was at Bill Crothers Secondary School, 44 Main Street."
+            },
+            {
+              lead: "Event parking:",
+              text: "in 2026 the City ran shuttle lots at 8200 Warden Avenue and 101 Town Centre Boulevard, and parking cost C$35 to C$150. 2027: Not listed yet."
+            }
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          { lead: "Airports", text: "" },
+          "By road, from a map. These are map figures, not official figures, and race-weekend traffic will be slower."
+        ]
+      },
+      {
+        table: {
+          columns: ["Airport", "Distance", "Drive time"],
+          rows: [
+            ["Toronto Pearson (YYZ)", "45.8 km (28 miles)", "About 44 minutes"],
+            [
+              "Billy Bishop Toronto City (YTZ)",
+              "34.6 km (22 miles)",
+              "About 33 minutes"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  gettingAround: {
+    key: "getting-around",
+    title: "Getting around on race weekend",
+    blocks: [
+      {
+        list: {
+          items: [
+            { lead: "Leave extra time", text: "arriving and leaving." },
+            { lead: "Road closures for 2027:", text: "Not listed yet." },
+            {
+              lead: "City shuttle:",
+              text: "ran from two lots in 2026. 2027: Not listed yet."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  whereToStay: {
+    key: "where-to-stay",
+    title: "Where to stay",
+    blocks: [
+      {
+        paragraphs: ["Pick an area, then check how you'll get to the circuit."]
+      },
+      {
+        list: {
+          items: [
+            {
+              lead: "Markham Centre and Unionville:",
+              text: "the circuit is here. The Stouffville Line stops at Unionville GO."
+            },
+            {
+              lead: "Toronto:",
+              text: "the Stouffville Line GO connects Union Station to Unionville."
+            }
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          "Hotel names and rates: Not listed yet. The organiser has no official accommodation list."
+        ]
+      }
+    ]
+  },
+  whereToSit: {
+    key: "where-to-sit",
+    title: "Where to sit",
+    blocks: [{ paragraphs: ["Where to sit and ticket prices are on the race page."] }]
+  },
+  faq: [
+    {
+      question: "Where is the circuit?",
+      answer:
+        "In Markham Centre, Ontario. The address is 16 Main Street, Unionville, ON L3R 0W7."
+    },
+    {
+      question: "How long is the track?",
+      answer: "3.52 km (2.19 miles), with 12 turns."
+    },
+    {
+      question: "How do I get there from Toronto?",
+      answer: "Take the GO Transit Stouffville Line to Unionville GO."
+    },
+    {
+      question: "Is there parking?",
+      answer: "In 2026 the City ran shuttle lots. 2027: Not listed yet."
+    },
+    {
+      question: "How far is Toronto Pearson?",
+      answer: "About 45.8 km (28 miles), about 44 minutes by road."
+    }
+  ],
+  sources: {
+    intro: "Official pages, checked December 7, 2026.",
+    items: [
+      {
+        publisher: "City of Markham",
+        text: [source("event page", CITY_EVENT)]
+      },
+      { publisher: "GO Transit", text: [source("GO to Markham Indy", GO_TRANSIT)] },
+      {
+        publisher: "Ontario Honda Dealers Indy at Markham",
+        text: [source("fan guide", FAN_GUIDE)]
+      },
+      {
+        publisher: "IndyCar",
+        text: [source("2027 Markham event page", INDYCAR_EVENT_2027)]
+      }
+    ],
+    notes: ["Distances by road are map figures, not official figures."]
+  }
+}
+
+const ORGANISER_DATES_PENDING = "IndyCar's calendar. The organiser's dates: Not listed yet."
+
+const TEMPLATE: IndyCarTemplate = {
+  race: {
+    currency: "CAD",
+    laps: null,
+    distanceKm: null,
+    startTime: null,
+    scheduleProvisional: true,
+    lowestPrice: { amount: null, currency: "CAD", blankReason: "not_on_sale" }
+  },
+  heroDateText: factText(RACE_PAGE.atAGlance, "Race day"),
+  placeText: factText(CIRCUIT_GUIDE.atAGlance, "Where"),
+  tiles: [
+    {
+      icon: "calendar",
+      label: "Race day",
+      value: factText(RACE_PAGE.atAGlance, "Race day"),
+      meta: ORGANISER_DATES_PENDING,
+      state: "warn"
+    },
+    {
+      icon: "calendar",
+      label: "Race weekend",
+      value: "Friday, August 13 to Sunday, August 15, 2027",
+      meta: ORGANISER_DATES_PENDING,
+      state: "warn"
+    },
+    {
+      icon: "flag",
+      label: "Organiser",
+      value: factText(RACE_PAGE.atAGlance, "Organiser")
+    },
+    {
+      icon: "gauge",
+      label: "Track",
+      value: `Street circuit, ${factText(CIRCUIT_GUIDE.atAGlance, "Length")}`,
+      meta: "2027 layout: Not listed yet. The 2026 map is a reference only.",
+      state: "warn"
+    },
+    { icon: "flag", label: "Laps and distance", value: null, meta: "Not listed yet." },
+    {
+      icon: "ticket",
+      label: "Tickets from",
+      value: null,
+      meta: factText(RACE_PAGE.atAGlance, "Tickets")
+    },
+    {
+      icon: "users",
+      label: "Children",
+      value: null,
+      meta: "In 2026, children 12 and under were free in general admission and the IndyCar paddock with a ticketed adult."
+    },
+    {
+      icon: "ticket",
+      label: "Currency",
+      value: factText(RACE_PAGE.atAGlance, "Currency")
+    }
+  ],
+  tileRowLabels: [
+    "Race day",
+    "Race weekend",
+    "Distance",
+    "Tickets",
+    "Currency",
+    "Organiser"
+  ],
+  trackCaption: factText(CIRCUIT_GUIDE.atAGlance, "Length"),
+  priceCards: [
+    {
+      title: "2027 tickets",
+      price: null,
+      blankReason: "not_on_sale",
+      summary: 'Tickets for 2027 are "coming soon".',
+      includes: [
+        {
+          included: true,
+          text: "Fans who bought a two-day grandstand ticket in 2026 get a priority window to renew."
+        }
+      ],
+      foot: 'The organiser says they go on sale "in the new year", with no date yet.'
+    }
+  ],
+  sellerCta: "Sign up for ticket news",
+  seating: null,
+  mapKey: [],
+  airports: [
+    {
+      code: "YYZ",
+      name: "Toronto Pearson",
+      distanceKm: 45.8,
+      notes: ["About 44 minutes by road."]
+    },
+    {
+      code: "YTZ",
+      name: "Billy Bishop Toronto City",
+      distanceKm: 34.6,
+      notes: ["About 33 minutes by road."]
+    }
+  ],
+  stayAreas: [
+    {
+      name: "Markham Centre and Unionville",
+      distanceKm: null,
+      note: "The circuit is here. The Stouffville Line stops at Unionville GO."
+    },
+    {
+      name: "Toronto",
+      distanceKm: null,
+      note: "The Stouffville Line GO connects Union Station to Unionville."
+    }
+  ],
+  travelModes: [
+    {
+      id: "address-and-public-transport",
+      icon: "train",
+      title: "Address and public transport",
+      items: ledItems(CIRCUIT_GUIDE.gettingThere, [
+        "Address:",
+        "GO Transit:",
+        "Local buses:"
+      ])
+    },
+    {
+      id: "rideshare-and-parking",
+      icon: "parking",
+      title: "Rideshare and parking",
+      items: ledItems(CIRCUIT_GUIDE.gettingThere, ["Rideshare:", "Event parking:"])
+    },
+    {
+      id: "closures-and-shuttle",
+      icon: "car",
+      title: "Road closures and the city shuttle",
+      items: ledItems(CIRCUIT_GUIDE.gettingAround, [
+        "Leave extra time",
+        "Road closures for 2027:",
+        "City shuttle:"
+      ])
+    }
+  ],
+  travelNotes: [
+    ...noteParagraphs(CIRCUIT_GUIDE.gettingThere),
+    ...noteParagraphs(CIRCUIT_GUIDE.whereToStay)
+  ]
+}
+
 export const STREETS_OF_MARKHAM: IndyCarVenue = {
   slug: "streets-of-markham",
   name: "Streets of Markham",
@@ -394,220 +759,7 @@ export const STREETS_OF_MARKHAM: IndyCarVenue = {
   weekend: { start: "2027-08-13", end: "2027-08-15" },
   raceDays: ["2027-08-15"],
   racePage: RACE_PAGE,
-  circuitGuide: {
-    atAGlance: {
-      rows: [
-        { label: "Circuit", text: "Streets of Markham, a temporary street circuit" },
-        {
-          label: "Where",
-          text: "Markham Centre, Markham, Ontario, Canada",
-          wide: true
-        },
-        { label: "Address", text: "16 Main Street, Unionville, ON L3R 0W7" },
-        { label: "Length", text: "3.52 km (2.19 miles), 12 turns" },
-        {
-          label: "Pit lane",
-          text: "Double-sided, in the Unionville GO car park"
-        },
-        { label: "Designer", text: "Tony Cotman" },
-        {
-          label: "Race in 2027",
-          text: "IndyCar race, August 13–15 (IndyCar's calendar)",
-          wide: true,
-          sourceUrl: INDYCAR_EVENT_2027
-        },
-        {
-          label: "Nearest big airports",
-          text: "Toronto Pearson (YYZ), about 45.8 km (28 miles) and Billy Bishop Toronto City (YTZ), about 34.6 km (22 miles)",
-          wide: true
-        },
-        { label: "Nearest station", text: "Unionville GO" }
-      ]
-    },
-    trackFacts: {
-      key: "track-facts",
-      title: "Track facts",
-      blocks: [
-        {
-          list: {
-            items: [
-              { lead: "Length:", text: "3.52 km (2.19 miles)." },
-              { lead: "Turns:", text: "12." },
-              {
-                lead: "Type:",
-                text: "a temporary street circuit, built in Markham Centre."
-              },
-              {
-                lead: "Boundaries:",
-                text: "between Kennedy Road, Enterprise Boulevard, the Unionville GO tracks and Highway 407."
-              },
-              {
-                lead: "Pit lane:",
-                text: "double-sided, in the Unionville GO car park."
-              },
-              { lead: "Designer:", text: "Tony Cotman." },
-              {
-                lead: "2027 layout:",
-                text: "Not listed yet. The 2026 map is a reference only."
-              },
-              {
-                lead: "Race distance:",
-                text: "90 laps in 2026. 2027: Not listed yet."
-              },
-              { lead: "Lap record:", text: "Not listed yet." },
-              {
-                lead: "Track map:",
-                text: [
-                  link("IndyCar's Markham event page", INDYCAR_EVENT_2027),
-                  " has the official map (opens in a new tab)."
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    gettingThere: {
-      key: "getting-there",
-      title: "Getting there",
-      blocks: [
-        {
-          list: {
-            items: [
-              { lead: "Address:", text: "16 Main Street, Unionville, ON L3R 0W7." },
-              {
-                lead: "GO Transit:",
-                text: "take the Stouffville Line to Unionville GO, steps from the circuit. In 2026, parking and pick-up and drop-off at Unionville GO were closed from the Wednesday before the race. 2027: Not listed yet."
-              },
-              {
-                lead: "Local buses:",
-                text: "YRT routes 1 and 8, and Viva Purple, run to Main Street Unionville."
-              },
-              {
-                lead: "Rideshare:",
-                text: "the 2026 drop-off was at Bill Crothers Secondary School, 44 Main Street."
-              },
-              {
-                lead: "Event parking:",
-                text: "in 2026 the City ran shuttle lots at 8200 Warden Avenue and 101 Town Centre Boulevard, and parking cost C$35 to C$150. 2027: Not listed yet."
-              }
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            { lead: "Airports", text: "" },
-            "By road, from a map. These are map figures, not official figures, and race-weekend traffic will be slower."
-          ]
-        },
-        {
-          table: {
-            columns: ["Airport", "Distance", "Drive time"],
-            rows: [
-              ["Toronto Pearson (YYZ)", "45.8 km (28 miles)", "About 44 minutes"],
-              [
-                "Billy Bishop Toronto City (YTZ)",
-                "34.6 km (22 miles)",
-                "About 33 minutes"
-              ]
-            ]
-          }
-        }
-      ]
-    },
-    gettingAround: {
-      key: "getting-around",
-      title: "Getting around on race weekend",
-      blocks: [
-        {
-          list: {
-            items: [
-              { lead: "Leave extra time", text: "arriving and leaving." },
-              { lead: "Road closures for 2027:", text: "Not listed yet." },
-              {
-                lead: "City shuttle:",
-                text: "ran from two lots in 2026. 2027: Not listed yet."
-              }
-            ]
-          }
-        }
-      ]
-    },
-    whereToStay: {
-      key: "where-to-stay",
-      title: "Where to stay",
-      blocks: [
-        {
-          paragraphs: ["Pick an area, then check how you'll get to the circuit."]
-        },
-        {
-          list: {
-            items: [
-              {
-                lead: "Markham Centre and Unionville:",
-                text: "the circuit is here. The Stouffville Line stops at Unionville GO."
-              },
-              {
-                lead: "Toronto:",
-                text: "the Stouffville Line GO connects Union Station to Unionville."
-              }
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            "Hotel names and rates: Not listed yet. The organiser has no official accommodation list."
-          ]
-        }
-      ]
-    },
-    whereToSit: {
-      key: "where-to-sit",
-      title: "Where to sit",
-      blocks: [{ paragraphs: ["Where to sit and ticket prices are on the race page."] }]
-    },
-    faq: [
-      {
-        question: "Where is the circuit?",
-        answer:
-          "In Markham Centre, Ontario. The address is 16 Main Street, Unionville, ON L3R 0W7."
-      },
-      {
-        question: "How long is the track?",
-        answer: "3.52 km (2.19 miles), with 12 turns."
-      },
-      {
-        question: "How do I get there from Toronto?",
-        answer: "Take the GO Transit Stouffville Line to Unionville GO."
-      },
-      {
-        question: "Is there parking?",
-        answer: "In 2026 the City ran shuttle lots. 2027: Not listed yet."
-      },
-      {
-        question: "How far is Toronto Pearson?",
-        answer: "About 45.8 km (28 miles), about 44 minutes by road."
-      }
-    ],
-    sources: {
-      intro: "Official pages, checked December 7, 2026.",
-      items: [
-        {
-          publisher: "City of Markham",
-          text: [source("event page", CITY_EVENT)]
-        },
-        { publisher: "GO Transit", text: [source("GO to Markham Indy", GO_TRANSIT)] },
-        {
-          publisher: "Ontario Honda Dealers Indy at Markham",
-          text: [source("fan guide", FAN_GUIDE)]
-        },
-        {
-          publisher: "IndyCar",
-          text: [source("2027 Markham event page", INDYCAR_EVENT_2027)]
-        }
-      ],
-      notes: ["Distances by road are map figures, not official figures."]
-    }
-  },
+  circuitGuide: CIRCUIT_GUIDE,
+  template: TEMPLATE,
   photos: []
 }

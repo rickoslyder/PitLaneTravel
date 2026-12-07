@@ -1,8 +1,19 @@
 import { publishedTrackLength } from "./track-length"
+import {
+  factText,
+  ledItems,
+  noteParagraphs,
+  plainText,
+  priceRange,
+  tablePrice
+} from "./template-data"
 import type {
+  IndyCarCircuitGuide,
+  IndyCarLedText,
   IndyCarLink,
   IndyCarRacePage,
   IndyCarSourceLink,
+  IndyCarTemplate,
   IndyCarVenue
 } from "./types"
 
@@ -69,6 +80,16 @@ export const DETROIT_TRACK_LENGTH_TEXT = publishedTrackLength(
 
 /** Bag or cooler size line, as the gate rules give it. */
 export const DETROIT_BAG_SIZE_TEXT = "30 × 30 × 30 cm (12 × 12 × 12 in)"
+
+const ROOFTOP_VIEWING: IndyCarLedText = {
+  lead: "Rooftop viewing",
+  text: "(four rooftops): Friday US$30. Saturday US$70. Sunday US$80. Saturday and Sunday US$130. Three days US$155."
+}
+
+const FRANKLIN_PARKING: IndyCarLedText = {
+  lead: "Parking:",
+  text: "Franklin Garage, advance only, needs an admission ticket. Friday US$75. Saturday US$100. Sunday US$100. Saturday and Sunday US$200. Three days US$275."
+}
 
 const RACE_PAGE: IndyCarRacePage = {
   title: DETROIT_2027_DISPLAY_TITLE,
@@ -274,13 +295,7 @@ const RACE_PAGE: IndyCarRacePage = {
         }
       },
       {
-        paragraphs: [
-          {
-            lead: "Rooftop viewing",
-            text: "(four rooftops): Friday US$30. Saturday US$70. Sunday US$80. Saturday and Sunday US$130. Three days US$155."
-          },
-          { lead: "Tailgating", text: "" }
-        ]
+        paragraphs: [ROOFTOP_VIEWING, { lead: "Tailgating", text: "" }]
       },
       {
         table: {
@@ -305,12 +320,7 @@ const RACE_PAGE: IndyCarRacePage = {
         }
       },
       {
-        paragraphs: [
-          {
-            lead: "Parking:",
-            text: "Franklin Garage, advance only, needs an admission ticket. Friday US$75. Saturday US$100. Sunday US$100. Saturday and Sunday US$200. Three days US$275."
-          }
-        ]
+        paragraphs: [FRANKLIN_PARKING]
       },
       {
         list: {
@@ -630,6 +640,439 @@ const RACE_PAGE: IndyCarRacePage = {
   }
 }
 
+const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
+  atAGlance: {
+    rows: [
+      { label: "Circuit", text: "Downtown Detroit street circuit" },
+      { label: "Where", text: "Downtown Detroit, Michigan" },
+      {
+        label: "Length",
+        text: `${DETROIT_TRACK_LENGTH_TEXT}, 9 turns`,
+        sourceUrl: INDYCAR_EVENT_2027
+      },
+      { label: "Race in 2027", text: "Detroit Grand Prix, June 4–6" },
+      {
+        label: "Route",
+        text: "Jefferson, Bates, Atwater, St. Antoine, Franklin and Rivard",
+        wide: true
+      },
+      {
+        label: "Nearest airport",
+        text: "Detroit Metropolitan Airport (DTW), about 37.8 km (23 miles)",
+        wide: true
+      },
+      {
+        label: "Downtown",
+        text: "The circuit is in it. About 1.5 km (0.9 miles), about 1 minute by car (map figure).",
+        wide: true
+      },
+      {
+        label: "Free transport",
+        text: "Detroit People Mover and QLine, free during the event",
+        wide: true
+      }
+    ]
+  },
+  trackFacts: {
+    key: "track-facts",
+    title: "Track facts",
+    sourceUrl: INDYCAR_EVENT_2027,
+    blocks: [
+      {
+        list: {
+          items: [
+            {
+              lead: "Length:",
+              text: [
+                `${DETROIT_TRACK_LENGTH_TEXT}, as published by IndyCar. The organiser's fast facts page rounds the length differently. See the `,
+                link("fast facts page", FAST_FACTS),
+                "."
+              ]
+            },
+            { lead: "Turns:", text: "9." },
+            {
+              lead: "Route:",
+              text: "Jefferson, Bates, Atwater, St. Antoine, Franklin and Rivard."
+            },
+            {
+              lead: "Race distance:",
+              text: "100 laps, about 265 km (165 miles) in 2026. 2027: Not listed yet."
+            },
+            { lead: "Lap record:", text: "Not listed yet." },
+            {
+              lead: "Track map:",
+              text: [
+                link("the official track map", TRACK_MAP),
+                " (opens in a new tab)."
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  gettingThere: {
+    key: "getting-there",
+    title: "Getting there",
+    blocks: [
+      {
+        list: {
+          items: [
+            {
+              lead: "Airport:",
+              text: "Detroit Metropolitan Airport (DTW) is about 37.8 km (23 miles) away, about 34 minutes by road. The DAX bus runs from the airport."
+            },
+            {
+              lead: "Detroit People Mover:",
+              text: "free during the event. Exit at Financial District, Millender or Renaissance Center stations."
+            },
+            {
+              lead: "QLine:",
+              text: "free during the event. Exit at State Street."
+            },
+            {
+              lead: "Parking:",
+              text: "only the Franklin Garage is public inside the venue, in advance and with an admission ticket. The Millender, Center, Port Atwater, Beaubien and River East garages are closed to the public. In 2026 the Huntington Place lot was open Friday to Sunday, 06:00–22:00, at US$35 on arrival. 2027 parking prices: Not listed yet."
+            },
+            { lead: "Parking app:", text: "use the Park Detroit app." },
+            {
+              lead: "Drop-offs for rideshare and buses:",
+              text: "West Fort Street between Washington and Shelby, and East on Riopelle between Jefferson and Woodbridge. A third drop-off point is on the official wayfinding page."
+            }
+          ]
+        }
+      },
+      { paragraphs: ["Distances by road are map figures, not official figures."] }
+    ]
+  },
+  gettingAround: {
+    key: "getting-around",
+    title: "Getting around on race weekend",
+    blocks: [
+      {
+        list: {
+          items: [
+            {
+              lead: "Walk or ride free.",
+              text: "The People Mover and QLine are free during the event."
+            },
+            {
+              lead: "Crossing the track.",
+              text: "Street-level crossings open for short, scheduled periods. The Millender Skywalk is open all weekend."
+            },
+            {
+              lead: "Bikes.",
+              text: "MoGo bikes are available in the city. No bicycles inside the circuit."
+            },
+            {
+              lead: "People Mover hours and road closures for 2027:",
+              text: "Not listed yet."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  whereToStay: {
+    key: "where-to-stay",
+    title: "Where to stay",
+    blocks: [
+      {
+        paragraphs: [
+          "Pick an area, then check how you'll get to the circuit. Distances are by road, from a map, in free-flowing traffic."
+        ]
+      },
+      {
+        list: {
+          items: [
+            {
+              lead: "Downtown Detroit:",
+              text: "the circuit is here. About 1.5 km (0.9 miles), about 1 minute by car, by the map figure."
+            },
+            {
+              lead: "Midtown and New Center:",
+              text: "about 5.5 km (3.4 miles), about 8 minutes by car."
+            }
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          "The official site points to the city's visitor site for places to stay. Hotel names and rates: Not listed yet. The Detroit Grand Prix has no official accommodation list."
+        ]
+      }
+    ]
+  },
+  whereToSit: {
+    key: "where-to-sit",
+    title: "Where to sit",
+    blocks: [{ paragraphs: ["Where to sit and ticket prices are on the race page."] }]
+  },
+  faq: [
+    {
+      question: "How far is the circuit from the airport?",
+      answer: "About 37.8 km (23 miles), about 34 minutes by road."
+    },
+    {
+      question: "Can I drive to the circuit?",
+      answer:
+        "You can, but parking is limited. Only the Franklin Garage is public inside the venue, and it needs an admission ticket. Most garages nearby are closed to the public. The People Mover and QLine are free during the event."
+    },
+    {
+      question: "How long is the track?",
+      answer: `${DETROIT_TRACK_LENGTH_TEXT}, with 9 turns.`
+    },
+    {
+      question: "Is the circuit accessible?",
+      answer:
+        "Grandstands 1, 3A, 3B, 8 and 9 are wheelchair accessible, and there is a free accessible viewing platform between grandstands 3D and 4."
+    }
+  ],
+  sources: {
+    intro: "Official pages, checked December 7, 2026.",
+    items: [
+      {
+        publisher: "Detroit Grand Prix",
+        text: [
+          source("parking", PARKING),
+          ", ",
+          source("wayfinding", WAYFINDING),
+          ", ",
+          source("visitor information", VISITOR_INFORMATION),
+          " and ",
+          source("fast facts", FAST_FACTS)
+        ]
+      },
+      {
+        publisher: "Detroit Grand Prix",
+        text: [source("2026 event guide (PDF)", EVENT_GUIDE_2026)]
+      },
+      {
+        publisher: "IndyCar",
+        text: [
+          source("2027 Detroit event page", INDYCAR_EVENT_2027),
+          " and ",
+          source("2026 Detroit event page", INDYCAR_EVENT_2026)
+        ]
+      }
+    ],
+    notes: ["Distances by road are map figures, not official figures."]
+  }
+}
+
+/** Grandstands 1 and 9 are free on Friday, so the lowest price is no ticket. */
+const LOWEST_PRICE = 0
+
+const TEMPLATE: IndyCarTemplate = {
+  race: {
+    currency: "USD",
+    laps: null,
+    distanceKm: null,
+    startTime: null,
+    scheduleProvisional: false,
+    lowestPrice: { amount: LOWEST_PRICE, currency: "USD", blankReason: null }
+  },
+  heroDateText: factText(RACE_PAGE.atAGlance, "Race day"),
+  placeText: factText(CIRCUIT_GUIDE.atAGlance, "Where"),
+  tiles: [
+    {
+      icon: "calendar",
+      label: "Race day",
+      value: factText(RACE_PAGE.atAGlance, "Race day")
+    },
+    {
+      icon: "calendar",
+      label: "Race weekend",
+      value: factText(RACE_PAGE.atAGlance, "Race weekend"),
+      meta: "IMSA's Chevrolet Sports Car Classic is on Saturday, June 5."
+    },
+    {
+      icon: "flag",
+      label: "Race start",
+      value: null,
+      meta: factText(RACE_PAGE.atAGlance, "Race start")
+    },
+    {
+      icon: "gauge",
+      label: "Track",
+      value: `Street circuit, ${factText(CIRCUIT_GUIDE.atAGlance, "Length")}`
+    },
+    {
+      icon: "flag",
+      label: "Laps and distance",
+      value: null,
+      meta: factText(RACE_PAGE.atAGlance, "Distance")
+    },
+    {
+      icon: "ticket",
+      label: "Tickets from",
+      value: "Free on Friday",
+      meta: "Grandstands 1 and 9, first come first served, no paddock access. Reserved grandstand seats start at US$45 on Friday."
+    },
+    {
+      icon: "users",
+      label: "Children",
+      value: "Children under 2 are free on a lap",
+      meta: "Older children need a ticket for reserved seats and rooftops."
+    },
+    {
+      icon: "flag",
+      label: "Also on track",
+      value: factText(RACE_PAGE.atAGlance, "Also on track")
+    }
+  ],
+  tileRowLabels: [
+    "Race day",
+    "Race weekend",
+    "Race start",
+    "Distance",
+    "Free on Friday",
+    "Also on track"
+  ],
+  trackCaption: factText(CIRCUIT_GUIDE.atAGlance, "Length"),
+  priceCards: [
+    {
+      title: "Reserved grandstand seat",
+      price: priceRange(factText(RACE_PAGE.atAGlance, "Tickets")).low,
+      from: true,
+      unit: "Friday",
+      summary: "Friday US$45–65, Saturday US$60–130, Sunday US$70–140.",
+      includes: [
+        {
+          included: true,
+          text: "Paddock access is included with a grandstand ticket, and a grandstand ticket is valid for rooftop viewing."
+        }
+      ],
+      foot: "From the 2027 price chart, valid to January 18, 2027.",
+      footLink: { text: "Where to sit", sectionKey: "where-to-sit" },
+      featured: true
+    },
+    {
+      title: "Rooftop viewing",
+      price: priceRange(plainText(ROOFTOP_VIEWING.text)).low,
+      from: true,
+      unit: "Friday",
+      summary: "Four rooftops.",
+      includes: [
+        {
+          included: true,
+          text: "The River East garage rooftop overlooks the two-sided pit lane, the finish line and the Turn 1 pit exit."
+        },
+        {
+          included: true,
+          text: "The Beaubien garage rooftop views Turns 8 and 9."
+        }
+      ],
+      foot: "Friday US$30. Saturday US$70. Sunday US$80. Saturday and Sunday US$130. Three days US$155."
+    },
+    {
+      title: "Franklin Garage",
+      price: priceRange(plainText(FRANKLIN_PARKING.text)).low,
+      from: true,
+      unit: "Friday",
+      summary: "Advance only, needs an admission ticket.",
+      includes: [],
+      foot: "Saturday US$100. Sunday US$100. Saturday and Sunday US$200. Three days US$275."
+    },
+    {
+      title: "Franklin tailgating",
+      price: tablePrice(
+        RACE_PAGE.tickets,
+        "Franklin tailgating (parking and four rooftop tickets)",
+        2
+      ),
+      from: true,
+      unit: "Saturday",
+      summary: "Parking and four rooftop tickets.",
+      includes: [],
+      foot: "Sunday US$600."
+    }
+  ],
+  sellerCta: "Buy from the Detroit Grand Prix",
+  seating: {
+    pick: "view",
+    zones: [
+      {
+        id: "river-east-rooftop",
+        label: "River East garage rooftop",
+        note: "Overlooks the two-sided pit lane, the finish line and the Turn 1 pit exit."
+      },
+      {
+        id: "beaubien-rooftop",
+        label: "Beaubien garage rooftop",
+        note: "Views Turns 8 and 9."
+      },
+      {
+        id: "franklin-garage",
+        label: "Franklin Garage tailgating, levels 2 to 6",
+        note: "Views of Turn 9, the pit lane and the finish line."
+      },
+      {
+        id: "east-jefferson",
+        label: "Free viewing platforms",
+        note: "Along East Jefferson all weekend, and wheelchair accessible."
+      }
+    ],
+    stands: [],
+    mapNote:
+      "Highlights show what each rooftop and platform looks onto, not where any stand is."
+  },
+  mapKey: [],
+  airports: [
+    {
+      code: "DTW",
+      name: "Detroit Metropolitan Airport",
+      distanceKm: 37.8,
+      notes: ["About 34 minutes by road.", "The DAX bus runs from the airport."]
+    }
+  ],
+  stayAreas: [
+    {
+      name: "Downtown Detroit",
+      distanceKm: 1.5,
+      note: "The circuit is here. About 1 minute by car, by the map figure."
+    },
+    { name: "Midtown and New Center", distanceKm: 5.5, note: "About 8 minutes by car." }
+  ],
+  travelModes: [
+    {
+      id: "people-mover-and-qline",
+      icon: "train",
+      title: "People Mover and QLine",
+      items: ledItems(CIRCUIT_GUIDE.gettingThere, [
+        "Detroit People Mover:",
+        "QLine:"
+      ])
+    },
+    {
+      id: "parking",
+      icon: "parking",
+      title: "Parking",
+      items: ledItems(CIRCUIT_GUIDE.gettingThere, ["Parking:", "Parking app:"])
+    },
+    {
+      id: "rideshare-and-buses",
+      icon: "rideshare",
+      title: "Rideshare and buses",
+      items: ledItems(CIRCUIT_GUIDE.gettingThere, [
+        "Drop-offs for rideshare and buses:"
+      ])
+    },
+    {
+      id: "crossing-the-track-and-bikes",
+      icon: "bike",
+      title: "Crossing the track and bikes",
+      items: ledItems(CIRCUIT_GUIDE.gettingAround, [
+        "Walk or ride free.",
+        "Crossing the track.",
+        "Bikes.",
+        "People Mover hours and road closures for 2027:"
+      ])
+    }
+  ],
+  travelNotes: [...noteParagraphs(CIRCUIT_GUIDE.whereToStay)]
+}
+
 export const STREETS_OF_DETROIT: IndyCarVenue = {
   slug: "streets-of-detroit",
   name: "Streets of Detroit",
@@ -638,224 +1081,7 @@ export const STREETS_OF_DETROIT: IndyCarVenue = {
   weekend: { start: "2027-06-04", end: "2027-06-06" },
   raceDays: ["2027-06-06"],
   racePage: RACE_PAGE,
-  circuitGuide: {
-    atAGlance: {
-      rows: [
-        { label: "Circuit", text: "Downtown Detroit street circuit" },
-        { label: "Where", text: "Downtown Detroit, Michigan" },
-        {
-          label: "Length",
-          text: `${DETROIT_TRACK_LENGTH_TEXT}, 9 turns`,
-          sourceUrl: INDYCAR_EVENT_2027
-        },
-        { label: "Race in 2027", text: "Detroit Grand Prix, June 4–6" },
-        {
-          label: "Route",
-          text: "Jefferson, Bates, Atwater, St. Antoine, Franklin and Rivard",
-          wide: true
-        },
-        {
-          label: "Nearest airport",
-          text: "Detroit Metropolitan Airport (DTW), about 37.8 km (23 miles)",
-          wide: true
-        },
-        {
-          label: "Downtown",
-          text: "The circuit is in it. About 1.5 km (0.9 miles), about 1 minute by car (map figure).",
-          wide: true
-        },
-        {
-          label: "Free transport",
-          text: "Detroit People Mover and QLine, free during the event",
-          wide: true
-        }
-      ]
-    },
-    trackFacts: {
-      key: "track-facts",
-      title: "Track facts",
-      sourceUrl: INDYCAR_EVENT_2027,
-      blocks: [
-        {
-          list: {
-            items: [
-              {
-                lead: "Length:",
-                text: [
-                  `${DETROIT_TRACK_LENGTH_TEXT}, as published by IndyCar. The organiser's fast facts page rounds the length differently. See the `,
-                  link("fast facts page", FAST_FACTS),
-                  "."
-                ]
-              },
-              { lead: "Turns:", text: "9." },
-              {
-                lead: "Route:",
-                text: "Jefferson, Bates, Atwater, St. Antoine, Franklin and Rivard."
-              },
-              {
-                lead: "Race distance:",
-                text: "100 laps, about 265 km (165 miles) in 2026. 2027: Not listed yet."
-              },
-              { lead: "Lap record:", text: "Not listed yet." },
-              {
-                lead: "Track map:",
-                text: [
-                  link("the official track map", TRACK_MAP),
-                  " (opens in a new tab)."
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    gettingThere: {
-      key: "getting-there",
-      title: "Getting there",
-      blocks: [
-        {
-          list: {
-            items: [
-              {
-                lead: "Airport:",
-                text: "Detroit Metropolitan Airport (DTW) is about 37.8 km (23 miles) away, about 34 minutes by road. The DAX bus runs from the airport."
-              },
-              {
-                lead: "Detroit People Mover:",
-                text: "free during the event. Exit at Financial District, Millender or Renaissance Center stations."
-              },
-              {
-                lead: "QLine:",
-                text: "free during the event. Exit at State Street."
-              },
-              {
-                lead: "Parking:",
-                text: "only the Franklin Garage is public inside the venue, in advance and with an admission ticket. The Millender, Center, Port Atwater, Beaubien and River East garages are closed to the public. In 2026 the Huntington Place lot was open Friday to Sunday, 06:00–22:00, at US$35 on arrival. 2027 parking prices: Not listed yet."
-              },
-              { lead: "Parking app:", text: "use the Park Detroit app." },
-              {
-                lead: "Drop-offs for rideshare and buses:",
-                text: "West Fort Street between Washington and Shelby, and East on Riopelle between Jefferson and Woodbridge. A third drop-off point is on the official wayfinding page."
-              }
-            ]
-          }
-        },
-        { paragraphs: ["Distances by road are map figures, not official figures."] }
-      ]
-    },
-    gettingAround: {
-      key: "getting-around",
-      title: "Getting around on race weekend",
-      blocks: [
-        {
-          list: {
-            items: [
-              {
-                lead: "Walk or ride free.",
-                text: "The People Mover and QLine are free during the event."
-              },
-              {
-                lead: "Crossing the track.",
-                text: "Street-level crossings open for short, scheduled periods. The Millender Skywalk is open all weekend."
-              },
-              {
-                lead: "Bikes.",
-                text: "MoGo bikes are available in the city. No bicycles inside the circuit."
-              },
-              {
-                lead: "People Mover hours and road closures for 2027:",
-                text: "Not listed yet."
-              }
-            ]
-          }
-        }
-      ]
-    },
-    whereToStay: {
-      key: "where-to-stay",
-      title: "Where to stay",
-      blocks: [
-        {
-          paragraphs: [
-            "Pick an area, then check how you'll get to the circuit. Distances are by road, from a map, in free-flowing traffic."
-          ]
-        },
-        {
-          list: {
-            items: [
-              {
-                lead: "Downtown Detroit:",
-                text: "the circuit is here. About 1.5 km (0.9 miles), about 1 minute by car, by the map figure."
-              },
-              {
-                lead: "Midtown and New Center:",
-                text: "about 5.5 km (3.4 miles), about 8 minutes by car."
-              }
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            "The official site points to the city's visitor site for places to stay. Hotel names and rates: Not listed yet. The Detroit Grand Prix has no official accommodation list."
-          ]
-        }
-      ]
-    },
-    whereToSit: {
-      key: "where-to-sit",
-      title: "Where to sit",
-      blocks: [{ paragraphs: ["Where to sit and ticket prices are on the race page."] }]
-    },
-    faq: [
-      {
-        question: "How far is the circuit from the airport?",
-        answer: "About 37.8 km (23 miles), about 34 minutes by road."
-      },
-      {
-        question: "Can I drive to the circuit?",
-        answer:
-          "You can, but parking is limited. Only the Franklin Garage is public inside the venue, and it needs an admission ticket. Most garages nearby are closed to the public. The People Mover and QLine are free during the event."
-      },
-      {
-        question: "How long is the track?",
-        answer: `${DETROIT_TRACK_LENGTH_TEXT}, with 9 turns.`
-      },
-      {
-        question: "Is the circuit accessible?",
-        answer:
-          "Grandstands 1, 3A, 3B, 8 and 9 are wheelchair accessible, and there is a free accessible viewing platform between grandstands 3D and 4."
-      }
-    ],
-    sources: {
-      intro: "Official pages, checked December 7, 2026.",
-      items: [
-        {
-          publisher: "Detroit Grand Prix",
-          text: [
-            source("parking", PARKING),
-            ", ",
-            source("wayfinding", WAYFINDING),
-            ", ",
-            source("visitor information", VISITOR_INFORMATION),
-            " and ",
-            source("fast facts", FAST_FACTS)
-          ]
-        },
-        {
-          publisher: "Detroit Grand Prix",
-          text: [source("2026 event guide (PDF)", EVENT_GUIDE_2026)]
-        },
-        {
-          publisher: "IndyCar",
-          text: [
-            source("2027 Detroit event page", INDYCAR_EVENT_2027),
-            " and ",
-            source("2026 Detroit event page", INDYCAR_EVENT_2026)
-          ]
-        }
-      ],
-      notes: ["Distances by road are map figures, not official figures."]
-    }
-  },
+  circuitGuide: CIRCUIT_GUIDE,
+  template: TEMPLATE,
   photos: []
 }

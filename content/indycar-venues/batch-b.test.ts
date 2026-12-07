@@ -1,7 +1,14 @@
 import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
-import { indyCarSectionHref } from "@/components/indycar/indycar-format"
+import {
+  indyCarPrice,
+  indyCarSectionHref
+} from "@/components/indycar/indycar-format"
+import {
+  CIRCUIT_TYPE_LABELS,
+  circuitTypeForSlug
+} from "@/data/indycar-circuit-types"
 import { KM_PER_MILE, formatDistanceKm } from "@/lib/format-distance"
 import { FORBIDDEN_PUBLIC_COPY } from "@/lib/public-content-hygiene"
 import { getBuiltIndyCarVenue, getBuiltIndyCarVenueForRace } from "./index"
@@ -32,6 +39,7 @@ import {
   ROAD_AMERICA_TRACK_LENGTH_TEXT
 } from "./road-america"
 import { publishedTrackLength } from "./track-length"
+import { factText } from "./template-data"
 import type {
   IndyCarBlock,
   IndyCarContentSection,
@@ -301,7 +309,7 @@ describe("Indianapolis road course pointers", () => {
   })
 
   it("turn every plain-text pointer into one of those links", () => {
-    expect(links).toHaveLength(4)
+    expect(links).toHaveLength(5)
     for (const link of links) {
       expect(link.text).toBe("Indianapolis Motor Speedway guide")
       expect([guide, fanReports], link.url).toContain(link.url)
@@ -324,7 +332,7 @@ describe("Indianapolis road course pointers", () => {
       Array.isArray(footer) && footer.some(segment => typeof segment !== "string" && segment.url === fanReports)
     ).toBe(true)
     const targets = links.map(link => link.url)
-    expect(targets).toEqual([fanReports, guide, guide, guide])
+    expect(targets).toEqual([fanReports, guide, guide, guide, guide])
   })
 })
 
@@ -451,5 +459,323 @@ describe("race-day tips with no page named for them", () => {
         { paragraphs: [CIRCUIT_WHERE_TO_SIT] }
       ])
     }
+  })
+})
+
+/**
+ * The race page layout data. Every figure and sentence in a template is read
+ * from the venue's own guide, and a gap is a pending tile.
+ */
+
+const CURRENCY_MARK = { USD: "US$", CAD: "C$" } as const
+
+const TEMPLATE_EXPECTATIONS: Record<
+  string,
+  {
+    currency: "USD" | "CAD"
+    lowestPrice: number | null
+    blankReason: "not_on_sale" | null
+    scheduleProvisional: boolean
+    /** Tiles with no value yet. */
+    pendingTiles: string[]
+    /** Values that can still change. */
+    warnTiles: string[]
+    /** Places to watch that the copy names. Null where it names none. */
+    views: number | null
+    priceCards: number
+    /** Lead-ins the airports card or a pointer already covers. */
+    coveredElsewhere: string[]
+  }
+> = {
+  "indianapolis-motor-speedway-road-course": {
+    currency: "USD",
+    lowestPrice: 25,
+    blankReason: null,
+    scheduleProvisional: false,
+    pendingTiles: ["Race start", "Laps and distance"],
+    warnTiles: [],
+    views: null,
+    priceCards: 4,
+    coveredElsewhere: ["Parking:"]
+  },
+  "streets-of-detroit": {
+    currency: "USD",
+    lowestPrice: 0,
+    blankReason: null,
+    scheduleProvisional: false,
+    pendingTiles: ["Race start", "Laps and distance"],
+    warnTiles: [],
+    views: 4,
+    priceCards: 4,
+    coveredElsewhere: ["Airport:"]
+  },
+  "road-america": {
+    currency: "USD",
+    lowestPrice: 35,
+    blankReason: null,
+    scheduleProvisional: true,
+    pendingTiles: ["Laps and distance"],
+    warnTiles: [],
+    views: 6,
+    priceCards: 4,
+    coveredElsewhere: []
+  },
+  "mid-ohio-sports-car-course": {
+    currency: "USD",
+    lowestPrice: 55,
+    blankReason: null,
+    scheduleProvisional: false,
+    pendingTiles: ["Race start", "Laps and distance"],
+    warnTiles: [],
+    views: 2,
+    priceCards: 4,
+    coveredElsewhere: ["Airports named by the circuit:"]
+  },
+  "streets-of-markham": {
+    currency: "CAD",
+    lowestPrice: null,
+    blankReason: "not_on_sale",
+    scheduleProvisional: true,
+    pendingTiles: ["Laps and distance", "Tickets from", "Children"],
+    warnTiles: ["Race day", "Race weekend", "Track"],
+    views: null,
+    priceCards: 1,
+    coveredElsewhere: []
+  }
+}
+
+/** Every word of a guide, as written, for checks against the copy. */
+function stringsOf(value: unknown, out: string[] = []): string[] {
+  if (typeof value === "string") out.push(value)
+  else if (Array.isArray(value)) value.forEach(item => stringsOf(item, out))
+  else if (value && typeof value === "object")
+    Object.values(value).forEach(item => stringsOf(item, out))
+  return out
+}
+
+/** A guide as it reads: a bold lead-in stays on its text, links keep their words. */
+function proseOf(value: unknown): string {
+  if (typeof value === "string") return value
+  if (Array.isArray(value)) {
+    return value
+      .map(proseOf)
+      .join(
+        value.some(
+          item =>
+            typeof item === "object" &&
+            item !== null &&
+            !Array.isArray(item) &&
+            "url" in item
+        )
+          ? ""
+          : "\n"
+      )
+  }
+  if (value && typeof value === "object") {
+    const record = value as Record<string, unknown>
+    if (typeof record.text === "string" && typeof record.url === "string") {
+      return record.text
+    }
+    if (typeof record.lead === "string") {
+      return `${record.lead} ${proseOf(record.text)}`
+    }
+    return Object.values(record).map(proseOf).join("\n")
+  }
+  return ""
+}
+
+const raceSectionText = (
+  venue: IndyCarVenue,
+  key: "whereToSit" | "tickets" | "schedule"
+) => stringsOf(venue.racePage![key]).join("\n")
+
+function listItemsOf(venue: IndyCarVenue, key: "gettingThere" | "gettingAround") {
+  return venue.circuitGuide![key].blocks.flatMap(block =>
+    "list" in block ? block.list.items : []
+  )
+}
+
+describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
+  const template = venue.template!
+  const race = venue.racePage!
+  const circuit = venue.circuitGuide!
+  const expected = TEMPLATE_EXPECTATIONS[slug]
+  const guide = proseOf([race, circuit])
+  const mark = CURRENCY_MARK[expected.currency]
+
+  it("holds the race data the guide states, and leaves the rest unfilled", () => {
+    expect(template.race).toEqual({
+      currency: expected.currency,
+      laps: null,
+      distanceKm: null,
+      startTime: null,
+      scheduleProvisional: expected.scheduleProvisional,
+      lowestPrice: {
+        amount: expected.lowestPrice,
+        currency: expected.currency,
+        blankReason: expected.blankReason
+      }
+    })
+    const { amount, blankReason } = template.race.lowestPrice
+    if (amount === null) {
+      expect(blankReason).toBe("not_on_sale")
+      expect(race.statusText).toMatch(/not on sale yet/i)
+      expect(template.priceCards.map(card => [card.price, card.blankReason])).toEqual(
+        template.priceCards.map(() => [null, "not_on_sale"])
+      )
+    } else if (amount === 0) {
+      expect(guide).toMatch(/free on friday/i)
+    } else {
+      expect(guide).toContain(`${mark}${amount}`)
+    }
+    expect(indyCarPrice(90, expected.currency)).toBe(`${mark}90`)
+  })
+
+  it("titles the hero and the track drawing from the guide", () => {
+    expect(template.heroDateText).toBe(factText(race.atAGlance, "Race day"))
+    expect(template.placeText.length).toBeGreaterThan(0)
+    expect(guide).toContain(template.placeText)
+    expect(template.trackCaption).toBe(factText(circuit.atAGlance, "Length"))
+    expect(template.sellerCta.length).toBeGreaterThan(0)
+  })
+
+  it("shows eight tiles, with every gap a pending tile that says what is missing", () => {
+    const tiles = template.tiles
+    expect(tiles).toHaveLength(8)
+    expect(new Set(tiles.map(tile => tile.label)).size).toBe(8)
+    expect(tiles.filter(tile => !tile.value).map(tile => tile.label)).toEqual(
+      expected.pendingTiles
+    )
+    expect(
+      tiles.filter(tile => tile.value && tile.state === "warn").map(tile => tile.label)
+    ).toEqual(expected.warnTiles)
+    for (const tile of tiles) {
+      if (!tile.value || tile.state === "warn") {
+        expect(tile.meta, tile.label).toBeTruthy()
+      }
+      if (tile.label === "Track" || !tile.value) continue
+      expect(guide, `${tile.label}: ${tile.value}`).toContain(tile.value)
+    }
+    const track = tiles.find(tile => tile.label === "Track")!
+    expect(track.value).toBe(
+      `${CIRCUIT_TYPE_LABELS[circuitTypeForSlug(slug)!]}, ${factText(circuit.atAGlance, "Length")}`
+    )
+    const tickets = tiles.find(tile => tile.label === "Tickets from")!
+    if (expected.lowestPrice === null) {
+      expect(tickets.value).toBeNull()
+    } else if (expected.lowestPrice === 0) {
+      expect(tickets.value).not.toMatch(/^US\$\d/)
+    } else {
+      expect(tickets.value).toBe(`${mark}${expected.lowestPrice}`)
+    }
+  })
+
+  it("hides only the at-a-glance rows its tiles already say", () => {
+    const labels = race.atAGlance.rows.map(row => row.label)
+    expect(new Set(template.tileRowLabels).size).toBe(template.tileRowLabels.length)
+    for (const label of template.tileRowLabels) {
+      expect(labels, label).toContain(label)
+    }
+    const hidden = new Set(template.tileRowLabels)
+    expect(labels.filter(label => !hidden.has(label))).toContain("Race")
+    expect(labels.filter(label => !hidden.has(label))).toContain("Official seller")
+  })
+
+  it("prices its cards only with figures the guide prints", () => {
+    expect(template.priceCards).toHaveLength(expected.priceCards)
+    for (const card of template.priceCards) {
+      if (card.price === null) {
+        expect(card.blankReason).toBe("not_on_sale")
+        continue
+      }
+      expect(card.blankReason ?? null).toBeNull()
+      expect(guide, card.title).toContain(`${mark}${card.price}`)
+      expect(card.price).toBeGreaterThan(0)
+    }
+  })
+
+  it("says on its price cards only what the guide says", () => {
+    const haystack = proseOf([race, circuit]).toLowerCase()
+    for (const card of template.priceCards) {
+      const lines = [
+        card.summary ?? "",
+        ...card.includes.map(item => item.text),
+        card.foot ?? ""
+      ]
+      for (const line of lines) {
+        for (const sentence of line.split(/(?<=[.!?])\s+/)) {
+          const words = sentence.trim().replace(/[.!?]+$/, "").trim()
+          if (words.length < 20) continue
+          expect(haystack, `${card.title}: ${sentence}`).toContain(words.toLowerCase())
+        }
+      }
+    }
+  })
+
+  it("lists the views the copy names and places no stand it cannot vouch for", () => {
+    if (expected.views === null) {
+      expect(template.seating).toBeNull()
+      return
+    }
+    const seating = template.seating!
+    expect(seating.pick).toBe("view")
+    expect(seating.stands).toEqual([])
+    expect(seating.zones).toHaveLength(expected.views)
+    expect(new Set(seating.zones.map(zone => zone.id)).size).toBe(expected.views)
+    const whereToSit = raceSectionText(venue, "whereToSit").toLowerCase()
+    for (const zone of seating.zones) {
+      expect(whereToSit, zone.label).toContain(zone.label.toLowerCase())
+      expect(whereToSit, zone.note ?? "").toContain((zone.note ?? "").toLowerCase())
+    }
+  })
+
+  it("carries every airport and place to stay from the guide", () => {
+    expect(template.mapKey).toEqual([])
+    const gettingThere = stringsOf(circuit.gettingThere).join("\n")
+    for (const airport of template.airports) {
+      expect(gettingThere, airport.code).toContain(`(${airport.code})`)
+      if (airport.distanceKm === null) continue
+      const figures = [`${airport.distanceKm} km`, `${airport.distanceKm.toFixed(1)} km`]
+      expect(
+        figures.some(figure => gettingThere.includes(figure)),
+        airport.code
+      ).toBe(true)
+    }
+    const whereToStay = stringsOf(circuit.whereToStay).join("\n")
+    for (const area of template.stayAreas) {
+      expect(whereToStay.toLowerCase(), area.name).toContain(area.name.toLowerCase())
+      if (area.distanceKm === null) continue
+      const figures = [`${area.distanceKm} km`, `${area.distanceKm.toFixed(1)} km`]
+      expect(figures.some(figure => whereToStay.includes(figure)), area.name).toBe(true)
+    }
+  })
+
+  it("loses no travel fact between the guide and the race page cards", () => {
+    const cardItems = template.travelModes.flatMap(mode => mode.items)
+    const items = [
+      ...listItemsOf(venue, "gettingThere"),
+      ...listItemsOf(venue, "gettingAround")
+    ]
+    for (const item of items) {
+      const lead = typeof item === "string" || Array.isArray(item) ? null : item.lead
+      if (lead && expected.coveredElsewhere.includes(lead)) continue
+      expect(cardItems, String(lead ?? item)).toContain(item)
+    }
+    for (const mode of template.travelModes) {
+      expect(mode.id).toMatch(/^[a-z0-9-]+$/)
+      expect(mode.items.length, mode.title).toBeGreaterThan(0)
+    }
+    for (const note of template.travelNotes) {
+      expect(
+        typeof note !== "string" && !Array.isArray(note) ? note.text : note
+      ).not.toBe("")
+    }
+  })
+
+  it("wires no photograph or map, so the page holds their places", () => {
+    expect(venue.photos).toEqual([])
+    expect(JSON.stringify(template)).not.toMatch(
+      /commons\.wikimedia|upload\.wikimedia|\.webp|\.svg|"src"/
+    )
   })
 })

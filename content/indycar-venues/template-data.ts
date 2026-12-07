@@ -2,7 +2,9 @@ import type {
   IndyCarAtAGlance,
   IndyCarContentSection,
   IndyCarIcon,
+  IndyCarListItem,
   IndyCarParagraph,
+  IndyCarTable,
   IndyCarText,
   IndyCarTravelMode
 } from "./types"
@@ -13,7 +15,7 @@ import type {
  */
 
 /** A fact's words, without its links. */
-function plainText(text: IndyCarText): string {
+export function plainText(text: IndyCarText): string {
   return typeof text === "string"
     ? text
     : text.map(segment => (typeof segment === "string" ? segment : segment.text)).join("")
@@ -51,6 +53,69 @@ export function travelMode(
     }
   }
   throw new Error(`No list "${title}" in ${section.key}`)
+}
+
+/** The led items of a section's lists whose lead-ins are named, in that order. */
+export function ledItems(
+  section: IndyCarContentSection,
+  leads: readonly string[]
+): IndyCarListItem[] {
+  const items = section.blocks.flatMap(block =>
+    "list" in block ? block.list.items : []
+  )
+  return leads.map(lead => {
+    const item = items.find(
+      candidate =>
+        typeof candidate !== "string" &&
+        !Array.isArray(candidate) &&
+        candidate.lead === lead
+    )
+    if (!item) throw new Error(`No item "${lead}" in ${section.key}`)
+    return item
+  })
+}
+
+/** A table's rows as items: the first cell leads, and `column` is its text. */
+export function tableItems(
+  table: IndyCarTable,
+  column: number
+): IndyCarListItem[] {
+  return table.rows.map(row => ({ lead: `${row[0]}:`, text: row[column] }))
+}
+
+/** The lowest figure in one cell of a section's table row, by its label. */
+export function tablePrice(
+  section: IndyCarContentSection,
+  label: string,
+  column = 1
+): number | null {
+  for (const block of section.blocks) {
+    if (!("table" in block)) continue
+    const row = block.table.rows.find(cells => cells[0] === label)
+    if (row) return priceRange(row[column]).low
+  }
+  throw new Error(`No table row "${label}" in ${section.key}`)
+}
+
+/** A paragraph that is only a bold label. */
+function isLabel(paragraph: IndyCarParagraph): boolean {
+  return (
+    typeof paragraph !== "string" && !Array.isArray(paragraph) && paragraph.text === ""
+  )
+}
+
+/**
+ * A section's paragraphs for under the travel cards. Without its lead when
+ * `skipLead`, and without lines that are only a label.
+ */
+export function noteParagraphs(
+  section: IndyCarContentSection,
+  skipLead = false
+): IndyCarParagraph[] {
+  const first = section.blocks[0]
+  const lead =
+    skipLead && first && "paragraphs" in first ? first.paragraphs.length : 0
+  return paragraphsOf(section).slice(lead).filter(paragraph => !isLabel(paragraph))
 }
 
 /** The lowest and highest figure of a price as written, such as "US$86–112". */

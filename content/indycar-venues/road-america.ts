@@ -1,8 +1,16 @@
 import { publishedTrackLength } from "./track-length"
+import {
+  factText,
+  ledItems,
+  noteParagraphs,
+  tablePrice
+} from "./template-data"
 import type {
+  IndyCarCircuitGuide,
   IndyCarLink,
   IndyCarRacePage,
   IndyCarSourceLink,
+  IndyCarTemplate,
   IndyCarVenue
 } from "./types"
 
@@ -501,6 +509,510 @@ const RACE_PAGE: IndyCarRacePage = {
   }
 }
 
+const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
+  atAGlance: {
+    rows: [
+      { label: "Circuit", text: "Road America" },
+      { label: "Where", text: "Elkhart Lake, Wisconsin, USA" },
+      { label: "Address", text: "N7390 State Highway 67, Plymouth, WI 53073" },
+      { label: "Opened", text: "1955" },
+      {
+        label: "Length",
+        text: `${ROAD_AMERICA_TRACK_LENGTH_TEXT}, 14 turns`,
+        sourceUrl: INDYCAR_EVENT_2027
+      },
+      { label: "Site", text: "640 acres (259 hectares)" },
+      {
+        label: "Race in 2027",
+        text: "IndyCar race, June 25–27 (event June 24–27)"
+      },
+      {
+        label: "Nearest airport",
+        text: "Sheboygan County Memorial Airport (SBM) for small aircraft, about 18.5 km (12 miles)",
+        wide: true
+      },
+      {
+        label: "Nearest big airports",
+        text: "Green Bay (GRB), Milwaukee (MKE) and Appleton (ATW)",
+        wide: true
+      }
+    ]
+  },
+  trackFacts: {
+    key: "track-facts",
+    title: "Track facts",
+    sourceUrl: INDYCAR_EVENT_2027,
+    blocks: [
+      {
+        list: {
+          items: [
+            {
+              lead: "Length:",
+              text: [
+                `${ROAD_AMERICA_TRACK_LENGTH_TEXT}, as published by IndyCar. Road America's own guide and FAQ give a slightly different figure. See the `,
+                link("FAQ", FAQ),
+                "."
+              ]
+            },
+            { lead: "Turns:", text: "14." },
+            { lead: "Opened:", text: "1955." },
+            { lead: "Type:", text: "a permanent road course." },
+            {
+              lead: "Race distance:",
+              text: "55 laps in 2026. 2027: Not listed yet."
+            },
+            { lead: "Lap record:", text: "Not listed yet." },
+            {
+              lead: "Track map:",
+              text: [
+                "the circuit's maps page has a fan map PDF (opens in a new tab). See ",
+                link("maps", MAPS),
+                "."
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  gettingThere: {
+    key: "getting-there",
+    title: "Getting there",
+    sourceUrl: DIRECTIONS_PARKING,
+    blocks: [
+      {
+        list: {
+          items: [
+            {
+              lead: "Address:",
+              text: "N7390 State Highway 67, Plymouth, WI 53073. The track is by Elkhart Lake."
+            },
+            {
+              lead: "From Green Bay or Minneapolis:",
+              text: "take I-43 south, exit onto Highway 23 west to Plymouth, then Highway 67 north for 5.6 km (3.5 miles)."
+            },
+            {
+              lead: "From Milwaukee or Chicago:",
+              text: "take I-43 north to Highway 57 north, then County Road J west and Highway 67 north."
+            },
+            {
+              lead: "From the west:",
+              text: "take Highway 23 east to Highway 67 north."
+            },
+            {
+              lead: "Gates open at 07:00:",
+              text: "the Main Gate on Highway 67. Gates 3 and 4 on County Road J (Gate 3 is for credentials and golf carts, and Gate 4 is for camping). Gate 5 on Highway 67, Saturday and Sunday only."
+            }
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          { lead: "Airports", text: "" },
+          "All are by road, with car hire. These are map figures, not official figures, and race-weekend traffic will be slower."
+        ]
+      },
+      {
+        table: {
+          columns: ["Airport", "Distance", "Drive time"],
+          rows: [
+            ["Milwaukee Mitchell International (MKE)", "101.7 km (63 miles)", "About 60 minutes"],
+            ["Appleton International (ATW)", "104.8 km (65 miles)", "About 45 minutes"],
+            [
+              "Green Bay Austin Straubel International (GRB)",
+              "89.6 km (56 miles)",
+              "About 60 minutes"
+            ],
+            [
+              "Sheboygan County Memorial (SBM), small aircraft",
+              "18.5 km (12 miles)",
+              "About 10 minutes"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  gettingAround: {
+    key: "getting-around",
+    title: "Getting around on race weekend",
+    blocks: [
+      {
+        list: {
+          items: [
+            {
+              lead: "Parking:",
+              text: "general parking is free with an admission ticket. It is on most grass areas that aren't marked as campsites."
+            },
+            {
+              lead: "Preferred parking:",
+              text: "US$35, Thursday to Sunday, with walk-in paddock access."
+            },
+            {
+              lead: "Club parking:",
+              text: "the Corvette Corral (outside Turn 3, enter Gate 4) and Porsche Park (north of Gate 3, between the start-finish line and Turn 1) are free. You still need a race ticket."
+            },
+            { lead: "Tram:", text: "a free tram runs on Saturday and Sunday." },
+            {
+              lead: "Paddock:",
+              text: "open to fans on foot. Race cars have the right of way."
+            },
+            { lead: "Shuttles from town:", text: "Not listed yet." }
+          ]
+        }
+      }
+    ]
+  },
+  whereToStay: {
+    key: "where-to-stay",
+    title: "Where to stay",
+    blocks: [
+      {
+        paragraphs: [
+          "Pick an area, then check how you'll get to the circuit. Distances are by road, from a map, in normal traffic."
+        ]
+      },
+      {
+        list: {
+          items: [
+            {
+              lead: "Elkhart Lake:",
+              text: "about 4.9 km (3.0 miles), about 8 minutes by car. A village next to the track."
+            },
+            {
+              lead: "Plymouth:",
+              text: "about 7.8 km (4.8 miles), about 10 minutes by car. A town on the Highway 23 and Highway 67 route."
+            },
+            {
+              lead: "Sheboygan:",
+              text: "about 29.0 km (18 miles), about 27 minutes by car. A lakeshore city off I-43."
+            }
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          "The official site points to its area visitor page for places to stay in the Elkhart Lake, Plymouth and Sheboygan area. Hotel names and rates: Not listed yet. Road America has no official hotel list for the IndyCar weekend."
+        ]
+      },
+      { paragraphs: [{ lead: "On site", text: "" }] },
+      {
+        list: {
+          items: [
+            {
+              lead: "Cabins and chalet:",
+              text: "12 trackside cabins along the front straight, each with dedicated parking and a private fire pit, and a hillside five-bedroom chalet. Prices: Not listed yet."
+            },
+            {
+              lead: "Camping:",
+              text: "more than 1,000 sites, mostly about 6 × 12 m. Campers enter through Gate 4."
+            },
+            {
+              lead: "Camping prices:",
+              text: "wristband US$85 per person over 16 (required). Tent pop-up site US$100. RV non-trackside US$200. RV trackside US$375. RV electric non-trackside US$440. RV electric trackside US$520."
+            },
+            {
+              lead: "Camping rules:",
+              text: "each site needs a full-event ticket, and a wristband for each camper over 16. Six people at most per site. No water hook-ups."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  whereToSit: {
+    key: "where-to-sit",
+    title: "Where to sit",
+    blocks: [{ paragraphs: ["Where to sit and ticket prices are on the race page."] }]
+  },
+  faq: [
+    {
+      question: "Where is Road America?",
+      answer:
+        "Elkhart Lake, Wisconsin. The address is N7390 State Highway 67, Plymouth, WI 53073."
+    },
+    {
+      question: "How far is it from Milwaukee airport?",
+      answer: "About 101.7 km (63 miles), about 60 minutes by road."
+    },
+    {
+      question: "How long is the track?",
+      answer: `${ROAD_AMERICA_TRACK_LENGTH_TEXT}, with 14 turns.`
+    },
+    { question: "When do the gates open?", answer: "At 07:00." },
+    {
+      question: "Can I camp?",
+      answer: "Yes. There are more than 1,000 sites. Each needs a full-event ticket."
+    },
+    {
+      question: "Can I walk the paddock?",
+      answer: "Yes. It is open to fans on foot."
+    }
+  ],
+  sources: {
+    intro: "Official pages, checked December 7, 2026.",
+    items: [
+      {
+        publisher: "Road America",
+        text: [
+          source("directions and parking", DIRECTIONS_PARKING),
+          ", ",
+          source("FAQ", FAQ),
+          ", ",
+          source("guide to the weekend", WEEKEND_GUIDE),
+          " and ",
+          source("event page", EVENT_PAGE)
+        ]
+      },
+      {
+        publisher: "Road America",
+        text: [
+          source("lodging", LODGING),
+          ", ",
+          source("camping", CAMPING),
+          ", ",
+          source("area visitor information", AREA_VISITOR),
+          " and ",
+          source("ticket store", TICKET_STORE)
+        ]
+      },
+      {
+        publisher: "IndyCar",
+        text: [source("2027 Road America event page", INDYCAR_EVENT_2027)]
+      }
+    ],
+    notes: ["Distances by road are map figures, not official figures."]
+  }
+}
+
+/** Thursday general admission, the cheapest ticket, read from the table. */
+const LOWEST_PRICE = tablePrice(RACE_PAGE.tickets, "Thursday")
+
+const TEMPLATE: IndyCarTemplate = {
+  race: {
+    currency: "USD",
+    laps: null,
+    distanceKm: null,
+    startTime: null,
+    scheduleProvisional: true,
+    lowestPrice: { amount: LOWEST_PRICE, currency: "USD", blankReason: null }
+  },
+  heroDateText: factText(RACE_PAGE.atAGlance, "Race day"),
+  placeText: factText(CIRCUIT_GUIDE.atAGlance, "Where"),
+  tiles: [
+    {
+      icon: "calendar",
+      label: "Race day",
+      value: factText(RACE_PAGE.atAGlance, "Race day")
+    },
+    {
+      icon: "calendar",
+      label: "Race weekend",
+      value: factText(RACE_PAGE.atAGlance, "IndyCar race weekend"),
+      meta: "Road America runs the whole event from Thursday, June 24 to Sunday, June 27."
+    },
+    {
+      icon: "flag",
+      label: "Support series",
+      value: "INDY NXT by Firestone",
+      meta: "USF Pro 2000, USF 2000, Radical Cup North America and Whelen Mazda MX-5 Cup"
+    },
+    {
+      icon: "gauge",
+      label: "Track",
+      value: `Road course, ${factText(CIRCUIT_GUIDE.atAGlance, "Length")}`
+    },
+    {
+      icon: "flag",
+      label: "Laps and distance",
+      value: null,
+      meta: factText(RACE_PAGE.atAGlance, "Distance")
+    },
+    {
+      icon: "ticket",
+      label: "Tickets from",
+      value: `US$${LOWEST_PRICE}`,
+      meta: "Thursday general admission. Friday US$45, Saturday US$75, Sunday US$85, full event US$170."
+    },
+    {
+      icon: "users",
+      label: "Children",
+      value: "16 and under free",
+      meta: "With a paying adult."
+    },
+    {
+      icon: "flag",
+      label: "Seating",
+      value: "General admission only",
+      meta: "No assigned grandstand seats."
+    }
+  ],
+  tileRowLabels: [
+    "Race day",
+    "IndyCar race weekend",
+    "Distance",
+    "Tickets",
+    "Children",
+    "Seating",
+    "Support series"
+  ],
+  trackCaption: factText(CIRCUIT_GUIDE.atAGlance, "Length"),
+  priceCards: [
+    {
+      title: "Full event, Thursday to Sunday",
+      price: tablePrice(RACE_PAGE.tickets, "Full event, Thursday to Sunday"),
+      unit: "four days",
+      summary: "An advance price. General admission includes gate admission and general parking.",
+      includes: [{ included: true, text: "16 and under free with a paying adult." }],
+      foot: "The store says advance pricing ends June 16, 2027.",
+      featured: true
+    },
+    {
+      title: "Friday general admission",
+      price: tablePrice(RACE_PAGE.tickets, "Friday"),
+      unit: "one day",
+      summary: "Gate admission and general parking.",
+      includes: []
+    },
+    {
+      title: "Saturday general admission",
+      price: tablePrice(RACE_PAGE.tickets, "Saturday"),
+      unit: "one day",
+      summary: "Gate admission and general parking.",
+      includes: [{ included: true, text: "16 and under free with a paying adult." }],
+      foot: "Take the free tram on Saturday and Sunday."
+    },
+    {
+      title: "Sunday general admission",
+      price: tablePrice(RACE_PAGE.tickets, "Sunday"),
+      unit: "race day",
+      summary: "Gate admission and general parking.",
+      includes: [{ included: true, text: "16 and under free with a paying adult." }],
+      foot: "Students with ID get US$10 off at the gate. All sales are final."
+    }
+  ],
+  sellerCta: "Buy from Road America",
+  seating: {
+    pick: "view",
+    zones: [
+      { id: "turn-5", label: "Turn 5", note: "Where many fans head." },
+      { id: "canada-corner", label: "Canada Corner", note: "Where many fans head." },
+      { id: "the-kink", label: "The Kink", note: "Where many fans head." },
+      {
+        id: "the-beach",
+        label: "The Beach area, Turn 11",
+        note: "Another spot the circuit names."
+      },
+      {
+        id: "the-bluffs",
+        label: "The Bluffs and the trails around the facility",
+        note: "Panoramic views."
+      },
+      {
+        id: "family-fun-zone",
+        label: "The Family Fun Zone",
+        note: "Also listed. Its location: Not listed yet."
+      }
+    ],
+    stands: [],
+    mapNote:
+      "Highlights show where each place to watch is. Road America has no reserved grandstand seating."
+  },
+  mapKey: [],
+  airports: [
+    {
+      code: "MKE",
+      name: "Milwaukee Mitchell International",
+      distanceKm: 101.7,
+      notes: ["About 60 minutes by road."]
+    },
+    {
+      code: "ATW",
+      name: "Appleton International",
+      distanceKm: 104.8,
+      notes: ["About 45 minutes by road."]
+    },
+    {
+      code: "GRB",
+      name: "Green Bay Austin Straubel International",
+      distanceKm: 89.6,
+      notes: ["About 60 minutes by road."]
+    },
+    {
+      code: "SBM",
+      name: "Sheboygan County Memorial",
+      distanceKm: 18.5,
+      notes: ["For small aircraft.", "About 10 minutes by road."]
+    }
+  ],
+  stayAreas: [
+    {
+      name: "Elkhart Lake",
+      distanceKm: 4.9,
+      note: "About 8 minutes by car. A village next to the track."
+    },
+    {
+      name: "Plymouth",
+      distanceKm: 7.8,
+      note: "About 10 minutes by car. A town on the Highway 23 and Highway 67 route."
+    },
+    {
+      name: "Sheboygan",
+      distanceKm: 29,
+      note: "About 27 minutes by car. A lakeshore city off I-43."
+    }
+  ],
+  travelModes: [
+    {
+      id: "by-road",
+      icon: "car",
+      title: "By road",
+      items: ledItems(CIRCUIT_GUIDE.gettingThere, [
+        "Address:",
+        "From Green Bay or Minneapolis:",
+        "From Milwaukee or Chicago:",
+        "From the west:",
+        "Gates open at 07:00:"
+      ])
+    },
+    {
+      id: "parking",
+      icon: "parking",
+      title: "Parking",
+      items: ledItems(CIRCUIT_GUIDE.gettingAround, [
+        "Parking:",
+        "Preferred parking:",
+        "Club parking:"
+      ])
+    },
+    {
+      id: "tram-and-paddock",
+      icon: "bus",
+      title: "Tram and paddock",
+      items: ledItems(CIRCUIT_GUIDE.gettingAround, [
+        "Tram:",
+        "Paddock:",
+        "Shuttles from town:"
+      ])
+    },
+    {
+      id: "camping-and-cabins",
+      icon: "camping",
+      title: "Camping and cabins",
+      items: ledItems(CIRCUIT_GUIDE.whereToStay, [
+        "Cabins and chalet:",
+        "Camping:",
+        "Camping prices:",
+        "Camping rules:"
+      ])
+    }
+  ],
+  travelNotes: [
+    ...noteParagraphs(CIRCUIT_GUIDE.gettingThere),
+    ...noteParagraphs(CIRCUIT_GUIDE.whereToStay)
+  ]
+}
+
 export const ROAD_AMERICA: IndyCarVenue = {
   slug: "road-america",
   name: "Road America",
@@ -509,280 +1021,7 @@ export const ROAD_AMERICA: IndyCarVenue = {
   weekend: { start: "2027-06-24", end: "2027-06-27" },
   raceDays: ["2027-06-27"],
   racePage: RACE_PAGE,
-  circuitGuide: {
-    atAGlance: {
-      rows: [
-        { label: "Circuit", text: "Road America" },
-        { label: "Where", text: "Elkhart Lake, Wisconsin, USA" },
-        { label: "Address", text: "N7390 State Highway 67, Plymouth, WI 53073" },
-        { label: "Opened", text: "1955" },
-        {
-          label: "Length",
-          text: `${ROAD_AMERICA_TRACK_LENGTH_TEXT}, 14 turns`,
-          sourceUrl: INDYCAR_EVENT_2027
-        },
-        { label: "Site", text: "640 acres (259 hectares)" },
-        {
-          label: "Race in 2027",
-          text: "IndyCar race, June 25–27 (event June 24–27)"
-        },
-        {
-          label: "Nearest airport",
-          text: "Sheboygan County Memorial Airport (SBM) for small aircraft, about 18.5 km (12 miles)",
-          wide: true
-        },
-        {
-          label: "Nearest big airports",
-          text: "Green Bay (GRB), Milwaukee (MKE) and Appleton (ATW)",
-          wide: true
-        }
-      ]
-    },
-    trackFacts: {
-      key: "track-facts",
-      title: "Track facts",
-      sourceUrl: INDYCAR_EVENT_2027,
-      blocks: [
-        {
-          list: {
-            items: [
-              {
-                lead: "Length:",
-                text: [
-                  `${ROAD_AMERICA_TRACK_LENGTH_TEXT}, as published by IndyCar. Road America's own guide and FAQ give a slightly different figure. See the `,
-                  link("FAQ", FAQ),
-                  "."
-                ]
-              },
-              { lead: "Turns:", text: "14." },
-              { lead: "Opened:", text: "1955." },
-              { lead: "Type:", text: "a permanent road course." },
-              {
-                lead: "Race distance:",
-                text: "55 laps in 2026. 2027: Not listed yet."
-              },
-              { lead: "Lap record:", text: "Not listed yet." },
-              {
-                lead: "Track map:",
-                text: [
-                  "the circuit's maps page has a fan map PDF (opens in a new tab). See ",
-                  link("maps", MAPS),
-                  "."
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    gettingThere: {
-      key: "getting-there",
-      title: "Getting there",
-      sourceUrl: DIRECTIONS_PARKING,
-      blocks: [
-        {
-          list: {
-            items: [
-              {
-                lead: "Address:",
-                text: "N7390 State Highway 67, Plymouth, WI 53073. The track is by Elkhart Lake."
-              },
-              {
-                lead: "From Green Bay or Minneapolis:",
-                text: "take I-43 south, exit onto Highway 23 west to Plymouth, then Highway 67 north for 5.6 km (3.5 miles)."
-              },
-              {
-                lead: "From Milwaukee or Chicago:",
-                text: "take I-43 north to Highway 57 north, then County Road J west and Highway 67 north."
-              },
-              {
-                lead: "From the west:",
-                text: "take Highway 23 east to Highway 67 north."
-              },
-              {
-                lead: "Gates open at 07:00:",
-                text: "the Main Gate on Highway 67. Gates 3 and 4 on County Road J (Gate 3 is for credentials and golf carts, and Gate 4 is for camping). Gate 5 on Highway 67, Saturday and Sunday only."
-              }
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            { lead: "Airports", text: "" },
-            "All are by road, with car hire. These are map figures, not official figures, and race-weekend traffic will be slower."
-          ]
-        },
-        {
-          table: {
-            columns: ["Airport", "Distance", "Drive time"],
-            rows: [
-              ["Milwaukee Mitchell International (MKE)", "101.7 km (63 miles)", "About 60 minutes"],
-              ["Appleton International (ATW)", "104.8 km (65 miles)", "About 45 minutes"],
-              [
-                "Green Bay Austin Straubel International (GRB)",
-                "89.6 km (56 miles)",
-                "About 60 minutes"
-              ],
-              [
-                "Sheboygan County Memorial (SBM), small aircraft",
-                "18.5 km (12 miles)",
-                "About 10 minutes"
-              ]
-            ]
-          }
-        }
-      ]
-    },
-    gettingAround: {
-      key: "getting-around",
-      title: "Getting around on race weekend",
-      blocks: [
-        {
-          list: {
-            items: [
-              {
-                lead: "Parking:",
-                text: "general parking is free with an admission ticket. It is on most grass areas that aren't marked as campsites."
-              },
-              {
-                lead: "Preferred parking:",
-                text: "US$35, Thursday to Sunday, with walk-in paddock access."
-              },
-              {
-                lead: "Club parking:",
-                text: "the Corvette Corral (outside Turn 3, enter Gate 4) and Porsche Park (north of Gate 3, between the start-finish line and Turn 1) are free. You still need a race ticket."
-              },
-              { lead: "Tram:", text: "a free tram runs on Saturday and Sunday." },
-              {
-                lead: "Paddock:",
-                text: "open to fans on foot. Race cars have the right of way."
-              },
-              { lead: "Shuttles from town:", text: "Not listed yet." }
-            ]
-          }
-        }
-      ]
-    },
-    whereToStay: {
-      key: "where-to-stay",
-      title: "Where to stay",
-      blocks: [
-        {
-          paragraphs: [
-            "Pick an area, then check how you'll get to the circuit. Distances are by road, from a map, in normal traffic."
-          ]
-        },
-        {
-          list: {
-            items: [
-              {
-                lead: "Elkhart Lake:",
-                text: "about 4.9 km (3.0 miles), about 8 minutes by car. A village next to the track."
-              },
-              {
-                lead: "Plymouth:",
-                text: "about 7.8 km (4.8 miles), about 10 minutes by car. A town on the Highway 23 and Highway 67 route."
-              },
-              {
-                lead: "Sheboygan:",
-                text: "about 29.0 km (18 miles), about 27 minutes by car. A lakeshore city off I-43."
-              }
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            "The official site points to its area visitor page for places to stay in the Elkhart Lake, Plymouth and Sheboygan area. Hotel names and rates: Not listed yet. Road America has no official hotel list for the IndyCar weekend."
-          ]
-        },
-        { paragraphs: [{ lead: "On site", text: "" }] },
-        {
-          list: {
-            items: [
-              {
-                lead: "Cabins and chalet:",
-                text: "12 trackside cabins along the front straight, each with dedicated parking and a private fire pit, and a hillside five-bedroom chalet. Prices: Not listed yet."
-              },
-              {
-                lead: "Camping:",
-                text: "more than 1,000 sites, mostly about 6 × 12 m. Campers enter through Gate 4."
-              },
-              {
-                lead: "Camping prices:",
-                text: "wristband US$85 per person over 16 (required). Tent pop-up site US$100. RV non-trackside US$200. RV trackside US$375. RV electric non-trackside US$440. RV electric trackside US$520."
-              },
-              {
-                lead: "Camping rules:",
-                text: "each site needs a full-event ticket, and a wristband for each camper over 16. Six people at most per site. No water hook-ups."
-              }
-            ]
-          }
-        }
-      ]
-    },
-    whereToSit: {
-      key: "where-to-sit",
-      title: "Where to sit",
-      blocks: [{ paragraphs: ["Where to sit and ticket prices are on the race page."] }]
-    },
-    faq: [
-      {
-        question: "Where is Road America?",
-        answer:
-          "Elkhart Lake, Wisconsin. The address is N7390 State Highway 67, Plymouth, WI 53073."
-      },
-      {
-        question: "How far is it from Milwaukee airport?",
-        answer: "About 101.7 km (63 miles), about 60 minutes by road."
-      },
-      {
-        question: "How long is the track?",
-        answer: `${ROAD_AMERICA_TRACK_LENGTH_TEXT}, with 14 turns.`
-      },
-      { question: "When do the gates open?", answer: "At 07:00." },
-      {
-        question: "Can I camp?",
-        answer: "Yes. There are more than 1,000 sites. Each needs a full-event ticket."
-      },
-      {
-        question: "Can I walk the paddock?",
-        answer: "Yes. It is open to fans on foot."
-      }
-    ],
-    sources: {
-      intro: "Official pages, checked December 7, 2026.",
-      items: [
-        {
-          publisher: "Road America",
-          text: [
-            source("directions and parking", DIRECTIONS_PARKING),
-            ", ",
-            source("FAQ", FAQ),
-            ", ",
-            source("guide to the weekend", WEEKEND_GUIDE),
-            " and ",
-            source("event page", EVENT_PAGE)
-          ]
-        },
-        {
-          publisher: "Road America",
-          text: [
-            source("lodging", LODGING),
-            ", ",
-            source("camping", CAMPING),
-            ", ",
-            source("area visitor information", AREA_VISITOR),
-            " and ",
-            source("ticket store", TICKET_STORE)
-          ]
-        },
-        {
-          publisher: "IndyCar",
-          text: [source("2027 Road America event page", INDYCAR_EVENT_2027)]
-        }
-      ],
-      notes: ["Distances by road are map figures, not official figures."]
-    }
-  },
+  circuitGuide: CIRCUIT_GUIDE,
+  template: TEMPLATE,
   photos: []
 }

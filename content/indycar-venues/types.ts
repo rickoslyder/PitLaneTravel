@@ -211,7 +211,7 @@ export interface IndyCarCircuitGuide {
  * the guide, so the two cannot drift apart.
  */
 
-export type IndyCarCurrency = "USD" | "EUR"
+export type IndyCarCurrency = "USD" | "EUR" | "CAD"
 
 /** How sure we are of where a stand sits. Unmapped stands get no zone. */
 export type IndyCarPositionConfidence = "official" | "approximate" | "unmapped"

@@ -1,7 +1,16 @@
+import {
+  factText,
+  ledItems,
+  noteParagraphs,
+  tablePrice,
+  travelMode
+} from "./template-data"
 import type {
+  IndyCarCircuitGuide,
   IndyCarLink,
   IndyCarRacePage,
   IndyCarSourceLink,
+  IndyCarTemplate,
   IndyCarVenue
 } from "./types"
 
@@ -42,6 +51,9 @@ const cells = (row: string) => row.split(" | ")
 
 /** The race title as the race page shows it. */
 export const MID_OHIO_2027_DISPLAY_TITLE = "Mid-Ohio 2027"
+
+const START_TIME_ANSWER =
+  "Not listed yet. The 2026 race started at 12:30 Eastern Time. That is a pattern, not a 2027 time."
 
 const RACE_PAGE: IndyCarRacePage = {
   title: MID_OHIO_2027_DISPLAY_TITLE,
@@ -414,7 +426,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        "Not listed yet. The 2026 race started at 12:30 Eastern Time. That is a pattern, not a 2027 time."
+        START_TIME_ANSWER
     },
     {
       question: "How much are tickets?",
@@ -480,6 +492,430 @@ const RACE_PAGE: IndyCarRacePage = {
   }
 }
 
+const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
+  atAGlance: {
+    rows: [
+      { label: "Circuit", text: "Mid-Ohio Sports Car Course" },
+      { label: "Where", text: "Lexington, Ohio, USA" },
+      { label: "Address", text: "7721 Steam Corners Road (CR 37), Lexington, OH 44904" },
+      {
+        label: "Length",
+        text: "3.634 km (2.258 miles), 13 turns, IndyCar layout",
+        sourceUrl: INDYCAR_EVENT_2027
+      },
+      { label: "Site", text: "380 acres (154 hectares)" },
+      { label: "Race in 2027", text: "IndyCar race, July 2–4" },
+      { label: "Between", text: "Columbus and Cleveland, off I-71" },
+      {
+        label: "Nearest big airports",
+        text: "John Glenn Columbus (CMH) and Cleveland Hopkins (CLE)",
+        wide: true
+      },
+      { label: "Small aircraft", text: "Mansfield Lahm" }
+    ]
+  },
+  trackFacts: {
+    key: "track-facts",
+    title: "Track facts",
+    sourceUrl: INDYCAR_EVENT_2027,
+    blocks: [
+      {
+        list: {
+          items: [
+            {
+              lead: "Length:",
+              text: "3.634 km (2.258 miles), 13 turns, as published by IndyCar."
+            },
+            {
+              lead: "Surface and setting:",
+              text: "natural terrain. The racing surface is about 12 m wide."
+            },
+            { lead: "Pit lane:", text: "the pit-lane entry is tricky." },
+            {
+              lead: "Other layout:",
+              text: "the facility also has a 3.862 km (2.4 mile) layout with 15 turns."
+            },
+            {
+              lead: "Race distance:",
+              text: "90 laps in 2026, about 327 km (203 miles). 2027: Not listed yet."
+            },
+            { lead: "Lap record:", text: "Not listed yet." },
+            {
+              lead: "Track map:",
+              text: [
+                link("the facility map", FACILITY_MAP),
+                " (opens in a new tab)."
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  gettingThere: {
+    key: "getting-there",
+    title: "Getting there",
+    blocks: [
+      {
+        list: {
+          items: [
+            {
+              lead: "Address:",
+              text: "7721 Steam Corners Road (CR 37), Lexington, OH 44904, off I-71."
+            },
+            {
+              lead: "Official drive times:",
+              text: "Columbus about 1 hour. Akron and Canton about 1 hour 10 minutes. Cleveland about 1 hour 20 minutes. Detroit and Toledo 2.5 to 3 hours. Fort Wayne about 3 hours."
+            },
+            {
+              lead: "Airports named by the circuit:",
+              text: "Cleveland Hopkins, John Glenn Columbus and Mansfield Lahm (small aircraft)."
+            },
+            {
+              lead: "Gates:",
+              text: "Gate 1 is the main gate (sales and advance tickets). Gate 3 is will-call, credentials and registration. Gate 6 North is exit only."
+            }
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          { lead: "Airports, by road", text: "" },
+          "These are map figures, not official figures."
+        ]
+      },
+      {
+        table: {
+          columns: ["Airport", "Distance", "Drive time"],
+          rows: [
+            ["John Glenn Columbus (CMH)", "99.4 km (62 miles)", "About 81 minutes"],
+            ["Cleveland Hopkins (CLE)", "129.6 km (81 miles)", "About 100 minutes"],
+            [
+              "Mansfield Lahm (MFD), small aircraft",
+              "28.4 km (18 miles)",
+              "About 34 minutes"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  gettingAround: {
+    key: "getting-around",
+    title: "Getting around on race weekend",
+    blocks: [
+      {
+        list: {
+          items: [
+            {
+              lead: "Parking:",
+              text: "general parking is free, in the southeast near Gate 3."
+            },
+            { lead: "Infield passes:", text: "limited, and you need a spectator ticket." },
+            { lead: "Shuttles:", text: "run at most events. 2027: Not listed yet." },
+            {
+              lead: "Leaving:",
+              text: 'outbound traffic uses both lanes and ends in a "no choice" exit pattern. Arrive early on Sunday.'
+            },
+            { lead: "Roadworks:", text: "check ohgo.com." },
+            {
+              lead: "Spectator bikes:",
+              text: "allowed, but not in the paddock or pit. The limit is 32 km/h (20 mph)."
+            }
+          ]
+        }
+      }
+    ]
+  },
+  whereToStay: {
+    key: "where-to-stay",
+    title: "Where to stay",
+    blocks: [
+      {
+        paragraphs: [
+          "Pick an area, then check how you'll get to the circuit. Distances are by road, from a map, in normal traffic."
+        ]
+      },
+      {
+        list: {
+          items: [
+            {
+              lead: "Lexington:",
+              text: "about 5.8 km (3.6 miles), about 9 minutes by car."
+            },
+            {
+              lead: "Bellville and Mansfield:",
+              text: "about 11.3 km (7 miles), about 19 minutes by car."
+            }
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          "The circuit points to Destination Mansfield for places to stay: 800-642-8282. Hotel names and rates: Not listed yet. Mid-Ohio has no official accommodation list for the IndyCar race beyond that."
+        ]
+      },
+      {
+        list: {
+          title: "Camping",
+          items: [
+            "Primitive sites. No hookups. No camping in the infield or in the parking lots.",
+            "About 93 sq m per site, with a maximum of three units.",
+            "A weekend ticket is required.",
+            "Entry on Thursday at 09:00 (season pass) or 17:00 (everyone else). Load-in after 21:00 is staged until 07:00.",
+            "Quiet hours are 22:00–06:00. Stay until 10:00 on Monday.",
+            "Showers and dump stations are on site."
+          ]
+        }
+      }
+    ]
+  },
+  whereToSit: {
+    key: "where-to-sit",
+    title: "Where to sit",
+    blocks: [{ paragraphs: ["Where to sit and ticket prices are on the race page."] }]
+  },
+  faq: [
+    {
+      question: "Where is Mid-Ohio?",
+      answer: "Lexington, Ohio, off I-71, between Columbus and Cleveland."
+    },
+    {
+      question: "How far is it from Columbus airport?",
+      answer:
+        "About 99.4 km (62 miles), about 81 minutes by road. The circuit says Columbus is about 1 hour away."
+    },
+    {
+      question: "How long is the track?",
+      answer: "3.634 km (2.258 miles), with 13 turns."
+    },
+    {
+      question: "Is there camping?",
+      answer: "Yes, on primitive sites with no hookups. A weekend ticket is required."
+    },
+    {
+      question: "Can I bring a bike?",
+      answer: "Yes, for spectators. Not in the paddock or pit."
+    }
+  ],
+  sources: {
+    intro: "Official pages, checked December 7, 2026.",
+    items: [
+      {
+        publisher: "Mid-Ohio",
+        text: [
+          source("A to Z info guide", A_TO_Z),
+          ", ",
+          source("fan guide", FAN_GUIDE),
+          ", ",
+          source("camping", CAMPING),
+          " and ",
+          source("facility map", FACILITY_MAP)
+        ]
+      },
+      {
+        publisher: "IndyCar",
+        text: [
+          source("2027 Mid-Ohio event page", INDYCAR_EVENT_2027),
+          " and ",
+          source("2026 Mid-Ohio event page", INDYCAR_EVENT_2026)
+        ]
+      }
+    ],
+    notes: ["Distances by road are map figures, not official figures."]
+  }
+}
+
+/** Friday or Saturday general admission in advance, the cheapest ticket, read from the table. */
+const LOWEST_PRICE = tablePrice(RACE_PAGE.tickets, "General admission, Saturday")
+
+const CHILDREN_INCLUDED = {
+  included: true,
+  text: "Children 12 and under are free in general admission and the paddock with a ticketed adult."
+}
+const CHILD_TICKET_INCLUDED = {
+  included: false,
+  text: "In the grandstand they still need a grandstand ticket."
+}
+const GRANDSTAND_SUMMARY =
+  "A grandstand ticket includes general admission plus a reserved seat with a view from the Keyhole to the Esses."
+
+const TEMPLATE: IndyCarTemplate = {
+  race: {
+    currency: "USD",
+    laps: null,
+    distanceKm: null,
+    startTime: null,
+    scheduleProvisional: false,
+    lowestPrice: { amount: LOWEST_PRICE, currency: "USD", blankReason: null }
+  },
+  heroDateText: factText(RACE_PAGE.atAGlance, "Race day"),
+  placeText: factText(CIRCUIT_GUIDE.atAGlance, "Where"),
+  tiles: [
+    {
+      icon: "calendar",
+      label: "Race day",
+      value: factText(RACE_PAGE.atAGlance, "Race day")
+    },
+    {
+      icon: "calendar",
+      label: "Race weekend",
+      value: "Friday, July 2 to Sunday, July 4, 2027",
+      meta: "IndyCar. Fan activities from Thursday, July 1."
+    },
+    { icon: "flag", label: "Race start", value: null, meta: START_TIME_ANSWER },
+    {
+      icon: "gauge",
+      label: "Track",
+      value: `Road course, ${factText(CIRCUIT_GUIDE.atAGlance, "Length")}`
+    },
+    {
+      icon: "flag",
+      label: "Laps and distance",
+      value: null,
+      meta: factText(RACE_PAGE.atAGlance, "Distance")
+    },
+    {
+      icon: "ticket",
+      label: "Tickets from",
+      value: `US$${LOWEST_PRICE}`,
+      meta: "Friday or Saturday general admission. Weekend grandstand US$100 in advance."
+    },
+    { icon: "users", label: "Children", value: "12 and under free", meta: "With a ticketed adult." },
+    {
+      icon: "calendar",
+      label: "Gates",
+      value: factText(RACE_PAGE.atAGlance, "Gates"),
+      meta: "Visitors who aren't camping must be off the premises by 19:00."
+    }
+  ],
+  tileRowLabels: [
+    "Race day",
+    "Race weekend",
+    "Race start",
+    "Distance",
+    "Tickets",
+    "Children",
+    "Gates"
+  ],
+  trackCaption: factText(CIRCUIT_GUIDE.atAGlance, "Length"),
+  priceCards: [
+    {
+      title: "General admission, Friday or Saturday",
+      price: LOWEST_PRICE,
+      from: true,
+      unit: "advance price",
+      summary:
+        "Grandstands are open to general admission ticket holders on Friday and Saturday, and reserved on Sunday.",
+      includes: [CHILDREN_INCLUDED],
+      foot: "US$65 standard. Advance prices end March 31, 2027."
+    },
+    {
+      title: "General admission, Sunday",
+      price: tablePrice(RACE_PAGE.tickets, "General admission, Sunday"),
+      unit: "advance price",
+      summary: "Reserved on Sunday.",
+      includes: [CHILDREN_INCLUDED],
+      foot: "US$75 standard."
+    },
+    {
+      title: "Grandstand, Sunday",
+      price: tablePrice(RACE_PAGE.tickets, "Grandstand, Sunday"),
+      unit: "advance price",
+      summary: GRANDSTAND_SUMMARY,
+      includes: [CHILDREN_INCLUDED, CHILD_TICKET_INCLUDED],
+      foot: "US$85 standard."
+    },
+    {
+      title: "Grandstand, weekend",
+      price: tablePrice(RACE_PAGE.tickets, "Grandstand, weekend"),
+      unit: "advance price",
+      summary: GRANDSTAND_SUMMARY,
+      includes: [CHILDREN_INCLUDED, CHILD_TICKET_INCLUDED],
+      foot: "US$110 standard. Advance prices end March 31, 2027.",
+      featured: true
+    }
+  ],
+  sellerCta: "Buy from the Mid-Ohio Sports Car Course",
+  seating: {
+    pick: "view",
+    zones: [
+      {
+        id: "grandstand",
+        label: "Grandstand",
+        note: "A reserved seat with a view from the Keyhole to the Esses."
+      },
+      {
+        id: "the-mounds",
+        label: "The mounds",
+        note: "The amphitheatre mounds allow chairs. They don't allow tents or canopies."
+      }
+    ],
+    stands: [],
+    mapNote: "Highlights show where each place to watch is."
+  },
+  mapKey: [],
+  airports: [
+    {
+      code: "CMH",
+      name: "John Glenn Columbus",
+      distanceKm: 99.4,
+      notes: ["About 81 minutes by road."]
+    },
+    {
+      code: "CLE",
+      name: "Cleveland Hopkins",
+      distanceKm: 129.6,
+      notes: ["About 100 minutes by road."]
+    },
+    {
+      code: "MFD",
+      name: "Mansfield Lahm",
+      distanceKm: 28.4,
+      notes: ["For small aircraft.", "About 34 minutes by road."]
+    }
+  ],
+  stayAreas: [
+    { name: "Lexington", distanceKm: 5.8, note: "About 9 minutes by car." },
+    {
+      name: "Bellville and Mansfield",
+      distanceKm: 11.3,
+      note: "About 19 minutes by car."
+    }
+  ],
+  travelModes: [
+    {
+      id: "by-road",
+      icon: "car",
+      title: "By road",
+      items: ledItems(CIRCUIT_GUIDE.gettingThere, [
+        "Address:",
+        "Official drive times:",
+        "Gates:"
+      ])
+    },
+    {
+      id: "parking-and-leaving",
+      icon: "parking",
+      title: "Parking and leaving",
+      items: ledItems(CIRCUIT_GUIDE.gettingAround, [
+        "Parking:",
+        "Infield passes:",
+        "Leaving:",
+        "Roadworks:"
+      ])
+    },
+    {
+      id: "shuttles-and-bikes",
+      icon: "bus",
+      title: "Shuttles and bikes",
+      items: ledItems(CIRCUIT_GUIDE.gettingAround, ["Shuttles:", "Spectator bikes:"])
+    },
+    travelMode(CIRCUIT_GUIDE.whereToStay, "camping", "Camping")
+  ],
+  travelNotes: [...noteParagraphs(CIRCUIT_GUIDE.whereToStay)]
+}
+
 export const MID_OHIO_SPORTS_CAR_COURSE: IndyCarVenue = {
   slug: "mid-ohio-sports-car-course",
   name: "Mid-Ohio Sports Car Course",
@@ -488,238 +924,7 @@ export const MID_OHIO_SPORTS_CAR_COURSE: IndyCarVenue = {
   weekend: { start: "2027-07-02", end: "2027-07-04" },
   raceDays: ["2027-07-04"],
   racePage: RACE_PAGE,
-  circuitGuide: {
-    atAGlance: {
-      rows: [
-        { label: "Circuit", text: "Mid-Ohio Sports Car Course" },
-        { label: "Where", text: "Lexington, Ohio, USA" },
-        { label: "Address", text: "7721 Steam Corners Road (CR 37), Lexington, OH 44904" },
-        {
-          label: "Length",
-          text: "3.634 km (2.258 miles), 13 turns, IndyCar layout",
-          sourceUrl: INDYCAR_EVENT_2027
-        },
-        { label: "Site", text: "380 acres (154 hectares)" },
-        { label: "Race in 2027", text: "IndyCar race, July 2–4" },
-        { label: "Between", text: "Columbus and Cleveland, off I-71" },
-        {
-          label: "Nearest big airports",
-          text: "John Glenn Columbus (CMH) and Cleveland Hopkins (CLE)",
-          wide: true
-        },
-        { label: "Small aircraft", text: "Mansfield Lahm" }
-      ]
-    },
-    trackFacts: {
-      key: "track-facts",
-      title: "Track facts",
-      sourceUrl: INDYCAR_EVENT_2027,
-      blocks: [
-        {
-          list: {
-            items: [
-              {
-                lead: "Length:",
-                text: "3.634 km (2.258 miles), 13 turns, as published by IndyCar."
-              },
-              {
-                lead: "Surface and setting:",
-                text: "natural terrain. The racing surface is about 12 m wide."
-              },
-              { lead: "Pit lane:", text: "the pit-lane entry is tricky." },
-              {
-                lead: "Other layout:",
-                text: "the facility also has a 3.862 km (2.4 mile) layout with 15 turns."
-              },
-              {
-                lead: "Race distance:",
-                text: "90 laps in 2026, about 327 km (203 miles). 2027: Not listed yet."
-              },
-              { lead: "Lap record:", text: "Not listed yet." },
-              {
-                lead: "Track map:",
-                text: [
-                  link("the facility map", FACILITY_MAP),
-                  " (opens in a new tab)."
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    gettingThere: {
-      key: "getting-there",
-      title: "Getting there",
-      blocks: [
-        {
-          list: {
-            items: [
-              {
-                lead: "Address:",
-                text: "7721 Steam Corners Road (CR 37), Lexington, OH 44904, off I-71."
-              },
-              {
-                lead: "Official drive times:",
-                text: "Columbus about 1 hour. Akron and Canton about 1 hour 10 minutes. Cleveland about 1 hour 20 minutes. Detroit and Toledo 2.5 to 3 hours. Fort Wayne about 3 hours."
-              },
-              {
-                lead: "Airports named by the circuit:",
-                text: "Cleveland Hopkins, John Glenn Columbus and Mansfield Lahm (small aircraft)."
-              },
-              {
-                lead: "Gates:",
-                text: "Gate 1 is the main gate (sales and advance tickets). Gate 3 is will-call, credentials and registration. Gate 6 North is exit only."
-              }
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            { lead: "Airports, by road", text: "" },
-            "These are map figures, not official figures."
-          ]
-        },
-        {
-          table: {
-            columns: ["Airport", "Distance", "Drive time"],
-            rows: [
-              ["John Glenn Columbus (CMH)", "99.4 km (62 miles)", "About 81 minutes"],
-              ["Cleveland Hopkins (CLE)", "129.6 km (81 miles)", "About 100 minutes"],
-              [
-                "Mansfield Lahm (MFD), small aircraft",
-                "28.4 km (18 miles)",
-                "About 34 minutes"
-              ]
-            ]
-          }
-        }
-      ]
-    },
-    gettingAround: {
-      key: "getting-around",
-      title: "Getting around on race weekend",
-      blocks: [
-        {
-          list: {
-            items: [
-              {
-                lead: "Parking:",
-                text: "general parking is free, in the southeast near Gate 3."
-              },
-              { lead: "Infield passes:", text: "limited, and you need a spectator ticket." },
-              { lead: "Shuttles:", text: "run at most events. 2027: Not listed yet." },
-              {
-                lead: "Leaving:",
-                text: 'outbound traffic uses both lanes and ends in a "no choice" exit pattern. Arrive early on Sunday.'
-              },
-              { lead: "Roadworks:", text: "check ohgo.com." },
-              {
-                lead: "Spectator bikes:",
-                text: "allowed, but not in the paddock or pit. The limit is 32 km/h (20 mph)."
-              }
-            ]
-          }
-        }
-      ]
-    },
-    whereToStay: {
-      key: "where-to-stay",
-      title: "Where to stay",
-      blocks: [
-        {
-          paragraphs: [
-            "Pick an area, then check how you'll get to the circuit. Distances are by road, from a map, in normal traffic."
-          ]
-        },
-        {
-          list: {
-            items: [
-              {
-                lead: "Lexington:",
-                text: "about 5.8 km (3.6 miles), about 9 minutes by car."
-              },
-              {
-                lead: "Bellville and Mansfield:",
-                text: "about 11.3 km (7 miles), about 19 minutes by car."
-              }
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            "The circuit points to Destination Mansfield for places to stay: 800-642-8282. Hotel names and rates: Not listed yet. Mid-Ohio has no official accommodation list for the IndyCar race beyond that."
-          ]
-        },
-        {
-          list: {
-            title: "Camping",
-            items: [
-              "Primitive sites. No hookups. No camping in the infield or in the parking lots.",
-              "About 93 sq m per site, with a maximum of three units.",
-              "A weekend ticket is required.",
-              "Entry on Thursday at 09:00 (season pass) or 17:00 (everyone else). Load-in after 21:00 is staged until 07:00.",
-              "Quiet hours are 22:00–06:00. Stay until 10:00 on Monday.",
-              "Showers and dump stations are on site."
-            ]
-          }
-        }
-      ]
-    },
-    whereToSit: {
-      key: "where-to-sit",
-      title: "Where to sit",
-      blocks: [{ paragraphs: ["Where to sit and ticket prices are on the race page."] }]
-    },
-    faq: [
-      {
-        question: "Where is Mid-Ohio?",
-        answer: "Lexington, Ohio, off I-71, between Columbus and Cleveland."
-      },
-      {
-        question: "How far is it from Columbus airport?",
-        answer:
-          "About 99.4 km (62 miles), about 81 minutes by road. The circuit says Columbus is about 1 hour away."
-      },
-      {
-        question: "How long is the track?",
-        answer: "3.634 km (2.258 miles), with 13 turns."
-      },
-      {
-        question: "Is there camping?",
-        answer: "Yes, on primitive sites with no hookups. A weekend ticket is required."
-      },
-      {
-        question: "Can I bring a bike?",
-        answer: "Yes, for spectators. Not in the paddock or pit."
-      }
-    ],
-    sources: {
-      intro: "Official pages, checked December 7, 2026.",
-      items: [
-        {
-          publisher: "Mid-Ohio",
-          text: [
-            source("A to Z info guide", A_TO_Z),
-            ", ",
-            source("fan guide", FAN_GUIDE),
-            ", ",
-            source("camping", CAMPING),
-            " and ",
-            source("facility map", FACILITY_MAP)
-          ]
-        },
-        {
-          publisher: "IndyCar",
-          text: [
-            source("2027 Mid-Ohio event page", INDYCAR_EVENT_2027),
-            " and ",
-            source("2026 Mid-Ohio event page", INDYCAR_EVENT_2026)
-          ]
-        }
-      ],
-      notes: ["Distances by road are map figures, not official figures."]
-    }
-  },
+  circuitGuide: CIRCUIT_GUIDE,
+  template: TEMPLATE,
   photos: []
 }

@@ -1,7 +1,19 @@
+import {
+  factText,
+  ledItems,
+  noteParagraphs,
+  priceRange,
+  tableItems,
+  tablePrice,
+  travelMode
+} from "./template-data"
 import type {
+  IndyCarCircuitGuide,
   IndyCarLink,
   IndyCarRacePage,
   IndyCarSourceLink,
+  IndyCarTable,
+  IndyCarTemplate,
   IndyCarVenue
 } from "./types"
 
@@ -88,6 +100,13 @@ export const IMS_CIRCUIT_FAN_REPORTS_PATH =
 export const IMS_ROAD_COURSE_COOLER_TEXT =
   "46 × 38 × 38 cm (18 × 15 × 15 in)"
 
+const FRIDAY_PROGRAMME =
+  "Practice and qualifying. A full-field autograph session is named on the Friday page. Time: Not listed yet."
+const SATURDAY_PROGRAMME =
+  "Race day. INDY NXT on track. IndyCar race. Times: Not listed yet."
+const START_TIME_ANSWER =
+  "Not listed yet. The 2026 race started at 16:30 Eastern Time. That is a pattern, not a 2027 time."
+
 const RACE_PAGE: IndyCarRacePage = {
   title: IMS_ROAD_COURSE_2027_DISPLAY_TITLE,
   statusText:
@@ -168,18 +187,12 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             date: "2027-05-14",
             dateText: "Friday, May 14",
-            items: [
-              {
-                text: "Practice and qualifying. A full-field autograph session is named on the Friday page. Time: Not listed yet."
-              }
-            ]
+            items: [{ text: FRIDAY_PROGRAMME }]
           },
           {
             date: "2027-05-15",
             dateText: "Saturday, May 15",
-            items: [
-              { text: "Race day. INDY NXT on track. IndyCar race. Times: Not listed yet." }
-            ]
+            items: [{ text: SATURDAY_PROGRAMME }]
           }
         ]
       },
@@ -558,8 +571,7 @@ const RACE_PAGE: IndyCarRacePage = {
     },
     {
       question: "What time does the race start?",
-      answer:
-        "Not listed yet. The 2026 race started at 16:30 Eastern Time. That is a pattern, not a 2027 time."
+      answer: START_TIME_ANSWER
     },
     {
       question: "How much are tickets?",
@@ -668,6 +680,401 @@ const RACE_PAGE: IndyCarRacePage = {
   }
 }
 
+/** The speedway's 2026 race-day parking, as its parking page still shows it. */
+const RACE_DAY_PARKING_2026: IndyCarTable = {
+  columns: ["Race day, 2026", "Price"],
+  rows: [
+    ["Lot 7 (North 40), enter Gate 10 from 30th Street", "Free"],
+    ["Lot 1A, Lot 2 and Main Gate Lot", "US$20"],
+    ["Gate 1 Lot", "US$50"],
+    ["Infield Turn 3", "Pre-purchase only"],
+    ["Motorcycles, South Carousel Lot via Gate 2", "Free"],
+    ["Buses", "Lot 9A and Lot 3P"]
+  ]
+}
+
+const FRIDAY_PARKING_2026: IndyCarTable = {
+  columns: ["Friday, 2026", "Price"],
+  rows: [
+    ["Lot 7 and Infield Turn 3", "Free"],
+    ["Lot 1A, Lot 2 and Main Gate Lot", "US$10"]
+  ]
+}
+
+const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
+  atAGlance: {
+    rows: [
+      { label: "Circuit", text: "Indianapolis Motor Speedway road course" },
+      { label: "Address", text: "4790 W 16th Street, Indianapolis, IN 46222" },
+      {
+        label: "Race in 2027",
+        text: "Indianapolis road-course race, May 14–15"
+      },
+      { label: "Length", text: "3.925 km (2.439 miles), 14 turns" },
+      {
+        label: "Race-day gates",
+        text: "1, 2, 3, 4, 6, 7, 9, 10A, 11A and 12"
+      },
+      { label: "Friday gates", text: "1, 2, 4, 6, 7, 9 and 10A" },
+      {
+        label: "Airport, downtown and Speedway town distances",
+        text: ["See the ", link("Indianapolis Motor Speedway guide", IMS_CIRCUIT_GUIDE_PATH)],
+        wide: true
+      }
+    ]
+  },
+  trackFacts: {
+    key: "track-facts",
+    title: "Track facts",
+    blocks: [
+      {
+        list: {
+          items: [
+            { lead: "Length:", text: "3.925 km (2.439 miles), 14 turns." },
+            {
+              lead: "Layout:",
+              text: "it uses part of the oval, Turns 1 and 2, and the front straight."
+            },
+            {
+              lead: "Race distance:",
+              text: "not listed yet for 2027. In 2026: 85 laps, about 334 km (207 miles)."
+            },
+            { lead: "Capacity:", text: "Not listed yet." },
+            {
+              lead: "Track map:",
+              text: [
+                link("IndyCar's event page", INDYCAR_EVENT_2027),
+                " has the official map (opens in a new tab)."
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  },
+  gettingThere: {
+    key: "getting-there",
+    title: "Getting there",
+    blocks: [
+      {
+        paragraphs: [
+          [
+            "This guide covers what is different on the road-course weekend. For the speedway itself (airports, downtown, hotels by area, the museum), see the ",
+            link("Indianapolis Motor Speedway guide", IMS_CIRCUIT_GUIDE_PATH),
+            " on the Indianapolis 500 page."
+          ]
+        ]
+      },
+      {
+        list: {
+          items: [
+            {
+              lead: "Gates:",
+              text: "race-day gates 1, 2, 3, 4, 6, 7, 9, 10A, 11A and 12. Friday gates 1, 2, 4, 6, 7, 9 and 10A."
+            },
+            {
+              lead: "Road closures:",
+              text: "the speedway lists closures between 16th Street and Olin Avenue from about 15:00, and no northbound Polco Street from 10th Street. The page still shows 2026 information."
+            },
+            { lead: "Rideshare and taxi:", text: "drop-off and pick-up at Lot 3P." },
+            {
+              lead: "Bikes:",
+              text: "bike parking outside Gates 1, 6 and 9. Bicycles aren't allowed inside the gates."
+            },
+            { lead: "Shuttle:", text: "none published for this race." },
+            { lead: "Parking:", text: "see Getting around." }
+          ]
+        }
+      }
+    ]
+  },
+  gettingAround: {
+    key: "getting-around",
+    title: "Getting around on race weekend",
+    sourceUrl: PARKING,
+    blocks: [
+      {
+        paragraphs: [
+          'The speedway\'s parking page still shows the 2026 map, with "2027 map coming soon". These are the 2026 values. They show the pattern, and they aren\'t a promise for 2027.'
+        ]
+      },
+      {
+        table: RACE_DAY_PARKING_2026
+      },
+      {
+        table: FRIDAY_PARKING_2026
+      },
+      {
+        paragraphs: [
+          "One vehicle per pass. The vehicle must fit in a space 3 × 6 m. 2027 parking prices: Not listed yet."
+        ]
+      }
+    ]
+  },
+  whereToStay: {
+    key: "where-to-stay",
+    title: "Where to stay",
+    sourceUrl: LODGING,
+    blocks: [
+      {
+        paragraphs: [
+          [
+            "The speedway's lodging page doesn't list hotels. It points to Visit Indy (1-800-556-INDY, ",
+            link("visitindy.com", VISIT_INDY),
+            "). For where to base yourself in the city, see the ",
+            link("Indianapolis Motor Speedway guide", IMS_CIRCUIT_GUIDE_PATH),
+            "."
+          ]
+        ]
+      },
+      {
+        list: {
+          title: "Camping, 2027",
+          items: [
+            {
+              lead: "RV and pull-behind:",
+              text: "Lot 2, Lot 4 (30 and 50 amp electric available) and infield Turn 4 (50 amp, with 6 general admission wristbands per day)."
+            },
+            { lead: "Tents:", text: "Lots 2 and 4." },
+            {
+              lead: "Staging:",
+              text: "Wednesday, May 12 from 15:00 in the Main Gate Lot, via Polco Street."
+            },
+            {
+              lead: "Load-in:",
+              text: "from 07:00 on Thursday, May 13 (three-day pass). Infield Turn 4 load-in is 07:00–20:00 on Thursday and Friday, and 07:00–16:00 on Saturday."
+            },
+            "Arrive at your site between 01:00 and gate opening.",
+            "Leave by 12:00 on Sunday, May 16.",
+            { lead: "Camping prices:", text: "Not listed yet." }
+          ]
+        }
+      }
+    ]
+  },
+  whereToSit: {
+    key: "where-to-sit",
+    title: "Where to sit",
+    blocks: [{ paragraphs: ["Where to sit and ticket prices are on the race page."] }]
+  },
+  faq: [
+    {
+      question: "Where is the circuit?",
+      answer: "4790 W 16th Street, Indianapolis, IN 46222."
+    },
+    {
+      question: "How long is the track?",
+      answer: "3.925 km (2.439 miles), with 14 turns."
+    },
+    {
+      question: "Is there a shuttle from the airport or downtown?",
+      answer:
+        "Not for this race. Those shuttles run for the Indianapolis 500 only."
+    },
+    {
+      question: "Where do I park for free?",
+      answer:
+        "Lot 7 (North 40) was free in 2026, through Gate 10 from 30th Street. 2027: Not listed yet."
+    },
+    {
+      question: "Can I camp?",
+      answer: "Yes. See Where to stay above. Prices: Not listed yet."
+    }
+  ],
+  sources: {
+    intro: "Official pages, checked December 7, 2026.",
+    items: [
+      {
+        publisher: "Indianapolis Motor Speedway",
+        text: [
+          source("directions", DIRECTIONS),
+          ", ",
+          source("parking", PARKING),
+          ", ",
+          source("transportation services", TRANSPORT),
+          ", ",
+          source("lodging", LODGING),
+          " and ",
+          source("camping", CAMPING)
+        ]
+      },
+      {
+        publisher: "Indianapolis Motor Speedway",
+        text: [source("future dates", FUTURE_DATES)]
+      },
+      {
+        publisher: "IndyCar",
+        text: [source("2027 Indianapolis event page", INDYCAR_EVENT_2027)]
+      },
+      { publisher: "Visit Indy", text: [source("visitindy.com", VISIT_INDY)] }
+    ]
+  }
+}
+
+/** Friday general admission, the cheapest entry, read from its row. */
+const LOWEST_PRICE = priceRange(
+  factText(RACE_PAGE.atAGlance, "Cheapest entry")
+).low
+
+const TEMPLATE: IndyCarTemplate = {
+  race: {
+    currency: "USD",
+    laps: null,
+    distanceKm: null,
+    startTime: null,
+    scheduleProvisional: false,
+    lowestPrice: { amount: LOWEST_PRICE, currency: "USD", blankReason: null }
+  },
+  heroDateText: factText(RACE_PAGE.atAGlance, "Race day"),
+  placeText: "Speedway, Indiana",
+  tiles: [
+    {
+      icon: "calendar",
+      label: "Race day",
+      value: factText(RACE_PAGE.atAGlance, "Race day"),
+      meta: SATURDAY_PROGRAMME
+    },
+    {
+      icon: "calendar",
+      label: "Race weekend",
+      value: factText(RACE_PAGE.atAGlance, "Race weekend"),
+      meta: "Friday is practice and qualifying. Saturday is race day."
+    },
+    { icon: "flag", label: "Race start", value: null, meta: START_TIME_ANSWER },
+    {
+      icon: "gauge",
+      label: "Track",
+      value: `Road course, ${factText(CIRCUIT_GUIDE.atAGlance, "Length")}`
+    },
+    {
+      icon: "flag",
+      label: "Laps and distance",
+      value: null,
+      meta: factText(RACE_PAGE.atAGlance, "Distance")
+    },
+    {
+      icon: "ticket",
+      label: "Tickets from",
+      value: `US$${LOWEST_PRICE}`,
+      meta: "Friday general admission. Saturday general admission from US$35."
+    },
+    {
+      icon: "users",
+      label: "Children",
+      value: "15 and under free",
+      meta: "With a paying adult in general admission areas. A reserved seat needs a ticket at any age."
+    },
+    {
+      icon: "flag",
+      label: "Support series",
+      value: "INDY NXT by Firestone",
+      meta: "On track on Saturday. Full line-up: Not listed yet."
+    }
+  ],
+  tileRowLabels: [
+    "Race day",
+    "Race weekend",
+    "Race start",
+    "Distance",
+    "Cheapest entry",
+    "Children",
+    "Support series"
+  ],
+  trackCaption: factText(CIRCUIT_GUIDE.atAGlance, "Length"),
+  priceCards: [
+    {
+      title: "Friday general admission",
+      price: tablePrice(RACE_PAGE.tickets, "Friday general admission"),
+      from: true,
+      unit: "one day, Friday",
+      summary: "The road-course viewing mounds, plus first-come access to select grandstands.",
+      includes: [{ included: true, text: FRIDAY_PROGRAMME }],
+      foot: "In 2026, Friday tickets weren't valid on Saturday. For 2027: Not listed yet."
+    },
+    {
+      title: "Saturday general admission",
+      price: tablePrice(RACE_PAGE.tickets, "Saturday general admission"),
+      from: true,
+      unit: "race day",
+      summary: "The infield viewing mounds and Pit Road Terrace.",
+      includes: [
+        {
+          included: true,
+          text: "15 and under free with a paying adult in general admission areas."
+        },
+        { included: true, text: SATURDAY_PROGRAMME }
+      ],
+      featured: true
+    },
+    {
+      title: "Flex Admission",
+      price: tablePrice(RACE_PAGE.tickets, "Flex Admission"),
+      from: true,
+      summary:
+        "General admission plus unreserved grandstand seating in North Vista accessible (26–30), Northwest Vista (11–20), Paddock (9–14), Southwest Vista (1–10) and Tower Terrace and accessible (37–47 and 75–79).",
+      includes: []
+    },
+    {
+      title: "Reserved seat",
+      price: tablePrice(RACE_PAGE.tickets, "Reserved, South Terrace"),
+      from: true,
+      summary:
+        "Reserved seats start at US$50. Prices rise in four steps up to race weekend.",
+      includes: [
+        {
+          included: true,
+          text: "Higher rows of the Penthouse and Box seats are covered and have seat backs."
+        },
+        {
+          included: false,
+          text: "H Stand, J Stand and all the Vistas are uncovered and have no seat backs."
+        }
+      ],
+      footLink: { text: "Where to sit", sectionKey: "where-to-sit" }
+    }
+  ],
+  sellerCta: "Buy from the speedway",
+  seating: null,
+  mapKey: [],
+  airports: [],
+  stayAreas: [],
+  travelModes: [
+    {
+      id: "gates-and-roads",
+      icon: "car",
+      title: "Gates and road closures",
+      items: ledItems(CIRCUIT_GUIDE.gettingThere, ["Gates:", "Road closures:"])
+    },
+    {
+      id: "parking-race-day",
+      icon: "parking",
+      title: "Parking on race day, 2026",
+      items: tableItems(RACE_DAY_PARKING_2026, 1)
+    },
+    {
+      id: "parking-friday",
+      icon: "parking",
+      title: "Parking on Friday, 2026",
+      items: tableItems(FRIDAY_PARKING_2026, 1)
+    },
+    {
+      id: "rideshare-bikes-shuttle",
+      icon: "rideshare",
+      title: "Rideshare, bikes and shuttle",
+      items: ledItems(CIRCUIT_GUIDE.gettingThere, [
+        "Rideshare and taxi:",
+        "Bikes:",
+        "Shuttle:"
+      ])
+    },
+    travelMode(CIRCUIT_GUIDE.whereToStay, "camping", "Camping, 2027")
+  ],
+  travelNotes: [
+    ...noteParagraphs(CIRCUIT_GUIDE.gettingAround),
+    ...noteParagraphs(CIRCUIT_GUIDE.whereToStay)
+  ]
+}
+
 export const INDIANAPOLIS_MOTOR_SPEEDWAY_ROAD_COURSE: IndyCarVenue = {
   slug: "indianapolis-motor-speedway-road-course",
   name: "Indianapolis Motor Speedway Road Course",
@@ -676,230 +1083,7 @@ export const INDIANAPOLIS_MOTOR_SPEEDWAY_ROAD_COURSE: IndyCarVenue = {
   weekend: { start: "2027-05-14", end: "2027-05-15" },
   raceDays: ["2027-05-15"],
   racePage: RACE_PAGE,
-  circuitGuide: {
-    atAGlance: {
-      rows: [
-        { label: "Circuit", text: "Indianapolis Motor Speedway road course" },
-        { label: "Address", text: "4790 W 16th Street, Indianapolis, IN 46222" },
-        {
-          label: "Race in 2027",
-          text: "Indianapolis road-course race, May 14–15"
-        },
-        { label: "Length", text: "3.925 km (2.439 miles), 14 turns" },
-        {
-          label: "Race-day gates",
-          text: "1, 2, 3, 4, 6, 7, 9, 10A, 11A and 12"
-        },
-        { label: "Friday gates", text: "1, 2, 4, 6, 7, 9 and 10A" },
-        {
-          label: "Airport, downtown and Speedway town distances",
-          text: ["See the ", link("Indianapolis Motor Speedway guide", IMS_CIRCUIT_GUIDE_PATH)],
-          wide: true
-        }
-      ]
-    },
-    trackFacts: {
-      key: "track-facts",
-      title: "Track facts",
-      blocks: [
-        {
-          list: {
-            items: [
-              { lead: "Length:", text: "3.925 km (2.439 miles), 14 turns." },
-              {
-                lead: "Layout:",
-                text: "it uses part of the oval, Turns 1 and 2, and the front straight."
-              },
-              {
-                lead: "Race distance:",
-                text: "not listed yet for 2027. In 2026: 85 laps, about 334 km (207 miles)."
-              },
-              { lead: "Capacity:", text: "Not listed yet." },
-              {
-                lead: "Track map:",
-                text: [
-                  link("IndyCar's event page", INDYCAR_EVENT_2027),
-                  " has the official map (opens in a new tab)."
-                ]
-              }
-            ]
-          }
-        }
-      ]
-    },
-    gettingThere: {
-      key: "getting-there",
-      title: "Getting there",
-      blocks: [
-        {
-          paragraphs: [
-            [
-              "This guide covers what is different on the road-course weekend. For the speedway itself (airports, downtown, hotels by area, the museum), see the ",
-              link("Indianapolis Motor Speedway guide", IMS_CIRCUIT_GUIDE_PATH),
-              " on the Indianapolis 500 page."
-            ]
-          ]
-        },
-        {
-          list: {
-            items: [
-              {
-                lead: "Gates:",
-                text: "race-day gates 1, 2, 3, 4, 6, 7, 9, 10A, 11A and 12. Friday gates 1, 2, 4, 6, 7, 9 and 10A."
-              },
-              {
-                lead: "Road closures:",
-                text: "the speedway lists closures between 16th Street and Olin Avenue from about 15:00, and no northbound Polco Street from 10th Street. The page still shows 2026 information."
-              },
-              { lead: "Rideshare and taxi:", text: "drop-off and pick-up at Lot 3P." },
-              {
-                lead: "Bikes:",
-                text: "bike parking outside Gates 1, 6 and 9. Bicycles aren't allowed inside the gates."
-              },
-              { lead: "Shuttle:", text: "none published for this race." },
-              { lead: "Parking:", text: "see Getting around." }
-            ]
-          }
-        }
-      ]
-    },
-    gettingAround: {
-      key: "getting-around",
-      title: "Getting around on race weekend",
-      sourceUrl: PARKING,
-      blocks: [
-        {
-          paragraphs: [
-            'The speedway\'s parking page still shows the 2026 map, with "2027 map coming soon". These are the 2026 values. They show the pattern, and they aren\'t a promise for 2027.'
-          ]
-        },
-        {
-          table: {
-            columns: ["Race day, 2026", "Price"],
-            rows: [
-              ["Lot 7 (North 40), enter Gate 10 from 30th Street", "Free"],
-              ["Lot 1A, Lot 2 and Main Gate Lot", "US$20"],
-              ["Gate 1 Lot", "US$50"],
-              ["Infield Turn 3", "Pre-purchase only"],
-              ["Motorcycles, South Carousel Lot via Gate 2", "Free"],
-              ["Buses", "Lot 9A and Lot 3P"]
-            ]
-          }
-        },
-        {
-          table: {
-            columns: ["Friday, 2026", "Price"],
-            rows: [
-              ["Lot 7 and Infield Turn 3", "Free"],
-              ["Lot 1A, Lot 2 and Main Gate Lot", "US$10"]
-            ]
-          }
-        },
-        {
-          paragraphs: [
-            "One vehicle per pass. The vehicle must fit in a space 3 × 6 m. 2027 parking prices: Not listed yet."
-          ]
-        }
-      ]
-    },
-    whereToStay: {
-      key: "where-to-stay",
-      title: "Where to stay",
-      sourceUrl: LODGING,
-      blocks: [
-        {
-          paragraphs: [
-            [
-              "The speedway's lodging page doesn't list hotels. It points to Visit Indy (1-800-556-INDY, ",
-              link("visitindy.com", VISIT_INDY),
-              "). For where to base yourself in the city, see the ",
-              link("Indianapolis Motor Speedway guide", IMS_CIRCUIT_GUIDE_PATH),
-              "."
-            ]
-          ]
-        },
-        {
-          list: {
-            title: "Camping, 2027",
-            items: [
-              {
-                lead: "RV and pull-behind:",
-                text: "Lot 2, Lot 4 (30 and 50 amp electric available) and infield Turn 4 (50 amp, with 6 general admission wristbands per day)."
-              },
-              { lead: "Tents:", text: "Lots 2 and 4." },
-              {
-                lead: "Staging:",
-                text: "Wednesday, May 12 from 15:00 in the Main Gate Lot, via Polco Street."
-              },
-              {
-                lead: "Load-in:",
-                text: "from 07:00 on Thursday, May 13 (three-day pass). Infield Turn 4 load-in is 07:00–20:00 on Thursday and Friday, and 07:00–16:00 on Saturday."
-              },
-              { lead: "Arrive at your site between 01:00 and gate opening.", text: "" },
-              { lead: "Leave by 12:00 on Sunday, May 16.", text: "" },
-              { lead: "Camping prices:", text: "Not listed yet." }
-            ]
-          }
-        }
-      ]
-    },
-    whereToSit: {
-      key: "where-to-sit",
-      title: "Where to sit",
-      blocks: [{ paragraphs: ["Where to sit and ticket prices are on the race page."] }]
-    },
-    faq: [
-      {
-        question: "Where is the circuit?",
-        answer: "4790 W 16th Street, Indianapolis, IN 46222."
-      },
-      {
-        question: "How long is the track?",
-        answer: "3.925 km (2.439 miles), with 14 turns."
-      },
-      {
-        question: "Is there a shuttle from the airport or downtown?",
-        answer:
-          "Not for this race. Those shuttles run for the Indianapolis 500 only."
-      },
-      {
-        question: "Where do I park for free?",
-        answer:
-          "Lot 7 (North 40) was free in 2026, through Gate 10 from 30th Street. 2027: Not listed yet."
-      },
-      {
-        question: "Can I camp?",
-        answer: "Yes. See Where to stay above. Prices: Not listed yet."
-      }
-    ],
-    sources: {
-      intro: "Official pages, checked December 7, 2026.",
-      items: [
-        {
-          publisher: "Indianapolis Motor Speedway",
-          text: [
-            source("directions", DIRECTIONS),
-            ", ",
-            source("parking", PARKING),
-            ", ",
-            source("transportation services", TRANSPORT),
-            ", ",
-            source("lodging", LODGING),
-            " and ",
-            source("camping", CAMPING)
-          ]
-        },
-        {
-          publisher: "Indianapolis Motor Speedway",
-          text: [source("future dates", FUTURE_DATES)]
-        },
-        {
-          publisher: "IndyCar",
-          text: [source("2027 Indianapolis event page", INDYCAR_EVENT_2027)]
-        },
-        { publisher: "Visit Indy", text: [source("visitindy.com", VISIT_INDY)] }
-      ]
-    }
-  },
+  circuitGuide: CIRCUIT_GUIDE,
+  template: TEMPLATE,
   photos: []
 }
