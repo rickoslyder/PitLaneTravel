@@ -16,6 +16,7 @@ export interface RaceTicketStatusEntry {
 }
 
 const CHECKED_ON = "2026-11-28"
+const CHECKED_ON_INDY_2027 = "2026-12-07"
 
 export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   "bahrain-grand-prix-2027-f1-2027": {
@@ -438,5 +439,103 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     checkedOn: "2026-11-29",
     sellerUrl: "https://www.indianapolismotorspeedway.com",
     sellerName: "Indianapolis Motor Speedway"
+  },
+  "grand-prix-of-long-beach-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://gplb.com/tickets",
+    sellerName: "Acura Grand Prix of Long Beach ticket office"
+  },
+  "grand-prix-of-st-petersburg-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.gpstpete.com/buy-tickets/ticket-options",
+    sellerName: "Firestone Grand Prix of St. Petersburg ticket page"
+  },
+  "indy-grand-prix-at-barber-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.indyalabama.com/ticket-types/",
+    sellerName: "Children's of Alabama Indy Grand Prix ticket page"
+  },
+  "grand-prix-of-barcelona-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://indycarbarcelona.circuitcat.com",
+    sellerName: "Circuit de Barcelona-Catalunya official ticket site"
+  },
+  "indy-at-mid-ohio-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl:
+      "https://www.midohio.com/tickets-m/the-honda-indy-200-at-mid-ohio-indycar",
+    sellerName: "Mid-Ohio Sports Car Course ticket page"
+  },
+  "indycar-at-kansas-speedway-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.kansasspeedway.com/",
+    sellerName: "Kansas Speedway"
+  },
+  "indycar-at-phoenix-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.phoenixraceway.com/events/spring-cup-race/",
+    sellerName: "Phoenix Raceway spring weekend tickets"
+  },
+  "grand-prix-of-arlington-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.gparlington.com/buy-tickets/ticket-prices",
+    sellerName: "Java House Grand Prix of Arlington ticket prices"
+  },
+  "grand-prix-at-road-america-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.roadamerica.com/xpel-grand-prix-indycar-weekend",
+    sellerName: "Road America"
+  },
+  "indy-at-world-wide-technology-raceway-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.wwtraceway.com/tickets",
+    sellerName: "World Wide Technology Raceway"
+  },
+  "sonsio-grand-prix-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl:
+      "https://www.indianapolismotorspeedway.com/events/grandprix/buy-tickets/ticket-prices",
+    sellerName: "Indianapolis Motor Speedway"
+  },
+  "grand-prix-of-monterey-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://tickets.weathertechraceway.com/",
+    sellerName: "WeatherTech Raceway Laguna Seca ticket office"
+  },
+  "detroit-grand-prix-2027-indycar-2027": {
+    status: "register_interest",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.detroitgp.com/buy-tickets/renew",
+    sellerName: "Chevrolet Detroit Grand Prix ticket applications"
+  },
+  "indy-at-markham-2027-indycar-2027": {
+    status: "coming_soon",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.hondaindy.com/",
+    sellerName: "Ontario Honda Dealers Indy at Markham"
+  },
+  "milwaukee-mile-race-1-2027-indycar-2027": {
+    status: "coming_soon",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://wistatefair.com/wsfp/event/indycar-weekend/",
+    sellerName: "Wisconsin State Fair Park"
+  },
+  "milwaukee-mile-race-2-2027-indycar-2027": {
+    status: "coming_soon",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://wistatefair.com/wsfp/event/indycar-weekend/",
+    sellerName: "Wisconsin State Fair Park"
   }
 }

@@ -196,3 +196,77 @@ describe("public ticket status helper", () => {
     }
   })
 })
+
+const INDY_2027_ON_SALE = [
+  "grand-prix-of-long-beach-2027-indycar-2027",
+  "grand-prix-of-st-petersburg-2027-indycar-2027",
+  "indy-grand-prix-at-barber-2027-indycar-2027",
+  "grand-prix-of-barcelona-2027-indycar-2027",
+  "indy-at-mid-ohio-2027-indycar-2027",
+  "indycar-at-kansas-speedway-2027-indycar-2027",
+  "indycar-at-phoenix-2027-indycar-2027",
+  "grand-prix-of-arlington-2027-indycar-2027",
+  "grand-prix-at-road-america-2027-indycar-2027",
+  "indy-at-world-wide-technology-raceway-2027-indycar-2027",
+  "sonsio-grand-prix-2027-indycar-2027",
+  "grand-prix-of-monterey-2027-indycar-2027"
+]
+
+const INDY_2027_REGISTER_INTEREST = ["detroit-grand-prix-2027-indycar-2027"]
+
+const INDY_2027_COMING_SOON = [
+  "indy-at-markham-2027-indycar-2027",
+  "milwaukee-mile-race-1-2027-indycar-2027",
+  "milwaukee-mile-race-2-2027-indycar-2027"
+]
+
+describe("2027 IndyCar ticket rows", () => {
+  it("lists every on-sale race with a usable seller link and today's check date", () => {
+    for (const slug of INDY_2027_ON_SALE) {
+      const entry = RACE_TICKET_STATUS[slug]
+      expect(entry, slug).toBeDefined()
+      expect(entry.status).toBe("on_sale")
+      expect(entry.checkedOn).toBe("2026-12-07")
+      expect(officialSellerHref(entry), slug).not.toBeNull()
+      expect(publicTicketListingState({ hasListings: false, slug })).toBe(
+        "listed"
+      )
+    }
+  })
+
+  it("keeps register-interest and coming-soon races off the Find tickets CTA without the empty note", () => {
+    for (const slug of INDY_2027_REGISTER_INTEREST) {
+      expect(RACE_TICKET_STATUS[slug].status).toBe("register_interest")
+      expect(RACE_TICKET_STATUS[slug].checkedOn).toBe("2026-12-07")
+      expect(publicTicketListingState({ hasListings: false, slug })).toBe(
+        "empty"
+      )
+      expect(showTicketsNotListedNote({ hasListings: false, slug })).toBe(false)
+    }
+    for (const slug of INDY_2027_COMING_SOON) {
+      expect(RACE_TICKET_STATUS[slug].status).toBe("coming_soon")
+      expect(RACE_TICKET_STATUS[slug].checkedOn).toBe("2026-12-07")
+      expect(publicTicketListingState({ hasListings: false, slug })).toBe(
+        "empty"
+      )
+      expect(showTicketsNotListedNote({ hasListings: false, slug })).toBe(false)
+    }
+  })
+
+  it("reads the correct Key facts labels for the new statuses", () => {
+    expect(
+      raceKeyFacts(race({ slug: "detroit-grand-prix-2027-indycar-2027" }), NOW)
+        .ticket?.label
+    ).toBe("Register interest (not on general sale yet)")
+    expect(
+      raceKeyFacts(race({ slug: "indy-at-markham-2027-indycar-2027" }), NOW)
+        .ticket?.label
+    ).toBe("Coming soon (sign up for alerts)")
+  })
+
+  it("leaves the Indianapolis 500 row untouched", () => {
+    const indy = RACE_TICKET_STATUS[INDY_500]
+    expect(indy.checkedOn).toBe("2026-11-29")
+    expect(indy.sellerUrl).toBe("https://www.indianapolismotorspeedway.com")
+  })
+})
