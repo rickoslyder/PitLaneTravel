@@ -207,7 +207,7 @@ describe("batch A tickets and stands", () => {
     expect(text).toContain("A holiday offer until December 25, 2026.")
     expect(text).toContain("Saturday ticket No price yet")
     expect(text).toContain(
-      "Nearest airport Phoenix Sky Harbor International Airport (PHX) About 41.8 km (26 miles) by road"
+      "Nearest airport Phoenix Sky Harbor International Airport (PHX)"
     )
     expect(text).not.toContain("Nearest airport Not listed yet")
     expect(text).not.toContain("/fanguide/")

@@ -637,11 +637,8 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           {
             lead: "Airports:",
             text: [
-              "Phoenix Sky Harbor International Airport (PHX), about 41.8 km (26 miles) by road (",
-              link(
-                "RacingCircuits.info",
-                "https://www.racingcircuits.info/north-america/usa/phoenix-raceway.html"
-              ),
+              "Phoenix Sky Harbor International Airport (PHX) is the nearest airport (",
+              link("skyharbor.com", "https://www.skyharbor.com/"),
               "). Phoenix-Mesa Gateway (AZA) is another option, by hire car."
             ]
           },
@@ -734,6 +731,12 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       {
         publisher: "IndyCar",
         text: [source("Phoenix 2027 event page", INDYCAR_EVENT)]
+      },
+      {
+        publisher: "Phoenix Sky Harbor International Airport",
+        text: [
+          source("Sky Harbor International Airport", "https://www.skyharbor.com/")
+        ]
       }
     ]
   }
@@ -780,8 +783,7 @@ const TEMPLATE: IndyCarTemplate = {
     {
       icon: "plane",
       label: "Nearest airport",
-      value: "Phoenix Sky Harbor International Airport (PHX)",
-      meta: "About 41.8 km (26 miles) by road"
+      value: "Phoenix Sky Harbor International Airport (PHX)"
     },
     {
       icon: "ticket",
