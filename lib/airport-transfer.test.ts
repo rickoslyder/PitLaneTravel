@@ -67,7 +67,7 @@ describe("displayDistanceKm", () => {
       "about 10 km (6 miles)"
     )
     expect(displayDistanceKm("5", { airportCode: "LAS" })).toBe(
-      "5 km (3 miles)"
+      "5 km (3.1 miles)"
     )
   })
 
@@ -77,7 +77,7 @@ describe("displayDistanceKm", () => {
         id: "94e49294-45be-44b5-b31b-d27026c8a628",
         airportCode: "LAS"
       })
-    ).toBe("5 km (3 miles)")
+    ).toBe("5 km (3.1 miles)")
     expect(displayDistanceKm(29, { id: "not-a-listed-row" })).toBe(
       "29 km (18 miles)"
     )

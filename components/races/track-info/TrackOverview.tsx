@@ -8,9 +8,8 @@ import {
 import type { RaceWithDetails } from "@/types/race"
 import { cn } from "@/lib/utils"
 
-function milesText(fact: CircuitFact & { km: number }): string {
-  if (fact.miles) return fact.miles
-  const miles = kmToMiles(fact.km)
+function milesText(km: number): string {
+  const miles = kmToMiles(km)
   return `${miles} ${milesUnit(miles)}`
 }
 
@@ -24,7 +23,7 @@ function FactValue({ fact }: { fact: CircuitFact }) {
       {figure}
       <div className="text-muted-foreground text-xs sm:text-sm">
         {fact.unit === "km" && fact.km
-          ? `km (${milesText({ ...fact, km: fact.km })})`
+          ? `km (${milesText(fact.km)})`
           : fact.unit}
       </div>
     </div>

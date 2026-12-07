@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Phillip Island Grand Prix Circuit</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M920.0 88.0L849.4 91.4L801.6 109.1L772.6 140.3L760.3 179.1L771.4 251.2L931.4 730.5L931.5 768.8L913.7 811.9L801.5 891.8L784.1 917.9L788.4 963.5L805.9 983.4L831.2 992.0L869.9 982.5L906.5 949.7L998.5 846.1L1022.7 804.2L1032.6 750.9L1006.7 601.6L1012.4 583.2L1029.7 579.8L1042.5 588.6L1107.7 704.7L1142.5 703.6L1159.7 665.9L1156.9 573.3L1106.9 432.3L1151.7 299.0L1147.7 242.7L1124.1 214.4L1089.9 200.7L977.2 214.1L971.3 196.3L992.9 152.1L988.9 120.9L963.4 96.7L920.0 88.0Z" stroke-width="20"/>
+  
+</svg>

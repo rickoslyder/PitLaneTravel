@@ -11,6 +11,7 @@ import { RaceCardCtas } from "@/components/races/race-card-ctas"
 import { TicketSection } from "@/components/races/tickets/TicketSection"
 import { SERIES_TICKET_SALES } from "@/data/series-ticket-on-sale"
 import { ticketChip } from "@/lib/race-tile"
+import { slugify } from "@/lib/series"
 import type { RaceWithDetails } from "@/types/race"
 
 vi.mock("server-only", () => ({}))
@@ -125,7 +126,7 @@ describe("series race page server HTML", () => {
       })
     )
     expect(html).toContain("Information")
-    expect(html).toContain("km (2.894 miles)")
+    expect(html).toContain("km (2.9 miles)")
     expect(html).toContain("Turns")
     expect(html).toContain("Track type")
     expect(html).toContain("Road course")
@@ -251,5 +252,75 @@ describe("series race page server HTML", () => {
     expect(html).not.toContain("Loading tickets")
     expect(html).toContain("On sale at ")
     expect(html).toContain("Formula E")
+  })
+
+  it.each([
+    {
+      name: "Grand Prix of Barcelona 2027",
+      slug: "grand-prix-of-barcelona-2027-indycar-2027",
+      seriesSlug: "indycar",
+      circuitName: "Circuit de Barcelona-Catalunya",
+      file: "spain"
+    },
+    {
+      name: "Grand Prix of Austria 2027",
+      slug: "grand-prix-of-austria-2027-motogp-2027",
+      seriesSlug: "motogp",
+      circuitName: "Red Bull Ring",
+      file: "austria"
+    },
+    {
+      name: "Mexico City E-Prix 2027",
+      slug: "mexico-city-e-prix-2027-formula-e-2027",
+      seriesSlug: "formula-e",
+      circuitName: "Autódromo Hermanos Rodríguez",
+      file: "mexico"
+    }
+  ])(
+    "shows $circuitName on the $seriesSlug page with no DRS in the diagram",
+    ({ file, ...row }) => {
+      const html = serverHtml(
+        race({
+          ...row,
+          length: 4.3,
+          corners: 15,
+          drs: 3,
+          trackMapUrl: `https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_maps/${file}_circuit.png`
+        })
+      )
+      const src = `/images/track-maps/${slugify(row.circuitName)}.svg`
+
+      expect(html).toContain("Track Map")
+      expect(html).toContain(`src="${src}"`)
+      expect(html).toContain(`alt="${row.circuitName} track map"`)
+      expect(html).toContain("data-track-map-credit")
+      expect(html).not.toContain("No circuit map")
+      expect(html).not.toContain("coming soon")
+      expect(html).not.toContain(`${file}_circuit`)
+      expect(html).not.toMatch(/DRS/i)
+      expect(
+        readFileSync(path.join(process.cwd(), "public", src), "utf8")
+      ).not.toMatch(/DRS|<text|<image/i)
+    }
+  )
+
+  it("writes About the Race dates month first and leaves the stored note alone", () => {
+    const stored =
+      "Calendar published on 16 Sep 2026 and checked again on 25 Sep 2026."
+    const row = {
+      ...race({
+        name: "Grand Prix of Austria 2027",
+        slug: "grand-prix-of-austria-2027-motogp-2027",
+        seriesSlug: "motogp"
+      }),
+      description: stored
+    }
+    const html = serverHtml(row)
+
+    expect(html).toContain("About the Race")
+    expect(html).toContain("September 16, 2026")
+    expect(html).toContain("September 25, 2026")
+    expect(html).not.toMatch(/\b(16|25) Sep 2026/)
+    expect(row.description).toBe(stored)
   })
 })

@@ -13,7 +13,7 @@ describe("formatDistanceKm", () => {
   it("keeps the official kilometre figure and rounds only the miles", () => {
     expect(formatDistanceKm(81.8)).toBe("81.8 km (51 miles)")
     expect(formatDistanceKm(140)).toBe("140 km (87 miles)")
-    expect(formatDistanceKm(5)).toBe("5 km (3 miles)")
+    expect(formatDistanceKm(5)).toBe("5 km (3.1 miles)")
     expect(formatDistanceKm(0.5)).toBe("0.5 km (0.5 miles)")
   })
 
@@ -25,7 +25,7 @@ describe("formatDistanceKm", () => {
       [140, "140 km (87 miles)"],
       [68, "68 km (42 miles)"],
       [88, "88 km (55 miles)"],
-      [5, "5 km (3 miles)"]
+      [5, "5 km (3.1 miles)"]
     ]
     for (const [km, label] of official) {
       expect(formatDistanceKm(km)).toBe(label)
@@ -47,6 +47,11 @@ describe("formatDistanceKm", () => {
     )
   })
 
+  it("keeps an official lap length and rounds its miles to one decimal", () => {
+    expect(withMiles("4.657 km")).toBe("4.657 km (2.9 miles)")
+    expect(withMiles("5.807 km")).toBe("5.807 km (3.6 miles)")
+  })
+
   it("returns null for a missing or non-positive figure", () => {
     expect(formatDistanceKm(0)).toBeNull()
     expect(formatDistanceKm(-3)).toBeNull()
@@ -55,11 +60,13 @@ describe("formatDistanceKm", () => {
 })
 
 describe("kmToMilesText", () => {
-  it("uses whole miles from 5 miles and half miles below, never under 0.5", () => {
+  it("uses whole miles from 5 miles and one decimal below, never under 0.5", () => {
     expect(kmToMilesText(29)).toBe("18")
     expect(kmToMilesText(8.1)).toBe("5")
-    expect(kmToMilesText(6)).toBe("3.5")
-    expect(kmToMilesText(1)).toBe("0.5")
+    expect(kmToMilesText(6)).toBe("3.7")
+    expect(kmToMilesText(4.657)).toBe("2.9")
+    expect(kmToMilesText(5.807)).toBe("3.6")
+    expect(kmToMilesText(1)).toBe("0.6")
     expect(kmToMilesText(0.1)).toBe("0.5")
   })
 })

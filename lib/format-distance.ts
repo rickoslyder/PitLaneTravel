@@ -6,7 +6,7 @@
  *
  * Kilometres keep the figure as given, so an official number is never
  * rounded. Miles are a conversion: whole miles from 5 miles up, and below
- * that the nearest half mile, never less than 0.5.
+ * that one decimal place, never less than 0.5.
  */
 
 export const KM_PER_MILE = 1.609344
@@ -22,7 +22,7 @@ function trimNumber(value: number, decimals: number): string {
 export function kmToMiles(km: number): number {
   const miles = km / KM_PER_MILE
   if (miles >= 5) return Math.round(miles)
-  return Math.max(0.5, Math.round(miles * 2) / 2)
+  return Math.max(0.5, Math.round(miles * 10) / 10)
 }
 
 /** Miles for a kilometre figure, as display text without the unit. */

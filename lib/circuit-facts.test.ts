@@ -3,6 +3,7 @@ import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { INDYCAR_VENUES } from "@/content/indycar-venues"
 import { INDYCAR_TRACK_FACTS } from "@/data/series-track-facts"
+import { withMiles } from "@/lib/format-distance"
 import { circuitFacts, wecRaceFormat } from "./circuit-facts"
 
 const shared = {
@@ -204,11 +205,19 @@ describe("circuit facts by series", () => {
     }
   })
 
-  it("copies IndyCar figures exactly from the venue guides", () => {
+  it("shows no unrounded mile figure in any IndyCar venue guide", () => {
+    for (const venue of INDYCAR_VENUES) {
+      expect(JSON.stringify(venue), venue.slug).not.toMatch(
+        /\d\.\d{2,}[ -]miles?\b/
+      )
+    }
+  })
+
+  it("copies IndyCar figures from the venue guides, miles as the site rounds them", () => {
     for (const venue of INDYCAR_VENUES) {
       const fact = INDYCAR_TRACK_FACTS[venue.slug]
       const guide = JSON.stringify(venue).replace(/-mile\)/g, " miles)")
-      expect(guide, venue.slug).toContain(`${fact.km} km (${fact.miles})`)
+      expect(guide, venue.slug).toContain(withMiles(`${fact.km} km`))
       if (!fact.turns) continue
       expect(guide, venue.slug).toMatch(
         new RegExp(

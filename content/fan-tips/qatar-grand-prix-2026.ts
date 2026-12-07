@@ -22,7 +22,7 @@ export const qatarGrandPrix2026FanTips: FanTipsBox = {
       bullets: [
         "In 2024 the Friday Uber queue barely moved, so the organisers stopped Uber pick-ups for the rest of the weekend and sent people to the metro shuttle. Several fans said taxis and Ubers were close to impossible after sessions. By Sunday there were enough buses: one fan queued about 5 minutes, another left at 9:10pm and was back near the Pearl by 10:35pm. (2024; fan reports, r/GrandPrixTravel, Dec 2024) [1][2][3][4]",
         "In 2025 fans said the free shuttle had a queue but moved. T2 is far from the shuttles: one fan took an hour to get on a bus after qualifying, and on race night waited an hour on benches and then walked straight on. (2025; fan reports, r/GrandPrixTravel, Nov–Dec 2025) [5][13][6]",
-        "If walking is hard for you, plan for it. The internal shuttle to the grandstands stopped early in 2024 (6pm Friday and Saturday, 4pm Sunday, in one report). A fan with a relative of reduced mobility was left with about 2 km (1 mile) to walk to the taxi area, then more. (2024; fan reports, r/GrandPrixTravel, Nov–Dec 2024) [4][7]"
+        "If walking is hard for you, plan for it. The internal shuttle to the grandstands stopped early in 2024 (6pm Friday and Saturday, 4pm Sunday, in one report). A fan with a relative of reduced mobility was left with about 2 km (1.2 miles) to walk to the taxi area, then more. (2024; fan reports, r/GrandPrixTravel, Nov–Dec 2024) [4][7]"
       ]
     },
     {

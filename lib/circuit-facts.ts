@@ -20,8 +20,6 @@ export interface CircuitFact {
   /** "km" adds the site miles bracket. "turns" is the suffix under the figure. */
   unit?: "km" | "turns"
   km?: number
-  /** Published miles, unit included. Used in place of a conversion. */
-  miles?: string
 }
 
 export interface CircuitFactDetails {
@@ -165,8 +163,7 @@ export function circuitFacts(input: {
         label: "Length",
         value: venue.km,
         unit: "km",
-        km: Number(venue.km),
-        miles: venue.miles
+        km: Number(venue.km)
       })
     } else if (length) {
       facts.push(lengthFact(length, "Length"))

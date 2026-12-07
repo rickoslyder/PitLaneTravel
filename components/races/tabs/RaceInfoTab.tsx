@@ -10,6 +10,8 @@ import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { withGreatBritainEPrixAlias } from "@/config/formula-e-london"
+import { formatDisplayDates } from "@/lib/brand-format"
+import { raceTrackMap } from "@/lib/race-track-map"
 import {
   buildRaceInfoFill,
   raceInfoFillHasData,
@@ -34,6 +36,14 @@ interface RaceInfoTabProps {
   raceFacts?: RaceInfoFillOptions["raceFacts"]
 }
 
+function raceTrackDiagram(race: RaceWithDetails) {
+  return raceTrackMap({
+    seriesSlug: race.series?.slug,
+    circuitName: race.circuit?.name,
+    storedUrl: race.circuit?.track_map_url
+  })
+}
+
 function raceCircuitFacts(race: RaceWithDetails, options: RaceInfoFillOptions) {
   return circuitFactsForRace(race, {
     hasPublishedLength: options.raceFacts?.circuit.length_km != null
@@ -55,7 +65,7 @@ export function raceInfoContent(
   const showCircuit =
     raceCircuitFacts(race, options).length > 0 || lapRecordHasData(race)
   const hasLegacyContent = Boolean(
-    description || showCircuit || race.circuit?.track_map_url || history
+    description || showCircuit || raceTrackDiagram(race) || history
   )
   const fill = buildRaceInfoFill(race, {
     omitCircuitStats: showCircuit,
@@ -261,6 +271,7 @@ export function RaceInfoTab({
   const hasLapRecord = lapRecordHasData(race)
   const showCircuit = facts.length > 0 || hasLapRecord
   const trackMapUrl = race.circuit?.track_map_url
+  const hasTrackMap = Boolean(raceTrackDiagram(race))
   const { fill } = raceInfoContent(race, history, {
     sessions,
     result,
@@ -298,7 +309,7 @@ export function RaceInfoTab({
                   remarkPlugins={[remarkGfm]}
                   components={demotedMarkdownHeadings}
                 >
-                  {description}
+                  {formatDisplayDates(description)}
                 </ReactMarkdown>
               </div>
             </div>
@@ -334,13 +345,15 @@ export function RaceInfoTab({
           </>
         )}
 
-        {trackMapUrl && (
+        {hasTrackMap && (
           <>
             <h2 className="text-h2 mt-8 font-bold">Track Map</h2>
             <div className="not-prose -mx-4 sm:mx-0">
               <TrackMap
                 trackMapUrl={trackMapUrl}
                 name={race.circuit?.name || race.name}
+                circuitName={race.circuit?.name}
+                seriesSlug={race.series?.slug}
               />
             </div>
           </>
