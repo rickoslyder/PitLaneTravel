@@ -74,12 +74,3 @@ export function SourceLink({
     </a>
   )
 }
-
-/** A small rounded label such as "Covered" or "Sun: afternoon". */
-export function Chip({ children }: { children: ReactNode }) {
-  return (
-    <li className="bg-muted text-foreground rounded-full border px-2.5 py-1 text-xs">
-      {children}
-    </li>
-  )
-}

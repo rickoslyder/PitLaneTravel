@@ -1,21 +1,27 @@
 import type { IndyCarVenue } from "@/content/indycar-venues/types"
 import { canonicalUrl } from "@/lib/site-metadata"
+import { INDYCAR_CIRCUIT_ANCHOR, indyCarSectionId } from "./indycar-format"
+import { indyCarPlainText } from "./indycar-text"
 
 type JsonLd = Record<string, unknown>
 
 function faqEntities(venue: IndyCarVenue): JsonLd[] {
-  return (venue.faq ?? []).map(item => ({
+  return (venue.circuitGuide?.faq ?? []).map(item => ({
     "@type": "Question",
     name: item.question,
-    acceptedAnswer: { "@type": "Answer", text: item.answer }
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: indyCarPlainText(item.answer)
+    }
   }))
 }
 
 /**
- * Adds the IndyCar FAQ to a circuit page's structured data. A page carries one
- * FAQPage, so when the circuit already has one the IndyCar questions are
- * appended to it and nothing existing is changed or removed. Otherwise a
- * FAQPage is added. The same array drives the visible FAQ cards.
+ * Adds the IndyCar FAQ of a circuit page's IndyCar block to its structured
+ * data. A page carries one FAQPage, so when the circuit already has one the
+ * IndyCar questions are appended to it and nothing existing is changed or
+ * removed. Otherwise a FAQPage is added. The same items drive the visible
+ * FAQ cards.
  */
 export function withIndyCarFaqJsonLd(
   jsonLd: readonly JsonLd[],
@@ -39,7 +45,7 @@ export function withIndyCarFaqJsonLd(
   output.push({
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": `${canonicalUrl(hubPath)}#faq`,
+    "@id": `${canonicalUrl(hubPath)}#${indyCarSectionId(INDYCAR_CIRCUIT_ANCHOR, "faq")}`,
     mainEntity: entities
   })
   return output

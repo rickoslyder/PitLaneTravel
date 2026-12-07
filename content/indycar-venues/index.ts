@@ -1,3 +1,5 @@
+import { CIRCUIT_DE_BARCELONA_CATALUNYA } from "./circuit-de-barcelona-catalunya"
+import { INDIANAPOLIS_MOTOR_SPEEDWAY } from "./indianapolis-motor-speedway"
 import type { IndyCarVenue } from "./types"
 
 export type * from "./types"
@@ -8,8 +10,8 @@ export const INDYCAR_VENUE_SEASON = 2027
 
 /**
  * One entry per 2027 IndyCar circuit, keyed by circuit hub slug. A venue is
- * "pending" until its facts are filled in; a pending venue renders nothing
- * beyond its existing circuit page.
+ * "pending" until its guide is written; a pending venue renders nothing
+ * beyond its existing circuit page. Each venue lives in its own file.
  */
 const pending = (slug: string, name: string): IndyCarVenue => ({
   slug,
@@ -28,7 +30,7 @@ export const INDYCAR_VENUES: readonly IndyCarVenue[] = [
     "indianapolis-motor-speedway-road-course",
     "Indianapolis Motor Speedway Road Course"
   ),
-  pending("indianapolis-motor-speedway", "Indianapolis Motor Speedway"),
+  INDIANAPOLIS_MOTOR_SPEEDWAY,
   pending("streets-of-detroit", "Streets of Detroit"),
   pending(
     "world-wide-technology-raceway-gateway",
@@ -36,7 +38,7 @@ export const INDYCAR_VENUES: readonly IndyCarVenue[] = [
   ),
   pending("road-america", "Road America"),
   pending("mid-ohio-sports-car-course", "Mid-Ohio Sports Car Course"),
-  pending("circuit-de-barcelona-catalunya", "Circuit de Barcelona-Catalunya"),
+  CIRCUIT_DE_BARCELONA_CATALUNYA,
   pending("portland-international-raceway", "Portland International Raceway"),
   pending("streets-of-markham", "Streets of Markham"),
   pending("milwaukee-mile", "Milwaukee Mile"),

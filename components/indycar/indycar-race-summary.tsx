@@ -3,62 +3,67 @@ import {
   getBuiltIndyCarVenueForRace,
   type IndyCarVenue
 } from "@/content/indycar-venues"
-import { indyCarBlockHeading, indyCarSectionHref } from "./indycar-format"
-import { IndyCarAtAGlance, indyCarFacts } from "./indycar-at-a-glance"
-import { IndyCarWhatToBring } from "./indycar-what-to-bring"
-import { IndyCarWhereToWatch } from "./indycar-where-to-watch"
+import type { IndyCarContentSection } from "@/content/indycar-venues/types"
+import {
+  INDYCAR_RACE_ANCHOR,
+  indyCarSectionHref,
+  indyCarSectionId
+} from "./indycar-format"
+import { IndyCarAtAGlance } from "./indycar-at-a-glance"
+import { IndyCarGuideSection } from "./indycar-blocks"
+import { IndyCarFanReports } from "./indycar-fan-reports"
+import { IndyCarFaq } from "./indycar-faq"
+import { IndyCarSection } from "./indycar-section"
+import { IndyCarSources } from "./indycar-sources"
 
 const LINK =
   "inline-flex min-h-11 items-center font-medium underline underline-offset-4"
 
-/** The summary for a venue, or nothing when it has no facts to show. */
+/** The IndyCar guide for a venue's race page, or nothing without one. */
 export function IndyCarRaceSummaryCard({ venue }: { venue: IndyCarVenue }) {
-  if (venue.status !== "built") return null
-  const hasWatch = Boolean(venue.whereToWatch && venue.whereToWatch.length > 0)
-  const bring = venue.whatToBring
-  const hasBring = Boolean(
-    bring &&
-      ((bring.allowed?.length ?? 0) > 0 ||
-        (bring.notAllowed?.length ?? 0) > 0 ||
-        bring.bagRule?.trim())
+  const page = venue.racePage
+  if (venue.status !== "built" || !page) return null
+  const anchor = INDYCAR_RACE_ANCHOR
+  const headingId = `${anchor}-heading`
+  const section = (value: IndyCarContentSection) => (
+    <IndyCarGuideSection
+      key={value.key}
+      section={value}
+      anchorPrefix={anchor}
+    />
   )
-  if (indyCarFacts(venue).length === 0 && !hasWatch && !hasBring) return null
 
   return (
     <section
-      aria-labelledby="indycar-race-summary-heading"
+      aria-labelledby={headingId}
       data-indycar-race-summary=""
       className="max-w-page px-gutter mx-auto w-full min-w-0 pt-8"
     >
-      <div className="bg-card min-w-0 space-y-6 rounded-lg border p-5 sm:p-6">
-        <h2 id="indycar-race-summary-heading" className="text-h2 font-semibold">
-          {indyCarBlockHeading(venue)}
-        </h2>
-        <IndyCarAtAGlance venue={venue} compact headingLevel="plain" />
-        {hasWatch ? (
-          <div className="min-w-0 space-y-2">
-            <h3 className="text-lg font-semibold">Where to watch</h3>
-            <IndyCarWhereToWatch venue={venue} compact headingLevel="plain" />
-            <Link
-              href={indyCarSectionHref(venue.slug, "whereToWatch")}
-              className={LINK}
-            >
-              All viewing areas at {venue.name}
-            </Link>
-          </div>
-        ) : null}
-        {hasBring ? (
-          <div className="min-w-0 space-y-2">
-            <h3 className="text-lg font-semibold">What to bring</h3>
-            <IndyCarWhatToBring venue={venue} compact headingLevel="plain" />
-            <Link
-              href={indyCarSectionHref(venue.slug, "whatToBring")}
-              className={LINK}
-            >
-              Full bring list for {venue.name}
-            </Link>
-          </div>
-        ) : null}
+      <div className="bg-card min-w-0 space-y-8 rounded-lg border p-5 sm:p-6">
+        <div className="space-y-2">
+          <h2 id={headingId} className="text-h2 font-semibold">
+            {page.title}
+          </h2>
+          <p className="break-words">
+            <strong>Status:</strong> {page.statusText}
+          </p>
+        </div>
+        {section(page.summary)}
+        <IndyCarSection
+          id={indyCarSectionId(anchor, "at-a-glance")}
+          title="At a glance"
+        >
+          <IndyCarAtAGlance atAGlance={page.atAGlance} />
+        </IndyCarSection>
+        {section(page.schedule)}
+        {section(page.tickets)}
+        {section(page.whereToSit)}
+        {section(page.whatToBring)}
+        {section(page.raceDayTips)}
+        <IndyCarFanReports fan={page.fansSay} anchorPrefix={anchor} />
+        {section(page.lastRace)}
+        <IndyCarFaq items={page.faq} anchorPrefix={anchor} />
+        <IndyCarSources sources={page.sources} anchorPrefix={anchor} />
         <Link href={indyCarSectionHref(venue.slug)} className={LINK}>
           Full IndyCar guide for {venue.name}
         </Link>
@@ -68,8 +73,8 @@ export function IndyCarRaceSummaryCard({ venue }: { venue: IndyCarVenue }) {
 }
 
 /**
- * Race-page summary for a 2027 IndyCar race. Renders nothing unless the
- * circuit's IndyCar guide is built. Takes plain race fields so the race page
+ * Race-page guide for a 2027 IndyCar race. Renders nothing unless the
+ * circuit's IndyCar venue is built. Takes plain race fields so the race page
  * can load it without pulling venue data into its own bundle.
  */
 export function IndyCarRaceSummary({

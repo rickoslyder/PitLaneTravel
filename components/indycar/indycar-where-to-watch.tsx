@@ -1,75 +1,47 @@
-import type { IndyCarVenue } from "@/content/indycar-venues/types"
-import {
-  INDYCAR_SECTION_IDS,
-  hasItems,
-  indyCarCoverLabel,
-  seriesGrandstandsLabel
-} from "./indycar-format"
-import { Chip, IndyCarSection, SourceLink } from "./indycar-section"
-
-/** Cards shown on the race page, which links to the full list. */
-export const COMPACT_WATCH_CARDS = 3
+import type { IndyCarStandCard } from "@/content/indycar-venues/types"
+import { seriesGrandstandsLabel } from "./indycar-format"
 
 /**
- * Where to watch: one card per viewing area, with view, cover, sun and price
- * chips. `compact` keeps names and chips only.
+ * Where to watch: one card per grandstand, with its price for each sales
+ * window and the seat facts the venue states.
  */
 export function IndyCarWhereToWatch({
-  venue,
-  compact = false,
-  headingLevel = "section"
+  stands
 }: {
-  venue: IndyCarVenue
-  compact?: boolean
-  headingLevel?: "section" | "plain"
+  stands: readonly IndyCarStandCard[]
 }) {
-  const cards = hasItems(venue.whereToWatch) ? venue.whereToWatch : null
-  if (!cards) return null
-  const shown = compact ? cards.slice(0, COMPACT_WATCH_CARDS) : cards
-
-  const list = (
+  if (stands.length === 0) return null
+  return (
     <ul
       aria-label={seriesGrandstandsLabel()}
       data-indycar-where-to-watch=""
       className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
     >
-      {shown.map(card => {
-        const chips = [
-          card.view ? `View: ${card.view}` : null,
-          card.cover ? indyCarCoverLabel(card.cover) : null,
-          card.sun ? `Sun: ${card.sun}` : null,
-          card.priceBandText ?? null
-        ].filter((chip): chip is string => Boolean(chip))
-        return (
-          <li
-            key={card.name}
-            className="bg-card flex min-w-0 flex-col gap-2 rounded-lg border p-4"
-          >
-            <p className="break-words font-medium">{card.name}</p>
-            {chips.length > 0 ? (
-              <ul className="flex flex-wrap gap-1.5">
-                {chips.map(chip => (
-                  <Chip key={chip}>{chip}</Chip>
-                ))}
-              </ul>
-            ) : null}
-            {!compact && card.bestFor ? (
-              <p className="break-words text-sm">Best for: {card.bestFor}</p>
-            ) : null}
-            {!compact ? <SourceLink href={card.sourceUrl} /> : null}
-          </li>
-        )
-      })}
+      {stands.map(stand => (
+        <li
+          key={stand.name}
+          className="bg-card flex min-w-0 flex-col gap-2 rounded-lg border p-4"
+        >
+          <p className="break-words font-medium">{stand.name}</p>
+          <dl className="space-y-1 text-sm">
+            {stand.prices.map(price => (
+              <div key={price.label} className="flex gap-3">
+                <dt className="text-muted-foreground w-28 shrink-0">
+                  {price.label}
+                </dt>
+                <dd className="min-w-0 break-words font-medium tabular-nums">
+                  {price.text}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          {stand.facts.map(fact => (
+            <p key={fact} className="break-words text-sm">
+              {fact}
+            </p>
+          ))}
+        </li>
+      ))}
     </ul>
-  )
-
-  if (headingLevel === "plain") return list
-  return (
-    <IndyCarSection
-      id={INDYCAR_SECTION_IDS.whereToWatch}
-      title="Where to watch"
-    >
-      {list}
-    </IndyCarSection>
   )
 }

@@ -1,15 +1,20 @@
-import type { IndyCarVenue } from "@/content/indycar-venues/types"
-import { INDYCAR_SECTION_IDS, indyCarBlockHeading } from "./indycar-format"
+import type {
+  IndyCarContentSection,
+  IndyCarVenue
+} from "@/content/indycar-venues/types"
+import {
+  INDYCAR_CIRCUIT_ANCHOR,
+  indyCarBlockHeading,
+  indyCarSectionId
+} from "./indycar-format"
 import { IndyCarAtAGlance } from "./indycar-at-a-glance"
-import { IndyCarFanTips } from "./indycar-fan-tips"
+import { IndyCarGuideSection } from "./indycar-blocks"
+import { IndyCarFanReports } from "./indycar-fan-reports"
 import { IndyCarFaq } from "./indycar-faq"
-import { IndyCarGettingThere } from "./indycar-getting-there"
+import { IndyCarSection } from "./indycar-section"
 import { IndyCarSources } from "./indycar-sources"
 import { IndyCarVenuePhotos } from "./indycar-venue-photos"
 import { IndyCarVenuePicker } from "./indycar-venue-picker"
-import { IndyCarWeekendSchedule } from "./indycar-weekend-schedule"
-import { IndyCarWhatToBring } from "./indycar-what-to-bring"
-import { IndyCarWhereToWatch } from "./indycar-where-to-watch"
 
 function listNames(names: readonly string[]): string {
   if (names.length < 2) return names.join("")
@@ -29,11 +34,21 @@ export function IndyCarCircuitBlock({
   otherSeries?: readonly string[]
 }) {
   if (!venue || venue.status !== "built") return null
+  const guide = venue.circuitGuide
+  if (!guide) return null
   const headingId = "indycar-block-heading"
+  const anchor = INDYCAR_CIRCUIT_ANCHOR
+  const section = (value: IndyCarContentSection) => (
+    <IndyCarGuideSection
+      key={value.key}
+      section={value}
+      anchorPrefix={anchor}
+    />
+  )
 
   return (
     <section
-      id={INDYCAR_SECTION_IDS.block}
+      id={anchor}
       aria-labelledby={headingId}
       data-indycar-block=""
       className="min-w-0 scroll-mt-24 space-y-8 border-t pt-8"
@@ -47,22 +62,30 @@ export function IndyCarCircuitBlock({
             data-indycar-scope=""
             className="text-muted-foreground max-w-[70ch] text-sm"
           >
-            This section covers IndyCar only. {listNames(otherSeries)} race here
-            too, and their dates, rules and seating are covered in the rest of
-            this page.
+            This section covers IndyCar only. {listNames(otherSeries)}{" "}
+            {otherSeries.length === 1 ? "races" : "race"} here too, and their
+            dates, rules and seating are covered in the rest of this page.
           </p>
         ) : null}
         <IndyCarVenuePicker currentSlug={venue.slug} />
       </div>
       <IndyCarVenuePhotos venue={venue} />
-      <IndyCarAtAGlance venue={venue} />
-      <IndyCarWhereToWatch venue={venue} />
-      <IndyCarWeekendSchedule venue={venue} />
-      <IndyCarWhatToBring venue={venue} />
-      <IndyCarGettingThere venue={venue} />
-      <IndyCarFanTips venue={venue} />
-      <IndyCarFaq venue={venue} />
-      <IndyCarSources venue={venue} />
+      <IndyCarSection
+        id={indyCarSectionId(anchor, "at-a-glance")}
+        title="At a glance"
+      >
+        <IndyCarAtAGlance atAGlance={guide.atAGlance} showSources />
+      </IndyCarSection>
+      {section(guide.trackFacts)}
+      {section(guide.gettingThere)}
+      {section(guide.gettingAround)}
+      {section(guide.whereToStay)}
+      {section(guide.whereToSit)}
+      {guide.fansSay ? (
+        <IndyCarFanReports fan={guide.fansSay} anchorPrefix={anchor} />
+      ) : null}
+      <IndyCarFaq items={guide.faq} />
+      <IndyCarSources sources={guide.sources} />
     </section>
   )
 }

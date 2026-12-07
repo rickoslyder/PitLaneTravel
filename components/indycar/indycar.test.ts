@@ -2,29 +2,33 @@ import { createElement, type ReactElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
 import { CIRCUIT_HUB_SUBSECTION_LABELS } from "@/lib/circuit-hub-data"
+import { FORBIDDEN_PUBLIC_COPY } from "@/lib/public-content-hygiene"
 import { CircuitPicker } from "@/components/circuits/circuit-picker"
-import { INDYCAR_VENUES } from "@/content/indycar-venues"
-import type { IndyCarVenue } from "@/content/indycar-venues/types"
+import { INDYCAR_VENUES, getBuiltIndyCarVenue } from "@/content/indycar-venues"
+import {
+  IMS_FIRST_TIMER_GUIDE_PATH,
+  IMS_OPEN_TEST_TEXT,
+  SHOW_IMS_OPEN_TEST_ON_RACE_PAGE
+} from "@/content/indycar-venues/indianapolis-motor-speedway"
+import type { IndyCarBlock, IndyCarVenue } from "@/content/indycar-venues/types"
 import { IndyCarAtAGlance } from "./indycar-at-a-glance"
+import { IndyCarBlocks } from "./indycar-blocks"
 import { IndyCarCircuitBlock } from "./indycar-circuit-block"
-import { IndyCarFanTips } from "./indycar-fan-tips"
+import { IndyCarFanReports } from "./indycar-fan-reports"
 import { IndyCarFaq } from "./indycar-faq"
 import { seriesGrandstandsLabel } from "./indycar-format"
-import { IndyCarGettingThere } from "./indycar-getting-there"
 import { withIndyCarFaqJsonLd } from "./indycar-json-ld"
 import {
   IndyCarRaceSummary,
   IndyCarRaceSummaryCard
 } from "./indycar-race-summary"
 import { IndyCarSources } from "./indycar-sources"
+import { indyCarPlainText, IndyCarText } from "./indycar-text"
 import { IndyCarVenuePhotos } from "./indycar-venue-photos"
 import {
   IndyCarVenuePicker,
   indyCarPickerOptions
 } from "./indycar-venue-picker"
-import { IndyCarWeekendSchedule } from "./indycar-weekend-schedule"
-import { IndyCarWhatToBring } from "./indycar-what-to-bring"
-import { IndyCarWhereToWatch } from "./indycar-where-to-watch"
 import {
   FIXTURE_PENDING,
   FIXTURE_SLUG,
@@ -36,302 +40,242 @@ vi.mock("next/navigation", () => ({
 }))
 
 const render = (element: ReactElement) => renderToStaticMarkup(element)
-const PENDING_WITH_DATA: IndyCarVenue = { ...FIXTURE_VENUE, status: "pending" }
+const page = FIXTURE_VENUE.racePage!
+const guide = FIXTURE_VENUE.circuitGuide!
+const block = (kind: string) =>
+  page.summary.blocks
+    .concat(
+      page.schedule.blocks,
+      page.tickets.blocks,
+      page.whereToSit.blocks,
+      page.whatToBring.blocks,
+      page.raceDayTips.blocks
+    )
+    .find(item => kind in item)!
+const withBlock = (value: IndyCarBlock): IndyCarVenue => ({
+  ...FIXTURE_PENDING,
+  status: "built",
+  racePage: { ...page, summary: { ...page.summary, blocks: [value] } }
+})
 
-describe("IndyCarAtAGlance", () => {
-  const html = render(createElement(IndyCarAtAGlance, { venue: FIXTURE_VENUE }))
-
-  it("shows the event, weekend, race days and each fact", () => {
-    expect(html).toContain("Fixture 200 Presented by Example")
-    expect(html).toContain("July 16–18, 2027")
-    expect(html).toContain("July 17, 2027 and July 18, 2027")
-    expect(html).toContain("Race days")
-    expect(html).toContain("Road course")
-    expect(html).toContain("14")
-    expect(html).toContain("55")
-    expect(html).toContain("1984")
-    expect(html).toContain("About 60,000 on race day")
-    expect(html).toContain("From $45 for a general admission day")
-    expect(html).toContain("Children 12 and under are free with an adult")
-  })
-
-  it("lists where the facts came from, with 44px links", () => {
-    expect(html).toContain("Where these facts come from")
-    expect(html).toContain('href="https://example.com/length"')
-    expect(html).toContain("min-h-11")
-  })
-
-  it("lays out two tiles a row on a phone with no fixed widths", () => {
-    expect(html).toContain("grid-cols-2")
-    expect(html).not.toMatch(/\bw-\[\d+px\]/)
-    expect(html).not.toMatch(/\bmin-w-\[\d+px\]/)
-  })
-
-  it("leaves out facts that are missing and renders nothing when none exist", () => {
-    const partial = render(
-      createElement(IndyCarAtAGlance, {
-        venue: {
-          ...FIXTURE_PENDING,
-          status: "built",
-          atAGlance: {
-            turns: { value: 9, sourceUrl: "https://example.com/t" },
-            laps: null,
-            kidsPolicyText: { value: "  ", sourceUrl: "https://example.com/k" }
-          }
-        }
+describe("IndyCarText", () => {
+  it("renders plain text, site links in the same tab and other links in a new tab", () => {
+    const html = render(
+      createElement(IndyCarText, {
+        text: [
+          "See the ",
+          { text: "guide", url: "/guides/example" },
+          " and the ",
+          { text: "official page", url: "https://example.com/page" },
+          "."
+        ]
       })
     )
-    expect(partial).toContain("Turns")
-    expect(partial).not.toContain("Laps")
-    expect(partial).not.toContain("Kids")
-    expect(partial).not.toContain("null")
+    expect(html).toBe(
+      'See the <a class="underline underline-offset-4" href="/guides/example">guide</a> and the <a href="https://example.com/page" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">official page</a>.'
+    )
+    expect(render(createElement(IndyCarText, { text: "Plain" }))).toBe("Plain")
+  })
+
+  it("gives the text without markup for structured data", () => {
     expect(
-      render(
-        createElement(IndyCarAtAGlance, {
-          venue: { ...FIXTURE_PENDING, status: "built" }
-        })
-      )
-    ).toBe("")
-  })
-
-  it("drops the source list in compact mode", () => {
-    const compact = render(
-      createElement(IndyCarAtAGlance, {
-        venue: FIXTURE_VENUE,
-        compact: true,
-        headingLevel: "plain"
-      })
-    )
-    expect(compact).not.toContain("Where these facts come from")
-    expect(compact).toContain("Lap length")
+      indyCarPlainText([
+        "Yes. See the ",
+        { text: "parking page", url: "https://example.com/parking" },
+        "."
+      ])
+    ).toBe("Yes. See the parking page.")
   })
 })
 
-describe("distances", () => {
-  it("shows kilometres with miles through the shared helper", () => {
+describe("IndyCarBlocks", () => {
+  it("renders paragraphs, with a bold lead-in and with a link", () => {
     const html = render(
-      createElement(IndyCarAtAGlance, { venue: FIXTURE_VENUE })
-    )
-    // Under 5 miles the helper rounds to the nearest half mile; from 5 up, whole miles.
-    expect(html).toContain("5.807 km (3.5 mi)")
-    expect(html).toContain("321.9 km (200 mi)")
-  })
-
-  it("keeps the official kilometre figure as given", () => {
-    const html = render(
-      createElement(IndyCarAtAGlance, {
-        venue: {
-          ...FIXTURE_VENUE,
-          atAGlance: {
-            lengthKm: { value: 4.023, sourceUrl: "https://example.com/l" }
-          }
-        }
+      createElement(IndyCarBlocks, {
+        blocks: [page.whereToSit.blocks[0], page.whatToBring.blocks[0]]
       })
     )
-    expect(html).toContain("4.023 km (2.5 mi)")
-  })
-})
-
-describe("IndyCarWhereToWatch", () => {
-  const html = render(
-    createElement(IndyCarWhereToWatch, { venue: FIXTURE_VENUE })
-  )
-
-  it("renders a card per area with view, cover, sun and price chips", () => {
-    expect(html).toContain("Turn 1 Grandstand")
-    expect(html).toContain("View: Turn 1 and the start")
-    expect(html).toContain("Covered")
-    expect(html).toContain("Uncovered")
-    expect(html).toContain("Partly covered")
-    expect(html).toContain("Sun: Full sun")
-    expect(html).toContain("$$")
-    expect(html).toContain("Best for: Groups on a budget")
-    expect(html).toContain('href="https://example.com/stands/hillside"')
-  })
-
-  it("names the series in the grandstand label and leaves the shared label alone", () => {
-    expect(html).toContain('aria-label="IndyCar grandstands"')
-    expect(seriesGrandstandsLabel()).toBe(
-      CIRCUIT_HUB_SUBSECTION_LABELS.grandstands.replace("Formula 1", "IndyCar")
+    expect(html).toContain(
+      "<strong>Still on sale on May 12, 2027.</strong> Prices are per seat."
     )
-    expect(CIRCUIT_HUB_SUBSECTION_LABELS.grandstands).toBe(
-      "Formula 1 grandstands"
+    expect(html).toContain(
+      `The full list is in the <a class="underline underline-offset-4" href="/guides/fixture-2027-first-timer-guide">first-timer guide</a>.`
     )
   })
 
-  it("shows a bare card without empty chips", () => {
-    const bare = render(
-      createElement(IndyCarWhereToWatch, {
-        venue: {
-          ...FIXTURE_VENUE,
-          whereToWatch: [
-            { name: "Infield Walk-up", sourceUrl: "https://example.com/x" }
-          ]
-        }
-      })
-    )
-    expect(bare).toContain("Infield Walk-up")
-    expect(bare).not.toContain('<ul class="flex flex-wrap')
-    expect(bare).not.toContain("Best for")
-  })
-
-  it("keeps the first cards, without sources, in compact mode", () => {
-    const compact = render(
-      createElement(IndyCarWhereToWatch, {
-        venue: FIXTURE_VENUE,
-        compact: true,
-        headingLevel: "plain"
-      })
-    )
-    expect(compact).toContain("Pit Straight Club")
-    expect(compact).not.toContain("Infield Walk-up")
-    expect(compact).not.toContain("Source:")
-    expect(compact).not.toContain("Best for")
-  })
-
-  it("renders nothing without cards", () => {
-    expect(
-      render(
-        createElement(IndyCarWhereToWatch, {
-          venue: { ...FIXTURE_VENUE, whereToWatch: [] }
-        })
-      )
-    ).toBe("")
-  })
-})
-
-describe("IndyCarWeekendSchedule", () => {
-  it("renders day cards in US date format with the status line", () => {
+  it("renders a list under its title, with plain items and led items", () => {
     const html = render(
-      createElement(IndyCarWeekendSchedule, { venue: FIXTURE_VENUE })
+      createElement(IndyCarBlocks, {
+        blocks: [page.tickets.blocks[2], guide.trackFacts.blocks[0]]
+      })
     )
-    expect(html).toContain("Session times not yet published")
-    expect(html).toContain("July 16, 2027")
-    expect(html).toContain("July 17, 2027")
+    expect(html).toContain("Good to know:")
+    expect(html).toContain("<li>A child ticket is free.</li>")
+    expect(html).toContain("<strong>Layout:</strong> 2.5-mile oval.")
+  })
+
+  it("renders a table with a header row and a labelled first cell", () => {
+    const html = render(
+      createElement(IndyCarBlocks, { blocks: [page.tickets.blocks[1]] })
+    )
+    expect(html).toContain('scope="col"')
+    expect(html).toContain(
+      '<th scope="col" class="px-3 py-2 text-left font-medium">Price</th>'
+    )
+    expect(html).toContain('<th scope="row"')
+    expect(html).toContain('<td class="px-3 py-2 align-top">US$55</td>')
+  })
+
+  it("renders a card per schedule day, with the dates as written", () => {
+    const html = render(
+      createElement(IndyCarBlocks, { blocks: [page.schedule.blocks[1]] })
+    )
+    expect(html).toContain("Friday, July 16")
     expect(html).toContain("10:30 a.m.")
-    expect(html).toContain("Paddock open")
     expect(html).toContain("Practice")
-  })
-
-  it("shows the status line alone when no sessions are published", () => {
-    const html = render(
-      createElement(IndyCarWeekendSchedule, {
-        venue: {
-          ...FIXTURE_VENUE,
-          weekendSchedule: {
-            scheduleStatusText: "Session times not yet published",
-            days: []
-          }
-        }
-      })
-    )
-    expect(html).toContain("Session times not yet published")
-    expect(html).not.toContain("data-indycar-schedule")
-  })
-
-  it("renders nothing without days or status", () => {
+    expect(html).toContain("July 18, 2027")
+    expect(html).toContain("Race")
     expect(
-      render(
-        createElement(IndyCarWeekendSchedule, {
-          venue: { ...FIXTURE_VENUE, weekendSchedule: { days: [] } }
-        })
-      )
+      render(createElement(IndyCarBlocks, { blocks: [{ days: [] }] }))
     ).toBe("")
   })
-})
 
-describe("IndyCarWhatToBring", () => {
-  it("renders allowed and not allowed cards with the bag rule", () => {
+  it("renders a card per grandstand with its price windows and seat facts", () => {
     const html = render(
-      createElement(IndyCarWhatToBring, { venue: FIXTURE_VENUE })
+      createElement(IndyCarBlocks, { blocks: [page.whereToSit.blocks[1]] })
     )
-    expect(html).toContain('data-bring="allowed"')
-    expect(html).toContain('data-bring="not-allowed"')
-    expect(html).toContain("Ear protection")
-    expect(html).toContain("Glass bottles")
-    expect(html).toContain("Bags up to 12 x 12 x 6 inches")
-    expect(html).toContain("sm:grid-cols-2")
-    expect(html).toContain('href="https://example.com/policies"')
+    expect(html).toContain('aria-label="IndyCar grandstands"')
+    expect(html).toContain("Turn 1 Grandstand")
+    expect(html).toContain("Oct 28–Jan 3")
+    expect(html).toContain("US$86")
+    expect(html).toContain("No cover. No seat backs.")
+    expect(
+      render(createElement(IndyCarBlocks, { blocks: [{ stands: [] }] }))
+    ).toBe("")
   })
 
-  it("trims lists in compact mode", () => {
+  it("renders tips with a bold lead-in, their source and the check date", () => {
     const html = render(
-      createElement(IndyCarWhatToBring, {
-        venue: {
-          ...FIXTURE_VENUE,
-          whatToBring: {
-            allowed: ["a1", "a2", "a3", "a4", "a5", "a6"],
-            sourceUrl: "https://example.com/p"
-          }
-        },
-        compact: true,
-        headingLevel: "plain"
-      })
+      createElement(IndyCarBlocks, { blocks: [page.raceDayTips.blocks[1]] })
     )
-    expect(html).toContain("a4")
-    expect(html).not.toContain("a5")
-    expect(html).not.toContain('data-bring="not-allowed"')
-  })
-})
-
-describe("IndyCarFaq, fan tips, getting there, sources, photos", () => {
-  it("renders FAQ cards", () => {
-    const html = render(createElement(IndyCarFaq, { venue: FIXTURE_VENUE }))
-    expect(html).toContain("Can I bring a cooler to the IndyCar race?")
-    expect(html).toContain("Yes, on site, on a first-come basis.")
-  })
-
-  it("renders dated fan tips with their source", () => {
-    const html = render(createElement(IndyCarFanTips, { venue: FIXTURE_VENUE }))
-    expect(html).toContain("Arrive before 9 a.m.")
+    expect(html).toContain(
+      "<strong>Arrive early.</strong> Gates open at 7 a.m."
+    )
     expect(html).toContain("Venue visitor guide, May 12, 2027")
     expect(html).toContain('href="https://example.com/tips"')
   })
+})
 
-  it("renders getting-there cards", () => {
-    const html = render(
-      createElement(IndyCarGettingThere, { venue: FIXTURE_VENUE })
-    )
-    expect(html).toContain("Park and walk")
+describe("IndyCarAtAGlance", () => {
+  const html = render(
+    createElement(IndyCarAtAGlance, { atAGlance: page.atAGlance })
+  )
+
+  it("shows a tile per row and leaves out a blank one", () => {
+    expect(html).toContain("Race day")
+    expect(html).toContain("Sunday, July 18, 2027")
+    expect(html).not.toContain("Laps")
+    expect(html.match(/data-fact=/g)).toHaveLength(2)
   })
 
-  it("renders sources with their checked date", () => {
-    const html = render(createElement(IndyCarSources, { venue: FIXTURE_VENUE }))
+  it("gives a long row the full width, two tiles to a row on a phone", () => {
+    expect(html).toMatch(/data-fact="Track" class="[^"]*col-span-2/)
+    expect(html).toContain("grid-cols-2")
+    expect(html).not.toMatch(/\bw-\[\d+px\]/)
+  })
+
+  it("shows the note with its link", () => {
+    expect(html).toContain(
+      '<a href="https://example.com/tickets" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">Find tickets</a> on the official site.'
+    )
+  })
+
+  it("lists where the facts came from only when asked", () => {
+    expect(html).not.toContain("Where these facts come from")
+    const sourced = render(
+      createElement(IndyCarAtAGlance, {
+        atAGlance: page.atAGlance,
+        showSources: true
+      })
+    )
+    expect(sourced).toContain("Where these facts come from")
+    expect(sourced).toContain("Race day: ")
+    expect(sourced).toContain('href="https://example.com/day"')
+    expect(sourced).toContain("min-h-11")
+  })
+
+  it("renders nothing without rows", () => {
+    expect(
+      render(createElement(IndyCarAtAGlance, { atAGlance: { rows: [] } }))
+    ).toBe("")
+  })
+})
+
+describe("FAQ, sources and fan reports", () => {
+  it("renders FAQ cards, with a link inside an answer", () => {
+    const html = render(createElement(IndyCarFaq, { items: page.faq }))
+    expect(html).toContain("Can I bring a cooler to the IndyCar race?")
+    expect(html).toContain("Yes, a soft-sided cooler.")
+    expect(html).toContain(
+      'Yes, on site. See the <a href="https://example.com/parking" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">parking page</a>.'
+    )
+    expect(render(createElement(IndyCarFaq, { items: [] }))).toBe("")
+  })
+
+  it("renders each source as written, under its publisher, then the notes", () => {
+    const html = render(
+      createElement(IndyCarSources, { sources: guide.sources })
+    )
     expect(html).toContain("Show sources (1)")
-    expect(html).toContain("checked May 12, 2027")
-    expect(html).toContain('href="https://example.com/guide"')
-  })
-
-  it("renders photographs with a small credit, and nothing without photos", () => {
-    const html = render(
-      createElement(IndyCarVenuePhotos, { venue: FIXTURE_VENUE })
+    expect(html).toContain("Official pages, checked May 12, 2027.")
+    expect(html).toContain(
+      '<span class="font-medium">Fixture Speedway</span>: <a href="https://example.com/access"'
     )
-    expect(html).toContain('alt="Cars through the first corner"')
-    expect(html).toContain('class="attribution pt-1"')
-    expect(html).toContain("Example Photographer")
+    expect(html).toContain("Distances are map figures.")
     expect(
       render(
-        createElement(IndyCarVenuePhotos, {
-          venue: { ...FIXTURE_VENUE, photos: [] }
-        })
+        createElement(IndyCarSources, { sources: { intro: "x", items: [] } })
       )
     ).toBe("")
   })
 
-  it("renders nothing for each section when its data is absent", () => {
-    const bare: IndyCarVenue = { ...FIXTURE_PENDING, status: "built" }
-    for (const component of [
-      IndyCarFaq,
-      IndyCarFanTips,
-      IndyCarGettingThere,
-      IndyCarSources,
-      IndyCarVenuePhotos,
-      IndyCarWeekendSchedule,
-      IndyCarWhatToBring,
-      IndyCarWhereToWatch
-    ]) {
-      expect(render(createElement(component, { venue: bare }))).toBe("")
-    }
+  it("renders fan reports as cards inside the labelled fan block", () => {
+    const html = render(
+      createElement(IndyCarFanReports, {
+        fan: page.fansSay,
+        anchorPrefix: "indycar-race"
+      })
+    )
+    expect(html).toContain('id="indycar-race-fans-say"')
+    expect(html).toContain("What fans say: Fixture 200")
+    expect(html).toContain("Fan reports</span>")
+    expect(html).toContain("Not official guidance</span>")
+    expect(html).toContain("What fans told other fans after past races.")
+    expect(html).toContain('<p class="font-semibold">Long walks</p>')
+    expect(html).toContain("Fans talk about long walks.")
+    expect(html).toContain(
+      'Fan report · May 2026 · <a href="https://example.com/forum" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">Forum</a>, <a href="https://example.com/forum/2"'
+    )
+    expect(html).toContain("Based on reports from 1 fan.")
+  })
+
+  it("renders the collection notice alone where there are no reports yet", () => {
+    const html = render(
+      createElement(IndyCarFanReports, {
+        fan: {
+          key: "fans-say",
+          title: "What fans say",
+          intro: "We're still collecting fan reports for this race.",
+          cards: []
+        },
+        anchorPrefix: "indycar-race"
+      })
+    )
+    expect(html).toContain(
+      "We&#x27;re still collecting fan reports for this race."
+    )
+    expect(html).not.toContain("Fan reports")
+    expect(html).not.toContain("border-dashed")
   })
 })
 
@@ -345,7 +289,12 @@ describe("IndyCarVenuePicker", () => {
       )
     )
     for (const option of options) {
-      expect(option.path).toBe(`/circuits/${option.slug}`)
+      const built =
+        INDYCAR_VENUES.find(venue => venue.slug === option.slug)!.status ===
+        "built"
+      expect(option.path).toBe(
+        `/circuits/${option.slug}${built ? "#indycar" : ""}`
+      )
       expect(option.name).not.toMatch(/coming soon/i)
     }
   })
@@ -389,100 +338,238 @@ describe("IndyCarCircuitBlock", () => {
     expect(html).toContain("IndyCar at Fixture Speedway")
     for (const id of [
       "indycar-at-a-glance",
-      "indycar-where-to-watch",
-      "indycar-schedule",
-      "indycar-what-to-bring",
+      "indycar-track-facts",
       "indycar-getting-there",
-      "indycar-fan-tips",
+      "indycar-getting-around",
+      "indycar-where-to-stay",
+      "indycar-where-to-sit",
       "indycar-faq",
       "indycar-sources"
     ]) {
       expect(html, id).toContain(`id="${id}"`)
     }
+    expect(html).toContain("Where these facts come from")
+    expect(html).not.toContain("indycar-fans-say")
     expect(html).not.toContain("data-indycar-scope")
+    expect(html).toContain('alt="Cars through the first corner"')
   })
 
   it("says it covers IndyCar only at a shared circuit", () => {
-    const html = render(
+    const two = render(
       createElement(IndyCarCircuitBlock, {
         venue: FIXTURE_VENUE,
         otherSeries: ["Formula 1", "MotoGP"]
       })
     )
-    expect(html).toContain("This section covers IndyCar only.")
-    expect(html).toContain("Formula 1 and MotoGP race here too")
+    expect(two).toContain("This section covers IndyCar only.")
+    expect(two).toContain("Formula 1 and MotoGP race here too")
+    const one = render(
+      createElement(IndyCarCircuitBlock, {
+        venue: FIXTURE_VENUE,
+        otherSeries: ["NASCAR"]
+      })
+    )
+    expect(one).toContain("NASCAR races here too")
   })
 
-  it("renders nothing for a pending venue, with or without data", () => {
+  it("renders nothing for a pending venue, with or without data, or without a guide", () => {
     expect(
       render(createElement(IndyCarCircuitBlock, { venue: FIXTURE_PENDING }))
     ).toBe("")
     expect(
-      render(createElement(IndyCarCircuitBlock, { venue: PENDING_WITH_DATA }))
+      render(
+        createElement(IndyCarCircuitBlock, {
+          venue: { ...FIXTURE_VENUE, status: "pending" }
+        })
+      )
+    ).toBe("")
+    expect(
+      render(
+        createElement(IndyCarCircuitBlock, {
+          venue: { ...FIXTURE_VENUE, circuitGuide: null }
+        })
+      )
     ).toBe("")
     expect(render(createElement(IndyCarCircuitBlock, { venue: null }))).toBe("")
   })
 
-  it("renders nothing for every registered venue while all are pending", () => {
-    for (const venue of INDYCAR_VENUES) {
+  it("renders nothing for the registered venues that are still pending", () => {
+    for (const venue of INDYCAR_VENUES.filter(
+      item => item.status === "pending"
+    )) {
       expect(
         render(createElement(IndyCarCircuitBlock, { venue })),
         venue.slug
       ).toBe("")
     }
   })
+
+  it("names the series in the grandstand label and leaves the shared label alone", () => {
+    expect(seriesGrandstandsLabel()).toBe(
+      CIRCUIT_HUB_SUBSECTION_LABELS.grandstands.replace("Formula 1", "IndyCar")
+    )
+    expect(CIRCUIT_HUB_SUBSECTION_LABELS.grandstands).toBe(
+      "Formula 1 grandstands"
+    )
+  })
 })
 
-describe("IndyCar race page summary", () => {
-  it("shows the strip, a short watch and bring summary and links to the circuit page", () => {
+describe("IndyCar race page guide", () => {
+  it("shows the race, its status, every section in order and a link to the circuit guide", () => {
     const html = render(
       createElement(IndyCarRaceSummaryCard, { venue: FIXTURE_VENUE })
     )
-    expect(html).toContain("IndyCar at Fixture Speedway")
-    expect(html).toContain("5.807 km (3.5 mi)")
-    expect(html).toContain("Turn 1 Grandstand")
-    expect(html).toContain("Ear protection")
+    expect(html).toContain("Fixture 200 2027")
+    expect(html).toContain("<strong>Status:</strong> Tickets on sale.")
+    const titles = [
+      ...html.matchAll(
+        /<h3 id="indycar-race-[a-z-]+-heading"[^>]*>(.*?)<\/h3>/g
+      )
+    ].map(m => m[1])
+    expect(titles).toEqual([
+      "Summary",
+      "At a glance",
+      "Weekend schedule",
+      "Tickets",
+      "Where to sit",
+      "What to bring",
+      "Race-day tips",
+      "What fans say: Fixture 200",
+      "Last year&#x27;s race: 2026",
+      "FAQ",
+      "Sources"
+    ])
     expect(html).toContain(`href="/circuits/${FIXTURE_SLUG}#indycar"`)
-    expect(html).toContain(
-      `href="/circuits/${FIXTURE_SLUG}#indycar-where-to-watch"`
-    )
-    expect(html).toContain(
-      `href="/circuits/${FIXTURE_SLUG}#indycar-what-to-bring"`
-    )
     expect(html).not.toContain("/go/")
     expect(html).not.toContain("/api/redirect/")
   })
 
-  it("renders nothing for a pending venue", () => {
+  it("renders nothing for a pending venue, or one without a race page", () => {
     expect(
       render(createElement(IndyCarRaceSummaryCard, { venue: FIXTURE_PENDING }))
     ).toBe("")
     expect(
       render(
-        createElement(IndyCarRaceSummaryCard, { venue: PENDING_WITH_DATA })
+        createElement(IndyCarRaceSummaryCard, {
+          venue: { ...FIXTURE_VENUE, status: "pending" }
+        })
+      )
+    ).toBe("")
+    expect(
+      render(
+        createElement(IndyCarRaceSummaryCard, {
+          venue: { ...FIXTURE_VENUE, racePage: null }
+        })
       )
     ).toBe("")
   })
 
-  it("renders nothing for real races while every venue is pending", () => {
+  it("renders nothing for races that are not a 2027 IndyCar race at a built venue", () => {
+    const race = {
+      seriesSlug: "indycar",
+      season: 2027,
+      circuitHubPath: "/circuits/road-america"
+    }
+    expect(render(createElement(IndyCarRaceSummary, race))).toBe("")
     expect(
-      render(
-        createElement(IndyCarRaceSummary, {
-          seriesSlug: "indycar",
-          season: 2027,
-          circuitHubPath: "/circuits/road-america"
-        })
-      )
+      render(createElement(IndyCarRaceSummary, { ...race, seriesSlug: "f1" }))
     ).toBe("")
     expect(
-      render(
-        createElement(IndyCarRaceSummary, {
-          seriesSlug: "f1",
-          season: 2027,
-          circuitHubPath: "/circuits/circuit-de-barcelona-catalunya"
-        })
-      )
+      render(createElement(IndyCarRaceSummary, { ...race, season: 2026 }))
     ).toBe("")
+  })
+})
+
+describe("the built guides on their pages", () => {
+  const venues = INDYCAR_VENUES.filter(venue => venue.status === "built")
+
+  it("render both halves for the Indianapolis 500 and Barcelona", () => {
+    expect(venues.map(venue => venue.slug)).toEqual([
+      "indianapolis-motor-speedway",
+      "circuit-de-barcelona-catalunya"
+    ])
+    for (const venue of venues) {
+      const racePage = render(createElement(IndyCarRaceSummaryCard, { venue }))
+      const circuitPage = render(createElement(IndyCarCircuitBlock, { venue }))
+      expect(racePage).toContain(
+        `<h2 id="indycar-race-heading" class="text-h2 font-semibold">${venue.racePage!.title}</h2>`
+      )
+      expect(circuitPage).toContain(`IndyCar at ${venue.name}`)
+      for (const html of [racePage, circuitPage]) {
+        expect(html).not.toContain("<img")
+        expect(html).not.toContain("data-indycar-photos")
+        const visible = html.replace(/<[^>]+>/g, " ")
+        for (const { label, pattern } of FORBIDDEN_PUBLIC_COPY) {
+          expect(visible, `${venue.slug}: ${label}`).not.toMatch(pattern)
+        }
+        expect(visible, venue.slug).not.toMatch(
+          /\b(?:TBD|TODO|placeholder)\b|\/go\/|\/api\/redirect\//
+        )
+      }
+    }
+  })
+
+  it("links the Indianapolis 500 race page to the first-timer guide and shows the Open Test line", () => {
+    const html = render(
+      createElement(IndyCarRaceSummaryCard, {
+        venue: getBuiltIndyCarVenue("indianapolis-motor-speedway")!
+      })
+    )
+    expect(html).toContain(`href="${IMS_FIRST_TIMER_GUIDE_PATH}"`)
+    expect(IMS_FIRST_TIMER_GUIDE_PATH).toBe(
+      "/guides/indianapolis-500-2027-first-timer-guide"
+    )
+    expect(html.includes(IMS_OPEN_TEST_TEXT.replace(/'/g, "&#x27;"))).toBe(
+      SHOW_IMS_OPEN_TEST_ON_RACE_PAGE
+    )
+    expect(html).toContain("Official name")
+    expect(html).toContain(
+      "111th Running of the Indianapolis 500 presented by Gainbridge"
+    )
+    expect(html.match(/data-fact=/g)?.length).toBe(13)
+    expect(html).toContain("Fan reports</span>")
+    expect(html).toContain("Based on reports from 16 fans")
+    expect(html).toContain(
+      'Check the <a href="https://www.indianapolismotorspeedway.com/events/indy500/plan-ahead/parking"'
+    )
+    const circuit = render(
+      createElement(IndyCarCircuitBlock, {
+        venue: getBuiltIndyCarVenue("indianapolis-motor-speedway")!
+      })
+    )
+    expect(circuit).toContain('id="indycar-fans-say"')
+    expect(circuit).toContain("What fans say: Indianapolis road course")
+    expect(circuit).toContain("Based on reports from 6 fans")
+  })
+
+  it("keeps the Barcelona guide to the three zones and the provisional schedule", () => {
+    const venue = getBuiltIndyCarVenue("circuit-de-barcelona-catalunya")!
+    const racePage = render(createElement(IndyCarRaceSummaryCard, { venue }))
+    const circuitPage = render(
+      createElement(IndyCarCircuitBlock, {
+        venue,
+        otherSeries: ["Formula 1", "MotoGP"]
+      })
+    )
+    for (const zone of ["El Mirador", "La Recta Principal", "L&#x27;Estadi"]) {
+      expect(racePage).toContain(zone)
+    }
+    expect(racePage).toContain("€95")
+    expect(racePage).toContain("€115")
+    expect(racePage).toContain("€145")
+    expect(racePage).toContain("Friday, July 16")
+    expect(racePage).toContain("The schedule is provisional.")
+    expect(racePage).not.toContain("Fan reports</span>")
+    expect(racePage).not.toContain("data-indycar-where-to-watch")
+    expect(circuitPage).toContain("4.657 km (2.894 miles)")
+    expect(circuitPage).toContain(
+      "This section covers IndyCar only. Formula 1 and MotoGP race here too"
+    )
+    expect(circuitPage).toContain("How to get to Montmeló")
+    expect(circuitPage).toContain(
+      'href="https://www.indycar.com/-/media/IndyCar/Schedules/TrackMaps/Barcelona_TrackMap.jpg" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4">IndyCar&#x27;s official track map</a>'
+    )
+    expect(circuitPage).not.toContain("indycar-fans-say")
   })
 })
 
@@ -494,7 +581,7 @@ describe("withIndyCarFaqJsonLd", () => {
     mainEntity: [{ "@type": "Question", name: "Existing?" }]
   }
 
-  it("appends IndyCar questions to the existing FAQPage and keeps the rest", () => {
+  it("appends the circuit guide's questions to the existing FAQPage and keeps the rest", () => {
     const output = withIndyCarFaqJsonLd(
       [place, faq],
       FIXTURE_VENUE,
@@ -505,13 +592,16 @@ describe("withIndyCarFaqJsonLd", () => {
     const entities = output[1].mainEntity as Array<Record<string, unknown>>
     expect(entities.map(entity => entity.name)).toEqual([
       "Existing?",
-      "Can I bring a cooler to the IndyCar race?",
-      "Is there parking?"
+      "How far is the airport?"
     ])
+    expect(entities[1].acceptedAnswer).toEqual({
+      "@type": "Answer",
+      text: "About 10 km (6 miles)."
+    })
     expect(faq.mainEntity).toHaveLength(1)
   })
 
-  it("adds a FAQPage when the circuit has none", () => {
+  it("adds a FAQPage at the IndyCar FAQ anchor when the circuit has none", () => {
     const output = withIndyCarFaqJsonLd(
       [place],
       FIXTURE_VENUE,
@@ -520,8 +610,32 @@ describe("withIndyCarFaqJsonLd", () => {
     expect(output).toHaveLength(2)
     expect(output[1]["@type"]).toBe("FAQPage")
     expect(String(output[1]["@id"])).toMatch(
-      /\/circuits\/fixture-speedway#faq$/
+      /\/circuits\/fixture-speedway#indycar-faq$/
     )
+  })
+
+  it("uses an answer's text without its link", () => {
+    const venue = withBlock(page.summary.blocks[0])
+    venue.circuitGuide = {
+      ...guide,
+      faq: [
+        {
+          question: "Parking?",
+          answer: [
+            "Yes. See the ",
+            { text: "page", url: "https://example.com/p" },
+            "."
+          ]
+        }
+      ]
+    }
+    const output = withIndyCarFaqJsonLd([], venue, "/circuits/x")
+    expect(
+      (output[0].mainEntity as Array<Record<string, unknown>>)[0].acceptedAnswer
+    ).toEqual({
+      "@type": "Answer",
+      text: "Yes. See the page."
+    })
   })
 
   it("changes nothing for a pending venue or one without questions", () => {
@@ -529,12 +643,37 @@ describe("withIndyCarFaqJsonLd", () => {
     expect(withIndyCarFaqJsonLd(input, FIXTURE_PENDING, "/circuits/x")).toEqual(
       input
     )
-    expect(
-      withIndyCarFaqJsonLd(input, PENDING_WITH_DATA, "/circuits/x")
-    ).toEqual(input)
     expect(withIndyCarFaqJsonLd(input, null, "/circuits/x")).toEqual(input)
     expect(
-      withIndyCarFaqJsonLd(input, { ...FIXTURE_VENUE, faq: [] }, "/circuits/x")
+      withIndyCarFaqJsonLd(
+        input,
+        { ...FIXTURE_VENUE, circuitGuide: { ...guide, faq: [] } },
+        "/circuits/x"
+      )
     ).toEqual(input)
+    expect(
+      withIndyCarFaqJsonLd(
+        input,
+        { ...FIXTURE_VENUE, status: "pending" },
+        "/circuits/x"
+      )
+    ).toEqual(input)
+  })
+})
+
+describe("IndyCarVenuePhotos", () => {
+  it("renders cleared photographs with a small credit, and nothing without photos", () => {
+    const html = render(
+      createElement(IndyCarVenuePhotos, { venue: FIXTURE_VENUE })
+    )
+    expect(html).toContain('class="attribution pt-1"')
+    expect(html).toContain("Example Photographer")
+    expect(
+      render(
+        createElement(IndyCarVenuePhotos, {
+          venue: { ...FIXTURE_VENUE, photos: [] }
+        })
+      )
+    ).toBe("")
   })
 })

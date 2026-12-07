@@ -1,0 +1,698 @@
+import type {
+  IndyCarRacePage,
+  IndyCarSourceLink,
+  IndyCarVenue
+} from "./types"
+
+/**
+ * Circuit de Barcelona-Catalunya: the 2027 IndyCar Grand Prix of Barcelona
+ * race page, then the circuit's IndyCar guide. Prices and the schedule are
+ * as of December 7, 2026, and the schedule is provisional.
+ */
+
+const CHECKED_ON = "2026-12-07"
+
+const TICKETING_SITE = "https://indycarbarcelona.circuitcat.com/en/home/"
+const RACE_ANNOUNCEMENT =
+  "https://www.circuitcat.com/en/news/indycar/indycar-series-set-to-race-at-the-circuit-de-barcelona-catalunya-in-july-2027/"
+const TICKETS_ON_SALE =
+  "https://www.circuitcat.com/en/news/indycar/the-circuit-de-barcelona-catalunya-opens-ticket-sales-for-the-indycar-grand-prix-of-barcelona/"
+const INDYCAR_EVENT = "https://www.indycar.com/Schedule/2027/Barcelona"
+const INDYCAR_MARQUEE = "https://www.indycar.com/news/2026/10/10-23-barcelona-2027"
+const INDYCAR_FOLLOW_UP =
+  "https://www.indycar.com/news/2026/10/10-26-barcelona-follow"
+const ACCESS_FR = "https://www.circuitcat.com/fr/comment-y-arriver/"
+const ACCESS_ES = "https://www.circuitcat.com/es/como-llegar/"
+const ACCESS_CA = "https://www.circuitcat.com/ca/com-arribar/"
+const F1_MOBILITY_PLAN_2026 =
+  "https://www.circuitcat.com/en/news/formula-1-mobility-plan-for-the-f1-msc-cruises-gp-de-barcelona-catalunya-2026/"
+const MONTMELO_COUNCIL = "https://www.montmelo.cat/municipi/com-arribar-hi"
+const TRACK_MAP =
+  "https://www.indycar.com/-/media/IndyCar/Schedules/TrackMaps/Barcelona_TrackMap.jpg"
+
+const source = (text: string, url: string): IndyCarSourceLink => ({
+  text,
+  url,
+  checkedOn: CHECKED_ON
+})
+const link = (text: string, url: string) => ({ text, url })
+const cells = (row: string) => row.split(" | ")
+
+/** The race title as the race page shows it. Open: the sponsor name. */
+export const BARCELONA_2027_DISPLAY_TITLE = "IndyCar Grand Prix of Barcelona 2027"
+
+/** Open: the circuit, IndyCar and a map route give three distances. */
+export const BARCELONA_CITY_DISTANCE_TEXT = "About 25–32 km (16–20 miles)"
+
+/** Open: the Paddock Pass price and launch offer line. */
+export const BARCELONA_PADDOCK_PASS_TEXT = "From €95. Launch offer of up to 25% off, with limited availability."
+
+const cityDistance = (text: string) =>
+  `${text.charAt(0).toLowerCase()}${text.slice(1)}`
+
+const RACE_PAGE: IndyCarRacePage = {
+  title: BARCELONA_2027_DISPLAY_TITLE,
+  statusText:
+    "Tickets on sale since December 1, 2026. Schedule provisional. Race day is Sunday, July 18, 2027.",
+  summary: {
+    key: "summary",
+    title: "Summary",
+    blocks: [
+      {
+        paragraphs: [
+          "IndyCar's first race in Barcelona is on July 16–18, 2027, at the Circuit de Barcelona-Catalunya in Montmeló. It is the first IndyCar race in Europe since 2007 and the first outside North America since 2013.",
+          "The circuit (run by Fira Circuit) and Penske Entertainment announced a multiyear agreement on October 23, 2026. The Catalan Government supports it.",
+          "Àlex Palou, the five-time series champion, is the local favourite. The race is billed as a sunset race. The start time is provisional."
+        ]
+      }
+    ]
+  },
+  atAGlance: {
+    rows: [
+      {
+        label: "Race",
+        text: "IndyCar Grand Prix of Barcelona. The first running.",
+        wide: true,
+        sourceUrl: TICKETING_SITE
+      },
+      {
+        label: "Circuit",
+        text: "Circuit de Barcelona-Catalunya, Montmeló, northeast of Barcelona",
+        wide: true,
+        sourceUrl: TICKETING_SITE
+      },
+      {
+        label: "Race weekend",
+        text: "Friday, July 16 to Sunday, July 18, 2027",
+        wide: true,
+        sourceUrl: TICKETING_SITE
+      },
+      { label: "Race day", text: "Sunday, July 18, 2027", sourceUrl: TICKETING_SITE },
+      {
+        label: "Race start",
+        text: 'Provisional: "from 18:00" local time (CEST). Not confirmed.',
+        wide: true,
+        sourceUrl: TICKETING_SITE
+      },
+      { label: "Distance", text: "Not announced yet", sourceUrl: INDYCAR_EVENT },
+      { label: "Cars on the grid", text: "25", wide: true, sourceUrl: TICKETING_SITE },
+      {
+        label: "Tickets",
+        text: "Three-day tickets from €95. Children 0–5 free.",
+        wide: true,
+        sourceUrl: TICKETING_SITE
+      },
+      {
+        label: "Distance from Barcelona",
+        text: BARCELONA_CITY_DISTANCE_TEXT,
+        wide: true
+      },
+      { label: "Official seller", text: "The circuit", sourceUrl: TICKETING_SITE }
+    ],
+    note: [
+      link("Find tickets", TICKETING_SITE),
+      " on the official IndyCar Barcelona site (opens in a new tab)."
+    ]
+  },
+  schedule: {
+    key: "schedule",
+    title: "Race weekend schedule",
+    sourceUrl: TICKETING_SITE,
+    blocks: [
+      {
+        paragraphs: [
+          "The schedule is provisional. Gate times, session times and the race distance aren't published yet."
+        ]
+      },
+      {
+        days: [
+          {
+            date: "2027-07-16",
+            dateText: "Friday, July 16",
+            items: [{ text: "IndyCar free practice" }]
+          },
+          {
+            date: "2027-07-17",
+            dateText: "Saturday, July 17",
+            items: [
+              { text: "Qualifying, ending with the Fast Six, which decides pole" }
+            ]
+          },
+          {
+            date: "2027-07-18",
+            dateText: "Sunday, July 18",
+            items: [
+              {
+                text: 'Pre-race ceremony. IndyCar race, a sunset race "from 18:00" local time (provisional). Podium on the main straight.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        paragraphs: [
+          'Support races "will complement the sporting programme". The circuit hasn\'t said which series yet. Fan Zone, food and entertainment plans are not confirmed yet.'
+        ]
+      }
+    ]
+  },
+  tickets: {
+    key: "tickets",
+    title: "Tickets",
+    sourceUrl: TICKETING_SITE,
+    blocks: [
+      {
+        paragraphs: [
+          "Buy from the official seller, the circuit, through the official IndyCar Barcelona site. Tickets went on sale at 10:00 local time on December 1, 2026.",
+          {
+            lead: "Three-day tickets, Friday to Sunday.",
+            text: "Each includes the public zones and their activities."
+          }
+        ]
+      },
+      {
+        table: {
+          columns: ["Zone", "From", "What the circuit says"],
+          rows: [
+            cells(
+              "El Mirador | €95 | Grandstand and general admission. An elevated view of the circuit. Fan Zone activities."
+            ),
+            cells(
+              "La Recta Principal | €115 | Start, pits and podium. A large covered grandstand. Fan Zone activities."
+            ),
+            cells(
+              "L'Estadi | €145 | The circuit calls it an \"amphitheatre of emotions\", with cars \"just metres away\". Music and food trucks."
+            )
+          ]
+        }
+      },
+      {
+        list: {
+          title: "Paddock Pass",
+          items: [
+            BARCELONA_PADDOCK_PASS_TEXT,
+            "It gives access to the IndyCar paddock on the day shown on the pass.",
+            "It needs a separate grandstand ticket. It isn't available with general admission."
+          ]
+        }
+      },
+      {
+        list: {
+          title: "Children",
+          items: [
+            "Children aged 0–5 are free.",
+            "Discounts for ages 6–15, young people, over-65s, disability and companions: Not listed yet. The official page shows placeholders."
+          ]
+        }
+      },
+      { paragraphs: [{ lead: "Contact:", text: "the circuit, +34 93 571 97 00." }] }
+    ]
+  },
+  whereToSit: {
+    key: "where-to-sit",
+    title: "Where to sit",
+    sourceUrl: TICKETING_SITE,
+    blocks: [
+      {
+        paragraphs: [
+          "The circuit sells three zones. It hasn't published which grandstands sit in which zone, or a price for each one."
+        ]
+      },
+      {
+        list: {
+          items: [
+          {
+            lead: "El Mirador, from €95:",
+            text: "an elevated view of the circuit, with grandstand and general admission."
+          },
+          {
+            lead: "La Recta Principal, from €115:",
+            text: "start, pits and podium. The large covered grandstand is here."
+          },
+          {
+            lead: "L'Estadi, from €145:",
+            text: "close to the cars, with music and food trucks."
+          },
+          {
+            lead: "Àlex Palou grandstand:",
+            text: "the circuit confirms a dedicated grandstand. Tickets go on sale later. Price: Not listed yet."
+          }
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          "Not listed yet: the view and price for each grandstand, and which grandstands are in which zone."
+        ]
+      }
+    ]
+  },
+  whatToBring: {
+    key: "what-to-bring",
+    title: "What to bring",
+    sourceUrl: ACCESS_FR,
+    blocks: [
+      { paragraphs: ["The circuit's visitor rules say:"] },
+      {
+        list: {
+          items: [
+          "No glass, metal, ceramic or wooden containers.",
+          "No plastic bottles or cartons over 1.5 litres, cap included.",
+          "No alcohol. You can't bring it in or buy it. Soft drinks and 0.0 beer are sold inside.",
+          "No knives, scissors or similar.",
+          "No parasols with a spike or pointed top.",
+          "No pets.",
+          "No scooters, bikes or other personal mobility items.",
+          "No flares or smoke canisters.",
+          "No professional recording equipment or drones.",
+          "No banners or flags that incite violence or terrorism, or that threaten, insult or harass people."
+          ]
+        }
+      },
+      {
+        paragraphs: [
+          "Bag size, coolers, chairs and ear defenders for the IndyCar weekend: Not listed yet."
+        ]
+      }
+    ]
+  },
+  raceDayTips: {
+    key: "race-day-tips",
+    title: "Race-day tips",
+    blocks: [
+      { paragraphs: ["From the circuit's own pages:"] },
+      {
+        tips: [
+          {
+            lead: "Plan for a late start.",
+            text: 'The race is billed as a sunset race with "low light and less heat". July afternoons can be hot before then. The circuit hasn\'t published a weather forecast.',
+            sourceLabel: "IndyCar Barcelona official site",
+            sourceUrl: TICKETING_SITE,
+            dated: CHECKED_ON
+          },
+          {
+            lead: "Take the train.",
+            text: "The R2 Nord line stops at Montmeló station. See Getting there below.",
+            sourceLabel: "Circuit de Barcelona-Catalunya access page",
+            sourceUrl: ACCESS_FR,
+            dated: CHECKED_ON
+          },
+          {
+            lead: "Don't bring alcohol.",
+            text: "None can be brought in or bought.",
+            sourceLabel: "Circuit de Barcelona-Catalunya access page",
+            sourceUrl: ACCESS_FR,
+            dated: CHECKED_ON
+          },
+          {
+            lead: "Paddock Pass buyers:",
+            text: "you need a grandstand ticket first.",
+            sourceLabel: "IndyCar Barcelona official site",
+            sourceUrl: TICKETING_SITE,
+            dated: CHECKED_ON
+          }
+        ]
+      }
+    ]
+  },
+  fansSay: {
+    key: "fans-say",
+    title: "What fans say: IndyCar Grand Prix of Barcelona",
+    intro:
+      "We're still collecting fan reports for this race. Until then, the tips above come from the circuit's own pages.",
+    cards: []
+  },
+  lastRace: {
+    key: "last-race",
+    title: "Last year's race",
+    sourceUrl: TICKETS_ON_SALE,
+    blocks: [
+      {
+        paragraphs: [
+          "There is no previous race. This is the first IndyCar Grand Prix of Barcelona.",
+          "For context, the 2026 IndyCar season had eight different winners. Sixteen drivers and nine teams reached podiums, and there were more than 5,200 overtakes. Àlex Palou clinched the 2026 title, his fourth in a row."
+        ]
+      }
+    ]
+  },
+  faq: [
+    {
+      question: "When is the IndyCar race in Barcelona?",
+      answer:
+        "The race weekend is July 16–18, 2027. The race is on Sunday, July 18, 2027."
+    },
+    {
+      question: "What time does the race start?",
+      answer:
+        'The provisional schedule says "from 18:00" local time (CEST). It isn\'t confirmed.'
+    },
+    {
+      question: "How much are tickets?",
+      answer:
+        "Three-day tickets start at €95 (El Mirador), €115 (La Recta Principal) and €145 (L'Estadi). Children aged 0–5 are free."
+    },
+    {
+      question: "Is there a single-day ticket?",
+      answer: "Only three-day tickets are priced so far."
+    },
+    {
+      question: "How far is the circuit from Barcelona?",
+      answer: `${BARCELONA_CITY_DISTANCE_TEXT}. See Getting there below.`
+    },
+    {
+      question: "Can I bring alcohol?",
+      answer:
+        "No. The circuit's rules say none can be brought in or bought. Soft drinks and 0.0 beer are sold inside."
+    },
+    {
+      question: "Can I get a Paddock Pass with general admission?",
+      answer: "No. A Paddock Pass needs a separate grandstand ticket."
+    },
+    {
+      question: "Is there a Palou grandstand?",
+      answer: "Yes. Tickets for it go on sale later."
+    },
+    {
+      question: "What is the lap record?",
+      answer: "There isn't one. No IndyCar race has been held here before."
+    }
+  ],
+  sources: {
+    intro: "Official pages, checked December 7, 2026.",
+    items: [
+      {
+        publisher: "IndyCar Barcelona",
+        text: [source("official ticketing site", TICKETING_SITE)]
+      },
+      {
+        publisher: "Circuit de Barcelona-Catalunya",
+        text: [
+          source(
+            "IndyCar Series set to race at the Circuit de Barcelona-Catalunya in July 2027, October 23, 2026",
+            RACE_ANNOUNCEMENT
+          )
+        ]
+      },
+      {
+        publisher: "Circuit de Barcelona-Catalunya",
+        text: [
+          source(
+            "The Circuit de Barcelona-Catalunya opens ticket sales for the IndyCar Grand Prix of Barcelona, December 1, 2026",
+            TICKETS_ON_SALE
+          )
+        ]
+      },
+      {
+        publisher: "IndyCar",
+        text: [
+          source("Barcelona event page", INDYCAR_EVENT),
+          ", ",
+          source(
+            "Marquee event coming to Circuit de Barcelona-Catalunya in 2027, October 23, 2026",
+            INDYCAR_MARQUEE
+          ),
+          " and ",
+          source(
+            "Barcelona is an ideal spot for IndyCar's latest international event, October 26, 2026",
+            INDYCAR_FOLLOW_UP
+          )
+        ]
+      },
+      {
+        publisher: "Circuit de Barcelona-Catalunya",
+        text: [
+          source("How to get to Montmeló", ACCESS_FR),
+          " (in French), used for the visitor rules and for the circuit's official 32 km figure from Barcelona"
+        ]
+      }
+    ]
+  }
+}
+
+export const CIRCUIT_DE_BARCELONA_CATALUNYA: IndyCarVenue = {
+  slug: "circuit-de-barcelona-catalunya",
+  name: "Circuit de Barcelona-Catalunya",
+  status: "built",
+  eventName: BARCELONA_2027_DISPLAY_TITLE,
+  weekend: { start: "2027-07-16", end: "2027-07-18" },
+  raceDays: ["2027-07-18"],
+  racePage: RACE_PAGE,
+  circuitGuide: {
+    atAGlance: {
+      rows: [
+        { label: "Circuit", text: "Circuit de Barcelona-Catalunya" },
+        {
+          label: "Where",
+          text: "Montmeló, northeast of Barcelona, Spain",
+          wide: true,
+          sourceUrl: RACE_ANNOUNCEMENT
+        },
+        { label: "Opened", text: "1991", sourceUrl: INDYCAR_EVENT },
+        {
+          label: "Length",
+          text: "4.657 km (2.894 miles)",
+          sourceUrl: INDYCAR_EVENT
+        },
+        { label: "Operated by", text: "Fira Circuit", sourceUrl: RACE_ANNOUNCEMENT },
+        {
+          label: "Race in 2027",
+          text: "IndyCar Grand Prix of Barcelona, July 16–18",
+          wide: true,
+          sourceUrl: TICKETING_SITE
+        },
+        {
+          label: "Distance from Barcelona",
+          text: BARCELONA_CITY_DISTANCE_TEXT,
+          wide: true
+        },
+        {
+          label: "Nearest airport",
+          text: "Josep Tarradellas Barcelona-El Prat Airport (BCN), about 44.9 km (28 miles)",
+          wide: true
+        },
+        { label: "Nearest station", text: "Montmeló station", sourceUrl: ACCESS_FR }
+      ]
+    },
+    trackFacts: {
+      key: "track-facts",
+      title: "Track facts",
+      sourceUrl: INDYCAR_EVENT,
+      blocks: [
+        {
+          list: {
+            items: [
+            {
+              lead: "Length:",
+              text: "4.657 km (2.894 miles), as published by IndyCar."
+            },
+            { lead: "Opened:", text: "1991." },
+            {
+              lead: "Layout:",
+              text: 'IndyCar says it "combines long straights, sweeping turns, and tight technical sections". The circuit says drivers will face "corners of varying speeds, heavy braking points and overtaking opportunities".'
+            },
+            { lead: "Cars:", text: "25 on the grid." },
+            { lead: "Race distance:", text: "Not announced yet." },
+            {
+              lead: "Lap record:",
+              text: "None for IndyCar. No IndyCar race has been held here before."
+            },
+            {
+              lead: "Track map:",
+              text: [
+                link("IndyCar's official track map", TRACK_MAP),
+                " (opens in a new tab)."
+              ]
+            }
+            ]
+          }
+        }
+      ]
+    },
+    gettingThere: {
+      key: "getting-there",
+      title: "Getting there",
+      sourceUrl: ACCESS_FR,
+      blocks: [
+        {
+          paragraphs: [
+            `The circuit is ${cityDistance(BARCELONA_CITY_DISTANCE_TEXT)} from Barcelona. IndyCar's site says 25 km. The circuit's official access page says 32 km. A map route from the city centre is 27.7 km, about 28 minutes by car in free-flowing traffic.`
+          ]
+        },
+        {
+          list: {
+            title: "Airports",
+            items: [
+              {
+                lead: "Josep Tarradellas Barcelona-El Prat Airport (BCN):",
+                text: "about 44.9 km (28 miles) from the circuit, about 40 minutes by road via the AP-7. The Montmeló town council gives the 40 minutes."
+              },
+              {
+                lead: "Girona-Costa Brava Airport (GRO):",
+                text: "about 73.6 km (46 miles), about 57 minutes by car."
+              },
+              "IndyCar's site names both as the airports connected to the race."
+            ]
+          }
+        },
+        {
+          list: {
+            title: "Train",
+            items: [
+              "Take Rodalies line R2 Nord (airport, Barcelona, Granollers Centre, Maçanet-Massanes) to Montmeló station.",
+              "From Girona, take R11 and change at Granollers Centre for the R2 or R8.",
+              "The AVE high-speed train runs between Figueres Vilafant, Girona and Barcelona Sants. Girona to Sants takes about 38 minutes."
+            ]
+          }
+        },
+        {
+          list: {
+            title: "Bus",
+            items: [
+              "Sagalés line 428 runs Montornès, Montmeló and Granollers.",
+              "Night bus N72 runs to and from Barcelona and stops at Montmeló station.",
+              "The circuit's access page lists two walking stops on Sagalés line 428, each about a 10-minute walk from the circuit. Verneda del Congost–Rec Molinar serves riders coming from Montmeló, and Can Cabanyes–Can Gordi serves riders coming from Granollers."
+            ]
+          }
+        },
+        {
+          list: {
+            title: "Car",
+            items: [
+              "Take the C-17 (exit Montmeló) or the AP-7 (exits 13, 14 and 15). Exits 14 and 15 join the C-17."
+            ]
+          }
+        },
+        { paragraphs: ["Distances by road are map figures, not official figures."] }
+      ]
+    },
+    gettingAround: {
+      key: "getting-around",
+      title: "Getting around on race weekend",
+      sourceUrl: F1_MOBILITY_PLAN_2026,
+      blocks: [
+        {
+          paragraphs: [
+            "The circuit hasn't published its 2027 mobility plan. For reference, this is what it ran for the 2026 Formula 1 weekend. It isn't a promise for 2027."
+          ]
+        },
+        {
+          list: {
+            items: [
+            "Extra Rodalies trains every 10–15 minutes at peak on R2 Nord and R11.",
+            "A free circuit bus from Montmeló station (near Gate 6) and from Parets (near Gate 7), from 08:00 Friday to Sunday.",
+            "Paid Sagalés coaches to Gate 3 from Barcelona Estació del Nord (from 07:45) and from Lloret de Mar on Saturday and Sunday.",
+            "Spectator parking, booked online in advance."
+            ]
+          }
+        },
+        { paragraphs: ["For 2027: trains, shuttles, parking and prices are not listed yet."] }
+      ]
+    },
+    whereToStay: {
+      key: "where-to-stay",
+      title: "Where to stay",
+      blocks: [
+        {
+          paragraphs: [
+            "Pick an area, then check how you'll get to the circuit. Distances are by road, from a map, in free-flowing traffic."
+          ]
+        },
+        {
+          list: {
+            items: [
+            {
+              lead: "Barcelona centre (Arc de Triomf and Estació del Nord):",
+              text: "about 27.7 km (17 miles), about 28 minutes by car. Trains and coaches to the circuit leave from here."
+            },
+            {
+              lead: "Montmeló:",
+              text: "about 4.9 km (3.0 miles), about 9 minutes by car. The circuit's access page lists bus stops within walking distance."
+            },
+            {
+              lead: "Granollers:",
+              text: "about 6.4 km (4.0 miles), about 12 minutes by car. It also has bus stops within walking distance."
+            },
+            {
+              lead: "Lloret de Mar:",
+              text: "about 69 km (43 miles), about 55 minutes by car. A coach ran from here for the 2026 Formula 1 weekend."
+            }
+            ]
+          }
+        },
+        {
+          paragraphs: [
+            "Hotel names, rates and availability: not listed yet. The circuit has no official accommodation list for the IndyCar race."
+          ]
+        }
+      ]
+    },
+    whereToSit: {
+      key: "where-to-sit",
+      title: "Where to sit",
+      blocks: [{ paragraphs: ["Zones and prices are on the race page above."] }]
+    },
+    faq: [
+      {
+        question: "How far is the circuit from Barcelona?",
+        answer: `${BARCELONA_CITY_DISTANCE_TEXT}.`
+      },
+      {
+        question: "How do I get there by train?",
+        answer: "Take Rodalies R2 Nord to Montmeló station."
+      },
+      {
+        question: "How far is Barcelona airport?",
+        answer: "About 44.9 km (28 miles), about 40 minutes by road."
+      },
+      {
+        question: "Is there a lap record?",
+        answer:
+          "There isn't one for IndyCar. This is the first IndyCar race at the circuit."
+      },
+      {
+        question: "Can I walk from Montmeló?",
+        answer:
+          "The circuit's access page lists two walking stops on Sagalés line 428, each about a 10-minute walk from the circuit: Verneda del Congost–Rec Molinar, for riders coming from Montmeló, and Can Cabanyes–Can Gordi, for riders coming from Granollers. It doesn't give a walking time from Montmeló station or from the night bus."
+      }
+    ],
+    sources: {
+      intro: "Official pages, checked December 7, 2026.",
+      items: [
+        {
+          publisher: "IndyCar Barcelona",
+          text: [source("official ticketing site", TICKETING_SITE)]
+        },
+        {
+          publisher: "IndyCar",
+          text: [source("Barcelona event page", INDYCAR_EVENT)]
+        },
+        {
+          publisher: "Circuit de Barcelona-Catalunya",
+          text: [
+            source("How to get to Montmeló", ACCESS_FR),
+            " (in French). The circuit's official figure for the distance from Barcelona is 32 km."
+          ]
+        },
+        {
+          publisher: "Circuit de Barcelona-Catalunya",
+          text: [
+            source("Cómo llegar", ACCESS_ES),
+            " (in Spanish) and ",
+            source("Com arribar", ACCESS_CA),
+            " (in Catalan). These pages, with the French access page, are the source for the 10-minute walk from the two line 428 stops."
+          ]
+        },
+        {
+          publisher: "Circuit de Barcelona-Catalunya",
+          text: [source("Formula 1 mobility plan, 2026", F1_MOBILITY_PLAN_2026)]
+        },
+        {
+          publisher: "Ajuntament de Montmeló",
+          text: [source("How to get here", MONTMELO_COUNCIL)]
+        }
+      ],
+      notes: ["Distances by road are map figures, not official figures."]
+    }
+  },
+  photos: []
+}

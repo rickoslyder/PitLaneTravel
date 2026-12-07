@@ -3,125 +3,244 @@ import type { IndyCarVenue } from "@/content/indycar-venues/types"
 /** A made-up venue for render tests. It is not in the registry. */
 export const FIXTURE_SLUG = "fixture-speedway"
 
+const DAY = "https://example.com/day"
+const GUIDE = "https://example.com/guide"
+
 export const FIXTURE_VENUE: IndyCarVenue = {
   slug: FIXTURE_SLUG,
   name: "Fixture Speedway",
   status: "built",
-  eventName: "Fixture 200 Presented by Example",
+  eventName: "Fixture 200 2027",
   weekend: { start: "2027-07-16", end: "2027-07-18" },
-  raceDays: ["2027-07-17", "2027-07-18"],
-  atAGlance: {
-    trackType: {
-      value: "road course",
-      sourceUrl: "https://example.com/track"
+  raceDays: ["2027-07-18"],
+  racePage: {
+    title: "Fixture 200 2027",
+    statusText: "Tickets on sale.",
+    summary: {
+      key: "summary",
+      title: "Summary",
+      blocks: [{ paragraphs: ["The Fixture 200 is a made-up race for tests."] }]
     },
-    lengthKm: { value: 5.807, sourceUrl: "https://example.com/length" },
-    turns: { value: 14, sourceUrl: "https://example.com/turns" },
-    laps: { value: 55, sourceUrl: "https://example.com/laps" },
-    raceDistanceKm: {
-      value: 321.9,
-      sourceUrl: "https://example.com/distance"
+    atAGlance: {
+      rows: [
+        { label: "Race day", text: "Sunday, July 18, 2027", sourceUrl: DAY },
+        { label: "Track", text: "4 km (2.5-mile) oval", wide: true },
+        { label: "Laps", text: "  " }
+      ],
+      note: [
+        { text: "Find tickets", url: "https://example.com/tickets" },
+        " on the official site."
+      ]
     },
-    firstIndyCarRace: { value: "1984", sourceUrl: "https://example.com/first" },
-    capacityNote: {
-      value: "About 60,000 on race day",
-      sourceUrl: "https://example.com/capacity"
+    schedule: {
+      key: "schedule",
+      title: "Weekend schedule",
+      sourceUrl: "https://example.com/schedule",
+      blocks: [
+        { paragraphs: ["Session times not yet published."] },
+        {
+          days: [
+            {
+              date: "2027-07-16",
+              dateText: "Friday, July 16",
+              items: [{ time: "10:30 a.m.", text: "Practice" }]
+            },
+            { date: "2027-07-18", items: [{ text: "Race" }] }
+          ]
+        }
+      ]
     },
-    ticketsFromText: {
-      value: "From $45 for a general admission day",
-      sourceUrl: "https://example.com/tickets"
+    tickets: {
+      key: "tickets",
+      title: "Tickets",
+      blocks: [
+        { paragraphs: ["Buy from the official seller."] },
+        {
+          table: {
+            columns: ["Day", "Ticket", "Price"],
+            rows: [["Race Day", "General admission", "US$55"]]
+          }
+        },
+        { list: { title: "Good to know:", items: ["A child ticket is free."] } }
+      ]
     },
-    kidsPolicyText: {
-      value: "Children 12 and under are free with an adult",
-      sourceUrl: "https://example.com/kids"
-    }
-  },
-  whereToWatch: [
-    {
-      name: "Turn 1 Grandstand",
-      view: "Turn 1 and the start",
-      cover: "covered",
-      sun: "Shade in the afternoon",
-      priceBandText: "$$",
-      bestFor: "First-time fans",
-      sourceUrl: "https://example.com/stands/turn-1"
+    whereToSit: {
+      key: "where-to-sit",
+      title: "Where to sit",
+      blocks: [
+        {
+          paragraphs: [
+            {
+              lead: "Still on sale on May 12, 2027.",
+              text: "Prices are per seat."
+            }
+          ]
+        },
+        {
+          stands: [
+            {
+              name: "Turn 1 Grandstand",
+              prices: [{ label: "Oct 28–Jan 3", text: "US$86" }],
+              facts: ["No cover. No seat backs."]
+            }
+          ]
+        }
+      ]
     },
-    {
-      name: "Hillside Lawn",
-      view: "Back straight",
-      cover: "uncovered",
-      sun: "Full sun",
-      priceBandText: "$",
-      bestFor: "Groups on a budget",
-      sourceUrl: "https://example.com/stands/hillside"
+    whatToBring: {
+      key: "what-to-bring",
+      title: "What to bring",
+      sourceUrl: "https://example.com/policies",
+      blocks: [
+        {
+          paragraphs: [
+            [
+              "The full list is in the ",
+              {
+                text: "first-timer guide",
+                url: "/guides/fixture-2027-first-timer-guide"
+              },
+              "."
+            ]
+          ]
+        },
+        {
+          list: {
+            items: ["Ear protection", "Sunscreen", "A soft-sided cooler"]
+          }
+        }
+      ]
     },
-    {
-      name: "Pit Straight Club",
-      cover: "partly covered",
-      sourceUrl: "https://example.com/stands/club"
+    raceDayTips: {
+      key: "race-day-tips",
+      title: "Race-day tips",
+      blocks: [
+        { paragraphs: ["From the venue's own pages:"] },
+        {
+          tips: [
+            {
+              lead: "Arrive early.",
+              text: "Gates open at 7 a.m.",
+              sourceLabel: "Venue visitor guide",
+              sourceUrl: "https://example.com/tips",
+              dated: "2027-05-12"
+            }
+          ]
+        }
+      ]
     },
-    {
-      name: "Infield Walk-up",
-      sourceUrl: "https://example.com/stands/infield"
-    }
-  ],
-  weekendSchedule: {
-    scheduleStatusText: "Session times not yet published",
-    days: [
+    fansSay: {
+      key: "fans-say",
+      title: "What fans say: Fixture 200",
+      intro: "What fans told other fans after past races.",
+      cards: [
+        {
+          title: "Long walks",
+          text: "Fans talk about long walks.",
+          reports: [
+            {
+              label: "Fan report · May 2026",
+              links: [
+                { text: "Forum", url: "https://example.com/forum" },
+                { text: "Forum", url: "https://example.com/forum/2" }
+              ]
+            }
+          ]
+        }
+      ],
+      footer: "Based on reports from 1 fan."
+    },
+    lastRace: {
+      key: "last-race",
+      title: "Last year's race: 2026",
+      blocks: [{ paragraphs: ["There was no previous race."] }]
+    },
+    faq: [
       {
-        date: "2027-07-16",
-        label: "Practice",
-        items: [
-          { time: "10:30 a.m.", text: "Practice 1" },
-          { text: "Paddock open" }
-        ]
+        question: "Can I bring a cooler to the IndyCar race?",
+        answer: "Yes, a soft-sided cooler."
       },
       {
-        date: "2027-07-17",
-        label: "Race 1",
-        items: [{ time: "2:00 p.m.", text: "Race 1" }]
+        question: "Is there parking?",
+        answer: [
+          "Yes, on site. See the ",
+          { text: "parking page", url: "https://example.com/parking" },
+          "."
+        ]
       }
     ],
-    sourceUrl: "https://example.com/schedule"
-  },
-  whatToBring: {
-    allowed: ["Ear protection", "Sunscreen", "Soft-sided cooler"],
-    notAllowed: ["Glass bottles", "Drones"],
-    bagRule: "Bags up to 12 x 12 x 6 inches",
-    sourceUrl: "https://example.com/policies"
-  },
-  gettingThereHighlights: [
-    {
-      title: "Park and walk",
-      text: "Lots open at 7 a.m. and are a 10 minute walk from the gates.",
-      sourceUrl: "https://example.com/parking"
+    sources: {
+      intro: "Official pages, checked May 12, 2027.",
+      items: [
+        {
+          publisher: "Fixture Speedway",
+          text: [
+            { text: "visitor guide", url: GUIDE, checkedOn: "2027-05-12" },
+            " and ",
+            { text: "track facts", url: DAY, checkedOn: "2027-05-12" }
+          ]
+        }
+      ]
     }
-  ],
-  fanTips: [
-    {
-      text: "Arrive before 9 a.m. for the shortest gate queues.",
-      sourceLabel: "Venue visitor guide",
-      sourceUrl: "https://example.com/tips",
-      dated: "2027-05-12"
-    }
-  ],
-  faq: [
-    {
-      question: "Can I bring a cooler to the IndyCar race?",
-      answer: "Yes, a soft-sided cooler that fits the bag rule."
+  },
+  circuitGuide: {
+    atAGlance: {
+      rows: [{ label: "Circuit", text: "Fixture Speedway", sourceUrl: DAY }]
     },
-    {
-      question: "Is there parking?",
-      answer: "Yes, on site, on a first-come basis."
+    trackFacts: {
+      key: "track-facts",
+      title: "Track facts",
+      blocks: [
+        { list: { items: [{ lead: "Layout:", text: "2.5-mile oval." }] } }
+      ]
+    },
+    gettingThere: {
+      key: "getting-there",
+      title: "Getting there",
+      blocks: [{ paragraphs: ["Ten minutes from the airport."] }]
+    },
+    gettingAround: {
+      key: "getting-around",
+      title: "Getting around on race weekend",
+      blocks: [
+        {
+          list: {
+            title: "Shuttle",
+            items: ["A shuttle runs from the airport."]
+          }
+        }
+      ]
+    },
+    whereToStay: {
+      key: "where-to-stay",
+      title: "Where to stay",
+      blocks: [{ paragraphs: ["Stay downtown."] }]
+    },
+    whereToSit: {
+      key: "where-to-sit",
+      title: "Where to sit",
+      blocks: [{ paragraphs: ["Prices are on the race page."] }]
+    },
+    faq: [
+      { question: "How far is the airport?", answer: "About 10 km (6 miles)." }
+    ],
+    sources: {
+      intro: "Official pages, checked May 12, 2027.",
+      items: [
+        {
+          publisher: "Fixture Speedway",
+          text: [
+            {
+              text: "access page",
+              url: "https://example.com/access",
+              checkedOn: "2027-05-12"
+            }
+          ]
+        }
+      ],
+      notes: ["Distances are map figures."]
     }
-  ],
-  sources: [
-    {
-      label: "Fixture Speedway visitor guide",
-      url: "https://example.com/guide",
-      checkedOn: "2027-05-12"
-    }
-  ],
+  },
   photos: [
     {
       src: "/images/fixture.webp",

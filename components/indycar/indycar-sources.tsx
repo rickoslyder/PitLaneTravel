@@ -1,38 +1,57 @@
-import type { IndyCarVenue } from "@/content/indycar-venues/types"
-import { INDYCAR_SECTION_IDS, hasItems, indyCarDate } from "./indycar-format"
+import type { IndyCarSources } from "@/content/indycar-venues/types"
+import { INDYCAR_CIRCUIT_ANCHOR, indyCarSectionId } from "./indycar-format"
 import { IndyCarSection } from "./indycar-section"
 
-/** Sources behind the IndyCar block, collapsed by default. */
-export function IndyCarSources({ venue }: { venue: IndyCarVenue }) {
-  const sources = hasItems(venue.sources) ? venue.sources : null
-  if (!sources) return null
+const LINK = "underline underline-offset-4"
+
+/** The pages behind a guide, collapsed by default. */
+export function IndyCarSources({
+  sources,
+  anchorPrefix = INDYCAR_CIRCUIT_ANCHOR
+}: {
+  sources: IndyCarSources
+  anchorPrefix?: string
+}) {
+  if (sources.items.length === 0) return null
   return (
-    <IndyCarSection id={INDYCAR_SECTION_IDS.sources} title="IndyCar sources">
+    <IndyCarSection
+      id={indyCarSectionId(anchorPrefix, "sources")}
+      title="Sources"
+    >
       <details data-indycar-sources="">
         <summary className="min-h-11 cursor-pointer py-2 font-medium">
-          Show sources ({sources.length})
+          Show sources ({sources.items.length})
         </summary>
-        <ul className="space-y-3 pt-2">
-          {sources.map(source => (
-            <li key={source.url} className="min-w-0 [overflow-wrap:anywhere]">
-              <p>
-                {source.label}
-                <span className="text-muted-foreground">
-                  {" "}
-                  (checked {indyCarDate(source.checkedOn)})
-                </span>
-              </p>
-              <a
-                href={source.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center text-sm underline underline-offset-4"
-              >
-                {source.url}
-              </a>
-            </li>
+        <div className="max-w-[70ch] space-y-3 pt-2">
+          <p className="break-words">{sources.intro}</p>
+          <ul className="list-disc space-y-2 break-words pl-5">
+            {sources.items.map((item, itemIndex) => (
+              <li key={`${item.publisher}-${itemIndex}`}>
+                <span className="font-medium">{item.publisher}</span>:{" "}
+                {item.text.map((segment, index) =>
+                  typeof segment === "string" ? (
+                    segment
+                  ) : (
+                    <a
+                      key={index}
+                      href={segment.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={LINK}
+                    >
+                      {segment.text}
+                    </a>
+                  )
+                )}
+              </li>
+            ))}
+          </ul>
+          {sources.notes?.map(note => (
+            <p key={note} className="text-muted-foreground break-words text-sm">
+              {note}
+            </p>
           ))}
-        </ul>
+        </div>
       </details>
     </IndyCarSection>
   )
