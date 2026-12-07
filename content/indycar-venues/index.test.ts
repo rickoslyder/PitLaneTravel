@@ -29,6 +29,14 @@ const HTTPS = /^https:\/\//
 const CHECKED_ON = "2026-12-07"
 const IMS_SLUG = "indianapolis-motor-speedway"
 const BARCELONA_SLUG = "circuit-de-barcelona-catalunya"
+/** Batch A: St. Petersburg, Phoenix, Arlington, Barber and Long Beach. */
+const BATCH_A_SLUGS = [
+  "streets-of-st-petersburg",
+  "phoenix-raceway",
+  "streets-of-arlington",
+  "barber-motorsports-park",
+  "streets-of-long-beach"
+]
 const KANSAS_SLUG = "kansas-speedway"
 const GATEWAY_SLUG = "world-wide-technology-raceway-gateway"
 const PORTLAND_SLUG = "portland-international-raceway"
@@ -51,6 +59,7 @@ const BATCH_C_FILES = [
 ]
 /** Every built venue, in the registry's calendar order. */
 const BUILT_SLUGS = [
+  ...BATCH_A_SLUGS,
   KANSAS_SLUG,
   "indianapolis-motor-speedway-road-course",
   IMS_SLUG,
@@ -907,10 +916,10 @@ describe("IndyCar venue lookups", () => {
       MILWAUKEE.MILWAUKEE_2027_DISPLAY_TITLE,
       LAGUNA_SECA.LAGUNA_SECA_2027_DISPLAY_TITLE
     ])
-    expect(title("barber-motorsports-park")).toBeUndefined()
+    expect(title("no-such-circuit")).toBeUndefined()
   })
 
-  it("finds the Indianapolis 500 and Barcelona 2027 IndyCar races", () => {
+  it("finds the 2027 IndyCar races for the flagships and batch A", () => {
     expect(
       getBuiltIndyCarVenueForRace({
         seriesSlug: "indycar",
@@ -925,6 +934,16 @@ describe("IndyCar venue lookups", () => {
         circuitHubPath: `/circuits/${BARCELONA_SLUG}`
       })?.eventName
     ).toBe(BARCELONA.BARCELONA_2027_DISPLAY_TITLE)
+    for (const slug of BATCH_A_SLUGS) {
+      expect(
+        getBuiltIndyCarVenueForRace({
+          seriesSlug: "indycar",
+          season: 2027,
+          circuitHubPath: `/circuits/${slug}`
+        }),
+        slug
+      ).toBe(getBuiltIndyCarVenue(slug))
+    }
   })
 
   it("flags a built entry with unsourced facts or internal wording", () => {

@@ -487,6 +487,11 @@ describe("the built guides on their pages", () => {
 
   it("render both halves for every built guide, in registry order", () => {
     expect(venues.map(venue => venue.slug)).toEqual([
+      "streets-of-st-petersburg",
+      "phoenix-raceway",
+      "streets-of-arlington",
+      "barber-motorsports-park",
+      "streets-of-long-beach",
       "kansas-speedway",
       "indianapolis-motor-speedway-road-course",
       "indianapolis-motor-speedway",

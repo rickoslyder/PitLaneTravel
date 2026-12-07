@@ -359,7 +359,16 @@ describe("IndyCar photographs", () => {
         "Photo: Lectrician2, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: Stl66dmk, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: Tedder, CC BY 3.0 (cropped), via Wikimedia Commons",
-        "Photo: 菅野崇, CC BY-SA 3.0 (cropped), via Wikimedia Commons"
+        "Photo: 菅野崇, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
+        // St. Petersburg, Phoenix, Arlington, Barber and Long Beach
+        "Photo: John O'Neill, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
+        "Photo: NWSPhoenix, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Marine 69-71, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: BullDawg2021, CC BY 4.0 (cropped), via Wikimedia Commons",
+        "Photo: BarberVintageMotorsportsMuseum, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: formulanone, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+        "Photo: sachoben, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+        "Photo: Vision360media, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
       ].sort()
     )
   })

@@ -1,13 +1,18 @@
+import { BARBER_MOTORSPORTS_PARK } from "./barber-motorsports-park"
 import { CIRCUIT_DE_BARCELONA_CATALUNYA } from "./circuit-de-barcelona-catalunya"
 import { INDIANAPOLIS_MOTOR_SPEEDWAY } from "./indianapolis-motor-speedway"
 import { INDIANAPOLIS_MOTOR_SPEEDWAY_ROAD_COURSE } from "./indianapolis-motor-speedway-road-course"
 import { KANSAS_SPEEDWAY } from "./kansas-speedway"
 import { MID_OHIO_SPORTS_CAR_COURSE } from "./mid-ohio-sports-car-course"
 import { MILWAUKEE_MILE } from "./milwaukee-mile"
+import { PHOENIX_RACEWAY } from "./phoenix-raceway"
 import { PORTLAND_INTERNATIONAL_RACEWAY } from "./portland-international-raceway"
 import { ROAD_AMERICA } from "./road-america"
+import { STREETS_OF_ARLINGTON } from "./streets-of-arlington"
 import { STREETS_OF_DETROIT } from "./streets-of-detroit"
+import { STREETS_OF_LONG_BEACH } from "./streets-of-long-beach"
 import { STREETS_OF_MARKHAM } from "./streets-of-markham"
+import { STREETS_OF_ST_PETERSBURG } from "./streets-of-st-petersburg"
 import { WEATHERTECH_RACEWAY_LAGUNA_SECA } from "./weathertech-raceway-laguna-seca"
 import { WORLD_WIDE_TECHNOLOGY_RACEWAY } from "./world-wide-technology-raceway-gateway"
 import type { IndyCarVenue } from "./types"
@@ -32,11 +37,11 @@ const pending = (slug: string, name: string): IndyCarVenue => ({
 })
 
 export const INDYCAR_VENUES: readonly IndyCarVenue[] = [
-  pending("streets-of-st-petersburg", "Streets of St. Petersburg"),
-  pending("phoenix-raceway", "Phoenix Raceway"),
-  pending("streets-of-arlington", "Streets of Arlington"),
-  pending("barber-motorsports-park", "Barber Motorsports Park"),
-  pending("streets-of-long-beach", "Streets of Long Beach"),
+  STREETS_OF_ST_PETERSBURG,
+  PHOENIX_RACEWAY,
+  STREETS_OF_ARLINGTON,
+  BARBER_MOTORSPORTS_PARK,
+  STREETS_OF_LONG_BEACH,
   KANSAS_SPEEDWAY,
   INDIANAPOLIS_MOTOR_SPEEDWAY_ROAD_COURSE,
   INDIANAPOLIS_MOTOR_SPEEDWAY,

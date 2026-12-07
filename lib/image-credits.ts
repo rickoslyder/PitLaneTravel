@@ -64,6 +64,7 @@ const CIRCUIT_NAMES = [
   "Petronas Sepang International Circuit",
   "Red Bull Ring",
   "Shanghai International Circuit",
+  "Streets of St. Petersburg",
   "Silverstone Circuit",
   "Suzuka International Racing Course",
   "Yas Marina Circuit"
@@ -243,6 +244,36 @@ const INDY_500_FIRST_TIMER_USE: ImageCreditUse = {
  */
 const INDYCAR_RACE_PAGES: Readonly<Record<string, readonly ImageCreditUse[]>> =
   {
+    "streets-of-st-petersburg": [
+      {
+        href: "/races/grand-prix-of-st-petersburg-2027-indycar-2027",
+        name: "IndyCar St. Petersburg 2027"
+      }
+    ],
+    "phoenix-raceway": [
+      {
+        href: "/races/indycar-at-phoenix-2027-indycar-2027",
+        name: "IndyCar Phoenix 2027"
+      }
+    ],
+    "streets-of-arlington": [
+      {
+        href: "/races/grand-prix-of-arlington-2027-indycar-2027",
+        name: "IndyCar Arlington 2027"
+      }
+    ],
+    "barber-motorsports-park": [
+      {
+        href: "/races/indy-grand-prix-at-barber-2027-indycar-2027",
+        name: "IndyCar Barber 2027"
+      }
+    ],
+    "streets-of-long-beach": [
+      {
+        href: "/races/grand-prix-of-long-beach-2027-indycar-2027",
+        name: "IndyCar Long Beach 2027"
+      }
+    ],
     "indianapolis-motor-speedway": [
       {
         href: "/races/111th-running-of-the-indianapolis-500-2027-indycar-2027",

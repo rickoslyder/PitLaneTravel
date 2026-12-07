@@ -317,6 +317,10 @@ export interface IndyCarSeating {
   stands: IndyCarStandRow[]
   mapNote: string
   callout?: string | null
+  /** Heading of the stand table. Default: "Race Day reserved seats". */
+  tableTitle?: string | null
+  /** The line under the stand prices. Default: the face-value note. */
+  priceNote?: string | null
 }
 
 export interface IndyCarMapPin {
