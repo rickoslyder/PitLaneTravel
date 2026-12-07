@@ -141,6 +141,30 @@ function HubPhoto({
   )
 }
 
+/** A photograph with a different file below 768px, credited with each image. */
+function ResponsiveHubPhoto({
+  photo,
+  mobilePhoto,
+  sizes,
+  className
+}: {
+  photo: CircuitHubPhoto
+  mobilePhoto: CircuitHubPhoto
+  sizes: string
+  className?: string
+}) {
+  return (
+    <>
+      <div className={cn("hidden md:block", className)}>
+        <HubPhoto photo={photo} sizes={sizes} />
+      </div>
+      <div className={cn("md:hidden", className)}>
+        <HubPhoto photo={mobilePhoto} sizes={sizes} />
+      </div>
+    </>
+  )
+}
+
 function raceDetail(race: CircuitHubRace): string {
   return [
     race.seriesName,
@@ -650,11 +674,20 @@ export function CircuitHubView({
       {hub.travel ? <CircuitTravelFactCards travel={hub.travel} /> : null}
       {has("key-facts") ? <KeyFacts hub={hub} /> : null}
       {hub.overviewPhoto ? (
-        <HubPhoto
-          photo={hub.overviewPhoto}
-          sizes={BODY_PHOTO_SIZES}
-          className="max-w-reading"
-        />
+        hub.overviewPhotoMobile ? (
+          <ResponsiveHubPhoto
+            photo={hub.overviewPhoto}
+            mobilePhoto={hub.overviewPhotoMobile}
+            sizes={BODY_PHOTO_SIZES}
+            className="max-w-reading"
+          />
+        ) : (
+          <HubPhoto
+            photo={hub.overviewPhoto}
+            sizes={BODY_PHOTO_SIZES}
+            className="max-w-reading"
+          />
+        )
       ) : null}
       {navSections.length > 0 || indycar ? (
         <nav aria-label="On this page">

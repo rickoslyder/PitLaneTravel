@@ -187,15 +187,18 @@ export function IndyCarBlocks({
 /** A titled section under `anchorPrefix`, with its source page when it has one. */
 export function IndyCarGuideSection({
   section,
-  anchorPrefix
+  anchorPrefix,
+  labelPrefixId
 }: {
   section: IndyCarContentSection
   anchorPrefix: string
+  labelPrefixId?: string
 }) {
   return (
     <IndyCarSection
       id={indyCarSectionId(anchorPrefix, section.key)}
       title={section.title}
+      labelPrefixId={labelPrefixId}
     >
       <IndyCarBlocks blocks={section.blocks} caption={section.title} />
       {section.sourceUrl ? <SourceLink href={section.sourceUrl} /> : null}

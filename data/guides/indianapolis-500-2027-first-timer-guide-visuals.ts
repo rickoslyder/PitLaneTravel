@@ -63,12 +63,12 @@ export const INDY_500_MAP_KEY = [
   {
     title: "Race-day shuttle: airport lot",
     detail:
-      "Indianapolis International Airport (1904 S High School Road). Both lots open at 06:00 local time and cost US$20 a vehicle."
+      "Indianapolis International Airport (1904 S High School Road). Both lots open at 6:00 AM ET and cost US$20 a vehicle."
   },
   {
     title: "Race-day shuttle: downtown lot",
     detail:
-      "Downtown (402 Kentucky Avenue). Both lots open at 06:00 local time and cost US$20 a vehicle."
+      "Downtown (402 Kentucky Avenue). Both lots open at 6:00 AM ET and cost US$20 a vehicle."
   },
   {
     title: "Rideshare and taxi",

@@ -51,6 +51,7 @@ export function IndyCarCircuitBlock({
       key={value.key}
       section={value}
       anchorPrefix={anchor}
+      labelPrefixId={headingId}
     />
   )
 
@@ -81,6 +82,7 @@ export function IndyCarCircuitBlock({
       <IndyCarSection
         id={indyCarSectionId(anchor, "at-a-glance")}
         title="At a glance"
+        labelPrefixId={headingId}
       >
         <IndyCarAtAGlance atAGlance={guide.atAGlance} showSources />
       </IndyCarSection>
@@ -93,10 +95,14 @@ export function IndyCarCircuitBlock({
       {section(guide.whereToStay)}
       {section(guide.whereToSit)}
       {guide.fansSay ? (
-        <IndyCarFanReports fan={guide.fansSay} anchorPrefix={anchor} />
+        <IndyCarFanReports
+          fan={guide.fansSay}
+          anchorPrefix={anchor}
+          labelPrefixId={headingId}
+        />
       ) : null}
-      <IndyCarFaq items={guide.faq} />
-      <IndyCarSources sources={guide.sources} />
+      <IndyCarFaq items={guide.faq} labelPrefixId={headingId} />
+      <IndyCarSources sources={guide.sources} labelPrefixId={headingId} />
     </section>
   )
 }

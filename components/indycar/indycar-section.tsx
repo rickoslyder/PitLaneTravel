@@ -7,19 +7,27 @@ export function IndyCarSection({
   title,
   description,
   children,
-  className
+  className,
+  labelPrefixId
 }: {
   id: string
   title: string
   description?: string | null
   children: ReactNode
   className?: string
+  /**
+   * A heading read before this one in the section's name, where the same page
+   * has another section with the same title.
+   */
+  labelPrefixId?: string
 }) {
   const headingId = `${id}-heading`
   return (
     <section
       id={id}
-      aria-labelledby={headingId}
+      aria-labelledby={
+        labelPrefixId ? `${labelPrefixId} ${headingId}` : headingId
+      }
       data-indycar-section={id}
       className={cn("min-w-0 scroll-mt-24 space-y-3", className)}
     >

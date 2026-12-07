@@ -159,7 +159,7 @@ describe("public ticket status helper", () => {
 
     const indy = RACE_TICKET_STATUS[INDY_500]
     expect(indy.status).toBe("on_sale")
-    expect(indy.checkedOn).toBe("2026-11-29")
+    expect(indy.checkedOn).toBe("2026-12-07")
     expect(indy.sellerUrl).toBe("https://www.indianapolismotorspeedway.com")
     expect(indy.sellerName).toBe("Indianapolis Motor Speedway")
     expect(officialSellerHref(indy)).toBe(
@@ -265,9 +265,9 @@ describe("2027 IndyCar ticket rows", () => {
     ).toBe("Coming soon (sign up for alerts)")
   })
 
-  it("leaves the Indianapolis 500 row untouched", () => {
+  it("dates the Indianapolis 500 row with the venue guide's check", () => {
     const indy = RACE_TICKET_STATUS[INDY_500]
-    expect(indy.checkedOn).toBe("2026-11-29")
+    expect(indy.checkedOn).toBe("2026-12-07")
     expect(indy.sellerUrl).toBe("https://www.indianapolismotorspeedway.com")
   })
 })
