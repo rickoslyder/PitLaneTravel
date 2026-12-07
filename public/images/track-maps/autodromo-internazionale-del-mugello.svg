@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Autodromo Internazionale del Mugello</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1000.3 432.6L1098.3 256.5L1161.7 102.9L1190.1 88.0L1218.0 100.7L1228.6 133.7L1214.2 232.6L1272.6 279.6L1282.2 311.1L1144.5 528.8L1164.6 598.5L1158.5 625.5L1020.4 791.1L927.1 798.7L895.2 815.3L839.2 951.4L813.8 980.6L753.5 992.0L664.7 950.2L644.9 928.1L637.8 893.0L675.4 692.8L695.9 673.5L755.2 669.6L779.7 651.6L853.6 414.5L877.0 396.7L908.0 399.0L927.7 420.6L929.2 451.3L867.4 542.2L859.4 617.3L688.9 850.0L688.5 898.3L726.4 924.5L764.6 914.2L796.7 878.4L1000.3 432.6Z" stroke-width="20"/>
+  
+</svg>

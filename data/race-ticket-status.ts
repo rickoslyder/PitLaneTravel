@@ -270,9 +270,9 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027": {
-    status: "coming_soon",
-    checkedOn: CHECKED_ON,
-    sellerUrl: "https://tickets.motogp.com/en/",
+    status: "on_sale",
+    checkedOn: "2026-12-07",
+    sellerUrl: "https://tickets.motogp.com/en/21141-netherlands/",
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-portugal-2027-motogp-2027": {

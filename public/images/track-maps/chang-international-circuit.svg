@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Chang International Circuit</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1054.5 335.8L1062.5 196.8L1085.1 88.0L967.9 89.4L940.5 353.6L872.0 333.1L852.0 581.3L688.8 570.2L682.4 610.6L645.3 620.4L662.6 691.7L701.6 705.2L723.2 751.4L772.3 789.0L811.0 832.0L747.1 952.9L871.2 992.0L895.0 938.3L916.9 931.2L968.8 891.2L1071.9 849.9L1189.9 838.4L1198.7 772.7L1191.1 691.0L1209.0 566.0L1214.6 396.0L1268.5 385.6L1265.5 328.6L1274.7 295.7L1243.5 276.1L1219.9 285.2L1213.7 335.9L1054.5 335.8Z" stroke-width="20"/>
+  
+</svg>

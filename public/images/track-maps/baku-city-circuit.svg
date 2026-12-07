@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Baku City Circuit</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M617.4 572.8L668.4 581.4L705.3 689.0L720.7 689.9L895.5 555.6L891.3 519.7L904.8 503.0L1059.1 422.5L1060.8 406.0L1018.1 300.8L1021.1 289.5L1301.9 161.6L1488.8 88.0L1502.2 92.5L1580.1 265.5L1573.4 277.6L883.6 573.9L726.3 694.4L695.5 790.0L597.7 887.0L539.1 992.0L348.2 901.2L339.9 754.4L372.4 646.5L389.3 626.8L492.2 570.4L584.3 534.8L594.5 538.3L605.5 570.9L617.4 572.8Z" stroke-width="20"/>
+  
+</svg>

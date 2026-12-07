@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Autódromo Hermanos Rodríguez</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M326.8 185.0L366.7 110.7L423.2 88.0L1419.3 217.5L1555.2 243.8L1553.0 320.3L1591.8 344.7L1593.2 360.0L1554.8 478.7L1310.0 873.8L1312.8 888.9L1354.8 916.0L1354.8 930.2L1263.0 992.0L1244.1 975.3L1277.4 708.9L1207.2 652.4L1166.5 583.6L1006.5 546.2L965.5 463.7L844.1 398.7L505.7 345.3L477.2 189.5L431.1 218.9L339.8 200.0L326.8 185.0Z" stroke-width="20"/>
+  
+</svg>

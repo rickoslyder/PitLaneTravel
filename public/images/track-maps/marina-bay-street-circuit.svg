@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Marina Bay Street Circuit</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1134.5 656.5L1307.4 666.5L1325.7 677.1L1331.3 719.9L1350.8 742.3L1493.8 758.7L1621.6 763.2L1672.6 692.5L1610.3 150.7L1549.7 135.9L1481.1 88.0L1451.1 120.4L1446.7 178.1L1506.6 392.7L1506.5 440.4L1482.6 467.9L1446.8 479.8L1057.3 452.0L728.6 270.3L623.2 458.5L486.0 332.4L445.6 355.8L247.4 716.4L353.0 798.7L357.5 853.8L489.4 992.0L501.8 988.2L557.3 697.8L638.9 472.3L834.7 632.9L1134.5 656.5Z" stroke-width="20"/>
+  
+</svg>

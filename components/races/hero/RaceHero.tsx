@@ -29,6 +29,8 @@ import {
   RaceVenueHeroImages
 } from "./RaceVenueHeroPhoto"
 import "@/styles/race-venue-hero.css"
+import { NightHeroCredit, NightHeroImage } from "@/components/photos/night-hero"
+import type { NightHeroPhoto } from "@/data/circuit-photos"
 import { raceCardImage } from "@/lib/race-series-image"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { CalendarDays, Gauge, MapPin, Route, Share2, Timer } from "lucide-react"
@@ -36,12 +38,13 @@ import { cn } from "@/lib/utils"
 import { toast } from "sonner"
 import { seriesDisplayName } from "@/lib/series"
 import { raceHasFinished } from "@/lib/finished-race"
+import { roundWasReplaced } from "@/lib/replaced-rounds"
 import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
 import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { useEffect, useState, useMemo } from "react"
 import type { TicketListingState } from "@/components/races/tickets/ticket-availability"
-import { TICKETS_NOT_LISTED_NOTE } from "@/components/races/tickets/ticket-presentation"
 import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
+import { TicketNote } from "@/components/races/tickets/ticket-note"
 import { HeroTicketCta } from "./HeroTicketCta"
 
 function remainingUntil(target: Date, now: Date) {
@@ -66,6 +69,8 @@ interface RaceHeroProps {
   finishedRaceFollowOn?: FinishedRaceFollowOn | null
   /** Set on venue race pages: photo-first layout with the guide's own title. */
   venue?: RaceVenueHero | null
+  /** A night photograph for this race, shown darkened with its full credit. */
+  nightPhoto?: NightHeroPhoto | null
 }
 
 export function RaceHero({
@@ -73,7 +78,8 @@ export function RaceHero({
   onTabChange,
   ticketListings = "listed",
   finishedRaceFollowOn,
-  venue = null
+  venue = null,
+  nightPhoto = null
 }: RaceHeroProps) {
   const [timeLeft, setTimeLeft] = useState(() =>
     remainingUntil(new Date(race.date), new Date())
@@ -133,7 +139,7 @@ export function RaceHero({
       case "upcoming":
         return "Upcoming"
       case "completed":
-        return "Completed"
+        return roundWasReplaced(race.slug) ? "Cancelled" : "Completed"
       case "cancelled":
         return "Cancelled"
       default:
@@ -145,6 +151,7 @@ export function RaceHero({
   const finished = raceHasFinished(race, new Date())
   const cardImage = raceCardImage(race)
   const [photoFailed, setPhotoFailed] = useState(false)
+  const night = photoFailed ? null : nightPhoto
   const showPhoto = Boolean(cardImage.src) && !photoFailed
   const circuitType = cardImage.fallback.circuitType
 
@@ -182,9 +189,15 @@ export function RaceHero({
     race.status !== "cancelled" &&
     ticketListings === "empty" &&
     showTicketsNotListedNote({ hasListings: false, slug: race.slug }) ? (
-      <p className="max-w-md text-sm leading-6 text-white/80">
-        {TICKETS_NOT_LISTED_NOTE}
-      </p>
+      <TicketNote
+        slug={race.slug}
+        seriesSlug={race.series?.slug}
+        season={race.season}
+        className={cn(
+          "max-w-md text-sm leading-6 text-white/80",
+          !venue && "text-center"
+        )}
+      />
     ) : null
 
   const shareButton = (
@@ -275,6 +288,7 @@ export function RaceHero({
             >
               {finished ? (
                 <FinishedRaceNotice
+                  raceSlug={race.slug}
                   series={race.series}
                   followOn={finishedRaceFollowOn}
                   className="text-white"
@@ -322,7 +336,11 @@ export function RaceHero({
     // A minimum height, not a fixed one: the chips and the no-photo line must
     // never be clipped on a short phone.
     <div className="relative flex min-h-[max(75vh,500px)] w-full min-w-0 flex-col overflow-hidden">
-      {showPhoto ? (
+      {night ? (
+        <div className="absolute inset-0 bg-black" data-night-hero="">
+          <NightHeroImage photo={night} onError={() => setPhotoFailed(true)} />
+        </div>
+      ) : showPhoto ? (
         <div className="absolute inset-0">
           <RaceCircuitImage
             src={cardImage.src}
@@ -346,7 +364,11 @@ export function RaceHero({
 
       <div
         data-race-hero-content=""
-        className="container relative flex min-w-0 max-w-full flex-1 flex-col items-center justify-start gap-3 p-4 sm:justify-center sm:gap-6 sm:px-6 sm:pb-28 sm:pt-0 lg:px-8"
+        className={cn(
+          "container relative flex min-w-0 max-w-full flex-1 flex-col items-center justify-start gap-3 p-4 sm:justify-center sm:gap-6 sm:px-6 sm:pb-28 sm:pt-0 lg:px-8",
+          // Room for the full credit line under the buttons on a phone.
+          night && "pb-12"
+        )}
       >
         <div className="mx-auto flex w-full max-w-4xl flex-col text-center">
           <div className="flex flex-wrap items-center justify-center gap-2">
@@ -445,6 +467,7 @@ export function RaceHero({
             <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4">
               {finished ? (
                 <FinishedRaceNotice
+                  raceSlug={race.slug}
                   series={race.series}
                   followOn={finishedRaceFollowOn}
                   className="text-white"
@@ -461,11 +484,20 @@ export function RaceHero({
               {shareButton}
             </div>
             {notListedNote}
-            {showPhoto ? null : <RacePhotoComingSoon className="mt-1" />}
+            {showPhoto || night ? null : (
+              <RacePhotoComingSoon className="mt-1" />
+            )}
           </div>
         </div>
       </div>
-      {showPhoto && cardImage.credit ? (
+      {night ? (
+        <div
+          data-race-hero-credit=""
+          className="absolute bottom-0 right-0 z-20"
+        >
+          <NightHeroCredit photo={night} />
+        </div>
+      ) : showPhoto && cardImage.credit ? (
         <div
           data-race-photo-credit-anchor=""
           data-race-hero-credit=""

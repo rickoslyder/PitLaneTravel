@@ -13,13 +13,16 @@ import {
 } from "lucide-react"
 import { RaceWithDetails } from "@/types/race"
 import { SelectRaceHistory } from "@/db/schema/race-history-schema"
-import {
-  TrackOverview,
-  trackOverviewHasData
-} from "../track-info/TrackOverview"
+import { TrackOverview } from "../track-info/TrackOverview"
 import { LapRecord, lapRecordHasData } from "../track-info/LapRecord"
 import { CircuitHistory } from "../history/CircuitHistory"
 import { TrackMap } from "../track-map"
+import { circuitFactsForRace } from "@/lib/circuit-facts"
+import { raceTrackMap } from "@/lib/race-track-map"
+import {
+  finishedRaceSentence,
+  replacedRoundDescription
+} from "@/lib/replaced-rounds"
 import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
@@ -37,6 +40,7 @@ import {
 import { raceKeyFacts } from "@/lib/race-key-facts"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
 import {
+  formatDisplayDates,
   formatTravelDistance,
   formatTravelMapDistance,
   formatUkDatesInText
@@ -56,6 +60,20 @@ interface RaceInfoTabProps {
   raceFacts?: RaceInfoFillOptions["raceFacts"]
 }
 
+function raceTrackDiagram(race: RaceWithDetails) {
+  return raceTrackMap({
+    seriesSlug: race.series?.slug,
+    circuitName: race.circuit?.name,
+    storedUrl: race.circuit?.track_map_url
+  })
+}
+
+function raceCircuitFacts(race: RaceWithDetails, options: RaceInfoFillOptions) {
+  return circuitFactsForRace(race, {
+    hasPublishedLength: options.raceFacts?.circuit.length_km != null
+  })
+}
+
 export function raceInfoContent(
   race: RaceWithDetails,
   history?: SelectRaceHistory,
@@ -66,18 +84,15 @@ export function raceInfoContent(
 } {
   const description = withGreatBritainEPrixAlias(
     race.slug,
-    race.description?.trim()
+    replacedRoundDescription(race.slug, race.description?.trim())
   )
+  const showCircuit =
+    raceCircuitFacts(race, options).length > 0 || lapRecordHasData(race)
   const hasLegacyContent = Boolean(
-    description ||
-      trackOverviewHasData(race.circuit?.details) ||
-      lapRecordHasData(race) ||
-      race.circuit?.track_map_url ||
-      history
+    description || showCircuit || raceTrackDiagram(race) || history
   )
   const fill = buildRaceInfoFill(race, {
-    omitCircuitStats:
-      trackOverviewHasData(race.circuit?.details) || lapRecordHasData(race),
+    omitCircuitStats: showCircuit,
     sessions: options.sessions,
     result: options.result,
     travelContent: options.travelContent,
@@ -591,7 +606,7 @@ function GlanceGrid({
       <GlanceTile
         key="tickets"
         label="Tickets"
-        value="This race has finished."
+        value={finishedRaceSentence(race.slug)}
         icon={Ticket}
       />
     )
@@ -659,11 +674,18 @@ export function RaceInfoTab({
   const baseDescription = race.description?.trim()
   const description =
     formatUkDatesInText(
-      withGreatBritainEPrixAlias(race.slug, baseDescription) ?? ""
+      formatDisplayDates(
+        withGreatBritainEPrixAlias(
+          race.slug,
+          replacedRoundDescription(race.slug, baseDescription)
+        ) ?? ""
+      )
     ) || null
-  const showCircuit =
-    trackOverviewHasData(race.circuit?.details) || lapRecordHasData(race)
+  const facts = raceCircuitFacts(race, { raceFacts })
+  const hasLapRecord = lapRecordHasData(race)
+  const showCircuit = facts.length > 0 || hasLapRecord
   const trackMapUrl = race.circuit?.track_map_url
+  const hasTrackMap = Boolean(raceTrackDiagram(race))
   const { fill: rawFill } = raceInfoContent(race, history, {
     sessions,
     result,
@@ -771,19 +793,32 @@ export function RaceInfoTab({
         {showCircuit && race.circuit && (
           <section className="border-border space-y-4 border-t pt-8">
             <h2 className="text-h2 font-semibold">Circuit Information</h2>
-            <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
-              <TrackOverview circuit={race.circuit} />
+            <div
+              className={cn(
+                "grid grid-cols-1 gap-4 sm:gap-6",
+                facts.length > 0 && hasLapRecord && "md:grid-cols-2"
+              )}
+            >
+              <TrackOverview
+                circuit={race.circuit}
+                seriesSlug={race.series?.slug}
+                raceName={race.name}
+                season={race.season}
+                hasPublishedLength={raceFacts?.circuit.length_km != null}
+              />
               <LapRecord race={race} />
             </div>
           </section>
         )}
 
-        {trackMapUrl && (
+        {hasTrackMap && (
           <section className="border-border space-y-4 border-t pt-8">
             <h2 className="text-h2 font-semibold">Track Map</h2>
             <TrackMap
               trackMapUrl={trackMapUrl}
               name={race.circuit?.name || race.name}
+              circuitName={race.circuit?.name}
+              seriesSlug={race.series?.slug}
             />
           </section>
         )}
