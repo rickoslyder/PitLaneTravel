@@ -10,7 +10,7 @@ describe("TrackOverview", () => {
     } as unknown as Parameters<typeof TrackOverview>[0]["circuit"]
     const html = renderToStaticMarkup(createElement(TrackOverview, { circuit }))
     expect(html).toContain(">5.281<")
-    expect(html).toContain("km (3.5 mi)")
+    expect(html).toContain("km (3.3 miles)")
     expect(html).toContain(">5.281<")
   })
 
@@ -20,6 +20,6 @@ describe("TrackOverview", () => {
     } as unknown as Parameters<typeof TrackOverview>[0]["circuit"]
     const html = renderToStaticMarkup(createElement(TrackOverview, { circuit }))
     expect(html).toContain(">5.807<")
-    expect(html).toContain("km (3.5 mi)")
+    expect(html).toContain("km (3.6 miles)")
   })
 })

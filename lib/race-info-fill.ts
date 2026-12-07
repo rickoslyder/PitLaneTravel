@@ -210,6 +210,14 @@ const SERIES_GUIDES: Record<
   ],
   indycar: [
     {
+      slug: "indianapolis-500-2027-first-timer-guide",
+      title: "Indianapolis 500 2027 first-timer guide"
+    },
+    {
+      slug: "indycar-2027-ticket-on-sale-dates",
+      title: "IndyCar 2027 tickets: on-sale dates and prices for every race"
+    },
+    {
       slug: "which-race-first-2027",
       title: "Your First Race: F1, MotoGP, Le Mans, Formula E or Indy 500?"
     }
@@ -237,7 +245,7 @@ const CIRCUIT_GUIDES: Record<
 
 const GUIDE_TITLES: Record<string, string> = {
   "abu-dhabi-grand-prix-travel-guide":
-    "Abu Dhabi Grand Prix 2026: Dates, Hotels & Getting There"
+    "Abu Dhabi Grand Prix 2027: Dates, Tickets & Getting There"
 }
 
 function clean(value: string | null | undefined): string | null {

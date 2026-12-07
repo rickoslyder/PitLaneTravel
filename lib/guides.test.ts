@@ -117,6 +117,44 @@ describe("guide content loader", () => {
       "https://corp.formula1.com/2027-calendar-announced-with-10-sprint-events/"
     )
     expect(which!.body).toContain("](/races/british-grand-prix-2026-f1-2026)")
+    // The IndyCar picks are 2027 races, so they link the 2027 race pages.
+    expect(which!.body).toContain(
+      "](/races/grand-prix-of-long-beach-2027-indycar-2027)"
+    )
+    expect(which!.body).toContain(
+      "](/races/111th-running-of-the-indianapolis-500-2027-indycar-2027)"
+    )
+    expect(two!.body).toContain(
+      "](/races/111th-running-of-the-indianapolis-500-2027-indycar-2027)"
+    )
+    expect(two!.body).toContain(
+      "](/races/detroit-grand-prix-2027-indycar-2027)"
+    )
+    expect(two!.body).toContain(
+      "](/races/grand-prix-of-long-beach-2027-indycar-2027)"
+    )
+    for (const guide of [which!, two!]) {
+      expect(guide.body).not.toMatch(/indycar-2026/)
+      expect(guide.relatedRaces).not.toContain(
+        "110th-running-of-the-indianapolis-500-2026-indycar-2026"
+      )
+    }
+    expect(which!.relatedRaces).toEqual(
+      expect.arrayContaining([
+        "grand-prix-of-long-beach-2027-indycar-2027",
+        "111th-running-of-the-indianapolis-500-2027-indycar-2027"
+      ])
+    )
+    expect(two!.relatedRaces).toEqual(
+      expect.arrayContaining([
+        "111th-running-of-the-indianapolis-500-2027-indycar-2027",
+        "detroit-grand-prix-2027-indycar-2027",
+        "grand-prix-of-long-beach-2027-indycar-2027"
+      ])
+    )
+    expect(
+      two!.body.match(/16–18 April, with the race on Sunday 18 April \[18\]/)
+    ).toHaveLength(1)
     expect(which!.body).toContain(
       "[Two Races, One Trip: Best Cross-Series Pairings for 2027](/guides/two-races-one-trip-2027)"
     )
@@ -143,8 +181,6 @@ describe("guide content loader", () => {
     expect(which!.body).toContain("https://f1.pxf.io/5kEv72")
     expect(two!.body).toContain("https://airalo.pxf.io/PzEM6e")
     expect(two!.body).toContain("https://f1.pxf.io/5kEv72")
-    expect(which!.body).not.toMatch(/\/races\/[^)\s]*2027/)
-    expect(two!.body).not.toMatch(/\/races\/[^)\s]*2027/)
     expect(which!.body).not.toContain("/guides/buying-f1-tickets-safely")
     expect(two!.body).not.toContain("/guides/buying-f1-tickets-safely")
 

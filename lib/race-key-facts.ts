@@ -29,7 +29,10 @@ const TICKET_LABELS: Record<RaceTicketStatus, string> = {
   on_sale: "On sale",
   waitlist: "Waitlist open (not on general sale yet)",
   coming_soon: "Coming soon (sign up for alerts)",
-  register_interest: "Register interest (not on general sale yet)"
+  register_interest: "Register interest (not on general sale yet)",
+  renewals_or_presale_only:
+    "Renewals or presale only (not on general sale yet)",
+  sold_out: "Sold out at the official seller"
 }
 
 /** `2026-11-28` becomes "checked November 28, 2026". */

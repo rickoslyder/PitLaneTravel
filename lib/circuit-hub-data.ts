@@ -13,6 +13,10 @@ import {
   type CircuitPhotoSlot
 } from "@/data/circuit-photos"
 import { grandstandAnchorId } from "@/data/circuit-seating-maps/match"
+import {
+  INDYCAR_VENUE_PHOTOS,
+  type IndyCarPhotoImage
+} from "@/data/indycar-venue-photos"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
 import type {
   SelectCircuit,
@@ -279,6 +283,14 @@ export interface CircuitHubPhoto {
 
 export type CircuitHubHeroImage =
   | ({ kind: "licensed" } & CircuitHubPhoto)
+  | {
+      kind: "indycar"
+      src: string
+      alt: string
+      photo: IndyCarPhotoImage
+      /** A 4:5 crop of the same photograph for phones. */
+      mobileSrc: string | null
+    }
   | { kind: "stored"; src: string; alt: string; credit: RaceImageCredit }
 
 export interface CircuitHub {
@@ -297,6 +309,8 @@ export interface CircuitHub {
   }
   keyFacts: CircuitHubFact[]
   overviewPhoto: CircuitHubPhoto | null
+  /** A narrow-viewport replacement for the overview, when the file needs one. */
+  overviewPhotoMobile: CircuitHubPhoto | null
   gettingTherePhoto: CircuitHubPhoto | null
   upcomingRaces: CircuitHubRace[]
   finishedRaces: CircuitHubRace[]
@@ -468,7 +482,7 @@ function hubPhoto(
     srcSet: circuitPhotoSrcSet(photo),
     width: size.width,
     height: size.height,
-    alt,
+    alt: photo.alt?.trim() || alt,
     author: photo.author,
     sourcePageUrl,
     credit: photo.credit,
@@ -479,8 +493,8 @@ function hubPhoto(
 }
 
 /**
- * The licensed hero photograph when one is on file. Otherwise a credited
- * stored photograph: where Formula 1 races, only its own photographs are used;
+ * The licensed hero photograph when one is on file, then the venue's IndyCar
+ * hero. Otherwise a credited stored photograph: where Formula 1 races, only its own photographs are used;
  * elsewhere, only one filed against a race held here.
  */
 function heroImage(
@@ -491,6 +505,19 @@ function heroImage(
 ): CircuitHubHeroImage | null {
   const licensed = hubPhoto(slug, "photo-hero", circuit.name, 1200)
   if (licensed) return { kind: "licensed", ...licensed }
+  const venuePhotos = INDYCAR_VENUE_PHOTOS[slug]
+  const hero = venuePhotos?.hero
+  if (hero) {
+    const mobile = venuePhotos["hero-mobile"]
+    return {
+      kind: "indycar",
+      src: hero.src,
+      alt: hero.alt,
+      photo: hero,
+      // Only a crop of this photograph, so its caption and credit still apply.
+      mobileSrc: mobile?.commonsUrl === hero.commonsUrl ? mobile.src : null
+    }
+  }
   for (const race of races) {
     if (formulaOne && !isFormulaOne(race)) continue
     const src = resolveRaceImage({
@@ -743,6 +770,58 @@ function renderedAnchorIds(input: {
   return ids
 }
 
+/**
+ * Short public label for an official source URL: its host, as in
+ * gplb.com or silverstone.co.uk. The full URL stays in Sources.
+ */
+function officialSourceLabel(url: string): string {
+  return /^https:\/\/(?:www\.)?([^/?#]+)/i.exec(url)?.[1] ?? url
+}
+
+/**
+ * The transfer note as a sentence. Notes written to follow the airport
+ * card's distance figure repeat it, so that lead-in is dropped.
+ */
+function airportTransferSentence(mode: string | null): string | null {
+  const trimmed = clean(mode)
+  if (!trimmed) return null
+  const withoutDistanceLead = trimmed
+    .replace(
+      /^\(\s*\d+(?:\.\d+)?\s*(?:km|mi|mile|miles)\s*\)\s*from the circuit\.\s*/i,
+      ""
+    )
+    .replace(/^away[.,]\s*/i, "")
+    .trim()
+  const text = withoutDistanceLead || trimmed
+  return capitalizePhrase(sentence(text))
+}
+
+/**
+ * The car-free answer when the hub has no public-transport or shuttle
+ * note of its own: the transfer row for the first airport with a rail,
+ * metro, tram, bus or ferry link, its journey time and an official
+ * source.
+ */
+function airportTransferAnswer(
+  airport: CircuitHubAirport,
+  fallbackSourceUrl: string | null
+): string {
+  const note = airportTransferSentence(airport.transferMode)
+  const time = clean(airport.transferTime)
+  const sourceUrl = httpsOnly(airport.sourceUrl ?? fallbackSourceUrl)
+  return [
+    note ? `${airport.name} to the circuit: ${note}` : airport.name,
+    time
+      ? `Journey time: ${sentence(
+          `${time.charAt(0).toLocaleLowerCase()}${time.slice(1)}`
+        )}`
+      : null,
+    sourceUrl ? `Source: ${officialSourceLabel(sourceUrl)}.` : null
+  ]
+    .filter(part => part !== null)
+    .join(" ")
+}
+
 function buildFaqs(input: {
   series: readonly HubSeries[]
   airports: CircuitHubAirport[]
@@ -751,6 +830,8 @@ function buildFaqs(input: {
   leaving: FanTipSlot | null
   whatToBring: FanTipSlot | null
   anchors: ReadonlySet<string>
+  /** Official source for the airport-transfer answer when the hub has one. */
+  transferSourceUrl: string | null
 }): CircuitHubFaq[] {
   const faqs: CircuitHubFaq[] = []
   const group = (id: CircuitHubSubsectionId) =>
@@ -777,8 +858,7 @@ function buildFaqs(input: {
   } else if (railAirport) {
     faqs.push({
       question: CIRCUIT_HUB_FAQ_QUESTIONS.carFree,
-      answer:
-        "Yes. Getting there lists public transport, shuttles and transfer notes from the listed airports.",
+      answer: airportTransferAnswer(railAirport, input.transferSourceUrl),
       sectionId: faqSectionId("transfers", input.anchors)
     })
   }
@@ -1227,6 +1307,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     tickets,
     leaving,
     whatToBring,
+    transferSourceUrl: travel?.sources[0] ?? null,
     anchors: renderedAnchorIds({
       travel,
       airports,
@@ -1269,6 +1350,12 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     "photo-overview",
     `${name} overview`,
     800
+  )
+  const overviewPhotoMobile = hubPhoto(
+    slug,
+    "photo-overview-mobile",
+    `${name} overview`,
+    960
   )
   const hasGettingThere =
     airports.length + longDistance.length > 0 || travel != null
@@ -1337,6 +1424,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     },
     keyFacts,
     overviewPhoto,
+    overviewPhotoMobile,
     gettingTherePhoto,
     upcomingRaces,
     finishedRaces,
