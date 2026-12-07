@@ -9,7 +9,8 @@ vi.mock("@clerk/nextjs", () => ({
   useAuth: () => ({ userId: null })
 }))
 
-const FUTURE = "2026-12-06T13:00:00.000Z"
+// Always a future race date so the test does not expire with the calendar.
+const FUTURE = new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString()
 
 function ticket(overrides: Record<string, unknown> = {}) {
   return {
