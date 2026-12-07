@@ -14,7 +14,7 @@ const credit = {
 }
 
 describe("RacePhotoCredit", () => {
-  it("shows a truncated single-line pill and keeps the licence links in the details", () => {
+  it("shows the pill in full and keeps the licence links in the details", () => {
     const html = renderToStaticMarkup(
       createElement(RacePhotoCredit, { credit })
     )
@@ -22,8 +22,9 @@ describe("RacePhotoCredit", () => {
     expect(html).toContain('data-state="closed"')
     expect(html).toContain("race-photo-credit-pill")
     expect(html).toContain("min-w-0")
-    expect(html).toContain("truncate")
-    expect(html).toContain("rounded-full")
+    expect(html).not.toMatch(
+      /truncate|line-clamp|text-ellipsis|overflow-hidden/
+    )
     expect(html).toContain('aria-expanded="false"')
     expect(html).toContain("Show photograph credit")
     expect(html).toContain("Photo: Morio, CC BY-SA 4.0")
@@ -67,7 +68,7 @@ describe("RacePhotoCredit", () => {
       createElement(RacePhotoCredit, { credit })
     )
     expect(html).toContain(
-      '<span class="min-w-0 truncate">Photo: Morio, CC BY-SA 4.0</span>'
+      '<span class="min-w-0">Photo: Morio, CC BY-SA 4.0</span>'
     )
     expect(html).toContain("CC BY-SA 4.0</a> (cropped), via")
     expect(html).toContain(
@@ -98,7 +99,7 @@ describe("RacePhotoCredit", () => {
       })
     )
     expect(html).toContain(
-      '<span class="min-w-0 truncate">Photo: Irfan Rahat / Pexels</span>'
+      '<span class="min-w-0">Photo: Irfan Rahat / Pexels</span>'
     )
     expect(html).toContain(
       'href="https://www.pexels.com/photo/12692700/" class="underline underline-offset-2" rel="noopener noreferrer" target="_blank">Irfan Rahat / Pexels</a>'
@@ -131,7 +132,6 @@ describe("RacePhotoCredit", () => {
     )
     expect(css).toMatch(/font-size:\s*11px/)
     expect(css).not.toMatch(/font-size:\s*1[2-9]px/)
-    expect(css).toMatch(/white-space:\s*nowrap/)
     const globals = readFileSync(
       path.join(process.cwd(), "app/globals.css"),
       "utf8"
@@ -139,6 +139,23 @@ describe("RacePhotoCredit", () => {
     expect(globals).toMatch(/\.attribution\s*\{[^}]*font-size:\s*11px/)
     expect(css).toMatch(/flex-direction:\s*column-reverse/)
     expect(css).toMatch(/max-width:\s*min\(\s*100%\s*,\s*12rem\s*\)/)
+  })
+
+  it("lets the credit wrap instead of clipping it", () => {
+    const css = readFileSync(
+      path.join(process.cwd(), "styles/race-photo-credit.css"),
+      "utf8"
+    ).replace(/\/\*[\s\S]*?\*\//g, "")
+    const pillRules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)]
+      .filter(([, selector]) => selector.includes(".race-photo-credit-pill"))
+      .map(([, , body]) => body)
+      .join("\n")
+    expect(pillRules).toMatch(/white-space:\s*normal/)
+    expect(pillRules).toMatch(/overflow-wrap:\s*anywhere/)
+    expect(pillRules).toMatch(/word-break:\s*break-word/)
+    expect(css).not.toMatch(
+      /white-space:\s*nowrap|text-overflow|line-clamp|overflow:\s*hidden|[\s;{]height:/
+    )
   })
 
   it("anchors home upcoming card credits top-right while the first-visit bar is open, at every width", () => {

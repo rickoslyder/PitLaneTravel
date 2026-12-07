@@ -35,6 +35,7 @@ import {
 } from "@/components/circuits/circuit-travel-sections"
 import { IndyCarCircuitBlock } from "@/components/indycar/indycar-circuit-block"
 import { withIndyCarFaqJsonLd } from "@/components/indycar/indycar-json-ld"
+import { IndyCarPhotoFigure } from "@/components/indycar/indycar-photo"
 import { getBuiltIndyCarVenue } from "@/content/indycar-venues"
 import { cn } from "@/lib/utils"
 
@@ -296,6 +297,15 @@ function Hero({ hub }: { hub: CircuitHub }) {
           className="max-w-4xl"
           imageClassName="aspect-video object-cover"
         />
+      ) : image?.kind === "indycar" ? (
+        <div className="max-w-4xl">
+          <IndyCarPhotoFigure
+            photo={image.photo}
+            mobileSrc={image.mobileSrc}
+            sizes="(min-width: 960px) 896px, 100vw"
+            priority
+          />
+        </div>
       ) : image ? (
         <figure className="max-w-4xl">
           <Image

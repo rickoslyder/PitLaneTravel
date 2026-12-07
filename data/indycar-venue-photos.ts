@@ -14,6 +14,8 @@ export type IndyCarPhotoImage = {
   licenceUrl: string
   /** The Wikimedia Commons file page. */
   commonsUrl: string
+  /** A publication date to cite instead of a licence, where the source asks. */
+  creditDate?: string
   /** Largest file, and its size. */
   src: string
   srcSet?: string
@@ -26,6 +28,7 @@ export type IndyCarPhotoSlot =
   | "hero-mobile"
   | "overview"
   | "getting-there"
+  | "where-to-sit"
 
 export type IndyCarVenuePhotoSet = Partial<
   Record<IndyCarPhotoSlot, IndyCarPhotoImage>
@@ -58,6 +61,10 @@ const CC_BY_SA_3 = {
 const CC_BY_3 = {
   licence: "CC BY 3.0",
   licenceUrl: "https://creativecommons.org/licenses/by/3.0"
+}
+const CC_BY_2 = {
+  licence: "CC BY 2.0",
+  licenceUrl: "https://creativecommons.org/licenses/by/2.0"
 }
 
 const IMS = "/images/circuits/indianapolis-motor-speedway"
@@ -292,6 +299,257 @@ const LAGUNA_SECA_CORKSCREW = {
   caption: "The Corkscrew at Laguna Seca, 2014."
 }
 
+/** A cleared photograph stored in its circuit's folder, named for the picture. */
+const filled = (
+  photo: ClearedPhoto,
+  slug: string,
+  base: string
+): IndyCarPhotoImage => ({
+  ...photo,
+  src: `/images/circuits/${slug}/${base}-hero-1800.webp`,
+  srcSet: `/images/circuits/${slug}/${base}.webp 1600w, /images/circuits/${slug}/${base}-hero-1800.webp 1800w`,
+  width: 1800,
+  height: 1012
+})
+
+const BARBER_ENTRANCE_2020 = {
+  ...CC_BY_SA_4,
+  author: "Cullen Steber",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Barber_Motorsports_Park_Enterance.jpg",
+  caption:
+    "The entrance to Barber Motorsports Park and its museum, Birmingham, Alabama (2020).",
+  alt: "High view down the tree-lined entrance road to Barber Motorsports Park, with the Barber sign beside the road."
+}
+
+const MONTMELO_CIRCUIT_AERIAL_2023 = {
+  author: "Government of Catalonia",
+  licence: "Generalitat de Catalunya legal notice",
+  licenceUrl:
+    "https://commons.wikimedia.org/wiki/File:Dispositiu_especial_per_al_Gran_Premi_de_MotoGP_al_Circuit_de_Barcelona-Catalunya_(31-08-2023).JPG",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Dispositiu_especial_per_al_Gran_Premi_de_MotoGP_al_Circuit_de_Barcelona-Catalunya_(31-08-2023).JPG",
+  creditDate: "31 August 2023",
+  caption:
+    "Circuit de Barcelona-Catalunya from the air, with the car parks and access roads around the track (2023).",
+  alt: "Aerial view of the Circuit de Barcelona-Catalunya at Montmeló, with large car parks and a main road beside the track."
+}
+
+const IMS_ENTRANCE_ARCH_2011 = {
+  ...CC_BY_2,
+  author: "momentcaptured1",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_Entrance_(5871853796).jpg",
+  caption: "The entrance arch at Indianapolis Motor Speedway (2011).",
+  alt: "Visitors walk under the Indianapolis Motor Speedway entrance arch topped with the wing-and-wheel logo."
+}
+
+const KANSAS_AERIAL_PARKING_2018 = {
+  ...CC_BY_SA_2,
+  author: "elisfkc",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Village_West_(43710026305).jpg",
+  caption:
+    "Kansas Speedway and the Village West district from the air (2018).",
+  alt: "Aerial view of the Kansas Speedway oval with parking fields, roads and the surrounding Village West district."
+}
+
+const MID_OHIO_TURN_8_AUTUMN_2019 = {
+  ...CC0,
+  author: "Robert Yorde",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Over_the_Hill_(49012864917).jpg",
+  caption:
+    "Autumn at Mid-Ohio Sports Car Course, in the Ohio countryside near Lexington (2019).",
+  alt: "A sports racer on the Mid-Ohio circuit under autumn-coloured trees, seen over a grass verge."
+}
+
+const WISCONSIN_FAIR_ENTRANCE_2015 = {
+  ...CC_BY_3,
+  author: "Corey Coyle",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Wisconsin_State_Fair_Main_Entrance_-_panoramio.jpg",
+  caption:
+    "The main entrance arch at Wisconsin State Fair Park, home of the Milwaukee Mile (2015).",
+  alt: "Brick entrance arch with tall spires over the main gate at Wisconsin State Fair Park."
+}
+
+const PHOENIX_FANS_WALKING_2020 = {
+  ...CC_BY_2,
+  author: "Zach Catanzareti Photo",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Fans_enter_phoenix_raceway_(50582617977).jpg",
+  caption:
+    "Fans walk in towards the grandstands at Phoenix Raceway on race day (2020).",
+  alt: "Fans walking along the paved concourse towards the tall grandstand at Phoenix Raceway on a sunny day."
+}
+
+const PORTLAND_DELTA_PARK_STATION_2009 = {
+  ...CC_BY_SA_3,
+  author: "Finetooth",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Delta_Park_MAX_station.jpg",
+  caption:
+    "Delta Park/Vanport MAX station, the light-rail stop near Portland International Raceway (2009).",
+  alt: "MAX light-rail platform with the Expo Center sign at Delta Park/Vanport station."
+}
+
+const ROAD_AMERICA_HILLSIDE_2023 = {
+  ...CC_BY_SA_4,
+  author: "Michael Barera",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Road_America_June_2023_03_(turn_5).jpg",
+  caption:
+    "Spectators and golf carts on the grass banks above the track at Road America (2023).",
+  alt: "Grass bank at Road America with golf carts, a canopy and camp chairs, looking across the track to the wooded hill beyond."
+}
+
+const DFW_TERMINAL_D_2011 = {
+  ...CC_BY_SA_3,
+  author: "Squeamish at English Wikipedia",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:20110123_DFW_terminal_D.jpg",
+  caption: "Terminal D at Dallas Fort Worth International Airport (2011).",
+  alt: "Dallas Fort Worth International Airport Terminal D and its hotel seen across the apron."
+}
+
+const DETROIT_PEOPLE_MOVER_2025 = {
+  ...CC_BY_SA_4,
+  author: "42-BRT",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Renaissance_Center_station_on_Detroit_People_Mover,_exterior_with_train_(2025)_(3).jpg",
+  caption:
+    "Renaissance Center station on the Detroit People Mover, which runs free around downtown (2025).",
+  alt: "Detroit People Mover station in front of the Renaissance Center towers."
+}
+
+const LONG_BEACH_DOWNTOWN_STATION_2023 = {
+  ...CC0,
+  author: "OrdinaryScarlett",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Downtown_Long_Beach_station_platform,_November_2023.jpg",
+  caption: "Downtown Long Beach station on the Metro A Line (2023).",
+  alt: "Platform at Downtown Long Beach station with the Metro \"M\" sign and a waiting train."
+}
+
+const MARKHAM_GO_STATION_2026 = {
+  ...CC_BY_SA_4,
+  author: "Dillan Payne",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Unionville_GO_Station,_October_24_2026_(01).jpg",
+  caption: "Unionville GO Station in Markham, Ontario (2026).",
+  alt: "Brick and green-roofed Unionville GO Station building with traffic cones in front."
+}
+
+const ST_PETE_AIRPORT_ENTRANCE_2023 = {
+  ...CC_BY_SA_4,
+  author: "GRALISTAIR",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:St_Pete_Clearwater_airport.jpg",
+  caption:
+    "The entrance sign at St. Pete-Clearwater International Airport (2023).",
+  alt: "St. Pete-Clearwater International Airport entrance sign with palm trees and blue sky."
+}
+
+const LAGUNA_SECA_PARKING_BRIDGE_2011 = {
+  ...CC_BY_SA_2,
+  author: "Bill Abbott",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Flickr_-_wbaiv_-_DSC_0015.jpg",
+  caption:
+    "Car parks, spectator banks and the paddock bridge at Laguna Seca, seen from above the track (2011).",
+  alt: "View over a packed car park and spectator hillside at Laguna Seca, with a tyre-branded arch over the track in the foreground."
+}
+
+const STL_LAMBERT_TERMINAL_2023 = {
+  ...CC_BY_SA_2,
+  author: "w_lemay",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Terminal_1,_St._Louis_Lambert_International_Airport,_St._Louis,_MO_-_52831858102.jpg",
+  caption:
+    "St. Louis Lambert International Airport, Terminal 1 and the control tower (2023).",
+  alt: "St. Louis Lambert International Airport Terminal 1 curved roofs and the control tower under a blue sky."
+}
+
+const IMS_CARB_DAY_FRONT_STRETCH_2010 = {
+  ...CC_BY_SA_2,
+  author: "redlegsfan21",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_(15982572368).jpg",
+  caption:
+    "Looking down the front straight toward the Pagoda at Indianapolis Motor Speedway (2010).",
+  alt: "The Indianapolis Motor Speedway front straight with its grandstands, pit road and the Pagoda in the distance."
+}
+
+const MID_OHIO_START_FINISH_TOWER_2014 = {
+  ...CC_BY_SA_2,
+  author: "Todd Fowler",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Finish_Line_(15508353985).jpg",
+  caption: "The start/finish tower and pit lane at Mid-Ohio Sports Car Course (2014).",
+  alt: "Red-roofed timing tower beside the Mid-Ohio start/finish straight, with the pit wall and trees behind."
+}
+
+const PORTLAND_FERRUCCI_2018 = {
+  ...CC_BY_SA_4,
+  author: "Talladega87",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Ferrucci_Portland_2018.jpg",
+  caption:
+    "An IndyCar leaves pit lane during testing at Portland International Raceway (2018).",
+  alt: "Purple IndyCar leaving the pits at Portland International Raceway with grandstand fencing behind."
+}
+
+const ALBERT_WHITTED_AERIAL_2008 = {
+  ...CC_BY_SA_3,
+  author: "Newpilot",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Aerial_Photo_-_Albert_Whitted_Airport_-_Florida_USA.jpg",
+  caption:
+    "Albert Whitted Airport on the St. Petersburg waterfront (2008). The circuit uses a stretch of its runway.",
+  alt: "Aerial view of the Albert Whitted Airport runway and waterfront in St. Petersburg, Florida."
+}
+
+const IMS_RACE_DAY_FANS_2011 = {
+  ...CC_BY_2,
+  author: "momentcaptured1",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Indy_500_fans_-_Race_Day_-_2011_(5815711999).jpg",
+  caption:
+    "Fans in the grandstands on race day at the Indianapolis 500 (2011).",
+  alt: "Fans packed into the grandstands along the Indianapolis Motor Speedway front stretch with the Pagoda beyond."
+}
+
+const ST_PETE_CROWD_TO_SEATS_2011 = {
+  ...CC_BY_2,
+  author: "Valder137",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Crowd_heads_to_Seats_Prerace_GPSP_27March2011_(14676597956).jpg",
+  caption:
+    "The crowd heads for the seats before the race at the Honda Grand Prix of St. Petersburg (2011).",
+  alt: "Crowds walk along a spectator concourse at the St. Petersburg Grand Prix, with a Ferris wheel and a domed building behind."
+}
+
+const PORTLAND_MUNOZ_2018 = {
+  ...CC_BY_SA_4,
+  author: "Talladega87",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Munoz_at_Portland.jpg",
+  caption:
+    "Spectators watch IndyCar from the stands at Portland International Raceway (2018).",
+  alt: "IndyCar passing the pit wall at Portland International Raceway with spectators on the grandstand behind."
+}
+
+const MID_OHIO_ESSES_SPECTATOR_BANK_2014 = {
+  ...CC_BY_SA_2,
+  author: "Todd Fowler",
+  commonsUrl:
+    "https://commons.wikimedia.org/wiki/File:Entering_the_Esses_(15508203675).jpg",
+  caption:
+    "Spectators on the grass bank watch the cars through the Esses at Mid-Ohio Sports Car Course (2014).",
+  alt: "Crowd in camp chairs on a grass bank at Mid-Ohio watching cars on the track, with a grandstand in the distance."
+}
+
 export const INDYCAR_VENUE_PHOTOS: Readonly<
   Record<string, IndyCarVenuePhotoSet>
 > = {
@@ -333,7 +591,17 @@ export const INDYCAR_VENUE_PHOTOS: Readonly<
       srcSet: `${IMS}/indycar-getting-there-960.webp 960w, ${IMS}/indycar-getting-there-1600.webp 1600w`,
       width: 1600,
       height: 900
-    }
+    },
+    overview: filled(
+      IMS_CARB_DAY_FRONT_STRETCH_2010,
+      "indianapolis-motor-speedway",
+      "ims-carb-day-front-stretch-2010"
+    ),
+    "where-to-sit": filled(
+      IMS_RACE_DAY_FANS_2011,
+      "indianapolis-motor-speedway",
+      "ims-race-day-fans-2011"
+    )
   },
   "circuit-de-barcelona-catalunya": {
     hero: {
@@ -361,32 +629,70 @@ export const INDYCAR_VENUE_PHOTOS: Readonly<
       srcSet: `${BCN}/indycar-overview-1600.webp 1600w, ${BCN}/indycar-overview-1800.webp 1800w`,
       width: 1800,
       height: 1012
-    }
+    },
+    "getting-there": filled(
+      MONTMELO_CIRCUIT_AERIAL_2023,
+      "circuit-de-barcelona-catalunya",
+      "montmelo-circuit-aerial-car-parks-2023"
+    )
   },
   // Batch A. St. Petersburg has its hero only: no overview or getting-there
   // photograph has been cleared, and the same is true of getting there at
   // the other four. Barber's entrance photograph waits on a check that its
   // sign is still current. Those places stay as tracked placeholders.
-  "streets-of-st-petersburg": hero(
-    ST_PETERSBURG_WATERFRONT_2012,
-    "st-petersburg-street-circuit-waterfront-2012"
-  ),
+  "streets-of-st-petersburg": {
+    ...hero(
+      ST_PETERSBURG_WATERFRONT_2012,
+      "st-petersburg-street-circuit-waterfront-2012"
+    ),
+    overview: filled(
+      ALBERT_WHITTED_AERIAL_2008,
+      "streets-of-st-petersburg",
+      "albert-whitted-airport-aerial-2008"
+    ),
+    "getting-there": filled(
+      ST_PETE_AIRPORT_ENTRANCE_2023,
+      "streets-of-st-petersburg",
+      "st-pete-clearwater-airport-entrance-2023"
+    ),
+    "where-to-sit": {
+      ...ST_PETE_CROWD_TO_SEATS_2011,
+      src: "/images/circuits/streets-of-st-petersburg/st-pete-crowd-to-seats-2011.webp",
+      width: 1200,
+      height: 675
+    }
+  },
   "phoenix-raceway": {
     ...hero(PHOENIX_FROM_THE_HILL_2017, "phoenix-raceway-oval-from-hill-2017"),
-    overview: overview(PHOENIX_FROM_MONUMENT_HILL_2016, "phoenix-raceway")
+    overview: overview(PHOENIX_FROM_MONUMENT_HILL_2016, "phoenix-raceway"),
+    "getting-there": filled(
+      PHOENIX_FANS_WALKING_2020,
+      "phoenix-raceway",
+      "phoenix-raceway-fans-walking-to-grandstand-2020"
+    )
   },
   "streets-of-arlington": {
     ...hero(
       ARLINGTON_GLOBE_LIFE_FIELD_2025,
       "arlington-globe-life-field-exterior-2025"
     ),
-    overview: overview(ARLINGTON_STADIUM_2020, "streets-of-arlington")
+    overview: overview(ARLINGTON_STADIUM_2020, "streets-of-arlington"),
+    "getting-there": filled(
+      DFW_TERMINAL_D_2011,
+      "streets-of-arlington",
+      "dfw-airport-terminal-d-2011"
+    )
   },
   "barber-motorsports-park": {
     ...hero(BARBER_FROM_THE_AIR_2017, "barber-motorsports-park-aerial-2017"),
     overview: overview(
       BARBER_CIRCUIT_FROM_THE_AIR_2013,
       "barber-motorsports-park"
+    ),
+    "getting-there": filled(
+      BARBER_ENTRANCE_2020,
+      "barber-motorsports-park",
+      "barber-motorsports-park-entrance-2020"
     )
   },
   "streets-of-long-beach": {
@@ -394,7 +700,12 @@ export const INDYCAR_VENUE_PHOTOS: Readonly<
       LONG_BEACH_GRAND_PRIX_2022,
       "long-beach-grand-prix-grandstand-2022"
     ),
-    overview: overview(LONG_BEACH_WATERFRONT_2023, "streets-of-long-beach")
+    overview: overview(LONG_BEACH_WATERFRONT_2023, "streets-of-long-beach"),
+    "getting-there": filled(
+      LONG_BEACH_DOWNTOWN_STATION_2023,
+      "streets-of-long-beach",
+      "long-beach-downtown-station-2023"
+    )
   },
   "indianapolis-motor-speedway-road-course": {
     hero: {
@@ -422,7 +733,12 @@ export const INDYCAR_VENUE_PHOTOS: Readonly<
       srcSet: `${ROAD_COURSE}/indycar-overview-1600.webp 1600w, ${ROAD_COURSE}/indycar-overview-1800.webp 1800w`,
       width: 1800,
       height: 1012
-    }
+    },
+    "getting-there": filled(
+      IMS_ENTRANCE_ARCH_2011,
+      "indianapolis-motor-speedway-road-course",
+      "ims-entrance-arch-2011"
+    )
   },
   "streets-of-detroit": {
     hero: {
@@ -449,7 +765,12 @@ export const INDYCAR_VENUE_PHOTOS: Readonly<
       srcSet: `${DETROIT}/indycar-overview-1600.webp 1600w, ${DETROIT}/indycar-overview-1800.webp 1800w`,
       width: 1800,
       height: 1012
-    }
+    },
+    "getting-there": filled(
+      DETROIT_PEOPLE_MOVER_2025,
+      "streets-of-detroit",
+      "detroit-people-mover-renaissance-center-2025"
+    )
   },
   "road-america": {
     hero: {
@@ -476,7 +797,12 @@ export const INDYCAR_VENUE_PHOTOS: Readonly<
       srcSet: `${ROAD_AMERICA}/indycar-overview-1600.webp 1600w, ${ROAD_AMERICA}/indycar-overview-1800.webp 1800w`,
       width: 1800,
       height: 1012
-    }
+    },
+    "getting-there": filled(
+      ROAD_AMERICA_HILLSIDE_2023,
+      "road-america",
+      "road-america-hillside-viewing-area-2023"
+    )
   },
   "mid-ohio-sports-car-course": {
     hero: {
@@ -491,7 +817,22 @@ export const INDYCAR_VENUE_PHOTOS: Readonly<
       src: `${CARDS}/mid-ohio-tower-and-course-2012-mobile.webp`,
       width: 960,
       height: 1200
-    }
+    },
+    overview: filled(
+      MID_OHIO_START_FINISH_TOWER_2014,
+      "mid-ohio-sports-car-course",
+      "mid-ohio-start-finish-tower-2014"
+    ),
+    "getting-there": filled(
+      MID_OHIO_TURN_8_AUTUMN_2019,
+      "mid-ohio-sports-car-course",
+      "mid-ohio-turn-8-autumn-2019"
+    ),
+    "where-to-sit": filled(
+      MID_OHIO_ESSES_SPECTATOR_BANK_2014,
+      "mid-ohio-sports-car-course",
+      "mid-ohio-esses-spectator-bank-2014"
+    )
   },
   "streets-of-markham": {
     hero: {
@@ -519,7 +860,12 @@ export const INDYCAR_VENUE_PHOTOS: Readonly<
       srcSet: `${MARKHAM}/indycar-overview-1600.webp 1600w, ${MARKHAM}/indycar-overview-1800.webp 1800w`,
       width: 1800,
       height: 1012
-    }
+    },
+    "getting-there": filled(
+      MARKHAM_GO_STATION_2026,
+      "streets-of-markham",
+      "markham-unionville-go-station-2026"
+    )
   },
   "kansas-speedway": {
     hero: {
@@ -546,7 +892,12 @@ export const INDYCAR_VENUE_PHOTOS: Readonly<
       srcSet: `${KANSAS}/kansas-speedway-aerial-2021.webp 1600w, ${KANSAS}/kansas-speedway-aerial-2021-hero-1800.webp 1800w`,
       width: 1800,
       height: 1012
-    }
+    },
+    "getting-there": filled(
+      KANSAS_AERIAL_PARKING_2018,
+      "kansas-speedway",
+      "kansas-speedway-aerial-parking-2018"
+    )
   },
   "world-wide-technology-raceway-gateway": {
     hero: {
@@ -574,7 +925,12 @@ export const INDYCAR_VENUE_PHOTOS: Readonly<
       srcSet: `${GATEWAY}/gateway-spotter-tower-2014.webp 1600w, ${GATEWAY}/gateway-spotter-tower-2014-hero-1800.webp 1800w`,
       width: 1800,
       height: 1012
-    }
+    },
+    "getting-there": filled(
+      STL_LAMBERT_TERMINAL_2023,
+      "world-wide-technology-raceway-gateway",
+      "stl-lambert-terminal-1-2023"
+    )
   },
   "portland-international-raceway": {
     hero: {
@@ -589,7 +945,22 @@ export const INDYCAR_VENUE_PHOTOS: Readonly<
       src: `${CARDS}/portland-raceway-entrance-2009-mobile.webp`,
       width: 960,
       height: 1200
-    }
+    },
+    overview: filled(
+      PORTLAND_FERRUCCI_2018,
+      "portland-international-raceway",
+      "portland-indycar-test-ferrucci-2018"
+    ),
+    "getting-there": filled(
+      PORTLAND_DELTA_PARK_STATION_2009,
+      "portland-international-raceway",
+      "portland-max-delta-park-station-2009"
+    ),
+    "where-to-sit": filled(
+      PORTLAND_MUNOZ_2018,
+      "portland-international-raceway",
+      "portland-indycar-munoz-2018"
+    )
   },
   "milwaukee-mile": {
     hero: {
@@ -616,7 +987,12 @@ export const INDYCAR_VENUE_PHOTOS: Readonly<
       srcSet: `${MILWAUKEE}/milwaukee-mile-state-fair-park-2023.webp 1600w, ${MILWAUKEE}/milwaukee-mile-state-fair-park-2023-hero-1800.webp 1800w`,
       width: 1800,
       height: 1012
-    }
+    },
+    "getting-there": filled(
+      WISCONSIN_FAIR_ENTRANCE_2015,
+      "milwaukee-mile",
+      "wisconsin-state-fair-park-main-entrance-2015"
+    )
   },
   "weathertech-raceway-laguna-seca": {
     hero: {
@@ -643,7 +1019,12 @@ export const INDYCAR_VENUE_PHOTOS: Readonly<
       srcSet: `${LAGUNA_SECA}/laguna-seca-circuit-overview-2014.webp 1600w, ${LAGUNA_SECA}/laguna-seca-circuit-overview-2014-hero-1800.webp 1800w`,
       width: 1800,
       height: 1012
-    }
+    },
+    "getting-there": filled(
+      LAGUNA_SECA_PARKING_BRIDGE_2011,
+      "weathertech-raceway-laguna-seca",
+      "laguna-seca-parking-and-paddock-bridge-2011"
+    )
   }
 }
 
@@ -665,7 +1046,27 @@ export const INDYCAR_OVERVIEW_MOBILE_SRC: Readonly<Record<string, string>> = {
   "kansas-speedway": `${KANSAS}/kansas-speedway-aerial-2021-mobile.webp`,
   "world-wide-technology-raceway-gateway": `${GATEWAY}/gateway-spotter-tower-2014-mobile.webp`,
   "milwaukee-mile": `${MILWAUKEE}/milwaukee-mile-state-fair-park-2023-mobile.webp`,
-  "weathertech-raceway-laguna-seca": `${LAGUNA_SECA}/laguna-seca-circuit-overview-2014-mobile.webp`
+  "weathertech-raceway-laguna-seca": `${LAGUNA_SECA}/laguna-seca-circuit-overview-2014-mobile.webp`,
+  "indianapolis-motor-speedway": `${IMS}/ims-carb-day-front-stretch-2010-mobile.webp`,
+  "mid-ohio-sports-car-course":
+    "/images/circuits/mid-ohio-sports-car-course/mid-ohio-start-finish-tower-2014-mobile.webp",
+  "portland-international-raceway":
+    "/images/circuits/portland-international-raceway/portland-indycar-test-ferrucci-2018-mobile.webp",
+  "streets-of-st-petersburg":
+    "/images/circuits/streets-of-st-petersburg/albert-whitted-airport-aerial-2008-mobile.webp"
+}
+
+/** The where-to-sit photograph has its own crop for phones. */
+export const INDYCAR_WHERE_TO_SIT_MOBILE_SRC: Readonly<
+  Record<string, string>
+> = {
+  "indianapolis-motor-speedway": `${IMS}/ims-race-day-fans-2011-mobile.webp`,
+  "mid-ohio-sports-car-course":
+    "/images/circuits/mid-ohio-sports-car-course/mid-ohio-esses-spectator-bank-2014-mobile.webp",
+  "portland-international-raceway":
+    "/images/circuits/portland-international-raceway/portland-indycar-munoz-2018-mobile.webp",
+  "streets-of-st-petersburg":
+    "/images/circuits/streets-of-st-petersburg/st-pete-crowd-to-seats-2011-mobile.webp"
 }
 
 /**
@@ -673,6 +1074,9 @@ export const INDYCAR_OVERVIEW_MOBILE_SRC: Readonly<Record<string, string>> = {
  * crop to be said; CC0 asks for nothing.
  */
 export function indyCarPhotoCreditLine(photo: IndyCarPhotoImage): string {
+  if (photo.creditDate) {
+    return `Photo: ${photo.author}, ${photo.creditDate}, via Wikimedia Commons`
+  }
   const cropped = creditNotesCrop(photo) ? " (cropped)" : ""
   return `Photo: ${photo.author}, ${photo.licence}${cropped}, via Wikimedia Commons`
 }

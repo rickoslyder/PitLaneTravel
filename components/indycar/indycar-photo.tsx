@@ -21,6 +21,15 @@ export function IndyCarPhotoCreditLine({
 }: {
   photo: IndyCarPhotoImage
 }) {
+  if (photo.creditDate) {
+    return (
+      <>
+        Photo: <External href={photo.commonsUrl}>{photo.author}</External>,{" "}
+        {photo.creditDate}, via{" "}
+        <External href={photo.commonsUrl}>Wikimedia Commons</External>
+      </>
+    )
+  }
   return (
     <>
       Photo: <External href={photo.commonsUrl}>{photo.author}</External>,{" "}
@@ -34,11 +43,16 @@ export function IndyCarPhotoCreditLine({
 /** A photograph with its caption and credit. */
 export function IndyCarPhotoFigure({
   photo,
-  mobileSrc
+  mobileSrc,
+  sizes = "(min-width: 768px) 50vw, 100vw",
+  priority = false
 }: {
   photo: IndyCarPhotoImage
   /** A 4:5 crop of the same photograph for phones. */
   mobileSrc?: string | null
+  sizes?: string
+  /** The page's largest first-screen image: loaded eagerly. */
+  priority?: boolean
 }) {
   return (
     <figure
@@ -53,11 +67,12 @@ export function IndyCarPhotoFigure({
         <img
           src={photo.src}
           srcSet={photo.srcSet}
-          sizes="(min-width: 768px) 50vw, 100vw"
+          sizes={sizes}
           width={photo.width}
           height={photo.height}
           alt={photo.alt}
-          loading="lazy"
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
           decoding="async"
           className={
             mobileSrc

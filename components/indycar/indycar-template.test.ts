@@ -10,6 +10,7 @@ import { INDYCAR_VENUE_MAPS } from "@/data/indycar-venue-maps"
 import {
   INDYCAR_OVERVIEW_MOBILE_SRC,
   INDYCAR_VENUE_PHOTOS,
+  INDYCAR_WHERE_TO_SIT_MOBILE_SRC,
   indyCarPhotoCreditLine
 } from "@/data/indycar-venue-photos"
 import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
@@ -198,7 +199,7 @@ describe("Indianapolis 500 page", () => {
     expect(indy).toContain("data-indycar-price-steps")
   })
 
-  it("shows eight tiles, the entrance photo with its year, and a held photo slot", () => {
+  it("shows eight tiles and the cleared entrance, overview and seating photos", () => {
     expect(indy.match(/data-tile-state=/g)).toHaveLength(8)
     expect(visible(indy)).toContain(
       "A fan entrance at Indianapolis Motor Speedway, with the venue name across the facade (2017)."
@@ -206,7 +207,8 @@ describe("Indianapolis 500 page", () => {
     expect(indy).toContain(
       'alt="A fan entrance at Indianapolis Motor Speedway, with the venue name across the facade (2017)."'
     )
-    expect(indy).toContain('data-indycar-slot="photo"')
+    expect(indy).toContain(INDYCAR_VENUE_PHOTOS[IMS.slug]["where-to-sit"]!.src)
+    expect(indy).not.toContain("Photo coming soon")
     expect(indy).not.toContain("data-indycar-street-note")
   })
 
@@ -244,30 +246,30 @@ describe("Barcelona page", () => {
     }
   })
 
-  it("uses the overview photo and holds the getting-there slot", () => {
+  it("uses the overview and getting-there photos", () => {
     expect(barcelona).toContain("indycar-overview-1800.webp")
     expect(barcelona).toContain(INDYCAR_OVERVIEW_MOBILE_SRC[BCN.slug])
-    expect(INDYCAR_VENUE_PHOTOS[BCN.slug]["getting-there"]).toBeUndefined()
     const travel = barcelona.slice(
       barcelona.indexOf('id="indycar-race-getting-there"'),
       barcelona.indexOf('id="indycar-race-weekend"')
     )
-    expect(travel).toContain('data-indycar-slot="photo"')
-    expect(travel).not.toContain("data-indycar-photo=")
+    expect(travel).toContain(
+      `src="${INDYCAR_VENUE_PHOTOS[BCN.slug]["getting-there"]!.src}"`
+    )
+    expect(travel).not.toContain('data-indycar-slot="photo"')
   })
 
-  it("adds both photos and the held slot to the circuit page block", () => {
+  it("adds all its photos to the circuit page block", () => {
     const block = renderToStaticMarkup(
       createElement(IndyCarCircuitBlock, { venue: BCN })
     )
-    expect(block.match(/data-indycar-photo=/g)).toHaveLength(2)
-    expect(block).toContain('data-indycar-slot="photo"')
+    expect(block.match(/data-indycar-photo=/g)).toHaveLength(3)
+    expect(block).not.toContain('data-indycar-slot="photo"')
     const speedway = renderToStaticMarkup(
       createElement(IndyCarCircuitBlock, { venue: IMS })
     )
-    // The speedway has a hero and a getting-there photo; its overview is held.
-    expect(speedway.match(/data-indycar-photo=/g)).toHaveLength(2)
-    expect(speedway.match(/data-indycar-slot="photo"/g)).toHaveLength(1)
+    expect(speedway.match(/data-indycar-photo=/g)).toHaveLength(3)
+    expect(speedway).not.toContain('data-indycar-slot="photo"')
   })
 })
 
@@ -344,31 +346,48 @@ describe("IndyCar photographs", () => {
       .map(indyCarPhotoCreditLine)
     expect([...new Set(lines)].sort()).toEqual(
       [
+        "Photo: 42-BRT, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Balaji, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+        "Photo: BarberVintageMotorsportsMuseum, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Bill Abbott, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+        "Photo: BullDawg2021, CC BY 4.0 (cropped), via Wikimedia Commons",
         "Photo: Canmenwalker, CC BY 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Corey Coyle, CC BY 3.0 (cropped), via Wikimedia Commons",
+        "Photo: Cullen Steber, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: Dillan Payne, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Finetooth, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
+        "Photo: GRALISTAIR, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Government of Catalonia, 31 August 2023, via Wikimedia Commons",
+        "Photo: John O'Neill, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
         "Photo: Jota Bemba Stratos, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Lectrician2, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Marine 69-71, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: Michael Barera, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
-        "Photo: redlegsfan21, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+        "Photo: NWSPhoenix, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Newpilot, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
+        "Photo: OrdinaryScarlett, CC0, via Wikimedia Commons",
+        "Photo: Robert Yorde, CC0, via Wikimedia Commons",
         "Photo: Royal Broil, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
         "Photo: Royalbroil, CC BY-SA 2.5 (cropped), via Wikimedia Commons",
-        "Photo: Susan M Dunn, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
-        "Photo: TheWxResearcher, CC0, via Wikimedia Commons",
-        "Photo: United Autosports, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
-        "Photo: Wilnel José Verdú Guerrero, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
-        "Photo: Balaji, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
-        "Photo: Lectrician2, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Squeamish at English Wikipedia, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
         "Photo: Stl66dmk, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Susan M Dunn, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Talladega87, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: Tedder, CC BY 3.0 (cropped), via Wikimedia Commons",
-        "Photo: 菅野崇, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
-        // St. Petersburg, Phoenix, Arlington, Barber and Long Beach
-        "Photo: John O'Neill, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
-        "Photo: NWSPhoenix, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
-        "Photo: Marine 69-71, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
-        "Photo: BullDawg2021, CC BY 4.0 (cropped), via Wikimedia Commons",
-        "Photo: BarberVintageMotorsportsMuseum, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: TheWxResearcher, CC0, via Wikimedia Commons",
+        "Photo: Todd Fowler, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+        "Photo: United Autosports, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+        "Photo: Valder137, CC BY 2.0 (cropped), via Wikimedia Commons",
+        "Photo: Vision360media, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Wilnel José Verdú Guerrero, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Zach Catanzareti Photo, CC BY 2.0 (cropped), via Wikimedia Commons",
+        "Photo: elisfkc, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
         "Photo: formulanone, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+        "Photo: momentcaptured1, CC BY 2.0 (cropped), via Wikimedia Commons",
+        "Photo: redlegsfan21, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
         "Photo: sachoben, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
-        "Photo: Vision360media, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
+        "Photo: w_lemay, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+        "Photo: 菅野崇, CC BY-SA 3.0 (cropped), via Wikimedia Commons"
       ].sort()
     )
   })
@@ -416,7 +435,7 @@ describe("Batch C photographs", () => {
       "portland-international-raceway",
       "portland-raceway-entrance-2009",
       ["/races/grand-prix-of-portland-2027-indycar-2027"],
-      null
+      "portland-indycar-test-ferrucci-2018"
     ],
     [
       "milwaukee-mile",
@@ -450,7 +469,9 @@ describe("Batch C photographs", () => {
     ],
     "portland-international-raceway": [
       "The entrance to Portland International Raceway, 2009.",
-      "The entrance of Portland International Raceway, with flags and a sign bridge over the road (2009)."
+      "The entrance of Portland International Raceway, with flags and a sign bridge over the road (2009).",
+      "An IndyCar leaves pit lane during testing at Portland International Raceway (2018).",
+      "Purple IndyCar leaving the pits at Portland International Raceway with grandstand fencing behind."
     ],
     "milwaukee-mile": [
       "Grandstands and the track at the Milwaukee Mile, 2024.",
@@ -475,7 +496,8 @@ describe("Batch C photographs", () => {
       "Photo: Stl66dmk, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
     ],
     "portland-international-raceway": [
-      "Photo: Tedder, CC BY 3.0 (cropped), via Wikimedia Commons"
+      "Photo: Tedder, CC BY 3.0 (cropped), via Wikimedia Commons",
+      "Photo: Talladega87, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
     ],
     "milwaukee-mile": [
       "Photo: Michael Barera, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
@@ -492,7 +514,7 @@ describe("Batch C photographs", () => {
   const plain = (html: string) =>
     visible(html).replace(/\s+/g, " ").replace(/ ,/g, ",")
 
-  it("gives every venue a hero with a phone crop, and an overview everywhere but Portland", () => {
+  it("gives every venue a hero with a phone crop, an overview and a getting-there photo", () => {
     for (const [slug, hero, , overview] of venues) {
       const set = INDYCAR_VENUE_PHOTOS[slug]!
       expect(set.hero?.src, slug).toBe(
@@ -510,21 +532,16 @@ describe("Batch C photographs", () => {
         height: 1200
       })
       expect(set["hero-mobile"]?.commonsUrl, slug).toBe(set.hero?.commonsUrl)
-      expect(set["getting-there"], slug).toBeUndefined()
-      if (overview) {
-        expect(set.overview?.src, slug).toBe(
-          `/images/circuits/${slug}/${overview}-hero-1800.webp`
-        )
-        expect(set.overview?.srcSet, slug).toBe(
-          `/images/circuits/${slug}/${overview}.webp 1600w, /images/circuits/${slug}/${overview}-hero-1800.webp 1800w`
-        )
-        expect(INDYCAR_OVERVIEW_MOBILE_SRC[slug]).toBe(
-          `/images/circuits/${slug}/${overview}-mobile.webp`
-        )
-      } else {
-        expect(set.overview, slug).toBeUndefined()
-        expect(INDYCAR_OVERVIEW_MOBILE_SRC[slug]).toBeUndefined()
-      }
+      expect(set["getting-there"], slug).toBeDefined()
+      expect(set.overview?.src, slug).toBe(
+        `/images/circuits/${slug}/${overview}-hero-1800.webp`
+      )
+      expect(set.overview?.srcSet, slug).toBe(
+        `/images/circuits/${slug}/${overview}.webp 1600w, /images/circuits/${slug}/${overview}-hero-1800.webp 1800w`
+      )
+      expect(INDYCAR_OVERVIEW_MOBILE_SRC[slug]).toBe(
+        `/images/circuits/${slug}/${overview}-mobile.webp`
+      )
     }
   })
 
@@ -559,7 +576,7 @@ describe("Batch C photographs", () => {
     const older: Record<string, string[]> = {
       "kansas-speedway": ["2010", "2021"],
       "world-wide-technology-raceway-gateway": ["2021", "2014"],
-      "portland-international-raceway": ["2009"],
+      "portland-international-raceway": ["2009", "2018"],
       "weathertech-raceway-laguna-seca": ["2014", "2014"]
     }
     for (const [slug, years] of Object.entries(older)) {
@@ -613,7 +630,7 @@ describe("Batch C photographs", () => {
     }
   })
 
-  it("shows the photographs and their credits on the race pages, and keeps the getting-there place", () => {
+  it("shows the photographs and their credits on the race pages", () => {
     for (const [slug, , , overview] of venues) {
       const venue = getBuiltIndyCarVenue(slug)!
       const set = INDYCAR_VENUE_PHOTOS[slug]!
@@ -622,25 +639,26 @@ describe("Batch C photographs", () => {
         html.indexOf('id="indycar-race-getting-there"'),
         html.indexOf('id="indycar-race-weekend"')
       )
-      expect(travel, slug).toContain('data-indycar-slot="photo"')
-      expect(travel, slug).not.toContain("data-indycar-photo=")
+      expect(travel, slug).toContain(`src="${set["getting-there"]!.src}"`)
+      expect(travel, slug).not.toContain('data-indycar-slot="photo"')
       const sit = html.slice(
         html.indexOf('id="indycar-race-where-to-sit"'),
         html.indexOf('id="indycar-race-getting-there"')
       )
-      if (overview) {
-        expect(sit, slug).toContain(`src="${set.overview!.src}"`)
-        expect(sit, slug).toContain(`srcSet="${set.overview!.srcSet}"`)
-        expect(sit, slug).toContain(
-          `srcSet="${INDYCAR_OVERVIEW_MOBILE_SRC[slug]}"`
-        )
-        expect(sit, slug).not.toContain('data-indycar-slot="photo"')
-        const text = plain(sit)
-        expect(text, slug).toContain(set.overview!.caption)
-        expect(text, slug).toContain(indyCarPhotoCreditLine(set.overview!))
-      } else {
-        expect(sit, slug).toContain('data-indycar-slot="photo"')
-      }
+      const seated = set["where-to-sit"] ?? set.overview!
+      expect(sit, slug).toContain(`src="${seated.src}"`)
+      expect(sit, slug).toContain(`srcSet="${seated.srcSet}"`)
+      expect(sit, slug).toContain(
+        `srcSet="${
+          set["where-to-sit"]
+            ? INDYCAR_WHERE_TO_SIT_MOBILE_SRC[slug]
+            : INDYCAR_OVERVIEW_MOBILE_SRC[slug]
+        }"`
+      )
+      expect(sit, slug).not.toContain('data-indycar-slot="photo"')
+      const text = plain(sit)
+      expect(text, slug).toContain(seated.caption)
+      expect(text, slug).toContain(indyCarPhotoCreditLine(seated))
       const credits = plain(html.slice(html.indexOf('data-indycar-credits=""')))
       expect(credits, slug).toContain(indyCarPhotoCreditLine(set.hero!))
       if (overview) {
@@ -649,9 +667,7 @@ describe("Batch C photographs", () => {
       const circuit = renderToStaticMarkup(
         createElement(IndyCarCircuitBlock, { venue })
       )
-      expect(circuit.match(/data-indycar-photo=/g)?.length ?? 0, slug).toBe(
-        overview ? 2 : 1
-      )
+      expect(circuit.match(/data-indycar-photo=/g)?.length ?? 0, slug).toBe(3)
     }
   })
 

@@ -33,6 +33,8 @@ export type RaceImageCredit = {
   sourceName?: string
   /** Links the photographer's name, where the credit asks for it. */
   authorUrl?: string
+  /** A publication date to cite instead of a licence, where the source asks. */
+  creditDate?: string
 }
 
 /**
@@ -51,7 +53,8 @@ export function raceCardPhotoCredit(photo: RaceImageCredit): RaceImageCredit {
     licenceUrl: photo.licenceUrl,
     commonsUrl: photo.commonsUrl,
     ...(photo.sourceName ? { sourceName: photo.sourceName } : {}),
-    ...(photo.authorUrl ? { authorUrl: photo.authorUrl } : {})
+    ...(photo.authorUrl ? { authorUrl: photo.authorUrl } : {}),
+    ...(photo.creditDate ? { creditDate: photo.creditDate } : {})
   }
 }
 
