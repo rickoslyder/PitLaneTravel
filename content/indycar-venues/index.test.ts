@@ -736,6 +736,54 @@ describe("Batch C venue guides", () => {
     }
   })
 
+  it("writes clock times and dates the US way", () => {
+    // A 24-hour clock time such as "09:00" or "17:30"; lap times are not one.
+    const CLOCK_24H =
+      /(?<![\d:.\/])\b(?:[01]\d|2[0-3]):[0-5]\d(?!\d|[.:]\d)(?!\s?(?:AM|PM|a\.m\.|p\.m\.))/
+    // A clock time without AM or PM, such as "at 9:15"; lap times are not one.
+    const CLOCK_BARE = /(?<![\d:])\b\d{1,2}:\d{2}\b(?!\s?(?::\d|AM|PM))/
+    const MONTH =
+      "January|February|March|April|May|June|July|August|September|October|November|December"
+    // Day first, such as "Sunday 4 April" or "29 November 2026".
+    const DAY_FIRST = new RegExp(
+      `\\b(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day(?: the)? \\d{1,2} (?:${MONTH})\\b|\\b\\d{1,2} (?:${MONTH}) \\d{4}\\b`
+    )
+    const shown: Record<string, string[]> = {
+      [KANSAS_SLUG]: [],
+      [GATEWAY_SLUG]: [
+        "From 5:00 PM: Free Friday.",
+        "garage preview 5:00 PM–7:00 PM",
+        "IndyCar green flag 8:00 PM CT.",
+        "the green flag was at 8:00 PM Central Time"
+      ],
+      [PORTLAND_SLUG]: [
+        "Gates 8:30 AM–6:00 PM.",
+        "IndyCar practice 1, 2:35 PM–3:55 PM.",
+        "IndyCar race 1:27 PM, 110 laps."
+      ],
+      [MILWAUKEE_SLUG]: [
+        "Gates 12:00 PM. IndyCar practice 5:00 PM.",
+        "Gates 7:30 AM. Grandstands 8:00 AM.",
+        "Race 1 was at 1:30 PM and Race 2 at 12:00 PM, Central Time."
+      ],
+      [LAGUNA_SECA_SLUG]: [
+        "opens at 7:00 AM",
+        "close at 10:00 PM or midnight",
+        "at 9:00 AM PST"
+      ]
+    }
+    for (const venue of batchC) {
+      const text = JSON.stringify(venue)
+      expect(text, venue.slug).not.toMatch(CLOCK_24H)
+      expect(text, venue.slug).not.toMatch(CLOCK_BARE)
+      expect(text, venue.slug).not.toMatch(DAY_FIRST)
+      expect(text, venue.slug).not.toMatch(/\d\s?mi\b/)
+      for (const line of shown[venue.slug]) {
+        expect(text, `${venue.slug}: ${line}`).toContain(line)
+      }
+    }
+  })
+
   it("carries no internal wording in the five new files", () => {
     for (const file of BATCH_C_FILES) {
       const text = readFileSync(

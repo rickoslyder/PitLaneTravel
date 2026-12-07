@@ -186,7 +186,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         paragraphs: [
-          "Gates generally open at 07:00 during race events and close at 22:00 or midnight, depending on the event."
+          "Gates generally open at 7:00 AM during race events and close at 10:00 PM or midnight, depending on the event."
         ]
       }
     ]
@@ -198,7 +198,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "Buy from the official seller, the raceway, through its ticket shop. Renewals opened on November 4, 2026. Tickets went on public sale on Wednesday, November 18, 2026 at 09:00 PST."
+          "Buy from the official seller, the raceway, through its ticket shop. Renewals opened on November 4, 2026. Tickets went on public sale on Wednesday, November 18, 2026 at 9:00 AM PST."
         ]
       },
       {
@@ -293,7 +293,7 @@ const RACE_PAGE: IndyCarRacePage = {
             },
             { lead: "Coolers:", text: "small ice chests are allowed." },
             { lead: "Glass:", text: "not allowed." },
-            { lead: "Gates:", text: "generally open at 07:00 during race events." }
+            { lead: "Gates:", text: "generally open at 7:00 AM during race events." }
           ]
         }
       },
@@ -319,7 +319,7 @@ const RACE_PAGE: IndyCarRacePage = {
           ),
           tip(
             "Will-call",
-            "is on the right and opens at 07:00. It stays open until halfway through the last race of the day.",
+            "is on the right and opens at 7:00 AM. It stays open until halfway through the last race of the day.",
             "WeatherTech Raceway Laguna Seca how to get here",
             HOW_TO_GET_HERE
           ),
@@ -536,7 +536,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       {
         paragraphs: [
           "Entrance: on major-event days, use the South Boundary Road entrance (Monterey, California 93940).",
-          "Will-call: on the right. It opens at 07:00 and stays open until halfway through the last race of the day."
+          "Will-call: on the right. It opens at 7:00 AM and stays open until halfway through the last race of the day."
         ]
       },
       {

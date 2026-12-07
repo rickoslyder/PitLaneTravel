@@ -204,7 +204,7 @@ const RACE_PAGE: IndyCarRacePage = {
         paragraphs: [
           {
             lead: "The 2026 weekend, for reference only.",
-            text: "These are 2026 times in Central Time. They aren't a promise for 2027. Session times are from IndyCar's 2026 weekend schedule. Gate times are from the park's garage-pass page. The Sunday grandstand time of 08:00 is from Visit Milwaukee."
+            text: "These are 2026 times in Central Time. They aren't a promise for 2027. Session times are from IndyCar's 2026 weekend schedule. Gate times are from the park's garage-pass page. The Sunday grandstand time of 8:00 AM is from Visit Milwaukee."
           }
         ]
       },
@@ -212,12 +212,12 @@ const RACE_PAGE: IndyCarRacePage = {
         table: {
           columns: ["Day", "Programme"],
           rows: [
-            cells("Friday, August 28, 2026 | Gates 12:00. IndyCar practice 17:00."),
+            cells("Friday, August 28, 2026 | Gates 12:00 PM. IndyCar practice 5:00 PM."),
             cells(
-              "Saturday, August 29, 2026 | Gates 07:00. IndyCar qualifying 10:00. Race 1 (the Snap-on Makers and Fixers 250) 13:30. Rain suspended it after 90 laps and it was finished on Sunday."
+              "Saturday, August 29, 2026 | Gates 7:00 AM. IndyCar qualifying 10:00 AM. Race 1 (the Snap-on Makers and Fixers 250) 1:30 PM. Rain suspended it after 90 laps and it was finished on Sunday."
             ),
             cells(
-              "Sunday, August 30, 2026 | Gates 07:30. Grandstands 08:00. INDY NXT race 10:00. Race 2 (the Snap-on Milwaukee Mile 250) 12:00."
+              "Sunday, August 30, 2026 | Gates 7:30 AM. Grandstands 8:00 AM. INDY NXT race 10:00 AM. Race 2 (the Snap-on Milwaukee Mile 250) 12:00 PM."
             )
           ]
         }
@@ -342,7 +342,7 @@ const RACE_PAGE: IndyCarRacePage = {
         tips: [
           tip(
             "Arrive well before qualifying.",
-            "In 2026 the gates opened at 07:00 on Saturday (the park's garage-pass page). On Sunday the gates opened at 07:30, and the grandstands at 08:00 (Visit Milwaukee).",
+            "In 2026 the gates opened at 7:00 AM on Saturday (the park's garage-pass page). On Sunday the gates opened at 7:30 AM, and the grandstands at 8:00 AM (Visit Milwaukee).",
             "Wisconsin State Fair Park garage pass page",
             GARAGE_PASS
           ),
@@ -454,7 +454,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time do the races start?",
       answer:
-        "Not listed yet. In 2026 Race 1 was at 13:30 and Race 2 at 12:00, Central Time."
+        "Not listed yet. In 2026 Race 1 was at 1:30 PM and Race 2 at 12:00 PM, Central Time."
     },
     {
       question: "What happens if it rains?",

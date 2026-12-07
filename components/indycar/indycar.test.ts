@@ -618,13 +618,18 @@ describe("the batch C guides on their pages", () => {
       const html = render(createElement(IndyCarRaceTemplate, { venue }))
       const visible = html.replace(/<[^>]+>/g, " ")
       expect(html, slug).toContain('data-tile-state="pending"')
-      expect(html, slug).toContain('data-indycar-slot="photo"')
       expect(html, slug).toContain('data-indycar-slot="map"')
       expect(visible, slug).toContain(line)
       expect(visible, slug).toContain("Not on PitLane Travel yet.")
       expect(html, slug).not.toContain("data-fan-report-block")
-      expect(html, slug).not.toContain("<img")
       expect(html, slug).not.toContain("/go/")
+      // No cleared getting-there photograph yet: its place is still held.
+      const travel = html.slice(
+        html.indexOf('id="indycar-race-getting-there"'),
+        html.indexOf('id="indycar-race-weekend"')
+      )
+      expect(travel, slug).toContain('data-indycar-slot="photo"')
+      expect(travel, slug).not.toContain("data-indycar-photo=")
       const hero = indyCarHeroModel({
         season: 2027,
         series: { slug: "indycar" },
@@ -632,7 +637,11 @@ describe("the batch C guides on their pages", () => {
       })
       expect(hero, slug).toMatchObject({
         title: venue.eventName,
-        circuitType: type
+        circuitType: type,
+        photo: {
+          src: expect.stringMatching(/^\/images\/race-cards\/.+\.webp$/)
+        },
+        mobilePhoto: { src: expect.stringMatching(/-mobile\.webp$/) }
       })
     }
   })

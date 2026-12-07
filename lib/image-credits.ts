@@ -6,6 +6,7 @@
  * instead of a second copy. Photos placed inside a guide close the list.
  */
 
+import { INDYCAR_VENUES } from "@/content/indycar-venues"
 import {
   CIRCUIT_PHOTOS,
   circuitPhotoSrc,
@@ -236,30 +237,83 @@ function listPhotographs(): ImageCreditPhoto[] {
   return order.map(key => byFile.get(key)!)
 }
 
-const INDYCAR_RACE_PAGES: Readonly<Record<string, ImageCreditUse>> = {
-  "indianapolis-motor-speedway": {
-    href: "/races/111th-running-of-the-indianapolis-500-2027-indycar-2027",
-    name: "Indianapolis 500 2027"
-  },
-  "circuit-de-barcelona-catalunya": {
-    href: "/races/grand-prix-of-barcelona-2027-indycar-2027",
-    name: "IndyCar Grand Prix of Barcelona 2027"
+/**
+ * The race pages that show a venue's photographs, by circuit hub slug. A
+ * doubleheader has one page per race.
+ */
+const INDYCAR_RACE_PAGES: Readonly<Record<string, readonly ImageCreditUse[]>> =
+  {
+    "indianapolis-motor-speedway": [
+      {
+        href: "/races/111th-running-of-the-indianapolis-500-2027-indycar-2027",
+        name: "Indianapolis 500 2027"
+      }
+    ],
+    "circuit-de-barcelona-catalunya": [
+      {
+        href: "/races/grand-prix-of-barcelona-2027-indycar-2027",
+        name: "IndyCar Grand Prix of Barcelona 2027"
+      }
+    ],
+    "kansas-speedway": [
+      {
+        href: "/races/indycar-at-kansas-speedway-2027-indycar-2027",
+        name: "IndyCar at Kansas 2027"
+      }
+    ],
+    "world-wide-technology-raceway-gateway": [
+      {
+        href: "/races/indy-at-world-wide-technology-raceway-2027-indycar-2027",
+        name: "IndyCar at Gateway 2027"
+      }
+    ],
+    "portland-international-raceway": [
+      {
+        href: "/races/grand-prix-of-portland-2027-indycar-2027",
+        name: "IndyCar at Portland 2027"
+      }
+    ],
+    "milwaukee-mile": [
+      {
+        href: "/races/milwaukee-mile-race-1-2027-indycar-2027",
+        name: "IndyCar at Milwaukee 2027 (Race 1)"
+      },
+      {
+        href: "/races/milwaukee-mile-race-2-2027-indycar-2027",
+        name: "IndyCar at Milwaukee 2027 (Race 2)"
+      }
+    ],
+    "weathertech-raceway-laguna-seca": [
+      {
+        href: "/races/grand-prix-of-monterey-2027-indycar-2027",
+        name: "IndyCar Grand Prix of Monterey 2027"
+      }
+    ]
   }
+
+/** The venue as the heading of its circuit's IndyCar block names it. */
+function indyCarVenueName(slug: string): string {
+  return (
+    INDYCAR_VENUES.find(venue => venue.slug === slug)?.name ??
+    circuitCreditName(slug)
+  )
 }
 
-/** Where an IndyCar photograph appears: the race page, and maybe the circuit. */
+/**
+ * Where an IndyCar photograph appears: the race page, and, for a hero or an
+ * overview, the circuit's IndyCar block.
+ */
 function indyCarPhotoUses(slug: string, slot: string): ImageCreditUse[] {
-  const race = INDYCAR_RACE_PAGES[slug]
   const onCircuit =
-    slug === "circuit-de-barcelona-catalunya" &&
-    (slot === "hero" || slot === "overview")
+    (slot === "hero" || slot === "overview") &&
+    Boolean(INDYCAR_VENUE_PHOTOS[slug]?.overview)
   return [
-    ...(race ? [race] : []),
+    ...(INDYCAR_RACE_PAGES[slug] ?? []),
     ...(onCircuit
       ? [
           {
             href: `/circuits/${slug}#indycar`,
-            name: `IndyCar at ${circuitCreditName(slug)}`
+            name: `IndyCar at ${indyCarVenueName(slug)}`
           }
         ]
       : [])

@@ -190,13 +190,13 @@ const RACE_PAGE: IndyCarRacePage = {
           columns: ["Day", "Programme"],
           rows: [
             cells(
-              "Friday, June 5, 2026 | From 17:00: Free Friday. Guided track walk, garage preview 17:00–19:00 and a campground concert."
+              "Friday, June 5, 2026 | From 5:00 PM: Free Friday. Guided track walk, garage preview 5:00 PM–7:00 PM and a campground concert."
             ),
             cells(
-              "Saturday, June 6, 2026 | IndyCar practice 11:30. INDY NXT practice 14:05. IndyCar qualifying 15:35. INDY NXT qualifying 17:05. INDY NXT autographs 18:30. IndyCar high-line practice 19:05. IndyCar final practice 20:00."
+              "Saturday, June 6, 2026 | IndyCar practice 11:30 AM. INDY NXT practice 2:05 PM. IndyCar qualifying 3:35 PM. INDY NXT qualifying 5:05 PM. INDY NXT autographs 6:30 PM. IndyCar high-line practice 7:05 PM. IndyCar final practice 8:00 PM."
             ),
             cells(
-              "Sunday, June 7, 2026 | Silver Crown practice 12:00. Silver Crown qualifying 13:45. IndyCar autographs 15:00. INDY NXT race 16:30. Silver Crown race 17:45. Driver introductions 19:30. IndyCar green flag 20:00 CT."
+              "Sunday, June 7, 2026 | Silver Crown practice 12:00 PM. Silver Crown qualifying 1:45 PM. IndyCar autographs 3:00 PM. INDY NXT race 4:30 PM. Silver Crown race 5:45 PM. Driver introductions 7:30 PM. IndyCar green flag 8:00 PM CT."
             )
           ]
         }
@@ -410,7 +410,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        "Not listed yet. The 2027 timetable hasn't been announced. In 2026 the green flag was at 20:00 Central Time."
+        "Not listed yet. The 2027 timetable hasn't been announced. In 2026 the green flag was at 8:00 PM Central Time."
     },
     {
       question: "How much are tickets?",

@@ -172,13 +172,13 @@ const RACE_PAGE: IndyCarRacePage = {
           columns: ["Day", "Programme"],
           rows: [
             cells(
-              "Friday, August 7, 2026 | Gates 08:30–18:00. IndyCar practice 1, 14:35–15:55."
+              "Friday, August 7, 2026 | Gates 8:30 AM–6:00 PM. IndyCar practice 1, 2:35 PM–3:55 PM."
             ),
             cells(
-              "Saturday, August 8, 2026 | Gates 08:30–20:00. IndyCar practice 2, 10:05–11:25. IndyCar qualifying, 16:05–17:25. ARCA West race, 18:00."
+              "Saturday, August 8, 2026 | Gates 8:30 AM–8:00 PM. IndyCar practice 2, 10:05 AM–11:25 AM. IndyCar qualifying, 4:05 PM–5:25 PM. ARCA West race, 6:00 PM."
             ),
             cells(
-              "Sunday, August 9, 2026 | Gates 08:30–16:00. Warm-up 10:05. INDY NXT race 11:08. Driver introductions 12:30. IndyCar race 13:27, 110 laps."
+              "Sunday, August 9, 2026 | Gates 8:30 AM–4:00 PM. Warm-up 10:05 AM. INDY NXT race 11:08 AM. Driver introductions 12:30 PM. IndyCar race 1:27 PM, 110 laps."
             )
           ]
         }
@@ -400,7 +400,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        "Not listed yet. In 2026 the race started at 13:27 Pacific Time."
+        "Not listed yet. In 2026 the race started at 1:27 PM Pacific Time."
     },
     {
       question: "Can I bring a cooler?",
