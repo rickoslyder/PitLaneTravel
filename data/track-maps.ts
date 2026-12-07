@@ -653,6 +653,24 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     ]
   },
   {
+    slug: "kansas-speedway",
+    name: "Kansas Speedway",
+    src: "/images/track-maps/kansas-speedway.svg",
+    author: "OpenStreetMap contributors",
+    licence: "ODbL",
+    licenceUrl: "https://opendatacommons.org/licenses/odbl/",
+    sourceUrl: "https://www.openstreetmap.org/way/37552701",
+    note: "Simplified and redrawn from OpenStreetMap geometry.",
+    source: "openstreetmap",
+    usedOn: [
+      { href: "/circuits/kansas-speedway", name: "the circuit guide" },
+      {
+        href: "/circuits/kansas-speedway/grandstands",
+        name: "the grandstand guide"
+      }
+    ]
+  },
+  {
     slug: "las-vegas-strip-circuit",
     name: "Las Vegas Strip Circuit",
     src: "/images/track-maps/las-vegas-strip-circuit.svg",
@@ -1214,6 +1232,27 @@ export function trackMapForSlug(
 ): TrackMapRecord | null {
   if (!slug) return null
   return BY_SLUG.get(slug) ?? null
+}
+
+/**
+ * Why a circuit with no licensed drawing shows a facts card instead of a map.
+ * Visitor-facing wording. The default covers the temporary street circuits,
+ * where OpenStreetMap has no tagged race route; overrides describe cases where
+ * the facility is mapped but no single racing line is tagged.
+ */
+export const DEFAULT_NO_MAP_REASON =
+  "OpenStreetMap has no tagged race route for this layout, so a licensed map cannot be drawn yet."
+
+export const TRACK_MAP_GAP_REASONS: Readonly<Record<string, string>> = {
+  "autodromo-oscar-y-juan-galvez":
+    "OpenStreetMap maps the circuit and its raceway segments, but has no single tagged Grand Prix or MotoGP racing line, so a licensed map cannot be drawn without guessing a layout."
+}
+
+/** The visitor-facing reason a circuit has no drawing, or null when it has one. */
+export function noMapReason(slug: string | null | undefined): string | null {
+  if (!slug) return null
+  if (BY_SLUG.has(slug)) return null
+  return TRACK_MAP_GAP_REASONS[slug] ?? DEFAULT_NO_MAP_REASON
 }
 
 /**

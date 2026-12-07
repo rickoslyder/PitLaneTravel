@@ -61,7 +61,7 @@ export function FilterSheet({
       options: [
         { label: "Available", value: "available" },
         { label: "Sold Out", value: "sold_out" },
-        { label: "Coming Soon", value: "pending" }
+        { label: "Not on sale yet", value: "pending" }
       ]
     },
     {

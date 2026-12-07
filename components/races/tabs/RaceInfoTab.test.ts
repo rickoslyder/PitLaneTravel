@@ -45,13 +45,13 @@ describe("raceInfoTabHasData", () => {
     expect(raceInfoTabHasData(mapOnlyRace)).toBe(true)
   })
 
-  it("renders the Track Map heading and a placeholder for a circuit with no drawing", () => {
+  it("renders the Track Map heading and a facts card for a circuit with no drawing", () => {
     const html = renderToStaticMarkup(
       createElement(RaceInfoTab, { race: mapOnlyRace })
     )
     expect(html).toContain("Track Map")
-    expect(html).toContain("data-track-map-placeholder")
-    expect(html).toContain("Track map coming soon")
+    expect(html).toContain("data-track-map-facts")
+    expect(html).toContain("Street circuit")
     expect(html).not.toContain("data-track-map-credit")
   })
 

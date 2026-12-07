@@ -1096,7 +1096,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             "Lots are on Georgetown Road, 16th Street and 30th Street.",
             "Roads between 16th Street and Olin Avenue close to inbound traffic from about 11:00 AM ET on race day.",
             "In 2026, Georgetown Road south of 25th Street closed at 5:00 AM ET.",
-            'The speedway\'s 2027 map notes the 16th Street bridge over the White River is closed. The 2027 parking map is "coming soon".',
+            'The speedway\'s 2027 map notes the 16th Street bridge over the White River is closed. The 2027 parking map has not been published.',
             "Other May days: Legends Day has free parking in the infield, and paid parking in Lot 2 (US$10). Qualifying weekend has free parking at Turn 3 and in Lot 7, and paid parking in Lot 2, the Main Gate lot and Lot 3G (US$15). Practice has free parking in the infield and Lot 7. Part of the speedway's parking page still shows 2026 dates, so check the date before you buy.",
             "After the race, expect to be held in the lot for around two hours, until the crowd on foot has cleared."
           ]

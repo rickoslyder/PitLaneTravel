@@ -134,11 +134,11 @@ describe.each([...BATCH_B])(
       expect(template).not.toBeNull()
     })
 
-    it("shows eight tiles and holds the place of every missing map", () => {
+    it("shows eight tiles and holds the place of the getting-there map", () => {
       expect(html.match(/data-tile-state=/g)).toHaveLength(8)
-      expect(
-        html.match(/data-indycar-slot="map"/g)?.length
-      ).toBeGreaterThanOrEqual(2)
+      // The outline slot now shows a licensed drawing or facts card; only the
+      // getting-there map still holds a placeholder.
+      expect(html.match(/data-indycar-slot="map"/g)?.length).toBe(1)
       // Every photograph place is filled.
       expect(html.match(/data-indycar-slot="photo"/g) ?? []).toHaveLength(0)
       expect(photos?.["getting-there"]).toBeDefined()
@@ -160,7 +160,10 @@ describe.each([...BATCH_B])(
       const seated = set["where-to-sit"]
       const primary = seated ?? overviewPhoto!
       const shown: IndyCarPhotoImage[] = [primary, set["getting-there"]!]
-      const images = html.match(/<img[^>]*>/g) ?? []
+      // The licensed outline map is a local asset, not a photograph.
+      const images = (html.match(/<img[^>]*>/g) ?? []).filter(
+        img => !img.includes("data-track-map-src")
+      )
       expect(images).toHaveLength(shown.length)
       for (const photo of shown) {
         expect(html).toContain(`alt="${photo.alt}"`)

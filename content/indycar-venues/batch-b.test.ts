@@ -438,7 +438,7 @@ describe("Markham", () => {
       "Ticket, 2026",
       "Price"
     ])
-    expect(JSON.stringify(venue.racePage!.atAGlance)).toContain("2027: coming soon")
+    expect(JSON.stringify(venue.racePage!.atAGlance)).toContain("2027: not on sale yet")
     expect(venue.racePage!.statusText).toContain("2027 tickets not on sale yet")
     expect(venue.racePage?.fansSay.footer).toBeUndefined()
   })

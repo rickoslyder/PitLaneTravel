@@ -12,10 +12,7 @@ import {
   formatRaceDateRange
 } from "@/lib/race-datetime"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
-import {
-  RaceHeroFallback,
-  RacePhotoComingSoon
-} from "@/components/races/race-hero-fallback"
+import { RaceHeroFallback } from "@/components/races/race-hero-fallback"
 import { RaceTicketStatusChip } from "@/components/races/ticket-status-chip"
 import { CIRCUIT_TYPE_LABELS } from "@/data/indycar-circuit-types"
 import {
@@ -302,7 +299,6 @@ export function RaceHero({
                 </span>
               </p>
             ) : null}
-            {photo ? null : <RacePhotoComingSoon className="mt-3" />}
           </div>
           {photo ? (
             <RaceVenueHeroCredits
@@ -461,7 +457,6 @@ export function RaceHero({
               {shareButton}
             </div>
             {notListedNote}
-            {showPhoto ? null : <RacePhotoComingSoon className="mt-1" />}
           </div>
         </div>
       </div>

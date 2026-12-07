@@ -119,6 +119,15 @@ const RELATION_IDS: Record<string, readonly number[]> = {
   "yas-marina-circuit": [11378665]
 }
 
+/**
+ * Preferred raceway ways, in order. Used for circuits whose racing line is a
+ * single named `highway=raceway` way rather than a relation. Fetched directly
+ * from the OSM API 0.6 so it does not depend on Overpass.
+ */
+const WAY_IDS: Record<string, readonly number[]> = {
+  "kansas-speedway": [37552701]
+}
+
 const RADIUS: Record<string, number> = {
   "circuit-de-la-sarthe": 11000,
   "bugatti-circuit": 4500,
@@ -143,6 +152,7 @@ type CircuitJob = {
   longitude: number
   radius: number
   relationIds: readonly number[]
+  wayIds: readonly number[]
 }
 
 type Outline = {
@@ -198,7 +208,8 @@ function loadCircuits(): CircuitJob[] {
       latitude: lat,
       longitude: lon,
       radius: RADIUS[slug] ?? 3200,
-      relationIds: RELATION_IDS[slug] ?? []
+      relationIds: RELATION_IDS[slug] ?? [],
+      wayIds: WAY_IDS[slug] ?? []
     })
   }
 
@@ -234,6 +245,7 @@ function loadCircuits(): CircuitJob[] {
   add("Istanbul Park", 40.9517, 29.405)
   add("Adelaide Street Circuit", -34.9275, 138.617)
   add("Brands Hatch", 51.3569, 0.2631)
+  add("Kansas Speedway", 39.116, -94.831)
 
   return [...bySlug.values()]
     .filter(
@@ -600,6 +612,34 @@ async function fetchRelation(id: number): Promise<Outline | null> {
     parsed.segments,
     parsed.starts,
     `https://www.openstreetmap.org/relation/${id}`
+  )
+}
+
+/** A single named raceway way, drawn as one racing line. */
+async function fetchWay(id: number): Promise<Outline | null> {
+  const url = `https://www.openstreetmap.org/api/0.6/way/${id}/full.json`
+  const payload = (await fetchJson(url)) as { elements?: OsmElement[] }
+  const elements = payload.elements ?? []
+  const way = elements.find(element => element.type === "way" && element.id === id)
+  if (!way?.nodes) return null
+  const nodes = new Map<number, OsmElement>()
+  for (const element of elements) {
+    if (element.type === "node") nodes.set(element.id, element)
+  }
+  const geometry: LatLon[] = []
+  for (const nodeId of way.nodes) {
+    const node = nodes.get(nodeId)
+    if (node?.lat != null && node.lon != null) {
+      geometry.push({ lat: node.lat, lon: node.lon })
+    }
+  }
+  if (geometry.length < 4) return null
+  const segment = { pts: geometry, length: pathLength(geometry) }
+  await sleep(250)
+  return outlineFromSegments(
+    [segment],
+    [],
+    `https://www.openstreetmap.org/way/${id}`
   )
 }
 
@@ -1026,6 +1066,12 @@ async function main() {
       for (const id of job.relationIds) {
         outline = await fetchRelation(id)
         if (outline) break
+      }
+      if (!outline) {
+        for (const id of job.wayIds) {
+          outline = await fetchWay(id)
+          if (outline) break
+        }
       }
       if (!outline) outline = await fetchOverpass(job)
     } catch (error) {

@@ -50,7 +50,10 @@ async function refundPaymentIntent(paymentIntentId: string): Promise<boolean> {
     if (err?.code === "charge_already_refunded") return true
     // Two requests refunding the same intent share our idempotency key; the loser gets
     // an idempotency error even though the refund itself succeeded.
-    if (err?.type === "idempotency_error" || err?.code === "idempotency_key_in_use") {
+    if (
+      err?.type === "idempotency_error" ||
+      err?.code === "idempotency_key_in_use"
+    ) {
       return true
     }
     try {
@@ -58,7 +61,11 @@ async function refundPaymentIntent(paymentIntentId: string): Promise<boolean> {
         payment_intent: paymentIntentId,
         limit: 1
       })
-      if (existing.data.some(r => r.status === "succeeded" || r.status === "pending")) {
+      if (
+        existing.data.some(
+          r => r.status === "succeeded" || r.status === "pending"
+        )
+      ) {
         return true
       }
     } catch {
@@ -87,8 +94,7 @@ export async function POST(request: Request) {
       return NextResponse.json(
         {
           error: "Flight booking is not yet available",
-          message:
-            "Online flight booking is coming soon. Please search flights and book with the airline directly for now."
+          message: "Please search flights and book with the airline directly."
         },
         { status: 503 }
       )
@@ -162,16 +168,21 @@ export async function POST(request: Request) {
     // Authorise the Duffel order against the customer's payment. Everything here is
     // re-derived server-side: a client that lies about the PaymentIntent, reuses one, or
     // swaps in a cheaper offer must not be able to place an order.
-    const paymentIntent = await stripe.paymentIntents.retrieve(paymentIntentId, {
-      expand: ["latest_charge"]
-    })
+    const paymentIntent = await stripe.paymentIntents.retrieve(
+      paymentIntentId,
+      {
+        expand: ["latest_charge"]
+      }
+    )
     // A fully refunded PaymentIntent KEEPS status "succeeded" in Stripe, so status alone
     // would let an already-refunded payment buy a flight.
-    const latestCharge = paymentIntent.latest_charge as
-      | { refunded?: boolean; amount_refunded?: number }
-      | null
+    const latestCharge = paymentIntent.latest_charge as {
+      refunded?: boolean
+      amount_refunded?: number
+    } | null
     const isRefunded =
-      Boolean(latestCharge?.refunded) || (latestCharge?.amount_refunded ?? 0) > 0
+      Boolean(latestCharge?.refunded) ||
+      (latestCharge?.amount_refunded ?? 0) > 0
     const expectedCharge = flightChargeTotal(offer.total_amount)
     const expectedMinorUnits = toStripeMinorUnits(
       expectedCharge,
@@ -183,16 +194,16 @@ export async function POST(request: Request) {
         ? "Payment has not completed"
         : isRefunded
           ? "This payment has already been refunded"
-        : paymentIntent.metadata?.userId !== userId
-          ? "Payment does not belong to this user"
-          : paymentIntent.metadata?.offerId !== offerId
-            ? "Payment does not match this offer"
-            : paymentIntent.currency?.toUpperCase() !==
-                offer.total_currency.toUpperCase()
-              ? "Payment currency does not match the offer"
-              : paymentIntent.amount_received < expectedMinorUnits
-                ? "Payment amount does not cover the current offer price"
-                : null
+          : paymentIntent.metadata?.userId !== userId
+            ? "Payment does not belong to this user"
+            : paymentIntent.metadata?.offerId !== offerId
+              ? "Payment does not match this offer"
+              : paymentIntent.currency?.toUpperCase() !==
+                  offer.total_currency.toUpperCase()
+                ? "Payment currency does not match the offer"
+                : paymentIntent.amount_received < expectedMinorUnits
+                  ? "Payment amount does not cover the current offer price"
+                  : null
 
     // NEVER refund a PaymentIntent that is already attached to a booking. Replaying a
     // used PaymentIntent against a different offer trips the mismatch checks below, and
@@ -389,7 +400,11 @@ export async function POST(request: Request) {
       // The ticket is issued; surface the reference so the customer is not stranded.
       console.error(
         "[flights/book] ORDER CREATED BUT RECORD UPDATE FAILED — manual reconciliation required",
-        { bookingId, orderId: order.id, bookingReference: order.booking_reference }
+        {
+          bookingId,
+          orderId: order.id,
+          bookingReference: order.booking_reference
+        }
       )
       return NextResponse.json({
         success: true,

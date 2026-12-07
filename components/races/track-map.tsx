@@ -2,18 +2,18 @@
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Map } from "lucide-react"
-import { TrackMapArt, TrackMapCredit } from "@/components/maps/track-map-figure"
-import { TrackMapPlaceholder } from "@/components/races/track-map-placeholder"
-import { trackMapForSlug } from "@/data/track-maps"
+import { TrackMapVisual } from "@/components/races/track-map-visual"
 import { slugify } from "@/lib/series"
+import type { RaceWithDetails } from "@/types/race"
 
 interface TrackMapProps {
   name: string
   circuitName?: string | null
+  circuit?: RaceWithDetails["circuit"]
 }
 
-export function TrackMap({ name, circuitName }: TrackMapProps) {
-  const local = trackMapForSlug(circuitName ? slugify(circuitName) : null)
+export function TrackMap({ name, circuitName, circuit }: TrackMapProps) {
+  const slug = circuitName ? slugify(circuitName) : null
 
   return (
     <Card>
@@ -24,14 +24,7 @@ export function TrackMap({ name, circuitName }: TrackMapProps) {
         </div>
       </CardHeader>
       <CardContent className="space-y-2">
-        <div className="bg-card relative aspect-[16/9] w-full overflow-hidden rounded-lg">
-          {local ? (
-            <TrackMapArt src={local.src} alt={`${name} track map`} />
-          ) : (
-            <TrackMapPlaceholder />
-          )}
-        </div>
-        {local ? <TrackMapCredit map={local} /> : null}
+        <TrackMapVisual slug={slug} circuit={circuit} />
       </CardContent>
     </Card>
   )

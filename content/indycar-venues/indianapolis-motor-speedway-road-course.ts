@@ -445,7 +445,7 @@ const RACE_PAGE: IndyCarRacePage = {
             },
             {
               lead: "Check the date on the map.",
-              text: "The directions and parking pages still show the 2026 map, with \"2027 map coming soon\"."
+              text: "The directions and parking pages still show the 2026 map; the 2027 map has not been published."
             }
           ]
         }
@@ -795,7 +795,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     blocks: [
       {
         paragraphs: [
-          'The speedway\'s parking page still shows the 2026 map, with "2027 map coming soon". These are the 2026 values. They show the pattern, and they aren\'t a promise for 2027.'
+          'The speedway\'s parking page still shows the 2026 map; the 2027 map has not been published. These are the 2026 values. They show the pattern, and they aren\'t a promise for 2027.'
         ]
       },
       {

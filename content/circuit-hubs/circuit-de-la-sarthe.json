@@ -52,7 +52,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "The Circuit de la Sarthe, home of the 24 Hours of Le Mans, is on the southern edge of Le Mans. The organiser says the full 2027 train, public transport and park-and-ride details are coming soon. Checked 29 November 2026.",
+      "intro": "The Circuit de la Sarthe, home of the 24 Hours of Le Mans, is on the southern edge of Le Mans. The organiser has not yet published the full 2027 train, public transport and park-and-ride details. Checked 29 November 2026.",
       "notice": null,
       "cards": [
         {
@@ -134,7 +134,7 @@
         {
           "id": "park-and-ride",
           "title": "Park-and-ride",
-          "intro": "Park-and-ride car parks near the motorway exits have frequent shuttles to the circuit. The 2027 sites are \"coming soon\". The organiser also encourages car-sharing.",
+          "intro": "Park-and-ride car parks near the motorway exits have frequent shuttles to the circuit. The organiser has not yet published the 2027 park-and-ride sites. The organiser also encourages car-sharing.",
           "items": null,
           "body": null
         },

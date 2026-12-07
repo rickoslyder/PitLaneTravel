@@ -61,7 +61,7 @@ export function showTicketsNotListedNote(options: {
 /**
  * Hero and card CTAs: Find tickets when rows exist, or when official
  * tickets are on sale at a usable seller link. Other known statuses
- * (waitlist, register interest, coming soon) keep the empty CTA
+ * (waitlist, register interest, not on sale yet) keep the empty CTA
  * without the "aren't listed" note.
  */
 export function publicTicketListingState(options: {

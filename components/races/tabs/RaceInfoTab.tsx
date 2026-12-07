@@ -327,6 +327,7 @@ export function RaceInfoTab({
             <div className="not-prose -mx-4 sm:mx-0">
               <TrackMap
                 circuitName={circuitName}
+                circuit={race.circuit}
                 name={race.circuit?.name || race.name}
               />
             </div>

@@ -8,11 +8,7 @@ import { trackMapForSlug } from "@/data/track-maps"
 
 const root = process.cwd()
 
-const GAP_CIRCUITS: Array<{ slug: string; name: string }> = [
-  {
-    slug: "autodromo-internacional-do-algarve",
-    name: "Autódromo Internacional do Algarve"
-  },
+const FACTS_CIRCUITS: Array<{ slug: string; name: string }> = [
   { slug: "excel-london-circuit", name: "ExCeL London Circuit" },
   {
     slug: "sanya-street-circuit-haitang-bay-circuit",
@@ -29,11 +25,15 @@ const GAP_CIRCUITS: Array<{ slug: string; name: string }> = [
     slug: "tempelhof-airport-street-circuit",
     name: "Tempelhof Airport Street Circuit"
   },
-  { slug: "tokyo-street-circuit", name: "Tokyo Street Circuit" }
+  { slug: "tokyo-street-circuit", name: "Tokyo Street Circuit" },
+  {
+    slug: "autodromo-oscar-y-juan-galvez",
+    name: "Autódromo Oscar y Juan Gálvez"
+  }
 ]
 
 describe("TrackMap", () => {
-  it("renders a designed placeholder when the circuit has no drawing", () => {
+  it("renders a facts card with a reason when the circuit has no drawing", () => {
     const html = renderToStaticMarkup(
       createElement(TrackMap, {
         name: "Sanya Street Circuit (Haitang Bay Circuit)",
@@ -41,10 +41,9 @@ describe("TrackMap", () => {
       })
     )
 
-    expect(html).toContain("data-track-map-placeholder")
-    expect(html).toContain("Track map coming soon")
-    expect(html).toContain("We are drawing this layout from open map data.")
-    expect(html).toContain('aria-hidden="true"')
+    expect(html).toContain("data-track-map-facts")
+    expect(html).toContain("Street circuit")
+    expect(html).toContain("no tagged race route")
     expect(html).not.toContain("data-track-map-credit")
     expect(html).not.toContain("data-track-map-art")
   })
@@ -67,27 +66,38 @@ describe("TrackMap", () => {
     expect(html).toContain(local!.src)
     expect(html).toContain("https://www.openstreetmap.org/copyright")
     expect(html).toContain('class="attribution"')
-    expect(html).not.toContain("data-track-map-placeholder")
+    expect(html).not.toContain("data-track-map-facts")
     expect(html).not.toContain("circuit_maps")
     expect(html).not.toContain("formula1.com")
   })
 
-  it("gives every circuit a drawing or a placeholder, never an official graphic", () => {
-    for (const circuit of GAP_CIRCUITS) {
+  it("serves the licensed Kansas Speedway oval, never a facts card", () => {
+    const local = trackMapForSlug("kansas-speedway")
+    expect(local).toBeTruthy()
+    const html = renderToStaticMarkup(
+      createElement(TrackMap, {
+        name: "Kansas Speedway",
+        circuitName: "Kansas Speedway"
+      })
+    )
+
+    expect(html).toContain(local!.src)
+    expect(html).toContain("data-track-map-credit")
+    expect(html).not.toContain("data-track-map-facts")
+  })
+
+  it("gives every gap circuit a facts card, never an official graphic", () => {
+    for (const circuit of FACTS_CIRCUITS) {
       const local = trackMapForSlug(circuit.slug)
+      expect(local, circuit.slug).toBeNull()
       const html = renderToStaticMarkup(
         createElement(TrackMap, {
           name: circuit.name,
           circuitName: circuit.name
         })
       )
-      if (local) {
-        expect(html, circuit.slug).toContain(local.src)
-        expect(html, circuit.slug).toContain("data-track-map-credit")
-      } else {
-        expect(html, circuit.slug).toContain("data-track-map-placeholder")
-        expect(html, circuit.slug).toContain("Track map coming soon")
-      }
+      expect(html, circuit.slug).toContain("data-track-map-facts")
+      expect(html, circuit.slug).not.toContain("data-track-map-art")
       expect(html, circuit.slug).not.toContain("circuit_maps")
       expect(html, circuit.slug).not.toContain("formula1.com")
     }

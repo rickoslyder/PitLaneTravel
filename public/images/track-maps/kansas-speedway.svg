@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Kansas Speedway</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M669.5 446.3L649.9 553.6L652.7 637.3L712.3 878.7L763.6 938.9L826.9 976.3L894.4 992.0L976.3 982.1L1088.4 908.5L1143.8 801.5L1270.1 380.8L1267.3 250.4L1228.0 174.9L1153.3 113.0L1063.4 88.0L979.3 98.2L893.8 146.6L761.8 279.1L713.8 345.5L669.5 446.3Z" stroke-width="20"/>
+  
+</svg>

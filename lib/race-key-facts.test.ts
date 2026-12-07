@@ -88,7 +88,7 @@ describe("raceKeyFacts ticket status", () => {
     expect(facts.dates).toContain("2027")
   })
 
-  it("labels waitlist, coming soon, and register interest", () => {
+  it("labels waitlist, not on sale yet, and register interest", () => {
     const waitlist = raceKeyFacts(
       race({ slug: "chinese-grand-prix-2027-f1-2027" }),
       NOW
@@ -101,7 +101,9 @@ describe("raceKeyFacts ticket status", () => {
       race({ slug: "grand-prix-of-japan-2027-motogp-2027" }),
       NOW
     )
-    expect(comingSoon.ticket?.label).toBe("Coming soon (sign up for alerts)")
+    expect(comingSoon.ticket?.label).toBe(
+      "Sign up for alerts (not on general sale yet)"
+    )
     expect(comingSoon.ticket?.sellerName).toBe("Official MotoGP ticket store")
 
     const register = raceKeyFacts(
