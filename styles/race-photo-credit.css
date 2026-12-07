@@ -94,3 +94,18 @@ html:has([data-analytics-consent-bar])
   flex-direction: column;
   align-items: flex-end;
 }
+
+/* A venue hero on a phone: the credit wraps to a second line, so the licence
+   is never cut off. */
+@media (max-width: 639px) {
+  [data-race-venue-credit] .race-photo-credit-pill {
+    border-radius: 0.5rem;
+    white-space: normal;
+  }
+
+  [data-race-venue-credit] .race-photo-credit-pill > span {
+    overflow: visible;
+    text-overflow: clip;
+    white-space: normal;
+  }
+}

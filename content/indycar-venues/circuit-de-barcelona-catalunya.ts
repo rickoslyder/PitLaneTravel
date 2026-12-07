@@ -100,7 +100,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Race start",
-        text: 'Provisional: "from 18:00" local time (CEST). Not confirmed.',
+        text: "Provisional: from 6:00 PM CEST. Not confirmed.",
         wide: true,
         sourceUrl: TICKETING_SITE
       },
@@ -168,7 +168,7 @@ const RACE_PAGE: IndyCarRacePage = {
             dateText: "Sunday, July 18",
             items: [
               {
-                text: 'Pre-race ceremony. IndyCar race, a sunset race "from 18:00" local time (provisional). Podium on the main straight.'
+                text: "Pre-race ceremony. IndyCar race, a sunset race from 6:00 PM CEST (provisional). Podium on the main straight."
               }
             ]
           }
@@ -188,7 +188,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "Buy from the official seller, the circuit, through the official IndyCar Barcelona site. Tickets went on sale at 10:00 local time on December 1, 2026.",
+          "Buy from the official seller, the circuit, through the official IndyCar Barcelona site. Tickets went on sale at 10:00 AM local time on December 1, 2026.",
           {
             lead: "Three-day tickets, Friday to Sunday.",
             text: "Each includes the public zones and their activities."
@@ -373,7 +373,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        'The provisional schedule says "from 18:00" local time (CEST). It isn\'t confirmed.'
+        "The provisional schedule says from 6:00 PM CEST. It isn't confirmed."
     },
     {
       question: "How much are tickets?",
@@ -610,8 +610,8 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         list: {
           items: [
             "Extra Rodalies trains every 10–15 minutes at peak on R2 Nord and R11.",
-            "A free circuit bus from Montmeló station (near Gate 6) and from Parets (near Gate 7), from 08:00 Friday to Sunday.",
-            "Paid Sagalés coaches to Gate 3 from Barcelona Estació del Nord (from 07:45) and from Lloret de Mar on Saturday and Sunday.",
+            "A free circuit bus from Montmeló station (near Gate 6) and from Parets (near Gate 7), from 8:00 AM Friday to Sunday.",
+            "Paid Sagalés coaches to Gate 3 from Barcelona Estació del Nord (from 7:45 AM) and from Lloret de Mar on Saturday and Sunday.",
             "Spectator parking, booked online in advance."
           ]
         }

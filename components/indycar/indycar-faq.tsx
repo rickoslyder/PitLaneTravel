@@ -50,14 +50,20 @@ export function IndyCarFaqAccordion({
 
 export function IndyCarFaq({
   items,
-  anchorPrefix = INDYCAR_CIRCUIT_ANCHOR
+  anchorPrefix = INDYCAR_CIRCUIT_ANCHOR,
+  labelPrefixId
 }: {
   items: readonly IndyCarFaqItem[]
   anchorPrefix?: string
+  labelPrefixId?: string
 }) {
   if (items.length === 0) return null
   return (
-    <IndyCarSection id={indyCarSectionId(anchorPrefix, "faq")} title="FAQ">
+    <IndyCarSection
+      id={indyCarSectionId(anchorPrefix, "faq")}
+      title="FAQ"
+      labelPrefixId={labelPrefixId}
+    >
       <IndyCarFaqAccordion items={items} />
     </IndyCarSection>
   )

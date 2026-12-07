@@ -75,6 +75,7 @@ function Credit({
     <div
       data-race-photo-credit-anchor=""
       data-race-credit-top=""
+      data-race-venue-credit=""
       className={cn("absolute right-0 top-0 z-20 max-w-full", className)}
     >
       <RacePhotoCredit

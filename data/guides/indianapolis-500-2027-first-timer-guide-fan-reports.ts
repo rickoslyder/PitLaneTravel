@@ -6,7 +6,7 @@ export const INDY_500_FIRST_TIMER_FAN_REPORTS = {
   items: [
     {
       title: "Arrive early",
-      body: 'Fans say race-day traffic builds early, and that the pre-race ceremonies are part of the day. One fan\'s advice in 2025 was, "I would not recommend arriving after 9am. We usually get there between 6 and 7am. If you arrive much after 9am, there will be a lot of traffic once you are within 5 miles of the track." Another said, "leave EARLY race day. traffic gets insane at like 7am. so be there early." A 2024 visitor who arrived at 09:00 said they "had to sit in traffic for about an hour to get to a place to park."',
+      body: 'Fans say race-day traffic builds early, and that the pre-race ceremonies are part of the day. One fan\'s advice in 2025 was, "I would not recommend arriving after 9am. We usually get there between 6 and 7am. If you arrive much after 9am, there will be a lot of traffic once you are within 5 miles of the track." Another said, "leave EARLY race day. traffic gets insane at like 7am. so be there early." A 2024 visitor who arrived at 9:00 AM said they "had to sit in traffic for about an hour to get to a place to park."',
       reports: [
         {
           date: "May 2025",

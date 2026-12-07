@@ -171,8 +171,8 @@ describe("buildRaceInfoFill", () => {
       "Leipzig/Halle",
       "Prague Václav Havel"
     ])
-    expect(airports[0].value).toBe("95 km (59 mi)")
-    expect(airports[1].value).toBe("150 km (93 mi)")
+    expect(airports[0].value).toBe("95 km (59 miles)")
+    expect(airports[1].value).toBe("150 km (93 miles)")
     expect(airports.some(card => /km/.test(card.value ?? ""))).toBe(true)
     expect(
       getting.links.some(
@@ -684,9 +684,9 @@ describe("buildRaceInfoFill", () => {
     const jerez = getting.cards.find(card => card.title === "Jerez Airport")
     const seville = getting.cards.find(card => card.title === "Seville Airport")
     expect(jerez?.label).toBe("Nearest airport")
-    expect(jerez?.value).toBe("18 km (11 mi)")
+    expect(jerez?.value).toBe("18 km (11 miles)")
     expect(JSON.stringify(jerez)).not.toMatch(/about 9 km|\b9 km\b/)
-    expect(seville?.value).toBe("95 km (59 mi)")
+    expect(seville?.value).toBe("95 km (59 miles)")
     expect(
       getting.links.some(
         link => link.href === "https://secure.worldsbk.com/en/event/JER/2026"

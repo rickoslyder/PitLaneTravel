@@ -7,6 +7,7 @@
 import { GuideFanReports } from "@/components/guides/guide-fan-reports"
 import { GuideMarkdown } from "@/components/guides/guide-markdown"
 import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
+import { IndycarGuideHero } from "@/components/guides/indycar-guide-hero"
 import {
   IndycarPrintButton,
   IndycarStepNav,
@@ -19,6 +20,7 @@ import {
   PhotoCreditLine,
   PhotoSlot
 } from "@/components/guides/indycar-shared"
+import { IndyCarPhotoCreditLine } from "@/components/indycar/indycar-photo"
 import { PendingNote } from "@/components/guides/indycar-status"
 import {
   IMS_MAP_NARROW,
@@ -34,6 +36,7 @@ import {
   type Indy500MayEventKind
 } from "@/data/guides/indianapolis-500-2027-first-timer-guide-visuals"
 import { INDY_500_FIRST_TIMER_PHOTOS } from "@/data/guides/indycar-guide-photos"
+import { INDYCAR_VENUE_PHOTOS } from "@/data/indycar-venue-photos"
 import { resolveGuideFacts } from "@/lib/guide-facts"
 import type { Guide } from "@/lib/guides"
 import {
@@ -631,36 +634,51 @@ export function IndycarFirstTimerGuide({ guide }: { guide: Guide }) {
   const reentry = questions.find(item => /come back in/.test(item.question))
   const bagLine = banned.items.find(item => /bags/i.test(item))
   const photos = INDY_500_FIRST_TIMER_PHOTOS
+  const { hero: heroPhoto, "hero-mobile": heroMobilePhoto } =
+    INDYCAR_VENUE_PHOTOS["indianapolis-motor-speedway"] ?? {}
+  const heroCopy = (
+    <>
+      <p className="icg-eyebrow">IndyCar guide · Indianapolis 500</p>
+      <h1 className="text-h1 mt-2 font-bold">{guide.headline}</h1>
+      <div className="icg-lead">
+        <Md source={intro} />
+      </div>
+      <p className="icg-chips">
+        <span className="icg-chip">
+          <Clock aria-hidden="true" className="size-4" />
+          {guide.readingMinutes} min read
+        </span>
+        <span className="icg-chip">
+          <Check aria-hidden="true" className="size-4" />
+          Checked {formatIsoCalendarDay(guide.updatedAt)}
+        </span>
+      </p>
+      <p className="icg-ctas">
+        <a className="icg-btn icg-btn-primary" href="#checklist">
+          <ListChecks aria-hidden="true" className="size-5" />
+          Get the checklist
+        </a>
+        <Link className="icg-btn" href={RACE_PATH}>
+          <Ticket aria-hidden="true" className="size-5" />
+          Race page and tickets
+        </Link>
+      </p>
+    </>
+  )
 
   return (
     <div className="icg">
-      <HeroTile circuitType="oval">
-        <p className="icg-eyebrow">IndyCar guide · Indianapolis 500</p>
-        <h1 className="text-h1 mt-2 font-bold">{guide.headline}</h1>
-        <div className="icg-lead">
-          <Md source={intro} />
-        </div>
-        <p className="icg-chips">
-          <span className="icg-chip">
-            <Clock aria-hidden="true" className="size-4" />
-            {guide.readingMinutes} min read
-          </span>
-          <span className="icg-chip">
-            <Check aria-hidden="true" className="size-4" />
-            Checked {formatIsoCalendarDay(guide.updatedAt)}
-          </span>
-        </p>
-        <p className="icg-ctas">
-          <a className="icg-btn icg-btn-primary" href="#checklist">
-            <ListChecks aria-hidden="true" className="size-5" />
-            Get the checklist
-          </a>
-          <Link className="icg-btn" href={RACE_PATH}>
-            <Ticket aria-hidden="true" className="size-5" />
-            Race page and tickets
-          </Link>
-        </p>
-      </HeroTile>
+      {heroPhoto ? (
+        <IndycarGuideHero
+          photo={heroPhoto}
+          mobilePhoto={heroMobilePhoto ?? null}
+          fallback={<HeroTile circuitType="oval">{heroCopy}</HeroTile>}
+        >
+          {heroCopy}
+        </IndycarGuideHero>
+      ) : (
+        <HeroTile circuitType="oval">{heroCopy}</HeroTile>
+      )}
 
       <IndycarStepNav steps={STEP_NAV} />
       <AtAGlance section={glance} />
@@ -775,7 +793,7 @@ export function IndycarFirstTimerGuide({ guide }: { guide: Guide }) {
                       {list.items.map(item => (
                         <li key={item}>
                           <span className="icg-time">
-                            {/\d{2}:\d{2}/.exec(item)?.[0] ?? "2026"}
+                            {/\d{1,2}:\d{2} [AP]M/.exec(item)?.[0] ?? "2026"}
                             <span className="icg-year">2026</span>
                           </span>
                           <span>
@@ -975,6 +993,13 @@ export function IndycarFirstTimerGuide({ guide }: { guide: Guide }) {
           <Md source={sources.body} />
           <h3 className="icg-cardtitle">Photo and map credits</h3>
           <ul className="icg-credits">
+            {[heroPhoto, heroMobilePhoto].map(photo =>
+              photo ? (
+                <li key={photo.src} className="attribution">
+                  <IndyCarPhotoCreditLine photo={photo} />
+                </li>
+              ) : null
+            )}
             {Object.values(photos).map(photo => (
               <li key={photo.id} className="attribution">
                 <PhotoCreditLine photo={photo} />

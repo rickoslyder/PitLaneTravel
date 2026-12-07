@@ -207,6 +207,18 @@
   position: relative;
   padding: 6rem 1rem 1.25rem;
 }
+/* Hero with the race photograph above the copy. */
+.icg-hero-photo > [data-race-hero-caption] {
+  padding: 0.25rem 1rem 0;
+}
+.icg-hero-photo {
+  border-style: solid;
+  border-color: var(--icg-border);
+  background: var(--icg-card);
+}
+.icg-hero-photo .icg-hero-inner {
+  padding: 0.75rem 1rem 1.25rem;
+}
 .icg-lead {
   margin-top: 0.5rem;
   margin-bottom: 0.75rem;
@@ -593,7 +605,7 @@
 }
 .icg-vtl li {
   display: grid;
-  grid-template-columns: 4rem minmax(0, 1fr);
+  grid-template-columns: 4.75rem minmax(0, 1fr);
   gap: 0.625rem;
 }
 .icg-time {
@@ -1020,6 +1032,9 @@
   }
   .icg-hero-inner {
     padding: 8rem 2.5rem 2rem;
+  }
+  .icg-hero-photo .icg-hero-inner {
+    padding: 1rem 2.5rem 2rem;
   }
   .icg-only-wide {
     display: block;

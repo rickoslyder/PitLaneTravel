@@ -44,7 +44,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Barber Motorsports Park is east of Birmingham, Alabama, next to the city of Leeds. It hosts IndyCar's Children's of Alabama Indy Grand Prix. The 2027 race weekend is 2–4 April, and the parking and shuttle details below are from the organiser's 2027 pages. Checked 29 November 2026.",
+      "intro": "Barber Motorsports Park is east of Birmingham, Alabama, next to the city of Leeds. It hosts IndyCar's Children's of Alabama Indy Grand Prix. The 2027 race weekend is April 2–4, and the parking and shuttle details below are from the organiser's 2027 pages. Checked November 29, 2026.",
       "notice": null,
       "cards": [
         {
@@ -74,8 +74,8 @@
               "text": "each ticket order includes one free onsite parking pass. You reserve it at checkout, while passes last, and space is limited."
             },
             {
-              "label": "Offsite on Sunday 4 April",
-              "text": "free parking at The Shops of Grand River, 6200 Grand River Blvd E, Leeds, AL 35094, with free shuttles every few minutes from 07:00 to 19:00."
+              "label": "Offsite on Sunday, April 4",
+              "text": "free parking at The Shops of Grand River, 6200 Grand River Blvd E, Leeds, AL 35094, with free shuttles every few minutes from 7:00 AM to 7:00 PM."
             }
           ],
           "body": null
@@ -98,7 +98,7 @@
         {
           "id": "free-trams",
           "title": "Free trams",
-          "intro": "Free trams run around the park from 07:30 until an hour after the last track session. They stop at eight points: Main Gate, Lot E / Fan Zone, Lot D / Turn 14, Turns 15/16 camping, the Garage, Lots B/C, Lot A and the museum.",
+          "intro": "Free trams run around the park from 7:30 AM until an hour after the last track session. They stop at eight points: Main Gate, Lot E / Fan Zone, Lot D / Turn 14, Turns 15/16 camping, the Garage, Lots B/C, Lot A and the museum.",
           "items": null,
           "body": null
         },

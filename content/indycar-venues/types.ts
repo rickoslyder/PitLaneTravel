@@ -57,7 +57,7 @@ export interface IndyCarAtAGlance {
 export type IndyCarListItem = string | IndyCarLedText
 
 export interface IndyCarScheduleItem {
-  /** Local clock time as published, for example "10:30 a.m.". */
+  /** Local clock time as published, for example "10:30 AM". */
   time?: string | null
   text: string
 }
@@ -345,6 +345,11 @@ export interface IndyCarTemplate {
   race: IndyCarRaceData
   /** The date chip of the hero. */
   heroDateText: string
+  /**
+   * The "Dates" line of the race page's key facts, when the stored race
+   * weekend says less than the guide does.
+   */
+  keyFactsDates?: string | null
   /** The place chip of the hero. */
   placeText: string
   tiles: IndyCarTile[]
