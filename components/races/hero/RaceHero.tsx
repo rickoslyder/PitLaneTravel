@@ -373,7 +373,7 @@ export function RaceHero({
         <div
           className={cn(
             "mx-auto flex w-full max-w-4xl flex-col text-center",
-            showPhoto && "race-hero-scrim"
+            (showPhoto || night) && "race-hero-scrim"
           )}
         >
           <div className="flex flex-wrap items-center justify-center gap-2">
