@@ -1,0 +1,32 @@
+/* The photograph hero of a race page.
+
+   The scrim is fixed black, never a theme colour: the hero text is white in
+   light and dark mode alike. It travels with the text block, so every line
+   sits on it whether the block is at the top (phones) or centred, and it
+   fades out above and below the copy. With the black/30 wash over the whole
+   photograph, text is on at least 65% black, enough for 4.5:1 even over a
+   white sky. */
+.race-hero-scrim {
+  position: relative;
+  isolation: isolate;
+}
+
+.race-hero-scrim::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  /* Full hero width; the hero clips the overflow. */
+  top: -5rem;
+  bottom: -5rem;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(0 0 0 / 0.5) 5rem,
+    rgb(0 0 0 / 0.5) calc(100% - 5rem),
+    transparent
+  );
+}

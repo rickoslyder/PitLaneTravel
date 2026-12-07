@@ -113,3 +113,57 @@ describe("race hero fallback contrast", () => {
     expect(sitemapRoutes).not.toContain("raceHasFinished")
   })
 })
+
+describe("race hero photograph scrim contrast", () => {
+  const read = (file: string) =>
+    readFileSync(path.join(process.cwd(), file), "utf8")
+  const hero = read("components/races/hero/RaceHero.tsx")
+  const css = read("styles/race-hero-scrim.css")
+
+  // The weakest the band gets behind text: its two full-strength stops.
+  const bandStops = [...css.matchAll(/rgb\(0 0 0 \/ ([\d.]+)\)/g)].map(match =>
+    Number(match[1])
+  )
+  const band = Math.min(...bandStops)
+  const wash = 0.3
+  // The brightest pixel a photograph can have, under the wash and the band.
+  const behindText = over("#000000", band, over("#000000", wash, "#ffffff"))
+  // Chips, pills and the countdown add their own solid fill on top.
+  const behindChip = over("#000000", 0.55, behindText)
+  // The outline buttons lighten it instead.
+  const behindButton = over("#ffffff", 0.1, behindText)
+
+  it("uses a fixed black scrim that travels with the text", () => {
+    expect(bandStops).toHaveLength(2)
+    expect(css).toContain("calc(100% - 5rem)")
+    expect(css).toContain("top: -5rem")
+    expect(css).toContain("bottom: -5rem")
+    expect(css).not.toContain("--background")
+    expect(hero).toContain('showPhoto && "race-hero-scrim"')
+    expect(hero).toContain('<div className="absolute inset-0 bg-black/30" />')
+    expect(hero).not.toContain("from-background")
+    expect(hero).not.toContain("via-background")
+  })
+
+  it("keeps hero text at or above 4.5:1 over a white sky", () => {
+    // Heading, series label, finished-race copy, and the softer notes.
+    for (const alpha of [1, 0.9, 0.8]) {
+      expect(
+        contrast(over("#ffffff", alpha, behindText), behindText)
+      ).toBeGreaterThanOrEqual(4.5)
+    }
+    expect(contrast("#ffffff", behindButton)).toBeGreaterThanOrEqual(4.5)
+  })
+
+  it("keeps chip, pill and countdown text at or above 4.5:1", () => {
+    for (const alpha of [1, 0.9, 0.7]) {
+      expect(
+        contrast(over("#ffffff", alpha, behindChip), behindChip)
+      ).toBeGreaterThanOrEqual(4.5)
+    }
+    // Location, date, circuit type and countdown.
+    expect(hero.match(/bg-black\/55/g)!.length).toBeGreaterThanOrEqual(5)
+    expect(hero).not.toContain("bg-white/5 ")
+    expect(hero).toContain("tracking-[0.2em] text-white sm:mt-4")
+  })
+})

@@ -29,6 +29,7 @@ import {
   RaceVenueHeroImages
 } from "./RaceVenueHeroPhoto"
 import "@/styles/race-venue-hero.css"
+import "@/styles/race-hero-scrim.css"
 import { raceCardImage } from "@/lib/race-series-image"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { CalendarDays, Gauge, MapPin, Route, Share2, Timer } from "lucide-react"
@@ -333,7 +334,6 @@ export function RaceHero({
             className="object-cover"
             onLoadError={() => setPhotoFailed(true)}
           />
-          <div className="from-background/90 via-background/25 absolute inset-0 bg-gradient-to-t to-transparent" />
           <div className="absolute inset-0 bg-black/30" />
         </div>
       ) : (
@@ -348,7 +348,12 @@ export function RaceHero({
         data-race-hero-content=""
         className="container relative flex min-w-0 max-w-full flex-1 flex-col items-center justify-start gap-3 p-4 sm:justify-center sm:gap-6 sm:px-6 sm:pb-28 sm:pt-0 lg:px-8"
       >
-        <div className="mx-auto flex w-full max-w-4xl flex-col text-center">
+        <div
+          className={cn(
+            "mx-auto flex w-full max-w-4xl flex-col text-center",
+            showPhoto && "race-hero-scrim"
+          )}
+        >
           <div className="flex flex-wrap items-center justify-center gap-2">
             <Badge
               variant="secondary"
@@ -370,7 +375,7 @@ export function RaceHero({
           </div>
 
           {seriesHeading ? (
-            <p className="mt-2 text-sm font-semibold uppercase tracking-[0.2em] text-white/80 sm:mt-4 sm:text-base">
+            <p className="mt-2 text-sm font-semibold uppercase tracking-[0.2em] text-white sm:mt-4 sm:text-base">
               {seriesHeading}
             </p>
           ) : null}
@@ -392,13 +397,13 @@ export function RaceHero({
           </div>
 
           <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-white/90 sm:mt-6 sm:gap-4 sm:text-base">
-            <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-1 backdrop-blur-md transition-all duration-300 hover:bg-white/10 sm:px-4 sm:py-1.5">
+            <div className="flex items-center gap-1.5 rounded-xl border border-white/45 bg-black/55 px-3 py-1 text-white transition-all duration-300 hover:bg-black/70 sm:px-4 sm:py-1.5">
               <MapPin className="size-3 sm:size-4" />
               <span className="break-words">
                 {race.circuit?.location}, {race.country}
               </span>
             </div>
-            <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-1 backdrop-blur-md transition-all duration-300 hover:bg-white/10 sm:px-4 sm:py-1.5">
+            <div className="flex items-center gap-1.5 rounded-xl border border-white/45 bg-black/55 px-3 py-1 text-white transition-all duration-300 hover:bg-black/70 sm:px-4 sm:py-1.5">
               <CalendarDays className="size-3 sm:size-4" />
               <span>
                 {weekendStart && weekendEnd
@@ -418,7 +423,7 @@ export function RaceHero({
 
           {race.status === "upcoming" && (
             <div className="order-2 mt-3 flex flex-col items-center sm:mt-8">
-              <div className="flex flex-col items-center space-y-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 backdrop-blur-md sm:space-y-4 sm:px-6 sm:py-4">
+              <div className="flex flex-col items-center space-y-2 rounded-xl border border-white/10 bg-black/55 px-3 py-2 backdrop-blur-md sm:space-y-4 sm:px-6 sm:py-4">
                 <div className="flex items-center gap-2 text-white/90">
                   <Timer className="size-4 sm:size-5" />
                   <span className="text-base font-medium sm:text-lg">
