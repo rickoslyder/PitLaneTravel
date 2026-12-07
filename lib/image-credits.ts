@@ -33,6 +33,7 @@ export type ImageCreditPhoto = {
   licenceUrl: string
   commonsUrl: string
   sourceName?: string
+  creditDate?: string
   usedOn: readonly ImageCreditUse[]
 }
 
@@ -200,6 +201,7 @@ function listPhotographs(): ImageCreditPhoto[] {
         licence: photo.licence,
         licenceUrl: photo.licenceUrl,
         commonsUrl: photo.commonsUrl,
+        ...(photo.creditDate ? { creditDate: photo.creditDate } : {}),
         usedOn: uses
       })
     }

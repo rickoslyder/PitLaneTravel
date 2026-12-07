@@ -13,6 +13,10 @@ import {
   type CircuitPhotoSlot
 } from "@/data/circuit-photos"
 import { grandstandAnchorId } from "@/data/circuit-seating-maps/match"
+import {
+  INDYCAR_VENUE_PHOTOS,
+  type IndyCarPhotoImage
+} from "@/data/indycar-venue-photos"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
 import type {
   SelectCircuit,
@@ -279,6 +283,14 @@ export interface CircuitHubPhoto {
 
 export type CircuitHubHeroImage =
   | ({ kind: "licensed" } & CircuitHubPhoto)
+  | {
+      kind: "indycar"
+      src: string
+      alt: string
+      photo: IndyCarPhotoImage
+      /** A 4:5 crop of the same photograph for phones. */
+      mobileSrc: string | null
+    }
   | { kind: "stored"; src: string; alt: string; credit: RaceImageCredit }
 
 export interface CircuitHub {
@@ -481,8 +493,8 @@ function hubPhoto(
 }
 
 /**
- * The licensed hero photograph when one is on file. Otherwise a credited
- * stored photograph: where Formula 1 races, only its own photographs are used;
+ * The licensed hero photograph when one is on file, then the venue's IndyCar
+ * hero. Otherwise a credited stored photograph: where Formula 1 races, only its own photographs are used;
  * elsewhere, only one filed against a race held here.
  */
 function heroImage(
@@ -493,6 +505,19 @@ function heroImage(
 ): CircuitHubHeroImage | null {
   const licensed = hubPhoto(slug, "photo-hero", circuit.name, 1200)
   if (licensed) return { kind: "licensed", ...licensed }
+  const venuePhotos = INDYCAR_VENUE_PHOTOS[slug]
+  const hero = venuePhotos?.hero
+  if (hero) {
+    const mobile = venuePhotos["hero-mobile"]
+    return {
+      kind: "indycar",
+      src: hero.src,
+      alt: hero.alt,
+      photo: hero,
+      // Only a crop of this photograph, so its caption and credit still apply.
+      mobileSrc: mobile?.commonsUrl === hero.commonsUrl ? mobile.src : null
+    }
+  }
   for (const race of races) {
     if (formulaOne && !isFormulaOne(race)) continue
     const src = resolveRaceImage({
