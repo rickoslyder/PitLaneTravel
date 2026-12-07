@@ -76,6 +76,7 @@ export function toListingCardModel(
     fallbackAccent: visual.fallback.accentColor,
     fallbackCountry: visual.fallback.country,
     fallbackDate: visual.fallback.dateLabel,
+    fallbackCircuitType: visual.fallback.circuitType,
     fallbackAlt: visual.fallback.alt
   }
 }

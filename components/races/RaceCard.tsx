@@ -8,6 +8,7 @@ import { formatRaceWeekendLabel } from "@/lib/race-datetime"
 import { raceHasFinished } from "@/lib/finished-race"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
 import { raceCardImage } from "@/lib/race-series-image"
+import { ticketTileLabel } from "@/lib/race-tile"
 import { CoverageBadge } from "@/components/coverage/coverage-badge"
 import { SeriesBadge } from "@/components/series/series-badge"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
@@ -57,6 +58,19 @@ export function RaceCard({
   const cardListingState = isCancelled || finished ? undefined : listingState
   const raceHref = `/races/${race.slug || race.id}`
   const image = raceCardImage(race)
+  const tileFallback = {
+    ...image.fallback,
+    // The card paints its own series badge over the tile's top-left corner,
+    // so the tile must not draw a second one beneath it.
+    series: race.series ? null : image.fallback.series,
+    dateLabel: raceDateLabel || image.fallback.dateLabel,
+    ticketLabel: ticketTileLabel({
+      slug: race.slug,
+      listingState: cardListingState,
+      finished,
+      cancelled: isCancelled
+    })
+  }
 
   if (variant === "list") {
     return (
@@ -171,7 +185,7 @@ export function RaceCard({
             }
             className="object-cover transition-transform duration-300 group-hover:scale-105"
             credit={image.credit}
-            fallback={image.fallback}
+            fallback={tileFallback}
           />
         </div>
       </CardHeader>
