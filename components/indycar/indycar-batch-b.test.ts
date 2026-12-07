@@ -244,7 +244,7 @@ describe.each([...BATCH_B])(
     it("adds its cleared photographs to the circuit block, and keeps the getting-there place", () => {
       const circuit = block(venue)
       const shown = (
-        overview ? [heroPhoto!, overviewPhoto!] : []
+        overview ? [heroPhoto!, overviewPhoto!] : [heroPhoto!]
       ) as IndyCarPhotoImage[]
       expect(circuit.match(/data-indycar-photo=/g)?.length ?? 0).toBe(
         shown.length
@@ -253,9 +253,9 @@ describe.each([...BATCH_B])(
         expect(circuit).toContain(`alt="${photo.alt}"`)
         expect(words(circuit)).toContain(indyCarPhotoCreditLine(photo))
       }
-      // The getting-there place is held once the block has photographs of its own.
+      // The getting-there place is held, and the overview's when there is none.
       expect(circuit.match(/data-indycar-slot="photo"/g)?.length ?? 0).toBe(
-        overview ? 1 : 0
+        overview ? 1 : 2
       )
       expect(circuit).not.toMatch(/src="https?:/)
     })

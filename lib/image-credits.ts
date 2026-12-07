@@ -6,6 +6,7 @@
  * instead of a second copy. Photos placed inside a guide close the list.
  */
 
+import { INDYCAR_VENUES } from "@/content/indycar-venues"
 import {
   CIRCUIT_PHOTOS,
   circuitPhotoSrc,
@@ -236,57 +237,116 @@ const INDY_500_FIRST_TIMER_USE: ImageCreditUse = {
   name: "Indianapolis 500 2027 first-timer guide"
 }
 
-const INDYCAR_RACE_PAGES: Readonly<Record<string, ImageCreditUse>> = {
-  "indianapolis-motor-speedway": {
-    href: "/races/111th-running-of-the-indianapolis-500-2027-indycar-2027",
-    name: "Indianapolis 500 2027"
-  },
-  "circuit-de-barcelona-catalunya": {
-    href: "/races/grand-prix-of-barcelona-2027-indycar-2027",
-    name: "IndyCar Grand Prix of Barcelona 2027"
-  },
-  "indianapolis-motor-speedway-road-course": {
-    href: "/races/sonsio-grand-prix-2027-indycar-2027",
-    name: "Indianapolis road course 2027"
-  },
-  "streets-of-detroit": {
-    href: "/races/detroit-grand-prix-2027-indycar-2027",
-    name: "Detroit Grand Prix 2027"
-  },
-  "road-america": {
-    href: "/races/grand-prix-at-road-america-2027-indycar-2027",
-    name: "Road America 2027"
-  },
-  "mid-ohio-sports-car-course": {
-    href: "/races/indy-at-mid-ohio-2027-indycar-2027",
-    name: "Mid-Ohio 2027"
-  },
-  "streets-of-markham": {
-    href: "/races/indy-at-markham-2027-indycar-2027",
-    name: "Markham 2027"
+/**
+ * The race pages that show a venue's photographs, by circuit hub slug. A
+ * doubleheader has one page per race.
+ */
+const INDYCAR_RACE_PAGES: Readonly<Record<string, readonly ImageCreditUse[]>> =
+  {
+    "indianapolis-motor-speedway": [
+      {
+        href: "/races/111th-running-of-the-indianapolis-500-2027-indycar-2027",
+        name: "Indianapolis 500 2027"
+      }
+    ],
+    "circuit-de-barcelona-catalunya": [
+      {
+        href: "/races/grand-prix-of-barcelona-2027-indycar-2027",
+        name: "IndyCar Grand Prix of Barcelona 2027"
+      }
+    ],
+    "indianapolis-motor-speedway-road-course": [
+      {
+        href: "/races/sonsio-grand-prix-2027-indycar-2027",
+        name: "Indianapolis road course 2027"
+      }
+    ],
+    "streets-of-detroit": [
+      {
+        href: "/races/detroit-grand-prix-2027-indycar-2027",
+        name: "Detroit Grand Prix 2027"
+      }
+    ],
+    "road-america": [
+      {
+        href: "/races/grand-prix-at-road-america-2027-indycar-2027",
+        name: "Road America 2027"
+      }
+    ],
+    "mid-ohio-sports-car-course": [
+      {
+        href: "/races/indy-at-mid-ohio-2027-indycar-2027",
+        name: "Mid-Ohio 2027"
+      }
+    ],
+    "streets-of-markham": [
+      {
+        href: "/races/indy-at-markham-2027-indycar-2027",
+        name: "Markham 2027"
+      }
+    ],
+    "kansas-speedway": [
+      {
+        href: "/races/indycar-at-kansas-speedway-2027-indycar-2027",
+        name: "IndyCar at Kansas 2027"
+      }
+    ],
+    "world-wide-technology-raceway-gateway": [
+      {
+        href: "/races/indy-at-world-wide-technology-raceway-2027-indycar-2027",
+        name: "IndyCar at Gateway 2027"
+      }
+    ],
+    "portland-international-raceway": [
+      {
+        href: "/races/grand-prix-of-portland-2027-indycar-2027",
+        name: "IndyCar at Portland 2027"
+      }
+    ],
+    "milwaukee-mile": [
+      {
+        href: "/races/milwaukee-mile-race-1-2027-indycar-2027",
+        name: "IndyCar at Milwaukee 2027 (Race 1)"
+      },
+      {
+        href: "/races/milwaukee-mile-race-2-2027-indycar-2027",
+        name: "IndyCar at Milwaukee 2027 (Race 2)"
+      }
+    ],
+    "weathertech-raceway-laguna-seca": [
+      {
+        href: "/races/grand-prix-of-monterey-2027-indycar-2027",
+        name: "IndyCar Grand Prix of Monterey 2027"
+      }
+    ]
   }
+
+/** The venue as the heading of its circuit's IndyCar block names it. */
+function indyCarVenueName(slug: string): string {
+  return (
+    INDYCAR_VENUES.find(venue => venue.slug === slug)?.name ??
+    circuitCreditName(slug)
+  )
 }
 
 /**
- * Where an IndyCar photograph appears: the race page, and the circuit block
- * for a hero and overview it shows.
+ * Where an IndyCar photograph appears: the race page, and, for a hero, an
+ * overview or a getting-there photograph, the circuit's IndyCar block.
  */
 function indyCarPhotoUses(slug: string, slot: string): ImageCreditUse[] {
-  const race = INDYCAR_RACE_PAGES[slug]
   const onCircuit =
-    Boolean(INDYCAR_VENUE_PHOTOS[slug]?.overview) &&
-    (slot === "hero" || slot === "overview")
+    slot === "hero" || slot === "overview" || slot === "getting-there"
   const onGuide =
     slug === "indianapolis-motor-speedway" &&
     (slot === "hero" || slot === "hero-mobile")
   return [
-    ...(race ? [race] : []),
+    ...(INDYCAR_RACE_PAGES[slug] ?? []),
     ...(onGuide ? [INDY_500_FIRST_TIMER_USE] : []),
     ...(onCircuit
       ? [
           {
             href: `/circuits/${slug}#indycar`,
-            name: `IndyCar at ${circuitCreditName(slug)}`
+            name: `IndyCar at ${indyCarVenueName(slug)}`
           }
         ]
       : [])

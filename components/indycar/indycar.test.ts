@@ -17,6 +17,7 @@ import { IndyCarCircuitBlock } from "./indycar-circuit-block"
 import { IndyCarFanReports } from "./indycar-fan-reports"
 import { IndyCarFaq } from "./indycar-faq"
 import { seriesGrandstandsLabel } from "./indycar-format"
+import { indyCarHeroModel } from "./indycar-hero-model"
 import { withIndyCarFaqJsonLd } from "./indycar-json-ld"
 import { IndyCarRaceSummary, IndyCarRaceTemplate } from "./indycar-race-summary"
 import { IndyCarSources } from "./indycar-sources"
@@ -484,15 +485,20 @@ describe("IndyCar race page guide", () => {
 describe("the built guides on their pages", () => {
   const venues = INDYCAR_VENUES.filter(venue => venue.status === "built")
 
-  it("render both halves for every built guide", () => {
+  it("render both halves for every built guide, in registry order", () => {
     expect(venues.map(venue => venue.slug)).toEqual([
+      "kansas-speedway",
       "indianapolis-motor-speedway-road-course",
       "indianapolis-motor-speedway",
       "streets-of-detroit",
+      "world-wide-technology-raceway-gateway",
       "road-america",
       "mid-ohio-sports-car-course",
       "circuit-de-barcelona-catalunya",
-      "streets-of-markham"
+      "portland-international-raceway",
+      "streets-of-markham",
+      "milwaukee-mile",
+      "weathertech-raceway-laguna-seca"
     ])
     for (const venue of venues) {
       const racePage = render(createElement(IndyCarRaceTemplate, { venue }))
@@ -609,6 +615,76 @@ describe("the built guides on their pages", () => {
   })
 })
 
+describe("the batch C guides on their pages", () => {
+  /** Slug, the stored circuit name, the circuit type, and one line the page shows. */
+  const pages: Array<[string, string, "oval" | "road", string]> = [
+    [
+      "kansas-speedway",
+      "Kansas Speedway",
+      "oval",
+      "Grandstand prices: Not listed yet"
+    ],
+    [
+      "world-wide-technology-raceway-gateway",
+      "World Wide Technology Raceway (Gateway)",
+      "oval",
+      "Title to be announced"
+    ],
+    [
+      "portland-international-raceway",
+      "Portland International Raceway",
+      "road",
+      "2027: coming soon. No date or prices yet."
+    ],
+    [
+      "milwaukee-mile",
+      "Milwaukee Mile",
+      "oval",
+      "US$25 Friday, US$40 Saturday or Sunday, US$75 weekend"
+    ],
+    [
+      "weathertech-raceway-laguna-seca",
+      "WeatherTech Raceway Laguna Seca",
+      "road",
+      "3-day US$180"
+    ]
+  ]
+
+  it("keep the place of every gap and show the oval or road-course type", () => {
+    for (const [slug, circuitName, type, line] of pages) {
+      const venue = getBuiltIndyCarVenue(slug)!
+      const html = render(createElement(IndyCarRaceTemplate, { venue }))
+      const visible = html.replace(/<[^>]+>/g, " ")
+      expect(html, slug).toContain('data-tile-state="pending"')
+      expect(html, slug).toContain('data-indycar-slot="map"')
+      expect(visible, slug).toContain(line)
+      expect(visible, slug).toContain("Not on PitLane Travel yet.")
+      expect(html, slug).not.toContain("data-fan-report-block")
+      expect(html, slug).not.toContain("/go/")
+      // No cleared getting-there photograph yet: its place is still held.
+      const travel = html.slice(
+        html.indexOf('id="indycar-race-getting-there"'),
+        html.indexOf('id="indycar-race-weekend"')
+      )
+      expect(travel, slug).toContain('data-indycar-slot="photo"')
+      expect(travel, slug).not.toContain("data-indycar-photo=")
+      const hero = indyCarHeroModel({
+        season: 2027,
+        series: { slug: "indycar" },
+        circuit: { name: circuitName }
+      })
+      expect(hero, slug).toMatchObject({
+        title: venue.eventName,
+        circuitType: type,
+        photo: {
+          src: expect.stringMatching(/^\/images\/race-cards\/.+\.webp$/)
+        },
+        mobilePhoto: { src: expect.stringMatching(/-mobile\.webp$/) }
+      })
+    }
+  })
+})
+
 describe("withIndyCarFaqJsonLd", () => {
   const place = { "@type": "Place", "@id": "x#hero" }
   const faq = {
@@ -698,18 +774,18 @@ describe("withIndyCarFaqJsonLd", () => {
 })
 
 describe("IndyCarVenuePhotos", () => {
-  it("renders cleared photographs with a small credit, and nothing without photos", () => {
+  it("renders cleared photographs with a small credit, and holds the places without them", () => {
     const html = render(
       createElement(IndyCarVenuePhotos, { venue: FIXTURE_VENUE })
     )
     expect(html).toContain('class="attribution pt-1"')
     expect(html).toContain("Example Photographer")
-    expect(
-      render(
-        createElement(IndyCarVenuePhotos, {
-          venue: { ...FIXTURE_VENUE, photos: [] }
-        })
-      )
-    ).toBe("")
+    const empty = render(
+      createElement(IndyCarVenuePhotos, {
+        venue: { ...FIXTURE_VENUE, photos: [] }
+      })
+    )
+    expect(empty.match(/data-indycar-slot="photo"/g)).toHaveLength(2)
+    expect(empty).not.toContain("<img")
   })
 })

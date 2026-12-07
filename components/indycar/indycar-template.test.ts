@@ -265,7 +265,9 @@ describe("Barcelona page", () => {
     const speedway = renderToStaticMarkup(
       createElement(IndyCarCircuitBlock, { venue: IMS })
     )
-    expect(speedway).not.toContain("<img")
+    // The speedway has a hero and a getting-there photo; its overview is held.
+    expect(speedway.match(/data-indycar-photo=/g)).toHaveLength(2)
+    expect(speedway.match(/data-indycar-slot="photo"/g)).toHaveLength(1)
   })
 })
 
@@ -352,7 +354,12 @@ describe("IndyCar photographs", () => {
         "Photo: Susan M Dunn, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: TheWxResearcher, CC0, via Wikimedia Commons",
         "Photo: United Autosports, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
-        "Photo: Wilnel José Verdú Guerrero, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
+        "Photo: Wilnel José Verdú Guerrero, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Balaji, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+        "Photo: Lectrician2, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Stl66dmk, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Tedder, CC BY 3.0 (cropped), via Wikimedia Commons",
+        "Photo: 菅野崇, CC BY-SA 3.0 (cropped), via Wikimedia Commons"
       ].sort()
     )
   })
@@ -377,6 +384,310 @@ describe("IndyCar photographs", () => {
     }
     for (const photo of photos) {
       expect(listed).toContain(photo.commonsUrl)
+    }
+  })
+})
+
+describe("Batch C photographs", () => {
+  /** Circuit slug, hero file stem, race pages, and the overview file stem, if any. */
+  const venues: Array<[string, string, string[], string | null]> = [
+    [
+      "kansas-speedway",
+      "kansas-speedway-front-stretch-2010",
+      ["/races/indycar-at-kansas-speedway-2027-indycar-2027"],
+      "kansas-speedway-aerial-2021"
+    ],
+    [
+      "world-wide-technology-raceway-gateway",
+      "gateway-indycar-salute-2021",
+      ["/races/indy-at-world-wide-technology-raceway-2027-indycar-2027"],
+      "gateway-spotter-tower-2014"
+    ],
+    [
+      "portland-international-raceway",
+      "portland-raceway-entrance-2009",
+      ["/races/grand-prix-of-portland-2027-indycar-2027"],
+      null
+    ],
+    [
+      "milwaukee-mile",
+      "milwaukee-mile-stands-and-track-2024",
+      [
+        "/races/milwaukee-mile-race-1-2027-indycar-2027",
+        "/races/milwaukee-mile-race-2-2027-indycar-2027"
+      ],
+      "milwaukee-mile-state-fair-park-2023"
+    ],
+    [
+      "weathertech-raceway-laguna-seca",
+      "laguna-seca-corkscrew-from-above-2014",
+      ["/races/grand-prix-of-monterey-2027-indycar-2027"],
+      "laguna-seca-circuit-overview-2014"
+    ]
+  ]
+  /** Caption and alt text, hero then overview, as cleared. */
+  const copy: Record<string, string[]> = {
+    "kansas-speedway": [
+      "The front stretch at Kansas Speedway, 2010.",
+      "The front stretch and grandstands at Kansas Speedway during the 2010 IndyCar weekend.",
+      "Kansas Speedway from the air, 2021.",
+      "Aerial view of Kansas Speedway, with the tri-oval, infield and grandstands (2021)."
+    ],
+    "world-wide-technology-raceway-gateway": [
+      "The 2021 IndyCar race start at World Wide Technology Raceway.",
+      "Fans in the grandstand at the start of the 2021 race at World Wide Technology Raceway, with cars on the track at sunset.",
+      "A spotter tower and grandstand beside the oval at World Wide Technology Raceway, 2014.",
+      "A spotter tower and grandstand beside the oval at World Wide Technology Raceway (2014)."
+    ],
+    "portland-international-raceway": [
+      "The entrance to Portland International Raceway, 2009.",
+      "The entrance of Portland International Raceway, with flags and a sign bridge over the road (2009)."
+    ],
+    "milwaukee-mile": [
+      "Grandstands and the track at the Milwaukee Mile, 2024.",
+      "Empty grandstand seats and the track at the Milwaukee Mile during race weekend (2024).",
+      "The Milwaukee Mile and the State Fair grounds, 2023.",
+      "The Milwaukee Mile infield apron and grandstand at Wisconsin State Fair Park, with fairground rides behind (2023)."
+    ],
+    "weathertech-raceway-laguna-seca": [
+      "The Corkscrew at Laguna Seca, 2014.",
+      "The Corkscrew at WeatherTech Raceway Laguna Seca seen from above, with golden hills beyond (2014).",
+      "Laguna Seca from the hillside, 2014.",
+      "WeatherTech Raceway Laguna Seca and a tower seen from the hillside (2014)."
+    ]
+  }
+  const credits: Record<string, string[]> = {
+    "kansas-speedway": [
+      "Photo: Balaji, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+      "Photo: Lectrician2, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
+    ],
+    "world-wide-technology-raceway-gateway": [
+      "Photo: Stl66dmk, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+      "Photo: Stl66dmk, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
+    ],
+    "portland-international-raceway": [
+      "Photo: Tedder, CC BY 3.0 (cropped), via Wikimedia Commons"
+    ],
+    "milwaukee-mile": [
+      "Photo: Michael Barera, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+      "Photo: Michael Barera, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
+    ],
+    "weathertech-raceway-laguna-seca": [
+      "Photo: 菅野崇, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
+      "Photo: 菅野崇, CC BY-SA 3.0 (cropped), via Wikimedia Commons"
+    ]
+  }
+  const publicFile = (file: string) =>
+    existsSync(path.join(process.cwd(), "public", file.replace(/^\//, "")))
+  /** Visible words, with a link inside a sentence leaving no gap. */
+  const plain = (html: string) =>
+    visible(html).replace(/\s+/g, " ").replace(/ ,/g, ",")
+
+  it("gives every venue a hero with a phone crop, and an overview everywhere but Portland", () => {
+    for (const [slug, hero, , overview] of venues) {
+      const set = INDYCAR_VENUE_PHOTOS[slug]!
+      expect(set.hero?.src, slug).toBe(
+        `/images/race-cards/${hero}-hero-1800.webp`
+      )
+      expect(set.hero?.srcSet, slug).toBe(
+        `/images/race-cards/${hero}.webp 1600w, /images/race-cards/${hero}-hero-1800.webp 1800w`
+      )
+      expect(set.hero, slug).toMatchObject({ width: 1800, height: 1012 })
+      expect(set["hero-mobile"]?.src, slug).toBe(
+        `/images/race-cards/${hero}-mobile.webp`
+      )
+      expect(set["hero-mobile"], slug).toMatchObject({
+        width: 960,
+        height: 1200
+      })
+      expect(set["hero-mobile"]?.commonsUrl, slug).toBe(set.hero?.commonsUrl)
+      expect(set["getting-there"], slug).toBeUndefined()
+      if (overview) {
+        expect(set.overview?.src, slug).toBe(
+          `/images/circuits/${slug}/${overview}-hero-1800.webp`
+        )
+        expect(set.overview?.srcSet, slug).toBe(
+          `/images/circuits/${slug}/${overview}.webp 1600w, /images/circuits/${slug}/${overview}-hero-1800.webp 1800w`
+        )
+        expect(INDYCAR_OVERVIEW_MOBILE_SRC[slug]).toBe(
+          `/images/circuits/${slug}/${overview}-mobile.webp`
+        )
+      } else {
+        expect(set.overview, slug).toBeUndefined()
+        expect(INDYCAR_OVERVIEW_MOBILE_SRC[slug]).toBeUndefined()
+      }
+    }
+  })
+
+  it("uses the cleared caption, alt text and credit for each photograph", () => {
+    for (const [slug, , , overview] of venues) {
+      const photos = [
+        INDYCAR_VENUE_PHOTOS[slug]!.hero!,
+        ...(overview ? [INDYCAR_VENUE_PHOTOS[slug]!.overview!] : [])
+      ]
+      const [caption, alt, overviewCaption, overviewAlt] = copy[slug]
+      expect(photos[0].caption).toBe(caption)
+      expect(photos[0].alt).toBe(alt)
+      expect(INDYCAR_VENUE_PHOTOS[slug]!["hero-mobile"]?.caption).toBe(caption)
+      expect(INDYCAR_VENUE_PHOTOS[slug]!["hero-mobile"]?.alt).toBe(alt)
+      if (overview) {
+        expect(photos[1].caption).toBe(overviewCaption)
+        expect(photos[1].alt).toBe(overviewAlt)
+      }
+      expect(photos.map(indyCarPhotoCreditLine)).toEqual(credits[slug])
+      for (const photo of photos) {
+        expect(photo.commonsUrl, slug).toMatch(
+          /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/
+        )
+        expect(photo.licenceUrl, slug).toMatch(
+          /^https:\/\/creativecommons\.org\/licenses\/by(-sa)?\/[\d.]+\/?$/
+        )
+      }
+    }
+  })
+
+  it("shows the year in the caption of every photograph from 2021 or earlier", () => {
+    const older: Record<string, string[]> = {
+      "kansas-speedway": ["2010", "2021"],
+      "world-wide-technology-raceway-gateway": ["2021", "2014"],
+      "portland-international-raceway": ["2009"],
+      "weathertech-raceway-laguna-seca": ["2014", "2014"]
+    }
+    for (const [slug, years] of Object.entries(older)) {
+      const photos = [
+        INDYCAR_VENUE_PHOTOS[slug]!.hero!,
+        INDYCAR_VENUE_PHOTOS[slug]!.overview!
+      ].filter(Boolean)
+      expect(photos, slug).toHaveLength(years.length)
+      photos.forEach((photo, index) =>
+        expect(photo.caption, `${slug} ${index}`).toContain(years[index])
+      )
+    }
+  })
+
+  it("hosts every file here and lists each photograph with its race page and circuit block", () => {
+    for (const [slug, , races, overview] of venues) {
+      const set = INDYCAR_VENUE_PHOTOS[slug]!
+      const files = [
+        set.hero!.src,
+        ...(set.hero!.srcSet?.split(", ").map(item => item.split(" ")[0]) ??
+          []),
+        set["hero-mobile"]!.src,
+        ...(set.overview
+          ? [
+              set.overview.src,
+              ...(set.overview.srcSet
+                ?.split(", ")
+                .map(item => item.split(" ")[0]) ?? [])
+            ]
+          : []),
+        ...(INDYCAR_OVERVIEW_MOBILE_SRC[slug]
+          ? [INDYCAR_OVERVIEW_MOBILE_SRC[slug]]
+          : [])
+      ]
+      for (const file of files) expect(publicFile(file), file).toBe(true)
+      const listed = IMAGE_CREDIT_PHOTOS.filter(photo =>
+        [set.hero!.commonsUrl, set.overview?.commonsUrl]
+          .filter(Boolean)
+          .includes(photo.commonsUrl)
+      )
+      expect(listed, slug).toHaveLength(overview ? 2 : 1)
+      for (const photo of listed) {
+        const hrefs = photo.usedOn.map(use => use.href)
+        expect(hrefs, slug).toContain(`/circuits/${slug}#indycar`)
+        for (const race of races) expect(hrefs, slug).toContain(race)
+        expect(
+          photo.usedOn.find(use => use.href === `/circuits/${slug}#indycar`)
+            ?.name
+        ).toBe(`IndyCar at ${getBuiltIndyCarVenue(slug)!.name}`)
+      }
+    }
+  })
+
+  it("shows the photographs and their credits on the race pages, and keeps the getting-there place", () => {
+    for (const [slug, , , overview] of venues) {
+      const venue = getBuiltIndyCarVenue(slug)!
+      const set = INDYCAR_VENUE_PHOTOS[slug]!
+      const html = page(venue)
+      const travel = html.slice(
+        html.indexOf('id="indycar-race-getting-there"'),
+        html.indexOf('id="indycar-race-weekend"')
+      )
+      expect(travel, slug).toContain('data-indycar-slot="photo"')
+      expect(travel, slug).not.toContain("data-indycar-photo=")
+      const sit = html.slice(
+        html.indexOf('id="indycar-race-where-to-sit"'),
+        html.indexOf('id="indycar-race-getting-there"')
+      )
+      if (overview) {
+        expect(sit, slug).toContain(`src="${set.overview!.src}"`)
+        expect(sit, slug).toContain(`srcSet="${set.overview!.srcSet}"`)
+        expect(sit, slug).toContain(
+          `srcSet="${INDYCAR_OVERVIEW_MOBILE_SRC[slug]}"`
+        )
+        expect(sit, slug).not.toContain('data-indycar-slot="photo"')
+        const text = plain(sit)
+        expect(text, slug).toContain(set.overview!.caption)
+        expect(text, slug).toContain(indyCarPhotoCreditLine(set.overview!))
+      } else {
+        expect(sit, slug).toContain('data-indycar-slot="photo"')
+      }
+      const credits = plain(html.slice(html.indexOf('data-indycar-credits=""')))
+      expect(credits, slug).toContain(indyCarPhotoCreditLine(set.hero!))
+      if (overview) {
+        expect(credits, slug).toContain(indyCarPhotoCreditLine(set.overview!))
+      }
+      const circuit = renderToStaticMarkup(
+        createElement(IndyCarCircuitBlock, { venue })
+      )
+      expect(circuit.match(/data-indycar-photo=/g)?.length ?? 0, slug).toBe(
+        overview ? 2 : 1
+      )
+    }
+  })
+
+  it("puts each hero and its phone crop on the race page hero, with its credit", () => {
+    /** The circuit as the stored race row names it. */
+    const stored: Record<string, string> = {
+      "world-wide-technology-raceway-gateway":
+        "World Wide Technology Raceway (Gateway)"
+    }
+    for (const [slug, hero] of venues) {
+      const venue = getBuiltIndyCarVenue(slug)!
+      const race = {
+        id: slug,
+        name: venue.eventName,
+        slug: "fixture",
+        date: "2027-06-13T16:00:00.000Z",
+        season: 2027,
+        round: 9,
+        country: "United States",
+        status: "upcoming",
+        series: { short_name: "IndyCar", slug: "indycar", name: "IndyCar" },
+        circuit: { name: stored[slug] ?? venue.name }
+      } as unknown as RaceWithDetails
+      const model = indyCarHeroModel(race)
+      expect(model?.photo?.src, slug).toBe(
+        `/images/race-cards/${hero}-hero-1800.webp`
+      )
+      expect(model?.mobilePhoto?.src, slug).toBe(
+        `/images/race-cards/${hero}-mobile.webp`
+      )
+      const html = renderToStaticMarkup(
+        createElement(RaceHero, {
+          race,
+          onTabChange: () => undefined,
+          ticketListings: "listed",
+          venue: model
+        })
+      )
+      expect(html, slug).toContain(`${hero}-hero-1800.webp`)
+      expect(html, slug).toContain(`${hero}-mobile.webp`)
+      expect(visible(html), slug).toContain(
+        INDYCAR_VENUE_PHOTOS[slug]!.hero!.caption
+      )
+      expect(html, slug).toContain("data-race-credit-top")
+      expect(html, slug).not.toContain("data-race-hero-fallback")
     }
   })
 })

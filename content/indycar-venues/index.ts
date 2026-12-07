@@ -1,10 +1,15 @@
 import { CIRCUIT_DE_BARCELONA_CATALUNYA } from "./circuit-de-barcelona-catalunya"
 import { INDIANAPOLIS_MOTOR_SPEEDWAY } from "./indianapolis-motor-speedway"
 import { INDIANAPOLIS_MOTOR_SPEEDWAY_ROAD_COURSE } from "./indianapolis-motor-speedway-road-course"
+import { KANSAS_SPEEDWAY } from "./kansas-speedway"
 import { MID_OHIO_SPORTS_CAR_COURSE } from "./mid-ohio-sports-car-course"
+import { MILWAUKEE_MILE } from "./milwaukee-mile"
+import { PORTLAND_INTERNATIONAL_RACEWAY } from "./portland-international-raceway"
 import { ROAD_AMERICA } from "./road-america"
 import { STREETS_OF_DETROIT } from "./streets-of-detroit"
 import { STREETS_OF_MARKHAM } from "./streets-of-markham"
+import { WEATHERTECH_RACEWAY_LAGUNA_SECA } from "./weathertech-raceway-laguna-seca"
+import { WORLD_WIDE_TECHNOLOGY_RACEWAY } from "./world-wide-technology-raceway-gateway"
 import type { IndyCarVenue } from "./types"
 
 export type * from "./types"
@@ -32,21 +37,18 @@ export const INDYCAR_VENUES: readonly IndyCarVenue[] = [
   pending("streets-of-arlington", "Streets of Arlington"),
   pending("barber-motorsports-park", "Barber Motorsports Park"),
   pending("streets-of-long-beach", "Streets of Long Beach"),
-  pending("kansas-speedway", "Kansas Speedway"),
+  KANSAS_SPEEDWAY,
   INDIANAPOLIS_MOTOR_SPEEDWAY_ROAD_COURSE,
   INDIANAPOLIS_MOTOR_SPEEDWAY,
   STREETS_OF_DETROIT,
-  pending(
-    "world-wide-technology-raceway-gateway",
-    "World Wide Technology Raceway"
-  ),
+  WORLD_WIDE_TECHNOLOGY_RACEWAY,
   ROAD_AMERICA,
   MID_OHIO_SPORTS_CAR_COURSE,
   CIRCUIT_DE_BARCELONA_CATALUNYA,
-  pending("portland-international-raceway", "Portland International Raceway"),
+  PORTLAND_INTERNATIONAL_RACEWAY,
   STREETS_OF_MARKHAM,
-  pending("milwaukee-mile", "Milwaukee Mile"),
-  pending("weathertech-raceway-laguna-seca", "WeatherTech Raceway Laguna Seca")
+  MILWAUKEE_MILE,
+  WEATHERTECH_RACEWAY_LAGUNA_SECA
 ]
 
 /** The registered venue for a circuit hub slug, built or not. */
