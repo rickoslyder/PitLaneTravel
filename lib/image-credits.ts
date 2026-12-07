@@ -18,6 +18,10 @@ import {
   INDYCAR_VENUE_PHOTOS,
   type IndyCarPhotoImage
 } from "@/data/indycar-venue-photos"
+import {
+  CHANG_GRANDSTAND_MAIN_STAND_PHOTO,
+  CHANG_GRANDSTAND_PAGE_PHOTO
+} from "@/content/chang-grandstands"
 import { slugify } from "@/lib/series"
 
 export type ImageCreditUse = {
@@ -232,12 +236,44 @@ function listPhotographs(): ImageCreditPhoto[] {
     })
   }
 
+  for (const photo of [
+    CHANG_GRANDSTAND_PAGE_PHOTO,
+    CHANG_GRANDSTAND_MAIN_STAND_PHOTO
+  ]) {
+    const key = photographFileKey(photo.sourceUrl)
+    const existing = byFile.get(key)
+    if (existing) {
+      if (
+        !existing.usedOn.some(item => item.href === CHANG_GRANDSTAND_USE.href)
+      ) {
+        existing.usedOn = [...existing.usedOn, CHANG_GRANDSTAND_USE]
+      }
+      continue
+    }
+    order.push(key)
+    byFile.set(key, {
+      src: photo.src,
+      alt: photo.alt,
+      author: photo.author,
+      licence: photo.licence,
+      licenceUrl: photo.licenceUrl,
+      commonsUrl: photo.sourceUrl,
+      ...(photo.sourceName ? { sourceName: photo.sourceName } : {}),
+      usedOn: [CHANG_GRANDSTAND_USE]
+    })
+  }
+
   return order.map(key => byFile.get(key)!)
 }
 
 const INDY_500_FIRST_TIMER_USE: ImageCreditUse = {
   href: "/guides/indianapolis-500-2027-first-timer-guide",
   name: "Indianapolis 500 2027 first-timer guide"
+}
+
+const CHANG_GRANDSTAND_USE: ImageCreditUse = {
+  href: "/circuits/chang-international-circuit/grandstands",
+  name: "Chang International Circuit grandstands"
 }
 
 /**

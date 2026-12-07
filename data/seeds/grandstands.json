@@ -3388,6 +3388,127 @@
         ],
         "description": "At the opposite end of the main straight from Tarzan, with a decent angle on cars firing out of the banked final corner onto the straight, but it is the one stand at Zandvoort with no big screen."
       }
+    ],
+    "Chang International Circuit": [
+      {
+        "name": "Main Grandstand",
+        "slug": "main-grandstand",
+        "covered": true,
+        "hasBigScreen": true,
+        "bestFor": "The start, the grid and the podium",
+        "viewsOf": [
+          "Start/finish line",
+          "Main straight",
+          "The grid",
+          "Podium"
+        ],
+        "pros": [
+          "Sits in front of the start/finish line and the main straight",
+          "Views of grid preparations, the race start and the podium ceremony",
+          "Partly covered, with a television screen in view"
+        ],
+        "cons": [
+          "Open seating: you choose any available seat when you arrive, so seats are not reserved"
+        ],
+        "description": "The Main Grandstand sits in front of the start/finish line and the main straight at Chang International Circuit. Official MotoGP ticket and package pages say you are placed to see grid preparations, the race start and the podium ceremony. Official listings describe it as partly covered, with seat-back seating and a television screen in view. Open seating applies.",
+        "imageUrl": "/images/circuits/chang-international-circuit/grandstands/chang-circuit-start-finish-straight-2018.webp"
+      },
+      {
+        "name": "Side Grandstands",
+        "slug": "side-grandstands",
+        "covered": true,
+        "hasBigScreen": true,
+        "bestFor": "Cornering along the first straight and Turn 3",
+        "viewsOf": [
+          "The straight between Turn 1 and Turn 2",
+          "After Turn 3",
+          "The run to the final corner"
+        ],
+        "pros": [
+          "One ticket covers official side-grandstand sections around the lap",
+          "Partly covered, with a television screen in view"
+        ],
+        "cons": [
+          "Open seating: you choose any available seat when you arrive",
+          "The ticket covers more than one section, so the view depends on which official side stand you sit in"
+        ],
+        "description": "Official Thai GP notes say Side Grandstand tickets admit you to designated sections along the straight between Turn 1 and Turn 2, after Turn 3, and on the run to the final corner. Official 2027 MotoGP package notes place Sidestand B at the end of the first straight, with views of Turn 3. Official listings describe these stands as partly covered, with seat-back seating and a television screen in view. Open seating applies."
+      },
+      {
+        "name": "Yamaha Grandstand",
+        "slug": "yamaha-grandstand",
+        "covered": true,
+        "hasBigScreen": true,
+        "bestFor": "The technical section between Turn 9 and Turn 10",
+        "viewsOf": [
+          "Turn 9",
+          "Turn 10"
+        ],
+        "pros": [
+          "Looks onto the section between Turn 9 and Turn 10",
+          "Partly covered, with a television screen in view"
+        ],
+        "cons": [
+          "Open seating: you choose any available seat when you arrive"
+        ],
+        "description": "The Yamaha Grandstand sits between Turn 9 and Turn 10. Official MotoGP ticket notes say it looks onto riders navigating those corners. Official listings describe it as partly covered, with a television screen in view. Open seating applies."
+      },
+      {
+        "name": "Chantra Grandstand",
+        "slug": "chantra-grandstand",
+        "covered": true,
+        "hasBigScreen": true,
+        "bestFor": "The straight into the final corner",
+        "viewsOf": [
+          "The straight into the final corner"
+        ],
+        "pros": [
+          "Near the final corner, looking at the straight that leads into the turn",
+          "Partly covered, with a television screen in view"
+        ],
+        "cons": [
+          "Open seating: you choose any available seat when you arrive"
+        ],
+        "description": "The Chantra Grandstand sits near the final corner of the circuit and, on the official Thai GP grandstand map, looks at the straight that leads into that turn. Official listings describe it as partly covered, with a television screen in view. Open seating applies."
+      },
+      {
+        "name": "Marquez Grandstand",
+        "slug": "marquez-grandstand",
+        "covered": true,
+        "hasBigScreen": true,
+        "bestFor": "Braking into Turn 12",
+        "viewsOf": [
+          "Turn 11",
+          "Turn 12"
+        ],
+        "pros": [
+          "Sits between Turn 11 and Turn 12, looking at braking into Turn 12",
+          "Partly covered, with a television screen in view"
+        ],
+        "cons": [
+          "Open seating: you choose any available seat when you arrive"
+        ],
+        "description": "Official MotoGP ticket notes place the Marquez Grandstand between Turn 11 and Turn 12, looking at riders braking into Turn 12. The official Thai GP map also groups it near the final corner, looking at the straight that leads into the turn. Official listings describe it as partly covered, with a television screen in view. Open seating applies."
+      },
+      {
+        "name": "Quartararo Grandstand",
+        "slug": "quartararo-grandstand",
+        "covered": true,
+        "hasBigScreen": true,
+        "bestFor": "The final corner and the main straight into Turn 1",
+        "viewsOf": [
+          "The final corner",
+          "The main straight into Turn 1"
+        ],
+        "pros": [
+          "Looks at the final corner and the main straight leading into Turn 1",
+          "Partly covered, with a large television screen in view"
+        ],
+        "cons": [
+          "Open seating: you choose any available seat when you arrive"
+        ],
+        "description": "Official 2027 MotoGP package notes place the Quartararo Grandstand near the final corner, with views of that turn and of the main straight leading into Turn 1. Official MotoGP ticket notes also describe riders heading toward the final turn, a covered roof, and a large television screen. Official listings describe it as partly covered. Open seating applies."
+      }
     ]
   }
 }
