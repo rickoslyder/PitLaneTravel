@@ -3,7 +3,7 @@
  *
  * Race-card photos come first. Circuit-hub heroes follow, except when the
  * same file is already credited on a race card: that row gains a circuit link
- * instead of a second copy.
+ * instead of a second copy. Photos placed inside a guide close the list.
  */
 
 import {
@@ -11,6 +11,7 @@ import {
   circuitPhotoSrc,
   type CircuitPhoto
 } from "@/data/circuit-photos"
+import { INDY_500_FIRST_TIMER_PHOTOS } from "@/data/guides/indycar-guide-photos"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
 import { slugify } from "@/lib/series"
 
@@ -165,6 +166,25 @@ function listPhotographs(): ImageCreditPhoto[] {
       commonsUrl: photo.sourcePageUrl,
       ...pexelsSource(photo.sourcePageUrl),
       usedOn: [use]
+    })
+  }
+
+  for (const photo of Object.values(INDY_500_FIRST_TIMER_PHOTOS)) {
+    const key = photographFileKey(photo.commonsUrl)
+    order.push(key)
+    byFile.set(key, {
+      src: photo.src,
+      alt: photo.alt,
+      author: photo.author,
+      licence: photo.licence,
+      licenceUrl: photo.licenceUrl,
+      commonsUrl: photo.commonsUrl,
+      usedOn: [
+        {
+          href: "/guides/indianapolis-500-2027-first-timer-guide",
+          name: "Indianapolis 500 2027 first-timer guide"
+        }
+      ]
     })
   }
 

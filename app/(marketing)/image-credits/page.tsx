@@ -18,7 +18,7 @@ export default function ImageCreditsPage() {
       <PageIntro
         className="py-0"
         title="Photograph credits"
-        lede="These photographs appear on race cards and circuit hubs. Each credit names the photographer and the licence, and links to the licence and the file page."
+        lede="These photographs appear on race cards and circuit hubs, and in guides. Each credit names the photographer and the licence, and links to the licence and the file page."
       />
       <ul className="mt-10 space-y-10">
         {IMAGE_CREDIT_PHOTOS.map(photo => (

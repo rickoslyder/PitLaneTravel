@@ -23,7 +23,7 @@ export const indycar2027TicketOnSaleFaq = {
       name: "Why is the price blank for some races?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Barber, Kansas and Gateway are on sale, but the organiser's own pages don't print a price. We only list prices we can read on the official pages."
+        text: "Barber and Kansas are on sale, but the organiser's own pages don't print a price. We only list prices we can read on the official pages, or on the official ticket seller those pages link to."
       }
     },
     {

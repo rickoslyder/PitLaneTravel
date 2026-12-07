@@ -389,12 +389,12 @@ describe("IndyCar 2027 guides", () => {
     }
   })
 
-  it("wraps every table in the shared scroll region named for the guide", async () => {
+  it("wraps every table in the shared scroll box named for the guide", async () => {
     const firstTimer = await renderGuide(
       "indianapolis-500-2027-first-timer-guide"
     )
     expect(firstTimer).toContain(
-      'aria-label="Indy 500 2027 for first-timers: At a glance"'
+      'aria-label="Indy 500 2027 for first-timers: May calendar"'
     )
     expect(firstTimer).toContain(
       'aria-label="Indy 500 2027 for first-timers: Pick your day"'
@@ -404,8 +404,7 @@ describe("IndyCar 2027 guides", () => {
       'aria-label="IndyCar 2027 ticket on-sale dates: All 18 races"'
     )
     expect(tracker).toContain("guide-tracker-scroll")
-    expect(tracker).toContain('data-label="Lowest race-day price"')
-    expect(tracker).toContain('role="table"')
+    expect(firstTimer).toContain('data-label="General admission"')
   })
 
   it("shows the Indianapolis 500 fan reports as labelled, attributed cards", async () => {

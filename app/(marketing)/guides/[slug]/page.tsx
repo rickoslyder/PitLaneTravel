@@ -1,7 +1,8 @@
 import { F1TicketSaleTable } from "@/components/guides/f1-ticket-sale-table"
-import { GuideFanReports } from "@/components/guides/guide-fan-reports"
 import { GuideMarkdown } from "@/components/guides/guide-markdown"
 import { GuideWithFigures } from "@/components/guides/guide-with-figures"
+import { IndycarFirstTimerGuide } from "@/components/guides/indycar-first-timer"
+import { IndycarOnSaleTracker } from "@/components/guides/indycar-tracker"
 import { YasMarinaLocator } from "@/components/maps/yas-marina-locator"
 import { PlanByFanType } from "@/components/guides/plan-by-fan-type"
 import { motogpWecFormulaETicketSaleFaq } from "@/data/guides/2027-ticket-on-sale-dates-motogp-wec-formula-e-faq"
@@ -14,7 +15,6 @@ import { f1HospitalityVsGrandstand2027Faq } from "@/data/guides/f1-hospitality-v
 import { f1RaceTripCost2027Faq } from "@/data/guides/f1-race-trip-cost-2027-faq"
 import { f1TicketsAfterYouBuyFaq } from "@/data/guides/f1-tickets-after-you-buy-refunds-transfers-resale-faq"
 import { f1WhichDayToGoFaq } from "@/data/guides/f1-which-day-to-go-faq"
-import { INDY_500_FIRST_TIMER_FAN_REPORTS } from "@/data/guides/indianapolis-500-2027-first-timer-guide-fan-reports"
 import { indianapolis5002027FirstTimerFaq } from "@/data/guides/indianapolis-500-2027-first-timer-guide-faq"
 import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on-sale-dates-faq"
 import { motogp2027FirstTimerFaq } from "@/data/guides/motogp-2027-first-timer-guide-faq"
@@ -56,7 +56,6 @@ const TICKET_SALE_TABLE = "{{f1-2027-ticket-sales}}"
 const ABU_DHABI_GUIDE = "abu-dhabi-grand-prix-travel-guide"
 const INDY_500_FIRST_TIMER_GUIDE = "indianapolis-500-2027-first-timer-guide"
 const INDYCAR_ON_SALE_GUIDE = "indycar-2027-ticket-on-sale-dates"
-const FAN_REPORTS_SLOT = "{{indy-500-fan-reports}}"
 const STAY_HEADING =
   "## Where to stay: Yas Island vs downtown Abu Dhabi vs Dubai"
 const STAY_INTRO =
@@ -118,6 +117,13 @@ function faqJsonLdForNewGuide(slug: string) {
   return null
 }
 
+/** Guides with their own layout, drawn from the same guide file. */
+function guideTemplate(slug: string) {
+  if (slug === INDY_500_FIRST_TIMER_GUIDE) return IndycarFirstTimerGuide
+  if (slug === INDYCAR_ON_SALE_GUIDE) return IndycarOnSaleTracker
+  return null
+}
+
 function bodyWithoutHeadline(body: string, headline: string): string {
   const prefix = `# ${headline}`
   if (!body.startsWith(prefix)) return body
@@ -145,12 +151,6 @@ function scrollLabelFor(slug: string): string | undefined {
   }
   if (slug === "motogp-2027-first-timer-guide") {
     return "MotoGP 2027 for first-timers"
-  }
-  if (slug === INDY_500_FIRST_TIMER_GUIDE) {
-    return "Indy 500 2027 for first-timers"
-  }
-  if (slug === INDYCAR_ON_SALE_GUIDE) {
-    return "IndyCar 2027 ticket on-sale dates"
   }
   return undefined
 }
@@ -206,30 +206,14 @@ function renderGuideChunk(
       </>
     )
   }
-  if (
-    slug === INDY_500_FIRST_TIMER_GUIDE &&
-    source.includes(FAN_REPORTS_SLOT)
-  ) {
-    const [before, after] = source.split(FAN_REPORTS_SLOT)
-    return (
-      <>
-        <GuideMarkdown source={before} scrollLabel={scrollLabel} />
-        <GuideFanReports block={INDY_500_FIRST_TIMER_FAN_REPORTS} />
-        {after ? renderGuideChunk(after, slug, sectionTitle, pageLabel) : null}
-      </>
-    )
-  }
   return (
     <GuideMarkdown
       source={source}
       fitWideTables={
         slug === "2027-ticket-on-sale-dates-motogp-wec-formula-e" ||
-        slug === "wec-2027-launch-week" ||
-        slug === INDYCAR_ON_SALE_GUIDE
+        slug === "wec-2027-launch-week"
       }
-      scrollWideTables={
-        slug === "wec-2027-launch-week" || slug === INDYCAR_ON_SALE_GUIDE
-      }
+      scrollWideTables={slug === "wec-2027-launch-week"}
       scrollLabel={scrollLabel}
       sectionTitle={sectionTitle}
     />
@@ -315,8 +299,11 @@ export default async function GuidePage({ params }: GuidePageProps) {
   if (!guide) notFound()
 
   const faqJsonLd = faqJsonLdForNewGuide(guide.slug)
+  const Template = guideTemplate(guide.slug)
   const article = (
-    <article className="max-w-reading px-gutter mx-auto w-full py-12 sm:py-16">
+    <article
+      className={`${Template ? "max-w-page" : "max-w-reading"} px-gutter mx-auto w-full py-12 sm:py-16`}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -366,35 +353,41 @@ export default async function GuidePage({ params }: GuidePageProps) {
         </BreadcrumbList>
       </Breadcrumb>
 
-      <h1 className="text-h1 text-foreground mt-6 font-bold">
-        {guide.headline}
-      </h1>
-      <p className="text-muted-foreground mt-3 text-sm">
-        <time dateTime={guide.publishedAt}>
-          {formatGuideDate(guide.publishedAt)}
-        </time>
-        {guide.updatedAt !== guide.publishedAt && (
-          <>
+      {Template ? (
+        <Template guide={guide} />
+      ) : (
+        <>
+          <h1 className="text-h1 text-foreground mt-6 font-bold">
+            {guide.headline}
+          </h1>
+          <p className="text-muted-foreground mt-3 text-sm">
+            <time dateTime={guide.publishedAt}>
+              {formatGuideDate(guide.publishedAt)}
+            </time>
+            {guide.updatedAt !== guide.publishedAt && (
+              <>
+                <span aria-hidden="true"> · </span>
+                <span>
+                  Updated{" "}
+                  <time dateTime={guide.updatedAt}>
+                    {formatGuideDate(guide.updatedAt)}
+                  </time>
+                </span>
+              </>
+            )}
             <span aria-hidden="true"> · </span>
-            <span>
-              Updated{" "}
-              <time dateTime={guide.updatedAt}>
-                {formatGuideDate(guide.updatedAt)}
-              </time>
-            </span>
-          </>
-        )}
-        <span aria-hidden="true"> · </span>
-        <span>{guide.readingMinutes} min read</span>
-      </p>
+            <span>{guide.readingMinutes} min read</span>
+          </p>
 
-      <div className="mt-8">
-        <GuideBody
-          body={guide.body}
-          headline={guide.headline}
-          slug={guide.slug}
-        />
-      </div>
+          <div className="mt-8">
+            <GuideBody
+              body={guide.body}
+              headline={guide.headline}
+              slug={guide.slug}
+            />
+          </div>
+        </>
+      )}
 
       <PlanByFanType hubSlug={guide.slug} />
 

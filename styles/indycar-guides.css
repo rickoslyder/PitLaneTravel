@@ -1,0 +1,1123 @@
+/* The IndyCar guide templates. Everything is scoped to .icg. */
+
+.icg {
+  --icg-fg: hsl(var(--foreground));
+  --icg-bg: hsl(var(--background));
+  --icg-card: hsl(var(--card));
+  --icg-muted: hsl(var(--muted));
+  --icg-mfg: hsl(var(--muted-foreground));
+  --icg-border: hsl(var(--border));
+  --icg-copper: #8b5a2e;
+  --icg-copper-fg: #ffffff;
+  --icg-copper-300: #d9a273;
+  --icg-tint: #fbf4ec;
+  --icg-halo: #f5e9dc;
+  /* Status colours: brand tokens in light mode. */
+  --icg-success: hsl(var(--success));
+  --icg-success-bg: #e6f1ea;
+  --icg-warning: hsl(var(--warning));
+  --icg-warning-bg: #fbf0e2;
+  --icg-info: hsl(var(--info));
+  --icg-info-bg: #e5eef5;
+  --icg-danger: #b81e1e;
+  --icg-danger-bg: #fbe9e9;
+  --icg-map-bg: #f6f2eb;
+  --icg-map-road: #d8cfc2;
+  --icg-map-motor: #8e8476;
+  --icg-map-water: #bfcbd0;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.dark .icg {
+  --icg-copper: #d9a273;
+  --icg-copper-fg: #1c1916;
+  --icg-tint: #241e18;
+  --icg-halo: #2e251c;
+  --icg-success: #8fd3a6;
+  --icg-success-bg: #1c1916;
+  --icg-warning: #edb66f;
+  --icg-warning-bg: #1c1916;
+  --icg-info: #9cc8ea;
+  --icg-info-bg: #1c1916;
+  --icg-danger: #f3a0a0;
+  --icg-danger-bg: #1c1916;
+  --icg-map-bg: #1a1714;
+  --icg-map-road: #3a342e;
+  --icg-map-motor: #8a8075;
+  --icg-map-water: #3c4a50;
+}
+
+.icg * {
+  min-width: 0;
+}
+.icg ul,
+.icg ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.icg .prose ul {
+  list-style: disc;
+  padding-inline-start: 1.25rem;
+}
+.icg .prose > :first-child {
+  margin-top: 0;
+}
+.icg .prose > :last-child {
+  margin-bottom: 0;
+}
+.icg a {
+  text-underline-offset: 3px;
+}
+.icg-brand {
+  color: var(--icg-copper);
+}
+.icg-yes {
+  color: var(--icg-success);
+}
+.icg-no {
+  color: var(--icg-danger);
+}
+/* Links that stand alone get a full-height target. */
+.icg-textlink,
+.icg .icg-racecard li > a:only-child {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.icg-textlink {
+  color: var(--icg-copper);
+  text-decoration: underline;
+}
+
+/* Layout */
+.icg-section {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  padding-top: var(--space-section);
+  scroll-margin-top: calc(var(--site-header-height) + 4.5rem);
+}
+.icg-part,
+.icg-stackcol {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+.icg-part {
+  padding-top: 0.5rem;
+}
+.icg-part h3 {
+  scroll-margin-top: calc(var(--site-header-height) + 4.5rem);
+}
+.icg-sectionhead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+.icg-grid,
+.icg-split {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+}
+.icg-card,
+.icg-tile,
+.icg-frame,
+.icg-photo,
+.icg-mapcard {
+  border: 1px solid var(--icg-border);
+  border-radius: 0.5rem;
+  background: var(--icg-card);
+}
+.icg-card {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  padding: 1rem;
+}
+.icg-card-warn {
+  border-color: var(--icg-warning);
+}
+.icg-cardtitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.625rem;
+  font-weight: 600;
+}
+.icg-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--icg-mfg);
+}
+.icg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--icg-border);
+  border-radius: 0.375rem;
+  background: var(--icg-card);
+  color: var(--icg-fg);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.icg-btn-primary {
+  border-color: transparent;
+  background: var(--icg-copper);
+  color: var(--icg-copper-fg);
+}
+
+/* Hero without a photo (copper tile and layout glyph) */
+.icg-hero {
+  position: relative;
+  overflow: hidden;
+  margin-top: 1rem;
+  border: 1px dashed var(--icg-copper-300);
+  border-radius: 0.5rem;
+  background: var(--icg-tint);
+}
+.icg-hero-art {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: min(60%, 24rem);
+  color: var(--icg-copper);
+  opacity: 0.18;
+}
+.icg-hero-inner {
+  position: relative;
+  padding: 6rem 1rem 1.25rem;
+}
+.icg-lead {
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+  max-width: 68ch;
+}
+.icg-chips,
+.icg-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.875rem;
+}
+.icg-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.25rem 0.625rem;
+  border: 1px solid var(--icg-border);
+  border-radius: 999px;
+  background: var(--icg-card);
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+/* Four-step nav */
+.icg-stepnav {
+  position: sticky;
+  top: var(--site-header-height);
+  z-index: 30;
+  margin-top: 1rem;
+  border-bottom: 1px solid var(--icg-border);
+  background: var(--icg-bg);
+}
+.icg .icg-stepnav ol {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.375rem 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.icg-stepnav li {
+  flex: none;
+}
+.icg-stepnav a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 0.875rem 0 0.375rem;
+  border-radius: 999px;
+  color: var(--icg-fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* Selected states are ink, not copper. */
+.icg-stepnav a[aria-current] {
+  background: var(--icg-fg);
+  color: var(--icg-bg);
+}
+.icg-snum,
+.icg-pin,
+.icg-bignum,
+.icg-roundicon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.icg-snum {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 1px solid var(--icg-border);
+  background: var(--icg-card);
+  color: var(--icg-fg);
+}
+.icg-pin {
+  width: 1.625rem;
+  height: 1.625rem;
+  background: var(--icg-copper);
+  color: var(--icg-copper-fg);
+  font-size: 0.875rem;
+}
+.icg-bignum {
+  width: 3.5rem;
+  height: 3.5rem;
+  background: var(--icg-copper);
+  color: var(--icg-copper-fg);
+  font-size: 1.5rem;
+}
+.icg-roundicon {
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--icg-halo);
+}
+.icg-stephead {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* At a glance */
+.icg-tiles {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.icg-tile {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  padding: 1rem;
+}
+.icg-tile dd {
+  margin: 0;
+  font-weight: 600;
+}
+.icg-tile-warn {
+  border-color: var(--icg-warning);
+}
+
+/* Pending and placeholder states */
+.icg-pending {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px dashed var(--icg-border);
+  border-radius: 0.5rem;
+  background: var(--icg-muted);
+}
+.icg-pending-icon {
+  flex: none;
+  color: var(--icg-warning);
+}
+.icg-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 1rem;
+  border: 1px dashed var(--icg-copper-300);
+  border-radius: 0.5rem;
+  background: var(--icg-tint);
+  text-align: center;
+}
+
+/* Photos */
+.icg-photo {
+  margin: 0;
+  overflow: hidden;
+}
+.icg-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+.icg-photo figcaption {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.625rem 0.75rem;
+}
+.icg-photo-small {
+  max-width: 24rem;
+}
+.icg .attribution a {
+  text-decoration: underline;
+}
+.icg-credits {
+  display: grid;
+  gap: 0.25rem;
+}
+
+/* Lists with icons */
+.icg-iconlist {
+  display: grid;
+  gap: 0.375rem;
+}
+.icg-iconlist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+.icg-iconlist svg {
+  margin-top: 0.3rem;
+}
+
+/* Buying timeline: a column on phones, a dated line from 768px */
+.icg-timeline-line {
+  display: none;
+}
+.icg .icg-timeline ol {
+  display: grid;
+  gap: 0.75rem;
+  margin-left: 0.375rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--icg-border);
+}
+.icg-timeline li {
+  position: relative;
+  display: grid;
+}
+.icg-dot {
+  position: absolute;
+  top: 0.3rem;
+  left: -1.55rem;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--icg-copper);
+  border-radius: 999px;
+  background: var(--icg-card);
+}
+.icg-today {
+  position: absolute;
+  top: -6px;
+  width: 2px;
+  height: 16px;
+  background: var(--icg-fg);
+}
+
+/* Tables stack below 768px rather than scroll sideways. */
+.icg table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+}
+.icg-table th,
+.icg-table td {
+  padding: 0.75rem;
+  border-bottom: 1px solid var(--icg-border);
+  text-align: left;
+  vertical-align: top;
+}
+.icg-table thead th {
+  background: var(--icg-muted);
+  color: var(--icg-mfg);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.icg-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+@media (max-width: 767px) {
+  .icg-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .icg .icg-stack,
+  .icg-stack tbody,
+  .icg-stack tr,
+  .icg-stack tbody th,
+  .icg-stack td {
+    display: block;
+    width: 100%;
+  }
+  .icg-stack tr {
+    padding: 0.75rem;
+    border-bottom: 1px solid var(--icg-border);
+  }
+  .icg-stack tr:last-child {
+    border-bottom: 0;
+  }
+  .icg-stack tbody th,
+  .icg-stack td {
+    padding: 0.125rem 0;
+    border: 0;
+  }
+  .icg-stack td::before {
+    content: attr(data-label) ": ";
+    color: var(--icg-mfg);
+    font-size: 0.8125rem;
+  }
+}
+
+/* May calendar */
+.icg .icg-calendar {
+  table-layout: fixed;
+}
+.icg-calendar th {
+  padding: 0.5rem 0.125rem;
+  background: var(--icg-muted);
+  font-size: 0.75rem;
+}
+.icg-calendar abbr {
+  text-decoration: none;
+}
+.icg-calendar td {
+  position: relative;
+  height: 3.25rem;
+  padding: 0.25rem;
+  border: 1px solid var(--icg-border);
+  vertical-align: top;
+  font-size: 0.75rem;
+  line-height: 1rem;
+}
+.icg-day,
+.icg-code,
+.icg-eventname {
+  display: block;
+}
+.icg-day {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.icg-code {
+  font-weight: 700;
+}
+.icg-eventname {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.icg [data-event="practice"],
+.icg [data-event="victory"] {
+  background: var(--icg-tint);
+}
+.icg [data-event="qualifying"] {
+  background: var(--icg-halo);
+}
+.icg [data-event="carb"],
+.icg [data-event="legends"] {
+  background: hsl(var(--secondary));
+}
+.icg [data-event="grand-prix"] {
+  background: var(--icg-muted)
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 6px,
+      var(--icg-border) 6px 7px
+    );
+}
+.icg [data-event="race"] {
+  background: var(--icg-copper);
+  color: var(--icg-copper-fg);
+}
+.icg .icg-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+}
+.icg-key li {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.icg-swatch {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.375rem;
+  height: 1.25rem;
+  padding: 0 0.25rem;
+  border: 1px solid var(--icg-border);
+  border-radius: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+}
+
+/* Race-day timeline */
+.icg .icg-vtl {
+  display: grid;
+  gap: 0.875rem;
+  padding-left: 0.875rem;
+  border-left: 3px solid var(--icg-copper-300);
+}
+.icg-vtl li {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  gap: 0.625rem;
+}
+.icg-time {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.icg-year {
+  display: block;
+  color: var(--icg-mfg);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Weather */
+.icg-weather {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+.icg-weather p {
+  display: grid;
+  margin: 0;
+}
+.icg-figure {
+  font-size: 1.375rem;
+  line-height: 1.75rem;
+  font-weight: 700;
+}
+
+/* Exit bars */
+.icg-exit {
+  display: grid;
+  gap: 0.625rem;
+}
+.icg-exit-row {
+  display: grid;
+  gap: 0.25rem;
+}
+.icg-exit-track {
+  display: flex;
+  justify-content: flex-end;
+  border: 1px solid var(--icg-border);
+  border-radius: 0.375rem;
+  background: var(--icg-muted);
+}
+.icg-exit-bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--icg-copper);
+  color: var(--icg-copper-fg);
+  font-size: 0.8125rem;
+  line-height: 1.1rem;
+  font-weight: 600;
+}
+.icg-exit-bar-late {
+  width: 70%;
+  background: var(--icg-fg);
+  color: var(--icg-bg);
+}
+.icg-exit-axis {
+  display: flex;
+  justify-content: space-between;
+  color: var(--icg-mfg);
+  font-size: 0.75rem;
+}
+
+/* Checklist: the whole 44px row is the tap target. */
+.icg .icg-check {
+  display: grid;
+  gap: 0.25rem;
+}
+.icg-check label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.625rem 0;
+  cursor: pointer;
+}
+.icg-check input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  accent-color: var(--icg-copper);
+}
+
+/* Maps */
+.icg-map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.icg-mapcard {
+  margin: 0;
+  overflow: hidden;
+}
+.icg-mapcard figcaption {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-top: 1px solid var(--icg-border);
+}
+.icg .icg-legend {
+  display: grid;
+  gap: 0.75rem;
+}
+.icg-legend li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+.icg-legend p {
+  margin: 0;
+}
+.icg-only-wide {
+  display: none;
+}
+.icg-map-svg .m-bg {
+  fill: var(--icg-map-bg);
+}
+.icg-map-svg :is(.m-road, .m-motor, .m-water, .m-track) {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icg-map-svg .m-road {
+  stroke: var(--icg-map-road);
+  stroke-width: 1.3;
+}
+.icg-map-svg .m-motor {
+  stroke: var(--icg-map-motor);
+  stroke-width: 3;
+}
+.icg-map-svg .m-water {
+  stroke: var(--icg-map-water);
+  stroke-width: 4;
+}
+.icg-map-svg .m-track {
+  stroke: var(--icg-copper);
+  stroke-width: 6;
+}
+.icg-map-svg .m-runway {
+  fill: none;
+  stroke: var(--icg-fg);
+  stroke-width: 5;
+}
+.icg-map-svg .m-pin circle {
+  fill: var(--icg-copper);
+  stroke: var(--icg-card);
+  stroke-width: 2.5;
+}
+.icg-map-svg .m-pin text {
+  fill: var(--icg-copper-fg);
+}
+.icg-map-svg :is(.m-ink, .m-ink-fill) {
+  fill: var(--icg-fg);
+}
+.icg-map-svg .m-muted {
+  fill: var(--icg-mfg);
+}
+.icg-map-svg .m-halo {
+  fill: none;
+  stroke: var(--icg-map-bg);
+  stroke-width: 5;
+  stroke-linejoin: round;
+}
+.icg-map-svg .m-scale-line {
+  stroke: var(--icg-fg);
+  stroke-width: 2;
+}
+.icg-map-svg [class^="icg-cooler"] {
+  stroke: var(--icg-fg);
+  stroke-width: 2.5;
+}
+.icg-map-svg .icg-cooler-front {
+  fill: var(--icg-halo);
+}
+.icg-map-svg .icg-cooler-top {
+  fill: var(--icg-card);
+}
+.icg-map-svg .icg-cooler-side {
+  fill: var(--icg-copper-300);
+}
+
+/* Status chips: icon and word */
+.icg-status {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 0.375rem;
+  padding: 0.1875rem 0.625rem 0.1875rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.icg-status[data-status="on_sale"] {
+  color: var(--icg-success);
+  background: var(--icg-success-bg);
+}
+.icg-status[data-status="renewals_or_presale_only"] {
+  color: var(--icg-info);
+  background: var(--icg-info-bg);
+}
+.icg-status:is([data-status="coming_soon"], [data-status="not_on_sale_yet"]) {
+  color: var(--icg-warning);
+  background: var(--icg-warning-bg);
+}
+.icg-status[data-status="sold_out"] {
+  color: var(--icg-danger);
+  background: var(--icg-danger-bg);
+}
+.icg-status-mini {
+  gap: 0;
+  padding: 0.25rem;
+}
+
+/* Tracker */
+.icg-trackerhead {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 1.25rem;
+}
+.icg-sumbar {
+  display: flex;
+  height: 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--icg-border);
+  border-radius: 999px;
+}
+.icg-sumbar [data-status="on_sale"] {
+  background: var(--icg-success);
+}
+.icg-sumbar [data-status="renewals_or_presale_only"] {
+  background: var(--icg-info);
+}
+.icg-sumbar :is([data-status="coming_soon"], [data-status="not_on_sale_yet"]) {
+  background: var(--icg-warning)
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 4px,
+      rgb(255 255 255 / 0.35) 4px 6px
+    );
+}
+.icg-sumbar [data-status="sold_out"] {
+  background: var(--icg-danger);
+}
+.icg .icg-sumlist {
+  display: grid;
+  gap: 0.5rem;
+}
+.icg-sumlist li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.icg-season {
+  position: relative;
+  /* Room for the first and last markers inside the card. */
+  margin: 0 0.75rem;
+}
+.icg-months {
+  position: relative;
+  height: 1.25rem;
+  border-bottom: 1px solid var(--icg-border);
+  color: var(--icg-mfg);
+  font-size: 0.75rem;
+}
+.icg-months span {
+  position: absolute;
+}
+.icg .icg-markers {
+  position: relative;
+  height: 7rem;
+}
+.icg-markers li {
+  position: absolute;
+  top: calc(0.5rem + var(--row) * 2.125rem);
+  transform: translateX(-50%);
+}
+.icg .icg-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.icg-filter {
+  min-height: 44px;
+  padding: 0 0.875rem;
+  border: 1px solid var(--icg-border);
+  border-radius: 999px;
+  background: var(--icg-card);
+  color: var(--icg-fg);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+.icg-filter[aria-pressed="true"] {
+  border-color: var(--icg-fg);
+  background: var(--icg-fg);
+  color: var(--icg-bg);
+}
+.icg-sortbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 44px;
+  margin: -0.75rem 0;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  text-transform: inherit;
+  cursor: pointer;
+}
+.icg-sortlabel {
+  display: grid;
+  gap: 0.375rem;
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.icg-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.625rem;
+  border: 1px solid var(--icg-border);
+  border-radius: 0.375rem;
+  background: var(--icg-card);
+  color: var(--icg-fg);
+  font-weight: 400;
+}
+.icg .icg-cards {
+  display: grid;
+  gap: 0.625rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+.icg-cards .icg-card {
+  gap: 0.25rem;
+}
+.icg-cardtop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.icg-racelink,
+.icg-ticketlink,
+.icg-racetitle a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.icg-racelink {
+  color: var(--icg-fg);
+  font-weight: 600;
+  text-decoration: underline;
+}
+.icg-tracker .icg-venuelink {
+  font-weight: 400;
+}
+.icg-venuelink {
+  text-decoration: underline;
+}
+.icg-sub {
+  margin: 0;
+  color: var(--icg-mfg);
+  font-size: 0.8125rem;
+  line-height: 1.2rem;
+  font-weight: 400;
+}
+.icg-price p {
+  margin: 0;
+}
+.icg-amount {
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.icg-code-iso {
+  color: var(--icg-mfg);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.icg-pricepending {
+  padding: 0.5rem 0.625rem;
+  border: 1px dashed var(--icg-border);
+  border-radius: 0.5rem;
+  background: var(--icg-muted);
+}
+.icg-pricepending > p:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+.icg-pricepending svg {
+  color: var(--icg-warning);
+}
+.icg-ticketlink {
+  gap: 0.25rem;
+  color: var(--icg-copper);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+@media (min-width: 640px) {
+  .icg-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .icg-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .icg-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .icg-hero-inner {
+    padding: 8rem 2.5rem 2rem;
+  }
+  .icg-only-wide {
+    display: block;
+  }
+  .icg-only-narrow {
+    display: none;
+  }
+  .icg-tracker th:first-child,
+  .icg-tracker td:first-child {
+    width: 2.5rem;
+  }
+  .icg-tracker th,
+  .icg-tracker td {
+    padding-inline: 0.5rem;
+  }
+  .icg-eventname {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+  }
+  .icg-code {
+    display: none;
+  }
+  .icg-timeline-line {
+    display: block;
+    position: relative;
+    height: 6px;
+    margin-top: 0.75rem;
+    border: 1px solid var(--icg-border);
+    border-radius: 999px;
+    background: var(--icg-muted);
+  }
+  .icg .icg-timeline ol {
+    position: relative;
+    display: block;
+    height: 6rem;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+  .icg-timeline li {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+    justify-items: center;
+    width: 8rem;
+    text-align: center;
+    transform: translateX(-50%);
+  }
+  .icg-timeline li:first-child {
+    justify-items: start;
+    text-align: left;
+    transform: none;
+  }
+  .icg-timeline li:last-child {
+    justify-items: end;
+    text-align: right;
+    transform: translateX(-100%);
+  }
+  .icg-dot {
+    position: static;
+    display: block;
+    margin-top: -10px;
+  }
+  .icg-exit-row {
+    grid-template-columns: 8rem minmax(0, 1fr);
+    align-items: center;
+  }
+  .icg-exit-axis {
+    margin-left: 8.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .icg-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .icg-split {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
+  .icg-trackerhead {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    align-items: end;
+  }
+}
+
+@media print {
+  .icg-hero,
+  .icg-stepnav {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icg * {
+    transition: none !important;
+  }
+}
