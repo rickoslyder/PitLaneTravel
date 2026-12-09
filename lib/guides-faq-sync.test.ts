@@ -1,15 +1,19 @@
 import { describe, expect, it } from "vitest"
 import { azerbaijanGp2027Faq } from "@/data/guides/azerbaijan-grand-prix-2027-faq"
 import { f1TicketSaleFaq } from "@/data/guides/f1-2027-ticket-on-sale-faq"
+import { hondaIndy200MidOhio2027Faq } from "@/data/guides/honda-indy-200-mid-ohio-2027-planner-faq"
 import { indianapolis5002027FirstTimerFaq } from "@/data/guides/indianapolis-500-2027-first-timer-guide-faq"
 import { indycarRaceTripCost2027Faq } from "@/data/guides/indycar-race-trip-cost-2027-faq"
 import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on-sale-dates-faq"
+import { indycarPhoenix2027Faq } from "@/data/guides/indycar-phoenix-2027-planner-faq"
+import { motogpSachsenring2027Faq } from "@/data/guides/motogp-sachsenring-2027-tickets-travel-guide-faq"
+import { sixHoursOfSpa2027Faq } from "@/data/guides/6-hours-of-spa-2027-tickets-planner-faq"
 import { wecLaunchWeekFaq } from "@/data/guides/wec-2027-launch-week-faq"
 import { resolveGuideFacts } from "@/lib/guide-facts"
 import { getGuide } from "./guides"
 
 function visibleFaq(body: string): Array<{ name: string; text: string }> {
-  const heading = body.match(/\n## FAQs?\n/)
+  const heading = body.match(/\n## (?:FAQs?|Frequently asked questions)\n/)
   if (!heading || heading.index === undefined) return []
   const start = heading.index + heading[0].length
   const nextHeading = body.indexOf("\n## ", start)
@@ -49,6 +53,22 @@ describe("2027 ticket guide FAQ sync", () => {
       {
         slug: "indycar-2027-ticket-on-sale-dates",
         faq: indycar2027TicketOnSaleFaq
+      },
+      {
+        slug: "6-hours-of-spa-2027-tickets-planner",
+        faq: sixHoursOfSpa2027Faq
+      },
+      {
+        slug: "motogp-sachsenring-2027-tickets-travel-guide",
+        faq: motogpSachsenring2027Faq
+      },
+      {
+        slug: "honda-indy-200-mid-ohio-2027-planner",
+        faq: hondaIndy200MidOhio2027Faq
+      },
+      {
+        slug: "indycar-phoenix-2027-planner",
+        faq: indycarPhoenix2027Faq
       },
       {
         slug: "indycar-race-trip-cost-2027",
