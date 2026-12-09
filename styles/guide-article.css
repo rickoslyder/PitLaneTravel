@@ -12,6 +12,10 @@ from the site's theme variables, so dark mode follows.
   --guide-measure: 42rem;
 }
 
+.guide-article :is(h2, h3, h4)[id] {
+  scroll-margin-top: 6rem;
+}
+
 /* 1rem on phones, 1.125rem once there is room. */
 @media (min-width: 1024px) {
   .guide-article .prose {
