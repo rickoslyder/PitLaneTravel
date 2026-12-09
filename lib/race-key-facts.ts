@@ -1,4 +1,7 @@
-import { type RaceTicketStatus } from "@/data/race-ticket-status"
+import {
+  type RaceTicketPrices,
+  type RaceTicketStatus
+} from "@/data/race-ticket-status"
 import {
   officialSellerHref,
   officialTicketStatusEntry
@@ -15,6 +18,8 @@ export interface RaceKeyFactsTicket {
   checkedOnLabel: string
   sellerUrl: string
   sellerName: string
+  prices?: RaceTicketPrices
+  onSaleSourceUrl?: string
 }
 
 export interface RaceKeyFacts {
@@ -33,6 +38,18 @@ const TICKET_LABELS: Record<RaceTicketStatus, string> = {
   renewals_or_presale_only:
     "Renewals or presale only (not on general sale yet)",
   sold_out: "Sold out at the official seller"
+}
+
+/**
+ * The checked on-sale fact that outranks stored ticket rows, or null when the
+ * rows stand.
+ */
+export function checkedListingStatus(
+  slug: string | null | undefined
+): RaceKeyFactsTicket | null {
+  const entry = officialTicketStatusEntry(slug)
+  if (!entry?.replacesStoredListing || entry.status !== "on_sale") return null
+  return ticketKeyFact(slug)
 }
 
 /** `2026-11-28` becomes "checked November 28, 2026". */
@@ -68,11 +85,18 @@ export function ticketKeyFact(
   const sellerUrl = officialSellerHref(entry)
   if (!entry || !sellerUrl) return null
 
+  const since =
+    entry.status === "on_sale" && entry.onSaleDate
+      ? ` since ${formatIsoCalendarDay(entry.onSaleDate)}`
+      : ""
+
   return {
-    label: TICKET_LABELS[entry.status],
+    label: `${TICKET_LABELS[entry.status]}${since}`,
     checkedOnLabel: checkedOnLabel(entry.checkedOn),
     sellerUrl,
-    sellerName: entry.sellerName
+    sellerName: entry.sellerName,
+    ...(entry.prices ? { prices: entry.prices } : {}),
+    ...(entry.onSaleSourceUrl ? { onSaleSourceUrl: entry.onSaleSourceUrl } : {})
   }
 }
 

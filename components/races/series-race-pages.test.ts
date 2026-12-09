@@ -10,6 +10,7 @@ import {
 import { RaceCardCtas } from "@/components/races/race-card-ctas"
 import { TicketSection } from "@/components/races/tickets/TicketSection"
 import { SERIES_TICKET_SALES } from "@/data/series-ticket-on-sale"
+import { publicTicketListingState } from "@/lib/public-ticket-status"
 import { ticketChip } from "@/lib/race-tile"
 import { slugify } from "@/lib/series"
 import type { RaceWithDetails } from "@/types/race"
@@ -198,19 +199,29 @@ describe("series race page server HTML", () => {
     for (const slug of Object.keys(SERIES_TICKET_SALES).filter(key =>
       key.endsWith("-wec-2027")
     )) {
+      // The state the race lists pass: a round with a checked on-sale entry
+      // offers Find tickets, and the rest carry the sentence.
+      const listingState = publicTicketListingState({
+        hasListings: false,
+        slug
+      })
       const html = renderToStaticMarkup(
         createElement(RaceCardCtas, {
           raceName: "A WEC round",
           raceHref: `/races/${slug}`,
-          listingState: "empty",
+          listingState,
           slug,
           seriesSlug: "wec",
           season: 2027
         })
       )
-      expect(html, slug).toMatch(/On sale (from |at )|Tickets not on sale yet/)
+      expect(html, slug).toMatch(
+        listingState === "listed"
+          ? /Find tickets/
+          : /On sale (from |at )|Tickets not on sale yet/
+      )
       expect(html, slug).not.toContain("listed yet. Check back")
-      expect(ticketChip({ slug, listingState: "empty" })?.label, slug).toMatch(
+      expect(ticketChip({ slug, listingState })?.label, slug).toMatch(
         /^Tickets (on sale|not on sale yet)$/
       )
     }

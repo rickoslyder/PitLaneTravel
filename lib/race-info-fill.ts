@@ -6,6 +6,7 @@ import {
   displayDistanceKm,
   displayTransferTime
 } from "@/lib/airport-transfer"
+import { aroundTable, type CircuitCardTable } from "@/lib/circuit-card-table"
 import type {
   CircuitTravelAirport,
   CircuitTravelContent
@@ -86,6 +87,10 @@ export type RaceInfoFillCard = {
   code?: string
   href?: string
   external?: boolean
+  /** A fare or time table that belongs after the detail. */
+  table?: CircuitCardTable
+  /** Text that follows the table. */
+  afterTable?: string
 }
 
 export type RaceInfoFillImage = {
@@ -219,10 +224,19 @@ const SERIES_GUIDES: Record<
       title: "IndyCar 2027 tickets: on-sale dates and prices for every race"
     },
     {
+      slug: "indycar-race-trip-cost-2027",
+      title: "How much does an IndyCar race trip cost in 2027?"
+    },
+    {
       slug: "which-race-first-2027",
       title: "Your First Race: F1, MotoGP, Le Mans, Formula E or Indy 500?"
     }
   ]
+}
+
+const INDYCAR_TRIP_COST_GUIDE = {
+  slug: "indycar-race-trip-cost-2027",
+  title: "How much does an IndyCar race trip cost in 2027?"
 }
 
 const CIRCUIT_GUIDES: Record<
@@ -241,7 +255,24 @@ const CIRCUIT_GUIDES: Record<
       slug: "azerbaijan-grand-prix-2027-tickets-travel",
       title: "Azerbaijan Grand Prix 2027 Tickets: Best Grandstands"
     }
-  ]
+  ],
+  "Streets of St. Petersburg": [INDYCAR_TRIP_COST_GUIDE],
+  "Phoenix Raceway": [INDYCAR_TRIP_COST_GUIDE],
+  "Streets of Arlington": [INDYCAR_TRIP_COST_GUIDE],
+  "Barber Motorsports Park": [INDYCAR_TRIP_COST_GUIDE],
+  "Streets of Long Beach": [INDYCAR_TRIP_COST_GUIDE],
+  "Kansas Speedway": [INDYCAR_TRIP_COST_GUIDE],
+  "Indianapolis Motor Speedway road course": [INDYCAR_TRIP_COST_GUIDE],
+  "Indianapolis Motor Speedway": [INDYCAR_TRIP_COST_GUIDE],
+  "Streets of Detroit": [INDYCAR_TRIP_COST_GUIDE],
+  "World Wide Technology Raceway": [INDYCAR_TRIP_COST_GUIDE],
+  "Road America": [INDYCAR_TRIP_COST_GUIDE],
+  "Mid-Ohio Sports Car Course": [INDYCAR_TRIP_COST_GUIDE],
+  "Circuit de Barcelona-Catalunya": [INDYCAR_TRIP_COST_GUIDE],
+  "Portland International Raceway": [INDYCAR_TRIP_COST_GUIDE],
+  "Streets of Markham": [INDYCAR_TRIP_COST_GUIDE],
+  "Milwaukee Mile": [INDYCAR_TRIP_COST_GUIDE],
+  "WeatherTech Raceway Laguna Seca": [INDYCAR_TRIP_COST_GUIDE]
 }
 
 const GUIDE_TITLES: Record<string, string> = {
@@ -388,13 +419,19 @@ function contentTransitCards(
     const title = clean(option)
     if (!title) return []
     const match = findTravelCard(content, title)
-    const detail = match ? travelCardDetail(match) : undefined
+    const table = match?.table
+    const intro = table ? aroundTable(match.intro) : null
+    const detail = match
+      ? travelCardDetail(intro ? { ...match, intro: intro.lead } : match)
+      : undefined
     return [
       {
         kind: "transit" as const,
         label: "Transit",
         title,
-        detail: detail ?? undefined
+        detail: detail ?? undefined,
+        table,
+        afterTable: intro?.rest ?? undefined
       }
     ]
   })
@@ -1024,10 +1061,13 @@ export function buildRaceInfoFill(
       ? `The race weekend is ${dates}.`
       : `The race is on ${dates}.`
     : ""
+  const sessionsNote = clean(publishedFacts?.sessions_note)
   const weekendParagraphs = weekendLead
-    ? knownSessions.length > 0
-      ? [`${weekendLead} Session times are listed below.`]
-      : [`${weekendLead} Session times are not listed yet.`]
+    ? sessionsNote
+      ? [`${weekendLead} ${sessionsNote}`]
+      : knownSessions.length > 0
+        ? [`${weekendLead} Session times are listed below.`]
+        : [`${weekendLead} Session times are not listed yet.`]
     : []
   const weekend = section("weekend", "The race weekend", {
     paragraphs: weekendParagraphs,

@@ -1163,7 +1163,10 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     note: "Simplified and redrawn from OpenStreetMap geometry.",
     source: "openstreetmap",
     usedOn: [
-      { href: "/circuits/tt-circuit-assen", name: "the circuit guide" },
+      {
+        href: "/circuits/tt-circuit-assen",
+        name: "the TT Circuit Assen circuit guide"
+      },
       {
         href: "/circuits/tt-circuit-assen/grandstands",
         name: "the grandstand guide"
