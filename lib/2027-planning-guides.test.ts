@@ -14,6 +14,7 @@ import { f1TicketsAfterYouBuyFaq } from "@/data/guides/f1-tickets-after-you-buy-
 import { f1WhichDayToGoFaq } from "@/data/guides/f1-which-day-to-go-faq"
 import { INDY_500_FIRST_TIMER_FAN_REPORTS } from "@/data/guides/indianapolis-500-2027-first-timer-guide-fan-reports"
 import { indianapolis5002027FirstTimerFaq } from "@/data/guides/indianapolis-500-2027-first-timer-guide-faq"
+import { indycarRaceTripCost2027Faq } from "@/data/guides/indycar-race-trip-cost-2027-faq"
 import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on-sale-dates-faq"
 import { motogp2027FirstTimerFaq } from "@/data/guides/motogp-2027-first-timer-guide-faq"
 import { whereToStayF1RaceWeekendFaq } from "@/data/guides/where-to-stay-f1-race-weekend-faq"
@@ -29,42 +30,49 @@ const GUIDES = [
     slug: "where-to-stay-f1-race-weekend",
     faq: whereToStayF1RaceWeekendFaq,
     faqCount: 5,
+    updatedAt: "2026-11-28",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
   {
     slug: "f1-which-day-to-go",
     faq: f1WhichDayToGoFaq,
-    faqCount: 5,
+    faqCount: 11,
+    updatedAt: "2026-12-07",
     affiliates: ["https://airalo.pxf.io/PzEM6e"]
   },
   {
     slug: "f1-race-trip-cost-2027",
     faq: f1RaceTripCost2027Faq,
-    faqCount: 5,
+    faqCount: 10,
+    updatedAt: "2026-12-07",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
   {
     slug: "f1-tickets-after-you-buy-refunds-transfers-resale",
     faq: f1TicketsAfterYouBuyFaq,
-    faqCount: 6,
+    faqCount: 11,
+    updatedAt: "2026-12-07",
     affiliates: []
   },
   {
     slug: "motogp-2027-first-timer-guide",
     faq: motogp2027FirstTimerFaq,
     faqCount: 6,
+    updatedAt: "2026-11-28",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
   {
     slug: "24-hours-of-le-mans-2027-first-timer-guide",
     faq: leMans2027FirstTimerFaq,
-    faqCount: 6,
+    faqCount: 12,
+    updatedAt: "2026-12-07",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
   {
     slug: "f1-hospitality-vs-grandstand-2027",
     faq: f1HospitalityVsGrandstand2027Faq,
     faqCount: 5,
+    updatedAt: "2026-11-28",
     affiliates: []
   }
 ] as const
@@ -155,12 +163,12 @@ describe("2027 planning guides", () => {
   })
 
   it("keeps approved titles, dates and public copy", () => {
-    for (const { slug, affiliates } of GUIDES) {
+    for (const { slug, affiliates, updatedAt } of GUIDES) {
       const guide = getGuide(slug)
       expect(guide).not.toBeNull()
       expect(guide!.slug).toBe(slug)
       expect(guide!.publishedAt).toBe("2026-11-28")
-      expect(guide!.updatedAt).toBe("2026-11-28")
+      expect(guide!.updatedAt).toBe(updatedAt)
       expect(guide!.author).toBe("PitLane Travel")
       expect(guide!.body).not.toMatch(/\(video coming\)/i)
       expect(guide!.body).not.toMatch(/will sit here/i)
@@ -319,6 +327,12 @@ describe("IndyCar 2027 guides", () => {
       title: "IndyCar 2027 tickets: on-sale dates and prices for every race",
       faq: indycar2027TicketOnSaleFaq,
       faqCount: 6
+    },
+    {
+      slug: "indycar-race-trip-cost-2027",
+      title: "How much does an IndyCar race trip cost in 2027?",
+      faq: indycarRaceTripCost2027Faq,
+      faqCount: 11
     }
   ] as const
 
@@ -388,6 +402,73 @@ describe("IndyCar 2027 guides", () => {
       expect(pageFaq.mainEntity.map(entity => entity.name)).toEqual(
         faq.mainEntity.map(entity => entity.name)
       )
+    }
+  })
+
+  it("renders the trip-cost guide with no internal wording or 2026 page link", async () => {
+    const html = await renderGuide("indycar-race-trip-cost-2027")
+    for (const needle of [
+      "Scout",
+      "Grawk",
+      "Writer",
+      "Studio",
+      "Grok",
+      "T3",
+      "AD13",
+      "/workspace",
+      "coming soon",
+      "earmarked",
+      "agent"
+    ]) {
+      expect(html.toLowerCase(), needle).not.toContain(needle.toLowerCase())
+    }
+    expect(html).not.toMatch(/href="\/races\/[^"]*2026/)
+    expect(html).not.toContain("/go/")
+    expect(html).not.toContain("/api/redirect/")
+
+    // Every 2027 race page and circuit page is linked from a card or table.
+    for (const raceSlug of [
+      "grand-prix-of-st-petersburg-2027-indycar-2027",
+      "indycar-at-phoenix-2027-indycar-2027",
+      "grand-prix-of-arlington-2027-indycar-2027",
+      "indy-grand-prix-at-barber-2027-indycar-2027",
+      "grand-prix-of-long-beach-2027-indycar-2027",
+      "indycar-at-kansas-speedway-2027-indycar-2027",
+      "sonsio-grand-prix-2027-indycar-2027",
+      "111th-running-of-the-indianapolis-500-2027-indycar-2027",
+      "detroit-grand-prix-2027-indycar-2027",
+      "indy-at-world-wide-technology-raceway-2027-indycar-2027",
+      "grand-prix-at-road-america-2027-indycar-2027",
+      "indy-at-mid-ohio-2027-indycar-2027",
+      "grand-prix-of-barcelona-2027-indycar-2027",
+      "grand-prix-of-portland-2027-indycar-2027",
+      "indy-at-markham-2027-indycar-2027",
+      "milwaukee-mile-race-1-2027-indycar-2027",
+      "milwaukee-mile-race-2-2027-indycar-2027",
+      "grand-prix-of-monterey-2027-indycar-2027"
+    ]) {
+      expect(html, raceSlug).toContain(`/races/${raceSlug}`)
+    }
+    for (const circuitSlug of [
+      "streets-of-st-petersburg",
+      "phoenix-raceway",
+      "streets-of-arlington",
+      "barber-motorsports-park",
+      "streets-of-long-beach",
+      "kansas-speedway",
+      "indianapolis-motor-speedway-road-course",
+      "indianapolis-motor-speedway",
+      "streets-of-detroit",
+      "world-wide-technology-raceway-gateway",
+      "road-america",
+      "mid-ohio-sports-car-course",
+      "circuit-de-barcelona-catalunya",
+      "portland-international-raceway",
+      "streets-of-markham",
+      "milwaukee-mile",
+      "weathertech-raceway-laguna-seca"
+    ]) {
+      expect(html, circuitSlug).toContain(`/circuits/${circuitSlug}`)
     }
   })
 

@@ -2,6 +2,7 @@ import { F1TicketSaleTable } from "@/components/guides/f1-ticket-sale-table"
 import { GuideMarkdown } from "@/components/guides/guide-markdown"
 import { GuideWithFigures } from "@/components/guides/guide-with-figures"
 import { IndycarFirstTimerGuide } from "@/components/guides/indycar-first-timer"
+import { IndycarTripCost } from "@/components/guides/indycar-trip-cost"
 import { IndycarOnSaleTracker } from "@/components/guides/indycar-tracker"
 import { YasMarinaLocator } from "@/components/maps/yas-marina-locator"
 import { PlanByFanType } from "@/components/guides/plan-by-fan-type"
@@ -17,6 +18,7 @@ import { f1TicketsAfterYouBuyFaq } from "@/data/guides/f1-tickets-after-you-buy-
 import { f1WhichDayToGoFaq } from "@/data/guides/f1-which-day-to-go-faq"
 import { indianapolis5002027FirstTimerFaq } from "@/data/guides/indianapolis-500-2027-first-timer-guide-faq"
 import { hondaIndy200MidOhio2027Faq } from "@/data/guides/honda-indy-200-mid-ohio-2027-planner-faq"
+import { indycarRaceTripCost2027Faq } from "@/data/guides/indycar-race-trip-cost-2027-faq"
 import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on-sale-dates-faq"
 import { indycarPhoenix2027Faq } from "@/data/guides/indycar-phoenix-2027-planner-faq"
 import { motogp2027FirstTimerFaq } from "@/data/guides/motogp-2027-first-timer-guide-faq"
@@ -60,6 +62,7 @@ const TICKET_SALE_TABLE = "{{f1-2027-ticket-sales}}"
 const ABU_DHABI_GUIDE = "abu-dhabi-grand-prix-travel-guide"
 const INDY_500_FIRST_TIMER_GUIDE = "indianapolis-500-2027-first-timer-guide"
 const INDYCAR_ON_SALE_GUIDE = "indycar-2027-ticket-on-sale-dates"
+const INDYCAR_TRIP_COST_GUIDE = "indycar-race-trip-cost-2027"
 const STAY_HEADING =
   "## Where to stay: Yas Island vs downtown Abu Dhabi vs Dubai"
 const STAY_INTRO =
@@ -81,7 +84,8 @@ const NEW_GUIDE_SLUGS = new Set([
   "6-hours-of-spa-2027-tickets-planner",
   "motogp-sachsenring-2027-tickets-travel-guide",
   "honda-indy-200-mid-ohio-2027-planner",
-  "indycar-phoenix-2027-planner"
+  "indycar-phoenix-2027-planner",
+  INDYCAR_TRIP_COST_GUIDE
 ])
 
 function faqJsonLdForNewGuide(slug: string) {
@@ -134,6 +138,9 @@ function faqJsonLdForNewGuide(slug: string) {
   if (slug === "indycar-phoenix-2027-planner") {
     return indycarPhoenix2027Faq
   }
+  if (slug === INDYCAR_TRIP_COST_GUIDE) {
+    return indycarRaceTripCost2027Faq
+  }
   return null
 }
 
@@ -141,6 +148,7 @@ function faqJsonLdForNewGuide(slug: string) {
 function guideTemplate(slug: string) {
   if (slug === INDY_500_FIRST_TIMER_GUIDE) return IndycarFirstTimerGuide
   if (slug === INDYCAR_ON_SALE_GUIDE) return IndycarOnSaleTracker
+  if (slug === INDYCAR_TRIP_COST_GUIDE) return IndycarTripCost
   return null
 }
 
@@ -165,6 +173,9 @@ function scrollLabelFor(slug: string): string | undefined {
   }
   if (slug === "f1-race-trip-cost-2027") {
     return "F1 race trip cost"
+  }
+  if (slug === INDYCAR_TRIP_COST_GUIDE) {
+    return "IndyCar 2027 trip cost"
   }
   if (slug === "f1-which-day-to-go") {
     return "Which day to go to an F1 Grand Prix"

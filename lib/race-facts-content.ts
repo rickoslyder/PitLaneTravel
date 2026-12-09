@@ -87,6 +87,7 @@ const contentSchema = z
     weekend_start: z.string().min(1).nullable().optional(),
     weekend_end: z.string().min(1).nullable().optional(),
     sessions: z.array(sessionSchema),
+    sessions_note: z.string().min(1).nullable().optional(),
     results: resultsSchema,
     circuit: circuitSchema
   })

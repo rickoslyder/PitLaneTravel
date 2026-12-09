@@ -3,6 +3,7 @@ import { azerbaijanGp2027Faq } from "@/data/guides/azerbaijan-grand-prix-2027-fa
 import { f1TicketSaleFaq } from "@/data/guides/f1-2027-ticket-on-sale-faq"
 import { hondaIndy200MidOhio2027Faq } from "@/data/guides/honda-indy-200-mid-ohio-2027-planner-faq"
 import { indianapolis5002027FirstTimerFaq } from "@/data/guides/indianapolis-500-2027-first-timer-guide-faq"
+import { indycarRaceTripCost2027Faq } from "@/data/guides/indycar-race-trip-cost-2027-faq"
 import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on-sale-dates-faq"
 import { indycarPhoenix2027Faq } from "@/data/guides/indycar-phoenix-2027-planner-faq"
 import { motogpSachsenring2027Faq } from "@/data/guides/motogp-sachsenring-2027-tickets-travel-guide-faq"
@@ -68,6 +69,10 @@ describe("2027 ticket guide FAQ sync", () => {
       {
         slug: "indycar-phoenix-2027-planner",
         faq: indycarPhoenix2027Faq
+      },
+      {
+        slug: "indycar-race-trip-cost-2027",
+        faq: indycarRaceTripCost2027Faq
       }
     ] as const
 
