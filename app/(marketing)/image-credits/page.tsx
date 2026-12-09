@@ -140,6 +140,16 @@ export default function ImageCreditsPage() {
           grandstand guides and the home page are drawn from OpenStreetMap data,
           under the Open Database Licence (ODbL).
         </p>
+        <p className="text-muted-foreground text-base">
+          The TT Circuit Assen outline is also used on{" "}
+          <Link
+            href="/circuits/tt-circuit-assen"
+            className="underline underline-offset-2"
+          >
+            the TT Circuit Assen circuit guide
+          </Link>
+          .
+        </p>
         <TrackMapCredit map={OUTLINE_CREDIT} />
       </div>
 

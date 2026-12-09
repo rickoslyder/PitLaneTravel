@@ -30,42 +30,49 @@ const GUIDES = [
     slug: "where-to-stay-f1-race-weekend",
     faq: whereToStayF1RaceWeekendFaq,
     faqCount: 5,
+    updatedAt: "2026-11-28",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
   {
     slug: "f1-which-day-to-go",
     faq: f1WhichDayToGoFaq,
-    faqCount: 5,
+    faqCount: 11,
+    updatedAt: "2026-12-07",
     affiliates: ["https://airalo.pxf.io/PzEM6e"]
   },
   {
     slug: "f1-race-trip-cost-2027",
     faq: f1RaceTripCost2027Faq,
-    faqCount: 5,
+    faqCount: 10,
+    updatedAt: "2026-12-07",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
   {
     slug: "f1-tickets-after-you-buy-refunds-transfers-resale",
     faq: f1TicketsAfterYouBuyFaq,
-    faqCount: 6,
+    faqCount: 11,
+    updatedAt: "2026-12-07",
     affiliates: []
   },
   {
     slug: "motogp-2027-first-timer-guide",
     faq: motogp2027FirstTimerFaq,
     faqCount: 6,
+    updatedAt: "2026-11-28",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
   {
     slug: "24-hours-of-le-mans-2027-first-timer-guide",
     faq: leMans2027FirstTimerFaq,
-    faqCount: 6,
+    faqCount: 12,
+    updatedAt: "2026-12-07",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
   {
     slug: "f1-hospitality-vs-grandstand-2027",
     faq: f1HospitalityVsGrandstand2027Faq,
     faqCount: 5,
+    updatedAt: "2026-11-28",
     affiliates: []
   }
 ] as const
@@ -156,12 +163,12 @@ describe("2027 planning guides", () => {
   })
 
   it("keeps approved titles, dates and public copy", () => {
-    for (const { slug, affiliates } of GUIDES) {
+    for (const { slug, affiliates, updatedAt } of GUIDES) {
       const guide = getGuide(slug)
       expect(guide).not.toBeNull()
       expect(guide!.slug).toBe(slug)
       expect(guide!.publishedAt).toBe("2026-11-28")
-      expect(guide!.updatedAt).toBe("2026-11-28")
+      expect(guide!.updatedAt).toBe(updatedAt)
       expect(guide!.author).toBe("PitLane Travel")
       expect(guide!.body).not.toMatch(/\(video coming\)/i)
       expect(guide!.body).not.toMatch(/will sit here/i)

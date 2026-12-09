@@ -1,0 +1,25 @@
+{
+  "race_slug": "totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027",
+  "series": "World Endurance Championship",
+  "season": 2027,
+  "round": 4,
+  "circuit_slug": "circuit-de-spa-francorchamps",
+  "sessions": [
+    {
+      "name": "Race",
+      "start_local": "2027-05-15T14:00:00+02:00",
+      "start_utc": "2027-05-15T12:00:00Z",
+      "tz": "Europe/Brussels",
+      "source_url": "https://www.fiawec.com/en/race/totalenergies-6-hours-of-spa-francorchamps-2027"
+    }
+  ],
+  "sessions_note": "The race starts at 2:00 PM local time on Saturday, May 15, 2027. Thursday and Friday session times have not been published yet.",
+  "results": {
+    "status": "n/a",
+    "podium": []
+  },
+  "circuit": {
+    "length_km": null,
+    "laps": null
+  }
+}
