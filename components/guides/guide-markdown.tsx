@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown"
 import type { Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
+import { rehypeGuideSections } from "@/components/guides/rehype-guide-sections"
 import { guideAffiliateRel } from "@/lib/guide-links"
 import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
 import { regionLabelForTable } from "@/lib/guide-table-scroll"
@@ -112,7 +113,8 @@ function markdownComponents(
   fitWideTables: boolean,
   scrollWideTables: boolean,
   scrollLabel?: string,
-  sectionTitle?: string
+  sectionTitle?: string,
+  afterHeading?: Readonly<Record<string, ReactNode>>
 ): Components {
   return {
     a: ({ href, children }) => {
@@ -136,11 +138,17 @@ function markdownComponents(
       return <a href={href}>{children}</a>
     },
     ...demotedMarkdownHeadings,
-    h2: ({ children }) => (
-      <h2 id={headingId(children)} className="text-h2">
-        {children}
-      </h2>
-    ),
+    h2: ({ children }) => {
+      const id = headingId(children)
+      return (
+        <>
+          <h2 id={id} className="text-h2">
+            {children}
+          </h2>
+          {afterHeading?.[id]}
+        </>
+      )
+    },
     h3: ({ children }) => <h3 id={headingId(children)}>{children}</h3>,
     tr: ({ children }) =>
       fitWideTables ? <tr role="row">{children}</tr> : <tr>{children}</tr>,
@@ -191,7 +199,8 @@ export function GuideMarkdown({
   fitWideTables = false,
   scrollWideTables = false,
   scrollLabel,
-  sectionTitle
+  sectionTitle,
+  afterHeading
 }: {
   source: string
   fitWideTables?: boolean
@@ -201,20 +210,27 @@ export function GuideMarkdown({
   scrollLabel?: string
   /** Fallback heading when a figure splits the heading from the table. */
   sectionTitle?: string
+  /**
+   * Visual blocks shown straight after an H2 heading, keyed by the heading's
+   * id. The section's own text follows unchanged.
+   */
+  afterHeading?: Readonly<Record<string, ReactNode>>
 }) {
   return (
     <div className="prose prose-neutral dark:prose-invert prose-headings:scroll-mt-24 prose-p:leading-relaxed prose-a:font-medium max-w-none">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         rehypePlugins={[
-          ...(fitWideTables ? [rehypeTableCellLabels] : []),
-          rehypeTableSectionTitles
+          rehypeTableCellLabels,
+          rehypeTableSectionTitles,
+          rehypeGuideSections
         ]}
         components={markdownComponents(
           fitWideTables,
           scrollWideTables,
           scrollLabel,
-          sectionTitle
+          sectionTitle,
+          afterHeading
         )}
       >
         {source}
