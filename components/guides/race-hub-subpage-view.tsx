@@ -1,3 +1,4 @@
+import { GuideShell } from "@/components/guides/guide-shell"
 import { GuideWithFigures } from "@/components/guides/guide-with-figures"
 import { RaceHubArticle } from "@/components/guides/race-hub-article"
 import { PlanByFanTypeList } from "@/components/guides/plan-by-fan-type"
@@ -23,6 +24,7 @@ import {
   type RaceHubSubpage
 } from "@/lib/race-hub-subpages"
 import { shortPageLabel } from "@/lib/guide-table-scroll"
+import { extractGuideHeadings } from "@/lib/guide-toc"
 import { serializeJsonLd } from "@/lib/site-metadata"
 import Link from "next/link"
 
@@ -39,7 +41,9 @@ export function RaceHubSubpageView({
   const hubHref = `/guides/${page.hubSlug}`
 
   return (
-    <article className="max-w-reading px-gutter mx-auto w-full py-12 sm:py-16">
+    <article
+      className={`${page.article ? "max-w-page" : "max-w-reading"} px-gutter mx-auto w-full py-12 sm:py-16`}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -79,25 +83,25 @@ export function RaceHubSubpageView({
         </BreadcrumbList>
       </Breadcrumb>
 
-      <h1 className="text-h1 text-foreground mt-6 font-bold">
-        {page.headline}
-      </h1>
       {page.article ? (
-        <>
-          <div className="mt-4">
-            <GuideWithFigures
-              routeKey={`${page.hubSlug}/${page.slug}`}
-              source={page.article}
-              renderMarkdown={(markdown, answerFirst, sectionTitle) => (
-                <RaceHubArticle
-                  source={markdown}
-                  markAnswerFirst={answerFirst}
-                  scrollLabel={shortPageLabel(page.title, page.breadcrumbLabel)}
-                  sectionTitle={sectionTitle}
-                />
-              )}
-            />
-          </div>
+        <GuideShell
+          title={page.headline}
+          publishedAt={page.publishedAt}
+          updatedAt={page.updatedAt}
+          headings={extractGuideHeadings(page.article)}
+        >
+          <GuideWithFigures
+            routeKey={`${page.hubSlug}/${page.slug}`}
+            source={page.article}
+            renderMarkdown={(markdown, answerFirst, sectionTitle) => (
+              <RaceHubArticle
+                source={markdown}
+                markAnswerFirst={answerFirst}
+                scrollLabel={shortPageLabel(page.title, page.breadcrumbLabel)}
+                sectionTitle={sectionTitle}
+              />
+            )}
+          />
           {gaVsGrandstandHref && (
             <p className="mt-4">
               <Link href={gaVsGrandstandHref} className="hover:underline">
@@ -105,9 +109,12 @@ export function RaceHubSubpageView({
               </Link>
             </p>
           )}
-        </>
+        </GuideShell>
       ) : (
         <>
+          <h1 className="text-h1 text-foreground mt-6 font-bold">
+            {page.headline}
+          </h1>
           <p className="mt-4">
             <Link href={hubHref} className="font-medium hover:underline">
               {page.hubLinkLabel}
