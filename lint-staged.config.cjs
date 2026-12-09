@@ -1,17 +1,17 @@
 const path = require("path")
 
-const buildNextLintCommand = filenames => {
+const buildEslintCommand = filenames => {
   const files = filenames
     .map(file => path.relative(process.cwd(), file))
-    .map(file => `--file "${file}"`)
+    .map(file => `"${file}"`)
     .join(" ")
 
-  return `next lint --fix ${files}`
+  return `eslint --fix ${files}`
 }
 
 module.exports = {
   "{app,lib,db,components,context,types}/**/*.{ts,tsx}": [
-    buildNextLintCommand,
+    buildEslintCommand,
     "prettier --write --cache"
   ]
 }
