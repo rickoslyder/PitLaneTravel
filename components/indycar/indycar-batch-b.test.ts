@@ -134,13 +134,12 @@ describe.each([...BATCH_B])(
       expect(template).not.toBeNull()
     })
 
-    it("shows eight tiles and holds the place of every missing map", () => {
+    it("shows eight tiles and fills the place of every missing map", () => {
       expect(html.match(/data-tile-state=/g)).toHaveLength(8)
-      expect(
-        html.match(/data-indycar-slot="map"/g)?.length
-      ).toBeGreaterThanOrEqual(2)
-      // Every photograph place is filled.
-      expect(html.match(/data-indycar-slot="photo"/g) ?? []).toHaveLength(0)
+      // No coordinates are passed here, so getting there draws the venue too.
+      expect(html.match(/data-indycar-art=/g)?.length).toBeGreaterThanOrEqual(2)
+      expect(html).not.toContain("data-indycar-slot")
+      expect(text).not.toMatch(/being drawn|photo coming soon/i)
       expect(photos?.["getting-there"]).toBeDefined()
       expect(template.tiles.filter(tile => !tile.value).length).toBeGreaterThan(
         0
@@ -160,7 +159,10 @@ describe.each([...BATCH_B])(
       const seated = set["where-to-sit"]
       const primary = seated ?? overviewPhoto!
       const shown: IndyCarPhotoImage[] = [primary, set["getting-there"]!]
-      const images = html.match(/<img[^>]*>/g) ?? []
+      // Track outlines are drawings, not photographs.
+      const images = (html.match(/<img[^>]*>/g) ?? []).filter(
+        image => !image.includes("data-track-map-src")
+      )
       expect(images).toHaveLength(shown.length)
       for (const photo of shown) {
         expect(html).toContain(`alt="${photo.alt}"`)
@@ -258,7 +260,7 @@ describe.each([...BATCH_B])(
         expect(circuit).toContain(`alt="${photo.alt}"`)
         expect(words(circuit)).toContain(indyCarPhotoCreditLine(photo))
       }
-      expect(circuit.match(/data-indycar-slot="photo"/g) ?? []).toHaveLength(0)
+      expect(circuit).not.toContain("data-indycar-art")
       expect(circuit).not.toMatch(/src="https?:/)
     })
 

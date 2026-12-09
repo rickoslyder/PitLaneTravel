@@ -150,6 +150,40 @@ export function LocatorThumb({
   )
 }
 
+/** The regional map on its own, captioned as a location map. */
+export function LocatorMap({
+  name,
+  latitude,
+  longitude
+}: {
+  name: string
+  latitude: number
+  longitude: number
+}) {
+  return (
+    <div className="min-w-0" data-location-map="">
+      <TravelMapSprite />
+      <SpriteLocator
+        pinLabel={name}
+        latitude={latitude}
+        longitude={longitude}
+        alt={`Location map showing ${name}`}
+      />
+      <p className="attribution px-4 pt-1.5">
+        Location map. {MAP_NAV_NOTE}{" "}
+        <a
+          href={MAP_CREDIT_HREF}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2"
+        >
+          {MAP_CREDIT}
+        </a>
+      </p>
+    </div>
+  )
+}
+
 function SpriteLocator({
   pinLabel,
   latitude,

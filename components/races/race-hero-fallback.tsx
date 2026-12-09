@@ -1,17 +1,24 @@
-import { Camera } from "lucide-react"
 import { CircuitTypeGlyph } from "@/components/circuits/circuit-type-glyph"
 import type { CircuitType } from "@/data/indycar-circuit-types"
-import { cn } from "@/lib/utils"
+import type { TrackMapRecord } from "@/data/track-maps"
+
+/** Where the drawing sits: up and to the right, behind the centred copy. */
+const ART =
+  "text-copper-300 absolute right-[-6%] top-[8%] w-[70%] max-w-xl opacity-25 sm:right-[4%] sm:w-[46%]"
 
 /**
- * The race hero without a photograph: a copper tile with the circuit-type
- * glyph, filling the same box the photograph would. One component for every
- * race page that has no photo.
+ * The race hero without a photograph: a copper tile filling the same box the
+ * photograph would. It draws the circuit's own outline when one is on file,
+ * and the circuit-type glyph otherwise. The outline is painted through a mask
+ * in the lighter copper, as the track diagrams are on dark backgrounds, at the
+ * glyph's low opacity so the text over it keeps its contrast.
  */
 export function RaceHeroFallback({
-  circuitType = null
+  circuitType = null,
+  outline = null
 }: {
   circuitType?: CircuitType | null
+  outline?: TrackMapRecord | null
 }) {
   return (
     <div
@@ -19,27 +26,27 @@ export function RaceHeroFallback({
       data-race-hero-fallback=""
       data-circuit-type={circuitType ?? undefined}
     >
-      <CircuitTypeGlyph
-        type={circuitType}
-        className="text-copper-300 absolute right-[-6%] top-[8%] w-[70%] max-w-xl opacity-25 sm:right-[4%] sm:w-[46%]"
-      />
+      {outline ? (
+        <div
+          role="img"
+          aria-label={`Track outline of ${outline.name}`}
+          data-race-hero-outline={outline.src}
+          className={`${ART} aspect-video bg-current`}
+          style={{
+            WebkitMaskImage: `url("${outline.src}")`,
+            maskImage: `url("${outline.src}")`,
+            WebkitMaskRepeat: "no-repeat",
+            maskRepeat: "no-repeat",
+            WebkitMaskPosition: "center",
+            maskPosition: "center",
+            WebkitMaskSize: "contain",
+            maskSize: "contain"
+          }}
+        />
+      ) : (
+        <CircuitTypeGlyph type={circuitType} className={ART} />
+      )}
       <div className="absolute inset-0 bg-black/30" data-race-hero-scrim="" />
     </div>
-  )
-}
-
-/** Says plainly that the photograph is still to come. */
-export function RacePhotoComingSoon({ className }: { className?: string }) {
-  return (
-    <p
-      className={cn(
-        "flex items-center gap-1.5 text-sm text-white/90",
-        className
-      )}
-      data-race-photo-pending=""
-    >
-      <Camera aria-hidden="true" className="size-4 shrink-0" />
-      Race photo coming soon.
-    </p>
   )
 }

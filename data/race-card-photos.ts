@@ -8,6 +8,17 @@ export type RaceCardPhotoUse = {
   name: string
 }
 
+/** A phone crop, a larger file and a caption for the race page hero. */
+export type RaceCardPhotoHero = {
+  /** The size of `src`. */
+  width: number
+  height: number
+  large: { src: string; width: number; height: number }
+  /** Used under 768px. */
+  mobile: { src: string; width: number; height: number }
+  caption: string
+}
+
 export type RaceCardPhoto = {
   src: string
   alt: string
@@ -27,10 +38,43 @@ export type RaceCardPhoto = {
    * in `races`.
    */
   circuitImageUrl?: string
+  /** Set when the race page hero has its own files and caption. */
+  hero?: RaceCardPhotoHero
   races: readonly RaceCardPhotoUse[]
 }
 
 export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
+  {
+    src: "/images/race-cards/sepang-motogp-2014-pack.webp",
+    alt: "A pack of MotoGP bikes leans through a wide corner on the opening lap, a Repsol Honda leading in the foreground, with a packed grandstand under a steel roof behind.",
+    author: "Box Repsol",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2014_Sepang.jpeg",
+    hero: {
+      width: 1600,
+      height: 900,
+      large: {
+        src: "/images/race-cards/sepang-motogp-2014-pack-1800.webp",
+        width: 1800,
+        height: 1012
+      },
+      mobile: {
+        src: "/images/race-cards/sepang-motogp-2014-pack-mobile.webp",
+        width: 960,
+        height: 1200
+      },
+      caption:
+        "Riders sweep through a corner in front of a packed grandstand on the opening lap of the 2014 Malaysian Grand Prix at Sepang."
+    },
+    races: [
+      {
+        slug: "grand-prix-of-malaysia-2026-motogp-2026",
+        name: "Grand Prix of Malaysia 2026"
+      }
+    ]
+  },
   {
     src: "/images/race-cards/valencia-motogp.webp",
     alt: "MotoGP riders on track at Circuit Ricardo Tormo",

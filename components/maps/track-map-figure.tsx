@@ -1,5 +1,6 @@
 import { BRAND_COLORS } from "@/lib/brand-colors"
 import type { TrackMapRecord } from "@/data/track-maps"
+import { cn } from "@/lib/utils"
 
 const OSM_COPYRIGHT = "https://www.openstreetmap.org/copyright"
 
@@ -39,23 +40,41 @@ export function TrackMapArt({ src, alt }: { src: string; alt: string }) {
   )
 }
 
+/** The credit for anything drawn from OpenStreetMap data. */
+export function OpenStreetMapDataCredit({
+  licence,
+  licenceUrl,
+  holder = "OpenStreetMap contributors",
+  holderUrl = OSM_COPYRIGHT,
+  className
+}: {
+  licence: string
+  licenceUrl: string
+  holder?: string
+  holderUrl?: string
+  className?: string
+}) {
+  return (
+    <p className={cn("attribution", className)} data-track-map-credit="">
+      Map data ©{" "}
+      <a href={holderUrl} rel="noopener noreferrer" target="_blank">
+        {holder}
+      </a>
+      ,{" "}
+      <a href={licenceUrl} rel="license noopener noreferrer" target="_blank">
+        {licence}
+      </a>
+    </p>
+  )
+}
+
 export function TrackMapCredit({ map }: { map: TrackMapRecord }) {
   if (map.source === "openstreetmap") {
     return (
-      <p className="attribution" data-track-map-credit="">
-        Map data ©{" "}
-        <a href={OSM_COPYRIGHT} rel="noopener noreferrer" target="_blank">
-          OpenStreetMap contributors
-        </a>
-        ,{" "}
-        <a
-          href={map.licenceUrl}
-          rel="license noopener noreferrer"
-          target="_blank"
-        >
-          {map.licence}
-        </a>
-      </p>
+      <OpenStreetMapDataCredit
+        licence={map.licence}
+        licenceUrl={map.licenceUrl}
+      />
     )
   }
 
