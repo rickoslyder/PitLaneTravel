@@ -53,7 +53,7 @@ export const PORTLAND_OFFICIAL_NAME = "OnlyBulls Grand Prix of Portland"
 const RACE_PAGE: IndyCarRacePage = {
   title: PORTLAND_2027_DISPLAY_TITLE,
   statusText:
-    '2027 tickets are "coming soon" and no prices are announced. Race day is Sunday, August 1, 2027. Every price on this page is a 2026 price, shown for reference.',
+    '2027 tickets are not on sale yet and no prices are announced. Race day is Sunday, August 1, 2027. Every price on this page is a 2026 price, shown for reference.',
   summary: {
     key: "summary",
     title: "Summary",
@@ -62,7 +62,7 @@ const RACE_PAGE: IndyCarRacePage = {
         paragraphs: [
           "IndyCar races at Portland International Raceway on Sunday, August 1, 2027. The race weekend runs from Friday, July 30 to Sunday, August 1.",
           "The raceway is city-owned, with a light-rail stop outside the gates. Green Savoree Portland, LLC runs the event.",
-          'The organiser says 2027 tickets are coming soon, with an email sign-up. The 2027 schedule isn\'t published yet.'
+          'The organiser says 2027 tickets are not on sale yet, with an email sign-up. The 2027 schedule isn\'t published yet.'
         ]
       }
     ]
@@ -112,7 +112,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Tickets",
-        text: "2027: coming soon. No date or prices yet.",
+        text: "2027: not on sale yet. No date or prices yet.",
         wide: true,
         sourceUrl: PRICING
       },
@@ -192,7 +192,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          '2027 tickets aren\'t on sale. The organiser\'s pricing page says "2027 tickets are coming soon" and offers an email sign-up. No date or prices are announced.'
+          '2027 tickets aren\'t on sale. The organiser\'s pricing page says 2027 tickets are not on sale yet and offers an email sign-up. No date or prices are announced.'
         ]
       },
       {
@@ -390,7 +390,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "Are 2027 tickets on sale?",
       answer:
-        "Not yet. The organiser says they are coming soon, with an email sign-up."
+        "Not yet. The organiser says they are not on sale yet, with an email sign-up."
     },
     {
       question: "How much are tickets?",
@@ -800,7 +800,7 @@ const TEMPLATE: IndyCarTemplate = {
       price: null,
       blankReason: "not_on_sale",
       summary:
-        'The organiser\'s pricing page says "2027 tickets are coming soon" and offers an email sign-up. No date or prices are announced.',
+        'The organiser\'s pricing page says 2027 tickets are not on sale yet and offers an email sign-up. No date or prices are announced.',
       includes: []
     }
   ],

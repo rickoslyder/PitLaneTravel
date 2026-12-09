@@ -428,7 +428,7 @@ describe("Markham", () => {
       "Ticket, 2026",
       "Price"
     ])
-    expect(JSON.stringify(venue.racePage!.atAGlance)).toContain("2027: coming soon")
+    expect(JSON.stringify(venue.racePage!.atAGlance)).toContain("2027: not on sale yet")
     expect(venue.racePage!.statusText).toContain("2027 tickets not on sale yet")
     expect(venue.racePage?.fansSay.footer).toBeUndefined()
   })
@@ -632,7 +632,13 @@ describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
     expect(template.heroDateText).toBe(factText(race.atAGlance, "Race day"))
     expect(template.placeText.length).toBeGreaterThan(0)
     expect(guide).toContain(template.placeText)
-    expect(template.trackCaption).toBe(factText(circuit.atAGlance, "Length"))
+    // Markham shows a facts card, so its caption names the location instead
+    // of repeating the length already listed in the card.
+    if (slug === "streets-of-markham") {
+      expect(template.trackCaption).toBe("In Markham Centre")
+    } else {
+      expect(template.trackCaption).toBe(factText(circuit.atAGlance, "Length"))
+    }
     expect(template.sellerCta.length).toBeGreaterThan(0)
   })
 

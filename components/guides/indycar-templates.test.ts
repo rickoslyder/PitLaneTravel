@@ -380,7 +380,7 @@ describe("IndyCar template structure", () => {
     )
     expect(photo).toContain('data-placeholder="photo"')
     expect(photo).toContain("aspect-ratio:16 / 9")
-    expect(photo).toContain("Photo coming soon")
+    expect(photo).toContain("Photograph")
     const map = renderToStaticMarkup(
       createElement(MapSlot, { ratio: IMS_MAP_WIDE.ratio })
     )

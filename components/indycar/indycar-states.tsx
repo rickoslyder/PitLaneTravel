@@ -64,23 +64,16 @@ export function IndyCarPhotoSlot({ className }: { className?: string }) {
   return (
     <Slot
       kind="photo"
-      title="Photo coming soon"
+      title="Photograph"
       text="We only use photos we have permission to publish."
       className={cn("aspect-video", className)}
     />
   )
 }
 
-/** Holds a map's place, at the map's size on each screen. */
-export function IndyCarMapSlot({ size }: { size: "outline" | "gettingThere" }) {
-  return size === "outline" ? (
-    <Slot
-      kind="map"
-      title="Track map being drawn"
-      text="The track facts beside it still apply."
-      className="indycar-slot-outline"
-    />
-  ) : (
+/** Holds the getting-there map's place while it is being drawn. */
+export function IndyCarMapSlot() {
+  return (
     <Slot
       kind="map"
       title="Getting-there map being drawn"

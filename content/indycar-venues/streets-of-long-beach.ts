@@ -1120,7 +1120,7 @@ const TEMPLATE: IndyCarTemplate = {
     "Children",
     "Race-day general admission"
   ],
-  trackCaption: factText(CIRCUIT_GUIDE.atAGlance, "Length"),
+  trackCaption: "Around the Long Beach Convention Center",
   priceCards: [
     {
       title: "General admission, three days",

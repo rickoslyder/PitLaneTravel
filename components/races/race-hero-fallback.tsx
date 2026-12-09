@@ -1,7 +1,5 @@
-import { Camera } from "lucide-react"
 import { CircuitTypeGlyph } from "@/components/circuits/circuit-type-glyph"
 import type { CircuitType } from "@/data/indycar-circuit-types"
-import { cn } from "@/lib/utils"
 
 /**
  * The race hero without a photograph: a copper tile with the circuit-type
@@ -25,21 +23,5 @@ export function RaceHeroFallback({
       />
       <div className="absolute inset-0 bg-black/30" data-race-hero-scrim="" />
     </div>
-  )
-}
-
-/** Says plainly that the photograph is still to come. */
-export function RacePhotoComingSoon({ className }: { className?: string }) {
-  return (
-    <p
-      className={cn(
-        "flex items-center gap-1.5 text-sm text-white/90",
-        className
-      )}
-      data-race-photo-pending=""
-    >
-      <Camera aria-hidden="true" className="size-4 shrink-0" />
-      Race photo coming soon.
-    </p>
   )
 }

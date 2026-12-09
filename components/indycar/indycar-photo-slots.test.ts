@@ -94,7 +94,7 @@ describe.each(built.map(venue => [venue.slug, venue] as const))(
         })
       )
       if (set?.hero) expect(hero).toContain(`src="${set.hero.src}"`)
-      else expect(hero).toContain("photo coming soon")
+      else expect(hero).toContain("data-race-hero-fallback")
 
       const html = render(createElement(IndyCarRaceTemplate, { venue }))
       const places = {

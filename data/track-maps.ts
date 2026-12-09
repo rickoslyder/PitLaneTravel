@@ -657,6 +657,24 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     ]
   },
   {
+    slug: "kansas-speedway",
+    name: "Kansas Speedway",
+    src: "/images/track-maps/kansas-speedway.svg",
+    author: "OpenStreetMap contributors",
+    licence: "ODbL",
+    licenceUrl: "https://opendatacommons.org/licenses/odbl/",
+    sourceUrl: "https://www.openstreetmap.org/way/37552701",
+    note: "Simplified and redrawn from OpenStreetMap geometry.",
+    source: "openstreetmap",
+    usedOn: [
+      { href: "/circuits/kansas-speedway", name: "the circuit guide" },
+      {
+        href: "/circuits/kansas-speedway/grandstands",
+        name: "the grandstand guide"
+      }
+    ]
+  },
+  {
     slug: "las-vegas-strip-circuit",
     name: "Las Vegas Strip Circuit",
     src: "/images/track-maps/las-vegas-strip-circuit.svg",
@@ -1221,6 +1239,26 @@ export function trackMapForSlug(
 ): TrackMapRecord | null {
   if (!slug) return null
   return BY_SLUG.get(slug) ?? null
+}
+
+/**
+ * Why a circuit's Track Map slot shows a facts card instead of a drawing.
+ * Visitor-facing wording. The default covers any layout without a diagram;
+ * overrides describe a circuit whose facility is mapped but has no single
+ * published racing line.
+ */
+export const DEFAULT_NO_MAP_REASON =
+  "We don't have a map of this layout yet. The key facts are below."
+
+export const TRACK_MAP_GAP_REASONS: Readonly<Record<string, string>> = {
+  "autodromo-oscar-y-juan-galvez":
+    "We don't have a map of the Grand Prix layout yet. The key facts are below."
+}
+
+/** The visitor-facing reason a circuit has no drawing. */
+export function noMapReason(slug: string | null | undefined): string | null {
+  if (!slug) return null
+  return TRACK_MAP_GAP_REASONS[slug] ?? DEFAULT_NO_MAP_REASON
 }
 
 /**

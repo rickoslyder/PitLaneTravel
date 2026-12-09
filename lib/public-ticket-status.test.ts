@@ -262,7 +262,7 @@ describe("2027 IndyCar ticket rows", () => {
     expect(
       raceKeyFacts(race({ slug: "indy-at-markham-2027-indycar-2027" }), NOW)
         .ticket?.label
-    ).toBe("Coming soon (sign up for alerts)")
+    ).toBe("Sign up for alerts (not on general sale yet)")
   })
 
   it("dates the Indianapolis 500 row with the venue guide's check", () => {

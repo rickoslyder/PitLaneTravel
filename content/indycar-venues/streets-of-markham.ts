@@ -62,7 +62,7 @@ const RACE_PAGE: IndyCarRacePage = {
         paragraphs: [
           'IndyCar returns to Markham, Ontario, in 2027. IndyCar\'s calendar lists the race weekend as August 13–15, with the race on Sunday, August 15. The organiser says its own 2027 dates "will be announced soon".',
           "The circuit is a temporary street circuit in Markham Centre, with a double-sided pit lane. It is IndyCar's home in Ontario after Toronto's Exhibition Place, which hosted the race from 1986 to 2025, with gaps. The first Markham race was in 2026.",
-          'Tickets for 2027 are "coming soon". The organiser says they go on sale "in the new year", with no date yet. Fans who bought a two-day grandstand ticket in 2026 get a priority window to renew.',
+          '2027 tickets are not on sale yet. The organiser says they go on sale "in the new year", with no date yet. Fans who bought a two-day grandstand ticket in 2026 get a priority window to renew.',
           "In 2026, all the Friday on-track sessions were cancelled. Don't plan a Friday-only trip until the 2027 programme is published."
         ]
       }
@@ -92,7 +92,7 @@ const RACE_PAGE: IndyCarRacePage = {
       { label: "Support series", text: "Not listed yet" },
       {
         label: "Tickets",
-        text: "2027: coming soon. In 2026, two-day general admission started at C$90.",
+        text: "2027: not on sale yet. In 2026, two-day general admission started at C$90.",
         wide: true
       },
       { label: "Currency", text: "Canadian dollars (C$)" },
@@ -174,7 +174,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          '2027 tickets aren\'t on sale yet. The official page says tickets "will be coming soon", with a sign-up for news. 2027 prices: Not listed yet.',
+          '2027 tickets aren\'t on sale yet. The official page says tickets are not on sale yet, with a sign-up for news. 2027 prices: Not listed yet.',
           {
             lead: "For reference, 2026.",
             text: "Prices were in Canadian dollars, with taxes included and no ticket fees."
@@ -672,13 +672,13 @@ const TEMPLATE: IndyCarTemplate = {
     "Currency",
     "Organiser"
   ],
-  trackCaption: factText(CIRCUIT_GUIDE.atAGlance, "Length"),
+  trackCaption: "In Markham Centre",
   priceCards: [
     {
       title: "2027 tickets",
       price: null,
       blankReason: "not_on_sale",
-      summary: 'Tickets for 2027 are "coming soon".',
+      summary: "2027 tickets are not on sale yet.",
       includes: [
         {
           included: true,

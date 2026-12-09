@@ -33,7 +33,7 @@ export interface RaceKeyFacts {
 const TICKET_LABELS: Record<RaceTicketStatus, string> = {
   on_sale: "On sale",
   waitlist: "Waitlist open (not on general sale yet)",
-  coming_soon: "Coming soon (sign up for alerts)",
+  coming_soon: "Sign up for alerts (not on general sale yet)",
   register_interest: "Register interest (not on general sale yet)",
   renewals_or_presale_only:
     "Renewals or presale only (not on general sale yet)",

@@ -107,7 +107,7 @@ export function PhotoSlot({
         <Slot
           kind="photo"
           ratio={ratio}
-          title="Photo coming soon"
+          title="Photograph"
           text="We only use photos we have permission to publish."
         />
       )}
@@ -149,13 +149,7 @@ export function HeroTile({
       <div className="icg-hero-art" aria-hidden="true">
         <CircuitTypeGlyph type={circuitType} />
       </div>
-      <div className="icg-hero-inner">
-        {children}
-        <p className="text-muted-foreground mt-3 flex items-center gap-1.5 text-sm">
-          <Camera aria-hidden="true" className="size-4" />
-          Race photo coming soon.
-        </p>
-      </div>
+      <div className="icg-hero-inner">{children}</div>
     </div>
   )
 }

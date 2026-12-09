@@ -11,9 +11,9 @@ import type {
 } from "@/content/indycar-venues/types"
 import type { InlineMap } from "@/data/indycar-venue-maps"
 import { cn } from "@/lib/utils"
+import { TrackMapVisual } from "@/components/races/track-map-visual"
 import { indyCarBlankPrice, indyCarPrice } from "./indycar-format"
 import { IndyCarInlineMap, IndyCarMapCredit } from "./indycar-map"
-import { IndyCarMapSlot } from "./indycar-states"
 import "@/styles/indycar-venue.css"
 
 /** "7 stands · from US$123", or "2 stands · all sold out". */
@@ -205,7 +205,7 @@ export function IndyCarSeatingPicker({
               </figcaption>
             </>
           ) : (
-            <IndyCarMapSlot size="outline" />
+            <TrackMapVisual slug={slug} />
           )}
         </figure>
         <div className="min-w-0 space-y-3">

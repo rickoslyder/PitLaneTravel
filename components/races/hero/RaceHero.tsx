@@ -12,10 +12,7 @@ import {
   formatRaceDateRange
 } from "@/lib/race-datetime"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
-import {
-  RaceHeroFallback,
-  RacePhotoComingSoon
-} from "@/components/races/race-hero-fallback"
+import { RaceHeroFallback } from "@/components/races/race-hero-fallback"
 import { RaceTicketStatusChip } from "@/components/races/ticket-status-chip"
 import { CIRCUIT_TYPE_LABELS } from "@/data/indycar-circuit-types"
 import {
@@ -46,7 +43,6 @@ import type { TicketListingState } from "@/components/races/tickets/ticket-avail
 import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
 import { TicketNote } from "@/components/races/tickets/ticket-note"
 import { HeroTicketCta } from "./HeroTicketCta"
-import { hidesPhotoPendingNote } from "@/lib/race-page-overrides"
 
 function remainingUntil(target: Date, now: Date) {
   const difference = target.getTime() - now.getTime()
@@ -317,7 +313,6 @@ export function RaceHero({
                 </span>
               </p>
             ) : null}
-            {photo ? null : <RacePhotoComingSoon className="mt-3" />}
           </div>
           {photo ? (
             <RaceVenueHeroCredits
@@ -485,9 +480,6 @@ export function RaceHero({
               {shareButton}
             </div>
             {notListedNote}
-            {showPhoto || night || hidesPhotoPendingNote(race.slug) ? null : (
-              <RacePhotoComingSoon className="mt-1" />
-            )}
           </div>
         </div>
       </div>

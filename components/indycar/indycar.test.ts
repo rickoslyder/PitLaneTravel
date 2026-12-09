@@ -639,7 +639,7 @@ describe("the batch C guides on their pages", () => {
       "portland-international-raceway",
       "Portland International Raceway",
       "road",
-      "2027: coming soon. No date or prices yet."
+      "2027: not on sale yet. No date or prices yet."
     ],
     [
       "milwaukee-mile",
@@ -661,7 +661,7 @@ describe("the batch C guides on their pages", () => {
       const html = render(createElement(IndyCarRaceTemplate, { venue }))
       const visible = html.replace(/<[^>]+>/g, " ")
       expect(html, slug).toContain('data-tile-state="pending"')
-      expect(html, slug).toContain('data-indycar-slot="map"')
+      expect(html, slug).toContain("data-track-map-art")
       expect(visible, slug).toContain(line)
       expect(visible, slug).toContain("Not on PitLane Travel yet.")
       expect(html, slug).not.toContain("data-fan-report-block")

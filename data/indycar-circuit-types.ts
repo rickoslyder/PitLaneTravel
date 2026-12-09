@@ -1,8 +1,9 @@
 /**
- * Layout type for each circuit that hosts, or has hosted, an IndyCar round.
- * Keyed by circuit slug (the slugified stored circuit name, which is also the
- * `/circuits/{slug}` path). A circuit that is not listed has no known type:
- * callers draw the generic racing-line glyph and show no type label.
+ * Layout type for each circuit whose type the site knows, across the series
+ * (IndyCar, Formula E, MotoGP and more). Keyed by circuit slug (the slugified
+ * stored circuit name, which is also the `/circuits/{slug}` path). A circuit
+ * that is not listed has no known type: callers draw the generic racing-line
+ * glyph and show no type label.
  */
 
 import { slugify } from "@/lib/series"
@@ -31,13 +32,18 @@ export const INDYCAR_CIRCUIT_TYPES: Readonly<Record<string, CircuitType>> = {
   "weathertech-raceway-laguna-seca": "road",
   "circuit-de-barcelona-catalunya": "road",
   "portland-international-raceway": "road",
+  "autodromo-oscar-y-juan-galvez": "road",
   // Street circuits
   "streets-of-long-beach": "street",
   "streets-of-st-petersburg": "street",
   "streets-of-detroit": "street",
   "streets-of-arlington": "street",
   "streets-of-markham": "street",
-  "streets-of-washington-temporary-circuit-around-the-national-mall": "street"
+  "streets-of-washington-temporary-circuit-around-the-national-mall": "street",
+  "excel-london-circuit": "street",
+  "sanya-street-circuit-haitang-bay-circuit": "street",
+  "tempelhof-airport-street-circuit": "street",
+  "tokyo-street-circuit": "street"
 }
 
 /** The layout type for a circuit slug, or null when none is on file. */

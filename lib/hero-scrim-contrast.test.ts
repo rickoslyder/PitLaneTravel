@@ -90,13 +90,11 @@ describe("race hero fallback contrast", () => {
 
     expect(hero).not.toContain("placeholder.jpg")
     expect(hero).toContain("<RaceHeroFallback")
-    expect(hero).toContain("<RacePhotoComingSoon")
     expect(fallback).toContain("from-copper-800 to-copper-900")
     expect(fallback).toContain("<CircuitTypeGlyph")
     expect(fallback).toContain("bg-black/30")
     expect(fallback).toContain("data-race-hero-fallback")
     expect(fallback).toContain("data-race-hero-scrim")
-    expect(fallback).toContain("Race photo coming soon.")
     expect(hero).toContain(
       "const showPhoto = Boolean(cardImage.src) && !photoFailed"
     )

@@ -896,7 +896,7 @@ const TEMPLATE: IndyCarTemplate = {
     "Children",
     "TV"
   ],
-  trackCaption: factText(CIRCUIT_GUIDE.atAGlance, "Length"),
+  trackCaption: "Around AT&T Stadium and Globe Life Field",
   priceCards: [
     {
       title: "General admission, three-day weekend",

@@ -18,7 +18,6 @@ import { LapRecord, lapRecordHasData } from "../track-info/LapRecord"
 import { CircuitHistory } from "../history/CircuitHistory"
 import { TrackMap } from "../track-map"
 import { circuitFactsForRace } from "@/lib/circuit-facts"
-import { raceTrackMap } from "@/lib/race-track-map"
 import {
   finishedRaceSentence,
   replacedRoundDescription
@@ -61,14 +60,6 @@ interface RaceInfoTabProps {
   raceFacts?: RaceInfoFillOptions["raceFacts"]
 }
 
-function raceTrackDiagram(race: RaceWithDetails) {
-  return raceTrackMap({
-    seriesSlug: race.series?.slug,
-    circuitName: race.circuit?.name,
-    storedUrl: race.circuit?.track_map_url
-  })
-}
-
 function raceCircuitFacts(race: RaceWithDetails, options: RaceInfoFillOptions) {
   return circuitFactsForRace(race, {
     hasPublishedLength: options.raceFacts?.circuit.length_km != null
@@ -90,7 +81,7 @@ export function raceInfoContent(
   const showCircuit =
     raceCircuitFacts(race, options).length > 0 || lapRecordHasData(race)
   const hasLegacyContent = Boolean(
-    description || showCircuit || raceTrackDiagram(race) || history
+    description || showCircuit || race.circuit?.name || history
   )
   const fill = buildRaceInfoFill(race, {
     omitCircuitStats: showCircuit,
@@ -696,7 +687,7 @@ export function RaceInfoTab({
   const hasLapRecord = lapRecordHasData(race)
   const showCircuit = facts.length > 0 || hasLapRecord
   const trackMapUrl = race.circuit?.track_map_url
-  const hasTrackMap = Boolean(raceTrackDiagram(race))
+  const hasTrackMap = Boolean(race.circuit)
   const { fill: rawFill } = raceInfoContent(race, history, {
     sessions,
     result,
@@ -829,6 +820,7 @@ export function RaceInfoTab({
               trackMapUrl={trackMapUrl}
               name={race.circuit?.name || race.name}
               circuitName={race.circuit?.name}
+              circuit={race.circuit}
               seriesSlug={race.series?.slug}
             />
           </section>

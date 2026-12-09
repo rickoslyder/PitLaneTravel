@@ -64,7 +64,7 @@ export function IndyCarGettingThere({
             <IndyCarGettingThereMap slug={venue.slug} map={maps.gettingThere} />
           ) : (
             <div className="p-3">
-              <IndyCarMapSlot size="gettingThere" />
+              <IndyCarMapSlot />
             </div>
           )}
           <figcaption className="space-y-3 p-4">

@@ -6,6 +6,7 @@ import {
   TicketsEmptyState
 } from "@/components/races/tickets/TicketsEmptyState"
 import { StatusChip } from "@/components/races/ticket-status-chip"
+import { TrackMapVisual } from "@/components/races/track-map-visual"
 import {
   getBuiltIndyCarVenueForRace,
   type IndyCarVenue
@@ -43,11 +44,7 @@ import { IndyCarSecNav } from "./indycar-sec-nav"
 import { IndyCarSeatingPicker } from "./indycar-seating"
 import { SourceLink } from "./indycar-section"
 import { IndyCarSourceList } from "./indycar-sources"
-import {
-  IndyCarMapSlot,
-  IndyCarPendingNote,
-  IndyCarPhotoSlot
-} from "./indycar-states"
+import { IndyCarPendingNote, IndyCarPhotoSlot } from "./indycar-states"
 import { indyCarPlainText, IndyCarText } from "./indycar-text"
 
 /** The page sections, in order. */
@@ -250,14 +247,14 @@ export function IndyCarRaceTemplate({
               ))}
             </dl>
             <figure className="bg-card min-w-0 self-start overflow-hidden rounded-lg border">
-              <div className="p-3">
+              <div className="space-y-2 p-3">
                 {maps ? (
                   <IndyCarInlineMap
                     map={maps.outline}
                     id={`${venue.slug}-outline`}
                   />
                 ) : (
-                  <IndyCarMapSlot size="outline" />
+                  <TrackMapVisual slug={venue.slug} />
                 )}
               </div>
               <figcaption className="space-y-1 border-t p-3">

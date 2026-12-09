@@ -11,20 +11,74 @@ import { slugify } from "@/lib/series"
 const ABU_DHABI_MAP =
   "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_maps/abu_dhabi_circuit.png"
 
+const root = process.cwd()
+
+const FACTS_CIRCUITS: Array<{
+  slug: string
+  name: string
+  series: string
+}> = [
+  {
+    slug: "excel-london-circuit",
+    name: "ExCeL London Circuit",
+    series: "formula-e"
+  },
+  {
+    slug: "sanya-street-circuit-haitang-bay-circuit",
+    name: "Sanya Street Circuit (Haitang Bay Circuit)",
+    series: "formula-e"
+  },
+  {
+    slug: "streets-of-arlington",
+    name: "Streets of Arlington",
+    series: "indycar"
+  },
+  {
+    slug: "streets-of-long-beach",
+    name: "Streets of Long Beach",
+    series: "indycar"
+  },
+  { slug: "streets-of-markham", name: "Streets of Markham", series: "indycar" },
+  {
+    slug: "streets-of-washington-temporary-circuit-around-the-national-mall",
+    name: "Streets of Washington (temporary circuit around the National Mall)",
+    series: "indycar"
+  },
+  {
+    slug: "tempelhof-airport-street-circuit",
+    name: "Tempelhof Airport Street Circuit",
+    series: "formula-e"
+  },
+  {
+    slug: "tokyo-street-circuit",
+    name: "Tokyo Street Circuit",
+    series: "formula-e"
+  },
+  {
+    slug: "autodromo-oscar-y-juan-galvez",
+    name: "Autódromo Oscar y Juan Gálvez",
+    series: "motogp"
+  }
+]
+
 describe("TrackMap", () => {
-  it("renders nothing without a map url", () => {
-    expect(
-      renderToStaticMarkup(
-        createElement(TrackMap, {
-          trackMapUrl: null,
-          name: "Yas Marina",
-          seriesSlug: "f1"
-        })
-      )
-    ).toBe("")
+  it("renders a facts card with a reason when the circuit has no drawing", () => {
+    const html = renderToStaticMarkup(
+      createElement(TrackMap, {
+        name: "Sanya Street Circuit (Haitang Bay Circuit)",
+        circuitName: "Sanya Street Circuit (Haitang Bay Circuit)",
+        seriesSlug: "formula-e"
+      })
+    )
+
+    expect(html).toContain("data-track-map-facts")
+    expect(html).toContain("Street circuit")
+    expect(html).toContain("The key facts are below.")
+    expect(html).not.toContain("data-track-map-credit")
+    expect(html).not.toContain("data-track-map-art")
   })
 
-  it("serves the circuit map through next/image, lazy, inside the 16:9 frame", () => {
+  it("serves the stored Formula 1 diagram through next/image, lazy, inside the 16:9 frame", () => {
     const html = renderToStaticMarkup(
       createElement(TrackMap, {
         trackMapUrl: ABU_DHABI_MAP,
@@ -43,7 +97,59 @@ describe("TrackMap", () => {
     expect(html).not.toMatch(
       /<img[^>]*src="https:\/\/vsszkzazjhvlecyryzon\.supabase\.co/
     )
-    expect(html).toContain(encodeURIComponent(ABU_DHABI_MAP))
+    expect(html).not.toContain("data-track-map-facts")
+  })
+
+  it("serves the licensed Kansas Speedway oval, never a facts card", () => {
+    const local = trackMapForSlug("kansas-speedway")
+    expect(local).toBeTruthy()
+    const html = renderToStaticMarkup(
+      createElement(TrackMap, {
+        name: "Kansas Speedway",
+        circuitName: "Kansas Speedway",
+        seriesSlug: "indycar"
+      })
+    )
+
+    expect(html).toContain(local!.src)
+    expect(html).toContain("data-track-map-credit")
+    expect(html).not.toContain("data-track-map-facts")
+  })
+
+  it("gives every gap circuit a facts card, never an official graphic", () => {
+    for (const circuit of FACTS_CIRCUITS) {
+      const local = trackMapForSlug(circuit.slug)
+      expect(local, circuit.slug).toBeNull()
+      const html = renderToStaticMarkup(
+        createElement(TrackMap, {
+          name: circuit.name,
+          circuitName: circuit.name,
+          seriesSlug: circuit.series
+        })
+      )
+      expect(html, circuit.slug).toContain("data-track-map-facts")
+      expect(html, circuit.slug).not.toContain("data-track-map-art")
+      expect(html, circuit.slug).not.toContain("circuit_maps")
+      expect(html, circuit.slug).not.toContain("formula1.com")
+    }
+  })
+
+  it("stops serialising the legacy official map url to the page", () => {
+    const racePage = readFileSync(
+      path.join(root, "app/races/[id]/page.tsx"),
+      "utf8"
+    )
+    const tripPage = readFileSync(
+      path.join(root, "app/trips/[id]/page.tsx"),
+      "utf8"
+    )
+
+    expect(racePage).toMatch(/track_map_url:\s*null/)
+    expect(tripPage).toMatch(/track_map_url:\s*null/)
+    expect(racePage).not.toMatch(/track_map_url:\s*circuitData\.trackMapUrl/)
+    expect(tripPage).not.toMatch(
+      /track_map_url:\s*circuitResult\.data\.trackMapUrl/
+    )
   })
 })
 
