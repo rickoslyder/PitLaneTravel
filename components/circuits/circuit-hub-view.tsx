@@ -35,6 +35,11 @@ import {
   CircuitTravelFactCards,
   CircuitTravelSections
 } from "@/components/circuits/circuit-travel-sections"
+import {
+  CircuitHubOfficialStands,
+  CircuitHubTrackMap
+} from "@/components/circuits/circuit-hub-extras"
+import { circuitHubExtras } from "@/data/circuit-hub-extras"
 import { IndyCarCircuitBlock } from "@/components/indycar/indycar-circuit-block"
 import { withIndyCarFaqJsonLd } from "@/components/indycar/indycar-json-ld"
 import { IndyCarPhotoFigure } from "@/components/indycar/indycar-photo"
@@ -692,6 +697,7 @@ export function CircuitHubView({
     hub.sections.some(section => section.id === id)
   const navSections = hub.sections.filter(section => section.id !== "key-facts")
   const indycar = getBuiltIndyCarVenue(hub.slug)
+  const extras = circuitHubExtras(hub.slug)
   const otherSeries = hub.series.filter(name => !/indycar/i.test(name))
   const jsonLd = withIndyCarFaqJsonLd(
     buildCircuitHubJsonLd(hub),
@@ -715,6 +721,9 @@ export function CircuitHubView({
       ) : null}
       {hub.travel ? <CircuitTravelFactCards travel={hub.travel} /> : null}
       {has("key-facts") ? <KeyFacts hub={hub} /> : null}
+      {extras ? (
+        <CircuitHubTrackMap slug={extras.trackMapSlug} name={hub.name} />
+      ) : null}
       {hub.overviewPhoto ? (
         hub.overviewPhotoMobile ? (
           <ResponsiveHubPhoto
@@ -757,6 +766,12 @@ export function CircuitHubView({
       {has("races") ? <Races hub={hub} /> : null}
       {has("tickets") ? <Tickets hub={hub} /> : null}
       {hub.seating ? <Seating seating={hub.seating} /> : null}
+      {extras && !hub.seating ? (
+        <CircuitHubOfficialStands
+          seating={extras.seating}
+          heading={CIRCUIT_HUB_SECTION_LABELS.seating}
+        />
+      ) : null}
       <IndyCarCircuitBlock venue={indycar} otherSeries={otherSeries} />
       {hub.travel ? (
         <CircuitTravelSections hub={hub} />

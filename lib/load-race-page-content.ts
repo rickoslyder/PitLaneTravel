@@ -13,6 +13,7 @@ import {
 import { getRaceFactsContent } from "@/lib/race-facts-content"
 import { officialSessionRows, type RaceFacts } from "@/lib/race-facts"
 import { slugify } from "@/lib/series"
+import { travelContentForSeries } from "@/lib/series-travel-content"
 import type { TransportInfoRow } from "@/lib/transport-info"
 import type { RaceWithDetails } from "@/types/race"
 import type { SelectCircuitLocation } from "@/db/schema"
@@ -91,8 +92,12 @@ export function loadTravelContentForRace(
   race: RaceWithDetails
 ): CircuitTravelContent | null {
   const slug = circuitContentSlug(race)
-  const raw = slug ? getCircuitTravelContent(slug) : null
-  if (!raw) return null
+  const published = slug ? getCircuitTravelContent(slug) : null
+  if (!published) return null
+  const raw = travelContentForSeries(published, {
+    seriesSlug: race.series?.slug,
+    season: race.season
+  })
   const airports = airportsForCircuit(race.circuit)
   return applyOfficialCuratedDistances(
     applyStoredAirports(
