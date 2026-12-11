@@ -13,9 +13,10 @@ Instructions for the scheduled **`Pit Lane lead`** run (every 3 hours). Any T3 a
 
 ### 1. Sync and read state
 
-1. Pull latest `main` without force (`git fetch origin` and fast-forward `main` or branch from `origin/main`). Never discard existing uncommitted edits in a shared checkout.
-2. Read [`AGENTS.md`](../../AGENTS.md), [`docs/agents/BACKLOG.md`](./BACKLOG.md), and [`docs/agents/DECISIONS.md`](./DECISIONS.md).
-3. Check active T3 threads/workers so you respect the concurrency limit: **maximum 3 concurrent threads** (**2** if `npm ci` or `npm run build` is running on the same machine).
+1. Pull latest refs without force (`git fetch origin` and fast-forward `main` or branch from `origin/main`). Never discard existing uncommitted edits in a shared checkout.
+2. Read [`AGENTS.md`](../../AGENTS.md) and [`docs/agents/DECISIONS.md`](./DECISIONS.md) from `origin/main`.
+3. Read [`docs/agents/BACKLOG.md`](./BACKLOG.md) and [`docs/agents/LEAD-LOG.md`](./LEAD-LOG.md) from the shared state branch **`origin/docs/lead-state`** whenever it exists and is ahead of `origin/main` (otherwise read from `origin/main`), so every machine sees in-flight ownership and prior run logs even before a state PR merges.
+4. Check active T3 threads/workers so you respect the concurrency limit: **maximum 3 concurrent threads** (**2** if `npm ci` or `npm run build` is running on the same machine).
 
 ### 2. Tend in-flight PRs
 
@@ -61,8 +62,8 @@ Instructions for the scheduled **`Pit Lane lead`** run (every 3 hours). Any T3 a
    - Verified: </workspace/state/review/pitlane-lead/<date>/... or "none (blocked/docs-only)">
    - Blocked / Next: <blocked-on-Richard item + exact ask, next top todo, or "nothing actionable — stopped">
    ```
-3. Persist updates to `docs/agents/BACKLOG.md` and `docs/agents/LEAD-LOG.md` via either a **small docs PR** or a **direct commit to a dedicated docs branch** (for example `docs/lead-state`). Never force-push and never push directly to `main`.
-4. If nothing was actionable across steps 2–5, still append the 5-line log entry (or skip opening a noisy empty PR if no state changed) and stop.
+3. Persist updates to `docs/agents/BACKLOG.md` and `docs/agents/LEAD-LOG.md` on the canonical shared docs branch **`docs/lead-state`** (create from `origin/main` if absent, or fast-forward / merge `origin/main` into `origin/docs/lead-state` before committing — never force-push and never push directly to `main`), then push `origin/docs/lead-state` so the next run on any machine reads the updated state in Step 1. Keep one rolling small docs PR open from `docs/lead-state` into `main` (or open a small PR per update) so state lands cleanly on `main`.
+4. If nothing was actionable across steps 2–5, still append the 5-line log entry on `docs/lead-state` and push it (without opening duplicate PRs) and stop.
 
 ### 7. Final report
 
