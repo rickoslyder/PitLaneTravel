@@ -16,7 +16,7 @@
         "overridesStoredDistance": true
       },
       {
-        "name": "Atlanta Hartsfield-Jackson International Airport",
+        "name": "Hartsfield-Jackson Atlanta International Airport",
         "code": "ATL",
         "distance": null,
         "note": "Hire a car and take the I-20.",
@@ -57,7 +57,7 @@
               "text": "23 km (14 miles) from the circuit. Hire a car, or take a taxi or rideshare."
             },
             {
-              "label": "Atlanta Hartsfield-Jackson International Airport (ATL)",
+              "label": "Hartsfield-Jackson Atlanta International Airport (ATL)",
               "text": "Hire a car and take the I-20."
             }
           ],
