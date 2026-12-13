@@ -84,7 +84,7 @@ describe("2027 F1 ticket on-sale guide", () => {
         .map(row => row.race.split(" (")[0])
     ).toEqual(["China", "Türkiye", "Las Vegas", "Qatar", "Abu Dhabi"])
     expect(guide!.body).toContain(
-      "**Count on Nov 28, 2026:** 16 Confirmed, 3 Reported (Portugal, Hungary's opening date, and São Paulo's phase dates) and 5 Not announced."
+      "**Count on Dec 13, 2026:** 16 Confirmed, 3 Reported (Portugal, Hungary's opening date, and São Paulo's phase dates) and 5 Not announced."
     )
     const nextSales = guide!.body.split("## Next sales to watch")[1] ?? ""
     expect(nextSales.indexOf("**Suzuka:")).toBeLessThan(
@@ -117,15 +117,17 @@ describe("2027 F1 ticket on-sale guide", () => {
       "On sale: **Confirmed**. Phase dates: **Reported**"
     )
     expect(saoPaulo?.onSaleDate).toContain(
-      "Porto Bank cardholders from Mon, Nov 9, 2026, 12:00 BRT / 15:00 UK (reported)"
+      "Porto Bank cardholders from Mon, Nov 9, 2026, 12:00 BRT / 15:00 UK"
     )
     expect(saoPaulo?.onSaleDate).toContain(
-      "Amex Thu, Nov 12, 2026, 12:00 BRT / 15:00 UK (reported)"
+      "Amex Thu, Nov 12; general sale Mon, Nov 16"
     )
     expect(saoPaulo?.onSaleDate).toContain(
-      "General sale Mon, Nov 16, 2026, 12:00 BRT / 15:00 UK (reported)"
+      "general sale Mon, Nov 16, 12:00 BRT / 15:00 UK"
     )
-    expect(saoPaulo?.onSaleDate).toContain("Limit 4 per CPF (reported)")
+    expect(saoPaulo?.onSaleDate).toContain(
+      "limit 4 per CPF (as of Nov 9, 2026)"
+    )
     expect(saoPaulo?.onSaleDate).toContain("Eventim")
     expect(saoPaulo?.seller).toContain("Eventim")
     expect(saoPaulo?.source).toContain("https://www.eventim.com.br/f1saopaulo")

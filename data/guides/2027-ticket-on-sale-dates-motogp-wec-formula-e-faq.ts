@@ -23,7 +23,7 @@ export const motogpWecFormulaETicketSaleFaq = {
       name: "When do WEC 2027 tickets go on sale?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "They are on sale now for most rounds. FIA WEC's ticketing page shows a buy link for Qatar, Imola, Silverstone, Spa-Francorchamps, Le Mans, São Paulo, Austin and Fuji, and \"coming soon\" for Bahrain (November 4–6). Imola's own page says early-bird prices run until December 31, 2026 with a second sales phase from January 1, 2027. Check each organiser's page for the round you want. Checked on November 28, 2026."
+        text: "They are on sale now for most rounds. FIA WEC's ticketing page shows a buy link for Qatar, Imola, Silverstone, Spa-Francorchamps, Le Mans, São Paulo, Austin and Fuji, and \"coming soon\" for Bahrain (November 4–6). Imola's own page said early-bird prices run until December 31, 2026 with a second sales phase from January 1, 2027. Check each organiser's page for the round you want. Checked on fiawec.com on December 13, 2026, and on Imola's page on November 28, 2026."
       }
     },
     {
@@ -39,7 +39,7 @@ export const motogpWecFormulaETicketSaleFaq = {
       name: "How can I find out when a MotoGP round I want goes on sale?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: 'MotoGP says to sign up on its official pages to find out when your chosen events go on sale, and its official Premier packages page says you can join a waitlist if your chosen Grand Prix is not yet on sale. Check the official ticket store, where each round shows either "Buy now" or "Sign up". Checked on motogp.com on November 28, 2026.'
+        text: 'MotoGP says to sign up on its official pages to find out when your chosen events go on sale, and its official Premier packages page says you can join a waitlist if your chosen Grand Prix is not yet on sale. Check the official ticket store, where each round shows either "Buy now" or "Sign up". Checked on the MotoGP ticket store on December 13, 2026, and on the Premier packages page on November 28, 2026.'
       }
     }
   ]
