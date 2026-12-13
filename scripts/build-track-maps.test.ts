@@ -68,7 +68,9 @@ const allJobs = (): CircuitJob[] => [
   job(OPTIONAL)
 ]
 
-function record(slug: string, name: string, note = "old"): TrackMapRecord {
+type TestRecord = TrackMapRecord & { source: "openstreetmap" }
+
+function record(slug: string, name: string, note = "old"): TestRecord {
   return {
     slug,
     name,
