@@ -1,11 +1,14 @@
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
+import type { SelectCircuit } from "@/db/schema/circuits-schema"
 import type { SelectGrandstand } from "@/db/schema/grandstands-schema"
 import {
   GRANDSTAND_METHOD_NOTE,
-  GRANDSTAND_PRICE_LEGEND
+  GRANDSTAND_PRICE_LEGEND,
+  GRANDSTAND_VIEW_LEGEND
 } from "@/lib/grandstand-copy"
+import { seedGrandstandsForCircuit } from "@/lib/grandstand-seed-fallback"
 import { GrandstandComparison } from "./grandstand-comparison"
 
 function stand(overrides: Partial<SelectGrandstand> = {}): SelectGrandstand {
@@ -156,5 +159,107 @@ describe("GrandstandComparison table", () => {
     expect(html.match(/data-grandstand-legend/g)).toHaveLength(1)
     expect(html).toContain('id="grandstand-club-corner"')
     expect(html.slice(sectionsAt)).not.toMatch(/grid-cols-3|md:grid-cols-2/)
+  })
+
+  it("omits columns whose cells would all be dashes and filters with only Any", () => {
+    const html = render([
+      stand({
+        viewRating: null,
+        priceTier: null,
+        bestFor: "Best for overtaking"
+      }),
+      stand({
+        id: "44444444-4444-4444-8444-444444444444",
+        name: "Turn 3",
+        slug: "turn-3",
+        viewRating: null,
+        priceTier: null,
+        bestFor: "Best for braking"
+      })
+    ])
+
+    const table = html.slice(html.indexOf("<table"), html.indexOf("</table>"))
+    expect(
+      [...table.matchAll(/<th[^>]*scope="col"[^>]*>([^<]*)</g)].map(m => m[1])
+    ).toEqual(["Name", "Covered", "Big screen", "Best for"])
+    expect(table).not.toContain(">—<")
+    expect(html).toContain('id="grandstand-filter-cover"')
+    expect(html).not.toContain('id="grandstand-filter-price"')
+    expect(html).toContain('id="grandstand-filter-best-for"')
+    expect(html).not.toContain(GRANDSTAND_PRICE_LEGEND)
+    expect(html).not.toContain(GRANDSTAND_VIEW_LEGEND)
+  })
+
+  it("omits only the empty View column while keeping Price and its legend", () => {
+    const html = render([
+      stand({
+        viewRating: null,
+        priceTier: "premium",
+        bestFor: null
+      })
+    ])
+
+    const table = html.slice(html.indexOf("<table"), html.indexOf("</table>"))
+    expect(
+      [...table.matchAll(/<th[^>]*scope="col"[^>]*>([^<]*)</g)].map(m => m[1])
+    ).toEqual(["Name", "Covered", "Big screen", "Price"])
+    expect(table).not.toContain(">—<")
+    expect(html).toContain('id="grandstand-filter-price"')
+    expect(html).not.toContain('id="grandstand-filter-best-for"')
+    expect(html).toContain(GRANDSTAND_PRICE_LEGEND)
+    expect(html).not.toContain(GRANDSTAND_VIEW_LEGEND)
+  })
+
+  it("uses the visible column count for the empty filter message colSpan", () => {
+    const html = renderToStaticMarkup(
+      createElement(GrandstandComparison, {
+        circuitName: "Silverstone Circuit",
+        grandstands: [stand({ viewRating: null, priceTier: null })],
+        filters: { cover: "uncovered", price: "", bestFor: "" }
+      })
+    )
+
+    expect(html).toContain('colSpan="4"')
+    expect(html).toContain("No grandstands match these filters.")
+  })
+
+  it("renders all six Chang International Circuit seed stands with sourced View and Price values", () => {
+    const changCircuit: SelectCircuit = {
+      id: "circuit-chang",
+      name: "Chang International Circuit",
+      location: "Buriram",
+      country: "Thailand",
+      latitude: "14.9",
+      longitude: "103.0",
+      imageUrl: null,
+      trackMapUrl: null,
+      timezoneId: null,
+      timezoneName: null,
+      openf1Key: null,
+      openf1ShortName: null,
+      websiteUrl: null,
+      createdAt: new Date(0),
+      updatedAt: new Date(0)
+    }
+    const html = renderToStaticMarkup(
+      createElement(GrandstandComparison, {
+        circuitName: changCircuit.name,
+        circuitSlug: "chang-international-circuit",
+        grandstands: seedGrandstandsForCircuit(changCircuit)
+      })
+    )
+
+    const table = html.slice(html.indexOf("<table"), html.indexOf("</table>"))
+    expect(
+      [...table.matchAll(/<th[^>]*scope="col"[^>]*>([^<]*)</g)].map(m => m[1])
+    ).toEqual(["Name", "View", "Covered", "Big screen", "Price", "Best for"])
+    expect(table).not.toContain(">—<")
+    expect(table).toContain("5/5")
+    expect(table).toContain("4/5")
+    expect(table).toContain("Premium")
+    expect(table).toContain("Mid-range")
+    expect(table).toContain("Budget")
+    expect(html).toContain('id="grandstand-filter-price"')
+    expect(html).toContain(GRANDSTAND_METHOD_NOTE)
   })
 })
