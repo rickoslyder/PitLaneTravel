@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { INDYCAR_2027_WEEKENDS } from "@/data/indycar-2027-weekends"
+import { INDYCAR_2027_TRACKER } from "@/data/guides/indycar-2027-ticket-tracker"
 import { applyIndycar2027Overlay } from "@/lib/indycar-2027-weekends"
 import { formatRaceWeekendLabel } from "@/lib/race-datetime"
 
@@ -82,5 +83,41 @@ describe("2027 IndyCar weekend overlay", () => {
     for (const slug of Object.keys(INDYCAR_2027_WEEKENDS)) {
       expect(slug).toMatch(/-2027-indycar-2027$/)
     }
+  })
+
+  it("gives every one of the 18 rounds a full weekend", () => {
+    expect(INDYCAR_2027_TRACKER).toHaveLength(18)
+    const rounds = INDYCAR_2027_TRACKER.map(row => row.raceSlug)
+    for (const slug of Object.keys(INDYCAR_2027_WEEKENDS)) {
+      expect(rounds, slug).toContain(slug)
+    }
+    for (const { raceSlug, raceDay } of INDYCAR_2027_TRACKER) {
+      const { weekendStart, weekendEnd } = INDYCAR_2027_WEEKENDS[raceSlug] ?? {}
+      expect(weekendStart, raceSlug).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      expect(weekendEnd, raceSlug).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      expect(
+        weekendStart! <= raceDay && raceDay <= weekendEnd!,
+        `${raceSlug}: ${weekendStart} to ${weekendEnd}, race day ${raceDay}`
+      ).toBe(true)
+    }
+  })
+
+  it("shows Portland and Markham as a weekend range, not a single date", () => {
+    const portland = applyIndycar2027Overlay({
+      ...RACE,
+      slug: "grand-prix-of-portland-2027-indycar-2027",
+      name: "Grand Prix of Portland",
+      date: "2027-08-01T00:00:00.000Z"
+    })
+    expect(portland.name).toBe("OnlyBulls Grand Prix of Portland")
+    expect(portland.date).toBe("2027-08-01T00:00:00.000Z")
+    expect(formatRaceWeekendLabel(portland)).toBe("July 30–August 1, 2027")
+
+    const markham = applyIndycar2027Overlay({
+      ...RACE,
+      slug: "indy-at-markham-2027-indycar-2027",
+      date: "2027-08-15T00:00:00.000Z"
+    })
+    expect(formatRaceWeekendLabel(markham)).toBe("August 13–15, 2027")
   })
 })
