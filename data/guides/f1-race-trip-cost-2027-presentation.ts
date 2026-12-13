@@ -188,12 +188,12 @@ export const f1RaceTripCost2027Presentation: GuidePresentation = {
             rows: [
               {
                 label: "Camping, weekend",
-                value: "€325 for a 40 m² pitch, two to five people"
+                value: "€325 for a 40 m² pitch for two people; €375 for three, €425 for four, €475 for five"
               },
               { label: "Car park", value: "€25 a day" },
               { label: "Park and Ride", value: "€0 a day" }
             ],
-            note: "Checked December 7, 2026."
+            note: "Camping prices checked December 13, 2026."
           },
           {
             title: "Red Bull Ring",
