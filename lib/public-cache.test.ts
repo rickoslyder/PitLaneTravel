@@ -139,11 +139,21 @@ describe("lib/public-cache", () => {
       path.join(root, "components/races/RaceDetailsPage.tsx"),
       "utf8"
     )
+    const guidePage = readFileSync(
+      path.join(root, "app/(marketing)/guides/[slug]/page.tsx"),
+      "utf8"
+    )
+    const guideSubpage = readFileSync(
+      path.join(root, "app/(marketing)/guides/[slug]/[subpage]/page.tsx"),
+      "utf8"
+    )
 
     expect(layout).not.toMatch(/from\s+["']next\/headers["']/)
     expect(layout).not.toMatch(/getAuthedUserId|getProfileByUserId/)
     expect(sitemap).toContain("export const revalidate = 3600")
     expect(sitemap).not.toContain('export const dynamic = "force-dynamic"')
     expect(raceDetails).not.toContain("useSearchParams")
+    expect(guidePage).not.toContain("dynamicParams = false")
+    expect(guideSubpage).not.toContain("dynamicParams = false")
   })
 })

@@ -20,12 +20,12 @@ interface RaceHubSubpageProps {
 }
 
 /**
- * Unpublished sub-pages are omitted here when VERCEL_ENV is "production",
- * so the live build has no route for them (dynamicParams is false). Preview
- * and local builds include them. Open /guides/<hubSlug>/<slug> on a preview
- * deployment to review a draft. The sitemap and hub links stay published-only.
+ * Unpublished sub-pages are omitted here when VERCEL_ENV is "production" and
+ * return notFound() via isSubpageVisible(). Preview and local builds include
+ * them. Open /guides/<hubSlug>/<slug> on a preview deployment to review a
+ * draft. The sitemap and hub links stay published-only.
  */
-export const dynamicParams = false
+export const revalidate = 3600
 
 export function generateStaticParams() {
   return subpagesForBuild(raceHubSubpageRegistry).map(page => ({

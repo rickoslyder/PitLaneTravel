@@ -318,7 +318,7 @@ function GuideTail({ guide }: { guide: Guide }) {
   )
 }
 
-export const dynamicParams = false
+export const revalidate = 3600
 
 export function generateStaticParams() {
   return listGuides().map(guide => ({ slug: guide.slug }))
