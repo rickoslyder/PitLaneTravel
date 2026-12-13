@@ -56,7 +56,7 @@ describe("Abu Dhabi guide", () => {
     const guide = getGuide("abu-dhabi-grand-prix-travel-guide")
     expect(guide).not.toBeNull()
     expect(guide!.title).toBe(
-      "Abu Dhabi Grand Prix 2027: Dates, Tickets & Getting There"
+      "Abu Dhabi Grand Prix 2027: dates, tickets and getting there"
     )
     expect(guide!.headline).toBe(
       "Abu Dhabi Grand Prix travel guide: dates, where to stay and getting to Yas Marina"
@@ -270,13 +270,21 @@ describe("IndyCar 2027 guides", () => {
         }
       }
     }
+    // The only affiliate link allowed on these guides is Airalo, with the
+    // standard disclosure line above it.
+    const AIRALO = "https://airalo.pxf.io/PzEM6e"
+    const DISCLOSURE =
+      "Some links on this page are affiliate links. If you book or buy through them, PitLane Travel may earn a commission at no extra cost to you. It never changes what we recommend."
     for (const body of [tracker, firstTimer]) {
+      const stripped = body.replaceAll(DISCLOSURE, "").replaceAll(AIRALO, "")
       expect(body).not.toContain("/go/")
       expect(body).not.toContain("/api/redirect/")
-      expect(body).not.toMatch(
+      expect(stripped).not.toMatch(
         /pxf\.io|sjv\.io|prf\.hn|stubhub|ticketmaster\.com|seatgeek|viagogo/
       )
-      expect(body).not.toContain("affiliate")
+      expect(stripped).not.toContain("affiliate")
+      expect(body.indexOf(DISCLOSURE)).toBeGreaterThan(-1)
+      expect(body.indexOf(DISCLOSURE)).toBeLessThan(body.indexOf(AIRALO))
     }
   })
 

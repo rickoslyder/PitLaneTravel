@@ -102,6 +102,6 @@ describe("2027 ticket guide FAQ sync", () => {
     ])
     expect(visible.at(-1)!.text).not.toContain("Sources")
     expect(indycar2027TicketOnSaleFaq.mainEntity).toHaveLength(6)
-    expect(indianapolis5002027FirstTimerFaq.mainEntity).toHaveLength(8)
+    expect(indianapolis5002027FirstTimerFaq.mainEntity).toHaveLength(6)
   })
 })

@@ -40,7 +40,7 @@ export async function generateMetadata({
   const description = withFormulaELondonVenueNote(slug, series.description)
 
   return {
-    title: `${series.name} Travel & Tickets | PitLane Travel`,
+    title: `${series.name} travel and tickets | PitLane Travel`,
     description:
       `Plan your ${series.name} trips: the full calendar, ${series.eventNoun} tickets, grandstand guides, flights and accommodation. ${description}`.trim(),
     keywords: [

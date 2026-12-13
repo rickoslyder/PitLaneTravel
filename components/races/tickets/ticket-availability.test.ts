@@ -82,7 +82,7 @@ describe("zero ticket listings", () => {
         officialTicketUrl: "https://tickets.example.com/race",
         officialLinkLabel: "Buy from the official F1® Ticket Store",
         officialLinkNote:
-          "Official series ticket store. Not an affiliate link; Pit Lane Travel earns nothing from this purchase."
+          "Official series ticket store. Not an affiliate link; PitLane Travel earns nothing from this purchase."
       })
     )
     const text = withOfficial.replace(/&#x27;/g, "'")
@@ -92,7 +92,7 @@ describe("zero ticket listings", () => {
     expect(text).toContain('target="_blank"')
     expect(text).toContain('rel="noopener noreferrer"')
     expect(text).toContain("Buy from the official F1® Ticket Store")
-    expect(text).toContain("Pit Lane Travel earns nothing from this purchase.")
+    expect(text).toContain("PitLane Travel earns nothing from this purchase.")
     expect(text).not.toContain('rel="sponsored')
     expect(text).not.toContain("/api/redirect")
   })
