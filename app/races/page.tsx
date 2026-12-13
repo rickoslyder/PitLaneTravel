@@ -9,7 +9,7 @@ import { RacesPage } from "@/components/races/RacesPage"
 import { racesIndexTrail } from "@/lib/race-trail"
 import { getRacesAction } from "@/actions/db/races-actions"
 import { listRaceIdsWithTicketListingsAction } from "@/actions/db/ticket-listing-actions"
-import { getProfileByUserIdAction } from "@/actions/db/profiles-actions"
+import { getProfileByUserId } from "@/db/queries/profiles"
 import { getPublicCoverageSummariesAction } from "@/actions/db/public-coverage-actions"
 import { coverageByRaceId } from "@/lib/public-coverage"
 import { startOfUtcDay } from "@/lib/race-calendar-window"
@@ -33,7 +33,7 @@ export default async function RacesServerPage() {
   const userId = await getAuthedUserId()
   if (userId) {
     // return redirect("/login")
-    const { data: profile } = await getProfileByUserIdAction(userId)
+    const { data: profile } = await getProfileByUserId(userId)
     if (!profile) {
       return redirect("/signup")
     }

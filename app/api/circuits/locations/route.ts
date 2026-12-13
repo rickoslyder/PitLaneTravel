@@ -1,40 +1,84 @@
-"use server"
-
 import { db } from "@/db/db"
 import { circuitLocationsTable } from "@/db/schema"
+import { AuthError, requireAdmin } from "@/lib/auth"
 import { NextResponse } from "next/server"
+import { z } from "zod"
+
+const optionalText = (max: number) =>
+  z.string().trim().min(1).max(max).nullish()
+
+const locationSchema = z.object({
+  circuitId: z.string().uuid(),
+  type: z.enum([
+    "circuit",
+    "city_center",
+    "parking",
+    "fan_zone",
+    "transport_hub",
+    "airport"
+  ]),
+  name: z.string().trim().min(1).max(200),
+  latitude: z.coerce.number().min(-90).max(90),
+  longitude: z.coerce.number().min(-180).max(180),
+  distanceFromCircuit: z.coerce.number().min(0).max(100000).nullish(),
+  placeId: optionalText(300),
+  airportCode: z
+    .string()
+    .trim()
+    .regex(/^[A-Za-z0-9]{3,4}$/)
+    .nullish(),
+  transferTime: optionalText(100)
+})
 
 export async function POST(request: Request) {
   try {
-    const data = await request.json()
-
-    // Validate required fields
-    if (
-      !data.circuitId ||
-      !data.type ||
-      !data.name ||
-      !data.latitude ||
-      !data.longitude
-    ) {
+    await requireAdmin()
+  } catch (error) {
+    if (error instanceof AuthError) {
       return NextResponse.json(
-        { error: "Missing required fields" },
-        { status: 400 }
+        { error: error.message },
+        { status: error.status }
       )
     }
+    console.error("Error authorising circuit location request:", error)
+    return NextResponse.json(
+      { error: "Failed to add circuit location" },
+      { status: 500 }
+    )
+  }
 
-    // Insert the location
+  let body: unknown
+  try {
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 })
+  }
+
+  const parsed = locationSchema.safeParse(body)
+  if (!parsed.success) {
+    return NextResponse.json(
+      {
+        error: "Invalid circuit location",
+        fields: parsed.error.issues.map(issue => issue.path.join("."))
+      },
+      { status: 400 }
+    )
+  }
+  const data = parsed.data
+
+  try {
     const [newLocation] = await db
       .insert(circuitLocationsTable)
       .values({
         circuitId: data.circuitId,
         type: data.type,
         name: data.name,
-        latitude: data.latitude,
-        longitude: data.longitude,
-        distanceFromCircuit: data.distanceFromCircuit,
-        placeId: data.placeId,
-        airportCode: data.airportCode,
-        transferTime: data.transferTime
+        latitude: data.latitude.toString(),
+        longitude: data.longitude.toString(),
+        distanceFromCircuit: data.distanceFromCircuit?.toString(),
+        placeId: data.placeId ?? undefined,
+        airportCode: data.airportCode?.toUpperCase(),
+        transferTime: data.transferTime ?? undefined
       })
       .returning()
 

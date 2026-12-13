@@ -5,26 +5,45 @@ import { InsertWaitlist, SelectWaitlist, waitlistTable } from "@/db/schema"
 import { ActionState } from "@/types"
 import { and, eq } from "drizzle-orm"
 import { AuthError, assertOwnershipOrAdmin, requireAuth } from "@/lib/auth"
+import { z } from "zod"
+
+const createWaitlistSchema = z.object({
+  raceId: z.string().trim().min(1).max(100),
+  ticketCategoryId: z.string().trim().min(1).max(100),
+  email: z.string().trim().email().max(320),
+  phone: z
+    .string()
+    .trim()
+    .regex(/^[+0-9 ()-]{5,32}$/)
+    .nullish(),
+  notificationChannel: z.enum(["email", "sms", "both"]).default("email")
+})
 
 export async function createWaitlistEntryAction(
-    waitlist: InsertWaitlist
+  waitlist: InsertWaitlist
 ): Promise<ActionState<SelectWaitlist>> {
-    try {
-    await requireAuth()
-        const [newEntry] = await db
-            .insert(waitlistTable)
-            .values(waitlist)
-            .returning()
-
-        return {
-            isSuccess: true,
-            message: "Successfully joined waitlist",
-            data: newEntry
-        }
-    } catch (error) {
-        console.error("Error creating waitlist entry:", error)
-        return { isSuccess: false, message: "Failed to join waitlist" }
+  try {
+    // The entry always belongs to the signed-in caller. Any userId, status or
+    // counters in the payload are ignored.
+    const userId = await requireAuth()
+    const parsed = createWaitlistSchema.safeParse(waitlist)
+    if (!parsed.success) {
+      return { isSuccess: false, message: "Invalid waitlist details" }
     }
+    const [newEntry] = await db
+      .insert(waitlistTable)
+      .values({ ...parsed.data, userId, status: "pending" })
+      .returning()
+
+    return {
+      isSuccess: true,
+      message: "Successfully joined waitlist",
+      data: newEntry
+    }
+  } catch (error) {
+    console.error("Error creating waitlist entry:", error)
+    return { isSuccess: false, message: "Failed to join waitlist" }
+  }
 }
 
 export async function getWaitlistEntriesAction(

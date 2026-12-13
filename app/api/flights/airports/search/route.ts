@@ -1,11 +1,11 @@
 import { NextResponse } from "next/server"
 import { Duffel } from "@duffel/api"
 import type { Places } from "@duffel/api/types"
-
-interface PopularAirport {
-  query: string
-  name: string
-}
+import {
+  allowAirportSearch,
+  normaliseAirportQuery,
+  RATE_LIMITED_BODY
+} from "@/lib/flight-route-guards"
 
 interface AirportResult {
   code: string
@@ -25,18 +25,29 @@ const duffel = new Duffel({
   token: process.env.DUFFEL_ACCESS_TOKEN || ""
 })
 
-// Popular airports to show when no search query
-const POPULAR_AIRPORTS: PopularAirport[] = [
-  { query: "LHR", name: "London Heathrow" },
-  { query: "JFK", name: "New York JFK" },
-  { query: "DXB", name: "Dubai International" },
-  { query: "CDG", name: "Paris Charles de Gaulle" },
-  { query: "AMS", name: "Amsterdam Schiphol" },
-  { query: "SIN", name: "Singapore Changi" },
-  { query: "HKG", name: "Hong Kong International" },
-  { query: "DFW", name: "Dallas/Fort Worth" },
-  { query: "FRA", name: "Frankfurt" },
-  { query: "IST", name: "Istanbul" }
+// Popular airports to show when there is no search term. Served from this
+// list, so an empty search never calls the supplier.
+const POPULAR_AIRPORTS: AirportResult[] = [
+  { code: "LHR", name: "London Heathrow", city: "London", timeZone: null },
+  { code: "JFK", name: "New York JFK", city: "New York", timeZone: null },
+  { code: "DXB", name: "Dubai International", city: "Dubai", timeZone: null },
+  {
+    code: "CDG",
+    name: "Paris Charles de Gaulle",
+    city: "Paris",
+    timeZone: null
+  },
+  { code: "AMS", name: "Amsterdam Schiphol", city: "Amsterdam", timeZone: null },
+  { code: "SIN", name: "Singapore Changi", city: "Singapore", timeZone: null },
+  {
+    code: "HKG",
+    name: "Hong Kong International",
+    city: "Hong Kong",
+    timeZone: null
+  },
+  { code: "DFW", name: "Dallas/Fort Worth", city: "Dallas", timeZone: null },
+  { code: "FRA", name: "Frankfurt", city: "Frankfurt", timeZone: null },
+  { code: "IST", name: "Istanbul", city: "Istanbul", timeZone: null }
 ]
 
 function isValidAirport(airport: any): airport is ValidAirport {
@@ -54,44 +65,25 @@ function isValidAirport(airport: any): airport is ValidAirport {
 export const maxDuration = 60
 
 export async function GET(request: Request) {
+  if (!(await allowAirportSearch(request))) {
+    return NextResponse.json(RATE_LIMITED_BODY, { status: 429 })
+  }
+
   try {
-    console.log("Airport search request received")
     const { searchParams } = new URL(request.url)
-    const query = searchParams.get("query")
-    console.log("Search query:", query)
+    const rawQuery = searchParams.get("query")
 
-    // If no query, return popular airports
-    if (!query) {
-      console.log("No query, fetching popular airports...")
-      const popularAirports = []
-
-      // Fetch popular airports in parallel
-      const promises = POPULAR_AIRPORTS.map(async (airport: PopularAirport) => {
-        const response = await duffel.suggestions.list({ query: airport.query })
-        return response.data[0]
-      })
-
-      const results = await Promise.all(promises)
-      const airports = results
-        .filter(Boolean)
-        .filter(isValidAirport)
-        .map(
-          (airport): AirportResult => ({
-            code: airport.iata_code,
-            name: airport.name,
-            city: airport.city_name,
-            timeZone: airport.time_zone
-          })
-        )
-
+    // No search term: the fixed list, with no supplier call.
+    if (!rawQuery || !rawQuery.trim()) {
       return NextResponse.json({
         success: true,
-        airports
+        airports: POPULAR_AIRPORTS
       })
     }
 
-    if (query.length < 2) {
-      console.log("Query too short, returning empty results")
+    // Too short or too long to be a useful search term.
+    const query = normaliseAirportQuery(rawQuery)
+    if (!query) {
       return NextResponse.json({
         success: true,
         airports: []

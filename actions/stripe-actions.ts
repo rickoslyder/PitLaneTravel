@@ -5,9 +5,9 @@ Contains server actions related to Stripe.
 */
 
 import {
-  updateProfileAction,
-  updateProfileByStripeCustomerIdAction
-} from "@/actions/db/profiles-actions"
+  updateProfile,
+  updateProfileByStripeCustomerId
+} from "@/db/queries/profiles"
 import { SelectProfile } from "@/db/schema"
 import { stripe } from "@/lib/stripe"
 import Stripe from "stripe"
@@ -52,7 +52,7 @@ export const updateStripeCustomer = async (
 
     const subscription = await getSubscription(subscriptionId)
 
-    const result = await updateProfileAction(userId, {
+    const result = await updateProfile(userId, {
       stripeCustomerId: customerId,
       stripeSubscriptionId: subscription.id
     })
@@ -97,7 +97,7 @@ export const manageSubscriptionStatusChange = async (
       membership
     )
 
-    const updateResult = await updateProfileByStripeCustomerIdAction(
+    const updateResult = await updateProfileByStripeCustomerId(
       customerId,
       {
         stripeSubscriptionId: subscription.id,

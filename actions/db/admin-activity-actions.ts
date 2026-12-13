@@ -29,6 +29,7 @@ export async function createAdminActivityAction(
 
 export async function getRecentAdminActivityAction(): Promise<ActionState<SelectAdminActivity[]>> {
     try {
+        await requireAdmin()
         const activities = await db
             .select()
             .from(adminActivitiesTable)

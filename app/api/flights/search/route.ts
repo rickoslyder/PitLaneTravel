@@ -10,37 +10,46 @@ import {
   City
 } from "@duffel/api/types"
 import { TransformedFlightOffer, DuffelPassengerType } from "@/types/duffel"
+import {
+  allowFlightSearch,
+  flightSearchSchema,
+  RATE_LIMITED_BODY
+} from "@/lib/flight-route-guards"
 
 const duffel = new Duffel({
   token: process.env.DUFFEL_ACCESS_TOKEN || ""
 })
 
-interface SearchRequestBody {
-  origin: string
-  destination: string
-  departureDate: string
-  returnDate?: string
-  passengers: number
-}
-
 export const maxDuration = 60
 
 export async function POST(request: Request) {
-  try {
-    const {
-      origin,
-      destination,
-      departureDate,
-      returnDate,
-      passengers
-    }: SearchRequestBody = await request.json()
+  // Public on purpose: the race Travel tab searches without sign-in. Each
+  // address is rate limited and the input is validated before any supplier call.
+  if (!(await allowFlightSearch(request))) {
+    return NextResponse.json(RATE_LIMITED_BODY, { status: 429 })
+  }
 
-    if (!origin || !destination || !departureDate || !passengers) {
-      return NextResponse.json(
-        { error: "Missing required fields" },
-        { status: 400 }
-      )
-    }
+  let body: unknown
+  try {
+    body = await request.json()
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 })
+  }
+
+  const parsed = flightSearchSchema.safeParse(body)
+  if (!parsed.success) {
+    return NextResponse.json(
+      {
+        error: "Invalid flight search",
+        fields: parsed.error.issues.map(issue => issue.path.join("."))
+      },
+      { status: 400 }
+    )
+  }
+
+  try {
+    const { origin, destination, departureDate, returnDate, passengers } =
+      parsed.data
 
     const departureSlice: CreateOfferRequestSlice = {
       origin,

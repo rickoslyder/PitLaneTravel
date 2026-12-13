@@ -1,5 +1,11 @@
 import { NextRequest, NextResponse } from "next/server"
 import { Duffel } from "@duffel/api"
+import { getAuthedUserId } from "@/lib/auth"
+import {
+  allowSeatMapLookup,
+  RATE_LIMITED_BODY,
+  seatMapQuerySchema
+} from "@/lib/flight-route-guards"
 
 const duffel = new Duffel({
   token: process.env.DUFFEL_ACCESS_TOKEN!
@@ -7,16 +13,30 @@ const duffel = new Duffel({
 
 export async function GET(request: NextRequest) {
   try {
-    const { searchParams } = new URL(request.url)
-    const offerId = searchParams.get("offerId")
-    const sliceId = searchParams.get("sliceId")
-
-    if (!offerId || !sliceId) {
+    const userId = await getAuthedUserId()
+    if (!userId) {
       return NextResponse.json(
-        { error: "Missing required parameters" },
+        { error: "Authentication required" },
+        { status: 401 }
+      )
+    }
+
+    if (!(await allowSeatMapLookup(userId))) {
+      return NextResponse.json(RATE_LIMITED_BODY, { status: 429 })
+    }
+
+    const { searchParams } = new URL(request.url)
+    const parsed = seatMapQuerySchema.safeParse({
+      offerId: searchParams.get("offerId"),
+      sliceId: searchParams.get("sliceId")
+    })
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "Missing or invalid parameters" },
         { status: 400 }
       )
     }
+    const { offerId, sliceId } = parsed.data
 
     const seatMaps = await duffel.seatMaps.get({
       offer_id: offerId

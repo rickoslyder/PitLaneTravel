@@ -80,7 +80,7 @@ export async function createLocalAttractionAction(
   attraction: typeof localAttractionsTable.$inferInsert
 ): Promise<ActionState<typeof localAttractionsTable.$inferSelect>> {
   try {
-    await requireAuth()
+    await requireAdmin()
     const [newAttraction] = await db
       .insert(localAttractionsTable)
       .values(attraction)

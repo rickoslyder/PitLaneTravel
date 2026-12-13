@@ -6,14 +6,40 @@ import { ActionState } from "@/types"
 import { InsertReview, SelectReview, InsertTip, SelectTip } from "@/db/schema"
 import { and, eq, desc } from "drizzle-orm"
 import { AuthError, assertOwnershipOrAdmin, requireAuth } from "@/lib/auth"
+import { z } from "zod"
+
+const reviewRating = z.number().int().min(1).max(5)
+const reviewContent = z.string().trim().min(1).max(5000)
+
+const createReviewSchema = z.object({
+  raceId: z.string().uuid(),
+  rating: reviewRating,
+  content: reviewContent
+})
+
+// Only these fields may be edited. Unknown keys, including userId and raceId,
+// are dropped by zod before the update is built.
+const updateReviewSchema = z
+  .object({ rating: reviewRating, content: reviewContent })
+  .partial()
+  .refine(data => Object.keys(data).length > 0)
 
 // Reviews
 export async function createReviewAction(
   review: InsertReview
 ): Promise<ActionState<SelectReview>> {
   try {
-    await requireAuth()
-    const [newReview] = await db.insert(reviewsTable).values(review).returning()
+    // The author is always the signed-in caller. Any userId in the payload is
+    // ignored.
+    const userId = await requireAuth()
+    const parsed = createReviewSchema.safeParse(review)
+    if (!parsed.success) {
+      return { isSuccess: false, message: "Invalid review" }
+    }
+    const [newReview] = await db
+      .insert(reviewsTable)
+      .values({ ...parsed.data, userId })
+      .returning()
     return {
       isSuccess: true,
       message: "Review created successfully",
@@ -70,9 +96,13 @@ export async function updateReviewAction(
 ): Promise<ActionState<SelectReview>> {
   try {
     await assertOwnershipOrAdmin(userId)
+    const parsed = updateReviewSchema.safeParse(data)
+    if (!parsed.success) {
+      return { isSuccess: false, message: "Invalid review" }
+    }
     const [updatedReview] = await db
       .update(reviewsTable)
-      .set(data)
+      .set(parsed.data)
       .where(and(eq(reviewsTable.id, id), eq(reviewsTable.userId, userId)))
       .returning()
 

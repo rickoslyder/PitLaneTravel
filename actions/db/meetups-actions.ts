@@ -5,14 +5,18 @@ import { meetupsTable } from "@/db/schema"
 import { ActionState } from "@/types"
 import { InsertMeetup, SelectMeetup } from "@/db/schema"
 import { and, eq, desc } from "drizzle-orm"
-import { AuthError, assertOwnershipOrAdmin, requireAuth } from "@/lib/auth"
+import { assertOwnershipOrAdmin, requireAdmin } from "@/lib/auth"
 
 export async function createMeetupAction(
   meetup: InsertMeetup
 ): Promise<ActionState<SelectMeetup>> {
   try {
-    await requireAuth()
-    const [newMeetup] = await db.insert(meetupsTable).values(meetup).returning()
+    // Admin-only. The organiser is the signed-in admin, not a client value.
+    const { userId } = await requireAdmin()
+    const [newMeetup] = await db
+      .insert(meetupsTable)
+      .values({ ...meetup, userId })
+      .returning()
     return {
       isSuccess: true,
       message: "Meetup created successfully",

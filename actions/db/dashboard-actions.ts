@@ -4,6 +4,7 @@ import { db } from "@/db/db"
 import { profilesTable, ticketsTable, meetupsTable } from "@/db/schema"
 import { ActionState } from "@/types"
 import { and, eq, gt } from "drizzle-orm"
+import { requireAdmin } from "@/lib/auth"
 
 interface DashboardData {
     userCount: number
@@ -15,6 +16,7 @@ interface DashboardData {
 
 export async function getDashboardDataAction(): Promise<ActionState<DashboardData>> {
     try {
+        await requireAdmin()
         // Get total users and admin count
         const users = await db.select().from(profilesTable)
         const userCount = users.length
