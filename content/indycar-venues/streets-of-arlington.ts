@@ -574,7 +574,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         wide: true,
         sourceUrl: PARKING_TICKETS
       },
-      { label: "Nearest airports", text: "Not listed yet" }
+      {
+        label: "Nearest airports",
+        text: "Dallas Fort Worth International Airport (DFW) and Dallas Love Field (DAL). Distances by road: Not listed yet.",
+        wide: true
+      }
     ]
   },
   trackFacts: {
@@ -646,9 +650,22 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         }
       },
       {
-        paragraphs: [
-          { lead: "Airports, train and bus:", text: "Not listed yet." }
-        ]
+        list: {
+          title: "Airports",
+          items: [
+            {
+              lead: "Dallas Fort Worth International Airport (DFW):",
+              text: "hire a car, or take a taxi or rideshare."
+            },
+            {
+              lead: "Dallas Love Field (DAL):",
+              text: "hire a car, or take a taxi or rideshare."
+            }
+          ]
+        }
+      },
+      {
+        paragraphs: [{ lead: "Train and bus:", text: "Not listed yet." }]
       }
     ]
   },
@@ -865,8 +882,8 @@ const TEMPLATE: IndyCarTemplate = {
     {
       icon: "plane",
       label: "Nearest airport",
-      value: "Not listed yet",
-      state: "pending"
+      value: "Dallas Fort Worth International Airport (DFW)",
+      meta: "Dallas Love Field (DAL) is another option."
     },
     {
       icon: "ticket",
@@ -951,7 +968,20 @@ const TEMPLATE: IndyCarTemplate = {
     tableTitle: "Reserved seats"
   },
   mapKey: [],
-  airports: [],
+  airports: [
+    {
+      code: "DFW",
+      name: "Dallas Fort Worth International Airport",
+      distanceKm: null,
+      notes: ["Hire a car, or take a taxi or rideshare."]
+    },
+    {
+      code: "DAL",
+      name: "Dallas Love Field",
+      distanceKm: null,
+      notes: ["Hire a car, or take a taxi or rideshare."]
+    }
+  ],
   stayAreas: [
     {
       name: "Entertainment District",
@@ -972,7 +1002,9 @@ const TEMPLATE: IndyCarTemplate = {
       title: "Rideshare",
       intro: ledText(paragraphsOf(CIRCUIT_GUIDE.gettingThere)[0]),
       items: CIRCUIT_GUIDE.gettingThere.blocks.flatMap(block =>
-        "list" in block ? block.list.items : []
+        "list" in block && block.list.title !== "Airports"
+          ? block.list.items
+          : []
       ),
       sourceUrl: CIRCUIT_GUIDE.gettingThere.sourceUrl
     },

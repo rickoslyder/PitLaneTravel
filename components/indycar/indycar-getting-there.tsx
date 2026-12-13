@@ -68,6 +68,8 @@ export function IndyCarGettingThere({
   const airports = template?.airports ?? []
   const stays = template?.stayAreas ?? []
   const farthest = Math.max(1, ...stays.map(area => area.distanceKm ?? 0))
+  const hasCaption =
+    Boolean(maps) || Boolean(template && template.mapKey.length > 0)
 
   return (
     <div className="min-w-0 space-y-4">
@@ -95,40 +97,42 @@ export function IndyCarGettingThere({
               <IndyCarVenueArt venue={venue} />
             </div>
           )}
-          <figcaption className="space-y-3 p-4">
-            {template && template.mapKey.length > 0 ? (
-              // The numbers match pins on our own drawing, so only it has them.
-              <ol
-                aria-label={maps ? "Map key" : "Places to know"}
-                className="space-y-3"
-              >
-                {template.mapKey.map((pin, index) => (
-                  <li key={pin.title} className="flex gap-3">
-                    {maps ? (
-                      <span
-                        aria-hidden="true"
-                        className="bg-brand text-brand-foreground inline-flex size-6 shrink-0 items-center justify-center rounded-full text-sm font-bold"
-                      >
-                        {index + 1}
-                      </span>
-                    ) : (
-                      <MapPin
-                        aria-hidden="true"
-                        className="text-brand-text mt-1 size-4 shrink-0"
-                      />
-                    )}
-                    <div className="min-w-0 break-words">
-                      <p className="font-semibold">{pin.title}</p>
-                      <p className="text-muted-foreground text-sm">
-                        {pin.text}
-                      </p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            ) : null}
-            {maps ? <IndyCarMapCredit note="Map: our drawing." /> : null}
-          </figcaption>
+          {hasCaption ? (
+            <figcaption className="space-y-3 p-4">
+              {template && template.mapKey.length > 0 ? (
+                // The numbers match pins on our own drawing, so only it has them.
+                <ol
+                  aria-label={maps ? "Map key" : "Places to know"}
+                  className="space-y-3"
+                >
+                  {template.mapKey.map((pin, index) => (
+                    <li key={pin.title} className="flex gap-3">
+                      {maps ? (
+                        <span
+                          aria-hidden="true"
+                          className="bg-brand text-brand-foreground inline-flex size-6 shrink-0 items-center justify-center rounded-full text-sm font-bold"
+                        >
+                          {index + 1}
+                        </span>
+                      ) : (
+                        <MapPin
+                          aria-hidden="true"
+                          className="text-brand-text mt-1 size-4 shrink-0"
+                        />
+                      )}
+                      <div className="min-w-0 break-words">
+                        <p className="font-semibold">{pin.title}</p>
+                        <p className="text-muted-foreground text-sm">
+                          {pin.text}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              ) : null}
+              {maps ? <IndyCarMapCredit note="Map: our drawing." /> : null}
+            </figcaption>
+          ) : null}
         </figure>
         <div className="min-w-0 space-y-4">
           {airports.length > 0 ? (

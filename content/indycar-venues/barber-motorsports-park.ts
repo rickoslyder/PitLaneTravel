@@ -560,7 +560,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest airport",
-        text: "Birmingham airport, about 23 km (14 miles)",
+        text: "Birmingham-Shuttlesworth International Airport (BHM), about 23 km (14 miles)",
         wide: true
       },
       {
@@ -605,11 +605,15 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       { paragraphs: [`The park is at ${PARK_ADDRESS}.`] },
       {
         list: {
-          title: "Airport",
+          title: "Airports",
           items: [
             {
-              lead: "Birmingham airport:",
+              lead: "Birmingham-Shuttlesworth International Airport (BHM):",
               text: "about 23 km (14 miles), the organiser's figure. Car hire, taxi or rideshare."
+            },
+            {
+              lead: "Hartsfield-Jackson Atlanta International Airport (ATL):",
+              text: "hire a car and take I-20. Distance by road: Not listed yet."
             }
           ]
         }
@@ -632,9 +636,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         }
       },
       {
-        paragraphs: [
-          { lead: "Other airports, train and bus:", text: "Not listed yet." }
-        ]
+        paragraphs: [{ lead: "Train and bus:", text: "Not listed yet." }]
       }
     ]
   },
@@ -852,7 +854,20 @@ const TEMPLATE: IndyCarTemplate = {
   sellerCta: "Buy from the organiser",
   seating: null,
   mapKey: [],
-  airports: [],
+  airports: [
+    {
+      code: "BHM",
+      name: "Birmingham-Shuttlesworth International Airport",
+      distanceKm: 23,
+      notes: ["The organiser's figure. Car hire, taxi or rideshare."]
+    },
+    {
+      code: "ATL",
+      name: "Hartsfield-Jackson Atlanta International Airport",
+      distanceKm: null,
+      notes: ["Hire a car and take I-20."]
+    }
+  ],
   stayAreas: [
     {
       name: "Leeds",
@@ -866,7 +881,6 @@ const TEMPLATE: IndyCarTemplate = {
     }
   ],
   travelModes: [
-    travelMode(CIRCUIT_GUIDE.gettingThere, "plane", "Airport"),
     travelMode(CIRCUIT_GUIDE.gettingThere, "parking", "Parking"),
     {
       id: "race-weekend",
