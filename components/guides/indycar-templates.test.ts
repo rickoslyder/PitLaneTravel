@@ -58,6 +58,8 @@ async function render(slug: string): Promise<string> {
 function visibleText(html: string): string {
   return html
     .replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")
+    // The "Ad" badge after an affiliate link is markup the guide file lacks.
+    .replace(/<span data-affiliate-ad[^>]*>[\s\S]*?<\/span><\/span>/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&#x27;/g, "'")
     .replace(/&quot;/g, '"')

@@ -272,7 +272,8 @@ describe("FAQ, sources and fan reports", () => {
     )
     expect(html).not.toContain("Fan reports")
     expect(html).not.toContain("data-fan-report-block")
-    expect(html).toContain("Not on PitLane Travel yet.")
+    expect(html).toContain("No fan reports yet.")
+    expect(html).not.toContain("Not on PitLane Travel yet")
   })
 })
 
@@ -639,7 +640,7 @@ describe("the batch C guides on their pages", () => {
       "portland-international-raceway",
       "Portland International Raceway",
       "road",
-      "2027: coming soon. No date or prices yet."
+      "2027: not on sale yet. No date or prices yet."
     ],
     [
       "milwaukee-mile",
@@ -663,7 +664,8 @@ describe("the batch C guides on their pages", () => {
       expect(html, slug).toContain('data-tile-state="pending"')
       expect(html, slug).toContain("data-indycar-art=")
       expect(visible, slug).toContain(line)
-      expect(visible, slug).toContain("Not on PitLane Travel yet.")
+      expect(visible, slug).toContain("No fan reports yet.")
+      expect(visible, slug).not.toContain("Not on PitLane Travel yet")
       expect(html, slug).not.toContain("data-fan-report-block")
       expect(html, slug).not.toContain("/go/")
       // The cleared getting-there photograph fills its place.

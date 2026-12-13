@@ -1,10 +1,12 @@
 /** Pieces shared by the two IndyCar guide templates. */
 
+import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
 import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import { CircuitTypeGlyph } from "@/components/circuits/circuit-type-glyph"
 import { IndyCarVenueArt } from "@/components/indycar/indycar-venue-art"
 import type { CircuitType } from "@/data/indycar-circuit-types"
 import type { IndycarGuidePhoto } from "@/data/guides/indycar-guide-photos"
+import { guideAffiliateRel } from "@/lib/guide-links"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import ReactMarkdown from "react-markdown"
@@ -23,12 +25,23 @@ export function Inline({ children }: { children: string }) {
       components={{
         ...demotedMarkdownHeadings,
         p: ({ children }) => <>{children}</>,
-        a: ({ href, children }) =>
-          href?.startsWith("/") ? (
-            <Link href={href}>{children}</Link>
-          ) : (
-            <a href={href}>{children}</a>
-          )
+        a: ({ href, children }) => {
+          if (href?.startsWith("/")) return <Link href={href}>{children}</Link>
+          // Same markup as the other guides: sponsored rel and the Ad badge.
+          const rel = href ? guideAffiliateRel(href) : null
+          if (href && rel) {
+            return (
+              <>
+                <a href={href} target="_blank" rel={rel}>
+                  {children}
+                </a>
+                {"\u00a0"}
+                <AffiliateAdTag />
+              </>
+            )
+          }
+          return <a href={href}>{children}</a>
+        }
       }}
     >
       {children}

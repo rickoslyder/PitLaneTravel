@@ -28,14 +28,6 @@ export const f1RaceTripCost2027Faq = {
     },
     {
       "@type": "Question",
-      name: "Does an F1 ticket include travel or a hotel?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No. The F1 ticket store's terms say they don't cover travel, accommodation, transport or merchandise bought elsewhere."
-      }
-    },
-    {
-      "@type": "Question",
       name: "Will I pay booking fees on top of the ticket price?",
       acceptedAnswer: {
         "@type": "Answer",
@@ -44,26 +36,10 @@ export const f1RaceTripCost2027Faq = {
     },
     {
       "@type": "Question",
-      name: "Can the price go up after I buy?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No. The F1 ticket store's terms say the price in your order confirmation won't be increased."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "What currency will I pay in?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "The F1 ticket store shows prices in several currencies and displays the currency you'll be charged before checkout. Your bank may charge for foreign payments."
-      }
-    },
-    {
-      "@type": "Question",
       name: "How much is camping at an F1 race?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Silverstone's official Woodcote Fields pitch is £410 for up to two adults, or £650 for up to four, for four nights Thursday to Monday. Five nights, Wednesday to Monday, is £480 or £750. At Spa-Francorchamps a 40 m² weekend pitch was €325. At the Red Bull Ring, 2027 campsite pitches for Thursday, July 8 to Monday, July 12, 2027 run from €271 (Grey, two people) to €898 (White, special offer premium, five people). Checked December 7, 2026."
+        text: "Silverstone's official Woodcote Fields pitch is £410 for up to two adults, or £650 for up to four, for four nights Thursday to Monday. Five nights, Wednesday to Monday, is £480 or £750. At Spa-Francorchamps a 40 m² weekend pitch is €325 for two people. At the Red Bull Ring, 2027 campsite pitches for Thursday, July 8 to Monday, July 12, 2027 run from €271 (Grey, two people) to €898 (White, special offer premium, five people). Checked December 7, 2026."
       }
     },
     {
@@ -72,14 +48,6 @@ export const f1RaceTripCost2027Faq = {
       acceptedAnswer: {
         "@type": "Answer",
         text: "At Silverstone, advance shuttles booked before March 31, 2027 are £8 a day from a train station and £10 from a town, and Park and Ride is £8 plus £10 for the vehicle. At Spa-Francorchamps, a car park is €25 a day and Park and Ride is €0. At the Red Bull Ring, visitor parking is free; a paid P4 space is €149 a day. The Red Bull Ring shuttle is €49 per person, return, per day from Graz, or €24.50 for under-15s, and €58, or €29 discounted, from Klagenfurt, Vienna and Salzburg."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "Are children cheaper?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Often. At the Red Bull Ring, general admission is €0 up to age 15 with a paying adult. Silverstone's under 11s are free on Friday, and child prices on December 7, 2026 were £94 on Saturday, £144 on Sunday, £174 for three days and £190 for four days. A child ticket at Silverstone needs at least one adult ticket. Spa-Francorchamps lists a child price for ages 6 to 12."
       }
     }
   ]
