@@ -1,6 +1,7 @@
 /**
  * Rehype plugin that marks up three kinds of end-of-guide sections so the
- * stylesheet can lay them out as cards and tiles. It only adds wrappers and
+ * stylesheet can lay them out: FAQ cards, and the "Where next" and "Sources"
+ * lists. It only adds wrappers and
  * class names: every paragraph, list item and link stays where it was.
  *
  * - FAQ sections whose entries are all "bold question, then answer"
