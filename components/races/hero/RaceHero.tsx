@@ -29,6 +29,7 @@ import {
   RaceVenueHeroImages
 } from "./RaceVenueHeroPhoto"
 import "@/styles/race-venue-hero.css"
+import "@/styles/race-hero-scrim.css"
 import { NightHeroCredit, NightHeroImage } from "@/components/photos/night-hero"
 import type { NightHeroPhoto } from "@/data/circuit-photos"
 import { raceCardImage } from "@/lib/race-series-image"
@@ -46,7 +47,6 @@ import type { TicketListingState } from "@/components/races/tickets/ticket-avail
 import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
 import { TicketNote } from "@/components/races/tickets/ticket-note"
 import { HeroTicketCta } from "./HeroTicketCta"
-import { hidesPhotoPendingNote } from "@/lib/race-page-overrides"
 
 function remainingUntil(target: Date, now: Date) {
   const difference = target.getTime() - now.getTime()
@@ -333,7 +333,8 @@ export function RaceHero({
     )
   }
 
-  return (
+  const heroArt = showPhoto && !night ? cardImage.hero : undefined
+  const standardHero = (
     // A minimum height, not a fixed one: the chips and the no-photo line must
     // never be clipped on a short phone.
     <div className="relative flex min-h-[max(75vh,500px)] w-full min-w-0 flex-col overflow-hidden">
@@ -343,16 +344,31 @@ export function RaceHero({
         </div>
       ) : showPhoto ? (
         <div className="absolute inset-0">
-          <RaceCircuitImage
-            src={cardImage.src}
-            alt={cardImage.alt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-            onLoadError={() => setPhotoFailed(true)}
-          />
-          <div className="from-background/90 via-background/25 absolute inset-0 bg-gradient-to-t to-transparent" />
+          {heroArt ? (
+            <picture className="contents">
+              <source media="(max-width: 767px)" srcSet={heroArt.mobile} />
+              {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP crops */}
+              <img
+                src={cardImage.src!}
+                srcSet={`${cardImage.src} 1600w, ${heroArt.wide} 1800w`}
+                sizes="100vw"
+                alt={cardImage.alt}
+                fetchPriority="high"
+                onError={() => setPhotoFailed(true)}
+                className="absolute inset-0 size-full object-cover"
+              />
+            </picture>
+          ) : (
+            <RaceCircuitImage
+              src={cardImage.src}
+              alt={cardImage.alt}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+              onLoadError={() => setPhotoFailed(true)}
+            />
+          )}
           <div className="absolute inset-0 bg-black/30" />
         </div>
       ) : (
@@ -371,7 +387,12 @@ export function RaceHero({
           night && "pb-12"
         )}
       >
-        <div className="mx-auto flex w-full max-w-4xl flex-col text-center">
+        <div
+          className={cn(
+            "mx-auto flex w-full max-w-4xl flex-col text-center",
+            (showPhoto || night) && "race-hero-scrim"
+          )}
+        >
           <div className="flex flex-wrap items-center justify-center gap-2">
             <Badge
               variant="secondary"
@@ -393,7 +414,7 @@ export function RaceHero({
           </div>
 
           {seriesHeading ? (
-            <p className="mt-2 text-sm font-semibold uppercase tracking-[0.2em] text-white/80 sm:mt-4 sm:text-base">
+            <p className="mt-2 text-sm font-semibold uppercase tracking-[0.2em] text-white sm:mt-4 sm:text-base">
               {seriesHeading}
             </p>
           ) : null}
@@ -415,13 +436,13 @@ export function RaceHero({
           </div>
 
           <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-white/90 sm:mt-6 sm:gap-4 sm:text-base">
-            <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-1 backdrop-blur-md transition-all duration-300 hover:bg-white/10 sm:px-4 sm:py-1.5">
+            <div className="flex items-center gap-1.5 rounded-xl border border-white/45 bg-black/55 px-3 py-1 text-white transition-all duration-300 hover:bg-black/70 sm:px-4 sm:py-1.5">
               <MapPin className="size-3 sm:size-4" />
               <span className="break-words">
                 {race.circuit?.location}, {race.country}
               </span>
             </div>
-            <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-1 backdrop-blur-md transition-all duration-300 hover:bg-white/10 sm:px-4 sm:py-1.5">
+            <div className="flex items-center gap-1.5 rounded-xl border border-white/45 bg-black/55 px-3 py-1 text-white transition-all duration-300 hover:bg-black/70 sm:px-4 sm:py-1.5">
               <CalendarDays className="size-3 sm:size-4" />
               <span>
                 {weekendStart && weekendEnd
@@ -441,7 +462,7 @@ export function RaceHero({
 
           {race.status === "upcoming" && (
             <div className="order-2 mt-3 flex flex-col items-center sm:mt-8">
-              <div className="flex flex-col items-center space-y-2 rounded-xl border border-white/10 bg-white/5 px-3 py-2 backdrop-blur-md sm:space-y-4 sm:px-6 sm:py-4">
+              <div className="flex flex-col items-center space-y-2 rounded-xl border border-white/10 bg-black/55 px-3 py-2 backdrop-blur-md sm:space-y-4 sm:px-6 sm:py-4">
                 <div className="flex items-center gap-2 text-white/90">
                   <Timer className="size-4 sm:size-5" />
                   <span className="text-base font-medium sm:text-lg">
@@ -485,7 +506,7 @@ export function RaceHero({
               {shareButton}
             </div>
             {notListedNote}
-            {showPhoto || night || hidesPhotoPendingNote(race.slug) ? null : (
+            {showPhoto || night ? null : (
               <RacePhotoComingSoon className="mt-1" />
             )}
           </div>
@@ -507,6 +528,16 @@ export function RaceHero({
           <RacePhotoCredit credit={cardImage.credit} />
         </div>
       ) : null}
+    </div>
+  )
+
+  if (!heroArt) return standardHero
+  return (
+    <div className="w-full min-w-0">
+      {standardHero}
+      <p className="attribution px-4 pt-1 sm:px-0" data-race-hero-caption="">
+        {heroArt.caption}
+      </p>
     </div>
   )
 }

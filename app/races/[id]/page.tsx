@@ -214,8 +214,9 @@ export default async function RacePage({
   ])
   const venueHero = indyCarHeroModel(raceRow)
   const heroImage = raceCardImage(raceRow)
-  // A venue hero has its own art-directed photographs.
-  const heroPreload = venueHero ? null : raceHeroLcpHref(heroImage.src)
+  // A venue hero, or a photo with its own crops, does not use the optimizer.
+  const heroPreload =
+    venueHero || heroImage.hero ? null : raceHeroLcpHref(heroImage.src)
   const racePath = raceRow.slug
     ? `/races/${raceRow.slug}`
     : `/races/${resolvedParams.id}`

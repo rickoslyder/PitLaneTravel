@@ -1,7 +1,9 @@
 import { Fragment, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { SeatViewDisclosure } from "@/components/grandstands/seat-view-figure"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
+import { GrandstandDiagramFigure } from "@/components/maps/grandstand-diagram"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { NightHeroCredit, NightHeroImage } from "@/components/photos/night-hero"
 import { brand } from "@/config/brand"
@@ -143,6 +145,9 @@ function HubPhoto({
         className={cn("h-auto w-full rounded-lg", imageClassName)}
       />
       <figcaption className="attribution pt-1">
+        {photo.caption ? (
+          <span className="block pb-0.5">{photo.caption}</span>
+        ) : null}
         <CreditLine photo={photo} />
       </figcaption>
     </figure>
@@ -170,6 +175,40 @@ function ResponsiveHubPhoto({
         <HubPhoto photo={mobilePhoto} sizes={sizes} />
       </div>
     </>
+  )
+}
+
+/**
+ * A hero with its own 4:5 crop below 768px. One `picture`, so the eager hero
+ * downloads only the file on screen.
+ */
+function ArtDirectedHero({
+  photo,
+  mobilePhoto
+}: {
+  photo: CircuitHubPhoto
+  mobilePhoto: { src: string }
+}) {
+  return (
+    <figure className="min-w-0 max-w-4xl">
+      <picture>
+        <source media="(max-width: 767px)" srcSet={mobilePhoto.src} />
+        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP crops */}
+        <img
+          src={photo.src}
+          srcSet={photo.srcSet}
+          sizes="(min-width: 960px) 896px, 100vw"
+          alt={photo.alt}
+          fetchPriority="high"
+          decoding="async"
+          className="aspect-[4/5] h-auto w-full rounded-lg object-cover md:aspect-video"
+        />
+      </picture>
+      <figcaption className="attribution pt-1">
+        {photo.caption ? <span className="block">{photo.caption}</span> : null}
+        <CreditLine photo={photo} />
+      </figcaption>
+    </figure>
   )
 }
 
@@ -326,7 +365,9 @@ function Hero({ hub }: { hub: CircuitHub }) {
           ) : null}
         </p>
       ) : null}
-      {night ? null : image?.kind === "licensed" ? (
+      {night ? null : image?.kind === "licensed" && image.mobile ? (
+        <ArtDirectedHero photo={image} mobilePhoto={image.mobile} />
+      ) : image?.kind === "licensed" ? (
         <HubPhoto
           photo={image}
           priority
@@ -474,11 +515,19 @@ function Seating({ seating }: { seating: NonNullable<CircuitHub["seating"]> }) {
             {GRANDSTAND_PRICE_LEGEND}
           </p>
         ) : null}
-        <ul className="grid gap-3 sm:grid-cols-2">
+        {/* Diagrams need the full reading width, so those lists are one column. */}
+        <ul
+          className={cn(
+            "grid gap-3",
+            seating.stands.some(stand => stand.seatView)
+              ? "max-w-reading"
+              : "sm:grid-cols-2"
+          )}
+        >
           {seating.stands.map(stand => (
             <li
               key={stand.id}
-              className="bg-card min-w-0 rounded-lg border p-4"
+              className="bg-card min-w-0 rounded-lg border p-4 sm:has-[details[open]]:col-span-2"
             >
               {stand.photo ? (
                 <HubPhoto
@@ -501,6 +550,13 @@ function Seating({ seating }: { seating: NonNullable<CircuitHub["seating"]> }) {
               </p>
               {stand.bestFor ? (
                 <p className="text-sm">{stand.bestFor}</p>
+              ) : null}
+              {stand.note ? <p className="text-sm">{stand.note}</p> : null}
+              {stand.diagram ? (
+                <GrandstandDiagramFigure diagram={stand.diagram} />
+              ) : null}
+              {stand.seatView ? (
+                <SeatViewDisclosure view={stand.seatView} />
               ) : null}
             </li>
           ))}
