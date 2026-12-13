@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
-import { useSearchParams } from "next/navigation"
 import dynamic from "next/dynamic"
 import { RaceWithDetails } from "@/types/race"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
@@ -210,7 +209,6 @@ export function RaceDetailsPage({
   indyCarKeyFactsDates = null,
   hasTicketRows = false
 }: RaceDetailsPageProps) {
-  const searchParams = useSearchParams()
   const { announce, announcerRef, Announcer } = useAnnouncer()
   const consent = useAnalyticsConsent()
   const finished = raceHasFinished(race, new Date())
@@ -299,9 +297,7 @@ export function RaceDetailsPage({
     }
   }, [visibleTabs])
 
-  const [activeTab, setActiveTab] = useState(() =>
-    shownTab(initialTab || searchParams.get("tab"))
-  )
+  const [activeTab, setActiveTab] = useState(() => shownTab(initialTab))
   const [isScrolled, setIsScrolled] = useState(false)
   const [showScrollTop, setShowScrollTop] = useState(false)
   const scrollFlagsRef = useRef({ isScrolled: false, showScrollTop: false })
@@ -389,7 +385,7 @@ export function RaceDetailsPage({
       // navigation that could insert a second canonical.
       clearPendingRaceTab()
       if (known(explicit)) {
-        if (explicit !== activeTab) handleTabChangeRef.current(explicit)
+        if (explicit !== activeTab) setActiveTab(explicit)
       } else {
         const fallback = shownTab(undefined)
         if (activeTab !== fallback) setActiveTab(fallback)

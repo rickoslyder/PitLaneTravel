@@ -70,6 +70,7 @@ export default function ImageCreditsPage() {
                       {index > 0 ? ", " : null}
                       <Link
                         href={use.href}
+                        prefetch={false}
                         className="underline underline-offset-2"
                       >
                         {use.name}
@@ -118,6 +119,7 @@ export default function ImageCreditsPage() {
           The{" "}
           <Link
             href="/circuits/madring/grandstands"
+            prefetch={false}
             className="underline underline-offset-2"
           >
             Madring grandstand map
@@ -128,6 +130,7 @@ export default function ImageCreditsPage() {
           The venue maps on the{" "}
           <Link
             href="/races/111th-running-of-the-indianapolis-500-2027-indycar-2027"
+            prefetch={false}
             className="underline underline-offset-2"
           >
             Indianapolis 500
@@ -135,6 +138,7 @@ export default function ImageCreditsPage() {
           and{" "}
           <Link
             href="/races/grand-prix-of-barcelona-2027-indycar-2027"
+            prefetch={false}
             className="underline underline-offset-2"
           >
             Barcelona IndyCar
@@ -146,6 +150,7 @@ export default function ImageCreditsPage() {
           The where-it-sits diagrams on the{" "}
           <Link
             href="/circuits/lusail-international-circuit/grandstands"
+            prefetch={false}
             className="underline underline-offset-2"
           >
             Lusail
@@ -153,6 +158,7 @@ export default function ImageCreditsPage() {
           and{" "}
           <Link
             href="/circuits/bahrain-international-circuit/grandstands"
+            prefetch={false}
             className="underline underline-offset-2"
           >
             Bahrain
@@ -176,6 +182,7 @@ export default function ImageCreditsPage() {
           The TT Circuit Assen outline is also used on{" "}
           <Link
             href="/circuits/tt-circuit-assen"
+            prefetch={false}
             className="underline underline-offset-2"
           >
             the TT Circuit Assen circuit guide
@@ -195,6 +202,7 @@ export default function ImageCreditsPage() {
               . Our own drawings. Used on the{" "}
               <Link
                 href={`/circuits/${entry.circuitSlug}/grandstands`}
+                prefetch={false}
                 className="underline underline-offset-2"
               >
                 grandstand guide
@@ -230,6 +238,7 @@ export default function ImageCreditsPage() {
                   {index > 0 ? ", " : null}
                   <Link
                     href={`/races/${race.slug}`}
+                    prefetch={false}
                     className="underline underline-offset-2"
                   >
                     {race.name}

@@ -3,6 +3,7 @@ import { AccountNav } from "@/components/account-nav"
 import { PageContainer } from "@/components/design/page-intro"
 import { PublicShell } from "@/components/public-shell"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
+import { getAuthedUserId } from "@/lib/auth"
 import { planToolTrail } from "@/lib/breadcrumbs"
 
 /**
@@ -18,6 +19,10 @@ export async function ToolLayout({
   account?: boolean
   children: React.ReactNode
 }) {
+  if (account) {
+    await getAuthedUserId()
+  }
+
   return (
     <PublicShell>
       <PageContainer>

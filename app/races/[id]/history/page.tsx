@@ -1,5 +1,3 @@
-"use server"
-
 import {
   getRaceByIdAction,
   getRaceBySlugAction
@@ -17,6 +15,12 @@ import {
   RACE_HISTORY_NOT_FOUND_TITLE
 } from "@/lib/race-page-metadata"
 import { pageSeo } from "@/lib/site-metadata"
+
+export const revalidate = 3600
+
+export async function generateStaticParams() {
+  return []
+}
 
 interface RaceHistoryPageProps {
   params: Promise<{

@@ -17,6 +17,89 @@ import {
 import { ActionState } from "@/types"
 import { eq, and, isNull, desc } from "drizzle-orm"
 import { requireAdmin, AuthError } from "@/lib/auth"
+import {
+  cachedPublicRead,
+  PUBLIC_CACHE_TAGS,
+  revalidatePublicTags
+} from "@/lib/public-cache"
+
+function revalidateTicketCaches() {
+  revalidatePublicTags(PUBLIC_CACHE_TAGS.tickets)
+}
+
+const loadCachedTicket = cachedPublicRead(
+  async (id: number) => {
+    const [ticket] = await db
+      .select()
+      .from(ticketsTable)
+      .where(eq(ticketsTable.id, id))
+    return ticket ?? null
+  },
+  ["public", "ticket-by-id"],
+  { tags: [PUBLIC_CACHE_TAGS.tickets] }
+)
+
+const loadCachedRaceTickets = cachedPublicRead(
+  async (raceId: string) => {
+    const tickets = await db
+      .select({
+        ticket: ticketsTable,
+        currentPrice: ticketPricingTable,
+        features: ticketFeaturesTable
+      })
+      .from(ticketsTable)
+      .leftJoin(
+        ticketPricingTable,
+        and(
+          eq(ticketPricingTable.ticketId, ticketsTable.id),
+          isNull(ticketPricingTable.validTo)
+        )
+      )
+      .leftJoin(
+        ticketFeatureMappingsTable,
+        eq(ticketFeatureMappingsTable.ticketId, ticketsTable.id)
+      )
+      .leftJoin(
+        ticketFeaturesTable,
+        eq(ticketFeaturesTable.id, ticketFeatureMappingsTable.featureId)
+      )
+      .where(eq(ticketsTable.raceId, raceId))
+
+    const groupedTickets = tickets.reduce((acc, row) => {
+      const ticketId = row.ticket.id
+      if (!acc[ticketId]) {
+        acc[ticketId] = {
+          ...row.ticket,
+          currentPrice: row.currentPrice,
+          features: row.features ? [row.features] : []
+        }
+      } else if (row.features) {
+        acc[ticketId].features.push(row.features)
+      }
+      return acc
+    }, {} as Record<number, any>)
+
+    return Object.values(groupedTickets)
+  },
+  ["public", "race-tickets"],
+  { tags: [PUBLIC_CACHE_TAGS.tickets] }
+)
+
+const loadCachedTicketFeatures = cachedPublicRead(
+  async (ticketId: number) => {
+    const features = await db
+      .select()
+      .from(ticketFeatureMappingsTable)
+      .innerJoin(
+        ticketFeaturesTable,
+        eq(ticketFeaturesTable.id, ticketFeatureMappingsTable.featureId)
+      )
+      .where(eq(ticketFeatureMappingsTable.ticketId, ticketId))
+    return features.map(f => f.ticket_features)
+  },
+  ["public", "ticket-features"],
+  { tags: [PUBLIC_CACHE_TAGS.tickets] }
+)
 
 // Ticket Actions
 export async function createTicketAction(
@@ -33,7 +116,7 @@ export async function createTicketAction(
     })
 
     // Start transaction to ensure all related data is created
-    return await db.transaction(async (tx) => {
+    const result = await db.transaction(async (tx) => {
       // Create ticket
       const [newTicket] = await tx.insert(ticketsTable).values(data).returning()
 
@@ -77,11 +160,13 @@ export async function createTicketAction(
       }
 
       return {
-        isSuccess: true,
+        isSuccess: true as const,
         message: "Ticket created successfully",
         data: newTicket
       }
     })
+    revalidateTicketCaches()
+    return result
   } catch (error) {
     console.error("Error creating ticket:", error)
     return { isSuccess: false, message: "Failed to create ticket" }
@@ -92,10 +177,7 @@ export async function getTicketAction(
   id: number
 ): Promise<ActionState<SelectTicket>> {
   try {
-    const [ticket] = await db
-      .select()
-      .from(ticketsTable)
-      .where(eq(ticketsTable.id, id))
+    const ticket = await loadCachedTicket(id)
 
     if (!ticket) {
       return { isSuccess: false, message: "Ticket not found" }
@@ -116,50 +198,12 @@ export async function getRaceTicketsAction(
   raceId: string
 ): Promise<ActionState<(SelectTicket & { currentPrice?: SelectTicketPricing; features?: SelectTicketFeature[] })[]>> {
   try {
-    // Get tickets with their current pricing and features
-    const tickets = await db
-      .select({
-        ticket: ticketsTable,
-        currentPrice: ticketPricingTable,
-        features: ticketFeaturesTable
-      })
-      .from(ticketsTable)
-      .leftJoin(
-        ticketPricingTable,
-        and(
-          eq(ticketPricingTable.ticketId, ticketsTable.id),
-          isNull(ticketPricingTable.validTo)
-        )
-      )
-      .leftJoin(
-        ticketFeatureMappingsTable,
-        eq(ticketFeatureMappingsTable.ticketId, ticketsTable.id)
-      )
-      .leftJoin(
-        ticketFeaturesTable,
-        eq(ticketFeaturesTable.id, ticketFeatureMappingsTable.featureId)
-      )
-      .where(eq(ticketsTable.raceId, raceId))
-
-    // Group features by ticket
-    const groupedTickets = tickets.reduce((acc, row) => {
-      const ticketId = row.ticket.id
-      if (!acc[ticketId]) {
-        acc[ticketId] = {
-          ...row.ticket,
-          currentPrice: row.currentPrice,
-          features: row.features ? [row.features] : []
-        }
-      } else if (row.features) {
-        acc[ticketId].features.push(row.features)
-      }
-      return acc
-    }, {} as Record<number, any>)
+    const data = await loadCachedRaceTickets(raceId)
 
     return {
       isSuccess: true,
       message: "Race tickets retrieved successfully",
-      data: Object.values(groupedTickets)
+      data
     }
   } catch (error) {
     console.error("Error getting race tickets:", error)
@@ -177,6 +221,7 @@ export async function createTicketFeatureAction(
       .insert(ticketFeaturesTable)
       .values(data)
       .returning()
+    revalidateTicketCaches()
     return {
       isSuccess: true,
       message: "Ticket feature created successfully",
@@ -192,19 +237,12 @@ export async function getTicketFeaturesAction(
   ticketId: number
 ): Promise<ActionState<SelectTicketFeature[]>> {
   try {
-    const features = await db
-      .select()
-      .from(ticketFeatureMappingsTable)
-      .innerJoin(
-        ticketFeaturesTable,
-        eq(ticketFeaturesTable.id, ticketFeatureMappingsTable.featureId)
-      )
-      .where(eq(ticketFeatureMappingsTable.ticketId, ticketId))
+    const data = await loadCachedTicketFeatures(ticketId)
 
     return {
       isSuccess: true,
       message: "Ticket features retrieved successfully",
-      data: features.map(f => f.ticket_features)
+      data
     }
   } catch (error) {
     console.error("Error getting ticket features:", error)
@@ -222,6 +260,7 @@ export async function createTicketPricingAction(
       .insert(ticketPricingTable)
       .values(data)
       .returning()
+    revalidateTicketCaches()
     return {
       isSuccess: true,
       message: "Ticket pricing created successfully",
@@ -325,6 +364,7 @@ export async function updateTicketAction(
       .where(eq(ticketsTable.id, id))
       .returning()
 
+    revalidateTicketCaches()
     return {
       isSuccess: true,
       message: "Ticket updated successfully",
@@ -343,6 +383,7 @@ export async function deleteTicketAction(
     await requireAdmin()
     await db.delete(ticketsTable).where(eq(ticketsTable.id, id))
 
+    revalidateTicketCaches()
     return {
       isSuccess: true,
       message: "Ticket deleted successfully",
@@ -365,7 +406,7 @@ export async function updateTicketPricingAction(
 ): Promise<ActionState<void>> {
   try {
     await requireAdmin()
-    return await db.transaction(async (tx) => {
+    const result = await db.transaction(async (tx) => {
       // Set end date for current price
       await tx
         .update(ticketPricingTable)
@@ -387,11 +428,13 @@ export async function updateTicketPricingAction(
       })
 
       return {
-        isSuccess: true,
+        isSuccess: true as const,
         message: "Ticket pricing updated successfully",
         data: undefined
       }
     })
+    revalidateTicketCaches()
+    return result
   } catch (error) {
     console.error("Error updating ticket pricing:", error)
     return { isSuccess: false, message: "Failed to update ticket pricing" }
@@ -404,7 +447,7 @@ export async function updateTicketFeaturesAction(
 ): Promise<ActionState<void>> {
   try {
     await requireAdmin()
-    return await db.transaction(async (tx) => {
+    const result = await db.transaction(async (tx) => {
       // Remove existing features
       await tx
         .delete(ticketFeatureMappingsTable)
@@ -421,11 +464,13 @@ export async function updateTicketFeaturesAction(
       }
 
       return {
-        isSuccess: true,
+        isSuccess: true as const,
         message: "Ticket features updated successfully",
         data: undefined
       }
     })
+    revalidateTicketCaches()
+    return result
   } catch (error) {
     console.error("Error updating ticket features:", error)
     return { isSuccess: false, message: "Failed to update ticket features" }

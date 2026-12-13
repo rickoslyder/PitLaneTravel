@@ -9,6 +9,8 @@ import { raceCompareTrail } from "@/lib/race-trail"
  * With no races picked the page is an empty tool, so search engines are asked
  * not to index it. Links on it are still followed.
  */
+export const revalidate = 3600
+
 export const metadata: Metadata = {
   title: "Compare Race Weekends | PitLane Travel",
   description:

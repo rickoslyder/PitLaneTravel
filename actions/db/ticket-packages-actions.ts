@@ -15,6 +15,18 @@ import {
 import { ActionState } from "@/types"
 import { and, eq, desc, isNull } from "drizzle-orm"
 import { requireAdmin, AuthError } from "@/lib/auth"
+import {
+  cachedPublicRead,
+  PUBLIC_CACHE_TAGS,
+  revalidatePublicTags
+} from "@/lib/public-cache"
+
+function revalidateTicketPackageCaches() {
+  revalidatePublicTags(
+    PUBLIC_CACHE_TAGS.tickets,
+    PUBLIC_CACHE_TAGS.packagesAvailability
+  )
+}
 
 interface PackageTicket extends SelectTicket {
   currentPrice?: SelectTicketPricing
@@ -36,64 +48,17 @@ interface PackageWithRace extends SelectTicketPackage {
   }
 }
 
-export async function createTicketPackageAction(
-  data: InsertTicketPackage,
-  tickets: { ticketId: number; quantity: number; discountPercentage?: string }[]
-): Promise<ActionState<SelectTicketPackage>> {
-  try {
-    await requireAdmin()
-    return await db.transaction(async (tx) => {
-      // Create the package
-      const [newPackage] = await tx
-        .insert(ticketPackagesTable)
-        .values({
-          ...data,
-          basePrice: data.basePrice?.toString() ?? "0",
-          maxQuantity: data.maxQuantity ?? "100",
-          validFrom: data.validFrom ?? new Date(),
-          isFeatured: data.isFeatured ?? false
-        })
-        .returning()
-
-      // Add tickets if provided
-      if (tickets.length > 0) {
-        await tx.insert(packageTicketsTable).values(
-          tickets.map(ticket => ({
-            packageId: newPackage.id,
-            ticketId: ticket.ticketId,
-            quantity: ticket.quantity,
-            discountPercentage: ticket.discountPercentage
-          }))
-        )
-      }
-
-      return {
-        isSuccess: true,
-        message: "Ticket package created successfully",
-        data: newPackage
-      }
-    })
-  } catch (error) {
-    console.error("Error creating ticket package:", error)
-    return { isSuccess: false, message: "Failed to create ticket package" }
-  }
-}
-
-export async function getTicketPackageAction(
-  id: number
-): Promise<ActionState<PackageWithTickets>> {
-  try {
-    // Get the package
+const loadCachedTicketPackage = cachedPublicRead(
+  async (id: number): Promise<PackageWithTickets | null> => {
     const [ticketPackage] = await db
       .select()
       .from(ticketPackagesTable)
       .where(eq(ticketPackagesTable.id, id))
 
     if (!ticketPackage) {
-      return { isSuccess: false, message: "Ticket package not found" }
+      return null
     }
 
-    // Get the tickets in the package with their current pricing
     const packageTickets = await db
       .select({
         ticket: ticketsTable,
@@ -115,8 +80,7 @@ export async function getTicketPackageAction(
       )
       .where(eq(packageTicketsTable.packageId, id))
 
-    // Combine the data
-    const result: PackageWithTickets = {
+    return {
       ...ticketPackage,
       tickets: packageTickets.map(pt => ({
         ...pt.ticket,
@@ -125,23 +89,13 @@ export async function getTicketPackageAction(
         discountPercentage: pt.discountPercentage || undefined
       }))
     }
+  },
+  ["public", "ticket-package-by-id"],
+  { tags: [PUBLIC_CACHE_TAGS.tickets, PUBLIC_CACHE_TAGS.packagesAvailability] }
+)
 
-    return {
-      isSuccess: true,
-      message: "Ticket package retrieved successfully",
-      data: result
-    }
-  } catch (error) {
-    console.error("Error getting ticket package:", error)
-    return { isSuccess: false, message: "Failed to get ticket package" }
-  }
-}
-
-export async function getRacePackagesAction(
-  raceId: string
-): Promise<ActionState<PackageWithTickets[]>> {
-  try {
-    // Get all packages for the race
+const loadCachedRacePackages = cachedPublicRead(
+  async (raceId: string): Promise<PackageWithTickets[]> => {
     const packages = await db
       .select()
       .from(ticketPackagesTable)
@@ -153,8 +107,7 @@ export async function getRacePackagesAction(
       )
       .orderBy(desc(ticketPackagesTable.createdAt))
 
-    // Get tickets for each package
-    const packagesWithTickets = await Promise.all(
+    return Promise.all(
       packages.map(async (pkg) => {
         const packageTickets = await db
           .select({
@@ -188,6 +141,82 @@ export async function getRacePackagesAction(
         }
       })
     )
+  },
+  ["public", "race-packages"],
+  { tags: [PUBLIC_CACHE_TAGS.tickets, PUBLIC_CACHE_TAGS.packagesAvailability] }
+)
+
+export async function createTicketPackageAction(
+  data: InsertTicketPackage,
+  tickets: { ticketId: number; quantity: number; discountPercentage?: string }[]
+): Promise<ActionState<SelectTicketPackage>> {
+  try {
+    await requireAdmin()
+    const result = await db.transaction(async (tx) => {
+      // Create the package
+      const [newPackage] = await tx
+        .insert(ticketPackagesTable)
+        .values({
+          ...data,
+          basePrice: data.basePrice?.toString() ?? "0",
+          maxQuantity: data.maxQuantity ?? "100",
+          validFrom: data.validFrom ?? new Date(),
+          isFeatured: data.isFeatured ?? false
+        })
+        .returning()
+
+      // Add tickets if provided
+      if (tickets.length > 0) {
+        await tx.insert(packageTicketsTable).values(
+          tickets.map(ticket => ({
+            packageId: newPackage.id,
+            ticketId: ticket.ticketId,
+            quantity: ticket.quantity,
+            discountPercentage: ticket.discountPercentage
+          }))
+        )
+      }
+
+      return {
+        isSuccess: true as const,
+        message: "Ticket package created successfully",
+        data: newPackage
+      }
+    })
+    revalidateTicketPackageCaches()
+    return result
+  } catch (error) {
+    console.error("Error creating ticket package:", error)
+    return { isSuccess: false, message: "Failed to create ticket package" }
+  }
+}
+
+export async function getTicketPackageAction(
+  id: number
+): Promise<ActionState<PackageWithTickets>> {
+  try {
+    const result = await loadCachedTicketPackage(id)
+
+    if (!result) {
+      return { isSuccess: false, message: "Ticket package not found" }
+    }
+
+    return {
+      isSuccess: true,
+      message: "Ticket package retrieved successfully",
+      data: result
+    }
+  } catch (error) {
+    console.error("Error getting ticket package:", error)
+    return { isSuccess: false, message: "Failed to get ticket package" }
+  }
+}
+
+export async function getRacePackagesAction(
+  raceId: string
+): Promise<ActionState<PackageWithTickets[]>> {
+  try {
+    const packagesWithTickets = await loadCachedRacePackages(raceId)
 
     return {
       isSuccess: true,
@@ -212,6 +241,7 @@ export async function updateTicketPackageAction(
       .where(eq(ticketPackagesTable.id, id))
       .returning()
 
+    revalidateTicketPackageCaches()
     return {
       isSuccess: true,
       message: "Ticket package updated successfully",
@@ -229,7 +259,7 @@ export async function updatePackageTicketsAction(
 ): Promise<ActionState<void>> {
   try {
     await requireAdmin()
-    return await db.transaction(async (tx) => {
+    const result = await db.transaction(async (tx) => {
       // Remove existing tickets
       await tx
         .delete(packageTicketsTable)
@@ -248,11 +278,13 @@ export async function updatePackageTicketsAction(
       }
 
       return {
-        isSuccess: true,
+        isSuccess: true as const,
         message: "Package tickets updated successfully",
         data: undefined
       }
     })
+    revalidateTicketPackageCaches()
+    return result
   } catch (error) {
     console.error("Error updating package tickets:", error)
     return { isSuccess: false, message: "Failed to update package tickets" }
@@ -266,6 +298,7 @@ export async function deleteTicketPackageAction(
     await requireAdmin()
     await db.delete(ticketPackagesTable).where(eq(ticketPackagesTable.id, id))
 
+    revalidateTicketPackageCaches()
     return {
       isSuccess: true,
       message: "Ticket package deleted successfully",
@@ -289,6 +322,7 @@ export async function togglePackageFeaturedAction(
       .where(eq(ticketPackagesTable.id, id))
       .returning()
 
+    revalidateTicketPackageCaches()
     return {
       isSuccess: true,
       message: `Package ${isFeatured ? "featured" : "unfeatured"} successfully`,

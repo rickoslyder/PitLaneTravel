@@ -39,7 +39,7 @@ import {
   HOME_HERO_MOBILE_AVIF_PRELOAD
 } from "@/lib/home-hero-image"
 
-export const dynamic = "force-dynamic"
+export const revalidate = 3600
 
 const UpcomingRaces = nextDynamic(() =>
   import("@/components/landing/upcoming-races").then(mod => mod.UpcomingRaces)

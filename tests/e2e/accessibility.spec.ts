@@ -8,6 +8,7 @@ import {
   E2E_IMAGELESS_CIRCUIT_NAME,
   E2E_RACE_SLUG,
   expect,
+  revalidatePublicCacheForE2e,
   test
 } from "./fixtures"
 import { slugify } from "../../lib/series"
@@ -1241,10 +1242,12 @@ test.describe("circuit hub photographs", () => {
         FROM series WHERE slug = ${"f1"}
       `
     })
+    await revalidatePublicCacheForE2e(["/circuits/albert-park-circuit"])
   })
 
   test.afterAll(async () => {
     await onDisposableDatabase(removePhotoCircuit)
+    await revalidatePublicCacheForE2e(["/circuits/albert-park-circuit"])
   })
 
   test("the hero loads first, is credited and fits a 375px screen", async ({

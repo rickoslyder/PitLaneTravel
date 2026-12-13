@@ -34,6 +34,12 @@ interface PageProps {
   params: Promise<{ slug: string }>
 }
 
+export const revalidate = 3600
+
+export async function generateStaticParams() {
+  return []
+}
+
 /**
  * Circuits have no slug column, so resolve by slugifying the stored name.
  *

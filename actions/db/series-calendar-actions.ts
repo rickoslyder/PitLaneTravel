@@ -1,12 +1,16 @@
 "use server"
 
-import { unstable_cache } from "next/cache"
 import { db } from "@/db/db"
 import { circuitsTable } from "@/db/schema/circuits-schema"
 import { racesTable } from "@/db/schema/races-schema"
 import { seriesTable } from "@/db/schema/series-schema"
 import { ticketPackagesTable } from "@/db/schema/ticket-packages-schema"
 import { ticketsTable } from "@/db/schema/tickets-schema"
+import {
+  cachedPublicRead,
+  PUBLIC_CACHE_REVALIDATE_SECONDS,
+  PUBLIC_CACHE_TAGS
+} from "@/lib/public-cache"
 import { deriveRaceStatus } from "@/lib/race-status"
 import { applyIndycar2027Overlay } from "@/lib/indycar-2027-weekends"
 import type { SeriesCalendarRace } from "@/lib/series-card-image"
@@ -92,10 +96,39 @@ async function querySeriesCalendar(
   return races
 }
 
-const loadCachedSeriesCalendar = unstable_cache(
+const loadCachedSeriesCalendar = cachedPublicRead(
   querySeriesCalendar,
   ["series-calendar"],
-  { revalidate: 300 }
+  {
+    revalidate: PUBLIC_CACHE_REVALIDATE_SECONDS,
+    tags: [
+      PUBLIC_CACHE_TAGS.seriesCalendar,
+      PUBLIC_CACHE_TAGS.races,
+      PUBLIC_CACHE_TAGS.circuits,
+      PUBLIC_CACHE_TAGS.series
+    ]
+  }
+)
+
+const loadCachedSeriesTicketedRaceIds = cachedPublicRead(
+  async (sortedIds: string[]): Promise<string[]> => {
+    const [ticketRows, packageRows] = await Promise.all([
+      db
+        .selectDistinct({ raceId: ticketsTable.raceId })
+        .from(ticketsTable)
+        .where(inArray(ticketsTable.raceId, sortedIds)),
+      db
+        .selectDistinct({ raceId: ticketPackagesTable.raceId })
+        .from(ticketPackagesTable)
+        .where(inArray(ticketPackagesTable.raceId, sortedIds))
+    ])
+    const ids = new Set<string>()
+    for (const row of ticketRows) ids.add(row.raceId)
+    for (const row of packageRows) ids.add(row.raceId)
+    return [...ids]
+  },
+  ["public", "series-ticketed-race-ids"],
+  { tags: [PUBLIC_CACHE_TAGS.tickets, PUBLIC_CACHE_TAGS.races] }
 )
 
 export async function getSeriesCalendarAction(
@@ -120,20 +153,8 @@ export async function listSeriesTicketedRaceIdsAction(
 ): Promise<string[] | null> {
   if (raceIds.length === 0) return []
   try {
-    const [ticketRows, packageRows] = await Promise.all([
-      db
-        .selectDistinct({ raceId: ticketsTable.raceId })
-        .from(ticketsTable)
-        .where(inArray(ticketsTable.raceId, raceIds)),
-      db
-        .selectDistinct({ raceId: ticketPackagesTable.raceId })
-        .from(ticketPackagesTable)
-        .where(inArray(ticketPackagesTable.raceId, raceIds))
-    ])
-    const ids = new Set<string>()
-    for (const row of ticketRows) ids.add(row.raceId)
-    for (const row of packageRows) ids.add(row.raceId)
-    return [...ids]
+    const sortedIds = [...new Set(raceIds)].sort()
+    return await loadCachedSeriesTicketedRaceIds(sortedIds)
   } catch (error) {
     console.error("Error listing series ticket rows:", error)
     return null

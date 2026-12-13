@@ -25,19 +25,54 @@ import {
   staticSitemapUrl
 } from "@/lib/sitemap-routes"
 import { slugify } from "@/lib/series"
+import { cachedPublicRead, PUBLIC_CACHE_TAGS } from "@/lib/public-cache"
 
 const BASE_URL = SITE_ORIGIN
 
-// Read the live tables on each request. There is no ISR window: force-dynamic
-// puts a newly finished race, its history page, or a newly filled hub into the
-// next response. A build-time snapshot would keep them out until the next deploy.
-export const dynamic = "force-dynamic"
+export const revalidate = 3600
+
+const loadCachedSitemapEntries = cachedPublicRead(
+  async () => {
+    const [series, races, racesWithHistory] = await Promise.all([
+      db
+        .select({ slug: seriesTable.slug })
+        .from(seriesTable)
+        .where(eq(seriesTable.isActive, true)),
+      db
+        .select({
+          slug: racesTable.slug,
+          updatedAt: racesTable.updatedAt,
+          status: racesTable.status
+        })
+        .from(racesTable)
+        .where(isNotNull(racesTable.slug)),
+      // Only races with a history record: /races/<slug>/history 404s without one.
+      db
+        .select({
+          slug: racesTable.slug,
+          status: racesTable.status,
+          updatedAt: raceHistoryTable.updatedAt
+        })
+        .from(raceHistoryTable)
+        .innerJoin(racesTable, eq(raceHistoryTable.raceId, racesTable.id))
+    ])
+    return { series, races, racesWithHistory }
+  },
+  ["public", "sitemap-db-entries"],
+  {
+    tags: [
+      PUBLIC_CACHE_TAGS.sitemap,
+      PUBLIC_CACHE_TAGS.series,
+      PUBLIC_CACHE_TAGS.races,
+      PUBLIC_CACHE_TAGS.raceHistory
+    ]
+  }
+)
 
 /**
- * Sitemap from the live database. Auth-gated routes (trips, bookings, budget)
- * and noindexed stub circuit hubs stay out. Past, upcoming, and cancelled races
- * with a slug are all included, because cancelled race pages are still
- * published and indexable. There is no season, series, or row limit.
+ * Sitemap from cached public database reads, refreshed hourly or on admin writes.
+ * Auth-gated routes (trips, bookings, budget) and noindexed stub circuit hubs
+ * stay out. Past, upcoming, and cancelled races with a slug are all included.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Static paths live in lib/sitemap-routes.ts.
@@ -66,35 +101,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const [
-      series,
-      races,
-      racesWithHistory,
+      { series, races, racesWithHistory },
       allCircuits,
       dbCircuitsWithStands,
       hubCircuits,
       travel
     ] = await Promise.all([
-      db
-        .select({ slug: seriesTable.slug })
-        .from(seriesTable)
-        .where(eq(seriesTable.isActive, true)),
-      db
-        .select({
-          slug: racesTable.slug,
-          updatedAt: racesTable.updatedAt,
-          status: racesTable.status
-        })
-        .from(racesTable)
-        .where(isNotNull(racesTable.slug)),
-      // Only races with a history record: /races/<slug>/history 404s without one.
-      db
-        .select({
-          slug: racesTable.slug,
-          status: racesTable.status,
-          updatedAt: raceHistoryTable.updatedAt
-        })
-        .from(raceHistoryTable)
-        .innerJoin(racesTable, eq(raceHistoryTable.raceId, racesTable.id)),
+      loadCachedSitemapEntries(),
       getCircuitsAction(),
       getCircuitsWithGrandstandsAction(),
       getHubCircuitsAction(),

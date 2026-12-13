@@ -6,6 +6,51 @@ import { ActionState } from "@/types"
 import { eq, and } from "drizzle-orm"
 import { requireAdmin, AuthError } from "@/lib/auth"
 import { sanitizeCircuitLocations } from "@/lib/circuit-location-sanitize"
+import {
+  cachedPublicRead,
+  PUBLIC_CACHE_TAGS,
+  revalidatePublicPaths,
+  revalidatePublicTags
+} from "@/lib/public-cache"
+
+function revalidateCircuitLocationCaches() {
+  revalidatePublicTags(
+    PUBLIC_CACHE_TAGS.circuitTravel,
+    PUBLIC_CACHE_TAGS.circuits,
+    PUBLIC_CACHE_TAGS.races,
+    PUBLIC_CACHE_TAGS.sitemap
+  )
+  revalidatePublicPaths("/sitemap.xml")
+}
+
+const loadCachedCircuitLocations = cachedPublicRead(
+  async (circuitId: string) => {
+    const locations = await db
+      .select()
+      .from(circuitLocationsTable)
+      .where(eq(circuitLocationsTable.circuitId, circuitId))
+    return sanitizeCircuitLocations(locations)
+  },
+  ["public", "circuit-locations"],
+  { tags: [PUBLIC_CACHE_TAGS.circuitTravel] }
+)
+
+const loadCachedCityLocation = cachedPublicRead(
+  async (circuitId: string) => {
+    const [cityLocation] = await db
+      .select()
+      .from(circuitLocationsTable)
+      .where(
+        and(
+          eq(circuitLocationsTable.circuitId, circuitId),
+          eq(circuitLocationsTable.type, "city_center")
+        )
+      )
+    return cityLocation ?? null
+  },
+  ["public", "city-location"],
+  { tags: [PUBLIC_CACHE_TAGS.circuitTravel] }
+)
 
 export async function createCircuitLocationAction(
   location: InsertCircuitLocation
@@ -17,6 +62,7 @@ export async function createCircuitLocationAction(
       .values(location)
       .returning()
 
+    revalidateCircuitLocationCaches()
     return {
       isSuccess: true,
       message: "Circuit location created successfully",
@@ -32,15 +78,12 @@ export async function getCircuitLocationsAction(
   circuitId: string
 ): Promise<ActionState<SelectCircuitLocation[]>> {
   try {
-    const locations = await db
-      .select()
-      .from(circuitLocationsTable)
-      .where(eq(circuitLocationsTable.circuitId, circuitId))
+    const locations = await loadCachedCircuitLocations(circuitId)
 
     return {
       isSuccess: true,
       message: "Circuit locations retrieved successfully",
-      data: sanitizeCircuitLocations(locations)
+      data: locations
     }
   } catch (error) {
     console.error("Error getting circuit locations:", error)
@@ -52,20 +95,12 @@ export async function getCityLocationAction(
   circuitId: string
 ): Promise<ActionState<SelectCircuitLocation | undefined>> {
   try {
-    const [cityLocation] = await db
-      .select()
-      .from(circuitLocationsTable)
-      .where(
-        and(
-          eq(circuitLocationsTable.circuitId, circuitId),
-          eq(circuitLocationsTable.type, "city_center")
-        )
-      )
+    const cityLocation = await loadCachedCityLocation(circuitId)
 
     return {
       isSuccess: true,
       message: "City location retrieved successfully",
-      data: cityLocation
+      data: cityLocation ?? undefined
     }
   } catch (error) {
     console.error("Error getting city location:", error)
@@ -85,6 +120,7 @@ export async function updateCircuitLocationAction(
       .where(eq(circuitLocationsTable.id, id))
       .returning()
 
+    revalidateCircuitLocationCaches()
     return {
       isSuccess: true,
       message: "Circuit location updated successfully",
@@ -105,6 +141,7 @@ export async function deleteCircuitLocationAction(
       .delete(circuitLocationsTable)
       .where(eq(circuitLocationsTable.id, id))
 
+    revalidateCircuitLocationCaches()
     return {
       isSuccess: true,
       message: "Circuit location deleted successfully",

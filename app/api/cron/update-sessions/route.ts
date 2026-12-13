@@ -9,6 +9,11 @@ import {
 import { SupportingSeriesMapper } from "@/services/openf1/supporting-series-mapper"
 import { getProvider } from "@/services/providers"
 import { verifyCronRequest } from "@/lib/cron"
+import {
+  PUBLIC_CACHE_TAGS,
+  revalidatePublicPaths,
+  revalidatePublicTags
+} from "@/lib/public-cache"
 
 export const dynamic = "force-dynamic"
 export const maxDuration = 60
@@ -84,6 +89,16 @@ async function handleUpdateSessions(req: Request) {
       } catch (error) {
         console.error(`Failed to update supporting series ${series.id}:`, error)
       }
+    }
+
+    if (activeRaces.length > 0 || activeSupportingSeries.length > 0) {
+      revalidatePublicTags(
+        PUBLIC_CACHE_TAGS.races,
+        PUBLIC_CACHE_TAGS.seriesCalendar,
+        PUBLIC_CACHE_TAGS.hubCircuits,
+        PUBLIC_CACHE_TAGS.sitemap
+      )
+      revalidatePublicPaths("/sitemap.xml")
     }
 
     return NextResponse.json({
