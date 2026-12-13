@@ -699,9 +699,10 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     author: "Japplemedia",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg",
-    credit: "Photo: Japplemedia, CC BY-SA 4.0, via Wikimedia Commons",
+    credit:
+      "Photo: Japplemedia, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg" target="_blank" rel="noopener noreferrer">Japplemedia</a>, via <a href="https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg" target="_blank" rel="noopener noreferrer">Japplemedia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
   },
@@ -716,9 +717,10 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     author: "United Autosports",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:2022_4_Hours_of_Spa-Francorchamps_-_Circuit.jpg",
-    credit: "Photo: United Autosports, CC BY-SA 2.0, via Wikimedia Commons",
+    credit:
+      "Photo: United Autosports, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:2022_4_Hours_of_Spa-Francorchamps_-_Circuit.jpg" target="_blank" rel="noopener noreferrer">United Autosports</a>, via <a href="https://commons.wikimedia.org/wiki/File:2022_4_Hours_of_Spa-Francorchamps_-_Circuit.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:2022_4_Hours_of_Spa-Francorchamps_-_Circuit.jpg" target="_blank" rel="noopener noreferrer">United Autosports</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:2022_4_Hours_of_Spa-Francorchamps_-_Circuit.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY-SA 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
   },
@@ -1815,6 +1817,68 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:GP2_2011_Final_Abu_Dhabi_008.jpg" target="_blank" rel="noopener noreferrer">Jamie C2009</a>, via <a href="https://commons.wikimedia.org/wiki/File:GP2_2011_Final_Abu_Dhabi_008.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
     licence: "CC BY 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "tt-circuit-assen",
+    slot: "photo-hero",
+    sizes: [
+      { width: 1600, height: 900, file: "assen-motogp-leaders-2019.webp" },
+      { width: 1800, height: 1012, file: "assen-motogp-leaders-2019-hero-1800.webp" }
+    ],
+    mobile: {
+      width: 960,
+      height: 1200,
+      file: "assen-motogp-leaders-2019-mobile.webp"
+    },
+    author: "Box Repsol",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez_leads_the_group_2019_Assen.jpeg",
+    credit: "Photo: Box Repsol, CC BY 2.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez_leads_the_group_2019_Assen.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="license noopener noreferrer">CC BY 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez_leads_the_group_2019_Assen.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    alt: "MotoGP riders lean through a corner at TT Circuit Assen in front of the packed main grandstand and its glass hospitality deck.",
+    caption:
+      "MotoGP riders pass the main grandstand at TT Circuit Assen (2019)."
+  },
+  {
+    circuitSlug: "tt-circuit-assen",
+    slot: "photo-overview",
+    sizes: [
+      { width: 1600, height: 900, file: "assen-main-grandstand-2006.webp" },
+      { width: 1800, height: 1012, file: "assen-main-grandstand-2006-hero-1800.webp" }
+    ],
+    author: "Algont",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg",
+    credit: "Photo: Algont, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg" target="_blank" rel="noopener noreferrer">Algont</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="license noopener noreferrer">CC BY-SA 3.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    alt: "The wave-roofed main grandstand at TT Circuit Assen with its blue, white and orange seats, and a few motorcycles on the track in front.",
+    caption:
+      "The main grandstand at TT Circuit Assen, seen during a 2006 training session.",
+    creditPage: true
+  },
+  {
+    circuitSlug: "tt-circuit-assen",
+    slot: "photo-overview-mobile",
+    sizes: [
+      { width: 960, height: 1200, file: "assen-main-grandstand-2006-mobile.webp" }
+    ],
+    author: "Algont",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg",
+    credit: "Photo: Algont, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg" target="_blank" rel="noopener noreferrer">Algont</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="license noopener noreferrer">CC BY-SA 3.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    alt: "The wave-roofed main grandstand at TT Circuit Assen with its blue, white and orange seats, and a few motorcycles on the track in front.",
+    caption:
+      "The main grandstand at TT Circuit Assen, seen during a 2006 training session."
   }
 ]
 

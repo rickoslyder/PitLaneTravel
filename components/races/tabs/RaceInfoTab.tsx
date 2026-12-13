@@ -46,6 +46,10 @@ import {
   formatUkDatesInText
 } from "@/lib/brand-format"
 import { cn } from "@/lib/utils"
+import { CardTable } from "@/components/circuits/card-table"
+import { WhatFansSay } from "@/components/races/what-fans-say/what-fans-say"
+import { OfficialAccessNote } from "@/components/races/what-fans-say/official-access-note"
+import { officialAccessNoteForRaceSlug } from "@/content/race-official-access-notes"
 import "@/styles/prose.css"
 
 interface RaceInfoTabProps {
@@ -262,7 +266,7 @@ function InfoFactCard({ card }: { card: RaceInfoFillCard }) {
   return (
     <article
       data-info-card={card.kind}
-      className="border-border bg-card rounded-lg border p-4"
+      className="border-border bg-card min-w-0 rounded-lg border p-4"
     >
       <p className="text-muted-foreground text-small font-semibold uppercase tracking-wider">
         {card.label}
@@ -285,6 +289,16 @@ function InfoFactCard({ card }: { card: RaceInfoFillCard }) {
       {card.detail ? (
         <p className="text-muted-foreground text-small mt-1">
           {formatTravelDistance(card.detail)}
+        </p>
+      ) : null}
+      {card.table ? (
+        <div className="mt-2">
+          <CardTable table={card.table} caption={card.title ?? card.label} />
+        </div>
+      ) : null}
+      {card.afterTable ? (
+        <p className="text-muted-foreground text-small mt-1">
+          {formatTravelDistance(card.afterTable)}
         </p>
       ) : null}
       {card.href && card.href.startsWith("https://") ? (
@@ -724,6 +738,7 @@ export function RaceInfoTab({
   const gettingLinks = gettingThere
     ? gettingThere.links.filter(link => link.href !== circuitGuide?.href)
     : []
+  const officialAccessNote = officialAccessNoteForRaceSlug(race.slug)
 
   return (
     <div
@@ -751,17 +766,24 @@ export function RaceInfoTab({
           </section>
         ) : null}
 
-        {gettingThere ? (
-          <InfoFillSection
-            section={{ ...gettingThere, links: gettingLinks }}
-            cards={gettingAirportsAndCity}
-            headingId="getting-there-h"
-            locator={{
-              circuitName: race.circuit?.name ?? "",
-              latitude: race.circuit?.latitude ?? null,
-              longitude: race.circuit?.longitude ?? null
-            }}
-          />
+        {gettingThere || officialAccessNote ? (
+          <div>
+            {gettingThere ? (
+              <InfoFillSection
+                section={{ ...gettingThere, links: gettingLinks }}
+                cards={gettingAirportsAndCity}
+                headingId="getting-there-h"
+                locator={{
+                  circuitName: race.circuit?.name ?? "",
+                  latitude: race.circuit?.latitude ?? null,
+                  longitude: race.circuit?.longitude ?? null
+                }}
+              />
+            ) : null}
+            {officialAccessNote ? (
+              <OfficialAccessNote paragraphs={officialAccessNote} />
+            ) : null}
+          </div>
         ) : null}
 
         {whereToStay ? (
@@ -846,6 +868,8 @@ export function RaceInfoTab({
             section={{ ...guides!, links: remainingGuideLinks }}
           />
         ) : null}
+
+        <WhatFansSay slug={race.slug} />
       </div>
     </div>
   )
@@ -868,7 +892,12 @@ function formatRaceInfoFillDates(fill: RaceInfoFill): RaceInfoFill {
         label: text(card.label),
         title: card.title ? text(card.title) : card.title,
         value: card.value ? text(card.value) : card.value,
-        detail: card.detail ? text(card.detail) : card.detail
+        detail: card.detail ? text(card.detail) : card.detail,
+        afterTable: card.afterTable ? text(card.afterTable) : card.afterTable,
+        table: card.table && {
+          columns: card.table.columns.map(text),
+          rows: card.table.rows.map(row => row.map(text))
+        }
       })),
       sessions: section.sessions.map(session => ({
         ...session,

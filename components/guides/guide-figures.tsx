@@ -118,7 +118,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       folder: FIRST_TIMERS,
       alt: "Three things for a first Abu Dhabi Grand Prix: your ticket is only in the official Abu Dhabi GP app, with no screenshots; it includes Fanzones and general admission to the after-race concerts; and the race starts at 17:00 local time and ends under floodlights.",
       caption:
-        "The three things that matter most on a first visit. Checked against the organiser\u2019s FAQ, 16 Nov 2026.",
+        "The three things that matter most on a first visit. Checked against the organiser\u2019s FAQ, Nov 16, 2026.",
       credit: illustration(),
       mobile: [800, 1334],
       desktop: [1600, 1438],
@@ -138,9 +138,9 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
     define({
       id: "b3-ticket-includes",
       folder: FIRST_TIMERS,
-      alt: "What an Abu Dhabi GP ticket includes. Every ticket: your seat or area, Fanzones and Oasis areas, and general admission to the after-race concerts. Three- and four-day tickets add one Yas Island theme-park or teamLab Phenomena day and museum entry, valid 2 to 7 December. Single-day and W Hotel or Yas Marina hospitality tickets get no extras.",
+      alt: "What an Abu Dhabi GP ticket includes. Every ticket: your seat or area, Fanzones and Oasis areas, and general admission to the after-race concerts. Three- and four-day tickets add one Yas Island theme-park or teamLab Phenomena day and museum entry, valid December 2 to 7. Single-day and W Hotel or Yas Marina hospitality tickets get no extras.",
       caption:
-        "What your ticket includes, 2026. Source: abudhabigp.com ticket inclusions, checked 16 Nov 2026.",
+        "What your ticket includes, 2026. Source: abudhabigp.com ticket inclusions, checked Nov 16, 2026.",
       credit: illustration(),
       mobile: [800, 1332],
       desktop: [1600, 1253],
@@ -156,7 +156,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       folder: WHAT_TO_BRING,
       alt: "Illustrated packing list for Yas Marina: a small bag that fits under a seat, an empty refillable bottle, sunscreen, a hat and sunglasses, ear protection, a light layer for after sunset, comfortable shoes, a charged phone with the Abu Dhabi GP app, and photo ID if buying alcohol. Leave behind outside food and drink, umbrellas, chairs, large backpacks, GoPros and drones.",
       caption:
-        "What to pack for a December race day at Yas Marina. Based on the organiser\u2019s 2026 FAQ, checked 16 Nov 2026.",
+        "What to pack for a December race day at Yas Marina. Based on the organiser\u2019s 2026 FAQ, checked Nov 16, 2026.",
       credit: illustration(),
       mobile: [800, 1834],
       desktop: [1600, 1830],
@@ -167,7 +167,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       folder: WHAT_TO_BRING,
       alt: "Can I bring it to Yas Marina? Yes: a small under-seat bag, an empty refillable bottle, a phone, a stills camera 30 cm or shorter with lens, a flag with a handle of 1 m or less, and baby or medical food. No: large backpacks and coolers, outside food and drink, alcohol, chairs, umbrellas bought outside, video cameras, GoPros and drones. Not published: pushchairs, aerosol sunscreen and power banks.",
       caption:
-        "Quick answers from the organiser\u2019s 2026 FAQ, 16 Nov 2026. Gate staff have the final say.",
+        "Quick answers from the organiser\u2019s 2026 FAQ, Nov 16, 2026. Gate staff have the final say.",
       credit: illustration(),
       mobile: [800, 1866],
       desktop: [1600, 1468],
@@ -178,7 +178,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       folder: WHAT_TO_BRING,
       alt: "Camera rule at Yas Marina: a stills camera is allowed if the body and lens together are 30 cm or shorter. Phones are allowed for personal photos. Video cameras and GoPro-type devices are banned, and professional kit needs prior consent.",
       caption:
-        "The 30 cm limit includes the lens. Source: Abu Dhabi GP FAQ and conditions of entry, checked 16 Nov 2026.",
+        "The 30 cm limit includes the lens. Source: Abu Dhabi GP FAQ and conditions of entry, checked Nov 16, 2026.",
       credit: illustration(),
       mobile: [800, 1232],
       desktop: [1600, 1468],
@@ -206,9 +206,9 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
     define({
       id: "hero-kids-go-free",
       folder: WITH_KIDS,
-      alt: "Kids Go Free Friday, 4 December 2026: one 4-day ticket holder aged 21 or over can bring up to four children aged 3 to 12 free. Under-3s go free with no ticket, and ear protection is highly recommended.",
+      alt: "Kids Go Free Friday, December 4, 2026: one 4-day ticket holder aged 21 or over can bring up to four children aged 3 to 12 free. Under-3s go free with no ticket, and ear protection is highly recommended.",
       caption:
-        "Kids Go Free Friday, 4 Dec 2026. Terms apply, and covered zones are not published. Source: abudhabigp.com ticket inclusions, checked 16 Nov 2026.",
+        "Kids Go Free Friday, Dec 4, 2026. Terms apply, and covered zones are not published. Source: abudhabigp.com ticket inclusions, checked Nov 16, 2026.",
       credit: illustration(),
       mobile: [800, 1116],
       desktop: [1600, 1278],
@@ -219,7 +219,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       folder: WITH_KIDS,
       alt: "Age rules at the Abu Dhabi Grand Prix: ages 0 to 2 free with no ticket; 3 and over need a ticket; some venues are 12+; after-parties and buying alcohol are 21+ with photo ID. No age rule is published for the concerts.",
       caption:
-        "Age rules from the organiser\u2019s FAQ, 16 Nov 2026. No concert age rule is published.",
+        "Age rules from the organiser\u2019s FAQ, Nov 16, 2026. No concert age rule is published.",
       credit: illustration(),
       mobile: [800, 1126],
       desktop: [1600, 1155],
@@ -239,7 +239,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
     define({
       id: "b3-which-day",
       folder: WITH_KIDS,
-      alt: "Which day with kids: Thursday 3 December is quieter, with Fanzones and no F1 sessions; Friday 4 is best for families, with the official family programme and Kids Go Free; Saturday 5 runs later, with qualifying at 18:00; Sunday 6 is latest, with the race at 17:00.",
+      alt: "Which day with kids: Thursday, December 3 is quieter, with Fanzones and no F1 sessions; Friday 4 is best for families, with the official family programme and Kids Go Free; Saturday 5 runs later, with qualifying at 18:00; Sunday 6 is latest, with the race at 17:00.",
       caption:
         "Our view, not an official ranking. Session times: formula1.com.",
       credit: illustration(),
@@ -298,7 +298,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
     define({
       id: "b4-concert-nights",
       folder: "abu-dhabi-grand-prix-travel-guide",
-      alt: "After-race concerts at Etihad Live, 2026: Thursday 3 December, Kings of Leon and Lewis Capaldi; Friday 4, Jennifer Lopez and Alex Warren; Saturday 5, Imagine Dragons; Sunday 6, The Chainsmokers and The Script.",
+      alt: "After-race concerts at Etihad Live, 2026: Thursday, December 3, Kings of Leon and Lewis Capaldi; Friday 4, Jennifer Lopez and Alex Warren; Saturday 5, Imagine Dragons; Sunday 6, The Chainsmokers and The Script.",
       caption:
         "2026 after-race concert line-up, as announced by the promoter. Entry is included for Grand Prix ticket holders; check the entry rules before you go.",
       credit: illustration(),
@@ -362,9 +362,9 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
     define({
       id: "hero-status-board",
       folder: "f1-2027-ticket-on-sale-dates",
-      alt: "2027 F1 ticket status for all 24 races as of 9 November 2026. On sale: Bahrain, Saudi Arabia, Australia, Miami, Monaco, Britain, Austria, Belgium, Hungary, Italy, Madrid, Azerbaijan, Austin and São Paulo. Sale date set: Japan 15 November, Singapore 11 November, Mexico City 11 November. Portugal phase 2 to be confirmed. Not announced: China, Türkiye, Las Vegas, Qatar and Abu Dhabi. Canada’s public sale postponed.",
+      alt: "2027 F1 ticket status for all 24 races as of November 9, 2026. On sale: Bahrain, Saudi Arabia, Australia, Miami, Monaco, Britain, Austria, Belgium, Hungary, Italy, Madrid, Azerbaijan, Austin and São Paulo. Sale date set: Japan November 15, Singapore November 11, Mexico City November 11. Portugal phase 2 to be confirmed. Not announced: China, Türkiye, Las Vegas, Qatar and Abu Dhabi. Canada’s public sale postponed.",
       caption:
-        "2027 ticket status for every race, as of 9 Nov 2026. Some dates have since passed; check each promoter. Portugal, Hungary’s opening date and São Paulo’s phases are reported, not confirmed.",
+        "2027 ticket status for every race, as of Nov 9, 2026. Some dates have since passed; check each promoter. Portugal, Hungary’s opening date and São Paulo’s phases are reported, not confirmed.",
       credit: illustration(),
       mobile: [800, 1880],
       desktop: [1600, 2235],
@@ -400,7 +400,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
     define({
       id: "hero-europe-route-map",
       folder: "two-races-one-trip-2027",
-      alt: "Map of western Europe showing the 2027 three-series run: Formula E at Brands Hatch (29–30 May, provisional) or MotoGP at Mugello (28–30 May, provisional), then F1 in Monaco (4–6 June), then the 24 Hours of Le Mans (race 12–13 June), joined in order by straight lines.",
+      alt: "Map of western Europe showing the 2027 three-series run: Formula E at Brands Hatch (May 29–30, provisional) or MotoGP at Mugello (May 28–30, provisional), then F1 in Monaco (June 4–6), then the 24 Hours of Le Mans (race June 12–13), joined in order by straight lines.",
       caption:
         "Late May to mid-June 2027. Lines show the order, not routes. MotoGP and Formula E dates are provisional. © OpenStreetMap contributors (ODbL) · Made with Natural Earth.",
       credit: mapCredit(),
@@ -416,7 +416,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       folder: "two-races-one-trip-2027",
       alt: "Timeline from April to September 2027 of the eight best two-race pairings, with free days between events: 1 Monaco F1 then Le Mans; 2 MotoGP Mugello then Monaco; 3 Formula E Brands Hatch then Monaco; 4 Monza then Misano; 5 Zandvoort then Assen; 6 Canada, the Indy 500 and Detroit; 7 Long Beach, MotoGP Austin and Miami; 8 Silverstone then Sachsenring or Austria. Provisional dates are hatched.",
       caption:
-        "The eight pairings on one 2027 timeline. Hatched bars are provisional dates. Sources: official series calendars, checked 31 Oct 2026.",
+        "The eight pairings on one 2027 timeline. Hatched bars are provisional dates. Sources: official series calendars, checked Oct 31, 2026.",
       credit: illustration(),
       mobile: [800, 1664],
       desktop: [1600, 1913],
@@ -428,7 +428,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
     define({
       id: "b2-clash-weekends",
       folder: "two-races-one-trip-2027",
-      alt: "Seven 2027 clash weekends: 30 April to 2 May, F1 Miami and Formula E Monaco; 13 to 16 May, WEC Spa and MotoGP France; 28 to 30 May, the biggest clash, the Indy 500, MotoGP Mugello and Formula E Brands Hatch; 9 to 13 June, Le Mans and MotoGP Catalunya; 9 to 11 July, F1 Austria, MotoGP Sachsenring and WEC São Paulo; 10 to 12 September, F1 Madrid, MotoGP Misano and WEC COTA; 22 to 24 October, F1 Austin and MotoGP Malaysia.",
+      alt: "Seven 2027 clash weekends: April 30 to May 2, F1 Miami and Formula E Monaco; May 13 to 16, WEC Spa and MotoGP France; May 28 to 30, the biggest clash, the Indy 500, MotoGP Mugello and Formula E Brands Hatch; June 9 to 13, Le Mans and MotoGP Catalunya; July 9 to 11, F1 Austria, MotoGP Sachsenring and WEC São Paulo; September 10 to 12, F1 Madrid, MotoGP Misano and WEC COTA; October 22 to 24, F1 Austin and MotoGP Malaysia.",
       caption:
         "Weekends where you can only pick one. MotoGP and Formula E dates are provisional.",
       credit: illustration(),
@@ -442,7 +442,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
     define({
       id: "b3-north-america-map",
       folder: "two-races-one-trip-2027",
-      alt: "Map of the Great Lakes region showing F1 in Montréal (21–23 May 2027), the Indy 500 at Indianapolis (30 May) and IndyCar in Detroit (4–6 June), joined in order by straight lines.",
+      alt: "Map of the Great Lakes region showing F1 in Montréal (May 21–23, 2027), the Indy 500 at Indianapolis (May 30) and IndyCar in Detroit (June 4–6), joined in order by straight lines.",
       caption:
         "Three series in under three weeks. Lines show the order, not routes. © OpenStreetMap contributors (ODbL) · Made with Natural Earth.",
       credit: mapCredit(),
@@ -460,7 +460,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       folder: "wec-2027-launch-week",
       alt: "The Silverstone Wing pit building seen across the circuit’s grass and tarmac under a dusky blue sky.",
       caption:
-        "The Silverstone Wing, October 2011. The 6 Hours of Silverstone returns on 23–25 April 2027.",
+        "The Silverstone Wing, October 2011. The 6 Hours of Silverstone returns on April 23–25, 2027.",
       credit: (
         <PhotoCredit
           author="Supermac1961"
@@ -480,7 +480,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
     define({
       id: "b1-season-calendar",
       folder: "wec-2027-launch-week",
-      alt: "The 2027 WEC calendar: Qatar 25–27 March; Imola 9–11 April, from €55; Silverstone 23–25 April, from £95; Spa 13–15 May, from €65; Le Mans 9–13 June, week pass €126; São Paulo 9–11 July; COTA 10–12 September; Fuji 24–26 September, ¥12,000 for a three-day general admission pass; and Bahrain 4–6 November. Imola, Silverstone, Spa and Le Mans are marked as reachable from the UK without a long-haul flight.",
+      alt: "The 2027 WEC calendar: Qatar March 25–27; Imola April 9–11, from €55; Silverstone April 23–25, from £95; Spa May 13–15, from €65; Le Mans June 9–13, week pass €126; São Paulo July 9–11; COTA September 10–12; Fuji September 24–26, ¥12,000 for a three-day general admission pass; and Bahrain November 4–6. Imola, Silverstone, Spa and Le Mans are marked as reachable from the UK without a long-haul flight.",
       caption:
         "2027 WEC rounds. Prices are official from-prices (June 2026 for Imola, Silverstone and Spa); check the seller for today’s price.",
       credit: illustration(),
@@ -504,7 +504,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
     define({
       id: "hero-five-weekends",
       folder: "which-race-first-2027",
-      alt: "Five kinds of first race: Formula 1 for the biggest spectacle (British GP, 2–4 July 2027); MotoGP for the closest racing (Mugello, 28–30 May, provisional); Le Mans for a 24-hour festival (race 12–13 June); Formula E for an easy race day (Brands Hatch, 29–30 May, provisional); and the Indy 500 for scale and tradition (30 May).",
+      alt: "Five kinds of first race: Formula 1 for the biggest spectacle (British GP, July 2–4, 2027); MotoGP for the closest racing (Mugello, May 28–30, provisional); Le Mans for a 24-hour festival (race June 12–13); Formula E for an easy race day (Brands Hatch, May 29–30, provisional); and the Indy 500 for scale and tradition (May 30).",
       caption:
         "Pick the series by the weekend you want. Our editorial summary; MotoGP and Formula E dates are provisional.",
       credit: illustration(),
@@ -542,7 +542,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
     define({
       id: "b3-first-race-calendar",
       folder: "which-race-first-2027",
-      alt: "Calendar from April to August 2027 of good first races: Long Beach 16–18 April; Monaco E-Prix 1–2 May (provisional); Mugello 28–30 May (provisional); Brands Hatch 29–30 May (provisional); Indy 500 30 May; Monaco Grand Prix 4–6 June; Le Mans 9–13 June; British Grand Prix 2–4 July; MotoGP British Grand Prix 13–15 August (provisional). The 28–30 May clash is highlighted.",
+      alt: "Calendar from April to August 2027 of good first races: Long Beach April 16–18; Monaco E-Prix May 1–2 (provisional); Mugello May 28–30 (provisional); Brands Hatch May 29–30 (provisional); Indy 500 May 30; Monaco Grand Prix June 4–6; Le Mans June 9–13; British Grand Prix July 2–4; MotoGP British Grand Prix August 13–15 (provisional). The May 28–30 clash is highlighted.",
       caption:
         "Good first events in 2027. MotoGP and Formula E dates are provisional.",
       credit: illustration(),

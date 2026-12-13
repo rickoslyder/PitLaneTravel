@@ -18,6 +18,7 @@ import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
 import { IMAGE_CREDIT_PHOTOS, circuitCreditName } from "@/lib/image-credits"
 import { creditNotesCrop, raceCardPhotoCredit } from "@/lib/race-series-image"
 import { slugify } from "@/lib/series"
+import { houseCreditHtml } from "@/lib/circuit-photo-credit"
 import type { SelectGrandstand } from "@/db/schema"
 import type { HubCircuit, HubSeries } from "@/lib/circuit-hubs"
 import { listCircuitTravelContentSlugs } from "@/lib/circuit-travel-content"
@@ -742,7 +743,7 @@ describe("circuit hub body photographs", () => {
       expect(caption.split(`>${photo.licence}</a>`)).toHaveLength(2)
       for (const text of [captions[index], listed]) {
         const html = decode(text)
-        expect(html).toContain(photo.creditHtml)
+        expect(html).toContain(houseCreditHtml(photo.creditHtml))
         expect(html).toContain(`href="${photo.sourcePageUrl}"`)
         expect(html).toContain(`>${photo.author}</a>`)
         expect(html).toContain(`href="${photo.licenceUrl}"`)

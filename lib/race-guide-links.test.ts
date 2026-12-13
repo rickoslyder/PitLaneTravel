@@ -3,6 +3,7 @@ import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { indianapolis5002027FirstTimerFaq } from "@/data/guides/indianapolis-500-2027-first-timer-guide-faq"
 import { INDY_500_FIRST_TIMER_FAN_REPORTS } from "@/data/guides/indianapolis-500-2027-first-timer-guide-fan-reports"
+import { indycarRaceTripCost2027Faq } from "@/data/guides/indycar-race-trip-cost-2027-faq"
 import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on-sale-dates-faq"
 import { getGuide, raceLinkLabel } from "./guides"
 import { guideSlugForRace } from "./race-guide-links"
@@ -137,6 +138,8 @@ describe("guideSlugForRace series guard", () => {
 describe("IndyCar 2027 guides", () => {
   const FIRST_TIMER = "indianapolis-500-2027-first-timer-guide"
   const ON_SALE = "indycar-2027-ticket-on-sale-dates"
+  const TRIP_COST = "indycar-race-trip-cost-2027"
+  const INDYCAR_GUIDE_SLUGS = [FIRST_TIMER, ON_SALE, TRIP_COST]
   const INDYCAR_2027_RACE_PAGES = [
     "grand-prix-of-st-petersburg-2027-indycar-2027",
     "indycar-at-phoenix-2027-indycar-2027",
@@ -177,7 +180,7 @@ describe("IndyCar 2027 guides", () => {
   }
 
   it("links every race to its 2027 race page and never to a 2026 page", () => {
-    for (const slug of [FIRST_TIMER, ON_SALE]) {
+    for (const slug of INDYCAR_GUIDE_SLUGS) {
       const guide = getGuide(slug)
       expect(guide).not.toBeNull()
       const raceLinks = internalLinks(guide!.body, "/races/")
@@ -209,7 +212,7 @@ describe("IndyCar 2027 guides", () => {
 
   it("links only circuit pages that exist in the repository", () => {
     const circuits = new Set<string>()
-    for (const slug of [FIRST_TIMER, ON_SALE]) {
+    for (const slug of INDYCAR_GUIDE_SLUGS) {
       const guide = getGuide(slug)
       expect(guide).not.toBeNull()
       const circuitLinks = internalLinks(guide!.body, "/circuits/")
@@ -281,8 +284,10 @@ describe("IndyCar 2027 guides", () => {
     const texts = [
       getGuide(FIRST_TIMER)!.body,
       getGuide(ON_SALE)!.body,
+      getGuide(TRIP_COST)!.body,
       JSON.stringify(indianapolis5002027FirstTimerFaq),
       JSON.stringify(indycar2027TicketOnSaleFaq),
+      JSON.stringify(indycarRaceTripCost2027Faq),
       JSON.stringify(INDY_500_FIRST_TIMER_FAN_REPORTS)
     ]
     for (const text of texts) {
@@ -290,6 +295,44 @@ describe("IndyCar 2027 guides", () => {
       for (const needle of PRIVATE_NAMES) {
         expect(lowered, needle).not.toContain(needle.toLowerCase())
       }
+    }
+  })
+
+  it("registers every 2027 IndyCar race page on the trip-cost guide", () => {
+    const guide = getGuide(TRIP_COST)!
+    expect(guide.relatedRaces).toEqual(INDYCAR_2027_RACE_PAGES)
+    const raceLinks = internalLinks(guide.body, "/races/")
+    // No 2026 page, and no redirect or short-link helper.
+    expect(guide.body).not.toMatch(
+      /2026-indycar-2026|2026\.html|\/go\/|\/api\/redirect\//
+    )
+    expect(raceLinks.length).toBeGreaterThan(0)
+  })
+
+  it("keeps internal wording and 2026 links out of the trip-cost guide", () => {
+    const forbidden = [
+      "Scout",
+      "Grawk",
+      "Writer",
+      "Studio",
+      "Grok",
+      "T3",
+      "AD13",
+      "/workspace",
+      "coming soon",
+      "earmarked",
+      "agent"
+    ]
+    const texts = [
+      getGuide(TRIP_COST)!.body,
+      JSON.stringify(indycarRaceTripCost2027Faq)
+    ]
+    for (const text of texts) {
+      const lowered = text.toLowerCase()
+      for (const needle of forbidden) {
+        expect(lowered, needle).not.toContain(needle.toLowerCase())
+      }
+      expect(text).not.toMatch(/\]\(\/races\/[^)\s]*2026/)
     }
   })
 })

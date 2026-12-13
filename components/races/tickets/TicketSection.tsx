@@ -18,7 +18,7 @@ import { PackageCard } from "./PackageCard"
 import { TicketCardSkeleton } from "./TicketCardSkeleton"
 import { officialTicketOffer } from "@/config/official-ticket-sellers"
 import { raceHasFinished } from "@/lib/finished-race"
-import { raceKeyFacts } from "@/lib/race-key-facts"
+import { checkedListingStatus, raceKeyFacts } from "@/lib/race-key-facts"
 import { raceTicketState } from "@/lib/race-ticket-sale"
 import "@/styles/prose.css"
 import { hasTicketListings } from "./ticket-availability"
@@ -79,6 +79,7 @@ export function TicketSection({
       })
 
   const Heading = embedded ? "h3" : "h2"
+  const checked = finished ? null : checkedListingStatus(race.slug)
 
   const catalogueAffiliates = affiliatePartnersOnPage(data?.tickets ?? [])
   const affiliatePartners = affiliatePartnersOnPage(
@@ -100,7 +101,12 @@ export function TicketSection({
       seriesSlug: race.series?.slug,
       season: race.season
     })
-    if (ticketState.kind === "on_sale" || ticketState.kind === "not_on_sale") {
+    const ticket = raceKeyFacts(race, new Date()).ticket
+    // A race with checked prices keeps its dated status here, as in key facts.
+    if (
+      !ticket?.prices &&
+      (ticketState.kind === "on_sale" || ticketState.kind === "not_on_sale")
+    ) {
       return <TicketsEmptyState raceName={race.name} notice={ticketState} />
     }
     return (
@@ -109,7 +115,7 @@ export function TicketSection({
         officialTicketUrl={officialOffer?.href}
         officialLinkLabel={officialOffer?.label}
         officialLinkNote={officialOffer?.note}
-        ticket={raceKeyFacts(race, new Date()).ticket}
+        ticket={ticket}
       />
     )
   }
@@ -125,7 +131,7 @@ export function TicketSection({
 
       {officialOffer ? (
         <OfficialTicketLink
-          href={officialOffer.href}
+          href={checked?.sellerUrl ?? officialOffer.href}
           label={officialOffer.label}
           note={officialOffer.note}
         />
@@ -162,6 +168,7 @@ export function TicketSection({
                   ticket={ticket}
                   index={index}
                   raceDate={race.date}
+                  checked={checked}
                 />
               ))}
             </Suspense>
@@ -214,7 +221,7 @@ function TicketFilters({
         />
       </div>
       <Select value={selectedType} onValueChange={onTypeChange}>
-        <SelectTrigger className="w-full sm:w-[200px]">
+        <SelectTrigger className="w-full sm:w-[200px]" aria-label="Ticket type">
           <SelectValue placeholder="Filter by type" />
         </SelectTrigger>
         <SelectContent>

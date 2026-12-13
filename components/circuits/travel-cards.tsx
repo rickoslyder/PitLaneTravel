@@ -1,5 +1,7 @@
 import type { ReactNode } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { CardTable } from "@/components/circuits/card-table"
+import { aroundTable } from "@/lib/circuit-card-table"
 import type { CircuitTravelCard } from "@/lib/circuit-travel-content"
 
 /*
@@ -29,14 +31,21 @@ export function FactCard({
 export function TravelCard({
   card,
   icon,
-  footer
+  footer,
+  scope
 }: {
   card: CircuitTravelCard
   icon?: ReactNode
   footer?: ReactNode
+  /** The event the card is about, named with its table. */
+  scope?: string | null
 }) {
+  const { lead, rest } = card.table
+    ? aroundTable(card.intro)
+    : { lead: card.intro ?? null, rest: null }
   return (
-    <Card>
+    // A table must not widen its grid column on a phone.
+    <Card className={card.table ? "min-w-0" : undefined}>
       <CardHeader className="p-5 pb-2">
         <CardTitle className="text-base font-semibold leading-snug tracking-tight">
           {icon}
@@ -44,7 +53,14 @@ export function TravelCard({
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3 p-5 pt-0 text-sm">
-        {card.intro ? <p className="max-w-[70ch]">{card.intro}</p> : null}
+        {lead ? <p className="max-w-[70ch]">{lead}</p> : null}
+        {card.table ? (
+          <CardTable
+            table={card.table}
+            caption={[card.title, scope].filter(Boolean).join(", ")}
+          />
+        ) : null}
+        {rest ? <p className="max-w-[70ch]">{rest}</p> : null}
         {card.items && card.items.length > 0 ? (
           <ul className="max-w-[70ch] list-disc space-y-2 pl-5">
             {card.items.map((item, index) => (

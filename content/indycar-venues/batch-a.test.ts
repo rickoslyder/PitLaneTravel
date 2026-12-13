@@ -405,17 +405,32 @@ describe("Phoenix guide", () => {
     )
     expect(days.map(day => day.date)).toEqual([
       "2027-02-23",
+      "2027-02-24",
       "2027-03-12",
       "2027-03-13",
       "2027-03-14"
     ])
-    const openTest = days[0]
-    expect(openTest.dateText).toBe("February 23–24, 2027")
-    expect(openTest.items[0].text).toContain("Unser INDYCAR Open Test")
-    expect(openTest.items[0].text).toContain(
-      "February 24 is free to the public"
+    const rookie = days[0]
+    expect(rookie.dateText).toBe("Tuesday, February 23, 2027")
+    expect(rookie.items[0].text).toContain("Unser Open Test, rookie running")
+    expect(rookie.items[0].text).toContain("Mountain Standard Time")
+    const allCars = days[1]
+    expect(allCars.dateText).toBe("Wednesday, February 24, 2027")
+    expect(allCars.items[0].text).toContain("Unser Open Test, all cars")
+    expect(allCars.items[0].text).toContain(
+      "Public access is not yet announced"
     )
-    expect(days[2].items[0].text).toContain("O'Reilly Auto Parts Series race")
+    expect(days[3].items[0].text).toContain("O'Reilly Auto Parts Series race")
+    // No public-access claim for the Open Test is invented.
+    expect(official).not.toContain("free to the public")
+    // The corrected youth line, with the Saturday date and the ticket rule.
+    const youthLine =
+      "Youth 17 and under are free in sections 155–165 on Saturday, March 13, 2027, with an adult ticket purchase."
+    expect(official.split(youthLine).length).toBe(3)
+    expect(official).not.toContain("on Saturday with a paid adult")
+    expect(official).toContain(
+      "In sections 155–165 on Saturday, March 13, 2027, with an adult ticket purchase."
+    )
     expect(
       circuit.atAGlance.rows.find(row => row.label === "Where")?.text
     ).toBe(

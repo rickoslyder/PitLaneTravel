@@ -11,15 +11,79 @@ export type RaceTicketStatus =
   | "renewals_or_presale_only"
   | "sold_out"
 
+export interface RaceTicketPriceLine {
+  label: string
+  price: string
+}
+
+/** Entry prices as listed by the seller on the date in `checkedOn`. */
+export interface RaceTicketPrices {
+  headline: string
+  lines: readonly RaceTicketPriceLine[]
+  note: string
+}
+
 export interface RaceTicketStatusEntry {
   status: RaceTicketStatus
   checkedOn: string
   sellerUrl: string
   sellerName: string
+  /** yyyy-MM-dd that sales opened, when an official source gives it. */
+  onSaleDate?: string
+  /** The official announcement that gives `onSaleDate`. */
+  onSaleSourceUrl?: string
+  prices?: RaceTicketPrices
+  /**
+   * This check is newer than the stored ticket rows, so the Tickets tab shows
+   * it in place of a row that still says "not on sale".
+   */
+  replacesStoredListing?: boolean
 }
 
 const CHECKED_ON = "2026-11-28"
 const CHECKED_ON_INDY_2027 = "2026-12-07"
+
+const SPA_WEC_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "From €40 for Thursday and Friday, €55 for Saturday (race day) or €65 for the weekend",
+  lines: [
+    { label: "Weekend general admission", price: "€65" },
+    { label: "Weekend general admission with paddock", price: "€100" },
+    {
+      label: "Weekend general admission with paddock and 1 pit walk",
+      price: "€120"
+    },
+    {
+      label: "Weekend general admission with paddock and 2 pit walks",
+      price: "€140"
+    },
+    {
+      label: "Thursday paddock and Friday general admission",
+      price: "€40"
+    },
+    {
+      label:
+        "Thursday paddock and Friday general admission with Friday paddock",
+      price: "€45"
+    },
+    {
+      label:
+        "Thursday paddock and Friday general admission with Friday paddock and pit walk",
+      price: "€65"
+    },
+    { label: "Saturday general admission", price: "€55" },
+    { label: "Saturday general admission with paddock", price: "€80" },
+    {
+      label: "Saturday general admission with paddock and pit walk",
+      price: "€100"
+    },
+    { label: "Friday paddock", price: "€10" },
+    { label: "Saturday paddock", price: "€25" },
+    { label: "Weekend paddock", price: "€35" },
+    { label: "Pit walk", price: "€20" }
+  ],
+  note: "Prices include service costs. Children aged 12 and under get free access matching the accompanying adult's ticket type. Every child needs a pit-walk ticket."
+}
 
 export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   "bahrain-grand-prix-2027-f1-2027": {
@@ -273,7 +337,19 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     status: "on_sale",
     checkedOn: "2026-12-07",
     sellerUrl: "https://tickets.motogp.com/en/21141-netherlands/",
-    sellerName: "Official MotoGP ticket store"
+    sellerName: "Official MotoGP ticket store",
+    replacesStoredListing: true
+  },
+  "totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027": {
+    status: "on_sale",
+    checkedOn: "2026-12-07",
+    sellerUrl:
+      "https://www.ticketmaster.be/artist/totalenergies-6-hours-of-spa-francorchamps-tickets/965907",
+    sellerName: "Ticketmaster Belgium",
+    onSaleDate: "2026-06-16",
+    onSaleSourceUrl:
+      "https://www.fiawec.com/en/news/2027-tickets-on-sale-for-imola-silverstone-and-spa/13636",
+    prices: SPA_WEC_2027_PRICES
   },
   "grand-prix-of-portugal-2027-motogp-2027": {
     status: "coming_soon",

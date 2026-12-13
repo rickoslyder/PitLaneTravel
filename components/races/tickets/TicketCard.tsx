@@ -27,6 +27,8 @@ import { SelectTicket } from "@/db/schema"
 import { SUPPORTED_CURRENCIES } from "@/config/currencies"
 import { convertPriceAction } from "@/actions/db/currency-actions"
 import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
+import { StatusChip } from "@/components/races/ticket-status-chip"
+import type { RaceKeyFactsTicket } from "@/lib/race-key-facts"
 import {
   affiliatePartnerFromUrl,
   ticketOutboundRel
@@ -50,6 +52,8 @@ interface TicketCardProps {
   }
   index: number
   raceDate?: string | Date | null
+  /** A newer on-sale check, shown in place of a stored "not on sale" row. */
+  checked?: RaceKeyFactsTicket | null
 }
 
 function getFeatureIcon(category: string) {
@@ -110,7 +114,12 @@ function TicketSellerLink({
   )
 }
 
-export function TicketCard({ ticket, index, raceDate }: TicketCardProps) {
+export function TicketCard({
+  ticket,
+  index,
+  raceDate,
+  checked = null
+}: TicketCardProps) {
   const [selectedCurrency, setSelectedCurrency] = useState(
     ticket.currentPrice?.currency || SUPPORTED_CURRENCIES[0].code
   )
@@ -126,6 +135,8 @@ export function TicketCard({ ticket, index, raceDate }: TicketCardProps) {
   const raceHasPassed = raceDate
     ? raceDateIsBeforeToday(raceDate, new Date())
     : false
+  const onSale =
+    !raceHasPassed && ticket.availability === "not_on_sale" ? checked : null
 
   const handleCurrencyChange = useCallback(
     async (currency: string) => {
@@ -183,7 +194,7 @@ export function TicketCard({ ticket, index, raceDate }: TicketCardProps) {
       transition={{ delay: index * 0.1 }}
     >
       <Card
-        data-ticket-availability={ticket.availability}
+        data-ticket-availability={onSale ? "on_sale" : ticket.availability}
         className={cn(
           "relative overflow-hidden transition-shadow hover:shadow-lg",
           ticket.isChildTicket && "border-primary/50"
@@ -208,19 +219,27 @@ export function TicketCard({ ticket, index, raceDate }: TicketCardProps) {
                   </p>
                 )}
               </div>
-              <Badge
-                variant="secondary"
-                className={cn(
-                  "shrink-0",
-                  ticket.availability === "available"
-                    ? "bg-green-500/10 text-green-500"
-                    : ticket.availability === "limited"
-                      ? "bg-yellow-500/10 text-yellow-500"
-                      : "bg-destructive/10 text-destructive dark:bg-destructive dark:text-destructive-foreground"
-                )}
-              >
-                {ticketAvailabilityLabel(ticket.availability)}
-              </Badge>
+              {onSale ? (
+                <StatusChip
+                  status="on_sale"
+                  label={onSale.label}
+                  className="shrink-0"
+                />
+              ) : (
+                <Badge
+                  variant="secondary"
+                  className={cn(
+                    "shrink-0",
+                    ticket.availability === "available"
+                      ? "bg-green-500/10 text-green-500"
+                      : ticket.availability === "limited"
+                        ? "bg-yellow-500/10 text-yellow-500"
+                        : "bg-destructive/10 text-destructive dark:bg-destructive dark:text-destructive-foreground"
+                  )}
+                >
+                  {ticketAvailabilityLabel(ticket.availability)}
+                </Badge>
+              )}
             </div>
             <div className="flex items-center gap-2">
               <Badge variant="outline">
@@ -228,7 +247,11 @@ export function TicketCard({ ticket, index, raceDate }: TicketCardProps) {
               </Badge>
             </div>
           </div>
-          <p className="text-muted-foreground text-sm">{ticket.description}</p>
+          <p className="text-muted-foreground text-sm">
+            {onSale
+              ? `${onSale.sellerName}. ${onSale.label} (${onSale.checkedOnLabel}).`
+              : ticket.description}
+          </p>
         </CardHeader>
 
         <CardContent className="space-y-8">
@@ -251,7 +274,7 @@ export function TicketCard({ ticket, index, raceDate }: TicketCardProps) {
                   value={selectedCurrency}
                   onValueChange={handleCurrencyChange}
                 >
-                  <SelectTrigger className="w-[100px]">
+                  <SelectTrigger className="w-[100px]" aria-label="Currency">
                     <SelectValue placeholder="Currency" />
                   </SelectTrigger>
                   <SelectContent>
@@ -308,9 +331,16 @@ export function TicketCard({ ticket, index, raceDate }: TicketCardProps) {
                     <Badge
                       key={day}
                       variant={isIncluded ? "secondary" : "outline"}
-                      className={cn("capitalize", !isIncluded && "opacity-50")}
+                      className={cn(
+                        "capitalize",
+                        // Muted, not faded: faded ink fails text contrast.
+                        !isIncluded && "text-muted-foreground border-dashed"
+                      )}
                     >
                       {day}
+                      {isIncluded ? null : (
+                        <span className="sr-only"> not included</span>
+                      )}
                     </Badge>
                   )
                 })}
@@ -318,7 +348,22 @@ export function TicketCard({ ticket, index, raceDate }: TicketCardProps) {
             </div>
           </div>
 
-          {showBuyButton ? (
+          {onSale ? (
+            <div className="mt-4 space-y-2">
+              <Button asChild className="w-full" size="lg">
+                <a
+                  href={onSale.sellerUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {TICKET_BUY_LABEL}
+                </a>
+              </Button>
+              <p className="text-muted-foreground text-center text-xs">
+                Opens {resellerHost(onSale.sellerUrl)}
+              </p>
+            </div>
+          ) : showBuyButton ? (
             <div className="mt-4">
               <TicketSellerLink
                 ticketId={ticket.id}

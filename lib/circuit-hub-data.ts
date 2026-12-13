@@ -14,7 +14,10 @@ import {
   type NightHeroPhoto,
   type CircuitPhotoSlot
 } from "@/data/circuit-photos"
+import { withGrandstandOverrides } from "@/content/grandstand-card-overrides"
 import { grandstandAnchorId } from "@/data/circuit-seating-maps/match"
+import { seatViewForStand, type SeatView } from "@/data/seat-views"
+import { circuitHubExtras } from "@/data/circuit-hub-extras"
 import {
   grandstandDiagram,
   type GrandstandDiagram
@@ -54,6 +57,7 @@ import {
   formatViewRating,
   grandstandComparedPhrase
 } from "@/lib/grandstand-copy"
+import { roofStatus } from "@/lib/grandstand-flags"
 import { formatRaceCalendarDate } from "@/lib/race-datetime"
 import { guideSlugForRace } from "@/lib/race-guide-links"
 import { raceDatesLabel, ticketKeyFact } from "@/lib/race-key-facts"
@@ -72,6 +76,8 @@ import {
   type StoredAirportInput
 } from "@/lib/circuit-travel-content"
 import { canonicalUrl } from "@/lib/site-metadata"
+import { withCheckedWeekend } from "@/lib/race-page-overrides"
+import { houseCreditHtml } from "@/lib/circuit-photo-credit"
 import {
   normalizeTransportList,
   type NormalizedTransportInfo,
@@ -231,6 +237,9 @@ export interface CircuitHubStand {
   bestFor: string | null
   photo: CircuitHubPhoto | null
   diagram: GrandstandDiagram | null
+  /** A correction or seating statement from the checked card override. */
+  note: string | null
+  seatView: SeatView | null
 }
 
 export interface CircuitHubAirport {
@@ -294,7 +303,11 @@ export interface CircuitHubPhoto {
 }
 
 export type CircuitHubHeroImage =
-  | ({ kind: "licensed" } & CircuitHubPhoto)
+  | ({
+      kind: "licensed"
+      /** An upright crop of the same photograph for phones. */
+      mobile?: { src: string; width: number; height: number }
+    } & CircuitHubPhoto)
   | {
       kind: "indycar"
       src: string
@@ -503,7 +516,7 @@ function hubPhoto(
     author: photo.author,
     sourcePageUrl,
     credit: photo.credit,
-    creditHtml: photo.creditHtml,
+    creditHtml: houseCreditHtml(photo.creditHtml),
     licence: photo.licence,
     licenceUrl
   }
@@ -521,7 +534,20 @@ function heroImage(
   formulaOne: boolean
 ): CircuitHubHeroImage | null {
   const licensed = hubPhoto(slug, "photo-hero", circuit.name, 1200)
-  if (licensed) return { kind: "licensed", ...licensed }
+  if (licensed) {
+    // A night photograph carries its own phone crop.
+    const crop = licensed.night
+      ? undefined
+      : findCircuitPhoto(slug, "photo-hero")?.mobile
+    const mobile = crop
+      ? {
+          src: `/images/circuits/${slug}/${crop.file}`,
+          width: crop.width,
+          height: crop.height
+        }
+      : undefined
+    return { kind: "licensed", ...licensed, ...(mobile ? { mobile } : {}) }
+  }
   const venuePhotos = INDYCAR_VENUE_PHOTOS[slug]
   const hero = venuePhotos?.hero
   if (hero) {
@@ -849,6 +875,8 @@ function buildFaqs(input: {
   anchors: ReadonlySet<string>
   /** Official source for the airport-transfer answer when the hub has one. */
   transferSourceUrl: string | null
+  /** The event the transfer notes are about, when the hub says so. */
+  scopeLabel?: string | null
 }): CircuitHubFaq[] {
   const faqs: CircuitHubFaq[] = []
   const group = (id: CircuitHubSubsectionId) =>
@@ -875,7 +903,12 @@ function buildFaqs(input: {
   } else if (railAirport) {
     faqs.push({
       question: CIRCUIT_HUB_FAQ_QUESTIONS.carFree,
-      answer: airportTransferAnswer(railAirport, input.transferSourceUrl),
+      answer: [
+        input.scopeLabel ? sentence(input.scopeLabel) : null,
+        airportTransferAnswer(railAirport, input.transferSourceUrl)
+      ]
+        .filter(Boolean)
+        .join(" "),
       sectionId: faqSectionId("transfers", input.anchors)
     })
   }
@@ -1107,6 +1140,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   const timeZoneId = circuit.timezoneId
 
   const scheduled = input.races
+    .map(race => withCheckedWeekend(race))
     .filter(race => race.status !== "cancelled")
     .sort((a, b) => startTime(a) - startTime(b))
   const open = scheduled.filter(race => !raceHasFinished(race, now))
@@ -1158,14 +1192,14 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     ]
   })
 
-  const stands = [...input.grandstands]
+  const stands = withGrandstandOverrides(slug, input.grandstands)
     .sort((a, b) => (b.viewRating ?? 0) - (a.viewRating ?? 0))
     .map<CircuitHubStand>(stand => ({
       id: stand.id,
       name: stand.name,
       href: `${path}/grandstands#${grandstandAnchorId(stand.slug)}`,
       view: formatViewRating(stand.viewRating) || null,
-      cover: formatCoverSun(stand.covered, stand.sunExposure),
+      cover: formatCoverSun(roofStatus(stand), stand.sunExposure),
       priceBand: formatPriceTier(stand.priceTier) || null,
       bestFor: formatBestFor(stand.bestFor) || null,
       photo: hubPhoto(
@@ -1174,7 +1208,9 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
         standPhotoAlt(stand.slug, stand.name, name),
         800
       ),
-      diagram: grandstandDiagram(slug, stand.slug)
+      diagram: grandstandDiagram(slug, stand.slug),
+      note: stand.note ?? null,
+      seatView: seatViewForStand(slug, stand.slug)
     }))
   const otherSeries = series
     .filter(entry => entry.slug !== FORMULA_ONE_SLUG)
@@ -1293,6 +1329,10 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
       }
     })
   }
+  const extras = circuitHubExtras(slug)
+  for (const fact of extras?.facts ?? []) {
+    keyFacts.push({ term: fact.term, text: fact.text, link: null })
+  }
   const nearest = nearestListedAirport(airports)
   if (nearest) {
     const { airport, known } = nearest
@@ -1326,6 +1366,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     leaving,
     whatToBring,
     transferSourceUrl: travel?.sources[0] ?? null,
+    scopeLabel: travel?.scope?.label ?? null,
     anchors: renderedAnchorIds({
       travel,
       airports,
@@ -1337,7 +1378,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
       hasKeyFacts: keyFacts.length > 0,
       hasRaces: upcomingRaces.length + finishedRaces.length > 0,
       hasTickets: tickets.length > 0,
-      hasSeating: seating !== null,
+      hasSeating: seating !== null || extras !== null,
       hasFanTips: fanTips !== null,
       anchorAliases
     })
@@ -1348,7 +1389,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     fanTips: box && slots.length ? box : null,
     websiteUrl,
     name,
-    officialSources: travel?.sources ?? []
+    officialSources: [...(travel?.sources ?? []), ...(extras?.sources ?? [])]
   })
 
   const image = heroImage(
@@ -1391,7 +1432,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     "key-facts": keyFacts.length > 0,
     races: upcomingRaces.length + finishedRaces.length > 0,
     tickets: tickets.length > 0,
-    seating: seating !== null,
+    seating: seating !== null || extras !== null,
     "getting-there": hasGettingThere,
     "getting-around":
       travel != null ||
