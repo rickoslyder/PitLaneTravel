@@ -23,7 +23,7 @@ export const motogpWecFormulaETicketSaleFaq = {
       name: "When do WEC 2027 tickets go on sale?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "They are on sale now for most rounds. FIA WEC's ticketing page shows a buy link for Qatar, Imola, Silverstone, Spa-Francorchamps, Le Mans, São Paulo, Austin and Fuji, and \"coming soon\" for Bahrain (November 4–6). Imola's own page said early-bird prices run until December 31, 2026 with a second sales phase from January 1, 2027. Check each organiser's page for the round you want. Checked on fiawec.com on December 13, 2026, and on Imola's page on November 28, 2026."
+        text: "They are on sale now for most rounds. FIA WEC's ticketing page shows a buy link for Qatar, Imola, Silverstone, Spa-Francorchamps, Le Mans, São Paulo, Austin and Fuji, and \"coming soon\" for Bahrain (November 4–6). Imola's own page says early-bird prices run until December 31, 2026 with a second sales phase from January 1, 2027. Check each organiser's page for the round you want. Checked on fiawec.com and on Imola's page on December 13, 2026."
       }
     },
     {
