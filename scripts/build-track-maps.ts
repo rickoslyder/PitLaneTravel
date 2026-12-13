@@ -7,22 +7,35 @@
  *   public/images/track-maps/<slug>.svg
  *   data/track-maps.ts
  *
- * Run: npx tsx scripts/build-track-maps.ts
+ * Run: npx tsx scripts/build-track-maps.ts [--only=slug,slug]
  * The drawings use the brand copper. They are not official series graphics.
+ *
+ * Nothing on disk changes until every drawing has passed its checks. A circuit
+ * whose fetch fails, or that yields no usable outline, keeps the drawing and
+ * catalogue entry it already has. The command exits non-zero when a circuit
+ * that must have a drawing does not get one in this run.
  */
 
 import { createHash } from "node:crypto"
 import {
+  copyFileSync,
+  existsSync,
   mkdirSync,
-  readdirSync,
+  mkdtempSync,
   readFileSync,
   rmSync,
   writeFileSync
 } from "node:fs"
-import { join } from "node:path"
+import { tmpdir } from "node:os"
+import { join, resolve } from "node:path"
+import { pathToFileURL } from "node:url"
 import { BRAND_COLORS } from "@/lib/brand-colors"
 import { slugify } from "@/lib/series"
-import { TRACK_MAPS, type TrackMapRecord } from "@/data/track-maps"
+import {
+  TRACK_MAPS,
+  type TrackMapRecord,
+  type TrackMapUse
+} from "@/data/track-maps"
 
 const ROOT = process.cwd()
 const OUT_DIR = join(ROOT, "public/images/track-maps")
@@ -38,7 +51,7 @@ const OSM_COPYRIGHT = "https://www.openstreetmap.org/copyright"
 const ODBL = "https://opendatacommons.org/licenses/odbl/"
 
 /** Circuits whose old pages showed an official map. Each one must get a file. */
-const REQUIRED_SLUGS = [
+export const REQUIRED_SLUGS = [
   "albert-park-circuit",
   "autodromo-enzo-e-dino-ferrari",
   "autodromo-hermanos-rodriguez",
@@ -145,7 +158,7 @@ const RADIUS: Record<string, number> = {
 
 type LatLon = { lat: number; lon: number }
 
-type CircuitJob = {
+export type CircuitJob = {
   slug: string
   name: string
   latitude: number
@@ -813,7 +826,7 @@ function simplify(points: { x: number; y: number }[], tolerance: number) {
   return points.filter((_, index) => keep[index])
 }
 
-function renderSvg(name: string, outline: Outline): string {
+export function renderSvg(name: string, outline: Outline): string {
   const origin = {
     lat:
       outline.points.reduce((sum, point) => sum + point.lat, 0) /
@@ -899,8 +912,7 @@ function renderSvg(name: string, outline: Outline): string {
     .trace { fill: none; stroke: ${stroke}; stroke-linecap: round; stroke-linejoin: round; }
   </style>
   <path class="trace" d="${path}" stroke-width="${STROKE}"/>
-  ${startMark}
-</svg>
+${startMark ? `  ${startMark}\n` : ""}</svg>
 `
 }
 
@@ -925,48 +937,61 @@ type RecordOut = {
   hasStart: boolean
 }
 
-function writeData(records: RecordOut[], only: Set<string> | null) {
-  let merged = records
-  if (only) {
-    const existing: RecordOut[] = (
-      TRACK_MAPS as readonly TrackMapRecord[]
-    ).map(record => ({
-      slug: record.slug,
-      name: record.name,
-      src: record.src,
-      author: record.author,
-      licence: record.licence,
-      licenceUrl: record.licenceUrl,
-      sourceUrl: record.sourceUrl,
-      note: record.note,
-      source: record.source as "openstreetmap",
-      lengthM: 0,
-      hasStart: false
-    }))
-    const bySlug = new Map(existing.map(record => [record.slug, record]))
-    for (const record of records) bySlug.set(record.slug, record)
-    merged = [...bySlug.values()]
-  }
+/** How one circuit came out of a run. */
+export type BuildOutcome =
+  | { kind: "ok"; record: RecordOut; svg: string }
+  | { kind: "failed"; reason: string }
+  | { kind: "gap"; reason: string }
 
-  const rows = merged
+/** The fewest line segments a drawing needs to show a circuit. */
+export const MIN_DRAWING_COMMANDS = 12
+
+/**
+ * The check a new drawing passes before it replaces the one on disk: one
+ * racing line with enough segments to be more than a dot. Applied where a run
+ * publishes, so nothing that fails it reaches the site.
+ */
+export function passesChecks(svg: string): boolean {
+  const line = /<path class="trace" d="([^"]+)"/.exec(svg)?.[1]
+  if (!line) return false
+  return (line.match(/[ML]/g)?.length ?? 0) >= MIN_DRAWING_COMMANDS
+}
+
+type CatalogueRow = Pick<
+  TrackMapRecord,
+  | "slug"
+  | "name"
+  | "src"
+  | "author"
+  | "licence"
+  | "licenceUrl"
+  | "sourceUrl"
+  | "note"
+  | "source"
+> & { usedOn?: readonly TrackMapUse[] }
+
+/** The public pages that show a circuit's drawing. */
+function usesOf(slug: string): TrackMapUse[] {
+  return [
+    { href: `/circuits/${slug}`, name: "the circuit guide" },
+    ...(SEATING_SLUGS.has(slug)
+      ? []
+      : [{ href: `/circuits/${slug}/grandstands`, name: "the grandstand guide" }])
+  ]
+}
+
+/**
+ * The catalogue module for these records, in name order. It carries the parts
+ * that are not generated along with the drawings, so a run never drops them.
+ * A record lists the pages it already named; a new one gets the defaults.
+ */
+export function renderCatalogue(records: readonly CatalogueRow[]): string {
+  const rows = records
     .slice()
     .sort((a, b) => a.name.localeCompare(b.name, "en-GB"))
-    .map(record => {
-      const used = [
-        {
-          href: `/circuits/${record.slug}`,
-          name: "the circuit guide"
-        },
-        ...(SEATING_SLUGS.has(record.slug)
-          ? []
-          : [
-              {
-                href: `/circuits/${record.slug}/grandstands`,
-                name: "the grandstand guide"
-              }
-            ])
-      ]
-      return `  {
+    .map(
+      record =>
+        `  {
     slug: ${JSON.stringify(record.slug)},
     name: ${JSON.stringify(record.name)},
     src: ${JSON.stringify(record.src)},
@@ -975,16 +1000,16 @@ function writeData(records: RecordOut[], only: Set<string> | null) {
     licenceUrl: ${JSON.stringify(record.licenceUrl)},
     sourceUrl: ${JSON.stringify(record.sourceUrl)},
     note: ${JSON.stringify(record.note)},
-    source: "openstreetmap",
-    usedOn: ${JSON.stringify(used)}
+    source: ${JSON.stringify(record.source)},
+    usedOn: ${JSON.stringify(record.usedOn ?? usesOf(record.slug))}
   }`
-    })
+    )
     .join(",\n")
 
   const required = REQUIRED_SLUGS.map(slug => JSON.stringify(slug)).join(
     ",\n  "
   )
-  const source = `/**
+  return `/**
  * Licensed track maps, keyed by circuit slug.
  * Generated by scripts/build-track-maps.ts. Edit the script, then regenerate.
  */
@@ -1025,6 +1050,26 @@ export function trackMapForSlug(
 }
 
 /**
+ * Why a circuit's Track Map slot shows a facts card instead of a drawing.
+ * Visitor-facing wording. The default covers any layout without a diagram;
+ * overrides describe a circuit whose facility is mapped but has no single
+ * published racing line.
+ */
+export const DEFAULT_NO_MAP_REASON =
+  "We don't have a map of this layout yet. The key facts are below."
+
+export const TRACK_MAP_GAP_REASONS: Readonly<Record<string, string>> = {
+  "autodromo-oscar-y-juan-galvez":
+    "We don't have a map of the Grand Prix layout yet. The key facts are below."
+}
+
+/** The visitor-facing reason a circuit has no drawing. */
+export function noMapReason(slug: string | null | undefined): string | null {
+  if (!slug) return null
+  return TRACK_MAP_GAP_REASONS[slug] ?? DEFAULT_NO_MAP_REASON
+}
+
+/**
  * Circuits whose pages previously showed an official circuit graphic.
  * Each one has a licensed drawing in TRACK_MAPS.
  */
@@ -1032,10 +1077,28 @@ export const PREVIOUS_OFFICIAL_MAP_SLUGS = [
   ${required}
 ] as const
 `
-  writeFileSync(DATA_FILE, source)
 }
 
-function parseOnly(argv: string[]): Set<string> | null {
+/**
+ * The catalogue after a run: every record it already held, with the drawings
+ * built in this run in place of the old ones. A circuit that was not redrawn
+ * keeps its entry, and a redrawn one keeps the pages its entry already named.
+ */
+export function mergeCatalogue(
+  existing: readonly TrackMapRecord[],
+  records: readonly RecordOut[]
+): CatalogueRow[] {
+  const bySlug = new Map<string, CatalogueRow>(
+    existing.map(record => [record.slug, record])
+  )
+  for (const record of records) {
+    const pages = bySlug.get(record.slug)?.usedOn ?? usesOf(record.slug)
+    bySlug.set(record.slug, { ...record, usedOn: pages })
+  }
+  return [...bySlug.values()]
+}
+
+export function parseOnly(argv: string[]): Set<string> | null {
   const arg = argv.find(flag => flag.startsWith("--only="))
   if (!arg) return null
   const slugs = arg
@@ -1046,75 +1109,35 @@ function parseOnly(argv: string[]): Set<string> | null {
   return slugs.length ? new Set(slugs) : null
 }
 
-async function main() {
-  const only = parseOnly(process.argv)
-  mkdirSync(OUT_DIR, { recursive: true })
-  if (!only) {
-    for (const file of readdirSync(OUT_DIR)) {
-      if (file.endsWith(".svg")) rmSync(join(OUT_DIR, file))
-    }
-  }
-  const jobs = loadCircuits().filter(job => !only || only.has(job.slug))
-  console.log(`circuits ${jobs.length}`)
-  const records: RecordOut[] = []
-  const gaps: { slug: string; name: string; reason: string }[] = []
-
-  for (const job of jobs) {
-    let outline: Outline | null = null
-    console.log(`.. ${job.slug}`)
-    try {
-      for (const id of job.relationIds) {
-        outline = await fetchRelation(id)
-        if (outline) break
-      }
-      if (!outline) {
-        for (const id of job.wayIds) {
-          outline = await fetchWay(id)
-          if (outline) break
-        }
-      }
-      if (!outline) outline = await fetchOverpass(job)
-    } catch (error) {
-      gaps.push({
-        slug: job.slug,
-        name: job.name,
-        reason: error instanceof Error ? error.message : "fetch failed"
-      })
-      console.log(
-        `FAIL ${job.slug} ${error instanceof Error ? error.message : error}`
-      )
-      continue
+/** Fetches and draws one circuit. A fetch that fails produces no drawing. */
+async function buildOne(job: CircuitJob): Promise<BuildOutcome> {
+  let outline: Outline | null = null
+  try {
+    for (const id of job.relationIds) {
+      outline = await fetchRelation(id)
+      if (outline) break
     }
     if (!outline) {
-      gaps.push({
-        slug: job.slug,
-        name: job.name,
-        reason: "no closed raceway outline"
-      })
-      console.log(`GAP  ${job.slug}`)
-      continue
+      for (const id of job.wayIds) {
+        outline = await fetchWay(id)
+        if (outline) break
+      }
     }
-    const file = `${job.slug}.svg`
-    const svg = renderSvg(job.name, outline)
-    const commands = svg.match(/[ML]/g)?.length ?? 0
-    if (commands < 12) {
-      gaps.push({
-        slug: job.slug,
-        name: job.name,
-        reason: "outline simplified to a dot"
-      })
-      console.log(`GAP  ${job.slug} collapsed`)
-      continue
+    if (!outline) outline = await fetchOverpass(job)
+  } catch (error) {
+    return {
+      kind: "failed",
+      reason: error instanceof Error ? error.message : "fetch failed"
     }
-    writeFileSync(join(OUT_DIR, file), svg)
-    const km = (outline.lengthM / 1000).toFixed(2)
-    console.log(
-      `OK   ${job.slug} ${km} km start=${outline.start ? "yes" : "no"} ${outline.sourceUrl}`
-    )
-    records.push({
+  }
+  if (!outline) return { kind: "gap", reason: "no closed raceway outline" }
+  return {
+    kind: "ok",
+    svg: renderSvg(job.name, outline),
+    record: {
       slug: job.slug,
       name: job.name,
-      src: `/images/track-maps/${file}`,
+      src: `/images/track-maps/${job.slug}.svg`,
       author: "OpenStreetMap contributors",
       licence: "ODbL",
       licenceUrl: ODBL,
@@ -1125,27 +1148,160 @@ async function main() {
       source: "openstreetmap",
       lengthM: outline.lengthM,
       hasStart: Boolean(outline.start)
-    })
-  }
-
-  writeData(records, only)
-  const missing = only
-    ? []
-    : REQUIRED_SLUGS.filter(
-        slug => !records.some(record => record.slug === slug)
-      )
-  console.log(`\nwritten ${records.length}`)
-  console.log(`osm ${records.length}`)
-  console.log(`commons 0`)
-  console.log(`gaps ${gaps.length}`)
-  for (const gap of gaps) console.log(`  gap ${gap.slug}: ${gap.reason}`)
-  if (missing.length) {
-    console.log(`missing required: ${missing.join(", ")}`)
-    process.exitCode = 1
+    }
   }
 }
 
-main().catch(error => {
-  console.error(error)
-  process.exitCode = 1
-})
+export type RunOptions = {
+  argv?: string[]
+  outDir?: string
+  dataFile?: string
+  /** The catalogue as it stands before the run. */
+  existing?: readonly TrackMapRecord[]
+  jobs?: readonly CircuitJob[]
+  build?: (job: CircuitJob) => Promise<BuildOutcome>
+  log?: (line: string) => void
+}
+
+/** What a run did, for the caller as well as the log. */
+export type RunResult = {
+  /** Circuits whose new drawing was published this run. */
+  written: string[]
+  /** Circuits that kept an older drawing because this run drew nothing usable. */
+  kept: { slug: string; reason: string }[]
+  /** Circuits with no drawing before or after the run. */
+  gaps: { slug: string; name: string; reason: string }[]
+  /** Catalogue entries whose circuit is no longer in the seed calendars. */
+  stale: string[]
+  /** Circuits that must have a drawing and did not get one this run. */
+  failedRequired: string[]
+  exitCode: number
+}
+
+/**
+ * Draws every requested circuit into a temporary directory, then publishes
+ * the drawings that passed the checks and rewrites the catalogue from them.
+ * A circuit that was not redrawn keeps its drawing and its entry, so a failed
+ * fetch can never remove a map the site already shows.
+ */
+export async function runCli(options: RunOptions = {}): Promise<RunResult> {
+  const only = parseOnly(options.argv ?? process.argv)
+  const outDir = options.outDir ?? OUT_DIR
+  const dataFile = options.dataFile ?? DATA_FILE
+  const existing = options.existing ?? TRACK_MAPS
+  const build = options.build ?? buildOne
+  const log = options.log ?? (line => console.log(line))
+  const nothing: Omit<RunResult, "exitCode"> = {
+    written: [],
+    kept: [],
+    gaps: [],
+    stale: [],
+    failedRequired: []
+  }
+
+  const circuits = options.jobs ?? loadCircuits()
+  const unknown = only
+    ? [...only].filter(slug => !circuits.some(job => job.slug === slug))
+    : []
+  if (unknown.length) {
+    log(`unknown --only circuit: ${unknown.join(", ")}`)
+    return { ...nothing, exitCode: 1 }
+  }
+  const jobs = circuits.filter(job => !only || only.has(job.slug))
+  const hasDrawing = (slug: string) =>
+    existing.some(record => record.slug === slug) &&
+    existsSync(join(outDir, `${slug}.svg`))
+
+  mkdirSync(outDir, { recursive: true })
+  log(`circuits ${jobs.length}`)
+  const written: string[] = []
+  const kept: RunResult["kept"] = []
+  const gaps: RunResult["gaps"] = []
+  const records: RecordOut[] = []
+
+  const stage = mkdtempSync(join(tmpdir(), "plt-track-maps-"))
+  try {
+    for (const job of jobs) {
+      log(`.. ${job.slug}`)
+      const built = await build(job)
+      // Checked here, at the point of publication, whatever drew it.
+      const outcome: BuildOutcome =
+        built.kind === "ok" && !passesChecks(built.svg)
+          ? { kind: "gap", reason: "outline simplified to a dot" }
+          : built
+      if (outcome.kind === "ok") {
+        writeFileSync(join(stage, `${job.slug}.svg`), outcome.svg)
+        records.push(outcome.record)
+        written.push(job.slug)
+        const { record } = outcome
+        const km = (record.lengthM / 1000).toFixed(2)
+        const start = record.hasStart ? "yes" : "no"
+        log(`OK   ${job.slug} ${km} km start=${start} ${record.sourceUrl}`)
+      } else if (hasDrawing(job.slug)) {
+        kept.push({ slug: job.slug, reason: outcome.reason })
+        log(`KEEP ${job.slug} previous drawing kept: ${outcome.reason}`)
+      } else {
+        gaps.push({ slug: job.slug, name: job.name, reason: outcome.reason })
+        const label = outcome.kind === "failed" ? "FAIL" : "GAP "
+        log(`${label} ${job.slug} ${outcome.reason}`)
+      }
+    }
+    // The drawings go out first; the catalogue only lists files that are there.
+    for (const slug of written) {
+      copyFileSync(join(stage, `${slug}.svg`), join(outDir, `${slug}.svg`))
+    }
+  } finally {
+    rmSync(stage, { recursive: true, force: true })
+  }
+
+  const catalogue = mergeCatalogue(existing, records)
+  writeFileSync(dataFile, renderCatalogue(catalogue))
+  const stale = catalogue
+    .filter(record => !circuits.some(job => job.slug === record.slug))
+    .map(record => record.slug)
+  const failedRequired = REQUIRED_SLUGS.filter(
+    slug => (!only || only.has(slug)) && !written.includes(slug)
+  )
+
+  log(`\nwritten ${written.length}`)
+  log(`kept ${kept.length}`)
+  log(`gaps ${gaps.length}`)
+  for (const gap of gaps) log(`  gap ${gap.slug}: ${gap.reason}`)
+  for (const entry of kept) log(`  kept ${entry.slug}: ${entry.reason}`)
+  log(`stale ${stale.length}`)
+  for (const slug of stale) log(`  stale ${slug}: entry kept`)
+  if (failedRequired.length) {
+    log(`missing required: ${failedRequired.join(", ")}`)
+  }
+  return {
+    written,
+    kept,
+    gaps,
+    stale,
+    failedRequired,
+    exitCode: failedRequired.length ? 1 : 0
+  }
+}
+
+export function isDirectCliExecution(
+  metaUrl: string,
+  argv1: string | undefined
+): boolean {
+  if (!argv1) return false
+  try {
+    return pathToFileURL(resolve(argv1)).href === metaUrl
+  } catch {
+    return false
+  }
+}
+
+if (isDirectCliExecution(import.meta.url, process.argv[1])) {
+  runCli()
+    .then(result => {
+      process.exitCode = result.exitCode
+    })
+    .catch(error => {
+      console.error(error)
+      process.exitCode = 1
+    })
+}
