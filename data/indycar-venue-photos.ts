@@ -404,13 +404,14 @@ const ROAD_AMERICA_HILLSIDE_2023 = {
   alt: "Grass bank at Road America with golf carts, a canopy and camp chairs, looking across the track to the wooded hill beyond."
 }
 
-const DFW_TERMINAL_D_2011 = {
-  ...CC_BY_SA_3,
-  author: "Squeamish at English Wikipedia",
+const DFW_SKYLINK_TERMINAL_D_2024 = {
+  ...CC_BY_SA_4,
+  author: "Moki8",
   commonsUrl:
-    "https://commons.wikimedia.org/wiki/File:20110123_DFW_terminal_D.jpg",
-  caption: "Terminal D at Dallas Fort Worth International Airport (2011).",
-  alt: "Dallas Fort Worth International Airport Terminal D and its hotel seen across the apron."
+    "https://commons.wikimedia.org/wiki/File:American_Airlines_N917NN_and_Skylink_People_Mover_at_DFW.jpg",
+  caption:
+    "An American Airlines Boeing 737 and the Skylink people mover at Dallas Fort Worth International Airport Terminal D (June 2024).",
+  alt: "An American Airlines Boeing 737 at Dallas Fort Worth International Airport Terminal D, with a two-car Skylink people mover on its elevated guideway behind it."
 }
 
 const DETROIT_PEOPLE_MOVER_2025 = {
@@ -500,14 +501,14 @@ const PORTLAND_FERRUCCI_2018 = {
   alt: "Purple IndyCar leaving the pits at Portland International Raceway with grandstand fencing behind."
 }
 
-const ALBERT_WHITTED_AERIAL_2008 = {
+const ST_PETERSBURG_TURN_10_MARINA_2012 = {
   ...CC_BY_SA_3,
-  author: "Newpilot",
+  author: "John O'Neill",
   commonsUrl:
-    "https://commons.wikimedia.org/wiki/File:Aerial_Photo_-_Albert_Whitted_Airport_-_Florida_USA.jpg",
+    "https://commons.wikimedia.org/wiki/File:2012_Honda_Grand_Prix_of_St._Petersburg_Panorama_of_corner_10.png",
   caption:
-    "Albert Whitted Airport on the St. Petersburg waterfront (2008). The circuit uses a stretch of its runway.",
-  alt: "Aerial view of the Albert Whitted Airport runway and waterfront in St. Petersburg, Florida."
+    "Turn 10 on the St. Petersburg street circuit, looking across the marina toward the downtown skyline (March 2012).",
+  alt: "Turn 10 of the St. Petersburg street circuit lined with sponsor barriers, looking across the marina and boats toward the downtown skyline under blue sky and clouds."
 }
 
 const IMS_RACE_DAY_FANS_2011 = {
@@ -646,9 +647,9 @@ export const INDYCAR_VENUE_PHOTOS: Readonly<
       "st-petersburg-street-circuit-waterfront-2012"
     ),
     overview: filled(
-      ALBERT_WHITTED_AERIAL_2008,
+      ST_PETERSBURG_TURN_10_MARINA_2012,
       "streets-of-st-petersburg",
-      "albert-whitted-airport-aerial-2008"
+      "st-petersburg-turn-10-marina-2012"
     ),
     "getting-there": filled(
       ST_PETE_AIRPORT_ENTRANCE_2023,
@@ -678,9 +679,9 @@ export const INDYCAR_VENUE_PHOTOS: Readonly<
     ),
     overview: overview(ARLINGTON_STADIUM_2020, "streets-of-arlington"),
     "getting-there": filled(
-      DFW_TERMINAL_D_2011,
+      DFW_SKYLINK_TERMINAL_D_2024,
       "streets-of-arlington",
-      "dfw-airport-terminal-d-2011"
+      "dfw-airport-skylink-terminal-d-2024"
     )
   },
   "barber-motorsports-park": {
@@ -1053,7 +1054,7 @@ export const INDYCAR_OVERVIEW_MOBILE_SRC: Readonly<Record<string, string>> = {
   "portland-international-raceway":
     "/images/circuits/portland-international-raceway/portland-indycar-test-ferrucci-2018-mobile.webp",
   "streets-of-st-petersburg":
-    "/images/circuits/streets-of-st-petersburg/albert-whitted-airport-aerial-2008-mobile.webp"
+    "/images/circuits/streets-of-st-petersburg/st-petersburg-turn-10-marina-2012-mobile.webp"
 }
 
 /** The where-to-sit photograph has its own crop for phones. */

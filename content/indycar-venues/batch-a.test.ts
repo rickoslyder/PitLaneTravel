@@ -1105,13 +1105,13 @@ const CLEARED: Record<string, Record<string, ClearedText>> = {
       alt: "St. Pete-Clearwater International Airport entrance sign with palm trees and blue sky."
     },
     overview: {
-      author: "Newpilot",
+      author: "John O'Neill",
       licence: "CC BY-SA 3.0",
       commonsUrl:
-        "https://commons.wikimedia.org/wiki/File:Aerial_Photo_-_Albert_Whitted_Airport_-_Florida_USA.jpg",
+        "https://commons.wikimedia.org/wiki/File:2012_Honda_Grand_Prix_of_St._Petersburg_Panorama_of_corner_10.png",
       caption:
-        "Albert Whitted Airport on the St. Petersburg waterfront (2008). The circuit uses a stretch of its runway.",
-      alt: "Aerial view of the Albert Whitted Airport runway and waterfront in St. Petersburg, Florida."
+        "Turn 10 on the St. Petersburg street circuit, looking across the marina toward the downtown skyline (March 2012).",
+      alt: "Turn 10 of the St. Petersburg street circuit lined with sponsor barriers, looking across the marina and boats toward the downtown skyline under blue sky and clouds."
     },
     "where-to-sit": {
       author: "Valder137",
@@ -1160,12 +1160,13 @@ const CLEARED: Record<string, Record<string, ClearedText>> = {
       alt: "The entrance plaza of Globe Life Field in Arlington, Texas, with baseball sculptures and the stadium facade (2025)."
     },
     "getting-there": {
-      author: "Squeamish at English Wikipedia",
-      licence: "CC BY-SA 3.0",
+      author: "Moki8",
+      licence: "CC BY-SA 4.0",
       commonsUrl:
-        "https://commons.wikimedia.org/wiki/File:20110123_DFW_terminal_D.jpg",
-      caption: "Terminal D at Dallas Fort Worth International Airport (2011).",
-      alt: "Dallas Fort Worth International Airport Terminal D and its hotel seen across the apron."
+        "https://commons.wikimedia.org/wiki/File:American_Airlines_N917NN_and_Skylink_People_Mover_at_DFW.jpg",
+      caption:
+        "An American Airlines Boeing 737 and the Skylink people mover at Dallas Fort Worth International Airport Terminal D (June 2024).",
+      alt: "An American Airlines Boeing 737 at Dallas Fort Worth International Airport Terminal D, with a two-car Skylink people mover on its elevated guideway behind it."
     },
     overview: {
       author: "Michael Barera",
