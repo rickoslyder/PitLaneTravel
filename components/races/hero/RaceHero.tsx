@@ -37,7 +37,7 @@ import "@/styles/race-venue-hero.css"
 import "@/styles/race-hero-scrim.css"
 import { NightHeroCredit, NightHeroImage } from "@/components/photos/night-hero"
 import type { NightHeroPhoto } from "@/data/circuit-photos"
-import { raceCardImage } from "@/lib/race-series-image"
+import { raceCardImage, racePhotoCaption } from "@/lib/race-series-image"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { CalendarDays, Gauge, MapPin, Route, Share2, Timer } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -156,6 +156,7 @@ export function RaceHero({
   const seriesHeading = seriesDisplayName(race.series)
   const finished = raceHasFinished(race, new Date())
   const cardImage = raceCardImage(race)
+  const photoCaption = racePhotoCaption(race)
   const [photoFailed, setPhotoFailed] = useState(false)
   const [mapFailed, setMapFailed] = useState(false)
   // A map illustration opens its race page ahead of any other picture.
@@ -548,6 +549,9 @@ export function RaceHero({
           data-race-hero-credit=""
           className="absolute inset-x-0 bottom-0 z-20"
         >
+          {photoCaption ? (
+            <p className="race-photo-caption">{photoCaption}</p>
+          ) : null}
           <RacePhotoCredit credit={cardImage.credit} />
         </div>
       ) : null}

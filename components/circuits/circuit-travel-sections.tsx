@@ -66,12 +66,26 @@ function CatalogPhoto({ photo }: { photo: CircuitHub["gettingTherePhoto"] }) {
 
 function SectionImage({
   slot,
-  fallback
+  fallback,
+  fallbackMobile
 }: {
   slot: CircuitTravelImageSlot | undefined
   fallback: CircuitHub["gettingTherePhoto"]
+  fallbackMobile?: CircuitHub["overviewPhotoMobile"]
 }) {
   if (slot?.src) return <SlotImage slot={slot} />
+  if (fallback && fallbackMobile) {
+    return (
+      <>
+        <div className="hidden md:block">
+          <CatalogPhoto photo={fallback} />
+        </div>
+        <div className="md:hidden">
+          <CatalogPhoto photo={fallbackMobile} />
+        </div>
+      </>
+    )
+  }
   return <CatalogPhoto photo={fallback} />
 }
 
@@ -250,6 +264,8 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
   const slot = (id: CircuitTravelImageSlot["id"]) =>
     travel.imageSlots.find(entry => entry.id === id)
 
+  const gettingThereSlot = slot("getting-there") ?? slot("overview")
+
   const aliasesFor = (group: readonly CircuitHubSubsectionId[]) =>
     (hub.anchorAliases ?? []).filter(
       id => group.includes(id) && id !== "leaving"
@@ -283,8 +299,11 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
             <ScopeLabel travel={travel} />
             {section.id === "getting-there" ? (
               <SectionImage
-                slot={slot("getting-there") ?? slot("overview")}
+                slot={gettingThereSlot}
                 fallback={hub.gettingTherePhoto ?? hub.overviewPhoto}
+                fallbackMobile={
+                  hub.gettingTherePhoto ? null : hub.overviewPhotoMobile
+                }
               />
             ) : (
               <SectionImage

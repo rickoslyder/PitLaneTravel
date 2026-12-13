@@ -293,3 +293,36 @@ describe("parseCircuitTravelContent", () => {
     expect(capitalizePhrase("Hire a car.")).toBe("Hire a car.")
   })
 })
+
+describe("Indianapolis circuit hub airport and stay cards", () => {
+  for (const slug of [
+    "indianapolis-motor-speedway-road-course",
+    "indianapolis-motor-speedway"
+  ]) {
+    it(slug + " shows the speedway's airport distances in km and miles", () => {
+      const content = applyStoredAirports(getCircuitTravelContent(slug)!, [])
+      const airports = content.keyFacts.nearestAirports
+      expect(airports.find(row => row.code === "IND")?.distance).toBe(
+        "about 21.6 km (13 miles)"
+      )
+      expect(airports.find(row => row.code === "ORD")?.distance).toBe(
+        "about 322.6 km (200 miles)"
+      )
+      const card = getCircuitTravelSection(slug, "getting-there")!.cards.find(
+        entry => entry.kind === "airports"
+      )!
+      const text = JSON.stringify(card.items)
+      expect(text).toContain("21.6 km (13 miles)")
+      expect(text).toContain("322.6 km (200 miles)")
+    })
+
+    it(slug + " lists Near the airport with the other stay areas", () => {
+      const content = getCircuitTravelContent(slug)!
+      expect(content.keyFacts.stayAreas.map(area => area.name)).toContain(
+        "Near the airport"
+      )
+      const stay = getCircuitTravelSection(slug, "where-to-stay")!
+      expect(stay.cards.map(card => card.title)).toContain("Near the airport")
+    })
+  }
+})

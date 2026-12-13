@@ -76,8 +76,15 @@ export const INDYCAR_2027_WEEKENDS: Record<string, Indycar2027Weekend> = {
     weekendStart: "2027-07-16",
     weekendEnd: "2027-07-18"
   },
+  "grand-prix-of-portland-2027-indycar-2027": {
+    officialName: "OnlyBulls Grand Prix of Portland",
+    weekendStart: "2027-07-30",
+    weekendEnd: "2027-08-01"
+  },
   "indy-at-markham-2027-indycar-2027": {
-    officialName: "Ontario Honda Dealers Indy at Markham"
+    officialName: "Ontario Honda Dealers Indy at Markham",
+    weekendStart: "2027-08-13",
+    weekendEnd: "2027-08-15"
   },
   "milwaukee-mile-race-1-2027-indycar-2027": {
     officialName: "Snap-on INDYCAR Weekend at the Milwaukee Mile, Race 1",

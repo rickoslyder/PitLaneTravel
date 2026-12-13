@@ -489,7 +489,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         text: "A (east), B (centre) and C (west)",
         sourceUrl: MAPS
       },
-      { label: "Nearest airport", text: "Not listed yet" }
+      {
+        label: "Nearest airport",
+        text: "Kansas City International Airport (MCI)",
+        wide: true
+      }
     ]
   },
   trackFacts: {
@@ -557,7 +561,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "Airport:",
-              text: "Not listed yet. We haven't confirmed an official distance."
+              text: "Kansas City International Airport (MCI). Hire a car, or take a taxi or rideshare. The road distance from the airport to the speedway: Not listed yet."
             },
             { lead: "Train or bus:", text: "Not listed yet." }
           ]
@@ -598,8 +602,26 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     blocks: [
       {
         paragraphs: [
-          "Not listed yet. The speedway hasn't published an official place-to-stay list, and we haven't confirmed which areas are closest."
+          "The speedway has no official hotel list. Drive times to the speedway from each area: Not listed yet."
         ]
+      },
+      {
+        list: {
+          items: [
+            {
+              lead: "Village West and Legends (Kansas City, KS):",
+              text: "the speedway's own district. Hotel shuttles and rideshare use the Transportation Plaza near Gate C."
+            },
+            {
+              lead: "Downtown Kansas City, Kansas:",
+              text: "a car or rideshare is the practical way to the race."
+            },
+            {
+              lead: "Downtown Kansas City, Missouri (Power & Light):",
+              text: "the largest hotel base in the area."
+            }
+          ]
+        }
       }
     ]
   },
@@ -777,8 +799,31 @@ const TEMPLATE: IndyCarTemplate = {
     { title: "Gates", text: "A (east), B (centre) and C (west)." },
     { title: "Parking", text: "Free grass lots, first come, first served." }
   ],
-  airports: [],
-  stayAreas: [],
+  airports: [
+    {
+      code: "MCI",
+      name: "Kansas City International Airport",
+      distanceKm: null,
+      notes: ["Hire a car, or take a taxi or rideshare."]
+    }
+  ],
+  stayAreas: [
+    {
+      name: "Village West and Legends (Kansas City, KS)",
+      distanceKm: null,
+      note: "The speedway's own district. Hotel shuttles and rideshare use the Transportation Plaza near Gate C."
+    },
+    {
+      name: "Downtown Kansas City, Kansas",
+      distanceKm: null,
+      note: "A car or rideshare is the practical way to the race."
+    },
+    {
+      name: "Downtown Kansas City, Missouri (Power & Light)",
+      distanceKm: null,
+      note: "The largest hotel base in the area."
+    }
+  ],
   travelModes: [
     travelMode(CIRCUIT_GUIDE.gettingThere, "car", "Driving and parking"),
     travelMode(CIRCUIT_GUIDE.gettingAround, "rideshare", "Rideshare")
