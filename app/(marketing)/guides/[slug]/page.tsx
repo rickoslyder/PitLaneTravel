@@ -81,11 +81,11 @@ const NEW_GUIDE_SLUGS = new Set([
   "f1-hospitality-vs-grandstand-2027",
   INDY_500_FIRST_TIMER_GUIDE,
   INDYCAR_ON_SALE_GUIDE,
+  INDYCAR_TRIP_COST_GUIDE,
   "6-hours-of-spa-2027-tickets-planner",
   "motogp-sachsenring-2027-tickets-travel-guide",
   "honda-indy-200-mid-ohio-2027-planner",
-  "indycar-phoenix-2027-planner",
-  INDYCAR_TRIP_COST_GUIDE
+  "indycar-phoenix-2027-planner"
 ])
 
 function faqJsonLdForNewGuide(slug: string) {
@@ -126,6 +126,9 @@ function faqJsonLdForNewGuide(slug: string) {
   if (slug === INDYCAR_ON_SALE_GUIDE) {
     return indycar2027TicketOnSaleFaq
   }
+  if (slug === INDYCAR_TRIP_COST_GUIDE) {
+    return indycarRaceTripCost2027Faq
+  }
   if (slug === "6-hours-of-spa-2027-tickets-planner") {
     return sixHoursOfSpa2027Faq
   }
@@ -137,9 +140,6 @@ function faqJsonLdForNewGuide(slug: string) {
   }
   if (slug === "indycar-phoenix-2027-planner") {
     return indycarPhoenix2027Faq
-  }
-  if (slug === INDYCAR_TRIP_COST_GUIDE) {
-    return indycarRaceTripCost2027Faq
   }
   return null
 }
