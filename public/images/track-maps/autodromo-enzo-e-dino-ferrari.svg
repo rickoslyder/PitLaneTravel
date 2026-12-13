@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Autodromo Enzo e Dino Ferrari</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1814.5 142.7L1794.1 101.0L1767.3 89.9L1517.3 184.9L1444.5 198.9L1163.6 194.5L879.3 144.9L662.2 161.8L550.9 189.1L524.8 252.2L405.9 326.3L262.1 679.7L271.6 778.9L99.6 926.5L88.0 971.3L127.8 990.1L448.3 949.2L658.8 971.3L688.9 939.1L725.0 849.2L688.4 619.3L744.0 527.1L816.2 544.1L1218.0 541.6L1248.0 569.4L1440.7 485.6L1667.7 283.4L1824.0 208.9L1832.0 184.3L1814.5 142.7Z" stroke-width="20"/>
+  <path class="trace" d="M980.8 197.1 L992.5 130.1" stroke-width="28"/>
+</svg>

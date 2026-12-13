@@ -113,7 +113,13 @@ export function buildSportsEventJsonLd(input: SportsEventJsonLdInput) {
   const locality = input.addressLocality?.trim()
   const country = input.addressCountry?.trim()
   const sport = input.sport?.trim()
-  const endDate = input.endDate?.trim()
+  const rawEndDate = input.endDate?.trim()
+  // A one-day event has no separate end: drop an end that is the same instant.
+  const endDate =
+    rawEndDate &&
+    new Date(rawEndDate).getTime() === new Date(startDate).getTime()
+      ? undefined
+      : rawEndDate
 
   return {
     "@context": "https://schema.org" as const,

@@ -2,7 +2,7 @@
 
 import { Info } from "lucide-react"
 import { useId, useState } from "react"
-import type { RaceImageCredit } from "@/lib/race-series-image"
+import { creditNotesCrop, type RaceImageCredit } from "@/lib/race-series-image"
 import { cn } from "@/lib/utils"
 import "@/styles/race-photo-credit.css"
 
@@ -15,9 +15,79 @@ function CreditLinks({
   credit: RaceImageCredit
   className?: string
 }) {
+  if (credit.creditDate) {
+    return (
+      <>
+        Photo:{" "}
+        <a
+          href={credit.commonsUrl}
+          className={className}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {credit.author}
+        </a>
+        ,{" "}
+        <a
+          href={credit.licenceUrl}
+          className={className}
+          rel="license noopener noreferrer"
+          target="_blank"
+        >
+          {credit.licence}
+        </a>
+        , {credit.creditDate}, via{" "}
+        <a
+          href={credit.commonsUrl}
+          className={className}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          Wikimedia Commons
+        </a>
+      </>
+    )
+  }
+  if (credit.sourceName) {
+    return (
+      <>
+        Photo:{" "}
+        <a
+          href={credit.commonsUrl}
+          className={className}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {credit.author} / {credit.sourceName}
+        </a>
+        ,{" "}
+        <a
+          href={credit.licenceUrl}
+          className={className}
+          rel="license noopener noreferrer"
+          target="_blank"
+        >
+          {credit.licence}
+        </a>
+      </>
+    )
+  }
   return (
     <>
-      Photo: {credit.author},{" "}
+      Photo:{" "}
+      {credit.authorUrl ? (
+        <a
+          href={credit.authorUrl}
+          className={className}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {credit.author}
+        </a>
+      ) : (
+        credit.author
+      )}
+      ,{" "}
       <a
         href={credit.licenceUrl}
         className={className}
@@ -26,7 +96,7 @@ function CreditLinks({
       >
         {credit.licence}
       </a>
-      , via{" "}
+      {creditNotesCrop(credit) ? " (cropped)" : null}, via{" "}
       <a
         href={credit.commonsUrl}
         className={className}
@@ -39,8 +109,24 @@ function CreditLinks({
   )
 }
 
+/** The wording a source asks for: its licence notice and its date. */
+function datedCredit(credit: RaceImageCredit): string {
+  return `Photo: ${credit.author}, ${credit.licence}, ${credit.creditDate}, via Wikimedia Commons`
+}
+
 function creditSummary(credit: RaceImageCredit): string {
-  return `Photo: ${credit.author}, ${credit.licence}, via Wikimedia Commons`
+  if (credit.creditDate) return datedCredit(credit)
+  return credit.sourceName
+    ? `Photo: ${credit.author} / ${credit.sourceName}, ${credit.licence}`
+    : `Photo: ${credit.author}, ${credit.licence}${creditNotesCrop(credit) ? " (cropped)" : ""}, via Wikimedia Commons`
+}
+
+/** The short credit on the pill. */
+function creditLabel(credit: RaceImageCredit): string {
+  if (credit.creditDate) return datedCredit(credit)
+  return credit.sourceName
+    ? `Photo: ${credit.author} / ${credit.sourceName}`
+    : `Photo: ${credit.author}, ${credit.licence}`
 }
 
 /**
@@ -72,7 +158,7 @@ export function RacePhotoCredit({
 
   return (
     <div
-      className="race-photo-credit pointer-events-auto flex min-w-0 max-w-full flex-col items-start p-1.5"
+      className="race-photo-credit pointer-events-auto flex w-full min-w-0 max-w-full flex-col-reverse items-start gap-1 p-1.5"
       data-race-photo-credit=""
       data-state={open ? "open" : "closed"}
       onClick={event => event.stopPropagation()}
@@ -93,17 +179,10 @@ export function RacePhotoCredit({
         }
       }}
     >
-      <div
-        id={detailsId}
-        hidden={!open}
-        className="race-photo-credit-details mb-1 max-w-[min(100%,20rem)] rounded-md px-2 py-1.5"
-      >
-        <CreditLinks credit={credit} className={linkClass} />
-      </div>
       <button
         type="button"
         className={cn(
-          "race-photo-credit-pill flex w-auto min-w-0 max-w-full items-center gap-1 rounded-full py-0.5 pl-2 pr-1.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          "race-photo-credit-pill flex w-auto min-w-0 max-w-[min(100%,12rem)] items-center gap-1 py-0.5 pl-2 pr-1.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 md:max-w-full"
         )}
         aria-expanded={open}
         aria-controls={detailsId}
@@ -112,11 +191,16 @@ export function RacePhotoCredit({
         }
         onClick={() => setPinned(current => !current)}
       >
-        <span className="min-w-0 truncate">
-          Photo: {credit.author}, {credit.licence}
-        </span>
+        <span className="min-w-0">{creditLabel(credit)}</span>
         <Info aria-hidden="true" className="size-3 shrink-0" />
       </button>
+      <div
+        id={detailsId}
+        hidden={!open}
+        className="race-photo-credit-details max-w-[min(100%,20rem)] rounded-md px-2 py-1.5"
+      >
+        <CreditLinks credit={credit} className={linkClass} />
+      </div>
     </div>
   )
 }

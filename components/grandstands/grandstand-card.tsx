@@ -1,8 +1,10 @@
 import Image from "next/image"
 import { FanSayLines } from "@/components/grandstands/circuit-fans-say"
+import { SeatViewDisclosure } from "@/components/grandstands/seat-view-figure"
 import { Card } from "@/components/ui/card"
 import type { GrandstandFanLine } from "@/content/grandstand-fan-notes"
-import { SelectGrandstand } from "@/db/schema/grandstands-schema"
+import type { PublicGrandstand } from "@/content/grandstand-card-overrides"
+import type { SeatView } from "@/data/seat-views"
 import {
   GRANDSTAND_CARD_BEST_FOR_LABEL,
   formatBestFor,
@@ -10,7 +12,14 @@ import {
   formatPriceTier,
   formatViewRating
 } from "@/lib/grandstand-copy"
+import {
+  NOT_CONFIRMED_LABEL,
+  SCREEN_CARD_LABEL,
+  roofStatus,
+  screenStatus
+} from "@/lib/grandstand-flags"
 import { Check, X } from "lucide-react"
+import { withMiles } from "@/lib/format-distance"
 
 function Fact({
   label,
@@ -44,21 +53,32 @@ function standPhoto(imageUrl: string | null | undefined): string {
 
 export function GrandstandCard({
   grandstand,
-  fanLines = []
+  fanLines = [],
+  seatView = null
 }: {
-  grandstand: SelectGrandstand
+  grandstand: PublicGrandstand
   fanLines?: readonly GrandstandFanLine[]
+  seatView?: SeatView | null
 }) {
   const bestFor = formatBestFor(grandstand.bestFor)
-  const cover = formatCoverSun(grandstand.covered, grandstand.sunExposure)
+  const roof = roofStatus(grandstand)
+  // The fact is already labelled "Cover", so an unknown roof needs no noun.
+  const cover =
+    roof === "unconfirmed" && !grandstand.sunExposure
+      ? NOT_CONFIRMED_LABEL
+      : formatCoverSun(roof, grandstand.sunExposure)
   const view = formatViewRating(grandstand.viewRating)
   const priceTier = formatPriceTier(grandstand.priceTier)
   const photo = standPhoto(grandstand.imageUrl)
+  // Stand copy is prose, so any distance in it gets miles in words.
   const views = (grandstand.viewsOf ?? [])
-    .map(viewOf => viewOf.trim())
+    .map(viewOf => withMiles(viewOf.trim(), "long"))
     .filter(Boolean)
-  const pros = grandstand.pros ?? []
-  const cons = grandstand.cons ?? []
+  const pros = (grandstand.pros ?? []).map(pro => withMiles(pro, "long"))
+  const cons = (grandstand.cons ?? []).map(con => withMiles(con, "long"))
+  const description = grandstand.description
+    ? withMiles(grandstand.description, "long")
+    : null
 
   return (
     <Card
@@ -85,7 +105,7 @@ export function GrandstandCard({
           <Fact label="Price" value={priceTier} fact="price" />
           <Fact
             label="Screen"
-            value={grandstand.hasBigScreen ? "Big screen" : "No big screen"}
+            value={SCREEN_CARD_LABEL[screenStatus(grandstand)]}
             fact="screen"
           />
           <Fact
@@ -110,8 +130,14 @@ export function GrandstandCard({
           </div>
         ) : null}
 
-        {grandstand.description ? (
-          <p className="text-foreground text-base">{grandstand.description}</p>
+        {grandstand.note ? (
+          <p data-grandstand-note="" className="text-foreground text-base">
+            {grandstand.note}
+          </p>
+        ) : null}
+
+        {description ? (
+          <p className="text-foreground text-base">{description}</p>
         ) : null}
 
         {views.length > 0 ? (
@@ -164,6 +190,29 @@ export function GrandstandCard({
               ) : null}
             </div>
           </div>
+        ) : null}
+
+        {seatView ? (
+          <SeatViewDisclosure view={seatView} className="border-t pt-2" />
+        ) : null}
+
+        {grandstand.sources && grandstand.sources.length > 0 ? (
+          <p className="attribution" data-grandstand-sources="">
+            Roof, screen and seating checked December 7, 2026:{" "}
+            {grandstand.sources.map((source, index) => (
+              <span key={source.url}>
+                {index > 0 ? ", " : null}
+                <a
+                  href={source.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-2"
+                >
+                  {source.label}
+                </a>
+              </span>
+            ))}
+          </p>
         ) : null}
 
         <FanSayLines lines={fanLines} />

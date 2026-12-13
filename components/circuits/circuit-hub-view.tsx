@@ -1,14 +1,19 @@
 import { Fragment, type ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import { SeatViewDisclosure } from "@/components/grandstands/seat-view-figure"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
+import { NightHeroCredit, NightHeroImage } from "@/components/photos/night-hero"
 import { brand } from "@/config/brand"
 import { fanTipsStatusParts, type FanTipSlot } from "@/content/fan-tips"
+import { FanReportBlock } from "@/components/fan-reports/fan-report-block"
+import { FanTipSlotSourceLine } from "@/components/races/fan-tips/fan-tip-slot-source"
 import {
   buildCircuitHubJsonLd,
   CIRCUIT_HUB_SECTION_LABELS,
   CIRCUIT_HUB_SUBSECTION_LABELS,
+  circuitHubSectionHeadingId,
   type CircuitHub,
   type CircuitHubPhoto,
   type CircuitHubRace,
@@ -19,6 +24,27 @@ import {
 import { listPhrase } from "@/lib/circuit-hubs"
 import { GRANDSTAND_PRICE_LEGEND } from "@/lib/grandstand-copy"
 import { serializeJsonLd } from "@/lib/site-metadata"
+import {
+  CircuitPicker,
+  type CircuitPickerOption
+} from "@/components/circuits/circuit-picker"
+import { LocatorThumb } from "@/components/circuits/locator-thumb"
+import { circuitTypeForSlug } from "@/data/indycar-circuit-types"
+import { countryFromPlace } from "@/lib/circuit-locator"
+import { countryFlagEmoji } from "@/lib/country-flag"
+import {
+  CircuitTravelFactCards,
+  CircuitTravelSections
+} from "@/components/circuits/circuit-travel-sections"
+import {
+  CircuitHubOfficialStands,
+  CircuitHubTrackMap
+} from "@/components/circuits/circuit-hub-extras"
+import { circuitHubExtras } from "@/data/circuit-hub-extras"
+import { IndyCarCircuitBlock } from "@/components/indycar/indycar-circuit-block"
+import { withIndyCarFaqJsonLd } from "@/components/indycar/indycar-json-ld"
+import { IndyCarPhotoFigure } from "@/components/indycar/indycar-photo"
+import { getBuiltIndyCarVenue } from "@/content/indycar-venues"
 import { cn } from "@/lib/utils"
 
 const LINK = "underline underline-offset-4"
@@ -56,6 +82,9 @@ function Section({
 }) {
   return (
     <section aria-labelledby={id} className="min-w-0 space-y-4 border-t pt-8">
+      {id === "getting-around" ? (
+        <span id="getting-around-on-race-weekend" className="scroll-mt-24" />
+      ) : null}
       <h2 id={id} className="text-h2 scroll-mt-24 font-semibold">
         {CIRCUIT_HUB_SECTION_LABELS[id]}
       </h2>
@@ -114,7 +143,66 @@ function HubPhoto({
         decoding="async"
         className={cn("h-auto w-full rounded-lg", imageClassName)}
       />
-      <figcaption className="text-muted-foreground text-small break-words pt-1">
+      <figcaption className="attribution pt-1">
+        {photo.caption ? <span className="block">{photo.caption}</span> : null}
+        <CreditLine photo={photo} />
+      </figcaption>
+    </figure>
+  )
+}
+
+/** A photograph with a different file below 768px, credited with each image. */
+function ResponsiveHubPhoto({
+  photo,
+  mobilePhoto,
+  sizes,
+  className
+}: {
+  photo: CircuitHubPhoto
+  mobilePhoto: CircuitHubPhoto
+  sizes: string
+  className?: string
+}) {
+  return (
+    <>
+      <div className={cn("hidden md:block", className)}>
+        <HubPhoto photo={photo} sizes={sizes} />
+      </div>
+      <div className={cn("md:hidden", className)}>
+        <HubPhoto photo={mobilePhoto} sizes={sizes} />
+      </div>
+    </>
+  )
+}
+
+/**
+ * A hero with its own 4:5 crop below 768px. One `picture`, so the eager hero
+ * downloads only the file on screen.
+ */
+function ArtDirectedHero({
+  photo,
+  mobilePhoto
+}: {
+  photo: CircuitHubPhoto
+  mobilePhoto: { src: string }
+}) {
+  return (
+    <figure className="min-w-0 max-w-4xl">
+      <picture>
+        <source media="(max-width: 767px)" srcSet={mobilePhoto.src} />
+        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP crops */}
+        <img
+          src={photo.src}
+          srcSet={photo.srcSet}
+          sizes="(min-width: 960px) 896px, 100vw"
+          alt={photo.alt}
+          fetchPriority="high"
+          decoding="async"
+          className="aspect-[4/5] h-auto w-full rounded-lg object-cover md:aspect-video"
+        />
+      </picture>
+      <figcaption className="attribution pt-1">
+        {photo.caption ? <span className="block">{photo.caption}</span> : null}
         <CreditLine photo={photo} />
       </figcaption>
     </figure>
@@ -127,7 +215,8 @@ function raceDetail(race: CircuitHubRace): string {
     race.dates,
     race.sprint ? "Sprint weekend" : null,
     race.state === "live" ? "On now" : null,
-    race.state === "finished" ? "Finished" : null
+    race.state === "finished" ? "Finished" : null,
+    race.state === "cancelled" ? "Cancelled" : null
   ]
     .filter(Boolean)
     .join(" · ")
@@ -184,9 +273,7 @@ function TransportItems({
 function SlotBody({ slot }: { slot: FanTipSlot }) {
   return (
     <>
-      {slot.edition ? (
-        <p className="text-muted-foreground text-sm">{slot.edition}</p>
-      ) : null}
+      {slot.source ? <FanTipSlotSourceLine source={slot.source} /> : null}
       <ul className="max-w-[70ch] list-disc space-y-2 break-words pl-5">
         {slot.bullets.map(bullet => (
           <li key={bullet}>{bullet}</li>
@@ -201,23 +288,52 @@ function SlotBody({ slot }: { slot: FanTipSlot }) {
   )
 }
 
+function HeroHeading({
+  hub,
+  onPhoto = false
+}: {
+  hub: CircuitHub
+  /** Light text, for a heading set over a darkened photograph. */
+  onPhoto?: boolean
+}) {
+  const muted = onPhoto ? "text-white/90" : "text-muted-foreground"
+  return (
+    <header
+      className={cn(
+        "max-w-3xl space-y-3",
+        onPhoto && "relative px-4 pt-16 text-white md:px-8"
+      )}
+    >
+      <h1 id="hero" className="text-h1 scroll-mt-24 break-words font-bold">
+        {hub.name}
+      </h1>
+      {hub.place ? <p className={cn(muted, "text-lg")}>{hub.place}</p> : null}
+      {hub.series.length > 0 ? (
+        <p className={muted}>Series: {listPhrase(hub.series)}</p>
+      ) : null}
+    </header>
+  )
+}
+
 function Hero({ hub }: { hub: CircuitHub }) {
   const { image, nextRaces, guideHref, websiteUrl } = hub.hero
+  const night = image?.kind === "licensed" ? image.night : undefined
   return (
     <section aria-labelledby="hero" className="min-w-0 space-y-4">
-      <header className="max-w-3xl space-y-3">
-        <h1 id="hero" className="text-h1 scroll-mt-24 break-words font-bold">
-          {hub.name}
-        </h1>
-        {hub.place ? (
-          <p className="text-muted-foreground text-lg">{hub.place}</p>
-        ) : null}
-        {hub.series.length > 0 ? (
-          <p className="text-muted-foreground">
-            Series: {listPhrase(hub.series)}
-          </p>
-        ) : null}
-      </header>
+      {night ? (
+        <div
+          className="relative flex aspect-[4/5] w-full max-w-4xl flex-col justify-end overflow-hidden rounded-lg bg-black md:aspect-video"
+          data-night-hero=""
+        >
+          <NightHeroImage photo={night} />
+          <HeroHeading hub={hub} onPhoto />
+          <div className="relative mt-2 px-2 md:px-6">
+            <NightHeroCredit photo={night} />
+          </div>
+        </div>
+      ) : (
+        <HeroHeading hub={hub} />
+      )}
       {nextRaces.length > 0 ? (
         <ul>
           {nextRaces.map(race => (
@@ -246,7 +362,9 @@ function Hero({ hub }: { hub: CircuitHub }) {
           ) : null}
         </p>
       ) : null}
-      {image?.kind === "licensed" ? (
+      {night ? null : image?.kind === "licensed" && image.mobile ? (
+        <ArtDirectedHero photo={image} mobilePhoto={image.mobile} />
+      ) : image?.kind === "licensed" ? (
         <HubPhoto
           photo={image}
           priority
@@ -254,6 +372,15 @@ function Hero({ hub }: { hub: CircuitHub }) {
           className="max-w-4xl"
           imageClassName="aspect-video object-cover"
         />
+      ) : image?.kind === "indycar" ? (
+        <div className="max-w-4xl">
+          <IndyCarPhotoFigure
+            photo={image.photo}
+            mobileSrc={image.mobileSrc}
+            sizes="(min-width: 960px) 896px, 100vw"
+            priority
+          />
+        </div>
       ) : image ? (
         <figure className="max-w-4xl">
           <Image
@@ -269,6 +396,24 @@ function Hero({ hub }: { hub: CircuitHub }) {
             <RacePhotoCredit credit={image.credit} />
           </figcaption>
         </figure>
+      ) : hub.geo ? (
+        <LocatorThumb
+          name={hub.name}
+          label={hub.place}
+          latitude={hub.geo.latitude}
+          longitude={hub.geo.longitude}
+          circuitType={circuitTypeForSlug(hub.slug)}
+          flag={countryFlagEmoji(countryFromPlace(hub.place))}
+          nextRace={
+            nextRaces[0]
+              ? {
+                  title: nextRaces[0].title,
+                  dates: nextRaces[0].dates,
+                  href: nextRaces[0].href
+                }
+              : null
+          }
+        />
       ) : null}
     </section>
   )
@@ -367,7 +512,15 @@ function Seating({ seating }: { seating: NonNullable<CircuitHub["seating"]> }) {
             {GRANDSTAND_PRICE_LEGEND}
           </p>
         ) : null}
-        <ul className="grid gap-3 sm:grid-cols-2">
+        {/* Diagrams need the full reading width, so those lists are one column. */}
+        <ul
+          className={cn(
+            "grid gap-3",
+            seating.stands.some(stand => stand.seatView)
+              ? "max-w-reading"
+              : "sm:grid-cols-2"
+          )}
+        >
           {seating.stands.map(stand => (
             <li
               key={stand.id}
@@ -394,6 +547,10 @@ function Seating({ seating }: { seating: NonNullable<CircuitHub["seating"]> }) {
               </p>
               {stand.bestFor ? (
                 <p className="text-sm">{stand.bestFor}</p>
+              ) : null}
+              {stand.note ? <p className="text-sm">{stand.note}</p> : null}
+              {stand.seatView ? (
+                <SeatViewDisclosure view={stand.seatView} />
               ) : null}
             </li>
           ))}
@@ -472,10 +629,9 @@ function GettingAround({ hub }: { hub: CircuitHub }) {
       ) : null}
       {hub.leaving ? (
         <Subsection id="leaving">
-          <p className="text-muted-foreground max-w-[70ch] text-sm">
-            Reports from fans at past Formula 1 events, not official timings.
-          </p>
-          <SlotBody slot={hub.leaving} />
+          <FanReportBlock>
+            <SlotBody slot={hub.leaving} />
+          </FanReportBlock>
         </Subsection>
       ) : null}
     </Section>
@@ -485,31 +641,33 @@ function GettingAround({ hub }: { hub: CircuitHub }) {
 function FanTips({ tips }: { tips: NonNullable<CircuitHub["fanTips"]> }) {
   return (
     <Section id="fan-tips">
-      <p className="max-w-[70ch]">
-        {fanTipsStatusParts(tips.box).map((part, index) => (
-          <Fragment key={index}>
-            {typeof part === "string" ? (
-              part.replace(/\s*\[L?\d+\]/g, "")
-            ) : (
-              <ExternalLink href={part.href}>{part.text}</ExternalLink>
-            )}
-          </Fragment>
-        ))}
-      </p>
-      {tips.box.leads.map(lead => (
-        <p key={lead} className="max-w-[70ch]">
-          {lead.replace(/\s*\[L?\d+\]/g, "")}
+      <FanReportBlock className="space-y-4">
+        <p className="max-w-[70ch]">
+          {fanTipsStatusParts(tips.box).map((part, index) => (
+            <Fragment key={index}>
+              {typeof part === "string" ? (
+                part.replace(/\s*\[L?\d+\]/g, "")
+              ) : (
+                <ExternalLink href={part.href}>{part.text}</ExternalLink>
+              )}
+            </Fragment>
+          ))}
         </p>
-      ))}
-      {tips.slots.map(slot => (
-        <div key={slot.id} className="space-y-3">
-          <h3 className="text-lg font-semibold">{slot.title}</h3>
-          <SlotBody slot={slot} />
-        </div>
-      ))}
-      <p className="text-muted-foreground max-w-[70ch] text-sm">
-        {tips.box.footer}
-      </p>
+        {tips.box.leads.map(lead => (
+          <p key={lead} className="max-w-[70ch]">
+            {lead.replace(/\s*\[L?\d+\]/g, "")}
+          </p>
+        ))}
+        {tips.slots.map(slot => (
+          <div key={slot.id} className="space-y-3">
+            <h3 className="text-lg font-semibold">{slot.title}</h3>
+            <SlotBody slot={slot} />
+          </div>
+        ))}
+        <p className="text-muted-foreground max-w-[70ch] text-sm">
+          {tips.box.footer}
+        </p>
+      </FanReportBlock>
     </Section>
   )
 }
@@ -564,7 +722,7 @@ function Sources({ hub }: { hub: CircuitHub }) {
       {hub.photoCredits.length > 0 ? (
         <div className="space-y-3">
           <h3 className="text-lg font-semibold">Photo credits</h3>
-          <ul className="text-muted-foreground text-small space-y-2">
+          <ul className="attribution space-y-2">
             {hub.photoCredits.map(photo => (
               <li key={photo.src} className="break-words">
                 <CreditLine photo={photo} />
@@ -578,15 +736,29 @@ function Sources({ hub }: { hub: CircuitHub }) {
 }
 
 /** Server-rendered circuit hub. A section with no data is not rendered. */
-export function CircuitHubView({ hub }: { hub: CircuitHub }) {
+export function CircuitHubView({
+  hub,
+  circuitPicker = []
+}: {
+  hub: CircuitHub
+  circuitPicker?: readonly CircuitPickerOption[]
+}) {
   const has = (id: CircuitHubSectionId) =>
     hub.sections.some(section => section.id === id)
   const navSections = hub.sections.filter(section => section.id !== "key-facts")
+  const indycar = getBuiltIndyCarVenue(hub.slug)
+  const extras = circuitHubExtras(hub.slug)
+  const otherSeries = hub.series.filter(name => !/indycar/i.test(name))
+  const jsonLd = withIndyCarFaqJsonLd(
+    buildCircuitHubJsonLd(hub),
+    indycar,
+    hub.path
+  )
 
   return (
     <div className="mx-auto w-full min-w-0 max-w-screen-xl space-y-8 px-4 pb-16 text-base sm:px-6">
       <SiteBreadcrumb items={hub.crumbs} />
-      {buildCircuitHubJsonLd(hub).map(data => (
+      {jsonLd.map(data => (
         <script
           key={String(data["@id"])}
           type="application/ld+json"
@@ -594,32 +766,71 @@ export function CircuitHubView({ hub }: { hub: CircuitHub }) {
         />
       ))}
       <Hero hub={hub} />
-      {has("key-facts") ? <KeyFacts hub={hub} /> : null}
-      {hub.overviewPhoto ? (
-        <HubPhoto
-          photo={hub.overviewPhoto}
-          sizes={BODY_PHOTO_SIZES}
-          className="max-w-reading"
-        />
+      {circuitPicker.length > 0 ? (
+        <CircuitPicker circuits={circuitPicker} currentSlug={hub.slug} />
       ) : null}
-      {navSections.length > 0 ? (
+      {hub.travel ? <CircuitTravelFactCards travel={hub.travel} /> : null}
+      {has("key-facts") ? <KeyFacts hub={hub} /> : null}
+      {extras ? (
+        <CircuitHubTrackMap slug={extras.trackMapSlug} name={hub.name} />
+      ) : null}
+      {hub.overviewPhoto ? (
+        hub.overviewPhotoMobile ? (
+          <ResponsiveHubPhoto
+            photo={hub.overviewPhoto}
+            mobilePhoto={hub.overviewPhotoMobile}
+            sizes={BODY_PHOTO_SIZES}
+            className="max-w-reading"
+          />
+        ) : (
+          <HubPhoto
+            photo={hub.overviewPhoto}
+            sizes={BODY_PHOTO_SIZES}
+            className="max-w-reading"
+          />
+        )
+      ) : null}
+      {navSections.length > 0 || indycar ? (
         <nav aria-label="On this page">
           <ul className="flex flex-wrap gap-x-6">
             {navSections.map(section => (
               <li key={section.id}>
-                <a href={`#${section.id}`} className={TAP_LINK}>
+                <a
+                  href={`#${circuitHubSectionHeadingId(section.id)}`}
+                  className={TAP_LINK}
+                >
                   {section.label}
                 </a>
               </li>
             ))}
+            {indycar ? (
+              <li>
+                <a href="#indycar" className={TAP_LINK}>
+                  IndyCar
+                </a>
+              </li>
+            ) : null}
           </ul>
         </nav>
       ) : null}
       {has("races") ? <Races hub={hub} /> : null}
       {has("tickets") ? <Tickets hub={hub} /> : null}
       {hub.seating ? <Seating seating={hub.seating} /> : null}
-      {has("getting-there") ? <GettingThere hub={hub} /> : null}
-      {has("getting-around") ? <GettingAround hub={hub} /> : null}
+      {extras && !hub.seating ? (
+        <CircuitHubOfficialStands
+          seating={extras.seating}
+          heading={CIRCUIT_HUB_SECTION_LABELS.seating}
+        />
+      ) : null}
+      <IndyCarCircuitBlock venue={indycar} otherSeries={otherSeries} />
+      {hub.travel ? (
+        <CircuitTravelSections hub={hub} />
+      ) : (
+        <>
+          {has("getting-there") ? <GettingThere hub={hub} /> : null}
+          {has("getting-around") ? <GettingAround hub={hub} /> : null}
+        </>
+      )}
       {hub.fanTips ? <FanTips tips={hub.fanTips} /> : null}
       {hub.whatToBring ? (
         <Section id="know-before-you-go">

@@ -202,7 +202,8 @@ describe("grandstand fan-note render", () => {
     const text = visibleText(html)
     expect(text).toContain(LANDOSTAND)
     expect(text).toContain("F1 fans, 2026")
-    expect(text).toContain("Fans say")
+    expect(text).toContain("What fans say")
+    expect(text).toContain("Fan reports")
     expect(html).toContain(
       'href="https://www.reddit.com/comments/1waka4w/_/p8iohh1/"'
     )
@@ -258,9 +259,9 @@ describe("grandstand fan-note render", () => {
       assertClean(text)
     }
 
-    expect(ABU_DHABI_CALENDAR_NOTE).toContain("Sunday 6 December")
+    expect(ABU_DHABI_CALENDAR_NOTE).toContain("Sunday, December 6")
     expect(ABU_DHABI_CALENDAR_NOTE).toContain("Round 23")
-    expect(QATAR_CALENDAR_NOTE).toContain("Sunday 29 November")
+    expect(QATAR_CALENDAR_NOTE).toContain("Sunday, November 29")
     expect(QATAR_CALENDAR_NOTE).toContain("Round 22")
   })
 
@@ -337,7 +338,8 @@ describe("grandstand fan-note render", () => {
     expect(text).not.toMatch(/last checked/i)
     expect(text).toContain(LANDOSTAND)
     expect(text).toContain("F1 fans, 2026")
-    expect(text).toContain("Fans say")
+    expect(text).toContain("What fans say")
+    expect(text).toContain("Fan reports")
     expect(html).toContain('href="#grandstand-landostand-stowe"')
     expect(html).not.toContain("Becketts")
     expect(text).not.toContain("most expansive view")

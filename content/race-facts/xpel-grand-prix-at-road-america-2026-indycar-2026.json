@@ -1,0 +1,90 @@
+{
+  "race_slug": "xpel-grand-prix-at-road-america-2026-indycar-2026",
+  "series": "IndyCar",
+  "season": 2026,
+  "round": 10,
+  "circuit_slug": "road-america",
+  "weekend_start": "2026-06-19",
+  "weekend_end": "2026-06-21",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2026-06-19T15:00:00-05:00",
+      "start_utc": "2026-06-19T20:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Road-America"
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2026-06-20T10:00:00-05:00",
+      "start_utc": "2026-06-20T15:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Road-America"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-06-20T13:00:00-05:00",
+      "start_utc": "2026-06-20T18:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Road-America"
+    },
+    {
+      "name": "Warmup",
+      "start_local": "2026-06-21T10:00:00-05:00",
+      "start_utc": "2026-06-21T15:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Road-America"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-06-21T13:00:00-05:00",
+      "start_utc": "2026-06-21T18:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Road-America"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Christian Lundgaard",
+        "team": "Arrow McLaren",
+        "time_or_gap": "1:51:06.4432"
+      },
+      {
+        "pos": 2,
+        "driver": "David Malukas",
+        "team": "Team Penske",
+        "time_or_gap": "+0.6241"
+      },
+      {
+        "pos": 3,
+        "driver": "Will Power",
+        "team": "Andretti Global",
+        "time_or_gap": "+1.5568"
+      }
+    ],
+    "pole": {
+      "driver": "Alex Palou",
+      "team": "Chip Ganassi Racing",
+      "time": "1:43.6615",
+      "session": "Qualifying - Firestone Fast 6"
+    },
+    "fastest_lap": {
+      "driver": "Christian Lundgaard",
+      "team": "Arrow McLaren",
+      "time": "1:45.5659"
+    },
+    "laps_completed": 55,
+    "classification_url": "https://www.indycar.com/results/ntt-indycar-series/2026/xpel-grand-prix-at-road-america/race",
+    "source_url": "https://www.indycar.com/results/ntt-indycar-series/2026/xpel-grand-prix-at-road-america/race"
+  },
+  "circuit": {
+    "length_km": 6.46,
+    "length_mi": 4.014,
+    "laps": 55,
+    "lap_record": null,
+    "source_url": "https://www.indycar.com/Schedule/2026/Road-America"
+  }
+}

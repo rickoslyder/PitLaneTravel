@@ -89,7 +89,7 @@ export const yasMarinaSeatingMap: CircuitSeatingMapConfig = {
     pin(
       "Marina Grandstand (Turns 8-9 / marina section)",
       "Marina",
-      "Support-pit building",
+      "Marina Grandstand",
       { x: 379.29, y: 713.88 },
       { x: 175.7, y: 542.83 }
     ),

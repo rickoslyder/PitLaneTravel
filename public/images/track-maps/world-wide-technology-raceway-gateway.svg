@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>World Wide Technology Raceway (Gateway)</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M763.7 337.0L932.8 927.6L1010.2 992.0L1100.6 984.9L1146.7 943.8L1170.2 879.5L1050.7 171.1L1008.1 118.7L953.3 92.9L899.2 88.0L820.6 118.1L764.7 183.0L749.8 244.3L763.7 337.0Z" stroke-width="20"/>
+  
+</svg>

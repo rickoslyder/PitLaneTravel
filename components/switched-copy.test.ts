@@ -123,6 +123,20 @@ describe("switched copy rendering", () => {
     expect(shown).toContain('href="/packages"')
   })
 
+  it("titles the footer columns with h2 so they follow any page h1 in order", () => {
+    const footer = html(createElement(SiteFooter, { packagesLive: false }))
+    expect(footer).not.toMatch(/<h[3-6][\s>]/)
+    for (const title of [
+      "About PitLane Travel",
+      "Championships",
+      "Explore",
+      "Support",
+      "Legal"
+    ]) {
+      expect(footer).toMatch(new RegExp(`<h2[^>]*>${title}</h2>`))
+    }
+  })
+
   describe("help page", () => {
     beforeEach(() => {
       availability.mockReset()

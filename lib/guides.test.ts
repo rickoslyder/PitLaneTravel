@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import {
   buildArticleJsonLd,
   buildGuideBreadcrumbJsonLd,
+  formatGuideDate,
   getGuide,
   listGuides,
   parseGuideSource,
@@ -117,6 +118,44 @@ describe("guide content loader", () => {
       "https://corp.formula1.com/2027-calendar-announced-with-10-sprint-events/"
     )
     expect(which!.body).toContain("](/races/british-grand-prix-2026-f1-2026)")
+    // The IndyCar picks are 2027 races, so they link the 2027 race pages.
+    expect(which!.body).toContain(
+      "](/races/grand-prix-of-long-beach-2027-indycar-2027)"
+    )
+    expect(which!.body).toContain(
+      "](/races/111th-running-of-the-indianapolis-500-2027-indycar-2027)"
+    )
+    expect(two!.body).toContain(
+      "](/races/111th-running-of-the-indianapolis-500-2027-indycar-2027)"
+    )
+    expect(two!.body).toContain(
+      "](/races/detroit-grand-prix-2027-indycar-2027)"
+    )
+    expect(two!.body).toContain(
+      "](/races/grand-prix-of-long-beach-2027-indycar-2027)"
+    )
+    for (const guide of [which!, two!]) {
+      expect(guide.body).not.toMatch(/indycar-2026/)
+      expect(guide.relatedRaces).not.toContain(
+        "110th-running-of-the-indianapolis-500-2026-indycar-2026"
+      )
+    }
+    expect(which!.relatedRaces).toEqual(
+      expect.arrayContaining([
+        "grand-prix-of-long-beach-2027-indycar-2027",
+        "111th-running-of-the-indianapolis-500-2027-indycar-2027"
+      ])
+    )
+    expect(two!.relatedRaces).toEqual(
+      expect.arrayContaining([
+        "111th-running-of-the-indianapolis-500-2027-indycar-2027",
+        "detroit-grand-prix-2027-indycar-2027",
+        "grand-prix-of-long-beach-2027-indycar-2027"
+      ])
+    )
+    expect(
+      two!.body.match(/April 16–18, with the race on Sunday, April 18 \[18\]/)
+    ).toHaveLength(1)
     expect(which!.body).toContain(
       "[Two Races, One Trip: Best Cross-Series Pairings for 2027](/guides/two-races-one-trip-2027)"
     )
@@ -143,8 +182,6 @@ describe("guide content loader", () => {
     expect(which!.body).toContain("https://f1.pxf.io/5kEv72")
     expect(two!.body).toContain("https://airalo.pxf.io/PzEM6e")
     expect(two!.body).toContain("https://f1.pxf.io/5kEv72")
-    expect(which!.body).not.toMatch(/\/races\/[^)\s]*2027/)
-    expect(two!.body).not.toMatch(/\/races\/[^)\s]*2027/)
     expect(which!.body).not.toContain("/guides/buying-f1-tickets-safely")
     expect(two!.body).not.toContain("/guides/buying-f1-tickets-safely")
 
@@ -158,7 +195,7 @@ describe("guide content loader", () => {
       expect(guide.body).not.toContain("(TBD)")
       expect(guide.body).not.toContain("Editor:")
       expect(guide.body).toContain(
-        "## Key dates and official sources (checked 31 Oct 2026)"
+        "## Key dates and official sources (checked Oct 31, 2026)"
       )
       expect(guide.body).toContain("## Sources")
     }
@@ -261,6 +298,14 @@ A sentence.
         "grand-prix-of-san-marino-and-the-rimini-riviera-2026-motogp-2026"
       )
     ).toBe("Grand Prix of San Marino and the Rimini Riviera")
+  })
+})
+
+describe("formatGuideDate", () => {
+  it("writes a guide stamp month first with the full month", () => {
+    expect(formatGuideDate("2026-09-16")).toBe("September 16, 2026")
+    expect(formatGuideDate("2026-11-28")).toBe("November 28, 2026")
+    expect(formatGuideDate("2026-12-07")).toBe("December 7, 2026")
   })
 })
 

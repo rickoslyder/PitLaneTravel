@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Indianapolis Motor Speedway Road Course</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M750.9 646.3L746.6 244.1L754.4 233.7L808.0 223.1L813.9 158.0L826.4 128.9L850.8 106.9L903.9 88.0L929.6 112.6L934.5 198.8L955.8 224.1L962.1 703.3L968.6 711.1L1050.7 712.9L1089.1 757.4L1160.6 760.9L1173.4 807.1L1159.1 903.9L1142.2 940.2L1100.4 975.0L1054.3 987.0L954.5 992.0L939.7 984.1L941.8 919.2L929.9 894.8L848.3 919.1L804.0 909.1L780.7 886.5L757.3 832.1L750.9 646.3Z" stroke-width="20"/>
+  
+</svg>

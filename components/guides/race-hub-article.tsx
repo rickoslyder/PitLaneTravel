@@ -1,6 +1,11 @@
+import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
+import { rehypeGuideSections } from "@/components/guides/rehype-guide-sections"
 import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
-import { rehypeTableSectionTitles } from "@/components/guides/guide-markdown"
+import {
+  rehypeTableCellLabels,
+  rehypeTableSectionTitles
+} from "@/components/guides/guide-markdown"
 import { regionLabelForTable } from "@/lib/guide-table-scroll"
 import { AFFILIATE_LINK_REL } from "@/lib/race-hub-subpages"
 import Link from "next/link"
@@ -39,10 +44,18 @@ function isSponsoredHref(href: string): boolean {
   }
 }
 
+const SPONSORED_ANCHOR =
+  /<a href="([^"]+)" rel="sponsored nofollow">([^<]+)<\/a>/g
+
+/** Hrefs the approved copy marks rel="sponsored", so each gets an Ad tag. */
+export function sponsoredHrefs(source: string): Set<string> {
+  return new Set(Array.from(source.matchAll(SPONSORED_ANCHOR), m => m[1]))
+}
+
 /** HTML anchors in the approved copy become markdown links with the same rel. */
 export function articleMarkdown(source: string): string {
   return source.replace(
-    /<a href="([^"]+)" rel="sponsored nofollow">([^<]+)<\/a>/g,
+    SPONSORED_ANCHOR,
     (_, href, label) => `[${label}](${href})`
   )
 }
@@ -59,16 +72,22 @@ export function RaceHubArticle({
   sectionTitle?: string
 }) {
   let paragraph = 0
+  const sponsored = sponsoredHrefs(source)
   const components: Components = {
     ...demotedMarkdownHeadings,
     a: ({ href, children }) => {
       if (!href) return <>{children}</>
       if (href.startsWith("/")) return <Link href={href}>{children}</Link>
-      if (isSponsoredHref(href)) {
+      if (isSponsoredHref(href) || sponsored.has(href)) {
         return (
-          <a href={href} rel={AFFILIATE_LINK_REL}>
-            {children}
-          </a>
+          <>
+            <a href={href} rel={AFFILIATE_LINK_REL}>
+              {children}
+            </a>
+            {/* No-break space: the tag never wraps away from its link. */}
+            {"\u00a0"}
+            <AffiliateAdTag />
+          </>
         )
       }
       return <a href={href}>{children}</a>
@@ -113,14 +132,22 @@ export function RaceHubArticle({
         {children}
       </th>
     ),
-    td: ({ children }) => <td className="border-b px-3 py-2">{children}</td>
+    td: ({ children, node: _node, ...props }) => (
+      <td {...props} className="border-b px-3 py-2">
+        <span className="guide-tracker-value">{children}</span>
+      </td>
+    )
   }
 
   return (
     <div className="prose prose-neutral dark:prose-invert max-w-none">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeTableSectionTitles]}
+        rehypePlugins={[
+          rehypeTableCellLabels,
+          rehypeTableSectionTitles,
+          rehypeGuideSections
+        ]}
         components={components}
       >
         {articleMarkdown(source)}

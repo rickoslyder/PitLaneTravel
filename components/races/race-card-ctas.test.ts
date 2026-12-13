@@ -12,12 +12,16 @@ function brandButtonCount(html: string): number {
   ).length
 }
 
-function render(listingState?: "unknown" | "listed" | "empty") {
+function render(
+  listingState?: "unknown" | "listed" | "empty",
+  slug?: string | null
+) {
   return renderToStaticMarkup(
     createElement(RaceCardCtas, {
       raceName: RACE_NAME,
       raceHref: HREF,
       listingState,
+      slug,
       onViewDetails: () => undefined
     })
   )
@@ -50,5 +54,14 @@ describe("race card CTAs", () => {
   it("keeps View Details when listings are unknown", () => {
     expect(render("unknown")).toContain("View Details")
     expect(render()).toContain("View Details")
+  })
+
+  it("hides the empty note when the official catalogue has a seller link", () => {
+    const html = render("empty", "mexico-city-e-prix-2027-formula-e-2027")
+    expect(html).toContain("Plan your trip")
+    expect(html).not.toContain("Find tickets")
+    expect(html.replace(/&#x27;/g, "'")).not.toContain(
+      "Tickets aren't listed yet. Check back closer to race weekend."
+    )
   })
 })

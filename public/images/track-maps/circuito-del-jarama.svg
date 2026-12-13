@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Circuito del Jarama</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1353.0 947.2L1353.5 988.9L1308.1 992.0L1156.7 818.6L1148.4 782.2L1175.1 639.8L1164.0 610.4L1123.0 598.4L1083.6 684.8L1056.4 686.1L1037.7 482.7L735.7 329.0L661.5 215.5L572.4 153.5L566.5 123.2L579.7 99.1L628.0 88.0L716.7 129.7L876.1 315.1L927.8 340.3L1057.1 354.6L1081.0 323.5L1035.2 266.8L859.4 178.7L854.3 115.5L879.3 106.0L1039.9 131.9L1085.1 159.7L1353.0 947.2Z" stroke-width="20"/>
+  
+</svg>

@@ -2,7 +2,9 @@ import { spawnSync } from "node:child_process"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
 import {
+  formatCalendarDayRange,
   formatRaceCalendarDate,
+  formatRaceDateRange,
   formatSessionClock,
   raceTimeZoneLabel
 } from "./race-datetime"
@@ -54,9 +56,9 @@ describe("formatRaceCalendarDate", () => {
   it("agrees for Vegas, Abu Dhabi, and a date-only row in LA, New York, and UTC", () => {
     const payloads = HOST_ZONES.map(calendarInHostZone)
     for (const payload of payloads) {
-      expect(payload.vegas).toBe("Nov 21, 2026")
-      expect(payload.abuDhabi).toBe("Dec 6, 2026")
-      expect(payload.dateOnly).toBe("Dec 6, 2026")
+      expect(payload.vegas).toBe("November 21, 2026")
+      expect(payload.abuDhabi).toBe("December 6, 2026")
+      expect(payload.dateOnly).toBe("December 6, 2026")
     }
     expect(payloads.map(payload => payload.tz)).toEqual([...HOST_ZONES])
     expect(payloads[0]?.localDateOnly).toBe("Dec 5, 2026")
@@ -68,14 +70,14 @@ describe("formatRaceCalendarDate", () => {
   it("keeps the same labels in the current process", () => {
     expect(
       formatRaceCalendarDate(VEGAS, undefined, "America/Los_Angeles")
-    ).toBe("Nov 21, 2026")
+    ).toBe("November 21, 2026")
     expect(formatRaceCalendarDate(ABU_DHABI, undefined, "Asia/Dubai")).toBe(
-      "Dec 6, 2026"
+      "December 6, 2026"
     )
     expect(
       formatRaceCalendarDate(DATE_ONLY, undefined, "America/Los_Angeles")
-    ).toBe("Dec 6, 2026")
-    expect(formatRaceCalendarDate(VEGAS)).toBe("Nov 22, 2026")
+    ).toBe("December 6, 2026")
+    expect(formatRaceCalendarDate(VEGAS)).toBe("November 22, 2026")
   })
 })
 
@@ -96,5 +98,119 @@ describe("session time zone labels", () => {
     expect(
       raceTimeZoneLabel("America/Los_Angeles", "2026-06-15T12:00:00.000Z")
     ).toBe("PDT")
+  })
+})
+
+describe("formatCalendarDayRange", () => {
+  it("writes a same-month weekend with one month and an en dash", () => {
+    expect(
+      formatCalendarDayRange(
+        { year: 2027, month: 3, day: 19 },
+        { year: 2027, month: 3, day: 21 }
+      )
+    ).toBe("March 19\u201321, 2027")
+  })
+
+  it("names both months across a month boundary", () => {
+    expect(
+      formatCalendarDayRange(
+        { year: 2027, month: 3, day: 30 },
+        { year: 2027, month: 4, day: 1 }
+      )
+    ).toBe("March 30\u2013April 1, 2027")
+  })
+
+  it("names both years across a year boundary", () => {
+    expect(
+      formatCalendarDayRange(
+        { year: 2026, month: 12, day: 30 },
+        { year: 2027, month: 1, day: 1 }
+      )
+    ).toBe("December 30, 2026\u2013January 1, 2027")
+  })
+
+  it("collapses a one-day event and swaps a reversed pair", () => {
+    const day = { year: 2027, month: 3, day: 21 }
+    expect(formatCalendarDayRange(day, day)).toBe("March 21, 2027")
+    expect(
+      formatCalendarDayRange(
+        { year: 2027, month: 3, day: 21 },
+        { year: 2027, month: 3, day: 19 }
+      )
+    ).toBe("March 19\u201321, 2027")
+  })
+
+  it("never uses a hyphen or spaces around the dash", () => {
+    const label = formatCalendarDayRange(
+      { year: 2027, month: 7, day: 9 },
+      { year: 2027, month: 7, day: 11 }
+    )
+    expect(label).not.toMatch(/ - |-| \u2013 /)
+  })
+})
+
+describe("formatRaceDateRange", () => {
+  it("shows a one-day event as a single date", () => {
+    expect(
+      formatRaceDateRange(
+        "2027-05-08T00:00:00.000Z",
+        "2027-05-08T00:00:00.000Z"
+      )
+    ).toBe("May 8, 2027")
+    expect(
+      formatRaceDateRange(
+        "2027-05-08T00:00:00.000Z",
+        "2027-05-08T00:00:00.000Z",
+        "Europe/Berlin"
+      )
+    ).toBe("May 8, 2027")
+  })
+
+  it("treats two instants on the same calendar day as one date", () => {
+    expect(
+      formatRaceDateRange(
+        "2026-11-22T04:00:00.000Z",
+        "2026-11-22T06:00:00.000Z",
+        "America/Los_Angeles"
+      )
+    ).toBe("November 21, 2026")
+  })
+
+  it("formats a same-month weekend", () => {
+    expect(
+      formatRaceDateRange(
+        "2026-06-10T00:00:00.000Z",
+        "2026-06-14T00:00:00.000Z"
+      )
+    ).toBe("June 10\u201314, 2026")
+  })
+
+  it("formats a weekend across months", () => {
+    expect(
+      formatRaceDateRange(
+        "2026-08-28T00:00:00.000Z",
+        "2026-09-01T00:00:00.000Z"
+      )
+    ).toBe("August 28\u2013September 1, 2026")
+  })
+
+  it("reads real start instants in the circuit zone", () => {
+    expect(
+      formatRaceDateRange(
+        "2026-11-20T02:30:00.000Z",
+        "2026-11-22T04:00:00.000Z",
+        "America/Los_Angeles"
+      )
+    ).toBe("November 19\u201321, 2026")
+  })
+
+  it("falls back to whichever date is valid", () => {
+    expect(formatRaceDateRange("", "2026-06-14T00:00:00.000Z")).toBe(
+      "June 14, 2026"
+    )
+    expect(formatRaceDateRange("2026-06-10T00:00:00.000Z", "not a date")).toBe(
+      "June 10, 2026"
+    )
+    expect(formatRaceDateRange(null, null)).toBe("")
   })
 })

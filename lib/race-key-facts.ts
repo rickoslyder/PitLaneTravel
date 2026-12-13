@@ -1,10 +1,16 @@
-import { format, parseISO } from "date-fns"
 import {
-  RACE_TICKET_STATUS,
+  type RaceTicketPrices,
   type RaceTicketStatus
 } from "@/data/race-ticket-status"
+import {
+  officialSellerHref,
+  officialTicketStatusEntry
+} from "@/lib/public-ticket-status"
 import { raceHasFinished } from "@/lib/finished-race"
-import { formatRaceCalendarDate } from "@/lib/race-datetime"
+import {
+  formatIsoCalendarDay,
+  formatRaceWeekendLabel
+} from "@/lib/race-datetime"
 import type { RaceWithDetails } from "@/types/race"
 
 export interface RaceKeyFactsTicket {
@@ -12,6 +18,8 @@ export interface RaceKeyFactsTicket {
   checkedOnLabel: string
   sellerUrl: string
   sellerName: string
+  prices?: RaceTicketPrices
+  onSaleSourceUrl?: string
 }
 
 export interface RaceKeyFacts {
@@ -26,14 +34,27 @@ const TICKET_LABELS: Record<RaceTicketStatus, string> = {
   on_sale: "On sale",
   waitlist: "Waitlist open (not on general sale yet)",
   coming_soon: "Coming soon (sign up for alerts)",
-  register_interest: "Register interest (not on general sale yet)"
+  register_interest: "Register interest (not on general sale yet)",
+  renewals_or_presale_only:
+    "Renewals or presale only (not on general sale yet)",
+  sold_out: "Sold out at the official seller"
 }
 
-/** `2026-11-28` becomes "28 November 2026". */
+/**
+ * The checked on-sale fact that outranks stored ticket rows, or null when the
+ * rows stand.
+ */
+export function checkedListingStatus(
+  slug: string | null | undefined
+): RaceKeyFactsTicket | null {
+  const entry = officialTicketStatusEntry(slug)
+  if (!entry?.replacesStoredListing || entry.status !== "on_sale") return null
+  return ticketKeyFact(slug)
+}
+
+/** `2026-11-28` becomes "checked November 28, 2026". */
 function checkedOnLabel(checkedOn: string): string {
-  const parsed = parseISO(checkedOn)
-  if (Number.isNaN(parsed.getTime())) return checkedOn
-  return `checked ${format(parsed, "d MMMM yyyy")}`
+  return `checked ${formatIsoCalendarDay(checkedOn)}`
 }
 
 /** Weekend range, or the race date when no weekend is stored. */
@@ -43,17 +64,7 @@ export function raceDatesLabel(race: {
   weekend_end?: string | null
   circuit?: { timezone_id?: string | null } | null
 }): string {
-  const timeZoneId = race.circuit?.timezone_id
-  if (race.weekend_start && race.weekend_end) {
-    const start = formatRaceCalendarDate(
-      race.weekend_start,
-      { month: "short", day: "numeric" },
-      timeZoneId
-    )
-    const end = formatRaceCalendarDate(race.weekend_end, undefined, timeZoneId)
-    return start && end ? `${start} - ${end}` : start || end
-  }
-  return formatRaceCalendarDate(race.date, undefined, timeZoneId)
+  return formatRaceWeekendLabel(race)
 }
 
 function distinctLocation(
@@ -70,14 +81,22 @@ function distinctLocation(
 export function ticketKeyFact(
   slug: string | null | undefined
 ): RaceKeyFactsTicket | null {
-  const entry = slug ? RACE_TICKET_STATUS[slug] : undefined
-  if (!entry) return null
+  const entry = officialTicketStatusEntry(slug)
+  const sellerUrl = officialSellerHref(entry)
+  if (!entry || !sellerUrl) return null
+
+  const since =
+    entry.status === "on_sale" && entry.onSaleDate
+      ? ` since ${formatIsoCalendarDay(entry.onSaleDate)}`
+      : ""
 
   return {
-    label: TICKET_LABELS[entry.status],
+    label: `${TICKET_LABELS[entry.status]}${since}`,
     checkedOnLabel: checkedOnLabel(entry.checkedOn),
-    sellerUrl: entry.sellerUrl,
-    sellerName: entry.sellerName
+    sellerUrl,
+    sellerName: entry.sellerName,
+    ...(entry.prices ? { prices: entry.prices } : {}),
+    ...(entry.onSaleSourceUrl ? { onSaleSourceUrl: entry.onSaleSourceUrl } : {})
   }
 }
 

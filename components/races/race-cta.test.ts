@@ -32,15 +32,20 @@ describe("race page CTAs match the about-page limit", () => {
     const card = read("components/races/race-card-ctas.tsx")
     expect(hero).toMatch(/HeroTicketCta/)
     expect(hero).toMatch(/FinishedRaceNotice/)
-    expect(hero).toMatch(/TICKETS_NOT_LISTED_NOTE/)
+    expect(hero).toMatch(/<TicketNote/)
+    expect(read("components/races/tickets/ticket-note.tsx")).toMatch(
+      /TICKETS_NOT_LISTED_NOTE/
+    )
     expect(hero).not.toMatch(/Book Now|Book now|Buy tickets|Get ticket alerts/)
     expect(hero).not.toMatch(/\bpurchase\b/i)
     expect(ticketCta).toMatch(/RACE_TICKETS_CTA/)
     expect(ticketCta).toMatch(/PLAN_YOUR_TRIP_LABEL/)
-    expect(ticketCta).not.toMatch(/Book Now|Book now|Buy tickets|Get ticket alerts/)
+    expect(ticketCta).not.toMatch(
+      /Book Now|Book now|Buy tickets|Get ticket alerts/
+    )
     expect(card).toMatch(/RACE_TICKETS_CTA/)
     expect(card).toMatch(/PLAN_YOUR_TRIP_LABEL/)
-    expect(card).toMatch(/TICKETS_NOT_LISTED_NOTE/)
+    expect(card).toMatch(/<TicketNote/)
     expect(card).not.toMatch(/Book Now|Book now|Buy tickets|Get ticket alerts/)
     expect(planner).not.toMatch(/booking integration coming soon/i)
     expect(planner).toMatch(/does not book or issue flights/)

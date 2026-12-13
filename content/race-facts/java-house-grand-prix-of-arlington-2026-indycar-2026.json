@@ -1,0 +1,90 @@
+{
+  "race_slug": "java-house-grand-prix-of-arlington-2026-indycar-2026",
+  "series": "IndyCar",
+  "season": 2026,
+  "round": 3,
+  "circuit_slug": "streets-of-arlington",
+  "weekend_start": "2026-03-13",
+  "weekend_end": "2026-03-15",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2026-03-13T15:00:00-05:00",
+      "start_utc": "2026-03-13T20:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Arlington"
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2026-03-14T08:30:00-05:00",
+      "start_utc": "2026-03-14T13:30:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Arlington"
+    },
+    {
+      "name": "Qualifications",
+      "start_local": "2026-03-14T13:30:00-05:00",
+      "start_utc": "2026-03-14T18:30:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Arlington"
+    },
+    {
+      "name": "Warmup",
+      "start_local": "2026-03-15T08:30:00-05:00",
+      "start_utc": "2026-03-15T13:30:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Arlington"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-03-15T10:30:00-05:00",
+      "start_utc": "2026-03-15T15:30:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/Arlington"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Kyle Kirkwood",
+        "team": "Andretti Global w/ Curb-Agajanian",
+        "time_or_gap": "1:55:43.0642"
+      },
+      {
+        "pos": 2,
+        "driver": "Alex Palou",
+        "team": "Chip Ganassi Racing",
+        "time_or_gap": "+0.3140"
+      },
+      {
+        "pos": 3,
+        "driver": "Will Power",
+        "team": "Andretti Global",
+        "time_or_gap": "+3.5855"
+      }
+    ],
+    "pole": {
+      "driver": "Marcus Ericsson",
+      "team": "Andretti Global",
+      "time": "1:34.3562",
+      "session": "Qualifications - Firestone Fast 6"
+    },
+    "fastest_lap": {
+      "driver": "Scott Dixon",
+      "team": "Chip Ganassi Racing",
+      "time": "1:33.9902"
+    },
+    "laps_completed": 70,
+    "classification_url": "https://www.indycar.com/results/ntt-indycar-series/2026/java-house-grand-prix-of-arlington/race",
+    "source_url": "https://www.indycar.com/results/ntt-indycar-series/2026/java-house-grand-prix-of-arlington/race"
+  },
+  "circuit": {
+    "length_km": 4.394,
+    "length_mi": 2.73,
+    "laps": 70,
+    "lap_record": null,
+    "source_url": "https://www.indycar.com/Schedule/2026/Arlington"
+  }
+}

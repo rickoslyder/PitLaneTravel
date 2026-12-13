@@ -1,0 +1,83 @@
+{
+  "race_slug": "bommarito-automotive-group-500-2026-indycar-2026",
+  "series": "IndyCar",
+  "season": 2026,
+  "round": 9,
+  "circuit_slug": "world-wide-technology-raceway-gateway",
+  "weekend_start": "2026-06-06",
+  "weekend_end": "2026-06-07",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2026-06-06T11:30:00-05:00",
+      "start_utc": "2026-06-06T16:30:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/WWTR"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-06-06T15:30:00-05:00",
+      "start_utc": "2026-06-06T20:30:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/WWTR"
+    },
+    {
+      "name": "Final Practice",
+      "start_local": "2026-06-06T20:00:00-05:00",
+      "start_utc": "2026-06-07T01:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/WWTR"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-06-07T20:00:00-05:00",
+      "start_utc": "2026-06-08T01:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.indycar.com/Schedule/2026/WWTR"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Josef Newgarden",
+        "team": "Team Penske",
+        "time_or_gap": "2:25:26.7673"
+      },
+      {
+        "pos": 2,
+        "driver": "Marcus Ericsson",
+        "team": "Andretti Global",
+        "time_or_gap": "+0.6613"
+      },
+      {
+        "pos": 3,
+        "driver": "Christian Rasmussen",
+        "team": "ECR",
+        "time_or_gap": "+1.8523"
+      }
+    ],
+    "pole": {
+      "driver": "Alex Palou",
+      "team": "Chip Ganassi Racing",
+      "time": null,
+      "session": "Qualifying"
+    },
+    "fastest_lap": {
+      "driver": "Josef Newgarden",
+      "team": "Team Penske",
+      "time": "26.5257"
+    },
+    "laps_completed": 260,
+    "classification_url": "https://www.indycar.com/results/ntt-indycar-series/2026/bommarito-automotive-group-500/race",
+    "source_url": "https://www.indycar.com/results/ntt-indycar-series/2026/bommarito-automotive-group-500/race"
+  },
+  "circuit": {
+    "length_km": 2.012,
+    "length_mi": 1.25,
+    "laps": 260,
+    "lap_record": null,
+    "source_url": "https://www.indycar.com/Schedule/2026/WWTR"
+  }
+}

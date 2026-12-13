@@ -4,15 +4,19 @@ import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card"
 import type { SeriesCalendarRace } from "@/lib/series-card-image"
 import { CalendarDays, MapPin } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { formatRaceCalendarDate } from "@/lib/race-datetime"
+import { formatRaceWeekendLabel } from "@/lib/race-datetime"
+import { formatDayFirstDatesInText } from "@/lib/format-date"
 import { raceHasFinished } from "@/lib/finished-race"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
 import { raceCardImage } from "@/lib/race-series-image"
+import { ticketChip } from "@/lib/race-tile"
+import { isMissingRaceImage } from "@/lib/race-image"
 import { CoverageBadge } from "@/components/coverage/coverage-badge"
 import { SeriesBadge } from "@/components/series/series-badge"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
 import type { TicketListingState } from "@/components/races/tickets/ticket-availability"
 import { RaceCardCtas } from "@/components/races/race-card-ctas"
+import "@/styles/race-card-media.css"
 
 interface RaceCardProps {
   /** The race to display */
@@ -35,7 +39,7 @@ interface RaceCardProps {
 
 function CancelledBadge() {
   return (
-    <span className="inline-flex items-center rounded-full bg-red-100 px-2 py-0.5 text-xs font-semibold text-red-700 dark:bg-red-950 dark:text-red-300">
+    <span className="bg-destructive/10 text-destructive dark:bg-destructive dark:text-destructive-foreground inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold">
       Cancelled
     </span>
   )
@@ -51,16 +55,28 @@ export function RaceCard({
   imageSizes,
   listingState
 }: RaceCardProps) {
-  const raceDateLabel = formatRaceCalendarDate(
-    race.date,
-    undefined,
-    race.circuit?.timezone_id
-  )
+  const raceDateLabel = formatRaceWeekendLabel(race)
   const isCancelled = race.status === "cancelled"
   const finished = raceHasFinished(race, new Date())
   const cardListingState = isCancelled || finished ? undefined : listingState
   const raceHref = `/races/${race.slug || race.id}`
   const image = raceCardImage(race)
+  const hasPhoto = !isMissingRaceImage(image.src)
+  const chip = ticketChip({
+    slug: race.slug,
+    listingState: cardListingState,
+    finished,
+    cancelled: isCancelled
+  })
+  const tileFallback = {
+    ...image.fallback,
+    // The card paints its own series badge over the tile's top-left corner,
+    // so the tile must not draw a second one beneath it.
+    series: race.series ? null : image.fallback.series,
+    dateLabel: raceDateLabel || image.fallback.dateLabel,
+    ticketLabel: chip?.label ?? null,
+    ticketStatus: chip?.status ?? null
+  }
 
   if (variant === "list") {
     return (
@@ -121,8 +137,8 @@ export function RaceCard({
                 </div>
               </div>
               {isCancelled && race.cancellation_reason && (
-                <p className="text-xs text-red-600 dark:text-red-400">
-                  {race.cancellation_reason}
+                <p className="text-destructive dark:text-destructive-foreground text-xs">
+                  {formatDayFirstDatesInText(race.cancellation_reason)}
                 </p>
               )}
             </div>
@@ -133,6 +149,9 @@ export function RaceCard({
             raceName={race.name}
             raceHref={raceHref}
             listingState={cardListingState}
+            slug={race.slug}
+            seriesSlug={race.series?.slug}
+            season={race.season}
             cancelled={isCancelled}
             fullWidth={false}
             onViewDetails={onClick}
@@ -153,7 +172,16 @@ export function RaceCard({
       onClick={onClick}
     >
       <CardHeader className="pb-4">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-lg">
+        <div
+          data-race-card-media=""
+          className={cn(
+            // 16:9 is the minimum for the designed tile: on a narrow phone
+            // the frame grows so the glyph and chips are never cut off. Only
+            // a photograph is clipped to the frame.
+            "race-card-media relative flex aspect-[16/9] flex-col rounded-lg",
+            hasPhoto && "overflow-hidden"
+          )}
+        >
           <div className="absolute left-2 top-2 z-10 flex gap-1.5">
             {race.series ? (
               <SeriesBadge
@@ -174,7 +202,7 @@ export function RaceCard({
             }
             className="object-cover transition-transform duration-300 group-hover:scale-105"
             credit={image.credit}
-            fallback={image.fallback}
+            fallback={tileFallback}
           />
         </div>
       </CardHeader>
@@ -200,8 +228,8 @@ export function RaceCard({
             <span>{raceDateLabel}</span>
           </div>
           {isCancelled && race.cancellation_reason && (
-            <p className="text-xs text-red-600 dark:text-red-400">
-              {race.cancellation_reason}
+            <p className="text-destructive dark:text-destructive-foreground text-xs">
+              {formatDayFirstDatesInText(race.cancellation_reason)}
             </p>
           )}
         </div>
@@ -211,6 +239,9 @@ export function RaceCard({
           raceName={race.name}
           raceHref={raceHref}
           listingState={cardListingState}
+          slug={race.slug}
+          seriesSlug={race.series?.slug}
+          season={race.season}
           cancelled={isCancelled}
           onViewDetails={onClick}
         />

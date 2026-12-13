@@ -4,50 +4,98 @@ export const leMans2027FirstTimerFaq = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "Can I transfer or resell a Le Mans ticket?",
+      name: "When is the 24 Hours of Le Mans in 2027?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "You can transfer a ticket to someone else free of charge through the Le Mans Ticket app once you have received your tickets. You may not resell a ticket for more than its face value, which is the price shown on the ticket. Checked on the organiser's ticketing FAQ on 28 November 2026."
+        text: "The ACO lists the race for Saturday, June 12 to Sunday, June 13, 2027, starting at 16:00 local time on Saturday. Race week runs from Tuesday, June 8, with Test Day on Sunday, June 6."
       }
     },
     {
       "@type": "Question",
-      name: "Do children get into the 24 Hours of Le Mans free?",
+      name: "How much are Le Mans tickets?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Admission Only is free on race day for children under 16 when they are accompanied by at least one adult holding a valid admission ticket. Children under 8 can use the grandstand free if they stay seated on an accompanying adult's lap. A special rate applies from age 8; the organiser's pages say 8 to 15 on some answers and 8 to 16 on others, so check when you book. Proof of age may be requested when booking or at the entrance. Checked on the organiser's ticketing FAQ on 28 November 2026."
+        text: "On December 7, 2026 the ACO listed 2027 entry at €126 for the full week, €112 for the race weekend and €77 for Sunday. Practice days and Test Day cost less. Grandstand packs start at €205."
       }
     },
     {
       "@type": "Question",
-      name: "What facilities do the Le Mans campsites have?",
+      name: "Where do I buy Le Mans tickets?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The organiser's camping FAQ says the camping areas have toilets and showers but no electric hook-up. Small generators are permitted, and it is forbidden to plug into the organiser's electricity supply. At least one campsite ticket page mentions electrical hook-ups near the pitch, so check the page for your campsite and your confirmation. Checked on the organiser's pages on 28 November 2026."
+        text: "From the official 24 Hours of Le Mans ticketing page, the ACO's official stores in Le Mans, Tours, Paris and Rouen, or its official agencies. Its official resale platform is also available. The ACO doesn't recommend buying anywhere else."
       }
     },
     {
       "@type": "Question",
-      name: "How big are the camping pitches and what can I bring on them?",
+      name: "Is there camping at the 24 Hours of Le Mans?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Most pitches are 35 square metres for a car plus tent, a motorhome, a car plus caravan or a motorcycle. There are also 20 square metre tent-only pitches. All your gear, including the vehicle, must fit on the pitch, each vehicle needs its own valid access pass, and you can buy extra pitches if you need more space. Checked on the organiser's camping FAQ on 28 November 2026."
+        text: "Yes, official camping next to the circuit, in 14 areas. On December 7, 2026 the ACO's page said the campsites were fully booked and pointed people to the official resale platform. Buyers on that platform are limited to two campsite tickets, and there are no extra fees. On December 7, 2026 its campsite listings were sold out, or said no tickets were being resold right now."
       }
     },
     {
       "@type": "Question",
-      name: "When can I arrive at a Le Mans campsite, and how many camping tickets can I buy?",
+      name: "How much does camping cost at Le Mans?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The organiser's camping FAQ says the camping areas are accessible from Friday 4 June to midday on Monday 14 June 2027, but some campsite ticket pages show a start of Monday 7 June, so check the page for your campsite. You can buy up to two camping tickets per customer, and your ticket is scanned on entry and exchanged for a sticker. Checked on the organiser's pages on 28 November 2026."
+        text: "For 2027 the week price was €88 for a 20 m² tent pitch, €94 for most 35 m² pitches, €115 at Houx Annexe and €184 at Houx and Épinettes. You need a separate admission ticket."
       }
     },
     {
       "@type": "Question",
-      name: "Are pets allowed at the 24 Hours of Le Mans?",
+      name: "Can I get a refund on a Le Mans ticket?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No. Only service dogs are allowed within the circuit area. Checked on the organiser's ticketing FAQ on 28 November 2026."
+        text: "The ACO says purchases can't be refunded, and that the usual cooling-off period doesn't apply to leisure events on a set date. You can transfer a ticket or list it on the official resale platform, and you're refunded only if it sells."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Can I resell my Le Mans ticket?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Only on the ACO's official platform, and only the original buyer can list it. You can't resell above face value. The platform charges no extra fees. Buyers are limited to four admission tickets and two campsite tickets."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Can children go to Le Mans?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes. Under 16s are free on race day in admission only when with an adult who has an admission ticket. Children under 8 can sit in a grandstand free on an adult's lap, and a special rate applies for children aged 8 and over. See the children rules above."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Can I take my dog?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "No. Only service dogs are allowed within the circuit area."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "Can I pay for tickets by card?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "Yes: Visa, Mastercard, American Express, Google Pay and Apple Pay. Not by cheque."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "What time does the race start?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "16:00 local time in France on Saturday, June 12, 2027, which is 15:00 in the UK."
+      }
+    },
+    {
+      "@type": "Question",
+      name: "How do I get to the circuit?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: "By road, take the A11 from Paris and use the park-and-ride sites at the motorway exits. 2027 park-and-ride locations, times and prices are not listed yet. By tram, the ACO's French circuit-access page says to take line T1 towards Antarès - Stade Marie Marvingt and get off at the terminus, 200 metres from the East gate. By train, TER Pays de la Loire lists €5 per journey for June 9–13, 2027; the timetable is not listed yet. Public bus details: not listed yet."
       }
     }
   ]

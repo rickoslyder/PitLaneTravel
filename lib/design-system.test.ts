@@ -94,9 +94,11 @@ describe("design system", () => {
   it("uses the type scale, not one-off pixel sizes", () => {
     // Seating-map pins scale with the map, so they keep their own sizes.
     // The first-visit consent bar must stay one compact strip on 360px phones.
+    // The affiliate Ad tag uses the brand guide's 11px size.
     const allowed = new Set([
       "components/maps/circuit-seating-map.tsx",
-      "components/privacy/consent-banner.tsx"
+      "components/privacy/consent-banner.tsx",
+      "components/affiliate-ad-tag.tsx"
     ])
     for (const file of publicSources) {
       if (allowed.has(file)) continue

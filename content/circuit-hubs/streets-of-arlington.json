@@ -1,0 +1,152 @@
+{
+  "slug": "streets-of-arlington",
+  "sources": [
+    "https://www.gparlington.com/news-multimedia/news/2026/03/12/3-12-know-before",
+    "https://www.arlington.org/plan/blog/post/grand-prix-of-arlington-know-before-you-go/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Dallas Fort Worth International",
+        "code": "DFW",
+        "distance": null,
+        "note": "Hire a car, or take a taxi or rideshare.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      },
+      {
+        "name": "Dallas Love Field",
+        "code": "DAL",
+        "distance": null,
+        "note": "Hire a car, or take a taxi or rideshare.",
+        "distanceSource": "pending",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "Parking",
+      "Rideshare"
+    ],
+    "stayAreas": [
+      {
+        "name": "Arlington Entertainment District",
+        "summary": "The circuit runs through the district, and the city's visitor bureau lists hotels nearby."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Streets of Arlington circuit runs through Arlington's Entertainment District in Texas, around AT&T Stadium and Globe Life Field, between Dallas and Fort Worth. It hosts IndyCar's Grand Prix of Arlington. There's no public rail to Arlington, so plan on a car or rideshare. The 2027 plan hasn't been published yet. Checked November 29, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airports",
+          "title": "Nearest airports",
+          "intro": "Allow longer on race days.",
+          "items": [
+            {
+              "label": "Dallas Fort Worth International (DFW)",
+              "text": "Hire a car, or take a taxi or rideshare."
+            },
+            {
+              "label": "Dallas Love Field (DAL)",
+              "text": "Hire a car, or take a taxi or rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": "Paid parking, for 3 days or a single day, is sold in advance and on site. The closest lots for each grandstand are:",
+          "items": [
+            {
+              "label": "Pit Lane GS1",
+              "text": "lots M, N and F"
+            },
+            {
+              "label": "GS2",
+              "text": "lots Q and R"
+            },
+            {
+              "label": "Horseshoe 3–6",
+              "text": "lots 11, M and N"
+            },
+            {
+              "label": "Speed Trap 7/8",
+              "text": "lots M, N, D and L."
+            }
+          ],
+          "body": "The event app shows routes and road closures."
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "rideshare",
+          "title": "Rideshare",
+          "intro": "For the designated rideshare zones, set your destination to \"Lot 15 AT&T Stadium\" or \"Globe Life Field Car Park D\".",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Pick the lot that matches your grandstand to cut the walk."
+            },
+            {
+              "text": "Check the event app for road closures before you set off."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "arlington-entertainment-district",
+          "title": "Arlington Entertainment District",
+          "body": "The circuit runs through the district, and the city's visitor bureau lists hotels nearby."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at streets-of-arlington",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "streets-of-arlington",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at streets-of-arlington",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near streets-of-arlington",
+      "src": null
+    }
+  ]
+}

@@ -21,7 +21,8 @@ export function CircuitSelector({
         {races.map(race => (
           <Button
             key={race.id}
-            variant={selectedRace.id === race.id ? "default" : "outline"}
+            variant={selectedRace.id === race.id ? "selected" : "outline"}
+            aria-pressed={selectedRace.id === race.id}
             className="w-full justify-start py-6 text-lg"
             onClick={() => onSelectRace(race)}
           >

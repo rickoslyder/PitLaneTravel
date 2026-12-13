@@ -1,6 +1,9 @@
+import { finishedRaceSentence } from "@/lib/replaced-rounds"
 import Link from "next/link"
 import type { ReactNode } from "react"
-import { raceKeyFacts } from "@/lib/race-key-facts"
+import { formatDistanceKm } from "@/lib/format-distance"
+import { raceKeyFacts, type RaceKeyFactsTicket } from "@/lib/race-key-facts"
+import { raceAtAGlance, type RaceAtAGlance } from "@/lib/race-page-overrides"
 import type { RaceWithDetails } from "@/types/race"
 
 const HEADING_ID = "race-key-facts-heading"
@@ -16,22 +19,118 @@ function Row({ term, children }: { term: string; children: ReactNode }) {
   )
 }
 
-export function RaceKeyFacts({ race }: { race: RaceWithDetails }) {
+function ExternalLink({
+  href,
+  children
+}: {
+  href: string
+  children: ReactNode
+}) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="underline underline-offset-4"
+    >
+      {children}
+    </a>
+  )
+}
+
+function trackText({ lengthKm, turns }: RaceAtAGlance): string {
+  return `${formatDistanceKm(lengthKm)}, ${turns} turns`
+}
+
+function TicketPrices({ ticket }: { ticket: RaceKeyFactsTicket }) {
+  const prices = ticket.prices
+  if (!prices) return null
+  return (
+    <div className="space-y-1" data-ticket-prices="">
+      <p>{prices.headline}.</p>
+      <details>
+        <summary className="min-h-11 cursor-pointer py-2 underline underline-offset-4">
+          All entry prices
+        </summary>
+        <ul className="space-y-1">
+          {prices.lines.map(line => (
+            <li key={line.label}>
+              {line.label}: {line.price}
+            </li>
+          ))}
+        </ul>
+        <p className="pt-2">{prices.note}</p>
+      </details>
+      <p className="attribution">
+        Checked {ticket.checkedOnLabel.replace(/^checked /, "")} at{" "}
+        <ExternalLink href={ticket.sellerUrl}>{ticket.sellerName}</ExternalLink>
+        {ticket.onSaleSourceUrl ? (
+          <>
+            . On-sale date from{" "}
+            <ExternalLink href={ticket.onSaleSourceUrl}>FIA WEC</ExternalLink>
+          </>
+        ) : null}
+        .
+      </p>
+    </div>
+  )
+}
+
+export function RaceKeyFacts({
+  race,
+  embedded = false,
+  dates
+}: {
+  race: RaceWithDetails
+  /** A fuller "Dates" line from a venue guide, in place of the stored one. */
+  dates?: string | null
+  /** Inside a page section: no page gutter, and a subsection heading. */
+  embedded?: boolean
+}) {
   const facts = raceKeyFacts(race, new Date())
   const hubPath = race.circuit_hub_path
+  const datesText = dates ?? facts.dates
+  const glance =
+    facts.finished || race.status === "cancelled"
+      ? null
+      : raceAtAGlance(race.slug)
 
   return (
     <section
       aria-labelledby={HEADING_ID}
       data-race-key-facts=""
-      className="max-w-page px-gutter mx-auto w-full min-w-0 pt-8"
+      className={
+        embedded
+          ? "w-full min-w-0"
+          : "max-w-page px-gutter mx-auto w-full min-w-0 pt-8"
+      }
     >
       <div className="bg-card rounded-lg border p-5 sm:p-6">
-        <h2 id={HEADING_ID} className="text-h2 font-semibold">
-          Key facts
-        </h2>
+        {embedded ? (
+          <h3 id={HEADING_ID} className="text-lg font-semibold">
+            Key facts
+          </h3>
+        ) : (
+          <h2 id={HEADING_ID} className="text-h2 font-semibold">
+            Key facts
+          </h2>
+        )}
         <dl className="mt-3 space-y-2 text-sm leading-6">
-          {facts.dates ? <Row term="Dates">{facts.dates}</Row> : null}
+          {datesText ? <Row term="Dates">{datesText}</Row> : null}
+          {glance ? (
+            <>
+              <Row term="Race start">
+                {glance.raceStart}. {glance.sessionsNote}
+              </Row>
+              <Row term="Track">
+                {trackText(glance)} (
+                <ExternalLink href={glance.sourceUrl}>
+                  {glance.sourceName}
+                </ExternalLink>
+                )
+              </Row>
+            </>
+          ) : null}
           {facts.circuit || facts.location ? (
             <Row term="Circuit">
               {facts.circuit && hubPath ? (
@@ -46,7 +145,7 @@ export function RaceKeyFacts({ race }: { race: RaceWithDetails }) {
             </Row>
           ) : null}
           {facts.finished ? (
-            <Row term="Tickets">This race has finished.</Row>
+            <Row term="Tickets">{finishedRaceSentence(race.slug)}</Row>
           ) : facts.ticket ? (
             <Row term="Tickets">
               {facts.ticket.label} ({facts.ticket.checkedOnLabel}).{" "}
@@ -58,6 +157,11 @@ export function RaceKeyFacts({ race }: { race: RaceWithDetails }) {
               >
                 {facts.ticket.sellerName}
               </a>
+            </Row>
+          ) : null}
+          {!facts.finished && facts.ticket?.prices ? (
+            <Row term="Prices">
+              <TicketPrices ticket={facts.ticket} />
             </Row>
           ) : null}
         </dl>

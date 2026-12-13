@@ -1,0 +1,84 @@
+{
+  "race_slug": "london-e-prix-2026-race-1-formula-e-2026",
+  "series": "Formula E",
+  "season": "2025-26 (Season 12)",
+  "round": 16,
+  "circuit_slug": "excel-london-circuit",
+  "weekend_start": "2026-08-14",
+  "weekend_end": "2026-08-15",
+  "sessions": [
+    {
+      "name": "Free Practice 1",
+      "start_local": "2026-08-14T16:00:00+01:00",
+      "start_utc": "2026-08-14T15:00:00Z",
+      "tz": "Europe/London",
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-hankook-london-e-prix"
+    },
+    {
+      "name": "Free Practice 2",
+      "start_local": "2026-08-15T08:30:00+01:00",
+      "start_utc": "2026-08-15T07:30:00Z",
+      "tz": "Europe/London",
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-hankook-london-e-prix"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-08-15T10:40:00+01:00",
+      "start_utc": "2026-08-15T09:40:00Z",
+      "tz": "Europe/London",
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-hankook-london-e-prix"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-08-15T15:05:00+01:00",
+      "start_utc": "2026-08-15T14:05:00Z",
+      "tz": "Europe/London",
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-hankook-london-e-prix"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Pascal Wehrlein",
+        "team": "Porsche Formula E Team",
+        "time_or_gap": "49:48.354"
+      },
+      {
+        "pos": 2,
+        "driver": "Jake Dennis",
+        "team": "Andretti Formula E",
+        "time_or_gap": "+5.777"
+      },
+      {
+        "pos": 3,
+        "driver": "António Félix Da Costa",
+        "team": "Jaguar TCS Racing",
+        "time_or_gap": "+22.308"
+      }
+    ],
+    "pole": {
+      "driver": "Pascal Wehrlein",
+      "team": "Porsche Formula E Team",
+      "time": "1:07.587",
+      "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=16-london&session=qualifying"
+    },
+    "fastest_lap": {
+      "driver": "Oliver Rowland",
+      "team": "Nissan Formula E Team",
+      "time": "1:08.305",
+      "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=16-london&session=race&q=fastest-lap"
+    },
+    "laps_completed": 39,
+    "laps_source_url": "https://www.fia.com/events/abb-fia-formula-e-world-championship/season-2025-2026/london-e-prix/r1-race-classifications",
+    "classification_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=16-london&session=race",
+    "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=16-london&session=race"
+  },
+  "circuit": {
+    "length_km": null,
+    "laps": 39,
+    "lap_record": null,
+    "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=16-london&session=race"
+  }
+}

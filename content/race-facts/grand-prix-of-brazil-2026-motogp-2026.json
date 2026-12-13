@@ -1,0 +1,115 @@
+{
+  "race_slug": "grand-prix-of-brazil-2026-motogp-2026",
+  "series": "MotoGP",
+  "season": 2026,
+  "round": 2,
+  "circuit_slug": "autodromo-internacional-ayrton-senna",
+  "weekend_start": "2026-03-20",
+  "weekend_end": "2026-03-22",
+  "sessions": [
+    {
+      "name": "Free Practice 1",
+      "start_local": "2026-03-20T12:05:00-03:00",
+      "start_utc": "2026-03-20T15:05:00Z",
+      "tz": "America/Sao_Paulo",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=738a8b22-f744-4c75-847b-a2565dce17de&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Practice",
+      "start_local": "2026-03-20T16:00:00-03:00",
+      "start_utc": "2026-03-20T19:00:00Z",
+      "tz": "America/Sao_Paulo",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=738a8b22-f744-4c75-847b-a2565dce17de&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Free Practice 2",
+      "start_local": "2026-03-21T10:10:00-03:00",
+      "start_utc": "2026-03-21T13:10:00Z",
+      "tz": "America/Sao_Paulo",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=738a8b22-f744-4c75-847b-a2565dce17de&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 1",
+      "start_local": "2026-03-21T10:50:00-03:00",
+      "start_utc": "2026-03-21T13:50:00Z",
+      "tz": "America/Sao_Paulo",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=738a8b22-f744-4c75-847b-a2565dce17de&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 2",
+      "start_local": "2026-03-21T11:15:00-03:00",
+      "start_utc": "2026-03-21T14:15:00Z",
+      "tz": "America/Sao_Paulo",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=738a8b22-f744-4c75-847b-a2565dce17de&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Tissot Sprint",
+      "start_local": "2026-03-21T16:20:00-03:00",
+      "start_utc": "2026-03-21T19:20:00Z",
+      "tz": "America/Sao_Paulo",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=738a8b22-f744-4c75-847b-a2565dce17de&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Warm Up",
+      "start_local": "2026-03-22T10:40:00-03:00",
+      "start_utc": "2026-03-22T13:40:00Z",
+      "tz": "America/Sao_Paulo",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=738a8b22-f744-4c75-847b-a2565dce17de&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Grand Prix race",
+      "start_local": "2026-03-22T15:00:00-03:00",
+      "start_utc": "2026-03-22T18:00:00Z",
+      "tz": "America/Sao_Paulo",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=738a8b22-f744-4c75-847b-a2565dce17de&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Marco Bezzecchi",
+        "team": "Aprilia Racing",
+        "time_or_gap": "30'19.760"
+      },
+      {
+        "pos": 2,
+        "driver": "Jorge Martin",
+        "team": "Aprilia Racing",
+        "time_or_gap": "+3.231"
+      },
+      {
+        "pos": 3,
+        "driver": "Fabio Di Giannantonio",
+        "team": "Pertamina Enduro VR46 Racing Team",
+        "time_or_gap": "+3.780"
+      }
+    ],
+    "pole": {
+      "driver": "Fabio Di Giannantonio",
+      "team": "Pertamina Enduro VR46 Racing Team",
+      "time": "1'17.410",
+      "note": "Pole = Q2 fastest (as printed on the race classification)"
+    },
+    "fastest_lap": {
+      "driver": "Marco Bezzecchi",
+      "team": "Aprilia Racing",
+      "time": "1'18.654",
+      "lap": 11
+    },
+    "classification_url": "https://www.motogp.com/en/gp-results/2026/bra/motogp/rac/classification",
+    "source_url": "https://resources.motogp.com/files/results/2026/BRA/MotoGP/RAC/Classification.pdf"
+  },
+  "circuit": {
+    "length_km": 3.835,
+    "laps": 23,
+    "lap_record": {
+      "time": "1'18.654",
+      "holder": "Marco Bezzecchi",
+      "year": 2026,
+      "definition": "MotoGP race lap record (fastest lap set in a MotoGP race), per official circuit information sheet and race classification — new record set in this race; new track layout in 2026, so records started fresh this year"
+    },
+    "source_url": "https://resources.motogp.com/files/results/2026/BRA/CircuitInformation.pdf"
+  }
+}

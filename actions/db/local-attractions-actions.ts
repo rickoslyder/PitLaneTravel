@@ -1,25 +1,39 @@
 "use server"
 
 import { db } from "@/db/db"
-import { localAttractionsTable } from "@/db/schema"
+import { circuitsTable, localAttractionsTable } from "@/db/schema"
+import {
+  withAttractionDetails,
+  type AttractionDetails
+} from "@/lib/attraction-details"
 import { ActionState } from "@/types"
 import { eq } from "drizzle-orm"
 import { searchNearbyPlaces, getPlaceDetails } from "@/lib/google-places"
 import { AuthError, requireAdmin, requireAuth } from "@/lib/auth"
 
-export async function getLocalAttractionsAction(
-  circuitId: string
-): Promise<ActionState<typeof localAttractionsTable.$inferSelect[]>> {
+export async function getLocalAttractionsAction(circuitId: string): Promise<
+  ActionState<
+    Array<
+      typeof localAttractionsTable.$inferSelect & {
+        details?: AttractionDetails
+      }
+    >
+  >
+> {
   try {
     const attractions = await db
       .select()
       .from(localAttractionsTable)
       .where(eq(localAttractionsTable.circuitId, circuitId))
+    const [circuit] = await db
+      .select({ name: circuitsTable.name })
+      .from(circuitsTable)
+      .where(eq(circuitsTable.id, circuitId))
 
     return {
       isSuccess: true,
       message: "Local attractions retrieved successfully",
-      data: attractions
+      data: withAttractionDetails(circuit?.name, attractions)
     }
   } catch (error) {
     console.error("Error getting local attractions:", error)
@@ -111,7 +125,9 @@ export async function deleteLocalAttractionAction(
 ): Promise<ActionState<void>> {
   try {
     await requireAdmin()
-    await db.delete(localAttractionsTable).where(eq(localAttractionsTable.id, id))
+    await db
+      .delete(localAttractionsTable)
+      .where(eq(localAttractionsTable.id, id))
     return {
       isSuccess: true,
       message: "Local attraction deleted successfully",
@@ -121,4 +137,4 @@ export async function deleteLocalAttractionAction(
     console.error("Error deleting local attraction:", error)
     return { isSuccess: false, message: "Failed to delete local attraction" }
   }
-} 
+}

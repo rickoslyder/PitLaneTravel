@@ -52,6 +52,7 @@ export type SeriesCalendarRace = {
   season: number
   country: string
   status: "in_progress" | "upcoming" | "completed" | "cancelled"
+  weekend_start?: string | null
   weekend_end?: string | null
   cancellation_reason?: string | null
   series?: {

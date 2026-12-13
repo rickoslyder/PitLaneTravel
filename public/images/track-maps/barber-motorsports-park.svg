@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Barber Motorsports Park</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M941.1 534.6L1126.0 352.9L1087.0 152.4L1119.3 98.4L1188.8 88.0L1239.7 133.4L1225.3 314.7L881.3 671.2L874.8 705.0L900.1 729.4L957.9 724.7L1077.8 642.7L1363.6 251.8L1492.0 220.4L1523.8 249.8L1514.4 318.0L1264.9 560.1L1221.1 664.3L750.2 876.3L665.1 988.9L606.3 992.0L427.8 928.8L396.2 846.2L416.5 753.5L494.4 699.7L601.7 793.1L654.2 799.7L941.1 534.6Z" stroke-width="20"/>
+  
+</svg>

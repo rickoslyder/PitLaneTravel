@@ -1,0 +1,77 @@
+{
+  "race_slug": "berlin-e-prix-2026-race-2-formula-e-2026",
+  "series": "Formula E",
+  "season": "2025-26 (Season 12)",
+  "round": 8,
+  "circuit_slug": "tempelhof-airport-street-circuit",
+  "weekend_start": "2026-05-01",
+  "weekend_end": "2026-05-03",
+  "sessions": [
+    {
+      "name": "Free Practice 3",
+      "start_local": "2026-05-03T09:30:00+02:00",
+      "start_utc": "2026-05-03T07:30:00Z",
+      "tz": "Europe/Berlin",
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-05-03T11:40:00+02:00",
+      "start_utc": "2026-05-03T09:40:00Z",
+      "tz": "Europe/Berlin",
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-05-03T16:05:00+02:00",
+      "start_utc": "2026-05-03T14:05:00Z",
+      "tz": "Europe/Berlin",
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Mitch Evans",
+        "team": "Jaguar TCS Racing",
+        "time_or_gap": "39:50.663"
+      },
+      {
+        "pos": 2,
+        "driver": "Oliver Rowland",
+        "team": "Nissan Formula E Team",
+        "time_or_gap": "+0.822"
+      },
+      {
+        "pos": 3,
+        "driver": "Pascal Wehrlein",
+        "team": "Porsche Formula E Team",
+        "time_or_gap": "+1.111"
+      }
+    ],
+    "pole": {
+      "driver": "Pascal Wehrlein",
+      "team": "Porsche Formula E Team",
+      "time": "57.292",
+      "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=8-berlin&session=qualifying"
+    },
+    "fastest_lap": {
+      "driver": "Oliver Rowland",
+      "team": "Nissan Formula E Team",
+      "time": "59.130",
+      "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=8-berlin&session=race&q=fastest-lap"
+    },
+    "laps_completed": 37,
+    "laps_source_url": "https://www.fia.com/events/abb-fia-formula-e-world-championship/season-2025-2026/berlin-e-prix/r2-race-classifications",
+    "classification_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=8-berlin&session=race",
+    "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=8-berlin&session=race"
+  },
+  "circuit": {
+    "length_km": 2.374,
+    "laps": 37,
+    "lap_record": null,
+    "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix"
+  }
+}

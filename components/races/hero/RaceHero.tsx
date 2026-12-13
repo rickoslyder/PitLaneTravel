@@ -7,19 +7,44 @@ import {
   differenceInMinutes,
   differenceInSeconds
 } from "date-fns"
-import { formatRaceCalendarDate } from "@/lib/race-datetime"
+import {
+  formatRaceCalendarDate,
+  formatRaceDateRange
+} from "@/lib/race-datetime"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
+import {
+  RaceHeroFallback,
+  RacePhotoComingSoon
+} from "@/components/races/race-hero-fallback"
+import { RaceTicketStatusChip } from "@/components/races/ticket-status-chip"
+import { CIRCUIT_TYPE_LABELS } from "@/data/indycar-circuit-types"
+import {
+  VENUE_TICKETS_ANCHOR,
+  VENUE_TRAVEL_ANCHOR,
+  type RaceVenueHero
+} from "./race-venue-hero"
+import {
+  RaceVenueHeroCaption,
+  RaceVenueHeroCredits,
+  RaceVenueHeroImages
+} from "./RaceVenueHeroPhoto"
+import "@/styles/race-venue-hero.css"
+import { NightHeroCredit, NightHeroImage } from "@/components/photos/night-hero"
+import type { NightHeroPhoto } from "@/data/circuit-photos"
 import { raceCardImage } from "@/lib/race-series-image"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
-import { CalendarDays, MapPin, Share2, Timer } from "lucide-react"
+import { CalendarDays, Gauge, MapPin, Route, Share2, Timer } from "lucide-react"
 import { cn } from "@/lib/utils"
 import { toast } from "sonner"
 import { seriesDisplayName } from "@/lib/series"
 import { raceHasFinished } from "@/lib/finished-race"
+import { roundWasReplaced } from "@/lib/replaced-rounds"
 import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
+import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { useEffect, useState, useMemo } from "react"
 import type { TicketListingState } from "@/components/races/tickets/ticket-availability"
-import { TICKETS_NOT_LISTED_NOTE } from "@/components/races/tickets/ticket-presentation"
+import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
+import { TicketNote } from "@/components/races/tickets/ticket-note"
 import { HeroTicketCta } from "./HeroTicketCta"
 
 function remainingUntil(target: Date, now: Date) {
@@ -41,12 +66,20 @@ interface RaceHeroProps {
   existingTripId?: string
   onTabChange: (tab: string) => void
   ticketListings?: TicketListingState
+  finishedRaceFollowOn?: FinishedRaceFollowOn | null
+  /** Set on venue race pages: photo-first layout with the guide's own title. */
+  venue?: RaceVenueHero | null
+  /** A night photograph for this race, shown darkened with its full credit. */
+  nightPhoto?: NightHeroPhoto | null
 }
 
 export function RaceHero({
   race,
   onTabChange,
-  ticketListings = "listed"
+  ticketListings = "listed",
+  finishedRaceFollowOn,
+  venue = null,
+  nightPhoto = null
 }: RaceHeroProps) {
   const [timeLeft, setTimeLeft] = useState(() =>
     remainingUntil(new Date(race.date), new Date())
@@ -82,18 +115,20 @@ export function RaceHero({
     return () => clearInterval(timer)
   }, [raceDate])
 
+  // Each pill names both its fill and its text, in both themes, hover
+  // included: the theme's ink is near white in dark mode.
   const getStatusColor = (status: RaceWithDetails["status"]) => {
     switch (status) {
       case "in_progress":
-        return "bg-white text-[#166534] border-[#166534]"
+        return "bg-white hover:bg-white text-[#166534] border-[#166534]"
       case "upcoming":
-        return "bg-white text-foreground border-border"
+        return "bg-white hover:bg-white dark:bg-card dark:hover:bg-card text-foreground border-border"
       case "completed":
-        return "bg-white text-foreground border-border"
+        return "bg-white hover:bg-white dark:bg-card dark:hover:bg-card text-foreground border-border"
       case "cancelled":
-        return "bg-white text-[#991b1b] border-[#991b1b]"
+        return "bg-white hover:bg-white text-[#991b1b] border-[#991b1b]"
       default:
-        return "bg-muted text-muted-foreground"
+        return "bg-muted hover:bg-muted text-muted-foreground"
     }
   }
 
@@ -104,7 +139,7 @@ export function RaceHero({
       case "upcoming":
         return "Upcoming"
       case "completed":
-        return "Completed"
+        return roundWasReplaced(race.slug) ? "Cancelled" : "Completed"
       case "cancelled":
         return "Cancelled"
       default:
@@ -116,7 +151,9 @@ export function RaceHero({
   const finished = raceHasFinished(race, new Date())
   const cardImage = raceCardImage(race)
   const [photoFailed, setPhotoFailed] = useState(false)
+  const night = photoFailed ? null : nightPhoto
   const showPhoto = Boolean(cardImage.src) && !photoFailed
+  const circuitType = cardImage.fallback.circuitType
 
   const handleShare = async () => {
     const shareData = {
@@ -138,42 +175,218 @@ export function RaceHero({
     }
   }
 
-  return (
-    <div className="relative h-[75vh] min-h-[500px] w-full min-w-0 overflow-hidden">
-      {showPhoto ? (
+  const ticketChip = (
+    <RaceTicketStatusChip
+      slug={race.slug}
+      listingState={ticketListings}
+      finished={finished}
+      cancelled={race.status === "cancelled"}
+    />
+  )
+
+  const notListedNote =
+    !finished &&
+    race.status !== "cancelled" &&
+    ticketListings === "empty" &&
+    showTicketsNotListedNote({ hasListings: false, slug: race.slug }) ? (
+      <TicketNote
+        slug={race.slug}
+        seriesSlug={race.series?.slug}
+        season={race.season}
+        className={cn(
+          "max-w-md text-sm leading-6 text-white/80",
+          !venue && "text-center"
+        )}
+      />
+    ) : null
+
+  const shareButton = (
+    <Button
+      type="button"
+      size="lg"
+      variant="outline"
+      onClick={handleShare}
+      className="group relative border-white/40 bg-white/10 px-4 py-2 text-sm font-medium text-white shadow-none backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white/20 hover:text-white sm:p-6 sm:text-base"
+    >
+      <div className="pointer-events-none absolute inset-0 rounded-md bg-gradient-to-r from-white/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+      <Share2 className="mr-2 size-4 sm:size-5" />
+      Share
+    </Button>
+  )
+
+  if (venue) {
+    const photo = photoFailed ? null : venue.photo
+    // The venue page has these as sections, not tabs. Before the page below
+    // has arrived, the tab event still reaches it.
+    const goToSection = (tab: string) => {
+      const anchor =
+        tab === "tickets" ? VENUE_TICKETS_ANCHOR : VENUE_TRAVEL_ANCHOR
+      const section = document.getElementById(anchor)
+      if (section) section.scrollIntoView()
+      else onTabChange(tab)
+    }
+    const chip =
+      "inline-flex min-w-0 items-center gap-1.5 rounded-full border border-white/45 bg-black/55 px-2.5 py-0.5 text-sm font-medium leading-5 text-white"
+
+    return (
+      <div className="w-full min-w-0" data-race-venue-hero="">
+        <div className="race-venue-hero relative flex w-full min-w-0 flex-col justify-end overflow-hidden bg-black sm:rounded-lg">
+          {photo ? (
+            <RaceVenueHeroImages
+              photo={photo}
+              mobilePhoto={venue.mobilePhoto}
+              onError={() => setPhotoFailed(true)}
+            />
+          ) : (
+            <RaceHeroFallback circuitType={venue.circuitType} />
+          )}
+          <div
+            data-race-hero-content=""
+            className="race-venue-hero-copy relative px-4 pb-4 pt-24 text-white md:px-10 md:pb-8"
+          >
+            <p className="text-sm font-semibold uppercase tracking-wide text-white/90">
+              {venue.eyebrow}
+            </p>
+            <h1 className="text-h1 max-w-[22ch] break-words font-bold text-white">
+              {venue.title}
+            </h1>
+            <p className="mt-2 max-w-[60ch] text-lg text-white/90">
+              {venue.lead}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Badge
+                variant="secondary"
+                className={cn(
+                  getStatusColor(race.status),
+                  "border font-medium"
+                )}
+              >
+                {getStatusText(race.status)}
+              </Badge>
+              <span className={chip}>
+                <CalendarDays
+                  aria-hidden="true"
+                  className="size-3.5 shrink-0"
+                />
+                {venue.dateText}
+              </span>
+              <span className={chip}>
+                <MapPin aria-hidden="true" className="size-3.5 shrink-0" />
+                {venue.placeText}
+              </span>
+              {venue.circuitType ? (
+                <span className={chip}>
+                  <Gauge aria-hidden="true" className="size-3.5 shrink-0" />
+                  {CIRCUIT_TYPE_LABELS[venue.circuitType]}
+                </span>
+              ) : null}
+              {ticketChip}
+            </div>
+            <div
+              className="mt-4 flex flex-wrap items-center gap-3"
+              data-race-hero-ctas=""
+            >
+              {finished ? (
+                <FinishedRaceNotice
+                  raceSlug={race.slug}
+                  series={race.series}
+                  followOn={finishedRaceFollowOn}
+                  className="text-white"
+                />
+              ) : (
+                race.status !== "cancelled" && (
+                  <HeroTicketCta
+                    listingState={ticketListings}
+                    raceName={venue.title}
+                    onTabChange={goToSection}
+                  />
+                )
+              )}
+              {shareButton}
+            </div>
+            {notListedNote}
+            {race.status === "upcoming" ? (
+              <p
+                className="mt-3 flex items-center gap-1.5 text-sm tabular-nums text-white/90"
+                suppressHydrationWarning
+              >
+                <Timer aria-hidden="true" className="size-4 shrink-0" />
+                <span suppressHydrationWarning>
+                  {`Race starts in ${timeLeft.days} days, ${timeLeft.hours} hours`}
+                </span>
+              </p>
+            ) : null}
+            {photo ? null : <RacePhotoComingSoon className="mt-3" />}
+          </div>
+          {photo ? (
+            <RaceVenueHeroCredits
+              photo={photo}
+              mobilePhoto={venue.mobilePhoto}
+            />
+          ) : null}
+        </div>
+        {photo ? (
+          <RaceVenueHeroCaption photo={photo} mobilePhoto={venue.mobilePhoto} />
+        ) : null}
+      </div>
+    )
+  }
+
+  const heroArt = showPhoto && !night ? cardImage.hero : undefined
+  const standardHero = (
+    // A minimum height, not a fixed one: the chips and the no-photo line must
+    // never be clipped on a short phone.
+    <div className="relative flex min-h-[max(75vh,500px)] w-full min-w-0 flex-col overflow-hidden">
+      {night ? (
+        <div className="absolute inset-0 bg-black" data-night-hero="">
+          <NightHeroImage photo={night} onError={() => setPhotoFailed(true)} />
+        </div>
+      ) : showPhoto ? (
         <div className="absolute inset-0">
-          <RaceCircuitImage
-            src={cardImage.src}
-            alt={cardImage.alt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-            onLoadError={() => setPhotoFailed(true)}
-          />
+          {heroArt ? (
+            <picture className="contents">
+              <source media="(max-width: 767px)" srcSet={heroArt.mobile} />
+              {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP crops */}
+              <img
+                src={cardImage.src!}
+                srcSet={`${cardImage.src} 1600w, ${heroArt.wide} 1800w`}
+                sizes="100vw"
+                alt={cardImage.alt}
+                fetchPriority="high"
+                onError={() => setPhotoFailed(true)}
+                className="absolute inset-0 size-full object-cover"
+              />
+            </picture>
+          ) : (
+            <RaceCircuitImage
+              src={cardImage.src}
+              alt={cardImage.alt}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover"
+              onLoadError={() => setPhotoFailed(true)}
+            />
+          )}
           <div className="from-background/90 via-background/25 absolute inset-0 bg-gradient-to-t to-transparent" />
           <div className="absolute inset-0 bg-black/30" />
         </div>
       ) : (
-        <div className="absolute inset-0" data-race-hero-fallback="">
-          <img
-            src="/assets/placeholder.jpg"
-            alt=""
-            className="size-full object-cover"
-            decoding="async"
-          />
-          <div
-            className="absolute inset-0 bg-black/70"
-            data-race-hero-scrim=""
-          />
-        </div>
+        <RaceHeroFallback circuitType={circuitType} />
       )}
 
       <div className="absolute inset-0 -z-10 size-full bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)]">
         <div className="bg-primary absolute inset-x-0 top-0 -z-10 m-auto size-[310px] rounded-full opacity-20 blur-[100px]" />
       </div>
 
-      <div className="container relative flex h-full min-w-0 max-w-full flex-col items-center justify-start gap-3 p-4 sm:justify-center sm:gap-6 sm:px-6 sm:pb-28 sm:pt-0 lg:px-8">
+      <div
+        data-race-hero-content=""
+        className={cn(
+          "container relative flex min-w-0 max-w-full flex-1 flex-col items-center justify-start gap-3 p-4 sm:justify-center sm:gap-6 sm:px-6 sm:pb-28 sm:pt-0 lg:px-8",
+          // Room for the full credit line under the buttons on a phone.
+          night && "pb-12"
+        )}
+      >
         <div className="mx-auto flex w-full max-w-4xl flex-col text-center">
           <div className="flex flex-wrap items-center justify-center gap-2">
             <Badge
@@ -204,6 +417,19 @@ export function RaceHero({
             {race.name}
           </h1>
 
+          <div
+            className="mt-2 flex flex-wrap items-center justify-center gap-2 empty:hidden sm:mt-4"
+            data-race-hero-chips=""
+          >
+            {circuitType ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/45 bg-black/55 px-2.5 py-0.5 text-sm font-semibold leading-5 text-white">
+                <Route aria-hidden="true" className="size-3.5 shrink-0" />
+                {CIRCUIT_TYPE_LABELS[circuitType]}
+              </span>
+            ) : null}
+            {ticketChip}
+          </div>
+
           <div className="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-white/90 sm:mt-6 sm:gap-4 sm:text-base">
             <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-3 py-1 backdrop-blur-md transition-all duration-300 hover:bg-white/10 sm:px-4 sm:py-1.5">
               <MapPin className="size-3 sm:size-4" />
@@ -215,14 +441,11 @@ export function RaceHero({
               <CalendarDays className="size-3 sm:size-4" />
               <span>
                 {weekendStart && weekendEnd
-                  ? `${formatRaceCalendarDate(
+                  ? formatRaceDateRange(
                       weekendStart,
-                      {
-                        month: "short",
-                        day: "numeric"
-                      },
+                      weekendEnd,
                       race.circuit?.timezone_id
-                    )} - ${formatRaceCalendarDate(weekendEnd, undefined, race.circuit?.timezone_id)}`
+                    )
                   : formatRaceCalendarDate(
                       raceDate,
                       undefined,
@@ -261,7 +484,9 @@ export function RaceHero({
             <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4">
               {finished ? (
                 <FinishedRaceNotice
+                  raceSlug={race.slug}
                   series={race.series}
+                  followOn={finishedRaceFollowOn}
                   className="text-white"
                 />
               ) : (
@@ -273,33 +498,41 @@ export function RaceHero({
                   />
                 )
               )}
-              <Button
-                type="button"
-                size="lg"
-                variant="outline"
-                onClick={handleShare}
-                className="group relative border-white/40 bg-white/10 px-4 py-2 text-sm font-medium text-white shadow-none backdrop-blur-md transition-all duration-300 hover:scale-105 hover:bg-white/20 hover:text-white sm:p-6 sm:text-base"
-              >
-                <div className="pointer-events-none absolute inset-0 rounded-md bg-gradient-to-r from-white/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <Share2 className="mr-2 size-4 sm:size-5" />
-                Share
-              </Button>
+              {shareButton}
             </div>
-            {!finished &&
-            race.status !== "cancelled" &&
-            ticketListings === "empty" ? (
-              <p className="max-w-md text-center text-sm leading-6 text-white/80">
-                {TICKETS_NOT_LISTED_NOTE}
-              </p>
-            ) : null}
+            {notListedNote}
+            {showPhoto || night ? null : (
+              <RacePhotoComingSoon className="mt-1" />
+            )}
           </div>
         </div>
       </div>
-      {showPhoto && cardImage.credit ? (
-        <div className="absolute inset-x-0 bottom-0 z-20">
+      {night ? (
+        <div
+          data-race-hero-credit=""
+          className="absolute bottom-0 right-0 z-20"
+        >
+          <NightHeroCredit photo={night} />
+        </div>
+      ) : showPhoto && cardImage.credit ? (
+        <div
+          data-race-photo-credit-anchor=""
+          data-race-hero-credit=""
+          className="absolute inset-x-0 bottom-0 z-20"
+        >
           <RacePhotoCredit credit={cardImage.credit} />
         </div>
       ) : null}
+    </div>
+  )
+
+  if (!heroArt) return standardHero
+  return (
+    <div className="w-full min-w-0">
+      {standardHero}
+      <p className="attribution px-4 pt-1 sm:px-0" data-race-hero-caption="">
+        {heroArt.caption}
+      </p>
     </div>
   )
 }

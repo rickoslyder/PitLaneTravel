@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Streets of St. Petersburg</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1130.2 617.0L1221.6 629.0L1372.2 557.7L1403.9 580.7L1387.2 637.2L723.0 992.0L685.6 974.6L665.3 860.0L581.4 803.9L519.2 720.4L516.1 325.7L532.3 306.4L596.5 294.9L617.3 266.7L617.0 233.0L580.8 179.9L589.4 89.0L672.0 88.0L701.2 106.5L694.3 427.0L868.5 689.1L1130.2 617.0Z" stroke-width="20"/>
+  
+</svg>

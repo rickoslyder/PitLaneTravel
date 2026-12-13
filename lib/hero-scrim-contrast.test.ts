@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
+import { finishedRaceSentence } from "@/lib/replaced-rounds"
 
 function channel(hex: string): [number, number, number] {
   const value = hex.replace("#", "")
@@ -50,8 +51,9 @@ describe("race hero fallback contrast", () => {
   it("keeps white hero text at or above 4.5:1 on the dark scrim", () => {
     const worstBackground = scrimmed(0.7, "#ffffff")
     const tileBackground = scrimmed(0.7, "#14161a")
+    const copperTile = scrimmed(0.3, "#6f4522")
 
-    for (const background of [worstBackground, tileBackground]) {
+    for (const background of [worstBackground, tileBackground, copperTile]) {
       expect(contrast("#ffffff", background)).toBeGreaterThanOrEqual(4.5)
       expect(
         contrast(over("#ffffff", 0.9, background), background)
@@ -62,10 +64,14 @@ describe("race hero fallback contrast", () => {
     }
   })
 
-  it("uses the illustrated track tile and a black/70 scrim when the hero has no photo", () => {
+  it("uses the designed copper tile with a circuit glyph when the hero has no photo", () => {
     const root = process.cwd()
     const hero = readFileSync(
       path.join(root, "components/races/hero/RaceHero.tsx"),
+      "utf8"
+    )
+    const fallback = readFileSync(
+      path.join(root, "components/races/race-hero-fallback.tsx"),
       "utf8"
     )
     const notice = readFileSync(
@@ -82,20 +88,30 @@ describe("race hero fallback contrast", () => {
       "utf8"
     )
 
-    expect(hero).toContain('src="/assets/placeholder.jpg"')
-    expect(hero).toContain("bg-black/70")
-    expect(hero).toContain("data-race-hero-scrim")
+    expect(hero).not.toContain("placeholder.jpg")
+    expect(hero).toContain("<RaceHeroFallback")
+    expect(hero).toContain("<RacePhotoComingSoon")
+    expect(fallback).toContain("from-copper-800 to-copper-900")
+    expect(fallback).toContain("<CircuitTypeGlyph")
+    expect(fallback).toContain("bg-black/30")
+    expect(fallback).toContain("data-race-hero-fallback")
+    expect(fallback).toContain("data-race-hero-scrim")
+    expect(fallback).toContain("Race photo coming soon.")
     expect(hero).toContain(
       "const showPhoto = Boolean(cardImage.src) && !photoFailed"
     )
     expect(hero).toContain("onLoadError={() => setPhotoFailed(true)}")
     expect(hero).not.toContain("fallback={cardImage.fallback}")
     expect(hero).toContain("raceHasFinished")
-    expect(notice).toContain("This race has finished.")
-    expect(notice).toContain("See upcoming {seriesName} races.")
-    expect(page).toContain("index: false")
-    expect(page).toContain("follow: true")
-    expect(sitemap).toContain("isSitemapIndexableRace")
-    expect(sitemapRoutes).toContain("raceHasFinished")
+    expect(notice).toContain("finishedRaceSentence(raceSlug)")
+    expect(finishedRaceSentence("a-race")).toBe("This race has finished.")
+    expect(notice).toContain("See the next edition, the ${next.name}")
+    expect(notice).toContain("circuitGuideLinkLabel(hub.name)")
+    expect(notice).toContain(
+      "See upcoming ${finishedSeriesLabel(series) || calendar.name} races"
+    )
+    expect(page).not.toContain("index: false")
+    expect(sitemap).toContain("sitemapRaceDetailEntries")
+    expect(sitemapRoutes).not.toContain("raceHasFinished")
   })
 })

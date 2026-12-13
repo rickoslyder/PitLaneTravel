@@ -35,7 +35,7 @@ Bounds (also printed in the JSON `bounds` object):
 
 | Bound | Value |
 |---|---|
-| Sitemap routes | 1–250 unique same-origin https URLs |
+| Sitemap routes | 1–1000 unique same-origin https URLs |
 | Probe concurrency | 4 |
 | Per-route timeout | 10_000 ms |
 | Sitemap timeout | 15_000 ms |

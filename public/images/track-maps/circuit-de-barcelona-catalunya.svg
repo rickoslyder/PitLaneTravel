@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Circuit de Barcelona-Catalunya</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1254.7 133.7L1323.4 185.3L1328.1 248.6L891.2 940.3L859.3 956.0L793.0 934.0L696.1 992.0L633.0 981.9L594.1 933.7L591.9 852.7L611.5 802.2L719.7 636.6L743.0 628.7L772.4 639.6L793.1 668.4L796.6 699.1L779.3 748.3L708.0 860.5L720.4 895.2L741.2 896.8L875.0 831.5L949.4 731.2L948.9 702.9L895.5 655.0L837.5 518.9L836.4 483.2L851.2 454.5L1222.5 253.2L1213.8 221.6L1169.8 205.2L1132.1 212.3L1085.0 245.5L1052.9 247.1L1024.1 216.8L1030.3 178.8L1152.0 88.0L1191.7 93.1L1254.7 133.7Z" stroke-width="20"/>
+  <path class="trace" d="M1202.4 511.2 L1144.9 474.9" stroke-width="28"/>
+</svg>

@@ -10,9 +10,18 @@ import {
   circuitPhotoSrc,
   circuitPhotoSrcSet,
   findCircuitPhoto,
+  nightHeroPhoto,
+  type NightHeroPhoto,
   type CircuitPhotoSlot
 } from "@/data/circuit-photos"
+import { withGrandstandOverrides } from "@/content/grandstand-card-overrides"
 import { grandstandAnchorId } from "@/data/circuit-seating-maps/match"
+import { seatViewForStand, type SeatView } from "@/data/seat-views"
+import { circuitHubExtras } from "@/data/circuit-hub-extras"
+import {
+  INDYCAR_VENUE_PHOTOS,
+  type IndyCarPhotoImage
+} from "@/data/indycar-venue-photos"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
 import type {
   SelectCircuit,
@@ -36,6 +45,7 @@ import {
 } from "@/lib/circuit-hubs"
 import { racePagePath } from "@/lib/circuit-race-links"
 import { raceHasFinished } from "@/lib/finished-race"
+import { roundWasReplaced } from "@/lib/replaced-rounds"
 import {
   formatBestFor,
   formatCoverSun,
@@ -43,12 +53,27 @@ import {
   formatViewRating,
   grandstandComparedPhrase
 } from "@/lib/grandstand-copy"
+import { roofStatus } from "@/lib/grandstand-flags"
 import { formatRaceCalendarDate } from "@/lib/race-datetime"
 import { guideSlugForRace } from "@/lib/race-guide-links"
 import { raceDatesLabel, ticketKeyFact } from "@/lib/race-key-facts"
-import { resolveRaceImage, type RaceImageCredit } from "@/lib/race-series-image"
+import {
+  raceCardPhotoCredit,
+  resolveRaceImage,
+  type RaceImageCredit
+} from "@/lib/race-series-image"
 import { slugify } from "@/lib/series"
+import {
+  applyStoredAirports,
+  capitalizePhrase,
+  getCircuitTravelContent,
+  getCircuitTravelSection,
+  type CircuitTravelContent,
+  type StoredAirportInput
+} from "@/lib/circuit-travel-content"
 import { canonicalUrl } from "@/lib/site-metadata"
+import { withCheckedWeekend } from "@/lib/race-page-overrides"
+import { houseCreditHtml } from "@/lib/circuit-photo-credit"
 import {
   normalizeTransportList,
   type NormalizedTransportInfo,
@@ -64,6 +89,7 @@ export type CircuitHubSectionId =
   | "seating"
   | "getting-there"
   | "getting-around"
+  | "where-to-stay"
   | "fan-tips"
   | "know-before-you-go"
   | "faq"
@@ -88,12 +114,27 @@ export const CIRCUIT_HUB_SECTION_LABELS: Record<CircuitHubSectionId, string> = {
   tickets: "Tickets",
   seating: "Where to sit",
   "getting-there": "Getting there",
-  "getting-around": "Getting around",
+  "getting-around": "Getting around on race weekend",
+  "where-to-stay": "Where to stay",
   "fan-tips": "Formula 1 fan tips",
   "know-before-you-go": "Know before you go",
   faq: "FAQ",
   sources: "Sources"
 }
+
+/** DOM id for a section heading. The heading keeps #getting-around; #getting-around-on-race-weekend is an alias. */
+export function circuitHubSectionHeadingId(id: CircuitHubSectionId): string {
+  return id === "getting-around" ? "getting-around-on-race-weekend" : id
+}
+
+export const CIRCUIT_HUB_TRAVEL_SECTION_IDS = [
+  "getting-there",
+  "getting-around",
+  "where-to-stay"
+] as const
+
+export type CircuitHubTravelSectionId =
+  (typeof CIRCUIT_HUB_TRAVEL_SECTION_IDS)[number]
 
 export const CIRCUIT_HUB_SUBSECTION_LABELS: Record<
   CircuitHubSubsectionId,
@@ -157,7 +198,7 @@ export interface CircuitHubRace {
   dates: string
   href: string
   sprint: boolean
-  state: "upcoming" | "live" | "finished"
+  state: "upcoming" | "live" | "finished" | "cancelled"
 }
 
 export interface CircuitHubLink {
@@ -191,6 +232,9 @@ export interface CircuitHubStand {
   priceBand: string | null
   bestFor: string | null
   photo: CircuitHubPhoto | null
+  /** A correction or seating statement from the checked card override. */
+  note: string | null
+  seatView: SeatView | null
 }
 
 export interface CircuitHubAirport {
@@ -236,6 +280,8 @@ export interface CircuitHubSection {
 
 /** A licensed photograph. `creditHtml` is shown wherever the photograph is. */
 export interface CircuitHubPhoto {
+  /** Set for a night photograph, which the hero shows behind the title. */
+  night?: NightHeroPhoto
   src: string
   srcSet: string
   width: number
@@ -247,10 +293,23 @@ export interface CircuitHubPhoto {
   creditHtml: string
   licence: string
   licenceUrl: string
+  caption?: string
 }
 
 export type CircuitHubHeroImage =
-  | ({ kind: "licensed" } & CircuitHubPhoto)
+  | ({
+      kind: "licensed"
+      /** An upright crop of the same photograph for phones. */
+      mobile?: { src: string; width: number; height: number }
+    } & CircuitHubPhoto)
+  | {
+      kind: "indycar"
+      src: string
+      alt: string
+      photo: IndyCarPhotoImage
+      /** A 4:5 crop of the same photograph for phones. */
+      mobileSrc: string | null
+    }
   | { kind: "stored"; src: string; alt: string; credit: RaceImageCredit }
 
 export interface CircuitHub {
@@ -269,6 +328,8 @@ export interface CircuitHub {
   }
   keyFacts: CircuitHubFact[]
   overviewPhoto: CircuitHubPhoto | null
+  /** A narrow-viewport replacement for the overview, when the file needs one. */
+  overviewPhotoMobile: CircuitHubPhoto | null
   gettingTherePhoto: CircuitHubPhoto | null
   upcomingRaces: CircuitHubRace[]
   finishedRaces: CircuitHubRace[]
@@ -295,6 +356,13 @@ export interface CircuitHub {
   photoCredits: CircuitHubPhoto[]
   sections: CircuitHubSection[]
   geo: { latitude: number; longitude: number } | null
+  /** Structured travel copy, when a published content file exists. */
+  travel: CircuitTravelContent | null
+  /**
+   * Subsection ids from the stored layout that travel copy still has to
+   * keep as alias anchors, plus airports when the travel card is shown.
+   */
+  anchorAliases: readonly CircuitHubSubsectionId[]
 }
 
 const PUBLIC_MODES = new Set([
@@ -395,7 +463,9 @@ function toHubRace(
     href,
     sprint: race.is_sprint_weekend,
     state: finished
-      ? "finished"
+      ? roundWasReplaced(race.slug)
+        ? "cancelled"
+        : "finished"
       : race.status === "in_progress"
         ? "live"
         : "upcoming"
@@ -428,24 +498,27 @@ function hubPhoto(
   if (!photo || !licenceUrl || !sourcePageUrl) return null
   const size =
     photo.sizes.find(entry => entry.width === preferredWidth) ?? photo.sizes[0]
+  const night = nightHeroPhoto(photo)
   return {
+    ...(night ? { night } : {}),
     src: circuitPhotoSrc(photo, size.width),
     srcSet: circuitPhotoSrcSet(photo),
     width: size.width,
     height: size.height,
-    alt,
+    alt: photo.alt?.trim() || alt,
     author: photo.author,
     sourcePageUrl,
     credit: photo.credit,
-    creditHtml: photo.creditHtml,
+    creditHtml: houseCreditHtml(photo.creditHtml),
     licence: photo.licence,
-    licenceUrl
+    licenceUrl,
+    ...(photo.caption ? { caption: photo.caption } : {})
   }
 }
 
 /**
- * The licensed hero photograph when one is on file. Otherwise a credited
- * stored photograph: where Formula 1 races, only its own photographs are used;
+ * The licensed hero photograph when one is on file, then the venue's IndyCar
+ * hero. Otherwise a credited stored photograph: where Formula 1 races, only its own photographs are used;
  * elsewhere, only one filed against a race held here.
  */
 function heroImage(
@@ -455,7 +528,33 @@ function heroImage(
   formulaOne: boolean
 ): CircuitHubHeroImage | null {
   const licensed = hubPhoto(slug, "photo-hero", circuit.name, 1200)
-  if (licensed) return { kind: "licensed", ...licensed }
+  if (licensed) {
+    // A night photograph carries its own phone crop.
+    const crop = licensed.night
+      ? undefined
+      : findCircuitPhoto(slug, "photo-hero")?.mobile
+    const mobile = crop
+      ? {
+          src: `/images/circuits/${slug}/${crop.file}`,
+          width: crop.width,
+          height: crop.height
+        }
+      : undefined
+    return { kind: "licensed", ...licensed, ...(mobile ? { mobile } : {}) }
+  }
+  const venuePhotos = INDYCAR_VENUE_PHOTOS[slug]
+  const hero = venuePhotos?.hero
+  if (hero) {
+    const mobile = venuePhotos["hero-mobile"]
+    return {
+      kind: "indycar",
+      src: hero.src,
+      alt: hero.alt,
+      photo: hero,
+      // Only a crop of this photograph, so its caption and credit still apply.
+      mobileSrc: mobile?.commonsUrl === hero.commonsUrl ? mobile.src : null
+    }
+  }
   for (const race of races) {
     if (formulaOne && !isFormulaOne(race)) continue
     const src = resolveRaceImage({
@@ -465,26 +564,22 @@ function heroImage(
     })
     // A photograph is shown only when its credit is on record.
     const photo = RACE_CARD_PHOTOS.find(
-      entry => entry.src === src && !entry.anyVenue
+      entry =>
+        (entry.src === src || entry.circuitImageUrl === src) && !entry.anyVenue
     )
     if (!photo) continue
     return {
       kind: "stored",
       src: photo.src,
       alt: photo.alt,
-      credit: {
-        author: photo.author,
-        licence: photo.licence,
-        licenceUrl: photo.licenceUrl,
-        commonsUrl: photo.commonsUrl
-      }
+      credit: raceCardPhotoCredit(photo)
     }
   }
   return null
 }
 
 function buildAirports(
-  circuit: SelectCircuit,
+  circuit: Pick<SelectCircuit, "id" | "name">,
   locations: readonly SelectCircuitLocation[]
 ): CircuitHubAirport[] {
   const rows = airportsForCircuit({
@@ -506,7 +601,10 @@ function buildAirports(
     return {
       key: row.id,
       name: code ? `${row.name} (${code})` : row.name,
-      distance: displayDistanceKm(row.distanceFromCircuit),
+      distance: displayDistanceKm(row.distanceFromCircuit, {
+        id: row.id,
+        airportCode: code
+      }),
       transferTime: displayAirportTransferTime(circuit.name, row),
       transferMode: clean(meta?.transferMode),
       sourceUrl: httpsOnly(meta?.sourceUrl)
@@ -565,11 +663,200 @@ function withoutCitations(slot: FanTipSlot): FanTipSlot {
   }
 }
 
-function airportSummary(airport: CircuitHubAirport): string | null {
-  const parts = [airport.transferTime, airport.transferMode]
-    .filter((part): part is string => part !== null)
-    .map(sentence)
-  return parts.length > 0 ? `From ${airport.name}: ${parts.join(" ")}` : null
+/** Kilometres from a display distance such as "about 95 km" or "14 km away". */
+function distanceKilometres(distance: string | null): number | null {
+  if (!distance) return null
+  const match = /(\d+(?:\.\d+)?)\s*km\b/i.exec(distance)
+  if (!match) return null
+  const value = Number(match[1])
+  return Number.isFinite(value) && value > 0 ? value : null
+}
+
+/**
+ * Airport named in the key facts. List order is the display order, which
+ * published copy may not sort by distance. The shortest known distance is
+ * named "Nearest airport". If no distance is known, the first listed row
+ * is labelled "Airport".
+ */
+function airportDistancePhrase(distance: string): string {
+  if (/from the circuit\b/i.test(distance)) return distance
+  if (/\bminutes?\b|\baccording to\b/i.test(distance)) return distance
+  return `${distance} from the circuit`
+}
+
+function nearestListedAirport(airports: readonly CircuitHubAirport[]): {
+  airport: CircuitHubAirport
+  known: boolean
+} | null {
+  const first = airports[0]
+  if (!first) return null
+  if (airports.length === 1) return { airport: first, known: true }
+  const lengths = airports.map(airport => distanceKilometres(airport.distance))
+  const measured = lengths.flatMap((length, index) =>
+    length == null ? [] : [index]
+  )
+  if (measured.length === 0) return { airport: first, known: false }
+  let best = measured[0]!
+  for (const index of measured) {
+    if (lengths[index]! < lengths[best]!) best = index
+  }
+  // When the first listed airport has no kilometre figure, don't call
+  // another row the nearest: an unmeasured airport may be closer.
+  if (measured.length < airports.length && lengths[0] == null) {
+    return { airport: first, known: false }
+  }
+  return { airport: airports[best]!, known: true }
+}
+
+/**
+ * Subsection ids from the stored layout. The travel layout renders the
+ * parent section instead, so a FAQ link uses that when the subsection is absent.
+ */
+const FAQ_SECTION_FALLBACK: Partial<
+  Record<CircuitHubSectionId | CircuitHubSubsectionId, CircuitHubSectionId>
+> = {
+  airports: "getting-there",
+  transfers: "getting-there",
+  "long-distance": "getting-there",
+  shuttles: "getting-around",
+  "public-transport": "getting-around",
+  parking: "getting-around",
+  "taxis-rideshare": "getting-around",
+  walking: "getting-around",
+  leaving: "getting-around",
+  "what-to-bring": "know-before-you-go"
+}
+
+function faqSectionId(
+  preferred: CircuitHubSectionId | CircuitHubSubsectionId,
+  anchors: ReadonlySet<string>
+): CircuitHubSectionId | CircuitHubSubsectionId {
+  if (anchors.has(preferred)) return preferred
+  const fallback = FAQ_SECTION_FALLBACK[preferred]
+  if (fallback && anchors.has(fallback)) return fallback
+  return preferred
+}
+
+/** Ids the hub page actually renders, so FAQ links are not dead. */
+function renderedAnchorIds(input: {
+  travel: CircuitTravelContent | null
+  airports: readonly CircuitHubAirport[]
+  longDistance: readonly CircuitHubTransportItem[]
+  transportGroups: readonly CircuitHubTransportGroup[]
+  otherTransport: readonly CircuitHubTransportItem[]
+  leaving: FanTipSlot | null
+  whatToBring: FanTipSlot | null
+  hasKeyFacts: boolean
+  hasRaces: boolean
+  hasTickets: boolean
+  hasSeating: boolean
+  hasFanTips: boolean
+  anchorAliases?: readonly CircuitHubSubsectionId[]
+}): Set<string> {
+  const ids = new Set<string>()
+  if (input.hasKeyFacts) ids.add("key-facts")
+  if (input.hasRaces) ids.add("races")
+  if (input.hasTickets) ids.add("tickets")
+  if (input.hasSeating) {
+    ids.add("seating")
+    ids.add("grandstands")
+  }
+  if (input.hasFanTips) ids.add("fan-tips")
+  if (input.whatToBring) {
+    ids.add("know-before-you-go")
+    ids.add("what-to-bring")
+  }
+
+  if (input.travel) {
+    for (const section of input.travel.sections) {
+      const id =
+        section.id === "getting-around-on-race-weekend"
+          ? "getting-around"
+          : section.id
+      ids.add(id)
+      if (id === "getting-around") ids.add("getting-around-on-race-weekend")
+    }
+    if (input.airports.length > 0) ids.add("airports")
+    for (const id of input.anchorAliases ?? []) ids.add(id)
+    if (input.leaving) ids.add("leaving")
+    return ids
+  }
+
+  const hasGettingThere = input.airports.length + input.longDistance.length > 0
+  const hasGettingAround =
+    input.transportGroups.length + input.otherTransport.length > 0 ||
+    input.leaving !== null
+  if (hasGettingThere) {
+    ids.add("getting-there")
+    if (input.airports.length > 0) ids.add("airports")
+    if (
+      input.airports.some(
+        airport => airport.transferTime || airport.transferMode
+      )
+    ) {
+      ids.add("transfers")
+    }
+    if (input.longDistance.length > 0) ids.add("long-distance")
+  }
+  if (hasGettingAround) {
+    ids.add("getting-around")
+    ids.add("getting-around-on-race-weekend")
+    for (const group of input.transportGroups) ids.add(group.id)
+    if (input.leaving) ids.add("leaving")
+  }
+  return ids
+}
+
+/**
+ * Short public label for an official source URL: its host, as in
+ * gplb.com or silverstone.co.uk. The full URL stays in Sources.
+ */
+function officialSourceLabel(url: string): string {
+  return /^https:\/\/(?:www\.)?([^/?#]+)/i.exec(url)?.[1] ?? url
+}
+
+/**
+ * The transfer note as a sentence. Notes written to follow the airport
+ * card's distance figure repeat it, so that lead-in is dropped.
+ */
+function airportTransferSentence(mode: string | null): string | null {
+  const trimmed = clean(mode)
+  if (!trimmed) return null
+  const withoutDistanceLead = trimmed
+    .replace(
+      /^\(\s*\d+(?:\.\d+)?\s*(?:km|mi|mile|miles)\s*\)\s*from the circuit\.\s*/i,
+      ""
+    )
+    .replace(/^away[.,]\s*/i, "")
+    .trim()
+  const text = withoutDistanceLead || trimmed
+  return capitalizePhrase(sentence(text))
+}
+
+/**
+ * The car-free answer when the hub has no public-transport or shuttle
+ * note of its own: the transfer row for the first airport with a rail,
+ * metro, tram, bus or ferry link, its journey time and an official
+ * source.
+ */
+function airportTransferAnswer(
+  airport: CircuitHubAirport,
+  fallbackSourceUrl: string | null
+): string {
+  const note = airportTransferSentence(airport.transferMode)
+  const time = clean(airport.transferTime)
+  const sourceUrl = httpsOnly(airport.sourceUrl ?? fallbackSourceUrl)
+  return [
+    note ? `${airport.name} to the circuit: ${note}` : airport.name,
+    time
+      ? `Journey time: ${sentence(
+          `${time.charAt(0).toLocaleLowerCase()}${time.slice(1)}`
+        )}`
+      : null,
+    sourceUrl ? `Source: ${officialSourceLabel(sourceUrl)}.` : null
+  ]
+    .filter(part => part !== null)
+    .join(" ")
 }
 
 function buildFaqs(input: {
@@ -579,6 +866,11 @@ function buildFaqs(input: {
   tickets: CircuitHubTicket[]
   leaving: FanTipSlot | null
   whatToBring: FanTipSlot | null
+  anchors: ReadonlySet<string>
+  /** Official source for the airport-transfer answer when the hub has one. */
+  transferSourceUrl: string | null
+  /** The event the transfer notes are about, when the hub says so. */
+  scopeLabel?: string | null
 }): CircuitHubFaq[] {
   const faqs: CircuitHubFaq[] = []
   const group = (id: CircuitHubSubsectionId) =>
@@ -597,15 +889,21 @@ function buildFaqs(input: {
     faqs.push({
       question: CIRCUIT_HUB_FAQ_QUESTIONS.carFree,
       answer: carFree.map(describe).join(" "),
-      sectionId: group("public-transport").length
-        ? "public-transport"
-        : "shuttles"
+      sectionId: faqSectionId(
+        group("public-transport").length ? "public-transport" : "shuttles",
+        input.anchors
+      )
     })
   } else if (railAirport) {
     faqs.push({
       question: CIRCUIT_HUB_FAQ_QUESTIONS.carFree,
-      answer: airportSummary(railAirport)!,
-      sectionId: "transfers"
+      answer: [
+        input.scopeLabel ? sentence(input.scopeLabel) : null,
+        airportTransferAnswer(railAirport, input.transferSourceUrl)
+      ]
+        .filter(Boolean)
+        .join(" "),
+      sectionId: faqSectionId("transfers", input.anchors)
     })
   }
 
@@ -616,7 +914,7 @@ function buildFaqs(input: {
     faqs.push({
       question: CIRCUIT_HUB_FAQ_QUESTIONS.leaving,
       answer: `Formula 1 fan reports, not an official estimate. ${exitReport}`,
-      sectionId: "leaving"
+      sectionId: faqSectionId("leaving", input.anchors)
     })
   }
 
@@ -633,7 +931,7 @@ function buildFaqs(input: {
     faqs.push({
       question: CIRCUIT_HUB_FAQ_QUESTIONS.tickets,
       answer: `${statuses.join(" ")} ${brand.name} does not sell tickets.`,
-      sectionId: "tickets"
+      sectionId: faqSectionId("tickets", input.anchors)
     })
   }
 
@@ -642,7 +940,10 @@ function buildFaqs(input: {
   )
   const water = input.whatToBring?.bullets.find(bullet => /water/i.test(bullet))
   if (input.whatToBring && bag && water) {
-    const edition = input.whatToBring.edition?.replace(/^\(|\)$/g, "")
+    const source = input.whatToBring.source
+    const edition = source
+      ? [source.label, source.detail].filter(Boolean).join(". ")
+      : null
     faqs.push({
       question: CIRCUIT_HUB_FAQ_QUESTIONS.bag,
       answer: [
@@ -652,7 +953,7 @@ function buildFaqs(input: {
       ]
         .filter(Boolean)
         .join(" "),
-      sectionId: "what-to-bring"
+      sectionId: faqSectionId("what-to-bring", input.anchors)
     })
   }
 
@@ -665,7 +966,7 @@ function buildFaqs(input: {
     faqs.push({
       question: CIRCUIT_HUB_FAQ_QUESTIONS.parking,
       answer: describe(parking),
-      sectionId: "parking"
+      sectionId: faqSectionId("parking", input.anchors)
     })
   }
 
@@ -676,7 +977,7 @@ function buildFaqs(input: {
     faqs.push({
       question: CIRCUIT_HUB_FAQ_QUESTIONS.taxi,
       answer: describe(taxi),
-      sectionId: "taxis-rideshare"
+      sectionId: faqSectionId("taxis-rideshare", input.anchors)
     })
   }
 
@@ -689,6 +990,7 @@ function buildSources(input: {
   fanTips: FanTipsBox | null
   websiteUrl: string | null
   name: string
+  officialSources?: readonly string[]
 }): CircuitHubSource[] {
   const sources: CircuitHubSource[] = []
   const add = (
@@ -715,13 +1017,115 @@ function buildSources(input: {
     add(source.label, source.href)
   }
   add(`${input.name} website`, input.websiteUrl)
+  for (const href of input.officialSources ?? []) {
+    add("Official source", href)
+  }
   return sources
+}
+
+/** Inputs needed to tell whether a hub has a Getting there section. */
+export type CircuitHubTravelInput = {
+  circuit: Pick<SelectCircuit, "id" | "name">
+  locations: readonly SelectCircuitLocation[]
+  transport: readonly TransportInfoRow[]
+  series?: readonly { slug: string }[]
+}
+
+/**
+ * True when the hub would render Getting there: at least one airport
+ * (from stored locations or the curated airport list) or one usable
+ * long-distance transport note. The same rule drives the on-page section.
+ */
+function storedGettingThere(input: CircuitHubTravelInput): boolean {
+  const formulaOne = (input.series ?? []).some(
+    entry => entry.slug === FORMULA_ONE_SLUG
+  )
+  if (buildAirports(input.circuit, input.locations).length > 0) return true
+  for (const row of normalizeTransportList([...input.transport])) {
+    if (isLongDistance(row) && toTransportItem(row, formulaOne)) return true
+  }
+  return false
+}
+
+function storedGettingAround(input: CircuitHubTravelInput): boolean {
+  const formulaOne = (input.series ?? []).some(
+    entry => entry.slug === FORMULA_ONE_SLUG
+  )
+  for (const row of normalizeTransportList([...input.transport])) {
+    if (isLongDistance(row)) continue
+    if (toTransportItem(row, formulaOne)) return true
+  }
+  return false
+}
+
+/**
+ * True when the hub would render Getting there: published travel content,
+ * at least one airport (stored or curated), or a usable long-distance note.
+ * The same rule drives the on-page section, indexes and the sitemap.
+ */
+export function circuitHubHasGettingThere(
+  input: CircuitHubTravelInput
+): boolean {
+  const slug = slugify(input.circuit.name)
+  if (getCircuitTravelSection(slug, "getting-there")) return true
+  return storedGettingThere(input)
+}
+
+/**
+ * True when the hub page renders a given travel section. Used by travel-hub
+ * rows so they only link to an anchor that actually exists.
+ */
+export function circuitHubHasTravelSection(
+  input: CircuitHubTravelInput,
+  section: CircuitHubTravelSectionId
+): boolean {
+  const slug = slugify(input.circuit.name)
+  if (section === "getting-there") return circuitHubHasGettingThere(input)
+  if (section === "getting-around") {
+    return (
+      getCircuitTravelSection(slug, "getting-around-on-race-weekend") != null ||
+      storedGettingAround(input)
+    )
+  }
+  return getCircuitTravelSection(slug, "where-to-stay") != null
+}
+
+/** A hub with no Getting there section. Not a hard-coded slug list. */
+export function isCircuitHubStub(input: CircuitHubTravelInput): boolean {
+  return !circuitHubHasGettingThere(input)
 }
 
 /**
  * Everything a circuit hub shows, from supplied rows and repository content.
  * A field with no data is left out, and so is the section that would hold it.
  */
+
+function storedAirportsFromHub(
+  airports: readonly CircuitHubAirport[]
+): StoredAirportInput[] {
+  return airports.map(airport => {
+    const code = /\(([A-Z]{3})\)\s*$/.exec(airport.name)?.[1] ?? null
+    return {
+      name: airport.name.replace(/\s*\([A-Z]{3}\)\s*$/, ""),
+      code,
+      distance: airport.distance
+    }
+  })
+}
+
+function airportsFromTravelContent(
+  travel: CircuitTravelContent
+): CircuitHubAirport[] {
+  return travel.keyFacts.nearestAirports.map((airport, index) => ({
+    key: airport.code ?? `travel-airport-${index + 1}`,
+    name: airport.code ? `${airport.name} (${airport.code})` : airport.name,
+    distance: airport.distance,
+    transferTime: null,
+    transferMode: airport.note ?? null,
+    sourceUrl: null
+  }))
+}
+
 export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   const { circuit, now } = input
   const name = circuit.name
@@ -730,6 +1134,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   const timeZoneId = circuit.timezoneId
 
   const scheduled = input.races
+    .map(race => withCheckedWeekend(race))
     .filter(race => race.status !== "cancelled")
     .sort((a, b) => startTime(a) - startTime(b))
   const open = scheduled.filter(race => !raceHasFinished(race, now))
@@ -781,14 +1186,14 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     ]
   })
 
-  const stands = [...input.grandstands]
+  const stands = withGrandstandOverrides(slug, input.grandstands)
     .sort((a, b) => (b.viewRating ?? 0) - (a.viewRating ?? 0))
     .map<CircuitHubStand>(stand => ({
       id: stand.id,
       name: stand.name,
       href: `${path}/grandstands#${grandstandAnchorId(stand.slug)}`,
       view: formatViewRating(stand.viewRating) || null,
-      cover: formatCoverSun(stand.covered, stand.sunExposure),
+      cover: formatCoverSun(roofStatus(stand), stand.sunExposure),
       priceBand: formatPriceTier(stand.priceTier) || null,
       bestFor: formatBestFor(stand.bestFor) || null,
       photo: hubPhoto(
@@ -796,7 +1201,9 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
         `photo-stand-${stand.slug}`,
         standPhotoAlt(stand.slug, stand.name, name),
         800
-      )
+      ),
+      note: stand.note ?? null,
+      seatView: seatViewForStand(slug, stand.slug)
     }))
   const otherSeries = series
     .filter(entry => entry.slug !== FORMULA_ONE_SLUG)
@@ -819,12 +1226,12 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
         }
       : null
 
-  const airports = buildAirports(circuit, input.locations)
+  let airports = buildAirports(circuit, input.locations)
 
   const normalized = normalizeTransportList([...input.transport])
-  const longDistance: CircuitHubTransportItem[] = []
+  let longDistance: CircuitHubTransportItem[] = []
   const grouped = new Map<CircuitHubSubsectionId, CircuitHubTransportItem[]>()
-  const otherTransport: CircuitHubTransportItem[] = []
+  let otherTransport: CircuitHubTransportItem[] = []
   for (const row of normalized) {
     const item = toTransportItem(row, formulaOne)
     if (!item) continue
@@ -839,10 +1246,30 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     }
     grouped.set(subsection, [...(grouped.get(subsection) ?? []), item])
   }
-  const transportGroups = AROUND_ORDER.flatMap(id => {
+  let transportGroups = AROUND_ORDER.flatMap(id => {
     const items = grouped.get(id)
     return items ? [{ id, items }] : []
   })
+
+  const publishedTravel = getCircuitTravelContent(slug)
+  const travel = publishedTravel
+    ? applyStoredAirports(publishedTravel, storedAirportsFromHub(airports))
+    : null
+  const storedAliases: CircuitHubSubsectionId[] = []
+  if (airports.length > 0) storedAliases.push("airports")
+  if (airports.some(airport => airport.transferTime || airport.transferMode)) {
+    storedAliases.push("transfers")
+  }
+  if (longDistance.length > 0) storedAliases.push("long-distance")
+  for (const group of transportGroups) storedAliases.push(group.id)
+  // Editorial copy replaces stored/curated airport and transport notes so
+  // dropped text and old distances cannot appear beside the published figures.
+  if (travel) {
+    airports = airportsFromTravelContent(travel)
+    longDistance = []
+    transportGroups = []
+    otherTransport = []
+  }
 
   const box = formulaOne
     ? fanTipsForRace({
@@ -860,6 +1287,15 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   const whatToBring = slot("what-you-can-bring")
   const remaining = slots.filter(entry => !SLOTS_SHOWN_ELSEWHERE.has(entry.id))
   const fanTips = box && remaining.length ? { box, slots: remaining } : null
+  const anchorAliases: CircuitHubSubsectionId[] = travel
+    ? [
+        ...new Set([
+          ...storedAliases,
+          ...(airports.length > 0 ? (["airports"] as const) : []),
+          ...(leaving ? (["leaving"] as const) : [])
+        ])
+      ]
+    : []
 
   const keyFacts: CircuitHubFact[] = []
   for (const { series: entry, race } of nextBySeries) {
@@ -886,14 +1322,17 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
       }
     })
   }
-  const airport = airports[0]
-  if (airport) {
-    const nearestKnown =
-      airports.length === 1 || airports.every(entry => entry.distance !== null)
+  const extras = circuitHubExtras(slug)
+  for (const fact of extras?.facts ?? []) {
+    keyFacts.push({ term: fact.term, text: fact.text, link: null })
+  }
+  const nearest = nearestListedAirport(airports)
+  if (nearest) {
+    const { airport, known } = nearest
     keyFacts.push({
-      term: nearestKnown ? "Nearest airport" : "Airport",
+      term: known ? "Nearest airport" : "Airport",
       text: airport.distance
-        ? `${airport.name}, ${airport.distance} from the circuit`
+        ? `${airport.name}, ${airportDistancePhrase(airport.distance)}`
         : airport.name,
       link: null
     })
@@ -901,9 +1340,12 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   const publicItem = transportGroups.find(
     entry => entry.id === "public-transport" || entry.id === "shuttles"
   )?.items[0]
-  const gettingThere =
-    (airport ? airportSummary(airport) : null) ??
-    (publicItem ? `${publicItem.label}: ${transportText(publicItem)}` : null)
+  // Airport transfer notes already appear on the nearest-airports card
+  // and in Getting there. Only add a key fact when it carries a distinct
+  // public-transport or shuttle line.
+  const gettingThere = publicItem
+    ? `${publicItem.label}: ${transportText(publicItem)}`
+    : null
   if (gettingThere) {
     keyFacts.push({ term: "Getting there", text: gettingThere, link: null })
   }
@@ -915,14 +1357,32 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     groups: transportGroups,
     tickets,
     leaving,
-    whatToBring
+    whatToBring,
+    transferSourceUrl: travel?.sources[0] ?? null,
+    scopeLabel: travel?.scope?.label ?? null,
+    anchors: renderedAnchorIds({
+      travel,
+      airports,
+      longDistance,
+      transportGroups,
+      otherTransport,
+      leaving,
+      whatToBring,
+      hasKeyFacts: keyFacts.length > 0,
+      hasRaces: upcomingRaces.length + finishedRaces.length > 0,
+      hasTickets: tickets.length > 0,
+      hasSeating: seating !== null || extras !== null,
+      hasFanTips: fanTips !== null,
+      anchorAliases
+    })
   })
   const sources = buildSources({
     tickets,
     airports,
     fanTips: box && slots.length ? box : null,
     websiteUrl,
-    name
+    name,
+    officialSources: [...(travel?.sources ?? []), ...(extras?.sources ?? [])]
   })
 
   const image = heroImage(
@@ -943,7 +1403,14 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     `${name} overview`,
     800
   )
-  const hasGettingThere = airports.length + longDistance.length > 0
+  const overviewPhotoMobile = hubPhoto(
+    slug,
+    "photo-overview-mobile",
+    `${name} overview`,
+    960
+  )
+  const hasGettingThere =
+    airports.length + longDistance.length > 0 || travel != null
   const gettingTherePhoto = hasGettingThere
     ? hubPhoto(slug, "photo-getting-there", `Travelling to ${name}`, 800)
     : null
@@ -958,10 +1425,13 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     "key-facts": keyFacts.length > 0,
     races: upcomingRaces.length + finishedRaces.length > 0,
     tickets: tickets.length > 0,
-    seating: seating !== null,
+    seating: seating !== null || extras !== null,
     "getting-there": hasGettingThere,
     "getting-around":
-      transportGroups.length + otherTransport.length > 0 || leaving !== null,
+      travel != null ||
+      transportGroups.length + otherTransport.length > 0 ||
+      leaving !== null,
+    "where-to-stay": travel != null,
     "fan-tips": fanTips !== null,
     "know-before-you-go": whatToBring !== null,
     faq: faqs.length > 0,
@@ -1006,6 +1476,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     },
     keyFacts,
     overviewPhoto,
+    overviewPhotoMobile,
     gettingTherePhoto,
     upcomingRaces,
     finishedRaces,
@@ -1023,6 +1494,8 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     sources,
     photoCredits,
     sections,
+    travel,
+    anchorAliases,
     geo:
       Number.isFinite(latitude) &&
       Number.isFinite(longitude) &&

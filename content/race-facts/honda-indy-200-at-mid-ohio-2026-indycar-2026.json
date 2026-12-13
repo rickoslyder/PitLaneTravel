@@ -1,0 +1,90 @@
+{
+  "race_slug": "honda-indy-200-at-mid-ohio-2026-indycar-2026",
+  "series": "IndyCar",
+  "season": 2026,
+  "round": 11,
+  "circuit_slug": "mid-ohio-sports-car-course",
+  "weekend_start": "2026-07-03",
+  "weekend_end": "2026-07-05",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2026-07-03T15:00:00-04:00",
+      "start_utc": "2026-07-03T19:00:00Z",
+      "tz": "America/New_York",
+      "source_url": "https://www.indycar.com/Schedule/2026/Mid-Ohio"
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2026-07-04T10:00:00-04:00",
+      "start_utc": "2026-07-04T14:00:00Z",
+      "tz": "America/New_York",
+      "source_url": "https://www.indycar.com/Schedule/2026/Mid-Ohio"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-07-04T17:15:00-04:00",
+      "start_utc": "2026-07-04T21:15:00Z",
+      "tz": "America/New_York",
+      "source_url": "https://www.indycar.com/Schedule/2026/Mid-Ohio"
+    },
+    {
+      "name": "Warmup",
+      "start_local": "2026-07-05T09:00:00-04:00",
+      "start_utc": "2026-07-05T13:00:00Z",
+      "tz": "America/New_York",
+      "source_url": "https://www.indycar.com/Schedule/2026/Mid-Ohio"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-07-05T12:30:00-04:00",
+      "start_utc": "2026-07-05T16:30:00Z",
+      "tz": "America/New_York",
+      "source_url": "https://www.indycar.com/Schedule/2026/Mid-Ohio"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Pato O'Ward",
+        "team": "Arrow McLaren",
+        "time_or_gap": "1:43:23.5043"
+      },
+      {
+        "pos": 2,
+        "driver": "Christian Lundgaard",
+        "team": "Arrow McLaren",
+        "time_or_gap": "+0.9877"
+      },
+      {
+        "pos": 3,
+        "driver": "Kyle Kirkwood",
+        "team": "Andretti Global w/ Curb-Agajanian",
+        "time_or_gap": "+2.2463"
+      }
+    ],
+    "pole": {
+      "driver": "Christian Lundgaard",
+      "team": "Arrow McLaren",
+      "time": "1:04.8396",
+      "session": "Qualifying - Firestone Fast 6"
+    },
+    "fastest_lap": {
+      "driver": "Josef Newgarden",
+      "team": "Team Penske",
+      "time": "1:06.5323"
+    },
+    "laps_completed": 90,
+    "classification_url": "https://www.indycar.com/results/ntt-indycar-series/2026/honda-indy-200-at-mid-ohio/race",
+    "source_url": "https://www.indycar.com/results/ntt-indycar-series/2026/honda-indy-200-at-mid-ohio/race"
+  },
+  "circuit": {
+    "length_km": 3.634,
+    "length_mi": 2.258,
+    "laps": 90,
+    "lap_record": null,
+    "source_url": "https://www.indycar.com/Schedule/2026/Mid-Ohio"
+  }
+}

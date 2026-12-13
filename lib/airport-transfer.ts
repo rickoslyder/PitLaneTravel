@@ -1,4 +1,5 @@
 import type { SelectCircuitLocation } from "@/db/schema"
+import { formatDistanceKm, withMiles } from "@/lib/format-distance"
 
 const PLACEHOLDER_TRANSFER_TIME = /^\s*\d+\s*hour(\(s\))?s?\s*$/i
 
@@ -13,14 +14,75 @@ export function displayTransferTime(
   return trimmed
 }
 
+/**
+ * Airport rows whose distance is measured from the map rather than an official
+ * figure. These render as "about N km (M miles)"; every other row keeps a bare
+ * "N km (M miles)".
+ */
+const APPROXIMATE_DISTANCE_IDS = new Set<string>([
+  "5a181421-d911-4ace-9d49-da3ad4b78bc6",
+  "37ddfd6f-e29d-4d5a-b4f2-0edd2bfa823d",
+  "efe8f770-2f40-44ae-9ee5-ea094ac2a9b2",
+  "78b94a7d-6640-4964-8dfd-0d11a32f9919",
+  "4d857039-f107-4570-af45-ff87f9f9ce7f",
+  "ee0ad07a-6408-4159-be03-66b73572894b",
+  "d7329de0-eea5-40af-99da-1da7ceeddcb0",
+  "175750d2-8ff6-488f-b861-6649ad61ec00",
+  "ef18489e-7936-4839-8011-af28973c7c9d",
+  "589f5eec-44b8-49f7-a1aa-720f6ce8a816",
+  "fe194c8b-ce4f-4a21-9608-05e97c566c6a"
+])
+
+const APPROXIMATE_DISTANCE_CODES = new Set<string>([
+  "MEX",
+  "GRU",
+  "BAH",
+  "YUL",
+  "AMS",
+  "BUD",
+  "MIA",
+  "NGO",
+  "JED",
+  "SIN",
+  "BCN"
+])
+
+export interface DistanceIdentity {
+  id?: string | null
+  airportCode?: string | null
+}
+
+function isApproximateDistance(
+  identity: DistanceIdentity | null | undefined
+): boolean {
+  if (!identity) return false
+  if (identity.id != null) return APPROXIMATE_DISTANCE_IDS.has(identity.id)
+  if (identity.airportCode != null) {
+    return APPROXIMATE_DISTANCE_CODES.has(identity.airportCode)
+  }
+  return false
+}
+
 export function displayDistanceKm(
-  value: string | number | null | undefined
+  value: string | number | null | undefined,
+  identity?: DistanceIdentity | null
 ): string | null {
   if (value == null) return null
+  if (typeof value === "string") {
+    const trimmed = value.trim()
+    if (!trimmed) return null
+    // Official phrases such as "about 15–20 km" are worded already; route them
+    // through the shared formatter so they still gain miles and follow the same
+    // rounding and unit rules.
+    if (/\bkm\b/i.test(trimmed) && !/^\d+(\.\d+)?$/.test(trimmed)) {
+      return withMiles(trimmed)
+    }
+  }
   const numeric = typeof value === "number" ? value : Number(value)
   if (!Number.isFinite(numeric) || numeric <= 0) return null
-  const rounded = Math.round(numeric * 100) / 100
-  return `${rounded} km`
+  return formatDistanceKm(numeric, {
+    approximate: isApproximateDistance(identity)
+  })
 }
 
 export interface CuratedAirport {
@@ -29,6 +91,8 @@ export interface CuratedAirport {
   latitude: number
   longitude: number
   distanceKm: number | null
+  /** Official distance already worded for display, used when a single km figure would be misleading. */
+  distanceLabel?: string
   transferTime: string | null
   transferMode: string | null
   sourceUrl: string
@@ -100,7 +164,8 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       latitude: 40.8986,
       longitude: 29.3092,
       distanceKm: null,
-      transferTime: "About 20 minutes",
+      distanceLabel: "about 15–20 km",
+      transferTime: null,
       transferMode: "By road",
       sourceUrl: ISTANBUL_SOURCE
     },
@@ -181,6 +246,16 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       transferTime: null,
       transferMode: "Via the A14 and A4",
       sourceUrl: SACHSENRING_SOURCE
+    },
+    {
+      name: "Prague Václav Havel Airport",
+      airportCode: "PRG",
+      latitude: 50.100833,
+      longitude: 14.26,
+      distanceKm: null,
+      transferTime: null,
+      transferMode: "By hire car",
+      sourceUrl: SACHSENRING_SOURCE
     }
   ],
   "Pertamina Mandalika International Circuit": [
@@ -257,7 +332,7 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       longitude: -6.0662865,
       distanceKm: 18,
       transferTime: null,
-      transferMode: "By road via the A-382",
+      transferMode: "By taxi or car",
       sourceUrl: JEREZ_SOURCE
     },
     {
@@ -267,7 +342,7 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       longitude: -5.90022,
       distanceKm: 95,
       transferTime: null,
-      transferMode: "By road via the A4 and A-382",
+      transferMode: "Hire a car and take the AP-4",
       sourceUrl: JEREZ_SOURCE
     }
   ],
@@ -332,6 +407,28 @@ export function displayAirportTransferTime(
   return displayTransferTime(meta?.transferTime ?? null)
 }
 
+/**
+ * Re-measured road distances that replace a stored airport figure, so every
+ * block of a page quotes the same number. The stored row is not changed.
+ */
+const CHECKED_AIRPORT_DISTANCE_KM: Record<string, Record<string, number>> = {
+  "Circuit de Barcelona-Catalunya": { BCN: 44.9 }
+}
+
+export function withCheckedAirportDistance<
+  T extends {
+    airportCode?: string | null
+    distanceFromCircuit?: string | null
+  }
+>(circuitName: string | null | undefined, airport: T): T {
+  const checked = circuitName
+    ? CHECKED_AIRPORT_DISTANCE_KM[circuitName]?.[airport.airportCode ?? ""]
+    : undefined
+  return checked === undefined
+    ? airport
+    : { ...airport, distanceFromCircuit: String(checked) }
+}
+
 interface CircuitLike {
   id: string
   name: string
@@ -346,7 +443,11 @@ export function airportsForCircuit(
   const dbAirports = (circuit.locations ?? []).filter(
     location => location.type === "airport"
   )
-  if (dbAirports.length > 0) return dbAirports
+  if (dbAirports.length > 0) {
+    return dbAirports.map(airport =>
+      withCheckedAirportDistance(circuit.name, airport)
+    )
+  }
 
   const curated = OFFICIAL_CIRCUIT_AIRPORTS[circuit.name]
   if (!curated) return []
@@ -362,7 +463,8 @@ export function airportsForCircuit(
     latitude: String(airport.latitude),
     longitude: String(airport.longitude),
     distanceFromCircuit:
-      airport.distanceKm === null ? null : String(airport.distanceKm),
+      airport.distanceLabel ??
+      (airport.distanceKm === null ? null : String(airport.distanceKm)),
     transferTime: airport.transferTime,
     airportCode: airport.airportCode,
     timezone: null,

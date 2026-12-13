@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Autódromo Internacional do Algarve</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M941.0 964.7L900.7 897.1L691.6 174.9L697.9 153.9L792.1 88.0L913.4 120.9L907.6 138.9L840.8 181.9L828.3 214.2L945.6 622.9L958.6 628.3L971.1 617.7L985.4 451.8L913.5 281.6L984.2 200.7L1008.4 219.6L1049.9 471.3L1082.0 503.4L1199.4 565.4L1228.4 620.6L1212.6 646.1L1085.8 687.0L1052.1 733.7L1036.5 838.6L1051.3 862.6L1077.6 856.4L1158.1 764.0L1187.8 764.6L1207.8 785.7L1212.0 836.4L1145.1 923.7L1095.5 974.5L1056.6 992.0L991.5 991.6L941.0 964.7Z" stroke-width="20"/>
+  <path class="trace" d="M744.0 478.3 L809.3 459.4" stroke-width="28"/>
+</svg>

@@ -23,6 +23,10 @@ import { captureAnalyticsEvent } from "@/lib/analytics/capture"
 import type { ReactNode } from "react"
 import { useNextRace, type HeroCountdownSeed } from "@/hooks/useNextRace"
 import { siteCopy } from "@/config/site-copy"
+import {
+  HOME_PAGE_COPY_FALLBACK,
+  type HomePageCopy
+} from "@/lib/home-page-copy"
 
 function CountdownDigit({ value }: { value: number | undefined }) {
   const label = value === undefined ? "00" : value.toString().padStart(2, "0")
@@ -132,9 +136,12 @@ export function HeroCountdownFallback() {
 
 export const HeroSection = ({
   packagesLive = false,
+  homeCopy = HOME_PAGE_COPY_FALLBACK,
   children
 }: {
   packagesLive?: boolean
+  /** Headline, badge and subline derived from the races currently listed. */
+  homeCopy?: HomePageCopy
   /** Countdown slot. Streamed separately so the LCP image is not behind race data. */
   children?: ReactNode
 }) => {
@@ -148,13 +155,13 @@ export const HeroSection = ({
           className="mb-1 border-white/20 bg-white/10 px-3 py-1 text-xs text-white backdrop-blur-sm sm:mb-8 sm:px-4 sm:py-2 sm:text-sm"
         >
           <FlagIcon className="mr-2 size-3 sm:size-4" />
-          F1 · MotoGP · Formula E · IndyCar · WEC
+          {homeCopy.seriesBadge}
         </Badge>
       </div>
 
       <div className="mb-1 sm:mb-6">
         <h1 className="text-display font-bold text-white drop-shadow-2xl [text-shadow:_0_4px_24px_rgba(0,0,0,0.3)]">
-          Monaco. Le Mans. The Indy 500.
+          {homeCopy.headline}
           <br />
           <span className="text-white drop-shadow-lg [text-shadow:_0_2px_10px_rgba(0,0,0,0.5)]">
             Go like you&apos;ve been before.
@@ -164,7 +171,7 @@ export const HeroSection = ({
 
       <div className="mb-1 max-w-2xl px-4 sm:mb-8 sm:px-0">
         <p className="rounded-xl border border-white/10 bg-white/10 px-4 py-2 text-sm leading-snug text-white/90 shadow-xl backdrop-blur-md sm:px-6 sm:py-4 sm:text-lg sm:leading-relaxed md:text-xl">
-          {copy.heroSubline}
+          {homeCopy.heroSubline}
         </p>
       </div>
 
@@ -220,7 +227,11 @@ export const HeroSection = ({
   )
 }
 
-export function HeroStats() {
+export function HeroStats({
+  homeCopy = HOME_PAGE_COPY_FALLBACK
+}: {
+  homeCopy?: HomePageCopy
+} = {}) {
   return (
     <section className="bg-background relative py-16">
       <div className="max-w-page px-gutter mx-auto grid w-full grid-cols-1 gap-8 md:grid-cols-3">
@@ -228,7 +239,7 @@ export function HeroStats() {
           <Calendar className="text-foreground size-8" />
           <h2 className="text-lg font-semibold">Every race, one calendar</h2>
           <p className="text-muted-foreground text-center">
-            Five series, this season and next.
+            {homeCopy.calendarStat}
           </p>
         </div>
 

@@ -88,6 +88,8 @@ export const E2E_IMAGELESS_RACE_NAME = "Imageless Formula E E-Prix"
 export const E2E_IMAGELESS_RACE_SLUG = "plt-e2e-imageless-formula-e"
 export const E2E_IMAGELESS_RACE_DATE = "2099-09-20T12:00:00.000Z"
 export const E2E_IMAGELESS_COUNTRY = "Portugal"
+export const E2E_CIRCUIT_AIRPORT_ID = "b1070009-e2e0-4000-8000-000000000190"
+export const E2E_IMAGELESS_AIRPORT_ID = "b1070009-e2e0-4000-8000-000000000191"
 
 export const E2E_ADMIN_USER_ID = "user_plt014_admin"
 export const E2E_NONADMIN_USER_ID = "user_plt014_nonadmin"
@@ -735,6 +737,43 @@ async function seedFanNoteCircuits(sql: postgres.Sql): Promise<void> {
   }
 }
 
+/** Stored airport so a hub has a Getting there section and appears on /circuits. */
+async function seedCircuitAirport(
+  tx: postgres.Sql,
+  id: string,
+  circuitId: string,
+  name: string,
+  code: string
+): Promise<void> {
+  await tx`
+    INSERT INTO circuit_locations (
+      id, circuit_id, type, name, latitude, longitude,
+      distance_from_circuit, transfer_time, airport_code
+    )
+    VALUES (
+      ${id}::uuid,
+      ${circuitId}::uuid,
+      ${"airport"}::location_type,
+      ${name},
+      ${"0.0000000"},
+      ${"0.0000000"},
+      ${"8.00"},
+      ${"About 15 minutes"},
+      ${code}
+    )
+    ON CONFLICT (id) DO UPDATE SET
+      circuit_id = EXCLUDED.circuit_id,
+      type = EXCLUDED.type,
+      name = EXCLUDED.name,
+      latitude = EXCLUDED.latitude,
+      longitude = EXCLUDED.longitude,
+      distance_from_circuit = EXCLUDED.distance_from_circuit,
+      transfer_time = EXCLUDED.transfer_time,
+      airport_code = EXCLUDED.airport_code,
+      updated_at = now()
+  `
+}
+
 async function seedCatalog(sql: postgres.Sql): Promise<SeededCatalog> {
   await sql.begin(async tx => {
     const seriesIdBySlug = await loadCanonicalSeriesIds(tx)
@@ -766,6 +805,14 @@ async function seedCatalog(sql: postgres.Sql): Promise<SeededCatalog> {
         image_url = EXCLUDED.image_url,
         updated_at = now()
     `
+
+    await seedCircuitAirport(
+      tx,
+      E2E_CIRCUIT_AIRPORT_ID,
+      E2E_CIRCUIT_ID,
+      "Synthetic E2E Airport",
+      "E2E"
+    )
 
     await tx`
       INSERT INTO races (
@@ -1117,6 +1164,14 @@ async function seedCatalog(sql: postgres.Sql): Promise<SeededCatalog> {
         updated_at = now()
     `
 
+    await seedCircuitAirport(
+      tx,
+      E2E_IMAGELESS_AIRPORT_ID,
+      E2E_IMAGELESS_CIRCUIT_ID,
+      "Imageless Port Airport",
+      "IMP"
+    )
+
     await tx`
       INSERT INTO races (
         id, circuit_id, series_id, name, date, season, round,
@@ -1416,6 +1471,8 @@ async function cleanupCatalog(sql: postgres.Sql): Promise<void> {
   await sql`DELETE FROM races WHERE id = ${E2E_FAN_TIPS_LAS_VEGAS_RACE_ID}::uuid`
   await sql`DELETE FROM races WHERE id = ${E2E_MEXICO_CITY_EPRIX_2027_RACE_ID}::uuid`
   await sql`DELETE FROM races WHERE id = ${E2E_IMAGELESS_RACE_ID}::uuid`
+  await sql`DELETE FROM circuit_locations WHERE id = ${E2E_IMAGELESS_AIRPORT_ID}::uuid`
+  await sql`DELETE FROM circuit_locations WHERE id = ${E2E_CIRCUIT_AIRPORT_ID}::uuid`
   await sql`DELETE FROM circuits WHERE id = ${E2E_IMAGELESS_CIRCUIT_ID}::uuid`
   await sql`DELETE FROM circuits WHERE id = ${E2E_CIRCUIT_ID}::uuid`
   await cleanupFanNoteCircuits(sql)

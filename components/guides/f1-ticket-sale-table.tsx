@@ -1,6 +1,7 @@
 import type { ReactNode } from "react"
 import type { F1TicketSaleRow } from "@/data/guides/f1-2027-ticket-sales"
 import { guideAffiliateRel } from "@/lib/guide-links"
+import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
 import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
 import "@/styles/guide-tracker.css"
 
@@ -36,6 +37,9 @@ function renderInline(text: string): ReactNode[] {
             {link[1]}
           </a>
         )
+        if (rel) {
+          nodes.push("\u00a0", <AffiliateAdTag key={`${key}-ad`} />)
+        }
       }
     }
     key += 1

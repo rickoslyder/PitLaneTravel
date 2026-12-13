@@ -18,11 +18,13 @@ const ABU_DHABI_SLUG = "abu-dhabi-grand-prix-2026-f1-2026"
 const LAS_VEGAS_SLUG = "las-vegas-grand-prix-2026-f1-2026"
 const F1_2026_CALENDAR_HREF = "https://www.formula1.com/en/racing/2026"
 const QATAR_STATUS =
-  "The 2026 Qatar Grand Prix is on the official F1 calendar as of 11 November 2026, as Round 22, with the race on Sunday 29 November. Check formula1.com before booking non-refundable travel."
+  "The 2026 Qatar Grand Prix is on the official F1 calendar as of November 11, 2026, as Round 22, with the race on Sunday, November 29. Check formula1.com before booking non-refundable travel."
 const ABU_DHABI_STATUS =
-  "The 2026 Abu Dhabi Grand Prix is on the official F1 calendar as of 11 November 2026, as Round 23, with the race on Sunday 6 December. Check formula1.com before booking non-refundable travel."
+  "The 2026 Abu Dhabi Grand Prix was held on Sunday, December 6, 2026. The 2027 race is scheduled for December 10–12, 2027; check formula1.com before booking non-refundable travel."
+const ABU_DHABI_CALENDAR_HREF =
+  "https://www.formula1.com/en/racing/2027/united-arab-emirates"
 const LAS_VEGAS_STATUS =
-  "On the official F1 calendar as of 11 November 2026. Race: Saturday 21 November, 8 PM local. The promoter's ticket terms say all sales are final. [L2]"
+  "On the official F1 calendar as of November 11, 2026. Race: Saturday, November 21, 8 PM local. The promoter's ticket terms say all sales are final. [L2]"
 const FLEXIBLE_BOOKING_LEAD =
   "If you can, book refundable or flexible fares, and a hotel you can cancel for free."
 const PUBLISH_DATE_PLACEHOLDER = "[" + "publish date" + "]"
@@ -50,7 +52,7 @@ function visibleText(tips: FanTipsBox) {
 }
 
 describe("fan tips slots", () => {
-  it("leaves out a slot that has no bullets, including its edition and note", () => {
+  it("leaves out a slot that has no bullets, including its source and note", () => {
     const tips: FanTipsBox = {
       raceSlug: "example-grand-prix",
       heading: "What fans wish they'd known: Example Grand Prix",
@@ -66,7 +68,10 @@ describe("fan tips slots", () => {
         {
           id: "queues",
           title: "Queues to expect",
-          edition: "(should not render)",
+          source: {
+            label: "should not render",
+            href: "https://example.com/should-not-render"
+          },
           bullets: [],
           note: "This empty-slot note must not render."
         },
@@ -76,7 +81,7 @@ describe("fan tips slots", () => {
           bullets: ["   "]
         }
       ],
-      footer: "Based on 1 fan report. Last checked 31 Oct 2026.",
+      footer: "Based on 1 fan report. Last checked October 31, 2026.",
       sources: [{ label: "Example thread", href: "https://redd.it/example" }]
     }
 
@@ -86,9 +91,11 @@ describe("fan tips slots", () => {
 
     const html = markup(tips)
     expect(fanTipsStatusText(tips)).toBe(
-      "On the official F1 calendar as of Oct 31, 2026. Status line stays."
+      "On the official F1 calendar as of October 31, 2026. Status line stays."
     )
-    expect(html).toContain("On the official F1 calendar as of Oct 31, 2026.")
+    expect(html).toContain(
+      "On the official F1 calendar as of October 31, 2026."
+    )
     expect(html).toContain("Getting out")
     expect(html).toContain("Leave before the podium. (2025)")
     expect(html).not.toContain("Queues to expect")
@@ -116,17 +123,21 @@ describe("fan tips on race pages", () => {
     expect(qatar).toBe(qatarGrandPrix2026FanTips)
     expect(abuDhabi).toBe(abuDhabiGrandPrix2026FanTips)
 
-    for (const tips of [qatar!, abuDhabi!]) {
+    const boxes = [
+      [qatar!, F1_2026_CALENDAR_HREF, "November 11, 2026"],
+      [abuDhabi!, ABU_DHABI_CALENDAR_HREF, "December 6, 2026"]
+    ] as const
+    for (const [tips, calendarHref, statusDate] of boxes) {
       expect(tips.calendarVerifiedOn).toBe("2026-11-11")
       expect(visibleFanTipSlots(tips.slots)).toHaveLength(7)
       const html = markup(tips)
       const text = visibleText(tips)
       expect(html).toContain(`>${tips.heading}<`)
       expect(text).toContain(fanTipsStatusText(tips))
-      expect(text).toContain("11 November 2026")
+      expect(text).toContain(statusDate)
       expect(text).not.toContain("Oct 31, 2026")
       expect(text).not.toContain("Nov 11, 2026")
-      expect(html).toContain(`href="${F1_2026_CALENDAR_HREF}"`)
+      expect(html).toContain(`href="${calendarHref}"`)
       expect(html).toContain(">formula1.com<")
       expect(html).toContain('target="_blank"')
       expect(html).toContain('rel="noopener noreferrer"')
@@ -144,10 +155,13 @@ describe("fan tips on race pages", () => {
     const qatarText = visibleText(qatar!)
     expect(qatarText).toContain(QATAR_STATUS)
     expect(qatarText).toContain(
-      "(Lusail 2026 ticket terms plus the 2024 itemised list. Lusail hasn't published a 2026 banned-items list.)"
+      "Official source: Lusail 2026 ticket terms. The 2024 itemised list fills the gaps, because Lusail hasn't published a 2026 banned-items list."
+    )
+    expect(markup(qatar!)).toContain(
+      'href="https://www.lcsc.qa/terms-conditions/formula-1-qatar-airways-grand-prix-qatar-2026-lic-ticket-terms-conditions"'
     )
     expect(qatarText).toContain(
-      "Based on 16 fan reports from r/GrandPrixTravel, Nov 2024–Nov 2025. Fan reports last checked 31 Oct 2026. Calendar status re-checked 11 Nov 2026."
+      "Based on 16 fan reports from r/GrandPrixTravel, Nov 2024–Nov 2025. Fan reports last checked October 31, 2026. Calendar status re-checked November 11, 2026."
     )
     expect(qatarText).toContain(
       `${FLEXIBLE_BOOKING_LEAD} In 2025 one fan's five-star Doha hotel booking was cancelled a week before the race, and the same fan passed on reports of another hotel doing the same. (2025; fan report, r/GrandPrixTravel, Nov 2025) [15][16]`
@@ -156,14 +170,26 @@ describe("fan tips on race pages", () => {
 
     const abuDhabiText = visibleText(abuDhabi!)
     expect(abuDhabiText).toContain(ABU_DHABI_STATUS)
-    expect(abuDhabiText).toContain("(abudhabigp.com 2026 FAQ)")
+    expect(abuDhabi!.reportsNote).toBe(
+      "These reports are from the 2024 and 2025 races."
+    )
     expect(abuDhabiText).toContain(
-      "Based on reports from 13 fans on r/GrandPrixTravel, Dec 2024–Feb 2026. Fan reports last checked 31 Oct 2026. Calendar status re-checked 11 Nov 2026."
+      "These reports are from the 2024 and 2025 races."
+    )
+    expect(abuDhabiText).toContain("Official source: abudhabigp.com 2026 FAQ.")
+    expect(markup(abuDhabi!)).toContain(
+      '<h3 class="text-base font-semibold">What you can bring</h3>'
+    )
+    expect(markup(abuDhabi!)).toContain(
+      'href="https://www.abudhabigp.com/en/faq"'
+    )
+    expect(abuDhabiText).toContain(
+      "Based on reports from 13 fans on r/GrandPrixTravel, Dec 2024–Feb 2026. Fan reports last checked October 31, 2026. Calendar status re-checked November 11, 2026."
     )
     expect(abuDhabiText).toContain(FLEXIBLE_BOOKING_LEAD)
   })
 
-  it("renders the Las Vegas box with the authored 11 November 2026 status", () => {
+  it("renders the Las Vegas box with the authored November 11, 2026 status", () => {
     const lasVegas = fanTipsForRaceSlug(LAS_VEGAS_SLUG)
     expect(lasVegas).toBe(lasVegasGrandPrix2026FanTips)
     expect(lasVegas?.calendarVerifiedOn).toBe("2026-11-11")
@@ -190,11 +216,11 @@ describe("fan tips on race pages", () => {
 
   it("does not render a bracketed placeholder", () => {
     const boxes = [
-      fanTipsForRaceSlug(QATAR_SLUG),
-      fanTipsForRaceSlug(ABU_DHABI_SLUG),
-      fanTipsForRaceSlug(LAS_VEGAS_SLUG)
-    ]
-    for (const tips of boxes) {
+      [fanTipsForRaceSlug(QATAR_SLUG), "November 11, 2026"],
+      [fanTipsForRaceSlug(ABU_DHABI_SLUG), "December 6, 2026"],
+      [fanTipsForRaceSlug(LAS_VEGAS_SLUG), "November 11, 2026"]
+    ] as const
+    for (const [tips, statusDate] of boxes) {
       const text = visibleText(tips!)
       for (const marker of FORBIDDEN_COPY) {
         expect(text).not.toContain(marker)
@@ -202,7 +228,7 @@ describe("fan tips on race pages", () => {
       expect(text).not.toContain(PUBLISH_DATE_PLACEHOLDER)
       expect(text).not.toMatch(/\[[^\]]*\s[^\]]*\]/)
       expect(text).not.toMatch(/\[[^\]]*[A-Za-z]{2,}[^\]]*\]/)
-      expect(text).toContain("11 November 2026")
+      expect(text).toContain(statusDate)
     }
   })
 })
@@ -245,7 +271,7 @@ describe("fan tips keyed by circuit", () => {
       expect(tips!.leads).toEqual(testCase.authored.leads)
       expect(tips!.slots).toEqual(testCase.authored.slots)
       expect(fanTipsStatusText(tips!)).toBe(NEUTRAL_STATUS)
-      expect(visibleText(tips!)).not.toContain("11 November 2026")
+      expect(visibleText(tips!)).not.toContain("as of November 11, 2026")
 
       const html = markup(tips!)
       expect(html).toContain(`href="${NEUTRAL_CALENDAR_HREF}"`)
@@ -309,5 +335,42 @@ describe("fan tips series guard", () => {
         seriesSlug: "f1"
       })
     ).not.toBeNull()
+  })
+})
+
+describe("fan report label", () => {
+  it("wraps every fan-tips box in the labelled fan reports block", () => {
+    const html = renderToStaticMarkup(
+      createElement(FanTipsBoxView, { tips: qatarGrandPrix2026FanTips })
+    )
+    expect(html).toContain("data-fan-report-block")
+    expect(html).toContain("Fan reports</span>")
+    expect(html).toContain("Not official guidance</span>")
+  })
+})
+
+describe("fan tips slot headings", () => {
+  it("keeps every source out of the slot heading and links it officially", () => {
+    for (const tips of [
+      fanTipsForRaceSlug(QATAR_SLUG)!,
+      fanTipsForRaceSlug(ABU_DHABI_SLUG)!,
+      fanTipsForRaceSlug(LAS_VEGAS_SLUG)!
+    ]) {
+      const html = markup(tips)
+      const headings = [...html.matchAll(/<h3[^>]*>([\s\S]*?)<\/h3>/g)].map(
+        match => match[1]
+      )
+      expect(headings.length).toBeGreaterThan(0)
+      for (const heading of headings) {
+        expect(heading).not.toMatch(/[<(]/)
+      }
+      for (const slot of tips.slots) {
+        if (!slot.source) continue
+        expect(slot.title).not.toMatch(/\(/)
+        expect(slot.source.href).toMatch(/^https:\/\//)
+        expect(html).toContain(`href="${slot.source.href}"`)
+        expect(html).toContain(`>${slot.source.label}</a>`)
+      }
+    }
   })
 })

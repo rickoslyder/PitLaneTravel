@@ -12,7 +12,13 @@ import {
   HeroSection,
   HeroStats
 } from "@/components/landing/hero"
+import {
+  buildHomePageCopy,
+  selectFeaturedCircuitRaces
+} from "@/lib/home-page-copy"
+import { circuitHistoryHref } from "@/lib/circuit-history-link"
 import { getRacesAction } from "@/actions/db/races-actions"
+import { getRaceIdsWithHistoryAction } from "@/actions/db/race-history-actions"
 import { isActiveRaceStatus } from "@/lib/race-status"
 import { getPublicCoverageSummariesAction } from "@/actions/db/public-coverage-actions"
 import { coverageByRaceId } from "@/lib/public-coverage"
@@ -56,17 +62,26 @@ const DynamicCircuitExplorer = nextDynamic(
 export async function generateMetadata(): Promise<Metadata> {
   const availability = await getPackagesAvailability()
   const copy = brandCopy(availability.siteWide)
+  const { data: races } = await getRacesAction({ excludeCancelled: true })
+  const upcomingRaces = (races ?? []).filter(race =>
+    isActiveRaceStatus(race.status)
+  )
+  const homeCopy = buildHomePageCopy(upcomingRaces, {
+    packagesLive: availability.siteWide,
+    asOf: new Date(),
+    seriesKeywords: copy.seriesKeywords
+  })
   const homeTitle = `${copy.homeTitleTerms} | ${brand.name}`
   const seo = pageSeo("/")
 
   return {
     title: homeTitle,
-    description: copy.description,
-    keywords: copy.seriesKeywords.join(", "),
+    description: homeCopy.seoDescription,
+    keywords: homeCopy.seoKeywords.join(", "),
     alternates: seo.alternates,
     openGraph: {
       title: homeTitle,
-      description: copy.shortDescription,
+      description: homeCopy.seoShortDescription,
       type: "website",
       locale: "en_US",
       siteName: brand.name,
@@ -76,7 +91,7 @@ export async function generateMetadata(): Promise<Metadata> {
     twitter: {
       card: "summary_large_image",
       title: homeTitle,
-      description: copy.shortDescription
+      description: homeCopy.seoShortDescription
     }
   }
 }
@@ -118,7 +133,9 @@ export default function HomePage() {
             <HomeHero racesPromise={racesPromise} />
           </Suspense>
         </HeroFrame>
-        <HeroStats />
+        <Suspense fallback={<HeroStats />}>
+          <HomeHeroStats racesPromise={racesPromise} />
+        </Suspense>
         <Suspense fallback={null}>
           <HomeBelow racesPromise={racesPromise} />
         </Suspense>
@@ -133,28 +150,57 @@ async function HomeHero({
   racesPromise: ReturnType<typeof getRacesAction>
 }) {
   const { siteWide } = await getPackagesAvailability()
-  const copy = brandCopy(siteWide)
+  const { data: races } = await racesPromise
+  const upcomingRaces = (races ?? []).filter(race =>
+    isActiveRaceStatus(race.status)
+  )
+  const homeCopy = buildHomePageCopy(upcomingRaces, {
+    packagesLive: siteWide,
+    asOf: new Date()
+  })
 
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(buildOrganizationJsonLd(copy.description))
+          __html: serializeJsonLd(
+            buildOrganizationJsonLd(homeCopy.seoDescription)
+          )
         }}
       />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: serializeJsonLd(buildWebSiteJsonLd(copy.description))
+          __html: serializeJsonLd(buildWebSiteJsonLd(homeCopy.seoDescription))
         }}
       />
-      <HeroSection packagesLive={siteWide}>
+      <HeroSection packagesLive={siteWide} homeCopy={homeCopy}>
         <Suspense fallback={<HeroCountdownFallback />}>
           <HomeCountdown racesPromise={racesPromise} />
         </Suspense>
       </HeroSection>
     </>
+  )
+}
+
+async function HomeHeroStats({
+  racesPromise
+}: {
+  racesPromise: ReturnType<typeof getRacesAction>
+}) {
+  const { siteWide } = await getPackagesAvailability()
+  const { data: races } = await racesPromise
+  const upcomingRaces = (races ?? []).filter(race =>
+    isActiveRaceStatus(race.status)
+  )
+  return (
+    <HeroStats
+      homeCopy={buildHomePageCopy(upcomingRaces, {
+        packagesLive: siteWide,
+        asOf: new Date()
+      })}
+    />
   )
 }
 
@@ -182,6 +228,29 @@ async function HomeBelow({
   const upcomingRaces = (races ?? []).filter(race =>
     isActiveRaceStatus(race.status)
   )
+  const homeCopy = buildHomePageCopy(upcomingRaces, {
+    packagesLive: siteWide,
+    asOf: new Date()
+  })
+  const featuredRaces = selectFeaturedCircuitRaces(upcomingRaces)
+  const historyIdsResult = await getRaceIdsWithHistoryAction()
+  const historyRaceIds = new Set(
+    historyIdsResult.isSuccess ? historyIdsResult.data : []
+  )
+  const asOf = new Date()
+  const historyHrefByRaceId = Object.fromEntries(
+    featuredRaces
+      .map(race => {
+        const href = circuitHistoryHref(
+          races ?? [],
+          { id: race.circuit?.id ?? race.circuit_id, name: race.circuit?.name },
+          historyRaceIds,
+          asOf
+        )
+        return href ? [race.id, href] : null
+      })
+      .filter((entry): entry is [string, string] => entry != null)
+  )
   const coverageResult = await getPublicCoverageSummariesAction(
     upcomingRaces.map(race => race.id)
   )
@@ -194,12 +263,28 @@ async function HomeBelow({
       <UpcomingRaces
         races={upcomingRaces || []}
         coverageByRaceId={coverageMap}
+        intro={homeCopy.upcomingIntro}
       />
-      <WhyChooseFeaturesSection packagesLive={siteWide} />
-      <DynamicCircuitExplorer />
-      <FeaturesSection packagesLive={siteWide} />
-      <FaqSection packagesLive={siteWide} />
-      <CtaSection />
+      <WhyChooseFeaturesSection
+        packagesLive={siteWide}
+        calendarCard={{
+          title: homeCopy.whyChooseTitle,
+          description: homeCopy.whyChooseDescription
+        }}
+      />
+      <DynamicCircuitExplorer
+        races={featuredRaces}
+        historyHrefByRaceId={historyHrefByRaceId}
+      />
+      <FeaturesSection
+        packagesLive={siteWide}
+        calendarDescription={homeCopy.calendarStat}
+      />
+      <FaqSection
+        packagesLive={siteWide}
+        championshipsAnswer={homeCopy.championshipsAnswer}
+      />
+      <CtaSection intro={homeCopy.ctaIntro} />
     </>
   )
 }

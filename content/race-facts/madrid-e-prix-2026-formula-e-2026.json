@@ -1,0 +1,84 @@
+{
+  "race_slug": "madrid-e-prix-2026-formula-e-2026",
+  "series": "Formula E",
+  "season": "2025-26 (Season 12)",
+  "round": 6,
+  "circuit_slug": "circuito-del-jarama",
+  "weekend_start": "2026-03-20",
+  "weekend_end": "2026-03-21",
+  "sessions": [
+    {
+      "name": "Free Practice 1",
+      "start_local": "2026-03-20T16:30:00+01:00",
+      "start_utc": "2026-03-20T15:30:00Z",
+      "tz": "Europe/Madrid",
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-cupra-raval-madrid-e-prix"
+    },
+    {
+      "name": "Free Practice 2",
+      "start_local": "2026-03-21T08:30:00+01:00",
+      "start_utc": "2026-03-21T07:30:00Z",
+      "tz": "Europe/Madrid",
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-cupra-raval-madrid-e-prix"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-03-21T10:40:00+01:00",
+      "start_utc": "2026-03-21T09:40:00Z",
+      "tz": "Europe/Madrid",
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-cupra-raval-madrid-e-prix"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-03-21T15:05:00+01:00",
+      "start_utc": "2026-03-21T14:05:00Z",
+      "tz": "Europe/Madrid",
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-cupra-raval-madrid-e-prix"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "António Félix Da Costa",
+        "team": "Jaguar TCS Racing",
+        "time_or_gap": "38:26.706"
+      },
+      {
+        "pos": 2,
+        "driver": "Mitch Evans",
+        "team": "Jaguar TCS Racing",
+        "time_or_gap": "+0.386"
+      },
+      {
+        "pos": 3,
+        "driver": "Pascal Wehrlein",
+        "team": "Porsche Formula E Team",
+        "time_or_gap": "+0.799"
+      }
+    ],
+    "pole": {
+      "driver": "Nick Cassidy",
+      "team": "Citroën Racing",
+      "time": "1:37.141",
+      "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=6-madrid&session=qualifying"
+    },
+    "fastest_lap": {
+      "driver": "Nyck De Vries",
+      "team": "Mahindra Racing",
+      "time": "1:32.941",
+      "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=6-madrid&session=race&q=fastest-lap"
+    },
+    "laps_completed": 23,
+    "laps_source_url": "https://assets.contentstack.io/v3/assets/blte77f57883ea46be1/blt777be58d4747d9f1/69bebb1f00c6f00ef5875e5b/Madrid_Race.pdf",
+    "classification_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=6-madrid&session=race",
+    "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=6-madrid&session=race"
+  },
+  "circuit": {
+    "length_km": 3.934,
+    "laps": 23,
+    "lap_record": null,
+    "source_url": "https://www.fiaformulae.com/en/news/races/track-map-what-does-the-madrid-e-prix-circuit-look-like"
+  }
+}

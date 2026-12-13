@@ -311,10 +311,14 @@ describe("#23 Go like you've been before copy", () => {
 
   it("ships the hero headline, calendar label, and the first two strips", () => {
     const hero = readSource("components/landing/hero.tsx")
-    expect(hero).toContain("Monaco. Le Mans. The Indy 500.")
+    expect(hero).toContain("homeCopy.headline")
+    expect(hero).toContain("homeCopy.seriesBadge")
+    expect(hero).toContain("homeCopy.calendarStat")
     expect(hero).toContain("Find your race")
     expect(hero).toContain("Every race, one calendar")
-    expect(hero).toContain("Five series, this season and next.")
+    expect(hero).toContain("Go like you&apos;ve been before.")
+    expect(hero).not.toContain("Monaco. Le Mans. The Indy 500.")
+    expect(hero).not.toContain("Five series, this season and next.")
     expect(hero).toContain("Know your seat")
     expect(hero).toContain("What each grandstand looks onto, before you buy.")
   })

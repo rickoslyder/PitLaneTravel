@@ -4,6 +4,9 @@ import { RaceHero } from "@/components/races/hero/RaceHero"
 import { publishRaceTab } from "@/lib/race-tab-event"
 import type { TicketListingState } from "@/components/races/tickets/ticket-availability"
 import type { RaceWithDetails } from "@/types/race"
+import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
+import type { RaceVenueHero } from "@/components/races/hero/race-venue-hero"
+import type { NightHeroPhoto } from "@/data/circuit-photos"
 
 /**
  * The hero is outside the details suspense boundary so its photo is in the
@@ -11,16 +14,25 @@ import type { RaceWithDetails } from "@/types/race"
  */
 export function RaceHeroIsland({
   race,
-  ticketListings
+  ticketListings,
+  finishedRaceFollowOn,
+  venue,
+  nightPhoto
 }: {
   race: RaceWithDetails
   ticketListings: TicketListingState
+  finishedRaceFollowOn?: FinishedRaceFollowOn | null
+  venue?: RaceVenueHero | null
+  nightPhoto?: NightHeroPhoto | null
 }) {
   return (
     <RaceHero
       race={race}
       onTabChange={publishRaceTab}
       ticketListings={ticketListings}
+      finishedRaceFollowOn={finishedRaceFollowOn}
+      venue={venue}
+      nightPhoto={nightPhoto}
     />
   )
 }

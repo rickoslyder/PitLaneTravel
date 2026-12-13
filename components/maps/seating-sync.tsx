@@ -87,7 +87,7 @@ export function GrandstandCardFrame({
       className={cn(
         "relative scroll-mt-24 rounded-lg outline-none",
         active &&
-          "after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-lg after:ring-2 after:ring-inset after:ring-[#e10600] after:content-['']"
+          "after:ring-brand after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-lg after:ring-2 after:ring-inset after:content-['']"
       )}
     >
       {children}

@@ -10,6 +10,8 @@ import { AuthError, requireAdmin } from "@/lib/auth"
 import type { CircuitRaceCandidate } from "@/lib/circuit-race-links"
 import { sanitizeCircuitLocations } from "@/lib/circuit-location-sanitize"
 import { deriveRaceStatus } from "@/lib/race-status"
+import { describeRaceUniqueViolation } from "@/lib/race-unique-violation"
+import { applyIndycar2027Overlay } from "@/lib/indycar-2027-weekends"
 import type { RaceStatusValue } from "@/services/providers/types"
 
 const UUID_RE =
@@ -19,17 +21,6 @@ function isUuid(value: string): boolean {
   return UUID_RE.test(value)
 }
 
-/** Postgres unique-violation error code. */
-const PG_UNIQUE_VIOLATION = "23505"
-
-function isUniqueViolation(error: unknown): boolean {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    "code" in error &&
-    (error as { code?: string }).code === PG_UNIQUE_VIOLATION
-  )
-}
 
 function presentSeries(
   series: {
@@ -219,7 +210,7 @@ export async function getRacesAction(filters?: {
     return {
       isSuccess: true,
       message: "Races retrieved successfully",
-      data: races.map(race => ({
+      data: races.map(race => applyIndycar2027Overlay({
         ...race,
         date: race.date.toISOString(),
         created_at: race.created_at.toISOString(),
@@ -332,7 +323,7 @@ export async function getRaceByIdAction(id: string): Promise<ActionState<RaceWit
     return {
       isSuccess: true,
       message: "Race retrieved successfully",
-      data: {
+      data: applyIndycar2027Overlay({
         ...race,
         date: race.date.toISOString(),
         created_at: race.created_at.toISOString(),
@@ -358,7 +349,7 @@ export async function getRaceByIdAction(id: string): Promise<ActionState<RaceWit
           race_id: series.raceId,
           openf1_session_key: series.openf1SessionKey
         }))
-      }
+      })
     }
   } catch (error) {
     console.error("[Races] Error getting race:", error)
@@ -442,11 +433,12 @@ export async function createRaceAction(
     if (error instanceof AuthError) {
       return { isSuccess: false, message: error.message }
     }
-    if (isUniqueViolation(error)) {
-      return {
-        isSuccess: false,
-        message: `Round ${data.round} is already taken by another race in this series and season. Cancelled races keep their slot — give this race a different round.`
-      }
+    const conflict = describeRaceUniqueViolation(error, {
+      operation: "create",
+      round: data.round
+    })
+    if (conflict) {
+      return { isSuccess: false, message: conflict }
     }
     console.error("Error creating race:", error)
     return { isSuccess: false, message: "Failed to create race" }
@@ -490,12 +482,12 @@ export async function updateRaceAction(
     if (error instanceof AuthError) {
       return { isSuccess: false, message: error.message }
     }
-    if (isUniqueViolation(error)) {
-      return {
-        isSuccess: false,
-        message:
-          "That round is already taken by an active race in this series and season. Un-cancelling a race requires giving it a round that isn't already in use."
-      }
+    const conflict = describeRaceUniqueViolation(error, {
+      operation: "update",
+      round: data.round
+    })
+    if (conflict) {
+      return { isSuccess: false, message: conflict }
     }
     console.error("Error updating race:", error)
     return { isSuccess: false, message: "Failed to update race" }
@@ -581,7 +573,7 @@ export async function getRaceBySlugAction(slug: string): Promise<ActionState<Rac
     return {
       isSuccess: true,
       message: "Race retrieved successfully",
-      data: {
+      data: applyIndycar2027Overlay({
         ...race,
         date: race.date.toISOString(),
         created_at: race.created_at.toISOString(),
@@ -607,7 +599,7 @@ export async function getRaceBySlugAction(slug: string): Promise<ActionState<Rac
           race_id: series.raceId,
           openf1_session_key: series.openf1SessionKey
         }))
-      }
+      })
     }
   } catch (error) {
     console.error("[Races] Error getting race:", error)

@@ -1,0 +1,26 @@
+{
+  "race_slug": "madrid-e-prix-2027-race-1-formula-e-2027",
+  "series": "Formula E",
+  "season": "2027 (Season 13)",
+  "round": 16,
+  "circuit_slug": "circuito-del-jarama",
+  "weekend_start": "2027-06-26",
+  "weekend_end": "2027-06-26",
+  "sessions": [],
+  "results": {
+    "status": "n/a",
+    "note": "Future race; no results yet.",
+    "podium": [],
+    "pole": null,
+    "fastest_lap": null,
+    "classification_url": null,
+    "source_url": "https://www.fiaformulae.com/en/calendar"
+  },
+  "circuit": {
+    "length_km": 3.934,
+    "laps": null,
+    "lap_record": null,
+    "source_url": "https://www.fiaformulae.com/en/news/races/track-map-what-does-the-madrid-e-prix-circuit-look-like",
+    "note": "Length is from the 2025-26 event; the 2027 layout may change (new GEN4 car era)."
+  }
+}

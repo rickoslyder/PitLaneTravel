@@ -1,0 +1,172 @@
+import { readFileSync } from "node:fs"
+import path from "node:path"
+import { afterEach, describe, expect, it, vi } from "vitest"
+import {
+  DEFAULT_RACE_TAB,
+  GENERIC_ITINERARY_NAMES,
+  firstVisibleRaceTab,
+  isRaceTabVisible,
+  isRealItineraryItem,
+  itineraryTabHasData,
+  replaceRaceTabQuery,
+  resolveRaceTab,
+  reviewsTabHasData,
+  scheduleTabHasData,
+  sessionHasRealTime
+} from "./race-tab-visibility"
+
+describe("schedule tab data", () => {
+  it("requires at least one session with a real clock time", () => {
+    expect(scheduleTabHasData(undefined)).toBe(false)
+    expect(scheduleTabHasData([])).toBe(false)
+    expect(
+      scheduleTabHasData([
+        { startTime: null },
+        { start_time: "-" },
+        { time: "Thursday session — check organizer" }
+      ])
+    ).toBe(false)
+    expect(
+      sessionHasRealTime({
+        // Day labels without a start time are not official times.
+        startTime: undefined
+      })
+    ).toBe(false)
+
+    expect(
+      scheduleTabHasData([{ startTime: new Date("2027-07-02T13:30:00.000Z") }])
+    ).toBe(true)
+    expect(
+      scheduleTabHasData([{ start_time: "2027-07-02T13:30:00.000Z" }])
+    ).toBe(true)
+    expect(scheduleTabHasData([{ time: "13:30" }])).toBe(true)
+    expect(sessionHasRealTime({ time: "1:30 PM" })).toBe(true)
+  })
+})
+
+describe("itinerary tab data", () => {
+  it("requires a real activity and ignores the shared placeholder names", () => {
+    expect(itineraryTabHasData(undefined)).toBe(false)
+    expect(itineraryTabHasData([])).toBe(false)
+    expect(
+      itineraryTabHasData(
+        [...GENERIC_ITINERARY_NAMES].map(name => ({
+          name: name.replace(/\b\w/g, letter => letter.toUpperCase())
+        }))
+      )
+    ).toBe(false)
+    expect(isRealItineraryItem({ name: "Karting Experience" })).toBe(false)
+    expect(isRealItineraryItem({ name: "  " })).toBe(false)
+    expect(isRealItineraryItem({ name: "Ferrari World" })).toBe(true)
+    expect(
+      itineraryTabHasData([
+        { name: "City Walking Tour" },
+        { name: "Yas Beach" }
+      ])
+    ).toBe(true)
+  })
+})
+
+describe("reviews tab data", () => {
+  it("requires a review count greater than zero", () => {
+    expect(reviewsTabHasData(undefined)).toBe(false)
+    expect(reviewsTabHasData(null)).toBe(false)
+    expect(reviewsTabHasData(0)).toBe(false)
+    expect(reviewsTabHasData(-1)).toBe(false)
+    expect(reviewsTabHasData(1)).toBe(true)
+    expect(reviewsTabHasData(12)).toBe(true)
+  })
+})
+
+describe("resolveRaceTab", () => {
+  const full = {
+    scheduleSessions: [{ startTime: "2027-07-04T14:00:00.000Z" }],
+    itineraryItems: [{ name: "Ferrari World" }],
+    reviewCount: 3
+  }
+
+  it("keeps a requested tab that has real data and falls back to overview", () => {
+    expect(resolveRaceTab("schedule", full)).toBe("schedule")
+    expect(resolveRaceTab("itinerary", full)).toBe("itinerary")
+    expect(resolveRaceTab("reviews", full)).toBe("reviews")
+    expect(resolveRaceTab("tickets", {})).toBe("tickets")
+    expect(resolveRaceTab("schedule", {})).toBe(DEFAULT_RACE_TAB)
+    expect(resolveRaceTab("reviews", { reviewCount: 0 })).toBe(DEFAULT_RACE_TAB)
+    expect(resolveRaceTab("itinerary", { itineraryItems: [] })).toBe(
+      DEFAULT_RACE_TAB
+    )
+    expect(resolveRaceTab("unknown", full)).toBe(DEFAULT_RACE_TAB)
+    expect(resolveRaceTab(undefined, full)).toBe(DEFAULT_RACE_TAB)
+  })
+
+  it("hides an empty Information tab and falls back to Tickets, then Travel", () => {
+    const emptyInfo = { infoHasData: false }
+    expect(isRaceTabVisible("info", emptyInfo)).toBe(false)
+    expect(isRaceTabVisible("tickets", emptyInfo)).toBe(true)
+    expect(isRaceTabVisible("travel", emptyInfo)).toBe(true)
+    expect(firstVisibleRaceTab(emptyInfo)).toBe("tickets")
+    expect(resolveRaceTab("info", emptyInfo)).toBe("tickets")
+    expect(resolveRaceTab("schedule", emptyInfo)).toBe("tickets")
+    expect(resolveRaceTab(undefined, emptyInfo)).toBe("tickets")
+    expect(resolveRaceTab("tickets", emptyInfo)).toBe("tickets")
+    expect(
+      firstVisibleRaceTab({
+        infoHasData: false,
+        itineraryItems: [{ name: "Ferrari World" }]
+      })
+    ).toBe("tickets")
+    expect(isRaceTabVisible("info", { infoHasData: true })).toBe(true)
+    expect(isRaceTabVisible("info", {})).toBe(true)
+    expect(resolveRaceTab("info", { infoHasData: true })).toBe("info")
+  })
+})
+
+describe("replaceRaceTabQuery", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it("updates the tab query with replaceState and does not use a router", () => {
+    const replaceState = vi.fn()
+    vi.stubGlobal("window", {
+      location: {
+        search: "?tab=schedule&utm=1",
+        pathname: "/races/example-grand-prix"
+      },
+      history: { state: { idx: 3 }, replaceState }
+    })
+
+    replaceRaceTabQuery("info")
+
+    expect(replaceState).toHaveBeenCalledTimes(1)
+    expect(replaceState).toHaveBeenCalledWith(
+      { idx: 3 },
+      "",
+      "/races/example-grand-prix?tab=info&utm=1"
+    )
+  })
+})
+
+describe("race page tab wiring", () => {
+  const root = process.cwd()
+
+  it("syncs the tab query without the Next router and leaves JSON-LD on the server page", () => {
+    const details = readFileSync(
+      path.join(root, "components/races/RaceDetailsPage.tsx"),
+      "utf8"
+    )
+    const page = readFileSync(
+      path.join(root, "app/races/[id]/page.tsx"),
+      "utf8"
+    )
+
+    expect(details).not.toMatch(/useRouter/)
+    expect(details).not.toMatch(/router\.replace/)
+    expect(details).toMatch(/replaceRaceTabQuery/)
+    expect(details).toMatch(/resolveRaceTab/)
+    expect(page).toMatch(/buildSportsEventJsonLd/)
+    expect(page).toMatch(/serializeJsonLd/)
+    expect(page).toMatch(/reviewCount=\{/)
+    expect(page).not.toMatch(/router\.replace/)
+  })
+})

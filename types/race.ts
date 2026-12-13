@@ -1,3 +1,4 @@
+import type { AttractionDetails } from "@/lib/attraction-details"
 import { SelectCircuitLocation } from "@/db/schema"
 
 export interface Circuit {
@@ -105,6 +106,8 @@ export interface LocalAttraction {
   price_range: string | null
   f1_relevance: string | null
   peak_times: Record<string, any> | null
+  /** Versioned address, metro, hours and source, merged in at read time. */
+  details?: AttractionDetails
   created_at: string
   updated_at: string
 }

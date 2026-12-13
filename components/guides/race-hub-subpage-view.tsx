@@ -1,9 +1,12 @@
+import { GuideShell } from "@/components/guides/guide-shell"
 import { GuideWithFigures } from "@/components/guides/guide-with-figures"
 import { RaceHubArticle } from "@/components/guides/race-hub-article"
 import { PlanByFanTypeList } from "@/components/guides/plan-by-fan-type"
 import { AtAGlanceTable } from "@/components/guides/at-a-glance-table"
 import { GuideVideoSlot } from "@/components/guides/guide-video-slot"
 import { AffiliateDisclosure } from "@/components/partners/affiliate-disclosure"
+import { FanReportBlock } from "@/components/fan-reports/fan-report-block"
+import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -21,6 +24,7 @@ import {
   type RaceHubSubpage
 } from "@/lib/race-hub-subpages"
 import { shortPageLabel } from "@/lib/guide-table-scroll"
+import { extractGuideHeadings } from "@/lib/guide-toc"
 import { serializeJsonLd } from "@/lib/site-metadata"
 import Link from "next/link"
 
@@ -37,7 +41,9 @@ export function RaceHubSubpageView({
   const hubHref = `/guides/${page.hubSlug}`
 
   return (
-    <article className="max-w-reading px-gutter mx-auto w-full py-12 sm:py-16">
+    <article
+      className={`${page.article ? "max-w-page" : "max-w-reading"} px-gutter mx-auto w-full py-12 sm:py-16`}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -77,25 +83,25 @@ export function RaceHubSubpageView({
         </BreadcrumbList>
       </Breadcrumb>
 
-      <h1 className="text-h1 text-foreground mt-6 font-bold">
-        {page.headline}
-      </h1>
       {page.article ? (
-        <>
-          <div className="mt-4">
-            <GuideWithFigures
-              routeKey={`${page.hubSlug}/${page.slug}`}
-              source={page.article}
-              renderMarkdown={(markdown, answerFirst, sectionTitle) => (
-                <RaceHubArticle
-                  source={markdown}
-                  markAnswerFirst={answerFirst}
-                  scrollLabel={shortPageLabel(page.title, page.breadcrumbLabel)}
-                  sectionTitle={sectionTitle}
-                />
-              )}
-            />
-          </div>
+        <GuideShell
+          title={page.headline}
+          publishedAt={page.publishedAt}
+          updatedAt={page.updatedAt}
+          headings={extractGuideHeadings(page.article)}
+        >
+          <GuideWithFigures
+            routeKey={`${page.hubSlug}/${page.slug}`}
+            source={page.article}
+            renderMarkdown={(markdown, answerFirst, sectionTitle) => (
+              <RaceHubArticle
+                source={markdown}
+                markAnswerFirst={answerFirst}
+                scrollLabel={shortPageLabel(page.title, page.breadcrumbLabel)}
+                sectionTitle={sectionTitle}
+              />
+            )}
+          />
           {gaVsGrandstandHref && (
             <p className="mt-4">
               <Link href={gaVsGrandstandHref} className="hover:underline">
@@ -103,9 +109,12 @@ export function RaceHubSubpageView({
               </Link>
             </p>
           )}
-        </>
+        </GuideShell>
       ) : (
         <>
+          <h1 className="text-h1 text-foreground mt-6 font-bold">
+            {page.headline}
+          </h1>
           <p className="mt-4">
             <Link href={hubHref} className="font-medium hover:underline">
               {page.hubLinkLabel}
@@ -117,11 +126,18 @@ export function RaceHubSubpageView({
           {partners.length > 0 && <AffiliateDisclosure partners={partners} />}
           {partners.length > 0 && (
             <ul className="mt-3 space-y-2 text-sm">
-              {(page.affiliateLinks ?? []).map(link => (
+              {(page.affiliateLinks ?? []).map((link, index) => (
                 <li key={link.href}>
-                  <a href={link.href} rel={AFFILIATE_LINK_REL}>
+                  <a
+                    href={link.href}
+                    rel={AFFILIATE_LINK_REL}
+                    aria-describedby={`affiliate-ad-${page.slug}-${index}`}
+                  >
                     {link.label}
                   </a>
+                  {/* No-break space: the tag never wraps away from its link. */}
+                  {"\u00a0"}
+                  <AffiliateAdTag id={`affiliate-ad-${page.slug}-${index}`} />
                 </li>
               ))}
             </ul>
@@ -166,17 +182,22 @@ export function RaceHubSubpageView({
 
           {(page.fanTips ?? []).length > 0 && (
             <section className="mt-10" aria-labelledby="fan-tips-heading">
-              <h2
-                id="fan-tips-heading"
-                className="text-2xl font-semibold tracking-tight"
+              <FanReportBlock
+                heading={
+                  <h2
+                    id="fan-tips-heading"
+                    className="text-2xl font-semibold tracking-tight"
+                  >
+                    Fan tips
+                  </h2>
+                }
               >
-                Fan tips
-              </h2>
-              <ul className="mt-4 list-disc space-y-2 pl-5">
-                {(page.fanTips ?? []).map(tip => (
-                  <li key={tip}>{tip}</li>
-                ))}
-              </ul>
+                <ul className="list-disc space-y-2 pl-5">
+                  {(page.fanTips ?? []).map(tip => (
+                    <li key={tip}>{tip}</li>
+                  ))}
+                </ul>
+              </FanReportBlock>
             </section>
           )}
 

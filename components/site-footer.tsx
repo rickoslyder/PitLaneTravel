@@ -15,14 +15,14 @@ export function SiteFooter({
       <div className="max-w-page px-gutter mx-auto space-y-8 py-16">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-5">
           <div>
-            <h3 className="text-lg font-semibold">About {brand.name}</h3>
+            <h2 className="text-lg font-semibold">About {brand.name}</h2>
             <p className="text-muted-foreground mt-4 text-sm">
               {copy.positioningShort}
             </p>
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold">Championships</h3>
+            <h2 className="text-lg font-semibold">Championships</h2>
             <ul className="mt-4 space-y-2 text-sm">
               {SERIES.map(s => (
                 <li key={s.slug}>
@@ -38,7 +38,7 @@ export function SiteFooter({
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold">Explore</h3>
+            <h2 className="text-lg font-semibold">Explore</h2>
             <ul className="mt-4 space-y-2 text-sm">
               {primaryNav.map(link => (
                 <li key={link.href}>
@@ -64,7 +64,7 @@ export function SiteFooter({
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold">Support</h3>
+            <h2 className="text-lg font-semibold">Support</h2>
             <ul className="mt-4 space-y-2 text-sm">
               <li>
                 <Link
@@ -94,7 +94,7 @@ export function SiteFooter({
           </div>
 
           <div>
-            <h3 className="text-lg font-semibold">Legal</h3>
+            <h2 className="text-lg font-semibold">Legal</h2>
             <ul className="mt-4 space-y-2 text-sm">
               <li>
                 <Link

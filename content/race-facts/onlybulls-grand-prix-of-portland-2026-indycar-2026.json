@@ -1,0 +1,90 @@
+{
+  "race_slug": "onlybulls-grand-prix-of-portland-2026-indycar-2026",
+  "series": "IndyCar",
+  "season": 2026,
+  "round": 13,
+  "circuit_slug": "portland-international-raceway",
+  "weekend_start": "2026-08-07",
+  "weekend_end": "2026-08-09",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2026-08-07T14:30:00-07:00",
+      "start_utc": "2026-08-07T21:30:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.indycar.com/Schedule/2026/Portland"
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2026-08-08T10:00:00-07:00",
+      "start_utc": "2026-08-08T17:00:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.indycar.com/Schedule/2026/Portland"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-08-08T16:00:00-07:00",
+      "start_utc": "2026-08-08T23:00:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.indycar.com/Schedule/2026/Portland"
+    },
+    {
+      "name": "Warmup",
+      "start_local": "2026-08-09T10:00:00-07:00",
+      "start_utc": "2026-08-09T17:00:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.indycar.com/Schedule/2026/Portland"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-08-09T13:00:00-07:00",
+      "start_utc": "2026-08-09T20:00:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.indycar.com/Schedule/2026/Portland"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Alex Palou",
+        "team": "Chip Ganassi Racing",
+        "time_or_gap": "1:55:03.4235"
+      },
+      {
+        "pos": 2,
+        "driver": "Felix Rosenqvist",
+        "team": "Meyer Shank w/ Curb-Agajanian",
+        "time_or_gap": "+4.1167"
+      },
+      {
+        "pos": 3,
+        "driver": "Will Power",
+        "team": "Andretti Global",
+        "time_or_gap": "+8.0625"
+      }
+    ],
+    "pole": {
+      "driver": "Felix Rosenqvist",
+      "team": "Meyer Shank w/ Curb-Agajanian",
+      "time": "58.4828",
+      "session": "Qualifying - Firestone Fast 6"
+    },
+    "fastest_lap": {
+      "driver": "Marcus Ericsson",
+      "team": "Andretti Global",
+      "time": "1:00.3070"
+    },
+    "laps_completed": 110,
+    "classification_url": "https://www.indycar.com/results/ntt-indycar-series/2026/onlybulls-grand-prix-of-portland/race",
+    "source_url": "https://www.indycar.com/results/ntt-indycar-series/2026/onlybulls-grand-prix-of-portland/race"
+  },
+  "circuit": {
+    "length_km": 3.166,
+    "length_mi": 1.967,
+    "laps": 110,
+    "lap_record": null,
+    "source_url": "https://www.indycar.com/Schedule/2026/Portland"
+  }
+}

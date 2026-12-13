@@ -5,16 +5,17 @@ import { SERIES_BY_SLUG } from "./series"
 import {
   FORMULA_E_LONDON_VENUE_NOTE,
   isEvergreenFormulaELondonVenue,
+  isFormulaELondonVenueMove,
   withFormulaELondonVenueNote
 } from "./formula-e-london"
 
 describe("Formula E London venue note", () => {
   it("states the Season 13 move to Brands Hatch", () => {
     expect(FORMULA_E_LONDON_VENUE_NOTE).toBe(
-      "Formula E London moves to Brands Hatch for Season 13 (29-30 May 2027, provisional)."
+      "Formula E London moves to Brands Hatch for Season 13 (May 29–30, 2027, provisional)."
     )
     expect(SERIES_BY_SLUG["formula-e"].description).toContain("Brands Hatch")
-    expect(SERIES_BY_SLUG["formula-e"].description).toContain("29-30 May 2027")
+    expect(SERIES_BY_SLUG["formula-e"].description).toContain("May 29–30, 2027")
   })
 
   it("adds the note to evergreen Formula E copy and not to other series", () => {
@@ -101,5 +102,31 @@ describe("withGreatBritainEPrixAlias", () => {
       )
     ).toBe("")
     expect(withGreatBritainEPrixAlias(null, " x ")).toBe("x")
+  })
+})
+
+describe("isFormulaELondonVenueMove", () => {
+  it("treats ExCeL and Brands Hatch as the same Formula E event after the venue move", () => {
+    expect(
+      isFormulaELondonVenueMove("ExCeL London Circuit", "Brands Hatch")
+    ).toBe(true)
+    expect(
+      isFormulaELondonVenueMove("Brands Hatch", "ExCeL London Circuit")
+    ).toBe(true)
+  })
+
+  it("does not treat the same venue, or a different circuit, as a move", () => {
+    expect(
+      isFormulaELondonVenueMove("ExCeL London Circuit", "ExCeL London Circuit")
+    ).toBe(false)
+    expect(
+      isFormulaELondonVenueMove(
+        "ExCeL London Circuit",
+        "Tempelhof Airport Street Circuit"
+      )
+    ).toBe(false)
+    expect(
+      isFormulaELondonVenueMove("Silverstone Circuit", "Brands Hatch")
+    ).toBe(false)
   })
 })

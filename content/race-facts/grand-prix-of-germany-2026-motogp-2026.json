@@ -1,0 +1,115 @@
+{
+  "race_slug": "grand-prix-of-germany-2026-motogp-2026",
+  "series": "MotoGP",
+  "season": 2026,
+  "round": 11,
+  "circuit_slug": "sachsenring",
+  "weekend_start": "2026-07-10",
+  "weekend_end": "2026-07-12",
+  "sessions": [
+    {
+      "name": "Free Practice 1",
+      "start_local": "2026-07-10T10:45:00+02:00",
+      "start_utc": "2026-07-10T08:45:00Z",
+      "tz": "Europe/Berlin",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=b26a84f7-2d9b-4cc5-a3e5-3d1abe916d8c&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Practice",
+      "start_local": "2026-07-10T15:00:00+02:00",
+      "start_utc": "2026-07-10T13:00:00Z",
+      "tz": "Europe/Berlin",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=b26a84f7-2d9b-4cc5-a3e5-3d1abe916d8c&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Free Practice 2",
+      "start_local": "2026-07-11T10:10:00+02:00",
+      "start_utc": "2026-07-11T08:10:00Z",
+      "tz": "Europe/Berlin",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=b26a84f7-2d9b-4cc5-a3e5-3d1abe916d8c&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 1",
+      "start_local": "2026-07-11T10:50:00+02:00",
+      "start_utc": "2026-07-11T08:50:00Z",
+      "tz": "Europe/Berlin",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=b26a84f7-2d9b-4cc5-a3e5-3d1abe916d8c&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 2",
+      "start_local": "2026-07-11T11:15:00+02:00",
+      "start_utc": "2026-07-11T09:15:00Z",
+      "tz": "Europe/Berlin",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=b26a84f7-2d9b-4cc5-a3e5-3d1abe916d8c&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Tissot Sprint",
+      "start_local": "2026-07-11T15:00:00+02:00",
+      "start_utc": "2026-07-11T13:00:00Z",
+      "tz": "Europe/Berlin",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=b26a84f7-2d9b-4cc5-a3e5-3d1abe916d8c&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Warm Up",
+      "start_local": "2026-07-12T09:40:00+02:00",
+      "start_utc": "2026-07-12T07:40:00Z",
+      "tz": "Europe/Berlin",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=b26a84f7-2d9b-4cc5-a3e5-3d1abe916d8c&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Grand Prix race",
+      "start_local": "2026-07-12T14:00:00+02:00",
+      "start_utc": "2026-07-12T12:00:00Z",
+      "tz": "Europe/Berlin",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=b26a84f7-2d9b-4cc5-a3e5-3d1abe916d8c&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Marc Marquez",
+        "team": "Ducati Lenovo Team",
+        "time_or_gap": "40'53.148"
+      },
+      {
+        "pos": 2,
+        "driver": "Ai Ogura",
+        "team": "SuperFile Trackhouse MotoGP Team",
+        "time_or_gap": "+1.996"
+      },
+      {
+        "pos": 3,
+        "driver": "Raul Fernandez",
+        "team": "SuperFile Trackhouse MotoGP Team",
+        "time_or_gap": "+5.104"
+      }
+    ],
+    "pole": {
+      "driver": "Marc Marquez",
+      "team": "Ducati Lenovo Team",
+      "time": "1'19.041",
+      "note": "Pole = Q2 fastest (as printed on the race classification)"
+    },
+    "fastest_lap": {
+      "driver": "Marc Marquez",
+      "team": "Ducati Lenovo Team",
+      "time": "1'21.088",
+      "lap": 3
+    },
+    "classification_url": "https://www.motogp.com/en/gp-results/2026/ger/motogp/rac/classification",
+    "source_url": "https://resources.motogp.com/files/results/2026/GER/MotoGP/RAC/Classification.pdf"
+  },
+  "circuit": {
+    "length_km": 3.671,
+    "laps": 30,
+    "lap_record": {
+      "time": "1'20.667",
+      "holder": "Jorge Martin",
+      "year": 2024,
+      "definition": "MotoGP race lap record (fastest lap set in a MotoGP race), per official circuit information sheet and race classification"
+    },
+    "source_url": "https://resources.motogp.com/files/results/2026/GER/CircuitInformation.pdf"
+  }
+}

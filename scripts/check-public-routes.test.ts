@@ -268,7 +268,7 @@ describe("parseSitemapLocs", () => {
 })
 
 describe("assertSitemapRoutes", () => {
-  it("accepts 1..250 unique same-origin https routes", () => {
+  it("accepts 1..1000 unique same-origin https routes", () => {
     expect(assertSitemapRoutes([`${ORIGIN}/`], ORIGIN)).toEqual([`${ORIGIN}/`])
     const many = Array.from({ length: 3 }, (_, i) => `${ORIGIN}/r${i}`)
     expect(assertSitemapRoutes(many, ORIGIN)).toEqual(many)
@@ -551,7 +551,7 @@ describe("runCli", () => {
     )
     expect(doc.bounds).toMatchObject({
       min_routes: 1,
-      max_routes: 250,
+      max_routes: 1000,
       concurrency: 4,
       request_timeout_ms: 10_000,
       sitemap_max_bytes: SITEMAP_MAX_BYTES

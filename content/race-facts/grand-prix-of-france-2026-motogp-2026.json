@@ -1,0 +1,115 @@
+{
+  "race_slug": "grand-prix-of-france-2026-motogp-2026",
+  "series": "MotoGP",
+  "season": 2026,
+  "round": 5,
+  "circuit_slug": "bugatti-circuit",
+  "weekend_start": "2026-05-08",
+  "weekend_end": "2026-05-10",
+  "sessions": [
+    {
+      "name": "Free Practice 1",
+      "start_local": "2026-05-08T10:45:00+02:00",
+      "start_utc": "2026-05-08T08:45:00Z",
+      "tz": "Europe/Paris",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=edcfdba3-7a1f-44f3-8fe8-1f8a6609770c&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Practice",
+      "start_local": "2026-05-08T15:00:00+02:00",
+      "start_utc": "2026-05-08T13:00:00Z",
+      "tz": "Europe/Paris",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=edcfdba3-7a1f-44f3-8fe8-1f8a6609770c&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Free Practice 2",
+      "start_local": "2026-05-09T10:10:00+02:00",
+      "start_utc": "2026-05-09T08:10:00Z",
+      "tz": "Europe/Paris",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=edcfdba3-7a1f-44f3-8fe8-1f8a6609770c&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 1",
+      "start_local": "2026-05-09T10:50:00+02:00",
+      "start_utc": "2026-05-09T08:50:00Z",
+      "tz": "Europe/Paris",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=edcfdba3-7a1f-44f3-8fe8-1f8a6609770c&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 2",
+      "start_local": "2026-05-09T11:15:00+02:00",
+      "start_utc": "2026-05-09T09:15:00Z",
+      "tz": "Europe/Paris",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=edcfdba3-7a1f-44f3-8fe8-1f8a6609770c&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Tissot Sprint",
+      "start_local": "2026-05-09T15:00:00+02:00",
+      "start_utc": "2026-05-09T13:00:00Z",
+      "tz": "Europe/Paris",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=edcfdba3-7a1f-44f3-8fe8-1f8a6609770c&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Warm Up",
+      "start_local": "2026-05-10T09:40:00+02:00",
+      "start_utc": "2026-05-10T07:40:00Z",
+      "tz": "Europe/Paris",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=edcfdba3-7a1f-44f3-8fe8-1f8a6609770c&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Grand Prix race",
+      "start_local": "2026-05-10T14:00:00+02:00",
+      "start_utc": "2026-05-10T12:00:00Z",
+      "tz": "Europe/Paris",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=edcfdba3-7a1f-44f3-8fe8-1f8a6609770c&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Jorge Martin",
+        "team": "Aprilia Racing",
+        "time_or_gap": "41'18.001"
+      },
+      {
+        "pos": 2,
+        "driver": "Marco Bezzecchi",
+        "team": "Aprilia Racing",
+        "time_or_gap": "+0.477"
+      },
+      {
+        "pos": 3,
+        "driver": "Ai Ogura",
+        "team": "Trackhouse MotoGP Team",
+        "time_or_gap": "+0.874"
+      }
+    ],
+    "pole": {
+      "driver": "Francesco Bagnaia",
+      "team": "Ducati Lenovo Team",
+      "time": "1'29.634",
+      "note": "Pole = Q2 fastest (as printed on the race classification)"
+    },
+    "fastest_lap": {
+      "driver": "Francesco Bagnaia",
+      "team": "Ducati Lenovo Team",
+      "time": "1'31.164",
+      "lap": 5
+    },
+    "classification_url": "https://www.motogp.com/en/gp-results/2026/fra/motogp/rac/classification",
+    "source_url": "https://resources.motogp.com/files/results/2026/FRA/MotoGP/RAC/Classification.pdf"
+  },
+  "circuit": {
+    "length_km": 4.185,
+    "laps": 27,
+    "lap_record": {
+      "time": "1'31.107",
+      "holder": "Enea Bastianini",
+      "year": 2024,
+      "definition": "MotoGP race lap record (fastest lap set in a MotoGP race), per official circuit information sheet and race classification"
+    },
+    "source_url": "https://resources.motogp.com/files/results/2026/FRA/CircuitInformation.pdf"
+  }
+}

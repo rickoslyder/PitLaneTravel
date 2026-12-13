@@ -4,15 +4,19 @@ import type { TicketListingState } from "@/components/races/tickets/ticket-avail
 import {
   PLAN_YOUR_TRIP_LABEL,
   RACE_TICKETS_CTA,
-  TICKETS_NOT_LISTED_NOTE,
   findTicketsAccessibleName,
   planYourTripAccessibleName
 } from "@/components/races/tickets/ticket-presentation"
+import { TicketNote } from "@/components/races/tickets/ticket-note"
+import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
 
 export function RaceCardCtas({
   raceName,
   raceHref,
   listingState,
+  slug,
+  seriesSlug,
+  season,
   cancelled = false,
   fullWidth = true,
   onViewDetails
@@ -20,6 +24,9 @@ export function RaceCardCtas({
   raceName: string
   raceHref: string
   listingState?: TicketListingState
+  slug?: string | null
+  seriesSlug?: string | null
+  season?: number | null
   cancelled?: boolean
   fullWidth?: boolean
   onViewDetails?: () => void
@@ -68,9 +75,14 @@ export function RaceCardCtas({
             {PLAN_YOUR_TRIP_LABEL}
           </Link>
         </Button>
-        <p className="text-muted-foreground text-center text-xs leading-5">
-          {TICKETS_NOT_LISTED_NOTE}
-        </p>
+        {showTicketsNotListedNote({ hasListings: false, slug }) ? (
+          <TicketNote
+            slug={slug}
+            seriesSlug={seriesSlug}
+            season={season}
+            className="text-muted-foreground text-center text-xs leading-5"
+          />
+        ) : null}
       </div>
     )
   }

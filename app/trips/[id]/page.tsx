@@ -10,6 +10,10 @@ import { TripDetails } from "./_components/trip-details"
 import { RaceWithDetails, LocalAttraction, TransportInfo } from "@/types/race"
 import { SelectCircuitLocation, SelectLocalAttraction } from "@/db/schema"
 import { SavedMerch } from "@/types/trip"
+import {
+  withAttractionDetails,
+  type AttractionDetails
+} from "@/lib/attraction-details"
 
 interface TripPageProps {
   params: Promise<{
@@ -120,8 +124,15 @@ export default async function TripPage({ params }: TripPageProps) {
               airportCode: location.airportCode
             })
           ),
-          local_attractions: circuitResult.data.local_attractions?.map(
-            (attraction: SelectLocalAttraction) => ({
+          local_attractions: withAttractionDetails(
+            circuitResult.data.name,
+            circuitResult.data.local_attractions
+          ).map(
+            (
+              attraction: SelectLocalAttraction & {
+                details?: AttractionDetails
+              }
+            ) => ({
               id: attraction.id,
               circuit_id: attraction.circuitId,
               name: attraction.name,
@@ -145,6 +156,7 @@ export default async function TripPage({ params }: TripPageProps) {
               f1_relevance: attraction.f1_relevance,
               peak_times:
                 (attraction.peak_times as Record<string, any> | null) ?? null,
+              details: attraction.details,
               created_at: attraction.createdAt.toISOString(),
               updated_at: attraction.updatedAt.toISOString()
             })

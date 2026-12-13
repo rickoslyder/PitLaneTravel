@@ -1,0 +1,115 @@
+{
+  "race_slug": "grand-prix-of-czechia-2026-motogp-2026",
+  "series": "MotoGP",
+  "season": 2026,
+  "round": 9,
+  "circuit_slug": "automotodrom-brno",
+  "weekend_start": "2026-06-19",
+  "weekend_end": "2026-06-21",
+  "sessions": [
+    {
+      "name": "Free Practice 1",
+      "start_local": "2026-06-19T10:45:00+02:00",
+      "start_utc": "2026-06-19T08:45:00Z",
+      "tz": "Europe/Prague",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=f9d2e80c-431b-485f-afcf-671950648ad7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Practice",
+      "start_local": "2026-06-19T15:00:00+02:00",
+      "start_utc": "2026-06-19T13:00:00Z",
+      "tz": "Europe/Prague",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=f9d2e80c-431b-485f-afcf-671950648ad7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Free Practice 2",
+      "start_local": "2026-06-20T10:10:00+02:00",
+      "start_utc": "2026-06-20T08:10:00Z",
+      "tz": "Europe/Prague",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=f9d2e80c-431b-485f-afcf-671950648ad7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 1",
+      "start_local": "2026-06-20T10:50:00+02:00",
+      "start_utc": "2026-06-20T08:50:00Z",
+      "tz": "Europe/Prague",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=f9d2e80c-431b-485f-afcf-671950648ad7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Qualifying 2",
+      "start_local": "2026-06-20T11:15:00+02:00",
+      "start_utc": "2026-06-20T09:15:00Z",
+      "tz": "Europe/Prague",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=f9d2e80c-431b-485f-afcf-671950648ad7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Tissot Sprint",
+      "start_local": "2026-06-20T15:00:00+02:00",
+      "start_utc": "2026-06-20T13:00:00Z",
+      "tz": "Europe/Prague",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=f9d2e80c-431b-485f-afcf-671950648ad7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Warm Up",
+      "start_local": "2026-06-21T09:40:00+02:00",
+      "start_utc": "2026-06-21T07:40:00Z",
+      "tz": "Europe/Prague",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=f9d2e80c-431b-485f-afcf-671950648ad7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    },
+    {
+      "name": "Grand Prix race",
+      "start_local": "2026-06-21T14:00:00+02:00",
+      "start_utc": "2026-06-21T12:00:00Z",
+      "tz": "Europe/Prague",
+      "source_url": "https://api.motogp.pulselive.com/motogp/v1/results/sessions?eventUuid=f9d2e80c-431b-485f-afcf-671950648ad7&categoryUuid=e8c110ad-64aa-4e8e-8a86-f2f152f6a942"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Marc Marquez",
+        "team": "Ducati Lenovo Team",
+        "time_or_gap": "39'51.297"
+      },
+      {
+        "pos": 2,
+        "driver": "Ai Ogura",
+        "team": "SuperFile Trackhouse MotoGP Team",
+        "time_or_gap": "+0.421"
+      },
+      {
+        "pos": 3,
+        "driver": "Francesco Bagnaia",
+        "team": "Ducati Lenovo Team",
+        "time_or_gap": "+2.255"
+      }
+    ],
+    "pole": {
+      "driver": "Ai Ogura",
+      "team": "SuperFile Trackhouse MotoGP Team",
+      "time": "1'51.139",
+      "note": "Pole = Q2 fastest (as printed on the race classification)"
+    },
+    "fastest_lap": {
+      "driver": "Fabio Di Giannantonio",
+      "team": "Pertamina Enduro VR46 Racing Team",
+      "time": "1'53.122",
+      "lap": 21
+    },
+    "classification_url": "https://www.motogp.com/en/gp-results/2026/cze/motogp/rac/classification",
+    "source_url": "https://resources.motogp.com/files/results/2026/CZE/MotoGP/RAC/Classification.pdf"
+  },
+  "circuit": {
+    "length_km": 5.403,
+    "laps": 21,
+    "lap_record": {
+      "time": "1'53.122",
+      "holder": "Fabio Di Giannantonio",
+      "year": 2026,
+      "definition": "MotoGP race lap record (fastest lap set in a MotoGP race), per official circuit information sheet and race classification — new record set in this race"
+    },
+    "source_url": "https://resources.motogp.com/files/results/2026/CZE/CircuitInformation.pdf"
+  }
+}

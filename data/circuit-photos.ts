@@ -1,7 +1,8 @@
 /**
  * Licensed circuit photographs for the circuit hubs.
  *
- * Files live in public/images/circuits/<circuit slug>/<slot>-<width>.webp.
+ * Files live in public/images/circuits/<circuit slug>/<slot>-<width>.webp,
+ * unless a size names its own `file` in that folder.
  * `creditHtml` is the visible credit: the author and the source are linked to
  * the file page, and the licence is named once. `credit` is the same line as
  * plain text. Generated from the photo manifest; edit there and regenerate
@@ -11,14 +12,22 @@
 export type CircuitPhotoSlot =
   | "photo-hero"
   | "photo-overview"
+  | "photo-overview-mobile"
   | "photo-getting-there"
   | `photo-stand-${string}`
+
+export type CircuitPhotoSize = {
+  width: number
+  height: number
+  /** File name in the circuit's folder, in place of `<slot>-<width>.webp`. */
+  file?: string
+}
 
 export type CircuitPhoto = {
   circuitSlug: string
   slot: CircuitPhotoSlot
   /** Available widths, smallest first. Height is for the same width. */
-  sizes: readonly { width: number; height: number }[]
+  sizes: readonly CircuitPhotoSize[]
   author: string
   /** Wikimedia Commons or Pexels file page. */
   sourcePageUrl: string
@@ -26,6 +35,29 @@ export type CircuitPhoto = {
   creditHtml: string
   licence: string
   licenceUrl: string
+  /** Describes this photograph. Without it, the page writes a generic one. */
+  alt?: string
+  /** Lists a photograph other than a hero on the image credits page. */
+  creditPage?: boolean
+  /** Shown under the photograph. */
+  caption?: string
+  /** Shot at night: the page darkens it and sets light text over it. */
+  night?: boolean
+  /** An upright crop for phones. */
+  mobile?: Required<CircuitPhotoSize>
+  /** Race pages that use this photograph as their hero too. */
+  racePages?: readonly { slug: string; name: string }[]
+}
+
+/** A night photograph ready to sit behind a page title. */
+export type NightHeroPhoto = {
+  src: string
+  srcSet: string
+  width: number
+  height: number
+  alt: string
+  creditHtml: string
+  mobile: { src: string; width: number; height: number }
 }
 
 export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
@@ -75,6 +107,23 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     credit: "Photo: Bob T, CC BY-SA 4.0, via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Aerial_perspective_of_Albert_Park_Lake.jpg" target="_blank" rel="noopener noreferrer">Bob T</a>, via <a href="https://commons.wikimedia.org/wiki/File:Aerial_perspective_of_Albert_Park_Lake.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "autodromo-enzo-e-dino-ferrari",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Marcin Pultyn",
+    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Imola_6h_2026.jpg",
+    credit:
+      "Photo: Marcin Pultyn, CC BY-SA 4.0, via Wikimedia Commons. Cropped from the original.",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Imola_6h_2026.jpg" target="_blank" rel="noopener noreferrer">Marcin Pultyn</a>, via <a href="https://commons.wikimedia.org/wiki/File:Imola_6h_2026.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>. Cropped from the original.',
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
   },
@@ -263,11 +312,12 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 1200, height: 675 },
       { width: 1800, height: 1012 }
     ],
-    author: "Danysan1",
-    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Variante_bassa.jpg",
-    credit: "Photo: Danysan1, CC0, via Wikimedia Commons",
+    author: "crash71100",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Autodromo_Nazionale_di_Monza,_first_chicane_-_Flickr_-_crash71100.jpg",
+    credit: "Photo: crash71100, CC0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Variante_bassa.jpg" target="_blank" rel="noopener noreferrer">Danysan1</a>, via <a href="https://commons.wikimedia.org/wiki/File:Variante_bassa.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Autodromo_Nazionale_di_Monza,_first_chicane_-_Flickr_-_crash71100.jpg" target="_blank" rel="noopener noreferrer">crash71100</a>, via <a href="https://commons.wikimedia.org/wiki/File:Autodromo_Nazionale_di_Monza,_first_chicane_-_Flickr_-_crash71100.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>',
     licence: "CC0",
     licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/"
   },
@@ -467,6 +517,39 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
+    circuitSlug: "circuit-de-la-sarthe",
+    slot: "photo-hero",
+    sizes: [
+      { width: 1600, height: 900, file: "le-mans-esses-night-2014.webp" },
+      {
+        width: 1800,
+        height: 1012,
+        file: "le-mans-esses-night-2014-hero-1800.webp"
+      }
+    ],
+    mobile: {
+      width: 960,
+      height: 1200,
+      file: "le-mans-esses-night-2014-mobile.webp"
+    },
+    night: true,
+    racePages: [
+      {
+        slug: "24-hours-of-le-mans-2027-wec-2027",
+        name: "24 Hours of Le Mans 2027"
+      }
+    ],
+    alt: "Light trails tracing an S-bend at the Circuit de la Sarthe during the 24 Hours of Le Mans at night",
+    author: "Nic Redhead",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Le_Mans_Esses_at_night.jpg",
+    credit: "Photo: Nic Redhead, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Le_Mans_Esses_at_night.jpg" target="_blank" rel="noopener noreferrer">Nic Redhead</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="license noopener noreferrer">CC BY-SA 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Le_Mans_Esses_at_night.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
     circuitSlug: "circuit-de-monaco",
     slot: "photo-getting-there",
     sizes: [
@@ -541,9 +624,10 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     author: "Japplemedia",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg",
-    credit: "Photo: Japplemedia, CC BY-SA 4.0, via Wikimedia Commons",
+    credit:
+      "Photo: Japplemedia, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg" target="_blank" rel="noopener noreferrer">Japplemedia</a>, via <a href="https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg" target="_blank" rel="noopener noreferrer">Japplemedia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
   },
@@ -558,9 +642,10 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     author: "United Autosports",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:2022_4_Hours_of_Spa-Francorchamps_-_Circuit.jpg",
-    credit: "Photo: United Autosports, CC BY-SA 2.0, via Wikimedia Commons",
+    credit:
+      "Photo: United Autosports, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:2022_4_Hours_of_Spa-Francorchamps_-_Circuit.jpg" target="_blank" rel="noopener noreferrer">United Autosports</a>, via <a href="https://commons.wikimedia.org/wiki/File:2022_4_Hours_of_Spa-Francorchamps_-_Circuit.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:2022_4_Hours_of_Spa-Francorchamps_-_Circuit.jpg" target="_blank" rel="noopener noreferrer">United Autosports</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:2022_4_Hours_of_Spa-Francorchamps_-_Circuit.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY-SA 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
   },
@@ -777,6 +862,59 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/4.0"
   },
   {
+    circuitSlug: "indianapolis-motor-speedway",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Michael Barera",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_May_2026_8.jpg",
+    credit:
+      "Photo: Michael Barera, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_May_2026_8.jpg" target="_blank" rel="noopener noreferrer">Michael Barera</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_May_2026_8.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    alt: "The Indianapolis Motor Speedway infield road course and grandstands, seen from a spectator stand on a sunny May day."
+  },
+  {
+    circuitSlug: "indianapolis-motor-speedway",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Kimaz2412",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_Aerial_August_2018.jpg",
+    credit: "Photo: Kimaz2412, CC BY 2.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_Aerial_August_2018.jpg" target="_blank" rel="noopener noreferrer">Kimaz2412</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_Aerial_August_2018.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    alt: "Aerial view of the Indianapolis Motor Speedway oval, with its grandstands, Pagoda, infield road course and golf course",
+    creditPage: true
+  },
+  {
+    circuitSlug: "indianapolis-motor-speedway",
+    slot: "photo-overview-mobile",
+    sizes: [{ width: 960, height: 1200 }],
+    author: "Michael Barera",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_May_2026_8.jpg",
+    credit:
+      "Photo: Michael Barera, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_May_2026_8.jpg" target="_blank" rel="noopener noreferrer">Michael Barera</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_May_2026_8.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    alt: "The Indianapolis Motor Speedway infield road course and grandstands, seen from a spectator stand on a sunny May day."
+  },
+  {
     circuitSlug: "istanbul-park",
     slot: "photo-getting-there",
     sizes: [
@@ -931,15 +1069,13 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 800, height: 533 },
       { width: 1200, height: 800 }
     ],
-    author: "Arne Müseler / www.arne-mueseler.com",
-    sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Hamad_International_Airport_Doha_Qatar_2.jpg",
-    credit:
-      "Photo: Arne Müseler / www.arne-mueseler.com, CC BY-SA 3.0 de, via Wikimedia Commons",
+    author: "Pit Lane Travel",
+    sourcePageUrl: "https://www.pitlanetravel.com/image-credits",
+    credit: "Graphic: Pit Lane Travel original artwork",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Hamad_International_Airport_Doha_Qatar_2.jpg" target="_blank" rel="noopener noreferrer">Arne Müseler / www.arne-mueseler.com</a>, via <a href="https://commons.wikimedia.org/wiki/File:Hamad_International_Airport_Doha_Qatar_2.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0/de/deed.en" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0 de</a>',
-    licence: "CC BY-SA 3.0 de",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en"
+      'Graphic: <a href="https://www.pitlanetravel.com/image-credits" target="_blank" rel="noopener noreferrer">Pit Lane Travel</a> original artwork',
+    licence: "Original artwork",
+    licenceUrl: "https://www.pitlanetravel.com/image-credits"
   },
   {
     circuitSlug: "lusail-international-circuit",
@@ -949,14 +1085,14 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 1200, height: 675 },
       { width: 1800, height: 1012 }
     ],
-    author: "Trinidade",
+    author: "Box Repsol",
     sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG",
-    credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
+      "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg",
+    credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG" target="_blank" rel="noopener noreferrer">Trinidade</a>, via <a href="https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
-    licence: "CC BY-SA 3.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
   },
   {
     circuitSlug: "lusail-international-circuit",
@@ -965,13 +1101,14 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 800, height: 533 },
       { width: 1200, height: 800 }
     ],
-    author: "Trinidade",
-    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
-    credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
+    author: "Box Repsol",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg",
+    credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Trinidade</a>, via <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
-    licence: "CC BY-SA 3.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
   },
   {
     circuitSlug: "lusail-international-circuit",
@@ -980,13 +1117,14 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 800, height: 533 },
       { width: 1200, height: 800 }
     ],
-    author: "Trinidade",
-    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
-    credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
+    author: "Box Repsol",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg",
+    credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Trinidade</a>, via <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
-    licence: "CC BY-SA 3.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
   },
   {
     circuitSlug: "madring",
@@ -1540,14 +1678,80 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:GP2_2011_Final_Abu_Dhabi_008.jpg" target="_blank" rel="noopener noreferrer">Jamie C2009</a>, via <a href="https://commons.wikimedia.org/wiki/File:GP2_2011_Final_Abu_Dhabi_008.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
     licence: "CC BY 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "tt-circuit-assen",
+    slot: "photo-hero",
+    sizes: [
+      { width: 1600, height: 900, file: "assen-motogp-leaders-2019.webp" },
+      { width: 1800, height: 1012, file: "assen-motogp-leaders-2019-hero-1800.webp" }
+    ],
+    mobile: {
+      width: 960,
+      height: 1200,
+      file: "assen-motogp-leaders-2019-mobile.webp"
+    },
+    author: "Box Repsol",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez_leads_the_group_2019_Assen.jpeg",
+    credit: "Photo: Box Repsol, CC BY 2.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez_leads_the_group_2019_Assen.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="license noopener noreferrer">CC BY 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez_leads_the_group_2019_Assen.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    alt: "MotoGP riders lean through a corner at TT Circuit Assen in front of the packed main grandstand and its glass hospitality deck.",
+    caption:
+      "MotoGP riders pass the main grandstand at TT Circuit Assen (2019)."
+  },
+  {
+    circuitSlug: "tt-circuit-assen",
+    slot: "photo-overview",
+    sizes: [
+      { width: 1600, height: 900, file: "assen-main-grandstand-2006.webp" },
+      { width: 1800, height: 1012, file: "assen-main-grandstand-2006-hero-1800.webp" }
+    ],
+    author: "Algont",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg",
+    credit: "Photo: Algont, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg" target="_blank" rel="noopener noreferrer">Algont</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="license noopener noreferrer">CC BY-SA 3.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    alt: "The wave-roofed main grandstand at TT Circuit Assen with its blue, white and orange seats, and a few motorcycles on the track in front.",
+    caption:
+      "The main grandstand at TT Circuit Assen, seen during a 2006 training session.",
+    creditPage: true
+  },
+  {
+    circuitSlug: "tt-circuit-assen",
+    slot: "photo-overview-mobile",
+    sizes: [
+      { width: 960, height: 1200, file: "assen-main-grandstand-2006-mobile.webp" }
+    ],
+    author: "Algont",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg",
+    credit: "Photo: Algont, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg" target="_blank" rel="noopener noreferrer">Algont</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="license noopener noreferrer">CC BY-SA 3.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    alt: "The wave-roofed main grandstand at TT Circuit Assen with its blue, white and orange seats, and a few motorcycles on the track in front.",
+    caption:
+      "The main grandstand at TT Circuit Assen, seen during a 2006 training session."
   }
 ]
 
 export function circuitPhotoSrc(
-  photo: Pick<CircuitPhoto, "circuitSlug" | "slot">,
+  photo: Pick<CircuitPhoto, "circuitSlug" | "slot"> &
+    Partial<Pick<CircuitPhoto, "sizes">>,
   width: number
 ): string {
-  return `/images/circuits/${photo.circuitSlug}/${photo.slot}-${width}.webp`
+  const file =
+    photo.sizes?.find(size => size.width === width)?.file ??
+    `${photo.slot}-${width}.webp`
+  return `/images/circuits/${photo.circuitSlug}/${file}`
 }
 
 export function circuitPhotoSrcSet(photo: CircuitPhoto): string {
@@ -1565,4 +1769,33 @@ export function findCircuitPhoto(
       photo => photo.circuitSlug === circuitSlug && photo.slot === slot
     ) ?? null
   )
+}
+
+export function nightHeroPhoto(photo: CircuitPhoto): NightHeroPhoto | null {
+  const { mobile, alt } = photo
+  const size = photo.sizes[0]
+  if (!photo.night || !mobile || !alt || !size) return null
+  return {
+    src: circuitPhotoSrc(photo, size.width),
+    srcSet: circuitPhotoSrcSet(photo),
+    width: size.width,
+    height: size.height,
+    alt,
+    creditHtml: photo.creditHtml,
+    mobile: {
+      src: `/images/circuits/${photo.circuitSlug}/${mobile.file}`,
+      width: mobile.width,
+      height: mobile.height
+    }
+  }
+}
+
+/** The night photograph a race page opens with, when one is filed for it. */
+export function raceNightHero(
+  raceSlug: string | null | undefined
+): NightHeroPhoto | null {
+  const photo = CIRCUIT_PHOTOS.find(entry =>
+    entry.racePages?.some(race => race.slug === raceSlug)
+  )
+  return photo ? nightHeroPhoto(photo) : null
 }

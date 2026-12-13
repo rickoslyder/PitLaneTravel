@@ -13,6 +13,8 @@ import { Toggle } from "@/components/ui/toggle"
 
 interface WeatherAndScheduleProps {
   race: RaceWithDetails
+  /** Placeholder day labels, not official times. Hidden on the race Schedule tab. */
+  showGenericSchedule?: boolean
 }
 
 interface WeatherData {
@@ -44,7 +46,10 @@ const getWeatherIcon = (conditions: string) => {
   return <Sun className="size-6" />
 }
 
-export function WeatherAndSchedule({ race }: WeatherAndScheduleProps) {
+export function WeatherAndSchedule({
+  race,
+  showGenericSchedule = true
+}: WeatherAndScheduleProps) {
   const [weather, setWeather] = useState<WeatherData>({ metric: [], us: [] })
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
@@ -213,31 +218,36 @@ export function WeatherAndSchedule({ race }: WeatherAndScheduleProps) {
         </Card>
       )}
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Race Weekend Schedule</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3">
-          {sessions.map(session => (
-            <div key={session.description} className="flex items-center gap-2">
-              <div className="bg-primary/10 size-2 rounded-full" />
-              <span>
-                {formatRaceCalendarDate(
-                  session.date,
-                  {
-                    weekday: "short",
-                    month: "short",
-                    day: "numeric"
-                  },
-                  race.circuit?.timezone_id
-                )}
-              </span>
-              <span>-</span>
-              <span>{session.description}</span>
-            </div>
-          ))}
-        </CardContent>
-      </Card>
+      {showGenericSchedule ? (
+        <Card>
+          <CardHeader>
+            <CardTitle>Race Weekend Schedule</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            {sessions.map(session => (
+              <div
+                key={session.description}
+                className="flex items-center gap-2"
+              >
+                <div className="bg-primary/10 size-2 rounded-full" />
+                <span>
+                  {formatRaceCalendarDate(
+                    session.date,
+                    {
+                      weekday: "short",
+                      month: "short",
+                      day: "numeric"
+                    },
+                    race.circuit?.timezone_id
+                  )}
+                </span>
+                <span>-</span>
+                <span>{session.description}</span>
+              </div>
+            ))}
+          </CardContent>
+        </Card>
+      ) : null}
     </div>
   )
 }

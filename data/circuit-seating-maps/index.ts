@@ -1,5 +1,6 @@
 import { monzaSeatingMap } from "@/data/circuit-seating-maps/autodromo-nazionale-monza"
 import { monacoSeatingMap } from "@/data/circuit-seating-maps/circuit-de-monaco"
+import { madringSeatingMap } from "@/data/circuit-seating-maps/madring"
 import { silverstoneSeatingMap } from "@/data/circuit-seating-maps/silverstone-circuit"
 import { yasMarinaSeatingMap } from "@/data/circuit-seating-maps/yas-marina-circuit"
 import type { CircuitSeatingMapConfig } from "@/data/circuit-seating-maps/types"
@@ -17,6 +18,7 @@ import type { CircuitSeatingMapConfig } from "@/data/circuit-seating-maps/types"
  * `CircuitSeatingMap` with that image and no pins.
  */
 const SEATING_MAPS: Record<string, CircuitSeatingMapConfig> = {
+  [madringSeatingMap.circuitSlug]: madringSeatingMap,
   [monacoSeatingMap.circuitSlug]: monacoSeatingMap,
   [monzaSeatingMap.circuitSlug]: monzaSeatingMap,
   [silverstoneSeatingMap.circuitSlug]: silverstoneSeatingMap,

@@ -161,3 +161,97 @@ describe("read-time race status projection", () => {
     expect(source).toMatch(/Failed to get race/)
   })
 })
+
+describe("race write unique-violation messages", () => {
+  const originalDatabaseUrl = process.env.DATABASE_URL
+
+  beforeEach(() => {
+    vi.resetModules()
+    vi.restoreAllMocks()
+    process.env.DATABASE_URL = DATABASE_URL
+    delete (globalThis as { _db?: unknown })._db
+    delete (globalThis as { _client?: unknown })._client
+  })
+
+  afterEach(() => {
+    if (originalDatabaseUrl === undefined) {
+      delete process.env.DATABASE_URL
+    } else {
+      process.env.DATABASE_URL = originalDatabaseUrl
+    }
+    delete (globalThis as { _db?: unknown })._db
+    delete (globalThis as { _client?: unknown })._client
+  })
+
+  function pgUnique(constraint: string) {
+    return Object.assign(new Error("duplicate key value violates unique constraint"), {
+      code: "23505",
+      constraint_name: constraint
+    })
+  }
+
+  async function loadWithFailingWrite(error: Error) {
+    const returning = vi.fn(async () => {
+      throw error
+    })
+    const insert = vi.fn(() => ({ values: vi.fn(() => ({ returning })) }))
+    const update = vi.fn(() => ({
+      set: vi.fn(() => ({ where: vi.fn(() => ({ returning })) }))
+    }))
+    const postgres = vi.fn((..._args: unknown[]) => ({ end: vi.fn() }))
+    const drizzle = vi.fn((..._args: unknown[]) => ({ insert, update }))
+    vi.spyOn(console, "log").mockImplementation(() => undefined)
+    vi.spyOn(console, "error").mockImplementation(() => undefined)
+    vi.doMock("@/lib/auth", () => ({
+      AuthError: class AuthError extends Error {},
+      requireAdmin: vi.fn()
+    }))
+    vi.doMock("postgres", () => ({ default: postgres }))
+    vi.doMock("drizzle-orm/postgres-js", () => ({ drizzle }))
+    return import("./races-actions")
+  }
+
+  const newRace = {
+    name: "Test Race",
+    date: new Date("2026-08-30T00:00:00Z"),
+    season: 2026,
+    round: 16,
+    country: "United States",
+    circuitId: VALID_RACE_ID,
+    seriesId: VALID_RACE_ID,
+    status: "upcoming" as const,
+    isSprintWeekend: false
+  }
+
+  it("blames the round only when the round index fires", async () => {
+    const { createRaceAction } = await loadWithFailingWrite(
+      pgUnique("races_series_season_round_active_idx")
+    )
+    const result = await createRaceAction(newRace)
+    expect(result.isSuccess).toBe(false)
+    expect(result.message).toMatch(/^Round 16 is already taken/)
+  })
+
+  it("reports a slug clash on create instead of a round clash", async () => {
+    const { createRaceAction } = await loadWithFailingWrite(pgUnique("races_slug_key"))
+    const result = await createRaceAction(newRace)
+    expect(result.isSuccess).toBe(false)
+    expect(result.message).toMatch(/URL slug/)
+    expect(result.message).not.toMatch(/round/i)
+  })
+
+  it("reports an OpenF1 key clash on update", async () => {
+    const { updateRaceAction } = await loadWithFailingWrite(
+      pgUnique("races_openf1_session_key_key")
+    )
+    const result = await updateRaceAction(VALID_RACE_ID, { openf1SessionKey: 9 })
+    expect(result.isSuccess).toBe(false)
+    expect(result.message).toMatch(/OpenF1 session key/)
+  })
+
+  it("still returns the generic failure for non-unique errors", async () => {
+    const { updateRaceAction } = await loadWithFailingWrite(new Error("connection reset"))
+    const result = await updateRaceAction(VALID_RACE_ID, { name: "x" })
+    expect(result).toEqual({ isSuccess: false, message: "Failed to update race" })
+  })
+})

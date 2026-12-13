@@ -1,0 +1,77 @@
+{
+  "race_slug": "london-e-prix-2026-race-2-formula-e-2026",
+  "series": "Formula E",
+  "season": "2025-26 (Season 12)",
+  "round": 17,
+  "circuit_slug": "excel-london-circuit",
+  "weekend_start": "2026-08-14",
+  "weekend_end": "2026-08-16",
+  "sessions": [
+    {
+      "name": "Free Practice 3",
+      "start_local": "2026-08-16T08:30:00+01:00",
+      "start_utc": "2026-08-16T07:30:00Z",
+      "tz": "Europe/London",
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-hankook-london-e-prix"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-08-16T10:40:00+01:00",
+      "start_utc": "2026-08-16T09:40:00Z",
+      "tz": "Europe/London",
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-hankook-london-e-prix"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-08-16T15:05:00+01:00",
+      "start_utc": "2026-08-16T14:05:00Z",
+      "tz": "Europe/London",
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-hankook-london-e-prix"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Taylor Barnard",
+        "team": "DS Penske",
+        "time_or_gap": "42:19.363"
+      },
+      {
+        "pos": 2,
+        "driver": "Nyck De Vries",
+        "team": "Mahindra Racing",
+        "time_or_gap": "+0.614"
+      },
+      {
+        "pos": 3,
+        "driver": "Edoardo Mortara",
+        "team": "Mahindra Racing",
+        "time_or_gap": "+6.087"
+      }
+    ],
+    "pole": {
+      "driver": "Nyck De Vries",
+      "team": "Mahindra Racing",
+      "time": "1:06.925",
+      "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=17-london&session=qualifying"
+    },
+    "fastest_lap": {
+      "driver": "Dan Ticktum",
+      "team": "CUPRA KIRO",
+      "time": "1:08.135",
+      "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=17-london&session=race&q=fastest-lap"
+    },
+    "laps_completed": 35,
+    "laps_source_url": "https://assets.contentstack.io/v3/assets/blte77f57883ea46be1/bltad6d43d75a0fcc28/6a81da240e650d53a89ef0a9/FE_London_Race_2.pdf",
+    "classification_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=17-london&session=race",
+    "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=17-london&session=race"
+  },
+  "circuit": {
+    "length_km": null,
+    "laps": 35,
+    "lap_record": null,
+    "source_url": "https://www.fiaformulae.com/en/results-and-standings?season=12&round=17-london&session=race"
+  }
+}

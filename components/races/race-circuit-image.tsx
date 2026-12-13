@@ -71,6 +71,9 @@ export function RaceCircuitImage({
         accentColor={fallback?.accentColor}
         country={fallback?.country}
         dateLabel={fallback?.dateLabel}
+        circuitType={fallback?.circuitType}
+        ticketLabel={fallback?.ticketLabel}
+        ticketStatus={fallback?.ticketStatus}
         alt={fallback?.alt || alt}
         compact={compact}
       />
@@ -79,6 +82,7 @@ export function RaceCircuitImage({
 
   const creditNode = credit ? (
     <div
+      data-race-photo-credit-anchor=""
       className={compact ? undefined : "absolute inset-x-0 bottom-0 z-10"}
       onClick={event => event.stopPropagation()}
     >

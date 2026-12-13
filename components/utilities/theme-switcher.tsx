@@ -9,7 +9,7 @@ This client component provides a theme switcher for the app.
 import { cn } from "@/lib/utils"
 import { Moon, Sun } from "lucide-react"
 import { useTheme } from "next-themes"
-import { ButtonHTMLAttributes, ReactNode } from "react"
+import { ButtonHTMLAttributes, ReactNode, useEffect, useState } from "react"
 
 interface ThemeSwitcherProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children?: ReactNode
@@ -17,7 +17,12 @@ interface ThemeSwitcherProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 export const ThemeSwitcher = ({ className, ...props }: ThemeSwitcherProps) => {
   const { setTheme, theme } = useTheme()
-  const isDark = theme === "dark"
+  // The server can't know the stored theme, so the first client render
+  // matches the server (light icon) and the real theme shows after mount.
+  // Reading it during hydration made dark-mode pages fail to hydrate.
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+  const isDark = mounted && theme === "dark"
 
   const handleChange = (next: "dark" | "light") => {
     localStorage.setItem("theme", next)

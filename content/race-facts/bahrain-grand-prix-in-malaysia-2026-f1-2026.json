@@ -1,0 +1,95 @@
+{
+  "race_slug": "bahrain-grand-prix-in-malaysia-2026-f1-2026",
+  "series": "Formula 1",
+  "season": 2026,
+  "round": 16,
+  "circuit_slug": "petronas-sepang-international-circuit",
+  "weekend_start": "2026-10-02",
+  "weekend_end": "2026-10-04",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2026-10-02T12:30:00+08:00",
+      "start_utc": "2026-10-02T04:30:00Z",
+      "tz": "Asia/Kuala_Lumpur",
+      "source_url": "https://www.formula1.com/en/racing/2026/bahrain"
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2026-10-02T16:00:00+08:00",
+      "start_utc": "2026-10-02T08:00:00Z",
+      "tz": "Asia/Kuala_Lumpur",
+      "source_url": "https://www.formula1.com/en/racing/2026/bahrain"
+    },
+    {
+      "name": "Practice 3",
+      "start_local": "2026-10-03T12:30:00+08:00",
+      "start_utc": "2026-10-03T04:30:00Z",
+      "tz": "Asia/Kuala_Lumpur",
+      "source_url": "https://www.formula1.com/en/racing/2026/bahrain"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-10-03T16:00:00+08:00",
+      "start_utc": "2026-10-03T08:00:00Z",
+      "tz": "Asia/Kuala_Lumpur",
+      "source_url": "https://www.formula1.com/en/racing/2026/bahrain"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-10-04T15:00:00+08:00",
+      "start_utc": "2026-10-04T07:00:00Z",
+      "tz": "Asia/Kuala_Lumpur",
+      "source_url": "https://www.formula1.com/en/racing/2026/bahrain"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Max Verstappen",
+        "team": "Oracle Red Bull Racing",
+        "time_or_gap": "1:47:14.808"
+      },
+      {
+        "pos": 2,
+        "driver": "Andrea Kimi Antonelli",
+        "team": "Mercedes",
+        "time_or_gap": "+2.307"
+      },
+      {
+        "pos": 3,
+        "driver": "Lewis Hamilton",
+        "team": "Ferrari",
+        "time_or_gap": "+4.919"
+      }
+    ],
+    "pole": {
+      "driver": "Max Verstappen",
+      "team": "Oracle Red Bull Racing",
+      "time": "1:35.130",
+      "source_url": "https://www.formula1.com/en/results/2026/races/1308/bahrain/qualifying"
+    },
+    "fastest_lap": {
+      "driver": "Max Verstappen",
+      "time": "1:38.220",
+      "lap": 55,
+      "source_url": "https://www.formula1.com/en/results/2026/races/1308/bahrain/fastest-laps"
+    },
+    "laps_completed": 55,
+    "classification_url": "https://www.fia.com/system/files/decision-document/2026_bahrain_grand_prix_in_malaysia_-_final_race_classification.pdf",
+    "source_url": "https://www.formula1.com/en/results/2026/races/1308/bahrain/race-result"
+  },
+  "circuit": {
+    "length_km": 5.543,
+    "laps": 56,
+    "lap_record": {
+      "time": "1:34.080",
+      "holder": "Sebastian Vettel",
+      "year": 2017,
+      "definition": "F1 race lap record (fastest lap in a Formula 1 race at Sepang), as listed by formula1.com"
+    },
+    "source_url": "https://www.formula1.com/en/racing/2026/bahrain"
+  }
+}

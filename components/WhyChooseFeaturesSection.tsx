@@ -14,13 +14,18 @@ import { siteCopy } from "@/config/site-copy"
 const featureIcons = [Calendar, MapPin, GitCompare]
 
 export default function WhyChooseFeaturesSection({
-  packagesLive = false
+  packagesLive = false,
+  calendarCard
 }: {
   packagesLive?: boolean
+  calendarCard?: { title: string; description: string }
 }) {
   const section = siteCopy(packagesLive).whyChoose
   const features = section.cards.map((card, index) => ({
     ...card,
+    title: index === 0 && calendarCard ? calendarCard.title : card.title,
+    description:
+      index === 0 && calendarCard ? calendarCard.description : card.description,
     icon: featureIcons[index] ?? Calendar
   }))
   const [activeFeature, setActiveFeature] = useState<number | null>(null)

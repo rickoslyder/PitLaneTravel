@@ -437,7 +437,7 @@ test.describe("production smoke", () => {
     }
   })
 
-  test("sitemap lists /cancellation and /packages, leaves out /races/compare, and drops finished races", async ({
+  test("sitemap lists /cancellation, /packages, and finished races, and leaves out /races/compare", async ({
     request
   }) => {
     // The production build runs before this fixture inserts races. A sitemap
@@ -452,10 +452,11 @@ test.describe("production smoke", () => {
     expect(xml).toContain(
       `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
     )
-    expect(xml).not.toContain(
+    expect(xml).toContain(
       `https://www.pitlanetravel.com/races/${E2E_RACE_COMPLETED_SLUG}`
     )
-    expect(xml).not.toContain(
+    // Cancelled race pages are still published and indexable, so they are listed.
+    expect(xml).toContain(
       `https://www.pitlanetravel.com/races/${E2E_RACE_CANCELLED_SLUG}`
     )
   })
@@ -504,8 +505,8 @@ test.describe("production smoke", () => {
     await expectShareMetadata(
       `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
     )
-    await page.getByRole("tab", { name: "Schedule" }).click()
-    await expect(page).toHaveURL(/[?&]tab=schedule(?:&|$)/)
+    await page.getByRole("tab", { name: "Tickets" }).click()
+    await expect(page).toHaveURL(/[?&]tab=tickets(?:&|$)/)
     await expectShareMetadata(
       `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
     )
@@ -527,6 +528,35 @@ test.describe("production smoke", () => {
       "https://www.pitlanetravel.com/guides/which-race-first-2027"
     )
     expect(await jsonLdTypes()).toContain("Article")
+  })
+
+  test("hides empty schedule, itinerary and reviews tabs and falls back from a hidden tab link", async ({
+    page
+  }) => {
+    const response = await page.goto(`/races/${E2E_RACE_SLUG}?tab=schedule`)
+    expect(response?.ok()).toBeTruthy()
+    await expect(
+      page.getByRole("heading", { name: E2E_RACE_NAME, exact: true })
+    ).toBeVisible()
+
+    await expect(page.getByRole("tab", { name: "Information" })).toBeVisible()
+    await expect(page.getByRole("tab", { name: "Tickets" })).toBeVisible()
+    await expect(page.getByRole("tab", { name: "Travel" })).toBeVisible()
+    await expect(page.getByRole("tab", { name: "Schedule" })).toHaveCount(0)
+    await expect(page.getByRole("tab", { name: "Reviews" })).toHaveCount(0)
+    await expect(page.getByRole("tab", { name: "Itinerary" })).toHaveCount(0)
+
+    await expect(page).toHaveURL(/[?&]tab=info(?:&|$)/)
+    await expect(page.locator('link[rel="canonical"]')).toHaveCount(1)
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
+    )
+    await expect(
+      page.getByText("Thursday session — check organizer")
+    ).toHaveCount(0)
+    await expect(page.getByText(/Based on 0 reviews/)).toHaveCount(0)
+    await expect(page.getByText("Karting Experience")).toHaveCount(0)
   })
 
   test("imageless race cards render the designed fallback, not placeholder.jpg", async ({
@@ -595,7 +625,20 @@ async function assertImagelessRaceCard(page: Page): Promise<void> {
   const fallback = card.locator("[data-race-image-fallback]")
   await expect(fallback).toBeVisible()
   await expect(fallback).toContainText(E2E_IMAGELESS_CIRCUIT_NAME)
-  await expect(fallback).toContainText("FE")
+  // Listing cards lay their own series badge over the fallback, so there
+  // the fallback names the series only in its accessible label. Home cards
+  // have no badge, so the fallback shows the series chip itself.
+  const overlay = card.locator(".race-listing-badges-overlay")
+  if ((await overlay.count()) > 0) {
+    await expect(overlay).toContainText("FE")
+    await expect(fallback).toHaveAttribute("aria-label", /^FE /)
+    await expect(fallback).not.toContainText("FE")
+  } else {
+    // Grid cards paint their own series badge over the tile and the tile
+    // leaves its chip out, so the series shows once on the card either way.
+    await expect(card).toContainText("FE")
+    await expect(fallback).toHaveAttribute("aria-label", /^FE /)
+  }
   await expect(fallback.locator("[data-country-flag]")).toHaveText("🇵🇹")
   await expect(card.locator("img")).toHaveCount(0)
 }
@@ -686,3 +729,41 @@ async function assertPageOmitsPlaceholderPhoto(
   const html = await page.content()
   expect(html, label).not.toContain("placeholder.jpg")
 }
+
+test("/races in dark mode computes every dark brand token, before and after the full sheet loads", async ({
+  page
+}) => {
+  await page.addInitScript(() => {
+    try {
+      window.localStorage.setItem("theme", "dark")
+    } catch {
+      // Storage blocked: the test below then fails on the dark class.
+    }
+  })
+  const brandTokens = () =>
+    page.evaluate(() => {
+      const style = getComputedStyle(document.documentElement)
+      return {
+        dark: document.documentElement.classList.contains("dark"),
+        brand: style.getPropertyValue("--brand").trim().toLowerCase(),
+        brandText: style.getPropertyValue("--brand-text").trim().toLowerCase(),
+        brandTint: style.getPropertyValue("--brand-tint").trim().toLowerCase()
+      }
+    })
+  const response = await page.goto("/races", { waitUntil: "domcontentloaded" })
+  expect(response?.ok()).toBeTruthy()
+  await expect(page.locator("html")).toHaveClass(/\bdark\b/)
+  expect(await brandTokens()).toEqual({
+    dark: true,
+    brand: "#d9a273",
+    brandText: "#d9a273",
+    brandTint: "#2a2622"
+  })
+  await page.waitForLoadState("networkidle")
+  expect(await brandTokens()).toEqual({
+    dark: true,
+    brand: "#d9a273",
+    brandText: "#d9a273",
+    brandTint: "#2a2622"
+  })
+})

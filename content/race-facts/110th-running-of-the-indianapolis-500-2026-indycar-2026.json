@@ -1,0 +1,188 @@
+{
+  "race_slug": "110th-running-of-the-indianapolis-500-2026-indycar-2026",
+  "series": "IndyCar",
+  "season": 2026,
+  "round": 7,
+  "circuit_slug": "indianapolis-motor-speedway",
+  "weekend_start": "2026-05-12",
+  "weekend_end": "2026-05-24",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2026-05-12T12:00:00-04:00",
+      "start_utc": "2026-05-12T16:00:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    },
+    {
+      "name": "Practice 1",
+      "start_local": "2026-05-12T16:00:00-04:00",
+      "start_utc": "2026-05-12T20:00:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2026-05-13T12:00:00-04:00",
+      "start_utc": "2026-05-13T16:00:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2026-05-13T16:00:00-04:00",
+      "start_utc": "2026-05-13T20:00:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    },
+    {
+      "name": "Practice 3",
+      "start_local": "2026-05-14T12:00:00-04:00",
+      "start_utc": "2026-05-14T16:00:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    },
+    {
+      "name": "Practice 3",
+      "start_local": "2026-05-14T16:00:00-04:00",
+      "start_utc": "2026-05-14T20:00:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    },
+    {
+      "name": "Fast Friday",
+      "start_local": "2026-05-15T14:30:00-04:00",
+      "start_utc": "2026-05-15T18:30:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    },
+    {
+      "name": "Fast Friday",
+      "start_local": "2026-05-15T15:00:00-04:00",
+      "start_utc": "2026-05-15T19:00:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    },
+    {
+      "name": "Fast Friday",
+      "start_local": "2026-05-15T17:00:00-04:00",
+      "start_utc": "2026-05-15T21:00:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    },
+    {
+      "name": "Practice 6",
+      "start_local": "2026-05-17T09:30:00-04:00",
+      "start_utc": "2026-05-17T13:30:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    },
+    {
+      "name": "Qualifying (All Cars)",
+      "start_local": "2026-05-17T12:00:00-04:00",
+      "start_utc": "2026-05-17T16:00:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    },
+    {
+      "name": "Qualifying (Top-12)",
+      "start_local": "2026-05-17T16:00:00-04:00",
+      "start_utc": "2026-05-17T20:00:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    },
+    {
+      "name": "Qualifying (Firestone Fast 6)",
+      "start_local": "2026-05-17T18:00:00-04:00",
+      "start_utc": "2026-05-17T22:00:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    },
+    {
+      "name": "Practice 7",
+      "start_local": "2026-05-18T13:00:00-04:00",
+      "start_utc": "2026-05-18T17:00:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    },
+    {
+      "name": "Carb Day Final Practice",
+      "start_local": "2026-05-22T11:00:00-04:00",
+      "start_utc": "2026-05-22T15:00:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    },
+    {
+      "name": "Oscar Mayer Wienie 500",
+      "start_local": "2026-05-22T14:00:00-04:00",
+      "start_utc": "2026-05-22T18:00:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    },
+    {
+      "name": "Pit Stop Competition",
+      "start_local": "2026-05-22T14:30:00-04:00",
+      "start_utc": "2026-05-22T18:30:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    },
+    {
+      "name": "Pre-Race",
+      "start_local": "2026-05-24T10:00:00-04:00",
+      "start_utc": "2026-05-24T14:00:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-05-24T12:30:00-04:00",
+      "start_utc": "2026-05-24T16:30:00Z",
+      "tz": "America/Indiana/Indianapolis",
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Felix Rosenqvist",
+        "team": "Meyer Shank w/ Curb-Agajanian",
+        "time_or_gap": "3:05:09.6471"
+      },
+      {
+        "pos": 2,
+        "driver": "David Malukas",
+        "team": "Team Penske",
+        "time_or_gap": "+0.0233"
+      },
+      {
+        "pos": 3,
+        "driver": "Scott McLaughlin",
+        "team": "Team Penske",
+        "time_or_gap": "+0.4205"
+      }
+    ],
+    "pole": {
+      "driver": "Alex Palou",
+      "team": "Chip Ganassi Racing",
+      "time": null,
+      "session": "Qualifying - Firestone Fast 6"
+    },
+    "fastest_lap": {
+      "driver": "Conor Daly",
+      "team": "Dreyer & Reinbold Racing",
+      "time": "39.9777"
+    },
+    "laps_completed": 200,
+    "classification_url": "https://www.indycar.com/results/ntt-indycar-series/2026/110th-running-of-the-indianapolis-500/race",
+    "source_url": "https://www.indycar.com/results/ntt-indycar-series/2026/110th-running-of-the-indianapolis-500/race"
+  },
+  "circuit": {
+    "length_km": 4.023,
+    "length_mi": 2.5,
+    "laps": 200,
+    "lap_record": null,
+    "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis-500"
+  }
+}

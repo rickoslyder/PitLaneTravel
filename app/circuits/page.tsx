@@ -2,13 +2,19 @@ import { cache } from "react"
 import type { Metadata } from "next"
 import Link from "next/link"
 import { getHubCircuitsAction } from "@/actions/db/circuits-actions"
+import { getCircuitTravelAction } from "@/actions/db/circuit-travel-actions"
 import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { circuitsCrumb, homeCrumb } from "@/lib/breadcrumbs"
 import {
+  groupCircuitTravel,
+  listedHubCircuits
+} from "@/lib/circuit-hub-visibility"
+import {
   circuitIndexEntries,
   circuitIndexHref,
+  circuitIndexPendingGuidesCopy,
   circuitIndexSeo,
   circuitIndexView
 } from "@/lib/circuit-index"
@@ -21,22 +27,36 @@ interface PageProps {
 
 /** Shared by `generateMetadata` and the page body. */
 const loadEntries = cache(async () => {
-  const [hubs, guided] = await Promise.all([
+  const [hubs, guided, travel] = await Promise.all([
     getHubCircuitsAction(),
-    getCircuitsWithGrandstandsAction()
+    getCircuitsWithGrandstandsAction(),
+    getCircuitTravelAction()
   ])
-  return circuitIndexEntries(
-    hubs.isSuccess ? hubs.data : [],
-    guided.isSuccess ? guided.data : []
-  )
+  const allHubs = hubs.isSuccess ? hubs.data : []
+  const guidedCircuits = guided.isSuccess ? guided.data : []
+  // If travel data cannot be read, keep the full list rather than hiding
+  // filled hubs that only have stored airports.
+  const listed = travel.isSuccess
+    ? listedHubCircuits(
+        allHubs,
+        groupCircuitTravel(travel.data.locations, travel.data.transport)
+      )
+    : allHubs
+  return {
+    // Listed hubs only: stubs stay off the index until they are filled.
+    entries: circuitIndexEntries(listed, guidedCircuits),
+    // Every hub, including hidden stubs, so series chips stay complete.
+    seriesEntries: circuitIndexEntries(allHubs, guidedCircuits)
+  }
 })
 
 export async function generateMetadata({
   searchParams
 }: PageProps): Promise<Metadata> {
   const { series } = await searchParams
+  const { entries, seriesEntries } = await loadEntries()
   const { title, description } = circuitIndexSeo(
-    circuitIndexView(await loadEntries(), series)
+    circuitIndexView(entries, series, seriesEntries)
   )
   // Filtered lists share the canonical of the full index.
   const seo = pageSeo("/circuits")
@@ -51,11 +71,15 @@ export async function generateMetadata({
 /** Circuits index: each circuit once, with its series and its pages. */
 export default async function CircuitsPage({ searchParams }: PageProps) {
   const { series } = await searchParams
+  const { entries, seriesEntries } = await loadEntries()
   const {
     filters,
     selected,
     entries: circuits
-  } = circuitIndexView(await loadEntries(), series)
+  } = circuitIndexView(entries, series, seriesEntries)
+  const pendingGuides = selected
+    ? circuitIndexPendingGuidesCopy(selected)
+    : null
   const hubItems = circuits.flatMap(circuit =>
     circuit.hubPath ? [{ name: circuit.name, path: circuit.hubPath }] : []
   )
@@ -86,11 +110,7 @@ export default async function CircuitsPage({ searchParams }: PageProps) {
       ) : null}
       <PageIntro
         title="Circuits"
-        lede={
-          <>
-            Pick a circuit to see its races and how to plan the trip.
-          </>
-        }
+        lede={<>Pick a circuit to see its races and how to plan the trip.</>}
       />
 
       {filters.length > 1 ? (
@@ -149,6 +169,16 @@ export default async function CircuitsPage({ searchParams }: PageProps) {
             </li>
           ))}
         </ul>
+      ) : pendingGuides ? (
+        <p className="text-muted-foreground">
+          {pendingGuides.message}{" "}
+          <Link
+            href={pendingGuides.calendarHref}
+            className="text-foreground underline"
+          >
+            {pendingGuides.calendarLabel}
+          </Link>
+        </p>
       ) : (
         <p className="text-muted-foreground">
           <Link href="/races" className="text-foreground underline">

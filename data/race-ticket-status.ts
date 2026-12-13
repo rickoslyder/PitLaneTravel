@@ -7,15 +7,83 @@ export type RaceTicketStatus =
   | "waitlist"
   | "coming_soon"
   | "register_interest"
+  /** Only existing holders or a presale can buy. */
+  | "renewals_or_presale_only"
+  | "sold_out"
+
+export interface RaceTicketPriceLine {
+  label: string
+  price: string
+}
+
+/** Entry prices as listed by the seller on the date in `checkedOn`. */
+export interface RaceTicketPrices {
+  headline: string
+  lines: readonly RaceTicketPriceLine[]
+  note: string
+}
 
 export interface RaceTicketStatusEntry {
   status: RaceTicketStatus
   checkedOn: string
   sellerUrl: string
   sellerName: string
+  /** yyyy-MM-dd that sales opened, when an official source gives it. */
+  onSaleDate?: string
+  /** The official announcement that gives `onSaleDate`. */
+  onSaleSourceUrl?: string
+  prices?: RaceTicketPrices
+  /**
+   * This check is newer than the stored ticket rows, so the Tickets tab shows
+   * it in place of a row that still says "not on sale".
+   */
+  replacesStoredListing?: boolean
 }
 
 const CHECKED_ON = "2026-11-28"
+const CHECKED_ON_INDY_2027 = "2026-12-07"
+
+const SPA_WEC_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "From €40 for Thursday and Friday, €55 for Saturday (race day) or €65 for the weekend",
+  lines: [
+    { label: "Weekend general admission", price: "€65" },
+    { label: "Weekend general admission with paddock", price: "€100" },
+    {
+      label: "Weekend general admission with paddock and 1 pit walk",
+      price: "€120"
+    },
+    {
+      label: "Weekend general admission with paddock and 2 pit walks",
+      price: "€140"
+    },
+    {
+      label: "Thursday paddock and Friday general admission",
+      price: "€40"
+    },
+    {
+      label:
+        "Thursday paddock and Friday general admission with Friday paddock",
+      price: "€45"
+    },
+    {
+      label:
+        "Thursday paddock and Friday general admission with Friday paddock and pit walk",
+      price: "€65"
+    },
+    { label: "Saturday general admission", price: "€55" },
+    { label: "Saturday general admission with paddock", price: "€80" },
+    {
+      label: "Saturday general admission with paddock and pit walk",
+      price: "€100"
+    },
+    { label: "Friday paddock", price: "€10" },
+    { label: "Saturday paddock", price: "€25" },
+    { label: "Weekend paddock", price: "€35" },
+    { label: "Pit walk", price: "€20" }
+  ],
+  note: "Prices include service costs. Children aged 12 and under get free access matching the accompanying adult's ticket type. Every child needs a pit-walk ticket."
+}
 
 export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   "bahrain-grand-prix-2027-f1-2027": {
@@ -158,8 +226,9 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "abu-dhabi-grand-prix-2027-f1-2027": {
     status: "waitlist",
-    checkedOn: CHECKED_ON,
-    sellerUrl: "https://ticketing.formula1.com/abu-dhabi/",
+    checkedOn: "2026-11-29",
+    sellerUrl:
+      "https://ticketing.formula1.com/tickets/en/abu-dhabi/general-admission-f1-yas-marina-waitlist",
     sellerName: "Official F1 ticket store"
   },
   "abu-dhabi-grand-prix-2026-f1-2026": {
@@ -247,10 +316,10 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-qatar-2027-motogp-2027": {
-    status: "coming_soon",
-    checkedOn: CHECKED_ON,
-    sellerUrl: "https://tickets.motogp.com/en/",
-    sellerName: "Official MotoGP ticket store"
+    status: "on_sale",
+    checkedOn: "2026-11-29",
+    sellerUrl: "https://tickets.lcsc.qa",
+    sellerName: "Lusail International Circuit ticket shop"
   },
   "grand-prix-of-spain-2027-motogp-2027": {
     status: "coming_soon",
@@ -265,10 +334,22 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027": {
-    status: "coming_soon",
-    checkedOn: CHECKED_ON,
-    sellerUrl: "https://tickets.motogp.com/en/",
-    sellerName: "Official MotoGP ticket store"
+    status: "on_sale",
+    checkedOn: "2026-12-07",
+    sellerUrl: "https://tickets.motogp.com/en/21141-netherlands/",
+    sellerName: "Official MotoGP ticket store",
+    replacesStoredListing: true
+  },
+  "totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027": {
+    status: "on_sale",
+    checkedOn: "2026-12-07",
+    sellerUrl:
+      "https://www.ticketmaster.be/artist/totalenergies-6-hours-of-spa-francorchamps-tickets/965907",
+    sellerName: "Ticketmaster Belgium",
+    onSaleDate: "2026-06-16",
+    onSaleSourceUrl:
+      "https://www.fiawec.com/en/news/2027-tickets-on-sale-for-imola-silverstone-and-spa/13636",
+    prices: SPA_WEC_2027_PRICES
   },
   "grand-prix-of-portugal-2027-motogp-2027": {
     status: "coming_soon",
@@ -431,5 +512,115 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     checkedOn: CHECKED_ON,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
+  },
+  "111th-running-of-the-indianapolis-500-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.indianapolismotorspeedway.com",
+    sellerName: "Indianapolis Motor Speedway"
+  },
+  "grand-prix-of-long-beach-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://gplb.com/tickets",
+    sellerName: "Acura Grand Prix of Long Beach ticket office"
+  },
+  "grand-prix-of-st-petersburg-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.gpstpete.com/buy-tickets/ticket-options",
+    sellerName: "Firestone Grand Prix of St. Petersburg ticket page"
+  },
+  "indy-grand-prix-at-barber-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.indyalabama.com/ticket-types/",
+    sellerName: "Children's of Alabama Indy Grand Prix ticket page"
+  },
+  "grand-prix-of-barcelona-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://indycarbarcelona.circuitcat.com",
+    sellerName: "Circuit de Barcelona-Catalunya official ticket site"
+  },
+  "indy-at-mid-ohio-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl:
+      "https://www.midohio.com/tickets-m/the-honda-indy-200-at-mid-ohio-indycar",
+    sellerName: "Mid-Ohio Sports Car Course ticket page"
+  },
+  "indycar-at-kansas-speedway-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.kansasspeedway.com/events/cup-spring/",
+    sellerName: "Kansas Speedway"
+  },
+  "indycar-at-phoenix-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.phoenixraceway.com/events/spring-cup-race/",
+    sellerName: "Phoenix Raceway spring weekend tickets"
+  },
+  "grand-prix-of-arlington-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.gparlington.com/buy-tickets/ticket-prices",
+    sellerName: "Java House Grand Prix of Arlington ticket prices"
+  },
+  "grand-prix-at-road-america-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.roadamerica.com/xpel-grand-prix-indycar-weekend",
+    sellerName: "Road America"
+  },
+  "indy-at-world-wide-technology-raceway-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.wwtraceway.com/tickets",
+    sellerName: "World Wide Technology Raceway"
+  },
+  "sonsio-grand-prix-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl:
+      "https://www.indianapolismotorspeedway.com/events/grandprix/buy-tickets/ticket-prices",
+    sellerName: "Indianapolis Motor Speedway"
+  },
+  "grand-prix-of-monterey-2027-indycar-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://tickets.weathertechraceway.com/",
+    sellerName: "WeatherTech Raceway Laguna Seca ticket office"
+  },
+  "detroit-grand-prix-2027-indycar-2027": {
+    status: "register_interest",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.detroitgp.com/buy-tickets/renew",
+    sellerName: "Chevrolet Detroit Grand Prix ticket applications"
+  },
+  "grand-prix-of-portland-2027-indycar-2027": {
+    status: "coming_soon",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://raceportland.com/indycar/tickets-2/indycar-pricing",
+    sellerName: "Race Portland"
+  },
+  "indy-at-markham-2027-indycar-2027": {
+    status: "coming_soon",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://www.hondaindy.com/",
+    sellerName: "Ontario Honda Dealers Indy at Markham"
+  },
+  "milwaukee-mile-race-1-2027-indycar-2027": {
+    status: "coming_soon",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://wistatefair.com/wsfp/event/indycar-weekend",
+    sellerName: "Wisconsin State Fair Park"
+  },
+  "milwaukee-mile-race-2-2027-indycar-2027": {
+    status: "coming_soon",
+    checkedOn: CHECKED_ON_INDY_2027,
+    sellerUrl: "https://wistatefair.com/wsfp/event/indycar-weekend",
+    sellerName: "Wisconsin State Fair Park"
   }
 }

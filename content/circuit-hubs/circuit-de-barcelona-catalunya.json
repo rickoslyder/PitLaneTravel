@@ -1,0 +1,182 @@
+{
+  "slug": "circuit-de-barcelona-catalunya",
+  "sources": [
+    "https://www.circuitcat.com/en/getting-here/",
+    "https://www.circuitcat.com/en/news/formula-1-mobility-plan-for-the-f1-msc-cruises-gp-de-barcelona-catalunya-2026/",
+    "https://www.montmelo.cat/municipi/com-arribar-hi"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Josep Tarradellas Barcelona-El Prat",
+        "code": "BCN",
+        "distance": "about 44.9 km",
+        "note": "around 40 minutes by road. Take a car or taxi, or the train into Barcelona and then Rodalies R2 Nord to Montmeló.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By train",
+      "By road and parking",
+      "Free circuit bus",
+      "Sagalés coaches",
+      "Taxis"
+    ],
+    "stayAreas": [
+      {
+        "name": "Montmeló",
+        "summary": "The nearest station, with the free circuit bus to Gate 6."
+      },
+      {
+        "name": "Barcelona city centre (Arc de Triomf / Estació del Nord)",
+        "summary": "Sagalés coaches leave from Estació del Nord, and R2 Nord and R11 trains run to Montmeló."
+      },
+      {
+        "name": "Lloret de Mar (Costa Brava)",
+        "summary": "Weekend Sagalés coaches run to Gate 3."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "The Circuit de Barcelona-Catalunya is at Montmeló, north-east of Barcelona. It hosts the F1 Barcelona-Catalunya Grand Prix and MotoGP's Catalan Grand Prix. The details below are from the 2026 F1 mobility plan, and the 2027 plan hasn't been published yet. Checked November 29, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": "Road times are for normal traffic. Allow longer on race days.",
+          "items": [
+            {
+              "label": "Josep Tarradellas Barcelona-El Prat (BCN)",
+              "text": "about 44.9 km from the circuit, around 40 minutes by road. Take a car or taxi, or the train into Barcelona and then Rodalies R2 Nord to Montmeló."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-train",
+          "title": "By train",
+          "intro": "Extra Rodalies trains run between Barcelona and Montmeló on the R2 Nord and R11 lines, every 10–15 minutes at peak times. In 2026 that meant up to 470 trains and 200,000 extra seats over the three days.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "by-road-and-parking",
+          "title": "By road and parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "Spectator parking must be bought online in advance. Without it, you can't drive up to the circuit perimeter."
+            },
+            {
+              "text": "Motorbikes park free, in H1 and the spectator car park."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "free-circuit-bus",
+          "title": "Free circuit bus",
+          "intro": "A free bus runs from 8:00 AM, Friday to Sunday, from two places:",
+          "items": [
+            {
+              "label": "Montmeló station",
+              "text": "the stop is near Gate 6, on Calle Can Esteve."
+            },
+            {
+              "label": "Parets",
+              "text": "from Av. Josep Tarradellas at Calle Ramón y Cajal, to a stop on Calle Impremta near Gate 7."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "sagales-coaches",
+          "title": "Sagalés coaches",
+          "intro": "Paid coaches run from Barcelona Estació del Nord (C/ Alí Bei 80, next to Arc de Triomf) from 7:45 AM. On Saturday and Sunday there are also coaches from Lloret de Mar via the coastal towns. They arrive next to Gate 3. Book at sagales.com.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "taxis",
+          "title": "Taxis",
+          "intro": "Taxi ranks are near Gate 1 (West) and Gate 3 (East). Only the Gate 3 rank operates when you leave.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "race-day-tips",
+          "title": "Race-day tips",
+          "intro": null,
+          "items": [
+            {
+              "text": "Buy parking online before you travel, or take the train."
+            },
+            {
+              "text": "After the race, head to Gate 3 for a taxi."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "montmelo",
+          "title": "Montmeló",
+          "body": "The nearest station, with the free circuit bus to Gate 6."
+        },
+        {
+          "id": "barcelona-city-centre-arc-de-triomf-estacio-del-nord",
+          "title": "Barcelona city centre (Arc de Triomf / Estació del Nord)",
+          "body": "Sagalés coaches leave from Estació del Nord, and R2 Nord and R11 trains run to Montmeló."
+        },
+        {
+          "id": "lloret-de-mar-costa-brava",
+          "title": "Lloret de Mar (Costa Brava)",
+          "body": "Weekend Sagalés coaches run to Gate 3."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at circuit-de-barcelona-catalunya",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "circuit-de-barcelona-catalunya",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at circuit-de-barcelona-catalunya",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near circuit-de-barcelona-catalunya",
+      "src": null
+    }
+  ]
+}

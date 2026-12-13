@@ -54,6 +54,28 @@ describe("races critical css", () => {
     expect(racesCriticalCss).toContain("max-height:740px")
     expect(racesCriticalCss).toContain("@layer utilities")
     expect(racesCriticalCss).not.toContain("</")
+    expect(racesCriticalCss).toContain("@layer base{:where(:root){")
+    expect(racesCriticalCss).toContain(".dark{--background:30 11.1% 7.1%")
+    expect(racesCriticalCss).toContain(
+      "--brand:#d9a273;--brand-foreground:#1c1916"
+    )
+  })
+
+  it("ships every dark brand token so /races is on-brand before the full sheet loads", () => {
+    const globals = read("app/globals.css")
+    const darkStart = globals.indexOf(".dark {")
+    const darkBody = globals.slice(darkStart, globals.indexOf("}", darkStart))
+    const brandTokens = [
+      ...darkBody.matchAll(/(--brand[a-z-]*)\s*:\s*([^;]+);/g)
+    ].map(match => `${match[1]}:${match[2].trim()}`)
+    expect(brandTokens.length).toBeGreaterThanOrEqual(7)
+    const criticalDark = racesCriticalCss.slice(
+      racesCriticalCss.indexOf(".dark{")
+    )
+    for (const token of brandTokens) {
+      expect(criticalDark, token).toContain(token)
+    }
+    expect(criticalDark).toContain("--brand-text:#d9a273")
   })
 
   it("includes every static class on the hero and races header", () => {

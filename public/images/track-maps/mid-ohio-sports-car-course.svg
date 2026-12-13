@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Mid-Ohio Sports Car Course</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M775.3 946.2L771.7 971.7L748.6 992.0L720.4 988.5L703.5 965.7L690.8 629.6L705.6 563.9L816.1 283.7L849.1 266.9L905.6 295.1L936.9 294.0L953.5 267.2L950.6 185.1L960.2 165.2L1044.0 160.0L1119.5 88.2L1204.0 88.0L1226.0 126.8L1229.2 282.6L1164.5 411.7L1207.3 495.2L1212.6 555.5L1193.1 576.0L1171.4 578.4L1109.1 521.4L838.8 508.6L786.0 527.7L760.3 578.1L775.3 946.2Z" stroke-width="20"/>
+  
+</svg>

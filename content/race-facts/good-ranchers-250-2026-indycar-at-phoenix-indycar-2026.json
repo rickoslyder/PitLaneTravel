@@ -1,0 +1,83 @@
+{
+  "race_slug": "good-ranchers-250-2026-indycar-at-phoenix-indycar-2026",
+  "series": "IndyCar",
+  "season": 2026,
+  "round": 2,
+  "circuit_slug": "phoenix-raceway",
+  "weekend_start": "2026-03-06",
+  "weekend_end": "2026-03-07",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2026-03-06T08:00:00-07:00",
+      "start_utc": "2026-03-06T15:00:00Z",
+      "tz": "America/Phoenix",
+      "source_url": "https://www.indycar.com/Schedule/2026/Phoenix"
+    },
+    {
+      "name": "Qualifications",
+      "start_local": "2026-03-06T12:00:00-07:00",
+      "start_utc": "2026-03-06T19:00:00Z",
+      "tz": "America/Phoenix",
+      "source_url": "https://www.indycar.com/Schedule/2026/Phoenix"
+    },
+    {
+      "name": "High Line & Final Practice",
+      "start_local": "2026-03-06T14:30:00-07:00",
+      "start_utc": "2026-03-06T21:30:00Z",
+      "tz": "America/Phoenix",
+      "source_url": "https://www.indycar.com/Schedule/2026/Phoenix"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-03-07T13:00:00-07:00",
+      "start_utc": "2026-03-07T20:00:00Z",
+      "tz": "America/Phoenix",
+      "source_url": "https://www.indycar.com/Schedule/2026/Phoenix"
+    }
+  ],
+  "results": {
+    "status": "final",
+    "podium": [
+      {
+        "pos": 1,
+        "driver": "Josef Newgarden",
+        "team": "Team Penske",
+        "time_or_gap": "1:51:14.4657"
+      },
+      {
+        "pos": 2,
+        "driver": "Kyle Kirkwood",
+        "team": "Andretti Global w/ Curb-Agajanian",
+        "time_or_gap": "+1.7937"
+      },
+      {
+        "pos": 3,
+        "driver": "David Malukas",
+        "team": "Team Penske",
+        "time_or_gap": "+2.8412"
+      }
+    ],
+    "pole": {
+      "driver": "David Malukas",
+      "team": "Team Penske",
+      "time": null,
+      "session": "Qualifications (two-lap run; started from P1)"
+    },
+    "fastest_lap": {
+      "driver": "Will Power",
+      "team": "Andretti Global",
+      "time": "21.8686"
+    },
+    "laps_completed": 250,
+    "classification_url": "https://www.indycar.com/results/ntt-indycar-series/2026/good-ranchers-250/race",
+    "source_url": "https://www.indycar.com/results/ntt-indycar-series/2026/good-ranchers-250/race"
+  },
+  "circuit": {
+    "length_km": 1.609,
+    "length_mi": 1.0,
+    "laps": 250,
+    "lap_record": null,
+    "source_url": "https://www.indycar.com/Schedule/2026/Phoenix"
+  }
+}

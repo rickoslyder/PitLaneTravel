@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
+import { scheduleTabHasData } from "./tabs/race-tab-visibility"
 import { lapRecordHasData } from "./track-info/LapRecord"
 import { trackOverviewHasData } from "./track-info/TrackOverview"
 
@@ -28,16 +29,9 @@ describe("race page placeholder modules", () => {
     expect(trackOverviewHasData(undefined)).toBe(false)
     expect(
       trackOverviewHasData({
-        id: "1",
-        circuit_id: "c",
         length: 5.281,
         corners: 16,
-        drs_zones: 2,
-        lap_record_time: null,
-        lap_record_year: null,
-        lap_record_driver: null,
-        created_at: "",
-        updated_at: ""
+        drs_zones: 2
       })
     ).toBe(true)
     expect(
@@ -58,5 +52,8 @@ describe("race page placeholder modules", () => {
     expect(travel).toMatch(/raceWeekendSessions/)
     expect(schedule).not.toMatch(/13:30|Practice 1|No weather data available/)
     expect(schedule).toMatch(/showWeather/)
+    expect(
+      scheduleTabHasData([{ time: "Thursday session — check organizer" }])
+    ).toBe(false)
   })
 })

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Indianapolis Motor Speedway</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1016.4 88.0L877.2 89.8L827.0 104.9L773.3 148.5L742.2 223.4L751.2 868.8L762.7 906.2L800.3 955.0L876.2 991.7L1035.0 992.0L1087.4 979.4L1149.3 929.9L1177.8 864.0L1167.1 203.8L1149.1 161.6L1108.4 117.5L1065.3 94.5L1016.4 88.0Z" stroke-width="20"/>
+  
+</svg>
