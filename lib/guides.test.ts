@@ -159,7 +159,7 @@ describe("guide content loader", () => {
       two!.body.match(/April 16–18, with the race on Sunday, April 18 \[18\]/)
     ).toHaveLength(1)
     expect(which!.body).toContain(
-      "[Two Races, One Trip: Best Cross-Series Pairings for 2027](/guides/two-races-one-trip-2027)"
+      "[Two races, one trip: best cross-series pairings for 2027](/guides/two-races-one-trip-2027)"
     )
 
     expect(two!.headline).toBe(

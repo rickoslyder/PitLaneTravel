@@ -20,14 +20,6 @@ export const f1WhichDayToGoFaq = {
     },
     {
       "@type": "Question",
-      name: "What happens on Friday?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "On a standard weekend, two practice sessions. On a Sprint weekend, Practice 1 and Sprint Qualifying."
-      }
-    },
-    {
-      "@type": "Question",
       name: "Which F1 races are Sprint weekends in 2027?",
       acceptedAnswer: {
         "@type": "Answer",
@@ -56,38 +48,6 @@ export const f1WhichDayToGoFaq = {
       acceptedAnswer: {
         "@type": "Answer",
         text: "At the three circuits we checked, yes. Austria is €56.67 a day against €155 for Sunday alone, Spa's Bronze area is €71.67 against €190, and Silverstone is £116.33 against £289. Checked December 7, 2026."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "Can I change my ticket to a different day?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Generally not. The F1 ticket store says all sales are final once an order is confirmed, and each promoter has its own terms as well."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "Do I get a refund if I only go on one day of a weekend ticket?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No. The F1 ticket store says you aren't entitled to a refund for the remaining days unless the event is cancelled or materially curtailed."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "Is Thursday at Silverstone about the racing?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Mainly the opening concert. Check the programme on Silverstone's event page."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "Do children need a ticket?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "At the Red Bull Ring, yes: a children's ticket up to age 15 has to be ordered, and is €0 in general admission. Silverstone lets under 2s in free all weekend and under 11s in free on Friday, with half-price tickets on Saturday (£94), Sunday (£144), three days (£174) and four days (£190). A child ticket at Silverstone needs at least one adult ticket. At Spa, children aged 6 to 12 have their own Bronze area price."
       }
     }
   ]

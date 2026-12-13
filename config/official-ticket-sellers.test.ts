@@ -8,7 +8,7 @@ describe("official ticket seller season switch", () => {
     expect(officialTicketOffer({ seriesSlug: "f1", season: 2026 })).toEqual({
       href: "https://tickets.formula1.com/",
       label: "Buy from the official F1® Ticket Store",
-      note: "Official series ticket store. Not an affiliate link; Pit Lane Travel earns nothing from this purchase."
+      note: "Official series ticket store. Not an affiliate link; PitLane Travel earns nothing from this purchase."
     })
     expect(officialTicketOffer({ seriesSlug: "f1", season: 2027 })?.href).toBe(
       "https://ticketing.formula1.com/"
@@ -28,7 +28,7 @@ describe("official ticket seller season switch", () => {
 
   it("uses one MotoGP store for every season", () => {
     const note =
-      "Official series ticket store. Not an affiliate link; Pit Lane Travel earns nothing from this purchase."
+      "Official series ticket store. Not an affiliate link; PitLane Travel earns nothing from this purchase."
     for (const season of [2025, 2026, 2030]) {
       expect(officialTicketOffer({ seriesSlug: "motogp", season })).toEqual({
         href: "https://tickets.motogp.com/en/",

@@ -199,7 +199,7 @@ const SERIES_GUIDES: Record<
   wec: [
     {
       slug: "wec-2027-launch-week",
-      title: "WEC 2027 Tickets: Which Round to Book"
+      title: "WEC 2027 tickets: which round to book"
     },
     {
       slug: "2027-ticket-on-sale-dates-motogp-wec-formula-e",
@@ -213,7 +213,7 @@ const SERIES_GUIDES: Record<
     },
     {
       slug: "which-race-first-2027",
-      title: "Your First Race: F1, MotoGP, Le Mans, Formula E or Indy 500?"
+      title: "Your first race: F1, MotoGP, Le Mans, Formula E or Indy 500?"
     }
   ],
   indycar: [
@@ -231,7 +231,7 @@ const SERIES_GUIDES: Record<
     },
     {
       slug: "which-race-first-2027",
-      title: "Your First Race: F1, MotoGP, Le Mans, Formula E or Indy 500?"
+      title: "Your first race: F1, MotoGP, Le Mans, Formula E or Indy 500?"
     }
   ]
 }
@@ -255,7 +255,7 @@ const CIRCUIT_GUIDES: Record<
   "Baku City Circuit": [
     {
       slug: "azerbaijan-grand-prix-2027-tickets-travel",
-      title: "Azerbaijan Grand Prix 2027 Tickets: Best Grandstands"
+      title: "Azerbaijan Grand Prix 2027 tickets: best grandstands"
     }
   ],
   "Streets of St. Petersburg": [INDYCAR_TRIP_COST_GUIDE],
@@ -279,7 +279,7 @@ const CIRCUIT_GUIDES: Record<
 
 const GUIDE_TITLES: Record<string, string> = {
   "abu-dhabi-grand-prix-travel-guide":
-    "Abu Dhabi Grand Prix 2027: Dates, Tickets & Getting There"
+    "Abu Dhabi Grand Prix 2027: dates, tickets and getting there"
 }
 
 function clean(value: string | null | undefined): string | null {

@@ -9,10 +9,7 @@ type FaqQuestion = {
   acceptedAnswer: FaqAnswer
 }
 
-type NineQuestions = readonly [
-  FaqQuestion,
-  FaqQuestion,
-  FaqQuestion,
+type SixQuestions = readonly [
   FaqQuestion,
   FaqQuestion,
   FaqQuestion,
@@ -22,13 +19,13 @@ type NineQuestions = readonly [
 ]
 
 /**
- * Schema.org FAQPage. The nine-question tuple is the stand-in for a
+ * Schema.org FAQPage. The six-question tuple is the stand-in for a
  * schema-dts FAQPage type: TypeScript rejects a different count or shape.
  */
 export type AbuDhabiGuideFaqPage = {
   "@context": "https://schema.org"
   "@type": "FAQPage"
-  mainEntity: NineQuestions
+  mainEntity: SixQuestions
 }
 
 export const abuDhabiGrandPrixTravelGuideFaq = {
@@ -77,34 +74,10 @@ export const abuDhabiGrandPrixTravelGuideFaq = {
     },
     {
       "@type": "Question",
-      name: "Did the 2026 race go ahead?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. It was held as scheduled, on Sunday, December 6, 2026. The 2027 race is on the official F1 calendar for December 10–12, 2027."
-      }
-    },
-    {
-      "@type": "Question",
       name: "How do I get back from Yas Marina after the race?",
       acceptedAnswer: {
         "@type": "Answer",
         text: "Fan reports from 2024–2025 describe long waits at Yas Mall for taxis and ride-hail. Plan your exit in advance: stay for the concert, eat on the island, or agree a pick-up point away from the main gates."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "Can I do the Abu Dhabi GP as a day trip from Dubai?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. Fans reported roughly 1 to 1.5 hours each way by car (2024–2025); we found no official time. Expect a late return, and keep bookings refundable."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "Can I go to Qatar and Abu Dhabi on one trip?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. In 2027 the races are back to back: Qatar on December 3–5 and Abu Dhabi on December 10–12. In 2026 they were a week apart (November 29 and December 6). Dates are subject to the official F1 calendar, so book flexible or refundable travel."
       }
     }
   ]

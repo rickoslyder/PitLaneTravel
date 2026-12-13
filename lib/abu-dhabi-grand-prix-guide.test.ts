@@ -93,7 +93,7 @@ function jsonLdBlocks(html: string): JsonLdBlock[] {
 function assertFaqPageStructuredData(faq: AbuDhabiGuideFaqPage) {
   expect(faq["@context"]).toBe("https://schema.org")
   expect(faq["@type"]).toBe("FAQPage")
-  expect(faq.mainEntity).toHaveLength(9)
+  expect(faq.mainEntity).toHaveLength(6)
   const names = new Set<string>()
   for (const question of faq.mainEntity) {
     expect(question["@type"]).toBe("Question")
@@ -175,7 +175,7 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
     expect(guide).not.toBeNull()
     const fromBody = visibleFaqFromBody(guide!.body)
     assertFaqPageStructuredData(abuDhabiGrandPrixTravelGuideFaq)
-    expect(fromBody).toHaveLength(9)
+    expect(fromBody).toHaveLength(6)
     abuDhabiGrandPrixTravelGuideFaq.mainEntity.forEach((entity, index) => {
       expect(entity.name).toBe(fromBody[index].name)
       expect(entity.acceptedAnswer.text).toBe(fromBody[index].text)
@@ -197,7 +197,7 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
     const faqBlocks = blocks.filter(block => block["@type"] === "FAQPage")
     expect(faqBlocks).toHaveLength(1)
     expect(faqBlocks[0]).toEqual(abuDhabiGrandPrixTravelGuideFaq)
-    expect(faqBlocks[0]?.mainEntity).toHaveLength(9)
+    expect(faqBlocks[0]?.mainEntity).toHaveLength(6)
 
     const article = buildArticleJsonLd(guide!)
     const breadcrumb = buildGuideBreadcrumbJsonLd(guide!)

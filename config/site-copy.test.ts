@@ -15,9 +15,9 @@ describe("brandCopy", () => {
   })
 
   it("matches the None and Live brand strings", () => {
-    expect(brandCopy(false).homeTitleTerms).toBe("F1 & MotoGP Tickets and Race Guides")
+    expect(brandCopy(false).homeTitleTerms).toBe("F1 and MotoGP tickets and race guides")
     expect(brandCopy(true).homeTitleTerms).toBe(
-      "F1 & MotoGP Packages, Tickets & Hospitality"
+      "F1 and MotoGP packages, tickets and hospitality"
     )
     expect(brandCopy(false).positioningShort).toBe(
       "Go like you've been before. Tickets and race guides for Formula 1, MotoGP, IndyCar, WEC and Formula E."

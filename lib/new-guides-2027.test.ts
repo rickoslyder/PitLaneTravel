@@ -120,12 +120,12 @@ describe("WEC Launch Week and Baku 2027 guides", () => {
     expect(wec).not.toBeNull()
     expect(baku).not.toBeNull()
 
-    expect(wec!.title).toBe("WEC 2027 Tickets: Which Round to Book")
+    expect(wec!.title).toBe("WEC 2027 tickets: which round to book")
     expect(wec!.description).toBe(
       "All nine 2027 WEC rounds compared: dates, cheapest official tickets and which race suits you, from Silverstone's return to Le Mans, after Launch Week ran November 10–16, 2026."
     )
     expect(baku!.title).toBe(
-      "Azerbaijan Grand Prix 2027 Tickets: Best Grandstands"
+      "Azerbaijan Grand Prix 2027 tickets: best grandstands"
     )
     expect(baku!.description).toBe(
       "Compare every grandstand's price and view, and plan your trip to the September 24–26 race, with promoter prices checked Nov 28, 2026."
@@ -223,12 +223,12 @@ describe("WEC Launch Week and Baku 2027 guides", () => {
   it("renders one article without a nested main, indexable metadata, and affiliate rels without touching other guides", async () => {
     const indexHtml = renderToStaticMarkup(await GuidesIndexPage())
     expect(indexHtml).toContain('href="/guides/wec-2027-launch-week"')
-    expect(indexHtml).toContain("WEC 2027 Tickets: Which Round to Book")
+    expect(indexHtml).toContain("WEC 2027 tickets: which round to book")
     expect(indexHtml).toContain(
       'href="/guides/azerbaijan-grand-prix-2027-tickets-travel"'
     )
     expect(indexHtml).toContain(
-      "Azerbaijan Grand Prix 2027 Tickets: Best Grandstands"
+      "Azerbaijan Grand Prix 2027 tickets: best grandstands"
     )
 
     for (const slug of NEW_SLUGS) {

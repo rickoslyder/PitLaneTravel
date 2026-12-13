@@ -35,7 +35,7 @@ const seriesKeywordsLive = [
 export const brand = {
   name: temporaryDisplayName,
   tagline: "Go like you've been before.",
-  homeTitleTerms: "F1 & MotoGP Tickets and Race Guides",
+  homeTitleTerms: "F1 and MotoGP tickets and race guides",
   positioningShort:
     "Go like you've been before. Tickets and race guides for Formula 1, MotoGP, IndyCar, WEC and Formula E.",
   affiliateDisclosureShort: `Some external supplier links may be affiliate links and may pay ${temporaryDisplayName} a commission. Provider terms apply.`,
@@ -48,7 +48,7 @@ export const brand = {
 } as const
 
 export const brandPackagesLive = {
-  homeTitleTerms: "F1 & MotoGP Packages, Tickets & Hospitality",
+  homeTitleTerms: "F1 and MotoGP packages, tickets and hospitality",
   positioningShort:
     "Go like you've been before. Tickets and race guides for Formula 1, MotoGP, IndyCar, WEC and Formula E, plus F1 and MotoGP packages and VIP hospitality.",
   seriesKeywords: seriesKeywordsLive,

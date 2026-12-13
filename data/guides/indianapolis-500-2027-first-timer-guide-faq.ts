@@ -38,22 +38,6 @@ export const indianapolis5002027FirstTimerFaq = {
     },
     {
       "@type": "Question",
-      name: "Can I bring beer?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Beer and wine in non-glass containers are allowed in a permitted cooler. Whether spirits are allowed isn't stated."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "Can I leave and come back in?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Not listed yet. The speedway doesn't state a re-entry rule."
-      }
-    },
-    {
-      "@type": "Question",
       name: "How much are tickets?",
       acceptedAnswer: {
         "@type": "Answer",
