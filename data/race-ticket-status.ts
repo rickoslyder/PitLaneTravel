@@ -38,6 +38,13 @@ export interface RaceTicketStatusEntry {
    * it in place of a row that still says "not on sale".
    */
   replacesStoredListing?: boolean
+  /**
+   * Wording for this race where the status label doesn't fit, such as a race
+   * that takes ticket applications. `label` replaces the Key facts label and
+   * `chipLabel` replaces the short chip on the hero, cards and listings.
+   */
+  label?: string
+  chipLabel?: string
 }
 
 const CHECKED_ON = "2026-11-28"
@@ -595,31 +602,37 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "detroit-grand-prix-2027-indycar-2027": {
     status: "register_interest",
-    checkedOn: CHECKED_ON_INDY_2027,
+    checkedOn: "2026-12-13",
+    label: "Apply now (renewals closed, public sale mid-January 2027)",
+    chipLabel: "Apply now",
     sellerUrl: "https://www.detroitgp.com/buy-tickets/renew",
     sellerName: "Chevrolet Detroit Grand Prix ticket applications"
   },
   "grand-prix-of-portland-2027-indycar-2027": {
     status: "coming_soon",
-    checkedOn: CHECKED_ON_INDY_2027,
+    checkedOn: "2026-12-13",
+    label: "Not on sale yet",
     sellerUrl: "https://raceportland.com/indycar/tickets-2/indycar-pricing",
     sellerName: "Race Portland"
   },
   "indy-at-markham-2027-indycar-2027": {
     status: "coming_soon",
-    checkedOn: CHECKED_ON_INDY_2027,
+    checkedOn: "2026-12-13",
+    label: "Not on sale yet",
     sellerUrl: "https://www.hondaindy.com/",
     sellerName: "Ontario Honda Dealers Indy at Markham"
   },
   "milwaukee-mile-race-1-2027-indycar-2027": {
     status: "coming_soon",
-    checkedOn: CHECKED_ON_INDY_2027,
+    checkedOn: "2026-12-13",
+    label: "Not on sale yet",
     sellerUrl: "https://wistatefair.com/wsfp/event/indycar-weekend",
     sellerName: "Wisconsin State Fair Park"
   },
   "milwaukee-mile-race-2-2027-indycar-2027": {
     status: "coming_soon",
-    checkedOn: CHECKED_ON_INDY_2027,
+    checkedOn: "2026-12-13",
+    label: "Not on sale yet",
     sellerUrl: "https://wistatefair.com/wsfp/event/indycar-weekend",
     sellerName: "Wisconsin State Fair Park"
   }

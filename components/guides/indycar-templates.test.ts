@@ -167,7 +167,7 @@ describe("tracker data matches the guide file", () => {
           expect(plain.toLowerCase()).toContain(text.toLowerCase())
         }
       }
-      expect(row.checkedOn).toBe("2026-12-07")
+      expect(row.checkedOn).toBe("2026-12-13")
     })
   })
 

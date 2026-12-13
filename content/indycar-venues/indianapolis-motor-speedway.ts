@@ -477,7 +477,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "The 111th Indianapolis 500 is on Sunday, May 30, 2027, at Indianapolis Motor Speedway in Speedway, Indiana. It is 200 laps and 500 miles on a 2.5-mile oval.",
+          "The 111th Indianapolis 500 is on Sunday, May 30, 2027, at Indianapolis Motor Speedway in Speedway, Indiana. It is 200 laps and 805 km (500 miles) on a 4.0 km (2.5-mile) oval.",
           "Tickets are on sale with limited inventory, because so many fans renewed. Many grandstands are sold out in all three price windows. Race Day parking shows a sold-out banner, though some lots were still listed for sale on December 7, 2026.",
           "The start time hasn't been announced yet."
         ]

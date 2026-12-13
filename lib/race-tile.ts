@@ -31,8 +31,9 @@ export type TicketChipOptions = {
   cancelled?: boolean
 }
 
-function official(status: RaceTicketStatus): TicketChip {
-  return { status, label: TICKET_TILE_LABELS[status] }
+function official(status: RaceTicketStatus, slug?: string | null): TicketChip {
+  const custom = officialTicketStatusEntry(slug)?.chipLabel
+  return { status, label: custom ?? TICKET_TILE_LABELS[status] }
 }
 
 /**
@@ -44,12 +45,12 @@ export function ticketChip(options: TicketChipOptions): TicketChip | null {
   if (options.finished || options.cancelled) return null
   const entry = officialTicketStatusEntry(options.slug)
   if (entry?.status === "on_sale" || entry?.status === "sold_out") {
-    return official(entry.status)
+    return official(entry.status, options.slug)
   }
   if (options.listingState === "listed") {
     return { status: "listed", label: TICKETS_LISTED_TILE_LABEL }
   }
-  if (entry) return official(entry.status)
+  if (entry) return official(entry.status, options.slug)
   if (options.listingState === "empty") {
     // The series on-sale guide, so the chip agrees with the line under it.
     const sale = seriesTicketSale(options.slug)

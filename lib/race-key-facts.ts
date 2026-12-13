@@ -91,7 +91,7 @@ export function ticketKeyFact(
       : ""
 
   return {
-    label: `${TICKET_LABELS[entry.status]}${since}`,
+    label: `${entry.label ?? TICKET_LABELS[entry.status]}${since}`,
     checkedOnLabel: checkedOnLabel(entry.checkedOn),
     sellerUrl,
     sellerName: entry.sellerName,
