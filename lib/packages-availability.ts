@@ -136,14 +136,19 @@ async function loadPackagesAvailabilitySnapshot(
   excludeFlightPackages: boolean,
   requireF1AndMotoGP: boolean
 ): Promise<{ siteWide: boolean; raceIds: string[] }> {
-  const now = new Date()
-  const rows = await queryCandidatePackages(now)
-  const opts = { excludeFlightPackages, requireF1AndMotoGP }
-  const listed = rows.filter(row => isListed(row, now, opts))
-  const computed = computePackagesAvailability(rows, now, opts)
-  return {
-    siteWide: computed.siteWide,
-    raceIds: [...new Set(listed.map(row => row.raceId))]
+  try {
+    const now = new Date()
+    const rows = await queryCandidatePackages(now)
+    const opts = { excludeFlightPackages, requireF1AndMotoGP }
+    const listed = rows.filter(row => isListed(row, now, opts))
+    const computed = computePackagesAvailability(rows, now, opts)
+    return {
+      siteWide: computed.siteWide,
+      raceIds: [...new Set(listed.map(row => row.raceId))]
+    }
+  } catch (error) {
+    console.error("[packages-availability] failed closed", error)
+    return { siteWide: false, raceIds: [] }
   }
 }
 

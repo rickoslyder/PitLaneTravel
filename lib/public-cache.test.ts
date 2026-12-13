@@ -135,10 +135,15 @@ describe("lib/public-cache", () => {
     const root = process.cwd()
     const layout = readFileSync(path.join(root, "app/layout.tsx"), "utf8")
     const sitemap = readFileSync(path.join(root, "app/sitemap.ts"), "utf8")
+    const raceDetails = readFileSync(
+      path.join(root, "components/races/RaceDetailsPage.tsx"),
+      "utf8"
+    )
 
     expect(layout).not.toMatch(/from\s+["']next\/headers["']/)
     expect(layout).not.toMatch(/getAuthedUserId|getProfileByUserId/)
     expect(sitemap).toContain("export const revalidate = 3600")
     expect(sitemap).not.toContain('export const dynamic = "force-dynamic"')
+    expect(raceDetails).not.toContain("useSearchParams")
   })
 })
