@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Circuit Ricardo Tormo</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M860.2 523.1L916.3 377.1L996.2 333.3L1025.8 374.8L861.5 649.9L694.9 666.6L641.7 700.0L582.2 774.1L553.1 902.7L561.3 969.4L594.9 992.0L1352.1 468.1L1366.9 397.3L1245.2 95.8L1221.5 88.0L1197.4 106.0L1173.7 252.6L1272.2 377.1L1269.1 412.2L1173.8 479.0L1116.8 471.1L1099.0 434.5L1095.6 218.9L1047.4 194.4L774.9 380.3L689.5 526.2L698.3 573.8L732.5 595.8L860.2 523.1Z" stroke-width="20"/>
+  
+</svg>

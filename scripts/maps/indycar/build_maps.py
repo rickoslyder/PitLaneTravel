@@ -110,7 +110,7 @@ def ims_getting_there(W, H, fs, idp):
     o.append(f'<circle cx="{dt[0]:.1f}" cy="{dt[1]:.1f}" r="{fs*0.35:.1f}" class="m-ink-fill"/>')
     for x, y, n in ((lot_air[0], lot_air[1], 1), (lot_dt[0], lot_dt[1]+fs*0.2, 2), (rs[0], rs[1], 3)):
         o.append(pin(x, y, n, fs))
-    o.append(scale_bar(P, 20, H-22, 2, '2 km (about 1 mile)', fs*0.8))
+    o.append(scale_bar(P, 20, H-22, 2, '2 km (about 1.2 miles)', fs*0.8))
     o.append(north(W-28, 34, fs*0.8))
     o.append('</svg>')
     return ''.join(o)
@@ -201,7 +201,7 @@ def bcn_circuit(W, H, fs, idp):
     seg_t1 = run(b, b+max(6, n//14))
     seg_last = run(a-max(8, n//10), a)
     o = [svg_open(W, H, 'Circuit de Barcelona-Catalunya: where the views point',
-        'North-up outline of the 4.657 km (2.894 miles) Grand Prix layout. Highlighted: the main straight with the start and pits, the Turn 1 braking zone at its end, and the final corners before the straight. Stand positions are not shown.', idp)]
+        'North-up outline of the 4.657 km (2.9 miles) Grand Prix layout. Highlighted: the main straight with the start and pits, the Turn 1 braking zone at its end, and the final corners before the straight. Stand positions are not shown.', idp)]
     o.append(f'<path d="{pathd(rdp(xy,0.4))} Z" class="m-track-base"/>')
     for key, seg, num in (('main', seg_main, 1), ('t1', seg_t1, 2), ('last', seg_last, 3)):
         o.append(f'<path d="{pathd(seg)}" class="m-zone" data-zone="{key}"/>')
@@ -256,7 +256,7 @@ def bcn_getting_there(W, H, fs, idp):
     o.append(f'<defs><marker id="{idp}-ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" class="m-muted-fill"/></marker></defs>')
     o.append(f'<line x1="{W-fs*5:.1f}" y1="{fs*5.2:.1f}" x2="{W-fs*1.6:.1f}" y2="{fs*2.6:.1f}" class="m-arrow" marker-end="url(#{idp}-ar)"/>')
     o.append(label(W-fs*0.8, fs*6.6, 'To Girona (GRO)', fs*0.85, anchor='end', cls='m-muted', weight=500))
-    o.append(scale_bar(P, 20, H-22, 5, '5 km (3 miles)', fs*0.8))
+    o.append(scale_bar(P, 20, H-22, 5, '5 km (3.1 miles)', fs*0.8))
     o.append(north(W-28, H-60, fs*0.8))
     o.append('</svg>')
     return ''.join(o)

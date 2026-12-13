@@ -79,6 +79,7 @@ Global styles for the app.
     --space-gutter: 1rem;
     --space-section: clamp(2.5rem, 2rem + 2vw, 4rem);
     --site-header-height: 4rem;
+    --finder-toolbar-height: 3.75rem;
     --sidebar-background: 37.5 33.3% 95.3%;
     --sidebar-foreground: 30 12% 9.8%;
     --sidebar-primary: 30 12% 9.8%;
@@ -145,6 +146,11 @@ Global styles for the app.
   }
   body {
     @apply bg-background text-foreground;
+  }
+  /* Keep the HTML hidden attribute ahead of Tailwind display utilities.
+     Circuit cards use flex, and without this they stayed in the layout. */
+  [hidden]:not([hidden="until-found"]) {
+    display: none !important;
   }
   @media (min-width: 640px) {
     :root {
@@ -343,4 +349,24 @@ footer a,
   min-height: 1.5rem;
   line-height: 1.5rem;
   vertical-align: top;
+}
+
+@layer utilities {
+  .scroll-mt-hub {
+    scroll-margin-top: calc(
+      var(--site-header-height) + var(--finder-toolbar-height, 0px) + 1rem
+    );
+  }
+
+  .scroll-mt-race {
+    scroll-margin-top: calc(
+      var(--site-header-height) + var(--race-tab-bar-height, 3.5rem) + 0.75rem
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.travel-hub-atlas) {
+    scroll-behavior: auto;
+  }
 }

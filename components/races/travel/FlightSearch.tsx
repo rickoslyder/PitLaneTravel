@@ -42,7 +42,10 @@ import {
   TooltipTrigger
 } from "@/components/ui/tooltip"
 import { subDays, addDays } from "date-fns"
-import { raceWeekendSessions } from "@/lib/race-weekend-sessions"
+import {
+  raceWeekendSessions,
+  raceWeekendSource
+} from "@/lib/race-weekend-sessions"
 import {
   Select,
   SelectContent,
@@ -84,7 +87,11 @@ export function FlightSearch({
   const earliestDepartureDate = subDays(raceDate, 14) // 2 weeks before race
   const latestReturnDate = addDays(raceDate, 14) // 2 weeks after race
 
-  const raceWeekendDates = raceWeekendSessions(raceDate)
+  const raceWeekendDates = raceWeekendSessions(raceDate, race.slug)
+  const scheduleSource = raceWeekendSource(race.slug)
+  const trackDays = raceWeekendDates
+    .filter(day => day.onTrack !== false)
+    .map(day => day.date)
 
   const shortestTransferTime = displayTransferTime(
     nearestAirports[0]?.transferTime
@@ -167,6 +174,7 @@ export function FlightSearch({
               value={origin}
               onValueChange={setOrigin}
               placeholder="Enter departure airport"
+              label="Departure airport"
             />
           </div>
 
@@ -261,7 +269,7 @@ export function FlightSearch({
                     fromDate={earliestDepartureDate}
                     toDate={raceDate}
                     modifiers={{
-                      raceWeekend: raceWeekendDates.map(d => d.date)
+                      raceWeekend: trackDays
                     }}
                     modifiersStyles={{
                       raceWeekend: {
@@ -304,7 +312,7 @@ export function FlightSearch({
                     fromDate={raceDate}
                     toDate={latestReturnDate}
                     modifiers={{
-                      raceWeekend: raceWeekendDates.map(d => d.date)
+                      raceWeekend: trackDays
                     }}
                     modifiersStyles={{
                       raceWeekend: {
@@ -324,7 +332,7 @@ export function FlightSearch({
                 value={passengers.toString()}
                 onValueChange={value => setPassengers(parseInt(value))}
               >
-                <SelectTrigger>
+                <SelectTrigger aria-label="Passengers">
                   <SelectValue placeholder="Select number of passengers" />
                 </SelectTrigger>
                 <SelectContent>
@@ -394,9 +402,23 @@ export function FlightSearch({
                     })}
                   </span>
                   <span>-</span>
-                  <span>{date.description}</span>
+                  <span className="min-w-0">{date.description}</span>
                 </div>
               ))}
+              {scheduleSource ? (
+                <p>
+                  Source:{" "}
+                  <a
+                    href={scheduleSource.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="underline underline-offset-4"
+                  >
+                    {scheduleSource.name}
+                  </a>
+                  , checked {scheduleSource.checkedOn}.
+                </p>
+              ) : null}
             </div>
           </div>
         </CardContent>

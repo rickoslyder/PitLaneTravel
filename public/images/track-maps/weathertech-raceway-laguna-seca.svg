@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>WeatherTech Raceway Laguna Seca</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M597.4 691.0L624.7 724.6L666.6 705.2L649.7 563.9L662.8 492.2L681.2 472.8L892.4 513.7L925.1 551.1L935.6 692.1L876.9 929.1L885.4 970.1L943.9 992.0L1247.6 941.2L1302.0 817.3L1307.0 559.2L1325.3 492.0L1317.8 473.6L1277.6 454.3L1261.7 298.6L1206.6 262.0L1028.7 313.0L996.7 308.9L876.7 95.7L855.7 88.0L665.4 349.3L608.5 474.6L594.7 527.9L597.4 691.0Z" stroke-width="20"/>
+  
+</svg>

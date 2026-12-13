@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Portland International Raceway</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M520.6 592.5L213.1 458.7L189.5 380.5L242.3 294.3L328.0 263.8L431.9 363.6L506.2 373.1L546.2 323.9L554.5 124.1L590.3 88.0L746.1 145.9L990.9 183.5L1172.8 296.2L1533.7 724.0L1673.4 803.8L1730.5 940.9L1675.7 992.0L1500.2 964.5L689.7 657.5L674.1 630.8L684.1 561.0L520.6 592.5Z" stroke-width="20"/>
+  
+</svg>

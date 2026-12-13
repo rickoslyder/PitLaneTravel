@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
+import { finishedRaceSentence } from "@/lib/replaced-rounds"
 
 function channel(hex: string): [number, number, number] {
   const value = hex.replace("#", "")
@@ -102,7 +103,8 @@ describe("race hero fallback contrast", () => {
     expect(hero).toContain("onLoadError={() => setPhotoFailed(true)}")
     expect(hero).not.toContain("fallback={cardImage.fallback}")
     expect(hero).toContain("raceHasFinished")
-    expect(notice).toContain("This race has finished.")
+    expect(notice).toContain("finishedRaceSentence(raceSlug)")
+    expect(finishedRaceSentence("a-race")).toBe("This race has finished.")
     expect(notice).toContain("See the next edition, the ${next.name}")
     expect(notice).toContain("circuitGuideLinkLabel(hub.name)")
     expect(notice).toContain(

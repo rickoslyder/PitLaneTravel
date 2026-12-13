@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Circuit Gilles Villeneuve</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1047.2 598.7L1052.3 629.0L1040.3 644.8L1085.1 864.6L1078.7 950.9L1107.7 974.6L1094.9 992.0L1028.3 973.7L958.9 916.9L959.7 882.4L885.5 797.3L879.5 697.6L842.1 692.0L822.4 665.8L812.3 557.7L817.1 486.0L842.4 384.6L866.3 377.0L876.8 365.0L898.5 288.6L910.9 196.1L895.5 97.4L901.8 88.0L912.7 95.3L920.2 144.8L985.9 307.9L1047.2 598.7Z" stroke-width="20"/>
+  
+</svg>

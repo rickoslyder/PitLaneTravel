@@ -39,9 +39,6 @@ const MONTHS =
 // Not part of an elapsed race time such as 2:11:42.
 const TWENTY_FOUR_HOUR = /(?<!\d:)\b([01]\d|2[0-3]):[0-5]\d\b(?!\s?[AP]M)/g
 const DAY_FIRST = new RegExp(`\\b\\d{1,2}(–\\d{1,2})? (${MONTHS})\\b`, "g")
-// This source asks to be credited with its publication date, which is day first.
-const SOURCE_DATED_CREDIT =
-  /Photo:\s*Government of Catalonia\s*,\s*31 August 2023\s*,\s*via\s*Wikimedia Commons/g
 
 const visibleText = (html: string) =>
   html
@@ -116,10 +113,7 @@ describe("US times and month-first dates on IndyCar pages", () => {
   it("writes no 24-hour clock time and no day-first date", async () => {
     for (const [name, text] of await indyCarTexts()) {
       expect(text.match(TWENTY_FOUR_HOUR), name).toBeNull()
-      expect(
-        text.replace(SOURCE_DATED_CREDIT, "").match(DAY_FIRST),
-        name
-      ).toBeNull()
+      expect(text.match(DAY_FIRST), name).toBeNull()
     }
   })
 

@@ -80,14 +80,14 @@ describe("2027 MotoGP, WEC and Formula E on-sale dates guide", () => {
       "2027 ticket on-sale dates: MotoGP, WEC and Formula E"
     )
     expect(guide!.description).toBe(
-      "What is on sale now and what opens next for 2027 MotoGP, WEC and Formula E rounds, with official links. Updated weekly; checked 28 Nov 2026."
+      "What is on sale now and what opens next for 2027 MotoGP, WEC and Formula E rounds, with official links. Updated weekly; checked Nov 28, 2026."
     )
     expect(guide!.headline).toBe(
       "2027 ticket on-sale dates: MotoGP, WEC and Formula E"
     )
     expect(guide!.slug).toBe(SLUG)
     expect(guide!.publishedAt).toBe("2026-11-28")
-    expect(guide!.updatedAt).toBe("2026-11-28")
+    expect(guide!.updatedAt).toBe("2026-12-07")
     expect(guide!.author).toBe("PitLane Travel")
     expect(guide!.body).toContain(
       "Two links on this page are affiliate links, to Airalo (eSIMs) and Omio (trains and coaches)."
@@ -134,7 +134,7 @@ describe("2027 MotoGP, WEC and Formula E on-sale dates guide", () => {
     const article = buildArticleJsonLd(guide!)
     const breadcrumb = buildGuideBreadcrumbJsonLd(guide!)
     expect(article.datePublished).toBe("2026-11-28")
-    expect(article.dateModified).toBe("2026-11-28")
+    expect(article.dateModified).toBe("2026-12-07")
     expect(article.headline).toBe(guide!.headline)
     expect(article.mainEntityOfPage["@id"]).toBe(
       `https://www.pitlanetravel.com${PATH}`

@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { finishedRaceSentence } from "@/lib/replaced-rounds"
 import { seriesDisplayName, type SeriesDisplayInput } from "@/lib/series"
 import { cn } from "@/lib/utils"
 import {
@@ -71,17 +72,19 @@ export function finishedRaceNoticeLinks(
 export function FinishedRaceNotice({
   series,
   followOn,
-  className
+  className,
+  raceSlug
 }: {
   series: SeriesDisplayInput | null | undefined
   followOn?: FinishedRaceFollowOn | null
   className?: string
+  raceSlug?: string | null
 }) {
   const links = finishedRaceNoticeLinks(followOn, series)
 
   return (
     <p className={cn("text-sm", className)}>
-      This race has finished.{" "}
+      {finishedRaceSentence(raceSlug)}{" "}
       {links.map((link, index) => (
         <span key={`${link.kind}:${link.href}`}>
           {index > 0 ? ". " : null}

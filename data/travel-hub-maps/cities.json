@@ -1,0 +1,202 @@
+[
+  {
+    "name": "Leipzig",
+    "longitude": 12.3731,
+    "latitude": 51.3397
+  },
+  {
+    "name": "Dresden",
+    "longitude": 13.7373,
+    "latitude": 51.0504
+  },
+  {
+    "name": "Prague",
+    "longitude": 14.4378,
+    "latitude": 50.0755
+  },
+  {
+    "name": "Berlin",
+    "longitude": 13.405,
+    "latitude": 52.52
+  },
+  {
+    "name": "Munich",
+    "longitude": 11.582,
+    "latitude": 48.1351
+  },
+  {
+    "name": "Vienna",
+    "longitude": 16.3738,
+    "latitude": 48.2082
+  },
+  {
+    "name": "Frankfurt",
+    "longitude": 8.6821,
+    "latitude": 50.1109
+  },
+  {
+    "name": "Hamburg",
+    "longitude": 9.9937,
+    "latitude": 53.5511
+  },
+  {
+    "name": "Cologne",
+    "longitude": 6.9603,
+    "latitude": 50.9375
+  },
+  {
+    "name": "Nuremberg",
+    "longitude": 11.0767,
+    "latitude": 49.4521
+  },
+  {
+    "name": "Paris",
+    "longitude": 2.3522,
+    "latitude": 48.8566
+  },
+  {
+    "name": "London",
+    "longitude": -0.1276,
+    "latitude": 51.5074
+  },
+  {
+    "name": "Amsterdam",
+    "longitude": 4.9041,
+    "latitude": 52.3676
+  },
+  {
+    "name": "Brussels",
+    "longitude": 4.3517,
+    "latitude": 50.8503
+  },
+  {
+    "name": "Milan",
+    "longitude": 9.19,
+    "latitude": 45.4642
+  },
+  {
+    "name": "Madrid",
+    "longitude": -3.7038,
+    "latitude": 40.4168
+  },
+  {
+    "name": "Barcelona",
+    "longitude": 2.1734,
+    "latitude": 41.3851
+  },
+  {
+    "name": "Lisbon",
+    "longitude": -9.1393,
+    "latitude": 38.7223
+  },
+  {
+    "name": "Rome",
+    "longitude": 12.4964,
+    "latitude": 41.9028
+  },
+  {
+    "name": "Warsaw",
+    "longitude": 21.0122,
+    "latitude": 52.2297
+  },
+  {
+    "name": "Budapest",
+    "longitude": 19.0402,
+    "latitude": 47.4979
+  },
+  {
+    "name": "Istanbul",
+    "longitude": 28.9784,
+    "latitude": 41.0082
+  },
+  {
+    "name": "Zurich",
+    "longitude": 8.5417,
+    "latitude": 47.3769
+  },
+  {
+    "name": "Nagoya",
+    "longitude": 136.9066,
+    "latitude": 35.1815
+  },
+  {
+    "name": "Tokyo",
+    "longitude": 139.6917,
+    "latitude": 35.6895
+  },
+  {
+    "name": "Osaka",
+    "longitude": 135.5023,
+    "latitude": 34.6937
+  },
+  {
+    "name": "Kyoto",
+    "longitude": 135.7681,
+    "latitude": 35.0116
+  },
+  {
+    "name": "Singapore",
+    "longitude": 103.8198,
+    "latitude": 1.3521
+  },
+  {
+    "name": "Johor Bahru",
+    "longitude": 103.7414,
+    "latitude": 1.4927
+  },
+  {
+    "name": "Kuala Lumpur",
+    "longitude": 101.6869,
+    "latitude": 3.139
+  },
+  {
+    "name": "Shanghai",
+    "longitude": 121.4737,
+    "latitude": 31.2304
+  },
+  {
+    "name": "Melbourne",
+    "longitude": 144.9631,
+    "latitude": -37.8136
+  },
+  {
+    "name": "Montreal",
+    "longitude": -73.5673,
+    "latitude": 45.5017
+  },
+  {
+    "name": "Austin",
+    "longitude": -97.7431,
+    "latitude": 30.2672
+  },
+  {
+    "name": "Miami",
+    "longitude": -80.1918,
+    "latitude": 25.7617
+  },
+  {
+    "name": "Abu Dhabi",
+    "longitude": 54.3773,
+    "latitude": 24.4539
+  },
+  {
+    "name": "Bahrain",
+    "longitude": 50.5577,
+    "latitude": 26.0667
+  },
+  {
+    "name": "Sao Paulo",
+    "longitude": -46.6333,
+    "latitude": -23.5505
+  },
+  {
+    "name": "Mexico City",
+    "longitude": -99.1332,
+    "latitude": 19.4326
+  },
+  {
+    "name": "Cape Town",
+    "longitude": 18.4241,
+    "latitude": -33.9249
+  }
+]

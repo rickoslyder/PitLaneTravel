@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Istanbul Park</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1355.3 88.3L1000.1 196.0L995.6 211.5L1018.4 272.1L904.7 609.1L811.9 670.5L439.4 870.4L433.2 885.8L441.6 903.4L499.0 917.3L493.1 992.0L976.2 899.7L988.1 880.9L970.7 784.1L998.0 731.7L1063.3 691.7L1130.8 667.0L1308.8 653.4L1337.4 620.6L1334.8 534.6L1442.0 528.0L1439.9 472.1L1427.0 451.7L1150.9 312.8L1131.5 288.8L1145.3 260.9L1183.6 244.5L1394.5 286.5L1462.3 253.9L1486.8 191.8L1471.5 153.5L1408.2 88.0L1355.3 88.3Z" stroke-width="20"/>
+  <path class="trace" d="M815.0 895.9 L827.8 962.7" stroke-width="28"/>
+</svg>

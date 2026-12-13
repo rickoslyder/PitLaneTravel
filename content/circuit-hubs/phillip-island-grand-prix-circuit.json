@@ -20,7 +20,7 @@
         "name": "Avalon Airport",
         "code": "AVV",
         "distance": null,
-        "note": "by hire car.",
+        "note": "By hire car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       }
@@ -54,10 +54,10 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Phillip Island is south-east of Melbourne, across the bridge at San Remo. It hosted the MotoGP Australian Grand Prix up to 2026, and also hosts WorldSBK. The travel plan below is the one used for the 2026 MotoGP race. Checked 29 November 2026.",
+      "intro": "Phillip Island is south-east of Melbourne, across the bridge at San Remo. It hosted the MotoGP Australian Grand Prix up to 2026, and also hosts WorldSBK. The travel plan below is the one used for the 2026 MotoGP race. Checked November 29, 2026.",
       "notice": {
         "title": "What's changed",
-        "body": "from 2027 the Australian MotoGP moves to the new [Adelaide Street Circuit](/circuits/adelaide-street-circuit), on 12–14 November 2027, with the race on Sunday 14 November. Phillip Island isn't on the 2027 MotoGP calendar.",
+        "body": "from 2027 the Australian MotoGP moves to the new [Adelaide Street Circuit](/circuits/adelaide-street-circuit), on November 12–14, 2027, with the race on Sunday, November 14. Phillip Island isn't on the 2027 MotoGP calendar.",
         "href": "/circuits/adelaide-street-circuit",
         "hrefLabel": "Adelaide Street Circuit"
       },
@@ -73,7 +73,7 @@
             },
             {
               "label": "Avalon Airport (AVV)",
-              "text": "by hire car."
+              "text": "By hire car."
             }
           ],
           "body": null,

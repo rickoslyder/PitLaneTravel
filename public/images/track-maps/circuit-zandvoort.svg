@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Circuit Zandvoort</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M717.2 111.4L740.1 89.4L771.6 88.0L801.9 140.3L743.0 289.7L731.9 409.7L621.2 473.0L621.6 526.0L655.0 537.6L836.1 493.3L1029.2 519.8L1227.7 436.7L1424.1 449.2L1481.3 497.0L1493.6 575.4L1353.9 820.2L1303.2 830.3L1226.2 815.1L1162.7 778.7L1132.9 738.0L1175.8 692.3L1334.4 645.4L1352.5 606.6L1335.9 567.8L1226.4 545.9L1074.1 554.1L921.3 591.5L763.5 661.5L715.9 618.2L673.0 631.0L664.9 658.9L711.0 932.7L684.5 982.7L543.4 992.0L458.5 943.4L426.4 876.3L429.6 808.3L717.2 111.4Z" stroke-width="20"/>
+  <path class="trace" d="M576.7 362.7 L639.5 388.7" stroke-width="28"/>
+</svg>

@@ -142,7 +142,7 @@ const RACE_PAGE: IndyCarRacePage = {
       { label: "Race start", text: "Not listed yet" },
       {
         label: "Distance",
-        text: "Not listed yet for 2027. In 2026: 85 laps, about 334 km (207 miles).",
+        text: "Not listed yet for 2027. In 2026: 85 laps, about 333.6 km (207 miles).",
         wide: true
       },
       {
@@ -538,7 +538,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "The 2026 race was on Saturday, May 9, 2026, over 85 laps, about 334 km (207 miles)."
+          "The 2026 race was on Saturday, May 9, 2026, over 85 laps, about 333.6 km (207 miles)."
         ]
       },
       {
@@ -710,7 +710,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         label: "Race in 2027",
         text: "Indianapolis road-course race, May 14–15"
       },
-      { label: "Length", text: "3.925 km (2.439 miles), 14 turns" },
+      { label: "Length", text: "3.925 km (2.4 miles), 14 turns" },
       {
         label: "Race-day gates",
         text: "1, 2, 3, 4, 6, 7, 9, 10A, 11A and 12"
@@ -730,14 +730,14 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       {
         list: {
           items: [
-            { lead: "Length:", text: "3.925 km (2.439 miles), 14 turns." },
+            { lead: "Length:", text: "3.925 km (2.4 miles), 14 turns." },
             {
               lead: "Layout:",
               text: "it uses part of the oval, Turns 1 and 2, and the front straight."
             },
             {
               lead: "Race distance:",
-              text: "not listed yet for 2027. In 2026: 85 laps, about 334 km (207 miles)."
+              text: "not listed yet for 2027. In 2026: 85 laps, about 333.6 km (207 miles)."
             },
             { lead: "Capacity:", text: "Not listed yet." },
             {
@@ -864,7 +864,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How long is the track?",
-      answer: "3.925 km (2.439 miles), with 14 turns."
+      answer: "3.925 km (2.4 miles), with 14 turns."
     },
     {
       question: "Is there a shuttle from the airport or downtown?",

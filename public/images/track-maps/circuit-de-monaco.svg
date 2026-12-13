@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Circuit de Monaco</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1028.7 414.9L1074.6 409.6L1114.2 371.0L1108.5 316.5L1065.2 250.5L1182.7 88.0L1207.8 99.7L1246.2 181.1L1258.1 168.2L1227.3 111.7L1284.2 89.9L1304.9 98.9L1286.1 252.5L1206.4 376.9L1074.3 458.4L936.4 489.9L929.6 512.1L695.8 534.9L671.2 569.5L657.1 661.5L689.6 705.2L709.3 811.6L690.2 845.1L724.6 919.9L783.1 961.7L779.2 983.6L712.2 992.0L657.1 889.6L615.1 679.3L636.4 523.8L895.7 466.7L1007.8 422.6Z" stroke-width="20"/>
+  <path class="trace" d="M589.4 724.0 L656.0 710.7" stroke-width="28"/>
+</svg>

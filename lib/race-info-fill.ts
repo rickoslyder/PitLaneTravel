@@ -1,3 +1,4 @@
+import { withMiles } from "@/lib/format-distance"
 import {
   airportsForCircuit,
   curatedAirportMeta,
@@ -5,6 +6,7 @@ import {
   displayDistanceKm,
   displayTransferTime
 } from "@/lib/airport-transfer"
+import { aroundTable, type CircuitCardTable } from "@/lib/circuit-card-table"
 import type {
   CircuitTravelAirport,
   CircuitTravelContent
@@ -19,6 +21,7 @@ import {
   type RaceFacts
 } from "@/lib/race-facts"
 import { raceHasFinished } from "@/lib/finished-race"
+import { INDYCAR_TRACK_FACTS } from "@/data/series-track-facts"
 import { lapRecordForRace } from "@/lib/lap-record"
 import { guideSlugForRace } from "@/lib/race-guide-links"
 import { raceDatesLabel } from "@/lib/race-key-facts"
@@ -80,8 +83,14 @@ export type RaceInfoFillCard = {
   title?: string
   value?: string
   detail?: string
+  /** IATA code when the card is an airport and a code is already stored. */
+  code?: string
   href?: string
   external?: boolean
+  /** A fare or time table that belongs after the detail. */
+  table?: CircuitCardTable
+  /** Text that follows the table. */
+  afterTable?: string
 }
 
 export type RaceInfoFillImage = {
@@ -215,10 +224,19 @@ const SERIES_GUIDES: Record<
       title: "IndyCar 2027 tickets: on-sale dates and prices for every race"
     },
     {
+      slug: "indycar-race-trip-cost-2027",
+      title: "How much does an IndyCar race trip cost in 2027?"
+    },
+    {
       slug: "which-race-first-2027",
       title: "Your First Race: F1, MotoGP, Le Mans, Formula E or Indy 500?"
     }
   ]
+}
+
+const INDYCAR_TRIP_COST_GUIDE = {
+  slug: "indycar-race-trip-cost-2027",
+  title: "How much does an IndyCar race trip cost in 2027?"
 }
 
 const CIRCUIT_GUIDES: Record<
@@ -237,7 +255,24 @@ const CIRCUIT_GUIDES: Record<
       slug: "azerbaijan-grand-prix-2027-tickets-travel",
       title: "Azerbaijan Grand Prix 2027 Tickets: Best Grandstands"
     }
-  ]
+  ],
+  "Streets of St. Petersburg": [INDYCAR_TRIP_COST_GUIDE],
+  "Phoenix Raceway": [INDYCAR_TRIP_COST_GUIDE],
+  "Streets of Arlington": [INDYCAR_TRIP_COST_GUIDE],
+  "Barber Motorsports Park": [INDYCAR_TRIP_COST_GUIDE],
+  "Streets of Long Beach": [INDYCAR_TRIP_COST_GUIDE],
+  "Kansas Speedway": [INDYCAR_TRIP_COST_GUIDE],
+  "Indianapolis Motor Speedway road course": [INDYCAR_TRIP_COST_GUIDE],
+  "Indianapolis Motor Speedway": [INDYCAR_TRIP_COST_GUIDE],
+  "Streets of Detroit": [INDYCAR_TRIP_COST_GUIDE],
+  "World Wide Technology Raceway": [INDYCAR_TRIP_COST_GUIDE],
+  "Road America": [INDYCAR_TRIP_COST_GUIDE],
+  "Mid-Ohio Sports Car Course": [INDYCAR_TRIP_COST_GUIDE],
+  "Circuit de Barcelona-Catalunya": [INDYCAR_TRIP_COST_GUIDE],
+  "Portland International Raceway": [INDYCAR_TRIP_COST_GUIDE],
+  "Streets of Markham": [INDYCAR_TRIP_COST_GUIDE],
+  "Milwaukee Mile": [INDYCAR_TRIP_COST_GUIDE],
+  "WeatherTech Raceway Laguna Seca": [INDYCAR_TRIP_COST_GUIDE]
 }
 
 const GUIDE_TITLES: Record<string, string> = {
@@ -325,12 +360,14 @@ function contentAirportCard(
   label: string
 ): RaceInfoFillCard {
   const airportName = clean(airport.name)
+  const code = airport.code?.trim()
   return {
     kind: "airport",
     label,
     title: airportName && airportName !== label ? airportName : undefined,
     value: clean(airport.distance) ?? undefined,
-    detail: clean(airport.note) ?? undefined
+    detail: clean(airport.note) ?? undefined,
+    code: code && /^[A-Z]{3}$/.test(code) ? code : undefined
   }
 }
 
@@ -382,13 +419,19 @@ function contentTransitCards(
     const title = clean(option)
     if (!title) return []
     const match = findTravelCard(content, title)
-    const detail = match ? travelCardDetail(match) : undefined
+    const table = match?.table
+    const intro = table ? aroundTable(match.intro) : null
+    const detail = match
+      ? travelCardDetail(intro ? { ...match, intro: intro.lead } : match)
+      : undefined
     return [
       {
         kind: "transit" as const,
         label: "Transit",
         title,
-        detail: detail ?? undefined
+        detail: detail ?? undefined,
+        table,
+        afterTable: intro?.rest ?? undefined
       }
     ]
   })
@@ -416,15 +459,16 @@ function officialSourceLinks(
   const links: RaceInfoFillLink[] = []
   const seen = new Set<string>()
   for (const href of content.sources) {
-    if (!href.startsWith("https://") || seen.has(href)) continue
-    seen.add(href)
-    let label = "Official source"
+    if (!href.startsWith("https://")) continue
+    let host = href
     try {
-      const host = new URL(href).hostname.replace(/^www\./, "")
-      if (host) label = `Source: ${host}`
+      host = new URL(href).hostname.replace(/^www\./, "").toLowerCase()
     } catch {
-      /* keep the generic label */
+      /* use the raw href as the key */
     }
+    if (seen.has(host)) continue
+    seen.add(host)
+    const label = host === href ? "Official source" : `Source: ${host}`
     links.push({ label, href, external: true })
   }
   return links
@@ -445,12 +489,14 @@ function airportCard(
   const mode = clean(meta?.transferMode ?? null)
   const airportName = clean(airport.name)
   const detail = [transfer, mode].filter(Boolean).join(" · ") || undefined
+  const code = airport.airportCode?.trim()
   const card: RaceInfoFillCard = {
     kind: "airport",
     label,
     title: airportName && airportName !== label ? airportName : undefined,
     value: distance ?? undefined,
-    detail
+    detail,
+    code: code && /^[A-Z]{3}$/.test(code) ? code : undefined
   }
   const source = meta?.sourceUrl
     ? {
@@ -667,6 +713,15 @@ function pushUniqueLink(
   links.push(link)
 }
 
+/** The published kilometres as given, with miles. Ovals keep their official figure. */
+function publishedLengthText(km: number, miles: number | null | undefined) {
+  const text = withMiles(`${km} km`)
+  const official = Object.values(INDYCAR_TRACK_FACTS).find(
+    fact => fact.officialMiles && Number(fact.officialMiles) === miles
+  )?.officialMiles
+  return official ? `${text}, officially ${official} miles` : text
+}
+
 function factsCircuitCards(facts: RaceFacts): {
   cards: RaceInfoFillCard[]
   links: RaceInfoFillLink[]
@@ -677,7 +732,10 @@ function factsCircuitCards(facts: RaceFacts): {
     cards.push({
       kind: "length",
       label: "Length",
-      value: `${facts.circuit.length_km} km`,
+      value: publishedLengthText(
+        facts.circuit.length_km,
+        facts.circuit.length_mi
+      ),
       detail: clean(facts.circuit.note) ?? undefined
     })
   }
@@ -851,12 +909,15 @@ export function buildRaceInfoFill(
   if (!options.omitCircuitStats && circuit?.details) {
     const details = circuit.details
     if (!hasPublishedLength && details.length > 0) {
-      facts.push({ term: "Length", text: `${details.length} km` })
+      facts.push({
+        term: "Length",
+        text: withMiles(`${details.length} km`)
+      })
     }
     if (details.corners > 0) {
       facts.push({ term: "Layout", text: `${details.corners} corners` })
     }
-    if (details.drs_zones > 0) {
+    if (race.series?.slug === "f1" && details.drs_zones > 0) {
       facts.push({ term: "DRS zones", text: String(details.drs_zones) })
     }
   }
@@ -1000,10 +1061,13 @@ export function buildRaceInfoFill(
       ? `The race weekend is ${dates}.`
       : `The race is on ${dates}.`
     : ""
+  const sessionsNote = clean(publishedFacts?.sessions_note)
   const weekendParagraphs = weekendLead
-    ? knownSessions.length > 0
-      ? [`${weekendLead} Session times are listed below.`]
-      : [`${weekendLead} Session times are not listed yet.`]
+    ? sessionsNote
+      ? [`${weekendLead} ${sessionsNote}`]
+      : knownSessions.length > 0
+        ? [`${weekendLead} Session times are listed below.`]
+        : [`${weekendLead} Session times are not listed yet.`]
     : []
   const weekend = section("weekend", "The race weekend", {
     paragraphs: weekendParagraphs,

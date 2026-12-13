@@ -65,6 +65,38 @@ describe("circuit travel content loader", () => {
     expect(getCircuitTravelContent("not-a-circuit")).toBeNull()
   })
 
+  it("spells out miles rather than the mi abbreviation in public copy", () => {
+    for (const slug of slugs) {
+      const content = getCircuitTravelContent(slug)!
+      expect(JSON.stringify(content), slug).not.toMatch(/\d\s?mi\b/)
+    }
+  })
+
+  it("spells out mi in airport notes and section text when the file uses it", () => {
+    const sample = readFileSync(
+      path.join(
+        process.cwd(),
+        "content/circuit-hubs/weathertech-raceway-laguna-seca.json"
+      ),
+      "utf8"
+    )
+    const withAbbreviation = sample
+      .replace(/(\d) miles\b/g, "$1 mi")
+      .replace(/(\d) mile\b/g, "$1 mi")
+    expect(withAbbreviation).toMatch(/\d mi\b/)
+    const content = parseCircuitTravelContent(
+      withAbbreviation,
+      "weathertech-raceway-laguna-seca.json"
+    )
+    const text = JSON.stringify(content)
+    expect(text).not.toMatch(/\d\s?mi\b/)
+    expect(text).toContain("11 km (7 miles)")
+    expect(text).toContain("121 km (75 miles)")
+    expect(text).toContain("171 km (106 miles)")
+    expect(text).toContain("172 km (107 miles)")
+    expect(content.slug).toBe("weathertech-raceway-laguna-seca")
+  })
+
   it("only links packages anchors that exist on /packages", () => {
     const hrefs = slugs
       .map(slug => getCircuitTravelContent(slug)!.packagesHref)
@@ -202,6 +234,19 @@ describe("circuit travel content loader", () => {
       "Downtown Kansas City, Kansas",
       "Downtown Kansas City, Missouri (Power & Light)"
     ])
+    const mci = kansas.keyFacts.nearestAirports.find(row => row.code === "MCI")
+    expect(mci?.distance).toBeNull()
+    expect(mci?.overridesStoredDistance).toBe(true)
+    const merged = applyStoredAirports(kansas, [
+      { name: "Kansas City International", code: "MCI", distance: "99 km" }
+    ])
+    const mergedMci = merged.keyFacts.nearestAirports.find(
+      row => row.code === "MCI"
+    )
+    expect(mergedMci?.distance).toBeNull()
+    expect(JSON.stringify(merged.keyFacts.nearestAirports)).not.toMatch(
+      /\b99 km\b/
+    )
   })
 
   it("includes Zwickau in the Sachsenring stay areas", () => {
@@ -212,7 +257,7 @@ describe("circuit travel content loader", () => {
       "Zwickau"
     ])
     expect(sachsenring.keyFacts.stayAreas[2]?.summary).toMatch(
-      /south-west, with hotels on the circuit's own accommodation list/
+      /south-west, with hotels on the accommodation list from Fahrsicherheitszentrum Sachsenring/
     )
     expect(sachsenring.keyFacts.stayAreas[2]?.summary).not.toMatch(/\d+\s*km/)
     expect(sachsenring.sources).toContain(

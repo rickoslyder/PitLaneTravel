@@ -58,7 +58,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "The Circuit de Spa-Francorchamps is in the Ardennes hills of eastern Belgium, between Francorchamps and Stavelot. It hosts the F1 Belgian Grand Prix. The shuttle and car park details below are from the organiser's current travel guide, so check them again before race week. Checked 29 November 2026.",
+      "intro": "The Circuit de Spa-Francorchamps is in the Ardennes hills of eastern Belgium, between Francorchamps and Stavelot. It hosts the F1 Belgian Grand Prix and the WEC 6 Hours of Spa-Francorchamps. The shuttle and car park details below are from the Belgian Grand Prix organiser's current travel guide, so check them again before race week. Checked November 29, 2026.",
       "notice": null,
       "cards": [
         {
@@ -193,5 +193,11 @@
       "src": null
     }
   ],
-  "packagesHref": "/packages#belgian-grand-prix"
+  "packagesHref": "/packages#belgian-grand-prix",
+  "scope": {
+    "label": "Belgian Grand Prix information",
+    "note": "The shuttle, coach and car park details here are for the Formula 1 Belgian Grand Prix, not the WEC 6 Hours of Spa-Francorchamps.",
+    "href": "/races/totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027",
+    "hrefLabel": "Travel notes for the 2027 6 Hours of Spa-Francorchamps"
+  }
 }

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Nashville Superspeedway</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M714.9 467.0L708.7 628.5L744.0 822.6L778.0 913.3L834.7 966.4L899.8 992.0L969.2 990.6L1033.4 966.1L1101.1 888.8L1139.7 746.1L1211.3 306.6L1204.2 225.2L1179.3 170.7L1123.7 115.4L1067.4 92.5L998.0 88.0L923.0 114.7L840.9 210.7L714.9 467.0Z" stroke-width="20"/>
+  
+</svg>

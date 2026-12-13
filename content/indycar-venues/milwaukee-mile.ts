@@ -546,7 +546,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Layout",
-        text: "1.63 km (1.015-mile) oval, about 9 degrees of banking",
+        text: "1.63 km (1 mile) oval, officially 1.015 miles, about 9 degrees of banking",
         wide: true,
         sourceUrl: INDYCAR_EVENT_2027
       },
@@ -580,7 +580,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Layout:",
-              text: "a 1.63 km (1.015-mile) oval with about 9 degrees of banking."
+              text: "a 1.63 km (1 mile) oval, officially 1.015 miles, with about 9 degrees of banking."
             },
             {
               lead: "History:",
@@ -733,7 +733,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       answer:
         "About 18 km (11 miles) to Milwaukee Mitchell International, about 23 minutes by road."
     },
-    { question: "How long is the track?", answer: "1.63 km (1.015 miles)." },
+    { question: "How long is the track?", answer: "1.63 km (1 mile), officially 1.015 miles." },
     { question: "Is there a lap record?", answer: "Not listed yet." }
   ],
   sources: {

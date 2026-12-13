@@ -1,1 +1,7 @@
+if [ ! -x node_modules/.bin/lint-staged ]; then
+  echo "pre-commit: dependencies are not installed (node_modules/.bin/lint-staged is missing)."
+  echo "pre-commit: run 'npm ci' from the repository root, then retry the commit."
+  exit 1
+fi
+
 npx lint-staged

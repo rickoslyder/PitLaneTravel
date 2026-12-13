@@ -193,7 +193,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Track",
-        text: "3.2 km (1.968 miles), 11 turns",
+        text: "3.2 km (2 miles), 11 turns",
         sourceUrl: INDYCAR_EVENT
       },
       {
@@ -700,7 +700,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       { label: "Type", text: "Temporary street circuit" },
       {
         label: "Length",
-        text: "3.2 km (1.968 miles)",
+        text: "3.2 km (2 miles)",
         sourceUrl: INDYCAR_EVENT
       },
       { label: "Turns", text: "11", sourceUrl: INDYCAR_EVENT },
@@ -734,7 +734,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Length:",
-              text: "3.2 km (1.968 miles), as published by IndyCar."
+              text: "3.2 km (2 miles), as published by IndyCar."
             },
             { lead: "Turns:", text: "11." },
             {
@@ -910,7 +910,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How long is the track?",
-      answer: "3.2 km (1.968 miles), with 11 turns."
+      answer: "3.2 km (2 miles), with 11 turns."
     },
     {
       question: "Can I tailgate or camp?",

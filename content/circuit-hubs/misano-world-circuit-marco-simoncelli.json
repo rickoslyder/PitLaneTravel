@@ -10,7 +10,7 @@
         "name": "Federico Fellini Rimini Airport",
         "code": "RMI",
         "distance": null,
-        "note": "by taxi or car.",
+        "note": "By taxi or car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       },
@@ -38,7 +38,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Misano World Circuit Marco Simoncelli is at Via Daijiro Kato 10, Misano Adriatico, on Italy's Adriatic coast, 10 km from Rimini. It hosts the MotoGP Grand Prix of San Marino, provisional for 2027. You can get there by car, motorcycle or public transport. Checked 29 November 2026.",
+      "intro": "Misano World Circuit Marco Simoncelli is at Via Daijiro Kato 10, Misano Adriatico, on Italy's Adriatic coast, 10 km from Rimini. It hosts the MotoGP Grand Prix of San Marino, provisional for 2027. You can get there by car, motorcycle or public transport. Checked November 29, 2026.",
       "notice": null,
       "cards": [
         {
@@ -48,7 +48,7 @@
           "items": [
             {
               "label": "Federico Fellini Rimini Airport (RMI)",
-              "text": "by taxi or car."
+              "text": "By taxi or car."
             },
             {
               "label": "Bologna Guglielmo Marconi (BLQ)",

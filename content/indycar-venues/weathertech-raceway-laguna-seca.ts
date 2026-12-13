@@ -472,7 +472,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       { label: "Where", text: "Monterey, California", wide: true },
       {
         label: "Length",
-        text: "3.602 km (2.238 miles), 11 turns",
+        text: "3.602 km (2.2 miles), 11 turns",
         sourceUrl: INDYCAR_EVENT_2027
       },
       { label: "Opened", text: "1957", sourceUrl: SEASON_PREVIEW },
@@ -506,7 +506,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Length:",
-              text: "3.602 km (2.238 miles), as published by IndyCar."
+              text: "3.602 km (2.2 miles), as published by IndyCar."
             },
             { lead: "Turns:", text: "11." },
             {
@@ -517,7 +517,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
               lead: "The Corkscrew:",
               text: "Turns 8 and 8A. IndyCar's event page describes a six-storey drop over about 137 m (0.1 miles)."
             },
-            { lead: "2026 race:", text: "95 laps, 342.2 km (212.61 miles)." },
+            { lead: "2026 race:", text: "95 laps, 342.2 km (213 miles)." },
             {
               lead: "IndyCar winners here, per IndyCar's list:",
               text: "Colton Herta in 2019 and 2021, Alex Palou in 2022, 2024 and 2025, Scott Dixon in 2023 and Scott McLaughlin in 2026. The list shows no 2020 race."
@@ -695,7 +695,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How long is the track?",
-      answer: "3.602 km (2.238 miles), with 11 turns."
+      answer: "3.602 km (2.2 miles), with 11 turns."
     },
     {
       question: "What is the Corkscrew?",

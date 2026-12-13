@@ -500,7 +500,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       { label: "Address", text: "7721 Steam Corners Road (CR 37), Lexington, OH 44904" },
       {
         label: "Length",
-        text: "3.634 km (2.258 miles), 13 turns, IndyCar layout",
+        text: "3.634 km (2.3 miles), 13 turns, IndyCar layout",
         sourceUrl: INDYCAR_EVENT_2027
       },
       { label: "Site", text: "380 acres (154 hectares)" },
@@ -524,7 +524,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Length:",
-              text: "3.634 km (2.258 miles), 13 turns, as published by IndyCar."
+              text: "3.634 km (2.3 miles), 13 turns, as published by IndyCar."
             },
             {
               lead: "Surface and setting:",
@@ -687,7 +687,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How long is the track?",
-      answer: "3.634 km (2.258 miles), with 13 turns."
+      answer: "3.634 km (2.3 miles), with 13 turns."
     },
     {
       question: "Is there camping?",

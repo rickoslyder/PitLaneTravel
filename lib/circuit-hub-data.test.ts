@@ -18,6 +18,7 @@ import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
 import { IMAGE_CREDIT_PHOTOS, circuitCreditName } from "@/lib/image-credits"
 import { creditNotesCrop, raceCardPhotoCredit } from "@/lib/race-series-image"
 import { slugify } from "@/lib/series"
+import { houseCreditHtml } from "@/lib/circuit-photo-credit"
 import type { SelectGrandstand } from "@/db/schema"
 import type { HubCircuit, HubSeries } from "@/lib/circuit-hubs"
 import { listCircuitTravelContentSlugs } from "@/lib/circuit-travel-content"
@@ -215,6 +216,8 @@ describe("circuit hub with data", () => {
       "hero",
       ...ids
     ])
+    expect(html).toMatch(/<span id="getting-around-on-race-weekend"/)
+    expect(html).toContain("Getting around on race weekend")
     expect(matches(html, /<h3 id="([^"]+)"/g)).toEqual([
       "grandstands",
       "leaving",
@@ -250,7 +253,7 @@ describe("circuit hub with data", () => {
       "Nearest airport"
     ])
     expect(html).toContain('href="/races/abu-dhabi-grand-prix-2027-f1-2027"')
-    expect(html).toMatch(/checked \d{1,2} \w+ 2026/)
+    expect(html).toMatch(/checked [A-Z][a-z]+ \d{1,2}, 2026/)
     expect(hub.keyFacts[3].text).toBe(
       "Zayed International, Abu Dhabi (AUH), about 15 km (9 miles) from the circuit"
     )
@@ -500,8 +503,18 @@ describe("circuit hub stored photograph", () => {
   it("skips a car photograph that names no venue", () => {
     const formulaE = { slug: "formula-e", name: "Formula E", sortOrder: 1 }
     expect(
-      venue([formulaE], [[formulaE, "miami-e-prix-2027-formula-e-2027"]])
+      venue([formulaE], [[formulaE, "sanya-e-prix-2027-formula-e-2027"]])
     ).toBeNull()
+  })
+
+  it("shows the credited venue photographs on the Formula E circuit hub", () => {
+    const formulaE = { slug: "formula-e", name: "Formula E", sortOrder: 1 }
+    expect(
+      venue([formulaE], [[formulaE, "austin-e-prix-2027-formula-e-2027"]])
+    ).toBe("/images/race-cards/austin-cota-tower-view.webp")
+    expect(
+      venue([formulaE], [[formulaE, "miami-e-prix-2027-formula-e-2027"]])
+    ).toBe("/images/race-cards/miami-hard-rock-stadium-exterior.webp")
   })
 })
 
@@ -730,7 +743,7 @@ describe("circuit hub body photographs", () => {
       expect(caption.split(`>${photo.licence}</a>`)).toHaveLength(2)
       for (const text of [captions[index], listed]) {
         const html = decode(text)
-        expect(html).toContain(photo.creditHtml)
+        expect(html).toContain(houseCreditHtml(photo.creditHtml))
         expect(html).toContain(`href="${photo.sourcePageUrl}"`)
         expect(html).toContain(`>${photo.author}</a>`)
         expect(html).toContain(`href="${photo.licenceUrl}"`)

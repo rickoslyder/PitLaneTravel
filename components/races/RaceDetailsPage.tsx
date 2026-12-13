@@ -25,6 +25,7 @@ import {
 import { ChevronDown, LucideIcon } from "lucide-react"
 import { RaceHero } from "./hero/RaceHero"
 import type { TicketListingState } from "./tickets/ticket-availability"
+import type { TicketData } from "./tickets/use-tickets"
 import { SelectRaceHistory } from "@/db/schema/race-history-schema"
 import { captureAnalyticsEvent } from "@/lib/analytics/capture"
 import { useAnalyticsConsent } from "@/lib/analytics-consent"
@@ -42,6 +43,7 @@ import { FreshnessNote } from "@/components/coverage/freshness-note"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
 import { guideSlugForRace } from "@/lib/race-guide-links"
 import { raceHasFinished } from "@/lib/finished-race"
+import { formatDayFirstDatesInText } from "@/lib/format-date"
 import {
   clearPendingRaceTab,
   RACE_TAB_EVENT,
@@ -61,9 +63,11 @@ import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
 import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { FanTipsSection } from "@/components/races/fan-tips/fan-tips-section"
 import { RaceKeyFacts } from "@/components/races/race-key-facts"
+import { RaceSeatViews } from "@/components/races/race-seat-views"
 import { WhereToSit } from "@/components/races/where-to-sit"
 import { VENUE_TICKETS_ANCHOR } from "@/components/races/hero/race-venue-hero"
 import { circuitHubPath } from "@/lib/circuit-hubs"
+import { RaceCrossNote } from "@/components/races/race-cross-note"
 import { AbuDhabi2026PostRace } from "@/components/races/abu-dhabi-2026-post-race"
 import { ABU_DHABI_2026_RACE_SLUG } from "@/data/races/abu-dhabi-grand-prix-2026-result"
 
@@ -142,6 +146,8 @@ interface RaceDetailsPageProps {
   raceFacts?: RaceFacts | null
   /** Next edition, circuit hub, or series calendar for a finished race. */
   finishedRaceFollowOn?: FinishedRaceFollowOn | null
+  /** Ticket rows already loaded on the server. The tickets tab does not wait on a client fetch. */
+  tickets?: TicketData
   /** This race has an IndyCar venue page: its sections replace the cards. */
   indyCarGuide?: boolean
   /** The venue guide's "Dates" line for the key facts. */
@@ -176,7 +182,9 @@ function CancelledTabNotice({
   return (
     <div className="text-muted-foreground rounded-lg border border-dashed p-10 text-center">
       <p className="font-medium">{what} — this race has been cancelled.</p>
-      {reason && <p className="mt-2 text-sm">{reason}</p>}
+      {reason && (
+        <p className="mt-2 text-sm">{formatDayFirstDatesInText(reason)}</p>
+      )}
     </div>
   )
 }
@@ -193,6 +201,7 @@ export function RaceDetailsPage({
   showHero = true,
   scheduleSessions,
   reviewCount = 0,
+  tickets,
   travelContent = null,
   hubHasTravel = false,
   raceFacts = null,
@@ -532,6 +541,7 @@ export function RaceDetailsPage({
       {grandstandHref && !indyCarGuide ? (
         <div className="max-w-page px-gutter mx-auto w-full pt-6">
           <WhereToSit href={grandstandHref} circuitName={race.circuit?.name} />
+          <RaceSeatViews circuitName={race.circuit?.name} />
         </div>
       ) : null}
 
@@ -543,12 +553,15 @@ export function RaceDetailsPage({
           >
             <p className="font-semibold">This race has been cancelled.</p>
             <p className="mt-1">
-              {race.cancellation_reason ??
-                "This event is not taking place. Check the calendar for the rest of the season."}
+              {race.cancellation_reason
+                ? formatDayFirstDatesInText(race.cancellation_reason)
+                : "This event is not taking place. Check the calendar for the rest of the season."}
             </p>
           </div>
         </div>
       )}
+
+      <RaceCrossNote slug={race.slug} />
 
       {race.slug === ABU_DHABI_2026_RACE_SLUG ? (
         <AbuDhabi2026PostRace />
@@ -578,6 +591,7 @@ export function RaceDetailsPage({
                 />
               ) : finished ? (
                 <FinishedRaceNotice
+                  raceSlug={race.slug}
                   series={race.series}
                   followOn={finishedRaceFollowOn}
                   className="text-muted-foreground"
@@ -586,7 +600,7 @@ export function RaceDetailsPage({
             }
             ticketRows={
               hasTicketRows && !finished && race.status !== "cancelled" ? (
-                <TicketSection race={race} embedded />
+                <TicketSection race={race} tickets={tickets} embedded />
               ) : null
             }
             seatingLink={
@@ -731,12 +745,13 @@ export function RaceDetailsPage({
                     />
                   ) : finished ? (
                     <FinishedRaceNotice
+                      raceSlug={race.slug}
                       series={race.series}
                       followOn={finishedRaceFollowOn}
                       className="text-muted-foreground"
                     />
                   ) : (
-                    <TicketSection race={race} />
+                    <TicketSection race={race} tickets={tickets} />
                   )}
                 </TabsContent>
               )}

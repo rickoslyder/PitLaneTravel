@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Milwaukee Mile</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M865.4 965.6L978.3 992.0L1071.7 960.3L1120.2 910.4L1154.5 810.0L1154.5 256.8L1131.5 183.2L1089.5 132.3L972.8 88.0L901.4 98.9L838.6 139.9L796.7 194.5L774.1 272.4L765.5 786.7L800.3 901.0L865.4 965.6Z" stroke-width="20"/>
+  
+</svg>

@@ -118,6 +118,7 @@
     "react-resizable-panels": "^2.1.7",
     "react-syntax-highlighter": "^15.5.0",
     "recharts": "^2.15.0",
+    "rehype-raw": "^7.0.0",
     "remark-gfm": "^4.0.0",
     "resend": "^4.0.1",
     "sonner": "^1.7.1",
@@ -134,6 +135,7 @@
     "zustand": "^5.0.2"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "1.62.1",
     "@swc-node/register": "^1.10.9",
     "@tailwindcss/typography": "^0.5.15",

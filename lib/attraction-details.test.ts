@@ -203,7 +203,7 @@ describe("Shanghai details file", () => {
     const disney = byName["Shanghai Disney Resort"]?.hoursAndTickets ?? ""
     expect(disney).toContain("ticket prices vary by date")
     expect(byName["Yu Garden"]?.hoursAndTickets).toContain("上海豫园")
-    expect(disney).toContain("23 December 2024")
+    expect(disney).toContain("December 23, 2024")
     expect(disney).toContain("ages 3\u201311 inclusive")
     expect(disney).not.toMatch(/\d{1,2}[:.]\d{2}|\byuan\b|\u00a5|RMB/i)
     for (const name of ["The Bund", "Oriental Pearl Tower", "Jing'an Temple"]) {

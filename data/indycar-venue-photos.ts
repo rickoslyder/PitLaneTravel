@@ -329,7 +329,7 @@ const MONTMELO_CIRCUIT_AERIAL_2023 = {
     "https://commons.wikimedia.org/wiki/File:Dispositiu_especial_per_al_Gran_Premi_de_MotoGP_al_Circuit_de_Barcelona-Catalunya_(31-08-2023).JPG",
   commonsUrl:
     "https://commons.wikimedia.org/wiki/File:Dispositiu_especial_per_al_Gran_Premi_de_MotoGP_al_Circuit_de_Barcelona-Catalunya_(31-08-2023).JPG",
-  creditDate: "31 August 2023",
+  creditDate: "August 31, 2023",
   caption:
     "Circuit de Barcelona-Catalunya from the air, with the car parks and access roads around the track (2023).",
   alt: "Aerial view of the Circuit de Barcelona-Catalunya at Montmeló, with large car parks and a main road beside the track."
@@ -1075,7 +1075,7 @@ export const INDYCAR_WHERE_TO_SIT_MOBILE_SRC: Readonly<
  */
 export function indyCarPhotoCreditLine(photo: IndyCarPhotoImage): string {
   if (photo.creditDate) {
-    return `Photo: ${photo.author}, ${photo.creditDate}, via Wikimedia Commons`
+    return `Photo: ${photo.author}, ${photo.licence}, ${photo.creditDate}, via Wikimedia Commons`
   }
   const cropped = creditNotesCrop(photo) ? " (cropped)" : ""
   return `Photo: ${photo.author}, ${photo.licence}${cropped}, via Wikimedia Commons`

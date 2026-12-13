@@ -115,7 +115,10 @@ describe("buildRaceInfoFill", () => {
       })
     )
     const facts = fill.sections.find(s => s.id === "circuit-summary")!.facts
-    expect(facts).toContainEqual({ term: "Length", text: "5.281 km" })
+    expect(facts).toContainEqual({
+      term: "Length",
+      text: "5.281 km (3.3 miles)"
+    })
     expect(facts).toContainEqual({ term: "Layout", text: "16 corners" })
     expect(facts).toContainEqual({ term: "DRS zones", text: "2" })
     expect(facts.some(fact => fact.term === "Lap record")).toBe(true)
@@ -301,6 +304,10 @@ describe("buildRaceInfoFill", () => {
     expect(airports.find(card => card.title === "Leipzig/Halle")?.label).toBe(
       "Airport"
     )
+    expect(airports.find(card => card.title === "Dresden")?.code).toBe("DRS")
+    expect(airports.find(card => card.title === "Leipzig/Halle")?.code).toBe(
+      "LEJ"
+    )
     for (const card of airports) {
       expect(card.label).not.toMatch(/\d/)
       expect(card.title).toBeTruthy()
@@ -426,7 +433,7 @@ describe("buildRaceInfoFill", () => {
     expect(source).not.toContain("110th-running-of-the-indianapolis-500")
   })
 
-  it("lists the two IndyCar guides on IndyCar race pages only", () => {
+  it("lists the IndyCar guides on IndyCar race pages only", () => {
     const indyCar = buildRaceInfoFill(
       race({
         name: "111th Running of the Indianapolis 500",
@@ -462,6 +469,7 @@ describe("buildRaceInfoFill", () => {
         "/circuits/indianapolis-motor-speedway",
         "/guides/indianapolis-500-2027-first-timer-guide",
         "/guides/indycar-2027-ticket-on-sale-dates",
+        "/guides/indycar-race-trip-cost-2027",
         "/guides/which-race-first-2027",
         "/series/indycar"
       ])
@@ -472,6 +480,9 @@ describe("buildRaceInfoFill", () => {
     expect(labels["/guides/indycar-2027-ticket-on-sale-dates"]).toBe(
       "IndyCar 2027 tickets: on-sale dates and prices for every race"
     )
+    expect(labels["/guides/indycar-race-trip-cost-2027"]).toBe(
+      "How much does an IndyCar race trip cost in 2027?"
+    )
 
     const formulaE = buildRaceInfoFill(race()).sections.find(
       s => s.id === "guides"
@@ -479,6 +490,39 @@ describe("buildRaceInfoFill", () => {
     expect(formulaE.links.map(link => link.href)).not.toContain(
       "/guides/indycar-2027-ticket-on-sale-dates"
     )
+    expect(formulaE.links.map(link => link.href)).not.toContain(
+      "/guides/indycar-race-trip-cost-2027"
+    )
+  })
+
+  it("links the trip-cost guide from every 2027 IndyCar circuit page", () => {
+    const source = readFileSync(
+      path.join(__dirname, "race-info-fill.ts"),
+      "utf8"
+    )
+    // One circuit guide entry per 2027 IndyCar circuit, all to the same guide.
+    const circuitNames = [
+      "Streets of St. Petersburg",
+      "Phoenix Raceway",
+      "Streets of Arlington",
+      "Barber Motorsports Park",
+      "Streets of Long Beach",
+      "Kansas Speedway",
+      "Indianapolis Motor Speedway road course",
+      "Indianapolis Motor Speedway",
+      "Streets of Detroit",
+      "World Wide Technology Raceway",
+      "Road America",
+      "Mid-Ohio Sports Car Course",
+      "Circuit de Barcelona-Catalunya",
+      "Portland International Raceway",
+      "Streets of Markham",
+      "Milwaukee Mile",
+      "WeatherTech Raceway Laguna Seca"
+    ]
+    for (const name of circuitNames) {
+      expect(source, name).toContain(`"${name}": [INDYCAR_TRIP_COST_GUIDE]`)
+    }
   })
 
   it("returns no sections when the race has no location, dates, hub, guides or travel data", () => {
@@ -511,7 +555,7 @@ describe("buildRaceInfoFill", () => {
     const fill = fillFrom(berlin)
     const circuit = fill.sections.find(s => s.id === "circuit-summary")!
     const length = circuit.cards.find(card => card.kind === "length")
-    expect(length?.value).toBe("2.374 km")
+    expect(length?.value).toBe("2.374 km (1.5 miles)")
     expect(JSON.stringify(circuit.cards)).not.toMatch(/2\.345/)
     expect(circuit.links.some(link => link.href.startsWith("https://"))).toBe(
       true
@@ -624,7 +668,7 @@ describe("buildRaceInfoFill", () => {
     )
     expect(fill.sections.some(s => s.id === "how-it-went")).toBe(false)
     const weekend = fill.sections.find(s => s.id === "weekend")!
-    expect(weekend.paragraphs.join(" ")).toMatch(/Apr 3, 2027/)
+    expect(weekend.paragraphs.join(" ")).toMatch(/April 3, 2027/)
     expect(weekend.sessions).toEqual([])
     expect(weekend.paragraphs.join(" ")).toMatch(
       /Session times are not listed yet/
@@ -643,7 +687,7 @@ describe("buildRaceInfoFill", () => {
     )!
     expect(
       nashvilleResults.cards.some(card =>
-        /Monday 20 July/.test(card.detail ?? "")
+        /Monday, July 20/.test(card.detail ?? "")
       )
     ).toBe(true)
 

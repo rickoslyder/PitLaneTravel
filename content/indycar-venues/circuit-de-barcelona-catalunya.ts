@@ -471,7 +471,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       { label: "Opened", text: "1991", sourceUrl: INDYCAR_EVENT },
       {
         label: "Length",
-        text: "4.657 km (2.894 miles)",
+        text: "4.657 km (2.9 miles)",
         sourceUrl: INDYCAR_EVENT
       },
       {
@@ -512,7 +512,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Length:",
-              text: "4.657 km (2.894 miles), as published by IndyCar."
+              text: "4.657 km (2.9 miles), as published by IndyCar."
             },
             { lead: "Opened:", text: "1991." },
             {
