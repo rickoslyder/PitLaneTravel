@@ -2,7 +2,7 @@
 
 Prioritized work queue for autonomous T3 runs and lead-loop execution. Read [`AGENTS.md`](../../AGENTS.md) and [`docs/agents/DECISIONS.md`](./DECISIONS.md) before acting.
 
-- **Last synced with live GitHub PRs:** 2026-12-13 15:05 UTC (`main` at `0b3443fc`, 11 open PRs; a 12th, the BL-07 IndyCar photo PR, is being opened).
+- **Last synced with live GitHub PRs:** 2026-12-13 17:57 UTC (`main` at `0b3443fc`, 11 open PRs, all CI passing; BL-07 photo worker and BL-08 IndyCar venue-gaps worker are in flight).
 - **Allowed statuses:** `todo` | `in-progress` (with branch or PR) | `blocked-on-Richard` (with exact question + options) | `done`.
 - **Preview access status:** Vercel Authentication was turned off on 2026-12-11 and previews are public. Note: Vercel's Ignored Build Step skipped the refreshed preview builds on PRs `#282` (`bd1aecd2`) and `#262` (`a3ae94e6`) (`Canceled by Ignored Build Step`), so neither can be preview-verified on its current head until a fresh preview builds. PRs `#287` and `#258` deployed normally on December 13.
 - **Rules gate:** `/workspace/state/bin/pitlane-rules-check --diff origin/main...HEAD --repo . --mode merge` should run on every PR before it is handed to Richard or merged. PR #258 PASS on `4ea268ee`.
@@ -18,10 +18,10 @@ Prioritized work queue for autonomous T3 runs and lead-loop execution. Read [`AG
 | 5 | `BL-05` | Owner merge/close decisions: close #261/#90; merge #258/#282/#283/#232/#223/#88/#89; clear #262 preview skip | `blocked-on-Richard` | `7e42e5b8` |
 | 6 | `BL-06` | Small polish PR: `"mi"` guard, `/image-credits` title suffix, home single `<h1>` | `in-progress` (PR #283 open, merge for Richard) | `7e42e5b8` |
 | 7 | `BL-07` | Fill remaining photo slots from free, usable-licence sources | `in-progress` (two-photo IndyCar PR being opened); Madring + Lusail `blocked-on-Richard` | worker `lead-20261213-1432-bl07-wiring` |
-| 8 | `BL-08` | Close remaining 2027 IndyCar venue build-out gaps | `todo` | unassigned |
+| 8 | `BL-08` | Close remaining 2027 IndyCar venue build-out gaps | `in-progress` (live audit done; PR being opened on `lead/bl-08-indycar-venue-gaps`) | worker `lead-20261213-1756-bl08-venues` |
 | 9 | `BL-09` | Verify `/guides/f1-which-day-to-go` and `/guides/f1-race-trip-cost-2027` on the new guide template | `done` (audited December 13, nothing thin) | `7e42e5b8` |
 | 10 | `BL-10` | Guide "Where next" lists as prose (PR #287) | `done` (merged by Richard) | `7e42e5b8` |
-| 11 | `BL-11` | `/image-credits` is a 73,000-pixel single column (design) | `todo` (design PR: leave merge for Richard) | unassigned |
+| 11 | `BL-11` | `/image-credits` is a 73,000-pixel single column (design) | `todo` (design PR; wait for #258/#283 to avoid 3-way conflict on `image-credits/page.tsx`) | unassigned |
 
 ---
 
@@ -114,8 +114,15 @@ Prioritized work queue for autonomous T3 runs and lead-loop execution. Read [`AG
 
 - **Goal:** Ensure every 2027 IndyCar venue has a complete, visually designed guide covering race page, circuit guide, getting there, where to stay, tickets, imagery, and maps.
 - **Done criteria:** All 17 2027 IndyCar venues (18 rounds with Milwaukee doubleheader) audited page-by-page; any thin/placeholder sections or missing custom getting-there/zone maps filled; CI green; 1440px/390px preview screenshots checked; merged under IndyCar merge rights.
-- **Status:** `todo`. Checked December 13: `data/indycar-2027-weekends.ts` already has entries for Markham and Portland, so the earlier "missing weekend metadata" note is closed. Custom venue maps in `data/indycar-venue-maps.ts` still cover only IMS and Barcelona-Catalunya. After PR #258 lands, four IndyCar layouts without a licensed track drawing (Arlington, Long Beach, Markham, Washington DC) show a facts card in the race-page Track Map slot instead of a drawing; these belong in this audit. Not yet audited page by page.
-- **Owner thread:** unassigned
+- **Status:** `in-progress` — page-by-page live production + codebase audit of all 18 rounds / 17 IndyCar race pages and 17 circuit hubs completed December 13 at 1440px and 390px (`/workspace/state/review/pitlane-lead/2026-12-13/bl-08-audit/`).
+  - **Audit results:** all 18 race pages and 17 circuit hubs returned HTTP 200 with one `h1`, zero horizontal overflow at 1440px/390px, and 3 credited IndyCar photos on every circuit hub (`indyArt: 0`). Concrete gaps found:
+    1. `data/indycar-2027-weekends.ts` (correcting the earlier note): `grand-prix-of-portland-2027-indycar-2027` is missing completely (live Key Facts shows single date `August 1, 2027` instead of `July 30–August 1, 2027`), and `indy-at-markham-2027-indycar-2027` lacks `weekendStart`/`weekendEnd` (live Key Facts shows `August 15, 2027` instead of `August 13–15, 2027`).
+    2. Blank right column in `.indycar-split` ("Getting there") on **Kansas Speedway** and **Indianapolis Motor Speedway Road Course** (both have `airports: []` and `stayAreas: []` even though `content/circuit-hubs/kansas-speedway.json` and `indianapolis-motor-speedway.ts` already hold verified airports and stay areas).
+    3. Missing `Airports` FactCard (`template.airports = []`) on **Phoenix Raceway**, **Streets of Arlington** (whose At-a-glance tile still says `Nearest airport: Not listed yet` even while the getting-there section shows a DFW photo), and **Barber Motorsports Park**, plus a placeholder `"Hotel areas and drive times: Not listed yet."` stay-area entry on Phoenix — all already covered in `content/circuit-hubs/<slug>.json`.
+    4. Empty padded `<figcaption className="space-y-3 p-4">` rendered under the locator map in `components/indycar/indycar-getting-there.tsx` on all 10 venues whose `mapKey` is `[]`.
+  - **In progress:** worker `lead-20261213-1756-bl08-venues` (started 17:56 UTC, branch `lead/bl-08-indycar-venue-gaps`) is fixing items 1–4 above with tests and no overlap against the in-flight BL-07 photo PR or PR #258. **Next for lead when worker finishes:** check CI + 1440px/390px Vercel previews of the changed venues and merge under IndyCar merge rights.
+  - **Remaining follow-up after PR #258 merges:** custom OSM getting-there/zone maps in `data/indycar-venue-maps.ts` still cover only IMS and Barcelona-Catalunya, and three temporary street circuits (`streets-of-arlington`, `streets-of-long-beach`, `streets-of-markham`) have no licensed track outline in `data/track-maps.ts` (Kansas is added in PR #258).
+- **Owner thread:** worker `lead-20261213-1756-bl08-venues` (lead: `7e42e5b8`).
 
 ### `BL-09` — Rebuild `/guides/f1-which-day-to-go` and `/guides/f1-race-trip-cost-2027` on the new guide template
 
@@ -134,12 +141,12 @@ Prioritized work queue for autonomous T3 runs and lead-loop execution. Read [`AG
 
 - **Goal:** Give the photograph credits on `/image-credits` a real layout (responsive grid of small cards, or grouped by circuit or series) instead of one 624-pixel column.
 - **Done criteria:** 1440px and 390px design that keeps every credit and source link; CI green; preview verified; owner merges (design PR).
-- **Status:** `todo` (surfaced December 13 while verifying PR #258). On production at 1440px the page is 73,651 pixels tall: 156 credit entries in a single column 71,586 pixels tall. PR #258 adds its track-map grid in the same narrow column (three columns of about 190 pixels), which works but is cramped until this item lands.
+- **Status:** `todo` (surfaced December 13 while verifying PR #258; design PR: leave merge for Richard). On production at 1440px the page is 73,651 pixels tall: 156 credit entries in a single column 71,586 pixels tall. PR #258 adds its track-map grid in the same narrow column (three columns of about 190 pixels), which works but is cramped until this item lands. **Hold until `#258` and `#283` merge:** both open PRs currently edit `app/(marketing)/image-credits/page.tsx`, so starting `BL-11` now would create a 3-way merge conflict.
 - **Owner thread:** unassigned
 
 ---
 
-## Live open PR snapshot (2026-12-13 15:05 UTC)
+## Live open PR snapshot (2026-12-13 17:57 UTC)
 
 All 11 open PRs in `rickoslyder/PitLaneTravel` checked against GitHub on 2026-12-13 (`main` @ `0b3443fc`):
 
@@ -165,3 +172,4 @@ All 11 open PRs in `rickoslyder/PitLaneTravel` checked against GitHub on 2026-12
 - **Local branch `feat/newsletter-p1-schema`:** exists locally at `11b1a1ed` with no commits and no PR; its worker thread failed on December 13 at 07:31 UTC. Schema and migration work is a Richard-only merge; not picked up by the lead loop.
 - **Machine memory:** this box has 16 GB with about 3 to 7 GB free. One `tsc` or `next build` at a time; workers were told to check `free -m` before heavy commands and to skip local `next build`. `npx vitest run --maxWorkers=2` needs `--minWorkers=1` on this repo's vitest 2.1.9.
 - **Long stalls:** two tool calls in the 09:22 UTC run each returned about two hours late (10:21 to 12:31 and 12:31 to 14:27 UTC). No repository state changed during them. Check `date -u` against `curl -sI https://api.github.com` before trusting relative timings.
+- **Production React hydration #418 on six 2027 IndyCar race pages (observed 2026-12-13 17:50 UTC):** live audit on `www.pitlanetravel.com` logged `Minified React error #418 (args[]=text)` on `sonsio-grand-prix-2027-indycar-2027`, `111th-running-of-the-indianapolis-500-2027-indycar-2027`, `detroit-grand-prix-2027-indycar-2027`, `indy-at-world-wide-technology-raceway-2027-indycar-2027`, `milwaukee-mile-race-1-2027-indycar-2027`, and `milwaukee-mile-race-2-2027-indycar-2027` (reproduced on Vercel cache MISS; other 12 IndyCar race pages and all 17 circuit hubs logged 0 errors). Needs root-cause investigation and a targeted fix PR in a future run (leave merge for Richard if it touches shared race-page components).
