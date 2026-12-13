@@ -318,7 +318,10 @@ export function IndyCarRaceTemplate({
               {checked ? (
                 <p className="text-muted-foreground inline-flex items-center gap-1.5 text-sm">
                   <Check aria-hidden="true" className="size-4" />
-                  Checked {checked} on the official seller
+                  Checked{" "}
+                  {seller?.checkedOnLabel.replace(/^checked /, "") ??
+                    checked}{" "}
+                  on the official seller
                 </p>
               ) : null}
             </div>

@@ -115,10 +115,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Azerbaijan (Sep 24–26)",
-    "onSaleDate": "A 15% discount was advertised until Nov 30, 2026 (checked Nov 28, 2026); adult Filarmoniya $420, Khazar $440, Azneft $690 and Absheron C $1,150, including 18% VAT. Opening date not stated; F1 store shows \"Tickets on sale now\"",
+    "onSaleDate": "The 15% discount until Nov 30, 2026 has ended; a 15% discount is now marked valid until December 15, 2026 (checked December 13, 2026). Adult grandstands from $440 (Bulvar), Khazar $440, Azneft $690 and Absheron C $1,150, including 18% VAT. Opening date not stated; F1 store shows \"Tickets on sale now\"",
     "seller": "Baku City Circuit",
     "status": "On sale: **Confirmed**. Date: not stated",
-    "source": "[bakucitycircuit.com](https://www.bakucitycircuit.com/buy-now) (15% until November 30, 2026); [F1 store](https://ticketing.formula1.com/azerbaijan/) · Nov 28"
+    "source": "[bakucitycircuit.com](https://www.bakucitycircuit.com/buy-now) (15% valid until December 15, 2026) · December 13, 2026; [F1 store](https://ticketing.formula1.com/azerbaijan/) · Nov 28"
   },
   {
     "race": "Türkiye (Oct 1–3)",

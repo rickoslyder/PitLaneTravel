@@ -346,7 +346,11 @@ describe("IndyCar 2027 guides", () => {
       expect(guide!.updatedAt).toBe("2026-12-07")
       expect(guide!.author).toBe("PitLane Travel")
       expect(guide!.readingMinutes).toBeGreaterThan(5)
-      expect(guide!.body).toContain("Checked December 7, 2026.")
+      expect(guide!.body).toContain(
+        slug === "indycar-2027-ticket-on-sale-dates"
+          ? "Checked December 13, 2026."
+          : "Checked December 7, 2026."
+      )
       expect(guide!.body).not.toContain("/go/")
       expect(guide!.body).not.toContain("/api/redirect/")
       expect(guide!.body).not.toContain("<!--")

@@ -4,10 +4,10 @@ export const motogpWecFormulaETicketSaleFaq = {
   mainEntity: [
     {
       "@type": "Question",
-      name: "When do Monaco E-Prix 2027 tickets go on general sale?",
+      name: "When did Monaco E-Prix 2027 tickets go on general sale?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "General sale opens on Wednesday, December 9, 2026 at 16:00 CET, according to the countdown on the official ticketing site monaco-eprix.com, after a presale that opened on Wednesday, November 25 for ACM members and customers who bought tickets for the 2024, 2025 or 2026 editions. Published prices are 50 euros per day or 80 euros for two days, with reduced rates for students and under-25s, people with reduced mobility, and free entry for under-16s. Checked on monaco-eprix.com on November 28, 2026."
+        text: "General sale opened on Wednesday, December 9, 2026 at 16:00 CET, after a presale that opened on Wednesday, November 25 for ACM members and customers who bought tickets for the 2024, 2025 or 2026 editions. Published prices are 50 euros per day or 80 euros for two days, with reduced rates for students and under-25s, people with reduced mobility, and free entry for under-16s. The organiser, the Automobile Club de Monaco, says tickets are officially on sale to the general public. Checked on December 13, 2026."
       }
     },
     {
@@ -15,7 +15,7 @@ export const motogpWecFormulaETicketSaleFaq = {
       name: "Are 2027 Formula E tickets on sale?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "For many rounds, yes. Formula E's official tickets page shows Mexico City, Austin, Miami, São Paulo, Jeddah, Great Britain at Brands Hatch and Madrid as on sale, and Sanya, Berlin, Zandvoort, Shanghai and Tokyo as register interest only. Monaco has a presale open now, and the official ticketing site monaco-eprix.com sets general sale for December 9 at 16:00 CET. Checked on fiaformulae.com and monaco-eprix.com on November 28, 2026."
+        text: "For many rounds, yes. Formula E's official tickets page shows Mexico City, Austin, Miami, São Paulo, Jeddah, Great Britain at Brands Hatch and Madrid as on sale, and Sanya, Berlin, Zandvoort, Shanghai and Tokyo as register interest only. Monaco went on general sale on December 9, 2026, and the organiser says tickets are on sale to the general public (checked December 13, 2026). The other Formula E rounds were checked on fiaformulae.com on November 28, 2026."
       }
     },
     {
