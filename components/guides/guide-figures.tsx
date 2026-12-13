@@ -362,10 +362,10 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
     define({
       id: "hero-status-board",
       folder: "f1-2027-ticket-on-sale-dates",
-      alt: "2027 F1 ticket status for all 24 races as of November 9, 2026. On sale: Bahrain, Saudi Arabia, Australia, Miami, Monaco, Britain, Austria, Belgium, Hungary, Italy, Madrid, Azerbaijan, Austin and São Paulo. Sale date set: Japan November 15, Singapore November 11, Mexico City November 11. Portugal phase 2 to be confirmed. Not announced: China, Türkiye, Las Vegas, Qatar and Abu Dhabi. Canada’s public sale postponed.",
+      alt: "2027 F1 ticket status board for all 24 races, checked December 13, 2026. On sale: Bahrain, Saudi Arabia, Australia, Japan, Miami, Canada, Monaco, Portugal, Britain, Austria, Belgium, Hungary, Italy, Spain (Madrid), Azerbaijan (15% off, valid to December 15), Singapore, USA (Austin) and Mexico City. Sales closed: São Paulo. Waitlist only: China. Not announced: Türkiye, Las Vegas (deposits open) and Qatar. Presale registration only: Abu Dhabi.",
       caption:
-        "2027 ticket status for every race, as of Nov 9, 2026. Some dates have since passed; check each promoter. Portugal, Hungary’s opening date and São Paulo’s phases are reported, not confirmed.",
-      credit: illustration(),
+        "2027 ticket status for every race, as of December 13, 2026. Check each promoter’s own page for the latest.",
+      credit: "Illustration: PitLane Travel.",
       mobile: [800, 1880],
       desktop: [1600, 2235],
       anchor: { kind: "before-heading", id: "next-sales-to-watch" }

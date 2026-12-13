@@ -890,7 +890,8 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "flag",
       label: "Race start",
       value: null,
-      meta: factText(RACE_PAGE.atAGlance, "Race start")
+      meta: "In 2026 the green flag was at 12:52 PM.",
+      link: { text: "IndyCar's 2027 Detroit page", url: INDYCAR_EVENT_2027 }
     },
     {
       icon: "gauge",
@@ -901,7 +902,8 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "flag",
       label: "Laps and distance",
       value: null,
-      meta: factText(RACE_PAGE.atAGlance, "Distance")
+      meta: "In 2026: 100 laps, about 265 km (165 miles).",
+      link: { text: "IndyCar's 2027 Detroit page", url: INDYCAR_EVENT_2027 }
     },
     {
       icon: "ticket",

@@ -763,7 +763,13 @@ const TEMPLATE: IndyCarTemplate = {
       value: "Friday, July 2 to Sunday, July 4, 2027",
       meta: "IndyCar. Fan activities from Thursday, July 1."
     },
-    { icon: "flag", label: "Race start", value: null, meta: START_TIME_ANSWER },
+    {
+      icon: "flag",
+      label: "Race start",
+      value: null,
+      meta: "The 2026 race started at 12:30 PM Eastern Time. That is a pattern, not a 2027 time.",
+      link: { text: "IndyCar's 2027 page", url: INDYCAR_EVENT_2027 }
+    },
     {
       icon: "gauge",
       label: "Track",
@@ -773,7 +779,8 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "flag",
       label: "Laps and distance",
       value: null,
-      meta: factText(RACE_PAGE.atAGlance, "Distance")
+      meta: factText(RACE_PAGE.atAGlance, "Distance"),
+      link: { text: "IndyCar's 2027 page", url: INDYCAR_EVENT_2027 }
     },
     {
       icon: "ticket",

@@ -15,7 +15,7 @@ export const motogpWecFormulaETicketSaleFaq = {
       name: "Are 2027 Formula E tickets on sale?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "For many rounds, yes. Formula E's official tickets page shows Mexico City, Austin, Miami, São Paulo, Jeddah, Great Britain at Brands Hatch and Madrid as on sale, and Sanya, Berlin, Zandvoort, Shanghai and Tokyo as register interest only. Monaco went on general sale on December 9, 2026, and the organiser says tickets are on sale to the general public (checked December 13, 2026). The other Formula E rounds were checked on fiaformulae.com on November 28, 2026."
+        text: "For many rounds, yes. Formula E's official tickets page shows Mexico City, Austin, Miami, São Paulo, Jeddah, Great Britain at Brands Hatch and Madrid as on sale, and Sanya, Berlin, Zandvoort, Shanghai and Tokyo as register interest only. Monaco went on general sale on December 9, 2026, and the organiser says tickets are on sale to the general public (checked December 13, 2026). The other Formula E rounds were checked on fiaformulae.com on December 13, 2026."
       }
     },
     {
@@ -23,7 +23,7 @@ export const motogpWecFormulaETicketSaleFaq = {
       name: "When do WEC 2027 tickets go on sale?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "They are on sale now for most rounds. FIA WEC's ticketing page shows a buy link for Qatar, Imola, Silverstone, Spa-Francorchamps, Le Mans, São Paulo, Austin and Fuji, and \"coming soon\" for Bahrain (November 4–6). Imola's own page says early-bird prices run until December 31, 2026 with a second sales phase from January 1, 2027. Check each organiser's page for the round you want. Checked on fiawec.com and on Imola's page on December 13, 2026."
+        text: "They are on sale now for most rounds. FIA WEC's ticketing page shows a buy link for Qatar, Imola, Silverstone, Spa-Francorchamps, Le Mans, São Paulo, Austin and Fuji, and lists no buy link for Bahrain (November 4–6) (checked December 13, 2026). Imola's own page says early-bird prices run until December 31, 2026 with a second sales phase from January 1, 2027. Check each organiser's page for the round you want. Checked on fiawec.com and on Imola's page on December 13, 2026."
       }
     },
     {

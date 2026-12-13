@@ -56,7 +56,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(guide!.body).not.toContain("buying-f1-tickets-safely")
     expect(guide!.body).toContain("Our only affiliate link here is to Airalo")
     expect(guide!.body).toContain("https://airalo.pxf.io/PzEM6e")
-    expect(guide!.updatedAt).toBe("2026-11-28")
+    expect(guide!.updatedAt).toBe("2026-12-13")
 
     const buckets = {
       Confirmed: 0,
