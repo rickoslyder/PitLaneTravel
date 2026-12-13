@@ -114,14 +114,14 @@ describe("isSitemapIndexableRace", () => {
 })
 
 describe("sitemap route", () => {
-  it("reads the live table with no season, series, or row limit", () => {
+  it("reads the table on an hourly ISR window with no season, series, or row limit", () => {
     const source = readFileSync(
       path.join(process.cwd(), "app/sitemap.ts"),
       "utf8"
     )
 
-    expect(source).toContain('export const dynamic = "force-dynamic"')
-    expect(source).not.toMatch(/export const revalidate/)
+    expect(source).toContain("export const revalidate = 3600")
+    expect(source).not.toContain('export const dynamic = "force-dynamic"')
     expect(source).toContain("sitemapRaceDetailEntries")
     expect(source).toContain("sitemapRaceHistoryEntries")
     expect(source).toContain("sitemapCircuitHubEntries")

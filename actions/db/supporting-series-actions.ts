@@ -5,6 +5,22 @@ import { InsertSupportingSeries, SelectSupportingSeries, supportingSeriesTable }
 import { ActionState } from "@/types"
 import { eq } from "drizzle-orm"
 import { requireAdmin, AuthError } from "@/lib/auth"
+import {
+  cachedPublicRead,
+  PUBLIC_CACHE_TAGS,
+  revalidatePublicTags
+} from "@/lib/public-cache"
+
+const loadCachedSupportingSeriesForRace = cachedPublicRead(
+  async (raceId: string) => {
+    return db
+      .select()
+      .from(supportingSeriesTable)
+      .where(eq(supportingSeriesTable.raceId, raceId))
+  },
+  ["public", "supporting-series-for-race"],
+  { tags: [PUBLIC_CACHE_TAGS.races] }
+)
 
 export async function createSupportingSeriesAction(
   data: InsertSupportingSeries
@@ -16,6 +32,7 @@ export async function createSupportingSeriesAction(
       .values(data)
       .returning()
 
+    revalidatePublicTags(PUBLIC_CACHE_TAGS.races)
     return {
       isSuccess: true,
       message: "Supporting series created successfully",
@@ -67,6 +84,7 @@ export async function updateSupportingSeriesAction(
       .where(eq(supportingSeriesTable.id, id))
       .returning()
 
+    revalidatePublicTags(PUBLIC_CACHE_TAGS.races)
     return {
       isSuccess: true,
       message: "Supporting series updated successfully",
@@ -87,6 +105,7 @@ export async function deleteSupportingSeriesAction(
       .delete(supportingSeriesTable)
       .where(eq(supportingSeriesTable.id, id))
 
+    revalidatePublicTags(PUBLIC_CACHE_TAGS.races)
     return {
       isSuccess: true,
       message: "Supporting series deleted successfully",
@@ -102,10 +121,7 @@ export async function getSupportingSeriesForRaceAction(
   raceId: string
 ): Promise<ActionState<SelectSupportingSeries[]>> {
   try {
-    const series = await db
-      .select()
-      .from(supportingSeriesTable)
-      .where(eq(supportingSeriesTable.raceId, raceId))
+    const series = await loadCachedSupportingSeriesForRace(raceId)
 
     return {
       isSuccess: true,

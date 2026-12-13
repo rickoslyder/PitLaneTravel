@@ -1,6 +1,11 @@
 import { db } from "@/db/db"
 import { circuitLocationsTable } from "@/db/schema"
 import { AuthError, requireAdmin } from "@/lib/auth"
+import {
+  PUBLIC_CACHE_TAGS,
+  revalidatePublicPaths,
+  revalidatePublicTags
+} from "@/lib/public-cache"
 import { NextResponse } from "next/server"
 import { z } from "zod"
 
@@ -81,6 +86,14 @@ export async function POST(request: Request) {
         transferTime: data.transferTime ?? undefined
       })
       .returning()
+
+    revalidatePublicTags(
+      PUBLIC_CACHE_TAGS.circuitTravel,
+      PUBLIC_CACHE_TAGS.circuits,
+      PUBLIC_CACHE_TAGS.races,
+      PUBLIC_CACHE_TAGS.sitemap
+    )
+    revalidatePublicPaths("/sitemap.xml")
 
     return NextResponse.json({
       success: true,

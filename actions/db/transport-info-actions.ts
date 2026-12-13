@@ -6,16 +6,29 @@ import { ActionState } from "@/types"
 import { InsertTransportInfo, SelectTransportInfo } from "@/db/schema"
 import { asc, desc, eq } from "drizzle-orm"
 import { requireAdmin, AuthError } from "@/lib/auth"
+import {
+  cachedPublicRead,
+  PUBLIC_CACHE_TAGS,
+  revalidatePublicPaths,
+  revalidatePublicTags
+} from "@/lib/public-cache"
+
+function revalidateTransportCaches() {
+  revalidatePublicTags(
+    PUBLIC_CACHE_TAGS.transport,
+    PUBLIC_CACHE_TAGS.circuitTravel,
+    PUBLIC_CACHE_TAGS.circuits,
+    PUBLIC_CACHE_TAGS.sitemap
+  )
+  revalidatePublicPaths("/sitemap.xml")
+}
 
 export interface CircuitWithTransport extends SelectCircuit {
   transport: SelectTransportInfo[]
 }
 
-/** Circuits that have transport info documented, for the public transport guide. */
-export async function getCircuitsWithTransportAction(): Promise<
-  ActionState<CircuitWithTransport[]>
-> {
-  try {
+const loadCachedCircuitsWithTransport = cachedPublicRead(
+  async (): Promise<CircuitWithTransport[]> => {
     const rows = await db
       .select({ circuit: circuitsTable, transport: transportInfoTable })
       .from(transportInfoTable)
@@ -32,10 +45,45 @@ export async function getCircuitsWithTransportAction(): Promise<
       else byCircuit.set(circuit.id, { ...circuit, transport: [transport] })
     }
 
+    return Array.from(byCircuit.values())
+  },
+  ["public", "circuits-with-transport"],
+  { tags: [PUBLIC_CACHE_TAGS.transport, PUBLIC_CACHE_TAGS.circuits] }
+)
+
+const loadCachedTransportInfo = cachedPublicRead(
+  async () => {
+    return db
+      .select()
+      .from(transportInfoTable)
+      .orderBy(desc(transportInfoTable.createdAt))
+  },
+  ["public", "transport-info-all"],
+  { tags: [PUBLIC_CACHE_TAGS.transport] }
+)
+
+const loadCachedTransportInfoByCircuit = cachedPublicRead(
+  async (circuitId: string) => {
+    return db
+      .select()
+      .from(transportInfoTable)
+      .where(eq(transportInfoTable.circuitId, circuitId))
+  },
+  ["public", "transport-info-by-circuit"],
+  { tags: [PUBLIC_CACHE_TAGS.transport] }
+)
+
+/** Circuits that have transport info documented, for the public transport guide. */
+export async function getCircuitsWithTransportAction(): Promise<
+  ActionState<CircuitWithTransport[]>
+> {
+  try {
+    const data = await loadCachedCircuitsWithTransport()
+
     return {
       isSuccess: true,
       message: "Circuits with transport retrieved successfully",
-      data: Array.from(byCircuit.values())
+      data
     }
   } catch (error) {
     console.error("Error getting circuits with transport:", error)
@@ -48,10 +96,7 @@ export async function getCircuitsWithTransportAction(): Promise<
 
 export async function getTransportInfoAction(): Promise<ActionState<SelectTransportInfo[]>> {
   try {
-    const transportInfo = await db
-      .select()
-      .from(transportInfoTable)
-      .orderBy(desc(transportInfoTable.createdAt))
+    const transportInfo = await loadCachedTransportInfo()
 
     return {
       isSuccess: true,
@@ -68,10 +113,7 @@ export async function getTransportInfoByCircuitAction(
   circuitId: string
 ): Promise<ActionState<SelectTransportInfo[]>> {
   try {
-    const transportInfo = await db
-      .select()
-      .from(transportInfoTable)
-      .where(eq(transportInfoTable.circuitId, circuitId))
+    const transportInfo = await loadCachedTransportInfoByCircuit(circuitId)
 
     return {
       isSuccess: true,
@@ -94,6 +136,7 @@ export async function createTransportInfoAction(
       .values(data)
       .returning()
 
+    revalidateTransportCaches()
     return {
       isSuccess: true,
       message: "Transport info created successfully",
@@ -117,6 +160,7 @@ export async function updateTransportInfoAction(
       .where(eq(transportInfoTable.id, id))
       .returning()
 
+    revalidateTransportCaches()
     return {
       isSuccess: true,
       message: "Transport info updated successfully",
@@ -135,6 +179,7 @@ export async function deleteTransportInfoAction(
     await requireAdmin()
     await db.delete(transportInfoTable).where(eq(transportInfoTable.id, id))
 
+    revalidateTransportCaches()
     return {
       isSuccess: true,
       message: "Transport info deleted successfully",

@@ -17,7 +17,8 @@ describe("marketing home race status filter", () => {
     expect(source).toMatch(
       /getRacesAction\(\s*\{\s*excludeCancelled:\s*true\s*\}\s*\)/
     )
-    expect(source).toContain('export const dynamic = "force-dynamic"')
+    expect(source).toContain("export const revalidate = 3600")
+    expect(source).not.toContain('export const dynamic = "force-dynamic"')
     expect(source).toMatch(/buildHeroCountdownSeed\s*\(/)
     expect(source).toMatch(/buildHomePageCopy\s*\(/)
     expect(source).toMatch(/selectFeaturedCircuitRaces\s*\(/)

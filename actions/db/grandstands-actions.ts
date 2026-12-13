@@ -16,16 +16,62 @@ import { circuitsTable, SelectCircuit } from "@/db/schema"
 import { ActionState } from "@/types"
 import { asc, desc, eq } from "drizzle-orm"
 import { requireAdmin, AuthError } from "@/lib/auth"
+import {
+  cachedPublicRead,
+  PUBLIC_CACHE_TAGS,
+  revalidatePublicPaths,
+  revalidatePublicTags
+} from "@/lib/public-cache"
+
+function revalidateGrandstandCaches() {
+  revalidatePublicTags(
+    PUBLIC_CACHE_TAGS.grandstands,
+    PUBLIC_CACHE_TAGS.sitemap
+  )
+  revalidatePublicPaths("/sitemap.xml")
+}
+
+const loadCachedGrandstandsByCircuit = cachedPublicRead(
+  async (circuitId: string) => {
+    return db
+      .select()
+      .from(grandstandsTable)
+      .where(eq(grandstandsTable.circuitId, circuitId))
+      .orderBy(desc(grandstandsTable.viewRating))
+  },
+  ["public", "grandstands-by-circuit"],
+  { tags: [PUBLIC_CACHE_TAGS.grandstands] }
+)
+
+const loadCachedCircuitsWithGrandstands = cachedPublicRead(
+  async (): Promise<CircuitWithGrandstands[]> => {
+    const rows = await db
+      .select({ circuit: circuitsTable, grandstand: grandstandsTable })
+      .from(grandstandsTable)
+      .innerJoin(circuitsTable, eq(grandstandsTable.circuitId, circuitsTable.id))
+      .orderBy(asc(circuitsTable.name))
+
+    const byCircuit = new Map<string, CircuitWithGrandstands>()
+    for (const { circuit, grandstand } of rows) {
+      const existing = byCircuit.get(circuit.id)
+      if (existing) {
+        existing.grandstands.push(grandstand)
+      } else {
+        byCircuit.set(circuit.id, { ...circuit, grandstands: [grandstand] })
+      }
+    }
+
+    return Array.from(byCircuit.values())
+  },
+  ["public", "circuits-with-grandstands"],
+  { tags: [PUBLIC_CACHE_TAGS.grandstands, PUBLIC_CACHE_TAGS.circuits] }
+)
 
 export async function getGrandstandsByCircuitAction(
   circuitId: string
 ): Promise<ActionState<SelectGrandstand[]>> {
   try {
-    const rows = await db
-      .select()
-      .from(grandstandsTable)
-      .where(eq(grandstandsTable.circuitId, circuitId))
-      .orderBy(desc(grandstandsTable.viewRating))
+    const rows = await loadCachedGrandstandsByCircuit(circuitId)
     return {
       isSuccess: true,
       message: "Grandstands retrieved successfully",
@@ -46,26 +92,12 @@ export async function getCircuitsWithGrandstandsAction(): Promise<
   ActionState<CircuitWithGrandstands[]>
 > {
   try {
-    const rows = await db
-      .select({ circuit: circuitsTable, grandstand: grandstandsTable })
-      .from(grandstandsTable)
-      .innerJoin(circuitsTable, eq(grandstandsTable.circuitId, circuitsTable.id))
-      .orderBy(asc(circuitsTable.name))
-
-    const byCircuit = new Map<string, CircuitWithGrandstands>()
-    for (const { circuit, grandstand } of rows) {
-      const existing = byCircuit.get(circuit.id)
-      if (existing) {
-        existing.grandstands.push(grandstand)
-      } else {
-        byCircuit.set(circuit.id, { ...circuit, grandstands: [grandstand] })
-      }
-    }
+    const data = await loadCachedCircuitsWithGrandstands()
 
     return {
       isSuccess: true,
       message: "Circuits with grandstands retrieved successfully",
-      data: Array.from(byCircuit.values())
+      data
     }
   } catch (error) {
     console.error("Error getting circuits with grandstands:", error)
@@ -82,6 +114,7 @@ export async function createGrandstandAction(
       .insert(grandstandsTable)
       .values(grandstand)
       .returning()
+    revalidateGrandstandCaches()
     return { isSuccess: true, message: "Grandstand created", data: row }
   } catch (error) {
     if (error instanceof AuthError) {
@@ -104,6 +137,7 @@ export async function updateGrandstandAction(
       .where(eq(grandstandsTable.id, id))
       .returning()
     if (!row) return { isSuccess: false, message: "Grandstand not found" }
+    revalidateGrandstandCaches()
     return { isSuccess: true, message: "Grandstand updated", data: row }
   } catch (error) {
     if (error instanceof AuthError) {
@@ -120,6 +154,7 @@ export async function deleteGrandstandAction(
   try {
     await requireAdmin()
     await db.delete(grandstandsTable).where(eq(grandstandsTable.id, id))
+    revalidateGrandstandCaches()
     return { isSuccess: true, message: "Grandstand deleted", data: undefined }
   } catch (error) {
     if (error instanceof AuthError) {

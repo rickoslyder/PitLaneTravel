@@ -17,18 +17,57 @@ import {
 import { ActionState } from "@/types"
 import { asc, eq } from "drizzle-orm"
 import { requireAdmin, AuthError } from "@/lib/auth"
+import {
+  cachedPublicRead,
+  PUBLIC_CACHE_TAGS,
+  revalidatePublicPaths,
+  revalidatePublicTags
+} from "@/lib/public-cache"
+
+function revalidateSeriesCaches() {
+  revalidatePublicTags(
+    PUBLIC_CACHE_TAGS.series,
+    PUBLIC_CACHE_TAGS.seriesCalendar,
+    PUBLIC_CACHE_TAGS.races,
+    PUBLIC_CACHE_TAGS.hubCircuits,
+    PUBLIC_CACHE_TAGS.packagesAvailability,
+    PUBLIC_CACHE_TAGS.sitemap
+  )
+  revalidatePublicPaths("/sitemap.xml")
+}
+
+const loadCachedAllSeries = cachedPublicRead(
+  async (includeInactive: boolean) => {
+    return includeInactive
+      ? db.select().from(seriesTable).orderBy(asc(seriesTable.sortOrder))
+      : db
+          .select()
+          .from(seriesTable)
+          .where(eq(seriesTable.isActive, true))
+          .orderBy(asc(seriesTable.sortOrder))
+  },
+  ["public", "series-all"],
+  { tags: [PUBLIC_CACHE_TAGS.series] }
+)
+
+const loadCachedSeriesBySlug = cachedPublicRead(
+  async (slug: string) => {
+    const [series] = await db
+      .select()
+      .from(seriesTable)
+      .where(eq(seriesTable.slug, slug))
+      .limit(1)
+    return series ?? null
+  },
+  ["public", "series-by-slug"],
+  { tags: [PUBLIC_CACHE_TAGS.series] }
+)
 
 export async function getAllSeriesAction(
   includeInactive = false
 ): Promise<ActionState<SelectSeries[]>> {
   try {
-    const rows = includeInactive
-      ? await db.select().from(seriesTable).orderBy(asc(seriesTable.sortOrder))
-      : await db
-          .select()
-          .from(seriesTable)
-          .where(eq(seriesTable.isActive, true))
-          .orderBy(asc(seriesTable.sortOrder))
+    const rows = await loadCachedAllSeries(includeInactive)
 
     return {
       isSuccess: true,
@@ -45,11 +84,7 @@ export async function getSeriesBySlugAction(
   slug: string
 ): Promise<ActionState<SelectSeries>> {
   try {
-    const [series] = await db
-      .select()
-      .from(seriesTable)
-      .where(eq(seriesTable.slug, slug))
-      .limit(1)
+    const series = await loadCachedSeriesBySlug(slug)
 
     if (!series) {
       return { isSuccess: false, message: "Series not found" }
@@ -72,6 +107,7 @@ export async function createSeriesAction(
   try {
     await requireAdmin()
     const [newSeries] = await db.insert(seriesTable).values(series).returning()
+    revalidateSeriesCaches()
     return {
       isSuccess: true,
       message: "Series created successfully",
@@ -102,6 +138,7 @@ export async function updateSeriesAction(
       return { isSuccess: false, message: "Series not found" }
     }
 
+    revalidateSeriesCaches()
     return {
       isSuccess: true,
       message: "Series updated successfully",
@@ -124,6 +161,7 @@ export async function deleteSeriesAction(
     // Races reference series with ON DELETE RESTRICT; deleting a series with races
     // will fail at the DB level, which is the desired safety behaviour.
     await db.delete(seriesTable).where(eq(seriesTable.id, id))
+    revalidateSeriesCaches()
     return {
       isSuccess: true,
       message: "Series deleted successfully",

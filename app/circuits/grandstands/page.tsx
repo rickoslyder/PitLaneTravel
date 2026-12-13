@@ -12,6 +12,8 @@ import { mergeSeedGrandstands } from "@/lib/grandstand-seed-fallback"
 import { getPackagesAvailability } from "@/lib/packages-availability"
 import { slugify } from "@/lib/series"
 
+export const revalidate = 3600
+
 export const metadata: Metadata = {
   title: "Grandstand Guides | PitLane Travel",
   description:

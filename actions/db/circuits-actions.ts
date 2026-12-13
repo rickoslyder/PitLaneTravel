@@ -30,72 +30,50 @@ import {
 } from "@/lib/circuit-hubs"
 import { getCircuitLocationsAction } from "./circuit-locations-actions"
 import { requireAdmin, AuthError } from "@/lib/auth"
+import {
+  cachedPublicRead,
+  PUBLIC_CACHE_TAGS,
+  revalidatePublicPaths,
+  revalidatePublicTags
+} from "@/lib/public-cache"
 
-// Circuit Actions
-export async function createCircuitAction(
-  data: InsertCircuit
-): Promise<ActionState<SelectCircuit>> {
-  try {
-    await requireAdmin()
-    const [newCircuit] = await db.insert(circuitsTable).values(data).returning()
-    return {
-      isSuccess: true,
-      message: "Circuit created successfully",
-      data: newCircuit
-    }
-  } catch (error) {
-    console.error("Error creating circuit:", error)
-    return { isSuccess: false, message: "Failed to create circuit" }
-  }
+function revalidateCircuitCaches() {
+  revalidatePublicTags(
+    PUBLIC_CACHE_TAGS.circuits,
+    PUBLIC_CACHE_TAGS.hubCircuits,
+    PUBLIC_CACHE_TAGS.races,
+    PUBLIC_CACHE_TAGS.grandstands,
+    PUBLIC_CACHE_TAGS.seriesCalendar,
+    PUBLIC_CACHE_TAGS.sitemap
+  )
+  revalidatePublicPaths("/sitemap.xml")
 }
 
-export async function getCircuitAction(
-  id: string
-): Promise<ActionState<SelectCircuit>> {
-  try {
+const loadCachedCircuit = cachedPublicRead(
+  async (id: string) => {
     const [circuit] = await db
       .select()
       .from(circuitsTable)
       .where(eq(circuitsTable.id, id))
+    return circuit ?? null
+  },
+  ["public", "circuit-by-id"],
+  { tags: [PUBLIC_CACHE_TAGS.circuits] }
+)
 
-    if (!circuit) {
-      return { isSuccess: false, message: "Circuit not found" }
-    }
-
-    return {
-      isSuccess: true,
-      message: "Circuit retrieved successfully",
-      data: circuit
-    }
-  } catch (error) {
-    console.error("Error getting circuit:", error)
-    return { isSuccess: false, message: "Failed to get circuit" }
-  }
-}
-
-export async function getCircuitsAction(): Promise<ActionState<SelectCircuit[]>> {
-  try {
-    const circuits = await db
+const loadCachedCircuits = cachedPublicRead(
+  async () => {
+    return db
       .select()
       .from(circuitsTable)
       .orderBy(desc(circuitsTable.name))
+  },
+  ["public", "circuits"],
+  { tags: [PUBLIC_CACHE_TAGS.circuits] }
+)
 
-    return {
-      isSuccess: true,
-      message: "Circuits retrieved successfully",
-      data: circuits
-    }
-  } catch (error) {
-    console.error("Error getting circuits:", error)
-    return { isSuccess: false, message: "Failed to get circuits" }
-  }
-}
-
-/** Circuits that have a public hub page, in name order. Public read. */
-export async function getHubCircuitsAction(): Promise<
-  ActionState<HubCircuit[]>
-> {
-  try {
+const loadCachedHubCircuits = cachedPublicRead(
+  async () => {
     const rows = await db
       .selectDistinct({
         circuit: circuitsTable,
@@ -117,10 +95,137 @@ export async function getHubCircuitsAction(): Promise<
         )
       )
 
+    return hubCircuitsFromRows(rows)
+  },
+  ["public", "hub-circuits"],
+  {
+    tags: [
+      PUBLIC_CACHE_TAGS.hubCircuits,
+      PUBLIC_CACHE_TAGS.circuits,
+      PUBLIC_CACHE_TAGS.races,
+      PUBLIC_CACHE_TAGS.series
+    ]
+  }
+)
+
+const loadCachedCircuitDetails = cachedPublicRead(
+  async (circuitId: string) => {
+    const [details] = await db
+      .select()
+      .from(circuitDetailsTable)
+      .where(eq(circuitDetailsTable.circuitId, circuitId))
+      .limit(1)
+    return details ?? null
+  },
+  ["public", "circuit-details"],
+  { tags: [PUBLIC_CACHE_TAGS.circuits] }
+)
+
+const loadCachedCircuitAirports = cachedPublicRead(
+  async (circuitId: string) => {
+    const airports = await db
+      .select()
+      .from(circuitLocationsTable)
+      .where(
+        and(
+          eq(circuitLocationsTable.circuitId, circuitId),
+          eq(circuitLocationsTable.type, "airport")
+        )
+      )
+    return sanitizeCircuitLocations(airports)
+  },
+  ["public", "circuit-airports"],
+  { tags: [PUBLIC_CACHE_TAGS.circuitTravel, PUBLIC_CACHE_TAGS.circuits] }
+)
+
+const loadCachedCircuitAttractions = cachedPublicRead(
+  async (circuitId: string) => {
+    return db
+      .select()
+      .from(localAttractionsTable)
+      .where(eq(localAttractionsTable.circuitId, circuitId))
+  },
+  ["public", "circuit-attractions"],
+  { tags: [PUBLIC_CACHE_TAGS.attractions, PUBLIC_CACHE_TAGS.circuits] }
+)
+
+const loadCachedCircuitTransport = cachedPublicRead(
+  async (circuitId: string) => {
+    return db
+      .select()
+      .from(transportInfoTable)
+      .where(eq(transportInfoTable.circuitId, circuitId))
+  },
+  ["public", "circuit-transport-for-details"],
+  { tags: [PUBLIC_CACHE_TAGS.transport, PUBLIC_CACHE_TAGS.circuits] }
+)
+
+// Circuit Actions
+export async function createCircuitAction(
+  data: InsertCircuit
+): Promise<ActionState<SelectCircuit>> {
+  try {
+    await requireAdmin()
+    const [newCircuit] = await db.insert(circuitsTable).values(data).returning()
+    revalidateCircuitCaches()
+    return {
+      isSuccess: true,
+      message: "Circuit created successfully",
+      data: newCircuit
+    }
+  } catch (error) {
+    console.error("Error creating circuit:", error)
+    return { isSuccess: false, message: "Failed to create circuit" }
+  }
+}
+
+export async function getCircuitAction(
+  id: string
+): Promise<ActionState<SelectCircuit>> {
+  try {
+    const circuit = await loadCachedCircuit(id)
+
+    if (!circuit) {
+      return { isSuccess: false, message: "Circuit not found" }
+    }
+
+    return {
+      isSuccess: true,
+      message: "Circuit retrieved successfully",
+      data: circuit
+    }
+  } catch (error) {
+    console.error("Error getting circuit:", error)
+    return { isSuccess: false, message: "Failed to get circuit" }
+  }
+}
+
+export async function getCircuitsAction(): Promise<ActionState<SelectCircuit[]>> {
+  try {
+    const circuits = await loadCachedCircuits()
+
+    return {
+      isSuccess: true,
+      message: "Circuits retrieved successfully",
+      data: circuits
+    }
+  } catch (error) {
+    console.error("Error getting circuits:", error)
+    return { isSuccess: false, message: "Failed to get circuits" }
+  }
+}
+
+/** Circuits that have a public hub page, in name order. Public read. */
+export async function getHubCircuitsAction(): Promise<
+  ActionState<HubCircuit[]>
+> {
+  try {
+    const data = await loadCachedHubCircuits()
+
     return {
       isSuccess: true,
       message: "Hub circuits retrieved successfully",
-      data: hubCircuitsFromRows(rows)
+      data
     }
   } catch (error) {
     console.error("Error getting hub circuits:", error)
@@ -144,6 +249,7 @@ export async function updateCircuitAction(
       return { isSuccess: false, message: "Circuit not found" }
     }
 
+    revalidateCircuitCaches()
     return {
       isSuccess: true,
       message: "Circuit updated successfully",
@@ -165,6 +271,7 @@ export async function createCircuitDetailsAction(
       .insert(circuitDetailsTable)
       .values(data)
       .returning()
+    revalidateCircuitCaches()
     return {
       isSuccess: true,
       message: "Circuit details created successfully",
@@ -180,11 +287,7 @@ export async function getCircuitDetailsAction(
   circuitId: string
 ): Promise<ActionState<SelectCircuitDetails>> {
   try {
-    const [details] = await db
-      .select()
-      .from(circuitDetailsTable)
-      .where(eq(circuitDetailsTable.circuitId, circuitId))
-      .limit(1)
+    const details = await loadCachedCircuitDetails(circuitId)
 
     if (!details) {
       return {
@@ -211,6 +314,13 @@ export async function createCircuitAirportAction(
   try {
     await requireAdmin()
     const [newAirport] = await db.insert(airportsTable).values(data).returning()
+    revalidatePublicTags(
+      PUBLIC_CACHE_TAGS.circuitTravel,
+      PUBLIC_CACHE_TAGS.circuits,
+      PUBLIC_CACHE_TAGS.races,
+      PUBLIC_CACHE_TAGS.sitemap
+    )
+    revalidatePublicPaths("/sitemap.xml")
     return {
       isSuccess: true,
       message: "Circuit airport created successfully",
@@ -226,20 +336,12 @@ export async function getCircuitAirportsAction(
   circuitId: string
 ): Promise<ActionState<SelectCircuitLocation[]>> {
   try {
-    const airports = await db
-      .select()
-      .from(circuitLocationsTable)
-      .where(
-        and(
-          eq(circuitLocationsTable.circuitId, circuitId),
-          eq(circuitLocationsTable.type, "airport")
-        )
-      )
+    const airports = await loadCachedCircuitAirports(circuitId)
 
     return {
       isSuccess: true,
       message: "Circuit airports retrieved successfully",
-      data: sanitizeCircuitLocations(airports)
+      data: airports
     }
   } catch (error) {
     console.error("Error getting circuit airports:", error)
@@ -257,6 +359,10 @@ export async function createCircuitAttractionAction(
       .insert(localAttractionsTable)
       .values(data)
       .returning()
+    revalidatePublicTags(
+      PUBLIC_CACHE_TAGS.attractions,
+      PUBLIC_CACHE_TAGS.circuits
+    )
     return {
       isSuccess: true,
       message: "Circuit attraction created successfully",
@@ -272,10 +378,7 @@ export async function getCircuitAttractionsAction(
   circuitId: string
 ): Promise<ActionState<SelectLocalAttraction[]>> {
   try {
-    const attractions = await db
-      .select()
-      .from(localAttractionsTable)
-      .where(eq(localAttractionsTable.circuitId, circuitId))
+    const attractions = await loadCachedCircuitAttractions(circuitId)
 
     return {
       isSuccess: true,
@@ -305,12 +408,21 @@ export async function getCircuitWithDetailsAction(
       return circuitResult
     }
 
-    // Get circuit details
-    const detailsResult = await getCircuitDetailsAction(id)
-    const details = detailsResult.isSuccess ? detailsResult.data : undefined
+    const [
+      detailsResult,
+      airportsResult,
+      locationsResult,
+      attractionsResult,
+      transportInfo
+    ] = await Promise.all([
+      getCircuitDetailsAction(id),
+      getCircuitAirportsAction(id),
+      getCircuitLocationsAction(id),
+      getCircuitAttractionsAction(id),
+      loadCachedCircuitTransport(id)
+    ])
 
-    // Get airports from circuit_locations
-    const airportsResult = await getCircuitAirportsAction(id)
+    const details = detailsResult.isSuccess ? detailsResult.data : undefined
     const airports = airportsResult.isSuccess
       ? airportsResult.data.map(location => ({
           id: location.id,
@@ -325,20 +437,8 @@ export async function getCircuitWithDetailsAction(
           updatedAt: location.updatedAt
         }))
       : undefined
-
-    // Get circuit locations
-    const locationsResult = await getCircuitLocationsAction(id)
     const locations = locationsResult.isSuccess ? locationsResult.data : undefined
-
-    // Get local attractions
-    const attractionsResult = await getCircuitAttractionsAction(id)
     const attractions = attractionsResult.isSuccess ? attractionsResult.data : undefined
-
-    // Get transport info
-    const transportInfo = await db
-      .select()
-      .from(transportInfoTable)
-      .where(eq(transportInfoTable.circuitId, id))
 
     return {
       isSuccess: true,
@@ -373,6 +473,7 @@ export async function updateCircuitCoordinatesAction(
       })
       .where(eq(circuitsTable.id, circuitId))
 
+    revalidateCircuitCaches()
     return {
       isSuccess: true,
       message: "Circuit coordinates updated successfully",
@@ -406,6 +507,7 @@ export async function fixJeddahCoordinatesAction(): Promise<ActionState<void>> {
       })
       .where(eq(circuitsTable.id, circuit.id))
 
+    revalidateCircuitCaches()
     return {
       isSuccess: true,
       message: "Jeddah circuit coordinates fixed",
@@ -469,6 +571,7 @@ export async function updateCircuitTimezoneAction(
       })
       .where(eq(circuitsTable.id, circuitId))
 
+    revalidateCircuitCaches()
     return {
       isSuccess: true,
       message: "Circuit timezone updated successfully",
@@ -516,6 +619,7 @@ export async function updateAllCircuitTimezonesAction(): Promise<ActionState<voi
       await updateCircuitTimezoneAction(circuit.id, referenceDate)
     }
 
+    revalidateCircuitCaches()
     return {
       isSuccess: true,
       message: "All circuit timezones updated successfully",

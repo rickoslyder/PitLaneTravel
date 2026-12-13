@@ -8,7 +8,23 @@ import {
   type SelectTransportInfo
 } from "@/db/schema"
 import { sanitizeCircuitLocations } from "@/lib/circuit-location-sanitize"
+import { cachedPublicRead, PUBLIC_CACHE_TAGS } from "@/lib/public-cache"
 import { ActionState } from "@/types"
+
+const loadCachedCircuitTravel = cachedPublicRead(
+  async () => {
+    const [locations, transport] = await Promise.all([
+      db.select().from(circuitLocationsTable),
+      db.select().from(transportInfoTable)
+    ])
+    return {
+      locations: sanitizeCircuitLocations(locations),
+      transport
+    }
+  },
+  ["public", "circuit-travel"],
+  { tags: [PUBLIC_CACHE_TAGS.circuitTravel, PUBLIC_CACHE_TAGS.transport] }
+)
 
 /** Stored airports and transport notes for every circuit. Public read. */
 export async function getCircuitTravelAction(): Promise<
@@ -18,17 +34,11 @@ export async function getCircuitTravelAction(): Promise<
   }>
 > {
   try {
-    const [locations, transport] = await Promise.all([
-      db.select().from(circuitLocationsTable),
-      db.select().from(transportInfoTable)
-    ])
+    const data = await loadCachedCircuitTravel()
     return {
       isSuccess: true,
       message: "Circuit travel data retrieved successfully",
-      data: {
-        locations: sanitizeCircuitLocations(locations),
-        transport
-      }
+      data
     }
   } catch (error) {
     console.error("Error getting circuit travel data:", error)

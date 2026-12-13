@@ -3,6 +3,8 @@ import { AccountNav } from "@/components/account-nav"
 import { PageContainer } from "@/components/design/page-intro"
 import { PublicShell } from "@/components/public-shell"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
+import { createProfile, getProfileByUserId } from "@/db/queries/profiles"
+import { getAuthedUserId } from "@/lib/auth"
 import { planToolTrail } from "@/lib/breadcrumbs"
 
 /**
@@ -18,6 +20,23 @@ export async function ToolLayout({
   account?: boolean
   children: React.ReactNode
 }) {
+  if (account) {
+    const userId = await getAuthedUserId()
+    if (userId) {
+      try {
+        const profileRes = await getProfileByUserId(userId)
+        if (
+          !profileRes.isSuccess &&
+          profileRes.message === "Profile not found"
+        ) {
+          await createProfile({ userId })
+        }
+      } catch (error) {
+        console.error("[ToolLayout] Error ensuring profile:", error)
+      }
+    }
+  }
+
   return (
     <PublicShell>
       <PageContainer>

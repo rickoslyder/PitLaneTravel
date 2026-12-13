@@ -1,5 +1,3 @@
-"use server"
-
 import { cache } from "react"
 import { notFound } from "next/navigation"
 import Link from "next/link"
@@ -22,6 +20,12 @@ import { getPublicCoverageSummariesAction } from "@/actions/db/public-coverage-a
 import { coverageByRaceId } from "@/lib/public-coverage"
 import { withFormulaELondonVenueNote } from "@/config/formula-e-london"
 import { SeriesBadge } from "@/components/series/series-badge"
+
+export const revalidate = 3600
+
+export async function generateStaticParams() {
+  return []
+}
 
 interface SeriesPageProps {
   params: Promise<{ slug: string }>

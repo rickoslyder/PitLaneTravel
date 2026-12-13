@@ -45,11 +45,15 @@ describe("stub circuit hubs stay off lists and out of search", () => {
   })
 
   it("keeps series chips from every hub and shows a pending-guides empty state", () => {
-    expect(index).toMatch(/seriesEntries:\s*circuitIndexEntries\(allHubs/)
-    expect(index).toMatch(
-      /circuitIndexView\(entries,\s*series,\s*seriesEntries\)/
+    const clientIndex = readFileSync(
+      path.join(root, "components/circuits/circuits-index.tsx"),
+      "utf8"
     )
-    expect(index).toMatch(/circuitIndexPendingGuidesCopy\(selected\)/)
-    expect(index).toMatch(/pendingGuides\.calendarHref/)
+    expect(index).toMatch(/seriesEntries:\s*circuitIndexEntries\(allHubs/)
+    expect(clientIndex).toMatch(
+      /circuitIndexView\(entries,\s*series\s*\?\?\s*undefined,\s*seriesEntries\)/
+    )
+    expect(clientIndex).toMatch(/circuitIndexPendingGuidesCopy\(selected\)/)
+    expect(clientIndex).toMatch(/pendingGuides\.calendarHref/)
   })
 })

@@ -1,8 +1,5 @@
-"use server"
-
 import { cache } from "react"
 import { Suspense } from "react"
-import { getAuthedUserId } from "@/lib/auth"
 import {
   getRaceByIdAction,
   getRaceBySlugAction,
@@ -13,7 +10,6 @@ import {
   getHubCircuitsAction
 } from "@/actions/db/circuits-actions"
 import { getGrandstandsByCircuitAction } from "@/actions/db/grandstands-actions"
-import { getUserTripForRaceAction } from "@/actions/db/trips-actions"
 import { notFound } from "next/navigation"
 import { RaceDetailsPage } from "@/components/races/RaceDetailsPage"
 import { loadRacePageContent } from "@/lib/load-race-page-content"
@@ -68,21 +64,15 @@ import {
   raceHeroLcpHref
 } from "@/lib/race-hero-lcp"
 
-const RACE_TABS = [
-  "info",
-  "tickets",
-  "travel",
-  "schedule",
-  "reviews",
-  "itinerary"
-] as const
+export const revalidate = 3600
+
+export async function generateStaticParams() {
+  return []
+}
 
 interface RacePageProps {
   params: Promise<{
     id: string
-  }>
-  searchParams: Promise<{
-    tab?: string | string[]
   }>
 }
 
@@ -181,25 +171,9 @@ export async function generateMetadata({
   }
 }
 
-function requestedRaceTab(
-  tab: string | string[] | undefined
-): string | undefined {
-  const value = Array.isArray(tab) ? tab[0] : tab
-  return value && RACE_TABS.some(option => option === value) ? value : undefined
-}
-
-export default async function RacePage({
-  params,
-  searchParams
-}: RacePageProps) {
-  const [resolvedParams, resolvedSearch] = await Promise.all([
-    params,
-    searchParams
-  ])
-  const [userId, data] = await Promise.all([
-    getAuthedUserId(),
-    getRaceData(resolvedParams.id)
-  ])
+export default async function RacePage({ params }: RacePageProps) {
+  const resolvedParams = await params
+  const data = await getRaceData(resolvedParams.id)
 
   if (!data?.race.circuit) {
     return notFound()
@@ -279,25 +253,13 @@ export default async function RacePage({
       <Suspense
         fallback={<div aria-hidden="true" style={{ minHeight: "50vh" }} />}
       >
-        <RaceDetailsLoaded
-          id={resolvedParams.id}
-          userId={userId}
-          initialTab={requestedRaceTab(resolvedSearch.tab)}
-        />
+        <RaceDetailsLoaded id={resolvedParams.id} />
       </Suspense>
     </div>
   )
 }
 
-async function RaceDetailsLoaded({
-  id,
-  userId,
-  initialTab
-}: {
-  id: string
-  userId: string | null
-  initialTab: string | undefined
-}) {
+async function RaceDetailsLoaded({ id }: { id: string }) {
   const data = await getRaceData(id)
   if (!data?.race.circuit) {
     return notFound()
@@ -314,7 +276,6 @@ async function RaceDetailsLoaded({
   const [
     historyResult,
     coverageResult,
-    tripResult,
     hasTicketListings,
     grandstandsResult,
     hubCircuitsResult,
@@ -325,9 +286,6 @@ async function RaceDetailsLoaded({
   ] = await Promise.all([
     getRaceHistoryAction(raceRow.id),
     getPublicCoverageSummariesAction([raceRow.id]),
-    userId
-      ? getUserTripForRaceAction(userId, raceRow.id)
-      : Promise.resolve(null),
     raceHasTicketListingsAction(raceRow.id),
     getGrandstandsByCircuitAction(circuitData.id),
     getHubCircuitsAction(),
@@ -341,11 +299,6 @@ async function RaceDetailsLoaded({
   const coverage = coverageResult.isSuccess
     ? (coverageResult.data[0] ?? null)
     : null
-
-  let existingTripId: string | undefined
-  if (tripResult && tripResult.isSuccess && tripResult.data) {
-    existingTripId = tripResult.data.id
-  }
 
   // Convert to RaceWithDetails
   const raceWithDetails: RaceWithDetails = {
@@ -445,9 +398,6 @@ async function RaceDetailsLoaded({
       hasTicketRows={hasTicketListings}
       race={pageRace}
       showHero={false}
-      initialTab={initialTab}
-      userId={userId}
-      existingTripId={existingTripId}
       history={historyResult.isSuccess ? historyResult.data : undefined}
       coverage={coverage}
       ticketListings={publicTicketListingState({

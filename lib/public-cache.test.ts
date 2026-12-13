@@ -1,0 +1,144 @@
+import { readFileSync } from "node:fs"
+import path from "node:path"
+import { beforeEach, describe, expect, it, vi } from "vitest"
+
+const unstableCacheMock = vi.fn()
+const revalidateTagMock = vi.fn()
+const revalidatePathMock = vi.fn()
+
+vi.mock("next/cache", () => ({
+  unstable_cache: (...args: unknown[]) => unstableCacheMock(...args),
+  revalidateTag: (...args: unknown[]) => revalidateTagMock(...args),
+  revalidatePath: (...args: unknown[]) => revalidatePathMock(...args)
+}))
+
+describe("lib/public-cache", () => {
+  beforeEach(() => {
+    vi.resetModules()
+    unstableCacheMock.mockReset()
+    revalidateTagMock.mockReset()
+    revalidatePathMock.mockReset()
+  })
+
+  it("round-trips nested Date instances through JSON without altering ISO strings", async () => {
+    const { encodeCachedDates, decodeCachedDates } = await import(
+      "./public-cache"
+    )
+    const createdAt = new Date("2026-12-13T20:00:00.000Z")
+    const input = {
+      id: "race-1",
+      isoString: "2026-12-13T20:00:00.000Z",
+      createdAt,
+      nested: [{ validFrom: createdAt, empty: null }]
+    }
+
+    const serialized = JSON.stringify(encodeCachedDates(input))
+    const decoded = decodeCachedDates<typeof input>(JSON.parse(serialized))
+
+    expect(decoded.createdAt).toBeInstanceOf(Date)
+    expect(decoded.createdAt.toISOString()).toBe("2026-12-13T20:00:00.000Z")
+    expect(decoded.nested[0].validFrom).toBeInstanceOf(Date)
+    expect(decoded.nested[0].empty).toBeNull()
+    expect(typeof decoded.isoString).toBe("string")
+    expect(decoded.isoString).toBe("2026-12-13T20:00:00.000Z")
+  })
+
+  it("passes keyParts, tags and default 3600s revalidate to unstable_cache and decodes cached JSON", async () => {
+    unstableCacheMock.mockImplementation(
+      (fn: (...args: unknown[]) => Promise<unknown>) =>
+        async (...args: unknown[]) =>
+          JSON.parse(JSON.stringify(await fn(...args)))
+    )
+
+    const { cachedPublicRead, PUBLIC_CACHE_TAGS } = await import(
+      "./public-cache"
+    )
+    const now = new Date("2027-03-01T12:00:00.000Z")
+    const load = cachedPublicRead(
+      async (slug: string) => ({ slug, updatedAt: now }),
+      ["public", "example"],
+      { tags: [PUBLIC_CACHE_TAGS.circuits, PUBLIC_CACHE_TAGS.races] }
+    )
+
+    const result = await load("monza")
+
+    expect(unstableCacheMock).toHaveBeenCalledWith(
+      expect.any(Function),
+      ["public", "example"],
+      {
+        revalidate: 3600,
+        tags: ["circuits", "races"]
+      }
+    )
+    expect(result.slug).toBe("monza")
+    expect(result.updatedAt).toBeInstanceOf(Date)
+    expect(result.updatedAt.toISOString()).toBe(now.toISOString())
+  })
+
+  it("falls back to direct execution when Next incrementalCache is missing", async () => {
+    unstableCacheMock.mockImplementation(() => async () => {
+      throw new Error("Invariant: incrementalCache missing in test")
+    })
+
+    const { cachedPublicRead, PUBLIC_CACHE_TAGS } = await import(
+      "./public-cache"
+    )
+    const loader = vi.fn(async (id: string) => ({ id }))
+    const load = cachedPublicRead(loader, ["public", "fallback"], {
+      tags: [PUBLIC_CACHE_TAGS.races]
+    })
+
+    await expect(load("abc")).resolves.toEqual({ id: "abc" })
+    expect(loader).toHaveBeenCalledWith("abc")
+  })
+
+  it("deduplicates tags and paths during revalidation and ignores missing static store", async () => {
+    const {
+      revalidateAllPublicCaches,
+      revalidatePublicPaths,
+      revalidatePublicTags,
+      PUBLIC_CACHE_TAGS,
+      ALL_PUBLIC_CACHE_TAGS,
+      PUBLIC_REVALIDATE_PATHS
+    } = await import("./public-cache")
+
+    revalidatePublicTags(
+      PUBLIC_CACHE_TAGS.races,
+      PUBLIC_CACHE_TAGS.races,
+      PUBLIC_CACHE_TAGS.sitemap
+    )
+    expect(revalidateTagMock).toHaveBeenCalledTimes(2)
+    expect(revalidateTagMock).toHaveBeenCalledWith("races")
+    expect(revalidateTagMock).toHaveBeenCalledWith("sitemap")
+
+    revalidatePublicPaths("/sitemap.xml", "/sitemap.xml")
+    expect(revalidatePathMock).toHaveBeenCalledTimes(1)
+    expect(revalidatePathMock).toHaveBeenCalledWith("/sitemap.xml")
+
+    revalidateTagMock.mockClear()
+    revalidatePathMock.mockClear()
+    revalidateAllPublicCaches()
+    expect(revalidateTagMock).toHaveBeenCalledTimes(
+      ALL_PUBLIC_CACHE_TAGS.length
+    )
+    expect(revalidatePathMock).toHaveBeenCalledTimes(
+      PUBLIC_REVALIDATE_PATHS.length
+    )
+
+    revalidateTagMock.mockImplementationOnce(() => {
+      throw new Error("Invariant: static generation store missing")
+    })
+    expect(() => revalidatePublicTags(PUBLIC_CACHE_TAGS.circuits)).not.toThrow()
+  })
+
+  it("keeps root layout free of request headers/auth and sitemap on hourly ISR", () => {
+    const root = process.cwd()
+    const layout = readFileSync(path.join(root, "app/layout.tsx"), "utf8")
+    const sitemap = readFileSync(path.join(root, "app/sitemap.ts"), "utf8")
+
+    expect(layout).not.toMatch(/from\s+["']next\/headers["']/)
+    expect(layout).not.toMatch(/getAuthedUserId|getProfileByUserId/)
+    expect(sitemap).toContain("export const revalidate = 3600")
+    expect(sitemap).not.toContain('export const dynamic = "force-dynamic"')
+  })
+})

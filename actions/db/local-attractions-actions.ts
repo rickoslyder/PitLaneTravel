@@ -10,6 +10,35 @@ import { ActionState } from "@/types"
 import { eq } from "drizzle-orm"
 import { searchNearbyPlaces, getPlaceDetails } from "@/lib/google-places"
 import { AuthError, requireAdmin, requireAuth } from "@/lib/auth"
+import {
+  cachedPublicRead,
+  PUBLIC_CACHE_TAGS,
+  revalidatePublicTags
+} from "@/lib/public-cache"
+
+function revalidateAttractionCaches() {
+  revalidatePublicTags(
+    PUBLIC_CACHE_TAGS.attractions,
+    PUBLIC_CACHE_TAGS.circuits
+  )
+}
+
+const loadCachedLocalAttractions = cachedPublicRead(
+  async (circuitId: string) => {
+    const attractions = await db
+      .select()
+      .from(localAttractionsTable)
+      .where(eq(localAttractionsTable.circuitId, circuitId))
+    const [circuit] = await db
+      .select({ name: circuitsTable.name })
+      .from(circuitsTable)
+      .where(eq(circuitsTable.id, circuitId))
+
+    return withAttractionDetails(circuit?.name, attractions)
+  },
+  ["public", "local-attractions"],
+  { tags: [PUBLIC_CACHE_TAGS.attractions, PUBLIC_CACHE_TAGS.circuits] }
+)
 
 export async function getLocalAttractionsAction(circuitId: string): Promise<
   ActionState<
@@ -21,19 +50,12 @@ export async function getLocalAttractionsAction(circuitId: string): Promise<
   >
 > {
   try {
-    const attractions = await db
-      .select()
-      .from(localAttractionsTable)
-      .where(eq(localAttractionsTable.circuitId, circuitId))
-    const [circuit] = await db
-      .select({ name: circuitsTable.name })
-      .from(circuitsTable)
-      .where(eq(circuitsTable.id, circuitId))
+    const data = await loadCachedLocalAttractions(circuitId)
 
     return {
       isSuccess: true,
       message: "Local attractions retrieved successfully",
-      data: withAttractionDetails(circuit?.name, attractions)
+      data
     }
   } catch (error) {
     console.error("Error getting local attractions:", error)
@@ -86,6 +108,7 @@ export async function createLocalAttractionAction(
       .values(attraction)
       .returning()
 
+    revalidateAttractionCaches()
     return {
       isSuccess: true,
       message: "Local attraction created successfully",
@@ -109,6 +132,7 @@ export async function updateLocalAttractionAction(
       .where(eq(localAttractionsTable.id, id))
       .returning()
 
+    revalidateAttractionCaches()
     return {
       isSuccess: true,
       message: "Local attraction updated successfully",
@@ -128,6 +152,7 @@ export async function deleteLocalAttractionAction(
     await db
       .delete(localAttractionsTable)
       .where(eq(localAttractionsTable.id, id))
+    revalidateAttractionCaches()
     return {
       isSuccess: true,
       message: "Local attraction deleted successfully",

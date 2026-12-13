@@ -7,10 +7,41 @@ import { SelectTicketFeature, InsertTicketFeature } from "@/db/schema"
 import { and, eq } from "drizzle-orm"
 import { desc } from "drizzle-orm"
 import { requireAdmin, AuthError } from "@/lib/auth"
+import {
+  cachedPublicRead,
+  PUBLIC_CACHE_TAGS,
+  revalidatePublicTags
+} from "@/lib/public-cache"
+
+const loadCachedAllTicketFeatures = cachedPublicRead(
+    async () => {
+        return db.select().from(ticketFeaturesTable).orderBy(desc(ticketFeaturesTable.name))
+    },
+    ["public", "ticket-features-all"],
+    { tags: [PUBLIC_CACHE_TAGS.tickets] }
+)
+
+const loadCachedTicketFeatures = cachedPublicRead(
+    async (ticketId: number) => {
+        const features = await db
+            .select({
+                feature: ticketFeaturesTable
+            })
+            .from(ticketFeatureMappingsTable)
+            .innerJoin(
+                ticketFeaturesTable,
+                eq(ticketFeaturesTable.id, ticketFeatureMappingsTable.featureId)
+            )
+            .where(eq(ticketFeatureMappingsTable.ticketId, ticketId))
+        return features.map(f => f.feature)
+    },
+    ["public", "ticket-features-mapped"],
+    { tags: [PUBLIC_CACHE_TAGS.tickets] }
+)
 
 export async function getAllTicketFeaturesAction(): Promise<ActionState<SelectTicketFeature[]>> {
     try {
-        const features = await db.select().from(ticketFeaturesTable).orderBy(desc(ticketFeaturesTable.name))
+        const features = await loadCachedAllTicketFeatures()
         return {
             isSuccess: true,
             message: "Features retrieved successfully",
@@ -24,21 +55,12 @@ export async function getAllTicketFeaturesAction(): Promise<ActionState<SelectTi
 
 export async function getTicketFeaturesAction(ticketId: number): Promise<ActionState<SelectTicketFeature[]>> {
     try {
-        const features = await db
-            .select({
-                feature: ticketFeaturesTable
-            })
-            .from(ticketFeatureMappingsTable)
-            .innerJoin(
-                ticketFeaturesTable,
-                eq(ticketFeaturesTable.id, ticketFeatureMappingsTable.featureId)
-            )
-            .where(eq(ticketFeatureMappingsTable.ticketId, ticketId))
+        const features = await loadCachedTicketFeatures(ticketId)
 
         return {
             isSuccess: true,
             message: "Features retrieved successfully",
-            data: features.map(f => f.feature)
+            data: features
         }
     } catch (error) {
         console.error("Error getting ticket features:", error)
@@ -56,6 +78,7 @@ export async function addFeatureToTicketAction(
             ticketId,
             featureId
         })
+        revalidatePublicTags(PUBLIC_CACHE_TAGS.tickets)
         return {
             isSuccess: true,
             message: "Feature added successfully",
@@ -81,6 +104,7 @@ export async function removeFeatureFromTicketAction(
                     eq(ticketFeatureMappingsTable.featureId, featureId)
                 )
             )
+        revalidatePublicTags(PUBLIC_CACHE_TAGS.tickets)
         return {
             isSuccess: true,
             message: "Feature removed successfully",
@@ -103,6 +127,7 @@ export async function toggleTicketFeatureAction(
             .set({ isActive })
             .where(eq(ticketFeaturesTable.id, id))
 
+        revalidatePublicTags(PUBLIC_CACHE_TAGS.tickets)
         return {
             isSuccess: true,
             message: `Feature ${isActive ? 'activated' : 'deactivated'} successfully`,
@@ -126,6 +151,7 @@ export async function updateTicketFeatureAction(
             .where(eq(ticketFeaturesTable.id, id))
             .returning()
 
+        revalidatePublicTags(PUBLIC_CACHE_TAGS.tickets)
         return {
             isSuccess: true,
             message: "Feature updated successfully",
@@ -144,6 +170,7 @@ export async function deleteTicketFeatureAction(
     await requireAdmin()
         await db.delete(ticketFeaturesTable).where(eq(ticketFeaturesTable.id, id))
 
+        revalidatePublicTags(PUBLIC_CACHE_TAGS.tickets)
         return {
             isSuccess: true,
             message: "Feature deleted successfully",

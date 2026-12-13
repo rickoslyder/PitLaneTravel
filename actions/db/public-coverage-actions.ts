@@ -8,6 +8,11 @@ against one asOf instant, and returns a safe projection. Admin matrix stays admi
 import { db } from "@/db/db"
 import { coverageEvidenceTable } from "@/db/schema"
 import {
+  cachedPublicRead,
+  COVERAGE_CACHE_REVALIDATE_SECONDS,
+  PUBLIC_CACHE_TAGS
+} from "@/lib/public-cache"
+import {
   buildPublicCoverageSummaries,
   type PublicCoverageSummary
 } from "@/lib/public-coverage"
@@ -20,6 +25,22 @@ const UUID_RE =
 /** Hard maximum unique race IDs per public coverage read. Sized for the complete five-series catalogue. */
 export const PUBLIC_COVERAGE_RACE_ID_MAX = 500
 
+const MISSING_TABLE_COOLDOWN_MS = COVERAGE_CACHE_REVALIDATE_SECONDS * 1000
+let missingTableCooldownUntil = 0
+
+function isMissingCoverageTableError(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false
+  const record = error as { code?: unknown; message?: unknown; cause?: unknown }
+  if (record.code === "42P01") return true
+  if (
+    typeof record.message === "string" &&
+    /relation ["']?coverage_evidence["']? does not exist/i.test(record.message)
+  ) {
+    return true
+  }
+  return record.cause ? isMissingCoverageTableError(record.cause) : false
+}
+
 function uniqueValidRaceIds(raceIds: readonly unknown[]): string[] {
   const seen = new Set<string>()
   const ids: string[] = []
@@ -31,6 +52,41 @@ function uniqueValidRaceIds(raceIds: readonly unknown[]): string[] {
   }
   return ids
 }
+
+const loadCachedPublicCoverage = cachedPublicRead(
+  async (
+    sortedIds: string[]
+  ): Promise<ActionState<PublicCoverageSummary[]>> => {
+    const asOf = new Date()
+    if (asOf.getTime() < missingTableCooldownUntil) {
+      return { isSuccess: false, message: "Failed to load coverage" }
+    }
+
+    try {
+      const evidence = await db
+        .select()
+        .from(coverageEvidenceTable)
+        .where(inArray(coverageEvidenceTable.raceId, sortedIds))
+
+      return {
+        isSuccess: true,
+        message: "Coverage summaries retrieved successfully",
+        data: buildPublicCoverageSummaries(sortedIds, evidence, asOf)
+      }
+    } catch (error) {
+      if (isMissingCoverageTableError(error)) {
+        missingTableCooldownUntil = asOf.getTime() + MISSING_TABLE_COOLDOWN_MS
+      }
+      console.error("[Coverage] Failed to get public coverage:", error)
+      return { isSuccess: false, message: "Failed to load coverage" }
+    }
+  },
+  ["public", "coverage-summaries"],
+  {
+    tags: [PUBLIC_CACHE_TAGS.coverage],
+    revalidate: COVERAGE_CACHE_REVALIDATE_SECONDS
+  }
+)
 
 export async function getPublicCoverageSummariesAction(
   raceIds: readonly unknown[]
@@ -49,20 +105,15 @@ export async function getPublicCoverageSummariesAction(
     }
   }
 
-  try {
-    const asOf = new Date()
-    const evidence = await db
-      .select()
-      .from(coverageEvidenceTable)
-      .where(inArray(coverageEvidenceTable.raceId, ids))
+  const sortedIds = [...ids].sort()
+  const result = await loadCachedPublicCoverage(sortedIds)
+  if (!result.isSuccess) return result
 
-    return {
-      isSuccess: true,
-      message: "Coverage summaries retrieved successfully",
-      data: buildPublicCoverageSummaries(ids, evidence, asOf)
-    }
-  } catch (error) {
-    console.error("[Coverage] Failed to get public coverage:", error)
-    return { isSuccess: false, message: "Failed to load coverage" }
+  const byId = new Map(result.data.map(row => [row.raceId, row]))
+  return {
+    ...result,
+    data: ids
+      .map(id => byId.get(id))
+      .filter((row): row is PublicCoverageSummary => row != null)
   }
 }

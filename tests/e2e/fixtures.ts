@@ -447,6 +447,24 @@ export function ephemeralClerkCookieHeader(role: "admin" | "nonadmin"): string {
   return `__session=${session}; __client_uat=${clientUat}`
 }
 
+export async function revalidatePublicCacheForE2e(
+  paths: string[] = []
+): Promise<void> {
+  const response = await fetch("http://localhost:3100/api/admin/revalidate", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      cookie: ephemeralClerkCookieHeader("admin")
+    },
+    body: JSON.stringify({ paths })
+  })
+  if (!response.ok) {
+    throw new Error(
+      `Failed to revalidate public cache after E2E seed: ${response.status}`
+    )
+  }
+}
+
 export async function applyEphemeralClerkSession(
   page: Page,
   role: "admin" | "nonadmin"
@@ -1498,6 +1516,7 @@ export const test = base.extend<
 
       try {
         const catalog = await seedCatalog(sql)
+        await revalidatePublicCacheForE2e()
         try {
           await use(catalog)
         } finally {
