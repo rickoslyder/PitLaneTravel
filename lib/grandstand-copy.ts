@@ -3,6 +3,8 @@
  * "Best" or "Best for", and sun/price values are stored as short codes.
  */
 
+import { ROOF_COVER_LABEL, type RoofStatus } from "@/lib/grandstand-flags"
+
 const STARTS_WITH_BEST = /^best\b/i
 
 const SUN_EXPOSURE_LABEL: Record<string, string> = {
@@ -73,10 +75,11 @@ export function formatSunExposure(value: string | null | undefined): string {
 
 /** One cover line, so "Covered" and "Full sun" read as a pair. */
 export function formatCoverSun(
-  covered: boolean,
+  covered: boolean | RoofStatus,
   sunExposure: string | null | undefined
 ): string {
-  const cover = covered ? "Covered" : "Uncovered"
+  const roof = typeof covered === "boolean" ? (covered ? "yes" : "no") : covered
+  const cover = ROOF_COVER_LABEL[roof]
   const sun = formatSunExposure(sunExposure)
   return sun ? `${cover}, ${sun}` : cover
 }
