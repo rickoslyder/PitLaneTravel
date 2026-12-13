@@ -35,7 +35,10 @@ import {
   indyCarDate,
   indyCarSectionId
 } from "./indycar-format"
-import { IndyCarGettingThere } from "./indycar-getting-there"
+import {
+  IndyCarGettingThere,
+  type IndyCarCoordinates
+} from "./indycar-getting-there"
 import { IndyCarInlineMap, IndyCarMapCredit } from "./indycar-map"
 import { IndyCarPhotoCreditLine, IndyCarPhotoFigure } from "./indycar-photo"
 import { IndyCarPriceCards, IndyCarPriceSteps } from "./indycar-price-cards"
@@ -43,12 +46,9 @@ import { IndyCarSecNav } from "./indycar-sec-nav"
 import { IndyCarSeatingPicker } from "./indycar-seating"
 import { SourceLink } from "./indycar-section"
 import { IndyCarSourceList } from "./indycar-sources"
-import {
-  IndyCarMapSlot,
-  IndyCarPendingNote,
-  IndyCarPhotoSlot
-} from "./indycar-states"
+import { IndyCarPendingNote } from "./indycar-states"
 import { indyCarPlainText, IndyCarText } from "./indycar-text"
+import { IndyCarVenueArt } from "./indycar-venue-art"
 
 /** The page sections, in order. */
 export const INDYCAR_RACE_PARTS = [
@@ -81,6 +81,8 @@ export type IndyCarRaceExtras = {
   /** The site's fan tips for this race. */
   fanTips?: ReactNode
   sessions?: readonly RaceFactsSession[]
+  /** Where the circuit is, for the location map. */
+  coordinates?: IndyCarCoordinates | null
   /** Finished or cancelled: no ticket button. */
   closed?: boolean
 }
@@ -163,8 +165,9 @@ function venuePhotos(slug: string): IndyCarPhotoImage[] {
 
 /**
  * The IndyCar venue race page below its hero: at a glance, tickets, where to
- * sit, getting there, race weekend, fan tips, FAQ and sources. A missing
- * photo, map or fact keeps its place and says it is missing.
+ * sit, getting there, race weekend, fan tips, FAQ and sources. A place with no
+ * drawing or photo of its own shows the track outline, a location map or the
+ * series card; a missing fact says it is missing.
  */
 export function IndyCarRaceTemplate({
   venue,
@@ -176,6 +179,7 @@ export function IndyCarRaceTemplate({
   seatingLink,
   fanTips,
   sessions = [],
+  coordinates = null,
   closed = false
 }: { venue: IndyCarVenue } & IndyCarRaceExtras) {
   const page = venue.racePage
@@ -257,7 +261,7 @@ export function IndyCarRaceTemplate({
                     id={`${venue.slug}-outline`}
                   />
                 ) : (
-                  <IndyCarMapSlot size="outline" />
+                  <IndyCarVenueArt venue={venue} />
                 )}
               </div>
               <figcaption className="space-y-1 border-t p-3">
@@ -373,6 +377,12 @@ export function IndyCarRaceTemplate({
                   ? { desktop: maps.zonesDesktop, mobile: maps.zonesMobile }
                   : null
               }
+              art={
+                <IndyCarVenueArt
+                  venue={venue}
+                  note="The track only. Stands and zones are not marked on it."
+                />
+              }
               currency={template.race.currency}
               tableTitle={picker.tableTitle ?? "Race Day reserved seats"}
               checkedOn={checked}
@@ -390,7 +400,11 @@ export function IndyCarRaceTemplate({
                 mobileSrc={INDYCAR_OVERVIEW_MOBILE_SRC[venue.slug]}
               />
             ) : (
-              <IndyCarPhotoSlot className="self-start" />
+              <IndyCarVenueArt
+                venue={venue}
+                shape="photo"
+                className="self-start"
+              />
             )}
             <div className="min-w-0 space-y-4">
               <IndyCarBlocks blocks={seatingRest} caption="Where to sit" />
@@ -406,6 +420,7 @@ export function IndyCarRaceTemplate({
           <IndyCarGettingThere
             venue={venue}
             circuitType={circuitTypeForSlug(venue.slug)}
+            coordinates={coordinates}
           />
         </Part>
 
