@@ -1,6 +1,14 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
-import { describe, expect, it } from "vitest"
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
+import { describe, expect, it, vi } from "vitest"
+
+vi.mock("@/hooks/useNextRace", () => ({
+  useNextRace: () => ({})
+}))
+
+import { HeroSection } from "@/components/landing/hero"
 
 describe("marketing home race status filter", () => {
   const source = readFileSync(
@@ -25,6 +33,18 @@ describe("marketing home race status filter", () => {
     expect(source).toMatch(/getRaceIdsWithHistoryAction\s*\(/)
     expect(source).not.toMatch(/endDate:/)
     expect(source).not.toMatch(/year:\s*2026/)
+  })
+
+  it("emits a single h1 by rendering the hero Suspense fallback as a paragraph", () => {
+    expect(source).toMatch(/<HeroSection[^>]*headingAs="p"/)
+    const fallbackHtml = renderToStaticMarkup(
+      createElement(HeroSection, { packagesLive: false, headingAs: "p" })
+    )
+    const primaryHtml = renderToStaticMarkup(
+      createElement(HeroSection, { packagesLive: false })
+    )
+    expect(fallbackHtml.match(/<h1\b/g)).toBeNull()
+    expect(primaryHtml.match(/<h1\b/g)).toHaveLength(1)
   })
 })
 
