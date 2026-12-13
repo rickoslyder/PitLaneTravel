@@ -12,6 +12,7 @@ import "server-only"
 
 import { auth } from "@clerk/nextjs/server"
 import { db } from "@/db/db"
+import { ensureProfileForUser } from "@/db/queries/profiles"
 import { profilesTable } from "@/db/schema/profiles-schema"
 import { eq } from "drizzle-orm"
 import { ActionState } from "@/types"
@@ -52,7 +53,9 @@ function isClerkMiddlewareMissing(error: unknown): boolean {
 export async function getAuthedUserId(): Promise<string | null> {
   try {
     const { userId } = await auth()
-    return userId ?? null
+    if (!userId) return null
+    await ensureProfileForUser(userId)
+    return userId
   } catch (error) {
     if (isNextNavigationError(error)) throw error
     if (isClerkMiddlewareMissing(error)) return null
