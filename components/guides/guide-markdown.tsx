@@ -6,6 +6,7 @@ import type { Components } from "react-markdown"
 import remarkGfm from "remark-gfm"
 import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
 import { rehypeGuideSections } from "@/components/guides/rehype-guide-sections"
+import { rehypeGuideIntro } from "@/components/guides/rehype-guide-intro"
 import { guideAffiliateRel } from "@/lib/guide-links"
 import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
 import { regionLabelForTable } from "@/lib/guide-table-scroll"
@@ -200,6 +201,8 @@ export function GuideMarkdown({
   scrollWideTables = false,
   scrollLabel,
   sectionTitle,
+  answerFirst = false,
+  beforeFirstHeading = false,
   afterHeading
 }: {
   source: string
@@ -210,6 +213,10 @@ export function GuideMarkdown({
   scrollLabel?: string
   /** Fallback heading when a figure splits the heading from the table. */
   sectionTitle?: string
+  /** This fragment begins the article, so its first paragraph is the lead. */
+  answerFirst?: boolean
+  /** No heading has appeared yet, so this fragment is in the introduction. */
+  beforeFirstHeading?: boolean
   /**
    * Visual blocks shown straight after an H2 heading, keyed by the heading's
    * id. The section's own text follows unchanged.
@@ -223,6 +230,7 @@ export function GuideMarkdown({
         rehypePlugins={[
           rehypeTableCellLabels,
           rehypeTableSectionTitles,
+          [rehypeGuideIntro, { answerFirst, beforeFirstHeading }],
           rehypeGuideSections
         ]}
         components={markdownComponents(
