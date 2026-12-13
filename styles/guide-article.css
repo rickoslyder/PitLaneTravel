@@ -933,38 +933,15 @@ from the site's theme variables, so dark mode follows.
   line-height: 1.5rem;
 }
 
+/* "Where next" and similar lists read as prose: a normal bulleted list whose
+   links sit inline in their sentences, like the other lists in a guide. The
+   earlier card grid styled only a link that was a direct child of its item, so
+   the words around it spilled out of the cards and overlapped them. */
 .guide-article .prose ul.guide-link-list {
-  display: grid;
-  max-width: none;
-  gap: 0.75rem;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-  margin: 1.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-.guide-article .prose ul.guide-link-list > li {
-  margin: 0;
-  padding: 0;
+  margin-top: 1.5rem;
 }
 .guide-article .prose ul.guide-link-list > li > a {
-  display: block;
-  height: 100%;
-  padding: 0.875rem 1rem;
-  border: 1px solid hsl(var(--border));
-  border-radius: var(--radius);
-  background: hsl(var(--card));
-  color: hsl(var(--foreground));
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.5rem;
-  text-decoration: none;
-}
-.guide-article .prose ul.guide-link-list > li > a:hover {
-  border-color: var(--brand);
-  color: var(--brand-text);
-}
-.guide-article .prose ul.guide-link-list > li::marker {
-  content: none;
+  font-weight: 500;
 }
 
 .guide-article .prose ul.guide-source-list {
