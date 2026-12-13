@@ -796,7 +796,8 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     licence: "CC BY-SA 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     alt: "The covered Gold 1 grandstand opposite the pit lane at Spa-Francorchamps, full of fans, with crowds on the Raidillon hillside behind",
-    caption: "Gold 1 grandstand opposite the pit lane at Spa-Francorchamps (2008).",
+    caption:
+      "Gold 1 grandstand opposite the pit lane at Spa-Francorchamps (2008).",
     creditPage: true
   },
   {
