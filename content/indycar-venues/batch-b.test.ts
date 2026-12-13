@@ -119,7 +119,7 @@ const BATCH_B = [
     venue: STREETS_OF_MARKHAM,
     title: MARKHAM_2027_DISPLAY_TITLE,
     currency: "C$",
-    fanCards: 0
+    fanCards: 5
   }
 ] as const
 
@@ -430,7 +430,9 @@ describe("Markham", () => {
     ])
     expect(JSON.stringify(venue.racePage!.atAGlance)).toContain("2027: not on sale yet")
     expect(venue.racePage!.statusText).toContain("2027 tickets not on sale yet")
-    expect(venue.racePage?.fansSay.footer).toBeUndefined()
+    expect(venue.racePage?.fansSay.footer).toContain(
+      "Based on reports from 3 fans on Reddit and Steve's Motorsport Blog"
+    )
   })
 })
 

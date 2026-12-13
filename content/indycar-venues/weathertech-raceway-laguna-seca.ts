@@ -349,8 +349,66 @@ const RACE_PAGE: IndyCarRacePage = {
     key: "fans-say",
     title: "What fans say: IndyCar Grand Prix of Monterey",
     intro:
-      "We're still collecting fan reports for this race. Until then, the tips above come from the raceway's own pages.",
-    cards: []
+      "What fans told other fans after past races. It isn't official guidance. For times, prices and rules, use the official information above. These tips are from fans at MotoAmerica weekends at Laguna Seca, not IndyCar weekends, so crowds and queues may differ.",
+    cards: [
+      {
+        title: "What to bring: layers",
+        text:
+          "A fan at a MotoAmerica weekend said, \"Bring layers, it can be freezing cold fog at night and early morning, then the fog will break up and it could get hotter than heck.\"",
+        reports: [
+          {
+            label: "A fan on Bay Area Riders Forum, June–July 2024, from fans at MotoAmerica weekends at Laguna Seca",
+            links: [link("Bay Area Riders Forum", "https://www.bayarearidersforum.com/forums/threads/motoamerica-at-laguna-july-12-14th.561733/")]
+          }
+        ]
+      },
+      {
+        title: "Where to sit: outside Turn 2",
+        text:
+          "The same fan said, \"Overall, one of the best places to watch the races for me is the outside of Turn 2, if you get in just the right spot you can see from Turn 11 to Turn 5\".",
+        reports: [
+          {
+            label: "A fan on Bay Area Riders Forum, June–July 2024, from fans at MotoAmerica weekends at Laguna Seca",
+            links: [link("Bay Area Riders Forum", "https://www.bayarearidersforum.com/forums/threads/motoamerica-at-laguna-july-12-14th.561733/")]
+          }
+        ]
+      },
+      {
+        title: "Sun: sunscreen in the bleachers",
+        text:
+          "Another fan at a MotoAmerica weekend said, \"Use sunscreen especially if you're in the bleachers. The light reflects UP & will fry your face & neck even if you have a good hat.\"",
+        reports: [
+          {
+            label: "A fan on Bay Area Riders Forum, June–July 2024, from fans at MotoAmerica weekends at Laguna Seca",
+            links: [link("Bay Area Riders Forum", "https://www.bayarearidersforum.com/forums/threads/motoamerica-at-laguna-july-12-14th.561733/")]
+          }
+        ]
+      },
+      {
+        title: "Shade: the Corkscrew",
+        text:
+          "A fan at the July 2024 MotoAmerica weekend said, \"The Corkscrew had the only shaded areas where the rest of the track is open to the Sun.\"",
+        reports: [
+          {
+            label: "A fan on TripAdvisor, July 2024, from fans at MotoAmerica weekends at Laguna Seca",
+            links: [link("TripAdvisor", "https://www.tripadvisor.com/Attraction_Review-g33002-d2006174-Reviews-WeatherTech_Raceway_Laguna_Seca-Salinas_California.html")]
+          }
+        ]
+      },
+      {
+        title: "Parking: reports differ",
+        text:
+          "On parking, reports differ. One fan at the July 2025 MotoAmerica weekend said, \"Car parking is close, in and out of track is effortless, much less crowded than the WSBK and MotoGP days at Laguna.\" Another fan in the same thread said, \"car parking just doesn't work well. On big events, they've parked folks miles away and bused them in.\" Miles away means several kilometres.",
+        reports: [
+          {
+            label: "Fans on Bay Area Riders Forum, July 2025, from fans at MotoAmerica weekends at Laguna Seca",
+            links: [link("Bay Area Riders Forum", "https://www.bayarearidersforum.com/forums/threads/motoamerica-superbikes-at-laguna-seca.564439/")]
+          }
+        ]
+      },
+    ],
+    footer:
+      "Based on reports from 5 fans on Bay Area Riders Forum and TripAdvisor, June 2024 to July 2025, from MotoAmerica weekends. Last checked December 13, 2026."
   },
   lastRace: {
     key: "last-race",

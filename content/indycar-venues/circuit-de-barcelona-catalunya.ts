@@ -348,8 +348,66 @@ const RACE_PAGE: IndyCarRacePage = {
     key: "fans-say",
     title: "What fans say: IndyCar Grand Prix of Barcelona",
     intro:
-      "We're still collecting fan reports for this race. Until then, the tips above come from the circuit's own pages.",
-    cards: []
+      "What fans told other fans after past races. It isn't official guidance. For times, prices and rules, use the official information above. IndyCar hasn't raced at Barcelona yet, so these tips come from fans at F1 and MotoGP weekends at the same circuit. The series is named on each tip.",
+    cards: [
+      {
+        title: "Where to sit: Tribuna A at Turn 2",
+        text:
+          "A fan at the 2026 Spanish Grand Prix (F1) said, \"We sat in Tribuna A at turn 2. Can see multiple turns and one of the few passing areas.\"",
+        reports: [
+          {
+            label: "A fan on TripAdvisor, June 2026 (F1, 2026)",
+            links: [link("TripAdvisor", "https://www.tripadvisor.co.uk/ShowUserReviews-g1236025-d3237249-r1064411734-Circuit_de_Barcelona_Catalunya-Montmelo_Catalonia.html")]
+          }
+        ]
+      },
+      {
+        title: "Getting there: the shuttle from Estacion del Norte",
+        text:
+          "The same fan said, \"The shuttle bus from Estacion del Norte was the best way to the track, dropping off about 10 minutes walk to Gate 4.\"",
+        reports: [
+          {
+            label: "A fan on TripAdvisor, June 2026 (F1, 2026)",
+            links: [link("TripAdvisor", "https://www.tripadvisor.co.uk/ShowUserReviews-g1236025-d3237249-r1064411734-Circuit_de_Barcelona_Catalunya-Montmelo_Catalonia.html")]
+          }
+        ]
+      },
+      {
+        title: "Shade: the covered main grandstand",
+        text:
+          "A fan at the 2025 Catalan Grand Prix (MotoGP) wrote that a friend \"advised me to book tickets for the ‘principal’ grandstand. The reason being that it was under cover & in the shade.\"",
+        reports: [
+          {
+            label: "A fan on the UKGSer forum, September 2025 (MotoGP, 2025)",
+            links: [link("UKGSer", "https://www.ukgser.com/community/threads/barcelona-motogp-in-montmelo.494869/")]
+          }
+        ]
+      },
+      {
+        title: "Getting there and getting away: walking, and the train home",
+        text:
+          "A fan at the 2025 Spanish Grand Prix (F1) said, \"As long as you’re physically able, you’ll likely save time by walking to the circuit, which takes about 30 minutes and passes through the town.\" The same fan said, \"If you wait 2-3 hours after the race, there will be hardly any lines for the train at all.\"",
+        reports: [
+          {
+            label: "A fan's reader report on GPDestinations, October 2025 (F1, 2025)",
+            links: [link("GPDestinations", "https://gpdestinations.com/readers-experiences-2025-spanish-grand-prix-in-barcelona/")]
+          }
+        ]
+      },
+      {
+        title: "Food and drink",
+        text:
+          "Another fan at the 2025 Spanish Grand Prix (F1) said, \"Food and drink prices at the track were extortionate, and food was mediocre at best.\"",
+        reports: [
+          {
+            label: "A fan's reader report on GPDestinations, October 2025 (F1, 2025)",
+            links: [link("GPDestinations", "https://gpdestinations.com/readers-experiences-2025-spanish-grand-prix-in-barcelona/")]
+          }
+        ]
+      },
+    ],
+    footer:
+      "Based on reports from 4 fans on TripAdvisor, UKGSer and GPDestinations, September 2025 to June 2026, from F1 and MotoGP weekends. Last checked December 13, 2026."
   },
   lastRace: {
     key: "last-race",

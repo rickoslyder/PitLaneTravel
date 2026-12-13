@@ -294,8 +294,66 @@ const RACE_PAGE: IndyCarRacePage = {
     key: "fans-say",
     title: "What fans say: Markham",
     intro:
-      "We're still collecting fan reports for this race. Until then, the tips above come from the organiser's own pages.",
-    cards: []
+      "What fans told other fans after past races. It isn't official guidance. For times, prices and rules, use the official information above. These reports are all from the first Markham race, in August 2026. Facilities may change for 2027.",
+    cards: [
+      {
+        title: "Where to sit: the Turn 8 grandstand",
+        text:
+          "A fan in the Turn 8 grandstand in 2026 said \"the sponsor banners and elevation meant we couldn’t see the turn 7 braking zone at all.\"",
+        reports: [
+          {
+            label: "A fan on Reddit, mid-August 2026",
+            links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1vraqfx/people_who_attended_markham_in_person_this/")]
+          }
+        ]
+      },
+      {
+        title: "Food",
+        text:
+          "The same fan said, \"Close to Thunder Alley but there were only 3 real food options.\"",
+        reports: [
+          {
+            label: "A fan on Reddit, mid-August 2026",
+            links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1vraqfx/people_who_attended_markham_in_person_this/")]
+          }
+        ]
+      },
+      {
+        title: "Heat relief and water",
+        text:
+          "The same fan said it was \"Close to Pan-Am center which was mostly good for taking a break from the heat in air conditioning, and a bottle-filling station\".",
+        reports: [
+          {
+            label: "A fan on Reddit, mid-August 2026",
+            links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1vraqfx/people_who_attended_markham_in_person_this/")]
+          }
+        ]
+      },
+      {
+        title: "Getting there: the GO train",
+        text:
+          "A fan in 2026 said, \"I decided to take the GO train from my house, so it ended up being about 1/3 the price to park there, as I later found out.\"",
+        reports: [
+          {
+            label: "A fan blog, August 2026",
+            links: [link("Steve's Motorsport Blog", "https://stevesmotorsport.blog/2026/08/18/2026-markham-indy/")]
+          }
+        ]
+      },
+      {
+        title: "Getting around: pedestrian bridges",
+        text:
+          "A fan attending with their father in 2026 said, \"Dad couldn’t manage the pedestrian bridge, and despite a ground-level pit gate being right there, we were denied an accommodation to access the pit walk.\"",
+        reports: [
+          {
+            label: "A fan on Reddit, mid-August 2026",
+            links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1vq68a6/markham_indy_needs_to_do_better_for_disabled_fans/")]
+          }
+        ]
+      },
+    ],
+    footer:
+      "Based on reports from 3 fans on Reddit and Steve's Motorsport Blog, August 2026. Last checked December 13, 2026."
   },
   lastRace: {
     key: "last-race",
