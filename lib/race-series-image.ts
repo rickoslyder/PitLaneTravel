@@ -155,8 +155,8 @@ export type RaceCardImage = {
   src: string | null
   alt: string
   credit: RaceImageCredit | null
-  /** Race page hero crops, where the photograph has its own. */
-  hero?: RaceCardPhotoHero
+  /** Set when the race page hero has its own files and caption. */
+  hero: RaceCardPhotoHero | null
   fallback: RaceCardFallback
 }
 
@@ -288,12 +288,14 @@ export function raceCardImage(
     dateLabel
   })
   const alt = credited?.alt?.trim() || described
-  const hero = override && credited === override ? override.hero : undefined
   return {
     src,
     alt,
     credit: credited?.credit ?? null,
-    ...(hero ? { hero } : {}),
+    hero:
+      override && src === usableImage(override.imageUrl)
+        ? (override.hero ?? null)
+        : null,
     fallback: {
       title,
       circuitName: circuitName && circuitName !== title ? circuitName : null,

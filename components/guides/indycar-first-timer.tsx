@@ -14,13 +14,14 @@ import {
   IndycarTodayMarker
 } from "@/components/guides/indycar-guide-interactive"
 import {
+  GUIDE_VENUE,
   HeroTile,
   Inline,
-  MapSlot,
   PhotoCreditLine,
   PhotoSlot
 } from "@/components/guides/indycar-shared"
 import { IndyCarPhotoCreditLine } from "@/components/indycar/indycar-photo"
+import { IndyCarVenueArt } from "@/components/indycar/indycar-venue-art"
 import { PendingNote } from "@/components/guides/indycar-status"
 import {
   IMS_MAP_NARROW,
@@ -483,7 +484,7 @@ function SpeedwayMap() {
           {map.svg ? (
             <div dangerouslySetInnerHTML={{ __html: map.svg }} />
           ) : (
-            <MapSlot ratio={map.ratio} />
+            <IndyCarVenueArt venue={GUIDE_VENUE} />
           )}
         </div>
       ))}

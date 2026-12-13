@@ -3,8 +3,12 @@ import Image from "next/image"
 import Link from "next/link"
 import { PageIntro } from "@/components/design/page-intro"
 import { OpenStreetMapCredit } from "@/components/maps/openstreetmap-credit"
-import { TrackMapCredit } from "@/components/maps/track-map-figure"
+import {
+  OpenStreetMapDataCredit,
+  TrackMapCredit
+} from "@/components/maps/track-map-figure"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
+import { RACE_HERO_MAPS } from "@/data/race-hero-maps"
 import { seatViewsForCircuit } from "@/data/seat-views"
 import { TRACK_MAPS } from "@/data/track-maps"
 import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
@@ -209,6 +213,37 @@ export default function ImageCreditsPage() {
               </a>
               .
             </p>
+          </li>
+        ))}
+      </ul>
+
+      <h2 className="text-h2 mt-16 font-bold" id="race-page-maps">
+        Race page maps
+      </h2>
+      <ul className="mt-3 space-y-4">
+        {RACE_HERO_MAPS.map(map => (
+          <li key={map.id} className="space-y-1" data-race-page-map={map.id}>
+            <p className="text-muted-foreground text-base">
+              {map.creditsLine} Used on{" "}
+              {map.races.map((race, index) => (
+                <span key={race.slug}>
+                  {index > 0 ? ", " : null}
+                  <Link
+                    href={`/races/${race.slug}`}
+                    className="underline underline-offset-2"
+                  >
+                    {race.name}
+                  </Link>
+                </span>
+              ))}
+              .
+            </p>
+            <OpenStreetMapDataCredit
+              licence={map.credit.licence}
+              licenceUrl={map.credit.licenceUrl}
+              holder={map.credit.holder}
+              holderUrl={map.credit.holderUrl}
+            />
           </li>
         ))}
       </ul>

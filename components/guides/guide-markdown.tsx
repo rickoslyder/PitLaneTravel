@@ -158,7 +158,7 @@ function markdownComponents(
           {children}
         </th>
       ) : (
-        <th>{children}</th>
+        <th scope="col">{children}</th>
       ),
     td: ({ children, node: _node, ...props }) => (
       <td {...props} role={fitWideTables ? "cell" : undefined}>

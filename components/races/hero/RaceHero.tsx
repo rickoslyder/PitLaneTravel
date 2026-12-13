@@ -12,10 +12,7 @@ import {
   formatRaceDateRange
 } from "@/lib/race-datetime"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
-import {
-  RaceHeroFallback,
-  RacePhotoComingSoon
-} from "@/components/races/race-hero-fallback"
+import { RaceHeroFallback } from "@/components/races/race-hero-fallback"
 import { RaceTicketStatusChip } from "@/components/races/ticket-status-chip"
 import { CIRCUIT_TYPE_LABELS } from "@/data/indycar-circuit-types"
 import {
@@ -28,6 +25,14 @@ import {
   RaceVenueHeroCredits,
   RaceVenueHeroImages
 } from "./RaceVenueHeroPhoto"
+import {
+  RaceHeroCaption,
+  RaceHeroMapCredit,
+  RaceHeroMapImages,
+  RaceHeroPhotoImages
+} from "./RaceHeroArt"
+import { raceHeroMap } from "@/data/race-hero-maps"
+import { raceHeroOutline } from "@/lib/race-hero-outline"
 import "@/styles/race-venue-hero.css"
 import "@/styles/race-hero-scrim.css"
 import { NightHeroCredit, NightHeroImage } from "@/components/photos/night-hero"
@@ -153,9 +158,15 @@ export function RaceHero({
   const cardImage = raceCardImage(race)
   const photoCaption = racePhotoCaption(race)
   const [photoFailed, setPhotoFailed] = useState(false)
-  const night = photoFailed ? null : nightPhoto
+  const [mapFailed, setMapFailed] = useState(false)
+  // A map illustration opens its race page ahead of any other picture.
+  const heroMap = mapFailed ? null : raceHeroMap(race.slug)
+  const night = photoFailed || heroMap ? null : nightPhoto
   const showPhoto = Boolean(cardImage.src) && !photoFailed
+  const heroArt = showPhoto && !night ? cardImage.hero : undefined
   const circuitType = cardImage.fallback.circuitType
+  const outline = raceHeroOutline(race.circuit?.name)
+  const caption = heroMap?.caption ?? heroArt?.caption ?? null
 
   const handleShare = async () => {
     const shareData = {
@@ -240,7 +251,10 @@ export function RaceHero({
               onError={() => setPhotoFailed(true)}
             />
           ) : (
-            <RaceHeroFallback circuitType={venue.circuitType} />
+            <RaceHeroFallback
+              circuitType={venue.circuitType}
+              outline={outline}
+            />
           )}
           <div
             data-race-hero-content=""
@@ -318,13 +332,19 @@ export function RaceHero({
                 </span>
               </p>
             ) : null}
-            {photo ? null : <RacePhotoComingSoon className="mt-3" />}
           </div>
           {photo ? (
             <RaceVenueHeroCredits
               photo={photo}
               mobilePhoto={venue.mobilePhoto}
             />
+          ) : outline ? (
+            <div
+              data-race-hero-credit=""
+              className="absolute right-0 top-0 z-20 max-w-full"
+            >
+              <RaceHeroMapCredit credit={outline} />
+            </div>
           ) : null}
         </div>
         {photo ? (
@@ -334,31 +354,30 @@ export function RaceHero({
     )
   }
 
-  const heroArt = showPhoto && !night ? cardImage.hero : undefined
-  const standardHero = (
-    // A minimum height, not a fixed one: the chips and the no-photo line must
-    // never be clipped on a short phone.
+  const mapCredit = heroMap?.credit ?? (showPhoto || night ? null : outline)
+
+  const hero = (
+    // A minimum height, not a fixed one: the chips must never be clipped on a
+    // short phone.
     <div className="relative flex min-h-[max(75vh,500px)] w-full min-w-0 flex-col overflow-hidden">
-      {night ? (
+      {heroMap ? (
+        <div className="absolute inset-0" data-race-hero-map={heroMap.id}>
+          <RaceHeroMapImages map={heroMap} onError={() => setMapFailed(true)} />
+          <div className="absolute inset-0 bg-black/30" />
+        </div>
+      ) : night ? (
         <div className="absolute inset-0 bg-black" data-night-hero="">
           <NightHeroImage photo={night} onError={() => setPhotoFailed(true)} />
         </div>
       ) : showPhoto ? (
         <div className="absolute inset-0">
-          {heroArt ? (
-            <picture className="contents">
-              <source media="(max-width: 767px)" srcSet={heroArt.mobile} />
-              {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP crops */}
-              <img
-                src={cardImage.src!}
-                srcSet={`${cardImage.src} 1600w, ${heroArt.wide} 1800w`}
-                sizes="100vw"
-                alt={cardImage.alt}
-                fetchPriority="high"
-                onError={() => setPhotoFailed(true)}
-                className="absolute inset-0 size-full object-cover"
-              />
-            </picture>
+          {heroArt && cardImage.src ? (
+            <RaceHeroPhotoImages
+              src={cardImage.src}
+              alt={cardImage.alt}
+              hero={heroArt}
+              onError={() => setPhotoFailed(true)}
+            />
           ) : (
             <RaceCircuitImage
               src={cardImage.src}
@@ -373,7 +392,7 @@ export function RaceHero({
           <div className="absolute inset-0 bg-black/30" />
         </div>
       ) : (
-        <RaceHeroFallback circuitType={circuitType} />
+        <RaceHeroFallback circuitType={circuitType} outline={outline} />
       )}
 
       <div className="absolute inset-0 -z-10 size-full bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:14px_24px] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_0%,#000_70%,transparent_110%)]">
@@ -385,13 +404,13 @@ export function RaceHero({
         className={cn(
           "container relative flex min-w-0 max-w-full flex-1 flex-col items-center justify-start gap-3 p-4 sm:justify-center sm:gap-6 sm:px-6 sm:pb-28 sm:pt-0 lg:px-8",
           // Room for the full credit line under the buttons on a phone.
-          night && "pb-12"
+          (night || mapCredit) && "pb-12"
         )}
       >
         <div
           className={cn(
             "mx-auto flex w-full max-w-4xl flex-col text-center",
-            (showPhoto || night) && "race-hero-scrim"
+            (showPhoto || night || heroMap) && "race-hero-scrim"
           )}
         >
           <div className="flex flex-wrap items-center justify-center gap-2">
@@ -507,13 +526,17 @@ export function RaceHero({
               {shareButton}
             </div>
             {notListedNote}
-            {showPhoto || night ? null : (
-              <RacePhotoComingSoon className="mt-1" />
-            )}
           </div>
         </div>
       </div>
-      {night ? (
+      {mapCredit ? (
+        <div
+          data-race-hero-credit=""
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 flex justify-end"
+        >
+          <RaceHeroMapCredit credit={mapCredit} />
+        </div>
+      ) : night ? (
         <div
           data-race-hero-credit=""
           className="absolute bottom-0 right-0 z-20"
@@ -535,13 +558,11 @@ export function RaceHero({
     </div>
   )
 
-  if (!heroArt) return standardHero
+  if (!caption) return hero
   return (
     <div className="w-full min-w-0">
-      {standardHero}
-      <p className="attribution px-4 pt-1 sm:px-0" data-race-hero-caption="">
-        {heroArt.caption}
-      </p>
+      {hero}
+      <RaceHeroCaption>{caption}</RaceHeroCaption>
     </div>
   )
 }

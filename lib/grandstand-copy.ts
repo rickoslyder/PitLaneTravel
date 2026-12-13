@@ -27,6 +27,9 @@ const PRICE_TIER_LABEL: Record<string, string> = {
 export const GRANDSTAND_PRICE_LEGEND =
   "Budget, Mid-range and Premium compare grandstands at the same circuit. They are relative bands, not ticket prices."
 
+export const GRANDSTAND_VIEW_LEGEND =
+  "View is a score out of 5 for the view from that stand."
+
 /** Heading over the single column of stand sections. */
 export const GRANDSTAND_SECTIONS_HEADING = "Stand by stand"
 
@@ -39,7 +42,7 @@ export const GRANDSTAND_SECTIONS_HEADING = "Stand by stand"
 export const GRANDSTAND_CARD_BEST_FOR_LABEL = "Highlight"
 
 /** How the comparison table should be read. No check date: none is stored. */
-export const GRANDSTAND_METHOD_NOTE = `${GRANDSTAND_PRICE_LEGEND} View is a score out of 5 for the view from that stand.`
+export const GRANDSTAND_METHOD_NOTE = `${GRANDSTAND_PRICE_LEGEND} ${GRANDSTAND_VIEW_LEGEND}`
 
 function sentenceRemainder(remainder: string): string {
   const [first = "", ...rest] = remainder.split(" ")

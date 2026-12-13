@@ -298,6 +298,7 @@ describe("2027 planning guides", () => {
     for (const file of files) {
       const source = readFileSync(file, "utf8")
       expect(source, file).not.toMatch(/\(video coming\)/i)
+      expect(source, file).not.toMatch(/video for this guide is coming/i)
       expect(source, file).not.toMatch(/will sit here/i)
       expect(source, file).not.toMatch(/no player on (this |the )?page/i)
       expect(source, file).not.toMatch(/nothing to play yet/i)

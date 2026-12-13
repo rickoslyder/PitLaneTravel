@@ -1,5 +1,6 @@
 import Link from "next/link"
-import { BedDouble, Plane, TriangleAlert } from "lucide-react"
+import { BedDouble, MapPin, Plane, TriangleAlert } from "lucide-react"
+import { LocatorMap } from "@/components/circuits/locator-thumb"
 import { FactCard, TravelCard } from "@/components/circuits/travel-cards"
 import type {
   IndyCarListItem,
@@ -8,17 +9,34 @@ import type {
 import type { CircuitType } from "@/data/indycar-circuit-types"
 import { INDYCAR_VENUE_MAPS } from "@/data/indycar-venue-maps"
 import { INDYCAR_VENUE_PHOTOS } from "@/data/indycar-venue-photos"
+import { projectOnMap, WORLD_MAP } from "@/lib/travel-hub-maps"
 import { IndyCarParagraphs } from "./indycar-blocks"
 import { indyCarRoadDistance, indyCarSectionHref } from "./indycar-format"
 import { IndyCarIconMark } from "./indycar-icon"
 import { IndyCarGettingThereMap, IndyCarMapCredit } from "./indycar-map"
 import { IndyCarPhotoFigure } from "./indycar-photo"
 import { SourceLink } from "./indycar-section"
-import { IndyCarMapSlot, IndyCarPhotoSlot } from "./indycar-states"
 import { indyCarPlainText } from "./indycar-text"
+import { IndyCarVenueArt } from "./indycar-venue-art"
 
 export const STREET_CIRCUIT_NOTE =
   "This is a street circuit: the race runs on public roads, which close to traffic for it. Check the organiser's road closures before you travel."
+
+export type IndyCarCoordinates = {
+  latitude?: number | null
+  longitude?: number | null
+}
+
+/** Coordinates the location map can pin. A missing pair is stored as 0, 0. */
+function pinnable(point: IndyCarCoordinates | null | undefined) {
+  const { latitude, longitude } = point ?? {}
+  if (latitude == null || longitude == null) return null
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) return null
+  if (latitude === 0 && longitude === 0) return null
+  return projectOnMap(WORLD_MAP, longitude, latitude)
+    ? { latitude, longitude }
+    : null
+}
 
 function cardItem(item: IndyCarListItem) {
   if (typeof item === "string") return { text: item }
@@ -30,19 +48,23 @@ function cardItem(item: IndyCarListItem) {
 }
 
 /**
- * Getting there: our map and its key, airports, where to base yourself, one
- * card per way of travelling, and a photo or the space held for one.
+ * Getting there: our map and its key, or a location map with the places to
+ * know; airports, where to base yourself, one card per way of travelling, and
+ * a photo.
  */
 export function IndyCarGettingThere({
   venue,
-  circuitType
+  circuitType,
+  coordinates = null
 }: {
   venue: IndyCarVenue
   circuitType: CircuitType | null
+  coordinates?: IndyCarCoordinates | null
 }) {
   const template = venue.template
   const maps = INDYCAR_VENUE_MAPS[venue.slug]
   const photo = INDYCAR_VENUE_PHOTOS[venue.slug]?.["getting-there"]
+  const point = pinnable(coordinates)
   const airports = template?.airports ?? []
   const stays = template?.stayAreas ?? []
   const farthest = Math.max(1, ...stays.map(area => area.distanceKm ?? 0))
@@ -62,22 +84,39 @@ export function IndyCarGettingThere({
         <figure className="bg-card min-w-0 self-start overflow-hidden rounded-lg border">
           {maps ? (
             <IndyCarGettingThereMap slug={venue.slug} map={maps.gettingThere} />
+          ) : point ? (
+            <LocatorMap
+              name={venue.name}
+              latitude={point.latitude}
+              longitude={point.longitude}
+            />
           ) : (
             <div className="p-3">
-              <IndyCarMapSlot size="gettingThere" />
+              <IndyCarVenueArt venue={venue} />
             </div>
           )}
           <figcaption className="space-y-3 p-4">
             {template && template.mapKey.length > 0 ? (
-              <ol aria-label="Map key" className="space-y-3">
+              // The numbers match pins on our own drawing, so only it has them.
+              <ol
+                aria-label={maps ? "Map key" : "Places to know"}
+                className="space-y-3"
+              >
                 {template.mapKey.map((pin, index) => (
                   <li key={pin.title} className="flex gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="bg-brand text-brand-foreground inline-flex size-6 shrink-0 items-center justify-center rounded-full text-sm font-bold"
-                    >
-                      {index + 1}
-                    </span>
+                    {maps ? (
+                      <span
+                        aria-hidden="true"
+                        className="bg-brand text-brand-foreground inline-flex size-6 shrink-0 items-center justify-center rounded-full text-sm font-bold"
+                      >
+                        {index + 1}
+                      </span>
+                    ) : (
+                      <MapPin
+                        aria-hidden="true"
+                        className="text-brand-text mt-1 size-4 shrink-0"
+                      />
+                    )}
                     <div className="min-w-0 break-words">
                       <p className="font-semibold">{pin.title}</p>
                       <p className="text-muted-foreground text-sm">
@@ -168,7 +207,7 @@ export function IndyCarGettingThere({
         {photo ? (
           <IndyCarPhotoFigure photo={photo} />
         ) : (
-          <IndyCarPhotoSlot className="self-start" />
+          <IndyCarVenueArt venue={venue} shape="photo" className="self-start" />
         )}
         {template && template.travelNotes.length > 0 ? (
           <IndyCarParagraphs paragraphs={template.travelNotes} />
