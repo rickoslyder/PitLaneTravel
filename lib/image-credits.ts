@@ -51,6 +51,7 @@ const CIRCUIT_NAMES = [
   "Autodromo Nazionale Monza",
   "Bahrain International Circuit",
   "Baku City Circuit",
+  "Chang International Circuit",
   "Circuit de Barcelona-Catalunya",
   "Circuit de la Sarthe",
   "Circuit de Monaco",
@@ -129,6 +130,19 @@ function pexelsSource(url: string): { sourceName?: "Pexels" } {
     : {}
 }
 
+/** Names the photo site for a circuit photograph that is not on Commons. */
+function circuitPhotoSource(url: string): { sourceName?: "Pexels" | "Flickr" } {
+  const host = (() => {
+    try {
+      return new URL(url).hostname.toLowerCase()
+    } catch {
+      return ""
+    }
+  })()
+  if (host.endsWith("flickr.com")) return { sourceName: "Flickr" }
+  return pexelsSource(url)
+}
+
 type ListedPhoto = Omit<ImageCreditPhoto, "usedOn"> & {
   usedOn: ImageCreditUse[]
 }
@@ -187,7 +201,7 @@ function listPhotographs(): ImageCreditPhoto[] {
       licence: photo.licence,
       licenceUrl: photo.licenceUrl,
       commonsUrl: photo.sourcePageUrl,
-      ...pexelsSource(photo.sourcePageUrl),
+      ...circuitPhotoSource(photo.sourcePageUrl),
       usedOn: uses
     })
   }
