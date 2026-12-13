@@ -49,8 +49,8 @@ function standSlug(circuitName: string, stand: SeedStand): string {
 }
 
 /**
- * Seed stands for a circuit, mapped onto `SelectGrandstand`. Unset fields stay
- * null so the card renders an em dash instead of a guessed score or price.
+ * Seed stands for a circuit, mapped onto `SelectGrandstand`. Seeded attributes
+ * pass through while unset fields stay null instead of guessing.
  */
 export function seedGrandstandsForCircuit(
   circuit: SelectCircuit
@@ -66,17 +66,17 @@ export function seedGrandstandsForCircuit(
       name: stand.name,
       slug,
       description: stand.description ?? null,
-      viewRating: null,
+      viewRating: stand.viewRating ?? null,
       covered: stand.covered ?? false,
       hasBigScreen: stand.hasBigScreen ?? false,
-      priceTier: null,
+      priceTier: stand.priceTier ?? null,
       typicalPrice: null,
       priceCurrency: null,
       bestFor: stand.bestFor ?? null,
       pros: stand.pros ?? null,
       cons: stand.cons ?? null,
       viewsOf: stand.viewsOf ?? null,
-      sunExposure: null,
+      sunExposure: stand.sunExposure ?? null,
       imageUrl: stand.imageUrl ?? null,
       createdAt: SEED_STAND_DATE,
       updatedAt: SEED_STAND_DATE

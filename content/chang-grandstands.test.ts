@@ -10,9 +10,9 @@ import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
 describe("Chang grandstand access note", () => {
   it("renders the official length with miles in words", () => {
     const note = changGrandstandAccessNote()
-    expect(note).toContain("4.55 km (about 3 miles)")
+    expect(note).toContain("4.554 km (about 2.8 miles)")
     expect(note).toContain("miles")
-    expect(note).not.toMatch(/\(about \d+ mi\)/)
+    expect(note).not.toMatch(/\(about [\d.]+ mi\)/)
   })
 
   it("keeps the child height in centimetres, not a distance", () => {

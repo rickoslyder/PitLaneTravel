@@ -3395,8 +3395,10 @@
       {
         "name": "Main Grandstand",
         "slug": "main-grandstand",
+        "viewRating": 5,
         "covered": true,
         "hasBigScreen": true,
+        "priceTier": "premium",
         "bestFor": "The start, the grid and the podium",
         "viewsOf": [
           "Start/finish line",
@@ -3418,8 +3420,10 @@
       {
         "name": "Side Grandstands",
         "slug": "side-grandstands",
+        "viewRating": 4,
         "covered": true,
         "hasBigScreen": true,
+        "priceTier": "budget",
         "bestFor": "Cornering along the first straight and Turn 3",
         "viewsOf": [
           "The straight between Turn 1 and Turn 2",
@@ -3439,8 +3443,10 @@
       {
         "name": "Yamaha Grandstand",
         "slug": "yamaha-grandstand",
+        "viewRating": 4,
         "covered": true,
         "hasBigScreen": true,
+        "priceTier": "budget",
         "bestFor": "The technical section between Turn 9 and Turn 10",
         "viewsOf": [
           "Turn 9",
@@ -3458,8 +3464,10 @@
       {
         "name": "Chantra Grandstand",
         "slug": "chantra-grandstand",
+        "viewRating": 4,
         "covered": true,
         "hasBigScreen": true,
+        "priceTier": "mid",
         "bestFor": "The straight into the final corner",
         "viewsOf": [
           "The straight into the final corner"
@@ -3476,8 +3484,10 @@
       {
         "name": "Marquez Grandstand",
         "slug": "marquez-grandstand",
+        "viewRating": 4,
         "covered": true,
         "hasBigScreen": true,
+        "priceTier": "mid",
         "bestFor": "Braking into Turn 12",
         "viewsOf": [
           "Turn 11",
@@ -3495,8 +3505,10 @@
       {
         "name": "Quartararo Grandstand",
         "slug": "quartararo-grandstand",
+        "viewRating": 4,
         "covered": true,
         "hasBigScreen": true,
+        "priceTier": "mid",
         "bestFor": "The final corner and the main straight into Turn 1",
         "viewsOf": [
           "The final corner",

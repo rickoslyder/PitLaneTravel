@@ -61,15 +61,41 @@ describe("Chang seed stands", () => {
     ])
   })
 
-  it("leaves view, price and sun unset and covers every stand", () => {
-    for (const stand of seedGrandstandsForCircuit(CHANG_CIRCUIT)) {
-      expect(stand.viewRating).toBeNull()
-      expect(stand.priceTier).toBeNull()
+  it("passes through sourced view ratings and price tiers while keeping unset fields null", () => {
+    const stands = seedGrandstandsForCircuit(CHANG_CIRCUIT)
+    expect(
+      stands.map(stand => ({
+        slug: stand.slug,
+        viewRating: stand.viewRating,
+        priceTier: stand.priceTier
+      }))
+    ).toEqual([
+      { slug: "main-grandstand", viewRating: 5, priceTier: "premium" },
+      { slug: "side-grandstands", viewRating: 4, priceTier: "budget" },
+      { slug: "yamaha-grandstand", viewRating: 4, priceTier: "budget" },
+      { slug: "chantra-grandstand", viewRating: 4, priceTier: "mid" },
+      { slug: "marquez-grandstand", viewRating: 4, priceTier: "mid" },
+      { slug: "quartararo-grandstand", viewRating: 4, priceTier: "mid" }
+    ])
+    for (const stand of stands) {
       expect(stand.typicalPrice).toBeNull()
+      expect(stand.priceCurrency).toBeNull()
       expect(stand.sunExposure).toBeNull()
       expect(stand.covered).toBe(true)
       expect(stand.hasBigScreen).toBe(true)
     }
+  })
+
+  it("passes through sunExposure when a seeded circuit defines it", () => {
+    const zandvoort = seedGrandstandsForCircuit({
+      ...CHANG_CIRCUIT,
+      id: "circuit-zandvoort",
+      name: "Circuit Zandvoort",
+      location: "Zandvoort",
+      country: "Netherlands"
+    })
+    expect(zandvoort.length).toBeGreaterThan(0)
+    expect(zandvoort.some(stand => stand.sunExposure !== null)).toBe(true)
   })
 
   it("gives only the Main Grandstand an image", () => {
