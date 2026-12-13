@@ -410,8 +410,8 @@ const DFW_SKYLINK_TERMINAL_D_2024 = {
   commonsUrl:
     "https://commons.wikimedia.org/wiki/File:American_Airlines_N917NN_and_Skylink_People_Mover_at_DFW.jpg",
   caption:
-    "An American Airlines Boeing 737 and the Skylink people mover at Dallas Fort Worth International Airport Terminal D (June 2024).",
-  alt: "An American Airlines Boeing 737 at Dallas Fort Worth International Airport Terminal D, with a two-car Skylink people mover on its elevated guideway behind it."
+    "An American Airlines Boeing 737 in AirCal heritage livery and the Skylink people mover at Dallas Fort Worth International Airport Terminal D (June 2024).",
+  alt: "An American Airlines Boeing 737 in AirCal heritage livery at Dallas Fort Worth International Airport Terminal D, with a two-car Skylink people mover on its elevated guideway behind it."
 }
 
 const DETROIT_PEOPLE_MOVER_2025 = {
