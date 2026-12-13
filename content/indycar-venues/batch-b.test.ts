@@ -331,7 +331,7 @@ describe("Indianapolis road course pointers", () => {
       row => row.label === "Airport, downtown and Speedway town distances"
     )
     expect(tile?.text).toEqual([
-      "See the ",
+      "Indianapolis International Airport (IND): about 21.6 km (13 miles). Downtown Indianapolis: about 8.6 km (5 miles). Town of Speedway: about 2.4 km (1.5 miles). See the ",
       { text: "Indianapolis Motor Speedway guide", url: guide }
     ])
     const footer = venue.racePage!.fansSay.footer
