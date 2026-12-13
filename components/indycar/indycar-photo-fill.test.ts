@@ -130,7 +130,7 @@ const CLEARED: ReadonlyArray<
   [
     "streets-of-arlington",
     "getting-there",
-    "/images/circuits/streets-of-arlington/dfw-airport-terminal-d-2011-hero-1800.webp"
+    "/images/circuits/streets-of-arlington/dfw-airport-skylink-terminal-d-2024-hero-1800.webp"
   ],
   [
     "streets-of-detroit",
@@ -180,7 +180,7 @@ const CLEARED: ReadonlyArray<
   [
     "streets-of-st-petersburg",
     "overview",
-    "/images/circuits/streets-of-st-petersburg/albert-whitted-airport-aerial-2008-hero-1800.webp"
+    "/images/circuits/streets-of-st-petersburg/st-petersburg-turn-10-marina-2012-hero-1800.webp"
   ],
   [
     "indianapolis-motor-speedway",
