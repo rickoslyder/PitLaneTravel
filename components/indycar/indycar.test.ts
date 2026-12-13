@@ -574,7 +574,8 @@ describe("the built guides on their pages", () => {
     expect(racePage).toContain("€145")
     expect(racePage).toContain("Friday, July 16")
     expect(racePage).toContain("The schedule is provisional.")
-    expect(racePage).not.toContain("Fan reports</span>")
+    expect(racePage).toContain("Fan reports</span>")
+    expect(racePage).not.toContain("No fan reports yet.")
     expect(racePage).not.toContain("data-indycar-where-to-watch")
     expect(circuitPage).toContain("4.657 km (2.9 miles)")
     expect(circuitPage).toContain(
@@ -664,9 +665,9 @@ describe("the batch C guides on their pages", () => {
       expect(html, slug).toContain('data-tile-state="pending"')
       expect(html, slug).toContain("data-indycar-art=")
       expect(visible, slug).toContain(line)
-      expect(visible, slug).toContain("No fan reports yet.")
+      expect(visible, slug).not.toContain("No fan reports yet.")
       expect(visible, slug).not.toContain("Not on PitLane Travel yet")
-      expect(html, slug).not.toContain("data-fan-report-block")
+      expect(html, slug).toContain("data-fan-report-block")
       expect(html, slug).not.toContain("/go/")
       // The cleared getting-there photograph fills its place.
       const travel = html.slice(

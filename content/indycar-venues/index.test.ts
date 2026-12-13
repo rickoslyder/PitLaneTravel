@@ -405,9 +405,9 @@ describe("Barcelona guide", () => {
     )
   })
 
-  it("has no fan reports yet and says so", () => {
-    expect(race.fansSay.cards).toEqual([])
-    expect(race.fansSay.footer).toBeUndefined()
+  it("shows its fan reports as cards, from F1 and MotoGP weekends", () => {
+    expect(race.fansSay.cards).toHaveLength(5)
+    expect(race.fansSay.footer).toContain("from F1 and MotoGP weekends")
     expect(circuit.fansSay ?? null).toBeNull()
   })
 })
@@ -445,9 +445,11 @@ describe("Batch C venue guides", () => {
       expect(template.tiles.map(tile => tile.label), slug).not.toContain(
         "Not listed yet"
       )
-      // Fan reports are still being collected: no card is shown.
-      expect(venue.racePage!.fansSay.cards, slug).toEqual([])
-      expect(venue.racePage!.fansSay.footer, slug).toBeUndefined()
+      // Fan reports are shown as cards, with a footer naming their sources.
+      expect(venue.racePage!.fansSay.cards.length, slug).toBeGreaterThan(0)
+      expect(venue.racePage!.fansSay.footer, slug).toContain(
+        "Based on reports from"
+      )
       expect(venue.circuitGuide!.fansSay ?? null, slug).toBeNull()
       expect(venue.racePage!.sources.items.length, slug).toBeGreaterThan(0)
       expect(venue.circuitGuide!.sources.items.length, slug).toBeGreaterThan(0)
@@ -562,7 +564,9 @@ describe("Batch C venue guides", () => {
         .filter(tile => tile.icon === "ticket")
         .map(tile => `${tile.label}: ${tile.value} ${tile.meta ?? ""}`)
     ).toEqual(["Tickets: Grandstand prices: Not listed yet "])
-    expect(race.fansSay.intro).toContain("still collecting fan reports")
+    expect(race.fansSay.intro).toContain(
+      "these tips are from fans at NASCAR weekends at Kansas"
+    )
     expect(priceRange(KANSAS.KANSAS_FANWALK_TEXT).low).toBe(15)
     expect(priceRange(KANSAS.KANSAS_PREMIUM_PARKING_TEXT).low).toBe(35)
   })
