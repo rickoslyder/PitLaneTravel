@@ -29,7 +29,7 @@ export type CircuitPhoto = {
   /** Available widths, smallest first. Height is for the same width. */
   sizes: readonly CircuitPhotoSize[]
   author: string
-  /** Wikimedia Commons or Pexels file page. */
+  /** Wikimedia Commons, Flickr or Pexels file page. */
   sourcePageUrl: string
   credit: string
   creditHtml: string
@@ -180,17 +180,19 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     circuitSlug: "autodromo-hermanos-rodriguez",
     slot: "photo-stand-foro-sol-norte-grandstand-15-brown-zone-zona-cafe-stadium-section",
     sizes: [
-      { width: 800, height: 533 },
-      { width: 1200, height: 800 }
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
     ],
-    author: "Rivera0997",
+    author: "ProtoplasmaKid",
     sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Foro_Sol_Norte_in_FormulaE_M2018.jpg",
-    credit: "Photo: Rivera0997, CC BY-SA 4.0, via Wikimedia Commons",
+      "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez_01.jpg",
+    credit:
+      "Photo: ProtoplasmaKid, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Foro_Sol_Norte_in_FormulaE_M2018.jpg" target="_blank" rel="noopener noreferrer">Rivera0997</a>, via <a href="https://commons.wikimedia.org/wiki/File:Foro_Sol_Norte_in_FormulaE_M2018.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez_01.jpg" target="_blank" rel="noopener noreferrer">ProtoplasmaKid</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY-SA 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    alt: "Aerial view of the Foro Sol stadium section at the Autódromo Hermanos Rodríguez, with the track running through it"
   },
   {
     circuitSlug: "autodromo-internacional-do-algarve",
@@ -290,6 +292,24 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/4.0"
   },
   {
+    circuitSlug: "autodromo-jose-carlos-pace",
+    slot: "photo-stand-grandstand-m-turn-1-senna-s-entry-opposite-the-pits",
+    sizes: [
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
+    ],
+    author: "Rivers085",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Interlagos_-big.jpg",
+    credit: "Photo: Rivers085, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Interlagos_-big.jpg" target="_blank" rel="noopener noreferrer">Rivers085</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Interlagos_-big.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    alt: "The view from Grandstand M at Interlagos across the main straight to the pit building",
+    creditPage: true
+  },
+  {
     circuitSlug: "autodromo-nazionale-monza",
     slot: "photo-getting-there",
     sizes: [
@@ -344,14 +364,16 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 800, height: 533 },
       { width: 1200, height: 800 }
     ],
-    author: "Dobroš",
+    author: "Anna Zvereva",
     sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Muharraq%CC%A0_18_Airport.jpg",
-    credit: "Photo: Dobroš, CC BY-SA 4.0, via Wikimedia Commons",
+      "https://commons.wikimedia.org/wiki/File:Gulf_Air_(Bahrain_Grand_Prix_2015_Livery),_A9C-AD,_Airbus_A320-214_(33760094128).jpg",
+    credit: "Photo: Anna Zvereva, CC BY-SA 2.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Muharraq%CC%A0_18_Airport.jpg" target="_blank" rel="noopener noreferrer">Dobroš</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Muharraq%CC%A0_18_Airport.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
-    licence: "CC BY-SA 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Gulf_Air_(Bahrain_Grand_Prix_2015_Livery),_A9C-AD,_Airbus_A320-214_(33760094128).jpg" target="_blank" rel="noopener noreferrer">Anna Zvereva</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Gulf_Air_(Bahrain_Grand_Prix_2015_Livery),_A9C-AD,_Airbus_A320-214_(33760094128).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    alt: "A Gulf Air Airbus A320 in Bahrain Grand Prix livery, in flight",
+    creditPage: true
   },
   {
     circuitSlug: "bahrain-international-circuit",
@@ -741,6 +763,44 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
   },
   {
+    circuitSlug: "circuit-de-spa-francorchamps",
+    slot: "photo-stand-gold-3-eau-rouge-raidillon",
+    sizes: [
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
+    ],
+    author: "United Autosports",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:2022_6_Hours_of_Spa-Francorchamps_-_Eau_Rouge_Corner_stands.jpg",
+    credit:
+      "Photo: United Autosports, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:2022_6_Hours_of_Spa-Francorchamps_-_Eau_Rouge_Corner_stands.jpg" target="_blank" rel="noopener noreferrer">United Autosports</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:2022_6_Hours_of_Spa-Francorchamps_-_Eau_Rouge_Corner_stands.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    alt: "The view from the stand at the top of Raidillon down into Eau Rouge and up the hill",
+    creditPage: true
+  },
+  {
+    circuitSlug: "circuit-de-spa-francorchamps",
+    slot: "photo-stand-gold-1-pit-straight",
+    sizes: [
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
+    ],
+    author: "ph-stop",
+    sourcePageUrl: "https://www.flickr.com/photos/ph-stop/2851043587",
+    credit: "Photo: ph-stop, CC BY-SA 2.0 (cropped), via Flickr",
+    creditHtml:
+      'Photo: <a href="https://www.flickr.com/photos/ph-stop/2851043587" target="_blank" rel="noopener noreferrer">ph-stop</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a> (cropped), via <a href="https://www.flickr.com/photos/ph-stop/2851043587" target="_blank" rel="noopener noreferrer">Flickr</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    alt: "The covered Gold 1 grandstand opposite the pit lane at Spa-Francorchamps, full of fans, with crowds on the Raidillon hillside behind",
+    caption:
+      "Gold 1 grandstand opposite the pit lane at Spa-Francorchamps (2008).",
+    creditPage: true
+  },
+  {
     circuitSlug: "circuit-gilles-villeneuve",
     slot: "photo-getting-there",
     sizes: [
@@ -837,6 +897,25 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:2019%E2%80%9320_FIA_World_Endurance_Championship_-_2020_Lone_Star_Le_Mans_-_Circuit_of_the_Americas.jpg" target="_blank" rel="noopener noreferrer">United Autosports</a>, via <a href="https://commons.wikimedia.org/wiki/File:2019%E2%80%9320_FIA_World_Endurance_Championship_-_2020_Lone_Star_Le_Mans_-_Circuit_of_the_Americas.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
     licence: "CC BY-SA 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    circuitSlug: "circuit-of-the-americas",
+    slot: "photo-stand-turn-15-grandstand",
+    sizes: [
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
+    ],
+    author: "Steve (mrlaugh)",
+    sourcePageUrl: "https://www.flickr.com/photos/mrlaugh/11243782573",
+    credit: "Photo: Steve (mrlaugh), CC BY-SA 2.0 (cropped), via Flickr",
+    creditHtml:
+      'Photo: <a href="https://www.flickr.com/photos/mrlaugh/11243782573" target="_blank" rel="noopener noreferrer">Steve (mrlaugh)</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a> (cropped), via <a href="https://www.flickr.com/photos/mrlaugh/11243782573" target="_blank" rel="noopener noreferrer">Flickr</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    alt: "The packed Turn 15 Grandstand below the COTA Observation Tower at Circuit of the Americas, seen from Turn 12",
+    caption:
+      "Turn 15 Grandstand at Circuit of the Americas, with the COTA Observation Tower behind it, photographed from Turn 12 during the 2013 United States Grand Prix.",
+    creditPage: true
   },
   {
     circuitSlug: "circuit-zandvoort",
