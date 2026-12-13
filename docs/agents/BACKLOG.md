@@ -2,9 +2,10 @@
 
 Prioritized work queue for autonomous T3 runs and lead-loop execution. Read [`AGENTS.md`](../../AGENTS.md) and [`docs/agents/DECISIONS.md`](./DECISIONS.md) before acting.
 
-- **Last synced with live GitHub PRs:** 2026-12-13 09:55 UTC (`main` at `0b3443fc`, 11 open PRs).
+- **Last synced with live GitHub PRs:** 2026-12-13 15:05 UTC (`main` at `0b3443fc`, 11 open PRs; a 12th, the BL-07 IndyCar photo PR, is being opened).
 - **Allowed statuses:** `todo` | `in-progress` (with branch or PR) | `blocked-on-Richard` (with exact question + options) | `done`.
-- **Preview access status:** Vercel Authentication was turned off on 2026-12-11 and previews are public. Note: Vercel's Ignored Build Step skipped the refreshed preview builds on PRs `#282` (`bd1aecd2`) and `#262` (`a3ae94e6`) (`Canceled by Ignored Build Step`), so neither can be preview-verified on its current head until a fresh preview builds. PR `#287` (pushed December 13) deployed normally.
+- **Preview access status:** Vercel Authentication was turned off on 2026-12-11 and previews are public. Note: Vercel's Ignored Build Step skipped the refreshed preview builds on PRs `#282` (`bd1aecd2`) and `#262` (`a3ae94e6`) (`Canceled by Ignored Build Step`), so neither can be preview-verified on its current head until a fresh preview builds. PRs `#287` and `#258` deployed normally on December 13.
+- **Rules gate:** `/workspace/state/bin/pitlane-rules-check --diff origin/main...HEAD --repo . --mode merge` should run on every PR before it is handed to Richard or merged. PR #258 PASS on `4ea268ee`.
 
 ## Priority queue overview
 
@@ -12,14 +13,15 @@ Prioritized work queue for autonomous T3 runs and lead-loop execution. Read [`AG
 |---|---|---|---|---|
 | 1 | `BL-01` | Guide redesign PR (#280 merged) + follow-up guide intro width PR (#282) | `done` (#280 merged); follow-up #282 `blocked-on-Richard` (design PR) | `7e42e5b8` |
 | 2 | `BL-02` | Preview-check & merge Richard-approved PRs (#276, #275, #255, #271) | `done` (all four merged) | `7e42e5b8` / `c0705784` |
-| 3 | `BL-03` | Land updated content PRs (#279, #269, #278, #277 merged; #258 remaining) | `in-progress` (#258 refresh running) | worker `lead-20261213-0922-pr258-refresh` |
+| 3 | `BL-03` | Land updated content PRs (#279, #269, #278, #277 merged; #258 refreshed) | #258 `blocked-on-Richard` (shared templates: owner merge) | `7e42e5b8` |
 | 4 | `BL-04` | Refresh actionable stale PRs (#262, #223) against `origin/main` | `done` (#262 preview deploy pending) | `7e42e5b8` / `4cf5f77c` |
-| 5 | `BL-05` | Owner merge/close decisions: close #261/#90; merge #282/#283/#232/#223/#88/#89; clear #262 preview skip | `blocked-on-Richard` | `7e42e5b8` |
+| 5 | `BL-05` | Owner merge/close decisions: close #261/#90; merge #258/#282/#283/#232/#223/#88/#89; clear #262 preview skip | `blocked-on-Richard` | `7e42e5b8` |
 | 6 | `BL-06` | Small polish PR: `"mi"` guard, `/image-credits` title suffix, home single `<h1>` | `in-progress` (PR #283 open, merge for Richard) | `7e42e5b8` |
-| 7 | `BL-07` | Fill remaining photo slots from free, usable-licence sources | `in-progress` (research running; slot list re-audited) | worker `lead-20261213-0938-bl07-research` |
+| 7 | `BL-07` | Fill remaining photo slots from free, usable-licence sources | `in-progress` (two-photo IndyCar PR being opened); Madring + Lusail `blocked-on-Richard` | worker `lead-20261213-1432-bl07-wiring` |
 | 8 | `BL-08` | Close remaining 2027 IndyCar venue build-out gaps | `todo` | unassigned |
 | 9 | `BL-09` | Verify `/guides/f1-which-day-to-go` and `/guides/f1-race-trip-cost-2027` on the new guide template | `done` (audited December 13, nothing thin) | `7e42e5b8` |
 | 10 | `BL-10` | Guide "Where next" lists as prose (PR #287) | `done` (merged by Richard) | `7e42e5b8` |
+| 11 | `BL-11` | `/image-credits` is a 73,000-pixel single column (design) | `todo` (design PR: leave merge for Richard) | unassigned |
 
 ---
 
@@ -46,39 +48,44 @@ Prioritized work queue for autonomous T3 runs and lead-loop execution. Read [`AG
 
 - **Goal:** Finish and land the five content/IndyCar PRs cleanly in order with CI green, photo verification, and 1440px/390px preview checks.
 - **Done criteria:** All eligible content PRs merged; any non-content diffs scoped or handed to Richard.
-- **Status:** `in-progress` — 4 of 5 merged on 2026-12-13; only PR #258 remains:
+- **Status:** 4 of 5 merged on 2026-12-13. [PR #258](https://github.com/rickoslyder/PitLaneTravel/pull/258) is refreshed, green and preview-verified, and now waits on Richard (`BL-05`) because it changes shared race-page and grandstand templates:
   - [PR #279](https://github.com/rickoslyder/PitLaneTravel/pull/279) — verified (`/workspace/state/review/pitlane-lead/2026-12-13/pr-279/`), **merged** (`2d18fd46`).
   - [PR #269](https://github.com/rickoslyder/PitLaneTravel/pull/269) — verified (`/workspace/state/review/pitlane-lead/2026-12-13/pr-269/`), **merged** (`d10c4939`).
-  - [PR #278](https://github.com/rickoslyder/PitLaneTravel/pull/278) — merged `origin/main` (keeping `#255`'s hero scrim), verified Sepang 2014 photo (`Box Repsol`, CC BY 2.0) + OSM hero maps, verified 1440px/390px previews (`/workspace/state/review/pitlane-lead/2026-12-13/pr-278/`), **merged** (`0cdb6b14`).
-  - [PR #277](https://github.com/rickoslyder/PitLaneTravel/pull/277) — reconciled two unpushed Dec 7 commits (`e0a10537`, `5bf401fb`) + merged `origin/main` (full-width guide template & month-first dates), verified 1440px/390px previews (`/workspace/state/review/pitlane-lead/2026-12-13/pr-277/`), **merged** (`11b1a1ed`).
-  - [PR #258](https://github.com/rickoslyder/PitLaneTravel/pull/258) (`cursor/licensed-track-maps-3e72` @ `bcc81fe9`, 16 behind `main`, `conflicting`) — **refresh in progress (09:22 UTC).** Worker `lead-20261213-0922-pr258-refresh` (model `zai-coding-plan/glm-5.4`, worktree `/home/box/.t3/worktrees/PitLaneTravel/t3-a7fbb240-f894563cc6c17311`, local branch `lead/pr-258-refresh`) is merging `origin/main` into the branch (30 conflicted files: IndyCar components/tests, five guide MDX files, `race-key-facts`, `image-credits`, `coming-soon`), keeping only the PR's unique track-map work (`scripts/build-track-maps.ts`, `data/track-map-facts.ts`, `components/races/track-map-facts.tsx`, `track-map-visual.tsx`, `kansas-speedway.svg`, `track-map.tsx` / `circuit-seating-map.tsx` additions; `main` already holds 62 track-map SVGs and `data/track-maps.ts`), restoring `app/api/flights/book/route.ts` to `main` (unrelated flights-API diff dropped), and fixing the unresolved Codex P2 finding on `scripts/build-track-maps.ts` (keep existing SVGs and catalogue entries when a fetch fails; non-zero exit). Notes go to `/workspace/state/review/pitlane-lead/2026-12-13/pr-258/refresh-notes.md`. **Next for the lead once the worker reports:** review the diff against `main`, wait for green CI and a Ready Vercel preview, capture 1440px/390px screenshots of a race page and a grandstand guide that show a track map, then merge under content merge rights.
-- **Owner thread:** worker `lead-20261213-0922-pr258-refresh` (lead: `7e42e5b8`).
+  - [PR #278](https://github.com/rickoslyder/PitLaneTravel/pull/278) — verified 1440px/390px previews (`/workspace/state/review/pitlane-lead/2026-12-13/pr-278/`), **merged** (`0cdb6b14`).
+  - [PR #277](https://github.com/rickoslyder/PitLaneTravel/pull/277) — verified 1440px/390px previews (`/workspace/state/review/pitlane-lead/2026-12-13/pr-277/`), **merged** (`11b1a1ed`).
+  - [PR #258](https://github.com/rickoslyder/PitLaneTravel/pull/258) (`cursor/licensed-track-maps-3e72` @ `4ea268ee`, 0 behind `main`, `mergeable`, CI green, rules gate PASS):
+    - Worker `lead-20261213-0922-pr258-refresh` merged `origin/main` (30 conflicted files, `main`'s side kept throughout), returned `app/api/flights/book/route.ts` to `main`, and fixed the Codex P2 finding on `scripts/build-track-maps.ts` (existing drawings and catalogue entries survive a failed fetch; non-zero exit). Notes: `/workspace/state/review/pitlane-lead/2026-12-13/pr-258/refresh-notes.md`.
+    - Lead review found and fixed three defects: Formula 1 race pages fell back to "We don't have a map of this layout yet" although licensed outlines exist (now `raceTrackMap` falls back to the licensed outline for Formula 1 when no stored diagram is passed); 38 `usedOn` links pointed at grandstand guides that are 404 in production (removed, the script no longer adds them for circuits outside the grandstand seeds, a test guards it); the new `/image-credits` track-map section was a 100,000-pixel column (now a three-column grid of about 7,900 pixels). Also removed the unused `TrackMapVisual` component.
+    - 1440px/390px previews checked on Monaco, Spanish GP, Sanya E-Prix, Markham and Kansas race pages (Information tab), the Bahrain grandstand guide, the Kansas circuit guide and `/image-credits`: `/workspace/state/review/pitlane-lead/2026-12-13/pr-258/`.
+    - Open question on the PR for Richard: circuit cards on the circuit explorer, the travel-hub circuit finder and the trip AI tab still pass the stored Formula 1 diagram URL for Formula 1 races.
+- **Owner thread:** `7e42e5b8`.
 
 ### `BL-04` — Refresh actionable stale PRs (#262, #223) against `origin/main`
 
 - **Goal:** Refresh PR #262 (keep `main`'s Lusail/IMS/Bahrain Main photos, retain verified unique additions, mark ready) and PR #223 (merge `origin/main` so CI & e2e run on current `app/layout.tsx`).
 - **Done criteria:** Both branches merged with `origin/main` (no force-push), CI green on new heads, `#262` marked ready for review, `#223` handed to `BL-05` for Richard's merge approval.
 - **Status:** `done` (refresh complete; `#262` preview deploy pending):
-  - [PR #223](https://github.com/rickoslyder/PitLaneTravel/pull/223) (`fix/races-hydration-418` @ `5e84784c`) — merged `origin/main`, CI (`quality`, `build`, `dependency-audit`, `e2e`, GitGuardian) and Vercel Ready all green. Preview checked on December 13 (`/workspace/state/review/pitlane-lead/2026-12-13/pr-223/`): `/races` at 1440px and 390px loads with one `h1`, no broken images, no overflow, no console or hydration errors on cold load, warm reload, and a client navigation from `/`. Handed to `BL-05` for Richard's merge.
-  - [PR #262](https://github.com/rickoslyder/PitLaneTravel/pull/262) (`fix/photo-rights-bahrain-ims-stands-lusail` @ `a3ae94e6`) — refreshed via worker `4cf5f77c`, 0 behind `main` at the time, `mergeable`, marked ready for review (`isDraft: false`), all 7 retained photos verified on Wikimedia Commons/Flickr + visually, CI (`quality`, `build`, `dependency-audit`, `e2e`, GitGuardian) and Codex review all green. **Preview blocker:** Vercel reported `Canceled by Ignored Build Step` on `a3ae94e6`, so a fresh Vercel preview build is needed before lead can capture 1440px/390px preview screenshots and merge.
+  - [PR #223](https://github.com/rickoslyder/PitLaneTravel/pull/223) (`fix/races-hydration-418` @ `5e84784c`) — merged `origin/main`, CI and Vercel Ready all green. Preview checked on December 13 (`/workspace/state/review/pitlane-lead/2026-12-13/pr-223/`): `/races` at 1440px and 390px loads with one `h1`, no broken images, no overflow, and no console or hydration errors on cold load, warm reload and a client navigation from `/`. The same check on production logged no hydration errors either, so the intermittent mismatch did not reproduce in these runs. Handed to `BL-05`.
+  - [PR #262](https://github.com/rickoslyder/PitLaneTravel/pull/262) (`fix/photo-rights-bahrain-ims-stands-lusail` @ `a3ae94e6`) — refreshed via worker `4cf5f77c`, `mergeable`, marked ready for review, all 7 retained photos verified on Wikimedia Commons/Flickr + visually, CI and Codex review all green. **Preview blocker:** Vercel reported `Canceled by Ignored Build Step` on `a3ae94e6`, so a fresh Vercel preview build is needed before lead can capture 1440px/390px preview screenshots and merge.
 - **Owner thread:** `7e42e5b8` / `4cf5f77c` (completed).
 
-### `BL-05` — Owner merge/close decisions (#282, #283, #262 preview, #261, #90, #232, #223, #88, #89)
+### `BL-05` — Owner merge/close decisions (#258, #282, #283, #262 preview, #261, #90, #232, #223, #88, #89)
 
 - **Goal:** Resolve open design/non-content PR merges and stale-PR close decisions that require Richard's explicit yes.
-- **Done criteria:** Richard decides close vs keep for `#261` and `#90`, approves/merges `#282`, `#283`, `#232`, `#223`, `#88`, `#89`, and clears Vercel preview build skipping on `#262` (or merges directly).
+- **Done criteria:** Richard decides close vs keep for `#261` and `#90`, approves/merges `#258`, `#282`, `#283`, `#232`, `#223`, `#88`, `#89`, and clears Vercel preview build skipping on `#262` (or merges directly).
 - **Status:** `blocked-on-Richard` — none closed. (#287 was merged by Richard on December 13 at 09:33 UTC after the lead's visual review pass.)
 - **Exact questions for Richard:**
-  1. **Design / home-hero PRs ready for owner merge:**
+  1. **PR #258 (licensed track maps, refreshed):** green, preview-verified at 1440px/390px, rules gate PASS. It changes the shared race-page Information tab (Track Map card on every race), grandstand guides (stored official graphics no longer shown) and `/image-credits`. **(A) Merge #258 as it stands**, **(B) Merge after also making the licensed outline win for Formula 1 on circuit cards, the travel-hub circuit finder and the trip AI tab (two-line change in `lib/race-track-map.ts` plus two tests)**, or **(C) Hold**.
+  2. **Design / home-hero PRs ready for owner merge:**
      - `#282` (`polish/guide-intro-width`, green CI, local before/after renders in `/workspace/state/review/guide-intro-width-20261213/`): **(A) Merge** / **(B) Request changes**
      - `#283` (`fix/polish-image-credits-title-home-h1`, `BL-06` polish PR touching home hero Suspense fallback): **(A) Merge once green** / **(B) Hold**
-  2. **PR #262 preview build (`Canceled by Ignored Build Step`):** CI and all 7 retained photos are green/verified at `a3ae94e6`, but Vercel skipped deploying the preview. **(A) Trigger/redeploy PR #262 in Vercel (or adjust Ignored Build Step) so lead can screenshot-check and merge**, or **(B) Merge #262 directly**.
-  3. **Stale PR close decisions (denylist requires owner yes):**
+  3. **PR #262 preview build (`Canceled by Ignored Build Step`):** CI and all 7 retained photos are green/verified at `a3ae94e6`, but Vercel skipped deploying the preview. **(A) Trigger/redeploy PR #262 in Vercel (or adjust Ignored Build Step) so lead can screenshot-check and merge**, or **(B) Merge #262 directly**.
+  4. **Stale PR close decisions (denylist requires owner yes):**
      - `#261` (`conflicting` in 59 files, 30 behind; mostly overtaken by `#236`/`#242`/`#195`/`#276`): **(A) Close #261** and re-cut unique fan-report attribution + "Know before you go" cleanly, or **(B) Keep open**.
      - `#90` (draft, 190 behind; RLS analysis superseded by `#91` / migration `0010`): **(A) Close #90**, or **(B) Keep open**.
-  4. **Clean non-content PRs — approve merge for each?**
+  5. **Clean non-content PRs — approve merge for each?**
      - `#223` (`/races` hydration fix, refreshed & green at `5e84784c`, preview checked): **(A) Merge** / **(B) Hold**
-     - `#232` (`/plan` hydration guard, clean, 51 behind, preview checked on December 13 — `/plan` at 1440px and 390px loads clean with no hydration errors): **(A) Merge** / **(B) Hold**
+     - `#232` (`/plan` hydration guard, clean, 51 behind, preview checked on December 13 at both widths with no hydration errors): **(A) Merge** / **(B) Hold**
      - `#88` (`docs: Gootickets access & park Muse`, clean, 190 behind): **(A) Merge** / **(B) Hold**
      - `#89` (`fix: Silverstone Becketts covered + big screen`, clean, 190 behind, 2-line change in `data/seeds/grandstands.json`; grandstand pages read DB rows first, so the live Silverstone Becketts row changes only after the grandstand seed script is re-run, which is ask-first): **(A) Merge** / **(B) Hold**
 
@@ -91,21 +98,23 @@ Prioritized work queue for autonomous T3 runs and lead-loop execution. Read [`AG
 
 ### `BL-07` — Fill remaining photo slots from free, usable-licence sources
 
-- **Goal:** Source, verify licences on source file pages, optimize, wire, and credit free-licensed venue photographs (zero reuse across races/circuits) for the slots still unfilled or still on stand-in photos. **Slot list re-audited against `main` on December 13:** no "coming soon" photo placeholder strings remain in `data/`, `content/`, `components/` or `app/`; what remains is interim imagery:
-  - **Madring:** hub `photo-hero` and `photo-overview`(-mobile) show IFEMA buildings (the complex the circuit runs around), not the circuit. Want the circuit itself — track, cars, grandstands, the banked Monumental corner — from the 2026 Spanish Grand Prix weekend, earlier events or construction. Spanish Grand Prix 2026/2027 race pages have no race-card photo of their own in `data/race-card-photos.ts`. Grandstand photos for Silver 6, Silver 7 and Silver 8.
-  - **Lusail:** the Formula 1 Qatar Grand Prix cards (2025, 2026, 2027) share `lusail-motogp.webp`, a 2015 MotoGP photo. Want Formula 1 cars at Lusail, plus a WEC race-card photo and a T3 stand photo.
-  - **Bahrain:** done — the Gulf Air A320 getting-there photo is staged in ready PR #262 (do not duplicate).
-  - **IndyCar stand-ins (lower priority, to re-audit in `data/indycar-venue-photos.ts`):** Streets of Arlington getting-there, St. Petersburg at higher resolution. Portland now has 2018 IndyCar testing photos, the 2009 entrance and the Delta Park MAX station.
-  - **Trip-cost guide imagery:** dropped. `/guides/f1-race-trip-cost-2027` already carries three credited circuit photo cards (Silverstone, Spa-Francorchamps, Red Bull Ring) and the guide template has no hero photo.
+- **Goal:** Source, verify licences on source file pages, optimize, wire, and credit free-licensed venue photographs (zero reuse across races/circuits) for the slots still unfilled or still on stand-in photos. Slot list re-audited against `main` on December 13: no "coming soon" photo placeholder strings remain in `data/`, `content/`, `components/` or `app/`.
+- **Research result (December 13, `/workspace/state/review/pitlane-lead/2026-12-13/bl-07-research/photo-candidates.md`):**
+  - **Madring (hub hero and overview, Formula 1 race cards, Silver 6/7/8 stand): no free-licensed photo of the circuit exists on Wikimedia Commons**, which was searched exhaustively (categories, full text, structured data on the venue QID, a 16-point geosearch across IFEMA to Valdebebas). Commons holds only logos, layout diagrams, one 856-pixel photo of a flag over the track and a politician at a launch event. Flickr's anonymous search, Openverse and the official site's accredited media area produced nothing usable; Unsplash, Pixabay and Pexels blocked automated access. The hub keeps the interim IFEMA building photos (both depict the complex the circuit runs around).
+  - **Lusail:** Commons holds no Formula 1 photograph of the circuit at all, so the Qatar Grand Prix cards keep the 2015 MotoGP stand-in. WEC: one CC0 garage shot of a BMW Hypercar at the 2025 Prologue, medium confidence, which does not show the circuit. T3 stand: nothing that can be tied to that stand.
+  - **IndyCar:** St. Petersburg overview has a high-confidence replacement (John O'Neill's 2012 Grand Prix panorama over Turn 10, CC BY-SA 3.0, 4555 pixels wide) and Arlington getting-there has one (Moki8's 2024 DFW Terminal D photo with the Skylink people mover, CC BY-SA 4.0). Portland's candidates are not real improvements over the current Delta Park MAX station photo.
+  - Bahrain is done (Gulf Air A320 in PR #262). Trip-cost guide imagery dropped: the guide already carries three credited circuit photo cards.
 - **Done criteria:** Every photo shows the actual venue, licence verified on its file page, zero reuse, credited in data registries and visible on `/image-credits`; CI green; 1440px/390px preview screenshots verified; lead confirms venue + licence before merge.
-- **Status:** `in-progress` — research-only worker `lead-20261213-0938-bl07-research` (model `zai-coding-plan/glm-5.4`, started 09:38 UTC) is finding and verifying candidates for Madring and Lusail, then the IndyCar stand-ins. Output: `/workspace/state/review/pitlane-lead/2026-12-13/bl-07-research/photo-candidates.md` plus image previews. **Next:** a wiring worker turns the verified shortlist into a PR (branch off `origin/main`, registries, optimized files, credits), then lead verifies each image and preview.
-- **Owner thread:** worker `lead-20261213-0938-bl07-research` (lead: `7e42e5b8`).
+- **Status:** `in-progress` + `blocked-on-Richard`:
+  - **In progress:** worker `lead-20261213-1432-bl07-wiring` (model `zai-coding-plan/glm-5.4`, started 14:32 UTC) is opening a two-photo PR on branch `lead/bl-07-indycar-photos`: St. Petersburg `overview` and Arlington `getting-there` in `data/indycar-venue-photos.ts`. The lead has confirmed both licences on the Commons file pages through the Commons API. **Next for the lead when the worker reports:** confirm the crop and credits, wait for green CI and a Ready preview, capture 1440px/390px screenshots of the two venue pages, then merge under IndyCar merge rights.
+  - **Blocked-on-Richard (Madring and Lusail Formula 1):** the free sources are exhausted. **(A) Approve outreach to the Madring press office and to photographers at the 2026 Spanish Grand Prix, and to Formula 1 or Lusail photographers, for photos under CC BY or CC BY-SA**, **(B) Approve using official press-kit photos under a written permission (credit only)**, or **(C) Keep the interim stand-ins and re-check Commons after the 2027 races**. Emailing rights-holders is the last resort under `AGENTS.md` and needs Richard's explicit yes; nobody has been contacted.
+- **Owner thread:** worker `lead-20261213-1432-bl07-wiring` (lead: `7e42e5b8`).
 
 ### `BL-08` — Close remaining 2027 IndyCar venue build-out gaps
 
 - **Goal:** Ensure every 2027 IndyCar venue has a complete, visually designed guide covering race page, circuit guide, getting there, where to stay, tickets, imagery, and maps.
-- **Done criteria:** All 17 2027 IndyCar venues (18 rounds with Milwaukee doubleheader) audited page-by-page; any thin/placeholder sections, missing weekend metadata (e.g. Markham dates, Portland weekend entry in `data/indycar-2027-weekends.ts`), or missing custom getting-there/zone maps beyond IMS and Barcelona-Catalunya filled; CI green; 1440px/390px preview screenshots checked; merged under IndyCar merge rights.
-- **Status:** `todo` (`#279` and `#278` landed early polish and map/card fallbacks; custom getting-there/zone maps in `data/indycar-venue-maps.ts` still cover only IMS and Barcelona-Catalunya).
+- **Done criteria:** All 17 2027 IndyCar venues (18 rounds with Milwaukee doubleheader) audited page-by-page; any thin/placeholder sections or missing custom getting-there/zone maps filled; CI green; 1440px/390px preview screenshots checked; merged under IndyCar merge rights.
+- **Status:** `todo`. Checked December 13: `data/indycar-2027-weekends.ts` already has entries for Markham and Portland, so the earlier "missing weekend metadata" note is closed. Custom venue maps in `data/indycar-venue-maps.ts` still cover only IMS and Barcelona-Catalunya. After PR #258 lands, four IndyCar layouts without a licensed track drawing (Arlington, Long Beach, Markham, Washington DC) show a facts card in the race-page Track Map slot instead of a drawing; these belong in this audit. Not yet audited page by page.
 - **Owner thread:** unassigned
 
 ### `BL-09` — Rebuild `/guides/f1-which-day-to-go` and `/guides/f1-race-trip-cost-2027` on the new guide template
@@ -121,9 +130,16 @@ Prioritized work queue for autonomous T3 runs and lead-loop execution. Read [`AG
 - **Done criteria:** CI green; 1440px/390px visual review of all ten guides that use the list; owner merges (design PR).
 - **Status:** `done` — [PR #287](https://github.com/rickoslyder/PitLaneTravel/pull/287) (`fix/guide-link-list-prose` @ `ab40956c`): CI green; lead visual review at 1440px and 390px on all ten guides found no blocking issue (0 links outside their list item, 0 overlaps, one `h1`, no broken images, no console errors). Evidence `/workspace/state/review/pitlane-lead/2026-12-13/pr-287/`. **Merged by Richard** (`0b3443fc`, 09:33 UTC). One non-blocking nit was left on the PR: the F1 hospitality guide's last Where next item has no closing full stop.
 
+### `BL-11` — `/image-credits` is a 73,000-pixel single column
+
+- **Goal:** Give the photograph credits on `/image-credits` a real layout (responsive grid of small cards, or grouped by circuit or series) instead of one 624-pixel column.
+- **Done criteria:** 1440px and 390px design that keeps every credit and source link; CI green; preview verified; owner merges (design PR).
+- **Status:** `todo` (surfaced December 13 while verifying PR #258). On production at 1440px the page is 73,651 pixels tall: 156 credit entries in a single column 71,586 pixels tall. PR #258 adds its track-map grid in the same narrow column (three columns of about 190 pixels), which works but is cramped until this item lands.
+- **Owner thread:** unassigned
+
 ---
 
-## Live open PR snapshot (2026-12-13 09:55 UTC)
+## Live open PR snapshot (2026-12-13 15:05 UTC)
 
 All 11 open PRs in `rickoslyder/PitLaneTravel` checked against GitHub on 2026-12-13 (`main` @ `0b3443fc`):
 
@@ -133,7 +149,7 @@ All 11 open PRs in `rickoslyder/PitLaneTravel` checked against GitHub on 2026-12
 | [#283](https://github.com/rickoslyder/PitLaneTravel/pull/283) | `fix/polish-image-credits-title-home-h1` | open | 6 | `mergeable` | passing | `BL-06` / `BL-05` |
 | [#282](https://github.com/rickoslyder/PitLaneTravel/pull/282) | `polish/guide-intro-width` | open | 12 | `mergeable` | passing (Vercel skipped) | `BL-01` / `BL-05` |
 | [#262](https://github.com/rickoslyder/PitLaneTravel/pull/262) | `fix/photo-rights-bahrain-ims-stands-lusail` | open | 6 | `mergeable` | passing (Vercel skipped) | `BL-04` / `BL-05` |
-| [#258](https://github.com/rickoslyder/PitLaneTravel/pull/258) | `cursor/licensed-track-maps-3e72` | open | 16 | `conflicting` (refresh running) | passing (stale head) | `BL-03` |
+| [#258](https://github.com/rickoslyder/PitLaneTravel/pull/258) | `cursor/licensed-track-maps-3e72` | open | 0 | `mergeable`, state `CLEAN` | passing | `BL-03` / `BL-05` |
 | [#223](https://github.com/rickoslyder/PitLaneTravel/pull/223) | `fix/races-hydration-418` | open | 10 | `mergeable` | passing | `BL-04` / `BL-05` |
 | [#261](https://github.com/rickoslyder/PitLaneTravel/pull/261) | `fix/brand-copy-pass` | open | 30 | `conflicting` | passing (stale head) | `BL-05` |
 | [#232](https://github.com/rickoslyder/PitLaneTravel/pull/232) | `fix/account-tool-links-hydration` | open | 51 | `mergeable` | passing | `BL-05` |
@@ -147,3 +163,5 @@ All 11 open PRs in `rickoslyder/PitLaneTravel` checked against GitHub on 2026-12
 - **Vercel Ignored Build Step (observed 2026-12-13):** Vercel reported `Canceled by Ignored Build Step` on PR `#282` (`bd1aecd2`) and refreshed PR `#262` (`a3ae94e6`), preventing fresh preview URLs from updating. Flagged in `BL-05`.
 - **Shared checkouts carry unstaged deletions (observed 2026-12-13):** `/workspace/t3/PitLaneTravel` (on `main`) and `/workspace/t3/worktrees/feat-licensed-track-maps` both show six deleted-in-working-tree files (`app/admin/coverage/page.tsx`, `app/admin/coverage/_components/coverage-table.tsx`, `components/coverage/coverage-badge.tsx` + test, `components/coverage/freshness-note.tsx`, `components/coverage/public-coverage-wiring.test.ts`). Left untouched (never discard uncommitted edits in a shared checkout). Richard: **(A) these deletions are intended and should be committed as their own PR**, or **(B) they are leftovers and you will restore them**.
 - **Local branch `feat/newsletter-p1-schema`:** exists locally at `11b1a1ed` with no commits and no PR; its worker thread failed on December 13 at 07:31 UTC. Schema and migration work is a Richard-only merge; not picked up by the lead loop.
+- **Machine memory:** this box has 16 GB with about 3 to 7 GB free. One `tsc` or `next build` at a time; workers were told to check `free -m` before heavy commands and to skip local `next build`. `npx vitest run --maxWorkers=2` needs `--minWorkers=1` on this repo's vitest 2.1.9.
+- **Long stalls:** two tool calls in the 09:22 UTC run each returned about two hours late (10:21 to 12:31 and 12:31 to 14:27 UTC). No repository state changed during them. Check `date -u` against `curl -sI https://api.github.com` before trusting relative timings.
