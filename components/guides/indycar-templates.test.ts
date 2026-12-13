@@ -4,7 +4,7 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import GuidePage from "@/app/(marketing)/guides/[slug]/page"
-import { MapSlot, PhotoSlot } from "@/components/guides/indycar-shared"
+import { PhotoSlot } from "@/components/guides/indycar-shared"
 import { StatusChip } from "@/components/guides/indycar-status"
 import {
   IndycarTrackerTable,
@@ -326,7 +326,7 @@ describe("IndyCar template structure", () => {
       expect(html).toContain(`href="#${id}"`)
     }
     expect(html).toContain("icg-hero-photo")
-    expect(html).not.toContain('data-placeholder="hero"')
+    expect(html).not.toContain("data-hero-tile")
     expect(html).toContain('aria-label="Largest cooler allowed: 46 × 38')
     expect(html).toContain("Re-entry rule: not on PitLane Travel yet")
     expect(html).toContain("Bag size limit: not on PitLane Travel yet")
@@ -374,18 +374,15 @@ describe("IndyCar template structure", () => {
     }
   })
 
-  it("keeps a same-size placeholder when a photo or map is missing", () => {
+  it("draws the venue at the same size when a photo is missing", () => {
     const photo = renderToStaticMarkup(
       createElement(PhotoSlot, { photo: null, ratio: "16 / 9" })
     )
-    expect(photo).toContain('data-placeholder="photo"')
-    expect(photo).toContain("aspect-ratio:16 / 9")
-    expect(photo).toContain("Photo coming soon")
-    const map = renderToStaticMarkup(
-      createElement(MapSlot, { ratio: IMS_MAP_WIDE.ratio })
-    )
-    expect(map).toContain("aspect-ratio:1200 / 700")
-    expect(map).toContain("Getting-there map being drawn")
+    expect(photo).toContain('data-indycar-art="outline"')
+    expect(photo).toContain("aspect-video")
+    expect(photo).toContain("indianapolis-motor-speedway.svg")
+    expect(photo).toContain("OpenStreetMap contributors")
+    expect(photo).not.toMatch(/coming soon|permission to publish/i)
   })
 })
 

@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, type ReactNode } from "react"
 import { Check, Hourglass } from "lucide-react"
 import { StatusChip } from "@/components/races/ticket-status-chip"
 import type {
@@ -13,7 +13,6 @@ import type { InlineMap } from "@/data/indycar-venue-maps"
 import { cn } from "@/lib/utils"
 import { indyCarBlankPrice, indyCarPrice } from "./indycar-format"
 import { IndyCarInlineMap, IndyCarMapCredit } from "./indycar-map"
-import { IndyCarMapSlot } from "./indycar-states"
 import "@/styles/indycar-venue.css"
 
 /** "7 stands · from US$123", or "2 stands · all sold out". */
@@ -165,6 +164,7 @@ export function IndyCarSeatingPicker({
   slug,
   seating,
   maps,
+  art,
   currency,
   tableTitle,
   checkedOn
@@ -172,6 +172,8 @@ export function IndyCarSeatingPicker({
   slug: string
   seating: IndyCarSeating
   maps: { desktop: InlineMap; mobile: InlineMap } | null
+  /** Shown where the venue has no zone map. */
+  art: ReactNode
   currency: IndyCarCurrency
   tableTitle: string
   checkedOn: string | null
@@ -205,7 +207,7 @@ export function IndyCarSeatingPicker({
               </figcaption>
             </>
           ) : (
-            <IndyCarMapSlot size="outline" />
+            art
           )}
         </figure>
         <div className="min-w-0 space-y-3">
@@ -213,7 +215,9 @@ export function IndyCarSeatingPicker({
             <strong>{byZone ? "Pick a zone" : "Pick a view"}</strong>{" "}
             {byZone
               ? "to filter the stands. Tap again to show all."
-              : "to highlight it on the map. Tap again to clear."}
+              : maps
+                ? "to highlight it on the map. Tap again to clear."
+                : "to mark your choice. Tap again to clear."}
           </p>
           <div
             role="group"

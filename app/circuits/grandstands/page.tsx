@@ -4,9 +4,11 @@ import Link from "next/link"
 import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { circuitsCrumb, homeCrumb } from "@/lib/breadcrumbs"
+import { getCircuitsAction } from "@/actions/db/circuits-actions"
 import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { siteCopy } from "@/config/site-copy"
 import { grandstandComparedPhrase } from "@/lib/grandstand-copy"
+import { mergeSeedGrandstands } from "@/lib/grandstand-seed-fallback"
 import { getPackagesAvailability } from "@/lib/packages-availability"
 import { slugify } from "@/lib/series"
 
@@ -17,11 +19,14 @@ export const metadata: Metadata = {
 }
 
 export default async function GrandstandsPage() {
-  const [{ data: circuits }, availability] = await Promise.all([
-    getCircuitsWithGrandstandsAction(),
-    getPackagesAvailability()
-  ])
-  const hasContent = circuits && circuits.length > 0
+  const [{ data: dbCircuits }, { data: allCircuits }, availability] =
+    await Promise.all([
+      getCircuitsWithGrandstandsAction(),
+      getCircuitsAction(),
+      getPackagesAvailability()
+    ])
+  const circuits = mergeSeedGrandstands(dbCircuits ?? [], allCircuits ?? [])
+  const hasContent = circuits.length > 0
   const copy = siteCopy(availability.siteWide)
 
   return (
@@ -41,7 +46,7 @@ export default async function GrandstandsPage() {
 
       {hasContent ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {circuits!.map(circuit => (
+          {circuits.map(circuit => (
             <Link
               key={circuit.id}
               href={`/circuits/${slugify(circuit.name)}/grandstands`}

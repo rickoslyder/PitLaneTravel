@@ -357,19 +357,6 @@
   flex: none;
   color: var(--icg-warning);
 }
-.icg-slot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  width: 100%;
-  padding: 1rem;
-  border: 1px dashed var(--icg-copper-300);
-  border-radius: 0.5rem;
-  background: var(--icg-tint);
-  text-align: center;
-}
 
 /* Photos */
 .icg-photo {

@@ -320,8 +320,8 @@ describe("grandstand fan-note render", () => {
 
   it("keeps stand lines on the filtered cards and the comparison table in sync", () => {
     const stands = [
-      { ...stand("Landostand (Stowe)"), priceTier: "premium" },
-      { ...stand("Becketts"), priceTier: "mid" }
+      { ...stand("Landostand (Stowe)"), viewRating: 5, priceTier: "premium" },
+      { ...stand("Becketts"), viewRating: 4, priceTier: "mid" }
     ]
     const html = markup(
       createElement(GrandstandComparison, {

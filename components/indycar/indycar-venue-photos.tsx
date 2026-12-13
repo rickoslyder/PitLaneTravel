@@ -5,11 +5,12 @@ import {
 } from "@/data/indycar-venue-photos"
 import { hasItems } from "./indycar-format"
 import { IndyCarPhotoFigure } from "./indycar-photo"
-import { IndyCarPhotoSlot } from "./indycar-states"
+import { IndyCarVenueArt } from "./indycar-venue-art"
 
 /**
  * The IndyCar block's own photographs on a circuit page: the venue's hero and
- * its overview. A photograph that is not cleared yet keeps its place.
+ * its overview. Without a cleared photograph, the place shows the track
+ * outline or the series card.
  */
 export function IndyCarVenuePhotos({ venue }: { venue: IndyCarVenue }) {
   const cleared = INDYCAR_VENUE_PHOTOS[venue.slug]
@@ -30,7 +31,7 @@ export function IndyCarVenuePhotos({ venue }: { venue: IndyCarVenue }) {
             }
           />
         ) : (
-          <IndyCarPhotoSlot />
+          <IndyCarVenueArt venue={venue} shape="photo" />
         )}
       </li>
       <li data-indycar-place="overview" className="min-w-0">
@@ -40,7 +41,7 @@ export function IndyCarVenuePhotos({ venue }: { venue: IndyCarVenue }) {
             mobileSrc={INDYCAR_OVERVIEW_MOBILE_SRC[venue.slug]}
           />
         ) : (
-          <IndyCarPhotoSlot />
+          <IndyCarVenueArt venue={venue} shape="photo" />
         )}
       </li>
       {own?.map(photo => (

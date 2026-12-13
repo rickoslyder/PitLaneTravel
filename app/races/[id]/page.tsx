@@ -19,6 +19,7 @@ import { RaceDetailsPage } from "@/components/races/RaceDetailsPage"
 import { loadRacePageContent } from "@/lib/load-race-page-content"
 import { RaceHeroIsland } from "@/components/races/race-hero-island"
 import { raceNightHero } from "@/data/circuit-photos"
+import { raceHeroMap } from "@/data/race-hero-maps"
 import {
   indyCarHeroModel,
   indyCarKeyFactsDates
@@ -214,9 +215,12 @@ export default async function RacePage({
   ])
   const venueHero = indyCarHeroModel(raceRow)
   const heroImage = raceCardImage(raceRow)
-  // A venue hero, or a photo with its own crops, does not use the optimizer.
+  // A venue hero, a map illustration and a photograph with its own crops all
+  // serve their own files, so the optimiser URL would be a second download.
   const heroPreload =
-    venueHero || heroImage.hero ? null : raceHeroLcpHref(heroImage.src)
+    venueHero || raceHeroMap(raceRow.slug) || heroImage.hero
+      ? null
+      : raceHeroLcpHref(heroImage.src)
   const racePath = raceRow.slug
     ? `/races/${raceRow.slug}`
     : `/races/${resolvedParams.id}`
