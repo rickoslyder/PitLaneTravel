@@ -496,7 +496,9 @@ describe("Arlington guide", () => {
     ).toMatch(/^Temporary street circuit/)
     expect(
       circuit.atAGlance.rows.find(row => row.label === "Nearest airports")?.text
-    ).toBe("Not listed yet")
+    ).toBe(
+      "Dallas Fort Worth International Airport (DFW) and Dallas Love Field (DAL). Distances by road: Not listed yet."
+    )
   })
 
   it("lists the three ticket tiers by day in one table, before fees", () => {

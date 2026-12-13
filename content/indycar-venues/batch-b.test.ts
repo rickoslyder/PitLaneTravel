@@ -495,7 +495,11 @@ const TEMPLATE_EXPECTATIONS: Record<
     warnTiles: [],
     views: null,
     priceCards: 4,
-    coveredElsewhere: ["Parking:"]
+    coveredElsewhere: [
+      "Parking:",
+      "Indianapolis International Airport (IND):",
+      "Chicago O'Hare International Airport (ORD):"
+    ]
   },
   "streets-of-detroit": {
     currency: "USD",
@@ -757,7 +761,20 @@ describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
     ]
     for (const item of items) {
       const lead = typeof item === "string" || Array.isArray(item) ? null : item.lead
-      if (lead && expected.coveredElsewhere.includes(lead)) continue
+      if (lead && expected.coveredElsewhere.includes(lead)) {
+        const words = proseOf(item).toLowerCase()
+        const onAirportsCard = template.airports.some(
+          airport =>
+            words.includes(`(${airport.code.toLowerCase()})`) ||
+            words.includes(airport.name.toLowerCase())
+        )
+        const pointsToAnotherSection = /: see [a-z ]+\.$/.test(words)
+        expect(
+          onAirportsCard || pointsToAnotherSection,
+          `${lead} is left off the cards but not shown elsewhere`
+        ).toBe(true)
+        continue
+      }
       expect(cardItems, String(lead ?? item)).toContain(item)
     }
     for (const mode of template.travelModes) {
