@@ -183,7 +183,7 @@ const SERIES_GUIDES: Record<
     },
     {
       slug: "f1-2027-ticket-on-sale-dates",
-      title: "When Do 2027 F1 Tickets Go on Sale? Every Race, Date and Seller"
+      title: "When do 2027 F1 tickets go on sale? Every race, date and seller"
     }
   ],
   motogp: [
