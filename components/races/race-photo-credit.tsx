@@ -48,6 +48,39 @@ function CreditLinks({
       </>
     )
   }
+  if (credit.sourceName === "Flickr") {
+    return (
+      <>
+        Photo:{" "}
+        <a
+          href={credit.commonsUrl}
+          className={className}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {credit.author}
+        </a>
+        ,{" "}
+        <a
+          href={credit.licenceUrl}
+          className={className}
+          rel="license noopener noreferrer"
+          target="_blank"
+        >
+          {credit.licence}
+        </a>
+        , via{" "}
+        <a
+          href={credit.commonsUrl}
+          className={className}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          Flickr
+        </a>
+      </>
+    )
+  }
   if (credit.sourceName) {
     return (
       <>
@@ -116,6 +149,9 @@ function datedCredit(credit: RaceImageCredit): string {
 
 function creditSummary(credit: RaceImageCredit): string {
   if (credit.creditDate) return datedCredit(credit)
+  if (credit.sourceName === "Flickr") {
+    return `Photo: ${credit.author}, ${credit.licence}, via Flickr`
+  }
   return credit.sourceName
     ? `Photo: ${credit.author} / ${credit.sourceName}, ${credit.licence}`
     : `Photo: ${credit.author}, ${credit.licence}${creditNotesCrop(credit) ? " (cropped)" : ""}, via Wikimedia Commons`
@@ -124,6 +160,9 @@ function creditSummary(credit: RaceImageCredit): string {
 /** The short credit on the pill. */
 function creditLabel(credit: RaceImageCredit): string {
   if (credit.creditDate) return datedCredit(credit)
+  if (credit.sourceName === "Flickr") {
+    return `Photo: ${credit.author}, ${credit.licence}`
+  }
   return credit.sourceName
     ? `Photo: ${credit.author} / ${credit.sourceName}`
     : `Photo: ${credit.author}, ${credit.licence}`

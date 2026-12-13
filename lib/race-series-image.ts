@@ -73,7 +73,6 @@ export type RaceSeriesImageOverride = {
   /** What the photograph shows. Used instead of the card caption. */
   alt?: string
   credit?: RaceImageCredit
-  /** The race page hero's own files and caption. */
   hero?: RaceCardPhotoHero
 }
 

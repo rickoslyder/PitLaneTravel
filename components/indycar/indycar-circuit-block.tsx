@@ -16,6 +16,7 @@ import { IndyCarSection } from "./indycar-section"
 import { IndyCarSources } from "./indycar-sources"
 import { IndyCarVenuePhotos } from "./indycar-venue-photos"
 import { IndyCarVenuePicker } from "./indycar-venue-picker"
+import { IndyCarRelatedGuides } from "./indycar-related-guides"
 import { IndyCarVenueArt } from "./indycar-venue-art"
 import { INDYCAR_VENUE_PHOTOS } from "@/data/indycar-venue-photos"
 
@@ -102,6 +103,7 @@ export function IndyCarCircuitBlock({
         />
       ) : null}
       <IndyCarFaq items={guide.faq} labelPrefixId={headingId} />
+      <IndyCarRelatedGuides labelPrefixId={headingId} />
       <IndyCarSources sources={guide.sources} labelPrefixId={headingId} />
     </section>
   )

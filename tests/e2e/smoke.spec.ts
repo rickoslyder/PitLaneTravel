@@ -455,7 +455,8 @@ test.describe("production smoke", () => {
     expect(xml).toContain(
       `https://www.pitlanetravel.com/races/${E2E_RACE_COMPLETED_SLUG}`
     )
-    expect(xml).not.toContain(
+    // Cancelled race pages are still published and indexable, so they are listed.
+    expect(xml).toContain(
       `https://www.pitlanetravel.com/races/${E2E_RACE_CANCELLED_SLUG}`
     )
   })

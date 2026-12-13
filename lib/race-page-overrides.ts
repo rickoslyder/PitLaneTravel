@@ -45,13 +45,6 @@ export function raceAtAGlance(
   return slug ? (AT_A_GLANCE[slug] ?? null) : null
 }
 
-/** Pages that show the plain no-photo hero, without a line about a photo. */
-export function hidesPhotoPendingNote(
-  slug: string | null | undefined
-): boolean {
-  return slug === SPA_WEC_2027_SLUG
-}
-
 const PUBLIC_NAMES: Record<string, string> = {
   [BAHRAIN_IN_MALAYSIA_2026_SLUG]: "Bahrain Grand Prix in Malaysia 2026"
 }

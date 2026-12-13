@@ -9,6 +9,7 @@ import {
 } from "@/components/maps/track-map-figure"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { RACE_HERO_MAPS } from "@/data/race-hero-maps"
+import { seatViewsForCircuit } from "@/data/seat-views"
 import { TRACK_MAPS } from "@/data/track-maps"
 import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
 import { creditNotesCrop, raceCardPhotoCredit } from "@/lib/race-series-image"
@@ -18,6 +19,19 @@ export const metadata: Metadata = {
   title: "Photograph credits",
   description: "Photographers and licences for the photographs on this site."
 }
+
+const SEAT_VIEW_CREDITS = [
+  {
+    circuitSlug: "circuit-de-spa-francorchamps",
+    title: "Spa-Francorchamps seat-view diagrams",
+    raceName: "Formula 1 Belgian Grand Prix"
+  },
+  {
+    circuitSlug: "yas-marina-circuit",
+    title: "Yas Marina seat-view diagrams",
+    raceName: "Formula 1 Abu Dhabi Grand Prix"
+  }
+]
 
 /** Every outline carries the same OpenStreetMap credit. */
 const OUTLINE_CREDIT = TRACK_MAPS.find(map => map.source === "openstreetmap")!
@@ -128,6 +142,24 @@ export default function ImageCreditsPage() {
           pages are our own drawings, based on OpenStreetMap data. For location
           only. Not for navigation.
         </p>
+        <p className="text-muted-foreground text-base">
+          The where-it-sits diagrams on the{" "}
+          <Link
+            href="/circuits/lusail-international-circuit/grandstands"
+            className="underline underline-offset-2"
+          >
+            Lusail
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/circuits/bahrain-international-circuit/grandstands"
+            className="underline underline-offset-2"
+          >
+            Bahrain
+          </Link>{" "}
+          grandstand guides are our own drawings on OpenStreetMap outlines,
+          ODbL. Not for navigation.
+        </p>
         <OpenStreetMapCredit />
       </div>
 
@@ -136,9 +168,9 @@ export default function ImageCreditsPage() {
       </h2>
       <div className="mt-3 space-y-2">
         <p className="text-muted-foreground text-base">
-          The circuit outlines on race pages and their headers, circuit pages,
-          grandstand guides and the home page are drawn from OpenStreetMap data,
-          under the Open Database Licence (ODbL).
+          The circuit outlines on race pages, grandstand guides and the home
+          page are drawn from OpenStreetMap data, under the Open Database
+          Licence (ODbL).
         </p>
         <p className="text-muted-foreground text-base">
           The TT Circuit Assen outline is also used on{" "}
@@ -152,6 +184,38 @@ export default function ImageCreditsPage() {
         </p>
         <TrackMapCredit map={OUTLINE_CREDIT} />
       </div>
+      <ul className="mt-6 space-y-6" data-track-diagram-credits="">
+        {SEAT_VIEW_CREDITS.map(entry => (
+          <li key={entry.circuitSlug} data-seat-view-credits="">
+            <p className="font-medium">{entry.title}</p>
+            <p className="text-muted-foreground text-base">
+              {seatViewsForCircuit(entry.circuitSlug)
+                .map(view => view.label)
+                .join(", ")}
+              . Our own drawings. Used on the{" "}
+              <Link
+                href={`/circuits/${entry.circuitSlug}/grandstands`}
+                className="underline underline-offset-2"
+              >
+                grandstand guide
+              </Link>
+              , the circuit guide and the {entry.raceName} pages.
+            </p>
+            <p className="attribution mt-2">
+              Track outline: © OpenStreetMap contributors,{" "}
+              <a
+                href="https://www.openstreetmap.org/copyright"
+                target="_blank"
+                rel="license noopener noreferrer"
+                className="underline underline-offset-2"
+              >
+                ODbL
+              </a>
+              .
+            </p>
+          </li>
+        ))}
+      </ul>
 
       <h2 className="text-h2 mt-16 font-bold" id="race-page-maps">
         Race page maps

@@ -22,6 +22,12 @@ interface GrandstandSeed {
   viewRating?: number
   covered?: boolean
   hasBigScreen?: boolean
+  /**
+   * Recorded where yes or no is not enough. Not inserted: the pages take
+   * these from content/grandstand-card-overrides.ts.
+   */
+  roof?: "partly" | "unconfirmed"
+  bigScreen?: "unconfirmed"
   bestFor?: string
   viewsOf?: string[]
   sunExposure?: string

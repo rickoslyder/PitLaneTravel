@@ -45,7 +45,7 @@ function StayCaption() {
       Geographic locator, not navigation. Al Danah represents one downtown Abu
       Dhabi area; Dubai Marina and Downtown Dubai are examples, not all Dubai.
       OpenStreetMap named-area and circuit data and a generalized Natural Earth
-      coastline, checked 8 November 2026. No travel times or routes. Place
+      coastline, checked November 8, 2026. No travel times or routes. Place
       sources:{" "}
       <a
         className={locatorLinkClass}
