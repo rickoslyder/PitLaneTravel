@@ -940,7 +940,13 @@ const TEMPLATE: IndyCarTemplate = {
       value: factText(RACE_PAGE.atAGlance, "Race weekend"),
       meta: "Friday is practice and qualifying. Saturday is race day."
     },
-    { icon: "flag", label: "Race start", value: null, meta: START_TIME_ANSWER },
+    {
+      icon: "flag",
+      label: "Race start",
+      value: null,
+      meta: "The 2026 race started at 4:30 PM Eastern Time. That is a pattern, not a 2027 time.",
+      link: { text: "IndyCar's 2027 page", url: INDYCAR_EVENT_2027 }
+    },
     {
       icon: "gauge",
       label: "Track",
@@ -950,7 +956,8 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "flag",
       label: "Laps and distance",
       value: null,
-      meta: factText(RACE_PAGE.atAGlance, "Distance")
+      meta: factText(RACE_PAGE.atAGlance, "Distance"),
+      link: { text: "IndyCar's 2027 page", url: INDYCAR_EVENT_2027 }
     },
     {
       icon: "ticket",

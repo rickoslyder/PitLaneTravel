@@ -15,7 +15,7 @@ export const motogpWecFormulaETicketSaleFaq = {
       name: "Are 2027 Formula E tickets on sale?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "For many rounds, yes. Formula E's official tickets page shows Mexico City, Austin, Miami, São Paulo, Jeddah, Great Britain at Brands Hatch and Madrid as on sale, and Sanya, Berlin, Zandvoort, Shanghai and Tokyo as register interest only. Monaco went on general sale on December 9, 2026, and the organiser says tickets are on sale to the general public (checked December 13, 2026). The other Formula E rounds were checked on fiaformulae.com on November 28, 2026."
+        text: "For many rounds, yes. Formula E's official tickets page shows Mexico City, Austin, Miami, São Paulo, Jeddah, Great Britain at Brands Hatch and Madrid as on sale, and Sanya, Berlin, Zandvoort, Shanghai and Tokyo as register interest only. Monaco went on general sale on December 9, 2026, and the organiser says tickets are on sale to the general public (checked December 13, 2026). The other Formula E rounds were checked on fiaformulae.com on December 13, 2026."
       }
     },
     {

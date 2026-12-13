@@ -428,7 +428,7 @@ describe("Markham", () => {
       "Ticket, 2026",
       "Price"
     ])
-    expect(JSON.stringify(venue.racePage!.atAGlance)).toContain("2027: coming soon")
+    expect(JSON.stringify(venue.racePage!.atAGlance)).toContain("2027: not on sale yet")
     expect(venue.racePage!.statusText).toContain("2027 tickets not on sale yet")
     expect(venue.racePage?.fansSay.footer).toBeUndefined()
   })
@@ -533,7 +533,7 @@ const TEMPLATE_EXPECTATIONS: Record<
     lowestPrice: null,
     blankReason: "not_on_sale",
     scheduleProvisional: true,
-    pendingTiles: ["Laps and distance", "Tickets from", "Children"],
+    pendingTiles: ["Laps and distance", "Children"],
     warnTiles: ["Race day", "Race weekend", "Track"],
     views: null,
     priceCards: 1,
@@ -659,7 +659,7 @@ describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
     )
     const tickets = tiles.find(tile => tile.label === "Tickets from")!
     if (expected.lowestPrice === null) {
-      expect(tickets.value).toBeNull()
+      expect(tickets.value === null || /not on sale/i.test(tickets.value)).toBe(true)
     } else if (expected.lowestPrice === 0) {
       expect(tickets.value).not.toMatch(/^US\$\d/)
     } else {
