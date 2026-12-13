@@ -64,6 +64,7 @@ export function toListingCardModel(
     dateLabel: formatRaceWeekendLabel(race),
     href,
     slug: race.slug,
+    season: race.season,
     cancelled,
     cancellationReason: race.cancellation_reason ?? null,
     coverage,
@@ -76,6 +77,7 @@ export function toListingCardModel(
     fallbackAccent: visual.fallback.accentColor,
     fallbackCountry: visual.fallback.country,
     fallbackDate: visual.fallback.dateLabel,
+    fallbackCircuitType: visual.fallback.circuitType,
     fallbackAlt: visual.fallback.alt
   }
 }

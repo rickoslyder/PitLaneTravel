@@ -17,18 +17,25 @@ export type CircuitPickerOption = {
 
 export function CircuitPicker({
   circuits,
-  currentSlug
+  currentSlug,
+  id = "circuit-picker",
+  label = "Choose a circuit",
+  triggerClassName
 }: {
   circuits: readonly CircuitPickerOption[]
   currentSlug: string
+  /** Set when a second picker shares the page, so ids stay unique. */
+  id?: string
+  label?: string
+  triggerClassName?: string
 }) {
   const router = useRouter()
   if (circuits.length === 0) return null
 
   return (
     <div className="max-w-md space-y-2">
-      <label htmlFor="circuit-picker" className="text-sm font-medium">
-        Choose a circuit
+      <label htmlFor={id} className="text-sm font-medium">
+        {label}
       </label>
       <Select
         value={currentSlug}
@@ -37,7 +44,7 @@ export function CircuitPicker({
           if (next) router.push(next.path)
         }}
       >
-        <SelectTrigger id="circuit-picker" aria-label="Choose a circuit">
+        <SelectTrigger id={id} aria-label={label} className={triggerClassName}>
           <SelectValue />
         </SelectTrigger>
         <SelectContent>

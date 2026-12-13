@@ -8,6 +8,14 @@ export type RaceCardPhotoUse = {
   name: string
 }
 
+export type RaceCardPhotoHero = {
+  /** 1800px wide, 16:9. */
+  wide: string
+  /** 4:5, below 768px. */
+  mobile: string
+  caption: string
+}
+
 export type RaceCardPhoto = {
   src: string
   alt: string
@@ -27,6 +35,8 @@ export type RaceCardPhoto = {
    * in `races`.
    */
   circuitImageUrl?: string
+  /** Separate crops and a caption for the race page hero. */
+  hero?: RaceCardPhotoHero
   races: readonly RaceCardPhotoUse[]
 }
 
@@ -66,6 +76,36 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     ]
   },
   {
+    src: "/images/race-cards/austin-cota-tower-view.webp",
+    alt: "Circuit of the Americas seen from the observation tower, with the track winding through Turns 3 to 16 under a clear blue sky.",
+    author: "pedrik",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Circuit_of_the_Americas,_Austin,_TX_(30066328424).jpg",
+    races: [
+      {
+        slug: "austin-e-prix-2027-formula-e-2027",
+        name: "Austin E-Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/miami-hard-rock-stadium-exterior.webp",
+    alt: "Hard Rock Stadium in Miami Gardens, the centrepiece of the Miami International Autodrome, seen from its paved forecourt under a cloudy sky.",
+    author: "Bobak Ha'Eri",
+    licence: "CC BY 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/3.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:2026-0119_CFP_NCG_pregame_view_-_exterior.jpeg",
+    races: [
+      {
+        slug: "miami-e-prix-2027-formula-e-2027",
+        name: "Miami E-Prix 2027"
+      }
+    ]
+  },
+  {
     src: "/images/race-cards/formula-e-car.webp",
     anyVenue: true,
     alt: "A Formula E car on track",
@@ -75,8 +115,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Pascal_Wehrlein_2024_Tokyo_Qualify-Duel.jpg",
     races: [
-      { slug: "austin-e-prix-2027-formula-e-2027", name: "Austin E-Prix 2027" },
-      { slug: "miami-e-prix-2027-formula-e-2027", name: "Miami E-Prix 2027" },
       { slug: "sanya-e-prix-2027-formula-e-2027", name: "Sanya E-Prix 2027" },
       {
         slug: "jeddah-e-prix-2027-race-1-formula-e-2027",
@@ -1006,6 +1044,87 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "saudi-arabian-grand-prix-2027-f1-2027",
         name: "Saudi Arabian Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/chang-circuit-track-view-2018.webp",
+    alt: "A MotoGP rider passes below a grandstand roof on the main straight at Chang International Circuit, with the infield and run-off areas beyond.",
+    author: "Box Repsol",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    commonsUrl: "https://www.flickr.com/photos/box_repsol/38505982610/",
+    sourceName: "Flickr",
+    races: [
+      {
+        slug: "grand-prix-of-thailand-2026-motogp-2026",
+        name: "Grand Prix of Thailand 2026"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/lusail-sunset-floodlights-2021.webp",
+    alt: "A MotoGP rider leans through a corner at sunset, with the low sun and rows of floodlight towers silhouetted along the horizon.",
+    author: "Box Repsol",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    commonsUrl: "https://www.flickr.com/photos/box_repsol/51008967553/",
+    sourceName: "Flickr",
+    races: [
+      {
+        slug: "grand-prix-of-qatar-2026-motogp-2026",
+        name: "Grand Prix of Qatar 2026"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/bahrain-wec-start-2022.webp",
+    alt: "A tightly packed field of prototype and GT cars rounds the first corner at the start of the 8 Hours of Bahrain, with headlights on in the haze.",
+    author: "United Autosports",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:2022_8_Hours_of_Bahrain_-_The_start_of_the_race.jpg",
+    races: [
+      {
+        slug: "bapco-energies-8-hours-of-bahrain-2026-wec-2026",
+        name: "Bapco Energies 8 Hours of Bahrain 2026"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/bahrain-wec-race-2022.webp",
+    alt: "A group of Le Mans Prototype cars heads down the Sakhir straight in the opening laps of the 8 Hours of Bahrain.",
+    author: "United Autosports",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:2022_8_Hours_of_Bahrain_-_The_race.jpg",
+    races: [
+      {
+        slug: "bapco-energies-8-hours-of-bahrain-2027-wec-2027",
+        name: "Bapco Energies 8 Hours of Bahrain 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/spa-wec-hypercar-start-2024.webp",
+    alt: "A pack of WEC Hypercars in red, yellow, blue and white spreads across the Spa-Francorchamps track at the start of the 6 Hours race, with red-and-yellow kerbs in the foreground.",
+    author: "MarcelX42",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:2024_6_Hours_of_Spa-Francorchamps_(DSC08756).jpg",
+    hero: {
+      wide: "/images/race-cards/spa-wec-hypercar-start-2024-hero-1800.webp",
+      mobile: "/images/race-cards/spa-wec-hypercar-start-2024-mobile.webp",
+      caption:
+        "The Hypercar field at the start of the 6 Hours of Spa-Francorchamps (2024)."
+    },
+    races: [
+      {
+        slug: "totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027",
+        name: "6 Hours of Spa-Francorchamps 2027"
       }
     ]
   }

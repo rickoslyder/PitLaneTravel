@@ -23,7 +23,7 @@
     "stayAreas": [
       {
         "name": "Hayden Island and Jantzen Beach",
-        "summary": "The official partner hotel, the Holiday Inn Portland-Columbia Riverfront, is about 2 miles (3 km) from the track."
+        "summary": "The official partner hotel, the Holiday Inn Portland-Columbia Riverfront, is about 3 km (2 miles) from the track."
       },
       {
         "name": "Downtown Portland",
@@ -35,7 +35,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Portland International Raceway is in north Portland, Oregon, near the Columbia River. It hosts IndyCar's Grand Prix of Portland. The light rail stops right by the gate, and the organiser strongly encourages fans to use it. Checked 29 November 2026.",
+      "intro": "Portland International Raceway is in north Portland, Oregon, near the Columbia River. It hosts IndyCar's Grand Prix of Portland. The light rail stops right by the gate, and the organiser strongly encourages fans to use it. Checked November 29, 2026.",
       "notice": null,
       "cards": [
         {
@@ -114,7 +114,7 @@
         {
           "id": "hayden-island-and-jantzen-beach",
           "title": "Hayden Island and Jantzen Beach",
-          "body": "The official partner hotel, the Holiday Inn Portland-Columbia Riverfront, is about 2 miles (3 km) from the track."
+          "body": "The official partner hotel, the Holiday Inn Portland-Columbia Riverfront, is about 3 km (2 miles) from the track."
         },
         {
           "id": "downtown-portland",

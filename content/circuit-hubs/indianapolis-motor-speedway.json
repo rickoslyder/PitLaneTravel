@@ -44,7 +44,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Indianapolis Motor Speedway is in the town of Speedway, west of downtown Indianapolis. It hosts the Indianapolis 500 and NASCAR's Brickyard 400. The shuttle, parking and road-closure details below are from the 2026 Indy 500. The 2027 plan hasn't been published yet. Checked 29 November 2026.",
+      "intro": "Indianapolis Motor Speedway is in the town of Speedway, west of downtown Indianapolis. It hosts the Indianapolis 500 and NASCAR's Brickyard 400. The shuttle, parking and road-closure details below are from the 2026 Indy 500. The 2027 plan hasn't been published yet. Checked November 29, 2026.",
       "notice": null,
       "cards": [
         {
@@ -73,7 +73,7 @@
               "text": "Official car parks are along 16th Street and Crawfordsville Road, and at the Main Gate (enter at Gate 2 from 16th Street)."
             },
             {
-              "text": "In 2026, roads between 16th Street and Olin Avenue closed from about 11:00, and northbound Polco Street was closed from 10th Street."
+              "text": "In 2026, roads between 16th Street and Olin Avenue closed from about 11:00 AM, and northbound Polco Street was closed from 10th Street."
             },
             {
               "text": "After the race, cars may be held in the car parks for up to two hours."
@@ -95,13 +95,13 @@
           "intro": "Paid return shuttles, on school buses, run from two car parks:",
           "items": [
             {
-              "text": "Indianapolis International Airport, 1904 S High School Road"
+              "text": "Indianapolis International Airport (1904 S High School Road) and"
             },
             {
-              "text": "downtown, 402 Kentucky Avenue."
+              "text": "downtown (402 Kentucky Avenue)."
             }
           ],
-          "body": "Parking at either lot costs $20 per vehicle on top of the shuttle pass. Lots open at 06:00. Shuttles run to the track from 07:00 until about 12:30, using the Main Gate lot. They head back from 50 laps to go until two hours after the finish. The 2026 shuttle passes sold out, so buy early."
+          "body": "Parking at either lot costs $20 per vehicle on top of the shuttle pass. Lots open at 6:00 AM. Shuttles run to the track from 7:00 AM until about 12:30 PM, using the Main Gate lot. They head back from 50 laps to go until two hours after the finish. The 2026 shuttle passes sold out, so buy early."
         },
         {
           "id": "rideshare-and-bikes",

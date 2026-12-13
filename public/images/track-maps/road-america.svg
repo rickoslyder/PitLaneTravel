@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Road America</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1021.2 992.0L996.5 980.2L987.8 954.8L1008.3 788.8L1028.1 697.4L1112.4 451.3L1137.2 323.1L1133.2 299.7L979.0 301.4L958.7 312.3L954.2 454.8L773.3 608.2L836.4 721.6L825.8 770.9L792.1 802.5L740.2 807.2L694.4 775.3L641.3 556.3L642.9 512.5L655.7 490.4L803.6 308.9L852.7 207.9L884.5 101.1L903.6 88.0L985.5 112.7L1065.7 171.4L1226.0 141.8L1252.9 149.8L1265.1 172.0L1278.7 929.4L1246.2 961.4L1106.3 987.9L1021.2 992.0Z" stroke-width="20"/>
+  
+</svg>

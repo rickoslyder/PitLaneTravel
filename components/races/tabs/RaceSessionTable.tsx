@@ -20,11 +20,18 @@ export function RaceSessionTable({
       <CardContent className="p-0 pb-2">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
+            <caption className="sr-only">{caption ?? "Session times"}</caption>
             <thead>
               <tr className="text-muted-foreground border-b">
-                <th className="px-4 py-2 font-medium">Session</th>
-                <th className="px-4 py-2 font-medium">Local time</th>
-                <th className="px-4 py-2 font-medium">Source</th>
+                <th scope="col" className="px-4 py-2 font-medium">
+                  Session
+                </th>
+                <th scope="col" className="px-4 py-2 font-medium">
+                  Local time
+                </th>
+                <th scope="col" className="px-4 py-2 font-medium">
+                  Source
+                </th>
               </tr>
             </thead>
             <tbody>

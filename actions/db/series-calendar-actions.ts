@@ -8,6 +8,7 @@ import { seriesTable } from "@/db/schema/series-schema"
 import { ticketPackagesTable } from "@/db/schema/ticket-packages-schema"
 import { ticketsTable } from "@/db/schema/tickets-schema"
 import { deriveRaceStatus } from "@/lib/race-status"
+import { applyIndycar2027Overlay } from "@/lib/indycar-2027-weekends"
 import type { SeriesCalendarRace } from "@/lib/series-card-image"
 import type { ActionState } from "@/types"
 import { and, eq, inArray, ne } from "drizzle-orm"
@@ -51,7 +52,7 @@ async function querySeriesCalendar(
     .orderBy(racesTable.date)
 
   const now = new Date()
-  const races: SeriesCalendarRace[] = rows.map(row => ({
+  const races: SeriesCalendarRace[] = rows.map(row => applyIndycar2027Overlay({
     id: row.id,
     name: row.name,
     slug: row.slug,

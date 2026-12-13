@@ -15,10 +15,10 @@ export const F1_2026_CALENDAR_HREF = "https://www.formula1.com/en/racing/2026"
 export const PIT_LANE_NOTE_LABEL = "Pit Lane note, not a fan line" as const
 
 export const ABU_DHABI_CALENDAR_NOTE =
-  "The 2026 Abu Dhabi Grand Prix is on the official F1 calendar as of 11 November 2026, as Round 23, with the race on Sunday 6 December. Check formula1.com (https://www.formula1.com/en/racing/2026) before booking non-refundable travel. If you can, book refundable or flexible fares, and a hotel you can cancel for free."
+  "The 2026 Abu Dhabi Grand Prix is on the official F1 calendar as of November 11, 2026, as Round 23, with the race on Sunday, December 6. Check formula1.com (https://www.formula1.com/en/racing/2026) before booking non-refundable travel. If you can, book refundable or flexible fares, and a hotel you can cancel for free."
 
 export const QATAR_CALENDAR_NOTE =
-  "The 2026 Qatar Grand Prix is on the official F1 calendar as of 11 November 2026, as Round 22, with the race on Sunday 29 November. Check formula1.com (https://www.formula1.com/en/racing/2026) before booking non-refundable travel. If you can, book refundable or flexible fares, and a hotel you can cancel for free."
+  "The 2026 Qatar Grand Prix is on the official F1 calendar as of November 11, 2026, as Round 22, with the race on Sunday, November 29. Check formula1.com (https://www.formula1.com/en/racing/2026) before booking non-refundable travel. If you can, book refundable or flexible fares, and a hotel you can cancel for free."
 
 /** Stored stands that stay without a Fans say block. */
 export const GRANDSTAND_FAN_NOTE_GAPS = [

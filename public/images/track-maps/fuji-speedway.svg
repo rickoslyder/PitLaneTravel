@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Fuji Speedway</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1351.9 106.2L1377.4 88.0L1398.3 102.0L1385.3 194.5L1216.2 413.1L1261.2 537.0L1256.3 588.5L1234.1 629.1L1180.6 651.2L1141.6 647.1L1114.1 626.9L1048.3 538.1L1024.9 536.9L996.5 598.6L1002.6 740.6L948.4 854.3L916.3 891.1L775.1 992.0L763.2 987.4L752.2 948.3L694.6 949.5L622.3 896.2L626.7 865.6L680.0 831.6L700.4 804.7L699.2 766.2L679.9 735.1L658.9 737.0L577.7 809.4L546.5 812.9L521.7 801.8L521.8 768.3L1351.9 106.2Z" stroke-width="20"/>
+  
+</svg>

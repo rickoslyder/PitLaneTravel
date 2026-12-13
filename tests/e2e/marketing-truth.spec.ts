@@ -58,21 +58,22 @@ describe("PLT-006 public marketing truth", () => {
   })
 
   describe("route limitations are explicit", () => {
-    it("presents flights as a search you book with the airline or a travel site", () => {
-      const flights = readPublicSource("app/flights/page.tsx")
+    it("presents flights as a guide with no flight search", () => {
+      const flights = readPublicSource("content/travel-hubs/flights.md")
       expect(flights).toContain(
-        "Search flights for a race weekend. These prices are here to help you plan. PitLane doesn't sell flights, so you book with the airline or a travel site."
+        "PitLane Travel doesn't sell flights and there's no flight search here."
       )
-      expect(flights).toContain("Flight search | PitLane Travel")
+      expect(flights).toContain("# Flights to a race weekend")
+      expect(flights).not.toMatch(/Flight search \| PitLane Travel/)
     })
 
-    it("labels hotels as a generic external Booking.com city search", () => {
-      const hotels = readPublicSource("app/hotels/page.tsx")
-      expect(hotels).toMatch(/Booking\.com/)
-      expect(hotels).toMatch(/external/i)
-      expect(hotels).toMatch(/generic/)
-      expect(hotels).toMatch(/distance/)
-      expect(hotels).toMatch(/terms/)
+    it("presents hotels as a stay guide, not a Booking.com search", () => {
+      const hotels = readPublicSource("content/travel-hubs/hotels.md")
+      expect(hotels).toContain(
+        "PitLane Travel doesn't sell rooms, run a hotel search or rank hotels."
+      )
+      expect(hotels).toContain("# Where to stay for a race weekend")
+      expect(hotels).not.toMatch(/Booking\.com/)
     })
 
     it("keeps the five series in public brand metadata", () => {

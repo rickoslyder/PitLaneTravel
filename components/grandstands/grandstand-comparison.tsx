@@ -3,6 +3,7 @@
 import { ChevronDown } from "lucide-react"
 import { useMemo, useState, type ReactNode } from "react"
 import { GrandstandCard } from "@/components/grandstands/grandstand-card"
+import { grandstandDiagram } from "@/data/grandstand-diagrams"
 import { GrandstandLegend } from "@/components/grandstands/grandstand-legend"
 import { fanLinesForStand } from "@/content/grandstand-fan-notes"
 import {
@@ -10,8 +11,9 @@ import {
   GrandstandCardFrame,
   useSeatingSync
 } from "@/components/maps/seating-sync"
+import type { PublicGrandstand } from "@/content/grandstand-card-overrides"
 import { grandstandAnchorId } from "@/data/circuit-seating-maps/match"
-import type { SelectGrandstand } from "@/db/schema/grandstands-schema"
+import { seatViewForStand } from "@/data/seat-views"
 import {
   bestForFilterOptions,
   comparisonCountLabel,
@@ -27,16 +29,18 @@ import {
   formatViewRating,
   GRANDSTAND_SECTIONS_HEADING
 } from "@/lib/grandstand-copy"
+import {
+  ROOF_CELL_LABEL,
+  SCREEN_CELL_LABEL,
+  roofStatus,
+  screenStatus
+} from "@/lib/grandstand-flags"
 import { slugify } from "@/lib/series"
 import { cn } from "@/lib/utils"
 import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
 
 function cell(value: string): string {
   return value || "—"
-}
-
-function yesNo(value: boolean): string {
-  return value ? "Yes" : "No"
 }
 
 const COLUMNS = [
@@ -123,7 +127,7 @@ export function GrandstandComparison({
 }: {
   circuitName: string
   circuitSlug?: string
-  grandstands: SelectGrandstand[]
+  grandstands: PublicGrandstand[]
   filters?: GrandstandFilters
   onFiltersChange?: (filters: GrandstandFilters) => void
   /** Shown between the comparison and the stand sections. */
@@ -291,9 +295,11 @@ export function GrandstandComparison({
                         <Cell label="View" className="md:whitespace-nowrap">
                           {cell(formatViewRating(grandstand.viewRating))}
                         </Cell>
-                        <Cell label="Covered">{yesNo(grandstand.covered)}</Cell>
+                        <Cell label="Covered">
+                          {ROOF_CELL_LABEL[roofStatus(grandstand)]}
+                        </Cell>
                         <Cell label="Big screen">
-                          {yesNo(grandstand.hasBigScreen)}
+                          {SCREEN_CELL_LABEL[screenStatus(grandstand)]}
                         </Cell>
                         <Cell label="Price" className="md:whitespace-nowrap">
                           {cell(formatPriceTier(grandstand.priceTier))}
@@ -331,6 +337,16 @@ export function GrandstandComparison({
                   circuitSlug
                     ? fanLinesForStand(circuitSlug, slugify(grandstand.name))
                     : []
+                }
+                diagram={
+                  circuitSlug
+                    ? grandstandDiagram(circuitSlug, grandstand.slug)
+                    : null
+                }
+                seatView={
+                  circuitSlug
+                    ? seatViewForStand(circuitSlug, grandstand.slug)
+                    : null
                 }
               />
             </GrandstandCardFrame>

@@ -2,6 +2,7 @@
   "slug": "phoenix-raceway",
   "sources": [
     "https://www.phoenixraceway.com/faqs/",
+    "https://www.indycar.com/Schedule/2026/Phoenix",
     "https://www.phoenixraceway.com/parkingdirections/",
     "https://www.phoenixraceway.com/wp-content/uploads/sites/1035/2026/02/10/PARKING-TRAM-CAMPING-SHUTTLE-ROUTE-MAP.pdf"
   ],
@@ -11,7 +12,7 @@
         "name": "Phoenix Sky Harbor International",
         "code": "PHX",
         "distance": null,
-        "note": "Hire a car or take a rideshare along the I-10 West to Exit 131 (Avondale Blvd), then head south for about 6 miles.",
+        "note": "Hire a car or take a rideshare along the I-10 West to Exit 131 (Avondale Blvd), then head south for about 10 km (6 miles).",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       },
@@ -19,7 +20,7 @@
         "name": "Phoenix-Mesa Gateway",
         "code": "AZA",
         "distance": null,
-        "note": "by hire car.",
+        "note": "By hire car.",
         "distanceSource": "pending",
         "overridesStoredDistance": true
       }
@@ -44,7 +45,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Phoenix Raceway is in Avondale, in Phoenix's West Valley, about six miles south of the I-10. It's a NASCAR venue and has hosted IndyCar in the past, though not in recent seasons. There's no public transport to the track, so plan on a car or rideshare. Checked 29 November 2026.",
+      "intro": "Phoenix Raceway is in Avondale, in Phoenix's West Valley, about six miles south of the I-10. It's a NASCAR venue, and IndyCar raced there on March 7, 2026, when Josef Newgarden won. There's no public transport to the track, so plan on a car or rideshare. Checked November 29, 2026.",
       "notice": null,
       "cards": [
         {
@@ -54,11 +55,11 @@
           "items": [
             {
               "label": "Phoenix Sky Harbor International (PHX)",
-              "text": "Hire a car or take a rideshare along the I-10 West to Exit 131 (Avondale Blvd), then head south for about 6 miles."
+              "text": "Hire a car or take a rideshare along the I-10 West to Exit 131 (Avondale Blvd), then head south for about 10 km (6 miles)."
             },
             {
               "label": "Phoenix-Mesa Gateway (AZA)",
-              "text": "by hire car."
+              "text": "By hire car."
             }
           ],
           "body": null,

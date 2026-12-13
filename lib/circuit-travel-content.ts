@@ -1,7 +1,8 @@
-import { readdirSync, readFileSync } from "node:fs"
+import { existsSync, readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { z } from "zod"
-import { withMiles } from "@/lib/format-distance"
+import { parseCardTable } from "@/lib/circuit-card-table"
+import { spellOutMiles, withMiles } from "@/lib/format-distance"
 
 export const CIRCUIT_TRAVEL_CONTENT_DIR = path.join(
   process.cwd(),
@@ -46,7 +47,13 @@ const cardSchema = z.object({
   intro: z.string().min(1).nullable().optional(),
   items: z.array(cardItemSchema).nullable().optional(),
   body: z.string().min(1).nullable().optional(),
-  kind: z.enum(["airports"]).optional()
+  kind: z.enum(["airports"]).optional(),
+  table: z
+    .object({
+      columns: z.array(z.string()).min(1),
+      rows: z.array(z.array(z.string()))
+    })
+    .optional()
 })
 
 const noticeSchema = z.object({
@@ -62,6 +69,14 @@ const sectionSchema = z.object({
   intro: z.string().min(1).nullable().optional(),
   notice: noticeSchema.nullable().optional(),
   cards: z.array(cardSchema)
+})
+
+/** Says which event the copy is about, where more than one series races. */
+const scopeSchema = z.object({
+  label: z.string().min(1),
+  note: z.string().min(1),
+  href: z.string().regex(/^\/races\/[a-z0-9-]+$/),
+  hrefLabel: z.string().min(1)
 })
 
 const imageSlotSchema = z.object({
@@ -89,7 +104,8 @@ const contentSchema = z
     packagesHref: z
       .string()
       .regex(/^\/packages#[a-z0-9-]+$/)
-      .optional()
+      .optional(),
+    scope: scopeSchema.optional()
   })
   .strict()
 
@@ -111,6 +127,7 @@ export type StoredAirportInput = {
 
 const cache = new Map<string, CircuitTravelContent>()
 let slugList: string[] | null = null
+let allLoaded = false
 
 function assertPublishable(content: CircuitTravelContent, filename: string) {
   if (!content.sources.every(href => href.startsWith("https://"))) {
@@ -126,6 +143,27 @@ function assertPublishable(content: CircuitTravelContent, filename: string) {
       `${filename} contains an internal path and cannot be published`
     )
   }
+}
+
+/** Reads HTML tables out of card bodies, and refuses any other markup. */
+function readCardTables(
+  content: CircuitTravelContent,
+  filename: string
+): CircuitTravelContent {
+  const sections = content.sections.map(section => ({
+    ...section,
+    cards: section.cards.map(card => {
+      const parsed = card.body ? parseCardTable(card.body) : null
+      const read = parsed
+        ? { ...card, body: parsed.text, table: parsed.table }
+        : card
+      if (/<\/?[a-z]/i.test(JSON.stringify(read))) {
+        throw new Error(`${filename} has markup that would print as text`)
+      }
+      return read
+    })
+  }))
+  return { ...content, sections }
 }
 
 export function parseCircuitTravelContent(
@@ -147,11 +185,57 @@ export function parseCircuitTravelContent(
     throw new Error(`${filename} slug does not match the filename`)
   }
   assertPublishable(parsed.data, filename)
-  return parsed.data
+  // Published travel copy spells out miles ("14 mi" → "14 miles") wherever it
+  // is shown: circuit hubs and the race pages that reuse this content.
+  return spellOutMilesInCopy(readCardTables(parsed.data, filename))
+}
+
+/**
+ * Walks published travel content and spells out the "mi" abbreviation in every
+ * text field. Distances are otherwise unchanged. URLs, image paths and slugs
+ * are left alone.
+ */
+function spellOutMilesInCopy<T>(value: T, key?: string): T {
+  if (typeof value === "string") {
+    if (key && NON_COPY_KEYS.has(key)) return value
+    return spellOutMiles(value) as T
+  }
+  if (Array.isArray(value)) {
+    return value.map(item => spellOutMilesInCopy(item, key)) as T
+  }
+  if (value && typeof value === "object") {
+    const out: Record<string, unknown> = {}
+    for (const [k, v] of Object.entries(value)) {
+      out[k] = spellOutMilesInCopy(v, k)
+    }
+    return out as T
+  }
+  return value
+}
+
+const NON_COPY_KEYS = new Set([
+  "slug",
+  "href",
+  "packagesHref",
+  "url",
+  "src",
+  "srcSet",
+  "image",
+  "sources"
+])
+
+function loadFile(filename: string): CircuitTravelContent {
+  const source = readFileSync(
+    path.join(CIRCUIT_TRAVEL_CONTENT_DIR, filename),
+    "utf8"
+  )
+  const content = parseCircuitTravelContent(source, filename)
+  cache.set(content.slug, content)
+  return content
 }
 
 function loadAll(): Map<string, CircuitTravelContent> {
-  if (cache.size > 0) return cache
+  if (allLoaded) return cache
   const files = readdirSync(CIRCUIT_TRAVEL_CONTENT_DIR).filter(name =>
     name.endsWith(".json")
   )
@@ -165,25 +249,27 @@ function loadAll(): Map<string, CircuitTravelContent> {
     )
   }
   for (const filename of files) {
-    const source = readFileSync(
-      path.join(CIRCUIT_TRAVEL_CONTENT_DIR, filename),
-      "utf8"
-    )
-    const content = parseCircuitTravelContent(source, filename)
-    cache.set(content.slug, content)
+    const slug = filename.replace(/\.json$/, "")
+    if (!cache.has(slug)) loadFile(filename)
   }
   slugList = [...cache.keys()].sort()
+  allLoaded = true
   return cache
 }
 
 /** Every published circuit slug that has travel content. */
 export function listCircuitTravelContentSlugs(): string[] {
-  loadAll()
-  return slugList ?? []
+  if (slugList) return slugList
+  slugList = readdirSync(CIRCUIT_TRAVEL_CONTENT_DIR)
+    .filter(name => name.endsWith(".json") && !name.endsWith(".notes.json"))
+    .map(name => name.replace(/\.json$/, ""))
+    .sort()
+  return slugList
 }
 
 export function hasCircuitTravelContent(slug: string): boolean {
-  return loadAll().has(slug)
+  if (cache.has(slug)) return true
+  return listCircuitTravelContentSlugs().includes(slug)
 }
 
 /**
@@ -195,7 +281,17 @@ export function hasCircuitTravelContent(slug: string): boolean {
 export function getCircuitTravelContent(
   slug: string
 ): CircuitTravelContent | null {
-  return loadAll().get(slug) ?? null
+  if (cache.has(slug)) return cache.get(slug) ?? null
+  if (allLoaded) return null
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return null
+  const filename = `${slug}.json`
+  const filepath = path.join(CIRCUIT_TRAVEL_CONTENT_DIR, filename)
+  try {
+    if (!existsSync(filepath)) return null
+  } catch {
+    return null
+  }
+  return loadFile(filename)
 }
 
 export function getCircuitTravelSection(

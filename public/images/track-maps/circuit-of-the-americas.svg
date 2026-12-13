@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Circuit of The Americas</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M179.5 592.0L649.6 957.5L717.4 992.0L723.8 976.6L677.0 832.7L687.0 777.7L715.3 743.6L855.9 655.6L900.7 575.9L966.0 539.5L988.8 461.0L1015.3 426.5L1085.9 399.7L1198.8 443.3L1301.9 359.1L1337.1 362.8L1383.9 402.3L1543.7 366.9L1744.7 128.6L1757.2 95.9L1737.0 88.0L1468.5 167.7L1199.5 227.1L742.7 286.5L738.4 301.8L834.0 435.6L835.2 456.3L821.7 466.2L762.6 461.5L697.5 371.1L641.8 364.6L722.2 542.8L695.9 610.3L625.0 645.2L581.1 643.9L524.7 620.4L393.3 465.3L171.5 555.0L162.8 572.4L179.5 592.0Z" stroke-width="20"/>
+  <path class="trace" d="M488.2 788.9 L446.4 842.6" stroke-width="28"/>
+</svg>

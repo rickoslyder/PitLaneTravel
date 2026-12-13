@@ -18,6 +18,11 @@ import { notFound } from "next/navigation"
 import { RaceDetailsPage } from "@/components/races/RaceDetailsPage"
 import { loadRacePageContent } from "@/lib/load-race-page-content"
 import { RaceHeroIsland } from "@/components/races/race-hero-island"
+import { raceNightHero } from "@/data/circuit-photos"
+import {
+  indyCarHeroModel,
+  indyCarKeyFactsDates
+} from "@/components/indycar/indycar-hero-model"
 import { RaceTrail } from "@/components/races/race-trail"
 import { raceDetailTrail } from "@/lib/race-trail"
 import LocalAttractions from "@/components/races/LocalAttractions"
@@ -39,6 +44,9 @@ import {
   serializeJsonLd
 } from "@/lib/site-metadata"
 import { raceHasTicketListingsAction } from "@/actions/db/ticket-listing-actions"
+import { getRaceTicketsAction } from "@/actions/db/tickets-actions"
+import { getRacePackagesAction } from "@/actions/db/ticket-packages-actions"
+import type { TicketData } from "@/components/races/tickets/use-tickets"
 import { publicTicketListingState } from "@/lib/public-ticket-status"
 import { grandstandHrefForRace } from "@/lib/circuit-race-links"
 import { circuitHubPath } from "@/lib/circuit-hubs"
@@ -49,6 +57,11 @@ import {
   type NextEditionRace
 } from "@/lib/finished-race-next-edition"
 import { raceCardImage } from "@/lib/race-series-image"
+import {
+  withCheckedWeekend,
+  withPublicRaceName,
+  withRacePageOverrides
+} from "@/lib/race-page-overrides"
 import {
   RACE_HERO_LCP_PRELOAD_MEDIA,
   raceHeroLcpHref
@@ -97,7 +110,7 @@ const getRaceData = cache(async function getRaceData(id: string) {
   }
 
   return {
-    race: raceResult.data
+    race: withCheckedWeekend(withPublicRaceName(raceResult.data))
   }
 })
 
@@ -199,8 +212,11 @@ export default async function RacePage({
       ? finishedRaceFollowOnFor(raceRow, asOf)
       : Promise.resolve(null)
   ])
+  const venueHero = indyCarHeroModel(raceRow)
   const heroImage = raceCardImage(raceRow)
-  const heroPreload = raceHeroLcpHref(heroImage.src)
+  // A venue hero, or a photo with its own crops, does not use the optimizer.
+  const heroPreload =
+    venueHero || heroImage.hero ? null : raceHeroLcpHref(heroImage.src)
   const racePath = raceRow.slug
     ? `/races/${raceRow.slug}`
     : `/races/${resolvedParams.id}`
@@ -228,7 +244,15 @@ export default async function RacePage({
         />
       ) : null}
       <div className="px-4 sm:px-0">
-        <RaceTrail items={raceDetailTrail(raceRow.name, racePath)} />
+        <RaceTrail
+          items={raceDetailTrail(
+            // A venue page writes the series as its own heading does.
+            venueHero
+              ? raceRow.name.replace(/^INDYCAR\b/, "IndyCar")
+              : raceRow.name,
+            racePath
+          )}
+        />
       </div>
       {sportsEvent ? (
         <script
@@ -245,6 +269,8 @@ export default async function RacePage({
           slug: raceRow.slug
         })}
         finishedRaceFollowOn={finishedRaceFollowOn}
+        venue={venueHero}
+        nightPhoto={raceNightHero(raceRow.slug)}
       />
       <Suspense
         fallback={<div aria-hidden="true" style={{ minHeight: "50vh" }} />}
@@ -289,7 +315,9 @@ async function RaceDetailsLoaded({
     grandstandsResult,
     hubCircuitsResult,
     reviewsResult,
-    finishedRaceFollowOn
+    finishedRaceFollowOn,
+    ticketsResult,
+    packagesResult
   ] = await Promise.all([
     getRaceHistoryAction(raceRow.id),
     getPublicCoverageSummariesAction([raceRow.id]),
@@ -302,7 +330,9 @@ async function RaceDetailsLoaded({
     getReviewsAction(raceRow.id),
     raceHasFinished(raceRow, asOf)
       ? finishedRaceFollowOnFor(raceRow, asOf)
-      : Promise.resolve(null)
+      : Promise.resolve(null),
+    getRaceTicketsAction(raceRow.id),
+    getRacePackagesAction(raceRow.id)
   ])
   const coverage = coverageResult.isSuccess
     ? (coverageResult.data[0] ?? null)
@@ -402,9 +432,14 @@ async function RaceDetailsLoaded({
 
   const pageContent = loadRacePageContent(raceWithDetails)
 
+  const pageRace = withRacePageOverrides(raceWithDetails)
+
   return (
     <RaceDetailsPage
-      race={raceWithDetails}
+      indyCarGuide={Boolean(indyCarHeroModel(raceRow))}
+      indyCarKeyFactsDates={indyCarKeyFactsDates(raceRow)}
+      hasTicketRows={hasTicketListings}
+      race={pageRace}
       showHero={false}
       initialTab={initialTab}
       userId={userId}
@@ -416,6 +451,14 @@ async function RaceDetailsLoaded({
         slug: raceRow.slug
       })}
       reviewCount={reviewsResult.isSuccess ? reviewsResult.data.length : 0}
+      tickets={{
+        tickets: (ticketsResult.isSuccess
+          ? (ticketsResult.data ?? [])
+          : []) as TicketData["tickets"],
+        packages: (packagesResult.isSuccess
+          ? (packagesResult.data ?? [])
+          : []) as TicketData["packages"]
+      }}
       grandstandHref={
         grandstandsResult.isSuccess
           ? grandstandHrefForRace({

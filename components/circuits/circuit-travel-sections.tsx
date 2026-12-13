@@ -2,6 +2,7 @@ import type { ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { FactCard, TravelCard } from "@/components/circuits/travel-cards"
 import { FanTipSlotSourceLine } from "@/components/races/fan-tips/fan-tip-slot-source"
 import {
   CIRCUIT_HUB_SECTION_LABELS,
@@ -15,12 +16,9 @@ import {
   capitalizePhrase,
   sortAirportsByDistance,
   type CircuitTravelAirport,
-  type CircuitTravelCard,
   type CircuitTravelContent,
   type CircuitTravelImageSlot
 } from "@/lib/circuit-travel-content"
-import { findCircuitRouteGraphic } from "@/data/circuit-route-graphics"
-import { CircuitRouteGraphic } from "@/components/circuits/circuit-route-graphic"
 
 const LINK = "underline underline-offset-4"
 
@@ -57,6 +55,9 @@ function CatalogPhoto({ photo }: { photo: CircuitHub["gettingTherePhoto"] }) {
         className="h-auto w-full rounded-lg"
       />
       <figcaption className="attribution pt-1">
+        {photo.caption ? (
+          <span className="block pb-0.5">{photo.caption}</span>
+        ) : null}
         <span dangerouslySetInnerHTML={{ __html: photo.creditHtml }} />
       </figcaption>
     </figure>
@@ -137,47 +138,6 @@ function SlotImage({ slot }: { slot: CircuitTravelImageSlot | undefined }) {
   )
 }
 
-function FactCard({ title, children }: { title: string; children: ReactNode }) {
-  return (
-    <Card>
-      <CardHeader className="p-5 pb-2">
-        <CardTitle className="text-base font-semibold leading-snug tracking-tight">
-          {title}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="p-5 pt-0 text-sm">{children}</CardContent>
-    </Card>
-  )
-}
-
-function TravelCard({ card }: { card: CircuitTravelCard }) {
-  return (
-    <Card>
-      <CardHeader className="p-5 pb-2">
-        <CardTitle className="text-base font-semibold leading-snug tracking-tight">
-          {card.title}
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-3 p-5 pt-0 text-sm">
-        {card.intro ? <p className="max-w-[70ch]">{card.intro}</p> : null}
-        {card.items && card.items.length > 0 ? (
-          <ul className="max-w-[70ch] list-disc space-y-2 pl-5">
-            {card.items.map((item, index) => (
-              <li key={`${card.id}-${index}`}>
-                {item.label ? (
-                  <span className="font-medium">{item.label}: </span>
-                ) : null}
-                {item.text}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        {card.body ? <p className="max-w-[70ch]">{card.body}</p> : null}
-      </CardContent>
-    </Card>
-  )
-}
-
 function AirportFacts({ travel }: { travel: CircuitTravelContent }) {
   const airports = sortAirportsByDistance(travel.keyFacts.nearestAirports)
   if (airports.length === 0) return null
@@ -239,6 +199,20 @@ function LeavingBlock({ slot }: { slot: FanTipSlot }) {
   )
 }
 
+function ScopeLabel({ travel }: { travel: CircuitTravelContent }) {
+  const scope = travel.scope
+  if (!scope) return null
+  return (
+    <p className="max-w-[70ch] text-sm" data-travel-scope="">
+      <span className="font-semibold">{scope.label}.</span> {scope.note}{" "}
+      <Link href={scope.href} className={LINK}>
+        {scope.hrefLabel}
+      </Link>
+      .
+    </p>
+  )
+}
+
 export function CircuitTravelFactCards({
   travel
 }: {
@@ -248,7 +222,7 @@ export function CircuitTravelFactCards({
   const hasStay = travel.keyFacts.stayAreas.length > 0
   const hasAirports = travel.keyFacts.nearestAirports.length > 0
   if (!hasAirports && !hasTransit && !hasStay) return null
-  return (
+  const cards = (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <AirportFacts travel={travel} />
       {hasTransit ? (
@@ -274,6 +248,13 @@ export function CircuitTravelFactCards({
       ) : null}
     </div>
   )
+  if (!travel.scope) return cards
+  return (
+    <div className="space-y-3">
+      <ScopeLabel travel={travel} />
+      {cards}
+    </div>
+  )
 }
 
 export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
@@ -284,11 +265,6 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
     travel.imageSlots.find(entry => entry.id === id)
 
   const gettingThereSlot = slot("getting-there") ?? slot("overview")
-  const routeGraphic: ReturnType<typeof findCircuitRouteGraphic> =
-    !gettingThereSlot?.src &&
-    hub.gettingTherePhoto?.credit.startsWith("Graphic:")
-      ? findCircuitRouteGraphic(hub.slug)
-      : null
 
   const aliasesFor = (group: readonly CircuitHubSubsectionId[]) =>
     (hub.anchorAliases ?? []).filter(
@@ -320,21 +296,15 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
               : []
         return (
           <SectionFrame key={section.id} id={id} aliases={aliases}>
+            <ScopeLabel travel={travel} />
             {section.id === "getting-there" ? (
-              routeGraphic ? (
-                <CircuitRouteGraphic
-                  graphic={routeGraphic}
-                  creditHtml={hub.gettingTherePhoto?.creditHtml ?? ""}
-                />
-              ) : (
-                <SectionImage
-                  slot={gettingThereSlot}
-                  fallback={hub.gettingTherePhoto ?? hub.overviewPhoto}
-                  fallbackMobile={
-                    hub.gettingTherePhoto ? null : hub.overviewPhotoMobile
-                  }
-                />
-              )
+              <SectionImage
+                slot={gettingThereSlot}
+                fallback={hub.gettingTherePhoto ?? hub.overviewPhoto}
+                fallbackMobile={
+                  hub.gettingTherePhoto ? null : hub.overviewPhotoMobile
+                }
+              />
             ) : (
               <SectionImage
                 slot={slot(imageId as CircuitTravelImageSlot["id"])}
@@ -367,7 +337,11 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
               {section.cards
                 .filter(card => card.kind !== "airports")
                 .map(card => (
-                  <TravelCard key={card.id} card={card} />
+                  <TravelCard
+                    key={card.id}
+                    card={card}
+                    scope={travel.scope?.label}
+                  />
                 ))}
             </div>
             {id === "where-to-stay" && travel.packagesHref ? (

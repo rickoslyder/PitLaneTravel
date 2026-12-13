@@ -1,3 +1,5 @@
+import { readFileSync, readdirSync } from "node:fs"
+import path from "node:path"
 import { describe, expect, it } from "vitest"
 import type { SelectCircuitLocation } from "@/db/schema"
 import {
@@ -8,6 +10,8 @@ import {
   displayTransferTime,
   OFFICIAL_CIRCUIT_AIRPORTS
 } from "./airport-transfer"
+import { airportCoordinates } from "./airport-coordinates"
+import { officialAirportUrl } from "./official-airport-urls"
 
 describe("displayTransferTime", () => {
   it("treats generic hour placeholders as unknown", () => {
@@ -33,11 +37,11 @@ describe("displayTransferTime", () => {
 
 describe("displayDistanceKm", () => {
   it("formats positive distances without trailing zeros", () => {
-    expect(displayDistanceKm("81.8")).toBe("81.8 km (51 mi)")
-    expect(displayDistanceKm(81.8)).toBe("81.8 km (51 mi)")
-    expect(displayDistanceKm("81.80")).toBe("81.8 km (51 mi)")
-    expect(displayDistanceKm(290)).toBe("290 km (180 mi)")
-    expect(displayDistanceKm(14)).toBe("14 km (9 mi)")
+    expect(displayDistanceKm("81.8")).toBe("81.8 km (51 miles)")
+    expect(displayDistanceKm(81.8)).toBe("81.8 km (51 miles)")
+    expect(displayDistanceKm("81.80")).toBe("81.8 km (51 miles)")
+    expect(displayDistanceKm(290)).toBe("290 km (180 miles)")
+    expect(displayDistanceKm(14)).toBe("14 km (9 miles)")
   })
 
   it("returns null for missing or non-positive distances", () => {
@@ -49,22 +53,32 @@ describe("displayDistanceKm", () => {
     expect(displayDistanceKm("not a number")).toBeNull()
   })
 
+  it("routes official distance phrases through the shared formatter", () => {
+    expect(displayDistanceKm("about 15–20 km")).toBe(
+      "about 15–20 km (9–12 miles)"
+    )
+  })
+
   it("prefixes map-measured rows with about at their current and later values", () => {
     const mex = {
       id: "5a181421-d911-4ace-9d49-da3ad4b78bc6",
       airportCode: "MEX"
     }
-    expect(displayDistanceKm("10", mex)).toBe("about 10 km (6 mi)")
-    expect(displayDistanceKm("10.00", mex)).toBe("about 10 km (6 mi)")
-    expect(displayDistanceKm(12, mex)).toBe("about 12 km (7 mi)")
-    expect(displayDistanceKm("10", { id: mex.id })).toBe("about 10 km (6 mi)")
+    expect(displayDistanceKm("10", mex)).toBe("about 10 km (6 miles)")
+    expect(displayDistanceKm("10.00", mex)).toBe("about 10 km (6 miles)")
+    expect(displayDistanceKm(12, mex)).toBe("about 12 km (7 miles)")
+    expect(displayDistanceKm("10", { id: mex.id })).toBe(
+      "about 10 km (6 miles)"
+    )
   })
 
   it("falls back to the airport code when no row id is available", () => {
     expect(displayDistanceKm("10", { airportCode: "MEX" })).toBe(
-      "about 10 km (6 mi)"
+      "about 10 km (6 miles)"
     )
-    expect(displayDistanceKm("5", { airportCode: "LAS" })).toBe("5 km (3 mi)")
+    expect(displayDistanceKm("5", { airportCode: "LAS" })).toBe(
+      "5 km (3.1 miles)"
+    )
   })
 
   it("leaves LAS and official distances without a listed id bare", () => {
@@ -73,21 +87,21 @@ describe("displayDistanceKm", () => {
         id: "94e49294-45be-44b5-b31b-d27026c8a628",
         airportCode: "LAS"
       })
-    ).toBe("5 km (3 mi)")
+    ).toBe("5 km (3.1 miles)")
     expect(displayDistanceKm(29, { id: "not-a-listed-row" })).toBe(
-      "29 km (18 mi)"
+      "29 km (18 miles)"
     )
     expect(displayDistanceKm(50, { id: "not-a-listed-row" })).toBe(
-      "50 km (31 mi)"
+      "50 km (31 miles)"
     )
-    expect(displayDistanceKm(29)).toBe("29 km (18 mi)")
-    expect(displayDistanceKm(50)).toBe("50 km (31 mi)")
+    expect(displayDistanceKm(29)).toBe("29 km (18 miles)")
+    expect(displayDistanceKm(50)).toBe("50 km (31 miles)")
   })
 
   it("does not let the code override an unlisted row id", () => {
     expect(
       displayDistanceKm("10", { id: "some-other-row", airportCode: "MEX" })
-    ).toBe("10 km (6 mi)")
+    ).toBe("10 km (6 miles)")
   })
 })
 
@@ -158,6 +172,14 @@ describe("airportsForCircuit", () => {
 
     const istanbul = airportsForCircuit({ id: "c3", name: "Istanbul Park" })
     expect(istanbul.map(a => a.airportCode)).toEqual(["SAW", "IST"])
+    expect(istanbul[0].distanceFromCircuit).toBe("about 15–20 km")
+    expect(istanbul[0].transferTime).toBeNull()
+    expect(displayDistanceKm(istanbul[0].distanceFromCircuit)).toBe(
+      "about 15–20 km (9–12 miles)"
+    )
+    expect(curatedAirportMeta("Istanbul Park", "SAW")?.distanceLabel).toBe(
+      "about 15–20 km"
+    )
 
     const sepang = airportsForCircuit({
       id: "c4",
@@ -253,5 +275,119 @@ describe("curatedAirportMeta and displayAirportTransferTime", () => {
         transferTime: "About 53 minutes"
       })
     ).toBe("About 53 minutes")
+  })
+})
+
+describe("Japan and Singapore locator coordinates", () => {
+  it("plots NGO, NKM, SIN and XSP for the race locators", () => {
+    expect(airportCoordinates("NGO")?.latitude).toBeCloseTo(34.858, 3)
+    expect(airportCoordinates("NGO")?.longitude).toBeCloseTo(136.805, 3)
+    expect(airportCoordinates("NKM")?.latitude).toBeCloseTo(35.256, 2)
+    expect(airportCoordinates("SIN")?.latitude).toBeCloseTo(1.36, 1)
+    expect(airportCoordinates("XSP")?.longitude).toBeCloseTo(103.868, 2)
+  })
+})
+
+describe("official airport URLs for previously unlinked codes", () => {
+  it("has a real official page for each listed code", () => {
+    const expected: Record<string, string> = {
+      BFV: "https://minisite.airports.go.th/buriram/home",
+      FSZ: "https://www.mtfuji-shizuokaairport.jp/english/",
+      GRB: "https://www.flygrb.com/",
+      GRQ: "https://www.groningenairport.nl/en",
+      GYN: "https://www4.infraero.gov.br/aeroportos/aeroporto-de-goiania-santa-genoveva/",
+      KUL: "https://www.malaysiaairports.com.my/en/klia1",
+      MFD: "https://mansfieldlahmairport.com/",
+      SBM: "https://www.sheboygancounty.com/departments/departments-r-z/transportation/airport"
+    }
+    for (const [code, href] of Object.entries(expected)) {
+      expect(officialAirportUrl(code)).toBe(href)
+    }
+  })
+})
+
+function repoAirportCodes(): string[] {
+  const root = process.cwd()
+  const codes = new Set<string>()
+
+  const hubDir = path.join(root, "content/circuit-hubs")
+  for (const file of readdirSync(hubDir)) {
+    if (!file.endsWith(".json")) continue
+    const text = readFileSync(path.join(hubDir, file), "utf8")
+    for (const match of text.matchAll(/"code"\s*:\s*"([A-Z]{3})"/g)) {
+      codes.add(match[1])
+    }
+  }
+
+  for (const file of [
+    "lib/travel-hub-circuits.ts",
+    "lib/travel-hub-circuits.test.ts"
+  ]) {
+    const text = readFileSync(path.join(root, file), "utf8")
+    for (const match of text.matchAll(/"([A-Z]{3})"/g)) codes.add(match[1])
+  }
+
+  for (const list of Object.values(OFFICIAL_CIRCUIT_AIRPORTS)) {
+    for (const airport of list) codes.add(airport.airportCode)
+  }
+
+  const urls = readFileSync(
+    path.join(root, "lib/official-airport-urls.ts"),
+    "utf8"
+  )
+  for (const match of urls.matchAll(/^\s{2}([A-Z]{3}):/gm)) {
+    codes.add(match[1])
+  }
+
+  return [...codes].sort()
+}
+
+describe("airportCoordinates covers every listed airport", () => {
+  it("resolves every IATA code named in the travel content", () => {
+    const codes = repoAirportCodes()
+    expect(codes.length).toBeGreaterThan(50)
+    const missing = codes.filter(code => airportCoordinates(code) == null)
+    expect(missing).toEqual([])
+  })
+
+  it("resolves the airports used by race-page locator maps", () => {
+    const codes = [
+      "IND",
+      "ORD",
+      "CDG",
+      "NTE",
+      "FSZ",
+      "HND",
+      "NRT",
+      "LAX",
+      "LGB",
+      "BER",
+      "LEJ",
+      "PRG",
+      "KUL",
+      "NGO",
+      "NKM",
+      "SIN",
+      "XSP"
+    ]
+    for (const code of codes) {
+      expect(airportCoordinates(code), code).not.toBeNull()
+    }
+  })
+
+  it("matches known coordinates within a small tolerance", () => {
+    const known: Record<string, [number, number]> = {
+      IND: [39.7173, -86.2944],
+      CDG: [49.009, 2.5541],
+      LAX: [33.9425, -118.408],
+      BER: [52.3617, 13.5023],
+      HND: [35.5497, 139.787]
+    }
+    for (const [code, [latitude, longitude]] of Object.entries(known)) {
+      const point = airportCoordinates(code)
+      expect(point, code).not.toBeNull()
+      expect(point!.latitude).toBeCloseTo(latitude, 2)
+      expect(point!.longitude).toBeCloseTo(longitude, 2)
+    }
   })
 })

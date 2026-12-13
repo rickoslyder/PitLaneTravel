@@ -1,7 +1,11 @@
 import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
+import { rehypeGuideSections } from "@/components/guides/rehype-guide-sections"
 import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
-import { rehypeTableSectionTitles } from "@/components/guides/guide-markdown"
+import {
+  rehypeTableCellLabels,
+  rehypeTableSectionTitles
+} from "@/components/guides/guide-markdown"
 import { regionLabelForTable } from "@/lib/guide-table-scroll"
 import { AFFILIATE_LINK_REL } from "@/lib/race-hub-subpages"
 import Link from "next/link"
@@ -128,14 +132,22 @@ export function RaceHubArticle({
         {children}
       </th>
     ),
-    td: ({ children }) => <td className="border-b px-3 py-2">{children}</td>
+    td: ({ children, node: _node, ...props }) => (
+      <td {...props} className="border-b px-3 py-2">
+        <span className="guide-tracker-value">{children}</span>
+      </td>
+    )
   }
 
   return (
     <div className="prose prose-neutral dark:prose-invert max-w-none">
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
-        rehypePlugins={[rehypeTableSectionTitles]}
+        rehypePlugins={[
+          rehypeTableCellLabels,
+          rehypeTableSectionTitles,
+          rehypeGuideSections
+        ]}
         components={components}
       >
         {articleMarkdown(source)}

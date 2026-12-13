@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Lusail International Circuit</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M601.1 440.0L573.8 380.9L580.3 358.5L600.9 343.3L631.0 346.5L726.9 403.9L762.7 394.2L773.2 371.2L772.9 282.2L783.6 252.3L927.0 95.1L961.4 88.0L1014.8 132.1L1021.9 160.6L923.3 278.0L925.3 302.1L947.3 306.7L1117.6 240.4L1146.6 249.7L1159.4 277.2L1152.4 299.3L1099.8 361.2L1073.2 436.2L961.9 471.2L948.2 489.9L952.6 512.7L1001.7 556.6L1073.6 584.7L1124.7 587.7L1263.0 571.5L1288.8 577.4L1310.5 596.2L1342.6 653.3L1346.2 685.9L1293.2 771.1L1274.8 783.5L1106.0 754.6L1076.7 762.6L962.8 975.3L944.1 990.8L920.6 992.0L897.8 975.4L601.1 440.0Z" stroke-width="20"/>
+  <path class="trace" d="M681.1 654.5 L740.6 621.5" stroke-width="28"/>
+</svg>

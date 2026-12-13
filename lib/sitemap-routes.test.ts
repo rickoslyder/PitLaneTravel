@@ -25,6 +25,12 @@ describe("sitemap static paths", () => {
     expect(staticSitemapUrl("/packages")).toBe(
       "https://www.pitlanetravel.com/packages"
     )
+    for (const path of ["/flights", "/hotels", "/transport"] as const) {
+      expect(SITEMAP_STATIC_PATHS).toContain(path)
+      expect(staticSitemapUrl(path)).toBe(
+        `https://www.pitlanetravel.com${path}`
+      )
+    }
     expect(SITEMAP_STATIC_PATHS).toContain("/cancellation")
     expect(staticSitemapUrl("/cancellation")).toBe(
       "https://www.pitlanetravel.com/cancellation"
@@ -82,13 +88,22 @@ describe("isSitemapIndexableRace", () => {
     ).toBe(true)
   })
 
-  it("drops cancelled races and races without a slug", () => {
+  it("keeps the cancelled races whose pages are still published", () => {
     expect(
       isSitemapIndexableRace({
         slug: "bahrain-grand-prix-2026-f1-2026",
         status: "cancelled"
       })
-    ).toBe(false)
+    ).toBe(true)
+    expect(
+      isSitemapIndexableRace({
+        slug: "saudi-arabian-grand-prix-2026-f1-2026",
+        status: "cancelled"
+      })
+    ).toBe(true)
+  })
+
+  it("drops races without a slug", () => {
     expect(
       isSitemapIndexableRace({
         slug: null,
@@ -117,6 +132,9 @@ describe("sitemap route", () => {
     expect(source).not.toMatch(/racesTable\.season/)
     expect(source).not.toMatch(/eq\(\s*seriesTable\.slug/)
     expect(source).not.toMatch(/\.limit\(/)
+    // Cancelled race pages are still published, so the query must not drop
+    // them; only races without a slug stay out.
+    expect(source).not.toContain('ne(racesTable.status, "cancelled")')
   })
 })
 
@@ -223,8 +241,8 @@ describe("sitemap catalogue", () => {
     expect(urls).toContain(`${SITE_ORIGIN}/races/upcoming-grand-prix-2027`)
     expect(urls).toContain(`${SITE_ORIGIN}/races/weekend-ended-2026`)
     expect(urls).toContain(`${SITE_ORIGIN}/races/past-grand-prix-2025/history`)
-    expect(urls).not.toContain(`${SITE_ORIGIN}/races/cancelled-grand-prix-2026`)
-    expect(urls).not.toContain(
+    expect(urls).toContain(`${SITE_ORIGIN}/races/cancelled-grand-prix-2026`)
+    expect(urls).toContain(
       `${SITE_ORIGIN}/races/cancelled-grand-prix-2026/history`
     )
     expect(urls).not.toContain(`${SITE_ORIGIN}/races/compare`)
@@ -270,6 +288,25 @@ describe("sitemap catalogue", () => {
         sections: [{ id: "races" }, { id: "getting-there" }]
       })
     ).toBeUndefined()
+  })
+
+  it("lists the two cancelled F1 2026 slugs that were missing from live", () => {
+    const entries = sitemapRaceDetailEntries([
+      {
+        slug: "bahrain-grand-prix-2026-f1-2026",
+        status: "cancelled",
+        updatedAt: new Date("2026-03-14T00:00:00.000Z")
+      },
+      {
+        slug: "saudi-arabian-grand-prix-2026-f1-2026",
+        status: "cancelled",
+        updatedAt: new Date("2026-03-14T00:00:00.000Z")
+      }
+    ])
+    expect(entries.map(entry => entry.url)).toEqual([
+      `${SITE_ORIGIN}/races/bahrain-grand-prix-2026-f1-2026`,
+      `${SITE_ORIGIN}/races/saudi-arabian-grand-prix-2026-f1-2026`
+    ])
   })
 
   it("does not noindex a finished race page", () => {

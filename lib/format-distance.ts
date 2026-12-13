@@ -1,12 +1,13 @@
 /**
  * One distance format for the site: kilometres first, miles in brackets.
  *
- * - Tiles, rows and tables (short): "29 km (18 mi)", "about 44 km (27 mi)".
+ * - Tiles, rows and tables (short): "29 km (18 miles)".
  * - Sentences (long): "about 29 km (18 miles)", "500 m (about 0.5 miles)".
  *
  * Kilometres keep the figure as given, so an official number is never
  * rounded. Miles are a conversion: whole miles from 5 miles up, and below
- * that the nearest half mile, never less than 0.5.
+ * that one decimal place (half-up rounding), never snapped to a half mile and
+ * never floored at 0.5.
  */
 
 export const KM_PER_MILE = 1.609344
@@ -22,7 +23,7 @@ function trimNumber(value: number, decimals: number): string {
 export function kmToMiles(km: number): number {
   const miles = km / KM_PER_MILE
   if (miles >= 5) return Math.round(miles)
-  return Math.max(0.5, Math.round(miles * 2) / 2)
+  return Math.round(miles * 10) / 10
 }
 
 /** Miles for a kilometre figure, as display text without the unit. */
@@ -30,9 +31,14 @@ export function kmToMilesText(km: number): string {
   return String(kmToMiles(km))
 }
 
-/** Kilometres as given, up to two decimals, without trailing zeros. */
+/** Kilometres as given, without trailing zeros or floating-point noise. */
 export function kmText(km: number): string {
-  return trimNumber(km, 2)
+  return trimNumber(km, 6)
+}
+
+/** Always spelt out: "1 mile", "18 miles". */
+export function milesUnit(miles: number): string {
+  return miles === 1 ? "mile" : "miles"
 }
 
 function milesLabel(
@@ -41,8 +47,8 @@ function milesLabel(
   approximate: boolean
 ): string {
   const miles = kmToMiles(km)
-  if (style === "short") return `${miles} mi`
-  const unit = miles === 1 ? "mile" : "miles"
+  const unit = milesUnit(miles)
+  if (style === "short") return `${miles} ${unit}`
   // A small conversion is rough, so say so, unless the km already does.
   const about = miles < 5 && !approximate ? "about " : ""
   return `${about}${miles} ${unit}`
@@ -51,7 +57,10 @@ function milesLabel(
 export interface FormatDistanceOptions {
   /** Map-measured figures read "about N km". Official figures stay bare. */
   approximate?: boolean
-  /** "short" (default) for tiles, rows and tables; "long" for sentences. */
+  /**
+   * "short" (default) for tiles, rows and tables; "long" for sentences, which
+   * also says "about" before a rough conversion under 5 miles.
+   */
   style?: DistanceUnitStyle
 }
 
@@ -71,7 +80,7 @@ const KM_FIGURE =
 
 /**
  * Adds miles after every "N km" or "N–M km" in text that is already worded
- * for display, e.g. "about 15–20 km" becomes "about 15–20 km (9–12 mi)".
+ * for display, e.g. "about 15–20 km" becomes "about 15–20 km (9–12 miles)".
  * A figure that already carries miles in brackets is left alone, as is a km
  * figure that is the bracketed conversion of miles-first copy, and speeds
  * ("km/h"). Running text through twice changes nothing. Race names such as "Qatar 1812 km" are not distances, so
@@ -80,13 +89,27 @@ const KM_FIGURE =
 /** Text just before a km figure that is itself the conversion of a miles figure. */
 const AFTER_MILES = /\b(?:mi|miles?)\s*\(\s*(?:about\s+)?$/i
 
+/** A miles figure written with the abbreviation "mi". */
+const MI_UNIT = /(\d+(?:\.\d+)?)\s*mi\b/gi
+
+/**
+ * Spell out a miles figure that still uses "mi", e.g. "18 mi" → "18 miles",
+ * "1 mi" → "1 mile". The figure itself is kept as written. Use this, rather
+ * than withMiles, for published copy that should only lose the abbreviation.
+ */
+export function spellOutMiles(text: string): string {
+  return text.replace(MI_UNIT, (_match, value: string) => {
+    const unit = Number(value) === 1 ? "mile" : "miles"
+    return `${value} ${unit}`
+  })
+}
+
 export function withMiles(
   text: string,
   style: DistanceUnitStyle = "short"
 ): string {
-  return text.replace(
-    KM_FIGURE,
-    (match, about, first, dash, second, offset) => {
+  return spellOutMiles(
+    text.replace(KM_FIGURE, (match, about, first, dash, second, offset) => {
       // Miles-first copy ("about 14 miles (23 km)") is already converted.
       const before = text.slice(0, offset as number)
       if (AFTER_MILES.test(before)) return match
@@ -99,9 +122,7 @@ export function withMiles(
       const b = Number(second)
       if (!Number.isFinite(b) || b <= 0) return match
       const sep = "\u2013"
-      const unit =
-        style === "short" ? "mi" : kmToMiles(b) === 1 ? "mile" : "miles"
-      return `${lead}${first}${sep}${second} km (${kmToMiles(a)}${sep}${kmToMiles(b)} ${unit})`
-    }
+      return `${lead}${first}${sep}${second} km (${kmToMiles(a)}${sep}${kmToMiles(b)} ${milesUnit(kmToMiles(b))})`
+    })
   )
 }

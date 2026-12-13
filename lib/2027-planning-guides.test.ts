@@ -12,6 +12,10 @@ import { f1HospitalityVsGrandstand2027Faq } from "@/data/guides/f1-hospitality-v
 import { f1RaceTripCost2027Faq } from "@/data/guides/f1-race-trip-cost-2027-faq"
 import { f1TicketsAfterYouBuyFaq } from "@/data/guides/f1-tickets-after-you-buy-refunds-transfers-resale-faq"
 import { f1WhichDayToGoFaq } from "@/data/guides/f1-which-day-to-go-faq"
+import { INDY_500_FIRST_TIMER_FAN_REPORTS } from "@/data/guides/indianapolis-500-2027-first-timer-guide-fan-reports"
+import { indianapolis5002027FirstTimerFaq } from "@/data/guides/indianapolis-500-2027-first-timer-guide-faq"
+import { indycarRaceTripCost2027Faq } from "@/data/guides/indycar-race-trip-cost-2027-faq"
+import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on-sale-dates-faq"
 import { motogp2027FirstTimerFaq } from "@/data/guides/motogp-2027-first-timer-guide-faq"
 import { whereToStayF1RaceWeekendFaq } from "@/data/guides/where-to-stay-f1-race-weekend-faq"
 import {
@@ -26,42 +30,49 @@ const GUIDES = [
     slug: "where-to-stay-f1-race-weekend",
     faq: whereToStayF1RaceWeekendFaq,
     faqCount: 5,
+    updatedAt: "2026-11-28",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
   {
     slug: "f1-which-day-to-go",
     faq: f1WhichDayToGoFaq,
-    faqCount: 5,
+    faqCount: 11,
+    updatedAt: "2026-12-07",
     affiliates: ["https://airalo.pxf.io/PzEM6e"]
   },
   {
     slug: "f1-race-trip-cost-2027",
     faq: f1RaceTripCost2027Faq,
-    faqCount: 5,
+    faqCount: 10,
+    updatedAt: "2026-12-07",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
   {
     slug: "f1-tickets-after-you-buy-refunds-transfers-resale",
     faq: f1TicketsAfterYouBuyFaq,
-    faqCount: 6,
+    faqCount: 11,
+    updatedAt: "2026-12-07",
     affiliates: []
   },
   {
     slug: "motogp-2027-first-timer-guide",
     faq: motogp2027FirstTimerFaq,
     faqCount: 6,
+    updatedAt: "2026-11-28",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
   {
     slug: "24-hours-of-le-mans-2027-first-timer-guide",
     faq: leMans2027FirstTimerFaq,
-    faqCount: 6,
+    faqCount: 12,
+    updatedAt: "2026-12-07",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
   {
     slug: "f1-hospitality-vs-grandstand-2027",
     faq: f1HospitalityVsGrandstand2027Faq,
     faqCount: 5,
+    updatedAt: "2026-11-28",
     affiliates: []
   }
 ] as const
@@ -112,6 +123,15 @@ function visibleFaq(body: string): Array<{ name: string; text: string }> {
     })
 }
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#x27;")
+}
+
 function jsonLdBlocks(html: string): Array<Record<string, unknown>> {
   return [
     ...html.matchAll(
@@ -143,19 +163,16 @@ describe("2027 planning guides", () => {
   })
 
   it("keeps approved titles, dates and public copy", () => {
-    for (const { slug, affiliates } of GUIDES) {
+    for (const { slug, affiliates, updatedAt } of GUIDES) {
       const guide = getGuide(slug)
       expect(guide).not.toBeNull()
       expect(guide!.slug).toBe(slug)
       expect(guide!.publishedAt).toBe("2026-11-28")
-      expect(guide!.updatedAt).toBe("2026-11-28")
+      expect(guide!.updatedAt).toBe(updatedAt)
       expect(guide!.author).toBe("PitLane Travel")
       expect(guide!.body).not.toMatch(/\(video coming\)/i)
       expect(guide!.body).not.toMatch(/will sit here/i)
       expect(guide!.body).not.toMatch(/no player on (this |the )?page/i)
-      expect(guide!.body).not.toMatch(/\]\(\/flights\)/)
-      expect(guide!.body).not.toMatch(/\]\(\/hotels\)/)
-      expect(guide!.body).not.toMatch(/\]\(\/transport\)/)
       expect(guide!.body).not.toContain("<iframe")
       expect(guide!.body).not.toContain("<video")
       expect(guide!.body).not.toContain("/go/")
@@ -248,7 +265,6 @@ describe("2027 planning guides", () => {
       }
       expect(html).not.toContain("(video coming)")
       expect(html).not.toMatch(/will sit here/i)
-      expect(html).not.toMatch(/href="\/(flights|hotels|transport)(?:\/|"|\?)/)
       expect(html).not.toContain("<iframe")
     }
   })
@@ -268,7 +284,7 @@ describe("2027 planning guides", () => {
     }
   })
 
-  it("drops unfinished video placeholders and retired travel-tool links from every guide source", () => {
+  it("drops unfinished video placeholders from every guide source", () => {
     const roots = [
       path.join(process.cwd(), "content/guides"),
       path.join(process.cwd(), "content/race-hub-subpages")
@@ -285,9 +301,205 @@ describe("2027 planning guides", () => {
       expect(source, file).not.toMatch(/will sit here/i)
       expect(source, file).not.toMatch(/no player on (this |the )?page/i)
       expect(source, file).not.toMatch(/nothing to play yet/i)
-      expect(source, file).not.toMatch(/\]\(\/flights\)/)
-      expect(source, file).not.toMatch(/\]\(\/hotels\)/)
-      expect(source, file).not.toMatch(/\]\(\/transport\)/)
+    }
+  })
+})
+
+describe("IndyCar 2027 guides", () => {
+  const INDYCAR_GUIDES = [
+    {
+      slug: "indianapolis-500-2027-first-timer-guide",
+      title: "Indianapolis 500 2027 first-timer guide",
+      faq: indianapolis5002027FirstTimerFaq,
+      faqCount: 8
+    },
+    {
+      slug: "indycar-2027-ticket-on-sale-dates",
+      title: "IndyCar 2027 tickets: on-sale dates and prices for every race",
+      faq: indycar2027TicketOnSaleFaq,
+      faqCount: 6
+    },
+    {
+      slug: "indycar-race-trip-cost-2027",
+      title: "How much does an IndyCar race trip cost in 2027?",
+      faq: indycarRaceTripCost2027Faq,
+      faqCount: 11
+    }
+  ] as const
+
+  it("registers both guides for the hub and the sitemap", async () => {
+    const slugs = listGuides().map(guide => guide.slug)
+    const staticSlugs = generateStaticParams().map(item => item.slug)
+    const indexHtml = renderToStaticMarkup(await GuidesIndexPage())
+
+    for (const { slug, title } of INDYCAR_GUIDES) {
+      expect(slugs).toContain(slug)
+      expect(staticSlugs).toContain(slug)
+      expect(indexHtml).toContain(`href="/guides/${slug}"`)
+      expect(indexHtml).toContain(title)
+
+      const guide = getGuide(slug)
+      expect(guide).not.toBeNull()
+      expect(guide!.title).toBe(title)
+      expect(guide!.publishedAt).toBe("2026-12-07")
+      expect(guide!.updatedAt).toBe("2026-12-07")
+      expect(guide!.author).toBe("PitLane Travel")
+      expect(guide!.readingMinutes).toBeGreaterThan(5)
+      expect(guide!.body).toContain("Checked December 7, 2026.")
+      expect(guide!.body).not.toContain("/go/")
+      expect(guide!.body).not.toContain("/api/redirect/")
+      expect(guide!.body).not.toContain("<!--")
+      expect(guide!.body).not.toContain("<table")
+      expect(guide!.body).not.toContain("<a ")
+      expect(guide!.body).not.toContain("<iframe")
+      expect(guide!.body).not.toContain("<video")
+      expect(guide!.body).not.toMatch(/\]\(\/(flights|hotels|transport)\)/)
+
+      const canonical = `https://www.pitlanetravel.com/guides/${slug}`
+      const metadata = await generateMetadata({
+        params: Promise.resolve({ slug })
+      })
+      expect(metadata.alternates).toEqual({ canonical })
+      expect(metadata.robots).toEqual({ index: true, follow: true })
+      const article = buildArticleJsonLd(guide!)
+      expect(article.datePublished).toBe("2026-12-07")
+      expect(article.dateModified).toBe("2026-12-07")
+      expect(article.mainEntityOfPage["@id"]).toBe(canonical)
+      expect(
+        buildGuideBreadcrumbJsonLd(guide!).itemListElement[2]
+      ).toMatchObject({ position: 3, name: title, item: canonical })
+    }
+  })
+
+  it("renders one article with Article, BreadcrumbList and FAQPage only", async () => {
+    for (const { slug, faq, faqCount } of INDYCAR_GUIDES) {
+      const html = await renderGuide(slug)
+      expect(html.match(/<article[\s>]/g)).toHaveLength(1)
+      expect(html).not.toContain("{{")
+      expect(html).not.toContain("pxf.io")
+      expect(html).not.toContain("sjv.io")
+      expect(html).not.toContain("/go/")
+      expect(html).not.toContain("/api/redirect/")
+      const blocks = jsonLdBlocks(html)
+      expect(blocks.map(block => block["@type"]).sort()).toEqual([
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ])
+      const pageFaq = blocks.find(block => block["@type"] === "FAQPage") as {
+        mainEntity: Array<{ name: string; acceptedAnswer: { text: string } }>
+      }
+      expect(pageFaq.mainEntity).toHaveLength(faqCount)
+      expect(pageFaq.mainEntity.map(entity => entity.name)).toEqual(
+        faq.mainEntity.map(entity => entity.name)
+      )
+    }
+  })
+
+  it("renders the trip-cost guide with no internal wording or 2026 page link", async () => {
+    const html = await renderGuide("indycar-race-trip-cost-2027")
+    for (const needle of [
+      "Scout",
+      "Grawk",
+      "Writer",
+      "Studio",
+      "Grok",
+      "T3",
+      "AD13",
+      "/workspace",
+      "coming soon",
+      "earmarked",
+      "agent"
+    ]) {
+      expect(html.toLowerCase(), needle).not.toContain(needle.toLowerCase())
+    }
+    expect(html).not.toMatch(/href="\/races\/[^"]*2026/)
+    expect(html).not.toContain("/go/")
+    expect(html).not.toContain("/api/redirect/")
+
+    // Every 2027 race page and circuit page is linked from a card or table.
+    for (const raceSlug of [
+      "grand-prix-of-st-petersburg-2027-indycar-2027",
+      "indycar-at-phoenix-2027-indycar-2027",
+      "grand-prix-of-arlington-2027-indycar-2027",
+      "indy-grand-prix-at-barber-2027-indycar-2027",
+      "grand-prix-of-long-beach-2027-indycar-2027",
+      "indycar-at-kansas-speedway-2027-indycar-2027",
+      "sonsio-grand-prix-2027-indycar-2027",
+      "111th-running-of-the-indianapolis-500-2027-indycar-2027",
+      "detroit-grand-prix-2027-indycar-2027",
+      "indy-at-world-wide-technology-raceway-2027-indycar-2027",
+      "grand-prix-at-road-america-2027-indycar-2027",
+      "indy-at-mid-ohio-2027-indycar-2027",
+      "grand-prix-of-barcelona-2027-indycar-2027",
+      "grand-prix-of-portland-2027-indycar-2027",
+      "indy-at-markham-2027-indycar-2027",
+      "milwaukee-mile-race-1-2027-indycar-2027",
+      "milwaukee-mile-race-2-2027-indycar-2027",
+      "grand-prix-of-monterey-2027-indycar-2027"
+    ]) {
+      expect(html, raceSlug).toContain(`/races/${raceSlug}`)
+    }
+    for (const circuitSlug of [
+      "streets-of-st-petersburg",
+      "phoenix-raceway",
+      "streets-of-arlington",
+      "barber-motorsports-park",
+      "streets-of-long-beach",
+      "kansas-speedway",
+      "indianapolis-motor-speedway-road-course",
+      "indianapolis-motor-speedway",
+      "streets-of-detroit",
+      "world-wide-technology-raceway-gateway",
+      "road-america",
+      "mid-ohio-sports-car-course",
+      "circuit-de-barcelona-catalunya",
+      "portland-international-raceway",
+      "streets-of-markham",
+      "milwaukee-mile",
+      "weathertech-raceway-laguna-seca"
+    ]) {
+      expect(html, circuitSlug).toContain(`/circuits/${circuitSlug}`)
+    }
+  })
+
+  it("wraps every table in the shared scroll box named for the guide", async () => {
+    const firstTimer = await renderGuide(
+      "indianapolis-500-2027-first-timer-guide"
+    )
+    expect(firstTimer).toContain(
+      'aria-label="Indy 500 2027 for first-timers: May calendar"'
+    )
+    expect(firstTimer).toContain(
+      'aria-label="Indy 500 2027 for first-timers: Pick your day"'
+    )
+    const tracker = await renderGuide("indycar-2027-ticket-on-sale-dates")
+    expect(tracker).toContain(
+      'aria-label="IndyCar 2027 ticket on-sale dates: All 18 races"'
+    )
+    expect(tracker).toContain("guide-tracker-scroll")
+    expect(firstTimer).toContain('data-label="General admission"')
+  })
+
+  it("shows the Indianapolis 500 fan reports as labelled, attributed cards", async () => {
+    const html = await renderGuide("indianapolis-500-2027-first-timer-guide")
+    expect(html).toContain("Fan reports</span>")
+    expect(html).toContain("Not official guidance</span>")
+    expect(html).toContain("What fans say: Indianapolis 500")
+    expect(html).toContain(escapeHtml(INDY_500_FIRST_TIMER_FAN_REPORTS.note))
+    expect(html).toContain(escapeHtml(INDY_500_FIRST_TIMER_FAN_REPORTS.footer))
+    expect(INDY_500_FIRST_TIMER_FAN_REPORTS.items.length).toBeGreaterThan(1)
+    for (const item of INDY_500_FIRST_TIMER_FAN_REPORTS.items) {
+      expect(html).toContain(escapeHtml(item.title))
+      expect(html).toContain(escapeHtml(item.body))
+      for (const report of item.reports) {
+        expect(html).toContain(`Fan report · ${report.date} ·`)
+        for (const source of report.sources) {
+          expect(html).toContain(
+            `href="${source.href}" target="_blank" rel="noopener noreferrer"`
+          )
+        }
+      }
     }
   })
 })

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Streets of Detroit</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1311.5 215.9L269.6 837.9L283.1 860.9L500.7 747.4L643.3 992.0L781.6 913.0L831.8 946.5L923.3 904.9L1265.5 701.7L1190.8 561.0L1650.4 293.3L1551.0 88.0L1318.6 212.2Z" stroke-width="20"/>
+  <path class="trace" d="M1379.3 411.9 L1413.5 470.6" stroke-width="28"/>
+</svg>

@@ -1,0 +1,46 @@
+/* Small card tables: below 360 px each row becomes a card that names every
+   column, so no column is cut off on the narrowest phones. */
+@media (max-width: 359px) {
+  .card-table-wrap {
+    overflow-x: visible;
+    border: 0;
+    border-radius: 0;
+  }
+  .card-table,
+  .card-table tbody {
+    display: block;
+  }
+  .card-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .card-table tbody tr {
+    display: block;
+    margin-bottom: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid hsl(var(--border));
+    border-radius: calc(var(--radius) - 2px);
+  }
+  .card-table tbody tr:last-child {
+    margin-bottom: 0;
+  }
+  .card-table tbody th,
+  .card-table tbody td {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.25rem 0;
+    text-align: right;
+  }
+  .card-table tbody th::before,
+  .card-table tbody td::before {
+    content: attr(data-column);
+    color: hsl(var(--muted-foreground));
+    font-weight: 400;
+    text-align: left;
+  }
+}

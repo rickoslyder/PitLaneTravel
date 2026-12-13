@@ -1337,19 +1337,33 @@ test.describe("circuit hubs for every series", () => {
   })
 })
 
-test.describe("retired travel tools", () => {
-  for (const path of [
-    "/flights",
-    "/hotels",
-    "/transport",
-    "/flights/",
-    "/hotels/",
-    "/transport/"
-  ]) {
-    test(`${path} moves permanently to /circuits`, async ({ request }) => {
+test.describe("travel hubs", () => {
+  for (const path of ["/flights", "/hotels", "/transport"]) {
+    test(`${path} is a 200 indexable page`, async ({ request }) => {
       const response = await request.get(path, { maxRedirects: 0 })
-      expect(response.status(), path).toBe(301)
-      expect(response.headers()["location"], path).toBe("/circuits")
+      expect(response.status(), path).toBe(200)
+      const html = await response.text()
+      expect(html, path).not.toMatch(
+        /<meta[^>]+name=["']robots["'][^>]+content=["'][^"']*noindex/i
+      )
+      expect(html, path).toMatch(
+        new RegExp(
+          `<link[^>]+rel=["']canonical["'][^>]+href=["']https://www.pitlanetravel.com${path}["']`,
+          "i"
+        )
+      )
+    })
+
+    test(`${path}/ is a one-hop slash redirect to ${path}`, async ({
+      request
+    }) => {
+      const response = await request.get(`${path}/`, { maxRedirects: 0 })
+      expect(response.status(), `${path}/`).toBe(308)
+      const location = response.headers()["location"]
+      expect(location, `${path}/`).toBeTruthy()
+      expect(new URL(location, "http://127.0.0.1").pathname, `${path}/`).toBe(
+        path
+      )
     })
   }
 })
@@ -1371,4 +1385,67 @@ test.describe("renamed circuit slugs", () => {
       })
     }
   }
+})
+
+test.describe("dark mode contrast", () => {
+  test("axe color-contrast on the travel hubs and a race Info tab in the dark theme", async ({
+    page
+  }) => {
+    const AxeBuilder = (await import("@axe-core/playwright")).default
+
+    async function openDark(path: string) {
+      // Start each path from the light theme so SSR and hydration match.
+      // A dark localStorage value from a previous path would mismatch.
+      await page.evaluate(() => {
+        try {
+          localStorage.setItem("theme", "light")
+        } catch {
+          // First navigation may have no origin yet.
+        }
+      }).catch(() => undefined)
+      await page.goto(path)
+      const toggle = page.getByRole("button", {
+        name: /Switch to (dark|light) theme/
+      })
+      await expect(toggle).toBeVisible()
+      const label = await toggle.getAttribute("aria-label")
+      if (label === "Switch to dark theme") {
+        await toggle.click()
+      }
+      await expect(page.locator("html")).toHaveClass(/dark/)
+    }
+
+    async function brandContrastHits() {
+      const results = await new AxeBuilder({ page })
+        .withRules(["color-contrast"])
+        .analyze()
+      return results.violations.flatMap(violation =>
+        violation.nodes.filter(node =>
+          /brand-text|copper-700|Step\s*\d/i.test(
+            `${node.html} ${node.target.join(" ")} ${node.failureSummary ?? ""}`
+          )
+        )
+      )
+    }
+
+    for (const path of ["/flights", "/hotels", "/transport"] as const) {
+      await openDark(path)
+      const brandHits = await brandContrastHits()
+      expect(
+        brandHits,
+        `${path} dark contrast: ${JSON.stringify(brandHits, null, 2)}`
+      ).toEqual([])
+    }
+
+    const racePath = `/races/${E2E_RACE_SLUG}`
+    await openDark(racePath)
+    const infoTab = page.getByRole("tab", { name: "Information", exact: true })
+    await infoTab.click()
+    await expect(infoTab).toHaveAttribute("data-state", "active")
+    const raceBrandHits = await brandContrastHits()
+    expect(
+      raceBrandHits,
+      `${racePath}?tab=info dark contrast: ${JSON.stringify(raceBrandHits, null, 2)}`
+    ).toEqual([])
+  })
 })

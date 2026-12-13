@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Las Vegas Strip Circuit</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M1232.6 335.6L1215.7 331.1L1206.4 318.3L1220.3 258.8L1068.4 256.0L1063.3 246.8L1018.5 241.2L986.5 215.7L953.0 137.6L927.8 111.1L903.7 99.5L845.2 88.0L735.0 298.9L700.9 429.2L687.4 948.7L727.5 987.1L1074.2 992.0L1118.7 969.3L1218.2 857.6L1219.9 837.1L1186.9 827.7L1137.5 861.5L1115.2 864.9L1086.3 849.6L1073.1 828.3L1070.3 414.4L1187.8 416.2L1220.6 384.8L1232.6 335.6Z" stroke-width="20"/>
+  <path class="trace" d="M1133.3 901.8 L1184.0 947.1" stroke-width="28"/>
+</svg>

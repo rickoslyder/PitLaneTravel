@@ -9,14 +9,17 @@ import type { TicketListingState } from "@/components/races/tickets/ticket-avail
 import {
   PLAN_YOUR_TRIP_LABEL,
   RACE_TICKETS_CTA,
-  TICKETS_NOT_LISTED_NOTE,
   findTicketsAccessibleName,
   planYourTripAccessibleName
 } from "@/components/races/tickets/ticket-presentation"
+import { TicketNote } from "@/components/races/tickets/ticket-note"
 import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
+import { ticketChip } from "@/lib/race-tile"
+import type { CircuitType } from "@/data/indycar-circuit-types"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
 import type { RaceTiming } from "@/lib/race-calendar-window"
 import { cn } from "@/lib/utils"
+import { formatDayFirstDatesInText } from "@/lib/format-date"
 import { CalendarDays, MapPin } from "lucide-react"
 
 export type ListingCardImage = {
@@ -41,6 +44,7 @@ export type ListingCardModel = {
   dateLabel: string
   href: string
   slug?: string | null
+  season?: number | null
   cancelled: boolean
   cancellationReason: string | null
   coverage?: PublicCoverageSummary
@@ -53,6 +57,7 @@ export type ListingCardModel = {
   fallbackAccent?: string | null
   fallbackCountry: string | null
   fallbackDate?: string | null
+  fallbackCircuitType?: CircuitType | null
   fallbackAlt?: string | null
 }
 
@@ -98,9 +103,12 @@ function ListingCtas({ model }: { model: ListingCardModel }) {
           hasListings: false,
           slug: model.slug
         }) ? (
-          <p className="text-muted-foreground text-center text-xs leading-5">
-            {TICKETS_NOT_LISTED_NOTE}
-          </p>
+          <TicketNote
+            slug={model.slug}
+            seriesSlug={model.seriesSlug}
+            season={model.season}
+            className="text-muted-foreground text-center text-xs leading-5"
+          />
         ) : null}
       </div>
     )
@@ -121,6 +129,12 @@ function ListingCtas({ model }: { model: ListingCardModel }) {
 }
 
 export function ListingCardView({ model }: { model: ListingCardModel }) {
+  const chip = ticketChip({
+    slug: model.slug,
+    listingState: model.listingState,
+    finished: model.timing === "past",
+    cancelled: model.cancelled
+  })
   const badges = (
     <>
       {model.seriesLabel ? (
@@ -216,7 +230,10 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
                 className="rounded-lg"
                 accentColor={model.fallbackAccent}
                 country={model.fallbackCountry}
-                dateLabel={model.fallbackDate}
+                dateLabel={model.dateLabel || model.fallbackDate}
+                circuitType={model.fallbackCircuitType}
+                ticketLabel={chip?.label ?? null}
+                ticketStatus={chip?.status ?? null}
                 alt={model.fallbackAlt}
               />
             </div>
@@ -250,7 +267,7 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
             </div>
             {model.cancelled && model.cancellationReason ? (
               <p className="race-listing-reason text-destructive dark:text-destructive-foreground text-xs">
-                {model.cancellationReason}
+                {formatDayFirstDatesInText(model.cancellationReason)}
               </p>
             ) : null}
           </div>

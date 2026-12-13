@@ -11,7 +11,14 @@
  * reads a new database column, so the cards work before any later migration.
  */
 
-import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
+import {
+  RACE_CARD_PHOTOS,
+  type RaceCardPhotoHero
+} from "@/data/race-card-photos"
+import {
+  circuitTypeForName,
+  type CircuitType
+} from "@/data/indycar-circuit-types"
 import { formatRaceCalendarDate } from "@/lib/race-datetime"
 import { isMissingRaceImage } from "@/lib/race-image"
 import { slugify } from "@/lib/series"
@@ -27,6 +34,10 @@ export type RaceImageCredit = {
   commonsUrl: string
   /** The photo site, when the file page is not on Wikimedia Commons. */
   sourceName?: string
+  /** Links the photographer's name, where the credit asks for it. */
+  authorUrl?: string
+  /** A publication date to cite instead of a licence, where the source asks. */
+  creditDate?: string
 }
 
 /**
@@ -44,7 +55,9 @@ export function raceCardPhotoCredit(photo: RaceImageCredit): RaceImageCredit {
     licence: photo.licence,
     licenceUrl: photo.licenceUrl,
     commonsUrl: photo.commonsUrl,
-    ...(photo.sourceName ? { sourceName: photo.sourceName } : {})
+    ...(photo.sourceName ? { sourceName: photo.sourceName } : {}),
+    ...(photo.authorUrl ? { authorUrl: photo.authorUrl } : {}),
+    ...(photo.creditDate ? { creditDate: photo.creditDate } : {})
   }
 }
 
@@ -60,6 +73,7 @@ export type RaceSeriesImageOverride = {
   /** What the photograph shows. Used instead of the card caption. */
   alt?: string
   credit?: RaceImageCredit
+  hero?: RaceCardPhotoHero
 }
 
 /**
@@ -73,7 +87,8 @@ export const RACE_SERIES_IMAGE_OVERRIDES: readonly RaceSeriesImageOverride[] =
       raceSlug: race.slug,
       imageUrl: photo.src,
       alt: photo.alt,
-      credit
+      credit,
+      ...(photo.hero ? { hero: photo.hero } : {})
     }))
   })
 
@@ -131,6 +146,8 @@ export type RaceCardFallback = {
   accentColor: string | null
   country: string | null
   dateLabel: string | null
+  /** Layout family from data, or null when none is on file. */
+  circuitType: CircuitType | null
   alt: string
 }
 
@@ -138,6 +155,8 @@ export type RaceCardImage = {
   src: string | null
   alt: string
   credit: RaceImageCredit | null
+  /** Race page hero crops, where the photograph has its own. */
+  hero?: RaceCardPhotoHero
   fallback: RaceCardFallback
 }
 
@@ -269,10 +288,12 @@ export function raceCardImage(
     dateLabel
   })
   const alt = credited?.alt?.trim() || described
+  const hero = override && credited === override ? override.hero : undefined
   return {
     src,
     alt,
     credit: credited?.credit ?? null,
+    ...(hero ? { hero } : {}),
     fallback: {
       title,
       circuitName: circuitName && circuitName !== title ? circuitName : null,
@@ -280,6 +301,7 @@ export function raceCardImage(
       accentColor: clean(source.series?.accent_color),
       country,
       dateLabel,
+      circuitType: circuitTypeForName(circuitName),
       alt: described
     }
   }

@@ -10,7 +10,7 @@
       {
         "name": "Josep Tarradellas Barcelona-El Prat",
         "code": "BCN",
-        "distance": "about 44 km",
+        "distance": "about 44.9 km",
         "note": "around 40 minutes by road. Take a car or taxi, or the train into Barcelona and then Rodalies R2 Nord to Montmeló.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -42,7 +42,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "The Circuit de Barcelona-Catalunya is at Montmeló, north-east of Barcelona. It hosts the F1 Barcelona-Catalunya Grand Prix and MotoGP's Catalan Grand Prix. The details below are from the 2026 F1 mobility plan, and the 2027 plan hasn't been published yet. Checked 29 November 2026.",
+      "intro": "The Circuit de Barcelona-Catalunya is at Montmeló, north-east of Barcelona. It hosts the F1 Barcelona-Catalunya Grand Prix and MotoGP's Catalan Grand Prix. The details below are from the 2026 F1 mobility plan, and the 2027 plan hasn't been published yet. Checked November 29, 2026.",
       "notice": null,
       "cards": [
         {
@@ -52,7 +52,7 @@
           "items": [
             {
               "label": "Josep Tarradellas Barcelona-El Prat (BCN)",
-              "text": "about 44 km from the circuit, around 40 minutes by road. Take a car or taxi, or the train into Barcelona and then Rodalies R2 Nord to Montmeló."
+              "text": "about 44.9 km from the circuit, around 40 minutes by road. Take a car or taxi, or the train into Barcelona and then Rodalies R2 Nord to Montmeló."
             }
           ],
           "body": null,
@@ -90,7 +90,7 @@
         {
           "id": "free-circuit-bus",
           "title": "Free circuit bus",
-          "intro": "A free bus runs from 08:00, Friday to Sunday, from two places:",
+          "intro": "A free bus runs from 8:00 AM, Friday to Sunday, from two places:",
           "items": [
             {
               "label": "Montmeló station",
@@ -106,7 +106,7 @@
         {
           "id": "sagales-coaches",
           "title": "Sagalés coaches",
-          "intro": "Paid coaches run from Barcelona Estació del Nord (C/ Alí Bei 80, next to Arc de Triomf) from 07:45. On Saturday and Sunday there are also coaches from Lloret de Mar via the coastal towns. They arrive next to Gate 3. Book at sagales.com.",
+          "intro": "Paid coaches run from Barcelona Estació del Nord (C/ Alí Bei 80, next to Arc de Triomf) from 7:45 AM. On Saturday and Sunday there are also coaches from Lloret de Mar via the coastal towns. They arrive next to Gate 3. Book at sagales.com.",
           "items": null,
           "body": null
         },

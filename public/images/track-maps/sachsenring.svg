@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" role="img">
+  <title>Sachsenring</title>
+  <style>
+    .trace { fill: none; stroke: #8B5A2E; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+  <path class="trace" d="M88.0 423.1L195.6 866.8L260.6 922.6L1368.9 202.8L1423.7 220.4L1443.4 271.6L1356.2 418.5L1358.9 530.7L1398.8 584.6L1523.4 652.3L1546.2 739.0L1497.0 792.1L1431.0 792.0L1335.6 607.3L1238.0 549.4L1163.4 557.1L1077.3 619.8L1062.0 683.3L1128.7 846.4L1197.6 925.8L1322.3 973.1L1455.2 947.5L1684.4 754.0L1832.0 567.1L1799.3 415.6L1657.0 204.9L1426.2 106.9L1060.6 296.9L205.9 248.9L100.6 322.4L88.0 423.1Z" stroke-width="20"/>
+  
+</svg>

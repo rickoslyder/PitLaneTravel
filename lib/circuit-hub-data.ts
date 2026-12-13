@@ -10,9 +10,22 @@ import {
   circuitPhotoSrc,
   circuitPhotoSrcSet,
   findCircuitPhoto,
+  nightHeroPhoto,
+  type NightHeroPhoto,
   type CircuitPhotoSlot
 } from "@/data/circuit-photos"
+import { withGrandstandOverrides } from "@/content/grandstand-card-overrides"
 import { grandstandAnchorId } from "@/data/circuit-seating-maps/match"
+import { seatViewForStand, type SeatView } from "@/data/seat-views"
+import { circuitHubExtras } from "@/data/circuit-hub-extras"
+import {
+  grandstandDiagram,
+  type GrandstandDiagram
+} from "@/data/grandstand-diagrams"
+import {
+  INDYCAR_VENUE_PHOTOS,
+  type IndyCarPhotoImage
+} from "@/data/indycar-venue-photos"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
 import type {
   SelectCircuit,
@@ -36,6 +49,7 @@ import {
 } from "@/lib/circuit-hubs"
 import { racePagePath } from "@/lib/circuit-race-links"
 import { raceHasFinished } from "@/lib/finished-race"
+import { roundWasReplaced } from "@/lib/replaced-rounds"
 import {
   formatBestFor,
   formatCoverSun,
@@ -43,6 +57,7 @@ import {
   formatViewRating,
   grandstandComparedPhrase
 } from "@/lib/grandstand-copy"
+import { roofStatus } from "@/lib/grandstand-flags"
 import { formatRaceCalendarDate } from "@/lib/race-datetime"
 import { guideSlugForRace } from "@/lib/race-guide-links"
 import { raceDatesLabel, ticketKeyFact } from "@/lib/race-key-facts"
@@ -61,6 +76,8 @@ import {
   type StoredAirportInput
 } from "@/lib/circuit-travel-content"
 import { canonicalUrl } from "@/lib/site-metadata"
+import { withCheckedWeekend } from "@/lib/race-page-overrides"
+import { houseCreditHtml } from "@/lib/circuit-photo-credit"
 import {
   normalizeTransportList,
   type NormalizedTransportInfo,
@@ -109,7 +126,7 @@ export const CIRCUIT_HUB_SECTION_LABELS: Record<CircuitHubSectionId, string> = {
   sources: "Sources"
 }
 
-/** DOM id for a section heading. Getting around also keeps #getting-around. */
+/** DOM id for a section heading. The heading keeps #getting-around; #getting-around-on-race-weekend is an alias. */
 export function circuitHubSectionHeadingId(id: CircuitHubSectionId): string {
   return id === "getting-around" ? "getting-around-on-race-weekend" : id
 }
@@ -185,7 +202,7 @@ export interface CircuitHubRace {
   dates: string
   href: string
   sprint: boolean
-  state: "upcoming" | "live" | "finished"
+  state: "upcoming" | "live" | "finished" | "cancelled"
 }
 
 export interface CircuitHubLink {
@@ -219,6 +236,10 @@ export interface CircuitHubStand {
   priceBand: string | null
   bestFor: string | null
   photo: CircuitHubPhoto | null
+  diagram: GrandstandDiagram | null
+  /** A correction or seating statement from the checked card override. */
+  note: string | null
+  seatView: SeatView | null
 }
 
 export interface CircuitHubAirport {
@@ -264,12 +285,14 @@ export interface CircuitHubSection {
 
 /** A licensed photograph. `creditHtml` is shown wherever the photograph is. */
 export interface CircuitHubPhoto {
+  /** Set for a night photograph, which the hero shows behind the title. */
+  night?: NightHeroPhoto
   src: string
   srcSet: string
   width: number
   height: number
   alt: string
-  /** A visible caption, shown above the credit where the photo appears. */
+  /** A short caption, where the photograph needs one above its credit. */
   caption?: string
   author: string
   sourcePageUrl: string
@@ -280,7 +303,19 @@ export interface CircuitHubPhoto {
 }
 
 export type CircuitHubHeroImage =
-  | ({ kind: "licensed" } & CircuitHubPhoto)
+  | ({
+      kind: "licensed"
+      /** An upright crop of the same photograph for phones. */
+      mobile?: { src: string; width: number; height: number }
+    } & CircuitHubPhoto)
+  | {
+      kind: "indycar"
+      src: string
+      alt: string
+      photo: IndyCarPhotoImage
+      /** A 4:5 crop of the same photograph for phones. */
+      mobileSrc: string | null
+    }
   | { kind: "stored"; src: string; alt: string; credit: RaceImageCredit }
 
 export interface CircuitHub {
@@ -434,7 +469,9 @@ function toHubRace(
     href,
     sprint: race.is_sprint_weekend,
     state: finished
-      ? "finished"
+      ? roundWasReplaced(race.slug)
+        ? "cancelled"
+        : "finished"
       : race.status === "in_progress"
         ? "live"
         : "upcoming"
@@ -467,25 +504,27 @@ function hubPhoto(
   if (!photo || !licenceUrl || !sourcePageUrl) return null
   const size =
     photo.sizes.find(entry => entry.width === preferredWidth) ?? photo.sizes[0]
+  const night = nightHeroPhoto(photo)
   return {
+    ...(night ? { night } : {}),
     src: circuitPhotoSrc(photo, size.width),
     srcSet: circuitPhotoSrcSet(photo),
     width: size.width,
     height: size.height,
     alt: photo.alt?.trim() || alt,
-    caption: photo.caption,
+    ...(photo.caption?.trim() ? { caption: photo.caption.trim() } : {}),
     author: photo.author,
     sourcePageUrl,
     credit: photo.credit,
-    creditHtml: photo.creditHtml,
+    creditHtml: houseCreditHtml(photo.creditHtml),
     licence: photo.licence,
     licenceUrl
   }
 }
 
 /**
- * The licensed hero photograph when one is on file. Otherwise a credited
- * stored photograph: where Formula 1 races, only its own photographs are used;
+ * The licensed hero photograph when one is on file, then the venue's IndyCar
+ * hero. Otherwise a credited stored photograph: where Formula 1 races, only its own photographs are used;
  * elsewhere, only one filed against a race held here.
  */
 function heroImage(
@@ -495,7 +534,33 @@ function heroImage(
   formulaOne: boolean
 ): CircuitHubHeroImage | null {
   const licensed = hubPhoto(slug, "photo-hero", circuit.name, 1200)
-  if (licensed) return { kind: "licensed", ...licensed }
+  if (licensed) {
+    // A night photograph carries its own phone crop.
+    const crop = licensed.night
+      ? undefined
+      : findCircuitPhoto(slug, "photo-hero")?.mobile
+    const mobile = crop
+      ? {
+          src: `/images/circuits/${slug}/${crop.file}`,
+          width: crop.width,
+          height: crop.height
+        }
+      : undefined
+    return { kind: "licensed", ...licensed, ...(mobile ? { mobile } : {}) }
+  }
+  const venuePhotos = INDYCAR_VENUE_PHOTOS[slug]
+  const hero = venuePhotos?.hero
+  if (hero) {
+    const mobile = venuePhotos["hero-mobile"]
+    return {
+      kind: "indycar",
+      src: hero.src,
+      alt: hero.alt,
+      photo: hero,
+      // Only a crop of this photograph, so its caption and credit still apply.
+      mobileSrc: mobile?.commonsUrl === hero.commonsUrl ? mobile.src : null
+    }
+  }
   for (const race of races) {
     if (formulaOne && !isFormulaOne(race)) continue
     const src = resolveRaceImage({
@@ -615,8 +680,9 @@ function distanceKilometres(distance: string | null): number | null {
 
 /**
  * Airport named in the key facts. List order is the display order, which
- * published copy may not sort by distance. When every distance is known,
- * the nearest row is chosen on its own.
+ * published copy may not sort by distance. The shortest known distance is
+ * named "Nearest airport". If no distance is known, the first listed row
+ * is labelled "Airport".
  */
 function airportDistancePhrase(distance: string): string {
   if (/from the circuit\b/i.test(distance)) return distance
@@ -747,6 +813,58 @@ function renderedAnchorIds(input: {
   return ids
 }
 
+/**
+ * Short public label for an official source URL: its host, as in
+ * gplb.com or silverstone.co.uk. The full URL stays in Sources.
+ */
+function officialSourceLabel(url: string): string {
+  return /^https:\/\/(?:www\.)?([^/?#]+)/i.exec(url)?.[1] ?? url
+}
+
+/**
+ * The transfer note as a sentence. Notes written to follow the airport
+ * card's distance figure repeat it, so that lead-in is dropped.
+ */
+function airportTransferSentence(mode: string | null): string | null {
+  const trimmed = clean(mode)
+  if (!trimmed) return null
+  const withoutDistanceLead = trimmed
+    .replace(
+      /^\(\s*\d+(?:\.\d+)?\s*(?:km|mi|mile|miles)\s*\)\s*from the circuit\.\s*/i,
+      ""
+    )
+    .replace(/^away[.,]\s*/i, "")
+    .trim()
+  const text = withoutDistanceLead || trimmed
+  return capitalizePhrase(sentence(text))
+}
+
+/**
+ * The car-free answer when the hub has no public-transport or shuttle
+ * note of its own: the transfer row for the first airport with a rail,
+ * metro, tram, bus or ferry link, its journey time and an official
+ * source.
+ */
+function airportTransferAnswer(
+  airport: CircuitHubAirport,
+  fallbackSourceUrl: string | null
+): string {
+  const note = airportTransferSentence(airport.transferMode)
+  const time = clean(airport.transferTime)
+  const sourceUrl = httpsOnly(airport.sourceUrl ?? fallbackSourceUrl)
+  return [
+    note ? `${airport.name} to the circuit: ${note}` : airport.name,
+    time
+      ? `Journey time: ${sentence(
+          `${time.charAt(0).toLocaleLowerCase()}${time.slice(1)}`
+        )}`
+      : null,
+    sourceUrl ? `Source: ${officialSourceLabel(sourceUrl)}.` : null
+  ]
+    .filter(part => part !== null)
+    .join(" ")
+}
+
 function buildFaqs(input: {
   series: readonly HubSeries[]
   airports: CircuitHubAirport[]
@@ -755,6 +873,10 @@ function buildFaqs(input: {
   leaving: FanTipSlot | null
   whatToBring: FanTipSlot | null
   anchors: ReadonlySet<string>
+  /** Official source for the airport-transfer answer when the hub has one. */
+  transferSourceUrl: string | null
+  /** The event the transfer notes are about, when the hub says so. */
+  scopeLabel?: string | null
 }): CircuitHubFaq[] {
   const faqs: CircuitHubFaq[] = []
   const group = (id: CircuitHubSubsectionId) =>
@@ -781,8 +903,12 @@ function buildFaqs(input: {
   } else if (railAirport) {
     faqs.push({
       question: CIRCUIT_HUB_FAQ_QUESTIONS.carFree,
-      answer:
-        "Yes. Getting there lists public transport, shuttles and transfer notes from the listed airports.",
+      answer: [
+        input.scopeLabel ? sentence(input.scopeLabel) : null,
+        airportTransferAnswer(railAirport, input.transferSourceUrl)
+      ]
+        .filter(Boolean)
+        .join(" "),
       sectionId: faqSectionId("transfers", input.anchors)
     })
   }
@@ -1014,6 +1140,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   const timeZoneId = circuit.timezoneId
 
   const scheduled = input.races
+    .map(race => withCheckedWeekend(race))
     .filter(race => race.status !== "cancelled")
     .sort((a, b) => startTime(a) - startTime(b))
   const open = scheduled.filter(race => !raceHasFinished(race, now))
@@ -1065,14 +1192,14 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     ]
   })
 
-  const stands = [...input.grandstands]
+  const stands = withGrandstandOverrides(slug, input.grandstands)
     .sort((a, b) => (b.viewRating ?? 0) - (a.viewRating ?? 0))
     .map<CircuitHubStand>(stand => ({
       id: stand.id,
       name: stand.name,
       href: `${path}/grandstands#${grandstandAnchorId(stand.slug)}`,
       view: formatViewRating(stand.viewRating) || null,
-      cover: formatCoverSun(stand.covered, stand.sunExposure),
+      cover: formatCoverSun(roofStatus(stand), stand.sunExposure),
       priceBand: formatPriceTier(stand.priceTier) || null,
       bestFor: formatBestFor(stand.bestFor) || null,
       photo: hubPhoto(
@@ -1080,7 +1207,10 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
         `photo-stand-${stand.slug}`,
         standPhotoAlt(stand.slug, stand.name, name),
         800
-      )
+      ),
+      diagram: grandstandDiagram(slug, stand.slug),
+      note: stand.note ?? null,
+      seatView: seatViewForStand(slug, stand.slug)
     }))
   const otherSeries = series
     .filter(entry => entry.slug !== FORMULA_ONE_SLUG)
@@ -1199,6 +1329,10 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
       }
     })
   }
+  const extras = circuitHubExtras(slug)
+  for (const fact of extras?.facts ?? []) {
+    keyFacts.push({ term: fact.term, text: fact.text, link: null })
+  }
   const nearest = nearestListedAirport(airports)
   if (nearest) {
     const { airport, known } = nearest
@@ -1231,6 +1365,8 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     tickets,
     leaving,
     whatToBring,
+    transferSourceUrl: travel?.sources[0] ?? null,
+    scopeLabel: travel?.scope?.label ?? null,
     anchors: renderedAnchorIds({
       travel,
       airports,
@@ -1242,7 +1378,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
       hasKeyFacts: keyFacts.length > 0,
       hasRaces: upcomingRaces.length + finishedRaces.length > 0,
       hasTickets: tickets.length > 0,
-      hasSeating: seating !== null,
+      hasSeating: seating !== null || extras !== null,
       hasFanTips: fanTips !== null,
       anchorAliases
     })
@@ -1253,7 +1389,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     fanTips: box && slots.length ? box : null,
     websiteUrl,
     name,
-    officialSources: travel?.sources ?? []
+    officialSources: [...(travel?.sources ?? []), ...(extras?.sources ?? [])]
   })
 
   const image = heroImage(
@@ -1296,7 +1432,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     "key-facts": keyFacts.length > 0,
     races: upcomingRaces.length + finishedRaces.length > 0,
     tickets: tickets.length > 0,
-    seating: seating !== null,
+    seating: seating !== null || extras !== null,
     "getting-there": hasGettingThere,
     "getting-around":
       travel != null ||
