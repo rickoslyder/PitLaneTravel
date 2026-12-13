@@ -306,7 +306,11 @@ function GuideTail({ guide }: { guide: Guide }) {
           <ul className="mt-4 space-y-2">
             {guide.relatedRaces.map(raceSlug => (
               <li key={raceSlug}>
-                <Link href={`/races/${raceSlug}`} className="hover:underline">
+                <Link
+                  href={`/races/${raceSlug}`}
+                  prefetch={false}
+                  className="hover:underline"
+                >
                   {raceLinkLabel(raceSlug)}
                 </Link>
               </li>
