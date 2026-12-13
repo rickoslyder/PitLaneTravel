@@ -51,6 +51,7 @@ export async function addFeatureToTicketAction(
     featureId: number
 ): Promise<ActionState<void>> {
     try {
+        await requireAdmin()
         await db.insert(ticketFeatureMappingsTable).values({
             ticketId,
             featureId

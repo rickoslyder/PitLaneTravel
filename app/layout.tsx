@@ -4,10 +4,7 @@ The root server layout for the app.
 </ai_context>
 */
 
-import {
-  createProfileAction,
-  getProfileByUserIdAction
-} from "@/actions/db/profiles-actions"
+import { createProfile, getProfileByUserId } from "@/db/queries/profiles"
 import { AnalyticsController } from "@/components/privacy/analytics-controller"
 import {
   PostHogPageview,
@@ -70,7 +67,7 @@ export default async function RootLayout({
   if (userId) {
     try {
       console.log("[Layout] Checking profile for user:", userId)
-      const profileRes = await getProfileByUserIdAction(userId)
+      const profileRes = await getProfileByUserId(userId)
 
       if (!profileRes.isSuccess) {
         console.log("[Layout] Profile check result:", profileRes.message)
@@ -78,7 +75,7 @@ export default async function RootLayout({
         // Only create if get fails due to not found
         if (profileRes.message === "Profile not found") {
           console.log("[Layout] Creating new profile for user:", userId)
-          const createRes = await createProfileAction({ userId })
+          const createRes = await createProfile({ userId })
 
           if (!createRes.isSuccess) {
             console.error(
