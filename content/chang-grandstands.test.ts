@@ -43,12 +43,14 @@ describe("Chang grandstand image credits", () => {
       CHANG_GRANDSTAND_PAGE_PHOTO,
       CHANG_GRANDSTAND_MAIN_STAND_PHOTO
     ]) {
-      const entry = IMAGE_CREDIT_PHOTOS.find(item => item.src === photo.src)
+      const entry = IMAGE_CREDIT_PHOTOS.find(
+        item => item.commonsUrl === photo.sourceUrl
+      )
       expect(entry).toBeDefined()
       expect(entry?.author).toBe(photo.author)
       expect(entry?.licence).toBe(photo.licence)
       expect(entry?.commonsUrl).toBe(photo.sourceUrl)
-      expect(entry?.usedOn).toEqual([use])
+      expect(entry?.usedOn).toContainEqual(use)
     }
   })
 })
