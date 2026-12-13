@@ -97,14 +97,20 @@ export default function ImageCreditsPage() {
         licence. A grandstand guide uses the drawing when that circuit has no
         designed seating map.
       </p>
-      <ul className="mt-10 space-y-10" data-track-map-credits="">
+      <ul
+        className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        data-track-map-credits=""
+      >
         {TRACK_MAPS.map(map => (
           <li key={map.slug}>
-            <figure className="space-y-3">
-              <div className="bg-card relative aspect-[16/9] overflow-hidden rounded-lg border">
+            <figure className="bg-card space-y-3 rounded-lg border p-4">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border">
                 <TrackMapArt src={map.src} alt={`${map.name} track map`} />
               </div>
               <figcaption className="space-y-2">
+                <p className="text-foreground text-base font-semibold">
+                  {map.name}
+                </p>
                 <TrackMapCredit map={map} />
                 <p className="attribution">
                   {map.note} Shown on race pages at {map.name}

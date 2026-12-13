@@ -970,11 +970,23 @@ type CatalogueRow = Pick<
   | "source"
 > & { usedOn?: readonly TrackMapUse[] }
 
+let grandstandGuides: Set<string> | null = null
+
+function hasGrandstandGuide(slug: string): boolean {
+  if (!grandstandGuides) {
+    const seeds = JSON.parse(
+      readFileSync(join(ROOT, "data/seeds/grandstands.json"), "utf8")
+    ) as { circuits: Record<string, unknown> }
+    grandstandGuides = new Set(Object.keys(seeds.circuits).map(slugify))
+  }
+  return grandstandGuides.has(slug)
+}
+
 /** The public pages that show a circuit's drawing. */
 function usesOf(slug: string): TrackMapUse[] {
   return [
     { href: `/circuits/${slug}`, name: "the circuit guide" },
-    ...(SEATING_SLUGS.has(slug)
+    ...(SEATING_SLUGS.has(slug) || !hasGrandstandGuide(slug)
       ? []
       : [{ href: `/circuits/${slug}/grandstands`, name: "the grandstand guide" }])
   ]

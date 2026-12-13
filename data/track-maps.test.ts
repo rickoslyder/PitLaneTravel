@@ -53,6 +53,26 @@ describe("track map catalogue", () => {
     }
   })
 
+  it("links a grandstand guide only for a circuit that has one", () => {
+    const seeds = JSON.parse(
+      readFileSync(path.join(root, "data/seeds/grandstands.json"), "utf8")
+    ) as { circuits: Record<string, unknown> }
+    const withGuide = new Set(Object.keys(seeds.circuits).map(slugify))
+    const guides = TRACK_MAPS.flatMap(map =>
+      map.usedOn.filter(use => use.href.endsWith("/grandstands"))
+    )
+    expect(guides.length).toBeGreaterThan(0)
+    for (const map of TRACK_MAPS) {
+      for (const use of map.usedOn) {
+        const slug = /^\/circuits\/([^/]+)\/grandstands$/.exec(use.href)?.[1]
+        if (!slug) continue
+        expect(withGuide.has(slug), `${map.slug} links ${use.href}`).toBe(
+          true
+        )
+      }
+    }
+  })
+
   it("keeps a licensed map for every circuit that previously showed one", () => {
     expect(PREVIOUS_OFFICIAL_MAP_SLUGS).toHaveLength(24)
     for (const slug of PREVIOUS_OFFICIAL_MAP_SLUGS) {

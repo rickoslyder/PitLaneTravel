@@ -176,7 +176,7 @@ const SHARED_VENUES = [
   "Silverstone Circuit"
 ]
 
-describe("TrackMap outside Formula 1", () => {
+describe("TrackMap by series", () => {
   it("draws a licensed outline with a credit and no DRS text at every shared venue", () => {
     const circuits = new Set([
       ...SHARED_VENUES,
@@ -222,7 +222,7 @@ describe("TrackMap outside Formula 1", () => {
     }
   })
 
-  it("draws the licensed outline when nothing is stored, outside Formula 1", () => {
+  it("draws the licensed outline when nothing is stored, in every series", () => {
     const circuitName = "Circuit de la Sarthe"
     expect(
       raceTrackMap({ seriesSlug: "wec", circuitName, storedUrl: null })
@@ -230,11 +230,16 @@ describe("TrackMap outside Formula 1", () => {
       kind: "licensed",
       map: { slug: "circuit-de-la-sarthe" }
     })
-    for (const seriesSlug of ["f1", null]) {
-      expect(
-        raceTrackMap({ seriesSlug, circuitName, storedUrl: null })
-      ).toBeNull()
-    }
+    expect(
+      raceTrackMap({
+        seriesSlug: "f1",
+        circuitName: "Circuit de Monaco",
+        storedUrl: null
+      })
+    ).toMatchObject({ kind: "licensed", map: { slug: "circuit-de-monaco" } })
+    expect(
+      raceTrackMap({ seriesSlug: null, circuitName, storedUrl: null })
+    ).toBeNull()
     expect(
       trackMapForSlug("circuit-de-la-sarthe")!.usedOn.map(use => use.href)
     ).toContain("/races/24-hours-of-le-mans-2027-wec-2027")
@@ -249,5 +254,20 @@ describe("TrackMap outside Formula 1", () => {
         storedUrl
       })
     ).toEqual({ kind: "stored", src: storedUrl })
+  })
+
+  it("draws the licensed outline on a Formula 1 page with no stored diagram", () => {
+    const html = renderToStaticMarkup(
+      createElement(TrackMap, {
+        name: "Circuit de Monaco",
+        circuitName: "Circuit de Monaco",
+        seriesSlug: "f1"
+      })
+    )
+
+    expect(html).toContain("/images/track-maps/circuit-de-monaco.svg")
+    expect(html).toContain("data-track-map-credit")
+    expect(html).not.toContain("data-track-map-facts")
+    expect(html).not.toMatch(/circuit_maps|formula1\.com/)
   })
 })
