@@ -3,7 +3,7 @@ import type { IndyCarTile } from "@/content/indycar-venues/types"
 import { cn } from "@/lib/utils"
 import { IndyCarIconMark } from "./indycar-icon"
 
-export const INDYCAR_MISSING_VALUE = "Not on PitLane Travel yet"
+export const INDYCAR_MISSING_VALUE = "Not announced yet"
 
 /**
  * One fact. A gap is a dashed tile with an hourglass; a value that can still
@@ -35,6 +35,18 @@ export function IndyCarFactTile({ tile }: { tile: IndyCarTile }) {
       {tile.meta ? (
         <dd className="text-muted-foreground break-words text-sm">
           {tile.meta}
+        </dd>
+      ) : null}
+      {tile.link ? (
+        <dd className="text-sm">
+          <a
+            href={tile.link.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4"
+          >
+            {tile.link.text}
+          </a>
         </dd>
       ) : null}
     </div>

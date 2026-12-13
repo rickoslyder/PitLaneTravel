@@ -306,8 +306,33 @@ const RACE_PAGE: IndyCarRacePage = {
     key: "fans-say",
     title: "What fans say: IndyCar at Kansas",
     intro:
-      "We're still collecting fan reports for this race. Until then, the tips above come from the speedway's own pages.",
-    cards: []
+      "What fans told other fans after past races. It isn't official guidance. For times, prices and rules, use the official information above. IndyCar hasn't raced at Kansas since 2010, so these tips are from fans at NASCAR weekends at Kansas.",
+    cards: [
+      {
+        title: "Sun",
+        text:
+          "A fan at the NASCAR Cup weekend in April 2026, writing about the Sunday morning on-track fan walk, said, \"This was also the time that I would start to get an extreme sunburn.\"",
+        reports: [
+          {
+            label: "A fan's account, April 2026, from fans at NASCAR weekends at Kansas",
+            links: [link("The Spartan Spin", "https://spartanspin.com/11417/showcase/nascar-kansas-speedway-experience/")]
+          }
+        ]
+      },
+      {
+        title: "Getting around from the infield",
+        text:
+          "The same fan, camping in the Turn 4 infield at that NASCAR weekend, said that to reach the grandstands, \"we had to walk all the way across the infield to go to a pedestrian tunnel that goes under turn one, which was a little over a half mile.\" A little over half a mile is a little over 0.8 km.",
+        reports: [
+          {
+            label: "A fan's account, April 2026, from fans at NASCAR weekends at Kansas",
+            links: [link("The Spartan Spin", "https://spartanspin.com/11417/showcase/nascar-kansas-speedway-experience/")]
+          }
+        ]
+      },
+    ],
+    footer:
+      "Based on reports from 1 fan at a NASCAR weekend at Kansas, April 2026. Last checked December 13, 2026."
   },
   lastRace: {
     key: "last-race",
@@ -464,7 +489,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         text: "A (east), B (centre) and C (west)",
         sourceUrl: MAPS
       },
-      { label: "Nearest airport", text: "Not listed yet" }
+      {
+        label: "Nearest airport",
+        text: "Kansas City International Airport (MCI)",
+        wide: true
+      }
     ]
   },
   trackFacts: {
@@ -532,7 +561,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "Airport:",
-              text: "Not listed yet. We haven't confirmed an official distance."
+              text: "Kansas City International Airport (MCI). Hire a car, or take a taxi or rideshare. The road distance from the airport to the speedway: Not listed yet."
             },
             { lead: "Train or bus:", text: "Not listed yet." }
           ]
@@ -573,8 +602,26 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     blocks: [
       {
         paragraphs: [
-          "Not listed yet. The speedway hasn't published an official place-to-stay list, and we haven't confirmed which areas are closest."
+          "The speedway has no official hotel list. Drive times to the speedway from each area: Not listed yet."
         ]
+      },
+      {
+        list: {
+          items: [
+            {
+              lead: "Village West and Legends (Kansas City, KS):",
+              text: "the speedway's own district. Hotel shuttles and rideshare use the Transportation Plaza near Gate C."
+            },
+            {
+              lead: "Downtown Kansas City, Kansas:",
+              text: "a car or rideshare is the practical way to the race."
+            },
+            {
+              lead: "Downtown Kansas City, Missouri (Power & Light):",
+              text: "the largest hotel base in the area."
+            }
+          ]
+        }
       }
     ]
   },
@@ -752,8 +799,31 @@ const TEMPLATE: IndyCarTemplate = {
     { title: "Gates", text: "A (east), B (centre) and C (west)." },
     { title: "Parking", text: "Free grass lots, first come, first served." }
   ],
-  airports: [],
-  stayAreas: [],
+  airports: [
+    {
+      code: "MCI",
+      name: "Kansas City International Airport",
+      distanceKm: null,
+      notes: ["Hire a car, or take a taxi or rideshare."]
+    }
+  ],
+  stayAreas: [
+    {
+      name: "Village West and Legends (Kansas City, KS)",
+      distanceKm: null,
+      note: "The speedway's own district. Hotel shuttles and rideshare use the Transportation Plaza near Gate C."
+    },
+    {
+      name: "Downtown Kansas City, Kansas",
+      distanceKm: null,
+      note: "A car or rideshare is the practical way to the race."
+    },
+    {
+      name: "Downtown Kansas City, Missouri (Power & Light)",
+      distanceKm: null,
+      note: "The largest hotel base in the area."
+    }
+  ],
   travelModes: [
     travelMode(CIRCUIT_GUIDE.gettingThere, "car", "Driving and parking"),
     travelMode(CIRCUIT_GUIDE.gettingAround, "rideshare", "Rideshare")

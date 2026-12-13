@@ -280,7 +280,8 @@ describe("missing and empty states", () => {
     // The fixture venue has no outline either: the series card stands in.
     expect(html).toContain('data-indycar-art="card"')
     expect(html).toContain("data-race-image-fallback")
-    expect(visible(html)).toContain("Not on PitLane Travel yet")
+    expect(visible(html)).toContain("Not announced yet")
+    expect(visible(html)).not.toContain("Not on PitLane Travel yet")
     expect(visible(html)).not.toMatch(/being drawn|coming soon\./i)
     expect(visible(html)).toContain("2027 session times: not published yet.")
     expect(html).not.toContain("<img")
@@ -364,13 +365,12 @@ describe("IndyCar photographs", () => {
         "Photo: Lectrician2, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: Marine 69-71, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: Michael Barera, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+        "Photo: Moki8, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: NWSPhoenix, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
-        "Photo: Newpilot, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
         "Photo: OrdinaryScarlett, CC0, via Wikimedia Commons",
         "Photo: Robert Yorde, CC0, via Wikimedia Commons",
         "Photo: Royal Broil, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
         "Photo: Royalbroil, CC BY-SA 2.5 (cropped), via Wikimedia Commons",
-        "Photo: Squeamish at English Wikipedia, CC BY-SA 3.0 (cropped), via Wikimedia Commons",
         "Photo: Stl66dmk, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: Susan M Dunn, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
         "Photo: Talladega87, CC BY-SA 4.0 (cropped), via Wikimedia Commons",

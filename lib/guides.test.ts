@@ -96,7 +96,7 @@ describe("guide content loader", () => {
     }
     expect(getGuide("which-race-first-2027")?.publishedAt).toBe("2026-10-31")
     expect(getGuide("f1-2027-ticket-on-sale-dates")?.updatedAt).toBe(
-      "2026-11-28"
+      "2026-12-13"
     )
   })
 
@@ -159,7 +159,7 @@ describe("guide content loader", () => {
       two!.body.match(/April 16–18, with the race on Sunday, April 18 \[18\]/)
     ).toHaveLength(1)
     expect(which!.body).toContain(
-      "[Two Races, One Trip: Best Cross-Series Pairings for 2027](/guides/two-races-one-trip-2027)"
+      "[Two races, one trip: best cross-series pairings for 2027](/guides/two-races-one-trip-2027)"
     )
 
     expect(two!.headline).toBe(

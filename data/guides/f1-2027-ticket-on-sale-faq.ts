@@ -7,7 +7,7 @@ export const f1TicketSaleFaq = {
       "name": "When do 2027 F1 tickets go on sale?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "As of November 28, 2026, Bahrain, Saudi Arabia, Australia, Miami, Monaco, Azerbaijan and most European rounds are on sale; the F1 store shows \"SHOP NOW\" for 15 races and \"JOIN THE WAITLIST\" for nine. Singapore's general sale opened on November 11 at 10:00 Singapore time (02:00 UK), Suzuka opened on November 15 at 11:00 Japan time (02:00 UK), Mexico City opened on November 11 at 10:00 local (16:00 UK), and São Paulo's Eventim phases ran on November 9, 12 and 16 (as of Nov 9, 2026). China, Türkiye, Qatar and Abu Dhabi remain unannounced (checked Nov 28, 2026); Las Vegas was still unannounced as of November 2, 2026, and Canada has postponed its public sale. Baku City Circuit advertised a 15% discount until November 30, 2026, with adult grandstands from $420 including VAT (checked Nov 28, 2026)."
+        "text": "As of December 13, 2026, Bahrain, Saudi Arabia, Australia, Miami, Monaco, Azerbaijan and most European rounds are on sale, and the F1 store lists 22 races. Canada's general sale opened on December 1 at 12:00 Eastern (17:00 UK). Singapore's general sale opened on November 11 at 10:00 Singapore time (02:00 UK), Suzuka opened on November 15 at 11:00 Japan time (02:00 UK), and Mexico City opened on November 11 at 10:00 local (16:00 UK). São Paulo's presales for Porto Bank cardholders and American Express cardholders opened on November 9 and November 12, and general sale opened on November 16, according to the promoter; on December 13, all 12 sectors on Eventim were marked \"Encerrado\" (sales closed). China is waitlist only on the F1 store, with no on-sale date, and Türkiye and Qatar remain unannounced (checked Dec 13, 2026). Abu Dhabi, December 9–12, 2027 and now with an F1 sprint, offers presale registration only. Las Vegas, November 18–20, 2027, is taking deposits but has no general-sale date yet. Baku City Circuit has a 15% discount on all 15 priced grandstands, valid until December 15, 2026, with adult tickets from $440 including VAT (checked Dec 13, 2026)."
       }
     },
     {
@@ -31,7 +31,7 @@ export const f1TicketSaleFaq = {
       "name": "Does joining an F1 ticket waitlist guarantee me a ticket?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The F1 store's waitlist tells you when tickets drop; it isn't a reserved seat, and a deposit with a package seller isn't a ticket either. A \"waitlist\" button also doesn't mean the race isn't on sale: the store showed JOIN THE WAITLIST for nine races (checked Nov 28, 2026), but Austin's promoter said \"BUY NOW\" on Nov 28, 2026 and São Paulo listed Eventim phases as of Nov 9, 2026."
+        "text": "No. The F1 store's waitlist tells you when tickets drop; it isn't a reserved seat, and a deposit with a package seller isn't a ticket either. A \"waitlist\" button also doesn't mean the race isn't on sale: on December 13, 2026 the F1 store listed 22 races, and China's page on the store offers \"JOIN THE WAITLIST\" with no on-sale date, while Austin's promoter said \"BUY NOW\" on December 13, 2026. São Paulo's Eventim page marked all 12 sectors \"Encerrado\" (sales closed) on December 13, 2026."
       }
     },
     {
@@ -39,7 +39,7 @@ export const f1TicketSaleFaq = {
       "name": "Which 2027 F1 races haven't announced a ticket sale date?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "As of November 28, 2026: China, Türkiye, Qatar and Abu Dhabi. Las Vegas was still unannounced as of November 2, 2026. Canada ran its presales but postponed its general public sale, with no new date (checked Nov 28, 2026). We update this page as sellers announce dates."
+        "text": "As of December 13, 2026: Türkiye and Qatar. China is waitlist only on the F1 store, with no on-sale date. Abu Dhabi offers presale registration only. Las Vegas, November 18–20, 2027, is taking deposits but hasn't published a general-sale date (checked Dec 13, 2026). Canada's general sale opened on December 1, 2026. We update this page as sellers announce dates."
       }
     },
     {
@@ -47,7 +47,7 @@ export const f1TicketSaleFaq = {
       "name": "Why was the 2027 Canadian Grand Prix ticket sale postponed?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The organiser says it postponed the general public sale, originally set for September 24, 2026, to finalise a few important elements of the 2027 event. It hasn't given a new date and asks fans to subscribe to its newsletter. Tickets bought in the presales are confirmed."
+        "text": "The organiser said it postponed the general public sale, originally set for September 24, 2026, to finalise a few important elements of the 2027 event. The sale has since opened: general sale started on December 1, 2026 at 12:00 Eastern (17:00 UK) on gpcanada.ca, for a four-day event from Thursday, May 20 to Sunday, May 23, 2027. Tickets bought in the presales were confirmed."
       }
     }
   ]

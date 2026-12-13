@@ -10,8 +10,8 @@ import { formatCalendarDayRange } from "@/lib/race-datetime"
 
 export const INDYCAR_STATUS_LABELS: Record<IndycarTicketStatus, string> = {
   on_sale: "On sale",
-  renewals_or_presale_only: "Renewals only",
-  coming_soon: "Coming soon",
+  renewals_or_presale_only: "Applications only",
+  coming_soon: "Not on sale yet",
   not_on_sale_yet: "Not on sale yet",
   sold_out: "Sold out"
 }

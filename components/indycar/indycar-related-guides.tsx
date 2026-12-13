@@ -25,7 +25,7 @@ export const INDYCAR_RELATED_GUIDES: readonly {
   },
   {
     slug: "which-race-first-2027",
-    title: "Your First Race: F1, MotoGP, Le Mans, Formula E or Indy 500?"
+    title: "Your first race: F1, MotoGP, Le Mans, Formula E or Indy 500?"
   }
 ]
 

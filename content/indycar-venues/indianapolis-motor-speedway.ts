@@ -477,7 +477,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "The 111th Indianapolis 500 is on Sunday, May 30, 2027, at Indianapolis Motor Speedway in Speedway, Indiana. It is 200 laps and 500 miles on a 2.5-mile oval.",
+          "The 111th Indianapolis 500 is on Sunday, May 30, 2027, at Indianapolis Motor Speedway in Speedway, Indiana. It is 200 laps and 805 km (500 miles) on a 4.0 km (2.5-mile) oval.",
           "Tickets are on sale with limited inventory, because so many fans renewed. Many grandstands are sold out in all three price windows. Race Day parking shows a sold-out banner, though some lots were still listed for sale on December 7, 2026.",
           "The start time hasn't been announced yet."
         ]
@@ -1096,7 +1096,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             "Lots are on Georgetown Road, 16th Street and 30th Street.",
             "Roads between 16th Street and Olin Avenue close to inbound traffic from about 11:00 AM ET on race day.",
             "In 2026, Georgetown Road south of 25th Street closed at 5:00 AM ET.",
-            'The speedway\'s 2027 map notes the 16th Street bridge over the White River is closed. The 2027 parking map is "coming soon".',
+            [
+              "The speedway's 2027 map notes the 16th Street bridge over the White River is closed. The 2027 parking map isn't published yet; the ",
+              link("speedway's parking page", PARKING),
+              " shows the 2026 map in its place (checked December 13, 2026)."
+            ],
             "Other May days: Legends Day has free parking in the infield, and paid parking in Lot 2 (US$10). Qualifying weekend has free parking at Turn 3 and in Lot 7, and paid parking in Lot 2, the Main Gate lot and Lot 3G (US$15). Practice has free parking in the infield and Lot 7. Part of the speedway's parking page still shows 2026 dates, so check the date before you buy.",
             "After the race, expect to be held in the lot for around two hours, until the crowd on foot has cleared."
           ]

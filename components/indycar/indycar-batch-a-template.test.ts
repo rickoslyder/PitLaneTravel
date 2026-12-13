@@ -228,6 +228,22 @@ describe("batch A tickets and stands", () => {
     expect(html).not.toContain("data-indycar-street-note")
   })
 
+  it("names both Dallas airports on Arlington's airport tile and card", () => {
+    const html = pages[2]
+    const text = visible(html)
+    expect(text).toContain(
+      "Nearest airport Dallas Fort Worth International Airport (DFW) Dallas Love Field (DAL) is another option."
+    )
+    expect(text).not.toContain("Nearest airport Not listed yet")
+    expect(html.match(/data-tile-state="pending"/g)).toHaveLength(1)
+    expect(text).toContain(
+      "Airports Dallas Fort Worth International Airport (DFW)"
+    )
+    expect(text).toContain(
+      "Dallas Love Field (DAL) Hire a car, or take a taxi or rideshare."
+    )
+  })
+
   it("lists the stands the organiser places, each in its zone", () => {
     const counts: Record<string, number> = {
       "streets-of-st-petersburg": 7,

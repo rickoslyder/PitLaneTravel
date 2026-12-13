@@ -119,7 +119,7 @@ const BATCH_B = [
     venue: STREETS_OF_MARKHAM,
     title: MARKHAM_2027_DISPLAY_TITLE,
     currency: "C$",
-    fanCards: 0
+    fanCards: 5
   }
 ] as const
 
@@ -428,9 +428,11 @@ describe("Markham", () => {
       "Ticket, 2026",
       "Price"
     ])
-    expect(JSON.stringify(venue.racePage!.atAGlance)).toContain("2027: coming soon")
+    expect(JSON.stringify(venue.racePage!.atAGlance)).toContain("2027: not on sale yet")
     expect(venue.racePage!.statusText).toContain("2027 tickets not on sale yet")
-    expect(venue.racePage?.fansSay.footer).toBeUndefined()
+    expect(venue.racePage?.fansSay.footer).toContain(
+      "Based on reports from 3 fans on Reddit and Steve's Motorsport Blog"
+    )
   })
 })
 
@@ -493,7 +495,11 @@ const TEMPLATE_EXPECTATIONS: Record<
     warnTiles: [],
     views: null,
     priceCards: 4,
-    coveredElsewhere: ["Parking:"]
+    coveredElsewhere: [
+      "Parking:",
+      "Indianapolis International Airport (IND):",
+      "Chicago O'Hare International Airport (ORD):"
+    ]
   },
   "streets-of-detroit": {
     currency: "USD",
@@ -533,7 +539,7 @@ const TEMPLATE_EXPECTATIONS: Record<
     lowestPrice: null,
     blankReason: "not_on_sale",
     scheduleProvisional: true,
-    pendingTiles: ["Laps and distance", "Tickets from", "Children"],
+    pendingTiles: ["Laps and distance", "Children"],
     warnTiles: ["Race day", "Race weekend", "Track"],
     views: null,
     priceCards: 1,
@@ -659,7 +665,7 @@ describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
     )
     const tickets = tiles.find(tile => tile.label === "Tickets from")!
     if (expected.lowestPrice === null) {
-      expect(tickets.value).toBeNull()
+      expect(tickets.value === null || /not on sale/i.test(tickets.value)).toBe(true)
     } else if (expected.lowestPrice === 0) {
       expect(tickets.value).not.toMatch(/^US\$\d/)
     } else {
@@ -755,7 +761,20 @@ describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
     ]
     for (const item of items) {
       const lead = typeof item === "string" || Array.isArray(item) ? null : item.lead
-      if (lead && expected.coveredElsewhere.includes(lead)) continue
+      if (lead && expected.coveredElsewhere.includes(lead)) {
+        const words = proseOf(item).toLowerCase()
+        const onAirportsCard = template.airports.some(
+          airport =>
+            words.includes(`(${airport.code.toLowerCase()})`) ||
+            words.includes(airport.name.toLowerCase())
+        )
+        const pointsToAnotherSection = /: see [a-z ]+\.$/.test(words)
+        expect(
+          onAirportsCard || pointsToAnotherSection,
+          `${lead} is left off the cards but not shown elsewhere`
+        ).toBe(true)
+        continue
+      }
       expect(cardItems, String(lead ?? item)).toContain(item)
     }
     for (const mode of template.travelModes) {

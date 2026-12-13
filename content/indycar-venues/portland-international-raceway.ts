@@ -53,7 +53,7 @@ export const PORTLAND_OFFICIAL_NAME = "OnlyBulls Grand Prix of Portland"
 const RACE_PAGE: IndyCarRacePage = {
   title: PORTLAND_2027_DISPLAY_TITLE,
   statusText:
-    '2027 tickets are "coming soon" and no prices are announced. Race day is Sunday, August 1, 2027. Every price on this page is a 2026 price, shown for reference.',
+    '2027 tickets are not on sale yet and no prices are announced. Race day is Sunday, August 1, 2027. Every price on this page is a 2026 price, shown for reference.',
   summary: {
     key: "summary",
     title: "Summary",
@@ -62,7 +62,7 @@ const RACE_PAGE: IndyCarRacePage = {
         paragraphs: [
           "IndyCar races at Portland International Raceway on Sunday, August 1, 2027. The race weekend runs from Friday, July 30 to Sunday, August 1.",
           "The raceway is city-owned, with a light-rail stop outside the gates. Green Savoree Portland, LLC runs the event.",
-          'The organiser says 2027 tickets are coming soon, with an email sign-up. The 2027 schedule isn\'t published yet.'
+          '2027 tickets are not on sale yet; the organiser has an email sign-up. The 2027 schedule isn\'t published yet.'
         ]
       }
     ]
@@ -112,7 +112,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Tickets",
-        text: "2027: coming soon. No date or prices yet.",
+        text: "2027: not on sale yet. No date or prices yet.",
         wide: true,
         sourceUrl: PRICING
       },
@@ -192,7 +192,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          '2027 tickets aren\'t on sale. The organiser\'s pricing page says "2027 tickets are coming soon" and offers an email sign-up. No date or prices are announced.'
+          '2027 tickets aren\'t on sale yet. The organiser\'s pricing page offers an email sign-up. No date or prices are announced.'
         ]
       },
       {
@@ -346,8 +346,44 @@ const RACE_PAGE: IndyCarRacePage = {
     key: "fans-say",
     title: "What fans say: IndyCar at Portland",
     intro:
-      "We're still collecting fan reports for this race. Until then, the tips above come from the raceway's own pages.",
-    cards: []
+      "What fans told other fans after past races. It isn't official guidance. For times, prices and rules, use the official information above.",
+    cards: [
+      {
+        title: "Where to sit: the backstretch general-admission area",
+        text:
+          "A fan said of the backstretch general-admission area, \"Hardly anyone chooses that GA location. You can't see much of the track, there is no monitor, and it's out in the blazing sunshine with no nearby concessions or restrooms.\"",
+        reports: [
+          {
+            label: "A fan on TrackForum, 2025",
+            links: [link("TrackForum", "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7357253-positive-news-about-portland-gp-attendance-numbers?p=7357357#post7357357")]
+          }
+        ]
+      },
+      {
+        title: "Where to sit: the chicane",
+        text:
+          "A long-time fan at the 2025 race said, \"The chicane is pretty popular and there's a tv screen across from us so we don't miss anything.\"",
+        reports: [
+          {
+            label: "A fan on Racing Forums, August 2025",
+            links: [link("Racing Forums", "https://racing-forums.com/threads/2025-grand-prix-of-portland.77615/page-2")]
+          }
+        ]
+      },
+      {
+        title: "Paddock",
+        text:
+          "A first-timer at the 2024 race said, \"The access in the paddock was unreal. Getting so close to the cars and drivers.\"",
+        reports: [
+          {
+            label: "A fan on Reddit, approx. late August 2024",
+            links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1f28h2f/my_first_indycar_event/")]
+          }
+        ]
+      },
+    ],
+    footer:
+      "Based on reports from 3 fans on TrackForum, Racing Forums and Reddit, approx. August 2024 to August 2025. Last checked December 13, 2026."
   },
   lastRace: {
     key: "last-race",
@@ -390,7 +426,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "Are 2027 tickets on sale?",
       answer:
-        "Not yet. The organiser says they are coming soon, with an email sign-up."
+        "Not yet. 2027 tickets are not on sale yet; the organiser has an email sign-up."
     },
     {
       question: "How much are tickets?",
@@ -800,7 +836,7 @@ const TEMPLATE: IndyCarTemplate = {
       price: null,
       blankReason: "not_on_sale",
       summary:
-        'The organiser\'s pricing page says "2027 tickets are coming soon" and offers an email sign-up. No date or prices are announced.',
+        '2027 tickets are not on sale yet. The organiser\'s pricing page offers an email sign-up. No date or prices are announced.',
       includes: []
     }
   ],

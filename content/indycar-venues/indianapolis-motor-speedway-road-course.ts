@@ -20,9 +20,9 @@ import type {
 /**
  * Indianapolis Motor Speedway road course: the 2027 Indianapolis
  * road-course race page, then the road-course weekend's circuit guide. The
- * speedway itself (airports, downtown, where to stay in the city) is in the
- * Indianapolis Motor Speedway guide and isn't repeated here. Prices are as
- * of December 7, 2026.
+ * airports and the areas to stay are the speedway's, as its own guide gives
+ * them. That guide's Indianapolis 500 shuttles and camping are not repeated
+ * here. Prices are as of December 7, 2026.
  */
 
 const CHECKED_ON = "2026-12-07"
@@ -445,7 +445,11 @@ const RACE_PAGE: IndyCarRacePage = {
             },
             {
               lead: "Check the date on the map.",
-              text: "The directions and parking pages still show the 2026 map, with \"2027 map coming soon\"."
+              text: [
+                "The 2027 parking map isn't published yet; the ",
+                link("speedway's parking page", PARKING),
+                " shows the 2026 map in its place (checked December 13, 2026)."
+              ]
             }
           ]
         }
@@ -759,7 +763,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       {
         paragraphs: [
           [
-            "This guide covers what is different on the road-course weekend. For the speedway itself (airports, downtown, hotels by area, the museum), see the ",
+            "This guide covers what is different on the road-course weekend. For the speedway itself (the oval, the museum and the Indianapolis 500 weekend), see the ",
             link("Indianapolis Motor Speedway guide", IMS_CIRCUIT_GUIDE_PATH),
             " on the Indianapolis 500 page."
           ]
@@ -785,6 +789,25 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             { lead: "Parking:", text: "see Getting around." }
           ]
         }
+      },
+      {
+        paragraphs: [
+          "Distances below are by road, from a map, in free-flowing traffic. Race-day traffic is much slower."
+        ]
+      },
+      {
+        list: {
+          items: [
+            {
+              lead: "Indianapolis International Airport (IND):",
+              text: "about 21.6 km (13 miles), about 27 minutes by car. No official shuttle is published for the road-course race."
+            },
+            {
+              lead: "Chicago O'Hare International Airport (ORD):",
+              text: "about 322.6 km (200 miles), about 4 hours 20 minutes by car. A long-distance gateway only. Not for race morning."
+            }
+          ]
+        }
       }
     ]
   },
@@ -795,7 +818,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     blocks: [
       {
         paragraphs: [
-          'The speedway\'s parking page still shows the 2026 map, with "2027 map coming soon". These are the 2026 values. They show the pattern, and they aren\'t a promise for 2027.'
+          [
+            "The 2027 parking map isn't published yet; the ",
+            link("speedway's parking page", PARKING),
+            " shows the 2026 map in its place (checked December 13, 2026). These are the 2026 values. They show the pattern, and they aren't a promise for 2027."
+          ]
         ]
       },
       {
@@ -821,11 +848,29 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           [
             "The speedway's lodging page doesn't list hotels. It points to Visit Indy (1-800-556-INDY, ",
             link("visitindy.com", VISIT_INDY),
-            "). For where to base yourself in the city, see the ",
+            "). Distances are by road, from a map, in free-flowing traffic. For more on the speedway and the city, see the ",
             link("Indianapolis Motor Speedway guide", IMS_CIRCUIT_GUIDE_PATH),
-            "."
+            " on the Indianapolis 500 page."
           ]
         ]
+      },
+      {
+        list: {
+          items: [
+            {
+              lead: "Town of Speedway:",
+              text: "about 2.4 km (1.5 miles), about 5 minutes by car. Within walking distance."
+            },
+            {
+              lead: "Downtown Indianapolis:",
+              text: "about 8.6 km (5 miles), about 15 minutes by car."
+            },
+            {
+              lead: "Near the airport:",
+              text: "about 21.6 km (13 miles), about 27 minutes by car."
+            }
+          ]
+        }
       },
       {
         list: {
@@ -940,7 +985,13 @@ const TEMPLATE: IndyCarTemplate = {
       value: factText(RACE_PAGE.atAGlance, "Race weekend"),
       meta: "Friday is practice and qualifying. Saturday is race day."
     },
-    { icon: "flag", label: "Race start", value: null, meta: START_TIME_ANSWER },
+    {
+      icon: "flag",
+      label: "Race start",
+      value: null,
+      meta: "The 2026 race started at 4:30 PM Eastern Time. That is a pattern, not a 2027 time.",
+      link: { text: "IndyCar's 2027 page", url: INDYCAR_EVENT_2027 }
+    },
     {
       icon: "gauge",
       label: "Track",
@@ -950,7 +1001,8 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "flag",
       label: "Laps and distance",
       value: null,
-      meta: factText(RACE_PAGE.atAGlance, "Distance")
+      meta: factText(RACE_PAGE.atAGlance, "Distance"),
+      link: { text: "IndyCar's 2027 page", url: INDYCAR_EVENT_2027 }
     },
     {
       icon: "ticket",
@@ -1036,8 +1088,43 @@ const TEMPLATE: IndyCarTemplate = {
   sellerCta: "Buy from the speedway",
   seating: null,
   mapKey: [],
-  airports: [],
-  stayAreas: [],
+  airports: [
+    {
+      code: "IND",
+      name: "Indianapolis International Airport",
+      distanceKm: 21.6,
+      notes: [
+        "About 27 minutes by car.",
+        "No official shuttle is published for the road-course race."
+      ]
+    },
+    {
+      code: "ORD",
+      name: "Chicago O'Hare International Airport",
+      distanceKm: 322.6,
+      notes: [
+        "About 4 hours 20 minutes by car.",
+        "A long-distance gateway only. Not for race morning."
+      ]
+    }
+  ],
+  stayAreas: [
+    {
+      name: "Town of Speedway",
+      distanceKm: 2.4,
+      note: "About 5 minutes by car. Within walking distance."
+    },
+    {
+      name: "Downtown Indianapolis",
+      distanceKm: 8.6,
+      note: "About 15 minutes by car."
+    },
+    {
+      name: "Near the airport",
+      distanceKm: 21.6,
+      note: "About 27 minutes by car."
+    }
+  ],
   travelModes: [
     {
       id: "gates-and-roads",

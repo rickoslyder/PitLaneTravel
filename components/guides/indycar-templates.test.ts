@@ -58,6 +58,8 @@ async function render(slug: string): Promise<string> {
 function visibleText(html: string): string {
   return html
     .replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")
+    // The "Ad" badge after an affiliate link is markup the guide file lacks.
+    .replace(/<span data-affiliate-ad[^>]*>[\s\S]*?<\/span><\/span>/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&#x27;/g, "'")
     .replace(/&quot;/g, '"')
@@ -167,7 +169,7 @@ describe("tracker data matches the guide file", () => {
           expect(plain.toLowerCase()).toContain(text.toLowerCase())
         }
       }
-      expect(row.checkedOn).toBe("2026-12-07")
+      expect(row.checkedOn).toBe("2026-12-13")
     })
   })
 

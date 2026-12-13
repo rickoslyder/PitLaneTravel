@@ -633,15 +633,26 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         }
       },
       {
+        list: {
+          title: "Airports",
+          items: [
+            {
+              lead: "Phoenix Sky Harbor International Airport (PHX):",
+              text: [
+                "the nearest airport (",
+                link("skyharbor.com", "https://www.skyharbor.com/"),
+                "). Hire a car or take a rideshare along I-10 West to Exit 131 (Avondale Blvd), then head south for about 10 km (6 miles)."
+              ]
+            },
+            {
+              lead: "Phoenix-Mesa Gateway Airport (AZA):",
+              text: "by hire car."
+            }
+          ]
+        }
+      },
+      {
         paragraphs: [
-          {
-            lead: "Airports:",
-            text: [
-              "Phoenix Sky Harbor International Airport (PHX) is the nearest airport (",
-              link("skyharbor.com", "https://www.skyharbor.com/"),
-              "). Phoenix-Mesa Gateway (AZA) is another option, by hire car."
-            ]
-          },
           { lead: "Public transport to the track:", text: "Not listed yet." }
         ]
       }
@@ -673,7 +684,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     key: "where-to-stay",
     title: "Where to stay",
     blocks: [
-      { paragraphs: ["The track's site has no official hotel list."] },
+      {
+        paragraphs: [
+          "The track's site has no official hotel list, and drive times to the track aren't listed."
+        ]
+      },
       {
         list: {
           items: [
@@ -681,7 +696,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
               lead: "On site:",
               text: "camping in the Dunes, Trails and Flats areas. Prices aren't published online. You can ring the track on 866-408-7223."
             },
-            { lead: "Hotel areas and drive times:", text: "Not listed yet." }
+            {
+              lead: "Avondale and Goodyear:",
+              text: "the West Valley cities next to the track, around I-10 Exit 131."
+            },
+            { lead: "Downtown Phoenix:", text: "along I-10 West." }
           ]
         }
       }
@@ -839,7 +858,22 @@ const TEMPLATE: IndyCarTemplate = {
   sellerCta: "Buy from the track",
   seating: null,
   mapKey: [],
-  airports: [],
+  airports: [
+    {
+      code: "PHX",
+      name: "Phoenix Sky Harbor International Airport",
+      distanceKm: null,
+      notes: [
+        "Hire a car or take a rideshare along I-10 West to Exit 131 (Avondale Blvd), then head south for about 10 km (6 miles)."
+      ]
+    },
+    {
+      code: "AZA",
+      name: "Phoenix-Mesa Gateway Airport",
+      distanceKm: null,
+      notes: ["By hire car."]
+    }
+  ],
   stayAreas: [
     {
       name: "On site",
@@ -847,10 +881,11 @@ const TEMPLATE: IndyCarTemplate = {
       note: "Camping in the Dunes, Trails and Flats areas. Prices aren't published online. You can ring the track on 866-408-7223."
     },
     {
-      name: "Hotel areas and drive times",
+      name: "Avondale and Goodyear",
       distanceKm: null,
-      note: "Not listed yet."
-    }
+      note: "The West Valley cities next to the track, around I-10 Exit 131."
+    },
+    { name: "Downtown Phoenix", distanceKm: null, note: "Along I-10 West." }
   ],
   travelModes: [
     travelMode(CIRCUIT_GUIDE.gettingThere, "car", "Car"),
