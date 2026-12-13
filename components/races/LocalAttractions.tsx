@@ -10,7 +10,8 @@ import {
   searchNearbyPlacesAction
 } from "@/actions/db/local-attractions-actions"
 import { getCityLocationAction } from "@/actions/db/circuit-locations-actions"
-import { Button } from "@/components/ui/button"
+import { getIsCurrentUserAdminAction } from "@/actions/admin-status-actions"
+import { LocalAttractionsToolbar } from "./local-attractions-toolbar"
 import { formatDistanceKm } from "@/lib/format-distance"
 import {
   Card,
@@ -20,7 +21,7 @@ import {
   CardTitle
 } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Loader2, MapPin, Clock, DollarSign, Info } from "lucide-react"
+import { Loader2, MapPin, Clock, DollarSign } from "lucide-react"
 import { AttractionDetailsList } from "./attraction-details"
 import type { AttractionDetails } from "@/lib/attraction-details"
 
@@ -43,11 +44,27 @@ export default function LocalAttractions({ circuit }: LocalAttractionsProps) {
     null
   )
   const [debug, setDebug] = useState(false)
+  // Hidden until the server confirms the signed-in user is an admin.
+  const [canSync, setCanSync] = useState(false)
 
   useEffect(() => {
     loadAttractions()
     loadCityCenter()
   }, [circuit.id])
+
+  useEffect(() => {
+    let cancelled = false
+    getIsCurrentUserAdminAction()
+      .then(isAdmin => {
+        if (!cancelled) setCanSync(isAdmin)
+      })
+      .catch(() => {
+        if (!cancelled) setCanSync(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   async function loadAttractions() {
     console.log(
@@ -96,6 +113,7 @@ export default function LocalAttractions({ circuit }: LocalAttractionsProps) {
   }
 
   async function syncWithGooglePlaces() {
+    if (!canSync) return
     setSyncing(true)
     try {
       // Define relevant place types for F1 fans
@@ -231,22 +249,12 @@ export default function LocalAttractions({ circuit }: LocalAttractionsProps) {
             </p>
           )}
         </div>
-        <div className="flex gap-2">
-          <Button
-            variant="outline"
-            size="icon"
-            onClick={() => setDebug(!debug)}
-            title="Toggle debug info"
-          >
-            <Info className="size-4" />
-          </Button>
-          <Button onClick={syncWithGooglePlaces} disabled={syncing}>
-            {syncing ? (
-              <Loader2 className="mr-2 size-4 motion-safe:animate-spin" />
-            ) : null}
-            Sync with Google Places
-          </Button>
-        </div>
+        <LocalAttractionsToolbar
+          canSync={canSync}
+          syncing={syncing}
+          onSync={syncWithGooglePlaces}
+          onToggleDebug={() => setDebug(!debug)}
+        />
       </div>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">

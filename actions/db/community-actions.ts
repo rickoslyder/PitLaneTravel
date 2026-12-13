@@ -24,6 +24,22 @@ const updateReviewSchema = z
   .partial()
   .refine(data => Object.keys(data).length > 0)
 
+const tipContent = z.string().trim().min(1).max(2000)
+const tipCategory = z.string().trim().min(1).max(50)
+
+const createTipSchema = z.object({
+  raceId: z.string().uuid(),
+  content: tipContent,
+  category: tipCategory
+})
+
+// Only these fields may be edited. Unknown keys, including userId and raceId,
+// are dropped by zod before the update is built.
+const updateTipSchema = z
+  .object({ content: tipContent, category: tipCategory })
+  .partial()
+  .refine(data => Object.keys(data).length > 0)
+
 // Reviews
 export async function createReviewAction(
   review: InsertReview
@@ -146,8 +162,17 @@ export async function createTipAction(
   tip: InsertTip
 ): Promise<ActionState<SelectTip>> {
   try {
-    await requireAuth()
-    const [newTip] = await db.insert(tipsTable).values(tip).returning()
+    // The author is always the signed-in caller. Any userId in the payload is
+    // ignored.
+    const userId = await requireAuth()
+    const parsed = createTipSchema.safeParse(tip)
+    if (!parsed.success) {
+      return { isSuccess: false, message: "Invalid tip" }
+    }
+    const [newTip] = await db
+      .insert(tipsTable)
+      .values({ ...parsed.data, userId })
+      .returning()
     return {
       isSuccess: true,
       message: "Tip created successfully",
@@ -204,9 +229,13 @@ export async function updateTipAction(
 ): Promise<ActionState<SelectTip>> {
   try {
     await assertOwnershipOrAdmin(userId)
+    const parsed = updateTipSchema.safeParse(data)
+    if (!parsed.success) {
+      return { isSuccess: false, message: "Invalid tip" }
+    }
     const [updatedTip] = await db
       .update(tipsTable)
-      .set(data)
+      .set(parsed.data)
       .where(and(eq(tipsTable.id, id), eq(tipsTable.userId, userId)))
       .returning()
 
