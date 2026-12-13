@@ -41,6 +41,7 @@ export async function createTicketPackageAction(
   tickets: { ticketId: number; quantity: number; discountPercentage?: string }[]
 ): Promise<ActionState<SelectTicketPackage>> {
   try {
+    await requireAdmin()
     return await db.transaction(async (tx) => {
       // Create the package
       const [newPackage] = await tx

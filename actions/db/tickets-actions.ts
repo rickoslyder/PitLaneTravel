@@ -25,6 +25,7 @@ export async function createTicketAction(
   featureIds?: number[]
 ): Promise<ActionState<SelectTicket>> {
   try {
+    await requireAdmin()
     // Debug log the incoming data
     console.log("Creating ticket with data:", {
       ...data,

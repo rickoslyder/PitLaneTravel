@@ -174,7 +174,7 @@ export default function LocalAttractions({ circuit }: LocalAttractionsProps) {
               place.vicinity?.toLowerCase().includes(keyword)
           )
 
-          await createLocalAttractionAction({
+          const created = await createLocalAttractionAction({
             circuitId: circuit.id,
             name: place.name,
             description: place.vicinity || place.name,
@@ -191,6 +191,11 @@ export default function LocalAttractions({ circuit }: LocalAttractionsProps) {
             estimated_duration: "1-2 hours",
             booking_required: place.business_status === "APPOINTMENT_ONLY"
           })
+          // Saving is admin-only. Stop instead of reporting a sync that did
+          // not save anything.
+          if (!created.isSuccess) {
+            throw new Error(created.message)
+          }
 
           existingNames.add(place.name)
         }
