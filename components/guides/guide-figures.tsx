@@ -365,7 +365,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       alt: "2027 F1 ticket status board for all 24 races, checked December 13, 2026. On sale: Bahrain, Saudi Arabia, Australia, Japan, Miami, Canada, Monaco, Portugal, Britain, Austria, Belgium, Hungary, Italy, Spain (Madrid), Azerbaijan (15% off, valid to December 15), Singapore, USA (Austin) and Mexico City. Sales closed: São Paulo. Waitlist only: China. Not announced: Türkiye, Las Vegas (deposits open) and Qatar. Presale registration only: Abu Dhabi.",
       caption:
         "2027 ticket status for every race, as of December 13, 2026. Check each promoter’s own page for the latest.",
-      credit: illustration(),
+      credit: "Illustration: PitLane Travel.",
       mobile: [800, 1880],
       desktop: [1600, 2235],
       anchor: { kind: "before-heading", id: "next-sales-to-watch" }
