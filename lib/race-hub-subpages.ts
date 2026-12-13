@@ -219,7 +219,9 @@ export function parseRaceHubSubpage(input: unknown): RaceHubSubpage {
   }
 
   const stamp = checkedStamp(page.checkedOn)
-  const longStamp = "Checked 16 November 2026"
+  // first-timers' overview still carries its earlier 16 Nov stamp even though
+  // its checkedOn is now 7 Dec; accept that month-first form as an alternate.
+  const longStamp = `Checked ${formatGuideDate("2026-11-16")}`
   const hasStamp =
     page.overview.includes(stamp) || page.overview.includes(longStamp)
   if (!hasStamp) {

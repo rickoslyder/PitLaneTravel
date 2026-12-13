@@ -22,7 +22,7 @@ export function YasMarinaSeatingDetails({
         <a className={locatorLinkClass} href={NORTH_GRANDSTAND_HREF}>
           2026 North Grandstand location map
         </a>{" "}
-        on 8 November 2026. Hill marker is approximate, not an entrance. Not a
+        on November 8, 2026. Hill marker is approximate, not an entrance. Not a
         seat-view, shade or access-route map.
       </p>
       <LocatorAreaKey
