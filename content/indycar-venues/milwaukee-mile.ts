@@ -378,8 +378,66 @@ const RACE_PAGE: IndyCarRacePage = {
     key: "fans-say",
     title: "What fans say: IndyCar at Milwaukee",
     intro:
-      "We're still collecting fan reports for this race. Until then, the tips above come from the park's official pages.",
-    cards: []
+      "What fans told other fans after past races. It isn't official guidance. For times, prices and rules, use the official information above.",
+    cards: [
+      {
+        title: "Parking: street parking around the fair park",
+        text:
+          "A fan's advice before the 2024 return was, \"There is plenty of street parking on 3 of the 4 sides of the fair park. I would aim for between 77th and 82nd and Orchard North.\"",
+        reports: [
+          {
+            label: "A fan on TrackForum, May 2024",
+            links: [link("TrackForum", "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7195072-milwaukee-tips")]
+          }
+        ]
+      },
+      {
+        title: "Parking: side streets and yards",
+        text:
+          "Another fan said, \"There is typically parking on side streets and yards around the fair grounds. I paid nothng for a street spot the last time I was there.\"",
+        reports: [
+          {
+            label: "A fan on TrackForum, May 2024",
+            links: [link("TrackForum", "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7195072-milwaukee-tips")]
+          }
+        ]
+      },
+      {
+        title: "Parking: coming from the south",
+        text:
+          "A third fan said, \"On street parking is easy, I come from the south on National and work my way closer from the iron works and behind the hotel.\"",
+        reports: [
+          {
+            label: "A fan on TrackForum, May 2024",
+            links: [link("TrackForum", "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7195072-milwaukee-tips")]
+          }
+        ]
+      },
+      {
+        title: "Garage pass",
+        text:
+          "One fan said, \"Definitely get the garage pass if you can, the access in this series is as good as it gets.\" Another said, \"The garage pass nice at Milwaukee because the paddock and motor homes are all squeezed together in a small footprint, so you have ample opportunity to see drivers.\"",
+        reports: [
+          {
+            label: "Fans on TrackForum, May 2024",
+            links: [link("TrackForum", "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7195072-milwaukee-tips")]
+          }
+        ]
+      },
+      {
+        title: "Video boards and sun glare",
+        text:
+          "A fan at the 2024 doubleheader, writing about the three front-stretch video boards, said \"the angle of the sun made them hard to see for most of yesterday.\"",
+        reports: [
+          {
+            label: "A fan blog, September 2024",
+            links: [link("The Pit Window", "https://thepitwindow.blog/2024/09/02/milwaukee-wrap-up-indycar-can-go-home-again/")]
+          }
+        ]
+      },
+    ],
+    footer:
+      "Based on reports from 5 fans on TrackForum and The Pit Window, May 2024 to September 2024. Last checked December 13, 2026."
   },
   lastRace: {
     key: "last-race",

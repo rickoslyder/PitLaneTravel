@@ -3,6 +3,7 @@
 import { ChevronDown } from "lucide-react"
 import { useMemo, useState, type ReactNode } from "react"
 import { GrandstandCard } from "@/components/grandstands/grandstand-card"
+import { grandstandDiagram } from "@/data/grandstand-diagrams"
 import { GrandstandLegend } from "@/components/grandstands/grandstand-legend"
 import { fanLinesForStand } from "@/content/grandstand-fan-notes"
 import {
@@ -10,8 +11,9 @@ import {
   GrandstandCardFrame,
   useSeatingSync
 } from "@/components/maps/seating-sync"
+import type { PublicGrandstand } from "@/content/grandstand-card-overrides"
 import { grandstandAnchorId } from "@/data/circuit-seating-maps/match"
-import type { SelectGrandstand } from "@/db/schema/grandstands-schema"
+import { seatViewForStand } from "@/data/seat-views"
 import {
   bestForFilterOptions,
   comparisonCountLabel,
@@ -27,6 +29,12 @@ import {
   formatViewRating,
   GRANDSTAND_SECTIONS_HEADING
 } from "@/lib/grandstand-copy"
+import {
+  ROOF_CELL_LABEL,
+  SCREEN_CELL_LABEL,
+  roofStatus,
+  screenStatus
+} from "@/lib/grandstand-flags"
 import { slugify } from "@/lib/series"
 import { cn } from "@/lib/utils"
 import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
@@ -35,18 +43,23 @@ function cell(value: string): string {
   return value || "—"
 }
 
-function yesNo(value: boolean): string {
-  return value ? "Yes" : "No"
+const MOBILE_ROW_GRID: Record<2 | 3 | 4, string> = {
+  2: "max-md:grid-cols-2",
+  3: "max-md:grid-cols-3",
+  4: "max-md:grid-cols-4"
 }
 
-const COLUMNS = [
-  "Name",
-  "View",
-  "Covered",
-  "Big screen",
-  "Price",
-  "Best for"
-] as const
+const MOBILE_ROW_SPAN: Record<2 | 3 | 4, string> = {
+  2: "max-md:col-span-2",
+  3: "max-md:col-span-3",
+  4: "max-md:col-span-4"
+}
+
+const FILTER_GRID_COLS: Record<1 | 2 | 3, string> = {
+  1: "sm:grid-cols-1",
+  2: "sm:grid-cols-2",
+  3: "sm:grid-cols-3"
+}
 
 /**
  * One cell of the comparison. Below `md` each row is a stacked block, so the
@@ -123,7 +136,7 @@ export function GrandstandComparison({
 }: {
   circuitName: string
   circuitSlug?: string
-  grandstands: SelectGrandstand[]
+  grandstands: PublicGrandstand[]
   filters?: GrandstandFilters
   onFiltersChange?: (filters: GrandstandFilters) => void
   /** Shown between the comparison and the stand sections. */
@@ -150,11 +163,47 @@ export function GrandstandComparison({
     () => bestForFilterOptions(grandstands),
     [grandstands]
   )
+  const hasView = useMemo(
+    () => grandstands.some(stand => formatViewRating(stand.viewRating) !== ""),
+    [grandstands]
+  )
+  const hasPrice = useMemo(
+    () => grandstands.some(stand => formatPriceTier(stand.priceTier) !== ""),
+    [grandstands]
+  )
+  const hasBestFor = useMemo(
+    () => grandstands.some(stand => formatBestFor(stand.bestFor) !== ""),
+    [grandstands]
+  )
+  const columns = useMemo(
+    () => [
+      "Name",
+      ...(hasView ? ["View"] : []),
+      "Covered",
+      "Big screen",
+      ...(hasPrice ? ["Price"] : []),
+      ...(hasBestFor ? ["Best for"] : [])
+    ],
+    [hasView, hasPrice, hasBestFor]
+  )
+  const mobileFactColumns = (2 + (hasView ? 1 : 0) + (hasPrice ? 1 : 0)) as
+    | 2
+    | 3
+    | 4
+
+  const showCoverFilter = coverOptions.length > 1
+  const showPriceFilter = hasPrice && priceOptions.length > 1
+  const showBestForFilter = hasBestFor && bestForOptions.length > 1
+  const visibleFilterCount = [
+    showCoverFilter,
+    showPriceFilter,
+    showBestForFilter
+  ].filter(Boolean).length
 
   const appliedFilterCount = [
-    filters.cover,
-    filters.price,
-    filters.bestFor
+    showCoverFilter ? filters.cover : "",
+    showPriceFilter ? filters.price : "",
+    showBestForFilter ? filters.bestFor : ""
   ].filter(value => value !== "").length
 
   function setFilter(key: keyof GrandstandFilters, value: string) {
@@ -166,54 +215,67 @@ export function GrandstandComparison({
   return (
     <section className="min-w-0 space-y-8" data-grandstand-comparison="">
       <div className="space-y-4">
-        <button
-          type="button"
-          className="border-input bg-card text-foreground flex min-h-11 w-full items-center justify-between rounded-md border px-3 text-left font-medium sm:hidden"
-          aria-expanded={filtersOpen}
-          aria-controls="grandstand-filters"
-          onClick={() => setFiltersOpen(open => !open)}
-        >
-          <span>
-            Filter stands
-            {appliedFilterCount > 0 ? ` · ${appliedFilterCount} applied` : null}
-          </span>
-          <ChevronDown
-            aria-hidden="true"
-            className={cn(
-              "size-4 shrink-0 transition-transform",
-              filtersOpen && "rotate-180"
-            )}
-          />
-        </button>
-        <div
-          id="grandstand-filters"
-          className={cn(
-            "max-w-reading grid grid-cols-1 gap-3 sm:grid-cols-3",
-            !filtersOpen && "max-sm:hidden"
-          )}
-        >
-          <FilterSelect
-            id="grandstand-filter-cover"
-            label="Cover"
-            value={filters.cover}
-            options={coverOptions}
-            onChange={value => setFilter("cover", value)}
-          />
-          <FilterSelect
-            id="grandstand-filter-price"
-            label="Price"
-            value={filters.price}
-            options={priceOptions}
-            onChange={value => setFilter("price", value)}
-          />
-          <FilterSelect
-            id="grandstand-filter-best-for"
-            label="Best for"
-            value={filters.bestFor}
-            options={bestForOptions}
-            onChange={value => setFilter("bestFor", value)}
-          />
-        </div>
+        {visibleFilterCount > 0 ? (
+          <>
+            <button
+              type="button"
+              className="border-input bg-card text-foreground flex min-h-11 w-full items-center justify-between rounded-md border px-3 text-left font-medium sm:hidden"
+              aria-expanded={filtersOpen}
+              aria-controls="grandstand-filters"
+              onClick={() => setFiltersOpen(open => !open)}
+            >
+              <span>
+                Filter stands
+                {appliedFilterCount > 0
+                  ? ` · ${appliedFilterCount} applied`
+                  : null}
+              </span>
+              <ChevronDown
+                aria-hidden="true"
+                className={cn(
+                  "size-4 shrink-0 transition-transform",
+                  filtersOpen && "rotate-180"
+                )}
+              />
+            </button>
+            <div
+              id="grandstand-filters"
+              className={cn(
+                "max-w-reading grid grid-cols-1 gap-3",
+                FILTER_GRID_COLS[visibleFilterCount as 1 | 2 | 3],
+                !filtersOpen && "max-sm:hidden"
+              )}
+            >
+              {showCoverFilter ? (
+                <FilterSelect
+                  id="grandstand-filter-cover"
+                  label="Cover"
+                  value={filters.cover}
+                  options={coverOptions}
+                  onChange={value => setFilter("cover", value)}
+                />
+              ) : null}
+              {showPriceFilter ? (
+                <FilterSelect
+                  id="grandstand-filter-price"
+                  label="Price"
+                  value={filters.price}
+                  options={priceOptions}
+                  onChange={value => setFilter("price", value)}
+                />
+              ) : null}
+              {showBestForFilter ? (
+                <FilterSelect
+                  id="grandstand-filter-best-for"
+                  label="Best for"
+                  value={filters.bestFor}
+                  options={bestForOptions}
+                  onChange={value => setFilter("bestFor", value)}
+                />
+              ) : null}
+            </div>
+          </>
+        ) : null}
         <p
           aria-live="polite"
           aria-atomic="true"
@@ -234,7 +296,7 @@ export function GrandstandComparison({
               </caption>
               <thead role="rowgroup" className="max-md:sr-only">
                 <tr role="row" className="border-y">
-                  {COLUMNS.map(column => (
+                  {columns.map(column => (
                     <th
                       key={column}
                       role="columnheader"
@@ -251,7 +313,7 @@ export function GrandstandComparison({
                   <tr role="row" className="max-md:block">
                     <td
                       role="cell"
-                      colSpan={COLUMNS.length}
+                      colSpan={columns.length}
                       className="text-muted-foreground px-3 py-4 max-md:block"
                     >
                       No grandstands match these filters.
@@ -267,14 +329,18 @@ export function GrandstandComparison({
                         role="row"
                         data-active={active ? "true" : "false"}
                         className={cn(
-                          "border-b last:border-b-0 max-md:grid max-md:grid-cols-4 max-md:gap-x-2 max-md:gap-y-1 max-md:p-3",
+                          "border-b last:border-b-0 max-md:grid max-md:gap-x-2 max-md:gap-y-1 max-md:p-3",
+                          MOBILE_ROW_GRID[mobileFactColumns],
                           active && "bg-muted"
                         )}
                       >
                         <th
                           role="rowheader"
                           scope="row"
-                          className="text-left font-medium max-md:col-span-4 md:px-3 md:py-2"
+                          className={cn(
+                            "text-left font-medium md:px-3 md:py-2",
+                            MOBILE_ROW_SPAN[mobileFactColumns]
+                          )}
                         >
                           <a
                             href={`#${grandstandAnchorId(grandstand.slug)}`}
@@ -288,25 +354,33 @@ export function GrandstandComparison({
                             {grandstand.name}
                           </a>
                         </th>
-                        <Cell label="View" className="md:whitespace-nowrap">
-                          {cell(formatViewRating(grandstand.viewRating))}
+                        {hasView ? (
+                          <Cell label="View" className="md:whitespace-nowrap">
+                            {cell(formatViewRating(grandstand.viewRating))}
+                          </Cell>
+                        ) : null}
+                        <Cell label="Covered">
+                          {ROOF_CELL_LABEL[roofStatus(grandstand)]}
                         </Cell>
-                        <Cell label="Covered">{yesNo(grandstand.covered)}</Cell>
                         <Cell label="Big screen">
-                          {yesNo(grandstand.hasBigScreen)}
+                          {SCREEN_CELL_LABEL[screenStatus(grandstand)]}
                         </Cell>
-                        <Cell label="Price" className="md:whitespace-nowrap">
-                          {cell(formatPriceTier(grandstand.priceTier))}
-                        </Cell>
-                        {/* The note starts with "Best", so it needs no label. */}
-                        <Cell
-                          className={cn(
-                            "max-md:col-span-4",
-                            !bestFor && "max-md:hidden"
-                          )}
-                        >
-                          {cell(bestFor)}
-                        </Cell>
+                        {hasPrice ? (
+                          <Cell label="Price" className="md:whitespace-nowrap">
+                            {cell(formatPriceTier(grandstand.priceTier))}
+                          </Cell>
+                        ) : null}
+                        {hasBestFor ? (
+                          /* The note starts with "Best", so it needs no label. */
+                          <Cell
+                            className={cn(
+                              MOBILE_ROW_SPAN[mobileFactColumns],
+                              !bestFor && "max-md:hidden"
+                            )}
+                          >
+                            {cell(bestFor)}
+                          </Cell>
+                        ) : null}
                       </tr>
                     )
                   })
@@ -315,7 +389,7 @@ export function GrandstandComparison({
             </table>
           </div>
         </GuideTableScroll>
-        <GrandstandLegend />
+        <GrandstandLegend showPrice={hasPrice} showView={hasView} />
       </div>
       {children}
       {visible.length > 0 ? (
@@ -331,6 +405,16 @@ export function GrandstandComparison({
                   circuitSlug
                     ? fanLinesForStand(circuitSlug, slugify(grandstand.name))
                     : []
+                }
+                diagram={
+                  circuitSlug
+                    ? grandstandDiagram(circuitSlug, grandstand.slug)
+                    : null
+                }
+                seatView={
+                  circuitSlug
+                    ? seatViewForStand(circuitSlug, grandstand.slug)
+                    : null
                 }
               />
             </GrandstandCardFrame>

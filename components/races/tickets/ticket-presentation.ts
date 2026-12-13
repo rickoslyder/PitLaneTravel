@@ -41,9 +41,9 @@ export function ticketSectionIntro(
   includesAffiliate = false
 ): string {
   if (includesAffiliate) {
-    return `Tickets for ${raceName}. Some links open the series, promoter or circuit. Others open a ticket seller. Pit Lane does not sell tickets.`
+    return `Tickets for ${raceName}. Some links open the series, promoter or circuit. Others open a ticket seller. PitLane Travel does not sell tickets.`
   }
-  return `Official tickets for ${raceName}. You buy directly from the series, promoter or circuit. Pit Lane does not sell tickets.`
+  return `Official tickets for ${raceName}. You buy directly from the series, promoter or circuit. PitLane Travel does not sell tickets.`
 }
 
 export function ticketAvailabilityLabel(availability: string): string {

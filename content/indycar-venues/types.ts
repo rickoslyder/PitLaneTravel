@@ -268,6 +268,8 @@ export interface IndyCarTile {
   value: string | null
   meta?: string | null
   state?: "pending" | "warn"
+  /** The official page that has, or will have, this fact. */
+  link?: { text: string; url: string } | null
 }
 
 export interface IndyCarPriceCard {

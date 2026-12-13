@@ -3,6 +3,8 @@
  * "Best" or "Best for", and sun/price values are stored as short codes.
  */
 
+import { ROOF_COVER_LABEL, type RoofStatus } from "@/lib/grandstand-flags"
+
 const STARTS_WITH_BEST = /^best\b/i
 
 const SUN_EXPOSURE_LABEL: Record<string, string> = {
@@ -25,6 +27,9 @@ const PRICE_TIER_LABEL: Record<string, string> = {
 export const GRANDSTAND_PRICE_LEGEND =
   "Budget, Mid-range and Premium compare grandstands at the same circuit. They are relative bands, not ticket prices."
 
+export const GRANDSTAND_VIEW_LEGEND =
+  "View is a score out of 5 for the view from that stand."
+
 /** Heading over the single column of stand sections. */
 export const GRANDSTAND_SECTIONS_HEADING = "Stand by stand"
 
@@ -37,7 +42,7 @@ export const GRANDSTAND_SECTIONS_HEADING = "Stand by stand"
 export const GRANDSTAND_CARD_BEST_FOR_LABEL = "Highlight"
 
 /** How the comparison table should be read. No check date: none is stored. */
-export const GRANDSTAND_METHOD_NOTE = `${GRANDSTAND_PRICE_LEGEND} View is a score out of 5 for the view from that stand.`
+export const GRANDSTAND_METHOD_NOTE = `${GRANDSTAND_PRICE_LEGEND} ${GRANDSTAND_VIEW_LEGEND}`
 
 function sentenceRemainder(remainder: string): string {
   const [first = "", ...rest] = remainder.split(" ")
@@ -73,10 +78,11 @@ export function formatSunExposure(value: string | null | undefined): string {
 
 /** One cover line, so "Covered" and "Full sun" read as a pair. */
 export function formatCoverSun(
-  covered: boolean,
+  covered: boolean | RoofStatus,
   sunExposure: string | null | undefined
 ): string {
-  const cover = covered ? "Covered" : "Uncovered"
+  const roof = typeof covered === "boolean" ? (covered ? "yes" : "no") : covered
+  const cover = ROOF_COVER_LABEL[roof]
   const sun = formatSunExposure(sunExposure)
   return sun ? `${cover}, ${sun}` : cover
 }

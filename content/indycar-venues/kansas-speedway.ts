@@ -306,8 +306,33 @@ const RACE_PAGE: IndyCarRacePage = {
     key: "fans-say",
     title: "What fans say: IndyCar at Kansas",
     intro:
-      "We're still collecting fan reports for this race. Until then, the tips above come from the speedway's own pages.",
-    cards: []
+      "What fans told other fans after past races. It isn't official guidance. For times, prices and rules, use the official information above. IndyCar hasn't raced at Kansas since 2010, so these tips are from fans at NASCAR weekends at Kansas.",
+    cards: [
+      {
+        title: "Sun",
+        text:
+          "A fan at the NASCAR Cup weekend in April 2026, writing about the Sunday morning on-track fan walk, said, \"This was also the time that I would start to get an extreme sunburn.\"",
+        reports: [
+          {
+            label: "A fan's account, April 2026, from fans at NASCAR weekends at Kansas",
+            links: [link("The Spartan Spin", "https://spartanspin.com/11417/showcase/nascar-kansas-speedway-experience/")]
+          }
+        ]
+      },
+      {
+        title: "Getting around from the infield",
+        text:
+          "The same fan, camping in the Turn 4 infield at that NASCAR weekend, said that to reach the grandstands, \"we had to walk all the way across the infield to go to a pedestrian tunnel that goes under turn one, which was a little over a half mile.\" A little over half a mile is a little over 0.8 km.",
+        reports: [
+          {
+            label: "A fan's account, April 2026, from fans at NASCAR weekends at Kansas",
+            links: [link("The Spartan Spin", "https://spartanspin.com/11417/showcase/nascar-kansas-speedway-experience/")]
+          }
+        ]
+      },
+    ],
+    footer:
+      "Based on reports from 1 fan at a NASCAR weekend at Kansas, April 2026. Last checked December 13, 2026."
   },
   lastRace: {
     key: "last-race",

@@ -272,7 +272,8 @@ describe("FAQ, sources and fan reports", () => {
     )
     expect(html).not.toContain("Fan reports")
     expect(html).not.toContain("data-fan-report-block")
-    expect(html).toContain("Not on PitLane Travel yet.")
+    expect(html).toContain("No fan reports yet.")
+    expect(html).not.toContain("Not on PitLane Travel yet")
   })
 })
 
@@ -573,7 +574,8 @@ describe("the built guides on their pages", () => {
     expect(racePage).toContain("€145")
     expect(racePage).toContain("Friday, July 16")
     expect(racePage).toContain("The schedule is provisional.")
-    expect(racePage).not.toContain("Fan reports</span>")
+    expect(racePage).toContain("Fan reports</span>")
+    expect(racePage).not.toContain("No fan reports yet.")
     expect(racePage).not.toContain("data-indycar-where-to-watch")
     expect(circuitPage).toContain("4.657 km (2.9 miles)")
     expect(circuitPage).toContain(
@@ -661,17 +663,18 @@ describe("the batch C guides on their pages", () => {
       const html = render(createElement(IndyCarRaceTemplate, { venue }))
       const visible = html.replace(/<[^>]+>/g, " ")
       expect(html, slug).toContain('data-tile-state="pending"')
-      expect(html, slug).toContain("data-track-map-art")
+      expect(html, slug).toContain("data-indycar-art=")
       expect(visible, slug).toContain(line)
-      expect(visible, slug).toContain("Not on PitLane Travel yet.")
-      expect(html, slug).not.toContain("data-fan-report-block")
+      expect(visible, slug).not.toContain("No fan reports yet.")
+      expect(visible, slug).not.toContain("Not on PitLane Travel yet")
+      expect(html, slug).toContain("data-fan-report-block")
       expect(html, slug).not.toContain("/go/")
       // The cleared getting-there photograph fills its place.
       const travel = html.slice(
         html.indexOf('id="indycar-race-getting-there"'),
         html.indexOf('id="indycar-race-weekend"')
       )
-      expect(travel, slug).not.toContain('data-indycar-slot="photo"')
+      expect(travel, slug).not.toMatch(/coming soon|being drawn/i)
       expect(travel, slug).toContain("data-indycar-photo=")
       const hero = indyCarHeroModel({
         season: 2027,
@@ -779,7 +782,7 @@ describe("withIndyCarFaqJsonLd", () => {
 })
 
 describe("IndyCarVenuePhotos", () => {
-  it("renders cleared photographs with a small credit, and holds the places without them", () => {
+  it("renders cleared photographs with a small credit, and fills the places without them", () => {
     const html = render(
       createElement(IndyCarVenuePhotos, { venue: FIXTURE_VENUE })
     )
@@ -790,7 +793,7 @@ describe("IndyCarVenuePhotos", () => {
         venue: { ...FIXTURE_VENUE, photos: [] }
       })
     )
-    expect(empty.match(/data-indycar-slot="photo"/g)).toHaveLength(2)
+    expect(empty.match(/data-indycar-art="card"/g)).toHaveLength(2)
     expect(empty).not.toContain("<img")
   })
 })

@@ -1,8 +1,8 @@
 import { readdirSync, readFileSync } from "node:fs"
 import path from "node:path"
-import { format, parseISO } from "date-fns"
 import { z } from "zod"
 import { brand } from "@/config/brand"
+import { formatIsoCalendarDay } from "@/lib/format-date"
 import { serializeJsonLd, SITE_ORIGIN } from "@/lib/site-metadata"
 
 export { serializeJsonLd, SITE_ORIGIN }
@@ -163,6 +163,16 @@ function assertPublishableGuideBody(body: string, filename: string) {
   }
 }
 
+/** Drop a trailing " | PitLane Travel" so the page title and breadcrumb add the brand only once. */
+export function stripTrailingBrandSuffix(title: string): string {
+  const suffix = ` | ${brand.name}`
+  let next = title.trim()
+  while (next.endsWith(suffix)) {
+    next = next.slice(0, -suffix.length).trimEnd()
+  }
+  return next
+}
+
 export function parseGuideSource(source: string, filename: string): Guide {
   const match = /^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/.exec(source)
   if (!match) {
@@ -190,6 +200,7 @@ export function parseGuideSource(source: string, filename: string): Guide {
 
   return {
     ...parsed.data,
+    title: stripTrailingBrandSuffix(parsed.data.title),
     relatedRaces: parsed.data.relatedRaces ?? [],
     headline: heading[1].trim(),
     body,
@@ -227,8 +238,9 @@ export function absoluteUrl(pathname: string): string {
   return `${SITE_ORIGIN}${pathname.startsWith("/") ? pathname : `/${pathname}`}`
 }
 
+/** "September 16, 2026" — the site-wide month-first date for a guide stamp. */
 export function formatGuideDate(isoDateValue: string): string {
-  return format(parseISO(isoDateValue), "d MMM yyyy")
+  return formatIsoCalendarDay(isoDateValue)
 }
 
 export function raceLinkLabel(slug: string): string {

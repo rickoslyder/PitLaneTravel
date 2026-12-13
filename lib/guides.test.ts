@@ -1,15 +1,18 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
+import { brand } from "@/config/brand"
 import {
   buildArticleJsonLd,
   buildGuideBreadcrumbJsonLd,
+  formatGuideDate,
   getGuide,
   listGuides,
   parseGuideSource,
   raceLinkLabel,
   readingMinutesFromMarkdown,
   serializeJsonLd,
+  stripTrailingBrandSuffix,
   type ArticleJsonLd,
   type BreadcrumbListJsonLd
 } from "./guides"
@@ -93,7 +96,7 @@ describe("guide content loader", () => {
     }
     expect(getGuide("which-race-first-2027")?.publishedAt).toBe("2026-10-31")
     expect(getGuide("f1-2027-ticket-on-sale-dates")?.updatedAt).toBe(
-      "2026-11-28"
+      "2026-12-13"
     )
   })
 
@@ -153,10 +156,10 @@ describe("guide content loader", () => {
       ])
     )
     expect(
-      two!.body.match(/16–18 April, with the race on Sunday 18 April \[18\]/)
+      two!.body.match(/April 16–18, with the race on Sunday, April 18 \[18\]/)
     ).toHaveLength(1)
     expect(which!.body).toContain(
-      "[Two Races, One Trip: Best Cross-Series Pairings for 2027](/guides/two-races-one-trip-2027)"
+      "[Two races, one trip: best cross-series pairings for 2027](/guides/two-races-one-trip-2027)"
     )
 
     expect(two!.headline).toBe(
@@ -194,7 +197,7 @@ describe("guide content loader", () => {
       expect(guide.body).not.toContain("(TBD)")
       expect(guide.body).not.toContain("Editor:")
       expect(guide.body).toContain(
-        "## Key dates and official sources (checked 31 Oct 2026)"
+        "## Key dates and official sources (checked Oct 31, 2026)"
       )
       expect(guide.body).toContain("## Sources")
     }
@@ -300,6 +303,14 @@ A sentence.
   })
 })
 
+describe("formatGuideDate", () => {
+  it("writes a guide stamp month first with the full month", () => {
+    expect(formatGuideDate("2026-09-16")).toBe("September 16, 2026")
+    expect(formatGuideDate("2026-11-28")).toBe("November 28, 2026")
+    expect(formatGuideDate("2026-12-07")).toBe("December 7, 2026")
+  })
+})
+
 describe("guide JSON-LD shape", () => {
   it("matches Article and BreadcrumbList for both published guides", () => {
     for (const slug of publishedSlugs) {
@@ -355,5 +366,27 @@ describe("guide JSON-LD shape", () => {
     expect(serialized).not.toContain("</")
     expect(serialized).toContain("\\u003c")
     expect(JSON.parse(serialized)).toEqual({ headline: "</script><script>" })
+  })
+
+  it("does not repeat the brand in a guide title", () => {
+    for (const guide of listGuides()) {
+      const documentTitle = `${guide.title} | ${brand.name}`
+      const occurrences = documentTitle.split(brand.name).length - 1
+      expect(occurrences, `${guide.slug} document title`).toBe(1)
+      expect(guide.title, `${guide.slug} title`).not.toContain(brand.name)
+    }
+  })
+
+  it("strips a trailing brand suffix from a guide title", () => {
+    expect(
+      stripTrailingBrandSuffix(
+        "IndyCar Phoenix 2027: Würth 250 planner and parking | PitLane Travel"
+      )
+    ).toBe("IndyCar Phoenix 2027: Würth 250 planner and parking")
+    expect(
+      stripTrailingBrandSuffix(
+        "IndyCar Phoenix 2027: Würth 250 planner and parking | PitLane Travel | PitLane Travel"
+      )
+    ).toBe("IndyCar Phoenix 2027: Würth 250 planner and parking")
   })
 })

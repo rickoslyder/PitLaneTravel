@@ -1,19 +1,18 @@
 import type { MetadataRoute } from "next"
-import { getHubCircuitsAction } from "@/actions/db/circuits-actions"
-import { getCircuitTravelAction } from "@/actions/db/circuit-travel-actions"
-import { db } from "@/db/db"
 import {
-  circuitsTable,
-  grandstandsTable,
-  raceHistoryTable,
-  racesTable,
-  seriesTable
-} from "@/db/schema"
-import { and, eq, isNotNull, ne } from "drizzle-orm"
+  getCircuitsAction,
+  getHubCircuitsAction
+} from "@/actions/db/circuits-actions"
+import { getCircuitTravelAction } from "@/actions/db/circuit-travel-actions"
+import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
+import { db } from "@/db/db"
+import { raceHistoryTable, racesTable, seriesTable } from "@/db/schema"
+import { eq, isNotNull } from "drizzle-orm"
 import {
   groupCircuitTravel,
   listedHubCircuits
 } from "@/lib/circuit-hub-visibility"
+import { mergeSeedGrandstands } from "@/lib/grandstand-seed-fallback"
 import { listGuides } from "@/lib/guides"
 import { publishedRaceHubSubpagePaths } from "@/lib/race-hub-subpages"
 import {
@@ -35,9 +34,10 @@ const BASE_URL = SITE_ORIGIN
 export const dynamic = "force-dynamic"
 
 /**
- * Sitemap from the live database. Auth-gated routes (trips, bookings, budget),
- * cancelled races, and noindexed stub circuit hubs stay out. Past and upcoming
- * races with a slug are included. There is no season, series, or row limit.
+ * Sitemap from the live database. Auth-gated routes (trips, bookings, budget)
+ * and noindexed stub circuit hubs stay out. Past, upcoming, and cancelled races
+ * with a slug are all included, because cancelled race pages are still
+ * published and indexable. There is no season, series, or row limit.
  */
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Static paths live in lib/sitemap-routes.ts.
@@ -69,7 +69,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       series,
       races,
       racesWithHistory,
-      guidedCircuits,
+      allCircuits,
+      dbCircuitsWithStands,
       hubCircuits,
       travel
     ] = await Promise.all([
@@ -84,9 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           status: racesTable.status
         })
         .from(racesTable)
-        .where(
-          and(isNotNull(racesTable.slug), ne(racesTable.status, "cancelled"))
-        ),
+        .where(isNotNull(racesTable.slug)),
       // Only races with a history record: /races/<slug>/history 404s without one.
       db
         .select({
@@ -96,14 +95,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         })
         .from(raceHistoryTable)
         .innerJoin(racesTable, eq(raceHistoryTable.raceId, racesTable.id)),
-      // Only circuits that actually have a guide get a page worth indexing.
-      db
-        .selectDistinct({ name: circuitsTable.name })
-        .from(circuitsTable)
-        .innerJoin(
-          grandstandsTable,
-          eq(grandstandsTable.circuitId, circuitsTable.id)
-        ),
+      getCircuitsAction(),
+      getCircuitsWithGrandstandsAction(),
       getHubCircuitsAction(),
       getCircuitTravelAction()
     ])
@@ -119,6 +112,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           groupCircuitTravel(travel.data.locations, travel.data.transport)
         )
       : hubs
+    // Circuits that have a guide from the database, plus seed-backed circuits
+    // that exist but have no grandstand rows yet (Chang International Circuit).
+    const guidedCircuits = mergeSeedGrandstands(
+      dbCircuitsWithStands.isSuccess ? dbCircuitsWithStands.data : [],
+      allCircuits.isSuccess ? allCircuits.data : []
+    )
 
     return [
       ...staticRoutes,

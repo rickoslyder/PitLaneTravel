@@ -242,7 +242,7 @@
       {
         "name": "Gold 8 (La Source / Turn 1)",
         "viewRating": 4,
-        "covered": false,
+        "covered": true,
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Best action — first-corner overtaking",
@@ -283,6 +283,7 @@
         "name": "Combes (1-4)",
         "viewRating": 4,
         "covered": false,
+        "roof": "partly",
         "hasBigScreen": true,
         "priceTier": "budget",
         "bestFor": "Best value — where the real overtaking happens",
@@ -295,7 +296,7 @@
           "Real overtaking into Les Combes"
         ],
         "cons": [
-          "Uncovered",
+          "The roof depends on which Combes stand you book",
           "Further from the pit complex"
         ],
         "description": "The cheapest proper seat at Spa, overlooking Les Combes at the end of the Kemmel Straight where much of the overtaking happens."
@@ -304,7 +305,7 @@
         "name": "Silver 3 (Pouhon)",
         "viewRating": 4,
         "covered": true,
-        "hasBigScreen": false,
+        "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Fast sweeping corner",
         "viewsOf": [
@@ -315,7 +316,7 @@
           "Covered from 2026"
         ],
         "cons": [
-          "No big screen"
+          "Away from the pits and the start/finish line"
         ],
         "description": "Overlooks the fast Pouhon double-left; covered from 2026 onward."
       }
@@ -3084,7 +3085,8 @@
       {
         "name": "West Grandstand (Turn 6)",
         "viewRating": 5,
-        "covered": true,
+        "covered": false,
+        "roof": "unconfirmed",
         "hasBigScreen": true,
         "priceTier": "premium",
         "bestFor": "Best overall & best for action — anyone who came to watch racing",
@@ -3094,7 +3096,6 @@
           "Turns 15-16 across the infield",
           "Start/finish straight action from Sections 6-8"
         ],
-        "sunExposure": "shaded",
         "pros": [
           "Widest track coverage of any stand at the circuit",
           "DRS plus heavy braking makes it the top overtaking and incident spot",
@@ -3109,7 +3110,8 @@
       {
         "name": "North Grandstand (Turn 5 hairpin)",
         "viewRating": 4,
-        "covered": true,
+        "covered": false,
+        "roof": "unconfirmed",
         "hasBigScreen": true,
         "priceTier": "budget",
         "bestFor": "Best value & best for first-timers — action, crowd and the concert walk",
@@ -3118,7 +3120,6 @@
           "The approach where cars arrive at speed",
           "Start of DRS zone 1"
         ],
-        "sunExposure": "afternoon",
         "pros": [
           "Cheapest reserved seat (~AED 1,720) at a real overtaking corner",
           "Biggest, rowdiest crowd and ~5-minute walk to the Etihad Park concert",
@@ -3126,14 +3127,15 @@
         ],
         "cons": [
           "Large runoff leaves cars a little distant",
-          "Some entry-facing seats catch late sun"
+          "We estimate some entry-facing seats catch late sun"
         ],
         "description": "Outside the Turn 5 hairpin — sees entry, apex and exit plus the panorama back up the approach, and was the site of the 2021 title-decider."
       },
       {
         "name": "South Grandstand (Turn 9)",
         "viewRating": 4,
-        "covered": true,
+        "covered": false,
+        "roof": "unconfirmed",
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Families, comfort seekers and cornering purists",
@@ -3142,10 +3144,9 @@
           "The fast banked Turn 9 sweep",
           "Turns 10-11 from upper seats"
         ],
-        "sunExposure": "shaded",
         "pros": [
           "High-speed cornering with visible sparks",
-          "Full roof and north-east facing, so no glare in an evening race",
+          "North-east facing, so we estimate little sun glare in an evening race",
           "Sections 5-8 Level 4 give the best sightlines and screen view"
         ],
         "cons": [
@@ -3157,8 +3158,10 @@
       {
         "name": "Marina Grandstand (Turns 8-9 / marina section)",
         "viewRating": 4,
-        "covered": true,
-        "hasBigScreen": true,
+        "covered": false,
+        "roof": "unconfirmed",
+        "hasBigScreen": false,
+        "bigScreen": "unconfirmed",
         "priceTier": "budget",
         "bestFor": "Budget, scenery and families",
         "viewsOf": [
@@ -3166,21 +3169,21 @@
           "The marina section, Turns 10-13",
           "The marina and yachts"
         ],
-        "sunExposure": "shaded",
         "pros": [
           "Cheap, comfortable and the prettiest backdrop for postcard photos",
-          "Full roof, north-east facing so the sun is behind you all session"
+          "North-east facing, so we estimate the sun is behind you"
         ],
         "cons": [
           "Quietest stand for passing after the 2021 remodel",
           "Section 1 rows A-D are blocked by the bridge; front blocks lose T13"
         ],
-        "description": "Built atop the support-pit building between Turns 8 and 9, it trades live racing action for a scenic view across the technical marina infield — sit Sections 4-5, row J and up."
+        "description": "Panoramic views."
       },
       {
         "name": "Main Grandstand (start/finish, pits & podium)",
         "viewRating": 3,
-        "covered": true,
+        "covered": false,
+        "roof": "unconfirmed",
         "hasBigScreen": true,
         "priceTier": "premium",
         "bestFor": "Bucket-listers who want the start, pit stops and podium ceremony",
@@ -3191,7 +3194,6 @@
           "Turn 1",
           "Turn 16"
         ],
-        "sunExposure": "full",
         "pros": [
           "The only stand with the start, pit lane and podium",
           "Three big screens, opposite Sections 3, 6 and 8",
@@ -3199,7 +3201,7 @@
         ],
         "cons": [
           "Most limited racing view — you watch the rest on screens",
-          "South-facing and the most sun-exposed; premium price"
+          "South-facing, so we estimate it gets the most sun; premium price"
         ],
         "description": "Opposite the pits on the start/finish straight, it delivers lights-out, pit stops and the podium but the most limited on-track racing view at the circuit."
       },
@@ -3221,7 +3223,7 @@
         ],
         "cons": [
           "Weak live sightlines — fencing and distance mean you watch mostly on screens",
-          "Limited shade"
+          "Open-air seating only"
         ],
         "description": "The circuit's only general admission area: a raised, festival-style zone where you are buying the event and the atmosphere more than a live view of the racing."
       }
@@ -3387,6 +3389,139 @@
           "No atmosphere hub nearby"
         ],
         "description": "At the opposite end of the main straight from Tarzan, with a decent angle on cars firing out of the banked final corner onto the straight, but it is the one stand at Zandvoort with no big screen."
+      }
+    ],
+    "Chang International Circuit": [
+      {
+        "name": "Main Grandstand",
+        "slug": "main-grandstand",
+        "viewRating": 5,
+        "covered": true,
+        "hasBigScreen": true,
+        "priceTier": "premium",
+        "bestFor": "The start, the grid and the podium",
+        "viewsOf": [
+          "Start/finish line",
+          "Main straight",
+          "The grid",
+          "Podium"
+        ],
+        "pros": [
+          "Sits in front of the start/finish line and the main straight",
+          "Views of grid preparations, the race start and the podium ceremony",
+          "Partly covered, with a television screen in view"
+        ],
+        "cons": [
+          "Open seating: you choose any available seat when you arrive, so seats are not reserved"
+        ],
+        "description": "The Main Grandstand sits in front of the start/finish line and the main straight at Chang International Circuit. Official MotoGP ticket and package pages say you are placed to see grid preparations, the race start and the podium ceremony. Official listings describe it as partly covered, with seat-back seating and a television screen in view. Open seating applies.",
+        "imageUrl": "/images/circuits/chang-international-circuit/grandstands/chang-circuit-start-finish-straight-2018.webp"
+      },
+      {
+        "name": "Side Grandstands",
+        "slug": "side-grandstands",
+        "viewRating": 4,
+        "covered": true,
+        "hasBigScreen": true,
+        "priceTier": "budget",
+        "bestFor": "Cornering along the first straight and Turn 3",
+        "viewsOf": [
+          "The straight between Turn 1 and Turn 2",
+          "After Turn 3",
+          "The run to the final corner"
+        ],
+        "pros": [
+          "One ticket covers official side-grandstand sections around the lap",
+          "Partly covered, with a television screen in view"
+        ],
+        "cons": [
+          "Open seating: you choose any available seat when you arrive",
+          "The ticket covers more than one section, so the view depends on which official side stand you sit in"
+        ],
+        "description": "Official Thai GP notes say Side Grandstand tickets admit you to designated sections along the straight between Turn 1 and Turn 2, after Turn 3, and on the run to the final corner. Official 2027 MotoGP package notes place Sidestand B at the end of the first straight, with views of Turn 3. Official listings describe these stands as partly covered, with seat-back seating and a television screen in view. Open seating applies."
+      },
+      {
+        "name": "Yamaha Grandstand",
+        "slug": "yamaha-grandstand",
+        "viewRating": 4,
+        "covered": true,
+        "hasBigScreen": true,
+        "priceTier": "budget",
+        "bestFor": "The technical section between Turn 9 and Turn 10",
+        "viewsOf": [
+          "Turn 9",
+          "Turn 10"
+        ],
+        "pros": [
+          "Looks onto the section between Turn 9 and Turn 10",
+          "Partly covered, with a television screen in view"
+        ],
+        "cons": [
+          "Open seating: you choose any available seat when you arrive"
+        ],
+        "description": "The Yamaha Grandstand sits between Turn 9 and Turn 10. Official MotoGP ticket notes say it looks onto riders navigating those corners. Official listings describe it as partly covered, with a television screen in view. Open seating applies."
+      },
+      {
+        "name": "Chantra Grandstand",
+        "slug": "chantra-grandstand",
+        "viewRating": 4,
+        "covered": true,
+        "hasBigScreen": true,
+        "priceTier": "mid",
+        "bestFor": "The straight into the final corner",
+        "viewsOf": [
+          "The straight into the final corner"
+        ],
+        "pros": [
+          "Near the final corner, looking at the straight that leads into the turn",
+          "Partly covered, with a television screen in view"
+        ],
+        "cons": [
+          "Open seating: you choose any available seat when you arrive"
+        ],
+        "description": "The Chantra Grandstand sits near the final corner of the circuit and, on the official Thai GP grandstand map, looks at the straight that leads into that turn. Official listings describe it as partly covered, with a television screen in view. Open seating applies."
+      },
+      {
+        "name": "Marquez Grandstand",
+        "slug": "marquez-grandstand",
+        "viewRating": 4,
+        "covered": true,
+        "hasBigScreen": true,
+        "priceTier": "mid",
+        "bestFor": "Braking into Turn 12",
+        "viewsOf": [
+          "Turn 11",
+          "Turn 12"
+        ],
+        "pros": [
+          "Sits between Turn 11 and Turn 12, looking at braking into Turn 12",
+          "Partly covered, with a television screen in view"
+        ],
+        "cons": [
+          "Open seating: you choose any available seat when you arrive"
+        ],
+        "description": "Official MotoGP ticket notes place the Marquez Grandstand between Turn 11 and Turn 12, looking at riders braking into Turn 12. The official Thai GP map also groups it near the final corner, looking at the straight that leads into the turn. Official listings describe it as partly covered, with a television screen in view. Open seating applies."
+      },
+      {
+        "name": "Quartararo Grandstand",
+        "slug": "quartararo-grandstand",
+        "viewRating": 4,
+        "covered": true,
+        "hasBigScreen": true,
+        "priceTier": "mid",
+        "bestFor": "The final corner and the main straight into Turn 1",
+        "viewsOf": [
+          "The final corner",
+          "The main straight into Turn 1"
+        ],
+        "pros": [
+          "Looks at the final corner and the main straight leading into Turn 1",
+          "Partly covered, with a large television screen in view"
+        ],
+        "cons": [
+          "Open seating: you choose any available seat when you arrive"
+        ],
+        "description": "Official 2027 MotoGP package notes place the Quartararo Grandstand near the final corner, with views of that turn and of the main straight leading into Turn 1. Official MotoGP ticket notes also describe riders heading toward the final turn, a covered roof, and a large television screen. Official listings describe it as partly covered. Open seating applies."
       }
     ]
   }

@@ -33,7 +33,7 @@ export interface RaceKeyFacts {
 const TICKET_LABELS: Record<RaceTicketStatus, string> = {
   on_sale: "On sale",
   waitlist: "Waitlist open (not on general sale yet)",
-  coming_soon: "Sign up for alerts (not on general sale yet)",
+  coming_soon: "Not on sale yet (sign up for alerts)",
   register_interest: "Register interest (not on general sale yet)",
   renewals_or_presale_only:
     "Renewals or presale only (not on general sale yet)",
@@ -91,7 +91,7 @@ export function ticketKeyFact(
       : ""
 
   return {
-    label: `${TICKET_LABELS[entry.status]}${since}`,
+    label: `${entry.label ?? TICKET_LABELS[entry.status]}${since}`,
     checkedOnLabel: checkedOnLabel(entry.checkedOn),
     sellerUrl,
     sellerName: entry.sellerName,

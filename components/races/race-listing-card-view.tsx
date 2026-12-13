@@ -19,6 +19,7 @@ import type { CircuitType } from "@/data/indycar-circuit-types"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
 import type { RaceTiming } from "@/lib/race-calendar-window"
 import { cn } from "@/lib/utils"
+import { formatDayFirstDatesInText } from "@/lib/format-date"
 import { CalendarDays, MapPin } from "lucide-react"
 
 export type ListingCardImage = {
@@ -266,7 +267,7 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
             </div>
             {model.cancelled && model.cancellationReason ? (
               <p className="race-listing-reason text-destructive dark:text-destructive-foreground text-xs">
-                {model.cancellationReason}
+                {formatDayFirstDatesInText(model.cancellationReason)}
               </p>
             ) : null}
           </div>

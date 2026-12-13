@@ -9,8 +9,8 @@ interface ComingSoonProps {
 }
 
 export function ComingSoon({
-  title = "Available soon",
-  description = "This page is being prepared."
+  title = "Not available yet",
+  description = "This feature is under construction. Check back later!"
 }: ComingSoonProps) {
   return (
     <div className="from-background to-muted/20 relative flex h-[70vh] w-full flex-col items-center justify-center overflow-hidden bg-gradient-to-b p-4">

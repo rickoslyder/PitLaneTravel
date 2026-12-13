@@ -43,6 +43,7 @@ import { FreshnessNote } from "@/components/coverage/freshness-note"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
 import { guideSlugForRace } from "@/lib/race-guide-links"
 import { raceHasFinished } from "@/lib/finished-race"
+import { formatDayFirstDatesInText } from "@/lib/format-date"
 import {
   clearPendingRaceTab,
   RACE_TAB_EVENT,
@@ -62,6 +63,7 @@ import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
 import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { FanTipsSection } from "@/components/races/fan-tips/fan-tips-section"
 import { RaceKeyFacts } from "@/components/races/race-key-facts"
+import { RaceSeatViews } from "@/components/races/race-seat-views"
 import { WhereToSit } from "@/components/races/where-to-sit"
 import { VENUE_TICKETS_ANCHOR } from "@/components/races/hero/race-venue-hero"
 import { circuitHubPath } from "@/lib/circuit-hubs"
@@ -180,7 +182,9 @@ function CancelledTabNotice({
   return (
     <div className="text-muted-foreground rounded-lg border border-dashed p-10 text-center">
       <p className="font-medium">{what} — this race has been cancelled.</p>
-      {reason && <p className="mt-2 text-sm">{reason}</p>}
+      {reason && (
+        <p className="mt-2 text-sm">{formatDayFirstDatesInText(reason)}</p>
+      )}
     </div>
   )
 }
@@ -537,6 +541,7 @@ export function RaceDetailsPage({
       {grandstandHref && !indyCarGuide ? (
         <div className="max-w-page px-gutter mx-auto w-full pt-6">
           <WhereToSit href={grandstandHref} circuitName={race.circuit?.name} />
+          <RaceSeatViews circuitName={race.circuit?.name} />
         </div>
       ) : null}
 
@@ -548,8 +553,9 @@ export function RaceDetailsPage({
           >
             <p className="font-semibold">This race has been cancelled.</p>
             <p className="mt-1">
-              {race.cancellation_reason ??
-                "This event is not taking place. Check the calendar for the rest of the season."}
+              {race.cancellation_reason
+                ? formatDayFirstDatesInText(race.cancellation_reason)
+                : "This event is not taking place. Check the calendar for the rest of the season."}
             </p>
           </div>
         </div>
@@ -573,6 +579,10 @@ export function RaceDetailsPage({
             }
             raceName={race.name}
             raceSlug={race.slug}
+            coordinates={{
+              latitude: race.circuit?.latitude,
+              longitude: race.circuit?.longitude
+            }}
             closed={finished || race.status === "cancelled"}
             keyFacts={
               <RaceKeyFacts race={race} embedded dates={indyCarKeyFactsDates} />

@@ -6,11 +6,11 @@ import {
   type IndyCarVenue
 } from "@/content/indycar-venues"
 import { INDYCAR_2027_TRACKER } from "@/data/guides/indycar-2027-ticket-tracker"
+import { trackMapForSlug } from "@/data/track-maps"
 import {
   INDYCAR_VENUE_PHOTOS,
   indyCarPhotoCreditLine
 } from "@/data/indycar-venue-photos"
-import { trackMapForSlug } from "@/data/track-maps"
 import { RaceHero } from "@/components/races/hero/RaceHero"
 import type { RaceWithDetails } from "@/types/race"
 import { indyCarHeroModel } from "./indycar-hero-model"
@@ -124,23 +124,23 @@ describe("batch A venue race pages", () => {
         html.indexOf('id="indycar-race-weekend"')
       )
       expect(travel, venue.slug).toContain(`src="${set["getting-there"]!.src}"`)
-      expect(travel, venue.slug).not.toContain('data-indycar-slot="photo"')
+      expect(travel, venue.slug).toContain("data-indycar-photo=")
       const seated = set["where-to-sit"] ?? set.overview
       expect(html, venue.slug).toContain(`src="${seated!.src}"`)
-      expect(html, venue.slug).not.toContain("Photo coming soon")
-      // The outline slot shows a licensed drawing or a facts card; only the
-      // getting-there map still holds a placeholder.
-      expect(html.match(/data-indycar-slot="map"/g), venue.slug).toHaveLength(1)
-      expect(visible(html), venue.slug).not.toContain("Track map being drawn")
-      expect(visible(html), venue.slug).toContain(
-        "Getting-there map being drawn"
+      expect(visible(html), venue.slug).not.toMatch(
+        /coming soon\.|photo coming soon|being drawn/i
       )
-      if (trackMapForSlug(venue.slug)) {
-        expect(html, venue.slug).toContain("OpenStreetMap contributors")
-      } else {
-        expect(html, venue.slug).toContain("data-track-map-facts")
-        expect(html, venue.slug).not.toContain("OpenStreetMap contributors")
-      }
+      // No batch A map is drawn: the venue's outline, or its series card,
+      // fills each place.
+      const places = venue.template!.seating ? 3 : 2
+      const art = trackMapForSlug(venue.slug) ? "outline" : "card"
+      expect(
+        html.match(new RegExp(`data-indycar-art="${art}"`, "g")),
+        venue.slug
+      ).toHaveLength(places)
+      expect(html.includes("OpenStreetMap contributors"), venue.slug).toBe(
+        art === "outline"
+      )
       // Each photograph on the page is credited under its caption.
       const credits = html.slice(html.indexOf('data-indycar-credits=""'))
       for (const photo of new Set(Object.values(set))) {
@@ -210,7 +210,10 @@ describe("batch A tickets and stands", () => {
     expect(text).toContain("US$89")
     expect(text).toContain("A holiday offer until December 25, 2026.")
     expect(text).toContain("Saturday ticket No price yet")
-    expect(text).toContain("Nearest airport Not listed yet")
+    expect(text).toContain(
+      "Nearest airport Phoenix Sky Harbor International Airport (PHX)"
+    )
+    expect(text).not.toContain("Nearest airport Not listed yet")
     expect(text).not.toContain("/fanguide/")
     expect(pages[1]).not.toContain("data-indycar-seating")
   })
@@ -385,10 +388,9 @@ describe("batch A hero and circuit block", () => {
       for (const photo of cleared) {
         expect(block, venue.slug).toContain(photo.src)
       }
-      expect(
-        block.match(/data-indycar-slot="photo"/g) ?? [],
-        venue.slug
-      ).toHaveLength(0)
+      expect(block.match(/data-indycar-art=/g) ?? [], venue.slug).toHaveLength(
+        0
+      )
       expect(visible(block), venue.slug).not.toMatch(/\bundefined\b|\bNaN\b/)
     }
   })

@@ -361,8 +361,66 @@ const RACE_PAGE: IndyCarRacePage = {
     key: "fans-say",
     title: "What fans say: IndyCar at Gateway",
     intro:
-      "We're still collecting fan reports for this race. Until then, the tips above come from the raceway's own pages.",
-    cards: []
+      "What fans told other fans after past races. It isn't official guidance. For times, prices and rules, use the official information above.",
+    cards: [
+      {
+        title: "Where to sit: general admission",
+        text:
+          "A fan said, \"General Admission is only good for the bottom few rows of the main grandstand. The view there isn't bad for the price.\"",
+        reports: [
+          {
+            label: "A fan on TrackForum, July 2024",
+            links: [link("TrackForum", "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7217206-bommarito-500-ticket-questions")]
+          }
+        ]
+      },
+      {
+        title: "Where to sit: high towards Turn 1",
+        text:
+          "Another fan said, \"You want to sit high towards turn 1, otherwise you're kind of fence blind.\"",
+        reports: [
+          {
+            label: "A fan on TrackForum, July 2024",
+            links: [link("TrackForum", "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7217206-bommarito-500-ticket-questions")]
+          }
+        ]
+      },
+      {
+        title: "Where to sit, and shade",
+        text:
+          "A fan said, \"I'd much rather be at the entrance to 1 or the exit of four...or in the daytime in the shade high in the middle.\"",
+        reports: [
+          {
+            label: "A fan on TrackForum, January 2024",
+            links: [link("TrackForum", "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/7135324-milwaukee-mile")]
+          }
+        ]
+      },
+      {
+        title: "Shade in the garages",
+        text:
+          "A fan at the August 2024 race said \"being able to walk through the garages in the shade was really nice.\"",
+        reports: [
+          {
+            label: "A fan on Reddit, approx. August 2024",
+            links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1f1ayby/gateway_recap/")]
+          }
+        ]
+      },
+      {
+        title: "Heat: misting stations",
+        text:
+          "A fan at the August 2024 race said \"there are misting stations to provide a short respite from the heat.\" These two heat and shade reports are from the August 2024 race. The race has since moved to June.",
+        reports: [
+          {
+            label: "A fan blog, August 2024",
+            links: [link("The Pit Window", "https://thepitwindow.blog/2024/08/17/world-wide-technology-raceway-dresses-up/")]
+          }
+        ]
+      },
+    ],
+    footer:
+      "Based on reports from 5 fans on TrackForum, Reddit and The Pit Window, January 2024 to August 2024. Last checked December 13, 2026."
   },
   lastRace: {
     key: "last-race",

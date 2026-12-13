@@ -134,13 +134,12 @@ describe.each([...BATCH_B])(
       expect(template).not.toBeNull()
     })
 
-    it("shows eight tiles and holds the place of the getting-there map", () => {
+    it("shows eight tiles and fills the place of every missing map", () => {
       expect(html.match(/data-tile-state=/g)).toHaveLength(8)
-      // The outline slot now shows a licensed drawing or facts card; only the
-      // getting-there map still holds a placeholder.
-      expect(html.match(/data-indycar-slot="map"/g)?.length).toBe(1)
-      // Every photograph place is filled.
-      expect(html.match(/data-indycar-slot="photo"/g) ?? []).toHaveLength(0)
+      // No coordinates are passed here, so getting there draws the venue too.
+      expect(html.match(/data-indycar-art=/g)?.length).toBeGreaterThanOrEqual(2)
+      expect(html).not.toContain("data-indycar-slot")
+      expect(text).not.toMatch(/being drawn|photo coming soon/i)
       expect(photos?.["getting-there"]).toBeDefined()
       expect(template.tiles.filter(tile => !tile.value).length).toBeGreaterThan(
         0
@@ -160,9 +159,9 @@ describe.each([...BATCH_B])(
       const seated = set["where-to-sit"]
       const primary = seated ?? overviewPhoto!
       const shown: IndyCarPhotoImage[] = [primary, set["getting-there"]!]
-      // The licensed outline map is a local asset, not a photograph.
+      // Track outlines are drawings, not photographs.
       const images = (html.match(/<img[^>]*>/g) ?? []).filter(
-        img => !img.includes("data-track-map-src")
+        image => !image.includes("data-track-map-src")
       )
       expect(images).toHaveLength(shown.length)
       for (const photo of shown) {
@@ -261,7 +260,7 @@ describe.each([...BATCH_B])(
         expect(circuit).toContain(`alt="${photo.alt}"`)
         expect(words(circuit)).toContain(indyCarPhotoCreditLine(photo))
       }
-      expect(circuit.match(/data-indycar-slot="photo"/g) ?? []).toHaveLength(0)
+      expect(circuit).not.toContain("data-indycar-art")
       expect(circuit).not.toMatch(/src="https?:/)
     })
 

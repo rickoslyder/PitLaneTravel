@@ -255,25 +255,25 @@ test.describe("production smoke", () => {
     ).toBeVisible()
     await expect(
       page.getByRole("link", {
-        name: "Your First Race: F1, MotoGP, Le Mans, Formula E or Indy 500?",
+        name: "Your first race: F1, MotoGP, Le Mans, Formula E or Indy 500?",
         exact: true
       })
     ).toBeVisible()
     await expect(
       page.getByRole("link", {
-        name: "Two Races, One Trip: Best Cross-Series Pairings for 2027",
+        name: "Two races, one trip: best cross-series pairings for 2027",
         exact: true
       })
     ).toBeVisible()
     await expect(
       page.getByRole("link", {
-        name: "WEC 2027 Tickets: Which Round to Book",
+        name: "WEC 2027 tickets: which round to book",
         exact: true
       })
     ).toBeVisible()
     await expect(
       page.getByRole("link", {
-        name: "Azerbaijan Grand Prix 2027 Tickets: Best Grandstands",
+        name: "Azerbaijan Grand Prix 2027 tickets: best grandstands",
         exact: true
       })
     ).toBeVisible()
@@ -300,7 +300,7 @@ test.describe("production smoke", () => {
     ).toBeVisible()
     await expect(
       page.getByRole("link", {
-        name: "Two Races, One Trip: Best Cross-Series Pairings for 2027",
+        name: "Two races, one trip: best cross-series pairings for 2027",
         exact: true
       })
     ).toBeVisible()
@@ -455,7 +455,8 @@ test.describe("production smoke", () => {
     expect(xml).toContain(
       `https://www.pitlanetravel.com/races/${E2E_RACE_COMPLETED_SLUG}`
     )
-    expect(xml).not.toContain(
+    // Cancelled race pages are still published and indexable, so they are listed.
+    expect(xml).toContain(
       `https://www.pitlanetravel.com/races/${E2E_RACE_CANCELLED_SLUG}`
     )
   })

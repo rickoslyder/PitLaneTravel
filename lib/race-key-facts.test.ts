@@ -101,9 +101,7 @@ describe("raceKeyFacts ticket status", () => {
       race({ slug: "grand-prix-of-japan-2027-motogp-2027" }),
       NOW
     )
-    expect(comingSoon.ticket?.label).toBe(
-      "Sign up for alerts (not on general sale yet)"
-    )
+    expect(comingSoon.ticket?.label).toBe("Not on sale yet (sign up for alerts)")
     expect(comingSoon.ticket?.sellerName).toBe("Official MotoGP ticket store")
 
     const register = raceKeyFacts(

@@ -63,7 +63,7 @@ export interface IndycarTrackerRow {
   checkedOn: string
 }
 
-export const INDYCAR_TRACKER_CHECKED_ON = "2026-12-07"
+export const INDYCAR_TRACKER_CHECKED_ON = "2026-12-13"
 
 type Row = Omit<IndycarTrackerRow, "checkedOn">
 
@@ -245,7 +245,7 @@ const ROWS: readonly Row[] = [
     end: "2027-06-06",
     raceDay: "2027-06-06",
     status: "renewals_or_presale_only",
-    statusNote: "Not on sale yet (renewals and applications open)",
+    statusNote: "Applications only (renewals closed)",
     currency: "USD",
     lowestPrice: 0,
     lowestBuys:

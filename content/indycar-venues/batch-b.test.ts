@@ -119,7 +119,7 @@ const BATCH_B = [
     venue: STREETS_OF_MARKHAM,
     title: MARKHAM_2027_DISPLAY_TITLE,
     currency: "C$",
-    fanCards: 0
+    fanCards: 5
   }
 ] as const
 
@@ -430,7 +430,9 @@ describe("Markham", () => {
     ])
     expect(JSON.stringify(venue.racePage!.atAGlance)).toContain("2027: not on sale yet")
     expect(venue.racePage!.statusText).toContain("2027 tickets not on sale yet")
-    expect(venue.racePage?.fansSay.footer).toBeUndefined()
+    expect(venue.racePage?.fansSay.footer).toContain(
+      "Based on reports from 3 fans on Reddit and Steve's Motorsport Blog"
+    )
   })
 })
 
@@ -533,7 +535,7 @@ const TEMPLATE_EXPECTATIONS: Record<
     lowestPrice: null,
     blankReason: "not_on_sale",
     scheduleProvisional: true,
-    pendingTiles: ["Laps and distance", "Tickets from", "Children"],
+    pendingTiles: ["Laps and distance", "Children"],
     warnTiles: ["Race day", "Race weekend", "Track"],
     views: null,
     priceCards: 1,
@@ -632,8 +634,8 @@ describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
     expect(template.heroDateText).toBe(factText(race.atAGlance, "Race day"))
     expect(template.placeText.length).toBeGreaterThan(0)
     expect(guide).toContain(template.placeText)
-    // Markham shows a facts card, so its caption names the location instead
-    // of repeating the length already listed in the card.
+    // Markham has no licensed drawing, so its caption says where the track
+    // is rather than describing a drawing that is not shown.
     if (slug === "streets-of-markham") {
       expect(template.trackCaption).toBe("In Markham Centre")
     } else {
@@ -665,7 +667,7 @@ describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
     )
     const tickets = tiles.find(tile => tile.label === "Tickets from")!
     if (expected.lowestPrice === null) {
-      expect(tickets.value).toBeNull()
+      expect(tickets.value === null || /not on sale/i.test(tickets.value)).toBe(true)
     } else if (expected.lowestPrice === 0) {
       expect(tickets.value).not.toMatch(/^US\$\d/)
     } else {

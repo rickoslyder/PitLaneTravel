@@ -238,7 +238,7 @@ describe("2027 IndyCar ticket rows", () => {
   it("keeps register-interest and coming-soon races off the Find tickets CTA without the empty note", () => {
     for (const slug of INDY_2027_REGISTER_INTEREST) {
       expect(RACE_TICKET_STATUS[slug].status).toBe("register_interest")
-      expect(RACE_TICKET_STATUS[slug].checkedOn).toBe("2026-12-07")
+      expect(RACE_TICKET_STATUS[slug].checkedOn).toBe("2026-12-13")
       expect(publicTicketListingState({ hasListings: false, slug })).toBe(
         "empty"
       )
@@ -246,7 +246,7 @@ describe("2027 IndyCar ticket rows", () => {
     }
     for (const slug of INDY_2027_COMING_SOON) {
       expect(RACE_TICKET_STATUS[slug].status).toBe("coming_soon")
-      expect(RACE_TICKET_STATUS[slug].checkedOn).toBe("2026-12-07")
+      expect(RACE_TICKET_STATUS[slug].checkedOn).toBe("2026-12-13")
       expect(publicTicketListingState({ hasListings: false, slug })).toBe(
         "empty"
       )
@@ -258,11 +258,11 @@ describe("2027 IndyCar ticket rows", () => {
     expect(
       raceKeyFacts(race({ slug: "detroit-grand-prix-2027-indycar-2027" }), NOW)
         .ticket?.label
-    ).toBe("Register interest (not on general sale yet)")
+    ).toBe("Apply now (renewals closed, public sale mid-January 2027)")
     expect(
       raceKeyFacts(race({ slug: "indy-at-markham-2027-indycar-2027" }), NOW)
         .ticket?.label
-    ).toBe("Sign up for alerts (not on general sale yet)")
+    ).toBe("Not on sale yet")
   })
 
   it("dates the Indianapolis 500 row with the venue guide's check", () => {

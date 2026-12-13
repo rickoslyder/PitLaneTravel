@@ -1,14 +1,22 @@
-/** Pieces shared by the two IndyCar guide templates, and their empty states. */
+/** Pieces shared by the two IndyCar guide templates. */
 
+import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
 import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import { CircuitTypeGlyph } from "@/components/circuits/circuit-type-glyph"
+import { IndyCarVenueArt } from "@/components/indycar/indycar-venue-art"
 import type { CircuitType } from "@/data/indycar-circuit-types"
 import type { IndycarGuidePhoto } from "@/data/guides/indycar-guide-photos"
-import { Camera, MapPin } from "lucide-react"
+import { guideAffiliateRel } from "@/lib/guide-links"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import ReactMarkdown from "react-markdown"
 import "@/styles/indycar-guides.css"
+
+/** The venue of the guide that places photos and maps with these pieces. */
+export const GUIDE_VENUE = {
+  slug: "indianapolis-motor-speedway",
+  name: "Indianapolis Motor Speedway"
+}
 
 /** One line of guide markdown, without a wrapping paragraph. */
 export function Inline({ children }: { children: string }) {
@@ -17,41 +25,27 @@ export function Inline({ children }: { children: string }) {
       components={{
         ...demotedMarkdownHeadings,
         p: ({ children }) => <>{children}</>,
-        a: ({ href, children }) =>
-          href?.startsWith("/") ? (
-            <Link href={href}>{children}</Link>
-          ) : (
-            <a href={href}>{children}</a>
-          )
+        a: ({ href, children }) => {
+          if (href?.startsWith("/")) return <Link href={href}>{children}</Link>
+          // Same markup as the other guides: sponsored rel and the Ad badge.
+          const rel = href ? guideAffiliateRel(href) : null
+          if (href && rel) {
+            return (
+              <>
+                <a href={href} target="_blank" rel={rel}>
+                  {children}
+                </a>
+                {"\u00a0"}
+                <AffiliateAdTag />
+              </>
+            )
+          }
+          return <a href={href}>{children}</a>
+        }
       }}
     >
       {children}
     </ReactMarkdown>
-  )
-}
-
-function Slot({
-  kind,
-  title,
-  text,
-  ratio
-}: {
-  kind: "photo" | "map"
-  title: string
-  text: string
-  ratio: string
-}) {
-  const Icon = kind === "photo" ? Camera : MapPin
-  return (
-    <div
-      className="icg-slot"
-      data-placeholder={kind}
-      style={{ aspectRatio: ratio }}
-    >
-      <Icon aria-hidden="true" className="icg-brand size-6" />
-      <p className="font-semibold">{title}</p>
-      <p className="text-muted-foreground max-w-[40ch] text-sm">{text}</p>
-    </div>
   )
 }
 
@@ -77,7 +71,7 @@ export function PhotoCreditLine({ photo }: { photo: IndycarGuidePhoto }) {
   )
 }
 
-/** A photo module, or a placeholder of the same size until there is one. */
+/** A photo module. Without a photo it shows the Speedway's track outline. */
 export function PhotoSlot({
   photo,
   ratio = "4 / 3",
@@ -104,12 +98,7 @@ export function PhotoSlot({
           style={{ aspectRatio: ratio }}
         />
       ) : (
-        <Slot
-          kind="photo"
-          ratio={ratio}
-          title="Photograph"
-          text="We only use photos we have permission to publish."
-        />
+        <IndyCarVenueArt venue={GUIDE_VENUE} shape="photo" />
       )}
       {photo || caption ? (
         <figcaption>
@@ -125,18 +114,7 @@ export function PhotoSlot({
   )
 }
 
-export function MapSlot({ ratio }: { ratio: string }) {
-  return (
-    <Slot
-      kind="map"
-      ratio={ratio}
-      title="Getting-there map being drawn"
-      text="The directions below still apply."
-    />
-  )
-}
-
-/** The hero while no race photo is placed: copper tile and layout glyph. */
+/** The guide hero without a race photo: copper tile and layout glyph. */
 export function HeroTile({
   circuitType,
   children
@@ -145,7 +123,7 @@ export function HeroTile({
   children: ReactNode
 }) {
   return (
-    <div className="icg-hero" data-placeholder="hero">
+    <div className="icg-hero" data-hero-tile="">
       <div className="icg-hero-art" aria-hidden="true">
         <CircuitTypeGlyph type={circuitType} />
       </div>

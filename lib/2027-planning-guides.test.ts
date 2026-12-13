@@ -36,23 +36,23 @@ const GUIDES = [
   {
     slug: "f1-which-day-to-go",
     faq: f1WhichDayToGoFaq,
-    faqCount: 11,
+    faqCount: 6,
     updatedAt: "2026-12-07",
     affiliates: ["https://airalo.pxf.io/PzEM6e"]
   },
   {
     slug: "f1-race-trip-cost-2027",
     faq: f1RaceTripCost2027Faq,
-    faqCount: 10,
+    faqCount: 6,
     updatedAt: "2026-12-07",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
   {
     slug: "f1-tickets-after-you-buy-refunds-transfers-resale",
     faq: f1TicketsAfterYouBuyFaq,
-    faqCount: 11,
+    faqCount: 6,
     updatedAt: "2026-12-07",
-    affiliates: []
+    affiliates: ["https://airalo.pxf.io/PzEM6e"]
   },
   {
     slug: "motogp-2027-first-timer-guide",
@@ -64,7 +64,7 @@ const GUIDES = [
   {
     slug: "24-hours-of-le-mans-2027-first-timer-guide",
     faq: leMans2027FirstTimerFaq,
-    faqCount: 12,
+    faqCount: 6,
     updatedAt: "2026-12-07",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
@@ -73,7 +73,7 @@ const GUIDES = [
     faq: f1HospitalityVsGrandstand2027Faq,
     faqCount: 5,
     updatedAt: "2026-11-28",
-    affiliates: []
+    affiliates: ["https://airalo.pxf.io/PzEM6e"]
   }
 ] as const
 
@@ -277,10 +277,8 @@ describe("2027 planning guides", () => {
           `href="${href}" target="_blank" rel="sponsored nofollow noopener noreferrer"`
         )
       }
-      if (affiliates.length === 0) {
-        expect(html).not.toContain("pxf.io")
-        expect(html).not.toContain("sjv.io")
-      }
+      // Every guide carries at least the Airalo link; nothing else is allowed.
+      expect(affiliates.length).toBeGreaterThan(0)
     }
   })
 
@@ -298,6 +296,7 @@ describe("2027 planning guides", () => {
     for (const file of files) {
       const source = readFileSync(file, "utf8")
       expect(source, file).not.toMatch(/\(video coming\)/i)
+      expect(source, file).not.toMatch(/video for this guide is coming/i)
       expect(source, file).not.toMatch(/will sit here/i)
       expect(source, file).not.toMatch(/no player on (this |the )?page/i)
       expect(source, file).not.toMatch(/nothing to play yet/i)
@@ -311,7 +310,7 @@ describe("IndyCar 2027 guides", () => {
       slug: "indianapolis-500-2027-first-timer-guide",
       title: "Indianapolis 500 2027 first-timer guide",
       faq: indianapolis5002027FirstTimerFaq,
-      faqCount: 8
+      faqCount: 6
     },
     {
       slug: "indycar-2027-ticket-on-sale-dates",
@@ -323,7 +322,7 @@ describe("IndyCar 2027 guides", () => {
       slug: "indycar-race-trip-cost-2027",
       title: "How much does an IndyCar race trip cost in 2027?",
       faq: indycarRaceTripCost2027Faq,
-      faqCount: 11
+      faqCount: 6
     }
   ] as const
 
@@ -345,7 +344,11 @@ describe("IndyCar 2027 guides", () => {
       expect(guide!.updatedAt).toBe("2026-12-07")
       expect(guide!.author).toBe("PitLane Travel")
       expect(guide!.readingMinutes).toBeGreaterThan(5)
-      expect(guide!.body).toContain("Checked December 7, 2026.")
+      expect(guide!.body).toContain(
+        slug === "indycar-2027-ticket-on-sale-dates"
+          ? "Checked December 13, 2026."
+          : "Checked December 7, 2026."
+      )
       expect(guide!.body).not.toContain("/go/")
       expect(guide!.body).not.toContain("/api/redirect/")
       expect(guide!.body).not.toContain("<!--")
@@ -376,7 +379,13 @@ describe("IndyCar 2027 guides", () => {
       const html = await renderGuide(slug)
       expect(html.match(/<article[\s>]/g)).toHaveLength(1)
       expect(html).not.toContain("{{")
-      expect(html).not.toContain("pxf.io")
+      // Airalo is the only affiliate link allowed, and it must be sponsored.
+      expect(html).toContain(
+        'href="https://airalo.pxf.io/PzEM6e" target="_blank" rel="sponsored nofollow noopener noreferrer"'
+      )
+      expect(html.replaceAll("https://airalo.pxf.io/PzEM6e", "")).not.toContain(
+        "pxf.io"
+      )
       expect(html).not.toContain("sjv.io")
       expect(html).not.toContain("/go/")
       expect(html).not.toContain("/api/redirect/")

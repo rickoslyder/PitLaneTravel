@@ -93,7 +93,7 @@ function jsonLdBlocks(html: string): JsonLdBlock[] {
 function assertFaqPageStructuredData(faq: AbuDhabiGuideFaqPage) {
   expect(faq["@context"]).toBe("https://schema.org")
   expect(faq["@type"]).toBe("FAQPage")
-  expect(faq.mainEntity).toHaveLength(9)
+  expect(faq.mainEntity).toHaveLength(6)
   const names = new Set<string>()
   for (const question of faq.mainEntity) {
     expect(question["@type"]).toBe("Question")
@@ -117,43 +117,43 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
       '**What 2026 tickets cost: official "from" prices, checked November 16, 2026.** 2027 prices haven\'t been published yet. Use these only as a guide to the price range.'
     )
     expect(guide!.body).toContain(
-      "These are 2026 prices. 2027 prices hadn't been published when we last checked (28 Nov 2026)."
+      "These are 2026 prices. 2027 prices hadn't been published when we last checked (Nov 28, 2026)."
     )
     expect(guide!.body).not.toContain("General admission | AED 745")
     expect(guide!.body).not.toContain("AED 745")
     expect(guide!.body).toContain(
-      "| Promoter [5] | Grandstands | AED 1,895 | Listed 31 October 2026; re-check 2027 before you buy |"
+      "| Promoter [5] | Grandstands | AED 1,895 | Listed October 31, 2026; re-check 2027 before you buy |"
     )
     expect(guide!.body).toContain(
       "| Promoter [5] | South Grandstand | AED 2,095 | Was on sale |"
     )
     expect(guide!.body).toContain(
-      "| Promoter [5] | Premium | AED 2,995 | Listed 31 October 2026; re-check 2027 before you buy |"
+      "| Promoter [5] | Premium | AED 2,995 | Listed October 31, 2026; re-check 2027 before you buy |"
     )
     expect(guide!.body).toContain(
-      "| Promoter [5] | Premium hospitality | AED 7,995 | Listed 31 October 2026; re-check 2027 before you buy |"
+      "| Promoter [5] | Premium hospitality | AED 7,995 | Listed October 31, 2026; re-check 2027 before you buy |"
     )
     expect(guide!.body).toContain(
-      "| Promoter [5] | Upgrades and concerts | AED 295 | Listed 31 October 2026; re-check 2027 before you buy |"
+      "| Promoter [5] | Upgrades and concerts | AED 295 | Listed October 31, 2026; re-check 2027 before you buy |"
     )
     expect(guide!.body).not.toContain("AED 9,795")
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | West Grandstand | — | Sold out (checked 16 November 2026) |"
+      "| F1 Tickets [8] | West Grandstand | — | Sold out (checked November 16, 2026) |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | Abu Dhabi Hill | — | Sold out (checked 16 November 2026) |"
+      "| F1 Tickets [8] | Abu Dhabi Hill | — | Sold out (checked November 16, 2026) |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | North Straight Grandstand | — | Sold out (checked 16 November 2026) |"
+      "| F1 Tickets [8] | North Straight Grandstand | — | Sold out (checked November 16, 2026) |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | West Straight Grandstand | — | Sold out (checked 16 November 2026) |"
+      "| F1 Tickets [8] | West Straight Grandstand | — | Sold out (checked November 16, 2026) |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | Sunset Lounge | — | Was still listed (checked 16 November 2026) |"
+      "| F1 Tickets [8] | Sunset Lounge | — | Was still listed (checked November 16, 2026) |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | Shams Suite | — | Was still listed (checked 16 November 2026) |"
+      "| F1 Tickets [8] | Shams Suite | — | Was still listed (checked November 16, 2026) |"
     )
     expect(guide!.body).not.toContain("No longer listed")
     expect(guide!.body).toContain(
@@ -175,7 +175,7 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
     expect(guide).not.toBeNull()
     const fromBody = visibleFaqFromBody(guide!.body)
     assertFaqPageStructuredData(abuDhabiGrandPrixTravelGuideFaq)
-    expect(fromBody).toHaveLength(9)
+    expect(fromBody).toHaveLength(6)
     abuDhabiGrandPrixTravelGuideFaq.mainEntity.forEach((entity, index) => {
       expect(entity.name).toBe(fromBody[index].name)
       expect(entity.acceptedAnswer.text).toBe(fromBody[index].text)
@@ -197,7 +197,7 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
     const faqBlocks = blocks.filter(block => block["@type"] === "FAQPage")
     expect(faqBlocks).toHaveLength(1)
     expect(faqBlocks[0]).toEqual(abuDhabiGrandPrixTravelGuideFaq)
-    expect(faqBlocks[0]?.mainEntity).toHaveLength(9)
+    expect(faqBlocks[0]?.mainEntity).toHaveLength(6)
 
     const article = buildArticleJsonLd(guide!)
     const breadcrumb = buildGuideBreadcrumbJsonLd(guide!)

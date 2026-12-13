@@ -9,171 +9,171 @@ export type F1TicketSaleRow = {
 /** Weekly on-sale facts. Edit this list; the guide page renders it. */
 export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   {
-    "race": "Bahrain (12–14 Mar, sprint)",
-    "onSaleDate": "On sale since 20 Sep 2026, with Early Bird discounts of up to 20%",
+    "race": "Bahrain (Mar 12–14, sprint)",
+    "onSaleDate": "On sale since Sep 20, 2026, with Early Bird discounts of up to 20%",
     "seller": "Bahrain International Circuit",
     "status": "**Confirmed**",
-    "source": "[bahraingp.com release](https://www.bahraingp.com/blog/news/bic-launches-ticket-sales-for-formula-1-gulf-air-bahrain-grand-prix-2027/) · 2 Nov"
+    "source": "[bahraingp.com release](https://www.bahraingp.com/blog/news/bic-launches-ticket-sales-for-formula-1-gulf-air-bahrain-grand-prix-2027/) · Nov 2"
   },
   {
-    "race": "Saudi Arabia (19–21 Mar)",
-    "onSaleDate": "On sale. Super Early Bird launched 25 Aug 2026",
+    "race": "Saudi Arabia (Mar 19–21)",
+    "onSaleDate": "On sale. Super Early Bird on sale from Aug 25, 2026 (checked Dec 13, 2026)",
     "seller": "Saudi Motorsport Company",
     "status": "**Confirmed**",
-    "source": "[saudiarabiangp.com news](https://saudiarabiangp.com/en/news/super-early-bird-tickets-27); [ticket shop](https://tickets.saudiarabiangp.com/en) · 2 Nov"
+    "source": "[saudiarabiangp.com news](https://saudiarabiangp.com/en/news/super-early-bird-tickets-27); [ticket shop](https://tickets.saudiarabiangp.com/en) · Dec 13"
   },
   {
-    "race": "Australia (2–4 Apr, sprint)",
-    "onSaleDate": "Amex presale Fri 2 Oct 2026, 12:00 AEST / 03:00 UK, until Sun 4 Oct, 12:00 AEDT / 02:00 UK. General sale Tue 6 Oct 2026, 12:00 AEDT / 02:00 UK",
+    "race": "Australia (Apr 2–4, sprint)",
+    "onSaleDate": "Amex presale Fri, Oct 2, 2026, 12:00 AEST / 03:00 UK, until Sun, Oct 4, 12:00 AEDT / 02:00 UK. General sale Tue, Oct 6, 2026, 12:00 AEDT / 02:00 UK",
     "seller": "AGPC via Ticketmaster",
     "status": "**Confirmed**",
-    "source": "[grandprix.com.au FAQs](https://www.grandprix.com.au/en/tickets/faqs) · 2 Nov"
+    "source": "[grandprix.com.au FAQs](https://www.grandprix.com.au/en/tickets/faqs) · Nov 2"
   },
   {
-    "race": "Japan (9–11 Apr, sprint)",
-    "onSaleDate": "**General sale opened Sun 15 Nov 2026, 11:00 JST / 02:00 UK** (checked 28 Nov 2026)",
+    "race": "Japan (Apr 9–11, sprint)",
+    "onSaleDate": "**General sale opened Sun, Nov 15, 2026, 11:00 JST / 02:00 UK** (checked Dec 13, 2026)",
     "seller": "Suzuka Circuit (MobilityStation)",
     "status": "**Confirmed**",
-    "source": "[suzukacircuit.jp](https://www.suzukacircuit.jp/eng/f1/ticket/) · 28 Nov"
+    "source": "[suzukacircuit.jp](https://www.suzukacircuit.jp/eng/f1/ticket/) · Dec 13"
   },
   {
-    "race": "China (16–18 Apr)",
-    "onSaleDate": "Not announced (checked 28 Nov 2026)",
-    "seller": "Shanghai promoter / F1 store",
+    "race": "China (Apr 16–18)",
+    "onSaleDate": "Waitlist only on the F1 store: \"JOIN THE WAITLIST\", \"Be first to know when tickets drop\". No on-sale date (checked Dec 13, 2026)",
+    "seller": "F1 store",
     "status": "**Not announced**",
-    "source": "[F1 store: waitlist, no date](https://ticketing.formula1.com/china/) · 28 Nov"
+    "source": "[F1 store China page](https://ticketing.formula1.com/china/) · Dec 13"
   },
   {
-    "race": "Miami (30 Apr–2 May)",
-    "onSaleDate": "24 Sep 2026 (grandstands and hospitality)",
+    "race": "Miami (Apr 30–May 2)",
+    "onSaleDate": "Sep 24, 2026 (grandstands and hospitality)",
     "seller": "South Florida Motorsports",
     "status": "**Confirmed**",
-    "source": "[f1miamigp.com release](https://www.f1miamigp.com/news/press-release/tickets-on-sale-2027/) · 2 Nov"
+    "source": "[f1miamigp.com release](https://www.f1miamigp.com/news/press-release/tickets-on-sale-2027/) · Nov 2"
   },
   {
-    "race": "Canada (21–23 May, sprint)",
-    "onSaleDate": "Public sale **postponed** from 24 Sep 2026. No new date (checked 28 Nov 2026). Presale tickets stand",
+    "race": "Canada (May 21–23, sprint; the promoter's event runs May 20–23)",
+    "onSaleDate": "General sale opened Tue, Dec 1, 2026, 12:00 Eastern / 17:00 UK (checked Dec 13, 2026). Postponed from Sep 24, 2026",
     "seller": "Grand Prix du Canada",
-    "status": "**Confirmed** (postponed)",
-    "source": "[gpcanada.ca](https://www.gpcanada.ca/en/2027-tickets/) · 28 Nov"
+    "status": "**Confirmed**",
+    "source": "[gpcanada.ca tickets page](https://www.gpcanada.ca/en/2027-tickets/) · Dec 13"
   },
   {
-    "race": "Monaco (4–6 Jun, sprint)",
-    "onSaleDate": "ACM members Thu 17 Sep 2026. General public Thu 1 Oct 2026",
+    "race": "Monaco (Jun 4–6, sprint)",
+    "onSaleDate": "ACM members Thu, Sep 17, 2026. General public Thu, Oct 1, 2026",
     "seller": "Automobile Club de Monaco (website, app, 44 rue Grimaldi)",
     "status": "**Confirmed**",
-    "source": "[monaco-grandprix.com](https://monaco-grandprix.com/en/edition/formula-1-grand-prix-de-monaco-2027/event/presentation/) · 2 Nov"
+    "source": "[monaco-grandprix.com](https://monaco-grandprix.com/en/edition/formula-1-grand-prix-de-monaco-2027/event/presentation/) · Nov 2"
   },
   {
-    "race": "Portugal (18–20 Jun)",
-    "onSaleDate": "Phase 1 of 4 opened Mon 21 Sep 2026 and sold out by 23 Sep. Phase 2 \"by the end of the year\"",
+    "race": "Portugal (Jun 18–20)",
+    "onSaleDate": "On sale (\"Tickets on sale now\" on the F1 store, checked Dec 13, 2026). Phase dates: Not listed yet",
     "seller": "Autódromo Internacional do Algarve",
-    "status": "**Reported**",
-    "source": "[Notícias ao Minuto, 22 Sep](https://www.noticiasaominuto.com/auto/3055232/corrida-aos-bilhetes-para-o-gp-de-portugal-so-ha-uma-bancada-disponivel) and [23 Sep](https://www.noticiasaominuto.com/auto/3056090/esgotados-os-primeiros-bilhetes-para-o-gp-de-portugal-mas-ha-boa-noticia); [portugalf1gp.com](https://portugalf1gp.com/) gives no phase dates · 2 Nov"
+    "status": "On sale: **Confirmed**. Phase dates: Not listed yet",
+    "source": "[ticketing.formula1.com/portugal](https://ticketing.formula1.com/portugal/) · Dec 13; [portugalf1gp.com](https://portugalf1gp.com/)"
   },
   {
-    "race": "Britain (2–4 Jul, sprint)",
-    "onSaleDate": "General sale 24 Sep 2026. Presales: SRC members 16–17 Sep, Amex 21 Sep, camping bookers 23 Sep. Hospitality from 8 Sep (Amex), then 10 Sep",
+    "race": "Britain (Jul 2–4, sprint)",
+    "onSaleDate": "General sale Sep 24, 2026. Presales: SRC members Sep 16–17, Amex Sep 21, camping bookers Sep 23. Hospitality from Sep 8 (Amex), then Sep 10",
     "seller": "Silverstone",
     "status": "**Confirmed**",
-    "source": "[silverstone.co.uk](https://www.silverstone.co.uk/news/how-unlock-f1-presale-ticket-access-2027-british-grand-prix) · 2 Nov"
+    "source": "[silverstone.co.uk](https://www.silverstone.co.uk/news/how-unlock-f1-presale-ticket-access-2027-british-grand-prix) · Nov 2"
   },
   {
-    "race": "Austria (9–11 Jul)",
-    "onSaleDate": "On sale since at least 29 Jun 2026",
+    "race": "Austria (Jul 9–11)",
+    "onSaleDate": "On sale since at least Jun 29, 2026",
     "seller": "Red Bull Ring",
     "status": "**Confirmed**",
-    "source": "[redbullring.com news, 29 Jun](https://www.redbullring.com/en/news/formula-1-groser-preis-von-osterreich-get-your-ticket-now/); [ticket shop](https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html) · 2 Nov"
+    "source": "[redbullring.com news, Jun 29](https://www.redbullring.com/en/news/formula-1-groser-preis-von-osterreich-get-your-ticket-now/); [ticket shop](https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html) · Nov 2"
   },
   {
-    "race": "Belgium (23–25 Jul)",
+    "race": "Belgium (Jul 23–25)",
     "onSaleDate": "On sale. No opening date published",
     "seller": "Spa-Francorchamps",
     "status": "On sale: **Confirmed**. Date: not stated",
-    "source": "[spagrandprix.com](https://www.spagrandprix.com/en/ticketing); F1 store \"Shop now\" · 2 Nov"
+    "source": "[spagrandprix.com](https://www.spagrandprix.com/en/ticketing); F1 store \"Shop now\" · Nov 2"
   },
   {
-    "race": "Hungary (30 Jul–1 Aug)",
-    "onSaleDate": "On sale. Opened Mon 27 Jul 2026",
+    "race": "Hungary (Jul 30–Aug 1)",
+    "onSaleDate": "On sale, with some lines marked \"Sold out\" and some \"Last tickets\" (checked Dec 13, 2026). Opening date: Not listed yet",
     "seller": "Hungaroring (official ticket shop, linked from the circuit site)",
-    "status": "On sale: **Confirmed**. Date: **Reported**",
-    "source": "[hungaroring.hu](https://hungaroring.hu/en); [Magyar Hírlap, 27 Jul](https://magyarhirlap.hu/forma1/20260727-elje-ujra-a-formula-1-semmihez-sem-hasonlithato-hangulatat) · 2 Nov"
+    "status": "On sale: **Confirmed**. Opening date: Not listed yet",
+    "source": "[gpticketshop.hu](https://gpticketshop.hu) · Dec 13"
   },
   {
-    "race": "Italy (3–5 Sep, sprint)",
-    "onSaleDate": "Amex presale 17 Sep 2026, 11:00 CEST / 10:00 UK, until 24 Sep. General sale Thu 24 Sep 2026, 12:00 CEST / 11:00 UK",
+    "race": "Italy (Sep 3–5, sprint)",
+    "onSaleDate": "Amex presale Sep 17, 2026, 11:00 CEST / 10:00 UK, until Sep 24. General sale Thu, Sep 24, 2026, 12:00 CEST / 11:00 UK",
     "seller": "Autodromo Nazionale Monza (TicketOne)",
     "status": "**Confirmed**",
-    "source": "[monzanet.it tickets](https://www.monzanet.it/en/tickets/); [Amex page](https://www.monzanet.it/en/monzagp-amex-2027/) · 2 Nov"
+    "source": "[monzanet.it tickets](https://www.monzanet.it/en/tickets/); [Amex page](https://www.monzanet.it/en/monzagp-amex-2027/) · Nov 2"
   },
   {
-    "race": "Spain, Madrid (10–12 Sep)",
-    "onSaleDate": "Amex presale Mon 21 Sep 2026, 12:00 CEST / 11:00 UK. General sale Tue 29 Sep 2026, 17:00 CEST / 16:00 UK",
+    "race": "Spain, Madrid (Sep 10–12)",
+    "onSaleDate": "Amex presale Mon, Sep 21, 2026, 12:00 CEST / 11:00 UK. General sale Tue, Sep 29, 2026, 17:00 CEST / 16:00 UK",
     "seller": "MADRING",
     "status": "**Confirmed**",
-    "source": "[madring.com release](https://www.madring.com/en/press-releases/pre-sale-amex) · 2 Nov"
+    "source": "[madring.com release](https://www.madring.com/en/press-releases/pre-sale-amex) · Nov 2"
   },
   {
-    "race": "Azerbaijan (24–26 Sep)",
-    "onSaleDate": "A 15% discount was advertised until 30 Nov 2026 (checked 28 Nov 2026); adult Filarmoniya $420, Khazar $440, Azneft $690 and Absheron C $1,150, including 18% VAT. Opening date not stated; F1 store shows \"Tickets on sale now\"",
+    "race": "Azerbaijan (Sep 24–26)",
+    "onSaleDate": "A 15% discount, marked \"valid until December 15, 2026\", applies to all 15 priced grandstands (checked Dec 13, 2026); adult Khazar $440, Azneft $690 and Absheron C $1,150, including 18% VAT. Filarmoniya, Zafar and Marine: Not listed yet. Opening date not stated; F1 store showed \"Tickets on sale now\" on Nov 28, 2026",
     "seller": "Baku City Circuit",
     "status": "On sale: **Confirmed**. Date: not stated",
-    "source": "[bakucitycircuit.com](https://www.bakucitycircuit.com/buy-now) (15% until 30.11.2026); [F1 store](https://ticketing.formula1.com/azerbaijan/) · 28 Nov"
+    "source": "[bakucitycircuit.com ticket page](https://www.bakucitycircuit.com/buy-now) · Dec 13; [F1 store](https://ticketing.formula1.com/azerbaijan/) · Nov 28"
   },
   {
-    "race": "Türkiye (1–3 Oct)",
-    "onSaleDate": "Not announced (checked 28 Nov 2026). Pre-registration is open",
+    "race": "Türkiye (Oct 1–3)",
+    "onSaleDate": "Not announced (checked Dec 13, 2026). The circuit's page says to sign up to be the first to know before tickets go on sale",
     "seller": "TOSFED / F1 store",
     "status": "**Not announced**",
-    "source": "[turkishgp.tosfed.org.tr](https://turkishgp.tosfed.org.tr/en/); [F1 store](https://ticketing.formula1.com/turkiye/) · 28 Nov"
+    "source": "[turkishgp.tosfed.org.tr](https://turkishgp.tosfed.org.tr/en/) · Dec 13"
   },
   {
-    "race": "Singapore (8–10 Oct)",
-    "onSaleDate": "**General sale opened Wed 11 Nov 2026, 10:00 SGT / 02:00 UK** (as of 2 Nov 2026). Ticket page lists 2027 tickets (checked 28 Nov 2026)",
+    "race": "Singapore (Oct 8–10)",
+    "onSaleDate": "**General sale opened Wed, Nov 11, 2026, 10:00 SGT / 02:00 UK** (as of Nov 2, 2026). The ticket page lists 2027 tickets and says purchases are processed through the AXS platform (checked Dec 13, 2026)",
     "seller": "Singapore GP",
     "status": "**Confirmed**",
-    "source": "[singaporegp.sg/en/tickets](https://singaporegp.sg/en/tickets/) (Grandstands tab) · 2 Nov; page 28 Nov"
+    "source": "[singaporegp.sg/en/tickets](https://singaporegp.sg/en/tickets/) (Grandstands tab) · Nov 2; page Dec 13"
   },
   {
-    "race": "United States, Austin (22–24 Oct)",
-    "onSaleDate": "On sale (\"secure your spot now\"). No opening date published (checked 28 Nov 2026)",
+    "race": "United States, Austin (Oct 22–24)",
+    "onSaleDate": "On sale (\"BUY NOW\"). No opening date published (checked Dec 13, 2026)",
     "seller": "Circuit of the Americas",
     "status": "On sale: **Confirmed**. Date: not stated",
-    "source": "[circuitoftheamericas.com](https://www.circuitoftheamericas.com/event/f1/tickets/) · 28 Nov"
+    "source": "[circuitoftheamericas.com](https://www.circuitoftheamericas.com/event/f1/tickets/) · Dec 13"
   },
   {
-    "race": "Mexico City (29–31 Oct)",
-    "onSaleDate": "DPO holders (2026 seat renewals) had Thu 5–Fri 6 Nov 2026, from 09:00 / 15:00 UK. Banamex presale and Banorte early sale ran Mon 9–Tue 10 Nov 2026, from 10:00 / 16:00 UK. **General sale opened Wed 11 Nov 2026, from 10:00 Mexico City time / 16:00 UK.** Limit 8 per transaction (checked 28 Nov 2026)",
+    "race": "Mexico City (Oct 29–31)",
+    "onSaleDate": "DPO holders (2026 seat renewals) had Thu, Nov 5–Fri, Nov 6, 2026, from 09:00 / 15:00 UK. Banamex presale and Banorte early sale ran Mon, Nov 9–Tue, Nov 10, 2026, from 10:00 / 16:00 UK. **General sale opened Wed, Nov 11, 2026, from 10:00 Mexico City time / 16:00 UK.** Limit 8 per transaction (checked Nov 28, 2026)",
     "seller": "Mexico GP (CIE), official ticket site via Ticketmaster",
     "status": "**Confirmed**",
-    "source": "[mexicogp.mx news, 3 Nov](https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/); [@mexicogp, 3 Nov](https://x.com/mexicogp/status/2117648118002905100) · 3 Nov; store 28 Nov"
+    "source": "[mexicogp.mx news, Nov 3](https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/); [@mexicogp, Nov 3](https://x.com/mexicogp/status/2117648118002905100) · Nov 3; store Nov 28"
   },
   {
-    "race": "São Paulo (5–7 Nov, sprint)",
-    "onSaleDate": "On sale now via Eventim. Porto Bank cardholders from Mon 9 Nov 2026, 12:00 BRT / 15:00 UK (reported). Amex Thu 12 Nov 2026, 12:00 BRT / 15:00 UK (reported). General sale Mon 16 Nov 2026, 12:00 BRT / 15:00 UK (reported). Limit 4 per CPF (reported). Live sectors on 9 Nov: A, B, D, G, M, R, Arquibancada Bortoleto, Orange Tree Club, Pit Stop Club",
+    "race": "São Paulo (Nov 5–7, sprint)",
+    "onSaleDate": "All 12 sectors on Eventim were marked \"Encerrado\" (sales closed) on Dec 13, 2026; sector prices are no longer listed for sale. Eventim says each buyer can buy up to 4 tickets per CPF, the Brazilian tax ID number. The promoter says the Porto Bank presale opened Mon, Nov 9, 2026, the American Express presale opened Thu, Nov 12, 2026, both at 12:00 BRT / 15:00 UK, and general sale opened Mon, Nov 16, 2026 (checked Dec 13, 2026)",
     "seller": "Eventim (official São Paulo GP seller) / F1 store",
-    "status": "On sale: **Confirmed**. Phase dates: **Reported**",
-    "source": "[eventim.com.br/f1saopaulo](https://www.eventim.com.br/f1saopaulo) (2027 campaign live) · 9 Nov; phase dates: Sporting News BR / TMC / Remessa citing Porto Bank and @f1saopaulo · 9 Nov"
+    "status": "Sales closed: **Confirmed**. Phase dates: **Confirmed**",
+    "source": "[eventim.com.br/f1saopaulo](https://www.eventim.com.br/f1saopaulo) · Dec 13; phase dates: [f1saopaulo.com.br news, Nov 9, 2026](https://f1saopaulo.com.br/noticias/pre-venda-de-ingressos-para-gp-sao-paulo-de-2027-comeca-nesta-segunda-ao-meio-dia/) · Dec 13"
   },
   {
-    "race": "Las Vegas (18–20 Nov; Saturday race)",
-    "onSaleDate": "Not announced (checked 2 Nov 2026)",
+    "race": "Las Vegas (Nov 18–20; Saturday race)",
+    "onSaleDate": "Not announced. Deposits for 2027 are open: $50 general admission, $100 grandstands, $500 hospitality. Deposits are non-refundable and are credited toward the ticket. No ticket prices or general-sale date published (checked Dec 13, 2026)",
     "seller": "LVGP / F1 store",
     "status": "**Not announced**",
-    "source": "[f1lasvegasgp.com](https://www.f1lasvegasgp.com/) (2026 only); [F1 store](https://ticketing.formula1.com/las-vegas/) · 2 Nov"
+    "source": "[f1lasvegasgp.com](https://www.f1lasvegasgp.com/) · Dec 13"
   },
   {
-    "race": "Qatar (3–5 Dec, sprint)",
-    "onSaleDate": "Not announced (checked 28 Nov 2026)",
+    "race": "Qatar (Dec 3–5, sprint)",
+    "onSaleDate": "Not announced. No F1 2027 listing on Lusail's ticket site (checked Dec 13, 2026)",
     "seller": "Lusail International Circuit / F1 store",
     "status": "**Not announced**",
-    "source": "[lcsc.qa](https://www.lcsc.qa/) (2026 only); [F1 store](https://ticketing.formula1.com/qatar/) · 28 Nov"
+    "source": "[tickets.lcsc.qa](https://tickets.lcsc.qa) · Dec 13; [F1 store](https://ticketing.formula1.com/qatar/) · Nov 28"
   },
   {
-    "race": "Abu Dhabi (10–12 Dec, sprint)",
-    "onSaleDate": "Not announced (checked 28 Nov 2026)",
+    "race": "Abu Dhabi (Dec 9–12, sprint)",
+    "onSaleDate": "Presale registration only: the promoter invites fans to \"register for exclusive presale access\". No on-sale date or 2027 price published (checked Dec 13, 2026). The F1 store's race card shows different dates, so check the promoter's site before you book.",
     "seller": "Yas Marina Circuit / F1 store",
-    "status": "**Not announced**",
-    "source": "[yasmarinacircuit.com](https://www.yasmarinacircuit.com/en/formula1) (2026 only); [F1 store](https://ticketing.formula1.com/abu-dhabi/) · 28 Nov"
+    "status": "**Presale registration only**",
+    "source": "[abudhabigp.com](https://www.abudhabigp.com/en) · Dec 13; [F1 store](https://ticketing.formula1.com/abu-dhabi/) · Nov 28"
   }
 ]

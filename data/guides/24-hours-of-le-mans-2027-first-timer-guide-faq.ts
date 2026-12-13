@@ -44,54 +44,6 @@ export const leMans2027FirstTimerFaq = {
     },
     {
       "@type": "Question",
-      name: "Can I get a refund on a Le Mans ticket?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "The ACO says purchases can't be refunded, and that the usual cooling-off period doesn't apply to leisure events on a set date. You can transfer a ticket or list it on the official resale platform, and you're refunded only if it sells."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "Can I resell my Le Mans ticket?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Only on the ACO's official platform, and only the original buyer can list it. You can't resell above face value. The platform charges no extra fees. Buyers are limited to four admission tickets and two campsite tickets."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "Can children go to Le Mans?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes. Under 16s are free on race day in admission only when with an adult who has an admission ticket. Children under 8 can sit in a grandstand free on an adult's lap, and a special rate applies for children aged 8 and over. See the children rules above."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "Can I take my dog?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No. Only service dogs are allowed within the circuit area."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "Can I pay for tickets by card?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Yes: Visa, Mastercard, American Express, Google Pay and Apple Pay. Not by cheque."
-      }
-    },
-    {
-      "@type": "Question",
-      name: "What time does the race start?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "16:00 local time in France on Saturday, June 12, 2027, which is 15:00 in the UK."
-      }
-    },
-    {
-      "@type": "Question",
       name: "How do I get to the circuit?",
       acceptedAnswer: {
         "@type": "Answer",

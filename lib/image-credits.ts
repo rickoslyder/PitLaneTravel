@@ -18,6 +18,10 @@ import {
   INDYCAR_VENUE_PHOTOS,
   type IndyCarPhotoImage
 } from "@/data/indycar-venue-photos"
+import {
+  CHANG_GRANDSTAND_MAIN_STAND_PHOTO,
+  CHANG_GRANDSTAND_PAGE_PHOTO
+} from "@/content/chang-grandstands"
 import { slugify } from "@/lib/series"
 
 export type ImageCreditUse = {
@@ -47,6 +51,7 @@ const CIRCUIT_NAMES = [
   "Autodromo Nazionale Monza",
   "Bahrain International Circuit",
   "Baku City Circuit",
+  "Chang International Circuit",
   "Circuit de Barcelona-Catalunya",
   "Circuit de la Sarthe",
   "Circuit de Monaco",
@@ -69,6 +74,7 @@ const CIRCUIT_NAMES = [
   "Streets of St. Petersburg",
   "Silverstone Circuit",
   "Suzuka International Racing Course",
+  "TT Circuit Assen",
   "Yas Marina Circuit"
 ] as const
 
@@ -122,6 +128,19 @@ function pexelsSource(url: string): { sourceName?: "Pexels" } {
   return photographFileKey(url).startsWith("pexels:")
     ? { sourceName: "Pexels" }
     : {}
+}
+
+/** Names the photo site for a circuit photograph that is not on Commons. */
+function circuitPhotoSource(url: string): { sourceName?: "Pexels" | "Flickr" } {
+  const host = (() => {
+    try {
+      return new URL(url).hostname.toLowerCase()
+    } catch {
+      return ""
+    }
+  })()
+  if (host.endsWith("flickr.com")) return { sourceName: "Flickr" }
+  return pexelsSource(url)
 }
 
 type ListedPhoto = Omit<ImageCreditPhoto, "usedOn"> & {
@@ -182,7 +201,7 @@ function listPhotographs(): ImageCreditPhoto[] {
       licence: photo.licence,
       licenceUrl: photo.licenceUrl,
       commonsUrl: photo.sourcePageUrl,
-      ...pexelsSource(photo.sourcePageUrl),
+      ...circuitPhotoSource(photo.sourcePageUrl),
       usedOn: uses
     })
   }
@@ -243,12 +262,44 @@ function listPhotographs(): ImageCreditPhoto[] {
     })
   }
 
+  for (const photo of [
+    CHANG_GRANDSTAND_PAGE_PHOTO,
+    CHANG_GRANDSTAND_MAIN_STAND_PHOTO
+  ]) {
+    const key = photographFileKey(photo.sourceUrl)
+    const existing = byFile.get(key)
+    if (existing) {
+      if (
+        !existing.usedOn.some(item => item.href === CHANG_GRANDSTAND_USE.href)
+      ) {
+        existing.usedOn = [...existing.usedOn, CHANG_GRANDSTAND_USE]
+      }
+      continue
+    }
+    order.push(key)
+    byFile.set(key, {
+      src: photo.src,
+      alt: photo.alt,
+      author: photo.author,
+      licence: photo.licence,
+      licenceUrl: photo.licenceUrl,
+      commonsUrl: photo.sourceUrl,
+      ...(photo.sourceName ? { sourceName: photo.sourceName } : {}),
+      usedOn: [CHANG_GRANDSTAND_USE]
+    })
+  }
+
   return order.map(key => byFile.get(key)!)
 }
 
 const INDY_500_FIRST_TIMER_USE: ImageCreditUse = {
   href: "/guides/indianapolis-500-2027-first-timer-guide",
   name: "Indianapolis 500 2027 first-timer guide"
+}
+
+const CHANG_GRANDSTAND_USE: ImageCreditUse = {
+  href: "/circuits/chang-international-circuit/grandstands",
+  name: "Chang International Circuit grandstands"
 }
 
 /**
