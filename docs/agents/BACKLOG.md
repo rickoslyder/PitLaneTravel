@@ -85,7 +85,7 @@ Prioritized work queue for autonomous T3 runs and lead-loop execution. Read [`AG
 
 - **Goal:** Ship one small, focused PR fixing three site-wide polish items (confirming zero `"mi"` unit labels + regression test, adding `| PitLane Travel` suffix + canonical/social metadata to `/image-credits`, and fixing streaming SSR dual `<h1>` on `/`).
 - **Done criteria:** Unit tests covering all three items; CI green; 1440px/390px Vercel preview screenshots checked; owner merges (touches home hero).
-- **Status:** `in-progress` — [PR #283](https://github.com/rickoslyder/PitLaneTravel/pull/283) (`fix/polish-image-credits-title-home-h1` @ `b8564199`, open, `mergeable`, 0 behind `main`, CI & Vercel preview deploying). Next lead run: verify CI green + capture 1440px/390px preview screenshots of `/` and `/image-credits`, then leave open for Richard.
+- **Status:** `in-progress` — [PR #283](https://github.com/rickoslyder/PitLaneTravel/pull/283) (`fix/polish-image-credits-title-home-h1` @ `b8564199`, open, `mergeable`, 0 behind `main`, CI green, Vercel Ready, 1440px/390px previews checked under `/workspace/state/review/pitlane-lead/2026-12-13/pr-283/` — confirmed raw SSR `<h1>` count `1` on `/` and `Photograph credits | PitLane Travel` on `/image-credits`). Left open for Richard to merge (touches marketing home hero).
 - **Owner thread:** `7e42e5b8`.
 
 ### `BL-07` — Fill remaining photo slots from free, usable-licence sources
@@ -122,7 +122,7 @@ All 10 open PRs in `rickoslyder/PitLaneTravel` checked against GitHub on 2026-12
 
 | PR | Branch | State | Behind `main` | Mergeability | CI | Backlog |
 |---|---|---|---|---|---|---|
-| [#283](https://github.com/rickoslyder/PitLaneTravel/pull/283) | `fix/polish-image-credits-title-home-h1` | open | 0 | `mergeable` | pending (just pushed) | `BL-06` / `BL-05` |
+| [#283](https://github.com/rickoslyder/PitLaneTravel/pull/283) | `fix/polish-image-credits-title-home-h1` | open | 0 | `mergeable` | passing | `BL-06` / `BL-05` |
 | [#282](https://github.com/rickoslyder/PitLaneTravel/pull/282) | `polish/guide-intro-width` | open | 6 | `mergeable` | passing (Vercel skipped) | `BL-01` / `BL-05` |
 | [#262](https://github.com/rickoslyder/PitLaneTravel/pull/262) | `fix/photo-rights-bahrain-ims-stands-lusail` | open | 0 | `mergeable` | passing (Vercel skipped) | `BL-04` / `BL-05` |
 | [#258](https://github.com/rickoslyder/PitLaneTravel/pull/258) | `cursor/licensed-track-maps-3e72` | open | 9 | `conflicting` | passing (stale head) | `BL-03` |
