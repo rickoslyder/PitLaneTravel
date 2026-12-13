@@ -722,7 +722,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       { label: "Friday gates", text: "1, 2, 4, 6, 7, 9 and 10A" },
       {
         label: "Airport, downtown and Speedway town distances",
-        text: ["See the ", link("Indianapolis Motor Speedway guide", IMS_CIRCUIT_GUIDE_PATH)],
+        text: [
+          "Indianapolis International Airport (IND): about 21.6 km (13 miles). Downtown Indianapolis: about 8.6 km (5 miles). Town of Speedway: about 2.4 km (1.5 miles). See the ",
+          link("Indianapolis Motor Speedway guide", IMS_CIRCUIT_GUIDE_PATH)
+        ],
         wide: true
       }
     ]
