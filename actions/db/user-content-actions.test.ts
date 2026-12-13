@@ -157,3 +157,86 @@ describe("createWaitlistEntryAction", () => {
     expect(fake.calls).toEqual([])
   })
 })
+
+describe("createTipAction", () => {
+  const tip = {
+    userId: "user_victim",
+    raceId: RACE_ID,
+    content: "Take the shuttle from the north gate",
+    category: "transport"
+  }
+
+  it("rejects a signed-out caller", async () => {
+    const { createTipAction } = await import("./community-actions")
+    const result = await createTipAction(tip)
+    expect(result.isSuccess).toBe(false)
+    expect(fake.calls).toEqual([])
+  })
+
+  it("stores the signed-in user as author and ignores the client userId", async () => {
+    auth.signIn("user_real")
+    fake.queue("insert", [{ id: "tip_1" }])
+    const { createTipAction } = await import("./community-actions")
+    const result = await createTipAction(tip)
+    expect(result.isSuccess).toBe(true)
+    expect(fake.payload()).toEqual({
+      userId: "user_real",
+      raceId: RACE_ID,
+      content: "Take the shuttle from the north gate",
+      category: "transport"
+    })
+  })
+
+  it.each([
+    ["empty content", { content: "   " }],
+    ["content over 2000 characters", { content: "x".repeat(2001) }],
+    ["an empty category", { category: "" }],
+    ["a category over 50 characters", { category: "x".repeat(51) }],
+    ["a race id that is not a UUID", { raceId: "not-a-race" }]
+  ])("rejects %s", async (_label, override) => {
+    auth.signIn("user_real")
+    const { createTipAction } = await import("./community-actions")
+    const result = await createTipAction({ ...tip, ...override })
+    expect(result).toEqual({ isSuccess: false, message: "Invalid tip" })
+    expect(fake.calls).toEqual([])
+  })
+})
+
+describe("updateTipAction", () => {
+  it("rejects a caller who does not own the tip", async () => {
+    auth.signIn("user_other")
+    const { updateTipAction } = await import("./community-actions")
+    const result = await updateTipAction("tip_1", "user_owner", {
+      content: "Defaced"
+    })
+    expect(result.isSuccess).toBe(false)
+    expect(fake.calls).toEqual([])
+  })
+
+  it("only writes content and category, never userId or raceId", async () => {
+    auth.signIn("user_owner")
+    fake.queue("update", [{ id: "tip_1" }])
+    const { updateTipAction } = await import("./community-actions")
+    const result = await updateTipAction("tip_1", "user_owner", {
+      content: "Edited",
+      userId: "user_victim",
+      raceId: "660e8400-e29b-41d4-a716-446655440000"
+    })
+    expect(result.isSuccess).toBe(true)
+    expect(fake.payload()).toEqual({ content: "Edited" })
+  })
+
+  it("rejects an edit with no editable field or over-long content", async () => {
+    auth.signIn("user_owner")
+    const { updateTipAction } = await import("./community-actions")
+    const onlyUserId = await updateTipAction("tip_1", "user_owner", {
+      userId: "user_victim"
+    })
+    const tooLong = await updateTipAction("tip_1", "user_owner", {
+      content: "x".repeat(2001)
+    })
+    expect(onlyUserId.isSuccess).toBe(false)
+    expect(tooLong.isSuccess).toBe(false)
+    expect(fake.calls).toEqual([])
+  })
+})

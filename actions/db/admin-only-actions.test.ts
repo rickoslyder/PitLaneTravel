@@ -75,6 +75,10 @@ const adminOnlyActions: Record<string, () => Promise<Call>> = {
       "./admin-activity-actions"
     )
     return () => getRecentAdminActivityAction()
+  },
+  "getRecentAdminActivityAction (activity-actions)": async () => {
+    const { getRecentAdminActivityAction } = await import("./activity-actions")
+    return () => getRecentAdminActivityAction()
   }
 }
 
