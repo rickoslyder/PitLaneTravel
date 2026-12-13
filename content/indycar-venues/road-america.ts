@@ -826,7 +826,8 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "flag",
       label: "Laps and distance",
       value: null,
-      meta: factText(RACE_PAGE.atAGlance, "Distance")
+      meta: factText(RACE_PAGE.atAGlance, "Distance"),
+      link: { text: "IndyCar's 2027 page", url: INDYCAR_EVENT_2027 }
     },
     {
       icon: "ticket",

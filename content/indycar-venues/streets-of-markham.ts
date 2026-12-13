@@ -62,7 +62,7 @@ const RACE_PAGE: IndyCarRacePage = {
         paragraphs: [
           'IndyCar returns to Markham, Ontario, in 2027. IndyCar\'s calendar lists the race weekend as August 13–15, with the race on Sunday, August 15. The organiser says its own 2027 dates "will be announced soon".',
           "The circuit is a temporary street circuit in Markham Centre, with a double-sided pit lane. It is IndyCar's home in Ontario after Toronto's Exhibition Place, which hosted the race from 1986 to 2025, with gaps. The first Markham race was in 2026.",
-          'Tickets for 2027 are "coming soon". The organiser says they go on sale "in the new year", with no date yet. Fans who bought a two-day grandstand ticket in 2026 get a priority window to renew.',
+          'Tickets for 2027 are not on sale yet. The organiser says they go on sale "in the new year", with no date yet. Fans who bought a two-day grandstand ticket in 2026 get a priority window to renew.',
           "In 2026, all the Friday on-track sessions were cancelled. Don't plan a Friday-only trip until the 2027 programme is published."
         ]
       }
@@ -92,7 +92,7 @@ const RACE_PAGE: IndyCarRacePage = {
       { label: "Support series", text: "Not listed yet" },
       {
         label: "Tickets",
-        text: "2027: coming soon. In 2026, two-day general admission started at C$90.",
+        text: "2027: not on sale yet. In 2026, two-day general admission started at C$90.",
         wide: true
       },
       { label: "Currency", text: "Canadian dollars (C$)" },
@@ -174,7 +174,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          '2027 tickets aren\'t on sale yet. The official page says tickets "will be coming soon", with a sign-up for news. 2027 prices: Not listed yet.',
+          '2027 tickets aren\'t on sale yet. The official page has a sign-up for ticket news. 2027 prices: Not listed yet.',
           {
             lead: "For reference, 2026.",
             text: "Prices were in Canadian dollars, with taxes included and no ticket fees."
@@ -294,8 +294,66 @@ const RACE_PAGE: IndyCarRacePage = {
     key: "fans-say",
     title: "What fans say: Markham",
     intro:
-      "We're still collecting fan reports for this race. Until then, the tips above come from the organiser's own pages.",
-    cards: []
+      "What fans told other fans after past races. It isn't official guidance. For times, prices and rules, use the official information above. These reports are all from the first Markham race, in August 2026. Facilities may change for 2027.",
+    cards: [
+      {
+        title: "Where to sit: the Turn 8 grandstand",
+        text:
+          "A fan in the Turn 8 grandstand in 2026 said \"the sponsor banners and elevation meant we couldn’t see the turn 7 braking zone at all.\"",
+        reports: [
+          {
+            label: "A fan on Reddit, mid-August 2026",
+            links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1vraqfx/people_who_attended_markham_in_person_this/")]
+          }
+        ]
+      },
+      {
+        title: "Food",
+        text:
+          "The same fan said, \"Close to Thunder Alley but there were only 3 real food options.\"",
+        reports: [
+          {
+            label: "A fan on Reddit, mid-August 2026",
+            links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1vraqfx/people_who_attended_markham_in_person_this/")]
+          }
+        ]
+      },
+      {
+        title: "Heat relief and water",
+        text:
+          "The same fan said it was \"Close to Pan-Am center which was mostly good for taking a break from the heat in air conditioning, and a bottle-filling station\".",
+        reports: [
+          {
+            label: "A fan on Reddit, mid-August 2026",
+            links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1vraqfx/people_who_attended_markham_in_person_this/")]
+          }
+        ]
+      },
+      {
+        title: "Getting there: the GO train",
+        text:
+          "A fan in 2026 said, \"I decided to take the GO train from my house, so it ended up being about 1/3 the price to park there, as I later found out.\"",
+        reports: [
+          {
+            label: "A fan blog, August 2026",
+            links: [link("Steve's Motorsport Blog", "https://stevesmotorsport.blog/2026/08/18/2026-markham-indy/")]
+          }
+        ]
+      },
+      {
+        title: "Getting around: pedestrian bridges",
+        text:
+          "A fan attending with their father in 2026 said, \"Dad couldn’t manage the pedestrian bridge, and despite a ground-level pit gate being right there, we were denied an accommodation to access the pit walk.\"",
+        reports: [
+          {
+            label: "A fan on Reddit, mid-August 2026",
+            links: [link("r/INDYCAR", "https://www.reddit.com/r/INDYCAR/comments/1vq68a6/markham_indy_needs_to_do_better_for_disabled_fans/")]
+          }
+        ]
+      },
+    ],
+    footer:
+      "Based on reports from 3 fans on Reddit and Steve's Motorsport Blog, August 2026. Last checked December 13, 2026."
   },
   lastRace: {
     key: "last-race",
@@ -645,18 +703,27 @@ const TEMPLATE: IndyCarTemplate = {
       meta: "2027 layout: Not listed yet. The 2026 map is a reference only.",
       state: "warn"
     },
-    { icon: "flag", label: "Laps and distance", value: null, meta: "Not listed yet." },
+    {
+      icon: "flag",
+      label: "Laps and distance",
+      value: null,
+      meta: "IndyCar's 2027 page lists the race distance as to be announced.",
+      link: { text: "IndyCar's 2027 Markham page", url: INDYCAR_EVENT_2027 }
+    },
     {
       icon: "ticket",
       label: "Tickets from",
-      value: null,
-      meta: factText(RACE_PAGE.atAGlance, "Tickets")
+      value: "2027 tickets not on sale yet",
+      meta: "In 2026, two-day general admission started at C$90.",
+      state: "pending",
+      link: { text: "Organiser's ticket page", url: TICKETS }
     },
     {
       icon: "users",
       label: "Children",
       value: null,
-      meta: "In 2026, children 12 and under were free in general admission and the IndyCar paddock with a ticketed adult."
+      meta: "In 2026, children 12 and under were free in general admission and the IndyCar paddock with a ticketed adult.",
+      link: { text: "Organiser's fan guide", url: FAN_GUIDE }
     },
     {
       icon: "ticket",
@@ -678,7 +745,7 @@ const TEMPLATE: IndyCarTemplate = {
       title: "2027 tickets",
       price: null,
       blankReason: "not_on_sale",
-      summary: 'Tickets for 2027 are "coming soon".',
+      summary: "Tickets for 2027 are not on sale yet.",
       includes: [
         {
           included: true,

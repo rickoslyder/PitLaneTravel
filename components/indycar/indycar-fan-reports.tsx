@@ -57,7 +57,7 @@ export function IndyCarFanReports({
     >
       {fan.cards.length === 0 ? (
         <IndyCarPendingNote
-          title="Not on PitLane Travel yet."
+          title="No fan reports yet."
           className="max-w-[70ch]"
         >
           <p>{fan.intro}</p>

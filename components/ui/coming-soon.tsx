@@ -9,7 +9,7 @@ interface ComingSoonProps {
 }
 
 export function ComingSoon({
-  title = "Coming Soon",
+  title = "Not available yet",
   description = "This feature is under construction. Check back later!"
 }: ComingSoonProps) {
   return (

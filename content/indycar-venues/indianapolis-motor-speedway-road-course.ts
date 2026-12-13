@@ -445,7 +445,11 @@ const RACE_PAGE: IndyCarRacePage = {
             },
             {
               lead: "Check the date on the map.",
-              text: "The directions and parking pages still show the 2026 map, with \"2027 map coming soon\"."
+              text: [
+                "The 2027 parking map isn't published yet; the ",
+                link("speedway's parking page", PARKING),
+                " shows the 2026 map in its place (checked December 13, 2026)."
+              ]
             }
           ]
         }
@@ -795,7 +799,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     blocks: [
       {
         paragraphs: [
-          'The speedway\'s parking page still shows the 2026 map, with "2027 map coming soon". These are the 2026 values. They show the pattern, and they aren\'t a promise for 2027.'
+          [
+            "The 2027 parking map isn't published yet; the ",
+            link("speedway's parking page", PARKING),
+            " shows the 2026 map in its place (checked December 13, 2026). These are the 2026 values. They show the pattern, and they aren't a promise for 2027."
+          ]
         ]
       },
       {
@@ -940,7 +948,13 @@ const TEMPLATE: IndyCarTemplate = {
       value: factText(RACE_PAGE.atAGlance, "Race weekend"),
       meta: "Friday is practice and qualifying. Saturday is race day."
     },
-    { icon: "flag", label: "Race start", value: null, meta: START_TIME_ANSWER },
+    {
+      icon: "flag",
+      label: "Race start",
+      value: null,
+      meta: "The 2026 race started at 4:30 PM Eastern Time. That is a pattern, not a 2027 time.",
+      link: { text: "IndyCar's 2027 page", url: INDYCAR_EVENT_2027 }
+    },
     {
       icon: "gauge",
       label: "Track",
@@ -950,7 +964,8 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "flag",
       label: "Laps and distance",
       value: null,
-      meta: factText(RACE_PAGE.atAGlance, "Distance")
+      meta: factText(RACE_PAGE.atAGlance, "Distance"),
+      link: { text: "IndyCar's 2027 page", url: INDYCAR_EVENT_2027 }
     },
     {
       icon: "ticket",

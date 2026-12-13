@@ -23,7 +23,7 @@ export const sixHoursOfSpa2027Faq = {
       name: "Does a general admission ticket include the paddock and the pit walk?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "No. General admission covers the viewing areas, all open grandstands and the Fan Zone. Paddock access is an add-on, listed at €10 for Friday or €25 for Saturday on its own, and the pit walk and autograph session is a separate ticket that adds €20 to the combined prices listed. Checked on the Ticketmaster Belgium event page on December 7, 2026."
+        text: "No. General admission covers the viewing areas, all open grandstands and the Fan Zone. Paddock access is an add-on, listed at €10 for Friday, €25 for Saturday or €35 for the weekend on its own, and the pit walk and autograph session is a separate ticket at €20 that adds the same amount to the combined prices listed. Checked on the Ticketmaster Belgium event page on December 7, 2026."
       }
     },
     {

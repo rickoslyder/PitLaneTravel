@@ -13,7 +13,7 @@ export type OfficialTicketOffer = {
 }
 
 const SERIES_STORE_NOTE =
-  "Official series ticket store. Not an affiliate link; Pit Lane Travel earns nothing from this purchase."
+  "Official series ticket store. Not an affiliate link; PitLane Travel earns nothing from this purchase."
 
 const FORMULA_E_NOTE =
   "Formula E sells each race through a local official ticketing partner (for example Ticketmaster or webook); you'll be passed on from fiaformulae.com. Not an affiliate link."

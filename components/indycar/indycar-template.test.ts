@@ -280,7 +280,8 @@ describe("missing and empty states", () => {
     // The fixture venue has no outline either: the series card stands in.
     expect(html).toContain('data-indycar-art="card"')
     expect(html).toContain("data-race-image-fallback")
-    expect(visible(html)).toContain("Not on PitLane Travel yet")
+    expect(visible(html)).toContain("Not announced yet")
+    expect(visible(html)).not.toContain("Not on PitLane Travel yet")
     expect(visible(html)).not.toMatch(/being drawn|coming soon\./i)
     expect(visible(html)).toContain("2027 session times: not published yet.")
     expect(html).not.toContain("<img")
