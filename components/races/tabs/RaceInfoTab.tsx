@@ -47,6 +47,9 @@ import {
 } from "@/lib/brand-format"
 import { cn } from "@/lib/utils"
 import { CardTable } from "@/components/circuits/card-table"
+import { WhatFansSay } from "@/components/races/what-fans-say/what-fans-say"
+import { OfficialAccessNote } from "@/components/races/what-fans-say/official-access-note"
+import { officialAccessNoteForRaceSlug } from "@/content/race-official-access-notes"
 import "@/styles/prose.css"
 
 interface RaceInfoTabProps {
@@ -732,6 +735,7 @@ export function RaceInfoTab({
   const gettingLinks = gettingThere
     ? gettingThere.links.filter(link => link.href !== circuitGuide?.href)
     : []
+  const officialAccessNote = officialAccessNoteForRaceSlug(race.slug)
 
   return (
     <div
@@ -759,17 +763,24 @@ export function RaceInfoTab({
           </section>
         ) : null}
 
-        {gettingThere ? (
-          <InfoFillSection
-            section={{ ...gettingThere, links: gettingLinks }}
-            cards={gettingAirportsAndCity}
-            headingId="getting-there-h"
-            locator={{
-              circuitName: race.circuit?.name ?? "",
-              latitude: race.circuit?.latitude ?? null,
-              longitude: race.circuit?.longitude ?? null
-            }}
-          />
+        {gettingThere || officialAccessNote ? (
+          <div>
+            {gettingThere ? (
+              <InfoFillSection
+                section={{ ...gettingThere, links: gettingLinks }}
+                cards={gettingAirportsAndCity}
+                headingId="getting-there-h"
+                locator={{
+                  circuitName: race.circuit?.name ?? "",
+                  latitude: race.circuit?.latitude ?? null,
+                  longitude: race.circuit?.longitude ?? null
+                }}
+              />
+            ) : null}
+            {officialAccessNote ? (
+              <OfficialAccessNote paragraphs={officialAccessNote} />
+            ) : null}
+          </div>
         ) : null}
 
         {whereToStay ? (
@@ -854,6 +865,8 @@ export function RaceInfoTab({
             section={{ ...guides!, links: remainingGuideLinks }}
           />
         ) : null}
+
+        <WhatFansSay slug={race.slug} />
       </div>
     </div>
   )
