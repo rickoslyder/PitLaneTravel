@@ -19,6 +19,10 @@ import { grandstandAnchorId } from "@/data/circuit-seating-maps/match"
 import { seatViewForStand, type SeatView } from "@/data/seat-views"
 import { circuitHubExtras } from "@/data/circuit-hub-extras"
 import {
+  grandstandDiagram,
+  type GrandstandDiagram
+} from "@/data/grandstand-diagrams"
+import {
   INDYCAR_VENUE_PHOTOS,
   type IndyCarPhotoImage
 } from "@/data/indycar-venue-photos"
@@ -232,6 +236,7 @@ export interface CircuitHubStand {
   priceBand: string | null
   bestFor: string | null
   photo: CircuitHubPhoto | null
+  diagram: GrandstandDiagram | null
   /** A correction or seating statement from the checked card override. */
   note: string | null
   seatView: SeatView | null
@@ -287,13 +292,14 @@ export interface CircuitHubPhoto {
   width: number
   height: number
   alt: string
+  /** A short caption, where the photograph needs one above its credit. */
+  caption?: string
   author: string
   sourcePageUrl: string
   credit: string
   creditHtml: string
   licence: string
   licenceUrl: string
-  caption?: string
 }
 
 export type CircuitHubHeroImage =
@@ -506,13 +512,13 @@ function hubPhoto(
     width: size.width,
     height: size.height,
     alt: photo.alt?.trim() || alt,
+    ...(photo.caption?.trim() ? { caption: photo.caption.trim() } : {}),
     author: photo.author,
     sourcePageUrl,
     credit: photo.credit,
     creditHtml: houseCreditHtml(photo.creditHtml),
     licence: photo.licence,
-    licenceUrl,
-    ...(photo.caption ? { caption: photo.caption } : {})
+    licenceUrl
   }
 }
 
@@ -1202,6 +1208,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
         standPhotoAlt(stand.slug, stand.name, name),
         800
       ),
+      diagram: grandstandDiagram(slug, stand.slug),
       note: stand.note ?? null,
       seatView: seatViewForStand(slug, stand.slug)
     }))
