@@ -99,6 +99,9 @@ function buildIssue(overrides: Partial<SelectNlIssue> = {}): SelectNlIssue {
     status: "gated",
     scheduledFor: BASE_NOW,
     sentAt: null,
+    holdReason: null,
+    dryRunReport: null,
+    resumeAfter: null,
     createdAt: BASE_NOW,
     updatedAt: BASE_NOW,
     ...overrides

@@ -268,6 +268,9 @@ export const nlIssuesTable = pgTable(
     status: nlIssueStatusEnum("status").default("draft").notNull(),
     scheduledFor: timestamp("scheduled_for", { withTimezone: true }),
     sentAt: timestamp("sent_at", { withTimezone: true }),
+    holdReason: text("hold_reason"),
+    dryRunReport: jsonb("dry_run_report"),
+    resumeAfter: timestamp("resume_after", { withTimezone: true }),
     createdAt: timestamp("created_at", { withTimezone: true })
       .defaultNow()
       .notNull(),
