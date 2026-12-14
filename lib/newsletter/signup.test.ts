@@ -1285,25 +1285,110 @@ describe("confirmation email seam", () => {
     ).rejects.toThrow(/not wired/i)
   })
 
-  it("fails safely in executeNewsletterSignup when the default unconfigured sender throws without logging tokens or emails", async () => {
+  it("rejects all addresses uniformly before DB access when the confirmation sender is not wired", async () => {
     const spies = createLogSpies()
     const store = createMemorySignupStore()
+    store.subscribers.push({
+      ...sampleSubscriber,
+      email: "active@example.test",
+      status: "active"
+    })
+    store.suppressions.add("suppressed@example.test")
 
-    const result = await executeNewsletterSignup(validInput(), {
+    const results = await Promise.all(
+      [RAW_EMAIL, "active@example.test", "suppressed@example.test"].map(email =>
+        executeNewsletterSignup(validInput({ email }), {
+          env: ENABLED_ENV,
+          store,
+          rateLimiter: createSignupRateLimiter(),
+          ip: RAW_IP,
+          now: BASE_TIME
+        })
+      )
+    )
+
+    for (const result of results) {
+      expect(result).toEqual(results[0])
+      expect(result.success).toBe(false)
+      expect(result.message).not.toContain("not wired")
+    }
+    expect(store.transactionCalls).toBe(0)
+
+    const logs = combinedLogOutput(spies)
+    expect(logs).toContain("config_error")
+    expect(logs).not.toContain(RAW_EMAIL)
+    expect(logs).not.toContain(NORMALIZED_EMAIL)
+    expect(logs).not.toContain(RAW_IP)
+    expect(logs).not.toContain(IP_HASH_SALT)
+    expect(logs).not.toContain(TOKEN_SECRET)
+  })
+
+  it("preserves the neutral response across subscriber states when confirmation delivery throws without logging tokens or emails", async () => {
+    const spies = createLogSpies()
+    const store = createMemorySignupStore()
+    store.subscribers.push({
+      ...sampleSubscriber,
+      email: "active@example.test",
+      status: "active"
+    })
+    store.suppressions.add("suppressed@example.test")
+
+    let capturedToken = ""
+    const failingSender: ConfirmationEmailSender = {
+      async sendConfirmationEmail(subscriber, rawToken) {
+        capturedToken = rawToken
+        throw new Error(
+          `Provider error for ${subscriber.email} with token ${rawToken}`
+        )
+      }
+    }
+
+    const newResult = await executeNewsletterSignup(validInput(), {
       env: ENABLED_ENV,
       store,
       rateLimiter: createSignupRateLimiter(),
+      confirmationEmailSender: failingSender,
       ip: RAW_IP,
       now: BASE_TIME
     })
+    const activeResult = await executeNewsletterSignup(
+      validInput({ email: "active@example.test" }),
+      {
+        env: ENABLED_ENV,
+        store,
+        rateLimiter: createSignupRateLimiter(),
+        confirmationEmailSender: failingSender,
+        ip: RAW_IP,
+        now: BASE_TIME
+      }
+    )
+    const suppressedResult = await executeNewsletterSignup(
+      validInput({ email: "suppressed@example.test" }),
+      {
+        env: ENABLED_ENV,
+        store,
+        rateLimiter: createSignupRateLimiter(),
+        confirmationEmailSender: failingSender,
+        ip: RAW_IP,
+        now: BASE_TIME
+      }
+    )
 
-    expect(result.success).toBe(false)
-    expect(result.message).not.toContain("not wired")
+    const expected = {
+      success: true,
+      message: NEWSLETTER_NEUTRAL_CONFIRMATION_MESSAGE,
+      validating: false
+    }
+    expect(newResult).toEqual(expected)
+    expect(activeResult).toEqual(expected)
+    expect(suppressedResult).toEqual(expected)
+    expect(capturedToken.length).toBeGreaterThan(0)
 
     const logs = combinedLogOutput(spies)
     expect(logs).toContain("email_error")
     expect(logs).not.toContain(RAW_EMAIL)
     expect(logs).not.toContain(NORMALIZED_EMAIL)
+    expect(logs).not.toContain(capturedToken)
     expect(logs).not.toContain(RAW_IP)
     expect(logs).not.toContain(IP_HASH_SALT)
     expect(logs).not.toContain(TOKEN_SECRET)

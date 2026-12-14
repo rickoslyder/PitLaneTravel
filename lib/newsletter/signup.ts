@@ -822,6 +822,14 @@ export async function executeNewsletterSignup(
     const ipHash = hashIpAddress(options.ip ?? "unknown", env)
     hashToken("preflight", env)
 
+    if (
+      !isTransactionalAllowed(env) ||
+      confirmationEmailSender === unconfiguredConfirmationEmailSender
+    ) {
+      logSignupEvent("config_error", requestId)
+      return unavailableResult()
+    }
+
     const ipAllowed = await rateLimiter.checkIpHash(ipHash)
     if (!ipAllowed) {
       logSignupEvent("rate_limited", requestId)
@@ -984,11 +992,6 @@ export async function executeNewsletterSignup(
       return neutralConfirmationResult()
     }
 
-    if (!isTransactionalAllowed(env)) {
-      logSignupEvent("config_error", requestId)
-      return unavailableResult()
-    }
-
     try {
       await confirmationEmailSender.sendConfirmationEmail(
         outcome.subscriber,
@@ -996,7 +999,7 @@ export async function executeNewsletterSignup(
       )
     } catch {
       logSignupEvent("email_error", requestId)
-      return unavailableResult()
+      return neutralConfirmationResult()
     }
 
     logSignupEvent("ok", requestId)
