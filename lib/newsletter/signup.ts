@@ -19,6 +19,7 @@ import {
 import rateLimit from "@/lib/rate-limit"
 import { slugify } from "@/lib/series"
 import {
+  createResendConfirmationEmailSender,
   unconfiguredConfirmationEmailSender,
   type ConfirmationEmailSender
 } from "./confirmation-email"
@@ -814,9 +815,10 @@ export async function executeNewsletterSignup(
 
   const store = options.store ?? drizzleSignupStore
   const rateLimiter = options.rateLimiter ?? defaultSignupRateLimiter
-  const confirmationEmailSender =
-    options.confirmationEmailSender ?? unconfiguredConfirmationEmailSender
   const now = options.now ?? new Date()
+  const confirmationEmailSender =
+    options.confirmationEmailSender ??
+    createResendConfirmationEmailSender({ env, now })
 
   try {
     const ipHash = hashIpAddress(options.ip ?? "unknown", env)

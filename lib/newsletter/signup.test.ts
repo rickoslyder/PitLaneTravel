@@ -102,6 +102,7 @@ import {
 } from "@/db/schema/newsletter-schema"
 import {
   ConfirmationEmailNotWiredError,
+  NewsletterSignupDisabledError,
   createNoopConfirmationEmailSender,
   sendConfirmationEmail,
   unconfiguredConfirmationEmailSender,
@@ -1272,20 +1273,27 @@ describe("confirmation email seam", () => {
     updatedAt: BASE_TIME
   }
 
-  it("throws 'not wired' by default until the confirmation email template ticket wires delivery", async () => {
-    await expect(
-      sendConfirmationEmail(sampleSubscriber, "raw-secret-token-value")
-    ).rejects.toThrow(ConfirmationEmailNotWiredError)
+  it("gates the default confirmation sender on NEWSLETTER_SIGNUP_ENABLED while keeping unconfiguredConfirmationEmailSender failing closed", async () => {
+    const prevFlag = process.env.NEWSLETTER_SIGNUP_ENABLED
+    delete process.env.NEWSLETTER_SIGNUP_ENABLED
+    try {
+      await expect(
+        sendConfirmationEmail(sampleSubscriber, "raw-secret-token-value")
+      ).rejects.toThrow(NewsletterSignupDisabledError)
+    } finally {
+      if (prevFlag === undefined) delete process.env.NEWSLETTER_SIGNUP_ENABLED
+      else process.env.NEWSLETTER_SIGNUP_ENABLED = prevFlag
+    }
 
     await expect(
       unconfiguredConfirmationEmailSender.sendConfirmationEmail(
         sampleSubscriber,
         "raw-secret-token-value"
       )
-    ).rejects.toThrow(/not wired/i)
+    ).rejects.toThrow(ConfirmationEmailNotWiredError)
   })
 
-  it("rejects all addresses uniformly before DB access when the confirmation sender is not wired", async () => {
+  it("rejects all addresses uniformly before DB access when an unwired confirmation sender is passed", async () => {
     const spies = createLogSpies()
     const store = createMemorySignupStore()
     store.subscribers.push({
@@ -1301,6 +1309,7 @@ describe("confirmation email seam", () => {
           env: ENABLED_ENV,
           store,
           rateLimiter: createSignupRateLimiter(),
+          confirmationEmailSender: unconfiguredConfirmationEmailSender,
           ip: RAW_IP,
           now: BASE_TIME
         })

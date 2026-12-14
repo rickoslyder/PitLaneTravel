@@ -1,13 +1,18 @@
 import { describe, expect, it } from "vitest"
 import {
+  ALL_TOPICS_LABEL,
   CHANGE_TYPE_SLUGS,
   SERIES_SLUGS,
   circuitKeyFromName,
+  formatFrequencySummary,
+  formatTopicLabel,
   formatTopicKey,
+  humanizeSlug,
   isValidPreferenceKey,
   itemMatchesPreferences,
   parseTopicKey,
-  pathForTopicKey
+  pathForTopicKey,
+  resolveTopicLabels
 } from "./topic-keys"
 
 describe("parseTopicKey", () => {
@@ -171,5 +176,72 @@ describe("itemMatchesPreferences", () => {
   it("never matches an item with a null type against a narrowed type", () => {
     const item = { series: "f1", circuit: spa, type: null }
     expect(itemMatchesPreferences(item, ["type:on-sale"])).toBe(false)
+  })
+})
+
+describe("topic label formatting", () => {
+  const circuitNames = new Map([
+    ["circuit-de-spa-francorchamps", "Circuit de Spa-Francorchamps"],
+    ["autodromo-hermanos-rodriguez", "Autódromo Hermanos Rodríguez"]
+  ])
+
+  it("formats series, circuit and change-type keys into plain reader labels", () => {
+    expect(formatTopicLabel("series:f1")).toBe("Formula 1")
+    expect(formatTopicLabel("series:wec")).toBe(
+      "World Endurance Championship (WEC)"
+    )
+    expect(formatTopicLabel("type:on-sale")).toBe("Tickets on sale")
+    expect(
+      formatTopicLabel("circuit:circuit-de-spa-francorchamps", circuitNames)
+    ).toBe("Circuit de Spa-Francorchamps")
+    expect(
+      formatTopicLabel("circuit:autodromo-hermanos-rodriguez", circuitNames)
+    ).toBe("Autódromo Hermanos Rodríguez")
+    expect(formatTopicLabel("circuit:silverstone-circuit")).toBe(
+      "Silverstone Circuit"
+    )
+    expect(formatTopicLabel("race:belgian-grand-prix-2027-f1-2027")).toBeNull()
+    expect(formatTopicLabel("series:nascar")).toBeNull()
+    expect(formatTopicLabel("invalid")).toBeNull()
+  })
+
+  it("humanizes circuit slugs cleanly as a fallback", () => {
+    expect(humanizeSlug("circuit-of-the-americas")).toBe(
+      "Circuit of the Americas"
+    )
+    expect(humanizeSlug("circuit-de-monaco")).toBe("Circuit de Monaco")
+  })
+
+  it("resolves deduplicated labels ordered by series, circuit and change type", () => {
+    expect(
+      resolveTopicLabels(
+        [
+          "type:on-sale",
+          "circuit:circuit-de-spa-francorchamps",
+          "series:f1",
+          "series:f1",
+          "race:belgian-grand-prix-2027-f1-2027",
+          "not-valid"
+        ],
+        circuitNames
+      )
+    ).toEqual(["Formula 1", "Circuit de Spa-Francorchamps", "Tickets on sale"])
+  })
+
+  it("formats instant and weekly frequency summaries without mentioning monthly", () => {
+    expect(ALL_TOPICS_LABEL).toBe("All series and circuits")
+    expect(formatFrequencySummary({ frequencyWeekly: true })).toBe(
+      "Weekly digest (Thursdays)"
+    )
+    expect(formatFrequencySummary({ frequencyInstant: true })).toBe(
+      "Instant alerts"
+    )
+    expect(
+      formatFrequencySummary({
+        frequencyInstant: true,
+        frequencyWeekly: true
+      })
+    ).toBe("Instant alerts and weekly digest (Thursdays)")
+    expect(formatFrequencySummary({})).toBe("Weekly digest (Thursdays)")
   })
 })

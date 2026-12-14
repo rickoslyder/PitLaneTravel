@@ -1,8 +1,9 @@
 "use server"
 
+import type { NewsletterConfirmResult } from "@/lib/newsletter/confirm"
 import type { NewsletterSignupResult } from "@/lib/newsletter/signup"
 
-export type { NewsletterSignupResult }
+export type { NewsletterConfirmResult, NewsletterSignupResult }
 
 const SIGNUP_DISABLED_RESPONSE: NewsletterSignupResult = {
   success: false,
@@ -72,5 +73,31 @@ export async function subscribeToNewsletter(
     referer: headersList.get("referer"),
     countryHint: headersList.get("x-vercel-ip-country"),
     resolveUserId
+  })
+}
+
+export async function confirmNewsletterSubscription(
+  token: string
+): Promise<NewsletterConfirmResult> {
+  if (process.env.NEWSLETTER_SIGNUP_ENABLED !== "true") {
+    return { status: "disabled" }
+  }
+
+  if (typeof token !== "string" || token.length === 0) {
+    return { status: "unknown" }
+  }
+
+  const [{ headers }, { executeNewsletterConfirmation }] = await Promise.all([
+    import("next/headers"),
+    import("@/lib/newsletter/confirm")
+  ])
+  const headersList = await headers()
+  const forwarded = headersList.get("x-forwarded-for")
+  const firstForwarded = forwarded?.split(",")[0]?.trim()
+  const ip = firstForwarded || headersList.get("x-real-ip")?.trim() || null
+
+  return executeNewsletterConfirmation(token, {
+    ip,
+    userAgent: headersList.get("user-agent")
   })
 }

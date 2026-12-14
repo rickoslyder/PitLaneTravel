@@ -168,3 +168,95 @@ export function itemMatchesPreferences(
 
   return seriesOrCircuitMatches && typeMatches
 }
+
+const SLUG_LOWERCASE_WORDS: ReadonlySet<string> = new Set([
+  "de",
+  "del",
+  "della",
+  "di",
+  "do",
+  "e",
+  "la",
+  "of",
+  "the",
+  "y"
+])
+
+export function humanizeSlug(slug: string): string {
+  return slug
+    .split("-")
+    .filter(Boolean)
+    .map((word, index) => {
+      if (index > 0 && SLUG_LOWERCASE_WORDS.has(word)) {
+        return word
+      }
+      return word.charAt(0).toUpperCase() + word.slice(1)
+    })
+    .join(" ")
+}
+
+export function formatTopicLabel(
+  key: string,
+  circuitNamesBySlug?: ReadonlyMap<string, string>
+): string | null {
+  const parsed = parseTopicKey(key)
+  if (!parsed) return null
+
+  switch (parsed.kind) {
+    case "series":
+      return (SERIES_LABELS as Record<string, string>)[parsed.slug] ?? null
+    case "type":
+      return (CHANGE_TYPE_LABELS as Record<string, string>)[parsed.slug] ?? null
+    case "circuit": {
+      const exact = circuitNamesBySlug?.get(parsed.slug)?.trim()
+      return exact || humanizeSlug(parsed.slug)
+    }
+    case "race":
+      return null
+  }
+}
+
+export function resolveTopicLabels(
+  topicKeys: readonly string[],
+  circuitNamesBySlug?: ReadonlyMap<string, string>
+): string[] {
+  const series: string[] = []
+  const circuits: string[] = []
+  const types: string[] = []
+  const seen = new Set<string>()
+
+  for (const key of topicKeys) {
+    if (seen.has(key)) continue
+    seen.add(key)
+    const parsed = parseTopicKey(key)
+    if (!parsed) continue
+    const label = formatTopicLabel(key, circuitNamesBySlug)
+    if (!label) continue
+    if (parsed.kind === "series") {
+      series.push(label)
+    } else if (parsed.kind === "circuit") {
+      circuits.push(label)
+    } else if (parsed.kind === "type") {
+      types.push(label)
+    }
+  }
+
+  return [...series, ...circuits, ...types]
+}
+
+export const ALL_TOPICS_LABEL = "All series and circuits"
+
+export function formatFrequencySummary(input: {
+  frequencyInstant?: boolean
+  frequencyWeekly?: boolean
+}): string {
+  const instant = input.frequencyInstant === true
+  const weekly = input.frequencyWeekly === true
+  if (instant && weekly) {
+    return "Instant alerts and weekly digest (Thursdays)"
+  }
+  if (instant) {
+    return "Instant alerts"
+  }
+  return "Weekly digest (Thursdays)"
+}

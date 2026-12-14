@@ -2,12 +2,17 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 vi.mock("server-only", () => ({}))
 
-const { headersMock, getAuthedUserIdMock, executeNewsletterSignupMock } =
-  vi.hoisted(() => ({
-    headersMock: vi.fn(),
-    getAuthedUserIdMock: vi.fn(),
-    executeNewsletterSignupMock: vi.fn()
-  }))
+const {
+  headersMock,
+  getAuthedUserIdMock,
+  executeNewsletterSignupMock,
+  executeNewsletterConfirmationMock
+} = vi.hoisted(() => ({
+  headersMock: vi.fn(),
+  getAuthedUserIdMock: vi.fn(),
+  executeNewsletterSignupMock: vi.fn(),
+  executeNewsletterConfirmationMock: vi.fn()
+}))
 
 vi.mock("next/headers", () => ({
   headers: headersMock
@@ -26,12 +31,24 @@ vi.mock("@/lib/newsletter/signup", async importOriginal => {
   }
 })
 
+vi.mock("@/lib/newsletter/confirm", async importOriginal => {
+  const actual =
+    await importOriginal<typeof import("@/lib/newsletter/confirm")>()
+  return {
+    ...actual,
+    executeNewsletterConfirmation: executeNewsletterConfirmationMock
+  }
+})
+
 import {
   NEWSLETTER_HONEYPOT_FIELD,
   NEWSLETTER_NEUTRAL_CONFIRMATION_MESSAGE,
   NEWSLETTER_SIGNUP_DISABLED_RESPONSE
 } from "@/lib/newsletter/signup"
-import { subscribeToNewsletter } from "./newsletter-actions"
+import {
+  confirmNewsletterSubscription,
+  subscribeToNewsletter
+} from "./newsletter-actions"
 
 const ORIGINAL_FLAG = process.env.NEWSLETTER_SIGNUP_ENABLED
 
@@ -52,6 +69,7 @@ beforeEach(() => {
   headersMock.mockReset()
   getAuthedUserIdMock.mockReset()
   executeNewsletterSignupMock.mockReset()
+  executeNewsletterConfirmationMock.mockReset()
 })
 
 afterEach(() => {
@@ -199,5 +217,62 @@ describe("subscribeToNewsletter server action", () => {
     expect(result.validating).toBe(false)
     expect(headersMock).not.toHaveBeenCalled()
     expect(executeNewsletterSignupMock).not.toHaveBeenCalled()
+  })
+})
+
+describe("confirmNewsletterSubscription server action", () => {
+  it("returns disabled and touches nothing when NEWSLETTER_SIGNUP_ENABLED is off", async () => {
+    const result = await confirmNewsletterSubscription("some-confirm-token")
+
+    expect(result).toEqual({ status: "disabled" })
+    expect(headersMock).not.toHaveBeenCalled()
+    expect(executeNewsletterConfirmationMock).not.toHaveBeenCalled()
+  })
+
+  it("forwards IP and user agent headers to executeNewsletterConfirmation when enabled", async () => {
+    process.env.NEWSLETTER_SIGNUP_ENABLED = "true"
+    headersMock.mockResolvedValue(
+      buildHeaders({
+        "x-forwarded-for": "198.51.100.25, 10.0.0.2",
+        "user-agent": "PitLaneConfirmBrowser/1.0"
+      })
+    )
+    executeNewsletterConfirmationMock.mockResolvedValue({
+      status: "confirmed",
+      preferencesUrl: "/n/preferences/prefs-token-123",
+      topicLabels: ["Formula 1"],
+      frequencyInstant: false,
+      frequencyWeekly: true
+    })
+
+    const result = await confirmNewsletterSubscription("valid-token-abc")
+
+    expect(result).toEqual({
+      status: "confirmed",
+      preferencesUrl: "/n/preferences/prefs-token-123",
+      topicLabels: ["Formula 1"],
+      frequencyInstant: false,
+      frequencyWeekly: true
+    })
+    expect(executeNewsletterConfirmationMock).toHaveBeenCalledWith(
+      "valid-token-abc",
+      {
+        ip: "198.51.100.25",
+        userAgent: "PitLaneConfirmBrowser/1.0"
+      }
+    )
+  })
+
+  it("returns unknown for empty or non-string tokens without reading headers", async () => {
+    process.env.NEWSLETTER_SIGNUP_ENABLED = "true"
+
+    await expect(confirmNewsletterSubscription("")).resolves.toEqual({
+      status: "unknown"
+    })
+    await expect(
+      confirmNewsletterSubscription(null as unknown as string)
+    ).resolves.toEqual({ status: "unknown" })
+    expect(headersMock).not.toHaveBeenCalled()
+    expect(executeNewsletterConfirmationMock).not.toHaveBeenCalled()
   })
 })
