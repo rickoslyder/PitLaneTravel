@@ -356,7 +356,11 @@ export function GrandstandComparison({
                         </th>
                         {hasView ? (
                           <Cell label="View" className="md:whitespace-nowrap">
-                            {cell(formatViewRating(grandstand.viewRating))}
+                            {cell(
+                              formatViewRating(grandstand.viewRating) ||
+                                grandstand.viewLabel ||
+                                ""
+                            )}
                           </Cell>
                         ) : null}
                         <Cell label="Covered">

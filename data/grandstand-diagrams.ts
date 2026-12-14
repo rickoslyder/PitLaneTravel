@@ -45,8 +45,39 @@ function diagram(
   }
 }
 
+/** Placed stand whose name reads naturally without a leading "the". */
+function namedStandDiagram(
+  circuit: string,
+  stem: string,
+  stand: string,
+  see: string
+): GrandstandDiagram {
+  return {
+    stem,
+    caption: `Where ${stand} sits and what you'll see`,
+    alt: `Map of ${circuit}, north up, with ${stand} marked and the part of the track it overlooks highlighted. ${see}`,
+    see
+  }
+}
+
 const LUSAIL = "Lusail International Circuit"
 const BAHRAIN = "Bahrain International Circuit"
+const MADRING = "Madring"
+
+/** Where-it-sits diagram for a stand whose official 2027 map position is not placed yet. */
+function unplacedDiagram(
+  circuit: string,
+  stem: string,
+  stand: string,
+  see: string
+): GrandstandDiagram {
+  return {
+    stem,
+    caption: `Where ${stand} sits and what you'll see`,
+    alt: `Map of ${circuit}, north up, showing the circuit outline for ${stand}. Official 2027 map position is not placed yet. ${see}`,
+    see
+  }
+}
 
 // The official ticket map shows one Victory Grandstand, so both Victory
 // cards share its drawing.
@@ -120,6 +151,68 @@ export const GRANDSTAND_DIAGRAMS: Readonly<
     ),
     "victory-grandstand-1": BAHRAIN_VICTORY,
     "victory-grandstand-2": BAHRAIN_VICTORY
+  },
+  madring: {
+    "straight-1a-1b-1c-main-straight-zone-a-gold": namedStandDiagram(
+      MADRING,
+      "madring-straight-1a-1b-1c",
+      "Straight 1A, 1B and 1C",
+      "The starting grid, main straight and pit lane, with final-turn views from 1A and podium views from 1C."
+    ),
+    "straight-3-zone-c": namedStandDiagram(
+      MADRING,
+      "madring-straight-3",
+      "Straight 3 (Zone C)",
+      "Exit of Turn 3 onto the circuit's longest straight (over 800 m, about 0.5 miles), with views of the pit lane exit."
+    ),
+    "turn-4a-turns-4-and-5": namedStandDiagram(
+      MADRING,
+      "madring-turn-4a",
+      "Turn 4A — Turns 4 and 5",
+      "Turns 4 and 5, the first chicane and a heavy-braking overtaking zone at the end of the long straight."
+    ),
+    "turn-10-las-carcavas-zone-e": namedStandDiagram(
+      MADRING,
+      "madring-turn-10",
+      "Turn 10 — Las Cárcavas",
+      "The climb to Las Cárcavas, one of the highest points of the lap, with an 8% uphill gradient before a blind corner."
+    ),
+    "monumental-12a-12b-la-monumental": namedStandDiagram(
+      MADRING,
+      "madring-monumental-12a-12b",
+      "Monumental 12A and 12B",
+      "Entrance to and outside of La Monumental (Turn 12), the 550 m (0.3 miles) corner banked at 24%."
+    ),
+    "monumental-12c-exit-of-la-monumental": namedStandDiagram(
+      MADRING,
+      "madring-monumental-12c",
+      "Monumental 12C",
+      "The exit of La Monumental (Turn 12) as cars run off the 24% banking towards the Turn 13 braking zone."
+    ),
+    "straight-13a-zone-e": namedStandDiagram(
+      MADRING,
+      "madring-straight-13a",
+      "Straight 13A (Zone E)",
+      "The heavy braking zone into Turn 13, an overtaking spot before the Valdebebas S-curves."
+    ),
+    "straight-14a-turn-14b-turn-15-valdebebas-s-curves": namedStandDiagram(
+      MADRING,
+      "madring-straight-14a-14b-15",
+      "Straight 14A, Turn 14B and Turn 15",
+      "The Valdebebas S-curves (Las Enlazadas), a fast sequence of linked corners through Turns 14 and 15."
+    ),
+    "silver-6-7-8-bunker-technical-turns-6-11": unplacedDiagram(
+      MADRING,
+      "madring-silver-6-7-8",
+      "Silver 6, 7 & 8",
+      "Technical mid-lap section around Turns 6 to 11. Official 2027 ticket pages sell Turn 10 in Zone E and do not map the 2026 Silver 6, 7 and 8 names yet."
+    ),
+    "pelouse-zone-e": unplacedDiagram(
+      MADRING,
+      "madring-pelouse",
+      "Pelouse (Zone E)",
+      "Unreserved open green viewing areas in Zone E, with surface and visibility upgrades announced for 2027."
+    )
   }
 }
 

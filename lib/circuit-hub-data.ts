@@ -1378,7 +1378,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
       hasKeyFacts: keyFacts.length > 0,
       hasRaces: upcomingRaces.length + finishedRaces.length > 0,
       hasTickets: tickets.length > 0,
-      hasSeating: seating !== null || extras !== null,
+      hasSeating: seating !== null || extras?.seating != null,
       hasFanTips: fanTips !== null,
       anchorAliases
     })
@@ -1432,7 +1432,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     "key-facts": keyFacts.length > 0,
     races: upcomingRaces.length + finishedRaces.length > 0,
     tickets: tickets.length > 0,
-    seating: seating !== null || extras !== null,
+    seating: seating !== null || extras?.seating != null,
     "getting-there": hasGettingThere,
     "getting-around":
       travel != null ||

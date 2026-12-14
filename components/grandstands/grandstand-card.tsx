@@ -72,6 +72,7 @@ export function GrandstandCard({
       ? NOT_CONFIRMED_LABEL
       : formatCoverSun(roof, grandstand.sunExposure)
   const view = formatViewRating(grandstand.viewRating)
+  const viewText = view || grandstand.viewLabel || ""
   const priceTier = formatPriceTier(grandstand.priceTier)
   const photo = standPhoto(grandstand.imageUrl)
   // Stand copy is prose, so any distance in it gets miles in words.
@@ -102,7 +103,7 @@ export function GrandstandCard({
           <Fact label="Cover" value={cover} fact="cover" />
           <Fact
             label="View"
-            value={view}
+            value={viewText}
             fact="view"
             valueLabel={view ? `${view.replace("/5", "")} out of 5` : undefined}
           />
@@ -112,6 +113,9 @@ export function GrandstandCard({
             value={SCREEN_CARD_LABEL[screenStatus(grandstand)]}
             fact="screen"
           />
+          {grandstand.access ? (
+            <Fact label="Access" value={grandstand.access} fact="access" />
+          ) : null}
           <Fact
             label={GRANDSTAND_CARD_BEST_FOR_LABEL}
             value={bestFor}
@@ -204,7 +208,8 @@ export function GrandstandCard({
 
         {grandstand.sources && grandstand.sources.length > 0 ? (
           <p className="attribution" data-grandstand-sources="">
-            Roof, screen and seating checked December 7, 2026:{" "}
+            Roof, screen and seating checked{" "}
+            {grandstand.checkedDate ?? "December 7, 2026"}:{" "}
             {grandstand.sources.map((source, index) => (
               <span key={source.url}>
                 {index > 0 ? ", " : null}

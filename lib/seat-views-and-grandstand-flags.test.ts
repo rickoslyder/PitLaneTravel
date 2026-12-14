@@ -140,10 +140,15 @@ describe("grandstand card corrections", () => {
       const overrides = GRANDSTAND_CARD_OVERRIDES[slugify(circuitName)]
       if (!overrides) continue
       for (const [slug, override] of Object.entries(overrides)) {
-        const seed = stands.find(stand => slugify(stand.name) === slug)!
+        const seed = stands.find(
+          stand => (stand.slug ?? slugify(stand.name)) === slug
+        )!
         expect(seed, slug).toBeDefined()
         expect(seed.covered, slug).toBe(override.roof === "yes")
         expect(seed.hasBigScreen, slug).toBe(override.screen === "yes")
+        if (override.priceTier !== undefined) {
+          expect(seed.priceTier ?? null, slug).toBe(override.priceTier)
+        }
         if (override.pros) expect(seed.pros).toEqual(override.pros)
         if (override.cons) expect(seed.cons).toEqual(override.cons)
         if (override.sunExposure === null) {
@@ -151,6 +156,83 @@ describe("grandstand card corrections", () => {
         }
       }
     }
+  })
+
+  it("fills the four newest Madring stands from official ticket sources without inventing prices or ratings", () => {
+    const madring = "madring"
+    const bare = (slug: string, name: string) =>
+      row(slug, {
+        name,
+        viewRating: null,
+        covered: false,
+        hasBigScreen: false,
+        priceTier: null,
+        bestFor: null,
+        sunExposure: null,
+        pros: null,
+        cons: null
+      })
+
+    const stands = withGrandstandOverrides(madring, [
+      bare("turn-10-las-carcavas-zone-e", "Turn 10 — Las Cárcavas (Zone E)"),
+      bare("pelouse-zone-e", "Pelouse (Zone E)"),
+      bare("straight-13a-zone-e", "Straight 13A (Zone E)"),
+      bare("straight-3-zone-c", "Straight 3 (Zone C)")
+    ])
+
+    expect(
+      stands.map(stand => [
+        stand.slug,
+        roofStatus(stand),
+        screenStatus(stand),
+        stand.priceTier,
+        stand.viewRating,
+        stand.viewLabel
+      ])
+    ).toEqual([
+      [
+        "turn-10-las-carcavas-zone-e",
+        "unconfirmed",
+        "yes",
+        "mid",
+        null,
+        "Not listed yet"
+      ],
+      ["pelouse-zone-e", "no", "yes", "budget", null, "Not listed yet"],
+      ["straight-13a-zone-e", "no", "yes", "mid", null, "Not listed yet"],
+      ["straight-3-zone-c", "no", "yes", "budget", null, "Not listed yet"]
+    ])
+
+    for (const stand of stands) {
+      const html = renderToStaticMarkup(
+        createElement(GrandstandCard, { grandstand: stand })
+      )
+      expect(html, stand.slug).toMatch(
+        /data-fact="view"[\s\S]*?>Not listed yet</
+      )
+      expect(html, stand.slug).toContain('data-fact="access"')
+      expect(html, stand.slug).toContain("Big screen")
+      expect(html, stand.slug).toContain("checked December 14, 2026:")
+      expect(html, stand.slug).not.toMatch(/[£$€]/)
+      expect(html, stand.slug).not.toMatch(
+        /\bTBC\b|coming soon|No fan reports yet/i
+      )
+    }
+
+    const turn10Html = renderToStaticMarkup(
+      createElement(GrandstandCard, { grandstand: stands[0]! })
+    )
+    expect(turn10Html).toContain(
+      "Roof cover is not listed yet on the official ticket page."
+    )
+    expect(turn10Html).toContain("Fan Zone E")
+
+    const straight3Html = renderToStaticMarkup(
+      createElement(GrandstandCard, { grandstand: stands[3]! })
+    )
+    expect(straight3Html).toContain("Metro")
+    expect(straight3Html).toContain("Fan Zone C")
+    expect(straight3Html).toContain("over 800 m, about 0.5 miles")
   })
 
   it("shows Not confirmed on the card, with no roof or shade claim", () => {
@@ -360,5 +442,63 @@ describe("image credits", () => {
     for (const view of SEAT_VIEWS) expect(trackMaps).toContain(view.label)
     expect(trackMaps).toContain("https://www.openstreetmap.org/copyright")
     expect(trackMaps).toContain("ODbL")
+    expect(trackMaps).toContain("/circuits/circuit-de-la-sarthe")
+    expect(html).toContain("/circuits/madring/grandstands")
+  })
+
+  it("lists the new Madring and Formula E venue photographs once each on /image-credits", () => {
+    const html = renderToStaticMarkup(createElement(ImageCreditsPage))
+    const expected = [
+      [
+        "Siobhan Leachman",
+        "CC0",
+        "https://commons.wikimedia.org/wiki/File:IFEMA_Madrid_Venue_for_the_XX_International_Botanical_Congress.jpg",
+        ["/races/spanish-grand-prix-2027-f1-2027"]
+      ],
+      [
+        "Charlie fong",
+        "CC BY-SA 4.0",
+        "https://commons.wikimedia.org/wiki/File:Haitang_Bay_in_Sanya.jpg",
+        ["/races/sanya-e-prix-2027-formula-e-2027"]
+      ],
+      [
+        "Kolaiel",
+        "CC0",
+        "https://commons.wikimedia.org/wiki/File:Jeddah_Yacht_Club_6.jpg",
+        [
+          "/races/jeddah-e-prix-2027-race-1-formula-e-2027",
+          "/races/jeddah-e-prix-2027-race-2-formula-e-2027"
+        ]
+      ],
+      [
+        "Jaguar MENA",
+        "CC BY 2.0",
+        "https://www.flickr.com/photos/56721991@N06/34567859762/",
+        [
+          "/races/monaco-e-prix-2027-race-1-formula-e-2027",
+          "/races/monaco-e-prix-2027-race-2-formula-e-2027"
+        ]
+      ],
+      [
+        "Planet Labs, Inc.",
+        "CC BY-SA 4.0",
+        "https://commons.wikimedia.org/wiki/File:Shanghai_International_Circuit,_April_7,_2018_SkySat.jpg",
+        [
+          "/races/shanghai-e-prix-2027-race-1-formula-e-2027",
+          "/races/shanghai-e-prix-2027-race-2-formula-e-2027"
+        ]
+      ]
+    ] as const
+
+    for (const [author, licence, commonsUrl, hrefs] of expected) {
+      const entries = IMAGE_CREDIT_PHOTOS.filter(
+        entry => entry.commonsUrl === commonsUrl
+      )
+      expect(entries, commonsUrl).toHaveLength(1)
+      expect(entries[0]).toMatchObject({ author, licence })
+      expect(entries[0]!.usedOn.map(use => use.href)).toEqual(hrefs)
+      expect(html).toContain(author)
+      expect(html).toContain(commonsUrl)
+    }
   })
 })

@@ -508,7 +508,10 @@ describe("circuit hub stored photograph", () => {
   it("skips a car photograph that names no venue", () => {
     const formulaE = { slug: "formula-e", name: "Formula E", sortOrder: 1 }
     expect(
-      venue([formulaE], [[formulaE, "sanya-e-prix-2027-formula-e-2027"]])
+      venue(
+        [formulaE],
+        [[formulaE, "london-e-prix-2027-race-1-formula-e-2027"]]
+      )
     ).toBeNull()
   })
 
@@ -520,6 +523,27 @@ describe("circuit hub stored photograph", () => {
     expect(
       venue([formulaE], [[formulaE, "miami-e-prix-2027-formula-e-2027"]])
     ).toBe("/images/race-cards/miami-hard-rock-stadium-exterior.webp")
+    expect(
+      venue([formulaE], [[formulaE, "sanya-e-prix-2027-formula-e-2027"]])
+    ).toBe("/images/race-cards/sanya-haitang-bay-aerial.webp")
+    expect(
+      venue(
+        [formulaE],
+        [[formulaE, "jeddah-e-prix-2027-race-1-formula-e-2027"]]
+      )
+    ).toBe("/images/race-cards/jeddah-yacht-club-corniche.webp")
+    expect(
+      venue(
+        [formulaE],
+        [[formulaE, "monaco-e-prix-2027-race-1-formula-e-2027"]]
+      )
+    ).toBe("/images/race-cards/monaco-formula-e-harbour.webp")
+    expect(
+      venue(
+        [formulaE],
+        [[formulaE, "shanghai-e-prix-2027-race-1-formula-e-2027"]]
+      )
+    ).toBe("/images/race-cards/shanghai-international-circuit-aerial.webp")
   })
 })
 

@@ -154,14 +154,22 @@ export default function ImageCreditsPage() {
             className="underline underline-offset-2"
           >
             Lusail
-          </Link>{" "}
-          and{" "}
+          </Link>
+          ,{" "}
           <Link
             href="/circuits/bahrain-international-circuit/grandstands"
             prefetch={false}
             className="underline underline-offset-2"
           >
             Bahrain
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/circuits/madring/grandstands"
+            prefetch={false}
+            className="underline underline-offset-2"
+          >
+            Madring
           </Link>{" "}
           grandstand guides are our own drawings on OpenStreetMap outlines,
           ODbL. Not for navigation.
@@ -179,13 +187,21 @@ export default function ImageCreditsPage() {
           Licence (ODbL).
         </p>
         <p className="text-muted-foreground text-base">
-          The TT Circuit Assen outline is also used on{" "}
+          The circuit-guide outlines are also used on{" "}
           <Link
             href="/circuits/tt-circuit-assen"
             prefetch={false}
             className="underline underline-offset-2"
           >
             the TT Circuit Assen circuit guide
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/circuits/circuit-de-la-sarthe"
+            prefetch={false}
+            className="underline underline-offset-2"
+          >
+            the Circuit de la Sarthe circuit guide
           </Link>
           .
         </p>

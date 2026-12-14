@@ -140,16 +140,26 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     ]
   },
   {
-    src: "/images/race-cards/formula-e-car.webp",
-    anyVenue: true,
-    alt: "A Formula E car on track",
-    author: "Morio",
+    src: "/images/race-cards/sanya-haitang-bay-aerial.webp",
+    alt: "Aerial view of Haitang Bay in Sanya, Hainan, showing the coastal resort strip, lagoon and roads of the Sanya Street Circuit area.",
+    author: "Charlie fong",
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:Pascal_Wehrlein_2024_Tokyo_Qualify-Duel.jpg",
+      "https://commons.wikimedia.org/wiki/File:Haitang_Bay_in_Sanya.jpg",
     races: [
-      { slug: "sanya-e-prix-2027-formula-e-2027", name: "Sanya E-Prix 2027" },
+      { slug: "sanya-e-prix-2027-formula-e-2027", name: "Sanya E-Prix 2027" }
+    ]
+  },
+  {
+    src: "/images/race-cards/jeddah-yacht-club-corniche.webp",
+    alt: "Jeddah Yacht Club and Marina on the Red Sea waterfront beside the Jeddah Corniche Circuit in Saudi Arabia.",
+    author: "Kolaiel",
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Jeddah_Yacht_Club_6.jpg",
+    races: [
       {
         slug: "jeddah-e-prix-2027-race-1-formula-e-2027",
         name: "Jeddah E-Prix 2027 (Race 1)"
@@ -157,7 +167,18 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "jeddah-e-prix-2027-race-2-formula-e-2027",
         name: "Jeddah E-Prix 2027 (Race 2)"
-      },
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/monaco-formula-e-harbour.webp",
+    alt: "A Formula E car racing past packed harbour grandstands and yachts at Circuit de Monaco during the Monaco E-Prix.",
+    author: "Jaguar MENA",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    commonsUrl: "https://www.flickr.com/photos/56721991@N06/34567859762/",
+    sourceName: "Flickr",
+    races: [
       {
         slug: "monaco-e-prix-2027-race-1-formula-e-2027",
         name: "Monaco E-Prix 2027 (Race 1)"
@@ -165,7 +186,18 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "monaco-e-prix-2027-race-2-formula-e-2027",
         name: "Monaco E-Prix 2027 (Race 2)"
-      },
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/shanghai-international-circuit-aerial.webp",
+    alt: "Overhead view of the Shanghai International Circuit in Jiading, Shanghai, showing the track layout, main straight and lotus-canopy grandstands.",
+    author: "Planet Labs, Inc.",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Shanghai_International_Circuit,_April_7,_2018_SkySat.jpg",
+    races: [
       {
         slug: "shanghai-e-prix-2027-race-1-formula-e-2027",
         name: "Shanghai E-Prix 2027 (Race 1)"
@@ -173,6 +205,21 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "shanghai-e-prix-2027-race-2-formula-e-2027",
         name: "Shanghai E-Prix 2027 (Race 2)"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/madring-ifema-madrid.webp",
+    alt: "The IFEMA Madrid exhibition centre entrance in north-east Madrid, the complex that hosts the Madring circuit, under a clear blue sky.",
+    author: "Siobhan Leachman",
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:IFEMA_Madrid_Venue_for_the_XX_International_Botanical_Congress.jpg",
+    races: [
+      {
+        slug: "spanish-grand-prix-2027-f1-2027",
+        name: "Spanish Grand Prix 2027"
       }
     ]
   },

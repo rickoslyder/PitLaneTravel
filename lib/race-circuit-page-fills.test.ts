@@ -305,6 +305,23 @@ describe("circuit hubs", () => {
     expect(html).not.toMatch(/coming soon|provisional|Ossebroken|\$\d/i)
   })
 
+  it("shows the credited hero photo, track map and lap length on the Le Mans circuit page", () => {
+    const { hub, html } = renderHub(
+      "Circuit de la Sarthe",
+      { slug: "wec", name: "World Endurance Championship", sortOrder: 3 },
+      {
+        name: "24 Hours of Le Mans 2027",
+        slug: "24-hours-of-le-mans-2027-wec-2027"
+      }
+    )
+    expect(hub.sections.map(section => section.id)).not.toContain("seating")
+    expect(html).toContain("le-mans-esses-night-2014.webp")
+    expect(html).toContain("Nic Redhead")
+    expect(html).toContain("/images/track-maps/circuit-de-la-sarthe.svg")
+    expect(html).toContain("OpenStreetMap contributors")
+    expect(html).toContain("13.626 km (8 miles)")
+  })
+
   it("labels the Spa travel copy as Belgian Grand Prix information", () => {
     const { hub, html } = renderHub(
       "Circuit de Spa-Francorchamps",
