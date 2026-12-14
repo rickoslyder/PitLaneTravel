@@ -141,7 +141,7 @@ function MatrixLink({ season }: { season: F1SupportSeason }) {
   return (
     <Link
       href={f1SupportMatrixPath(season)}
-      className="underline underline-offset-4"
+      className="inline-flex min-h-11 items-center underline underline-offset-4"
     >
       See every F1 weekend
     </Link>
@@ -166,46 +166,45 @@ function SessionDays({ weekend }: { weekend: ScheduledSupportWeekend }) {
       className="bg-muted/40 mt-4 space-y-2 rounded-lg p-4 text-sm"
     >
       {days ? (
-        <p>
-          <span className="font-medium">
-            {line ? "Formula 1 days." : "Formula 1 timetable."}
-          </span>{" "}
-          {line ? `${line} ` : null}
+        <div>
+          <p>
+            <span className="font-medium">
+              {line ? "Formula 1 days." : "Formula 1 timetable."}
+            </span>{" "}
+            {line}
+          </p>
           <a
             href={days.page}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline underline-offset-4"
+            className="inline-flex min-h-11 items-center underline underline-offset-4"
           >
             Full F1 timetable on formula1.com
           </a>
-          .
-        </p>
+        </div>
       ) : null}
       {publishing.length > 0 ? (
-        <p className="text-muted-foreground">
-          {listWords(publishing.map(series => series.label))} list the weekend,{" "}
-          {supportWeekendDates(weekend)}, and not the day, on their official
-          calendars as of {SUPPORT_SERIES_CHECKED_LABEL}. See{" "}
-          {publishing.map((series, index) => (
-            <span key={series.key}>
-              {index === 0
-                ? ""
-                : index === publishing.length - 1
-                  ? " and "
-                  : ", "}
-              <a
-                href={weekend.sources[series.key]}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline underline-offset-4"
-              >
-                {series.publisher}
-              </a>
-            </span>
-          ))}
-          .
-        </p>
+        <div>
+          <p className="text-muted-foreground">
+            {listWords(publishing.map(series => series.label))} list the
+            weekend, {supportWeekendDates(weekend)}, and not the day, on their
+            official calendars as of {SUPPORT_SERIES_CHECKED_LABEL}.
+          </p>
+          <ul className="flex flex-wrap gap-x-5">
+            {publishing.map(series => (
+              <li key={series.key}>
+                <a
+                  href={weekend.sources[series.key]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center underline underline-offset-4"
+                >
+                  {series.publisher}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       ) : null}
     </div>
   )
@@ -322,7 +321,10 @@ export function F1SupportWeekendCard({
 
       <p className="text-muted-foreground mt-4 text-sm">
         Checked {SUPPORT_SERIES_CHECKED_LABEL} against each series&rsquo;
-        official calendar. <MatrixLink season={weekend.season} />.
+        official calendar.
+      </p>
+      <p className="text-sm">
+        <MatrixLink season={weekend.season} />
       </p>
     </section>
   )

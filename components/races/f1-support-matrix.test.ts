@@ -98,19 +98,29 @@ describe("F1 support races matrix", () => {
     expect(render(2026)).not.toContain("data-session-days")
   })
 
-  it("keeps the race column and the header row in view while scrolling", () => {
+  it("keeps a narrow race column in view and lets the page scroll down", () => {
     const markup = render(2027)
-    expect(markup).toContain("max-h-[75vh]")
-    const sticky = markup.match(
-      /data-sticky-column="" class="[^"]*sticky[^"]*"/g
-    )
+    // The table scrolls sideways only: no fixed height, no nested scroll.
+    expect(markup).not.toContain("max-h-")
+    expect(markup).not.toContain("overflow-y")
+    const sticky =
+      markup.match(/data-sticky-column="" class="[^"]*sticky[^"]*"/g) ?? []
     // 24 race cells, the Race heading and the counts label.
     expect(sticky).toHaveLength(26)
-    expect(markup.match(/<th scope="col"[^>]*sticky[^>]*top-0/g)).toHaveLength(
-      7
-    )
+    for (const cell of sticky) expect(cell).toContain("left-0")
+    // Every race cell and the heading are capped at 8rem.
+    expect(sticky.filter(cell => cell.includes("max-w-32"))).toHaveLength(25)
+    // Place, dates and session days sit in their own scrolling column.
+    expect(markup).toContain("Place and dates")
+    expect(markup.match(/data-when=""/g)).toHaveLength(24)
+    const raceCell = markup.match(
+      /<th scope="row"[^>]*data-sticky-column=""[^>]*>[\s\S]*?<\/th>/
+    )?.[0]
+    expect(raceCell).toContain("Bahrain Grand Prix")
+    expect(raceCell).not.toContain("Sprint:")
+    expect(raceCell).not.toContain("March 12")
     // Every column stays in the table.
-    expect(markup.match(/<th scope="col"/g)).toHaveLength(7)
+    expect(markup.match(/<th scope="col"/g)).toHaveLength(8)
   })
 
   it("makes each race link at least 44px tall", () => {
@@ -138,6 +148,9 @@ describe("F1 support races matrix", () => {
     )
     expect(list).toContain(">FIA Formula 2 and Formula 3 2027 calendars</a>")
     expect(list).toContain("(same page as above)")
+    const links = list.match(/<a [^>]*target="_blank"[^>]*>/g) ?? []
+    expect(links.length).toBeGreaterThan(5)
+    for (const link of links) expect(link).toContain("min-h-11")
     expect(list).not.toMatch(/>https?:\/\//)
   })
 

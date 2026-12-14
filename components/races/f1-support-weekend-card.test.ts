@@ -176,6 +176,17 @@ describe("F1SupportWeekendCard", () => {
     expect(past).not.toContain("data-f1-support-days")
   })
 
+  it("makes the source links and the matrix link at least 44px tall", () => {
+    const markup = html(british2027, NOW)
+    const links = markup.match(/<a [^>]*href="(https|\/f1)[^"]*"[^>]*>/g) ?? []
+    // The F1 timetable, F2, F3, F1 Academy and the matrix link.
+    expect(links.length).toBeGreaterThanOrEqual(5)
+    for (const link of links) {
+      expect(link, link).toContain("min-h-11")
+      expect(link, link).toContain("inline-flex")
+    }
+  })
+
   it("points Las Vegas to the Formula 1 timetable without naming a day", () => {
     const markup = html(
       {

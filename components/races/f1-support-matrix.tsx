@@ -69,13 +69,13 @@ function WeekendRow({
   const daysLine = past ? null : f1SessionDaysLine(weekend)
   return (
     <tr className="align-top">
-      <td className="border-border text-muted-foreground border-t p-3 text-sm tabular-nums">
+      <td className="border-border text-muted-foreground border-t p-2 text-sm tabular-nums">
         {weekend.round ?? "–"}
       </td>
       <th
         scope="row"
         data-sticky-column=""
-        className="bg-card border-border sticky left-0 z-10 border-r border-t p-3 text-left font-normal"
+        className="bg-card border-border sticky left-0 z-10 w-32 min-w-32 max-w-32 border-r border-t p-2 text-left font-normal"
       >
         <Link
           href={`/races/${weekend.slug}`}
@@ -83,18 +83,15 @@ function WeekendRow({
         >
           {weekend.name}
         </Link>
-        <span className="text-muted-foreground block text-sm">
-          {weekend.place}
-        </span>
-        <span className="text-muted-foreground block text-sm">
+      </th>
+      <td data-when="" className="border-border min-w-44 border-t p-3 text-sm">
+        <span className="text-muted-foreground block">{weekend.place}</span>
+        <span className="text-muted-foreground block">
           {supportWeekendDates(weekend)}
           {cancelled ? " (planned)" : ""}
         </span>
         {daysLine ? (
-          <span
-            data-session-days=""
-            className="text-muted-foreground block text-sm"
-          >
+          <span data-session-days="" className="text-muted-foreground block">
             {daysLine}
           </span>
         ) : null}
@@ -103,7 +100,7 @@ function WeekendRow({
             {weekend.note}
           </span>
         ) : null}
-      </th>
+      </td>
       {weekend.series ? (
         SUPPORT_SERIES.map(info => (
           <td key={info.key} className="border-border border-t p-3 text-sm">
@@ -132,6 +129,9 @@ function WeekendRow({
 
 function CountsRow({ season }: { season: F1SupportSeason }) {
   const races = seasonSupercupRaces(season)
+  const rounds = listF1SupportWeekends(season).filter(
+    weekend => weekend.status === "scheduled"
+  ).length
   return (
     <tr className="font-medium">
       <th
@@ -142,6 +142,9 @@ function CountsRow({ season }: { season: F1SupportSeason }) {
       >
         Weekends in {season}
       </th>
+      <td className="bg-muted border-border border-t-2 p-3 text-sm tabular-nums">
+        {rounds} race weekends
+      </td>
       {SUPPORT_SERIES.map(info => {
         const weekends = seasonSeriesCount(season, info.key)
         return (
@@ -180,13 +183,16 @@ function SourcesList({ season }: { season: F1SupportSeason }) {
         const repeated = seen.has(entry.url)
         seen.add(entry.url)
         return (
-          <li key={`${entry.label}-${entry.url}`}>
+          <li
+            key={`${entry.label}-${entry.url}`}
+            className="flex flex-wrap items-center gap-x-2"
+          >
             <span className="font-medium">{entry.label}.</span>{" "}
             <a
               href={entry.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline underline-offset-4"
+              className="inline-flex min-h-11 items-center underline underline-offset-4"
             >
               {supportSourceName(entry.url)}
             </a>
@@ -277,33 +283,32 @@ export function F1SupportMatrix({ season }: { season: F1SupportSeason }) {
 
         <GuideTableScroll
           label={`${season} F1 weekends and the racing on each`}
-          wrapClassName="max-h-[75vh] overflow-y-auto"
         >
-          <table className="w-full min-w-[56rem] border-separate border-spacing-0 text-left">
+          <table className="w-full min-w-[52rem] border-separate border-spacing-0 text-left">
             <caption className="sr-only">
               {season} F1 weekends, with a Yes or No for the Sprint, Formula 2,
               Formula 3, F1 Academy and Porsche Supercup
             </caption>
             <thead className="text-sm">
               <tr>
-                <th
-                  scope="col"
-                  className="bg-muted sticky top-0 z-20 p-3 font-medium"
-                >
+                <th scope="col" className="bg-muted p-2 font-medium">
                   Round
                 </th>
                 <th
                   scope="col"
                   data-sticky-column=""
-                  className="bg-muted border-border sticky left-0 top-0 z-30 border-r p-3 font-medium"
+                  className="bg-muted border-border sticky left-0 z-20 w-32 min-w-32 max-w-32 border-r p-2 font-medium"
                 >
                   Race
+                </th>
+                <th scope="col" className="bg-muted p-3 font-medium">
+                  Place and dates
                 </th>
                 {SUPPORT_SERIES.map(info => (
                   <th
                     key={info.key}
                     scope="col"
-                    className="bg-muted sticky top-0 z-20 p-3 font-medium"
+                    className="bg-muted p-3 font-medium"
                   >
                     {info.label}
                   </th>
