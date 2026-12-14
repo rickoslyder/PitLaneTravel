@@ -5,6 +5,7 @@ import { ticketKeyFact } from "@/lib/race-key-facts"
 import {
   CZECHIA_MOTOGP_2027_SLUG,
   FRANCE_MOTOGP_2027_SLUG,
+  withCheckedDescription,
   withCheckedWeekend,
   withRacePageOverrides
 } from "@/lib/race-page-overrides"
@@ -41,6 +42,21 @@ describe("Brno and Le Mans MotoGP 2027 checked dates", () => {
     )
   })
 
+  it("replaces the stored provisional description in the data the page sends", () => {
+    for (const slug of [CZECHIA_MOTOGP_2027_SLUG, FRANCE_MOTOGP_2027_SLUG]) {
+      const race = withCheckedDescription(
+        stored(slug, "2027-05-16T00:00:00.000Z")
+      )
+      expect(race.description).not.toMatch(/provisional/i)
+      expect(race.description).toContain("checked December 14, 2026")
+    }
+  })
+
+  it("keeps a stored description when there is no checked one", () => {
+    const race = stored("some-other-race-2027-motogp-2027", "2027-05-16")
+    expect(withCheckedDescription(race)).toBe(race)
+  })
+
   it("shows the weekend range from the first day", () => {
     const brno = withCheckedWeekend(
       stored(CZECHIA_MOTOGP_2027_SLUG, "2027-07-18T12:00:00.000Z") as never
@@ -69,6 +85,16 @@ describe("Brno and Le Mans MotoGP 2027 checked dates", () => {
       line.price.startsWith("Sold out as of December 14, 2026")
     )
     expect(sold).toHaveLength(2)
+  })
+
+  it("marks MotoGP France as not provisional in the two-races guide", () => {
+    const guide = readFileSync(
+      new URL("../content/guides/two-races-one-trip-2027.mdx", import.meta.url),
+      "utf8"
+    )
+    expect(guide).toMatch(
+      /\| MotoGP France, Le Mans \| May 14–16, 2027 \| No \|/
+    )
   })
 
   it("no longer calls the Bugatti Circuit dates provisional", () => {
