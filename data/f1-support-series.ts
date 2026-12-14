@@ -2,8 +2,8 @@ import { formatCalendarDayRange } from "@/lib/format-date"
 
 /**
  * Which support series race on each Formula 1 weekend, for the 2026 and 2027
- * seasons. Presence only: no series has published session times, so nothing
- * here says which day a series runs.
+ * seasons. Presence only: Formula 2, Formula 3, F1 Academy and Porsche Supercup
+ * publish the weekend, not the day, so nothing here says which day they run.
  *
  * A series counts as on a weekend when its own official calendar lists a round
  * at that venue in that weekend. Each row carries the official page for every
@@ -711,7 +711,10 @@ export const F1_SUPPORT_WEEKENDS: readonly F1SupportWeekend[] = [
     "Las Vegas",
     "2027-11-18",
     "2027-11-20",
-    ["f1Academy"]
+    ["f1Academy"],
+    {
+      note: "The Las Vegas Grand Prix is a night race. Formula 1 lists its day on its own race page, in a time zone that can differ from Las Vegas."
+    }
   ),
   weekend(
     2027,
@@ -800,5 +803,124 @@ export function supportWeekendDates(weekend: F1SupportWeekend): string {
   return formatCalendarDayRange(
     calendarDay(weekend.start),
     calendarDay(weekend.end)
+  )
+}
+
+/** Each 2027 race's page on formula1.com, where its timetable is listed. */
+const F1_RACE_PAGES_2027: Record<string, string> = {
+  "bahrain-grand-prix-2027-f1-2027": "bahrain",
+  "saudi-arabian-grand-prix-2027-f1-2027": "saudi-arabia",
+  "australian-grand-prix-2027-f1-2027": "australia",
+  "japanese-grand-prix-2027-f1-2027": "japan",
+  "chinese-grand-prix-2027-f1-2027": "china",
+  "miami-grand-prix-2027-f1-2027": "miami",
+  "canadian-grand-prix-2027-f1-2027": "canada",
+  "monaco-grand-prix-2027-f1-2027": "monaco",
+  "portuguese-grand-prix-2027-f1-2027": "portugal",
+  "british-grand-prix-2027-f1-2027": "great-britain",
+  "austrian-grand-prix-2027-f1-2027": "austria",
+  "belgian-grand-prix-2027-f1-2027": "belgium",
+  "hungarian-grand-prix-2027-f1-2027": "hungary",
+  "italian-grand-prix-2027-f1-2027": "italy",
+  "spanish-grand-prix-2027-f1-2027": "spain",
+  "azerbaijan-grand-prix-2027-f1-2027": "azerbaijan",
+  "turkish-grand-prix-2027-f1-2027": "turkey",
+  "singapore-grand-prix-2027-f1-2027": "singapore",
+  "united-states-grand-prix-2027-f1-2027": "united-states",
+  "mexico-city-grand-prix-2027-f1-2027": "mexico",
+  "brazilian-grand-prix-2027-f1-2027": "brazil",
+  "las-vegas-grand-prix-2027-f1-2027": "las-vegas",
+  "qatar-grand-prix-2027-f1-2027": "qatar",
+  "abu-dhabi-grand-prix-2027-f1-2027": "united-arab-emirates"
+}
+
+export type F1SessionDays = {
+  /** The Sprint's day, as YYYY-MM-DD. Null when the weekend has no Sprint. */
+  sprint: string | null
+  /**
+   * The Grand Prix day, as YYYY-MM-DD. Null for Las Vegas, a night race whose
+   * day Formula 1 lists in a different time zone from the one it runs in.
+   */
+  race: string | null
+  /** The race's timetable page on formula1.com. */
+  page: string
+}
+
+function dayBefore(iso: string): string {
+  const date = new Date(`${iso}T12:00:00Z`)
+  date.setUTCDate(date.getUTCDate() - 1)
+  return date.toISOString().slice(0, 10)
+}
+
+/**
+ * The days Formula 1 lists for the Sprint and the Grand Prix on a 2027
+ * weekend. Its race pages list the Grand Prix on the last day of the weekend
+ * and the Sprint, where there is one, on the day before. Formula 2, Formula 3,
+ * F1 Academy and Porsche Supercup publish the weekend only, so they have no
+ * days here.
+ */
+export function f1SessionDays(weekend: F1SupportWeekend): F1SessionDays | null {
+  if (weekend.status !== "scheduled") return null
+  const name = F1_RACE_PAGES_2027[weekend.slug]
+  if (!name) return null
+  const nightRace = weekend.slug === "las-vegas-grand-prix-2027-f1-2027"
+  return {
+    sprint: weekend.series.sprint === true ? dayBefore(weekend.end) : null,
+    race: nightRace ? null : weekend.end,
+    page: `https://www.formula1.com/en/racing/2027/${name}`
+  }
+}
+
+/** "Saturday, July 3". */
+export function formatSupportDay(iso: string): string {
+  return new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC"
+  })
+}
+
+/**
+ * "Sprint: Saturday, July 3. Grand Prix: Sunday, July 4." for a weekend whose
+ * days Formula 1 lists. Null when it lists none.
+ */
+export function f1SessionDaysLine(weekend: F1SupportWeekend): string | null {
+  const days = f1SessionDays(weekend)
+  if (!days) return null
+  const parts: string[] = []
+  if (days.sprint) parts.push(`Sprint: ${formatSupportDay(days.sprint)}.`)
+  if (days.race) parts.push(`Grand Prix: ${formatSupportDay(days.race)}.`)
+  return parts.length > 0 ? parts.join(" ") : null
+}
+
+/** Link text for each official page, by address. */
+export const SUPPORT_SOURCE_NAMES: Record<string, string> = {
+  "https://corp.formula1.com/formula-1-and-fia-announce-2026-sprint-calendar/":
+    "Formula 1 2026 Sprint calendar",
+  "https://corp.formula1.com/2027-calendar-announced-with-10-sprint-events/":
+    "Formula 1 2027 calendar announcement",
+  "https://www.fiaformula2.com/Calendar": "FIA Formula 2 calendar",
+  "https://www.fiaformula3.com/Calendar": "FIA Formula 3 calendar",
+  "https://www.fia.com/news/fia-formula-2-and-formula-3-championships-announce-2027-calendars":
+    "FIA Formula 2 and Formula 3 2027 calendars",
+  "https://www.f1academy.com/Racing-Series/Calendar":
+    "F1 Academy 2026 calendar",
+  "https://www.f1academy.com/Latest/20wcZgebNyW8DEsTvASDqz/f1-academy-reveals-2027-calendar":
+    "F1 Academy 2027 calendar",
+  "https://racing.porsche.com/mobil-1-supercup/results-season-2026":
+    "Porsche Motorsport Supercup 2026 results",
+  "https://racing.porsche.com/mobil-1-supercup/race-calendar-2026":
+    "Porsche Motorsport Supercup 2026 race calendar",
+  "https://racing.porsche.com/mobil-1-supercup/race-calendar":
+    "Porsche Motorsport Supercup 2027 race calendar",
+  "https://www.formula1.com/en/racing/2026": "Formula 1 2026 race calendar",
+  "https://www.formula1.com/en/racing/2027": "Formula 1 2027 race calendar"
+}
+
+/** The publisher's name for an official page, for use as link text. */
+export function supportSourceName(url: string): string {
+  return (
+    SUPPORT_SOURCE_NAMES[url] ?? new URL(url).hostname.replace(/^www\./, "")
   )
 }

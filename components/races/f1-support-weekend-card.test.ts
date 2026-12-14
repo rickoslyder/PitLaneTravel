@@ -154,12 +154,41 @@ describe("F1SupportWeekendCard", () => {
     const upcoming = html(british2027, NOW)
     expect(upcoming).toContain('href="/f1-support-races"')
     expect(upcoming).toContain("Checked December 14, 2026")
-    expect(upcoming).toContain("Which day each series runs is not listed yet.")
+    expect(upcoming).not.toContain("is not listed yet")
+    expect(upcoming).toContain(
+      "Sprint: Saturday, July 3. Grand Prix: Sunday, July 4."
+    )
+    expect(upcoming).toContain(
+      'href="https://www.formula1.com/en/racing/2027/great-britain"'
+    )
+    expect(upcoming).toContain(
+      "list the weekend, July 2–4, 2027, and not the day, on their official calendars as of December 14, 2026"
+    )
+    expect(upcoming).toContain(
+      'href="https://www.fia.com/news/fia-formula-2-and-formula-3-championships-announce-2027-calendars"'
+    )
     const past = html(
       { slug: "monaco-grand-prix-2026-f1-2026", date: "2026-06-07T13:00:00Z" },
       NOW
     )
     expect(past).toContain('href="/f1-support-races/2026"')
+    expect(past).not.toContain("not listed yet")
+    expect(past).not.toContain("data-f1-support-days")
+  })
+
+  it("points Las Vegas to the Formula 1 timetable without naming a day", () => {
+    const markup = html(
+      {
+        slug: "las-vegas-grand-prix-2027-f1-2027",
+        date: "2027-11-20T06:00:00Z"
+      },
+      NOW
+    )
+    expect(markup).toContain("Formula 1 timetable.")
+    expect(markup).toContain(
+      'href="https://www.formula1.com/en/racing/2027/las-vegas"'
+    )
+    expect(markup).not.toContain("Grand Prix: ")
   })
 
   it("renders a card for every scheduled weekend without placeholder wording", () => {

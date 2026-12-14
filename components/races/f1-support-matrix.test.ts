@@ -22,7 +22,7 @@ function render(season: 2026 | 2027): string {
 }
 
 function rows(markup: string): string[] {
-  return markup.match(/<tr class="border-border border-t align-top">/g) ?? []
+  return markup.match(/<tr class="align-top">/g) ?? []
 }
 
 describe("F1 support races matrix", () => {
@@ -47,9 +47,14 @@ describe("F1 support races matrix", () => {
   })
 
   it("explains Yes in plain words, in the right tense", () => {
-    expect(render(2027)).toContain(
-      "Yes means the series has a round at that circuit that weekend, on its official calendar. Which day each series runs is not listed yet."
+    const upcoming = render(2027)
+    expect(upcoming).toContain(
+      "Yes means the series has a round at that circuit that weekend, on its official calendar."
     )
+    expect(upcoming).toContain(
+      "list the weekend and not the day on their official calendars, as of December 14, 2026"
+    )
+    expect(upcoming).not.toContain("is not listed yet")
     const past = render(2026)
     expect(past).toContain(
       "Yes means the series raced at that circuit that weekend, on its official calendar."
@@ -81,6 +86,59 @@ describe("F1 support races matrix", () => {
     expect(foot).toContain(">14<")
     expect(foot).toContain(">7<")
     expect(foot).toContain(">8<")
+  })
+
+  it("shows the Sprint and Grand Prix days under each 2027 race", () => {
+    const markup = render(2027)
+    expect(markup).toContain(
+      "Sprint: Saturday, July 3. Grand Prix: Sunday, July 4."
+    )
+    expect(markup).toContain("Grand Prix: Sunday, May 2.")
+    expect(markup.match(/data-session-days/g)).toHaveLength(23)
+    expect(render(2026)).not.toContain("data-session-days")
+  })
+
+  it("keeps the race column and the header row in view while scrolling", () => {
+    const markup = render(2027)
+    expect(markup).toContain("max-h-[75vh]")
+    const sticky = markup.match(
+      /data-sticky-column="" class="[^"]*sticky[^"]*"/g
+    )
+    // 24 race cells, the Race heading and the counts label.
+    expect(sticky).toHaveLength(26)
+    expect(markup.match(/<th scope="col"[^>]*sticky[^>]*top-0/g)).toHaveLength(
+      7
+    )
+    // Every column stays in the table.
+    expect(markup.match(/<th scope="col"/g)).toHaveLength(7)
+  })
+
+  it("makes each race link at least 44px tall", () => {
+    const markup = render(2027)
+    const links = markup.match(/<a [^>]*href="\/races\/[^"]+"[^>]*>/g) ?? []
+    expect(links).toHaveLength(24)
+    for (const link of links) {
+      expect(link).toContain("min-h-11")
+      expect(link).toContain("inline-flex")
+    }
+  })
+
+  it("merges the counts row's first cell into its label", () => {
+    const markup = render(2027)
+    const row = markup.slice(markup.indexOf("Weekends in 2027") - 300)
+    expect(row).toContain('colSpan="2"')
+    expect(markup).not.toContain('<td class="p-3"></td>')
+  })
+
+  it("uses publisher names as link text in the sources list", () => {
+    const markup = render(2027)
+    const list = markup.slice(markup.indexOf('id="sources-heading"'))
+    expect(list).toContain(
+      ">Porsche Motorsport Supercup 2027 race calendar</a>"
+    )
+    expect(list).toContain(">FIA Formula 2 and Formula 3 2027 calendars</a>")
+    expect(list).toContain("(same page as above)")
+    expect(list).not.toMatch(/>https?:\/\//)
   })
 
   it("links the official source for each series, and the extra Porsche page for 2026", () => {

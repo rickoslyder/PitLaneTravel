@@ -1,11 +1,14 @@
 import Link from "next/link"
 import { Check, Minus } from "lucide-react"
 import {
+  f1SessionDays,
+  f1SessionDaysLine,
   f1SupportMatrixPath,
   getF1SupportWeekend,
   SUPPORT_SERIES,
   SUPPORT_SERIES_CHECKED_LABEL,
   supportSeriesInfo,
+  supportWeekendDates,
   type F1SupportSeason,
   type F1SupportWeekend,
   type ScheduledSupportWeekend,
@@ -145,6 +148,69 @@ function MatrixLink({ season }: { season: F1SupportSeason }) {
   )
 }
 
+/**
+ * Which days the series run. Formula 1 lists its own days on its race page.
+ * The four support series list the weekend and not the day, so the card says
+ * that, with the date it was checked and a link to each official calendar.
+ */
+function SessionDays({ weekend }: { weekend: ScheduledSupportWeekend }) {
+  const days = f1SessionDays(weekend)
+  const line = f1SessionDaysLine(weekend)
+  const publishing = SUPPORT_ONLY.filter(
+    series => weekend.series[series.key] === true
+  )
+  if (!days && publishing.length === 0) return null
+  return (
+    <div
+      data-f1-support-days=""
+      className="bg-muted/40 mt-4 space-y-2 rounded-lg p-4 text-sm"
+    >
+      {days ? (
+        <p>
+          <span className="font-medium">
+            {line ? "Formula 1 days." : "Formula 1 timetable."}
+          </span>{" "}
+          {line ? `${line} ` : null}
+          <a
+            href={days.page}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4"
+          >
+            Full F1 timetable on formula1.com
+          </a>
+          .
+        </p>
+      ) : null}
+      {publishing.length > 0 ? (
+        <p className="text-muted-foreground">
+          {listWords(publishing.map(series => series.label))} list the weekend,{" "}
+          {supportWeekendDates(weekend)}, and not the day, on their official
+          calendars as of {SUPPORT_SERIES_CHECKED_LABEL}. See{" "}
+          {publishing.map((series, index) => (
+            <span key={series.key}>
+              {index === 0
+                ? ""
+                : index === publishing.length - 1
+                  ? " and "
+                  : ", "}
+              <a
+                href={weekend.sources[series.key]}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-4"
+              >
+                {series.publisher}
+              </a>
+            </span>
+          ))}
+          .
+        </p>
+      ) : null}
+    </div>
+  )
+}
+
 function UnknownCard() {
   return (
     <section
@@ -252,11 +318,11 @@ export function F1SupportWeekendCard({
         <p className="text-muted-foreground mt-4 text-sm">{weekend.note}</p>
       ) : null}
 
+      {finished ? null : <SessionDays weekend={weekend} />}
+
       <p className="text-muted-foreground mt-4 text-sm">
         Checked {SUPPORT_SERIES_CHECKED_LABEL} against each series&rsquo;
-        official calendar.{" "}
-        {finished ? null : "Which day each series runs is not listed yet. "}
-        <MatrixLink season={weekend.season} />.
+        official calendar. <MatrixLink season={weekend.season} />.
       </p>
     </section>
   )
