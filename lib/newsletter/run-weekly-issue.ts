@@ -38,20 +38,27 @@ import type {
 import { SITE_ORIGIN } from "@/lib/site-metadata"
 import {
   COUNTED_SENT_STATUSES,
+  DEFAULT_DAILY_SEND_CAP,
+  DEFAULT_MONTHLY_SEND_CAP,
+  DEFAULT_PLAN_WARNING_THRESHOLD,
   RESEND_BATCH_SIZE,
   buildBatchIdempotencyKey,
   buildSendIdempotencyKey,
   computeBatchLimit,
-  computeRemainingDailyCapacity,
+  computeRemainingSendCapacity,
   computeVariantHash,
+  evaluatePlanCapWarnings,
   isCountedSendSince,
+  resolveDailySendCap,
   selectSubscriberItemSlice,
   startOfUtcDay,
+  startOfUtcMonth,
   toWeeklyDigestItem,
   type CandidateSubscriber,
   type DigestRenderer,
   type NewsletterBatchClient,
   type NewsletterBatchEmailMessage,
+  type PlanCapWarning,
   type RenderedDigestOutput,
   type ResolvedSendItem,
   type SendableIssueKind
@@ -59,6 +66,7 @@ import {
 import { DEFAULT_BASE_URL } from "./gates/g2-live-page"
 import { collectIssueLinks } from "./gates/g3-links"
 import type { FooterContent } from "./gates/g6-footer"
+import { SOURCE_MAX_AGE_HOURS } from "./gates/g1-source-fresh"
 import type {
   GrandstandsLookup,
   RaceRow,
@@ -182,6 +190,9 @@ export interface RunWeeklyIssueOptions {
   claimPresent?: (sourceText: string, item: NewsletterItemInput) => boolean
   extractFact?: (html: string, item: NewsletterItemInput) => unknown
   issueId?: string
+  planDailyCap?: number
+  monthlySendCap?: number
+  planWarningThreshold?: number
   warn?: (event: string, metadata: Record<string, string>) => void
 }
 
@@ -198,6 +209,7 @@ export interface DryRunReport {
     distinctVariants: number
   }
   gateReport: GateResultRecord[]
+  planWarnings?: PlanCapWarning[]
 }
 
 export interface RunWeeklyIssueResult {
@@ -213,6 +225,7 @@ export interface RunWeeklyIssueResult {
   skippedRecipients?: number
   remainingQueued?: number
   resumeAfter?: Date | null
+  planWarnings?: PlanCapWarning[]
 }
 
 export interface ResumeDueCanaryIssuesResult {
@@ -730,6 +743,7 @@ const CONTENT_GATE_SET: ReadonlySet<string> = new Set([
   "g3_links",
   "g4_leak_scan",
   "g5_database_match",
+  "g6_footer",
   "g7_confidence"
 ])
 
@@ -738,16 +752,6 @@ function classifyGateFailure(failure: {
   detail: Record<string, unknown>
 }): "content" | "send" {
   if (CONTENT_GATE_SET.has(failure.gate)) return "content"
-  if (failure.gate === "g6_footer") {
-    const problems = failure.detail.problems
-    const isOnlyPostalPlaceholder =
-      Array.isArray(problems) &&
-      problems.length > 0 &&
-      problems.every(
-        problem => problem === "postal address is still the placeholder"
-      )
-    return isOnlyPostalPlaceholder ? "send" : "content"
-  }
   // g8_kill_switch and anything else is a send-gate concern.
   return "send"
 }
@@ -828,6 +832,15 @@ function isSendingAllowed(
   )
 }
 
+function resumeSourceMaxAgeHours(issue: SelectNlIssue, now: Date): number {
+  const anchor = issue.scheduledFor ?? issue.createdAt
+  const anchorTime =
+    anchor instanceof Date ? anchor.getTime() : new Date(anchor).getTime()
+  if (!Number.isFinite(anchorTime)) return SOURCE_MAX_AGE_HOURS
+  const heldHours = Math.max(0, (now.getTime() - anchorTime) / 3_600_000)
+  return SOURCE_MAX_AGE_HOURS + heldHours
+}
+
 async function runAllGates(
   ctx: ResolvedIssueContext,
   items: readonly SelectNlItem[],
@@ -840,6 +853,10 @@ async function runAllGates(
     claimPresent?: (sourceText: string, item: NewsletterItemInput) => boolean
     extractFact?: (html: string, item: NewsletterItemInput) => unknown
     sentToday: number
+    sentThisMonth: number
+    planDailyCap: number
+    monthlySendCap: number
+    sourceMaxAgeHours?: number
     env: Record<string, string | undefined>
     writeResult: (record: GateResultRecord) => void | Promise<void>
   }
@@ -887,6 +904,7 @@ async function runAllGates(
       getGrandstandsByCircuitSlug: deps.getGrandstandsByCircuitSlug,
       claimPresent: deps.claimPresent,
       extractFact: deps.extractFact,
+      sourceMaxAgeHours: deps.sourceMaxAgeHours,
       rendered: renderedEmail,
       settings: {
         sendingEnabled: ctx.settings.sendingEnabled,
@@ -899,6 +917,9 @@ async function runAllGates(
       env: deps.env,
       paused: false,
       sentToday: deps.sentToday,
+      sentThisMonth: deps.sentThisMonth,
+      planDailyCap: deps.planDailyCap,
+      monthlySendCap: deps.monthlySendCap,
       writeResult: deps.writeResult
     }
   )
@@ -934,6 +955,7 @@ interface DispatchSliceResult {
   skipped: number
   remainingQueued: number
   stoppedByKillSwitch: boolean
+  stoppedByCap: "none" | "daily" | "monthly" | "both"
 }
 
 async function dispatchSlice(
@@ -948,6 +970,8 @@ async function dispatchSlice(
     buildRecipientLinks: BuildRecipientLinks
     store: RunWeeklyIssueStore
     env: Record<string, string | undefined>
+    planDailyCap: number
+    monthlySendCap: number
   }
 ): Promise<DispatchSliceResult> {
   const resolved = items
@@ -1074,17 +1098,20 @@ async function dispatchSlice(
       sent: 0,
       skipped: skippedCount,
       remainingQueued: 0,
-      stoppedByKillSwitch: false
+      stoppedByKillSwitch: false,
+      stoppedByCap: "none"
     }
   }
 
   const renderedByVariant = new Map<string, RenderedDigestOutput>()
   const from = resolveSenderFrom(ctx.settings)
   const dayStart = startOfUtcDay(ctx.now)
+  const monthStart = startOfUtcMonth(ctx.now)
 
   let cursor = 0
   let sentCount = 0
   let stoppedByKillSwitch = false
+  let stoppedByCap: DispatchSliceResult["stoppedByCap"] = "none"
 
   while (cursor < queuedWork.length) {
     let freshSettings: SelectNlSetting | null = null
@@ -1098,19 +1125,23 @@ async function dispatchSlice(
       break
     }
 
-    const sentToday = await deps.store.countSentSince(dayStart)
-    const remainingDailyCapacity = computeRemainingDailyCapacity(
-      freshSettings.dailySendCap,
-      sentToday
-    )
-    if (remainingDailyCapacity <= 0) {
+    const [sentToday, sentThisMonth] = await Promise.all([
+      deps.store.countSentSince(dayStart),
+      deps.store.countSentSince(monthStart)
+    ])
+    const capacity = computeRemainingSendCapacity({
+      dailySendCap: freshSettings.dailySendCap,
+      sentToday,
+      sentThisMonth,
+      planDailyCap: deps.planDailyCap,
+      monthlySendCap: deps.monthlySendCap
+    })
+    if (capacity.remaining <= 0) {
+      stoppedByCap = capacity.limitingCap
       break
     }
 
-    const chunkLimit = computeBatchLimit(
-      remainingDailyCapacity,
-      RESEND_BATCH_SIZE
-    )
+    const chunkLimit = computeBatchLimit(capacity.remaining, RESEND_BATCH_SIZE)
     const chunk = queuedWork.slice(cursor, cursor + chunkLimit)
     cursor += chunk.length
 
@@ -1202,7 +1233,8 @@ async function dispatchSlice(
     sent: sentCount,
     skipped: skippedCount,
     remainingQueued: Math.max(0, queuedWork.length - cursor),
-    stoppedByKillSwitch
+    stoppedByKillSwitch,
+    stoppedByCap
   }
 }
 
@@ -1212,6 +1244,8 @@ export async function resumeDueCanaryIssues(
   const now = options.now ?? (() => new Date())
   const env = options.env ?? process.env
   const store = options.store
+  const planDailyCap = options.planDailyCap ?? DEFAULT_DAILY_SEND_CAP
+  const monthlySendCap = options.monthlySendCap ?? DEFAULT_MONTHLY_SEND_CAP
 
   const settings = await store.readSettings()
   if (!settings) {
@@ -1231,13 +1265,18 @@ export async function resumeDueCanaryIssues(
       break
     }
     if (dueIssue.status === "sending" || dueIssue.status === "canary_sending") {
-      const sentToday = await store.countSentSince(startOfUtcDay(currentNow))
-      if (
-        computeRemainingDailyCapacity(
-          currentSettings.dailySendCap,
-          sentToday
-        ) <= 0
-      ) {
+      const [sentToday, sentThisMonth] = await Promise.all([
+        store.countSentSince(startOfUtcDay(currentNow)),
+        store.countSentSince(startOfUtcMonth(currentNow))
+      ])
+      const capacity = computeRemainingSendCapacity({
+        dailySendCap: currentSettings.dailySendCap,
+        sentToday,
+        sentThisMonth,
+        planDailyCap,
+        monthlySendCap
+      })
+      if (capacity.remaining <= 0) {
         continue
       }
     }
@@ -1314,6 +1353,58 @@ export async function runWeeklyIssue(
   const writeResult = (record: GateResultRecord) =>
     store.writeGateResult(record)
   const dayStart = startOfUtcDay(ctx.now)
+  const monthStart = startOfUtcMonth(ctx.now)
+  const planDailyCap = options.planDailyCap ?? DEFAULT_DAILY_SEND_CAP
+  const monthlySendCap = options.monthlySendCap ?? DEFAULT_MONTHLY_SEND_CAP
+  const planWarningThreshold =
+    options.planWarningThreshold ?? DEFAULT_PLAN_WARNING_THRESHOLD
+  const effectiveDailyCap = resolveDailySendCap(
+    settings.dailySendCap,
+    planDailyCap
+  )
+
+  const emitPlanWarnings = (
+    activeSubscribers: number,
+    projectedIssueSize: number
+  ): PlanCapWarning[] => {
+    const warnings = evaluatePlanCapWarnings({
+      activeSubscribers,
+      projectedIssueSize,
+      warningThreshold: planWarningThreshold,
+      dailyCap: effectiveDailyCap,
+      monthlyCap: monthlySendCap
+    })
+    for (const warning of warnings) {
+      warn("newsletter_plan_cap_warning", {
+        issueId,
+        issueKey: issue.issueKey,
+        code: warning.code,
+        threshold: String(warning.threshold),
+        dailyCap: String(warning.dailyCap),
+        monthlyCap: String(warning.monthlyCap),
+        activeSubscribers: String(activeSubscribers),
+        projectedIssueSize: String(projectedIssueSize),
+        reason: warning.message
+      })
+    }
+    return warnings
+  }
+
+  const countProjectedIssueRecipients = (
+    issueItems: readonly SelectNlItem[],
+    candidates: readonly CandidateSubscriber[]
+  ): number => {
+    const resolved = issueItems
+      .map(toWeeklyDigestItem)
+      .filter((item): item is ResolvedSendItem => item !== null)
+    let count = 0
+    for (const candidate of candidates) {
+      if (selectSubscriberItemSlice(resolved, candidate.topicKeys).length > 0) {
+        count += 1
+      }
+    }
+    return count
+  }
 
   // --- canary_wait resumption ---------------------------------------------
   if (issue.status === "canary_wait") {
@@ -1377,7 +1468,10 @@ export async function runWeeklyIssue(
     }
 
     const items = await store.listIssueItems(issueId)
-    const sentToday = await store.countSentSince(dayStart)
+    const [sentToday, sentThisMonth] = await Promise.all([
+      store.countSentSince(dayStart),
+      store.countSentSince(monthStart)
+    ])
     const gateResult = await runAllGates(ctx, items, {
       fetch: options.fetch,
       renderDigest,
@@ -1387,6 +1481,9 @@ export async function runWeeklyIssue(
       claimPresent: options.claimPresent,
       extractFact: options.extractFact,
       sentToday,
+      sentThisMonth,
+      planDailyCap,
+      monthlySendCap,
       env,
       writeResult
     })
@@ -1411,6 +1508,10 @@ export async function runWeeklyIssue(
     }
 
     const candidates = await store.listCandidateSubscribers("weekly")
+    const planWarnings = emitPlanWarnings(
+      candidates.length,
+      countProjectedIssueRecipients(items, candidates)
+    )
     const dispatched = await dispatchSlice(
       ctx,
       items,
@@ -1423,7 +1524,9 @@ export async function runWeeklyIssue(
         buildRecipientLinks:
           options.buildRecipientLinks ?? defaultBuildRecipientLinks(),
         store,
-        env
+        env,
+        planDailyCap,
+        monthlySendCap
       }
     )
 
@@ -1434,7 +1537,8 @@ export async function runWeeklyIssue(
         mainRecipients: dispatched.sent,
         skippedRecipients: dispatched.skipped,
         remainingQueued: dispatched.remainingQueued,
-        gateReport: gateResult.results
+        gateReport: gateResult.results,
+        planWarnings
       }
     }
 
@@ -1449,7 +1553,8 @@ export async function runWeeklyIssue(
       mainRecipients: dispatched.sent,
       skippedRecipients: dispatched.skipped,
       remainingQueued: 0,
-      gateReport: gateResult.results
+      gateReport: gateResult.results,
+      planWarnings
     }
   }
 
@@ -1459,8 +1564,18 @@ export async function runWeeklyIssue(
       return { issueId, status: "waiting" }
     }
 
-    const sentToday = await store.countSentSince(dayStart)
-    if (computeRemainingDailyCapacity(settings.dailySendCap, sentToday) <= 0) {
+    const [sentToday, sentThisMonth] = await Promise.all([
+      store.countSentSince(dayStart),
+      store.countSentSince(monthStart)
+    ])
+    const capacity = computeRemainingSendCapacity({
+      dailySendCap: settings.dailySendCap,
+      sentToday,
+      sentThisMonth,
+      planDailyCap,
+      monthlySendCap
+    })
+    if (capacity.remaining <= 0) {
       return { issueId, status: "waiting" }
     }
 
@@ -1473,7 +1588,11 @@ export async function runWeeklyIssue(
       getGrandstandsByCircuitSlug: options.getGrandstandsByCircuitSlug,
       claimPresent: options.claimPresent,
       extractFact: options.extractFact,
+      sourceMaxAgeHours: resumeSourceMaxAgeHours(issue, ctx.now),
       sentToday,
+      sentThisMonth,
+      planDailyCap,
+      monthlySendCap,
       env,
       writeResult
     })
@@ -1498,6 +1617,10 @@ export async function runWeeklyIssue(
 
     const sends = await store.listSendsForIssue(issueId)
     const candidates = await store.listCandidateSubscribers("weekly")
+    const planWarnings = emitPlanWarnings(
+      candidates.length,
+      countProjectedIssueRecipients(items, candidates)
+    )
 
     if (issue.status === "canary_sending") {
       const canarySize = computeCanarySliceSize(candidates.length, {
@@ -1521,7 +1644,9 @@ export async function runWeeklyIssue(
           buildRecipientLinks:
             options.buildRecipientLinks ?? defaultBuildRecipientLinks(),
           store,
-          env
+          env,
+          planDailyCap,
+          monthlySendCap
         }
       )
       if (dispatched.remainingQueued > 0) {
@@ -1531,7 +1656,8 @@ export async function runWeeklyIssue(
           canaryRecipients: dispatched.sent,
           skippedRecipients: dispatched.skipped,
           remainingQueued: dispatched.remainingQueued,
-          gateReport: gateResult.results
+          gateReport: gateResult.results,
+          planWarnings
         }
       }
       const resumeAfter = new Date(
@@ -1548,7 +1674,8 @@ export async function runWeeklyIssue(
         skippedRecipients: dispatched.skipped,
         remainingQueued: 0,
         resumeAfter,
-        gateReport: gateResult.results
+        gateReport: gateResult.results,
+        planWarnings
       }
     }
 
@@ -1564,7 +1691,9 @@ export async function runWeeklyIssue(
         buildRecipientLinks:
           options.buildRecipientLinks ?? defaultBuildRecipientLinks(),
         store,
-        env
+        env,
+        planDailyCap,
+        monthlySendCap
       }
     )
 
@@ -1575,7 +1704,8 @@ export async function runWeeklyIssue(
         mainRecipients: dispatched.sent,
         skippedRecipients: dispatched.skipped,
         remainingQueued: dispatched.remainingQueued,
-        gateReport: gateResult.results
+        gateReport: gateResult.results,
+        planWarnings
       }
     }
 
@@ -1590,7 +1720,8 @@ export async function runWeeklyIssue(
       mainRecipients: dispatched.sent,
       skippedRecipients: dispatched.skipped,
       remainingQueued: 0,
-      gateReport: gateResult.results
+      gateReport: gateResult.results,
+      planWarnings
     }
   }
 
@@ -1608,7 +1739,10 @@ export async function runWeeklyIssue(
     items = verified
   }
 
-  const sentToday = await store.countSentSince(dayStart)
+  const [sentToday, sentThisMonth] = await Promise.all([
+    store.countSentSince(dayStart),
+    store.countSentSince(monthStart)
+  ])
   const gateResult = await runAllGates(ctx, items, {
     fetch: options.fetch,
     renderDigest,
@@ -1618,6 +1752,9 @@ export async function runWeeklyIssue(
     claimPresent: options.claimPresent,
     extractFact: options.extractFact,
     sentToday,
+    sentThisMonth,
+    planDailyCap,
+    monthlySendCap,
     env,
     writeResult
   })
@@ -1642,9 +1779,11 @@ export async function runWeeklyIssue(
       .map(toWeeklyDigestItem)
       .filter((item): item is ResolvedSendItem => item !== null)
     const distinctVariants = new Set<string>()
+    let projectedRecipients = 0
     for (const candidate of candidates) {
       const matched = selectSubscriberItemSlice(resolved, candidate.topicKeys)
       if (matched.length === 0) continue
+      projectedRecipients += 1
       distinctVariants.add(
         computeVariantHash({
           issueId,
@@ -1654,6 +1793,8 @@ export async function runWeeklyIssue(
         })
       )
     }
+
+    const planWarnings = emitPlanWarnings(eligible, projectedRecipients)
 
     const report: DryRunReport = {
       renderedAt: ctx.now.toISOString(),
@@ -1671,7 +1812,8 @@ export async function runWeeklyIssue(
         }),
         distinctVariants: distinctVariants.size
       },
-      gateReport: gateResult.results
+      gateReport: gateResult.results,
+      ...(planWarnings.length > 0 ? { planWarnings } : {})
     }
 
     const remaining = settings.dryRunIssuesRemaining - 1
@@ -1687,7 +1829,8 @@ export async function runWeeklyIssue(
       dryRunReport: report,
       dryRunsRemaining: remaining,
       gateReport: gateResult.results,
-      eligibleSubscribers: eligible
+      eligibleSubscribers: eligible,
+      planWarnings
     }
   }
 
@@ -1705,6 +1848,10 @@ export async function runWeeklyIssue(
 
   const candidates = await store.listCandidateSubscribers("weekly")
   const eligible = candidates.length
+  const planWarnings = emitPlanWarnings(
+    eligible,
+    countProjectedIssueRecipients(items, candidates)
+  )
 
   const canarySize = computeCanarySliceSize(eligible, {
     canaryPercent: settings.canaryPercent,
@@ -1715,7 +1862,7 @@ export async function runWeeklyIssue(
   const transport = options.transport
   if (!transport) {
     warn("newsletter_transport_missing", { issueId })
-    return { issueId, status: "waiting", resumeAfter: ctx.now }
+    return { issueId, status: "waiting", resumeAfter: ctx.now, planWarnings }
   }
   const buildRecipientLinks =
     options.buildRecipientLinks ?? defaultBuildRecipientLinks()
@@ -1734,7 +1881,9 @@ export async function runWeeklyIssue(
         transport,
         buildRecipientLinks,
         store,
-        env
+        env,
+        planDailyCap,
+        monthlySendCap
       }
     )
     if (dispatched.remainingQueued > 0) {
@@ -1746,7 +1895,8 @@ export async function runWeeklyIssue(
         skippedRecipients: dispatched.skipped,
         remainingQueued: dispatched.remainingQueued,
         eligibleSubscribers: eligible,
-        gateReport: gateResult.results
+        gateReport: gateResult.results,
+        planWarnings
       }
     }
     await store.updateIssue(issueId, { status: "sent", sentAt: ctx.now })
@@ -1761,7 +1911,8 @@ export async function runWeeklyIssue(
       skippedRecipients: dispatched.skipped,
       remainingQueued: 0,
       eligibleSubscribers: eligible,
-      gateReport: gateResult.results
+      gateReport: gateResult.results,
+      planWarnings
     }
   }
 
@@ -1777,7 +1928,9 @@ export async function runWeeklyIssue(
       transport,
       buildRecipientLinks,
       store,
-      env
+      env,
+      planDailyCap,
+      monthlySendCap
     }
   )
 
@@ -1790,7 +1943,8 @@ export async function runWeeklyIssue(
       canaryRecipients: dispatchedCanary.sent,
       skippedRecipients: dispatchedCanary.skipped,
       remainingQueued: dispatchedCanary.remainingQueued,
-      gateReport: gateResult.results
+      gateReport: gateResult.results,
+      planWarnings
     }
   }
 
@@ -1810,6 +1964,7 @@ export async function runWeeklyIssue(
     skippedRecipients: dispatchedCanary.skipped,
     remainingQueued: 0,
     resumeAfter,
-    gateReport: gateResult.results
+    gateReport: gateResult.results,
+    planWarnings
   }
 }

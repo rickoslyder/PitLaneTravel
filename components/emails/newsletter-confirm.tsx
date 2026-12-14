@@ -1,3 +1,4 @@
+import * as React from "react"
 import {
   Body,
   Button,
@@ -13,6 +14,7 @@ import {
   render
 } from "@react-email/components"
 import { brand } from "@/config/brand"
+import { NEWSLETTER_POSTAL_ADDRESS } from "@/config/newsletter"
 import {
   ALL_TOPICS_LABEL,
   formatFrequencySummary
@@ -95,7 +97,7 @@ export function NewsletterConfirmEmail({
   confirmUrl,
   unsubscribeUrl,
   topicLabels,
-  postalAddress,
+  postalAddress = NEWSLETTER_POSTAL_ADDRESS,
   senderName = brand.name,
   senderAddress = "updates@notifications.pitlanetravel.com",
   frequencyInstant = false,
@@ -175,7 +177,12 @@ export function NewsletterConfirmEmail({
             </Text>
 
             <Text className="nl-muted" style={footerMetaStyle}>
-              {postalAddress}
+              {postalAddress.split("\n").map((line, index, lines) => (
+                <React.Fragment key={`${index}-${line}`}>
+                  {line}
+                  {index < lines.length - 1 ? <br /> : null}
+                </React.Fragment>
+              ))}
             </Text>
 
             <Text className="nl-muted" style={footerLinksStyle}>
@@ -198,7 +205,7 @@ export function renderNewsletterConfirmText({
   confirmUrl,
   unsubscribeUrl,
   topicLabels,
-  postalAddress,
+  postalAddress = NEWSLETTER_POSTAL_ADDRESS,
   senderName = brand.name,
   senderAddress = "updates@notifications.pitlanetravel.com",
   frequencyInstant = false,

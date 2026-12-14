@@ -1,4 +1,10 @@
-import { describe, expect, it } from "vitest"
+import { describe, expect, it, vi } from "vitest"
+import {
+  NEWSLETTER_PLAN_WARNING_THRESHOLD,
+  NEWSLETTER_POSTAL_ADDRESS,
+  NEWSLETTER_RESEND_DAILY_CAP,
+  NEWSLETTER_RESEND_MONTHLY_CAP
+} from "@/config/newsletter"
 import type {
   SelectNlItem,
   SelectNlSetting,
@@ -22,8 +28,7 @@ import {
 } from "./run-weekly-issue"
 
 const BASE_NOW = new Date("2027-03-11T15:00:00.000Z")
-const REAL_POSTAL_ADDRESS =
-  "PitLane Travel Ltd, 123 Trackside Road, London, EC1A 1BB, United Kingdom"
+const REAL_POSTAL_ADDRESS = NEWSLETTER_POSTAL_ADDRESS
 
 function buildSettings(
   overrides: Partial<SelectNlSetting> = {}
@@ -32,7 +37,7 @@ function buildSettings(
     id: 1,
     sendingEnabled: false,
     dryRunIssuesRemaining: 3,
-    dailySendCap: 10000,
+    dailySendCap: NEWSLETTER_RESEND_DAILY_CAP,
     canaryPercent: 5,
     canaryMin: 20,
     canaryMax: 200,
@@ -41,7 +46,7 @@ function buildSettings(
     complaintPausePct: "0.10",
     complaintStopPct: "0.30",
     maxAlertsPerSubscriberPerDay: 1,
-    postalAddress: "[POSTAL ADDRESS PENDING]",
+    postalAddress: NEWSLETTER_POSTAL_ADDRESS,
     senderName: "PitLane Travel",
     senderAddress: "updates@notifications.pitlanetravel.com",
     createdAt: BASE_NOW,
@@ -1206,6 +1211,7 @@ describe("review follow-ups: capped-send resumption, item retirement, and mid-ru
         transport,
         env: { NEWSLETTER_SENDING_ENABLED: "true" },
         issueId: canary.issueId!,
+        planDailyCap: 10000,
         now: () => dueTime
       })
     )
@@ -1217,5 +1223,214 @@ describe("review follow-ups: capped-send resumption, item retirement, and mid-ru
     expect(sentBatches).toEqual([20, 100])
     expect(state.issues.get(canary.issueId!)?.status).toBe("sending")
     expect(state.sends.filter(s => s.status === "queued")).toHaveLength(130)
+  })
+})
+
+describe("Resend free-plan caps (100/UTC day, 3,000/calendar month) and 80-subscriber warnings", () => {
+  it("never exceeds 100 sends per UTC day even if nl_settings.daily_send_cap is higher, and resumes remaining recipients next UTC day", async () => {
+    const settings = buildSettings({
+      dryRunIssuesRemaining: 0,
+      sendingEnabled: true,
+      dailySendCap: 10000
+    })
+    // 140 active subscribers: canary = 20, main = 120.
+    // Day 1 allows 100 total: 20 canary + 80 main; 40 remain queued for day 2.
+    const { store, state } = makeStore(settings, {
+      itemCount: 1,
+      subscriberCount: 140
+    })
+    const transport = createFakeTransport()
+    const warn = vi.fn()
+
+    const canary = await runWeeklyIssue(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => BASE_NOW,
+        sendDate: BASE_NOW,
+        warn
+      })
+    )
+    expect(canary.status).toBe("canary_wait")
+    expect(canary.canaryRecipients).toBe(20)
+    expect(canary.planWarnings?.map(w => w.code)).toEqual([
+      "subscriber_count_near_cap",
+      "projected_issue_size_near_cap"
+    ])
+    expect(warn).toHaveBeenCalledWith(
+      "newsletter_plan_cap_warning",
+      expect.objectContaining({
+        code: "subscriber_count_near_cap",
+        threshold: String(NEWSLETTER_PLAN_WARNING_THRESHOLD)
+      })
+    )
+    expect(warn).toHaveBeenCalledWith(
+      "newsletter_plan_cap_warning",
+      expect.objectContaining({
+        code: "projected_issue_size_near_cap",
+        threshold: String(NEWSLETTER_PLAN_WARNING_THRESHOLD)
+      })
+    )
+
+    const day1AfterCanary = new Date(BASE_NOW.getTime() + 61 * 60_000)
+    const day1Resume = await resumeDueCanaryIssues(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => day1AfterCanary
+      })
+    )
+    expect(day1Resume.resumed).toHaveLength(1)
+    expect(day1Resume.resumed[0].status).toBe("sending")
+    expect(day1Resume.resumed[0].mainRecipients).toBe(80)
+    expect(day1Resume.resumed[0].remainingQueued).toBe(40)
+    expect(state.sends.filter(s => s.status === "sent")).toHaveLength(
+      NEWSLETTER_RESEND_DAILY_CAP
+    )
+
+    // Still day 1: daily cap exhausted so resume does nothing.
+    const stillDay1 = await resumeDueCanaryIssues(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => new Date("2027-03-11T23:30:00.000Z")
+      })
+    )
+    expect(stillDay1.resumed).toEqual([])
+    expect(state.sends.filter(s => s.status === "sent")).toHaveLength(100)
+
+    // Day 2 UTC: resumes remaining 40 without needing manual sourceCheckedAt refresh.
+    const day2 = new Date("2027-03-12T17:15:00.000Z")
+    const day2Resume = await resumeDueCanaryIssues(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => day2
+      })
+    )
+    expect(day2Resume.resumed).toHaveLength(1)
+    expect(day2Resume.resumed[0].status).toBe("sent")
+    expect(day2Resume.resumed[0].mainRecipients).toBe(40)
+    expect(day2Resume.resumed[0].remainingQueued).toBe(0)
+    expect(state.sends.filter(s => s.status === "sent")).toHaveLength(140)
+  })
+
+  it("enforces the 3,000 calendar-month cap across prior issues and resumes on the next calendar month", async () => {
+    const settings = buildSettings({
+      dryRunIssuesRemaining: 0,
+      sendingEnabled: true,
+      dailySendCap: NEWSLETTER_RESEND_DAILY_CAP
+    })
+    const march31 = new Date("2027-03-31T15:00:00.000Z")
+    const { store, state } = makeStore(settings, {
+      itemCount: 1,
+      subscriberCount: 10
+    })
+    state.items.get("item-1")!.sourceCheckedAt = new Date(
+      march31.getTime() - 2 * 3_600_000
+    )
+
+    // Seed 2,996 prior sends earlier in March (different UTC days so daily cap is 0 used today).
+    for (let i = 0; i < NEWSLETTER_RESEND_MONTHLY_CAP - 4; i += 1) {
+      state.sends.push({
+        id: `march-prior-${i}`,
+        issueId: `prior-issue-${Math.floor(i / 100)}`,
+        subscriberId: `prior-sub-${i}`,
+        variantHash: "v-prior",
+        slice: "main",
+        resendEmailId: `email-prior-${i}`,
+        status: "sent",
+        sentAt: new Date("2027-03-10T12:00:00.000Z"),
+        createdAt: new Date("2027-03-10T12:00:00.000Z"),
+        updatedAt: new Date("2027-03-10T12:00:00.000Z")
+      })
+    }
+
+    const transport = createFakeTransport()
+    const marchRun = await runWeeklyIssue(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => march31,
+        sendDate: march31
+      })
+    )
+    expect(marchRun.status).toBe("sending")
+    expect(marchRun.mainRecipients).toBe(4)
+    expect(marchRun.remainingQueued).toBe(6)
+
+    // Still March 31: monthly cap is exhausted (3,000/3,000), so resume skips it.
+    const stillMarch = await resumeDueCanaryIssues(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => new Date("2027-03-31T20:00:00.000Z")
+      })
+    )
+    expect(stillMarch.resumed).toEqual([])
+
+    // April 1 UTC: calendar month resets and the remaining 6 queued recipients send.
+    const april1 = new Date("2027-04-01T17:15:00.000Z")
+    const aprilResume = await resumeDueCanaryIssues(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => april1
+      })
+    )
+    expect(aprilResume.resumed).toHaveLength(1)
+    expect(aprilResume.resumed[0].status).toBe("sent")
+    expect(aprilResume.resumed[0].mainRecipients).toBe(6)
+    expect(aprilResume.resumed[0].remainingQueued).toBe(0)
+  })
+
+  it("logs a warning when subscriber count reaches 80 and does not warn below 80", async () => {
+    const settings = buildSettings({ dryRunIssuesRemaining: 1 })
+    const belowWarn = vi.fn()
+    const below = makeStore(settings, {
+      itemCount: 1,
+      subscriberCount: NEWSLETTER_PLAN_WARNING_THRESHOLD - 1
+    })
+    const belowRes = await runWeeklyIssue(
+      passingOptions({
+        store: below.store,
+        now: () => BASE_NOW,
+        sendDate: BASE_NOW,
+        warn: belowWarn
+      })
+    )
+    expect(belowRes.planWarnings).toEqual([])
+    expect(belowWarn).not.toHaveBeenCalled()
+
+    const atWarn = vi.fn()
+    const at = makeStore(buildSettings({ dryRunIssuesRemaining: 1 }), {
+      itemCount: 1,
+      subscriberCount: NEWSLETTER_PLAN_WARNING_THRESHOLD
+    })
+    const atRes = await runWeeklyIssue(
+      passingOptions({
+        store: at.store,
+        now: () => BASE_NOW,
+        sendDate: BASE_NOW,
+        warn: atWarn
+      })
+    )
+    expect(atRes.planWarnings?.map(w => w.code)).toEqual([
+      "subscriber_count_near_cap"
+    ])
+    expect(atWarn).toHaveBeenCalledWith(
+      "newsletter_plan_cap_warning",
+      expect.objectContaining({
+        code: "subscriber_count_near_cap",
+        activeSubscribers: String(NEWSLETTER_PLAN_WARNING_THRESHOLD)
+      })
+    )
   })
 })

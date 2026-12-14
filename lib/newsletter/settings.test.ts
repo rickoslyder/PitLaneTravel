@@ -17,15 +17,19 @@ vi.mock("@/db/db", () => ({
 }))
 
 import {
+  NEWSLETTER_POSTAL_ADDRESS,
+  NEWSLETTER_RESEND_DAILY_CAP
+} from "@/config/newsletter"
+import {
   nlSettingsTable,
   type SelectNlSetting
 } from "@/db/schema/newsletter-schema"
 import {
-  POSTAL_ADDRESS_PLACEHOLDER,
+  DEFAULT_POSTAL_ADDRESS,
   evaluateSendingState,
   getSendingState,
+  isMissingPostalAddress,
   isNewsletterSignupEnabled,
-  isPlaceholderPostalAddress,
   isTransactionalAllowed,
   readNewsletterSettings
 } from "./settings"
@@ -38,7 +42,7 @@ function buildSettingsRow(
     id: 1,
     sendingEnabled: true,
     dryRunIssuesRemaining: 0,
-    dailySendCap: 10000,
+    dailySendCap: NEWSLETTER_RESEND_DAILY_CAP,
     canaryPercent: 5,
     canaryMin: 20,
     canaryMax: 200,
@@ -47,7 +51,7 @@ function buildSettingsRow(
     complaintPausePct: "0.10",
     complaintStopPct: "0.30",
     maxAlertsPerSubscriberPerDay: 1,
-    postalAddress: "123 High Street, London, EC1A 1BB, United Kingdom",
+    postalAddress: NEWSLETTER_POSTAL_ADDRESS,
     senderName: "PitLane Travel",
     senderAddress: "updates@notifications.pitlanetravel.com",
     createdAt: now,
@@ -116,14 +120,8 @@ describe("getSendingState (mocked @/db/db)", () => {
     }
   })
 
-  it("fails closed when postal_address is the placeholder or blank", async () => {
-    for (const postalAddress of [
-      POSTAL_ADDRESS_PLACEHOLDER,
-      " [postal address pending] ",
-      `PitLane Travel, ${POSTAL_ADDRESS_PLACEHOLDER}`,
-      "",
-      "   "
-    ]) {
+  it("fails closed when postal_address is empty or whitespace", async () => {
+    for (const postalAddress of ["", "   ", "\n\t"]) {
       dbMocks.selectLimit.mockResolvedValueOnce([
         buildSettingsRow({ postalAddress })
       ])
@@ -133,7 +131,7 @@ describe("getSendingState (mocked @/db/db)", () => {
       })
       expect(state).toEqual({
         enabled: false,
-        reasons: ["postal_address_placeholder"]
+        reasons: ["postal_address_missing"]
       })
     }
   })
@@ -170,11 +168,11 @@ describe("getSendingState (mocked @/db/db)", () => {
     })
   })
 
-  it("collects every active blocker on the default seeded row with env unset", async () => {
+  it("collects every active blocker when DB flag, env flag and postal address are missing", async () => {
     dbMocks.selectLimit.mockResolvedValueOnce([
       buildSettingsRow({
         sendingEnabled: false,
-        postalAddress: POSTAL_ADDRESS_PLACEHOLDER
+        postalAddress: ""
       })
     ])
 
@@ -184,7 +182,7 @@ describe("getSendingState (mocked @/db/db)", () => {
       reasons: [
         "db_sending_disabled",
         "env_sending_disabled",
-        "postal_address_placeholder"
+        "postal_address_missing"
       ]
     })
   })
@@ -242,15 +240,12 @@ describe("readNewsletterSettings and helpers", () => {
     await expect(readNewsletterSettings()).resolves.toBeNull()
   })
 
-  it("recognizes placeholder vs real postal addresses", () => {
-    expect(isPlaceholderPostalAddress(POSTAL_ADDRESS_PLACEHOLDER)).toBe(true)
-    expect(isPlaceholderPostalAddress(null)).toBe(true)
-    expect(isPlaceholderPostalAddress("")).toBe(true)
-    expect(
-      isPlaceholderPostalAddress(
-        "123 High Street, London, EC1A 1BB, United Kingdom"
-      )
-    ).toBe(false)
+  it("recognizes missing vs configured postal addresses", () => {
+    expect(DEFAULT_POSTAL_ADDRESS).toBe(NEWSLETTER_POSTAL_ADDRESS)
+    expect(isMissingPostalAddress(null)).toBe(true)
+    expect(isMissingPostalAddress("")).toBe(true)
+    expect(isMissingPostalAddress("   ")).toBe(true)
+    expect(isMissingPostalAddress(NEWSLETTER_POSTAL_ADDRESS)).toBe(false)
   })
 
   it("evaluates sending state purely without touching the DB", () => {
@@ -295,7 +290,7 @@ describe("isTransactionalAllowed separation from bulk kill switch", () => {
     dbMocks.selectLimit.mockResolvedValueOnce([
       buildSettingsRow({
         sendingEnabled: false,
-        postalAddress: POSTAL_ADDRESS_PLACEHOLDER
+        postalAddress: ""
       })
     ])
 

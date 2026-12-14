@@ -1,3 +1,9 @@
+import {
+  NEWSLETTER_PLAN_WARNING_THRESHOLD,
+  NEWSLETTER_POSTAL_ADDRESS,
+  NEWSLETTER_RESEND_DAILY_CAP,
+  NEWSLETTER_RESEND_MONTHLY_CAP
+} from "@/config/newsletter"
 import type {
   SelectNlGateResult,
   SelectNlIssue,
@@ -20,13 +26,15 @@ import {
 } from "@/lib/newsletter/topic-keys"
 
 export const DRY_RUN_TARGET_TOTAL = 3
-export const ADMIN_POSTAL_PLACEHOLDER = "[POSTAL ADDRESS PENDING]"
+export const ADMIN_DEFAULT_POSTAL_ADDRESS = NEWSLETTER_POSTAL_ADDRESS
+export const ADMIN_PLAN_DAILY_CAP = NEWSLETTER_RESEND_DAILY_CAP
+export const ADMIN_PLAN_MONTHLY_CAP = NEWSLETTER_RESEND_MONTHLY_CAP
+export const ADMIN_PLAN_WARNING_THRESHOLD = NEWSLETTER_PLAN_WARNING_THRESHOLD
 
 export type ControlCheckStatus =
   | "enabled"
   | "disabled"
   | "configured"
-  | "placeholder"
   | "incomplete"
   | "missing"
   | "error"
@@ -37,7 +45,7 @@ export interface AdminKillSwitchSummary {
   reasonMessages: string[]
   dbFlag: "enabled" | "disabled" | "missing" | "error"
   envFlag: "enabled" | "disabled"
-  postalAddressStatus: "configured" | "placeholder" | "missing" | "error"
+  postalAddressStatus: "configured" | "missing" | "error"
   postalAddressDisplay: string | null
   senderIdentityStatus: "configured" | "incomplete" | "missing" | "error"
   senderName: string | null
@@ -45,6 +53,9 @@ export interface AdminKillSwitchSummary {
   dryRunIssuesRemaining: number | null
   dryRunTargetTotal: number
   dailySendCap: number | null
+  effectiveDailyCap: number
+  monthlySendCap: number
+  planWarningThreshold: number
   canaryPercent: number | null
   canaryMin: number | null
   canaryMax: number | null
@@ -176,8 +187,30 @@ export interface AdminIssueSummary {
   updatedAt: string
 }
 
+export interface AdminPlanCapWarning {
+  code: "subscriber_count_near_cap" | "projected_issue_size_near_cap"
+  threshold: number
+  dailyCap: number
+  monthlyCap: number
+  activeSubscribers?: number
+  projectedIssueSize?: number
+  issueKey?: string | null
+  message: string
+}
+
+export interface AdminPlanCapSummary {
+  dailyCap: number
+  monthlyCap: number
+  warningThreshold: number
+  activeSubscribers: number
+  projectedIssueSize: number
+  projectedIssueKey: string | null
+  warnings: AdminPlanCapWarning[]
+}
+
 export interface AdminNewsletterOverview {
   killSwitch: AdminKillSwitchSummary
+  planCap: AdminPlanCapSummary
   issues: AdminIssueSummary[]
   subscribers: AdminSubscriberCounts
   loadError: string | null
@@ -193,6 +226,9 @@ export interface AdminNewsletterRawInput {
   gateResults: readonly SelectNlGateResult[]
   sendCounts: readonly AdminSendCountRow[]
   subscriberCounts: readonly AdminSubscriberCountRow[]
+  planDailyCap?: number
+  monthlySendCap?: number
+  planWarningThreshold?: number
   loadError?: string | null
 }
 
@@ -206,8 +242,7 @@ export const SENDING_BLOCK_REASON_MESSAGES: Record<SendingBlockReason, string> =
       "Database kill switch (nl_settings.sending_enabled) is off.",
     env_sending_disabled:
       'Environment flag (NEWSLETTER_SENDING_ENABLED) is not set to "true".',
-    postal_address_placeholder:
-      "Postal address is still the placeholder [POSTAL ADDRESS PENDING] (Gate 6).",
+    postal_address_missing: "Postal address is empty in nl_settings (Gate 6).",
     sender_name_missing: "Sender name is not configured in nl_settings.",
     sender_address_missing:
       "Sender email address is missing or invalid in nl_settings."
@@ -461,6 +496,14 @@ export function formatGateDetailLines(
         `Daily send volume: ${detail.sentToday.toLocaleString("en-US")} / ${detail.dailySendCap.toLocaleString("en-US")}`
       )
     }
+    if (
+      typeof detail.sentThisMonth === "number" &&
+      typeof detail.monthlySendCap === "number"
+    ) {
+      lines.push(
+        `Monthly send volume: ${detail.sentThisMonth.toLocaleString("en-US")} / ${detail.monthlySendCap.toLocaleString("en-US")}`
+      )
+    }
   }
 
   if (lines.length === 0 && Object.keys(detail).length > 0) {
@@ -577,7 +620,10 @@ function buildKillSwitchSummaryFromState(
   settings: SelectNlSetting | null,
   sendingState: SendingState,
   env: EnvRecord,
-  settingsReadError: boolean
+  settingsReadError: boolean,
+  planDailyCap: number,
+  monthlySendCap: number,
+  planWarningThreshold: number
 ): AdminKillSwitchSummary {
   const envEnabled = env.NEWSLETTER_SENDING_ENABLED === "true"
   const reasonSet = new Set<SendingBlockReason>(sendingState.reasons)
@@ -596,8 +642,8 @@ function buildKillSwitchSummaryFromState(
     senderIdentityStatus = "missing"
   } else {
     dbFlag = settings.sendingEnabled === true ? "enabled" : "disabled"
-    postalAddressStatus = reasonSet.has("postal_address_placeholder")
-      ? "placeholder"
+    postalAddressStatus = reasonSet.has("postal_address_missing")
+      ? "missing"
       : "configured"
     senderIdentityStatus =
       reasonSet.has("sender_name_missing") ||
@@ -605,6 +651,10 @@ function buildKillSwitchSummaryFromState(
         ? "incomplete"
         : "configured"
   }
+
+  const effectiveDailyCap = settings
+    ? Math.min(Math.max(0, Math.floor(settings.dailySendCap)), planDailyCap)
+    : planDailyCap
 
   return {
     sendingAllowed: sendingState.enabled,
@@ -622,6 +672,9 @@ function buildKillSwitchSummaryFromState(
     dryRunIssuesRemaining: settings ? settings.dryRunIssuesRemaining : null,
     dryRunTargetTotal: DRY_RUN_TARGET_TOTAL,
     dailySendCap: settings ? settings.dailySendCap : null,
+    effectiveDailyCap,
+    monthlySendCap,
+    planWarningThreshold,
     canaryPercent: settings ? settings.canaryPercent : null,
     canaryMin: settings ? settings.canaryMin : null,
     canaryMax: settings ? settings.canaryMax : null,
@@ -827,14 +880,94 @@ function collectHeldReasons(
   return reasons
 }
 
+export function projectedIssueRecipients(
+  issue: Pick<AdminIssueSummary, "sendCounts" | "dryRunReport">
+): number {
+  if (issue.sendCounts.total > 0) {
+    return Math.max(
+      0,
+      issue.sendCounts.total -
+        issue.sendCounts.skipped -
+        issue.sendCounts.suppressed
+    )
+  }
+  return issue.dryRunReport?.recipientSummary?.eligibleSubscribers ?? 0
+}
+
+function buildPlanCapSummary(
+  subscribers: AdminSubscriberCounts,
+  issues: readonly AdminIssueSummary[],
+  effectiveDailyCap: number,
+  monthlyCap: number,
+  warningThreshold: number
+): AdminPlanCapSummary {
+  const latestIssue = issues[0] ?? null
+  const latestIssueSize = latestIssue
+    ? projectedIssueRecipients(latestIssue)
+    : 0
+  const projectedIssueSize = Math.max(subscribers.active, latestIssueSize)
+  const projectedIssueKey =
+    latestIssue && latestIssueSize > 0 ? latestIssue.issueKey : null
+
+  const warnings: AdminPlanCapWarning[] = []
+  if (subscribers.active >= warningThreshold) {
+    warnings.push({
+      code: "subscriber_count_near_cap",
+      threshold: warningThreshold,
+      dailyCap: effectiveDailyCap,
+      monthlyCap,
+      activeSubscribers: subscribers.active,
+      message: `Active subscribers (${subscribers.active.toLocaleString("en-US")}) reached the ${warningThreshold.toLocaleString("en-US")}-subscriber warning threshold for the Resend free plan (${effectiveDailyCap.toLocaleString("en-US")}/UTC day, ${monthlyCap.toLocaleString("en-US")}/month).`
+    })
+  }
+  if (projectedIssueSize > warningThreshold) {
+    warnings.push({
+      code: "projected_issue_size_near_cap",
+      threshold: warningThreshold,
+      dailyCap: effectiveDailyCap,
+      monthlyCap,
+      projectedIssueSize,
+      issueKey: projectedIssueKey,
+      message: `Projected issue size (${projectedIssueSize.toLocaleString("en-US")} recipients${projectedIssueKey ? ` on ${projectedIssueKey}` : ""}) exceeds ${warningThreshold.toLocaleString("en-US")} on the Resend free plan (${effectiveDailyCap.toLocaleString("en-US")}/UTC day, ${monthlyCap.toLocaleString("en-US")}/month); excess recipients queue and resume the next UTC day.`
+    })
+  }
+
+  return {
+    dailyCap: effectiveDailyCap,
+    monthlyCap,
+    warningThreshold,
+    activeSubscribers: subscribers.active,
+    projectedIssueSize,
+    projectedIssueKey,
+    warnings
+  }
+}
+
 export function buildAdminNewsletterOverview(
   input: AdminNewsletterRawInput
 ): AdminNewsletterOverview {
+  const planDailyCap =
+    input.planDailyCap !== undefined && Number.isFinite(input.planDailyCap)
+      ? Math.max(0, Math.floor(input.planDailyCap))
+      : ADMIN_PLAN_DAILY_CAP
+  const monthlySendCap =
+    input.monthlySendCap !== undefined && Number.isFinite(input.monthlySendCap)
+      ? Math.max(0, Math.floor(input.monthlySendCap))
+      : ADMIN_PLAN_MONTHLY_CAP
+  const planWarningThreshold =
+    input.planWarningThreshold !== undefined &&
+    Number.isFinite(input.planWarningThreshold)
+      ? Math.max(0, Math.floor(input.planWarningThreshold))
+      : ADMIN_PLAN_WARNING_THRESHOLD
+
   const killSwitch = buildKillSwitchSummaryFromState(
     input.settings,
     input.sendingState,
     input.env,
-    input.settingsReadError === true
+    input.settingsReadError === true,
+    planDailyCap,
+    monthlySendCap,
+    planWarningThreshold
   )
 
   const itemsByIssue = new Map<string, AdminIssueItemRow[]>()
@@ -916,8 +1049,17 @@ export function buildAdminNewsletterOverview(
     }
   })
 
+  const planCap = buildPlanCapSummary(
+    subscribers,
+    issues,
+    killSwitch.effectiveDailyCap,
+    killSwitch.monthlySendCap,
+    killSwitch.planWarningThreshold
+  )
+
   return {
     killSwitch,
+    planCap,
     issues,
     subscribers,
     loadError: input.loadError ?? null

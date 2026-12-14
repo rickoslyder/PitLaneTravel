@@ -7,7 +7,7 @@ getSendingState(), which fails closed unless every condition holds:
   1. The single nl_settings row (id = 1) is readable from Postgres.
   2. nl_settings.sending_enabled is true.
   3. process.env.NEWSLETTER_SENDING_ENABLED is strictly "true".
-  4. nl_settings.postal_address is set and not "[POSTAL ADDRESS PENDING]".
+  4. nl_settings.postal_address is present (non-empty).
   5. nl_settings.sender_name and nl_settings.sender_address are present.
 
 Transactional mail (double opt-in confirmation emails requested directly by a
@@ -20,6 +20,7 @@ sending kill switch or postal-address gate is off.
 import "server-only"
 
 import { eq } from "drizzle-orm"
+import { NEWSLETTER_POSTAL_ADDRESS } from "@/config/newsletter"
 import { db } from "@/db/db"
 import {
   nlSettingsTable,
@@ -27,7 +28,7 @@ import {
 } from "@/db/schema/newsletter-schema"
 
 export const NEWSLETTER_SETTINGS_ROW_ID = 1
-export const POSTAL_ADDRESS_PLACEHOLDER = "[POSTAL ADDRESS PENDING]"
+export const DEFAULT_POSTAL_ADDRESS = NEWSLETTER_POSTAL_ADDRESS
 
 const SENDER_ADDRESS_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -36,7 +37,7 @@ export type SendingBlockReason =
   | "settings_row_missing"
   | "db_sending_disabled"
   | "env_sending_disabled"
-  | "postal_address_placeholder"
+  | "postal_address_missing"
   | "sender_name_missing"
   | "sender_address_missing"
 
@@ -67,13 +68,11 @@ export const drizzleSettingsStore: SettingsStore = {
   }
 }
 
-export function isPlaceholderPostalAddress(
+export function isMissingPostalAddress(
   address: string | null | undefined
 ): boolean {
   if (!address) return true
-  const trimmed = address.trim()
-  if (!trimmed) return true
-  return trimmed.toUpperCase().includes(POSTAL_ADDRESS_PLACEHOLDER)
+  return address.trim().length === 0
 }
 
 export function isValidSenderAddress(
@@ -146,8 +145,8 @@ export function evaluateSendingState(
     reasons.push("env_sending_disabled")
   }
 
-  if (isPlaceholderPostalAddress(settings.postalAddress)) {
-    reasons.push("postal_address_placeholder")
+  if (isMissingPostalAddress(settings.postalAddress)) {
+    reasons.push("postal_address_missing")
   }
 
   if (!settings.senderName || !settings.senderName.trim()) {

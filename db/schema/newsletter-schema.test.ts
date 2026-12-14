@@ -4,6 +4,10 @@ import { describe, expect, it } from "vitest"
 import { createTableRelationsHelpers, type Relation } from "drizzle-orm"
 import { getTableConfig } from "drizzle-orm/pg-core"
 import {
+  NEWSLETTER_POSTAL_ADDRESS_LINES,
+  NEWSLETTER_RESEND_DAILY_CAP
+} from "@/config/newsletter"
+import {
   nlConsentsRelations,
   nlConsentsTable,
   nlGateResultsRelations,
@@ -66,6 +70,13 @@ describe("newsletter migration (static)", () => {
   it("is additive (CREATE ... IF NOT EXISTS) and seeds the settings row idempotently", () => {
     expect(sql).toContain("CREATE TABLE IF NOT EXISTS")
     expect(sql).toContain('ON CONFLICT ("id") DO NOTHING')
+    expect(sql).not.toMatch(/POSTAL\s+ADDRESS\s+PENDING/i)
+    expect(sql).toContain(
+      `"daily_send_cap" integer NOT NULL DEFAULT ${NEWSLETTER_RESEND_DAILY_CAP}`
+    )
+    for (const line of NEWSLETTER_POSTAL_ADDRESS_LINES) {
+      expect(sql).toContain(line)
+    }
   })
 })
 

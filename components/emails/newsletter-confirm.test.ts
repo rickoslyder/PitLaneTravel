@@ -2,7 +2,10 @@ import { describe, expect, it, vi } from "vitest"
 
 vi.mock("server-only", () => ({}))
 
-import { POSTAL_ADDRESS_PLACEHOLDER } from "@/lib/newsletter/settings"
+import {
+  NEWSLETTER_POSTAL_ADDRESS,
+  NEWSLETTER_POSTAL_ADDRESS_LINES
+} from "@/config/newsletter"
 import { ALL_TOPICS_LABEL } from "@/lib/newsletter/topic-keys"
 import { buildConfirmUrl, buildUnsubscribeUrl } from "@/lib/newsletter/urls"
 import { leaksInText } from "@/lib/public-content-hygiene"
@@ -20,7 +23,7 @@ const CONFIRM_URL = buildConfirmUrl(SAMPLE_CONFIRM_TOKEN)
 const UNSUB_URL = buildUnsubscribeUrl(SAMPLE_UNSUB_TOKEN)
 
 describe("NewsletterConfirmEmail template", () => {
-  it("renders HTML and plain text with subject, plain-word topics, single confirm link, reason, sender and placeholder postal address", async () => {
+  it("renders HTML and plain text with subject, plain-word topics, single confirm link, reason, sender and configured postal address", async () => {
     const rendered = await renderNewsletterConfirmEmail({
       confirmUrl: CONFIRM_URL,
       unsubscribeUrl: UNSUB_URL,
@@ -29,7 +32,7 @@ describe("NewsletterConfirmEmail template", () => {
         "Circuit de Spa-Francorchamps",
         "Tickets on sale"
       ],
-      postalAddress: POSTAL_ADDRESS_PLACEHOLDER,
+      postalAddress: NEWSLETTER_POSTAL_ADDRESS,
       frequencyInstant: false,
       frequencyWeekly: true
     })
@@ -46,7 +49,9 @@ describe("NewsletterConfirmEmail template", () => {
     expect(rendered.html).toContain("Weekly digest (Thursdays)")
     expect(rendered.html).toContain("Confirm my subscription")
     expect(rendered.html).toContain(NEWSLETTER_CONFIRM_REASON)
-    expect(rendered.html).toContain(POSTAL_ADDRESS_PLACEHOLDER)
+    for (const line of NEWSLETTER_POSTAL_ADDRESS_LINES) {
+      expect(rendered.html).toContain(line)
+    }
     expect(rendered.html).toContain("updates@notifications.pitlanetravel.com")
     expect(rendered.html).toContain(`href="${UNSUB_URL}"`)
     expect(rendered.html).toContain(`href="${NEWSLETTER_PRIVACY_URL}"`)
@@ -68,7 +73,7 @@ describe("NewsletterConfirmEmail template", () => {
     expect(rendered.text).toContain(UNSUB_URL)
     expect(rendered.text).toContain(NEWSLETTER_PRIVACY_URL)
     expect(rendered.text).toContain(NEWSLETTER_CONFIRM_REASON)
-    expect(rendered.text).toContain(POSTAL_ADDRESS_PLACEHOLDER)
+    expect(rendered.text).toContain(NEWSLETTER_POSTAL_ADDRESS)
   })
 
   it("shows All series and circuits when no specific topics are chosen and supports instant alerts", async () => {
@@ -102,7 +107,7 @@ describe("NewsletterConfirmEmail template", () => {
       confirmUrl: CONFIRM_URL,
       unsubscribeUrl: UNSUB_URL,
       topicLabels: ["MotoGP"],
-      postalAddress: POSTAL_ADDRESS_PLACEHOLDER
+      postalAddress: NEWSLETTER_POSTAL_ADDRESS
     })
 
     expect(CONFIRM_URL).toBe(
@@ -121,7 +126,7 @@ describe("NewsletterConfirmEmail template", () => {
       confirmUrl: CONFIRM_URL,
       unsubscribeUrl: UNSUB_URL,
       topicLabels: ["IndyCar"],
-      postalAddress: POSTAL_ADDRESS_PLACEHOLDER
+      postalAddress: NEWSLETTER_POSTAL_ADDRESS
     })
 
     expect(rendered.html).toContain('name="color-scheme"')
@@ -133,7 +138,15 @@ describe("NewsletterConfirmEmail template", () => {
       expect(imgTag).toMatch(/\balt="[^"]+"/i)
     }
 
-    const combined = `${rendered.subject}\n${rendered.html}\n${rendered.text}`
+    const htmlWithoutPostalAddress = rendered.html.replace(
+      /Richard Bankole[\s\S]*?San Francisco, CA 94108/,
+      ""
+    )
+    const textWithoutPostalAddress = rendered.text.replace(
+      NEWSLETTER_POSTAL_ADDRESS,
+      ""
+    )
+    const combined = `${rendered.subject}\n${htmlWithoutPostalAddress}\n${textWithoutPostalAddress}`
     expect(combined.toLowerCase()).not.toContain("monthly")
     expect(combined).not.toContain("/updates")
     expect(combined).not.toContain("/newsletter/issues")
@@ -146,7 +159,7 @@ describe("NewsletterConfirmEmail template", () => {
       confirmUrl: CONFIRM_URL,
       unsubscribeUrl: UNSUB_URL,
       topicLabels: ["Formula E"],
-      postalAddress: POSTAL_ADDRESS_PLACEHOLDER
+      postalAddress: NEWSLETTER_POSTAL_ADDRESS
     })
 
     expect(
@@ -163,7 +176,7 @@ describe("NewsletterConfirmEmail template", () => {
       confirmUrl: CONFIRM_URL,
       unsubscribeUrl: UNSUB_URL,
       topicLabels: [`${"Gr"}${"awk"} test`],
-      postalAddress: POSTAL_ADDRESS_PLACEHOLDER
+      postalAddress: NEWSLETTER_POSTAL_ADDRESS
     })
     expect(
       leaksInText("components/emails/newsletter-confirm.tsx", syntheticLeak)

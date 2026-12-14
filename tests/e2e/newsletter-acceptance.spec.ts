@@ -108,10 +108,7 @@ async function assertNoindexAndNoCanonical(
   ).toHaveCount(0)
 }
 
-async function assertAccessibleMain(
-  page: Page,
-  label: string
-): Promise<void> {
+async function assertAccessibleMain(page: Page, label: string): Promise<void> {
   await expect(page.locator("main"), `${label} main count`).toHaveCount(1)
   await expect(
     page.locator("main#main-content"),
@@ -158,7 +155,14 @@ async function startEnabledNewsletterServer(): Promise<ChildProcess> {
   const stderrChunks: string[] = []
   const child = spawn(
     process.execPath,
-    [nextBin, "start", "--hostname", "localhost", "--port", String(ENABLED_SERVER_PORT)],
+    [
+      nextBin,
+      "start",
+      "--hostname",
+      "localhost",
+      "--port",
+      String(ENABLED_SERVER_PORT)
+    ],
     {
       cwd: process.cwd(),
       env: {
@@ -189,8 +193,7 @@ async function startEnabledNewsletterServer(): Promise<ChildProcess> {
       if (res.status === 200) {
         return child
       }
-    } catch {
-    }
+    } catch {}
     await new Promise(resolve => setTimeout(resolve, 250))
   }
 
@@ -306,7 +309,8 @@ test.describe("newsletter default flag-off posture, unsubscribe, admin and sitem
     await assertAccessibleMain(page, "/admin/newsletter")
     await assertCleanPublicHtml(await page.content(), "/admin/newsletter")
     await expect(page.locator("main")).toContainText("Sending allowed: No")
-    await expect(page.locator("main")).toContainText("[POSTAL ADDRESS PENDING]")
+    await expect(page.locator("main")).toContainText("447 Sutter St")
+    await expect(page.locator("main")).toContainText("San Francisco, CA 94108")
   })
 })
 
@@ -381,9 +385,7 @@ test.describe("newsletter signup-enabled pages, round trips and axe checks", () 
       await expect(page).toHaveTitle(
         "PitLane Travel newsletter: race updates by series and circuit | PitLane Travel"
       )
-      await expect(
-        page.locator('meta[name="description"]')
-      ).toHaveAttribute(
+      await expect(page.locator('meta[name="description"]')).toHaveAttribute(
         "content",
         /instant alerts or a weekly roundup/
       )
@@ -405,9 +407,7 @@ test.describe("newsletter signup-enabled pages, round trips and axe checks", () 
     page
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 })
-    const res = await page.goto(
-      `${ENABLED_ORIGIN}/n/confirm/${confirmCode}`
-    )
+    const res = await page.goto(`${ENABLED_ORIGIN}/n/confirm/${confirmCode}`)
     expect(res?.status()).toBe(200)
     await assertNoindexAndNoCanonical(page, "/n/confirm ready")
     await assertAccessibleMain(page, "/n/confirm ready")
@@ -503,11 +503,13 @@ test.describe("newsletter signup-enabled pages, round trips and axe checks", () 
       expect(mainText).not.toContain(prefsCode)
       expect(mainText).not.toMatch(/monthly/i)
       const domTargets = await page.evaluate(() => [
-        ...Array.from(document.querySelectorAll("a[href]"), el =>
-          el.getAttribute("href") ?? ""
+        ...Array.from(
+          document.querySelectorAll("a[href]"),
+          el => el.getAttribute("href") ?? ""
         ),
-        ...Array.from(document.querySelectorAll("form[action]"), el =>
-          el.getAttribute("action") ?? ""
+        ...Array.from(
+          document.querySelectorAll("form[action]"),
+          el => el.getAttribute("action") ?? ""
         )
       ])
       for (const target of domTargets) {
@@ -520,8 +522,12 @@ test.describe("newsletter signup-enabled pages, round trips and axe checks", () 
     await expect(page.locator("#nl-frequency-weekly")).toBeChecked()
     await page.locator('label[for="nl-frequency-instant"]').click()
     await expect(page.locator("#nl-frequency-instant")).toBeChecked()
-    await page.getByRole("button", { name: "Save preferences", exact: true }).click()
-    await expect(page.getByText("Preferences saved.", { exact: true })).toBeVisible()
+    await page
+      .getByRole("button", { name: "Save preferences", exact: true })
+      .click()
+    await expect(
+      page.getByText("Preferences saved.", { exact: true })
+    ).toBeVisible()
 
     const persisted = await onDisposableDatabase(async sql => {
       const [sub] = await sql<
@@ -581,11 +587,15 @@ test.describe("newsletter signup-enabled pages, round trips and axe checks", () 
     expect(okRes.headers.get("x-robots-tag")).toBe("noindex, nofollow")
 
     const afterOneClick = await onDisposableDatabase(async sql => {
-      const [sub] = await sql<{ status: string; unsubscribed_at: Date | null }[]>`
+      const [sub] = await sql<
+        { status: string; unsubscribed_at: Date | null }[]
+      >`
         SELECT status, unsubscribed_at FROM nl_subscribers
         WHERE id = ${oneClickSubId}::uuid
       `
-      const consents = await sql<{ event: string; source_url: string | null }[]>`
+      const consents = await sql<
+        { event: string; source_url: string | null }[]
+      >`
         SELECT event, source_url FROM nl_consents
         WHERE subscriber_id = ${oneClickSubId}::uuid AND event = 'unsubscribe'
       `

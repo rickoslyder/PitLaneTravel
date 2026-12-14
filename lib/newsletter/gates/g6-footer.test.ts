@@ -1,13 +1,10 @@
 import { describe, expect, it } from "vitest"
-import {
-  checkFooter,
-  GATE_FOOTER,
-  POSTAL_ADDRESS_PLACEHOLDER
-} from "./g6-footer"
+import { NEWSLETTER_POSTAL_ADDRESS } from "@/config/newsletter"
+import { checkFooter, GATE_FOOTER } from "./g6-footer"
 
 const COMPLETE = {
   senderName: "PitLane Travel",
-  postalAddress: "1 Example Street, London",
+  postalAddress: NEWSLETTER_POSTAL_ADDRESS,
   unsubscribeUrl: "https://www.pitlanetravel.com/n/unsubscribe/test",
   preferencesUrl: "https://www.pitlanetravel.com/n/preferences/test",
   reasonLine:
@@ -15,17 +12,21 @@ const COMPLETE = {
 }
 
 describe("g6 footer", () => {
-  it("passes a complete footer with a real postal address", () => {
-    expect(checkFooter(COMPLETE).passed).toBe(true)
+  it("passes a complete footer with the configured postal address", () => {
+    const result = checkFooter(COMPLETE)
+    expect(result.passed).toBe(true)
+    expect(result.detail.postalAddress).toBe(NEWSLETTER_POSTAL_ADDRESS)
   })
 
-  it("fails when the postal address is the placeholder", () => {
-    const result = checkFooter({
-      ...COMPLETE,
-      postalAddress: POSTAL_ADDRESS_PLACEHOLDER
-    })
-    expect(result.passed).toBe(false)
-    expect(result.holdReason).toMatch(/placeholder/)
+  it("fails when the postal address is empty or whitespace", () => {
+    for (const postalAddress of ["", "   ", "\n\t"]) {
+      const result = checkFooter({
+        ...COMPLETE,
+        postalAddress
+      })
+      expect(result.passed).toBe(false)
+      expect(result.holdReason).toMatch(/missing postal address/)
+    }
   })
 
   it("fails when any element is missing", () => {
@@ -42,8 +43,7 @@ describe("g6 footer", () => {
     expect(result.holdReason).toMatch(/sender identity/)
   })
 
-  it("exposes the placeholder constant and gate name", () => {
-    expect(POSTAL_ADDRESS_PLACEHOLDER).toBe("[POSTAL ADDRESS PENDING]")
+  it("exposes the gate name", () => {
     expect(GATE_FOOTER).toBe("g6_footer")
   })
 })

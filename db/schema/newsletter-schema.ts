@@ -31,6 +31,10 @@ import {
   uniqueIndex,
   uuid
 } from "drizzle-orm/pg-core"
+import {
+  NEWSLETTER_POSTAL_ADDRESS,
+  NEWSLETTER_RESEND_DAILY_CAP
+} from "@/config/newsletter"
 
 export const nlSubscriberStatusEnum = pgEnum("nl_subscriber_status", [
   "pending",
@@ -371,7 +375,9 @@ export const nlSettingsTable = pgTable(
     dryRunIssuesRemaining: integer("dry_run_issues_remaining")
       .default(3)
       .notNull(),
-    dailySendCap: integer("daily_send_cap").default(10000).notNull(),
+    dailySendCap: integer("daily_send_cap")
+      .default(NEWSLETTER_RESEND_DAILY_CAP)
+      .notNull(),
     canaryPercent: integer("canary_percent").default(5).notNull(),
     canaryMin: integer("canary_min").default(20).notNull(),
     canaryMax: integer("canary_max").default(200).notNull(),
@@ -395,7 +401,7 @@ export const nlSettingsTable = pgTable(
       .default(1)
       .notNull(),
     postalAddress: text("postal_address")
-      .default("[POSTAL ADDRESS PENDING]")
+      .default(NEWSLETTER_POSTAL_ADDRESS)
       .notNull(),
     senderName: text("sender_name").default("PitLane Travel").notNull(),
     senderAddress: text("sender_address")

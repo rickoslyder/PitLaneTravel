@@ -16,6 +16,11 @@ import type {
   WeeklyDigestEmailProps,
   WeeklyDigestItem
 } from "@/components/emails/newsletter-weekly-digest"
+import {
+  NEWSLETTER_PLAN_WARNING_THRESHOLD,
+  NEWSLETTER_RESEND_DAILY_CAP,
+  NEWSLETTER_RESEND_MONTHLY_CAP
+} from "@/config/newsletter"
 import type {
   SelectNlItem,
   SelectNlSend,
@@ -32,7 +37,9 @@ import {
 } from "./topic-keys"
 
 export const RESEND_BATCH_SIZE = 100
-export const DEFAULT_DAILY_SEND_CAP = 10000
+export const DEFAULT_DAILY_SEND_CAP = NEWSLETTER_RESEND_DAILY_CAP
+export const DEFAULT_MONTHLY_SEND_CAP = NEWSLETTER_RESEND_MONTHLY_CAP
+export const DEFAULT_PLAN_WARNING_THRESHOLD = NEWSLETTER_PLAN_WARNING_THRESHOLD
 
 export const COUNTED_SENT_STATUSES = [
   "sent",
@@ -145,34 +152,168 @@ export function startOfUtcDay(date: Date): Date {
   )
 }
 
+export function startOfUtcMonth(date: Date): Date {
+  return new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), 1))
+}
+
 export function resolveDailySendCap(
-  dailySendCap: number | null | undefined
+  dailySendCap: number | null | undefined,
+  planDailyCap: number = DEFAULT_DAILY_SEND_CAP
 ): number {
+  const effectivePlanCap = Number.isFinite(planDailyCap)
+    ? Math.max(0, Math.floor(planDailyCap))
+    : DEFAULT_DAILY_SEND_CAP
   if (
     dailySendCap === null ||
     dailySendCap === undefined ||
     !Number.isFinite(dailySendCap)
   ) {
-    return DEFAULT_DAILY_SEND_CAP
+    return effectivePlanCap
   }
-  return Math.max(0, Math.floor(dailySendCap))
+  return Math.min(Math.max(0, Math.floor(dailySendCap)), effectivePlanCap)
+}
+
+export function resolveMonthlySendCap(
+  monthlySendCap: number | null | undefined = DEFAULT_MONTHLY_SEND_CAP
+): number {
+  if (
+    monthlySendCap === null ||
+    monthlySendCap === undefined ||
+    !Number.isFinite(monthlySendCap)
+  ) {
+    return DEFAULT_MONTHLY_SEND_CAP
+  }
+  return Math.max(0, Math.floor(monthlySendCap))
 }
 
 export function computeRemainingDailyCapacity(
   dailySendCap: number | null | undefined,
-  sentToday: number
+  sentToday: number,
+  planDailyCap: number = DEFAULT_DAILY_SEND_CAP
 ): number {
-  const cap = resolveDailySendCap(dailySendCap)
+  const cap = resolveDailySendCap(dailySendCap, planDailyCap)
   const sent = Number.isFinite(sentToday) ? Math.max(0, sentToday) : 0
   return Math.max(0, cap - sent)
 }
 
+export function computeRemainingMonthlyCapacity(
+  sentThisMonth: number,
+  monthlySendCap: number | null | undefined = DEFAULT_MONTHLY_SEND_CAP
+): number {
+  const cap = resolveMonthlySendCap(monthlySendCap)
+  const sent = Number.isFinite(sentThisMonth) ? Math.max(0, sentThisMonth) : 0
+  return Math.max(0, cap - sent)
+}
+
+export interface RemainingSendCapacity {
+  dailyCap: number
+  monthlyCap: number
+  remainingDaily: number
+  remainingMonthly: number
+  remaining: number
+  limitingCap: "none" | "daily" | "monthly" | "both"
+}
+
+export function computeRemainingSendCapacity(input: {
+  dailySendCap: number | null | undefined
+  sentToday: number
+  sentThisMonth: number
+  planDailyCap?: number
+  monthlySendCap?: number | null
+}): RemainingSendCapacity {
+  const dailyCap = resolveDailySendCap(input.dailySendCap, input.planDailyCap)
+  const monthlyCap = resolveMonthlySendCap(input.monthlySendCap)
+  const remainingDaily = computeRemainingDailyCapacity(
+    input.dailySendCap,
+    input.sentToday,
+    input.planDailyCap
+  )
+  const remainingMonthly = computeRemainingMonthlyCapacity(
+    input.sentThisMonth,
+    monthlyCap
+  )
+  const remaining = Math.min(remainingDaily, remainingMonthly)
+  let limitingCap: RemainingSendCapacity["limitingCap"] = "none"
+  if (remainingDaily <= 0 && remainingMonthly <= 0) {
+    limitingCap = "both"
+  } else if (remainingMonthly <= 0) {
+    limitingCap = "monthly"
+  } else if (remainingDaily <= 0) {
+    limitingCap = "daily"
+  }
+  return {
+    dailyCap,
+    monthlyCap,
+    remainingDaily,
+    remainingMonthly,
+    remaining,
+    limitingCap
+  }
+}
+
+export interface PlanCapWarning {
+  code: "subscriber_count_near_cap" | "projected_issue_size_near_cap"
+  threshold: number
+  dailyCap: number
+  monthlyCap: number
+  activeSubscribers?: number
+  projectedIssueSize?: number
+  message: string
+}
+
+export function evaluatePlanCapWarnings(input: {
+  activeSubscribers?: number | null
+  projectedIssueSize?: number | null
+  warningThreshold?: number
+  dailyCap?: number
+  monthlyCap?: number
+}): PlanCapWarning[] {
+  const threshold = Number.isFinite(input.warningThreshold)
+    ? Math.max(0, Math.floor(input.warningThreshold!))
+    : DEFAULT_PLAN_WARNING_THRESHOLD
+  const dailyCap = resolveDailySendCap(input.dailyCap)
+  const monthlyCap = resolveMonthlySendCap(input.monthlyCap)
+  const warnings: PlanCapWarning[] = []
+
+  if (
+    typeof input.activeSubscribers === "number" &&
+    Number.isFinite(input.activeSubscribers) &&
+    input.activeSubscribers >= threshold
+  ) {
+    warnings.push({
+      code: "subscriber_count_near_cap",
+      threshold,
+      dailyCap,
+      monthlyCap,
+      activeSubscribers: input.activeSubscribers,
+      message: `Active subscribers (${input.activeSubscribers.toLocaleString("en-US")}) reached the ${threshold.toLocaleString("en-US")}-recipient warning threshold for the Resend free plan (${dailyCap.toLocaleString("en-US")}/UTC day, ${monthlyCap.toLocaleString("en-US")}/month).`
+    })
+  }
+
+  if (
+    typeof input.projectedIssueSize === "number" &&
+    Number.isFinite(input.projectedIssueSize) &&
+    input.projectedIssueSize > threshold
+  ) {
+    warnings.push({
+      code: "projected_issue_size_near_cap",
+      threshold,
+      dailyCap,
+      monthlyCap,
+      projectedIssueSize: input.projectedIssueSize,
+      message: `Projected issue size (${input.projectedIssueSize.toLocaleString("en-US")} recipients) exceeds ${threshold.toLocaleString("en-US")} on the Resend free plan (${dailyCap.toLocaleString("en-US")}/UTC day, ${monthlyCap.toLocaleString("en-US")}/month); excess recipients will queue and resume on the next UTC day.`
+    })
+  }
+
+  return warnings
+}
+
 export function computeBatchLimit(
-  remainingDailyCapacity: number,
+  remainingCapacity: number,
   batchSize: number = RESEND_BATCH_SIZE
 ): number {
-  const remaining = Number.isFinite(remainingDailyCapacity)
-    ? Math.max(0, remainingDailyCapacity)
+  const remaining = Number.isFinite(remainingCapacity)
+    ? Math.max(0, remainingCapacity)
     : 0
   return Math.min(batchSize, remaining)
 }

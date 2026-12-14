@@ -15,6 +15,7 @@ import {
   render
 } from "@react-email/components"
 import { brand } from "@/config/brand"
+import { NEWSLETTER_POSTAL_ADDRESS } from "@/config/newsletter"
 import { formatCalendarDay } from "@/lib/format-date"
 import { buildEmailLink } from "@/lib/newsletter/email-links"
 import {
@@ -28,7 +29,7 @@ import {
 } from "@/lib/newsletter/topic-keys"
 import { SITE_ORIGIN } from "@/lib/site-metadata"
 
-export const DEFAULT_POSTAL_ADDRESS_PLACEHOLDER = "[POSTAL ADDRESS PENDING]"
+export const DEFAULT_POSTAL_ADDRESS = NEWSLETTER_POSTAL_ADDRESS
 export const DEFAULT_SENDER_NAME = brand.name
 export const DEFAULT_SENDER_ADDRESS = "updates@notifications.pitlanetravel.com"
 export const BRAND_MARK_URL = `${SITE_ORIGIN}/android-chrome-192x192.png`
@@ -1020,7 +1021,12 @@ export function NewsletterWeeklyDigestEmail(props: WeeklyDigestEmailProps) {
                 color: light.muted
               }}
             >
-              {model.postalAddress}
+              {model.postalAddress.split("\n").map((line, index, lines) => (
+                <React.Fragment key={`${index}-${line}`}>
+                  {line}
+                  {index < lines.length - 1 ? <br /> : null}
+                </React.Fragment>
+              ))}
             </Text>
           </Section>
         </Container>

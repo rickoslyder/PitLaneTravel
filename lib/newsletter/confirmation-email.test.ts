@@ -78,6 +78,11 @@ vi.mock("@/db/db", () => ({
 }))
 
 import { NEWSLETTER_CONFIRM_SUBJECT } from "@/components/emails/newsletter-confirm"
+import {
+  NEWSLETTER_POSTAL_ADDRESS,
+  NEWSLETTER_POSTAL_ADDRESS_LINES,
+  NEWSLETTER_RESEND_DAILY_CAP
+} from "@/config/newsletter"
 import { circuitsTable } from "@/db/schema/circuits-schema"
 import {
   nlPreferencesTable,
@@ -98,7 +103,6 @@ import {
   type ConfirmationEmailDataStore,
   type ConfirmationEmailSendPayload
 } from "./confirmation-email"
-import { POSTAL_ADDRESS_PLACEHOLDER } from "./settings"
 import {
   consumeToken,
   hashToken,
@@ -133,7 +137,7 @@ function buildSettings(
     id: 1,
     sendingEnabled: false,
     dryRunIssuesRemaining: 3,
-    dailySendCap: 10000,
+    dailySendCap: NEWSLETTER_RESEND_DAILY_CAP,
     canaryPercent: 5,
     canaryMin: 20,
     canaryMax: 200,
@@ -142,7 +146,7 @@ function buildSettings(
     complaintPausePct: "0.10",
     complaintStopPct: "0.30",
     maxAlertsPerSubscriberPerDay: 1,
-    postalAddress: POSTAL_ADDRESS_PLACEHOLDER,
+    postalAddress: NEWSLETTER_POSTAL_ADDRESS,
     senderName: "PitLane Travel",
     senderAddress: "updates@notifications.pitlanetravel.com",
     createdAt: BASE_TIME,
@@ -295,19 +299,19 @@ describe("createResendConfirmationEmailSender", () => {
     expect(dataStore.tokens).toHaveLength(0)
   })
 
-  it("sends transactional confirmation email even when bulk newsletter kill switch is off and postal address is the placeholder", async () => {
+  it("sends transactional confirmation email even when bulk newsletter kill switch is off and falls back to the configured postal address when settings are blank", async () => {
     const sent: ConfirmationEmailSendPayload[] = []
     const warn = vi.fn()
     const client: ConfirmationEmailClient = {
       async send(payload) {
         sent.push(payload)
-        return { data: { id: "email_confirm_1" }, error: null }
+        return { data: { id: "email-confirm-1" }, error: null }
       }
     }
     const dataStore = createMemoryDataStore({
       settings: buildSettings({
         sendingEnabled: false,
-        postalAddress: POSTAL_ADDRESS_PLACEHOLDER
+        postalAddress: ""
       })
     })
     const env: Record<string, string | undefined> = {
@@ -342,8 +346,10 @@ describe("createResendConfirmationEmailSender", () => {
     expect(payload.html).toContain("Formula 1")
     expect(payload.html).toContain("Circuit de Spa-Francorchamps")
     expect(payload.html).toContain("Tickets on sale")
-    expect(payload.html).toContain(POSTAL_ADDRESS_PLACEHOLDER)
-    expect(payload.text).toContain(POSTAL_ADDRESS_PLACEHOLDER)
+    for (const line of NEWSLETTER_POSTAL_ADDRESS_LINES) {
+      expect(payload.html).toContain(line)
+    }
+    expect(payload.text).toContain(NEWSLETTER_POSTAL_ADDRESS)
     expect(payload.html).not.toContain("utm_")
     expect(payload.text).not.toContain("utm_")
 
@@ -550,7 +556,9 @@ describe("default Resend and Drizzle integration (mocked)", () => {
       )
       expect(sentPayload.replyTo).toBe("desk@example.test")
       expect(sentPayload.html).toContain("Circuit de Spa-Francorchamps")
-      expect(sentPayload.html).toContain(POSTAL_ADDRESS_PLACEHOLDER)
+      for (const line of NEWSLETTER_POSTAL_ADDRESS_LINES) {
+        expect(sentPayload.html).toContain(line)
+      }
       expect(drizzleConfirmationEmailDataStore).toBeDefined()
     } finally {
       if (prevSignup === undefined) delete process.env.NEWSLETTER_SIGNUP_ENABLED

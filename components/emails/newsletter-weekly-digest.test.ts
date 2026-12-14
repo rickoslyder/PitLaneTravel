@@ -5,7 +5,7 @@ import {
   BRAND_MARK_ALT,
   BRAND_MARK_URL,
   CHANGE_TYPE_CHIP_STYLES,
-  DEFAULT_POSTAL_ADDRESS_PLACEHOLDER,
+  DEFAULT_POSTAL_ADDRESS,
   DIGEST_COLORS,
   NewsletterWeeklyDigestEmail,
   formatDigestDate,
@@ -13,6 +13,10 @@ import {
   renderWeeklyDigest,
   renderWeeklyDigestText
 } from "./newsletter-weekly-digest"
+import {
+  NEWSLETTER_POSTAL_ADDRESS,
+  NEWSLETTER_POSTAL_ADDRESS_LINES
+} from "@/config/newsletter"
 import { DEV_WEEKLY_DIGEST_FIXTURE } from "@/lib/newsletter/digest-fixture.dev"
 import { CHANGE_TYPE_SLUGS } from "@/lib/newsletter/topic-keys"
 import {
@@ -73,19 +77,23 @@ describe("NewsletterWeeklyDigestEmail", () => {
     )
 
     const normalizedReactPlainText = reactPlainText.replace(/\s+/g, " ")
+    expect(DEFAULT_POSTAL_ADDRESS).toBe(NEWSLETTER_POSTAL_ADDRESS)
     for (const output of [html, rendered.text, normalizedReactPlainText]) {
       expect(output).toContain("PitLane Travel")
       expect(output).toContain("updates@notifications.pitlanetravel.com")
       expect(output).toContain(DEV_WEEKLY_DIGEST_FIXTURE.reasonForReceiving)
-      expect(output).toContain(DEFAULT_POSTAL_ADDRESS_PLACEHOLDER)
+      for (const line of NEWSLETTER_POSTAL_ADDRESS_LINES) {
+        expect(output).toContain(line)
+      }
       expect(output).toContain("Update your preferences")
       expect(output).toContain("Unsubscribe")
       expect(output).toContain("Privacy policy")
     }
+    expect(rendered.text).toContain(NEWSLETTER_POSTAL_ADDRESS)
     expect(reactPlainText).not.toContain("not-realUnsubscribe")
   })
 
-  it("renders a real postal address verbatim when provided", async () => {
+  it("renders a custom postal address verbatim when provided", async () => {
     const address = "PitLane Travel Ltd, PO Box 1234, London, W1A 1AA, UK"
     const rendered = await renderWeeklyDigest({
       ...DEV_WEEKLY_DIGEST_FIXTURE,
@@ -93,8 +101,8 @@ describe("NewsletterWeeklyDigestEmail", () => {
     })
     expect(rendered.html).toContain(address)
     expect(rendered.text).toContain(address)
-    expect(rendered.html).not.toContain(DEFAULT_POSTAL_ADDRESS_PLACEHOLDER)
-    expect(rendered.text).not.toContain(DEFAULT_POSTAL_ADDRESS_PLACEHOLDER)
+    expect(rendered.html).not.toContain("447 Sutter St")
+    expect(rendered.text).not.toContain("447 Sutter St")
   })
 
   it("groups items by canonical series order and then by canonical change type", async () => {
@@ -321,7 +329,11 @@ describe("NewsletterWeeklyDigestEmail", () => {
     const dayFirstPattern =
       /\b\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{4}\b/i
     expect(dayFirstPattern.test(rendered.text)).toBe(false)
-    expect(rendered.text).not.toContain("Pit Lane Travel")
+    const textWithoutPostalAddress = rendered.text.replace(
+      NEWSLETTER_POSTAL_ADDRESS,
+      ""
+    )
+    expect(textWithoutPostalAddress).not.toContain("Pit Lane Travel")
     expect(rendered.text).toContain("18 km (11 miles)")
     expect(/\b\d+(?:\.\d+)?\s*mi\b/i.test(rendered.text)).toBe(false)
   })
@@ -395,6 +407,9 @@ describe("NewsletterWeeklyDigestEmail", () => {
     expect(emptyRendered.text).toContain(
       "No confirmed calendar, ticket or travel changes"
     )
-    expect(emptyRendered.html).toContain(DEFAULT_POSTAL_ADDRESS_PLACEHOLDER)
+    for (const line of NEWSLETTER_POSTAL_ADDRESS_LINES) {
+      expect(emptyRendered.html).toContain(line)
+    }
+    expect(emptyRendered.text).toContain(NEWSLETTER_POSTAL_ADDRESS)
   })
 })

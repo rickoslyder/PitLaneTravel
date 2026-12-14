@@ -24,7 +24,6 @@ import {
 import { Separator } from "@/components/ui/separator"
 import type { SelectNlIssue, SelectNlItem } from "@/db/schema/newsletter-schema"
 import {
-  ADMIN_POSTAL_PLACEHOLDER,
   ISSUE_KIND_LABELS,
   ISSUE_STATUS_LABELS,
   formatAdminDateTime,
@@ -156,8 +155,6 @@ function formatControlState(
       return { label: "Configured", ok: true }
     case "disabled":
       return { label: "Off", ok: false }
-    case "placeholder":
-      return { label: "Placeholder", ok: false }
     case "incomplete":
       return { label: "Incomplete", ok: false }
     case "missing":
@@ -175,7 +172,7 @@ export function NewsletterAdminView({
   overview,
   selectedIssueId
 }: NewsletterAdminViewProps) {
-  const { killSwitch, issues, subscribers, loadError } = overview
+  const { killSwitch, planCap, issues, subscribers, loadError } = overview
   const selectedIssue = selectAdminIssue(issues, selectedIssueId)
 
   const heldCount = issues.filter(
@@ -234,6 +231,30 @@ export function NewsletterAdminView({
           <div className="min-w-0">
             <div className="font-semibold">Partial data notice</div>
             <p className="mt-0.5 break-words">{loadError}</p>
+          </div>
+        </div>
+      ) : null}
+
+      {planCap.warnings.length > 0 ? (
+        <div
+          role="status"
+          className="flex items-start gap-3 rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"
+        >
+          <AlertTriangle
+            className="mt-0.5 size-4 shrink-0 text-amber-700"
+            aria-hidden="true"
+          />
+          <div className="min-w-0">
+            <div className="font-semibold">
+              Resend free-plan send cap warning
+            </div>
+            <ul className="mt-1 list-disc space-y-1 pl-5 text-amber-900">
+              {planCap.warnings.map(warning => (
+                <li key={warning.code} className="break-words">
+                  {warning.message}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       ) : null}
@@ -358,9 +379,7 @@ export function NewsletterAdminView({
               </div>
               <p className="text-muted-foreground mt-1 text-xs">
                 {subscribers.pending.toLocaleString("en-US")} pending · Cap{" "}
-                {killSwitch.dailySendCap === null
-                  ? "—"
-                  : `${killSwitch.dailySendCap.toLocaleString("en-US")}/day`}
+                {`${planCap.dailyCap.toLocaleString("en-US")}/day · ${planCap.monthlyCap.toLocaleString("en-US")}/month`}
               </p>
             </CardContent>
           </Card>
@@ -494,12 +513,12 @@ export function NewsletterAdminView({
                   }
                 />
               </div>
-              <div className="mt-2 break-words text-xs font-medium text-slate-800">
-                {killSwitch.postalAddressDisplay ?? ADMIN_POSTAL_PLACEHOLDER}
+              <div className="mt-2 whitespace-pre-line break-words text-xs font-medium text-slate-800">
+                {killSwitch.postalAddressDisplay ?? "Missing postal address"}
               </div>
               <p className="text-muted-foreground mt-1 text-xs">
                 {killSwitch.postalAddressStatus === "configured"
-                  ? "Real postal address set for Gate 6."
+                  ? "Postal address set for Gate 6."
                   : "Real sends stay blocked until a postal address is configured."}
               </p>
             </div>

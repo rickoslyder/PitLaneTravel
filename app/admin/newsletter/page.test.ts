@@ -63,6 +63,12 @@ vi.mock("@/lib/newsletter/admin-overview", () => ({
 
 import AdminLayout from "@/app/admin/layout"
 import { AdminSidebar } from "@/app/admin/_components/admin-sidebar"
+import {
+  NEWSLETTER_PLAN_WARNING_THRESHOLD,
+  NEWSLETTER_POSTAL_ADDRESS,
+  NEWSLETTER_POSTAL_ADDRESS_LINES,
+  NEWSLETTER_RESEND_DAILY_CAP
+} from "@/config/newsletter"
 import type {
   SelectNlGateResult,
   SelectNlIssue,
@@ -93,7 +99,7 @@ function makeSettings(
     id: 1,
     sendingEnabled: false,
     dryRunIssuesRemaining: 3,
-    dailySendCap: 10000,
+    dailySendCap: NEWSLETTER_RESEND_DAILY_CAP,
     canaryPercent: 5,
     canaryMin: 20,
     canaryMax: 200,
@@ -102,7 +108,7 @@ function makeSettings(
     complaintPausePct: "0.10",
     complaintStopPct: "0.30",
     maxAlertsPerSubscriberPerDay: 1,
-    postalAddress: "[POSTAL ADDRESS PENDING]",
+    postalAddress: NEWSLETTER_POSTAL_ADDRESS,
     senderName: "PitLane Travel",
     senderAddress: "updates@notifications.pitlanetravel.com",
     createdAt: BASE_NOW,
@@ -233,16 +239,17 @@ describe("app/admin/newsletter rendered states", () => {
     expect(html).toContain("Sending allowed: No")
     expect(html).toContain("nl_settings.sending_enabled")
     expect(html).toContain("NEWSLETTER_SENDING_ENABLED")
-    expect(html).toContain("[POSTAL ADDRESS PENDING]")
+    for (const line of NEWSLETTER_POSTAL_ADDRESS_LINES) {
+      expect(html).toContain(line)
+    }
     expect(html).toContain(
       "Database kill switch (nl_settings.sending_enabled) is off."
     )
     expect(html).toContain(
       "Environment flag (NEWSLETTER_SENDING_ENABLED) is not set to &quot;true&quot;."
     )
-    expect(html).toContain(
-      "Postal address is still the placeholder [POSTAL ADDRESS PENDING] (Gate 6)."
-    )
+    expect(html).toContain("100/day · 3,000/month")
+    expect(html).not.toContain("Resend free-plan send cap warning")
 
     expect(html).not.toContain("<form")
     expect(html).not.toContain("<iframe")
@@ -455,6 +462,10 @@ describe("app/admin/newsletter rendered states", () => {
     )
 
     expect(html).toContain("Dry-run render preview")
+    expect(html).toContain("Resend free-plan send cap warning")
+    expect(html).toContain(
+      `Active subscribers (240) reached the ${NEWSLETTER_PLAN_WARNING_THRESHOLD}-subscriber warning threshold`
+    )
     expect(html).toContain("PitLane Travel weekly roundup: March 25, 2027")
     expect(html).toContain("240 eligible")
     expect(html).toContain("20 recipients")
@@ -501,7 +512,8 @@ describe("app/admin/newsletter rendered states", () => {
     expect(html).toContain("min-w-0")
     expect(html).toContain("grid-cols-1")
     expect(html).toContain("break-words")
-    expect(html).not.toContain("Pit Lane Travel")
+    const htmlWithoutPostalAddress = html.replace(NEWSLETTER_POSTAL_ADDRESS, "")
+    expect(htmlWithoutPostalAddress).not.toContain("Pit Lane Travel")
 
     for (const rule of FORBIDDEN_PUBLIC_COPY) {
       rule.pattern.lastIndex = 0

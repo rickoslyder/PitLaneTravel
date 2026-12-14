@@ -17,10 +17,11 @@ vi.mock("@/lib/resend", () => ({
 }))
 
 import { renderNewsletterConfirmEmail } from "@/components/emails/newsletter-confirm"
+import { renderWeeklyDigest } from "@/components/emails/newsletter-weekly-digest"
 import {
-  DEFAULT_POSTAL_ADDRESS_PLACEHOLDER,
-  renderWeeklyDigest
-} from "@/components/emails/newsletter-weekly-digest"
+  NEWSLETTER_POSTAL_ADDRESS,
+  NEWSLETTER_RESEND_DAILY_CAP
+} from "@/config/newsletter"
 import type {
   InsertNlConsent,
   InsertNlSend,
@@ -114,8 +115,7 @@ import {
 const BASE_TIME = new Date("2027-03-11T15:00:00.000Z")
 const TEST_SIGNING_KEY = crypto.randomUUID()
 const TEST_HASH_SALT = crypto.randomUUID()
-const FAKE_REAL_POSTAL_ADDRESS =
-  "PitLane Travel Ltd, 100 Pit Lane House, London EC1A 1BB, United Kingdom"
+const FAKE_REAL_POSTAL_ADDRESS = NEWSLETTER_POSTAL_ADDRESS
 
 const SIGNUP_ENABLED_ENV: Record<string, string | undefined> = {
   NODE_ENV: "production",
@@ -164,7 +164,7 @@ function buildSettings(
     id: 1,
     sendingEnabled: false,
     dryRunIssuesRemaining: 3,
-    dailySendCap: 10000,
+    dailySendCap: NEWSLETTER_RESEND_DAILY_CAP,
     canaryPercent: 5,
     canaryMin: 20,
     canaryMax: 200,
@@ -173,7 +173,7 @@ function buildSettings(
     complaintPausePct: "0.10",
     complaintStopPct: "0.30",
     maxAlertsPerSubscriberPerDay: 1,
-    postalAddress: DEFAULT_POSTAL_ADDRESS_PLACEHOLDER,
+    postalAddress: NEWSLETTER_POSTAL_ADDRESS,
     senderName: "PitLane Travel",
     senderAddress: "updates@notifications.pitlanetravel.com",
     createdAt: BASE_TIME,
@@ -1537,12 +1537,12 @@ describe("Phase-1 Acceptance Tests (AT-01 to AT-14)", () => {
       expect(transport.calls).toHaveLength(0)
     })
 
-    it("holds on the placeholder postal address once dry runs are done", async () => {
+    it("holds on an empty postal address", async () => {
       const { result, state, transport } = await runSeededCase({
-        settingsOverrides: { postalAddress: DEFAULT_POSTAL_ADDRESS_PLACEHOLDER }
+        settingsOverrides: { postalAddress: "" }
       })
       expect(result.status).toBe("held")
-      expect(result.holdReason).toMatch(/placeholder/i)
+      expect(result.holdReason).toMatch(/missing postal address/i)
       expect(
         state.gateResults.some(g => g.gate === "g6_footer" && !g.passed)
       ).toBe(true)
@@ -1697,7 +1697,7 @@ describe("Phase-1 Acceptance Tests (AT-01 to AT-14)", () => {
       const mem = createUnifiedMemoryEnv(
         buildSettings({
           sendingEnabled: false,
-          postalAddress: DEFAULT_POSTAL_ADDRESS_PLACEHOLDER
+          postalAddress: ""
         })
       )
       expect(isTransactionalAllowed(SIGNUP_ENABLED_ENV)).toBe(true)
@@ -1731,6 +1731,7 @@ describe("Phase-1 Acceptance Tests (AT-01 to AT-14)", () => {
         buildSettings({
           sendingEnabled: true,
           dryRunIssuesRemaining: 0,
+          dailySendCap: 10000,
           postalAddress: FAKE_REAL_POSTAL_ADDRESS
         })
       )
@@ -1797,6 +1798,7 @@ describe("Phase-1 Acceptance Tests (AT-01 to AT-14)", () => {
         tokenStore: mem.tokenStore,
         resendClient: flippingTransport,
         renderDigest: renderWeeklyDigest,
+        planDailyCap: 10000,
         warn: () => undefined
       })
       expect(firstRun.status).toBe("stopped_by_kill_switch")
@@ -1821,6 +1823,7 @@ describe("Phase-1 Acceptance Tests (AT-01 to AT-14)", () => {
           }
         },
         renderDigest: renderWeeklyDigest,
+        planDailyCap: 10000,
         warn: () => undefined
       })
       expect(resumeRun.status).toBe("completed")
@@ -2112,7 +2115,7 @@ describe("Phase-1 Acceptance Tests (AT-01 to AT-14)", () => {
         confirmUrl: `${SITE_ORIGIN}/n/confirm/sample-token`,
         unsubscribeUrl: `${SITE_ORIGIN}/n/unsubscribe/sample-token`,
         topicLabels: ["Formula 1"],
-        postalAddress: DEFAULT_POSTAL_ADDRESS_PLACEHOLDER
+        postalAddress: NEWSLETTER_POSTAL_ADDRESS
       })
       expect(confirmRendered.html.toLowerCase()).not.toContain("monthly")
       expect(confirmRendered.html).not.toContain("/updates")

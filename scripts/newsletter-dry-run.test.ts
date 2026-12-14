@@ -3,6 +3,10 @@ import os from "node:os"
 import path from "node:path"
 import { afterEach, describe, expect, it } from "vitest"
 import { renderWeeklyDigest } from "@/components/emails/newsletter-weekly-digest"
+import {
+  NEWSLETTER_POSTAL_ADDRESS,
+  NEWSLETTER_POSTAL_ADDRESS_LINES
+} from "@/config/newsletter"
 import type { SelectNlSubscriber } from "@/db/schema/newsletter-schema"
 import { scanNewsletter } from "@/lib/newsletter/leak-scan"
 import {
@@ -26,9 +30,6 @@ import {
   type DryRunHarnessSummary,
   type DryRunWeekSnapshotFixture
 } from "./newsletter-dry-run"
-
-const FAKE_REAL_POSTAL_ADDRESS =
-  "PitLane Travel Ltd, 100 Trackside House, London EC1A 1BB, United Kingdom"
 
 const tempDirs: string[] = []
 
@@ -83,7 +84,7 @@ describe("newsletter dry-run harness", () => {
       expect(run.unexpectedGateFailures).toEqual([])
       expect(
         run.expectedDryRunGateFailures.map(record => record.gate).sort()
-      ).toEqual(["g6_footer", "g8_kill_switch"])
+      ).toEqual(["g8_kill_switch"])
 
       for (const held of run.itemsHeld) {
         heldConfidences.add(held.confidence)
@@ -364,7 +365,6 @@ describe("4th weekly run canary path after three dry runs (in-memory only)", () 
     }
 
     state.settings!.sendingEnabled = true
-    state.settings!.postalAddress = FAKE_REAL_POSTAL_ADDRESS
 
     const fakeTransport = createFakeTransport()
     let clock = week4Date
@@ -404,7 +404,10 @@ describe("4th weekly run canary path after three dry runs (in-memory only)", () 
     expect(sampleMessage.headers["List-Unsubscribe-Post"]).toBe(
       "List-Unsubscribe=One-Click"
     )
-    expect(sampleMessage.html).toContain(FAKE_REAL_POSTAL_ADDRESS)
+    for (const line of NEWSLETTER_POSTAL_ADDRESS_LINES) {
+      expect(sampleMessage.html).toContain(line)
+    }
+    expect(sampleMessage.text).toContain(NEWSLETTER_POSTAL_ADDRESS)
     expect(sampleMessage.html).toContain("utm_campaign=weekly-2027-01-07")
     expect(
       scanNewsletter({
@@ -433,7 +436,7 @@ describe("4th weekly run canary path after three dry runs (in-memory only)", () 
     expect(fakeTransport.calls).toHaveLength(1)
 
     clock = new Date(week4Date.getTime() + 61 * 60_000)
-    const resumed = await resumeDueCanaryIssues({
+    const resumedSameDay = await resumeDueCanaryIssues({
       store,
       fetch: week4Services.fetch,
       now: () => clock,
@@ -448,10 +451,33 @@ describe("4th weekly run canary path after three dry runs (in-memory only)", () 
       getGrandstandsByCircuitSlug: week4Services.getGrandstandsByCircuitSlug
     })
 
-    expect(resumed.resumed).toHaveLength(1)
-    expect(resumed.resumed[0].status).toBe("sent")
-    expect(resumed.resumed[0].mainRecipients).toBe(100)
+    // Resend free plan caps at 100/UTC day: 20 canary + 80 main sent on day 1, 20 held for day 2.
+    expect(resumedSameDay.resumed).toHaveLength(1)
+    expect(resumedSameDay.resumed[0].status).toBe("sending")
+    expect(resumedSameDay.resumed[0].mainRecipients).toBe(80)
+    expect(resumedSameDay.resumed[0].remainingQueued).toBe(20)
     expect(fakeTransport.calls).toHaveLength(2)
+
+    clock = new Date("2027-01-08T17:15:00.000Z")
+    const resumedNextDay = await resumeDueCanaryIssues({
+      store,
+      fetch: week4Services.fetch,
+      now: () => clock,
+      env: { NEWSLETTER_SENDING_ENABLED: "true" },
+      origin: SITE_ORIGIN,
+      baseUrl: SITE_ORIGIN,
+      renderDigest: renderWeeklyDigest,
+      transport: fakeTransport.transport,
+      buildRecipientLinks: defaultBuildRecipientLinks(),
+      getRaceBySlug: week4Services.getRaceBySlug,
+      getTicketStateBySlug: week4Services.getTicketStateBySlug,
+      getGrandstandsByCircuitSlug: week4Services.getGrandstandsByCircuitSlug
+    })
+
+    expect(resumedNextDay.resumed).toHaveLength(1)
+    expect(resumedNextDay.resumed[0].status).toBe("sent")
+    expect(resumedNextDay.resumed[0].mainRecipients).toBe(20)
+    expect(fakeTransport.calls).toHaveLength(3)
     expect(state.sends.filter(s => s.slice === "canary")).toHaveLength(20)
     expect(state.sends.filter(s => s.slice === "main")).toHaveLength(100)
 

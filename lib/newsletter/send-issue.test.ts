@@ -15,6 +15,13 @@ vi.mock("@/lib/resend", () => ({
 }))
 
 import {
+  NEWSLETTER_PLAN_WARNING_THRESHOLD,
+  NEWSLETTER_POSTAL_ADDRESS,
+  NEWSLETTER_POSTAL_ADDRESS_LINES,
+  NEWSLETTER_RESEND_DAILY_CAP,
+  NEWSLETTER_RESEND_MONTHLY_CAP
+} from "@/config/newsletter"
+import {
   type InsertNlSend,
   type InsertNlToken,
   type SelectNlIssue,
@@ -28,7 +35,7 @@ import {
   LIST_UNSUBSCRIBE_MAILTO,
   LIST_UNSUBSCRIBE_POST_VALUE
 } from "./list-unsubscribe"
-import { POSTAL_ADDRESS_PLACEHOLDER, type SettingsStore } from "./settings"
+import { type SettingsStore } from "./settings"
 import {
   COUNTED_SENT_STATUSES,
   RESEND_BATCH_SIZE,
@@ -57,8 +64,7 @@ import {
 
 const BASE_NOW = new Date("2027-03-11T15:00:00.000Z")
 const TOKEN_SECRET = "test-send-pipeline-token-secret"
-const REAL_POSTAL_ADDRESS =
-  "PitLane Travel Ltd, 123 Trackside Road, London, EC1A 1BB, United Kingdom"
+const REAL_POSTAL_ADDRESS = NEWSLETTER_POSTAL_ADDRESS
 
 const ENABLED_ENV = {
   NODE_ENV: "test",
@@ -496,7 +502,7 @@ beforeEach(() => {
 })
 
 describe("sendIssue hard kill-switch and fail-closed guards", () => {
-  it("refuses to run with default disabled settings (DB off, env off, placeholder address) and makes zero Resend calls", async () => {
+  it("refuses to run with disabled settings (DB off, env off, empty address) and makes zero Resend calls", async () => {
     const issue = buildIssue()
     const dbFixture = createInMemorySendStore({
       issues: [issue],
@@ -511,7 +517,7 @@ describe("sendIssue hard kill-switch and fail-closed guards", () => {
       async readSettings() {
         return buildSettings({
           sendingEnabled: false,
-          postalAddress: POSTAL_ADDRESS_PLACEHOLDER
+          postalAddress: ""
         })
       }
     }
@@ -530,7 +536,7 @@ describe("sendIssue hard kill-switch and fail-closed guards", () => {
     expect(result.blockReasons).toEqual([
       "db_sending_disabled",
       "env_sending_disabled",
-      "postal_address_placeholder"
+      "postal_address_missing"
     ])
     expect(result.sent).toBe(0)
     expect(calls).toHaveLength(0)
@@ -557,10 +563,10 @@ describe("sendIssue hard kill-switch and fail-closed guards", () => {
       expectedReason: "env_sending_disabled"
     },
     {
-      label: "postal_address is still the placeholder",
-      settings: buildSettings({ postalAddress: POSTAL_ADDRESS_PLACEHOLDER }),
+      label: "postal_address is empty",
+      settings: buildSettings({ postalAddress: "" }),
       env: ENABLED_ENV,
-      expectedReason: "postal_address_placeholder"
+      expectedReason: "postal_address_missing"
     },
     {
       label: "nl_settings row is missing",
@@ -897,7 +903,8 @@ describe("sendIssue subscriber selection and suppression", () => {
       },
       tokenStore: createInMemoryTokenStore().store,
       resendClient,
-      renderDigest: createFastMockRenderer()
+      renderDigest: createFastMockRenderer(),
+      planDailyCap: 10000
     })
 
     expect(result.status).toBe("completed")
@@ -1174,7 +1181,8 @@ describe("sendIssue write-before-send, idempotency and batching", () => {
       settingsStore: { readSettings: readSettingsSpy },
       tokenStore: createInMemoryTokenStore().store,
       resendClient,
-      renderDigest
+      renderDigest,
+      planDailyCap: 10000
     })
 
     expect(RESEND_BATCH_SIZE).toBe(100)
@@ -1225,7 +1233,8 @@ describe("sendIssue mid-run kill switch and caps", () => {
       settingsStore,
       tokenStore,
       resendClient,
-      renderDigest
+      renderDigest,
+      planDailyCap: 10000
     })
 
     expect(firstRun.status).toBe("stopped_by_kill_switch")
@@ -1249,7 +1258,8 @@ describe("sendIssue mid-run kill switch and caps", () => {
       settingsStore,
       tokenStore,
       resendClient,
-      renderDigest
+      renderDigest,
+      planDailyCap: 10000
     })
 
     expect(resumeRun.status).toBe("completed")
@@ -1299,7 +1309,8 @@ describe("sendIssue mid-run kill switch and caps", () => {
       settingsStore,
       tokenStore: createInMemoryTokenStore().store,
       resendClient,
-      renderDigest: createFastMockRenderer()
+      renderDigest: createFastMockRenderer(),
+      planDailyCap: 10000
     })
 
     expect(result.status).toBe("stopped_by_kill_switch")
@@ -1359,7 +1370,8 @@ describe("sendIssue mid-run kill switch and caps", () => {
       },
       tokenStore: createInMemoryTokenStore().store,
       resendClient,
-      renderDigest: createFastMockRenderer()
+      renderDigest: createFastMockRenderer(),
+      planDailyCap: 150
     })
 
     expect(result.status).toBe("stopped_by_daily_cap")
@@ -1610,8 +1622,15 @@ describe("sendIssue headers, tokens, real digest rendering, Reply-To and trackin
       )
       expect(msg.html).not.toMatch(/\/n\/preferences\/[^"'\s]*utm_/i)
       expect(msg.html).not.toMatch(/\/n\/unsubscribe\/[^"'\s]*utm_/i)
-      expect(msg.html).not.toContain(POSTAL_ADDRESS_PLACEHOLDER)
-      expect(msg.html).toContain(REAL_POSTAL_ADDRESS)
+      for (const line of NEWSLETTER_POSTAL_ADDRESS_LINES) {
+        expect(msg.html).toContain(line)
+      }
+      expect(msg.text).toContain(NEWSLETTER_POSTAL_ADDRESS)
+      if (msg.html) {
+        for (const line of NEWSLETTER_POSTAL_ADDRESS_LINES) {
+          expect(msg.html).toContain(line)
+        }
+      }
 
       const leakFindings = scanNewsletter({
         subject: msg.subject,
@@ -1856,7 +1875,8 @@ describe("defaultResendBatchClient, provider errors and canary slices", () => {
       },
       tokenStore: createInMemoryTokenStore().store,
       resendClient,
-      renderDigest: createFastMockRenderer()
+      renderDigest: createFastMockRenderer(),
+      planDailyCap: 10000
     })
 
     expect(result.status).toBe("stopped_on_error")
@@ -2091,7 +2111,8 @@ describe("defaultResendBatchClient, provider errors and canary slices", () => {
       },
       tokenStore: createInMemoryTokenStore().store,
       resendClient,
-      renderDigest: createFastMockRenderer()
+      renderDigest: createFastMockRenderer(),
+      planDailyCap: 10000
     })
 
     expect(result.status).toBe("stopped_on_error")
@@ -2340,5 +2361,142 @@ describe("sendIssue concurrent cap enforcement", () => {
     expect(res1.alreadyProcessed + res2.alreadyProcessed).toBe(1)
     expect(calls).toHaveLength(1)
     expect(dbFixture.sends.filter(row => row.status === "sent")).toHaveLength(1)
+  })
+})
+
+describe("sendIssue Resend free-plan caps (100/UTC day, 3,000/calendar month) and 80-subscriber warnings", () => {
+  it("caps sends at 100 per UTC day by default even if nl_settings.daily_send_cap is 10000 and resumes the next UTC day", async () => {
+    const issue = buildIssue()
+    const subscribers = Array.from({ length: 130 }, (_, i) => ({
+      subscriber: buildSubscriber(i + 1)
+    }))
+    const dbFixture = createInMemorySendStore({
+      issues: [issue],
+      issueItems: { [issue.id]: [buildItem()] },
+      subscribers
+    })
+    const { client: resendClient, calls } = createFakeResendClient()
+    const warn = vi.fn()
+    const settingsStore: SettingsStore = {
+      async readSettings() {
+        return buildSettings({ dailySendCap: 10000 })
+      }
+    }
+
+    const day1 = await sendIssue(issue.id, {
+      env: ENABLED_ENV,
+      now: new Date("2027-03-11T15:00:00.000Z"),
+      store: dbFixture.store,
+      settingsStore,
+      tokenStore: createInMemoryTokenStore().store,
+      resendClient,
+      renderDigest: createFastMockRenderer(),
+      warn
+    })
+
+    expect(day1.status).toBe("stopped_by_daily_cap")
+    expect(day1.sent).toBe(NEWSLETTER_RESEND_DAILY_CAP)
+    expect(day1.cappedByDailyLimit).toBe(30)
+    expect(day1.remainingQueued).toBe(30)
+    expect(day1.planWarnings.map(w => w.code)).toEqual([
+      "subscriber_count_near_cap",
+      "projected_issue_size_near_cap"
+    ])
+    expect(warn).toHaveBeenCalledWith(
+      "newsletter_plan_cap_warning",
+      expect.objectContaining({
+        code: "subscriber_count_near_cap",
+        threshold: String(NEWSLETTER_PLAN_WARNING_THRESHOLD)
+      })
+    )
+
+    const day2 = await sendIssue(issue.id, {
+      env: ENABLED_ENV,
+      now: new Date("2027-03-12T00:05:00.000Z"),
+      store: dbFixture.store,
+      settingsStore,
+      tokenStore: createInMemoryTokenStore().store,
+      resendClient,
+      renderDigest: createFastMockRenderer()
+    })
+
+    expect(day2.status).toBe("completed")
+    expect(day2.sent).toBe(30)
+    expect(day2.alreadyProcessed).toBe(100)
+    expect(day2.remainingQueued).toBe(0)
+    expect(calls.map(c => c.messages.length)).toEqual([100, 30])
+  })
+
+  it("caps sends at 3,000 per calendar month across all issues and resumes on the next calendar month", async () => {
+    const priorIssue = buildIssue({
+      id: "prior-monthly-issue",
+      issueKey: "weekly-2027-03-04",
+      status: "sent"
+    })
+    const issue = buildIssue({
+      id: "month-end-issue",
+      issueKey: "weekly-2027-03-31"
+    })
+    const subscribers = Array.from({ length: 12 }, (_, i) => ({
+      subscriber: buildSubscriber(i + 1)
+    }))
+    const priorMonthSends: SelectNlSend[] = Array.from(
+      { length: NEWSLETTER_RESEND_MONTHLY_CAP - 5 },
+      (_, i) => ({
+        id: `prior-month-${i + 1}`,
+        issueId: priorIssue.id,
+        subscriberId: `other-month-sub-${i + 1}`,
+        variantHash: "prior-hash",
+        slice: "main",
+        resendEmailId: `re_month_${i + 1}`,
+        status: "sent",
+        sentAt: new Date("2027-03-05T10:00:00.000Z"),
+        createdAt: new Date("2027-03-05T10:00:00.000Z"),
+        updatedAt: new Date("2027-03-05T10:00:00.000Z")
+      })
+    )
+
+    const dbFixture = createInMemorySendStore({
+      issues: [priorIssue, issue],
+      issueItems: { [issue.id]: [buildItem()] },
+      subscribers,
+      sends: priorMonthSends
+    })
+    const { client: resendClient, calls } = createFakeResendClient()
+    const settingsStore: SettingsStore = {
+      async readSettings() {
+        return buildSettings({ dailySendCap: NEWSLETTER_RESEND_DAILY_CAP })
+      }
+    }
+
+    const march31 = await sendIssue(issue.id, {
+      env: ENABLED_ENV,
+      now: new Date("2027-03-31T15:00:00.000Z"),
+      store: dbFixture.store,
+      settingsStore,
+      tokenStore: createInMemoryTokenStore().store,
+      resendClient,
+      renderDigest: createFastMockRenderer()
+    })
+
+    expect(march31.status).toBe("stopped_by_monthly_cap")
+    expect(march31.sent).toBe(5)
+    expect(march31.cappedByMonthlyLimit).toBe(7)
+    expect(march31.remainingQueued).toBe(7)
+
+    const april1 = await sendIssue(issue.id, {
+      env: ENABLED_ENV,
+      now: new Date("2027-04-01T00:05:00.000Z"),
+      store: dbFixture.store,
+      settingsStore,
+      tokenStore: createInMemoryTokenStore().store,
+      resendClient,
+      renderDigest: createFastMockRenderer()
+    })
+
+    expect(april1.status).toBe("completed")
+    expect(april1.sent).toBe(7)
+    expect(april1.remainingQueued).toBe(0)
+    expect(calls.map(c => c.messages.length)).toEqual([5, 7])
   })
 })

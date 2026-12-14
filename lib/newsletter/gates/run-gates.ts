@@ -60,11 +60,16 @@ export interface RunGatesDeps {
   claimPresent?: (sourceText: string, item: NewsletterItemInput) => boolean
   /** Override gate 2's fact extractor (default: JSON-LD mapping). */
   extractFact?: (html: string, item: NewsletterItemInput) => unknown
+  /** Override gate 1's source-age limit in hours (default: 24). */
+  sourceMaxAgeHours?: number
   rendered?: RenderedEmail
   settings: NewsletterSettingsInput
   env?: Record<string, string | undefined> | null
   paused?: boolean
   sentToday?: number
+  sentThisMonth?: number
+  planDailyCap?: number
+  monthlySendCap?: number
   writeResult: (record: GateResultRecord) => Promise<void> | void
 }
 
@@ -84,7 +89,8 @@ const ITEM_GATES: Array<{
       checkSourceFresh(item, {
         fetch: deps.fetch,
         now: deps.now,
-        claimPresent: deps.claimPresent
+        claimPresent: deps.claimPresent,
+        maxAgeHours: deps.sourceMaxAgeHours
       })
   },
   {
@@ -194,7 +200,10 @@ export async function runGates(
           settings: deps.settings,
           env: deps.env,
           paused: deps.paused,
-          sentToday: deps.sentToday
+          sentToday: deps.sentToday,
+          sentThisMonth: deps.sentThisMonth,
+          planDailyCap: deps.planDailyCap,
+          monthlySendCap: deps.monthlySendCap
         })
       )
     )

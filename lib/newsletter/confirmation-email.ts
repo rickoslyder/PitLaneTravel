@@ -3,6 +3,7 @@ import "server-only"
 import { eq } from "drizzle-orm"
 import { renderNewsletterConfirmEmail } from "@/components/emails/newsletter-confirm"
 import { brand } from "@/config/brand"
+import { NEWSLETTER_POSTAL_ADDRESS } from "@/config/newsletter"
 import { db } from "@/db/db"
 import { circuitsTable } from "@/db/schema/circuits-schema"
 import {
@@ -14,7 +15,6 @@ import { resend } from "@/lib/resend"
 import { slugify } from "@/lib/series"
 import { SITE_ORIGIN } from "@/lib/site-metadata"
 import {
-  POSTAL_ADDRESS_PLACEHOLDER,
   isTransactionalAllowed,
   isValidSenderAddress,
   readNewsletterSettings,
@@ -245,7 +245,7 @@ export function createResendConfirmationEmailSender(
           ? settings.senderAddress.trim()
           : DEFAULT_NEWSLETTER_SENDER_ADDRESS
       const postalAddress =
-        settings?.postalAddress?.trim() || POSTAL_ADDRESS_PLACEHOLDER
+        settings?.postalAddress?.trim() || NEWSLETTER_POSTAL_ADDRESS
 
       const confirmUrl = buildConfirmUrl(rawToken, origin)
       const unsubscribeUrl = buildUnsubscribeUrl(unsubscribeToken.token, origin)

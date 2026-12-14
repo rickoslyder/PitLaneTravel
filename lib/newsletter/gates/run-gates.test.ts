@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vitest"
+import { NEWSLETTER_POSTAL_ADDRESS } from "@/config/newsletter"
 import { runGates, type RunGatesDeps } from "./run-gates"
 import { fetchMock, textResponse, validItem } from "./test-utils"
 import type { RaceRow } from "./g5-database-match"
@@ -16,7 +17,7 @@ const PAGE_HTML =
 
 const COMPLETE_FOOTER = {
   senderName: "PitLane Travel",
-  postalAddress: "1 Example Street, London",
+  postalAddress: NEWSLETTER_POSTAL_ADDRESS,
   unsubscribeUrl: "https://www.pitlanetravel.com/n/unsubscribe/test",
   preferencesUrl: "https://www.pitlanetravel.com/n/preferences/test",
   reasonLine: "You are receiving this because you subscribed."
@@ -84,13 +85,13 @@ describe("run-gates", () => {
     ).toMatch(/hours ago/)
   })
 
-  it("fails on a placeholder postal address", async () => {
+  it("fails on an empty postal address", async () => {
     const deps = fullDeps({
       rendered: {
         subject: "x",
         footer: {
           ...COMPLETE_FOOTER,
-          postalAddress: "[POSTAL ADDRESS PENDING]"
+          postalAddress: ""
         }
       }
     })

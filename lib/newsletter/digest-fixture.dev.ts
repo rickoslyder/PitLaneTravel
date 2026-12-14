@@ -1,10 +1,10 @@
 import {
-  DEFAULT_POSTAL_ADDRESS_PLACEHOLDER,
   DEFAULT_SENDER_ADDRESS,
   DEFAULT_SENDER_NAME,
   type WeeklyDigestEmailProps,
   type WeeklyDigestItem
 } from "@/components/emails/newsletter-weekly-digest"
+import { NEWSLETTER_POSTAL_ADDRESS } from "@/config/newsletter"
 import { SITE_ORIGIN } from "@/lib/site-metadata"
 
 export const DEV_WEEKLY_DIGEST_ITEMS: readonly WeeklyDigestItem[] = [
@@ -109,7 +109,7 @@ export const DEV_WEEKLY_DIGEST_FIXTURE: WeeklyDigestEmailProps = {
   unsubscribeUrl: `${SITE_ORIGIN}/n/unsubscribe/dev-preview-unsubscribe-token-not-real`,
   reasonForReceiving:
     "You received this Thursday weekly roundup because you subscribed to Formula 1, MotoGP, IndyCar and WEC updates on PitLane Travel.",
-  postalAddress: DEFAULT_POSTAL_ADDRESS_PLACEHOLDER,
+  postalAddress: NEWSLETTER_POSTAL_ADDRESS,
   senderName: DEFAULT_SENDER_NAME,
   senderAddress: DEFAULT_SENDER_ADDRESS
 }

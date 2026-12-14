@@ -50,6 +50,8 @@ import { buildPreferencesUrl } from "./urls"
 import {
   COUNTED_SENT_STATUSES,
   DEFAULT_DAILY_SEND_CAP,
+  DEFAULT_MONTHLY_SEND_CAP,
+  DEFAULT_PLAN_WARNING_THRESHOLD,
   RESEND_BATCH_SIZE,
   SENDABLE_ISSUE_STATUSES,
   buildBatchIdempotencyKey,
@@ -58,18 +60,25 @@ import {
   classifySubscriberEligibility,
   computeBatchLimit,
   computeRemainingDailyCapacity,
+  computeRemainingMonthlyCapacity,
+  computeRemainingSendCapacity,
   computeVariantHash,
+  evaluatePlanCapWarnings,
   isCountedSendSince,
   normalizeEmail,
   resolveDailySendCap,
+  resolveMonthlySendCap,
   selectSubscriberItemSlice,
   startOfUtcDay,
+  startOfUtcMonth,
   toWeeklyDigestItem,
   type CandidateSubscriber,
   type DigestRenderer,
   type NewsletterBatchClient,
   type NewsletterBatchEmailMessage,
   type NewsletterBatchSendResult,
+  type PlanCapWarning,
+  type RemainingSendCapacity,
   type RenderedDigestOutput,
   type ResolvedSendItem,
   type SendableIssueKind,
@@ -81,6 +90,8 @@ import {
 export {
   COUNTED_SENT_STATUSES,
   DEFAULT_DAILY_SEND_CAP,
+  DEFAULT_MONTHLY_SEND_CAP,
+  DEFAULT_PLAN_WARNING_THRESHOLD,
   RESEND_BATCH_SIZE,
   SENDABLE_ISSUE_STATUSES,
   buildBatchIdempotencyKey,
@@ -88,12 +99,17 @@ export {
   classifySubscriberEligibility,
   computeBatchLimit,
   computeRemainingDailyCapacity,
+  computeRemainingMonthlyCapacity,
+  computeRemainingSendCapacity,
   computeVariantHash,
+  evaluatePlanCapWarnings,
   isCountedSendSince,
   normalizeEmail,
   resolveDailySendCap,
+  resolveMonthlySendCap,
   selectSubscriberItemSlice,
   startOfUtcDay,
+  startOfUtcMonth,
   toWeeklyDigestItem,
   type CandidateSubscriber,
   type DigestRenderer,
@@ -101,6 +117,8 @@ export {
   type NewsletterBatchEmailMessage,
   type NewsletterBatchSendRequest,
   type NewsletterBatchSendResult,
+  type PlanCapWarning,
+  type RemainingSendCapacity,
   type RenderedDigestOutput,
   type ResolvedSendItem,
   type SendableIssueKind,
@@ -139,6 +157,7 @@ export type SendIssueStatus =
   | "completed"
   | "stopped_by_kill_switch"
   | "stopped_by_daily_cap"
+  | "stopped_by_monthly_cap"
   | "stopped_on_error"
 
 export interface SendStatusUpdate {
@@ -194,6 +213,9 @@ export interface SendIssueOptions {
   tokenStore?: TokenStore
   resendClient?: NewsletterBatchClient
   renderDigest?: DigestRenderer
+  planDailyCap?: number
+  monthlySendCap?: number
+  planWarningThreshold?: number
   warn?: (event: string, metadata: Record<string, string>) => void
 }
 
@@ -209,10 +231,12 @@ export interface SendIssueResult {
   failed: number
   alreadyProcessed: number
   cappedByDailyLimit: number
+  cappedByMonthlyLimit: number
   cappedBySubscriberCap: number
   remainingQueued: number
   distinctVariantsRendered: number
   batchesSent: number
+  planWarnings: PlanCapWarning[]
 }
 
 interface QueuedWorkItem {
@@ -655,10 +679,12 @@ function emptyResult(
     failed: 0,
     alreadyProcessed: 0,
     cappedByDailyLimit: 0,
+    cappedByMonthlyLimit: 0,
     cappedBySubscriberCap: 0,
     remainingQueued: 0,
     distinctVariantsRendered: 0,
-    batchesSent: 0
+    batchesSent: 0,
+    planWarnings: []
   }
 }
 
@@ -922,6 +948,33 @@ export async function sendIssue(
 
   queuedWork.sort((a, b) => a.subscriber.id.localeCompare(b.subscriber.id))
 
+  const planDailyCap = options.planDailyCap ?? DEFAULT_DAILY_SEND_CAP
+  const monthlySendCap = options.monthlySendCap ?? DEFAULT_MONTHLY_SEND_CAP
+  const planWarningThreshold =
+    options.planWarningThreshold ?? DEFAULT_PLAN_WARNING_THRESHOLD
+  const planWarnings = evaluatePlanCapWarnings({
+    activeSubscribers: candidatesSorted.length,
+    projectedIssueSize: queuedWork.length,
+    warningThreshold: planWarningThreshold,
+    dailyCap: resolveDailySendCap(
+      initialCheck.settings.dailySendCap,
+      planDailyCap
+    ),
+    monthlyCap: monthlySendCap
+  })
+  for (const warning of planWarnings) {
+    warn("newsletter_plan_cap_warning", {
+      issueId: normalizedIssueId,
+      code: warning.code,
+      threshold: String(warning.threshold),
+      dailyCap: String(warning.dailyCap),
+      monthlyCap: String(warning.monthlyCap),
+      activeSubscribers: String(candidatesSorted.length),
+      projectedIssueSize: String(queuedWork.length),
+      reason: warning.message
+    })
+  }
+
   if (queuedWork.length === 0) {
     return {
       issueId: normalizedIssueId,
@@ -934,10 +987,12 @@ export async function sendIssue(
       failed: 0,
       alreadyProcessed: alreadyProcessedCount,
       cappedByDailyLimit: 0,
+      cappedByMonthlyLimit: 0,
       cappedBySubscriberCap: 0,
       remainingQueued: 0,
       distinctVariantsRendered: 0,
-      batchesSent: 0
+      batchesSent: 0,
+      planWarnings
     }
   }
 
@@ -953,6 +1008,7 @@ export async function sendIssue(
 
   const renderedVariantsCache = new Map<string, RenderedDigestOutput>()
   const dayStart = startOfUtcDay(now)
+  const monthStart = startOfUtcMonth(now)
   const capWindowStart =
     issueKind === "weekly"
       ? subtractDays(now, WEEKLY_DIGEST_CAP_WINDOW_DAYS)
@@ -964,6 +1020,7 @@ export async function sendIssue(
   let sentCount = 0
   let failedCount = 0
   let cappedByDailyLimit = 0
+  let cappedByMonthlyLimit = 0
   let cappedBySubscriberCap = 0
   let batchesSent = 0
   let finalStatus: SendIssueStatus = "completed"
@@ -980,15 +1037,26 @@ export async function sendIssue(
       }
 
       const batchSettings = batchCheck.settings
-      const sentToday = await txStore.countSentSince(dayStart)
-      const remainingDailyCapacity = computeRemainingDailyCapacity(
-        batchSettings.dailySendCap,
-        sentToday
-      )
+      const [sentToday, sentThisMonth] = await Promise.all([
+        txStore.countSentSince(dayStart),
+        txStore.countSentSince(monthStart)
+      ])
+      const capacity = computeRemainingSendCapacity({
+        dailySendCap: batchSettings.dailySendCap,
+        sentToday,
+        sentThisMonth,
+        planDailyCap,
+        monthlySendCap
+      })
 
-      if (remainingDailyCapacity <= 0) {
-        finalStatus = "stopped_by_daily_cap"
-        cappedByDailyLimit += queuedWork.length - cursor
+      if (capacity.remaining <= 0) {
+        if (capacity.limitingCap === "monthly") {
+          finalStatus = "stopped_by_monthly_cap"
+          cappedByMonthlyLimit += queuedWork.length - cursor
+        } else {
+          finalStatus = "stopped_by_daily_cap"
+          cappedByDailyLimit += queuedWork.length - cursor
+        }
         return true
       }
 
@@ -1004,7 +1072,7 @@ export async function sendIssue(
       }
 
       const chunkLimit = computeBatchLimit(
-        remainingDailyCapacity,
+        capacity.remaining,
         RESEND_BATCH_SIZE
       )
       const rawChunk = queuedWork.slice(cursor, cursor + chunkLimit)
@@ -1277,9 +1345,11 @@ export async function sendIssue(
     failed: failedCount,
     alreadyProcessed: alreadyProcessedCount,
     cappedByDailyLimit,
+    cappedByMonthlyLimit,
     cappedBySubscriberCap,
     remainingQueued,
     distinctVariantsRendered: renderedVariantsCache.size,
-    batchesSent
+    batchesSent,
+    planWarnings
   }
 }

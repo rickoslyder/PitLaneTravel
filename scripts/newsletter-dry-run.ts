@@ -3,10 +3,14 @@ import os from "node:os"
 import path from "node:path"
 import { pathToFileURL } from "node:url"
 import {
-  DEFAULT_POSTAL_ADDRESS_PLACEHOLDER,
   formatDigestDate,
   renderWeeklyDigest
 } from "@/components/emails/newsletter-weekly-digest"
+import {
+  NEWSLETTER_POSTAL_ADDRESS,
+  NEWSLETTER_POSTAL_ADDRESS_LINES,
+  NEWSLETTER_RESEND_DAILY_CAP
+} from "@/config/newsletter"
 import type {
   SelectNlItem,
   SelectNlSetting,
@@ -27,6 +31,7 @@ import {
   selectSubscriberItemSlice,
   toWeeklyDigestItem,
   type NewsletterBatchClient,
+  type PlanCapWarning,
   type ResolvedSendItem
 } from "@/lib/newsletter/digest-model"
 import {
@@ -42,10 +47,7 @@ import type {
   RaceRow,
   TicketStateLookup
 } from "@/lib/newsletter/gates/g5-database-match"
-import {
-  GATE_FOOTER,
-  POSTAL_ADDRESS_PLACEHOLDER
-} from "@/lib/newsletter/gates/g6-footer"
+import { GATE_FOOTER } from "@/lib/newsletter/gates/g6-footer"
 import { checkConfidence } from "@/lib/newsletter/gates/g7-confidence"
 import { GATE_KILL_SWITCH } from "@/lib/newsletter/gates/g8-kill-switch"
 import type { FetchLike, GateResultRecord } from "@/lib/newsletter/gates/types"
@@ -159,6 +161,7 @@ export interface DryRunRunSummary {
   distinctVariants: number
   expectedDryRunGateFailures: GateResultRecord[]
   unexpectedGateFailures: GateResultRecord[]
+  planWarnings: PlanCapWarning[]
   checks: Record<string, DryRunCheckOutcome>
   allPassed: boolean
   outputDir: string
@@ -232,7 +235,7 @@ export function buildDryRunSettings(
     id: 1,
     sendingEnabled: false,
     dryRunIssuesRemaining: 3,
-    dailySendCap: 10000,
+    dailySendCap: NEWSLETTER_RESEND_DAILY_CAP,
     canaryPercent: 5,
     canaryMin: 20,
     canaryMax: 200,
@@ -241,7 +244,7 @@ export function buildDryRunSettings(
     complaintPausePct: "0.10",
     complaintStopPct: "0.30",
     maxAlertsPerSubscriberPerDay: 1,
-    postalAddress: DEFAULT_POSTAL_ADDRESS_PLACEHOLDER,
+    postalAddress: NEWSLETTER_POSTAL_ADDRESS,
     senderName: "PitLane Travel",
     senderAddress: "updates@notifications.pitlanetravel.com",
     createdAt: created,
@@ -635,9 +638,7 @@ export function buildDryRunWeeks(): DryRunWeekSnapshotFixture[] {
     "abu-dhabi-grand-prix-2027-f1-2027": ticketState("coming_soon")
   }
 
-  const cloneSnapshot = (
-    snapshot: DryRunDataSnapshot
-  ): DryRunDataSnapshot => ({
+  const cloneSnapshot = (snapshot: DryRunDataSnapshot): DryRunDataSnapshot => ({
     races: snapshot.races.map(race => ({ ...race })),
     circuits: snapshot.circuits.map(circuit => ({
       ...circuit,
@@ -1295,21 +1296,16 @@ function stripHtmlVisibleText(html: string): string {
 
 function isExpectedDryRunGateFailure(record: GateResultRecord): boolean {
   if (record.passed) return false
-  if (record.gate === GATE_FOOTER) {
-    const problems = record.detail.problems
-    return (
-      Array.isArray(problems) &&
-      problems.length === 1 &&
-      problems[0] === "postal address is still the placeholder"
-    )
-  }
   if (record.gate === GATE_KILL_SWITCH) {
     return (
       record.detail.sendingEnabled === false &&
       record.detail.paused !== true &&
       (typeof record.detail.dailySendCap !== "number" ||
         typeof record.detail.sentToday !== "number" ||
-        record.detail.sentToday < record.detail.dailySendCap)
+        record.detail.sentToday < record.detail.dailySendCap) &&
+      (typeof record.detail.monthlySendCap !== "number" ||
+        typeof record.detail.sentThisMonth !== "number" ||
+        record.detail.sentThisMonth < record.detail.monthlySendCap)
     )
   }
   return false
@@ -1559,7 +1555,9 @@ function checkAllImagesHaveAlt(
   }
 }
 
-function formatHeldItemsLine(heldItems: readonly DryRunHeldItemSummary[]): string {
+function formatHeldItemsLine(
+  heldItems: readonly DryRunHeldItemSummary[]
+): string {
   if (heldItems.length === 0) return "0"
   return `${heldItems.length} (${heldItems
     .map(item => `${item.headline} [${item.confidence}]: ${item.reason}`)
@@ -1580,7 +1578,7 @@ function buildSummaryMarkdown(summary: DryRunHarnessSummary): string {
     ["noInternalStrings", "No internal strings"],
     ["noTrackingPixel", "No tracking pixel"],
     ["allImagesHaveAltText", "Image alt text"],
-    ["postalPlaceholderInFooter", "Postal placeholder"],
+    ["postalAddressInFooter", "Postal address"],
     ["expectedVsUnexpectedGateFailures", "Expected vs unexpected gates"]
   ]
 
@@ -1652,6 +1650,11 @@ function buildSummaryMarkdown(summary: DryRunHarnessSummary): string {
     lines.push(
       `- Status: \`${run.status}\` | Eligible subscribers: ${run.eligibleSubscribers}/${run.totalSubscribers} | Distinct variants: ${run.distinctVariants}`
     )
+    if (run.planWarnings.length > 0) {
+      lines.push(
+        `- **Plan cap warnings:** ${run.planWarnings.map(w => w.message).join("; ")}`
+      )
+    }
     for (const [key, title] of checkColumns) {
       const check = run.checks[key]
       lines.push(
@@ -1826,12 +1829,17 @@ export async function runDryRunHarness(
 
     const expectedBefore = 4 - week.runNumber
     const expectedAfter = 3 - week.runNumber
-    const hasExpectedFooterFail = expectedDryRunGateFailures.some(
-      record => record.gate === GATE_FOOTER
+    const footerGatePassed = gateReport.some(
+      record => record.gate === GATE_FOOTER && record.passed
     )
     const hasExpectedKillSwitchFail = expectedDryRunGateFailures.some(
       record => record.gate === GATE_KILL_SWITCH
     )
+    const htmlPostalAddressOk = NEWSLETTER_POSTAL_ADDRESS_LINES.every(line =>
+      html.includes(line)
+    )
+    const textPostalAddressOk = text.includes(NEWSLETTER_POSTAL_ADDRESS)
+    const planWarnings = result.planWarnings ?? []
 
     const checks: Record<string, DryRunCheckOutcome> = {
       statusIsDryRun: {
@@ -1898,24 +1906,22 @@ export async function runDryRunHarness(
       ),
       noTrackingPixel: checkNoTrackingPixel(images),
       allImagesHaveAltText: checkAllImagesHaveAlt(images),
-      postalPlaceholderInFooter: {
-        name: "Postal placeholder in footer",
-        passed:
-          html.includes(POSTAL_ADDRESS_PLACEHOLDER) &&
-          text.includes(POSTAL_ADDRESS_PLACEHOLDER),
+      postalAddressInFooter: {
+        name: "Postal address in footer",
+        passed: htmlPostalAddressOk && textPostalAddressOk,
         detail:
-          html.includes(POSTAL_ADDRESS_PLACEHOLDER) &&
-          text.includes(POSTAL_ADDRESS_PLACEHOLDER)
-            ? `${POSTAL_ADDRESS_PLACEHOLDER} present in HTML and text footers`
-            : `${POSTAL_ADDRESS_PLACEHOLDER} missing from HTML or text footer`
+          htmlPostalAddressOk && textPostalAddressOk
+            ? "Configured postal address present in HTML and text footers"
+            : "Configured postal address missing from HTML or text footer"
       },
       expectedVsUnexpectedGateFailures: {
         name: "Expected vs unexpected gate failures",
         passed:
           unexpectedGateFailures.length === 0 &&
-          hasExpectedFooterFail &&
-          hasExpectedKillSwitchFail,
-        detail: `expected=[${expectedDryRunGateFailures.map(g => g.gate).join(", ")}], unexpected=[${unexpectedGateFailures.map(g => g.gate).join(", ")}]`
+          footerGatePassed &&
+          hasExpectedKillSwitchFail &&
+          expectedDryRunGateFailures.length === 1,
+        detail: `expected=[${expectedDryRunGateFailures.map(g => g.gate).join(", ")}], unexpected=[${unexpectedGateFailures.map(g => g.gate).join(", ")}], g6_footer=${footerGatePassed ? "pass" : "fail"}`
       }
     }
 
@@ -2015,6 +2021,7 @@ export async function runDryRunHarness(
           listUnsubscribeHeaders: sampleListUnsubscribe,
           transportCalls: runTransportCalls,
           settingsCounter: { before: counterBefore, after: counterAfter },
+          planWarnings,
           checks
         },
         null,
@@ -2042,6 +2049,7 @@ export async function runDryRunHarness(
       distinctVariants: report?.recipientSummary.distinctVariants ?? 0,
       expectedDryRunGateFailures,
       unexpectedGateFailures,
+      planWarnings,
       checks,
       allPassed,
       outputDir: runDir

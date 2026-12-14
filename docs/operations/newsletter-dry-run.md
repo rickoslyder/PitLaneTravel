@@ -47,16 +47,15 @@ The command exits with code `0` when every run passes all checks and non-zero if
 
 ## Expected vs unexpected gate failures
 
-During a dry run, two send-readiness gates fail by design and are reported under `expectedDryRunFailures`:
+During a dry run, only one send-readiness gate fails by design and is reported under `expectedDryRunFailures`:
 
-1. `g6_footer`: the postal address is still `[POSTAL ADDRESS PENDING]`.
-2. `g8_kill_switch`: `sending_enabled` is `false` and `NEWSLETTER_SENDING_ENABLED` is unset.
+1. `g8_kill_switch`: `sending_enabled` is `false` and `NEWSLETTER_SENDING_ENABLED` is unset.
 
-Any content gate failure (`g1_source_fresh`, `g2_live_page`, `g3_links`, `g4_leak_scan`, `g5_database_match`, `g7_confidence`), any non-collector item, missing hold-path exercise, or any other footer failure is reported under `unexpectedFailures` / check failures and causes a non-zero exit code.
+Gate 6 (`g6_footer`) passes because the configured postal address (`NEWSLETTER_POSTAL_ADDRESS` in `config/newsletter.ts`) is populated in the footer. Any content gate failure (`g1_source_fresh`, `g2_live_page`, `g3_links`, `g4_leak_scan`, `g5_database_match`, `g6_footer`, `g7_confidence`), any non-collector item, or missing hold-path exercise is reported under `unexpectedFailures` / check failures and causes a non-zero exit code.
 
 ## Automated test coverage
 
-Run the harness Vitest suite (which also verifies a fourth collector-backed run with sending enabled and a fake postal address through the canary send and due-canary resumption path against an in-memory fake transport):
+Run the harness Vitest suite (which also verifies a fourth collector-backed run with sending enabled through the canary send and due-canary resumption path against an in-memory fake transport):
 
 ```bash
 npx vitest run scripts/newsletter-dry-run.test.ts

@@ -1,16 +1,15 @@
 /*
 <ai_context>
 Gate 6 — legal footer complete. The footer must carry the sender identity
-(PitLane Travel), a real postal address (not the placeholder), a visible
-unsubscribe link, a preferences link and a reason-for-receiving line. Fails
-when the postal address is still the placeholder or any element is missing.
+(PitLane Travel), a non-empty postal address, a visible unsubscribe link, a
+preferences link and a reason-for-receiving line. Fails when the postal address
+is empty or any element is missing.
 </ai_context>
 */
 
 import { gateFail, gatePass, type GateResult } from "./types"
 
 export const GATE_FOOTER = "g6_footer"
-export const POSTAL_ADDRESS_PLACEHOLDER = "[POSTAL ADDRESS PENDING]"
 
 export interface FooterContent {
   senderName?: string | null
@@ -33,8 +32,6 @@ export function checkFooter(footer: FooterContent): GateResult {
   const postalAddress = (footer.postalAddress ?? "").trim()
   if (!postalAddress) {
     problems.push("missing postal address")
-  } else if (postalAddress === POSTAL_ADDRESS_PLACEHOLDER) {
-    problems.push("postal address is still the placeholder")
   }
 
   if (!(footer.unsubscribeUrl ?? "").trim()) {

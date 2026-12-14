@@ -17,6 +17,12 @@ vi.mock("@/lib/auth", async importOriginal => {
   }
 })
 
+import {
+  NEWSLETTER_PLAN_WARNING_THRESHOLD,
+  NEWSLETTER_POSTAL_ADDRESS,
+  NEWSLETTER_RESEND_DAILY_CAP,
+  NEWSLETTER_RESEND_MONTHLY_CAP
+} from "@/config/newsletter"
 import type {
   SelectNlGateResult,
   SelectNlIssue,
@@ -57,7 +63,7 @@ function makeSettings(
     id: 1,
     sendingEnabled: false,
     dryRunIssuesRemaining: 3,
-    dailySendCap: 10000,
+    dailySendCap: NEWSLETTER_RESEND_DAILY_CAP,
     canaryPercent: 5,
     canaryMin: 20,
     canaryMax: 200,
@@ -66,7 +72,7 @@ function makeSettings(
     complaintPausePct: "0.10",
     complaintStopPct: "0.30",
     maxAlertsPerSubscriberPerDay: 1,
-    postalAddress: "[POSTAL ADDRESS PENDING]",
+    postalAddress: NEWSLETTER_POSTAL_ADDRESS,
     senderName: "PitLane Travel",
     senderAddress: "updates@notifications.pitlanetravel.com",
     createdAt: BASE_NOW,
@@ -216,21 +222,24 @@ describe("admin newsletter overview helpers", () => {
 
     expect(
       formatGateDetailLines("g6_footer", {
-        problems: ["postal address is still the placeholder"]
+        problems: ["missing postal address"]
       })
-    ).toEqual(["Problem: postal address is still the placeholder"])
+    ).toEqual(["Problem: missing postal address"])
 
     expect(
       formatGateDetailLines("g8_kill_switch", {
         sendingEnabled: false,
         paused: true,
         sentToday: 42,
-        dailySendCap: 10000
+        dailySendCap: NEWSLETTER_RESEND_DAILY_CAP,
+        sentThisMonth: 420,
+        monthlySendCap: NEWSLETTER_RESEND_MONTHLY_CAP
       })
     ).toEqual([
       "DB sending_enabled: off",
       "Auto-pause active: yes",
-      "Daily send volume: 42 / 10,000"
+      `Daily send volume: 42 / ${NEWSLETTER_RESEND_DAILY_CAP.toLocaleString("en-US")}`,
+      `Monthly send volume: 420 / ${NEWSLETTER_RESEND_MONTHLY_CAP.toLocaleString("en-US")}`
     ])
   })
 
@@ -286,15 +295,82 @@ describe("loadAdminNewsletterOverview", () => {
     expect(overview.killSwitch.sendingAllowed).toBe(false)
     expect(overview.killSwitch.dbFlag).toBe("disabled")
     expect(overview.killSwitch.envFlag).toBe("disabled")
-    expect(overview.killSwitch.postalAddressStatus).toBe("placeholder")
+    expect(overview.killSwitch.postalAddressStatus).toBe("configured")
+    expect(overview.killSwitch.postalAddressDisplay).toBe(
+      NEWSLETTER_POSTAL_ADDRESS
+    )
     expect(overview.killSwitch.senderIdentityStatus).toBe("configured")
     expect(overview.killSwitch.dryRunIssuesRemaining).toBe(3)
     expect(overview.killSwitch.reasons).toEqual([
       "db_sending_disabled",
-      "env_sending_disabled",
-      "postal_address_placeholder"
+      "env_sending_disabled"
     ])
+    expect(overview.planCap.dailyCap).toBe(NEWSLETTER_RESEND_DAILY_CAP)
+    expect(overview.planCap.monthlyCap).toBe(NEWSLETTER_RESEND_MONTHLY_CAP)
+    expect(overview.planCap.warningThreshold).toBe(
+      NEWSLETTER_PLAN_WARNING_THRESHOLD
+    )
+    expect(overview.planCap.warnings).toEqual([])
     expect(overview.issues).toEqual([])
+  })
+
+  it("blocks sending when postal address is empty", async () => {
+    const overview = await loadAdminNewsletterOverview({
+      env: { NEWSLETTER_SENDING_ENABLED: "true" },
+      store: makeStore({
+        readSettings: async () =>
+          makeSettings({
+            sendingEnabled: true,
+            postalAddress: ""
+          })
+      })
+    })
+
+    expect(overview.killSwitch.sendingAllowed).toBe(false)
+    expect(overview.killSwitch.postalAddressStatus).toBe("missing")
+    expect(overview.killSwitch.reasons).toEqual(["postal_address_missing"])
+  })
+
+  it("flags plan-cap warnings when active subscribers reach 80 or projected issue size exceeds 80", async () => {
+    const atThreshold = await loadAdminNewsletterOverview({
+      env: {},
+      store: makeStore({
+        listSubscriberCounts: async () => [
+          { status: "active", count: NEWSLETTER_PLAN_WARNING_THRESHOLD }
+        ]
+      })
+    })
+    expect(atThreshold.planCap.warnings.map(w => w.code)).toEqual([
+      "subscriber_count_near_cap"
+    ])
+
+    const projectedOverThreshold = await loadAdminNewsletterOverview({
+      env: {},
+      store: makeStore({
+        listSubscriberCounts: async () => [{ status: "active", count: 50 }],
+        listIssues: async () => [
+          makeIssue({
+            dryRunReport: {
+              renderedAt: "2027-03-11T15:00:00.000Z",
+              subject: "PitLane Travel weekly roundup: March 11, 2027",
+              previewText: "Confirmed updates",
+              html: "<html><body>Hello</body></html>",
+              text: "Hello",
+              itemCount: 1,
+              recipientSummary: {
+                eligibleSubscribers: NEWSLETTER_PLAN_WARNING_THRESHOLD + 1,
+                wouldBeCanarySize: null,
+                distinctVariants: 1
+              },
+              gateReport: []
+            }
+          })
+        ]
+      })
+    })
+    expect(projectedOverThreshold.planCap.warnings.map(w => w.code)).toEqual([
+      "projected_issue_size_near_cap"
+    ])
   })
 
   it("reports sending allowed when DB flag, env flag, postal address, and sender identity are set", async () => {
@@ -430,7 +506,7 @@ describe("loadAdminNewsletterOverview", () => {
     expect(issueSummary.gateResults.length).toBeGreaterThanOrEqual(8)
     expect(
       issueSummary.gateResults.some(
-        gate => gate.gate === "g6_footer" && !gate.passed
+        gate => gate.gate === "g6_footer" && gate.passed
       )
     ).toBe(true)
     expect(
