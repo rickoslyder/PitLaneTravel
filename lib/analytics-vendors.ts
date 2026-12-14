@@ -1,5 +1,6 @@
 import Clarity from "@microsoft/clarity"
 import posthog from "posthog-js"
+import { isCurrentBrowserAnalyticsExcluded } from "./analytics/excluded-routes"
 import { ANALYTICS_CONSENT_STORAGE_KEY } from "./analytics-consent"
 import type { AnalyticsVendorAdapters } from "./analytics-lifecycle"
 
@@ -74,7 +75,9 @@ function cookiePathCandidates(pathname: string): string[] {
   const paths = new Set<string>(["/"])
   if (noQuery !== "/") {
     const trimmed =
-      noQuery.length > 1 && noQuery.endsWith("/") ? noQuery.slice(0, -1) : noQuery
+      noQuery.length > 1 && noQuery.endsWith("/")
+        ? noQuery.slice(0, -1)
+        : noQuery
     const parts = trimmed.split("/").filter(Boolean)
     let acc = ""
     for (const part of parts) {
@@ -159,7 +162,7 @@ export function createBrowserAnalyticsAdapters(options: {
   return {
     initPostHogAfterConsent() {
       const w = analyticsWindow()
-      if (!w) {
+      if (!w || isCurrentBrowserAnalyticsExcluded()) {
         return
       }
       const key = process.env.NEXT_PUBLIC_POSTHOG_KEY
@@ -210,11 +213,18 @@ export function createBrowserAnalyticsAdapters(options: {
       gtag("consent", "update", { ...DENIED_GOOGLE_CONSENT })
     },
     loadGoogleTagManager() {
+      if (isCurrentBrowserAnalyticsExcluded()) {
+        return
+      }
       options.onLoadGoogleTagManager()
     },
     initClarity() {
       const projectId = process.env.NEXT_PUBLIC_CLARITY_PROJECT_ID
-      if (!projectId || !analyticsWindow()) {
+      if (
+        !projectId ||
+        !analyticsWindow() ||
+        isCurrentBrowserAnalyticsExcluded()
+      ) {
         return
       }
       try {
