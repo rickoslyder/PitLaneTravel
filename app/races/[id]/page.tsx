@@ -56,6 +56,7 @@ import {
 } from "@/lib/finished-race-next-edition"
 import { raceCardImage } from "@/lib/race-series-image"
 import {
+  withCheckedDescription,
   withCheckedWeekend,
   withPublicRaceName,
   withRacePageOverrides
@@ -102,7 +103,9 @@ const getRaceData = cache(async function getRaceData(id: string) {
   }
 
   return {
-    race: withCheckedWeekend(withPublicRaceName(raceResult.data))
+    race: withCheckedDescription(
+      withCheckedWeekend(withPublicRaceName(raceResult.data))
+    )
   }
 })
 

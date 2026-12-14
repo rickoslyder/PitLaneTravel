@@ -3,7 +3,9 @@
   "sources": [
     "https://www.nashvillesuperspeedway.com/fans/directions/",
     "https://www.musiccitygp.com/news-multimedia/news/2026/06/16/06-16-glt",
-    "https://www.musiccitygp.com/plan-ahead/a-to-z"
+    "https://www.musiccitygp.com/plan-ahead/a-to-z",
+    "https://www.nashvillesuperspeedway.com/media/news/nashville-superspeedway-announces-2027-nascar-race-weekend-dates.html",
+    "https://www.nashvillesuperspeedway.com/events/cracker-barrel-400/tickets/"
   ],
   "keyFacts": {
     "nearestAirports": [
@@ -36,8 +38,13 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Nashville Superspeedway is in Lebanon, Tennessee, east of Nashville. It hosts IndyCar's Music City Grand Prix and NASCAR. The shuttle details below are from the 2026 race, and the 2027 shuttle hasn't been announced yet. Checked November 29, 2026.",
-      "notice": null,
+      "intro": "Nashville Superspeedway is in Lebanon, Tennessee, east of Nashville. It hosts IndyCar's Music City Grand Prix and a NASCAR weekend, which is on June 4–6, 2027. The shuttle details below are from the 2026 IndyCar race, and the 2027 shuttle hasn't been announced yet. Checked December 14, 2026.",
+      "notice": {
+        "title": "NASCAR weekend, June 4–6, 2027",
+        "body": "Friday, June 4: NASCAR CRAFTSMAN Truck Series race. Saturday, June 5: NASCAR O'Reilly Auto Parts Series Sports Illustrated Resorts 250. Sunday, June 6: NASCAR Cup Series Cracker Barrel 400, at 6:00 PM Central Time. The track hasn't published start times for the Friday and Saturday races. Tickets for all three days are on sale (checked December 14, 2026).",
+        "href": "https://www.nashvillesuperspeedway.com/events/cracker-barrel-400/tickets/",
+        "hrefLabel": "NASCAR tickets at Nashville Superspeedway"
+      },
       "cards": [
         {
           "id": "nearest-airport",
