@@ -3,11 +3,16 @@ import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { INDYCAR_VENUES } from "@/content/indycar-venues"
 import {
+  FORMULA_E_TRACK_FACTS,
   INDYCAR_TRACK_FACTS,
   MOTOGP_TRACK_FACTS
 } from "@/data/series-track-facts"
 import { withMiles } from "@/lib/format-distance"
-import { circuitFacts, wecRaceFormat } from "./circuit-facts"
+import {
+  circuitFacts,
+  FORMULA_E_LAYOUT_NOTE,
+  wecRaceFormat
+} from "./circuit-facts"
 
 const shared = {
   length: 5.412,
@@ -48,24 +53,106 @@ describe("circuit facts by series", () => {
     ).toBe(false)
   })
 
-  it("shows Formula E length and turns, and attack mode only when that field is set", () => {
+  it("lists Formula E length, turns and Attack Mode, with Not listed yet for any gap", () => {
     expect(
-      circuitFacts({ seriesSlug: "formula-e", details: shared }).map(
-        fact => fact.label
-      )
-    ).toEqual(["Length", "Turns"])
+      circuitFacts({ seriesSlug: "formula-e", details: shared }).map(fact => [
+        fact.label,
+        fact.value
+      ])
+    ).toEqual([
+      ["Length", "5.412"],
+      ["Turns", "16"],
+      ["Attack Mode", "Not listed yet"]
+    ])
     expect(
       circuitFacts({
         seriesSlug: "formula-e",
         details: { ...shared, attack_mode: 2 }
-      }).find(fact => fact.label === "Attack mode")?.value
+      }).find(fact => fact.label === "Attack Mode")?.value
     ).toBe("2")
     expect(
       circuitFacts({
         seriesSlug: "formula-e",
         details: { ...shared, attack_mode: 0 }
-      }).some(fact => fact.label === "Attack mode")
+      }).find(fact => fact.label === "Attack Mode")
+    ).toMatchObject({ value: "Not listed yet", missing: true })
+    expect(
+      circuitFacts({ seriesSlug: "formula-e", details: null }).map(
+        fact => fact.value
+      )
+    ).toEqual(["Not listed yet", "Not listed yet", "Not listed yet"])
+  })
+
+  it("fills Formula E circuits from the series pages and never shows DRS", () => {
+    const berlin = circuitFacts({
+      seriesSlug: "formula-e",
+      circuitName: "Tempelhof Airport Street Circuit",
+      season: 2027,
+      details: { drs_zones: 3 }
+    })
+    expect(berlin.map(fact => [fact.label, fact.value])).toEqual([
+      ["Length", "2.374"],
+      ["Turns", "15"],
+      ["Attack Mode", "Turn 2"]
+    ])
+    expect(berlin[0]?.note).toBe(FORMULA_E_LAYOUT_NOTE)
+    expect(JSON.stringify(berlin)).not.toMatch(/DRS/i)
+
+    // São Paulo has no official Attack Mode location.
+    const saoPaulo = circuitFacts({
+      seriesSlug: "formula-e",
+      circuitName: "São Paulo Street Circuit",
+      season: 2027
+    })
+    expect(saoPaulo.map(fact => fact.value)).toEqual([
+      "2.933",
+      "11",
+      "Not listed yet"
+    ])
+    // A 2026 round is not given a 2027 caveat.
+    expect(
+      circuitFacts({
+        seriesSlug: "formula-e",
+        circuitName: "Circuito del Jarama",
+        season: 2026
+      }).some(fact => fact.note)
     ).toBe(false)
+    // ExCeL London has no entry: the official pages disagree.
+    expect(
+      circuitFacts({
+        seriesSlug: "formula-e",
+        circuitName: "ExCeL London Circuit",
+        season: 2027
+      }).every(fact => fact.missing)
+    ).toBe(true)
+  })
+
+  it("leaves a published length to the length card on Formula E", () => {
+    expect(
+      circuitFacts({
+        seriesSlug: "formula-e",
+        circuitName: "Tokyo Street Circuit",
+        season: 2027,
+        hasPublishedLength: true
+      }).map(fact => fact.label)
+    ).toEqual(["Turns", "Attack Mode"])
+  })
+
+  it("copies each Formula E figure from the published race facts", () => {
+    const folder = path.join(process.cwd(), "content/race-facts")
+    const published = new Map<string, number>()
+    for (const name of readdirSync(folder)) {
+      if (!name.includes("-formula-e-")) continue
+      const facts = JSON.parse(readFileSync(path.join(folder, name), "utf8"))
+      if (facts.circuit?.length_km)
+        published.set(facts.circuit_slug, facts.circuit.length_km)
+    }
+    for (const [slug, fact] of Object.entries(FORMULA_E_TRACK_FACTS)) {
+      expect(published.get(slug), slug).toBe(fact.km)
+      expect(fact.sourceUrl, slug).toMatch(
+        /^https:\/\/www\.(fiaformulae|fia)\.com\//
+      )
+    }
   })
 
   it("shows MotoGP length and turns, and a lap record only from a MotoGP field", () => {
@@ -160,7 +247,7 @@ describe("circuit facts by series", () => {
     ).toEqual([{ label: "Length", value: "4.3", unit: "km", km: 4.3 }])
     expect(
       circuitFacts({
-        seriesSlug: "formula-e",
+        seriesSlug: "motogp",
         details: { length: null, corners: null, drs_zones: 3 }
       })
     ).toEqual([])
@@ -247,25 +334,66 @@ describe("official oval lengths and MotoGP circuit sheets", () => {
     expect(length.officialMiles).toBe(miles)
   })
 
-  it("matches each MotoGP length to the published 2026 race facts", () => {
+  it("matches each MotoGP figure to the published 2026 race facts", () => {
     const folder = path.join(process.cwd(), "content/race-facts")
-    const published = readdirSync(folder)
-      .filter(name => name.endsWith("-motogp-2026.json"))
-      .map(
-        name =>
-          JSON.parse(readFileSync(path.join(folder, name), "utf8")).circuit
-            ?.length_km
-      )
-    for (const [slug, fact] of Object.entries(MOTOGP_TRACK_FACTS)) {
-      expect(published, slug).toContain(fact.km)
+    const published = new Map<string, any>()
+    for (const name of readdirSync(folder)) {
+      if (!name.endsWith("-motogp-2026.json")) continue
+      const facts = JSON.parse(readFileSync(path.join(folder, name), "utf8"))
+      published.set(facts.circuit_slug, facts.circuit)
     }
+    for (const [slug, fact] of Object.entries(MOTOGP_TRACK_FACTS)) {
+      if (fact.sourceUrl) {
+        // A new layout has its own source and no 2026 sheet.
+        expect(fact.sourceUrl, slug).toMatch(
+          /^https:\/\/tickets\.motogp\.com\//
+        )
+        expect(fact.lapRecord, slug).toBeUndefined()
+        continue
+      }
+      const sheet = published.get(slug)
+      expect(sheet?.length_km, slug).toBe(fact.km)
+      const record = sheet?.lap_record
+      if (record) {
+        expect(fact.lapRecord, slug).toEqual({
+          time: record.time.replace("'", ":"),
+          rider: record.holder,
+          year: record.year
+        })
+      } else {
+        expect(fact.lapRecord, slug).toBeUndefined()
+      }
+    }
+  })
+
+  it("shows an official MotoGP lap record only where the circuit sheet gives one", () => {
+    const assen = circuitFacts({
+      seriesSlug: "motogp",
+      circuitName: "Phillip Island Grand Prix Circuit",
+      season: 2027
+    })
+    expect(assen.map(fact => [fact.label, fact.value])).toEqual([
+      ["Length", "4.448"],
+      ["Turns", "12"],
+      ["MotoGP lap record", "1:27.765, Marc Marquez (2024)"]
+    ])
+    // The rebuilt Buenos Aires circuit has no record yet, so none is listed.
+    const buenosAires = circuitFacts({
+      seriesSlug: "motogp",
+      circuitName: "Autódromo Oscar y Juan Gálvez",
+      season: 2027
+    })
+    expect(buenosAires.map(fact => [fact.label, fact.value])).toEqual([
+      ["Length", "4.259"],
+      ["Turns", "14"]
+    ])
   })
 
   it("fills a 2027 MotoGP round, and nothing for 2026", () => {
     const input = { seriesSlug: "motogp", circuitName: "TT Circuit Assen" }
     expect(
       circuitFacts({ ...input, season: 2027 }).map(fact => fact.value)
-    ).toEqual(["4.542", "18"])
+    ).toEqual(["4.542", "18", "1:31.866, Francesco Bagnaia (2024)"])
     expect(circuitFacts({ ...input, season: 2026 })).toEqual([])
   })
 })
