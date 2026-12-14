@@ -137,8 +137,8 @@ function cardPhotoFor(
  *
  * Order: (1) a photograph filed for another season of this series at this
  * circuit, (2) the IndyCar venue photograph, or the circuit guide's hero
- * photograph, (3) a credited photograph of the series' car that names no
- * venue. A photograph of another series' cars is never borrowed. Every candidate carries a credit; none is
+ * photograph. A photograph of another venue or of another series' cars is
+ * never borrowed: with none left, the hero keeps the circuit drawing. Every candidate carries a credit; none is
  * returned without one. Null leaves the hero on the circuit drawing.
  */
 export function completedRaceHeroPhoto(
@@ -183,15 +183,5 @@ export function completedRaceHeroPhoto(
     if (converted) return converted
   }
 
-  if (seriesSlug) {
-    const seriesPhoto = RACE_CARD_PHOTOS.find(
-      photo =>
-        photo.anyVenue &&
-        photo.races.some(entry =>
-          entry.slug.endsWith(`-${seriesSlug}-${entry.slug.slice(-4)}`)
-        )
-    )
-    if (seriesPhoto) return fromRaceCardPhoto(seriesPhoto)
-  }
   return null
 }

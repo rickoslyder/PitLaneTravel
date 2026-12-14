@@ -79,19 +79,20 @@ describe("completedRaceHeroPhoto", () => {
     expect(photo?.licence).toBeTruthy()
   })
 
-  it("falls back to a credited photograph of the series' car with no venue", () => {
-    const photo = completedRaceHeroPhoto(
-      {
-        slug: "sanya-e-prix-2026-formula-e-2026",
-        series: { slug: "formula-e" },
-        circuit: {
-          name: "Sanya Street Circuit (Haitang Bay Circuit)",
-          country: "China"
-        }
-      },
-      []
-    )
-    expect(photo?.src).toBe("/images/race-cards/formula-e-car.webp")
+  it("keeps the circuit drawing rather than a photograph that names no venue", () => {
+    expect(
+      completedRaceHeroPhoto(
+        {
+          slug: "sanya-e-prix-2026-formula-e-2026",
+          series: { slug: "formula-e" },
+          circuit: {
+            name: "Sanya Street Circuit (Haitang Bay Circuit)",
+            country: "China"
+          }
+        },
+        []
+      )
+    ).toBeNull()
   })
 
   it("uses an IndyCar venue photograph for an IndyCar race", () => {
