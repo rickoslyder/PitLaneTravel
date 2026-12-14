@@ -37,14 +37,9 @@ import {
   pageSeo,
   serializeJsonLd
 } from "@/lib/site-metadata"
+import { NEWSLETTER_PAGE_DESCRIPTION, NEWSLETTER_PAGE_TITLE } from "./metadata"
 
 export const dynamic = "force-dynamic"
-
-export const NEWSLETTER_PAGE_TITLE =
-  "PitLane Travel newsletter: race updates by series and circuit | PitLane Travel"
-
-export const NEWSLETTER_PAGE_DESCRIPTION =
-  "Choose the series and circuits you follow and get confirmed race date, ticket and travel changes from official sources, as instant alerts or a weekly roundup."
 
 const SERIES_SLUG_SET: ReadonlySet<string> = new Set(SERIES_SLUGS)
 

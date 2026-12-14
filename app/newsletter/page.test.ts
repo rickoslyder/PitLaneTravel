@@ -25,11 +25,8 @@ vi.mock("@/actions/db/circuits-actions", () => ({
 
 import { NEWSLETTER_CONSENT_TEXT } from "@/lib/newsletter/signup"
 import { formatPublicCopyLeak, leaksInText } from "@/lib/public-content-hygiene"
-import NewsletterPage, {
-  generateMetadata,
-  NEWSLETTER_PAGE_DESCRIPTION,
-  NEWSLETTER_PAGE_TITLE
-} from "./page"
+import { NEWSLETTER_PAGE_DESCRIPTION, NEWSLETTER_PAGE_TITLE } from "./metadata"
+import NewsletterPage, { generateMetadata } from "./page"
 
 const ORIGINAL_FLAG = process.env.NEWSLETTER_SIGNUP_ENABLED
 
@@ -210,7 +207,8 @@ describe("/newsletter landing page", () => {
     const root = process.cwd()
     for (const relPath of [
       "app/newsletter/page.tsx",
-      "app/newsletter/layout.tsx"
+      "app/newsletter/layout.tsx",
+      "app/newsletter/metadata.ts"
     ]) {
       const source = readFileSync(path.join(root, relPath), "utf8")
       const leaks = leaksInText(relPath, source)
