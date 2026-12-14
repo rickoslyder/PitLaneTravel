@@ -1,10 +1,12 @@
 import Link from "next/link"
 import { Check, Minus } from "lucide-react"
 import {
+  f1SupportMatrixPath,
   getF1SupportWeekend,
   SUPPORT_SERIES,
   SUPPORT_SERIES_CHECKED_LABEL,
   supportSeriesInfo,
+  type F1SupportSeason,
   type F1SupportWeekend,
   type ScheduledSupportWeekend,
   type SupportFlag,
@@ -16,10 +18,7 @@ import { cn } from "@/lib/utils"
 
 const HEADING_ID = "f1-support-weekend-heading"
 
-export const F1_SUPPORT_MATRIX_PATH = "/f1-support-races"
-
 const NOT_LISTED = "Not listed yet"
-const NOT_ON = "Not on this weekend"
 
 /** Words for a yes, a no and an unknown, in the tense the race page needs. */
 export function supportStatusText(
@@ -28,8 +27,8 @@ export function supportStatusText(
   races = 1
 ): string {
   if (flag === null) return NOT_LISTED
-  if (!flag) return NOT_ON
-  const base = finished ? "Ran this weekend" : "On this weekend"
+  if (!flag) return finished ? "Not on that weekend" : "Not on this weekend"
+  const base = finished ? "Ran that weekend" : "On this weekend"
   return races > 1 ? `${base} (${races === 2 ? "two" : races} races)` : base
 }
 
@@ -135,13 +134,12 @@ function SeriesTile({
   )
 }
 
-function MatrixLink({ season }: { season: number | null }) {
-  const href =
-    season === 2026
-      ? `${F1_SUPPORT_MATRIX_PATH}?season=2026`
-      : F1_SUPPORT_MATRIX_PATH
+function MatrixLink({ season }: { season: F1SupportSeason }) {
   return (
-    <Link href={href} className="underline underline-offset-4">
+    <Link
+      href={f1SupportMatrixPath(season)}
+      className="underline underline-offset-4"
+    >
       See every F1 weekend
     </Link>
   )
@@ -161,7 +159,7 @@ function UnknownCard() {
         Support races: {NOT_LISTED}.
       </p>
       <p className="mt-3 text-sm">
-        <MatrixLink season={null} />
+        <MatrixLink season={2027} />
       </p>
     </section>
   )

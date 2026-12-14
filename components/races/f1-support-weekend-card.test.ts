@@ -93,10 +93,10 @@ describe("F1SupportWeekendCard", () => {
     )
     expect(markup).toContain("What ran that weekend")
     expect(markup).not.toContain("Racing this weekend")
-    expect(tile(markup, "grand-prix")).toContain("Ran this weekend")
-    expect(tile(markup, "sprint")).toContain("Ran this weekend")
-    expect(tile(markup, "supercup")).toContain("Ran this weekend (two races)")
-    expect(tile(markup, "f2")).toContain("Not on this weekend")
+    expect(tile(markup, "grand-prix")).toContain("Ran that weekend")
+    expect(tile(markup, "sprint")).toContain("Ran that weekend")
+    expect(tile(markup, "supercup")).toContain("Ran that weekend (two races)")
+    expect(tile(markup, "f2")).toContain("Not on that weekend")
     expect(markup).toContain(
       "Ran that weekend: the Grand Prix, the Sprint, F1 Academy and Porsche Supercup."
     )
@@ -159,7 +159,7 @@ describe("F1SupportWeekendCard", () => {
       { slug: "monaco-grand-prix-2026-f1-2026", date: "2026-06-07T13:00:00Z" },
       NOW
     )
-    expect(past).toContain('href="/f1-support-races?season=2026"')
+    expect(past).toContain('href="/f1-support-races/2026"')
   })
 
   it("renders a card for every scheduled weekend without placeholder wording", () => {
@@ -178,9 +178,9 @@ describe("F1SupportWeekendCard", () => {
 describe("supportStatusText", () => {
   it("covers on, not on and unknown, now and after the weekend", () => {
     expect(supportStatusText(true, false)).toBe("On this weekend")
-    expect(supportStatusText(true, true)).toBe("Ran this weekend")
+    expect(supportStatusText(true, true)).toBe("Ran that weekend")
     expect(supportStatusText(false, false)).toBe("Not on this weekend")
-    expect(supportStatusText(false, true)).toBe("Not on this weekend")
+    expect(supportStatusText(false, true)).toBe("Not on that weekend")
     expect(supportStatusText(null, false)).toBe("Not listed yet")
     expect(supportStatusText(null, true)).toBe("Not listed yet")
     expect(supportStatusText(true, false, 2)).toBe(

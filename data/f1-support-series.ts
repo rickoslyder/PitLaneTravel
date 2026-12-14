@@ -107,8 +107,38 @@ export const SUPPORT_SERIES_SOURCES: Record<
     f3: "https://www.fia.com/news/fia-formula-2-and-formula-3-championships-announce-2027-calendars",
     f1Academy:
       "https://www.f1academy.com/Latest/20wcZgebNyW8DEsTvASDqz/f1-academy-reveals-2027-calendar",
-    supercup: "https://racing.porsche.com/en-US/series/mobil-1-supercup"
+    supercup: "https://racing.porsche.com/mobil-1-supercup/race-calendar"
   }
+}
+
+/** Further official pages for a series, shown beside its main source. */
+export const SUPPORT_SERIES_MORE_SOURCES: Record<
+  F1SupportSeason,
+  Partial<Record<SupportSeriesKey, readonly { label: string; url: string }[]>>
+> = {
+  2026: {
+    supercup: [
+      {
+        label: "Porsche Supercup 2026 race calendar",
+        url: "https://racing.porsche.com/mobil-1-supercup/race-calendar-2026"
+      }
+    ]
+  },
+  2027: {}
+}
+
+/** Things a reader needs to know about one series in one season. */
+export const SUPPORT_SERIES_SEASON_NOTES: Record<
+  F1SupportSeason,
+  readonly { series: SupportSeriesKey; text: string }[]
+> = {
+  2026: [
+    {
+      series: "f3",
+      text: "Formula 3 planned 10 rounds in 2026. The Sakhir round in April was called off, so nine ran."
+    }
+  ],
+  2027: []
 }
 
 /** Official Formula 1 calendar for each season. */
@@ -723,6 +753,11 @@ export function listF1SupportWeekends(
   return F1_SUPPORT_WEEKENDS.filter(row => row.season === season).sort((a, b) =>
     a.start.localeCompare(b.start)
   )
+}
+
+/** Where each season's matrix lives. 2027 is the main page. */
+export function f1SupportMatrixPath(season: F1SupportSeason): string {
+  return season === 2027 ? "/f1-support-races" : `/f1-support-races/${season}`
 }
 
 export function isF1SupportSeason(value: unknown): value is F1SupportSeason {

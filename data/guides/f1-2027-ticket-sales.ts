@@ -170,7 +170,7 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
     "source": "[tickets.lcsc.qa](https://tickets.lcsc.qa) · Dec 13; [F1 store](https://ticketing.formula1.com/qatar/) · Nov 28"
   },
   {
-    "race": "Abu Dhabi (Dec 9–12, sprint)",
+    "race": "Abu Dhabi (event week Dec 9–12, F1 weekend Dec 10–12, sprint)",
     "onSaleDate": "Presale registration only: the promoter invites fans to \"register for exclusive presale access\". No on-sale date or 2027 price published (checked Dec 13, 2026). The F1 store's race card shows different dates, so check the promoter's site before you book.",
     "seller": "Yas Marina Circuit / F1 store",
     "status": "**Presale registration only**",
