@@ -11,13 +11,10 @@ import "@/styles/guide-tracker.css"
  */
 export function GuideTableScroll({
   label,
-  children,
-  wrapClassName
+  children
 }: {
   label: string
   children: ReactNode
-  /** Extra classes for the scrolling box, such as a maximum height. */
-  wrapClassName?: string
 }) {
   const wrapRef = useRef<HTMLDivElement>(null)
   const [overflows, setOverflows] = useState(false)
@@ -69,8 +66,8 @@ export function GuideTableScroll({
       >
         <div
           ref={wrapRef}
-          className={`guide-tracker-scroll-wrap overflow-x-auto${wrapClassName ? ` ${wrapClassName}` : ""}`}
-          role={overflows ? "region" : undefined}
+          className="guide-tracker-scroll-wrap overflow-x-auto"
+          role={overflows ? "region" : "group"}
           aria-label={label}
           tabIndex={overflows ? 0 : undefined}
         >
