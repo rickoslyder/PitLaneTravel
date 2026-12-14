@@ -98,6 +98,17 @@ const DESCRIPTIONS: Record<string, string> = {
     "The 2027 Grand Prix of Germany is on July 9–11, 2027 on the [official MotoGP calendar](https://www.motogp.com/en/calendar/2027), checked December 7, 2026. Session times have not been announced yet."
 }
 
+/**
+ * The checked description, so every part of the page (the hero and the data
+ * sent to the browser as well as the About text) agrees with the page copy.
+ */
+export function withCheckedDescription<
+  T extends { slug?: string | null; description?: string | null }
+>(race: T): T {
+  const description = race.slug ? DESCRIPTIONS[race.slug] : undefined
+  return description ? { ...race, description } : race
+}
+
 function withSeriesTransport(race: RaceWithDetails): RaceWithDetails {
   const circuit = race.circuit
   if (!circuit) return race
@@ -115,9 +126,8 @@ function withSeriesTransport(race: RaceWithDetails): RaceWithDetails {
  */
 export function withRacePageOverrides(input: RaceWithDetails): RaceWithDetails {
   const race = withSeriesTransport(input)
-  const description = race.slug ? DESCRIPTIONS[race.slug] : undefined
   const glance = raceAtAGlance(race.slug)
-  const named = description ? { ...race, description } : race
+  const named = withCheckedDescription(race)
   if (!glance || !named.circuit) return named
 
   const details = named.circuit.details
