@@ -1,5 +1,6 @@
 import { sendGTMEvent as sendGoogleTagManagerEvent } from "@next/third-parties/google"
 import posthog from "posthog-js"
+import { isCurrentBrowserAnalyticsExcluded } from "./analytics/excluded-routes"
 import { isAnalyticsGranted } from "./analytics-consent"
 
 export type AnalyticsEventVendors = {
@@ -21,10 +22,7 @@ export type AnalyticsEventGuards = {
   resetPostHog: () => boolean
 }
 
-function runIfGranted(
-  isGranted: () => boolean,
-  run: () => void
-): boolean {
+function runIfGranted(isGranted: () => boolean, run: () => void): boolean {
   if (!isGranted()) {
     return false
   }
@@ -65,7 +63,7 @@ export function createAnalyticsEventGuards(
 }
 
 const defaultGuards = createAnalyticsEventGuards({
-  isGranted: isAnalyticsGranted,
+  isGranted: () => isAnalyticsGranted() && !isCurrentBrowserAnalyticsExcluded(),
   sendGTMEvent(event) {
     sendGoogleTagManagerEvent(event)
   },
