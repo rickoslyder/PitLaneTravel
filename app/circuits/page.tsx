@@ -1,6 +1,9 @@
 import { Suspense, cache } from "react"
 import type { Metadata } from "next"
 import { getHubCircuitsAction } from "@/actions/db/circuits-actions"
+import { getRacesAction } from "@/actions/db/races-actions"
+import { slugify } from "@/lib/series"
+import { findCircuitPhoto, circuitPhotoSrc } from "@/data/circuit-photos"
 import { getCircuitTravelAction } from "@/actions/db/circuit-travel-actions"
 import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { PageContainer, PageIntro } from "@/components/design/page-intro"
@@ -22,12 +25,38 @@ import { CircuitIndexList } from "./_components/circuit-index-list"
 export const revalidate = 3600
 
 const loadEntries = cache(async () => {
-  const [hubs, guided, travel] = await Promise.all([
+  const today = new Date().toISOString().slice(0, 10)
+  const [hubs, guided, travel, races] = await Promise.all([
     getHubCircuitsAction(),
     getCircuitsWithGrandstandsAction(),
-    getCircuitTravelAction()
+    getCircuitTravelAction(),
+    getRacesAction({ startDate: today, excludeCancelled: true })
   ])
   const allHubs = hubs.isSuccess ? hubs.data : []
+  const details = Object.fromEntries(
+    allHubs.map(circuit => {
+      const slug = slugify(circuit.name)
+      const photo = findCircuitPhoto(slug, "photo-hero")
+      const next = (races.isSuccess ? races.data : [])
+        .filter(race => race.circuit_id === circuit.id)
+        .sort((first, second) => +first.date - +second.date)[0]
+      return [
+        slug,
+        {
+          image: photo ? circuitPhotoSrc(photo, photo.sizes[0].width) : null,
+          alt: photo?.alt ?? circuit.name,
+          date: next
+            ? new Date(next.date).toLocaleDateString("en-US", {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+                timeZone: "UTC"
+              })
+            : null
+        }
+      ]
+    })
+  )
   const guidedCircuits = guided.isSuccess ? guided.data : []
   const listed = travel.isSuccess
     ? listedHubCircuits(
@@ -37,6 +66,7 @@ const loadEntries = cache(async () => {
     : allHubs
   return {
     entries: circuitIndexEntries(listed, guidedCircuits),
+    details,
     seriesEntries: circuitIndexEntries(allHubs, guidedCircuits)
   }
 })
@@ -56,7 +86,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CircuitsPage() {
-  const { entries, seriesEntries } = await loadEntries()
+  const { entries, seriesEntries, details } = await loadEntries()
   const { entries: circuits } = circuitIndexView(
     entries,
     undefined,
@@ -93,10 +123,18 @@ export default async function CircuitsPage() {
 
       <Suspense
         fallback={
-          <CircuitIndexList entries={entries} seriesEntries={seriesEntries} />
+          <CircuitIndexList
+            entries={entries}
+            seriesEntries={seriesEntries}
+            details={details}
+          />
         }
       >
-        <CircuitIndexClient entries={entries} seriesEntries={seriesEntries} />
+        <CircuitIndexClient
+          entries={entries}
+          seriesEntries={seriesEntries}
+          details={details}
+        />
       </Suspense>
     </PageContainer>
   )
