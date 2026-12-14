@@ -83,6 +83,25 @@ describe("CompletedRaceState", () => {
     expect(html).not.toContain("<table")
   })
 
+  it("renders both the cancellation announcement and Sprint result link for MotoGP Australia 2026", () => {
+    const html = render({
+      slug: "grand-prix-of-australia-2026-motogp-2026",
+      followOn: null
+    })
+    const body = text(html)
+    expect(body).toContain("Race cancelled")
+    expect(body).toContain("medical helicopter")
+    expect(body).toContain("Marc Marquez")
+    expect(body).toContain("Official announcement on motogp.com")
+    expect(body).toContain("Sprint result on motogp.com")
+    expect(html).toContain(
+      'href="https://www.motogp.com/en/news/2026/10/25/motogp-grand-prix-race-at-phillip-island-cancelled/1180939"'
+    )
+    expect(html).toContain(
+      'href="https://resources.motogp.com/files/results/2026/AUS/MotoGP/SPR/Classification.pdf"'
+    )
+  })
+
   it("links the series' next race when there is no later edition", () => {
     const html = render({
       slug: "24-hours-of-le-mans-2026-wec-2026",

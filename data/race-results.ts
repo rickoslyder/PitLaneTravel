@@ -56,6 +56,8 @@ export type CancelledRaceResultRecord = {
   note: string
   /** The series' official announcement or results page. */
   sourceUrl: string
+  /** Optional official Sprint classification link when the Sprint ran. */
+  sprintSourceUrl?: string
 }
 
 export type RaceResultEntry = RaceResultRecord | CancelledRaceResultRecord
@@ -2455,9 +2457,11 @@ export const RACE_RESULTS: readonly RaceResultEntry[] = [
   {
     slug: "grand-prix-of-australia-2026-motogp-2026",
     cancelled: true,
-    note: "This race did not take place. The Sunday MotoGP Grand Prix at Phillip Island on October 25, 2026 was cancelled.",
+    note: "This race did not take place. The Sunday MotoGP Grand Prix at Phillip Island on October 25, 2026 was cancelled because limited visibility affected the medical helicopter. The Saturday Sprint ran on October 24, 2026 and was won by Marc Marquez in 19:09.411 over 13 laps.",
     sourceUrl:
-      "https://www.motogp.com/en/gp-results/2026/aus/motogp/rac/classification"
+      "https://www.motogp.com/en/news/2026/10/25/motogp-grand-prix-race-at-phillip-island-cancelled/1180939",
+    sprintSourceUrl:
+      "https://resources.motogp.com/files/results/2026/AUS/MotoGP/SPR/Classification.pdf"
   },
   {
     slug: "qatar-1812km-2026-wec-2026",

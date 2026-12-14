@@ -52,6 +52,11 @@ describe("race results data", () => {
       expect(result.sourceUrl, result.slug).toMatch(officialSource)
       if (result.cancelled) {
         expect(result.note, result.slug).toContain("did not take place")
+        if (result.sprintSourceUrl) {
+          expect(result.sprintSourceUrl, result.slug).toMatch(
+            /^https:\/\/resources\.motogp\.com\//
+          )
+        }
         continue
       }
       expect(result.podium.length).toBeGreaterThanOrEqual(3)

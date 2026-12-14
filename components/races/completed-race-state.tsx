@@ -18,7 +18,7 @@ const TD_CLASS = "border-b py-2 pr-4 last:border-0"
 
 function sourceLabel(url: string): string {
   try {
-    return new URL(url).hostname.replace(/^www\./, "")
+    return new URL(url).hostname.replace(/^(www|resources)\./, "")
   } catch {
     return "the official results page"
   }
@@ -122,6 +122,19 @@ function CancelledBody({ result }: { result: CancelledRaceResultRecord }) {
         >
           Official announcement on {sourceLabel(result.sourceUrl)}
         </a>
+        {result.sprintSourceUrl ? (
+          <>
+            {" · "}
+            <a
+              href={result.sprintSourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-4"
+            >
+              Sprint result on {sourceLabel(result.sprintSourceUrl)}
+            </a>
+          </>
+        ) : null}
         .
       </p>
     </>
