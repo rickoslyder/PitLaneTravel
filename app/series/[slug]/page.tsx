@@ -153,6 +153,14 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
               View full calendar →
             </Link>
           </div>
+          {series.slug === "f1" ? (
+            <Link
+              href="/f1-support-races"
+              className="text-primary block text-sm hover:underline"
+            >
+              Which weekends have a Sprint, F2, F3, F1 Academy or Supercup →
+            </Link>
+          ) : null}
 
           {upcoming.length > 0 ? (
             <RaceGrid
