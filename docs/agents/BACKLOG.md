@@ -2,10 +2,10 @@
 
 Prioritized work queue for autonomous T3 runs and lead-loop execution. Read [`AGENTS.md`](../../AGENTS.md) and [`docs/agents/DECISIONS.md`](./DECISIONS.md) before acting.
 
-- **Last synced with live GitHub PRs:** 2026-12-14 02:23 UTC (`main` at `c822e102`, 10 open PRs; PRs `#296` and `#297` merged to `main`; all 10 open PRs passing CI on their current heads; `#223` now `conflicting` with `#296` on `app/layout.tsx`, and `#261` still `conflicting` in 59 files).
+- **Last synced with live GitHub PRs:** 2026-12-14 05:26 UTC (`main` at `c822e102`, 20 open PRs: 10 existing PRs plus 10 stacked Newsletter Phase 1 PRs `#298`–`#307`; all 20 passing CI on their current heads; `#223` and `#261` remain `conflicting`; `NL-05` signup-form worker `54ebfa98` actively running).
 - **Allowed statuses:** `todo` | `in-progress` (with branch or PR) | `blocked-on-Richard` (with exact question + options) | `done`.
 - **Preview access status:** Vercel Authentication was turned off on 2026-12-11 and previews are public. Note: Vercel's Ignored Build Step skipped the initial preview build on PR `#282` (`bd1aecd2`).
-- **Rules gate:** `/workspace/state/bin/pitlane-rules-check --diff origin/main...HEAD --repo . --mode merge` should run on every PR before it is handed to Richard or merged. PRs `#258`, `#291`, `#292`, `#262`, `#293`, and `#295` all returned `RESULT PASS`.
+- **Rules gate:** `/workspace/state/bin/pitlane-rules-check --diff origin/main...HEAD --repo . --mode merge` should run on every PR before it is handed to Richard or merged. PRs `#258`, `#291`, `#292`, `#262`, `#293`, `#295`, `#298`, and `#303` returned `RESULT PASS`; `#299`–`#302` and `#304`–`#307` hit only the expected `BLOCK PLACEHOLDER` on the intentional `[POSTAL ADDRESS PENDING]` fail-closed sentinel (plus one CSS `color-scheme` false-positive warn on `#304`).
 
 ## Priority queue overview
 
@@ -23,6 +23,7 @@ Prioritized work queue for autonomous T3 runs and lead-loop execution. Read [`AG
 | 10 | `BL-10` | Guide "Where next" lists as prose (PR #287) | `done` (merged by Richard) | `7e42e5b8` |
 | 11 | `BL-11` | `/image-credits` is a 73,000-pixel single column (design) | `todo` (design PR; wait for #258/#283 to avoid 3-way conflict on `image-credits/page.tsx`) | unassigned |
 | 12 | `BL-12` | Production React `#418` hydration error on 6 IndyCar race pages (Cloudflare Email Obfuscation) | `blocked-on-Richard` (Cloudflare Scrape Shield setting) | `7e42e5b8` |
+| 13 | `BL-13` | Newsletter Phase 1 stacked PRs (`#298`–`#307` + active `NL-05` worker `54ebfa98`) | `blocked-on-Richard` (schema/auth/email/routes: owner review & merge) | newsletter campaign (`54ebfa98`) |
 
 ---
 
@@ -149,15 +150,41 @@ Prioritized work queue for autonomous T3 runs and lead-loop execution. Read [`AG
 - **Exact question for Richard:** **(A) Disable Cloudflare Scrape Shield → Email Address Obfuscation on `pitlanetravel.com` (recommended — stops Cloudflare mutating Next.js SSR HTML)**, or **(B) Keep Cloudflare Email Obfuscation on and approve a code PR that avoids/wraps plaintext email addresses in rendered prose**.
 - **Owner thread:** `7e42e5b8`.
 
+### `BL-13` — Newsletter Phase 1 stacked PRs (`#298`–`#307` + active `NL-05` worker)
+
+- **Goal:** Review, reconcile stack overlaps, and merge the Newsletter Phase 1 PR stack (schema/migration `0012`, tokens/settings kill switch, double opt-in signup, confirmation page/email, preferences page + `/n/*` analytics exclusion, unsubscribe page + RFC 8058 one-click endpoint, weekly digest template, item collector cron, send gates, and leak scan). All public signup/sending stays gated off behind `NEWSLETTER_SIGNUP_ENABLED` / `NEWSLETTER_SENDING_ENABLED` and `[POSTAL ADDRESS PENDING]`.
+- **Status:** `blocked-on-Richard` (schema, migrations, auth/user consent, transactional email, analytics suppression, and new `/n/*` routes are strictly owner-merge outside IndyCar/content merge rights; `NL-05` signup-form worker `54ebfa98` is still actively running).
+- **Preview & rules verification (2026-12-14):**
+  - **PR #307** (`/workspace/state/review/pitlane-lead/2026-12-14/pr-307/`): `/n/unsubscribe/test-token-check` renders cleanly at 1440px and 390px (200 OK, 1 `h1`, 0 overflow, 0 console/page/HTTP errors, `noindex, nofollow`, `no-referrer`, no canonical); `GET /n/u/test-token-check` returns `302` to `/n/unsubscribe/test-token-check` with `X-Robots-Tag: noindex, nofollow`.
+  - **PR #305 & #306** (`/workspace/state/review/pitlane-lead/2026-12-14/pr-{305,306}/`): `/n/preferences/test-token-check` and `/n/confirm/test-token-check` return `404` while `NEWSLETTER_SIGNUP_ENABLED` is off; `/` and `/races` render cleanly at 1440px/390px with zero console/page/HTTP errors.
+  - **Rules gate:** `#298` and `#303` return `RESULT PASS`; `#299`–`#302` and `#304`–`#307` hit only the expected `BLOCK PLACEHOLDER` on the intentional `[POSTAL ADDRESS PENDING]` fail-closed sentinel.
+- **Four stack integration items surfaced before merging `#298`–`#307` together:**
+  1. **Analytics banner on `#307` (`/n/unsubscribe/[token]`):** Because `#307` is stacked on `#300` without `#305`'s `lib/analytics/excluded-routes.ts`, the "Usage analytics" consent banner renders on `/n/unsubscribe/[token]`. Accepting analytics there before `#305` lands would transmit the tokenized URL. Merge `#305` (or its `/n/*` analytics exclusion) with or before `#307` and `#306`.
+  2. **Overlapping `PublicShell` layouts across `#305`, `#306`, `#307`:** `#306` adds `app/n/layout.tsx`, while `#305` (`app/n/preferences/layout.tsx`) and `#307` (`app/n/unsubscribe/layout.tsx`) each add route-scoped `PublicShell` layouts. Reconcile before merging together so `/n/preferences` and `/n/unsubscribe` do not render nested headers/footers.
+  3. **`List-Unsubscribe` endpoint mismatch (`#306` vs `#307`):** `#306` sets confirmation email `List-Unsubscribe` to `/n/unsubscribe/[token]` without `mailto:`, whereas `#307` implements RFC 8058 one-click `POST` at `/n/u/[token]` via `lib/newsletter/list-unsubscribe.ts`. Wire `#306` to `#307`'s helper during integration.
+  4. **Two unresolved P2 review threads on `#301` (`lib/newsletter/gates/g2-live-page.ts`, inherited from `#299`):** (a) `EventScheduled` normalizes to `"scheduled"` rather than the DB's `"upcoming"`, causing Gate 2 and Gate 5 to disagree; (b) `weekend_start` reads `SportsEvent.startDate`, which `app/races/[id]/page.tsx` populates from `raceRow.date` rather than `weekend_start`.
+- **Exact question for Richard:** **(A) Wait for `NL-05` to finish, then have the newsletter stack reconcile items 1–4 before owner merge in dependency order (`#298` -> `#300` -> `#299`/`#301`/`#302`/`#303`/`#304` -> `#305`/`#306`/`#307`)**, or **(B) Start merging base PRs `#298` and `#300` now and resolve items 1–4 on top of `main`**.
+- **Owner thread:** newsletter campaign (`54ebfa98` active for `NL-05`).
+
 ---
 
-## Live open PR snapshot (2026-12-14 02:23 UTC)
+## Live open PR snapshot (2026-12-14 05:26 UTC)
 
-All 10 open PRs in `rickoslyder/PitLaneTravel` checked against GitHub on 2026-12-14 (`main` @ `c822e102`):
+All 20 open PRs in `rickoslyder/PitLaneTravel` checked against GitHub on 2026-12-14 (`main` @ `c822e102`):
 
 | PR | Branch | State | Behind `main` | Mergeability | CI | Backlog |
 |---|---|---|---|---|---|---|
-| [#284](https://github.com/rickoslyder/PitLaneTravel/pull/284) | `docs/lead-state` | open | 0 after this sync | `mergeable` | passing | rolling state PR |
+| [#284](https://github.com/rickoslyder/PitLaneTravel/pull/284) | `docs/lead-state` | open | 0 | `mergeable` | passing | rolling state PR |
+| [#298](https://github.com/rickoslyder/PitLaneTravel/pull/298) | `nl/p1-01-schema` | open | 0 | `mergeable` | passing | `BL-13` (Newsletter P1 base schema) |
+| [#299](https://github.com/rickoslyder/PitLaneTravel/pull/299) | `nl/p1-10-gates` | open | 0 | `mergeable` | passing | `BL-13` (Newsletter P1 send gates) |
+| [#300](https://github.com/rickoslyder/PitLaneTravel/pull/300) | `nl/p1-02-tokens` | open | 0 | `mergeable` | passing | `BL-13` (Newsletter P1 tokens/settings) |
+| [#301](https://github.com/rickoslyder/PitLaneTravel/pull/301) | `nl/p1-11-leak-scan` | open | 0 | `mergeable` | passing | `BL-13` (Newsletter P1 leak scan; 2 open P2s on `g2-live-page.ts`) |
+| [#302](https://github.com/rickoslyder/PitLaneTravel/pull/302) | `nl/p1-03-signup` | open | 0 | `mergeable` | passing | `BL-13` (Newsletter P1 signup action) |
+| [#303](https://github.com/rickoslyder/PitLaneTravel/pull/303) | `nl/p1-09-item-collector` | open | 0 | `mergeable` | passing | `BL-13` (Newsletter P1 item collector cron) |
+| [#304](https://github.com/rickoslyder/PitLaneTravel/pull/304) | `nl/p1-08-digest-template` | open | 0 | `mergeable` | passing | `BL-13` (Newsletter P1 digest template) |
+| [#305](https://github.com/rickoslyder/PitLaneTravel/pull/305) | `nl/p1-06-preferences` | open | 0 | `mergeable` | passing | `BL-13` (Newsletter P1 preferences + `/n/*` analytics exclusion) |
+| [#306](https://github.com/rickoslyder/PitLaneTravel/pull/306) | `nl/p1-04-confirm` | open | 0 | `mergeable` | passing | `BL-13` (Newsletter P1 confirm page/email) |
+| [#307](https://github.com/rickoslyder/PitLaneTravel/pull/307) | `nl/p1-07-unsubscribe` | open | 0 | `mergeable` | passing | `BL-13` (Newsletter P1 unsubscribe; preview-verified) |
 | [#258](https://github.com/rickoslyder/PitLaneTravel/pull/258) | `cursor/licensed-track-maps-3e72` | open | 8 | `mergeable` | passing | `BL-03` / `BL-05` |
 | [#283](https://github.com/rickoslyder/PitLaneTravel/pull/283) | `fix/polish-image-credits-title-home-h1` | open | 14 | `mergeable` | passing | `BL-06` / `BL-05` |
 | [#223](https://github.com/rickoslyder/PitLaneTravel/pull/223) | `fix/races-hydration-418` | open | 18 | `conflicting` | passing (pre-#296 head) | `BL-04` / `BL-05` (superseded by `#296`) |
@@ -171,9 +198,9 @@ All 10 open PRs in `rickoslyder/PitLaneTravel` checked against GitHub on 2026-12
 ### Operational notes surfaced during live checks
 
 - **Production Clerk warning (observed 2026-12-09):** `www.pitlanetravel.com` logs `"Clerk has been loaded with development keys"` in the browser console. Production env var changes are on the denylist — flag to Richard, do not change autonomously. The same warning appears on every Vercel preview (expected there).
-- **Vercel Ignored Build Step (observed 2026-12-13):** Vercel reported `Canceled by Ignored Build Step` on the initial pushes of PRs `#282`, `#291`, `#292`, `#293`, `#295`, and on `#262`'s test-only commit (`a3ae94e6`). Subsequent real/merge/trigger pushes on `#291`, `#292`, `#262`, and `#293` deployed normally to Ready previews; `#295` merged to `main` (`7afdc39a`). `#282` remains on its initial skipped head; `#296` deployed Ready.
+- **Vercel Ignored Build Step (observed 2026-12-13):** Vercel reported `Canceled by Ignored Build Step` on the initial pushes of PRs `#282`, `#291`, `#292`, `#293`, `#295`, and on `#262`'s test-only commit (`a3ae94e6`). Subsequent real/merge/trigger pushes on `#291`, `#292`, `#262`, and `#293` deployed normally to Ready previews; `#295` merged to `main` (`7afdc39a`). `#282` remains on its initial skipped head; `#296` and `#298`–`#307` deployed Ready.
 - **Shared checkouts carry unstaged deletions (observed 2026-12-13):** `/workspace/t3/PitLaneTravel` (on `main`) and `/workspace/t3/worktrees/feat-licensed-track-maps` both show six deleted-in-working-tree files (`app/admin/coverage/page.tsx`, `app/admin/coverage/_components/coverage-table.tsx`, `components/coverage/coverage-badge.tsx` + test, `components/coverage/freshness-note.tsx`, `components/coverage/public-coverage-wiring.test.ts`). Left untouched (never discard uncommitted edits in a shared checkout). Richard: **(A) these deletions are intended and should be committed as their own PR**, or **(B) they are leftovers and you will restore them**.
-- **Local branch `feat/newsletter-p1-schema`:** exists locally at `11b1a1ed` with no commits and no PR; its worker thread failed on December 13 at 07:31 UTC. Schema and migration work is a Richard-only merge; not picked up by the lead loop.
+- **Local branch `feat/newsletter-p1-schema`:** leftover empty branch at `11b1a1ed` from an earlier failed worker; superseded by the active `nl/p1-*` PR stack (`#298`–`#307`, tracked in `BL-13`).
 - **Machine memory:** this box has 16 GB with about 3 to 7 GB free. One `tsc` or `next build` at a time; workers were told to check `free -m` before heavy commands and to skip local `next build`. `npx vitest run --maxWorkers=2` needs `--minWorkers=1` on this repo's vitest 2.1.9.
 - **Long stalls:** occasional tool calls still stall for ~1–2 hours with no repo changes during them. Check `date -u` before trusting relative timings.
 - **Production React hydration `#418` (root-caused 2026-12-13 20:00 UTC):** tracked in `BL-12` above — caused by Cloudflare Scrape Shield Email Address Obfuscation mutating SSR HTML on pages containing plaintext `@` email addresses.
