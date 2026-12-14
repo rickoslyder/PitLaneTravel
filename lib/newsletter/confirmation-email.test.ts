@@ -103,6 +103,7 @@ import {
   type ConfirmationEmailDataStore,
   type ConfirmationEmailSendPayload
 } from "./confirmation-email"
+import { LIST_UNSUBSCRIBE_MAILTO } from "./list-unsubscribe"
 import {
   consumeToken,
   hashToken,
@@ -354,17 +355,19 @@ describe("createResendConfirmationEmailSender", () => {
     expect(payload.text).not.toContain("utm_")
 
     const listUnsub = payload.headers["List-Unsubscribe"]
-    expect(listUnsub).toMatch(
-      /^<https:\/\/www\.pitlanetravel\.com\/n\/unsubscribe\/[A-Za-z0-9_-]{43}>$/
+    const unsubMatch = listUnsub.match(
+      /^<https:\/\/www\.pitlanetravel\.com\/n\/u\/([A-Za-z0-9_-]{43})>, <(.+)>$/
     )
+    expect(unsubMatch).not.toBeNull()
+    expect(unsubMatch![2]).toBe(LIST_UNSUBSCRIBE_MAILTO)
     expect(payload.headers["List-Unsubscribe-Post"]).toBe(
       "List-Unsubscribe=One-Click"
     )
-    const unsubUrl = listUnsub.slice(1, -1)
+    const unsubRawToken = unsubMatch![1]!
+    const unsubUrl = `https://www.pitlanetravel.com/n/unsubscribe/${unsubRawToken}`
     expect(payload.html).toContain(`href="${unsubUrl}"`)
     expect(payload.text).toContain(unsubUrl)
 
-    const unsubRawToken = unsubUrl.split("/n/unsubscribe/")[1]!
     expect(dataStore.tokens).toHaveLength(1)
     expect(dataStore.tokens[0].purpose).toBe("unsubscribe")
     expect(dataStore.tokens[0].tokenHash).toBe(hashToken(unsubRawToken, env))
