@@ -170,6 +170,30 @@ describe("diffFacts", () => {
     expect(second.baselines).toHaveLength(0)
   })
 
+  it("emits a candidate when a value returns to an earlier value", () => {
+    const start = {
+      date: "2027-07-23T00:00:00.000Z",
+      weekendStart: "2027-07-23T00:00:00.000Z",
+      weekendEnd: "2027-07-25T00:00:00.000Z"
+    }
+    const moved = {
+      date: "2027-07-30T00:00:00.000Z",
+      weekendStart: "2027-07-30T00:00:00.000Z",
+      weekendEnd: "2027-08-01T00:00:00.000Z"
+    }
+    const a = buildObservedFacts([race(start)], [], notOnSale)
+    const b = buildObservedFacts([race(moved)], [], notOnSale)
+
+    const forward = diffFacts(b, asPrior(a))
+    expect(forward.candidates).toHaveLength(1)
+    expect(forward.candidates[0].changeType).toBe("date-moved")
+
+    // B returns to A: the restoration is a change against the latest snapshot.
+    const back = diffFacts(a, asPrior(b))
+    expect(back.candidates).toHaveLength(1)
+    expect(back.candidates[0].changeType).toBe("date-moved")
+  })
+
   it("records a first-seen fact as a baseline, not a candidate", () => {
     const current = buildObservedFacts([race()], [], onSale)
 
