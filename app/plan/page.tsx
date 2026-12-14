@@ -7,6 +7,8 @@ import { homeCrumb, planCrumb } from "@/lib/breadcrumbs"
 import { getPackagesAvailability } from "@/lib/packages-availability"
 import { accountNav, planTools } from "@/lib/site-nav"
 
+export const revalidate = 3600
+
 export const metadata: Metadata = {
   title: "Plan Your Race Trip | PitLane Travel",
   description:

@@ -120,7 +120,11 @@ function markdownComponents(
     a: ({ href, children }) => {
       if (!href) return <>{children}</>
       if (href.startsWith("/")) {
-        return <Link href={href}>{children}</Link>
+        return (
+          <Link href={href} prefetch={false}>
+            {children}
+          </Link>
+        )
       }
       const rel = guideAffiliateRel(href)
       if (rel) {

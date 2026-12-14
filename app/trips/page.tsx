@@ -1,6 +1,6 @@
 "use server"
 
-import { auth } from "@clerk/nextjs/server"
+import { getAuthedUserId } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import { getUserTripsAction } from "@/actions/db/trips-actions"
 import { PageContainer, PageIntro } from "@/components/design/page-intro"
@@ -9,7 +9,7 @@ import { EmptyTrips } from "./_components/empty-trips"
 import AdminCheckWrapper from "./_components/admin-check"
 
 export default async function TripsPage() {
-  const { userId } = await auth()
+  const userId = await getAuthedUserId()
 
   if (!userId) {
     redirect("/login")

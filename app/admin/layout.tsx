@@ -1,7 +1,7 @@
 "use server"
 
 import "@/app/global-styles"
-import { auth } from "@clerk/nextjs/server"
+import { getAuthedUserId } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import { getProfileAction } from "@/actions/db/profiles-actions"
 import { AdminSidebar } from "./_components/admin-sidebar"
@@ -11,7 +11,7 @@ export default async function AdminLayout({
 }: {
   children: React.ReactNode
 }) {
-  const { userId } = await auth()
+  const userId = await getAuthedUserId()
 
   if (!userId) {
     redirect("/")

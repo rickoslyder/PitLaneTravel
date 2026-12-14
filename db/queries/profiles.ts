@@ -22,6 +22,47 @@ import { eq } from "drizzle-orm"
 import { clerkClient } from "@clerk/nextjs/server"
 import { log } from "@/lib/log"
 
+const ENSURED_PROFILE_USER_IDS_MAX = 2000
+const ensuredProfileUserIds = new Set<string>()
+const inFlightProfileEnsures = new Map<string, Promise<void>>()
+
+export function resetEnsuredProfilesCacheForTesting(): void {
+  ensuredProfileUserIds.clear()
+  inFlightProfileEnsures.clear()
+}
+
+export async function ensureProfileForUser(userId: string): Promise<void> {
+  if (!userId || ensuredProfileUserIds.has(userId)) return
+
+  const pending = inFlightProfileEnsures.get(userId)
+  if (pending) return pending
+
+  const task = (async () => {
+    try {
+      await db
+        .insert(profilesTable)
+        .values({
+          userId,
+          isAdmin: false
+        })
+        .onConflictDoNothing({ target: profilesTable.userId })
+
+      if (ensuredProfileUserIds.size >= ENSURED_PROFILE_USER_IDS_MAX) {
+        const oldest = ensuredProfileUserIds.values().next().value
+        if (oldest !== undefined) ensuredProfileUserIds.delete(oldest)
+      }
+      ensuredProfileUserIds.add(userId)
+    } catch (error) {
+      console.error("[Profiles] Failed to ensure profile for user:", error)
+    } finally {
+      inFlightProfileEnsures.delete(userId)
+    }
+  })()
+
+  inFlightProfileEnsures.set(userId, task)
+  return task
+}
+
 export async function createProfile(
   profile: InsertProfile
 ): Promise<ActionState<SelectProfile>> {
@@ -59,20 +100,33 @@ export async function createProfile(
     }
   } catch (error) {
     console.error("[Profiles] Error creating profile:", error)
-    console.error("[Profiles] Error name:", error instanceof Error ? error.name : "Unknown")
-    console.error("[Profiles] Error message:", error instanceof Error ? error.message : "Unknown")
-    console.error("[Profiles] Error stack:", error instanceof Error ? error.stack : "Unknown")
+    console.error(
+      "[Profiles] Error name:",
+      error instanceof Error ? error.name : "Unknown"
+    )
+    console.error(
+      "[Profiles] Error message:",
+      error instanceof Error ? error.message : "Unknown"
+    )
+    console.error(
+      "[Profiles] Error stack:",
+      error instanceof Error ? error.stack : "Unknown"
+    )
 
     // Check for specific error types
     if (error instanceof Error) {
       if (error.message.includes("duplicate key")) {
         return { isSuccess: false, message: "Profile already exists" }
       }
-      if (error.message.includes("relation") || error.message.includes("column")) {
+      if (
+        error.message.includes("relation") ||
+        error.message.includes("column")
+      ) {
         console.error("[Profiles] Database schema error detected")
-        return { 
-          isSuccess: false, 
-          message: "Database schema error. Please ensure the database is properly initialized." 
+        return {
+          isSuccess: false,
+          message:
+            "Database schema error. Please ensure the database is properly initialized."
         }
       }
     }
@@ -87,7 +141,10 @@ export async function getProfileByUserId(
   try {
     log.debug("[Profiles] Getting profile for user:", userId)
 
-    const query = db.select().from(profilesTable).where(eq(profilesTable.userId, userId))
+    const query = db
+      .select()
+      .from(profilesTable)
+      .where(eq(profilesTable.userId, userId))
     log.debug("[Profiles] Select query:", query.toSQL())
 
     const [profile] = await query
@@ -105,17 +162,30 @@ export async function getProfileByUserId(
     }
   } catch (error) {
     console.error("[Profiles] Error getting profile by user id:", error)
-    console.error("[Profiles] Error name:", error instanceof Error ? error.name : "Unknown")
-    console.error("[Profiles] Error message:", error instanceof Error ? error.message : "Unknown")
-    console.error("[Profiles] Error stack:", error instanceof Error ? error.stack : "Unknown")
+    console.error(
+      "[Profiles] Error name:",
+      error instanceof Error ? error.name : "Unknown"
+    )
+    console.error(
+      "[Profiles] Error message:",
+      error instanceof Error ? error.message : "Unknown"
+    )
+    console.error(
+      "[Profiles] Error stack:",
+      error instanceof Error ? error.stack : "Unknown"
+    )
 
     // Check for specific error types
     if (error instanceof Error) {
-      if (error.message.includes("relation") || error.message.includes("column")) {
+      if (
+        error.message.includes("relation") ||
+        error.message.includes("column")
+      ) {
         console.error("[Profiles] Database schema error detected")
-        return { 
-          isSuccess: false, 
-          message: "Database schema error. Please ensure the database is properly initialized." 
+        return {
+          isSuccess: false,
+          message:
+            "Database schema error. Please ensure the database is properly initialized."
         }
       }
     }
@@ -154,9 +224,18 @@ export async function updateProfile(
     }
   } catch (error) {
     console.error("[Profiles] Error updating profile:", error)
-    console.error("[Profiles] Error name:", error instanceof Error ? error.name : "Unknown")
-    console.error("[Profiles] Error message:", error instanceof Error ? error.message : "Unknown")
-    console.error("[Profiles] Error stack:", error instanceof Error ? error.stack : "Unknown")
+    console.error(
+      "[Profiles] Error name:",
+      error instanceof Error ? error.name : "Unknown"
+    )
+    console.error(
+      "[Profiles] Error message:",
+      error instanceof Error ? error.message : "Unknown"
+    )
+    console.error(
+      "[Profiles] Error stack:",
+      error instanceof Error ? error.stack : "Unknown"
+    )
     return { isSuccess: false, message: "Failed to update profile" }
   }
 }
@@ -166,7 +245,10 @@ export async function updateProfileByStripeCustomerId(
   data: Partial<InsertProfile>
 ): Promise<ActionState<SelectProfile>> {
   try {
-    log.debug("[Profiles] Updating profile by Stripe customer ID:", stripeCustomerId)
+    log.debug(
+      "[Profiles] Updating profile by Stripe customer ID:",
+      stripeCustomerId
+    )
     log.debug("[Profiles] Update data:", data)
 
     const query = db
@@ -179,7 +261,10 @@ export async function updateProfileByStripeCustomerId(
     const [updatedProfile] = await query
 
     if (!updatedProfile) {
-      log.debug("[Profiles] No profile found with Stripe customer ID:", stripeCustomerId)
+      log.debug(
+        "[Profiles] No profile found with Stripe customer ID:",
+        stripeCustomerId
+      )
       return {
         isSuccess: false,
         message: "Profile not found by Stripe customer ID"
@@ -193,10 +278,22 @@ export async function updateProfileByStripeCustomerId(
       data: updatedProfile
     }
   } catch (error) {
-    console.error("[Profiles] Error updating profile by stripe customer ID:", error)
-    console.error("[Profiles] Error name:", error instanceof Error ? error.name : "Unknown")
-    console.error("[Profiles] Error message:", error instanceof Error ? error.message : "Unknown")
-    console.error("[Profiles] Error stack:", error instanceof Error ? error.stack : "Unknown")
+    console.error(
+      "[Profiles] Error updating profile by stripe customer ID:",
+      error
+    )
+    console.error(
+      "[Profiles] Error name:",
+      error instanceof Error ? error.name : "Unknown"
+    )
+    console.error(
+      "[Profiles] Error message:",
+      error instanceof Error ? error.message : "Unknown"
+    )
+    console.error(
+      "[Profiles] Error stack:",
+      error instanceof Error ? error.stack : "Unknown"
+    )
     return {
       isSuccess: false,
       message: "Failed to update profile by Stripe customer ID"
@@ -210,7 +307,9 @@ export async function deleteProfile(
   try {
     log.debug("[Profiles] Deleting profile for user:", userId)
 
-    const query = db.delete(profilesTable).where(eq(profilesTable.userId, userId))
+    const query = db
+      .delete(profilesTable)
+      .where(eq(profilesTable.userId, userId))
     log.debug("[Profiles] Delete query:", query.toSQL())
 
     await query
@@ -223,9 +322,18 @@ export async function deleteProfile(
     }
   } catch (error) {
     console.error("[Profiles] Error deleting profile:", error)
-    console.error("[Profiles] Error name:", error instanceof Error ? error.name : "Unknown")
-    console.error("[Profiles] Error message:", error instanceof Error ? error.message : "Unknown")
-    console.error("[Profiles] Error stack:", error instanceof Error ? error.stack : "Unknown")
+    console.error(
+      "[Profiles] Error name:",
+      error instanceof Error ? error.name : "Unknown"
+    )
+    console.error(
+      "[Profiles] Error message:",
+      error instanceof Error ? error.message : "Unknown"
+    )
+    console.error(
+      "[Profiles] Error stack:",
+      error instanceof Error ? error.stack : "Unknown"
+    )
     return { isSuccess: false, message: "Failed to delete profile" }
   }
 }

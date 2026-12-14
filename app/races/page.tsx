@@ -1,7 +1,3 @@
-"use server"
-
-import { getAuthedUserId } from "@/lib/auth"
-import { redirect } from "next/navigation"
 import { HeroSection } from "@/components/races/HeroSection"
 import { RaceTrail } from "@/components/races/race-trail"
 import { RacesCriticalCss } from "@/components/races/races-critical-css"
@@ -9,7 +5,6 @@ import { RacesPage } from "@/components/races/RacesPage"
 import { racesIndexTrail } from "@/lib/race-trail"
 import { getRacesAction } from "@/actions/db/races-actions"
 import { listRaceIdsWithTicketListingsAction } from "@/actions/db/ticket-listing-actions"
-import { getProfileByUserId } from "@/db/queries/profiles"
 import { getPublicCoverageSummariesAction } from "@/actions/db/public-coverage-actions"
 import { coverageByRaceId } from "@/lib/public-coverage"
 import { startOfUtcDay } from "@/lib/race-calendar-window"
@@ -20,9 +15,8 @@ import {
   racesPageTitle
 } from "./metadata"
 
-// This module is "use server", so Next rejects a non-async `metadata` export.
-// Race detail uses the same generateMetadata shape. The object, including the
-// PR 122/125 canonical and Open Graph fields, stays in ./metadata.
+export const revalidate = 3600
+
 export async function generateMetadata() {
   return racesMetadata
 }
@@ -30,15 +24,6 @@ export async function generateMetadata() {
 export default async function RacesServerPage() {
   // The calendar is in this response, not a later suspense slot. The shell
   // footer stays outside <main>, after the grid, so it is not painted above it.
-  const userId = await getAuthedUserId()
-  if (userId) {
-    // return redirect("/login")
-    const { data: profile } = await getProfileByUserId(userId)
-    if (!profile) {
-      return redirect("/signup")
-    }
-  }
-
   const listing = await loadRacesListing()
 
   return (

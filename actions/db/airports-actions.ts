@@ -7,6 +7,7 @@ import { findAirportCoordinates, findNearbyAirports } from "@/lib/google-places"
 import { eq, and, or, isNull } from "drizzle-orm"
 import { Duffel } from "@duffel/api"
 import { requireAdmin, AuthError } from "@/lib/auth"
+import { PUBLIC_CACHE_TAGS, revalidatePublicTags } from "@/lib/public-cache"
 
 const duffel = new Duffel({
   token: process.env.DUFFEL_ACCESS_TOKEN || ""
@@ -48,6 +49,14 @@ export async function syncAirportCoordinatesAction(): Promise<ActionState<number
         
         updatedCount++
       }
+    }
+
+    if (updatedCount > 0) {
+      revalidatePublicTags(
+        PUBLIC_CACHE_TAGS.circuitTravel,
+        PUBLIC_CACHE_TAGS.circuits,
+        PUBLIC_CACHE_TAGS.races
+      )
     }
 
     return {

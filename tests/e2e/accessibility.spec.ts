@@ -8,6 +8,7 @@ import {
   E2E_IMAGELESS_CIRCUIT_NAME,
   E2E_RACE_SLUG,
   expect,
+  revalidatePublicCacheForE2e,
   test
 } from "./fixtures"
 import { slugify } from "../../lib/series"
@@ -1241,10 +1242,12 @@ test.describe("circuit hub photographs", () => {
         FROM series WHERE slug = ${"f1"}
       `
     })
+    await revalidatePublicCacheForE2e(["/circuits/albert-park-circuit"])
   })
 
   test.afterAll(async () => {
     await onDisposableDatabase(removePhotoCircuit)
+    await revalidatePublicCacheForE2e(["/circuits/albert-park-circuit"])
   })
 
   test("the hero loads first, is credited and fits a 375px screen", async ({
@@ -1311,29 +1314,51 @@ test.describe("circuit hubs for every series", () => {
   test.describe("without JavaScript", () => {
     test.use({ javaScriptEnabled: false })
 
-    test("the index filters circuits by series", async ({ page }) => {
+    test("the index renders the full circuit list and filter links server-side", async ({
+      page
+    }) => {
       await page.setViewportSize({ width: 390, height: 844 })
       await expectOneMain(page, "/circuits")
       const filter = page.getByRole("navigation", { name: "Filter by series" })
       const listed = (path: string) => page.locator(`main h2 a[href="${path}"]`)
       await expect(listed(formulaOneHub)).toHaveCount(1)
       await expect(listed(formulaEHub)).toHaveCount(1)
-
-      await filter.getByRole("link", { name: "MotoGP", exact: true }).click()
-      await expect(page).toHaveURL(/\/circuits\?series=motogp$/)
-      await expect(listed(formulaOneHub)).toHaveCount(1)
-      await expect(listed(formulaEHub)).toHaveCount(0)
       await expect(
         filter.getByRole("link", { name: "MotoGP", exact: true })
-      ).toHaveAttribute("aria-current", "page")
-      await expectSequentialHeadings(page, "/circuits?series=motogp")
-      const overflow = await page.evaluate(
-        () =>
-          document.documentElement.scrollWidth -
-          document.documentElement.clientWidth
-      )
-      expect(overflow).toBeLessThanOrEqual(0)
+      ).toHaveAttribute("href", "/circuits?series=motogp")
     })
+  })
+
+  test("the index filters circuits by series on the client", async ({
+    page
+  }) => {
+    await page.setViewportSize({ width: 390, height: 844 })
+    await expectOneMain(page, "/circuits")
+    const filter = page.getByRole("navigation", { name: "Filter by series" })
+    const listed = (path: string) => page.locator(`main h2 a[href="${path}"]`)
+    await expect(listed(formulaOneHub)).toHaveCount(1)
+    await expect(listed(formulaEHub)).toHaveCount(1)
+
+    await filter.getByRole("link", { name: "MotoGP", exact: true }).click()
+    await expect(page).toHaveURL(/\/circuits\?series=motogp$/)
+    await expect(listed(formulaOneHub)).toHaveCount(1)
+    await expect(listed(formulaEHub)).toHaveCount(0)
+    await expect(
+      filter.getByRole("link", { name: "MotoGP", exact: true })
+    ).toHaveAttribute("aria-current", "page")
+
+    await expectSequentialHeadings(page, "/circuits?series=motogp")
+    await expect(listed(formulaOneHub)).toHaveCount(1)
+    await expect(listed(formulaEHub)).toHaveCount(0)
+    await expect(
+      page.locator('link[rel="canonical"]')
+    ).toHaveAttribute("href", "https://www.pitlanetravel.com/circuits")
+    const overflow = await page.evaluate(
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth
+    )
+    expect(overflow).toBeLessThanOrEqual(0)
   })
 })
 

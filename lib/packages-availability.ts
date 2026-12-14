@@ -1,12 +1,16 @@
 import "server-only"
 
 import * as React from "react"
-import { unstable_cache } from "next/cache"
 import { and, eq, gt, inArray, isNull, lte, ne, or } from "drizzle-orm"
 import { db } from "@/db/db"
 import { racesTable } from "@/db/schema/races-schema"
 import { seriesTable } from "@/db/schema/series-schema"
 import { ticketPackagesTable } from "@/db/schema/ticket-packages-schema"
+import {
+  cachedPublicRead,
+  PUBLIC_CACHE_REVALIDATE_SECONDS,
+  PUBLIC_CACHE_TAGS
+} from "@/lib/public-cache"
 import { deriveRaceStatus } from "@/lib/race-status"
 import type { RaceStatusValue } from "@/services/providers/types"
 
@@ -106,7 +110,10 @@ async function queryCandidatePackages(now: Date): Promise<CandidatePackage[]> {
     .where(
       and(
         lte(ticketPackagesTable.validFrom, now),
-        or(isNull(ticketPackagesTable.validTo), gt(ticketPackagesTable.validTo, now)),
+        or(
+          isNull(ticketPackagesTable.validTo),
+          gt(ticketPackagesTable.validTo, now)
+        ),
         ne(racesTable.status, "cancelled"),
         inArray(seriesTable.slug, [...PACKAGE_SERIES])
       )
@@ -125,22 +132,37 @@ async function queryCandidatePackages(now: Date): Promise<CandidatePackage[]> {
   }))
 }
 
-async function loadPackagesAvailability(
+async function loadPackagesAvailabilitySnapshot(
   excludeFlightPackages: boolean,
   requireF1AndMotoGP: boolean
-): Promise<PackagesAvailability> {
-  const now = new Date()
-  const rows = await queryCandidatePackages(now)
-  return computePackagesAvailability(rows, now, {
-    excludeFlightPackages,
-    requireF1AndMotoGP
-  })
+): Promise<{ siteWide: boolean; raceIds: string[] }> {
+  try {
+    const now = new Date()
+    const rows = await queryCandidatePackages(now)
+    const opts = { excludeFlightPackages, requireF1AndMotoGP }
+    const listed = rows.filter(row => isListed(row, now, opts))
+    const computed = computePackagesAvailability(rows, now, opts)
+    return {
+      siteWide: computed.siteWide,
+      raceIds: [...new Set(listed.map(row => row.raceId))]
+    }
+  } catch (error) {
+    console.error("[packages-availability] failed closed", error)
+    return { siteWide: false, raceIds: [] }
+  }
 }
 
-const loadCachedPackagesAvailability = unstable_cache(
-  loadPackagesAvailability,
+const loadCachedPackagesAvailability = cachedPublicRead(
+  loadPackagesAvailabilitySnapshot,
   ["packages-availability"],
-  { revalidate: 300, tags: ["packages-availability"] }
+  {
+    revalidate: PUBLIC_CACHE_REVALIDATE_SECONDS,
+    tags: [
+      PUBLIC_CACHE_TAGS.packagesAvailability,
+      PUBLIC_CACHE_TAGS.tickets,
+      PUBLIC_CACHE_TAGS.races
+    ]
+  }
 )
 
 type CacheFn = <T extends (...args: never[]) => unknown>(fn: T) => T
@@ -156,10 +178,17 @@ export const getPackagesAvailability = requestCache(
   ): Promise<PackagesAvailability> => {
     const resolved = { ...AVAILABILITY_DEFAULTS, ...opts }
     try {
-      return await loadCachedPackagesAvailability(
+      const snapshot = await loadCachedPackagesAvailability(
         resolved.excludeFlightPackages,
         resolved.requireF1AndMotoGP
       )
+      const raceIdSet = new Set(snapshot.raceIds)
+      return {
+        siteWide: snapshot.siteWide,
+        byRace(raceId: string) {
+          return raceIdSet.has(raceId)
+        }
+      }
     } catch (error) {
       console.error("[packages-availability] failed closed", error)
       return NO_PACKAGES

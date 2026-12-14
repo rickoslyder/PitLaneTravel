@@ -1,6 +1,6 @@
 "use server"
 
-import { auth } from "@clerk/nextjs/server"
+import { getAuthedUserId } from "@/lib/auth"
 import { NextResponse } from "next/server"
 import { duffel } from "@/lib/duffel"
 import { stripe } from "@/lib/stripe"
@@ -21,7 +21,7 @@ import { findBookingByOffer } from "@/db/queries/flight-bookings"
  */
 export async function POST(request: Request) {
   try {
-    const { userId } = await auth()
+    const userId = await getAuthedUserId()
     if (!userId) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 })
     }
@@ -35,7 +35,10 @@ export async function POST(request: Request) {
 
     const { offerId } = await request.json()
     if (!offerId || typeof offerId !== "string") {
-      return NextResponse.json({ error: "offerId is required" }, { status: 400 })
+      return NextResponse.json(
+        { error: "offerId is required" },
+        { status: 400 }
+      )
     }
 
     const { data: offer } = await duffel.offers.get(offerId)

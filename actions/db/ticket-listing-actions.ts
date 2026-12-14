@@ -2,17 +2,11 @@
 
 import { db } from "@/db/db"
 import { ticketPackagesTable, ticketsTable } from "@/db/schema"
+import { cachedPublicRead, PUBLIC_CACHE_TAGS } from "@/lib/public-cache"
 import { eq } from "drizzle-orm"
 
-/**
- * Whether this race has any ticket or package row.
- * Selects only primary keys so a missing package_type column cannot 500 the race page.
- * On a query failure, returns true so the hero keeps Find tickets.
- */
-export async function raceHasTicketListingsAction(
-  raceId: string
-): Promise<boolean> {
-  try {
+const loadCachedRaceHasTicketListings = cachedPublicRead(
+  async (raceId: string): Promise<boolean> => {
     const [ticket] = await db
       .select({ id: ticketsTable.id })
       .from(ticketsTable)
@@ -28,6 +22,38 @@ export async function raceHasTicketListingsAction(
       .limit(1)
 
     return Boolean(pkg)
+  },
+  ["public", "race-has-ticket-listings"],
+  { tags: [PUBLIC_CACHE_TAGS.tickets] }
+)
+
+const loadCachedRaceIdsWithTicketListings = cachedPublicRead(
+  async (): Promise<string[]> => {
+    const [ticketRows, packageRows] = await Promise.all([
+      db.selectDistinct({ raceId: ticketsTable.raceId }).from(ticketsTable),
+      db
+        .selectDistinct({ raceId: ticketPackagesTable.raceId })
+        .from(ticketPackagesTable)
+    ])
+    const ids = new Set<string>()
+    for (const row of ticketRows) ids.add(row.raceId)
+    for (const row of packageRows) ids.add(row.raceId)
+    return [...ids]
+  },
+  ["public", "race-ids-with-ticket-listings"],
+  { tags: [PUBLIC_CACHE_TAGS.tickets] }
+)
+
+/**
+ * Whether this race has any ticket or package row.
+ * Selects only primary keys so a missing package_type column cannot 500 the race page.
+ * On a query failure, returns true so the hero keeps Find tickets.
+ */
+export async function raceHasTicketListingsAction(
+  raceId: string
+): Promise<boolean> {
+  try {
+    return await loadCachedRaceHasTicketListings(raceId)
   } catch (error) {
     console.error("Error checking ticket listings:", error)
     return true
@@ -43,16 +69,7 @@ export async function listRaceIdsWithTicketListingsAction(): Promise<
   string[] | null
 > {
   try {
-    const [ticketRows, packageRows] = await Promise.all([
-      db.selectDistinct({ raceId: ticketsTable.raceId }).from(ticketsTable),
-      db
-        .selectDistinct({ raceId: ticketPackagesTable.raceId })
-        .from(ticketPackagesTable)
-    ])
-    const ids = new Set<string>()
-    for (const row of ticketRows) ids.add(row.raceId)
-    for (const row of packageRows) ids.add(row.raceId)
-    return [...ids]
+    return await loadCachedRaceIdsWithTicketListings()
   } catch (error) {
     console.error("Error listing races with ticket rows:", error)
     return null
