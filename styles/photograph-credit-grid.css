@@ -60,7 +60,9 @@
 }
 
 /* The pill is one short line. On phones its tap area reaches 44px up over
-   the photograph, so no other target is covered. */
+   the photograph, so no other target is covered. The open credit sits in
+   that area, a few pixels above the pill, so it stacks above it and its
+   links take the tap. */
 @media (max-width: 639px) {
   [data-photograph-credit-card] .race-photo-credit-pill {
     position: relative;
@@ -70,5 +72,10 @@
     content: "";
     position: absolute;
     inset: -1.625rem 0 0;
+  }
+
+  [data-photograph-credit-card] .race-photo-credit-details {
+    position: relative;
+    z-index: 1;
   }
 }

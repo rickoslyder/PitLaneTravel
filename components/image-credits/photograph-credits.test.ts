@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs"
+import path from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
@@ -6,13 +8,21 @@ import {
   EAGER_CARDS,
   PHOTOGRAPH_CARD_SIZES,
   PhotographCreditSummary,
-  PhotographCreditUses
+  PhotographCreditUses,
+  photographerKey
 } from "@/components/image-credits/photograph-credits"
 import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
 import { FORBIDDEN_PUBLIC_COPY } from "@/lib/public-content-hygiene"
 import { creditNotesCrop } from "@/lib/race-series-image"
 
 const CARD_MARKER = 'data-photograph-credit-card=""'
+const stylesheet = path.join(
+  process.cwd(),
+  "styles",
+  "photograph-credit-grid.css"
+)
+const photographers = (photos: readonly { author: string }[]) =>
+  new Set(photos.map(photo => photographerKey(photo.author))).size
 
 const decode = (html: string) =>
   html
@@ -114,11 +124,14 @@ describe("photograph credits page", () => {
     const html = page()
     expect(html).toContain('data-photograph-credit-grid=""')
     const summary = text(html).match(/\d+ photographs from \d+ photographers/)
-    const photographers = new Set(
-      IMAGE_CREDIT_PHOTOS.map(photo => photo.author)
-    ).size
     expect(summary?.[0]).toBe(
-      `${IMAGE_CREDIT_PHOTOS.length} photographs from ${photographers} photographers`
+      `${IMAGE_CREDIT_PHOTOS.length} photographs from ${photographers(IMAGE_CREDIT_PHOTOS)} photographers`
+    )
+  })
+
+  it("stacks the open credit above the pill's phone tap area", () => {
+    expect(readFileSync(stylesheet, "utf8")).toMatch(
+      /\[data-photograph-credit-card\] \.race-photo-credit-details\s*\{\s*position: relative;\s*z-index: 1;/
     )
   })
 
@@ -136,7 +149,7 @@ describe("PhotographCreditSummary", () => {
       renderToStaticMarkup(createElement(PhotographCreditSummary, { photos }))
     )
 
-  it("counts photographs and distinct credited names", () => {
+  it("counts photographs and distinct photographers", () => {
     expect(
       summary([{ author: "Morio" }, { author: "pedrik" }, { author: "Morio" }])
     ).toBe("3 photographs from 2 photographers")
@@ -145,12 +158,17 @@ describe("PhotographCreditSummary", () => {
     )
   })
 
+  it("counts one photographer whose name is spelled two ways once", () => {
+    expect(summary([{ author: "Royalbroil" }, { author: "Royal Broil" }])).toBe(
+      "2 photographs from 1 photographer"
+    )
+    expect(photographerKey("菅野崇")).toBe("菅野崇")
+    expect(photographerKey("Dietmar Rabich")).not.toBe(photographerKey("Morio"))
+  })
+
   it("matches the full registry", () => {
-    const photographers = new Set(
-      IMAGE_CREDIT_PHOTOS.map(photo => photo.author)
-    ).size
     expect(summary(IMAGE_CREDIT_PHOTOS)).toBe(
-      `${IMAGE_CREDIT_PHOTOS.length} photographs from ${photographers} photographers`
+      `${IMAGE_CREDIT_PHOTOS.length} photographs from ${photographers(IMAGE_CREDIT_PHOTOS)} photographers`
     )
   })
 })

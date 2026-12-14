@@ -20,14 +20,25 @@ function plural(count: number, noun: string) {
   return `${noun}${count === 1 ? "" : "s"}`
 }
 
+/** The same photographer under names that differ only in case, spacing or
+ * punctuation, as the registry spells one credited user two ways. */
+export function photographerKey(author: string): string {
+  return author
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[\s\p{P}]/gu, "")
+}
+
 /** At-a-glance counts, taken from the list itself: the photographs and the
- * distinct names credited for them. */
+ * photographers credited for them. */
 export function PhotographCreditSummary({
   photos
 }: {
   photos: readonly Pick<ImageCreditPhoto, "author">[]
 }) {
-  const photographers = new Set(photos.map(photo => photo.author)).size
+  const photographers = new Set(
+    photos.map(photo => photographerKey(photo.author))
+  ).size
   return (
     <p
       className="text-muted-foreground text-small"
