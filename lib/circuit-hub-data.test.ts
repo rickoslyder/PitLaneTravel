@@ -682,7 +682,10 @@ describe("circuit hub body photographs", () => {
       ]
     })
   )
-  const images = [...html.matchAll(/<img\b[^>]*>/g)].map(match => match[0])
+  // The track map is a drawing with its own data credit, not a photograph.
+  const images = [...html.matchAll(/<img\b[^>]*>/g)]
+    .map(match => match[0])
+    .filter(tag => !tag.includes("data-track-map-src"))
   const attribute = (tag: string, key: string) =>
     decode(tag.match(new RegExp(`\\s${key}="([^"]*)"`, "i"))?.[1] ?? "")
   const slots: CircuitPhotoSlot[] = [
@@ -738,7 +741,10 @@ describe("circuit hub body photographs", () => {
   })
 
   it("credits every photograph beneath it and again under Sources", () => {
-    const captions = matches(html, /<figcaption[^>]*>(.*?)<\/figcaption>/g)
+    const captions = matches(
+      html,
+      /<figcaption[^>]*>(.*?)<\/figcaption>/g
+    ).filter(caption => !caption.includes("data-track-map-credit"))
     const sources = html.slice(html.indexOf('<h2 id="sources"'))
     const listed = sources.slice(sources.indexOf("Photo credits</h3>"))
     expect(captions).toHaveLength(photos.length)
@@ -755,6 +761,17 @@ describe("circuit hub body photographs", () => {
         expect(html).toContain(`>${photo.licence}</a>`)
       }
     })
+  })
+
+  it("draws the track map once, lazily, with its map data credit", () => {
+    const maps = [...html.matchAll(/<img\b[^>]*data-track-map-src[^>]*>/g)]
+    expect(maps).toHaveLength(1)
+    expect(attribute(maps[0][0], "alt")).toBe(`${name} track map`)
+    expect(attribute(maps[0][0], "loading")).toBe("lazy")
+    const figure = html.slice(html.indexOf("data-hub-track-map"))
+    expect(figure.slice(0, figure.indexOf("</figure>"))).toContain(
+      "data-track-map-credit"
+    )
   })
 
   it("shows nothing for a stand without a photograph", () => {

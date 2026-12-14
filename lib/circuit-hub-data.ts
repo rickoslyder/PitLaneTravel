@@ -40,6 +40,10 @@ import {
 } from "@/lib/airport-transfer"
 import { circuitsCrumb, homeCrumb, type Crumb } from "@/lib/breadcrumbs"
 import {
+  circuitHubTrackFacts,
+  type CircuitHubTrackFact
+} from "@/lib/circuit-hub-track-facts"
+import {
   circuitHubPath,
   FORMULA_ONE_SLUG,
   isHubRace,
@@ -333,6 +337,8 @@ export interface CircuitHub {
     websiteUrl: string | null
   }
   keyFacts: CircuitHubFact[]
+  /** Published track figures for the next race of each series held here. */
+  trackFacts: CircuitHubTrackFact[]
   overviewPhoto: CircuitHubPhoto | null
   /** A narrow-viewport replacement for the overview, when the file needs one. */
   overviewPhotoMobile: CircuitHubPhoto | null
@@ -1357,6 +1363,16 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     keyFacts.push({ term: "Getting there", text: gettingThere, link: null })
   }
 
+  const trackFacts = circuitHubTrackFacts({
+    circuitName: name,
+    races: nextBySeries.map(({ series: entry, race }) => ({
+      seriesSlug: entry.slug,
+      seriesName: entry.name,
+      raceName: race.name,
+      season: race.season
+    }))
+  })
+
   const websiteUrl = httpsOnly(circuit.websiteUrl)
   const faqs = buildFaqs({
     series,
@@ -1482,6 +1498,7 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
       websiteUrl
     },
     keyFacts,
+    trackFacts,
     overviewPhoto,
     overviewPhotoMobile,
     gettingTherePhoto,
@@ -1509,6 +1526,48 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
       (latitude !== 0 || longitude !== 0)
         ? { latitude, longitude }
         : null
+  }
+}
+
+/** What a circuit card on the index shows: its photograph and next race. */
+export interface CircuitHubCardSummary {
+  image: CircuitHubHeroImage | null
+  nextRace: CircuitHubRace | null
+}
+
+/**
+ * The hero photograph and next race for one circuit, worked out exactly as
+ * its own page does, so a card never shows a photograph the page does not.
+ */
+export function circuitHubCardSummary(
+  circuit: HubCircuit,
+  races: readonly HubRaceInput[],
+  now: Date
+): CircuitHubCardSummary {
+  const slug = slugify(circuit.name)
+  const scheduled = races
+    .map(race => withCheckedWeekend(race))
+    .filter(race => race.status !== "cancelled")
+    .sort((a, b) => startTime(a) - startTime(b))
+  const open = scheduled.filter(race => !raceHasFinished(race, now))
+  const formulaOne = circuit.series.some(
+    entry => entry.slug === FORMULA_ONE_SLUG
+  )
+  const next = open.find(race => racePagePath(race))
+  return {
+    image: heroImage(
+      circuit,
+      slug,
+      [
+        ...open.filter(isHubRace),
+        ...scheduled
+          .filter(isHubRace)
+          .filter(race => raceHasFinished(race, now))
+          .reverse()
+      ],
+      formulaOne
+    ),
+    nextRace: next ? toHubRace(next, circuit.timezoneId, now) : null
   }
 }
 
