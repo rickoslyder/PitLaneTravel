@@ -238,11 +238,11 @@ export default async function NewsletterPage() {
       />
 
       <section aria-label="At a glance" className="pb-8">
-        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {facts.map(fact => {
             const Icon = fact.icon
             return (
-              <div
+              <li
                 key={fact.label}
                 className="border-border bg-card flex items-start gap-3 rounded-lg border p-4"
               >
@@ -253,17 +253,17 @@ export default async function NewsletterPage() {
                   <Icon className="size-4" />
                 </span>
                 <div className="min-w-0 space-y-0.5">
-                  <dt className="text-foreground text-small font-semibold">
+                  <p className="text-foreground text-small font-semibold">
                     {fact.label}
-                  </dt>
-                  <dd className="text-muted-foreground text-small">
+                  </p>
+                  <p className="text-muted-foreground text-small">
                     {fact.detail}
-                  </dd>
+                  </p>
                 </div>
-              </div>
+              </li>
             )
           })}
-        </dl>
+        </ul>
       </section>
 
       <section
