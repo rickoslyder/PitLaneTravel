@@ -1,15 +1,24 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
+import { createTableRelationsHelpers, type Relation } from "drizzle-orm"
 import { getTableConfig } from "drizzle-orm/pg-core"
 import {
+  nlConsentsRelations,
   nlConsentsTable,
+  nlGateResultsRelations,
   nlIssueKindEnum,
   nlIssueStatusEnum,
+  nlItemsRelations,
+  nlIssuesRelations,
+  nlPreferencesRelations,
   nlPreferencesTable,
   nlSendSliceEnum,
+  nlSendsRelations,
   nlSettingsTable,
-  nlSubscribersTable
+  nlSubscribersRelations,
+  nlSubscribersTable,
+  nlTokensRelations
 } from "./newsletter-schema"
 
 const NL_TABLES = [
@@ -112,5 +121,47 @@ describe("newsletter tables", () => {
     expect(names).not.toContain("ramp_issues_remaining")
     expect(names).not.toContain("shadow_mode")
     expect(names).toContain("postal_address")
+  })
+})
+
+function resolveRelations(rel: unknown): Record<string, Relation> {
+  const { table, config } = rel as {
+    table: Parameters<typeof createTableRelationsHelpers>[0]
+    config: (
+      helpers: ReturnType<typeof createTableRelationsHelpers>
+    ) => Record<string, Relation>
+  }
+  return config(createTableRelationsHelpers(table))
+}
+
+describe("newsletter relations", () => {
+  it("defines an inverse relation for every child table", () => {
+    const subscribers = resolveRelations(nlSubscribersRelations)
+    const consents = resolveRelations(nlConsentsRelations)
+    const preferences = resolveRelations(nlPreferencesRelations)
+    const tokens = resolveRelations(nlTokensRelations)
+    const sends = resolveRelations(nlSendsRelations)
+    const issues = resolveRelations(nlIssuesRelations)
+    const gateResults = resolveRelations(nlGateResultsRelations)
+    const items = resolveRelations(nlItemsRelations)
+
+    expect(subscribers.consents.referencedTableName).toBe("nl_consents")
+    expect(consents.subscriber.referencedTableName).toBe("nl_subscribers")
+
+    expect(subscribers.preferences.referencedTableName).toBe("nl_preferences")
+    expect(preferences.subscriber.referencedTableName).toBe("nl_subscribers")
+
+    expect(subscribers.tokens.referencedTableName).toBe("nl_tokens")
+    expect(tokens.subscriber.referencedTableName).toBe("nl_subscribers")
+
+    expect(subscribers.sends.referencedTableName).toBe("nl_sends")
+    expect(sends.subscriber.referencedTableName).toBe("nl_subscribers")
+    expect(sends.issue.referencedTableName).toBe("nl_issues")
+
+    expect(issues.sends.referencedTableName).toBe("nl_sends")
+    expect(issues.gateResults.referencedTableName).toBe("nl_gate_results")
+    expect(gateResults.issue.referencedTableName).toBe("nl_issues")
+    expect(gateResults.item.referencedTableName).toBe("nl_items")
+    expect(items.gateResults.referencedTableName).toBe("nl_gate_results")
   })
 })

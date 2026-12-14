@@ -444,7 +444,8 @@ export const nlSubscribersRelations = relations(
 )
 
 export const nlItemsRelations = relations(nlItemsTable, ({ many }) => ({
-  issueItems: many(nlIssueItemsTable)
+  issueItems: many(nlIssueItemsTable),
+  gateResults: many(nlGateResultsTable)
 }))
 
 export const nlIssuesRelations = relations(nlIssuesTable, ({ many }) => ({
@@ -462,6 +463,57 @@ export const nlIssueItemsRelations = relations(
     }),
     item: one(nlItemsTable, {
       fields: [nlIssueItemsTable.itemId],
+      references: [nlItemsTable.id]
+    })
+  })
+)
+
+// Inverse one() relations so Drizzle's relational query builder can resolve
+// every many() above (foreign keys alone do not supply this metadata).
+export const nlConsentsRelations = relations(nlConsentsTable, ({ one }) => ({
+  subscriber: one(nlSubscribersTable, {
+    fields: [nlConsentsTable.subscriberId],
+    references: [nlSubscribersTable.id]
+  })
+}))
+
+export const nlPreferencesRelations = relations(
+  nlPreferencesTable,
+  ({ one }) => ({
+    subscriber: one(nlSubscribersTable, {
+      fields: [nlPreferencesTable.subscriberId],
+      references: [nlSubscribersTable.id]
+    })
+  })
+)
+
+export const nlTokensRelations = relations(nlTokensTable, ({ one }) => ({
+  subscriber: one(nlSubscribersTable, {
+    fields: [nlTokensTable.subscriberId],
+    references: [nlSubscribersTable.id]
+  })
+}))
+
+export const nlSendsRelations = relations(nlSendsTable, ({ one }) => ({
+  issue: one(nlIssuesTable, {
+    fields: [nlSendsTable.issueId],
+    references: [nlIssuesTable.id]
+  }),
+  subscriber: one(nlSubscribersTable, {
+    fields: [nlSendsTable.subscriberId],
+    references: [nlSubscribersTable.id]
+  })
+}))
+
+export const nlGateResultsRelations = relations(
+  nlGateResultsTable,
+  ({ one }) => ({
+    issue: one(nlIssuesTable, {
+      fields: [nlGateResultsTable.issueId],
+      references: [nlIssuesTable.id]
+    }),
+    item: one(nlItemsTable, {
+      fields: [nlGateResultsTable.itemId],
       references: [nlItemsTable.id]
     })
   })
