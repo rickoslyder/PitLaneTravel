@@ -2,42 +2,72 @@ import { describe, expect, it } from "vitest"
 import { checkLivePage, GATE_LIVE_PAGE } from "./g2-live-page"
 import { fetchMock, textResponse, validItem } from "./test-utils"
 
-const PAGE_HTML = (fact: unknown) =>
+// The production race pages emit a SportsEvent whose property names and values
+// differ from the newsletter fact keys (see lib/site-metadata.ts).
+const PAGE_HTML = (overrides: Record<string, unknown> = {}) =>
   `<html><head><script type="application/ld+json">${JSON.stringify({
     "@context": "https://schema.org",
     "@type": "SportsEvent",
     name: "Belgian Grand Prix 2027",
-    ...(fact as object)
+    startDate: "2027-08-29T00:00:00.000Z",
+    eventStatus: "https://schema.org/EventScheduled",
+    ...overrides
   })}</script></head><body></body></html>`
 
 describe("g2 live page", () => {
-  it("passes when the live page shows the same fact", async () => {
+  it("maps a status fact to the page's eventStatus URL", async () => {
     const item = validItem({
       factKey: "status",
-      factValue: { status: "on-sale" }
+      factValue: { status: "cancelled" }
     })
     const result = await checkLivePage(item, {
-      fetch: fetchMock(() => textResponse(PAGE_HTML({ status: "on-sale" })))
+      fetch: fetchMock(() =>
+        textResponse(
+          PAGE_HTML({ eventStatus: "https://schema.org/EventCancelled" })
+        )
+      )
     })
     expect(result.passed).toBe(true)
   })
 
-  it("fails when the page is missing the fact", async () => {
+  it("maps a date fact to the page's startDate and normalises the day", async () => {
     const item = validItem({
-      factKey: "status",
-      factValue: { status: "on-sale" }
+      factKey: "date",
+      factValue: { date: "2027-08-29" }
     })
     const result = await checkLivePage(item, {
-      fetch: fetchMock(() => textResponse(PAGE_HTML({ status: "cancelled" })))
+      fetch: fetchMock(() => textResponse(PAGE_HTML()))
+    })
+    expect(result.passed).toBe(true)
+  })
+
+  it("fails when the page's event status differs from the claim", async () => {
+    const item = validItem({
+      factKey: "status",
+      factValue: { status: "cancelled" }
+    })
+    const result = await checkLivePage(item, {
+      fetch: fetchMock(() => textResponse(PAGE_HTML()))
     })
     expect(result.passed).toBe(false)
     expect(result.holdReason).toMatch(/different fact/)
   })
 
+  it("fails when the page's start date differs from the claim", async () => {
+    const item = validItem({
+      factKey: "date",
+      factValue: { date: "2027-09-01" }
+    })
+    const result = await checkLivePage(item, {
+      fetch: fetchMock(() => textResponse(PAGE_HTML()))
+    })
+    expect(result.passed).toBe(false)
+  })
+
   it("fails when no structured fact is present on the page", async () => {
     const item = validItem({
       factKey: "status",
-      factValue: { status: "on-sale" }
+      factValue: { status: "cancelled" }
     })
     const result = await checkLivePage(item, {
       fetch: fetchMock(() =>
@@ -60,7 +90,7 @@ describe("g2 live page", () => {
   it("fails when the item has no page path", async () => {
     const item = validItem({ pagePath: null })
     const result = await checkLivePage(item, {
-      fetch: fetchMock(() => textResponse(PAGE_HTML({ status: "on-sale" })))
+      fetch: fetchMock(() => textResponse(PAGE_HTML()))
     })
     expect(result.passed).toBe(false)
     expect(result.holdReason).toMatch(/no page_path/)
@@ -78,12 +108,16 @@ describe("g2 live page", () => {
   })
 
   it("requests the production page cache-busted", async () => {
-    const item = validItem({ pagePath: "/races/spa" })
+    const item = validItem({
+      pagePath: "/races/spa",
+      factKey: "date",
+      factValue: { date: "2027-08-29" }
+    })
     const seen: string[] = []
     await checkLivePage(item, {
       fetch: fetchMock(url => {
         seen.push(url)
-        return textResponse(PAGE_HTML({ status: "on-sale" }))
+        return textResponse(PAGE_HTML())
       })
     })
     expect(seen[0]).toBe("https://www.pitlanetravel.com/races/spa")
@@ -95,7 +129,7 @@ describe("g2 live page", () => {
       factValue: { status: "cancelled" }
     })
     const html = `<script type="application/ld+json">${JSON.stringify({
-      "@graph": [{ status: "cancelled" }]
+      "@graph": [{ eventStatus: "https://schema.org/EventCancelled" }]
     })}</script>`
     const result = await checkLivePage(item, {
       fetch: fetchMock(() => textResponse(html))

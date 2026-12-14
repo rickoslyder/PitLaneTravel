@@ -52,6 +52,10 @@ export interface RunGatesDeps {
   now?: () => Date
   baseUrl?: string
   getRaceBySlug?: (slug: string) => Promise<RaceRow | null>
+  /** Override gate 1's claim check (default: every claimed value present). */
+  claimPresent?: (sourceText: string, item: NewsletterItemInput) => boolean
+  /** Override gate 2's fact extractor (default: JSON-LD mapping). */
+  extractFact?: (html: string, item: NewsletterItemInput) => unknown
   rendered?: RenderedEmail
   settings: NewsletterSettingsInput
   env?: Record<string, string | undefined> | null
@@ -72,9 +76,23 @@ const ITEM_GATES: Array<{
 }> = [
   {
     gate: GATE_SOURCE_FRESH,
-    run: (item, deps) => checkSourceFresh(item, deps)
+    run: (item, deps) =>
+      checkSourceFresh(item, {
+        fetch: deps.fetch,
+        now: deps.now,
+        claimPresent: deps.claimPresent
+      })
   },
-  { gate: GATE_LIVE_PAGE, run: (item, deps) => checkLivePage(item, deps) },
+  {
+    gate: GATE_LIVE_PAGE,
+    run: (item, deps) =>
+      checkLivePage(item, {
+        fetch: deps.fetch,
+        baseUrl: deps.baseUrl,
+        now: deps.now,
+        extractFact: deps.extractFact
+      })
+  },
   {
     gate: GATE_DATABASE_MATCH,
     run: (item, deps) => {

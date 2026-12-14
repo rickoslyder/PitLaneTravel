@@ -70,13 +70,57 @@ function findValueForKey(
   return { found: false, value: null }
 }
 
+/**
+ * The race pages render a SportsEvent (buildSportsEventJsonLd) whose property
+ * names and values differ from the newsletter fact keys: `date` is `startDate`,
+ * and `status` is a schema.org `eventStatus` URL. Map newsletter fact keys to
+ * the property the production page actually emits.
+ */
+const FACT_KEY_TO_JSONLD: Record<string, string> = {
+  date: "startDate",
+  weekend_start: "startDate",
+  weekend_end: "endDate",
+  status: "eventStatus"
+}
+
+const EVENT_STATUS_BY_URL: Record<string, string> = {
+  "https://schema.org/EventCancelled": "cancelled",
+  "https://schema.org/EventScheduled": "scheduled",
+  "https://schema.org/EventPostponed": "postponed",
+  "https://schema.org/EventRescheduled": "rescheduled"
+}
+
+function toCalendarDate(value: unknown): unknown {
+  if (typeof value !== "string") return value
+  const parsed = Date.parse(value)
+  if (!Number.isNaN(parsed)) return new Date(parsed).toISOString().slice(0, 10)
+  return value.slice(0, 10)
+}
+
+/** Normalise an extracted JSON-LD value to the fact value's representation. */
+function normalizeExtractedFact(factKey: string, value: unknown): unknown {
+  if (factKey === "status" && typeof value === "string") {
+    return EVENT_STATUS_BY_URL[value] ?? value
+  }
+  if (
+    (factKey === "date" ||
+      factKey === "weekend_start" ||
+      factKey === "weekend_end") &&
+    typeof value === "string"
+  ) {
+    return toCalendarDate(value)
+  }
+  return value
+}
+
 function defaultExtractFact(html: string, item: NewsletterItemInput): unknown {
   const blocks = extractJsonLdBlocks(html)
   if (blocks.length === 0) return null
   if (!item.factKey) return blocks[0]
+  const jsonLdKey = FACT_KEY_TO_JSONLD[item.factKey] ?? item.factKey
   for (const block of blocks) {
-    const result = findValueForKey(block, item.factKey)
-    if (result.found) return result.value
+    const result = findValueForKey(block, jsonLdKey)
+    if (result.found) return normalizeExtractedFact(item.factKey, result.value)
   }
   return null
 }

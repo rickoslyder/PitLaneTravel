@@ -43,6 +43,34 @@ describe("g1 source fresh", () => {
     expect(result.holdReason).toMatch(/gone or changed/)
   })
 
+  it("fails when the source mentions only the field name, not the value", async () => {
+    const result = await checkSourceFresh(
+      item({ factValue: { status: "cancelled" } }),
+      deps(fetchMock(() => textResponse("The event status is unknown.")))
+    )
+    expect(result.passed).toBe(false)
+    expect(result.holdReason).toMatch(/gone or changed/)
+  })
+
+  it("requires every value of a multi-field claim", async () => {
+    const claim = { status: "cancelled", date: "2027-08-29" }
+    const partial = await checkSourceFresh(
+      item({ factValue: claim }),
+      deps(fetchMock(() => textResponse("The race is cancelled.")))
+    )
+    expect(partial.passed).toBe(false)
+
+    const complete = await checkSourceFresh(
+      item({ factValue: claim }),
+      deps(
+        fetchMock(() =>
+          textResponse("The race is cancelled and moved to 2027-08-29.")
+        )
+      )
+    )
+    expect(complete.passed).toBe(true)
+  })
+
   it("fails when the source returns an error status", async () => {
     const result = await checkSourceFresh(
       item(),

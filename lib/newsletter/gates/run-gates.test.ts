@@ -7,12 +7,12 @@ const NOW = new Date("2027-01-16T12:00:00.000Z")
 
 const RACE: RaceRow = {
   slug: "belgian-grand-prix-2027-f1-2027",
-  status: "upcoming",
+  status: "cancelled",
   date: new Date("2027-08-29T00:00:00.000Z")
 }
 
 const PAGE_HTML =
-  '<script type="application/ld+json">{"status":"upcoming"}</script>'
+  '<script type="application/ld+json">{"name":"Belgian Grand Prix 2027","startDate":"2027-08-29T00:00:00.000Z","eventStatus":"https://schema.org/EventCancelled"}</script>'
 
 const COMPLETE_FOOTER = {
   senderName: "PitLane Travel",
@@ -22,9 +22,13 @@ const COMPLETE_FOOTER = {
   reasonLine: "You are receiving this because you subscribed."
 }
 
-const passingItem = () =>
+const passingItem = (id = "item-1") =>
   validItem({
-    factValue: { status: "upcoming" },
+    id,
+    changeType: "cancelled",
+    secondarySourceUrl: "https://example.com/spa-cancelled",
+    factKey: "status",
+    factValue: { status: "cancelled" },
     sourceCheckedAt: new Date("2027-01-16T11:00:00.000Z")
   })
 
@@ -33,7 +37,7 @@ function fullDeps(overrides: Partial<RunGatesDeps> = {}): RunGatesDeps {
     fetch: fetchMock(url =>
       url.includes("pitlanetravel.com")
         ? textResponse(PAGE_HTML)
-        : textResponse("The race is upcoming")
+        : textResponse("The race is cancelled.")
     ),
     now: () => NOW,
     getRaceBySlug: async slug => (slug === RACE.slug ? RACE : null),
@@ -127,14 +131,7 @@ describe("run-gates", () => {
     const deps = fullDeps()
     const result = await runGates(
       ISSUE,
-      [
-        passingItem(),
-        validItem({
-          id: "item-2",
-          factValue: { status: "upcoming" },
-          sourceCheckedAt: new Date("2027-01-16T11:00:00.000Z")
-        })
-      ],
+      [passingItem(), passingItem("item-2")],
       deps
     )
     expect(result.results).toHaveLength(12)

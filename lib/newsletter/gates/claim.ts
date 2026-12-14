@@ -33,10 +33,11 @@ function collect(value: unknown, out: string[]) {
 
 export function factClaimFragments(item: NewsletterItemInput): string[] {
   const fragments: string[] = []
-  if (item.factKey) fragments.push(item.factKey)
+  // Only the claimed values count as the claim — the field name ("status",
+  // "date") is not evidence, and matching it alone must not satisfy the gate.
   collect(item.factValue, fragments)
   if (fragments.length === 0 && item.headline) fragments.push(item.headline)
   return [
     ...new Set(fragments.map(fragment => String(fragment).trim()))
-  ].filter(fragment => fragment.length >= 3)
+  ].filter(fragment => fragment.length >= 2)
 }

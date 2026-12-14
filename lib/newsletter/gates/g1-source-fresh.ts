@@ -38,7 +38,9 @@ function defaultClaimPresent(
   const fragments = factClaimFragments(item)
   if (fragments.length === 0) return sourceText.trim().length > 0
   const lower = sourceText.toLowerCase()
-  return fragments.some(fragment => lower.includes(fragment.toLowerCase()))
+  // Every claimed value must be present — a source that only mentions the
+  // field name, or only one value of a multi-value claim, does not confirm it.
+  return fragments.every(fragment => lower.includes(fragment.toLowerCase()))
 }
 
 async function fetchSource(
