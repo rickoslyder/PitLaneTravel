@@ -517,7 +517,9 @@ test.describe("newsletter signup-enabled pages, round trips and axe checks", () 
 
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(`${ENABLED_ORIGIN}/n/preferences/${prefsCode}`)
-    await page.locator("#nl-frequency-instant").check()
+    await expect(page.locator("#nl-frequency-weekly")).toBeChecked()
+    await page.locator('label[for="nl-frequency-instant"]').click()
+    await expect(page.locator("#nl-frequency-instant")).toBeChecked()
     await page.getByRole("button", { name: "Save preferences", exact: true }).click()
     await expect(page.getByText("Preferences saved.", { exact: true })).toBeVisible()
 
