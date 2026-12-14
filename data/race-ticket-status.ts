@@ -92,6 +92,68 @@ const SPA_WEC_2027_PRICES: RaceTicketPrices = {
   note: "Prices include service costs. Children aged 12 and under get free access matching the accompanying adult's ticket type. Every child needs a pit-walk ticket."
 }
 
+const CZECHIA_MOTOGP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "Gold Friday is CZK 890 (€37), three-day Silver is CZK 2,340 (€98) and three-day Gold is CZK 2,990 (€125)",
+  lines: [
+    {
+      label: "Silver, three days (areas B, D, E and G)",
+      price: "CZK 2,340 (€98)"
+    },
+    {
+      label: "Gold, three days (all general admission areas)",
+      price: "CZK 2,990 (€125)"
+    },
+    { label: "Gold Friday only", price: "CZK 890 (€37)" },
+    {
+      label: "Children aged 14 and under in general admission, with an adult",
+      price: "Free"
+    },
+    { label: "T2, T4 or T6 grandstand, three days", price: "CZK 4,490 (€187)" },
+    { label: "T5 grandstand, three days", price: "CZK 4,990 (€208)" },
+    {
+      label: "T1 covered grandstand, three days",
+      price: "CZK 6,090 (€254)"
+    },
+    {
+      label: "T3 covered grandstand, three days (Tiers 1 and 2 sold out)",
+      price: "CZK 8,500 (€354)"
+    },
+    {
+      label: "Junior seat in T2, T4 or T6, ages 14 and under, with an adult",
+      price: "CZK 640 (€27)"
+    },
+    {
+      label: "Moto Camp A, one person with a tent, three nights",
+      price: "CZK 6,490 (€270)"
+    },
+    {
+      label: "Moto Camp A, two people with one tent, three nights",
+      price: "CZK 8,990 (€375)"
+    },
+    { label: "VIP T1, three days", price: "CZK 31,990 (€1,333)" }
+  ],
+  note: "These are the 2027 prices in Tier 1 unless a line says otherwise. The organiser sets no end dates for its price tiers: a ticket type moves to the next tier when its allocation sells out."
+}
+
+const FRANCE_MOTOGP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "General admission is €99 for Sunday and from €125 for four days. Every grandstand and VIP ticket is sold out",
+  lines: [
+    { label: "General admission, Sunday only", price: "€99" },
+    {
+      label: "General admission, four days (Thursday to Sunday)",
+      price: "From €125"
+    },
+    {
+      label: "Grandstand tickets",
+      price: "Sold out as of December 14, 2026"
+    },
+    { label: "VIP packages", price: "Sold out as of December 14, 2026" }
+  ],
+  note: "Prices are in euros, before handling and delivery fees. The organiser's resale platform lists grandstand tickets that fans put up for sale."
+}
+
 export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   "bahrain-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -276,9 +338,12 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "grand-prix-of-france-2027-motogp-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
-    sellerUrl: "https://tickets.motogp.com/en/",
-    sellerName: "Official MotoGP ticket store"
+    checkedOn: "2026-12-14",
+    label: "Grandstand and VIP tickets sold out, general admission on sale",
+    chipLabel: "Grandstands sold out",
+    sellerUrl: "https://www.gpfrancemoto.com/en/offers",
+    sellerName: "Official French MotoGP ticket site",
+    prices: FRANCE_MOTOGP_2027_PRICES
   },
   "grand-prix-of-catalunya-2027-motogp-2027": {
     status: "on_sale",
@@ -294,9 +359,10 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "grand-prix-of-czechia-2027-motogp-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
-    sellerUrl: "https://tickets.motogp.com/en/",
-    sellerName: "Official MotoGP ticket store"
+    checkedOn: "2026-12-14",
+    sellerUrl: "https://www.motogpczechia.com/en/ticket-prices",
+    sellerName: "Official Czech Grand Prix ticket page",
+    prices: CZECHIA_MOTOGP_2027_PRICES
   },
   "grand-prix-of-great-britain-2027-motogp-2027": {
     status: "on_sale",

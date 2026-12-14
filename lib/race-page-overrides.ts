@@ -57,12 +57,16 @@ export function withPublicRaceName<
   return name ? { ...race, name } : race
 }
 
+export const CZECHIA_MOTOGP_2027_SLUG = "grand-prix-of-czechia-2027-motogp-2027"
+export const FRANCE_MOTOGP_2027_SLUG = "grand-prix-of-france-2027-motogp-2027"
 export const NETHERLANDS_MOTOGP_2027_SLUG =
   "grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027"
 
 /** First day of a weekend whose stored row holds only the race date. */
 const WEEKEND_STARTS: Record<string, string> = {
-  [NETHERLANDS_MOTOGP_2027_SLUG]: "2027-06-25T12:00:00.000Z"
+  [NETHERLANDS_MOTOGP_2027_SLUG]: "2027-06-25T12:00:00.000Z",
+  [CZECHIA_MOTOGP_2027_SLUG]: "2027-07-16T12:00:00.000Z",
+  [FRANCE_MOTOGP_2027_SLUG]: "2027-05-14T12:00:00.000Z"
 }
 
 /** The official weekend range, until the stored row has one of its own. */
@@ -84,10 +88,25 @@ export function withCheckedWeekend<
 }
 
 const DESCRIPTIONS: Record<string, string> = {
+  [CZECHIA_MOTOGP_2027_SLUG]:
+    "The 2027 Grand Prix of Czechia is at Automotodrom Brno on July 16–18, 2027, on the [official MotoGP calendar](https://www.motogp.com/en/calendar/2027) and the [organiser's ticket page](https://www.motogpczechia.com/en/ticket-prices), checked December 14, 2026. The organiser hasn't published 2027 session times yet.",
+  [FRANCE_MOTOGP_2027_SLUG]:
+    "The 2027 Grand Prix of France is at the Bugatti Circuit in Le Mans on May 14–16, 2027, on the [organiser's ticket site](https://www.gpfrancemoto.com/en/offers) and in [MotoGP's 2027 calendar announcement](https://www.motogp.com/en/news/2026/05/17/2027-motogp-calendar-revealed/1092589), checked December 14, 2026. The organiser hasn't published a Le Mans session timetable yet.",
   [NETHERLANDS_MOTOGP_2027_SLUG]:
     "The 2027 Dutch TT is on June 25–27, 2027 at TT Circuit Assen, on the [official MotoGP calendar](https://www.motogp.com/en/calendar/2027), checked December 7, 2026. Under [MotoGP's 2027 weekend format](https://www.motogp.com/en/news/2026/10/07/motogp-introduces-new-weekend-format-from-2027/1174695), Friday has practice and Sprint qualifying, Saturday has practice, Grand Prix qualifying and the Sprint, and the Grand Prix is on Sunday. Session times have not been announced yet.",
   [GERMANY_MOTOGP_2027_SLUG]:
     "The 2027 Grand Prix of Germany is on July 9–11, 2027 on the [official MotoGP calendar](https://www.motogp.com/en/calendar/2027), checked December 7, 2026. Session times have not been announced yet."
+}
+
+/**
+ * The checked description, so every part of the page (the hero and the data
+ * sent to the browser as well as the About text) agrees with the page copy.
+ */
+export function withCheckedDescription<
+  T extends { slug?: string | null; description?: string | null }
+>(race: T): T {
+  const description = race.slug ? DESCRIPTIONS[race.slug] : undefined
+  return description ? { ...race, description } : race
 }
 
 function withSeriesTransport(race: RaceWithDetails): RaceWithDetails {
@@ -107,9 +126,8 @@ function withSeriesTransport(race: RaceWithDetails): RaceWithDetails {
  */
 export function withRacePageOverrides(input: RaceWithDetails): RaceWithDetails {
   const race = withSeriesTransport(input)
-  const description = race.slug ? DESCRIPTIONS[race.slug] : undefined
   const glance = raceAtAGlance(race.slug)
-  const named = description ? { ...race, description } : race
+  const named = withCheckedDescription(race)
   if (!glance || !named.circuit) return named
 
   const details = named.circuit.details
