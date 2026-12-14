@@ -17,19 +17,43 @@ describe("race results data", () => {
     expect(new Set(slugs).size).toBe(slugs.length)
   })
 
-  it("lists the 23 Formula 1 races of 2026 that ran", () => {
+  it("lists completed 2026 races across all five series and leaves cancelled rounds empty", () => {
     const f1 = RACE_RESULTS.filter(result => result.slug.endsWith("-f1-2026"))
+    const motogp = RACE_RESULTS.filter(result =>
+      result.slug.endsWith("-motogp-2026")
+    )
+    const fe = RACE_RESULTS.filter(result =>
+      result.slug.endsWith("-formula-e-2026")
+    )
+    const wec = RACE_RESULTS.filter(result => result.slug.endsWith("-wec-2026"))
+    const indycar = RACE_RESULTS.filter(result =>
+      result.slug.endsWith("-indycar-2026")
+    )
     expect(f1).toHaveLength(23)
+    expect(motogp).toHaveLength(21)
+    expect(fe).toHaveLength(17)
+    expect(wec).toHaveLength(6)
+    expect(indycar).toHaveLength(18)
     expect(raceResultFor("saudi-arabian-grand-prix-2026-f1-2026")).toBeNull()
     expect(raceResultFor("bahrain-grand-prix-2026-f1-2026")).toBeNull()
+    expect(raceResultFor("grand-prix-of-australia-2026-motogp-2026")).toBeNull()
+    expect(raceResultFor("qatar-1812km-2026-wec-2026")).toBeNull()
+    expect(
+      raceResultFor("bapco-energies-8-hours-of-bahrain-2026-wec-2026")
+    ).toBeNull()
   })
 
   it("gives each entry an ordered podium, a short recap and an official source", () => {
+    const officialSource =
+      /^https:\/\/www\.(formula1|motogp|fiaformulae|fiawec|indycar)\.com\//
     for (const result of RACE_RESULTS) {
       expect(result.podium.length).toBeGreaterThanOrEqual(3)
-      expect(result.podium.map(entry => entry.position)).toEqual(
-        result.podium.map((_, index) => index + 1)
-      )
+      const overall = result.podium.slice(0, 3)
+      expect(overall.map(entry => entry.position)).toEqual([1, 2, 3])
+      for (const extra of result.podium.slice(3)) {
+        expect(extra.classLabel?.trim()).not.toBe("")
+        expect(extra.position).toBe(1)
+      }
       for (const entry of result.podium) {
         expect(entry.name.trim()).not.toBe("")
         expect(entry.team.trim()).not.toBe("")
@@ -37,8 +61,20 @@ describe("race results data", () => {
       const count = sentences(result.recap).length
       expect(count, result.slug).toBeGreaterThanOrEqual(2)
       expect(count, result.slug).toBeLessThanOrEqual(4)
-      expect(result.sourceUrl).toMatch(/^https:\/\/www\.formula1\.com\//)
+      expect(result.sourceUrl, result.slug).toMatch(officialSource)
     }
+  })
+
+  it("includes overall Hypercar podium and LMGT3 class winner for 24 Hours of Le Mans 2026", () => {
+    const leMans = raceResultFor("24-hours-of-le-mans-2026-wec-2026")
+    expect(leMans).not.toBeNull()
+    expect(leMans?.podium).toHaveLength(4)
+    expect(leMans?.podium.map(entry => entry.classLabel)).toEqual([
+      "Hypercar",
+      "Hypercar",
+      "Hypercar",
+      "LMGT3"
+    ])
   })
 
   it("names the winner first in each recap", () => {
@@ -70,7 +106,7 @@ describe("race results data", () => {
   })
 
   it("returns null for an unknown or empty slug", () => {
-    expect(raceResultFor("24-hours-of-le-mans-2026-wec-2026")).toBeNull()
+    expect(raceResultFor("unknown-race-slug-2026")).toBeNull()
     expect(raceResultFor(null)).toBeNull()
     expect(raceResultFor(undefined)).toBeNull()
     expect(raceResultFor("")).toBeNull()

@@ -58,7 +58,7 @@ describe("CompletedRaceState", () => {
 
   it("reads Not listed yet for a race with no stored result", () => {
     const html = render({
-      slug: "24-hours-of-le-mans-2026-wec-2026",
+      slug: "grand-prix-of-australia-2026-motogp-2026",
       followOn: null
     })
     expect(text(html)).toContain("Not listed yet")
