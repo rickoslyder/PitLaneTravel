@@ -2,7 +2,9 @@
 
 import { GoogleTagManager } from "@next/third-parties/google"
 import { SpeedInsights } from "@vercel/speed-insights/react"
+import { usePathname } from "next/navigation"
 import { useEffect, useState } from "react"
+import { isAnalyticsExcludedPathname } from "@/lib/analytics/excluded-routes"
 import {
   getAnalyticsConsent,
   setAnalyticsConsent,
@@ -14,6 +16,8 @@ import { gtmPixelID, gtmServerID } from "@/lib/google-tag-manager"
 import { ConsentBanner } from "./consent-banner"
 
 export function AnalyticsController() {
+  const pathname = usePathname()
+  const excluded = isAnalyticsExcludedPathname(pathname)
   const [gtmEnabled, setGtmEnabled] = useState(false)
   const [lifecycle] = useState(() =>
     createAnalyticsVendorLifecycle({
@@ -30,12 +34,19 @@ export function AnalyticsController() {
   )
 
   useEffect(() => {
+    if (excluded) {
+      return
+    }
     const applyObserved = () => {
       lifecycle.sync(getAnalyticsConsent())
     }
     applyObserved()
     return subscribeAnalyticsConsent(applyObserved)
-  }, [lifecycle])
+  }, [excluded, lifecycle])
+
+  if (excluded) {
+    return null
+  }
 
   return (
     <>
