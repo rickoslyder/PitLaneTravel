@@ -20,7 +20,8 @@ export function CircuitPicker({
   currentSlug,
   id = "circuit-picker",
   label = "Choose a circuit",
-  triggerClassName
+  triggerClassName,
+  layout = "stack"
 }: {
   circuits: readonly CircuitPickerOption[]
   currentSlug: string
@@ -28,13 +29,28 @@ export function CircuitPicker({
   id?: string
   label?: string
   triggerClassName?: string
+  /** "inline" places label beside the select on sm+; "stack" keeps existing callers unchanged. */
+  layout?: "stack" | "inline"
 }) {
   const router = useRouter()
   if (circuits.length === 0) return null
 
   return (
-    <div className="max-w-md space-y-2">
-      <label htmlFor={id} className="text-sm font-medium">
+    <div
+      className={
+        layout === "inline"
+          ? "flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3"
+          : "max-w-md space-y-2"
+      }
+    >
+      <label
+        htmlFor={id}
+        className={
+          layout === "inline"
+            ? "text-muted-foreground shrink-0 text-sm font-medium"
+            : "text-sm font-medium"
+        }
+      >
         {label}
       </label>
       <Select
@@ -44,7 +60,13 @@ export function CircuitPicker({
           if (next) router.push(next.path)
         }}
       >
-        <SelectTrigger id={id} aria-label={label} className={triggerClassName}>
+        <SelectTrigger
+          id={id}
+          aria-label={label}
+          className={
+            triggerClassName ?? (layout === "inline" ? "sm:w-72" : undefined)
+          }
+        >
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
