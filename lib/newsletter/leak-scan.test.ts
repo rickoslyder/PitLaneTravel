@@ -130,4 +130,17 @@ describe("house-style distance checks", () => {
     expect(scanHouseStyle({ text: "Average speed 120 km/h" })).toEqual([])
     expect(scanHouseStyle({ text: "Qatar 1812km 2027 returns" })).toEqual([])
   })
+
+  it("flags a bare km even when another distance on the line is paired", () => {
+    const findings = scanHouseStyle({
+      html: "<p>The hotel is 29 km (18 miles) away.</p><p>The airport is 70 km away.</p>"
+    })
+    expect(findings.some(f => f.label === "distance format")).toBe(true)
+  })
+
+  it("passes several paired distances on one line", () => {
+    expect(
+      scanHouseStyle({ text: "29 km (18 miles) and 12 km (7 miles)" })
+    ).toEqual([])
+  })
 })

@@ -82,7 +82,11 @@ const DAY_FIRST_DATE =
 const NUMERIC_DATE = /\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/
 
 const MI_UNIT = /\b\d+(?:\.\d+)?\s*mi\b/i
-const BARE_KM = /\b\d+(?:\.\d+)?\s+km\b(?!\/h)/i
+const BARE_KM = /\b\d+(?:\.\d+)?\s+km\b(?!\/h)/gi
+// A km figure is already paired when a bracketed miles conversion follows it
+// ("29 km (18 miles)"). The bracket is scoped to the immediate parenthetical so
+// unrelated miles text elsewhere on the line cannot excuse a bare figure.
+const KM_PAIRED_WITH_MILES = /^\s*\([^)]*\bmiles?\b/i
 
 const HOUSE_STYLE_TEXT_FIELDS = ["subject", "html", "text"] as const
 
@@ -116,8 +120,17 @@ export function scanHouseStyle(fields: LeakScanFields): LeakFinding[] {
       if (MI_UNIT.test(line)) {
         addFinding(findings, field, "distance format", line)
       }
-      const hasMiles = /\bmiles?\b/i.test(line)
-      if (!hasMiles && BARE_KM.test(line)) {
+      BARE_KM.lastIndex = 0
+      let hasBareKm = false
+      let match: RegExpExecArray | null
+      while ((match = BARE_KM.exec(line)) !== null) {
+        const rest = line.slice(match.index + match[0].length)
+        if (!KM_PAIRED_WITH_MILES.test(rest)) {
+          hasBareKm = true
+          break
+        }
+      }
+      if (hasBareKm) {
         addFinding(findings, field, "distance format", line)
       }
     }
