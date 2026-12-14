@@ -6,6 +6,7 @@ import { seriesDisplayName, type SeriesDisplayInput } from "@/lib/series"
 import {
   PROVISIONAL_RESULT_NOTE,
   raceResultFor,
+  type CancelledRaceResultRecord,
   type RacePodiumEntry,
   type RaceResultRecord
 } from "@/data/race-results"
@@ -105,6 +106,28 @@ function ResultBody({ result }: { result: RaceResultRecord }) {
   )
 }
 
+function CancelledBody({ result }: { result: CancelledRaceResultRecord }) {
+  return (
+    <>
+      <p className="mt-3 text-base leading-7" data-result-cancelled="">
+        {result.note}
+      </p>
+      <p className="text-muted-foreground mt-4 text-sm leading-6">
+        Source:{" "}
+        <a
+          href={result.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-4"
+        >
+          Official announcement on {sourceLabel(result.sourceUrl)}
+        </a>
+        .
+      </p>
+    </>
+  )
+}
+
 /**
  * The state of a race page once the race has run: the result and recap from
  * data/race-results.ts, and a link on to the next edition or the series' next
@@ -123,6 +146,7 @@ export function CompletedRaceState({
   const result = raceResultFor(slug)
   const next = completedRaceNextLink(followOn)
   const seriesName = seriesDisplayName(series)
+  const isCancelled = Boolean(result?.cancelled)
 
   return (
     <div data-completed-race-state="">
@@ -133,11 +157,15 @@ export function CompletedRaceState({
               Result
             </h2>
             <Badge variant="secondary" className="font-medium">
-              Race finished
+              {isCancelled ? "Race cancelled" : "Race finished"}
             </Badge>
           </div>
           {result ? (
-            <ResultBody result={result} />
+            result.cancelled ? (
+              <CancelledBody result={result} />
+            ) : (
+              <ResultBody result={result} />
+            )
           ) : (
             <p className="mt-3 text-base leading-7" data-result-missing="">
               {RESULT_NOT_LISTED}

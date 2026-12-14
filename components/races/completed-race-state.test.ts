@@ -58,12 +58,28 @@ describe("CompletedRaceState", () => {
 
   it("reads Not listed yet for a race with no stored result", () => {
     const html = render({
-      slug: "grand-prix-of-australia-2026-motogp-2026",
+      slug: "unknown-race-slug-2026",
       followOn: null
     })
     expect(text(html)).toContain("Not listed yet")
     expect(html).toContain("data-result-missing")
     expect(html).not.toContain("data-race-recap")
+    expect(html).not.toContain("<table")
+  })
+
+  it("explains when a race was cancelled and cites the official announcement", () => {
+    const html = render({
+      slug: "qatar-1812km-2026-wec-2026",
+      followOn: null
+    })
+    const body = text(html)
+    expect(body).toContain("Race cancelled")
+    expect(body).toContain("This race did not take place.")
+    expect(body).not.toContain("Not listed yet")
+    expect(html).toContain("data-result-cancelled")
+    expect(html).toContain(
+      'href="https://www.fiawec.com/en/news/fia-wec-and-fia-confirm-venues-for-final-two-rounds-of-2026/13698"'
+    )
     expect(html).not.toContain("<table")
   })
 

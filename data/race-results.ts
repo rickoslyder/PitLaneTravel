@@ -39,6 +39,7 @@ export type RacePodiumEntry = {
 
 export type RaceResultRecord = {
   slug: string
+  cancelled?: false
   podium: readonly RacePodiumEntry[]
   /** Two to four sentences. */
   recap: string
@@ -48,11 +49,22 @@ export type RaceResultRecord = {
   provisional: boolean
 }
 
+export type CancelledRaceResultRecord = {
+  slug: string
+  cancelled: true
+  /** Plain explanation of why the race did not take place. */
+  note: string
+  /** The series' official announcement or results page. */
+  sourceUrl: string
+}
+
+export type RaceResultEntry = RaceResultRecord | CancelledRaceResultRecord
+
 export const PROVISIONAL_RESULT_NOTE = "Provisional result, subject to appeal."
 
 const ABU_DHABI_2026 = ABU_DHABI_2026_RACE_RESULT
 
-export const RACE_RESULTS: readonly RaceResultRecord[] = [
+export const RACE_RESULTS: readonly RaceResultEntry[] = [
   {
     slug: "australian-grand-prix-2026-f1-2026",
     podium: [
@@ -840,27 +852,27 @@ export const RACE_RESULTS: readonly RaceResultRecord[] = [
     podium: [
       {
         position: 1,
-        name: "Pedro Acosta",
-        team: "Red Bull KTM Factory Racing",
-        timeOrGap: "18:27.656"
+        name: "Fabio Di Giannantonio",
+        team: "Pertamina Enduro VR46 Racing Team",
+        timeOrGap: "20:06.243"
       },
       {
         position: 2,
-        name: "Raul Fernandez",
-        team: "Trackhouse MotoGP Team",
-        timeOrGap: "+0.697s"
+        name: "Fermin Aldeguer",
+        team: "BK8 Gresini Racing MotoGP",
+        timeOrGap: "+1.466s"
       },
       {
         position: 3,
-        name: "Jorge Martin",
-        team: "Aprilia Racing",
-        timeOrGap: "+1.476s"
+        name: "Francesco Bagnaia",
+        team: "Ducati Lenovo Team",
+        timeOrGap: "+4.320s"
       }
     ],
     recap:
-      "Pedro Acosta won for Red Bull KTM Factory Racing, completing the 11 laps in 18:27.656. Raul Fernandez (Trackhouse MotoGP Team) finished second, 0.697 seconds behind, and Jorge Martin (Aprilia Racing) took third, 1.476 seconds off the winner.",
+      "Fabio Di Giannantonio won for Pertamina Enduro VR46 Racing Team in the restarted 12-lap Grand Prix, finishing in 20:06.243. Fermin Aldeguer (BK8 Gresini Racing MotoGP) finished second, 1.466 seconds behind, and Francesco Bagnaia (Ducati Lenovo Team) took third, 4.320 seconds off the winner.",
     sourceUrl:
-      "https://www.motogp.com/en/gp-results/2026/cat/motogp/rac/classification",
+      "https://www.motogp.com/en/gp-results/2026/cat/motogp/rac2/classification",
     provisional: false
   },
   {
@@ -2439,16 +2451,37 @@ export const RACE_RESULTS: readonly RaceResultRecord[] = [
     sourceUrl:
       "https://www.indycar.com/results/ntt-indycar-series/2026/mission-foods-grand-prix-of-monterey/race",
     provisional: false
+  },
+  {
+    slug: "grand-prix-of-australia-2026-motogp-2026",
+    cancelled: true,
+    note: "This race did not take place. The Sunday MotoGP Grand Prix at Phillip Island on October 25, 2026 was cancelled.",
+    sourceUrl:
+      "https://www.motogp.com/en/gp-results/2026/aus/motogp/rac/classification"
+  },
+  {
+    slug: "qatar-1812km-2026-wec-2026",
+    cancelled: true,
+    note: "This race did not take place. On July 28, 2026, FIA WEC cancelled its planned 2026 Qatar round and moved the race to the 6 Hours of Barcelona (October 16–18, 2026).",
+    sourceUrl:
+      "https://www.fiawec.com/en/news/fia-wec-and-fia-confirm-venues-for-final-two-rounds-of-2026/13698"
+  },
+  {
+    slug: "bapco-energies-8-hours-of-bahrain-2026-wec-2026",
+    cancelled: true,
+    note: "This race did not take place. On July 28, 2026, FIA WEC cancelled its planned 2026 Bahrain round and moved the season finale to the 6 Hours of Monza (November 6–8, 2026).",
+    sourceUrl:
+      "https://www.fiawec.com/en/news/fia-wec-and-fia-confirm-venues-for-final-two-rounds-of-2026/13698"
   }
 ]
 
-const BY_SLUG: ReadonlyMap<string, RaceResultRecord> = new Map(
+const BY_SLUG: ReadonlyMap<string, RaceResultEntry> = new Map(
   RACE_RESULTS.map(result => [result.slug, result])
 )
 
 /** The stored result for a race, or null when none is listed yet. */
 export function raceResultFor(
   slug: string | null | undefined
-): RaceResultRecord | null {
+): RaceResultEntry | null {
   return slug ? (BY_SLUG.get(slug) ?? null) : null
 }
