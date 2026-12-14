@@ -1,10 +1,10 @@
-import { auth } from "@clerk/nextjs/server"
+import { getAuthedUserId } from "@/lib/auth"
 import { NextResponse } from "next/server"
 import { updateAllCircuitTimezonesAction } from "@/actions/db/circuits-actions"
 
 export async function POST() {
   try {
-    const { userId } = await auth()
+    const userId = await getAuthedUserId()
 
     if (!userId) {
       return new NextResponse("Unauthorized", { status: 401 })

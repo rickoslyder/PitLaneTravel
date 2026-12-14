@@ -1,6 +1,6 @@
 "use server"
 
-import { auth } from "@clerk/nextjs/server"
+import { getAuthedUserId } from "@/lib/auth"
 import { notFound, redirect } from "next/navigation"
 import { getTripAction } from "@/actions/db/trips-actions"
 import { getRaceByIdAction } from "@/actions/db/races-actions"
@@ -47,7 +47,7 @@ interface Accommodation {
 
 export default async function TripPage({ params }: TripPageProps) {
   const { id } = await params
-  const { userId } = await auth()
+  const userId = await getAuthedUserId()
 
   if (!userId) {
     redirect("/login")

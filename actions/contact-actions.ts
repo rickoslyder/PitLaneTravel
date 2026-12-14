@@ -7,7 +7,7 @@ import ContactFormEmail from "@/emails/contact-form-email"
 import ConfirmationEmail from "@/emails/confirmation-email"
 import rateLimit from "@/lib/rate-limit"
 import { headers } from "next/headers"
-import { auth } from "@clerk/nextjs/server"
+import { getAuthedUserId } from "@/lib/auth"
 import {
   CONTACT_REASONS,
   ContactReason,
@@ -103,7 +103,7 @@ export async function submitContactFormAction(
     }
 
     // Get user session if available
-    auth()
+    await getAuthedUserId()
 
     // Validate the form data
     const validatedData = contactSchema.parse(formData)

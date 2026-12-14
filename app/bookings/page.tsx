@@ -1,13 +1,13 @@
 "use server"
 
-import { auth } from "@clerk/nextjs/server"
+import { getAuthedUserId } from "@/lib/auth"
 import { redirect } from "next/navigation"
 import { getUserFlightBookingsAction } from "@/actions/db/flight-bookings-actions"
 import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { BookingsList } from "./_components/bookings-list"
 
 export default async function BookingsPage() {
-  const { userId } = await auth()
+  const userId = await getAuthedUserId()
 
   if (!userId) {
     redirect("/login")

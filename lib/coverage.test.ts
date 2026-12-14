@@ -50,7 +50,11 @@ const SOURCE_URL_CHECK = "coverage_evidence_source_url_http"
 const RACE_KIND_REVIEW_INDEX = "coverage_evidence_race_kind_review_idx"
 const EXPIRES_INDEX = "coverage_evidence_expires_at_idx"
 
-const FORBIDDEN_TIER_FIELDS = ["tier", "coverage_level", "coverageLevel"] as const
+const FORBIDDEN_TIER_FIELDS = [
+  "tier",
+  "coverage_level",
+  "coverageLevel"
+] as const
 
 function read(filePath: string): string {
   expect(existsSync(filePath), `missing ${path.relative(ROOT, filePath)}`).toBe(
@@ -70,8 +74,10 @@ function collapse(sql: string): string {
 function sqlChunksToText(value: unknown): string {
   if (value == null) return ""
   if (typeof value === "string") return value
-  if (typeof value === "number" || typeof value === "boolean") return String(value)
-  if (Array.isArray(value)) return value.map(item => sqlChunksToText(item)).join("")
+  if (typeof value === "number" || typeof value === "boolean")
+    return String(value)
+  if (Array.isArray(value))
+    return value.map(item => sqlChunksToText(item)).join("")
   if (typeof value === "object") {
     const obj = value as {
       queryChunks?: unknown[]
@@ -81,7 +87,10 @@ function sqlChunksToText(value: unknown): string {
     if (Array.isArray(obj.queryChunks)) {
       return obj.queryChunks.map(item => sqlChunksToText(item)).join("")
     }
-    if (Array.isArray(obj.value) && obj.value.every(item => typeof item === "string")) {
+    if (
+      Array.isArray(obj.value) &&
+      obj.value.every(item => typeof item === "string")
+    ) {
       return obj.value.join("")
     }
     if (typeof obj.name === "string") return `"${obj.name}"`
@@ -101,10 +110,7 @@ function normalizeExpr(expr: string): string {
 
 function extractEnumValues(sql: string, enumName: string): string[] {
   const match = stripSqlComments(sql).match(
-    new RegExp(
-      `CREATE TYPE\\s+"${enumName}"\\s+AS ENUM\\s*\\(([^)]*)\\)`,
-      "i"
-    )
+    new RegExp(`CREATE TYPE\\s+"${enumName}"\\s+AS ENUM\\s*\\(([^)]*)\\)`, "i")
   )
   if (!match?.[1]) return []
   return [...match[1].matchAll(/'([^']+)'/g)].map(item => item[1])
@@ -149,7 +155,10 @@ function extractTableColumns(sql: string): string[] {
   const create = extractCreateTable(sql)
   const inner = create.slice(create.indexOf("(") + 1, create.lastIndexOf(")"))
   return splitComma(inner)
-    .filter(line => !/^(CONSTRAINT|CHECK|PRIMARY KEY|UNIQUE|FOREIGN KEY)\b/i.test(line))
+    .filter(
+      line =>
+        !/^(CONSTRAINT|CHECK|PRIMARY KEY|UNIQUE|FOREIGN KEY)\b/i.test(line)
+    )
     .map(line => line.match(/^"([^"]+)"/)?.[1])
     .filter((name): name is string => Boolean(name))
 }
@@ -182,7 +191,9 @@ function extractIndexes(sql: string): Record<string, string[]> {
   const re =
     /CREATE INDEX IF NOT EXISTS\s+"([^"]+)"\s+ON\s+"coverage_evidence"\s*\(([^)]*)\)/gi
   for (const match of stripSqlComments(sql).matchAll(re)) {
-    indexes[match[1]] = [...match[2].matchAll(/"([^"]+)"/g)].map(item => item[1])
+    indexes[match[1]] = [...match[2].matchAll(/"([^"]+)"/g)].map(
+      item => item[1]
+    )
   }
   return indexes
 }
@@ -227,9 +238,13 @@ describe("coverage drizzle schema contract", () => {
   it("declares exact enums, columns, checks, indexes, and race FK without a stored tier", async () => {
     const mod = await loadCoverageSchema()
     expect(mod.coverageEvidenceKindEnum.enumName).toBe(KIND_ENUM)
-    expect([...mod.coverageEvidenceKindEnum.enumValues]).toEqual([...EVIDENCE_KINDS])
+    expect([...mod.coverageEvidenceKindEnum.enumValues]).toEqual([
+      ...EVIDENCE_KINDS
+    ])
     expect(mod.coverageReviewStateEnum.enumName).toBe(REVIEW_ENUM)
-    expect([...mod.coverageReviewStateEnum.enumValues]).toEqual([...REVIEW_STATES])
+    expect([...mod.coverageReviewStateEnum.enumValues]).toEqual([
+      ...REVIEW_STATES
+    ])
 
     const config = getTableConfig(mod.coverageEvidenceTable)
     expect(config.name).toBe(TABLE)
@@ -242,9 +257,9 @@ describe("coverage drizzle schema contract", () => {
     expect(columns.id.primary).toBe(true)
     expect(columns.id.columnType).toBe("PgUUID")
     expect(columns.id.hasDefault).toBe(true)
-    expect(sqlChunksToText(columns.id.default as { queryChunks?: unknown[] })).toMatch(
-      /gen_random_uuid\(\)/
-    )
+    expect(
+      sqlChunksToText(columns.id.default as { queryChunks?: unknown[] })
+    ).toMatch(/gen_random_uuid\(\)/)
 
     expect(columns.race_id.notNull).toBe(true)
     expect(columns.race_id.columnType).toBe("PgUUID")
@@ -254,9 +269,13 @@ describe("coverage drizzle schema contract", () => {
     expect(columns.source_label.notNull).toBe(true)
     expect(columns.attributes.notNull).toBe(true)
     expect(columns.attributes.getSQLType()).toBe("jsonb")
-    expect(normalizeExpr(sqlChunksToText(columns.attributes.default as { queryChunks?: unknown[] }))).toContain(
-      "{}"
-    )
+    expect(
+      normalizeExpr(
+        sqlChunksToText(
+          columns.attributes.default as { queryChunks?: unknown[] }
+        )
+      )
+    ).toContain("{}")
 
     for (const name of [
       "verified_at",
@@ -303,14 +322,21 @@ describe("coverage drizzle schema contract", () => {
     ])
 
     const checks = Object.fromEntries(
-      config.checks.map(check => [check.name, normalizeExpr(sqlChunksToText(check.value))])
+      config.checks.map(check => [
+        check.name,
+        normalizeExpr(sqlChunksToText(check.value))
+      ])
     )
     expect(Object.keys(checks).sort()).toEqual(
       [EXPIRES_CHECK, SOURCE_URL_CHECK].sort()
     )
     expect(checks[EXPIRES_CHECK]).toBe("expires_at > verified_at")
-    expect(checks[SOURCE_URL_CHECK]).toContain("starts_with(source_url, 'https://')")
-    expect(checks[SOURCE_URL_CHECK]).toContain("starts_with(source_url, 'http://')")
+    expect(checks[SOURCE_URL_CHECK]).toContain(
+      "starts_with(source_url, 'https://')"
+    )
+    expect(checks[SOURCE_URL_CHECK]).toContain(
+      "starts_with(source_url, 'http://')"
+    )
     expect(checks[SOURCE_URL_CHECK]).not.toMatch(/ilike|lower\(|upper\(/)
 
     const indexes = Object.fromEntries(
@@ -347,27 +373,39 @@ describe("coverage SQL migration contract", () => {
       new RegExp(`CREATE TABLE IF NOT EXISTS "${TABLE}"`, "i")
     )
     expect(extractTableColumns(sql).sort()).toEqual([...COLUMNS].sort())
-    expect(collapsed).toMatch(/"id" uuid PRIMARY KEY DEFAULT gen_random_uuid\(\)/i)
+    expect(collapsed).toMatch(
+      /"id" uuid PRIMARY KEY DEFAULT gen_random_uuid\(\)/i
+    )
     expect(collapsed).toMatch(
       /"race_id" uuid NOT NULL REFERENCES "races"\("id"\) ON DELETE CASCADE/i
     )
     expect(collapsed).toMatch(new RegExp(`"kind" "${KIND_ENUM}" NOT NULL`))
     expect(collapsed).toMatch(/"source_url" text NOT NULL/)
     expect(collapsed).toMatch(/"source_label" text NOT NULL/)
-    expect(collapsed).toMatch(/"attributes" jsonb NOT NULL DEFAULT '\{\}'::jsonb/)
+    expect(collapsed).toMatch(
+      /"attributes" jsonb NOT NULL DEFAULT '\{\}'::jsonb/
+    )
     expect(collapsed).toMatch(/"verified_at" timestamptz NOT NULL/)
     expect(collapsed).toMatch(/"expires_at" timestamptz NOT NULL/)
     expect(collapsed).toMatch(
       new RegExp(`"review_state" "${REVIEW_ENUM}" NOT NULL DEFAULT 'pending'`)
     )
     expect(collapsed).toMatch(/"revoked_at" timestamptz(?! NOT NULL)/)
-    expect(collapsed).toMatch(/"created_at" timestamptz NOT NULL DEFAULT now\(\)/)
-    expect(collapsed).toMatch(/"updated_at" timestamptz NOT NULL DEFAULT now\(\)/)
+    expect(collapsed).toMatch(
+      /"created_at" timestamptz NOT NULL DEFAULT now\(\)/
+    )
+    expect(collapsed).toMatch(
+      /"updated_at" timestamptz NOT NULL DEFAULT now\(\)/
+    )
 
     const checks = extractNamedChecks(sql)
     expect(checks[EXPIRES_CHECK]).toBe("expires_at > verified_at")
-    expect(checks[SOURCE_URL_CHECK]).toContain("starts_with(source_url, 'https://')")
-    expect(checks[SOURCE_URL_CHECK]).toContain("starts_with(source_url, 'http://')")
+    expect(checks[SOURCE_URL_CHECK]).toContain(
+      "starts_with(source_url, 'https://')"
+    )
+    expect(checks[SOURCE_URL_CHECK]).toContain(
+      "starts_with(source_url, 'http://')"
+    )
     expect(checks[SOURCE_URL_CHECK]).not.toMatch(/ilike|lower\(|upper\(/)
 
     const indexes = extractIndexes(sql)
@@ -424,6 +462,23 @@ describe("coverage SQL migration contract", () => {
         ])
       )
     ).toEqual(extractIndexes(sql))
+  })
+
+  it("enables RLS on coverage_evidence in 0011_coverage_evidence_enable_rls.sql without policies or FORCE RLS", () => {
+    const rlsPath = path.join(
+      ROOT,
+      "db/migrations/0011_coverage_evidence_enable_rls.sql"
+    )
+    expect(existsSync(rlsPath)).toBe(true)
+    const stripped = stripSqlComments(read(rlsPath))
+    expect(stripped).toMatch(
+      /to_regclass\s*\(\s*'public\.coverage_evidence'\s*\)\s*IS\s+NOT\s+NULL/i
+    )
+    expect(stripped).toMatch(
+      /ALTER\s+TABLE\s+public\.coverage_evidence\s+ENABLE\s+ROW\s+LEVEL\s+SECURITY/i
+    )
+    expect(stripped).not.toMatch(/CREATE\s+POLICY/i)
+    expect(stripped).not.toMatch(/FORCE\s+ROW\s+LEVEL\s+SECURITY/i)
   })
 })
 
@@ -657,7 +712,9 @@ describe("coverage derivation contract", () => {
     const result = deriveCoverage(
       [
         evidence("calendar"),
-        evidence("logistics", { expiresAt: new Date("2026-08-20T00:00:00.000Z") }),
+        evidence("logistics", {
+          expiresAt: new Date("2026-08-20T00:00:00.000Z")
+        }),
         evidence("decision_guide"),
         evidence("live_offer"),
         evidence("personalized_plan")
@@ -688,7 +745,11 @@ describe("coverage derivation contract", () => {
 
   it("fails closed on future, pending, rejected, revoked, and malformed records", () => {
     const future = deriveCoverage(
-      [evidence("calendar", { verifiedAt: new Date("2026-08-26T00:00:00.000Z") })],
+      [
+        evidence("calendar", {
+          verifiedAt: new Date("2026-08-26T00:00:00.000Z")
+        })
+      ],
       AS_OF
     )
     const pending = deriveCoverage(
@@ -700,7 +761,11 @@ describe("coverage derivation contract", () => {
       AS_OF
     )
     const revoked = deriveCoverage(
-      [evidence("calendar", { revokedAt: new Date("2026-08-10T00:00:00.000Z") })],
+      [
+        evidence("calendar", {
+          revokedAt: new Date("2026-08-10T00:00:00.000Z")
+        })
+      ],
       AS_OF
     )
     const malformed = deriveCoverage(
@@ -710,7 +775,11 @@ describe("coverage derivation contract", () => {
           sourceLabel: "   ",
           verifiedAt: new Date(Number.NaN),
           expiresAt: VERIFIED_AT,
-          attributes: { officialSource: "true", datesVerified: 1, statusVerified: true }
+          attributes: {
+            officialSource: "true",
+            datesVerified: 1,
+            statusVerified: true
+          }
         })
       ],
       AS_OF
@@ -774,7 +843,9 @@ describe("coverage derivation contract", () => {
     const records = [
       evidence("calendar", { expiresAt: new Date("2026-10-01T00:00:00.000Z") }),
       evidence("logistics", { expiresAt: logisticsExpiry }),
-      evidence("decision_guide", { expiresAt: new Date("2026-12-01T00:00:00.000Z") })
+      evidence("decision_guide", {
+        expiresAt: new Date("2026-12-01T00:00:00.000Z")
+      })
     ]
     const current = deriveCoverage(records, AS_OF)
     expect(current.tier).toBe(2)
@@ -785,7 +856,9 @@ describe("coverage derivation contract", () => {
     expect(atLogisticsExpiry.tier).toBe(0)
     expect(atLogisticsExpiry.kinds.logistics).toBe("expired")
     expect(atLogisticsExpiry.firstLimitingKind).toBe("logistics")
-    expect(atLogisticsExpiry.freshUntil).toEqual(new Date("2026-10-01T00:00:00.000Z"))
+    expect(atLogisticsExpiry.freshUntil).toEqual(
+      new Date("2026-10-01T00:00:00.000Z")
+    )
   })
 
   it("does not mutate caller inputs and is order-independent", () => {
@@ -826,8 +899,12 @@ describe("coverage derivation contract", () => {
         evidence("calendar", { sourceUrl: "ftp://example.com/calendar" }),
         evidence("calendar", { revokedAt: AS_OF }),
         evidence("calendar", { reviewState: "pending" }),
-        evidence("calendar", { verifiedAt: new Date("2026-08-30T00:00:00.000Z") }),
-        evidence("calendar", { expiresAt: new Date("2026-08-20T00:00:00.000Z") })
+        evidence("calendar", {
+          verifiedAt: new Date("2026-08-30T00:00:00.000Z")
+        }),
+        evidence("calendar", {
+          expiresAt: new Date("2026-08-20T00:00:00.000Z")
+        })
       ],
       AS_OF
     )
@@ -839,7 +916,9 @@ describe("coverage derivation contract", () => {
         evidence("calendar", { sourceUrl: "/relative" }),
         evidence("calendar", { revokedAt: AS_OF }),
         evidence("calendar", { reviewState: "rejected" }),
-        evidence("calendar", { verifiedAt: new Date("2026-08-30T00:00:00.000Z") })
+        evidence("calendar", {
+          verifiedAt: new Date("2026-08-30T00:00:00.000Z")
+        })
       ],
       AS_OF
     )
@@ -927,9 +1006,9 @@ describe("coverage derivation contract", () => {
     expect(() => deriveCoverage([], new Date(Number.NaN))).toThrow(
       /invalid asOf/i
     )
-    expect(() => deriveCoverage([], "2026-08-25T12:00:00.000Z" as never)).toThrow(
-      /invalid asOf/i
-    )
+    expect(() =>
+      deriveCoverage([], "2026-08-25T12:00:00.000Z" as never)
+    ).toThrow(/invalid asOf/i)
     expect(() => deriveCoverage([], null as never)).toThrow(/invalid asOf/i)
 
     expect(deriveCoverage(null as never, AS_OF)).toEqual({
@@ -1000,9 +1079,15 @@ describe("coverage derivation contract", () => {
   it("uses the latest current expiry for a kind, then the chain minimum", () => {
     const result = deriveCoverage(
       [
-        evidence("calendar", { expiresAt: new Date("2026-09-01T00:00:00.000Z") }),
-        evidence("calendar", { expiresAt: new Date("2026-11-01T00:00:00.000Z") }),
-        evidence("logistics", { expiresAt: new Date("2026-10-01T00:00:00.000Z") })
+        evidence("calendar", {
+          expiresAt: new Date("2026-09-01T00:00:00.000Z")
+        }),
+        evidence("calendar", {
+          expiresAt: new Date("2026-11-01T00:00:00.000Z")
+        }),
+        evidence("logistics", {
+          expiresAt: new Date("2026-10-01T00:00:00.000Z")
+        })
       ],
       AS_OF
     )
