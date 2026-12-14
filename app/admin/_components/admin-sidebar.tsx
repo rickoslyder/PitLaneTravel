@@ -32,7 +32,8 @@ import {
   Briefcase,
   ChevronDown,
   DollarSign,
-  LayoutGrid
+  LayoutGrid,
+  Mail
 } from "lucide-react"
 import { BrandMark } from "@/components/brand-mark"
 
@@ -144,6 +145,11 @@ const sections: NavSection[] = [
   {
     title: "System",
     items: [
+      {
+        title: "Newsletter",
+        href: "/admin/newsletter",
+        icon: <Mail className="mr-2 size-4" />
+      },
       {
         title: "Users",
         href: "/admin/users",

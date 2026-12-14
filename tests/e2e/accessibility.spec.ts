@@ -1474,3 +1474,82 @@ test.describe("dark mode contrast", () => {
     ).toEqual([])
   })
 })
+
+test.describe("newsletter signup route", () => {
+  test("respects NEWSLETTER_SIGNUP_ENABLED, stays out of sitemap/nav when off, and passes axe checks when enabled", async ({
+    page,
+    request
+  }) => {
+    const enabled = process.env.NEWSLETTER_SIGNUP_ENABLED === "true"
+
+    const sitemapResponse = await request.get("/sitemap.xml")
+    expect(sitemapResponse.ok()).toBeTruthy()
+    expect(await sitemapResponse.text()).not.toContain("/newsletter")
+
+    const homeResponse = await page.goto("/")
+    expect(homeResponse?.ok()).toBeTruthy()
+    await expect(
+      page.locator('header a[href="/newsletter"], footer a[href="/newsletter"]')
+    ).toHaveCount(0)
+    await expect(
+      page.locator(
+        'a[href="/updates"], a[href="/newsletter/issues"]'
+      )
+    ).toHaveCount(0)
+
+    if (!enabled) {
+      const response = await request.get("/newsletter", { maxRedirects: 0 })
+      expect(response.status()).toBe(404)
+      return
+    }
+
+    const AxeBuilder = (await import("@axe-core/playwright")).default
+    for (const viewport of [
+      { width: 1440, height: 900 },
+      { width: 390, height: 844 }
+    ] as const) {
+      await page.setViewportSize(viewport)
+      await expectOneMain(page, "/newsletter")
+      await expectSequentialHeadings(page, "/newsletter")
+      await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
+
+      const overflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth
+      )
+      expect(overflow, `${viewport.width}px overflow`).toBeLessThanOrEqual(0)
+
+      const bodyText = await page.locator("main").innerText()
+      expect(bodyText).not.toMatch(/monthly/i)
+
+      const lightAudit = await new AxeBuilder({ page })
+        .include("main")
+        .analyze()
+      expect(
+        lightAudit.violations,
+        `light ${viewport.width}px axe violations`
+      ).toEqual([])
+
+      const toggle = page.getByRole("button", {
+        name: /Switch to (dark|light) theme/
+      })
+      if ((await toggle.getAttribute("aria-label")) === "Switch to dark theme") {
+        await toggle.click()
+      }
+      await expect(page.locator("html")).toHaveClass(/dark/)
+
+      const darkAudit = await new AxeBuilder({ page })
+        .include("main")
+        .analyze()
+      expect(
+        darkAudit.violations,
+        `dark ${viewport.width}px axe violations`
+      ).toEqual([])
+
+      if ((await toggle.getAttribute("aria-label")) === "Switch to light theme") {
+        await toggle.click()
+      }
+    }
+  })
+})

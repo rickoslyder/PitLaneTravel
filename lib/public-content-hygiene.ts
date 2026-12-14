@@ -38,6 +38,33 @@ export const FORBIDDEN_PUBLIC_COPY: ReadonlyArray<{
   }
 ]
 
+/**
+ * The denylist the newsletter leak scan runs against. It extends the site's
+ * FORBIDDEN_PUBLIC_COPY (the single source of truth for internal names) with
+ * the newsletter-only artifacts the plan's gate 4 must catch: fact-check ids
+ * (two capital letters plus 2 or 3 digits, e.g. "XY12"), UUID-shaped audit or
+ * agent ids, draft-note and backup filenames, and host filesystem paths.
+ *
+ * These stay separate from FORBIDDEN_PUBLIC_COPY because the extra patterns
+ * (UUIDs in particular) also match legitimate content the site already ships,
+ * such as UUID-bearing official source URLs. The site-wide hygiene scan keeps
+ * using FORBIDDEN_PUBLIC_COPY; only the newsletter scan adds this superset.
+ */
+export const NEWSLETTER_LEAK_PATTERNS: ReadonlyArray<{
+  label: string
+  pattern: RegExp
+}> = [
+  ...FORBIDDEN_PUBLIC_COPY,
+  { label: "fact-check id", pattern: /\b[A-Z]{2}\d{2,3}\b/ },
+  {
+    label: "audit or agent id (UUID)",
+    pattern: /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/
+  },
+  { label: "draft note file", pattern: /\.notes\.md/ },
+  { label: "backup file", pattern: /\.bak-/ },
+  { label: "internal host path", pattern: /\/(?:tmp|opt)\//i }
+]
+
 const TEXT_EXTENSIONS = new Set([
   ".ts",
   ".tsx",
