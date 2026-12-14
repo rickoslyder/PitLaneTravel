@@ -83,6 +83,13 @@ const nextConfig = {
         destination: "/guides",
         permanent: true
       },
+      // The 2026 matrix used to be a query on the main page.
+      {
+        source: "/f1-support-races",
+        has: [{ type: "query", key: "season", value: "2026" }],
+        destination: "/f1-support-races/2026",
+        permanent: true
+      },
       // Old dashboard-sidebar links that never had pages.
       {
         source: "/circuits/guide",

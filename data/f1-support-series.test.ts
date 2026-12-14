@@ -10,6 +10,9 @@ import {
   seasonSeriesCount,
   seasonSupercupRaces,
   SUPPORT_SERIES_CHECKED,
+  SUPPORT_SERIES_MORE_SOURCES,
+  SUPPORT_SERIES_SEASON_NOTES,
+  SUPPORT_SERIES_SOURCES,
   SUPPORT_SERIES_KEYS,
   supportSeriesCount,
   supportWeekendDates,
@@ -165,6 +168,37 @@ describe("F1 support series data", () => {
         expect(isOfficial(url), `${row.slug} ${key} ${url}`).toBe(true)
       }
     }
+  })
+
+  it("points Porsche Supercup at the official race calendar pages", () => {
+    expect(SUPPORT_SERIES_SOURCES[2027].supercup).toBe(
+      "https://racing.porsche.com/mobil-1-supercup/race-calendar"
+    )
+    expect(
+      SUPPORT_SERIES_MORE_SOURCES[2026].supercup?.map(source => source.url)
+    ).toEqual([
+      "https://racing.porsche.com/mobil-1-supercup/race-calendar-2026"
+    ])
+    for (const season of [2026, 2027] as const) {
+      for (const list of Object.values(SUPPORT_SERIES_MORE_SOURCES[season])) {
+        for (const source of list ?? []) {
+          expect(isOfficial(source.url), source.url).toBe(true)
+        }
+      }
+    }
+  })
+
+  it("explains the Formula 3 round that was called off in 2026", () => {
+    expect(SUPPORT_SERIES_SEASON_NOTES[2026]).toEqual([
+      {
+        series: "f3",
+        text: "Formula 3 planned 10 rounds in 2026. The Sakhir round in April was called off, so nine ran."
+      }
+    ])
+    expect(SUPPORT_SERIES_SEASON_NOTES[2027]).toEqual([])
+    expect(SUPPORT_SERIES_SOURCES[2026].f3).toBe(
+      "https://www.fiaformula3.com/Calendar"
+    )
   })
 
   it("gives every scheduled weekend a source for all five series", () => {
