@@ -301,6 +301,7 @@ export function NewsletterAdminView({
               </p>
               <div
                 className="mt-3 grid grid-cols-3 gap-1.5"
+                role="img"
                 aria-label={
                   remaining === null
                     ? "Dry-run progress unknown"
