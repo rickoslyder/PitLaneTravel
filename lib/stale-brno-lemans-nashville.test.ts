@@ -75,6 +75,15 @@ describe("Brno and Le Mans MotoGP 2027 checked dates", () => {
     const text = hub("bugatti-circuit")
     expect(text).not.toMatch(/provisional/i)
     expect(text).toContain("May 14–16, 2027")
+    expect(text).toContain("sold out as of December 14, 2026")
+    expect(text).toContain("https://www.gpfrancemoto.com/en/offers")
+  })
+
+  it("gives the Brno circuit page the 2027 prices, not the 2026 ones", () => {
+    const text = hub("automotodrom-brno")
+    expect(text).toContain("CZK 2,340 (€98)")
+    expect(text).toContain("July 16–18, 2027")
+    expect(text).not.toContain("still show the hours and prices")
   })
 
   it("puts the 2027 NASCAR weekend on the Nashville Superspeedway page", () => {

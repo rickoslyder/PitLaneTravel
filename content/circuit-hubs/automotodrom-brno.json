@@ -56,7 +56,12 @@
       "id": "getting-there",
       "label": "Getting there",
       "intro": "Automotodrom Brno is west of the city, off the D1 motorway. The Grand Prix of Czechia is on July 16–18, 2027, and the organiser's ticket page shows 2027 prices. Its transport and parking pages still show the hours and fees from the June 19–21, 2026 Grand Prix, so treat those as a guide until the 2027 plan is published. Checked December 14, 2026.",
-      "notice": null,
+      "notice": {
+        "title": "2027 ticket prices",
+        "body": "In the organiser's first price tier, Gold Friday is CZK 890 (€37), three-day Silver is CZK 2,340 (€98) and three-day Gold is CZK 2,990 (€125). Reserved grandstands start at CZK 4,490 (€187). Prices rise to the next tier when a ticket type sells out, and the organiser sets no end dates. Checked December 14, 2026.",
+        "href": "https://www.motogpczechia.com/en/ticket-prices",
+        "hrefLabel": "Official Brno ticket prices"
+      },
       "cards": [
         {
           "id": "nearest-airports",

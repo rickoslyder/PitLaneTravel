@@ -61,8 +61,13 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "The Bugatti Circuit is on the south side of Le Mans and hosts the MotoGP Grand Prix of France on May 14–16, 2027. Paris is about 1 hour by fast train, and the tram runs from Le Mans station almost to the gate. Grandstand and VIP tickets were sold out on December 14, 2026, and general admission was on sale. Checked December 14, 2026.",
-      "notice": null,
+      "intro": "The Bugatti Circuit is on the south side of Le Mans and hosts the MotoGP Grand Prix of France on May 14–16, 2027. Paris is about 1 hour by fast train, and the tram runs from Le Mans station almost to the gate. Checked December 14, 2026.",
+      "notice": {
+        "title": "Tickets",
+        "body": "Grandstand and VIP tickets: sold out as of December 14, 2026. General admission is on sale, at €99 for Sunday and from €125 for four days. Prices are before handling and delivery fees.",
+        "href": "https://www.gpfrancemoto.com/en/offers",
+        "hrefLabel": "Official French MotoGP ticket site"
+      },
       "cards": [
         {
           "id": "nearest-airports",
