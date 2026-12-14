@@ -173,7 +173,9 @@ describe("app/admin/newsletter admin guard", () => {
       new AuthError("Authentication required", 401)
     )
 
-    await expect(AdminNewsletterPage()).rejects.toThrow("NEXT_REDIRECT:/")
+    await expect(
+      AdminNewsletterPage({ searchParams: Promise.resolve({}) })
+    ).rejects.toThrow("NEXT_REDIRECT:/")
     expect(pageMocks.redirect).toHaveBeenCalledWith("/")
     expect(pageMocks.loadAdminNewsletterOverview).not.toHaveBeenCalled()
   })
@@ -183,7 +185,9 @@ describe("app/admin/newsletter admin guard", () => {
       new AuthError("Administrator access required", 403)
     )
 
-    await expect(AdminNewsletterPage()).rejects.toThrow("NEXT_REDIRECT:/")
+    await expect(
+      AdminNewsletterPage({ searchParams: Promise.resolve({}) })
+    ).rejects.toThrow("NEXT_REDIRECT:/")
     expect(pageMocks.redirect).toHaveBeenCalledWith("/")
     expect(pageMocks.loadAdminNewsletterOverview).not.toHaveBeenCalled()
   })
@@ -217,7 +221,9 @@ describe("app/admin/newsletter rendered states", () => {
       makeEmptyOverview()
     )
 
-    const element = await AdminNewsletterPage()
+    const element = await AdminNewsletterPage({
+      searchParams: Promise.resolve({})
+    })
     const html = renderToStaticMarkup(element)
 
     expect(html).toContain("Newsletter")

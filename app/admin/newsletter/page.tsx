@@ -14,14 +14,14 @@ export const metadata: Metadata = {
 }
 
 interface AdminNewsletterPageProps {
-  searchParams?: Promise<{
+  searchParams: Promise<{
     issue?: string | string[]
   }>
 }
 
 export default async function AdminNewsletterPage({
   searchParams
-}: AdminNewsletterPageProps = {}) {
+}: AdminNewsletterPageProps) {
   try {
     await requireAdmin()
   } catch (error) {
@@ -31,7 +31,7 @@ export default async function AdminNewsletterPage({
     throw error
   }
 
-  const resolvedParams = searchParams ? await searchParams : {}
+  const resolvedParams = await searchParams
   const overview = await loadAdminNewsletterOverview()
   const selectedIssue = selectAdminIssue(overview.issues, resolvedParams.issue)
 
