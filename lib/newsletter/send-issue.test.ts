@@ -247,6 +247,7 @@ function createInMemorySendStore(initial?: {
   const sends: SelectNlSend[] = (initial?.sends ?? []).map(row => ({ ...row }))
   let sendSeq = sends.length
   const countedSet = new Set<string>(COUNTED_SENT_STATUSES)
+  let dispatchLockChain: Promise<void> = Promise.resolve()
 
   const fixture: InMemoryFixture = {
     issues,
@@ -269,6 +270,17 @@ function createInMemorySendStore(initial?: {
         return sends
           .filter(row => row.issueId === issueId)
           .map(row => ({ ...row }))
+      },
+
+      async listQueuedSendIds(sendIds) {
+        const wanted = new Set(sendIds)
+        const queued = new Set<string>()
+        for (const row of sends) {
+          if (wanted.has(row.id) && row.status === "queued") {
+            queued.add(row.id)
+          }
+        }
+        return queued
       },
 
       async listCandidateSubscribers(kind: SendableIssueKind) {
@@ -389,6 +401,22 @@ function createInMemorySendStore(initial?: {
           counts.set(row.subscriberId, (counts.get(row.subscriberId) ?? 0) + 1)
         }
         return counts
+      },
+
+      async withSendDispatchLock<T>(
+        fn: (lockedStore: SendIssueStore) => Promise<T>
+      ): Promise<T> {
+        const previous = dispatchLockChain
+        let release!: () => void
+        dispatchLockChain = new Promise<void>(resolve => {
+          release = resolve
+        })
+        await previous
+        try {
+          return await fn(fixture.store)
+        } finally {
+          release()
+        }
       }
     }
   }
@@ -2114,5 +2142,200 @@ describe("defaultResendBatchClient, provider errors and canary slices", () => {
     expect(longKey).not.toBe(
       buildSendIdempotencyKey("a".repeat(200), "c".repeat(200))
     )
+  })
+})
+
+describe("sendIssue concurrent cap enforcement", () => {
+  it("serializes concurrent different weekly issues so a global daily cap of 1 sends only 1 email total", async () => {
+    const issueA = buildIssue({
+      id: "issue-concurrent-a",
+      issueKey: "weekly-2027-03-11-a"
+    })
+    const issueB = buildIssue({
+      id: "issue-concurrent-b",
+      issueKey: "weekly-2027-03-11-b"
+    })
+    const sub = buildSubscriber(1)
+
+    const dbFixture = createInMemorySendStore({
+      issues: [issueA, issueB],
+      issueItems: {
+        [issueA.id]: [buildItem({ id: "item-a" })],
+        [issueB.id]: [buildItem({ id: "item-b" })]
+      },
+      subscribers: [{ subscriber: sub }]
+    })
+    const { store: tokenStore } = createInMemoryTokenStore()
+    const { client: resendClient, calls } = createFakeResendClient({
+      async onSendBatch() {
+        await new Promise(resolve => setTimeout(resolve, 15))
+      }
+    })
+    const settingsStore: SettingsStore = {
+      async readSettings() {
+        return buildSettings({ dailySendCap: 1 })
+      }
+    }
+    const renderDigest = createFastMockRenderer()
+
+    const [resA, resB] = await Promise.all([
+      sendIssue(issueA.id, {
+        env: ENABLED_ENV,
+        now: BASE_NOW,
+        store: dbFixture.store,
+        settingsStore,
+        tokenStore,
+        resendClient,
+        renderDigest
+      }),
+      sendIssue(issueB.id, {
+        env: ENABLED_ENV,
+        now: BASE_NOW,
+        store: dbFixture.store,
+        settingsStore,
+        tokenStore,
+        resendClient,
+        renderDigest
+      })
+    ])
+
+    const results = [resA, resB]
+    expect(results.reduce((sum, r) => sum + r.sent, 0)).toBe(1)
+    expect(calls).toHaveLength(1)
+    expect(calls[0].messages).toHaveLength(1)
+    expect(results.map(r => r.status).sort()).toEqual([
+      "completed",
+      "stopped_by_daily_cap"
+    ])
+    expect(dbFixture.sends.filter(row => row.status === "sent")).toHaveLength(1)
+    expect(dbFixture.sends.filter(row => row.status === "queued")).toHaveLength(
+      1
+    )
+  })
+
+  it("serializes concurrent different weekly issues so the 1-per-subscriber-per-week cap holds even with high daily cap", async () => {
+    const issueA = buildIssue({
+      id: "issue-weekly-race-a",
+      issueKey: "weekly-2027-03-11-race-a"
+    })
+    const issueB = buildIssue({
+      id: "issue-weekly-race-b",
+      issueKey: "weekly-2027-03-11-race-b"
+    })
+    const sub = buildSubscriber(1)
+
+    const dbFixture = createInMemorySendStore({
+      issues: [issueA, issueB],
+      issueItems: {
+        [issueA.id]: [buildItem({ id: "item-a" })],
+        [issueB.id]: [buildItem({ id: "item-b" })]
+      },
+      subscribers: [{ subscriber: sub }]
+    })
+    const { store: tokenStore } = createInMemoryTokenStore()
+    const { client: resendClient, calls } = createFakeResendClient({
+      async onSendBatch() {
+        await new Promise(resolve => setTimeout(resolve, 15))
+      }
+    })
+    const settingsStore: SettingsStore = {
+      async readSettings() {
+        return buildSettings({ dailySendCap: 100 })
+      }
+    }
+    const renderDigest = createFastMockRenderer()
+
+    const [resA, resB] = await Promise.all([
+      sendIssue(issueA.id, {
+        env: ENABLED_ENV,
+        now: BASE_NOW,
+        store: dbFixture.store,
+        settingsStore,
+        tokenStore,
+        resendClient,
+        renderDigest
+      }),
+      sendIssue(issueB.id, {
+        env: ENABLED_ENV,
+        now: BASE_NOW,
+        store: dbFixture.store,
+        settingsStore,
+        tokenStore,
+        resendClient,
+        renderDigest
+      })
+    ])
+
+    const results = [resA, resB]
+    expect(results.reduce((sum, r) => sum + r.sent, 0)).toBe(1)
+    expect(results.reduce((sum, r) => sum + r.cappedBySubscriberCap, 0)).toBe(1)
+    expect(calls).toHaveLength(1)
+    expect(dbFixture.sends.filter(row => row.status === "sent")).toHaveLength(1)
+    expect(dbFixture.sends.filter(row => row.status === "queued")).toHaveLength(
+      1
+    )
+  })
+
+  it("serializes concurrent runs of the same issue so a pre-queued row is never sent twice", async () => {
+    const issue = buildIssue({ id: "issue-same-concurrent" })
+    const sub = buildSubscriber(1)
+
+    const dbFixture = createInMemorySendStore({
+      issues: [issue],
+      issueItems: { [issue.id]: [buildItem()] },
+      subscribers: [{ subscriber: sub }],
+      sends: [
+        {
+          id: "pre-queued-same",
+          issueId: issue.id,
+          subscriberId: sub.id,
+          variantHash: null,
+          slice: "main",
+          resendEmailId: null,
+          status: "queued",
+          sentAt: null,
+          createdAt: BASE_NOW,
+          updatedAt: BASE_NOW
+        }
+      ]
+    })
+    const { store: tokenStore } = createInMemoryTokenStore()
+    const { client: resendClient, calls } = createFakeResendClient({
+      async onSendBatch() {
+        await new Promise(resolve => setTimeout(resolve, 15))
+      }
+    })
+    const settingsStore: SettingsStore = {
+      async readSettings() {
+        return buildSettings({ dailySendCap: 100 })
+      }
+    }
+    const renderDigest = createFastMockRenderer()
+
+    const [res1, res2] = await Promise.all([
+      sendIssue(issue.id, {
+        env: ENABLED_ENV,
+        now: BASE_NOW,
+        store: dbFixture.store,
+        settingsStore,
+        tokenStore,
+        resendClient,
+        renderDigest
+      }),
+      sendIssue(issue.id, {
+        env: ENABLED_ENV,
+        now: BASE_NOW,
+        store: dbFixture.store,
+        settingsStore,
+        tokenStore,
+        resendClient,
+        renderDigest
+      })
+    ])
+
+    expect(res1.sent + res2.sent).toBe(1)
+    expect(res1.alreadyProcessed + res2.alreadyProcessed).toBe(1)
+    expect(calls).toHaveLength(1)
+    expect(dbFixture.sends.filter(row => row.status === "sent")).toHaveLength(1)
   })
 })

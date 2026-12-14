@@ -95,6 +95,9 @@ const SUPPRESSED_SUBSCRIBER_STATUSES: ReadonlySet<
   SelectNlSubscriber["status"]
 > = new Set(["unsubscribed", "bounced", "complained", "suppressed"])
 
+const SEND_DISPATCH_LOCK_NAMESPACE = "nl_send_pipeline"
+const SEND_DISPATCH_LOCK_KEY = "dispatch"
+
 let hasWarnedMissingReplyTo = false
 let hasWarnedInvalidReplyTo = false
 
@@ -148,6 +151,7 @@ export interface SendIssueStore {
   getIssue(issueId: string): Promise<SelectNlIssue | null>
   listIssueItems(issueId: string): Promise<SendIssueItem[]>
   listSendsForIssue(issueId: string): Promise<SelectNlSend[]>
+  listQueuedSendIds(sendIds: readonly string[]): Promise<ReadonlySet<string>>
   listCandidateSubscribers(
     kind: SendableIssueKind
   ): Promise<CandidateSubscriber[]>
@@ -166,6 +170,9 @@ export interface SendIssueStore {
     issueKind: SendableIssueKind
     since: Date
   }): Promise<ReadonlyMap<string, number>>
+  withSendDispatchLock<T>(
+    fn: (lockedStore: SendIssueStore) => Promise<T>
+  ): Promise<T>
 }
 
 export interface NewsletterBatchEmailMessage {
@@ -681,215 +688,276 @@ export const defaultResendBatchClient: NewsletterBatchClient = {
   }
 }
 
-export const drizzleSendIssueStore: SendIssueStore = {
-  async getIssue(issueId) {
-    const [row] = await db
-      .select()
-      .from(nlIssuesTable)
-      .where(eq(nlIssuesTable.id, issueId))
-      .limit(1)
-    return row ?? null
-  },
+type DrizzleExecutor = Pick<
+  typeof db,
+  "select" | "insert" | "update" | "execute" | "transaction"
+>
 
-  async listIssueItems(issueId) {
-    const rows = await db
-      .select({ item: nlItemsTable })
-      .from(nlIssueItemsTable)
-      .innerJoin(nlItemsTable, eq(nlIssueItemsTable.itemId, nlItemsTable.id))
-      .where(eq(nlIssueItemsTable.issueId, issueId))
-      .orderBy(asc(nlIssueItemsTable.position), asc(nlItemsTable.id))
-    return rows.map(row => row.item)
-  },
+function createDrizzleSendIssueStore(
+  executor: DrizzleExecutor,
+  inTransaction: boolean
+): SendIssueStore {
+  const store: SendIssueStore = {
+    async getIssue(issueId) {
+      const [row] = await executor
+        .select()
+        .from(nlIssuesTable)
+        .where(eq(nlIssuesTable.id, issueId))
+        .limit(1)
+      return row ?? null
+    },
 
-  async listSendsForIssue(issueId) {
-    return db
-      .select()
-      .from(nlSendsTable)
-      .where(eq(nlSendsTable.issueId, issueId))
-  },
+    async listIssueItems(issueId) {
+      const rows = await executor
+        .select({ item: nlItemsTable })
+        .from(nlIssueItemsTable)
+        .innerJoin(nlItemsTable, eq(nlIssueItemsTable.itemId, nlItemsTable.id))
+        .where(eq(nlIssueItemsTable.issueId, issueId))
+        .orderBy(asc(nlIssueItemsTable.position), asc(nlItemsTable.id))
+      return rows.map(row => row.item)
+    },
 
-  async listCandidateSubscribers(kind) {
-    const frequencyCondition =
-      kind === "weekly"
-        ? eq(nlSubscribersTable.frequencyWeekly, true)
-        : eq(nlSubscribersTable.frequencyInstant, true)
+    async listSendsForIssue(issueId) {
+      return executor
+        .select()
+        .from(nlSendsTable)
+        .where(eq(nlSendsTable.issueId, issueId))
+    },
 
-    const subscribers = await db
-      .select()
-      .from(nlSubscribersTable)
-      .where(
-        and(
-          eq(nlSubscribersTable.status, "active"),
-          isNull(nlSubscribersTable.unsubscribedAt),
-          frequencyCondition,
-          sql`NOT EXISTS (
-            SELECT 1 FROM ${nlSuppressionsTable}
-            WHERE lower(${nlSuppressionsTable.email}) = lower(${nlSubscribersTable.email})
-          )`
-        )
-      )
-      .orderBy(asc(nlSubscribersTable.id))
-
-    const prefsBySubscriber = new Map<string, string[]>()
-    for (const idChunk of chunkArray(
-      subscribers.map(subscriber => subscriber.id),
-      DB_CHUNK_SIZE
-    )) {
-      const prefRows = await db
-        .select({
-          subscriberId: nlPreferencesTable.subscriberId,
-          topicKey: nlPreferencesTable.topicKey
-        })
-        .from(nlPreferencesTable)
-        .where(inArray(nlPreferencesTable.subscriberId, idChunk))
-
-      for (const row of prefRows) {
-        const list = prefsBySubscriber.get(row.subscriberId)
-        if (list) {
-          list.push(row.topicKey)
-        } else {
-          prefsBySubscriber.set(row.subscriberId, [row.topicKey])
+    async listQueuedSendIds(sendIds) {
+      const uniqueIds = [...new Set(sendIds.filter(Boolean))]
+      const queuedIds = new Set<string>()
+      for (const idChunk of chunkArray(uniqueIds, DB_CHUNK_SIZE)) {
+        const rows = await executor
+          .select({ id: nlSendsTable.id })
+          .from(nlSendsTable)
+          .where(
+            and(
+              inArray(nlSendsTable.id, idChunk),
+              eq(nlSendsTable.status, "queued")
+            )
+          )
+        for (const row of rows) {
+          queuedIds.add(row.id)
         }
       }
-    }
+      return queuedIds
+    },
 
-    return subscribers.map(subscriber => ({
-      subscriber,
-      topicKeys: (prefsBySubscriber.get(subscriber.id) ?? []).sort()
-    }))
-  },
+    async listCandidateSubscribers(kind) {
+      const frequencyCondition =
+        kind === "weekly"
+          ? eq(nlSubscribersTable.frequencyWeekly, true)
+          : eq(nlSubscribersTable.frequencyInstant, true)
 
-  async findSuppressedEmails(normalizedEmails) {
-    const uniqueEmails = [
-      ...new Set(normalizedEmails.map(normalizeEmail).filter(Boolean))
-    ]
-    const suppressed = new Set<string>()
-
-    for (const emailChunk of chunkArray(uniqueEmails, DB_CHUNK_SIZE)) {
-      const rows = await db
-        .select({ email: nlSuppressionsTable.email })
-        .from(nlSuppressionsTable)
-        .where(inArray(sql`lower(${nlSuppressionsTable.email})`, emailChunk))
-      for (const row of rows) {
-        suppressed.add(normalizeEmail(row.email))
-      }
-    }
-
-    return suppressed
-  },
-
-  async loadSubscriberStates(subscriberIds) {
-    const uniqueIds = [...new Set(subscriberIds.filter(Boolean))]
-    const subscribers: SelectNlSubscriber[] = []
-
-    for (const idChunk of chunkArray(uniqueIds, DB_CHUNK_SIZE)) {
-      const rows = await db
+      const subscribers = await executor
         .select()
         .from(nlSubscribersTable)
-        .where(inArray(nlSubscribersTable.id, idChunk))
-      subscribers.push(...rows)
-    }
-
-    const suppressedEmails = await drizzleSendIssueStore.findSuppressedEmails(
-      subscribers.map(subscriber => subscriber.email)
-    )
-
-    return { subscribers, suppressedEmails }
-  },
-
-  async insertSendsIfAbsent(rows) {
-    const inserted: SelectNlSend[] = []
-    for (const chunk of chunkArray(rows, DB_CHUNK_SIZE)) {
-      const batch = await db
-        .insert(nlSendsTable)
-        .values(chunk)
-        .onConflictDoNothing({
-          target: [nlSendsTable.issueId, nlSendsTable.subscriberId]
-        })
-        .returning()
-      inserted.push(...batch)
-    }
-    return inserted
-  },
-
-  async updateSendStatuses(updates) {
-    if (updates.length === 0) return
-    await db.transaction(async tx => {
-      for (const update of updates) {
-        await tx
-          .update(nlSendsTable)
-          .set({
-            status: update.status,
-            ...(update.variantHash !== undefined
-              ? { variantHash: update.variantHash }
-              : {}),
-            updatedAt: update.updatedAt
-          })
-          .where(eq(nlSendsTable.id, update.sendId))
-      }
-    })
-  },
-
-  async markSendsSent(updates) {
-    if (updates.length === 0) return
-    await db.transaction(async tx => {
-      for (const update of updates) {
-        await tx
-          .update(nlSendsTable)
-          .set({
-            status: "sent",
-            resendEmailId: update.resendEmailId,
-            sentAt: update.sentAt,
-            updatedAt: update.sentAt
-          })
-          .where(eq(nlSendsTable.id, update.sendId))
-      }
-    })
-  },
-
-  async countSentSince(since) {
-    const [row] = await db
-      .select({ count: sql<number>`count(*)::int` })
-      .from(nlSendsTable)
-      .where(
-        and(
-          inArray(nlSendsTable.status, [...COUNTED_SENT_STATUSES]),
-          gte(nlSendsTable.sentAt, since)
-        )
-      )
-    return Number(row?.count ?? 0)
-  },
-
-  async countRecentSendsBySubscriber({ subscriberIds, issueKind, since }) {
-    const uniqueIds = [...new Set(subscriberIds.filter(Boolean))]
-    const counts = new Map<string, number>()
-
-    for (const idChunk of chunkArray(uniqueIds, DB_CHUNK_SIZE)) {
-      const rows = await db
-        .select({
-          subscriberId: nlSendsTable.subscriberId,
-          count: sql<number>`count(*)::int`
-        })
-        .from(nlSendsTable)
-        .innerJoin(nlIssuesTable, eq(nlSendsTable.issueId, nlIssuesTable.id))
         .where(
           and(
-            inArray(nlSendsTable.subscriberId, idChunk),
-            eq(nlIssuesTable.kind, issueKind),
+            eq(nlSubscribersTable.status, "active"),
+            isNull(nlSubscribersTable.unsubscribedAt),
+            frequencyCondition,
+            sql`NOT EXISTS (
+              SELECT 1 FROM ${nlSuppressionsTable}
+              WHERE lower(${nlSuppressionsTable.email}) = lower(${nlSubscribersTable.email})
+            )`
+          )
+        )
+        .orderBy(asc(nlSubscribersTable.id))
+
+      const prefsBySubscriber = new Map<string, string[]>()
+      for (const idChunk of chunkArray(
+        subscribers.map(subscriber => subscriber.id),
+        DB_CHUNK_SIZE
+      )) {
+        const prefRows = await executor
+          .select({
+            subscriberId: nlPreferencesTable.subscriberId,
+            topicKey: nlPreferencesTable.topicKey
+          })
+          .from(nlPreferencesTable)
+          .where(inArray(nlPreferencesTable.subscriberId, idChunk))
+
+        for (const row of prefRows) {
+          const list = prefsBySubscriber.get(row.subscriberId)
+          if (list) {
+            list.push(row.topicKey)
+          } else {
+            prefsBySubscriber.set(row.subscriberId, [row.topicKey])
+          }
+        }
+      }
+
+      return subscribers.map(subscriber => ({
+        subscriber,
+        topicKeys: (prefsBySubscriber.get(subscriber.id) ?? []).sort()
+      }))
+    },
+
+    async findSuppressedEmails(normalizedEmails) {
+      const uniqueEmails = [
+        ...new Set(normalizedEmails.map(normalizeEmail).filter(Boolean))
+      ]
+      const suppressed = new Set<string>()
+
+      for (const emailChunk of chunkArray(uniqueEmails, DB_CHUNK_SIZE)) {
+        const rows = await executor
+          .select({ email: nlSuppressionsTable.email })
+          .from(nlSuppressionsTable)
+          .where(inArray(sql`lower(${nlSuppressionsTable.email})`, emailChunk))
+        for (const row of rows) {
+          suppressed.add(normalizeEmail(row.email))
+        }
+      }
+
+      return suppressed
+    },
+
+    async loadSubscriberStates(subscriberIds) {
+      const uniqueIds = [...new Set(subscriberIds.filter(Boolean))]
+      const subscribers: SelectNlSubscriber[] = []
+
+      for (const idChunk of chunkArray(uniqueIds, DB_CHUNK_SIZE)) {
+        const rows = await executor
+          .select()
+          .from(nlSubscribersTable)
+          .where(inArray(nlSubscribersTable.id, idChunk))
+        subscribers.push(...rows)
+      }
+
+      const suppressedEmails = await store.findSuppressedEmails(
+        subscribers.map(subscriber => subscriber.email)
+      )
+
+      return { subscribers, suppressedEmails }
+    },
+
+    async insertSendsIfAbsent(rows) {
+      const inserted: SelectNlSend[] = []
+      for (const chunk of chunkArray(rows, DB_CHUNK_SIZE)) {
+        const batch = await executor
+          .insert(nlSendsTable)
+          .values(chunk)
+          .onConflictDoNothing({
+            target: [nlSendsTable.issueId, nlSendsTable.subscriberId]
+          })
+          .returning()
+        inserted.push(...batch)
+      }
+      return inserted
+    },
+
+    async updateSendStatuses(updates) {
+      if (updates.length === 0) return
+      const apply = async (runner: Pick<typeof db, "update">) => {
+        for (const update of updates) {
+          await runner
+            .update(nlSendsTable)
+            .set({
+              status: update.status,
+              ...(update.variantHash !== undefined
+                ? { variantHash: update.variantHash }
+                : {}),
+              updatedAt: update.updatedAt
+            })
+            .where(eq(nlSendsTable.id, update.sendId))
+        }
+      }
+      if (inTransaction) {
+        await apply(executor)
+      } else {
+        await executor.transaction(async tx => apply(tx))
+      }
+    },
+
+    async markSendsSent(updates) {
+      if (updates.length === 0) return
+      const apply = async (runner: Pick<typeof db, "update">) => {
+        for (const update of updates) {
+          await runner
+            .update(nlSendsTable)
+            .set({
+              status: "sent",
+              resendEmailId: update.resendEmailId,
+              sentAt: update.sentAt,
+              updatedAt: update.sentAt
+            })
+            .where(eq(nlSendsTable.id, update.sendId))
+        }
+      }
+      if (inTransaction) {
+        await apply(executor)
+      } else {
+        await executor.transaction(async tx => apply(tx))
+      }
+    },
+
+    async countSentSince(since) {
+      const [row] = await executor
+        .select({ count: sql<number>`count(*)::int` })
+        .from(nlSendsTable)
+        .where(
+          and(
             inArray(nlSendsTable.status, [...COUNTED_SENT_STATUSES]),
             gte(nlSendsTable.sentAt, since)
           )
         )
-        .groupBy(nlSendsTable.subscriberId)
+      return Number(row?.count ?? 0)
+    },
 
-      for (const row of rows) {
-        counts.set(row.subscriberId, Number(row.count))
+    async countRecentSendsBySubscriber({ subscriberIds, issueKind, since }) {
+      const uniqueIds = [...new Set(subscriberIds.filter(Boolean))]
+      const counts = new Map<string, number>()
+
+      for (const idChunk of chunkArray(uniqueIds, DB_CHUNK_SIZE)) {
+        const rows = await executor
+          .select({
+            subscriberId: nlSendsTable.subscriberId,
+            count: sql<number>`count(*)::int`
+          })
+          .from(nlSendsTable)
+          .innerJoin(nlIssuesTable, eq(nlSendsTable.issueId, nlIssuesTable.id))
+          .where(
+            and(
+              inArray(nlSendsTable.subscriberId, idChunk),
+              eq(nlIssuesTable.kind, issueKind),
+              inArray(nlSendsTable.status, [...COUNTED_SENT_STATUSES]),
+              gte(nlSendsTable.sentAt, since)
+            )
+          )
+          .groupBy(nlSendsTable.subscriberId)
+
+        for (const row of rows) {
+          counts.set(row.subscriberId, Number(row.count))
+        }
       }
-    }
 
-    return counts
+      return counts
+    },
+
+    async withSendDispatchLock(fn) {
+      if (inTransaction) {
+        return fn(store)
+      }
+      return executor.transaction(async tx => {
+        await tx.execute(
+          sql`SELECT pg_advisory_xact_lock(hashtext(${SEND_DISPATCH_LOCK_NAMESPACE}::text), hashtext(${SEND_DISPATCH_LOCK_KEY}::text))`
+        )
+        const lockedStore = createDrizzleSendIssueStore(
+          tx as unknown as DrizzleExecutor,
+          true
+        )
+        return fn(lockedStore)
+      })
+    }
   }
+
+  return store
 }
+
+export const drizzleSendIssueStore: SendIssueStore =
+  createDrizzleSendIssueStore(db, false)
 
 function emptyResult(
   issueId: string,
@@ -1174,41 +1242,7 @@ export async function sendIssue(
 
   queuedWork.sort((a, b) => a.subscriber.id.localeCompare(b.subscriber.id))
 
-  let cappedBySubscriberCap = 0
-  let sendableQueue: QueuedWorkItem[] = []
-
-  if (queuedWork.length > 0) {
-    const capWindowStart =
-      issueKind === "weekly"
-        ? subtractDays(now, WEEKLY_DIGEST_CAP_WINDOW_DAYS)
-        : startOfUtcDay(now)
-    const perSubscriberCap =
-      issueKind === "weekly"
-        ? WEEKLY_DIGEST_CAP_PER_SUBSCRIBER
-        : Math.max(0, initialCheck.settings.maxAlertsPerSubscriberPerDay)
-
-    if (perSubscriberCap <= 0) {
-      cappedBySubscriberCap = queuedWork.length
-      sendableQueue = []
-    } else {
-      const recentCounts = await store.countRecentSendsBySubscriber({
-        subscriberIds: queuedWork.map(item => item.subscriber.id),
-        issueKind,
-        since: capWindowStart
-      })
-
-      for (const workItem of queuedWork) {
-        const recentCount = recentCounts.get(workItem.subscriber.id) ?? 0
-        if (recentCount >= perSubscriberCap) {
-          cappedBySubscriberCap += 1
-        } else {
-          sendableQueue.push(workItem)
-        }
-      }
-    }
-  }
-
-  if (sendableQueue.length === 0) {
+  if (queuedWork.length === 0) {
     return {
       issueId: normalizedIssueId,
       status: "completed",
@@ -1220,8 +1254,8 @@ export async function sendIssue(
       failed: 0,
       alreadyProcessed: alreadyProcessedCount,
       cappedByDailyLimit: 0,
-      cappedBySubscriberCap,
-      remainingQueued: cappedBySubscriberCap,
+      cappedBySubscriberCap: 0,
+      remainingQueued: 0,
       distinctVariantsRendered: 0,
       batchesSent: 0
     }
@@ -1239,255 +1273,312 @@ export async function sendIssue(
 
   const renderedVariantsCache = new Map<string, RenderedDigestOutput>()
   const dayStart = startOfUtcDay(now)
+  const capWindowStart =
+    issueKind === "weekly"
+      ? subtractDays(now, WEEKLY_DIGEST_CAP_WINDOW_DAYS)
+      : dayStart
   const replyTo = resolveReplyTo(env, warn)
   const reasonForReceiving = buildReasonForReceiving(issueKind)
 
-  let initialSentToday: number | null = null
   let cursor = 0
   let sentCount = 0
   let failedCount = 0
   let cappedByDailyLimit = 0
+  let cappedBySubscriberCap = 0
   let batchesSent = 0
   let finalStatus: SendIssueStatus = "completed"
   let finalBlockReasons: SendingBlockReason[] = []
   let errorCode: string | undefined
 
-  while (cursor < sendableQueue.length) {
-    const batchCheck = await readCheckedSendingState(settingsStore, env)
-    if (!batchCheck.state.enabled || !batchCheck.settings) {
-      finalStatus = "stopped_by_kill_switch"
-      finalBlockReasons = batchCheck.state.reasons
-      break
-    }
+  while (cursor < queuedWork.length) {
+    const shouldStop = await store.withSendDispatchLock(async txStore => {
+      const batchCheck = await readCheckedSendingState(settingsStore, env)
+      if (!batchCheck.state.enabled || !batchCheck.settings) {
+        finalStatus = "stopped_by_kill_switch"
+        finalBlockReasons = batchCheck.state.reasons
+        return true
+      }
 
-    const batchSettings = batchCheck.settings
-    const dailyCap = Math.max(0, batchSettings.dailySendCap)
-    const dbSentToday = await store.countSentSince(dayStart)
-    if (initialSentToday === null) {
-      initialSentToday = dbSentToday
-    }
-    const sentToday = Math.max(dbSentToday, initialSentToday + sentCount)
-    const remainingDailyCapacity = Math.max(0, dailyCap - sentToday)
+      const batchSettings = batchCheck.settings
+      const dailyCap = Math.max(0, batchSettings.dailySendCap)
+      const sentToday = await txStore.countSentSince(dayStart)
+      const remainingDailyCapacity = Math.max(0, dailyCap - sentToday)
 
-    if (remainingDailyCapacity <= 0) {
-      finalStatus = "stopped_by_daily_cap"
-      cappedByDailyLimit += sendableQueue.length - cursor
-      break
-    }
+      if (remainingDailyCapacity <= 0) {
+        finalStatus = "stopped_by_daily_cap"
+        cappedByDailyLimit += queuedWork.length - cursor
+        return true
+      }
 
-    const chunkLimit = Math.min(RESEND_BATCH_SIZE, remainingDailyCapacity)
-    const rawChunk = sendableQueue.slice(cursor, cursor + chunkLimit)
-    cursor += rawChunk.length
+      const perSubscriberCap =
+        issueKind === "weekly"
+          ? WEEKLY_DIGEST_CAP_PER_SUBSCRIBER
+          : Math.max(0, batchSettings.maxAlertsPerSubscriberPerDay)
 
-    const liveStates = await store.loadSubscriberStates(
-      rawChunk.map(item => item.subscriber.id)
-    )
-    const liveSubscriberById = new Map<string, SelectNlSubscriber>()
-    for (const subscriber of liveStates.subscribers) {
-      liveSubscriberById.set(subscriber.id, subscriber)
-    }
+      if (perSubscriberCap <= 0) {
+        cappedBySubscriberCap += queuedWork.length - cursor
+        cursor = queuedWork.length
+        return true
+      }
 
-    const eligibleChunk: QueuedWorkItem[] = []
-    const batchStatusUpdates: SendStatusUpdate[] = []
+      const chunkLimit = Math.min(RESEND_BATCH_SIZE, remainingDailyCapacity)
+      const rawChunk = queuedWork.slice(cursor, cursor + chunkLimit)
+      cursor += rawChunk.length
 
-    for (const workItem of rawChunk) {
-      const liveSubscriber =
-        liveSubscriberById.get(workItem.subscriber.id) ?? null
-      const eligibility = classifySubscriberEligibility(
-        liveSubscriber,
-        issueKind,
-        liveStates.suppressedEmails
+      const stillQueuedIds = await txStore.listQueuedSendIds(
+        rawChunk.map(item => item.sendId)
       )
-
-      if (eligibility === "eligible" && liveSubscriber) {
-        eligibleChunk.push({
-          ...workItem,
-          subscriber: liveSubscriber
-        })
-      } else if (eligibility === "suppressed") {
-        batchStatusUpdates.push({
-          sendId: workItem.sendId,
-          status: "suppressed",
-          updatedAt: now
-        })
-        suppressedCount += 1
-      } else {
-        batchStatusUpdates.push({
-          sendId: workItem.sendId,
-          status: "skipped",
-          updatedAt: now
-        })
-        skippedCount += 1
-      }
-    }
-
-    if (batchStatusUpdates.length > 0) {
-      await store.updateSendStatuses(batchStatusUpdates)
-    }
-
-    if (eligibleChunk.length === 0) {
-      continue
-    }
-
-    const { senderName, senderAddress, from } =
-      resolveSenderIdentity(batchSettings)
-
-    for (const workItem of eligibleChunk) {
-      if (renderedVariantsCache.has(workItem.variantHash)) continue
-      const itemsForVariant = variantItemsByHash.get(workItem.variantHash)
-      if (!itemsForVariant || itemsForVariant.length === 0) {
-        throw new Error(
-          `Missing digest items for variant ${workItem.variantHash}`
-        )
-      }
-
-      const rendered = await renderDigest({
-        sendDate,
-        issueKey: issue.issueKey,
-        ...(issueKind === "instant"
-          ? {
-              subject: `${senderName} race alert: ${formatDigestDate(sendDate)}`,
-              heading: "Race travel alert",
-              intro: `Confirmed calendar, ticket and travel updates checked against official sources on ${formatDigestDate(sendDate)}.`
-            }
-          : {}),
-        items: itemsForVariant,
-        preferencesUrl: prefPlaceholderUrl,
-        unsubscribeUrl: unsubPlaceholderUrl,
-        reasonForReceiving,
-        postalAddress: batchSettings.postalAddress.trim(),
-        senderName,
-        senderAddress,
-        siteUrl: origin
-      })
-
-      if (
-        !rendered.html.includes(prefPlaceholderUrl) ||
-        !rendered.html.includes(unsubPlaceholderUrl) ||
-        !rendered.text.includes(prefPlaceholderUrl) ||
-        !rendered.text.includes(unsubPlaceholderUrl)
-      ) {
-        throw new Error(
-          "Rendered newsletter digest is missing required preferences or unsubscribe link"
-        )
-      }
-
-      renderedVariantsCache.set(workItem.variantHash, rendered)
-    }
-
-    const messages: NewsletterBatchEmailMessage[] = []
-    for (const workItem of eligibleChunk) {
-      const rendered = renderedVariantsCache.get(workItem.variantHash)!
-      const [preferencesToken, unsubscribeToken] = await Promise.all([
-        issueToken(workItem.subscriber.id, "preferences", {
-          now,
-          env,
-          store: tokenStore
-        }),
-        issueToken(workItem.subscriber.id, "unsubscribe", {
-          now,
-          env,
-          store: tokenStore
-        })
-      ])
-
-      const preferencesUrl = buildPreferencesUrl(preferencesToken.token, origin)
-      const unsubscribeUrl = buildUnsubscribePageUrl(unsubscribeToken.token, {
-        siteOrigin: origin
-      })
-      const listUnsubscribeHeaders = buildListUnsubscribeHeaders(
-        unsubscribeToken.token,
-        { siteOrigin: origin }
-      )
-
-      const html = rendered.html
-        .replaceAll(prefPlaceholderUrl, preferencesUrl)
-        .replaceAll(unsubPlaceholderUrl, unsubscribeUrl)
-      const text = rendered.text
-        .replaceAll(prefPlaceholderUrl, preferencesUrl)
-        .replaceAll(unsubPlaceholderUrl, unsubscribeUrl)
-
-      if (
-        html.includes(prefPlaceholderToken) ||
-        html.includes(unsubPlaceholderToken) ||
-        text.includes(prefPlaceholderToken) ||
-        text.includes(unsubPlaceholderToken)
-      ) {
-        throw new Error("Failed to replace subscriber token links in email")
-      }
-
-      messages.push({
-        from,
-        to: workItem.subscriber.email,
-        subject: rendered.subject,
-        html,
-        text,
-        ...(replyTo ? { replyTo } : {}),
-        headers: {
-          "List-Unsubscribe": listUnsubscribeHeaders["List-Unsubscribe"],
-          "List-Unsubscribe-Post":
-            listUnsubscribeHeaders["List-Unsubscribe-Post"]
-        },
-        idempotencyKey: buildSendIdempotencyKey(
-          normalizedIssueId,
-          workItem.subscriber.id
-        )
-      })
-    }
-
-    const batchIdempotencyKey = buildBatchIdempotencyKey(
-      normalizedIssueId,
-      eligibleChunk.map(workItem => workItem.subscriber.id)
-    )
-
-    let batchResult: NewsletterBatchSendResult
-    try {
-      batchResult = await resendClient.sendBatch({
-        messages,
-        idempotencyKey: batchIdempotencyKey
-      })
-    } catch {
-      batchResult = {
-        ids: null,
-        error: {
-          name: "provider_exception",
-          message: "Batch send threw an exception"
+      const queuedChunk: QueuedWorkItem[] = []
+      for (const workItem of rawChunk) {
+        if (stillQueuedIds.has(workItem.sendId)) {
+          queuedChunk.push(workItem)
+        } else {
+          alreadyProcessedCount += 1
         }
       }
-    }
 
-    if (
-      batchResult.error ||
-      !batchResult.ids ||
-      batchResult.ids.length !== eligibleChunk.length
-    ) {
-      await store.updateSendStatuses(
-        eligibleChunk.map(workItem => ({
+      if (queuedChunk.length === 0) {
+        return false
+      }
+
+      const recentCounts = await txStore.countRecentSendsBySubscriber({
+        subscriberIds: queuedChunk.map(item => item.subscriber.id),
+        issueKind,
+        since: capWindowStart
+      })
+
+      const underCapChunk: QueuedWorkItem[] = []
+      for (const workItem of queuedChunk) {
+        const recentCount = recentCounts.get(workItem.subscriber.id) ?? 0
+        if (recentCount >= perSubscriberCap) {
+          cappedBySubscriberCap += 1
+        } else {
+          underCapChunk.push(workItem)
+        }
+      }
+
+      if (underCapChunk.length === 0) {
+        return false
+      }
+
+      const liveStates = await txStore.loadSubscriberStates(
+        underCapChunk.map(item => item.subscriber.id)
+      )
+      const liveSubscriberById = new Map<string, SelectNlSubscriber>()
+      for (const subscriber of liveStates.subscribers) {
+        liveSubscriberById.set(subscriber.id, subscriber)
+      }
+
+      const eligibleChunk: QueuedWorkItem[] = []
+      const batchStatusUpdates: SendStatusUpdate[] = []
+
+      for (const workItem of underCapChunk) {
+        const liveSubscriber =
+          liveSubscriberById.get(workItem.subscriber.id) ?? null
+        const eligibility = classifySubscriberEligibility(
+          liveSubscriber,
+          issueKind,
+          liveStates.suppressedEmails
+        )
+
+        if (eligibility === "eligible" && liveSubscriber) {
+          eligibleChunk.push({
+            ...workItem,
+            subscriber: liveSubscriber
+          })
+        } else if (eligibility === "suppressed") {
+          batchStatusUpdates.push({
+            sendId: workItem.sendId,
+            status: "suppressed",
+            updatedAt: now
+          })
+          suppressedCount += 1
+        } else {
+          batchStatusUpdates.push({
+            sendId: workItem.sendId,
+            status: "skipped",
+            updatedAt: now
+          })
+          skippedCount += 1
+        }
+      }
+
+      if (batchStatusUpdates.length > 0) {
+        await txStore.updateSendStatuses(batchStatusUpdates)
+      }
+
+      if (eligibleChunk.length === 0) {
+        return false
+      }
+
+      const { senderName, senderAddress, from } =
+        resolveSenderIdentity(batchSettings)
+
+      for (const workItem of eligibleChunk) {
+        if (renderedVariantsCache.has(workItem.variantHash)) continue
+        const itemsForVariant = variantItemsByHash.get(workItem.variantHash)
+        if (!itemsForVariant || itemsForVariant.length === 0) {
+          throw new Error(
+            `Missing digest items for variant ${workItem.variantHash}`
+          )
+        }
+
+        const rendered = await renderDigest({
+          sendDate,
+          issueKey: issue.issueKey,
+          ...(issueKind === "instant"
+            ? {
+                subject: `${senderName} race alert: ${formatDigestDate(sendDate)}`,
+                heading: "Race travel alert",
+                intro: `Confirmed calendar, ticket and travel updates checked against official sources on ${formatDigestDate(sendDate)}.`
+              }
+            : {}),
+          items: itemsForVariant,
+          preferencesUrl: prefPlaceholderUrl,
+          unsubscribeUrl: unsubPlaceholderUrl,
+          reasonForReceiving,
+          postalAddress: batchSettings.postalAddress.trim(),
+          senderName,
+          senderAddress,
+          siteUrl: origin
+        })
+
+        if (
+          !rendered.html.includes(prefPlaceholderUrl) ||
+          !rendered.html.includes(unsubPlaceholderUrl) ||
+          !rendered.text.includes(prefPlaceholderUrl) ||
+          !rendered.text.includes(unsubPlaceholderUrl)
+        ) {
+          throw new Error(
+            "Rendered newsletter digest is missing required preferences or unsubscribe link"
+          )
+        }
+
+        renderedVariantsCache.set(workItem.variantHash, rendered)
+      }
+
+      const messages: NewsletterBatchEmailMessage[] = []
+      for (const workItem of eligibleChunk) {
+        const rendered = renderedVariantsCache.get(workItem.variantHash)!
+        const [preferencesToken, unsubscribeToken] = await Promise.all([
+          issueToken(workItem.subscriber.id, "preferences", {
+            now,
+            env,
+            store: tokenStore
+          }),
+          issueToken(workItem.subscriber.id, "unsubscribe", {
+            now,
+            env,
+            store: tokenStore
+          })
+        ])
+
+        const preferencesUrl = buildPreferencesUrl(
+          preferencesToken.token,
+          origin
+        )
+        const unsubscribeUrl = buildUnsubscribePageUrl(unsubscribeToken.token, {
+          siteOrigin: origin
+        })
+        const listUnsubscribeHeaders = buildListUnsubscribeHeaders(
+          unsubscribeToken.token,
+          { siteOrigin: origin }
+        )
+
+        const html = rendered.html
+          .replaceAll(prefPlaceholderUrl, preferencesUrl)
+          .replaceAll(unsubPlaceholderUrl, unsubscribeUrl)
+        const text = rendered.text
+          .replaceAll(prefPlaceholderUrl, preferencesUrl)
+          .replaceAll(unsubPlaceholderUrl, unsubscribeUrl)
+
+        if (
+          html.includes(prefPlaceholderToken) ||
+          html.includes(unsubPlaceholderToken) ||
+          text.includes(prefPlaceholderToken) ||
+          text.includes(unsubPlaceholderToken)
+        ) {
+          throw new Error("Failed to replace subscriber token links in email")
+        }
+
+        messages.push({
+          from,
+          to: workItem.subscriber.email,
+          subject: rendered.subject,
+          html,
+          text,
+          ...(replyTo ? { replyTo } : {}),
+          headers: {
+            "List-Unsubscribe": listUnsubscribeHeaders["List-Unsubscribe"],
+            "List-Unsubscribe-Post":
+              listUnsubscribeHeaders["List-Unsubscribe-Post"]
+          },
+          idempotencyKey: buildSendIdempotencyKey(
+            normalizedIssueId,
+            workItem.subscriber.id
+          )
+        })
+      }
+
+      const batchIdempotencyKey = buildBatchIdempotencyKey(
+        normalizedIssueId,
+        eligibleChunk.map(workItem => workItem.subscriber.id)
+      )
+
+      let batchResult: NewsletterBatchSendResult
+      try {
+        batchResult = await resendClient.sendBatch({
+          messages,
+          idempotencyKey: batchIdempotencyKey
+        })
+      } catch {
+        batchResult = {
+          ids: null,
+          error: {
+            name: "provider_exception",
+            message: "Batch send threw an exception"
+          }
+        }
+      }
+
+      if (
+        batchResult.error ||
+        !batchResult.ids ||
+        batchResult.ids.length !== eligibleChunk.length
+      ) {
+        await txStore.updateSendStatuses(
+          eligibleChunk.map(workItem => ({
+            sendId: workItem.sendId,
+            status: "failed",
+            updatedAt: now
+          }))
+        )
+        failedCount += eligibleChunk.length
+        finalStatus = "stopped_on_error"
+        errorCode = batchResult.error?.name || "batch_send_failed"
+        return true
+      }
+
+      await txStore.markSendsSent(
+        eligibleChunk.map((workItem, index) => ({
           sendId: workItem.sendId,
-          status: "failed",
-          updatedAt: now
+          resendEmailId: batchResult.ids![index],
+          sentAt: now
         }))
       )
-      failedCount += eligibleChunk.length
-      finalStatus = "stopped_on_error"
-      errorCode = batchResult.error?.name || "batch_send_failed"
+
+      sentCount += eligibleChunk.length
+      batchesSent += 1
+      return false
+    })
+
+    if (shouldStop) {
       break
     }
-
-    await store.markSendsSent(
-      eligibleChunk.map((workItem, index) => ({
-        sendId: workItem.sendId,
-        resendEmailId: batchResult.ids![index],
-        sentAt: now
-      }))
-    )
-
-    sentCount += eligibleChunk.length
-    batchesSent += 1
   }
 
   const remainingQueued =
-    cappedBySubscriberCap + Math.max(0, sendableQueue.length - cursor)
+    cappedBySubscriberCap + Math.max(0, queuedWork.length - cursor)
 
   return {
     issueId: normalizedIssueId,
