@@ -1,76 +1,26 @@
 /*
 <ai_context>
-Gate 4 — leak scan clean. Thin adapter over the denylist in
-lib/newsletter/leak-patterns.ts (the expanded list is owned by NL-11). Scans the
-rendered email's subject, preheader, HTML, plain text, alt text and link URLs
-for any forbidden string. Fails on any match.
+Gate 4 — leak scan clean. Thin gate adapter over the scan in
+lib/newsletter/leak-scan.ts (the forbidden-pattern denylist plus the house-style
+date and distance checks). Fails on any finding.
 </ai_context>
 */
 
 import {
-  NEWSLETTER_LEAK_PATTERNS,
-  type LeakPattern
-} from "@/lib/newsletter/leak-patterns"
+  scanNewsletter,
+  scanForLeaks,
+  type LeakFinding,
+  type LeakScanFields
+} from "@/lib/newsletter/leak-scan"
 import { gateFail, gatePass, type GateResult } from "./types"
 
 export const GATE_LEAK_SCAN = "g4_leak_scan"
 
-export interface LeakScanFields {
-  subject?: string | null
-  preheader?: string | null
-  html?: string | null
-  text?: string | null
-  altText?: string | string[] | null
-  linkUrls?: string | string[] | null
-}
+export type { LeakFinding, LeakScanFields } from "@/lib/newsletter/leak-scan"
+export { scanForLeaks } from "@/lib/newsletter/leak-scan"
 
-export interface LeakFinding {
-  field: string
-  label: string
-  excerpt: string
-}
-
-function asLines(value: string | string[] | null | undefined): string {
-  if (value == null) return ""
-  return Array.isArray(value) ? value.join("\n") : value
-}
-
-export function scanForLeaks(
-  fields: LeakScanFields,
-  patterns: readonly LeakPattern[] = NEWSLETTER_LEAK_PATTERNS
-): LeakFinding[] {
-  const findings: LeakFinding[] = []
-  const entries: Array<[string, string]> = [
-    ["subject", fields.subject ?? ""],
-    ["preheader", fields.preheader ?? ""],
-    ["html", fields.html ?? ""],
-    ["text", fields.text ?? ""],
-    ["altText", asLines(fields.altText)],
-    ["linkUrls", asLines(fields.linkUrls)]
-  ]
-
-  for (const [field, content] of entries) {
-    const lines = content.split(/\r?\n/)
-    lines.forEach(line => {
-      for (const pattern of patterns) {
-        pattern.pattern.lastIndex = 0
-        if (!pattern.pattern.test(line)) continue
-        findings.push({
-          field,
-          label: pattern.label,
-          excerpt: line.trim().slice(0, 160)
-        })
-      }
-    })
-  }
-  return findings
-}
-
-export function checkLeakScan(
-  fields: LeakScanFields,
-  patterns: readonly LeakPattern[] = NEWSLETTER_LEAK_PATTERNS
-): GateResult {
-  const findings = scanForLeaks(fields, patterns)
+export function checkLeakScan(fields: LeakScanFields): GateResult {
+  const findings = scanNewsletter(fields)
   if (findings.length > 0) {
     return gateFail(
       GATE_LEAK_SCAN,
