@@ -15,15 +15,77 @@ const PAGE_HTML = (overrides: Record<string, unknown> = {}) =>
   })}</script></head><body></body></html>`
 
 describe("g2 live page", () => {
-  it("maps a status fact to the page's eventStatus URL", async () => {
+  it("maps a race_status fact to the page's eventStatus URL", async () => {
     const item = validItem({
-      factKey: "status",
-      factValue: { status: "cancelled" }
+      factKey: "race_status",
+      factValue: { race_status: "cancelled" }
     })
     const result = await checkLivePage(item, {
       fetch: fetchMock(() =>
         textResponse(
           PAGE_HTML({ eventStatus: "https://schema.org/EventCancelled" })
+        )
+      )
+    })
+    expect(result.passed).toBe(true)
+  })
+
+  it("extracts a ticket_status fact from JSON-LD or offers availability", async () => {
+    const item = validItem({
+      factKey: "ticket_status",
+      factValue: { ticket_status: "on_sale" }
+    })
+    const direct = await checkLivePage(item, {
+      fetch: fetchMock(() =>
+        textResponse(PAGE_HTML({ ticket_status: "on_sale" }))
+      )
+    })
+    expect(direct.passed).toBe(true)
+
+    const viaOffers = await checkLivePage(item, {
+      fetch: fetchMock(() =>
+        textResponse(
+          PAGE_HTML({
+            offers: {
+              "@type": "Offer",
+              availability: "https://schema.org/InStock"
+            }
+          })
+        )
+      )
+    })
+    expect(viaOffers.passed).toBe(true)
+
+    const mismatch = await checkLivePage(item, {
+      fetch: fetchMock(() =>
+        textResponse(PAGE_HTML({ ticket_status: "coming_soon" }))
+      )
+    })
+    expect(mismatch.passed).toBe(false)
+  })
+
+  it("compares grandstands facts regardless of order", async () => {
+    const item = validItem({
+      raceKey: null,
+      circuitKey: "circuit-de-spa-francorchamps",
+      pagePath: "/circuits/circuit-de-spa-francorchamps/grandstands",
+      factKey: "grandstands",
+      factValue: {
+        grandstands: [
+          { name: "Gold 3", slug: "gold-3" },
+          { name: "Silver 2", slug: "silver-2" }
+        ]
+      }
+    })
+    const result = await checkLivePage(item, {
+      fetch: fetchMock(() =>
+        textResponse(
+          PAGE_HTML({
+            grandstands: [
+              { name: "Silver 2", slug: "silver-2" },
+              { name: "Gold 3", slug: "gold-3" }
+            ]
+          })
         )
       )
     })
@@ -43,8 +105,8 @@ describe("g2 live page", () => {
 
   it("fails when the page's event status differs from the claim", async () => {
     const item = validItem({
-      factKey: "status",
-      factValue: { status: "cancelled" }
+      factKey: "race_status",
+      factValue: { race_status: "cancelled" }
     })
     const result = await checkLivePage(item, {
       fetch: fetchMock(() => textResponse(PAGE_HTML()))
@@ -66,8 +128,8 @@ describe("g2 live page", () => {
 
   it("fails when no structured fact is present on the page", async () => {
     const item = validItem({
-      factKey: "status",
-      factValue: { status: "cancelled" }
+      factKey: "race_status",
+      factValue: { race_status: "cancelled" }
     })
     const result = await checkLivePage(item, {
       fetch: fetchMock(() =>
@@ -125,8 +187,8 @@ describe("g2 live page", () => {
 
   it("finds a fact nested inside a JSON-LD graph", async () => {
     const item = validItem({
-      factKey: "status",
-      factValue: { status: "cancelled" }
+      factKey: "race_status",
+      factValue: { race_status: "cancelled" }
     })
     const html = `<script type="application/ld+json">${JSON.stringify({
       "@graph": [{ eventStatus: "https://schema.org/EventCancelled" }]

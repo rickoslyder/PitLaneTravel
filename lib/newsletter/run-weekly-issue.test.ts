@@ -4,6 +4,7 @@ import type {
   SelectNlSetting,
   SelectNlSubscriber
 } from "@/db/schema/newsletter-schema"
+import { expectedFactValue } from "./gates/fact-compare"
 import { fetchMock, textResponse } from "./gates/test-utils"
 import type { NewsletterItemInput } from "./gates/types"
 import {
@@ -13,6 +14,7 @@ import {
   createInMemoryRunWeeklyIssueStore,
   deliveryThresholdsFromSettings,
   evaluateDeliveryHealth,
+  resumeDueCanaryIssues,
   runWeeklyIssue,
   selectCanarySubscribers,
   type RunWeeklyIssueOptions,
@@ -54,11 +56,11 @@ function buildItem(overrides: Partial<SelectNlItem> = {}): SelectNlItem {
     changeType: "on-sale",
     seriesKey: "f1",
     circuitKey: "circuit-de-spa-francorchamps",
-    raceKey: null,
+    raceKey: "race:belgian-grand-prix-2027-f1-2027",
     headline: "Belgian Grand Prix 2027 grandstand seats open for general sale",
     body: "General sale for grandstand seats opened on March 10, 2027.",
-    factKey: "ticket",
-    factValue: { status: "on_sale" },
+    factKey: "ticket_status",
+    factValue: { ticket_status: "on_sale" },
     pagePath: "/races/belgian-grand-prix-2027-f1-2027",
     officialSourceUrl: "https://www.spagrandprix.com/en/tickets",
     secondarySourceUrl: null,
@@ -123,7 +125,22 @@ function passingOptions(
   return {
     fetch: fetchMock(() => textResponse("ok")),
     claimPresent: () => true,
-    extractFact: (_html: string, item: NewsletterItemInput) => item.factValue,
+    extractFact: (_html: string, item: NewsletterItemInput) =>
+      expectedFactValue(item.factKey, item.factValue),
+    getRaceBySlug: async slug => ({
+      slug,
+      status: "upcoming",
+      date: new Date("2027-07-25T13:00:00.000Z"),
+      weekendStart: new Date("2027-07-23T09:00:00.000Z"),
+      weekendEnd: new Date("2027-07-25T17:00:00.000Z"),
+      round: 14,
+      cancellationReason: null
+    }),
+    getTicketStateBySlug: async () => ({
+      status: "on_sale",
+      onSaleSourceUrl: "https://www.spagrandprix.com/en/tickets",
+      onSaleDate: "2027-03-10"
+    }),
     renderDigest: async props => {
       const bodies = props.items.map(item => item.body).join("\n")
       return {
@@ -599,5 +616,427 @@ describe("runWeeklyIssue", () => {
       passingOptions({ store, now: () => BASE_NOW, sendDate: BASE_NOW })
     )
     expect(result.status).toBe("no_items")
+  })
+})
+
+describe("resumeDueCanaryIssues (Fix 1)", () => {
+  async function seedCanaryWait(
+    opts: {
+      subscriberCount?: number
+      dailySendCap?: number
+    } = {}
+  ) {
+    const settings = buildSettings({
+      dryRunIssuesRemaining: 0,
+      sendingEnabled: true,
+      postalAddress: REAL_POSTAL_ADDRESS,
+      dailySendCap: opts.dailySendCap ?? 10000
+    })
+    const { store, state } = makeStore(settings, {
+      itemCount: 1,
+      subscriberCount: opts.subscriberCount ?? 100
+    })
+    const transport = createFakeTransport()
+    const first = await runWeeklyIssue(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => BASE_NOW,
+        sendDate: BASE_NOW
+      })
+    )
+    expect(first.status).toBe("canary_wait")
+    return { store, state, transport, issueId: first.issueId! }
+  }
+
+  it("leaves a waiting issue untouched when resume_after has not passed", async () => {
+    const { store, state, transport, issueId } = await seedCanaryWait()
+    const tooEarly = new Date(BASE_NOW.getTime() + 30 * 60_000)
+
+    const result = await resumeDueCanaryIssues(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => tooEarly
+      })
+    )
+
+    expect(result.resumed).toEqual([])
+    expect(state.issues.get(issueId)?.status).toBe("canary_wait")
+    expect(transport.calls).toHaveLength(1)
+  })
+
+  it("resumes a due healthy canary exactly once and proceeds to main", async () => {
+    const { store, state, transport, issueId } = await seedCanaryWait()
+    const dueTime = new Date(BASE_NOW.getTime() + 61 * 60_000)
+
+    const firstResume = await resumeDueCanaryIssues(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => dueTime
+      })
+    )
+
+    expect(firstResume.resumed).toHaveLength(1)
+    expect(firstResume.resumed[0].issueId).toBe(issueId)
+    expect(firstResume.resumed[0].status).toBe("sent")
+    expect(firstResume.resumed[0].mainRecipients).toBe(80)
+    expect(state.issues.get(issueId)?.status).toBe("sent")
+    expect(state.sends.filter(send => send.slice === "main")).toHaveLength(80)
+    expect(transport.calls).toHaveLength(2)
+
+    // Re-running is idempotent and sends nothing more.
+    const secondResume = await resumeDueCanaryIssues(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => new Date(dueTime.getTime() + 5 * 60_000)
+      })
+    )
+    expect(secondResume.resumed).toEqual([])
+    expect(transport.calls).toHaveLength(2)
+  })
+
+  it("pauses a due canary when a seeded bounce spike is present", async () => {
+    const { store, state, transport, issueId } = await seedCanaryWait()
+    const canarySends = state.sends.filter(send => send.slice === "canary")
+    canarySends.slice(0, 2).forEach(send => {
+      send.status = "bounced"
+    })
+    const dueTime = new Date(BASE_NOW.getTime() + 61 * 60_000)
+
+    const result = await resumeDueCanaryIssues(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => dueTime
+      })
+    )
+
+    expect(result.resumed).toHaveLength(1)
+    expect(result.resumed[0].status).toBe("paused")
+    expect(state.issues.get(issueId)?.status).toBe("paused")
+    expect(state.sends.filter(send => send.slice === "main")).toHaveLength(0)
+    expect(transport.calls).toHaveLength(1)
+  })
+
+  it("turns the kill switch off and aborts when complaints hit the stop rule", async () => {
+    const { store, state, transport, issueId } = await seedCanaryWait()
+    const canarySends = state.sends.filter(send => send.slice === "canary")
+    canarySends.slice(0, 2).forEach(send => {
+      send.status = "complained"
+    })
+    const dueTime = new Date(BASE_NOW.getTime() + 61 * 60_000)
+
+    const result = await resumeDueCanaryIssues(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => dueTime
+      })
+    )
+
+    expect(result.resumed).toHaveLength(1)
+    expect(result.resumed[0].status).toBe("stopped")
+    expect(state.settings?.sendingEnabled).toBe(false)
+    expect(state.issues.get(issueId)?.status).toBe("aborted")
+    expect(transport.calls).toHaveLength(1)
+  })
+
+  it("does nothing when sending is disabled in DB or env", async () => {
+    const { store, state, transport, issueId } = await seedCanaryWait()
+    const dueTime = new Date(BASE_NOW.getTime() + 61 * 60_000)
+
+    const envDisabled = await resumeDueCanaryIssues(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "false" },
+        now: () => dueTime
+      })
+    )
+    expect(envDisabled.resumed).toEqual([])
+    expect(envDisabled.skippedReason).toBe("sending_disabled")
+    expect(state.issues.get(issueId)?.status).toBe("canary_wait")
+
+    state.settings!.sendingEnabled = false
+    const dbDisabled = await resumeDueCanaryIssues(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => dueTime
+      })
+    )
+    expect(dbDisabled.resumed).toEqual([])
+    expect(dbDisabled.skippedReason).toBe("sending_disabled")
+    expect(state.issues.get(issueId)?.status).toBe("canary_wait")
+    expect(transport.calls).toHaveLength(1)
+  })
+})
+
+describe("daily send cap on the weekly path (Fix 2)", () => {
+  it("holds the send when the daily cap is already exhausted", async () => {
+    const settings = buildSettings({
+      dryRunIssuesRemaining: 0,
+      sendingEnabled: true,
+      postalAddress: REAL_POSTAL_ADDRESS,
+      dailySendCap: 5
+    })
+    const { store, state } = makeStore(settings, {
+      itemCount: 1,
+      subscriberCount: 4
+    })
+    for (let i = 0; i < 5; i += 1) {
+      state.sends.push({
+        id: `prior-today-${i}`,
+        issueId: "earlier-issue",
+        subscriberId: `other-sub-${i}`,
+        variantHash: "v1",
+        slice: "main",
+        resendEmailId: `email-${i}`,
+        status: "sent",
+        sentAt: new Date("2027-03-11T08:00:00.000Z"),
+        createdAt: new Date("2027-03-11T08:00:00.000Z"),
+        updatedAt: new Date("2027-03-11T08:00:00.000Z")
+      })
+    }
+    const transport = createFakeTransport()
+
+    const result = await runWeeklyIssue(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => BASE_NOW,
+        sendDate: BASE_NOW
+      })
+    )
+
+    expect(result.status).toBe("held")
+    expect(result.holdReason).toMatch(/daily send cap is exhausted/i)
+    expect(transport.calls).toHaveLength(0)
+  })
+
+  it("sends only up to remaining daily capacity and leaves the rest queued", async () => {
+    const settings = buildSettings({
+      dryRunIssuesRemaining: 0,
+      sendingEnabled: true,
+      postalAddress: REAL_POSTAL_ADDRESS,
+      dailySendCap: 10
+    })
+    const { store, state } = makeStore(settings, {
+      itemCount: 1,
+      subscriberCount: 8
+    })
+    for (let i = 0; i < 7; i += 1) {
+      state.sends.push({
+        id: `prior-today-${i}`,
+        issueId: "earlier-issue",
+        subscriberId: `other-sub-${i}`,
+        variantHash: "v1",
+        slice: "main",
+        resendEmailId: `email-${i}`,
+        status: "sent",
+        sentAt: new Date("2027-03-11T06:00:00.000Z"),
+        createdAt: new Date("2027-03-11T06:00:00.000Z"),
+        updatedAt: new Date("2027-03-11T06:00:00.000Z")
+      })
+    }
+    const transport = createFakeTransport()
+
+    const first = await runWeeklyIssue(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => BASE_NOW,
+        sendDate: BASE_NOW
+      })
+    )
+
+    expect(first.status).toBe("sending")
+    expect(first.mainRecipients).toBe(3)
+    expect(first.remainingQueued).toBe(5)
+    expect(transport.calls).toHaveLength(1)
+    expect(transport.calls[0].messages).toHaveLength(3)
+
+    const issueSends = state.sends.filter(s => s.issueId === first.issueId)
+    expect(issueSends.filter(s => s.status === "sent")).toHaveLength(3)
+    expect(issueSends.filter(s => s.status === "queued")).toHaveLength(5)
+
+    // Next UTC day: remaining 5 queued sends are dispatched and the issue finishes.
+    const nextDay = new Date("2027-03-12T01:00:00.000Z")
+    state.items.get("item-1")!.sourceCheckedAt = new Date(
+      nextDay.getTime() - 2 * 3_600_000
+    )
+    const second = await runWeeklyIssue(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        issueId: first.issueId!,
+        now: () => nextDay,
+        sendDate: BASE_NOW
+      })
+    )
+
+    expect(second.status).toBe("sent")
+    expect(second.mainRecipients).toBe(5)
+    expect(second.remainingQueued).toBe(0)
+    expect(transport.calls).toHaveLength(2)
+    expect(
+      state.sends.filter(
+        s => s.issueId === first.issueId && s.status === "sent"
+      )
+    ).toHaveLength(8)
+  })
+
+  it("ignores sends from a previous UTC day when checking the daily cap", async () => {
+    const settings = buildSettings({
+      dryRunIssuesRemaining: 0,
+      sendingEnabled: true,
+      postalAddress: REAL_POSTAL_ADDRESS,
+      dailySendCap: 5
+    })
+    const { store, state } = makeStore(settings, {
+      itemCount: 1,
+      subscriberCount: 4
+    })
+    for (let i = 0; i < 10; i += 1) {
+      state.sends.push({
+        id: `yesterday-${i}`,
+        issueId: "yesterday-issue",
+        subscriberId: `other-sub-${i}`,
+        variantHash: "v1",
+        slice: "main",
+        resendEmailId: `email-${i}`,
+        status: "sent",
+        sentAt: new Date("2027-03-10T23:59:59.000Z"),
+        createdAt: new Date("2027-03-10T23:59:59.000Z"),
+        updatedAt: new Date("2027-03-10T23:59:59.000Z")
+      })
+    }
+    const transport = createFakeTransport()
+
+    const result = await runWeeklyIssue(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => BASE_NOW,
+        sendDate: BASE_NOW
+      })
+    )
+
+    expect(result.status).toBe("sent")
+    expect(result.mainRecipients).toBe(4)
+    expect(transport.calls).toHaveLength(1)
+    expect(transport.calls[0].messages).toHaveLength(4)
+  })
+})
+
+describe("empty-match recipient skipping on the weekly path (Fix 3)", () => {
+  it("marks subscribers with zero matching items as skipped and sends them nothing", async () => {
+    const settings = buildSettings({
+      dryRunIssuesRemaining: 0,
+      sendingEnabled: true,
+      postalAddress: REAL_POSTAL_ADDRESS,
+      dailySendCap: 10
+    })
+    const f1Item = buildItem({
+      id: "item-f1",
+      seriesKey: "f1",
+      changeType: "on-sale"
+    })
+    const matchingSub = buildSubscriber(1, { email: "f1-fan@example.test" })
+    const nonMatchingSub = buildSubscriber(2, {
+      email: "motogp-only@example.test"
+    })
+    const { store, state } = createInMemoryRunWeeklyIssueStore({
+      settings,
+      items: [f1Item],
+      subscribers: [
+        { subscriber: matchingSub, topicKeys: ["series:f1"] },
+        { subscriber: nonMatchingSub, topicKeys: ["series:motogp"] }
+      ]
+    })
+    const transport = createFakeTransport()
+
+    const result = await runWeeklyIssue(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => BASE_NOW,
+        sendDate: BASE_NOW
+      })
+    )
+
+    expect(result.status).toBe("sent")
+    expect(result.mainRecipients).toBe(1)
+    expect(result.skippedRecipients).toBe(1)
+    expect(transport.calls).toHaveLength(1)
+    expect(transport.calls[0].messages.map(m => m.to)).toEqual([
+      "f1-fan@example.test"
+    ])
+
+    const skippedRow = state.sends.find(
+      s => s.subscriberId === nonMatchingSub.id
+    )
+    expect(skippedRow?.status).toBe("skipped")
+    expect(skippedRow?.resendEmailId).toBeNull()
+    expect(skippedRow?.sentAt).toBeNull()
+
+    const sentRow = state.sends.find(s => s.subscriberId === matchingSub.id)
+    expect(sentRow?.status).toBe("sent")
+  })
+
+  it("sends zero emails when no subscriber preferences match the issue items", async () => {
+    const settings = buildSettings({
+      dryRunIssuesRemaining: 0,
+      sendingEnabled: true,
+      postalAddress: REAL_POSTAL_ADDRESS
+    })
+    const f1Item = buildItem({
+      id: "item-f1",
+      seriesKey: "f1",
+      changeType: "on-sale"
+    })
+    const { store, state } = createInMemoryRunWeeklyIssueStore({
+      settings,
+      items: [f1Item],
+      subscribers: [
+        {
+          subscriber: buildSubscriber(1, { email: "wec-only@example.test" }),
+          topicKeys: ["series:wec"]
+        }
+      ]
+    })
+    const transport = createFakeTransport()
+
+    const result = await runWeeklyIssue(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => BASE_NOW,
+        sendDate: BASE_NOW
+      })
+    )
+
+    expect(result.status).toBe("sent")
+    expect(result.mainRecipients).toBe(0)
+    expect(result.skippedRecipients).toBe(1)
+    expect(transport.calls).toHaveLength(0)
+    expect(state.sends).toHaveLength(1)
+    expect(state.sends[0].status).toBe("skipped")
   })
 })

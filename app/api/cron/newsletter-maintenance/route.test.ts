@@ -5,8 +5,12 @@ vi.mock("server-only", () => ({}))
 vi.mock("@/lib/newsletter/maintenance", () => ({
   runNewsletterMaintenance: runNewsletterMaintenanceMock
 }))
+vi.mock("@/lib/newsletter/run-weekly-issue-db", () => ({
+  resumeDueCanaryIssuesJob: resumeDueCanaryIssuesJobMock
+}))
 
 const runNewsletterMaintenanceMock = vi.hoisted(() => vi.fn())
+const resumeDueCanaryIssuesJobMock = vi.hoisted(() => vi.fn())
 
 import { GET, POST } from "./route"
 
@@ -24,6 +28,11 @@ const ORIGINAL_CRON_SECRET = process.env.CRON_SECRET
 beforeEach(() => {
   process.env.CRON_SECRET = "s3cret"
   runNewsletterMaintenanceMock.mockReset()
+  resumeDueCanaryIssuesJobMock.mockReset()
+  resumeDueCanaryIssuesJobMock.mockResolvedValue({
+    resumed: [],
+    skippedReason: "sending_disabled"
+  })
 })
 
 afterEach(() => {
@@ -58,8 +67,13 @@ describe("GET /api/cron/newsletter-maintenance", () => {
       expired: 1,
       remindersSent: 0,
       remindersEligible: 0,
-      suppressionsSynced: 0
+      suppressionsSynced: 0,
+      canaryResume: {
+        resumed: [],
+        skippedReason: "sending_disabled"
+      }
     })
+    expect(resumeDueCanaryIssuesJobMock).toHaveBeenCalledTimes(1)
     expect(runNewsletterMaintenanceMock).toHaveBeenCalledTimes(1)
   })
 

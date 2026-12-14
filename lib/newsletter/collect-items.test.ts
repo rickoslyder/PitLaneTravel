@@ -69,6 +69,11 @@ describe("diffFacts", () => {
 
     expect(candidates).toHaveLength(1)
     expect(candidates[0].changeType).toBe("cancelled")
+    expect(candidates[0].factKey).toBe("race_status")
+    expect(candidates[0].factValue).toEqual({
+      race_status: "cancelled",
+      cancellation_reason: "Track damage"
+    })
     expect(candidates[0].raceKey).toBe("race:belgian-grand-prix-2027-f1-2027")
     expect(candidates[0].circuitKey).toBe("circuit-de-spa-francorchamps")
     expect(candidates[0].seriesKey).toBe("f1")
@@ -109,6 +114,8 @@ describe("diffFacts", () => {
 
     expect(candidates).toHaveLength(1)
     expect(candidates[0].changeType).toBe("on-sale")
+    expect(candidates[0].factKey).toBe("ticket_status")
+    expect(candidates[0].factValue).toEqual({ ticket_status: "on_sale" })
     expect(candidates[0].officialSourceUrl).toBe("https://example.com/on-sale")
   })
 
@@ -202,8 +209,8 @@ describe("diffFacts", () => {
     expect(candidates).toHaveLength(0)
     expect(baselines.map(baseline => baseline.factKey).sort()).toEqual([
       "date",
-      "status",
-      "ticket"
+      "race_status",
+      "ticket_status"
     ])
   })
 })

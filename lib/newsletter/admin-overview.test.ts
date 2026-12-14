@@ -101,8 +101,8 @@ function makeItem(overrides: Partial<SelectNlItem> = {}): SelectNlItem {
     raceKey: "race:belgian-grand-prix-2027-f1-2027",
     headline: "Belgian Grand Prix 2027 grandstand seats open for general sale",
     body: "General sale opened on March 10, 2027 via the official circuit box office.",
-    factKey: "ticket",
-    factValue: { status: "on_sale" },
+    factKey: "ticket_status",
+    factValue: { ticket_status: "on_sale" },
     pagePath: "/races/belgian-grand-prix-2027-f1-2027",
     officialSourceUrl: "https://www.spagrandprix.com/en/tickets",
     secondarySourceUrl: null,
@@ -342,7 +342,7 @@ describe("loadAdminNewsletterOverview", () => {
 
   it("reads the real DryRunReport and GateResultRecord shapes emitted by runWeeklyIssue", async () => {
     const settings = makeSettings()
-    const item = makeItem({ raceKey: null })
+    const item = makeItem()
     const { store: runStore, state } = createInMemoryRunWeeklyIssueStore({
       settings,
       items: [item],
@@ -356,11 +356,25 @@ describe("loadAdminNewsletterOverview", () => {
       store: runStore,
       fetch: fetchMock(url => {
         if (url.includes("spagrandprix.com")) {
-          return textResponse("General sale status on_sale confirmed.")
+          return textResponse("General sale ticket_status on_sale confirmed.")
         }
         return textResponse(
-          '<script type="application/ld+json">{"ticket":{"status":"on_sale"}}</script>'
+          '<script type="application/ld+json">{"ticket_status":"on_sale"}</script>'
         )
+      }),
+      getRaceBySlug: async slug => ({
+        slug,
+        status: "upcoming",
+        date: new Date("2027-07-25T13:00:00.000Z"),
+        weekendStart: new Date("2027-07-23T09:00:00.000Z"),
+        weekendEnd: new Date("2027-07-25T17:00:00.000Z"),
+        round: 14,
+        cancellationReason: null
+      }),
+      getTicketStateBySlug: async () => ({
+        status: "on_sale",
+        onSaleSourceUrl: "https://www.spagrandprix.com/en/tickets",
+        onSaleDate: "2027-03-10"
       }),
       now: () => BASE_NOW,
       sendDate: BASE_NOW,

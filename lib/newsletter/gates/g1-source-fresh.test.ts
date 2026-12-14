@@ -9,7 +9,7 @@ import { fetchMock, textResponse, validItem } from "./test-utils"
 const NOW = new Date("2027-01-16T12:00:00.000Z")
 const FRESH = new Date("2027-01-16T11:00:00.000Z")
 const SOURCE_TEXT =
-  "General sale for the Belgian Grand Prix has opened (on-sale)."
+  "General sale for the Belgian Grand Prix has opened (on_sale)."
 
 function item(overrides: Parameters<typeof validItem>[0] = {}) {
   return validItem({ sourceCheckedAt: FRESH, ...overrides })
@@ -36,7 +36,7 @@ describe("g1 source fresh", () => {
 
   it("fails when the source no longer carries the claim", async () => {
     const result = await checkSourceFresh(
-      item({ factValue: { status: "cancelled" } }),
+      item({ factKey: "race_status", factValue: { race_status: "cancelled" } }),
       deps(fetchMock(() => textResponse("The event will go ahead as planned.")))
     )
     expect(result.passed).toBe(false)
@@ -45,15 +45,15 @@ describe("g1 source fresh", () => {
 
   it("fails when the source mentions only the field name, not the value", async () => {
     const result = await checkSourceFresh(
-      item({ factValue: { status: "cancelled" } }),
-      deps(fetchMock(() => textResponse("The event status is unknown.")))
+      item({ factKey: "race_status", factValue: { race_status: "cancelled" } }),
+      deps(fetchMock(() => textResponse("The event race_status is unknown.")))
     )
     expect(result.passed).toBe(false)
     expect(result.holdReason).toMatch(/gone or changed/)
   })
 
   it("requires every value of a multi-field claim", async () => {
-    const claim = { status: "cancelled", date: "2027-08-29" }
+    const claim = { race_status: "cancelled", date: "2027-08-29" }
     const partial = await checkSourceFresh(
       item({ factValue: claim }),
       deps(fetchMock(() => textResponse("The race is cancelled.")))

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { verifyCronRequest } from "@/lib/cron"
 import { runNewsletterMaintenance } from "@/lib/newsletter/maintenance"
+import { resumeDueCanaryIssuesJob } from "@/lib/newsletter/run-weekly-issue-db"
 
 export const runtime = "nodejs"
 export const dynamic = "force-dynamic"
@@ -20,8 +21,9 @@ async function handleNewsletterMaintenance(req: Request) {
   if (denied) return denied
 
   try {
+    const canaryResume = await resumeDueCanaryIssuesJob()
     const result = await runNewsletterMaintenance()
-    return NextResponse.json({ success: true, ...result })
+    return NextResponse.json({ success: true, ...result, canaryResume })
   } catch (error) {
     console.error("Failed to run newsletter maintenance:", error)
     return NextResponse.json(

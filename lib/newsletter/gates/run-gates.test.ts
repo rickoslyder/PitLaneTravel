@@ -27,8 +27,8 @@ const passingItem = (id = "item-1") =>
     id,
     changeType: "cancelled",
     secondarySourceUrl: "https://example.com/spa-cancelled",
-    factKey: "status",
-    factValue: { status: "cancelled" },
+    factKey: "race_status",
+    factValue: { race_status: "cancelled" },
     sourceCheckedAt: new Date("2027-01-16T11:00:00.000Z")
   })
 

@@ -32,6 +32,7 @@ import {
 } from "./topic-keys"
 
 export const RESEND_BATCH_SIZE = 100
+export const DEFAULT_DAILY_SEND_CAP = 10000
 
 export const COUNTED_SENT_STATUSES = [
   "sent",
@@ -39,6 +40,10 @@ export const COUNTED_SENT_STATUSES = [
   "bounced",
   "complained"
 ] as const
+
+const COUNTED_SENT_STATUS_SET: ReadonlySet<string> = new Set(
+  COUNTED_SENT_STATUSES
+)
 
 export const SENDABLE_ISSUE_STATUSES = [
   "gated",
@@ -133,6 +138,56 @@ export interface RenderedDigestOutput {
 export type DigestRenderer = (
   props: WeeklyDigestEmailProps
 ) => Promise<RenderedDigestOutput>
+
+export function startOfUtcDay(date: Date): Date {
+  return new Date(
+    Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate())
+  )
+}
+
+export function resolveDailySendCap(
+  dailySendCap: number | null | undefined
+): number {
+  if (
+    dailySendCap === null ||
+    dailySendCap === undefined ||
+    !Number.isFinite(dailySendCap)
+  ) {
+    return DEFAULT_DAILY_SEND_CAP
+  }
+  return Math.max(0, Math.floor(dailySendCap))
+}
+
+export function computeRemainingDailyCapacity(
+  dailySendCap: number | null | undefined,
+  sentToday: number
+): number {
+  const cap = resolveDailySendCap(dailySendCap)
+  const sent = Number.isFinite(sentToday) ? Math.max(0, sentToday) : 0
+  return Math.max(0, cap - sent)
+}
+
+export function computeBatchLimit(
+  remainingDailyCapacity: number,
+  batchSize: number = RESEND_BATCH_SIZE
+): number {
+  const remaining = Number.isFinite(remainingDailyCapacity)
+    ? Math.max(0, remainingDailyCapacity)
+    : 0
+  return Math.min(batchSize, remaining)
+}
+
+export function isCountedSendSince(
+  send: Pick<SelectNlSend, "status" | "sentAt">,
+  since: Date
+): boolean {
+  if (!COUNTED_SENT_STATUS_SET.has(send.status)) return false
+  if (!send.sentAt) return false
+  const sentAt =
+    send.sentAt instanceof Date ? send.sentAt : new Date(send.sentAt)
+  if (Number.isNaN(sentAt.getTime())) return false
+  return sentAt.getTime() >= since.getTime()
+}
 
 export function chunkArray<T>(items: readonly T[], size: number): T[][] {
   if (items.length === 0) return []

@@ -20,7 +20,9 @@ import {
 import {
   checkDatabaseMatch,
   GATE_DATABASE_MATCH,
-  type RaceRow
+  type GrandstandsLookup,
+  type RaceRow,
+  type TicketStateLookup
 } from "./g5-database-match"
 import { checkFooter, GATE_FOOTER, type FooterContent } from "./g6-footer"
 import { checkConfidence, GATE_CONFIDENCE } from "./g7-confidence"
@@ -52,6 +54,8 @@ export interface RunGatesDeps {
   now?: () => Date
   baseUrl?: string
   getRaceBySlug?: (slug: string) => Promise<RaceRow | null>
+  getTicketStateBySlug?: TicketStateLookup
+  getGrandstandsByCircuitSlug?: GrandstandsLookup
   /** Override gate 1's claim check (default: every claimed value present). */
   claimPresent?: (sourceText: string, item: NewsletterItemInput) => boolean
   /** Override gate 2's fact extractor (default: JSON-LD mapping). */
@@ -101,7 +105,12 @@ const ITEM_GATES: Array<{
         (async () => {
           throw new Error("no race reader configured")
         })
-      return checkDatabaseMatch(item, { getRaceBySlug, now: deps.now })
+      return checkDatabaseMatch(item, {
+        getRaceBySlug,
+        getTicketStateBySlug: deps.getTicketStateBySlug,
+        getGrandstandsByCircuitSlug: deps.getGrandstandsByCircuitSlug,
+        now: deps.now
+      })
     }
   },
   {

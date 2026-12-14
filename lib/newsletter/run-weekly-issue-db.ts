@@ -1,10 +1,11 @@
 /*
 <ai_context>
-Server-side wiring for the weekly newsletter cron job. The runWeeklyIssue
-orchestrator (run-weekly-issue.ts) is deliberately free of database and network
-imports; this module supplies the Drizzle store, the Resend batch transport, a
-recipient-links builder that issues real single-purpose tokens, and the race
-reader used by gate 5.
+Server-side wiring for the weekly newsletter cron job and canary resumption.
+The runWeeklyIssue orchestrator (run-weekly-issue.ts) is deliberately free of
+database and network imports; this module supplies the Drizzle store, the
+Resend batch transport, a recipient-links builder that issues real
+single-purpose tokens, and the race, ticket, and grandstand readers used by
+gate 5.
 
 Sending stays fail-closed end to end: the orchestrator only calls the transport
 after every send gate passes, and gate 8 (kill switch) fails while
@@ -16,9 +17,19 @@ is never called.
 
 import "server-only"
 
-import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm"
+import {
+  and,
+  asc,
+  eq,
+  gte,
+  inArray,
+  isNotNull,
+  isNull,
+  lte,
+  sql
+} from "drizzle-orm"
 import { db } from "@/db/db"
-import { racesTable } from "@/db/schema"
+import { circuitsTable, grandstandsTable, racesTable } from "@/db/schema"
 import {
   nlGateResultsTable,
   nlIssueItemsTable,
@@ -33,24 +44,29 @@ import {
   type SelectNlSend,
   type SelectNlSetting
 } from "@/db/schema/newsletter-schema"
+import { slugify } from "@/lib/series"
+import { resolveTicketState } from "./collect-items"
+import { COUNTED_SENT_STATUSES, type CandidateSubscriber } from "./digest-model"
+import type { GrandstandRow, RaceRow } from "./gates/g5-database-match"
+import type { FetchLike } from "./gates/types"
 import {
   buildListUnsubscribeHeaders,
   buildUnsubscribePageUrl,
   resolveNewsletterSiteOrigin
 } from "./list-unsubscribe"
-import type { RaceRow } from "./gates/g5-database-match"
-import type { FetchLike } from "./gates/types"
 import {
+  buildWeeklyIssueKey,
+  resumeDueCanaryIssues,
+  runWeeklyIssue,
   type BuildRecipientLinks,
+  type ResumeDueCanaryIssuesResult,
   type RunWeeklyIssueResult,
-  type RunWeeklyIssueStore,
-  runWeeklyIssue
+  type RunWeeklyIssueStore
 } from "./run-weekly-issue"
 import { defaultResendBatchClient } from "./send-issue"
-import type { CandidateSubscriber } from "./digest-model"
+import type { EnvRecord } from "./settings"
 import { drizzleTokenStore, issueToken } from "./tokens"
 import { buildPreferencesUrl } from "./urls"
-import type { EnvRecord } from "./settings"
 
 const DB_CHUNK_SIZE = 500
 
@@ -88,6 +104,36 @@ function createDrizzleRunWeeklyIssueStore(
         .where(eq(nlIssuesTable.issueKey, issueKey))
         .limit(1)
       return row ?? null
+    },
+
+    async listDueCanaryWaitIssues(now) {
+      return executor
+        .select()
+        .from(nlIssuesTable)
+        .where(
+          and(
+            eq(nlIssuesTable.status, "canary_wait"),
+            isNotNull(nlIssuesTable.resumeAfter),
+            lte(nlIssuesTable.resumeAfter, now)
+          )
+        )
+        .orderBy(asc(nlIssuesTable.resumeAfter), asc(nlIssuesTable.id))
+    },
+
+    async claimCanaryWaitIssue(issueId, now) {
+      const claimed = await executor
+        .update(nlIssuesTable)
+        .set({ status: "sending", updatedAt: now })
+        .where(
+          and(
+            eq(nlIssuesTable.id, issueId),
+            eq(nlIssuesTable.status, "canary_wait"),
+            isNotNull(nlIssuesTable.resumeAfter),
+            lte(nlIssuesTable.resumeAfter, now)
+          )
+        )
+        .returning({ id: nlIssuesTable.id })
+      return claimed.length > 0
     },
 
     async createIssue(input) {
@@ -227,6 +273,19 @@ function createDrizzleRunWeeklyIssueStore(
         .where(eq(nlSendsTable.issueId, issueId))
     },
 
+    async countSentSince(since) {
+      const [row] = await executor
+        .select({ count: sql<number>`count(*)::int` })
+        .from(nlSendsTable)
+        .where(
+          and(
+            inArray(nlSendsTable.status, [...COUNTED_SENT_STATUSES]),
+            gte(nlSendsTable.sentAt, since)
+          )
+        )
+      return Number(row?.count ?? 0)
+    },
+
     async insertSendsIfAbsent(rows) {
       if (rows.length === 0) return []
       const inserted: SelectNlSend[] = []
@@ -242,6 +301,41 @@ function createDrizzleRunWeeklyIssueStore(
         inserted.push(...batch)
       }
       return inserted
+    },
+
+    async updateSendStatuses(updates) {
+      if (updates.length === 0) return
+      await executor.transaction(async tx => {
+        for (const update of updates) {
+          await tx
+            .update(nlSendsTable)
+            .set({
+              status: update.status,
+              ...(update.variantHash !== undefined
+                ? { variantHash: update.variantHash }
+                : {}),
+              updatedAt: update.updatedAt
+            })
+            .where(eq(nlSendsTable.id, update.sendId))
+        }
+      })
+    },
+
+    async markSendsSent(updates) {
+      if (updates.length === 0) return
+      await executor.transaction(async tx => {
+        for (const update of updates) {
+          await tx
+            .update(nlSendsTable)
+            .set({
+              status: "sent",
+              resendEmailId: update.resendEmailId,
+              sentAt: update.sentAt,
+              updatedAt: update.sentAt
+            })
+            .where(eq(nlSendsTable.id, update.sendId))
+        }
+      })
     },
 
     async writeGateResult(record) {
@@ -279,23 +373,23 @@ async function getRaceBySlug(slug: string): Promise<RaceRow | null> {
   return row ?? null
 }
 
-export interface RunWeeklyIssueJobOptions {
-  env?: EnvRecord
-  now?: () => Date
-  sendDate?: Date
-  fetch?: FetchLike
+async function getGrandstandsByCircuitSlug(
+  circuitSlug: string
+): Promise<GrandstandRow[] | null> {
+  const circuits = await db
+    .select({ id: circuitsTable.id, name: circuitsTable.name })
+    .from(circuitsTable)
+  const circuit = circuits.find(row => slugify(row.name) === circuitSlug)
+  if (!circuit) return null
+
+  return db
+    .select({ name: grandstandsTable.name, slug: grandstandsTable.slug })
+    .from(grandstandsTable)
+    .where(eq(grandstandsTable.circuitId, circuit.id))
+    .orderBy(asc(grandstandsTable.slug))
 }
 
-/**
- * Run the weekly newsletter issue against the real database, with the Resend
- * batch transport, a real recipient-links builder and the race reader for
- * gate 5. This is the entry point the cron route calls. Sending stays behind
- * the orchestrator's gate 8 kill switch, so with sending disabled this only
- * builds and stores dry runs (never calls the transport).
- */
-export async function runWeeklyIssueJob(
-  options: RunWeeklyIssueJobOptions = {}
-): Promise<RunWeeklyIssueResult> {
+function buildDbJobDeps(options: RunWeeklyIssueJobOptions) {
   const env = options.env ?? process.env
   const now = options.now ?? (() => new Date())
   const fetchFn: FetchLike =
@@ -327,7 +421,7 @@ export async function runWeeklyIssueJob(
     }
   }
 
-  return runWeeklyIssue({
+  return {
     store: drizzleRunWeeklyIssueStore,
     fetch: fetchFn,
     now,
@@ -336,6 +430,69 @@ export async function runWeeklyIssueJob(
     origin,
     transport: defaultResendBatchClient,
     buildRecipientLinks,
-    getRaceBySlug
-  })
+    getRaceBySlug,
+    getTicketStateBySlug: resolveTicketState,
+    getGrandstandsByCircuitSlug
+  }
+}
+
+export interface RunWeeklyIssueJobOptions {
+  env?: EnvRecord
+  now?: () => Date
+  sendDate?: Date
+  fetch?: FetchLike
+}
+
+export interface RunWeeklyIssueJobResult extends RunWeeklyIssueResult {
+  resumedCanaries: RunWeeklyIssueResult[]
+}
+
+/**
+ * Resume any issues waiting in `canary_wait` whose `resume_after` has passed.
+ * Refuses to do anything while sending is disabled.
+ */
+export async function resumeDueCanaryIssuesJob(
+  options: RunWeeklyIssueJobOptions = {}
+): Promise<ResumeDueCanaryIssuesResult> {
+  return resumeDueCanaryIssues(buildDbJobDeps(options))
+}
+
+/**
+ * Run the weekly newsletter issue against the real database. First resumes any
+ * due `canary_wait` issues (when sending is enabled), then runs today's weekly
+ * issue if it was not already resumed. Sending stays fail-closed behind gate 8.
+ */
+export async function runWeeklyIssueJob(
+  options: RunWeeklyIssueJobOptions = {}
+): Promise<RunWeeklyIssueJobResult> {
+  const deps = buildDbJobDeps(options)
+  const resumeResult = await resumeDueCanaryIssues(deps)
+
+  if (resumeResult.skippedReason === "settings_missing") {
+    return {
+      issueId: null,
+      status: "settings_missing",
+      resumedCanaries: []
+    }
+  }
+
+  const sendDate = deps.sendDate ?? deps.now()
+  const todayIssueKey = buildWeeklyIssueKey(sendDate)
+  const existingToday = await deps.store.findIssueByKey(todayIssueKey)
+  const resumedToday = existingToday
+    ? resumeResult.resumed.find(entry => entry.issueId === existingToday.id)
+    : undefined
+
+  if (resumedToday) {
+    return {
+      ...resumedToday,
+      resumedCanaries: resumeResult.resumed
+    }
+  }
+
+  const weekly = await runWeeklyIssue(deps)
+  return {
+    ...weekly,
+    resumedCanaries: resumeResult.resumed
+  }
 }

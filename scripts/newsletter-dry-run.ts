@@ -13,6 +13,16 @@ import type {
   SelectNlSubscriber
 } from "@/db/schema/newsletter-schema"
 import {
+  buildObservedFacts,
+  collectNewsletterItems,
+  confidenceFor,
+  type CandidateItem,
+  type CircuitGrandstandsSnapshot,
+  type RaceSnapshot,
+  type ResolvedTicketState,
+  type TicketStateResolver
+} from "@/lib/newsletter/collect-items"
+import {
   computeVariantHash,
   selectSubscriberItemSlice,
   toWeeklyDigestItem,
@@ -25,11 +35,18 @@ import {
   isNewsletterTokenUrl,
   isPitLaneTravelUrl
 } from "@/lib/newsletter/email-links"
-import type { RaceRow } from "@/lib/newsletter/gates/g5-database-match"
+import { checkSourceFresh } from "@/lib/newsletter/gates/g1-source-fresh"
+import type {
+  GrandstandRow,
+  GrandstandsLookup,
+  RaceRow,
+  TicketStateLookup
+} from "@/lib/newsletter/gates/g5-database-match"
 import {
   GATE_FOOTER,
   POSTAL_ADDRESS_PLACEHOLDER
 } from "@/lib/newsletter/gates/g6-footer"
+import { checkConfidence } from "@/lib/newsletter/gates/g7-confidence"
 import { GATE_KILL_SWITCH } from "@/lib/newsletter/gates/g8-kill-switch"
 import type { FetchLike, GateResultRecord } from "@/lib/newsletter/gates/types"
 import {
@@ -52,6 +69,7 @@ import {
   FORBIDDEN_PUBLIC_COPY,
   NEWSLETTER_LEAK_PATTERNS
 } from "@/lib/public-content-hygiene"
+import { slugify } from "@/lib/series"
 import { SITE_ORIGIN } from "@/lib/site-metadata"
 
 export const DRY_RUN_THURSDAYS = [
@@ -85,19 +103,35 @@ export interface DryRunSubscriberFixture {
   topicKeys: string[]
 }
 
-export interface DryRunItemFixture {
-  item: SelectNlItem
-  sourceText: string
-  secondarySourceText?: string
-  livePageJsonLd: Record<string, unknown>
-  race?: RaceRow
+export interface DryRunDataSnapshot {
+  races: RaceSnapshot[]
+  circuits: CircuitGrandstandsSnapshot[]
+  tickets: Record<string, ResolvedTicketState>
 }
 
-export interface DryRunWeekFixture {
+export interface DryRunSourceEnrichment {
+  officialSourceUrl?: string | null
+  secondarySourceUrl?: string | null
+  sourceText?: string
+  secondarySourceText?: string
+  hoursBefore?: number
+}
+
+export interface DryRunWeekSnapshotFixture {
   runNumber: number
   dateIso: (typeof DRY_RUN_THURSDAYS)[number]
   sendDate: Date
-  items: DryRunItemFixture[]
+  before: DryRunDataSnapshot
+  after: DryRunDataSnapshot
+  sourceEnrichments: Record<string, DryRunSourceEnrichment>
+}
+
+export interface DryRunHeldItemSummary {
+  id: string
+  changeType: string
+  confidence: string
+  headline: string
+  reason: string
 }
 
 export interface DryRunCheckOutcome {
@@ -112,7 +146,11 @@ export interface DryRunRunSummary {
   issueKey: string
   issueId: string | null
   status: string
+  itemsCollected: number
+  itemsHeld: DryRunHeldItemSummary[]
+  itemsInIssue: number
   itemCount: number
+  allIssueItemsFromCollector: boolean
   counterBefore: number
   counterAfter: number
   transportCalls: number
@@ -132,6 +170,7 @@ export interface DryRunHarnessSummary {
   totalRuns: number
   finalDryRunsRemaining: number
   totalTransportCalls: number
+  allIssueItemsFromCollector: boolean
   overallPassed: boolean
   runs: DryRunRunSummary[]
 }
@@ -319,743 +358,611 @@ export function buildDryRunSubscribers(): DryRunSubscriberFixture[] {
   ]
 }
 
-function makeFixtureItem(
-  sendDate: Date,
-  hoursBefore: number,
-  input: {
-    id: string
-    changeType: SelectNlItem["changeType"]
-    seriesKey: string | null
-    circuitKey: string | null
-    raceKey: string | null
-    headline: string
-    body: string
-    factKey: string
-    factValue: Record<string, unknown>
-    pagePath: string
-    officialSourceUrl: string
-    secondarySourceUrl?: string | null
-    sourceText: string
-    secondarySourceText?: string
-    livePageJsonLd: Record<string, unknown>
-    race?: RaceRow
-  }
-): DryRunItemFixture {
-  const checkedAt = new Date(sendDate.getTime() - hoursBefore * 3_600_000)
+export function candidateIdentity(candidate: {
+  raceKey: string | null
+  circuitKey: string | null
+  factKey: string
+}): string {
+  const scope = candidate.raceKey ?? candidate.circuitKey ?? ""
+  return `${scope}:${candidate.factKey}`
+}
+
+export function makeTicketResolver(
+  tickets: Record<string, ResolvedTicketState>
+): TicketStateResolver {
+  return slug =>
+    tickets[slug] ?? {
+      status: null,
+      onSaleSourceUrl: null,
+      onSaleDate: null
+    }
+}
+
+function makeRaceSnapshot(
+  slug: string,
+  name: string,
+  seriesSlug: string,
+  circuitName: string,
+  date: string,
+  weekendStart: string,
+  weekendEnd: string,
+  overrides: Partial<RaceSnapshot> = {}
+): RaceSnapshot {
   return {
-    item: {
-      id: input.id,
-      changeType: input.changeType,
-      seriesKey: input.seriesKey,
-      circuitKey: input.circuitKey,
-      raceKey: input.raceKey,
-      headline: input.headline,
-      body: input.body,
-      factKey: input.factKey,
-      factValue: input.factValue,
-      pagePath: input.pagePath,
-      officialSourceUrl: input.officialSourceUrl,
-      secondarySourceUrl: input.secondarySourceUrl ?? null,
-      sourceCheckedAt: checkedAt,
-      confidence: "high",
-      status: "verified",
-      holdReason: null,
-      createdAt: checkedAt,
-      updatedAt: checkedAt
-    },
-    sourceText: input.sourceText,
-    secondarySourceText: input.secondarySourceText,
-    livePageJsonLd: input.livePageJsonLd,
-    race: input.race
+    slug,
+    name,
+    status: "upcoming",
+    date,
+    weekendStart,
+    weekendEnd,
+    cancellationReason: null,
+    seriesSlug,
+    circuitName,
+    timezoneId: null,
+    ...overrides
   }
 }
 
-export function buildDryRunWeeks(): DryRunWeekFixture[] {
+function ticketState(
+  status: string,
+  onSaleSourceUrl: string | null = null,
+  onSaleDate: string | null = null
+): ResolvedTicketState {
+  return { status, onSaleSourceUrl, onSaleDate }
+}
+
+export function buildDryRunWeeks(): DryRunWeekSnapshotFixture[] {
   const week1Date = new Date("2026-12-17T15:00:00.000Z")
   const week2Date = new Date("2026-12-24T15:00:00.000Z")
   const week3Date = new Date("2026-12-31T15:00:00.000Z")
 
-  const week1Items: DryRunItemFixture[] = [
-    makeFixtureItem(week1Date, 4, {
-      id: "wk1-f1-spa-onsale",
-      changeType: "on-sale",
-      seriesKey: "f1",
-      circuitKey: "circuit-de-spa-francorchamps",
-      raceKey: "race:belgian-grand-prix-2027-f1-2027",
-      headline: "Belgian Grand Prix 2027 Gold grandstand tickets on sale",
-      body: "General sale opened on December 16, 2026 for three-day Gold 3 and Gold 7 covered seats at Circuit de Spa-Francorchamps.",
-      factKey: "ticket_state",
-      factValue: { ticket_state: "on_sale" },
-      pagePath: "/races/belgian-grand-prix-2027-f1-2027",
-      officialSourceUrl: "https://official.example.test/spa/2027-tickets",
-      sourceText:
-        "Belgian Grand Prix 2027 ticket_state is on_sale for Gold grandstands.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "SportsEvent",
-        name: "Belgian Grand Prix 2027",
-        startDate: "2027-07-25T13:00:00.000Z",
-        eventStatus: "https://schema.org/EventScheduled",
-        ticket_state: "on_sale"
-      },
-      race: {
-        slug: "belgian-grand-prix-2027-f1-2027",
-        status: "upcoming",
-        date: new Date("2027-07-25T13:00:00.000Z"),
-        weekendStart: new Date("2027-07-23T09:00:00.000Z"),
-        weekendEnd: new Date("2027-07-25T17:00:00.000Z"),
-        round: 14,
-        cancellationReason: null
-      }
-    }),
-    makeFixtureItem(week1Date, 5, {
-      id: "wk1-f1-silverstone-grandstands",
-      changeType: "grandstands",
-      seriesKey: "f1",
-      circuitKey: "silverstone-circuit",
-      raceKey: null,
-      headline: "Silverstone adds covered upper rows to Club Corner for 2027",
-      body: "Silverstone confirmed an expanded roof canopy covering twelve upper rows at Club Corner ahead of July 2–4, 2027.",
-      factKey: "grandstand_update",
-      factValue: { grandstand_update: "club-corner-canopy-2027" },
-      pagePath: "/circuits/silverstone-circuit/grandstands",
-      officialSourceUrl:
-        "https://official.example.test/silverstone/2027-grandstands",
-      sourceText:
-        "Silverstone confirmed club-corner-canopy-2027 for upper rows.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "Place",
-        name: "Silverstone Circuit",
-        grandstand_update: "club-corner-canopy-2027"
-      }
-    }),
-    makeFixtureItem(week1Date, 6, {
-      id: "wk1-motogp-assen-moved",
-      changeType: "date-moved",
-      seriesKey: "motogp",
-      circuitKey: "tt-circuit-assen",
-      raceKey: "race:grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027",
-      headline: "Dutch TT 2027 race date confirmed for June 27, 2027",
-      body: "FIM and TT Circuit Assen published the updated 2027 calendar confirming Sunday race day on June 27, 2027.",
-      factKey: "date",
-      factValue: { date: "2027-06-27" },
-      pagePath: "/races/grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027",
-      officialSourceUrl: "https://official.example.test/motogp/assen-2027-date",
-      secondarySourceUrl:
-        "https://promoter.example.test/tt-assen/2027-calendar",
-      sourceText:
-        "Grand Prix of the Netherlands 2027 confirmed for 2027-06-27.",
-      secondarySourceText:
-        "TT Circuit Assen schedule updated to 2027-06-27 for Sunday race.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "SportsEvent",
-        name: "Grand Prix of the Netherlands 2027 (Dutch TT)",
-        startDate: "2027-06-27T12:00:00.000Z",
-        eventStatus: "https://schema.org/EventRescheduled"
-      },
-      race: {
-        slug: "grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027",
-        status: "upcoming",
-        date: new Date("2027-06-27T12:00:00.000Z"),
-        weekendStart: new Date("2027-06-25T08:00:00.000Z"),
-        weekendEnd: new Date("2027-06-27T16:00:00.000Z"),
-        round: 10,
-        cancellationReason: null
-      }
-    }),
-    makeFixtureItem(week1Date, 7, {
-      id: "wk1-wec-lemans-sale-ending",
-      changeType: "sale-ending",
-      seriesKey: "wec",
-      circuitKey: "circuit-de-la-sarthe",
-      raceKey: "race:24-hours-of-le-mans-2027-wec-2027",
-      headline:
-        "24 Hours of Le Mans 2027 member ticket allocation closes December 21, 2026",
-      body: "The official member ticket window for 24 Hours of Le Mans 2027 grandstand and camping passes closes at 17:00 CET on December 21, 2026.",
-      factKey: "sale_window",
-      factValue: { sale_window: "2026-12-21" },
-      pagePath: "/races/24-hours-of-le-mans-2027-wec-2027",
-      officialSourceUrl: "https://official.example.test/lemans/2027-window",
-      sourceText:
-        "Member ticket window for 24 Hours of Le Mans 2027 closes 2026-12-21.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "SportsEvent",
-        name: "24 Hours of Le Mans 2027",
-        startDate: "2027-06-12T14:00:00.000Z",
-        eventStatus: "https://schema.org/EventScheduled",
-        sale_window: "2026-12-21"
-      },
-      race: {
-        slug: "24-hours-of-le-mans-2027-wec-2027",
-        status: "upcoming",
-        date: new Date("2027-06-12T14:00:00.000Z"),
-        weekendStart: new Date("2027-06-09T09:00:00.000Z"),
-        weekendEnd: new Date("2027-06-13T16:00:00.000Z"),
-        round: 4,
-        cancellationReason: null
-      }
-    }),
-    makeFixtureItem(week1Date, 8, {
-      id: "wk1-indycar-ims-hospitality",
-      changeType: "hospitality-price",
-      seriesKey: "indycar",
-      circuitKey: "indianapolis-motor-speedway",
-      raceKey: "race:111th-running-of-the-indianapolis-500-2027-indycar-2027",
-      headline:
-        "Indianapolis 500 2027 Hulman Terrace Club hospitality pricing published",
-      body: "Indianapolis Motor Speedway published 2027 public pricing for Hulman Terrace Club suites ahead of the May 30, 2027 race.",
-      factKey: "hospitality_tier",
-      factValue: { hospitality_tier: "hulman-terrace-2027" },
-      pagePath: "/races/111th-running-of-the-indianapolis-500-2027-indycar-2027",
-      officialSourceUrl: "https://official.example.test/ims/2027-hospitality",
-      sourceText: "IMS released hulman-terrace-2027 hospitality suite pricing.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "SportsEvent",
-        name: "Indianapolis 500 2027",
-        startDate: "2027-05-30T16:45:00.000Z",
-        eventStatus: "https://schema.org/EventScheduled",
-        hospitality_tier: "hulman-terrace-2027"
-      },
-      race: {
-        slug: "111th-running-of-the-indianapolis-500-2027-indycar-2027",
-        status: "upcoming",
-        date: new Date("2027-05-30T16:45:00.000Z"),
-        weekendStart: new Date("2027-05-28T12:00:00.000Z"),
-        weekendEnd: new Date("2027-05-30T21:00:00.000Z"),
-        round: 6,
-        cancellationReason: null
-      }
-    }),
-    makeFixtureItem(week1Date, 9, {
-      id: "wk1-fe-jarama-cancelled",
-      changeType: "cancelled",
-      seriesKey: "formula-e",
-      circuitKey: "circuito-del-jarama",
-      raceKey: "race:madrid-e-prix-2027-race-2-formula-e-2027",
-      headline:
-        "Madrid E-Prix 2027 Race 2 removed from the provisional schedule",
-      body: "Formula E and the Circuito del Jarama promoter confirmed that Race 2 has been cancelled while Race 1 remains on the 2027 calendar.",
-      factKey: "status",
-      factValue: { status: "cancelled" },
-      pagePath: "/races/madrid-e-prix-2027-race-2-formula-e-2027",
-      officialSourceUrl:
-        "https://official.example.test/formula-e/madrid-2027-update",
-      secondarySourceUrl:
-        "https://promoter.example.test/jarama/2027-doubleheader-update",
-      sourceText: "Madrid E-Prix 2027 Race 2 status is cancelled.",
-      secondarySourceText:
-        "Circuito del Jarama confirms Race 2 is cancelled for 2027.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "SportsEvent",
-        name: "Madrid E-Prix 2027 (Race 2)",
-        startDate: "2027-04-18T13:00:00.000Z",
-        eventStatus: "https://schema.org/EventCancelled"
-      },
-      race: {
-        slug: "madrid-e-prix-2027-race-2-formula-e-2027",
-        status: "cancelled",
-        date: new Date("2027-04-18T13:00:00.000Z"),
-        weekendStart: null,
-        weekendEnd: null,
-        round: 8,
-        cancellationReason: "Calendar condensed to single-race format"
-      }
-    }),
-    makeFixtureItem(week1Date, 10, {
-      id: "wk1-f1-monza-transport",
-      changeType: "transport",
-      seriesKey: "f1",
-      circuitKey: "autodromo-nazionale-monza",
-      raceKey: null,
-      headline: "Monza publishes 2027 Biassono rail shuttle timetable",
-      body: "Regional rail shuttles will run every 12 minutes from Monza station, about 6 km (3.7 miles) south of the main paddock gates, with advance return tickets.",
-      factKey: "transport_update",
-      factValue: { transport_update: "monza-biassono-shuttle-2027" },
-      pagePath: "/circuits/autodromo-nazionale-monza",
-      officialSourceUrl: "https://official.example.test/monza/2027-transport",
-      sourceText:
-        "Monza 2027 transport plan confirms monza-biassono-shuttle-2027 service.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "Place",
-        name: "Autodromo Nazionale Monza",
-        transport_update: "monza-biassono-shuttle-2027"
-      }
-    })
+  const baseRaces: RaceSnapshot[] = [
+    makeRaceSnapshot(
+      "belgian-grand-prix-2027-f1-2027",
+      "Belgian Grand Prix 2027",
+      "f1",
+      "Circuit de Spa-Francorchamps",
+      "2027-07-25T13:00:00.000Z",
+      "2027-07-23T09:00:00.000Z",
+      "2027-07-25T17:00:00.000Z"
+    ),
+    makeRaceSnapshot(
+      "italian-grand-prix-2027-f1-2027",
+      "Italian Grand Prix 2027",
+      "f1",
+      "Autodromo Nazionale Monza",
+      "2027-09-05T13:00:00.000Z",
+      "2027-09-03T09:00:00.000Z",
+      "2027-09-05T17:00:00.000Z"
+    ),
+    makeRaceSnapshot(
+      "grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027",
+      "Dutch TT 2027",
+      "motogp",
+      "TT Circuit Assen",
+      "2027-06-20T12:00:00.000Z",
+      "2027-06-18T08:00:00.000Z",
+      "2027-06-20T16:00:00.000Z"
+    ),
+    makeRaceSnapshot(
+      "24-hours-of-le-mans-2027-wec-2027",
+      "24 Hours of Le Mans 2027",
+      "wec",
+      "Circuit de la Sarthe",
+      "2027-06-12T14:00:00.000Z",
+      "2027-06-09T09:00:00.000Z",
+      "2027-06-13T16:00:00.000Z"
+    ),
+    makeRaceSnapshot(
+      "111th-running-of-the-indianapolis-500-2027-indycar-2027",
+      "Indianapolis 500 2027",
+      "indycar",
+      "Indianapolis Motor Speedway",
+      "2027-05-30T16:45:00.000Z",
+      "2027-05-28T12:00:00.000Z",
+      "2027-05-30T21:00:00.000Z"
+    ),
+    makeRaceSnapshot(
+      "madrid-e-prix-2027-race-2-formula-e-2027",
+      "Madrid E-Prix 2027 Race 2",
+      "formula-e",
+      "Circuito del Jarama",
+      "2027-04-18T13:00:00.000Z",
+      "2027-04-17T08:00:00.000Z",
+      "2027-04-18T17:00:00.000Z"
+    ),
+    makeRaceSnapshot(
+      "monaco-grand-prix-2027-f1-2027",
+      "Monaco Grand Prix 2027",
+      "f1",
+      "Circuit de Monaco",
+      "2027-06-06T13:00:00.000Z",
+      "2027-06-04T09:00:00.000Z",
+      "2027-06-06T17:00:00.000Z"
+    ),
+    makeRaceSnapshot(
+      "grand-prix-of-italy-2027-motogp-2027",
+      "Italian MotoGP 2027",
+      "motogp",
+      "Autodromo Internazionale del Mugello",
+      "2027-05-30T12:00:00.000Z",
+      "2027-05-28T08:00:00.000Z",
+      "2027-05-30T16:00:00.000Z"
+    ),
+    makeRaceSnapshot(
+      "totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027",
+      "6 Hours of Spa-Francorchamps 2027",
+      "wec",
+      "Circuit de Spa-Francorchamps",
+      "2027-05-01T12:00:00.000Z",
+      "2027-04-29T09:00:00.000Z",
+      "2027-05-01T19:00:00.000Z"
+    ),
+    makeRaceSnapshot(
+      "berlin-e-prix-2027-race-1-formula-e-2027",
+      "Berlin E-Prix 2027 Race 1",
+      "formula-e",
+      "Tempelhof Airport Street Circuit",
+      "2027-05-08T13:00:00.000Z",
+      "2027-05-08T08:00:00.000Z",
+      "2027-05-09T17:00:00.000Z"
+    ),
+    makeRaceSnapshot(
+      "grand-prix-of-spain-2027-motogp-2027",
+      "Spanish MotoGP 2027",
+      "motogp",
+      "Circuito de Jerez Angel Nieto",
+      "2027-04-25T12:00:00.000Z",
+      "2027-04-23T08:00:00.000Z",
+      "2027-04-25T16:00:00.000Z"
+    ),
+    makeRaceSnapshot(
+      "united-states-grand-prix-2027-f1-2027",
+      "United States Grand Prix 2027",
+      "f1",
+      "Circuit of The Americas",
+      "2027-10-24T19:00:00.000Z",
+      "2027-10-22T14:00:00.000Z",
+      "2027-10-24T23:00:00.000Z"
+    ),
+    makeRaceSnapshot(
+      "japanese-grand-prix-2027-f1-2027",
+      "Japanese Grand Prix 2027",
+      "f1",
+      "Suzuka International Racing Course",
+      "2027-03-28T05:00:00.000Z",
+      "2027-03-26T02:00:00.000Z",
+      "2027-03-28T09:00:00.000Z"
+    ),
+    makeRaceSnapshot(
+      "6-hours-of-fuji-2027-wec-2027",
+      "6 Hours of Fuji 2027",
+      "wec",
+      "Fuji Speedway",
+      "2027-09-26T02:00:00.000Z",
+      "2027-09-24T01:00:00.000Z",
+      "2027-09-26T10:00:00.000Z"
+    ),
+    makeRaceSnapshot(
+      "grand-prix-at-road-america-2027-indycar-2027",
+      "Road America 2027",
+      "indycar",
+      "Road America",
+      "2027-06-20T17:00:00.000Z",
+      "2027-06-18T13:00:00.000Z",
+      "2027-06-20T21:00:00.000Z"
+    ),
+    makeRaceSnapshot(
+      "tokyo-e-prix-2027-race-1-formula-e-2027",
+      "Tokyo E-Prix 2027 Race 1",
+      "formula-e",
+      "Tokyo Street Circuit",
+      "2027-07-17T06:00:00.000Z",
+      "2027-07-17T01:00:00.000Z",
+      "2027-07-18T09:00:00.000Z"
+    ),
+    makeRaceSnapshot(
+      "abu-dhabi-grand-prix-2027-f1-2027",
+      "Abu Dhabi Grand Prix 2027",
+      "f1",
+      "Yas Marina Circuit",
+      "2027-12-05T13:00:00.000Z",
+      "2027-12-03T09:00:00.000Z",
+      "2027-12-05T17:00:00.000Z"
+    ),
+    makeRaceSnapshot(
+      "grand-prix-of-portland-2027-indycar-2027",
+      "Grand Prix of Portland 2027",
+      "indycar",
+      "Portland International Raceway",
+      "2027-08-22T19:00:00.000Z",
+      "2027-08-20T15:00:00.000Z",
+      "2027-08-22T23:00:00.000Z"
+    )
   ]
 
-  const week2Items: DryRunItemFixture[] = [
-    makeFixtureItem(week2Date, 3, {
-      id: "wk2-f1-monaco-onsale",
-      changeType: "on-sale",
-      seriesKey: "f1",
-      circuitKey: "circuit-de-monaco",
-      raceKey: "race:monaco-grand-prix-2027-f1-2027",
-      headline:
-        "Monaco Grand Prix 2027 Grandstand K and T weekend passes on sale",
-      body: "Automobile Club de Monaco opened public weekend pass sales for Grandstand K and Grandstand T ahead of June 6, 2027.",
-      factKey: "ticket_state",
-      factValue: { ticket_state: "on_sale" },
-      pagePath: "/races/monaco-grand-prix-2027-f1-2027",
-      officialSourceUrl: "https://official.example.test/monaco/2027-tickets",
-      sourceText:
-        "Monaco Grand Prix 2027 Grandstand K and T passes are on_sale.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "SportsEvent",
-        name: "Monaco Grand Prix 2027",
-        startDate: "2027-06-06T13:00:00.000Z",
-        eventStatus: "https://schema.org/EventScheduled",
-        ticket_state: "on_sale"
-      },
-      race: {
-        slug: "monaco-grand-prix-2027-f1-2027",
-        status: "upcoming",
-        date: new Date("2027-06-06T13:00:00.000Z"),
-        weekendStart: new Date("2027-06-04T09:00:00.000Z"),
-        weekendEnd: new Date("2027-06-06T17:00:00.000Z"),
-        round: 8,
-        cancellationReason: null
-      }
-    }),
-    makeFixtureItem(week2Date, 4, {
-      id: "wk2-f1-spa-transport",
-      changeType: "transport",
-      seriesKey: "f1",
-      circuitKey: "circuit-de-spa-francorchamps",
-      raceKey: null,
-      headline: "Spa-Francorchamps opens pre-booking for Verviers rail shuttles",
-      body: "Official weekend shuttle passes from Verviers-Central station, about 18 km (11 miles) north-west of the circuit, are now open for pre-booking.",
-      factKey: "transport_update",
-      factValue: { transport_update: "verviers-rail-shuttle-2027" },
-      pagePath: "/circuits/circuit-de-spa-francorchamps",
-      officialSourceUrl: "https://official.example.test/spa/2027-access",
-      sourceText:
-        "Spa-Francorchamps confirms verviers-rail-shuttle-2027 bookings open.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "Place",
-        name: "Circuit de Spa-Francorchamps",
-        transport_update: "verviers-rail-shuttle-2027"
-      }
-    }),
-    makeFixtureItem(week2Date, 5, {
-      id: "wk2-motogp-mugello-onsale",
-      changeType: "on-sale",
-      seriesKey: "motogp",
-      circuitKey: "autodromo-internazionale-del-mugello",
-      raceKey: "race:grand-prix-of-italy-2027-motogp-2027",
-      headline:
-        "Italian MotoGP 2027 Tribuna Centrale early-bird tickets released",
-      body: "Mugello opened the 2027 early-bird allocation for Tribuna Centrale and Poggio Secco seating ahead of May 30, 2027.",
-      factKey: "ticket_state",
-      factValue: { ticket_state: "early_bird_on_sale" },
-      pagePath: "/races/grand-prix-of-italy-2027-motogp-2027",
-      officialSourceUrl: "https://official.example.test/mugello/2027-tickets",
-      sourceText:
-        "Grand Prix of Italy 2027 tickets are early_bird_on_sale now.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "SportsEvent",
-        name: "Grand Prix of Italy 2027",
-        startDate: "2027-05-30T12:00:00.000Z",
-        eventStatus: "https://schema.org/EventScheduled",
-        ticket_state: "early_bird_on_sale"
-      },
-      race: {
-        slug: "grand-prix-of-italy-2027-motogp-2027",
-        status: "upcoming",
-        date: new Date("2027-05-30T12:00:00.000Z"),
-        weekendStart: new Date("2027-05-28T08:00:00.000Z"),
-        weekendEnd: new Date("2027-05-30T16:00:00.000Z"),
-        round: 7,
-        cancellationReason: null
-      }
-    }),
-    makeFixtureItem(week2Date, 6, {
-      id: "wk2-wec-spa-date-moved",
-      changeType: "date-moved",
-      seriesKey: "wec",
-      circuitKey: "circuit-de-spa-francorchamps",
-      raceKey: "race:totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027",
-      headline: "6 Hours of Spa-Francorchamps 2027 moved to May 8, 2027",
-      body: "FIA WEC and Circuit de Spa-Francorchamps confirmed a one-week calendar shift placing the six-hour race on May 8, 2027.",
-      factKey: "date",
-      factValue: { date: "2027-05-08" },
-      pagePath: "/races/totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027",
-      officialSourceUrl: "https://official.example.test/wec/spa-2027-calendar",
-      secondarySourceUrl:
-        "https://promoter.example.test/spa/2027-wec-announcement",
-      sourceText: "6 Hours of Spa-Francorchamps 2027 race date is 2027-05-08.",
-      secondarySourceText:
-        "Spa-Francorchamps confirmed the WEC race moves to 2027-05-08.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "SportsEvent",
-        name: "TotalEnergies 6 Hours of Spa-Francorchamps 2027",
-        startDate: "2027-05-08T12:00:00.000Z",
-        eventStatus: "https://schema.org/EventRescheduled"
-      },
-      race: {
-        slug: "totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027",
-        status: "upcoming",
-        date: new Date("2027-05-08T12:00:00.000Z"),
-        weekendStart: new Date("2027-05-06T09:00:00.000Z"),
-        weekendEnd: new Date("2027-05-08T19:00:00.000Z"),
-        round: 3,
-        cancellationReason: null
-      }
-    }),
-    makeFixtureItem(week2Date, 7, {
-      id: "wk2-indycar-longbeach-grandstands",
-      changeType: "grandstands",
-      seriesKey: "indycar",
-      circuitKey: "streets-of-long-beach",
-      raceKey: null,
-      headline:
-        "Long Beach adds shaded seating tier to Grandstand 18 for 2027",
-      body: "Grand Prix of Long Beach confirmed an expanded shaded upper tier on Grandstand 18 along Shoreline Drive for the April 16–18, 2027 weekend.",
-      factKey: "grandstand_update",
-      factValue: { grandstand_update: "grandstand-18-shade-2027" },
-      pagePath: "/circuits/streets-of-long-beach/grandstands",
-      officialSourceUrl:
-        "https://official.example.test/long-beach/2027-grandstands",
-      sourceText:
-        "Grand Prix of Long Beach announced grandstand-18-shade-2027.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "Place",
-        name: "Streets of Long Beach",
-        grandstand_update: "grandstand-18-shade-2027"
-      }
-    }),
-    makeFixtureItem(week2Date, 8, {
-      id: "wk2-fe-berlin-date-moved",
-      changeType: "date-moved",
-      seriesKey: "formula-e",
-      circuitKey: "tempelhof-airport-street-circuit",
-      raceKey: "race:berlin-e-prix-2027-race-1-formula-e-2027",
-      headline: "Berlin E-Prix 2027 Race 1 confirmed for May 15, 2027",
-      body: "Formula E and the Berlin promoter confirmed that Race 1 at Tempelhof Airport moves to Saturday, May 15, 2027.",
-      factKey: "date",
-      factValue: { date: "2027-05-15" },
-      pagePath: "/races/berlin-e-prix-2027-race-1-formula-e-2027",
-      officialSourceUrl: "https://official.example.test/formula-e/berlin-2027",
-      secondarySourceUrl:
-        "https://promoter.example.test/tempelhof/2027-schedule",
-      sourceText: "Berlin E-Prix 2027 Race 1 rescheduled to 2027-05-15.",
-      secondarySourceText:
-        "Tempelhof promoter confirms Race 1 runs on 2027-05-15.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "SportsEvent",
-        name: "Berlin E-Prix 2027 (Race 1)",
-        startDate: "2027-05-15T13:00:00.000Z",
-        eventStatus: "https://schema.org/EventRescheduled"
-      },
-      race: {
-        slug: "berlin-e-prix-2027-race-1-formula-e-2027",
-        status: "upcoming",
-        date: new Date("2027-05-15T13:00:00.000Z"),
-        weekendStart: new Date("2027-05-15T08:00:00.000Z"),
-        weekendEnd: new Date("2027-05-16T17:00:00.000Z"),
-        round: 9,
-        cancellationReason: null
-      }
-    }),
-    makeFixtureItem(week2Date, 9, {
-      id: "wk2-f1-cota-hospitality",
-      changeType: "hospitality-price",
-      seriesKey: "f1",
-      circuitKey: "circuit-of-the-americas",
-      raceKey: "race:united-states-grand-prix-2027-f1-2027",
-      headline:
-        "United States Grand Prix 2027 Main Grandstand Club packages updated",
-      body: "Circuit of The Americas released 2027 three-day Main Grandstand Club hospitality pricing ahead of October 24, 2027.",
-      factKey: "hospitality_tier",
-      factValue: { hospitality_tier: "main-grandstand-club-2027" },
-      pagePath: "/races/united-states-grand-prix-2027-f1-2027",
-      officialSourceUrl: "https://official.example.test/cota/2027-hospitality",
-      sourceText:
-        "COTA published main-grandstand-club-2027 three-day hospitality rates.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "SportsEvent",
-        name: "United States Grand Prix 2027",
-        startDate: "2027-10-24T19:00:00.000Z",
-        eventStatus: "https://schema.org/EventScheduled",
-        hospitality_tier: "main-grandstand-club-2027"
-      },
-      race: {
-        slug: "united-states-grand-prix-2027-f1-2027",
-        status: "upcoming",
-        date: new Date("2027-10-24T19:00:00.000Z"),
-        weekendStart: new Date("2027-10-22T14:00:00.000Z"),
-        weekendEnd: new Date("2027-10-24T23:00:00.000Z"),
-        round: 19,
-        cancellationReason: null
-      }
-    }),
-    makeFixtureItem(week2Date, 10, {
-      id: "wk2-motogp-jerez-sale-ending",
-      changeType: "sale-ending",
-      seriesKey: "motogp",
-      circuitKey: "circuito-de-jerez-angel-nieto",
-      raceKey: "race:grand-prix-of-spain-2027-motogp-2027",
-      headline: "Spanish MotoGP 2027 early-bird discount ends December 31, 2026",
-      body: "Circuito de Jerez confirmed that the discounted early-bird ticket window for Grandstand X1 and X2 closes on December 31, 2026.",
-      factKey: "sale_window",
-      factValue: { sale_window: "2026-12-31" },
-      pagePath: "/races/grand-prix-of-spain-2027-motogp-2027",
-      officialSourceUrl: "https://official.example.test/jerez/2027-early-bird",
-      sourceText:
-        "Circuito de Jerez early-bird pricing closes on 2026-12-31.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "SportsEvent",
-        name: "Grand Prix of Spain 2027",
-        startDate: "2027-04-25T12:00:00.000Z",
-        eventStatus: "https://schema.org/EventScheduled",
-        sale_window: "2026-12-31"
-      },
-      race: {
-        slug: "grand-prix-of-spain-2027-motogp-2027",
-        status: "upcoming",
-        date: new Date("2027-04-25T12:00:00.000Z"),
-        weekendStart: new Date("2027-04-23T08:00:00.000Z"),
-        weekendEnd: new Date("2027-04-25T16:00:00.000Z"),
-        round: 5,
-        cancellationReason: null
-      }
-    })
+  const baseCircuits: CircuitGrandstandsSnapshot[] = [
+    {
+      circuitName: "Silverstone Circuit",
+      seriesSlug: "f1",
+      grandstands: [
+        { name: "Becketts Grandstand", slug: "becketts-grandstand" },
+        { name: "Hamilton Straight", slug: "hamilton-straight" }
+      ]
+    },
+    {
+      circuitName: "Streets of Long Beach",
+      seriesSlug: "indycar",
+      grandstands: [
+        { name: "Grandstand 16", slug: "grandstand-16" },
+        { name: "Grandstand 24", slug: "grandstand-24" }
+      ]
+    },
+    {
+      circuitName: "Sachsenring",
+      seriesSlug: "motogp",
+      grandstands: [
+        { name: "Main Straight Stand", slug: "main-straight-stand" },
+        { name: "Omega Curve Stand", slug: "omega-curve-stand" }
+      ]
+    }
   ]
 
-  const week3Items: DryRunItemFixture[] = [
-    makeFixtureItem(week3Date, 3, {
-      id: "wk3-f1-suzuka-onsale",
-      changeType: "on-sale",
-      seriesKey: "f1",
-      circuitKey: "suzuka-international-racing-course",
-      raceKey: "race:japanese-grand-prix-2027-f1-2027",
-      headline: "Japanese Grand Prix 2027 Grandstand B2 seats on general sale",
-      body: "Suzuka Circuit opened general sale for Grandstand B2 and Q2 reserved weekend tickets ahead of March 28, 2027.",
-      factKey: "ticket_state",
-      factValue: { ticket_state: "on_sale" },
-      pagePath: "/races/japanese-grand-prix-2027-f1-2027",
-      officialSourceUrl: "https://official.example.test/suzuka/2027-tickets",
-      sourceText: "Japanese Grand Prix 2027 tickets are on_sale at Suzuka.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "SportsEvent",
-        name: "Japanese Grand Prix 2027",
-        startDate: "2027-03-28T05:00:00.000Z",
-        eventStatus: "https://schema.org/EventScheduled",
-        ticket_state: "on_sale"
-      },
-      race: {
-        slug: "japanese-grand-prix-2027-f1-2027",
-        status: "upcoming",
-        date: new Date("2027-03-28T05:00:00.000Z"),
-        weekendStart: new Date("2027-03-26T02:00:00.000Z"),
-        weekendEnd: new Date("2027-03-28T09:00:00.000Z"),
-        round: 3,
-        cancellationReason: null
-      }
-    }),
-    makeFixtureItem(week3Date, 4, {
-      id: "wk3-f1-montreal-transport",
-      changeType: "transport",
-      seriesKey: "f1",
-      circuitKey: "circuit-gilles-villeneuve",
-      raceKey: null,
-      headline: "Montreal STM extends Yellow Line race-weekend Metro passes",
-      body: "STM confirmed three-day race passes for Jean-Drapeau station, about 4.2 km (2.6 miles) from downtown Montreal, covering June 11–13, 2027.",
-      factKey: "transport_update",
-      factValue: { transport_update: "stm-yellow-line-pass-2027" },
-      pagePath: "/circuits/circuit-gilles-villeneuve",
-      officialSourceUrl: "https://official.example.test/montreal/2027-metro",
-      sourceText: "STM confirmed stm-yellow-line-pass-2027 for race weekend.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "Place",
-        name: "Circuit Gilles Villeneuve",
-        transport_update: "stm-yellow-line-pass-2027"
-      }
-    }),
-    makeFixtureItem(week3Date, 5, {
-      id: "wk3-motogp-sachsenring-grandstands",
-      changeType: "grandstands",
-      seriesKey: "motogp",
-      circuitKey: "sachsenring",
-      raceKey: null,
-      headline: "Sachsenring expands T4 Waterfall grandstand seating for 2027",
-      body: "Sachsenring confirmed additional numbered rows and a larger viewing screen at Turn 4 for the July 11, 2027 race weekend.",
-      factKey: "grandstand_update",
-      factValue: { grandstand_update: "t4-waterfall-expansion-2027" },
-      pagePath: "/circuits/sachsenring/grandstands",
-      officialSourceUrl:
-        "https://official.example.test/sachsenring/2027-grandstands",
-      sourceText: "Sachsenring announced t4-waterfall-expansion-2027.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "Place",
-        name: "Sachsenring",
-        grandstand_update: "t4-waterfall-expansion-2027"
-      }
-    }),
-    makeFixtureItem(week3Date, 6, {
-      id: "wk3-wec-fuji-onsale",
-      changeType: "on-sale",
-      seriesKey: "wec",
-      circuitKey: "fuji-speedway",
-      raceKey: "race:6-hours-of-fuji-2027-wec-2027",
-      headline: "6 Hours of Fuji 2027 paddock and grandstand passes on sale",
-      body: "Fuji Speedway opened advance ticket sales for main grandstand and paddock access ahead of the September 26, 2027 endurance round.",
-      factKey: "ticket_state",
-      factValue: { ticket_state: "on_sale" },
-      pagePath: "/races/6-hours-of-fuji-2027-wec-2027",
-      officialSourceUrl: "https://official.example.test/fuji/2027-wec-tickets",
-      sourceText: "6 Hours of Fuji 2027 passes are now on_sale.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "SportsEvent",
-        name: "6 Hours of Fuji 2027",
-        startDate: "2027-09-26T02:00:00.000Z",
-        eventStatus: "https://schema.org/EventScheduled",
-        ticket_state: "on_sale"
-      },
-      race: {
-        slug: "6-hours-of-fuji-2027-wec-2027",
-        status: "upcoming",
-        date: new Date("2027-09-26T02:00:00.000Z"),
-        weekendStart: new Date("2027-09-24T01:00:00.000Z"),
-        weekendEnd: new Date("2027-09-26T10:00:00.000Z"),
-        round: 7,
-        cancellationReason: null
-      }
-    }),
-    makeFixtureItem(week3Date, 7, {
-      id: "wk3-indycar-roadamerica-sale-ending",
-      changeType: "sale-ending",
-      seriesKey: "indycar",
-      circuitKey: "road-america",
-      raceKey: "race:grand-prix-at-road-america-2027-indycar-2027",
-      headline:
-        "Road America 2027 early camping renewal window closes January 8, 2027",
-      body: "Road America confirmed that renewal pricing for infield tent and RV camping pitches ends on January 8, 2027.",
-      factKey: "sale_window",
-      factValue: { sale_window: "2027-01-08" },
-      pagePath: "/races/grand-prix-at-road-america-2027-indycar-2027",
-      officialSourceUrl: "https://official.example.test/road-america/2027-camp",
-      sourceText:
-        "Road America infield camping renewal closes on 2027-01-08.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "SportsEvent",
-        name: "Road America 2027",
-        startDate: "2027-06-20T17:00:00.000Z",
-        eventStatus: "https://schema.org/EventScheduled",
-        sale_window: "2027-01-08"
-      },
-      race: {
-        slug: "grand-prix-at-road-america-2027-indycar-2027",
-        status: "upcoming",
-        date: new Date("2027-06-20T17:00:00.000Z"),
-        weekendStart: new Date("2027-06-18T13:00:00.000Z"),
-        weekendEnd: new Date("2027-06-20T21:00:00.000Z"),
-        round: 8,
-        cancellationReason: null
-      }
-    }),
-    makeFixtureItem(week3Date, 8, {
-      id: "wk3-fe-tokyo-date-moved",
-      changeType: "date-moved",
-      seriesKey: "formula-e",
-      circuitKey: "tokyo-street-circuit",
-      raceKey: "race:tokyo-e-prix-2027-race-1-formula-e-2027",
-      headline: "Tokyo E-Prix 2027 Race 1 confirmed for July 24, 2027",
-      body: "Formula E and the Tokyo waterfront organiser confirmed the updated summer date of July 24, 2027 for Race 1.",
-      factKey: "date",
-      factValue: { date: "2027-07-24" },
-      pagePath: "/races/tokyo-e-prix-2027-race-1-formula-e-2027",
-      officialSourceUrl: "https://official.example.test/formula-e/tokyo-2027",
-      secondarySourceUrl: "https://promoter.example.test/tokyo-eprix/2027-date",
-      sourceText: "Tokyo E-Prix 2027 Race 1 moves to 2027-07-24.",
-      secondarySourceText: "Tokyo waterfront organiser confirms 2027-07-24.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "SportsEvent",
-        name: "Tokyo E-Prix 2027 (Race 1)",
-        startDate: "2027-07-24T06:00:00.000Z",
-        eventStatus: "https://schema.org/EventRescheduled"
-      },
-      race: {
-        slug: "tokyo-e-prix-2027-race-1-formula-e-2027",
-        status: "upcoming",
-        date: new Date("2027-07-24T06:00:00.000Z"),
-        weekendStart: new Date("2027-07-24T01:00:00.000Z"),
-        weekendEnd: new Date("2027-07-25T09:00:00.000Z"),
-        round: 14,
-        cancellationReason: null
-      }
-    }),
-    makeFixtureItem(week3Date, 9, {
-      id: "wk3-f1-yas-marina-hospitality",
-      changeType: "hospitality-price",
-      seriesKey: "f1",
-      circuitKey: "yas-marina-circuit",
-      raceKey: "race:abu-dhabi-grand-prix-2027-f1-2027",
-      headline: "Abu Dhabi Grand Prix 2027 Marina Views hospitality tier listed",
-      body: "Yas Marina Circuit published 2027 weekend pricing for Marina Views terrace hospitality ahead of the December 5, 2027 finale.",
-      factKey: "hospitality_tier",
-      factValue: { hospitality_tier: "marina-views-2027" },
-      pagePath: "/races/abu-dhabi-grand-prix-2027-f1-2027",
-      officialSourceUrl:
-        "https://official.example.test/yas-marina/2027-hospitality",
-      sourceText: "Yas Marina Circuit released marina-views-2027 tier rates.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "SportsEvent",
-        name: "Abu Dhabi Grand Prix 2027",
-        startDate: "2027-12-05T13:00:00.000Z",
-        eventStatus: "https://schema.org/EventScheduled",
-        hospitality_tier: "marina-views-2027"
-      },
-      race: {
-        slug: "abu-dhabi-grand-prix-2027-f1-2027",
-        status: "upcoming",
-        date: new Date("2027-12-05T13:00:00.000Z"),
-        weekendStart: new Date("2027-12-03T09:00:00.000Z"),
-        weekendEnd: new Date("2027-12-05T17:00:00.000Z"),
-        round: 24,
-        cancellationReason: null
-      }
-    })
-  ]
+  const baseTickets: Record<string, ResolvedTicketState> = {
+    "belgian-grand-prix-2027-f1-2027": ticketState("coming_soon"),
+    "24-hours-of-le-mans-2027-wec-2027": ticketState(
+      "on_sale",
+      "https://official.example.test/lemans/2027-tickets",
+      "2026-11-15"
+    ),
+    "111th-running-of-the-indianapolis-500-2027-indycar-2027":
+      ticketState("coming_soon"),
+    "monaco-grand-prix-2027-f1-2027": ticketState("coming_soon"),
+    "grand-prix-of-italy-2027-motogp-2027": ticketState("coming_soon"),
+    "grand-prix-of-spain-2027-motogp-2027": ticketState(
+      "on_sale",
+      "https://official.example.test/jerez/2027-tickets",
+      "2026-11-20"
+    ),
+    "united-states-grand-prix-2027-f1-2027": ticketState("coming_soon"),
+    "japanese-grand-prix-2027-f1-2027": ticketState("coming_soon"),
+    "6-hours-of-fuji-2027-wec-2027": ticketState("coming_soon"),
+    "grand-prix-at-road-america-2027-indycar-2027": ticketState(
+      "on_sale",
+      "https://official.example.test/road-america/2027-tickets",
+      "2026-11-10"
+    ),
+    "abu-dhabi-grand-prix-2027-f1-2027": ticketState("coming_soon")
+  }
+
+  const cloneSnapshot = (
+    snapshot: DryRunDataSnapshot
+  ): DryRunDataSnapshot => ({
+    races: snapshot.races.map(race => ({ ...race })),
+    circuits: snapshot.circuits.map(circuit => ({
+      ...circuit,
+      grandstands: circuit.grandstands.map(stand => ({ ...stand }))
+    })),
+    tickets: Object.fromEntries(
+      Object.entries(snapshot.tickets).map(([slug, state]) => [
+        slug,
+        { ...state }
+      ])
+    )
+  })
+
+  const updateRace = (
+    snapshot: DryRunDataSnapshot,
+    slug: string,
+    patch: Partial<RaceSnapshot>
+  ) => {
+    const target = snapshot.races.find(race => race.slug === slug)
+    if (!target) throw new Error(`Unknown fixture race slug: ${slug}`)
+    Object.assign(target, patch)
+  }
+
+  const addGrandstand = (
+    snapshot: DryRunDataSnapshot,
+    circuitName: string,
+    stand: GrandstandRow
+  ) => {
+    const target = snapshot.circuits.find(
+      circuit => circuit.circuitName === circuitName
+    )
+    if (!target) throw new Error(`Unknown fixture circuit: ${circuitName}`)
+    target.grandstands.push({ ...stand })
+  }
+
+  const initial: DryRunDataSnapshot = {
+    races: baseRaces,
+    circuits: baseCircuits,
+    tickets: baseTickets
+  }
+
+  // Week 1 after-snapshot: 6 verified collector items across all 5 series + 1 medium-confidence held move.
+  const week1After = cloneSnapshot(initial)
+  week1After.tickets["belgian-grand-prix-2027-f1-2027"] = ticketState(
+    "on_sale",
+    "https://official.example.test/spa/2027-tickets",
+    "2026-12-16"
+  )
+  addGrandstand(week1After, "Silverstone Circuit", {
+    name: "Club Corner Canopy",
+    slug: "club-corner-canopy"
+  })
+  updateRace(
+    week1After,
+    "grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027",
+    {
+      date: "2027-06-27T12:00:00.000Z",
+      weekendStart: "2027-06-25T08:00:00.000Z",
+      weekendEnd: "2027-06-27T16:00:00.000Z"
+    }
+  )
+  week1After.tickets["24-hours-of-le-mans-2027-wec-2027"] = ticketState(
+    "sold_out",
+    "https://official.example.test/lemans/2027-sold-out",
+    "2026-12-16"
+  )
+  week1After.tickets[
+    "111th-running-of-the-indianapolis-500-2027-indycar-2027"
+  ] = ticketState(
+    "on_sale",
+    "https://official.example.test/ims/2027-tickets",
+    "2026-12-15"
+  )
+  updateRace(week1After, "madrid-e-prix-2027-race-2-formula-e-2027", {
+    status: "cancelled",
+    cancellationReason: "Calendar condensed to single-race format."
+  })
+  // Medium-confidence held candidate: primary source only, no secondary source.
+  updateRace(week1After, "italian-grand-prix-2027-f1-2027", {
+    date: "2027-09-12T13:00:00.000Z",
+    weekendStart: "2027-09-10T09:00:00.000Z",
+    weekendEnd: "2027-09-12T17:00:00.000Z"
+  })
+
+  // Week 2 after-snapshot: 6 verified collector items across all 5 series + 1 low-confidence held on-sale.
+  const week2After = cloneSnapshot(week1After)
+  week2After.tickets["monaco-grand-prix-2027-f1-2027"] = ticketState(
+    "on_sale",
+    "https://official.example.test/monaco/2027-tickets",
+    "2026-12-22"
+  )
+  week2After.tickets["grand-prix-of-italy-2027-motogp-2027"] = ticketState(
+    "on_sale",
+    "https://official.example.test/mugello/2027-tickets",
+    "2026-12-21"
+  )
+  updateRace(
+    week2After,
+    "totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027",
+    {
+      date: "2027-05-08T12:00:00.000Z",
+      weekendStart: "2027-05-06T09:00:00.000Z",
+      weekendEnd: "2027-05-08T19:00:00.000Z"
+    }
+  )
+  addGrandstand(week2After, "Streets of Long Beach", {
+    name: "Grandstand 18 Shaded",
+    slug: "grandstand-18-shaded"
+  })
+  updateRace(week2After, "berlin-e-prix-2027-race-1-formula-e-2027", {
+    date: "2027-05-15T13:00:00.000Z",
+    weekendStart: "2027-05-15T08:00:00.000Z",
+    weekendEnd: "2027-05-16T17:00:00.000Z"
+  })
+  week2After.tickets["grand-prix-of-spain-2027-motogp-2027"] = ticketState(
+    "sold_out",
+    "https://official.example.test/jerez/2027-sold-out",
+    "2026-12-23"
+  )
+  // Low-confidence held candidate: ticket went on_sale with no official source URL.
+  week2After.tickets["united-states-grand-prix-2027-f1-2027"] = ticketState(
+    "on_sale",
+    null,
+    "2026-12-23"
+  )
+
+  // Week 3 after-snapshot: 6 verified collector items across all 5 series + 1 medium-confidence held cancellation.
+  const week3After = cloneSnapshot(week2After)
+  week3After.tickets["japanese-grand-prix-2027-f1-2027"] = ticketState(
+    "on_sale",
+    "https://official.example.test/suzuka/2027-tickets",
+    "2026-12-29"
+  )
+  addGrandstand(week3After, "Sachsenring", {
+    name: "Turn 4 Waterfall Upper",
+    slug: "turn-4-waterfall-upper"
+  })
+  week3After.tickets["6-hours-of-fuji-2027-wec-2027"] = ticketState(
+    "on_sale",
+    "https://official.example.test/fuji/2027-wec-tickets",
+    "2026-12-28"
+  )
+  week3After.tickets["grand-prix-at-road-america-2027-indycar-2027"] =
+    ticketState(
+      "sold_out",
+      "https://official.example.test/road-america/2027-sold-out",
+      "2026-12-30"
+    )
+  updateRace(week3After, "tokyo-e-prix-2027-race-1-formula-e-2027", {
+    date: "2027-07-24T06:00:00.000Z",
+    weekendStart: "2027-07-24T01:00:00.000Z",
+    weekendEnd: "2027-07-25T09:00:00.000Z"
+  })
+  week3After.tickets["abu-dhabi-grand-prix-2027-f1-2027"] = ticketState(
+    "on_sale",
+    "https://official.example.test/yas-marina/2027-tickets",
+    "2026-12-30"
+  )
+  // Medium-confidence held candidate: cancellation with primary source only, no secondary source.
+  updateRace(week3After, "grand-prix-of-portland-2027-indycar-2027", {
+    status: "cancelled",
+    cancellationReason: "Track resurfacing schedule conflict."
+  })
 
   return [
     {
       runNumber: 1,
       dateIso: DRY_RUN_THURSDAYS[0],
       sendDate: week1Date,
-      items: week1Items
+      before: cloneSnapshot(initial),
+      after: week1After,
+      sourceEnrichments: {
+        "race:belgian-grand-prix-2027-f1-2027:ticket_status": {
+          sourceText: "Belgian Grand Prix 2027 tickets are on_sale.",
+          hoursBefore: 4
+        },
+        "silverstone-circuit:grandstands": {
+          officialSourceUrl:
+            "https://official.example.test/silverstone/2027-grandstands",
+          sourceText:
+            "Silverstone 2027 grandstands: Becketts Grandstand (becketts-grandstand), Club Corner Canopy (club-corner-canopy), Hamilton Straight (hamilton-straight).",
+          hoursBefore: 5
+        },
+        "race:grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027:date": {
+          officialSourceUrl:
+            "https://official.example.test/motogp/assen-2027-date",
+          secondarySourceUrl:
+            "https://promoter.example.test/tt-assen/2027-calendar",
+          sourceText:
+            "Dutch TT 2027 runs 2027-06-25 through 2027-06-27 with Sunday race on 2027-06-27.",
+          secondarySourceText:
+            "TT Circuit Assen confirms 2027-06-25 to 2027-06-27 and race day 2027-06-27.",
+          hoursBefore: 6
+        },
+        "race:24-hours-of-le-mans-2027-wec-2027:ticket_status": {
+          sourceText: "24 Hours of Le Mans 2027 public tickets are sold_out.",
+          hoursBefore: 7
+        },
+        "race:111th-running-of-the-indianapolis-500-2027-indycar-2027:ticket_status":
+          {
+            sourceText: "Indianapolis 500 2027 grandstand seats are on_sale.",
+            hoursBefore: 8
+          },
+        "race:madrid-e-prix-2027-race-2-formula-e-2027:race_status": {
+          officialSourceUrl:
+            "https://official.example.test/formula-e/madrid-2027-update",
+          secondarySourceUrl:
+            "https://promoter.example.test/jarama/2027-doubleheader-update",
+          sourceText:
+            "Madrid E-Prix 2027 Race 2 is cancelled. Calendar condensed to single-race format.",
+          secondarySourceText:
+            "Jarama confirms Race 2 is cancelled. Calendar condensed to single-race format.",
+          hoursBefore: 9
+        },
+        // Medium confidence: primary source only (no secondary source for date move).
+        "race:italian-grand-prix-2027-f1-2027:date": {
+          officialSourceUrl:
+            "https://official.example.test/monza/2027-provisional-date",
+          sourceText:
+            "Provisional Monza dates listed as 2027-09-10 to 2027-09-12 with race day 2027-09-12.",
+          hoursBefore: 3
+        }
+      }
     },
     {
       runNumber: 2,
       dateIso: DRY_RUN_THURSDAYS[1],
       sendDate: week2Date,
-      items: week2Items
+      before: cloneSnapshot(week1After),
+      after: week2After,
+      sourceEnrichments: {
+        "race:monaco-grand-prix-2027-f1-2027:ticket_status": {
+          sourceText: "Monaco Grand Prix 2027 weekend passes are on_sale.",
+          hoursBefore: 3
+        },
+        "race:grand-prix-of-italy-2027-motogp-2027:ticket_status": {
+          sourceText: "Italian MotoGP 2027 Mugello tickets are on_sale.",
+          hoursBefore: 4
+        },
+        "race:totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027:date": {
+          officialSourceUrl:
+            "https://official.example.test/wec/spa-2027-calendar",
+          secondarySourceUrl:
+            "https://promoter.example.test/spa/2027-wec-announcement",
+          sourceText:
+            "6 Hours of Spa-Francorchamps 2027 runs 2027-05-06 to 2027-05-08 with race day 2027-05-08.",
+          secondarySourceText:
+            "Spa-Francorchamps confirms 2027-05-06 to 2027-05-08 and race day 2027-05-08.",
+          hoursBefore: 5
+        },
+        "streets-of-long-beach:grandstands": {
+          officialSourceUrl:
+            "https://official.example.test/long-beach/2027-grandstands",
+          sourceText:
+            "Long Beach grandstands: Grandstand 16 (grandstand-16), Grandstand 18 Shaded (grandstand-18-shaded), Grandstand 24 (grandstand-24).",
+          hoursBefore: 6
+        },
+        "race:berlin-e-prix-2027-race-1-formula-e-2027:date": {
+          officialSourceUrl:
+            "https://official.example.test/formula-e/berlin-2027",
+          secondarySourceUrl:
+            "https://promoter.example.test/tempelhof/2027-schedule",
+          sourceText:
+            "Berlin E-Prix 2027 runs 2027-05-15 to 2027-05-16 with Race 1 on 2027-05-15.",
+          secondarySourceText:
+            "Tempelhof promoter confirms 2027-05-15 to 2027-05-16 with Race 1 on 2027-05-15.",
+          hoursBefore: 7
+        },
+        "race:grand-prix-of-spain-2027-motogp-2027:ticket_status": {
+          sourceText: "Spanish MotoGP 2027 allocation is now sold_out.",
+          hoursBefore: 8
+        }
+        // No enrichment for united-states-grand-prix-2027-f1-2027:ticket_status -> stays low confidence and is held.
+      }
     },
     {
       runNumber: 3,
       dateIso: DRY_RUN_THURSDAYS[2],
       sendDate: week3Date,
-      items: week3Items
+      before: cloneSnapshot(week2After),
+      after: week3After,
+      sourceEnrichments: {
+        "race:japanese-grand-prix-2027-f1-2027:ticket_status": {
+          sourceText: "Japanese Grand Prix 2027 Suzuka seats are on_sale.",
+          hoursBefore: 3
+        },
+        "sachsenring:grandstands": {
+          officialSourceUrl:
+            "https://official.example.test/sachsenring/2027-grandstands",
+          sourceText:
+            "Sachsenring grandstands: Main Straight Stand (main-straight-stand), Omega Curve Stand (omega-curve-stand), Turn 4 Waterfall Upper (turn-4-waterfall-upper).",
+          hoursBefore: 4
+        },
+        "race:6-hours-of-fuji-2027-wec-2027:ticket_status": {
+          sourceText: "6 Hours of Fuji 2027 grandstand passes are on_sale.",
+          hoursBefore: 5
+        },
+        "race:grand-prix-at-road-america-2027-indycar-2027:ticket_status": {
+          sourceText: "Road America 2027 camping allocation is sold_out.",
+          hoursBefore: 6
+        },
+        "race:tokyo-e-prix-2027-race-1-formula-e-2027:date": {
+          officialSourceUrl:
+            "https://official.example.test/formula-e/tokyo-2027",
+          secondarySourceUrl:
+            "https://promoter.example.test/tokyo-eprix/2027-date",
+          sourceText:
+            "Tokyo E-Prix 2027 runs 2027-07-24 to 2027-07-25 with Race 1 on 2027-07-24.",
+          secondarySourceText:
+            "Tokyo waterfront promoter confirms 2027-07-24 to 2027-07-25 and Race 1 on 2027-07-24.",
+          hoursBefore: 7
+        },
+        "race:abu-dhabi-grand-prix-2027-f1-2027:ticket_status": {
+          sourceText: "Abu Dhabi Grand Prix 2027 terrace passes are on_sale.",
+          hoursBefore: 8
+        },
+        // Medium confidence: cancellation with primary source only (no secondary source).
+        "race:grand-prix-of-portland-2027-indycar-2027:race_status": {
+          officialSourceUrl:
+            "https://official.example.test/indycar/portland-2027-notice",
+          sourceText:
+            "Grand Prix of Portland 2027 status is cancelled. Track resurfacing schedule conflict.",
+          hoursBefore: 2
+        }
+      }
     }
   ]
 }
@@ -1064,14 +971,31 @@ function buildLivePageHtml(jsonLd: Record<string, unknown>): string {
   return `<!doctype html><html lang="en"><head><script type="application/ld+json">${JSON.stringify(jsonLd)}</script></head><body><h1>${String(jsonLd.name ?? "PitLane Travel")}</h1></body></html>`
 }
 
-export function createDryRunFixtureServices(
-  weeks: readonly DryRunWeekFixture[]
-): {
+function raceSnapshotToRow(race: RaceSnapshot): RaceRow {
+  return {
+    slug: race.slug,
+    status: race.status,
+    date: race.date ? new Date(race.date) : null,
+    weekendStart: race.weekendStart ? new Date(race.weekendStart) : null,
+    weekendEnd: race.weekendEnd ? new Date(race.weekendEnd) : null,
+    round: null,
+    cancellationReason: race.cancellationReason
+  }
+}
+
+export interface DryRunFixtureServices {
   fetch: FetchLike
   getRaceBySlug: (slug: string) => Promise<RaceRow | null>
-} {
+  getTicketStateBySlug: TicketStateLookup
+  getGrandstandsByCircuitSlug: GrandstandsLookup
+}
+
+export function createDryRunWeekServices(
+  week: DryRunWeekSnapshotFixture
+): DryRunFixtureServices {
   const responses = new Map<string, { body: string; contentType: string }>()
   const races = new Map<string, RaceRow>()
+  const grandstandsByCircuit = new Map<string, GrandstandRow[]>()
 
   responses.set(`${SITE_ORIGIN}/`, {
     body: "<!doctype html><html><body>PitLane Travel</body></html>",
@@ -1082,30 +1006,65 @@ export function createDryRunFixtureServices(
     contentType: "text/html; charset=utf-8"
   })
 
-  for (const week of weeks) {
-    for (const entry of week.items) {
-      if (entry.item.officialSourceUrl) {
-        responses.set(entry.item.officialSourceUrl, {
-          body: entry.sourceText,
-          contentType: "text/plain; charset=utf-8"
-        })
-      }
-      if (entry.item.secondarySourceUrl && entry.secondarySourceText) {
-        responses.set(entry.item.secondarySourceUrl, {
-          body: entry.secondarySourceText,
-          contentType: "text/plain; charset=utf-8"
-        })
-      }
-      if (entry.item.pagePath) {
-        responses.set(`${SITE_ORIGIN}${entry.item.pagePath}`, {
-          body: buildLivePageHtml(entry.livePageJsonLd),
-          contentType: "text/html; charset=utf-8"
-        })
-      }
-      if (entry.race?.slug) {
-        races.set(entry.race.slug, entry.race)
-      }
+  for (const race of week.after.races) {
+    if (!race.slug) continue
+    races.set(race.slug, raceSnapshotToRow(race))
+    const ticket = week.after.tickets[race.slug]
+    const jsonLd: Record<string, unknown> = {
+      "@context": "https://schema.org",
+      "@type": "SportsEvent",
+      name: race.name,
+      startDate: race.date,
+      endDate: race.weekendEnd,
+      eventStatus:
+        race.status === "cancelled"
+          ? "https://schema.org/EventCancelled"
+          : "https://schema.org/EventScheduled",
+      ...(ticket?.status ? { ticket_status: ticket.status } : {})
     }
+    responses.set(`${SITE_ORIGIN}/races/${race.slug}`, {
+      body: buildLivePageHtml(jsonLd),
+      contentType: "text/html; charset=utf-8"
+    })
+  }
+
+  for (const circuit of week.after.circuits) {
+    const circuitSlug = slugify(circuit.circuitName)
+    const sorted = [...circuit.grandstands].sort((a, b) =>
+      a.slug.localeCompare(b.slug)
+    )
+    grandstandsByCircuit.set(circuitSlug, sorted)
+    responses.set(`${SITE_ORIGIN}/circuits/${circuitSlug}/grandstands`, {
+      body: buildLivePageHtml({
+        "@context": "https://schema.org",
+        "@type": "Place",
+        name: circuit.circuitName,
+        grandstands: sorted
+      }),
+      contentType: "text/html; charset=utf-8"
+    })
+  }
+
+  for (const [identity, enrichment] of Object.entries(week.sourceEnrichments)) {
+    const [scope] = identity.split(":")
+    let officialUrl = enrichment.officialSourceUrl ?? null
+    if (!officialUrl && identity.startsWith("race:")) {
+      const slug = identity.slice("race:".length).split(":")[0]
+      officialUrl = week.after.tickets[slug]?.onSaleSourceUrl ?? null
+    }
+    if (officialUrl && enrichment.sourceText) {
+      responses.set(officialUrl, {
+        body: enrichment.sourceText,
+        contentType: "text/plain; charset=utf-8"
+      })
+    }
+    if (enrichment.secondarySourceUrl && enrichment.secondarySourceText) {
+      responses.set(enrichment.secondarySourceUrl, {
+        body: enrichment.secondarySourceText,
+        contentType: "text/plain; charset=utf-8"
+      })
+    }
+    void scope
   }
 
   const fixtureFetch: FetchLike = async (input, init) => {
@@ -1135,7 +1094,132 @@ export function createDryRunFixtureServices(
     return found ? { ...found } : null
   }
 
-  return { fetch: fixtureFetch, getRaceBySlug }
+  const getTicketStateBySlug: TicketStateLookup = makeTicketResolver(
+    week.after.tickets
+  )
+
+  const getGrandstandsByCircuitSlug: GrandstandsLookup = async circuitSlug => {
+    const found = grandstandsByCircuit.get(circuitSlug)
+    return found ? found.map(stand => ({ ...stand })) : null
+  }
+
+  return {
+    fetch: fixtureFetch,
+    getRaceBySlug,
+    getTicketStateBySlug,
+    getGrandstandsByCircuitSlug
+  }
+}
+
+export interface CollectedWeekItemsResult {
+  collected: CandidateItem[]
+  verifiedItems: SelectNlItem[]
+  heldItems: DryRunHeldItemSummary[]
+  allItems: SelectNlItem[]
+}
+
+/**
+ * Run the real collector (`collectNewsletterItems`) over a week's before/after
+ * snapshots, then promote each candidate through gate 7 (confidence) and gate 1
+ * (fresh official/secondary sources) to `verified` or `held`.
+ */
+export async function collectAndVerifyWeekItems(
+  week: DryRunWeekSnapshotFixture,
+  services: DryRunFixtureServices
+): Promise<CollectedWeekItemsResult> {
+  const prior = buildObservedFacts(
+    week.before.races,
+    week.before.circuits,
+    makeTicketResolver(week.before.tickets)
+  )
+
+  const { candidates } = collectNewsletterItems({
+    races: week.after.races,
+    circuits: week.after.circuits,
+    prior,
+    resolveTicket: makeTicketResolver(week.after.tickets)
+  })
+
+  const verifiedItems: SelectNlItem[] = []
+  const heldItems: DryRunHeldItemSummary[] = []
+  const allItems: SelectNlItem[] = []
+
+  for (let idx = 0; idx < candidates.length; idx += 1) {
+    const candidate = candidates[idx]
+    const identity = candidateIdentity(candidate)
+    const enrichment = week.sourceEnrichments[identity]
+    const officialSourceUrl =
+      candidate.officialSourceUrl ?? enrichment?.officialSourceUrl ?? null
+    const secondarySourceUrl =
+      candidate.secondarySourceUrl ?? enrichment?.secondarySourceUrl ?? null
+    const confidence = confidenceFor(
+      candidate.changeType,
+      officialSourceUrl,
+      secondarySourceUrl
+    )
+    const hoursBefore = enrichment?.hoursBefore ?? 4
+    const checkedAt = new Date(
+      week.sendDate.getTime() - hoursBefore * 3_600_000
+    )
+
+    const itemId = `wk${week.runNumber}-col-${String(idx + 1).padStart(2, "0")}`
+    const item: SelectNlItem = {
+      id: itemId,
+      changeType: candidate.changeType,
+      seriesKey: candidate.seriesKey,
+      circuitKey: candidate.circuitKey,
+      raceKey: candidate.raceKey,
+      headline: candidate.headline,
+      body: candidate.body,
+      factKey: candidate.factKey,
+      factValue: candidate.factValue,
+      pagePath: candidate.pagePath,
+      officialSourceUrl,
+      secondarySourceUrl,
+      sourceCheckedAt: checkedAt,
+      confidence,
+      status: "candidate",
+      holdReason: null,
+      createdAt: checkedAt,
+      updatedAt: checkedAt
+    }
+
+    const g7 = checkConfidence(item)
+    const g1 = g7.passed
+      ? await checkSourceFresh(item, {
+          fetch: services.fetch,
+          now: () => week.sendDate
+        })
+      : null
+
+    if (g7.passed && g1?.passed) {
+      item.status = "verified"
+      item.holdReason = null
+      verifiedItems.push(item)
+    } else {
+      const reason =
+        (!g7.passed ? g7.holdReason : g1?.holdReason) ??
+        "candidate failed pre-issue verification"
+      item.status = "held"
+      item.holdReason = reason
+      heldItems.push({
+        id: item.id,
+        changeType: item.changeType,
+        confidence: item.confidence,
+        headline: item.headline ?? identity,
+        reason
+      })
+    }
+
+    allItems.push(item)
+  }
+
+  return {
+    collected: candidates,
+    verifiedItems,
+    heldItems,
+    allItems
+  }
 }
 
 function decodeHtmlEntities(value: string): string {
@@ -1475,11 +1559,20 @@ function checkAllImagesHaveAlt(
   }
 }
 
+function formatHeldItemsLine(heldItems: readonly DryRunHeldItemSummary[]): string {
+  if (heldItems.length === 0) return "0"
+  return `${heldItems.length} (${heldItems
+    .map(item => `${item.headline} [${item.confidence}]: ${item.reason}`)
+    .join("; ")})`
+}
+
 function buildSummaryMarkdown(summary: DryRunHarnessSummary): string {
   const checkColumns: Array<[string, string]> = [
     ["statusIsDryRun", "Status `dry_run`"],
     ["counterDecremented", "Counter decremented"],
     ["transportCallCountZero", "Transport = 0"],
+    ["allIssueItemsFromCollector", "Collector provenance"],
+    ["holdPathExercised", "Hold path exercised"],
     ["leakScanClean", "Leak scan"],
     ["linksUtmAndTokenRules", "UTM & token links"],
     ["listUnsubscribePresent", "List-Unsubscribe"],
@@ -1494,6 +1587,7 @@ function buildSummaryMarkdown(summary: DryRunHarnessSummary): string {
   const header = [
     "Run",
     "Issue Key",
+    "Collected / Held / In Issue",
     "Counter",
     ...checkColumns.map(([, title]) => title),
     "Expected dry-run gate failures",
@@ -1509,6 +1603,7 @@ function buildSummaryMarkdown(summary: DryRunHarnessSummary): string {
     return [
       `run-${run.runNumber}`,
       `\`${run.issueKey}\``,
+      `${run.itemsCollected} / ${run.itemsHeld.length} / ${run.itemsInIssue}`,
       `${run.counterBefore} -> ${run.counterAfter}`,
       ...checkColumns.map(([key]) =>
         run.checks[key]?.passed ? "PASS" : "FAIL"
@@ -1527,6 +1622,11 @@ function buildSummaryMarkdown(summary: DryRunHarnessSummary): string {
     `- **Overall:** ${summary.overallPassed ? "PASS" : "FAIL"}`,
     `- **Final dry-run counter:** ${summary.finalDryRunsRemaining}`,
     `- **Total transport calls:** ${summary.totalTransportCalls}`,
+    `- **Collector provenance:** ${
+      summary.allIssueItemsFromCollector
+        ? "Every issue item across all runs came from real collector output (`lib/newsletter/collect-items.ts`)."
+        : "One or more issue items did not originate from collector output."
+    }`,
     "",
     `| ${header.join(" | ")} |`,
     `| ${header.map(() => "---").join(" | ")} |`,
@@ -1539,8 +1639,18 @@ function buildSummaryMarkdown(summary: DryRunHarnessSummary): string {
   for (const run of summary.runs) {
     lines.push(`### Run ${run.runNumber} (\`${run.issueKey}\`)`)
     lines.push("")
+    lines.push(`- **Items collected:** ${run.itemsCollected}`)
+    lines.push(`- **Items held:** ${formatHeldItemsLine(run.itemsHeld)}`)
+    lines.push(`- **Items in the issue:** ${run.itemsInIssue}`)
     lines.push(
-      `- Status: \`${run.status}\` | Items: ${run.itemCount} | Eligible subscribers: ${run.eligibleSubscribers}/${run.totalSubscribers} | Distinct variants: ${run.distinctVariants}`
+      `- **Collector provenance:** ${
+        run.allIssueItemsFromCollector
+          ? "Every issue item came from collector output."
+          : "Not all issue items came from collector output."
+      }`
+    )
+    lines.push(
+      `- Status: \`${run.status}\` | Eligible subscribers: ${run.eligibleSubscribers}/${run.totalSubscribers} | Distinct variants: ${run.distinctVariants}`
     )
     for (const [key, title] of checkColumns) {
       const check = run.checks[key]
@@ -1565,7 +1675,6 @@ export async function runDryRunHarness(
 
   const subscribers = buildDryRunSubscribers()
   const weeks = buildDryRunWeeks()
-  const services = createDryRunFixtureServices(weeks)
   const settings = buildDryRunSettings()
 
   const { store, state } = createInMemoryRunWeeklyIssueStore({
@@ -1593,8 +1702,14 @@ export async function runDryRunHarness(
         existingItem.status = "published"
       }
     }
-    for (const entry of week.items) {
-      state.items.set(entry.item.id, { ...entry.item })
+
+    const services = createDryRunWeekServices(week)
+    const { collected, verifiedItems, heldItems, allItems } =
+      await collectAndVerifyWeekItems(week, services)
+
+    const collectedItemIds = new Set(allItems.map(item => item.id))
+    for (const item of allItems) {
+      state.items.set(item.id, { ...item })
     }
 
     const counterBefore = state.settings?.dryRunIssuesRemaining ?? -1
@@ -1611,7 +1726,9 @@ export async function runDryRunHarness(
       renderDigest: renderWeeklyDigest,
       transport: throwingTransport,
       buildRecipientLinks: recipientLinksBuilder,
-      getRaceBySlug: services.getRaceBySlug
+      getRaceBySlug: services.getRaceBySlug,
+      getTicketStateBySlug: services.getTicketStateBySlug,
+      getGrandstandsByCircuitSlug: services.getGrandstandsByCircuitSlug
     })
 
     const counterAfter = state.settings?.dryRunIssuesRemaining ?? -1
@@ -1619,6 +1736,14 @@ export async function runDryRunHarness(
     const issueKey = `weekly-${week.dateIso}`
     const runDir = path.join(outDir, `run-${week.runNumber}`)
     mkdirSync(runDir, { recursive: true })
+
+    const linkedItemIds = result.issueId
+      ? (state.issueItems.get(result.issueId) ?? [])
+      : []
+    const allIssueItemsFromCollector =
+      linkedItemIds.length > 0 &&
+      linkedItemIds.every(id => collectedItemIds.has(id)) &&
+      linkedItemIds.every(id => state.items.get(id)?.status === "verified")
 
     const report = result.dryRunReport
     const subject = report?.subject ?? ""
@@ -1656,8 +1781,8 @@ export async function runDryRunHarness(
       record => !record.passed && !isExpectedDryRunGateFailure(record)
     )
 
-    const resolvedItems = week.items
-      .map(entry => toWeeklyDigestItem(entry.item))
+    const resolvedItems = verifiedItems
+      .map(item => toWeeklyDigestItem(item))
       .filter((item): item is ResolvedSendItem => item !== null)
 
     const excludedByStatus: Record<string, number> = {}
@@ -1667,7 +1792,7 @@ export async function runDryRunHarness(
       email: string
       topicKeys: string[]
       matchedItemCount: number
-      variantHash: string
+      variantHash: string | null
     }> = []
 
     for (const entry of subscribers) {
@@ -1687,12 +1812,15 @@ export async function runDryRunHarness(
         email: subscriber.email,
         topicKeys: [...topicKeys],
         matchedItemCount: matched.length,
-        variantHash: computeVariantHash({
-          issueId: result.issueId ?? issueKey,
-          kind: "weekly",
-          issueKey,
-          itemIds: matched.map(item => item.digestItem.id)
-        })
+        variantHash:
+          matched.length > 0
+            ? computeVariantHash({
+                issueId: result.issueId ?? issueKey,
+                kind: "weekly",
+                issueKey,
+                itemIds: matched.map(item => item.digestItem.id)
+              })
+            : null
       })
     }
 
@@ -1721,6 +1849,25 @@ export async function runDryRunHarness(
         name: "Transport call count is 0",
         passed: runTransportCalls === 0 && state.sends.length === 0,
         detail: `transportCalls=${runTransportCalls}, nl_sends=${state.sends.length}`
+      },
+      allIssueItemsFromCollector: {
+        name: "Every issue item came from collector output",
+        passed: allIssueItemsFromCollector,
+        detail: allIssueItemsFromCollector
+          ? `${linkedItemIds.length}/${linkedItemIds.length} issue item(s) emitted by collectNewsletterItems`
+          : `issue items (${linkedItemIds.length}) did not all originate from verified collector candidates`
+      },
+      holdPathExercised: {
+        name: "Medium/low confidence hold path exercised",
+        passed:
+          heldItems.length > 0 &&
+          heldItems.every(
+            held => !linkedItemIds.includes(held.id) && held.reason.length > 0
+          ),
+        detail:
+          heldItems.length > 0
+            ? formatHeldItemsLine(heldItems)
+            : "no medium/low confidence candidate was held"
       },
       leakScanClean: {
         name: "Leak scan clean",
@@ -1860,7 +2007,11 @@ export async function runDryRunHarness(
           status: result.status,
           subject,
           previewText,
-          itemCount: week.items.length,
+          itemsCollected: collected.length,
+          itemsHeld: heldItems,
+          itemsInIssue: linkedItemIds.length,
+          itemCount: linkedItemIds.length,
+          allIssueItemsFromCollector,
           listUnsubscribeHeaders: sampleListUnsubscribe,
           transportCalls: runTransportCalls,
           settingsCounter: { before: counterBefore, after: counterAfter },
@@ -1878,7 +2029,11 @@ export async function runDryRunHarness(
       issueKey,
       issueId: result.issueId,
       status: result.status,
-      itemCount: week.items.length,
+      itemsCollected: collected.length,
+      itemsHeld: heldItems,
+      itemsInIssue: linkedItemIds.length,
+      itemCount: linkedItemIds.length,
+      allIssueItemsFromCollector,
       counterBefore,
       counterAfter,
       transportCalls: runTransportCalls,
@@ -1894,9 +2049,13 @@ export async function runDryRunHarness(
   }
 
   const finalDryRunsRemaining = state.settings?.dryRunIssuesRemaining ?? -1
+  const allIssueItemsFromCollector =
+    runSummaries.length > 0 &&
+    runSummaries.every(run => run.allIssueItemsFromCollector)
   const overallPassed =
     runSummaries.length === 3 &&
     runSummaries.every(run => run.allPassed) &&
+    allIssueItemsFromCollector &&
     finalDryRunsRemaining === 0 &&
     totalTransportCalls === 0
 
@@ -1906,6 +2065,7 @@ export async function runDryRunHarness(
     totalRuns: runSummaries.length,
     finalDryRunsRemaining,
     totalTransportCalls,
+    allIssueItemsFromCollector,
     overallPassed,
     runs: runSummaries
   }
@@ -1924,40 +2084,28 @@ export async function runDryRunHarness(
   return summary
 }
 
-function isDirectCliExecution(
-  metaUrl: string,
-  argv1: string | undefined
-): boolean {
-  if (!argv1) return false
+async function main() {
   try {
-    return pathToFileURL(path.resolve(argv1)).href === metaUrl
-  } catch {
-    return false
-  }
-}
-
-if (isDirectCliExecution(import.meta.url, process.argv[1])) {
-  ;(async () => {
     const { outDir } = parseDryRunCliArgs(process.argv.slice(2))
     const summary = await runDryRunHarness({ outDir })
-    process.stdout.write(
-      [
-        `Newsletter dry-run harness: ${summary.overallPassed ? "PASS" : "FAIL"}`,
-        `Output directory: ${summary.outputDir}`,
-        `Runs completed: ${summary.totalRuns}`,
-        `Final dry_run_issues_remaining: ${summary.finalDryRunsRemaining}`,
-        `Total transport calls: ${summary.totalTransportCalls}`,
-        `Summary JSON: ${path.join(summary.outputDir, "summary.json")}`,
-        `Summary Markdown: ${path.join(summary.outputDir, "summary.md")}`
-      ].join("\n") + "\n"
+    const summaryPath = path.join(outDir, "summary.md")
+    console.log(
+      `Newsletter dry-run harness ${summary.overallPassed ? "PASSED" : "FAILED"} (${summary.totalRuns} runs, counter=${summary.finalDryRunsRemaining}, transportCalls=${summary.totalTransportCalls})`
     )
+    console.log(`Summary written to ${summaryPath}`)
     if (!summary.overallPassed) {
       process.exitCode = 1
     }
-  })().catch(error => {
-    process.stderr.write(
-      `${error instanceof Error ? error.message : String(error)}\n`
-    )
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : String(error))
     process.exitCode = 1
-  })
+  }
+}
+
+const isEntrypoint =
+  typeof process.argv[1] === "string" &&
+  pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url
+
+if (isEntrypoint) {
+  void main()
 }

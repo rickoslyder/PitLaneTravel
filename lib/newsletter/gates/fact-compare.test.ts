@@ -13,6 +13,16 @@ describe("fact comparison", () => {
     )
   })
 
+  it("normalises an ISO timestamp string to its calendar date", () => {
+    expect(normalizeForCompare("2027-08-29T13:00:00.000Z")).toBe("2027-08-29")
+    expect(
+      factsEqual(
+        "2027-08-29T13:00:00.000Z",
+        new Date("2027-08-29T00:00:00.000Z")
+      )
+    ).toBe(true)
+  })
+
   it("treats a date and its ISO day string as equal", () => {
     expect(factsEqual(new Date("2027-08-29T12:00:00.000Z"), "2027-08-29")).toBe(
       true

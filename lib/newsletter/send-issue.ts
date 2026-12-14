@@ -49,15 +49,21 @@ import {
 import { buildPreferencesUrl } from "./urls"
 import {
   COUNTED_SENT_STATUSES,
+  DEFAULT_DAILY_SEND_CAP,
   RESEND_BATCH_SIZE,
   SENDABLE_ISSUE_STATUSES,
   buildBatchIdempotencyKey,
   buildSendIdempotencyKey,
   chunkArray,
   classifySubscriberEligibility,
+  computeBatchLimit,
+  computeRemainingDailyCapacity,
   computeVariantHash,
+  isCountedSendSince,
   normalizeEmail,
+  resolveDailySendCap,
   selectSubscriberItemSlice,
+  startOfUtcDay,
   toWeeklyDigestItem,
   type CandidateSubscriber,
   type DigestRenderer,
@@ -74,14 +80,20 @@ import {
 
 export {
   COUNTED_SENT_STATUSES,
+  DEFAULT_DAILY_SEND_CAP,
   RESEND_BATCH_SIZE,
   SENDABLE_ISSUE_STATUSES,
   buildBatchIdempotencyKey,
   buildSendIdempotencyKey,
   classifySubscriberEligibility,
+  computeBatchLimit,
+  computeRemainingDailyCapacity,
   computeVariantHash,
+  isCountedSendSince,
   normalizeEmail,
+  resolveDailySendCap,
   selectSubscriberItemSlice,
+  startOfUtcDay,
   toWeeklyDigestItem,
   type CandidateSubscriber,
   type DigestRenderer,
@@ -207,12 +219,6 @@ interface QueuedWorkItem {
   sendId: string
   subscriber: SelectNlSubscriber
   variantHash: string
-}
-
-export function startOfUtcDay(date: Date): Date {
-  return new Date(
-    Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate())
-  )
 }
 
 export function subtractDays(date: Date, days: number): Date {
@@ -974,9 +980,11 @@ export async function sendIssue(
       }
 
       const batchSettings = batchCheck.settings
-      const dailyCap = Math.max(0, batchSettings.dailySendCap)
       const sentToday = await txStore.countSentSince(dayStart)
-      const remainingDailyCapacity = Math.max(0, dailyCap - sentToday)
+      const remainingDailyCapacity = computeRemainingDailyCapacity(
+        batchSettings.dailySendCap,
+        sentToday
+      )
 
       if (remainingDailyCapacity <= 0) {
         finalStatus = "stopped_by_daily_cap"
@@ -995,7 +1003,10 @@ export async function sendIssue(
         return true
       }
 
-      const chunkLimit = Math.min(RESEND_BATCH_SIZE, remainingDailyCapacity)
+      const chunkLimit = computeBatchLimit(
+        remainingDailyCapacity,
+        RESEND_BATCH_SIZE
+      )
       const rawChunk = queuedWork.slice(cursor, cursor + chunkLimit)
       cursor += rawChunk.length
 

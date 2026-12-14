@@ -41,9 +41,12 @@ import {
   RESEND_BATCH_SIZE,
   buildBatchIdempotencyKey,
   buildSendIdempotencyKey,
-  chunkArray,
+  computeBatchLimit,
+  computeRemainingDailyCapacity,
   computeVariantHash,
+  isCountedSendSince,
   selectSubscriberItemSlice,
+  startOfUtcDay,
   toWeeklyDigestItem,
   type CandidateSubscriber,
   type DigestRenderer,
@@ -56,7 +59,11 @@ import {
 import { DEFAULT_BASE_URL } from "./gates/g2-live-page"
 import { collectIssueLinks } from "./gates/g3-links"
 import type { FooterContent } from "./gates/g6-footer"
-import type { RaceRow } from "./gates/g5-database-match"
+import type {
+  GrandstandsLookup,
+  RaceRow,
+  TicketStateLookup
+} from "./gates/g5-database-match"
 import { runGates, type RenderedEmail } from "./gates/run-gates"
 import type {
   FetchLike,
@@ -86,6 +93,7 @@ export type RunWeeklyIssueStatus =
   | "held"
   | "dry_run"
   | "canary_wait"
+  | "sending"
   | "sent"
   | "paused"
   | "stopped"
@@ -106,10 +114,25 @@ export interface SettingsPatch {
   sendingEnabled?: boolean
 }
 
+export interface WeeklySendStatusUpdate {
+  sendId: string
+  status: SelectNlSend["status"]
+  variantHash?: string | null
+  updatedAt: Date
+}
+
+export interface WeeklyMarkSendSentUpdate {
+  sendId: string
+  resendEmailId: string
+  sentAt: Date
+}
+
 export interface RunWeeklyIssueStore {
   readSettings(): Promise<SelectNlSetting | null>
   getIssue(issueId: string): Promise<SelectNlIssue | null>
   findIssueByKey(issueKey: string): Promise<SelectNlIssue | null>
+  listDueCanaryWaitIssues(now: Date): Promise<SelectNlIssue[]>
+  claimCanaryWaitIssue(issueId: string, now: Date): Promise<boolean>
   createIssue(input: {
     issueKey: string
     kind: "weekly"
@@ -124,7 +147,10 @@ export interface RunWeeklyIssueStore {
     kind: SendableIssueKind
   ): Promise<CandidateSubscriber[]>
   listSendsForIssue(issueId: string): Promise<SelectNlSend[]>
+  countSentSince(since: Date): Promise<number>
   insertSendsIfAbsent(rows: readonly InsertNlSend[]): Promise<SelectNlSend[]>
+  updateSendStatuses(updates: readonly WeeklySendStatusUpdate[]): Promise<void>
+  markSendsSent(updates: readonly WeeklyMarkSendSentUpdate[]): Promise<void>
   writeGateResult(record: GateResultRecord): Promise<void>
 }
 
@@ -150,6 +176,8 @@ export interface RunWeeklyIssueOptions {
   transport?: NewsletterBatchClient
   buildRecipientLinks?: BuildRecipientLinks
   getRaceBySlug?: (slug: string) => Promise<RaceRow | null>
+  getTicketStateBySlug?: TicketStateLookup
+  getGrandstandsByCircuitSlug?: GrandstandsLookup
   claimPresent?: (sourceText: string, item: NewsletterItemInput) => boolean
   extractFact?: (html: string, item: NewsletterItemInput) => unknown
   issueId?: string
@@ -181,7 +209,14 @@ export interface RunWeeklyIssueResult {
   eligibleSubscribers?: number
   canaryRecipients?: number
   mainRecipients?: number
+  skippedRecipients?: number
+  remainingQueued?: number
   resumeAfter?: Date | null
+}
+
+export interface ResumeDueCanaryIssuesResult {
+  resumed: RunWeeklyIssueResult[]
+  skippedReason?: "settings_missing" | "sending_disabled"
 }
 
 // ---------------------------------------------------------------------------
@@ -411,7 +446,6 @@ export function createInMemoryRunWeeklyIssueStore(
 
   let sendSeq = state.sends.length
   let issueSeq = state.issues.size
-  const countedSet = new Set<string>(COUNTED_SENT_STATUSES)
 
   const store: RunWeeklyIssueStore = {
     async readSettings() {
@@ -428,6 +462,36 @@ export function createInMemoryRunWeeklyIssueStore(
         if (issue.issueKey === issueKey) return { ...issue }
       }
       return null
+    },
+
+    async listDueCanaryWaitIssues(now) {
+      return [...state.issues.values()]
+        .filter(
+          issue =>
+            issue.status === "canary_wait" &&
+            issue.resumeAfter !== null &&
+            new Date(issue.resumeAfter).getTime() <= now.getTime()
+        )
+        .sort((a, b) => {
+          const diff =
+            new Date(a.resumeAfter!).getTime() -
+            new Date(b.resumeAfter!).getTime()
+          return diff !== 0 ? diff : a.id.localeCompare(b.id)
+        })
+        .map(issue => ({ ...issue }))
+    },
+
+    async claimCanaryWaitIssue(issueId, now) {
+      const issue = state.issues.get(issueId)
+      if (!issue || issue.status !== "canary_wait" || !issue.resumeAfter) {
+        return false
+      }
+      if (new Date(issue.resumeAfter).getTime() > now.getTime()) {
+        return false
+      }
+      issue.status = "sending"
+      issue.updatedAt = now
+      return true
     },
 
     async createIssue(input) {
@@ -513,6 +577,10 @@ export function createInMemoryRunWeeklyIssueStore(
         .map(row => ({ ...row }))
     },
 
+    async countSentSince(since) {
+      return state.sends.filter(send => isCountedSendSince(send, since)).length
+    },
+
     async insertSendsIfAbsent(rows) {
       const inserted: SelectNlSend[] = []
       for (const row of rows) {
@@ -539,6 +607,29 @@ export function createInMemoryRunWeeklyIssueStore(
         inserted.push({ ...created })
       }
       return inserted
+    },
+
+    async updateSendStatuses(updates) {
+      for (const update of updates) {
+        const target = state.sends.find(row => row.id === update.sendId)
+        if (!target) continue
+        target.status = update.status
+        if (update.variantHash !== undefined) {
+          target.variantHash = update.variantHash
+        }
+        target.updatedAt = update.updatedAt
+      }
+    },
+
+    async markSendsSent(updates) {
+      for (const update of updates) {
+        const target = state.sends.find(row => row.id === update.sendId)
+        if (!target) continue
+        target.status = "sent"
+        target.resendEmailId = update.resendEmailId
+        target.sentAt = update.sentAt
+        target.updatedAt = update.sentAt
+      }
     },
 
     async writeGateResult(record) {
@@ -702,6 +793,16 @@ async function renderFullDigest(
   return renderDigest(props)
 }
 
+function isSendingAllowed(
+  settings: SelectNlSetting,
+  env: Record<string, string | undefined>
+): boolean {
+  return (
+    settings.sendingEnabled === true &&
+    env.NEWSLETTER_SENDING_ENABLED === "true"
+  )
+}
+
 async function runAllGates(
   ctx: ResolvedIssueContext,
   items: readonly SelectNlItem[],
@@ -709,8 +810,11 @@ async function runAllGates(
     fetch: FetchLike
     renderDigest: DigestRenderer
     getRaceBySlug?: (slug: string) => Promise<RaceRow | null>
+    getTicketStateBySlug?: TicketStateLookup
+    getGrandstandsByCircuitSlug?: GrandstandsLookup
     claimPresent?: (sourceText: string, item: NewsletterItemInput) => boolean
     extractFact?: (html: string, item: NewsletterItemInput) => unknown
+    sentToday: number
     env: Record<string, string | undefined>
     writeResult: (record: GateResultRecord) => void | Promise<void>
   }
@@ -754,6 +858,8 @@ async function runAllGates(
       now: () => ctx.now,
       baseUrl: ctx.baseUrl,
       getRaceBySlug: deps.getRaceBySlug,
+      getTicketStateBySlug: deps.getTicketStateBySlug,
+      getGrandstandsByCircuitSlug: deps.getGrandstandsByCircuitSlug,
       claimPresent: deps.claimPresent,
       extractFact: deps.extractFact,
       rendered: renderedEmail,
@@ -767,6 +873,7 @@ async function runAllGates(
       },
       env: deps.env,
       paused: false,
+      sentToday: deps.sentToday,
       writeResult: deps.writeResult
     }
   )
@@ -797,128 +904,295 @@ async function runAllGates(
   }
 }
 
+interface DispatchSliceResult {
+  sent: number
+  skipped: number
+  remainingQueued: number
+}
+
 async function dispatchSlice(
   ctx: ResolvedIssueContext,
   items: readonly SelectNlItem[],
   recipients: readonly CandidateSubscriber[],
   slice: "canary" | "main",
+  existingSends: readonly SelectNlSend[],
   deps: {
     renderDigest: DigestRenderer
     transport: NewsletterBatchClient
     buildRecipientLinks: BuildRecipientLinks
-    insertSends: (rows: readonly InsertNlSend[]) => Promise<void>
+    store: RunWeeklyIssueStore
   }
-): Promise<number> {
+): Promise<DispatchSliceResult> {
   const resolved = items
     .map(toWeeklyDigestItem)
     .filter((item): item is ResolvedSendItem => item !== null)
   const links = renderPlaceholderLinks(ctx.origin)
 
-  const entries = recipients.map(recipient => {
-    const matched = selectSubscriberItemSlice(resolved, recipient.topicKeys)
-    return {
-      recipient,
-      matched,
-      variantHash: computeVariantHash({
-        issueId: ctx.issueId,
-        kind: "weekly",
-        issueKey: ctx.issue.issueKey,
-        itemIds: matched.map(item => item.digestItem.id)
-      })
-    }
-  })
-
-  const renderedByVariant = new Map<string, RenderedDigestOutput>()
-  for (const entry of entries) {
-    if (renderedByVariant.has(entry.variantHash)) continue
-    renderedByVariant.set(
-      entry.variantHash,
-      await deps.renderDigest({
-        sendDate: ctx.sendDate,
-        issueKey: ctx.issue.issueKey,
-        items: entry.matched.map(item => item.digestItem),
-        preferencesUrl: links.preferencesUrl,
-        unsubscribeUrl: links.unsubscribeUrl,
-        reasonForReceiving: buildReasonForReceiving(),
-        postalAddress: (ctx.settings.postalAddress ?? "").trim(),
-        senderName: resolveSenderName(ctx.settings),
-        senderAddress: ctx.settings.senderAddress ?? undefined,
-        siteUrl: ctx.origin
-      })
-    )
+  const existingBySubscriberId = new Map<string, SelectNlSend>()
+  for (const existing of existingSends) {
+    existingBySubscriberId.set(existing.subscriberId, existing)
   }
 
-  const from = resolveSenderFrom(ctx.settings)
-  const messages: Array<{
-    subscriberId: string
+  interface QueuedDispatchEntry {
+    sendId: string
+    recipient: CandidateSubscriber
+    matched: ResolvedSendItem[]
     variantHash: string
-    message: NewsletterBatchEmailMessage
-  }> = []
+  }
 
-  for (const entry of entries) {
-    const rendered = renderedByVariant.get(entry.variantHash)
-    if (!rendered) continue
-    const recipientLinks = await deps.buildRecipientLinks(
-      entry.recipient.subscriber
-    )
-    const html = rendered.html
-      .replaceAll(links.preferencesUrl, recipientLinks.preferencesUrl)
-      .replaceAll(links.unsubscribeUrl, recipientLinks.unsubscribeUrl)
-    const text = rendered.text
-      .replaceAll(links.preferencesUrl, recipientLinks.preferencesUrl)
-      .replaceAll(links.unsubscribeUrl, recipientLinks.unsubscribeUrl)
+  const newSendRows: InsertNlSend[] = []
+  const statusUpdates: WeeklySendStatusUpdate[] = []
+  const existingQueued: QueuedDispatchEntry[] = []
+  const newQueuedBySubscriberId = new Map<
+    string,
+    {
+      recipient: CandidateSubscriber
+      matched: ResolvedSendItem[]
+      variantHash: string
+    }
+  >()
 
-    messages.push({
-      subscriberId: entry.recipient.subscriber.id,
-      variantHash: entry.variantHash,
-      message: {
-        from,
-        to: entry.recipient.subscriber.email,
-        subject: rendered.subject,
-        html,
-        text,
-        headers: {
-          "List-Unsubscribe":
-            recipientLinks.listUnsubscribeHeaders["List-Unsubscribe"],
-          "List-Unsubscribe-Post":
-            recipientLinks.listUnsubscribeHeaders["List-Unsubscribe-Post"]
-        },
-        idempotencyKey: buildSendIdempotencyKey(
-          ctx.issueId,
-          entry.recipient.subscriber.id
-        )
+  let skippedCount = 0
+
+  for (const recipient of recipients) {
+    const existing = existingBySubscriberId.get(recipient.subscriber.id)
+    if (existing && existing.status !== "queued") {
+      continue
+    }
+
+    const matched = selectSubscriberItemSlice(resolved, recipient.topicKeys)
+    if (matched.length === 0) {
+      if (existing) {
+        statusUpdates.push({
+          sendId: existing.id,
+          status: "skipped",
+          variantHash: null,
+          updatedAt: ctx.now
+        })
+      } else {
+        newSendRows.push({
+          issueId: ctx.issueId,
+          subscriberId: recipient.subscriber.id,
+          slice,
+          variantHash: null,
+          status: "skipped"
+        })
       }
+      skippedCount += 1
+      continue
+    }
+
+    const variantHash = computeVariantHash({
+      issueId: ctx.issueId,
+      kind: "weekly",
+      issueKey: ctx.issue.issueKey,
+      itemIds: matched.map(item => item.digestItem.id)
+    })
+
+    if (existing) {
+      if (existing.variantHash !== variantHash) {
+        statusUpdates.push({
+          sendId: existing.id,
+          status: "queued",
+          variantHash,
+          updatedAt: ctx.now
+        })
+      }
+      existingQueued.push({
+        sendId: existing.id,
+        recipient,
+        matched,
+        variantHash
+      })
+    } else {
+      newSendRows.push({
+        issueId: ctx.issueId,
+        subscriberId: recipient.subscriber.id,
+        slice,
+        variantHash,
+        status: "queued"
+      })
+      newQueuedBySubscriberId.set(recipient.subscriber.id, {
+        recipient,
+        matched,
+        variantHash
+      })
+    }
+  }
+
+  if (statusUpdates.length > 0) {
+    await deps.store.updateSendStatuses(statusUpdates)
+  }
+
+  const insertedSends =
+    newSendRows.length > 0
+      ? await deps.store.insertSendsIfAbsent(newSendRows)
+      : []
+
+  const queuedWork: QueuedDispatchEntry[] = [...existingQueued]
+  for (const inserted of insertedSends) {
+    if (inserted.status !== "queued") continue
+    const entry = newQueuedBySubscriberId.get(inserted.subscriberId)
+    if (!entry) continue
+    queuedWork.push({
+      sendId: inserted.id,
+      recipient: entry.recipient,
+      matched: entry.matched,
+      variantHash: entry.variantHash
     })
   }
 
-  for (const chunk of chunkArray(messages, RESEND_BATCH_SIZE)) {
+  if (queuedWork.length === 0) {
+    return { sent: 0, skipped: skippedCount, remainingQueued: 0 }
+  }
+
+  const renderedByVariant = new Map<string, RenderedDigestOutput>()
+  const from = resolveSenderFrom(ctx.settings)
+  const dayStart = startOfUtcDay(ctx.now)
+
+  let cursor = 0
+  let sentCount = 0
+
+  while (cursor < queuedWork.length) {
+    const sentToday = await deps.store.countSentSince(dayStart)
+    const remainingDailyCapacity = computeRemainingDailyCapacity(
+      ctx.settings.dailySendCap,
+      sentToday
+    )
+    if (remainingDailyCapacity <= 0) {
+      break
+    }
+
+    const chunkLimit = computeBatchLimit(
+      remainingDailyCapacity,
+      RESEND_BATCH_SIZE
+    )
+    const chunk = queuedWork.slice(cursor, cursor + chunkLimit)
+    cursor += chunk.length
+
+    for (const entry of chunk) {
+      if (renderedByVariant.has(entry.variantHash)) continue
+      renderedByVariant.set(
+        entry.variantHash,
+        await deps.renderDigest({
+          sendDate: ctx.sendDate,
+          issueKey: ctx.issue.issueKey,
+          items: entry.matched.map(item => item.digestItem),
+          preferencesUrl: links.preferencesUrl,
+          unsubscribeUrl: links.unsubscribeUrl,
+          reasonForReceiving: buildReasonForReceiving(),
+          postalAddress: (ctx.settings.postalAddress ?? "").trim(),
+          senderName: resolveSenderName(ctx.settings),
+          senderAddress: ctx.settings.senderAddress ?? undefined,
+          siteUrl: ctx.origin
+        })
+      )
+    }
+
+    const messages: Array<{
+      sendId: string
+      subscriberId: string
+      message: NewsletterBatchEmailMessage
+    }> = []
+
+    for (const entry of chunk) {
+      const rendered = renderedByVariant.get(entry.variantHash)!
+      const recipientLinks = await deps.buildRecipientLinks(
+        entry.recipient.subscriber
+      )
+      const html = rendered.html
+        .replaceAll(links.preferencesUrl, recipientLinks.preferencesUrl)
+        .replaceAll(links.unsubscribeUrl, recipientLinks.unsubscribeUrl)
+      const text = rendered.text
+        .replaceAll(links.preferencesUrl, recipientLinks.preferencesUrl)
+        .replaceAll(links.unsubscribeUrl, recipientLinks.unsubscribeUrl)
+
+      messages.push({
+        sendId: entry.sendId,
+        subscriberId: entry.recipient.subscriber.id,
+        message: {
+          from,
+          to: entry.recipient.subscriber.email,
+          subject: rendered.subject,
+          html,
+          text,
+          headers: {
+            "List-Unsubscribe":
+              recipientLinks.listUnsubscribeHeaders["List-Unsubscribe"],
+            "List-Unsubscribe-Post":
+              recipientLinks.listUnsubscribeHeaders["List-Unsubscribe-Post"]
+          },
+          idempotencyKey: buildSendIdempotencyKey(
+            ctx.issueId,
+            entry.recipient.subscriber.id
+          )
+        }
+      })
+    }
+
     const batchKey = buildBatchIdempotencyKey(
       ctx.issueId,
-      chunk.map(entry => entry.subscriberId)
+      messages.map(entry => entry.subscriberId)
     )
     const result = await deps.transport.sendBatch({
-      messages: chunk.map(entry => entry.message),
+      messages: messages.map(entry => entry.message),
       idempotencyKey: batchKey
     })
 
-    if (result.error || !result.ids || result.ids.length !== chunk.length) {
+    if (result.error || !result.ids || result.ids.length !== messages.length) {
       throw new Error(result.error?.name ?? "batch_send_failed")
     }
 
-    await deps.insertSends(
-      chunk.map((entry, index) => ({
-        issueId: ctx.issueId,
-        subscriberId: entry.subscriberId,
-        slice,
-        variantHash: entry.variantHash,
+    await deps.store.markSendsSent(
+      messages.map((entry, index) => ({
+        sendId: entry.sendId,
         resendEmailId: result.ids![index],
-        status: "sent" as const,
         sentAt: ctx.now
       }))
     )
+
+    sentCount += messages.length
   }
 
-  return messages.length
+  return {
+    sent: sentCount,
+    skipped: skippedCount,
+    remainingQueued: Math.max(0, queuedWork.length - cursor)
+  }
+}
+
+export async function resumeDueCanaryIssues(
+  options: Omit<RunWeeklyIssueOptions, "issueId">
+): Promise<ResumeDueCanaryIssuesResult> {
+  const now = options.now ?? (() => new Date())
+  const env = options.env ?? process.env
+  const store = options.store
+
+  const settings = await store.readSettings()
+  if (!settings) {
+    return { resumed: [], skippedReason: "settings_missing" }
+  }
+  if (!isSendingAllowed(settings, env)) {
+    return { resumed: [], skippedReason: "sending_disabled" }
+  }
+
+  const dueIssues = await store.listDueCanaryWaitIssues(now())
+  const resumed: RunWeeklyIssueResult[] = []
+
+  for (const dueIssue of dueIssues) {
+    const currentSettings = await store.readSettings()
+    if (!currentSettings || !isSendingAllowed(currentSettings, env)) {
+      break
+    }
+    const result = await runWeeklyIssue({
+      ...options,
+      issueId: dueIssue.id,
+      sendDate: dueIssue.scheduledFor ?? options.sendDate
+    })
+    resumed.push(result)
+  }
+
+  return { resumed }
 }
 
 export async function runWeeklyIssue(
@@ -982,14 +1256,21 @@ export async function runWeeklyIssue(
 
   const writeResult = (record: GateResultRecord) =>
     store.writeGateResult(record)
-  const insertSends = async (rows: readonly InsertNlSend[]) => {
-    await store.insertSendsIfAbsent(rows)
-  }
+  const dayStart = startOfUtcDay(ctx.now)
 
   // --- canary_wait resumption ---------------------------------------------
   if (issue.status === "canary_wait") {
     const resumeAfter = issue.resumeAfter ? new Date(issue.resumeAfter) : null
     if (!resumeAfter || ctx.now.getTime() < resumeAfter.getTime()) {
+      return { issueId, status: "waiting", resumeAfter }
+    }
+
+    if (!isSendingAllowed(settings, env)) {
+      return { issueId, status: "waiting", resumeAfter }
+    }
+
+    const claimed = await store.claimCanaryWaitIssue(issueId, ctx.now)
+    if (!claimed) {
       return { issueId, status: "waiting", resumeAfter }
     }
 
@@ -1038,14 +1319,17 @@ export async function runWeeklyIssue(
       }
     }
 
-    // Healthy: re-run all gates before the main send.
     const items = await store.listIssueItems(issueId)
+    const sentToday = await store.countSentSince(dayStart)
     const gateResult = await runAllGates(ctx, items, {
       fetch: options.fetch,
       renderDigest,
       getRaceBySlug: options.getRaceBySlug,
+      getTicketStateBySlug: options.getTicketStateBySlug,
+      getGrandstandsByCircuitSlug: options.getGrandstandsByCircuitSlug,
       claimPresent: options.claimPresent,
       extractFact: options.extractFact,
+      sentToday,
       env,
       writeResult
     })
@@ -1062,28 +1346,178 @@ export async function runWeeklyIssue(
       }
     }
 
+    const transport = options.transport
+    if (!transport) {
+      await store.updateIssue(issueId, { status: "canary_wait", resumeAfter })
+      warn("newsletter_transport_missing", { issueId })
+      return { issueId, status: "waiting", resumeAfter }
+    }
+
     const candidates = await store.listCandidateSubscribers("weekly")
-    const sentSubscriberIds = new Set(sends.map(send => send.subscriberId))
-    const mainCandidates = candidates.filter(
-      candidate => !sentSubscriberIds.has(candidate.subscriber.id)
+    const dispatched = await dispatchSlice(
+      ctx,
+      items,
+      candidates,
+      "main",
+      sends,
+      {
+        renderDigest,
+        transport,
+        buildRecipientLinks:
+          options.buildRecipientLinks ?? defaultBuildRecipientLinks(),
+        store
+      }
     )
+
+    if (dispatched.remainingQueued > 0) {
+      return {
+        issueId,
+        status: "sending",
+        mainRecipients: dispatched.sent,
+        skippedRecipients: dispatched.skipped,
+        remainingQueued: dispatched.remainingQueued,
+        gateReport: gateResult.results
+      }
+    }
+
+    await store.updateIssue(issueId, { status: "sent", sentAt: ctx.now })
+    return {
+      issueId,
+      status: "sent",
+      mainRecipients: dispatched.sent,
+      skippedRecipients: dispatched.skipped,
+      remainingQueued: 0,
+      gateReport: gateResult.results
+    }
+  }
+
+  // --- continuation for partially capped send -----------------------------
+  if (issue.status === "sending" || issue.status === "canary_sending") {
+    if (!isSendingAllowed(settings, env)) {
+      return { issueId, status: "waiting" }
+    }
+
+    const items = await store.listIssueItems(issueId)
+    const sentToday = await store.countSentSince(dayStart)
+    const gateResult = await runAllGates(ctx, items, {
+      fetch: options.fetch,
+      renderDigest,
+      getRaceBySlug: options.getRaceBySlug,
+      getTicketStateBySlug: options.getTicketStateBySlug,
+      getGrandstandsByCircuitSlug: options.getGrandstandsByCircuitSlug,
+      claimPresent: options.claimPresent,
+      extractFact: options.extractFact,
+      sentToday,
+      env,
+      writeResult
+    })
+    if (gateResult.failures.length > 0) {
+      await store.updateIssue(issueId, {
+        status: "held",
+        holdReason: gateResult.failures[0].holdReason
+      })
+      return {
+        issueId,
+        status: "held",
+        holdReason: gateResult.failures[0].holdReason,
+        gateReport: gateResult.results
+      }
+    }
+
     const transport = options.transport
     if (!transport) {
       warn("newsletter_transport_missing", { issueId })
       return { issueId, status: "waiting", resumeAfter: ctx.now }
     }
-    const sent = await dispatchSlice(ctx, items, mainCandidates, "main", {
-      renderDigest,
-      transport,
-      buildRecipientLinks:
-        options.buildRecipientLinks ?? defaultBuildRecipientLinks(),
-      insertSends
-    })
+
+    const sends = await store.listSendsForIssue(issueId)
+    const candidates = await store.listCandidateSubscribers("weekly")
+
+    if (issue.status === "canary_sending") {
+      const canarySize = computeCanarySliceSize(candidates.length, {
+        canaryPercent: settings.canaryPercent,
+        canaryMin: settings.canaryMin,
+        canaryMax: settings.canaryMax
+      })
+      const targetRecipients =
+        canarySize === null
+          ? candidates
+          : selectCanarySubscribers(candidates, canarySize)
+      const dispatched = await dispatchSlice(
+        ctx,
+        items,
+        targetRecipients,
+        "canary",
+        sends,
+        {
+          renderDigest,
+          transport,
+          buildRecipientLinks:
+            options.buildRecipientLinks ?? defaultBuildRecipientLinks(),
+          store
+        }
+      )
+      if (dispatched.remainingQueued > 0) {
+        return {
+          issueId,
+          status: "sending",
+          canaryRecipients: dispatched.sent,
+          skippedRecipients: dispatched.skipped,
+          remainingQueued: dispatched.remainingQueued,
+          gateReport: gateResult.results
+        }
+      }
+      const resumeAfter = new Date(
+        ctx.now.getTime() + settings.canaryWaitMinutes * 60 * 1000
+      )
+      await store.updateIssue(issueId, {
+        status: "canary_wait",
+        resumeAfter
+      })
+      return {
+        issueId,
+        status: "canary_wait",
+        canaryRecipients: dispatched.sent,
+        skippedRecipients: dispatched.skipped,
+        remainingQueued: 0,
+        resumeAfter,
+        gateReport: gateResult.results
+      }
+    }
+
+    const dispatched = await dispatchSlice(
+      ctx,
+      items,
+      candidates,
+      "main",
+      sends,
+      {
+        renderDigest,
+        transport,
+        buildRecipientLinks:
+          options.buildRecipientLinks ?? defaultBuildRecipientLinks(),
+        store
+      }
+    )
+
+    if (dispatched.remainingQueued > 0) {
+      return {
+        issueId,
+        status: "sending",
+        mainRecipients: dispatched.sent,
+        skippedRecipients: dispatched.skipped,
+        remainingQueued: dispatched.remainingQueued,
+        gateReport: gateResult.results
+      }
+    }
+
     await store.updateIssue(issueId, { status: "sent", sentAt: ctx.now })
     return {
       issueId,
       status: "sent",
-      mainRecipients: sent,
+      mainRecipients: dispatched.sent,
+      skippedRecipients: dispatched.skipped,
+      remainingQueued: 0,
       gateReport: gateResult.results
     }
   }
@@ -1102,12 +1536,16 @@ export async function runWeeklyIssue(
     items = verified
   }
 
+  const sentToday = await store.countSentSince(dayStart)
   const gateResult = await runAllGates(ctx, items, {
     fetch: options.fetch,
     renderDigest,
     getRaceBySlug: options.getRaceBySlug,
+    getTicketStateBySlug: options.getTicketStateBySlug,
+    getGrandstandsByCircuitSlug: options.getGrandstandsByCircuitSlug,
     claimPresent: options.claimPresent,
     extractFact: options.extractFact,
+    sentToday,
     env,
     writeResult
   })
@@ -1134,6 +1572,7 @@ export async function runWeeklyIssue(
     const distinctVariants = new Set<string>()
     for (const candidate of candidates) {
       const matched = selectSubscriberItemSlice(resolved, candidate.topicKeys)
+      if (matched.length === 0) continue
       distinctVariants.add(
         computeVariantHash({
           issueId,
@@ -1208,38 +1647,74 @@ export async function runWeeklyIssue(
   }
   const buildRecipientLinks =
     options.buildRecipientLinks ?? defaultBuildRecipientLinks()
+  const existingSends = await store.listSendsForIssue(issueId)
 
   if (canarySize === null) {
     // List under 100: skip the canary and send directly.
-    const sent = await dispatchSlice(ctx, items, candidates, "main", {
-      renderDigest,
-      transport,
-      buildRecipientLinks,
-      insertSends
-    })
+    const dispatched = await dispatchSlice(
+      ctx,
+      items,
+      candidates,
+      "main",
+      existingSends,
+      {
+        renderDigest,
+        transport,
+        buildRecipientLinks,
+        store
+      }
+    )
+    if (dispatched.remainingQueued > 0) {
+      await store.updateIssue(issueId, { status: "sending" })
+      return {
+        issueId,
+        status: "sending",
+        mainRecipients: dispatched.sent,
+        skippedRecipients: dispatched.skipped,
+        remainingQueued: dispatched.remainingQueued,
+        eligibleSubscribers: eligible,
+        gateReport: gateResult.results
+      }
+    }
     await store.updateIssue(issueId, { status: "sent", sentAt: ctx.now })
     return {
       issueId,
       status: "sent",
-      mainRecipients: sent,
+      mainRecipients: dispatched.sent,
+      skippedRecipients: dispatched.skipped,
+      remainingQueued: 0,
       eligibleSubscribers: eligible,
       gateReport: gateResult.results
     }
   }
 
   const canaryRecipients = selectCanarySubscribers(candidates, canarySize)
-  const sentCanary = await dispatchSlice(
+  const dispatchedCanary = await dispatchSlice(
     ctx,
     items,
     canaryRecipients,
     "canary",
+    existingSends,
     {
       renderDigest,
       transport,
       buildRecipientLinks,
-      insertSends
+      store
     }
   )
+
+  if (dispatchedCanary.remainingQueued > 0) {
+    await store.updateIssue(issueId, { status: "canary_sending" })
+    return {
+      issueId,
+      status: "sending",
+      eligibleSubscribers: eligible,
+      canaryRecipients: dispatchedCanary.sent,
+      skippedRecipients: dispatchedCanary.skipped,
+      remainingQueued: dispatchedCanary.remainingQueued,
+      gateReport: gateResult.results
+    }
+  }
 
   const resumeAfter = new Date(
     ctx.now.getTime() + settings.canaryWaitMinutes * 60 * 1000
@@ -1253,7 +1728,9 @@ export async function runWeeklyIssue(
     issueId,
     status: "canary_wait",
     eligibleSubscribers: eligible,
-    canaryRecipients: sentCanary,
+    canaryRecipients: dispatchedCanary.sent,
+    skippedRecipients: dispatchedCanary.skipped,
+    remainingQueued: 0,
     resumeAfter,
     gateReport: gateResult.results
   }

@@ -18,6 +18,7 @@
     { "path": "/api/cron/reconcile-flight-payments", "schedule": "0 5 * * *" },
     { "path": "/api/cron/newsletter-items", "schedule": "30 0 * * *" },
     { "path": "/api/cron/newsletter-maintenance", "schedule": "45 0 * * *" },
-    { "path": "/api/cron/newsletter-weekly", "schedule": "0 15 * * 4" }
+    { "path": "/api/cron/newsletter-weekly", "schedule": "0 15 * * 4" },
+    { "path": "/api/cron/newsletter-resume", "schedule": "15 17 * * *" }
   ]
 }

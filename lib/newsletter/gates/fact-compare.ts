@@ -7,7 +7,10 @@ comparison so a stored timestamptz can be compared to a "2027-12-09" claim.
 </ai_context>
 */
 
-/** Normalise a value for comparison: Date -> YYYY-MM-DD, strings trimmed. */
+const ISO_TIMESTAMP_RE =
+  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?(?:Z|[+-]\d{2}:\d{2})$/
+
+/** Normalise a value for comparison: Date or ISO timestamp -> YYYY-MM-DD, strings trimmed. */
 export function normalizeForCompare(value: unknown): unknown {
   if (value instanceof Date) {
     if (Number.isNaN(value.getTime())) return null
@@ -21,7 +24,16 @@ export function normalizeForCompare(value: unknown): unknown {
     }
     return out
   }
-  if (typeof value === "string") return value.trim()
+  if (typeof value === "string") {
+    const trimmed = value.trim()
+    if (ISO_TIMESTAMP_RE.test(trimmed)) {
+      const parsed = Date.parse(trimmed)
+      if (!Number.isNaN(parsed)) {
+        return new Date(parsed).toISOString().slice(0, 10)
+      }
+    }
+    return trimmed
+  }
   return value
 }
 

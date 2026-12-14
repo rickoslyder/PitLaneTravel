@@ -5,7 +5,7 @@ Newsletter item collector: pure diff logic. It compares the current site data
 last-seen facts already stored in nl_items and emits candidate rows.
 
 There is no dedicated snapshot column on nl_settings, so the last-seen fact is
-stored in nl_items itself and diffed against, as the plan allows. Each tracked fact has a stable fact_key ("status", "date", "ticket",
+stored in nl_items itself and diffed against, as the plan allows. Each tracked fact has a stable fact_key ("race_status", "date", "ticket_status",
 "grandstands"); the diff compares the stored fact_value with the current value.
 A fact whose value changed becomes a candidate; a fact seen for the first time
 is recorded as a baseline (a row with a null headline) so a later change can be
@@ -33,7 +33,7 @@ import { formatIsoCalendarDay, formatRaceDateRange } from "@/lib/race-datetime"
 export type Confidence = "high" | "medium" | "low"
 
 /** The tracked dimensions, matching the plan's fact_key/fact_value pairs. */
-export type FactKey = "status" | "date" | "ticket" | "grandstands"
+export type FactKey = "race_status" | "date" | "ticket_status" | "grandstands"
 
 export interface ObservedFact {
   factKey: FactKey
@@ -105,6 +105,7 @@ export interface GrandstandSnapshot {
 export interface CircuitGrandstandsSnapshot {
   circuitName: string
   grandstands: GrandstandSnapshot[]
+  seriesSlug?: string | null
 }
 
 /**
@@ -146,7 +147,7 @@ export interface ResolvedTicketState {
 
 export type TicketStateResolver = (slug: string) => ResolvedTicketState
 
-function resolveTicketState(slug: string): ResolvedTicketState {
+export function resolveTicketState(slug: string): ResolvedTicketState {
   const entry = officialTicketStatusEntry(slug)
   if (entry) {
     return {
@@ -166,10 +167,20 @@ function resolveTicketState(slug: string): ResolvedTicketState {
   return { status: null, onSaleSourceUrl: null, onSaleDate: null }
 }
 
+function toCalendarDay(value: string | null | undefined): string | null {
+  if (!value) return null
+  const trimmed = value.trim()
+  if (!trimmed) return null
+  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return trimmed
+  const parsed = Date.parse(trimmed)
+  if (!Number.isNaN(parsed)) return new Date(parsed).toISOString().slice(0, 10)
+  return trimmed.slice(0, 10)
+}
+
 /**
  * Build the tracked facts for the current data. Races without a slug cannot be
- * tagged or linked, so they are skipped. `status`, `date` and `ticket` facts are
- * per-race; `grandstands` facts are per-circuit.
+ * tagged or linked, so they are skipped. `race_status`, `date` and `ticket_status`
+ * facts are per-race; `grandstands` facts are per-circuit.
  */
 export function buildObservedFacts(
   races: RaceSnapshot[],
@@ -184,20 +195,17 @@ export function buildObservedFacts(
     const circuitKey = race.circuitName ? slugify(race.circuitName) : null
     const pagePath = `/races/${race.slug}`
     const status = race.status
-    const isCancelled = status === "cancelled"
     const isActive = ACTIVE_STATUSES.has(status)
 
-    // status: tracked for every non-completed race so a move into "cancelled"
-    // is seen as a value change (and a cancellation is reportable).
     if (status !== "completed") {
       facts.push({
-        factKey: "status",
+        factKey: "race_status",
         raceKey,
         circuitKey,
         seriesKey: race.seriesSlug,
         pagePath,
         factValue: {
-          status,
+          race_status: status,
           cancellation_reason: race.cancellationReason ?? null
         },
         officialSourceUrl: null,
@@ -223,9 +231,9 @@ export function buildObservedFacts(
         seriesKey: race.seriesSlug,
         pagePath,
         factValue: {
-          date: race.date,
-          weekend_start: race.weekendStart ?? null,
-          weekend_end: race.weekendEnd ?? null
+          date: toCalendarDay(race.date),
+          weekend_start: toCalendarDay(race.weekendStart),
+          weekend_end: toCalendarDay(race.weekendEnd)
         },
         officialSourceUrl: null,
         secondarySourceUrl: null,
@@ -240,12 +248,12 @@ export function buildObservedFacts(
       const ticket = resolveTicket(race.slug)
       if (ticket.status) {
         facts.push({
-          factKey: "ticket",
+          factKey: "ticket_status",
           raceKey,
           circuitKey,
           seriesKey: race.seriesSlug,
           pagePath,
-          factValue: { status: ticket.status },
+          factValue: { ticket_status: ticket.status },
           officialSourceUrl: ticket.onSaleSourceUrl,
           secondarySourceUrl: null,
           raceName: race.name,
@@ -268,7 +276,7 @@ export function buildObservedFacts(
       factKey: "grandstands",
       raceKey: null,
       circuitKey,
-      seriesKey: null,
+      seriesKey: circuit.seriesSlug ?? null,
       pagePath: `/circuits/${circuitKey}/grandstands`,
       factValue: { grandstands },
       officialSourceUrl: null,
@@ -297,8 +305,8 @@ interface ChangeDescription {
 function describeChange(fact: ObservedFact): ChangeDescription | null {
   const name = fact.raceName ?? fact.circuitName ?? ""
   switch (fact.factKey) {
-    case "status": {
-      if (fact.factValue.status !== "cancelled") return null
+    case "race_status": {
+      if (fact.factValue.race_status !== "cancelled") return null
       const reason = fact.factValue.cancellation_reason
       return {
         changeType: "cancelled",
@@ -315,8 +323,8 @@ function describeChange(fact: ObservedFact): ChangeDescription | null {
         headline: `${name} date moved`,
         body: `${name} has moved to ${fact.displayDate ?? ""}.`
       }
-    case "ticket": {
-      const status = fact.factValue.status
+    case "ticket_status": {
+      const status = fact.factValue.ticket_status
       if (status === "sold_out") {
         return {
           changeType: "sale-ending",
@@ -375,15 +383,40 @@ function toCandidate(
  */
 export function baselineChangeType(fact: ObservedFact): ChangeTypeSlug {
   switch (fact.factKey) {
-    case "status":
+    case "race_status":
       return "cancelled"
     case "date":
       return "date-moved"
-    case "ticket":
-      return fact.factValue.status === "sold_out" ? "sale-ending" : "on-sale"
+    case "ticket_status":
+      return fact.factValue.ticket_status === "sold_out"
+        ? "sale-ending"
+        : "on-sale"
     case "grandstands":
       return "grandstands"
   }
+}
+
+export interface CollectNewsletterItemsInput {
+  races: RaceSnapshot[]
+  circuits: CircuitGrandstandsSnapshot[]
+  prior: PriorFact[]
+  resolveTicket?: TicketStateResolver
+}
+
+export interface CollectNewsletterItemsResult extends DiffResult {
+  observed: ObservedFact[]
+}
+
+export function collectNewsletterItems(
+  input: CollectNewsletterItemsInput
+): CollectNewsletterItemsResult {
+  const observed = buildObservedFacts(
+    input.races,
+    input.circuits,
+    input.resolveTicket
+  )
+  const diff = diffFacts(observed, input.prior)
+  return { observed, ...diff }
 }
 
 function factIdentity(fact: {

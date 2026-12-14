@@ -3,15 +3,13 @@ import os from "node:os"
 import path from "node:path"
 import { afterEach, describe, expect, it } from "vitest"
 import { renderWeeklyDigest } from "@/components/emails/newsletter-weekly-digest"
-import type {
-  SelectNlItem,
-  SelectNlSubscriber
-} from "@/db/schema/newsletter-schema"
+import type { SelectNlSubscriber } from "@/db/schema/newsletter-schema"
 import { scanNewsletter } from "@/lib/newsletter/leak-scan"
 import {
   createFakeTransport,
   createInMemoryRunWeeklyIssueStore,
   defaultBuildRecipientLinks,
+  resumeDueCanaryIssues,
   runWeeklyIssue
 } from "@/lib/newsletter/run-weekly-issue"
 import { leaksInText } from "@/lib/public-content-hygiene"
@@ -21,11 +19,12 @@ import {
   buildDryRunSettings,
   buildDryRunSubscribers,
   buildDryRunWeeks,
-  createDryRunFixtureServices,
+  collectAndVerifyWeekItems,
+  createDryRunWeekServices,
   parseDryRunCliArgs,
   runDryRunHarness,
   type DryRunHarnessSummary,
-  type DryRunItemFixture
+  type DryRunWeekSnapshotFixture
 } from "./newsletter-dry-run"
 
 const FAKE_REAL_POSTAL_ADDRESS =
@@ -47,11 +46,12 @@ afterEach(() => {
 })
 
 describe("newsletter dry-run harness", () => {
-  it("runs three consecutive Thursday dry runs into a temp directory and passes every check", async () => {
+  it("runs three consecutive Thursday dry runs from real collector output and passes every check", async () => {
     const outDir = makeTempDir("pitlane-nl-dry-run-")
     const summary = await runDryRunHarness({ outDir, env: {} })
 
     expect(summary.overallPassed).toBe(true)
+    expect(summary.allIssueItemsFromCollector).toBe(true)
     expect(summary.totalRuns).toBe(3)
     expect(summary.finalDryRunsRemaining).toBe(0)
     expect(summary.totalTransportCalls).toBe(0)
@@ -68,21 +68,33 @@ describe("newsletter dry-run harness", () => {
       [1, 0]
     ])
 
+    const heldConfidences = new Set<string>()
+
     for (const run of summary.runs) {
       expect(run.status).toBe("dry_run")
       expect(run.transportCalls).toBe(0)
-      expect(run.itemCount).toBeGreaterThanOrEqual(6)
-      expect(run.itemCount).toBeLessThanOrEqual(10)
+      expect(run.allIssueItemsFromCollector).toBe(true)
+      expect(run.itemsCollected).toBe(run.itemsInIssue + run.itemsHeld.length)
+      expect(run.itemsHeld.length).toBeGreaterThanOrEqual(1)
+      expect(run.itemsInIssue).toBeGreaterThanOrEqual(6)
+      expect(run.itemsInIssue).toBeLessThanOrEqual(10)
+      expect(run.itemCount).toBe(run.itemsInIssue)
       expect(run.allPassed).toBe(true)
       expect(run.unexpectedGateFailures).toEqual([])
       expect(
         run.expectedDryRunGateFailures.map(record => record.gate).sort()
       ).toEqual(["g6_footer", "g8_kill_switch"])
 
+      for (const held of run.itemsHeld) {
+        heldConfidences.add(held.confidence)
+        expect(held.reason.length).toBeGreaterThan(0)
+      }
+
       for (const [name, check] of Object.entries(run.checks)) {
-        expect(check.passed, `run-${run.runNumber} ${name}: ${check.detail}`).toBe(
-          true
-        )
+        expect(
+          check.passed,
+          `run-${run.runNumber} ${name}: ${check.detail}`
+        ).toBe(true)
       }
 
       for (const fileName of [
@@ -109,6 +121,9 @@ describe("newsletter dry-run harness", () => {
       expect(leakJson.findings).toEqual([])
     }
 
+    expect(heldConfidences.has("medium")).toBe(true)
+    expect(heldConfidences.has("low")).toBe(true)
+
     const summaryJsonPath = path.join(outDir, "summary.json")
     const summaryMdPath = path.join(outDir, "summary.md")
     expect(existsSync(summaryJsonPath)).toBe(true)
@@ -118,11 +133,16 @@ describe("newsletter dry-run harness", () => {
       readFileSync(summaryJsonPath, "utf8")
     ) as DryRunHarnessSummary
     expect(parsedSummary.overallPassed).toBe(true)
+    expect(parsedSummary.allIssueItemsFromCollector).toBe(true)
 
     const summaryMd = readFileSync(summaryMdPath, "utf8")
     expect(summaryMd).toContain("weekly-2026-12-17")
     expect(summaryMd).toContain("weekly-2026-12-24")
     expect(summaryMd).toContain("weekly-2026-12-31")
+    expect(summaryMd).toContain("**Items collected:**")
+    expect(summaryMd).toContain("**Items held:**")
+    expect(summaryMd).toContain("**Items in the issue:**")
+    expect(summaryMd).toContain("Every issue item came from collector output.")
     expect(summaryMd).not.toContain("| FAIL |")
     expect(leaksInText("summary.md", summaryMd)).toEqual([])
   })
@@ -237,65 +257,60 @@ describe("4th weekly run canary path after three dry runs (in-memory only)", () 
     return [...active, ...excluded]
   }
 
-  function buildWeek4Item(sendDate: Date): DryRunItemFixture {
-    const checkedAt = new Date(sendDate.getTime() - 4 * 3_600_000)
-    const item: SelectNlItem = {
-      id: "wk4-f1-australia-onsale",
-      changeType: "on-sale",
-      seriesKey: "f1",
-      circuitKey: "albert-park-circuit",
-      raceKey: "race:australian-grand-prix-2027-f1-2027",
-      headline: "Australian Grand Prix 2027 Brabham Stand seats on sale",
-      body: "Albert Park released additional Brabham Stand four-day tickets ahead of March 14, 2027.",
-      factKey: "ticket_state",
-      factValue: { ticket_state: "on_sale" },
-      pagePath: "/races/australian-grand-prix-2027-f1-2027",
-      officialSourceUrl:
-        "https://official.example.test/albert-park/2027-tickets",
-      secondarySourceUrl: null,
-      sourceCheckedAt: checkedAt,
-      confidence: "high",
-      status: "verified",
-      holdReason: null,
-      createdAt: checkedAt,
-      updatedAt: checkedAt
+  function buildWeek4Fixture(sendDate: Date): DryRunWeekSnapshotFixture {
+    const slug = "australian-grand-prix-2027-f1-2027"
+    const race = {
+      slug,
+      name: "Australian Grand Prix 2027",
+      status: "upcoming",
+      date: "2027-03-14T04:00:00.000Z",
+      weekendStart: "2027-03-11T22:00:00.000Z",
+      weekendEnd: "2027-03-14T08:00:00.000Z",
+      cancellationReason: null,
+      seriesSlug: "f1",
+      circuitName: "Albert Park Circuit",
+      timezoneId: null
     }
     return {
-      item,
-      sourceText: "Australian Grand Prix 2027 Brabham Stand is on_sale.",
-      livePageJsonLd: {
-        "@context": "https://schema.org",
-        "@type": "SportsEvent",
-        name: "Australian Grand Prix 2027",
-        startDate: "2027-03-14T04:00:00.000Z",
-        eventStatus: "https://schema.org/EventScheduled",
-        ticket_state: "on_sale"
+      runNumber: 4,
+      dateIso: "2026-12-31",
+      sendDate,
+      before: {
+        races: [race],
+        circuits: [],
+        tickets: {
+          [slug]: {
+            status: "coming_soon",
+            onSaleSourceUrl: null,
+            onSaleDate: null
+          }
+        }
       },
-      race: {
-        slug: "australian-grand-prix-2027-f1-2027",
-        status: "upcoming",
-        date: new Date("2027-03-14T04:00:00.000Z"),
-        weekendStart: new Date("2027-03-11T22:00:00.000Z"),
-        weekendEnd: new Date("2027-03-14T08:00:00.000Z"),
-        round: 1,
-        cancellationReason: null
+      after: {
+        races: [race],
+        circuits: [],
+        tickets: {
+          [slug]: {
+            status: "on_sale",
+            onSaleSourceUrl:
+              "https://official.example.test/albert-park/2027-tickets",
+            onSaleDate: "2027-01-06"
+          }
+        }
+      },
+      sourceEnrichments: {
+        [`race:${slug}:ticket_status`]: {
+          sourceText: "Australian Grand Prix 2027 Brabham Stand is on_sale.",
+          hoursBefore: 4
+        }
       }
     }
   }
 
-  it("completes three dry runs with zero transport calls, then runs the 4th issue through the canary against the fake transport only", async () => {
+  it("completes three collector-backed dry runs with zero transport calls, then runs and resumes the 4th issue through the canary against the fake transport only", async () => {
     const weeks = buildDryRunWeeks()
     const week4Date = new Date("2027-01-07T15:00:00.000Z")
-    const week4Item = buildWeek4Item(week4Date)
-    const services = createDryRunFixtureServices([
-      ...weeks,
-      {
-        runNumber: 4,
-        dateIso: "2026-12-31",
-        sendDate: week4Date,
-        items: [week4Item]
-      }
-    ])
+    const week4 = buildWeek4Fixture(week4Date)
 
     const { store, state } = createInMemoryRunWeeklyIssueStore({
       settings: buildDryRunSettings(),
@@ -313,8 +328,10 @@ describe("4th weekly run canary path after three dry runs (in-memory only)", () 
       for (const existing of state.items.values()) {
         if (existing.status === "verified") existing.status = "published"
       }
-      for (const entry of week.items) {
-        state.items.set(entry.item.id, { ...entry.item })
+      const services = createDryRunWeekServices(week)
+      const { allItems } = await collectAndVerifyWeekItems(week, services)
+      for (const item of allItems) {
+        state.items.set(item.id, { ...item })
       }
       const dryRunResult = await runWeeklyIssue({
         store,
@@ -326,7 +343,9 @@ describe("4th weekly run canary path after three dry runs (in-memory only)", () 
         baseUrl: SITE_ORIGIN,
         renderDigest: renderWeeklyDigest,
         transport: throwingTransport,
-        getRaceBySlug: services.getRaceBySlug
+        getRaceBySlug: services.getRaceBySlug,
+        getTicketStateBySlug: services.getTicketStateBySlug,
+        getGrandstandsByCircuitSlug: services.getGrandstandsByCircuitSlug
       })
       expect(dryRunResult.status).toBe("dry_run")
     }
@@ -337,7 +356,12 @@ describe("4th weekly run canary path after three dry runs (in-memory only)", () 
     for (const existing of state.items.values()) {
       if (existing.status === "verified") existing.status = "published"
     }
-    state.items.set(week4Item.item.id, { ...week4Item.item })
+    const week4Services = createDryRunWeekServices(week4)
+    const week4Collected = await collectAndVerifyWeekItems(week4, week4Services)
+    expect(week4Collected.verifiedItems).toHaveLength(1)
+    for (const item of week4Collected.allItems) {
+      state.items.set(item.id, { ...item })
+    }
 
     state.settings!.sendingEnabled = true
     state.settings!.postalAddress = FAKE_REAL_POSTAL_ADDRESS
@@ -347,7 +371,7 @@ describe("4th weekly run canary path after three dry runs (in-memory only)", () 
 
     const canaryRun = await runWeeklyIssue({
       store,
-      fetch: services.fetch,
+      fetch: week4Services.fetch,
       now: () => clock,
       sendDate: week4Date,
       env: { NEWSLETTER_SENDING_ENABLED: "true" },
@@ -356,7 +380,9 @@ describe("4th weekly run canary path after three dry runs (in-memory only)", () 
       renderDigest: renderWeeklyDigest,
       transport: fakeTransport.transport,
       buildRecipientLinks: defaultBuildRecipientLinks(),
-      getRaceBySlug: services.getRaceBySlug
+      getRaceBySlug: week4Services.getRaceBySlug,
+      getTicketStateBySlug: week4Services.getTicketStateBySlug,
+      getGrandstandsByCircuitSlug: week4Services.getGrandstandsByCircuitSlug
     })
 
     expect(canaryRun.status).toBe("canary_wait")
@@ -389,41 +415,42 @@ describe("4th weekly run canary path after three dry runs (in-memory only)", () 
     ).toEqual([])
 
     clock = new Date(week4Date.getTime() + 30 * 60_000)
-    const tooEarly = await runWeeklyIssue({
+    const tooEarly = await resumeDueCanaryIssues({
       store,
-      fetch: services.fetch,
+      fetch: week4Services.fetch,
       now: () => clock,
-      sendDate: week4Date,
       env: { NEWSLETTER_SENDING_ENABLED: "true" },
       origin: SITE_ORIGIN,
       baseUrl: SITE_ORIGIN,
       renderDigest: renderWeeklyDigest,
       transport: fakeTransport.transport,
       buildRecipientLinks: defaultBuildRecipientLinks(),
-      getRaceBySlug: services.getRaceBySlug,
-      issueId: canaryRun.issueId!
+      getRaceBySlug: week4Services.getRaceBySlug,
+      getTicketStateBySlug: week4Services.getTicketStateBySlug,
+      getGrandstandsByCircuitSlug: week4Services.getGrandstandsByCircuitSlug
     })
-    expect(tooEarly.status).toBe("waiting")
+    expect(tooEarly.resumed).toEqual([])
     expect(fakeTransport.calls).toHaveLength(1)
 
     clock = new Date(week4Date.getTime() + 61 * 60_000)
-    const mainRun = await runWeeklyIssue({
+    const resumed = await resumeDueCanaryIssues({
       store,
-      fetch: services.fetch,
+      fetch: week4Services.fetch,
       now: () => clock,
-      sendDate: week4Date,
       env: { NEWSLETTER_SENDING_ENABLED: "true" },
       origin: SITE_ORIGIN,
       baseUrl: SITE_ORIGIN,
       renderDigest: renderWeeklyDigest,
       transport: fakeTransport.transport,
       buildRecipientLinks: defaultBuildRecipientLinks(),
-      getRaceBySlug: services.getRaceBySlug,
-      issueId: canaryRun.issueId!
+      getRaceBySlug: week4Services.getRaceBySlug,
+      getTicketStateBySlug: week4Services.getTicketStateBySlug,
+      getGrandstandsByCircuitSlug: week4Services.getGrandstandsByCircuitSlug
     })
 
-    expect(mainRun.status).toBe("sent")
-    expect(mainRun.mainRecipients).toBe(100)
+    expect(resumed.resumed).toHaveLength(1)
+    expect(resumed.resumed[0].status).toBe("sent")
+    expect(resumed.resumed[0].mainRecipients).toBe(100)
     expect(fakeTransport.calls).toHaveLength(2)
     expect(state.sends.filter(s => s.slice === "canary")).toHaveLength(20)
     expect(state.sends.filter(s => s.slice === "main")).toHaveLength(100)
