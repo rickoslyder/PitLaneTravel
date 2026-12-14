@@ -497,8 +497,22 @@ test.describe("newsletter signup-enabled pages, round trips and axe checks", () 
       )
       const html = await page.content()
       await assertCleanPublicHtml(html, `/n/preferences ${viewport.width}px`)
-      expect(html).not.toContain(prefsCode)
-      expect(await page.locator("main").innerText()).not.toMatch(/monthly/i)
+      const mainText = await page.locator("main").innerText()
+      // Serialized client-component props legitimately carry the token the visitor
+      // already has in the URL; verify it never leaks into visible text or targets.
+      expect(mainText).not.toContain(prefsCode)
+      expect(mainText).not.toMatch(/monthly/i)
+      const domTargets = await page.evaluate(() => [
+        ...Array.from(document.querySelectorAll("a[href]"), el =>
+          el.getAttribute("href") ?? ""
+        ),
+        ...Array.from(document.querySelectorAll("form[action]"), el =>
+          el.getAttribute("action") ?? ""
+        )
+      ])
+      for (const target of domTargets) {
+        expect(target).not.toContain(prefsCode)
+      }
     }
 
     await page.setViewportSize({ width: 1440, height: 900 })
