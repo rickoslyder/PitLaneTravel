@@ -7,7 +7,7 @@ export const azerbaijanGp2027Faq = {
       "name": "How much are Azerbaijan Grand Prix 2027 tickets?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "With a 15% discount advertised until November 30, 2026, adult grandstand tickets cost from $420 (Filarmoniya) to $1,150 (Absheron C), including 18% VAT (checked Nov 28, 2026)."
+        "text": "With a 15% discount advertised until December 15, 2026 (checked Dec 14, 2026), adult grandstand tickets cost from $420 (Filarmoniya) to $1,150 (Absheron C), including 18% VAT (checked Nov 28, 2026)."
       }
     },
     {
