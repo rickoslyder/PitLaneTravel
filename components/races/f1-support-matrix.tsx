@@ -5,6 +5,7 @@ import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
 import {
   F1_CALENDAR_SOURCES,
   F1_SUPPORT_SEASONS,
+  f1SessionDaysLine,
   f1SupportMatrixPath,
   listF1SupportWeekends,
   seasonSeriesCount,
@@ -14,11 +15,11 @@ import {
   SUPPORT_SERIES_MORE_SOURCES,
   SUPPORT_SERIES_SEASON_NOTES,
   SUPPORT_SERIES_SOURCES,
+  supportSourceName,
   supportWeekendDates,
   type F1SupportSeason,
   type F1SupportWeekend,
-  type SupportFlag,
-  type SupportSeriesInfo
+  type SupportFlag
 } from "@/data/f1-support-series"
 import { cn } from "@/lib/utils"
 
@@ -65,15 +66,20 @@ function WeekendRow({
   past: boolean
 }) {
   const cancelled = weekend.status === "cancelled"
+  const daysLine = past ? null : f1SessionDaysLine(weekend)
   return (
-    <tr className="border-border border-t align-top">
-      <td className="text-muted-foreground p-3 text-sm tabular-nums">
+    <tr className="align-top">
+      <td className="border-border text-muted-foreground border-t p-3 text-sm tabular-nums">
         {weekend.round ?? "–"}
       </td>
-      <th scope="row" className="p-3 text-left font-normal">
+      <th
+        scope="row"
+        data-sticky-column=""
+        className="bg-card border-border sticky left-0 z-10 border-r border-t p-3 text-left font-normal"
+      >
         <Link
           href={`/races/${weekend.slug}`}
-          className="font-medium underline underline-offset-4"
+          className="inline-flex min-h-11 items-center font-medium underline underline-offset-4"
         >
           {weekend.name}
         </Link>
@@ -84,6 +90,14 @@ function WeekendRow({
           {supportWeekendDates(weekend)}
           {cancelled ? " (planned)" : ""}
         </span>
+        {daysLine ? (
+          <span
+            data-session-days=""
+            className="text-muted-foreground block text-sm"
+          >
+            {daysLine}
+          </span>
+        ) : null}
         {weekend.note && !cancelled ? (
           <span className="text-muted-foreground mt-1 block max-w-xs text-xs">
             {weekend.note}
@@ -92,7 +106,7 @@ function WeekendRow({
       </th>
       {weekend.series ? (
         SUPPORT_SERIES.map(info => (
-          <td key={info.key} className="p-3 text-sm">
+          <td key={info.key} className="border-border border-t p-3 text-sm">
             <Cell
               flag={weekend.series[info.key]}
               past={past}
@@ -107,7 +121,7 @@ function WeekendRow({
       ) : (
         <td
           colSpan={SUPPORT_SERIES.length}
-          className="text-muted-foreground p-3 text-sm"
+          className="border-border text-muted-foreground border-t p-3 text-sm"
         >
           Race cancelled. This race did not take place.
         </td>
@@ -119,15 +133,22 @@ function WeekendRow({
 function CountsRow({ season }: { season: F1SupportSeason }) {
   const races = seasonSupercupRaces(season)
   return (
-    <tr className="border-border bg-muted/40 border-t-2 font-medium">
-      <td className="p-3" />
-      <th scope="row" className="p-3 text-left text-sm">
+    <tr className="font-medium">
+      <th
+        scope="row"
+        colSpan={2}
+        data-sticky-column=""
+        className="bg-muted border-border sticky left-0 z-10 border-r border-t-2 p-3 text-left text-sm"
+      >
         Weekends in {season}
       </th>
       {SUPPORT_SERIES.map(info => {
         const weekends = seasonSeriesCount(season, info.key)
         return (
-          <td key={info.key} className="p-3 text-sm tabular-nums">
+          <td
+            key={info.key}
+            className="bg-muted border-border border-t-2 p-3 text-sm tabular-nums"
+          >
             {weekends}
             {info.key === "supercup" && races !== weekends
               ? ` (${races} races)`
@@ -143,14 +164,14 @@ function SourcesList({ season }: { season: F1SupportSeason }) {
   const sources = SUPPORT_SERIES_SOURCES[season]
   const more = SUPPORT_SERIES_MORE_SOURCES[season]
   const entries: Array<{ label: string; url: string }> = [
-    ...SUPPORT_SERIES.flatMap((info: SupportSeriesInfo) => [
-      { label: `${info.label}: ${info.publisher}`, url: sources[info.key] },
+    ...SUPPORT_SERIES.flatMap(info => [
+      { label: info.label, url: sources[info.key] },
       ...(more[info.key] ?? []).map(extra => ({
-        label: `${info.label}: ${extra.label}`,
+        label: info.label,
         url: extra.url
       }))
     ]),
-    { label: "F1 calendar: Formula 1", url: F1_CALENDAR_SOURCES[season] }
+    { label: "F1 calendar", url: F1_CALENDAR_SOURCES[season] }
   ]
   const seen = new Set<string>()
   return (
@@ -159,15 +180,15 @@ function SourcesList({ season }: { season: F1SupportSeason }) {
         const repeated = seen.has(entry.url)
         seen.add(entry.url)
         return (
-          <li key={entry.label}>
+          <li key={`${entry.label}-${entry.url}`}>
             <span className="font-medium">{entry.label}.</span>{" "}
             <a
               href={entry.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="break-words underline underline-offset-4"
+              className="underline underline-offset-4"
             >
-              {entry.url}
+              {supportSourceName(entry.url)}
             </a>
             {repeated ? (
               <span className="text-muted-foreground">
@@ -229,11 +250,24 @@ export function F1SupportMatrix({ season }: { season: F1SupportSeason }) {
         <p className="text-muted-foreground max-w-reading text-sm">
           {past
             ? "Yes means the series raced at that circuit that weekend, on its official calendar. "
-            : "Yes means the series has a round at that circuit that weekend, on its official calendar. Which day each series runs is not listed yet. "}
+            : "Yes means the series has a round at that circuit that weekend, on its official calendar. "}
           {sprintWeekends > 0
             ? `${sprintWeekends} of the ${held.length} weekends ${past ? "had" : "have"} a Sprint. `
             : null}
-          Checked {SUPPORT_SERIES_CHECKED_LABEL}.
+          {past ? (
+            `Checked ${SUPPORT_SERIES_CHECKED_LABEL}.`
+          ) : (
+            <>
+              Formula 1 lists the Sprint and Grand Prix days, shown under each
+              race. Formula 2, Formula 3, F1 Academy and the Porsche Supercup
+              list the weekend and not the day on their official calendars, as
+              of {SUPPORT_SERIES_CHECKED_LABEL}. See{" "}
+              <a href="#sources" className="underline underline-offset-4">
+                the official pages
+              </a>
+              .
+            </>
+          )}
         </p>
         {SUPPORT_SERIES_SEASON_NOTES[season].map(note => (
           <p key={note.text} className="max-w-reading text-sm font-medium">
@@ -243,22 +277,34 @@ export function F1SupportMatrix({ season }: { season: F1SupportSeason }) {
 
         <GuideTableScroll
           label={`${season} F1 weekends and the racing on each`}
+          wrapClassName="max-h-[75vh] overflow-y-auto"
         >
-          <table className="w-full min-w-[56rem] border-collapse text-left">
+          <table className="w-full min-w-[56rem] border-separate border-spacing-0 text-left">
             <caption className="sr-only">
               {season} F1 weekends, with a Yes or No for the Sprint, Formula 2,
               Formula 3, F1 Academy and Porsche Supercup
             </caption>
-            <thead className="bg-muted/40 text-sm">
+            <thead className="text-sm">
               <tr>
-                <th scope="col" className="p-3 font-medium">
+                <th
+                  scope="col"
+                  className="bg-muted sticky top-0 z-20 p-3 font-medium"
+                >
                   Round
                 </th>
-                <th scope="col" className="p-3 font-medium">
+                <th
+                  scope="col"
+                  data-sticky-column=""
+                  className="bg-muted border-border sticky left-0 top-0 z-30 border-r p-3 font-medium"
+                >
                   Race
                 </th>
                 {SUPPORT_SERIES.map(info => (
-                  <th key={info.key} scope="col" className="p-3 font-medium">
+                  <th
+                    key={info.key}
+                    scope="col"
+                    className="bg-muted sticky top-0 z-20 p-3 font-medium"
+                  >
                     {info.label}
                   </th>
                 ))}

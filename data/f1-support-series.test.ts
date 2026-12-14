@@ -5,6 +5,9 @@ import { RACE_TICKET_STATUS } from "@/data/race-ticket-status"
 import { buildRaceSlug } from "@/lib/series"
 import {
   F1_SUPPORT_WEEKENDS,
+  f1SessionDays,
+  f1SessionDaysLine,
+  formatSupportDay,
   getF1SupportWeekend,
   listF1SupportWeekends,
   seasonSeriesCount,
@@ -15,6 +18,7 @@ import {
   SUPPORT_SERIES_SOURCES,
   SUPPORT_SERIES_KEYS,
   supportSeriesCount,
+  supportSourceName,
   supportWeekendDates,
   type F1SupportSeason,
   type SupportSeriesKey
@@ -285,6 +289,69 @@ describe("F1 support series data", () => {
   it("keeps internal wording out of the notes", () => {
     for (const row of F1_SUPPORT_WEEKENDS) {
       expect(row.note ?? "").not.toMatch(/\b(TBC|placeholder|coming soon)\b/i)
+    }
+  })
+
+  it("gives each 2027 Sprint weekend its Sprint and Grand Prix days", () => {
+    const days = (slug: string) => {
+      const row = getF1SupportWeekend(slug)
+      return row ? f1SessionDaysLine(row) : null
+    }
+    expect(days("british-grand-prix-2027-f1-2027")).toBe(
+      "Sprint: Saturday, July 3. Grand Prix: Sunday, July 4."
+    )
+    expect(days("bahrain-grand-prix-2027-f1-2027")).toBe(
+      "Sprint: Saturday, March 13. Grand Prix: Sunday, March 14."
+    )
+    expect(days("abu-dhabi-grand-prix-2027-f1-2027")).toBe(
+      "Sprint: Saturday, December 11. Grand Prix: Sunday, December 12."
+    )
+    expect(days("miami-grand-prix-2027-f1-2027")).toBe(
+      "Grand Prix: Sunday, May 2."
+    )
+  })
+
+  it("lists a Sprint day for exactly the weekends that have a Sprint", () => {
+    const sprintDays = listF1SupportWeekends(2027)
+      .map(row => f1SessionDays(row))
+      .filter(days => days?.sprint)
+    expect(sprintDays).toHaveLength(seasonSeriesCount(2027, "sprint"))
+  })
+
+  it("links each 2027 weekend to its Formula 1 race page and leaves Las Vegas without a day", () => {
+    for (const row of listF1SupportWeekends(2027)) {
+      const days = f1SessionDays(row)
+      expect(days?.page, row.slug).toMatch(
+        /^https:\/\/www\.formula1\.com\/en\/racing\/2027\/[a-z-]+$/
+      )
+    }
+    const vegas = getF1SupportWeekend("las-vegas-grand-prix-2027-f1-2027")
+    expect(vegas && f1SessionDays(vegas)?.race).toBeNull()
+    expect(vegas && f1SessionDaysLine(vegas)).toBeNull()
+  })
+
+  it("has no session days for 2026 or for a cancelled round", () => {
+    for (const row of listF1SupportWeekends(2026)) {
+      expect(f1SessionDays(row), row.slug).toBeNull()
+    }
+  })
+
+  it("writes a weekday and a month-first date", () => {
+    expect(formatSupportDay("2027-07-03")).toBe("Saturday, July 3")
+  })
+
+  it("names every official page by its publisher, not its address", () => {
+    const urls = new Set<string>()
+    for (const season of [2026, 2027] as const) {
+      for (const url of Object.values(SUPPORT_SERIES_SOURCES[season])) {
+        urls.add(url)
+      }
+    }
+    for (const url of urls) {
+      expect(supportSourceName(url), url).not.toMatch(/^https?:|\//)
+      expect(supportSourceName(url), url).toMatch(
+        /Formula|FIA|F1 Academy|Porsche/
+      )
     }
   })
 })
