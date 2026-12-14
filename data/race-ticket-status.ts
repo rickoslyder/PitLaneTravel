@@ -456,7 +456,7 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "sanya-e-prix-2027-formula-e-2027": {
     status: "register_interest",
-    checkedOn: CHECKED_ON,
+    checkedOn: "2026-12-14",
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
@@ -478,49 +478,49 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "berlin-e-prix-2027-race-1-formula-e-2027": {
     status: "register_interest",
-    checkedOn: CHECKED_ON,
+    checkedOn: "2026-12-14",
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "berlin-e-prix-2027-race-2-formula-e-2027": {
     status: "register_interest",
-    checkedOn: CHECKED_ON,
+    checkedOn: "2026-12-14",
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "zandvoort-e-prix-2027-race-1-formula-e-2027": {
     status: "register_interest",
-    checkedOn: CHECKED_ON,
+    checkedOn: "2026-12-14",
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "zandvoort-e-prix-2027-race-2-formula-e-2027": {
     status: "register_interest",
-    checkedOn: CHECKED_ON,
+    checkedOn: "2026-12-14",
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "shanghai-e-prix-2027-race-1-formula-e-2027": {
     status: "register_interest",
-    checkedOn: CHECKED_ON,
+    checkedOn: "2026-12-14",
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "shanghai-e-prix-2027-race-2-formula-e-2027": {
     status: "register_interest",
-    checkedOn: CHECKED_ON,
+    checkedOn: "2026-12-14",
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "tokyo-e-prix-2027-race-1-formula-e-2027": {
     status: "register_interest",
-    checkedOn: CHECKED_ON,
+    checkedOn: "2026-12-14",
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "tokyo-e-prix-2027-race-2-formula-e-2027": {
     status: "register_interest",
-    checkedOn: CHECKED_ON,
+    checkedOn: "2026-12-14",
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
