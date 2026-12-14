@@ -13,7 +13,7 @@ link generation and are never stored or logged.
 import "server-only"
 
 import crypto from "node:crypto"
-import { and, eq, isNull } from "drizzle-orm"
+import { and, eq, isNull, sql } from "drizzle-orm"
 import { MissingServerEnvError } from "@/config/server-env"
 import { db } from "@/db/db"
 import {
@@ -33,6 +33,7 @@ export const CONFIRM_TOKEN_TTL_MS = CONFIRM_TOKEN_TTL_DAYS * 24 * 60 * 60 * 1000
 const MAX_RAW_TOKEN_LENGTH = 512
 const HEX_SHA256_RE = /^[0-9a-f]{64}$/i
 const DUMMY_HASH = "0".repeat(64)
+const ROTATION_LOCK_NAMESPACE = "nl_tokens_rotate"
 
 const TOKEN_PURPOSE_SET: ReadonlySet<string> = new Set(TOKEN_PURPOSES)
 
@@ -111,7 +112,11 @@ export const drizzleTokenStore: TokenStore = {
   },
 
   async replaceForPurpose(subscriberId, purpose, nextRow) {
+    const lockKey = `${subscriberId}:${purpose}`
     return db.transaction(async tx => {
+      await tx.execute(
+        sql`SELECT pg_advisory_xact_lock(hashtext(${ROTATION_LOCK_NAMESPACE}::text), hashtext(${lockKey}::text))`
+      )
       await tx
         .delete(nlTokensTable)
         .where(

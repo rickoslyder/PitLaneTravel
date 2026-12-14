@@ -23,7 +23,10 @@ const dbMocks = vi.hoisted(() => {
   const deleteWhere = vi.fn()
   const del = vi.fn(() => ({ where: deleteWhere }))
 
+  const execute = vi.fn()
+
   const tx = {
+    execute,
     delete: del,
     insert
   }
@@ -46,6 +49,8 @@ const dbMocks = vi.hoisted(() => {
     update,
     deleteWhere,
     del,
+    execute,
+    tx,
     transaction
   }
 })
@@ -56,6 +61,7 @@ vi.mock("@/db/db", () => ({
     select: dbMocks.select,
     update: dbMocks.update,
     delete: dbMocks.del,
+    execute: dbMocks.execute,
     transaction: dbMocks.transaction
   }
 }))
@@ -160,7 +166,9 @@ beforeEach(() => {
   dbMocks.updateReturning.mockReset()
   dbMocks.del.mockClear()
   dbMocks.deleteWhere.mockReset()
-  dbMocks.transaction.mockClear()
+  dbMocks.execute.mockReset()
+  dbMocks.transaction.mockReset()
+  dbMocks.transaction.mockImplementation(async fn => fn(dbMocks.tx))
 })
 
 describe("hashToken and NEWSLETTER_TOKEN_SECRET", () => {
@@ -768,14 +776,134 @@ describe("default Drizzle DB integration (mocked @/db/db)", () => {
     expect(dbMocks.selectFrom).toHaveBeenCalledWith(nlTokensTable)
     expect(dbMocks.update).toHaveBeenCalledWith(nlTokensTable)
 
-    dbMocks.deleteWhere.mockResolvedValueOnce(undefined)
+    const callOrder: string[] = []
+    dbMocks.execute.mockImplementationOnce(async () => {
+      callOrder.push("lock")
+    })
+    dbMocks.deleteWhere.mockImplementationOnce(async () => {
+      callOrder.push("delete")
+    })
+    const prevInsertImpl = dbMocks.insertReturning.getMockImplementation()
+    dbMocks.insertReturning.mockImplementationOnce(async () => {
+      callOrder.push("insert")
+      return prevInsertImpl ? prevInsertImpl() : []
+    })
+
     const rotated = await rotateTokens(SUBSCRIBER_A, "unsubscribe", {
       now: BASE_TIME,
       env: ENV_WITH_SECRET
     })
     expect(dbMocks.transaction).toHaveBeenCalledTimes(1)
+    expect(dbMocks.execute).toHaveBeenCalledTimes(1)
     expect(dbMocks.del).toHaveBeenCalledWith(nlTokensTable)
+    expect(callOrder).toEqual(["lock", "delete", "insert"])
+
+    const lockQuery = dbMocks.execute.mock.calls[0]?.[0] as
+      | { queryChunks?: unknown[] }
+      | undefined
+    const serializedLock = JSON.stringify(lockQuery?.queryChunks ?? [])
+    expect(serializedLock).toContain("pg_advisory_xact_lock")
+    expect(serializedLock).toContain("nl_tokens_rotate")
+    expect(serializedLock).toContain(`${SUBSCRIBER_A}:unsubscribe`)
+
     expect(rotated.purpose).toBe("unsubscribe")
     expect(rotated.expiresAt).toBeNull()
+  })
+
+  it("serializes overlapping rotateTokens transactions on the advisory lock so only the final replacement survives", async () => {
+    const rows: SelectNlToken[] = []
+    const lockQueues = new Map<string, Promise<void>>()
+    let seq = 0
+
+    const extractLockKey = (query: unknown): string => {
+      const chunks = (query as { queryChunks?: unknown[] })?.queryChunks ?? []
+      for (const chunk of chunks) {
+        if (typeof chunk === "string" && chunk.includes(":")) {
+          return chunk
+        }
+        if (
+          typeof chunk === "object" &&
+          chunk !== null &&
+          "value" in chunk &&
+          typeof (chunk as { value: unknown }).value === "string" &&
+          (chunk as { value: string }).value.includes(":")
+        ) {
+          return (chunk as { value: string }).value
+        }
+      }
+      throw new Error("Expected advisory lock key in SQL query chunks")
+    }
+
+    const acquiredKeys: string[] = []
+    dbMocks.transaction.mockImplementation(async fn => {
+      let releaseLock: (() => void) | undefined
+      const lockedTx = {
+        execute: vi.fn(async (query: unknown) => {
+          const key = extractLockKey(query)
+          acquiredKeys.push(key)
+          const prior = lockQueues.get(key) ?? Promise.resolve()
+          let nextRelease!: () => void
+          const next = new Promise<void>(resolve => {
+            nextRelease = resolve
+          })
+          lockQueues.set(
+            key,
+            prior.then(() => next)
+          )
+          await prior
+          releaseLock = nextRelease
+        }),
+        delete: vi.fn(() => ({
+          where: vi.fn(async () => {
+            await Promise.resolve()
+            rows.length = 0
+          })
+        })),
+        insert: vi.fn(() => ({
+          values: vi.fn((row: InsertNlToken) => ({
+            returning: vi.fn(async () => {
+              await Promise.resolve()
+              seq += 1
+              const created: SelectNlToken = {
+                id: `bbbbbbbb-bbbb-4bbb-8bbb-${String(seq).padStart(12, "0")}`,
+                subscriberId: row.subscriberId,
+                purpose: row.purpose,
+                tokenHash: row.tokenHash,
+                expiresAt: row.expiresAt ?? null,
+                usedAt: null,
+                createdAt: BASE_TIME,
+                updatedAt: BASE_TIME
+              }
+              rows.push(created)
+              return [created]
+            })
+          }))
+        }))
+      }
+      try {
+        return await fn(lockedTx as unknown as Parameters<typeof fn>[0])
+      } finally {
+        releaseLock?.()
+      }
+    })
+
+    const [first, second] = await Promise.all([
+      rotateTokens(SUBSCRIBER_A, "preferences", {
+        now: BASE_TIME,
+        env: ENV_WITH_SECRET
+      }),
+      rotateTokens(SUBSCRIBER_A, "preferences", {
+        now: BASE_TIME,
+        env: ENV_WITH_SECRET
+      })
+    ])
+
+    expect(acquiredKeys).toEqual([
+      `${SUBSCRIBER_A}:preferences`,
+      `${SUBSCRIBER_A}:preferences`
+    ])
+    expect(rows).toHaveLength(1)
+    expect(rows[0].tokenHash).toBe(hashToken(second.token, ENV_WITH_SECRET))
+    expect(rows[0].tokenHash).not.toBe(hashToken(first.token, ENV_WITH_SECRET))
   })
 })
