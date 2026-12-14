@@ -26,6 +26,7 @@ import {
   isNotNull,
   isNull,
   lte,
+  or,
   sql
 } from "drizzle-orm"
 import { db } from "@/db/db"
@@ -111,13 +112,27 @@ function createDrizzleRunWeeklyIssueStore(
         .select()
         .from(nlIssuesTable)
         .where(
-          and(
-            eq(nlIssuesTable.status, "canary_wait"),
-            isNotNull(nlIssuesTable.resumeAfter),
-            lte(nlIssuesTable.resumeAfter, now)
+          or(
+            and(
+              eq(nlIssuesTable.status, "canary_wait"),
+              isNotNull(nlIssuesTable.resumeAfter),
+              lte(nlIssuesTable.resumeAfter, now)
+            ),
+            and(
+              inArray(nlIssuesTable.status, ["sending", "canary_sending"]),
+              sql`EXISTS (
+                SELECT 1 FROM ${nlSendsTable}
+                WHERE ${nlSendsTable.issueId} = ${nlIssuesTable.id}
+                  AND ${nlSendsTable.status} = 'queued'
+              )`
+            )
           )
         )
-        .orderBy(asc(nlIssuesTable.resumeAfter), asc(nlIssuesTable.id))
+        .orderBy(
+          asc(nlIssuesTable.resumeAfter),
+          asc(nlIssuesTable.createdAt),
+          asc(nlIssuesTable.id)
+        )
     },
 
     async claimCanaryWaitIssue(issueId, now) {
@@ -184,6 +199,23 @@ function createDrizzleRunWeeklyIssueStore(
         .onConflictDoNothing({
           target: [nlIssueItemsTable.issueId, nlIssueItemsTable.itemId]
         })
+    },
+
+    async markItemsPublished(itemIds, now) {
+      const uniqueIds = [...new Set(itemIds)]
+      if (uniqueIds.length === 0) return
+      for (let i = 0; i < uniqueIds.length; i += DB_CHUNK_SIZE) {
+        const chunk = uniqueIds.slice(i, i + DB_CHUNK_SIZE)
+        await executor
+          .update(nlItemsTable)
+          .set({ status: "published", updatedAt: now })
+          .where(
+            and(
+              inArray(nlItemsTable.id, chunk),
+              eq(nlItemsTable.status, "verified")
+            )
+          )
+      }
     },
 
     async updateIssue(issueId, patch) {

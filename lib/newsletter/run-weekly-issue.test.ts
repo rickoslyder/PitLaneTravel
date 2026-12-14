@@ -1040,3 +1040,182 @@ describe("empty-match recipient skipping on the weekly path (Fix 3)", () => {
     expect(state.sends[0].status).toBe("skipped")
   })
 })
+
+describe("review follow-ups: capped-send resumption, item retirement, and mid-run kill switch", () => {
+  it("resumes partially capped sending issues via resumeDueCanaryIssues once daily capacity returns", async () => {
+    const settings = buildSettings({
+      dryRunIssuesRemaining: 0,
+      sendingEnabled: true,
+      postalAddress: REAL_POSTAL_ADDRESS,
+      dailySendCap: 4
+    })
+    const { store, state } = makeStore(settings, {
+      itemCount: 1,
+      subscriberCount: 6
+    })
+    const transport = createFakeTransport()
+
+    const first = await runWeeklyIssue(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => BASE_NOW,
+        sendDate: BASE_NOW
+      })
+    )
+    expect(first.status).toBe("sending")
+    expect(first.mainRecipients).toBe(4)
+    expect(first.remainingQueued).toBe(2)
+
+    // Same UTC day while cap is still exhausted: resume leaves it in `sending` (does not hold).
+    const sameDay = await resumeDueCanaryIssues(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => new Date(BASE_NOW.getTime() + 2 * 3_600_000)
+      })
+    )
+    expect(sameDay.resumed).toEqual([])
+    expect(state.issues.get(first.issueId!)?.status).toBe("sending")
+
+    // Next UTC day: scheduled resume finishes the remaining 2 queued sends and retires the item.
+    const nextDay = new Date("2027-03-12T00:45:00.000Z")
+    state.items.get("item-1")!.sourceCheckedAt = new Date(
+      nextDay.getTime() - 2 * 3_600_000
+    )
+    const nextDayResume = await resumeDueCanaryIssues(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => nextDay
+      })
+    )
+    expect(nextDayResume.resumed).toHaveLength(1)
+    expect(nextDayResume.resumed[0].status).toBe("sent")
+    expect(nextDayResume.resumed[0].mainRecipients).toBe(2)
+    expect(state.issues.get(first.issueId!)?.status).toBe("sent")
+    expect(state.items.get("item-1")?.status).toBe("published")
+  })
+
+  it("marks delivered items published after a live send while leaving dry-run items verified", async () => {
+    const settings = buildSettings({
+      dryRunIssuesRemaining: 1,
+      sendingEnabled: true,
+      postalAddress: REAL_POSTAL_ADDRESS
+    })
+    const { store, state } = makeStore(settings, {
+      itemCount: 1,
+      subscriberCount: 3
+    })
+    const transport = createFakeTransport()
+
+    const dryRun = await runWeeklyIssue(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => BASE_NOW,
+        sendDate: BASE_NOW
+      })
+    )
+    expect(dryRun.status).toBe("dry_run")
+    expect(state.items.get("item-1")?.status).toBe("verified")
+
+    const nextWeek = new Date(BASE_NOW.getTime() + 7 * 86_400_000)
+    state.items.get("item-1")!.sourceCheckedAt = new Date(
+      nextWeek.getTime() - 2 * 3_600_000
+    )
+    const liveRun = await runWeeklyIssue(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => nextWeek,
+        sendDate: nextWeek
+      })
+    )
+    expect(liveRun.status).toBe("sent")
+    expect(state.items.get("item-1")?.status).toBe("published")
+
+    // The following week does not re-link the already-delivered item.
+    const weekAfter = new Date(nextWeek.getTime() + 7 * 86_400_000)
+    const emptyWeek = await runWeeklyIssue(
+      passingOptions({
+        store,
+        transport: transport.transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => weekAfter,
+        sendDate: weekAfter
+      })
+    )
+    expect(emptyWeek.status).toBe("no_items")
+  })
+
+  it("rechecks nl_settings.sending_enabled before each batch and stops mid-run when disabled", async () => {
+    const settings = buildSettings({
+      dryRunIssuesRemaining: 0,
+      sendingEnabled: true,
+      postalAddress: REAL_POSTAL_ADDRESS,
+      dailySendCap: 10000
+    })
+    // 1000+ eligible -> canary size 50 (1 batch), main size 950 -> let's use 250 subscribers on canary_wait resume so main is 230 (3 batches of 100/100/30).
+    const { store, state } = makeStore(settings, {
+      itemCount: 1,
+      subscriberCount: 250
+    })
+
+    const sentBatches: number[] = []
+    const transport = {
+      async sendBatch(request: {
+        messages: readonly unknown[]
+        idempotencyKey: string
+      }) {
+        sentBatches.push(request.messages.length)
+        // Flip the DB kill switch off immediately after the first main batch.
+        if (sentBatches.length === 2) {
+          state.settings!.sendingEnabled = false
+        }
+        return {
+          ids: request.messages.map(
+            (_, idx) => `email-${sentBatches.length}-${idx}`
+          ),
+          error: null
+        }
+      }
+    }
+
+    const canary = await runWeeklyIssue(
+      passingOptions({
+        store,
+        transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        now: () => BASE_NOW,
+        sendDate: BASE_NOW
+      })
+    )
+    expect(canary.status).toBe("canary_wait")
+    expect(sentBatches).toEqual([20])
+
+    const dueTime = new Date(BASE_NOW.getTime() + 61 * 60_000)
+    const resumed = await runWeeklyIssue(
+      passingOptions({
+        store,
+        transport,
+        env: { NEWSLETTER_SENDING_ENABLED: "true" },
+        issueId: canary.issueId!,
+        now: () => dueTime
+      })
+    )
+
+    // Only 1 main batch of 100 was sent; the remaining 130 stay queued because sendingEnabled flipped false.
+    expect(resumed.status).toBe("sending")
+    expect(resumed.mainRecipients).toBe(100)
+    expect(resumed.remainingQueued).toBe(130)
+    expect(sentBatches).toEqual([20, 100])
+    expect(state.issues.get(canary.issueId!)?.status).toBe("sending")
+    expect(state.sends.filter(s => s.status === "queued")).toHaveLength(130)
+  })
+})

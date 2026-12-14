@@ -141,6 +141,7 @@ export interface RunWeeklyIssueStore {
   listVerifiedItems(): Promise<SelectNlItem[]>
   listIssueItems(issueId: string): Promise<SelectNlItem[]>
   linkIssueItems(issueId: string, itemIds: readonly string[]): Promise<void>
+  markItemsPublished(itemIds: readonly string[], now: Date): Promise<void>
   updateIssue(issueId: string, patch: IssuePatch): Promise<void>
   updateSettings(patch: SettingsPatch): Promise<void>
   listCandidateSubscribers(
@@ -465,18 +466,33 @@ export function createInMemoryRunWeeklyIssueStore(
     },
 
     async listDueCanaryWaitIssues(now) {
+      const issuesWithQueuedSends = new Set(
+        state.sends
+          .filter(send => send.status === "queued")
+          .map(send => send.issueId)
+      )
       return [...state.issues.values()]
-        .filter(
-          issue =>
+        .filter(issue => {
+          if (
             issue.status === "canary_wait" &&
             issue.resumeAfter !== null &&
             new Date(issue.resumeAfter).getTime() <= now.getTime()
-        )
+          ) {
+            return true
+          }
+          return (
+            (issue.status === "sending" || issue.status === "canary_sending") &&
+            issuesWithQueuedSends.has(issue.id)
+          )
+        })
         .sort((a, b) => {
-          const diff =
-            new Date(a.resumeAfter!).getTime() -
-            new Date(b.resumeAfter!).getTime()
-          return diff !== 0 ? diff : a.id.localeCompare(b.id)
+          const timeA = a.resumeAfter
+            ? new Date(a.resumeAfter).getTime()
+            : new Date(a.createdAt).getTime()
+          const timeB = b.resumeAfter
+            ? new Date(b.resumeAfter).getTime()
+            : new Date(b.createdAt).getTime()
+          return timeA !== timeB ? timeA - timeB : a.id.localeCompare(b.id)
         })
         .map(issue => ({ ...issue }))
     },
@@ -530,6 +546,15 @@ export function createInMemoryRunWeeklyIssueStore(
 
     async linkIssueItems(issueId, itemIds) {
       state.issueItems.set(issueId, [...new Set(itemIds)])
+    },
+
+    async markItemsPublished(itemIds, now) {
+      for (const itemId of itemIds) {
+        const item = state.items.get(itemId)
+        if (!item || item.status !== "verified") continue
+        item.status = "published"
+        item.updatedAt = now
+      }
     },
 
     async updateIssue(issueId, patch) {
@@ -908,6 +933,7 @@ interface DispatchSliceResult {
   sent: number
   skipped: number
   remainingQueued: number
+  stoppedByKillSwitch: boolean
 }
 
 async function dispatchSlice(
@@ -921,6 +947,7 @@ async function dispatchSlice(
     transport: NewsletterBatchClient
     buildRecipientLinks: BuildRecipientLinks
     store: RunWeeklyIssueStore
+    env: Record<string, string | undefined>
   }
 ): Promise<DispatchSliceResult> {
   const resolved = items
@@ -1043,7 +1070,12 @@ async function dispatchSlice(
   }
 
   if (queuedWork.length === 0) {
-    return { sent: 0, skipped: skippedCount, remainingQueued: 0 }
+    return {
+      sent: 0,
+      skipped: skippedCount,
+      remainingQueued: 0,
+      stoppedByKillSwitch: false
+    }
   }
 
   const renderedByVariant = new Map<string, RenderedDigestOutput>()
@@ -1052,11 +1084,23 @@ async function dispatchSlice(
 
   let cursor = 0
   let sentCount = 0
+  let stoppedByKillSwitch = false
 
   while (cursor < queuedWork.length) {
+    let freshSettings: SelectNlSetting | null = null
+    try {
+      freshSettings = await deps.store.readSettings()
+    } catch {
+      freshSettings = null
+    }
+    if (!freshSettings || !isSendingAllowed(freshSettings, deps.env)) {
+      stoppedByKillSwitch = true
+      break
+    }
+
     const sentToday = await deps.store.countSentSince(dayStart)
     const remainingDailyCapacity = computeRemainingDailyCapacity(
-      ctx.settings.dailySendCap,
+      freshSettings.dailySendCap,
       sentToday
     )
     if (remainingDailyCapacity <= 0) {
@@ -1157,7 +1201,8 @@ async function dispatchSlice(
   return {
     sent: sentCount,
     skipped: skippedCount,
-    remainingQueued: Math.max(0, queuedWork.length - cursor)
+    remainingQueued: Math.max(0, queuedWork.length - cursor),
+    stoppedByKillSwitch
   }
 }
 
@@ -1176,13 +1221,25 @@ export async function resumeDueCanaryIssues(
     return { resumed: [], skippedReason: "sending_disabled" }
   }
 
-  const dueIssues = await store.listDueCanaryWaitIssues(now())
+  const currentNow = now()
+  const dueIssues = await store.listDueCanaryWaitIssues(currentNow)
   const resumed: RunWeeklyIssueResult[] = []
 
   for (const dueIssue of dueIssues) {
     const currentSettings = await store.readSettings()
     if (!currentSettings || !isSendingAllowed(currentSettings, env)) {
       break
+    }
+    if (dueIssue.status === "sending" || dueIssue.status === "canary_sending") {
+      const sentToday = await store.countSentSince(startOfUtcDay(currentNow))
+      if (
+        computeRemainingDailyCapacity(
+          currentSettings.dailySendCap,
+          sentToday
+        ) <= 0
+      ) {
+        continue
+      }
     }
     const result = await runWeeklyIssue({
       ...options,
@@ -1365,7 +1422,8 @@ export async function runWeeklyIssue(
         transport,
         buildRecipientLinks:
           options.buildRecipientLinks ?? defaultBuildRecipientLinks(),
-        store
+        store,
+        env
       }
     )
 
@@ -1381,6 +1439,10 @@ export async function runWeeklyIssue(
     }
 
     await store.updateIssue(issueId, { status: "sent", sentAt: ctx.now })
+    await store.markItemsPublished(
+      items.map(item => item.id),
+      ctx.now
+    )
     return {
       issueId,
       status: "sent",
@@ -1397,8 +1459,12 @@ export async function runWeeklyIssue(
       return { issueId, status: "waiting" }
     }
 
-    const items = await store.listIssueItems(issueId)
     const sentToday = await store.countSentSince(dayStart)
+    if (computeRemainingDailyCapacity(settings.dailySendCap, sentToday) <= 0) {
+      return { issueId, status: "waiting" }
+    }
+
+    const items = await store.listIssueItems(issueId)
     const gateResult = await runAllGates(ctx, items, {
       fetch: options.fetch,
       renderDigest,
@@ -1454,7 +1520,8 @@ export async function runWeeklyIssue(
           transport,
           buildRecipientLinks:
             options.buildRecipientLinks ?? defaultBuildRecipientLinks(),
-          store
+          store,
+          env
         }
       )
       if (dispatched.remainingQueued > 0) {
@@ -1496,7 +1563,8 @@ export async function runWeeklyIssue(
         transport,
         buildRecipientLinks:
           options.buildRecipientLinks ?? defaultBuildRecipientLinks(),
-        store
+        store,
+        env
       }
     )
 
@@ -1512,6 +1580,10 @@ export async function runWeeklyIssue(
     }
 
     await store.updateIssue(issueId, { status: "sent", sentAt: ctx.now })
+    await store.markItemsPublished(
+      items.map(item => item.id),
+      ctx.now
+    )
     return {
       issueId,
       status: "sent",
@@ -1661,7 +1733,8 @@ export async function runWeeklyIssue(
         renderDigest,
         transport,
         buildRecipientLinks,
-        store
+        store,
+        env
       }
     )
     if (dispatched.remainingQueued > 0) {
@@ -1677,6 +1750,10 @@ export async function runWeeklyIssue(
       }
     }
     await store.updateIssue(issueId, { status: "sent", sentAt: ctx.now })
+    await store.markItemsPublished(
+      items.map(item => item.id),
+      ctx.now
+    )
     return {
       issueId,
       status: "sent",
@@ -1699,7 +1776,8 @@ export async function runWeeklyIssue(
       renderDigest,
       transport,
       buildRecipientLinks,
-      store
+      store,
+      env
     }
   )
 
