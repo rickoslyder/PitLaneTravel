@@ -164,7 +164,7 @@ describe("race hero photograph scrim contrast", () => {
     expect(css).toContain("bottom: -5rem")
     expect(css).not.toContain("--background")
     expect(hero).toContain(
-      '(showPhoto || night || heroMap) && "race-hero-scrim"'
+      '(showPhoto || night || heroMap || borrowed) && "race-hero-scrim"'
     )
     expect(hero).toContain('<div className="absolute inset-0 bg-black/30" />')
     expect(hero).not.toContain("from-background")
