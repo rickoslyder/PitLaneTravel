@@ -7,7 +7,6 @@ import type {
   SelectNlSubscriber
 } from "@/db/schema/newsletter-schema"
 import { formatCalendarDay } from "@/lib/format-date"
-import { COUNTED_SENT_STATUSES } from "@/lib/newsletter/digest-model"
 import type { GateResultRecord } from "@/lib/newsletter/gates/types"
 import type {
   EnvRecord,
@@ -244,7 +243,16 @@ export const GATE_METADATA: Record<string, { order: number; label: string }> = {
   g8_kill_switch: { order: 8, label: "Gate 8: Kill switch, pause & caps" }
 }
 
-const COUNTED_SENT_SET: ReadonlySet<string> = new Set(COUNTED_SENT_STATUSES)
+export const ADMIN_COUNTED_SENT_STATUSES = [
+  "sent",
+  "delivered",
+  "bounced",
+  "complained"
+] as const
+
+const COUNTED_SENT_SET: ReadonlySet<string> = new Set(
+  ADMIN_COUNTED_SENT_STATUSES
+)
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value)

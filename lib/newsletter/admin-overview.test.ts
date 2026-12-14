@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs"
+import path from "node:path"
 import { beforeEach, describe, expect, it, vi } from "vitest"
 
 vi.mock("server-only", () => ({}))
@@ -24,8 +26,10 @@ import type {
 } from "@/db/schema/newsletter-schema"
 import { getAdminNewsletterOverviewAction } from "@/actions/db/newsletter-admin-actions"
 import { AuthError } from "@/lib/auth"
+import { COUNTED_SENT_STATUSES } from "./digest-model"
 import { fetchMock, textResponse } from "./gates/test-utils"
 import {
+  ADMIN_COUNTED_SENT_STATUSES,
   buildAdminNewsletterOverview,
   extractSafeHttpUrl,
   extractSafeInternalPath,
@@ -149,6 +153,17 @@ beforeEach(() => {
 })
 
 describe("admin newsletter overview helpers", () => {
+  it("keeps client-imported overview model free of node built-ins and aligned with COUNTED_SENT_STATUSES", () => {
+    expect([...ADMIN_COUNTED_SENT_STATUSES]).toEqual([...COUNTED_SENT_STATUSES])
+    const modelSource = readFileSync(
+      path.join(process.cwd(), "lib/newsletter/admin-overview-model.ts"),
+      "utf8"
+    )
+    expect(modelSource).not.toMatch(/from\s+["']node:/)
+    expect(modelSource).not.toContain("digest-model")
+    expect(modelSource).not.toContain("server-only")
+  })
+
   it("formats timestamps in US month-first UTC house style", () => {
     expect(formatAdminDateTime(new Date("2027-03-11T15:05:00.000Z"))).toBe(
       "March 11, 2027, 15:05 UTC"
