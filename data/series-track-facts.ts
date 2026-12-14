@@ -48,31 +48,167 @@ export interface MotoGpTrackFact {
   km: number
   /** Right and left corners added together. */
   turns: number
+  /** The MotoGP race lap record on the official circuit sheet, with its year. */
+  lapRecord?: { time: string; rider: string; year: number }
+  /** Where the figures come from when it is not the 2026 circuit sheet. */
+  sourceUrl?: string
 }
 
 /**
- * MotoGP lap length and corners from the 2026 "Circuit Information" sheets
+ * MotoGP lap length, corners and race lap record from the 2026 "Circuit
+ * Information" sheets
  * (resources.motogp.com/files/results/2026/<event>/CircuitInformation.pdf),
- * for 2027 rounds at the same circuit with no stored details. Keyed by circuit
+ * for 2027 rounds at the same circuit with no stored details. Phillip Island
+ * corners are the 5 right and 7 left on its motogp.com event page. The Buenos
+ * Aires entry is the redesigned layout on the official MotoGP ticket store page
+ * for the 2027 Argentine Grand Prix, so it has no lap record. Keyed by circuit
  * slug, so a round that moved venue gets nothing from here.
  */
 export const MOTOGP_TRACK_FACTS: Readonly<Record<string, MotoGpTrackFact>> = {
-  "autodromo-internacional-ayrton-senna": { km: 3.835, turns: 14 },
-  "autodromo-internacional-do-algarve": { km: 4.592, turns: 15 },
-  "autodromo-internazionale-del-mugello": { km: 5.245, turns: 15 },
-  "automotodrom-brno": { km: 5.403, turns: 14 },
-  "bugatti-circuit": { km: 4.185, turns: 14 },
-  "chang-international-circuit": { km: 4.554, turns: 12 },
-  "circuit-ricardo-tormo": { km: 4.005, turns: 14 },
-  "circuito-de-jerez-angel-nieto": { km: 4.423, turns: 13 },
-  "misano-world-circuit-marco-simoncelli": { km: 4.226, turns: 16 },
-  "mobility-resort-motegi": { km: 4.801, turns: 14 },
-  "motorland-aragon": { km: 5.077, turns: 17 },
-  "pertamina-mandalika-international-circuit": { km: 4.301, turns: 17 },
-  "petronas-sepang-international-circuit": { km: 5.543, turns: 15 },
-  sachsenring: { km: 3.671, turns: 13 },
-  "tt-circuit-assen": { km: 4.542, turns: 18 }
+  "autodromo-internacional-ayrton-senna": {
+    km: 3.835,
+    turns: 14,
+    lapRecord: { time: "1:18.654", rider: "Marco Bezzecchi", year: 2026 }
+  },
+  "autodromo-internacional-do-algarve": {
+    km: 4.592,
+    turns: 15,
+    lapRecord: { time: "1:38.237", rider: "Pedro Acosta", year: 2025 }
+  },
+  "autodromo-internazionale-del-mugello": {
+    km: 5.245,
+    turns: 15,
+    lapRecord: { time: "1:45.470", rider: "Francesco Bagnaia", year: 2026 }
+  },
+  "automotodrom-brno": {
+    km: 5.403,
+    turns: 14,
+    lapRecord: { time: "1:53.122", rider: "Fabio Di Giannantonio", year: 2026 }
+  },
+  "bugatti-circuit": {
+    km: 4.185,
+    turns: 14,
+    lapRecord: { time: "1:31.107", rider: "Enea Bastianini", year: 2024 }
+  },
+  "chang-international-circuit": {
+    km: 4.554,
+    turns: 12,
+    lapRecord: { time: "1:30.487", rider: "Marco Bezzecchi", year: 2026 }
+  },
+  "circuit-ricardo-tormo": {
+    km: 4.005,
+    turns: 14,
+    lapRecord: { time: "1:29.458", rider: "Raul Fernandez", year: 2026 }
+  },
+  "circuito-de-jerez-angel-nieto": {
+    km: 4.423,
+    turns: 13,
+    lapRecord: { time: "1:37.081", rider: "Alex Marquez", year: 2026 }
+  },
+  "misano-world-circuit-marco-simoncelli": {
+    km: 4.226,
+    turns: 16,
+    lapRecord: { time: "1:30.877", rider: "Francesco Bagnaia", year: 2024 }
+  },
+  "mobility-resort-motegi": {
+    km: 4.801,
+    turns: 14,
+    lapRecord: { time: "1:43.041", rider: "Enea Bastianini", year: 2026 }
+  },
+  "motorland-aragon": {
+    km: 5.077,
+    turns: 17,
+    lapRecord: { time: "1:46.705", rider: "Marc Marquez", year: 2025 }
+  },
+  "pertamina-mandalika-international-circuit": {
+    km: 4.301,
+    turns: 17,
+    lapRecord: { time: "1:29.960", rider: "Marco Bezzecchi", year: 2026 }
+  },
+  "petronas-sepang-international-circuit": {
+    km: 5.543,
+    turns: 15,
+    lapRecord: { time: "1:58.873", rider: "Alex Marquez", year: 2025 }
+  },
+  "phillip-island-grand-prix-circuit": {
+    km: 4.448,
+    turns: 12,
+    lapRecord: { time: "1:27.765", rider: "Marc Marquez", year: 2024 }
+  },
+  sachsenring: {
+    km: 3.671,
+    turns: 13,
+    lapRecord: { time: "1:20.667", rider: "Jorge Martin", year: 2024 }
+  },
+  "tt-circuit-assen": {
+    km: 4.542,
+    turns: 18,
+    lapRecord: { time: "1:31.866", rider: "Francesco Bagnaia", year: 2024 }
+  },
+  "autodromo-oscar-y-juan-galvez": {
+    km: 4.259,
+    turns: 14,
+    sourceUrl: "https://tickets.motogp.com/en/87469-argentina/"
+  }
 }
 
 /** The first season the MotoGP table fills in for. */
 export const MOTOGP_TRACK_FACTS_FROM_SEASON = 2027
+
+export interface FormulaETrackFact {
+  km: number
+  turns: number
+  /** Where the Attack Mode zone sits, as the series writes it. Omitted when no official page gives it. */
+  attackMode?: string
+  /** The series or FIA page the figures are copied from. */
+  sourceUrl: string
+}
+
+/**
+ * Formula E lap length, turns and Attack Mode zone for the 2025-26 events,
+ * copied from fiaformulae.com and fia.com. Only what those pages state is
+ * stored: São Paulo and Sanya have no official Attack Mode location, and the
+ * ExCeL London pages disagree on length and turns, so London has no entry.
+ * Keyed by circuit slug. The 2027 layouts may differ, so a 2027 round shows
+ * these as last season's figures.
+ */
+export const FORMULA_E_TRACK_FACTS: Readonly<
+  Record<string, FormulaETrackFact>
+> = {
+  "tempelhof-airport-street-circuit": {
+    km: 2.374,
+    turns: 15,
+    attackMode: "Turn 2",
+    sourceUrl:
+      "https://www.fiaformulae.com/en/news/races/track-map-what-does-the-berlin-e-prix-circuit-look-like"
+  },
+  "circuito-del-jarama": {
+    km: 3.934,
+    turns: 14,
+    attackMode: "Turn 7",
+    sourceUrl:
+      "https://www.fiaformulae.com/en/news/races/track-map-what-does-the-madrid-e-prix-circuit-look-like"
+  },
+  "tokyo-street-circuit": {
+    km: 2.575,
+    turns: 18,
+    attackMode: "Turn 4",
+    sourceUrl:
+      "https://www.fiaformulae.com/en/news/races/track-map-what-does-the-tokyo-e-prix-look-like"
+  },
+  "sanya-street-circuit-haitang-bay-circuit": {
+    km: 2.52,
+    turns: 12,
+    sourceUrl:
+      "https://www.fia.com/news/abb-fia-formula-e-world-championship-returns-sanya-opening-round-asian-triple-header"
+  },
+  "sao-paulo-street-circuit": {
+    km: 2.933,
+    turns: 11,
+    sourceUrl:
+      "https://www.fiaformulae.com/en/news/races/track-map-what-does-the-sao-paulo-e-prix-circuit-look-like"
+  }
+}
+
+/** The first season the Formula E table fills in for. */
+export const FORMULA_E_TRACK_FACTS_FROM_SEASON = 2026

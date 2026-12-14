@@ -261,12 +261,114 @@ describe("series race page server HTML", () => {
     expect(html).toContain("Information")
     expect(html).toContain("Length")
     expect(html).toContain("Turns")
-    expect(html).not.toContain("Attack mode")
+    expect(html).toContain("Attack Mode")
+    expect(html).toContain("Not listed yet")
     expect(html).not.toMatch(/DRS/i)
     expect(html).not.toContain("Loading tickets")
     expect(html).toContain("On sale at ")
     expect(html).toContain("Formula E")
   })
+
+  it.each([
+    [
+      "berlin-e-prix-2027-race-1-formula-e-2027",
+      "Berlin E-Prix 2027 (Race 1)",
+      "Tempelhof Airport Street Circuit",
+      "Turn 2"
+    ],
+    [
+      "madrid-e-prix-2027-race-2-formula-e-2027",
+      "Madrid E-Prix 2027 (Race 2)",
+      "Circuito del Jarama",
+      "Turn 7"
+    ],
+    [
+      "tokyo-e-prix-2027-race-1-formula-e-2027",
+      "Tokyo E-Prix 2027 (Race 1)",
+      "Tokyo Street Circuit",
+      "Turn 4"
+    ],
+    [
+      "sanya-e-prix-2027-formula-e-2027",
+      "Sanya E-Prix 2027",
+      "Sanya Street Circuit (Haitang Bay Circuit)",
+      "Not listed yet"
+    ],
+    [
+      "sao-paulo-e-prix-2027-formula-e-2027",
+      "São Paulo E-Prix 2027",
+      "São Paulo Street Circuit",
+      "Not listed yet"
+    ],
+    [
+      "london-e-prix-2027-race-1-formula-e-2027",
+      "London E-Prix 2027 (Race 1)",
+      "Brands Hatch",
+      "Not listed yet"
+    ]
+  ])(
+    "gives the %s page an Information tab, a series-aware circuit box and a ticket sentence",
+    (slug, name, circuitName, attack) => {
+      const row = race({ name, slug, seriesSlug: "formula-e", circuitName })
+      const html = serverHtml(row)
+      expect(html.startsWith("Information")).toBe(true)
+      expect(html).toContain("Track Overview")
+      expect(html).toContain("Attack Mode")
+      expect(html).toContain(attack)
+      expect(html).not.toMatch(/DRS/i)
+      expect(html).not.toContain("Loading tickets")
+      expect(html).not.toMatch(/coming soon|TBC|placeholder/i)
+      // The ticket status is a sentence in the server HTML, not a spinner.
+      expect(html).toMatch(/On sale at |Not on sale yet|not listed yet/i)
+    }
+  )
+
+  it.each([
+    ["argentina", "Autódromo Oscar y Juan Gálvez", "4.259"],
+    ["brazil", "Autódromo Internacional Ayrton Senna", "3.835"],
+    ["germany", "Sachsenring", "3.671"],
+    ["japan", "Mobility Resort Motegi", "4.801"],
+    ["malaysia", "Petronas Sepang International Circuit", "5.543"],
+    ["thailand", "Chang International Circuit", "4.554"],
+    ["aragon", "MotorLand Aragón", "5.077"],
+    ["australia", "Phillip Island Grand Prix Circuit", "4.448"],
+    ["czechia", "Automotodrom Brno", "5.403"],
+    ["france", "Bugatti Circuit", "4.185"],
+    ["indonesia", "Pertamina Mandalika International Circuit", "4.301"],
+    ["italy", "Autodromo Internazionale del Mugello", "5.245"],
+    ["portugal", "Autódromo Internacional do Algarve", "4.592"],
+    [
+      "san-marino-and-the-rimini-riviera",
+      "Misano World Circuit Marco Simoncelli",
+      "4.226"
+    ],
+    ["spain", "Circuito de Jerez - Ángel Nieto", "4.423"],
+    ["the-netherlands", "TT Circuit Assen", "4.542"],
+    ["valencia", "Circuit Ricardo Tormo", "4.005"]
+  ])(
+    "gives the 2027 MotoGP %s page an Information tab with a sourced circuit box",
+    (event, circuitName, km) => {
+      const slug =
+        event === "the-netherlands"
+          ? "grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027"
+          : `grand-prix-of-${event}-2027-motogp-2027`
+      const html = serverHtml(
+        race({
+          name: `Grand Prix of ${event} 2027`,
+          slug,
+          seriesSlug: "motogp",
+          circuitName
+        })
+      )
+      expect(html.startsWith("Information")).toBe(true)
+      expect(html).toContain("Track Overview")
+      expect(html).toContain(`>${km}<`)
+      // Dresden Airport is coded DRS, so look for the field, not the letters.
+      expect(html).not.toMatch(/DRS zones/i)
+      expect(html).not.toContain("Loading tickets")
+      expect(html).not.toMatch(/coming soon|TBC|placeholder/i)
+    }
+  )
 
   it.each([
     {

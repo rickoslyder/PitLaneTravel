@@ -9,6 +9,8 @@ import {
   type CircuitType
 } from "@/data/indycar-circuit-types"
 import {
+  FORMULA_E_TRACK_FACTS,
+  FORMULA_E_TRACK_FACTS_FROM_SEASON,
   INDYCAR_TRACK_FACTS,
   MOTOGP_TRACK_FACTS,
   MOTOGP_TRACK_FACTS_FROM_SEASON,
@@ -24,6 +26,10 @@ export interface CircuitFact {
   km?: number
   /** An official figure in miles, shown after the converted bracket. */
   officialMiles?: string
+  /** No public official source gives this figure, so the box says so. */
+  missing?: boolean
+  /** A line under the box that applies to its figures. */
+  note?: string
 }
 
 export interface CircuitFactDetails {
@@ -41,6 +47,13 @@ export interface CircuitFactDetails {
   motogpLapRecordDriver?: string | null
   motogpLapRecordYear?: number | string | null
 }
+
+/** What a box shows for a figure no official source publishes. */
+export const NOT_LISTED_YET = "Not listed yet"
+
+/** Shown under Formula E figures taken from the previous season. */
+export const FORMULA_E_LAYOUT_NOTE =
+  "Figures are from the 2025–26 season. The 2027 layout may change."
 
 const EMPTY_TEXT = /^(?:n\/?a|none|unknown|not available|tbc|tbd|—|-|\?)$/i
 
@@ -108,7 +121,8 @@ function attackMode(
 }
 
 function motogpLapRecord(
-  details: CircuitFactDetails | null | undefined
+  details: CircuitFactDetails | null | undefined,
+  official?: { time: string; rider: string; year: number }
 ): string | null {
   const time =
     text(details?.motogp_lap_record_time) ?? text(details?.motogpLapRecordTime)
@@ -118,8 +132,10 @@ function motogpLapRecord(
   const year = positive(
     details?.motogp_lap_record_year ?? details?.motogpLapRecordYear
   )
-  if (!time || !driver || !year) return null
-  return `${time}, ${driver} (${Math.round(year)})`
+  if (time && driver && year) return `${time}, ${driver} (${Math.round(year)})`
+  return official
+    ? `${official.time}, ${official.rider} (${official.year})`
+    : null
 }
 
 function lengthFact(km: number, label: string): CircuitFact {
@@ -128,6 +144,54 @@ function lengthFact(km: number, label: string): CircuitFact {
 
 function turnsFact(count: number, label: string): CircuitFact {
   return { label, value: countText(count), unit: "turns" }
+}
+
+function missingFact(label: string): CircuitFact {
+  return { label, value: NOT_LISTED_YET, missing: true }
+}
+
+/**
+ * Formula E: length, turns and Attack Mode are always listed, and read "Not
+ * listed yet" where no official page gives the figure.
+ */
+function formulaEFacts(input: {
+  circuit: string
+  season?: number | null
+  details?: CircuitFactDetails | null
+  hasPublishedLength?: boolean
+}): CircuitFact[] {
+  const known =
+    (input.season ?? 0) >= FORMULA_E_TRACK_FACTS_FROM_SEASON
+      ? FORMULA_E_TRACK_FACTS[input.circuit]
+      : undefined
+  const stored = {
+    length: positive(input.details?.length),
+    corners: positive(input.details?.corners)
+  }
+  const lap =
+    stored.length ?? (input.hasPublishedLength ? null : (known?.km ?? null))
+  const turns = stored.corners ?? known?.turns ?? null
+  const storedAttack = attackMode(input.details)
+  const attack = storedAttack ? countText(storedAttack) : known?.attackMode
+
+  const facts: CircuitFact[] = []
+  if (lap) facts.push(lengthFact(lap, "Length"))
+  else if (!input.hasPublishedLength) facts.push(missingFact("Length"))
+  facts.push(turns ? turnsFact(turns, "Turns") : missingFact("Turns"))
+  facts.push(
+    attack
+      ? { label: "Attack Mode", value: attack }
+      : missingFact("Attack Mode")
+  )
+  const fromTable =
+    known &&
+    ((!stored.length && lap) ||
+      (!stored.corners && turns) ||
+      (!storedAttack && attack))
+  if (fromTable && (input.season ?? 0) >= 2027) {
+    facts[0] = { ...facts[0], note: FORMULA_E_LAYOUT_NOTE }
+  }
+  return facts
 }
 
 export function circuitFacts(input: {
@@ -182,6 +246,15 @@ export function circuitFacts(input: {
     return facts
   }
 
+  if (series === "formula-e") {
+    return formulaEFacts({
+      circuit,
+      season: input.season,
+      details,
+      hasPublishedLength: input.hasPublishedLength
+    })
+  }
+
   const motogp =
     series === "motogp" && (input.season ?? 0) >= MOTOGP_TRACK_FACTS_FROM_SEASON
       ? MOTOGP_TRACK_FACTS[circuit]
@@ -194,11 +267,8 @@ export function circuitFacts(input: {
   if (series === "f1") {
     const drs = positive(details?.drs_zones)
     if (drs) facts.push({ label: "DRS Zones", value: countText(drs) })
-  } else if (series === "formula-e") {
-    const zones = attackMode(details)
-    if (zones) facts.push({ label: "Attack mode", value: countText(zones) })
   } else if (series === "motogp") {
-    const record = motogpLapRecord(details)
+    const record = motogpLapRecord(details, motogp?.lapRecord)
     if (record) facts.push({ label: "MotoGP lap record", value: record })
   }
 

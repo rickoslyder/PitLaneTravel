@@ -23,3 +23,57 @@ describe("TrackOverview", () => {
     expect(html).toContain("km (3.6 miles)")
   })
 })
+
+describe("TrackOverview by series", () => {
+  const circuit = (name: string) =>
+    ({
+      name,
+      details: { length: 0, corners: 0, drs_zones: 3 }
+    }) as unknown as Parameters<typeof TrackOverview>[0]["circuit"]
+
+  it("keeps DRS Zones on Formula 1 only", () => {
+    const f1 = renderToStaticMarkup(
+      createElement(TrackOverview, {
+        circuit: {
+          details: { length: 5.412, corners: 15, drs_zones: 3 }
+        } as unknown as Parameters<typeof TrackOverview>[0]["circuit"],
+        seriesSlug: "f1"
+      })
+    )
+    expect(f1).toContain("DRS Zones")
+    for (const seriesSlug of ["formula-e", "motogp", "wec", "indycar"]) {
+      const html = renderToStaticMarkup(
+        createElement(TrackOverview, {
+          circuit: circuit("Example Circuit"),
+          seriesSlug,
+          season: 2027
+        })
+      )
+      expect(html, seriesSlug).not.toMatch(/DRS/i)
+    }
+  })
+
+  it("shows Formula E figures with their source year and Not listed yet for gaps", () => {
+    const berlin = renderToStaticMarkup(
+      createElement(TrackOverview, {
+        circuit: circuit("Tempelhof Airport Street Circuit"),
+        seriesSlug: "formula-e",
+        season: 2027
+      })
+    )
+    expect(berlin).toContain(">2.374<")
+    expect(berlin).toContain("km (1.5 miles)")
+    expect(berlin).toContain("Turn 2")
+    expect(berlin).toContain("The 2027 layout may change")
+
+    const unknown = renderToStaticMarkup(
+      createElement(TrackOverview, {
+        circuit: circuit("Brands Hatch"),
+        seriesSlug: "formula-e",
+        season: 2027
+      })
+    )
+    expect(unknown.match(/Not listed yet/g)).toHaveLength(3)
+    expect(unknown).not.toContain("The 2027 layout may change")
+  })
+})
