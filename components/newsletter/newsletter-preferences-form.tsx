@@ -86,6 +86,7 @@ export function NewsletterPreferencesForm({
     React.useState(false)
   const [isUnsubscribing, setIsUnsubscribing] = React.useState(false)
   const [unsubscribed, setUnsubscribed] = React.useState(false)
+  const editVersionRef = React.useRef(0)
 
   const circuitByKey = React.useMemo(
     () => new Map(circuits.map(circuit => [circuit.key, circuit])),
@@ -125,19 +126,25 @@ export function NewsletterPreferencesForm({
 
   const hasFrequency = frequencyWeekly || frequencyInstant
   const hasChangeType = selectedChangeTypes.length > 0
-  const canSave = hasFrequency && hasChangeType && !isSaving && !isUnsubscribing
+  const isBusy = isSaving || isUnsubscribing
+  const canSave = hasFrequency && hasChangeType && !isBusy
   const allChangeTypesSelected =
     selectedChangeTypes.length === CHANGE_TYPE_SLUGS.length
 
-  function toggleSeries(slug: SeriesSlug) {
+  function markEdited() {
+    editVersionRef.current += 1
     setStatusMessage(null)
+  }
+
+  function toggleSeries(slug: SeriesSlug) {
+    markEdited()
     setSelectedSeries(prev =>
       prev.includes(slug) ? prev.filter(item => item !== slug) : [...prev, slug]
     )
   }
 
   function toggleCircuit(key: string) {
-    setStatusMessage(null)
+    markEdited()
     setSelectedCircuitKeys(prev =>
       prev.includes(key)
         ? prev.filter(item => item !== key)
@@ -146,7 +153,7 @@ export function NewsletterPreferencesForm({
   }
 
   function toggleChangeType(slug: ChangeTypeSlug) {
-    setStatusMessage(null)
+    markEdited()
     setSelectedChangeTypes(prev =>
       prev.includes(slug) ? prev.filter(item => item !== slug) : [...prev, slug]
     )
@@ -171,6 +178,7 @@ export function NewsletterPreferencesForm({
       return
     }
 
+    const submitVersion = editVersionRef.current
     setIsSaving(true)
     setStatusMessage(null)
 
@@ -197,16 +205,23 @@ export function NewsletterPreferencesForm({
         return
       }
 
-      const restored = splitTopicKeys(result.topicKeys)
-      setFrequencyInstant(result.frequencyInstant)
-      setFrequencyWeekly(result.frequencyWeekly)
-      setSelectedSeries(restored.seriesSlugs)
-      setSelectedCircuitKeys(restored.circuitKeys)
-      setSelectedChangeTypes(restored.changeTypeSlugs)
-      setStatusMessage({
-        kind: "success",
-        text: "Preferences saved."
-      })
+      if (editVersionRef.current === submitVersion) {
+        const restored = splitTopicKeys(result.topicKeys)
+        setFrequencyInstant(result.frequencyInstant)
+        setFrequencyWeekly(result.frequencyWeekly)
+        setSelectedSeries(restored.seriesSlugs)
+        setSelectedCircuitKeys(restored.circuitKeys)
+        setSelectedChangeTypes(restored.changeTypeSlugs)
+        setStatusMessage({
+          kind: "success",
+          text: "Preferences saved."
+        })
+      } else {
+        setStatusMessage({
+          kind: "success",
+          text: "Earlier preferences were saved. Save again to keep your latest changes."
+        })
+      }
     } catch {
       setStatusMessage({
         kind: "error",
@@ -287,7 +302,10 @@ export function NewsletterPreferencesForm({
       </PageIntro>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start">
-        <div className="min-w-0 space-y-6">
+        <fieldset
+          disabled={isBusy}
+          className="m-0 min-w-0 space-y-6 border-0 p-0 disabled:opacity-75"
+        >
           <section aria-labelledby="frequency-heading">
             <Card>
               <CardHeader className="space-y-1.5">
@@ -318,7 +336,7 @@ export function NewsletterPreferencesForm({
                       type="checkbox"
                       checked={frequencyWeekly}
                       onChange={event => {
-                        setStatusMessage(null)
+                        markEdited()
                         setFrequencyWeekly(event.target.checked)
                       }}
                       className="sr-only"
@@ -362,7 +380,7 @@ export function NewsletterPreferencesForm({
                       type="checkbox"
                       checked={frequencyInstant}
                       onChange={event => {
-                        setStatusMessage(null)
+                        markEdited()
                         setFrequencyInstant(event.target.checked)
                       }}
                       className="sr-only"
@@ -419,7 +437,7 @@ export function NewsletterPreferencesForm({
                     <button
                       type="button"
                       onClick={() => {
-                        setStatusMessage(null)
+                        markEdited()
                         setSelectedSeries([])
                       }}
                       className="text-muted-foreground hover:text-foreground text-small inline-flex min-h-11 items-center underline underline-offset-4"
@@ -484,7 +502,7 @@ export function NewsletterPreferencesForm({
                     <button
                       type="button"
                       onClick={() => {
-                        setStatusMessage(null)
+                        markEdited()
                         setSelectedCircuitKeys([])
                       }}
                       className="text-muted-foreground hover:text-foreground text-small inline-flex min-h-11 items-center underline underline-offset-4"
@@ -660,7 +678,7 @@ export function NewsletterPreferencesForm({
                     <button
                       type="button"
                       onClick={() => {
-                        setStatusMessage(null)
+                        markEdited()
                         setSelectedChangeTypes([...CHANGE_TYPE_SLUGS])
                       }}
                       className="text-muted-foreground hover:text-foreground text-small inline-flex min-h-11 items-center underline underline-offset-4"
@@ -740,7 +758,7 @@ export function NewsletterPreferencesForm({
               </CardContent>
             </Card>
           </section>
-        </div>
+        </fieldset>
 
         <aside
           aria-labelledby="summary-heading"

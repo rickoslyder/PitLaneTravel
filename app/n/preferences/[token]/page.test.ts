@@ -195,6 +195,7 @@ describe("accessibility, 390px mobile layout and content hygiene", () => {
     expect(html).toContain('for="newsletter-circuit-search"')
     expect(html).toContain('id="newsletter-circuit-search"')
 
+    expect(html).toContain("<fieldset")
     expect(html).toContain('aria-pressed="true"')
     expect(html).toContain('aria-pressed="false"')
     expect(html).toContain('aria-live="polite"')
