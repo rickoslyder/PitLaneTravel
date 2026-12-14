@@ -17,6 +17,13 @@ function kmUnit(fact: CircuitFact): string {
 }
 
 function FactValue({ fact }: { fact: CircuitFact }) {
+  if (fact.missing) {
+    return (
+      <div className="text-muted-foreground text-sm font-medium sm:text-base">
+        {fact.value}
+      </div>
+    )
+  }
   const figure = (
     <div className="text-lg font-bold sm:text-xl lg:text-3xl">{fact.value}</div>
   )
@@ -63,6 +70,7 @@ export function TrackOverview({
     hasPublishedLength
   })
   if (facts.length === 0) return null
+  const notes = [...new Set(facts.map(fact => fact.note).filter(Boolean))]
 
   return (
     <Card className="overflow-hidden" data-circuit-facts="">
@@ -91,6 +99,11 @@ export function TrackOverview({
             </div>
           ))}
         </div>
+        {notes.map(note => (
+          <p key={note} className="text-muted-foreground text-xs sm:text-sm">
+            {note}
+          </p>
+        ))}
       </CardContent>
     </Card>
   )
