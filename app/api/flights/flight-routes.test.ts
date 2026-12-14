@@ -51,12 +51,17 @@ describe("POST /api/flights/search", () => {
     ["an origin that is not an airport code", { origin: "anywhere" }],
     ["a missing destination", { destination: undefined }],
     ["an invalid date", { departureDate: "soon" }]
-  ])("returns 400 for %s without calling the supplier", async (_l, override) => {
-    const { POST } = await import("./search/route")
-    const response = await POST(searchRequest({ ...validSearch, ...override }))
-    expect(response.status).toBe(400)
-    expect(supplier.offerRequests.create).not.toHaveBeenCalled()
-  })
+  ])(
+    "returns 400 for %s without calling the supplier",
+    async (_l, override) => {
+      const { POST } = await import("./search/route")
+      const response = await POST(
+        searchRequest({ ...validSearch, ...override })
+      )
+      expect(response.status).toBe(400)
+      expect(supplier.offerRequests.create).not.toHaveBeenCalled()
+    }
+  )
 
   it("stays public: a valid signed-out search reaches the supplier", async () => {
     supplier.offerRequests.create.mockResolvedValue({ data: { offers: [] } })
@@ -150,6 +155,135 @@ describe("GET /api/flights/seats", () => {
     const { GET } = await import("./seats/route")
     const response = await GET(get("?offerId=off_12345&sliceId=sli_12345"))
     expect(response.status).toBe(200)
-    expect(supplier.seatMaps.get).toHaveBeenCalledWith({ offer_id: "off_12345" })
+    expect(supplier.seatMaps.get).toHaveBeenCalledWith({
+      offer_id: "off_12345"
+    })
+  })
+})
+
+describe("POST /api/flights/book and POST /api/flights/payment-intent profile creation", () => {
+  const clerkAuthMock = vi.fn()
+  const onConflictDoNothingMock = vi.fn()
+  const valuesMock = vi.fn(() => ({
+    onConflictDoNothing: onConflictDoNothingMock
+  }))
+  const insertMock = vi.fn(() => ({ values: valuesMock }))
+
+  beforeEach(() => {
+    vi.doUnmock("@/lib/auth")
+    clerkAuthMock.mockReset()
+    onConflictDoNothingMock.mockReset()
+    valuesMock.mockClear()
+    insertMock.mockClear()
+
+    vi.doMock("@clerk/nextjs/server", () => ({
+      auth: () => clerkAuthMock(),
+      clerkClient: vi.fn()
+    }))
+    vi.doMock("@/db/db", () => ({
+      db: {
+        insert: insertMock
+      }
+    }))
+    vi.doMock("@/lib/stripe", () => ({
+      stripe: {
+        paymentIntents: { retrieve: vi.fn(), create: vi.fn() },
+        refunds: { create: vi.fn(), list: vi.fn() }
+      }
+    }))
+    vi.doMock("@/lib/duffel", () => ({
+      duffel: {
+        offers: { get: vi.fn() },
+        orders: { create: vi.fn() }
+      }
+    }))
+  })
+
+  it("rejects anonymous callers on /api/flights/book with 401 without inserting a profile", async () => {
+    clerkAuthMock.mockResolvedValue({ userId: null })
+    const { POST } = await import("./book/route")
+    const response = await POST(
+      new Request("https://example.com/api/flights/book", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({})
+      })
+    )
+    expect(response.status).toBe(401)
+    expect(await response.json()).toEqual({ error: "Unauthorized" })
+    expect(insertMock).not.toHaveBeenCalled()
+  })
+
+  it("ensures a non-admin profile for signed-in callers on /api/flights/book and keeps the 503 guard", async () => {
+    clerkAuthMock.mockResolvedValue({ userId: "user_book_1" })
+    onConflictDoNothingMock.mockResolvedValue(undefined)
+    const { profilesTable } = await import("@/db/schema/profiles-schema")
+    const { POST } = await import("./book/route")
+
+    const response = await POST(
+      new Request("https://example.com/api/flights/book", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({})
+      })
+    )
+
+    expect(response.status).toBe(503)
+    expect(await response.json()).toMatchObject({
+      error: "Flight booking is not yet available"
+    })
+    expect(insertMock).toHaveBeenCalledTimes(1)
+    expect(insertMock).toHaveBeenCalledWith(profilesTable)
+    expect(valuesMock).toHaveBeenCalledWith({
+      userId: "user_book_1",
+      isAdmin: false
+    })
+    expect(onConflictDoNothingMock).toHaveBeenCalledWith({
+      target: profilesTable.userId
+    })
+  })
+
+  it("rejects anonymous callers on /api/flights/payment-intent with 401 without inserting a profile", async () => {
+    clerkAuthMock.mockResolvedValue({ userId: null })
+    const { POST } = await import("./payment-intent/route")
+    const response = await POST(
+      new Request("https://example.com/api/flights/payment-intent", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ offerId: "off_123" })
+      })
+    )
+    expect(response.status).toBe(401)
+    expect(await response.json()).toEqual({ error: "Unauthorized" })
+    expect(insertMock).not.toHaveBeenCalled()
+  })
+
+  it("ensures a non-admin profile for signed-in callers on /api/flights/payment-intent and keeps the 503 guard", async () => {
+    clerkAuthMock.mockResolvedValue({ userId: "user_pi_1" })
+    onConflictDoNothingMock.mockResolvedValue(undefined)
+    const { profilesTable } = await import("@/db/schema/profiles-schema")
+    const { POST } = await import("./payment-intent/route")
+
+    const response = await POST(
+      new Request("https://example.com/api/flights/payment-intent", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ offerId: "off_123" })
+      })
+    )
+
+    expect(response.status).toBe(503)
+    expect(await response.json()).toEqual({
+      error: "Flight booking is not yet available"
+    })
+    expect(insertMock).toHaveBeenCalledTimes(1)
+    expect(insertMock).toHaveBeenCalledWith(profilesTable)
+    expect(valuesMock).toHaveBeenCalledWith({
+      userId: "user_pi_1",
+      isAdmin: false
+    })
+    expect(onConflictDoNothingMock).toHaveBeenCalledWith({
+      target: profilesTable.userId
+    })
   })
 })

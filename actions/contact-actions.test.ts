@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import type { ContactFormData } from "./contact-actions"
 
+vi.mock("server-only", () => ({}))
+
 const PII_NAME = "Ada Lovelace"
 const PII_EMAIL = "ada.lovelace@example.com"
 const PII_MESSAGE =
@@ -95,7 +97,17 @@ describe("submitContactFormAction logging", () => {
       })
     }))
     vi.doMock("@clerk/nextjs/server", () => ({
-      auth: vi.fn(() => ({ userId: "user_test" }))
+      auth: vi.fn().mockResolvedValue({ userId: "user_test" }),
+      clerkClient: vi.fn()
+    }))
+    vi.doMock("@/db/db", () => ({
+      db: {
+        insert: vi.fn(() => ({
+          values: vi.fn(() => ({
+            onConflictDoNothing: vi.fn().mockResolvedValue(undefined)
+          }))
+        }))
+      }
     }))
     vi.doMock("@/emails/contact-form-email", () => ({
       default: () => null
@@ -115,6 +127,7 @@ describe("submitContactFormAction logging", () => {
     vi.doUnmock("@/lib/rate-limit")
     vi.doUnmock("next/headers")
     vi.doUnmock("@clerk/nextjs/server")
+    vi.doUnmock("@/db/db")
     vi.doUnmock("@/emails/contact-form-email")
     vi.doUnmock("@/emails/confirmation-email")
   })

@@ -6,6 +6,14 @@ const root = process.cwd()
 
 describe("stub circuit hubs stay off lists and out of search", () => {
   const index = readFileSync(path.join(root, "app/circuits/page.tsx"), "utf8")
+  const indexList = readFileSync(
+    path.join(root, "app/circuits/_components/circuit-index-list.tsx"),
+    "utf8"
+  )
+  const indexClient = readFileSync(
+    path.join(root, "app/circuits/_components/circuit-index-client.tsx"),
+    "utf8"
+  )
   const hub = readFileSync(
     path.join(root, "app/circuits/[slug]/page.tsx"),
     "utf8"
@@ -44,12 +52,22 @@ describe("stub circuit hubs stay off lists and out of search", () => {
     expect(hub).not.toMatch(/robots: \{ index: false/)
   })
 
+  it("builds the circuits index statically with client-side series filtering", () => {
+    expect(index).toMatch(/export const revalidate = 3600/)
+    expect(index).not.toMatch(/searchParams/)
+    expect(index).toMatch(/<Suspense/)
+    expect(index).toMatch(/<CircuitIndexClient/)
+    expect(index).toMatch(/<CircuitIndexList/)
+    expect(indexClient).toMatch(/^["']use client["']/m)
+    expect(indexClient).toMatch(/useSearchParams\s*\(/)
+  })
+
   it("keeps series chips from every hub and shows a pending-guides empty state", () => {
     expect(index).toMatch(/seriesEntries:\s*circuitIndexEntries\(allHubs/)
-    expect(index).toMatch(
+    expect(indexList).toMatch(
       /circuitIndexView\(entries,\s*series,\s*seriesEntries\)/
     )
-    expect(index).toMatch(/circuitIndexPendingGuidesCopy\(selected\)/)
-    expect(index).toMatch(/pendingGuides\.calendarHref/)
+    expect(indexList).toMatch(/circuitIndexPendingGuidesCopy\(selected\)/)
+    expect(indexList).toMatch(/pendingGuides\.calendarHref/)
   })
 })
