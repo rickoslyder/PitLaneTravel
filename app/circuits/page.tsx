@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { getHubCircuitsAction } from "@/actions/db/circuits-actions"
 import { getRacesAction } from "@/actions/db/races-actions"
 import { slugify } from "@/lib/series"
+import { formatRaceCalendarDate } from "@/lib/race-datetime"
 import { findCircuitPhoto, circuitPhotoSrc } from "@/data/circuit-photos"
 import { getCircuitTravelAction } from "@/actions/db/circuit-travel-actions"
 import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
@@ -46,12 +47,11 @@ const loadEntries = cache(async () => {
           image: photo ? circuitPhotoSrc(photo, photo.sizes[0].width) : null,
           alt: photo?.alt ?? circuit.name,
           date: next
-            ? new Date(next.date).toLocaleDateString("en-US", {
-                month: "short",
-                day: "numeric",
-                year: "numeric",
-                timeZone: "UTC"
-              })
+            ? formatRaceCalendarDate(
+                next.date,
+                { month: "short", day: "numeric", year: "numeric" },
+                next.circuit?.timezone_id
+              )
             : null
         }
       ]
