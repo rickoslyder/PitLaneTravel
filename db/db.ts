@@ -25,19 +25,11 @@ declare global {
 // single hang pushes the affected page past Next's 60s static-generation
 // limit. `prepare: false` uses the simple query protocol, which has no
 // backend affinity and is the documented fix for transaction-mode poolers.
-//
-// `statement_timeout` is a fail-fast ceiling: if a statement does stall, the
-// server cancels it and the loader's error path returns an empty result rather
-// than letting the page hang the whole build. It is far above the latency of
-// the small, indexed reads this app issues, so it never trips in normal use.
 const poolOptions = {
   max: 5,
   idle_timeout: 20,
   connect_timeout: 10,
-  prepare: false,
-  connection: {
-    statement_timeout: 15000
-  }
+  prepare: false
 }
 
 // Connection function with pooling
