@@ -717,6 +717,34 @@ describe("rotateTokens", () => {
       purpose: "confirm"
     })
   })
+
+  it("rejects empty subscriberId or unknown purpose without modifying existing tokens", async () => {
+    const store = createMemoryTokenStore()
+    const existing = await issueToken(SUBSCRIBER_A, "preferences", {
+      now: BASE_TIME,
+      env: ENV_WITH_SECRET,
+      store
+    })
+
+    await expect(
+      rotateTokens("   ", "preferences", { env: ENV_WITH_SECRET, store })
+    ).rejects.toThrow("subscriberId is required")
+    await expect(
+      rotateTokens(SUBSCRIBER_A, "invalid" as TokenPurpose, {
+        env: ENV_WITH_SECRET,
+        store
+      })
+    ).rejects.toThrow("Invalid token purpose")
+
+    expect(store.rows).toHaveLength(1)
+    await expect(
+      consumeToken(existing.token, "preferences", {
+        now: BASE_TIME,
+        env: ENV_WITH_SECRET,
+        store
+      })
+    ).resolves.toMatchObject({ status: "valid", tokenId: existing.id })
+  })
 })
 
 describe("default Drizzle DB integration (mocked @/db/db)", () => {
