@@ -12,20 +12,20 @@ export function FaqSections({
   sections: readonly SiteFaqSection[]
 }) {
   return (
-    <div className="grid gap-8 lg:grid-cols-[240px_1fr] lg:gap-12">
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-12">
       <nav
         aria-label="Question topics"
-        className="lg:sticky lg:top-24 lg:self-start"
+        className="min-w-0 lg:sticky lg:top-24 lg:self-start"
       >
         <p className="text-muted-foreground text-small font-medium uppercase tracking-wide">
           Topics
         </p>
-        <ul className="mt-3 flex gap-2 overflow-x-auto pb-1 lg:flex-col lg:gap-1 lg:overflow-visible">
+        <ul className="mt-3 flex flex-wrap gap-2 lg:flex-col lg:flex-nowrap lg:gap-1">
           {sections.map(section => (
-            <li key={section.id} className="shrink-0">
+            <li key={section.id} className="min-w-0">
               <a
                 href={`#faq-${section.id}`}
-                className="hover:bg-muted text-foreground inline-flex w-full items-center justify-between gap-3 whitespace-nowrap rounded-full border px-3 py-1.5 text-sm lg:whitespace-normal lg:rounded-md lg:border-transparent"
+                className="hover:bg-muted text-foreground inline-flex min-h-11 w-full items-center justify-between gap-3 rounded-full border px-4 py-2 text-sm lg:min-h-0 lg:rounded-md lg:border-transparent lg:px-3 lg:py-1.5"
               >
                 {section.title}
                 <span className="text-muted-foreground">
