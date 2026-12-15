@@ -12,35 +12,40 @@
       "start_local": "2026-06-19T15:00:00-05:00",
       "start_utc": "2026-06-19T20:00:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Road-America"
+      "source_url": "https://www.indycar.com/Schedule/2026/Road-America",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Practice 2",
       "start_local": "2026-06-20T10:00:00-05:00",
       "start_utc": "2026-06-20T15:00:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Road-America"
+      "source_url": "https://www.indycar.com/Schedule/2026/Road-America",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifying",
       "start_local": "2026-06-20T13:00:00-05:00",
       "start_utc": "2026-06-20T18:00:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Road-America"
+      "source_url": "https://www.indycar.com/Schedule/2026/Road-America",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Warmup",
       "start_local": "2026-06-21T10:00:00-05:00",
       "start_utc": "2026-06-21T15:00:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Road-America"
+      "source_url": "https://www.indycar.com/Schedule/2026/Road-America",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Race",
       "start_local": "2026-06-21T13:00:00-05:00",
       "start_utc": "2026-06-21T18:00:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Road-America"
+      "source_url": "https://www.indycar.com/Schedule/2026/Road-America",
+      "checked_on": "2026-11-29"
     }
   ],
   "results": {

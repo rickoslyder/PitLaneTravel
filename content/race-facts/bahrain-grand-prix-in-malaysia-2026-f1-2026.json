@@ -12,35 +12,40 @@
       "start_local": "2026-10-02T12:30:00+08:00",
       "start_utc": "2026-10-02T04:30:00Z",
       "tz": "Asia/Kuala_Lumpur",
-      "source_url": "https://www.formula1.com/en/racing/2026/bahrain"
+      "source_url": "https://www.formula1.com/en/racing/2026/bahrain",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Practice 2",
       "start_local": "2026-10-02T16:00:00+08:00",
       "start_utc": "2026-10-02T08:00:00Z",
       "tz": "Asia/Kuala_Lumpur",
-      "source_url": "https://www.formula1.com/en/racing/2026/bahrain"
+      "source_url": "https://www.formula1.com/en/racing/2026/bahrain",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Practice 3",
       "start_local": "2026-10-03T12:30:00+08:00",
       "start_utc": "2026-10-03T04:30:00Z",
       "tz": "Asia/Kuala_Lumpur",
-      "source_url": "https://www.formula1.com/en/racing/2026/bahrain"
+      "source_url": "https://www.formula1.com/en/racing/2026/bahrain",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifying",
       "start_local": "2026-10-03T16:00:00+08:00",
       "start_utc": "2026-10-03T08:00:00Z",
       "tz": "Asia/Kuala_Lumpur",
-      "source_url": "https://www.formula1.com/en/racing/2026/bahrain"
+      "source_url": "https://www.formula1.com/en/racing/2026/bahrain",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Race",
       "start_local": "2026-10-04T15:00:00+08:00",
       "start_utc": "2026-10-04T07:00:00Z",
       "tz": "Asia/Kuala_Lumpur",
-      "source_url": "https://www.formula1.com/en/racing/2026/bahrain"
+      "source_url": "https://www.formula1.com/en/racing/2026/bahrain",
+      "checked_on": "2026-11-29"
     }
   ],
   "results": {

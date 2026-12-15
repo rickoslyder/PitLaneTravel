@@ -644,6 +644,7 @@ export function RaceDetailsPage({
                 {nascar("weekend")}
                 <RaceWeekendTimeline
                   sessions={raceFacts?.sessions ?? []}
+                  note={raceFacts?.sessions_note ?? null}
                   otherRace={otherRace}
                   singleDay={raceTickets.flags.singleDay}
                   doubleHeader={raceTickets.flags.doubleHeader}

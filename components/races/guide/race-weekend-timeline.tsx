@@ -1,5 +1,8 @@
 import Link from "next/link"
-import { formatRaceCalendarDate } from "@/lib/race-datetime"
+import {
+  formatIsoCalendarDay,
+  formatRaceCalendarDate
+} from "@/lib/race-datetime"
 import { httpsSourceUrl, type RaceFactsSession } from "@/lib/race-facts"
 import { groupSessionsByDay } from "@/lib/race-weekend-days"
 
@@ -15,21 +18,32 @@ const RACE_NAME = /^(race|main race|grand prix|feature race|sprint race \d?)$/i
  * session keeps its local time, its official source and a cancelled mark.
  * It says nothing about a day without sessions.
  */
+function checkedLabel(checkedOn: string | null | undefined): string {
+  const value = checkedOn?.trim()
+  if (!value) return ""
+  const date = formatIsoCalendarDay(value)
+  return date ? ` · checked ${date}` : ""
+}
+
 export function RaceWeekendTimeline({
   sessions,
+  note = null,
   otherRace = null,
   singleDay = false,
   doubleHeader = null,
   circuitName = null
 }: {
   sessions: readonly RaceFactsSession[]
+  /** Wording for a race whose official source has not published session times. */
+  note?: string | null
   otherRace?: OtherRaceOfWeekend | null
   singleDay?: boolean
   doubleHeader?: { part: number; of: number } | null
   circuitName?: string | null
 }) {
   const days = groupSessionsByDay(sessions)
-  if (days.length === 0 && !otherRace) return null
+  const noteText = note?.trim()
+  if (days.length === 0 && !otherRace && !noteText) return null
   const oneDay = singleDay || days.length === 1
   return (
     <div className="space-y-4" data-race-weekend-timeline="">
@@ -94,6 +108,9 @@ export function RaceWeekendTimeline({
                           >
                             Official source
                           </a>
+                          <span className="text-muted-foreground">
+                            {checkedLabel(session.checked_on)}
+                          </span>
                         </>
                       ) : null}
                     </p>
@@ -110,6 +127,7 @@ export function RaceWeekendTimeline({
           day after.
         </p>
       ) : null}
+      {noteText ? <p className="rg-small">{noteText}</p> : null}
       {otherRace ? (
         <p className="rg-small" data-other-race="">
           Also this weekend:{" "}
