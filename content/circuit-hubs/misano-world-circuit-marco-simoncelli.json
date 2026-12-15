@@ -200,7 +200,7 @@
         {
           "id": "accessibility",
           "title": "Accessibility",
-          "intro": "Visitors with a recognized disability of 74% or more get free entry to the 2027 Grand Prix by registering on the circuit's event page and showing their certificate and ID on arrival. A companion gets in free only if the certificate says one is needed.",
+          "intro": "Visitors with a recognised disability of 74% or more get free entry to the 2027 Grand Prix by registering on the circuit's event page and showing their certificate and ID on arrival. A companion gets in free only if the certificate says one is needed.",
           "items": [
             {
               "label": "Where you sit",
@@ -232,7 +232,7 @@
               "text": "Hearing protection isn't mandatory, but the circuit strongly recommends it, especially for children."
             },
             {
-              "text": "The circuit says the event program will be posted on the Grand Prix page closer to the race. Check it and the shuttle plan before you choose where to stay."
+              "text": "The circuit says the event programme will be posted on the Grand Prix page closer to the race. Check it and the shuttle plan before you choose where to stay."
             }
           ],
           "body": null
