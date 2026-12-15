@@ -507,12 +507,16 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     ],
     author: "President.az",
     sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_7.jpg",
-    credit: "Photo: President.az, CC BY 4.0, via Wikimedia Commons",
+      "https://commons.wikimedia.org/wiki/File:Four_Seasons_Hotel_Baku_during_2019_Formula-1_Azerbaijan_Grand_Prix.jpg",
+    credit:
+      "Photo: President.az, CC BY 4.0, via Wikimedia Commons. Cropped from the original.",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_7.jpg" target="_blank" rel="noopener noreferrer">President.az</a>, via <a href="https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_7.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Four_Seasons_Hotel_Baku_during_2019_Formula-1_Azerbaijan_Grand_Prix.jpg" target="_blank" rel="noopener noreferrer">President.az</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Four_Seasons_Hotel_Baku_during_2019_Formula-1_Azerbaijan_Grand_Prix.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Cropped from the original.',
     licence: "CC BY 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/4.0"
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0",
+    alt: "Spectators fill a grandstand beside the Baku City Circuit, facing the Four Seasons Hotel across the track on a clear day.",
+    caption:
+      "A grandstand opposite the Four Seasons Hotel at the 2019 Azerbaijan Grand Prix."
   },
   {
     circuitSlug: "baku-city-circuit",
@@ -1182,6 +1186,27 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     alt: "The Indianapolis Motor Speedway infield road course and grandstands, seen from a spectator stand on a sunny May day."
   },
   {
+    circuitSlug: "indianapolis-motor-speedway-road-course",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "tpsdave",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Indianapolis-motor-speedway-1848561.jpg",
+    credit:
+      "Photo: tpsdave, CC0, via Wikimedia Commons. Cropped from the original.",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Indianapolis-motor-speedway-1848561.jpg" target="_blank" rel="noopener noreferrer">tpsdave</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Indianapolis-motor-speedway-1848561.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Cropped from the original.',
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    alt: "Aerial view of Indianapolis Motor Speedway looking north, with the road course winding through the infield of the oval and grandstands along the main straight.",
+    caption:
+      "Indianapolis Motor Speedway from the air in 2016, with the road course inside the oval."
+  },
+  {
     circuitSlug: "istanbul-park",
     slot: "photo-getting-there",
     sizes: [
@@ -1358,6 +1383,26 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 1800, height: 1012 }
     ],
     author: "Trinidade",
+    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
+    credit:
+      "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons. Cropped from the original.",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Trinidade</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Cropped from the original.',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    alt: "Spectators in a roofed grandstand look along the floodlit straight and pit lane of Losail International Circuit at night.",
+    caption:
+      "Fans watch the MotoGP race under the floodlights at Losail, now Lusail, in 2013."
+  },
+  {
+    circuitSlug: "lusail-international-circuit",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 500 },
+      { width: 1200, height: 750 },
+      { width: 1800, height: 1125 }
+    ],
+    author: "Trinidade",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG",
     credit:
@@ -1367,42 +1412,8 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     licence: "CC BY-SA 3.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     alt: "The Losail International Circuit title board over the track at night, with floodlights and hospitality tents behind.",
-    caption: "The title board at Losail International Circuit, now Lusail."
-  },
-  {
-    circuitSlug: "lusail-international-circuit",
-    slot: "photo-overview",
-    sizes: [
-      { width: 800, height: 450 },
-      { width: 1200, height: 675 },
-      { width: 1800, height: 1012 }
-    ],
-    author: "Trinidade",
-    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
-    credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
-    creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Trinidade</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
-    licence: "CC BY-SA 3.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
-    alt: "Spectators in a roofed grandstand look along the floodlit straight and pit lane of Losail International Circuit at night.",
-    caption:
-      "Fans watch the MotoGP race under the floodlights at Losail, now Lusail, in 2013.",
+    caption: "The title board at Losail International Circuit, now Lusail.",
     creditPage: true
-  },
-  {
-    circuitSlug: "lusail-international-circuit",
-    slot: "photo-overview-mobile",
-    sizes: [{ width: 960, height: 1200 }],
-    author: "Trinidade",
-    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
-    credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
-    creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Trinidade</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
-    licence: "CC BY-SA 3.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
-    alt: "Spectators in a roofed grandstand look along the floodlit straight and pit lane of Losail International Circuit at night.",
-    caption:
-      "Fans watch the MotoGP race under the floodlights at Losail, now Lusail, in 2013."
   },
   {
     circuitSlug: "lusail-international-circuit",
@@ -1595,14 +1606,18 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 1200, height: 675 },
       { width: 1800, height: 1012 }
     ],
-    author: "Bassfish22",
+    author: "Bobak Ha'Eri",
     sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Miami_Grand_Prix_startfinish.jpg",
-    credit: "Photo: Bassfish22, CC BY-SA 4.0, via Wikimedia Commons",
+      "https://commons.wikimedia.org/wiki/File:2026-0119_CFP_NCG_pregame_view_-_exterior.jpeg",
+    credit:
+      "Photo: Bobak Ha'Eri, CC BY 3.0, via Wikimedia Commons. Cropped from the original.",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Miami_Grand_Prix_startfinish.jpg" target="_blank" rel="noopener noreferrer">Bassfish22</a>, via <a href="https://commons.wikimedia.org/wiki/File:Miami_Grand_Prix_startfinish.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
-    licence: "CC BY-SA 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:2026-0119_CFP_NCG_pregame_view_-_exterior.jpeg" target="_blank" rel="noopener noreferrer">Bobak Ha\'Eri</a>, <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:2026-0119_CFP_NCG_pregame_view_-_exterior.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Cropped from the original.',
+    licence: "CC BY 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/3.0",
+    alt: "Hard Rock Stadium in Miami Gardens under its white canopy roof, seen across the paved apron outside, with palm trees and a cloudy sky.",
+    caption:
+      "Hard Rock Stadium, which the Miami International Autodrome runs around, in January 2026."
   },
   {
     circuitSlug: "miami-international-autodrome",

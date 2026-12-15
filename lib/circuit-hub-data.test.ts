@@ -1594,36 +1594,39 @@ describe("free-source photographs for Chang, Lusail and Madring", () => {
 
   it("replaces the Lusail hero, overview and getting-there but keeps the stand", () => {
     const hero = findCircuitPhoto(lusail, "photo-hero")
+    // The grandstand view leads the page: the title board runs the full
+    // width of its frame, so the hero's crop cut it off.
     expect(hero).toMatchObject({
+      author: "Trinidade",
+      licence: "CC BY-SA 3.0",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
+      credit:
+        "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons. Cropped from the original."
+    })
+    expect(hero?.caption).toBe(
+      "Fans watch the MotoGP race under the floodlights at Losail, now Lusail, in 2013."
+    )
+
+    // The title board sits in the overview panel at the panel's own 16:10,
+    // which keeps its full width. A portrait crop would cut it, so there is
+    // no separate phone crop.
+    const overview = findCircuitPhoto(lusail, "photo-overview")
+    expect(overview).toMatchObject({
       author: "Trinidade",
       licence: "CC BY-SA 3.0",
       sourcePageUrl:
         "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG",
       credit:
-        "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons. Cropped from the original."
-    })
-    expect(hero?.caption).toBe(
-      "The title board at Losail International Circuit, now Lusail."
-    )
-
-    const overview = findCircuitPhoto(lusail, "photo-overview")
-    expect(overview).toMatchObject({
-      author: "Trinidade",
-      licence: "CC BY-SA 3.0",
-      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
-      credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
+        "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons. Cropped from the original.",
+      caption: "The title board at Losail International Circuit, now Lusail.",
       creditPage: true,
       sizes: [
-        { width: 800, height: 450 },
-        { width: 1200, height: 675 },
-        { width: 1800, height: 1012 }
+        { width: 800, height: 500 },
+        { width: 1200, height: 750 },
+        { width: 1800, height: 1125 }
       ]
     })
-    expect(findCircuitPhoto(lusail, "photo-overview-mobile")).toMatchObject({
-      author: "Trinidade",
-      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
-      sizes: [{ width: 960, height: 1200 }]
-    })
+    expect(findCircuitPhoto(lusail, "photo-overview-mobile")).toBeNull()
 
     const gettingThere = findCircuitPhoto(lusail, "photo-getting-there")
     expect(gettingThere).toMatchObject({
@@ -1667,10 +1670,6 @@ describe("free-source photographs for Chang, Lusail and Madring", () => {
         expect(webpSize(file)).toEqual(size)
       }
     }
-    expect(webpSize(fileFor(lusail, "photo-overview-mobile", 960))).toEqual({
-      width: 960,
-      height: 1200
-    })
   })
 
   it("adds a Madring overview of the IFEMA entrance without touching the hero", () => {

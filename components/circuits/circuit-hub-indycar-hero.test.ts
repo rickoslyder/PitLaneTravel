@@ -19,7 +19,6 @@ const VENUES = [
   "Streets of Arlington",
   "Barber Motorsports Park",
   "Streets of Long Beach",
-  "Indianapolis Motor Speedway Road Course",
   "Streets of Detroit",
   "Road America",
   "Mid-Ohio Sports Car Course",
@@ -94,14 +93,15 @@ describe("circuit page heroes at IndyCar venues", () => {
     expect(text(html)).not.toContain(LOCATOR)
   })
 
-  it.each(["Circuit de Barcelona-Catalunya", "Indianapolis Motor Speedway"])(
-    "keeps the licensed circuit hero for %s",
-    name => {
-      const html = heroSection(name)
-      expect(html).not.toContain("data-indycar-photo")
-      expect(html).not.toContain(INDYCAR_VENUE_PHOTOS[slugify(name)]!.hero!.src)
-    }
-  )
+  it.each([
+    "Circuit de Barcelona-Catalunya",
+    "Indianapolis Motor Speedway",
+    "Indianapolis Motor Speedway Road Course"
+  ])("keeps the licensed circuit hero for %s", name => {
+    const html = heroSection(name)
+    expect(html).not.toContain("data-indycar-photo")
+    expect(html).not.toContain(INDYCAR_VENUE_PHOTOS[slugify(name)]!.hero!.src)
+  })
 
   it("lists each circuit page once under its hero's uses", () => {
     for (const [slug] of VENUES) {
