@@ -136,7 +136,10 @@ export default async function PlanPage() {
 
   return (
     <PageContainer className="pb-section">
-      <SiteBreadcrumb items={[homeCrumb, planCrumb]} />
+      <SiteBreadcrumb
+        items={[homeCrumb, planCrumb]}
+        linkClassName="inline-flex min-h-11 items-center"
+      />
       <PageIntro
         title="Plan your trip"
         lede={

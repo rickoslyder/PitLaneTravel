@@ -19,8 +19,6 @@ export type GuideHubEntry = {
   series: GuideSeries
   /** The venue the whole guide is about. */
   circuitSlug?: string
-  /** A race-card photograph, for a venue with no circuit-page photograph. */
-  raceCardSrc?: string
 }
 
 export const GUIDE_HUB: Readonly<Record<string, GuideHubEntry>> = {
@@ -55,8 +53,7 @@ export const GUIDE_HUB: Readonly<Record<string, GuideHubEntry>> = {
   "motogp-2027-first-timer-guide": { series: "motogp" },
   "motogp-sachsenring-2027-tickets-travel-guide": {
     series: "motogp",
-    circuitSlug: "sachsenring",
-    raceCardSrc: "/images/race-cards/sachsenring-motogp.webp"
+    circuitSlug: "sachsenring"
   },
   "24-hours-of-le-mans-2027-first-timer-guide": {
     series: "wec",

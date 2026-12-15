@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
-import { hubPhoto, photoSourceName, raceCardHubPhoto } from "@/lib/hub-photos"
+import { hubPhoto, photoSourceName } from "@/lib/hub-photos"
 
 describe("hubPhoto", () => {
   it("returns the circuit hub photograph with its full credit", () => {
@@ -27,13 +27,33 @@ describe("hubPhoto", () => {
     expect(hubPhoto("no-such-circuit")).toBeNull()
   })
 
-  it("reads a race-card photograph by its file", () => {
-    const photo = raceCardHubPhoto(
-      "/images/race-cards/sachsenring-motogp.webp",
-      "sachsenring"
+  it("shows the venue at Assen, not the riders", () => {
+    const photo = hubPhoto("tt-circuit-assen")
+    expect(photo?.src).toContain("assen-main-grandstand-2006")
+    expect(photo?.src).not.toContain("motogp-leaders")
+    expect(photo?.licence).toBe("CC BY-SA 3.0")
+    expect(photo?.sourceUrl).toBe(
+      "https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg"
     )
-    expect(photo?.author).toBe("Neuwieser")
-    expect(raceCardHubPhoto("/images/race-cards/missing.webp", "x")).toBeNull()
+  })
+
+  it("shows the Sachsenring from the air, credited and on disk", () => {
+    const photo = hubPhoto("sachsenring")
+    expect(photo?.src).toBe("/images/circuits/sachsenring/photo-hero-1200.webp")
+    expect(photo?.author).toBe("Carsten Steger")
+    expect(photo?.licence).toBe("CC BY-SA 4.0")
+    expect(photo?.sourceUrl).toContain("Aerial_image_of_Sachsenring")
+    for (const width of [768, 1200, 1800]) {
+      expect(
+        existsSync(
+          path.join(
+            process.cwd(),
+            "public/images/circuits/sachsenring",
+            `photo-hero-${width}.webp`
+          )
+        )
+      ).toBe(true)
+    }
   })
 
   it("names the site a file page is on", () => {

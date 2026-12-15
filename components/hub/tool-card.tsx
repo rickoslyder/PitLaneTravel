@@ -33,7 +33,7 @@ export function ToolCard({
         <h3 className="text-foreground text-lg font-semibold">
           <Link
             href={href}
-            className="after:absolute after:inset-0 hover:underline"
+            className="inline-flex min-h-11 items-center after:absolute after:inset-0 hover:underline"
           >
             {title}
           </Link>

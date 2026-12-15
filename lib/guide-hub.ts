@@ -4,7 +4,7 @@ import {
   type GuideSeries
 } from "@/data/guide-hub"
 import type { Guide } from "@/lib/guides"
-import { hubPhoto, raceCardHubPhoto, type HubPhoto } from "@/lib/hub-photos"
+import { hubPhoto, type HubPhoto } from "@/lib/hub-photos"
 
 export type HubGuide = {
   guide: Guide
@@ -16,9 +16,6 @@ export type HubGuide = {
 export function guideHubPhoto(slug: string): HubPhoto | null {
   const entry = guideHubEntry(slug)
   if (!entry?.circuitSlug) return null
-  if (entry.raceCardSrc) {
-    return raceCardHubPhoto(entry.raceCardSrc, entry.circuitSlug)
-  }
   return hubPhoto(entry.circuitSlug)
 }
 

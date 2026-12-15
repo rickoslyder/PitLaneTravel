@@ -10,10 +10,10 @@
 import {
   circuitPhotoSrc,
   findCircuitPhoto,
-  type CircuitPhoto
+  type CircuitPhoto,
+  type CircuitPhotoSlot
 } from "@/data/circuit-photos"
 import { INDYCAR_VENUE_PHOTOS } from "@/data/indycar-venue-photos"
-import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
 import { circuitCreditName } from "@/lib/image-credits"
 
 export type HubPhoto = {
@@ -58,12 +58,26 @@ export function photoSourceName(url: string): string {
 }
 
 /**
- * The venue's credited hero photograph, in the file nearest 1200 px wide.
- * Circuit hub photographs come first, then the IndyCar venue photographs.
+ * Venues whose hero photograph is an action shot of riders or cars. A hub card
+ * shows the venue itself, so these use the venue photograph filed under the
+ * given slot instead.
+ */
+const HUB_VENUE_SLOT: Readonly<Record<string, CircuitPhotoSlot>> = {
+  // Hero: MotoGP riders at speed. Overview: the main grandstand.
+  "tt-circuit-assen": "photo-overview"
+}
+
+/**
+ * The venue's credited photograph, in the file nearest 1200 px wide. It is the
+ * hero photograph, or the venue shot named in HUB_VENUE_SLOT. Circuit hub
+ * photographs come first, then the IndyCar venue photographs.
  */
 export function hubPhoto(circuitSlug: string): HubPhoto | null {
   const venue = circuitCreditName(circuitSlug)
-  const hero = findCircuitPhoto(circuitSlug, "photo-hero")
+  const preferredSlot = HUB_VENUE_SLOT[circuitSlug]
+  const hero =
+    (preferredSlot ? findCircuitPhoto(circuitSlug, preferredSlot) : null) ??
+    findCircuitPhoto(circuitSlug, "photo-hero")
   if (hero) {
     const size = pickSize(hero.sizes, 1200)
     return {
@@ -98,29 +112,4 @@ export function hubPhoto(circuitSlug: string): HubPhoto | null {
     }
   }
   return null
-}
-
-/**
- * A race-card photograph by its file path, for a venue that has a race-card
- * photograph and no circuit hub one. Returns null for an unknown path.
- */
-export function raceCardHubPhoto(
-  src: string,
-  circuitSlug: string
-): HubPhoto | null {
-  const photo = RACE_CARD_PHOTOS.find(entry => entry.src === src)
-  if (!photo) return null
-  return {
-    circuitSlug,
-    venue: circuitCreditName(circuitSlug),
-    src: photo.src,
-    width: 1600,
-    height: 900,
-    alt: photo.alt,
-    author: photo.author,
-    licence: photo.licence,
-    licenceUrl: photo.licenceUrl,
-    sourceUrl: photo.commonsUrl,
-    sourceName: photo.sourceName ?? photoSourceName(photo.commonsUrl)
-  }
 }

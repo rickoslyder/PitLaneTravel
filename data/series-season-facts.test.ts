@@ -72,6 +72,9 @@ describe("2027 season facts", () => {
         expect(photo.licence.length).toBeGreaterThan(0)
         expect(photo.licenceUrl).toMatch(/^https:\/\//)
         expect(photo.sourceUrl).toMatch(/^https:\/\//)
+        // A venue card shows the venue, not riders or cars at speed.
+        expect(photo.src, photo.src).not.toContain("motogp-leaders")
+        expect(photo.src, photo.src).not.toContain("sachsenring-motogp")
         expect(
           existsSync(path.join(root, "public", photo.src)),
           photo.src

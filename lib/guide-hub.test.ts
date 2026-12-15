@@ -38,6 +38,12 @@ describe("guide hub", () => {
     }
   })
 
+  it("shows the Sachsenring venue, not a bike on track, on its guide", () => {
+    const photo = guideHubPhoto("motogp-sachsenring-2027-tickets-travel-guide")
+    expect(photo?.src).toContain("/images/circuits/sachsenring/")
+    expect(photo?.src).not.toContain("race-cards")
+  })
+
   it("gives a series-wide guide no photograph", () => {
     expect(guideHubPhoto("f1-race-trip-cost-2027")).toBeNull()
     expect(guideHubPhoto("not-a-guide")).toBeNull()
