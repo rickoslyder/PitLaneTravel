@@ -1,7 +1,9 @@
 {
   "slug": "streets-of-detroit",
   "sources": [
-    "https://www.detroitgp.com/plan-your-visit/parking"
+    "https://www.detroitgp.com/plan-your-visit/parking",
+    "https://www.detroitgp.com/event-info/traffic-updates",
+    "https://www.thepeoplemover.com/schedule"
   ],
   "keyFacts": {
     "nearestAirports": [
@@ -36,7 +38,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "The Detroit Grand Prix runs on the streets of downtown Detroit, by the riverfront and the Renaissance Center. Free public transport runs right into the venue, and driving in means dealing with closed roads and garages. The details below are from 2026, and the 2027 plan hasn't been published yet. Checked November 29, 2026.",
+      "intro": "The Detroit Grand Prix runs on the streets of downtown Detroit, by the riverfront and the Renaissance Center. Free public transport runs right into the venue, and driving in means dealing with closed roads and garages. The parking and drop-off details below are the organiser's current ones, and the road closures are from the 2026 race, as the 2027 closure plan hasn't been published yet. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -72,9 +74,30 @@
         {
           "id": "road-closures",
           "title": "Road closures",
-          "intro": "Downtown streets around the venue close for race weekend. The confirmed list of closures is pending, so check the City of Detroit's race-weekend notice before you drive in.",
-          "items": null,
-          "body": null
+          "intro": "For the 2026 race, on May 29–31, 2026, downtown streets around the venue closed from May 26 and reopened at 5:00 AM between June 2 and June 4, 2026. The list below is the organiser's Grand Prix closure notice, and the 2027 plan hasn't been published yet. Checked December 15, 2026.",
+          "items": [
+            {
+              "label": "Until 5:00 AM on June 2",
+              "text": "Woodward between Larned and State Street, full closure. Cadillac Square from Randolph to Bates, local traffic only, and from Bates to Woodward, full closure."
+            },
+            {
+              "label": "Until 5:00 AM on June 3",
+              "text": "Atwater from Civic Center Drive to Bates, local traffic only, and from Bates to Riopelle, full closure. Bates from Jefferson to Atwater, full closure."
+            },
+            {
+              "label": "Until 5:00 AM on June 4",
+              "text": "Beaubien from Larned to Jefferson, full closure, and from Jefferson to Atwater, local traffic only. Renaissance Drive, local traffic only. Randolph from Larned to Jefferson, St. Antoine from Larned to Atwater and Rivard from Larned to Atwater, full closures."
+            },
+            {
+              "label": "Also until 5:00 AM on June 4",
+              "text": "The I-375 northbound and southbound service drive from Larned to Jefferson, eastbound, full closure. Eastbound Jefferson at M-10 to Rivard, full closure. Southbound M-10 from the Larned exit (Exit 1B) to Griswold, full closure."
+            },
+            {
+              "label": "Kept open",
+              "text": "I-375 southbound stayed open for local traffic only, and Jefferson stayed open via I-375 for local and tunnel traffic only. The Detroit Windsor Tunnel stayed open at all times."
+            }
+          ],
+          "body": "The list leaves out local and regional road projects, so the organiser asks drivers to follow the signs and check GPS for routing."
         }
       ]
     },
@@ -87,8 +110,21 @@
         {
           "id": "detroit-people-mover-free",
           "title": "Detroit People Mover (free)",
-          "intro": "The People Mover is free and accessible. Get off at Financial District, Millender or Renaissance Center, all inside the venue. Race-weekend operating hours are pending, so check them before you travel.",
-          "items": null,
+          "intro": "The People Mover is free and accessible. Get off at Financial District, Millender or Renaissance Center, all inside the venue. For the 2026 race, on May 29–31, 2026, it ran from 5:00 AM to 12:00 AM on Friday and Saturday and from 5:00 AM to 11:00 PM on Sunday, with trains arriving on average in under eight minutes. The 2027 race-weekend hours haven't been published yet. Checked December 15, 2026.",
+          "items": [
+            {
+              "label": "Regular hours",
+              "text": "Monday to Friday 6:30 AM to 12:00 AM, Saturday 10:00 AM to 12:00 AM and Sunday 10:00 AM to 10:00 PM, so the 2026 race days started at 5:00 AM instead of the usual 10:00 AM weekend start."
+            },
+            {
+              "label": "Millender Center",
+              "text": "On non-event days the Level 2 skybridge is open 6:00 AM to 8:00 PM, and after 8:00 PM you can still leave the station for the street."
+            },
+            {
+              "label": "Renaissance Center",
+              "text": "The Jefferson Avenue street-level entrance is open every service day. Inside the building, access is 6:30 AM to 10:00 PM Monday to Friday and 10:00 AM to 10:00 PM on weekends."
+            }
+          ],
           "body": null
         },
         {
