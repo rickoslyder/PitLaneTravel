@@ -12,7 +12,13 @@ import { ticketKeyFact } from "@/lib/race-key-facts"
 
 export const TICKETS_NOT_ON_SALE = "Tickets not on sale yet"
 
-const SERIES_WITH_SALE_COPY = new Set(["indycar", "wec", "motogp", "formula-e"])
+const SERIES_WITH_SALE_COPY = new Set([
+  "indycar",
+  "wec",
+  "motogp",
+  "formula-e",
+  "nascar"
+])
 
 export type RaceTicketNotice = {
   kind: "on_sale" | "not_on_sale"
@@ -105,7 +111,7 @@ export function raceTicketState(input: {
 }
 
 /**
- * Hero and card sentence for IndyCar, WEC, MotoGP and Formula E when the page
+ * Hero and card sentence for IndyCar, WEC, MotoGP, Formula E and NASCAR when the page
  * would otherwise say tickets are not listed. Other series keep the existing
  * note.
  */

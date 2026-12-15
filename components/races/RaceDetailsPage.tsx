@@ -109,6 +109,12 @@ const IndyCarRaceSummary = dynamic(() =>
     mod => mod.IndyCarRaceSummary
   )
 )
+// Schedule and venue data load only on NASCAR race pages.
+const NascarWeekendGuide = dynamic(() =>
+  import("@/components/nascar/nascar-weekend-guide").then(
+    mod => mod.NascarWeekendGuide
+  )
+)
 const RaceItinerary = dynamic(
   () => import("./RaceItinerary").then(mod => mod.RaceItinerary),
   { loading: () => <TabLoadingSpinner /> }
@@ -151,6 +157,8 @@ interface RaceDetailsPageProps {
   indyCarGuide?: boolean
   /** The venue guide's "Dates" line for the key facts. */
   indyCarKeyFactsDates?: string | null
+  /** Slug of the NASCAR weekend this race is: the weekend guide renders below the hero. */
+  nascarWeekendSlug?: string | null
   /** The catalogue holds ticket or package rows for this race. */
   hasTicketRows?: boolean
 }
@@ -207,6 +215,7 @@ export function RaceDetailsPage({
   finishedRaceFollowOn,
   indyCarGuide = false,
   indyCarKeyFactsDates = null,
+  nascarWeekendSlug = null,
   hasTicketRows = false
 }: RaceDetailsPageProps) {
   const { announce, announcerRef, Announcer } = useAnnouncer()
@@ -564,6 +573,12 @@ export function RaceDetailsPage({
       ) : indyCarGuide ? null : (
         <RaceKeyFacts race={race} />
       )}
+
+      {nascarWeekendSlug ? (
+        <div className="pt-4">
+          <NascarWeekendGuide weekendSlug={nascarWeekendSlug} />
+        </div>
+      ) : null}
 
       {indyCarGuide ? (
         <div className="pt-4">

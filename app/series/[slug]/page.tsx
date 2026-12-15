@@ -3,7 +3,15 @@ import { notFound } from "next/navigation"
 import Link from "next/link"
 import { Metadata } from "next"
 import { getSeriesBySlugAction } from "@/actions/db/series-actions"
-import { formatFormulaESeason, pluralizeEventNoun } from "@/lib/series"
+import {
+  formatFormulaESeason,
+  pluralizeEventNoun,
+  REPO_SERVED_SERIES_SLUGS
+} from "@/lib/series"
+import { SERIES_BY_SLUG } from "@/config/series"
+import type { SelectSeries } from "@/db/schema/series-schema"
+import { NascarSeriesHub } from "@/components/nascar/nascar-series-hub"
+import { nascarWeekends, NASCAR_SERIES_SLUG } from "@/lib/nascar/weekends"
 import {
   getSeriesCalendarAction,
   listSeriesTicketedRaceIdsAction
@@ -31,7 +39,40 @@ interface SeriesPageProps {
   params: Promise<{ slug: string }>
 }
 
-const loadSeries = cache(async (slug: string) => getSeriesBySlugAction(slug))
+/**
+ * A series that is served from files in the repository has a page before its
+ * database row exists. The row, once it exists, wins and can deactivate it.
+ */
+function repoSeriesFor(slug: string): SelectSeries | null {
+  const definition = SERIES_BY_SLUG[slug]
+  if (!definition || !REPO_SERVED_SERIES_SLUGS.includes(slug)) return null
+  return {
+    id: `repo-${slug}`,
+    name: definition.name,
+    shortName: definition.shortName,
+    slug: definition.slug,
+    governingBody: definition.governingBody,
+    eventNoun: definition.eventNoun,
+    seasonLabel: definition.seasonLabel ?? null,
+    logoUrl: null,
+    accentColor: definition.accentColor,
+    description: definition.description,
+    isActive: true,
+    sortOrder: definition.sortOrder,
+    dataProvider: definition.dataProvider,
+    createdAt: new Date(0),
+    updatedAt: new Date(0)
+  } as SelectSeries
+}
+
+const loadSeries = cache(async (slug: string) => {
+  const result = await getSeriesBySlugAction(slug)
+  if (result.isSuccess && result.data) return result
+  const fallback = repoSeriesFor(slug)
+  return fallback
+    ? { isSuccess: true as const, message: "Series from files", data: fallback }
+    : result
+})
 
 export async function generateMetadata({
   params
@@ -78,6 +119,16 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
   )
 
   const upcoming = (races ?? []).filter(r => isActiveRaceStatus(r.status))
+  const nascarRacePaths: Record<string, string> =
+    series.slug === NASCAR_SERIES_SLUG
+      ? Object.fromEntries(
+          nascarWeekends().flatMap(weekend =>
+            upcoming.some(race => race.slug === weekend.slug)
+              ? [[weekend.slug, `/races/${weekend.slug}`]]
+              : []
+          )
+        )
+      : {}
   const upcomingIds = upcoming.map(race => race.id)
   const [ticketedRaceIds, coverageResult] = await Promise.all([
     listSeriesTicketedRaceIdsAction(upcomingIds),
@@ -141,38 +192,44 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
           )}
         </header>
 
-        <section className="space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold">
-              Upcoming {pluralizeEventNoun(series.eventNoun)}
-            </h2>
-            <Link
-              href="/races"
-              className="text-primary text-sm hover:underline"
-            >
-              View full calendar →
-            </Link>
-          </div>
+        {series.slug === NASCAR_SERIES_SLUG ? (
+          <NascarSeriesHub racePaths={nascarRacePaths} />
+        ) : null}
 
-          {upcoming.length > 0 ? (
-            <RaceGrid
-              races={upcoming}
-              viewType="grid"
-              coverageByRaceId={coverageMap}
-              ticketedRaceIds={ticketedRaceIds ?? undefined}
-              imageSizes={SERIES_CARD_SIZES}
-            />
-          ) : (
-            <div className="text-muted-foreground rounded-lg border border-dashed p-10 text-center">
-              The {series.name} calendar is being finalised. Check back soon or
-              browse the{" "}
-              <Link href="/races" className="text-primary hover:underline">
-                full race calendar
+        {series.slug === NASCAR_SERIES_SLUG && upcoming.length === 0 ? null : (
+          <section className="space-y-4">
+            <div className="flex items-center justify-between">
+              <h2 className="text-2xl font-bold">
+                Upcoming {pluralizeEventNoun(series.eventNoun)}
+              </h2>
+              <Link
+                href="/races"
+                className="text-primary text-sm hover:underline"
+              >
+                View full calendar →
               </Link>
-              .
             </div>
-          )}
-        </section>
+
+            {upcoming.length > 0 ? (
+              <RaceGrid
+                races={upcoming}
+                viewType="grid"
+                coverageByRaceId={coverageMap}
+                ticketedRaceIds={ticketedRaceIds ?? undefined}
+                imageSizes={SERIES_CARD_SIZES}
+              />
+            ) : (
+              <div className="text-muted-foreground rounded-lg border border-dashed p-10 text-center">
+                The {series.name} calendar is being finalised. Check back soon
+                or browse the{" "}
+                <Link href="/races" className="text-primary hover:underline">
+                  full race calendar
+                </Link>
+                .
+              </div>
+            )}
+          </section>
+        )}
       </div>
     </>
   )

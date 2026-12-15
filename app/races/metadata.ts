@@ -3,7 +3,7 @@ import { pageSeo } from "@/lib/site-metadata"
 
 export const racesPageTitle = "Motorsport Race Calendar | PitLane Travel"
 export const racesPageDescription =
-  "The full race calendar across Formula 1, MotoGP, Formula E, IndyCar and WEC. Compare venues, explore circuits, and plan your race weekend with confidence."
+  "The full race calendar across Formula 1, MotoGP, Formula E, IndyCar, NASCAR Cup Series and WEC. Compare venues, explore circuits, and plan your race weekend with confidence."
 
 const seo = pageSeo("/races")
 

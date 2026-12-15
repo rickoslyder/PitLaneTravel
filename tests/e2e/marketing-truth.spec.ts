@@ -26,7 +26,8 @@ const fiveSeriesPatterns: Array<{ label: string; pattern: RegExp }> = [
   { label: "Formula E", pattern: /Formula E/ },
   { label: "MotoGP", pattern: /MotoGP/ },
   { label: "IndyCar", pattern: /IndyCar/ },
-  { label: "WEC", pattern: /\bWEC\b/ }
+  { label: "WEC", pattern: /\bWEC\b/ },
+  { label: "NASCAR", pattern: /NASCAR/ }
 ]
 
 describe("PLT-006 public marketing truth", () => {
@@ -41,8 +42,8 @@ describe("PLT-006 public marketing truth", () => {
     })
   })
 
-  describe("five-series public catalogue remains", () => {
-    it("keeps F1, Formula E, MotoGP, IndyCar and WEC on the public homepage surface", () => {
+  describe("six-series public catalogue remains", () => {
+    it("keeps F1, Formula E, MotoGP, IndyCar, WEC and NASCAR on the public homepage surface", () => {
       const surface = combinedSource([
         "components/landing/hero.tsx",
         "config/brand.ts",
@@ -117,9 +118,12 @@ describe("PLT-006 public marketing truth", () => {
       expect(packages).toMatch(/\/races/)
     })
 
-    it("keeps the five series on the grandstand catalogue surface", () => {
+    // The grandstand catalogue lists the series that have seat guides.
+    it("keeps the five series with seat guides on the grandstand catalogue surface", () => {
       const grandstands = readPublicSource("app/circuits/grandstands/page.tsx")
-      for (const series of fiveSeriesPatterns) {
+      for (const series of fiveSeriesPatterns.filter(
+        entry => entry.label !== "NASCAR"
+      )) {
         expect(
           grandstands,
           `${series.label} must remain on the grandstand catalogue surface`

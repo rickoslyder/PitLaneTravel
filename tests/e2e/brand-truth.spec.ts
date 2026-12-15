@@ -237,7 +237,7 @@ describe("PLT-008 brand truth", () => {
         }
         expect(source).not.toMatch(/self-directed travellers/i)
         expect(source).not.toMatch(
-          /Compare races\s+across Formula 1, Formula E, MotoGP, IndyCar and WEC/i
+          /Compare races\s+across Formula 1, Formula E, MotoGP, IndyCar, NASCAR Cup Series and WEC/i
         )
       }
     })
@@ -357,8 +357,8 @@ describe("#23 Go like you've been before copy", () => {
     expect(about).toContain(
       "Written for the person in the grandstand, not the brochure."
     )
-    expect(about).toContain("Five series")
-    expect(about).toContain("F1, MotoGP, IndyCar, WEC and Formula E, side by side.")
+    expect(about).toContain("Six series")
+    expect(about).toContain("F1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E, side by side.")
     expect(about).toContain("Dated, sourced detail on seats, rules and getting home.")
     expect(about).toContain("What you can do here")
     expect(about).toContain("Find tickets")

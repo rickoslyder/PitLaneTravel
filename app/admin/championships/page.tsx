@@ -9,9 +9,9 @@ export default async function ChampionshipsAdminPage() {
       <div>
         <h2 className="text-2xl font-bold tracking-tight">Championships</h2>
         <p className="text-muted-foreground">
-          Top-level racing series (F1, Formula E, MotoGP, IndyCar, WEC). Distinct
-          from &ldquo;Supporting Series&rdquo;, which are support races within a
-          race weekend.
+          Top-level racing series (F1, Formula E, MotoGP, IndyCar, WEC, NASCAR
+          Cup Series). Distinct from &ldquo;Supporting Series&rdquo;, which are
+          support races within a race weekend.
         </p>
       </div>
 
