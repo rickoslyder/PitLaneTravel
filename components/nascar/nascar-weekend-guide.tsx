@@ -1,0 +1,382 @@
+import Link from "next/link"
+import { ExternalLink } from "lucide-react"
+import { AirportDriveCards } from "@/components/race-trip/airport-drive-cards"
+import { AreaPicker } from "@/components/race-trip/area-picker"
+import { AvailabilityChip } from "@/components/race-trip/availability-chip"
+import { CheckedStamp } from "@/components/race-trip/checked-stamp"
+import { CircuitTypeChip } from "@/components/race-trip/circuit-type-chip"
+import { FactCards } from "@/components/race-trip/fact-cards"
+import { InternationalStrip } from "@/components/race-trip/international-strip"
+import { PriceByDateTable } from "@/components/race-trip/price-by-date-table"
+import { TailgateCards } from "@/components/race-trip/tailgate-cards"
+import { TripSection } from "@/components/race-trip/trip-section"
+import { WeekendSessionCards } from "@/components/race-trip/weekend-sessions"
+import {
+  VENUE_TICKETS_ANCHOR,
+  VENUE_TRAVEL_ANCHOR
+} from "@/components/races/hero/race-venue-hero"
+import { NASCAR_EXISTING_CIRCUIT_PAGES } from "@/data/nascar/venues"
+import { notAnnouncedYet } from "@/lib/dated-check"
+import {
+  venueBankingText,
+  campingStatus,
+  NASCAR_SCHEDULE_CHECKED_ON,
+  raceDayWord,
+  NASCAR_SCHEDULE_SOURCE_URL,
+  NASCAR_TRACKS_SOURCE_URL,
+  nascarGuideFor,
+  trackLengthText,
+  venuePlace,
+  venueZoneLabel,
+  weekendCheckedOn,
+  weekendFactCards,
+  weekendSessionCards
+} from "@/lib/nascar/model"
+import { nascarWeekendBySlug } from "@/lib/nascar/weekends"
+
+const SECTION_IDS = {
+  glance: "nascar-at-a-glance",
+  weekend: "nascar-weekend",
+  tickets: VENUE_TICKETS_ANCHOR,
+  camping: "nascar-camping",
+  travel: VENUE_TRAVEL_ANCHOR,
+  tailgating: "nascar-tailgating",
+  visitors: "nascar-international",
+  track: "nascar-track",
+  sources: "nascar-sources"
+} as const
+
+/**
+ * The NASCAR race page below its hero. Every block reads the schedule feed or a
+ * venue guide in the data files: a weekend with no venue guide shows its own
+ * schedule and track facts, and each missing fact says "Not announced yet" with
+ * the day it was checked. Nothing here is estimated.
+ */
+export function NascarWeekendGuide({ weekendSlug }: { weekendSlug: string }) {
+  const weekend = nascarWeekendBySlug(weekendSlug)
+  if (!weekend) return null
+  const guide = nascarGuideFor(weekend)
+  const checkedOn = weekendCheckedOn(guide)
+  const { venue } = weekend
+  const { track } = venue
+  const camping = campingStatus(guide)
+  const sessions = weekendSessionCards(weekend, guide)
+  const campingAreas =
+    guide?.areas.filter(area => area.kind === "camping") ?? []
+  const seatingAreas =
+    guide?.areas.filter(area => area.kind === "seating") ?? []
+  const hubPath = NASCAR_EXISTING_CIRCUIT_PAGES.includes(venue.slug)
+    ? `/circuits/${venue.slug}`
+    : null
+  const banking = venueBankingText(venue)
+  const trackFacts = [
+    {
+      label: "Track length",
+      value: track.lengthMiles ? trackLengthText(track.lengthMiles) : null
+    },
+    { label: "Surface", value: track.surface },
+    // Only ovals have banking in the feed; a road course has no such fact to miss.
+    ...(venue.circuitType === "oval" || banking
+      ? [{ label: "Banking", value: banking }]
+      : []),
+    { label: "Turns", value: track.turns ? String(track.turns) : null },
+    { label: "Opened", value: track.yearBuilt ? String(track.yearBuilt) : null }
+  ]
+  const showOval = venue.circuitType === "oval"
+
+  return (
+    <div
+      data-nascar-weekend-guide={weekend.slug}
+      className="max-w-page px-gutter mx-auto w-full space-y-12 pb-4 pt-2"
+    >
+      <TripSection
+        id={SECTION_IDS.glance}
+        title="At a glance"
+        checkedOn={NASCAR_SCHEDULE_CHECKED_ON}
+        sourceUrl={NASCAR_SCHEDULE_SOURCE_URL}
+        sourceLabel="NASCAR 2027 schedule"
+      >
+        <FactCards
+          facts={weekendFactCards(weekend, guide)}
+          checkedOn={checkedOn}
+        />
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+          <CircuitTypeChip type={venue.circuitType} />
+          {guide && guide.ticketsOnSale !== null ? (
+            <span
+              data-tickets-status=""
+              className="flex flex-wrap items-center gap-2 text-sm"
+            >
+              <span className="font-semibold">Tickets</span>
+              <AvailabilityChip
+                availability={guide.ticketsOnSale ? "on_sale" : "not_on_sale"}
+              />
+            </span>
+          ) : null}
+          {camping ? (
+            <span
+              data-camping-status={camping.availability}
+              className="flex flex-wrap items-center gap-2 text-sm"
+            >
+              <span className="font-semibold">Camping</span>
+              <AvailabilityChip availability={camping.availability} />
+              <span className="text-muted-foreground">{camping.detail}</span>
+            </span>
+          ) : null}
+        </div>
+      </TripSection>
+
+      <TripSection
+        id={SECTION_IDS.weekend}
+        title="The race weekend"
+        description={
+          weekend.support.length > 0
+            ? `${raceDayWord(weekend)} race days: Truck, O'Reilly and Cup${weekend.duels.length > 0 ? ", with the Duels" : ""}. Each start time is shown once the venue publishes it.`
+            : "One Cup race day. The start time is shown once the venue publishes it."
+        }
+        checkedOn={
+          guide?.startTimeSource.checkedOn ?? NASCAR_SCHEDULE_CHECKED_ON
+        }
+        sourceUrl={guide?.startTimeSource.url ?? NASCAR_SCHEDULE_SOURCE_URL}
+        sourceLabel={guide?.startTimeSource.label ?? "NASCAR 2027 schedule"}
+      >
+        <WeekendSessionCards sessions={sessions} checkedOn={checkedOn} />
+      </TripSection>
+
+      <TripSection
+        id={SECTION_IDS.tickets}
+        title="Tickets by day"
+        description={
+          guide?.priceTable
+            ? "One row per ticket day, with what the track lists for each."
+            : undefined
+        }
+        checkedOn={guide?.ticketSource.checkedOn}
+        sourceUrl={guide?.ticketSource.url}
+        sourceLabel={guide?.ticketSource.label}
+      >
+        {guide?.priceTable ? (
+          <>
+            <PriceByDateTable
+              columns={guide.priceTable.columns}
+              rows={guide.priceTable.rows}
+              checkedOn={guide.priceTable.source.checkedOn}
+              caption={`Ticket days and prices for the ${weekend.displayName}`}
+            />
+            {guide.priceTable.note ? (
+              <p className="text-muted-foreground max-w-[70ch] text-sm">
+                {guide.priceTable.note}
+              </p>
+            ) : null}
+          </>
+        ) : (
+          <div className="bg-muted flex min-w-0 flex-col gap-3 rounded-lg border border-dashed p-5">
+            <p className="font-semibold">
+              {track.name} sells the tickets for this weekend.
+            </p>
+            <p className="text-muted-foreground max-w-[70ch] text-sm">
+              We have not read its ticket page, so no prices or sale dates are
+              shown here. The venue&apos;s own site has them.
+            </p>
+            {track.siteUrl ? (
+              <a
+                href={track.siteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 w-fit items-center gap-1.5 font-medium underline underline-offset-4"
+              >
+                {track.name} website
+                <ExternalLink aria-hidden="true" className="size-4" />
+              </a>
+            ) : null}
+          </div>
+        )}
+      </TripSection>
+
+      {campingAreas.length > 0 || seatingAreas.length > 0 ? (
+        <TripSection
+          id={SECTION_IDS.camping}
+          title="Where to camp and sit"
+          description={
+            camping
+              ? `${camping.detail} ${guide?.campingNote ?? ""}`.trim()
+              : undefined
+          }
+          checkedOn={
+            guide?.campingSource?.checkedOn ?? guide?.ticketSource.checkedOn
+          }
+          sourceUrl={guide?.campingSource?.url ?? guide?.ticketSource.url}
+          sourceLabel={guide?.campingSource?.label ?? guide?.ticketSource.label}
+        >
+          {campingAreas.length > 0 && guide ? (
+            <AreaPicker
+              positions={guide.positions}
+              areas={campingAreas}
+              showOval={showOval}
+              checkedOn={checkedOn}
+              kindLabel="camping area"
+            />
+          ) : null}
+          {seatingAreas.length > 0 && guide ? (
+            <AreaPicker
+              positions={guide.positions}
+              areas={seatingAreas}
+              showOval={showOval}
+              checkedOn={checkedOn}
+              kindLabel="seating area"
+            />
+          ) : null}
+        </TripSection>
+      ) : null}
+
+      <TripSection
+        id={SECTION_IDS.travel}
+        title="Airports and drive times"
+        description={`The track is in ${venuePlace(weekend)}.`}
+        checkedOn={guide?.gettingThereSource?.checkedOn}
+        sourceUrl={guide?.gettingThereSource?.url}
+        sourceLabel={guide?.gettingThereSource?.label}
+      >
+        <AirportDriveCards
+          airports={(guide?.airports ?? []).map(airport => ({
+            code: airport.code,
+            name: airport.name,
+            distanceKm: airport.distanceKm,
+            driveTime: airport.driveTimeText,
+            note: airport.note
+          }))}
+          venueName={track.name}
+          venueSiteUrl={track.siteUrl}
+          checkedOn={checkedOn}
+        />
+        {hubPath ? (
+          <p className="text-sm">
+            More on getting around:{" "}
+            <Link
+              href={hubPath}
+              className="font-medium underline underline-offset-4"
+            >
+              {track.name} circuit guide
+            </Link>
+            .
+          </p>
+        ) : null}
+      </TripSection>
+
+      {guide && guide.tailgating.length > 0 ? (
+        <TripSection
+          id={SECTION_IDS.tailgating}
+          title="Tailgating, parking and camping rules"
+          checkedOn={
+            guide.gettingThereSource?.checkedOn ?? guide.ticketSource.checkedOn
+          }
+          sourceUrl={guide.gettingThereSource?.url ?? guide.ticketSource.url}
+          sourceLabel={
+            guide.gettingThereSource?.label ?? guide.ticketSource.label
+          }
+        >
+          <TailgateCards cards={guide.tailgating} />
+        </TripSection>
+      ) : null}
+
+      <TripSection
+        id={SECTION_IDS.visitors}
+        title="Visiting from the UK"
+        description="Start time in UK time, and the official pages for entry and car hire."
+        checkedOn={checkedOn}
+      >
+        <InternationalStrip
+          raceDay={weekend.cup.date}
+          venueTimeZone={venue.timeZone}
+          venueZoneLabel={venueZoneLabel(venue.timeZone)}
+          publishedStart={guide?.startTimes.cup ?? null}
+          checkedOn={checkedOn}
+        />
+      </TripSection>
+
+      <TripSection
+        id={SECTION_IDS.track}
+        title={`About ${track.name}`}
+        description={`${venuePlace(weekend)}.`}
+        checkedOn={NASCAR_SCHEDULE_CHECKED_ON}
+        sourceUrl={NASCAR_TRACKS_SOURCE_URL}
+        sourceLabel="NASCAR track list"
+      >
+        <dl className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]">
+          {trackFacts.map(fact => (
+            <div
+              key={fact.label}
+              className="bg-card min-w-0 rounded-lg border p-4"
+            >
+              <dt className="text-muted-foreground text-xs font-semibold uppercase tracking-wide">
+                {fact.label}
+              </dt>
+              <dd className="mt-1 break-words font-semibold">
+                {fact.value ?? (
+                  <span className="text-muted-foreground text-sm font-medium">
+                    {notAnnouncedYet(NASCAR_SCHEDULE_CHECKED_ON)}
+                  </span>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </TripSection>
+
+      <section
+        id={SECTION_IDS.sources}
+        aria-labelledby={`${SECTION_IDS.sources}-heading`}
+        className="space-y-3 border-t pt-6"
+      >
+        <h2 id={`${SECTION_IDS.sources}-heading`} className="text-xl font-bold">
+          Sources
+        </h2>
+        <ul className="space-y-2 text-sm">
+          <li>
+            <CheckedStamp
+              checkedOn={NASCAR_SCHEDULE_CHECKED_ON}
+              sourceUrl={NASCAR_SCHEDULE_SOURCE_URL}
+              sourceLabel="NASCAR 2027 schedule: race days, laps and distance"
+            />
+          </li>
+          <li>
+            <CheckedStamp
+              checkedOn={NASCAR_SCHEDULE_CHECKED_ON}
+              sourceUrl={NASCAR_TRACKS_SOURCE_URL}
+              sourceLabel="NASCAR track list: length, surface, banking and turns"
+            />
+          </li>
+          {guide ? (
+            <>
+              <li>
+                <CheckedStamp
+                  checkedOn={guide.ticketSource.checkedOn}
+                  sourceUrl={guide.ticketSource.url}
+                  sourceLabel={`${guide.ticketSource.label ?? "Venue"}: tickets and start time`}
+                />
+              </li>
+              {guide.campingSource ? (
+                <li>
+                  <CheckedStamp
+                    checkedOn={guide.campingSource.checkedOn}
+                    sourceUrl={guide.campingSource.url}
+                    sourceLabel={`${guide.campingSource.label ?? "Venue"}: camping`}
+                  />
+                </li>
+              ) : null}
+              {guide.gettingThereSource ? (
+                <li>
+                  <CheckedStamp
+                    checkedOn={guide.gettingThereSource.checkedOn}
+                    sourceUrl={guide.gettingThereSource.url}
+                    sourceLabel={`${guide.gettingThereSource.label ?? "Venue"}: parking and directions`}
+                  />
+                </li>
+              ) : null}
+            </>
+          ) : null}
+        </ul>
+      </section>
+    </div>
+  )
+}

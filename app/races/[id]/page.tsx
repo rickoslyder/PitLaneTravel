@@ -20,6 +20,10 @@ import {
   indyCarHeroModel,
   indyCarKeyFactsDates
 } from "@/components/indycar/indycar-hero-model"
+import {
+  nascarHeroForRaceRow,
+  nascarWeekendForRaceRow
+} from "@/lib/nascar/race-page"
 import { RaceTrail } from "@/components/races/race-trail"
 import { raceDetailTrail } from "@/lib/race-trail"
 import LocalAttractions from "@/components/races/LocalAttractions"
@@ -190,7 +194,7 @@ export default async function RacePage({ params }: RacePageProps) {
       ? finishedRaceFollowOnFor(raceRow, asOf)
       : Promise.resolve(null)
   ])
-  const venueHero = indyCarHeroModel(raceRow)
+  const venueHero = indyCarHeroModel(raceRow) ?? nascarHeroForRaceRow(raceRow)
   const heroImage = raceCardImage(raceRow)
   // A venue hero, a map illustration and a photograph with its own crops all
   // serve their own files, so the optimiser URL would be a second download.
@@ -398,6 +402,7 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
     <RaceDetailsPage
       indyCarGuide={Boolean(indyCarHeroModel(raceRow))}
       indyCarKeyFactsDates={indyCarKeyFactsDates(raceRow)}
+      nascarWeekendSlug={nascarWeekendForRaceRow(raceRow)?.slug ?? null}
       hasTicketRows={hasTicketListings}
       race={pageRace}
       showHero={false}

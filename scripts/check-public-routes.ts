@@ -25,7 +25,8 @@ const REQUIRED_SERIES_SLUGS = [
   "formula-e",
   "indycar",
   "motogp",
-  "wec"
+  "wec",
+  "nascar"
 ] as const
 const SCENARIO_ROUTE_CLASSES = new Set([
   "core",
