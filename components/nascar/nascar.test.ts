@@ -2,6 +2,7 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
 import { NascarSeriesHub } from "@/components/nascar/nascar-series-hub"
+import { RaceInfoTab } from "@/components/races/tabs/RaceInfoTab"
 import { NascarWeekendGuide } from "@/components/nascar/nascar-weekend-guide"
 import {
   campingStatus,
@@ -13,6 +14,11 @@ import {
   seasonTimeline,
   weekendSessionCards
 } from "@/lib/nascar/model"
+import {
+  nascarRaceFactsFor,
+  nascarTravelContentFor
+} from "@/lib/nascar/info-content"
+import { nascarRepoRace } from "@/lib/nascar/repo-race"
 import { nascarWeekendBySlug, nascarWeekends } from "@/lib/nascar/weekends"
 
 vi.mock("next/navigation", () => ({
@@ -113,6 +119,18 @@ describe("NASCAR race page", () => {
     expect(out).toContain("BNA")
   })
 
+  it("fills the Daytona travel blocks from the stored venue facts", () => {
+    const out = html(DAYTONA)
+    expect(out).toContain("data-airport-cards")
+    expect(out).toContain("Daytona Beach International")
+    expect(out).toContain("About 8 minutes by car")
+    expect(out).toContain("data-tailgate-cards")
+    expect(out).toContain("1801 W International Speedway Blvd")
+    expect(out).toContain("Speedweeks camping")
+    // One line for the start times, not one per card.
+    expect(out.match(/Start times:/g)).toHaveLength(1)
+  })
+
   it("renders a weekend with no venue guide without inventing anything", () => {
     const out = html(DAYTONA)
     expect(out).toContain("sells the tickets for this weekend")
@@ -120,7 +138,6 @@ describe("NASCAR race page", () => {
     expect(out).toContain("Not announced yet (checked December 15, 2026)")
     expect(out).not.toContain("data-price-by-date")
     expect(out).not.toContain("data-area-picker")
-    expect(out).not.toContain("data-tailgate-cards")
   })
 
   it("uses no placeholder phrases or day-first dates on any weekend", () => {
@@ -157,6 +174,18 @@ describe("NASCAR series hub", () => {
     expect(out).not.toMatch(BANNED)
   })
 
+  it("gives each of the 27 map pins a 24 pixel link to its venue card", () => {
+    const out = renderToStaticMarkup(
+      createElement(NascarSeriesHub, { racePaths: {} })
+    )
+    const pins = out.match(/<a [^>]*data-venue="[^"]+"[^>]*>/g) ?? []
+    expect(pins).toHaveLength(27)
+    for (const pin of pins) {
+      expect(pin).toMatch(/href="#venue-[a-z0-9-]+"/)
+      expect(pin).toContain("size-6")
+    }
+  })
+
   it("links a race only when its page is passed in", () => {
     const out = renderToStaticMarkup(
       createElement(NascarSeriesHub, {
@@ -164,5 +193,41 @@ describe("NASCAR series hub", () => {
       })
     )
     expect(out).toContain(`href="/races/${NASHVILLE.slug}"`)
+  })
+})
+
+describe("NASCAR race page info tab", () => {
+  const render = (slug: string) => {
+    const weekend = nascarWeekendBySlug(slug)!
+    const html = renderToStaticMarkup(
+      createElement(RaceInfoTab as never, {
+        race: nascarRepoRace(slug),
+        travelContent: nascarTravelContentFor(weekend),
+        raceFacts: nascarRaceFactsFor(weekend)
+      })
+    )
+    return html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ")
+  }
+
+  it("fills Getting there, Where to stay and the circuit from stored facts", () => {
+    const text = render("daytona-500-nascar-2027")
+    expect(text).toContain("Daytona Beach International")
+    expect(text).toContain("Orlando International")
+    expect(text).toContain("Official hotel and travel partners")
+    expect(text).toContain("Speedweeks camping")
+    expect(text).toContain("200 laps")
+    expect(text).toContain("race weekend section above")
+    expect(text).not.toContain("Session times are not listed yet")
+    // No filler "City" row, and no repeat of the dates and circuit cards.
+    expect(text).not.toMatch(/\bCity\b/)
+  })
+
+  it("says Not announced yet, with the check date, where lodging is unpublished", () => {
+    const darlington = nascarWeekends().find(w =>
+      /darlington/i.test(w.venue.slug)
+    )!
+    const text = render(darlington.slug)
+    expect(text).toContain("Official hotel partners")
+    expect(text).toContain("Not announced yet (checked December 15, 2026)")
   })
 })

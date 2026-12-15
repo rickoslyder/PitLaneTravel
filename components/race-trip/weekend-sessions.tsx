@@ -34,82 +34,99 @@ export function WeekendSessionCards({
   checkedOn: string
 }) {
   if (sessions.length === 0) return null
+  // One line instead of the same "Not announced yet" on every card.
+  const racing = sessions.filter(session => !session.absent)
+  const noneAnnounced =
+    racing.length > 0 && racing.every(session => session.startTime === null)
   return (
-    <ol
-      data-weekend-sessions=""
-      className={cn(
-        "grid gap-4",
-        sessions.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"
-      )}
-    >
-      {sessions.map(session =>
-        session.absent ? (
-          <li
-            key={session.id}
-            className="bg-muted text-muted-foreground flex min-w-0 flex-col justify-center gap-1 rounded-lg border border-dashed p-5"
-          >
-            <p className="text-xs font-semibold uppercase tracking-wide">
-              {session.seriesLabel}
-            </p>
-            <p>{session.raceName}</p>
-          </li>
-        ) : (
-          <li
-            key={session.id}
-            className={cn(
-              "bg-card flex min-w-0 flex-col gap-3 rounded-lg border p-5",
-              session.featured && "rt-featured bg-brand-tint"
-            )}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <p
-                className={cn(
-                  "text-xs font-semibold uppercase tracking-wide",
-                  session.featured ? "text-brand-text" : "text-muted-foreground"
-                )}
-              >
+    <>
+      {noneAnnounced ? (
+        <p data-weekend-start-times="" className="text-sm font-medium">
+          Start times: {notAnnouncedYet(checkedOn)}
+        </p>
+      ) : null}
+      <ol
+        data-weekend-sessions=""
+        className={cn(
+          "grid gap-4",
+          sessions.length >= 3 ? "md:grid-cols-3" : "md:grid-cols-2"
+        )}
+      >
+        {sessions.map(session =>
+          session.absent ? (
+            <li
+              key={session.id}
+              className="bg-muted text-muted-foreground flex min-w-0 flex-col justify-center gap-1 rounded-lg border border-dashed p-5"
+            >
+              <p className="text-xs font-semibold uppercase tracking-wide">
                 {session.seriesLabel}
               </p>
-              {session.featured ? (
-                <span className="text-brand-text inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wide">
-                  <Flag aria-hidden="true" className="size-3.5" />
-                  Main race
-                </span>
-              ) : null}
-            </div>
-            <div>
-              <p className="text-2xl font-bold">{session.weekday}</p>
-              <p className="text-muted-foreground">{session.dateText}</p>
-            </div>
-            <p className="break-words font-semibold">{session.raceName}</p>
-            <dl className="space-y-1.5 text-sm">
-              {session.distanceText ? (
-                <div className="flex gap-2">
-                  <dt className="text-muted-foreground w-16 shrink-0">
-                    Distance
-                  </dt>
-                  <dd>{session.distanceText}</dd>
-                </div>
-              ) : null}
-              <div className="flex gap-2">
-                <dt className="text-muted-foreground w-16 shrink-0">Start</dt>
-                <dd className="min-w-0 break-words font-medium">
-                  {session.startTime ?? notAnnouncedYet(checkedOn)}
-                </dd>
+              <p>{session.raceName}</p>
+            </li>
+          ) : (
+            <li
+              key={session.id}
+              className={cn(
+                "bg-card flex min-w-0 flex-col gap-3 rounded-lg border p-5",
+                session.featured && "rt-featured bg-brand-tint"
+              )}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <p
+                  className={cn(
+                    "text-xs font-semibold uppercase tracking-wide",
+                    session.featured
+                      ? "text-brand-text"
+                      : "text-muted-foreground"
+                  )}
+                >
+                  {session.seriesLabel}
+                </p>
+                {session.featured ? (
+                  <span className="text-brand-text inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wide">
+                    <Flag aria-hidden="true" className="size-3.5" />
+                    Main race
+                  </span>
+                ) : null}
               </div>
-              {session.broadcaster ? (
-                <div className="flex items-center gap-2">
-                  <dt className="text-muted-foreground flex w-16 shrink-0 items-center gap-1">
-                    <Tv aria-hidden="true" className="size-3.5" />
-                    TV
-                  </dt>
-                  <dd>{session.broadcaster}</dd>
-                </div>
-              ) : null}
-            </dl>
-          </li>
-        )
-      )}
-    </ol>
+              <div>
+                <p className="text-2xl font-bold">{session.weekday}</p>
+                <p className="text-muted-foreground">{session.dateText}</p>
+              </div>
+              <p className="break-words font-semibold">{session.raceName}</p>
+              <dl className="space-y-1.5 text-sm">
+                {session.distanceText ? (
+                  <div className="flex gap-2">
+                    <dt className="text-muted-foreground w-16 shrink-0">
+                      Distance
+                    </dt>
+                    <dd>{session.distanceText}</dd>
+                  </div>
+                ) : null}
+                {noneAnnounced ? null : (
+                  <div className="flex gap-2">
+                    <dt className="text-muted-foreground w-16 shrink-0">
+                      Start
+                    </dt>
+                    <dd className="min-w-0 break-words font-medium">
+                      {session.startTime ?? notAnnouncedYet(checkedOn)}
+                    </dd>
+                  </div>
+                )}
+                {session.broadcaster ? (
+                  <div className="flex items-center gap-2">
+                    <dt className="text-muted-foreground flex w-16 shrink-0 items-center gap-1">
+                      <Tv aria-hidden="true" className="size-3.5" />
+                      TV
+                    </dt>
+                    <dd>{session.broadcaster}</dd>
+                  </div>
+                ) : null}
+              </dl>
+            </li>
+          )
+        )}
+      </ol>
+    </>
   )
 }

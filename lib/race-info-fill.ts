@@ -217,6 +217,13 @@ const SERIES_GUIDES: Record<
         "Your first race: F1, MotoGP, Le Mans, Formula E, Indy 500 or NASCAR?"
     }
   ],
+  nascar: [
+    {
+      slug: "which-race-first-2027",
+      title:
+        "Your first race: F1, MotoGP, Le Mans, Formula E, Indy 500 or NASCAR?"
+    }
+  ],
   indycar: [
     {
       slug: "indianapolis-500-2027-first-timer-guide",
@@ -1007,8 +1014,12 @@ export function buildRaceInfoFill(
     travelAirportCards.length > 0 || travelTransitCards.length > 0
   const hubHasTravel = Boolean(options.hubHasTravel)
   const placeName = place.place ?? place.city
+  // A one-row "City" card says nothing the airports and the circuit address do
+  // not: a NASCAR page with stored airports leaves it out.
+  const cityIsFiller =
+    race.series?.slug === "nascar" && travelAirportCards.length > 0
   const gettingCards: RaceInfoFillCard[] = [
-    ...(placeName ? [cityCard(placeName)] : []),
+    ...(placeName && !cityIsFiller ? [cityCard(placeName)] : []),
     ...travelAirportCards,
     ...travelTransitCards
   ]
@@ -1025,9 +1036,18 @@ export function buildRaceInfoFill(
   const stayCards =
     contentStay.length > 0
       ? contentStay
-      : placeName
-        ? [stayCityCard(placeName)]
-        : []
+      : race.series?.slug === "nascar"
+        ? [
+            {
+              kind: "stay" as const,
+              label: "Stay area",
+              title: "Official hotel partners",
+              detail: "Not announced yet (checked December 15, 2026)"
+            }
+          ]
+        : placeName
+          ? [stayCityCard(placeName)]
+          : []
   const whereToStay = section("where-to-stay", "Where to stay", {
     cards: stayCards,
     links: []
@@ -1102,6 +1122,12 @@ export function buildRaceInfoFill(
       label: `Upcoming ${seriesLabel(series)} races`,
       href: seriesCalendarHref(series)
     })
+    if (series.slug === "nascar") {
+      guideLinks.push({
+        label: "Every 2027 NASCAR venue and race day on one page",
+        href: "/series/nascar#nascar-hub-venues"
+      })
+    }
   }
   const guides = section("guides", "Guides", { links: guideLinks })
 

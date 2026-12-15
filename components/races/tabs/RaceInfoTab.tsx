@@ -762,7 +762,9 @@ export function RaceInfoTab({
                 </ReactMarkdown>
               </div>
             ) : null}
-            <GlanceGrid race={race} fill={fill} />
+            {race.series?.slug === "nascar" ? null : (
+              <GlanceGrid race={race} fill={fill} />
+            )}
           </section>
         ) : null}
 

@@ -1,9 +1,17 @@
 import { Tent } from "lucide-react"
+import { formatIsoCalendarDay } from "@/lib/race-datetime"
 
 export interface TailgateCard {
   title: string
   body: string
   facts: readonly string[]
+  /** The page the card was read from, and the day it was read. */
+  source?: {
+    url: string
+    label: string
+    checkedOn: string
+    copyNote?: string
+  } | null
 }
 
 /** Tailgating, parking and camping rules as cards: what it is and the facts. */
@@ -35,6 +43,20 @@ export function TailgateCards({ cards }: { cards: readonly TailgateCard[] }) {
                 </li>
               ))}
             </ul>
+          ) : null}
+          {card.source ? (
+            <p className="text-muted-foreground text-xs">
+              Read on {formatIsoCalendarDay(card.source.checkedOn)}
+              {card.source.copyNote ? ` (${card.source.copyNote})` : ""}:{" "}
+              <a
+                href={card.source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2"
+              >
+                {card.source.label}
+              </a>
+            </p>
           ) : null}
         </li>
       ))}

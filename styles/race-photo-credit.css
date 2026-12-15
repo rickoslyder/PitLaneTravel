@@ -114,3 +114,10 @@ html:has([data-analytics-consent-bar])
   flex-direction: column;
   align-items: flex-end;
 }
+
+/* The always-open credit line: each link is a 24 pixel tap target (14px line
+   plus 5px above and below) while the text stays at the small credit size. */
+.race-photo-credit-line a {
+  display: inline-block;
+  padding-block: 0.3125rem;
+}

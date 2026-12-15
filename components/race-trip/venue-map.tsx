@@ -44,49 +44,60 @@ export function VenueMap({
   })
   return (
     <figure className="bg-card min-w-0 space-y-3 rounded-lg border p-3 sm:p-5">
-      <svg
-        viewBox={`0 0 ${USA_MAP.w} ${USA_MAP.h}`}
-        role="group"
-        aria-label={caption}
-        className="rt-map block h-auto w-full"
-      >
-        <path
-          d={USA_MAP.d}
-          fill="hsl(var(--muted))"
-          stroke="hsl(var(--border))"
-          strokeWidth="1.2"
-          strokeLinejoin="round"
-        />
+      <div className="relative">
+        <svg
+          viewBox={`0 0 ${USA_MAP.w} ${USA_MAP.h}`}
+          role="img"
+          aria-label={caption}
+          className="rt-map block h-auto w-full"
+        >
+          <path
+            d={USA_MAP.d}
+            fill="hsl(var(--muted))"
+            stroke="hsl(var(--border))"
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+          {placed.map(({ pin, x, y }) => (
+            <g key={pin.id} aria-hidden="true">
+              <circle
+                cx={x}
+                cy={y}
+                r={pin.races > 1 ? 11 : 8.5}
+                fill={PIN_FILL[pin.circuitType]}
+              />
+              {pin.races > 1 ? (
+                <text
+                  x={x}
+                  y={y + 4}
+                  textAnchor="middle"
+                  fontSize="12"
+                  fontWeight="700"
+                  fill="white"
+                >
+                  {pin.races}
+                </text>
+              ) : null}
+            </g>
+          ))}
+        </svg>
+        {/* The links sit over the pins as HTML, so each has a 24 pixel hit
+            area on any screen width, whatever size the map is drawn at. */}
         {placed.map(({ pin, x, y }) => (
           <a
             key={pin.id}
             href={`#venue-${pin.id}`}
             data-venue={pin.id}
+            title={`${pin.name}, ${pin.place}`}
             aria-label={`${pin.name}, ${pin.place}. ${TYPE_LABEL[pin.circuitType]}, ${pin.races} race${pin.races === 1 ? "" : "s"}`}
-          >
-            <title>{`${pin.name}, ${pin.place}`}</title>
-            <circle
-              cx={x}
-              cy={y}
-              r={pin.races > 1 ? 11 : 8.5}
-              fill={PIN_FILL[pin.circuitType]}
-            />
-            {pin.races > 1 ? (
-              <text
-                x={x}
-                y={y + 4}
-                textAnchor="middle"
-                fontSize="12"
-                fontWeight="700"
-                fill="white"
-                style={{ pointerEvents: "none" }}
-              >
-                {pin.races}
-              </text>
-            ) : null}
-          </a>
+            className="focus-visible:ring-foreground hover:ring-foreground absolute block size-6 -translate-x-1/2 -translate-y-1/2 rounded-full hover:ring-2 focus-visible:outline-none focus-visible:ring-2"
+            style={{
+              left: `${(x / USA_MAP.w) * 100}%`,
+              top: `${(y / USA_MAP.h) * 100}%`
+            }}
+          />
         ))}
-      </svg>
+      </div>
       <figcaption className="text-muted-foreground flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-sm">
         <span className="flex flex-wrap gap-x-4 gap-y-1">
           {(Object.keys(TYPE_LABEL) as CircuitType[]).map(type => (

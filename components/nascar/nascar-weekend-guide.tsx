@@ -16,7 +16,13 @@ import {
   VENUE_TRAVEL_ANCHOR
 } from "@/components/races/hero/race-venue-hero"
 import { NASCAR_EXISTING_CIRCUIT_PAGES } from "@/data/nascar/venues"
+import {
+  nascarAirportCards,
+  nascarTravelCards,
+  nascarTravelFor
+} from "@/lib/nascar/travel"
 import { notAnnouncedYet } from "@/lib/dated-check"
+import { formatIsoCalendarDay } from "@/lib/race-datetime"
 import {
   venueBankingText,
   campingStatus,
@@ -60,6 +66,11 @@ export function NascarWeekendGuide({ weekendSlug }: { weekendSlug: string }) {
   const { venue } = weekend
   const { track } = venue
   const camping = campingStatus(guide)
+  const travel = nascarTravelFor(venue.slug)
+  const airportCards = nascarAirportCards(travel, guide)
+  const travelCards = nascarTravelCards(travel, guide)
+  const airportSource =
+    guide?.gettingThereSource ?? travel?.airports[0]?.source ?? null
   const sessions = weekendSessionCards(weekend, guide)
   const campingAreas =
     guide?.areas.filter(area => area.kind === "camping") ?? []
@@ -83,6 +94,14 @@ export function NascarWeekendGuide({ weekendSlug }: { weekendSlug: string }) {
     { label: "Opened", value: track.yearBuilt ? String(track.yearBuilt) : null }
   ]
   const showOval = venue.circuitType === "oval"
+  const address = travel?.address ?? null
+  const travelSources = [
+    ...(address ? [address.source] : []),
+    ...(travel?.cards ?? []).map(card => card.source)
+  ].filter(
+    (source, index, all) =>
+      all.findIndex(other => other.url === source.url) === index
+  )
 
   return (
     <div
@@ -233,18 +252,12 @@ export function NascarWeekendGuide({ weekendSlug }: { weekendSlug: string }) {
         id={SECTION_IDS.travel}
         title="Airports and drive times"
         description={`The track is in ${venuePlace(weekend)}.`}
-        checkedOn={guide?.gettingThereSource?.checkedOn}
-        sourceUrl={guide?.gettingThereSource?.url}
-        sourceLabel={guide?.gettingThereSource?.label}
+        checkedOn={airportSource?.checkedOn}
+        sourceUrl={airportSource?.url}
+        sourceLabel={airportSource?.label}
       >
         <AirportDriveCards
-          airports={(guide?.airports ?? []).map(airport => ({
-            code: airport.code,
-            name: airport.name,
-            distanceKm: airport.distanceKm,
-            driveTime: airport.driveTimeText,
-            note: airport.note
-          }))}
+          airports={airportCards}
           venueName={track.name}
           venueSiteUrl={track.siteUrl}
           checkedOn={checkedOn}
@@ -263,21 +276,40 @@ export function NascarWeekendGuide({ weekendSlug }: { weekendSlug: string }) {
         ) : null}
       </TripSection>
 
-      {guide && guide.tailgating.length > 0 ? (
+      {travelCards.length > 0 ? (
         <TripSection
           id={SECTION_IDS.tailgating}
-          title="Tailgating, parking and camping rules"
-          checkedOn={
-            guide.gettingThereSource?.checkedOn ?? guide.ticketSource.checkedOn
-          }
-          sourceUrl={guide.gettingThereSource?.url ?? guide.ticketSource.url}
-          sourceLabel={
-            guide.gettingThereSource?.label ?? guide.ticketSource.label
-          }
+          title="Parking, camping and where to stay"
+          description="What the track says on its own pages. Each card names the page and the day it was read."
+          checkedOn={checkedOn}
         >
-          <TailgateCards cards={guide.tailgating} />
+          <TailgateCards cards={travelCards} />
         </TripSection>
-      ) : null}
+      ) : (
+        <TripSection
+          id={SECTION_IDS.tailgating}
+          title="Parking, camping and where to stay"
+          checkedOn={NASCAR_SCHEDULE_CHECKED_ON}
+        >
+          <div className="bg-muted flex min-w-0 flex-col gap-2 rounded-lg border border-dashed p-5">
+            <p className="font-semibold">
+              Parking, camping and lodging details for {track.name}
+            </p>
+            <p>{notAnnouncedYet(NASCAR_SCHEDULE_CHECKED_ON)}</p>
+            {track.siteUrl ? (
+              <a
+                href={track.siteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-11 w-fit items-center gap-1.5 text-sm font-medium underline underline-offset-4"
+              >
+                {track.name} website
+                <ExternalLink aria-hidden="true" className="size-4" />
+              </a>
+            ) : null}
+          </div>
+        </TripSection>
+      )}
 
       <TripSection
         id={SECTION_IDS.visitors}
@@ -321,6 +353,25 @@ export function NascarWeekendGuide({ weekendSlug }: { weekendSlug: string }) {
             </div>
           ))}
         </dl>
+        {address ? (
+          <p className="text-sm">
+            <span className="font-semibold">Address: </span>
+            {address.text}{" "}
+            <span className="text-muted-foreground">
+              (
+              <a
+                href={address.source.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2"
+              >
+                {address.source.label}
+              </a>
+              , read on {formatIsoCalendarDay(address.source.checkedOn)}
+              {address.source.copyNote ? `, ${address.source.copyNote}` : ""})
+            </span>
+          </p>
+        ) : null}
       </TripSection>
 
       <section
@@ -346,6 +397,15 @@ export function NascarWeekendGuide({ weekendSlug }: { weekendSlug: string }) {
               sourceLabel="NASCAR track list: length, surface, banking and turns"
             />
           </li>
+          {travelSources.map(source => (
+            <li key={source.url}>
+              <CheckedStamp
+                checkedOn={source.checkedOn}
+                sourceUrl={source.url}
+                sourceLabel={`${source.label}${source.copyNote ? ` (${source.copyNote})` : ""}`}
+              />
+            </li>
+          ))}
           {guide ? (
             <>
               <li>

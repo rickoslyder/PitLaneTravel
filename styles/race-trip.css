@@ -102,15 +102,9 @@
 }
 
 /* The venue map. */
-.rt-map [data-venue] circle {
+.rt-map circle {
   stroke: hsl(var(--background));
   stroke-width: 2;
-}
-
-.rt-map [data-venue]:hover circle,
-.rt-map [data-venue]:focus-visible circle {
-  stroke: hsl(var(--foreground));
-  stroke-width: 3;
 }
 
 /* Road course and street circuit colours, shared by the type chip and the map

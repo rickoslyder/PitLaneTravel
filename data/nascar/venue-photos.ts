@@ -59,14 +59,14 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceCheckedOn: "2026-12-15"
   },
   "darlington-raceway": {
-    alt: "Cars rolling down pit road at Darlington Raceway with crews at the wall and grandstands behind.",
-    caption: "Pit road at Darlington Raceway on Southern 500 weekend (2015).",
-    author: "Sgt. 1st Class Brian Hamilton, US Army",
+    alt: "The empty front stretch at Darlington Raceway seen over rows of grandstand seats, with DARLINGTON S.C. lettered on the wall and the infield and tree line beyond.",
+    caption: "Darlington Raceway from the grandstand (2021).",
+    author: "Senior Master Sgt. Edward Snyder, US National Guard",
     licence: "Public domain",
     licenceUrl:
-      "https://commons.wikimedia.org/wiki/File:NASCAR_Xfinity_Series_Pit_Stops_Darlington_2015.jpg",
+      "https://commons.wikimedia.org/wiki/File:South_Carolina_National_Guard_teams_up_with_second_Darlington_Raceway_COVID_vaccination_event_(16).jpg",
     commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:NASCAR_Xfinity_Series_Pit_Stops_Darlington_2015.jpg",
+      "https://commons.wikimedia.org/wiki/File:South_Carolina_National_Guard_teams_up_with_second_Darlington_Raceway_COVID_vaccination_event_(16).jpg",
     src: "/images/nascar/darlington-raceway/photo-1920.webp",
     srcSet:
       "/images/nascar/darlington-raceway/photo-640.webp 640w, /images/nascar/darlington-raceway/photo-1280.webp 1280w, /images/nascar/darlington-raceway/photo-1920.webp 1920w",
@@ -90,36 +90,35 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceCheckedOn: "2026-12-15"
   },
   "martinsville-speedway": {
-    alt: "Cars lined up on the backstretch pit road at Martinsville Speedway with a full grandstand behind the wall.",
-    caption: "The backstretch pit road at Martinsville Speedway.",
-    author: "Art10",
-    licence: "Public domain",
-    licenceUrl:
-      "https://commons.wikimedia.org/wiki/File:Martinsville_Backstretch.JPG",
+    alt: "The main grandstand and press box at Martinsville Speedway seen from the infield, with the empty track and yellow-lined paving in front and the scoring pylon to the left.",
+    caption:
+      "The main grandstand at Martinsville Speedway from the infield (2011).",
+    author: "GalaxyTrooper",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
     commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:Martinsville_Backstretch.JPG",
-    src: "/images/nascar/martinsville-speedway/photo-1920.webp",
+      "https://commons.wikimedia.org/wiki/File:Martinsville_Speedway,_September_2011.JPG",
+    src: "/images/nascar/martinsville-speedway/photo-1778.webp",
     srcSet:
-      "/images/nascar/martinsville-speedway/photo-640.webp 640w, /images/nascar/martinsville-speedway/photo-1280.webp 1280w, /images/nascar/martinsville-speedway/photo-1920.webp 1920w",
-    width: 1920,
-    height: 1277,
+      "/images/nascar/martinsville-speedway/photo-640.webp 640w, /images/nascar/martinsville-speedway/photo-1280.webp 1280w, /images/nascar/martinsville-speedway/photo-1778.webp 1778w",
+    width: 1778,
+    height: 1000,
     licenceCheckedOn: "2026-12-15"
   },
   "talladega-superspeedway": {
-    alt: "Two stock cars racing past the packed front-stretch grandstands at Talladega Superspeedway on a sunny day.",
-    caption:
-      "Racing past the front-stretch grandstands at Talladega Superspeedway (2010).",
-    author: "Carol M. Highsmith",
+    alt: "An aerial view of Talladega Superspeedway: the long tri-oval ringed by infield camping lots, with the front-stretch grandstand and pit road along the bottom edge and no cars on the track.",
+    caption: "Talladega Superspeedway from the air (2007).",
+    author: "AuburnPilot",
     licence: "Public domain",
     licenceUrl:
-      "https://commons.wikimedia.org/wiki/File:The_Talladega_Superspeedway_Race,_Talladega,_Alabama_LCCN2010638580.tif",
+      "https://commons.wikimedia.org/wiki/File:TalladegaSuperspeedway2.jpg",
     commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:The_Talladega_Superspeedway_Race,_Talladega,_Alabama_LCCN2010638580.tif",
+      "https://commons.wikimedia.org/wiki/File:TalladegaSuperspeedway2.jpg",
     src: "/images/nascar/talladega-superspeedway/photo-1920.webp",
     srcSet:
       "/images/nascar/talladega-superspeedway/photo-640.webp 640w, /images/nascar/talladega-superspeedway/photo-1280.webp 1280w, /images/nascar/talladega-superspeedway/photo-1920.webp 1920w",
     width: 1920,
-    height: 1230,
+    height: 1440,
     licenceCheckedOn: "2026-12-15"
   },
   "texas-motor-speedway": {
@@ -170,19 +169,19 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceCheckedOn: "2026-12-15"
   },
   "north-wilkesboro-speedway": {
-    alt: "Two cars on track at North Wilkesboro Speedway, seen from the grandstand steps over the turn and the infield garages.",
+    alt: "The press box lettered The Legend Lives On and rows of empty grandstand seats above the banked turn at North Wilkesboro Speedway.",
     caption:
-      "The turn and infield at North Wilkesboro Speedway from the grandstand (2011).",
-    author: "Glenn Courtney",
-    licence: "CC BY-SA 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+      "The press box and grandstand at North Wilkesboro Speedway (2025).",
+    author: "CavsFan45",
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0/",
     commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:North_Wilksboro_Speedway_April_2011.jpg",
+      "https://commons.wikimedia.org/wiki/File:North_Wilkesboro_Speedway_2025-17.jpg",
     src: "/images/nascar/north-wilkesboro-speedway/photo-1920.webp",
     srcSet:
       "/images/nascar/north-wilkesboro-speedway/photo-640.webp 640w, /images/nascar/north-wilkesboro-speedway/photo-1280.webp 1280w, /images/nascar/north-wilkesboro-speedway/photo-1920.webp 1920w",
     width: 1920,
-    height: 1286,
+    height: 1440,
     licenceCheckedOn: "2026-12-15"
   },
   "pocono-raceway": {
@@ -312,18 +311,19 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceCheckedOn: "2026-12-15"
   },
   "watkins-glen-international": {
-    alt: "Cars through the first corner at Watkins Glen International during a sports-car race, seen from the grandstand.",
-    caption: "Turn 1 at Watkins Glen International during an IMSA race (2025).",
-    author: "Cyberwolf",
-    licence: "CC BY-SA 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    alt: "The Watkins Glen International track curving past red and yellow painted kerbs and a large I Love NY graphic on the infield, with an empty grandstand and the hills beyond.",
+    caption:
+      "Kerbs and the infield graphic at Watkins Glen International (2021).",
+    author: "United Autosports",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
     commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:2025_Watkins_glen_imsa_race_turn_1_gtd.jpg",
+      "https://commons.wikimedia.org/wiki/File:Watkins_Glen_-_2021_6_Hours_of_Watkins_Glen.jpg",
     src: "/images/nascar/watkins-glen-international/photo-1920.webp",
     srcSet:
       "/images/nascar/watkins-glen-international/photo-640.webp 640w, /images/nascar/watkins-glen-international/photo-1280.webp 1280w, /images/nascar/watkins-glen-international/photo-1920.webp 1920w",
     width: 1920,
-    height: 1080,
+    height: 1278,
     licenceCheckedOn: "2026-12-15"
   },
   "iowa-speedway": {
@@ -342,46 +342,68 @@ export const NASCAR_VENUE_PHOTOS: Record<string, NascarVenuePhoto> = {
     licenceCheckedOn: "2026-12-15"
   },
   "san-diego-street-course": {
-    alt: "Cars on the Naval Base Coronado street course, seen through a catch fence, with sponsor boards along the wall.",
+    alt: "The aircraft carrier USS Carl Vinson moored behind the concrete wall and catch fence of the Naval Base Coronado street course, with a fire engine parked at the fence and the empty track in front.",
     caption:
-      "The street course on Naval Base Coronado during NASCAR race weekend (2026).",
-    author: "Mass Communication Specialist 2nd Class August Clawson, US Navy",
+      "The street course wall on Naval Base Coronado, with USS Carl Vinson alongside (2026).",
+    author: "Mass Communication Specialist Seaman Arianna Nieves, US Navy",
     licence: "Public domain",
     licenceUrl:
-      "https://commons.wikimedia.org/wiki/File:NASCAR_Races_on_Naval_Base_Coronado_(7)_9762776.jpg",
+      "https://commons.wikimedia.org/wiki/File:Naval_Base_Coronado_Hosts_NASCAR_San_Diego_Weekend_(11)_9763654.jpg",
     commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:NASCAR_Races_on_Naval_Base_Coronado_(7)_9762776.jpg",
+      "https://commons.wikimedia.org/wiki/File:Naval_Base_Coronado_Hosts_NASCAR_San_Diego_Weekend_(11)_9763654.jpg",
     src: "/images/nascar/san-diego-street-course/photo-1920.webp",
     srcSet:
       "/images/nascar/san-diego-street-course/photo-640.webp 640w, /images/nascar/san-diego-street-course/photo-1280.webp 1280w, /images/nascar/san-diego-street-course/photo-1920.webp 1920w",
     width: 1920,
-    height: 1080,
+    height: 1143,
+    licenceCheckedOn: "2026-12-15"
+  },
+  "indianapolis-motor-speedway": {
+    alt: "The Yard of Bricks across the start-finish line at Indianapolis Motor Speedway, looking down the empty front stretch between the two grandstands.",
+    caption:
+      "The Yard of Bricks and the empty front stretch at Indianapolis Motor Speedway.",
+    author: "Mike Kalasnik",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Indianapolis_Motor_Speedway_November_2018_(31245565117).jpg",
+    src: "/images/nascar/indianapolis-motor-speedway/photo-1920.webp",
+    srcSet:
+      "/images/nascar/indianapolis-motor-speedway/photo-640.webp 640w, /images/nascar/indianapolis-motor-speedway/photo-1280.webp 1280w, /images/nascar/indianapolis-motor-speedway/photo-1920.webp 1920w",
+    width: 1920,
+    height: 1280,
+    licenceCheckedOn: "2026-12-15"
+  },
+  "world-wide-technology-raceway-gateway": {
+    alt: "The tower and timing building beside the oval at the Illinois track now named World Wide Technology Raceway, with spectators on the roof and the empty track behind a catch fence.",
+    caption:
+      "The tower beside the oval at World Wide Technology Raceway, then named Gateway Motorsports Park (2014).",
+    author: "Stl66dmk",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Gateway_MSP_Circle_Track_Tower.jpg",
+    src: "/images/nascar/world-wide-technology-raceway-gateway/photo-1920.webp",
+    srcSet:
+      "/images/nascar/world-wide-technology-raceway-gateway/photo-640.webp 640w, /images/nascar/world-wide-technology-raceway-gateway/photo-1280.webp 1280w, /images/nascar/world-wide-technology-raceway-gateway/photo-1920.webp 1920w",
+    width: 1920,
+    height: 1440,
     licenceCheckedOn: "2026-12-15"
   }
 }
 
-/** The photograph of the series hub's hero. It shows Daytona International Speedway. */
-export const NASCAR_HUB_HERO_PHOTO: NascarVenuePhoto = {
-  alt: "The field running the front stretch at the 2024 Daytona 500 as seen from above, past the DAYTONA lettering on the infield grass, with the grandstands full below.",
-  caption:
-    "The field on the front stretch at the 2024 Daytona 500, from above.",
-  author: "JazzyJoeyD",
-  licence: "CC BY-SA 4.0",
-  licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-  commonsUrl: "https://commons.wikimedia.org/wiki/File:2024_Daytona_500.jpg",
-  src: "/images/nascar/series-hub/photo-1920.webp",
-  srcSet:
-    "/images/nascar/series-hub/photo-640.webp 640w, /images/nascar/series-hub/photo-1280.webp 1280w, /images/nascar/series-hub/photo-1920.webp 1920w",
-  width: 1920,
-  height: 1081,
-  licenceCheckedOn: "2026-12-15"
-}
+/**
+ * The photograph of the series hub's hero. It is the Daytona International
+ * Speedway photograph: the empty pit road and tri-oval grandstand.
+ */
+export const NASCAR_HUB_HERO_PHOTO: NascarVenuePhoto =
+  NASCAR_VENUE_PHOTOS["daytona-international-speedway"]
 
 /**
  * The photograph for a venue. NASCAR's own files come first. A circuit that
  * already has a hero photograph on its hub or on an IndyCar page, and which
- * NASCAR races at too (Circuit of the Americas, Indianapolis, Kansas,
- * Nashville, Phoenix and Gateway), shows that same photograph: it is the
+ * NASCAR races at too (Circuit of the Americas, Kansas, Nashville and
+ * Phoenix), shows that same photograph: it is the
  * same venue, so the file is not filed under a second circuit.
  */
 const REUSED_ALT: Readonly<Record<string, string>> = {

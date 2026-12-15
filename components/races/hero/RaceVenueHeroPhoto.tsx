@@ -79,6 +79,7 @@ function Credit({
       className={cn("absolute right-0 top-0 z-20 max-w-full", className)}
     >
       <RacePhotoCredit
+        expanded
         credit={{
           author: photo.author,
           authorUrl: photo.commonsUrl,

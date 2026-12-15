@@ -286,9 +286,9 @@ describe.each([...BATCH_B])(
       )
       expect(heroHtml.match(/<h1/g)).toHaveLength(1)
       expect(heroHtml).toContain("data-race-credit-top")
-      expect(heroHtml).toContain(
-        `Show photograph credit. ${indyCarPhotoCreditLine(heroPhoto!)}`
-      )
+      // The credit is one open, linked line: no pill to tap first.
+      expect(words(heroHtml)).toContain(indyCarPhotoCreditLine(heroPhoto!))
+      expect(heroHtml).not.toContain("Show photograph credit")
       expect(heroHtml).toContain("data-race-hero-caption")
       expect(heroHtml).not.toContain("data-race-hero-fallback")
       expect(visible(heroHtml)).toContain(
