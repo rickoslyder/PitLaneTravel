@@ -17,6 +17,7 @@ import {
   circuitHubSectionHeadingId,
   type CircuitHub,
   type CircuitHubPhoto,
+  type CircuitHubLink,
   type CircuitHubRace,
   type CircuitHubSectionId,
   type CircuitHubSubsectionId,
@@ -34,7 +35,10 @@ import { LocationMap } from "./location-map"
 import { TrackLayout } from "./track-layout"
 import { narrowTracks, trackFacilities } from "@/data/track-facilities"
 import { LocatorMap, LocatorThumb } from "@/components/circuits/locator-thumb"
-import { circuitTypeForSlug } from "@/data/indycar-circuit-types"
+import {
+  CIRCUIT_TYPE_LABELS,
+  circuitTypeForSlug
+} from "@/data/indycar-circuit-types"
 import { countryFromPlace } from "@/lib/circuit-locator"
 import { countryFlagEmoji } from "@/lib/country-flag"
 import {
@@ -205,6 +209,7 @@ function raceDetail(race: CircuitHubRace): string {
     race.seriesName,
     race.dates,
     race.sprint ? "Sprint weekend" : null,
+    race.detail ?? null,
     race.state === "live" ? "On now" : null,
     race.state === "finished" ? "Finished" : null,
     race.state === "cancelled" ? "Cancelled" : null
@@ -243,12 +248,21 @@ function RaceList({
               />
             ) : null}
             <p className="break-words font-semibold">
-              <Link
-                href={race.href}
-                className="after:absolute after:inset-0 hover:underline"
-              >
-                {race.title}
-              </Link>
+              {race.external ? (
+                <ExternalLink
+                  href={race.href}
+                  className="after:absolute after:inset-0 hover:underline"
+                >
+                  {race.title}
+                </ExternalLink>
+              ) : (
+                <Link
+                  href={race.href}
+                  className="after:absolute after:inset-0 hover:underline"
+                >
+                  {race.title}
+                </Link>
+              )}
             </p>
             <p className="text-muted-foreground text-sm">{raceDetail(race)}</p>
           </div>
@@ -356,59 +370,140 @@ function HeroHeading({
           {hub.place}
         </p>
       ) : null}
-      {hub.series.length > 0 ? (
+      {hub.series.length + hub.hero.otherSeries.length > 0 ? (
         <p className={onPhoto ? "text-white/90" : "ch-hero-muted"}>
-          Series: {listPhrase(hub.series)}
+          Series: {listPhrase([...hub.series, ...hub.hero.otherSeries])}
         </p>
       ) : null}
     </header>
   )
 }
 
+/**
+ * The signpost for the next race: a boxed "Next race" label, the dates in
+ * the largest type, then the race name and series on a smaller line. With no
+ * dated race it says so and points to the official calendar.
+ */
+function HeroSignpost({
+  race,
+  calendars
+}: {
+  race: CircuitHubRace | undefined
+  calendars: readonly CircuitHubLink[]
+}) {
+  const detail = race
+    ? [race.seriesName, race.sprint ? "Sprint weekend" : null]
+        .filter(Boolean)
+        .join(" · ")
+    : ""
+  return (
+    <div
+      className="ch-signpost"
+      data-state={race ? race.state : "undated"}
+      data-next-race=""
+    >
+      <p className="ch-signpost-label">
+        <CalendarDays aria-hidden="true" />
+        {race?.state === "live" ? "On now" : "Next race"}
+      </p>
+      {race ? (
+        <>
+          <p className="ch-signpost-date">{race.dates}</p>
+          <p className="ch-signpost-race">
+            {race.external ? (
+              <ExternalLink href={race.href} className="ch-signpost-link">
+                {race.title}
+              </ExternalLink>
+            ) : (
+              <Link href={race.href} className="ch-signpost-link">
+                {race.title}
+              </Link>
+            )}
+            {detail ? (
+              <span className="ch-signpost-series">{detail}</span>
+            ) : null}
+          </p>
+        </>
+      ) : (
+        <>
+          <p className="ch-signpost-date" data-undated="">
+            Dates not announced yet
+          </p>
+          {calendars.length > 0 ? (
+            <ul className="ch-signpost-calendars">
+              {calendars.map(link => (
+                <li key={link.href}>
+                  <ExternalLink href={link.href} className="ch-signpost-link">
+                    {link.label}
+                    <ExternalLinkIcon aria-hidden="true" className="size-3.5" />
+                  </ExternalLink>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </>
+      )}
+    </div>
+  )
+}
+
 /** The next race, the primary action to its page, and the hero links. */
 function HeroNext({ hub }: { hub: CircuitHub }) {
-  const { nextRaces, guideHref, websiteUrl } = hub.hero
-  if (nextRaces.length === 0 && !guideHref && !websiteUrl) return null
+  const { nextRaces, calendars, guideHref, websiteUrl } = hub.hero
   const next = nextRaces[0]
   return (
     <div className="ch-hero-next">
-      {next ? (
-        <div className="space-y-3">
-          <p className="ch-kicker">
-            {next.state === "live" ? "On now" : "Next race"}
-          </p>
-          <p className="ch-hero-date">{next.dates}</p>
-          <ul className="space-y-3">
-            {nextRaces.map((race, index) => (
-              <li
-                key={race.id}
-                className={cn(index > 0 && "ch-hero-rule pt-3")}
-              >
-                <Link
-                  href={race.href}
-                  className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
-                >
-                  {race.title}
-                </Link>
+      <div className="space-y-3">
+        <HeroSignpost race={next} calendars={calendars} />
+        {nextRaces.length > 1 ? (
+          <ul className="ch-hero-rule space-y-1 pt-2">
+            {nextRaces.slice(1).map(race => (
+              <li key={race.id}>
+                {race.external ? (
+                  <ExternalLink
+                    href={race.href}
+                    className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+                  >
+                    {race.title}
+                  </ExternalLink>
+                ) : (
+                  <Link
+                    href={race.href}
+                    className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+                  >
+                    {race.title}
+                  </Link>
+                )}
                 <p className="ch-hero-muted text-sm">{raceDetail(race)}</p>
               </li>
             ))}
           </ul>
-          <Link
-            href={next.href}
-            className="ch-cta"
-            aria-label={`Plan your trip to the ${next.title}`}
-            data-circuit-hero-cta=""
-          >
-            Plan this race weekend
-            <ArrowRight aria-hidden="true" className="size-4" />
-          </Link>
-        </div>
-      ) : null}
+        ) : null}
+        {next ? (
+          next.external ? (
+            <ExternalLink
+              href={next.href}
+              className="ch-cta"
+              aria-label={`Event details and tickets for the ${next.title}`}
+            >
+              Event details and tickets
+              <ExternalLinkIcon aria-hidden="true" className="size-4" />
+            </ExternalLink>
+          ) : (
+            <Link
+              href={next.href}
+              className="ch-cta"
+              aria-label={`Plan your trip to the ${next.title}`}
+              data-circuit-hero-cta=""
+            >
+              Plan this race weekend
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          )
+        ) : null}
+      </div>
       {guideHref || websiteUrl ? (
-        <p
-          className={cn("flex flex-wrap gap-x-6", next && "ch-hero-rule pt-2")}
-        >
+        <p className="ch-hero-rule flex flex-wrap gap-x-6 pt-2">
           {guideHref ? (
             <Link
               href={guideHref}
@@ -432,7 +527,18 @@ function HeroNext({ hub }: { hub: CircuitHub }) {
   )
 }
 
-function HeroMedia({ hub }: { hub: CircuitHub }) {
+/** The licensed track drawing that stands in when no photograph is on file. */
+function heroTrackMap(hub: CircuitHub, trackMapSlug: string) {
+  return hub.hero.image === null ? trackMapForSlug(trackMapSlug) : null
+}
+
+function HeroMedia({
+  hub,
+  trackMapSlug
+}: {
+  hub: CircuitHub
+  trackMapSlug: string
+}) {
   const { image, nextRaces } = hub.hero
   if (image?.kind === "licensed" && image.mobile) {
     return (
@@ -484,6 +590,47 @@ function HeroMedia({ hub }: { hub: CircuitHub }) {
       </div>
     )
   }
+  const trackMap = heroTrackMap(hub, trackMapSlug)
+  if (trackMap) {
+    const flag = countryFlagEmoji(countryFromPlace(hub.place))
+    const circuitType = circuitTypeForSlug(hub.slug)
+    return (
+      <div className="ch-hero-media" data-kind="track">
+        <figure data-hub-track-map="" data-circuit-track-hero="">
+          <div
+            className="ch-track-hero-art overflow-hidden"
+            style={{ aspectRatio: "auto" }}
+          >
+            <CircuitDrawing map={trackMap} name={hub.name} />
+          </div>
+          <ul className="ch-track-hero-meta" aria-label="Circuit at a glance">
+            {hub.place ? (
+              <li>
+                {flag ? (
+                  <span aria-hidden="true">{flag}</span>
+                ) : (
+                  <MapPin aria-hidden="true" className="size-3.5 shrink-0" />
+                )}
+                <span className="min-w-0 break-words">{hub.place}</span>
+              </li>
+            ) : null}
+            {circuitType ? (
+              <li>
+                <span className="text-muted-foreground">Circuit type:</span>
+                {CIRCUIT_TYPE_LABELS[circuitType]}
+              </li>
+            ) : null}
+          </ul>
+          <figcaption>
+            <p className="attribution">
+              Track layout. We don&apos;t have a photo of this circuit yet.
+            </p>
+            <TrackMapCredit map={trackMap} />
+          </figcaption>
+        </figure>
+      </div>
+    )
+  }
   if (hub.geo) {
     return (
       <div className="ch-hero-media" data-kind="locator">
@@ -511,7 +658,13 @@ function HeroMedia({ hub }: { hub: CircuitHub }) {
   return null
 }
 
-function Hero({ hub }: { hub: CircuitHub }) {
+function Hero({
+  hub,
+  trackMapSlug
+}: {
+  hub: CircuitHub
+  trackMapSlug: string
+}) {
   const { image } = hub.hero
   const night = image?.kind === "licensed" ? image.night : undefined
   if (night) {
@@ -529,8 +682,11 @@ function Hero({ hub }: { hub: CircuitHub }) {
       </section>
     )
   }
-  const media = <HeroMedia hub={hub} />
-  const hasMedia = image !== null || hub.geo !== null
+  const media = <HeroMedia hub={hub} trackMapSlug={trackMapSlug} />
+  const hasMedia =
+    image !== null ||
+    hub.geo !== null ||
+    heroTrackMap(hub, trackMapSlug) !== null
   return (
     <section aria-labelledby="hero" className="min-w-0">
       <div className="ch-hero-card" data-media={hasMedia ? "" : undefined}>
@@ -607,6 +763,24 @@ function KeyFacts({ hub }: { hub: CircuitHub }) {
  * The track drawing, a location map and the overview photograph, side by
  * side under the key facts. Each is left out when the circuit has none.
  */
+function CircuitDrawing({
+  map,
+  name
+}: {
+  map: NonNullable<ReturnType<typeof trackMapForSlug>>
+  name: string
+}) {
+  return (
+    <TrackLayout
+      key={map.slug}
+      narrow={narrowTracks.has(map.slug)}
+      features={trackFacilities[map.slug]}
+    >
+      <TrackMapArt src={map.src} alt={`${name} track map`} />
+    </TrackLayout>
+  )
+}
+
 function Visuals({
   hub,
   trackMapSlug
@@ -614,7 +788,9 @@ function Visuals({
   hub: CircuitHub
   trackMapSlug: string
 }) {
-  const map = trackMapForSlug(trackMapSlug)
+  const map = heroTrackMap(hub, trackMapSlug)
+    ? null
+    : trackMapForSlug(trackMapSlug)
   const showLocation = hub.geo !== null
   const photo = hub.overviewPhoto
   const count = [map, showLocation, photo].filter(Boolean).length
@@ -631,13 +807,7 @@ function Visuals({
             <Waypoints aria-hidden="true" />
             Track map
           </p>
-          <TrackLayout
-            key={map.slug}
-            narrow={narrowTracks.has(map.slug)}
-            features={trackFacilities[map.slug]}
-          >
-            <TrackMapArt src={map.src} alt={`${hub.name} track map`} />
-          </TrackLayout>
+          <CircuitDrawing map={map} name={hub.name} />
           <figcaption>
             <TrackMapCredit map={map} />
           </figcaption>
@@ -1001,13 +1171,14 @@ function Sources({ hub }: { hub: CircuitHub }) {
           <ul className="ch-cards grid gap-3 pt-2 lg:grid-cols-2">
             {hub.sources.map(source => (
               <li key={source.url} className="min-w-0 [overflow-wrap:anywhere]">
-                <p>
+                <ExternalLink href={source.url} className={LINK}>
                   {source.label}
-                  {source.checkedOn ? ` (checked ${source.checkedOn})` : null}
-                </p>
-                <ExternalLink href={source.url} className={`${LINK} text-sm`}>
-                  {source.url}
                 </ExternalLink>
+                {source.checkedOn ? (
+                  <p className="text-muted-foreground text-sm">
+                    Checked {source.checkedOn}
+                  </p>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -1047,14 +1218,23 @@ export function CircuitHubView({
     indycar,
     hub.path
   )
-  const navItems = [
-    ...hub.sections
-      .filter(section => section.id !== "key-facts")
+  // In page order: the IndyCar block follows races, tickets and seating.
+  const beforeIndyCar: readonly CircuitHubSectionId[] = [
+    "races",
+    "tickets",
+    "seating"
+  ]
+  const sectionItems = (ids: (id: CircuitHubSectionId) => boolean) =>
+    hub.sections
+      .filter(section => section.id !== "key-facts" && ids(section.id))
       .map(section => ({
         target: circuitHubSectionHeadingId(section.id),
         label: CIRCUIT_HUB_NAV_LABELS[section.id]
-      })),
-    ...(indycar ? [{ target: "indycar", label: "IndyCar" }] : [])
+      }))
+  const navItems = [
+    ...sectionItems(id => beforeIndyCar.includes(id)),
+    ...(indycar ? [{ target: "indycar", label: "IndyCar" }] : []),
+    ...sectionItems(id => !beforeIndyCar.includes(id))
   ]
   // A page with nothing but its hero shows no extra drawings or maps.
   const showVisuals = hub.sections.length > 0 || indycar !== null
@@ -1069,7 +1249,7 @@ export function CircuitHubView({
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }}
         />
       ))}
-      <Hero hub={hub} />
+      <Hero hub={hub} trackMapSlug={extras?.trackMapSlug ?? hub.slug} />
       {circuitPicker.length > 0 || navItems.length > 0 ? (
         <div className="ch-toolbar">
           {circuitPicker.length > 0 ? (

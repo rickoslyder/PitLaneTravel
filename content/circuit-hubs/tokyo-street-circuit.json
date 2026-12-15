@@ -9,17 +9,17 @@
       {
         "name": "Tokyo Haneda",
         "code": "HND",
-        "distance": null,
+        "distance": "about 16 km",
         "note": "the airport limousine bus takes about 25 minutes. You can also take a taxi or the train.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Tokyo Narita",
         "code": "NRT",
-        "distance": null,
+        "distance": "about 70 km",
         "note": "the airport limousine bus takes about 60 minutes.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

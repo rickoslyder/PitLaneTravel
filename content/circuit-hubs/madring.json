@@ -8,9 +8,9 @@
       {
         "name": "Adolfo Suárez Madrid-Barajas",
         "code": "MAD",
-        "distance": null,
+        "distance": "about 8 km",
         "note": "Take Metro Line 8 to Feria de Madrid (MADRING South), Cercanías C-1 (Airport T4 – Chamartín) to Valdebebas (MADRING North), or a taxi.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

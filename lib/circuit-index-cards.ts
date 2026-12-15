@@ -1,4 +1,4 @@
-import { trackMapForSlug } from "@/data/track-maps"
+import { trackMapForSlug, type TrackMapRecord } from "@/data/track-maps"
 import {
   circuitHubCardSummary,
   type CircuitHubHeroImage,
@@ -14,8 +14,8 @@ import type { RaceImageCredit } from "@/lib/race-series-image"
 import { slugify } from "@/lib/series"
 
 export interface CircuitCardPhoto {
+  /** The largest file on record. The card asks the image optimiser for its own width. */
   src: string
-  srcSet?: string
   alt: string
   credit: RaceImageCredit
 }
@@ -26,17 +26,23 @@ export interface CircuitIndexCard {
   flag: string | null
   region: CircuitRegionSlug | null
   photo: CircuitCardPhoto | null
-  /** The licensed track drawing, shown when no photograph is on file. */
-  trackMapSrc: string | null
+  /** The licensed track drawing, set only when no photograph is on file. */
+  trackMap: TrackMapRecord | null
   nextRace: {
     title: string
     dates: string
     href: string
     seriesName: string | null
     live: boolean
+    /** The link leaves the site: the race has no page of its own. */
+    external: boolean
   } | null
   /** Start of the next race weekend, for date order. */
   nextRaceStart: string | null
+  /** Series that race here without a race page on the site, such as NASCAR. */
+  otherSeries: string[]
+  /** The official calendars to point to while no race here has dates. */
+  calendars: { label: string; href: string }[]
 }
 
 function cardPhoto(image: CircuitHubHeroImage | null): CircuitCardPhoto | null {
@@ -44,7 +50,6 @@ function cardPhoto(image: CircuitHubHeroImage | null): CircuitCardPhoto | null {
   if (image.kind === "licensed") {
     return {
       src: image.src,
-      srcSet: image.srcSet,
       alt: image.alt,
       credit: {
         author: image.author,
@@ -61,7 +66,6 @@ function cardPhoto(image: CircuitHubHeroImage | null): CircuitCardPhoto | null {
     const { photo } = image
     return {
       src: photo.src,
-      ...(photo.srcSet ? { srcSet: photo.srcSet } : {}),
       alt: photo.alt,
       credit: {
         author: photo.author,
@@ -96,30 +100,28 @@ export function circuitIndexCards(
   for (const circuit of hubs) {
     const slug = slugify(circuit.name)
     const circuitRaces = byCircuit.get(circuit.id) ?? []
-    const { image, nextRace } = circuitHubCardSummary(
-      circuit,
-      circuitRaces,
-      now
-    )
-    const next = nextRace
-      ? circuitRaces.find(race => race.id === nextRace.id)
-      : undefined
+    const { image, nextRace, nextRaceStart, otherSeries, calendars } =
+      circuitHubCardSummary(circuit, circuitRaces, now)
+    const photo = cardPhoto(image)
     cards[slug] = {
       country: circuit.country,
       flag: countryFlagEmoji(circuit.country),
       region: circuitRegionForCountry(circuit.country),
-      photo: cardPhoto(image),
-      trackMapSrc: trackMapForSlug(slug)?.src ?? null,
+      photo,
+      trackMap: photo ? null : trackMapForSlug(slug),
       nextRace: nextRace
         ? {
             title: nextRace.title,
             dates: nextRace.dates,
             href: nextRace.href,
             seriesName: nextRace.seriesName,
-            live: nextRace.state === "live"
+            live: nextRace.state === "live",
+            external: nextRace.external === true
           }
         : null,
-      nextRaceStart: next ? (next.weekend_start ?? next.date) : null
+      nextRaceStart,
+      otherSeries,
+      calendars: calendars.map(({ label, href }) => ({ label, href }))
     }
   }
   return cards

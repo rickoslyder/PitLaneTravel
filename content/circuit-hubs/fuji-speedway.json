@@ -10,25 +10,25 @@
       {
         "name": "Tokyo Haneda",
         "code": "HND",
-        "distance": null,
+        "distance": "about 110 km",
         "note": "Hire a car and take the Tomei Expressway, or take the train to Gotemba, then the bus.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Mt. Fuji Shizuoka Airport",
         "code": "FSZ",
-        "distance": null,
+        "distance": "about 120 km",
         "note": "By hire car.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Tokyo Narita",
         "code": "NRT",
-        "distance": null,
+        "distance": "about 180 km",
         "note": "Hire a car, or take the train through Tokyo to Gotemba, then the bus.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

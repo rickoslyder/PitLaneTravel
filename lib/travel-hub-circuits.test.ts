@@ -224,11 +224,11 @@ describe("buildTravelHubCircuits", () => {
     expect(kansas?.writerSeeGuide).toBe(true)
   })
 
-  it("does not show a distance for Kansas City International", () => {
+  it("shows the published road distance for Kansas City International", () => {
     const kansas = flights.find(circuit => circuit.slug === "kansas-speedway")
     const mci = kansas?.airports.find(airport => airport.code === "MCI")
     expect(mci).toBeDefined()
-    expect(mci?.distance).toBeNull()
+    expect(mci?.distance).toBe("about 37.4 km")
   })
 
   it("sorts circuit names without regard to case or accents", () => {

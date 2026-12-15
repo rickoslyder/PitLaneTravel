@@ -458,6 +458,36 @@ describe("circuit hub stored photograph", () => {
     expect(html).toContain("A Formula 1 car on track at Istanbul Park")
   })
 
+  it("skips a race card that shows racing rather than the venue", () => {
+    const { hub, html } = render(
+      input({
+        circuit: unphotographed("/images/race-cards/sachsenring-motogp.webp"),
+        races: unphotographedRaces
+      })
+    )
+    expect(hub.hero.image).toBeNull()
+    expect(html).not.toContain("sachsenring-motogp")
+  })
+
+  it("gives every circuit with a racing race card a venue photograph", () => {
+    for (const slug of [
+      "autodromo-internazionale-del-mugello",
+      "autodromo-oscar-y-juan-galvez",
+      "automotodrom-brno",
+      "bugatti-circuit",
+      "circuit-ricardo-tormo",
+      "circuito-de-jerez-angel-nieto",
+      "misano-world-circuit-marco-simoncelli",
+      "motorland-aragon",
+      "sachsenring",
+      "tempelhof-airport-street-circuit",
+      "tokyo-street-circuit"
+    ]) {
+      expect(findCircuitPhoto(slug, "photo-hero")?.alt).toBeTruthy()
+    }
+    expect(RACE_CARD_PHOTOS.filter(entry => entry.raceAction)).toHaveLength(11)
+  })
+
   it("gives structured data the absolute URL of a stored site path", () => {
     const { html } = render(
       input({
@@ -1564,35 +1594,39 @@ describe("free-source photographs for Chang, Lusail and Madring", () => {
 
   it("replaces the Lusail hero, overview and getting-there but keeps the stand", () => {
     const hero = findCircuitPhoto(lusail, "photo-hero")
+    // The grandstand view leads the page: the title board runs the full
+    // width of its frame, so the hero's crop cut it off.
     expect(hero).toMatchObject({
-      author: "Box Repsol",
-      licence: "CC BY 2.0",
-      sourcePageUrl:
-        "https://commons.wikimedia.org/wiki/File:2012_Qatar_Grand_Prix_start.jpg",
-      credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons"
+      author: "Trinidade",
+      licence: "CC BY-SA 3.0",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
+      credit:
+        "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons. Cropped from the original."
     })
     expect(hero?.caption).toBe(
-      "The MotoGP start at Losail International Circuit, now Lusail, in 2012."
+      "Fans watch the MotoGP race under the floodlights at Losail, now Lusail, in 2013."
     )
 
+    // The title board sits in the overview panel at the panel's own 16:10,
+    // which keeps its full width. A portrait crop would cut it, so there is
+    // no separate phone crop.
     const overview = findCircuitPhoto(lusail, "photo-overview")
     expect(overview).toMatchObject({
       author: "Trinidade",
       licence: "CC BY-SA 3.0",
-      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
-      credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
+      sourcePageUrl:
+        "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG",
+      credit:
+        "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons. Cropped from the original.",
+      caption: "The title board at Losail International Circuit, now Lusail.",
       creditPage: true,
       sizes: [
-        { width: 800, height: 450 },
-        { width: 1200, height: 675 },
-        { width: 1800, height: 1012 }
+        { width: 800, height: 500 },
+        { width: 1200, height: 750 },
+        { width: 1800, height: 1125 }
       ]
     })
-    expect(findCircuitPhoto(lusail, "photo-overview-mobile")).toMatchObject({
-      author: "Trinidade",
-      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
-      sizes: [{ width: 960, height: 1200 }]
-    })
+    expect(findCircuitPhoto(lusail, "photo-overview-mobile")).toBeNull()
 
     const gettingThere = findCircuitPhoto(lusail, "photo-getting-there")
     expect(gettingThere).toMatchObject({
@@ -1636,10 +1670,6 @@ describe("free-source photographs for Chang, Lusail and Madring", () => {
         expect(webpSize(file)).toEqual(size)
       }
     }
-    expect(webpSize(fileFor(lusail, "photo-overview-mobile", 960))).toEqual({
-      width: 960,
-      height: 1200
-    })
   })
 
   it("adds a Madring overview of the IFEMA entrance without touching the hero", () => {
@@ -1721,7 +1751,7 @@ describe("free-source photographs for Chang, Lusail and Madring", () => {
     ).toMatchObject({ author: "Thanapas.som" })
 
     for (const commonsUrl of [
-      "https://commons.wikimedia.org/wiki/File:2012_Qatar_Grand_Prix_start.jpg",
+      "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG",
       "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
       "https://commons.wikimedia.org/wiki/File:Doha_Metro_Red_Line.jpg",
       "https://commons.wikimedia.org/wiki/File:IFEMA_(Madrid)_Espa%C3%B1a._(55009249127).jpg"
@@ -2160,12 +2190,14 @@ describe("published travel content on circuit hubs", () => {
     }
   })
 
-  it("restores the official Mandalika bypass time", () => {
+  it("restores the official Mandalika bypass time and distance", () => {
     const { hub, html } = render(
       published("Pertamina Mandalika International Circuit")
     )
     const lop = hub.airports.find(airport => airport.key === "LOP")
-    expect(lop?.distance).toBe("about 25–30 minutes")
+    expect(lop?.distance).toBe(
+      "about 17–20 km (11–12 miles), about 25–30 minutes"
+    )
     expect(html).toContain("about 25–30 minutes")
     expect(html).toContain("BIL–Mandalika bypass")
     expect(html).not.toMatch(/30 minutes by road/)
@@ -2191,6 +2223,31 @@ describe("published travel content on circuit hubs", () => {
     expect(decode(html)).toContain("We don't have a photo of this circuit yet.")
     expect(decode(html)).toContain("Map: Natural Earth (public domain)")
     expect(decode(html)).toContain("For location only. Not for navigation.")
+  })
+
+  it("shows the track drawing, not the locator, when a drawing is on file but no photograph", () => {
+    const { html, hub } = render(
+      input({
+        circuit: circuit({
+          name: "Brands Hatch",
+          latitude: "51.3600000",
+          longitude: "0.2600000",
+          websiteUrl: null
+        }),
+        races: [],
+        grandstands: [],
+        locations: [],
+        transport: []
+      })
+    )
+    expect(hub.hero.image).toBeNull()
+    expect(html).toContain("data-circuit-track-hero")
+    expect(html).not.toContain("data-circuit-interim-hero")
+    // The drawing is the hero, so it is not repeated further down.
+    expect(html.match(/<img\b[^>]*data-track-map-src/g)).toHaveLength(1)
+    expect(html).toContain("data-track-map-credit")
+    expect(html).toContain("data-location-map")
+    expect(decode(html)).toContain("We don't have a photo of this circuit yet.")
   })
 
   it("keeps a credited photograph when one is on file", () => {

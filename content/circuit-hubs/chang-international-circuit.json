@@ -8,25 +8,25 @@
       {
         "name": "Buriram Airport",
         "code": "BFV",
-        "distance": null,
+        "distance": "about 42 km",
         "note": "Take a taxi or a hotel transfer. Flights arrive from Bangkok Don Mueang.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Bangkok Don Mueang International",
         "code": "DMK",
-        "distance": null,
+        "distance": "about 370 km",
         "note": "take a domestic flight to Buriram. By road it's about 400 km to Buriram town.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Bangkok Suvarnabhumi",
         "code": "BKK",
-        "distance": null,
+        "distance": "about 400 km",
         "note": "Hire a car or take a coach.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

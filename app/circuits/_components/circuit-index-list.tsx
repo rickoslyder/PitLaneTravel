@@ -1,7 +1,14 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, CalendarDays, MapPin, Search } from "lucide-react"
+import {
+  BookOpen,
+  CalendarDays,
+  ExternalLink,
+  MapPin,
+  Search
+} from "lucide-react"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { SeriesBadge } from "@/components/series/series-badge"
 import { SERIES_BY_SLUG } from "@/config/series"
@@ -14,6 +21,7 @@ import {
 import type { CircuitIndexCard } from "@/lib/circuit-index-cards"
 import { CIRCUIT_REGIONS, type CircuitRegionSlug } from "@/lib/circuit-regions"
 import { grandstandComparedPhrase } from "@/lib/grandstand-copy"
+import { TrackMapArt, TrackMapCredit } from "@/components/maps/track-map-figure"
 import "@/styles/circuit-hub.css"
 
 export type CircuitIndexSort = "name" | "next-race"
@@ -33,8 +41,11 @@ interface CircuitIndexListProps {
   onSortChange?: (value: CircuitIndexSort) => void
 }
 
-const CARD_SIZES =
-  "(min-width: 1280px) 400px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+/** A card is at most about 395px wide on a desktop and the full row on a phone. */
+const CARD_SIZES = "(min-width: 1024px) 384px, (min-width: 640px) 50vw, 100vw"
+
+/** The first desktop row loads straight away. Every later card waits for the scroll. */
+const EAGER_CARDS = 3
 
 function fold(value: string): string {
   return value.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
@@ -42,12 +53,16 @@ function fold(value: string): string {
 
 function CircuitCard({
   circuit,
-  card
+  card,
+  eager
 }: {
   circuit: CircuitIndexEntry
   card: CircuitIndexCard | undefined
+  /** In the first row, so its photograph is not lazy. */
+  eager: boolean
 }) {
   const photo = card?.photo
+  const trackMap = card?.trackMap ?? null
   const next = card?.nextRace
   return (
     <li>
@@ -58,15 +73,26 @@ function CircuitCard({
       >
         <div className="ci-photo">
           {photo ? (
-            // eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files with their own srcset
-            <img
+            <Image
               src={photo.src}
-              srcSet={photo.srcSet}
-              sizes={photo.srcSet ? CARD_SIZES : undefined}
               alt={photo.alt}
-              loading="lazy"
+              fill
+              sizes={CARD_SIZES}
+              loading={eager ? "eager" : "lazy"}
               decoding="async"
             />
+          ) : trackMap ? (
+            <div className="ci-track">
+              <TrackMapArt
+                src={trackMap.src}
+                alt={`${circuit.name} track map`}
+              />
+              {card?.flag ? (
+                <span className="ci-track-flag" aria-hidden="true">
+                  {card.flag}
+                </span>
+              ) : null}
+            </div>
           ) : (
             <div className="ci-photo-empty" aria-hidden="true">
               {card?.flag ? (
@@ -77,7 +103,7 @@ function CircuitCard({
               <span className="text-sm">{card?.country ?? circuit.place}</span>
             </div>
           )}
-          {circuit.series.length > 0 ? (
+          {circuit.series.length + (card?.otherSeries.length ?? 0) > 0 ? (
             <ul className="ci-badges" aria-label="Series racing here">
               {circuit.series.map(item => (
                 <li key={item.slug} className="flex">
@@ -88,11 +114,20 @@ function CircuitCard({
                   />
                 </li>
               ))}
+              {card?.otherSeries.map(name => (
+                <li key={name} className="flex">
+                  <SeriesBadge label={name} className="shadow-sm" />
+                </li>
+              ))}
             </ul>
           ) : null}
           {photo ? (
             <div className="ci-credit">
               <RacePhotoCredit credit={photo.credit} />
+            </div>
+          ) : trackMap ? (
+            <div className="ci-credit" data-kind="track">
+              <TrackMapCredit map={trackMap} />
             </div>
           ) : null}
         </div>
@@ -112,24 +147,75 @@ function CircuitCard({
               circuit.name
             )}
           </h2>
-          {next ? (
-            <p className="ci-next">
+          <div
+            className="ci-next"
+            data-next-race=""
+            data-state={next ? (next.live ? "live" : "upcoming") : "undated"}
+          >
+            <p className="ci-next-label">
               <CalendarDays aria-hidden="true" />
+              {next?.live ? "On now" : "Next race"}
+            </p>
+            {next ? (
+              <>
+                <p className="ci-next-dates">{next.dates}</p>
+                <p className="ci-next-race">
+                  {next.external ? (
+                    <a
+                      href={next.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {next.title}
+                    </a>
+                  ) : (
+                    <Link href={next.href}>{next.title}</Link>
+                  )}
+                  {next.seriesName ? (
+                    <span className="ci-next-series">{next.seriesName}</span>
+                  ) : null}
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="ci-next-dates" data-undated="">
+                  Dates not announced yet
+                </p>
+                {card?.calendars.length ? (
+                  <ul className="ci-next-calendars">
+                    {card.calendars.map(link => (
+                      <li key={link.href}>
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {link.label}
+                          <ExternalLink aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </>
+            )}
+          </div>
+          {circuit.grandstands ? (
+            <p className="ci-guide">
+              <BookOpen aria-hidden="true" />
               <span className="min-w-0">
                 <span className="text-muted-foreground">
-                  {next.live ? "On now: " : "Next race: "}
+                  Featured in our guide:{" "}
                 </span>
-                <Link href={next.href}>{next.title}</Link>
-                <span className="block">{next.dates}</span>
+                <Link href={circuit.grandstands.path}>
+                  Best grandstands at {circuit.name}
+                </Link>
+                <span className="ci-guide-note text-muted-foreground">
+                  {circuit.grandstands.count} Formula 1{" "}
+                  {grandstandComparedPhrase(circuit.grandstands.count)}
+                </span>
               </span>
             </p>
-          ) : null}
-          {circuit.grandstands ? (
-            <Link href={circuit.grandstands.path} className="ci-stands">
-              {circuit.grandstands.count} Formula 1{" "}
-              {grandstandComparedPhrase(circuit.grandstands.count)}
-              <ArrowRight aria-hidden="true" className="size-3.5" />
-            </Link>
           ) : null}
         </div>
       </article>
@@ -296,11 +382,12 @@ export function CircuitIndexList({
 
       {circuits.length > 0 ? (
         <ul className="ci-grid">
-          {circuits.map(circuit => (
+          {circuits.map((circuit, index) => (
             <CircuitCard
               key={circuit.slug}
               circuit={circuit}
               card={cards?.[circuit.slug]}
+              eager={index < EAGER_CARDS}
             />
           ))}
         </ul>

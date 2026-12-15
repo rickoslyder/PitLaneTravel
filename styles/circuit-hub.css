@@ -17,11 +17,17 @@ follows. The hero panel is ink in both themes.
   --ch-bar-height: 3.25rem;
 }
 
-/* Headings and anchors clear the site header and the sticky section bar. */
-.circuit-hub :is(h1, h2, h3, span, div)[id] {
-  scroll-margin-top: calc(
-    var(--site-header-height) + var(--ch-bar-height) + 1.25rem
-  );
+/* Anchors and keyboard focus clear the site header and the sticky section
+   bar, so a heading or a link is never left under either. */
+html:has(.circuit-hub) {
+  scroll-padding-top: calc(var(--site-header-height) + 3.25rem + 1.25rem);
+}
+
+/* Small credits and source lines: a little vertical padding makes each link
+   a larger tap target without changing the line height. */
+.circuit-hub .attribution a,
+.ci-credit a {
+  padding-block: 0.25rem;
 }
 
 /* ------------------------------------------------------------------ */
@@ -131,11 +137,81 @@ follows. The hero panel is ink in both themes.
   outline-offset: 2px;
 }
 
-.ch-hero-date {
-  font-size: 1.75rem;
+/* The next race signpost: a boxed label, the dates in the largest type, then
+   the race name and series on a smaller line. */
+.ch-signpost {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  border: 1px solid rgb(217 162 115 / 0.4);
+  border-left: 4px solid var(--ch-copper);
+  border-radius: 0.75rem;
+  background: rgb(246 243 238 / 0.06);
+  padding: 0.875rem 1rem 1rem;
+}
+.ch-signpost-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ch-copper);
+  font-size: 0.8125rem;
   font-weight: 700;
-  line-height: 2.25rem;
-  letter-spacing: -0.01em;
+  line-height: 1.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ch-signpost-label svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+}
+.ch-signpost-date {
+  color: var(--ch-paper);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 2.375rem;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.ch-signpost-date[data-undated] {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+.ch-signpost-race {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 0.75rem;
+  color: var(--ch-paper-muted);
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+.ch-signpost-link {
+  color: var(--ch-paper);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: rgb(246 243 238 / 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.ch-signpost-link:hover {
+  text-decoration-color: currentColor;
+}
+.ch-signpost-series {
+  color: var(--ch-paper-muted);
+  font-size: 0.9375rem;
+}
+.ch-signpost-calendars {
+  display: flex;
+  flex-direction: column;
+}
+.ch-signpost-calendars .ch-signpost-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.375rem;
 }
 .ch-hero-rule {
   border-top: 1px solid rgb(246 243 238 / 0.16);
@@ -213,14 +289,128 @@ follows. The hero panel is ink in both themes.
   }
 }
 
-/* The map shown when no photograph is on file keeps its paper colours. */
+/* The map shown when no photograph is on file keeps its paper colours. The
+   card is then only as tall as its title block, and the map panel fills its
+   side, so neither half is left with empty space. */
 .ch-hero-media[data-kind="locator"] {
-  padding: 1rem;
+  display: flex;
+  padding: 0.75rem 0.75rem 0.625rem;
   background: hsl(var(--background));
   color: hsl(var(--foreground));
 }
 .ch-hero-media[data-kind="locator"] > figure {
+  display: flex;
   height: auto;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+.ch-hero-media[data-kind="locator"] > figure > div {
+  flex: 1 1 auto;
+}
+/* The caption sits on paper here, so it takes the page's muted ink. */
+.ch-hero-media[data-kind="locator"] > figure > figcaption {
+  padding: 0.5rem 0.125rem 0;
+}
+.ch-hero-media[data-kind="locator"] > figure > figcaption,
+.ch-hero-media[data-kind="locator"] > figure > figcaption :is(p, span, a) {
+  color: hsl(var(--muted-foreground));
+}
+@media (min-width: 768px) {
+  .ch-hero-media[data-kind="locator"] > figure > div > :first-child {
+    height: 100%;
+    min-height: 11rem;
+    aspect-ratio: auto;
+  }
+}
+@media (min-width: 1024px) {
+  .ch-hero-media[data-kind="locator"] {
+    padding: 1rem 1rem 0.75rem;
+  }
+  .ch-hero-card[data-media]:has(> .ch-hero-media[data-kind="locator"]) {
+    min-height: 0;
+  }
+}
+
+/* The track drawing shown when no photograph is on file: the layout is the
+   picture, with the place and circuit type as small labels under it. */
+.ch-hero-media[data-kind="track"] {
+  display: flex;
+  padding: 0.75rem 0.875rem 0.625rem;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+.ch-hero-media[data-kind="track"] > figure {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+.ch-hero-media[data-kind="track"] figure > .ch-track-hero-art {
+  position: relative;
+  min-height: 11rem;
+  flex: 1 1 auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.75rem;
+  background: radial-gradient(
+      circle at 80% 15%,
+      rgb(217 162 115 / 0.22),
+      transparent 55%
+    ),
+    var(--brand-halo);
+}
+.ch-track-hero-art > [data-track-map-art] {
+  inset: 1rem;
+}
+/* A drawing is shown whole, never cropped like a photograph. */
+.ch-hero-media[data-kind="track"] figure img {
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.ch-track-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+.ch-track-hero-meta li {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  padding: 0.1875rem 0.75rem;
+  background: hsl(var(--card));
+}
+.ch-hero-media[data-kind="track"] figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+}
+.ch-hero-media[data-kind="track"] figcaption,
+.ch-hero-media[data-kind="track"] figcaption :is(p, span, a) {
+  color: hsl(var(--muted-foreground));
+}
+@media (min-width: 1024px) {
+  .ch-hero-media[data-kind="track"] {
+    padding: 1rem 1rem 0.75rem;
+  }
+  .ch-hero-media[data-kind="track"] figure > .ch-track-hero-art {
+    aspect-ratio: auto;
+    min-height: 15rem;
+  }
+  .ch-track-hero-art > [data-track-map-art] {
+    inset: 1.5rem;
+  }
+  .ch-hero-card[data-media]:has(> .ch-hero-media[data-kind="track"]) {
+    min-height: 0;
+  }
 }
 
 /* Night photograph: the title sits over the picture. */
@@ -275,6 +465,10 @@ follows. The hero panel is ink in both themes.
   gap: 0.25rem;
   overflow-x: auto;
   padding: 0.375rem var(--space-gutter);
+  /* A link reached by keyboard or by a tap stops clear of the fade and
+     chevron at each edge, not under them. */
+  scroll-padding-inline: 3.25rem;
+  scroll-snap-type: x proximity;
   scrollbar-width: none;
 }
 .ch-nav ul::-webkit-scrollbar {
@@ -282,6 +476,54 @@ follows. The hero panel is ink in both themes.
 }
 .ch-nav li {
   flex: none;
+  scroll-snap-align: start;
+}
+/* More links than fit: the clipped edge fades out under a chevron, so it is
+   plain that the bar scrolls sideways. */
+.ch-nav-cue {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  width: 3.25rem;
+  align-items: center;
+  color: hsl(var(--foreground));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+.ch-nav-cue svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.ch-nav-cue[data-edge="end"] {
+  right: 0;
+  justify-content: flex-end;
+  padding-right: 0.375rem;
+  background: linear-gradient(
+    to left,
+    hsl(var(--background)) 38%,
+    hsl(var(--background) / 0)
+  );
+}
+.ch-nav-cue[data-edge="start"] {
+  left: 0;
+  padding-left: 0.375rem;
+  background: linear-gradient(
+    to right,
+    hsl(var(--background)) 38%,
+    hsl(var(--background) / 0)
+  );
+}
+.ch-nav[data-more-start] .ch-nav-cue[data-edge="start"],
+.ch-nav[data-more-end=""] .ch-nav-cue[data-edge="end"] {
+  opacity: 1;
+}
+@media (max-width: 639px) {
+  .ch-nav[data-more-end="pending"] .ch-nav-cue[data-edge="end"] {
+    opacity: 1;
+  }
 }
 .ch-nav a {
   display: inline-flex;
@@ -327,7 +569,9 @@ follows. The hero panel is ink in both themes.
     backdrop-filter: blur(8px);
   }
   .ch-toolbar .ch-nav {
-    position: static;
+    position: relative;
+    top: auto;
+    z-index: auto;
     order: 1;
     min-width: 0;
     flex: 1 1 auto;
@@ -1077,7 +1321,8 @@ a.ch-card,
 }
 .ci-photo-empty [data-flag] {
   font-size: 2.75rem;
-  line-height: 1;
+  /* Tall enough that the flag glyph is not cut off at the bottom. */
+  line-height: 1.25;
 }
 .ci-badges {
   position: absolute;
@@ -1095,6 +1340,48 @@ a.ch-card,
   right: 0;
   bottom: 0;
   left: 0;
+}
+/* The track drawing shown when no photograph is on file. */
+.ci-track {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle at 80% 15%,
+      rgb(217 162 115 / 0.35),
+      transparent 55%
+    ),
+    var(--brand-halo);
+}
+.ci-track > [data-track-map-art] {
+  inset: 1.25rem 1.5rem 1.75rem;
+}
+.ci-photo .ci-track img,
+.ci-card[data-linked]:hover .ci-photo .ci-track img {
+  object-fit: contain;
+  transform: none;
+}
+/* The country flag, as a small round badge in the top corner. */
+.ci-track-flag {
+  position: absolute;
+  top: 0.625rem;
+  right: 0.625rem;
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  background: hsl(var(--card));
+  font-size: 1rem;
+  line-height: 1.2;
+  box-shadow: 0 1px 2px rgb(28 25 22 / 0.08);
+}
+.ci-credit[data-kind="track"] {
+  padding: 0 0.625rem 0.3125rem;
+}
+.ci-credit[data-kind="track"] :is(p, a) {
+  color: hsl(var(--foreground));
 }
 .ci-body {
   display: flex;
@@ -1135,24 +1422,57 @@ a.ch-card,
   outline: 2px solid hsl(var(--ring));
   outline-offset: 2px;
 }
+/* The next race signpost: a boxed label, the dates in the largest type, then
+   the race name and series on a smaller line. */
 .ci-next {
   position: relative;
   z-index: 2;
   display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
+  flex-direction: column;
+  gap: 0.25rem;
   margin-top: auto;
-  border-top: 1px solid hsl(var(--border));
-  padding-top: 0.75rem;
+  border: 1px solid hsl(var(--border));
+  border-left: 4px solid var(--brand);
+  border-radius: 0.625rem;
+  background: var(--brand-tint);
+  padding: 0.625rem 0.875rem 0.75rem;
+}
+.ci-next-label {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--brand-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ci-next-label svg {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  flex: none;
+}
+.ci-next-dates {
+  color: hsl(var(--foreground));
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 2.375rem;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.ci-next-dates[data-undated] {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+.ci-next-race {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.625rem;
   font-size: 0.875rem;
   line-height: 1.375rem;
-}
-.ci-next svg {
-  width: 1rem;
-  height: 1rem;
-  flex: none;
-  margin-top: 0.1875rem;
-  color: var(--brand-text);
 }
 .ci-next a {
   color: inherit;
@@ -1164,21 +1484,94 @@ a.ch-card,
 .ci-next a:hover {
   text-decoration-color: currentColor;
 }
-.ci-stands {
-  position: relative;
-  z-index: 2;
+.ci-next-series {
+  color: hsl(var(--muted-foreground));
+}
+.ci-next-calendars a {
   display: inline-flex;
-  min-height: 2.75rem;
+  min-height: 1.75rem;
   align-items: center;
   gap: 0.375rem;
-  align-self: flex-start;
-  color: var(--brand-text);
   font-size: 0.875rem;
-  font-weight: 500;
+}
+.ci-next-calendars svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: none;
+}
+/* The guide a circuit appears in: quiet text with a plain link, laid out
+   like the next race line above it. */
+.ci-guide {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.875rem;
   line-height: 1.375rem;
+  overflow-wrap: anywhere;
+}
+.ci-guide svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  margin-top: 0.1875rem;
+  color: var(--brand-text);
+}
+.ci-guide a {
+  color: inherit;
+  font-weight: 600;
   text-decoration: underline;
+  text-decoration-color: hsl(var(--border));
   text-underline-offset: 4px;
 }
+.ci-guide a:hover {
+  text-decoration-color: currentColor;
+}
+.ci-guide-note {
+  display: block;
+}
+
+/* On a phone the list is one long column, so each card is kept short: a
+   wider photo crop, tighter padding and the next race on fewer lines. */
+@media (max-width: 639px) {
+  .ci-header {
+    gap: 0.875rem;
+    padding: 1.125rem 1rem;
+  }
+  .ci-header .ci-lede {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+  .ci-stat {
+    padding: 0.375rem 0.625rem;
+  }
+  .ci-stat dd {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+  .ci-grid {
+    gap: 0.625rem;
+  }
+  .ci-photo {
+    aspect-ratio: 5 / 2;
+  }
+  .ci-body {
+    gap: 0.125rem;
+    padding: 0.625rem 0.875rem;
+  }
+  .ci-name {
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+  }
+  .ci-next {
+    margin-top: 0.375rem;
+  }
+  .ci-guide {
+    margin-top: 0.25rem;
+  }
+}
+
 .ci-empty {
   border: 1px dashed hsl(var(--border));
   border-radius: 0.875rem;
