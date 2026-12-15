@@ -37,11 +37,14 @@ const nextConfig = {
   // a render-blocking <style> and again in the flight payload, which raises
   // mobile FCP and the /series/f1 main-thread time.
   // Guide markdown is read from disk at build and again when the sitemap
-  // regenerates. Keep the files in the server trace for those routes.
+  // regenerates. The photograph credits list reads it too, to name each
+  // guide that shows a photograph. Keep the files in the server trace for
+  // those routes.
   outputFileTracingIncludes: {
     "/guides": ["./content/guides/**/*"],
     "/guides/[slug]": ["./content/guides/**/*"],
     "/guides/[slug]/[subpage]": ["./content/guides/**/*"],
+    "/image-credits": ["./content/guides/**/*"],
     "/circuits": ["./content/circuit-hubs/**/*"],
     "/circuits/[slug]": ["./content/circuit-hubs/**/*"],
     "/races/[slug]": ["./content/circuit-hubs/**/*"],
