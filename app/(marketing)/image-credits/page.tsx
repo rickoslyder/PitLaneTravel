@@ -12,6 +12,12 @@ import { RACE_HERO_MAPS } from "@/data/race-hero-maps"
 import { seatViewsForCircuit } from "@/data/seat-views"
 import { TRACK_MAPS } from "@/data/track-maps"
 import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
+import {
+  EAGER_CARDS,
+  PHOTOGRAPH_CARD_SIZES,
+  PhotographCreditSummary,
+  PhotographCreditUses
+} from "@/components/image-credits/photograph-credits"
 import { creditNotesCrop, raceCardPhotoCredit } from "@/lib/race-series-image"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
 
@@ -38,46 +44,45 @@ const OUTLINE_CREDIT = TRACK_MAPS.find(map => map.source === "openstreetmap")!
 
 export default function ImageCreditsPage() {
   return (
-    <div className="max-w-reading px-gutter py-section mx-auto w-full">
+    <div className="max-w-page px-gutter py-section [&>*:not([data-photograph-credit-grid])]:max-w-reading mx-auto w-full">
       <PageIntro
         className="py-0"
         title="Photograph credits"
         lede="These photographs appear on race cards and circuit hubs, and in guides. Each credit names the photographer and the licence, and links to the licence and the file page."
-      />
-      <ul className="mt-10 space-y-10">
-        {IMAGE_CREDIT_PHOTOS.map(photo => (
-          <li key={photo.src}>
-            <figure className="space-y-3">
-              <div className="relative aspect-[16/9] overflow-hidden rounded-lg">
+      >
+        <PhotographCreditSummary photos={IMAGE_CREDIT_PHOTOS} />
+      </PageIntro>
+      <ul
+        className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-4"
+        data-photograph-credit-grid=""
+      >
+        {IMAGE_CREDIT_PHOTOS.map((photo, index) => (
+          <li
+            key={photo.src}
+            className="bg-card text-card-foreground overflow-hidden rounded-lg border shadow-sm"
+            data-photograph-credit-card=""
+          >
+            <figure>
+              <div className="relative aspect-[16/9] overflow-hidden border-b">
                 <Image
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  sizes="(max-width: 768px) 100vw, 48rem"
+                  sizes={PHOTOGRAPH_CARD_SIZES}
                   quality={65}
+                  priority={index < EAGER_CARDS}
                   className="object-cover"
                 />
+                <div className="absolute inset-x-0 bottom-0 z-10">
+                  <RacePhotoCredit credit={raceCardPhotoCredit(photo)} />
+                </div>
               </div>
-              <figcaption className="space-y-2">
-                <RacePhotoCredit credit={raceCardPhotoCredit(photo)} />
+              <figcaption className="px-3 py-2">
                 <p className="attribution">
                   {creditNotesCrop(photo)
                     ? "Cropped from the original. "
                     : null}
-                  Used on{" "}
-                  {photo.usedOn.map((use, index) => (
-                    <span key={use.href}>
-                      {index > 0 ? ", " : null}
-                      <Link
-                        href={use.href}
-                        prefetch={false}
-                        className="underline underline-offset-2"
-                      >
-                        {use.name}
-                      </Link>
-                    </span>
-                  ))}
-                  .
+                  Used on <PhotographCreditUses uses={photo.usedOn} />
                 </p>
               </figcaption>
             </figure>
