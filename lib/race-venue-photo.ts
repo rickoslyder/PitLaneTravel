@@ -12,6 +12,11 @@
  *  3. the circuit hub's credited hero photograph;
  *  4. for IndyCar, the venue guide's credited photograph.
  *
+ * A photograph of the same circuit may appear on any edition of a race held
+ * there, and a circuit hub photograph on any race at that circuit (confirmed
+ * by the site owner, 15 December 2026). A photograph is never used for a
+ * different circuit.
+ *
  * With none of those the page shows its designed no-photo state, never a
  * stock series picture. The credit line travels with the photograph.
  */
