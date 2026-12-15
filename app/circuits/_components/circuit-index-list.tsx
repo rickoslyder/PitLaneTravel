@@ -2,7 +2,7 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, CalendarDays, MapPin, Search } from "lucide-react"
+import { BookOpen, CalendarDays, MapPin, Search } from "lucide-react"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { SeriesBadge } from "@/components/series/series-badge"
 import { SERIES_BY_SLUG } from "@/config/series"
@@ -131,11 +131,21 @@ function CircuitCard({
             </p>
           ) : null}
           {circuit.grandstands ? (
-            <Link href={circuit.grandstands.path} className="ci-stands">
-              {circuit.grandstands.count} Formula 1{" "}
-              {grandstandComparedPhrase(circuit.grandstands.count)}
-              <ArrowRight aria-hidden="true" className="size-3.5" />
-            </Link>
+            <p className="ci-guide">
+              <BookOpen aria-hidden="true" />
+              <span className="min-w-0">
+                <span className="text-muted-foreground">
+                  Featured in our guide:{" "}
+                </span>
+                <Link href={circuit.grandstands.path}>
+                  Best grandstands at {circuit.name}
+                </Link>
+                <span className="ci-guide-note text-muted-foreground">
+                  {circuit.grandstands.count} Formula 1{" "}
+                  {grandstandComparedPhrase(circuit.grandstands.count)}
+                </span>
+              </span>
+            </p>
           ) : null}
         </div>
       </article>
