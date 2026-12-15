@@ -265,9 +265,10 @@ Prioritized work queue for autonomous T3 runs and lead-loop execution. Read [`AG
 | Section bar | plain links, no bar | sticky bar + current-section marker | sticky bar + current-section marker |
 | Jump-link landing | n/a | 20px below the bar | 20px behind the bar (its Codex P2) |
 | "IndyCar" marked current on the 17 IndyCar venue pages | n/a | yes (B's confirmed P2) | yes |
-| Circuit with no photo (9 circuits) | text card | locator map fills only the top of the hero's right half on desktop | track outline or locator icon |
+| Directory card for a circuit without a photograph (9 circuits) | text card | flag tile (on the circuit page the locator map fills only the top of the hero's right half on desktop) | track outline or locator icon |
 
-  All three load every circuit page and the index cleanly at 1440px and 390px, change no image file, and keep every photograph credited.
+All three load every circuit page and the index cleanly at 1440px and 390px, change no image file, and keep every photograph credited.
+
 - **Exact questions for Richard:**
   1. **Which candidate:** **(A) Candidate A (`#328`)**, **(B) Candidate B (`#327`)**, **(C) Candidate C (`#323`)**, or **(D) Hold all three**.
   2. **Candidate B's P2:** **(A) Lead fixes it on the branch (IndyCar item after Tickets plus document-order sort, about 10 lines and a test), re-checks at 1440px/390px, and you merge**, **(B) The candidate's own thread fixes it**, or **(C) Merge `#327` as it stands**.
