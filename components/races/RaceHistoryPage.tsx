@@ -8,6 +8,7 @@ import { PageIntro } from "@/components/design/page-intro"
 import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
+import type { ReactNode } from "react"
 import ReactMarkdown from "react-markdown"
 import remarkGfm from "remark-gfm"
 import "@/styles/prose.css"
@@ -15,9 +16,15 @@ import "@/styles/prose.css"
 interface RaceHistoryPageProps {
   race: RaceWithDetails
   history: SelectRaceHistory
+  /** The circuit's photograph and facts, shown under the title. */
+  venue?: ReactNode
 }
 
-export function RaceHistoryPage({ race, history }: RaceHistoryPageProps) {
+export function RaceHistoryPage({
+  race,
+  history,
+  venue = null
+}: RaceHistoryPageProps) {
   return (
     <div className="w-full">
       <div className="mb-8">
@@ -35,6 +42,8 @@ export function RaceHistoryPage({ race, history }: RaceHistoryPageProps) {
           title={<>{race.name}: A Rich History</>}
           lede={buildRaceHistoryHeading(race.series)}
         />
+
+        {venue}
 
         <div className="prose prose-gray dark:prose-invert max-w-measure">
           <ReactMarkdown

@@ -1,0 +1,1254 @@
+{
+  "checked": "2026-12-15",
+  "source": "pitlanetravel.com sitemap and each race page's event data",
+  "races": [
+    {
+      "slug": "110th-running-of-the-indianapolis-500-2026-indycar-2026",
+      "series": "indycar",
+      "circuit": "Indianapolis Motor Speedway",
+      "circuitSlug": "indianapolis-motor-speedway"
+    },
+    {
+      "slug": "111th-running-of-the-indianapolis-500-2027-indycar-2027",
+      "series": "indycar",
+      "circuit": "Indianapolis Motor Speedway",
+      "circuitSlug": "indianapolis-motor-speedway"
+    },
+    {
+      "slug": "24-hours-of-le-mans-2026-wec-2026",
+      "series": "wec",
+      "circuit": "Circuit de la Sarthe",
+      "circuitSlug": "circuit-de-la-sarthe"
+    },
+    {
+      "slug": "24-hours-of-le-mans-2027-wec-2027",
+      "series": "wec",
+      "circuit": "Circuit de la Sarthe",
+      "circuitSlug": "circuit-de-la-sarthe"
+    },
+    {
+      "slug": "6-hours-of-fuji-2026-wec-2026",
+      "series": "wec",
+      "circuit": "Fuji Speedway",
+      "circuitSlug": "fuji-speedway"
+    },
+    {
+      "slug": "6-hours-of-fuji-2027-wec-2027",
+      "series": "wec",
+      "circuit": "Fuji Speedway",
+      "circuitSlug": "fuji-speedway"
+    },
+    {
+      "slug": "6-hours-of-imola-2026-wec-2026",
+      "series": "wec",
+      "circuit": "Autodromo Enzo e Dino Ferrari",
+      "circuitSlug": "autodromo-enzo-e-dino-ferrari"
+    },
+    {
+      "slug": "6-hours-of-imola-2027-wec-2027",
+      "series": "wec",
+      "circuit": "Autodromo Enzo e Dino Ferrari",
+      "circuitSlug": "autodromo-enzo-e-dino-ferrari"
+    },
+    {
+      "slug": "6-hours-of-silverstone-2027-wec-2027",
+      "series": "wec",
+      "circuit": "Silverstone Circuit",
+      "circuitSlug": "silverstone-circuit"
+    },
+    {
+      "slug": "abu-dhabi-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Yas Marina Circuit",
+      "circuitSlug": "yas-marina-circuit"
+    },
+    {
+      "slug": "abu-dhabi-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Yas Marina Circuit",
+      "circuitSlug": "yas-marina-circuit"
+    },
+    {
+      "slug": "abu-dhabi-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Yas Marina Circuit",
+      "circuitSlug": "yas-marina-circuit"
+    },
+    {
+      "slug": "acura-grand-prix-of-long-beach-2026-indycar-2026",
+      "series": "indycar",
+      "circuit": "Streets of Long Beach",
+      "circuitSlug": "streets-of-long-beach"
+    },
+    {
+      "slug": "austin-e-prix-2027-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Circuit of The Americas",
+      "circuitSlug": "circuit-of-the-americas"
+    },
+    {
+      "slug": "austin-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Circuit of The Americas",
+      "circuitSlug": "circuit-of-the-americas"
+    },
+    {
+      "slug": "australian-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Albert Park Circuit",
+      "circuitSlug": "albert-park-circuit"
+    },
+    {
+      "slug": "australian-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Albert Park Circuit",
+      "circuitSlug": "albert-park-circuit"
+    },
+    {
+      "slug": "australian-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Albert Park Circuit",
+      "circuitSlug": "albert-park-circuit"
+    },
+    {
+      "slug": "austrian-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Red Bull Ring",
+      "circuitSlug": "red-bull-ring"
+    },
+    {
+      "slug": "austrian-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Red Bull Ring",
+      "circuitSlug": "red-bull-ring"
+    },
+    {
+      "slug": "austrian-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Red Bull Ring",
+      "circuitSlug": "red-bull-ring"
+    },
+    {
+      "slug": "azerbaijan-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Baku City Circuit",
+      "circuitSlug": "baku-city-circuit"
+    },
+    {
+      "slug": "azerbaijan-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Baku City Circuit",
+      "circuitSlug": "baku-city-circuit"
+    },
+    {
+      "slug": "azerbaijan-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Baku City Circuit",
+      "circuitSlug": "baku-city-circuit"
+    },
+    {
+      "slug": "bahrain-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Bahrain International Circuit",
+      "circuitSlug": "bahrain-international-circuit"
+    },
+    {
+      "slug": "bahrain-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Bahrain International Circuit",
+      "circuitSlug": "bahrain-international-circuit"
+    },
+    {
+      "slug": "bahrain-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Bahrain International Circuit",
+      "circuitSlug": "bahrain-international-circuit"
+    },
+    {
+      "slug": "bahrain-grand-prix-in-malaysia-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Petronas Sepang International Circuit",
+      "circuitSlug": "petronas-sepang-international-circuit"
+    },
+    {
+      "slug": "bapco-energies-8-hours-of-bahrain-2026-wec-2026",
+      "series": "wec",
+      "circuit": "Bahrain International Circuit",
+      "circuitSlug": "bahrain-international-circuit"
+    },
+    {
+      "slug": "bapco-energies-8-hours-of-bahrain-2027-wec-2027",
+      "series": "wec",
+      "circuit": "Bahrain International Circuit",
+      "circuitSlug": "bahrain-international-circuit"
+    },
+    {
+      "slug": "barcelona-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Circuit de Barcelona-Catalunya",
+      "circuitSlug": "circuit-de-barcelona-catalunya"
+    },
+    {
+      "slug": "belgian-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Circuit de Spa-Francorchamps",
+      "circuitSlug": "circuit-de-spa-francorchamps"
+    },
+    {
+      "slug": "belgian-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Circuit de Spa-Francorchamps",
+      "circuitSlug": "circuit-de-spa-francorchamps"
+    },
+    {
+      "slug": "belgian-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Circuit de Spa-Francorchamps",
+      "circuitSlug": "circuit-de-spa-francorchamps"
+    },
+    {
+      "slug": "berlin-e-prix-2026-race-1-formula-e-2026",
+      "series": "formula-e",
+      "circuit": "Tempelhof Airport Street Circuit",
+      "circuitSlug": "tempelhof-airport-street-circuit"
+    },
+    {
+      "slug": "berlin-e-prix-2026-race-2-formula-e-2026",
+      "series": "formula-e",
+      "circuit": "Tempelhof Airport Street Circuit",
+      "circuitSlug": "tempelhof-airport-street-circuit"
+    },
+    {
+      "slug": "berlin-e-prix-2027-race-1-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Tempelhof Airport Street Circuit",
+      "circuitSlug": "tempelhof-airport-street-circuit"
+    },
+    {
+      "slug": "berlin-e-prix-2027-race-2-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Tempelhof Airport Street Circuit",
+      "circuitSlug": "tempelhof-airport-street-circuit"
+    },
+    {
+      "slug": "bommarito-automotive-group-500-2026-indycar-2026",
+      "series": "indycar",
+      "circuit": "World Wide Technology Raceway (Gateway)",
+      "circuitSlug": "world-wide-technology-raceway-gateway"
+    },
+    {
+      "slug": "borchetta-bourbon-music-city-grand-prix-2026-indycar-2026",
+      "series": "indycar",
+      "circuit": "Nashville Superspeedway",
+      "circuitSlug": "nashville-superspeedway"
+    },
+    {
+      "slug": "brazil-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Autódromo José Carlos Pace",
+      "circuitSlug": "autodromo-jose-carlos-pace"
+    },
+    {
+      "slug": "brazilian-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Autódromo José Carlos Pace",
+      "circuitSlug": "autodromo-jose-carlos-pace"
+    },
+    {
+      "slug": "brazilian-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Autódromo José Carlos Pace",
+      "circuitSlug": "autodromo-jose-carlos-pace"
+    },
+    {
+      "slug": "british-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Silverstone Circuit",
+      "circuitSlug": "silverstone-circuit"
+    },
+    {
+      "slug": "british-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Silverstone Circuit",
+      "circuitSlug": "silverstone-circuit"
+    },
+    {
+      "slug": "british-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Silverstone Circuit",
+      "circuitSlug": "silverstone-circuit"
+    },
+    {
+      "slug": "canada-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Circuit Gilles Villeneuve",
+      "circuitSlug": "circuit-gilles-villeneuve"
+    },
+    {
+      "slug": "canadian-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Circuit Gilles Villeneuve",
+      "circuitSlug": "circuit-gilles-villeneuve"
+    },
+    {
+      "slug": "canadian-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Circuit Gilles Villeneuve",
+      "circuitSlug": "circuit-gilles-villeneuve"
+    },
+    {
+      "slug": "chevrolet-detroit-grand-prix-2026-indycar-2026",
+      "series": "indycar",
+      "circuit": "Streets of Detroit",
+      "circuitSlug": "streets-of-detroit"
+    },
+    {
+      "slug": "children-s-of-alabama-indy-grand-prix-2026-indycar-2026",
+      "series": "indycar",
+      "circuit": "Barber Motorsports Park",
+      "circuitSlug": "barber-motorsports-park"
+    },
+    {
+      "slug": "chinese-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Shanghai International Circuit",
+      "circuitSlug": "shanghai-international-circuit"
+    },
+    {
+      "slug": "chinese-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Shanghai International Circuit",
+      "circuitSlug": "shanghai-international-circuit"
+    },
+    {
+      "slug": "chinese-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Shanghai International Circuit",
+      "circuitSlug": "shanghai-international-circuit"
+    },
+    {
+      "slug": "detroit-grand-prix-2027-indycar-2027",
+      "series": "indycar",
+      "circuit": "Streets of Detroit",
+      "circuitSlug": "streets-of-detroit"
+    },
+    {
+      "slug": "dutch-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Circuit Zandvoort",
+      "circuitSlug": "circuit-zandvoort"
+    },
+    {
+      "slug": "dutch-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Circuit Zandvoort",
+      "circuitSlug": "circuit-zandvoort"
+    },
+    {
+      "slug": "firestone-grand-prix-of-st-petersburg-2026-indycar-2026",
+      "series": "indycar",
+      "circuit": "Streets of St. Petersburg",
+      "circuitSlug": "streets-of-st-petersburg"
+    },
+    {
+      "slug": "freedom-250-grand-prix-of-washington-d-c-2026-indycar-2026",
+      "series": "indycar",
+      "circuit": "Streets of Washington (temporary circuit around the National Mall)",
+      "circuitSlug": "streets-of-washington-temporary-circuit-around-the-national-mall"
+    },
+    {
+      "slug": "good-ranchers-250-2026-indycar-at-phoenix-indycar-2026",
+      "series": "indycar",
+      "circuit": "Phoenix Raceway",
+      "circuitSlug": "phoenix-raceway"
+    },
+    {
+      "slug": "grand-prix-at-road-america-2027-indycar-2027",
+      "series": "indycar",
+      "circuit": "Road America",
+      "circuitSlug": "road-america"
+    },
+    {
+      "slug": "grand-prix-of-aragon-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "MotorLand Aragón",
+      "circuitSlug": "motorland-aragon"
+    },
+    {
+      "slug": "grand-prix-of-aragon-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "MotorLand Aragón",
+      "circuitSlug": "motorland-aragon"
+    },
+    {
+      "slug": "grand-prix-of-argentina-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Autódromo Oscar y Juan Gálvez",
+      "circuitSlug": "autodromo-oscar-y-juan-galvez"
+    },
+    {
+      "slug": "grand-prix-of-arlington-2027-indycar-2027",
+      "series": "indycar",
+      "circuit": "Streets of Arlington",
+      "circuitSlug": "streets-of-arlington"
+    },
+    {
+      "slug": "grand-prix-of-australia-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Phillip Island Grand Prix Circuit",
+      "circuitSlug": "phillip-island-grand-prix-circuit"
+    },
+    {
+      "slug": "grand-prix-of-australia-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Adelaide Street Circuit",
+      "circuitSlug": "adelaide-street-circuit"
+    },
+    {
+      "slug": "grand-prix-of-austria-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Red Bull Ring",
+      "circuitSlug": "red-bull-ring"
+    },
+    {
+      "slug": "grand-prix-of-austria-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Red Bull Ring",
+      "circuitSlug": "red-bull-ring"
+    },
+    {
+      "slug": "grand-prix-of-barcelona-2027-indycar-2027",
+      "series": "indycar",
+      "circuit": "Circuit de Barcelona-Catalunya",
+      "circuitSlug": "circuit-de-barcelona-catalunya"
+    },
+    {
+      "slug": "grand-prix-of-brazil-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Autódromo Internacional Ayrton Senna",
+      "circuitSlug": "autodromo-internacional-ayrton-senna"
+    },
+    {
+      "slug": "grand-prix-of-brazil-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Autódromo Internacional Ayrton Senna",
+      "circuitSlug": "autodromo-internacional-ayrton-senna"
+    },
+    {
+      "slug": "grand-prix-of-catalunya-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Circuit de Barcelona-Catalunya",
+      "circuitSlug": "circuit-de-barcelona-catalunya"
+    },
+    {
+      "slug": "grand-prix-of-catalunya-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Circuit de Barcelona-Catalunya",
+      "circuitSlug": "circuit-de-barcelona-catalunya"
+    },
+    {
+      "slug": "grand-prix-of-czechia-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Automotodrom Brno",
+      "circuitSlug": "automotodrom-brno"
+    },
+    {
+      "slug": "grand-prix-of-czechia-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Automotodrom Brno",
+      "circuitSlug": "automotodrom-brno"
+    },
+    {
+      "slug": "grand-prix-of-france-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Bugatti Circuit",
+      "circuitSlug": "bugatti-circuit"
+    },
+    {
+      "slug": "grand-prix-of-france-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Bugatti Circuit",
+      "circuitSlug": "bugatti-circuit"
+    },
+    {
+      "slug": "grand-prix-of-germany-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Sachsenring",
+      "circuitSlug": "sachsenring"
+    },
+    {
+      "slug": "grand-prix-of-germany-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Sachsenring",
+      "circuitSlug": "sachsenring"
+    },
+    {
+      "slug": "grand-prix-of-great-britain-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Silverstone Circuit",
+      "circuitSlug": "silverstone-circuit"
+    },
+    {
+      "slug": "grand-prix-of-great-britain-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Silverstone Circuit",
+      "circuitSlug": "silverstone-circuit"
+    },
+    {
+      "slug": "grand-prix-of-hungary-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Balaton Park Circuit",
+      "circuitSlug": "balaton-park-circuit"
+    },
+    {
+      "slug": "grand-prix-of-indonesia-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Pertamina Mandalika International Circuit",
+      "circuitSlug": "pertamina-mandalika-international-circuit"
+    },
+    {
+      "slug": "grand-prix-of-indonesia-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Pertamina Mandalika International Circuit",
+      "circuitSlug": "pertamina-mandalika-international-circuit"
+    },
+    {
+      "slug": "grand-prix-of-italy-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Autodromo Internazionale del Mugello",
+      "circuitSlug": "autodromo-internazionale-del-mugello"
+    },
+    {
+      "slug": "grand-prix-of-italy-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Autodromo Internazionale del Mugello",
+      "circuitSlug": "autodromo-internazionale-del-mugello"
+    },
+    {
+      "slug": "grand-prix-of-japan-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Mobility Resort Motegi",
+      "circuitSlug": "mobility-resort-motegi"
+    },
+    {
+      "slug": "grand-prix-of-japan-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Mobility Resort Motegi",
+      "circuitSlug": "mobility-resort-motegi"
+    },
+    {
+      "slug": "grand-prix-of-long-beach-2027-indycar-2027",
+      "series": "indycar",
+      "circuit": "Streets of Long Beach",
+      "circuitSlug": "streets-of-long-beach"
+    },
+    {
+      "slug": "grand-prix-of-malaysia-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Petronas Sepang International Circuit",
+      "circuitSlug": "petronas-sepang-international-circuit"
+    },
+    {
+      "slug": "grand-prix-of-malaysia-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Petronas Sepang International Circuit",
+      "circuitSlug": "petronas-sepang-international-circuit"
+    },
+    {
+      "slug": "grand-prix-of-monterey-2027-indycar-2027",
+      "series": "indycar",
+      "circuit": "WeatherTech Raceway Laguna Seca",
+      "circuitSlug": "weathertech-raceway-laguna-seca"
+    },
+    {
+      "slug": "grand-prix-of-portland-2027-indycar-2027",
+      "series": "indycar",
+      "circuit": "Portland International Raceway",
+      "circuitSlug": "portland-international-raceway"
+    },
+    {
+      "slug": "grand-prix-of-portugal-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Autódromo Internacional do Algarve",
+      "circuitSlug": "autodromo-internacional-do-algarve"
+    },
+    {
+      "slug": "grand-prix-of-portugal-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Autódromo Internacional do Algarve",
+      "circuitSlug": "autodromo-internacional-do-algarve"
+    },
+    {
+      "slug": "grand-prix-of-qatar-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Lusail International Circuit",
+      "circuitSlug": "lusail-international-circuit"
+    },
+    {
+      "slug": "grand-prix-of-qatar-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Lusail International Circuit",
+      "circuitSlug": "lusail-international-circuit"
+    },
+    {
+      "slug": "grand-prix-of-san-marino-and-the-rimini-riviera-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Misano World Circuit Marco Simoncelli",
+      "circuitSlug": "misano-world-circuit-marco-simoncelli"
+    },
+    {
+      "slug": "grand-prix-of-san-marino-and-the-rimini-riviera-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Misano World Circuit Marco Simoncelli",
+      "circuitSlug": "misano-world-circuit-marco-simoncelli"
+    },
+    {
+      "slug": "grand-prix-of-spain-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Circuito de Jerez - Ángel Nieto",
+      "circuitSlug": "circuito-de-jerez-angel-nieto"
+    },
+    {
+      "slug": "grand-prix-of-spain-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Circuito de Jerez - Ángel Nieto",
+      "circuitSlug": "circuito-de-jerez-angel-nieto"
+    },
+    {
+      "slug": "grand-prix-of-st-petersburg-2027-indycar-2027",
+      "series": "indycar",
+      "circuit": "Streets of St. Petersburg",
+      "circuitSlug": "streets-of-st-petersburg"
+    },
+    {
+      "slug": "grand-prix-of-thailand-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Chang International Circuit",
+      "circuitSlug": "chang-international-circuit"
+    },
+    {
+      "slug": "grand-prix-of-thailand-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Chang International Circuit",
+      "circuitSlug": "chang-international-circuit"
+    },
+    {
+      "slug": "grand-prix-of-the-netherlands-2026-dutch-tt-motogp-2026",
+      "series": "motogp",
+      "circuit": "TT Circuit Assen",
+      "circuitSlug": "tt-circuit-assen"
+    },
+    {
+      "slug": "grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027",
+      "series": "motogp",
+      "circuit": "TT Circuit Assen",
+      "circuitSlug": "tt-circuit-assen"
+    },
+    {
+      "slug": "grand-prix-of-the-united-states-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Circuit of The Americas",
+      "circuitSlug": "circuit-of-the-americas"
+    },
+    {
+      "slug": "grand-prix-of-the-united-states-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Circuit of The Americas",
+      "circuitSlug": "circuit-of-the-americas"
+    },
+    {
+      "slug": "grand-prix-of-valencia-2026-motogp-2026",
+      "series": "motogp",
+      "circuit": "Circuit Ricardo Tormo",
+      "circuitSlug": "circuit-ricardo-tormo"
+    },
+    {
+      "slug": "grand-prix-of-valencia-2027-motogp-2027",
+      "series": "motogp",
+      "circuit": "Circuit Ricardo Tormo",
+      "circuitSlug": "circuit-ricardo-tormo"
+    },
+    {
+      "slug": "honda-indy-200-at-mid-ohio-2026-indycar-2026",
+      "series": "indycar",
+      "circuit": "Mid-Ohio Sports Car Course",
+      "circuitSlug": "mid-ohio-sports-car-course"
+    },
+    {
+      "slug": "hungarian-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Hungaroring",
+      "circuitSlug": "hungaroring"
+    },
+    {
+      "slug": "hungarian-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Hungaroring",
+      "circuitSlug": "hungaroring"
+    },
+    {
+      "slug": "hungarian-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Hungaroring",
+      "circuitSlug": "hungaroring"
+    },
+    {
+      "slug": "imola-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Autodromo Enzo e Dino Ferrari",
+      "circuitSlug": "autodromo-enzo-e-dino-ferrari"
+    },
+    {
+      "slug": "indy-at-markham-2027-indycar-2027",
+      "series": "indycar",
+      "circuit": "Streets of Markham",
+      "circuitSlug": "streets-of-markham"
+    },
+    {
+      "slug": "indy-at-mid-ohio-2027-indycar-2027",
+      "series": "indycar",
+      "circuit": "Mid-Ohio Sports Car Course",
+      "circuitSlug": "mid-ohio-sports-car-course"
+    },
+    {
+      "slug": "indy-at-world-wide-technology-raceway-2027-indycar-2027",
+      "series": "indycar",
+      "circuit": "World Wide Technology Raceway (Gateway)",
+      "circuitSlug": "world-wide-technology-raceway-gateway"
+    },
+    {
+      "slug": "indy-grand-prix-at-barber-2027-indycar-2027",
+      "series": "indycar",
+      "circuit": "Barber Motorsports Park",
+      "circuitSlug": "barber-motorsports-park"
+    },
+    {
+      "slug": "indycar-at-kansas-speedway-2027-indycar-2027",
+      "series": "indycar",
+      "circuit": "Kansas Speedway",
+      "circuitSlug": "kansas-speedway"
+    },
+    {
+      "slug": "indycar-at-phoenix-2027-indycar-2027",
+      "series": "indycar",
+      "circuit": "Phoenix Raceway",
+      "circuitSlug": "phoenix-raceway"
+    },
+    {
+      "slug": "indycar-grand-prix-of-monterey-2026-indycar-2026",
+      "series": "indycar",
+      "circuit": "WeatherTech Raceway Laguna Seca",
+      "circuitSlug": "weathertech-raceway-laguna-seca"
+    },
+    {
+      "slug": "italian-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Autodromo Nazionale Monza",
+      "circuitSlug": "autodromo-nazionale-monza"
+    },
+    {
+      "slug": "italian-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Autodromo Nazionale Monza",
+      "circuitSlug": "autodromo-nazionale-monza"
+    },
+    {
+      "slug": "japan-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Suzuka International Racing Course",
+      "circuitSlug": "suzuka-international-racing-course"
+    },
+    {
+      "slug": "japanese-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Suzuka International Racing Course",
+      "circuitSlug": "suzuka-international-racing-course"
+    },
+    {
+      "slug": "japanese-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Suzuka International Racing Course",
+      "circuitSlug": "suzuka-international-racing-course"
+    },
+    {
+      "slug": "java-house-grand-prix-of-arlington-2026-indycar-2026",
+      "series": "indycar",
+      "circuit": "Streets of Arlington",
+      "circuitSlug": "streets-of-arlington"
+    },
+    {
+      "slug": "jeddah-e-prix-2026-race-1-formula-e-2026",
+      "series": "formula-e",
+      "circuit": "Jeddah Corniche Circuit",
+      "circuitSlug": "jeddah-corniche-circuit"
+    },
+    {
+      "slug": "jeddah-e-prix-2026-race-2-formula-e-2026",
+      "series": "formula-e",
+      "circuit": "Jeddah Corniche Circuit",
+      "circuitSlug": "jeddah-corniche-circuit"
+    },
+    {
+      "slug": "jeddah-e-prix-2027-race-1-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Jeddah Corniche Circuit",
+      "circuitSlug": "jeddah-corniche-circuit"
+    },
+    {
+      "slug": "jeddah-e-prix-2027-race-2-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Jeddah Corniche Circuit",
+      "circuitSlug": "jeddah-corniche-circuit"
+    },
+    {
+      "slug": "las-vegas-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Las Vegas Strip Circuit",
+      "circuitSlug": "las-vegas-strip-circuit"
+    },
+    {
+      "slug": "las-vegas-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Las Vegas Strip Circuit",
+      "circuitSlug": "las-vegas-strip-circuit"
+    },
+    {
+      "slug": "las-vegas-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Las Vegas Strip Circuit",
+      "circuitSlug": "las-vegas-strip-circuit"
+    },
+    {
+      "slug": "london-e-prix-2026-race-1-formula-e-2026",
+      "series": "formula-e",
+      "circuit": "ExCeL London Circuit",
+      "circuitSlug": "excel-london-circuit"
+    },
+    {
+      "slug": "london-e-prix-2026-race-2-formula-e-2026",
+      "series": "formula-e",
+      "circuit": "ExCeL London Circuit",
+      "circuitSlug": "excel-london-circuit"
+    },
+    {
+      "slug": "london-e-prix-2027-race-1-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Brands Hatch",
+      "circuitSlug": "brands-hatch"
+    },
+    {
+      "slug": "london-e-prix-2027-race-2-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Brands Hatch",
+      "circuitSlug": "brands-hatch"
+    },
+    {
+      "slug": "lone-star-le-mans-2026-wec-2026",
+      "series": "wec",
+      "circuit": "Circuit of The Americas",
+      "circuitSlug": "circuit-of-the-americas"
+    },
+    {
+      "slug": "lone-star-le-mans-2027-wec-2027",
+      "series": "wec",
+      "circuit": "Circuit of The Americas",
+      "circuitSlug": "circuit-of-the-americas"
+    },
+    {
+      "slug": "madrid-e-prix-2026-formula-e-2026",
+      "series": "formula-e",
+      "circuit": "Circuito del Jarama",
+      "circuitSlug": "circuito-del-jarama"
+    },
+    {
+      "slug": "madrid-e-prix-2027-race-1-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Circuito del Jarama",
+      "circuitSlug": "circuito-del-jarama"
+    },
+    {
+      "slug": "madrid-e-prix-2027-race-2-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Circuito del Jarama",
+      "circuitSlug": "circuito-del-jarama"
+    },
+    {
+      "slug": "mexico-city-e-prix-2026-formula-e-2026",
+      "series": "formula-e",
+      "circuit": "Autódromo Hermanos Rodríguez",
+      "circuitSlug": "autodromo-hermanos-rodriguez"
+    },
+    {
+      "slug": "mexico-city-e-prix-2027-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Autódromo Hermanos Rodríguez",
+      "circuitSlug": "autodromo-hermanos-rodriguez"
+    },
+    {
+      "slug": "mexico-city-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Autódromo Hermanos Rodríguez",
+      "circuitSlug": "autodromo-hermanos-rodriguez"
+    },
+    {
+      "slug": "mexico-city-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Autódromo Hermanos Rodríguez",
+      "circuitSlug": "autodromo-hermanos-rodriguez"
+    },
+    {
+      "slug": "mexico-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Autódromo Hermanos Rodríguez",
+      "circuitSlug": "autodromo-hermanos-rodriguez"
+    },
+    {
+      "slug": "miami-e-prix-2026-formula-e-2026",
+      "series": "formula-e",
+      "circuit": "Miami International Autodrome",
+      "circuitSlug": "miami-international-autodrome"
+    },
+    {
+      "slug": "miami-e-prix-2027-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Miami International Autodrome",
+      "circuitSlug": "miami-international-autodrome"
+    },
+    {
+      "slug": "miami-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Miami International Autodrome",
+      "circuitSlug": "miami-international-autodrome"
+    },
+    {
+      "slug": "miami-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Miami International Autodrome",
+      "circuitSlug": "miami-international-autodrome"
+    },
+    {
+      "slug": "miami-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Miami International Autodrome",
+      "circuitSlug": "miami-international-autodrome"
+    },
+    {
+      "slug": "milwaukee-mile-race-1-2027-indycar-2027",
+      "series": "indycar",
+      "circuit": "Milwaukee Mile",
+      "circuitSlug": "milwaukee-mile"
+    },
+    {
+      "slug": "milwaukee-mile-race-2-2027-indycar-2027",
+      "series": "indycar",
+      "circuit": "Milwaukee Mile",
+      "circuitSlug": "milwaukee-mile"
+    },
+    {
+      "slug": "monaco-e-prix-2026-race-1-formula-e-2026",
+      "series": "formula-e",
+      "circuit": "Circuit de Monaco",
+      "circuitSlug": "circuit-de-monaco"
+    },
+    {
+      "slug": "monaco-e-prix-2026-race-2-formula-e-2026",
+      "series": "formula-e",
+      "circuit": "Circuit de Monaco",
+      "circuitSlug": "circuit-de-monaco"
+    },
+    {
+      "slug": "monaco-e-prix-2027-race-1-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Circuit de Monaco",
+      "circuitSlug": "circuit-de-monaco"
+    },
+    {
+      "slug": "monaco-e-prix-2027-race-2-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Circuit de Monaco",
+      "circuitSlug": "circuit-de-monaco"
+    },
+    {
+      "slug": "monaco-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Circuit de Monaco",
+      "circuitSlug": "circuit-de-monaco"
+    },
+    {
+      "slug": "monaco-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Circuit de Monaco",
+      "circuitSlug": "circuit-de-monaco"
+    },
+    {
+      "slug": "monaco-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Circuit de Monaco",
+      "circuitSlug": "circuit-de-monaco"
+    },
+    {
+      "slug": "monza-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Autodromo Nazionale Monza",
+      "circuitSlug": "autodromo-nazionale-monza"
+    },
+    {
+      "slug": "onlybulls-grand-prix-of-portland-2026-indycar-2026",
+      "series": "indycar",
+      "circuit": "Portland International Raceway",
+      "circuitSlug": "portland-international-raceway"
+    },
+    {
+      "slug": "ontario-honda-dealers-indy-at-markham-2026-indycar-2026",
+      "series": "indycar",
+      "circuit": "Streets of Markham",
+      "circuitSlug": "streets-of-markham"
+    },
+    {
+      "slug": "portuguese-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Autódromo Internacional do Algarve",
+      "circuitSlug": "autodromo-internacional-do-algarve"
+    },
+    {
+      "slug": "qatar-1812km-2026-wec-2026",
+      "series": "wec",
+      "circuit": "Lusail International Circuit",
+      "circuitSlug": "lusail-international-circuit"
+    },
+    {
+      "slug": "qatar-1812km-2027-wec-2027",
+      "series": "wec",
+      "circuit": "Lusail International Circuit",
+      "circuitSlug": "lusail-international-circuit"
+    },
+    {
+      "slug": "qatar-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Lusail International Circuit",
+      "circuitSlug": "lusail-international-circuit"
+    },
+    {
+      "slug": "qatar-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Lusail International Circuit",
+      "circuitSlug": "lusail-international-circuit"
+    },
+    {
+      "slug": "qatar-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Lusail International Circuit",
+      "circuitSlug": "lusail-international-circuit"
+    },
+    {
+      "slug": "rolex-6-hours-of-sao-paulo-2026-wec-2026",
+      "series": "wec",
+      "circuit": "Autódromo José Carlos Pace",
+      "circuitSlug": "autodromo-jose-carlos-pace"
+    },
+    {
+      "slug": "rolex-6-hours-of-sao-paulo-2027-wec-2027",
+      "series": "wec",
+      "circuit": "Autódromo José Carlos Pace",
+      "circuitSlug": "autodromo-jose-carlos-pace"
+    },
+    {
+      "slug": "sanya-e-prix-2026-formula-e-2026",
+      "series": "formula-e",
+      "circuit": "Sanya Street Circuit (Haitang Bay Circuit)",
+      "circuitSlug": "sanya-street-circuit-haitang-bay-circuit"
+    },
+    {
+      "slug": "sanya-e-prix-2027-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Sanya Street Circuit (Haitang Bay Circuit)",
+      "circuitSlug": "sanya-street-circuit-haitang-bay-circuit"
+    },
+    {
+      "slug": "sao-paulo-e-prix-2025-formula-e-2026",
+      "series": "formula-e",
+      "circuit": "São Paulo Street Circuit",
+      "circuitSlug": "sao-paulo-street-circuit"
+    },
+    {
+      "slug": "sao-paulo-e-prix-2027-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "São Paulo Street Circuit",
+      "circuitSlug": "sao-paulo-street-circuit"
+    },
+    {
+      "slug": "saudi-arabian-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Jeddah Corniche Circuit",
+      "circuitSlug": "jeddah-corniche-circuit"
+    },
+    {
+      "slug": "saudi-arabian-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Jeddah Corniche Circuit",
+      "circuitSlug": "jeddah-corniche-circuit"
+    },
+    {
+      "slug": "saudi-arabian-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Jeddah Corniche Circuit",
+      "circuitSlug": "jeddah-corniche-circuit"
+    },
+    {
+      "slug": "shanghai-e-prix-2026-race-1-formula-e-2026",
+      "series": "formula-e",
+      "circuit": "Shanghai International Circuit",
+      "circuitSlug": "shanghai-international-circuit"
+    },
+    {
+      "slug": "shanghai-e-prix-2026-race-2-formula-e-2026",
+      "series": "formula-e",
+      "circuit": "Shanghai International Circuit",
+      "circuitSlug": "shanghai-international-circuit"
+    },
+    {
+      "slug": "shanghai-e-prix-2027-race-1-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Shanghai International Circuit",
+      "circuitSlug": "shanghai-international-circuit"
+    },
+    {
+      "slug": "shanghai-e-prix-2027-race-2-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Shanghai International Circuit",
+      "circuitSlug": "shanghai-international-circuit"
+    },
+    {
+      "slug": "singapore-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Marina Bay Street Circuit",
+      "circuitSlug": "marina-bay-street-circuit"
+    },
+    {
+      "slug": "singapore-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Marina Bay Street Circuit",
+      "circuitSlug": "marina-bay-street-circuit"
+    },
+    {
+      "slug": "singapore-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Marina Bay Street Circuit",
+      "circuitSlug": "marina-bay-street-circuit"
+    },
+    {
+      "slug": "snap-on-makers-and-fixers-250-2026-milwaukee-race-1-indycar-2026",
+      "series": "indycar",
+      "circuit": "Milwaukee Mile",
+      "circuitSlug": "milwaukee-mile"
+    },
+    {
+      "slug": "snap-on-milwaukee-mile-250-2026-milwaukee-race-2-indycar-2026",
+      "series": "indycar",
+      "circuit": "Milwaukee Mile",
+      "circuitSlug": "milwaukee-mile"
+    },
+    {
+      "slug": "sonsio-grand-prix-2026-grand-prix-of-indianapolis-indycar-2026",
+      "series": "indycar",
+      "circuit": "Indianapolis Motor Speedway Road Course",
+      "circuitSlug": "indianapolis-motor-speedway-road-course"
+    },
+    {
+      "slug": "sonsio-grand-prix-2027-indycar-2027",
+      "series": "indycar",
+      "circuit": "Indianapolis Motor Speedway Road Course",
+      "circuitSlug": "indianapolis-motor-speedway-road-course"
+    },
+    {
+      "slug": "spanish-grand-prix-2025",
+      "series": "f1",
+      "circuit": "Circuit de Barcelona-Catalunya",
+      "circuitSlug": "circuit-de-barcelona-catalunya"
+    },
+    {
+      "slug": "spanish-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Madring",
+      "circuitSlug": "madring"
+    },
+    {
+      "slug": "spanish-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Madring",
+      "circuitSlug": "madring"
+    },
+    {
+      "slug": "tokyo-e-prix-2026-race-1-formula-e-2026",
+      "series": "formula-e",
+      "circuit": "Tokyo Street Circuit",
+      "circuitSlug": "tokyo-street-circuit"
+    },
+    {
+      "slug": "tokyo-e-prix-2026-race-2-formula-e-2026",
+      "series": "formula-e",
+      "circuit": "Tokyo Street Circuit",
+      "circuitSlug": "tokyo-street-circuit"
+    },
+    {
+      "slug": "tokyo-e-prix-2027-race-1-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Tokyo Street Circuit",
+      "circuitSlug": "tokyo-street-circuit"
+    },
+    {
+      "slug": "tokyo-e-prix-2027-race-2-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Tokyo Street Circuit",
+      "circuitSlug": "tokyo-street-circuit"
+    },
+    {
+      "slug": "totalenergies-6-hours-of-spa-francorchamps-2026-wec-2026",
+      "series": "wec",
+      "circuit": "Circuit de Spa-Francorchamps",
+      "circuitSlug": "circuit-de-spa-francorchamps"
+    },
+    {
+      "slug": "totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027",
+      "series": "wec",
+      "circuit": "Circuit de Spa-Francorchamps",
+      "circuitSlug": "circuit-de-spa-francorchamps"
+    },
+    {
+      "slug": "turkish-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Istanbul Park",
+      "circuitSlug": "istanbul-park"
+    },
+    {
+      "slug": "united-states-grand-prix-2026-f1-2026",
+      "series": "f1",
+      "circuit": "Circuit of The Americas",
+      "circuitSlug": "circuit-of-the-americas"
+    },
+    {
+      "slug": "united-states-grand-prix-2027-f1-2027",
+      "series": "f1",
+      "circuit": "Circuit of The Americas",
+      "circuitSlug": "circuit-of-the-americas"
+    },
+    {
+      "slug": "xpel-grand-prix-at-road-america-2026-indycar-2026",
+      "series": "indycar",
+      "circuit": "Road America",
+      "circuitSlug": "road-america"
+    },
+    {
+      "slug": "zandvoort-e-prix-2027-race-1-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Circuit Zandvoort",
+      "circuitSlug": "circuit-zandvoort"
+    },
+    {
+      "slug": "zandvoort-e-prix-2027-race-2-formula-e-2027",
+      "series": "formula-e",
+      "circuit": "Circuit Zandvoort",
+      "circuitSlug": "circuit-zandvoort"
+    }
+  ]
+}

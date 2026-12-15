@@ -52,6 +52,8 @@ export interface MotoGpTrackFact {
   lapRecord?: { time: string; rider: string; year: number }
   /** Where the figures come from when it is not the 2026 circuit sheet. */
   sourceUrl?: string
+  /** The date the figures were checked at `sourceUrl` (yyyy-MM-dd). */
+  checkedOn?: string
 }
 
 /**
@@ -149,11 +151,78 @@ export const MOTOGP_TRACK_FACTS: Readonly<Record<string, MotoGpTrackFact>> = {
     km: 4.259,
     turns: 14,
     sourceUrl: "https://tickets.motogp.com/en/87469-argentina/"
+  },
+  // The motogp.com circuit-info tab for the 2026 Hungarian Grand Prix gives
+  // 4.08 km, 7 right and 10 left corners. It lists no race lap record.
+  "balaton-park-circuit": {
+    km: 4.08,
+    turns: 17,
+    sourceUrl:
+      "https://www.motogp.com/en/calendar/2026/event/hungria/a37708ab-914c-433f-83d4-e55d1b95ccc3?tab=circuit-info",
+    checkedOn: "2026-12-15"
+  },
+  // The proposed 2027 street layout as published by the South Australian
+  // Government (30 August 2026): 4.13 km, 15 corners. The series' February 2026
+  // announcement said about 4.195 km and 18 corners; the later figures are
+  // used. No MotoGP race has been run here, so there is no lap record.
+  "adelaide-street-circuit": {
+    km: 4.13,
+    turns: 15,
+    sourceUrl: "https://tourism.sa.gov.au/news-articles/new-adelaide-circuit-unveiled",
+    checkedOn: "2026-12-15"
   }
 }
 
 /** The first season the MotoGP table fills in for. */
-export const MOTOGP_TRACK_FACTS_FROM_SEASON = 2027
+export const MOTOGP_TRACK_FACTS_FROM_SEASON = 2026
+
+export interface F1TrackFact {
+  km: number
+  /** Omitted when neither the series nor the circuit publishes a count. */
+  turns?: number
+  /** The Formula 1 race lap record on formula1.com, with its year. */
+  lapRecord?: { time: string; driver: string; year: number }
+  /** The page the figures are copied from. */
+  sourceUrl: string
+  /** The date the figures were checked at `sourceUrl` (yyyy-MM-dd). */
+  checkedOn: string
+  /** Where the turn count comes from, when it is not `sourceUrl`. */
+  turnsSourceUrl?: string
+}
+
+/**
+ * Formula 1 length, corners and race lap record for circuits whose stored
+ * details are empty. Only what an official page states is kept: formula1.com
+ * does not give a corner count for Istanbul Park or Portimão, so those show
+ * "Not listed yet" for corners. Keyed by circuit slug.
+ */
+export const F1_TRACK_FACTS: Readonly<Record<string, F1TrackFact>> = {
+  madring: {
+    km: 5.414,
+    turns: 22,
+    lapRecord: { time: "1:35.587", driver: "George Russell", year: 2026 },
+    sourceUrl: "https://www.formula1.com/en/racing/2026/spain",
+    checkedOn: "2026-12-15"
+  },
+  "istanbul-park": {
+    km: 5.338,
+    lapRecord: { time: "1:24.770", driver: "Juan Pablo Montoya", year: 2005 },
+    sourceUrl: "https://www.formula1.com/en/racing/2027/turkey",
+    checkedOn: "2026-12-15"
+  },
+  "autodromo-internacional-do-algarve": {
+    km: 4.653,
+    lapRecord: { time: "1:18.750", driver: "Lewis Hamilton", year: 2020 },
+    sourceUrl: "https://www.formula1.com/en/racing/2027/portugal",
+    checkedOn: "2026-12-15"
+  },
+  "petronas-sepang-international-circuit": {
+    km: 5.543,
+    turns: 15,
+    sourceUrl: "https://www.sepangcircuit.com/",
+    checkedOn: "2026-12-15"
+  }
+}
 
 export interface FormulaETrackFact {
   km: number

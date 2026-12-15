@@ -50,6 +50,35 @@ function FactValue({ fact }: { fact: CircuitFact }) {
   )
 }
 
+/** The figures of a circuit facts box, two to a row. */
+export function CircuitFactGrid({
+  facts,
+  className
+}: {
+  facts: readonly CircuitFact[]
+  className?: string
+}) {
+  return (
+    <div className={cn("grid grid-cols-2 gap-2 sm:gap-3 lg:gap-4", className)}>
+      {facts.map((fact, index) => (
+        <div
+          key={fact.label}
+          className={cn(
+            "space-y-1 sm:space-y-1.5 lg:space-y-2",
+            // An odd last fact takes the whole row, so no cell is empty.
+            facts.length % 2 === 1 && index === facts.length - 1 && "col-span-2"
+          )}
+        >
+          <div className="text-muted-foreground text-xs sm:text-sm">
+            {fact.label}
+          </div>
+          <FactValue fact={fact} />
+        </div>
+      ))}
+    </div>
+  )
+}
+
 interface TrackOverviewProps {
   circuit: NonNullable<RaceWithDetails["circuit"]>
   seriesSlug?: string | null
@@ -92,25 +121,7 @@ export function TrackOverview({
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-3 p-3 sm:space-y-4 sm:p-4 lg:space-y-6 lg:p-6">
-        <div className="grid grid-cols-2 gap-2 sm:gap-3 lg:gap-4">
-          {facts.map((fact, index) => (
-            <div
-              key={fact.label}
-              className={cn(
-                "space-y-1 sm:space-y-1.5 lg:space-y-2",
-                // An odd last fact takes the whole row, so no cell is empty.
-                facts.length % 2 === 1 &&
-                  index === facts.length - 1 &&
-                  "col-span-2"
-              )}
-            >
-              <div className="text-muted-foreground text-xs sm:text-sm">
-                {fact.label}
-              </div>
-              <FactValue fact={fact} />
-            </div>
-          ))}
-        </div>
+        <CircuitFactGrid facts={facts} />
         {notes.map(note => (
           <p key={note} className="text-muted-foreground text-xs sm:text-sm">
             {note}
