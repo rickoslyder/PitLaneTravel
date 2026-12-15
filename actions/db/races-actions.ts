@@ -12,7 +12,6 @@ import { sanitizeCircuitLocations } from "@/lib/circuit-location-sanitize"
 import { deriveRaceStatus } from "@/lib/race-status"
 import { describeRaceUniqueViolation } from "@/lib/race-unique-violation"
 import { applyIndycar2027Overlay } from "@/lib/indycar-2027-weekends"
-import { applyNascar2027Overlay } from "@/lib/nascar-2027-weekends"
 import {
   cachedPublicRead,
   PUBLIC_CACHE_TAGS,
@@ -220,7 +219,7 @@ const loadCachedRaceById = cachedPublicRead(
 
     console.log("[Races] Race found successfully")
     const now = new Date()
-    return applyNascar2027Overlay(applyIndycar2027Overlay({
+    return applyIndycar2027Overlay({
       ...race,
       date: race.date.toISOString(),
       created_at: race.created_at.toISOString(),
@@ -246,7 +245,7 @@ const loadCachedRaceById = cachedPublicRead(
         race_id: item.raceId,
         openf1_session_key: item.openf1SessionKey
       }))
-    }))
+    })
   },
   ["public", "race-by-id"],
   {
@@ -559,7 +558,7 @@ const loadCachedRaces = cachedPublicRead(
     }, {} as Record<string, any[]>)
 
     const now = new Date()
-    return races.map(race => applyNascar2027Overlay(applyIndycar2027Overlay({
+    return races.map(race => applyIndycar2027Overlay({
       ...race,
       date: race.date.toISOString(),
       created_at: race.created_at.toISOString(),
@@ -581,7 +580,7 @@ const loadCachedRaces = cachedPublicRead(
         )
       } : null,
       supporting_series: seriesByRaceId[race.id] || []
-    })))
+    }))
   },
   ["public", "races-list"],
   {
@@ -663,7 +662,7 @@ const loadCachedRaceBySlug = cachedPublicRead(
 
     console.log("[Races] Race found successfully")
     const now = new Date()
-    return applyNascar2027Overlay(applyIndycar2027Overlay({
+    return applyIndycar2027Overlay({
       ...race,
       date: race.date.toISOString(),
       created_at: race.created_at.toISOString(),
@@ -689,7 +688,7 @@ const loadCachedRaceBySlug = cachedPublicRead(
         race_id: item.raceId,
         openf1_session_key: item.openf1SessionKey
       }))
-    }))
+    })
   },
   ["public", "race-by-slug"],
   {

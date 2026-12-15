@@ -13,7 +13,6 @@ import {
 } from "@/lib/public-cache"
 import { deriveRaceStatus } from "@/lib/race-status"
 import { applyIndycar2027Overlay } from "@/lib/indycar-2027-weekends"
-import { applyNascar2027Overlay } from "@/lib/nascar-2027-weekends"
 import type { SeriesCalendarRace } from "@/lib/series-card-image"
 import type { ActionState } from "@/types"
 import { and, eq, inArray, ne } from "drizzle-orm"
@@ -57,7 +56,7 @@ async function querySeriesCalendar(
     .orderBy(racesTable.date)
 
   const now = new Date()
-  const races: SeriesCalendarRace[] = rows.map(row => applyNascar2027Overlay(applyIndycar2027Overlay({
+  const races: SeriesCalendarRace[] = rows.map(row => applyIndycar2027Overlay({
     id: row.id,
     name: row.name,
     slug: row.slug,
@@ -92,7 +91,7 @@ async function querySeriesCalendar(
           timezone_id: row.circuitTimezone
         }
       : null
-  })))
+  }))
 
   return races
 }

@@ -26,10 +26,13 @@ export interface Nascar2027Race {
   round: number
   feedRaceId: number
   kind: Nascar2027RaceKind
-  /** Stored name, with the season year so the slug reads "-2027-nascar-2027". */
+  /**
+   * Stored name, matching the NASCAR template's display name so the seeded
+   * row, the race page and the hub agree on one name and one slug.
+   */
   name: string
-  /** Clean official name without the year, used for display. */
-  displayName: string
+  /** The official event title from the schedule announcement, where it names one. */
+  officialName: string | null
   feedName: string
   announcementName: string
   circuit: string
@@ -179,21 +182,21 @@ export function validateNascar2027Calendar(
     }
   })
 
-  const clash = calendar.races.find(race => race.round === 0)
-  const allStar = calendar.races.find(race => race.round === 37)
+  const clash = calendar.races.find(race => race.round === 37)
+  const allStar = calendar.races.find(race => race.round === 38)
   if (
     !clash ||
     clash.kind !== "non-points" ||
-    clash.name !== "Wheatley Vodka Clash 2027"
+    clash.name !== "Wheatley Vodka Clash"
   ) {
-    problems.push("the Clash must be a non-points event with round 0")
+    problems.push("the Clash must be a non-points event with round 37")
   }
   if (
     !allStar ||
     allStar.kind !== "non-points" ||
-    allStar.name !== "NASCAR Cup Series All-Star Race 2027"
+    allStar.name !== "NASCAR Cup Series All-Star Race"
   ) {
-    problems.push("the All-Star Race must be a non-points event with round 37")
+    problems.push("the All-Star Race must be a non-points event with round 38")
   }
 
   const venues = new Set(points.map(race => race.circuit))
@@ -238,10 +241,8 @@ export function validateNascar2027Calendar(
       }
     }
     const slug = nascar2027RaceSlug(race)
-    if (!slug.endsWith("-2027-nascar-2027")) {
-      problems.push(
-        `${race.name}: slug ${slug} does not end with -2027-nascar-2027`
-      )
+    if (!slug.endsWith("-nascar-2027")) {
+      problems.push(`${race.name}: slug ${slug} does not end with -nascar-2027`)
     }
     if (slugs.has(slug)) {
       problems.push(`${race.name}: duplicate slug ${slug}`)

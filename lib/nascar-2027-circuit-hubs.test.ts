@@ -72,9 +72,8 @@ describe("2027 NASCAR circuit hub coverage", () => {
       for (const race of calendar.races.filter(
         entry => entry.circuit === venue
       )) {
-        expect(text, `${venue}: ${race.displayName}`).toContain(
-          race.displayName
-        )
+        const title = race.officialName ?? race.name
+        expect(text, `${venue}: ${title}`).toContain(title)
         expect(text, `${venue}: ${race.date}`).toContain(monthFirst(race.date))
       }
     }
