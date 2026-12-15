@@ -261,7 +261,8 @@ export function RaceDetailsPage({
       scheduleSessions,
       race.circuit?.local_attractions,
       reviewCount,
-      infoHasData
+      infoHasData,
+      hasScheduleNotice
     ]
   )
   const tabsRegionRef = useRef<HTMLDivElement>(null)
@@ -379,7 +380,8 @@ export function RaceDetailsPage({
       scheduleSessions,
       itineraryItems: race.circuit?.local_attractions,
       reviewCount,
-      infoHasData
+      infoHasData,
+      hasScheduleNotice
     }
     const known = (value: string | null | undefined): value is string =>
       Boolean(value && isRaceTabVisible(value, input))
