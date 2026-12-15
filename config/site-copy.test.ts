@@ -4,7 +4,14 @@ import { describe, expect, it } from "vitest"
 import { brand, brandCopy, brandPackagesLive } from "@/config/brand"
 import { siteCopy } from "@/config/site-copy"
 
-const fiveSeries = [/Formula 1|\bF1\b/, /Formula E/, /MotoGP/, /IndyCar/, /\bWEC\b/]
+const sixSeries = [
+  /Formula 1|\bF1\b/,
+  /Formula E/,
+  /MotoGP/,
+  /IndyCar/,
+  /\bWEC\b/,
+  /NASCAR Cup Series/
+]
 const noneBan = /VIP|hospitality|packages? (and|,)/i
 
 describe("brandCopy", () => {
@@ -20,22 +27,22 @@ describe("brandCopy", () => {
       "F1 and MotoGP packages, tickets and hospitality"
     )
     expect(brandCopy(false).positioningShort).toBe(
-      "Go like you've been before. Tickets and race guides for Formula 1, MotoGP, IndyCar, WEC and Formula E."
+      "Go like you've been before. Tickets and race guides for Formula 1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E."
     )
     expect(brandCopy(true).positioningShort).toBe(
-      "Go like you've been before. Tickets and race guides for Formula 1, MotoGP, IndyCar, WEC and Formula E, plus F1 and MotoGP packages and VIP hospitality."
+      "Go like you've been before. Tickets and race guides for Formula 1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E, plus F1 and MotoGP packages and VIP hospitality."
     )
     expect(brandCopy(false).description).toBe(
-      "Tickets and race travel guides for F1, MotoGP, IndyCar, WEC and Formula E. Where to sit, where to stay and the quickest way home after the flag."
+      "Tickets and race travel guides for F1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E. Where to sit, where to stay and the quickest way home after the flag."
     )
     expect(brandCopy(true).description).toBe(
-      "F1 and MotoGP race packages and VIP hospitality, plus tickets and travel guides for IndyCar, WEC and Formula E. Where to sit, stay and get home."
+      "F1 and MotoGP race packages and VIP hospitality, plus tickets and travel guides for IndyCar, NASCAR Cup Series, WEC and Formula E. Where to sit, stay and get home."
     )
     expect(brandCopy(false).shortDescription).toBe(
-      "Go like you've been before: tickets and race guides for Formula 1, MotoGP, IndyCar, WEC and Formula E."
+      "Go like you've been before: tickets and race guides for Formula 1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E."
     )
     expect(brandCopy(true).shortDescription).toBe(
-      "Go like you've been before: F1 and MotoGP packages and VIP hospitality, plus tickets and race guides for IndyCar, WEC and Formula E."
+      "Go like you've been before: F1 and MotoGP packages and VIP hospitality, plus tickets and race guides for IndyCar, NASCAR Cup Series, WEC and Formula E."
     )
     expect([...brandCopy(false).seriesKeywords]).toEqual([
       "F1 travel",
@@ -65,7 +72,7 @@ describe("brandCopy", () => {
     for (const live of [false, true]) {
       const copy = brandCopy(live)
       expect(copy.positioningShort.length).toBeGreaterThan(40)
-      for (const pattern of fiveSeries) {
+      for (const pattern of sixSeries) {
         expect(copy.positioningShort).toMatch(pattern)
       }
     }
@@ -96,10 +103,10 @@ describe("siteCopy", () => {
     const live = siteCopy(true)
     const none = siteCopy(false)
     expect(live.aboutMission).toBe(
-      "PitLane Travel brings the race weekend together for Formula 1, MotoGP, IndyCar, WEC and Formula E fans: the calendar, the circuit, the seats and the tickets. For F1 and MotoGP, you can also book a race package or VIP hospitality through PitLane. Each package names the travel company that provides it before you book."
+      "PitLane Travel brings the race weekend together for Formula 1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E fans: the calendar, the circuit, the seats and the tickets. For F1 and MotoGP, you can also book a race package or VIP hospitality through PitLane. Each package names the travel company that provides it before you book."
     )
     expect(none.aboutMission).toBe(
-      "PitLane Travel brings the race weekend together for Formula 1, MotoGP, IndyCar, WEC and Formula E fans: the calendar, the circuit, the seats and the tickets, plus how to get there and back."
+      "PitLane Travel brings the race weekend together for Formula 1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E fans: the calendar, the circuit, the seats and the tickets, plus how to get there and back."
     )
     expect(live.whyChoose.cards[2]).toEqual({
       title: "F1 and MotoGP packages and VIP hospitality",
