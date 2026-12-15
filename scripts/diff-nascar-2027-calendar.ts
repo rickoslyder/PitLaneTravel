@@ -63,7 +63,7 @@ async function main() {
     diff.added.length > 0 || diff.removed.length > 0 || diff.changed.length > 0
   console.log(
     hasChanges
-      ? "The feed differs from the stored calendar. Update data/seeds/nascar-2027-calendar.json and re-check."
+      ? "The feed differs from the stored calendar. Refresh the snapshot (data/nascar/feed-2027.ts) and re-check."
       : "No changes: the stored calendar matches the feed."
   )
   process.exit(hasChanges ? 1 : 0)

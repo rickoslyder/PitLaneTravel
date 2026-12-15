@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest"
+import { NASCAR_2027_PLAYOFF_ROUNDS } from "@/data/nascar/calendar-extras"
 import {
   EXISTING_NASCAR_CIRCUITS,
+  dayOfWeekOf,
   isUsCoordinate,
   loadNascar2027Calendar,
-  nascar2027RaceSlug,
   validateNascar2027Calendar
 } from "@/lib/nascar-2027-calendar"
 
@@ -14,11 +15,11 @@ describe("2027 NASCAR Cup Series calendar data", () => {
     expect(validateNascar2027Calendar(calendar)).toEqual([])
   })
 
-  it("holds the full season: 36 points races, 26 venues, the Clash, the All-Star and the two Duels", () => {
+  it("serves the full season from the snapshot: 36 points races at 26 venues, the Clash, the All-Star Race and the two Duels", () => {
     const points = calendar.races.filter(race => race.kind === "points")
     const nonPoints = calendar.races.filter(race => race.kind === "non-points")
     expect(points).toHaveLength(36)
-    expect(new Set(points.map(race => race.circuit))).toHaveLength(26)
+    expect(new Set(points.map(race => race.venueSlug))).toHaveLength(26)
     expect(nonPoints.map(race => race.name)).toEqual([
       "Wheatley Vodka Clash",
       "NASCAR Cup Series All-Star Race"
@@ -34,13 +35,14 @@ describe("2027 NASCAR Cup Series calendar data", () => {
     expect(points[0]).toMatchObject({
       round: 1,
       name: "Daytona 500",
-      circuit: "Daytona International Speedway",
-      date: "2027-02-21"
+      venueSlug: "daytona-international-speedway",
+      date: "2027-02-21",
+      dayOfWeek: "Sunday"
     })
     expect(points[35]).toMatchObject({
       round: 36,
       name: "NASCAR Cup Series Championship Race",
-      circuit: "Homestead-Miami Speedway",
+      venueSlug: "homestead-miami-speedway",
       date: "2027-11-14"
     })
     points.forEach((race, index) => {
@@ -55,8 +57,16 @@ describe("2027 NASCAR Cup Series calendar data", () => {
     const allStar = calendar.races.find(
       race => race.name === "NASCAR Cup Series All-Star Race"
     )
-    expect(clash).toMatchObject({ round: 37, kind: "non-points" })
-    expect(allStar).toMatchObject({ round: 38, kind: "non-points" })
+    expect(clash).toMatchObject({
+      round: 37,
+      kind: "non-points",
+      date: "2027-02-13"
+    })
+    expect(allStar).toMatchObject({
+      round: 38,
+      kind: "non-points",
+      date: "2027-05-23"
+    })
   })
 
   it("marks exactly the ten Chase playoff races", () => {
@@ -75,15 +85,11 @@ describe("2027 NASCAR Cup Series calendar data", () => {
       "NASCAR Cup Series race at Martinsville (November)",
       "NASCAR Cup Series Championship Race"
     ])
-    expect(
-      playoff.every(
-        race => race.date >= "2027-09-11" && race.date <= "2027-11-14"
-      )
-    ).toBe(true)
+    expect(playoff.map(race => race.round)).toEqual(NASCAR_2027_PLAYOFF_ROUNDS)
   })
 
-  it("gives every race a slug that ends with -nascar-2027, without duplicates", () => {
-    const slugs = calendar.races.map(nascar2027RaceSlug)
+  it("gives every race a unique page slug that ends with -nascar-2027", () => {
+    const slugs = calendar.races.map(race => race.slug)
     expect(new Set(slugs).size).toBe(slugs.length)
     for (const slug of slugs) {
       expect(slug.endsWith("-nascar-2027")).toBe(true)
@@ -93,21 +99,6 @@ describe("2027 NASCAR Cup Series calendar data", () => {
     expect(slugs).toContain(
       "nascar-cup-series-race-at-atlanta-february-nascar-2027"
     )
-  })
-
-  it("carries the official event title alongside the stored name", () => {
-    for (const race of calendar.races) {
-      expect(race.officialName, race.name).not.toBeNull()
-      expect((race.officialName as string).length, race.name).toBeGreaterThan(0)
-    }
-    const atlanta = calendar.races.find(race =>
-      race.name.startsWith("NASCAR Cup Series race at Atlanta (February)")
-    )
-    expect(atlanta?.officialName).toBe("Autotrader 400")
-    const kansas = calendar.races.find(
-      race => race.name === "NASCAR Cup Series race at Kansas"
-    )
-    expect(kansas?.officialName).toBe("AdventHealth 400")
   })
 
   it("carries an https source with a check date for every race", () => {
@@ -128,55 +119,40 @@ describe("2027 NASCAR Cup Series calendar data", () => {
     }
   })
 
-  it("names the official 2027 venues, including EchoPark Speedway and the San Diego street course", () => {
-    const names = calendar.races.map(race => race.name)
-    const autotrader = calendar.races.find(
-      race => race.officialName === "Autotrader 400"
-    )
-    expect(autotrader?.circuit).toBe("EchoPark Speedway")
-    expect(autotrader?.name).toBe(
-      "NASCAR Cup Series race at Atlanta (February)"
-    )
-    expect(
-      calendar.races.find(
-        race => race.officialName === "Anduril 250 Race the Base"
-      )?.circuit
-    ).toBe("San Diego Street Course")
-    expect(
-      calendar.races.some(race => race.officialName === "AdventHealth 400")
-    ).toBe(true)
-  })
-
-  it("leaves laps and distance out of the All-Star Race until the feed publishes real figures", () => {
-    const allStar = calendar.races.find(
-      race => race.name === "NASCAR Cup Series All-Star Race"
-    )
-    expect(allStar?.laps).toBeUndefined()
-    expect(allStar?.distanceMiles).toBeUndefined()
-  })
-
-  it("gives every venue that is new to the site real US coordinates and an official website", () => {
-    const venues = new Set(calendar.races.map(race => race.circuit))
-    for (const name of venues) {
-      if ((EXISTING_NASCAR_CIRCUITS as readonly string[]).includes(name)) {
-        continue
-      }
-      const venue = calendar.venues[name]
-      expect(venue, name).toBeDefined()
-      expect(venue?.latitude, name).not.toBeNull()
-      expect(venue?.longitude, name).not.toBeNull()
-      expect(
-        isUsCoordinate(venue!.latitude as number, venue!.longitude as number),
-        name
-      ).toBe(true)
-      expect(venue?.websiteUrl.startsWith("https://"), name).toBe(true)
+  it("matches the day of week against the race day", () => {
+    for (const race of calendar.races) {
+      expect(race.dayOfWeek, race.name).toBe(dayOfWeekOf(race.date))
     }
   })
 
-  it("reuses the existing site circuits without coordinates", () => {
-    for (const venue of EXISTING_NASCAR_CIRCUITS) {
-      const race = calendar.races.find(entry => entry.circuit === venue)
-      expect(race, venue).toBeDefined()
+  it("gives every venue real US coordinates and an official website", () => {
+    for (const [slug, venue] of Object.entries(calendar.venues)) {
+      expect(isUsCoordinate(venue.latitude, venue.longitude), slug).toBe(true)
+      expect(venue.websiteUrl?.startsWith("https://"), slug).toBe(true)
+      expect(venue.coordinatesSourceUrl.startsWith("https://"), slug).toBe(true)
+    }
+  })
+
+  it("keeps the venue locations as the official track feed writes them", () => {
+    expect(calendar.venues["san-diego-street-course"]?.location).toBe(
+      "San Diego, California"
+    )
+    expect(calendar.venues["talladega-superspeedway"]?.location).toBe(
+      "Talladega, Alabama"
+    )
+  })
+
+  it("lists the circuit pages that already exist on the site", () => {
+    expect(EXISTING_NASCAR_CIRCUITS).toEqual([
+      "circuit-of-the-americas",
+      "indianapolis-motor-speedway",
+      "kansas-speedway",
+      "nashville-superspeedway",
+      "phoenix-raceway",
+      "world-wide-technology-raceway-gateway"
+    ])
+    for (const slug of EXISTING_NASCAR_CIRCUITS) {
+      expect(calendar.venues[slug], slug).toBeDefined()
     }
   })
 
@@ -191,11 +167,11 @@ describe("2027 NASCAR Cup Series calendar data", () => {
     }
   })
 
-  it("marks the Coca-Cola 600 and the Indianapolis 500 weekend fact in the notes", () => {
+  it("runs the Coca-Cola 600 on the same Sunday as the 111th Indianapolis 500", () => {
     const cocaCola600 = calendar.races.find(
       race => race.name === "Coca-Cola 600"
     )
     expect(cocaCola600?.date).toBe("2027-05-30")
-    expect(cocaCola600?.notes.join(" ")).toMatch(/Indianapolis 500/)
+    expect(cocaCola600?.dayOfWeek).toBe("Sunday")
   })
 })

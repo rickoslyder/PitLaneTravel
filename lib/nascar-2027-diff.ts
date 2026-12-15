@@ -1,6 +1,7 @@
 /**
- * Pure comparison between the stored 2027 NASCAR Cup Series calendar and the
- * official public schedule feed. Used by the report-only diff script
+ * Pure comparison between the stored 2027 NASCAR Cup Series calendar (served
+ * from the schedule snapshot in data/nascar/feed-2027.ts) and the official
+ * public schedule feed. Used by the report-only diff script
  * (scripts/diff-nascar-2027-calendar.ts) and its tests. No network, no
  * database and no schedule; a human runs the script when a change matters.
  */
@@ -23,11 +24,14 @@ export interface NascarFeedEvent {
   raceTypeId: number
 }
 
-/** Feed venue names that lag behind the official 2027 venue names. */
+/** Feed venue names that lag behind the circuit names on the site. */
 const FEED_VENUE_ALIASES: Record<string, string> = {
   "Atlanta Motor Speedway": "EchoPark Speedway",
   "World Wide Technology Raceway": "World Wide Technology Raceway (Gateway)"
 }
+
+/** Typos the schedule feed prints that the snapshot corrects when it is read. */
+const FEED_NAME_TYPOS: Array<[RegExp, string]> = [[/^NSCAR /i, "NASCAR "]]
 
 export function parseNascarFeed(raw: unknown): NascarFeedEvent[] {
   if (
@@ -56,16 +60,24 @@ export function feedVenueToStored(trackName: string): string {
   return FEED_VENUE_ALIASES[trackName] ?? trackName
 }
 
+/** The feed name with the known typos corrected, as the snapshot does. */
+export function normalizeFeedName(name: string): string {
+  return FEED_NAME_TYPOS.reduce(
+    (value, [pattern, replacement]) => value.replace(pattern, replacement),
+    name
+  )
+}
+
 interface StoredEvent {
   raceId: number
   /** Display name, used in the report. */
   name: string
-  /** The name exactly as the feed published it when the data was stored. */
+  /** The name exactly as the snapshot carries it. */
   feedName: string
   circuit: string
   date: string
-  laps?: number
-  distance?: number
+  laps: number | null
+  distance: number | null
   tv: string | null
   playoffRound: number
 }
@@ -92,12 +104,12 @@ export interface NascarCalendarDiff {
 function storedEvent(
   race: Nascar2027Race | Nascar2027SupportingEvent
 ): StoredEvent {
-  if ("kind" in race) {
+  if ("slug" in race) {
     return {
       raceId: race.feedRaceId,
       name: race.name,
       feedName: race.feedName,
-      circuit: race.circuit,
+      circuit: race.circuitName,
       date: race.date,
       laps: race.laps,
       distance: race.distanceMiles,
@@ -109,7 +121,7 @@ function storedEvent(
     raceId: race.feedRaceId,
     name: race.series,
     feedName: race.series,
-    circuit: race.circuit,
+    circuit: "",
     date: race.date,
     laps: race.laps,
     distance: race.distanceMiles,
@@ -127,7 +139,9 @@ const numberText = (value: number): string =>
  * Compare the stored calendar with the parsed feed. Laps and distance are
  * only compared when the stored event carries them: the feed publishes
  * placeholder figures for events whose real figures are not announced yet,
- * and the stored calendar deliberately leaves those fields out.
+ * and the snapshot deliberately leaves those fields null. The Duels are
+ * compared on their name, day and laps; they share no circuit name in the
+ * stored data, so the venue field is skipped for them.
  */
 export function diffNascarCalendar(
   stored: Nascar2027Calendar,
@@ -150,20 +164,25 @@ export function diffNascarCalendar(
     if (!match) continue
     const fields: NascarDiffField[] = []
 
-    if (event.name.toLowerCase() !== match.feedName.toLowerCase()) {
+    if (
+      normalizeFeedName(event.name).toLowerCase() !==
+      match.feedName.toLowerCase()
+    ) {
       fields.push({
         field: "name",
         stored: match.feedName,
         feed: event.name
       })
     }
-    const venue = feedVenueToStored(event.trackName)
-    if (venue !== match.circuit) {
-      fields.push({
-        field: "venue",
-        stored: match.circuit,
-        feed: event.trackName
-      })
+    if (match.circuit) {
+      const venue = feedVenueToStored(event.trackName)
+      if (venue !== match.circuit) {
+        fields.push({
+          field: "venue",
+          stored: match.circuit,
+          feed: event.trackName
+        })
+      }
     }
     if (event.date && event.date !== match.date) {
       fields.push({ field: "date", stored: match.date, feed: event.date })

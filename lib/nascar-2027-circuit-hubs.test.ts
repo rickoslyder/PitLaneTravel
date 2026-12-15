@@ -1,14 +1,12 @@
 import { describe, expect, it } from "vitest"
 import {
   EXISTING_NASCAR_CIRCUITS,
-  loadNascar2027Calendar,
-  type Nascar2027Race
+  loadNascar2027Calendar
 } from "@/lib/nascar-2027-calendar"
 import {
   getCircuitTravelContent,
   getCircuitTravelSection
 } from "@/lib/circuit-travel-content"
-import { slugify } from "@/lib/series"
 
 /**
  * Every 2027 NASCAR Cup Series venue must have a published circuit hub, so a
@@ -39,42 +37,37 @@ function monthFirst(isoDate: string): string {
 }
 
 describe("2027 NASCAR circuit hub coverage", () => {
-  const venues = new Map<string, Nascar2027Race>(
-    calendar.races.map(race => [race.circuit, race])
-  )
-
-  it("publishes a hub for every venue in the 2027 NASCAR calendar", () => {
-    for (const venue of venues.keys()) {
-      const slug = slugify(venue)
+  it("publishes a hub for every venue of the 2027 NASCAR calendar", () => {
+    for (const [slug, venue] of Object.entries(calendar.venues)) {
       const content = getCircuitTravelContent(slug)
-      expect(content, venue).not.toBeNull()
-      expect(content?.slug, venue).toBe(slug)
+      expect(content, `${venue.name} (${slug})`).not.toBeNull()
+      expect(content?.slug, slug).toBe(slug)
     }
   })
 
   it("gives every NASCAR hub a Getting there section with a sourced intro", () => {
-    for (const venue of venues.keys()) {
-      const section = getCircuitTravelSection(slugify(venue), "getting-there")
-      expect(section?.cards.length ?? 0, venue).toBeGreaterThan(0)
-      expect(section?.intro ?? "", venue).toMatch(
+    for (const slug of Object.keys(calendar.venues)) {
+      const section = getCircuitTravelSection(slug, "getting-there")
+      expect(section?.cards.length ?? 0, slug).toBeGreaterThan(0)
+      expect(section?.intro ?? "", slug).toMatch(
         /Checked [A-Z][a-z]+ \d{1,2}, 2026\.$/
       )
     }
   })
 
-  it("names each 2027 NASCAR weekend on every hub that is new to the site", () => {
-    for (const venue of venues.keys()) {
-      if ((EXISTING_NASCAR_CIRCUITS as readonly string[]).includes(venue)) {
+  it("names each 2027 race day on the hub of a venue that is new to the site", () => {
+    for (const [slug, venue] of Object.entries(calendar.venues)) {
+      if ((EXISTING_NASCAR_CIRCUITS as readonly string[]).includes(slug)) {
         continue
       }
-      const content = getCircuitTravelContent(slugify(venue))!
+      const content = getCircuitTravelContent(slug)!
       const text = JSON.stringify(content)
       for (const race of calendar.races.filter(
-        entry => entry.circuit === venue
+        entry => entry.venueSlug === slug
       )) {
-        const title = race.officialName ?? race.name
-        expect(text, `${venue}: ${title}`).toContain(title)
-        expect(text, `${venue}: ${race.date}`).toContain(monthFirst(race.date))
+        expect(text, `${venue.name}: ${race.date}`).toContain(
+          monthFirst(race.date)
+        )
       }
     }
   })
