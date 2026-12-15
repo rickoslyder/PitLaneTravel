@@ -30,6 +30,9 @@ import {
   CircuitPicker,
   type CircuitPickerOption
 } from "@/components/circuits/circuit-picker"
+import { LocationMap } from "./location-map"
+import { TrackLayout } from "./track-layout"
+import { narrowTracks, trackFacilities } from "@/data/track-facilities"
 import { LocatorMap, LocatorThumb } from "@/components/circuits/locator-thumb"
 import { circuitTypeForSlug } from "@/data/indycar-circuit-types"
 import { countryFromPlace } from "@/lib/circuit-locator"
@@ -612,38 +615,51 @@ function Visuals({
   trackMapSlug: string
 }) {
   const map = trackMapForSlug(trackMapSlug)
-  // The hero is already a location map when no photograph is on file.
-  const showLocation = hub.geo !== null && hub.hero.image !== null
+  const showLocation = hub.geo !== null
   const photo = hub.overviewPhoto
   const count = [map, showLocation, photo].filter(Boolean).length
   if (count === 0) return null
   return (
-    <div className="ch-visuals" data-count={count} data-circuit-visuals="">
+    <div
+      className="grid gap-4 md:grid-cols-2"
+      data-count={count}
+      data-circuit-visuals=""
+    >
       {map ? (
-        <figure className="ch-panel" data-hub-track-map="">
+        <figure className="ch-panel col-span-full" data-hub-track-map="">
           <p className="ch-panel-label">
             <Waypoints aria-hidden="true" />
             Track map
           </p>
-          <div className="ch-panel-art">
+          <TrackLayout
+            key={map.slug}
+            narrow={narrowTracks.has(map.slug)}
+            features={trackFacilities[map.slug]}
+          >
             <TrackMapArt src={map.src} alt={`${hub.name} track map`} />
-          </div>
+          </TrackLayout>
           <figcaption>
             <TrackMapCredit map={map} />
           </figcaption>
         </figure>
       ) : null}
       {showLocation && hub.geo ? (
-        <div className="ch-panel">
+        <div className={photo ? "ch-panel" : "ch-panel col-span-full"}>
           <p className="ch-panel-label">
             <Globe aria-hidden="true" />
             Where it is
           </p>
-          <LocatorMap
-            name={hub.place || hub.name}
+          <LocationMap
+            name={hub.name}
             latitude={hub.geo.latitude}
             longitude={hub.geo.longitude}
-          />
+          >
+            <LocatorMap
+              name={hub.place || hub.name}
+              latitude={hub.geo.latitude}
+              longitude={hub.geo.longitude}
+            />
+          </LocationMap>
           <p className="ch-panel-credit flex items-start gap-2 text-sm">
             <MapPin
               aria-hidden="true"
