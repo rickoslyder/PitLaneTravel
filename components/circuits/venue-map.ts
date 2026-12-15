@@ -1,5 +1,11 @@
-import { Map, Marker, NavigationControl } from "maplibre-gl"
+import { Map, Marker, NavigationControl, setWorkerUrl } from "maplibre-gl"
 import "maplibre-gl/dist/maplibre-gl.css"
+
+// Next bundles the library into a chunk, so its sibling worker URL is lost.
+// Let webpack emit the matching worker as a separately fetched static asset.
+setWorkerUrl(
+  new URL("maplibre-gl/dist/maplibre-gl-worker.mjs", import.meta.url).href
+)
 
 export function mountVenueMap(
   container: HTMLElement,
