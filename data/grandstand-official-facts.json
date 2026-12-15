@@ -27,7 +27,7 @@
           "price": {
             "amount": 215,
             "currency": "AUD",
-            "ticket": "Friday single-day, adult, reserved seat",
+            "ticket": "Friday, adult",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Friday&ticket=4562206",
@@ -54,7 +54,7 @@
           "price": {
             "amount": 235,
             "currency": "AUD",
-            "ticket": "Friday single-day, adult, reserved seat",
+            "ticket": "Friday, adult",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Friday&ticket=4562444",
@@ -81,7 +81,7 @@
           "price": {
             "amount": 180,
             "currency": "AUD",
-            "ticket": "Friday single-day, adult, reserved seat",
+            "ticket": "Friday, adult",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Friday&ticket=4562441",
@@ -108,7 +108,7 @@
           "price": {
             "amount": 330,
             "currency": "AUD",
-            "ticket": "Friday single-day, adult, reserved seat",
+            "ticket": "Friday, adult",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Friday&ticket=4561576",
@@ -130,7 +130,7 @@
           "price": {
             "amount": 160,
             "currency": "AUD",
-            "ticket": "Friday single-day, adult, reserved seat",
+            "ticket": "Friday, adult",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Friday&ticket=4562198",
@@ -152,7 +152,7 @@
           "price": {
             "amount": 180,
             "currency": "AUD",
-            "ticket": "Friday single-day, adult, reserved seat",
+            "ticket": "Friday, adult",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Friday&ticket=4562286",
@@ -186,7 +186,7 @@
           "price": {
             "amount": 14500,
             "currency": "MXN",
-            "ticket": "3-day numbered seat (Ticketmaster fee included)",
+            "ticket": "3-day, fee included",
             "year": 2027,
             "from": false,
             "sourceUrl": "https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/",
@@ -208,7 +208,7 @@
           "price": {
             "amount": 19000,
             "currency": "MXN",
-            "ticket": "3-day numbered seat (Ticketmaster fee included)",
+            "ticket": "3-day, fee included",
             "year": 2027,
             "from": false,
             "sourceUrl": "https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/",
@@ -230,7 +230,7 @@
           "price": {
             "amount": 14750,
             "currency": "MXN",
-            "ticket": "3-day numbered seat (Ticketmaster fee included)",
+            "ticket": "3-day, fee included",
             "year": 2027,
             "from": false,
             "sourceUrl": "https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/",
@@ -252,7 +252,7 @@
           "price": {
             "amount": 9920,
             "currency": "MXN",
-            "ticket": "3-day numbered seat (Ticketmaster fee included)",
+            "ticket": "3-day, fee included",
             "year": 2027,
             "from": false,
             "sourceUrl": "https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/",
@@ -274,7 +274,7 @@
           "price": {
             "amount": 14500,
             "currency": "MXN",
-            "ticket": "3-day numbered seat (Ticketmaster fee included)",
+            "ticket": "3-day, fee included",
             "year": 2027,
             "from": false,
             "sourceUrl": "https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/",
@@ -296,7 +296,7 @@
           "price": {
             "amount": 34500,
             "currency": "MXN",
-            "ticket": "3-day numbered seat (Ticketmaster fee included)",
+            "ticket": "3-day, fee included",
             "year": 2027,
             "from": false,
             "sourceUrl": "https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/",
@@ -318,7 +318,7 @@
           "price": {
             "amount": 17150,
             "currency": "MXN",
-            "ticket": "3-day numbered seat (Ticketmaster fee included)",
+            "ticket": "3-day, fee included",
             "year": 2027,
             "from": false,
             "sourceUrl": "https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/",
@@ -532,7 +532,7 @@
           "price": {
             "amount": 132,
             "currency": "EUR",
-            "ticket": "Friday (section 26C)",
+            "ticket": "Friday, section 26C",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.monzanet.it/wp-content/uploads/2026/08/GP_F1_2027_LISTINO_PREZZI-1.pdf",
@@ -559,7 +559,7 @@
           "price": {
             "amount": 139,
             "currency": "EUR",
-            "ticket": "Friday (8A or 8B)",
+            "ticket": "Friday, 8A or 8B",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.monzanet.it/wp-content/uploads/2026/08/GP_F1_2027_LISTINO_PREZZI-1.pdf",
@@ -586,7 +586,7 @@
           "price": {
             "amount": 139,
             "currency": "EUR",
-            "ticket": "Friday (section 6B)",
+            "ticket": "Friday, section 6B",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.monzanet.it/wp-content/uploads/2026/08/GP_F1_2027_LISTINO_PREZZI-1.pdf",
@@ -613,7 +613,7 @@
           "price": {
             "amount": 132,
             "currency": "EUR",
-            "ticket": "Friday (stand 18)",
+            "ticket": "Friday, stand 18",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.monzanet.it/wp-content/uploads/2026/08/GP_F1_2027_LISTINO_PREZZI-1.pdf",
@@ -671,7 +671,7 @@
           "price": {
             "amount": 2203,
             "currency": "AZN",
-            "ticket": "4-day pass (Thursday-Sunday)",
+            "ticket": "4-day pass",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
@@ -698,7 +698,7 @@
           "price": {
             "amount": 2203,
             "currency": "AZN",
-            "ticket": "4-day pass (Thursday-Sunday)",
+            "ticket": "4-day pass",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
@@ -720,7 +720,7 @@
           "price": {
             "amount": 1423,
             "currency": "AZN",
-            "ticket": "4-day pass (Thursday-Sunday)",
+            "ticket": "4-day pass",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
@@ -742,7 +742,7 @@
           "price": {
             "amount": 857,
             "currency": "AZN",
-            "ticket": "4-day pass (Thursday-Sunday)",
+            "ticket": "4-day pass",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
@@ -764,7 +764,7 @@
           "price": {
             "amount": 887,
             "currency": "AZN",
-            "ticket": "4-day pass (Thursday-Sunday)",
+            "ticket": "4-day pass",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
@@ -786,7 +786,7 @@
           "price": {
             "amount": 887,
             "currency": "AZN",
-            "ticket": "4-day pass (Thursday-Sunday)",
+            "ticket": "4-day pass",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
@@ -847,7 +847,7 @@
           "price": {
             "amount": 40,
             "currency": "EUR",
-            "ticket": "Thursday 3 June (practice day), full adult price per person",
+            "ticket": "Thursday practice day, adult",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://monaco-grandprix.com/edition/formula-1-grand-prix-de-monaco-2027/evenement/tarifs-2027/",
@@ -869,7 +869,7 @@
           "price": {
             "amount": 40,
             "currency": "EUR",
-            "ticket": "Thursday 3 June (practice day), full adult price per person",
+            "ticket": "Thursday practice day, adult",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://monaco-grandprix.com/edition/formula-1-grand-prix-de-monaco-2027/evenement/tarifs-2027/",
@@ -896,7 +896,7 @@
           "price": {
             "amount": 40,
             "currency": "EUR",
-            "ticket": "Thursday 3 June (practice day), full adult price per person",
+            "ticket": "Thursday practice day, adult",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://monaco-grandprix.com/edition/formula-1-grand-prix-de-monaco-2027/evenement/tarifs-2027/",
@@ -918,7 +918,7 @@
           "price": {
             "amount": 40,
             "currency": "EUR",
-            "ticket": "Thursday 3 June (practice day), full adult price per person",
+            "ticket": "Thursday practice day, adult",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://monaco-grandprix.com/edition/formula-1-grand-prix-de-monaco-2027/evenement/tarifs-2027/",
@@ -940,7 +940,7 @@
           "price": {
             "amount": 40,
             "currency": "EUR",
-            "ticket": "Thursday 3 June (practice day), full adult price per person",
+            "ticket": "Thursday practice day, adult",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://monaco-grandprix.com/edition/formula-1-grand-prix-de-monaco-2027/evenement/tarifs-2027/",
@@ -979,7 +979,7 @@
           "price": {
             "amount": 715,
             "currency": "EUR",
-            "ticket": "Friday-Saturday (package incl. 1 glass of Moët & Chandon champagne per day)",
+            "ticket": "Friday-Saturday, champagne package",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.spagrandprix.com/en/moet-et-chandon-grandstand",
@@ -1060,7 +1060,7 @@
           "price": {
             "amount": 322,
             "currency": "EUR",
-            "ticket": "Friday-Saturday (Combes 2 and Combes 3)",
+            "ticket": "Friday-Saturday, Combes 2 or 3",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.spagrandprix.com/en/combes-grandstands-2",
@@ -1459,7 +1459,7 @@
           "price": {
             "amount": 134432,
             "currency": "HUF",
-            "ticket": "3-day (Friday-Sunday)",
+            "ticket": "3-day",
             "year": 2027,
             "from": false,
             "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
@@ -1476,7 +1476,7 @@
           "price": {
             "amount": 224054,
             "currency": "HUF",
-            "ticket": "3-day (Friday-Sunday)",
+            "ticket": "3-day",
             "year": 2027,
             "from": false,
             "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
@@ -1493,7 +1493,7 @@
           "price": {
             "amount": 311100,
             "currency": "HUF",
-            "ticket": "3-day (Friday-Sunday)",
+            "ticket": "3-day",
             "year": 2027,
             "from": false,
             "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
@@ -1510,7 +1510,7 @@
           "price": {
             "amount": 157020,
             "currency": "HUF",
-            "ticket": "3-day (Friday-Sunday)",
+            "ticket": "3-day",
             "year": 2027,
             "from": false,
             "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
@@ -1527,7 +1527,7 @@
           "price": {
             "amount": 148400,
             "currency": "HUF",
-            "ticket": "3-day (Friday-Sunday)",
+            "ticket": "3-day",
             "year": 2027,
             "from": false,
             "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
@@ -1544,7 +1544,7 @@
           "price": {
             "amount": 107473,
             "currency": "HUF",
-            "ticket": "3-day (Friday-Sunday)",
+            "ticket": "3-day",
             "year": 2027,
             "from": false,
             "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
@@ -1561,7 +1561,7 @@
           "price": {
             "amount": 107473,
             "currency": "HUF",
-            "ticket": "3-day (Friday-Sunday)",
+            "ticket": "3-day",
             "year": 2027,
             "from": false,
             "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
@@ -1595,7 +1595,7 @@
           "price": {
             "amount": 2165,
             "currency": "SAR",
-            "ticket": "3-day (Friday-Sunday)",
+            "ticket": "3-day",
             "year": 2027,
             "from": false,
             "sourceUrl": "https://ticketing.formula1.com/tickets/en/saudi-arabia/general-admission-f1-jeddah-corniche-circuit",
@@ -1622,7 +1622,7 @@
           "price": {
             "amount": 3025,
             "currency": "SAR",
-            "ticket": "3-day (Friday-Sunday)",
+            "ticket": "3-day",
             "year": 2027,
             "from": false,
             "sourceUrl": "https://ticketing.formula1.com/tickets/en/saudi-arabia/general-admission-f1-jeddah-corniche-circuit",
@@ -1688,7 +1688,7 @@
           "price": {
             "amount": 99,
             "currency": "USD",
-            "ticket": "Single-day (Thursday, Friday or Saturday)",
+            "ticket": "Single day",
             "year": 2026,
             "from": true,
             "sourceUrl": "https://www.f1lasvegasgp.com/es/tickets/grandstands/heineken-grandstands/",
@@ -1726,7 +1726,7 @@
           "price": {
             "amount": 1798,
             "currency": "SGD",
-            "ticket": "3-Day",
+            "ticket": "3-day",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.singaporegp.sg/en/tickets",
@@ -1741,11 +1741,11 @@
             "sourceLabel": "Official Singapore GP ticket page (2027 Tickets)"
           },
           "price": {
-            "amount": 888,
+            "amount": 1888,
             "currency": "SGD",
-            "ticket": "3-Day Junior (16 years and below)",
+            "ticket": "3-day, adult",
             "year": 2027,
-            "from": true,
+            "from": false,
             "sourceUrl": "https://www.singaporegp.sg/en/tickets",
             "sourceLabel": "Official Singapore GP ticket page (2027 Tickets)"
           }
@@ -1760,7 +1760,7 @@
           "price": {
             "amount": 1798,
             "currency": "SGD",
-            "ticket": "3-Day",
+            "ticket": "3-day",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.singaporegp.sg/en/tickets",
@@ -1777,7 +1777,7 @@
           "price": {
             "amount": 1798,
             "currency": "SGD",
-            "ticket": "3-Day",
+            "ticket": "3-day",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.singaporegp.sg/en/tickets",
@@ -1794,7 +1794,7 @@
           "price": {
             "amount": 1038,
             "currency": "SGD",
-            "ticket": "3-Day",
+            "ticket": "3-day",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.singaporegp.sg/en/tickets",
@@ -1811,7 +1811,7 @@
           "price": {
             "amount": 2608,
             "currency": "SGD",
-            "ticket": "3-Day (includes gift pack, vouchers)",
+            "ticket": "3-day, with gift pack",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.singaporegp.sg/en/tickets",
@@ -1828,7 +1828,7 @@
           "price": {
             "amount": 768,
             "currency": "SGD",
-            "ticket": "3-Day",
+            "ticket": "3-day",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.singaporegp.sg/en/tickets",
@@ -1857,7 +1857,7 @@
           "price": {
             "amount": 110,
             "currency": "USD",
-            "ticket": "Friday 1-day (lowest of 1-day and 3-day prices)",
+            "ticket": "Friday single day",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://f1miamigp.com/tickets/grandstand/turn-1",
@@ -1874,7 +1874,7 @@
           "price": {
             "amount": 75,
             "currency": "USD",
-            "ticket": "Friday 1-day (lowest of 1-day and 3-day prices)",
+            "ticket": "Friday single day",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://f1miamigp.com/tickets/grandstand/beach/",
@@ -1891,7 +1891,7 @@
           "price": {
             "amount": 100,
             "currency": "USD",
-            "ticket": "Friday 1-day (lowest of 1-day and 3-day prices)",
+            "ticket": "Friday single day",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://f1miamigp.com/tickets/grandstand/turn-18/",
@@ -1908,7 +1908,7 @@
           "price": {
             "amount": 75,
             "currency": "USD",
-            "ticket": "Friday 1-day (lowest of 1-day and 3-day prices)",
+            "ticket": "Friday single day",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://f1miamigp.com/tickets/grandstand/beach/",
@@ -1925,7 +1925,7 @@
           "price": {
             "amount": 125,
             "currency": "USD",
-            "ticket": "Friday 1-day (lowest of 1-day and 3-day prices)",
+            "ticket": "Friday single day",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://f1miamigp.com/tickets/grandstand/start-finish/",
@@ -1942,7 +1942,7 @@
           "price": {
             "amount": 80,
             "currency": "USD",
-            "ticket": "Friday 1-day (lowest of 1-day and 3-day prices)",
+            "ticket": "Friday single day",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://f1miamigp.com/tickets/grandstand/marina/",
@@ -2018,7 +2018,7 @@
           "price": {
             "amount": 730,
             "currency": "EUR",
-            "ticket": "Weekend (Friday-Sunday)",
+            "ticket": "Weekend",
             "year": 2027,
             "from": false,
             "sourceUrl": "https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html",
@@ -2192,7 +2192,7 @@
           "price": {
             "amount": 449,
             "currency": "GBP",
-            "ticket": "3-day (only 3-day and 4-day offered)",
+            "ticket": "3-day",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.silverstone.co.uk/events/5132/event-data.json",
@@ -2246,7 +2246,7 @@
           "price": {
             "amount": 209,
             "currency": "GBP",
-            "ticket": "Friday (Abbey A)",
+            "ticket": "Friday, Abbey A",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.silverstone.co.uk/events/5132/event-data.json",
@@ -2273,7 +2273,7 @@
           "price": {
             "amount": 149,
             "currency": "GBP",
-            "ticket": "Friday (Copse B)",
+            "ticket": "Friday, Copse B",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.silverstone.co.uk/events/5132/event-data.json",
@@ -2302,7 +2302,7 @@
           "price": {
             "amount": 105600,
             "currency": "JPY",
-            "ticket": "Friday-Sunday race viewing (adult, standard seat)",
+            "ticket": "Friday-Sunday, adult",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.suzukacircuit.jp/eng/f1/ticket/",
@@ -2319,7 +2319,7 @@
           "price": {
             "amount": 36400,
             "currency": "JPY",
-            "ticket": "Friday-Sunday race viewing (adult, standard seat)",
+            "ticket": "Friday-Sunday, adult",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.suzukacircuit.jp/eng/f1/ticket/",
@@ -2336,7 +2336,7 @@
           "price": {
             "amount": 75400,
             "currency": "JPY",
-            "ticket": "Friday-Sunday race viewing (adult, standard seat)",
+            "ticket": "Friday-Sunday, adult",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.suzukacircuit.jp/eng/f1/ticket/",
@@ -2353,7 +2353,7 @@
           "price": {
             "amount": 120000,
             "currency": "JPY",
-            "ticket": "Friday-Sunday race viewing (standard seat)",
+            "ticket": "Friday-Sunday",
             "year": 2027,
             "from": true,
             "sourceUrl": "https://www.suzukacircuit.jp/eng/f1/ticket/",

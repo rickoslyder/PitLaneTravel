@@ -113,9 +113,15 @@ export function formatOfficialPrice(price: OfficialPrice): string {
   return price.from ? `From ${amount}` : amount
 }
 
-/** The ticket the price is for, with the race year: "Friday · 2027". */
+/**
+ * The ticket the price is for, with the race year: "Friday · 2027". A price
+ * that is not for the next race carries its own note instead of a year.
+ */
 export function officialPriceContext(price: OfficialPrice): string {
-  return [price.ticket, price.year ? String(price.year) : null]
+  return [
+    price.ticket,
+    price.editionNote ?? (price.year ? String(price.year) : null)
+  ]
     .filter(Boolean)
     .join(" · ")
 }

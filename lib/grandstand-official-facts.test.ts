@@ -160,6 +160,10 @@ describe("official price wording", () => {
   it("names the ticket and the race year", () => {
     expect(officialPriceContext(price)).toBe("Friday · 2027")
     expect(officialPriceContext({ ...price, year: null })).toBe("Friday")
+    // A price for an earlier race carries its note in place of the year.
+    expect(
+      officialPriceContext({ ...price, year: 2026, editionNote: "2026 price" })
+    ).toBe("Friday · 2026 price")
   })
 
   it("finds the lowest listed price in one currency", () => {

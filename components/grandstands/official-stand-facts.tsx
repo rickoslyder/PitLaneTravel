@@ -93,7 +93,6 @@ function PriceValue({ price }: { price: OfficialPrice }) {
       <span data-official-price="">{formatOfficialPrice(price)}</span>
       <span className="text-muted-foreground text-small block font-normal">
         {officialPriceContext(price)}
-        {price.editionNote ? ` · ${price.editionNote}` : null}
       </span>
     </>
   )

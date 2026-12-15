@@ -150,12 +150,7 @@ export function GrandstandAtAGlance({
             {lowest ? (
               <>
                 {formatOfficialPrice(lowest.price)}
-                <Sub>
-                  {officialPriceContext(lowest.price)}
-                  {lowest.price.editionNote
-                    ? ` · ${lowest.price.editionNote}`
-                    : ""}
-                </Sub>
+                <Sub>{officialPriceContext(lowest.price)}</Sub>
               </>
             ) : (
               <>
