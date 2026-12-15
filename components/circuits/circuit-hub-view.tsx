@@ -17,6 +17,7 @@ import {
   circuitHubSectionHeadingId,
   type CircuitHub,
   type CircuitHubPhoto,
+  type CircuitHubLink,
   type CircuitHubRace,
   type CircuitHubSectionId,
   type CircuitHubSubsectionId,
@@ -205,6 +206,7 @@ function raceDetail(race: CircuitHubRace): string {
     race.seriesName,
     race.dates,
     race.sprint ? "Sprint weekend" : null,
+    race.detail ?? null,
     race.state === "live" ? "On now" : null,
     race.state === "finished" ? "Finished" : null,
     race.state === "cancelled" ? "Cancelled" : null
@@ -243,12 +245,21 @@ function RaceList({
               />
             ) : null}
             <p className="break-words font-semibold">
-              <Link
-                href={race.href}
-                className="after:absolute after:inset-0 hover:underline"
-              >
-                {race.title}
-              </Link>
+              {race.external ? (
+                <ExternalLink
+                  href={race.href}
+                  className="after:absolute after:inset-0 hover:underline"
+                >
+                  {race.title}
+                </ExternalLink>
+              ) : (
+                <Link
+                  href={race.href}
+                  className="after:absolute after:inset-0 hover:underline"
+                >
+                  {race.title}
+                </Link>
+              )}
             </p>
             <p className="text-muted-foreground text-sm">{raceDetail(race)}</p>
           </div>
@@ -356,66 +367,140 @@ function HeroHeading({
           {hub.place}
         </p>
       ) : null}
-      {hub.series.length > 0 ? (
+      {hub.series.length + hub.hero.otherSeries.length > 0 ? (
         <p className={onPhoto ? "text-white/90" : "ch-hero-muted"}>
-          Series: {listPhrase(hub.series)}
+          Series: {listPhrase([...hub.series, ...hub.hero.otherSeries])}
         </p>
       ) : null}
     </header>
   )
 }
 
+/**
+ * The signpost for the next race: a boxed "Next race" label, the dates in
+ * the largest type, then the race name and series on a smaller line. With no
+ * dated race it says so and points to the official calendar.
+ */
+function HeroSignpost({
+  race,
+  calendars
+}: {
+  race: CircuitHubRace | undefined
+  calendars: readonly CircuitHubLink[]
+}) {
+  const detail = race
+    ? [race.seriesName, race.sprint ? "Sprint weekend" : null]
+        .filter(Boolean)
+        .join(" · ")
+    : ""
+  return (
+    <div
+      className="ch-signpost"
+      data-state={race ? race.state : "undated"}
+      data-next-race=""
+    >
+      <p className="ch-signpost-label">
+        <CalendarDays aria-hidden="true" />
+        {race?.state === "live" ? "On now" : "Next race"}
+      </p>
+      {race ? (
+        <>
+          <p className="ch-signpost-date">{race.dates}</p>
+          <p className="ch-signpost-race">
+            {race.external ? (
+              <ExternalLink href={race.href} className="ch-signpost-link">
+                {race.title}
+              </ExternalLink>
+            ) : (
+              <Link href={race.href} className="ch-signpost-link">
+                {race.title}
+              </Link>
+            )}
+            {detail ? (
+              <span className="ch-signpost-series">{detail}</span>
+            ) : null}
+          </p>
+        </>
+      ) : (
+        <>
+          <p className="ch-signpost-date" data-undated="">
+            Dates not announced yet
+          </p>
+          {calendars.length > 0 ? (
+            <ul className="ch-signpost-calendars">
+              {calendars.map(link => (
+                <li key={link.href}>
+                  <ExternalLink href={link.href} className="ch-signpost-link">
+                    {link.label}
+                    <ExternalLinkIcon aria-hidden="true" className="size-3.5" />
+                  </ExternalLink>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </>
+      )}
+    </div>
+  )
+}
+
 /** The next race, the primary action to its page, and the hero links. */
 function HeroNext({ hub }: { hub: CircuitHub }) {
-  const { nextRaces, guideHref, websiteUrl } = hub.hero
-  if (nextRaces.length === 0 && !guideHref && !websiteUrl) return null
+  const { nextRaces, calendars, guideHref, websiteUrl } = hub.hero
   const next = nextRaces[0]
   return (
     <div className="ch-hero-next">
-      {next ? (
-        <div className="space-y-3">
-          <p className="ch-kicker">
-            {next.state === "live" ? "On now" : "Next race"}
-          </p>
-          <div className="ch-hero-race">
-            <Link href={next.href} className="ch-hero-race-name">
-              {next.title}
-            </Link>
-            <p className="ch-hero-race-when">
-              <CalendarDays aria-hidden="true" />
-              <span className="min-w-0">{raceDetail(next)}</span>
-            </p>
-          </div>
-          {nextRaces.length > 1 ? (
-            <ul className="ch-hero-rule space-y-1 pt-2">
-              {nextRaces.slice(1).map(race => (
-                <li key={race.id}>
+      <div className="space-y-3">
+        <HeroSignpost race={next} calendars={calendars} />
+        {nextRaces.length > 1 ? (
+          <ul className="ch-hero-rule space-y-1 pt-2">
+            {nextRaces.slice(1).map(race => (
+              <li key={race.id}>
+                {race.external ? (
+                  <ExternalLink
+                    href={race.href}
+                    className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+                  >
+                    {race.title}
+                  </ExternalLink>
+                ) : (
                   <Link
                     href={race.href}
                     className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
                   >
                     {race.title}
                   </Link>
-                  <p className="ch-hero-muted text-sm">{raceDetail(race)}</p>
-                </li>
-              ))}
-            </ul>
-          ) : null}
-          <Link
-            href={next.href}
-            className="ch-cta"
-            aria-label={`Plan your trip to the ${next.title}`}
-            data-circuit-hero-cta=""
-          >
-            Plan this race weekend
-            <ArrowRight aria-hidden="true" className="size-4" />
-          </Link>
-        </div>
-      ) : null}
+                )}
+                <p className="ch-hero-muted text-sm">{raceDetail(race)}</p>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {next ? (
+          next.external ? (
+            <ExternalLink
+              href={next.href}
+              className="ch-cta"
+              aria-label={`Event details and tickets for the ${next.title}`}
+            >
+              Event details and tickets
+              <ExternalLinkIcon aria-hidden="true" className="size-4" />
+            </ExternalLink>
+          ) : (
+            <Link
+              href={next.href}
+              className="ch-cta"
+              aria-label={`Plan your trip to the ${next.title}`}
+              data-circuit-hero-cta=""
+            >
+              Plan this race weekend
+              <ArrowRight aria-hidden="true" className="size-4" />
+            </Link>
+          )
+        ) : null}
+      </div>
       {guideHref || websiteUrl ? (
-        <p
-          className={cn("flex flex-wrap gap-x-6", next && "ch-hero-rule pt-2")}
-        >
+        <p className="ch-hero-rule flex flex-wrap gap-x-6 pt-2">
           {guideHref ? (
             <Link
               href={guideHref}
@@ -1056,13 +1141,14 @@ function Sources({ hub }: { hub: CircuitHub }) {
           <ul className="ch-cards grid gap-3 pt-2 lg:grid-cols-2">
             {hub.sources.map(source => (
               <li key={source.url} className="min-w-0 [overflow-wrap:anywhere]">
-                <p>
+                <ExternalLink href={source.url} className={LINK}>
                   {source.label}
-                  {source.checkedOn ? ` (checked ${source.checkedOn})` : null}
-                </p>
-                <ExternalLink href={source.url} className={`${LINK} text-sm`}>
-                  {source.url}
                 </ExternalLink>
+                {source.checkedOn ? (
+                  <p className="text-muted-foreground text-sm">
+                    Checked {source.checkedOn}
+                  </p>
+                ) : null}
               </li>
             ))}
           </ul>

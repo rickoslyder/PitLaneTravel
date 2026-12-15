@@ -251,7 +251,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
   },
   {
     src: "/images/race-cards/goiania-motogp.webp",
-    alt: "MotoGP bikes on the circuit in Goiânia",
+    alt: "The grandstand and a corner of the Goiânia circuit, seen from a covered stand, with a few motorcycles on the track in the distance",
     author: "Boaventuravinicius",
     licence: "CC BY 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by/4.0",

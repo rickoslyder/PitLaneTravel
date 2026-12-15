@@ -2,7 +2,13 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { BookOpen, CalendarDays, MapPin, Search } from "lucide-react"
+import {
+  BookOpen,
+  CalendarDays,
+  ExternalLink,
+  MapPin,
+  Search
+} from "lucide-react"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { SeriesBadge } from "@/components/series/series-badge"
 import { SERIES_BY_SLUG } from "@/config/series"
@@ -97,7 +103,7 @@ function CircuitCard({
               <span className="text-sm">{card?.country ?? circuit.place}</span>
             </div>
           )}
-          {circuit.series.length > 0 ? (
+          {circuit.series.length + (card?.otherSeries.length ?? 0) > 0 ? (
             <ul className="ci-badges" aria-label="Series racing here">
               {circuit.series.map(item => (
                 <li key={item.slug} className="flex">
@@ -106,6 +112,11 @@ function CircuitCard({
                     accentColor={SERIES_BY_SLUG[item.slug]?.accentColor}
                     className="shadow-sm"
                   />
+                </li>
+              ))}
+              {card?.otherSeries.map(name => (
+                <li key={name} className="flex">
+                  <SeriesBadge label={name} className="shadow-sm" />
                 </li>
               ))}
             </ul>
@@ -136,20 +147,59 @@ function CircuitCard({
               circuit.name
             )}
           </h2>
-          {next ? (
-            <p className="ci-next">
+          <div
+            className="ci-next"
+            data-next-race=""
+            data-state={next ? (next.live ? "live" : "upcoming") : "undated"}
+          >
+            <p className="ci-next-label">
               <CalendarDays aria-hidden="true" />
-              <span className="min-w-0">
-                <span className="ci-next-when">
-                  <span className="text-muted-foreground">
-                    {next.live ? "On now: " : "Next race: "}
-                  </span>
-                  <span className="ci-next-dates">{next.dates}</span>
-                </span>
-                <Link href={next.href}>{next.title}</Link>
-              </span>
+              {next?.live ? "On now" : "Next race"}
             </p>
-          ) : null}
+            {next ? (
+              <>
+                <p className="ci-next-dates">{next.dates}</p>
+                <p className="ci-next-race">
+                  {next.external ? (
+                    <a
+                      href={next.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {next.title}
+                    </a>
+                  ) : (
+                    <Link href={next.href}>{next.title}</Link>
+                  )}
+                  {next.seriesName ? (
+                    <span className="ci-next-series">{next.seriesName}</span>
+                  ) : null}
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="ci-next-dates" data-undated="">
+                  Dates not announced yet
+                </p>
+                {card?.calendars.length ? (
+                  <ul className="ci-next-calendars">
+                    {card.calendars.map(link => (
+                      <li key={link.href}>
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {link.label}
+                          <ExternalLink aria-hidden="true" />
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
+              </>
+            )}
+          </div>
           {circuit.grandstands ? (
             <p className="ci-guide">
               <BookOpen aria-hidden="true" />

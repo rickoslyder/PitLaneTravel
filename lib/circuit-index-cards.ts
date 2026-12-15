@@ -34,9 +34,15 @@ export interface CircuitIndexCard {
     href: string
     seriesName: string | null
     live: boolean
+    /** The link leaves the site: the race has no page of its own. */
+    external: boolean
   } | null
   /** Start of the next race weekend, for date order. */
   nextRaceStart: string | null
+  /** Series that race here without a race page on the site, such as NASCAR. */
+  otherSeries: string[]
+  /** The official calendars to point to while no race here has dates. */
+  calendars: { label: string; href: string }[]
 }
 
 function cardPhoto(image: CircuitHubHeroImage | null): CircuitCardPhoto | null {
@@ -94,14 +100,8 @@ export function circuitIndexCards(
   for (const circuit of hubs) {
     const slug = slugify(circuit.name)
     const circuitRaces = byCircuit.get(circuit.id) ?? []
-    const { image, nextRace } = circuitHubCardSummary(
-      circuit,
-      circuitRaces,
-      now
-    )
-    const next = nextRace
-      ? circuitRaces.find(race => race.id === nextRace.id)
-      : undefined
+    const { image, nextRace, nextRaceStart, otherSeries, calendars } =
+      circuitHubCardSummary(circuit, circuitRaces, now)
     const photo = cardPhoto(image)
     cards[slug] = {
       country: circuit.country,
@@ -115,10 +115,13 @@ export function circuitIndexCards(
             dates: nextRace.dates,
             href: nextRace.href,
             seriesName: nextRace.seriesName,
-            live: nextRace.state === "live"
+            live: nextRace.state === "live",
+            external: nextRace.external === true
           }
         : null,
-      nextRaceStart: next ? (next.weekend_start ?? next.date) : null
+      nextRaceStart,
+      otherSeries,
+      calendars: calendars.map(({ label, href }) => ({ label, href }))
     }
   }
   return cards

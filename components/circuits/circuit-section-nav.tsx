@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type FocusEvent } from "react"
 import { ChevronLeft, ChevronRight } from "lucide-react"
 import "@/styles/circuit-hub.css"
 
@@ -12,6 +12,14 @@ export type CircuitSectionNavItem = {
 
 /** How far below the top of the window a section counts as the current one. */
 const ACTIVE_OFFSET_PX = 150
+
+/**
+ * Brings a link reached by keyboard fully into view, clear of the fade at
+ * each edge. A browser leaves a link that is partly visible where it is.
+ */
+function revealLink(event: FocusEvent<HTMLAnchorElement>) {
+  event.currentTarget.scrollIntoView({ inline: "nearest", block: "nearest" })
+}
 
 /**
  * The sticky section bar on a circuit page. Plain links to the headings, so
@@ -122,6 +130,7 @@ export function CircuitSectionNav({
             <a
               href={`#${item.target}`}
               aria-current={item.target === active ? "location" : undefined}
+              onFocus={revealLink}
             >
               {item.label}
             </a>

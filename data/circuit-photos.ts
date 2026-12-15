@@ -2124,29 +2124,34 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     circuitSlug: "tt-circuit-assen",
     slot: "photo-hero",
     sizes: [
-      { width: 1600, height: 900, file: "assen-motogp-leaders-2019.webp" },
+      {
+        width: 1600,
+        height: 900,
+        file: "assen-geert-timmer-tribune-2025.webp"
+      },
       {
         width: 1800,
         height: 1012,
-        file: "assen-motogp-leaders-2019-hero-1800.webp"
+        file: "assen-geert-timmer-tribune-2025-hero-1800.webp"
       }
     ],
     mobile: {
       width: 960,
       height: 1200,
-      file: "assen-motogp-leaders-2019-mobile.webp"
+      file: "assen-geert-timmer-tribune-2025-mobile.webp"
     },
-    author: "Box Repsol",
+    author: "TeamEG00",
     sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez_leads_the_group_2019_Assen.jpeg",
-    credit: "Photo: Box Repsol, CC BY 2.0 (cropped), via Wikimedia Commons",
+      "https://commons.wikimedia.org/wiki/File:Spectators_at_the_Geert_Timmer_Tribune_during_the_2025_Dutch_TT.jpg",
+    credit: "Photo: TeamEG00, Public domain (cropped), via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez_leads_the_group_2019_Assen.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="license noopener noreferrer">CC BY 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez_leads_the_group_2019_Assen.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
-    alt: "MotoGP riders lean through a corner at TT Circuit Assen in front of the packed main grandstand and its glass hospitality deck.",
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Spectators_at_the_Geert_Timmer_Tribune_during_the_2025_Dutch_TT.jpg" target="_blank" rel="noopener noreferrer">TeamEG00</a>, <a href="https://commons.wikimedia.org/wiki/File:Spectators_at_the_Geert_Timmer_Tribune_during_the_2025_Dutch_TT.jpg" target="_blank" rel="noopener noreferrer">Public domain</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Spectators_at_the_Geert_Timmer_Tribune_during_the_2025_Dutch_TT.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "Public domain",
+    licenceUrl:
+      "https://commons.wikimedia.org/wiki/File:Spectators_at_the_Geert_Timmer_Tribune_during_the_2025_Dutch_TT.jpg",
+    alt: "Fans fill the Geert Timmer Tribune, the grandstand at TT Circuit Assen, under its floodlights and advertising hoardings.",
     caption:
-      "MotoGP riders pass the main grandstand at TT Circuit Assen (2019)."
+      "The Geert Timmer Tribune at TT Circuit Assen during the 2025 Dutch TT."
   },
   {
     circuitSlug: "tt-circuit-assen",
