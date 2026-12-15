@@ -243,6 +243,25 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
   },
   {
+    circuitSlug: "autodromo-internazionale-del-mugello",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Anna.Massini",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Mugello_Circuit_-_ingresso.jpg",
+    credit:
+      "Photo: Anna.Massini, CC BY-SA 4.0, via Wikimedia Commons. Cropped from the original.",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Mugello_Circuit_-_ingresso.jpg" target="_blank" rel="noopener noreferrer">Anna.Massini</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Mugello_Circuit_-_ingresso.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Cropped from the original.',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    alt: "The wooden entrance arch of Mugello Circuit, with Italian tricolor paint on the road leading to the gate."
+  },
+  {
     circuitSlug: "autodromo-jose-carlos-pace",
     slot: "photo-getting-there",
     sizes: [
@@ -356,6 +375,44 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Race_Club_Italian_Grand_Prix_2026.jpg" target="_blank" rel="noopener noreferrer">Gzzz</a>, via <a href="https://commons.wikimedia.org/wiki/File:Race_Club_Italian_Grand_Prix_2026.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "autodromo-oscar-y-juan-galvez",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "TimBalTero",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Arco_del_autrodomo_de_buenos_aires_%22Oscar_y_Juan_G%C3%A1lvez%22.jpg",
+    credit:
+      "Photo: TimBalTero, CC BY-SA 4.0, via Wikimedia Commons. Cropped from the original.",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Arco_del_autrodomo_de_buenos_aires_%22Oscar_y_Juan_G%C3%A1lvez%22.jpg" target="_blank" rel="noopener noreferrer">TimBalTero</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Arco_del_autrodomo_de_buenos_aires_%22Oscar_y_Juan_G%C3%A1lvez%22.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Cropped from the original.',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    alt: "The white entrance arch of the Autódromo Oscar y Juan Gálvez in Buenos Aires, with a tall spire beside it."
+  },
+  {
+    circuitSlug: "automotodrom-brno",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Lutz H",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Automotodrom_Brno_Omega.JPG",
+    credit:
+      "Photo: Lutz H, CC BY 2.0 DE, via Wikimedia Commons. Cropped from the original.",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Automotodrom_Brno_Omega.JPG" target="_blank" rel="noopener noreferrer">Lutz H</a>, <a href="https://creativecommons.org/licenses/by/2.0/de/deed.en" target="_blank" rel="noopener noreferrer">CC BY 2.0 DE</a>, via <a href="https://commons.wikimedia.org/wiki/File:Automotodrom_Brno_Omega.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Cropped from the original.',
+    licence: "CC BY 2.0 DE",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0/de/deed.en",
+    alt: "Spectators on a grass bank look over the Omega bends at Automotodrom Brno, with forest behind the track."
   },
   {
     circuitSlug: "bahrain-international-circuit",
@@ -472,6 +529,25 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_4.jpg" target="_blank" rel="noopener noreferrer">President.az</a>, via <a href="https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_4.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
     licence: "CC BY 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    circuitSlug: "bugatti-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "duky.duke",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Bugatti_Circuit1.jpg",
+    credit:
+      "Photo: duky.duke, CC BY-SA 2.0, via Wikimedia Commons. Cropped from the original.",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bugatti_Circuit1.jpg" target="_blank" rel="noopener noreferrer">duky.duke</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Bugatti_Circuit1.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Cropped from the original.',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    alt: "Aerial view of the Bugatti Circuit at Le Mans, with the track curving past gravel traps and the paddock."
   },
   {
     circuitSlug: "chang-international-circuit",
@@ -721,8 +797,7 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     author: "Japplemedia",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg",
-    credit:
-      "Photo: Japplemedia, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+    credit: "Photo: Japplemedia, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg" target="_blank" rel="noopener noreferrer">Japplemedia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY-SA 4.0",
@@ -918,6 +993,25 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     creditPage: true
   },
   {
+    circuitSlug: "circuit-ricardo-tormo",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Elmundodelmotor",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Afici%C3%B3n_en_la_segunda_curva_en_ricardo_tormo.jpg",
+    credit:
+      "Photo: Elmundodelmotor, CC BY 4.0, via Wikimedia Commons. Cropped from the original.",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Afici%C3%B3n_en_la_segunda_curva_en_ricardo_tormo.jpg" target="_blank" rel="noopener noreferrer">Elmundodelmotor</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Afici%C3%B3n_en_la_segunda_curva_en_ricardo_tormo.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Cropped from the original.',
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0",
+    alt: "Fans fill a grandstand above the second corner at Circuit Ricardo Tormo, with more stands curving around the track behind."
+  },
+  {
     circuitSlug: "circuit-zandvoort",
     slot: "photo-getting-there",
     sizes: [
@@ -965,6 +1059,25 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Zandvoort_motor_racing_circuit.jpg" target="_blank" rel="noopener noreferrer">Steve Knight</a>, via <a href="https://commons.wikimedia.org/wiki/File:Zandvoort_motor_racing_circuit.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
     licence: "CC BY 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "circuito-de-jerez-angel-nieto",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "El Pantera",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Circuito_Jerez_-_20170528_140446.jpg",
+    credit:
+      "Photo: El Pantera, CC BY-SA 4.0, via Wikimedia Commons. Cropped from the original.",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Circuito_Jerez_-_20170528_140446.jpg" target="_blank" rel="noopener noreferrer">El Pantera</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Circuito_Jerez_-_20170528_140446.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Cropped from the original.',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    alt: "The main straight, a grandstand and the control tower at Circuito de Jerez under a cloudy sky."
   },
   {
     circuitSlug: "hungaroring",
@@ -1244,17 +1357,17 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 1200, height: 675 },
       { width: 1800, height: 1012 }
     ],
-    author: "Box Repsol",
+    author: "Trinidade",
     sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:2012_Qatar_Grand_Prix_start.jpg",
-    credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
+      "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG",
+    credit:
+      "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons. Cropped from the original.",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:2012_Qatar_Grand_Prix_start.jpg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:2012_Qatar_Grand_Prix_start.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
-    alt: "A pack of MotoGP bikes accelerates away from the start line under floodlights at night, with spectators along the pit wall and a grandstand behind.",
-    caption:
-      "The MotoGP start at Losail International Circuit, now Lusail, in 2012."
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG" target="_blank" rel="noopener noreferrer">Trinidade</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Cropped from the original.',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    alt: "The Losail International Circuit title board over the track at night, with floodlights and hospitality tents behind.",
+    caption: "The title board at Losail International Circuit, now Lusail."
   },
   {
     circuitSlug: "lusail-international-circuit",
@@ -1509,6 +1622,44 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       "https://commons.wikimedia.org/wiki/File:200127-H-PX819-0092.jpg"
   },
   {
+    circuitSlug: "misano-world-circuit-marco-simoncelli",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Enrico Siboni",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Misano_World_Circuit_Panoramica_(Misano_Adriatico).jpg",
+    credit:
+      "Photo: Enrico Siboni, CC BY-SA 3.0, via Wikimedia Commons. Cropped from the original.",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Misano_World_Circuit_Panoramica_(Misano_Adriatico).jpg" target="_blank" rel="noopener noreferrer">Enrico Siboni</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Misano_World_Circuit_Panoramica_(Misano_Adriatico).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Cropped from the original.',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    alt: "A wide view across Misano World Circuit, with the track, floodlight masts and hills in the distance."
+  },
+  {
+    circuitSlug: "motorland-aragon",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Willtron",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Motorland_Arag%C3%B3n,_recta_principal.jpg",
+    credit:
+      "Photo: Willtron, CC BY-SA 3.0, via Wikimedia Commons. Cropped from the original.",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Motorland_Arag%C3%B3n,_recta_principal.jpg" target="_blank" rel="noopener noreferrer">Willtron</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Motorland_Arag%C3%B3n,_recta_principal.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Cropped from the original.',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    alt: "The main straight at MotorLand Aragón seen from the pit wall, with the start gantry and grandstands ahead."
+  },
+  {
     circuitSlug: "pertamina-mandalika-international-circuit",
     slot: "photo-hero",
     sizes: [
@@ -1621,6 +1772,25 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Ua-elms-rbr-2018-119.jpg" target="_blank" rel="noopener noreferrer">United Autosports</a>, via <a href="https://commons.wikimedia.org/wiki/File:Ua-elms-rbr-2018-119.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
     licence: "CC BY-SA 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    circuitSlug: "sachsenring",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Carsten Steger",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Sachsenring_(view_from_the_southwest).jpg",
+    credit:
+      "Photo: Carsten Steger, CC BY-SA 4.0, via Wikimedia Commons. Cropped from the original.",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Aerial_image_of_Sachsenring_(view_from_the_southwest).jpg" target="_blank" rel="noopener noreferrer">Carsten Steger</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Aerial_image_of_Sachsenring_(view_from_the_southwest).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Cropped from the original.',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    alt: "Aerial view of the Sachsenring from the southwest, with the track looping around the paddock and the town of Hohenstein-Ernstthal beyond."
   },
   {
     circuitSlug: "shanghai-international-circuit",
@@ -1849,6 +2019,44 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/3.0"
   },
   {
+    circuitSlug: "tempelhof-airport-street-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Martin Kraft",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Tempelhof_Radarturm.jpg",
+    credit:
+      "Photo: Martin Kraft, CC BY-SA 3.0, via Wikimedia Commons. Cropped from the original.",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Tempelhof_Radarturm.jpg" target="_blank" rel="noopener noreferrer">Martin Kraft</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Tempelhof_Radarturm.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Cropped from the original.',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    alt: "The radar tower and terminal building of the former Tempelhof Airport in Berlin, seen across the open airfield."
+  },
+  {
+    circuitSlug: "tokyo-street-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Morio",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Tokyo_Big_Sight_2024_Tokyo_e-Prix_noon_1.jpg",
+    credit:
+      "Photo: Morio, CC BY-SA 4.0, via Wikimedia Commons. Cropped from the original.",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Tokyo_Big_Sight_2024_Tokyo_e-Prix_noon_1.jpg" target="_blank" rel="noopener noreferrer">Morio</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Tokyo_Big_Sight_2024_Tokyo_e-Prix_noon_1.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>. Cropped from the original.',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    alt: "The inverted-pyramid conference tower of Tokyo Big Sight, with visitors below during the 2024 Tokyo E-Prix."
+  },
+  {
     circuitSlug: "yas-marina-circuit",
     slot: "photo-getting-there",
     sizes: [
@@ -1902,7 +2110,11 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     slot: "photo-hero",
     sizes: [
       { width: 1600, height: 900, file: "assen-motogp-leaders-2019.webp" },
-      { width: 1800, height: 1012, file: "assen-motogp-leaders-2019-hero-1800.webp" }
+      {
+        width: 1800,
+        height: 1012,
+        file: "assen-motogp-leaders-2019-hero-1800.webp"
+      }
     ],
     mobile: {
       width: 960,
@@ -1926,7 +2138,11 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     slot: "photo-overview",
     sizes: [
       { width: 1600, height: 900, file: "assen-main-grandstand-2006.webp" },
-      { width: 1800, height: 1012, file: "assen-main-grandstand-2006-hero-1800.webp" }
+      {
+        width: 1800,
+        height: 1012,
+        file: "assen-main-grandstand-2006-hero-1800.webp"
+      }
     ],
     author: "Algont",
     sourcePageUrl:
@@ -1945,7 +2161,11 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     circuitSlug: "tt-circuit-assen",
     slot: "photo-overview-mobile",
     sizes: [
-      { width: 960, height: 1200, file: "assen-main-grandstand-2006-mobile.webp" }
+      {
+        width: 960,
+        height: 1200,
+        file: "assen-main-grandstand-2006-mobile.webp"
+      }
     ],
     author: "Algont",
     sourcePageUrl:

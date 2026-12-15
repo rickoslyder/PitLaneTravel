@@ -458,6 +458,36 @@ describe("circuit hub stored photograph", () => {
     expect(html).toContain("A Formula 1 car on track at Istanbul Park")
   })
 
+  it("skips a race card that shows racing rather than the venue", () => {
+    const { hub, html } = render(
+      input({
+        circuit: unphotographed("/images/race-cards/sachsenring-motogp.webp"),
+        races: unphotographedRaces
+      })
+    )
+    expect(hub.hero.image).toBeNull()
+    expect(html).not.toContain("sachsenring-motogp")
+  })
+
+  it("gives every circuit with a racing race card a venue photograph", () => {
+    for (const slug of [
+      "autodromo-internazionale-del-mugello",
+      "autodromo-oscar-y-juan-galvez",
+      "automotodrom-brno",
+      "bugatti-circuit",
+      "circuit-ricardo-tormo",
+      "circuito-de-jerez-angel-nieto",
+      "misano-world-circuit-marco-simoncelli",
+      "motorland-aragon",
+      "sachsenring",
+      "tempelhof-airport-street-circuit",
+      "tokyo-street-circuit"
+    ]) {
+      expect(findCircuitPhoto(slug, "photo-hero")?.alt).toBeTruthy()
+    }
+    expect(RACE_CARD_PHOTOS.filter(entry => entry.raceAction)).toHaveLength(11)
+  })
+
   it("gives structured data the absolute URL of a stored site path", () => {
     const { html } = render(
       input({
@@ -1565,14 +1595,15 @@ describe("free-source photographs for Chang, Lusail and Madring", () => {
   it("replaces the Lusail hero, overview and getting-there but keeps the stand", () => {
     const hero = findCircuitPhoto(lusail, "photo-hero")
     expect(hero).toMatchObject({
-      author: "Box Repsol",
-      licence: "CC BY 2.0",
+      author: "Trinidade",
+      licence: "CC BY-SA 3.0",
       sourcePageUrl:
-        "https://commons.wikimedia.org/wiki/File:2012_Qatar_Grand_Prix_start.jpg",
-      credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons"
+        "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG",
+      credit:
+        "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons. Cropped from the original."
     })
     expect(hero?.caption).toBe(
-      "The MotoGP start at Losail International Circuit, now Lusail, in 2012."
+      "The title board at Losail International Circuit, now Lusail."
     )
 
     const overview = findCircuitPhoto(lusail, "photo-overview")
@@ -1721,7 +1752,7 @@ describe("free-source photographs for Chang, Lusail and Madring", () => {
     ).toMatchObject({ author: "Thanapas.som" })
 
     for (const commonsUrl of [
-      "https://commons.wikimedia.org/wiki/File:2012_Qatar_Grand_Prix_start.jpg",
+      "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG",
       "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
       "https://commons.wikimedia.org/wiki/File:Doha_Metro_Red_Line.jpg",
       "https://commons.wikimedia.org/wiki/File:IFEMA_(Madrid)_Espa%C3%B1a._(55009249127).jpg"

@@ -31,6 +31,8 @@ export type RaceCardPhoto = {
   sourceName?: string
   /** Shows a series' car at no particular venue, so circuit pages skip it. */
   anyVenue?: boolean
+  /** Shows racing rather than the venue, so circuit pages skip it. */
+  raceAction?: boolean
   /**
    * The value stored for the venue in `circuits.image_url`: this site's own
    * copy of the photograph (the same path as `src`). Any Formula 1 card
@@ -77,6 +79,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
   },
   {
     src: "/images/race-cards/valencia-motogp.webp",
+    raceAction: true,
     alt: "MotoGP riders on track at Circuit Ricardo Tormo",
     author: "Box Repsol",
     licence: "CC BY 2.0",
@@ -263,6 +266,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
   },
   {
     src: "/images/race-cards/buenos-aires-motorcycle.webp",
+    raceAction: true,
     alt: "A grand prix motorcycle at the Buenos Aires circuit",
     author: "Box Repsol",
     licence: "CC BY 2.0",
@@ -293,6 +297,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
   },
   {
     src: "/images/race-cards/berlin-formula-e.webp",
+    raceAction: true,
     alt: "A Formula E car on the Berlin E-Prix circuit",
     author: "Steffen Prößdorf",
     licence: "CC BY-SA 4.0",
@@ -312,6 +317,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
   },
   {
     src: "/images/race-cards/jerez-motogp.webp",
+    raceAction: true,
     alt: "MotoGP riders racing at the Jerez circuit",
     author: "Box Repsol",
     licence: "CC BY 2.0",
@@ -327,6 +333,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
   },
   {
     src: "/images/race-cards/le-mans-motogp.webp",
+    raceAction: true,
     alt: "A MotoGP rider on track at the Le Mans circuit",
     author: "Matthieu Pelletier",
     licence: "CC BY 2.0",
@@ -362,6 +369,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
   },
   {
     src: "/images/race-cards/mugello-motogp.webp",
+    raceAction: true,
     alt: "MotoGP riders on track at the Mugello circuit",
     author: "joevanni_99",
     licence: "CC BY 2.0",
@@ -462,6 +470,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
   },
   {
     src: "/images/race-cards/sachsenring-motogp.webp",
+    raceAction: true,
     alt: "A MotoGP bike on track at the Sachsenring",
     author: "Neuwieser",
     licence: "CC BY-SA 2.0",
@@ -477,6 +486,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
   },
   {
     src: "/images/race-cards/brno-motogp.webp",
+    raceAction: true,
     alt: "MotoGP riders on track at the Brno circuit",
     author: "Box Repsol",
     licence: "CC BY 2.0",
@@ -492,6 +502,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
   },
   {
     src: "/images/race-cards/tokyo-formula-e.webp",
+    raceAction: true,
     alt: "A Formula E car on track at the Tokyo E-Prix",
     author: "Morio",
     licence: "CC BY-SA 4.0",
@@ -541,6 +552,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
   },
   {
     src: "/images/race-cards/misano-motogp.webp",
+    raceAction: true,
     alt: "MotoGP riders racing at the Misano circuit",
     author: "Box Repsol",
     licence: "CC BY 2.0",
@@ -556,6 +568,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
   },
   {
     src: "/images/race-cards/motorland-motogp.webp",
+    raceAction: true,
     alt: "MotoGP riders racing at MotorLand Aragón",
     author: "Box Repsol",
     licence: "CC BY 2.0",
