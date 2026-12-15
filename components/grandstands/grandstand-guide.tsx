@@ -61,12 +61,8 @@ export function GrandstandGuide({
       {glance}
       {tickets}
       {/* With no seating map and no track map, the slot stays empty. */}
-      {/* Map and fan notes sit side by side on wide screens. */}
       {hasMap || hasFanNotes ? (
-        <div
-          data-grandstand-media=""
-          className="grid min-w-0 gap-6 lg:grid-cols-2 lg:items-start"
-        >
+        <div data-grandstand-media="" className="min-w-0 space-y-6">
           {hasMap ? (
             <CircuitSeatingMap
               circuitName={circuitName}
