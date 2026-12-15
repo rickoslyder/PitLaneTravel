@@ -1256,13 +1256,21 @@ describe("image credit listing", () => {
         entry => photographFileKey(entry.commonsUrl) === key
       )
       expect(rows).toHaveLength(1)
-      expect(rows[0].usedOn.some(use => use.href === href)).toBe(true)
+      if (hero.hubPending) {
+        // The hub is not published yet: the credits page links its pages only.
+        expect(rows[0].usedOn.map(use => use.href)).not.toContain(href)
+        for (const page of hero.pages ?? []) {
+          expect(rows[0].usedOn).toContainEqual(page)
+        }
+      } else {
+        expect(rows[0].usedOn.some(use => use.href === href)).toBe(true)
+      }
       const listed = CIRCUIT_PHOTOS.filter(
         entry =>
           entry.circuitSlug === hero.circuitSlug && entry.creditPage === true
       )
       expect(hrefs.filter(item => item === href)).toHaveLength(
-        1 + listed.length
+        hero.hubPending ? 0 : 1 + listed.length
       )
       expect(slugify(circuitCreditName(hero.circuitSlug))).toBe(
         hero.circuitSlug

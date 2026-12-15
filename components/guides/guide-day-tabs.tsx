@@ -5,7 +5,16 @@ import type { GuideDay } from "@/lib/guide-presentation"
 import "@/styles/prose.css"
 import "@/styles/guide-article.css"
 
-function DayDetails({ day }: { day: GuideDay }) {
+/** The heading of the second column when a guide does not name its own. */
+export const DEFAULT_TICKET_LABEL = "Single-day adult ticket"
+
+function DayDetails({
+  day,
+  ticketLabel
+}: {
+  day: GuideDay
+  ticketLabel: string
+}) {
   return (
     <div className="guide-day-grid">
       <div>
@@ -20,7 +29,7 @@ function DayDetails({ day }: { day: GuideDay }) {
         </dl>
       </div>
       <div>
-        <p className="guide-day-label">Single-day adult ticket</p>
+        <p className="guide-day-label">{ticketLabel}</p>
         <dl className="guide-day-list">
           {day.prices.map(row => (
             <div key={row.label} className="guide-price-row">
@@ -42,12 +51,18 @@ function DayDetails({ day }: { day: GuideDay }) {
  */
 export function GuideDayTabs({
   title,
-  days
+  days,
+  ticketLabel = DEFAULT_TICKET_LABEL
 }: {
   title: string
   days: readonly GuideDay[]
+  /** The heading of the ticket column, for a week without published prices. */
+  ticketLabel?: string
 }) {
   const baseId = useId()
+  // Four tabs share the row. A longer week keeps each tab wide enough to read
+  // and scrolls the row sideways instead.
+  const long = days.length > 4
   const [enhanced, setEnhanced] = useState(false)
   const [activeId, setActiveId] = useState(days[0]?.id)
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({})
@@ -56,6 +71,7 @@ export function GuideDayTabs({
 
   function focusTab(id: string) {
     setActiveId(id)
+    // Focusing also scrolls the tab into view on a row that scrolls sideways.
     tabRefs.current[id]?.focus()
   }
 
@@ -85,9 +101,14 @@ export function GuideDayTabs({
           role="tablist"
           aria-label={title}
           className="guide-tabs-list"
-          style={{
-            gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))`
-          }}
+          data-long={long ? "" : undefined}
+          style={
+            long
+              ? undefined
+              : {
+                  gridTemplateColumns: `repeat(${days.length}, minmax(0, 1fr))`
+                }
+          }
         >
           {days.map((day, index) => {
             const selected = day.id === activeId
@@ -107,7 +128,7 @@ export function GuideDayTabs({
                 onKeyDown={event => onKeyDown(event, index)}
                 className="guide-tab"
               >
-                {day.label}
+                {day.tab ?? day.label}
               </button>
             )
           })}
@@ -129,7 +150,7 @@ export function GuideDayTabs({
               <h3 className="guide-day-name">{day.label}</h3>
               <p className="guide-day-summary">{day.summary}</p>
             </div>
-            <DayDetails day={day} />
+            <DayDetails day={day} ticketLabel={ticketLabel} />
           </div>
         ))}
       </div>

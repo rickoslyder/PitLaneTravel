@@ -12,6 +12,7 @@ import { motogpWecFormulaETicketSaleFaq } from "@/data/guides/2027-ticket-on-sal
 import { leMans2027FirstTimerFaq } from "@/data/guides/24-hours-of-le-mans-2027-first-timer-guide-faq"
 import { abuDhabiGrandPrixTravelGuideFaq } from "@/data/guides/abu-dhabi-grand-prix-travel-guide-faq"
 import { azerbaijanGp2027Faq } from "@/data/guides/azerbaijan-grand-prix-2027-faq"
+import { daytona5002027Faq } from "@/data/guides/daytona-500-2027-planner-faq"
 import { f1TicketSaleFaq } from "@/data/guides/f1-2027-ticket-on-sale-faq"
 import { f1TicketSales2027 } from "@/data/guides/f1-2027-ticket-sales"
 import { f1HospitalityVsGrandstand2027Faq } from "@/data/guides/f1-hospitality-vs-grandstand-2027-faq"
@@ -75,6 +76,7 @@ const STAY_INTRO =
 const NEW_GUIDE_SLUGS = new Set([
   "wec-2027-launch-week",
   "azerbaijan-grand-prix-2027-tickets-travel",
+  "daytona-500-2027-planner",
   "2027-ticket-on-sale-dates-motogp-wec-formula-e",
   "where-to-stay-f1-race-weekend",
   "f1-which-day-to-go",
@@ -99,6 +101,9 @@ function faqJsonLdForNewGuide(slug: string) {
   if (slug === "wec-2027-launch-week") return wecLaunchWeekFaq
   if (slug === "azerbaijan-grand-prix-2027-tickets-travel") {
     return azerbaijanGp2027Faq
+  }
+  if (slug === "daytona-500-2027-planner") {
+    return daytona5002027Faq
   }
   if (slug === "2027-ticket-on-sale-dates-motogp-wec-formula-e") {
     return motogpWecFormulaETicketSaleFaq

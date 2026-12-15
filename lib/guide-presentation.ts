@@ -11,6 +11,7 @@
  */
 
 import type { CircuitPhotoSlot } from "@/data/circuit-photos"
+import { daytona5002027Presentation } from "@/data/guides/daytona-500-2027-planner-presentation"
 import { f1RaceTripCost2027Presentation } from "@/data/guides/f1-race-trip-cost-2027-presentation"
 import { f1WhichDayToGoPresentation } from "@/data/guides/f1-which-day-to-go-presentation"
 
@@ -43,6 +44,8 @@ export type GuideCard = {
 export type GuideDay = {
   id: string
   label: string
+  /** Shorter text for the tab button when a guide shows a whole week. */
+  tab?: string
   summary: string
   sees: readonly GuideRow[]
   prices: readonly GuideRow[]
@@ -84,7 +87,13 @@ export type GuideBlock =
       columns?: 2 | 3
       cards: readonly GuideCard[]
     }
-  | { type: "days"; title: string; days: readonly GuideDay[] }
+  | {
+      type: "days"
+      title: string
+      /** The heading of the ticket column. Defaults to the single-day price. */
+      ticketLabel?: string
+      days: readonly GuideDay[]
+    }
   | {
       type: "bars"
       title: string
@@ -105,6 +114,7 @@ export type GuidePresentation = {
 }
 
 const PRESENTATIONS: Readonly<Record<string, GuidePresentation>> = {
+  "daytona-500-2027-planner": daytona5002027Presentation,
   "f1-which-day-to-go": f1WhichDayToGoPresentation,
   "f1-race-trip-cost-2027": f1RaceTripCost2027Presentation
 }

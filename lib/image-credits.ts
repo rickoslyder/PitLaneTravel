@@ -187,7 +187,8 @@ function listPhotographs(): ImageCreditPhoto[] {
         href: `/races/${race.slug}`,
         name: race.name
       })),
-      use
+      ...(photo.pages ?? []),
+      ...(photo.hubPending ? [] : [use])
     ]
     const existing = byFile.get(key)
     if (existing) {

@@ -185,10 +185,17 @@ describe("guide figures", () => {
       "b3-first-race-calendar"
     ])
 
+    expect(
+      figureIds(
+        "daytona-500-2027-planner",
+        guideSource("daytona-500-2027-planner")
+      )
+    ).toEqual(["hero-frontstretch"])
+
     const ids = guideFigureCopy().map(copy => copy.id)
     expect(ids).not.toContain("b1-price-ladder")
     expect(guideFigureAssetPaths().join("\n")).not.toContain("price-ladder")
-    expect(ids).toHaveLength(33)
+    expect(ids).toHaveLength(34)
   })
 
   it("names the clash table from the heading before the figure, not the later Sources heading", () => {
