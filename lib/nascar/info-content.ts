@@ -7,6 +7,7 @@
  * source gives.
  */
 
+import { formatIsoCalendarDay } from "@/lib/race-datetime"
 import { NASCAR_VENUE_TRAVEL } from "@/data/nascar/venue-travel"
 import type { CircuitTravelContent } from "@/lib/circuit-travel-content"
 import { NASCAR_TRACKS_SOURCE_URL, nascarGuideFor } from "@/lib/nascar/model"
@@ -73,7 +74,7 @@ export function nascarTravelContentFor(
       stayAreas: lodging.map(card => ({
         name: card.title,
         summary:
-          `${card.body} ${card.facts.join(". ")}${card.facts.length > 0 ? "." : ""} Read on ${card.source.checkedOn}${travelSourceNote(card.source)}.`
+          `${card.body} ${card.facts.join(". ")}${card.facts.length > 0 ? "." : ""} Read on ${formatIsoCalendarDay(card.source.checkedOn)}${travelSourceNote(card.source)}.`
             .replace(/\.\./g, ".")
             .replace(/ +/g, " ")
             .trim()
@@ -88,9 +89,13 @@ export function nascarTravelContentFor(
         cards: rest.map(card => ({
           id: `${card.kind}-${weekend.venue.slug}`,
           title: card.title,
-          intro: card.body,
-          items: card.facts.map(text => ({ text })),
-          body: `Read from the track's own page on ${card.source.checkedOn}${travelSourceNote(card.source)}.`
+          intro: [card.body, ...card.facts]
+            .map(text => text.trim().replace(/[.]+$/, ""))
+            .filter(Boolean)
+            .map(text => `${text}.`)
+            .join(" "),
+          items: [],
+          body: `Read from the track's own page on ${formatIsoCalendarDay(card.source.checkedOn)}${travelSourceNote(card.source)}.`
         }))
       }
     ],
