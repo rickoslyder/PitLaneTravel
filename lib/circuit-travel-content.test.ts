@@ -231,19 +231,26 @@ describe("circuit travel content loader", () => {
     expect(reus?.distanceSource).toBe("stored")
   })
 
-  it("does not keep dropped Le Mans, Detroit or Mugello copy in the content files", () => {
+  it("does not keep dropped Le Mans or Mugello copy, and dates the Detroit People Mover hours", () => {
     const leMans = JSON.stringify(
       getCircuitTravelContent("circuit-de-la-sarthe")
     )
     expect(leMans).not.toMatch(/€5/)
     expect(leMans).not.toMatch(/all-night tram/i)
     expect(leMans).not.toMatch(/Tercé/)
-    const detroit = JSON.stringify(
-      getCircuitTravelContent("streets-of-detroit")
+    // The People Mover's race-weekend hours may be published only as a dated
+    // fact from the 2026 race, never as an undated timetable.
+    const detroitAround = getCircuitTravelSection(
+      "streets-of-detroit",
+      "getting-around-on-race-weekend"
     )
-    expect(detroit).not.toMatch(
-      /\b\d{1,2}:\d{2}\b.*People Mover|People Mover.*\b\d{1,2}:\d{2}\b/
+    const peopleMover = detroitAround?.cards.find(
+      card => card.id === "detroit-people-mover-free"
     )
+    expect(peopleMover?.intro).toMatch(
+      /^The People Mover is free and accessible\. .*For the 2026 race, on May 29–31, 2026, it ran from 5:00 AM .*The 2027 race-weekend hours haven't been published yet\. Checked December 15, 2026\.$/
+    )
+    expect(JSON.stringify(detroitAround)).not.toMatch(/\b(?:is|are) pending\b/)
     const mugello = JSON.stringify(
       getCircuitTravelContent("autodromo-internazionale-del-mugello")
     )
