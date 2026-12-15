@@ -7,9 +7,11 @@ import { circuitsCrumb, homeCrumb } from "@/lib/breadcrumbs"
 import { getCircuitsAction } from "@/actions/db/circuits-actions"
 import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { siteCopy } from "@/config/site-copy"
-import { grandstandComparedPhrase } from "@/lib/grandstand-copy"
+import { GrandstandHubCard } from "@/components/grandstands/grandstand-hub-card"
 import { mergeSeedGrandstands } from "@/lib/grandstand-seed-fallback"
 import { getPackagesAvailability } from "@/lib/packages-availability"
+import { officialCircuitFacts } from "@/lib/grandstand-official-facts"
+import { circuitVenuePhoto } from "@/lib/grandstand-media"
 import { slugify } from "@/lib/series"
 
 export const revalidate = 3600
@@ -47,27 +49,58 @@ export default async function GrandstandsPage() {
       />
 
       {hasContent ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {circuits.map(circuit => (
-            <Link
-              key={circuit.id}
-              href={`/circuits/${slugify(circuit.name)}/grandstands`}
-              className="hover:border-primary hover:bg-muted/40 group rounded-lg border p-5 transition-colors"
-            >
-              <h2 className="group-hover:text-primary font-semibold">
-                {circuit.name}
-              </h2>
-              <p className="text-muted-foreground text-sm">
-                {circuit.location}, {circuit.country}
-              </p>
-              <p className="mt-3 text-sm">
-                <span className="font-medium">
-                  {circuit.grandstands.length}
-                </span>{" "}
-                {grandstandComparedPhrase(circuit.grandstands.length)}
-              </p>
-            </Link>
+        <dl
+          data-hub-summary=""
+          className="grid grid-cols-1 gap-3 sm:grid-cols-3"
+        >
+          {[
+            ["Circuits", String(circuits.length)],
+            [
+              "Stands compared",
+              String(
+                circuits.reduce(
+                  (total, circuit) => total + circuit.grandstands.length,
+                  0
+                )
+              )
+            ],
+            [
+              "With official seating facts",
+              String(
+                circuits.filter(circuit =>
+                  officialCircuitFacts(slugify(circuit.name))
+                ).length
+              )
+            ]
+          ].map(([label, value]) => (
+            <div key={label} className="bg-card rounded-lg border p-4">
+              <dt className="text-muted-foreground text-small font-medium">
+                {label}
+              </dt>
+              <dd className="text-foreground text-2xl font-semibold">
+                {value}
+              </dd>
+            </div>
           ))}
+        </dl>
+      ) : null}
+
+      {hasContent ? (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {circuits.map(circuit => {
+            const slug = slugify(circuit.name)
+            return (
+              <GrandstandHubCard
+                key={circuit.id}
+                href={`/circuits/${slug}/grandstands`}
+                name={circuit.name}
+                place={`${circuit.location}, ${circuit.country}`}
+                standCount={circuit.grandstands.length}
+                circuitSlug={slug}
+                photo={circuitVenuePhoto(slug, circuit.name, 768)}
+              />
+            )
+          })}
         </div>
       ) : (
         <div className="text-muted-foreground rounded-lg border border-dashed p-12 text-center">

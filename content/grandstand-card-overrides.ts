@@ -14,6 +14,10 @@ import {
 } from "@/data/abu-dhabi-stand-sources"
 import type { SelectGrandstand } from "@/db/schema/grandstands-schema"
 import type { RoofStatus, ScreenStatus } from "@/lib/grandstand-flags"
+import {
+  officialStandFacts,
+  type OfficialStandFacts
+} from "@/lib/grandstand-official-facts"
 
 export type GrandstandSource = { label: string; url: string }
 
@@ -34,6 +38,12 @@ export type PublicGrandstand = SelectGrandstand & {
   screen?: ScreenStatus
   note?: string
   sources?: readonly GrandstandSource[]
+  /**
+   * What the circuit's own seating and ticket pages say about this stand.
+   * Present for every stand at a circuit whose official pages were read, even
+   * when a given fact was not stated there.
+   */
+  official?: OfficialStandFacts
 }
 
 const SPA = "https://www.spagrandprix.com/en"
@@ -149,6 +159,25 @@ export function grandstandCardOverride(
   return GRANDSTAND_CARD_OVERRIDES[circuitSlug]?.[standSlug] ?? null
 }
 
+const OFFICIAL_ROOF: Record<
+  NonNullable<OfficialStandFacts["cover"]>["value"],
+  RoofStatus
+> = { covered: "yes", partly: "partly", uncovered: "no" }
+
+/**
+ * Roof and screen as the official pages state them. A fact those pages leave
+ * out reads "not confirmed" rather than the stored guess.
+ */
+function officialFlags(official: OfficialStandFacts): {
+  roof: RoofStatus
+  screen: ScreenStatus
+} {
+  return {
+    roof: official.cover ? OFFICIAL_ROOF[official.cover.value] : "unconfirmed",
+    screen: official.screen ? official.screen.value : "unconfirmed"
+  }
+}
+
 /** The rows as the public pages show them. */
 export function withGrandstandOverrides(
   circuitSlug: string,
@@ -156,16 +185,23 @@ export function withGrandstandOverrides(
 ): PublicGrandstand[] {
   return grandstands.map(stand => {
     const override = grandstandCardOverride(circuitSlug, stand.slug)
-    if (!override) return stand
-    const { sunExposure, pros, cons, ...flags } = override
+    const official = officialStandFacts(circuitSlug, stand.slug)
+    if (!override && !official) return stand
+
+    const empty: GrandstandCardOverride = { sources: [] }
+    const { sunExposure, pros, cons, ...flags } = override ?? empty
+    const derived = official ? officialFlags(official) : null
+    const roof = override?.roof ?? derived?.roof
+    const screen = override?.screen ?? derived?.screen
     return {
       ...stand,
-      ...flags,
+      ...(override ? flags : {}),
+      ...(roof ? { roof } : {}),
+      ...(screen ? { screen } : {}),
+      ...(official ? { official } : {}),
       // Anything still reading the yes/no columns never over-claims.
-      covered: override.roof ? override.roof === "yes" : stand.covered,
-      hasBigScreen: override.screen
-        ? override.screen === "yes"
-        : stand.hasBigScreen,
+      covered: roof ? roof === "yes" : stand.covered,
+      hasBigScreen: screen ? screen === "yes" : stand.hasBigScreen,
       sunExposure: sunExposure === undefined ? stand.sunExposure : sunExposure,
       pros: pros ?? stand.pros,
       cons: cons ?? stand.cons

@@ -3,6 +3,7 @@
 import { ChevronDown } from "lucide-react"
 import { useMemo, useState, type ReactNode } from "react"
 import { GrandstandCard } from "@/components/grandstands/grandstand-card"
+import type { GrandstandPhoto } from "@/lib/grandstand-media"
 import { grandstandDiagram } from "@/data/grandstand-diagrams"
 import { GrandstandLegend } from "@/components/grandstands/grandstand-legend"
 import { fanLinesForStand } from "@/content/grandstand-fan-notes"
@@ -132,11 +133,14 @@ export function GrandstandComparison({
   grandstands,
   filters: controlledFilters,
   onFiltersChange,
+  standPhotos,
   children
 }: {
   circuitName: string
   circuitSlug?: string
   grandstands: PublicGrandstand[]
+  /** Licensed photographs of single stands, by stand slug. */
+  standPhotos?: Record<string, GrandstandPhoto>
   filters?: GrandstandFilters
   onFiltersChange?: (filters: GrandstandFilters) => void
   /** Shown between the comparison and the stand sections. */
@@ -393,32 +397,35 @@ export function GrandstandComparison({
       </div>
       {children}
       {visible.length > 0 ? (
-        <div data-grandstand-sections="" className="max-w-reading space-y-6">
+        <div data-grandstand-sections="" className="space-y-6">
           <h2 className="text-h2 font-semibold">
             {GRANDSTAND_SECTIONS_HEADING}
           </h2>
-          {visible.map(grandstand => (
-            <GrandstandCardFrame key={grandstand.id} slug={grandstand.slug}>
-              <GrandstandCard
-                grandstand={grandstand}
-                fanLines={
-                  circuitSlug
-                    ? fanLinesForStand(circuitSlug, slugify(grandstand.name))
-                    : []
-                }
-                diagram={
-                  circuitSlug
-                    ? grandstandDiagram(circuitSlug, grandstand.slug)
-                    : null
-                }
-                seatView={
-                  circuitSlug
-                    ? seatViewForStand(circuitSlug, grandstand.slug)
-                    : null
-                }
-              />
-            </GrandstandCardFrame>
-          ))}
+          <div className="grid min-w-0 gap-6 lg:grid-cols-2 lg:items-start">
+            {visible.map(grandstand => (
+              <GrandstandCardFrame key={grandstand.id} slug={grandstand.slug}>
+                <GrandstandCard
+                  grandstand={grandstand}
+                  photo={standPhotos?.[grandstand.slug] ?? null}
+                  fanLines={
+                    circuitSlug
+                      ? fanLinesForStand(circuitSlug, slugify(grandstand.name))
+                      : []
+                  }
+                  diagram={
+                    circuitSlug
+                      ? grandstandDiagram(circuitSlug, grandstand.slug)
+                      : null
+                  }
+                  seatView={
+                    circuitSlug
+                      ? seatViewForStand(circuitSlug, grandstand.slug)
+                      : null
+                  }
+                />
+              </GrandstandCardFrame>
+            ))}
+          </div>
         </div>
       ) : null}
     </section>

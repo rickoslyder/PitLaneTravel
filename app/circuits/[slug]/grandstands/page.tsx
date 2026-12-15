@@ -14,7 +14,9 @@ import {
   changGrandstandAccessNote
 } from "@/content/chang-grandstands"
 import { mergeSeedGrandstands } from "@/lib/grandstand-seed-fallback"
+import { GrandstandAtAGlance } from "@/components/grandstands/grandstand-at-a-glance"
 import { GrandstandGuide } from "@/components/grandstands/grandstand-guide"
+import { GrandstandHero } from "@/components/grandstands/grandstand-hero"
 import {
   GrandstandRaceGuideLink,
   GrandstandTicketsCta
@@ -24,6 +26,7 @@ import { withGrandstandOverrides } from "@/content/grandstand-card-overrides"
 import { circuitFanNotes } from "@/content/grandstand-fan-notes"
 import { getCircuitSeatingMap } from "@/data/circuit-seating-maps"
 import { upcomingRaceLink } from "@/lib/circuit-race-links"
+import { circuitVenuePhoto, standPhotoFor } from "@/lib/grandstand-media"
 import { slugify } from "@/lib/series"
 import {
   FORMULA_E_LONDON_VENUE_NOTE,
@@ -98,6 +101,29 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
     isEvergreenFormulaELondonVenue(circuit.location)
   const fanNotes = circuitFanNotes(slug)
   const isChang = slug === "chang-international-circuit"
+  const heroPhoto = circuitVenuePhoto(slug, circuit.name)
+  const standPhotos = Object.fromEntries(
+    ranked.flatMap(stand => {
+      const photo = standPhotoFor(slug, stand.slug, stand.name, circuit.name)
+      return photo ? [[stand.slug, photo] as const] : []
+    })
+  )
+  const title = <>Best grandstands at {circuit.name}</>
+  const lede = (
+    <>
+      {circuit.location}, {circuit.country} · {ranked.length} stands compared
+    </>
+  )
+  const extras = (
+    <>
+      <GrandstandRaceGuideLink race={raceLink} />
+      {londonVenue && (
+        <p className="text-muted-foreground max-w-reading text-base">
+          {FORMULA_E_LONDON_VENUE_NOTE}
+        </p>
+      )}
+    </>
+  )
 
   return (
     <PageContainer className="pb-section min-w-0 space-y-6">
@@ -112,24 +138,19 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
         ]}
       />
 
-      <div className="border-b">
-        <PageIntro
-          title={<>Best grandstands at {circuit.name}</>}
-          lede={
-            <>
-              {circuit.location}, {circuit.country} · {ranked.length} stands
-              compared
-            </>
-          }
-        >
-          <GrandstandRaceGuideLink race={raceLink} />
-          {londonVenue && (
-            <p className="text-muted-foreground max-w-reading text-base">
-              {FORMULA_E_LONDON_VENUE_NOTE}
-            </p>
-          )}
-        </PageIntro>
-      </div>
+      {heroPhoto ? (
+        <GrandstandHero title={title} lede={lede} photo={heroPhoto}>
+          {extras}
+        </GrandstandHero>
+      ) : (
+        <div className="border-b">
+          <PageIntro title={title} lede={lede}>
+            {extras}
+          </PageIntro>
+        </div>
+      )}
+
+      <GrandstandAtAGlance circuitSlug={slug} grandstands={ranked} />
 
       {isChang ? (
         <>
@@ -200,6 +221,7 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
           trackMapUrl={circuit.trackMapUrl}
           grandstands={ranked}
           fanNotes={fanNotes}
+          standPhotos={standPhotos}
           tickets={<GrandstandTicketsCta race={raceLink} />}
         />
       </SeatingSyncProvider>
