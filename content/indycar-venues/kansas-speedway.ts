@@ -1,3 +1,4 @@
+import { formatDistanceKm } from "@/lib/format-distance"
 import { factText, paragraphsOf, priceRange, travelMode } from "./template-data"
 import type {
   IndyCarCircuitGuide,
@@ -54,6 +55,17 @@ export const KANSAS_FANWALK_TEXT =
 
 /** Open: the premium parking line. */
 export const KANSAS_PREMIUM_PARKING_TEXT = "from US$35 (current listing on the FAQ)."
+
+const AIRPORT_NAME = "Kansas City International Airport"
+const AIRPORT_CODE = "MCI"
+const AIRPORT_DISTANCE_KM = 37.4
+const AIRPORT_DISTANCE = formatDistanceKm(AIRPORT_DISTANCE_KM, {
+  approximate: true,
+  style: "long"
+})!
+const AIRPORT_DISTANCE_SENTENCE = `${AIRPORT_DISTANCE.charAt(0).toUpperCase()}${AIRPORT_DISTANCE.slice(1)}`
+const AIRPORT_DRIVE_TIME = "about 32 minutes by road"
+const AIRPORT_DRIVE_TIME_SENTENCE = `${AIRPORT_DRIVE_TIME.charAt(0).toUpperCase()}${AIRPORT_DRIVE_TIME.slice(1)}`
 
 const RACE_PAGE: IndyCarRacePage = {
   title: KANSAS_2027_DISPLAY_TITLE,
@@ -491,7 +503,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest airport",
-        text: "Kansas City International Airport (MCI), about 37.4 km (23 miles)",
+        text: `${AIRPORT_NAME} (${AIRPORT_CODE}), ${AIRPORT_DISTANCE}`,
         wide: true
       }
     ]
@@ -561,7 +573,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "Airport:",
-              text: "Kansas City International Airport (MCI). Hire a car, or take a taxi or rideshare. The road distance from the airport to the speedway: Not listed yet."
+              text: `${AIRPORT_NAME} (${AIRPORT_CODE}). Hire a car, or take a taxi or rideshare. The road distance from the airport to the speedway: ${AIRPORT_DISTANCE}, ${AIRPORT_DRIVE_TIME}.`
             },
             { lead: "Train or bus:", text: "Not listed yet." }
           ]
@@ -639,7 +651,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How far is the circuit from the airport?",
-      answer: "About 37.4 km (23 miles), about 32 minutes by road."
+      answer: `${AIRPORT_DISTANCE_SENTENCE}, ${AIRPORT_DRIVE_TIME}.`
     },
     {
       question: "Which highway exit do I take?",
@@ -806,11 +818,11 @@ const TEMPLATE: IndyCarTemplate = {
   ],
   airports: [
     {
-      code: "MCI",
-      name: "Kansas City International Airport",
-      distanceKm: 37.4,
+      code: AIRPORT_CODE,
+      name: AIRPORT_NAME,
+      distanceKm: AIRPORT_DISTANCE_KM,
       notes: [
-        "About 32 minutes by road.",
+        `${AIRPORT_DRIVE_TIME_SENTENCE}.`,
         "Hire a car, or take a taxi or rideshare."
       ]
     }
