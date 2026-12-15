@@ -35,6 +35,43 @@
   },
   "races": [
     {
+      "round": 37,
+      "feedRaceId": 5697,
+      "kind": "non-points",
+      "name": "Wheatley Vodka Clash",
+      "officialName": "Wheatley Vodka Clash",
+      "feedName": "Wheatley Vodka Clash",
+      "announcementName": "Wheatley Vodka Clash (Daytona International Speedway)",
+      "circuit": "Daytona International Speedway",
+      "location": "Daytona Beach, Florida",
+      "country": "United States",
+      "date": "2027-02-13",
+      "dayOfWeek": "Saturday",
+      "tvNetwork": "FS1",
+      "tvPartner": "FS1",
+      "tvSource": "feed",
+      "playoffRound": 0,
+      "startTime": "Not announced yet (checked December 15, 2026)",
+      "description": "The Wheatley Vodka Clash, the Saturday night pre-season exhibition at Daytona International Speedway on February 13, 2027, carries no championship points.",
+      "notes": [
+        "Saturday night pre-season exhibition that opens Speedweeks; carries no championship points."
+      ],
+      "sources": [
+        {
+          "url": "https://cf.nascar.com/cacher/2027/race_list_basic.json",
+          "checkedOn": "2026-12-15",
+          "role": "official schedule feed"
+        },
+        {
+          "url": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/",
+          "checkedOn": "2026-12-15",
+          "role": "official schedule announcement"
+        }
+      ],
+      "laps": 70,
+      "distanceMiles": 175
+    },
+    {
       "round": 1,
       "feedRaceId": 5700,
       "kind": "points",
@@ -52,7 +89,7 @@
       "tvSource": "feed",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Daytona 500 is round 1 of the 2027 NASCAR Cup Series, at Daytona International Speedway on February 21, 2027, 2027.",
+      "description": "Daytona 500 is round 1 of the 2027 NASCAR Cup Series, at Daytona International Speedway on February 21, 2027.",
       "notes": [],
       "sources": [
         {
@@ -87,7 +124,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Autotrader 400 is round 2 of the 2027 NASCAR Cup Series, at EchoPark Speedway on February 28, 2027, 2027.",
+      "description": "Autotrader 400 is round 2 of the 2027 NASCAR Cup Series, at EchoPark Speedway on February 28, 2027.",
       "notes": [
         "The official schedule feed still lists the venue under its former name, Atlanta Motor Speedway; the official 2027 name is EchoPark Speedway."
       ],
@@ -124,7 +161,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "DuraMAX Texas Grand Prix is round 3 of the 2027 NASCAR Cup Series, at Circuit of The Americas on March 7, 2027, 2027.",
+      "description": "DuraMAX Texas Grand Prix is round 3 of the 2027 NASCAR Cup Series, at Circuit of The Americas on March 7, 2027.",
       "notes": [],
       "sources": [
         {
@@ -159,7 +196,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Straight Talk Wireless 500 is round 4 of the 2027 NASCAR Cup Series, at Phoenix Raceway on March 14, 2027, 2027.",
+      "description": "Straight Talk Wireless 500 is round 4 of the 2027 NASCAR Cup Series, at Phoenix Raceway on March 14, 2027.",
       "notes": [],
       "sources": [
         {
@@ -194,7 +231,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Pennzoil 400 is round 5 of the 2027 NASCAR Cup Series, at Las Vegas Motor Speedway on March 21, 2027, 2027.",
+      "description": "Pennzoil 400 is round 5 of the 2027 NASCAR Cup Series, at Las Vegas Motor Speedway on March 21, 2027.",
       "notes": [],
       "sources": [
         {
@@ -229,7 +266,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Goodyear 400 is round 6 of the 2027 NASCAR Cup Series, at Darlington Raceway on April 4, 2027, 2027.",
+      "description": "Goodyear 400 is round 6 of the 2027 NASCAR Cup Series, at Darlington Raceway on April 4, 2027.",
       "notes": [],
       "sources": [
         {
@@ -264,7 +301,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Food City 500 is round 7 of the 2027 NASCAR Cup Series, at Bristol Motor Speedway on April 11, 2027, 2027.",
+      "description": "Food City 500 is round 7 of the 2027 NASCAR Cup Series, at Bristol Motor Speedway on April 11, 2027.",
       "notes": [],
       "sources": [
         {
@@ -299,7 +336,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Cook Out 400 is round 8 of the 2027 NASCAR Cup Series, at Martinsville Speedway on April 18, 2027, 2027.",
+      "description": "Cook Out 400 is round 8 of the 2027 NASCAR Cup Series, at Martinsville Speedway on April 18, 2027.",
       "notes": [],
       "sources": [
         {
@@ -334,7 +371,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Jack Link's 500 is round 9 of the 2027 NASCAR Cup Series, at Talladega Superspeedway on April 25, 2027, 2027.",
+      "description": "Jack Link's 500 is round 9 of the 2027 NASCAR Cup Series, at Talladega Superspeedway on April 25, 2027.",
       "notes": [
         "The feed name carries a typo (NSCAR); the official name is from the schedule announcement."
       ],
@@ -371,7 +408,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Würth 400 presented by Liqui Moly is round 10 of the 2027 NASCAR Cup Series, at Texas Motor Speedway on May 2, 2027, 2027.",
+      "description": "Würth 400 presented by Liqui Moly is round 10 of the 2027 NASCAR Cup Series, at Texas Motor Speedway on May 2, 2027.",
       "notes": [],
       "sources": [
         {
@@ -406,7 +443,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "AdventHealth 400 is round 11 of the 2027 NASCAR Cup Series, at Kansas Speedway on May 9, 2027, 2027.",
+      "description": "AdventHealth 400 is round 11 of the 2027 NASCAR Cup Series, at Kansas Speedway on May 9, 2027.",
       "notes": [
         "The race name comes from NASCAR's November 24, 2026 Kansas weekend announcement; the feed has no title yet."
       ],
@@ -448,7 +485,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "ECOSAVE 400 is round 12 of the 2027 NASCAR Cup Series, at Dover Motor Speedway on May 16, 2027, 2027.",
+      "description": "ECOSAVE 400 is round 12 of the 2027 NASCAR Cup Series, at Dover Motor Speedway on May 16, 2027.",
       "notes": [],
       "sources": [
         {
@@ -464,6 +501,41 @@
       ],
       "laps": 400,
       "distanceMiles": 400
+    },
+    {
+      "round": 38,
+      "feedRaceId": 5721,
+      "kind": "non-points",
+      "name": "NASCAR Cup Series All-Star Race",
+      "officialName": "NASCAR Cup Series All-Star Race",
+      "feedName": "NASCAR Cup Series All-Star Race",
+      "announcementName": "All-Star Race (North Wilkesboro Speedway)",
+      "circuit": "North Wilkesboro Speedway",
+      "location": "North Wilkesboro, North Carolina",
+      "country": "United States",
+      "date": "2027-05-23",
+      "dayOfWeek": "Sunday",
+      "tvNetwork": null,
+      "tvPartner": "FOX Sports",
+      "tvSource": "announcement",
+      "playoffRound": 0,
+      "startTime": "Not announced yet (checked December 15, 2026)",
+      "description": "The NASCAR Cup Series All-Star Race, the mid-season exhibition at North Wilkesboro Speedway on May 23, 2027, carries no championship points.",
+      "notes": [
+        "Exhibition race that carries no championship points. The feed carries placeholder figures of 1 lap and 1 mile, which are not published here; the official race distance has not been announced."
+      ],
+      "sources": [
+        {
+          "url": "https://cf.nascar.com/cacher/2027/race_list_basic.json",
+          "checkedOn": "2026-12-15",
+          "role": "official schedule feed"
+        },
+        {
+          "url": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/",
+          "checkedOn": "2026-12-15",
+          "role": "official schedule announcement"
+        }
+      ]
     },
     {
       "round": 13,
@@ -483,7 +555,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Coca-Cola 600 is round 13 of the 2027 NASCAR Cup Series, at Charlotte Motor Speedway on May 30, 2027, 2027.",
+      "description": "Coca-Cola 600 is round 13 of the 2027 NASCAR Cup Series, at Charlotte Motor Speedway on May 30, 2027.",
       "notes": [
         "Runs on the same Sunday as the 111th Indianapolis 500 (May 30, 2027)."
       ],
@@ -520,7 +592,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Cracker Barrel 400 is round 14 of the 2027 NASCAR Cup Series, at Nashville Superspeedway on June 6, 2027, 2027.",
+      "description": "Cracker Barrel 400 is round 14 of the 2027 NASCAR Cup Series, at Nashville Superspeedway on June 6, 2027.",
       "notes": [],
       "sources": [
         {
@@ -555,7 +627,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Great American Getaway 400 presented by VISIT PA is round 15 of the 2027 NASCAR Cup Series, at Pocono Raceway on June 13, 2027, 2027.",
+      "description": "Great American Getaway 400 presented by VISIT PA is round 15 of the 2027 NASCAR Cup Series, at Pocono Raceway on June 13, 2027.",
       "notes": [],
       "sources": [
         {
@@ -590,7 +662,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Firekeepers Casino 400 is round 16 of the 2027 NASCAR Cup Series, at Michigan International Speedway on June 20, 2027, 2027.",
+      "description": "Firekeepers Casino 400 is round 16 of the 2027 NASCAR Cup Series, at Michigan International Speedway on June 20, 2027.",
       "notes": [],
       "sources": [
         {
@@ -625,7 +697,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "eero 400 is round 17 of the 2027 NASCAR Cup Series, at Chicagoland Speedway on June 27, 2027, 2027.",
+      "description": "eero 400 is round 17 of the 2027 NASCAR Cup Series, at Chicagoland Speedway on June 27, 2027.",
       "notes": [],
       "sources": [
         {
@@ -660,7 +732,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Iowa Corn 350 Powered by Ethanol is round 18 of the 2027 NASCAR Cup Series, at Iowa Speedway on July 4, 2027, 2027.",
+      "description": "Iowa Corn 350 Powered by Ethanol is round 18 of the 2027 NASCAR Cup Series, at Iowa Speedway on July 4, 2027.",
       "notes": [],
       "sources": [
         {
@@ -695,7 +767,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Toyota/Save Mart 350 is round 19 of the 2027 NASCAR Cup Series, at Sonoma Raceway on July 11, 2027, 2027.",
+      "description": "Toyota/Save Mart 350 is round 19 of the 2027 NASCAR Cup Series, at Sonoma Raceway on July 11, 2027.",
       "notes": [],
       "sources": [
         {
@@ -730,7 +802,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Dollar Tree 400 is round 20 of the 2027 NASCAR Cup Series, at EchoPark Speedway on July 18, 2027, 2027.",
+      "description": "Dollar Tree 400 is round 20 of the 2027 NASCAR Cup Series, at EchoPark Speedway on July 18, 2027.",
       "notes": [
         "The official schedule feed still lists the venue under its former name, Atlanta Motor Speedway; the official 2027 name is EchoPark Speedway."
       ],
@@ -767,7 +839,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Brickyard 400 is round 21 of the 2027 NASCAR Cup Series, at Indianapolis Motor Speedway on July 25, 2027, 2027.",
+      "description": "Brickyard 400 is round 21 of the 2027 NASCAR Cup Series, at Indianapolis Motor Speedway on July 25, 2027.",
       "notes": [],
       "sources": [
         {
@@ -802,7 +874,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Anduril 250 Race the Base is round 22 of the 2027 NASCAR Cup Series, at San Diego Street Course on August 1, 2027, 2027.",
+      "description": "Anduril 250 Race the Base is round 22 of the 2027 NASCAR Cup Series, at San Diego Street Course on August 1, 2027.",
       "notes": [
         "The street race runs on a temporary course at Naval Base Coronado, the 3.4-mile, 16-turn Qualcomm Circuit along San Diego Bay; the feed calls the venue San Diego Street Course."
       ],
@@ -839,7 +911,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Bass Pro Shops Night Race is round 23 of the 2027 NASCAR Cup Series, at Bristol Motor Speedway on August 14, 2027, 2027.",
+      "description": "Bass Pro Shops Night Race is round 23 of the 2027 NASCAR Cup Series, at Bristol Motor Speedway on August 14, 2027.",
       "notes": [],
       "sources": [
         {
@@ -874,7 +946,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Enjoy Illinois 300 is round 24 of the 2027 NASCAR Cup Series, at World Wide Technology Raceway (Gateway) on August 22, 2027, 2027.",
+      "description": "Enjoy Illinois 300 is round 24 of the 2027 NASCAR Cup Series, at World Wide Technology Raceway (Gateway) on August 22, 2027.",
       "notes": [],
       "sources": [
         {
@@ -909,7 +981,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Coke Zero Sugar 400 is round 25 of the 2027 NASCAR Cup Series, at Daytona International Speedway on August 28, 2027, 2027.",
+      "description": "Coke Zero Sugar 400 is round 25 of the 2027 NASCAR Cup Series, at Daytona International Speedway on August 28, 2027.",
       "notes": [],
       "sources": [
         {
@@ -944,7 +1016,7 @@
       "tvSource": "announcement",
       "playoffRound": 0,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Cook Out Southern 500 is round 26 of the 2027 NASCAR Cup Series, at Darlington Raceway on September 5, 2027, 2027.",
+      "description": "Cook Out Southern 500 is round 26 of the 2027 NASCAR Cup Series, at Darlington Raceway on September 5, 2027.",
       "notes": [],
       "sources": [
         {
@@ -979,7 +1051,7 @@
       "tvSource": "announcement",
       "playoffRound": 1,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Cook Out 400 is round 27 of the 2027 NASCAR Cup Series, at Richmond Raceway on September 11, 2027, 2027. A Chase playoff race.",
+      "description": "Cook Out 400 is round 27 of the 2027 NASCAR Cup Series, at Richmond Raceway on September 11, 2027. A Chase playoff race.",
       "notes": [
         "First race of the Chase playoffs. Named Cook Out 400 at Richmond so its page slug differs from the Martinsville race of the same name."
       ],
@@ -1016,7 +1088,7 @@
       "tvSource": "announcement",
       "playoffRound": 1,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Busch Light at The Glen is round 28 of the 2027 NASCAR Cup Series, at Watkins Glen International on September 19, 2027, 2027. A Chase playoff race.",
+      "description": "Busch Light at The Glen is round 28 of the 2027 NASCAR Cup Series, at Watkins Glen International on September 19, 2027. A Chase playoff race.",
       "notes": [],
       "sources": [
         {
@@ -1051,7 +1123,7 @@
       "tvSource": "announcement",
       "playoffRound": 1,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "NASCAR Cup Series Race at New Hampshire is round 29 of the 2027 NASCAR Cup Series, at New Hampshire Motor Speedway on September 26, 2027, 2027. A Chase playoff race.",
+      "description": "NASCAR Cup Series Race at New Hampshire is round 29 of the 2027 NASCAR Cup Series, at New Hampshire Motor Speedway on September 26, 2027. A Chase playoff race.",
       "notes": [],
       "sources": [
         {
@@ -1086,7 +1158,7 @@
       "tvSource": "announcement",
       "playoffRound": 1,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Hollywood Casino 400 is round 30 of the 2027 NASCAR Cup Series, at Kansas Speedway on October 3, 2027, 2027. A Chase playoff race.",
+      "description": "Hollywood Casino 400 is round 30 of the 2027 NASCAR Cup Series, at Kansas Speedway on October 3, 2027. A Chase playoff race.",
       "notes": [],
       "sources": [
         {
@@ -1121,7 +1193,7 @@
       "tvSource": "announcement",
       "playoffRound": 1,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "South Point 400 is round 31 of the 2027 NASCAR Cup Series, at Las Vegas Motor Speedway on October 10, 2027, 2027. A Chase playoff race.",
+      "description": "South Point 400 is round 31 of the 2027 NASCAR Cup Series, at Las Vegas Motor Speedway on October 10, 2027. A Chase playoff race.",
       "notes": [],
       "sources": [
         {
@@ -1156,7 +1228,7 @@
       "tvSource": "announcement",
       "playoffRound": 1,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Bank of America 400 is round 32 of the 2027 NASCAR Cup Series, at Charlotte Motor Speedway on October 17, 2027, 2027. A Chase playoff race.",
+      "description": "Bank of America 400 is round 32 of the 2027 NASCAR Cup Series, at Charlotte Motor Speedway on October 17, 2027. A Chase playoff race.",
       "notes": [],
       "sources": [
         {
@@ -1191,7 +1263,7 @@
       "tvSource": "announcement",
       "playoffRound": 1,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Freeway Insurance 500 is round 33 of the 2027 NASCAR Cup Series, at Phoenix Raceway on October 24, 2027, 2027. A Chase playoff race.",
+      "description": "Freeway Insurance 500 is round 33 of the 2027 NASCAR Cup Series, at Phoenix Raceway on October 24, 2027. A Chase playoff race.",
       "notes": [],
       "sources": [
         {
@@ -1226,7 +1298,7 @@
       "tvSource": "announcement",
       "playoffRound": 1,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "YellaWood 500 is round 34 of the 2027 NASCAR Cup Series, at Talladega Superspeedway on October 31, 2027, 2027. A Chase playoff race.",
+      "description": "YellaWood 500 is round 34 of the 2027 NASCAR Cup Series, at Talladega Superspeedway on October 31, 2027. A Chase playoff race.",
       "notes": [],
       "sources": [
         {
@@ -1261,7 +1333,7 @@
       "tvSource": "announcement",
       "playoffRound": 1,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "Xfinity 500 is round 35 of the 2027 NASCAR Cup Series, at Martinsville Speedway on November 7, 2027, 2027. A Chase playoff race.",
+      "description": "Xfinity 500 is round 35 of the 2027 NASCAR Cup Series, at Martinsville Speedway on November 7, 2027. A Chase playoff race.",
       "notes": [],
       "sources": [
         {
@@ -1296,7 +1368,7 @@
       "tvSource": "announcement",
       "playoffRound": 1,
       "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "NASCAR Cup Series Championship Race is round 36 of the 2027 NASCAR Cup Series, at Homestead-Miami Speedway on November 14, 2027, 2027. A Chase playoff race.",
+      "description": "NASCAR Cup Series Championship Race is round 36 of the 2027 NASCAR Cup Series, at Homestead-Miami Speedway on November 14, 2027. A Chase playoff race.",
       "notes": [
         "Season finale and championship race."
       ],
@@ -1314,78 +1386,6 @@
       ],
       "laps": 267,
       "distanceMiles": 400.5
-    },
-    {
-      "round": 37,
-      "feedRaceId": 5697,
-      "kind": "non-points",
-      "name": "Wheatley Vodka Clash",
-      "officialName": "Wheatley Vodka Clash",
-      "feedName": "Wheatley Vodka Clash",
-      "announcementName": "Wheatley Vodka Clash (Daytona International Speedway)",
-      "circuit": "Daytona International Speedway",
-      "location": "Daytona Beach, Florida",
-      "country": "United States",
-      "date": "2027-02-13",
-      "dayOfWeek": "Saturday",
-      "tvNetwork": "FS1",
-      "tvPartner": "FS1",
-      "tvSource": "feed",
-      "playoffRound": 0,
-      "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "The Wheatley Vodka Clash, the Saturday night pre-season exhibition at Daytona International Speedway on February 13, 2027, carries no championship points.",
-      "notes": [
-        "Saturday night pre-season exhibition that opens Speedweeks; carries no championship points."
-      ],
-      "sources": [
-        {
-          "url": "https://cf.nascar.com/cacher/2027/race_list_basic.json",
-          "checkedOn": "2026-12-15",
-          "role": "official schedule feed"
-        },
-        {
-          "url": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/",
-          "checkedOn": "2026-12-15",
-          "role": "official schedule announcement"
-        }
-      ],
-      "laps": 70,
-      "distanceMiles": 175
-    },
-    {
-      "round": 38,
-      "feedRaceId": 5721,
-      "kind": "non-points",
-      "name": "NASCAR Cup Series All-Star Race",
-      "officialName": "NASCAR Cup Series All-Star Race",
-      "feedName": "NASCAR Cup Series All-Star Race",
-      "announcementName": "All-Star Race (North Wilkesboro Speedway)",
-      "circuit": "North Wilkesboro Speedway",
-      "location": "North Wilkesboro, North Carolina",
-      "country": "United States",
-      "date": "2027-05-23",
-      "dayOfWeek": "Sunday",
-      "tvNetwork": null,
-      "tvPartner": "FOX Sports",
-      "tvSource": "announcement",
-      "playoffRound": 0,
-      "startTime": "Not announced yet (checked December 15, 2026)",
-      "description": "The NASCAR Cup Series All-Star Race, the mid-season exhibition at North Wilkesboro Speedway on May 23, 2027, carries no championship points.",
-      "notes": [
-        "Exhibition race that carries no championship points. The feed carries placeholder figures of 1 lap and 1 mile, which are not published here; the official race distance has not been announced."
-      ],
-      "sources": [
-        {
-          "url": "https://cf.nascar.com/cacher/2027/race_list_basic.json",
-          "checkedOn": "2026-12-15",
-          "role": "official schedule feed"
-        },
-        {
-          "url": "https://www.nascar.com/news-media/2026/08/26/2027-nascar-schedule-confirmed-dates-tracks-for-all-three-national-series/",
-          "checkedOn": "2026-12-15",
-          "role": "official schedule announcement"
-        }
-      ]
     }
   ],
   "supportingEvents": [
