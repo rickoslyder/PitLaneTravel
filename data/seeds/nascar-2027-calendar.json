@@ -66,8 +66,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 200,
       "distanceMiles": 500
     },
@@ -105,8 +103,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 260,
       "distanceMiles": 400.4
     },
@@ -142,8 +138,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 95,
       "distanceMiles": 228
     },
@@ -179,8 +173,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 312,
       "distanceMiles": 312
     },
@@ -216,8 +208,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 267,
       "distanceMiles": 400.5
     },
@@ -253,8 +243,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 293,
       "distanceMiles": 400.24
     },
@@ -290,8 +278,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 500,
       "distanceMiles": 266.5
     },
@@ -327,8 +313,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 400,
       "distanceMiles": 210.4
     },
@@ -366,8 +350,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 188,
       "distanceMiles": 500.08
     },
@@ -403,8 +385,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 267,
       "distanceMiles": 400.5
     },
@@ -447,8 +427,6 @@
           "role": "official race name announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 267,
       "distanceMiles": 400.5
     },
@@ -484,8 +462,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 400,
       "distanceMiles": 400
     },
@@ -523,8 +499,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 400,
       "distanceMiles": 600
     },
@@ -560,8 +534,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 300,
       "distanceMiles": 399
     },
@@ -597,8 +569,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 160,
       "distanceMiles": 400
     },
@@ -634,8 +604,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 200,
       "distanceMiles": 400
     },
@@ -671,8 +639,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 267,
       "distanceMiles": 400
     },
@@ -708,8 +674,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 350,
       "distanceMiles": 306.25
     },
@@ -745,8 +709,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 110,
       "distanceMiles": 218.9
     },
@@ -784,8 +746,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 260,
       "distanceMiles": 400.4
     },
@@ -821,8 +781,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 160,
       "distanceMiles": 400
     },
@@ -860,8 +818,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 75,
       "distanceMiles": 255
     },
@@ -897,8 +853,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 500,
       "distanceMiles": 266.5
     },
@@ -934,8 +888,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 240,
       "distanceMiles": 300
     },
@@ -971,8 +923,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 160,
       "distanceMiles": 400
     },
@@ -1008,8 +958,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 367,
       "distanceMiles": 501.32
     },
@@ -1047,8 +995,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 400,
       "distanceMiles": 300
     },
@@ -1084,8 +1030,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 100,
       "distanceMiles": 245
     },
@@ -1121,8 +1065,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 301,
       "distanceMiles": 318.46
     },
@@ -1158,8 +1100,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 267,
       "distanceMiles": 400.5
     },
@@ -1195,8 +1135,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 267,
       "distanceMiles": 400.5
     },
@@ -1232,8 +1170,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 267,
       "distanceMiles": 400.5
     },
@@ -1269,8 +1205,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 312,
       "distanceMiles": 312
     },
@@ -1306,8 +1240,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 188,
       "distanceMiles": 500.08
     },
@@ -1343,8 +1275,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 500,
       "distanceMiles": 263
     },
@@ -1382,8 +1312,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 267,
       "distanceMiles": 400.5
     },
@@ -1421,8 +1349,6 @@
           "role": "official schedule announcement"
         }
       ],
-      "latitude": null,
-      "longitude": null,
       "laps": 70,
       "distanceMiles": 175
     },
@@ -1459,9 +1385,7 @@
           "checkedOn": "2026-12-15",
           "role": "official schedule announcement"
         }
-      ],
-      "latitude": null,
-      "longitude": null
+      ]
     }
   ],
   "supportingEvents": [
@@ -1521,5 +1445,154 @@
         }
       ]
     }
-  ]
+  ],
+  "venues": {
+    "Bristol Motor Speedway": {
+      "location": "Bristol, Tennessee",
+      "latitude": 36.5156,
+      "longitude": -82.2569,
+      "websiteUrl": "https://www.bristolmotorspeedway.com/",
+      "country": "United States"
+    },
+    "Charlotte Motor Speedway": {
+      "location": "Concord, North Carolina",
+      "latitude": 35.3525,
+      "longitude": -80.6825,
+      "websiteUrl": "https://www.charlottemotorspeedway.com/",
+      "country": "United States"
+    },
+    "Chicagoland Speedway": {
+      "location": "Joliet, Illinois",
+      "latitude": 41.47472222,
+      "longitude": -88.05722222,
+      "websiteUrl": "https://www.chicagolandspeedway.com/",
+      "country": "United States"
+    },
+    "Darlington Raceway": {
+      "location": "Darlington, South Carolina",
+      "latitude": 34.29561944,
+      "longitude": -79.90596111,
+      "websiteUrl": "https://www.darlingtonraceway.com/",
+      "country": "United States"
+    },
+    "Daytona International Speedway": {
+      "location": "Daytona Beach, Florida",
+      "latitude": 29.18555556,
+      "longitude": -81.06944444,
+      "websiteUrl": "https://www.daytonainternationalspeedway.com/",
+      "country": "United States"
+    },
+    "Dover Motor Speedway": {
+      "location": "Dover, Delaware",
+      "latitude": 39.19,
+      "longitude": -75.53,
+      "websiteUrl": "https://www.dovermotorspeedway.com/",
+      "country": "United States"
+    },
+    "EchoPark Speedway": {
+      "location": "Hampton, Georgia",
+      "latitude": 33.38349444,
+      "longitude": -84.31785556,
+      "websiteUrl": "https://www.echoparkspeedway.com/",
+      "country": "United States"
+    },
+    "Homestead-Miami Speedway": {
+      "location": "Homestead, Florida",
+      "latitude": 25.45194444,
+      "longitude": -80.40861111,
+      "websiteUrl": "https://www.homesteadmiamispeedway.com/",
+      "country": "United States"
+    },
+    "Iowa Speedway": {
+      "location": "Newton, Iowa",
+      "latitude": 41.67777778,
+      "longitude": -93.01444444,
+      "websiteUrl": "https://www.iowaspeedway.com/",
+      "country": "United States"
+    },
+    "Las Vegas Motor Speedway": {
+      "location": "Las Vegas, Nevada",
+      "latitude": 36.27134,
+      "longitude": -115.01112,
+      "websiteUrl": "https://www.lvms.com/",
+      "country": "United States"
+    },
+    "Martinsville Speedway": {
+      "location": "Ridgeway, Virginia",
+      "latitude": 36.63388889,
+      "longitude": -79.85111111,
+      "websiteUrl": "https://www.martinsvillespeedway.com/",
+      "country": "United States"
+    },
+    "Michigan International Speedway": {
+      "location": "Brooklyn, Michigan",
+      "latitude": 42.06638889,
+      "longitude": -84.24138889,
+      "websiteUrl": "https://www.mispeedway.com/",
+      "country": "United States"
+    },
+    "New Hampshire Motor Speedway": {
+      "location": "Loudon, New Hampshire",
+      "latitude": 43.36226111,
+      "longitude": -71.46125,
+      "websiteUrl": "https://www.nhms.com/",
+      "country": "United States"
+    },
+    "North Wilkesboro Speedway": {
+      "location": "North Wilkesboro, North Carolina",
+      "latitude": 36.14222222,
+      "longitude": -81.0725,
+      "websiteUrl": "https://www.northwilkesborospeedway.com/",
+      "country": "United States"
+    },
+    "Pocono Raceway": {
+      "location": "Long Pond, Pennsylvania",
+      "latitude": 41.0611,
+      "longitude": -75.5084,
+      "websiteUrl": "https://www.poconoraceway.com/",
+      "country": "United States"
+    },
+    "Richmond Raceway": {
+      "location": "Richmond, Virginia",
+      "latitude": 37.59168889,
+      "longitude": -77.42091111,
+      "websiteUrl": "https://www.richmondraceway.com/",
+      "country": "United States"
+    },
+    "San Diego Street Course": {
+      "location": "Coronado, California",
+      "latitude": 32.69916667,
+      "longitude": -117.21527778,
+      "websiteUrl": "https://www.nascarsandiego.com/",
+      "country": "United States"
+    },
+    "Sonoma Raceway": {
+      "location": "Sonoma, California",
+      "latitude": 38.16083333,
+      "longitude": -122.455,
+      "websiteUrl": "https://www.sonomaraceway.com/",
+      "country": "United States"
+    },
+    "Talladega Superspeedway": {
+      "location": "Lincoln, Alabama",
+      "latitude": 33.56611111,
+      "longitude": -86.07,
+      "websiteUrl": "https://www.talladegasuperspeedway.com/",
+      "country": "United States"
+    },
+    "Texas Motor Speedway": {
+      "location": "Fort Worth, Texas",
+      "latitude": 33.0375,
+      "longitude": -97.2847,
+      "websiteUrl": "https://www.texasmotorspeedway.com/",
+      "country": "United States"
+    },
+    "Watkins Glen International": {
+      "location": "Watkins Glen, New York",
+      "latitude": 42.337,
+      "longitude": -76.927,
+      "websiteUrl": "https://www.theglen.com/",
+      "country": "United States"
+    }
+  }
 }

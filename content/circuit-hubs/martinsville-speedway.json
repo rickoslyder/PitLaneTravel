@@ -1,0 +1,126 @@
+{
+  "slug": "martinsville-speedway",
+  "sources": [
+    "https://www.martinsvillespeedway.com/",
+    "https://web.archive.org/web/20260328015039id_/https://www.martinsvillespeedway.com/fanguide/",
+    "https://web.archive.org/web/20240625230250id_/https://www.martinsvillespeedway.com/tabs/rt-travel-packages/",
+    "https://web.archive.org/web/20251007205307id_/https://www.martinsvillespeedway.com/track-history/",
+    "https://web.archive.org/web/20240716145614id_/https://www.martinsvillespeedway.com/about-the-speedway/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Piedmont Triad International Airport",
+        "code": "GSO",
+        "distance": "about 60 km",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Ridgeway, Virginia",
+        "summary": "Official travel packages page says On Location is the Official Travel Provider of Martinsville Speedway and packages can include premium local accommodations, race tickets, worry-free transportation and VIP hospitality; no dedicated hotels/lodging page was found."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Martinsville Speedway is in Ridgeway, Virginia. The address is 340 Speedway Road, Ridgeway, VA 24148. The 0.526-mile asphalt paperclip is the shortest track on the Cup Series schedule. NASCAR owns the track. It hosts the Cook Out 400 at Martinsville on April 18, 2027 and Xfinity 500 on November 7, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Piedmont Triad International Airport (GSO)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "text": "For online directions, the official fan guide gives the track's physical address as 340 Speedway Road, Ridgeway, VA 24148."
+            },
+            {
+              "text": "The fan guide's Directions section lists 680 Clover Rd, Ridgeway VA 24148 as the address to add to your GPS for directions to The Short Track (the section is followed by camping arrival information)."
+            },
+            {
+              "text": "When exiting the campground, turn left to access 220 Business."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "General Parking on Speedway property is FREE."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Ridgeway, Virginia",
+          "body": "Official travel packages page says On Location is the Official Travel Provider of Martinsville Speedway and packages can include premium local accommodations, race tickets, worry-free transportation and VIP hospitality; no dedicated hotels/lodging page was found."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at martinsville-speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "martinsville-speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at martinsville-speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near martinsville-speedway",
+      "src": null
+    }
+  ]
+}

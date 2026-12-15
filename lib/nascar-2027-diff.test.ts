@@ -33,7 +33,8 @@ function storedCalendar(
     series: { slug: "nascar", name: "NASCAR Cup Series" },
     sources: {},
     races,
-    supportingEvents: supporting
+    supportingEvents: supporting,
+    venues: {}
   }
 }
 
@@ -59,9 +60,7 @@ const daytona500 = {
   notes: [],
   laps: 200,
   distanceMiles: 500,
-  sources: [],
-  latitude: null,
-  longitude: null
+  sources: []
 }
 
 const allStar = {
@@ -84,9 +83,7 @@ const allStar = {
   startTime: "Not announced yet (checked December 15, 2026)",
   description: "",
   notes: [],
-  sources: [],
-  latitude: 36.25,
-  longitude: -81.15
+  sources: []
 }
 
 describe("parseNascarFeed", () => {

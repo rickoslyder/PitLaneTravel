@@ -1030,7 +1030,7 @@ describe("honeypot and input validation", () => {
 
     const invalidSets: string[][] = [
       ["race:belgian-grand-prix-2027-f1-2027"],
-      ["series:nascar"],
+      ["series:f2"],
       ["type:price-cut"],
       ["series:F1"],
       ["circuit:not-a-real-circuit"],

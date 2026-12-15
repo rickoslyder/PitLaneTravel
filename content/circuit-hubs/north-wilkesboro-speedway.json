@@ -1,0 +1,135 @@
+{
+  "slug": "north-wilkesboro-speedway",
+  "sources": [
+    "https://www.northwilkesborospeedway.com/",
+    "https://www.northwilkesborospeedway.com/media/ncdot-highway-patrol-join-speedway-motorsports-prepare-fans-for-parking-race-week-traffic-flow.html",
+    "https://www.northwilkesborospeedway.com/events/nascar-all-star-race/parking/",
+    "https://www.northwilkesborospeedway.com/media/north-wilkesboro-speedway-welcomes-airbnb-official-lodging-partner.html",
+    "https://www.northwilkesborospeedway.com/media/why-north-wilkesboro-heart-nascar-history.html"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Piedmont Triad International Airport",
+        "code": "GSO",
+        "distance": "about 102 km",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Wilkes County / Brushy Mountain area, North Carolina",
+        "summary": "An official track news article (May 12, 2026) announcing Airbnb as the Official Lodging Partner of North Wilkesboro Speedway says 'the Brushy Mountain area of North Carolina and Wilkes County have become race weekend destinations for fans from around the world' and notes Airbnb listings will be displayed on the track website during the 2027 NASCAR season."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "North Wilkesboro Speedway is in North Wilkesboro, North Carolina. The address is 381 Speedway Lane, North Wilkesboro, NC 28659. The 0.625-mile oval first raced in 1947 and returned to the NASCAR schedule in 2023. Speedway Motorsports operates the track. It hosts the NASCAR Cup Series All-Star Race on May 23, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Piedmont Triad International Airport (GSO)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "text": "Approaching from I-40 E: take Exit 103 Morganton, Hwy 64 North to Lenoir, SR 18 (Wilkesboro Blvd), SR 16 (North Carolina 16), then head east on US Hwy 421 and follow NWS parking lot directions."
+            },
+            {
+              "text": "Approaching from I-40 E (alternate): take Exit 132 Taylorsville, SR 16 (North Carolina 16), then head east on US Hwy 421 and follow NWS parking lot directions."
+            },
+            {
+              "text": "Approaching from I-40 W: take the exit for US Hwy 421 West in Winston-Salem, then Exit 276 Red White and Blue Road or Exit 277 Old US 421, and follow NWS parking lot directions."
+            },
+            {
+              "text": "Approaching from I-77 N: take Exit 65 for SR 901 at Union Grove, SR 901 North to SR 115 North to US Hwy 421 East, then follow NWS parking lot directions."
+            },
+            {
+              "text": "Approaching from I-77 S: take Exit 85 in Elkin to SR 268 East to North Wilkesboro, SR 18 South to BUS 421, then follow NWS parking lot directions."
+            },
+            {
+              "text": "Lot 2 (1850 Speedway Road): Hwy 421 to Speedway Road (Exit 277) West to 1850 Speedway Road, N. Wilkesboro, NC 28659 (on the left)."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "All-Star Race parking is sold as a parking pass: 'Save time by shortening your walk to the track on race day with a parking pass!'"
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Wilkes County / Brushy Mountain area, North Carolina",
+          "body": "An official track news article (May 12, 2026) announcing Airbnb as the Official Lodging Partner of North Wilkesboro Speedway says 'the Brushy Mountain area of North Carolina and Wilkes County have become race weekend destinations for fans from around the world' and notes Airbnb listings will be displayed on the track website during the 2027 NASCAR season."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at north-wilkesboro-speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "north-wilkesboro-speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at north-wilkesboro-speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near north-wilkesboro-speedway",
+      "src": null
+    }
+  ]
+}

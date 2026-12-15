@@ -47,8 +47,14 @@ export interface Nascar2027Race {
   laps?: number
   distanceMiles?: number
   sources: Nascar2027Source[]
+}
+
+export interface Nascar2027Venue {
+  location: string
+  country: string
   latitude: number | null
   longitude: number | null
+  websiteUrl: string
 }
 
 export interface Nascar2027SupportingEvent {
@@ -77,6 +83,7 @@ export interface Nascar2027Calendar {
   sources: Record<string, Nascar2027Source>
   races: Nascar2027Race[]
   supportingEvents: Nascar2027SupportingEvent[]
+  venues: Record<string, Nascar2027Venue>
 }
 
 export const NASCAR_2027_CALENDAR_FILE = path.join(
@@ -245,22 +252,49 @@ export function validateNascar2027Calendar(
       name => name === race.circuit
     )
     if (!isExisting) {
-      if (race.latitude == null || race.longitude == null) {
+      const venue = calendar.venues[race.circuit]
+      if (!venue) {
+        problems.push(
+          `${race.name}: new venue ${race.circuit} has no venue entry`
+        )
+        continue
+      }
+      if (venue.latitude == null || venue.longitude == null) {
         problems.push(
           `${race.name}: new venue ${race.circuit} has no coordinates`
         )
-      } else if (!isUsCoordinate(race.latitude, race.longitude)) {
+      } else if (!isUsCoordinate(venue.latitude, venue.longitude)) {
         problems.push(
           `${race.name}: coordinates for ${race.circuit} fall outside the United States`
+        )
+      }
+      if (!venue.websiteUrl.startsWith("https://")) {
+        problems.push(
+          `${race.name}: venue ${race.circuit} has no https website`
         )
       }
     }
   }
 
+  for (const [name, venue] of Object.entries(calendar.venues)) {
+    if (venue.country !== "United States") {
+      problems.push(
+        `${name}: venue country ${venue.country} is not the United States`
+      )
+    }
+  }
+
   for (const event of calendar.supportingEvents) {
-    const parent = calendar.races.find(
-      race => race.round === event.parentRound && race.name === event.parentName
-    )
+    const parent = calendar.races.find(race => race.round === event.parentRound)
+    if (
+      parent &&
+      parent.name !== event.parentName &&
+      parent.name !== `${event.parentName} 2027`
+    ) {
+      problems.push(
+        `${event.series}: parent round ${event.parentRound} is ${parent.name}, not ${event.parentName}`
+      )
+    }
     if (!parent) {
       problems.push(
         `${event.series}: parent race round ${event.parentRound} (${event.parentName}) not found`

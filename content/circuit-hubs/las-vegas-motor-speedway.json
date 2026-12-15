@@ -1,0 +1,128 @@
+{
+  "slug": "las-vegas-motor-speedway",
+  "sources": [
+    "https://www.lvms.com/",
+    "https://www.lvms.com/fans/directions/",
+    "https://www.lvms.com/fans/faq/",
+    "https://www.lvms.com/tracks/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Harry Reid International Airport",
+        "code": "LAS",
+        "distance": "about 24.8 km",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Las Vegas",
+        "summary": "The speedway is about 10 miles north of downtown Las Vegas."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Las Vegas Motor Speedway is in Las Vegas, Nevada. The address is 7000 Las Vegas Blvd. North, Las Vegas, NV 89115. The 1.5-mile tri-oval has 20-degree banked turns. Speedway Motorsports operates the track. It hosts the Pennzoil 400 on March 21, 2027 and South Point 400 on October 10, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Harry Reid International Airport (LAS)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "text": "From the South: Follow I-15 North to Exit 54 (Speedway Blvd). LVMS is about 10 miles north of downtown Las Vegas. Alternate route to LVMS is Las Vegas Boulevard North."
+            },
+            {
+              "text": "From the North: Follow I-15 South to Exit 54 (Speedway Blvd.)"
+            },
+            {
+              "text": "From Henderson, Boulder City and the Southeast portion of the Las Vegas Valley: use 95 North to Las Vegas Blvd., take Las Vegas Blvd. North all the way to LVMS and use Entry 3 to access public parking."
+            },
+            {
+              "text": "From the Northwest portion of the Las Vegas Valley: use the C.C. 215 Beltway east to I-15 North, take Exit 54, use either of the LEFT two lanes on the exit ramp and travel straight across Speedway Blvd. into the Blue Lot (public parking)."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "There is FREE parking surrounding the Speedway for your convenience (Blue & Brown Lots)."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Las Vegas",
+          "body": "The speedway is about 10 miles north of downtown Las Vegas."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at las-vegas-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "las-vegas-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at las-vegas-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near las-vegas-motor-speedway",
+      "src": null
+    }
+  ]
+}

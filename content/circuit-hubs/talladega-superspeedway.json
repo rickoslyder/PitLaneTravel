@@ -1,0 +1,125 @@
+{
+  "slug": "talladega-superspeedway",
+  "sources": [
+    "https://www.talladegasuperspeedway.com/",
+    "https://web.archive.org/web/20261024063236id_/https://www.talladegasuperspeedway.com/parking-and-transportation/",
+    "https://web.archive.org/web/20260407214846id_/https://www.talladegasuperspeedway.com/faqs/",
+    "https://web.archive.org/web/20260209084719id_/https://www.talladegasuperspeedway.com/track-facts/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Birmingham–Shuttlesworth International Airport",
+        "code": "BHM",
+        "distance": "about 63 km",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Talladega, Alabama area",
+        "summary": "The FAQ's hotel section says the track has partnered with degarooms.com to offer one convenient location to find quality hotels with reasonable rates in local areas."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Talladega Superspeedway is in Lincoln, Alabama. The address is 3366 Speedway Blvd, Lincoln, AL 35096. The 2.66-mile tri-oval has banking of 16.5 to 33 degrees. It hosts the Jack Link's 500 on April 25, 2027 and YellaWood 500 on October 31, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Birmingham–Shuttlesworth International Airport (BHM)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "text": "Talladega Superspeedway is on Speedway Boulevard, which runs parallel to Interstate 20. The track is 40 miles east of Birmingham, Ala. at Exit 168 and 95 miles west of Atlanta, Ga. at Exit 173."
+            },
+            {
+              "text": "For entry to VIP parking, enter the main entrance on Speedway Blvd and North Blvd and follow the road to the parking lot labeled VIP parking."
+            },
+            {
+              "text": "Free parking lots include North Lot (north of the Speedway), Lots 1E and 2E (east side), Lots 1W-4W, Lot 8W, Lot 10W (Allen Rd) and Lot 9W (West Blvd)."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "The large majority of our day parking is FREE. We do offer some preferred parking areas that can be purchased in advance or during race weekend on-site."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Talladega, Alabama area",
+          "body": "The FAQ's hotel section says the track has partnered with degarooms.com to offer one convenient location to find quality hotels with reasonable rates in local areas."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at talladega-superspeedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "talladega-superspeedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at talladega-superspeedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near talladega-superspeedway",
+      "src": null
+    }
+  ]
+}

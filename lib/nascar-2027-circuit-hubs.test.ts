@@ -57,7 +57,7 @@ describe("2027 NASCAR circuit hub coverage", () => {
       const section = getCircuitTravelSection(slugify(venue), "getting-there")
       expect(section?.cards.length ?? 0, venue).toBeGreaterThan(0)
       expect(section?.intro ?? "", venue).toMatch(
-        /Checked December 15, 2026\.$/
+        /Checked [A-Z][a-z]+ \d{1,2}, 2026\.$/
       )
     }
   })

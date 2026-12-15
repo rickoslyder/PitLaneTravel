@@ -1,0 +1,131 @@
+{
+  "slug": "pocono-raceway",
+  "sources": [
+    "https://www.poconoraceway.com/",
+    "https://www.poconoraceway.com/pocono-raceway-directions-long-pond-pa/",
+    "https://www.poconoraceway.com/first-time-fan-guide/",
+    "https://www.poconoraceway.com/hotels/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Lehigh Valley International Airport",
+        "code": "ABE",
+        "distance": "about 45.8 km",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Pocono Mountains, Pennsylvania (Tannersville)",
+        "summary": "Official hotels page recommends booking a stay in the Pocono Mountains using the Pocono Mountains Visitors Bureau booking widget; its listed preferred lodging partner is Camelback Resort in Tannersville, PA."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Pocono Raceway is in Long Pond, Pennsylvania. The address is 1234 Long Pond Road, Blakeslee, PA 18610. The 2.5-mile track is a triangle with three turns and the longest straightaway on the circuit. It hosts the Great American Getaway 400 presented by VISIT PA on June 13, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Lehigh Valley International Airport (ABE)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "text": "If traveling via I-380, stay on the highway and follow I-80 West to Exit 284, then take Route 115 South toward Pocono Raceway."
+            },
+            {
+              "text": "From I-81 North: Take I-81 North to I-80 East. Take I-80 East to Exit 284 for PA-115 toward Blakeslee. Make right onto PA-115 South. Take PA-115 South for 3.4 miles to arrive at Pocono Raceway."
+            },
+            {
+              "text": "Grandstand Ticket Holders: Please proceed to Gate 5 on Long Pond Road or Gate 7 which is located off of RT 115."
+            },
+            {
+              "text": "Grandstand Parking — Gate 5: Free general parking. Access from Long Pond Road via Andretti Road."
+            },
+            {
+              "text": "Grandstand Parking — Gate 7: Free general parking. Access from Route 115 via Hulman Road."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "Grandstand Parking is FREE. You are permitted to tailgate by your vehicle as long as you are not blocking any roadways."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Pocono Mountains, Pennsylvania (Tannersville)",
+          "body": "Official hotels page recommends booking a stay in the Pocono Mountains using the Pocono Mountains Visitors Bureau booking widget; its listed preferred lodging partner is Camelback Resort in Tannersville, PA."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at pocono-raceway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "pocono-raceway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at pocono-raceway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near pocono-raceway",
+      "src": null
+    }
+  ]
+}

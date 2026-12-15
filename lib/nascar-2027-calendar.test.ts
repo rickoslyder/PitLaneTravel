@@ -141,18 +141,21 @@ describe("2027 NASCAR Cup Series calendar data", () => {
     expect(allStar?.distanceMiles).toBeUndefined()
   })
 
-  it("gives every venue that is new to the site real US coordinates", () => {
-    const venues = new Map(calendar.races.map(race => [race.circuit, race]))
-    for (const [venue, race] of venues) {
-      if ((EXISTING_NASCAR_CIRCUITS as readonly string[]).includes(venue)) {
+  it("gives every venue that is new to the site real US coordinates and an official website", () => {
+    const venues = new Set(calendar.races.map(race => race.circuit))
+    for (const name of venues) {
+      if ((EXISTING_NASCAR_CIRCUITS as readonly string[]).includes(name)) {
         continue
       }
-      expect(race.latitude, venue).not.toBeNull()
-      expect(race.longitude, venue).not.toBeNull()
+      const venue = calendar.venues[name]
+      expect(venue, name).toBeDefined()
+      expect(venue?.latitude, name).not.toBeNull()
+      expect(venue?.longitude, name).not.toBeNull()
       expect(
-        isUsCoordinate(race.latitude as number, race.longitude as number),
-        venue
+        isUsCoordinate(venue!.latitude as number, venue!.longitude as number),
+        name
       ).toBe(true)
+      expect(venue?.websiteUrl.startsWith("https://"), name).toBe(true)
     }
   })
 

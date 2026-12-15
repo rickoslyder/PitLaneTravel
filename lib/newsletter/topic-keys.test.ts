@@ -76,7 +76,7 @@ describe("isValidPreferenceKey", () => {
   })
 
   it("rejects unknown series and change-type slugs", () => {
-    expect(isValidPreferenceKey("series:nascar")).toBe(false)
+    expect(isValidPreferenceKey("series:f2")).toBe(false)
     expect(isValidPreferenceKey("type:price-cut")).toBe(false)
   })
 
@@ -201,7 +201,7 @@ describe("topic label formatting", () => {
       "Silverstone Circuit"
     )
     expect(formatTopicLabel("race:belgian-grand-prix-2027-f1-2027")).toBeNull()
-    expect(formatTopicLabel("series:nascar")).toBeNull()
+    expect(formatTopicLabel("series:f2")).toBeNull()
     expect(formatTopicLabel("invalid")).toBeNull()
   })
 

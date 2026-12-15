@@ -544,7 +544,7 @@ describe("validation and invalid key rejection", () => {
 
     const badPayloads = [
       ["race:belgian-grand-prix-2027-f1-2027"],
-      ["series:nascar"],
+      ["series:f2"],
       ["type:price-cut"],
       ["circuit:made-up-oval-circuit"],
       ["series:F1"],
@@ -719,7 +719,7 @@ describe("feature flag, token verification and unsubscribe", () => {
           {
             frequencyInstant: false,
             frequencyWeekly: true,
-            topicKeys: ["series:nascar"]
+            topicKeys: ["series:f2"]
           },
           {},
           { now: BASE_TIME, env: ENABLED_ENV, store: inactiveStore, tokenStore }

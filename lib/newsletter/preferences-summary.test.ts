@@ -94,7 +94,7 @@ describe("buildPreferencesSummary", () => {
       circuitLabels: []
     })
     expect(allFive.scopeLine).toBe(
-      "You'll get updates for any race across all five series."
+      "You'll get updates for any race across all six series."
     )
   })
 
@@ -173,7 +173,7 @@ describe("buildPreferencesSummary", () => {
       circuitLabels: []
     })
     expect(everything.scopeLine).toBe(
-      "You'll get updates for all five series and every circuit."
+      "You'll get updates for all six series and every circuit."
     )
 
     const missing = buildPreferencesSummary({

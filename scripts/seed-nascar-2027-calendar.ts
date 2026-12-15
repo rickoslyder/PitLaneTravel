@@ -21,7 +21,12 @@ import { config } from "dotenv"
 config({ path: ".env.local" })
 
 import { db } from "@/db/db"
-import { racesTable, seriesTable, supportingSeriesTable } from "@/db/schema"
+import {
+  circuitsTable,
+  racesTable,
+  seriesTable,
+  supportingSeriesTable
+} from "@/db/schema"
 import { and, eq, ne } from "drizzle-orm"
 import { deriveRaceStatus } from "@/lib/race-status"
 import {
@@ -31,30 +36,33 @@ import {
 import { buildRaceSlug, toSeriesLike } from "@/lib/series"
 import { findExistingCircuitId, findOrCreateCircuit } from "./_circuits"
 
-async function resolveCircuit(r: {
-  circuit: string
-  location: string
-  country: string
-  latitude: number | null
-  longitude: number | null
-}): Promise<string> {
-  const existingId = await findExistingCircuitId(r.circuit)
+async function resolveCircuit(
+  circuit: string,
+  venue: { location: string; country: string; latitude: number | null; longitude: number | null; websiteUrl: string }
+): Promise<string> {
+  const existingId = await findExistingCircuitId(circuit)
   if (existingId) return existingId
 
-  if (r.latitude === null || r.longitude === null) {
+  if (venue.latitude === null || venue.longitude === null) {
     throw new Error(
-      `Circuit "${r.circuit}" is new but has no coordinates in the seed file; refusing to create a placeholder.`
+      `Circuit "${circuit}" is new but has no coordinates in the seed file; refusing to create a placeholder.`
     )
   }
 
   const { id, created } = await findOrCreateCircuit({
-    circuit: r.circuit,
-    location: r.location,
-    country: r.country,
-    latitude: r.latitude,
-    longitude: r.longitude
+    circuit,
+    location: venue.location,
+    country: venue.country,
+    latitude: venue.latitude,
+    longitude: venue.longitude
   })
-  if (created) console.log(`    + circuit created: ${r.circuit}`)
+  if (created) {
+    await db
+      .update(circuitsTable)
+      .set({ websiteUrl: venue.websiteUrl })
+      .where(eq(circuitsTable.id, id))
+    console.log(`    + circuit created: ${circuit}`)
+  }
   return id
 }
 
@@ -90,7 +98,14 @@ async function main() {
 
   for (const r of calendar.races) {
     const date = new Date(`${r.date}T12:00:00.000Z`)
-    const circuitId = dryRun ? "dry-run" : await resolveCircuit(r)
+    const venue = calendar.venues[r.circuit] ?? {
+      location: r.location,
+      country: r.country,
+      latitude: null,
+      longitude: null,
+      websiteUrl: ""
+    }
+    const circuitId = dryRun ? "dry-run" : await resolveCircuit(r.circuit, venue)
     const slugValue = buildRaceSlug(toSeriesLike(series), {
       name: r.name,
       country: r.country,
