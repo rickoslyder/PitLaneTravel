@@ -76,7 +76,12 @@ const CIRCUIT_NAMES = [
   "Silverstone Circuit",
   "Suzuka International Racing Course",
   "TT Circuit Assen",
-  "Yas Marina Circuit"
+  "Yas Marina Circuit",
+  "Adelaide Street Circuit",
+  "Autódromo Internacional Ayrton Senna",
+  "Circuito del Jarama",
+  "ExCeL London Circuit",
+  "São Paulo Street Circuit"
 ] as const
 
 const CIRCUIT_NAME_BY_SLUG = new Map(
