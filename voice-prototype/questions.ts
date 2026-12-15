@@ -1,4 +1,5 @@
-import { verifiedReply } from "./facts.ts";
+import { liveEntry, type LiveEntry } from "./report.ts";
+import { replyFailure } from "./facts.ts";
 import { textTurn } from "./turn.ts";
 import { writeFileSync } from "node:fs";
 import { endpoint, mint, requireKey } from "./auth.ts";
@@ -152,7 +153,13 @@ const liveFacts: Record<string, string[]> = {
 };
 const smoke = process.argv.includes("--smoke");
 const live = smoke || process.argv.includes("--live");
-if (live) requireKey();
+const liveReport = new URL("./RESULTS-live.md", import.meta.url);
+const privateValues = live ? [requireKey()] : [];
+const reports = ["# Live race trip checks"];
+function saveReport() {
+  writeFileSync(liveReport, `${reports.join("\n\n")}\n`, { mode: 0o600 });
+}
+if (live) saveReport();
 let passed = 0;
 const lines = [
   "# Race trip checks",
@@ -170,44 +177,51 @@ for (const [question, name, query, series, year, expected, source] of smoke
   const schema = update(true).session.tools.find((s) => s.name === name);
   if (!schema?.parameters.required.every((field) => Object.hasOwn(args, field)))
     throw Error("Schema mismatch");
-  let answer: string;
-  let ok: boolean;
   if (live) {
+    const entry: LiveEntry = { question, answer: "", results: [] };
+    let interrupted = false;
     try {
-      const result = await textTurn(question, endpoint(), await mint());
-      if (smoke)
-        console.log(
-          result.results.length,
-          "lookup outputs sent",
-          result.answer.length ? "and reply received" : "without a reply",
-        );
-      answer = result.answer;
-      const reference = lookup(name, args);
-      ok =
-        result.results.includes(reference) &&
-        verifiedReply(
-          answer,
+      const token = await mint();
+      privateValues.push(token);
+      const result = await textTurn(question, endpoint(), token);
+      entry.answer = result.answer;
+      entry.results = result.results;
+      interrupted = !!result.failure;
+      if (result.failure) entry.failure = result.failure;
+      else if (!result.results.length) entry.failure = "No lookup received";
+      else if (!result.results.includes(lookup(name, args)))
+        entry.failure = "Expected lookup record was not returned";
+      else
+        entry.failure = replyFailure(
+          result.answer,
           result.results,
           question,
           liveFacts[`${name}:${query}`] ?? expected,
+          name === "search_guides",
         );
     } catch (error) {
-      console.error(
-        error instanceof Error && error.message.startsWith("Mint HTTP ")
-          ? error.message
-          : "Session failed. Check inference permissions and connectivity.",
-      );
-      process.exitCode = 1;
-      break;
+      interrupted = true;
+      entry.failure =
+        error instanceof Error && /^Mint HTTP \d{3} /.test(error.message)
+          ? `${error.message.slice(0, 13)} — check inference permissions`
+          : "Could not start session. Check inference permissions and connectivity.";
     }
-  } else {
-    const result = await complete(
-      { name, arguments: JSON.stringify(args), call_id: "test" },
-      async (n, a) => lookup(n, a),
-    );
-    answer = JSON.parse(result.event.item.output).answer;
-    ok = expected.every((s) => answer.includes(s));
+    reports.push(liveEntry(entry, privateValues));
+    saveReport();
+    if (entry.failure) console.error("FAIL", question, entry.failure);
+    else {
+      passed++;
+      console.log("PASS", question);
+    }
+    if (interrupted) break;
+    continue;
   }
+  const result = await complete(
+    { name, arguments: JSON.stringify(args), call_id: "test" },
+    async (n, a) => lookup(n, a),
+  );
+  const answer = JSON.parse(result.event.item.output).answer;
+  const ok = expected.every((s) => answer.includes(s));
   if (ok) passed++;
   const status = ok ? "PASS" : "FAIL";
   console.log(status, question);
@@ -216,7 +230,14 @@ for (const [question, name, query, series, year, expected, source] of smoke
   );
 }
 const total = smoke ? 1 : cases.length;
-const summary = `${passed} passed, ${total - passed} failed`;
+const attempted = live ? reports.length - 1 : total;
+const summary =
+  `${passed} passed, ${attempted - passed} failed` +
+  (attempted < total ? `, ${total - attempted} not run` : "");
+if (live) {
+  reports.push(summary);
+  saveReport();
+}
 console.log(summary);
 if (!live)
   writeFileSync("RESULTS.md", lines.concat("", summary, "").join("\n"));

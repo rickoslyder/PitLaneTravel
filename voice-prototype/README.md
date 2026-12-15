@@ -36,7 +36,7 @@ The documented permissions are `tokens:mint` and `realtime:write` (Mint Client T
 
 For a metered browser session run `npm run live` and open the same loopback URL. Start the microphone and ask “When is the 2026 race at Silverstone?” Audio goes directly to the hosted service. Stop promptly. Billing includes silence at about $1.20 per open session hour. Browser tokens must be redeemed within 30 seconds from the exact local origin and sessions last at most five minutes. Only the single-use token is returned by the local mint endpoint. The CLI omits the browser origin and caps sessions at one minute. REALTIME_URL and REALTIME_MODEL override the secure socket URL and model identifier. Only use a trusted endpoint compatible with the same mint service.
 
-For the optional metered full suite run `npm run test:text -- --live`. This opens up to eleven separate sessions and leaves the offline report intact.
+For the optional metered full suite run `npm run test:text -- --live`. This opens up to eleven separate sessions and leaves the offline report intact. Both live commands replace the ignored RESULTS-live.md report and update it after each question. It contains the reply, lookup outputs, verdict and any failure reason. Treat the report as private. A session error stops the run and the summary distinguishes failed questions from those never run.
 
 ## Coverage and limitations
 

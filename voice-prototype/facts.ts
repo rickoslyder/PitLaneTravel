@@ -18,6 +18,7 @@ function normalize(input: string) {
   const text = input
     .toLowerCase()
     .normalize("NFKC")
+    .replace(/[’']s\b/g, "")
     .replace(/[’']/g, "")
     .replace(/\b(?:twenty[ -]first)\b/g, "21")
     .replace(/\b(?:september|sept)\b/g, "september")
@@ -100,26 +101,75 @@ function values(text: string) {
   return [...tokens, ...dates, ...labels];
 }
 
-export function verifiedReply(
+const filler = new Set(["at", "on", "the", "of", "in", "a", "an"]);
+function contentTokens(text: string) {
+  return text.split(" ").filter((word) => word && !filler.has(word));
+}
+
+function addsGap(reply: string, source: string) {
+  const gap =
+    /\b(?:does not|doesnt|didnt|no|not|without|lacks?|missing|omits?|unavailable|unannounced|unspecified|unknown|dont have|hasnt|isnt|havent|cant find|nothing about)\b/i;
+  return reply.split(/[.!?]+(?:\s+|$)|\n/).some((sentence) => {
+    const plain = sentence.replace(/[’']/g, "");
+    return gap.test(plain) && !contains(source, normalize(sentence));
+  });
+}
+
+export function replyFailure(
   reply: string,
   results: string[],
   question = "",
   required: string[] = [],
+  guideSearch = /\bguides?\b/i.test(question) ||
+    results.some((r) => r.includes(" — ")),
 ) {
   const text = normalize(reply);
-  if (!text || !results.length) return false;
+  if (!results.length) return "No lookup result received";
+  if (!text) return "Empty reply";
   const source = normalize(results.join(" "));
   const allowed = new Set([...values(source), ...values(normalize(question))]);
-  if (values(text).some((v) => !allowed.has(v))) return false;
+  const unsupported = values(text).find((v) => !allowed.has(v));
+  if (unsupported) return "Unsupported number, date, time, zone or price";
 
   for (const claim of text.match(
     /\b(sold out|free|cancelled|postponed|delayed|discount|guaranteed|refundable|vip|fees included|includes parking|reserved seats?|grandstand)\b/g,
   ) ?? [])
-    if (!contains(source, claim)) return false;
+    if (!contains(source, claim)) return "Unsupported claim";
+  const replyTokens = new Set(contentTokens(text));
+  const sourceTokens = new Set(contentTokens(source));
+  for (const fragment of required) {
+    const tokens = contentTokens(normalize(fragment));
+    if (!tokens.every((t) => sourceTokens.has(t)))
+      return `Lookup lacks required fact “${fragment}”`;
+    if (!tokens.every((t) => replyTokens.has(t)))
+      return `Reply lacks required fact “${fragment}”`;
+  }
+  if (text === source) return undefined;
+  if (guideSearch) {
+    if (addsGap(reply, source))
+      return "Added a gap absent from the guide record";
+    if (contentTokens(text).join(" ") !== contentTokens(source).join(" "))
+      return "Guide reply differs from the supplied title and description";
+    return undefined;
+  }
+  if (!source.includes("unknown") && addsGap(reply, source))
+    return "Added a gap absent from the lookup";
+  if (!matchesRecord(text, source, question, required.length > 0))
+    return "Incomplete or contradictory record details or missing-item wording";
+  return undefined;
+}
+
+export function verifiedReply(...args: Parameters<typeof replyFailure>) {
+  return replyFailure(...args) === undefined;
+}
+
+function matchesRecord(
+  text: string,
+  source: string,
+  question: string,
+  hasRequirements: boolean,
+) {
   const has = (fragment: string) => contains(text, normalize(fragment));
-  if (!required.every((f) => has(f) && contains(source, normalize(f))))
-    return false;
-  if (text === source) return true;
   if (
     source.includes("3 day general admission") &&
     source.includes("single day")
@@ -173,7 +223,7 @@ export function verifiedReply(
       has("time")
     );
   }
-  if (required.length) return true;
+  if (hasRequirements) return true;
   if (source.includes("qualifying") && /qualifying/i.test(question)) {
     const qualifying = source.split("qualifying ")[1]?.split(" time ")[0];
     if (qualifying)

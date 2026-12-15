@@ -69,6 +69,7 @@ button.onclick = async () => {
     window.addEventListener("pagehide", () => stop("Stopped"), { once: true });
     const send = (e: object) => socket.send(JSON.stringify(e));
     let answers: string[] = [],
+      guideSearch = false,
       question = "",
       transcript = "",
       audio: string[] = [],
@@ -94,6 +95,7 @@ button.onclick = async () => {
             turn++;
             playing?.stop();
             answers = [];
+            guideSearch = false;
             question = transcript = "";
             audio = [];
             status.value = "Hearing you…";
@@ -119,6 +121,7 @@ button.onclick = async () => {
             if (ended || turn !== current) return;
             const answer = result.answer;
             answers.push(answer);
+            guideSearch ||= e.name === "search_guides";
             log("calls", `${e.name} ${e.arguments} → ${answer}`);
             send(result.event);
             break;
@@ -136,7 +139,13 @@ button.onclick = async () => {
                 (i: { type: string }) => i.type === "function_call",
               )
             ) {
-              const approved = verifiedReply(transcript, answers, question);
+              const approved = verifiedReply(
+                transcript,
+                answers,
+                question,
+                [],
+                guideSearch,
+              );
               log(
                 "talk",
                 `Radio · ${approved ? transcript : answers.join(" ") || missing}`,
@@ -166,6 +175,7 @@ button.onclick = async () => {
                   : "Tone played · stop to reset";
               } else status.value = "Text only · unverified audio withheld";
               answers = [];
+              guideSearch = false;
             }
             transcript = "";
             audio = [];

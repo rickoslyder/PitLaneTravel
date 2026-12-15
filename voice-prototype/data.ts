@@ -11,12 +11,11 @@ const guides = readdirSync(new URL("../content/guides/", import.meta.url))
   .filter((x) => x.endsWith(".mdx"))
   .map((file) => {
     const source = `content/guides/${file}`;
-    const body = read(source);
+    const metadata = read(source).split(/^---\s*$/m)[1] ?? "";
     return {
       source,
-      body,
-      title: body.match(/^title: (.*)$/m)?.[1].replaceAll('"', "") ?? file,
-      description: body.match(/^description: (.*)$/m)?.[1] ?? "",
+      title: metadata.match(/^title: (.*)$/m)?.[1].replaceAll('"', "") ?? "",
+      description: metadata.match(/^description: (.*)$/m)?.[1] ?? "",
     };
   });
 const phoenix = read("content/guides/indycar-phoenix-2027-planner.mdx");
@@ -76,12 +75,15 @@ export function lookup(name: string, args: Record<string, unknown>): string {
     const terms = q.split(" ");
     return (
       guides
-        .filter((g) =>
-          terms.every((t) =>
-            norm(`${g.title} ${g.description} ${g.source}`)
-              .split(" ")
-              .includes(t),
-          ),
+        .filter(
+          (g) =>
+            g.title &&
+            g.description &&
+            terms.every((t) =>
+              norm(`${g.title} ${g.description} ${g.source}`)
+                .split(" ")
+                .includes(t),
+            ),
         )
         .slice(0, 3)
         .map((g) => `${g.title} — ${g.description}`)

@@ -246,3 +246,112 @@ test("Spoken dates and clocks accept equivalent forms and reject unsupported cla
   );
   assert.equal(verifiedReply(good, []), false);
 });
+
+import { replyFailure } from "./facts.ts";
+import { liveEntry } from "./report.ts";
+
+test("Japan sale facts allow filler words and reordered fragments on both sides", () => {
+  const source = lookup("tickets", {
+    query: "Japan",
+    series: "F1",
+    year: 2027,
+  });
+  const required = ["Nov 15, 2026, 11:00 JST"];
+  const reply =
+    "General sale opened on Sun, Nov 15, 2026, at 11:00 JST / 02:00 UK.";
+  assert.ok(verifiedReply(reply, [source], "", required));
+  assert.ok(
+    verifiedReply(
+      "At 11:00 JST on November 15, 2026, the general sale opened.",
+      [source],
+      "",
+      required,
+    ),
+  );
+  assert.equal(verifiedReply(reply, [source], "", ["JST early access"]), false);
+  assert.equal(
+    verifiedReply(`${reply} Early access.`, [source], "", ["early access"]),
+    false,
+  );
+  for (const invented of [
+    " November 16, 2026.",
+    " It costs $15.",
+    " Gate 42.",
+    " At 12:30 JST.",
+    " It sold out.",
+  ]) {
+    assert.equal(
+      verifiedReply(reply + invented, [source], "", required),
+      false,
+    );
+  }
+});
+
+test("Phoenix possessives preserve internal apostrophes and match Sunday", () => {
+  const source = lookup("tickets", {
+    query: "Phoenix",
+    series: "NASCAR",
+    year: 2027,
+  });
+  const required = ["Saturday", "NASCAR O'Reilly", "two-day", "Sunday"];
+  const reply =
+    "One Saturday ticket covers the Würth 250 and the NASCAR O'Reilly race. The two-day ticket adds Sunday's NASCAR Cup race.";
+  for (const wording of [
+    reply,
+    reply.replaceAll("'", "’"),
+    reply.replace("Sunday's", "Sunday"),
+  ]) {
+    assert.ok(verifiedReply(wording, [source], "", required));
+  }
+  assert.equal(
+    verifiedReply(reply.replace("O'Reilly", "Racing"), [source], "", required),
+    false,
+  );
+});
+
+test("Guide output permits its own description but no inferred gaps", () => {
+  const question = "Find a Phoenix 2027 IndyCar guide.";
+  const source = lookup("search_guides", { query: "Phoenix 2027" });
+  const required = ["Würth 250 planner and parking"];
+  assert.ok(verifiedReply(source, [source], question, required));
+  assert.ok(
+    verifiedReply(source.replaceAll('"', ""), [source], question, required),
+  );
+  for (const extra of [
+    "The guide does not include the exact date for the full event or what remains unannounced beyond that.",
+    "It doesn't mention parking.",
+    "No information is available.",
+    "I don't have that.",
+  ]) {
+    assert.match(
+      replyFailure(`${source} ${extra}`, [source], question, required) ?? "",
+      /gap|guide/i,
+    );
+  }
+  assert.ok(
+    verifiedReply("I don't have that", ["I don't have that"], question),
+  );
+});
+
+test("Live report retains verbatim content and failure reasons, excluding credentials", () => {
+  const sample = crypto.randomUUID();
+  const entry = {
+    question: "Which weekend?",
+    answer: "First line.\nSecond line!",
+    results: ["First record", "Second record"],
+  };
+  const report = liveEntry(entry, []);
+  assert.match(report, /PASS.*Which weekend/);
+  assert.match(report, /First line\.\n {4}Second line!/);
+  assert.match(report, /First record[\s\S]+Second record/);
+  const failed = liveEntry(
+    {
+      ...entry,
+      answer: `Authorization: Bearer ${sample}\n${sample}`,
+      failure: "Incomplete reply",
+    },
+    [sample],
+  );
+  assert.ok(failed.includes("FAIL") && failed.includes("Incomplete reply"));
+  assert.ok(!failed.includes(sample) && !failed.includes("Authorization"));
+});

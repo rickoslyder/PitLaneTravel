@@ -7,8 +7,8 @@ export function textTurn(
   token: string,
   origin?: string,
 ) {
-  return new Promise<{ answer: string; results: string[] }>(
-    (resolve, reject) => {
+  return new Promise<{ answer: string; results: string[]; failure?: string }>(
+    (resolve) => {
       const socket = new WebSocket(url, ["bearer", token], {
         origin,
         handshakeTimeout: 7000,
@@ -17,8 +17,13 @@ export function textTurn(
       let answer = "";
       const finish = (ok = false) => {
         clearTimeout(timer);
-        if (ok) resolve({ answer, results });
-        else reject(Error("Realtime turn failed"));
+        resolve({
+          answer,
+          results,
+          failure: ok
+            ? undefined
+            : "Session failed or timed out before completion",
+        });
         socket.close();
       };
       const timer = setTimeout(() => finish(), 25000);
