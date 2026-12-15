@@ -9,17 +9,17 @@
       {
         "name": "Buenos Aires Ezeiza International Airport",
         "code": "EZE",
-        "distance": null,
+        "distance": "about 20 km",
         "note": "By taxi, remis or app car.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Aeroparque Jorge Newbery",
         "code": "AEP",
-        "distance": null,
+        "distance": "about 30 km",
         "note": "By taxi or app car. You can also go by city bus or Subte through the centre.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

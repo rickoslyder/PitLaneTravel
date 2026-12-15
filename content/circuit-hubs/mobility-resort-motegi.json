@@ -11,25 +11,25 @@
       {
         "name": "Tokyo Haneda",
         "code": "HND",
-        "distance": null,
+        "distance": "about 155 km",
         "note": "take the train to Tokyo Station, then the Shinkansen to Utsunomiya (about 50 minutes). From there it's about 50 minutes by hire car or taxi, or take the GP Express bus.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Tokyo Narita",
         "code": "NRT",
-        "distance": null,
+        "distance": "about 125 km",
         "note": "take the train through Tokyo to Utsunomiya, then the bus or shuttle.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Ibaraki Airport",
         "code": "IBR",
-        "distance": null,
+        "distance": "about 60 km, about 80 minutes by road",
         "note": "go by car, or by JR to Mito Station and then the bus.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

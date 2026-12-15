@@ -2143,12 +2143,14 @@ describe("published travel content on circuit hubs", () => {
     }
   })
 
-  it("restores the official Mandalika bypass time", () => {
+  it("restores the official Mandalika bypass time and distance", () => {
     const { hub, html } = render(
       published("Pertamina Mandalika International Circuit")
     )
     const lop = hub.airports.find(airport => airport.key === "LOP")
-    expect(lop?.distance).toBe("about 25–30 minutes")
+    expect(lop?.distance).toBe(
+      "about 17–20 km (11–12 miles), about 25–30 minutes"
+    )
     expect(html).toContain("about 25–30 minutes")
     expect(html).toContain("BIL–Mandalika bypass")
     expect(html).not.toMatch(/30 minutes by road/)

@@ -9,17 +9,17 @@
       {
         "name": "Groningen Airport Eelde",
         "code": "GRQ",
-        "distance": null,
+        "distance": "about 27 km",
         "note": "By taxi or hire car.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Amsterdam Schiphol",
         "code": "AMS",
-        "distance": null,
+        "distance": "about 190 km",
         "note": "take the NS train to Assen, then the shuttle bus. Check the NS journey planner for changes.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

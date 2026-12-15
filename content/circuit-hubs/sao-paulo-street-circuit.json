@@ -8,17 +8,17 @@
       {
         "name": "São Paulo/Congonhas",
         "code": "CGH",
-        "distance": null,
+        "distance": "about 16 km",
         "note": "By taxi or app car.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "São Paulo/Guarulhos International",
         "code": "GRU",
-        "distance": null,
+        "distance": "about 24 km",
         "note": "By taxi or app car.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

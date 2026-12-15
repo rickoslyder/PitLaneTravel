@@ -474,6 +474,43 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/4.0"
   },
   {
+    circuitSlug: "balaton-park-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Laszlo Szilagyi",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Balaton_Park_Circuit_-_Pitlane.jpg",
+    credit:
+      "Photo: Laszlo Szilagyi, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Balaton_Park_Circuit_-_Pitlane.jpg" target="_blank" rel="noopener noreferrer">Laszlo Szilagyi</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Balaton_Park_Circuit_-_Pitlane.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    alt: "The pit lane at Balaton Park Circuit in low sun, with the glazed control tower above the pit garages and the sun flaring behind it."
+  },
+  {
+    circuitSlug: "brands-hatch",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Matt Buck",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Brands_Hatch_Sheene_Curve_2018_(45518207712).jpg",
+    credit: "Photo: Matt Buck, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Brands_Hatch_Sheene_Curve_2018_(45518207712).jpg" target="_blank" rel="noopener noreferrer">Matt Buck</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Brands_Hatch_Sheene_Curve_2018_(45518207712).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    alt: "Sheene Curve at Brands Hatch seen from the grandstand, the track sweeping between grass banks and trees while spectators watch from the hillside."
+  },
+  {
     circuitSlug: "chang-international-circuit",
     slot: "photo-hero",
     sizes: [
@@ -965,6 +1002,25 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Zandvoort_motor_racing_circuit.jpg" target="_blank" rel="noopener noreferrer">Steve Knight</a>, via <a href="https://commons.wikimedia.org/wiki/File:Zandvoort_motor_racing_circuit.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
     licence: "CC BY 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+  },
+  {
+    circuitSlug: "fuji-speedway",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "MATSUOKA Kohei",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Fuji_Speedway_with_Mount_Fuji.jpg",
+    credit: "Photo: MATSUOKA Kohei, CC BY 2.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Fuji_Speedway_with_Mount_Fuji.jpg" target="_blank" rel="noopener noreferrer">MATSUOKA Kohei</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Fuji_Speedway_with_Mount_Fuji.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    alt: "Snow-capped Mount Fuji rising behind the main grandstand and pit lane at Fuji Speedway, with a tall scoreboard tower to the left and fans along the catch fence.",
+    caption: "Mount Fuji over the main grandstand at Fuji Speedway, May 2007."
   },
   {
     circuitSlug: "hungaroring",
@@ -1509,6 +1565,47 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       "https://commons.wikimedia.org/wiki/File:200127-H-PX819-0092.jpg"
   },
   {
+    circuitSlug: "mobility-resort-motegi",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Abasaa",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Super_Speedway_(Twin_Ring_Motegi)_01.JPG",
+    credit: "Photo: Abasaa, public domain, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Super_Speedway_(Twin_Ring_Motegi)_01.JPG" target="_blank" rel="noopener noreferrer">Abasaa</a>, via <a href="https://commons.wikimedia.org/wiki/File:Super_Speedway_(Twin_Ring_Motegi)_01.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:Super_Speedway_(Twin_Ring_Motegi)_01.JPG" target="_blank" rel="noopener noreferrer">Public domain</a>',
+    licence: "Public domain",
+    licenceUrl:
+      "https://commons.wikimedia.org/wiki/File:Super_Speedway_(Twin_Ring_Motegi)_01.JPG",
+    alt: "Empty orange grandstand seats looking across the banked oval at Mobility Resort Motegi to the pit building and wooded hills beyond.",
+    caption:
+      "The oval at Mobility Resort Motegi, seen from the main grandstand in November 2020. MotoGP races on the venue's road course."
+  },
+  {
+    circuitSlug: "nashville-superspeedway",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Eddie Maloney",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:EM_NASHVILLE_SUPERSPEEDWAY_(3283565118).jpg",
+    credit:
+      "Photo: Eddie Maloney, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:EM_NASHVILLE_SUPERSPEEDWAY_(3283565118).jpg" target="_blank" rel="noopener noreferrer">Eddie Maloney</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:EM_NASHVILLE_SUPERSPEEDWAY_(3283565118).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    alt: "The grandstand at Nashville Superspeedway, with its glass-fronted tower and rows of floodlight masts, seen across brown grass under an overcast sky.",
+    caption: "The grandstand at Nashville Superspeedway, February 2009."
+  },
+  {
     circuitSlug: "pertamina-mandalika-international-circuit",
     slot: "photo-hero",
     sizes: [
@@ -1572,6 +1669,24 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Sepang_International_Circuit.JPG" target="_blank" rel="noopener noreferrer">mondayblues</a>, via <a href="https://commons.wikimedia.org/wiki/File:Sepang_International_Circuit.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
     licence: "CC BY-SA 3.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+  },
+  {
+    circuitSlug: "phillip-island-grand-prix-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Tom Reynolds",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Gardner_Straight_at_Phillip_Island_GP_Circuit_(16230483074).jpg",
+    credit: "Photo: Tom Reynolds, CC BY 2.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Gardner_Straight_at_Phillip_Island_GP_Circuit_(16230483074).jpg" target="_blank" rel="noopener noreferrer">Tom Reynolds</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Gardner_Straight_at_Phillip_Island_GP_Circuit_(16230483074).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    alt: "Gardner Straight at Phillip Island Grand Prix Circuit on a sunny day, with the empty track and pit lane leading to the control tower and pit building."
   },
   {
     circuitSlug: "red-bull-ring",
@@ -1782,6 +1897,29 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Copse_A_Stand,_Silverstone_-_geograph.org.uk_-_4586496.jpg" target="_blank" rel="noopener noreferrer">Ian S</a>, via <a href="https://commons.wikimedia.org/wiki/File:Copse_A_Stand,_Silverstone_-_geograph.org.uk_-_4586496.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
     licence: "CC BY-SA 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+  },
+  {
+    circuitSlug:
+      "streets-of-washington-temporary-circuit-around-the-national-mall",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Sgt. 1st Class Curt Loter",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Freedom_250_Grand_Prix_9884082.jpg",
+    credit:
+      "Photo: Sgt. 1st Class Curt Loter, public domain, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Freedom_250_Grand_Prix_9884082.jpg" target="_blank" rel="noopener noreferrer">Sgt. 1st Class Curt Loter</a>, via <a href="https://commons.wikimedia.org/wiki/File:Freedom_250_Grand_Prix_9884082.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://commons.wikimedia.org/wiki/File:Freedom_250_Grand_Prix_9884082.jpg" target="_blank" rel="noopener noreferrer">Public domain</a>',
+    licence: "Public domain",
+    licenceUrl:
+      "https://commons.wikimedia.org/wiki/File:Freedom_250_Grand_Prix_9884082.jpg",
+    alt: "A silver IndyCar with red stripes and white stars at the front of a line of race cars on a city street, with the dome of the U.S. Capitol beyond the catch fencing.",
+    caption:
+      "IndyCars on the Streets of Washington circuit at the Freedom 250 Grand Prix, August 23, 2026."
   },
   {
     circuitSlug: "suzuka-international-racing-course",

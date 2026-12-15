@@ -1,0 +1,81 @@
+/* Photograph credits: the list of places a photograph is used. On phones
+   each place is a 44px row, so each link is an easy tap, and the commas and
+   full stop of the sentence are dropped. From 640px the list closes the
+   page's sentence: "Used on A, B."
+   The grid and the card frame are utility classes in the page. */
+
+.photograph-credit-use {
+  display: block;
+}
+
+.photograph-credit-use:first-child {
+  margin-top: 0.125rem;
+}
+
+.photograph-credit-use-sep,
+.photograph-credit-use-end {
+  display: none;
+}
+
+.photograph-credit-use-link {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border-radius: calc(var(--radius) - 2px);
+}
+
+@media (min-width: 640px) {
+  .photograph-credit-use,
+  .photograph-credit-use-sep,
+  .photograph-credit-use-end {
+    display: inline;
+  }
+
+  .photograph-credit-use:first-child {
+    margin-top: 0;
+  }
+
+  .photograph-credit-use-link {
+    display: inline;
+    min-height: 0;
+  }
+}
+
+.photograph-credit-use-link:hover {
+  color: hsl(var(--foreground));
+}
+
+/* A visible keyboard focus ring in both themes: ink on paper, paper on ink. */
+.photograph-credit-use-link:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+/* The credit pill on a card may run the card's width, so a long name wraps
+   there instead of inside the 12rem chip a small race card uses. */
+@media (max-width: 767px) {
+  [data-photograph-credit-card] .race-photo-credit-pill {
+    max-width: 100%;
+  }
+}
+
+/* The pill is one short line. On phones its tap area reaches 44px up over
+   the photograph, so no other target is covered. The open credit sits in
+   that area, a few pixels above the pill, so it stacks above it and its
+   links take the tap. */
+@media (max-width: 639px) {
+  [data-photograph-credit-card] .race-photo-credit-pill {
+    position: relative;
+  }
+
+  [data-photograph-credit-card] .race-photo-credit-pill::before {
+    content: "";
+    position: absolute;
+    inset: -1.625rem 0 0;
+  }
+
+  [data-photograph-credit-card] .race-photo-credit-details {
+    position: relative;
+    z-index: 1;
+  }
+}

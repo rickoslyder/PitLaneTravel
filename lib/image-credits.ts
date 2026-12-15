@@ -72,6 +72,7 @@ const CIRCUIT_NAMES = [
   "Red Bull Ring",
   "Shanghai International Circuit",
   "Streets of St. Petersburg",
+  "Streets of Washington (temporary circuit around the National Mall)",
   "Silverstone Circuit",
   "Suzuka International Racing Course",
   "TT Circuit Assen",

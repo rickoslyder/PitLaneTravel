@@ -8,17 +8,17 @@
       {
         "name": "Goiânia Santa Genoveva International Airport",
         "code": "GYN",
-        "distance": null,
+        "distance": "about 17 km",
         "note": "Take a taxi or app car, or a city bus to Terminal Praça da Bíblia, then the event shuttle bus.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Brasília International Airport",
         "code": "BSB",
-        "distance": null,
+        "distance": "about 205 km",
         "note": "Hire a car or take an intercity coach to Goiânia.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

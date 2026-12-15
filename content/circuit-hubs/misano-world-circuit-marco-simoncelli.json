@@ -9,17 +9,17 @@
       {
         "name": "Federico Fellini Rimini Airport",
         "code": "RMI",
-        "distance": null,
+        "distance": "about 17 km",
         "note": "By taxi or car.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Bologna Guglielmo Marconi",
         "code": "BLQ",
-        "distance": null,
+        "distance": "about 145 km",
         "note": "via the A14. Or take the train to Riccione or Rimini, then the event shuttle.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

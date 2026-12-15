@@ -156,7 +156,7 @@ describe("airportsForCircuit", () => {
       description: null,
       address: null,
       placeId: null,
-      distanceFromCircuit: null,
+      distanceFromCircuit: "8",
       transferTime: "About 10 minutes",
       timezone: null
     })
