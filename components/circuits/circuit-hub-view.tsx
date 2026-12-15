@@ -1031,14 +1031,23 @@ export function CircuitHubView({
     indycar,
     hub.path
   )
-  const navItems = [
-    ...hub.sections
-      .filter(section => section.id !== "key-facts")
+  // In page order: the IndyCar block follows races, tickets and seating.
+  const beforeIndyCar: readonly CircuitHubSectionId[] = [
+    "races",
+    "tickets",
+    "seating"
+  ]
+  const sectionItems = (ids: (id: CircuitHubSectionId) => boolean) =>
+    hub.sections
+      .filter(section => section.id !== "key-facts" && ids(section.id))
       .map(section => ({
         target: circuitHubSectionHeadingId(section.id),
         label: CIRCUIT_HUB_NAV_LABELS[section.id]
-      })),
-    ...(indycar ? [{ target: "indycar", label: "IndyCar" }] : [])
+      }))
+  const navItems = [
+    ...sectionItems(id => beforeIndyCar.includes(id)),
+    ...(indycar ? [{ target: "indycar", label: "IndyCar" }] : []),
+    ...sectionItems(id => !beforeIndyCar.includes(id))
   ]
   // A page with nothing but its hero shows no extra drawings or maps.
   const showVisuals = hub.sections.length > 0 || indycar !== null

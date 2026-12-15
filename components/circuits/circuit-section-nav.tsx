@@ -60,9 +60,13 @@ export function CircuitSectionNav({
   }, [items])
 
   useEffect(() => {
+    // In page order, so the mark never depends on the order of the links.
     const elements = items
       .map(item => document.getElementById(item.target))
       .filter((element): element is HTMLElement => element !== null)
+      .sort((a, b) =>
+        a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+      )
     if (elements.length === 0) return
 
     let frame = 0
