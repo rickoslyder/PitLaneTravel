@@ -18,16 +18,22 @@ import { slugify } from "@/lib/series"
  */
 export type CompletedHeroPhoto = IndyCarPhotoImage & {
   sourceName?: string
+  /** The circuit this photograph shows: always the race's own circuit. */
+  circuitSlug?: string
   /** A narrower file for phones, when the photograph has one. */
   mobile?: IndyCarPhotoImage
 }
 
 /**
- * Freedom-of-panorama limits apply in these countries: a photograph of a
- * modern building or stand needs a free licence on its own file page, so the
- * shared circuit photographs are not reused for them.
+ * A photograph of a modern building or stand in France, Qatar or Bahrain needs
+ * a free licence stated on its own file page, so a borrowed photograph must
+ * carry one. Every credited photograph here does; this keeps it so.
  */
-const PANORAMA_LIMITED_COUNTRIES = new Set(["qatar", "bahrain", "france"])
+const FREE_LICENCE = /^(?:CC BY|CC0|Public domain)/i
+
+function isFree(licence: string): boolean {
+  return FREE_LICENCE.test(licence.trim())
+}
 
 function sourceNameFor(url: string): string | undefined {
   const host = new URL(url).hostname.replace(/^www\./, "")
@@ -138,8 +144,9 @@ function cardPhotoFor(
  * Order: (1) a photograph filed for another season of this series at this
  * circuit, (2) the IndyCar venue photograph, or the circuit guide's hero
  * photograph. A photograph of another venue or of another series' cars is
- * never borrowed: with none left, the hero keeps the circuit drawing. Every candidate carries a credit; none is
- * returned without one. Null leaves the hero on the circuit drawing.
+ * never borrowed: with none left, the hero keeps the circuit drawing. Every
+ * candidate carries a free-licence credit, and `circuitSlug` on the result is
+ * the race's own circuit.
  */
 export function completedRaceHeroPhoto(
   race: CompletedHeroInput,
@@ -149,18 +156,16 @@ export function completedRaceHeroPhoto(
   if (!slug) return null
   const seriesSlug = race.series?.slug?.trim().toLowerCase() ?? null
 
+  const circuitName = race.circuit?.name?.trim()
+  const circuitSlug = circuitName ? slugify(circuitName) : null
+
   const sameSeries = cardPhotoFor(
     circuitRaces,
     ref => ref.slug !== slug && ref.seriesSlug === seriesSlug
   )
-  if (sameSeries) return fromRaceCardPhoto(sameSeries)
-
-  const country = (race.circuit?.country ?? race.country ?? "")
-    .trim()
-    .toLowerCase()
-  const panoramaLimited = PANORAMA_LIMITED_COUNTRIES.has(country)
-  const circuitName = race.circuit?.name?.trim()
-  const circuitSlug = circuitName ? slugify(circuitName) : null
+  if (sameSeries && circuitSlug && isFree(sameSeries.licence)) {
+    return { ...fromRaceCardPhoto(sameSeries), circuitSlug }
+  }
 
   if (circuitSlug && seriesSlug === "indycar") {
     const venue = INDYCAR_VENUE_PHOTOS[circuitSlug]
@@ -169,18 +174,21 @@ export function completedRaceHeroPhoto(
       venue?.overview ??
       venue?.["where-to-sit"] ??
       venue?.["getting-there"]
-    if (photo) return { ...photo, mobile: venue?.["hero-mobile"] }
+    if (photo && isFree(photo.licence)) {
+      return { ...photo, circuitSlug, mobile: venue?.["hero-mobile"] }
+    }
   }
 
-  if (circuitSlug && !panoramaLimited) {
+  if (circuitSlug) {
     const hero = CIRCUIT_PHOTOS.find(
       photo =>
         photo.circuitSlug === circuitSlug &&
         photo.slot === "photo-hero" &&
-        !photo.night
+        !photo.night &&
+        isFree(photo.licence)
     )
     const converted = hero ? fromCircuitPhoto(hero, circuitName ?? "") : null
-    if (converted) return converted
+    if (converted) return { ...converted, circuitSlug: hero?.circuitSlug }
   }
 
   return null

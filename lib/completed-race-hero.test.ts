@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 import { completedRaceHeroPhoto } from "./completed-race-hero"
 import { isMissingRaceImage } from "./race-image"
 import { IMAGE_CREDIT_PHOTOS, photographFileKey } from "./image-credits"
+import { slugify } from "./series"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
 import { INDYCAR_VENUE_PHOTOS } from "@/data/indycar-venue-photos"
 
@@ -26,6 +27,8 @@ describe("completedRaceHeroPhoto", () => {
   })
 
   it("does not borrow a photograph filed for a race at another circuit", () => {
+    // The 2027 Australian round is filed with an Adelaide photograph; this
+    // race is at Phillip Island and is not in the same-circuit list for it.
     const photo = completedRaceHeroPhoto(
       {
         slug: "grand-prix-of-australia-2026-motogp-2026",
@@ -42,7 +45,8 @@ describe("completedRaceHeroPhoto", () => {
         }
       ]
     )
-    expect(photo).toBeNull()
+    expect(photo?.src).not.toContain("adelaide")
+    expect(photo?.circuitSlug).toBe("phillip-island-grand-prix-circuit")
   })
 
   it("does not borrow a photograph of another series' cars", () => {
@@ -151,28 +155,88 @@ describe("completedRaceHeroPhoto", () => {
     }
   })
 
-  it("skips the shared circuit photograph in France, Qatar and Bahrain", () => {
-    for (const country of ["France", "Qatar", "Bahrain"]) {
+  it("uses the circuit's own guide photograph in France, Qatar and Bahrain too, with its free licence", () => {
+    for (const [name, country] of [
+      ["Lusail International Circuit", "Qatar"],
+      ["Bahrain International Circuit", "Bahrain"],
+      ["Circuit de la Sarthe", "France"]
+    ] as const) {
       const photo = completedRaceHeroPhoto(
         {
           slug: "some-race-2026-wec-2026",
           series: { slug: "wec" },
-          circuit: { name: "Albert Park Circuit", country }
+          circuit: { name, country }
         },
         []
       )
-      expect(photo, country).toBeNull()
+      if (!photo) continue
+      expect(photo.circuitSlug, name).toBe(slugify(name))
+      expect(photo.licence, name).toMatch(/^(CC|Public domain)/)
     }
+  })
+
+  it("always shows the race's own circuit: the photo's circuit slug equals the race's", () => {
+    const circuits = [
+      ["Autodromo Enzo e Dino Ferrari", "wec"],
+      ["Petronas Sepang International Circuit", "f1"],
+      ["Jeddah Corniche Circuit", "formula-e"],
+      ["Circuit of the Americas", "wec"],
+      ["Lusail International Circuit", "wec"],
+      ["Road America", "indycar"],
+      ["MotorLand Aragón", "motogp"],
+      ["Tempelhof Airport Street Circuit", "formula-e"],
+      ...Object.keys(INDYCAR_VENUE_PHOTOS).map(
+        slug => [slug.replace(/-/g, " "), "indycar"] as const
+      )
+    ] as const
+    const refs = RACE_CARD_PHOTOS.flatMap(photo =>
+      photo.races.map(race => ({
+        slug: race.slug,
+        seriesSlug: race.slug.replace(
+          /^.*-(f1|motogp|wec|indycar|formula-e)-20\d\d$/,
+          "$1"
+        )
+      }))
+    )
+    let checked = 0
+    for (const [name, series] of circuits) {
+      const photo = completedRaceHeroPhoto(
+        {
+          slug: `x-2026-${series}-2026`,
+          series: { slug: series },
+          circuit: { name, country: "United States" }
+        },
+        []
+      )
+      if (!photo) continue
+      checked += 1
+      expect(photo.circuitSlug, name).toBe(slugify(name))
+    }
+    expect(checked).toBeGreaterThan(5)
+    // An edition photograph is only used when the race list puts that race at
+    // this circuit.
+    const aragon = completedRaceHeroPhoto(
+      {
+        slug: "grand-prix-of-aragon-2026-motogp-2026",
+        series: { slug: "motogp" },
+        circuit: { name: "MotorLand Aragón", country: "Spain" }
+      },
+      refs.filter(ref => ref.slug.includes("aragon"))
+    )
+    expect(aragon?.circuitSlug).toBe(slugify("MotorLand Aragón"))
     expect(
       completedRaceHeroPhoto(
         {
-          slug: "some-race-2026-wec-2026",
-          series: { slug: "wec" },
-          circuit: { name: "Albert Park Circuit", country: "Australia" }
+          slug: "some-race-2026-motogp-2026",
+          series: { slug: "motogp" },
+          circuit: {
+            name: "A Circuit With No Guide Photograph",
+            country: "Australia"
+          }
         },
         []
-      )?.src
-    ).toContain("albert-park-circuit")
+      )
+    ).toBeNull()
   })
 
   it("only returns photographs that are on the image credits page", () => {
