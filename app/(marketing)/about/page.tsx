@@ -66,8 +66,9 @@ export default async function AboutPage() {
               <Heart className="text-foreground mx-auto mb-4 size-8" />
               <h3 className="mb-2 text-xl font-semibold">Six series</h3>
               <p className="text-muted-foreground">
-                F1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E, side
-                by side.
+                {
+                  "F1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E, side by side."
+                }
               </p>
             </CardContent>
           </Card>
