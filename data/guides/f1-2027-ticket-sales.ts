@@ -150,10 +150,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "São Paulo (Nov 5–7, sprint)",
-    "onSaleDate": "All 12 sectors on Eventim were marked \"Encerrado\" (sales closed) on Dec 13, 2026; sector prices are no longer listed for sale. Eventim says each buyer can buy up to 4 tickets per CPF, the Brazilian tax ID number. The promoter says the Porto Bank presale opened Mon, Nov 9, 2026, the American Express presale opened Thu, Nov 12, 2026, both at 12:00 BRT / 15:00 UK, and general sale opened Mon, Nov 16, 2026 (checked Dec 13, 2026)",
-    "seller": "Eventim (official São Paulo GP seller) / F1 store",
-    "status": "Sales closed: **Confirmed**. Phase dates: **Confirmed**",
-    "source": "[eventim.com.br/f1saopaulo](https://www.eventim.com.br/f1saopaulo) · Dec 13; phase dates: [f1saopaulo.com.br news, Nov 9, 2026](https://f1saopaulo.com.br/noticias/pre-venda-de-ingressos-para-gp-sao-paulo-de-2027-comeca-nesta-segunda-ao-meio-dia/) · Dec 13"
+    "onSaleDate": "On sale on the F1 store, which lists a 3-Day Pass in the Gabriel Bortoleto Grandstand (covered) at $1,313.00 (checked Dec 15, 2026). On Eventim, 12 of the 13 areas were marked \"Encerrado\" (sales closed), all but the F1 Fanzone (checked Dec 15, 2026). Eventim says each buyer can buy up to 4 tickets per CPF, the Brazilian tax ID number. The promoter says the Porto Bank presale opened Mon, Nov 9, 2026, the American Express presale opened Thu, Nov 12, 2026, both at 12:00 BRT / 15:00 UK, and general sale opened Mon, Nov 16, 2026 (checked Dec 13, 2026)",
+    "seller": "F1 store / Eventim (official São Paulo GP seller)",
+    "status": "On sale: **Confirmed** on the F1 store. Eventim: **Confirmed** closed for 12 of 13 areas. Phase dates: **Confirmed**",
+    "source": "[F1 store São Paulo page](https://ticketing.formula1.com/brazil/) · Dec 15; [eventim.com.br/f1saopaulo](https://www.eventim.com.br/f1saopaulo) · Dec 15; phase dates: [f1saopaulo.com.br news, Nov 9, 2026](https://f1saopaulo.com.br/noticias/pre-venda-de-ingressos-para-gp-sao-paulo-de-2027-comeca-nesta-segunda-ao-meio-dia/) · Dec 13"
   },
   {
     "race": "Las Vegas (Nov 18–20; Saturday race)",
