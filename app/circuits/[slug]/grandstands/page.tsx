@@ -150,8 +150,6 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
         </div>
       )}
 
-      <GrandstandAtAGlance circuitSlug={slug} grandstands={ranked} />
-
       {isChang ? (
         <>
           <p className="text-muted-foreground max-w-reading text-base">
@@ -222,6 +220,9 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
           grandstands={ranked}
           fanNotes={fanNotes}
           standPhotos={standPhotos}
+          glance={
+            <GrandstandAtAGlance circuitSlug={slug} grandstands={ranked} />
+          }
           tickets={<GrandstandTicketsCta race={raceLink} />}
         />
       </SeatingSyncProvider>

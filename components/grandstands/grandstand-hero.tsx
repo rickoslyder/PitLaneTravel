@@ -30,7 +30,7 @@ export function GrandstandHero({
           alt={photo.alt}
           fetchPriority="high"
           decoding="async"
-          className="aspect-[4/3] h-auto w-full object-cover sm:aspect-[16/7] md:[grid-area:1/1]"
+          className="aspect-[16/9] h-auto w-full object-cover sm:aspect-[16/7] md:[grid-area:1/1]"
         />
         <div className="space-y-2 py-4 md:self-end md:bg-gradient-to-t md:from-black/80 md:via-black/45 md:to-transparent md:p-8 md:pt-24 md:[grid-area:1/1]">
           <h1 className="text-h1 text-foreground font-bold md:text-white">

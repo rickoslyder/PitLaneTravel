@@ -23,6 +23,7 @@ export function GrandstandGuide({
   grandstands,
   fanNotes = null,
   standPhotos,
+  glance,
   tickets
 }: {
   circuitName: string
@@ -33,6 +34,8 @@ export function GrandstandGuide({
   fanNotes?: readonly CircuitFanNote[] | null
   /** Licensed photographs of single stands, by stand slug. */
   standPhotos?: Record<string, GrandstandPhoto>
+  /** The at-a-glance cards, shown right under the comparison table. */
+  glance?: ReactNode
   tickets?: ReactNode
 }) {
   const [filters, setFilters] = useState<GrandstandFilters>(
@@ -55,6 +58,7 @@ export function GrandstandGuide({
       filters={filters}
       onFiltersChange={setFilters}
     >
+      {glance}
       {tickets}
       {/* With no seating map and no track map, the slot stays empty. */}
       {/* Map and fan notes sit side by side on wide screens. */}
