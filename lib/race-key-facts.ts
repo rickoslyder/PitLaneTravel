@@ -20,6 +20,8 @@ export interface RaceKeyFactsTicket {
   sellerName: string
   prices?: RaceTicketPrices
   onSaleSourceUrl?: string
+  singleDayOnSaleDate?: string
+  singleDayOnSaleSourceUrl?: string
 }
 
 export interface RaceKeyFacts {
@@ -96,7 +98,15 @@ export function ticketKeyFact(
     sellerUrl,
     sellerName: entry.sellerName,
     ...(entry.prices ? { prices: entry.prices } : {}),
-    ...(entry.onSaleSourceUrl ? { onSaleSourceUrl: entry.onSaleSourceUrl } : {})
+    ...(entry.onSaleSourceUrl
+      ? { onSaleSourceUrl: entry.onSaleSourceUrl }
+      : {}),
+    ...(entry.singleDayOnSaleDate
+      ? { singleDayOnSaleDate: entry.singleDayOnSaleDate }
+      : {}),
+    ...(entry.singleDayOnSaleSourceUrl
+      ? { singleDayOnSaleSourceUrl: entry.singleDayOnSaleSourceUrl }
+      : {})
   }
 }
 

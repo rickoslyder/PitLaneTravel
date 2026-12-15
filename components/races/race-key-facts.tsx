@@ -2,6 +2,7 @@ import { finishedRaceSentence } from "@/lib/replaced-rounds"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import { formatDistanceKm } from "@/lib/format-distance"
+import { formatIsoCalendarDay } from "@/lib/race-datetime"
 import { raceKeyFacts, type RaceKeyFactsTicket } from "@/lib/race-key-facts"
 import { raceAtAGlance, type RaceAtAGlance } from "@/lib/race-page-overrides"
 import type { RaceWithDetails } from "@/types/race"
@@ -157,6 +158,23 @@ export function RaceKeyFacts({
               >
                 {facts.ticket.sellerName}
               </a>
+            </Row>
+          ) : null}
+          {!facts.finished && facts.ticket?.singleDayOnSaleDate ? (
+            <Row term="Single-day tickets">
+              Go on sale{" "}
+              {formatIsoCalendarDay(facts.ticket.singleDayOnSaleDate)}
+              {facts.ticket.singleDayOnSaleSourceUrl ? (
+                <>
+                  {" "}
+                  (
+                  <ExternalLink href={facts.ticket.singleDayOnSaleSourceUrl}>
+                    official
+                  </ExternalLink>
+                  )
+                </>
+              ) : null}
+              .
             </Row>
           ) : null}
           {!facts.finished && facts.ticket?.prices ? (

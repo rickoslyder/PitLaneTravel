@@ -32,6 +32,14 @@ export interface RaceTicketStatusEntry {
   onSaleDate?: string
   /** The official announcement that gives `onSaleDate`. */
   onSaleSourceUrl?: string
+  /**
+   * yyyy-MM-dd that single-day tickets open, when that differs from the main
+   * sale and an official source gives it. Kept apart from `onSaleDate` so a
+   * race already on general sale does not read as opening on this date.
+   */
+  singleDayOnSaleDate?: string
+  /** The official announcement that gives `singleDayOnSaleDate`. */
+  singleDayOnSaleSourceUrl?: string
   prices?: RaceTicketPrices
   /**
    * This check is newer than the stored ticket rows, so the Tickets tab shows
@@ -713,8 +721,9 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     checkedOn: "2026-12-15",
     sellerUrl: "https://www.gpstpete.com/buy-tickets/ticket-options",
     sellerName: "Firestone Grand Prix of St. Petersburg ticket page",
-    onSaleDate: "2027-01-07",
-    onSaleSourceUrl: "https://www.gpstpete.com/buy-tickets/ticket-options"
+    singleDayOnSaleDate: "2027-01-07",
+    singleDayOnSaleSourceUrl:
+      "https://www.gpstpete.com/buy-tickets/ticket-options"
   },
   "indy-grand-prix-at-barber-2027-indycar-2027": {
     status: "on_sale",
