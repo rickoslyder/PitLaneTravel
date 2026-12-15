@@ -154,6 +154,88 @@ const FRANCE_MOTOGP_2027_PRICES: RaceTicketPrices = {
   note: "Prices are in euros, before handling and delivery fees. The organiser's resale platform lists grandstand tickets that fans put up for sale."
 }
 
+const IMOLA_WEC_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "Weekend general admission is €55 until December 31, 2026, then €60 from January 1, 2027 and €65 from April 5, 2027",
+  lines: [
+    {
+      label: "Weekend general admission, three days, early-bird phase 1",
+      price: "€55"
+    },
+    {
+      label: "Weekend general admission, three days, early-bird phase 2",
+      price: "€60"
+    },
+    {
+      label: "Weekend general admission, three days, event week",
+      price: "€65"
+    },
+    { label: "Friday general admission", price: "From €22" },
+    { label: "Saturday general admission", price: "From €33" },
+    { label: "Sunday general admission (race day)", price: "From €45" },
+    {
+      label: "Weekend general admission with paddock",
+      price: "From €125"
+    },
+    {
+      label: "Weekend general admission with paddock and pit walk",
+      price: "From €140"
+    },
+    {
+      label: "Weekend general admission, ages 13 to 24 and over 65",
+      price: "From €35"
+    },
+    {
+      label: "General admission, children aged 12 and under",
+      price: "Free"
+    }
+  ],
+  note: "Prices are in euros including VAT, from the circuit's 2027 price list. Early-bird phase 1 runs to December 31, 2026 and phase 2 from January 1, 2027 to the week of the event. Tickets are not personalized, seating in the open grandstands is unreserved, and paddock and pit walk access is sold as an add-on. Children pay for paddock and pit walk access."
+}
+
+const LE_MANS_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "Entry tickets are €126 for the full week, €112 for the Saturday and Sunday of the race, or from €47 for a practice day",
+  lines: [
+    { label: "Full week entry, June 6–13, 2027", price: "€126" },
+    {
+      label: "Race entry, Saturday June 12 and Sunday June 13, 2027",
+      price: "€112"
+    },
+    {
+      label: "Practice entry, Wednesday June 9 and Thursday June 10, 2027",
+      price: "€71"
+    },
+    { label: "Practice entry, Thursday June 10, 2027", price: "€57" },
+    { label: "Practice entry, Wednesday June 9, 2027", price: "€47" },
+    { label: "Race day entry, Sunday June 13, 2027", price: "€77" },
+    { label: "Test Day entry, Sunday June 6, 2027", price: "€33" },
+    { label: "Grandstands package, June 6–13, 2027", price: "€205" },
+    {
+      label: "Prairie camping area, one pitch for a tent, June 7–13, 2027",
+      price: "€88"
+    }
+  ],
+  note: "Green tickets, for spectators who travel to the circuit by a more sustainable means, cost the same as the entry tickets. Camping and car-park tickets are sold separately, and the organiser runs an official resale platform. The ticket page gives no date for the start of 2027 sales."
+}
+
+const FUJI_WEC_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "The Super Early Bird three-day pass is JPY 9,600 until April 30, 2027, against a regular advance price of JPY 12,000",
+  lines: [
+    {
+      label: "Three-day unreserved general admission, Super Early Bird pass",
+      price: "JPY 9,600"
+    },
+    {
+      label:
+        "Three-day general admission, regular advance price (dates to be announced)",
+      price: "JPY 12,000"
+    }
+  ],
+  note: "Prices are in Japanese yen as the circuit lists them. The Super Early Bird pass went on sale on November 17, 2026 and is sold until April 30, 2027, only through the circuit's Fuji Ticket (CLOUD PASS) site. It is valid on Friday, Saturday and Sunday. Reserved seats, including the TOYOTA RACING support seats, under-25 tickets and children's tickets go on sale later; a Super Early Bird holder can move up to a reserved seat by paying the difference."
+}
+
 export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   "bahrain-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -423,6 +505,30 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     onSaleSourceUrl:
       "https://www.fiawec.com/en/news/2027-tickets-on-sale-for-imola-silverstone-and-spa/13636",
     prices: SPA_WEC_2027_PRICES
+  },
+  "6-hours-of-imola-2027-wec-2027": {
+    status: "on_sale",
+    checkedOn: "2026-12-15",
+    sellerUrl: "https://www.autodromoimola.it/en/wec/tickets-wec/",
+    sellerName: "Autodromo Imola",
+    onSaleDate: "2026-06-16",
+    onSaleSourceUrl:
+      "https://www.fiawec.com/en/news/2027-tickets-on-sale-for-imola-silverstone-and-spa/13636",
+    prices: IMOLA_WEC_2027_PRICES
+  },
+  "24-hours-of-le-mans-2027-wec-2027": {
+    status: "on_sale",
+    checkedOn: "2026-12-15",
+    sellerUrl: "https://www.24h-lemans.com/en/tickets",
+    sellerName: "24 Hours of Le Mans ticket site",
+    prices: LE_MANS_2027_PRICES
+  },
+  "6-hours-of-fuji-2027-wec-2027": {
+    status: "on_sale",
+    checkedOn: "2026-12-15",
+    sellerUrl: "https://fujispeedway.jp/motorsports/2027-wec-rd8",
+    sellerName: "Fuji Speedway",
+    prices: FUJI_WEC_2027_PRICES
   },
   "grand-prix-of-portugal-2027-motogp-2027": {
     status: "coming_soon",
