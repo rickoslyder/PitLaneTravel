@@ -8,9 +8,9 @@
       {
         "name": "Detroit Metropolitan Wayne County",
         "code": "DTW",
-        "distance": null,
+        "distance": "about 37.8 km",
         "note": "The Detroit Air Express (DAX) bus runs direct to downtown, or take a car or rideshare.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

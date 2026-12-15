@@ -13,9 +13,9 @@
       {
         "name": "Berlin Brandenburg",
         "code": "BER",
-        "distance": null,
+        "distance": "about 21 km",
         "note": "Berlin's airport. Take the S-Bahn S45 to Tempelhof, or a regional train to the Ring, or a taxi.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

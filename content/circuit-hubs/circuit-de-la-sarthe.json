@@ -12,17 +12,17 @@
       {
         "name": "Paris-Charles de Gaulle",
         "code": "CDG",
-        "distance": null,
+        "distance": "about 240 km",
         "note": "Take a TGV to Le Mans station, then tram T1.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Nantes Atlantique",
         "code": "NTE",
-        "distance": null,
+        "distance": "about 200 km",
         "note": "Hire a car and take the A11, or go by train through Nantes (Nantes to Le Mans is about 1 hour 20 minutes).",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {

@@ -11,25 +11,25 @@
       {
         "name": "London City Airport",
         "code": "LCY",
-        "distance": null,
+        "distance": "about 3 km",
         "note": "Take the DLR towards Custom House / Prince Regent.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "London Heathrow",
         "code": "LHR",
-        "distance": null,
+        "distance": "about 40 km",
         "note": "the Elizabeth line runs direct to Custom House.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "London Stansted",
         "code": "STN",
-        "distance": null,
+        "distance": "about 60 km",
         "note": "take the Stansted Express or another train to Stratford or Liverpool Street, then the Elizabeth line or DLR.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

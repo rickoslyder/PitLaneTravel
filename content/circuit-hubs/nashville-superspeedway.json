@@ -12,9 +12,9 @@
       {
         "name": "Nashville International",
         "code": "BNA",
-        "distance": null,
+        "distance": "about 47 km",
         "note": "Hire a car or take a rideshare.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

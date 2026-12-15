@@ -491,7 +491,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest airport",
-        text: "Kansas City International Airport (MCI)",
+        text: "Kansas City International Airport (MCI), about 37.4 km (23 miles)",
         wide: true
       }
     ]
@@ -638,6 +638,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       answer: "At 400 Speedway Blvd, Kansas City, Kansas 66111."
     },
     {
+      question: "How far is the circuit from the airport?",
+      answer: "About 37.4 km (23 miles), about 32 minutes by road."
+    },
+    {
       question: "Which highway exit do I take?",
       answer:
         "I-70 exit 410 (110th Street). State Avenue and I-435 with Parallel Parkway also lead to the speedway."
@@ -691,7 +695,8 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           )
         ]
       }
-    ]
+    ],
+    notes: ["Distances by road are map figures, not official figures."]
   }
 }
 
@@ -803,8 +808,11 @@ const TEMPLATE: IndyCarTemplate = {
     {
       code: "MCI",
       name: "Kansas City International Airport",
-      distanceKm: null,
-      notes: ["Hire a car, or take a taxi or rideshare."]
+      distanceKm: 37.4,
+      notes: [
+        "About 32 minutes by road.",
+        "Hire a car, or take a taxi or rideshare."
+      ]
     }
   ],
   stayAreas: [
