@@ -100,6 +100,8 @@ export type RaceTabVisibilityInput = {
   itineraryItems?: readonly RaceItineraryItem[] | null
   reviewCount?: number | null
   infoHasData?: boolean | null
+  /** True when the page has a "times not announced yet" note to show. */
+  hasScheduleNotice?: boolean | null
 }
 
 export function isRaceTabVisible(
@@ -108,7 +110,12 @@ export function isRaceTabVisible(
 ): boolean {
   if (tab === "info") return input.infoHasData !== false
   if ((CORE_RACE_TABS as readonly string[]).includes(tab)) return true
-  if (tab === "schedule") return scheduleTabHasData(input.scheduleSessions)
+  if (tab === "schedule") {
+    return (
+      scheduleTabHasData(input.scheduleSessions) ||
+      Boolean(input.hasScheduleNotice)
+    )
+  }
   if (tab === "itinerary") return itineraryTabHasData(input.itineraryItems)
   if (tab === "reviews") return reviewsTabHasData(input.reviewCount)
   return false

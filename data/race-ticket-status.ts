@@ -710,9 +710,11 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "grand-prix-of-st-petersburg-2027-indycar-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON_INDY_2027,
+    checkedOn: "2026-12-15",
     sellerUrl: "https://www.gpstpete.com/buy-tickets/ticket-options",
-    sellerName: "Firestone Grand Prix of St. Petersburg ticket page"
+    sellerName: "Firestone Grand Prix of St. Petersburg ticket page",
+    onSaleDate: "2027-01-07",
+    onSaleSourceUrl: "https://www.gpstpete.com/buy-tickets/ticket-options"
   },
   "indy-grand-prix-at-barber-2027-indycar-2027": {
     status: "on_sale",

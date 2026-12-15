@@ -12,35 +12,40 @@
       "start_local": "2026-05-08T09:00:00-04:00",
       "start_utc": "2026-05-08T13:00:00Z",
       "tz": "America/Indiana/Indianapolis",
-      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis"
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Practice 2",
       "start_local": "2026-05-08T13:00:00-04:00",
       "start_utc": "2026-05-08T17:00:00Z",
       "tz": "America/Indiana/Indianapolis",
-      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis"
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifying",
       "start_local": "2026-05-09T10:30:00-04:00",
       "start_utc": "2026-05-09T14:30:00Z",
       "tz": "America/Indiana/Indianapolis",
-      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis"
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifying",
       "start_local": "2026-05-09T11:30:00-04:00",
       "start_utc": "2026-05-09T15:30:00Z",
       "tz": "America/Indiana/Indianapolis",
-      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis"
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Race",
       "start_local": "2026-05-09T16:30:00-04:00",
       "start_utc": "2026-05-09T20:30:00Z",
       "tz": "America/Indiana/Indianapolis",
-      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis"
+      "source_url": "https://www.indycar.com/Schedule/2026/Indianapolis",
+      "checked_on": "2026-11-29"
     }
   ],
   "results": {
