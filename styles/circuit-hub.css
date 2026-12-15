@@ -213,14 +213,47 @@ follows. The hero panel is ink in both themes.
   }
 }
 
-/* The map shown when no photograph is on file keeps its paper colours. */
+/* The map shown when no photograph is on file keeps its paper colours. The
+   card is then only as tall as its title block, and the map panel fills its
+   side, so neither half is left with empty space. */
 .ch-hero-media[data-kind="locator"] {
-  padding: 1rem;
+  display: flex;
+  padding: 0.75rem 0.75rem 0.625rem;
   background: hsl(var(--background));
   color: hsl(var(--foreground));
 }
 .ch-hero-media[data-kind="locator"] > figure {
+  display: flex;
   height: auto;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+.ch-hero-media[data-kind="locator"] > figure > div {
+  flex: 1 1 auto;
+}
+/* The caption sits on paper here, so it takes the page's muted ink. */
+.ch-hero-media[data-kind="locator"] > figure > figcaption {
+  padding: 0.5rem 0.125rem 0;
+}
+.ch-hero-media[data-kind="locator"] > figure > figcaption,
+.ch-hero-media[data-kind="locator"] > figure > figcaption :is(p, span, a) {
+  color: hsl(var(--muted-foreground));
+}
+@media (min-width: 768px) {
+  .ch-hero-media[data-kind="locator"] > figure > div > :first-child {
+    height: 100%;
+    min-height: 11rem;
+    aspect-ratio: auto;
+  }
+}
+@media (min-width: 1024px) {
+  .ch-hero-media[data-kind="locator"] {
+    padding: 1rem 1rem 0.75rem;
+  }
+  .ch-hero-card[data-media]:has(> .ch-hero-media[data-kind="locator"]) {
+    min-height: 0;
+  }
 }
 
 /* Night photograph: the title sits over the picture. */
@@ -283,6 +316,53 @@ follows. The hero panel is ink in both themes.
 .ch-nav li {
   flex: none;
 }
+/* More links than fit: the clipped edge fades out under a chevron, so it is
+   plain that the bar scrolls sideways. */
+.ch-nav-cue {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  width: 3.25rem;
+  align-items: center;
+  color: hsl(var(--foreground));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+.ch-nav-cue svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.ch-nav-cue[data-edge="end"] {
+  right: 0;
+  justify-content: flex-end;
+  padding-right: 0.375rem;
+  background: linear-gradient(
+    to left,
+    hsl(var(--background)) 38%,
+    hsl(var(--background) / 0)
+  );
+}
+.ch-nav-cue[data-edge="start"] {
+  left: 0;
+  padding-left: 0.375rem;
+  background: linear-gradient(
+    to right,
+    hsl(var(--background)) 38%,
+    hsl(var(--background) / 0)
+  );
+}
+.ch-nav[data-more-start] .ch-nav-cue[data-edge="start"],
+.ch-nav[data-more-end=""] .ch-nav-cue[data-edge="end"] {
+  opacity: 1;
+}
+@media (max-width: 639px) {
+  .ch-nav[data-more-end="pending"] .ch-nav-cue[data-edge="end"] {
+    opacity: 1;
+  }
+}
 .ch-nav a {
   display: inline-flex;
   min-height: 2.5rem;
@@ -327,7 +407,9 @@ follows. The hero panel is ink in both themes.
     backdrop-filter: blur(8px);
   }
   .ch-toolbar .ch-nav {
-    position: static;
+    position: relative;
+    top: auto;
+    z-index: auto;
     order: 1;
     min-width: 0;
     flex: 1 1 auto;
@@ -1164,6 +1246,9 @@ a.ch-card,
 .ci-next a:hover {
   text-decoration-color: currentColor;
 }
+.ci-next-dates {
+  display: block;
+}
 .ci-stands {
   position: relative;
   z-index: 2;
@@ -1179,6 +1264,56 @@ a.ch-card,
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+
+/* On a phone the list is one long column, so each card is kept short: a
+   wider photo crop, tighter padding and the next race on fewer lines. */
+@media (max-width: 639px) {
+  .ci-header {
+    gap: 0.875rem;
+    padding: 1.125rem 1rem;
+  }
+  .ci-header .ci-lede {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+  .ci-stat {
+    padding: 0.375rem 0.625rem;
+  }
+  .ci-stat dd {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+  .ci-grid {
+    gap: 0.75rem;
+  }
+  .ci-photo {
+    aspect-ratio: 5 / 2;
+  }
+  .ci-body {
+    gap: 0.125rem;
+    padding: 0.625rem 0.875rem 0.75rem;
+  }
+  .ci-name {
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+  }
+  .ci-next {
+    margin-top: 0.375rem;
+    padding-top: 0.5rem;
+  }
+  .ci-next-dates {
+    display: inline;
+    white-space: nowrap;
+  }
+  .ci-next-dates::before {
+    content: " · ";
+  }
+  /* Still a 44px target; the spare height overlaps the card padding. */
+  .ci-stands {
+    margin: -0.25rem 0 -0.625rem;
+  }
+}
+
 .ci-empty {
   border: 1px dashed hsl(var(--border));
   border-radius: 0.875rem;
