@@ -282,13 +282,14 @@ describe("2027 IndyCar ticket rows", () => {
     ).toBe("Not on sale yet")
   })
 
-  it("records the St. Petersburg single-day on-sale date from the ticket page", () => {
+  it("records the St. Petersburg single-day on-sale date apart from the general sale", () => {
     const entry =
       RACE_TICKET_STATUS["grand-prix-of-st-petersburg-2027-indycar-2027"]
     expect(entry.status).toBe("on_sale")
     expect(entry.checkedOn).toBe("2026-12-15")
-    expect(entry.onSaleDate).toBe("2027-01-07")
-    expect(entry.onSaleSourceUrl).toBe(
+    expect(entry.onSaleDate).toBeUndefined()
+    expect(entry.singleDayOnSaleDate).toBe("2027-01-07")
+    expect(entry.singleDayOnSaleSourceUrl).toBe(
       "https://www.gpstpete.com/buy-tickets/ticket-options"
     )
   })
