@@ -159,7 +159,7 @@ export default async function RaceHistoryRoute({
         venue={
           circuit ? (
             <CircuitAtAGlance
-              className="px-0"
+              className="!px-0"
               circuitName={circuit.name}
               location={circuit.location}
               hubPath={hubPath}

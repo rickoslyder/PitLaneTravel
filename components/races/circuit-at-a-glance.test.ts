@@ -30,6 +30,16 @@ describe("CircuitAtAGlance", () => {
     expect(html).toContain('href="/circuits/excel-london-circuit"')
   })
 
+  it("does not repeat the circuit name as its location", () => {
+    const html = render({
+      circuitName: "Silverstone Circuit",
+      location: "Silverstone Circuit",
+      facts,
+      photo: null
+    })
+    expect(html.match(/Silverstone Circuit/g)).toHaveLength(2)
+  })
+
   it("shows the sourced figures in the card", () => {
     const html = render({
       circuitName: "Autodromo Internazionale del Mugello",

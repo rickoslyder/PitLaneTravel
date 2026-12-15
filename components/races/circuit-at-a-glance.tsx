@@ -34,6 +34,12 @@ export function CircuitAtAGlance({
   className?: string
 }) {
   const showPhoto = Boolean(photo && !photo.night)
+  // Some circuits store their own name as the location.
+  const place =
+    location &&
+    location.trim().toLowerCase() !== circuitName.trim().toLowerCase()
+      ? location.trim()
+      : null
   const notes = [...new Set(facts.map(fact => fact.note).filter(Boolean))]
   const name = hubPath ? (
     <Link href={hubPath} className="underline underline-offset-4">
@@ -92,7 +98,7 @@ export function CircuitAtAGlance({
               <MapPin aria-hidden="true" className="size-4 shrink-0" />
               <span>
                 {name}
-                {location ? `, ${location}` : null}
+                {place ? `, ${place}` : null}
               </span>
             </p>
           </div>
