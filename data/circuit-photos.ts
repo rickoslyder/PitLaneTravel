@@ -990,6 +990,7 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 1200, height: 675 },
       { width: 1800, height: 1012 }
     ],
+    alt: "Blue grandstand seating and the roofed pit building beside the track at the Hungaroring, seen from a grassy hillside with wooded hills beyond.",
     author: "VargaA",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Hungaroring_2020.jpg",
@@ -1331,6 +1332,7 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 1200, height: 675 },
       { width: 1800, height: 1012 }
     ],
+    alt: "The glass-fronted Feria de Madrid exhibition centre with rows of flags along its entrance and trees on both sides, seen across a road under a blue sky with thin cloud.",
     author: "Luis García",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:IFEMA_(Campo_de_las_Naciones)_01.jpg",

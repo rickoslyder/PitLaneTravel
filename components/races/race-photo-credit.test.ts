@@ -99,17 +99,15 @@ describe("RacePhotoCredit", () => {
       })
     )
     expect(html).toContain(
-      '<span class="min-w-0">Photo: Irfan Rahat / Pexels</span>'
+      '<span class="min-w-0">Photo: Irfan Rahat, Pexels License</span>'
     )
     expect(html).toContain(
-      'href="https://www.pexels.com/photo/12692700/" class="underline underline-offset-2" rel="noopener noreferrer" target="_blank">Irfan Rahat / Pexels</a>'
+      'href="https://www.pexels.com/photo/12692700/" class="underline underline-offset-2" rel="noopener noreferrer" target="_blank">Irfan Rahat</a>, <a href="https://www.pexels.com/license/" class="underline underline-offset-2" rel="license noopener noreferrer" target="_blank">Pexels License</a>, via <a href="https://www.pexels.com/photo/12692700/" class="underline underline-offset-2" rel="noopener noreferrer" target="_blank">Pexels</a>'
     )
     expect(html).toContain(
-      'href="https://www.pexels.com/license/" class="underline underline-offset-2" rel="license noopener noreferrer" target="_blank">Pexels License</a>'
+      "Show photograph credit. Photo: Irfan Rahat, Pexels License, via Pexels"
     )
-    expect(html).toContain(
-      "Show photograph credit. Photo: Irfan Rahat / Pexels, Pexels License"
-    )
+    expect(html).not.toContain("Irfan Rahat / Pexels")
     expect(html).not.toContain("Wikimedia Commons")
     expect(html).not.toContain("cropped")
   })

@@ -79,3 +79,27 @@
     z-index: 1;
   }
 }
+
+/* A visible keyboard focus ring on the credit pill and on the links in its
+   open panel: the same 2px solid ring and offset as the "Used on" links
+   above. The pill and panel are dark ink in both themes, where the ring
+   colour of the light theme would disappear, so the ring takes the light
+   text colour the credit already uses. */
+[data-photograph-credit-card] .race-photo-credit-pill:focus-visible,
+[data-photograph-credit-card] .race-photo-credit-details a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* On touch screens each link in the open credit is at least 24px tall, with
+   a small gap between lines, so neighbouring links are easy to tell apart.
+   The text keeps its small size. Desktop hover layout is unchanged. */
+@media (pointer: coarse) {
+  [data-photograph-credit-card] .race-photo-credit-details a {
+    display: inline-block;
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    margin-block: 0.125rem;
+    line-height: 1.5rem;
+  }
+}
