@@ -324,6 +324,20 @@ describe("circuit travel content loader", () => {
     )
   })
 
+  it("pairs kilometres with miles in the Misano and ExCeL London hubs", () => {
+    for (const slug of [
+      "misano-world-circuit-marco-simoncelli",
+      "excel-london-circuit"
+    ]) {
+      const rendered = applyStoredAirports(getCircuitTravelContent(slug)!, [])
+      const copy = JSON.stringify({
+        keyFacts: rendered.keyFacts,
+        sections: rendered.sections
+      })
+      expect(copy, slug).not.toMatch(/\d\s?km(?!\s*\()/i)
+    }
+  })
+
   it("includes Zwickau in the Sachsenring stay areas", () => {
     const sachsenring = getCircuitTravelContent("sachsenring")!
     expect(sachsenring.keyFacts.stayAreas.map(area => area.name)).toEqual([
