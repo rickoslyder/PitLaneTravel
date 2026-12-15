@@ -1032,10 +1032,10 @@ test.describe("mobile chrome at 360x676", () => {
   }) => {
     const faq = await page.goto("/faq")
     expect(faq?.ok()).toBeTruthy()
-    await expect(page).toHaveTitle("F1 Travel FAQ | PitLane Travel")
+    await expect(page).toHaveTitle("Race Travel FAQ | PitLane Travel")
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute(
       "content",
-      "F1 Travel FAQ | PitLane Travel"
+      "Race Travel FAQ | PitLane Travel"
     )
 
     const missing = await request.get("/this-page-is-not-real")

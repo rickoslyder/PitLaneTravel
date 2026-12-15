@@ -19,7 +19,16 @@ import { RaceGrid } from "@/components/races/RaceGrid"
 import { getPublicCoverageSummariesAction } from "@/actions/db/public-coverage-actions"
 import { coverageByRaceId } from "@/lib/public-coverage"
 import { withFormulaELondonVenueNote } from "@/config/formula-e-london"
+import { formatIsoRange } from "@/lib/series-season"
 import { SeriesBadge } from "@/components/series/series-badge"
+import { GuideCard } from "@/components/hub/guide-card"
+import { HubPhotoFigure } from "@/components/hub/hub-photo"
+import { SeasonGlance } from "@/components/hub/season-glance"
+import { VenueGrid } from "@/components/hub/venue-grid"
+import { seriesSeason } from "@/data/series-season-facts"
+import { guidesForSeries } from "@/lib/guide-hub"
+import { listGuides } from "@/lib/guides"
+import { hubPhoto } from "@/lib/hub-photos"
 
 export const revalidate = 3600
 
@@ -92,6 +101,10 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
           .sort((a, b) => a - b)
           .map(year => formatFormulaESeason(year))
       : []
+  const season = seriesSeason(series.slug)
+  const feature = season?.venues[0]
+  const featurePhoto = feature ? hubPhoto(feature.circuitSlug) : null
+  const seriesGuides = guidesForSeries(listGuides(), series.slug)
   const priorityRace = upcoming.find(
     race => race.id === firstRaceIdWithImage(upcoming)
   )
@@ -141,6 +154,39 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
           )}
         </header>
 
+        {season ? (
+          <section
+            aria-label={`${series.name} 2027 season`}
+            className="grid items-start gap-6 lg:grid-cols-2"
+          >
+            <SeasonGlance season={season} />
+            {feature && featurePhoto ? (
+              <HubPhotoFigure
+                photo={featurePhoto}
+                sizes="(min-width: 1024px) 560px, 100vw"
+                caption={`${feature.event} at ${feature.venue}, ${feature.place}. ${formatIsoRange(feature.start, feature.end)}.`}
+              />
+            ) : null}
+          </section>
+        ) : null}
+
+        {season && season.venues.length > 1 ? (
+          <section aria-labelledby="series-venues" className="space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="series-venues" className="text-2xl font-bold">
+                Venues on the 2027 calendar
+              </h2>
+              <Link
+                href="/circuits"
+                className="text-primary text-sm hover:underline"
+              >
+                All circuit guides →
+              </Link>
+            </div>
+            <VenueGrid venues={season.venues.slice(1)} />
+          </section>
+        ) : null}
+
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-bold">
@@ -164,8 +210,8 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
             />
           ) : (
             <div className="text-muted-foreground rounded-lg border border-dashed p-10 text-center">
-              The {series.name} calendar is being finalised. Check back soon or
-              browse the{" "}
+              No upcoming {series.name} {pluralizeEventNoun(series.eventNoun)}{" "}
+              are listed on the calendar right now. Browse the{" "}
               <Link href="/races" className="text-primary hover:underline">
                 full race calendar
               </Link>
@@ -173,6 +219,33 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
             </div>
           )}
         </section>
+
+        {seriesGuides.length > 0 ? (
+          <section aria-labelledby="series-guides" className="space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="series-guides" className="text-2xl font-bold">
+                {series.name} guides
+              </h2>
+              <Link
+                href="/guides"
+                className="text-primary text-sm hover:underline"
+              >
+                All guides →
+              </Link>
+            </div>
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {seriesGuides.slice(0, 6).map(item => (
+                <li key={item.guide.slug} className="flex">
+                  <GuideCard
+                    guide={item.guide}
+                    series={item.series ?? "multi"}
+                    photo={item.photo}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </div>
     </>
   )

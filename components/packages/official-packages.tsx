@@ -6,7 +6,9 @@ import {
   type OfficialPackageOffer,
   type OfficialPackageRace
 } from "@/data/official-packages"
+import { HubPhotoCredit, HubPhotoImage } from "@/components/hub/hub-photo"
 import { MorePackageOptions } from "@/components/packages/more-package-options"
+import { hubPhoto } from "@/lib/hub-photos"
 import { slugify } from "@/lib/series"
 
 export function raceAnchor(race: OfficialPackageRace): string {
@@ -296,30 +298,46 @@ export function OfficialPackageRaceSection({
   race: OfficialPackageRace
 }) {
   const id = raceAnchor(race)
+  const photo = race.circuitSlug ? hubPhoto(race.circuitSlug) : null
   return (
     <section aria-labelledby={id} className="space-y-6 border-t pt-8">
-      <header className="space-y-2">
-        <div className="flex flex-wrap items-center gap-3">
-          <h2
-            id={id}
-            className="text-h2 text-foreground scroll-mt-24 font-bold"
-          >
-            {race.name}
-          </h2>
-          <AccessBadge race={race} />
-        </div>
-        <p className="text-muted-foreground">
-          Round {race.round} · {race.dates} · {race.circuit}, {race.city}
-        </p>
-        {race.circuitSlug ? (
-          <p>
-            <Link
-              href={`/circuits/${race.circuitSlug}/grandstands`}
-              className="text-primary font-medium underline-offset-4 hover:underline"
+      <header className="grid gap-4 md:grid-cols-[1fr_minmax(0,300px)] md:items-start md:gap-8">
+        <div className="space-y-2">
+          <div className="flex flex-wrap items-center gap-3">
+            <h2
+              id={id}
+              className="text-h2 text-foreground scroll-mt-24 font-bold"
             >
-              Compare grandstands at {race.circuit}
-            </Link>
+              {race.name}
+            </h2>
+            <AccessBadge race={race} />
+          </div>
+          <p className="text-muted-foreground">
+            Round {race.round} · {race.dates} · {race.circuit}, {race.city}
           </p>
+          {race.circuitSlug ? (
+            <p>
+              <Link
+                href={`/circuits/${race.circuitSlug}/grandstands`}
+                className="text-primary font-medium underline-offset-4 hover:underline"
+              >
+                Compare grandstands at {race.circuit}
+              </Link>
+            </p>
+          ) : null}
+        </div>
+        {photo ? (
+          <figure className="order-first space-y-1 md:order-none">
+            <div className="bg-muted aspect-[16/6] overflow-hidden rounded-lg md:aspect-[16/10]">
+              <HubPhotoImage
+                photo={photo}
+                sizes="(min-width: 768px) 300px, 100vw"
+              />
+            </div>
+            <figcaption>
+              <HubPhotoCredit photo={photo} />
+            </figcaption>
+          </figure>
         ) : null}
       </header>
 
