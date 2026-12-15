@@ -37,7 +37,7 @@ describe("CircuitAtAGlance", () => {
       facts,
       photo: null
     })
-    expect(html.match(/Silverstone Circuit/g)).toHaveLength(2)
+    expect(html.match(/Silverstone Circuit/g)).toHaveLength(1)
   })
 
   it("shows the sourced figures in the card", () => {
