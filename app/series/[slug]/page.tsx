@@ -154,39 +154,6 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
           )}
         </header>
 
-        {season ? (
-          <section
-            aria-label={`${series.name} 2027 season`}
-            className="grid items-start gap-6 lg:grid-cols-2"
-          >
-            <SeasonGlance season={season} />
-            {feature && featurePhoto ? (
-              <HubPhotoFigure
-                photo={featurePhoto}
-                sizes="(min-width: 1024px) 560px, 100vw"
-                caption={`${feature.event} at ${feature.venue}, ${feature.place}. ${formatIsoRange(feature.start, feature.end)}.`}
-              />
-            ) : null}
-          </section>
-        ) : null}
-
-        {season && season.venues.length > 1 ? (
-          <section aria-labelledby="series-venues" className="space-y-4">
-            <div className="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 id="series-venues" className="text-2xl font-bold">
-                Venues on the 2027 calendar
-              </h2>
-              <Link
-                href="/circuits"
-                className="text-primary text-sm hover:underline"
-              >
-                All circuit guides →
-              </Link>
-            </div>
-            <VenueGrid venues={season.venues.slice(1)} />
-          </section>
-        ) : null}
-
         <section className="space-y-4">
           <div className="flex items-center justify-between">
             <h2 className="text-2xl font-bold">
@@ -219,6 +186,39 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
             </div>
           )}
         </section>
+
+        {season ? (
+          <section
+            aria-label={`${series.name} 2027 season`}
+            className="grid items-start gap-6 lg:grid-cols-2"
+          >
+            <SeasonGlance season={season} />
+            {feature && featurePhoto ? (
+              <HubPhotoFigure
+                photo={featurePhoto}
+                sizes="(min-width: 1024px) 560px, 100vw"
+                caption={`${feature.event} at ${feature.venue}, ${feature.place}. ${formatIsoRange(feature.start, feature.end)}.`}
+              />
+            ) : null}
+          </section>
+        ) : null}
+
+        {season && season.venues.length > 1 ? (
+          <section aria-labelledby="series-venues" className="space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="series-venues" className="text-2xl font-bold">
+                Venues on the 2027 calendar
+              </h2>
+              <Link
+                href="/circuits"
+                className="text-primary text-sm hover:underline"
+              >
+                All circuit guides →
+              </Link>
+            </div>
+            <VenueGrid venues={season.venues.slice(1)} />
+          </section>
+        ) : null}
 
         {seriesGuides.length > 0 ? (
           <section aria-labelledby="series-guides" className="space-y-4">

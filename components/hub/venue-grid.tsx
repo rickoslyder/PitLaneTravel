@@ -35,6 +35,7 @@ export function VenueGrid({
             <h3 className="text-foreground text-lg font-semibold leading-snug">
               <Link
                 href={`/circuits/${venue.circuitSlug}`}
+                prefetch={false}
                 className="hover:underline"
               >
                 {venue.venue}
