@@ -22,7 +22,8 @@ const EXPECTED_MINIMUM_SOURCES: Record<string, number> = {
   "streets-of-long-beach": 3,
   "autodromo-internacional-ayrton-senna": 3,
   madring: 3,
-  "misano-world-circuit-marco-simoncelli": 5
+  "misano-world-circuit-marco-simoncelli": 5,
+  "excel-london-circuit": 5
 }
 
 /** Ticket resellers and marketplaces. */
@@ -85,6 +86,16 @@ const MISANO_SOURCES = [
   "https://www.startromagna.it/servizi/metromare/",
   "https://riminiairport.com/en/getting-to-rimini-airport/",
   "https://www.bologna-airport.it/da-e-per-l-aeroporto/trasporti-da-e-per-l-aeroporto/treno-per-il-centro-citta/?idC=62594"
+]
+
+const EXCEL_SOURCES = [
+  "https://www.excel.london/visitor/getting-here",
+  "https://www.excel.london/visitor/getting-here/public-transport",
+  "https://www.excel.london/visitor/getting-here/parking-and-taxis",
+  "https://www.fiaformulae.com/en/great-britain",
+  "https://tfl.gov.uk/help-with-travel/ways-to-travel/london-airports",
+  "https://tfl.gov.uk/elizabeth-line/route/elizabeth/",
+  "https://tfl.gov.uk/how-to-pay/pay-as-you-go/fare-capping"
 ]
 
 /** Says a detail is unpublished without the old placeholder wording. */
@@ -217,6 +228,72 @@ describe("Misano World Circuit official sources and travel copy", () => {
       "Riccione",
       "Rimini"
     ])
+  })
+})
+
+describe("ExCeL London Circuit official sources and travel copy", () => {
+  const slug = "excel-london-circuit"
+  const content = getCircuitTravelContent(slug)!
+
+  it("cites the venue, TfL and Formula E", () => {
+    for (const href of EXCEL_SOURCES) {
+      expect(content.sources, href).toContain(href)
+    }
+  })
+
+  it("has no public sentence saying a detail is pending or to be confirmed", () => {
+    expect(publicText(content)).not.toMatch(PLACEHOLDER_PHRASES)
+  })
+
+  it("keeps the Brands Hatch note as plain text with the hub link beside it", () => {
+    const notice = getCircuitTravelSection(slug, "getting-there")?.notice
+    expect(notice?.body).toBe(
+      "the London E-Prix leaves ExCeL after the 2025–26 season. Formula E's 2027 calendar puts both London rounds at Brands Hatch on May 29–30, 2027."
+    )
+    expect(notice?.href).toBe("/circuits/brands-hatch")
+    expect(notice?.hrefLabel).toBe("Brands Hatch")
+    // The notice prints as plain text, so a markdown link would show as typed.
+    expect(publicText(content)).not.toMatch(/\]\(\/circuits\//)
+  })
+
+  it("states the venue's car park rules and TfL's airport times and caps", () => {
+    const gettingThere = JSON.stringify(
+      getCircuitTravelSection(slug, "getting-there")
+    )
+    for (const phrase of [
+      "only via the A13",
+      "E16 1FR",
+      "pre-book",
+      "£50.00 a day",
+      "2 metres",
+      "every 10 minutes",
+      "45 minutes",
+      "three stops from Custom House",
+      "Zone 1 only",
+      "£8.90",
+      "£10.50",
+      "£5.55"
+    ]) {
+      expect(gettingThere).toContain(phrase)
+    }
+  })
+
+  it("has at least 450 words in Getting there and 250 in Getting around", () => {
+    expect(sectionWords(content, "getting-there")).toBeGreaterThanOrEqual(450)
+    expect(
+      sectionWords(content, "getting-around-on-race-weekend")
+    ).toBeGreaterThanOrEqual(250)
+  })
+
+  it("keeps Canary Wharf one Elizabeth line stop from Custom House", () => {
+    const wharf = content.keyFacts.stayAreas.find(
+      area => area.name === "Canary Wharf"
+    )
+    expect(wharf?.summary).toMatch(/^One Elizabeth line stop from Custom House/)
+    const card = getCircuitTravelSection(slug, "where-to-stay")?.cards.find(
+      entry => entry.id === "canary-wharf"
+    )
+    expect(card?.body).toMatch(/^One Elizabeth line stop from Custom House/)
   })
 })
 

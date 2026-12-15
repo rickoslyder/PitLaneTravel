@@ -2,9 +2,22 @@
   "slug": "excel-london-circuit",
   "sources": [
     "https://www.excel.london/visitor/getting-here",
+    "https://www.excel.london/visitor/getting-here/public-transport",
+    "https://www.excel.london/visitor/getting-here/international-travel",
+    "https://www.excel.london/visitor/getting-here/parking-and-taxis",
+    "https://www.excel.london/visitor/getting-here/cable-car",
+    "https://www.excel.london/visitor/getting-here/walking-and-cycling",
     "https://www.excel.london/visitor/hotels",
     "https://www.fiaformulae.com/en/great-britain",
-    "https://www.fiaformulae.com/en/calendar"
+    "https://www.fiaformulae.com/en/calendar",
+    "https://tfl.gov.uk/help-with-travel/ways-to-travel/london-airports",
+    "https://tfl.gov.uk/elizabeth-line/route/elizabeth/",
+    "https://tfl.gov.uk/dlr/route/dlr/",
+    "https://tfl.gov.uk/how-to-pay/pay-as-you-go/fare-capping",
+    "https://tfl.gov.uk/help-with-travel/ways-to-travel/cable-car-location-opening-hours",
+    "https://tfl.gov.uk/how-to-pay/check-travel-costs/london-cable-car-fares",
+    "https://api.tfl.gov.uk/StopPoint/HUBCUS",
+    "https://www.stanstedexpress.com/"
   ],
   "keyFacts": {
     "nearestAirports": [
@@ -12,7 +25,7 @@
         "name": "London City Airport",
         "code": "LCY",
         "distance": "about 3 km",
-        "note": "Take the DLR towards Custom House / Prince Regent.",
+        "note": "The closest airport. ExCeL puts it a 15-minute walk away or a short DLR, bus or taxi ride. The DLR runs there every 10 minutes from Canary Wharf and Bank.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
@@ -20,7 +33,7 @@
         "name": "London Heathrow",
         "code": "LHR",
         "distance": "about 40 km",
-        "note": "the Elizabeth line runs direct to Custom House.",
+        "note": "The Elizabeth line serves Terminals 2 and 3, 4 and 5, and TfL lists through trains to Abbey Wood that call at Custom House. Canary Wharf is 45 minutes away with a change at Paddington.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
@@ -28,13 +41,16 @@
         "name": "London Stansted",
         "code": "STN",
         "distance": "about 60 km",
-        "note": "take the Stansted Express or another train to Stratford or Liverpool Street, then the Elizabeth line or DLR.",
+        "note": "The Stansted Express and Greater Anglia trains run to Liverpool Street and Stratford. Liverpool Street is on the Elizabeth line, three stops from Custom House.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
-      "Elizabeth line and DLR"
+      "Elizabeth line and DLR",
+      "London Cable Car",
+      "Buses",
+      "Pre-booked car park via the A13"
     ],
     "stayAreas": [
       {
@@ -43,11 +59,11 @@
       },
       {
         "name": "Canary Wharf",
-        "summary": "Two stops from Custom House on the DLR or Elizabeth line."
+        "summary": "One Elizabeth line stop from Custom House, with Jubilee line and DLR connections as well."
       },
       {
         "name": "Stratford",
-        "summary": "An Elizabeth line and DLR hub with direct trains to Custom House."
+        "summary": "Where the Stansted Express and Greater Anglia trains from Stansted call, with a change in east London for Custom House."
       }
     ]
   },
@@ -55,10 +71,10 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "The ExCeL London Circuit ran inside and around the ExCeL exhibition centre in London's Royal Docks, and hosted the London E-Prix up to the 2025–26 season. The directions below are the venue's year-round ones. Checked November 29, 2026.",
+      "intro": "The ExCeL London Circuit ran inside and around the ExCeL exhibition centre in London's Royal Docks, and hosted the London E-Prix up to the 2025–26 season. The directions below are the venue's year-round ones, with TfL's airport times and fares. Checked December 15, 2026.",
       "notice": {
         "title": "What's changed",
-        "body": "the London E-Prix leaves ExCeL after the 2025–26 season. Formula E's 2027 calendar puts both London rounds at [Brands Hatch](/circuits/brands-hatch) on May 29–30, 2027.",
+        "body": "the London E-Prix leaves ExCeL after the 2025–26 season. Formula E's 2027 calendar puts both London rounds at Brands Hatch on May 29–30, 2027.",
         "href": "/circuits/brands-hatch",
         "hrefLabel": "Brands Hatch"
       },
@@ -66,19 +82,19 @@
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": null,
+          "intro": "ExCeL counts six major airports and calls London City the closest. Pay as you go with a contactless card, Oyster or a Visitor Oyster card on the DLR, the Elizabeth line and the Tube, and TfL caps what you spend in a day.",
           "items": [
             {
               "label": "London City Airport (LCY)",
-              "text": "Take the DLR towards Custom House / Prince Regent."
+              "text": "The closest airport. ExCeL puts it a 15-minute walk away or a short DLR, bus or taxi ride, with flights to more than 30 destinations across Europe. The DLR runs there every 10 minutes from Canary Wharf (18 minutes) and Bank (22 minutes)."
             },
             {
               "label": "London Heathrow (LHR)",
-              "text": "the Elizabeth line runs direct to Custom House."
+              "text": "The Elizabeth line runs to Terminals 2 and 3 and Terminal 4 every 15 minutes and to Terminal 5 every 30 minutes. TfL lists through trains between Heathrow and Abbey Wood that call at Custom House, and puts Canary Wharf 45 minutes from the airport with a change at Paddington. The Piccadilly line takes about 50 minutes to central London."
             },
             {
               "label": "London Stansted (STN)",
-              "text": "take the Stansted Express or another train to Stratford or Liverpool Street, then the Elizabeth line or DLR."
+              "text": "The Stansted Express and Greater Anglia trains run to Liverpool Street and Stratford. Liverpool Street is on the Elizabeth line, three stops from Custom House."
             }
           ],
           "body": null,
@@ -87,18 +103,79 @@
         {
           "id": "elizabeth-line-and-dlr",
           "title": "Elizabeth line and DLR",
-          "intro": null,
+          "intro": "ExCeL is connected by an Elizabeth line station, three DLR stations, a number of bus stops and a cable car station. The venue calls the Elizabeth line and DLR the quickest routes in: Custom House, on both and in Zone 3, for the West Entrance, and Prince Regent, on the DLR, for the East Entrance and the ICC.",
           "items": [
             {
               "label": "Custom House",
-              "text": "(Elizabeth line and DLR) is about 200 m from the West Entrance."
+              "text": "About 200 m from the West Entrance. Canary Wharf is the next Elizabeth line station towards central London, then Whitechapel and Liverpool Street; Woolwich and Abbey Wood are to the east."
             },
             {
               "label": "Prince Regent",
-              "text": "(DLR) is about 200 m from the East Entrance."
+              "text": "About 200 m from the East Entrance. DLR only."
             },
             {
-              "text": "The two stations are about 1 km apart if you walk through the venue. The West and East Entrances are about 600 m apart."
+              "label": "DLR branches",
+              "text": "TfL's DLR route runs Bank to Lewisham, Bank to Woolwich Arsenal, Stratford International to Woolwich Arsenal and Tower Gateway to Beckton, and Canary Wharf DLR connects with the Jubilee line and the Elizabeth line."
+            },
+            {
+              "label": "Assistance",
+              "text": "ExCeL links to TfL's pre-booked assistance service for the DLR."
+            }
+          ],
+          "body": "The two stations are about 1 km (0.6 miles) apart if you walk through the venue. The West and East Entrances are about 600 m apart."
+        },
+        {
+          "id": "by-car",
+          "title": "By car, coach and motorcycle",
+          "intro": "The venue car park is reached only via the A13. For the entrance, use postcode E16 1FR. The only way to guarantee a space is to pre-book.",
+          "items": [
+            {
+              "label": "From central London and the south",
+              "text": "Use the Blackwall Tunnel, stay on the A13 and turn off at the A112 junction into Tollgate Road southbound. There is no access from Western Gateway or Seagull Lane."
+            },
+            {
+              "label": "From the Greenwich Peninsula",
+              "text": "The Silvertown Tunnel, open since April 7, 2025, gives cross-river access to ExCeL. Both it and the Blackwall Tunnel are tolled."
+            },
+            {
+              "label": "Height and motorcycles",
+              "text": "The car park takes vehicles up to 2 metres high, with limited spaces up to 2.8 metres. Motorcycle parking is free and cannot be pre-booked; follow the one-way system to the upper level, Zone East 1."
+            },
+            {
+              "label": "Blue Badge",
+              "text": "Clearly marked bays at the same tariff as other vehicles. There is an £80 fine for not displaying a valid badge."
+            },
+            {
+              "label": "Coaches and minibuses",
+              "text": "Parking is £50.00 a day for vehicles over 2.8 metres tall and must be booked in advance. Drop-offs and pick-ups are free but must also be pre-booked, at the West point (E16 1XL) or the East point (E16 1FR)."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "fares-and-caps",
+          "title": "Fares and daily caps",
+          "intro": "TfL caps what an adult pays when every journey goes on the same contactless card, device or Oyster card. Touch in and out on every train journey; on buses touch in only.",
+          "items": [
+            {
+              "label": "Zone 1 only",
+              "text": "£8.90 a day, £44.70 Monday to Sunday."
+            },
+            {
+              "label": "Zones 1–2",
+              "text": "£8.90 a day, £44.70 Monday to Sunday."
+            },
+            {
+              "label": "Zones 1–3, which include Custom House",
+              "text": "£10.50 a day, £52.50 Monday to Sunday. A journey out to Zone 3 from a Zone 1–2 cap is charged the difference and lifts the cap to the Zone 1–3 one."
+            },
+            {
+              "label": "Bus and tram",
+              "text": "£1.85 a ride for an adult, capped at £5.55 a day and £26.10 Monday to Sunday."
+            },
+            {
+              "label": "Cable car",
+              "text": "Pay as you go by contactless or Oyster, but cable car journeys do not count towards the caps. A £20 multi-journey ticket covers 10 one-way trips within 12 months, from the terminal ticket offices."
             }
           ],
           "body": null
@@ -108,9 +185,65 @@
     {
       "id": "getting-around-on-race-weekend",
       "label": "Getting around on race weekend",
-      "intro": "The venue is built around rail. Use Custom House for the West Entrance and Prince Regent for the East Entrance, and check which end your seats or zone are at before you set off.",
+      "intro": "The venue is built around rail. Use Custom House for the West Entrance and Prince Regent for the East Entrance, and check which end your seats or zone are at before you set off. The London E-Prix has left ExCeL, so these are the venue's year-round arrangements. Checked December 15, 2026.",
       "notice": null,
       "cards": [
+        {
+          "id": "walking-inside-the-venue",
+          "title": "Walking inside the venue",
+          "intro": "ExCeL's own walking guide puts the West and East Entrances about 600 m apart and Prince Regent and Custom House stations about 1 km (0.6 miles) apart through the venue.",
+          "items": [
+            {
+              "label": "From Custom House",
+              "text": "West Entrance about 200 m; the waterfront (Immerse LDN) about 419 m."
+            },
+            {
+              "label": "From Prince Regent",
+              "text": "East Entrance about 200 m; the waterfront about 804 m via the East Entrance."
+            },
+            {
+              "label": "From the West Entrance",
+              "text": "The waterfront is about 204 m away."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "cable-car-and-river",
+          "title": "Cable car and river bus",
+          "intro": "The London Cable Car crosses the Thames between Greenwich Peninsula and the Royal Docks Terminal at 27 Western Gateway, next to the Royal Victoria DLR station. ExCeL offers visitors half price travel on it, a £3.50 single fare, on presentation of a confirmation email or ticket, and the same offer covers the Uber Boat river buses.",
+          "items": [
+            {
+              "label": "Hours",
+              "text": "Monday to Thursday 8:00 AM to 9:00 PM, Friday 9:00 AM to 10:00 PM, Saturday 9:00 AM to 11:00 PM, and Sunday and bank holidays 9:00 AM to 9:00 PM. The cars arrive every 30 seconds and a one-way ride takes up to 10 minutes. TfL showed the cable car as temporarily closed for essential maintenance on December 15, 2026, so check its status before relying on it."
+            },
+            {
+              "label": "Height and access",
+              "text": "Step-free, with cars carrying up to 10 people up to 90 m above the river."
+            },
+            {
+              "label": "Bicycles",
+              "text": "Accepted at any time, and free before 10:30 AM on weekdays outside bank holidays."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "cycling-and-walking",
+          "title": "Cycling and walking",
+          "intro": "Free cycle racks sit at the West Entrance taxi drop-off point, under the DLR walkway, and the CS3 cycle superhighway from Barking to Tower Gateway passes close by.",
+          "items": [
+            {
+              "label": "Bikes on the DLR",
+              "text": "Off-peak only on weekdays: until 7:30 AM, between 9:30 AM and 4:00 PM, and after 7:00 PM. All day at weekends and on bank holidays."
+            },
+            {
+              "label": "Walking from Canning Town",
+              "text": "ExCeL publishes a walking route map from Canning Town, with pedestrian signage along the way."
+            }
+          ],
+          "body": null
+        },
         {
           "id": "race-day-tips",
           "title": "Race-day tips",
@@ -120,7 +253,13 @@
               "text": "Check the E-Prix's venue before you book. From 2027 the London round is at Brands Hatch, not ExCeL."
             },
             {
-              "text": "If you're flying into London City, you're one short DLR ride from the venue."
+              "text": "London City is the closest airport: ExCeL puts it a 15-minute walk away, and the DLR runs there every 10 minutes from Canary Wharf and Bank."
+            },
+            {
+              "text": "Allow extra time if your event is at the West Entrance and you arrive at the East Entrance. The walk through the venue is about 600 m."
+            },
+            {
+              "text": "During busy periods ExCeL's traffic team manages the roads around the drop-off points. Follow their directions, and pre-book any drop-off or pick-up."
             }
           ],
           "body": null
@@ -130,7 +269,7 @@
     {
       "id": "where-to-stay",
       "label": "Where to stay",
-      "intro": null,
+      "intro": "ExCeL's own hotels page recommends places from on-site accommodation to five-star luxury, and its site links to Aloft London Excel and DoubleTree by Hilton London Excel. The areas below are the ones its rail links make easiest. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -141,12 +280,12 @@
         {
           "id": "canary-wharf",
           "title": "Canary Wharf",
-          "body": "Two stops from Custom House on the DLR or Elizabeth line."
+          "body": "One Elizabeth line stop from Custom House, with the Jubilee line and DLR connecting there as well."
         },
         {
           "id": "stratford",
           "title": "Stratford",
-          "body": "An Elizabeth line and DLR hub with direct trains to Custom House."
+          "body": "Where the Stansted Express and Greater Anglia trains from Stansted call, with a change in east London for Custom House."
         }
       ]
     }
