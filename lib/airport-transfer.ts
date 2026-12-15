@@ -128,7 +128,7 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       airportCode: "MAD",
       latitude: 40.4936,
       longitude: -3.5668,
-      distanceKm: null,
+      distanceKm: 8,
       transferTime: "About 10 minutes",
       transferMode:
         "Metro Line 8 from the airport to Feria de Madrid (MADRING South), or Cercanías C-1 from T4 to Valdebebas (MADRING North)",
@@ -198,7 +198,7 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       airportCode: "ZAZ",
       latitude: 41.666111,
       longitude: -1.041667,
-      distanceKm: null,
+      distanceKm: 125,
       transferTime: null,
       transferMode: null,
       sourceUrl: ARAGON_SOURCE
@@ -220,7 +220,7 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       airportCode: "ADL",
       latitude: -34.945,
       longitude: 138.530556,
-      distanceKm: null,
+      distanceKm: 11,
       transferTime: null,
       transferMode: null,
       sourceUrl: ADELAIDE_SOURCE
@@ -265,6 +265,7 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       latitude: -8.757222,
       longitude: 116.276667,
       distanceKm: null,
+      distanceLabel: "about 17–20 km",
       transferTime: "About 25–30 minutes",
       transferMode: "By road via the BIL–Mandalika bypass",
       sourceUrl: MANDALIKA_SOURCE
@@ -308,7 +309,7 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       airportCode: "RMI",
       latitude: 44.019444,
       longitude: 12.609444,
-      distanceKm: null,
+      distanceKm: 17,
       transferTime: null,
       transferMode: null,
       sourceUrl: MISANO_SOURCE
@@ -318,7 +319,7 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       airportCode: "BLQ",
       latitude: 44.530833,
       longitude: 11.296944,
-      distanceKm: null,
+      distanceKm: 145,
       transferTime: null,
       transferMode: null,
       sourceUrl: MISANO_SOURCE
@@ -352,7 +353,7 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       airportCode: "BFV",
       latitude: 15.226758,
       longitude: 103.251239,
-      distanceKm: null,
+      distanceKm: 42,
       transferTime: null,
       transferMode: null,
       sourceUrl: BURIRAM_SOURCE
@@ -364,7 +365,7 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       airportCode: "LGW",
       latitude: 51.148056,
       longitude: -0.190278,
-      distanceKm: null,
+      distanceKm: 60,
       transferTime: "30-45 minute drive",
       transferMode: "By road",
       sourceUrl: BRANDS_HATCH_SOURCE

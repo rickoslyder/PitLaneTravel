@@ -10,33 +10,33 @@
       {
         "name": "Paris-Charles de Gaulle",
         "code": "CDG",
-        "distance": null,
+        "distance": "about 240 km",
         "note": "about 1 hour 40 minutes by TGV to Le Mans station, then tram T1.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Paris-Orly",
         "code": "ORY",
-        "distance": null,
+        "distance": "about 205 km",
         "note": "about 1 hour 30 minutes by train to Le Mans, then tram T1.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Nantes Atlantique",
         "code": "NTE",
-        "distance": null,
+        "distance": "about 200 km",
         "note": "Hire a car and take the A11, or go by train.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Le Mans-Arnage aerodrome",
         "code": null,
-        "distance": null,
+        "distance": "about 2 km",
         "note": "right next to the circuit, for business and private flights only.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

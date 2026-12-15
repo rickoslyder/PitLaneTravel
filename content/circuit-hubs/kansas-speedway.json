@@ -12,9 +12,9 @@
       {
         "name": "Kansas City International",
         "code": "MCI",
-        "distance": null,
+        "distance": "about 37.4 km",
         "note": "Hire a car, or take a taxi or rideshare.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

@@ -576,7 +576,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest airports",
-        text: "Dallas Fort Worth International Airport (DFW) and Dallas Love Field (DAL). Distances by road: Not listed yet.",
+        text: "Dallas Fort Worth International Airport (DFW), about 20.9 km (13 miles), and Dallas Love Field (DAL), about 34.7 km (22 miles).",
         wide: true
       }
     ]
@@ -738,6 +738,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       answer: "Around AT&T Stadium and Globe Life Field in Arlington, Texas."
     },
     {
+      question: "How far are the airports from the circuit?",
+      answer:
+        "Dallas Fort Worth (DFW) is about 20.9 km (13 miles) away, about 23 minutes by road. Dallas Love Field (DAL) is about 34.7 km (22 miles) away, about 33 minutes by road."
+    },
+    {
       question: "How long is the track?",
       answer: "4.4 km (2.7 miles), with 14 turns."
     },
@@ -794,7 +799,8 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           )
         ]
       }
-    ]
+    ],
+    notes: ["Distances by road are map figures, not official figures."]
   }
 }
 
@@ -972,14 +978,20 @@ const TEMPLATE: IndyCarTemplate = {
     {
       code: "DFW",
       name: "Dallas Fort Worth International Airport",
-      distanceKm: null,
-      notes: ["Hire a car, or take a taxi or rideshare."]
+      distanceKm: 20.9,
+      notes: [
+        "About 23 minutes by road.",
+        "Hire a car, or take a taxi or rideshare."
+      ]
     },
     {
       code: "DAL",
       name: "Dallas Love Field",
-      distanceKm: null,
-      notes: ["Hire a car, or take a taxi or rideshare."]
+      distanceKm: 34.7,
+      notes: [
+        "About 33 minutes by road.",
+        "Hire a car, or take a taxi or rideshare."
+      ]
     }
   ],
   stayAreas: [

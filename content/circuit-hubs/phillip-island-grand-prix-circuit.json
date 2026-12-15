@@ -11,17 +11,17 @@
       {
         "name": "Melbourne Airport",
         "code": "MEL",
-        "distance": null,
+        "distance": "about 165 km",
         "note": "Hire a car, or take SkyBus to Southern Cross Station and then the official Catch-a-Coach.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Avalon Airport",
         "code": "AVV",
-        "distance": null,
+        "distance": "about 195 km",
         "note": "By hire car.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],
