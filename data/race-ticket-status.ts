@@ -361,7 +361,8 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     sellerUrl: "https://ticketing.formula1.com/canada/",
     sellerName: "Official F1 ticket store",
     onSaleDate: "2026-12-01",
-    onSaleSourceUrl: "https://www.gpcanada.ca/en/2027-tickets/"
+    onSaleSourceUrl: "https://www.gpcanada.ca/en/2027-tickets/",
+    replacesStoredListing: true
   },
   "monaco-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -373,7 +374,8 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     status: "on_sale",
     checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://ticketing.formula1.com/portugal/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    replacesStoredListing: true
   },
   "british-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -433,7 +435,8 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     status: "on_sale",
     checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://www.circuitoftheamericas.com/event/f1/tickets/",
-    sellerName: "Circuit of the Americas"
+    sellerName: "Circuit of the Americas",
+    replacesStoredListing: true
   },
   "mexico-city-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -445,7 +448,8 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     status: "on_sale",
     checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://ticketing.formula1.com/brazil/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    replacesStoredListing: true
   },
   "las-vegas-grand-prix-2027-f1-2027": {
     status: "waitlist",
@@ -565,14 +569,16 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.motogp.com/en/21131-spain/",
     sellerName: "Official MotoGP ticket store",
-    prices: SPAIN_MOTOGP_2027_PRICES
+    prices: SPAIN_MOTOGP_2027_PRICES,
+    replacesStoredListing: true
   },
   "grand-prix-of-italy-2027-motogp-2027": {
     status: "on_sale",
     checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.motogp.com/en/21081-italy/",
     sellerName: "Official MotoGP ticket store",
-    prices: ITALY_MOTOGP_2027_PRICES
+    prices: ITALY_MOTOGP_2027_PRICES,
+    replacesStoredListing: true
   },
   "grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027": {
     status: "on_sale",
@@ -621,7 +627,8 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.motogp.com/en/53277-portugal/",
     sellerName: "Official MotoGP ticket store",
-    prices: PORTUGAL_MOTOGP_2027_PRICES
+    prices: PORTUGAL_MOTOGP_2027_PRICES,
+    replacesStoredListing: true
   },
   "grand-prix-of-japan-2027-motogp-2027": {
     status: "coming_soon",
