@@ -9,7 +9,7 @@ real coordinates carried in the seed file (never 0,0 placeholders). The two
 Duels are seeded as supporting_series rows of the Daytona 500.
 
 Round convention: points races are rounds 1-36 in official schedule feed
-order, the Clash is round 0 and the All-Star Race is round 37 (non-points
+order, the Clash is round 37 and the All-Star Race is round 38 (non-points
 events), and the Duels are not rounds at all.
 
 Requires the `nascar` series row to exist (run scripts/seed-series.ts once the

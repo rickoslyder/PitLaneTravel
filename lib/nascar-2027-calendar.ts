@@ -6,7 +6,7 @@
  *
  * Round convention (documented in the seed file too): the 36 points races are
  * rounds 1-36 in official schedule feed order, the Wheatley Vodka Clash is
- * round 0 and the All-Star Race is round 37 (both non-points events), and the
+ * round 37 and the All-Star Race is round 38 (both non-points events), and the
  * two Duels are supporting events of the Daytona 500 rather than rounds.
  */
 
