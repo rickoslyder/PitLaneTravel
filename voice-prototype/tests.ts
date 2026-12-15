@@ -136,3 +136,113 @@ test(
     assert.match(result.answer, /New year 2027/);
   },
 );
+
+import calendar from "../data/seeds/f1-2026-calendar.json" with { type: "json" };
+import { speakTime, zones } from "./times.ts";
+import { verifiedReply } from "./facts.ts";
+
+const vegasAnswer = lookup("schedule", {
+  series: "F1",
+  year: 2026,
+  query: "Las Vegas GP",
+});
+const ticketAnswer = lookup("tickets", {
+  series: "IndyCar",
+  year: 2027,
+  query: "St. Pete",
+});
+test("Venue clocks cover the full calendar and roll back the Vegas race day", () => {
+  for (const row of calendar.races) {
+    assert.ok(zones[row.location]);
+    const answer = lookup("schedule", {
+      series: "F1",
+      year: 2026,
+      query: row.circuit,
+    });
+    assert.match(answer, /\d+:\d\d [ap]m/);
+    assert.doesNotMatch(answer, /\d{4}-\d{2}-\d{2}/);
+  }
+  assert.equal(
+    speakTime("Las Vegas", "2026-11-22T04:00:00Z", undefined, true),
+    "Saturday, November 21, 2026, 8:00 pm Las Vegas time, which is 04:00 UTC on Sunday, November 22, 2026",
+  );
+  assert.match(
+    vegasAnswer,
+    /Saturday, November 21, 2026, 8:00 pm Las Vegas time/,
+  );
+  assert.match(speakTime("Las Vegas", "2026-07-22T04:00:00Z"), /9:00 pm/);
+  assert.throws(() => speakTime("Unknown", "2026-11-22T04:00:00Z"));
+});
+test("Ticket paraphrases retain known price, type, availability and window before the gap", () => {
+  const valid =
+    "Three-day general admission is now available for ninety-five dollars. Single day tickets go on sale in the new year 2027, but the exact date hasn't been announced.";
+  const required = [
+    "three-day",
+    "general admission",
+    "on sale",
+    "US$95",
+    "single-day",
+    "New year 2027",
+  ];
+  for (const price of [
+    "ninety-five dollars",
+    "$95",
+    "USD 95",
+    "95 US dollars",
+    "US$95.00",
+  ]) {
+    const reply = valid.replace("ninety-five dollars", price);
+    assert.ok(verifiedReply(reply, [ticketAnswer], "", required), price);
+    assert.ok(verifiedReply(reply, [ticketAnswer]), price);
+  }
+  for (const reply of [
+    "I don't have that.",
+    valid.replace("ninety-five", "ninety-six"),
+    valid.replace("new year 2027", "future"),
+    valid.replace("now available", "not on sale"),
+    valid.replace("ninety-five dollars", "€95"),
+    valid.split(", but")[0],
+    `${valid} Parking is free.`,
+    `${valid} On January 3.`,
+    `${valid} Plus $3.`,
+    `${valid} Limit four tickets.`,
+    `${valid} Ticket number 2028.`,
+    valid.replace("now available", "sold out"),
+  ]) {
+    assert.equal(verifiedReply(reply, [ticketAnswer]), false, reply);
+  }
+});
+test("Spoken dates and clocks accept equivalent forms and reject unsupported claims", () => {
+  const good =
+    "The race starts Saturday 21st November 2026 at eight p.m. Las Vegas time. I don't have the other session times.";
+  for (const clock of ["eight p.m.", "20:00", "8 PM", "8:00 pm"]) {
+    assert.ok(
+      verifiedReply(good.replace("eight p.m.", clock), [vegasAnswer], "", [
+        "November 21",
+        "8:00 pm",
+      ]),
+      clock,
+    );
+  }
+  for (const reply of [
+    good.replace("eight", "nine"),
+    good.replace("Saturday", "Sunday"),
+    good.replace("21st", "22nd"),
+    good.replace("p.m.", "a.m."),
+    good.replace("Las Vegas", "London"),
+    `${good} Practice at 8:30 pm.`,
+    `${good} Tickets cost $21.`,
+    `${good} November 8.`,
+    good.split(" I don't")[0],
+  ]) {
+    assert.equal(verifiedReply(reply, [vegasAnswer]), false, reply);
+  }
+  assert.ok(
+    verifiedReply(
+      `${good} That is round 17.`,
+      [vegasAnswer],
+      "What time is round 17?",
+    ),
+  );
+  assert.equal(verifiedReply(good, []), false);
+});

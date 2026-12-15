@@ -1,3 +1,4 @@
+import { calendarDay, speakTime } from "./times.ts";
 import { readFileSync, readdirSync } from "node:fs";
 import { INDYCAR_2027_TRACKER as indy } from "../data/guides/indycar-2027-ticket-tracker.ts";
 import { f1TicketSales2027 as sales } from "../data/guides/f1-2027-ticket-sales.ts";
@@ -25,13 +26,27 @@ const weekend = phoenix
   ?.replace("- **The weekend:** ", "");
 const abu = read("content/guides/abu-dhabi-grand-prix-travel-guide.mdx")
   .split("| Session |")[1]
-  .split("\n\n")[0];
+  .split("\n\n")[0]
+  .split("\n")
+  .slice(2)
+  .map((line) => {
+    const [, label, day, , utc] = line.split("|").map((s) => s.trim());
+    const date = day.match(/Dec (\d+)$/)?.[1];
+    if (!date) throw Error("Missing session date");
+    const [start, end] = utc
+      .split("–")
+      .map((t) => `2026-12-${date.padStart(2, "0")}T${t}:00Z`);
+    return `${label.split(" (")[0]}: ${speakTime("Abu Dhabi", start, end)}.`;
+  })
+  .join(" ");
 const vegas = JSON.parse(
   read("content/circuit-hubs/las-vegas-strip-circuit.json"),
 ).keyFacts;
-const single = read("content/guides/indycar-2027-ticket-on-sale-dates.mdx")
-  .match(/New year 2027:.*$/m)?.[0]
-  .replaceAll("*", "");
+const single = read(
+  "content/guides/indycar-2027-ticket-on-sale-dates.mdx",
+).match(
+  /(New year 2027):\*\* St\. Petersburg single-day tickets .*No dates yet/,
+)?.[1];
 const norm = (x: string) =>
   x
     .toLowerCase()
@@ -86,7 +101,7 @@ export function lookup(name: string, args: Record<string, unknown>): string {
     year === 2027 &&
     matches(q, "Phoenix", "Straight Talk 500", "GOVX 200")
   ) {
-    if (schedule && weekend) return `${weekend} Start times: ${missing}`;
+    if (schedule && weekend) return `${weekend} I don't have the start times.`;
     if (tickets)
       return (
         phoenix.split("\n").find((l) => l.startsWith("One Saturday ticket")) ||
@@ -105,7 +120,17 @@ export function lookup(name: string, args: Record<string, unknown>): string {
     );
     if (!row) return missing;
     if (schedule)
-      return `${row.name} race day: ${row.raceDay}. Start time: ${missing}`;
+      return `${row.name} race day: ${calendarDay(new Date(row.raceDay), "UTC")}. I don't have the start time.`;
+    if (
+      tickets &&
+      row.round === 1 &&
+      single &&
+      row.status === "on_sale" &&
+      row.currency === "USD" &&
+      row.lowestPrice &&
+      row.lowestBuys?.includes("three-day general admission")
+    )
+      return `St. Petersburg three-day general admission is on sale for US$${row.lowestPrice}. The single-day tickets are due to go on sale in the ${single}. No exact date has been announced yet.`;
     if (tickets)
       return [
         `${row.name} 2027 as of December 13, 2026`,
@@ -113,7 +138,6 @@ export function lookup(name: string, args: Record<string, unknown>): string {
         row.lowestPrice
           ? `${row.currency} ${row.lowestPrice} for ${row.lowestBuys}`
           : "",
-        row.round === 1 ? `${single} Exact date: ${missing}` : "",
       ]
         .filter(Boolean)
         .join(". ");
@@ -132,8 +156,8 @@ export function lookup(name: string, args: Record<string, unknown>): string {
     );
     if (!row) return missing;
     if (schedule) {
-      if (row.location === "Abu Dhabi") return `2026 sessions |${abu}`;
-      return `${row.name} race start: ${row.date}. Other session times: ${missing}`;
+      if (row.location === "Abu Dhabi") return abu;
+      return `${row.name} race start: ${speakTime(row.location, row.date)}. I don't have the other session times.`;
     }
     return `${row.circuit}, ${row.location}, ${row.country}${row.location === "Las Vegas" ? `. Nearest airport: ${vegas.nearestAirports[0].name} (${vegas.nearestAirports[0].code})` : ""}`;
   }

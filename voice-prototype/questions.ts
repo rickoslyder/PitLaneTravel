@@ -1,8 +1,9 @@
+import { verifiedReply } from "./facts.ts";
 import { textTurn } from "./turn.ts";
 import { writeFileSync } from "node:fs";
 import { endpoint, mint, requireKey } from "./auth.ts";
 import { lookup } from "./data.ts";
-import { complete, missing, update } from "./protocol.ts";
+import { complete, update } from "./protocol.ts";
 const cal = "data/seeds/f1-2026-calendar.json → races";
 const tracker =
   "data/guides/indycar-2027-ticket-tracker.ts → INDYCAR_2027_TRACKER";
@@ -19,10 +20,11 @@ const cases: [string, string, string, string, number, string[], string][] = [
       "three-day",
       "New year 2027",
       "single-day",
-      "No dates yet",
-      missing,
+      "general admission",
+      "US$95",
+      "No exact date",
     ],
-    `${tracker}[round 1].status, lowestBuys and content/guides/indycar-2027-ticket-on-sale-dates.mdx → New year 2027`,
+    `${tracker}[round 1].status, lowestPrice, currency, lowestBuys and content/guides/indycar-2027-ticket-on-sale-dates.mdx → New year 2027`,
   ],
   [
     "What are the 2026 Las Vegas GP session times?",
@@ -30,8 +32,12 @@ const cases: [string, string, string, string, number, string[], string][] = [
     "Las Vegas GP",
     "F1",
     2026,
-    ["2026-11-22T04:00:00Z", `Other session times: ${missing}`],
-    `${cal}[Las Vegas].date (race only)`,
+    [
+      "Saturday, November 21, 2026",
+      "8:00 pm Las Vegas time",
+      "other session times",
+    ],
+    `${cal}[Las Vegas].date (race only), times.ts → zones[Las Vegas]`,
   ],
   [
     "When is 2026 qualifying at Yas Marina?",
@@ -39,8 +45,10 @@ const cases: [string, string, string, string, number, string[], string][] = [
     "Yas Marina",
     "F1",
     2026,
-    ["Qualifying | Sat, Dec 5 | 18:00–19:00 | 14:00–15:00"],
-    "content/guides/abu-dhabi-grand-prix-travel-guide.mdx → 2026 Qualifying, local UTC+4 and UTC",
+    [
+      "Qualifying: Saturday, December 5, 2026, 6:00 pm to 7:00 pm Abu Dhabi time",
+    ],
+    "content/guides/abu-dhabi-grand-prix-travel-guide.mdx → 2026 Qualifying, UTC and times.ts → zones[Abu Dhabi]",
   ],
   [
     "When is the 2026 race at Silverstone?",
@@ -48,8 +56,8 @@ const cases: [string, string, string, string, number, string[], string][] = [
     "Silverstone",
     "F1",
     2026,
-    ["2026-07-05T14:00:00Z"],
-    `${cal}[British].date`,
+    ["Sunday, July 5, 2026", "3:00 pm Silverstone time"],
+    `${cal}[British].date, times.ts → zones[Silverstone]`,
   ],
   [
     "Nearest airport to the 2026 Las Vegas Strip Circuit?",
@@ -75,7 +83,7 @@ const cases: [string, string, string, string, number, string[], string][] = [
     "Long Beach",
     "IndyCar",
     2027,
-    ["2027-04-18"],
+    ["Sunday, April 18, 2027"],
     `${tracker}[Long Beach].raceDay`,
   ],
   [
@@ -119,6 +127,29 @@ const cases: [string, string, string, string, number, string[], string][] = [
     `${phx} → One Saturday ticket paragraph`,
   ],
 ];
+const liveFacts: Record<string, string[]> = {
+  "tickets:St. Petersburg": [
+    "three-day",
+    "general admission",
+    "on sale",
+    "US$95",
+    "single-day",
+    "New year 2027",
+  ],
+  "schedule:Las Vegas GP": ["Saturday", "November 21", "2026", "8:00 pm"],
+  "schedule:Silverstone": ["Sunday", "July 5", "2026", "3:00 pm"],
+  "schedule:Yas Marina": [
+    "Qualifying",
+    "Saturday",
+    "December 5",
+    "2026",
+    "6:00 pm",
+    "7:00 pm",
+    "Abu Dhabi time",
+  ],
+  "schedule:Long Beach": ["Sunday", "April 18", "2027"],
+  "tickets:Phoenix": ["Saturday", "NASCAR O'Reilly", "two-day", "Sunday"],
+};
 const smoke = process.argv.includes("--smoke");
 const live = smoke || process.argv.includes("--live");
 if (live) requireKey();
@@ -140,6 +171,7 @@ for (const [question, name, query, series, year, expected, source] of smoke
   if (!schema?.parameters.required.every((field) => Object.hasOwn(args, field)))
     throw Error("Schema mismatch");
   let answer: string;
+  let ok: boolean;
   if (live) {
     try {
       const result = await textTurn(question, endpoint(), await mint());
@@ -149,9 +181,16 @@ for (const [question, name, query, series, year, expected, source] of smoke
           "lookup outputs sent",
           result.answer.length ? "and reply received" : "without a reply",
         );
-      answer = result.results.includes(result.answer.trim())
-        ? result.answer
-        : "";
+      answer = result.answer;
+      const reference = lookup(name, args);
+      ok =
+        result.results.includes(reference) &&
+        verifiedReply(
+          answer,
+          result.results,
+          question,
+          liveFacts[`${name}:${query}`] ?? expected,
+        );
     } catch (error) {
       console.error(
         error instanceof Error && error.message.startsWith("Mint HTTP ")
@@ -167,8 +206,8 @@ for (const [question, name, query, series, year, expected, source] of smoke
       async (n, a) => lookup(n, a),
     );
     answer = JSON.parse(result.event.item.output).answer;
+    ok = expected.every((s) => answer.includes(s));
   }
-  const ok = expected.every((s) => answer.includes(s));
   if (ok) passed++;
   const status = ok ? "PASS" : "FAIL";
   console.log(status, question);

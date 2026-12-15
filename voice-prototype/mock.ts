@@ -31,7 +31,13 @@ export function simulate(ws: WebSocket) {
       ) {
         if (!pending || pending !== e.item.call_id) throw Error();
         pending = "";
-        const delta = JSON.parse(e.item.output).answer;
+        const answer: string = JSON.parse(e.item.output).answer;
+        const delta = text
+          ? answer
+          : answer.replace(
+              "is on sale for US$95",
+              "is now available for ninety-five dollars",
+            );
         send("response.created");
         send(
           text

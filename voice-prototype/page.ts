@@ -1,3 +1,4 @@
+import { verifiedReply } from "./facts.ts";
 import { complete, missing, rate, update } from "./protocol.ts";
 const el = (id: string) => document.getElementById(id) as HTMLElement;
 const button = document.querySelector("button") as HTMLButtonElement;
@@ -67,7 +68,8 @@ button.onclick = async () => {
     socket.onerror = () => stop("Connection failed");
     window.addEventListener("pagehide", () => stop("Stopped"), { once: true });
     const send = (e: object) => socket.send(JSON.stringify(e));
-    let answer = "",
+    let answers: string[] = [],
+      question = "",
       transcript = "",
       audio: string[] = [],
       turn = 0;
@@ -91,7 +93,8 @@ button.onclick = async () => {
           case "input_audio_buffer.speech_started":
             turn++;
             playing?.stop();
-            answer = transcript = "";
+            answers = [];
+            question = transcript = "";
             audio = [];
             status.value = "Hearing you…";
             break;
@@ -100,7 +103,8 @@ button.onclick = async () => {
             status.value = "Checking records…";
             break;
           case "conversation.item.input_audio_transcription.completed":
-            log("talk", `You · ${e.transcript}`);
+            question = e.transcript;
+            log("talk", `You · ${question}`);
             break;
           case "conversation.item.input_audio_transcription.failed":
             log("talk", "Caller transcript unavailable");
@@ -113,7 +117,8 @@ button.onclick = async () => {
                 (await post("/lookup", { name, args })).answer,
             );
             if (ended || turn !== current) return;
-            answer = result.answer;
+            const answer = result.answer;
+            answers.push(answer);
             log("calls", `${e.name} ${e.arguments} → ${answer}`);
             send(result.event);
             break;
@@ -131,8 +136,12 @@ button.onclick = async () => {
                 (i: { type: string }) => i.type === "function_call",
               )
             ) {
-              log("talk", `Radio · ${answer || missing}`);
-              if (answer && transcript.trim() === answer && audio.length) {
+              const approved = verifiedReply(transcript, answers, question);
+              log(
+                "talk",
+                `Radio · ${approved ? transcript : answers.join(" ") || missing}`,
+              );
+              if (approved && audio.length) {
                 const chunks = audio.map(
                   (s) =>
                     new Int16Array(
@@ -156,7 +165,7 @@ button.onclick = async () => {
                   ? "Listening…"
                   : "Tone played · stop to reset";
               } else status.value = "Text only · unverified audio withheld";
-              answer = "";
+              answers = [];
             }
             transcript = "";
             audio = [];

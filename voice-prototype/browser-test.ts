@@ -29,7 +29,10 @@ try {
           throw err;
         });
       assert.match(await page.locator("#calls").innerText(), /St. Petersburg/);
-      assert.match(await page.locator("#talk").innerText(), /three-day/);
+      assert.match(
+        await page.locator("#talk").innerText(),
+        /ninety-five dollars/,
+      );
       assert.ok(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,

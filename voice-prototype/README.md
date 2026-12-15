@@ -30,7 +30,7 @@ cd voice-prototype
 npm ci && npm run smoke:live
 ```
 
-This mints one single-use token, opens one session, sends one short St. Petersburg text question, returns requested lookup results, checks the reply and closes. The turn timeout is 25 seconds. A missing lookup, changed wording or missing expected fact fails the check. No raw credentials, session frames or provider error bodies are printed. A failed mint or session stops the run. No fallback to direct key access.
+This mints one single-use token, opens one session, sends one short St. Petersburg text question, returns requested lookup results, checks the reply and closes. The turn timeout is 25 seconds. The check accepts paraphrases that retain all required facts. It rejects missing lookups, dropped facts and unsupported quantities. No raw credentials, session frames or provider error bodies are printed. A failed mint or session stops the run. No fallback to direct key access.
 
 The documented permissions are `tokens:mint` and `realtime:write` (Mint Client Tokens and Full Duplex). The separate Voice Agents permission `agents:session` applies to managed agent sessions. The inference endpoint does not document it as required. Stop on a permission denial and verify the preset on the runner. See DOCS.md.
 
@@ -40,9 +40,9 @@ For the optional metered full suite run `npm run test:text -- --live`. This open
 
 ## Coverage and limitations
 
-The 2026 F1 calendar provides race starts. Abu Dhabi also has practice and qualifying times. Las Vegas has no additional session times in that calendar. The 2027 trackers cover F1 and IndyCar ticket sales. St. Petersburg has a single-day sale window without a precise date. NASCAR answers are limited to the shared Phoenix weekend in the IndyCar guide. Guide search matches keywords in metadata.
+The 2026 F1 calendar provides race starts. Abu Dhabi also has practice and qualifying times. Las Vegas has no additional session times in that calendar. Race starts use the venue’s local weekday, date and time. The formatter can also supply UTC. See DOCS.md for the zone mapping. The 2027 trackers cover F1 and IndyCar ticket sales. St. Petersburg has a single-day sale window without a precise date. NASCAR answers are limited to the shared Phoenix weekend in the IndyCar guide. Guide search matches keywords in metadata.
 
-The browser shows caller transcripts as they arrive. It buffers the reply until the spoken transcript matches the current lookup verbatim. This adds latency and can suppress paraphrases or punctuation changes. In that case the page displays the record and withholds audio. A missing lookup yields “I don't have that”. Check the log for wrong event selection.
+The browser shows caller transcripts as they arrive. It buffers audio while the same checks used by the text runner compare the transcript with current records. The checks normalize common spoken numbers, currency, punctuation and dates. They can miss changes in meaning or reject unfamiliar phrasing. When validation fails the page displays the record and withholds audio. A missing lookup yields “I don't have that”. Check the log for wrong event selection.
 
 ## Private access
 

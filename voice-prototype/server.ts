@@ -64,6 +64,7 @@ export async function start(live = false, port = 0) {
         if (
           req.url === "/capture.js" ||
           req.url === "/page.js" ||
+          req.url === "/facts.js" ||
           req.url === "/protocol.js"
         ) {
           res.setHeader("Content-Type", "text/javascript");
@@ -73,7 +74,9 @@ export async function start(live = false, port = 0) {
                 new URL(`.${req.url.replace(".js", ".ts")}`, import.meta.url),
                 "utf8",
               ),
-            ).replace("./protocol.ts", "./protocol.js"),
+            )
+              .replace("./protocol.ts", "./protocol.js")
+              .replace("./facts.ts", "./facts.js"),
           );
         }
       }
