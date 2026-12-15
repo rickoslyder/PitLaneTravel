@@ -10,9 +10,9 @@
       {
         "name": "London Gatwick",
         "code": "LGW",
-        "distance": null,
+        "distance": "about 60 km",
         "note": "a 30–45 minute drive.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

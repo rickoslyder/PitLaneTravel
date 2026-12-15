@@ -497,7 +497,7 @@ describe("Arlington guide", () => {
     expect(
       circuit.atAGlance.rows.find(row => row.label === "Nearest airports")?.text
     ).toBe(
-      "Dallas Fort Worth International Airport (DFW) and Dallas Love Field (DAL). Distances by road: Not listed yet."
+      "Dallas Fort Worth International Airport (DFW), about 20.9 km (13 miles), and Dallas Love Field (DAL), about 34.7 km (22 miles)."
     )
   })
 

@@ -10,9 +10,9 @@
       {
         "name": "Adelaide Airport",
         "code": "ADL",
-        "distance": null,
+        "distance": "about 11 km",
         "note": "Take a taxi, rideshare or an Adelaide Metro bus.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

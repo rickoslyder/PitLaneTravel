@@ -9,17 +9,17 @@
       {
         "name": "Sanya Phoenix International",
         "code": "SYX",
-        "distance": null,
+        "distance": "about 39 km",
         "note": "Take a taxi, or Airport Bus Line 2 to the Haitang Bay hotels and Duty-Free City.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Haikou Meilan International",
         "code": "HAK",
-        "distance": null,
+        "distance": "about 245 km",
         "note": "Take the high-speed train on the Hainan Eastern Ring line to Sanya, or drive.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],
