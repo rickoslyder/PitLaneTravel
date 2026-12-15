@@ -90,8 +90,8 @@ describe("Le Mans night photograph", () => {
     expect(html).toMatch(/<h1 class="[^"]*text-white/)
     expect(html).not.toContain("from-background/90")
     expect(html).not.toContain("Race photo coming soon.")
-    expect(html).toContain("On sale at ")
-    expect(html).toContain('href="https://www.24h-lemans.com/en/tickets"')
+    expect(html).toContain("data-race-ticket-chip")
+    expect(html).toContain("Tickets on sale")
     expect(text(html)).not.toContain("listed yet")
   })
 

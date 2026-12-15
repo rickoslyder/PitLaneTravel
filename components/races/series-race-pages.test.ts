@@ -159,8 +159,9 @@ describe("series race page server HTML", () => {
     expect(html).not.toMatch(/DRS/i)
     expect(html).not.toContain("Loading tickets")
     expect(html).not.toContain("listed yet. Check back")
-    expect(html).toContain("On sale at ")
+    expect(html).toContain("On sale (checked December 15, 2026)")
     expect(html).toContain("https://www.24h-lemans.com/en/tickets")
+    expect(html).toContain("24 Hours of Le Mans ticket site")
   })
 
   it("keeps a stored circuit diagram on every series", () => {
