@@ -169,12 +169,17 @@ export function nascarWeekends(): NascarWeekend[] {
           a.date.localeCompare(b.date) ||
           (a.series === b.series ? 0 : a.series === "truck" ? -1 : 1)
       )
-    const weekendDuels = duels.filter(
-      duel =>
-        duel.trackId === event.trackId &&
-        duel.date < event.date &&
-        duel.date >= addDays(event.date, -7)
-    )
+    const weekendDuels = duels
+      .filter(
+        duel =>
+          duel.trackId === event.trackId &&
+          duel.date < event.date &&
+          duel.date >= addDays(event.date, -7)
+      )
+      .map(duel => ({
+        ...duel,
+        name: duel.name.replace(/\bDAYTONA\b/, "Daytona")
+      }))
     const displayName = displayNameOf(event, venue, cup)
     const days = [
       event.date,

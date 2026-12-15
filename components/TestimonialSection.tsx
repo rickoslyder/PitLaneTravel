@@ -7,7 +7,7 @@ import Link from "next/link"
 
 const affordances = [
   {
-    title: "Five-series calendar",
+    title: "Six-series calendar",
     icon: Calendar,
     href: "/races",
     text: "Browse Formula 1, Formula E, MotoGP, IndyCar, NASCAR Cup Series and WEC events on the public race calendar."

@@ -62,9 +62,10 @@ describe("NASCAR model", () => {
     expect(cupStartInUkTime(DAYTONA, null)).toBeNull()
   })
 
-  it("builds a hero without a photograph", () => {
+  it("builds a hero with the venue photograph", () => {
     const hero = nascarHeroModel(NASHVILLE)
-    expect(hero.photo).toBeNull()
+    expect(hero.photo?.alt).toMatch(/Nashville Superspeedway/)
+    expect(hero.photo?.licence).toBe("CC BY-SA 2.0")
     expect(hero.eyebrow).toBe("NASCAR Cup Series · Round 14 of 36")
     expect(hero.dateText).toBe("June 4–6, 2027")
   })

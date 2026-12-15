@@ -213,7 +213,8 @@ const SERIES_GUIDES: Record<
     },
     {
       slug: "which-race-first-2027",
-      title: "Your first race: F1, MotoGP, Le Mans, Formula E or Indy 500?"
+      title:
+        "Your first race: F1, MotoGP, Le Mans, Formula E, Indy 500 or NASCAR?"
     }
   ],
   indycar: [
@@ -231,7 +232,8 @@ const SERIES_GUIDES: Record<
     },
     {
       slug: "which-race-first-2027",
-      title: "Your first race: F1, MotoGP, Le Mans, Formula E or Indy 500?"
+      title:
+        "Your first race: F1, MotoGP, Le Mans, Formula E, Indy 500 or NASCAR?"
     }
   ]
 }

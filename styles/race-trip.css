@@ -140,3 +140,20 @@
   border-color: var(--rt-street);
   background-color: var(--rt-street-tint);
 }
+
+/* The stand-in for a venue with no photograph: the track type drawn as a line
+   on a tint of the type's colour. Oval uses the brand tokens. */
+.rt-tile-oval {
+  color: var(--brand-text);
+  background-color: var(--brand-tint);
+}
+
+.rt-tile-road {
+  color: var(--rt-road);
+  background-color: var(--rt-road-tint);
+}
+
+.rt-tile-street {
+  color: var(--rt-street);
+  background-color: var(--rt-street-tint);
+}

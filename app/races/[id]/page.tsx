@@ -24,6 +24,11 @@ import {
   nascarHeroForRaceRow,
   nascarWeekendForRaceRow
 } from "@/lib/nascar/race-page"
+import {
+  isNascarRepoRace,
+  nascarRepoCircuit,
+  nascarRepoRace
+} from "@/lib/nascar/repo-race"
 import { RaceTrail } from "@/components/races/race-trail"
 import { raceDetailTrail } from "@/lib/race-trail"
 import LocalAttractions from "@/components/races/LocalAttractions"
@@ -101,13 +106,18 @@ const getRaceData = cache(async function getRaceData(id: string) {
     }
   }
 
-  if (!raceResult.isSuccess || !raceResult.data.circuit) {
+  // A NASCAR race that the database has no row for is served from the data
+  // files. A stored row always wins.
+  const stored =
+    raceResult.isSuccess && raceResult.data.circuit ? raceResult.data : null
+  const raceData = stored ?? (UUID_RE.test(id) ? null : nascarRepoRace(id))
+  if (!raceData) {
     return null
   }
 
   return {
     race: withCheckedDescription(
-      withCheckedWeekend(withPublicRaceName(raceResult.data))
+      withCheckedWeekend(withPublicRaceName(raceData))
     )
   }
 })
@@ -273,7 +283,11 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
   }
 
   const raceRow = data.race
-  const circuitResult = await getCircuitWithDetailsAction(raceRow.circuit_id)
+  const repoServed = isNascarRepoRace(raceRow)
+  const repoCircuit = repoServed ? nascarRepoCircuit(raceRow) : null
+  const circuitResult = repoCircuit
+    ? { isSuccess: true as const, data: repoCircuit }
+    : await getCircuitWithDetailsAction(raceRow.circuit_id)
   if (!circuitResult.isSuccess) {
     return notFound()
   }

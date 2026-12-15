@@ -10,7 +10,11 @@ import {
 } from "@/lib/series"
 import { SERIES_BY_SLUG } from "@/config/series"
 import type { SelectSeries } from "@/db/schema/series-schema"
-import { NascarSeriesHub } from "@/components/nascar/nascar-series-hub"
+import { NascarHubHero } from "@/components/nascar/nascar-hub-hero"
+import {
+  NASCAR_HUB_IDS,
+  NascarSeriesHub
+} from "@/components/nascar/nascar-series-hub"
 import { nascarWeekends, NASCAR_SERIES_SLUG } from "@/lib/nascar/weekends"
 import {
   getSeriesCalendarAction,
@@ -28,6 +32,10 @@ import { getPublicCoverageSummariesAction } from "@/actions/db/public-coverage-a
 import { coverageByRaceId } from "@/lib/public-coverage"
 import { withFormulaELondonVenueNote } from "@/config/formula-e-london"
 import { SeriesBadge } from "@/components/series/series-badge"
+import { notAnnouncedYet } from "@/lib/dated-check"
+
+/** The day the series calendars were last read for this empty-state line. */
+const SERIES_CALENDAR_CHECKED_ON = "2026-12-15"
 
 export const revalidate = 3600
 
@@ -119,14 +127,15 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
   )
 
   const upcoming = (races ?? []).filter(r => isActiveRaceStatus(r.status))
+  // Every 2027 weekend has a race page: from its stored row, or from the data
+  // files until the row exists.
   const nascarRacePaths: Record<string, string> =
     series.slug === NASCAR_SERIES_SLUG
       ? Object.fromEntries(
-          nascarWeekends().flatMap(weekend =>
-            upcoming.some(race => race.slug === weekend.slug)
-              ? [[weekend.slug, `/races/${weekend.slug}`]]
-              : []
-          )
+          nascarWeekends().map(weekend => [
+            weekend.slug,
+            `/races/${weekend.slug}`
+          ])
         )
       : {}
   const upcomingIds = upcoming.map(race => race.id)
@@ -167,30 +176,41 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
         data-series-page=""
         className="max-w-page px-gutter mx-auto w-full space-y-8 py-4 sm:py-8"
       >
-        <header className="border-border bg-card rounded-2xl border p-8">
-          <div className="flex flex-wrap items-center gap-3">
-            <SeriesBadge
-              label={series.shortName}
-              accentColor={series.accentColor}
-            />
-            <p className="text-muted-foreground text-sm font-medium uppercase tracking-wide">
-              {series.seasonLabel ?? series.governingBody}
-            </p>
-          </div>
-          {formulaESeasons.length > 0 && (
-            <p className="text-muted-foreground mt-2 text-sm">
-              {formulaESeasons.join(" · ")}
-            </p>
-          )}
-          <h1 className="text-h1 text-foreground mt-3 font-bold">
-            {series.name} Travel
-          </h1>
-          {seriesDescription && (
-            <p className="text-muted-foreground mt-3 max-w-2xl">
-              {seriesDescription}
-            </p>
-          )}
-        </header>
+        {series.slug === NASCAR_SERIES_SLUG ? (
+          <NascarHubHero
+            name={series.name}
+            shortName={series.shortName}
+            accentColor={series.accentColor}
+            seasonLabel={series.seasonLabel}
+            description={seriesDescription}
+            nextHref={`#${NASCAR_HUB_IDS.next}`}
+          />
+        ) : (
+          <header className="border-border bg-card rounded-2xl border p-8">
+            <div className="flex flex-wrap items-center gap-3">
+              <SeriesBadge
+                label={series.shortName}
+                accentColor={series.accentColor}
+              />
+              <p className="text-muted-foreground text-sm font-medium uppercase tracking-wide">
+                {series.seasonLabel ?? series.governingBody}
+              </p>
+            </div>
+            {formulaESeasons.length > 0 && (
+              <p className="text-muted-foreground mt-2 text-sm">
+                {formulaESeasons.join(" · ")}
+              </p>
+            )}
+            <h1 className="text-h1 text-foreground mt-3 font-bold">
+              {series.name} Travel
+            </h1>
+            {seriesDescription && (
+              <p className="text-muted-foreground mt-3 max-w-2xl">
+                {seriesDescription}
+              </p>
+            )}
+          </header>
+        )}
 
         {series.slug === NASCAR_SERIES_SLUG ? (
           <NascarSeriesHub racePaths={nascarRacePaths} />
@@ -219,13 +239,41 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
                 imageSizes={SERIES_CARD_SIZES}
               />
             ) : (
-              <div className="text-muted-foreground rounded-lg border border-dashed p-10 text-center">
-                The {series.name} calendar is being finalised. Check back soon
-                or browse the{" "}
-                <Link href="/races" className="text-primary hover:underline">
-                  full race calendar
-                </Link>
-                .
+              <div className="border-border bg-card rounded-lg border p-6 sm:p-8">
+                <p className="text-foreground font-medium">
+                  {notAnnouncedYet(SERIES_CALENDAR_CHECKED_ON)}
+                </p>
+                <p className="text-muted-foreground mt-2 max-w-2xl text-sm">
+                  No {series.name} races are on our calendar for this season. We
+                  add each one once the series publishes it, with the date and
+                  the circuit it names.
+                </p>
+                <ul className="mt-4 flex flex-wrap gap-3 text-sm">
+                  <li>
+                    <Link
+                      href="/races"
+                      className="text-primary inline-flex min-h-11 items-center hover:underline"
+                    >
+                      Full race calendar
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/series"
+                      className="text-primary inline-flex min-h-11 items-center hover:underline"
+                    >
+                      Other series
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/newsletter"
+                      className="text-primary inline-flex min-h-11 items-center hover:underline"
+                    >
+                      Get an email when it is announced
+                    </Link>
+                  </li>
+                </ul>
               </div>
             )}
           </section>

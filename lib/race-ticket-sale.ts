@@ -9,6 +9,7 @@ import { formatIsoCalendarDay } from "@/lib/race-datetime"
 import { plainOfficialTicketHref } from "@/components/races/tickets/ticket-availability"
 import { TICKETS_NOT_LISTED_NOTE } from "@/components/races/tickets/ticket-presentation"
 import { ticketKeyFact } from "@/lib/race-key-facts"
+import { nascarWeekendBySlug } from "@/lib/nascar/weekends"
 
 export const TICKETS_NOT_ON_SALE = "Tickets not on sale yet"
 
@@ -21,7 +22,8 @@ const SERIES_WITH_SALE_COPY = new Set([
 ])
 
 export type RaceTicketNotice = {
-  kind: "on_sale" | "not_on_sale"
+  /** "seller" names who sells the tickets without claiming a status. */
+  kind: "on_sale" | "not_on_sale" | "seller"
   /** Full sentence, for the hero and for plain text. */
   message: string
   /** Text before a seller link that sits inside the sentence. */
@@ -65,6 +67,26 @@ function onSaleNotice(
   }
 }
 
+/**
+ * A NASCAR weekend whose ticket status we have not read: name the venue that
+ * sells the tickets and link its ticket page from the official track feed.
+ * No status is claimed.
+ */
+function nascarSellerNotice(
+  slug: string | null | undefined
+): RaceTicketNotice | null {
+  const venue = nascarWeekendBySlug(slug)?.venue
+  if (!venue) return null
+  const href = safeHref(venue.track.ticketsUrl ?? venue.track.siteUrl)
+  return {
+    kind: "seller",
+    lead: "Tickets are sold by ",
+    linkLabel: href ? venue.track.name : null,
+    href,
+    message: `Tickets are sold by ${venue.track.name}`
+  }
+}
+
 function notOnSaleNotice(
   sellerName: string | null,
   sellerUrl: string | null
@@ -99,6 +121,14 @@ export function raceTicketState(input: {
   if (ticketKeyFact(input.slug)) return { kind: "catalogue" }
 
   const series = input.seriesSlug?.trim().toLowerCase() ?? ""
+  if (series === "nascar") {
+    return (
+      nascarSellerNotice(input.slug) ?? {
+        kind: "unlisted",
+        message: TICKETS_NOT_LISTED_NOTE
+      }
+    )
+  }
   if (SERIES_WITH_SALE_COPY.has(series)) {
     const offer = officialTicketOffer({
       seriesSlug: series,
@@ -123,5 +153,9 @@ export function seriesTicketNotice(input: {
   const series = input.seriesSlug?.trim().toLowerCase()
   if (!series || !SERIES_WITH_SALE_COPY.has(series)) return null
   const state = raceTicketState({ hasListings: false, ...input })
-  return state.kind === "on_sale" || state.kind === "not_on_sale" ? state : null
+  return state.kind === "on_sale" ||
+    state.kind === "not_on_sale" ||
+    state.kind === "seller"
+    ? state
+    : null
 }

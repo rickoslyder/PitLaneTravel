@@ -25,6 +25,16 @@ import {
   staticSitemapUrl
 } from "@/lib/sitemap-routes"
 import { listedSeriesSlugs, slugify } from "@/lib/series"
+import { nascarRepoRaceSlugs } from "@/lib/nascar/repo-race"
+
+/** NASCAR races served from the data files; a stored row of the same slug is merged into one entry. */
+function repoServedRaceRows() {
+  return nascarRepoRaceSlugs().map(slug => ({
+    slug,
+    updatedAt: null,
+    status: "upcoming" as const
+  }))
+}
 import { cachedPublicRead, PUBLIC_CACHE_TAGS } from "@/lib/public-cache"
 
 const BASE_URL = SITE_ORIGIN
@@ -148,7 +158,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })),
       // Past and upcoming races. History URLs are only races that have a
       // history row — the page 404s otherwise.
-      ...sitemapRaceDetailEntries(races),
+      ...sitemapRaceDetailEntries([...races, ...repoServedRaceRows()]),
       ...sitemapRaceHistoryEntries(racesWithHistory)
     ]
   } catch (error) {

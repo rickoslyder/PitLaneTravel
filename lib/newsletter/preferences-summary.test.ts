@@ -49,7 +49,7 @@ const SAMPLE_CIRCUITS: CircuitOption[] = [
 ]
 
 describe("options metadata", () => {
-  it("exposes all 5 site series and all 7 change types", () => {
+  it("exposes all 6 site series and all 7 change types", () => {
     expect(SERIES_OPTIONS.map(option => option.slug)).toEqual([...SERIES_SLUGS])
     expect(CHANGE_TYPE_OPTIONS.map(option => option.slug)).toEqual([
       ...CHANGE_TYPE_SLUGS

@@ -57,9 +57,9 @@ describe("regionLabelForTable", () => {
     expect(
       regionLabelForTable(
         "Which race to go to first",
-        "How the five series compare as a trip"
+        "How the six series compare as a trip"
       )
-    ).toBe("Which race to go to first: How the five series compare as a trip")
+    ).toBe("Which race to go to first: How the six series compare as a trip")
     expect(
       regionLabelForTable(
         "Two races in one trip",
