@@ -2,7 +2,11 @@
   "slug": "streets-of-long-beach",
   "sources": [
     "https://gplb.com/directions",
-    "https://www.visitlongbeach.com/events/annual-events/grand-prix/"
+    "https://www.visitlongbeach.com/events/annual-events/grand-prix/",
+    "https://gplb.com/circuit-map",
+    "https://gplb.com/dining-accommodations",
+    "https://metrolinktrains.com/rider-info/general-info/transit-connections/",
+    "https://www.metro.net/fares/"
   ],
   "keyFacts": {
     "nearestAirports": [
@@ -32,7 +36,19 @@
     "stayAreas": [
       {
         "name": "Downtown Long Beach",
-        "summary": "The circuit runs through downtown, so hotels here are within walking distance."
+        "summary": "The circuit runs through downtown, so hotels here are within walking distance, and the organiser lists its official hotel and others within walking distance on Ocean Blvd, Pine Ave, Bay Street and First Street."
+      },
+      {
+        "name": "Queensway Drive",
+        "summary": "The organiser lists hotels 1.6 km (1 mile) from the circuit on Queensway Drive."
+      },
+      {
+        "name": "Near Long Beach Airport",
+        "summary": "The organiser lists hotels 8.5 km (5.3 miles) and 10 km (6.2 miles) from the circuit by the airport, on Lakewood Blvd and Airport Plaza Drive."
+      },
+      {
+        "name": "Carson",
+        "summary": "The organiser lists a hotel 14 km (8.7 miles) from the circuit in Carson."
       }
     ]
   },
@@ -40,7 +56,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "The Grand Prix of Long Beach runs on the streets of downtown Long Beach, California, around the Convention Center and the waterfront. It hosts IndyCar's Acura Grand Prix of Long Beach and IMSA. Parking prices for 2027 haven't been published yet. Checked November 29, 2026.",
+      "intro": "The Grand Prix of Long Beach runs on the streets of downtown Long Beach, California, around the Convention Center and the waterfront. It hosts IndyCar's Acura Grand Prix of Long Beach and IMSA. The parking, rail and drop-off details below are the organiser's current ones. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -64,8 +80,21 @@
           "id": "rail-and-bus",
           "title": "Rail and bus",
           "intro": "The LA Metro A Line (formerly the Blue Line) and Metrolink give rail access to downtown Long Beach. Long Beach Transit buses and the free Passport downtown shuttle also serve the circuit.",
-          "items": null,
-          "body": null
+          "items": [
+            {
+              "label": "A Line",
+              "text": "Runs from Downtown Long Beach to Pomona North, stopping at 7th Street/Metro Center and L.A. Union Station in downtown Los Angeles."
+            },
+            {
+              "label": "Fares",
+              "text": "A one-way ride is $1.75, with a daily cap of $5 and a 7-day cap of $18 when you tap to pay. Transfers are free within 2 hours, roundtrips not included."
+            },
+            {
+              "label": "Metrolink",
+              "text": "A valid Metrolink ticket covers unlimited Metro Rail rides, including the A Line from L.A. Union Station to Long Beach, and includes free transfers to most Metro Rail and Metro Bus services and free rides on Long Beach Transit."
+            }
+          ],
+          "body": "The organiser's directions page also links to the Aqualink water taxi and the GoActive LB bike hub for bicycle rentals and parking."
         },
         {
           "id": "parking",
@@ -74,6 +103,14 @@
           "items": [
             {
               "text": "Reserved event parking is pre-paid through the Grand Prix ticket office, at Pike Parking (Chestnut Ave and Seaside Way) and Shoreline Parking (enter off the 710 at Broadway)."
+            },
+            {
+              "label": "Reserved lots",
+              "text": "They need a special parking pass, are limited and first-come, first-served, and open at 7:00 AM and close at posted times daily."
+            },
+            {
+              "label": "Entries",
+              "text": "Pike Parking is entered at Chestnut Ave at Ocean Blvd. Shoreline Parking is entered off the 710 at Broadway, right on Magnolia St., right on Ocean Blvd. and left on Golden Shore Ave."
             },
             {
               "text": "City and private lots downtown are also available."
@@ -115,7 +152,13 @@
               "text": "Pre-pay for reserved parking if you're driving, as Shoreline Drive is closed."
             },
             {
+              "text": "Reserved lots open at 7:00 AM and are first-come, first-served, so arrive early."
+            },
+            {
               "text": "Coming from LAX or Los Angeles, the A Line drops you in downtown Long Beach, a short walk from the circuit."
+            },
+            {
+              "text": "If you arrive on Metrolink, keep your ticket. It covers the A Line and Long Beach Transit rides."
             }
           ],
           "body": null
@@ -131,7 +174,22 @@
         {
           "id": "downtown-long-beach",
           "title": "Downtown Long Beach",
-          "body": "The circuit runs through downtown, so hotels here are within walking distance."
+          "body": "The circuit runs through downtown, so hotels here are within walking distance, and the organiser lists its official hotel and others within walking distance on Ocean Blvd, Pine Ave, Bay Street and First Street."
+        },
+        {
+          "id": "queensway-drive",
+          "title": "Queensway Drive",
+          "body": "The organiser lists hotels 1.6 km (1 mile) from the circuit on Queensway Drive."
+        },
+        {
+          "id": "near-long-beach-airport",
+          "title": "Near Long Beach Airport",
+          "body": "The organiser lists hotels 8.5 km (5.3 miles) and 10 km (6.2 miles) from the circuit by the airport, on Lakewood Blvd and Airport Plaza Drive."
+        },
+        {
+          "id": "carson",
+          "title": "Carson",
+          "body": "The organiser lists a hotel 14 km (8.7 miles) from the circuit in Carson."
         }
       ]
     }
