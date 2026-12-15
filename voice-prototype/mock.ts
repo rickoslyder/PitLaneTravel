@@ -36,7 +36,7 @@ export function simulate(ws: WebSocket) {
           ? answer
           : answer.replace(
               "is on sale for US$95",
-              "is now available for ninety-five dollars",
+              "is on sale for ninety-five dollars",
             );
         send("response.created");
         send(

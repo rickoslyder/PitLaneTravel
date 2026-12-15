@@ -175,7 +175,7 @@ test("Venue clocks cover the full calendar and roll back the Vegas race day", ()
 });
 test("Ticket paraphrases retain known price, type, availability and window before the gap", () => {
   const valid =
-    "Three-day general admission is now available for ninety-five dollars. Single day tickets go on sale in the new year 2027, but the exact date hasn't been announced.";
+    "Three-day general admission is on sale for ninety-five dollars. Single day tickets go on sale in the new year 2027, but the exact date hasn't been announced.";
   const required = [
     "three-day",
     "general admission",
@@ -199,7 +199,7 @@ test("Ticket paraphrases retain known price, type, availability and window befor
     "I don't have that.",
     valid.replace("ninety-five", "ninety-six"),
     valid.replace("new year 2027", "future"),
-    valid.replace("now available", "not on sale"),
+    valid.replace("on sale", "not on sale"),
     valid.replace("ninety-five dollars", "€95"),
     valid.split(", but")[0],
     `${valid} Parking is free.`,
@@ -207,7 +207,7 @@ test("Ticket paraphrases retain known price, type, availability and window befor
     `${valid} Plus $3.`,
     `${valid} Limit four tickets.`,
     `${valid} Ticket number 2028.`,
-    valid.replace("now available", "sold out"),
+    valid.replace("on sale", "sold out"),
   ]) {
     assert.equal(verifiedReply(reply, [ticketAnswer]), false, reply);
   }
@@ -354,4 +354,73 @@ test("Live report retains verbatim content and failure reasons, excluding creden
   );
   assert.ok(failed.includes("FAIL") && failed.includes("Incomplete reply"));
   assert.ok(!failed.includes(sample) && !failed.includes("Authorization"));
+});
+
+test("Guide framing is allowed only outside the intact title and description", () => {
+  const source = lookup("search_guides", { query: "Phoenix 2027" });
+  const framed =
+    'Found: *IndyCar Phoenix 2027: Würth 250 planner and parking* Description: "Saturday, March 13, 2027. What a Saturday ticket covers, Phoenix Raceway parking and rideshare, bag rules, and what has not been announced yet."';
+  const check = (reply: string) =>
+    verifiedReply(reply, [source], "Find a Phoenix guide", [
+      "Würth 250 planner and parking",
+    ]);
+  assert.ok(check(framed));
+  assert.ok(
+    check(
+      framed.replace("Found:", "Title:").replace("Description:", "It covers:"),
+    ),
+  );
+  assert.ok(check(framed.replace("Found:", "The guide:")));
+  for (const changed of [
+    framed.replace("IndyCar Phoenix", "Phoenix IndyCar"),
+    framed.replace("IndyCar Phoenix ", ""),
+    framed.replace("a Saturday", "Saturday"),
+    framed.replace("and rideshare", "and shuttles"),
+    framed.replace(", and what has not been announced yet", ""),
+    framed.replace("parking*", "parking and more*"),
+    `${framed} Parking is included.`,
+    `${framed} The guide doesn't mention start times.`,
+  ])
+    assert.equal(check(changed), false, changed);
+});
+
+test("Time and status claims must appear before synonym folding", () => {
+  const sale = "Three-day general admission is on sale for US$95.";
+  const check = (reply: string, source = sale) =>
+    verifiedReply(reply, [source], "Is it available now?", [
+      "three-day",
+      "general admission",
+      "on sale",
+      "US$95",
+    ]);
+  assert.ok(check(sale));
+  const now = sale.replace("on sale", "on sale now");
+  assert.equal(check(now), false);
+  assert.ok(check(now, now));
+  assert.ok(check(now, sale.replace("on sale", "now on sale")));
+  assert.equal(check(sale.replace("on sale", "available now")), false);
+  assert.equal(check(sale.replace("on sale", "currently on sale")), false);
+  for (const word of [
+    "now",
+    "today",
+    "currently",
+    "already",
+    "right now",
+    "still",
+    "just",
+    "soon",
+    "tomorrow",
+    "this week",
+    "open",
+    "closed",
+    "sold out",
+    "available",
+    "live",
+  ]) {
+    assert.equal(
+      check(sale.replace("on sale", `on sale ${word}`)),
+      false,
+      word,
+    );
+  }
 });

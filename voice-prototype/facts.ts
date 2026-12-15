@@ -106,6 +106,73 @@ function contentTokens(text: string) {
   return text.split(" ").filter((word) => word && !filler.has(word));
 }
 
+// Preserve literal wording before number, negation and availability substitutions.
+function literalWords(value: string) {
+  return value
+    .normalize("NFKC")
+    .toLowerCase()
+    .replace(/[’']/g, "")
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+const statusWords =
+  /\b(?:now|today|currently|already|still|just|soon|tomorrow|yesterday|tonight|immediately|recently|presently|upcoming|open|opens|opened|opening|closed|closes|closing|available|unavailable|live|confirmed|unconfirmed|cancelled|postponed|delayed|sold out|on sale|right now|this (?:week|weekend|month|year)|next (?:week|weekend|month|year))\b/g;
+
+function addedStatus(reply: string, source: string) {
+  const original = literalWords(source);
+  return (literalWords(reply).match(statusWords) ?? []).some(
+    (word) => !contains(original, word),
+  );
+}
+
+// Labels are acceptable only at field boundaries. Keep every word within each field.
+function matchesGuide(reply: string, results: string[]) {
+  let remaining = literalWords(reply);
+  function take(field: string, labels: string[]) {
+    const expected = literalWords(field);
+    for (const label of labels) {
+      const prefix = label + expected;
+      if (remaining === prefix || remaining.startsWith(`${prefix} `)) {
+        remaining = remaining.slice(prefix.length).trimStart();
+        return true;
+      }
+    }
+    return false;
+  }
+  for (const result of results) {
+    for (const record of result.split("\n")) {
+      const split = record.indexOf(" — ");
+      if (split < 0) {
+        if (!take(record, [""])) return false;
+        continue;
+      }
+      if (
+        !take(record.slice(0, split), [
+          "",
+          "found ",
+          "title ",
+          "the guide ",
+          "found title ",
+          "found the guide ",
+          "the guide title ",
+        ])
+      )
+        return false;
+      if (
+        !take(record.slice(split + 3), [
+          "",
+          "description ",
+          "it covers ",
+          "the guide covers ",
+        ])
+      )
+        return false;
+    }
+  }
+  return remaining === "";
+}
+
 function addsGap(reply: string, source: string) {
   const gap =
     /\b(?:does not|doesnt|didnt|no|not|without|lacks?|missing|omits?|unavailable|unannounced|unspecified|unknown|dont have|hasnt|isnt|havent|cant find|nothing about)\b/i;
@@ -126,7 +193,12 @@ export function replyFailure(
   const text = normalize(reply);
   if (!results.length) return "No lookup result received";
   if (!text) return "Empty reply";
-  const source = normalize(results.join(" "));
+  const rawSource = results.join(" ");
+  if (addedStatus(reply, rawSource))
+    return guideSearch
+      ? "Unsupported guide status or time wording"
+      : "Unsupported status or time wording";
+  const source = normalize(rawSource);
   const allowed = new Set([...values(source), ...values(normalize(question))]);
   const unsupported = values(text).find((v) => !allowed.has(v));
   if (unsupported) return "Unsupported number, date, time, zone or price";
@@ -144,14 +216,13 @@ export function replyFailure(
     if (!tokens.every((t) => replyTokens.has(t)))
       return `Reply lacks required fact “${fragment}”`;
   }
-  if (text === source) return undefined;
   if (guideSearch) {
-    if (addsGap(reply, source))
-      return "Added a gap absent from the guide record";
-    if (contentTokens(text).join(" ") !== contentTokens(source).join(" "))
-      return "Guide reply differs from the supplied title and description";
-    return undefined;
+    if (matchesGuide(reply, results)) return undefined;
+    return addsGap(reply, source)
+      ? "Added a gap absent from the guide record"
+      : "Guide reply differs from the supplied title and description";
   }
+  if (text === source) return undefined;
   if (!source.includes("unknown") && addsGap(reply, source))
     return "Added a gap absent from the lookup";
   if (!matchesRecord(text, source, question, required.length > 0))
