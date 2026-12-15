@@ -31,7 +31,10 @@ import {
   type CircuitPickerOption
 } from "@/components/circuits/circuit-picker"
 import { LocatorMap, LocatorThumb } from "@/components/circuits/locator-thumb"
-import { circuitTypeForSlug } from "@/data/indycar-circuit-types"
+import {
+  CIRCUIT_TYPE_LABELS,
+  circuitTypeForSlug
+} from "@/data/indycar-circuit-types"
 import { countryFromPlace } from "@/lib/circuit-locator"
 import { countryFlagEmoji } from "@/lib/country-flag"
 import {
@@ -374,23 +377,30 @@ function HeroNext({ hub }: { hub: CircuitHub }) {
           <p className="ch-kicker">
             {next.state === "live" ? "On now" : "Next race"}
           </p>
-          <p className="ch-hero-date">{next.dates}</p>
-          <ul className="space-y-3">
-            {nextRaces.map((race, index) => (
-              <li
-                key={race.id}
-                className={cn(index > 0 && "ch-hero-rule pt-3")}
-              >
-                <Link
-                  href={race.href}
-                  className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
-                >
-                  {race.title}
-                </Link>
-                <p className="ch-hero-muted text-sm">{raceDetail(race)}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="ch-hero-race">
+            <Link href={next.href} className="ch-hero-race-name">
+              {next.title}
+            </Link>
+            <p className="ch-hero-race-when">
+              <CalendarDays aria-hidden="true" />
+              <span className="min-w-0">{raceDetail(next)}</span>
+            </p>
+          </div>
+          {nextRaces.length > 1 ? (
+            <ul className="ch-hero-rule space-y-1 pt-2">
+              {nextRaces.slice(1).map(race => (
+                <li key={race.id}>
+                  <Link
+                    href={race.href}
+                    className="inline-flex min-h-11 items-center font-semibold underline underline-offset-4"
+                  >
+                    {race.title}
+                  </Link>
+                  <p className="ch-hero-muted text-sm">{raceDetail(race)}</p>
+                </li>
+              ))}
+            </ul>
+          ) : null}
           <Link
             href={next.href}
             className="ch-cta"
@@ -429,7 +439,18 @@ function HeroNext({ hub }: { hub: CircuitHub }) {
   )
 }
 
-function HeroMedia({ hub }: { hub: CircuitHub }) {
+/** The licensed track drawing that stands in when no photograph is on file. */
+function heroTrackMap(hub: CircuitHub, trackMapSlug: string) {
+  return hub.hero.image === null ? trackMapForSlug(trackMapSlug) : null
+}
+
+function HeroMedia({
+  hub,
+  trackMapSlug
+}: {
+  hub: CircuitHub
+  trackMapSlug: string
+}) {
   const { image, nextRaces } = hub.hero
   if (image?.kind === "licensed" && image.mobile) {
     return (
@@ -481,6 +502,44 @@ function HeroMedia({ hub }: { hub: CircuitHub }) {
       </div>
     )
   }
+  const trackMap = heroTrackMap(hub, trackMapSlug)
+  if (trackMap) {
+    const flag = countryFlagEmoji(countryFromPlace(hub.place))
+    const circuitType = circuitTypeForSlug(hub.slug)
+    return (
+      <div className="ch-hero-media" data-kind="track">
+        <figure data-hub-track-map="" data-circuit-track-hero="">
+          <div className="ch-track-hero-art">
+            <TrackMapArt src={trackMap.src} alt={`${hub.name} track map`} />
+          </div>
+          <ul className="ch-track-hero-meta" aria-label="Circuit at a glance">
+            {hub.place ? (
+              <li>
+                {flag ? (
+                  <span aria-hidden="true">{flag}</span>
+                ) : (
+                  <MapPin aria-hidden="true" className="size-3.5 shrink-0" />
+                )}
+                <span className="min-w-0 break-words">{hub.place}</span>
+              </li>
+            ) : null}
+            {circuitType ? (
+              <li>
+                <span className="text-muted-foreground">Circuit type:</span>
+                {CIRCUIT_TYPE_LABELS[circuitType]}
+              </li>
+            ) : null}
+          </ul>
+          <figcaption>
+            <p className="attribution">
+              Track layout. We don&apos;t have a photo of this circuit yet.
+            </p>
+            <TrackMapCredit map={trackMap} />
+          </figcaption>
+        </figure>
+      </div>
+    )
+  }
   if (hub.geo) {
     return (
       <div className="ch-hero-media" data-kind="locator">
@@ -508,7 +567,13 @@ function HeroMedia({ hub }: { hub: CircuitHub }) {
   return null
 }
 
-function Hero({ hub }: { hub: CircuitHub }) {
+function Hero({
+  hub,
+  trackMapSlug
+}: {
+  hub: CircuitHub
+  trackMapSlug: string
+}) {
   const { image } = hub.hero
   const night = image?.kind === "licensed" ? image.night : undefined
   if (night) {
@@ -526,8 +591,11 @@ function Hero({ hub }: { hub: CircuitHub }) {
       </section>
     )
   }
-  const media = <HeroMedia hub={hub} />
-  const hasMedia = image !== null || hub.geo !== null
+  const media = <HeroMedia hub={hub} trackMapSlug={trackMapSlug} />
+  const hasMedia =
+    image !== null ||
+    hub.geo !== null ||
+    heroTrackMap(hub, trackMapSlug) !== null
   return (
     <section aria-labelledby="hero" className="min-w-0">
       <div className="ch-hero-card" data-media={hasMedia ? "" : undefined}>
@@ -611,9 +679,12 @@ function Visuals({
   hub: CircuitHub
   trackMapSlug: string
 }) {
-  const map = trackMapForSlug(trackMapSlug)
-  // The hero is already a location map when no photograph is on file.
-  const showLocation = hub.geo !== null && hub.hero.image !== null
+  // With no photograph on file the hero is the track drawing, or the
+  // location map when there is no drawing either. Neither is shown twice.
+  const inHero = heroTrackMap(hub, trackMapSlug)
+  const map = inHero ? null : trackMapForSlug(trackMapSlug)
+  const showLocation =
+    hub.geo !== null && (hub.hero.image !== null || inHero !== null)
   const photo = hub.overviewPhoto
   const count = [map, showLocation, photo].filter(Boolean).length
   if (count === 0) return null
@@ -1062,7 +1133,7 @@ export function CircuitHubView({
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }}
         />
       ))}
-      <Hero hub={hub} />
+      <Hero hub={hub} trackMapSlug={extras?.trackMapSlug ?? hub.slug} />
       {circuitPicker.length > 0 || navItems.length > 0 ? (
         <div className="ch-toolbar">
           {circuitPicker.length > 0 ? (

@@ -2224,6 +2224,31 @@ describe("published travel content on circuit hubs", () => {
     expect(decode(html)).toContain("For location only. Not for navigation.")
   })
 
+  it("shows the track drawing, not the locator, when a drawing is on file but no photograph", () => {
+    const { html, hub } = render(
+      input({
+        circuit: circuit({
+          name: "Brands Hatch",
+          latitude: "51.3600000",
+          longitude: "0.2600000",
+          websiteUrl: null
+        }),
+        races: [],
+        grandstands: [],
+        locations: [],
+        transport: []
+      })
+    )
+    expect(hub.hero.image).toBeNull()
+    expect(html).toContain("data-circuit-track-hero")
+    expect(html).not.toContain("data-circuit-interim-hero")
+    // The drawing is the hero, so it is not repeated further down.
+    expect(html.match(/<img\b[^>]*data-track-map-src/g)).toHaveLength(1)
+    expect(html).toContain("data-track-map-credit")
+    expect(html).toContain("data-location-map")
+    expect(decode(html)).toContain("We don't have a photo of this circuit yet.")
+  })
+
   it("keeps a credited photograph when one is on file", () => {
     const { html, hub } = render(input())
     expect(hub.hero.image ?? hub.overviewPhoto).not.toBeNull()

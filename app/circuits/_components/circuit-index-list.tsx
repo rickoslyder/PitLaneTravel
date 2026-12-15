@@ -15,6 +15,7 @@ import {
 import type { CircuitIndexCard } from "@/lib/circuit-index-cards"
 import { CIRCUIT_REGIONS, type CircuitRegionSlug } from "@/lib/circuit-regions"
 import { grandstandComparedPhrase } from "@/lib/grandstand-copy"
+import { TrackMapArt, TrackMapCredit } from "@/components/maps/track-map-figure"
 import "@/styles/circuit-hub.css"
 
 export type CircuitIndexSort = "name" | "next-race"
@@ -55,6 +56,7 @@ function CircuitCard({
   eager: boolean
 }) {
   const photo = card?.photo
+  const trackMap = card?.trackMap ?? null
   const next = card?.nextRace
   return (
     <li>
@@ -73,6 +75,13 @@ function CircuitCard({
               loading={eager ? "eager" : "lazy"}
               decoding="async"
             />
+          ) : trackMap ? (
+            <div className="ci-track">
+              <TrackMapArt
+                src={trackMap.src}
+                alt={`${circuit.name} track map`}
+              />
+            </div>
           ) : (
             <div className="ci-photo-empty" aria-hidden="true">
               {card?.flag ? (
@@ -100,6 +109,10 @@ function CircuitCard({
             <div className="ci-credit">
               <RacePhotoCredit credit={photo.credit} />
             </div>
+          ) : trackMap ? (
+            <div className="ci-credit" data-kind="track">
+              <TrackMapCredit map={trackMap} />
+            </div>
           ) : null}
         </div>
         <div className="ci-body">
@@ -122,11 +135,13 @@ function CircuitCard({
             <p className="ci-next">
               <CalendarDays aria-hidden="true" />
               <span className="min-w-0">
-                <span className="text-muted-foreground">
-                  {next.live ? "On now: " : "Next race: "}
+                <span className="ci-next-when">
+                  <span className="text-muted-foreground">
+                    {next.live ? "On now: " : "Next race: "}
+                  </span>
+                  <span className="ci-next-dates">{next.dates}</span>
                 </span>
                 <Link href={next.href}>{next.title}</Link>
-                <span className="ci-next-dates">{next.dates}</span>
               </span>
             </p>
           ) : null}

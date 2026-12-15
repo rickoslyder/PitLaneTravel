@@ -131,11 +131,48 @@ follows. The hero panel is ink in both themes.
   outline-offset: 2px;
 }
 
-.ch-hero-date {
-  font-size: 1.75rem;
+/* The next race: its name in large type, then the dates on a calendar line. */
+.ch-hero-race {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+.ch-hero-race-name {
+  align-self: flex-start;
+  font-size: 1.5rem;
   font-weight: 700;
-  line-height: 2.25rem;
+  line-height: 2rem;
   letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: rgb(246 243 238 / 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+.ch-hero-race-name:hover {
+  text-decoration-color: currentColor;
+}
+.ch-hero-race-when {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--ch-paper);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.625rem;
+}
+.ch-hero-race-when svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+  margin-top: 0.25rem;
+  color: var(--ch-copper);
+}
+@media (min-width: 640px) {
+  .ch-hero-race-name {
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+  }
 }
 .ch-hero-rule {
   border-top: 1px solid rgb(246 243 238 / 0.16);
@@ -252,6 +289,87 @@ follows. The hero panel is ink in both themes.
     padding: 1rem 1rem 0.75rem;
   }
   .ch-hero-card[data-media]:has(> .ch-hero-media[data-kind="locator"]) {
+    min-height: 0;
+  }
+}
+
+/* The track drawing shown when no photograph is on file: the layout is the
+   picture, with the place and circuit type as small labels under it. */
+.ch-hero-media[data-kind="track"] {
+  display: flex;
+  padding: 0.75rem 0.875rem 0.625rem;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+.ch-hero-media[data-kind="track"] > figure {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+.ch-hero-media[data-kind="track"] figure > .ch-track-hero-art {
+  position: relative;
+  min-height: 11rem;
+  flex: 1 1 auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.75rem;
+  background: radial-gradient(
+      circle at 80% 15%,
+      rgb(217 162 115 / 0.22),
+      transparent 55%
+    ),
+    var(--brand-halo);
+}
+.ch-track-hero-art > [data-track-map-art] {
+  inset: 1rem;
+}
+/* A drawing is shown whole, never cropped like a photograph. */
+.ch-hero-media[data-kind="track"] figure img {
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.ch-track-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+.ch-track-hero-meta li {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  padding: 0.1875rem 0.75rem;
+  background: hsl(var(--card));
+}
+.ch-hero-media[data-kind="track"] figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+}
+.ch-hero-media[data-kind="track"] figcaption,
+.ch-hero-media[data-kind="track"] figcaption :is(p, span, a) {
+  color: hsl(var(--muted-foreground));
+}
+@media (min-width: 1024px) {
+  .ch-hero-media[data-kind="track"] {
+    padding: 1rem 1rem 0.75rem;
+  }
+  .ch-hero-media[data-kind="track"] figure > .ch-track-hero-art {
+    aspect-ratio: auto;
+    min-height: 15rem;
+  }
+  .ch-track-hero-art > [data-track-map-art] {
+    inset: 1.5rem;
+  }
+  .ch-hero-card[data-media]:has(> .ch-hero-media[data-kind="track"]) {
     min-height: 0;
   }
 }
@@ -1178,6 +1296,31 @@ a.ch-card,
   bottom: 0;
   left: 0;
 }
+/* The track drawing shown when no photograph is on file. */
+.ci-track {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle at 80% 15%,
+      rgb(217 162 115 / 0.35),
+      transparent 55%
+    ),
+    var(--brand-halo);
+}
+.ci-track > [data-track-map-art] {
+  inset: 1.25rem 1.5rem 1.75rem;
+}
+.ci-photo .ci-track img,
+.ci-card[data-linked]:hover .ci-photo .ci-track img {
+  object-fit: contain;
+  transform: none;
+}
+.ci-credit[data-kind="track"] {
+  padding: 0 0.625rem 0.3125rem;
+}
+.ci-credit[data-kind="track"] :is(p, a) {
+  color: hsl(var(--foreground));
+}
 .ci-body {
   display: flex;
   flex: 1 1 auto;
@@ -1238,7 +1381,7 @@ a.ch-card,
 }
 .ci-next a {
   color: inherit;
-  font-weight: 600;
+  font-weight: 500;
   text-decoration: underline;
   text-decoration-color: hsl(var(--border));
   text-underline-offset: 4px;
@@ -1246,8 +1389,14 @@ a.ch-card,
 .ci-next a:hover {
   text-decoration-color: currentColor;
 }
-.ci-next-dates {
+.ci-next-when {
   display: block;
+}
+/* The dates lead; the race name sits under them as a plain link. */
+.ci-next-dates {
+  color: hsl(var(--foreground));
+  font-size: 1rem;
+  font-weight: 700;
 }
 /* The guide a circuit appears in: quiet text with a plain link, laid out
    like the next race line above it. */
@@ -1301,14 +1450,14 @@ a.ch-card,
     line-height: 1.75rem;
   }
   .ci-grid {
-    gap: 0.75rem;
+    gap: 0.625rem;
   }
   .ci-photo {
     aspect-ratio: 5 / 2;
   }
   .ci-body {
     gap: 0.125rem;
-    padding: 0.625rem 0.875rem 0.75rem;
+    padding: 0.625rem 0.875rem;
   }
   .ci-name {
     font-size: 1.125rem;
@@ -1317,13 +1466,6 @@ a.ch-card,
   .ci-next {
     margin-top: 0.375rem;
     padding-top: 0.5rem;
-  }
-  .ci-next-dates {
-    display: inline;
-    white-space: nowrap;
-  }
-  .ci-next-dates::before {
-    content: " · ";
   }
   .ci-guide {
     margin-top: 0.25rem;

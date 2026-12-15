@@ -1,4 +1,4 @@
-import { trackMapForSlug } from "@/data/track-maps"
+import { trackMapForSlug, type TrackMapRecord } from "@/data/track-maps"
 import {
   circuitHubCardSummary,
   type CircuitHubHeroImage,
@@ -26,8 +26,8 @@ export interface CircuitIndexCard {
   flag: string | null
   region: CircuitRegionSlug | null
   photo: CircuitCardPhoto | null
-  /** The licensed track drawing, shown when no photograph is on file. */
-  trackMapSrc: string | null
+  /** The licensed track drawing, set only when no photograph is on file. */
+  trackMap: TrackMapRecord | null
   nextRace: {
     title: string
     dates: string
@@ -102,12 +102,13 @@ export function circuitIndexCards(
     const next = nextRace
       ? circuitRaces.find(race => race.id === nextRace.id)
       : undefined
+    const photo = cardPhoto(image)
     cards[slug] = {
       country: circuit.country,
       flag: countryFlagEmoji(circuit.country),
       region: circuitRegionForCountry(circuit.country),
-      photo: cardPhoto(image),
-      trackMapSrc: trackMapForSlug(slug)?.src ?? null,
+      photo,
+      trackMap: photo ? null : trackMapForSlug(slug),
       nextRace: nextRace
         ? {
             title: nextRace.title,
