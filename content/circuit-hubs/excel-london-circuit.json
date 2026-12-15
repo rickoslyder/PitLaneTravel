@@ -17,7 +17,8 @@
     "https://tfl.gov.uk/help-with-travel/ways-to-travel/cable-car-location-opening-hours",
     "https://tfl.gov.uk/how-to-pay/check-travel-costs/london-cable-car-fares",
     "https://api.tfl.gov.uk/StopPoint/HUBCUS",
-    "https://www.stanstedexpress.com/"
+    "https://www.stanstedexpress.com/",
+    "https://www.stanstedexpress.com/travel-information/popular-journeys/stansted-airport-to-stratford"
   ],
   "keyFacts": {
     "nearestAirports": [
@@ -41,7 +42,7 @@
         "name": "London Stansted",
         "code": "STN",
         "distance": "about 60 km",
-        "note": "The Stansted Express and Greater Anglia trains run to Liverpool Street and Stratford. Liverpool Street is on the Elizabeth line, three stops from Custom House.",
+        "note": "The Stansted Express runs to Liverpool Street, on the Elizabeth line three stops from Custom House. For Stratford, change at Tottenham Hale; the operator puts the whole trip at about an hour.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
@@ -63,7 +64,7 @@
       },
       {
         "name": "Stratford",
-        "summary": "Where the Stansted Express and Greater Anglia trains from Stansted call, with a change in east London for Custom House."
+        "summary": "Reachable from Stansted with one change at Tottenham Hale, then a change in east London for Custom House."
       }
     ]
   },
@@ -94,7 +95,7 @@
             },
             {
               "label": "London Stansted (STN)",
-              "text": "The Stansted Express and Greater Anglia trains run to Liverpool Street and Stratford. Liverpool Street is on the Elizabeth line, three stops from Custom House."
+              "text": "The Stansted Express runs to Liverpool Street, on the Elizabeth line three stops from Custom House. Greater Anglia trains also serve Stratford, and the Stansted Express sells Stansted to Stratford journeys with one change at Tottenham Hale, about an hour in all."
             }
           ],
           "body": null,
@@ -285,7 +286,7 @@
         {
           "id": "stratford",
           "title": "Stratford",
-          "body": "Where the Stansted Express and Greater Anglia trains from Stansted call, with a change in east London for Custom House."
+          "body": "The Stansted Express reaches Stratford with one change at Tottenham Hale, in about an hour. Change again in east London for Custom House."
         }
       ]
     }
