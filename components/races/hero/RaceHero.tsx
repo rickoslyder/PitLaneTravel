@@ -37,7 +37,11 @@ import "@/styles/race-venue-hero.css"
 import "@/styles/race-hero-scrim.css"
 import { NightHeroCredit, NightHeroImage } from "@/components/photos/night-hero"
 import type { NightHeroPhoto } from "@/data/circuit-photos"
-import { raceCardImage, racePhotoCaption } from "@/lib/race-series-image"
+import {
+  raceCardImage,
+  racePhotoCaption,
+  type RaceCardImage
+} from "@/lib/race-series-image"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { CalendarDays, Gauge, MapPin, Route, Share2, Timer } from "lucide-react"
 import { cn } from "@/lib/utils"
@@ -77,6 +81,8 @@ interface RaceHeroProps {
   venue?: RaceVenueHero | null
   /** A night photograph for this race, shown darkened with its full credit. */
   nightPhoto?: NightHeroPhoto | null
+  /** The venue-keyed photograph, in place of the stored circuit image. */
+  heroImage?: RaceCardImage
 }
 
 export function RaceHero({
@@ -85,7 +91,8 @@ export function RaceHero({
   ticketListings = "listed",
   finishedRaceFollowOn,
   venue = null,
-  nightPhoto = null
+  nightPhoto = null,
+  heroImage
 }: RaceHeroProps) {
   const [timeLeft, setTimeLeft] = useState(() =>
     remainingUntil(new Date(race.date), new Date())
@@ -155,7 +162,7 @@ export function RaceHero({
 
   const seriesHeading = seriesDisplayName(race.series)
   const finished = raceHasFinished(race, new Date())
-  const cardImage = raceCardImage(race)
+  const cardImage = heroImage ?? raceCardImage(race)
   const photoCaption = racePhotoCaption(race)
   const [photoFailed, setPhotoFailed] = useState(false)
   const [mapFailed, setMapFailed] = useState(false)

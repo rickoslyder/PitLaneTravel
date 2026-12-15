@@ -11,6 +11,7 @@ import {
 import {
   FORMULA_E_TRACK_FACTS,
   FORMULA_E_TRACK_FACTS_FROM_SEASON,
+  F1_TRACK_FACTS,
   INDYCAR_TRACK_FACTS,
   MOTOGP_TRACK_FACTS,
   MOTOGP_TRACK_FACTS_FROM_SEASON,
@@ -36,6 +37,7 @@ export interface CircuitFactDetails {
   length?: number | string | null
   corners?: number | string | null
   drs_zones?: number | string | null
+  lap_record_time?: string | null
   attack_mode?: number | string | null
   attackMode?: number | string | null
   track_type?: string | null
@@ -259,14 +261,25 @@ export function circuitFacts(input: {
     series === "motogp" && (input.season ?? 0) >= MOTOGP_TRACK_FACTS_FROM_SEASON
       ? MOTOGP_TRACK_FACTS[circuit]
       : undefined
-  const lap = length ?? (input.hasPublishedLength ? null : (motogp?.km ?? null))
-  const turns = corners ?? motogp?.turns
+  const f1 = series === "f1" ? F1_TRACK_FACTS[circuit] : undefined
+  const lap =
+    length ??
+    (input.hasPublishedLength ? null : (motogp?.km ?? f1?.km ?? null))
+  const turns = corners ?? motogp?.turns ?? f1?.turns
   if (lap) facts.push(lengthFact(lap, "Length"))
   if (turns) facts.push(turnsFact(turns, series === "f1" ? "Corners" : "Turns"))
+  else if (f1) facts.push(missingFact("Corners"))
 
   if (series === "f1") {
     const drs = positive(details?.drs_zones)
     if (drs) facts.push({ label: "DRS Zones", value: countText(drs) })
+    if (f1?.lapRecord && !text(details?.lap_record_time)) {
+      const { time, driver, year } = f1.lapRecord
+      facts.push({
+        label: "F1 lap record",
+        value: `${time}, ${driver} (${year})`
+      })
+    }
   } else if (series === "motogp") {
     const record = motogpLapRecord(details, motogp?.lapRecord)
     if (record) facts.push({ label: "MotoGP lap record", value: record })

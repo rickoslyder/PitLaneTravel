@@ -62,6 +62,8 @@ import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
 import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { FanTipsSection } from "@/components/races/fan-tips/fan-tips-section"
 import { RaceKeyFacts } from "@/components/races/race-key-facts"
+import { CircuitAtAGlance } from "@/components/races/circuit-at-a-glance"
+import { circuitFactsForRace } from "@/lib/circuit-facts"
 import { RaceSeatViews } from "@/components/races/race-seat-views"
 import { WhereToSit } from "@/components/races/where-to-sit"
 import { VENUE_TICKETS_ANCHOR } from "@/components/races/hero/race-venue-hero"
@@ -153,6 +155,11 @@ interface RaceDetailsPageProps {
   indyCarKeyFactsDates?: string | null
   /** The catalogue holds ticket or package rows for this race. */
   hasTicketRows?: boolean
+  /**
+   * The hero has no photograph of this circuit, so the page opens with the
+   * circuit's facts card instead.
+   */
+  leadWithCircuitGlance?: boolean
 }
 
 interface TabOption {
@@ -207,7 +214,8 @@ export function RaceDetailsPage({
   finishedRaceFollowOn,
   indyCarGuide = false,
   indyCarKeyFactsDates = null,
-  hasTicketRows = false
+  hasTicketRows = false,
+  leadWithCircuitGlance = false
 }: RaceDetailsPageProps) {
   const { announce, announcerRef, Announcer } = useAnnouncer()
   const consent = useAnalyticsConsent()
@@ -511,6 +519,19 @@ export function RaceDetailsPage({
           onTabChange={handleTabChange}
           ticketListings={ticketListings}
           finishedRaceFollowOn={finishedRaceFollowOn}
+        />
+      ) : null}
+
+      {leadWithCircuitGlance && race.circuit ? (
+        <CircuitAtAGlance
+          className="pt-8"
+          circuitName={race.circuit.name}
+          location={race.circuit.location}
+          hubPath={race.circuit_hub_path}
+          facts={circuitFactsForRace(race, {
+            hasPublishedLength: raceFacts?.circuit.length_km != null
+          })}
+          photo={null}
         />
       ) : null}
 

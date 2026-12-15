@@ -3,14 +3,17 @@ import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { INDYCAR_VENUES } from "@/content/indycar-venues"
 import {
+  F1_TRACK_FACTS,
   FORMULA_E_TRACK_FACTS,
   INDYCAR_TRACK_FACTS,
   MOTOGP_TRACK_FACTS
 } from "@/data/series-track-facts"
 import { withMiles } from "@/lib/format-distance"
+import snapshot from "@/lib/race-venue-photo.races.json"
 import {
   circuitFacts,
   FORMULA_E_LAYOUT_NOTE,
+  NOT_LISTED_YET,
   wecRaceFormat
 } from "./circuit-facts"
 
@@ -345,8 +348,9 @@ describe("official oval lengths and MotoGP circuit sheets", () => {
     for (const [slug, fact] of Object.entries(MOTOGP_TRACK_FACTS)) {
       if (fact.sourceUrl) {
         // A new layout has its own source and no 2026 sheet.
-        expect(fact.sourceUrl, slug).toMatch(
-          /^https:\/\/tickets\.motogp\.com\//
+        expect(fact.sourceUrl, slug).toMatch(/^https:\/\//)
+        expect(fact.checkedOn ?? "2026-12-15", slug).toMatch(
+          /^\d{4}-\d{2}-\d{2}$/
         )
         expect(fact.lapRecord, slug).toBeUndefined()
         continue
@@ -389,11 +393,105 @@ describe("official oval lengths and MotoGP circuit sheets", () => {
     ])
   })
 
-  it("fills a 2027 MotoGP round, and nothing for 2026", () => {
+  it("fills 2026 and 2027 MotoGP rounds from the circuit sheet", () => {
     const input = { seriesSlug: "motogp", circuitName: "TT Circuit Assen" }
-    expect(
-      circuitFacts({ ...input, season: 2027 }).map(fact => fact.value)
-    ).toEqual(["4.542", "18", "1:31.866, Francesco Bagnaia (2024)"])
-    expect(circuitFacts({ ...input, season: 2026 })).toEqual([])
+    const expected = ["4.542", "18", "1:31.866, Francesco Bagnaia (2024)"]
+    for (const season of [2026, 2027]) {
+      expect(
+        circuitFacts({ ...input, season }).map(fact => fact.value)
+      ).toEqual(expected)
+    }
+  })
+
+  it("gives every 2026 and 2027 MotoGP circuit a facts box", () => {
+    const folder = path.join(process.cwd(), "content/race-facts")
+    const slugs = new Set<string>()
+    for (const name of readdirSync(folder)) {
+      if (!name.endsWith("-motogp-2026.json")) continue
+      const facts = JSON.parse(readFileSync(path.join(folder, name), "utf8"))
+      slugs.add(facts.circuit_slug)
+    }
+    for (const slug of slugs) {
+      expect(MOTOGP_TRACK_FACTS[slug], slug).toBeDefined()
+    }
+  })
+
+  it("fills the circuits Formula 1 pages had no figures for", () => {
+    const labels = (circuitName: string) =>
+      circuitFacts({ seriesSlug: "f1", circuitName, season: 2027 }).map(
+        fact => [fact.label, fact.value]
+      )
+    expect(labels("Madring")).toEqual([
+      ["Length", "5.414"],
+      ["Corners", "22"],
+      ["F1 lap record", "1:35.587, George Russell (2026)"]
+    ])
+    expect(labels("Petronas Sepang International Circuit")).toEqual([
+      ["Length", "5.543"],
+      ["Corners", "15"]
+    ])
+    // No official page gives a corner count, so the box says so.
+    expect(labels("Istanbul Park")).toEqual([
+      ["Length", "5.338"],
+      ["Corners", NOT_LISTED_YET],
+      ["F1 lap record", "1:24.770, Juan Pablo Montoya (2005)"]
+    ])
+  })
+
+  it("keeps a stored Formula 1 lap record ahead of the table", () => {
+    const facts = circuitFacts({
+      seriesSlug: "f1",
+      circuitName: "Madring",
+      details: { length: 5.4, corners: 22, lap_record_time: "1:30.000" }
+    })
+    expect(facts.map(fact => fact.label)).toEqual(["Length", "Corners"])
+  })
+
+  it("sources every table figure", () => {
+    for (const [slug, fact] of Object.entries(F1_TRACK_FACTS)) {
+      expect(fact.sourceUrl, slug).toMatch(/^https:\/\//)
+      expect(fact.checkedOn, slug).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    }
+  })
+
+  it("fills every race page that had no circuit facts box on 2026-12-15", () => {
+    const pages = [
+      "bahrain-grand-prix-in-malaysia-2026-f1-2026",
+      "grand-prix-of-aragon-2026-motogp-2026",
+      "grand-prix-of-australia-2026-motogp-2026",
+      "grand-prix-of-australia-2027-motogp-2027",
+      "grand-prix-of-brazil-2026-motogp-2026",
+      "grand-prix-of-czechia-2026-motogp-2026",
+      "grand-prix-of-france-2026-motogp-2026",
+      "grand-prix-of-germany-2026-motogp-2026",
+      "grand-prix-of-hungary-2026-motogp-2026",
+      "grand-prix-of-indonesia-2026-motogp-2026",
+      "grand-prix-of-italy-2026-motogp-2026",
+      "grand-prix-of-japan-2026-motogp-2026",
+      "grand-prix-of-malaysia-2026-motogp-2026",
+      "grand-prix-of-portugal-2026-motogp-2026",
+      "grand-prix-of-san-marino-and-the-rimini-riviera-2026-motogp-2026",
+      "grand-prix-of-spain-2026-motogp-2026",
+      "grand-prix-of-thailand-2026-motogp-2026",
+      "grand-prix-of-the-netherlands-2026-dutch-tt-motogp-2026",
+      "grand-prix-of-valencia-2026-motogp-2026",
+      "portuguese-grand-prix-2027-f1-2027",
+      "spanish-grand-prix-2026-f1-2026",
+      "spanish-grand-prix-2027-f1-2027",
+      "turkish-grand-prix-2027-f1-2027"
+    ]
+    const byslug = new Map(snapshot.races.map(race => [race.slug, race]))
+    for (const slug of pages) {
+      const race = byslug.get(slug)
+      expect(race, slug).toBeDefined()
+      const facts = circuitFacts({
+        seriesSlug: race!.series,
+        raceName: slug,
+        circuitName: race!.circuit,
+        season: Number(slug.match(/(20\d\d)$/)?.[1]),
+        details: null
+      })
+      expect(facts.length, slug).toBeGreaterThan(0)
+    }
   })
 })

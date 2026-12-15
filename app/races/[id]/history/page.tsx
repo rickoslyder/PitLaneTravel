@@ -3,7 +3,15 @@ import {
   getRaceBySlugAction
 } from "@/actions/db/races-actions"
 import { getRaceHistoryAction } from "@/actions/db/race-history-actions"
+import {
+  getCircuitWithDetailsAction,
+  getHubCircuitsAction
+} from "@/actions/db/circuits-actions"
 import { notFound } from "next/navigation"
+import { CircuitAtAGlance } from "@/components/races/circuit-at-a-glance"
+import { circuitFactsForRace } from "@/lib/circuit-facts"
+import { circuitHubPath } from "@/lib/circuit-hubs"
+import { resolveRaceVenuePhoto } from "@/lib/race-venue-photo"
 import { PageContainer } from "@/components/design/page-intro"
 import { RaceHistoryPage } from "@/components/races/RaceHistoryPage"
 import { RaceTrail } from "@/components/races/race-trail"
@@ -108,11 +116,60 @@ export default async function RaceHistoryRoute({
   }
 
   const racePath = data.race.slug ? `/races/${data.race.slug}` : `/races/${id}`
+  const { race } = data
+  const circuit = race.circuit
+  const [circuitResult, hubsResult] = circuit
+    ? await Promise.all([
+        getCircuitWithDetailsAction(race.circuit_id),
+        getHubCircuitsAction()
+      ])
+    : [null, null]
+  const details = circuitResult?.isSuccess ? circuitResult.data.details : null
+  const facts = circuit
+    ? circuitFactsForRace({
+        name: race.name,
+        season: race.season,
+        series: race.series,
+        circuit: {
+          name: circuit.name,
+          details: details
+            ? {
+                length: Number(details.length),
+                corners: details.corners,
+                drs_zones: details.drsZones,
+                lap_record_time: details.lapRecordTime
+              }
+            : null
+        }
+      })
+    : []
+  const hubPath =
+    circuit &&
+    hubsResult?.isSuccess &&
+    hubsResult.data.some(hub => hub.id === race.circuit_id)
+      ? circuitHubPath(circuit.name)
+      : null
 
   return (
     <PageContainer className="pb-section">
       <RaceTrail items={raceHistoryTrail(data.race.name, racePath)} />
-      <RaceHistoryPage race={data.race} history={data.history} />
+      <RaceHistoryPage
+        race={data.race}
+        history={data.history}
+        venue={
+          circuit ? (
+            <CircuitAtAGlance
+              className="px-0"
+              circuitName={circuit.name}
+              location={circuit.location}
+              hubPath={hubPath}
+              facts={facts}
+              photo={resolveRaceVenuePhoto(race)}
+              priority
+            />
+          ) : null
+        }
+      />
     </PageContainer>
   )
 }
