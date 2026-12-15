@@ -30,7 +30,7 @@ const nashvilleSource = (path: string, label = "Nashville Superspeedway") => ({
 
 export const NASCAR_VENUE_GUIDES: readonly NascarVenueGuide[] = [
   {
-    // Cracker Barrel 400, Nashville Superspeedway, June 4-6, 2027.
+    // Cracker Barrel 400, Nashville Superspeedway, June 4–6, 2027.
     cupFeedId: 5714,
     startTimes: { cup: "6:00 PM Central Time", oreilly: null, truck: null },
     startTimeSource: nashvilleSource("/events/cracker-barrel-400/tickets/"),
@@ -75,7 +75,7 @@ export const NASCAR_VENUE_GUIDES: readonly NascarVenueGuide[] = [
         },
         {
           label: "Weekend package",
-          dateText: "Friday to Sunday, June 4-6",
+          dateText: "Friday to Sunday, June 4–6",
           cells: [
             null,
             null,
@@ -85,7 +85,7 @@ export const NASCAR_VENUE_GUIDES: readonly NascarVenueGuide[] = [
         },
         {
           label: "Premium Plus",
-          dateText: "Friday to Sunday, June 4-6",
+          dateText: "Friday to Sunday, June 4–6",
           cells: [
             null,
             null,
@@ -340,7 +340,7 @@ export const NASCAR_VENUE_GUIDES: readonly NascarVenueGuide[] = [
         title: "Tailgate parking on The Bluff",
         body: "Park in a prime spot and set up your tailgate on The Bluff with a view of the track. The spaces are oversized and limited, and the track says to book early. Sold with an event ticket.",
         facts: [
-          "June 4-6, 2027",
+          "June 4–6, 2027",
           "Space 25 feet by 40 feet",
           "Sold with an event ticket"
         ]
@@ -348,7 +348,7 @@ export const NASCAR_VENUE_GUIDES: readonly NascarVenueGuide[] = [
       {
         title: "Weekend and daily reserved parking",
         body: "A reserved space close to the track for quick access to the gate. Sold with an event ticket and limited.",
-        facts: ["June 4-6, 2027", "Sold with an event ticket"]
+        facts: ["June 4–6, 2027", "Sold with an event ticket"]
       },
       {
         title: "General parking and traffic plan",
