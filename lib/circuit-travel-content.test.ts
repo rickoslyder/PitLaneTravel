@@ -288,10 +288,13 @@ describe("circuit travel content loader", () => {
       expect(nearest?.distanceSource, slug).toMatch(/^(editorial|official)$/)
       expect(nearest?.overridesStoredDistance, slug).toBe(true)
       for (const airport of airports.slice(1)) {
-        if (
-          slug === "pertamina-mandalika-international-circuit" &&
-          airport.code === "DPS"
-        ) {
+        const noFigure =
+          (slug === "pertamina-mandalika-international-circuit" &&
+            airport.code === "DPS") ||
+          ((slug === "bugatti-circuit" || slug === "circuit-de-la-sarthe") &&
+            airport.code == null)
+        if (noFigure) {
+          expect(airport.distance, `${slug} ${airport.name}`).toBeNull()
           expect(airport.distanceSource).toBe("pending")
           continue
         }

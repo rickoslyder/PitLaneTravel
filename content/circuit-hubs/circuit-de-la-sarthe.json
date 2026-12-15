@@ -28,9 +28,9 @@
       {
         "name": "Le Mans-Arnage aerodrome",
         "code": null,
-        "distance": "about 2 km",
+        "distance": null,
         "note": "right beside the circuit, for business flights only.",
-        "distanceSource": "editorial",
+        "distanceSource": "pending",
         "overridesStoredDistance": true
       }
     ],
