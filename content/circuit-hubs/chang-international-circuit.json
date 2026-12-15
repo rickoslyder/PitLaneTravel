@@ -1,7 +1,12 @@
 {
   "slug": "chang-international-circuit",
   "sources": [
-    "https://www.motogp.com/en/news/2026/02/10/destination-guide-for-thailand-grand-prix/873292"
+    "https://www.motogp.com/en/news/2026/02/10/destination-guide-for-thailand-grand-prix/873292",
+    "https://www.motogp.com/en/event/thailand",
+    "https://bric.co.th/thailandgrandprix/transportation-info/",
+    "https://bric.co.th/thailandgrandprix/shuttle-service/",
+    "https://bric.co.th/thailandgrandprix/city-tranfer/",
+    "https://bric.co.th/thailandgrandprix/car-parking/"
   ],
   "keyFacts": {
     "nearestAirports": [
@@ -31,12 +36,20 @@
       }
     ],
     "transitOptions": [
-      "By road from Bangkok"
+      "By road from Bangkok",
+      "Coach from Bangkok Don Mueang and Mo Chit 2",
+      "Train to Buriram railway station",
+      "Shuttles from the airport, station and bus terminal",
+      "Parking at Chang Arena and in town"
     ],
     "stayAreas": [
       {
         "name": "Buriram town",
         "summary": "The closest base. Hotels fill up with teams and fans, so book early. In 2026, local hotels cost roughly 200 to 800 baht a night, tourist hotels around 1,000 baht, and upscale hotels from 4,000 baht."
+      },
+      {
+        "name": "Near Buriram bus terminal or railway station",
+        "summary": "In 2026 the circuit's city transfer lines left from the bus terminal and the railway station."
       }
     ]
   },
@@ -44,7 +57,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Chang International Circuit is just outside Buriram town in north-east Thailand. It hosts the MotoGP Grand Prix of Thailand, provisionally on March 5–7, 2027. No official race-weekend shuttle or parking plan has been published. Checked November 29, 2026.",
+      "intro": "Chang International Circuit is just outside Buriram town in north-east Thailand. It hosts the MotoGP Grand Prix of Thailand, provisionally on March 5–7, 2027. The organiser hasn't published the 2027 travel plan yet, so the routes, shuttles and parking below are from the 2026 race, on February 27–March 1, 2026. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -71,7 +84,28 @@
         {
           "id": "by-road-from-bangkok",
           "title": "By road from Bangkok",
-          "intro": "Buriram town is about 400 km north-east of Bangkok, around five hours by car.",
+          "intro": "Buriram town is about 410 km north-east of Bangkok. For the 2026 race the organiser routed drivers from Bangkok on Highway 1 (Phahonyothin) toward Buriram, with Highways 2, 224, 24 and 218 on the approach to the circuit, and put the drive at around 6 hours.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "by-coach",
+          "title": "By coach",
+          "intro": "For the 2026 race, air-conditioned coaches of the Transport Company ran from Bangkok Don Mueang Airport to Buriram, leaving from the Mo Chit 2 terminal, in about 6 hours. The company's information line is 1490.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "by-train",
+          "title": "By train",
+          "intro": "Bangkok (Hua Lamphong) trains toward Ubon Ratchathani call at Buriram railway station, and the organiser lists express, fast and air-conditioned services on the route. State Railway information: 1690 and railway.co.th.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "by-plane",
+          "title": "By plane",
+          "intro": "For the 2026 race two airlines flew from Bangkok Don Mueang to Buriram, Nok Air and Thai AirAsia, with two flights a day each.",
           "items": null,
           "body": null
         }
@@ -80,9 +114,30 @@
     {
       "id": "getting-around-on-race-weekend",
       "label": "Getting around on race weekend",
-      "intro": "No official shuttle or parking details have been published for race weekend. Plan on a taxi or a hotel transfer from Buriram town.",
+      "intro": "In 2026 the circuit ran shuttles, city transfer lines and park-and-ride parking. The 2027 shuttle and parking plan hasn't been published yet, so check again before race week.",
       "notice": null,
       "cards": [
+        {
+          "id": "shuttle-service",
+          "title": "Shuttle service",
+          "intro": "Three shuttle lines ran round trips to the circuit in 2026: Line 1 to Gate 1, Line 2 to Gate 2 and Line 3 to Gate 3. The map also marks a stop for all three lines at Gate 2.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "city-transfer",
+          "title": "City transfer lines",
+          "intro": "Three city transfer lines connected Buriram with the circuit in 2026. Line P1 ran from the airport's passenger terminal to Buriram Castle, beside the circuit, for Gate 1, Line P2 from the railway station to Buriram Castle for Gate 2, and Line P3 from the bus terminal to the circuit for Gate 3. Two loop lines also ran between central Buriram and the circuit.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": "In 2026, parking was around Chang Arena, the stadium beside the circuit, and in city car parks with a shuttle to the circuit, including the bus terminal and the forecourt of the railway station. Motorcycle parking was in the circuit's Dynamic Area.",
+          "items": null,
+          "body": null
+        },
         {
           "id": "race-day-tips",
           "title": "Race-day tips",
@@ -93,6 +148,12 @@
             },
             {
               "text": "If you're flying from Bangkok, book the domestic flight early."
+            },
+            {
+              "text": "Use the transfer line that matches your arrival point: airport, railway station or bus terminal."
+            },
+            {
+              "text": "If you ride a motorcycle in, use the circuit's Dynamic Area parking."
             }
           ],
           "body": null
@@ -109,6 +170,11 @@
           "id": "buriram-town",
           "title": "Buriram town",
           "body": "The closest base. Hotels fill up with teams and fans, so book early. In 2026, local hotels cost roughly 200 to 800 baht a night, tourist hotels around 1,000 baht, and upscale hotels from 4,000 baht."
+        },
+        {
+          "id": "near-buriram-bus-terminal-or-railway-station",
+          "title": "Near Buriram bus terminal or railway station",
+          "body": "In 2026 the circuit's city transfer lines left from the bus terminal and the railway station."
         }
       ]
     }
