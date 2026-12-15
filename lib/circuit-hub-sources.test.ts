@@ -21,7 +21,8 @@ const EXPECTED_MINIMUM_SOURCES: Record<string, number> = {
   "sao-paulo-street-circuit": 3,
   "streets-of-long-beach": 3,
   "autodromo-internacional-ayrton-senna": 3,
-  madring: 3
+  madring: 3,
+  "misano-world-circuit-marco-simoncelli": 5
 }
 
 /** Ticket resellers and marketplaces. */
@@ -75,6 +76,21 @@ const DETROIT_SOURCES = [
   "https://www.thepeoplemover.com/schedule"
 ]
 
+const MISANO_SOURCES = [
+  "https://www.misanocircuit.com/faq",
+  "https://www.misanocircuit.com/where-are-we",
+  "https://www.misanocircuit.com/events/grand-prix-of-san-marino-and-the-rimini-riviera-2027",
+  "https://www.misanocircuit.com/hotels",
+  "https://www.rfi.it/it/stazioni/misano-adriatico.html",
+  "https://www.startromagna.it/servizi/metromare/",
+  "https://riminiairport.com/en/getting-to-rimini-airport/",
+  "https://www.bologna-airport.it/da-e-per-l-aeroporto/trasporti-da-e-per-l-aeroporto/treno-per-il-centro-citta/?idC=62594"
+]
+
+/** Says a detail is unpublished without the old placeholder wording. */
+const PLACEHOLDER_PHRASES =
+  /\b(?:is|are) pending\b|\bTBC\b|\bto be confirmed\b|coming soon|\bTODO\b/i
+
 function hub(slug: string): CircuitTravelContent {
   return JSON.parse(
     readFileSync(
@@ -110,6 +126,99 @@ function hostOf(url: string): string | null {
     return null
   }
 }
+
+/** Words of public copy in one travel section, ids left out. */
+function sectionWords(content: CircuitTravelContent, id: string): number {
+  const section = content.sections.find(entry => entry.id === id)
+  if (!section) return 0
+  const strings: string[] = []
+  const walk = (value: unknown, key?: string) => {
+    if (typeof value === "string") {
+      if (key !== "id" && key !== "kind") strings.push(value)
+    } else if (Array.isArray(value)) {
+      value.forEach(item => walk(item))
+    } else if (value && typeof value === "object") {
+      for (const [name, entry] of Object.entries(value)) walk(entry, name)
+    }
+  }
+  walk({ intro: section.intro, notice: section.notice, cards: section.cards })
+  return strings
+    .join(" ")
+    .split(/\s+/)
+    .filter(word => /[A-Za-z0-9]/.test(word)).length
+}
+
+describe("Misano World Circuit official sources and travel copy", () => {
+  const slug = "misano-world-circuit-marco-simoncelli"
+  const content = getCircuitTravelContent(slug)!
+
+  it("cites the circuit, the station operator, the bus operator and both airports", () => {
+    for (const href of MISANO_SOURCES) {
+      expect(content.sources, href).toContain(href)
+    }
+  })
+
+  it("has no public sentence saying a detail is pending or to be confirmed", () => {
+    expect(publicText(content)).not.toMatch(PLACEHOLDER_PHRASES)
+  })
+
+  it("states the 2027 gate times with the race dates and a check date", () => {
+    const card = getCircuitTravelSection(
+      slug,
+      "getting-around-on-race-weekend"
+    )?.cards.find(entry => entry.id === "gates-and-opening-times")
+    expect(card?.intro).toMatch(
+      /^For the 2027 Grand Prix, on September 10–12, 2027, the circuit's conditions of entry open the gates at 7:00 AM on Friday and Saturday and at 6:30 AM on Sunday, and require everyone to leave by 7:30 PM each day\. /
+    )
+    const text = JSON.stringify(card?.items)
+    for (const phrase of [
+      "up to two times",
+      "No camping or overnight stays",
+      "no drones",
+      "Brutapela",
+      "Centrale",
+      "Misanino",
+      "Prato 1 and Prato 2",
+      "gates B, D, G, H1, J1, L1, S1, V6, X3 and Y5"
+    ]) {
+      expect(text).toContain(phrase)
+    }
+  })
+
+  it("carries the rail, bus and airport facts the operators publish", () => {
+    const gettingThere = JSON.stringify(
+      getCircuitTravelSection(slug, "getting-there")
+    )
+    for (const phrase of [
+      "Cattolica",
+      "every 7 to 15 minutes",
+      "5:40 AM to 12:00 AM",
+      "two tracks",
+      "lines 55, 61 and 172",
+      "about 23 minutes end to end",
+      "€2.00",
+      "€35 for 3 days or €70 for 7 days"
+    ]) {
+      expect(gettingThere).toContain(phrase)
+    }
+  })
+
+  it("has at least 350 words in each of Getting there and Getting around", () => {
+    expect(sectionWords(content, "getting-there")).toBeGreaterThanOrEqual(350)
+    expect(
+      sectionWords(content, "getting-around-on-race-weekend")
+    ).toBeGreaterThanOrEqual(350)
+  })
+
+  it("lists the partner-hotel towns as stay areas", () => {
+    expect(content.keyFacts.stayAreas.map(area => area.name)).toEqual([
+      "Misano Adriatico",
+      "Cattolica",
+      "Riccione",
+      "Rimini"
+    ])
+  })
+})
 
 describe("circuit hub official sources", () => {
   it.each(Object.entries(EXPECTED_MINIMUM_SOURCES))(
