@@ -135,7 +135,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(saoPaulo?.seller).toContain("Eventim")
     expect(saoPaulo?.source).toContain("https://www.eventim.com.br/f1saopaulo")
     expect(saoPaulo?.onSaleDate).toContain(
-      'the F1 store, which says "Tickets on sale now"'
+      "On sale on the F1 store, which lists a 3-Day Pass"
     )
     expect(saoPaulo?.onSaleDate).toContain(
       "3-Day Pass in the Gabriel Bortoleto Grandstand (covered) at $1,313.00"
@@ -143,8 +143,9 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(saoPaulo?.onSaleDate).toContain(
       '12 of the 13 areas were marked "Encerrado" (sales closed)'
     )
-    expect(saoPaulo?.onSaleDate).toContain("the F1 Fanzone was the one area")
+    expect(saoPaulo?.onSaleDate).toContain("all but the F1 Fanzone")
     expect(saoPaulo?.onSaleDate.match(/checked Dec 15, 2026/g)).toHaveLength(2)
+    expect(saoPaulo?.onSaleDate.length).toBeLessThanOrEqual(560)
     expect(saoPaulo?.status).not.toContain("Sales closed")
     expect(saoPaulo?.seller).toContain("F1 store")
     expect(saoPaulo?.source).toContain("https://ticketing.formula1.com/brazil/")
