@@ -47,7 +47,7 @@ const HUBS = [
     "Autódromo Internacional Ayrton Senna",
     "Boaventuravinicius"
   ],
-  ["circuito-del-jarama", "Circuito del Jarama", "Diego de Azúa"],
+  ["circuito-del-jarama", "Circuito del Jarama", "Benjamín Núñez González"],
   ["excel-london-circuit", "ExCeL London Circuit", "Matt Buck"],
   ["sao-paulo-street-circuit", "São Paulo Street Circuit", "Deni Williams"]
 ] as const

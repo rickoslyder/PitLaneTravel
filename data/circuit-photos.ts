@@ -2149,18 +2149,19 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 1200, height: 675 },
       { width: 1800, height: 1012 }
     ],
-    author: "Diego de Azúa",
+    author: "Benjamín Núñez González",
     sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Jarama_Paddock_Club.jpg",
+      "https://commons.wikimedia.org/wiki/File:Jornada_de_puertas_abiertas,_Circuito_del_Jarama,_Madrid,_Espa%C3%B1a,_2016_02.jpg",
     credit:
-      "Photo: Diego de Azúa, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+      "Photo: Benjamín Núñez González, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Jarama_Paddock_Club.jpg" target="_blank" rel="noopener noreferrer">Diego de Azúa</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Jarama_Paddock_Club.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Jornada_de_puertas_abiertas,_Circuito_del_Jarama,_Madrid,_Espa%C3%B1a,_2016_02.jpg" target="_blank" rel="noopener noreferrer">Benjamín Núñez González</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Jornada_de_puertas_abiertas,_Circuito_del_Jarama,_Madrid,_Espa%C3%B1a,_2016_02.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     licenceCheckedOn: "2026-12-15",
-    alt: "The paddock tower at Circuito del Jarama lit by the evening sun, with Jarama Paddock Club signage on its roof, a Spanish flag flying beside it and the Jarama RACE sign on the building below.",
-    caption: "The paddock tower at Circuito del Jarama, February 2021."
+    alt: "The main straight at Circuito del Jarama, looking down the track under a blue Hyundai gantry, with the pit building and its glazed control tower on the right and cars on the track ahead.",
+    caption:
+      "The main straight at Circuito del Jarama during the circuit's open day, October 2016."
   },
   {
     circuitSlug: "excel-london-circuit",
