@@ -14,8 +14,8 @@ import type { RaceImageCredit } from "@/lib/race-series-image"
 import { slugify } from "@/lib/series"
 
 export interface CircuitCardPhoto {
+  /** The largest file on record. The card asks the image optimiser for its own width. */
   src: string
-  srcSet?: string
   alt: string
   credit: RaceImageCredit
 }
@@ -44,7 +44,6 @@ function cardPhoto(image: CircuitHubHeroImage | null): CircuitCardPhoto | null {
   if (image.kind === "licensed") {
     return {
       src: image.src,
-      srcSet: image.srcSet,
       alt: image.alt,
       credit: {
         author: image.author,
@@ -61,7 +60,6 @@ function cardPhoto(image: CircuitHubHeroImage | null): CircuitCardPhoto | null {
     const { photo } = image
     return {
       src: photo.src,
-      ...(photo.srcSet ? { srcSet: photo.srcSet } : {}),
       alt: photo.alt,
       credit: {
         author: photo.author,
