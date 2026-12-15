@@ -57,9 +57,10 @@ export type CircuitPhoto = {
   /** Other pages that show this photograph, such as a guide. */
   pages?: readonly { href: string; name: string }[]
   /**
-   * Set while the circuit hub is not published yet. The credits page then
-   * lists only the race pages and other pages above, not a hub link that
-   * would not open. Remove it on the day the hub goes live.
+   * Set while the circuit hub is not published yet. Until the hub's content
+   * file (`content/circuit-hubs/<slug>.json`) is in the repository, the
+   * credits page lists only the race pages and other pages above, not a hub
+   * link that would not open.
    */
   hubPending?: boolean
 }

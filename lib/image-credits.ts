@@ -6,6 +6,8 @@
  * instead of a second copy. Photos placed inside a guide close the list.
  */
 
+import { existsSync } from "node:fs"
+import path from "node:path"
 import { INDYCAR_VENUES } from "@/content/indycar-venues"
 import {
   CIRCUIT_PHOTOS,
@@ -102,6 +104,43 @@ export function circuitCreditName(slug: string): string {
     .join(" ")
 }
 
+/**
+ * True once the circuit's hub content is in the repository. A photograph can
+ * be filed before its hub is published (`hubPending`); from the day that file
+ * arrives, the credits page links the hub again without anyone editing the
+ * photograph's entry.
+ */
+export function hubContentPublished(circuitSlug: string): boolean {
+  return existsSync(
+    path.join(process.cwd(), "content", "circuit-hubs", `${circuitSlug}.json`)
+  )
+}
+
+/**
+ * Where a circuit photograph is shown: its race pages, any other pages named
+ * on the entry, and the circuit hub unless that hub is still unpublished.
+ */
+export function circuitPhotoUses(
+  photo: CircuitPhoto,
+  hubPublished: boolean
+): ImageCreditUse[] {
+  return [
+    ...(photo.racePages ?? []).map(race => ({
+      href: `/races/${race.slug}`,
+      name: race.name
+    })),
+    ...(photo.pages ?? []),
+    ...(photo.hubPending && !hubPublished
+      ? []
+      : [
+          {
+            href: `/circuits/${photo.circuitSlug}`,
+            name: circuitCreditName(photo.circuitSlug)
+          }
+        ])
+  ]
+}
+
 /** One key per source file, so a Commons or Pexels file is listed once. */
 export function photographFileKey(url: string): string {
   let parsed: URL
@@ -178,18 +217,7 @@ function listPhotographs(): ImageCreditPhoto[] {
   for (const photo of CIRCUIT_PHOTOS) {
     if (photo.slot !== "photo-hero" && !photo.creditPage) continue
     const key = photographFileKey(photo.sourcePageUrl)
-    const use: ImageCreditUse = {
-      href: `/circuits/${photo.circuitSlug}`,
-      name: circuitCreditName(photo.circuitSlug)
-    }
-    const uses: ImageCreditUse[] = [
-      ...(photo.racePages ?? []).map(race => ({
-        href: `/races/${race.slug}`,
-        name: race.name
-      })),
-      ...(photo.pages ?? []),
-      ...(photo.hubPending ? [] : [use])
-    ]
+    const uses = circuitPhotoUses(photo, hubContentPublished(photo.circuitSlug))
     const existing = byFile.get(key)
     if (existing) {
       existing.usedOn = [
