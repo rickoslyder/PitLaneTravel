@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { GuideCallout } from "@/components/guides/guide-callout"
 import { GuideDayTabs } from "@/components/guides/guide-day-tabs"
+import type { GuideHeroModel } from "@/components/guides/guide-hero"
 import { GuideShell } from "@/components/guides/guide-shell"
 import { getGuidePresentation } from "@/lib/guide-presentation"
 
@@ -11,6 +12,9 @@ const Shell = GuideShell as unknown as ComponentType<Record<string, unknown>>
 const Callout = GuideCallout as unknown as ComponentType<
   Record<string, unknown>
 >
+
+/** A hero the article draws itself: the shell adds nothing for it. */
+const FIGURE_HERO: GuideHeroModel = { kind: "figure", id: "hero-yas-sunset" }
 
 const days = [
   {
@@ -39,6 +43,7 @@ const days = [
 function shell(
   props: Partial<Parameters<typeof GuideShell>[0]> & {
     headings?: { id: string; text: string; level: 2 | 3 }[]
+    hero?: GuideHeroModel
   }
 ) {
   return renderToStaticMarkup(
@@ -50,7 +55,8 @@ function shell(
         updatedAt: "2026-12-07",
         readingMinutes: 5,
         headings: props.headings ?? [],
-        facts: props.facts
+        facts: props.facts,
+        hero: props.hero ?? FIGURE_HERO
       },
       createElement("p", null, "Body copy")
     )

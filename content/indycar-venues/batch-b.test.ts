@@ -64,7 +64,8 @@ const IMS_SLUG = "indianapolis-motor-speedway"
 const HTTPS = /^https:\/\//
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/
 const SOURCES_INTRO = "Official pages, checked December 7, 2026."
-const CIRCUIT_WHERE_TO_SIT = "Where to sit and ticket prices are on the race page."
+const CIRCUIT_WHERE_TO_SIT =
+  "Where to sit and ticket prices are on the race page."
 const MARKHAM_FAN_GUIDE = "https://hondaindy.com/festival/info/fanguide"
 
 const INTERNAL_WORDS: ReadonlyArray<[string, RegExp]> = [
@@ -321,9 +322,9 @@ describe("Indianapolis road course pointers", () => {
       expect(link.text).toBe("Indianapolis Motor Speedway guide")
       expect([guide, fanReports], link.url).toContain(link.url)
     }
-    expect(JSON.stringify(venue).match(/Indianapolis Motor Speedway guide/g)).toHaveLength(
-      links.length
-    )
+    expect(
+      JSON.stringify(venue).match(/Indianapolis Motor Speedway guide/g)
+    ).toHaveLength(links.length)
   })
 
   it("reach the guide from a tile, Getting there, Where to stay and the fan footer", () => {
@@ -336,7 +337,10 @@ describe("Indianapolis road course pointers", () => {
     ])
     const footer = venue.racePage!.fansSay.footer
     expect(
-      Array.isArray(footer) && footer.some(segment => typeof segment !== "string" && segment.url === fanReports)
+      Array.isArray(footer) &&
+        footer.some(
+          segment => typeof segment !== "string" && segment.url === fanReports
+        )
     ).toBe(true)
     const targets = links.map(link => link.url)
     expect(targets).toEqual([fanReports, guide, guide, guide, guide])
@@ -347,7 +351,12 @@ const LENGTH_SHAPE = /^(\d+\.\d{3}) km \((\d+(?:\.\d)?) miles\)$/
 
 describe("published track lengths", () => {
   it.each([
-    ["Detroit", DETROIT_TRACK_LENGTH_MILES, DETROIT_TRACK_LENGTH_TEXT, "2.647 km (1.6 miles)"],
+    [
+      "Detroit",
+      DETROIT_TRACK_LENGTH_MILES,
+      DETROIT_TRACK_LENGTH_TEXT,
+      "2.647 km (1.6 miles)"
+    ],
     [
       "Road America",
       ROAD_AMERICA_TRACK_LENGTH_MILES,
@@ -361,41 +370,55 @@ describe("published track lengths", () => {
       expect(publishedTrackLength(miles)).toBe(expected)
       const match = LENGTH_SHAPE.exec(shown)!
       expect(Number(match[2])).toBe(kmToMiles(Number(match[1])))
-      expect(Math.abs(Number(match[1]) - miles * KM_PER_MILE)).toBeLessThan(0.001)
+      expect(Math.abs(Number(match[1]) - miles * KM_PER_MILE)).toBeLessThan(
+        0.001
+      )
     }
   )
 
   it.each([
     ["Detroit", STREETS_OF_DETROIT, DETROIT_TRACK_LENGTH_TEXT, 9],
     ["Road America", ROAD_AMERICA, ROAD_AMERICA_TRACK_LENGTH_TEXT, 14]
-  ] as const)("%s uses the one length everywhere", (_name, venue, shown, turns) => {
-    const lengthRows = rowsOf(venue, "Length")
-    expect(lengthRows).toHaveLength(1)
-    expect(lengthRows[0].text).toBe(`${shown}, ${turns} turns`)
-    expect(lengthRows[0].sourceUrl).toMatch(/indycar\.com\/Schedule\/2027\//)
-    const lengthFacts = blocksOf(venue)
-      .flatMap(block => ("list" in block ? block.list.items : []))
-      .filter(
-        (item): item is IndyCarLedText =>
-          typeof item !== "string" && !Array.isArray(item) && item.lead === "Length:"
-      )
-    expect(lengthFacts).toHaveLength(1)
-    expect(JSON.stringify(lengthFacts[0].text)).toContain(shown)
-    expect(
-      venue.circuitGuide!.faq.find(item => item.question === "How long is the track?")
-        ?.answer
-    ).toBe(`${shown}, with ${turns} turns.`)
-  })
+  ] as const)(
+    "%s uses the one length everywhere",
+    (_name, venue, shown, turns) => {
+      const lengthRows = rowsOf(venue, "Length")
+      expect(lengthRows).toHaveLength(1)
+      expect(lengthRows[0].text).toBe(`${shown}, ${turns} turns`)
+      expect(lengthRows[0].sourceUrl).toMatch(/indycar\.com\/Schedule\/2027\//)
+      const lengthFacts = blocksOf(venue)
+        .flatMap(block => ("list" in block ? block.list.items : []))
+        .filter(
+          (item): item is IndyCarLedText =>
+            typeof item !== "string" &&
+            !Array.isArray(item) &&
+            item.lead === "Length:"
+        )
+      expect(lengthFacts).toHaveLength(1)
+      expect(JSON.stringify(lengthFacts[0].text)).toContain(shown)
+      expect(
+        venue.circuitGuide!.faq.find(
+          item => item.question === "How long is the track?"
+        )?.answer
+      ).toBe(`${shown}, with ${turns} turns.`)
+    }
+  )
 })
 
 describe("Markham", () => {
   const venue = STREETS_OF_MARKHAM
-  const days = blocksOf(venue).flatMap(block => ("days" in block ? block.days : []))
-  const tips = blocksOf(venue).flatMap(block => ("tips" in block ? block.tips : []))
+  const days = blocksOf(venue).flatMap(block =>
+    "days" in block ? block.days : []
+  )
+  const tips = blocksOf(venue).flatMap(block =>
+    "tips" in block ? block.tips : []
+  )
 
   it("never promises Friday running", () => {
     expect(days.find(day => day.date === "2027-08-13")?.items).toEqual([
-      { text: "Not listed yet. In 2026 the Friday on-track sessions did not take place." }
+      {
+        text: "Not listed yet. In 2026 the Friday on-track sessions did not take place."
+      }
     ])
     for (const day of days) {
       for (const item of day.items) {
@@ -403,9 +426,16 @@ describe("Markham", () => {
         expect(item.text, day.date).not.toMatch(/practice|qualifying|\brace\b/i)
       }
     }
-    expect(tips.map(tip => tip.lead)).toContain("Don't plan a Friday-only visit")
+    expect(tips.map(tip => tip.lead)).toContain(
+      "Don't plan a Friday-only visit"
+    )
     expect(venue.racePage?.summary.blocks[0]).toMatchObject({
-      paragraphs: [expect.any(String), expect.any(String), expect.any(String), expect.stringContaining("Don't plan a Friday-only trip")]
+      paragraphs: [
+        expect.any(String),
+        expect.any(String),
+        expect.any(String),
+        expect.stringContaining("Don't plan a Friday-only trip")
+      ]
     })
   })
 
@@ -424,11 +454,12 @@ describe("Markham", () => {
     const priceTable = blocksOf(venue).find(
       block => "table" in block && block.table.columns?.includes("Price")
     )
-    expect(priceTable && "table" in priceTable ? priceTable.table.columns : null).toEqual([
-      "Ticket, 2026",
-      "Price"
-    ])
-    expect(JSON.stringify(venue.racePage!.atAGlance)).toContain("2027: not on sale yet")
+    expect(
+      priceTable && "table" in priceTable ? priceTable.table.columns : null
+    ).toEqual(["Ticket, 2026", "Price"])
+    expect(JSON.stringify(venue.racePage!.atAGlance)).toContain(
+      "2027: not on sale yet"
+    )
     expect(venue.racePage!.statusText).toContain("2027 tickets not on sale yet")
     expect(venue.racePage?.fansSay.footer).toContain(
       "Based on reports from 3 fans on Reddit and Steve's Motorsport Blog"
@@ -438,19 +469,23 @@ describe("Markham", () => {
 
 describe("race-day tips with no page named for them", () => {
   it.each(
-    BATCH_B.filter(entry => entry.slug !== "streets-of-markham").map(entry => [
-      entry.slug,
-      entry.venue
-    ] as const)
-  )("%s lists them as the copy does, with no guessed source link", (_slug, venue) => {
-    const section = venue.racePage!.raceDayTips
-    expect(section.sourceUrl).toBeUndefined()
-    expect(blocksOf(venue).some(block => "tips" in block)).toBe(false)
-    expect(section.blocks[0]).toMatchObject({
-      paragraphs: [expect.stringMatching(/^From the .*'s own pages:$/)]
-    })
-    expect(section.blocks[1]).toMatchObject({ list: { items: expect.any(Array) } })
-  })
+    BATCH_B.filter(entry => entry.slug !== "streets-of-markham").map(
+      entry => [entry.slug, entry.venue] as const
+    )
+  )(
+    "%s lists them as the copy does, with no guessed source link",
+    (_slug, venue) => {
+      const section = venue.racePage!.raceDayTips
+      expect(section.sourceUrl).toBeUndefined()
+      expect(blocksOf(venue).some(block => "tips" in block)).toBe(false)
+      expect(section.blocks[0]).toMatchObject({
+        paragraphs: [expect.stringMatching(/^From the .*'s own pages:$/)]
+      })
+      expect(section.blocks[1]).toMatchObject({
+        list: { items: expect.any(Array) }
+      })
+    }
+  )
 
   it("points each circuit guide's Where to sit at its race page", () => {
     for (const { venue } of BATCH_B) {
@@ -592,7 +627,10 @@ const raceSectionText = (
   key: "whereToSit" | "tickets" | "schedule"
 ) => stringsOf(venue.racePage![key]).join("\n")
 
-function listItemsOf(venue: IndyCarVenue, key: "gettingThere" | "gettingAround") {
+function listItemsOf(
+  venue: IndyCarVenue,
+  key: "gettingThere" | "gettingAround"
+) {
   return venue.circuitGuide![key].blocks.flatMap(block =>
     "list" in block ? block.list.items : []
   )
@@ -623,9 +661,9 @@ describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
     if (amount === null) {
       expect(blankReason).toBe("not_on_sale")
       expect(race.statusText).toMatch(/not on sale yet/i)
-      expect(template.priceCards.map(card => [card.price, card.blankReason])).toEqual(
-        template.priceCards.map(() => [null, "not_on_sale"])
-      )
+      expect(
+        template.priceCards.map(card => [card.price, card.blankReason])
+      ).toEqual(template.priceCards.map(() => [null, "not_on_sale"]))
     } else if (amount === 0) {
       expect(guide).toMatch(/free on friday/i)
     } else {
@@ -650,7 +688,9 @@ describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
       expected.pendingTiles
     )
     expect(
-      tiles.filter(tile => tile.value && tile.state === "warn").map(tile => tile.label)
+      tiles
+        .filter(tile => tile.value && tile.state === "warn")
+        .map(tile => tile.label)
     ).toEqual(expected.warnTiles)
     for (const tile of tiles) {
       if (!tile.value || tile.state === "warn") {
@@ -665,7 +705,9 @@ describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
     )
     const tickets = tiles.find(tile => tile.label === "Tickets from")!
     if (expected.lowestPrice === null) {
-      expect(tickets.value === null || /not on sale/i.test(tickets.value)).toBe(true)
+      expect(tickets.value === null || /not on sale/i.test(tickets.value)).toBe(
+        true
+      )
     } else if (expected.lowestPrice === 0) {
       expect(tickets.value).not.toMatch(/^US\$\d/)
     } else {
@@ -675,13 +717,17 @@ describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
 
   it("hides only the at-a-glance rows its tiles already say", () => {
     const labels = race.atAGlance.rows.map(row => row.label)
-    expect(new Set(template.tileRowLabels).size).toBe(template.tileRowLabels.length)
+    expect(new Set(template.tileRowLabels).size).toBe(
+      template.tileRowLabels.length
+    )
     for (const label of template.tileRowLabels) {
       expect(labels, label).toContain(label)
     }
     const hidden = new Set(template.tileRowLabels)
     expect(labels.filter(label => !hidden.has(label))).toContain("Race")
-    expect(labels.filter(label => !hidden.has(label))).toContain("Official seller")
+    expect(labels.filter(label => !hidden.has(label))).toContain(
+      "Official seller"
+    )
   })
 
   it("prices its cards only with figures the guide prints", () => {
@@ -707,9 +753,14 @@ describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
       ]
       for (const line of lines) {
         for (const sentence of line.split(/(?<=[.!?])\s+/)) {
-          const words = sentence.trim().replace(/[.!?]+$/, "").trim()
+          const words = sentence
+            .trim()
+            .replace(/[.!?]+$/, "")
+            .trim()
           if (words.length < 20) continue
-          expect(haystack, `${card.title}: ${sentence}`).toContain(words.toLowerCase())
+          expect(haystack, `${card.title}: ${sentence}`).toContain(
+            words.toLowerCase()
+          )
         }
       }
     }
@@ -724,11 +775,15 @@ describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
     expect(seating.pick).toBe("view")
     expect(seating.stands).toEqual([])
     expect(seating.zones).toHaveLength(expected.views)
-    expect(new Set(seating.zones.map(zone => zone.id)).size).toBe(expected.views)
+    expect(new Set(seating.zones.map(zone => zone.id)).size).toBe(
+      expected.views
+    )
     const whereToSit = raceSectionText(venue, "whereToSit").toLowerCase()
     for (const zone of seating.zones) {
       expect(whereToSit, zone.label).toContain(zone.label.toLowerCase())
-      expect(whereToSit, zone.note ?? "").toContain((zone.note ?? "").toLowerCase())
+      expect(whereToSit, zone.note ?? "").toContain(
+        (zone.note ?? "").toLowerCase()
+      )
     }
   })
 
@@ -738,7 +793,10 @@ describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
     for (const airport of template.airports) {
       expect(gettingThere, airport.code).toContain(`(${airport.code})`)
       if (airport.distanceKm === null) continue
-      const figures = [`${airport.distanceKm} km`, `${airport.distanceKm.toFixed(1)} km`]
+      const figures = [
+        `${airport.distanceKm} km`,
+        `${airport.distanceKm.toFixed(1)} km`
+      ]
       expect(
         figures.some(figure => gettingThere.includes(figure)),
         airport.code
@@ -746,10 +804,18 @@ describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
     }
     const whereToStay = stringsOf(circuit.whereToStay).join("\n")
     for (const area of template.stayAreas) {
-      expect(whereToStay.toLowerCase(), area.name).toContain(area.name.toLowerCase())
+      expect(whereToStay.toLowerCase(), area.name).toContain(
+        area.name.toLowerCase()
+      )
       if (area.distanceKm === null) continue
-      const figures = [`${area.distanceKm} km`, `${area.distanceKm.toFixed(1)} km`]
-      expect(figures.some(figure => whereToStay.includes(figure)), area.name).toBe(true)
+      const figures = [
+        `${area.distanceKm} km`,
+        `${area.distanceKm.toFixed(1)} km`
+      ]
+      expect(
+        figures.some(figure => whereToStay.includes(figure)),
+        area.name
+      ).toBe(true)
     }
   })
 
@@ -760,7 +826,8 @@ describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
       ...listItemsOf(venue, "gettingAround")
     ]
     for (const item of items) {
-      const lead = typeof item === "string" || Array.isArray(item) ? null : item.lead
+      const lead =
+        typeof item === "string" || Array.isArray(item) ? null : item.lead
       if (lead && expected.coveredElsewhere.includes(lead)) {
         const words = proseOf(item).toLowerCase()
         const onAirportsCard = template.airports.some(
@@ -888,8 +955,7 @@ const VETTED: Record<
       caption:
         "Renaissance Center station on the Detroit People Mover, which runs free around downtown (2025).",
       alt: "Detroit People Mover station in front of the Renaissance Center towers.",
-      credit:
-        "Photo: 42-BRT, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
+      credit: "Photo: 42-BRT, CC BY-SA 4.0 (cropped), via Wikimedia Commons"
     }
   },
   "road-america": {
@@ -903,8 +969,7 @@ const VETTED: Record<
         "https://commons.wikimedia.org/wiki/File:RoadAmericaTurn5Fall2007.jpg",
       caption: "The hill section at Road America in autumn, 2007.",
       alt: "Cars on the hill at Road America in autumn, with a sign bridge over the track and trees in fall colour (2007).",
-      credit:
-        "Photo: Royalbroil, CC BY-SA 2.5 (cropped), via Wikimedia Commons"
+      credit: "Photo: Royalbroil, CC BY-SA 2.5 (cropped), via Wikimedia Commons"
     },
     overview: {
       author: "Royal Broil",
@@ -986,8 +1051,7 @@ const VETTED: Record<
         "https://commons.wikimedia.org/wiki/File:Downtown_Markham_2025.jpg",
       caption: "Downtown Markham from the air, 2025.",
       alt: "Downtown Markham from the air, with towers, a motorway interchange and parkland (September 2025).",
-      credit:
-        "Photo: Canmenwalker, CC BY 4.0 (cropped), via Wikimedia Commons"
+      credit: "Photo: Canmenwalker, CC BY 4.0 (cropped), via Wikimedia Commons"
     },
     overview: {
       author: "Dillan Payne",
@@ -1018,7 +1082,10 @@ const CIRCUITS_DIR = "/images/circuits"
 const REVIEW_CODE = /\b[A-Z]{3}\d{2}\b/
 
 function publicFilesOf(photo: IndyCarPhotoImage): string[] {
-  return [photo.src, ...(photo.srcSet?.split(", ") ?? []).map(part => part.split(" ")[0])]
+  return [
+    photo.src,
+    ...(photo.srcSet?.split(", ") ?? []).map(part => part.split(" ")[0])
+  ]
 }
 
 describe.each([...BATCH_B])("$slug photographs", ({ slug, venue }) => {
@@ -1053,13 +1120,19 @@ describe.each([...BATCH_B])("$slug photographs", ({ slug, venue }) => {
                 : vetted.hero
       expect(source, `${slug} ${slot}`).toBeDefined()
       const { credit, ...photo } = source!
-      expect(set[slot as keyof typeof set], `${slug} ${slot}`).toMatchObject(photo)
-      expect(indyCarPhotoCreditLine(set[slot as keyof typeof set]!), slot).toBe(credit)
+      expect(set[slot as keyof typeof set], `${slug} ${slot}`).toMatchObject(
+        photo
+      )
+      expect(indyCarPhotoCreditLine(set[slot as keyof typeof set]!), slot).toBe(
+        credit
+      )
     }
   })
 
   it("host every file here, named for what it shows", () => {
-    expect(set["hero-mobile"]?.src).toBe(`${CARDS_DIR}/${vetted.heroFile}-mobile.webp`)
+    expect(set["hero-mobile"]?.src).toBe(
+      `${CARDS_DIR}/${vetted.heroFile}-mobile.webp`
+    )
     expect(set.hero?.src).toBe(`${CARDS_DIR}/${vetted.heroFile}-1800.webp`)
     if (vetted.overview) {
       expect(set.overview?.src).toContain(`${CIRCUITS_DIR}/${slug}/`)
@@ -1116,9 +1189,13 @@ describe.each([...BATCH_B])("$slug photographs", ({ slug, venue }) => {
         entry => entry.commonsUrl === photo!.commonsUrl
       )
       expect(entries).toHaveLength(1)
-      expect(entries[0].usedOn).toEqual(
-        slot === "where-to-sit" ? [uses[0]] : uses
-      )
+      // The race page and the circuit's IndyCar block come first. Guides
+      // that show the photograph, such as the Mid-Ohio planner, follow.
+      const expected = slot === "where-to-sit" ? [uses[0]] : uses
+      expect(entries[0].usedOn.slice(0, expected.length)).toEqual(expected)
+      for (const use of entries[0].usedOn.slice(expected.length)) {
+        expect(use.href).toMatch(/^\/guides\//)
+      }
       expect(entries[0].author).toBe(photo!.author)
       expect(entries[0].licence).toBe(photo!.licence)
     }
@@ -1169,7 +1246,10 @@ describe.each([...BATCH_B])("$slug copy formats", ({ slug, venue }) => {
   ]).filter(text => !/^https?:/.test(text))
 
   it("reads every clock time as a 12-hour time", () => {
-    expect(strings.some(text => CLOCK_12H.test(text)), slug).toBe(true)
+    expect(
+      strings.some(text => CLOCK_12H.test(text)),
+      slug
+    ).toBe(true)
     for (const text of strings) {
       expect(CLOCK_24H.test(text), text).toBe(false)
     }

@@ -20,6 +20,62 @@ const SPA_PHOTO = {
 
 /** Which day to go to an F1 race. Every figure is from the guide's own copy. */
 export const f1WhichDayToGoPresentation: GuidePresentation = {
+  hero: {
+    kind: "venues",
+    title: "The three July weekends, at a glance",
+    caption:
+      "Adult general admission or the organiser's nearest equivalent. Checked December 7, 2026.",
+    venues: [
+      {
+        photo: {
+          circuitSlug: "silverstone-circuit",
+          slot: "photo-overview",
+          alt: "Fans on a grass bank at Silverstone watching cars on the circuit, with grandstands across the track"
+        },
+        eyebrow: "July 2–4, 2027",
+        title: "Silverstone",
+        badge: "Sprint weekend",
+        rows: [
+          { label: "Race start", value: "15:00, which is UK time" },
+          { label: "Sunday", value: "£289" },
+          { label: "Weekend, Friday–Sunday", value: "£349" }
+        ],
+        href: "/circuits/silverstone-circuit"
+      },
+      {
+        photo: {
+          circuitSlug: "red-bull-ring",
+          slot: "photo-overview",
+          alt: "The Red Bull Ring's start-finish straight and grandstands seen from the hillside, with mountains behind"
+        },
+        eyebrow: "July 9–11, 2027",
+        title: "Red Bull Ring",
+        badge: "Standard weekend",
+        rows: [
+          { label: "Race start", value: "15:00 local (14:00 in the UK)" },
+          { label: "Sunday", value: "€155" },
+          { label: "Weekend", value: "€170" }
+        ],
+        href: "/circuits/red-bull-ring"
+      },
+      {
+        photo: {
+          circuitSlug: "circuit-de-spa-francorchamps",
+          slot: "photo-overview",
+          alt: "Aerial view of Circuit de Spa-Francorchamps winding through the forests and fields of the Ardennes"
+        },
+        eyebrow: "July 23–25, 2027",
+        title: "Spa-Francorchamps",
+        badge: "Standard weekend",
+        rows: [
+          { label: "Race start", value: "15:00 local (14:00 in the UK)" },
+          { label: "Sunday", value: "€190" },
+          { label: "Weekend", value: "€215" }
+        ],
+        href: "/circuits/circuit-de-spa-francorchamps"
+      }
+    ]
+  },
   facts: [
     {
       label: "Best single day",
@@ -139,6 +195,7 @@ export const f1WhichDayToGoPresentation: GuidePresentation = {
             rows: [
               { label: "Dates", value: "July 2–4, 2027" },
               { label: "Lap", value: "5.891 km (3.7 miles)" },
+              { label: "Race start", value: "15:00, which is UK time" },
               { label: "Sunday", value: "£289" },
               { label: "Weekend, Friday–Sunday", value: "£349" }
             ],
@@ -151,6 +208,7 @@ export const f1WhichDayToGoPresentation: GuidePresentation = {
             rows: [
               { label: "Dates", value: "July 9–11, 2027" },
               { label: "Lap", value: "4.326 km (2.7 miles)" },
+              { label: "Race start", value: "15:00 local (14:00 in the UK)" },
               { label: "Sunday", value: "€155" },
               { label: "Weekend", value: "€170" }
             ],
@@ -163,10 +221,130 @@ export const f1WhichDayToGoPresentation: GuidePresentation = {
             rows: [
               { label: "Dates", value: "July 23–25, 2027" },
               { label: "Lap", value: "7.004 km (4.4 miles)" },
+              { label: "Race start", value: "15:00 local (14:00 in the UK)" },
               { label: "Sunday", value: "€190" },
               { label: "Weekend", value: "€215" }
             ],
             note: "Bronze area prices. The shop adds a €20 administration fee to the first order, except for gift cards and car parks."
+          }
+        ]
+      }
+    ],
+    "british-grand-prix-silverstone-july-24-2027-sprint-weekend": [
+      {
+        type: "days",
+        title: "Silverstone: session times and single-day prices",
+        days: [
+          {
+            id: "silverstone-friday",
+            label: "Friday, July 2",
+            summary: "Practice 1 and Sprint Qualifying",
+            sees: [
+              { label: "Practice 1", value: "12:30–13:30" },
+              { label: "Sprint Qualifying", value: "16:30–17:14" }
+            ],
+            prices: [{ label: "General admission", value: "£109" }],
+            note: "Under 11s go free on Friday."
+          },
+          {
+            id: "silverstone-saturday",
+            label: "Saturday, July 3",
+            summary: "The Sprint, then qualifying",
+            sees: [
+              { label: "The Sprint", value: "12:00–13:00" },
+              { label: "Qualifying", value: "16:00–17:00" }
+            ],
+            prices: [{ label: "General admission", value: "£189" }]
+          },
+          {
+            id: "silverstone-sunday",
+            label: "Sunday, July 4",
+            summary: "The Grand Prix",
+            sees: [{ label: "The race", value: "15:00" }],
+            prices: [{ label: "General admission", value: "£289" }],
+            note: "Times are local time at Silverstone, which is UK time."
+          }
+        ]
+      }
+    ],
+    "austrian-grand-prix-red-bull-ring-july-911-2027-standard-weekend": [
+      {
+        type: "days",
+        title: "Red Bull Ring: session times",
+        days: [
+          {
+            id: "austria-friday",
+            label: "Friday, July 9",
+            summary: "Practice 1 and 2",
+            sees: [
+              { label: "Practice 1", value: "13:30–14:30" },
+              { label: "Practice 2", value: "17:00–18:00" }
+            ],
+            prices: [{ label: "Red Bull Ring", value: "No Friday-only ticket" }]
+          },
+          {
+            id: "austria-saturday",
+            label: "Saturday, July 10",
+            summary: "Practice 3 and qualifying",
+            sees: [
+              { label: "Practice 3", value: "12:30–13:30" },
+              { label: "Qualifying", value: "16:00–17:00" }
+            ],
+            prices: [
+              { label: "Red Bull Ring", value: "No Saturday-only ticket" }
+            ]
+          },
+          {
+            id: "austria-sunday",
+            label: "Sunday, July 11",
+            summary: "The Grand Prix",
+            sees: [
+              { label: "The race", value: "15:00 local (14:00 in the UK)" }
+            ],
+            prices: [
+              { label: "Red Bull Ring, general admission", value: "€155" }
+            ],
+            note: "Times are local time in Austria, one hour ahead of the UK."
+          }
+        ]
+      }
+    ],
+    "belgian-grand-prix-spa-francorchamps-july-2325-2027-standard-weekend": [
+      {
+        type: "days",
+        title: "Spa-Francorchamps: session times and single-day prices",
+        days: [
+          {
+            id: "spa-friday",
+            label: "Friday, July 23",
+            summary: "Practice 1 and 2",
+            sees: [
+              { label: "Practice 1", value: "13:30–14:30" },
+              { label: "Practice 2", value: "17:00–18:00" }
+            ],
+            prices: [{ label: "Spa-Francorchamps, Bronze area", value: "€100" }]
+          },
+          {
+            id: "spa-saturday",
+            label: "Saturday, July 24",
+            summary: "Practice 3 and qualifying",
+            sees: [
+              { label: "Practice 3", value: "12:30–13:30" },
+              { label: "Qualifying", value: "16:00–17:00" }
+            ],
+            prices: [{ label: "Spa-Francorchamps, Bronze area", value: "€120" }]
+          },
+          {
+            id: "spa-sunday",
+            label: "Sunday, July 25",
+            summary: "The Grand Prix",
+            sees: [
+              { label: "The race", value: "15:00 local (14:00 in the UK)" }
+            ],
+            prices: [
+              { label: "Spa-Francorchamps, Bronze area", value: "€190" }
+            ],
+            note: "Times are local time in Belgium, one hour ahead of the UK."
           }
         ]
       }

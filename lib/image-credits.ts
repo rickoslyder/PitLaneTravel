@@ -22,6 +22,13 @@ import {
   CHANG_GRANDSTAND_MAIN_STAND_PHOTO,
   CHANG_GRANDSTAND_PAGE_PHOTO
 } from "@/content/chang-grandstands"
+import {
+  getGuidePresentation,
+  guidePhotoRefs,
+  guidePresentationSlugs
+} from "@/lib/guide-presentation"
+import { resolveGuidePhoto } from "@/lib/guide-photos"
+import { getGuide } from "@/lib/guides"
 import { slugify } from "@/lib/series"
 
 export type ImageCreditUse = {
@@ -146,6 +153,51 @@ function circuitPhotoSource(url: string): { sourceName?: "Pexels" | "Flickr" } {
 
 type ListedPhoto = Omit<ImageCreditPhoto, "usedOn"> & {
   usedOn: ImageCreditUse[]
+}
+
+/**
+ * The photographs a guide shows in its hero image slot or its cards. Each
+ * gains that guide as a use, and one that no other page lists, such as a
+ * hub's getting-there photograph, is listed for the guide.
+ */
+function addGuidePhotographs(
+  byFile: Map<string, ListedPhoto>,
+  order: string[]
+): void {
+  for (const slug of guidePresentationSlugs()) {
+    const guide = getGuide(slug)
+    const presentation = getGuidePresentation(slug)
+    if (!guide || !presentation) continue
+    const use: ImageCreditUse = {
+      href: `/guides/${slug}`,
+      name: guide.title
+    }
+    for (const ref of guidePhotoRefs(presentation)) {
+      const photo = resolveGuidePhoto(ref, "card")
+      if (!photo) continue
+      const key = photographFileKey(photo.sourcePageUrl)
+      const existing = byFile.get(key)
+      if (existing) {
+        if (!existing.usedOn.some(item => item.href === use.href)) {
+          existing.usedOn = [...existing.usedOn, use]
+        }
+        continue
+      }
+      order.push(key)
+      byFile.set(key, {
+        src: photo.src,
+        alt: photo.alt,
+        author: photo.author,
+        licence: photo.licence,
+        licenceUrl: photo.licenceUrl,
+        commonsUrl: photo.sourcePageUrl,
+        ...(photo.sourceName === "Wikimedia Commons"
+          ? {}
+          : { sourceName: photo.sourceName }),
+        usedOn: [use]
+      })
+    }
+  }
 }
 
 function listPhotographs(): ImageCreditPhoto[] {
@@ -289,6 +341,8 @@ function listPhotographs(): ImageCreditPhoto[] {
       usedOn: [CHANG_GRANDSTAND_USE]
     })
   }
+
+  addGuidePhotographs(byFile, order)
 
   return order.map(key => byFile.get(key)!)
 }
