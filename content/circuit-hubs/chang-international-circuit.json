@@ -37,7 +37,7 @@
     ],
     "transitOptions": [
       "By road from Bangkok",
-      "Coach from Bangkok Don Mueang and Mo Chit 2",
+      "Coach from Bangkok Mo Chit 2",
       "Train to Buriram railway station",
       "Shuttles from the airport, station and bus terminal",
       "Parking at Chang Arena and in town"
@@ -91,14 +91,14 @@
         {
           "id": "by-coach",
           "title": "By coach",
-          "intro": "For the 2026 race, air-conditioned coaches of the Transport Company ran from Bangkok Don Mueang Airport to Buriram, leaving from the Mo Chit 2 terminal, in about 6 hours. The company's information line is 1490.",
+          "intro": "For the 2026 race, class 1 air-conditioned coaches of the Transport Company ran from Bangkok to Buriram, leaving from the Mo Chit 2 terminal, in about 6 hours. The company's information line is 1490.",
           "items": null,
           "body": null
         },
         {
           "id": "by-train",
           "title": "By train",
-          "intro": "Bangkok (Hua Lamphong) trains toward Ubon Ratchathani call at Buriram railway station, and the organiser lists express, fast and air-conditioned services on the route. State Railway information: 1690 and railway.co.th.",
+          "intro": "Trains on two north-eastern routes call at Buriram railway station: Bangkok to Ubon Ratchathani, and Nakhon Ratchasima to Ubon Ratchathani. The organiser lists rapid, express and air-conditioned services. State Railway information: 1690 and railway.co.th.",
           "items": null,
           "body": null
         },
@@ -120,21 +120,21 @@
         {
           "id": "shuttle-service",
           "title": "Shuttle service",
-          "intro": "Three shuttle lines ran round trips to the circuit in 2026: Line 1 to Gate 1, Line 2 to Gate 2 and Line 3 to Gate 3. The map also marks a stop for all three lines at Gate 2.",
+          "intro": "Three shuttle lines ran in 2026, each a round trip between a gate and the PT Grand Prix of Thailand expo site: Line 1 from Gate 1, Line 2 from Gate 2 and Line 3 from Gate 3, where the drop-off is beside Side Stand A. The map also marks a stop for all three lines at Gate 2.",
           "items": null,
           "body": null
         },
         {
           "id": "city-transfer",
           "title": "City transfer lines",
-          "intro": "Three city transfer lines connected Buriram with the circuit in 2026. Line P1 ran from the airport's passenger terminal to Buriram Castle, beside the circuit, for Gate 1, Line P2 from the railway station to Buriram Castle for Gate 2, and Line P3 from the bus terminal to the circuit for Gate 3. Two loop lines also ran between central Buriram and the circuit.",
+          "intro": "Three city transfer lines connected Buriram with the circuit in 2026. Line P1 ran from Buriram International Airport and Line P2 from Buriram railway station to Buriram Castle, beside the circuit, and Line P3 ran from the bus terminal to the circuit. Two loop lines also ran in central Buriram: L1 from the King Rama I Monument via Phutharbordit Intersection to Buriram Castle, and L2 between Kaen Nakhon and Phutharbordit Intersections.",
           "items": null,
           "body": null
         },
         {
           "id": "parking",
           "title": "Parking",
-          "intro": "In 2026, parking was around Chang Arena, the stadium beside the circuit, and in city car parks with a shuttle to the circuit, including the bus terminal and the forecourt of the railway station. Motorcycle parking was in the circuit's Dynamic Area.",
+          "intro": "In 2026, parking was around Chang Arena, the stadium beside the circuit, and in city car parks across Buriram, with shuttle pick-up points marked at Gates 1 and 2 and at Buriram Castle. Motorcycle parking was in the circuit's Dynamic Area.",
           "items": null,
           "body": null
         },

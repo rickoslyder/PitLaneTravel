@@ -3,7 +3,8 @@
   "sources": [
     "https://www.detroitgp.com/plan-your-visit/parking",
     "https://www.detroitgp.com/event-info/traffic-updates",
-    "https://www.thepeoplemover.com/schedule"
+    "https://www.thepeoplemover.com/schedule",
+    "https://web.archive.org/web/20260527214935/https://www.thepeoplemover.com/schedule"
   ],
   "keyFacts": {
     "nearestAirports": [
@@ -110,11 +111,11 @@
         {
           "id": "detroit-people-mover-free",
           "title": "Detroit People Mover (free)",
-          "intro": "The People Mover is free and accessible. Get off at Financial District, Millender or Renaissance Center, all inside the venue. For the 2026 race, on May 29–31, 2026, it ran from 5:00 AM to 12:00 AM on Friday and Saturday and from 5:00 AM to 11:00 PM on Sunday, with trains arriving on average in under eight minutes. The 2027 race-weekend hours haven't been published yet. Checked December 15, 2026.",
+          "intro": "The People Mover is free and accessible. Get off at Financial District, Millender or Renaissance Center, all inside the venue. For the 2026 race, on May 29–31, 2026, it ran from 5:00 AM to 12:00 AM on Friday and Saturday and from 5:00 AM to 11:00 PM on Sunday, with trains arriving on average in under eight minutes. Those hours come from the operator's schedule page as published on May 27, 2026, before the race. The 2027 race-weekend hours haven't been published yet. Checked December 15, 2026.",
           "items": [
             {
               "label": "Regular hours",
-              "text": "Monday to Friday 6:30 AM to 12:00 AM, Saturday 10:00 AM to 12:00 AM and Sunday 10:00 AM to 10:00 PM, so the 2026 race days started at 5:00 AM instead of the usual 10:00 AM weekend start."
+              "text": "Today the trains run Monday to Friday from 6:30 AM to 12:00 AM, Saturday from 10:00 AM to 12:00 AM and Sunday from 10:00 AM to 10:00 PM, so each 2026 race day started earlier than a normal service day."
             },
             {
               "label": "Millender Center",

@@ -6,7 +6,8 @@
     "https://www.metro.sp.gov.br/sua-viagem/linhas-estacoes/linha-1-azul/estacao-portuguesa-tiete/",
     "https://www.metro.sp.gov.br/sua-viagem/terminais-rodoviarios/",
     "https://www.gru.com.br/en/passenger/to-from-gru-airport/bus/",
-    "https://www.gru.com.br/en/passenger/to-from-gru-airport/train/"
+    "https://www.gru.com.br/en/passenger/to-from-gru-airport/train/",
+    "https://www.gru.com.br/en/passenger/to-from-gru-airport/taxi/"
   ],
   "keyFacts": {
     "nearestAirports": [
@@ -79,7 +80,7 @@
         {
           "id": "metro-line-1-blue",
           "title": "Metrô Line 1-Blue",
-          "intro": "Portuguesa-Tietê station is on Line 1-Blue, which runs from Jabaquara to Tucuruvi through Luz and the Tietê coach terminal. The station, at Av. Cruzeiro do Sul 1777, is open 4:40 AM to midnight every day and has an elevator. It connects with the city bus terminal, the Tietê coach terminal and a car park.",
+          "intro": "Portuguesa-Tietê station is on Line 1-Blue, which runs from Jabaquara to Tucuruvi via Luz and Portuguesa-Tietê, the station for the Tietê coach terminal. The station, at Av. Cruzeiro do Sul 1777, is open 4:40 AM to midnight every day and has an elevator. It connects with the city bus terminal, the Tietê coach terminal and a car park.",
           "items": null,
           "body": null
         },
@@ -90,7 +91,7 @@
           "items": [
             {
               "label": "Airport buses",
-              "text": "Board at the airport bus terminal on the east arrivals level of Terminal 2, open 6:00 AM to 10:00 PM."
+              "text": "Board at the airport bus terminal on the east arrivals level of Terminal 2. The airport's ticket counter there is open 6:00 AM to 10:00 PM."
             },
             {
               "label": "Train",
