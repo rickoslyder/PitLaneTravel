@@ -4,6 +4,8 @@ import {
   test,
   expect,
   E2E_CIRCUIT_NAME,
+  E2E_FAN_TIPS_LAS_VEGAS_NAME,
+  E2E_FAN_TIPS_LAS_VEGAS_SLUG,
   E2E_IMAGELESS_CIRCUIT_NAME,
   E2E_IMAGELESS_RACE_NAME,
   E2E_IMAGELESS_RACE_SLUG,
@@ -530,7 +532,7 @@ test.describe("production smoke", () => {
     expect(await jsonLdTypes()).toContain("Article")
   })
 
-  test("hides empty schedule, itinerary and reviews tabs and falls back from a hidden tab link", async ({
+  test("shows a session-times note on Schedule, hides empty itinerary and reviews, and falls back from a hidden tab link", async ({
     page
   }) => {
     const response = await page.goto(`/races/${E2E_RACE_SLUG}?tab=schedule`)
@@ -542,21 +544,53 @@ test.describe("production smoke", () => {
     await expect(page.getByRole("tab", { name: "Information" })).toBeVisible()
     await expect(page.getByRole("tab", { name: "Tickets" })).toBeVisible()
     await expect(page.getByRole("tab", { name: "Travel" })).toBeVisible()
-    await expect(page.getByRole("tab", { name: "Schedule" })).toHaveCount(0)
+    await expect(page.getByRole("tab", { name: "Schedule" })).toBeVisible()
     await expect(page.getByRole("tab", { name: "Reviews" })).toHaveCount(0)
     await expect(page.getByRole("tab", { name: "Itinerary" })).toHaveCount(0)
 
+    // The Schedule tab stays selected and explains the times are not published.
+    await expect(page).toHaveURL(/[?&]tab=schedule(?:&|$)/)
+    await expect(
+      page.getByText(/Session times not announced yet/)
+    ).toBeVisible()
+    await expect(
+      page.getByText("Thursday session — check organizer")
+    ).toHaveCount(0)
+    await expect(page.getByText(/Based on 0 reviews/)).toHaveCount(0)
+    await expect(page.getByText("Karting Experience")).toHaveCount(0)
+
+    // A still-hidden tab link still falls back to the first visible tab.
+    const fallback = await page.goto(`/races/${E2E_RACE_SLUG}?tab=reviews`)
+    expect(fallback?.ok()).toBeTruthy()
     await expect(page).toHaveURL(/[?&]tab=info(?:&|$)/)
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1)
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
       `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
     )
+  })
+
+  test("lists published session rows on a race that has them", async ({
+    page
+  }) => {
+    const response = await page.goto(
+      `/races/${E2E_FAN_TIPS_LAS_VEGAS_SLUG}?tab=schedule`
+    )
+    expect(response?.ok()).toBeTruthy()
     await expect(
-      page.getByText("Thursday session — check organizer")
-    ).toHaveCount(0)
-    await expect(page.getByText(/Based on 0 reviews/)).toHaveCount(0)
-    await expect(page.getByText("Karting Experience")).toHaveCount(0)
+      page.getByRole("heading", {
+        name: E2E_FAN_TIPS_LAS_VEGAS_NAME,
+        exact: true
+      })
+    ).toBeVisible()
+
+    const table = page.getByRole("table")
+    await expect(table).toBeVisible()
+    await expect(table.getByText("Practice 1", { exact: true })).toBeVisible()
+    await expect(table.getByText("Practice 2", { exact: true })).toBeVisible()
+    await expect(table.getByText("Practice 3", { exact: true })).toBeVisible()
+    await expect(table.getByText("Qualifying", { exact: true })).toBeVisible()
+    await expect(table.getByText("Race", { exact: true })).toBeVisible()
   })
 
   test("imageless race cards render the designed fallback, not placeholder.jpg", async ({
