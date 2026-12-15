@@ -198,7 +198,7 @@ export const OFFICIAL_CIRCUIT_AIRPORTS: Record<string, CuratedAirport[]> = {
       airportCode: "ZAZ",
       latitude: 41.666111,
       longitude: -1.041667,
-      distanceKm: 125,
+      distanceKm: 120,
       transferTime: null,
       transferMode: null,
       sourceUrl: ARAGON_SOURCE

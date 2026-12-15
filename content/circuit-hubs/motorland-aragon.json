@@ -10,7 +10,7 @@
       {
         "name": "Zaragoza Airport",
         "code": "ZAZ",
-        "distance": "about 125 km, 1 hour 30 minutes by road",
+        "distance": "about 120 km, 1 hour 30 minutes by road",
         "note": "Hire a car, or take the Hife bus from Zaragoza to Alcañiz and then the free shuttle.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -26,7 +26,7 @@
       {
         "name": "Valencia Airport",
         "code": "VLC",
-        "distance": "about 235 km",
+        "distance": "about 240 km",
         "note": "By hire car. The circuit says it's under 4 hours away.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
