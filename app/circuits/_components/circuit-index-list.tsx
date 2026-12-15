@@ -81,6 +81,11 @@ function CircuitCard({
                 src={trackMap.src}
                 alt={`${circuit.name} track map`}
               />
+              {card?.flag ? (
+                <span className="ci-track-flag" aria-hidden="true">
+                  {card.flag}
+                </span>
+              ) : null}
             </div>
           ) : (
             <div className="ci-photo-empty" aria-hidden="true">

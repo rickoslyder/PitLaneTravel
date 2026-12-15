@@ -1315,6 +1315,23 @@ a.ch-card,
   object-fit: contain;
   transform: none;
 }
+/* The country flag, as a small round badge in the top corner. */
+.ci-track-flag {
+  position: absolute;
+  top: 0.625rem;
+  right: 0.625rem;
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  background: hsl(var(--card));
+  font-size: 1rem;
+  line-height: 1;
+  box-shadow: 0 1px 2px rgb(28 25 22 / 0.08);
+}
 .ci-credit[data-kind="track"] {
   padding: 0 0.625rem 0.3125rem;
 }
