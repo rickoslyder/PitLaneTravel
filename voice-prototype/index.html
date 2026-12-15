@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+  <title>Race weekend radio</title
+  ><link rel="icon" href="data:," />
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #101619;
+      color: #f2f4ef;
+      font: 17px/1.5 system-ui;
+    }
+    main {
+      width: min(94%, 1000px);
+      margin: 5vh auto;
+    }
+    header,
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header,
+    h2,
+    footer {
+      font: 600 13px monospace;
+      letter-spacing: 0.07em;
+      color: #bdd0ce;
+    }
+    header b {
+      border-left: 16px solid #dbfa65;
+      padding-left: 10px;
+    }
+    h1 {
+      font-size: clamp(36px, 6vw, 76px);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      margin: 48px 0 20px;
+    }
+    p {
+      color: #bbcac9;
+      max-width: 62ch;
+    }
+    button {
+      font: 700 18px system-ui;
+      border: 0;
+      border-radius: 36px;
+      padding: 18px 28px;
+      background: #dbfa65;
+      color: #11211c;
+      cursor: pointer;
+      margin: 12px 16px 24px 0;
+    }
+    button[aria-pressed="true"] {
+      background: #ff9679;
+    }
+    button:disabled {
+      opacity: 0.65;
+    }
+    section {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 16px;
+      margin: 18px 0;
+    }
+    article {
+      background: #1a2327;
+      border: 1px solid #344144;
+      border-radius: 16px;
+      padding: 22px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      min-height: 230px;
+    }
+    h2 {
+      border-bottom: 1px solid #344144;
+      padding-bottom: 16px;
+      margin: 0 0 18px;
+    }
+    article div {
+      margin: 12px 0;
+    }
+    #calls {
+      font: 14px/1.6 monospace;
+      color: #dbfa65;
+    }
+    footer {
+      margin-top: 28px;
+    }
+    output {
+      font-size: 15px;
+    }
+    @media (max-width: 650px) {
+      section {
+        grid-template-columns: 1fr;
+      }
+      article {
+        min-height: 150px;
+      }
+      main {
+        width: 90%;
+      }
+    }
+  </style>
+  <main>
+    <header><b>PIT LANE TRAVEL</b><span id="mode">CONNECTING</span></header>
+    <h1>Race weekend radio</h1>
+    <p id="hint"></p>
+    <button disabled aria-pressed="false">Start microphone</button
+    ><output aria-live="polite">Ready</output>
+    <section>
+      <article>
+        <h2>01 / TRANSCRIPT</h2>
+        <div id="talk" aria-live="polite"></div>
+      </article>
+      <article>
+        <h2>02 / LOOKUP LOG</h2>
+        <div id="calls"></div>
+      </article>
+    </section>
+    <footer>
+      <span>Local prototype · December 2026 data</span
+      ><span>Built with Fish Audio</span>
+    </footer>
+  </main>
+  <script type="module" src="/page.js"></script>
+</html>

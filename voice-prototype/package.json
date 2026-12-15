@@ -1,0 +1,33 @@
+{
+  "name": "race-trip-voice",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "mock": "node server.ts",
+    "live": "node server.ts --live",
+    "test": "node --test tests.ts",
+    "test:text": "node questions.ts",
+    "smoke:live": "node questions.ts --smoke",
+    "lint": "biome lint *.ts",
+    "typecheck": "tsc --noEmit",
+    "browser": "node browser-test.ts"
+  },
+  "dependencies": {
+    "ws": "^8.21.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2",
+    "@types/node": "^24",
+    "@types/ws": "^8",
+    "lint-staged": "^16",
+    "playwright": "^1.60",
+    "prettier": "^3",
+    "typescript": "~5.9.3"
+  },
+  "lint-staged": {
+    "*.ts": "biome lint"
+  }
+}

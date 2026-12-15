@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd voice-prototype
+sh ../.husky/pre-commit
+npm run lint
+npm run typecheck

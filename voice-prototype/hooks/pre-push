@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+zero=0000000000000000000000000000000000000000
+while read -r local_ref local_sha remote_ref remote_sha; do
+  [ "$local_sha" != "$zero" ] || continue
+  if [ "$remote_sha" = "$zero" ]; then
+    commits=$(git rev-list "$local_sha" --not --remotes="$1")
+  else
+    commits=$(git rev-list "$remote_sha..$local_sha")
+  fi
+  for commit in $commits; do
+    details=$(git show -s --format='%an <%ae>%n%cn <%ce>%n%B' "$commit")
+    if printf '%s\n' "$details" | grep -Eiq 'T3 Code|t3code@|Co-authored-by[[:space:]]*:'; then
+      echo "Rejected commit $commit due to attribution policy" >&2
+      exit 1
+    fi
+  done
+done
