@@ -95,7 +95,7 @@ describe("SignupForm constants and client validation", () => {
 })
 
 describe("SignupForm rendering and accessibility", () => {
-  it("renders labelled email, preselected topic chips, all 5 series, weekly/instant frequencies, unticked consent and honeypot", () => {
+  it("renders labelled email, preselected topic chips, all 6 series, weekly/instant frequencies, unticked consent and honeypot", () => {
     const html = renderToStaticMarkup(
       createElement(SignupForm, {
         heading: "Get Circuit de Spa-Francorchamps updates",
@@ -122,7 +122,8 @@ describe("SignupForm rendering and accessibility", () => {
       "MotoGP",
       "Formula E",
       "IndyCar",
-      "WEC"
+      "WEC",
+      "NASCAR"
     ]) {
       expect(html).toContain(seriesLabel)
     }

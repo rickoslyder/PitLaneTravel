@@ -16,7 +16,8 @@ export const SERIES_CHIP_LABELS: Record<SeriesSlug, string> = {
   motogp: "MotoGP",
   "formula-e": "Formula E",
   indycar: "IndyCar",
-  wec: "WEC"
+  wec: "WEC",
+  nascar: "NASCAR"
 }
 
 export interface CircuitTopicEntry {
@@ -845,7 +846,7 @@ export function describeTopicSelection(
   let base: string
   if (seriesNames.length === 0 && circuitNames.length === 0) {
     base =
-      "No specific series or circuit picked: you'll get updates across all five series."
+      "No specific series or circuit picked: you'll get updates across all six series."
   } else if (seriesNames.length > 0 && circuitNames.length > 0) {
     base = `You'll get updates for any ${joinList(seriesNames)} race, plus anything at ${joinList(circuitNames)}.`
   } else if (seriesNames.length > 0) {

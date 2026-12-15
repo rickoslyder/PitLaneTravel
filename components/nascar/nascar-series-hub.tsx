@@ -1,22 +1,21 @@
-import Link from "next/link"
-import { ExternalLink } from "lucide-react"
 import { CheckedStamp } from "@/components/race-trip/checked-stamp"
-import { CircuitTypeChip } from "@/components/race-trip/circuit-type-chip"
+import { NascarNextRace } from "@/components/nascar/nascar-next-race"
+import { NascarVenueList } from "@/components/nascar/nascar-venue-list"
 import { FactCards, type FactCard } from "@/components/race-trip/fact-cards"
 import { MarqueeTripCards } from "@/components/race-trip/marquee-trip-cards"
 import { SeasonTimeline } from "@/components/race-trip/season-timeline"
 import { TripSection } from "@/components/race-trip/trip-section"
 import { VenueMap } from "@/components/race-trip/venue-map"
-import { NASCAR_EXISTING_CIRCUIT_PAGES } from "@/data/nascar/venues"
+import { nascarVenuePhoto } from "@/data/nascar/venue-photos"
 import { formatIsoCalendarDay } from "@/lib/race-datetime"
 import {
   marqueeTrips,
+  nextNascarWeekend,
   NASCAR_SCHEDULE_CHECKED_ON,
   NASCAR_SCHEDULE_SOURCE_URL,
   NASCAR_TRACKS_SOURCE_URL,
   seasonTimeline,
-  venuePins,
-  venueSummary
+  venuePins
 } from "@/lib/nascar/model"
 import {
   NASCAR_POINTS_ROUNDS,
@@ -26,7 +25,8 @@ import {
 } from "@/lib/nascar/weekends"
 import type { NascarWeekend } from "@/lib/nascar/types"
 
-const HUB_IDS = {
+export const NASCAR_HUB_IDS = {
+  next: "nascar-hub-next",
   glance: "nascar-hub-at-a-glance",
   trips: "nascar-hub-marquee-trips",
   season: "nascar-hub-season",
@@ -38,6 +38,10 @@ const HUB_IDS = {
  * feed. A race links to its page only when that page exists, so the hub never
  * points at a 404. `racePaths` maps a weekend slug to the path of its race page.
  */
+function todayIso() {
+  return new Date().toISOString().slice(0, 10)
+}
+
 export function NascarSeriesHub({
   racePaths
 }: {
@@ -59,6 +63,7 @@ export function NascarSeriesHub({
     venues.filter(list => list[0].venue.circuitType === type).length
   const first = points[0]
   const last = points[points.length - 1]
+  const next = nextNascarWeekend(weekends, todayIso())
   const tripleHeaders = weekends.filter(w => w.support.length === 2).length
 
   const glance: FactCard[] = [
@@ -88,10 +93,25 @@ export function NascarSeriesHub({
     }
   ]
 
+  const trips = marqueeTrips(hrefFor).map(trip => ({
+    ...trip,
+    photo: trip.venueSlug ? nascarVenuePhoto(trip.venueSlug) : null
+  }))
+
   return (
-    <div data-nascar-hub="" className="space-y-12">
+    <div data-nascar-hub="" className="space-y-14">
+      {next ? (
+        <section
+          id={NASCAR_HUB_IDS.next}
+          aria-label="The next race"
+          className="scroll-mt-24"
+        >
+          <NascarNextRace weekend={next} href={hrefFor(next)} />
+        </section>
+      ) : null}
+
       <TripSection
-        id={HUB_IDS.glance}
+        id={NASCAR_HUB_IDS.glance}
         title="The 2027 season at a glance"
         description="Every Cup race day comes from NASCAR's own schedule. Race pages open as each weekend's tickets, camping and start times are published."
         checkedOn={NASCAR_SCHEDULE_CHECKED_ON}
@@ -102,18 +122,18 @@ export function NascarSeriesHub({
       </TripSection>
 
       <TripSection
-        id={HUB_IDS.trips}
+        id={NASCAR_HUB_IDS.trips}
         title="Marquee trips"
         description="The weekends worth building a holiday around."
         checkedOn={NASCAR_SCHEDULE_CHECKED_ON}
         sourceUrl={NASCAR_SCHEDULE_SOURCE_URL}
         sourceLabel="NASCAR 2027 schedule"
       >
-        <MarqueeTripCards trips={marqueeTrips(hrefFor)} />
+        <MarqueeTripCards trips={trips} />
       </TripSection>
 
       <TripSection
-        id={HUB_IDS.season}
+        id={NASCAR_HUB_IDS.season}
         title="The season by month"
         description="Each race on its Sunday, with its venue and whether it is an oval, a road course or a street circuit."
         checkedOn={NASCAR_SCHEDULE_CHECKED_ON}
@@ -124,9 +144,9 @@ export function NascarSeriesHub({
       </TripSection>
 
       <TripSection
-        id={HUB_IDS.venues}
+        id={NASCAR_HUB_IDS.venues}
         title="Where the races are"
-        description="One pin for each of the venues. Select a pin to jump to its card."
+        description="One pin for each of the venues. Select a pin to jump to its entry in the list below."
         checkedOn={NASCAR_SCHEDULE_CHECKED_ON}
         sourceUrl={NASCAR_TRACKS_SOURCE_URL}
         sourceLabel="NASCAR track list"
@@ -135,102 +155,7 @@ export function NascarSeriesHub({
           pins={venuePins(weekends)}
           caption="Map of the United States with the 2027 NASCAR Cup Series venues"
         />
-        <ul className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {venues.map(list => {
-            const summary = venueSummary(list)
-            const { venue } = list[0]
-            const hub = NASCAR_EXISTING_CIRCUIT_PAGES.includes(venue.slug)
-              ? `/circuits/${venue.slug}`
-              : null
-            return (
-              <li
-                key={venue.trackId}
-                id={`venue-${venue.slug}`}
-                className="bg-card flex min-w-0 scroll-mt-24 flex-col gap-3 rounded-lg border p-5"
-              >
-                <div className="flex flex-wrap items-start justify-between gap-2">
-                  <h3 className="min-w-0 break-words font-semibold">
-                    {summary.name}
-                  </h3>
-                  <CircuitTypeChip type={venue.circuitType} />
-                </div>
-                <p className="text-muted-foreground text-sm">{summary.place}</p>
-                <dl className="space-y-1.5 text-sm">
-                  {summary.lengthText ? (
-                    <div className="flex gap-2">
-                      <dt className="text-muted-foreground w-20 shrink-0">
-                        Length
-                      </dt>
-                      <dd>{summary.lengthText}</dd>
-                    </div>
-                  ) : null}
-                  {summary.surface ? (
-                    <div className="flex gap-2">
-                      <dt className="text-muted-foreground w-20 shrink-0">
-                        Surface
-                      </dt>
-                      <dd>{summary.surface}</dd>
-                    </div>
-                  ) : null}
-                  {summary.banking ? (
-                    <div className="flex gap-2">
-                      <dt className="text-muted-foreground w-20 shrink-0">
-                        Banking
-                      </dt>
-                      <dd className="min-w-0 break-words">{summary.banking}</dd>
-                    </div>
-                  ) : null}
-                  <div className="flex gap-2">
-                    <dt className="text-muted-foreground w-20 shrink-0">
-                      {list.length === 1 ? "Race day" : "Race days"}
-                    </dt>
-                    <dd className="min-w-0">
-                      {list.map(weekend => {
-                        const href = hrefFor(weekend)
-                        const label = `${weekend.displayName}, ${formatIsoCalendarDay(weekend.cup.date)}`
-                        return (
-                          <span key={weekend.slug} className="block">
-                            {href ? (
-                              <Link
-                                href={href}
-                                className="font-medium underline underline-offset-4"
-                              >
-                                {label}
-                              </Link>
-                            ) : (
-                              label
-                            )}
-                          </span>
-                        )
-                      })}
-                    </dd>
-                  </div>
-                </dl>
-                <div className="mt-auto flex flex-wrap gap-x-4 gap-y-1 text-sm">
-                  {hub ? (
-                    <Link
-                      href={hub}
-                      className="inline-flex min-h-11 items-center font-medium underline underline-offset-4"
-                    >
-                      Circuit guide
-                    </Link>
-                  ) : null}
-                  {summary.siteUrl ? (
-                    <a
-                      href={summary.siteUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex min-h-11 items-center gap-1 font-medium underline underline-offset-4"
-                    >
-                      Venue website
-                      <ExternalLink aria-hidden="true" className="size-3.5" />
-                    </a>
-                  ) : null}
-                </div>
-              </li>
-            )
-          })}
-        </ul>
+        <NascarVenueList venues={venues} hrefFor={hrefFor} />
         <CheckedStamp
           checkedOn={NASCAR_SCHEDULE_CHECKED_ON}
           sourceUrl={NASCAR_TRACKS_SOURCE_URL}

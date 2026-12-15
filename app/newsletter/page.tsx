@@ -199,8 +199,8 @@ export default async function NewsletterPage() {
   const facts = [
     {
       icon: Flag,
-      label: "Five series",
-      detail: "Formula 1, MotoGP, IndyCar, WEC and Formula E"
+      label: "Six series",
+      detail: "Formula 1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E"
     },
     {
       icon: Compass,
@@ -279,7 +279,7 @@ export default async function NewsletterPage() {
           </h2>
           <p className="text-muted-foreground text-body">
             Select any combination of series, circuits and change types. Leave
-            series and circuits unselected if you want updates across all five
+            series and circuits unselected if you want updates across all six
             championships.
           </p>
         </div>

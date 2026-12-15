@@ -4,6 +4,7 @@
  * read the page's facts without rendering it.
  */
 
+import { nascarVenuePhoto } from "@/data/nascar/venue-photos"
 import type { MarqueeTrip } from "@/components/race-trip/marquee-trip-cards"
 import type { FactCard } from "@/components/race-trip/fact-cards"
 import type { TimelineMonth } from "@/components/race-trip/season-timeline"
@@ -22,6 +23,7 @@ import {
   nascarWeekends,
   weekdayOf
 } from "@/lib/nascar/weekends"
+import { NASCAR_STATE_NAMES as STATE_NAMES } from "@/lib/nascar/circuits"
 import { parseClockTime, ukStartTime } from "@/lib/race-trip-time"
 import type {
   NascarFeedEvent,
@@ -35,29 +37,6 @@ import type {
 export const NASCAR_SCHEDULE_CHECKED_ON = NASCAR_FEED_SOURCES.schedule.checkedOn
 export const NASCAR_SCHEDULE_SOURCE_URL = NASCAR_FEED_SOURCES.schedule.url
 export const NASCAR_TRACKS_SOURCE_URL = NASCAR_FEED_SOURCES.tracks.url
-
-const STATE_NAMES: Record<string, string> = {
-  AL: "Alabama",
-  AZ: "Arizona",
-  CA: "California",
-  DE: "Delaware",
-  FL: "Florida",
-  GA: "Georgia",
-  IA: "Iowa",
-  IL: "Illinois",
-  IN: "Indiana",
-  KS: "Kansas",
-  MI: "Michigan",
-  NC: "North Carolina",
-  NH: "New Hampshire",
-  NV: "Nevada",
-  NY: "New York",
-  PA: "Pennsylvania",
-  SC: "South Carolina",
-  TN: "Tennessee",
-  TX: "Texas",
-  VA: "Virginia"
-}
 
 const ZONE_LABELS: Record<string, string> = {
   "America/New_York": "Eastern Time",
@@ -276,7 +255,7 @@ export function nascarHeroModel(weekend: NascarWeekend): RaceVenueHero {
     dateText: formatDayRange(weekend.start, weekend.end),
     placeText: venuePlace(weekend),
     circuitType: weekend.venue.circuitType,
-    photo: null,
+    photo: nascarVenuePhoto(weekend.venue.slug),
     mobilePhoto: null
   }
 }
@@ -413,6 +392,7 @@ export function marqueeTrips(
       title: "Daytona 500 weekend",
       dates: formatDayRange(daytona.start, daytona.end),
       place: venuePlace(daytona),
+      venueSlug: daytona.venue.slug,
       tags: ["Season opener", "Four days"],
       body: `The season opens on ${weekdayOf(daytona.cup.date)}, ${formatIsoCalendarDay(daytona.cup.date)}. The schedule lists ${distanceText(daytona.cup)}. The Duels run on ${weekdayOf(daytona.duels[0]?.date ?? daytona.start)}, the Truck race on ${weekdayOf(daytona.support[0].date)} and the O'Reilly race on ${weekdayOf(daytona.support[1]?.date ?? daytona.support[0].date)}.`,
       href: hrefFor(daytona)
@@ -429,6 +409,7 @@ export function marqueeTrips(
       title: "Coca-Cola 600",
       dates: formatDayRange(coke.start, coke.end),
       place: venuePlace(coke),
+      venueSlug: coke.venue.slug,
       tags: ["Longest race", "Same day as the Indy 500"],
       body: `${distanceText(coke.cup)}, the longest distance on the 2027 Cup schedule. The Indianapolis 500 is on the same Sunday, ${formatIsoCalendarDay(coke.cup.date)}, so a trip covers one of the two in person.`,
       href: hrefFor(coke)
@@ -443,6 +424,7 @@ export function marqueeTrips(
       title: "Nashville triple-header",
       dates: formatDayRange(nashville.start, nashville.end),
       place: venuePlace(nashville),
+      venueSlug: nashville.venue.slug,
       tags: ["Triple-header", "Tickets on sale", "Camping"],
       body: `Truck, O'Reilly and Cup on three days, with camping and tailgate parking at the track. Tickets are on sale (checked ${formatIsoCalendarDay(nashvilleGuide.ticketSource.checkedOn)}).${uk ? ` The Cup race starts at ${uk.published}, which is ${uk.uk} in the UK.` : ""}`,
       href: hrefFor(nashville)
@@ -477,6 +459,7 @@ export function marqueeTrips(
       title: "IndyCar and NASCAR, one venue",
       dates: `${formatDayRange(phoenixIndy.weekendStart, phoenixIndy.weekendEnd)} and ${formatDayRange(kansasIndy.weekendStart, kansasIndy.weekendEnd)}`,
       place: "Phoenix and Kansas City",
+      venueSlug: phoenix.venue.slug,
       tags: ["Two series"],
       body: `Phoenix: IndyCar's weekend is ${formatDayRange(phoenixIndy.weekendStart, phoenixIndy.weekendEnd)} and the Cup race is on ${formatIsoCalendarDay(phoenix.cup.date)}. Kansas: IndyCar's weekend is ${formatDayRange(kansasIndy.weekendStart, kansasIndy.weekendEnd)} and the Cup race is on ${formatIsoCalendarDay(kansas.cup.date)}.`,
       href: hrefFor(phoenix)
@@ -489,6 +472,7 @@ export function marqueeTrips(
       title: "The street race",
       dates: formatDayRange(street.start, street.end),
       place: venuePlace(street),
+      venueSlug: street.venue.slug,
       tags: ["Only street circuit"],
       body: `The only street circuit on the 2027 Cup schedule. ${street.displayName}: ${distanceText(street.cup)}.`,
       href: hrefFor(street)
@@ -503,6 +487,7 @@ export function marqueeTrips(
       title: "Championship Race",
       dates: formatDayRange(finale.start, finale.end),
       place: venuePlace(finale),
+      venueSlug: finale.venue.slug,
       tags: ["Season finale"],
       body: `The season ends on ${weekdayOf(finale.cup.date)}, ${formatIsoCalendarDay(finale.cup.date)}: ${distanceText(finale.cup)}. The Truck and O'Reilly championship races run on the two days before.`,
       href: hrefFor(finale)
@@ -526,4 +511,19 @@ export function venueSummary(weekends: readonly NascarWeekend[]) {
     dates: weekends.map(w => formatIsoCalendarDay(w.cup.date)),
     siteUrl: track.siteUrl
   }
+}
+
+/**
+ * The first weekend whose Cup race day is `today` or later, or null once the
+ * season is over. `today` is `yyyy-MM-dd`.
+ */
+export function nextNascarWeekend(
+  weekends: readonly NascarWeekend[],
+  today: string
+): NascarWeekend | null {
+  return (
+    [...weekends]
+      .sort((a, b) => a.cup.date.localeCompare(b.cup.date))
+      .find(weekend => weekend.cup.date >= today) ?? null
+  )
 }

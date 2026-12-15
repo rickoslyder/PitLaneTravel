@@ -98,7 +98,7 @@ export const SERIES: SeriesDefinition[] = [
     dataProvider: "manual",
     sortOrder: 5,
     description:
-      "America's stock car series: Sunday races on speedways, road courses and a street circuit, run as a three-day weekend with the Truck and O'Reilly series."
+      "America's stock car series: Sunday races on speedways, road courses and a street circuit, run as a race weekend alongside the Truck and O'Reilly series."
   }
 ]
 
