@@ -49,6 +49,7 @@ export interface RaceTicketStatusEntry {
 
 const CHECKED_ON = "2026-11-28"
 const CHECKED_ON_INDY_2027 = "2026-12-07"
+const CHECKED_ON_STORES = "2026-12-15"
 
 const SPA_WEC_2027_PRICES: RaceTicketPrices = {
   headline:
@@ -154,6 +155,169 @@ const FRANCE_MOTOGP_2027_PRICES: RaceTicketPrices = {
   note: "Prices are in euros, before handling and delivery fees. The organiser's resale platform lists grandstand tickets that fans put up for sale."
 }
 
+const IMOLA_WEC_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "Weekend general admission is €55 until December 31, 2026, then €60 from January 1, 2027 and €65 from April 5, 2027",
+  lines: [
+    {
+      label: "Weekend general admission, three days, early-bird phase 1",
+      price: "€55"
+    },
+    {
+      label: "Weekend general admission, three days, early-bird phase 2",
+      price: "€60"
+    },
+    {
+      label: "Weekend general admission, three days, event week",
+      price: "€65"
+    },
+    { label: "Friday general admission", price: "From €22" },
+    { label: "Saturday general admission", price: "From €33" },
+    { label: "Sunday general admission (race day)", price: "From €45" },
+    {
+      label: "Weekend general admission with paddock",
+      price: "From €125"
+    },
+    {
+      label: "Weekend general admission with paddock and pit walk",
+      price: "From €140"
+    },
+    {
+      label: "Weekend general admission, ages 13 to 24 and over 65",
+      price: "From €35"
+    },
+    {
+      label: "General admission, children aged 12 and under",
+      price: "Free"
+    }
+  ],
+  note: "Prices are in euros including VAT, from the circuit's 2027 price list. Early-bird phase 1 runs to December 31, 2026 and phase 2 from January 1, 2027 to the week of the event. Tickets are not personalized, seating in the open grandstands is unreserved, and paddock and pit walk access is sold as an add-on. Children pay for paddock and pit walk access."
+}
+
+const LE_MANS_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "Entry tickets are €126 for the full week, €112 for the Saturday and Sunday of the race, or from €47 for a practice day",
+  lines: [
+    { label: "Full week entry, June 6–13, 2027", price: "€126" },
+    {
+      label: "Race entry, Saturday June 12 and Sunday June 13, 2027",
+      price: "€112"
+    },
+    {
+      label: "Practice entry, Wednesday June 9 and Thursday June 10, 2027",
+      price: "€71"
+    },
+    { label: "Practice entry, Thursday June 10, 2027", price: "€57" },
+    { label: "Practice entry, Wednesday June 9, 2027", price: "€47" },
+    { label: "Race day entry, Sunday June 13, 2027", price: "€77" },
+    { label: "Test Day entry, Sunday June 6, 2027", price: "€33" },
+    { label: "Grandstands package, June 6–13, 2027", price: "€205" },
+    {
+      label: "Prairie camping area, one pitch for a tent, June 7–13, 2027",
+      price: "€88"
+    }
+  ],
+  note: "Green tickets, for spectators who travel to the circuit by a more sustainable means, cost the same as the entry tickets. Camping and car-park tickets are sold separately, and the organiser runs an official resale platform. The ticket page gives no date for the start of 2027 sales."
+}
+
+const FUJI_WEC_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "The Super Early Bird three-day pass is JPY 9,600 until April 30, 2027, against a regular advance price of JPY 12,000",
+  lines: [
+    {
+      label: "Three-day unreserved general admission, Super Early Bird pass",
+      price: "JPY 9,600"
+    },
+    {
+      label:
+        "Three-day general admission, regular advance price (dates to be announced)",
+      price: "JPY 12,000"
+    }
+  ],
+  note: "Prices are in Japanese yen as the circuit lists them. The Super Early Bird pass went on sale on November 17, 2026 and is sold until April 30, 2027, only through the circuit's Fuji Ticket (CLOUD PASS) site. It is valid on Friday, Saturday and Sunday. Reserved seats, including the TOYOTA RACING support seats, under-25 tickets and children's tickets go on sale later; a Super Early Bird holder can move up to a reserved seat by paying the difference."
+}
+
+const SPAIN_MOTOGP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "General admission is €80.58 for the three days and grandstand seats start at €134.29 (R9)",
+  lines: [
+    { label: "General admission, Friday to Sunday", price: "€80.58" },
+    {
+      label: "General admission, ages 65 and over or 14 to 25",
+      price: "€59.09"
+    },
+    { label: "Grandstand R9, Friday to Sunday", price: "€134.29" },
+    {
+      label: "Grandstands W7, W6, C2, C3, C4 and C5, Friday to Sunday",
+      price: "€188.01"
+    },
+    { label: "Grandstand De Meta, Friday to Sunday", price: "€198.75" },
+    {
+      label: "Grandstands A10, X1 and C1, Friday to Sunday",
+      price: "€214.86"
+    },
+    { label: "Motorcycle parking, Friday to Sunday", price: "€32.23" }
+  ],
+  note: "Prices are in euros, before the store's booking and delivery fees. Children aged 4 to 13 pay about half on the grandstands (R9 €64.46; C2 to C5 and De Meta €102.06; A10 and X1 €107.43; C1 €161.15) and €48.35 in general admission; children 3 and under go free. The store prints a dollar sign in front of these euro amounts."
+}
+
+const ITALY_MOTOGP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "General admission is €188.01 for the three days and three-day grandstand seats start at €279.32 (Materassi Laterale)",
+  lines: [
+    { label: "General admission, Friday to Sunday", price: "€188.01" },
+    { label: "General admission, Friday only", price: "€32.23" },
+    { label: "General admission, Saturday only", price: "€64.46" },
+    { label: "General admission, Sunday only", price: "€107.43" },
+    {
+      label: "Grandstand Materassi Laterale, Friday to Sunday",
+      price: "€279.32"
+    },
+    {
+      label: "Grandstands Materassi and Poggio Secco, Friday to Sunday",
+      price: "€300.81"
+    },
+    { label: "Grandstand 58 (Arrabbiata), Friday to Sunday", price: "€343.78" },
+    {
+      label: "Grandstand Centrale Bronze, Friday to Sunday",
+      price: "€418.98"
+    },
+    {
+      label:
+        "Grandstands Centrale Silver (pit lane and Biondetti), Friday to Sunday",
+      price: "€488.81"
+    },
+    {
+      label: "Grandstand Centrale Poltronissima pit lane, Friday to Sunday",
+      price: "€569.38"
+    },
+    { label: "Camper access, Friday to Sunday", price: "€118.18" }
+  ],
+  note: "Prices are in euros, before the store's booking and delivery fees, at the store's early-booking prices that run until January 10, 2027; the regular prices are a little higher (general admission €198.75 for three days). Juniors aged 15 and under pay about half on the grandstands and €3.23 for general admission on Saturday and Sunday. The store prints a dollar sign in front of these euro amounts."
+}
+
+const PORTUGAL_MOTOGP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "Grandstand Portimão and the North Grandstand are €155.78 for the three days; the covered Main Grandstand starts at €171.89",
+  lines: [
+    { label: "Grandstand Portimão, Friday to Sunday", price: "€155.78" },
+    { label: "North Grandstand, Friday to Sunday", price: "€155.78" },
+    {
+      label: "Main Grandstand, lower tier (covered), Friday to Sunday",
+      price: "€171.89"
+    },
+    {
+      label: "Main Grandstand, upper tier (covered), Friday to Sunday",
+      price: "€220.23"
+    },
+    {
+      label: "Main Grandstand, lower tier, ages 8 to 16",
+      price: "€85.95"
+    }
+  ],
+  note: "Prices are in euros, before the store's booking and delivery fees. The store listed grandstands only on December 15, 2026, with no general admission ticket yet, and prints a dollar sign in front of these euro amounts."
+}
+
 export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   "bahrain-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -181,7 +345,7 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "chinese-grand-prix-2027-f1-2027": {
     status: "waitlist",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://ticketing.formula1.com/china/",
     sellerName: "Official F1 ticket store"
   },
@@ -192,10 +356,13 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     sellerName: "Official F1 ticket store"
   },
   "canadian-grand-prix-2027-f1-2027": {
-    status: "waitlist",
-    checkedOn: CHECKED_ON,
+    status: "on_sale",
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://ticketing.formula1.com/canada/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    onSaleDate: "2026-12-01",
+    onSaleSourceUrl: "https://www.gpcanada.ca/en/2027-tickets/",
+    replacesStoredListing: true
   },
   "monaco-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -204,10 +371,11 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     sellerName: "Official F1 ticket store"
   },
   "portuguese-grand-prix-2027-f1-2027": {
-    status: "waitlist",
-    checkedOn: CHECKED_ON,
+    status: "on_sale",
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://ticketing.formula1.com/portugal/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    replacesStoredListing: true
   },
   "british-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -253,7 +421,7 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "turkish-grand-prix-2027-f1-2027": {
     status: "waitlist",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://ticketing.formula1.com/turkiye/",
     sellerName: "Official F1 ticket store"
   },
@@ -264,10 +432,11 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     sellerName: "Official F1 ticket store"
   },
   "united-states-grand-prix-2027-f1-2027": {
-    status: "waitlist",
-    checkedOn: CHECKED_ON,
-    sellerUrl: "https://ticketing.formula1.com/austin/",
-    sellerName: "Official F1 ticket store"
+    status: "on_sale",
+    checkedOn: CHECKED_ON_STORES,
+    sellerUrl: "https://www.circuitoftheamericas.com/event/f1/tickets/",
+    sellerName: "Circuit of the Americas",
+    replacesStoredListing: true
   },
   "mexico-city-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -276,26 +445,27 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     sellerName: "Official F1 ticket store"
   },
   "brazilian-grand-prix-2027-f1-2027": {
-    status: "waitlist",
-    checkedOn: CHECKED_ON,
+    status: "on_sale",
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://ticketing.formula1.com/brazil/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    replacesStoredListing: true
   },
   "las-vegas-grand-prix-2027-f1-2027": {
     status: "waitlist",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://ticketing.formula1.com/las-vegas/",
     sellerName: "Official F1 ticket store"
   },
   "qatar-grand-prix-2027-f1-2027": {
     status: "waitlist",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://ticketing.formula1.com/qatar/",
     sellerName: "Official F1 ticket store"
   },
   "abu-dhabi-grand-prix-2027-f1-2027": {
     status: "waitlist",
-    checkedOn: "2026-11-29",
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl:
       "https://ticketing.formula1.com/tickets/en/abu-dhabi/general-admission-f1-yas-marina-waitlist",
     sellerName: "Official F1 ticket store"
@@ -314,25 +484,25 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "grand-prix-of-thailand-2027-motogp-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.motogp.com/en/",
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-brazil-2027-motogp-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.motogp.com/en/",
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-argentina-2027-motogp-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.motogp.com/en/",
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-the-united-states-2027-motogp-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.motogp.com/en/",
     sellerName: "Official MotoGP ticket store"
   },
@@ -347,13 +517,13 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "grand-prix-of-catalunya-2027-motogp-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.motogp.com/en/",
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-germany-2027-motogp-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.motogp.com/en/",
     sellerName: "Official MotoGP ticket store"
   },
@@ -366,45 +536,49 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "grand-prix-of-great-britain-2027-motogp-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.motogp.com/en/",
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-austria-2027-motogp-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.motogp.com/en/",
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-san-marino-and-the-rimini-riviera-2027-motogp-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.motogp.com/en/",
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-aragon-2027-motogp-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.motogp.com/en/",
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-qatar-2027-motogp-2027": {
     status: "on_sale",
-    checkedOn: "2026-11-29",
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.lcsc.qa",
     sellerName: "Lusail International Circuit ticket shop"
   },
   "grand-prix-of-spain-2027-motogp-2027": {
-    status: "coming_soon",
-    checkedOn: CHECKED_ON,
-    sellerUrl: "https://tickets.motogp.com/en/",
-    sellerName: "Official MotoGP ticket store"
+    status: "on_sale",
+    checkedOn: CHECKED_ON_STORES,
+    sellerUrl: "https://tickets.motogp.com/en/21131-spain/",
+    sellerName: "Official MotoGP ticket store",
+    prices: SPAIN_MOTOGP_2027_PRICES,
+    replacesStoredListing: true
   },
   "grand-prix-of-italy-2027-motogp-2027": {
-    status: "coming_soon",
-    checkedOn: CHECKED_ON,
-    sellerUrl: "https://tickets.motogp.com/en/",
-    sellerName: "Official MotoGP ticket store"
+    status: "on_sale",
+    checkedOn: CHECKED_ON_STORES,
+    sellerUrl: "https://tickets.motogp.com/en/21081-italy/",
+    sellerName: "Official MotoGP ticket store",
+    prices: ITALY_MOTOGP_2027_PRICES,
+    replacesStoredListing: true
   },
   "grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027": {
     status: "on_sale",
@@ -424,39 +598,65 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
       "https://www.fiawec.com/en/news/2027-tickets-on-sale-for-imola-silverstone-and-spa/13636",
     prices: SPA_WEC_2027_PRICES
   },
+  "6-hours-of-imola-2027-wec-2027": {
+    status: "on_sale",
+    checkedOn: "2026-12-15",
+    sellerUrl: "https://www.autodromoimola.it/en/wec/tickets-wec/",
+    sellerName: "Autodromo Imola",
+    onSaleDate: "2026-06-16",
+    onSaleSourceUrl:
+      "https://www.fiawec.com/en/news/2027-tickets-on-sale-for-imola-silverstone-and-spa/13636",
+    prices: IMOLA_WEC_2027_PRICES
+  },
+  "24-hours-of-le-mans-2027-wec-2027": {
+    status: "on_sale",
+    checkedOn: "2026-12-15",
+    sellerUrl: "https://www.24h-lemans.com/en/tickets",
+    sellerName: "24 Hours of Le Mans ticket site",
+    prices: LE_MANS_2027_PRICES
+  },
+  "6-hours-of-fuji-2027-wec-2027": {
+    status: "on_sale",
+    checkedOn: "2026-12-15",
+    sellerUrl: "https://fujispeedway.jp/motorsports/2027-wec-rd8",
+    sellerName: "Fuji Speedway",
+    prices: FUJI_WEC_2027_PRICES
+  },
   "grand-prix-of-portugal-2027-motogp-2027": {
-    status: "coming_soon",
-    checkedOn: CHECKED_ON,
-    sellerUrl: "https://tickets.motogp.com/en/",
-    sellerName: "Official MotoGP ticket store"
+    status: "on_sale",
+    checkedOn: CHECKED_ON_STORES,
+    sellerUrl: "https://tickets.motogp.com/en/53277-portugal/",
+    sellerName: "Official MotoGP ticket store",
+    prices: PORTUGAL_MOTOGP_2027_PRICES,
+    replacesStoredListing: true
   },
   "grand-prix-of-japan-2027-motogp-2027": {
     status: "coming_soon",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.motogp.com/en/",
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-malaysia-2027-motogp-2027": {
     status: "coming_soon",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.motogp.com/en/",
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-indonesia-2027-motogp-2027": {
     status: "coming_soon",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.motogp.com/en/",
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-australia-2027-motogp-2027": {
     status: "coming_soon",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.motogp.com/en/",
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-valencia-2027-motogp-2027": {
     status: "coming_soon",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_STORES,
     sellerUrl: "https://tickets.motogp.com/en/",
     sellerName: "Official MotoGP ticket store"
   },
@@ -680,29 +880,29 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "grand-prix-of-portland-2027-indycar-2027": {
     status: "coming_soon",
-    checkedOn: "2026-12-13",
+    checkedOn: CHECKED_ON_STORES,
     label: "Not on sale yet",
     sellerUrl: "https://raceportland.com/indycar/tickets-2/indycar-pricing",
     sellerName: "Race Portland"
   },
   "indy-at-markham-2027-indycar-2027": {
     status: "coming_soon",
-    checkedOn: "2026-12-13",
+    checkedOn: CHECKED_ON_STORES,
     label: "Not on sale yet",
     sellerUrl: "https://www.hondaindy.com/",
     sellerName: "Ontario Honda Dealers Indy at Markham"
   },
   "milwaukee-mile-race-1-2027-indycar-2027": {
     status: "coming_soon",
-    checkedOn: "2026-12-13",
-    label: "Not on sale yet",
+    checkedOn: CHECKED_ON_STORES,
+    label: "Not on sale yet (the organiser plans spring 2027)",
     sellerUrl: "https://wistatefair.com/wsfp/event/indycar-weekend",
     sellerName: "Wisconsin State Fair Park"
   },
   "milwaukee-mile-race-2-2027-indycar-2027": {
     status: "coming_soon",
-    checkedOn: "2026-12-13",
-    label: "Not on sale yet",
+    checkedOn: CHECKED_ON_STORES,
+    label: "Not on sale yet (the organiser plans spring 2027)",
     sellerUrl: "https://wistatefair.com/wsfp/event/indycar-weekend",
     sellerName: "Wisconsin State Fair Park"
   }

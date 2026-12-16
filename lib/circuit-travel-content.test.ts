@@ -17,6 +17,36 @@ const PACKAGE_ANCHORS = new Set(
   OFFICIAL_PACKAGE_RACES.map(race => raceAnchor(race))
 )
 
+const HUBS_WITH_FILLED_AIRPORT_DISTANCES = [
+  "madring",
+  "adelaide-street-circuit",
+  "autodromo-internacional-ayrton-senna",
+  "autodromo-oscar-y-juan-galvez",
+  "automotodrom-brno",
+  "brands-hatch",
+  "bugatti-circuit",
+  "chang-international-circuit",
+  "circuit-de-la-sarthe",
+  "circuito-del-jarama",
+  "excel-london-circuit",
+  "fuji-speedway",
+  "kansas-speedway",
+  "misano-world-circuit-marco-simoncelli",
+  "mobility-resort-motegi",
+  "motorland-aragon",
+  "nashville-superspeedway",
+  "pertamina-mandalika-international-circuit",
+  "phillip-island-grand-prix-circuit",
+  "sao-paulo-street-circuit",
+  "sanya-street-circuit-haitang-bay-circuit",
+  "streets-of-arlington",
+  "streets-of-detroit",
+  "streets-of-washington-temporary-circuit-around-the-national-mall",
+  "tempelhof-airport-street-circuit",
+  "tokyo-street-circuit",
+  "tt-circuit-assen"
+]
+
 describe("circuit travel content loader", () => {
   const slugs = listCircuitTravelContentSlugs()
 
@@ -201,19 +231,26 @@ describe("circuit travel content loader", () => {
     expect(reus?.distanceSource).toBe("stored")
   })
 
-  it("does not keep dropped Le Mans, Detroit or Mugello copy in the content files", () => {
+  it("does not keep dropped Le Mans or Mugello copy, and dates the Detroit People Mover hours", () => {
     const leMans = JSON.stringify(
       getCircuitTravelContent("circuit-de-la-sarthe")
     )
     expect(leMans).not.toMatch(/€5/)
     expect(leMans).not.toMatch(/all-night tram/i)
     expect(leMans).not.toMatch(/Tercé/)
-    const detroit = JSON.stringify(
-      getCircuitTravelContent("streets-of-detroit")
+    // The People Mover's race-weekend hours may be published only as a dated
+    // fact from the 2026 race, never as an undated timetable.
+    const detroitAround = getCircuitTravelSection(
+      "streets-of-detroit",
+      "getting-around-on-race-weekend"
     )
-    expect(detroit).not.toMatch(
-      /\b\d{1,2}:\d{2}\b.*People Mover|People Mover.*\b\d{1,2}:\d{2}\b/
+    const peopleMover = detroitAround?.cards.find(
+      card => card.id === "detroit-people-mover-free"
     )
+    expect(peopleMover?.intro).toMatch(
+      /^The People Mover is free and accessible\. .*For the 2026 race, on May 29–31, 2026, it ran from 5:00 AM .*The 2027 race-weekend hours haven't been published yet\. Checked December 15, 2026\.$/
+    )
+    expect(JSON.stringify(detroitAround)).not.toMatch(/\b(?:is|are) pending\b/)
     const mugello = JSON.stringify(
       getCircuitTravelContent("autodromo-internazionale-del-mugello")
     )
@@ -235,7 +272,8 @@ describe("circuit travel content loader", () => {
       "Downtown Kansas City, Missouri (Power & Light)"
     ])
     const mci = kansas.keyFacts.nearestAirports.find(row => row.code === "MCI")
-    expect(mci?.distance).toBeNull()
+    expect(mci?.distance).toBe("about 37.4 km")
+    expect(mci?.distanceSource).toBe("editorial")
     expect(mci?.overridesStoredDistance).toBe(true)
     const merged = applyStoredAirports(kansas, [
       { name: "Kansas City International", code: "MCI", distance: "99 km" }
@@ -243,10 +281,61 @@ describe("circuit travel content loader", () => {
     const mergedMci = merged.keyFacts.nearestAirports.find(
       row => row.code === "MCI"
     )
-    expect(mergedMci?.distance).toBeNull()
+    expect(mergedMci?.distance).toBe("about 37.4 km (23 miles)")
     expect(JSON.stringify(merged.keyFacts.nearestAirports)).not.toMatch(
       /\b99 km\b/
     )
+  })
+
+  it("gives the hubs that had no airport distance a sourced nearest airport", () => {
+    for (const slug of HUBS_WITH_FILLED_AIRPORT_DISTANCES) {
+      const airports = getCircuitTravelContent(slug)!.keyFacts.nearestAirports
+      const nearest = airports[0]
+      expect(nearest?.distance, slug).toMatch(/\d\s?km/)
+      expect(nearest?.distanceSource, slug).toMatch(/^(editorial|official)$/)
+      expect(nearest?.overridesStoredDistance, slug).toBe(true)
+      for (const airport of airports.slice(1)) {
+        const noFigure =
+          (slug === "pertamina-mandalika-international-circuit" &&
+            airport.code === "DPS") ||
+          ((slug === "bugatti-circuit" || slug === "circuit-de-la-sarthe") &&
+            airport.code == null)
+        if (noFigure) {
+          expect(airport.distance, `${slug} ${airport.name}`).toBeNull()
+          expect(airport.distanceSource).toBe("pending")
+          continue
+        }
+        expect(airport.distance, `${slug} ${airport.code}`).toMatch(/\d\s?km/)
+        expect(airport.distanceSource, `${slug} ${airport.code}`).toMatch(
+          /^(editorial|official)$/
+        )
+      }
+    }
+    const mandalika = getCircuitTravelContent(
+      "pertamina-mandalika-international-circuit"
+    )!
+    expect(mandalika.keyFacts.nearestAirports[0]).toMatchObject({
+      code: "LOP",
+      distance: "about 17–20 km, about 25–30 minutes",
+      distanceSource: "official"
+    })
+    expect(mandalika.sources).toContain(
+      "https://injourney.id/media-publication/article/bandara-lombok-lokasi-fasilitas-dan-akses-ke-mandalika"
+    )
+  })
+
+  it("pairs kilometres with miles in the Misano and ExCeL London hubs", () => {
+    for (const slug of [
+      "misano-world-circuit-marco-simoncelli",
+      "excel-london-circuit"
+    ]) {
+      const rendered = applyStoredAirports(getCircuitTravelContent(slug)!, [])
+      const copy = JSON.stringify({
+        keyFacts: rendered.keyFacts,
+        sections: rendered.sections
+      })
+      expect(copy, slug).not.toMatch(/\d\s?km(?!\s*\()/i)
+    }
   })
 
   it("includes Zwickau in the Sachsenring stay areas", () => {

@@ -9,17 +9,17 @@
       {
         "name": "Dallas Fort Worth International",
         "code": "DFW",
-        "distance": null,
+        "distance": "about 20.9 km",
         "note": "Hire a car, or take a taxi or rideshare.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Dallas Love Field",
         "code": "DAL",
-        "distance": null,
+        "distance": "about 34.7 km",
         "note": "Hire a car, or take a taxi or rideshare.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

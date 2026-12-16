@@ -1,24 +1,26 @@
 {
   "slug": "autodromo-internacional-ayrton-senna",
   "sources": [
-    "https://goias.gov.br/esporte/governo-de-goias-estrutura-operacao-especial-de-mobilidade-para-o-motogp-em-goiania/"
+    "https://goias.gov.br/esporte/governo-de-goias-estrutura-operacao-especial-de-mobilidade-para-o-motogp-em-goiania/",
+    "https://goias.gov.br/go-020-tera-trafego-restrito-durante-motogp-em-goiania/",
+    "https://www.motogp.com/en/calendar"
   ],
   "keyFacts": {
     "nearestAirports": [
       {
         "name": "Goiânia Santa Genoveva International Airport",
         "code": "GYN",
-        "distance": null,
+        "distance": "about 17 km",
         "note": "Take a taxi or app car, or a city bus to Terminal Praça da Bíblia, then the event shuttle bus.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Brasília International Airport",
         "code": "BSB",
-        "distance": null,
+        "distance": "about 205 km",
         "note": "Hire a car or take an intercity coach to Goiânia.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],
@@ -46,7 +48,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "The circuit sits on the GO-020 on the eastern edge of Goiânia. The travel plan below is the one the Goiás state government ran for the 2026 MotoGP Grand Prix of Brazil. The 2027 plan hasn't been published yet, so check again before race week. Checked November 29, 2026.",
+      "intro": "The circuit sits on the GO-020 on the eastern edge of Goiânia. The travel plan below is the one the Goiás state government ran for the 2026 MotoGP Grand Prix of Brazil. MotoGP's 2027 calendar lists Brazil on April 2–4, 2027, and the 2027 travel plan hasn't been published yet, so check again before race week. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -76,6 +78,15 @@
             },
             {
               "text": "There was no driving to the gate. About 13,500 park-and-ride spaces were set up at Estádio Serra Dourada, Centro Cultural Oscar Niemeyer, Universidade Paulista (Unip) and around Praça Cívica, with shuttle buses to the circuit. The shuttle ride took about 15 minutes on average."
+            },
+            {
+              "text": "Motorcycles, buses and minibuses of collective transport, vehicles accredited by the organiser and emergency vehicles were exempt from the GO-020 closure."
+            },
+            {
+              "text": "For light vehicles heading from Bela Vista to Goiânia, the main detour was through Senador Canedo on the GO-536 and GO-403, and heavy traffic used the Marginal Barreiro."
+            },
+            {
+              "text": "Buses ran in dedicated corridors on Ayrton Senna, Alphaville Flamboyant, Nossa Senhora de Fátima and Diógenes Dolival Sampaio avenues."
             }
           ],
           "body": null
@@ -85,7 +96,7 @@
     {
       "id": "getting-around-on-race-weekend",
       "label": "Getting around on race weekend",
-      "intro": null,
+      "intro": "The 2026 plan asked fans to use public transport, and the same advice applies until the 2027 plan is published.",
       "notice": null,
       "cards": [
         {
@@ -122,6 +133,9 @@
             },
             {
               "text": "Agree your pick-up point before you leave, as app cars can only stop in the official zones."
+            },
+            {
+              "text": "On the way out, follow the signs for your circuit sector: the 2026 plan routed each sector to a specific transport terminal."
             }
           ],
           "body": null

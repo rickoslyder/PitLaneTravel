@@ -2,35 +2,62 @@
   "slug": "misano-world-circuit-marco-simoncelli",
   "sources": [
     "https://www.misanocircuit.com/faq",
-    "https://www.motogp.com/en/news/2026/09/09/destination-misano-old-towns-motogp-fan-dreams-and-more/1089206"
+    "https://www.misanocircuit.com/where-are-we",
+    "https://www.misanocircuit.com/events/grand-prix-of-san-marino-and-the-rimini-riviera-2027",
+    "https://www.misanocircuit.com/events",
+    "https://www.misanocircuit.com/hotels",
+    "https://www.motogp.com/en/news/2026/09/09/destination-misano-old-towns-motogp-fan-dreams-and-more/1089206",
+    "https://www.rfi.it/it/stazioni/misano-adriatico.html",
+    "https://www.trenitalia.com/it/frecciarossa/collegamenti-frecciarossa/frecce-per-la-costa-adriatica-e-la-puglia.html",
+    "https://www.startromagna.it/servizi/metromare/",
+    "https://www.startromagna.it/turismo/rail-smart-pass/",
+    "https://www.startromagna.it/wp-content/uploads/2026/12/Libretto_I26-27_RN-mod_24.11.26.pdf",
+    "https://riminiairport.com/en/getting-to-rimini-airport/",
+    "https://www.bologna-airport.it/da-e-per-l-aeroporto/trasporti-da-e-per-l-aeroporto/treno-per-il-centro-citta/?idC=62594",
+    "https://www.bologna-airport.it/da-e-per-l-aeroporto/trasporti-da-e-per-l-aeroporto/treno/?idC=62442"
   ],
   "keyFacts": {
     "nearestAirports": [
       {
         "name": "Federico Fellini Rimini Airport",
         "code": "RMI",
-        "distance": null,
-        "note": "By taxi or car.",
-        "distanceSource": "pending",
+        "distance": "about 17 km",
+        "note": "Taxis wait outside Arrivals, Start Romagna bus 9 stops outside Departures, and the A14 exits are Rimini Sud or Riccione.",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Bologna Guglielmo Marconi",
         "code": "BLQ",
-        "distance": null,
-        "note": "via the A14. Or take the train to Riccione or Rimini, then the event shuttle.",
-        "distanceSource": "pending",
+        "distance": "about 145 km",
+        "note": "Marconi Express to Bologna Centrale, then a train to Rimini, Riccione or Misano Adriatico, or the A14 to Cattolica.",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
       "Parking",
-      "Event shuttles"
+      "Event shuttles",
+      "Train to Riccione or Misano Adriatico",
+      "Start Romagna buses and Metromare",
+      "Coach with BusForFun"
     ],
     "stayAreas": [
       {
+        "name": "Misano Adriatico",
+        "summary": "The circuit's own town, where most of its partner hotels are, and one of the three resorts MotoGP names as fan favourites with a walking option to the circuit."
+      },
+      {
+        "name": "Cattolica",
+        "summary": "The A14 exit for the circuit and the next town down the coast, with ten partner hotels on the circuit's list."
+      },
+      {
+        "name": "Riccione",
+        "summary": "The station the circuit's own page names for rail travellers, with a short train or taxi ride on to Misano Adriatico."
+      },
+      {
         "name": "Rimini",
-        "summary": "10 Km from the circuit."
+        "summary": "About 10 km (6 miles) from the circuit, with the Riviera's main station and Frecciarossa trains from Bologna and Milan."
       }
     ]
   },
@@ -38,31 +65,88 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Misano World Circuit Marco Simoncelli is at Via Daijiro Kato 10, Misano Adriatico, on Italy's Adriatic coast, 10 km from Rimini. It hosts the MotoGP Grand Prix of San Marino, provisional for 2027. You can get there by car, motorcycle or public transport. Checked November 29, 2026.",
+      "intro": "Misano World Circuit Marco Simoncelli is at Via Daijiro Kato 10, Misano Adriatico, on Italy's Adriatic coast, about 10 km (6 miles) from Rimini. It hosts the MotoGP Grand Prix of San Marino and the Rimini Riviera, provisionally on September 10–12, 2027 on the circuit's calendar. The access, rail and bus details below are the circuit's and the transport operators' own. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
           "id": "nearest-airports",
           "title": "Nearest airports",
-          "intro": "Allow longer on race days.",
+          "intro": "The circuit's own page lists Bologna, Milan and Rimini as its airports. Allow longer on race days.",
           "items": [
             {
               "label": "Federico Fellini Rimini Airport (RMI)",
-              "text": "By taxi or car."
+              "text": "Taxis wait outside Arrivals and Start Romagna bus 9 stops right outside the Departures door. By car, leave the A14 at Rimini Sud or Riccione."
             },
             {
               "label": "Bologna Guglielmo Marconi (BLQ)",
-              "text": "via the A14. Or take the train to Riccione or Rimini, then the event shuttle."
+              "text": "Marconi Express, the airport's people mover, covers the 6 km (3.7 miles) to Bologna Centrale in 7 minutes, every 7 to 15 minutes, from 5:40 AM to 12:00 AM, 365 days a year. From there Frecciarossa trains run to Rimini, or follow the A14 to Cattolica."
             }
           ],
           "body": null,
           "kind": "airports"
         },
         {
-          "id": "parking",
-          "title": "Parking",
-          "intro": "There are several marked car parks around the circuit. They fill quickly on the main weekends, so arrive early.",
-          "items": null,
+          "id": "by-car-or-motorcycle",
+          "title": "By car or motorcycle",
+          "intro": "The circuit sits just off the A14 Bologna–Bari–Taranto motorway, which connects with the main European motorways. Leave at the Cattolica exit. For navigation, the circuit's address is Viale Daijiro Kato 10, 47843 Misano Adriatico.",
+          "items": [
+            {
+              "label": "From the airports",
+              "text": "Rimini Airport's page sends drivers from Bologna and Ancona to the A14 exits Rimini Sud or Riccione. Bologna Airport puts Bologna Centrale 6 km (3.7 miles) from the terminal, with high-speed and conventional lines to the main Italian cities."
+            },
+            {
+              "label": "Parking",
+              "text": "Several marked car parks ring the circuit. They fill quickly on the main weekends, so arrive early."
+            },
+            {
+              "label": "P14 car park",
+              "text": "The 2027 Grand Prix map shows a reserved P14 car park east of the circuit, off Via del Cimitero. In November 2026 the circuit offered free P14 access to newsletter subscribers who bought a 2027 ticket through Ticketone between November 9 and November 30, 2026, with spaces limited."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "by-train",
+          "title": "By train",
+          "intro": "The circuit's own page points rail travellers to Riccione station, which it describes as well connected to the main national and international destinations, then a train or taxi on to Misano Adriatico.",
+          "items": [
+            {
+              "label": "Misano Adriatico",
+              "text": "The nearest station has two tracks with step-free routes to both, audio and visual information, and a bus stop, cycle paths and electric-car charging points. Rete Ferroviaria Italiana lists it as having no assistance service for disabled passengers, and its departure board shows trains towards Rimini and Ancona."
+            },
+            {
+              "label": "Frecciarossa",
+              "text": "Trenitalia runs up to more than 30 Frecciarossa a day linking Milan, Turin, Venice and Bologna with Rimini, Ancona and the other Adriatic coast cities."
+            },
+            {
+              "label": "Rimini",
+              "text": "Rimini is the coast's main station, with Trenitalia local and high-speed trains to the main Italian cities. Bus 9 and the Metromare link it with the airport, and Rimini Miramare station, about 1 km (0.6 miles) from the terminal, is served by Trenitalia local trains."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "by-bus",
+          "title": "By bus",
+          "intro": "Start Romagna runs the Riviera's buses. In its winter 2026–27 Rimini timetable, the stop Misano Cimitero is served by lines 55, 61 and 172, and Misano Via della Grotta by lines 61 and 172. Line 61 runs on school days only, so check the booklet before relying on it.",
+          "items": [
+            {
+              "label": "Misano Adriatico station",
+              "text": "Lines 43, 125, 134 and 175 call at the Misano FS stop."
+            },
+            {
+              "label": "Metromare",
+              "text": "A dedicated-track bus link between Rimini and Riccione stations, about 23 minutes end to end with 15 intermediate stops, calling at Rimini Airport and the coast. Its ticket also covers Rimini's urban area and the Riccione and Misano zone."
+            },
+            {
+              "label": "Metromare fares",
+              "text": "A 1-zone ticket costs €2.00 and lasts 60 minutes, a 2-zone or Metromare 75-minute ticket €3.00, and a 24-hour Metromare ticket €5.00. Buy by WhatsApp, with a contactless card, in the app or at resellers along the route."
+            },
+            {
+              "label": "Rail SmartPass",
+              "text": "€35 for 3 days or €70 for 7 days covers every Start Romagna bus, Metromare included, and regional trains between Cattolica, Rimini and Ravenna and between Rimini, Faenza and Castel Bolognese. It comes on a contactless card, activated at the first validation."
+            }
+          ],
           "body": null
         }
       ]
@@ -70,14 +154,67 @@
     {
       "id": "getting-around-on-race-weekend",
       "label": "Getting around on race weekend",
-      "intro": null,
+      "intro": "Only pedestrians can move around inside the circuit during the Grand Prix, so the gates, the car parks and the nearby stations matter more than usual. The circuit's 2027 race-weekend shuttle and bus plan hasn't been published yet. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
+          "id": "gates-and-opening-times",
+          "title": "Gates and opening times",
+          "intro": "For the 2027 Grand Prix, on September 10–12, 2027, the circuit's conditions of entry open the gates at 7:00 AM on Friday and Saturday and at 6:30 AM on Sunday, and require everyone to leave by 7:30 PM each day. The same times are on the circuit's FAQ.",
+          "items": [
+            {
+              "label": "Re-entry",
+              "text": "You can leave and come back up to two times. Get your ticket validated on the way out each time."
+            },
+            {
+              "label": "Not allowed in",
+              "text": "No camping or overnight stays, no tents or gazebos, no animals, no glass containers and no drones."
+            },
+            {
+              "label": "Grandstands",
+              "text": "The 2027 zones map puts Brutapela and Brutapela Gold at the west end, Centrale beside the paddock, and A, B, C, D-Top, D and the Misanino stand along the east side. The Prato 1 and Prato 2 lawns and the Zona Kart are the general-admission areas, and the Ingresso Square entrance sits south of the paddock."
+            },
+            {
+              "label": "Gates",
+              "text": "The 2027 car park map marks gates B, D, G, H1, J1, L1, S1, V6, X3 and Y5 around the circuit. Gate G, and the Misanino, C and D stands, carry the wheelchair symbol."
+            }
+          ],
+          "body": null
+        },
+        {
           "id": "event-shuttles",
           "title": "Event shuttles",
-          "intro": "During MotoGP, shuttle services and dedicated bus lines run to the circuit. The 2027 routes and times haven't been published yet.",
-          "items": null,
+          "intro": "The circuit's FAQ says shuttle services and dedicated bus lines run during MotoGP. For all MotoGP races it also points fans to BusForFun, its coach partner, for booked bus trips. The 2027 routes, stops and times haven't been published yet. Checked December 15, 2026.",
+          "items": [
+            {
+              "label": "Walking in",
+              "text": "MotoGP's own Misano guide says the walk from Cattolica, Misano Adriatico or Riccione takes no more than an hour, and warns that traffic is at its worst on Sunday morning."
+            },
+            {
+              "label": "Year-round buses",
+              "text": "Lines 55, 61 and 172 call at Misano Cimitero and lines 61 and 172 at Misano Via della Grotta in the winter 2026–27 timetable. Race-weekend lines replace or add to these, so check the plan when it appears."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "accessibility",
+          "title": "Accessibility",
+          "intro": "Visitors with a recognised disability of 74% or more get free entry to the 2027 Grand Prix by registering on the circuit's event page and showing their certificate and ID on arrival. A companion gets in free only if the certificate says one is needed.",
+          "items": [
+            {
+              "label": "Where you sit",
+              "text": "Wheelchair users get a dedicated platform and visitors who are independent use the Prato lawn area. Reserved places are limited, so book ahead."
+            },
+            {
+              "label": "34% to 73% rating",
+              "text": "For 2027 the circuit takes 10% off Kart Zone (Prato 1) and Grandstand D tickets for holders of a disability rating between 34% and 73%, with documents shown at the gate."
+            },
+            {
+              "label": "By train",
+              "text": "Misano Adriatico station has step-free routes to both tracks but no lift and no assistance service, so check with the train operator before travelling."
+            }
+          ],
           "body": null
         },
         {
@@ -89,7 +226,13 @@
               "text": "Arrive early if you're driving, as the car parks fill quickly."
             },
             {
-              "text": "Check the shuttle routes nearer the race before you choose where to stay."
+              "text": "On-site ticket offices sell tickets during the main weekends, subject to availability."
+            },
+            {
+              "text": "Hearing protection isn't mandatory, but the circuit strongly recommends it, especially for children."
+            },
+            {
+              "text": "The circuit says the event programme will be posted on the Grand Prix page closer to the race. Check it and the shuttle plan before you choose where to stay."
             }
           ],
           "body": null
@@ -99,13 +242,28 @@
     {
       "id": "where-to-stay",
       "label": "Where to stay",
-      "intro": null,
+      "intro": "The circuit lists its partner hotels on its own page, most of them in Misano Adriatico and the rest in Cattolica, Riccione, Gabicce Mare and San Giovanni in Marignano. MotoGP's Misano guide names Cattolica, Misano Adriatico and Riccione as the favourites of fans and the paddock, all with a walking option to the circuit. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
+          "id": "misano-adriatico",
+          "title": "Misano Adriatico",
+          "body": "The circuit's own town. Most of the circuit's partner hotels are here, among them Hotel Misano, Hotel Bristol, Hotel Augustus and Residence Roxy, and MotoGP lists it as one of the three resorts with a walking option to the circuit."
+        },
+        {
+          "id": "cattolica",
+          "title": "Cattolica",
+          "body": "The next town down the coast and the A14 exit for the circuit, with ten partner hotels on the circuit's list. MotoGP calls Cattolica one of the best places to stay during the MotoGP weekend, and its guide notes a train from Milan and Bari that calls there."
+        },
+        {
+          "id": "riccione",
+          "title": "Riccione",
+          "body": "Riccione station is the circuit's rail gateway, with a train or taxi on to Misano Adriatico, and Start Romagna's Metromare links it with Rimini. Four partner hotels are in Riccione, and bus 58 runs from Riccione to Coriano, home of the Marco Simoncelli museum."
+        },
+        {
           "id": "rimini",
           "title": "Rimini",
-          "body": "10 Km from the circuit."
+          "body": "About 10 km (6 miles) from the circuit. Rimini is the coast's main rail hub, with Frecciarossa trains from Bologna and Milan, and the Metromare and bus 9 run from there to the airport."
         }
       ]
     }

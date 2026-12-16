@@ -1,34 +1,48 @@
 {
   "slug": "sao-paulo-street-circuit",
   "sources": [
-    "https://www.sptrans.com.br/noticias/sptrans-tera-linha-especial-para-corrida-da-formula-e/"
+    "https://www.sptrans.com.br/noticias/sptrans-tera-linha-especial-para-corrida-da-formula-e/",
+    "https://www.fiaformulae.com/en/sao-paulo",
+    "https://www.metro.sp.gov.br/sua-viagem/linhas-estacoes/linha-1-azul/estacao-portuguesa-tiete/",
+    "https://www.metro.sp.gov.br/sua-viagem/terminais-rodoviarios/",
+    "https://www.gru.com.br/en/passenger/to-from-gru-airport/bus/",
+    "https://www.gru.com.br/en/passenger/to-from-gru-airport/train/",
+    "https://www.gru.com.br/en/passenger/to-from-gru-airport/taxi/"
   ],
   "keyFacts": {
     "nearestAirports": [
       {
         "name": "São Paulo/Congonhas",
         "code": "CGH",
-        "distance": null,
+        "distance": "about 16 km",
         "note": "By taxi or app car.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "São Paulo/Guarulhos International",
         "code": "GRU",
-        "distance": null,
-        "note": "By taxi or app car.",
-        "distanceSource": "pending",
+        "distance": "about 24 km",
+        "note": "By taxi or app car, the CPTM Line 13-Jade train, or airport bus 472EX1 to Tietê Bus Station.",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],
     "transitOptions": [
-      "Metrô and special bus"
+      "Metrô Line 1-Blue to Portuguesa-Tietê",
+      "Special bus from Metrô Tietê",
+      "Airport bus to Tietê Bus Station",
+      "CPTM Line 13-Jade from Guarulhos airport",
+      "Taxis and app cars"
     ],
     "stayAreas": [
       {
         "name": "Santana and Tietê",
-        "summary": "The area around Portuguesa-Tietê station on Metrô Line 1. The special bus boards here."
+        "summary": "The area around Portuguesa-Tietê station on Metrô Line 1. The special bus boards here, and the station links the city bus terminal, the Tietê coach terminal and a car park."
+      },
+      {
+        "name": "Avenida Paulista",
+        "summary": "GRU Airport's bus line 316 is called the Hotel Circuit and runs to Paulista Avenue, and Metrô Line 1-Blue passes the avenue on its way to Portuguesa-Tietê."
       }
     ]
   },
@@ -36,7 +50,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "The São Paulo Street Circuit runs around the Anhembi Sambadrome in the north of the city, and hosts the Formula E São Paulo E-Prix (provisional for 2027). The 2027 transport plan hasn't been published yet. The bus details below are from the December 2025 E-Prix. Checked November 29, 2026.",
+      "intro": "The São Paulo Street Circuit runs around the Anhembi Sambadrome in the north of the city, and hosts the Formula E São Paulo E-Prix, on the calendar for March 13, 2027. The 2027 transport plan hasn't been published yet. The special bus details below are from the December 2025 E-Prix, and the metro and airport details are from the operator's and the airport's own pages. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -50,7 +64,7 @@
             },
             {
               "label": "São Paulo/Guarulhos International (GRU)",
-              "text": "By taxi or app car."
+              "text": "By taxi or app car, the CPTM Line 13-Jade train, or airport bus 472EX1 to Tietê Bus Station."
             }
           ],
           "body": null,
@@ -62,15 +76,56 @@
           "intro": "Take Metrô Line 1-Blue to Portuguesa-Tietê. For the 2025 E-Prix, SPTrans ran an express electric bus, line 179A/10 Metrô Tietê – Pq. Anhembi, on race day from 05:00 to 19:00, at the standard fare of R$5.00. You board at Av. Cruzeiro do Sul 1777, near the station. The bus drops off and picks up on Av. Olavo Fontoura, opposite Anhembi Gate 02.",
           "items": null,
           "body": null
+        },
+        {
+          "id": "metro-line-1-blue",
+          "title": "Metrô Line 1-Blue",
+          "intro": "Portuguesa-Tietê station is on Line 1-Blue, which runs from Jabaquara to Tucuruvi via Luz and Portuguesa-Tietê, the station for the Tietê coach terminal. The station, at Av. Cruzeiro do Sul 1777, is open 4:40 AM to midnight every day and has an elevator. It connects with the city bus terminal, the Tietê coach terminal and a car park.",
+          "items": null,
+          "body": null
+        },
+        {
+          "id": "from-guarulhos-airport",
+          "title": "From Guarulhos airport",
+          "intro": "GRU Airport's own pages list airport bus 472EX1 to Tietê Bus Station, which connects with Portuguesa-Tietê station, and the CPTM Line 13-Jade train from Aeroporto-Guarulhos station to Engenheiro Goulart, where Line 12-Safira continues to Tatuapé, Brás and Luz. From Luz, Line 1-Blue runs to Portuguesa-Tietê.",
+          "items": [
+            {
+              "label": "Airport buses",
+              "text": "Board at the airport bus terminal on the east arrivals level of Terminal 2. The airport's ticket counter there is open 6:00 AM to 10:00 PM."
+            },
+            {
+              "label": "Train",
+              "text": "Line 13-Jade runs 4:00 AM to midnight Sunday to Friday and to 1:00 AM on Saturdays, with a free shuttle between the terminals and the station."
+            },
+            {
+              "label": "Taxis",
+              "text": "The Guarucoop cooperative holds the airport's taxi concession, with standardized rates."
+            }
+          ],
+          "body": null
+        },
+        {
+          "id": "by-coach",
+          "title": "By coach",
+          "intro": "The Tietê coach terminal is integrated with Portuguesa-Tietê metro station and has a car park. GRU Airport's bus line 472 runs to Barra Funda Bus Station, which also has a car park.",
+          "items": null,
+          "body": null
         }
       ]
     },
     {
       "id": "getting-around-on-race-weekend",
       "label": "Getting around on race weekend",
-      "intro": "The special bus from Metrô Tietê was the official way in for 2025. No official parking at Anhembi has been published.",
+      "intro": "The special bus from Metrô Tietê was the official way in for 2025, and the 2027 plan hasn't been published yet. No official parking at Anhembi has been published.",
       "notice": null,
       "cards": [
+        {
+          "id": "parking-at-tiete",
+          "title": "Parking at Tietê",
+          "intro": "Portuguesa-Tietê station and the Tietê coach terminal both have car parks, so you can leave the car there and take the Metrô or the special bus for the last stretch.",
+          "items": null,
+          "body": null
+        },
         {
           "id": "race-day-tips",
           "title": "Race-day tips",
@@ -81,6 +136,9 @@
             },
             {
               "text": "The 2025 bus ran until 19:00, so check the 2027 times before you plan your evening."
+            },
+            {
+              "text": "The station closes at midnight, so don't leave later than the last trains."
             }
           ],
           "body": null
@@ -96,7 +154,12 @@
         {
           "id": "santana-and-tiete",
           "title": "Santana and Tietê",
-          "body": "The area around Portuguesa-Tietê station on Metrô Line 1. The special bus boards here."
+          "body": "The area around Portuguesa-Tietê station on Metrô Line 1. The special bus boards here, and the station links the city bus terminal, the Tietê coach terminal and a car park."
+        },
+        {
+          "id": "avenida-paulista",
+          "title": "Avenida Paulista",
+          "body": "GRU Airport's bus line 316 is called the Hotel Circuit and runs to Paulista Avenue, and Metrô Line 1-Blue passes the avenue on its way to Portuguesa-Tietê."
         }
       ]
     }

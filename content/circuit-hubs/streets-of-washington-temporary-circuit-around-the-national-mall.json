@@ -12,25 +12,25 @@
       {
         "name": "Ronald Reagan Washington National",
         "code": "DCA",
-        "distance": null,
+        "distance": "about 6 km",
         "note": "In 2026 the Metro Blue and Yellow lines ran from the airport to L'Enfant Plaza and Federal Center SW.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Washington Dulles International",
         "code": "IAD",
-        "distance": null,
+        "distance": "about 49 km",
         "note": "the Metro Silver Line ran to Federal Triangle and Smithsonian.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Baltimore/Washington International",
         "code": "BWI",
-        "distance": null,
+        "distance": "about 55 km",
         "note": "fans took MARC or Amtrak to Union Station, then the Metro Red Line to Judiciary Sq or Metro Center.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

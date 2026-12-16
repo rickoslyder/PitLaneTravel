@@ -11,25 +11,25 @@
       {
         "name": "Brno-Tuřany Airport",
         "code": "BRQ",
-        "distance": null,
+        "distance": "about 28 km",
         "note": "Take a taxi, or the airport bus to Brno main station, then tram 8 and the free shuttle C.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Vienna International Airport",
         "code": "VIE",
-        "distance": null,
+        "distance": "about 160 km",
         "note": "Hire a car, or take a coach or train to Brno.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       },
       {
         "name": "Prague Václav Havel Airport",
         "code": "PRG",
-        "distance": null,
+        "distance": "about 215 km",
         "note": "Hire a car and take the D1, or take the train to Brno.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],

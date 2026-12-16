@@ -56,7 +56,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(guide!.body).not.toContain("buying-f1-tickets-safely")
     expect(guide!.body).toContain("Our only affiliate link here is to Airalo")
     expect(guide!.body).toContain("https://airalo.pxf.io/PzEM6e")
-    expect(guide!.updatedAt).toBe("2026-12-13")
+    expect(guide!.updatedAt).toBe("2026-12-15")
 
     const buckets = {
       Confirmed: 0,
@@ -114,8 +114,9 @@ describe("2027 F1 ticket on-sale guide", () => {
       row.race.startsWith("São Paulo")
     )
     expect(saoPaulo?.status).toBe(
-      "Sales closed: **Confirmed**. Phase dates: **Confirmed**"
+      "On sale: **Confirmed** on the F1 store. Eventim: **Confirmed** closed for 12 of 13 areas. Phase dates: **Confirmed**"
     )
+    expect(statusBucket(saoPaulo!.status)).toBe("Confirmed")
     expect(saoPaulo?.onSaleDate).toContain(
       "The promoter says the Porto Bank presale opened Mon, Nov 9, 2026"
     )
@@ -133,6 +134,33 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(saoPaulo?.onSaleDate).toContain("Eventim")
     expect(saoPaulo?.seller).toContain("Eventim")
     expect(saoPaulo?.source).toContain("https://www.eventim.com.br/f1saopaulo")
+    expect(saoPaulo?.onSaleDate).toContain(
+      "On sale on the F1 store, which lists a 3-Day Pass"
+    )
+    expect(saoPaulo?.onSaleDate).toContain(
+      "3-Day Pass in the Gabriel Bortoleto Grandstand (covered) at $1,313.00"
+    )
+    expect(saoPaulo?.onSaleDate).toContain(
+      '12 of the 13 areas were marked "Encerrado" (sales closed)'
+    )
+    expect(saoPaulo?.onSaleDate).toContain("all but the F1 Fanzone")
+    expect(saoPaulo?.onSaleDate.match(/checked Dec 15, 2026/g)).toHaveLength(2)
+    expect(saoPaulo?.onSaleDate.length).toBeLessThanOrEqual(560)
+    expect(saoPaulo?.status).not.toContain("Sales closed")
+    expect(saoPaulo?.seller).toContain("F1 store")
+    expect(saoPaulo?.source).toContain("https://ticketing.formula1.com/brazil/")
+    expect(guide!.body).toContain(
+      "**Last full check: Sunday, December 13, 2026. São Paulo was re-checked against both of its sellers on Tuesday, December 15, 2026.**"
+    )
+    expect(guide!.body).toContain(
+      "> - **São Paulo (re-checked Dec 15, 2026):**"
+    )
+    expect(guide!.body).toContain(
+      "- **São Paulo:** the two sellers disagree (checked Dec 15, 2026)."
+    )
+    expect(guide!.body).toContain(
+      "- **Dec 15, 2026:** São Paulo was re-checked"
+    )
 
     const published = [
       guide!.body,

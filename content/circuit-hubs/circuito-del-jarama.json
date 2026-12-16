@@ -10,9 +10,9 @@
       {
         "name": "Adolfo Suárez Madrid-Barajas",
         "code": "MAD",
-        "distance": null,
+        "distance": "about 24 km",
         "note": "the closest major airport. Take a taxi, or by public transport, head for the Plaza de Castilla interchange and take bus 171. From Terminals 1–3, take Metro line 8, then line 9. From Terminal 4, take Cercanías C1, then Metro line 10.",
-        "distanceSource": "pending",
+        "distanceSource": "editorial",
         "overridesStoredDistance": true
       }
     ],
