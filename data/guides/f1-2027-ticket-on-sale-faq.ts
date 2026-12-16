@@ -31,7 +31,7 @@ export const f1TicketSaleFaq = {
       "name": "Does joining an F1 ticket waitlist guarantee me a ticket?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. The F1 store's waitlist tells you when tickets drop; it isn't a reserved seat, and a deposit with a package seller isn't a ticket either. A \"waitlist\" button also doesn't mean the race isn't on sale: on December 13, 2026 the F1 store listed 22 races, and China's page on the store offers \"JOIN THE WAITLIST\" with no on-sale date, while Austin's promoter said \"BUY NOW\" on December 13, 2026. São Paulo's Eventim page marked all 12 sectors \"Encerrado\" (sales closed) on December 13, 2026."
+        "text": "No. The F1 store's waitlist tells you when tickets drop; it isn't a reserved seat, and a deposit with a package seller isn't a ticket either. A \"waitlist\" button also doesn't mean the race isn't on sale: on December 13, 2026 the F1 store listed 22 races, and China's page on the store offers \"JOIN THE WAITLIST\" with no on-sale date, while Austin's promoter said \"BUY NOW\" on December 13, 2026. São Paulo's Eventim page marked all 12 sectors \"Encerrado\" (sales closed) on December 13, 2026, and the F1 store listed a 3-Day Pass for the same race on December 15, 2026, so check both sellers."
       }
     },
     {

@@ -152,7 +152,7 @@ describe("public ticket status helper", () => {
   it("points the Qatar MotoGP, Indianapolis 500 and Abu Dhabi rows at the current sellers", () => {
     const qatar = RACE_TICKET_STATUS[QATAR_MOTOGP]
     expect(qatar.status).toBe("on_sale")
-    expect(qatar.checkedOn).toBe("2026-11-29")
+    expect(qatar.checkedOn).toBe("2026-12-15")
     expect(qatar.sellerUrl).toBe("https://tickets.lcsc.qa")
     expect(qatar.sellerName).toBe("Lusail International Circuit ticket shop")
     expect(officialSellerHref(qatar)).toBe("https://tickets.lcsc.qa/")
@@ -168,7 +168,7 @@ describe("public ticket status helper", () => {
 
     const abuDhabi2027 = RACE_TICKET_STATUS[ABU_DHABI_2027]
     expect(abuDhabi2027.status).toBe("waitlist")
-    expect(abuDhabi2027.checkedOn).toBe("2026-11-29")
+    expect(abuDhabi2027.checkedOn).toBe("2026-12-15")
     expect(abuDhabi2027.sellerUrl).toBe(
       "https://ticketing.formula1.com/tickets/en/abu-dhabi/general-admission-f1-yas-marina-waitlist"
     )
@@ -246,7 +246,7 @@ describe("2027 IndyCar ticket rows", () => {
     }
     for (const slug of INDY_2027_COMING_SOON) {
       expect(RACE_TICKET_STATUS[slug].status).toBe("coming_soon")
-      expect(RACE_TICKET_STATUS[slug].checkedOn).toBe("2026-12-13")
+      expect(RACE_TICKET_STATUS[slug].checkedOn).toBe("2026-12-15")
       expect(publicTicketListingState({ hasListings: false, slug })).toBe(
         "empty"
       )
