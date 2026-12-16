@@ -47,7 +47,7 @@ export const indycarRaceTripCost2027Faq = {
       name: "Will these prices still be available when I book?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Not necessarily. Fares and hotel quotes change, and some ticket offers have an end date. Phoenix's two-day holiday offer ends December 25, 2026. Barber ticket prices rise on January 1, 2027. Mid-Ohio's advance ticket price ends March 31, 2027. Use the official seller and a current flight search before you book."
+        text: "Not necessarily. Fares and hotel quotes change, and some ticket offers have an end date. Phoenix's two-day holiday offer ends January 4, 2027. Barber ticket prices rise on January 1, 2027. Mid-Ohio's advance ticket price ends March 31, 2027. Use the official seller and a current flight search before you book."
       }
     }
   ]

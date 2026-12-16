@@ -103,7 +103,7 @@ const ROWS: readonly Row[] = [
     currency: "USD",
     lowestPrice: 89,
     lowestBuys:
-      "a two-day ticket: Saturday's NASCAR O'Reilly Series race and the IndyCar race, plus Sunday's NASCAR Cup race. This is a holiday offer until December 25, 2026.",
+      "a two-day ticket: Saturday's NASCAR O'Reilly Series race and the IndyCar race, plus Sunday's NASCAR Cup race. This is a holiday offer until January 4, 2027.",
     lowestRaceDayPrice: null,
     raceDayBlankNote: "The Saturday-only price isn't on the track's page.",
     sellerName: "Official Phoenix ticket page",

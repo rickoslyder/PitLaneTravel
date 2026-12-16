@@ -208,7 +208,7 @@ describe("batch A tickets and stands", () => {
     const text = visible(pages[1])
     expect(text).toContain("Würth 250")
     expect(text).toContain("US$89")
-    expect(text).toContain("A holiday offer until December 25, 2026.")
+    expect(text).toContain("A holiday offer until January 4, 2027.")
     expect(text).toContain("Saturday ticket No price yet")
     expect(text).toContain(
       "Nearest airport Phoenix Sky Harbor International Airport (PHX)"

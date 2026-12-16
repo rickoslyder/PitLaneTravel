@@ -655,10 +655,11 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-valencia-2027-motogp-2027": {
-    status: "coming_soon",
-    checkedOn: CHECKED_ON_STORES,
-    sellerUrl: "https://tickets.motogp.com/en/",
-    sellerName: "Official MotoGP ticket store"
+    status: "on_sale",
+    checkedOn: "2026-12-16",
+    sellerUrl: "https://tickets.motogp.com/en/21151-valencia/",
+    sellerName: "Official MotoGP ticket store",
+    replacesStoredListing: true
   },
   "mexico-city-e-prix-2027-formula-e-2027": {
     status: "on_sale",
