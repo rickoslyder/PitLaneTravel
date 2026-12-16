@@ -50,7 +50,7 @@ export const PHOENIX_2027_DISPLAY_TITLE = "IndyCar Phoenix 2027"
 export const PHOENIX_2027_OFFICIAL_NAME = "Würth 250"
 
 /** The last day of the two-day ticket holiday offer. */
-export const PHOENIX_OFFER_ENDS = "December 25, 2026"
+export const PHOENIX_OFFER_ENDS = "January 4, 2027"
 
 /** The two-day ticket price line of the Prices list. */
 export const PHOENIX_TWO_DAY_OFFER_TEXT = `from US$89, a holiday offer until ${PHOENIX_OFFER_ENDS}`
