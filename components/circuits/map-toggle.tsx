@@ -12,7 +12,7 @@ export function MapToggle({
   return (
     <button
       type="button"
-      className="focus-visible:outline-foreground aria-pressed:bg-foreground aria-pressed:text-background inline-flex min-h-10 items-center gap-2 rounded-full border px-3 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+      className="focus-visible:outline-foreground aria-pressed:bg-foreground aria-pressed:text-background inline-flex min-h-11 items-center gap-2 rounded-full border px-3 text-sm font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
       aria-pressed={pressed}
       onClick={() => onChange(!pressed)}
     >

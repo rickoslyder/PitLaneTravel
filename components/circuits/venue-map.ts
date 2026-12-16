@@ -23,7 +23,12 @@ export function mountVenueMap(
     attributionControl: false
   })
   map.on("error", fail)
-  map.once("load", ready)
+  function onLoad() {
+    // A later tile request can fail while the rest of the map is usable.
+    map.off("error", fail)
+    ready()
+  }
+  map.once("load", onLoad)
   map.getCanvas().addEventListener("webglcontextlost", fail)
   map.addControl(new NavigationControl({ showCompass: false }))
   const marker = new Marker({ color: "#8B5A2E" }).setLngLat(center).addTo(map)
@@ -31,6 +36,7 @@ export function mountVenueMap(
   return () => {
     map.getCanvas().removeEventListener("webglcontextlost", fail)
     map.off("error", fail)
+    map.off("load", onLoad)
     map.remove()
   }
 }

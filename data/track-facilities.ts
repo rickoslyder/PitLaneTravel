@@ -8,6 +8,7 @@
  * x = 960 + longitude offset * c * s, y = 540 - latitude offset * s.
  * Round node positions or projected way bounds centers to SVG units.
  * Albert Park pit lane endpoints are from way 28119448.
+ * Pit building 4 uses the building's addr:unit, not the tenant's name.
  */
 export type Layer =
   | "Grandstands"
