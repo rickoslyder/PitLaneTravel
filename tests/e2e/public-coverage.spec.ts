@@ -227,7 +227,7 @@ test.describe("public coverage honesty", () => {
 
     const expiredBadge = page.locator("[data-coverage-badge]").first()
     const freshness = page.locator("[data-freshness-note]").first()
-    const tabContent = page.locator("#tab-content")
+    const tabContent = page.locator("#glance")
 
     await expect(expiredBadge).toBeVisible()
     await expect(
@@ -250,7 +250,7 @@ test.describe("public coverage honesty", () => {
     const tabBox = await tabContent.boundingBox()
     expect(expiredBadgeBox, "expired coverage badge bounds").toBeTruthy()
     expect(freshnessBox, "freshness note bounds").toBeTruthy()
-    expect(tabBox, "tab-content bounds").toBeTruthy()
+    expect(tabBox, "first section bounds").toBeTruthy()
     expect(expiredBadgeBox!.y).toBeLessThan(tabBox!.y)
     expect(freshnessBox!.y).toBeLessThan(tabBox!.y)
 

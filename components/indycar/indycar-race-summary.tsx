@@ -42,36 +42,44 @@ import {
 import { IndyCarInlineMap, IndyCarMapCredit } from "./indycar-map"
 import { IndyCarPhotoCreditLine, IndyCarPhotoFigure } from "./indycar-photo"
 import { IndyCarPriceCards, IndyCarPriceSteps } from "./indycar-price-cards"
-import { IndyCarSecNav } from "./indycar-sec-nav"
 import { IndyCarSeatingPicker } from "./indycar-seating"
 import { SourceLink } from "./indycar-section"
 import { IndyCarSourceList } from "./indycar-sources"
 import { IndyCarPendingNote } from "./indycar-states"
 import { indyCarPlainText, IndyCarText } from "./indycar-text"
 import { IndyCarVenueArt } from "./indycar-venue-art"
+import {
+  RaceGuideBareSection,
+  RaceGuideSection
+} from "@/components/races/guide/race-guide-section"
+import { RaceSectionNav } from "@/components/races/guide/race-section-nav"
+import {
+  guideNavItems,
+  type RaceGuideSectionId
+} from "@/components/races/guide/race-guide-sections"
 
-/** The page sections, in order. */
+/**
+ * The page sections, in order. The keys are the race page's own section ids,
+ * so a link to #seats or #travel lands on the same section on every race.
+ */
 export const INDYCAR_RACE_PARTS = [
   { key: "glance", label: "At a glance" },
   { key: "tickets", label: "Tickets" },
-  { key: "where-to-sit", label: "Where to sit" },
-  { key: "getting-there", label: "Getting there" },
-  { key: "weekend", label: "Race weekend" },
-  { key: "tips", label: "Fan tips" },
-  { key: "faq", label: "FAQ" },
+  { key: "seats", label: "Seats" },
+  { key: "weekend", label: "Weekend" },
+  { key: "travel", label: "Travel" },
+  { key: "tips", label: "Tips" },
   { key: "sources", label: "Sources and photo credits" }
 ] as const
 
 type PartKey = (typeof INDYCAR_RACE_PARTS)[number]["key"]
 
-const partId = (key: PartKey) => indyCarSectionId(INDYCAR_RACE_ANCHOR, key)
+const partId = (key: PartKey) => key
 
 /** What the race page itself brings to the venue template. */
 export type IndyCarRaceExtras = {
   raceName?: string
   raceSlug?: string | null
-  /** The race's key facts block. */
-  keyFacts?: ReactNode
   /** Ticket rows from the catalogue, when there are any. */
   ticketRows?: ReactNode
   /** Says the race is cancelled or finished. */
@@ -85,6 +93,12 @@ export type IndyCarRaceExtras = {
   coordinates?: IndyCarCoordinates | null
   /** Finished or cancelled: no ticket button. */
   closed?: boolean
+  /** Race page content that belongs at the end of a section, by section. */
+  extraSections?: Partial<Record<RaceGuideSectionId, ReactNode>>
+  /** The jump nav is drawn by the race page, not by this template. */
+  withoutNav?: boolean
+  /** The red button on the nav, on a desktop, in the buy-now state. */
+  navCta?: { href: string; label: string } | null
 }
 
 function Part({
@@ -92,39 +106,35 @@ function Part({
   title,
   lead,
   aside,
+  tone,
   children
 }: {
-  partKey: PartKey
-  title?: string
+  partKey: Exclude<PartKey, "glance" | "sources">
+  title: string
   lead?: ReactNode
   aside?: ReactNode
+  tone?: "paper" | "stone" | "ink"
   children: ReactNode
 }) {
-  const id = partId(partKey)
-  const headingId = `${id}-heading`
   return (
-    <section
-      id={id}
-      aria-labelledby={headingId}
-      data-indycar-part={partKey}
-      className="min-w-0 scroll-mt-32 space-y-5"
+    <RaceGuideSection
+      id={partKey}
+      title={title}
+      tone={tone}
+      lead={
+        lead || aside ? (
+          <>
+            {lead}
+            {aside}
+          </>
+        ) : null
+      }
+      className="indycar-part"
     >
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-        <div className="min-w-0">
-          <h2 id={headingId} className="text-h2 font-semibold">
-            {title ??
-              INDYCAR_RACE_PARTS.find(part => part.key === partKey)!.label}
-          </h2>
-          {lead ? (
-            <div className="text-muted-foreground mt-1 max-w-[70ch]">
-              {lead}
-            </div>
-          ) : null}
-        </div>
-        {aside}
+      <div data-indycar-part={partKey} className="min-w-0 space-y-5">
+        {children}
       </div>
-      {children}
-    </section>
+    </RaceGuideSection>
   )
 }
 
@@ -173,14 +183,16 @@ export function IndyCarRaceTemplate({
   venue,
   raceName,
   raceSlug,
-  keyFacts,
   ticketRows,
   ticketNotice,
   seatingLink,
   fanTips,
   sessions = [],
   coordinates = null,
-  closed = false
+  closed = false,
+  extraSections,
+  withoutNav = false,
+  navCta = null
 }: { venue: IndyCarVenue } & IndyCarRaceExtras) {
   const page = venue.racePage
   if (venue.status !== "built" || !page) return null
@@ -224,270 +236,297 @@ export function IndyCarRaceTemplate({
     block => "days" in block && block.days.length > 0
   )
   const credits = venuePhotos(venue.slug)
-  const nav = INDYCAR_RACE_PARTS.filter(
-    part =>
-      part.key !== "sources" && (part.key !== "faq" || page.faq.length > 0)
-  ).map(part => ({ id: partId(part.key), label: part.label }))
+
+  const guideNav = guideNavItems([
+    "glance",
+    "tickets",
+    "seats",
+    "weekend",
+    "travel",
+    "tips"
+  ])
 
   return (
-    <div
-      data-indycar-race-summary=""
-      className="max-w-page px-gutter mx-auto w-full min-w-0"
-    >
-      <IndyCarSecNav items={nav} />
-      <div className="min-w-0 space-y-12 pt-8">
-        <Part
-          partKey="glance"
-          lead={
-            checked
-              ? `Checked ${checked}. Sources are listed at the end of the page.`
-              : null
-          }
-        >
-          <div className="indycar-glance">
-            <dl
-              data-indycar-at-a-glance=""
-              className="grid min-w-0 grid-cols-2 content-start gap-2 sm:gap-4 md:grid-cols-4"
-            >
-              {tiles.map(tile => (
-                <IndyCarFactTile key={tile.label} tile={tile} />
-              ))}
-            </dl>
-            <figure className="bg-card min-w-0 self-start overflow-hidden rounded-lg border">
-              <div className="p-3">
-                {maps ? (
-                  <IndyCarInlineMap
-                    map={maps.outline}
-                    id={`${venue.slug}-outline`}
-                  />
-                ) : (
-                  <IndyCarVenueArt venue={venue} />
-                )}
-              </div>
-              <figcaption className="space-y-1 border-t p-3">
-                {template?.trackCaption ? (
-                  <p className="text-sm font-semibold">
-                    {template.trackCaption}
-                  </p>
-                ) : null}
-                {maps ? <IndyCarMapCredit note="Our drawing." /> : null}
-              </figcaption>
-            </figure>
-          </div>
-          <IndyCarGuideSection
-            section={page.summary}
-            anchorPrefix={INDYCAR_RACE_ANCHOR}
-          />
-          {moreFacts.length > 0 ? (
-            <dl
-              data-indycar-more-facts=""
-              className="bg-card max-w-3xl divide-y rounded-lg border px-4"
-            >
-              {moreFacts.map(row => (
-                <div
-                  key={row.label}
-                  data-fact={row.label}
-                  className="flex min-w-0 flex-col gap-1 py-3 sm:flex-row sm:gap-4"
-                >
-                  <dt className="text-muted-foreground shrink-0 font-medium sm:w-48">
-                    {row.label}
-                  </dt>
-                  <dd className="min-w-0 break-words">
-                    <IndyCarText text={row.text} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
-          {page.atAGlance.note ? (
-            <p className="max-w-[70ch] break-words">
-              <IndyCarText text={page.atAGlance.note} />
-            </p>
-          ) : null}
-          {keyFacts}
-        </Part>
-
-        <Part
-          partKey="tickets"
-          lead={lead(tickets.lead)}
-          aside={
-            <div className="flex flex-wrap items-center gap-3">
-              {chip ? (
-                <StatusChip status={chip.status} label={chip.label} />
-              ) : null}
-              {checked ? (
-                <p className="text-muted-foreground inline-flex items-center gap-1.5 text-sm">
-                  <Check aria-hidden="true" className="size-4" />
-                  Checked{" "}
-                  {seller?.checkedOnLabel.replace(/^checked /, "") ??
-                    checked}{" "}
-                  on the official seller
-                </p>
-              ) : null}
-            </div>
-          }
-        >
-          {ticketNotice}
-          {template && template.priceCards.length > 0 ? (
-            <IndyCarPriceCards
-              cards={template.priceCards}
-              currency={template.race.currency}
-            />
-          ) : ticketRows || closed ? null : (
-            <TicketsEmptyState
-              raceName={raceName ?? page.title}
-              officialTicketUrl={seller?.sellerUrl}
-              officialLinkLabel={seller?.sellerName}
-              officialLinkNote="Opens the official seller's site in a new tab."
-              ticket={seller}
-            />
-          )}
-          {picker && picker.stands.length > 0 && template ? (
-            <IndyCarPriceSteps
-              stands={picker.stands}
-              currency={template.race.currency}
-              note={
-                picker.priceNote ??
-                `From the stands still on sale${checked ? ` on ${checked}` : ""}, at face value before fees.`
-              }
-            />
-          ) : null}
-          <IndyCarBlocks
-            blocks={tickets.rest}
-            caption={`${page.title} tickets`}
-          />
-          {page.tickets.sourceUrl ? (
-            <SourceLink href={page.tickets.sourceUrl} />
-          ) : null}
-          {ticketRows}
-          {!closed && seller ? (
-            <OfficialTicketLink
-              href={seller.sellerUrl}
-              label={template?.sellerCta ?? seller.sellerName}
-              note={`${seller.sellerName}. Opens in a new tab.`}
-              linkClassName="bg-brand text-brand-foreground hover:bg-brand-hover inline-flex min-h-11 items-center rounded-md px-4 font-semibold"
-            />
-          ) : null}
-        </Part>
-
-        <Part partKey="where-to-sit" lead={lead(seating.lead)}>
-          {picker && template ? (
-            <IndyCarSeatingPicker
-              slug={venue.slug}
-              seating={picker}
-              maps={
-                maps
-                  ? { desktop: maps.zonesDesktop, mobile: maps.zonesMobile }
-                  : null
-              }
-              art={
-                <IndyCarVenueArt
-                  venue={venue}
-                  note="The track only. Stands and zones are not marked on it."
+    <div data-indycar-race-summary="" className="rg-page min-w-0">
+      {withoutNav ? null : (
+        <RaceSectionNav
+          items={guideNav}
+          cta={navCta}
+          navAttributes={{ "data-indycar-secnav": "" }}
+        />
+      )}
+      <RaceGuideBareSection id="glance" label="At a glance" first>
+        <div className="indycar-glance">
+          <dl
+            data-indycar-at-a-glance=""
+            className="grid min-w-0 grid-cols-2 content-start gap-2 sm:gap-4 md:grid-cols-4"
+          >
+            {tiles.map(tile => (
+              <IndyCarFactTile key={tile.label} tile={tile} />
+            ))}
+          </dl>
+          <figure className="bg-card min-w-0 self-start overflow-hidden rounded-lg border">
+            <div className="p-3">
+              {maps ? (
+                <IndyCarInlineMap
+                  map={maps.outline}
+                  id={`${venue.slug}-outline`}
                 />
-              }
-              currency={template.race.currency}
-              tableTitle={picker.tableTitle ?? "Race Day reserved seats"}
-              checkedOn={checked}
-            />
-          ) : null}
-          <div className="grid min-w-0 gap-4 md:grid-cols-2">
-            {seated ? (
-              <IndyCarPhotoFigure
-                photo={seated}
-                mobileSrc={INDYCAR_WHERE_TO_SIT_MOBILE_SRC[venue.slug]}
-              />
-            ) : overview ? (
-              <IndyCarPhotoFigure
-                photo={overview}
-                mobileSrc={INDYCAR_OVERVIEW_MOBILE_SRC[venue.slug]}
-              />
-            ) : (
+              ) : (
+                <IndyCarVenueArt venue={venue} />
+              )}
+            </div>
+            <figcaption className="space-y-1 border-t p-3">
+              {template?.trackCaption ? (
+                <p className="text-sm font-semibold">{template.trackCaption}</p>
+              ) : null}
+              {maps ? <IndyCarMapCredit note="Our drawing." /> : null}
+            </figcaption>
+          </figure>
+        </div>
+        <IndyCarGuideSection
+          section={page.summary}
+          anchorPrefix={INDYCAR_RACE_ANCHOR}
+        />
+        {moreFacts.length > 0 ? (
+          <dl
+            data-indycar-more-facts=""
+            className="bg-card max-w-3xl divide-y rounded-lg border px-4"
+          >
+            {moreFacts.map(row => (
+              <div
+                key={row.label}
+                data-fact={row.label}
+                className="flex min-w-0 flex-col gap-1 py-3 sm:flex-row sm:gap-4"
+              >
+                <dt className="text-muted-foreground shrink-0 font-medium sm:w-48">
+                  {row.label}
+                </dt>
+                <dd className="min-w-0 break-words">
+                  <IndyCarText text={row.text} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+        {page.atAGlance.note ? (
+          <p className="max-w-[70ch] break-words">
+            <IndyCarText text={page.atAGlance.note} />
+          </p>
+        ) : null}
+        {extraSections?.glance}
+      </RaceGuideBareSection>
+
+      <Part
+        partKey="tickets"
+        title="Tickets"
+        tone="stone"
+        lead={lead(tickets.lead)}
+        aside={
+          <div className="flex flex-wrap items-center gap-3">
+            {chip ? (
+              <StatusChip status={chip.status} label={chip.label} />
+            ) : null}
+            {checked ? (
+              <p className="text-muted-foreground inline-flex items-center gap-1.5 text-sm">
+                <Check aria-hidden="true" className="size-4" />
+                Checked{" "}
+                {seller?.checkedOnLabel.replace(/^checked /, "") ?? checked} on
+                the official seller
+              </p>
+            ) : null}
+          </div>
+        }
+      >
+        {ticketNotice}
+        {template && template.priceCards.length > 0 ? (
+          <IndyCarPriceCards
+            cards={template.priceCards}
+            currency={template.race.currency}
+          />
+        ) : ticketRows || closed ? null : (
+          <TicketsEmptyState
+            raceName={raceName ?? page.title}
+            officialTicketUrl={seller?.sellerUrl}
+            officialLinkLabel={seller?.sellerName}
+            officialLinkNote="Opens the official seller's site in a new tab."
+            ticket={seller}
+          />
+        )}
+        {picker && picker.stands.length > 0 && template ? (
+          <IndyCarPriceSteps
+            stands={picker.stands}
+            currency={template.race.currency}
+            note={
+              picker.priceNote ??
+              `From the stands still on sale${checked ? ` on ${checked}` : ""}, at face value before fees.`
+            }
+          />
+        ) : null}
+        <IndyCarBlocks
+          blocks={tickets.rest}
+          caption={`${page.title} tickets`}
+        />
+        {page.tickets.sourceUrl ? (
+          <SourceLink href={page.tickets.sourceUrl} />
+        ) : null}
+        {ticketRows}
+        {!closed && seller ? (
+          <OfficialTicketLink
+            href={seller.sellerUrl}
+            label={template?.sellerCta ?? seller.sellerName}
+            note={`${seller.sellerName}. Opens in a new tab.`}
+            linkClassName="bg-brand text-brand-foreground hover:bg-brand-hover inline-flex min-h-11 items-center rounded-md px-4 font-semibold"
+          />
+        ) : null}
+        {extraSections?.tickets}
+      </Part>
+
+      <Part
+        partKey="seats"
+        title={`Where to sit at ${venue.name}`}
+        lead={lead(seating.lead)}
+      >
+        {picker && template ? (
+          <IndyCarSeatingPicker
+            slug={venue.slug}
+            seating={picker}
+            maps={
+              maps
+                ? { desktop: maps.zonesDesktop, mobile: maps.zonesMobile }
+                : null
+            }
+            art={
               <IndyCarVenueArt
                 venue={venue}
-                shape="photo"
-                className="self-start"
+                note="The track only. Stands and zones are not marked on it."
               />
-            )}
-            <div className="min-w-0 space-y-4">
-              <IndyCarBlocks blocks={seatingRest} caption="Where to sit" />
-            </div>
-          </div>
-          {page.whereToSit.sourceUrl ? (
-            <SourceLink href={page.whereToSit.sourceUrl} />
-          ) : null}
-          {seatingLink}
-        </Part>
-
-        <Part partKey="getting-there" lead={lead(gettingThereLead)}>
-          <IndyCarGettingThere
-            venue={venue}
-            circuitType={circuitTypeForSlug(venue.slug)}
-            coordinates={coordinates}
+            }
+            currency={template.race.currency}
+            tableTitle={picker.tableTitle ?? "Race Day reserved seats"}
+            checkedOn={checked}
           />
-        </Part>
-
-        <Part
-          partKey="weekend"
-          lead={lead(weekend.lead)}
-          aside={
-            template?.race.scheduleProvisional ? (
-              <StatusChip status="coming_soon" label="Provisional schedule" />
-            ) : null
-          }
-        >
-          <IndyCarBlocks
-            blocks={weekend.rest}
-            caption={page.schedule.title}
-            raceDays={venue.raceDays}
-          />
-          <RaceSessionTable sessions={sessions} />
-          {sessions.length === 0 ? (
-            <IndyCarPendingNote
-              title={
-                hasDays
-                  ? "2027 session times: not published yet."
-                  : "2027 times not published yet."
-              }
-            >
-              <p>We add them once the organiser publishes them.</p>
-              {page.schedule.sourceUrl ? (
-                <SourceLink
-                  href={page.schedule.sourceUrl}
-                  label="Official schedule"
-                />
-              ) : null}
-            </IndyCarPendingNote>
-          ) : null}
-          <IndyCarGuideSection
-            section={page.lastRace}
-            anchorPrefix={INDYCAR_RACE_ANCHOR}
-          />
-        </Part>
-
-        <Part partKey="tips" lead="From the organisers' own guidance, dated.">
-          <IndyCarGuideSection
-            section={page.raceDayTips}
-            anchorPrefix={INDYCAR_RACE_ANCHOR}
-          />
-          <IndyCarGuideSection
-            section={page.whatToBring}
-            anchorPrefix={INDYCAR_RACE_ANCHOR}
-          />
-          <IndyCarFanReports
-            fan={page.fansSay}
-            anchorPrefix={INDYCAR_RACE_ANCHOR}
-          />
-          {fanTips}
-        </Part>
-
-        {page.faq.length > 0 ? (
-          <Part partKey="faq">
-            <IndyCarFaqAccordion items={page.faq} />
-          </Part>
         ) : null}
+        <div className="grid min-w-0 gap-4 md:grid-cols-2">
+          {seated ? (
+            <IndyCarPhotoFigure
+              photo={seated}
+              mobileSrc={INDYCAR_WHERE_TO_SIT_MOBILE_SRC[venue.slug]}
+            />
+          ) : overview ? (
+            <IndyCarPhotoFigure
+              photo={overview}
+              mobileSrc={INDYCAR_OVERVIEW_MOBILE_SRC[venue.slug]}
+            />
+          ) : (
+            <IndyCarVenueArt
+              venue={venue}
+              shape="photo"
+              className="self-start"
+            />
+          )}
+          <div className="min-w-0 space-y-4">
+            <IndyCarBlocks blocks={seatingRest} caption="Where to sit" />
+          </div>
+        </div>
+        {page.whereToSit.sourceUrl ? (
+          <SourceLink href={page.whereToSit.sourceUrl} />
+        ) : null}
+        {seatingLink}
+        {extraSections?.seats}
+      </Part>
 
-        <Part partKey="sources">
+      <Part
+        partKey="weekend"
+        title="Race weekend"
+        lead={lead(weekend.lead)}
+        aside={
+          template?.race.scheduleProvisional ? (
+            <StatusChip status="coming_soon" label="Provisional schedule" />
+          ) : null
+        }
+      >
+        <IndyCarBlocks
+          blocks={weekend.rest}
+          caption={page.schedule.title}
+          raceDays={venue.raceDays}
+        />
+        <RaceSessionTable sessions={sessions} />
+        {sessions.length === 0 ? (
+          <IndyCarPendingNote
+            title={
+              hasDays
+                ? "2027 session times: not published yet."
+                : "2027 times not published yet."
+            }
+          >
+            <p>We add them once the organiser publishes them.</p>
+            {page.schedule.sourceUrl ? (
+              <SourceLink
+                href={page.schedule.sourceUrl}
+                label="Official schedule"
+              />
+            ) : null}
+          </IndyCarPendingNote>
+        ) : null}
+        <IndyCarGuideSection
+          section={page.lastRace}
+          anchorPrefix={INDYCAR_RACE_ANCHOR}
+        />
+        {extraSections?.weekend}
+      </Part>
+
+      <Part
+        partKey="travel"
+        title="Getting there and where to stay"
+        lead={lead(gettingThereLead)}
+      >
+        <IndyCarGettingThere
+          venue={venue}
+          circuitType={circuitTypeForSlug(venue.slug)}
+          coordinates={coordinates}
+        />
+        {extraSections?.travel}
+      </Part>
+
+      <Part
+        partKey="tips"
+        title="Before you go"
+        lead="From the organisers' own guidance, dated."
+      >
+        <IndyCarGuideSection
+          section={page.raceDayTips}
+          anchorPrefix={INDYCAR_RACE_ANCHOR}
+        />
+        <IndyCarGuideSection
+          section={page.whatToBring}
+          anchorPrefix={INDYCAR_RACE_ANCHOR}
+        />
+        <IndyCarFanReports
+          fan={page.fansSay}
+          anchorPrefix={INDYCAR_RACE_ANCHOR}
+        />
+        {fanTips}
+        {page.faq.length > 0 ? (
+          <div className="space-y-3" data-indycar-part="faq">
+            <h3 className="rg-h3">Frequently asked questions</h3>
+            <IndyCarFaqAccordion items={page.faq} />
+          </div>
+        ) : null}
+        {extraSections?.tips}
+      </Part>
+
+      <section
+        id="sources"
+        aria-labelledby="sources-heading"
+        data-indycar-part="sources"
+        data-race-section="sources"
+        className="rg-endnote min-w-0"
+      >
+        <div className="rg-wrap space-y-6">
+          <h2 id="sources-heading" tabIndex={-1} className="rg-h3">
+            Sources and photo credits
+          </h2>
           <IndyCarSourceList sources={page.sources} />
           {venue.circuitGuide ? (
             <div className="space-y-3">
@@ -508,8 +547,8 @@ export function IndyCarRaceTemplate({
             </ul>
             {maps ? <IndyCarMapCredit note="Maps: our drawings." /> : null}
           </div>
-        </Part>
-      </div>
+        </div>
+      </section>
     </div>
   )
 }

@@ -110,7 +110,11 @@ describe("editorial contrast", () => {
     expect(token(light, "brand-foreground")).toBe("#ffffff")
     expect(token(light, "brand-hover")).toBe("#6f4522")
     expect(token(light, "brand-pressed")).toBe("#4a2f17")
-    expect(css).not.toMatch(/#e10600|#b50500/i)
+    // Red is the buy-now colour only. It lives in the --cta tokens and
+    // nowhere else in the sheet, so nothing else can pick it up.
+    expect(css.match(/#e10600/gi)).toHaveLength(1)
+    expect(css.match(/#b50500/gi)).toHaveLength(1)
+    expect(css.match(/#8f0400/gi)).toHaveLength(1)
 
     // Buttons: label on fill, every state.
     for (const fill of ["#8b5a2e", "#6f4522", "#4a2f17"]) {
@@ -143,6 +147,56 @@ describe("editorial contrast", () => {
     expect(readSource("components/ui/button.tsx")).toContain(
       "bg-brand text-brand-foreground hover:bg-brand-hover"
     )
+  })
+
+  it("keeps red for live ticket buying: white label on every state, one token set", () => {
+    expect(token(light, "cta")).toBe("#e10600")
+    expect(token(light, "cta-foreground")).toBe("#ffffff")
+    expect(token(light, "cta-hover")).toBe("#b50500")
+    expect(token(light, "cta-pressed")).toBe("#8f0400")
+    // Button text is 16px semibold or larger on a filled button; the rule is
+    // white at 4.5:1 or better on the fill in every state, which holds.
+    for (const fill of ["#e10600", "#b50500", "#8f0400"]) {
+      expect(contrastRatio("#ffffff", fill)).toBeGreaterThanOrEqual(4.5)
+    }
+    // Red is a fill, never text, border or icon colour.
+    const config = readSource("tailwind.config.ts")
+    expect(config).toContain("cta:")
+    const sources = [
+      readSource("styles/race-guide.css"),
+      readSource("components/races/guide/race-section-nav.tsx")
+    ].join("\n")
+    expect(sources).not.toMatch(/text-cta|border-cta|fill-cta|stroke-cta/)
+    expect(sources).not.toMatch(/#e10600/i)
+  })
+
+  it("keeps every ticket status chip pair at 4.5:1 in light and dark", () => {
+    const sheet = readSource("styles/race-guide.css")
+    const pairs = (scope: string) =>
+      [
+        ...sheet.matchAll(
+          new RegExp(
+            `${scope.replace(".", "\\.")} \\.rg-status\\[data-state="([a-z-]+)"\\] \\{\\s*--status-fg: (#[0-9a-f]{6});\\s*--status-bg: (#[0-9a-f]{6});`,
+            "g"
+          )
+        )
+      ].map(match => [match[1], match[2], match[3]] as const)
+    const light = [
+      ...sheet.matchAll(
+        /^\.rg-status\[data-state="([a-z-]+)"\] \{\s*--status-fg: (#[0-9a-f]{6});\s*--status-bg: (#[0-9a-f]{6});/gm
+      )
+    ].map(match => [match[1], match[2], match[3]] as const)
+    const dark = pairs(".dark")
+    expect(light.map(pair => pair[0]).sort()).toEqual([
+      "limited",
+      "not-on-sale",
+      "on-sale",
+      "sold-out"
+    ])
+    expect(dark).toHaveLength(4)
+    for (const [state, fg, bg] of [...light, ...dark]) {
+      expect(contrastRatio(fg, bg), state).toBeGreaterThanOrEqual(4.5)
+    }
   })
 
   it("uses the flag mark and drops the failing chrome colours", () => {

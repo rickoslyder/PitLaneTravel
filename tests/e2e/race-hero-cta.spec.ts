@@ -116,7 +116,7 @@ test.describe("race hero CTAs", () => {
       })
       .click()
 
-    await expect(page).toHaveURL(/[?&]tab=tickets(?:&|$)/)
+    await expect(page).toHaveURL(/#tickets$/)
     await expect(page.getByText("Yas Marina grandstand")).toBeVisible()
 
     const waitlist = page.getByRole("link", {
@@ -207,11 +207,11 @@ test.describe("race hero CTAs", () => {
       })
       .click()
 
-    await expect(page).toHaveURL(/[?&]tab=tickets(?:&|$)/)
-    await expect(page.locator("#tab-content")).toContainText(
+    await expect(page).toHaveURL(/#tickets$/)
+    await expect(page.locator("#tickets")).toContainText(
       "On sale at Formula E"
     )
-    await expect(page.locator("#tab-content")).not.toContainText(
+    await expect(page.locator("#tickets")).not.toContainText(
       "Loading tickets"
     )
     await expect(

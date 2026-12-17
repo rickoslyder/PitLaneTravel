@@ -1,3 +1,4 @@
+import { publishRaceTab } from "@/lib/race-tab-event"
 import { RaceWithDetails } from "@/types/race"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -15,11 +16,7 @@ import { RaceCircuitImage } from "@/components/races/race-circuit-image"
 import { RaceHeroFallback } from "@/components/races/race-hero-fallback"
 import { RaceTicketStatusChip } from "@/components/races/ticket-status-chip"
 import { CIRCUIT_TYPE_LABELS } from "@/data/indycar-circuit-types"
-import {
-  VENUE_TICKETS_ANCHOR,
-  VENUE_TRAVEL_ANCHOR,
-  type RaceVenueHero
-} from "./race-venue-hero"
+import { type RaceVenueHero } from "./race-venue-hero"
 import {
   RaceVenueHeroCaption,
   RaceVenueHeroCredits,
@@ -70,7 +67,8 @@ interface RaceHeroProps {
   race: RaceWithDetails
   userId?: string | null
   existingTripId?: string
-  onTabChange: (tab: string) => void
+  /** Jumps to a section of the page. Defaults to the guide's own jump. */
+  onTabChange?: (tab: string) => void
   ticketListings?: TicketListingState
   finishedRaceFollowOn?: FinishedRaceFollowOn | null
   /** Set on venue race pages: photo-first layout with the guide's own title. */
@@ -81,7 +79,7 @@ interface RaceHeroProps {
 
 export function RaceHero({
   race,
-  onTabChange,
+  onTabChange = publishRaceTab,
   ticketListings = "listed",
   finishedRaceFollowOn,
   venue = null,
@@ -229,15 +227,8 @@ export function RaceHero({
 
   if (venue) {
     const photo = photoFailed ? null : venue.photo
-    // The venue page has these as sections, not tabs. Before the page below
-    // has arrived, the tab event still reaches it.
-    const goToSection = (tab: string) => {
-      const anchor =
-        tab === "tickets" ? VENUE_TICKETS_ANCHOR : VENUE_TRAVEL_ANCHOR
-      const section = document.getElementById(anchor)
-      if (section) section.scrollIntoView()
-      else onTabChange(tab)
-    }
+    // The page has these as sections; the guide's jump nav scrolls to them.
+    const goToSection = (tab: string) => onTabChange(tab)
     const chip =
       "inline-flex min-w-0 items-center gap-1.5 rounded-full border border-white/45 bg-black/55 px-2.5 py-0.5 text-sm font-medium leading-5 text-white"
 

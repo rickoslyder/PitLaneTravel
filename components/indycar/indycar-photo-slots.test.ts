@@ -98,16 +98,8 @@ describe.each(built.map(venue => [venue.slug, venue] as const))(
 
       const html = render(createElement(IndyCarRaceTemplate, { venue }))
       const places = {
-        overview: between(
-          html,
-          "indycar-race-where-to-sit",
-          "indycar-race-getting-there"
-        ),
-        "getting-there": between(
-          html,
-          "indycar-race-getting-there",
-          "indycar-race-weekend"
-        )
+        overview: between(html, "seats", "weekend"),
+        "getting-there": between(html, "travel", "tips")
       }
       for (const [name, held] of Object.entries(places)) {
         const photo = set?.[name as keyof typeof places]

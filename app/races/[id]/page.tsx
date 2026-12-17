@@ -214,7 +214,7 @@ export default async function RacePage({ params }: RacePageProps) {
   })
 
   return (
-    <div className="max-w-page sm:px-gutter mx-auto w-full space-y-8 sm:py-8">
+    <div className="w-full">
       {heroPreload ? (
         <link
           rel="preload"
@@ -224,7 +224,7 @@ export default async function RacePage({ params }: RacePageProps) {
           fetchPriority="high"
         />
       ) : null}
-      <div className="px-4 sm:px-0">
+      <div className="max-w-page px-gutter mx-auto w-full py-4 sm:py-6">
         <RaceTrail
           items={raceDetailTrail(
             // A venue page writes the series as its own heading does.
@@ -243,16 +243,18 @@ export default async function RacePage({ params }: RacePageProps) {
           }}
         />
       ) : null}
-      <RaceHeroIsland
-        race={raceRow}
-        ticketListings={publicTicketListingState({
-          hasListings: hasTicketListings,
-          slug: raceRow.slug
-        })}
-        finishedRaceFollowOn={finishedRaceFollowOn}
-        venue={venueHero}
-        nightPhoto={raceNightHero(raceRow.slug)}
-      />
+      <div className="max-w-page sm:px-gutter mx-auto w-full pb-8">
+        <RaceHeroIsland
+          race={raceRow}
+          ticketListings={publicTicketListingState({
+            hasListings: hasTicketListings,
+            slug: raceRow.slug
+          })}
+          finishedRaceFollowOn={finishedRaceFollowOn}
+          venue={venueHero}
+          nightPhoto={raceNightHero(raceRow.slug)}
+        />
+      </div>
       <Suspense
         fallback={<div aria-hidden="true" style={{ minHeight: "50vh" }} />}
       >

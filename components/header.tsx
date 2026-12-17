@@ -108,6 +108,7 @@ export default function Header() {
 
   return (
     <header
+      data-site-header=""
       className={`sticky top-0 z-50 transition-colors ${
         isScrolled
           ? "bg-background/80 shadow-sm backdrop-blur-sm"

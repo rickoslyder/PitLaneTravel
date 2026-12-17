@@ -70,18 +70,15 @@ describe("batch A venue race pages", () => {
       const links = [
         ...nav.slice(0, nav.indexOf("</nav>")).matchAll(/href="#([a-z-]+)"/g)
       ].map(match => match[1])
-      expect(links, venue.slug).toEqual(
-        [
-          "glance",
-          "tickets",
-          "where-to-sit",
-          "getting-there",
-          "weekend",
-          "tips",
-          "faq"
-        ].map(key => `indycar-race-${key}`)
-      )
-      expect(html.match(/data-indycar-part=/g), venue.slug).toHaveLength(8)
+      expect(links, venue.slug).toEqual([
+        "glance",
+        "tickets",
+        "seats",
+        "weekend",
+        "travel",
+        "tips"
+      ])
+      expect(html.match(/data-indycar-part=/g), venue.slug).toHaveLength(7)
       expect(html.match(/data-tile-state=/g), venue.slug).toHaveLength(8)
       const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(match => match[1])
       expect(
@@ -120,8 +117,8 @@ describe("batch A venue race pages", () => {
       const html = pages[index]
       const set = photos(venue)
       const travel = html.slice(
-        html.indexOf('id="indycar-race-getting-there"'),
-        html.indexOf('id="indycar-race-weekend"')
+        html.indexOf('id="travel"'),
+        html.indexOf('id="tips"')
       )
       expect(travel, venue.slug).toContain(`src="${set["getting-there"]!.src}"`)
       expect(travel, venue.slug).toContain("data-indycar-photo=")

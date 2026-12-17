@@ -50,19 +50,16 @@ describe("venue race page layout", () => {
       const links = [
         ...nav.slice(0, nav.indexOf("</nav>")).matchAll(/href="#([a-z-]+)"/g)
       ].map(match => match[1])
-      expect(links).toEqual(
-        [
-          "glance",
-          "tickets",
-          "where-to-sit",
-          "getting-there",
-          "weekend",
-          "tips",
-          "faq"
-        ].map(key => `indycar-race-${key}`)
-      )
+      expect(links).toEqual([
+        "glance",
+        "tickets",
+        "seats",
+        "weekend",
+        "travel",
+        "tips"
+      ])
       expect(nav.match(/aria-current="true"/g)).toHaveLength(1)
-      for (const id of [...links, "indycar-race-sources"]) {
+      for (const id of [...links, "sources"]) {
         expect(html).toContain(
           `<section id="${id}" aria-labelledby="${id}-heading"`
         )
@@ -250,8 +247,8 @@ describe("Barcelona page", () => {
     expect(barcelona).toContain("indycar-overview-1800.webp")
     expect(barcelona).toContain(INDYCAR_OVERVIEW_MOBILE_SRC[BCN.slug])
     const travel = barcelona.slice(
-      barcelona.indexOf('id="indycar-race-getting-there"'),
-      barcelona.indexOf('id="indycar-race-weekend"')
+      barcelona.indexOf('id="travel"'),
+      barcelona.indexOf('id="tips"')
     )
     expect(travel).toContain(
       `src="${INDYCAR_VENUE_PHOTOS[BCN.slug]["getting-there"]!.src}"`
@@ -276,7 +273,7 @@ describe("Barcelona page", () => {
 describe("missing and empty states", () => {
   it("fills every section for a venue with no photo, map or template", () => {
     const html = page(FIXTURE_VENUE)
-    expect(html.match(/data-indycar-part=/g)).toHaveLength(8)
+    expect(html.match(/data-indycar-part=/g)).toHaveLength(7)
     // The fixture venue has no outline either: the series card stands in.
     expect(html).toContain('data-indycar-art="card"')
     expect(html).toContain("data-race-image-fallback")
@@ -637,14 +634,14 @@ describe("Batch C photographs", () => {
       const set = INDYCAR_VENUE_PHOTOS[slug]!
       const html = page(venue)
       const travel = html.slice(
-        html.indexOf('id="indycar-race-getting-there"'),
-        html.indexOf('id="indycar-race-weekend"')
+        html.indexOf('id="travel"'),
+        html.indexOf('id="tips"')
       )
       expect(travel, slug).toContain(`src="${set["getting-there"]!.src}"`)
       expect(travel, slug).toContain("data-indycar-photo=")
       const sit = html.slice(
-        html.indexOf('id="indycar-race-where-to-sit"'),
-        html.indexOf('id="indycar-race-getting-there"')
+        html.indexOf('id="seats"'),
+        html.indexOf('id="weekend"')
       )
       const seated = set["where-to-sit"] ?? set.overview!
       expect(sit, slug).toContain(`src="${seated.src}"`)
