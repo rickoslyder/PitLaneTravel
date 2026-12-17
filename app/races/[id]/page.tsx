@@ -42,6 +42,9 @@ import {
 } from "@/lib/site-metadata"
 import { raceHasTicketListingsAction } from "@/actions/db/ticket-listing-actions"
 import { getRaceTicketsAction } from "@/actions/db/tickets-actions"
+import { raceTicketsForRace } from "@/lib/race-tickets-view-model"
+import { officialTicketStatusEntry } from "@/lib/public-ticket-status"
+import { officialTicketOffer } from "@/config/official-ticket-sellers"
 import { getRacePackagesAction } from "@/actions/db/ticket-packages-actions"
 import type { TicketData } from "@/components/races/tickets/use-tickets"
 import { publicTicketListingState } from "@/lib/public-ticket-status"
@@ -184,12 +187,28 @@ export default async function RacePage({ params }: RacePageProps) {
 
   const raceRow = data.race
   const asOf = new Date()
-  const [hasTicketListings, finishedRaceFollowOn] = await Promise.all([
-    raceHasTicketListingsAction(raceRow.id),
-    raceHasFinished(raceRow, asOf)
-      ? finishedRaceFollowOnFor(raceRow, asOf)
-      : Promise.resolve(null)
-  ])
+  const [hasTicketListings, finishedRaceFollowOn, heroTicketsResult] =
+    await Promise.all([
+      raceHasTicketListingsAction(raceRow.id),
+      raceHasFinished(raceRow, asOf)
+        ? finishedRaceFollowOnFor(raceRow, asOf)
+        : Promise.resolve(null),
+      // The hero button is red only when something can be bought, so the hero
+      // needs the same ticket state the Tickets section works out.
+      getRaceTicketsAction(raceRow.id)
+    ])
+  const heroTickets = raceTicketsForRace({
+    race: raceRow,
+    rows: (heroTicketsResult.isSuccess
+      ? (heroTicketsResult.data ?? [])
+      : []) as TicketData["tickets"],
+    checked: officialTicketStatusEntry(raceRow.slug) ?? null,
+    storeOffer: officialTicketOffer({
+      seriesSlug: raceRow.series?.slug,
+      season: raceRow.season
+    }),
+    finished: raceHasFinished(raceRow, asOf)
+  })
   const venueHero = indyCarHeroModel(raceRow)
   const heroImage = raceCardImage(raceRow)
   // A venue hero, a map illustration and a photograph with its own crops all

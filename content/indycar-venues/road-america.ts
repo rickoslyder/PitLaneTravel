@@ -646,7 +646,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "Preferred parking:",
-              text: "US$35, Thursday to Sunday, with walk-in paddock access."
+              text: "US$35, Thursday to Sunday, with walk-in paddock access. It is near the VIP Tower."
             },
             {
               lead: "Club parking:",

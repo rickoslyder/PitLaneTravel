@@ -255,7 +255,11 @@ describe("series race page server HTML", () => {
     expect(html).not.toContain("Tickets on sale now")
     expect(html).not.toContain(">Available<")
     expect(html).toContain("checked December 17, 2026")
-    expect(html).toContain("Not an affiliate link")
+    expect(html).toContain("Opens grandprix.com.au.")
+    expect(html).toMatch(
+      /Official seller\. PitLane Travel doesn(?:'|&#x27;)t sell tickets or earn from this link\./
+    )
+    expect(html).not.toContain("Not an affiliate link")
   })
 
   it("hides the empty Ticket Packages sub-tab when a race has no packages", () => {

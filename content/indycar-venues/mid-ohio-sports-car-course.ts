@@ -31,6 +31,7 @@ const A_TO_Z = "https://www.midohio.com/azinfoguide"
 const FAN_GUIDE = "https://www.midohio.com/fanguide"
 const CAMPING = "https://www.midohio.com/camping"
 const FACILITY_MAP = "https://www.midohio.com/facilitymap"
+const PREFERRED_HOTEL = "https://www.midohio.com/info-m"
 const INDYCAR_EVENT_2027 = "https://www.indycar.com/Schedule/2027/Mid-Ohio"
 const INDYCAR_EVENT_2026 = "https://www.indycar.com/Schedule/2026/Mid-Ohio"
 const RACE_REPORT_2026 = "https://www.indycar.com/news/2026/07/07-05-mo-race"
@@ -569,7 +570,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "Airports named by the circuit:",
-              text: "Cleveland Hopkins, John Glenn Columbus and Mansfield Lahm (small aircraft)."
+              text: "Cleveland Hopkins (hire a car and take I-71 south), John Glenn Columbus (hire a car and take I-71 to exit 165, OH-97) and Mansfield Lahm (small aircraft)."
             },
             {
               lead: "Gates:",
@@ -609,7 +610,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Parking:",
-              text: "general parking is free, in the southeast near Gate 3."
+              text: "general parking is free, in the southeast near Gate 3. Motorcycles can park in the infield without a pass. Disabled parking is in the infield and along the Boulevard."
             },
             { lead: "Infield passes:", text: "limited, and you need a spectator ticket." },
             { lead: "Shuttles:", text: "run at most events. 2027: Not listed yet." },
@@ -645,14 +646,14 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "Bellville and Mansfield:",
-              text: "about 11.3 km (7 miles), about 19 minutes by car."
+              text: "about 11.3 km (7 miles), about 19 minutes by car. The track's preferred hotel, the Quality Inn & Suites Bellville-Mansfield, is about 11 km (7 miles) away."
             }
           ]
         }
       },
       {
         paragraphs: [
-          "The circuit points to Destination Mansfield for places to stay: 800-642-8282. Hotel names and rates: Not listed yet. Mid-Ohio has no official accommodation list for the IndyCar race beyond that."
+          "The circuit points to Destination Mansfield for places to stay: 800-642-8282. Rates: Not listed yet. Mid-Ohio has no official accommodation list for the IndyCar race beyond that and its one preferred hotel."
         ]
       },
       {
@@ -709,8 +710,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           source("fan guide", FAN_GUIDE),
           ", ",
           source("camping", CAMPING),
+          ", ",
+          source("facility map", FACILITY_MAP),
           " and ",
-          source("facility map", FACILITY_MAP)
+          source("preferred hotel", PREFERRED_HOTEL)
         ]
       },
       {
@@ -867,13 +870,16 @@ const TEMPLATE: IndyCarTemplate = {
       code: "CMH",
       name: "John Glenn Columbus",
       distanceKm: 99.4,
-      notes: ["About 81 minutes by road."]
+      notes: [
+        "About 81 minutes by road.",
+        "Hire a car and take I-71 to exit 165 (OH-97)."
+      ]
     },
     {
       code: "CLE",
       name: "Cleveland Hopkins",
       distanceKm: 129.6,
-      notes: ["About 100 minutes by road."]
+      notes: ["About 100 minutes by road.", "Hire a car and take I-71 south."]
     },
     {
       code: "MFD",
@@ -887,7 +893,7 @@ const TEMPLATE: IndyCarTemplate = {
     {
       name: "Bellville and Mansfield",
       distanceKm: 11.3,
-      note: "About 19 minutes by car."
+      note: "About 19 minutes by car. The track's preferred hotel, the Quality Inn & Suites Bellville-Mansfield, is about 11 km (7 miles) away."
     }
   ],
   travelModes: [

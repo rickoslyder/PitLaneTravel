@@ -117,7 +117,9 @@ describe("not_on_sale ticket card", () => {
 
     expect(links).toHaveLength(1)
     expect(links[0]).toContain('href="/go/7"')
-    expect(links[0]).toContain("bg-brand")
+    expect(links[0]).toContain("bg-foreground")
+    expect(links[0]).not.toContain("bg-cta")
+    expect(links[0]).not.toContain("data-race-buy")
     expect(links[0]).toContain("Buy from official seller")
     expect(html).not.toContain("Join official waitlist")
     expect(html).not.toContain("Official ticket page")

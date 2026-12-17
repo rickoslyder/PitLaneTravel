@@ -652,7 +652,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "St. Louis Lambert airport:",
-              text: "about 30 km (19 miles), about 29 minutes by road."
+              text: "about 30 km (19 miles), about 29 minutes by road. Take I-70 East across the Stan Musial Veterans Memorial Bridge, then I-55 North, and leave at the IL-203 North exit."
             },
             {
               lead: "Downtown St. Louis:",
@@ -700,7 +700,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
               text: "advance purchase only in 2026. It sits about 183 m (0.1 miles) past the main gate."
             },
             { lead: 'Day-of "North 40" lot:', text: "US$10 cash in 2026." },
-            { lead: "Motorcycles:", text: "US$10 cash in 2026." }
+            { lead: "Motorcycles:", text: "US$10 cash in 2026." },
+            {
+              lead: "Suite/VIP and Brown South lots:",
+              text: "advance purchase only in 2026."
+            }
           ]
         }
       },
@@ -953,7 +957,10 @@ const TEMPLATE: IndyCarTemplate = {
       code: "STL",
       name: "St. Louis Lambert",
       distanceKm: 30,
-      notes: ["About 29 minutes by road."]
+      notes: [
+        "About 29 minutes by road.",
+        "Take I-70 East across the Stan Musial Veterans Memorial Bridge, then I-55 North, and leave at the IL-203 North exit."
+      ]
     }
   ],
   stayAreas: [

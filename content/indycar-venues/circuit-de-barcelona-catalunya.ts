@@ -667,10 +667,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       {
         list: {
           items: [
-            "Extra Rodalies trains every 10–15 minutes at peak on R2 Nord and R11.",
-            "A free circuit bus from Montmeló station (near Gate 6) and from Parets (near Gate 7), from 8:00 AM Friday to Sunday.",
-            "Paid Sagalés coaches to Gate 3 from Barcelona Estació del Nord (from 7:45 AM) and from Lloret de Mar on Saturday and Sunday.",
-            "Spectator parking, booked online in advance."
+            "Extra Rodalies trains every 10–15 minutes at peak on R2 Nord and R11. In 2026 that meant up to 470 trains and 200,000 extra seats over the three days.",
+            "A free circuit bus from Montmeló station (near Gate 6) and from Parets (near Gate 7), from 8:00 AM Friday to Sunday. In 2026 the Montmeló stop was near Gate 6, on Calle Can Esteve. The Parets bus ran from Av. Josep Tarradellas at Calle Ramón y Cajal to a stop on Calle Impremta near Gate 7.",
+            "Paid Sagalés coaches to Gate 3 from Barcelona Estació del Nord (C/ Alí Bei 80, next to Arc de Triomf, from 7:45 AM) and from Lloret de Mar on Saturday and Sunday. In 2026 you booked at sagales.com.",
+            "Spectator parking, booked online in advance. In 2026, without it you could not drive up to the circuit perimeter. Motorbikes parked free, in H1 and the spectator car park.",
+            "In 2026, taxi ranks were near Gate 1 (West) and Gate 3 (East). Only the Gate 3 rank operated when you left."
           ]
         }
       },

@@ -22,6 +22,9 @@ const SPRING_WEEKEND = "https://www.kansasspeedway.com/events/nos-spring/"
 const PARKING =
   "https://www.kansasspeedway.com/accordions/parking-directions-rideshare/"
 const FAQS = "https://www.kansasspeedway.com/faqs/"
+const TRANSPORTATION = "https://www.kansasspeedway.com/transportation/"
+const RIDE_SHARE_MAP_2026 =
+  "https://www.kansasspeedway.com/wp-content/uploads/sites/1036/2026/09/15/KSC-26-1993969-Ride-Share-amp-Hotel-Shuttle-Map-F.pdf"
 const MAPS = "https://www.kansasspeedway.com/maps/"
 const TRACK_HISTORY = "https://www.kansasspeedway.com/track-history/"
 const INDYCAR_KANSAS_2027 =
@@ -540,14 +543,22 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         list: {
           title: "Driving and parking",
           items: [
-            { lead: "From I-70:", text: "take exit 410 (110th Street)." },
+            "The arrival and parking rules below are the speedway's usual race-day rules. An IndyCar plan for 2027 is not published yet.",
+            {
+              lead: "From I-70:",
+              text: "take exit 410 (110th Street). Usually, you are routed to Speedway Boulevard, and attendants direct you to Talladega Drive."
+            },
             {
               lead: "Other approaches:",
-              text: "State Avenue, and I-435 and Parallel Parkway."
+              text: "State Avenue, and I-435 and Parallel Parkway. Usually, from east of I-435 you take State Avenue west. From I-435, expect delays: officials close the State Avenue exit when it backs up, so the speedway recommends the Parallel Parkway exit, then 110th Street (turn left near Target and JCPenney) back to State Avenue."
             },
             {
               lead: "Parking:",
-              text: "free grass lots, first come, first served. How early to arrive: Not listed yet."
+              text: "free grass lots, first come, first served. Usually, you use all lanes on State Avenue, and entry gates close from east to west as the lots fill. Do not park south of Speedway Boulevard. How early to arrive: Not listed yet."
+            },
+            {
+              lead: "Premium parking passes:",
+              text: "usually physical only, with no digital passes. They are mailed up to three weeks before the race, and after that they are sold in person at the box office at 400 Speedway Blvd."
             }
           ]
         }
@@ -557,13 +568,16 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Rideshare:",
-              text: "the Transportation Plaza near Gate C."
+              text: "the Transportation Plaza near Gate C. Usually, taxis, hotel shuttles and rideshare cars come in from Village West Parkway onto Martinsville Drive, then west on Daytona Drive and right onto Talladega Drive."
             },
             {
               lead: "Airport:",
               text: "Kansas City International Airport (MCI). Hire a car, or take a taxi or rideshare. The road distance from the airport to the speedway: Not listed yet."
             },
-            { lead: "Train or bus:", text: "Not listed yet." }
+            {
+              lead: "Train or bus:",
+              text: "usually there is no dedicated race-day transit to the speedway. Check RideKC for race-day service before you travel."
+            }
           ]
         }
       }
@@ -584,7 +598,18 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         list: {
           title: "Rideshare",
           items: [
-            "Rideshare drop-off and pick-up is at the Transportation Plaza near Gate C."
+            "Rideshare drop-off and pick-up is at the Transportation Plaza near Gate C.",
+            "Usually, taxis, hotel shuttles and rideshare cars come in from Village West Parkway onto Martinsville Drive, then west on Daytona Drive and right onto Talladega Drive. After the race they leave via Daytona Drive east to Martinsville Drive, following the traffic attendants."
+          ]
+        }
+      },
+      {
+        list: {
+          title: "After the race",
+          items: [
+            "Usually, if you park in the Legends shopping area, you cannot cross State Avenue until the traffic clears, so the speedway recommends its own lots.",
+            "Usually, Guest Services golf carts wait on Daytona Drive at the walkways from ticket gates A, B and C, and run to the red and white tents on California Drive.",
+            "Usually, speedway trams take camping guests to the grandstands all weekend."
           ]
         }
       },
@@ -671,6 +696,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           source("parking, directions and rideshare", PARKING),
           ", ",
           source("FAQ", FAQS),
+          ", ",
+          source("transportation", TRANSPORTATION),
+          ", ",
+          source("2026 ride-share and hotel-shuttle map (PDF)", RIDE_SHARE_MAP_2026),
           ", ",
           source("maps", MAPS),
           " and ",
@@ -834,7 +863,8 @@ const TEMPLATE: IndyCarTemplate = {
   ],
   travelModes: [
     travelMode(CIRCUIT_GUIDE.gettingThere, "car", "Driving and parking"),
-    travelMode(CIRCUIT_GUIDE.gettingAround, "rideshare", "Rideshare")
+    travelMode(CIRCUIT_GUIDE.gettingAround, "rideshare", "Rideshare"),
+    travelMode(CIRCUIT_GUIDE.gettingAround, "bus", "After the race")
   ],
   travelNotes: [
     ...paragraphsOf(CIRCUIT_GUIDE.gettingAround),

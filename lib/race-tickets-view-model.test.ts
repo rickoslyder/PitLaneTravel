@@ -1,0 +1,556 @@
+import { describe, expect, it } from "vitest"
+import type { RaceTicketStatusEntry } from "@/data/race-ticket-status"
+import {
+  admitsRaceDay,
+  buildRaceTickets,
+  feeLine,
+  heroTicketCta,
+  parsePrice,
+  raceTicketsForRace,
+  sellerDisclosure,
+  type TicketRowInput
+} from "./race-tickets-view-model"
+
+const INDY_RACE = {
+  slug: "111th-running-of-the-indianapolis-500-2027-indycar-2027",
+  name: "111th Running of the Indianapolis 500",
+  // Sunday, May 30, 2027
+  date: "2027-05-30T16:00:00.000Z",
+  weekend_start: "2027-05-01T12:00:00.000Z",
+  weekend_end: "2027-05-30T20:00:00.000Z"
+}
+
+const INDY_CHECKED: RaceTicketStatusEntry = {
+  status: "on_sale",
+  checkedOn: "2026-12-07",
+  sellerUrl: "https://www.indianapolismotorspeedway.com",
+  sellerName: "Indianapolis Motor Speedway"
+}
+
+const INDY_LINES = [
+  { label: "General admission, Race Day", price: "US$55" },
+  { label: "Reserved seat, Race Day", price: "From US$86" },
+  { label: "Snake Pit wristband", price: "US$50" },
+  { label: "Legends Day (May 29) general admission", price: "US$20" }
+]
+
+function row(over: Partial<TicketRowInput> & { id: number }): TicketRowInput {
+  return {
+    title: "Sunday grandstand",
+    description: "",
+    ticketType: "grandstand",
+    availability: "available",
+    daysIncluded: { sunday: true },
+    resellerUrl: "https://tickets.example-circuit.com/sunday",
+    currentPrice: { price: 120, currency: "€" },
+    ...over
+  }
+}
+
+describe("parsePrice", () => {
+  it("reads the first price and keeps its currency prefix", () => {
+    expect(parsePrice("US$55")).toMatchObject({ amount: 55, currency: "US$" })
+    expect(parsePrice("€65")).toMatchObject({ amount: 65, currency: "€" })
+    expect(parsePrice("CZK 2,340 (€98)")).toMatchObject({
+      amount: 2340,
+      currency: "CZK"
+    })
+    expect(parsePrice("From US$86")).toMatchObject({ amount: 86, from: true })
+  })
+
+  it("returns null for anything it cannot read", () => {
+    expect(parsePrice("Free")).toBeNull()
+    expect(parsePrice("")).toBeNull()
+    expect(parsePrice(null)).toBeNull()
+  })
+})
+
+describe("admitsRaceDay", () => {
+  const sunday = "2027-05-30T16:00:00.000Z"
+  const saturday = "2027-05-29T14:00:00.000Z"
+
+  it("leaves out add-ons and passes for other days", () => {
+    expect(
+      admitsRaceDay({ name: "Snake Pit wristband", raceDate: sunday })
+    ).toBe(false)
+    expect(
+      admitsRaceDay({ name: "Legends Day general admission", raceDate: sunday })
+    ).toBe(false)
+    expect(admitsRaceDay({ name: "Gold Friday only", raceDate: sunday })).toBe(
+      false
+    )
+    expect(admitsRaceDay({ name: "Friday paddock", raceDate: saturday })).toBe(
+      false
+    )
+  })
+
+  it("counts a ticket that names race day, the weekend or the race weekday", () => {
+    expect(
+      admitsRaceDay({ name: "General admission, Race Day", raceDate: sunday })
+    ).toBe(true)
+    expect(
+      admitsRaceDay({ name: "Weekend general admission", raceDate: saturday })
+    ).toBe(true)
+    expect(
+      admitsRaceDay({ name: "Saturday general admission", raceDate: saturday })
+    ).toBe(true)
+    expect(
+      admitsRaceDay({ name: "Saturday general admission", raceDate: sunday })
+    ).toBe(false)
+  })
+
+  it("does not count a ticket that says nothing about the race", () => {
+    expect(admitsRaceDay({ name: "Orange zone", raceDate: sunday })).toBe(false)
+  })
+
+  it("trusts the days map when the name is silent", () => {
+    expect(
+      admitsRaceDay({ name: "Orange zone", days: ["sunday"], raceDate: sunday })
+    ).toBe(true)
+    expect(
+      admitsRaceDay({
+        name: "Orange zone",
+        days: ["friday"],
+        raceDate: sunday
+      })
+    ).toBe(false)
+  })
+})
+
+describe("the Indianapolis 500", () => {
+  const tickets = buildRaceTickets({
+    race: INDY_RACE,
+    checked: INDY_CHECKED,
+    extraLines: INDY_LINES
+  })
+
+  it("is buy now, with the checked seller holding the button", () => {
+    expect(tickets.state).toBe("buy_now")
+    expect(tickets.primary?.displayName).toBe("Indianapolis Motor Speedway")
+    expect(tickets.primary?.finalDomain).toBe("indianapolismotorspeedway.com")
+  })
+
+  it("counts only race-day admission in the from price", () => {
+    expect(tickets.from).toMatchObject({ amount: 55, text: "US$55" })
+    expect(tickets.offerCount).toBe(2)
+    expect(tickets.layout).toBe("few")
+    const products = tickets.primary!.products
+    const byName = (name: RegExp) => products.find(p => name.test(p.name))!
+    expect(byName(/Snake Pit/).admitsRaceDay).toBe(false)
+    expect(byName(/Legends Day/).admitsRaceDay).toBe(false)
+  })
+
+  it("never lets a US$20 pass or a US$50 wristband set the from price", () => {
+    const cheapAddOnsOnly = buildRaceTickets({
+      race: INDY_RACE,
+      checked: INDY_CHECKED,
+      extraLines: [INDY_LINES[2], INDY_LINES[3]]
+    })
+    expect(cheapAddOnsOnly.from).toBeNull()
+    expect(cheapAddOnsOnly.offerCount).toBe(0)
+    expect(cheapAddOnsOnly.layout).toBe("none")
+  })
+
+  it("is a month-long calendar with one race day", () => {
+    expect(tickets.flags.monthLong).toBe(true)
+    expect(tickets.flags.singleDay).toBe(false)
+  })
+
+  it("writes the cost for two for each tier, before fees", () => {
+    const cost = tickets.gift.find(cell => cell.key === "cost")!
+    expect(cost.unknown).toBe(false)
+    expect(cost.text).toContain("General admission: US$110 for two.")
+    expect(cost.text).toContain("Reserved seat: from US$172 for two.")
+    expect(cost.text).toContain("Before fees.")
+  })
+})
+
+describe("featured tier and the red button", () => {
+  it("never features a sold-out tier", () => {
+    const tickets = buildRaceTickets({
+      race: INDY_RACE,
+      rows: [
+        row({
+          id: 1,
+          title: "Sunday race day grandstand",
+          availability: "sold_out",
+          currentPrice: { price: 80, currency: "$" }
+        }),
+        row({
+          id: 2,
+          title: "Sunday race day general admission",
+          availability: "limited",
+          currentPrice: { price: 95, currency: "$" }
+        })
+      ]
+    })
+    expect(tickets.state).toBe("buy_now")
+    expect(tickets.featuredProductId).toBe("row-2")
+    expect(tickets.from).toMatchObject({ amount: 95 })
+    const soldOut = tickets.sellers[0].products.find(p => p.id === "row-1")!
+    expect(soldOut.featured).toBe(false)
+  })
+
+  it("is not red anywhere when every tier is sold out", () => {
+    const tickets = buildRaceTickets({
+      race: INDY_RACE,
+      rows: [
+        row({ id: 1, availability: "sold_out" }),
+        row({
+          id: 2,
+          availability: "sold_out",
+          title: "Sunday general admission"
+        })
+      ]
+    })
+    expect(tickets.state).toBe("sold_out")
+    expect(tickets.primary).toBeNull()
+    expect(tickets.featuredProductId).toBeNull()
+    expect(tickets.from).toBeNull()
+    expect(heroTicketCta(tickets.state)).toEqual({
+      label: "See ticket options",
+      tone: "ink"
+    })
+  })
+})
+
+describe("split sellers", () => {
+  const australia: RaceTicketStatusEntry = {
+    status: "on_sale",
+    checkedOn: "2026-12-17",
+    sellerUrl: "https://www.grandprix.com.au/en/tickets",
+    sellerName: "Official Australian Grand Prix ticket page",
+    replacesStoredListing: true,
+    prices: {
+      headline: "From A$130",
+      lines: [{ label: "General admission, race day", price: "A$130" }],
+      note: "Prices include booking fees."
+    }
+  }
+
+  it("lets the seller that is on sale hold the button and quiets the closed one", () => {
+    const tickets = buildRaceTickets({
+      race: {
+        slug: "australian-grand-prix-2027-f1-2027",
+        name: "Australian Grand Prix",
+        date: "2027-03-14T05:00:00.000Z"
+      },
+      checked: australia,
+      rows: [
+        row({
+          id: 9,
+          title: "Sunday general admission",
+          availability: "not_on_sale",
+          resellerUrl: "https://tickets.formula1.com/en/f1-australia"
+        })
+      ]
+    })
+    expect(tickets.state).toBe("buy_now")
+    expect(tickets.primary?.displayName).toBe(
+      "Official Australian Grand Prix ticket page"
+    )
+    expect(tickets.closedSellers).toEqual([
+      {
+        displayName: "Official F1 ticket store",
+        line: "Official F1 ticket store: closed (checked December 17, 2026)"
+      }
+    ])
+    expect(tickets.from).toMatchObject({ amount: 130, currency: "A$" })
+    expect(tickets.gift.find(cell => cell.key === "cost")!.text).toContain(
+      "Fees included."
+    )
+  })
+})
+
+describe("races that are not on sale", () => {
+  const raceOne = {
+    slug: "zandvoort-e-prix-2027-race-1-formula-e-2027",
+    name: "Zandvoort E-Prix Race 1",
+    date: "2027-06-19T13:00:00.000Z"
+  }
+
+  it("is ink, not red, when only register interest exists", () => {
+    const tickets = buildRaceTickets({
+      race: raceOne,
+      checked: {
+        status: "register_interest",
+        checkedOn: "2026-12-17",
+        sellerUrl: "https://www.fiaformulae.com/en/tickets",
+        sellerName: "Official Formula E ticket page"
+      }
+    })
+    expect(tickets.state).toBe("not_on_sale")
+    expect(tickets.primary).toBeNull()
+    expect(tickets.sellers[0].action).toBe("register")
+    expect(heroTicketCta(tickets.state)).toEqual({
+      label: "How to get tickets",
+      tone: "ink"
+    })
+    expect(tickets.sellers[0].disclosure).toContain(
+      "Formula E hands you on to a local official ticket office to pay."
+    )
+    expect(tickets.flags.doubleHeader).toEqual({ part: 1, of: 2 })
+  })
+
+  it("keeps the waitlist state and its seller", () => {
+    const tickets = buildRaceTickets({
+      race: {
+        slug: "abu-dhabi-grand-prix-2027-f1-2027",
+        name: "Abu Dhabi Grand Prix",
+        date: "2027-12-05T13:00:00.000Z"
+      },
+      checked: {
+        status: "waitlist",
+        checkedOn: "2026-12-15",
+        sellerUrl: "https://ticketing.formula1.com/abu-dhabi/",
+        sellerName: "Official F1 ticket store"
+      }
+    })
+    expect(tickets.state).toBe("waitlist")
+    expect(tickets.sellers[0].action).toBe("waitlist")
+    expect(tickets.sellers[0].href).toBe(
+      "https://ticketing.formula1.com/abu-dhabi/"
+    )
+    expect(heroTicketCta(tickets.state)?.tone).toBe("ink")
+  })
+
+  it("has no button and no invented seller when the data holds nothing", () => {
+    const tickets = buildRaceTickets({ race: raceOne })
+    expect(tickets.state).toBe("unknown")
+    expect(tickets.sellers).toEqual([])
+    expect(tickets.layout).toBe("none")
+    expect(heroTicketCta(tickets.state)).toBeNull()
+  })
+})
+
+describe("disclosure beside every buy button", () => {
+  it("is built from data: the domain and the kind of seller", () => {
+    expect(
+      sellerDisclosure({
+        finalDomain: "indianapolismotorspeedway.com",
+        kind: "official",
+        monetised: false
+      })
+    ).toBe(
+      "Opens indianapolismotorspeedway.com. Official seller. PitLane Travel doesn't sell tickets or earn from this link."
+    )
+    expect(
+      sellerDisclosure({
+        finalDomain: "p1travel.com",
+        kind: "partner",
+        monetised: true
+      })
+    ).toBe(
+      "Opens p1travel.com. Partner link: we may earn a commission. Your price is the same."
+    )
+    expect(
+      sellerDisclosure({
+        finalDomain: "resale.example",
+        kind: "authorised_reseller",
+        monetised: false
+      })
+    ).toBe(
+      "Opens resale.example. Authorised reseller. Prices may differ from face value."
+    )
+  })
+
+  it("marks a Partnerize link as a partner link and reads the merchant from it", () => {
+    const tickets = buildRaceTickets({
+      race: INDY_RACE,
+      rows: [
+        row({
+          id: 4,
+          title: "Sunday race day grandstand",
+          resellerUrl:
+            "https://p1travel.prf.hn/click/camref:1100l5Hnf/destination:https%3A%2F%2Fwww.p1travel.com%2Fgrand-prix"
+        })
+      ]
+    })
+    const seller = tickets.sellers[0]
+    expect(seller.monetised).toBe(true)
+    expect(seller.kind).toBe("partner")
+    expect(seller.partnerName).toBe("P1 Travel")
+    expect(seller.finalDomain).toBe("p1travel.com")
+    expect(seller.disclosure).toContain("we may earn a commission")
+    expect(seller.href).toBe("/go/4")
+    expect(seller.rel).toContain("sponsored")
+  })
+
+  it("keeps label, domain and disclosure from the same data", () => {
+    const tickets = buildRaceTickets({
+      race: INDY_RACE,
+      checked: INDY_CHECKED
+    })
+    const seller = tickets.sellers[0]
+    expect(seller.href).toContain(seller.finalDomain!)
+    expect(seller.disclosure).toContain(`Opens ${seller.finalDomain}.`)
+  })
+})
+
+describe("the gift block", () => {
+  it("always has six cells and says what is not known", () => {
+    const tickets = buildRaceTickets({ race: INDY_RACE })
+    expect(tickets.gift).toHaveLength(6)
+    const keys = tickets.gift.map(cell => cell.key)
+    expect(keys).toEqual([
+      "cost",
+      "pay",
+      "delivery",
+      "transfer",
+      "kids",
+      "access"
+    ])
+    const cost = tickets.gift[0]
+    expect(cost.unknown).toBe(true)
+    expect(cost.text).toBe(
+      "Not published yet. We'll show it here once the seller lists prices."
+    )
+  })
+
+  it("names the seller in the unknown wording", () => {
+    const tickets = buildRaceTickets({
+      race: INDY_RACE,
+      checked: INDY_CHECKED
+    })
+    const byKey = Object.fromEntries(tickets.gift.map(c => [c.key, c.text]))
+    expect(byKey.delivery).toBe(
+      "Not published yet. Check Indianapolis Motor Speedway's ticket terms."
+    )
+    expect(byKey.transfer).toBe(
+      "Not published. Ask Indianapolis Motor Speedway before buying for someone else."
+    )
+    expect(byKey.pay).toBe("You pay Indianapolis Motor Speedway directly.")
+  })
+
+  it("uses Two races in place of Accessible seating on a double-header", () => {
+    const tickets = buildRaceTickets({
+      race: {
+        slug: "berlin-e-prix-2027-race-2-formula-e-2027",
+        name: "Berlin E-Prix Race 2",
+        date: "2027-05-15T13:00:00.000Z"
+      }
+    })
+    expect(tickets.gift.map(cell => cell.key)).toEqual([
+      "cost",
+      "pay",
+      "delivery",
+      "transfer",
+      "kids",
+      "two-races"
+    ])
+  })
+})
+
+describe("race states", () => {
+  const base = {
+    slug: "example-grand-prix-2027",
+    name: "Example Grand Prix",
+    date: "2027-06-06T13:00:00.000Z"
+  }
+
+  it("puts finished, cancelled and postponed ahead of any seller status", () => {
+    const on = {
+      checked: INDY_CHECKED,
+      extraLines: INDY_LINES
+    }
+    expect(buildRaceTickets({ race: base, finished: true, ...on }).state).toBe(
+      "finished"
+    )
+    expect(
+      buildRaceTickets({ race: { ...base, status: "cancelled" }, ...on }).state
+    ).toBe("cancelled")
+    expect(
+      buildRaceTickets({ race: { ...base, status: "postponed" }, ...on }).state
+    ).toBe("postponed")
+    expect(heroTicketCta("finished")).toBeNull()
+    expect(heroTicketCta("cancelled")).toBeNull()
+    expect(heroTicketCta("postponed")).toBeNull()
+  })
+
+  it("flags a single-day race, a first edition and unpublished times", () => {
+    const tickets = buildRaceTickets({
+      race: { ...base, weekend_start: base.date, weekend_end: base.date },
+      firstEdition: true,
+      sessionsPublished: false
+    })
+    expect(tickets.flags.singleDay).toBe(true)
+    expect(tickets.flags.monthLong).toBe(false)
+    expect(tickets.flags.firstEdition).toBe(true)
+    expect(tickets.flags.timesNotPublished).toBe(true)
+  })
+
+  it("takes the on-sale date only from a checked source", () => {
+    expect(buildRaceTickets({ race: base }).onSaleDate).toBeNull()
+    expect(
+      buildRaceTickets({
+        race: base,
+        checked: {
+          status: "coming_soon",
+          checkedOn: "2026-12-15",
+          sellerUrl: "https://example.com/tickets",
+          sellerName: "Example ticket office",
+          onSaleDate: "2027-01-15"
+        }
+      }).onSaleDate
+    ).toBe("2027-01-15")
+  })
+})
+
+describe("layout by number of available admission products", () => {
+  const lines = (count: number) =>
+    Array.from({ length: count }, (_, index) => ({
+      label: `Race day zone ${index + 1}`,
+      price: `US$${50 + index}`
+    }))
+  const layout = (count: number) =>
+    buildRaceTickets({
+      race: INDY_RACE,
+      checked: INDY_CHECKED,
+      extraLines: lines(count).map(line => ({
+        ...line,
+        label: `${line.label} general admission`
+      }))
+    }).layout
+
+  it("maps 0, 1, 2 to 3, 4 to 6 and 7 or more", () => {
+    expect(layout(0)).toBe("none")
+    expect(layout(1)).toBe("single")
+    expect(layout(2)).toBe("few")
+    expect(layout(3)).toBe("few")
+    expect(layout(4)).toBe("several")
+    expect(layout(6)).toBe("several")
+    expect(layout(7)).toBe("many")
+  })
+})
+
+describe("feeLine", () => {
+  it("quotes the seller's sentence or says fees are not published", () => {
+    expect(feeLine("Prices include service costs. Children free.")).toBe(
+      "Prices include service costs."
+    )
+    expect(feeLine("Children free.")).toBe("Fees not published.")
+    expect(feeLine(null)).toBe("Fees not published.")
+  })
+})
+
+describe("raceTicketsForRace", () => {
+  it("ignores the checked status and the store once the race has finished", () => {
+    const live = raceTicketsForRace({
+      race: INDY_RACE,
+      rows: [],
+      checked: INDY_CHECKED,
+      storeOffer: null,
+      finished: false
+    })
+    expect(live.state).toBe("buy_now")
+    const done = raceTicketsForRace({
+      race: INDY_RACE,
+      rows: [],
+      checked: INDY_CHECKED,
+      storeOffer: { href: "https://tickets.motogp.com/en/", label: "Store" },
+      finished: true
+    })
+    expect(done.state).toBe("finished")
+    expect(done.sellers).toEqual([])
+  })
+})

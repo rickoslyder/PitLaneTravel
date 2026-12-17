@@ -36,6 +36,9 @@ import {
   scheduleTabHasData,
   type RaceScheduleSession
 } from "@/components/races/tabs/race-tab-visibility"
+import { raceTicketsForRace } from "@/lib/race-tickets-view-model"
+import { officialTicketStatusEntry } from "@/lib/public-ticket-status"
+import { officialTicketOffer } from "@/config/official-ticket-sellers"
 import { raceInfoParts } from "@/components/races/tabs/RaceInfoTab"
 import { RaceSectionNav } from "@/components/races/guide/race-section-nav"
 import { RaceGuideSection } from "@/components/races/guide/race-guide-section"
@@ -288,6 +291,22 @@ export function RaceDetailsPage({
   if (tipsContent) rendered.push("tips")
   const nav = guideNavItems(rendered)
 
+  // The red button in the nav, on a desktop: only while tickets can be bought.
+  const raceTickets = raceTicketsForRace({
+    race,
+    rows: tickets?.tickets ?? [],
+    checked: officialTicketStatusEntry(race.slug) ?? null,
+    storeOffer: officialTicketOffer({
+      seriesSlug: race.series?.slug,
+      season: race.season
+    }),
+    finished
+  })
+  const navCta =
+    raceTickets.state === "buy_now" && !cancelled
+      ? { href: "#tickets", label: "Find tickets" }
+      : null
+
   return (
     <div
       className={cn(
@@ -351,6 +370,8 @@ export function RaceDetailsPage({
             longitude: race.circuit?.longitude
           }}
           closed={finished || cancelled}
+          raceDate={race.date}
+          navCta={navCta}
           ticketNotice={ticketsClosedNotice}
           ticketRows={
             hasTicketRows && !finished && !cancelled ? (
@@ -385,7 +406,7 @@ export function RaceDetailsPage({
         />
       ) : (
         <>
-          <RaceSectionNav items={nav} />
+          <RaceSectionNav items={nav} cta={navCta} />
 
           <RaceGuideSection id="glance" title="At a glance" first>
             <ErrorBoundary>

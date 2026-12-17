@@ -29,6 +29,7 @@ const RACE_REPORT =
   "https://www.indycar.com/news/2026/03/03-29-nics-barber-race"
 const STADIUM_JOURNEY =
   "https://www.stadiumjourney.com/stadiums/barber-motorsports-park-s2344"
+const IN_BIRMINGHAM = "https://inbirmingham.com/"
 const OILPRESSURE = "https://oilpressure.com/2026/03/27/barber-preview-15/"
 
 const source = (text: string, url: string): IndyCarSourceLink => ({
@@ -622,12 +623,15 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         list: {
           title: "Parking",
           items: [
-            "Each ticket order includes one free on-site parking pass.",
+            "Each ticket order includes one free on-site parking pass. Reserve it at checkout, while passes last. Space is limited.",
             {
               lead: "Free off-site Sunday parking",
-              text: "at The Shops of Grand River in Leeds, with frequent shuttles from 7:00 AM to 7:00 PM."
+              text: "at The Shops of Grand River, 6200 Grand River Blvd E, Leeds, AL 35094, with frequent shuttles from 7:00 AM to 7:00 PM."
             },
-            { lead: "Rideshare drop-off", text: "is near Lot E." },
+            {
+              lead: "Rideshare drop-off",
+              text: "is near Lot E. Rideshare cars enter the park only if you show the rideshare app and a rideshare pass, which you need to get in advance."
+            },
             {
               lead: "Camping:",
               text: "Upper Lot D for tents and RVs. RVs can also pick their own spot on Hilltop and at Turn 14."
@@ -649,7 +653,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Free trams",
-              text: "run inside the park, with eight stops. The organiser suggests using them to explore."
+              text: "run inside the park from 7:30 AM until an hour after the last track session, with eight stops: Main Gate, Lot E / Fan Zone, Lot D / Turn 14, Turns 15/16 camping, the Garage, Lots B/C, Lot A and the museum. The organiser suggests using them to explore."
             },
             {
               lead: "Shuttles",
@@ -671,7 +675,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     blocks: [
       {
         paragraphs: [
-          "The organiser points fans to the Greater Birmingham Convention and Visitors Bureau and inBirmingham for places to stay."
+          [
+            "The organiser points fans to the Greater Birmingham Convention and Visitors Bureau and ",
+            link("inBirmingham", IN_BIRMINGHAM),
+            " for places to stay."
+          ]
         ]
       },
       {
@@ -687,7 +695,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "Greater Birmingham:",
-              text: "the Convention and Visitors Bureau and inBirmingham list places to stay. Distances and drive times to the park: Not listed yet."
+              text: [
+                "the Convention and Visitors Bureau and ",
+                link("inBirmingham", IN_BIRMINGHAM),
+                " list places to stay. Distances and drive times to the park: Not listed yet."
+              ]
             }
           ]
         }

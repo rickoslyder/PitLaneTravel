@@ -29,6 +29,11 @@ const TRACK_HISTORY = "https://gplb.com/track-history"
 const NEWS = "https://gplb.com/news"
 const FAN_GUIDE_2026 = "https://gplb.com/fan-guide"
 const DINING_AND_ACCOMMODATIONS = "https://gplb.com/dining-accommodations"
+const METROLINK_TRANSIT_CONNECTIONS =
+  "https://metrolinktrains.com/rider-info/general-info/transit-connections/"
+const METRO_FARES = "https://www.metro.net/fares/"
+const VISIT_LONG_BEACH_GRAND_PRIX =
+  "https://www.visitlongbeach.com/events/annual-events/grand-prix/"
 const INDYCAR_EVENT = "https://www.indycar.com/Schedule/2027/Long-Beach"
 const TICKETS_ON_SALE =
   "https://www.indycar.com/news/2026/10/10-16-arlington-lb-tickets"
@@ -787,7 +792,20 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             "The organiser's directions page links to Long Beach Transit, Aqualink and The Passport, the Metro A Line and Metrolink.",
             "It also links to the GoActive LB bike hub.",
-            "Routes and times: Not listed yet."
+            "The Passport downtown shuttle is free.",
+            {
+              lead: "Metro A Line:",
+              text: "runs between Downtown Long Beach and Pomona North, stopping at L.A. Union Station in downtown Los Angeles."
+            },
+            {
+              lead: "Metro fares, as listed in December 2026:",
+              text: "US$1.75 one way, with a daily cap of US$5 and a 7-day cap of US$18 when you tap to pay. Transfers are free within 2 hours, roundtrips not included."
+            },
+            {
+              lead: "Metrolink:",
+              text: "a valid Metrolink ticket covers unlimited Metro Rail rides, including the A Line from L.A. Union Station to Long Beach. It includes free transfers to most Metro Rail and Metro Bus services and free rides on Long Beach Transit."
+            },
+            "Train and bus times for race weekend: Not listed yet."
           ]
         }
       },
@@ -812,7 +830,16 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
               lead: "Shoreline Parking:",
               text: "US$70 for three days, or US$35 for a single Friday, Saturday or Sunday. On the west end of Shoreline Drive."
             },
-            LONG_BEACH_RESERVED_LOTS_TEXT
+            LONG_BEACH_RESERVED_LOTS_TEXT,
+            "Reserved lots need a special parking pass. They are limited and first come, first served. City and private lots downtown are also available.",
+            {
+              lead: "Pike Parking entry:",
+              text: "enter at Chestnut Avenue at Ocean Boulevard."
+            },
+            {
+              lead: "Shoreline Parking entry:",
+              text: "leave the 710 at Broadway, turn right on Magnolia Street, right on Ocean Boulevard and left on Golden Shore Avenue."
+            }
           ]
         }
       },
@@ -843,6 +870,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
               lead: "Drop-off point.",
               text: "Rideshare and taxis use First Street, between Elm Avenue and Long Beach Boulevard."
             },
+            {
+              lead: "Road closures:",
+              text: "usually, main streets such as Shoreline Drive close for the race. Some cross streets, including Ocean Boulevard, stay open."
+            },
             { lead: "Accessible grandstands:", text: "7, 16, 26 and 31." },
             { lead: "Gate times for 2027:", text: "Not listed yet." }
           ]
@@ -865,7 +896,19 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Downtown Long Beach:",
-              text: "the circuit runs through downtown around the Convention Center. It is about 1.0 km (0.6 miles) away, and walkable from downtown hotels."
+              text: "the circuit runs through downtown around the Convention Center. It is about 1.0 km (0.6 miles) away, and walkable from downtown hotels. The organiser lists its official hotel and others within walking distance on Ocean Boulevard, Pine Avenue, Bay Street and First Street."
+            },
+            {
+              lead: "Queensway Drive:",
+              text: "the organiser lists hotels 1.6 km (1 mile) from the circuit."
+            },
+            {
+              lead: "Near Long Beach Airport:",
+              text: "the organiser lists hotels 8.5 km (5.3 miles) and 10 km (6.2 miles) from the circuit, on Lakewood Boulevard and Airport Plaza Drive."
+            },
+            {
+              lead: "Carson:",
+              text: "the organiser lists a hotel 14 km (8.7 miles) from the circuit."
             },
             {
               lead: "Belmont Shore and East Long Beach:",
@@ -945,6 +988,18 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           source("Long Beach 2027 event page", INDYCAR_EVENT),
           ", the source for the track length, turns and layout"
         ]
+      },
+      {
+        publisher: "Metrolink",
+        text: [source("transit connections", METROLINK_TRANSIT_CONNECTIONS)]
+      },
+      {
+        publisher: "LA Metro",
+        text: [source("fares", METRO_FARES)]
+      },
+      {
+        publisher: "Visit Long Beach",
+        text: [source("Grand Prix", VISIT_LONG_BEACH_GRAND_PRIX)]
       }
     ],
     notes: ["Distances by road are map figures, not official figures."]
@@ -1212,7 +1267,22 @@ const TEMPLATE: IndyCarTemplate = {
     {
       name: "Downtown Long Beach",
       distanceKm: null,
-      note: "The circuit runs through downtown around the Convention Center. It is about 1.0 km (0.6 miles) away, and walkable from downtown hotels."
+      note: "The circuit runs through downtown around the Convention Center. It is about 1.0 km (0.6 miles) away, and walkable from downtown hotels. The organiser lists its official hotel and others within walking distance on Ocean Boulevard, Pine Avenue, Bay Street and First Street."
+    },
+    {
+      name: "Queensway Drive",
+      distanceKm: null,
+      note: "The organiser lists hotels 1.6 km (1 mile) from the circuit."
+    },
+    {
+      name: "Near Long Beach Airport",
+      distanceKm: null,
+      note: "The organiser lists hotels 8.5 km (5.3 miles) and 10 km (6.2 miles) from the circuit, on Lakewood Boulevard and Airport Plaza Drive."
+    },
+    {
+      name: "Carson",
+      distanceKm: null,
+      note: "The organiser lists a hotel 14 km (8.7 miles) from the circuit."
     },
     {
       name: "Belmont Shore and East Long Beach",

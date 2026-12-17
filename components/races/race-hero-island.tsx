@@ -1,7 +1,7 @@
 "use client"
 
 import { RaceHero } from "@/components/races/hero/RaceHero"
-import { publishRaceTab } from "@/lib/race-tab-event"
+import type { RaceTicketsState } from "@/lib/race-tickets-view-model"
 import type { TicketListingState } from "@/components/races/tickets/ticket-availability"
 import type { RaceWithDetails } from "@/types/race"
 import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
@@ -10,17 +10,19 @@ import type { NightHeroPhoto } from "@/data/circuit-photos"
 
 /**
  * The hero is outside the details suspense boundary so its photo is in the
- * first HTML chunk. Tab buttons publish an event the panel listens for.
+ * first HTML chunk. Its buttons are links to the page sections.
  */
 export function RaceHeroIsland({
   race,
   ticketListings,
+  ticketState,
   finishedRaceFollowOn,
   venue,
   nightPhoto
 }: {
   race: RaceWithDetails
   ticketListings: TicketListingState
+  ticketState?: RaceTicketsState | null
   finishedRaceFollowOn?: FinishedRaceFollowOn | null
   venue?: RaceVenueHero | null
   nightPhoto?: NightHeroPhoto | null
@@ -28,7 +30,7 @@ export function RaceHeroIsland({
   return (
     <RaceHero
       race={race}
-      onTabChange={publishRaceTab}
+      ticketState={ticketState}
       ticketListings={ticketListings}
       finishedRaceFollowOn={finishedRaceFollowOn}
       venue={venue}

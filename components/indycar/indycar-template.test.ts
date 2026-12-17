@@ -751,3 +751,42 @@ describe("race page bundle", () => {
     }
   })
 })
+
+describe("venue race page tickets", () => {
+  const html = renderToStaticMarkup(
+    createElement(IndyCarRaceTemplate, {
+      venue: IMS,
+      raceName: "111th Running of the Indianapolis 500",
+      raceSlug: INDY_SLUG,
+      raceDate: "2027-05-30T16:00:00.000Z"
+    })
+  )
+  const closed = renderToStaticMarkup(
+    createElement(IndyCarRaceTemplate, {
+      venue: IMS,
+      raceSlug: INDY_SLUG,
+      raceDate: "2027-05-30T16:00:00.000Z",
+      closed: true
+    })
+  )
+
+  it("has one red buy button, watched by the nav, with its disclosure beside it", () => {
+    expect(html.match(/rg-btn-cta/g)).toHaveLength(1)
+    expect(html).toContain('data-race-buy="tickets"')
+    expect(visible(html)).toContain(
+      "Opens indianapolismotorspeedway.com. Official seller."
+    )
+  })
+
+  it("always renders the gift block with six cells", () => {
+    expect(html).toContain("Buying as a gift")
+    expect(html.match(/data-gift-cell=/g)).toHaveLength(6)
+    expect(visible(html)).toContain("Not published yet. Check")
+    expect(closed).toContain("Buying as a gift")
+  })
+
+  it("has no buy button once the race is closed", () => {
+    expect(closed).not.toContain("rg-btn-cta")
+    expect(closed).not.toContain("data-race-buy")
+  })
+})

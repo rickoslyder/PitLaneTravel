@@ -30,6 +30,7 @@ const INDYCAR_EVENT = "https://www.indycar.com/Schedule/2027/St-Petersburg"
 const INDYCAR_EVENT_2026 = "https://www.indycar.com/Schedule/2026/St-Petersburg"
 const RACE_REPORT =
   "https://www.indycar.com/news/2026/03/03-01-nics-race-stpete"
+const CITY_ROAD_CLOSURES = "https://www.stpete.org/news_detail_T30_R1602.php"
 const TICKETS_ON_SALE =
   "https://www.indycar.com/news/2026/10/10-22-stpete-tickets"
 
@@ -779,9 +780,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         list: {
           title: "Parking",
           items: [
-            "Tropicana Field lots 6 and 7: US$30 a day in 2026, cashless, with a free shuttle. The 2026 shuttle ran 6:30 AM–7:00 PM on Friday and 6:30 AM–9:00 PM on Saturday. Sunday hours: Not listed yet.",
-            "City garages: US$25 a day in 2026, including the Central Garage at 1398 1st Avenue N.",
-            "Motorcycle parking: US$10 in 2026.",
+            "Tropicana Field lots 6 and 7: US$30 a day in 2026, cashless (card only), first come, first served, with a free shuttle. In 2026 you entered at 3rd Avenue S and Dr MLK Jr Street S.",
+            "The 2026 Tropicana Field shuttle ran from 10th Street (between 2nd and 3rd Avenue S) to 2nd Street (between 5th and 6th Avenue S). It ran 6:30 AM–7:00 PM on Friday, 6:30 AM–9:00 PM on Saturday and 6:30 AM–5:30 PM on Sunday.",
+            "City garages: US$25 a day in 2026, including the new Central Garage at 1398 1st Avenue N. In 2026 it had more than 500 spaces and was near the SunRunner stops.",
+            "Motorcycle parking: US$10 in 2026. In 2026, motorcycles parked on 1st Street S.",
             "Accessible parking: the USF garage for Gate 5, and the SouthCore garage for Gate 1."
           ]
         }
@@ -802,6 +804,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             {
               lead: "Walking:",
               text: "ground-level track crossings open at set times. Otherwise use the walkover bridges."
+            },
+            {
+              lead: "Central Avenue Shuttle:",
+              text: "in 2026 it ran with the Looper trolley between Grand Central Station and the Pier over the race weekend."
             },
             { lead: "Gate times for 2027:", text: "Not listed yet." }
           ]
@@ -827,7 +833,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "St. Pete Beach:",
-              text: "about 17.0 km (11 miles), about 18 minutes by car. How to get to the gates from here: Not listed yet."
+              text: "about 17.0 km (11 miles), about 18 minutes by car. In 2026, the SunRunner ran between the beach and downtown every 15 minutes at peak times."
             }
           ]
         }
@@ -896,6 +902,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           source("St. Petersburg 2026 event page", INDYCAR_EVENT_2026),
           ", the source for the track length, turns and layout"
         ]
+      },
+      {
+        publisher: "City of St. Petersburg",
+        text: [source("road closures", CITY_ROAD_CLOSURES)]
       }
     ],
     notes: ["Distances by road are map figures, not official figures."]
@@ -1114,7 +1124,7 @@ const TEMPLATE: IndyCarTemplate = {
     {
       name: "St. Pete Beach",
       distanceKm: 17,
-      note: "About 18 minutes by car. How to get to the gates from here: Not listed yet."
+      note: "About 18 minutes by car. In 2026, the SunRunner ran between the beach and downtown every 15 minutes at peak times."
     }
   ],
   travelModes: [

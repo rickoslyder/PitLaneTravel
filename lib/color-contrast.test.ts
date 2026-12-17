@@ -212,8 +212,10 @@ describe("editorial contrast", () => {
     expect(mark).toContain("{brand.name}")
     const ticketCta = readSource("components/races/hero/HeroTicketCta.tsx")
     expect(ticketCta).toContain("RACE_TICKETS_CTA")
-    expect(ticketCta).toContain("bg-brand text-brand-foreground")
-    expect(ticketCta).toContain("hover:bg-brand-hover")
+    // The hero button is red only for live buying, and ink otherwise.
+    expect(ticketCta).toContain("bg-cta text-cta-foreground")
+    expect(ticketCta).toContain("hover:bg-cta-hover")
+    expect(ticketCta).not.toContain("bg-brand")
     expect(ticketCta).not.toMatch(/#e10600|#b50500/i)
     expect(ticketCta).not.toContain("Book Now")
     expect(ticketCta).not.toContain("#FF0800")

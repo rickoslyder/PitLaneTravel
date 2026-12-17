@@ -612,6 +612,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             {
               lead: "Parking pass holders and accessible parking:",
               text: "take Loop 202 exit 73 (Broadway)."
+            },
+            {
+              lead: "Traffic and routes:",
+              text: "for live traffic, check az511.com. The track publishes a map of parking, tram, camping and shuttle routes for each season."
             }
           ]
         }

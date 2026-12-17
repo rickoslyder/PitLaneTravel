@@ -5,7 +5,8 @@ import {
   noteParagraphs,
   plainText,
   priceRange,
-  tablePrice
+  tablePrice,
+  travelMode
 } from "./template-data"
 import type {
   IndyCarCircuitGuide,
@@ -44,6 +45,9 @@ const RACE_REPORT_2026 =
 const PARKING = "https://www.detroitgp.com/plan-your-visit/parking"
 const WAYFINDING = "https://www.detroitgp.com/plan-your-visit/wayfinding"
 const FAST_FACTS = "https://www.detroitgp.com/event-info/fast-facts"
+const PEOPLE_MOVER_SCHEDULE = "https://www.thepeoplemover.com/schedule"
+const PEOPLE_MOVER_SCHEDULE_ARCHIVE =
+  "https://web.archive.org/web/20260527214935/https://www.thepeoplemover.com/schedule"
 const INDYCAR_EVENT_2027 = "https://www.indycar.com/Schedule/2027/Detroit"
 const INDYCAR_EVENT_2026 = "https://www.indycar.com/Schedule/2026/Detroit"
 
@@ -728,11 +732,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "QLine:",
-              text: "free during the event. Exit at State Street."
+              text: "free during the event. It runs along Woodward Avenue from Midtown, New Center and the North End. Exit at State Street. It lets you park outside downtown and ride in."
             },
             {
               lead: "Parking:",
-              text: "only the Franklin Garage is public inside the venue, in advance and with an admission ticket. The Millender, Center, Port Atwater, Beaubien and River East garages are closed to the public. In 2026 the Huntington Place lot was open Friday to Sunday, 6:00 AM–10:00 PM, at US$35 on arrival. 2027 parking prices: Not listed yet."
+              text: "only the Franklin Garage, between Franklin Street and Woodbridge, is public inside the venue, in advance and with an admission ticket. The Millender, Center, Port Atwater, Beaubien and River East garages are closed to the public. In 2026 the Huntington Place lot was open Friday to Sunday, 6:00 AM–10:00 PM, at US$35 on arrival. 2027 parking prices: Not listed yet."
             },
             { lead: "Parking app:", text: "use the Park Detroit app." },
             {
@@ -765,9 +769,54 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
               text: "MoGo bikes are available in the city. No bicycles inside the circuit."
             },
             {
+              lead: "People Mover hours in 2026:",
+              text: "for the 2026 race, on May 29–31, 2026, it ran from 5:00 AM to 12:00 AM on Friday and Saturday and from 5:00 AM to 11:00 PM on Sunday, with trains arriving on average in under eight minutes. Those hours come from the operator's schedule page as published on May 27, 2026, before the race."
+            },
+            {
+              lead: "People Mover regular hours:",
+              text: "as listed in December 2026, trains run Monday to Friday from 6:30 AM to 12:00 AM, Saturday from 10:00 AM to 12:00 AM and Sunday from 10:00 AM to 10:00 PM, so each 2026 race day started earlier than a normal service day."
+            },
+            {
+              lead: "Millender Center:",
+              text: "on non-event days the Level 2 skybridge is open 6:00 AM to 8:00 PM, and after 8:00 PM you can still leave the station for the street."
+            },
+            {
+              lead: "Renaissance Center:",
+              text: "the Jefferson Avenue street-level entrance is open every service day. Inside the building, access is 6:30 AM to 10:00 PM Monday to Friday and 10:00 AM to 10:00 PM on weekends."
+            },
+            {
               lead: "People Mover hours and road closures for 2027:",
               text: "Not listed yet."
             }
+          ]
+        }
+      },
+      {
+        list: {
+          title: "Road closures in 2026",
+          items: [
+            "For the 2026 race, on May 29–31, 2026, downtown streets around the venue closed from May 26 and reopened at 5:00 AM between June 2 and June 4, 2026. This is the organiser's 2026 Grand Prix closure notice, kept here for reference. The 2027 plan is not published yet.",
+            {
+              lead: "Until 5:00 AM on June 2:",
+              text: "Woodward between Larned and State Street, full closure. Cadillac Square from Randolph to Bates, local traffic only, and from Bates to Woodward, full closure."
+            },
+            {
+              lead: "Until 5:00 AM on June 3:",
+              text: "Atwater from Civic Center Drive to Bates, local traffic only, and from Bates to Riopelle, full closure. Bates from Jefferson to Atwater, full closure."
+            },
+            {
+              lead: "Until 5:00 AM on June 4:",
+              text: "Beaubien from Larned to Jefferson, full closure, and from Jefferson to Atwater, local traffic only. Renaissance Drive, local traffic only. Randolph from Larned to Jefferson, St. Antoine from Larned to Atwater and Rivard from Larned to Atwater, full closures."
+            },
+            {
+              lead: "Also until 5:00 AM on June 4:",
+              text: "the I-375 northbound and southbound service drive from Larned to Jefferson, eastbound, full closure. Eastbound Jefferson at M-10 to Rivard, full closure. Southbound M-10 from the Larned exit (Exit 1B) to Griswold, full closure."
+            },
+            {
+              lead: "Kept open:",
+              text: "I-375 southbound stayed open for local traffic only, and Jefferson stayed open via I-375 for local and tunnel traffic only. The Detroit Windsor Tunnel stayed open at all times."
+            },
+            "The list leaves out local and regional road projects, so the organiser asks drivers to follow the signs and check GPS for routing."
           ]
         }
       }
@@ -846,6 +895,17 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       {
         publisher: "Detroit Grand Prix",
         text: [source("2026 event guide (PDF)", EVENT_GUIDE_2026)]
+      },
+      {
+        publisher: "Detroit People Mover",
+        text: [
+          source("schedule", PEOPLE_MOVER_SCHEDULE),
+          " and ",
+          source(
+            "archived copy of the schedule page, May 27, 2026",
+            PEOPLE_MOVER_SCHEDULE_ARCHIVE
+          )
+        ]
       },
       {
         publisher: "IndyCar",
@@ -1068,9 +1128,14 @@ const TEMPLATE: IndyCarTemplate = {
         "Walk or ride free.",
         "Crossing the track.",
         "Bikes.",
+        "People Mover hours in 2026:",
+        "People Mover regular hours:",
+        "Millender Center:",
+        "Renaissance Center:",
         "People Mover hours and road closures for 2027:"
       ])
-    }
+    },
+    travelMode(CIRCUIT_GUIDE.gettingAround, "car", "Road closures in 2026")
   ],
   travelNotes: [...noteParagraphs(CIRCUIT_GUIDE.whereToStay)]
 }

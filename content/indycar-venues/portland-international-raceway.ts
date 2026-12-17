@@ -24,6 +24,7 @@ const RENEWALS_2026 =
 const ON_SALE_2026 =
   "https://www.raceportland.com/news/latest-news/541-tickets-go-on-sale-tomorrow-for-2026-indycar-race-weekend-at-portland-international-raceway"
 const TRAVEL_OPTIONS = "https://www.raceportland.com/plan/travel-options"
+const TRIMET_PARK_AND_RIDE = "https://trimet.org/parkandride/index.htm"
 const INDYCAR_EVENT_2027 = "https://www.indycar.com/Schedule/2027/Portland"
 const INDYCAR_TICKETS_2026 =
   "https://www.indycar.com/news/2026/04/04-16-portland-tickets"
@@ -609,7 +610,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "From downtown:",
-              text: "about 25 minutes by MAX. Change at Rose Quarter from other lines."
+              text: "about 25 minutes by MAX. Change to the Yellow Line at Rose Quarter Transit Center from other lines."
             }
           ]
         }
@@ -617,7 +618,9 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       {
         list: {
           title: "Park and Ride",
-          items: ["TriMet has free Park and Rides."]
+          items: [
+            "TriMet has free Park and Rides across the MAX network. The closest is Delta Park/Vanport Park and Ride at 1940 N Victory Blvd, with 304 spaces."
+          ]
         }
       },
       {
@@ -625,7 +628,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Airport:",
-              text: "Portland International Airport (PDX), about 18.1 km (11 miles), about 35 minutes by road."
+              text: "Portland International Airport (PDX), about 18.1 km (11 miles), about 35 minutes by road. By light rail, take the MAX Red Line to Gateway or Rose Quarter, then change to the MAX Yellow Line to Delta Park/Vanport. You can also take a car or rideshare."
             }
           ]
         }
@@ -646,7 +649,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       {
         list: {
           items: [
-            { lead: "Lots:", text: "Beaches, Broadacre and accessible parking." },
+            {
+              lead: "Lots:",
+              text: "Beaches, Broadacre and accessible parking. In 2026, Broadacre Parking was outside the Main Entry and paid on arrival."
+            },
             {
               lead: "Infield parking:",
               text: "for Grandstand K with a Paddock Pass, and sold out in 2026. Entry was only at the Turn 7 and 8 track-crossing times. There is no vehicle bridge."
@@ -675,7 +681,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Hayden Island:",
-              text: "about 3.2 km (2.0 miles) from the track. The organiser's travel page names an official hotel partner here."
+              text: "about 3.2 km (2.0 miles) from the track. The organiser's travel page names an official hotel partner here, the Holiday Inn Portland-Columbia Riverfront, about 3 km (2 miles) from the track."
             },
             { lead: "Downtown Portland:", text: "about 25 minutes by MAX." }
           ]
@@ -683,7 +689,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         paragraphs: [
-          "Hotel names, rates and availability: not listed yet."
+          "Other hotel names, rates and availability: not listed yet."
         ]
       }
     ]
@@ -734,6 +740,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       {
         publisher: "Portland International Raceway",
         text: [source("IndyCar pricing, 2027 status", PRICING)]
+      },
+      {
+        publisher: "TriMet",
+        text: [source("Park and Ride", TRIMET_PARK_AND_RIDE)]
       },
       {
         publisher: "IndyCar",
@@ -855,14 +865,17 @@ const TEMPLATE: IndyCarTemplate = {
       code: "PDX",
       name: "Portland International Airport",
       distanceKm: 18.1,
-      notes: ["About 35 minutes by road."]
+      notes: [
+        "About 35 minutes by road.",
+        "By light rail, take the MAX Red Line to Gateway or Rose Quarter, then change to the MAX Yellow Line to Delta Park/Vanport. You can also take a car or rideshare."
+      ]
     }
   ],
   stayAreas: [
     {
       name: "Hayden Island",
       distanceKm: 3.2,
-      note: "The organiser's travel page names an official hotel partner here."
+      note: "The organiser's travel page names an official hotel partner here, the Holiday Inn Portland-Columbia Riverfront, about 3 km (2 miles) from the track."
     },
     { name: "Downtown Portland", distanceKm: null, note: "About 25 minutes by MAX." }
   ],

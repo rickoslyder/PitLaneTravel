@@ -1,5 +1,5 @@
-import { publishRaceTab } from "@/lib/race-tab-event"
 import { RaceWithDetails } from "@/types/race"
+import type { RaceTicketsState } from "@/lib/race-tickets-view-model"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
@@ -67,8 +67,10 @@ interface RaceHeroProps {
   race: RaceWithDetails
   userId?: string | null
   existingTripId?: string
-  /** Jumps to a section of the page. Defaults to the guide's own jump. */
+  /** Kept for callers that still pass it. The buttons are links to the sections. */
   onTabChange?: (tab: string) => void
+  /** The race's ticket state, worked out on the server. */
+  ticketState?: RaceTicketsState | null
   ticketListings?: TicketListingState
   finishedRaceFollowOn?: FinishedRaceFollowOn | null
   /** Set on venue race pages: photo-first layout with the guide's own title. */
@@ -79,7 +81,7 @@ interface RaceHeroProps {
 
 export function RaceHero({
   race,
-  onTabChange = publishRaceTab,
+  ticketState = null,
   ticketListings = "listed",
   finishedRaceFollowOn,
   venue = null,
@@ -227,8 +229,6 @@ export function RaceHero({
 
   if (venue) {
     const photo = photoFailed ? null : venue.photo
-    // The page has these as sections; the guide's jump nav scrolls to them.
-    const goToSection = (tab: string) => onTabChange(tab)
     const chip =
       "inline-flex min-w-0 items-center gap-1.5 rounded-full border border-white/45 bg-black/55 px-2.5 py-0.5 text-sm font-medium leading-5 text-white"
 
@@ -305,7 +305,7 @@ export function RaceHero({
                   <HeroTicketCta
                     listingState={ticketListings}
                     raceName={venue.title}
-                    onTabChange={goToSection}
+                    ticketState={ticketState}
                   />
                 )
               )}
@@ -510,7 +510,7 @@ export function RaceHero({
                   <HeroTicketCta
                     listingState={ticketListings}
                     raceName={race.name}
-                    onTabChange={onTabChange}
+                    ticketState={ticketState}
                   />
                 )
               )}

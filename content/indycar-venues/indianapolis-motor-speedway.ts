@@ -1036,7 +1036,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "Chicago O'Hare International Airport (ORD):",
-              text: "about 322.6 km (200 miles), about 4 hours 20 minutes by car. A long-distance gateway only. Not for race morning."
+              text: "about 322.6 km (200 miles), about 4 hours 20 minutes by car. Hire a car and take I-65. A long-distance gateway only. Not for race morning."
             }
           ]
         }
@@ -1065,6 +1065,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             "Two lots: Indianapolis International Airport lot (1904 S High School Road) and a downtown lot (402 Kentucky Avenue).",
             "Shuttle pass: US$50. Parking at the lot is US$20 a vehicle and is not included. The airport lot takes cards only. The downtown lot takes cash or card.",
             "Lots open at 6:00 AM ET. Shuttles to the speedway run from 7:00 AM to about 12:30 PM ET. Return shuttles leave from 50 laps to go and keep running until two hours after the race.",
+            "The shuttles run on school buses.",
             "Shuttles drop you at the Main Gate lot, across from Gate 2.",
             "Everyone needs a pass. Vans with ramps are available.",
             IMS_SHUTTLE_PASS_TEXT
@@ -1095,7 +1096,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             "All parking is pre-purchased only. The parking page shows a banner saying 2027 Race Day parking is sold out. In the same table, some lots (Lot 1C, the bus lot and motorcycle parking) still showed Buy Now. Check the official parking page. Checked December 7, 2026.",
             "Lots are on Georgetown Road, 16th Street and 30th Street.",
             "Roads between 16th Street and Olin Avenue close to inbound traffic from about 11:00 AM ET on race day.",
-            "In 2026, Georgetown Road south of 25th Street closed at 5:00 AM ET.",
+            "In 2026, Georgetown Road south of 25th Street closed at 5:00 AM ET, and northbound Polco Street was closed from 10th Street.",
             [
               "The speedway's 2027 map notes the 16th Street bridge over the White River is closed. The 2027 parking map isn't published yet; the ",
               link("speedway's parking page", PARKING),
@@ -1464,7 +1465,7 @@ const TEMPLATE: IndyCarTemplate = {
       name: "Chicago O'Hare International Airport",
       distanceKm: 322.6,
       notes: [
-        "About 4 hours 20 minutes by car.",
+        "About 4 hours 20 minutes by car. Hire a car and take I-65.",
         "A long-distance gateway only. Not for race morning."
       ]
     }

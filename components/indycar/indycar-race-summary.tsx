@@ -23,6 +23,9 @@ import {
   INDYCAR_WHERE_TO_SIT_MOBILE_SRC,
   type IndyCarPhotoImage
 } from "@/data/indycar-venue-photos"
+import { officialTicketStatusEntry } from "@/lib/public-ticket-status"
+import { buildRaceTickets } from "@/lib/race-tickets-view-model"
+import { GiftBlock } from "@/components/races/tickets/race-tickets-panels"
 import { ticketKeyFact } from "@/lib/race-key-facts"
 import { ticketChip } from "@/lib/race-tile"
 import type { RaceFactsSession } from "@/lib/race-facts"
@@ -93,12 +96,26 @@ export type IndyCarRaceExtras = {
   coordinates?: IndyCarCoordinates | null
   /** Finished or cancelled: no ticket button. */
   closed?: boolean
+  /** The race day, so tickets for other days are not counted as race-day entry. */
+  raceDate?: string
   /** Race page content that belongs at the end of a section, by section. */
   extraSections?: Partial<Record<RaceGuideSectionId, ReactNode>>
   /** The jump nav is drawn by the race page, not by this template. */
   withoutNav?: boolean
   /** The red button on the nav, on a desktop, in the buy-now state. */
   navCta?: { href: string; label: string } | null
+}
+
+const CURRENCY_PREFIX: Record<string, string> = {
+  USD: "US$",
+  CAD: "C$",
+  EUR: "€",
+  GBP: "£"
+}
+
+/** "USD" becomes "US$" so the view model can read the price. */
+function currencyPrefix(code: string | undefined): string {
+  return code ? (CURRENCY_PREFIX[code] ?? `${code} `) : ""
 }
 
 function Part({
@@ -190,6 +207,7 @@ export function IndyCarRaceTemplate({
   sessions = [],
   coordinates = null,
   closed = false,
+  raceDate,
   extraSections,
   withoutNav = false,
   navCta = null
@@ -203,6 +221,19 @@ export function IndyCarRaceTemplate({
   const checked = checkedDate(venue)
   const seller = ticketKeyFact(raceSlug)
   const chip = ticketChip({ slug: raceSlug, finished: closed })
+  const raceTickets = buildRaceTickets({
+    race: {
+      slug: raceSlug,
+      name: raceName ?? page.title,
+      date: raceDate ?? ""
+    },
+    checked: officialTicketStatusEntry(raceSlug) ?? null,
+    extraLines: (template?.priceCards ?? []).map(card => ({
+      label: card.title,
+      price: `${card.from ? "From " : ""}${currencyPrefix(template?.race.currency)}${card.price}`
+    })),
+    finished: closed
+  })
   const tiles: IndyCarTile[] =
     template?.tiles ??
     page.atAGlance.rows.map(row => ({
@@ -375,10 +406,15 @@ export function IndyCarRaceTemplate({
           <OfficialTicketLink
             href={seller.sellerUrl}
             label={template?.sellerCta ?? seller.sellerName}
-            note={`${seller.sellerName}. Opens in a new tab.`}
-            linkClassName="bg-brand text-brand-foreground hover:bg-brand-hover inline-flex min-h-11 items-center rounded-md px-4 font-semibold"
+            note={
+              raceTickets.sellers[0]?.disclosure ??
+              `${seller.sellerName}. Opens in a new tab.`
+            }
+            buy={raceTickets.state === "buy_now"}
+            linkClassName={`rg-btn ${raceTickets.state === "buy_now" ? "rg-btn-cta" : "rg-btn-ink"}`}
           />
         ) : null}
+        <GiftBlock cells={raceTickets.gift} />
         {extraSections?.tickets}
       </Part>
 
