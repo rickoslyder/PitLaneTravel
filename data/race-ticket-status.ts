@@ -52,6 +52,7 @@ const CHECKED_ON_F1_STORE = "2026-12-17"
 const CHECKED_ON_INDY_2027 = "2026-12-07"
 const CHECKED_ON_STORES = "2026-12-15"
 const CHECKED_ON_FORMULA_E = "2026-12-17"
+const CHECKED_ON_WEC_2027 = "2026-12-17"
 
 const SPA_WEC_2027_PRICES: RaceTicketPrices = {
   headline:
@@ -237,6 +238,120 @@ const FUJI_WEC_2027_PRICES: RaceTicketPrices = {
     }
   ],
   note: "Prices are in Japanese yen as the circuit lists them. The Super Early Bird pass went on sale on November 17, 2026 and is sold until April 30, 2027, only through the circuit's Fuji Ticket (CLOUD PASS) site. It is valid on Friday, Saturday and Sunday. Reserved seats, including the TOYOTA RACING support seats, under-25 tickets and children's tickets go on sale later; a Super Early Bird holder can move up to a reserved seat by paying the difference."
+}
+
+const QATAR_WEC_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "A three-day ticket for the Main Grandstand and Lusail Hill is QAR 50 for adults and free for children under 12",
+  lines: [
+    {
+      label: "Three-day ticket, Main Grandstand and Lusail Hill, adult",
+      price: "QAR 50"
+    },
+    {
+      label:
+        "Three-day ticket, Main Grandstand and Lusail Hill, child under 12",
+      price: "Free"
+    }
+  ],
+  note: "Prices are in Qatari riyals as the circuit lists them. Lusail International Circuit announced the start of ticket sales on November 10, 2026. One ticket covers the three days, with unreserved grandstand seating and access to the Lusail Hill general admission area at Turn 1 and the Fan Zone. An adult with a full-price ticket can book up to six free tickets for children under 12, who must be registered during the purchase; children aged two and under enter without a ticket. Parking is included. The shop prints no early-bird price or end date."
+}
+
+const SILVERSTONE_WEC_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "General admission is from £36 for Friday, £52 for Saturday, £72 for Sunday or £98 for the three days, and children under 12 go free",
+  lines: [
+    { label: "Friday general admission, adult", price: "£36" },
+    { label: "Saturday general admission, adult", price: "£52" },
+    { label: "Sunday general admission (race day), adult", price: "£72" },
+    {
+      label: "Three-day general admission, Friday to Sunday, adult",
+      price: "£98"
+    },
+    { label: "General admission, child under 12", price: "Free" },
+    { label: "Paddock pass add-on, Friday", price: "£15" },
+    { label: "Paddock pass add-on, Saturday", price: "£20" },
+    {
+      label: "Paddock pass add-on, Sunday or with a three-day ticket",
+      price: "Sold out"
+    },
+    { label: "Pit walk add-on, Friday", price: "£8" },
+    { label: "Pit walk add-on, Saturday", price: "£18" },
+    { label: "Pit walk add-on, Sunday", price: "Sold out" },
+    { label: "Programme add-on", price: "£10" },
+    { label: "Radio add-on", price: "£15" }
+  ],
+  note: "Prices are in pounds as the circuit lists them. Children under 12 go free. The paddock pass, pit walk, programme and radio are add-ons, and anyone aged 2 and over needs their own paddock or pit walk pass. FIA WEC announced Silverstone tickets as on sale on June 16, 2026, with early-bird prices of £35, £50, £70 and £95, and said prices would go up on November 17, 2026. No later price step is printed."
+}
+
+const SAO_PAULO_WEC_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "Grandstand tickets start at R$ 132 for Friday, R$ 252 for Saturday and R$ 300 for Sunday, and a three-day pass starts at R$ 445.20, before a 15% online service fee",
+  lines: [
+    {
+      label: "Grandstand A, Friday (free practice), full price",
+      price: "R$ 132"
+    },
+    {
+      label: "Grandstand A, Saturday (qualifying), full price",
+      price: "R$ 252"
+    },
+    {
+      label: "Grandstand A, Sunday (race day), full price",
+      price: "R$ 300"
+    },
+    { label: "Grandstand A, three-day pass, full price", price: "R$ 445.20" },
+    {
+      label:
+        "Grandstands B, Pit Stop, M and D, Friday (free practice), full price",
+      price: "R$ 240"
+    },
+    {
+      label:
+        "Grandstands B, Pit Stop, M and D, Saturday (qualifying), full price",
+      price: "R$ 456"
+    },
+    {
+      label: "Grandstands B, Pit Stop, M and D, Sunday (race day), full price",
+      price: "R$ 792"
+    },
+    {
+      label: "Grandstands B, Pit Stop, M and D, three-day pass, full price",
+      price: "R$ 967.20"
+    },
+    {
+      label: "Grandstand A, half price (meia-entrada)",
+      price: "R$ 66 to R$ 222.60"
+    },
+    {
+      label: "Grandstands B, Pit Stop, M and D, half price (meia-entrada)",
+      price: "R$ 120 to R$ 483.60"
+    },
+    {
+      label: "Pit Walk add-on, with a ticket for the same day",
+      price: "R$ 120 Friday, R$ 240 Saturday, R$ 300 Sunday"
+    },
+    {
+      label: "The Place to Be (VIP)",
+      price: "R$ 2,649.60 Saturday, R$ 3,312 Sunday"
+    },
+    {
+      label: "Endurance Club (VIP lounge)",
+      price: "R$ 2,760 Friday, R$ 3,720 Saturday, R$ 4,680 Sunday"
+    },
+    {
+      label: "Terrace by Le Mans Spirit Club (VIP)",
+      price: "R$ 5,820 Saturday, R$ 6,780 Sunday"
+    }
+  ],
+  note: "Prices are in Brazilian reais at the seller's second batch (Lote 2) and are before a 15% online service fee. Half price (meia-entrada) is for eligible buyers, such as students and over-60s, and each buyer can buy up to six tickets, two of them at half price. Every grandstand ticket includes the Fan Zone. The Pit Walk is an add-on for grandstand and Place to Be ticket holders and is included at the Endurance Club and the Terrace. A lower coupon price on three-day passes (R$ 333.90 in Grandstand A, R$ 725.40 in the other stands) appears only after a discount coupon is entered. The seller gives no date for the start of sales or the end of Lote 2."
+}
+
+const COTA_WEC_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "A 3-Day Grounds Pass for the whole weekend is $74.50 with fees included, at an early-bird price",
+  lines: [{ label: "3-Day Grounds Pass, fees included", price: "$74.50" }],
+  note: "Prices are in US dollars as the circuit lists them, with fees included. The circuit's page calls this an early-bird price and prints no end date. The pass is sold through the circuit's Ticketmaster store, and this is the only price on the circuit's own ticket pages. FIA WEC's Launch Week (November 10–16, 2026) listed a buy-one-get-one-free offer from $41, and that offer has ended."
 }
 
 const SPAIN_MOTOGP_2027_PRICES: RaceTicketPrices = {
@@ -881,6 +996,46 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     sellerUrl: "https://fujispeedway.jp/motorsports/2027-wec-rd8",
     sellerName: "Fuji Speedway",
     prices: FUJI_WEC_2027_PRICES
+  },
+  "qatar-1812km-2027-wec-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_WEC_2027,
+    sellerUrl: "https://tickets.lcsc.qa",
+    sellerName: "Lusail International Circuit ticket shop",
+    onSaleDate: "2026-11-10",
+    prices: QATAR_WEC_2027_PRICES
+  },
+  "6-hours-of-silverstone-2027-wec-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_WEC_2027,
+    sellerUrl:
+      "https://www.silverstone.co.uk/events/world-endurance-championship",
+    sellerName: "Silverstone Circuit",
+    onSaleDate: "2026-06-16",
+    onSaleSourceUrl:
+      "https://www.fiawec.com/en/news/2027-tickets-on-sale-for-imola-silverstone-and-spa/13636",
+    prices: SILVERSTONE_WEC_2027_PRICES
+  },
+  "rolex-6-hours-of-sao-paulo-2027-wec-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_WEC_2027,
+    sellerUrl: "https://www.ticketmaster.com.br/event/fiawecsaopaulo",
+    sellerName: "Ticketmaster Brasil",
+    prices: SAO_PAULO_WEC_2027_PRICES
+  },
+  "lone-star-le-mans-2027-wec-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_WEC_2027,
+    sellerUrl:
+      "https://circuitoftheamericas.com/event/fia-world-endurance-championship/tickets/",
+    sellerName: "Circuit of The Americas",
+    prices: COTA_WEC_2027_PRICES
+  },
+  "bapco-energies-8-hours-of-bahrain-2027-wec-2027": {
+    status: "coming_soon",
+    checkedOn: CHECKED_ON_WEC_2027,
+    sellerUrl: "https://www.fiawec.com/en/page/ticketing",
+    sellerName: "FIA WEC"
   },
   "grand-prix-of-portugal-2027-motogp-2027": {
     status: "on_sale",
