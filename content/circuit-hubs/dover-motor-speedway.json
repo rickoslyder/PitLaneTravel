@@ -1,0 +1,126 @@
+{
+  "slug": "dover-motor-speedway",
+  "sources": [
+    "https://www.dovermotorspeedway.com/",
+    "https://www.dovermotorspeedway.com/fans/directions/",
+    "https://www.dovermotorspeedway.com/fans/faq/",
+    "https://www.dovermotorspeedway.com/about/about-us/",
+    "https://www.dovermotorspeedway.com/media/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Philadelphia International Airport",
+        "code": "PHL",
+        "distance": "about 113 km (70 miles)",
+        "note": "The track's FAQ says Philadelphia International is approximately 70 miles away and typically the most convenient option.",
+        "distanceSource": "official",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Dover, Delaware",
+        "summary": "The FAQ's hotel section says there are plenty of hotels and lodging options in and around Dover, and points visitors to the Delaware Travel Guide."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Dover Motor Speedway is in Dover, Delaware. The address is 1131 N. Dupont Highway, Dover, DE 19901. The one-mile concrete oval, known as the Monster Mile, has 24-degree banked turns. Speedway Motorsports operates the track. It hosts the ECOSAVE 400 on May 16, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Philadelphia International Airport (PHL)",
+              "text": "The track's FAQ says Philadelphia International is approximately 70 miles away and typically the most convenient option."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "text": "From Baltimore or Washington via Interstate 95: From I-695 (Baltimore Beltway), take I-95 North to Delaware Route 896 South. Continue approximately 20 miles to DE Route 1 South, then take Exit 104. Turn left onto US 13 South. Dover Motor Speedway is approximately 2 miles on the left."
+            },
+            {
+              "text": "From Philadelphia or Trenton: Take I-95 South to I-495 South, then merge onto DE Route 1 South. Follow Route 1 to Exit 104, turn left onto US 13 South, and continue approximately 2 miles to Dover Motor Speedway."
+            },
+            {
+              "text": "From Areas South via the Chesapeake Bay Bridge-Tunnel: At Norfolk, cross the Chesapeake Bay Bridge-Tunnel and follow US 13 North all the way to Dover. Dover Motor Speedway is located approximately 2 miles north of downtown Dover on the right."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "Parking is $20 on Saturday and $30 on Cup Series Sunday"
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Dover, Delaware",
+          "body": "The FAQ's hotel section says there are plenty of hotels and lodging options in and around Dover, and points visitors to the Delaware Travel Guide."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at dover-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "dover-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at dover-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near dover-motor-speedway",
+      "src": null
+    }
+  ]
+}

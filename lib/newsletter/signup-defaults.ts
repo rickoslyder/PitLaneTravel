@@ -259,7 +259,8 @@ const SERIES_PATTERNS: ReadonlyArray<{ slug: SeriesSlug; pattern: RegExp }> = [
   { slug: "motogp", pattern: /(?:^|-)motogp(?:-|$)/ },
   { slug: "formula-e", pattern: /(?:^|-)formula-e(?:-|$)/ },
   { slug: "indycar", pattern: /(?:^|-)indycar(?:-|$)/ },
-  { slug: "wec", pattern: /(?:^|-)wec(?:-|$)/ }
+  { slug: "wec", pattern: /(?:^|-)wec(?:-|$)/ },
+  { slug: "nascar", pattern: /(?:^|-)nascar(?:-|$)/ }
 ]
 
 function normalizePathname(raw: string): string {

@@ -20,6 +20,15 @@ import {
   indyCarHeroModel,
   indyCarKeyFactsDates
 } from "@/components/indycar/indycar-hero-model"
+import {
+  nascarHeroForRaceRow,
+  nascarWeekendForRaceRow
+} from "@/lib/nascar/race-page"
+import {
+  isNascarRepoRace,
+  nascarRepoCircuit,
+  nascarRepoRace
+} from "@/lib/nascar/repo-race"
 import { RaceTrail } from "@/components/races/race-trail"
 import { raceDetailTrail } from "@/lib/race-trail"
 import LocalAttractions from "@/components/races/LocalAttractions"
@@ -97,13 +106,18 @@ const getRaceData = cache(async function getRaceData(id: string) {
     }
   }
 
-  if (!raceResult.isSuccess || !raceResult.data.circuit) {
+  // A NASCAR race that the database has no row for is served from the data
+  // files. A stored row always wins.
+  const stored =
+    raceResult.isSuccess && raceResult.data.circuit ? raceResult.data : null
+  const raceData = stored ?? (UUID_RE.test(id) ? null : nascarRepoRace(id))
+  if (!raceData) {
     return null
   }
 
   return {
     race: withCheckedDescription(
-      withCheckedWeekend(withPublicRaceName(raceResult.data))
+      withCheckedWeekend(withPublicRaceName(raceData))
     )
   }
 })
@@ -190,7 +204,7 @@ export default async function RacePage({ params }: RacePageProps) {
       ? finishedRaceFollowOnFor(raceRow, asOf)
       : Promise.resolve(null)
   ])
-  const venueHero = indyCarHeroModel(raceRow)
+  const venueHero = indyCarHeroModel(raceRow) ?? nascarHeroForRaceRow(raceRow)
   const heroImage = raceCardImage(raceRow)
   // A venue hero, a map illustration and a photograph with its own crops all
   // serve their own files, so the optimiser URL would be a second download.
@@ -269,7 +283,11 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
   }
 
   const raceRow = data.race
-  const circuitResult = await getCircuitWithDetailsAction(raceRow.circuit_id)
+  const repoServed = isNascarRepoRace(raceRow)
+  const repoCircuit = repoServed ? nascarRepoCircuit(raceRow) : null
+  const circuitResult = repoCircuit
+    ? { isSuccess: true as const, data: repoCircuit }
+    : await getCircuitWithDetailsAction(raceRow.circuit_id)
   if (!circuitResult.isSuccess) {
     return notFound()
   }
@@ -398,6 +416,7 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
     <RaceDetailsPage
       indyCarGuide={Boolean(indyCarHeroModel(raceRow))}
       indyCarKeyFactsDates={indyCarKeyFactsDates(raceRow)}
+      nascarWeekendSlug={nascarWeekendForRaceRow(raceRow)?.slug ?? null}
       hasTicketRows={hasTicketListings}
       race={pageRace}
       showHero={false}

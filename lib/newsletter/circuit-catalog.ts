@@ -16,7 +16,8 @@ export const SERIES_CHIP_LABELS: Record<SeriesSlug, string> = {
   motogp: "MotoGP",
   "formula-e": "Formula E",
   indycar: "IndyCar",
-  wec: "WEC"
+  wec: "WEC",
+  nascar: "NASCAR"
 }
 
 export interface CircuitTopicEntry {
@@ -183,6 +184,12 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
     ]
   },
   {
+    slug: "bristol-motor-speedway",
+    name: "Bristol Motor Speedway",
+    series: ["nascar"],
+    raceSlugs: ["bristol-night-race-nascar-2027", "food-city-500-nascar-2027"]
+  },
+  {
     slug: "bugatti-circuit",
     name: "Bugatti Circuit",
     series: ["motogp"],
@@ -199,6 +206,18 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
       "grand-prix-of-thailand-2027-motogp-2027",
       "grand-prix-of-thailand-2026-motogp-2026"
     ]
+  },
+  {
+    slug: "charlotte-motor-speedway",
+    name: "Charlotte Motor Speedway",
+    series: ["nascar"],
+    raceSlugs: ["bank-of-america-400-nascar-2027", "coca-cola-600-nascar-2027"]
+  },
+  {
+    slug: "chicagoland-speedway",
+    name: "Chicagoland Speedway",
+    series: ["nascar"],
+    raceSlugs: ["eero-400-nascar-2027"]
   },
   {
     slug: "circuit-de-barcelona-catalunya",
@@ -260,16 +279,17 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
   {
     slug: "circuit-of-the-americas",
     name: "Circuit of The Americas",
-    series: ["f1", "motogp", "formula-e", "wec"],
+    series: ["f1", "motogp", "formula-e", "wec", "nascar"],
     raceSlugs: [
       "austin-e-prix-2027-formula-e-2027",
-      "grand-prix-of-the-united-states-2027-motogp-2027",
-      "lone-star-le-mans-2027-wec-2027",
-      "united-states-grand-prix-2027-f1-2027",
       "austin-grand-prix-2025",
       "grand-prix-of-the-united-states-2026-motogp-2026",
+      "grand-prix-of-the-united-states-2027-motogp-2027",
       "lone-star-le-mans-2026-wec-2026",
-      "united-states-grand-prix-2026-f1-2026"
+      "lone-star-le-mans-2027-wec-2027",
+      "nascar-cup-series-race-at-cota-nascar-2027",
+      "united-states-grand-prix-2026-f1-2026",
+      "united-states-grand-prix-2027-f1-2027"
     ]
   },
   {
@@ -312,6 +332,37 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
     ]
   },
   {
+    slug: "darlington-raceway",
+    name: "Darlington Raceway",
+    series: ["nascar"],
+    raceSlugs: ["cook-out-southern-500-nascar-2027", "goodyear-400-nascar-2027"]
+  },
+  {
+    slug: "daytona-international-speedway",
+    name: "Daytona International Speedway",
+    series: ["nascar"],
+    raceSlugs: [
+      "coke-zero-sugar-400-nascar-2027",
+      "daytona-500-nascar-2027",
+      "wheatley-vodka-clash-nascar-2027"
+    ]
+  },
+  {
+    slug: "dover-motor-speedway",
+    name: "Dover Motor Speedway",
+    series: ["nascar"],
+    raceSlugs: ["ecosave-400-nascar-2027"]
+  },
+  {
+    slug: "echopark-speedway",
+    name: "EchoPark Speedway",
+    series: ["nascar"],
+    raceSlugs: [
+      "nascar-cup-series-race-at-atlanta-february-nascar-2027",
+      "nascar-cup-series-race-at-atlanta-july-nascar-2027"
+    ]
+  },
+  {
     slug: "excel-london-circuit",
     name: "ExCeL London Circuit",
     series: ["formula-e"],
@@ -330,6 +381,12 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
     ]
   },
   {
+    slug: "homestead-miami-speedway",
+    name: "Homestead-Miami Speedway",
+    series: ["nascar"],
+    raceSlugs: ["nascar-cup-series-championship-race-nascar-2027"]
+  },
+  {
     slug: "hungaroring",
     name: "Hungaroring",
     series: ["f1"],
@@ -342,10 +399,11 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
   {
     slug: "indianapolis-motor-speedway",
     name: "Indianapolis Motor Speedway",
-    series: ["indycar"],
+    series: ["indycar", "nascar"],
     raceSlugs: [
+      "110th-running-of-the-indianapolis-500-2026-indycar-2026",
       "111th-running-of-the-indianapolis-500-2027-indycar-2027",
-      "110th-running-of-the-indianapolis-500-2026-indycar-2026"
+      "nascar-cup-series-race-at-indianapolis-nascar-2027"
     ]
   },
   {
@@ -356,6 +414,12 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
       "sonsio-grand-prix-2027-indycar-2027",
       "sonsio-grand-prix-2026-grand-prix-of-indianapolis-indycar-2026"
     ]
+  },
+  {
+    slug: "iowa-speedway",
+    name: "Iowa Speedway",
+    series: ["nascar"],
+    raceSlugs: ["iowa-corn-350-powered-by-ethanol-nascar-2027"]
   },
   {
     slug: "istanbul-park",
@@ -380,8 +444,18 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
   {
     slug: "kansas-speedway",
     name: "Kansas Speedway",
-    series: ["indycar"],
-    raceSlugs: ["indycar-at-kansas-speedway-2027-indycar-2027"]
+    series: ["indycar", "nascar"],
+    raceSlugs: [
+      "hollywood-casino-400-nascar-2027",
+      "indycar-at-kansas-speedway-2027-indycar-2027",
+      "nascar-cup-series-race-at-kansas-nascar-2027"
+    ]
+  },
+  {
+    slug: "las-vegas-motor-speedway",
+    name: "Las Vegas Motor Speedway",
+    series: ["nascar"],
+    raceSlugs: ["pennzoil-400-nascar-2027", "south-point-400-nascar-2027"]
   },
   {
     slug: "las-vegas-strip-circuit",
@@ -427,6 +501,15 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
     ]
   },
   {
+    slug: "martinsville-speedway",
+    name: "Martinsville Speedway",
+    series: ["nascar"],
+    raceSlugs: [
+      "nascar-cup-series-race-at-martinsville-april-nascar-2027",
+      "nascar-cup-series-race-at-martinsville-november-nascar-2027"
+    ]
+  },
+  {
     slug: "miami-international-autodrome",
     name: "Miami International Autodrome",
     series: ["f1", "formula-e"],
@@ -437,6 +520,12 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
       "miami-grand-prix-2025",
       "miami-grand-prix-2026-f1-2026"
     ]
+  },
+  {
+    slug: "michigan-international-speedway",
+    name: "Michigan International Speedway",
+    series: ["nascar"],
+    raceSlugs: ["firekeepers-casino-400-nascar-2027"]
   },
   {
     slug: "mid-ohio-sports-car-course",
@@ -488,8 +577,23 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
   {
     slug: "nashville-superspeedway",
     name: "Nashville Superspeedway",
-    series: ["indycar"],
-    raceSlugs: ["borchetta-bourbon-music-city-grand-prix-2026-indycar-2026"]
+    series: ["indycar", "nascar"],
+    raceSlugs: [
+      "borchetta-bourbon-music-city-grand-prix-2026-indycar-2026",
+      "cracker-barrel-400-nascar-2027"
+    ]
+  },
+  {
+    slug: "new-hampshire-motor-speedway",
+    name: "New Hampshire Motor Speedway",
+    series: ["nascar"],
+    raceSlugs: ["nascar-cup-series-race-at-new-hampshire-nascar-2027"]
+  },
+  {
+    slug: "north-wilkesboro-speedway",
+    name: "North Wilkesboro Speedway",
+    series: ["nascar"],
+    raceSlugs: ["nascar-cup-series-all-star-race-nascar-2027"]
   },
   {
     slug: "pertamina-mandalika-international-circuit",
@@ -519,11 +623,19 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
   {
     slug: "phoenix-raceway",
     name: "Phoenix Raceway",
-    series: ["indycar"],
+    series: ["indycar", "nascar"],
     raceSlugs: [
+      "good-ranchers-250-2026-indycar-at-phoenix-indycar-2026",
       "indycar-at-phoenix-2027-indycar-2027",
-      "good-ranchers-250-2026-indycar-at-phoenix-indycar-2026"
+      "nascar-cup-series-race-at-phoenix-nascar-2027",
+      "straight-talk-wireless-500-nascar-2027"
     ]
+  },
+  {
+    slug: "pocono-raceway",
+    name: "Pocono Raceway",
+    series: ["nascar"],
+    raceSlugs: ["nascar-cup-series-race-at-pocono-nascar-2027"]
   },
   {
     slug: "portland-international-raceway",
@@ -547,6 +659,12 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
     ]
   },
   {
+    slug: "richmond-raceway",
+    name: "Richmond Raceway",
+    series: ["nascar"],
+    raceSlugs: ["cook-out-400-nascar-2027"]
+  },
+  {
     slug: "road-america",
     name: "Road America",
     series: ["indycar"],
@@ -563,6 +681,12 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
       "grand-prix-of-germany-2027-motogp-2027",
       "grand-prix-of-germany-2026-motogp-2026"
     ]
+  },
+  {
+    slug: "san-diego-street-course",
+    name: "San Diego Street Course",
+    series: ["nascar"],
+    raceSlugs: ["anduril-250-race-the-base-nascar-2027"]
   },
   {
     slug: "sanya-street-circuit-haitang-bay-circuit",
@@ -608,6 +732,12 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
       "british-grand-prix-2026-f1-2026",
       "grand-prix-of-great-britain-2026-motogp-2026"
     ]
+  },
+  {
+    slug: "sonoma-raceway",
+    name: "Sonoma Raceway",
+    series: ["nascar"],
+    raceSlugs: ["toyota-save-mart-350-nascar-2027"]
   },
   {
     slug: "streets-of-arlington",
@@ -671,6 +801,15 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
     ]
   },
   {
+    slug: "talladega-superspeedway",
+    name: "Talladega Superspeedway",
+    series: ["nascar"],
+    raceSlugs: [
+      "nascar-cup-series-race-at-talladega-april-nascar-2027",
+      "nascar-cup-series-race-at-talladega-october-nascar-2027"
+    ]
+  },
+  {
     slug: "tempelhof-airport-street-circuit",
     name: "Tempelhof Airport Street Circuit",
     series: ["formula-e"],
@@ -680,6 +819,12 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
       "berlin-e-prix-2026-race-1-formula-e-2026",
       "berlin-e-prix-2026-race-2-formula-e-2026"
     ]
+  },
+  {
+    slug: "texas-motor-speedway",
+    name: "Texas Motor Speedway",
+    series: ["nascar"],
+    raceSlugs: ["nascar-cup-series-race-at-texas-nascar-2027"]
   },
   {
     slug: "tokyo-street-circuit",
@@ -702,6 +847,12 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
     ]
   },
   {
+    slug: "watkins-glen-international",
+    name: "Watkins Glen International",
+    series: ["nascar"],
+    raceSlugs: ["busch-light-at-the-glen-nascar-2027"]
+  },
+  {
     slug: "weathertech-raceway-laguna-seca",
     name: "WeatherTech Raceway Laguna Seca",
     series: ["indycar"],
@@ -713,10 +864,11 @@ export const CIRCUIT_TOPIC_CATALOG: readonly CircuitTopicEntry[] = [
   {
     slug: "world-wide-technology-raceway-gateway",
     name: "World Wide Technology Raceway (Gateway)",
-    series: ["indycar"],
+    series: ["indycar", "nascar"],
     raceSlugs: [
+      "bommarito-automotive-group-500-2026-indycar-2026",
       "indy-at-world-wide-technology-raceway-2027-indycar-2027",
-      "bommarito-automotive-group-500-2026-indycar-2026"
+      "nascar-cup-series-race-at-world-wide-technology-raceway-nascar-2027"
     ]
   },
   {
@@ -845,7 +997,7 @@ export function describeTopicSelection(
   let base: string
   if (seriesNames.length === 0 && circuitNames.length === 0) {
     base =
-      "No specific series or circuit picked: you'll get updates across all five series."
+      "No specific series or circuit picked: you'll get updates across all six series."
   } else if (seriesNames.length > 0 && circuitNames.length > 0) {
     base = `You'll get updates for any ${joinList(seriesNames)} race, plus anything at ${joinList(circuitNames)}.`
   } else if (seriesNames.length > 0) {

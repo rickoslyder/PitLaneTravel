@@ -454,7 +454,8 @@ describe("runCli", () => {
           { slug: "formula-e", name: "Formula E" },
           { slug: "motogp", name: "MotoGP" },
           { slug: "indycar", name: "IndyCar" },
-          { slug: "wec", name: "WEC" }
+          { slug: "wec", name: "WEC" },
+          { slug: "nascar", name: "NASCAR Cup Series" }
         ],
         routes: [
           { id: "home", class: "core", pathname: "/" },
@@ -480,6 +481,7 @@ describe("runCli", () => {
       `${ORIGIN}/series/formula-e`,
       `${ORIGIN}/series/motogp`,
       `${ORIGIN}/series/indycar`,
+      `${ORIGIN}/series/nascar`,
       `${ORIGIN}/series/wec`
     ])
     const fetchImpl: typeof fetch = async (input, init) => {
@@ -536,7 +538,7 @@ describe("runCli", () => {
     expect(doc.schema_version).toBe(1)
     expect(doc.checked_at).toBe("2026-08-25T12:00:00.000Z")
     expect(doc.base_url).toBe(ORIGIN)
-    expect(doc.sitemap_route_count).toBe(8)
+    expect(doc.sitemap_route_count).toBe(9)
     expect(doc.failures).toEqual(
       [
         "/",
@@ -545,6 +547,7 @@ describe("runCli", () => {
         "/series/formula-e",
         "/series/indycar",
         "/series/motogp",
+        "/series/nascar",
         "/series/wec",
         "/zeta"
       ].map(pathname => ({ code: "unexpected_status", pathname }))
@@ -557,8 +560,8 @@ describe("runCli", () => {
       sitemap_max_bytes: SITEMAP_MAX_BYTES
     })
     expect(Object.keys(doc.status_counts)).toEqual(["307"])
-    expect(doc.status_counts["307"]).toBe(8)
-    expect(doc.external_redirect_count).toBe(8)
+    expect(doc.status_counts["307"]).toBe(9)
+    expect(doc.external_redirect_count).toBe(9)
     expect(doc.external_redirect_origins).toEqual(["https://clerk.accounts.dev"])
     expect(doc.routes.map((route) => route.pathname)).toEqual([
       "/",
@@ -567,6 +570,7 @@ describe("runCli", () => {
       "/series/formula-e",
       "/series/indycar",
       "/series/motogp",
+      "/series/nascar",
       "/series/wec",
       "/zeta"
     ])
@@ -664,7 +668,14 @@ const DEFAULT_REGISTRY_PATH = resolve(
   import.meta.dirname ?? __dirname,
   "../data/qa/public-route-scenarios.json"
 )
-const REQUIRED_SERIES = ["f1", "formula-e", "indycar", "motogp", "wec"] as const
+const REQUIRED_SERIES = [
+  "f1",
+  "formula-e",
+  "indycar",
+  "motogp",
+  "nascar",
+  "wec"
+] as const
 const CORE_PATHS = [
   "/",
   "/races",
@@ -728,7 +739,8 @@ function validScenarios(overrides: Partial<ScenarioDoc> = {}): ScenarioDoc {
       { slug: "formula-e", name: "Formula E" },
       { slug: "motogp", name: "MotoGP" },
       { slug: "indycar", name: "IndyCar" },
-      { slug: "wec", name: "WEC" }
+      { slug: "wec", name: "WEC" },
+      { slug: "nascar", name: "NASCAR Cup Series" }
     ],
     routes: [
       { id: "home", class: "core", pathname: "/" },
@@ -864,7 +876,8 @@ describe("public route scenario registry", () => {
         expect.objectContaining({ slug: "formula-e" }),
         expect.objectContaining({ slug: "motogp" }),
         expect.objectContaining({ slug: "indycar" }),
-        expect.objectContaining({ slug: "wec" })
+        expect.objectContaining({ slug: "wec" }),
+        expect.objectContaining({ slug: "nascar" })
       ])
     })
 
@@ -881,13 +894,13 @@ describe("public route scenario registry", () => {
     }
 
     rejected({ ...valid, schema_version: 2 }, "invalid_scenarios")
-    rejected({ ...valid, intended_active_series: valid.intended_active_series.slice(0, 4) }, "invalid_scenarios")
+    rejected({ ...valid, intended_active_series: valid.intended_active_series.slice(0, 5) }, "invalid_scenarios")
     rejected(
       {
         ...valid,
         intended_active_series: [
           ...valid.intended_active_series,
-          { slug: "nascar", name: "NASCAR" }
+          { slug: "world-rally", name: "World Rally Championship" }
         ]
       },
       "invalid_scenarios"

@@ -1,0 +1,138 @@
+{
+  "slug": "chicagoland-speedway",
+  "sources": [
+    "https://www.chicagolandspeedway.com/",
+    "https://www.chicagolandspeedway.com/maps-and-directions/",
+    "https://www.chicagolandspeedway.com/faqs/",
+    "https://www.chicagolandspeedway.com/track-history/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Chicago Midway International Airport",
+        "code": "MDW",
+        "distance": "about 42.9 km",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking",
+      "Public transport"
+    ],
+    "stayAreas": [
+      {
+        "name": "Joliet",
+        "summary": "The speedway is about 4 miles from the Joliet train station."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Chicagoland Speedway is in Joliet, Illinois. The address is 500 Speedway Blvd, Joliet, IL. 60433. The 1.5-mile D-shaped tri-oval has 18-degree banked turns. It hosts the eero 400 on June 27, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Chicago Midway International Airport (MDW)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "text": "From east via I-80: take Exit 134 - Briggs St, turn right (from I-80 Eastbound) or left (from I-80 Westbound) and proceed south on Briggs St (~5 miles), then turn right onto Laraway Rd or Schweitzer Rd and follow signage to Chicagoland Speedway parking."
+            },
+            {
+              "text": "From west via I-80: take Exit 132A - IL-53/Chicago St, proceed south on IL-53/Chicago St, turn left onto Laraway Rd and follow signage to Chicagoland Speedway parking."
+            },
+            {
+              "text": "From I-55N/I-55S to IL-53: take Exit 244 - Arsenal Rd/SE Frontage Rd, continue east on Arsenal Rd, turn left onto IL-53, then turn right onto W Schweitzer Rd and follow signage to Chicagoland Speedway."
+            },
+            {
+              "text": "From the south via I-57 North: take Exit 335 - Manhattan/Monee, turn left (west) onto Manhattan-Monee Road, continue toward Joliet, turn right (north) onto IL-52, then turn left (west) onto W Schweitzer Rd or Laraway Rd."
+            },
+            {
+              "text": "From west via I-355: take I-355 South toward I-80, merge onto I-80 W toward Iowa, then take Exit 134 - Briggs St, proceed south on Briggs St (~5 miles) and turn right onto Laraway Rd or Schweitzer Rd."
+            },
+            {
+              "text": "The FAQ's 'Getting Here' section says the speedway is conveniently located near I-80: 'take exit 130 from I-80 E/W'."
+            },
+            {
+              "text": "Chicagoland Speedway is approximately 4 miles from the Joliet train station."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "General parking is FREE: 'Free general parking is always available in our grass lots on a first-come, first-served basis.' Preferred/premium parking with additional space for tailgating is available for purchase."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Joliet",
+          "body": "The speedway is about 4 miles from the Joliet train station."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at chicagoland-speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "chicagoland-speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at chicagoland-speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near chicagoland-speedway",
+      "src": null
+    }
+  ]
+}

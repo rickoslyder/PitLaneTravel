@@ -150,9 +150,14 @@ describe("hero photographs for the hubs that had none", () => {
       )
       expect(rows).toHaveLength(1)
       expect(rows[0]?.src).toBe(`/images/circuits/${slug}/photo-hero-1200.webp`)
-      expect(rows[0]?.usedOn).toEqual([
-        { href: `/circuits/${slug}`, name: expect.any(String) }
-      ])
+      expect(rows[0]?.usedOn[0]).toEqual({
+        href: `/circuits/${slug}`,
+        name: expect.any(String)
+      })
+      // A circuit that NASCAR races at lists the series and race pages too.
+      for (const use of rows[0]?.usedOn.slice(1) ?? []) {
+        expect(use.href).toMatch(/^\/(series\/nascar|races\/.+-nascar-2027)$/)
+      }
 
       // The hub opens with the photograph in place of the locator map.
       const hub = buildCircuitHub({

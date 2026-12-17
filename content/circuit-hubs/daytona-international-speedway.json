@@ -1,0 +1,129 @@
+{
+  "slug": "daytona-international-speedway",
+  "sources": [
+    "https://www.daytonainternationalspeedway.com/",
+    "https://web.archive.org/web/20261101075636id_/https://www.daytonainternationalspeedway.com/directions-and-parking/",
+    "https://web.archive.org/web/20260508011424id_/https://www.daytonainternationalspeedway.com/faq/",
+    "https://web.archive.org/web/20260930230709id_/https://www.daytonainternationalspeedway.com/hotels/",
+    "https://web.archive.org/web/20260906211945id_/https://www.daytonainternationalspeedway.com/about-daytona-international-speedway/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Daytona Beach International Airport",
+        "code": "DAB",
+        "distance": "about 0.9 km",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Daytona Beach, Florida",
+        "summary": "Official hotel partners include ONE DAYTONA (Fairfield Inn & Suites and The DAYTONA); the page says the Daytona Beach area has more than 200 properties and 12,000 rooms."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Daytona International Speedway is in Daytona Beach, Florida. The 2.5-mile tri-oval has 31-degree highbanked turns. It hosts the Wheatley Vodka Clash on February 13, 2027, Daytona 500 on February 21, 2027 and the Coke Zero Sugar 400 on August 28, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Daytona Beach International Airport (DAB)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "Getting in and out",
+          "intro": null,
+          "items": [
+            {
+              "text": "Free parking options are Lots 7 & 8, with a shuttle available from Lot 7."
+            },
+            {
+              "text": "Official rideshare pick-up and drop-off is located near Lot 1, off the frontage street near Cracker Barrel on International Speedway Blvd (eastbound)."
+            },
+            {
+              "text": "Infield camping entry will be through Gate 70 during peak hours; outside of peak hours, guests may enter through Gate 40 on Williamson Boulevard."
+            },
+            {
+              "text": "Post-race, keep your navigation app open for the best route to I-95, I-4, or the beachside area."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "FREE parking is available for most of Daytona International Speedway events. Lots vary by event."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Daytona Beach, Florida",
+          "body": "Official hotel partners include ONE DAYTONA (Fairfield Inn & Suites and The DAYTONA); the page says the Daytona Beach area has more than 200 properties and 12,000 rooms."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at daytona-international-speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "daytona-international-speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at daytona-international-speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near daytona-international-speedway",
+      "src": null
+    }
+  ]
+}

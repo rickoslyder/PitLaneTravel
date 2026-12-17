@@ -39,7 +39,8 @@ const HOME_SERIES_ORDER = [
   "motogp",
   "formula-e",
   "indycar",
-  "wec"
+  "wec",
+  "nascar"
 ] as const
 
 const HEADLINE_CANDIDATES: { label: string; match: RegExp }[] = [
@@ -58,7 +59,8 @@ const BADGE_LABEL: Record<string, string> = {
   motogp: "MotoGP",
   "formula-e": "Formula E",
   indycar: "IndyCar",
-  wec: "WEC"
+  wec: "WEC",
+  nascar: "NASCAR"
 }
 
 const FALLBACK_SEO_KEYWORDS = [
@@ -230,7 +232,8 @@ const SERIES_COUNT_WORDS = [
   "Two series",
   "Three series",
   "Four series",
-  "Five series"
+  "Five series",
+  "Six series"
 ]
 
 function seriesCountLabel(count: number): string {
@@ -326,7 +329,8 @@ const KEYWORD_SERIES: { slug: string; pattern: RegExp }[] = [
   { slug: "f1", pattern: /\bF1\b|formula 1|formula one/i },
   { slug: "motogp", pattern: /motogp/i },
   { slug: "indycar", pattern: /indycar/i },
-  { slug: "wec", pattern: /\bWEC\b|le mans/i }
+  { slug: "wec", pattern: /\bWEC\b|le mans/i },
+  { slug: "nascar", pattern: /nascar/i }
 ]
 
 export function keywordsForListedSeries(

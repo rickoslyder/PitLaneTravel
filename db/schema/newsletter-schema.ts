@@ -187,7 +187,7 @@ export const nlPreferencesTable = pgTable(
     ),
     topicKeySeriesValue: check(
       "nl_preferences_topic_key_series_value",
-      sql`${table.topicKey} !~ '^series:' OR ${table.topicKey} IN ('series:f1','series:motogp','series:formula-e','series:indycar','series:wec')`
+      sql`${table.topicKey} !~ '^series:' OR ${table.topicKey} IN ('series:f1','series:motogp','series:formula-e','series:indycar','series:wec','series:nascar')`
     )
   })
 )

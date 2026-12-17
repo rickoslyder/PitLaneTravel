@@ -255,7 +255,7 @@ test.describe("production smoke", () => {
     ).toBeVisible()
     await expect(
       page.getByRole("link", {
-        name: "Your first race: F1, MotoGP, Le Mans, Formula E or Indy 500?",
+        name: "Your first race: F1, MotoGP, Le Mans, Formula E, Indy 500 or NASCAR?",
         exact: true
       })
     ).toBeVisible()
@@ -288,7 +288,7 @@ test.describe("production smoke", () => {
 
     await expect(
       page.getByRole("heading", {
-        name: "Which motorsport race should you go to first? F1, MotoGP, Le Mans, Formula E or the Indy 500",
+        name: "Which motorsport race should you go to first? F1, MotoGP, Le Mans, Formula E, the Indy 500 or NASCAR",
         exact: true
       })
     ).toBeVisible()

@@ -1,0 +1,127 @@
+{
+  "slug": "iowa-speedway",
+  "sources": [
+    "https://www.iowaspeedway.com/",
+    "https://www.iowaspeedway.com/parking/",
+    "https://www.iowaspeedway.com/fanguide/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Des Moines International Airport",
+        "code": "DSM",
+        "distance": "about 56 km",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Newton",
+        "summary": "The nearest city to the track."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Iowa Speedway is in Newton, Iowa. The address is 3333 Rusty Wallace Drive, Newton, IA 50208. The 0.875-mile D-shaped oval is known as the fastest short track on the planet. It hosts the Iowa Corn 350 Powered by Ethanol on July 4, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Des Moines International Airport (DSM)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "text": "All race traffic on Interstate 80: take Interstate 80 to exit 168, take exit 168 to Iowa Speedway Drive and turn south; continue south on Iowa Speedway Drive and staff will direct you to the appropriate parking lot."
+            },
+            {
+              "text": "Traffic is not allowed to turn onto Rusty Wallace Drive from the I-80 Exit 168 interchange; Rusty Wallace Drive is designated as an emergency route and only used for emergencies and to relieve traffic congestion."
+            },
+            {
+              "text": "Newton Club members and Luxury Suite owners: take Interstate 80 to exit 164, exit south onto U.S. 14 and continue approximately 3.6 miles, turn east on South 60th Avenue for 2.25 miles, turn north on County Road S:74 for 3.6 miles, then turn east on Rusty Wallace Drive."
+            },
+            {
+              "text": "When exiting Iowa Speedway, use the same route."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "Grandstand customers park in the FREE General Parking areas; Newton Club ticket holders and Luxury Suite guests are directed to designated lots."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Newton",
+          "body": "The nearest city to the track."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at iowa-speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "iowa-speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at iowa-speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near iowa-speedway",
+      "src": null
+    }
+  ]
+}

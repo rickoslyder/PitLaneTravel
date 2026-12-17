@@ -1,6 +1,6 @@
 /*
 <ai_context>
-Server actions for top-level racing series (F1, Formula E, MotoGP, IndyCar, WEC).
+Server actions for top-level racing series (F1, Formula E, MotoGP, IndyCar, WEC, NASCAR Cup Series).
 Public reads; admin-guarded writes. Not to be confused with supporting-series-actions
 (support races within a race weekend).
 </ai_context>

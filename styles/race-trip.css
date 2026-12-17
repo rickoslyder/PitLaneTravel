@@ -1,0 +1,159 @@
+/* Shared race-trip blocks: weekend cards, price tables, area pickers, season
+   timelines. Colours come from the same tokens the other venue pages use. */
+
+.rt-table tr[hidden] {
+  display: none;
+}
+
+/* Tables become stacked label and value cards below 768px. They never scroll
+   sideways. */
+@media (max-width: 767px) {
+  .rt-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .rt-table,
+  .rt-table tbody,
+  .rt-table tbody tr,
+  .rt-table tbody th,
+  .rt-table tbody td {
+    display: block;
+    width: 100%;
+  }
+
+  .rt-table tbody tr {
+    padding: 0.75rem 0.875rem;
+  }
+
+  .rt-table tbody th,
+  .rt-table tbody td {
+    padding: 0.125rem 0;
+    text-align: left;
+  }
+
+  .rt-table td[data-l]::before {
+    content: attr(data-l) ": ";
+    color: hsl(var(--muted-foreground));
+    font-size: 0.875rem;
+  }
+}
+
+.rt-split {
+  display: grid;
+  min-width: 0;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1024px) {
+  .rt-split {
+    grid-template-columns: minmax(0, 460px) minmax(0, 1fr);
+  }
+}
+
+.rt-featured {
+  border-color: var(--brand);
+  border-top-width: 3px;
+}
+
+.rt-callout {
+  border-left: 3px solid var(--brand);
+}
+
+.rt-toggle[aria-pressed="true"] {
+  background-color: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+
+/* The oval drawing: one hotspot per track position. */
+.rt-oval [data-position] {
+  cursor: pointer;
+}
+
+.rt-oval [data-position] .rt-hot {
+  fill: hsl(var(--card));
+  stroke: hsl(var(--border));
+  stroke-width: 2;
+}
+
+.rt-oval [data-position][data-on] .rt-hot {
+  fill: hsl(var(--foreground));
+  stroke: hsl(var(--foreground));
+}
+
+.rt-oval [data-position][data-on] text {
+  fill: hsl(var(--background));
+}
+
+.rt-oval [data-position]:focus-visible .rt-hot,
+.rt-oval [data-position]:hover .rt-hot {
+  stroke: var(--brand);
+  stroke-width: 3;
+}
+
+.rt-oval text {
+  fill: hsl(var(--foreground));
+  font-family: Inter, system-ui, sans-serif;
+}
+
+/* The venue map. */
+.rt-map [data-venue] circle {
+  stroke: hsl(var(--background));
+  stroke-width: 2;
+}
+
+.rt-map [data-venue]:hover circle,
+.rt-map [data-venue]:focus-visible circle {
+  stroke: hsl(var(--foreground));
+  stroke-width: 3;
+}
+
+/* Road course and street circuit colours, shared by the type chip and the map
+   pins. Oval uses the brand tokens. Dark mode swaps to the lighter pair. */
+:root {
+  --rt-road: #215a83;
+  --rt-road-tint: #e5eef5;
+  --rt-street: #b81e1e;
+  --rt-street-tint: #fbe9e9;
+}
+
+.dark {
+  --rt-road: #9cc4e4;
+  --rt-road-tint: #1c1916;
+  --rt-street: #f3a0a0;
+  --rt-street-tint: #1c1916;
+}
+
+.rt-type-road {
+  color: var(--rt-road);
+  border-color: var(--rt-road);
+  background-color: var(--rt-road-tint);
+}
+
+.rt-type-street {
+  color: var(--rt-street);
+  border-color: var(--rt-street);
+  background-color: var(--rt-street-tint);
+}
+
+/* The stand-in for a venue with no photograph: the track type drawn as a line
+   on a tint of the type's colour. Oval uses the brand tokens. */
+.rt-tile-oval {
+  color: var(--brand-text);
+  background-color: var(--brand-tint);
+}
+
+.rt-tile-road {
+  color: var(--rt-road);
+  background-color: var(--rt-road-tint);
+}
+
+.rt-tile-street {
+  color: var(--rt-street);
+  background-color: var(--rt-street-tint);
+}

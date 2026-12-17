@@ -9,7 +9,7 @@ import { SERIES } from "@/config/series"
 export const metadata: Metadata = {
   title: "Racing Series Travel Guides | PitLane Travel",
   description:
-    "Browse travel and ticket guides for every racing series we cover, from Formula 1 and MotoGP to Formula E, IndyCar and the World Endurance Championship."
+    "Travel and ticket guides for every series we cover: Formula 1, MotoGP, Formula E, IndyCar, the NASCAR Cup Series and the World Endurance Championship."
 }
 
 export default function SeriesIndexPage() {

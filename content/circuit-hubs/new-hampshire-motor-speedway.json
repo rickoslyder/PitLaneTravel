@@ -1,0 +1,127 @@
+{
+  "slug": "new-hampshire-motor-speedway",
+  "sources": [
+    "https://www.nhms.com/",
+    "https://www.nhms.com/fans/directions/",
+    "https://www.nhms.com/media/track-info/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Manchester–Boston Regional Airport",
+        "code": "MHT",
+        "distance": "about 47.8 km",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Concord, New Hampshire",
+        "summary": "The speedway is about 14 miles northeast of Concord."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "New Hampshire Motor Speedway is in Loudon, New Hampshire. The address is 1122 Route 106 North, Loudon, NH 03307. The 1.058-mile oval is part of a 1,200-acre complex that also holds a 1.6-mile road course. Speedway Motorsports operates the track. It hosts the NASCAR Cup Series Race at New Hampshire on September 26, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Manchester–Boston Regional Airport (MHT)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "text": "From the South: take Interstate 93 to Exit 15E (Interstate 393), take Exit 3 off Interstate 393, turn left onto Route 106 North; NHMS will be 9 miles north on the right."
+            },
+            {
+              "text": "From the North: take Interstate 93 to Exit 20 (Tilton) to Route 140 through Belmont to Route 106 South; follow Route 106 South to the speedway, approximately 7 miles on the left."
+            },
+            {
+              "text": "On NASCAR weekends, it is recommended that visitors enter through the South Entrance (the first gate on the right); on Sunday of NASCAR weekends, it is recommended that visitors enter through the North Entrance (the first gate on the left)."
+            },
+            {
+              "text": "The speedway is located in Loudon, N.H., on Route 106, approximately 14 miles northeast of Concord, N.H."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "NHMS provides plenty of free parking as well as premium parking options during major event weekends; on Friday and Saturday of NASCAR weekends all traffic must use the South Entrance to access general parking, and on Sunday traffic from the south uses the South Entrance while traffic from the north uses the North Entrance."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Concord, New Hampshire",
+          "body": "The speedway is about 14 miles northeast of Concord."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at new-hampshire-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "new-hampshire-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at new-hampshire-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near new-hampshire-motor-speedway",
+      "src": null
+    }
+  ]
+}
