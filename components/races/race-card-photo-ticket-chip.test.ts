@@ -1,0 +1,226 @@
+import { readFileSync } from "node:fs"
+import path from "node:path"
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
+import { describe, expect, it } from "vitest"
+import { RaceCard } from "@/components/races/RaceCard"
+import { ListingCardView } from "@/components/races/race-listing-card-view"
+import type { ListingCardModel } from "@/components/races/race-listing-card-view"
+import type { SeriesCalendarRace } from "@/lib/series-card-image"
+import { ticketChip } from "@/lib/race-tile"
+
+const BAHRAIN_SLUG = "bapco-energies-8-hours-of-bahrain-2027-wec-2027"
+const SANYA_SLUG = "sanya-e-prix-2027-formula-e-2027"
+const PHOTO_SRC = "/images/race-cards/bahrain-wec-2022.webp"
+
+function raceFor(
+  slug: string,
+  name: string,
+  series: { short_name: string; slug: string; accent_color: string }
+): SeriesCalendarRace {
+  return {
+    id: slug,
+    name,
+    slug,
+    date: "2027-11-06T12:00:00.000Z",
+    season: 2027,
+    country: "Bahrain",
+    status: "upcoming",
+    series,
+    circuit: {
+      name: "Bahrain International Circuit",
+      location: "Sakhir, Bahrain",
+      country: "Bahrain",
+      image_url: null,
+      timezone_id: "Asia/Bahrain"
+    }
+  }
+}
+
+const bahrain = raceFor(
+  BAHRAIN_SLUG,
+  "Bapco Energies 8 Hours of Bahrain 2027",
+  {
+    short_name: "WEC",
+    slug: "wec",
+    accent_color: "#0067a0"
+  }
+)
+const sanya = raceFor(SANYA_SLUG, "Sanya E-Prix 2027", {
+  short_name: "Formula E",
+  slug: "formula-e",
+  accent_color: "#00a19b"
+})
+
+function listingModelFor(race: SeriesCalendarRace): ListingCardModel {
+  return {
+    id: race.id,
+    timing: "upcoming",
+    seriesSlug: race.series?.slug ?? "wec",
+    seriesLabel: race.series?.short_name ?? null,
+    seriesColor: race.series?.accent_color ?? null,
+    name: race.name,
+    circuitName: race.circuit?.name ?? "",
+    country: race.country,
+    location: race.circuit?.location ?? "",
+    month: "November",
+    dateIso: race.date,
+    dateLabel: "November 5–6, 2027",
+    href: `/races/${race.slug}`,
+    slug: race.slug,
+    season: race.season,
+    cancelled: false,
+    cancellationReason: null,
+    listingState: "empty",
+    image: {
+      src: PHOTO_SRC,
+      sizes: "(max-width: 640px) calc(100vw - 8rem), 33vw",
+      alt: race.name
+    },
+    fallbackTitle: race.name,
+    fallbackSeries: race.series?.short_name ?? null,
+    fallbackCountry: race.country
+  }
+}
+
+function chipLabel(slug: string) {
+  const chip = ticketChip({ slug, listingState: "empty" })
+  expect(chip).not.toBeNull()
+  return chip!.label
+}
+
+function overlayMarkup(html: string, marker: string): string {
+  const start = html.indexOf(marker)
+  expect(start).toBeGreaterThanOrEqual(0)
+  const end = html.indexOf("</span></div>", start)
+  return html.slice(
+    start,
+    end === -1 ? undefined : end + "</span></div>".length
+  )
+}
+
+describe("photo card ticket chip", () => {
+  it.each([
+    [bahrain, "Tickets not on sale yet"],
+    [sanya, "Register interest"]
+  ] as const)(
+    "shows the chip over the photo on the RaceCard grid (%s)",
+    (race, label) => {
+      expect(chipLabel(race.slug!)).toBe(label)
+      const html = renderToStaticMarkup(
+        createElement(RaceCard, { race, listingState: "empty" })
+      )
+      expect(html).toContain('data-race-card-ticket-overlay=""')
+      const overlay = overlayMarkup(html, "data-race-card-ticket-overlay")
+      expect(overlay).toContain("data-card-ticket-chip")
+      expect(overlay).toContain(label)
+      expect(overlay).not.toMatch(/class="[^"]*\bhidden\b[^"]*"/)
+      expect(html).toContain("overflow-hidden")
+      // The photo is present, so the tile and its chip do not render.
+      expect(html).not.toContain("data-race-image-fallback")
+      expect(html.match(new RegExp(label, "g"))).toHaveLength(1)
+    }
+  )
+
+  it.each([
+    [bahrain, "Tickets not on sale yet"],
+    [sanya, "Register interest"]
+  ] as const)(
+    "shows the chip next to the title on the RaceCard list (%s)",
+    (race, label) => {
+      const html = renderToStaticMarkup(
+        createElement(RaceCard, {
+          race,
+          variant: "list",
+          listingState: "empty"
+        })
+      )
+      expect(html).toContain("data-card-ticket-chip")
+      expect(html).toContain(label)
+      expect(html.match(new RegExp(label, "g"))).toHaveLength(1)
+      const chipStart = html.indexOf("data-card-ticket-chip")
+      const titleEnd = html.indexOf("</h3>")
+      expect(chipStart).toBeGreaterThan(titleEnd)
+    }
+  )
+
+  it.each([
+    [bahrain, "Tickets not on sale yet"],
+    [sanya, "Register interest"]
+  ] as const)(
+    "shows the chip over the photo and next to the list title in ListingCardView (%s)",
+    (race, label) => {
+      const html = renderToStaticMarkup(
+        createElement(ListingCardView, { model: listingModelFor(race) })
+      )
+      expect(html).toContain("data-race-listing-ticket-overlay")
+      const overlay = overlayMarkup(html, "data-race-listing-ticket-overlay")
+      expect(overlay).toContain(label)
+      expect(overlay).not.toMatch(/class="[^"]*\bhidden\b[^"]*"/)
+      expect(html).toContain("data-race-listing-ticket-inline")
+      const inlineStart = html.indexOf("data-race-listing-ticket-inline")
+      const inline = html.slice(
+        inlineStart,
+        html.indexOf("</span></span>", inlineStart)
+      )
+      expect(inline).toContain(label)
+      expect(inline).not.toMatch(/class="[^"]*\bhidden\b[^"]*"/)
+      expect(inlineStart).toBeGreaterThan(html.indexOf("</h3>"))
+    }
+  )
+
+  it("keeps the chip exactly once on a tile card with no photo", () => {
+    const tileRace = raceFor(
+      "grand-prix-of-long-beach-2027-indycar-2027",
+      "Grand Prix of Long Beach 2027",
+      { short_name: "IndyCar", slug: "indycar", accent_color: "#0033a0" }
+    )
+    const label = chipLabel(tileRace.slug!)
+    const html = renderToStaticMarkup(
+      createElement(RaceCard, { race: tileRace, listingState: "empty" })
+    )
+    expect(html).toContain("data-race-image-fallback")
+    expect(html).not.toContain("data-race-card-ticket-overlay")
+    expect(html).not.toContain("data-card-ticket-chip")
+    expect(html.match(new RegExp(label, "g"))).toHaveLength(1)
+  })
+
+  it("does not add an overlay to a photo card that shows Find tickets", () => {
+    const card = renderToStaticMarkup(
+      createElement(RaceCard, { race: bahrain, listingState: "listed" })
+    )
+    expect(card).not.toContain("data-race-card-ticket-overlay")
+    expect(card).not.toContain("data-card-ticket-chip")
+    expect(card).toContain("Find tickets")
+
+    const listing = renderToStaticMarkup(
+      createElement(ListingCardView, {
+        model: { ...listingModelFor(bahrain), listingState: "listed" }
+      })
+    )
+    expect(listing).not.toContain("data-race-listing-ticket-overlay")
+    expect(listing).not.toContain("data-race-listing-ticket-inline")
+    expect(listing).not.toContain("data-card-ticket-chip")
+    expect(listing).toContain("Find tickets")
+  })
+
+  it("hides the photo chip when a failed photo reveals the tile chip", () => {
+    const css = readFileSync(
+      path.join(process.cwd(), "styles/race-card-media.css"),
+      "utf8"
+    )
+    expect(css).toMatch(
+      /:has\(> \[data-race-image-fallback\]\)\s*\[data-race-card-ticket-overlay\]\s*\{\s*display: none !important;/
+    )
+    const listingSource = readFileSync(
+      path.join(process.cwd(), "components/races/race-listing-card-view.tsx"),
+      "utf8"
+    )
+    expect(listingSource).toMatch(
+      /\.race-listing-photo\[data-race-photo-failed\] \[data-race-listing-ticket-overlay\]\{display:none !important\}/
+    )
+    expect(listingSource).toMatch(
+      /\[data-race-card\]:has\(\.race-listing-photo\[data-race-photo-failed\]\) \.race-listing-ticket-inline\{display:none !important\}/
+    )
+  })
+})

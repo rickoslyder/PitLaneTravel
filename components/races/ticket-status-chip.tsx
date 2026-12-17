@@ -11,6 +11,32 @@ import "@/styles/ticket-status-chip.css"
 const CHIP =
   "inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-0.5 text-sm font-semibold leading-5"
 
+/** The card chip: the same words and status as the designed tile chip. */
+export function CardTicketChip({
+  status,
+  label,
+  className
+}: {
+  status: TicketChipStatus
+  label: string
+  className?: string
+}) {
+  return (
+    <span
+      className={cn(
+        "dark:text-foreground inline-flex max-w-full items-center gap-1 rounded-full border border-white/35 bg-black/55 px-2 py-0.5 font-semibold text-white shadow-sm dark:border-white/20 dark:bg-black/65",
+        className
+      )}
+      style={{ fontSize: 12, lineHeight: "16px" }}
+      data-card-ticket-chip=""
+      data-ticket-status={status}
+    >
+      <TicketStatusIcon status={status} />
+      <span>{label}</span>
+    </span>
+  )
+}
+
 /** A status as an icon and a word, coloured for the page background. */
 export function StatusChip({
   status,

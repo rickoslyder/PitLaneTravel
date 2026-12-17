@@ -15,6 +15,7 @@ import {
 import { TicketNote } from "@/components/races/tickets/ticket-note"
 import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
 import { ticketChip } from "@/lib/race-tile"
+import { CardTicketChip } from "@/components/races/ticket-status-chip"
 import type { CircuitType } from "@/data/indycar-circuit-types"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
 import type { RaceTiming } from "@/lib/race-calendar-window"
@@ -135,6 +136,11 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
     finished: model.timing === "past",
     cancelled: model.cancelled
   })
+  const showPhotoTicketChip =
+    model.image !== null &&
+    chip !== null &&
+    model.listingState !== "listed" &&
+    chip.status !== "listed"
   const badges = (
     <>
       {model.seriesLabel ? (
@@ -179,8 +185,16 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
               model.image ? "overflow-hidden" : "flex flex-col"
             )}
           >
-            <div className="race-listing-badges-overlay absolute left-2 top-2 z-10 flex gap-1.5">
-              {badges}
+            <div className="race-listing-badges-overlay absolute inset-x-2 top-2 z-10 flex items-start justify-between gap-1.5">
+              <div className="flex shrink-0 flex-wrap gap-1.5">{badges}</div>
+              {showPhotoTicketChip && chip ? (
+                <div
+                  data-race-listing-ticket-overlay=""
+                  className="flex min-w-0 flex-1 justify-end"
+                >
+                  <CardTicketChip status={chip.status} label={chip.label} />
+                </div>
+              ) : null}
             </div>
             {model.image ? (
               // Server-resolved URL. The img is not a client component.
@@ -249,6 +263,14 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
             >
               {model.name}
             </h3>
+            {showPhotoTicketChip && chip ? (
+              <span
+                data-race-listing-ticket-inline=""
+                className="race-listing-ticket-inline"
+              >
+                <CardTicketChip status={chip.status} label={chip.label} />
+              </span>
+            ) : null}
             {model.coverage ? (
               <CoverageBadge summary={model.coverage} compact positiveOnly />
             ) : null}
@@ -286,6 +308,8 @@ export const raceListingListStyles = `
 [data-race-view="list"] .race-listing-photo{aspect-ratio:auto;width:5rem;height:5rem}
 [data-race-view="list"] .race-listing-badges-overlay{display:none !important}
 [data-race-view="list"] .race-listing-badges-inline{display:flex !important;flex-wrap:wrap;align-items:center;gap:.5rem}
+.race-listing-ticket-inline{display:none}
+[data-race-view="list"] .race-listing-ticket-inline{display:inline-flex !important;align-items:center}
 [data-race-view="list"] .race-listing-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
 [data-race-view="list"] .race-listing-coverage-grid{display:none !important}
 [data-race-view="list"] .race-listing-title{overflow:visible;display:inline;-webkit-line-clamp:unset}
@@ -300,6 +324,8 @@ export const raceListingListStyles = `
 .race-listing-photo[data-race-photo-failed] .race-listing-img,
 .race-listing-photo[data-race-photo-failed] .race-photo-credit{display:none !important}
 .race-listing-photo[data-race-photo-failed] > .hidden{display:contents !important}
+.race-listing-photo[data-race-photo-failed] [data-race-listing-ticket-overlay]{display:none !important}
+[data-race-card]:has(.race-listing-photo[data-race-photo-failed]) .race-listing-ticket-inline{display:none !important}
 [data-race-view="list"] .race-photo-credit{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 [data-race-view="list"] .race-listing-photo [data-race-fallback-copy]{padding:.375rem !important}
 [data-race-view="list"] .race-listing-photo [data-race-image-fallback] p{font-size:10px !important;line-height:1.15 !important;-webkit-line-clamp:2}

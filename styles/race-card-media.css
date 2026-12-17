@@ -13,3 +13,8 @@
   aspect-ratio: 16 / 9 !important;
   max-height: none !important;
 }
+
+/* A failed photo reveals the designed tile, which draws the chip itself. */
+.race-card-media:has(> [data-race-image-fallback]) [data-race-card-ticket-overlay] {
+  display: none !important;
+}
