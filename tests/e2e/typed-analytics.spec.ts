@@ -212,7 +212,7 @@ test.describe("typed analytics", () => {
 
     await gotoHome(page)
     await expect(
-      page.getByRole("heading", { name: "Usage analytics", exact: true })
+      page.getByText("Usage analytics", { exact: true })
     ).toBeVisible()
     await expect(
       page.getByRole("button", { name: "Accept analytics", exact: true })

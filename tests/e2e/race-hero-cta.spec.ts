@@ -52,7 +52,7 @@ async function brandHeroLabels(page: Page): Promise<string[]> {
 async function expectCtasClearOfConsent(page: Page) {
   const ctas = page.locator("[data-race-hero-ctas]")
   const banner = page.locator("section").filter({
-    has: page.getByRole("heading", { name: "Usage analytics", exact: true })
+    has: page.getByText("Usage analytics", { exact: true })
   })
   await expect(ctas).toBeVisible()
   await expect(banner).toBeVisible()
