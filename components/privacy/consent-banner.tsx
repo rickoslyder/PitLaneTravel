@@ -8,7 +8,7 @@ import {
 } from "@/lib/analytics-consent"
 
 const actionClassName =
-  "inline-flex min-h-8 w-full items-center justify-center whitespace-nowrap rounded-md border border-foreground bg-foreground px-1.5 py-1 text-[0.75rem] font-medium text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-background sm:w-44 sm:px-3 sm:text-sm"
+  "inline-flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-md border border-foreground bg-foreground px-1.5 py-1 text-[0.75rem] font-medium text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-background sm:min-h-8 sm:w-44 sm:px-3 sm:text-sm"
 
 const settingsClassName =
   "inline-flex min-h-6 items-center rounded-md py-1 text-sm font-medium text-foreground underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
@@ -17,16 +17,25 @@ const linkClassName =
   "inline-block min-h-6 font-medium text-foreground underline underline-offset-2"
 
 /**
- * From 1280px the bar is a compact bottom-left card. The public sheet on
- * /races is deferred, so this rule is inline and wins over the layered
- * right-hand utility. It does not change the document padding.
+ * While the first-visit bar is open the page keeps room under it: body
+ * padding and scroll padding both follow the measured bar height
+ * (--consent-height), so focused fields and in-page jumps clear the bar.
+ * From 768px the bar is a compact bottom-left card, 360px at most. The
+ * public sheet on /races is deferred, so these rules are inline and win
+ * over the layered right-hand utility.
  */
 const desktopCardStyle = `
-@media (min-width: 1280px) {
+html {
+  scroll-padding-bottom: var(--consent-height, 6rem);
+}
+body {
+  padding-bottom: var(--consent-height, 6rem);
+}
+@media (min-width: 768px) {
   [data-analytics-consent-bar] {
     left: 0.75rem;
     right: auto;
-    width: 22rem;
+    width: 360px;
     max-width: calc(100% - 1.5rem);
     border-right-width: 1px;
     border-radius: 0.5rem 0.5rem 0 0;
@@ -35,7 +44,6 @@ const desktopCardStyle = `
     padding: 0.25rem 0.625rem max(0.25rem, env(safe-area-inset-bottom));
   }
   [data-analytics-consent-bar] [data-analytics-consent-copy],
-  [data-analytics-consent-bar] [data-analytics-consent-copy] h2,
   [data-analytics-consent-bar] [data-analytics-consent-copy] p,
   [data-analytics-consent-bar] [data-analytics-consent-copy] a {
     font-size: 0.75rem;
@@ -63,6 +71,7 @@ const desktopCardStyle = `
     padding: 0.25rem 0.5rem;
     font-size: 0.75rem;
     line-height: 1rem;
+    min-height: 2rem;
   }
 }
 `
@@ -121,8 +130,13 @@ export function ConsentBannerView({
   const showSettingsButton = status !== "undecided"
 
   useEffect(() => {
+    const root = document.documentElement
+    const clear = () => {
+      root.style.removeProperty("--consent-height")
+      root.style.removeProperty("--consent-bar-height")
+    }
     if (!showFirstVisit) {
-      document.documentElement.style.removeProperty("--consent-bar-height")
+      clear()
       return
     }
 
@@ -130,17 +144,16 @@ export function ConsentBannerView({
     if (!(bar instanceof HTMLElement)) return
 
     const apply = () => {
-      document.documentElement.style.setProperty(
-        "--consent-bar-height",
-        `${Math.ceil(bar.getBoundingClientRect().height)}px`
-      )
+      const height = `${Math.ceil(bar.getBoundingClientRect().height)}px`
+      root.style.setProperty("--consent-height", height)
+      root.style.setProperty("--consent-bar-height", height)
     }
     apply()
     const observer = new ResizeObserver(apply)
     observer.observe(bar)
     return () => {
       observer.disconnect()
-      document.documentElement.style.removeProperty("--consent-bar-height")
+      clear()
     }
   }, [showFirstVisit])
 
@@ -160,13 +173,13 @@ export function ConsentBannerView({
               className="text-foreground min-w-0 text-[0.75rem] leading-4 sm:flex-1 sm:text-sm sm:leading-5"
             >
               {[
-                <h2
+                <p
                   key="heading"
                   id="analytics-consent-heading"
                   className="text-foreground inline text-[0.75rem] font-semibold leading-4 sm:text-sm sm:leading-5"
                 >
                   Usage analytics
-                </h2>,
+                </p>,
                 <p
                   key="description"
                   id="analytics-consent-description"
