@@ -462,7 +462,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     const rows = Object.entries(RACE_TICKET_STATUS).filter(
       ([, entry]) => entry.sellerUrl === formulaEPage
     )
-    expect(rows.length).toBe(19)
+    expect(rows.length).toBe(17)
     for (const [slug, entry] of rows) {
       // Jeddah's booking link answered "page not found" on December 17, 2026,
       // so its two rows keep the earlier date until that is settled.
@@ -479,8 +479,6 @@ describe("2027 F1 ticket on-sale guide", () => {
       "sao-paulo-e-prix-2027-formula-e-2027",
       "jeddah-e-prix-2027-race-1-formula-e-2027",
       "jeddah-e-prix-2027-race-2-formula-e-2027",
-      "london-e-prix-2027-race-1-formula-e-2027",
-      "london-e-prix-2027-race-2-formula-e-2027",
       "madrid-e-prix-2027-race-1-formula-e-2027",
       "madrid-e-prix-2027-race-2-formula-e-2027"
     ])

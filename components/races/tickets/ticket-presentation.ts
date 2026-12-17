@@ -332,6 +332,17 @@ export function checkedTicketCardHeading(input: {
   }
 }
 
+export function ticketCardChipLabel(checked: {
+  status?: RaceTicketStatus | string | null
+  chipLabel?: string | null
+}): string {
+  const wording = checked.chipLabel?.trim()
+  if (wording) return wording
+  const status = checked.status ?? "on_sale"
+  if (status === "on_sale") return "On sale"
+  return ticketAvailabilityLabel(String(status))
+}
+
 /** Caption under a ticket link, matching whether its destination is an affiliate. */
 export function ticketLinkCaption(
   url: string,
