@@ -12,28 +12,32 @@
       "start_local": "2026-08-28T17:00:00-05:00",
       "start_utc": "2026-08-28T22:00:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race1"
+      "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race1",
+      "checked_on": "2026-12-07"
     },
     {
       "name": "Qualifying",
       "start_local": "2026-08-29T10:00:00-05:00",
       "start_utc": "2026-08-29T15:00:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race1"
+      "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race1",
+      "checked_on": "2026-12-07"
     },
     {
       "name": "Race 2",
       "start_local": "2026-08-30T12:00:00-05:00",
       "start_utc": "2026-08-30T17:00:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race1"
+      "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race1",
+      "checked_on": "2026-12-07"
     },
     {
       "name": "Race 1 (resumption after Saturday rain red flag; approximate time)",
       "start_local": "2026-08-30T17:00:00-05:00",
       "start_utc": "2026-08-30T22:00:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race1"
+      "source_url": "https://www.indycar.com/Schedule/2026/Milwaukee-Race1",
+      "checked_on": "2026-12-07"
     }
   ],
   "results": {

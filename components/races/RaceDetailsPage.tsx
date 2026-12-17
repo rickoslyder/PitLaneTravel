@@ -55,8 +55,10 @@ import {
   isRaceTabVisible,
   replaceRaceTabQuery,
   resolveRaceTab,
+  scheduleTabHasData,
   type RaceScheduleSession
 } from "@/components/races/tabs/race-tab-visibility"
+import { seriesSessionSource } from "@/data/race-session-sources"
 import { raceInfoTabHasData } from "@/components/races/tabs/RaceInfoTab"
 import { RaceSessionTable } from "@/components/races/tabs/RaceSessionTable"
 import type { CircuitTravelContent } from "@/lib/circuit-travel-content"
@@ -226,11 +228,17 @@ export function RaceDetailsPage({
     hubHasTravel,
     raceFacts
   })
+  const hasScheduleNotice =
+    Boolean(raceFacts?.sessions_note?.trim()) ||
+    (!finished &&
+      !scheduleTabHasData(scheduleSessions) &&
+      Boolean(seriesSessionSource(race.series?.slug)))
   const tabVisibility = {
     scheduleSessions,
     itineraryItems: race.circuit?.local_attractions,
     reviewCount,
-    infoHasData
+    infoHasData,
+    hasScheduleNotice
   }
   // A venue page shows tickets as a section of the page, not as a tab.
   const onPage = (tab: string | null | undefined) =>
@@ -256,7 +264,8 @@ export function RaceDetailsPage({
       scheduleSessions,
       race.circuit?.local_attractions,
       reviewCount,
-      infoHasData
+      infoHasData,
+      hasScheduleNotice
     ]
   )
   const tabsRegionRef = useRef<HTMLDivElement>(null)
@@ -374,7 +383,8 @@ export function RaceDetailsPage({
       scheduleSessions,
       itineraryItems: race.circuit?.local_attractions,
       reviewCount,
-      infoHasData
+      infoHasData,
+      hasScheduleNotice
     }
     const known = (value: string | null | undefined): value is string =>
       Boolean(value && isRaceTabVisible(value, input))
@@ -773,7 +783,11 @@ export function RaceDetailsPage({
               {activeTab === "schedule" && (
                 <TabsContent value="schedule" className="mt-4">
                   <div className="space-y-6">
-                    <RaceSessionTable sessions={raceFacts?.sessions ?? []} />
+                    <RaceSessionTable
+                      sessions={raceFacts?.sessions ?? []}
+                      note={raceFacts?.sessions_note ?? null}
+                      seriesSlug={race.series?.slug}
+                    />
                     <WeatherAndSchedule
                       race={race}
                       showGenericSchedule={false}

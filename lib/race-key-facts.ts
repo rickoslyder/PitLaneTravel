@@ -20,6 +20,8 @@ export interface RaceKeyFactsTicket {
   sellerName: string
   prices?: RaceTicketPrices
   onSaleSourceUrl?: string
+  singleDayOnSaleDate?: string
+  singleDayOnSaleSourceUrl?: string
   /** Status of the checked entry when it can override stored rows. */
   status?: RaceTicketStatus
   /** True when the checked entry replaces stored ticket rows. */
@@ -116,6 +118,12 @@ export function ticketKeyFact(
     ...(entry.prices ? { prices: entry.prices } : {}),
     ...(entry.onSaleSourceUrl
       ? { onSaleSourceUrl: entry.onSaleSourceUrl }
+      : {}),
+    ...(entry.singleDayOnSaleDate
+      ? { singleDayOnSaleDate: entry.singleDayOnSaleDate }
+      : {}),
+    ...(entry.singleDayOnSaleSourceUrl
+      ? { singleDayOnSaleSourceUrl: entry.singleDayOnSaleSourceUrl }
       : {}),
     ...(entry.chipLabel ? { chipLabel: entry.chipLabel } : {})
   }
