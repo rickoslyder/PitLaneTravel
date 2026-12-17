@@ -13,6 +13,7 @@ import {
   type CircuitPhoto
 } from "@/data/circuit-photos"
 import { INDY_500_FIRST_TIMER_PHOTOS } from "@/data/guides/indycar-guide-photos"
+import { INDYCAR_2027_TRACKER } from "@/data/guides/indycar-2027-ticket-tracker"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
 import {
   INDYCAR_VENUE_PHOTOS,
@@ -22,6 +23,13 @@ import {
   CHANG_GRANDSTAND_MAIN_STAND_PHOTO,
   CHANG_GRANDSTAND_PAGE_PHOTO
 } from "@/content/chang-grandstands"
+import {
+  getGuidePresentation,
+  guidePhotoRefs,
+  guidePresentationSlugs
+} from "@/lib/guide-presentation"
+import { resolveGuidePhoto, type ResolvedGuidePhoto } from "@/lib/guide-photos"
+import { getGuide } from "@/lib/guides"
 import { slugify } from "@/lib/series"
 
 export type ImageCreditUse = {
@@ -151,6 +159,80 @@ function circuitPhotoSource(url: string): { sourceName?: "Pexels" | "Flickr" } {
 
 type ListedPhoto = Omit<ImageCreditPhoto, "usedOn"> & {
   usedOn: ImageCreditUse[]
+}
+
+/** Guides whose template photographs every race card with its venue's photograph. */
+const RACE_CARD_PHOTO_GUIDES = [
+  "indycar-2027-ticket-on-sale-dates",
+  "indycar-race-trip-cost-2027"
+] as const
+
+/**
+ * The photographs a guide shows in its hero image slot or its cards. Each
+ * gains that guide as a use, and one that no other page lists, such as a
+ * hub's getting-there photograph, is listed for the guide.
+ */
+function addGuidePhotographs(
+  byFile: Map<string, ListedPhoto>,
+  order: string[]
+): void {
+  const show = (photo: ResolvedGuidePhoto, use: ImageCreditUse) => {
+    const key = photographFileKey(photo.sourcePageUrl)
+    const existing = byFile.get(key)
+    if (existing) {
+      if (!existing.usedOn.some(item => item.href === use.href)) {
+        existing.usedOn = [...existing.usedOn, use]
+      }
+      return
+    }
+    order.push(key)
+    byFile.set(key, {
+      src: photo.src,
+      alt: photo.alt,
+      author: photo.author,
+      licence: photo.licence,
+      licenceUrl: photo.licenceUrl,
+      commonsUrl: photo.sourcePageUrl,
+      ...(photo.sourceName === "Wikimedia Commons"
+        ? {}
+        : { sourceName: photo.sourceName }),
+      usedOn: [use]
+    })
+  }
+
+  for (const slug of guidePresentationSlugs()) {
+    const guide = getGuide(slug)
+    const presentation = getGuidePresentation(slug)
+    if (!guide || !presentation) continue
+    const use: ImageCreditUse = {
+      href: `/guides/${slug}`,
+      name: guide.title
+    }
+    for (const ref of guidePhotoRefs(presentation)) {
+      const photo = resolveGuidePhoto(ref, "card")
+      if (photo) show(photo, use)
+    }
+  }
+
+  // These two templates photograph every race card with its venue's own
+  // photograph, which their presentation data does not list.
+  for (const slug of RACE_CARD_PHOTO_GUIDES) {
+    const guide = getGuide(slug)
+    if (!guide) continue
+    const use: ImageCreditUse = {
+      href: `/guides/${slug}`,
+      name: guide.title
+    }
+    for (const circuitSlug of new Set(
+      INDYCAR_2027_TRACKER.map(row => row.circuitSlug)
+    )) {
+      const photo = resolveGuidePhoto(
+        { circuitSlug, indycarSlot: "hero", alt: "" },
+        "card"
+      )
+      if (photo) show(photo, use)
+    }
+  }
 }
 
 function listPhotographs(): ImageCreditPhoto[] {
@@ -294,6 +376,8 @@ function listPhotographs(): ImageCreditPhoto[] {
       usedOn: [CHANG_GRANDSTAND_USE]
     })
   }
+
+  addGuidePhotographs(byFile, order)
 
   return order.map(key => byFile.get(key)!)
 }

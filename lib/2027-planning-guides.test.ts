@@ -37,7 +37,7 @@ const GUIDES = [
     slug: "f1-which-day-to-go",
     faq: f1WhichDayToGoFaq,
     faqCount: 6,
-    updatedAt: "2026-12-07",
+    updatedAt: "2026-12-15",
     affiliates: ["https://airalo.pxf.io/PzEM6e"]
   },
   {
@@ -65,7 +65,7 @@ const GUIDES = [
     slug: "24-hours-of-le-mans-2027-first-timer-guide",
     faq: leMans2027FirstTimerFaq,
     faqCount: 6,
-    updatedAt: "2026-12-07",
+    updatedAt: "2026-12-15",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
   {

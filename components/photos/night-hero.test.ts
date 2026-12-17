@@ -127,7 +127,7 @@ describe("Le Mans night photograph", () => {
     expect(html.indexOf("<img")).toBeLessThan(html.indexOf("<h1"))
   })
 
-  it("is listed on the image credits page with both uses", () => {
+  it("is listed on the image credits page with every use", () => {
     const listed = IMAGE_CREDIT_PHOTOS.filter(
       entry => entry.commonsUrl === SOURCE
     )
@@ -136,15 +136,25 @@ describe("Le Mans night photograph", () => {
       alt: ALT,
       author: "Nic Redhead",
       licence: "CC BY-SA 2.0",
-      licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
-      usedOn: [
-        { href: `/races/${SLUG}`, name: "24 Hours of Le Mans 2027" },
-        {
-          href: "/circuits/circuit-de-la-sarthe",
-          name: "Circuit de la Sarthe"
-        }
-      ]
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
     })
+    // The race page and the hub, then the guides that show it: the
+    // first-timer guide opens with it.
+    const uses = listed[0]?.usedOn ?? []
+    expect(uses.slice(0, 2)).toEqual([
+      { href: `/races/${SLUG}`, name: "24 Hours of Le Mans 2027" },
+      {
+        href: "/circuits/circuit-de-la-sarthe",
+        name: "Circuit de la Sarthe"
+      }
+    ])
+    expect(uses).toContainEqual({
+      href: "/guides/24-hours-of-le-mans-2027-first-timer-guide",
+      name: expect.any(String)
+    })
+    for (const use of uses.slice(2)) {
+      expect(use.href).toMatch(/^\/guides\//)
+    }
     const html = renderToStaticMarkup(createElement(ImageCreditsPage))
     expect(html).toContain(`aria-label="Show photograph credit. ${CREDIT}"`)
   })
