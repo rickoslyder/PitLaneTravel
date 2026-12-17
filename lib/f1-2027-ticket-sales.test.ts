@@ -26,11 +26,17 @@ function visibleFaq(body: string): Array<{ name: string; text: string }> {
 /** Same partition as the Nov 3 count: a row that names both labels counts as Reported. */
 function statusBucket(
   status: string
-): "Confirmed" | "Reported" | "Not announced" | "Presale registration only" {
+):
+  | "Confirmed"
+  | "Reported"
+  | "Not announced"
+  | "Presale registration only"
+  | "Sold out" {
   if (status.includes("Presale registration only"))
     return "Presale registration only"
   if (status.includes("Not announced")) return "Not announced"
   if (status.includes("Reported")) return "Reported"
+  if (status.includes("Sold out")) return "Sold out"
   if (status.includes("Confirmed")) return "Confirmed"
   throw new Error(`Unclassified ticket status: ${status}`)
 }
@@ -62,17 +68,24 @@ describe("2027 F1 ticket on-sale guide", () => {
       Confirmed: 0,
       Reported: 0,
       "Not announced": 0,
-      "Presale registration only": 0
+      "Presale registration only": 0,
+      "Sold out": 0
     }
     for (const row of f1TicketSales2027) {
       buckets[statusBucket(row.status)] += 1
     }
     expect(buckets).toEqual({
-      Confirmed: 19,
+      Confirmed: 18,
       Reported: 0,
       "Not announced": 4,
-      "Presale registration only": 1
+      "Presale registration only": 1,
+      "Sold out": 1
     })
+    expect(
+      f1TicketSales2027
+        .filter(row => statusBucket(row.status) === "Sold out")
+        .map(row => row.race.split(" (")[0])
+    ).toEqual(["Portugal"])
     expect(
       f1TicketSales2027
         .filter(row => statusBucket(row.status) === "Reported")
@@ -150,7 +163,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(saoPaulo?.seller).toContain("F1 store")
     expect(saoPaulo?.source).toContain("https://ticketing.formula1.com/brazil/")
     expect(guide!.body).toContain(
-      "**Last full check: Sunday, December 13, 2026. São Paulo was re-checked against both of its sellers on Tuesday, December 15, 2026.**"
+      "**Last full check: Sunday, December 13, 2026. São Paulo was re-checked against both of its sellers on Tuesday, December 15, 2026, and Portugal on Wednesday, December 16, 2026.**"
     )
     expect(guide!.body).toContain(
       "> - **São Paulo (re-checked Dec 15, 2026):**"
@@ -160,6 +173,41 @@ describe("2027 F1 ticket on-sale guide", () => {
     )
     expect(guide!.body).toContain(
       "- **Dec 15, 2026:** São Paulo was re-checked"
+    )
+    expect(guide!.body).toContain("> - **Portugal (re-checked Dec 16, 2026):**")
+    expect(guide!.body).toContain(
+      "- **Dec 16, 2026, Portugal:** Portugal was re-checked"
+    )
+    expect(guide!.body).toContain(
+      "- **Portimão phase 3: on sale in February 2027, no date yet (checked Dec 16, 2026).**"
+    )
+    expect(guide!.body).not.toContain("**Portimão phase 2:")
+
+    const portugal = f1TicketSales2027.find(row =>
+      row.race.startsWith("Portugal")
+    )
+    expect(portugal?.status).toBe(
+      "**Sold out** (phase 2). Phase 3: February 2027"
+    )
+    expect(statusBucket(portugal!.status)).toBe("Sold out")
+    expect(portugal?.onSaleDate).toContain(
+      "Phase 2 (grandstands and general admission): sold out"
+    )
+    expect(portugal?.onSaleDate).toContain(
+      "Phase 3: on sale in February 2027, no date yet"
+    )
+    expect(portugal?.onSaleDate).toContain(
+      '"Tickets for this event are no longer available"'
+    )
+    expect(portugal?.onSaleDate).toContain("checked December 16, 2026")
+    expect(portugal?.onSaleDate).not.toContain("Tickets on sale now")
+    expect(portugal?.onSaleDate.length).toBeLessThanOrEqual(560)
+    expect(portugal?.seller).toContain("Autódromo Internacional do Algarve")
+    expect(portugal?.source).toContain(
+      "https://portugalf1gp.com/en/events/formula1-portuguese-grand-prix-2027"
+    )
+    expect(portugal?.source).toContain(
+      "https://ticketing.formula1.com/tickets/en/portugal/general-admission-f1-portimao"
     )
 
     const published = [

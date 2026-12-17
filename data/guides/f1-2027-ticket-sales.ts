@@ -66,10 +66,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Portugal (Jun 18–20)",
-    "onSaleDate": "On sale (\"Tickets on sale now\" on the F1 store, checked Dec 13, 2026). Phase dates: Not listed yet",
-    "seller": "Autódromo Internacional do Algarve",
-    "status": "On sale: **Confirmed**. Phase dates: Not listed yet",
-    "source": "[ticketing.formula1.com/portugal](https://ticketing.formula1.com/portugal/) · Dec 13; [portugalf1gp.com](https://portugalf1gp.com/)"
+    "onSaleDate": "Phase 2 (grandstands and general admission): sold out. Phase 3: on sale in February 2027, no date yet. The F1 store's ticket page says \"Tickets for this event are no longer available\" (checked December 16, 2026)",
+    "seller": "Autódromo Internacional do Algarve; F1 store",
+    "status": "**Sold out** (phase 2). Phase 3: February 2027",
+    "source": "[circuit ticket page](https://portugalf1gp.com/en/events/formula1-portuguese-grand-prix-2027) · Dec 16; [F1 store Portugal ticket page](https://ticketing.formula1.com/tickets/en/portugal/general-admission-f1-portimao) · Dec 16; [circuit travel packages](https://portugalf1gp.com/en/packages/travel-package/book) · Dec 16"
   },
   {
     "race": "Britain (Jul 2–4, sprint)",
