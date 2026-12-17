@@ -33,6 +33,15 @@ const nextConfig = {
   // otherwise win. Other trailing slashes, including /flights/, /hotels/ and
   // /transport/, are handled in middleware.
   skipTrailingSlashRedirect: true,
+  experimental: {
+    // During build every DB-backed page (/, /races, /flights, /hotels,
+    // /circuits/*, /sitemap.xml, ...) prerenders with no shared cache, so they
+    // all hit the Supabase pooler at once. Default concurrency is one page per
+    // available CPU, which spikes connection demand and was a factor in the
+    // intermittent 60s static-generation timeouts. A modest cap keeps the pool
+    // pressure bounded without meaningfully slowing the export phase.
+    staticGenerationMaxConcurrency: 4
+  },
   // Do not set experimental.inlineCss. Next puts the whole Tailwind sheet in
   // a render-blocking <style> and again in the flight payload, which raises
   // mobile FCP and the /series/f1 main-thread time.

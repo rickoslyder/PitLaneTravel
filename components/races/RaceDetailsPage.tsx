@@ -37,7 +37,10 @@ import {
 import { ErrorBoundary } from "./error-boundary"
 import { ProgressIndicator } from "./progress-indicator"
 import { useAnnouncer } from "./use-announcer"
-import { CoverageBadge } from "@/components/coverage/coverage-badge"
+import {
+  CoverageBadge,
+  coverageBadgeHasPositive
+} from "@/components/coverage/coverage-badge"
 import { FreshnessNote } from "@/components/coverage/freshness-note"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
 import { guideSlugForRace } from "@/lib/race-guide-links"
@@ -535,10 +538,10 @@ export function RaceDetailsPage({
         />
       ) : null}
 
-      {coverage && (
+      {coverage && coverageBadgeHasPositive(coverage) && (
         <div className="max-w-page px-gutter mx-auto w-full pt-6">
           <div className="space-y-2">
-            <CoverageBadge summary={coverage} />
+            <CoverageBadge summary={coverage} positiveOnly />
             <FreshnessNote summary={coverage} />
           </div>
         </div>

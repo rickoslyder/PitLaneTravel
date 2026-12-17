@@ -74,7 +74,7 @@ describe("buildRaceInfoFill", () => {
     expect(summary?.facts.map(fact => fact.term)).not.toContain("Layout")
     expect(summary?.facts.map(fact => fact.term)).not.toContain("Lap record")
     expect(summary?.links).toContainEqual({
-      label: "Tempelhof Airport Street Circuit circuit guide",
+      label: "Tempelhof Airport Street Circuit guide",
       href: "/circuits/tempelhof-airport-street-circuit"
     })
     expect(raceInfoFillSectionIds(fill)).not.toContain("how-it-went")
@@ -120,8 +120,44 @@ describe("buildRaceInfoFill", () => {
       text: "5.281 km (3.3 miles)"
     })
     expect(facts).toContainEqual({ term: "Layout", text: "16 corners" })
-    expect(facts).toContainEqual({ term: "DRS zones", text: "2" })
+    expect(facts).not.toContainEqual({ term: "DRS zones", text: "2" })
     expect(facts.some(fact => fact.term === "Lap record")).toBe(true)
+  })
+
+  it("keeps DRS zones for pre-2026 Formula 1 only", () => {
+    const fill = buildRaceInfoFill(
+      race({
+        season: 2025,
+        series: {
+          id: "s-f1",
+          name: "Formula 1",
+          short_name: "F1",
+          slug: "f1",
+          event_noun: "Grand Prix",
+          accent_color: null
+        },
+        circuit: {
+          ...race().circuit!,
+          name: "Yas Marina Circuit",
+          location: "Abu Dhabi",
+          country: "United Arab Emirates",
+          details: {
+            id: "d1",
+            circuit_id: "c1",
+            length: 5.281,
+            corners: 16,
+            drs_zones: 2,
+            lap_record_time: null,
+            lap_record_year: null,
+            lap_record_driver: null,
+            created_at: "",
+            updated_at: ""
+          }
+        }
+      })
+    )
+    const facts = fill.sections.find(s => s.id === "circuit-summary")!.facts
+    expect(facts).toContainEqual({ term: "DRS zones", text: "2" })
   })
 
   it("omits circuit stats when the page already shows them", () => {

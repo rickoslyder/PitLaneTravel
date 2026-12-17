@@ -372,8 +372,8 @@ describe("Phoenix guide", () => {
     expect(venue.eventName).toBe("IndyCar Phoenix 2027")
   })
 
-  it("ends the US$89 offer on December 25, 2026, wherever the price appears", () => {
-    expect(PHOENIX.PHOENIX_OFFER_ENDS).toBe("December 25, 2026")
+  it("ends the US$89 offer on January 4, 2027, wherever the price appears", () => {
+    expect(PHOENIX.PHOENIX_OFFER_ENDS).toBe("January 4, 2027")
     const template = venue.template!
     // A tile shows its value and its meta together, so both are read together.
     const shown = [

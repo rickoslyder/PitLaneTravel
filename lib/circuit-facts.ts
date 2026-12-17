@@ -263,8 +263,7 @@ export function circuitFacts(input: {
       : undefined
   const f1 = series === "f1" ? F1_TRACK_FACTS[circuit] : undefined
   const lap =
-    length ??
-    (input.hasPublishedLength ? null : (motogp?.km ?? f1?.km ?? null))
+    length ?? (input.hasPublishedLength ? null : (motogp?.km ?? f1?.km ?? null))
   const turns = corners ?? motogp?.turns ?? f1?.turns
   if (lap) facts.push(lengthFact(lap, "Length"))
   if (turns) facts.push(turnsFact(turns, series === "f1" ? "Corners" : "Turns"))
@@ -272,7 +271,9 @@ export function circuitFacts(input: {
 
   if (series === "f1") {
     const drs = positive(details?.drs_zones)
-    if (drs) facts.push({ label: "DRS Zones", value: countText(drs) })
+    if (drs && (input.season ?? 0) < 2026) {
+      facts.push({ label: "DRS Zones", value: countText(drs) })
+    }
     if (f1?.lapRecord && !text(details?.lap_record_time)) {
       const { time, driver, year } = f1.lapRecord
       facts.push({

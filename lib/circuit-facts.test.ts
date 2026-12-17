@@ -27,13 +27,21 @@ const shared = {
 }
 
 describe("circuit facts by series", () => {
-  it("keeps DRS zones for Formula 1 only", () => {
+  it("keeps DRS zones for pre-2026 Formula 1 only", () => {
     const labels = circuitFacts({
       seriesSlug: "f1",
+      season: 2025,
       details: shared
     }).map(fact => fact.label)
 
     expect(labels).toEqual(["Length", "Corners", "DRS Zones"])
+    for (const season of [2026, 2027]) {
+      expect(
+        circuitFacts({ seriesSlug: "f1", season, details: shared }).map(
+          fact => fact.label
+        )
+      ).not.toContain("DRS Zones")
+    }
     expect(
       circuitFacts({ seriesSlug: "formula-e", details: shared }).some(fact =>
         fact.label.includes("DRS")

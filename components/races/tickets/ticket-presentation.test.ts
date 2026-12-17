@@ -11,6 +11,9 @@ import {
   resellerHost,
   ticketAvailabilityLabel,
   ticketSectionIntro,
+  ticketCheckedListingApplies,
+  ticketLinkCaption,
+  ticketSellerLinkCopy,
   ticketShowsBuyButton,
   ticketShowsOfficialSellerLink,
   ticketShowsWaitlist
@@ -179,5 +182,112 @@ describe("official seller copy", () => {
     expect(resellerHost("https://p1travel.prf.hn/click/camref:abc")).toBe(
       "p1travel.com"
     )
+  })
+
+  it("derives link copy from the destination host", () => {
+    const f1 = ticketSellerLinkCopy({
+      href: "https://ticketing.formula1.com/monaco/"
+    })
+    expect(f1.label).toBe("Buy from the official F1® Ticket Store")
+    expect(f1.note).toContain("Official series ticket store")
+    expect(f1.note).toContain("Not an affiliate link")
+
+    const organiser = ticketSellerLinkCopy({
+      href: "https://www.grandprix.com.au/en/tickets",
+      sellerName: "Official Australian Grand Prix ticket page"
+    })
+    expect(organiser.label).toBe(
+      "Buy from the official Australian Grand Prix ticket page"
+    )
+    expect(organiser.label).not.toContain("F1")
+    expect(organiser.note).toContain("Not an affiliate link")
+
+    const affiliate = ticketSellerLinkCopy({
+      href: "https://p1travel.prf.hn/click/camref:abc/destination:https%3A%2F%2Fwww.p1travel.com%2Ff1"
+    })
+    expect(affiliate.label).toBe("Buy from P1 Travel")
+    expect(affiliate.note).not.toContain("Not an affiliate link")
+  })
+
+  it("matches its caption disclosure to the link's affiliate status", () => {
+    expect(
+      ticketLinkCaption("https://tickets.formula1.com/en/f1-3325-brazil")
+    ).toBe("Opens tickets.formula1.com. Not an affiliate link.")
+    const affiliateCaption = ticketLinkCaption(
+      "https://p1travel.prf.hn/click/camref:abc/destination:https%3A%2F%2Fwww.p1travel.com%2Ff1"
+    )
+    expect(affiliateCaption).toContain("Opens p1travel.com")
+    expect(affiliateCaption).toContain("Affiliate link")
+    expect(affiliateCaption).not.toContain("Not an affiliate link")
+  })
+
+  it("applies a checked listing when the stored seller differs", () => {
+    const now = new Date("2026-10-31T18:00:00.000Z")
+    const future = "2027-03-14T00:00:00.000Z"
+    expect(
+      ticketCheckedListingApplies({
+        availability: "available",
+        resellerUrl: "https://ticketing.formula1.com/australia/",
+        checkedSellerUrl: "https://www.grandprix.com.au/en/tickets",
+        raceDate: future,
+        now
+      })
+    ).toBe(true)
+    expect(
+      ticketCheckedListingApplies({
+        availability: "available",
+        resellerUrl: "https://ticketing.formula1.com/monaco/",
+        checkedSellerUrl: "https://ticketing.formula1.com/monaco/",
+        raceDate: future,
+        now
+      })
+    ).toBe(false)
+    expect(
+      ticketCheckedListingApplies({
+        availability: "not_on_sale",
+        resellerUrl: "https://ticketing.formula1.com/australia/",
+        checkedSellerUrl: "https://www.grandprix.com.au/en/tickets",
+        raceDate: future,
+        now
+      })
+    ).toBe(false)
+    expect(
+      ticketCheckedListingApplies({
+        availability: "not_on_sale",
+        resellerUrl: "https://ticketing.formula1.com/australia/",
+        checkedSellerUrl: "https://www.grandprix.com.au/en/tickets",
+        replacesStoredListing: true,
+        raceDate: future,
+        now
+      })
+    ).toBe(true)
+  })
+
+  it("keeps a stored not_on_sale waitlist link even for a flagged checked seller", () => {
+    const now = new Date("2026-10-31T18:00:00.000Z")
+    const future = "2027-03-14T00:00:00.000Z"
+    expect(
+      ticketCheckedListingApplies({
+        availability: "not_on_sale",
+        resellerUrl:
+          "https://ticketing.formula1.com/tickets/en/abu-dhabi/general-admission-f1-yas-marina-waitlist",
+        checkedSellerUrl: "https://www.grandprix.com.au/en/tickets",
+        checkedStatus: "on_sale",
+        replacesStoredListing: true,
+        raceDate: future,
+        now
+      })
+    ).toBe(false)
+    expect(
+      ticketCheckedListingApplies({
+        availability: "available",
+        resellerUrl: "https://tickets.motogp.com/en/",
+        checkedSellerUrl: "https://www.motogpczechia.com/en/ticket-prices",
+        checkedStatus: "waitlist",
+        replacesStoredListing: true,
+        raceDate: future,
+        now
+      })
+    ).toBe(false)
   })
 })

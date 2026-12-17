@@ -1,4 +1,6 @@
 import { type Page } from "@playwright/test"
+import { RACE_TICKET_STATUS } from "@/data/race-ticket-status"
+import { formatIsoCalendarDay } from "@/lib/race-datetime"
 import {
   test,
   expect,
@@ -7,6 +9,11 @@ import {
   E2E_MEXICO_CITY_EPRIX_2027_NAME,
   E2E_MEXICO_CITY_EPRIX_2027_SLUG
 } from "./fixtures"
+
+// The catalogue's checked date for the Mexico City E-Prix moves whenever the
+// official page is read again, so the Key facts line is built from it.
+const MEXICO_CITY_EPRIX_TICKET_STATUS =
+  RACE_TICKET_STATUS[E2E_MEXICO_CITY_EPRIX_2027_SLUG]
 
 const FORBIDDEN_COPY = [
   "Book now",
@@ -181,7 +188,10 @@ test.describe("race hero CTAs", () => {
     await expect(
       page
         .locator("[data-race-key-facts]")
-        .getByText("On sale (checked November 28, 2026).", { exact: false })
+        .getByText(
+          `On sale (checked ${formatIsoCalendarDay(MEXICO_CITY_EPRIX_TICKET_STATUS.checkedOn)}).`,
+          { exact: false }
+        )
     ).toBeVisible()
     await expect(
       page.getByRole("button", {

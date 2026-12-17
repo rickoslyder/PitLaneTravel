@@ -114,7 +114,9 @@ export function RaceCard({
                   />
                 ) : null}
                 {isCancelled && <CancelledBadge />}
-                {coverage && <CoverageBadge summary={coverage} compact />}
+                {coverage && (
+                  <CoverageBadge summary={coverage} compact positiveOnly />
+                )}
                 <h3
                   className={cn(
                     "font-semibold",
@@ -215,7 +217,7 @@ export function RaceCard({
         >
           {race.name}
         </h3>
-        {coverage && <CoverageBadge summary={coverage} compact />}
+        {coverage && <CoverageBadge summary={coverage} compact positiveOnly />}
         <div className="text-muted-foreground flex flex-col gap-2 text-sm">
           <div className="flex items-center gap-1">
             <MapPin className="size-3.5" />

@@ -278,6 +278,8 @@ export const PUBLIC_COVERAGE_TIER_CASES = [
     tier: null,
     depthLabel: "No verified coverage",
     offerLabel: "No current offers",
+    cardDepthLabel: null,
+    cardOfferLabel: null,
     tone: "muted"
   },
   {
@@ -287,6 +289,8 @@ export const PUBLIC_COVERAGE_TIER_CASES = [
     tier: 0,
     depthLabel: "Calendar only",
     offerLabel: "No current offers",
+    cardDepthLabel: "Calendar only",
+    cardOfferLabel: null,
     tone: "muted"
   },
   {
@@ -296,6 +300,8 @@ export const PUBLIC_COVERAGE_TIER_CASES = [
     tier: 1,
     depthLabel: "Logistics",
     offerLabel: "No current offers",
+    cardDepthLabel: "Logistics",
+    cardOfferLabel: null,
     tone: "emphasis"
   },
   {
@@ -305,6 +311,8 @@ export const PUBLIC_COVERAGE_TIER_CASES = [
     tier: 2,
     depthLabel: "Decision guide",
     offerLabel: "No current offers",
+    cardDepthLabel: "Decision guide",
+    cardOfferLabel: null,
     tone: "emphasis"
   },
   {
@@ -314,6 +322,8 @@ export const PUBLIC_COVERAGE_TIER_CASES = [
     tier: 3,
     depthLabel: "Live offers",
     offerLabel: "Current offers",
+    cardDepthLabel: "Live offers",
+    cardOfferLabel: "Current offers",
     tone: "emphasis"
   },
   {
@@ -323,6 +333,8 @@ export const PUBLIC_COVERAGE_TIER_CASES = [
     tier: 4,
     depthLabel: "Personalized plan",
     offerLabel: "Current offers",
+    cardDepthLabel: "Personalized plan",
+    cardOfferLabel: "Current offers",
     tone: "emphasis"
   }
 ] as const

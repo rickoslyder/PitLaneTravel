@@ -18,18 +18,27 @@ import { PackageCard } from "./PackageCard"
 import { TicketCardSkeleton } from "./TicketCardSkeleton"
 import { officialTicketOffer } from "@/config/official-ticket-sellers"
 import { raceHasFinished } from "@/lib/finished-race"
-import { checkedListingStatus, raceKeyFacts } from "@/lib/race-key-facts"
+import {
+  checkedListingStatus,
+  raceKeyFacts,
+  ticketKeyFact
+} from "@/lib/race-key-facts"
 import { raceTicketState } from "@/lib/race-ticket-sale"
 import "@/styles/prose.css"
 import { hasTicketListings } from "./ticket-availability"
 import { OfficialTicketLink, TicketsEmptyState } from "./TicketsEmptyState"
 import type { TicketData } from "./use-tickets"
 import {
+  ticketCheckedListingApplies,
   ticketSectionIntro,
+  ticketSellerLinkCopy,
   ticketShowsBuyButton,
   ticketShowsOfficialSellerLink
 } from "./ticket-presentation"
-import { affiliatePartnersOnPage } from "@/lib/ticket-affiliate"
+import {
+  affiliatePartnerFromUrl,
+  affiliatePartnersOnPage
+} from "@/lib/ticket-affiliate"
 import { AffiliateDisclosure } from "@/components/partners/affiliate-disclosure"
 
 type Ticket = SelectTicket & { features: any[]; currentPrice: any }
@@ -62,6 +71,8 @@ export function TicketSection({
 
     return matchesSearch && matchesType
   })
+  const packages = data?.packages ?? []
+  const hasPackages = packages.length > 0
 
   const finished = raceHasFinished(
     {
@@ -79,11 +90,29 @@ export function TicketSection({
       })
 
   const Heading = embedded ? "h3" : "h2"
+  const keyFactTicket = finished ? null : ticketKeyFact(race.slug)
   const checked = finished ? null : checkedListingStatus(race.slug)
+  const checkedApplies = (ticket: Ticket) =>
+    Boolean(
+      checked &&
+        ticketCheckedListingApplies({
+          availability: ticket.availability,
+          resellerUrl: ticket.resellerUrl,
+          checkedSellerUrl: checked.sellerUrl,
+          checkedStatus: checked.status,
+          replacesStoredListing: checked.replacesStoredListing,
+          raceDate: race.date
+        })
+    )
 
-  const catalogueAffiliates = affiliatePartnersOnPage(data?.tickets ?? [])
+  const catalogueAffiliates = affiliatePartnersOnPage(
+    (data?.tickets ?? []).filter(ticket => !checkedApplies(ticket))
+  )
+  const displayedTickets = (filteredTickets ?? []).filter(
+    ticket => !checkedApplies(ticket)
+  )
   const affiliatePartners = affiliatePartnersOnPage(
-    (filteredTickets ?? []).filter(
+    displayedTickets.filter(
       ticket =>
         ticketShowsBuyButton(ticket.availability, race.date) ||
         ticketShowsOfficialSellerLink(
@@ -93,6 +122,26 @@ export function TicketSection({
         )
     )
   )
+  if (
+    checked &&
+    (filteredTickets ?? []).some(ticket => checkedApplies(ticket))
+  ) {
+    const checkedAffiliate = affiliatePartnerFromUrl(checked.sellerUrl)
+    if (checkedAffiliate && !affiliatePartners.includes(checkedAffiliate)) {
+      affiliatePartners.push(checkedAffiliate)
+    }
+  }
+
+  const officialHref = keyFactTicket?.sellerUrl ?? officialOffer?.href ?? null
+  const officialLink = officialHref
+    ? {
+        href: officialHref,
+        ...ticketSellerLinkCopy({
+          href: officialHref,
+          sellerName: keyFactTicket?.sellerName
+        })
+      }
+    : null
 
   if (!hasTicketListings(data)) {
     const ticketState = raceTicketState({
@@ -112,13 +161,34 @@ export function TicketSection({
     return (
       <TicketsEmptyState
         raceName={race.name}
-        officialTicketUrl={officialOffer?.href}
-        officialLinkLabel={officialOffer?.label}
-        officialLinkNote={officialOffer?.note}
+        officialTicketUrl={officialLink?.href}
+        officialLinkLabel={officialLink?.label}
+        officialLinkNote={officialLink?.note}
         ticket={ticket}
       />
     )
   }
+
+  const individualTickets = (
+    <div className="grid gap-6 lg:grid-cols-3">
+      <Suspense fallback={<TicketCardSkeleton />}>
+        {filteredTickets?.length ? null : (
+          <p className="text-muted-foreground text-sm">
+            No listings match this search.
+          </p>
+        )}
+        {filteredTickets?.map((ticket: Ticket, index: number) => (
+          <TicketCard
+            key={ticket.id}
+            ticket={ticket}
+            index={index}
+            raceDate={race.date}
+            checked={checked}
+          />
+        ))}
+      </Suspense>
+    </div>
+  )
 
   return (
     <div className="space-y-8">
@@ -129,11 +199,11 @@ export function TicketSection({
         <p>{ticketSectionIntro(race.name, catalogueAffiliates.length > 0)}</p>
       </div>
 
-      {officialOffer ? (
+      {officialLink ? (
         <OfficialTicketLink
-          href={checked?.sellerUrl ?? officialOffer.href}
-          label={officialOffer.label}
-          note={officialOffer.note}
+          href={officialLink.href}
+          label={officialLink.label}
+          note={officialLink.note}
         />
       ) : null}
 
@@ -148,52 +218,37 @@ export function TicketSection({
         onTypeChange={setSelectedType}
       />
 
-      <Tabs defaultValue="individual">
-        <TabsList>
-          <TabsTrigger value="individual">Individual Tickets</TabsTrigger>
-          <TabsTrigger value="packages">Ticket Packages</TabsTrigger>
-        </TabsList>
+      {hasPackages ? (
+        <Tabs defaultValue="individual">
+          <TabsList>
+            <TabsTrigger value="individual">Individual Tickets</TabsTrigger>
+            <TabsTrigger value="packages">Ticket Packages</TabsTrigger>
+          </TabsList>
 
-        <TabsContent value="individual">
-          <div className="grid gap-6 lg:grid-cols-3">
-            <Suspense fallback={<TicketCardSkeleton />}>
-              {filteredTickets?.length ? null : (
-                <p className="text-muted-foreground text-sm">
-                  No listings match this search.
-                </p>
-              )}
-              {filteredTickets?.map((ticket: Ticket, index: number) => (
-                <TicketCard
-                  key={ticket.id}
-                  ticket={ticket}
-                  index={index}
-                  raceDate={race.date}
-                  checked={checked}
-                />
-              ))}
-            </Suspense>
-          </div>
-        </TabsContent>
+          <TabsContent value="individual">{individualTickets}</TabsContent>
 
-        <TabsContent value="packages">
-          <div className="grid gap-6 lg:grid-cols-2">
-            <Suspense fallback={<TicketCardSkeleton />}>
-              {data?.packages?.map(
-                (
-                  package_: SelectTicketPackage & { tickets: any[] },
-                  index: number
-                ) => (
-                  <PackageCard
-                    key={package_.id}
-                    package_={package_}
-                    index={index}
-                  />
-                )
-              )}
-            </Suspense>
-          </div>
-        </TabsContent>
-      </Tabs>
+          <TabsContent value="packages">
+            <div className="grid gap-6 lg:grid-cols-2">
+              <Suspense fallback={<TicketCardSkeleton />}>
+                {packages.map(
+                  (
+                    package_: SelectTicketPackage & { tickets: any[] },
+                    index: number
+                  ) => (
+                    <PackageCard
+                      key={package_.id}
+                      package_={package_}
+                      index={index}
+                    />
+                  )
+                )}
+              </Suspense>
+            </div>
+          </TabsContent>
+        </Tabs>
+      ) : (
+        individualTickets
+      )}
     </div>
   )
 }
