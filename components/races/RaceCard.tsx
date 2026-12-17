@@ -10,6 +10,7 @@ import { raceHasFinished } from "@/lib/finished-race"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
 import { raceCardImage } from "@/lib/race-series-image"
 import { ticketChip } from "@/lib/race-tile"
+import { CardTicketChip } from "@/components/races/ticket-status-chip"
 import { isMissingRaceImage } from "@/lib/race-image"
 import { CoverageBadge } from "@/components/coverage/coverage-badge"
 import { SeriesBadge } from "@/components/series/series-badge"
@@ -68,6 +69,10 @@ export function RaceCard({
     finished,
     cancelled: isCancelled
   })
+  const showTicketChip =
+    chip !== null && cardListingState !== "listed" && chip.status !== "listed"
+  const showPhotoTicketChip = showTicketChip && hasPhoto
+  const showListTicketChip = showTicketChip
   const tileFallback = {
     ...image.fallback,
     // The card paints its own series badge over the tile's top-left corner,
@@ -125,6 +130,9 @@ export function RaceCard({
                 >
                   {race.name}
                 </h3>
+                {showListTicketChip && chip ? (
+                  <CardTicketChip status={chip.status} label={chip.label} />
+                ) : null}
               </div>
               <div className="text-muted-foreground flex flex-wrap items-center gap-2 text-sm">
                 <div className="flex items-center gap-1">
@@ -184,14 +192,27 @@ export function RaceCard({
             hasPhoto && "overflow-hidden"
           )}
         >
-          <div className="absolute left-2 top-2 z-10 flex gap-1.5">
-            {race.series ? (
-              <SeriesBadge
-                label={race.series.short_name}
-                accentColor={race.series.accent_color}
-              />
+          <div
+            data-race-card-media-top=""
+            className="absolute inset-x-2 top-2 z-10 flex items-start justify-between gap-1.5"
+          >
+            <div className="flex shrink-0 flex-wrap gap-1.5">
+              {race.series ? (
+                <SeriesBadge
+                  label={race.series.short_name}
+                  accentColor={race.series.accent_color}
+                />
+              ) : null}
+              {isCancelled && <CancelledBadge />}
+            </div>
+            {showPhotoTicketChip && chip ? (
+              <div
+                data-race-card-ticket-overlay=""
+                className="flex min-w-0 flex-1 justify-end"
+              >
+                <CardTicketChip status={chip.status} label={chip.label} />
+              </div>
             ) : null}
-            {isCancelled && <CancelledBadge />}
           </div>
           <RaceCircuitImage
             src={image.src}
