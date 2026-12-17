@@ -5,6 +5,7 @@
 
 import { sellerRedirectUrl } from "@/lib/ticket-go"
 import { affiliatePartnerFromUrl } from "@/lib/ticket-affiliate"
+import type { RaceTicketStatus } from "@/data/race-ticket-status"
 
 export const TICKET_BUY_LABEL = "Buy from official seller"
 
@@ -351,22 +352,39 @@ export function ticketLinkCaption(
     : `${base}. Not an affiliate link.`
 }
 
-/** A newer checked status applies to a stale row or a different seller. */
+/**
+ * A flagged or sold-out checked status applies to stored rows. An unflagged
+ * on-sale check only replaces an available row from another seller.
+ * Waitlist entries and stored not-on-sale waitlist links keep their waitlist.
+ */
 export function ticketCheckedListingApplies(input: {
   availability: string
   resellerUrl: string | null | undefined
   checkedSellerUrl: string | null | undefined
+  checkedStatus?: RaceTicketStatus | string | null
+  replacesStoredListing?: boolean
   raceDate?: string | Date | null
   now?: Date
 }): boolean {
   if (!input.checkedSellerUrl) return false
+  if (input.checkedStatus === "waitlist") return false
   if (
     input.raceDate &&
     raceDateIsBeforeToday(input.raceDate, input.now ?? new Date())
   ) {
     return false
   }
-  if (input.availability === NOT_ON_SALE_AVAILABILITY) return true
+  const storedWaitlist =
+    input.availability === NOT_ON_SALE_AVAILABILITY &&
+    Boolean(input.resellerUrl && WAITLIST_URL.test(input.resellerUrl))
+  if (storedWaitlist) return false
+  if (input.replacesStoredListing || input.checkedStatus === "sold_out") {
+    return true
+  }
+  if (input.availability === NOT_ON_SALE_AVAILABILITY) return false
+  if (input.availability !== "available" && input.availability !== "limited") {
+    return false
+  }
   const storedHost = ticketSellerHost(input.resellerUrl)
   const checkedHost = ticketSellerHost(input.checkedSellerUrl)
   return checkedHost !== null && storedHost !== checkedHost

@@ -106,6 +106,7 @@ export function TicketSection({
         season: race.season
       })
 
+  const keyFactTicket = finished ? null : ticketKeyFact(race.slug)
   const checked = finished ? null : checkedListingStatus(race.slug)
   const checkedApplies = (ticket: Ticket) =>
     Boolean(
@@ -114,6 +115,8 @@ export function TicketSection({
           availability: ticket.availability,
           resellerUrl: ticket.resellerUrl,
           checkedSellerUrl: checked.sellerUrl,
+          checkedStatus: checked.status,
+          replacesStoredListing: checked.replacesStoredListing,
           raceDate: race.date
         })
     )
@@ -146,17 +149,16 @@ export function TicketSection({
     }
   }
 
-  const officialHref = checked?.sellerUrl ?? officialOffer?.href ?? null
-  const officialLink =
-    officialOffer && officialHref
-      ? {
+  const officialHref = keyFactTicket?.sellerUrl ?? officialOffer?.href ?? null
+  const officialLink = officialHref
+    ? {
+        href: officialHref,
+        ...ticketSellerLinkCopy({
           href: officialHref,
-          ...ticketSellerLinkCopy({
-            href: officialHref,
-            sellerName: checked?.sellerName
-          })
-        }
-      : null
+          sellerName: keyFactTicket?.sellerName
+        })
+      }
+    : null
 
   const rows: TicketRowInput[] = (data?.tickets ?? [])
     .filter(ticket => !checkedApplies(ticket))
@@ -302,14 +304,22 @@ export function TicketSection({
   )
 
   const cardsBlock =
-    displayedTickets.length === 0 ? null : hasPackages ? (
+    displayedTickets.length === 0 && !hasPackages ? null : hasPackages ? (
       <Tabs defaultValue="individual">
         <TabsList>
           <TabsTrigger value="individual">Individual Tickets</TabsTrigger>
           <TabsTrigger value="packages">Ticket Packages</TabsTrigger>
         </TabsList>
 
-        <TabsContent value="individual">{individualTickets}</TabsContent>
+        <TabsContent value="individual">
+          {displayedTickets.length === 0 ? (
+            <p className="text-muted-foreground text-sm">
+              The tickets on sale are listed above.
+            </p>
+          ) : (
+            individualTickets
+          )}
+        </TabsContent>
 
         <TabsContent value="packages">
           <div className="grid gap-6 lg:grid-cols-2">

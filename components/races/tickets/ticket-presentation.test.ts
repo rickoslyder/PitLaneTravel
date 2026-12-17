@@ -250,6 +250,44 @@ describe("official seller copy", () => {
         raceDate: future,
         now
       })
+    ).toBe(false)
+    expect(
+      ticketCheckedListingApplies({
+        availability: "not_on_sale",
+        resellerUrl: "https://ticketing.formula1.com/australia/",
+        checkedSellerUrl: "https://www.grandprix.com.au/en/tickets",
+        replacesStoredListing: true,
+        raceDate: future,
+        now
+      })
     ).toBe(true)
+  })
+
+  it("keeps a stored not_on_sale waitlist link even for a flagged checked seller", () => {
+    const now = new Date("2026-10-31T18:00:00.000Z")
+    const future = "2027-03-14T00:00:00.000Z"
+    expect(
+      ticketCheckedListingApplies({
+        availability: "not_on_sale",
+        resellerUrl:
+          "https://ticketing.formula1.com/tickets/en/abu-dhabi/general-admission-f1-yas-marina-waitlist",
+        checkedSellerUrl: "https://www.grandprix.com.au/en/tickets",
+        checkedStatus: "on_sale",
+        replacesStoredListing: true,
+        raceDate: future,
+        now
+      })
+    ).toBe(false)
+    expect(
+      ticketCheckedListingApplies({
+        availability: "available",
+        resellerUrl: "https://tickets.motogp.com/en/",
+        checkedSellerUrl: "https://www.motogpczechia.com/en/ticket-prices",
+        checkedStatus: "waitlist",
+        replacesStoredListing: true,
+        raceDate: future,
+        now
+      })
+    ).toBe(false)
   })
 })
