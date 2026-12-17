@@ -30,7 +30,9 @@ describe("race page metadata", () => {
     })
 
     expect(copy.title).toBe("24 Hours of Le Mans 2026: Race Weekend Guide")
-    expect(copy.openGraph.title).toBe(copy.title)
+    expect(copy.openGraph.title).toBe(
+      "24 Hours of Le Mans 2026: tickets, where to sit and travel guide"
+    )
     expect(copy.description).toContain("Circuit de la Sarthe")
     expect(copy.description).toContain("in Le Mans")
     expect(copy.description).toContain("unforgettable WEC weekend")
@@ -58,7 +60,9 @@ describe("race page metadata", () => {
     })
 
     expect(copy.title).toBe("Australian Grand Prix 2026: Race Weekend Guide")
-    expect(copy.openGraph.title).toBe(copy.title)
+    expect(copy.openGraph.title).toBe(
+      "Australian Grand Prix 2026: tickets, where to sit and travel guide"
+    )
     expect(copy.description).toContain("Albert Park Circuit")
     expect(copy.description).toContain("in Melbourne")
     expect(copy.description).toContain("unforgettable F1 weekend")

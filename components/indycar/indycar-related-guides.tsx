@@ -34,10 +34,13 @@ const LINK = "underline underline-offset-4"
 /** "Related guides" block in the IndyCar section of a circuit hub. */
 export function IndyCarRelatedGuides({
   anchorPrefix = INDYCAR_CIRCUIT_ANCHOR,
-  labelPrefixId
+  labelPrefixId,
+  guides = INDYCAR_RELATED_GUIDES
 }: {
   anchorPrefix?: string
   labelPrefixId?: string
+  /** The guides to list, when a page leaves some out. */
+  guides?: readonly { slug: string; title: string }[]
 }) {
   return (
     <IndyCarSection
@@ -46,7 +49,7 @@ export function IndyCarRelatedGuides({
       labelPrefixId={labelPrefixId}
     >
       <ul data-indycar-related-guides="" className="max-w-[70ch] space-y-2">
-        {INDYCAR_RELATED_GUIDES.map(guide => (
+        {guides.map(guide => (
           <li key={guide.slug} className="break-words">
             <Link href={`/guides/${guide.slug}`} className={LINK}>
               {guide.title}

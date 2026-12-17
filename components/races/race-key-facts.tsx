@@ -76,11 +76,71 @@ function TicketPrices({ ticket }: { ticket: RaceKeyFactsTicket }) {
   )
 }
 
+/**
+ * The facts strip inside the At a glance section: only what the hero and the
+ * Tickets section do not already say (race start, the track, entry prices and
+ * where they were checked).
+ */
+function GlanceStrip({
+  race,
+  facts,
+  glance
+}: {
+  race: RaceWithDetails
+  facts: ReturnType<typeof raceKeyFacts>
+  glance: RaceAtAGlance | null
+}) {
+  const ticket = !facts.finished ? facts.ticket : null
+  if (!glance && !ticket?.prices) return null
+  return (
+    <dl
+      data-race-key-facts=""
+      data-glance-strip=""
+      className="rg-glance"
+      aria-label={`${race.name} at a glance`}
+    >
+      {glance ? (
+        <>
+          <div>
+            <dt>Race start</dt>
+            <dd>
+              {glance.raceStart}
+              <small>{glance.sessionsNote}</small>
+            </dd>
+          </div>
+          <div>
+            <dt>Track</dt>
+            <dd>
+              {trackText(glance)}
+              <small>
+                <ExternalLink href={glance.sourceUrl}>
+                  {glance.sourceName}
+                </ExternalLink>
+              </small>
+            </dd>
+          </div>
+        </>
+      ) : null}
+      {ticket?.prices ? (
+        <div className="col-span-2">
+          <dt>Entry prices</dt>
+          <dd className="text-base font-normal">
+            <TicketPrices ticket={ticket} />
+          </dd>
+        </div>
+      ) : null}
+    </dl>
+  )
+}
+
 export function RaceKeyFacts({
   race,
   embedded = false,
-  dates
+  dates,
+  variant = "card"
 }: {
+  /** "glance" is the strip inside At a glance; "card" is the boxed list. */
+  variant?: "card" | "glance"
   race: RaceWithDetails
   /** A fuller "Dates" line from a venue guide, in place of the stored one. */
   dates?: string | null
@@ -94,6 +154,10 @@ export function RaceKeyFacts({
     facts.finished || race.status === "cancelled"
       ? null
       : raceAtAGlance(race.slug)
+
+  if (variant === "glance") {
+    return <GlanceStrip race={race} facts={facts} glance={glance} />
+  }
 
   return (
     <section

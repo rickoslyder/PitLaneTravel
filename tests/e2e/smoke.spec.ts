@@ -463,7 +463,7 @@ test.describe("production smoke", () => {
   }) => {
     const ogImage = "https://www.pitlanetravel.com/images/og-default.jpg"
 
-    async function expectShareMetadata(canonical: string) {
+    async function expectShareMetadata(canonical: string, image = ogImage) {
       await expect(page.locator('link[rel="canonical"]')).toHaveCount(1)
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         "href",
@@ -471,7 +471,7 @@ test.describe("production smoke", () => {
       )
       await expect(
         page.locator('meta[property="og:image"]').first()
-      ).toHaveAttribute("content", ogImage)
+      ).toHaveAttribute("content", image)
     }
 
     async function jsonLdTypes(): Promise<string[]> {
@@ -500,7 +500,8 @@ test.describe("production smoke", () => {
     expect(response?.ok()).toBeTruthy()
     await expect(page).toHaveURL(/#glance$/)
     await expectShareMetadata(
-      `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
+      `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`,
+      `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}/opengraph-image`
     )
     await page
       .getByRole("navigation", { name: "On this page" })
@@ -508,7 +509,8 @@ test.describe("production smoke", () => {
       .click()
     await expect(page).toHaveURL(/#tickets$/)
     await expectShareMetadata(
-      `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
+      `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`,
+      `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}/opengraph-image`
     )
     const raceBlocks = await page
       .locator('script[type="application/ld+json"]')

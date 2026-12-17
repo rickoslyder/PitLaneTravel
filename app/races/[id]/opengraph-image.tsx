@@ -1,0 +1,203 @@
+import { ImageResponse } from "next/og"
+import {
+  getRaceByIdAction,
+  getRaceBySlugAction
+} from "@/actions/db/races-actions"
+import { raceHeroOutline } from "@/lib/race-hero-outline"
+import { formatRaceCalendarDate } from "@/lib/race-datetime"
+import { withPublicRaceName } from "@/lib/race-page-overrides"
+import {
+  FALLBACK_OUTLINE,
+  SHARE_CARD_BRAND_DOMAIN,
+  SHARE_CARD_COLOURS,
+  SHARE_CARD_SIZE,
+  shareCardCopy,
+  trackOutlinePaths
+} from "@/lib/race-share-card"
+import { seriesDisplayName } from "@/lib/series"
+import { SITE_ORIGIN } from "@/lib/site-metadata"
+
+export const runtime = "nodejs"
+export const revalidate = 3600
+export const size = SHARE_CARD_SIZE
+export const contentType = "image/png"
+export const alt = "PitLane Travel race guide"
+
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+const { ink: INK, copper: COPPER, paper: PAPER } = SHARE_CARD_COLOURS
+
+function font(file: string) {
+  return fetch(
+    new URL(`../../../assets/og-fonts/${file}`, import.meta.url)
+  ).then(response => response.arrayBuffer())
+}
+
+async function loadRace(id: string) {
+  const first = UUID_RE.test(id)
+    ? await getRaceByIdAction(id)
+    : await getRaceBySlugAction(id)
+  if (first.isSuccess) return first.data
+  const second = UUID_RE.test(id)
+    ? await getRaceBySlugAction(id)
+    : await getRaceByIdAction(id)
+  return second.isSuccess ? second.data : null
+}
+
+async function outlineFor(circuitName: string | null | undefined) {
+  const map = raceHeroOutline(circuitName)
+  if (!map) return FALLBACK_OUTLINE
+  try {
+    const response = await fetch(`${SITE_ORIGIN}${map.src}`)
+    if (!response.ok) return FALLBACK_OUTLINE
+    return trackOutlinePaths(await response.text()) ?? FALLBACK_OUTLINE
+  } catch {
+    return FALLBACK_OUTLINE
+  }
+}
+
+export default async function Image({
+  params
+}: {
+  params: Promise<{ id: string }>
+}) {
+  const { id } = await params
+  const row = await loadRace(id)
+  const race = row ? withPublicRaceName(row) : null
+  const copy = shareCardCopy({
+    raceName: race?.name ?? "Race guide",
+    seriesName: seriesDisplayName(race?.series),
+    dateLabel: race?.date
+      ? formatRaceCalendarDate(race.date, undefined, race.circuit?.timezone_id)
+      : null,
+    circuitName: race?.circuit?.name
+  })
+  const [archivo, inter500, inter600, inter700, outline] = await Promise.all([
+    font("og-Archivo-700.woff"),
+    font("og-Inter-500.woff"),
+    font("og-Inter-600.woff"),
+    font("og-Inter-700.woff"),
+    outlineFor(race?.circuit?.name)
+  ])
+  const [boxW, boxH] = outline.viewBox
+  const drawingHeight = 760
+  const drawingWidth = Math.round((drawingHeight * boxW) / boxH)
+
+  return new ImageResponse(
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          position: "relative",
+          background: INK,
+          color: PAPER,
+          fontFamily: "Inter",
+          overflow: "hidden"
+        }}
+      >
+        <svg
+          width={drawingWidth}
+          height={drawingHeight}
+          viewBox={`0 0 ${boxW} ${boxH}`}
+          style={{ position: "absolute", right: -260, top: -60, opacity: 0.55 }}
+        >
+          {outline.paths.map(d => (
+            <path
+              key={d}
+              d={d}
+              fill="none"
+              stroke={COPPER}
+              strokeWidth={14}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          ))}
+        </svg>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            justifyContent: "space-between",
+            padding: "64px 72px",
+            width: "100%",
+            height: "100%"
+          }}
+        >
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div
+              style={{
+                fontSize: 36,
+                fontWeight: 700,
+                letterSpacing: "0.08em",
+                color: COPPER
+              }}
+            >
+              {copy.eyebrow}
+            </div>
+            <div
+              style={{
+                marginTop: 28,
+                maxWidth: 860,
+                fontFamily: "Archivo",
+                fontWeight: 700,
+                fontSize: copy.titleSizePx,
+                lineHeight: 1.02,
+                letterSpacing: "-0.025em"
+              }}
+            >
+              {copy.title}
+            </div>
+            {copy.meta ? (
+              <div
+                style={{
+                  marginTop: 28,
+                  maxWidth: 860,
+                  fontSize: 42,
+                  fontWeight: 500,
+                  lineHeight: 1.2
+                }}
+              >
+                {copy.meta}
+              </div>
+            ) : null}
+          </div>
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div
+              style={{
+                width: 220,
+                height: 7,
+                background: COPPER,
+                marginBottom: 28
+              }}
+            />
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                fontSize: 38,
+                fontWeight: 600
+              }}
+            >
+              <svg width={44} height={44} viewBox="0 0 44 44">
+                <path d="M6 38V6h6v32zM14 6h24l-5 8 5 8H14z" fill={COPPER} />
+              </svg>
+              <span style={{ marginLeft: 16 }}>{SHARE_CARD_BRAND_DOMAIN}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    ),
+    {
+      ...SHARE_CARD_SIZE,
+      fonts: [
+        { name: "Archivo", data: archivo, weight: 700, style: "normal" },
+        { name: "Inter", data: inter500, weight: 500, style: "normal" },
+        { name: "Inter", data: inter600, weight: 600, style: "normal" },
+        { name: "Inter", data: inter700, weight: 700, style: "normal" }
+      ]
+    }
+  )
+}

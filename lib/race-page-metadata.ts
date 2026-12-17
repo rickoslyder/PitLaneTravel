@@ -1,3 +1,4 @@
+import { raceShareTitle } from "@/lib/race-share-card"
 import { seriesDisplayName, type SeriesDisplayInput } from "@/lib/series"
 
 export const RACE_PAGE_NOT_FOUND_TITLE = "Race Details | PitLane Travel"
@@ -48,7 +49,7 @@ export function buildRacePageMetadata(input: RacePageCopyInput): RacePageCopy {
     title,
     description,
     openGraph: {
-      title,
+      title: raceShareTitle(input.raceName),
       description
     },
     seriesHeading

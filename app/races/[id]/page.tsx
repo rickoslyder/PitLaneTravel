@@ -35,6 +35,9 @@ import {
   RACE_PAGE_NOT_FOUND_TITLE
 } from "@/lib/race-page-metadata"
 import { raceHasFinished } from "@/lib/finished-race"
+import { formatRaceCalendarDate } from "@/lib/race-datetime"
+import { SHARE_CARD_SIZE, shareCardCopy } from "@/lib/race-share-card"
+import { seriesDisplayName } from "@/lib/series"
 import {
   buildSportsEventJsonLd,
   pageSeo,
@@ -162,7 +165,23 @@ export async function generateMetadata({
     circuitLocation: circuit?.location
   })
 
-  const seo = pageSeo(race.slug ? `/races/${race.slug}` : `/races/${id}`)
+  const pathname = race.slug ? `/races/${race.slug}` : `/races/${id}`
+  const seo = pageSeo(pathname)
+  const card = shareCardCopy({
+    raceName: race.name,
+    seriesName: seriesDisplayName(race.series),
+    dateLabel: race.date
+      ? formatRaceCalendarDate(race.date, undefined, circuit?.timezone_id)
+      : null,
+    circuitName: circuit?.name
+  })
+  // The share card route draws the race name, date and circuit.
+  const shareImage = {
+    url: `${seo.openGraph.url}/opengraph-image`,
+    width: SHARE_CARD_SIZE.width,
+    height: SHARE_CARD_SIZE.height,
+    alt: card.alt
+  }
 
   return {
     title: copy.title,
@@ -172,7 +191,13 @@ export async function generateMetadata({
       title: copy.openGraph.title,
       description: copy.openGraph.description,
       url: seo.openGraph.url,
-      images: seo.openGraph.images
+      images: [shareImage]
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: copy.openGraph.title,
+      description: copy.openGraph.description,
+      images: [{ url: shareImage.url, alt: shareImage.alt }]
     }
   }
 }

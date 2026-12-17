@@ -90,6 +90,12 @@ const ReviewSection = dynamic(
   () => import("./reviews/ReviewSection").then(mod => mod.ReviewSection),
   { loading: () => <SectionLoadingSpinner /> }
 )
+import { INDYCAR_RACE_ANCHOR } from "@/components/indycar/indycar-format"
+import {
+  INDYCAR_RELATED_GUIDES,
+  IndyCarRelatedGuides
+} from "@/components/indycar/indycar-related-guides"
+
 // Venue data loads only on 2027 IndyCar race pages.
 const IndyCarRaceSummary = dynamic(() =>
   import("@/components/indycar/indycar-race-summary").then(
@@ -258,7 +264,7 @@ export function RaceDetailsPage({
     race.slug === ABU_DHABI_2026_RACE_SLUG ? null : indyCarGuide ? (
       <RaceKeyFacts race={race} embedded dates={indyCarKeyFactsDates} />
     ) : (
-      <RaceKeyFacts race={race} />
+      <RaceKeyFacts race={race} variant="glance" />
     )
 
   // The race information, cut into the blocks each section takes.
@@ -401,7 +407,29 @@ export function RaceDetailsPage({
                 ) : null}
               </>
             ),
-            tips: hasReviews ? <ReviewSection raceId={race.id} /> : null
+            seats: parts.history,
+            travel: cancelled ? null : <TravelTab race={race} />,
+            tips: (
+              <>
+                {hasReviews ? <ReviewSection raceId={race.id} /> : null}
+                <IndyCarRelatedGuides
+                  anchorPrefix={INDYCAR_RACE_ANCHOR}
+                  guides={INDYCAR_RELATED_GUIDES.filter(
+                    guide =>
+                      !guide.slug.includes("first-timer") ||
+                      /indianapolis-500/.test(race.slug ?? "")
+                  )}
+                />
+                <p>
+                  <Link
+                    href="/series/indycar"
+                    className="text-sm font-medium underline underline-offset-4"
+                  >
+                    Upcoming IndyCar races
+                  </Link>
+                </p>
+              </>
+            )
           }}
         />
       ) : (
@@ -523,6 +551,34 @@ export function RaceDetailsPage({
               </ErrorBoundary>
             </RaceGuideSection>
           ) : null}
+          <section
+            aria-labelledby="read-next-heading"
+            data-race-read-next=""
+            className="rg-endnote min-w-0"
+          >
+            <div className="rg-wrap">
+              <h2 id="read-next-heading" className="rg-h3">
+                Read next
+              </h2>
+              <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                {guideSlug ? (
+                  <li>
+                    <Link
+                      href={`/guides/${guideSlug}`}
+                      className="underline underline-offset-4"
+                    >
+                      Read the guide
+                    </Link>
+                  </li>
+                ) : null}
+                <li>
+                  <Link href="/races" className="underline underline-offset-4">
+                    All races
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </section>
         </>
       )}
 
