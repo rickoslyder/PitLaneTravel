@@ -371,10 +371,13 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     sellerName: "Official F1 ticket store"
   },
   "portuguese-grand-prix-2027-f1-2027": {
-    status: "on_sale",
-    checkedOn: CHECKED_ON_STORES,
-    sellerUrl: "https://ticketing.formula1.com/portugal/",
-    sellerName: "Official F1 ticket store",
+    status: "sold_out",
+    checkedOn: "2026-12-16",
+    sellerUrl:
+      "https://portugalf1gp.com/en/events/formula1-portuguese-grand-prix-2027",
+    sellerName: "Autódromo Internacional do Algarve",
+    label:
+      "Sold out (phase 2: grandstands and general admission). Phase 3 goes on sale in February 2027, with no date yet. The circuit's travel packages still list tickets",
     replacesStoredListing: true
   },
   "british-grand-prix-2027-f1-2027": {
