@@ -37,10 +37,11 @@ export function CardTicketChip({
         borderRadius: 999,
         backgroundColor: "rgba(0, 0, 0, 0.68)",
         padding: "2px 8px",
-        color: "#fff",
+        color: "rgb(255, 255, 255)",
         fontWeight: 600,
         fontSize: 12,
-        lineHeight: "16px"
+        lineHeight: "16px",
+        whiteSpace: "nowrap"
       }}
       data-card-ticket-chip=""
       data-ticket-status={status}

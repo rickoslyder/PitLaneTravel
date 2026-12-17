@@ -20,25 +20,29 @@
 }
 
 /* Phones with the first-visit bar open: series-page credits move to the
-   top-right, so put the ticket chip under the series badge at top-left and
-   keep it clear of the credit's 12rem corner pill. */
+   top-right and can fill the full-width anchor strip. Keep the badge at the
+   top and put the single-line chip on its own row at the bottom-left, clear
+   of both the credit strip and the bottom consent bar. */
 @media (max-width: 639px) {
   html:has([data-analytics-consent-bar])
     [data-series-page]
     [data-race-card]
     [data-race-card-media-top] {
+    inset: 0.5rem 0.5rem 0.25rem;
     flex-direction: column;
     align-items: flex-start;
+    justify-content: space-between;
     gap: 2px;
+    pointer-events: none;
   }
 
   html:has([data-analytics-consent-bar])
     [data-series-page]
     [data-race-card]
     [data-race-card-ticket-overlay] {
-    flex: 0 1 auto;
+    flex: 0 0 auto;
     width: auto;
-    max-width: calc(100% - 12rem);
+    max-width: 100%;
     justify-content: flex-start;
   }
 }

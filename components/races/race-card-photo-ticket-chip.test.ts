@@ -244,12 +244,13 @@ describe("photo card ticket chip", () => {
       expect(chipTag).not.toBeNull()
       const tag = chipTag![0]
       expect(tag).toContain("background-color:rgba(0, 0, 0, 0.68)")
-      expect(tag).toContain("color:#fff")
+      expect(tag).toContain("color:rgb(255, 255, 255)")
       expect(tag).toContain("border:1px solid rgba(255, 255, 255, 0.35)")
       expect(tag).toContain("border-radius:999px")
       expect(tag).toContain("padding:2px 8px")
       expect(tag).toContain("font-size:12px")
       expect(tag).toContain("line-height:16px")
+      expect(tag).toContain("white-space:nowrap")
       expect(tag).not.toContain("bg-black")
       expect(tag).not.toContain("text-white")
       expect(html).toContain('style="width:14px;height:14px;flex-shrink:0"')
@@ -265,7 +266,10 @@ describe("photo card ticket chip", () => {
       /@media \(max-width: 639px\)[\s\S]*html:has\(\[data-analytics-consent-bar\]\)\s*\[data-series-page\]\s*\[data-race-card\]\s*\[data-race-card-media-top\]\s*\{[^}]*flex-direction:\s*column;/
     )
     expect(css).toMatch(
-      /\[data-race-card-ticket-overlay\]\s*\{[^}]*max-width:\s*calc\(100% - 12rem\);/
+      /\[data-race-card-media-top\]\s*\{[^}]*justify-content:\s*space-between;/
+    )
+    expect(css).toMatch(
+      /\[data-race-card-ticket-overlay\]\s*\{[^}]*max-width:\s*100%;/
     )
     const html = renderToStaticMarkup(
       createElement(RaceCard, { race: bahrain, listingState: "empty" })
