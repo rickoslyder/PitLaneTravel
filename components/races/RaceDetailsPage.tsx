@@ -366,6 +366,7 @@ export function RaceDetailsPage({
       )}
       role="region"
       aria-label={`${race.name} details`}
+      data-lean={lean ? "" : undefined}
     >
       <Announcer ref={announcerRef} />
       <OpenOnHash />

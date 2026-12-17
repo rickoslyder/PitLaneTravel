@@ -141,4 +141,21 @@ describe("long lists on the race page", () => {
     expect(panels).toContain('name="more-tiers"')
     expect(panels).toContain("VISIBLE_GIFT_CELLS = 2")
   })
+
+  it("folds the FAQ, the fan reports and the seating photo of the IndyCar layout", () => {
+    const summary = read("components/indycar/indycar-race-summary.tsx")
+    expect(summary).toContain("Frequently asked questions (${page.faq.length})")
+    expect(summary).toContain('name="faq"')
+    expect(summary).toContain('name="fans-say"')
+    expect(summary).toContain("Show the seating photo and details")
+  })
+
+  it("tightens the sections of a lean page from 1024px", () => {
+    expect(read("components/races/RaceDetailsPage.tsx")).toContain(
+      'data-lean={lean ? "" : undefined}'
+    )
+    expect(read("styles/race-guide.css")).toMatch(
+      /@media \(min-width: 1024px\) \{\s*\.rg-page\[data-lean\] \.rg-section \{\s*padding: 4\.5rem 0;/
+    )
+  })
 })

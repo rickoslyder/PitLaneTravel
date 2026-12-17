@@ -493,38 +493,34 @@ export function IndyCarRaceTemplate({
             checkedOn={checked}
           />
         ) : null}
-        <div className="grid min-w-0 gap-4 md:grid-cols-2">
-          {seated ? (
-            <IndyCarPhotoFigure
-              photo={seated}
-              mobileSrc={INDYCAR_WHERE_TO_SIT_MOBILE_SRC[venue.slug]}
-            />
-          ) : overview ? (
-            <IndyCarPhotoFigure
-              photo={overview}
-              mobileSrc={INDYCAR_OVERVIEW_MOBILE_SRC[venue.slug]}
-            />
-          ) : (
-            <IndyCarVenueArt
-              venue={venue}
-              shape="photo"
-              className="self-start"
-            />
-          )}
-          <div className="min-w-0 space-y-4">
-            {seatingRest.length > 0 ? (
-              <MoreDisclosure
-                label="seating details"
-                summary={`Show seating details (${seatingRest.length} ${seatingRest.length === 1 ? "part" : "parts"})`}
-                name="seating-details"
-              >
-                <div className="space-y-4">
-                  <IndyCarBlocks blocks={seatingRest} caption="Where to sit" />
-                </div>
-              </MoreDisclosure>
-            ) : null}
+        <MoreDisclosure
+          label="seating photo and details"
+          summary={`Show the seating photo and details (${1 + seatingRest.length} ${seatingRest.length === 0 ? "item" : "items"})`}
+          name="seating-details"
+        >
+          <div className="grid min-w-0 gap-4 md:grid-cols-2">
+            {seated ? (
+              <IndyCarPhotoFigure
+                photo={seated}
+                mobileSrc={INDYCAR_WHERE_TO_SIT_MOBILE_SRC[venue.slug]}
+              />
+            ) : overview ? (
+              <IndyCarPhotoFigure
+                photo={overview}
+                mobileSrc={INDYCAR_OVERVIEW_MOBILE_SRC[venue.slug]}
+              />
+            ) : (
+              <IndyCarVenueArt
+                venue={venue}
+                shape="photo"
+                className="self-start"
+              />
+            )}
+            <div className="min-w-0 space-y-4">
+              <IndyCarBlocks blocks={seatingRest} caption="Where to sit" />
+            </div>
           </div>
-        </div>
+        </MoreDisclosure>
         {page.whereToSit.sourceUrl ? (
           <SourceLink href={page.whereToSit.sourceUrl} />
         ) : null}
@@ -632,15 +628,34 @@ export function IndyCarRaceTemplate({
             anchorPrefix={INDYCAR_RACE_ANCHOR}
           />
         </MoreDisclosure>
-        <IndyCarFanReports
-          fan={page.fansSay}
-          anchorPrefix={INDYCAR_RACE_ANCHOR}
-        />
+        {page.fansSay.cards.length > 0 ? (
+          <MoreDisclosure
+            label="fan reports"
+            summary={`${page.fansSay.title} (${page.fansSay.cards.length} ${page.fansSay.cards.length === 1 ? "report" : "reports"})`}
+            name="fans-say"
+          >
+            <IndyCarFanReports
+              fan={page.fansSay}
+              anchorPrefix={INDYCAR_RACE_ANCHOR}
+            />
+          </MoreDisclosure>
+        ) : (
+          <IndyCarFanReports
+            fan={page.fansSay}
+            anchorPrefix={INDYCAR_RACE_ANCHOR}
+          />
+        )}
         {fanTips}
         {page.faq.length > 0 ? (
           <div className="space-y-3" data-indycar-part="faq">
             <h3 className="rg-h3">Frequently asked questions</h3>
-            <IndyCarFaqAccordion items={page.faq} />
+            <MoreDisclosure
+              label="questions"
+              summary={`Frequently asked questions (${page.faq.length})`}
+              name="faq"
+            >
+              <IndyCarFaqAccordion items={page.faq} />
+            </MoreDisclosure>
           </div>
         ) : null}
         {extraSections?.tips}

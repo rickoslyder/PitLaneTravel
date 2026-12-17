@@ -181,6 +181,13 @@
   }
 }
 
+/* A lean page has less to say, so its sections sit closer together. */
+@media (min-width: 1024px) {
+  .rg-page[data-lean] .rg-section {
+    padding: 4.5rem 0;
+  }
+}
+
 .rg-section[data-tone="paper"] + .rg-section[data-tone="paper"] {
   padding-top: 0;
 }
