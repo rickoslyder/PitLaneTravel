@@ -5,6 +5,7 @@ import {
   buildRaceTickets,
   feeLine,
   heroTicketCta,
+  heroTicketLine,
   parsePrice,
   raceTicketsForRace,
   sellerDisclosure,
@@ -552,5 +553,55 @@ describe("raceTicketsForRace", () => {
     })
     expect(done.state).toBe("finished")
     expect(done.sellers).toEqual([])
+  })
+})
+
+describe("heroTicketLine", () => {
+  it("is null when the data holds nothing", () => {
+    const tickets = buildRaceTickets({
+      race: {
+        slug: "zandvoort-e-prix-2027-race-1-formula-e-2027",
+        name: "Zandvoort E-Prix Race 1",
+        date: "2027-06-19T13:00:00.000Z"
+      }
+    })
+    expect(heroTicketLine(tickets)).toBeNull()
+  })
+
+  it("names the seller on a waitlist and the date or its absence when not on sale", () => {
+    const waitlist = buildRaceTickets({
+      race: {
+        slug: "abu-dhabi-grand-prix-2027-f1-2027",
+        name: "Abu Dhabi Grand Prix",
+        date: "2027-12-05T13:00:00.000Z"
+      },
+      checked: {
+        status: "waitlist",
+        checkedOn: "2026-12-15",
+        sellerUrl: "https://ticketing.formula1.com/abu-dhabi/",
+        sellerName: "Official F1 ticket store"
+      }
+    })
+    expect(heroTicketLine(waitlist)).toEqual({
+      long: expect.stringMatching(/^Waitlist open at /),
+      short: "Waitlist open"
+    })
+
+    const register = buildRaceTickets({
+      race: {
+        slug: "zandvoort-e-prix-2027-race-1-formula-e-2027",
+        name: "Zandvoort E-Prix Race 1",
+        date: "2027-06-19T13:00:00.000Z"
+      },
+      checked: {
+        status: "register_interest",
+        checkedOn: "2026-12-17",
+        sellerUrl: "https://www.fiaformulae.com/en/tickets",
+        sellerName: "Official Formula E ticket page"
+      }
+    })
+    const line = heroTicketLine(register)
+    expect(line?.long).toMatch(/on sale|Not on general sale yet/)
+    expect(line?.short).toBe(line?.long)
   })
 })
