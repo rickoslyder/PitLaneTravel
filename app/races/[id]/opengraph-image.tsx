@@ -29,10 +29,18 @@ const UUID_RE =
 
 const { ink: INK, copper: COPPER, paper: PAPER } = SHARE_CARD_COLOURS
 
-function font(file: string) {
-  return fetch(
-    new URL(`../../../assets/og-fonts/${file}`, import.meta.url)
-  ).then(response => response.arrayBuffer())
+/**
+ * The card fonts ship with the route (see next.config.mjs) and are read from
+ * disk. Fetching a file URL fails in the Node runtime.
+ */
+async function font(file: string): Promise<ArrayBuffer> {
+  const bytes = await readFile(
+    path.join(process.cwd(), "assets", "og-fonts", file)
+  )
+  return bytes.buffer.slice(
+    bytes.byteOffset,
+    bytes.byteOffset + bytes.byteLength
+  ) as ArrayBuffer
 }
 
 async function loadRace(id: string) {
