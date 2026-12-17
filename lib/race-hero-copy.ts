@@ -3,6 +3,8 @@
  * Pure, so the lengths and wording rules can be unit tested.
  */
 
+import { plainInline } from "@/lib/inline-markdown"
+
 export const STANDFIRST_MAX = 110
 export const STANDFIRST_MOBILE_MAX = 90
 
@@ -27,9 +29,11 @@ export function heroStandfirst(
   if (!clean) return null
   const first = /^(.+?[.!?])(?:\s|$)/.exec(clean)?.[1] ?? clean
   const text = first.trim()
-  if (text.length < 20 || text.length > STANDFIRST_MAX) return null
-  if (STOCK_PHRASES.test(text)) return null
-  return { text, fitsMobile: text.length <= STANDFIRST_MOBILE_MAX }
+  // Lengths and wording rules are judged on what the reader sees.
+  const plain = plainInline(text)
+  if (plain.length < 20 || plain.length > STANDFIRST_MAX) return null
+  if (STOCK_PHRASES.test(plain)) return null
+  return { text, fitsMobile: plain.length <= STANDFIRST_MOBILE_MAX }
 }
 
 /**

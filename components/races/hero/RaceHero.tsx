@@ -48,6 +48,7 @@ import { useEffect, useState, useMemo, type ReactNode } from "react"
 import type { TicketListingState } from "@/components/races/tickets/ticket-availability"
 import { showTicketsNotListedNote } from "@/lib/public-ticket-status"
 import { TicketNote } from "@/components/races/tickets/ticket-note"
+import { InlineText } from "@/components/races/inline-text"
 import { HeroTicketCta } from "./HeroTicketCta"
 
 /**
@@ -408,7 +409,9 @@ export function RaceHero({
               ) : null}
               <h1 className="rg-h1 text-h1 font-bold">{title}</h1>
               {standfirst ? (
-                <p className="rg-lead hidden sm:block">{standfirst.text}</p>
+                <p className="rg-lead hidden sm:block">
+                  <InlineText text={standfirst.text} />
+                </p>
               ) : null}
               <p className="rg-meta" data-race-hero-meta="">
                 {dateLong !== dateShort ? (
@@ -460,7 +463,9 @@ export function RaceHero({
       <div className="rg-deck">
         <div className="rg-wrap">
           {standfirst?.fitsMobile ? (
-            <p className="rg-lead">{standfirst.text}</p>
+            <p className="rg-lead">
+              <InlineText text={standfirst.text} />
+            </p>
           ) : null}
           <div className="rg-deck-ctas" data-race-deck-ctas="">
             {buttons("deck")}

@@ -1,4 +1,5 @@
 import type { RaceExperience } from "@/lib/race-experience"
+import { InlineText } from "@/components/races/inline-text"
 import { RaceGuideSection } from "./race-guide-section"
 
 /**
@@ -14,7 +15,7 @@ export function RaceExperienceBand({
   return (
     <RaceGuideSection id="experience" title="What it's like" tone="ink">
       <p className="rg-sketch" data-race-sketch="">
-        {experience.sketch}
+        <InlineText text={experience.sketch} />
       </p>
       {experience.photos.length > 0 ? (
         <div className="rg-essay" data-race-essay="">

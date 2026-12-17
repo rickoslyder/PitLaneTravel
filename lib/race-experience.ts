@@ -10,6 +10,7 @@ import {
   circuitPhotoSrc,
   circuitPhotoSrcSet
 } from "@/data/circuit-photos"
+import { plainInline } from "@/lib/inline-markdown"
 import type { FanTipsBox } from "@/content/fan-tips/types"
 import { visibleFanTipSlots } from "@/content/fan-tips/types"
 
@@ -52,10 +53,11 @@ export function experienceSketch(
   let text = ""
   for (const sentence of sentences.slice(0, 2)) {
     const next = `${text} ${sentence.trim()}`.trim()
-    if (next.length > 280) break
+    if (plainInline(next).length > 280) break
     text = next
   }
-  if (text.length < 40 || STOCK.test(text)) return null
+  const plain = plainInline(text)
+  if (plain.length < 40 || STOCK.test(plain)) return null
   return text
 }
 
