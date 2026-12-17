@@ -91,7 +91,7 @@ function GlanceStrip({
   glance: RaceAtAGlance | null
 }) {
   const ticket = !facts.finished ? facts.ticket : null
-  if (!glance && !ticket?.prices) return null
+  if (!glance && !ticket) return null
   return (
     <dl
       data-race-key-facts=""
@@ -120,6 +120,17 @@ function GlanceStrip({
             </dd>
           </div>
         </>
+      ) : null}
+      {ticket ? (
+        <div className="col-span-2" data-glance-ticket-status="">
+          <dt>Tickets</dt>
+          <dd className="text-base font-normal">
+            {ticket.label} ({ticket.checkedOnLabel}).{" "}
+            <ExternalLink href={ticket.sellerUrl}>
+              {ticket.sellerName}
+            </ExternalLink>
+          </dd>
+        </div>
       ) : null}
       {ticket?.prices ? (
         <div className="col-span-2">

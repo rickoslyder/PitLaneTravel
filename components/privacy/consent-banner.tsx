@@ -8,7 +8,7 @@ import {
 } from "@/lib/analytics-consent"
 
 const actionClassName =
-  "inline-flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-md border border-foreground bg-foreground px-1.5 py-1 text-[0.75rem] font-medium text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-background sm:min-h-8 sm:w-44 sm:px-3 sm:text-sm"
+  "inline-flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-md border border-foreground bg-foreground px-1.5 py-1 text-[0.75rem] font-medium text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-background sm:w-44 sm:px-3 sm:text-sm"
 
 const settingsClassName =
   "inline-flex min-h-6 items-center rounded-md py-1 text-sm font-medium text-foreground underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
@@ -71,7 +71,7 @@ body {
     padding: 0.25rem 0.5rem;
     font-size: 0.75rem;
     line-height: 1rem;
-    min-height: 2rem;
+    min-height: 2.75rem;
   }
 }
 `
@@ -200,7 +200,7 @@ export function ConsentBannerView({
               className="grid grid-cols-[auto_1fr_1fr] items-center gap-1.5 sm:flex sm:w-auto sm:gap-2"
             >
               <details className="min-w-0 open:col-span-3">
-                <summary className="text-foreground inline-flex min-h-8 cursor-pointer items-center px-1 text-[0.75rem] font-medium sm:px-2 sm:text-sm">
+                <summary className="text-foreground inline-flex min-h-11 cursor-pointer items-center px-1 text-[0.75rem] font-medium sm:px-2 sm:text-sm">
                   Details
                 </summary>
                 <p className="text-foreground mt-1 max-w-xl text-[0.75rem] leading-4 sm:text-sm sm:leading-5">

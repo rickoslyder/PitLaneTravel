@@ -278,15 +278,18 @@ export function TicketSection({
       .find(([, product]) => product.ticketId === ticketId)?.[0].disclosure ??
     null
 
+  // Every stored row keeps its card. A row a newer check replaces shows the
+  // checked seller's link inside its card.
+  const allCards: Ticket[] = filteredTickets ?? []
   const individualTickets = (
     <div className="grid gap-6 lg:grid-cols-3">
       <Suspense fallback={<TicketCardSkeleton />}>
-        {displayedTickets.length ? null : (
+        {allCards.length ? null : (
           <p className="text-muted-foreground text-sm">
             No listings match this search.
           </p>
         )}
-        {displayedTickets.map((ticket: Ticket, index: number) => (
+        {allCards.map((ticket: Ticket, index: number) => (
           <TicketCard
             key={ticket.id}
             ticket={ticket}
@@ -296,7 +299,12 @@ export function TicketSection({
             featured={
               raceTickets.state === "buy_now" && featuredRowId === ticket.id
             }
-            disclosure={disclosureFor(ticket.id)}
+            disclosure={
+              disclosureFor(ticket.id) ??
+              (checkedApplies(ticket)
+                ? (checkedSeller?.disclosure ?? null)
+                : null)
+            }
           />
         ))}
       </Suspense>
@@ -304,7 +312,7 @@ export function TicketSection({
   )
 
   const cardsBlock =
-    displayedTickets.length === 0 && !hasPackages ? null : hasPackages ? (
+    allCards.length === 0 && !hasPackages ? null : hasPackages ? (
       <Tabs defaultValue="individual">
         <TabsList>
           <TabsTrigger value="individual">Individual Tickets</TabsTrigger>
@@ -312,7 +320,7 @@ export function TicketSection({
         </TabsList>
 
         <TabsContent value="individual">
-          {displayedTickets.length === 0 ? (
+          {allCards.length === 0 ? (
             <p className="text-muted-foreground text-sm">
               The tickets on sale are listed above.
             </p>
