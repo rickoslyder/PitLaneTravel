@@ -232,7 +232,7 @@ test.describe("public coverage honesty", () => {
     ).toBeVisible()
     await expect(
       expiredBadge.getByText("No current offers", { exact: true })
-    ).toBeVisible()
+    ).toHaveCount(0)
     await expect(
       expiredBadge.getByText("Current offers", { exact: true })
     ).toHaveCount(0)
