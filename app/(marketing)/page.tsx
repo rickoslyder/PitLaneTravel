@@ -125,7 +125,7 @@ export default function HomePage() {
         <HeroFrame>
           <Suspense
             fallback={
-              <HeroSection packagesLive={false}>
+              <HeroSection packagesLive={false} headingAs="p">
                 <HeroCountdownFallback />
               </HeroSection>
             }
