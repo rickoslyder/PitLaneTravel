@@ -53,7 +53,9 @@ describe("race page placeholder modules", () => {
     expect(schedule).not.toMatch(/13:30|Practice 1|No weather data available/)
     expect(schedule).toMatch(/showWeather/)
     expect(
-      scheduleTabHasData([{ time: "Thursday session — check organizer" }])
+      scheduleTabHasData([
+        { time: "Session times not yet published by the organizer" }
+      ])
     ).toBe(false)
   })
 })

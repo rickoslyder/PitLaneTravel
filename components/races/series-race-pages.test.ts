@@ -24,6 +24,7 @@ function race(overrides: {
   name: string
   slug: string
   seriesSlug: string
+  season?: number
   length?: number
   corners?: number
   drs?: number
@@ -36,7 +37,7 @@ function race(overrides: {
     name: overrides.name,
     slug: overrides.slug,
     date: "2027-06-13T00:00:00.000Z",
-    season: 2027,
+    season: overrides.season ?? 2027,
     round: 1,
     country: "Example",
     description: null,
@@ -182,18 +183,33 @@ describe("series race page server HTML", () => {
     expect(html).not.toContain("DRS Zones")
   })
 
-  it("still shows DRS zones on a Formula 1 page", () => {
-    const html = serverHtml(
+  it("keeps DRS zones only on pre-2026 Formula 1 pages", () => {
+    const historic = serverHtml(
       race({
-        name: "Bahrain Grand Prix 2027",
-        slug: "bahrain-grand-prix-2027-f1-2027",
+        name: "Bahrain Grand Prix 2025",
+        slug: "bahrain-grand-prix-2025-f1-2025",
         seriesSlug: "f1",
+        season: 2025,
         length: 5.412,
         corners: 15,
         drs: 3
       })
     )
-    expect(html).toContain("DRS Zones")
+    expect(historic).toContain("DRS Zones")
+    for (const season of [2026, 2027]) {
+      const html = serverHtml(
+        race({
+          name: `Bahrain Grand Prix ${season}`,
+          slug: `bahrain-grand-prix-${season}-f1-${season}`,
+          seriesSlug: "f1",
+          season,
+          length: 5.412,
+          corners: 15,
+          drs: 3
+        })
+      )
+      expect(html, String(season)).not.toMatch(/DRS Zones/i)
+    }
   })
 
   it("shows the organiser link and overrides a stale F1 store row for Australia 2027", () => {
@@ -240,6 +256,60 @@ describe("series race page server HTML", () => {
     expect(html).not.toContain(">Available<")
     expect(html).toContain("checked December 17, 2026")
     expect(html).toContain("Not an affiliate link")
+  })
+
+  it("hides the empty Ticket Packages sub-tab when a race has no packages", () => {
+    const row = race({
+      name: "Australian Grand Prix 2027",
+      slug: "australian-grand-prix-2027-f1-2027",
+      seriesSlug: "f1",
+      circuitName: "Albert Park Circuit"
+    })
+    const ticketRow = {
+      id: 2210,
+      raceId: "race-1",
+      title: "Park Pass",
+      description: "Official seller.",
+      ticketType: "general_admission",
+      seatingDetails: null,
+      availability: "available",
+      daysIncluded: null,
+      isChildTicket: false,
+      resellerUrl: "https://www.grandprix.com.au/en/tickets",
+      updatedBy: null,
+      createdAt: new Date("2026-01-01T00:00:00.000Z"),
+      updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+      features: [],
+      currentPrice: null
+    }
+    const withoutPackages = renderToStaticMarkup(
+      createElement(TicketSection, {
+        race: row,
+        tickets: { tickets: [ticketRow], packages: [] }
+      })
+    )
+    expect(withoutPackages).toContain("Park Pass")
+    expect(withoutPackages).not.toContain("Ticket Packages")
+    expect(withoutPackages).not.toContain("Individual Tickets")
+
+    const withPackages = renderToStaticMarkup(
+      createElement(TicketSection, {
+        race: row,
+        tickets: {
+          tickets: [ticketRow],
+          packages: [
+            {
+              id: 1,
+              name: "Weekend package",
+              description: "Hotel and tickets.",
+              tickets: []
+            } as never
+          ]
+        }
+      })
+    )
+    expect(withPackages).toContain("Ticket Packages")
+    expect(withPackages).toContain("Individual Tickets")
   })
 
   it("puts an on-sale status, not the not-listed note, on WEC race cards", () => {

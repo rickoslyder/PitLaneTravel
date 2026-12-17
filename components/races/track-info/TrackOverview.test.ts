@@ -31,16 +31,29 @@ describe("TrackOverview by series", () => {
       details: { length: 0, corners: 0, drs_zones: 3 }
     }) as unknown as Parameters<typeof TrackOverview>[0]["circuit"]
 
-  it("keeps DRS Zones on Formula 1 only", () => {
+  it("keeps DRS Zones on pre-2026 Formula 1 only", () => {
     const f1 = renderToStaticMarkup(
       createElement(TrackOverview, {
         circuit: {
           details: { length: 5.412, corners: 15, drs_zones: 3 }
         } as unknown as Parameters<typeof TrackOverview>[0]["circuit"],
-        seriesSlug: "f1"
+        seriesSlug: "f1",
+        season: 2025
       })
     )
     expect(f1).toContain("DRS Zones")
+    for (const season of [2026, 2027]) {
+      const html = renderToStaticMarkup(
+        createElement(TrackOverview, {
+          circuit: {
+            details: { length: 5.412, corners: 15, drs_zones: 3 }
+          } as unknown as Parameters<typeof TrackOverview>[0]["circuit"],
+          seriesSlug: "f1",
+          season
+        })
+      )
+      expect(html, String(season)).not.toMatch(/DRS/i)
+    }
     for (const seriesSlug of ["formula-e", "motogp", "wec", "indycar"]) {
       const html = renderToStaticMarkup(
         createElement(TrackOverview, {

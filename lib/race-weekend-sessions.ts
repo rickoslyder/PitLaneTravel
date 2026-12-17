@@ -61,10 +61,11 @@ export function raceWeekendSessions(
       ...day
     }))
   }
+  const unpublished = "Session times not yet published by the organizer"
   return [
     {
       date: subDays(raceDate, 3),
-      description: "Thursday session — check organizer"
+      description: unpublished
     },
     {
       date: subDays(raceDate, 2),
@@ -72,7 +73,7 @@ export function raceWeekendSessions(
     },
     {
       date: subDays(raceDate, 1),
-      description: "Qualifying/Sprint"
+      description: unpublished
     },
     {
       date: raceDate,

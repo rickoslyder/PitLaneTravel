@@ -67,6 +67,8 @@ export function TicketSection({
 
     return matchesSearch && matchesType
   })
+  const packages = data?.packages ?? []
+  const hasPackages = packages.length > 0
 
   const finished = raceHasFinished(
     {
@@ -161,6 +163,27 @@ export function TicketSection({
     )
   }
 
+  const individualTickets = (
+    <div className="grid gap-6 lg:grid-cols-3">
+      <Suspense fallback={<TicketCardSkeleton />}>
+        {filteredTickets?.length ? null : (
+          <p className="text-muted-foreground text-sm">
+            No listings match this search.
+          </p>
+        )}
+        {filteredTickets?.map((ticket: Ticket, index: number) => (
+          <TicketCard
+            key={ticket.id}
+            ticket={ticket}
+            index={index}
+            raceDate={race.date}
+            checked={checked}
+          />
+        ))}
+      </Suspense>
+    </div>
+  )
+
   return (
     <div className="space-y-8">
       <div className="prose prose-gray dark:prose-invert max-w-none">
@@ -189,52 +212,37 @@ export function TicketSection({
         onTypeChange={setSelectedType}
       />
 
-      <Tabs defaultValue="individual">
-        <TabsList>
-          <TabsTrigger value="individual">Individual Tickets</TabsTrigger>
-          <TabsTrigger value="packages">Ticket Packages</TabsTrigger>
-        </TabsList>
+      {hasPackages ? (
+        <Tabs defaultValue="individual">
+          <TabsList>
+            <TabsTrigger value="individual">Individual Tickets</TabsTrigger>
+            <TabsTrigger value="packages">Ticket Packages</TabsTrigger>
+          </TabsList>
 
-        <TabsContent value="individual">
-          <div className="grid gap-6 lg:grid-cols-3">
-            <Suspense fallback={<TicketCardSkeleton />}>
-              {filteredTickets?.length ? null : (
-                <p className="text-muted-foreground text-sm">
-                  No listings match this search.
-                </p>
-              )}
-              {filteredTickets?.map((ticket: Ticket, index: number) => (
-                <TicketCard
-                  key={ticket.id}
-                  ticket={ticket}
-                  index={index}
-                  raceDate={race.date}
-                  checked={checked}
-                />
-              ))}
-            </Suspense>
-          </div>
-        </TabsContent>
+          <TabsContent value="individual">{individualTickets}</TabsContent>
 
-        <TabsContent value="packages">
-          <div className="grid gap-6 lg:grid-cols-2">
-            <Suspense fallback={<TicketCardSkeleton />}>
-              {data?.packages?.map(
-                (
-                  package_: SelectTicketPackage & { tickets: any[] },
-                  index: number
-                ) => (
-                  <PackageCard
-                    key={package_.id}
-                    package_={package_}
-                    index={index}
-                  />
-                )
-              )}
-            </Suspense>
-          </div>
-        </TabsContent>
-      </Tabs>
+          <TabsContent value="packages">
+            <div className="grid gap-6 lg:grid-cols-2">
+              <Suspense fallback={<TicketCardSkeleton />}>
+                {packages.map(
+                  (
+                    package_: SelectTicketPackage & { tickets: any[] },
+                    index: number
+                  ) => (
+                    <PackageCard
+                      key={package_.id}
+                      package_={package_}
+                      index={index}
+                    />
+                  )
+                )}
+              </Suspense>
+            </div>
+          </TabsContent>
+        </Tabs>
+      ) : (
+        individualTickets
+      )}
     </div>
   )
 }

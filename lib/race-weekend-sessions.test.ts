@@ -6,9 +6,9 @@ describe("race weekend sessions", () => {
     const sessions = raceWeekendSessions(new Date("2026-12-06T13:00:00.000Z"))
 
     expect(sessions.map(session => session.description)).toEqual([
-      "Thursday session — check organizer",
+      "Session times not yet published by the organizer",
       "Practice Sessions",
-      "Qualifying/Sprint",
+      "Session times not yet published by the organizer",
       "Race Day"
     ])
     expect(
