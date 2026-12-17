@@ -33,6 +33,7 @@ import {
   ChevronDown,
   DollarSign,
   LayoutGrid,
+  ClipboardCheck,
   Mail
 } from "lucide-react"
 import { BrandMark } from "@/components/brand-mark"
@@ -69,6 +70,11 @@ const sections: NavSection[] = [
         title: "Coverage",
         href: "/admin/coverage",
         icon: <LayoutGrid className="mr-2 size-4" />
+      },
+      {
+        title: "Page Quality",
+        href: "/admin/page-quality",
+        icon: <ClipboardCheck className="mr-2 size-4" />
       },
       {
         title: "Championships",
