@@ -892,7 +892,12 @@ export function buildRaceInfoFill(
   const hubName = clean(circuit?.name)
   const hubLink: RaceInfoFillLink | null =
     hub && hubName
-      ? { label: `${hubName} circuit guide`, href: hub }
+      ? {
+          label: /circuit/i.test(hubName)
+            ? `${hubName} guide`
+            : `${hubName} circuit guide`,
+          href: hub
+        }
       : hub
         ? { label: "Circuit guide", href: hub }
         : null
@@ -920,7 +925,11 @@ export function buildRaceInfoFill(
     if (details.corners > 0) {
       facts.push({ term: "Layout", text: `${details.corners} corners` })
     }
-    if (race.series?.slug === "f1" && details.drs_zones > 0) {
+    if (
+      race.series?.slug === "f1" &&
+      (race.season ?? 0) < 2026 &&
+      details.drs_zones > 0
+    ) {
       facts.push({ term: "DRS zones", text: String(details.drs_zones) })
     }
   }

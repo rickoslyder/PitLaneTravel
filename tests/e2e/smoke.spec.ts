@@ -554,7 +554,7 @@ test.describe("production smoke", () => {
       page.getByText(/Session times not announced yet/)
     ).toBeVisible()
     await expect(
-      page.getByText("Thursday session — check organizer")
+      page.getByText("Session times not yet published by the organiser")
     ).toHaveCount(0)
     await expect(page.getByText(/Based on 0 reviews/)).toHaveCount(0)
     await expect(page.getByText("Karting Experience")).toHaveCount(0)

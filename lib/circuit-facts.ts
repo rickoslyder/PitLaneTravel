@@ -266,7 +266,9 @@ export function circuitFacts(input: {
 
   if (series === "f1") {
     const drs = positive(details?.drs_zones)
-    if (drs) facts.push({ label: "DRS Zones", value: countText(drs) })
+    if (drs && (input.season ?? 0) < 2026) {
+      facts.push({ label: "DRS Zones", value: countText(drs) })
+    }
   } else if (series === "motogp") {
     const record = motogpLapRecord(details, motogp?.lapRecord)
     if (record) facts.push({ label: "MotoGP lap record", value: record })

@@ -20,10 +20,7 @@ function summary(
   }
 }
 
-function render(props: {
-  summary: PublicCoverageSummary
-  compact?: boolean
-}) {
+function render(props: { summary: PublicCoverageSummary; compact?: boolean }) {
   return renderToStaticMarkup(createElement(CoverageBadge, props))
 }
 
@@ -85,17 +82,59 @@ describe("CoverageBadge truthful copy", () => {
     expect(guide).toMatch(/data-coverage-tone="emphasis"/)
   })
 
-  it("still exposes no-current-offers in compact card composition", () => {
-    const html = render({
-      compact: true,
-      summary: summary({
-        tier: 2,
-        liveOfferState: "expired",
-        freshUntil: "2026-09-01T00:00:00.000Z"
+  it("hides no-current-offers in compact card composition when positiveOnly", () => {
+    const html = renderToStaticMarkup(
+      createElement(CoverageBadge, {
+        compact: true,
+        positiveOnly: true,
+        summary: summary({
+          tier: 2,
+          liveOfferState: "expired",
+          freshUntil: "2026-09-01T00:00:00.000Z"
+        })
       })
-    })
+    )
     expect(html).toContain("Decision guide")
-    expect(html).toContain("No current offers")
+    expect(html).not.toContain("No current offers")
     expect(html).not.toContain("Current offers")
+  })
+
+  it("renders nothing on a card when there is neither a tier nor current offers", () => {
+    const html = renderToStaticMarkup(
+      createElement(CoverageBadge, {
+        compact: true,
+        positiveOnly: true,
+        summary: summary({ tier: null, liveOfferState: "expired" })
+      })
+    )
+    expect(html).toBe("")
+  })
+
+  it("hides empty pills on a detail page while keeping positive facts", () => {
+    const empty = renderToStaticMarkup(
+      createElement(CoverageBadge, {
+        summary: summary({ tier: null, liveOfferState: "missing" }),
+        positiveOnly: true
+      })
+    )
+    expect(empty).toBe("")
+
+    const decisionGuide = renderToStaticMarkup(
+      createElement(CoverageBadge, {
+        summary: summary({ tier: 2, liveOfferState: "expired" }),
+        positiveOnly: true
+      })
+    )
+    expect(decisionGuide).toContain("Decision guide")
+    expect(decisionGuide).not.toContain("No current offers")
+
+    const offers = renderToStaticMarkup(
+      createElement(CoverageBadge, {
+        summary: summary({ tier: null, liveOfferState: "current" }),
+        positiveOnly: true
+      })
+    )
+    expect(offers).toContain("Current offers")
+    expect(offers).not.toContain("No verified coverage")
   })
 })

@@ -19,7 +19,12 @@ const LOCATOR = "We don't have a photo of this circuit yet."
 const NOW = new Date("2026-12-01T12:00:00.000Z")
 const STAMP = new Date("2026-01-01T00:00:00.000Z")
 
-/** Hubs that showed only a locator map until a credited photograph was filed. */
+/**
+ * Hubs that had no photograph filed for them in the circuit registry until a
+ * credited hero was added. The first seven showed only a locator map. Of the
+ * last five, ExCeL London did too; the other four borrowed a race-card
+ * photograph through the fallback.
+ */
 const HUBS = [
   ["balaton-park-circuit", "Balaton Park Circuit", "Laszlo Szilagyi"],
   ["brands-hatch", "Brands Hatch", "Matt Buck"],
@@ -35,8 +40,26 @@ const HUBS = [
     "streets-of-washington-temporary-circuit-around-the-national-mall",
     "Streets of Washington (temporary circuit around the National Mall)",
     "Sgt. 1st Class Curt Loter"
-  ]
+  ],
+  ["adelaide-street-circuit", "Adelaide Street Circuit", "Yu Chu Chin"],
+  [
+    "autodromo-internacional-ayrton-senna",
+    "Autódromo Internacional Ayrton Senna",
+    "Boaventuravinicius"
+  ],
+  ["circuito-del-jarama", "Circuito del Jarama", "Benjamín Núñez González"],
+  ["excel-london-circuit", "ExCeL London Circuit", "Matt Buck"],
+  ["sao-paulo-street-circuit", "São Paulo Street Circuit", "Deni Williams"]
 ] as const
+
+/** The day each hub's licence was read on its file page, where recorded. */
+const LICENCE_CHECKED_ON: Readonly<Record<string, string>> = {
+  "adelaide-street-circuit": "2026-12-15",
+  "autodromo-internacional-ayrton-senna": "2026-12-15",
+  "circuito-del-jarama": "2026-12-15",
+  "excel-london-circuit": "2026-12-15",
+  "sao-paulo-street-circuit": "2026-12-15"
+}
 
 const SERIES: HubSeries = { slug: "indycar", name: "IndyCar", sortOrder: 3 }
 
@@ -87,6 +110,7 @@ describe("hero photographs for the hubs that had none", () => {
       expect(photo?.author).toBe(author)
       expect(photo?.licence).toMatch(/^(?:CC BY(?:-SA)? \d\.\d|Public domain)$/)
       expect(photo?.licenceUrl).toMatch(/^https:\/\//)
+      expect(photo?.licenceCheckedOn).toBe(LICENCE_CHECKED_ON[slug])
       expect(photo?.sourcePageUrl).toMatch(
         /^https:\/\/commons\.wikimedia\.org\/wiki\/File:.+\.(?:jpg|JPG)$/
       )

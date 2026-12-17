@@ -36,10 +36,13 @@ import {
 import { ticketGoHref } from "@/lib/ticket-go"
 import {
   TICKET_BUY_LABEL,
+  checkedTicketCardHeading,
   notOnSaleOfficialLinkLabel,
   raceDateIsBeforeToday,
-  resellerHost,
   ticketAvailabilityLabel,
+  ticketCheckedListingApplies,
+  ticketLinkCaption,
+  ticketSellerHost,
   ticketShowsBuyButton,
   ticketShowsOfficialSellerLink,
   ticketShowsWaitlist
@@ -135,8 +138,23 @@ export function TicketCard({
   const raceHasPassed = raceDate
     ? raceDateIsBeforeToday(raceDate, new Date())
     : false
-  const onSale =
-    !raceHasPassed && ticket.availability === "not_on_sale" ? checked : null
+  const checkedListing =
+    !raceHasPassed &&
+    checked &&
+    ticketCheckedListingApplies({
+      availability: ticket.availability,
+      resellerUrl: ticket.resellerUrl,
+      checkedSellerUrl: checked.sellerUrl,
+      checkedStatus: checked.status,
+      replacesStoredListing: checked.replacesStoredListing,
+      raceDate
+    })
+      ? checked
+      : null
+  const checkedStatus = checkedListing
+    ? (checkedListing.status ?? "on_sale")
+    : null
+  const checkedSoldOut = checkedStatus === "sold_out"
 
   const handleCurrencyChange = useCallback(
     async (currency: string) => {
@@ -176,16 +194,41 @@ export function TicketCard({
     })
   }
 
-  const sellerHost = resellerHost(ticket.resellerUrl)
   const affiliatePartner = affiliatePartnerFromUrl(ticket.resellerUrl)
   const buyLabel = affiliatePartner
     ? `Buy from ${affiliatePartner}`
     : TICKET_BUY_LABEL
-  const linkCaption = sellerHost
-    ? `Opens ${sellerHost}`
-    : affiliatePartner
-      ? `Opens ${affiliatePartner}`
-      : "Opens the official seller's site"
+  const linkCaption = ticketLinkCaption(ticket.resellerUrl, affiliatePartner)
+  const checkedListingAffiliate = checkedListing
+    ? affiliatePartnerFromUrl(checkedListing.sellerUrl)
+    : null
+  const checkedListingLabel = checkedListingAffiliate
+    ? `Buy from ${checkedListingAffiliate}`
+    : TICKET_BUY_LABEL
+  const checkedListingCaption = checkedListing
+    ? ticketLinkCaption(checkedListing.sellerUrl, checkedListingAffiliate)
+    : null
+  const checkedSellerDiffers =
+    checkedListing !== null &&
+    ticketSellerHost(checkedListing.sellerUrl) !==
+      ticketSellerHost(ticket.resellerUrl)
+  const checkedHeading =
+    checkedListing && checkedSellerDiffers
+      ? checkedTicketCardHeading({
+          seatingDetails: ticket.seatingDetails,
+          title: ticket.title,
+          checkedSellerUrl: checkedListing.sellerUrl,
+          checkedSellerName: checkedListing.sellerName
+        })
+      : null
+  const cardTitle = checkedHeading
+    ? checkedHeading.title
+    : ticket.seatingDetails || ticket.title
+  const cardSubtitle = checkedHeading
+    ? checkedHeading.subtitle
+    : ticket.seatingDetails
+      ? ticket.title
+      : null
 
   return (
     <motion.div
@@ -194,7 +237,7 @@ export function TicketCard({
       transition={{ delay: index * 0.1 }}
     >
       <Card
-        data-ticket-availability={onSale ? "on_sale" : ticket.availability}
+        data-ticket-availability={checkedStatus ?? ticket.availability}
         className={cn(
           "relative overflow-hidden transition-shadow hover:shadow-lg",
           ticket.isChildTicket && "border-primary/50"
@@ -211,18 +254,22 @@ export function TicketCard({
             <div className="flex items-start justify-between gap-2">
               <div className="flex-1">
                 <CardTitle className="flex items-center gap-2">
-                  {ticket.seatingDetails || ticket.title}
+                  {cardTitle}
                 </CardTitle>
-                {ticket.seatingDetails && (
+                {cardSubtitle && (
                   <p className="text-muted-foreground mt-1 text-sm">
-                    {ticket.title}
+                    {cardSubtitle}
                   </p>
                 )}
               </div>
-              {onSale ? (
+              {checkedListing && checkedStatus ? (
                 <StatusChip
-                  status="on_sale"
-                  label={onSale.label}
+                  status={checkedStatus}
+                  label={
+                    checkedSoldOut
+                      ? ticketAvailabilityLabel("sold_out")
+                      : checkedListing.label
+                  }
                   className="shrink-0"
                 />
               ) : (
@@ -248,8 +295,8 @@ export function TicketCard({
             </div>
           </div>
           <p className="text-muted-foreground text-sm">
-            {onSale
-              ? `${onSale.sellerName}. ${onSale.label} (${onSale.checkedOnLabel}).`
+            {checkedListing
+              ? `${checkedListing.sellerName}. ${checkedListing.label} (${checkedListing.checkedOnLabel}).`
               : ticket.description}
           </p>
         </CardHeader>
@@ -348,20 +395,38 @@ export function TicketCard({
             </div>
           </div>
 
-          {onSale ? (
-            <div className="mt-4 space-y-2">
-              <Button asChild className="w-full" size="lg">
-                <a
-                  href={onSale.sellerUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+          {checkedListing ? (
+            <div className="mt-4 flex items-start gap-2">
+              <div className="min-w-0 flex-1 space-y-2">
+                <Button
+                  asChild
+                  className="w-full"
+                  size="lg"
+                  variant={checkedSoldOut ? "secondary" : "default"}
                 >
-                  {TICKET_BUY_LABEL}
-                </a>
-              </Button>
-              <p className="text-muted-foreground text-center text-xs">
-                Opens {resellerHost(onSale.sellerUrl)}
-              </p>
+                  <a
+                    href={checkedListing.sellerUrl}
+                    target="_blank"
+                    rel={ticketOutboundRel(checkedListingAffiliate)}
+                    aria-describedby={
+                      checkedListingAffiliate
+                        ? `affiliate-ad-checked-${ticket.id}`
+                        : undefined
+                    }
+                  >
+                    {checkedSoldOut
+                      ? notOnSaleOfficialLinkLabel(checkedListing.sellerUrl)
+                      : checkedListingLabel}
+                  </a>
+                </Button>
+                <p className="text-muted-foreground text-center text-xs">
+                  {checkedListingCaption ??
+                    `Opens ${ticketSellerHost(checkedListing.sellerUrl) ?? "the official seller's site"}`}
+                </p>
+              </div>
+              {checkedListingAffiliate ? (
+                <AffiliateAdTag id={`affiliate-ad-checked-${ticket.id}`} />
+              ) : null}
             </div>
           ) : showBuyButton ? (
             <div className="mt-4">

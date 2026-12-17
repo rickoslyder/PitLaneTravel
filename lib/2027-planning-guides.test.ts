@@ -341,7 +341,11 @@ describe("IndyCar 2027 guides", () => {
       expect(guide).not.toBeNull()
       expect(guide!.title).toBe(title)
       expect(guide!.publishedAt).toBe("2026-12-07")
-      expect(guide!.updatedAt).toBe("2026-12-07")
+      expect(guide!.updatedAt).toBe(
+        slug === "indianapolis-500-2027-first-timer-guide"
+          ? "2026-12-07"
+          : "2026-12-16"
+      )
       expect(guide!.author).toBe("PitLane Travel")
       expect(guide!.readingMinutes).toBeGreaterThan(5)
       expect(guide!.body).toContain(
@@ -366,7 +370,11 @@ describe("IndyCar 2027 guides", () => {
       expect(metadata.robots).toEqual({ index: true, follow: true })
       const article = buildArticleJsonLd(guide!)
       expect(article.datePublished).toBe("2026-12-07")
-      expect(article.dateModified).toBe("2026-12-07")
+      expect(article.dateModified).toBe(
+        slug === "indianapolis-500-2027-first-timer-guide"
+          ? "2026-12-07"
+          : "2026-12-16"
+      )
       expect(article.mainEntityOfPage["@id"]).toBe(canonical)
       expect(
         buildGuideBreadcrumbJsonLd(guide!).itemListElement[2]

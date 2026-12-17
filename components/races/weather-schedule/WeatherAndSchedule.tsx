@@ -106,7 +106,7 @@ export function WeatherAndSchedule({
   // Get the weather data for the current unit system
   const currentWeather = useFahrenheit ? weather.us : weather.metric
 
-  const sessions = raceWeekendSessions(new Date(race.date))
+  const sessions = raceWeekendSessions(new Date(race.date), race.slug)
   const showWeather = !loading && !error && currentWeather.length > 0
 
   return (
@@ -226,7 +226,7 @@ export function WeatherAndSchedule({
           <CardContent className="space-y-3">
             {sessions.map(session => (
               <div
-                key={session.description}
+                key={session.date.toISOString()}
                 className="flex items-center gap-2"
               >
                 <div className="bg-primary/10 size-2 rounded-full" />

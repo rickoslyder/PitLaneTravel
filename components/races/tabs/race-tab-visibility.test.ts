@@ -23,7 +23,7 @@ describe("schedule tab data", () => {
       scheduleTabHasData([
         { startTime: null },
         { start_time: "-" },
-        { time: "Thursday session — check organizer" }
+        { time: "Session times not yet published by the organiser" }
       ])
     ).toBe(false)
     expect(

@@ -31,7 +31,7 @@ describe("finishedRaceNoticeLinks", () => {
       {
         kind: "circuit-hub",
         href: "/circuits/sao-paulo-street-circuit",
-        text: "Visit the São Paulo Street Circuit circuit guide"
+        text: "Visit the São Paulo Street Circuit guide"
       },
       {
         kind: "series-calendar",
@@ -128,7 +128,7 @@ describe("finishedRaceNoticeLinks", () => {
       },
       {
         kind: "circuit-hub",
-        text: "Visit the ExCeL London Circuit circuit guide"
+        text: "Visit the ExCeL London Circuit guide"
       },
       {
         kind: "series-calendar",
