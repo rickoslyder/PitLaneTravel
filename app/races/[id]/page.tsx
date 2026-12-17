@@ -54,6 +54,7 @@ import {
   type NextEditionRace
 } from "@/lib/finished-race-next-edition"
 import { raceCardImage } from "@/lib/race-series-image"
+import { raceHeroImage, resolveRaceVenuePhoto } from "@/lib/race-venue-photo"
 import {
   withCheckedDescription,
   withCheckedWeekend,
@@ -191,7 +192,8 @@ export default async function RacePage({ params }: RacePageProps) {
       : Promise.resolve(null)
   ])
   const venueHero = indyCarHeroModel(raceRow)
-  const heroImage = raceCardImage(raceRow)
+  const venuePhoto = resolveRaceVenuePhoto(raceRow)
+  const heroImage = raceHeroImage(raceCardImage(raceRow), venuePhoto)
   // A venue hero, a map illustration and a photograph with its own crops all
   // serve their own files, so the optimiser URL would be a second download.
   const heroPreload =
@@ -251,7 +253,8 @@ export default async function RacePage({ params }: RacePageProps) {
         })}
         finishedRaceFollowOn={finishedRaceFollowOn}
         venue={venueHero}
-        nightPhoto={raceNightHero(raceRow.slug)}
+        nightPhoto={raceNightHero(raceRow.slug) ?? venuePhoto?.night ?? null}
+        heroImage={heroImage}
       />
       <Suspense
         fallback={<div aria-hidden="true" style={{ minHeight: "50vh" }} />}
@@ -393,6 +396,16 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
   const pageContent = loadRacePageContent(raceWithDetails)
 
   const pageRace = withRacePageOverrides(raceWithDetails)
+  const indyHero = indyCarHeroModel(raceRow)
+  // The hero already carries a venue photograph, a night photograph or a map
+  // illustration; otherwise the page opens on the circuit's facts card.
+  const heroHasVisual = indyHero
+    ? Boolean(indyHero.photo)
+    : Boolean(
+        resolveRaceVenuePhoto(raceRow) ||
+          raceNightHero(raceRow.slug) ||
+          raceHeroMap(raceRow.slug)
+      )
 
   return (
     <RaceDetailsPage
@@ -401,6 +414,7 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
       hasTicketRows={hasTicketListings}
       race={pageRace}
       showHero={false}
+      leadWithCircuitGlance={!heroHasVisual}
       history={historyResult.isSuccess ? historyResult.data : undefined}
       coverage={coverage}
       ticketListings={publicTicketListingState({

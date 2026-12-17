@@ -7,6 +7,7 @@ import type { RaceWithDetails } from "@/types/race"
 import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import type { RaceVenueHero } from "@/components/races/hero/race-venue-hero"
 import type { NightHeroPhoto } from "@/data/circuit-photos"
+import type { RaceCardImage } from "@/lib/race-series-image"
 
 /**
  * The hero is outside the details suspense boundary so its photo is in the
@@ -17,13 +18,15 @@ export function RaceHeroIsland({
   ticketListings,
   finishedRaceFollowOn,
   venue,
-  nightPhoto
+  nightPhoto,
+  heroImage
 }: {
   race: RaceWithDetails
   ticketListings: TicketListingState
   finishedRaceFollowOn?: FinishedRaceFollowOn | null
   venue?: RaceVenueHero | null
   nightPhoto?: NightHeroPhoto | null
+  heroImage?: RaceCardImage
 }) {
   return (
     <RaceHero
@@ -33,6 +36,7 @@ export function RaceHeroIsland({
       finishedRaceFollowOn={finishedRaceFollowOn}
       venue={venue}
       nightPhoto={nightPhoto}
+      heroImage={heroImage}
     />
   )
 }
