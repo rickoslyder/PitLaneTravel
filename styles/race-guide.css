@@ -474,15 +474,18 @@
   justify-content: center;
   gap: 0.5rem;
   min-height: 48px;
-  padding: 0 1.375rem;
+  max-width: 100%;
+  padding: 0.5rem 1.375rem;
   border: 1.5px solid transparent;
   border-radius: 10px;
   font-size: 1rem;
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.25;
   text-align: center;
   text-decoration: none;
-  white-space: nowrap;
+  /* A long seller label wraps inside the button instead of widening it. */
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .rg-btn svg {
@@ -701,6 +704,7 @@
 }
 
 .rg-jump-cta .rg-btn {
+  white-space: nowrap;
   min-height: 40px;
   padding: 0 1rem;
   font-size: 0.875rem;
@@ -1026,6 +1030,7 @@
 
 .rg-tiers {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.875rem;
 }
 
@@ -1051,6 +1056,7 @@
 .rg-tier {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   gap: 0.625rem;
   padding: 1.25rem;
   background: var(--rg-paper);
@@ -1132,6 +1138,7 @@
 
 .rg-tier-foot {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.625rem;
   margin-top: auto;
 }
@@ -1239,6 +1246,7 @@
 
 .rg-howto {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
   background: var(--rg-paper);
   border: 1px solid var(--rg-card-rule);
@@ -1252,6 +1260,7 @@
 }
 
 .rg-howto > div {
+  min-width: 0;
   padding: 1.25rem;
 }
 
@@ -1263,6 +1272,7 @@
 
 .rg-howto > div + div {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
   align-content: start;
   background: var(--rg-panel);

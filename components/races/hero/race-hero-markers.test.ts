@@ -40,4 +40,47 @@ describe("race page hooks the browser specs rely on", () => {
     expect(nav).toContain("ResizeObserver(measure)")
     expect(nav).toContain("document.fonts")
   })
+
+  describe("tickets panels at phone width", () => {
+    const css = read("styles/race-guide.css")
+    const rule = (selector: string) => {
+      const escaped = selector.replace(/[.[\]>+]/g, "\\$&")
+      const match = new RegExp(`(?:^|\\n)${escaped} \\{([^}]*)\\}`).exec(css)
+      return match?.[1] ?? ""
+    }
+
+    it("gives the tier grid and the how-to card one shrinkable column", () => {
+      for (const selector of [
+        ".rg-tiers",
+        ".rg-howto",
+        ".rg-howto > div + div",
+        ".rg-tier-foot"
+      ]) {
+        expect(rule(selector), selector).toMatch(
+          /grid-template-columns: minmax\(0, 1fr\)/
+        )
+      }
+      expect(rule(".rg-tier")).toMatch(/min-width: 0/)
+      expect(rule(".rg-howto > div")).toMatch(/min-width: 0/)
+    })
+
+    it("keeps the wider layouts from 1024px", () => {
+      expect(css).toMatch(
+        /@media \(min-width: 1024px\) \{\s*\.rg-tiers \{\s*grid-template-columns: 1fr 1\.15fr 1fr/
+      )
+      expect(css).toMatch(
+        /@media \(min-width: 1024px\) \{\s*\.rg-howto \{\s*grid-template-columns: 7fr 5fr/
+      )
+    })
+
+    it("lets a long seller label wrap inside the button", () => {
+      const button = rule(".rg-btn")
+      expect(button).toMatch(/white-space: normal/)
+      expect(button).toMatch(/max-width: 100%/)
+      expect(button).toMatch(/min-height: 48px/)
+      expect(button).not.toMatch(/nowrap/)
+      // The sticky nav button stays on one line.
+      expect(rule(".rg-jump-cta .rg-btn")).toMatch(/white-space: nowrap/)
+    })
+  })
 })
