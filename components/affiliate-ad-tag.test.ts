@@ -67,7 +67,7 @@ describe("affiliate Ad call sites", () => {
     )
     expect(source).toMatch(/ticketId=\{ticket\.id\}/)
     expect(source).toMatch(/aria-describedby=\{/)
-    expect(source).toMatch(/Button asChild/)
+    expect(source).toMatch(/<Button\s+asChild/)
     expect(source).not.toMatch(/Find tickets/)
   })
 

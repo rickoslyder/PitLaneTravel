@@ -24,7 +24,7 @@ export const FIXTURE_VENUE: IndyCarVenue = {
     atAGlance: {
       rows: [
         { label: "Race day", text: "Sunday, July 18, 2027", sourceUrl: DAY },
-        { label: "Track", text: "4 km (2.5-mile) oval", wide: true },
+        { label: "Track", text: "2.5-mile (4 km) oval", wide: true },
         { label: "Laps", text: "  " }
       ],
       note: [
@@ -222,7 +222,7 @@ export const FIXTURE_VENUE: IndyCarVenue = {
       blocks: [{ paragraphs: ["Prices are on the race page."] }]
     },
     faq: [
-      { question: "How far is the airport?", answer: "About 10 km (6 miles)." }
+      { question: "How far is the airport?", answer: "About 6 miles (10 km)." }
     ],
     sources: {
       intro: "Official pages, checked May 12, 2027.",

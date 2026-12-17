@@ -79,6 +79,20 @@ Global styles for the app.
     --space-gutter: 1rem;
     --space-section: clamp(2.5rem, 2rem + 2vw, 4rem);
     --site-header-height: 4rem;
+    /* Race pages. Red is for buying tickets that can be bought now: white
+       on it is 4.97:1, on hover 7.0:1, pressed 9.6:1. Never text, links,
+       icons, borders or status chips. */
+    --cta: #e10600;
+    --cta-foreground: #ffffff;
+    --cta-hover: #b50500;
+    --cta-pressed: #8f0400;
+    /* Tone bands that set the page rhythm. They separate by tone and a rule. */
+    --surface-band: #ece5d8;
+    --surface-band-rule: #ddd3c2;
+    --surface-ink: #1c1916;
+    /* Form-field borders: about 3.5:1 on paper and white. */
+    --field-border: #8a8378;
+    --race-nav-height: 3.25rem;
     --finder-toolbar-height: 3.75rem;
     --sidebar-background: 37.5 33.3% 95.3%;
     --sidebar-foreground: 30 12% 9.8%;
@@ -123,6 +137,10 @@ Global styles for the app.
     --brand-tint: #2a2622;
     --brand-halo: #4a2f17;
     --brand-text: #d9a273;
+    --surface-band: #24201c;
+    --surface-band-rule: #3a342d;
+    --surface-ink: #0f0d0b;
+    --field-border: #9a9285;
     --success: 142 45% 55%;
     --success-foreground: 30 11.1% 7.1%;
     --warning: 38 80% 60%;
@@ -360,7 +378,8 @@ footer a,
 
   .scroll-mt-race {
     scroll-margin-top: calc(
-      var(--site-header-height) + var(--race-tab-bar-height, 3.5rem) + 0.75rem
+      var(--race-sticky-offset, calc(var(--site-header-height) + 3.25rem)) +
+        1rem
     );
   }
 }

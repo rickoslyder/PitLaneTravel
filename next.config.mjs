@@ -54,6 +54,11 @@ const nextConfig = {
     "/circuits": ["./content/circuit-hubs/**/*"],
     "/circuits/[slug]": ["./content/circuit-hubs/**/*"],
     "/races/[slug]": ["./content/circuit-hubs/**/*"],
+    // The share card draws the circuit outline from the stored drawings.
+    "/races/[id]/opengraph-image": [
+      "./public/images/track-maps/**/*",
+      "./assets/og-fonts/**/*"
+    ],
     "/flights": ["./content/travel-hubs/**/*"],
     "/hotels": ["./content/travel-hubs/**/*"],
     "/transport": ["./content/travel-hubs/**/*"],

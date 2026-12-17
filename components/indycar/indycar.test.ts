@@ -418,18 +418,15 @@ describe("IndyCar race page guide", () => {
       createElement(IndyCarRaceTemplate, { venue: FIXTURE_VENUE })
     )
     const titles = [
-      ...html.matchAll(
-        /<h2 id="indycar-race-[a-z-]+-heading"[^>]*>(.*?)<\/h2>/g
-      )
+      ...html.matchAll(/<h2 id="[a-z-]+-heading"[^>]*>(.*?)<\/h2>/g)
     ].map(m => m[1])
     expect(titles).toEqual([
       "At a glance",
       "Tickets",
-      "Where to sit",
-      "Getting there",
+      "Where to sit at Fixture Speedway",
       "Race weekend",
-      "Fan tips",
-      "FAQ",
+      "Getting there and where to stay",
+      "Before you go",
       "Sources and photo credits"
     ])
     for (const title of [
@@ -577,7 +574,7 @@ describe("the built guides on their pages", () => {
     expect(racePage).toContain("Fan reports</span>")
     expect(racePage).not.toContain("No fan reports yet.")
     expect(racePage).not.toContain("data-indycar-where-to-watch")
-    expect(circuitPage).toContain("4.657 km (2.9 miles)")
+    expect(circuitPage).toContain("2.9 miles (4.657 km)")
     expect(circuitPage).toContain(
       "This section covers IndyCar only. Formula 1 and MotoGP race here too"
     )
@@ -671,8 +668,8 @@ describe("the batch C guides on their pages", () => {
       expect(html, slug).not.toContain("/go/")
       // The cleared getting-there photograph fills its place.
       const travel = html.slice(
-        html.indexOf('id="indycar-race-getting-there"'),
-        html.indexOf('id="indycar-race-weekend"')
+        html.indexOf('id="travel"'),
+        html.indexOf('id="tips"')
       )
       expect(travel, slug).not.toMatch(/coming soon|being drawn/i)
       expect(travel, slug).toContain("data-indycar-photo=")
@@ -716,7 +713,7 @@ describe("withIndyCarFaqJsonLd", () => {
     ])
     expect(entities[1].acceptedAnswer).toEqual({
       "@type": "Answer",
-      text: "About 10 km (6 miles)."
+      text: "About 6 miles (10 km)."
     })
     expect(faq.mainEntity).toHaveLength(1)
   })

@@ -1,4 +1,6 @@
+import { Clock } from "lucide-react"
 import {
+  TICKET_TILE_LABELS,
   ticketChip,
   type TicketChipOptions,
   type TicketChipStatus
@@ -85,6 +87,9 @@ export function RaceTicketStatusChip({
   if (!officialTicketStatusEntry(options.slug)) return null
   const chip = ticketChip(options)
   if (!chip) return null
+  // "Grandstands sold out" is on sale in part: a clock, not the green check.
+  const partial =
+    chip.status === "on_sale" && chip.label !== TICKET_TILE_LABELS.on_sale
   return (
     <span
       className={cn(
@@ -94,8 +99,13 @@ export function RaceTicketStatusChip({
       )}
       data-race-ticket-chip=""
       data-ticket-status={chip.status}
+      data-ticket-partial={partial ? "" : undefined}
     >
-      <TicketStatusIcon status={chip.status} />
+      {partial ? (
+        <Clock aria-hidden="true" className="size-3.5 shrink-0" />
+      ) : (
+        <TicketStatusIcon status={chip.status} />
+      )}
       {chip.label}
     </span>
   )

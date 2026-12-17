@@ -2,6 +2,7 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { RaceKeyFacts } from "./race-key-facts"
+import { SPA_WEC_2027_SLUG } from "@/lib/race-page-overrides"
 import type { RaceWithDetails } from "@/types/race"
 
 function race(overrides: Partial<RaceWithDetails> = {}): RaceWithDetails {
@@ -97,5 +98,29 @@ describe("RaceKeyFacts", () => {
     expect(html).toContain("Dates")
     expect(html).not.toContain("Tickets")
     expect(html).not.toContain("/go/")
+  })
+})
+
+describe("RaceKeyFacts glance strip", () => {
+  it("leaves out the dates, circuit and ticket rows the hero and Tickets section already carry", () => {
+    const html = renderToStaticMarkup(
+      createElement(RaceKeyFacts, { race: race(), variant: "glance" })
+    )
+    expect(html).not.toContain(">Dates<")
+    expect(html).not.toContain(">Circuit<")
+    expect(html).not.toContain("Key facts")
+  })
+
+  it("shows the race start and track for a race with checked facts", () => {
+    const html = renderToStaticMarkup(
+      createElement(RaceKeyFacts, {
+        race: race({ slug: SPA_WEC_2027_SLUG }),
+        variant: "glance"
+      })
+    )
+    expect(html).toContain('class="rg-glance"')
+    expect(html).toContain("Race start")
+    expect(html).toContain("Track")
+    expect(html).toContain("7.004")
   })
 })

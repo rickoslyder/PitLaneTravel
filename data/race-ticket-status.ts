@@ -1265,7 +1265,7 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   "grand-prix-at-road-america-2027-indycar-2027": {
     status: "on_sale",
     checkedOn: CHECKED_ON_INDY_2027,
-    sellerUrl: "https://www.roadamerica.com/xpel-grand-prix-indycar-weekend",
+    sellerUrl: "https://roadamerica.tixonlinenow.com/indycar/",
     sellerName: "Road America"
   },
   "indy-at-world-wide-technology-raceway-2027-indycar-2027": {

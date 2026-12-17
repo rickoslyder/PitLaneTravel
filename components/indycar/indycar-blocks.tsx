@@ -6,6 +6,7 @@ import type {
   IndyCarParagraph,
   IndyCarTable
 } from "@/content/indycar-venues/types"
+import { MoreDisclosure } from "@/components/races/guide/more-disclosure"
 import { indyCarSectionId } from "./indycar-format"
 import { IndyCarFanTips } from "./indycar-fan-tips"
 import { IndyCarSection, SourceLink } from "./indycar-section"
@@ -65,6 +66,9 @@ export function IndyCarParagraphs({
   )
 }
 
+/** List items in view before "Show all N items". */
+const VISIBLE_LIST_ITEMS = 3
+
 function List({
   items,
   title
@@ -72,16 +76,30 @@ function List({
   items: readonly IndyCarListItem[]
   title?: string
 }) {
+  const shown = items.slice(0, VISIBLE_LIST_ITEMS)
+  const rest = items.slice(VISIBLE_LIST_ITEMS)
+  const bullets = (entries: readonly IndyCarListItem[], offset: number) => (
+    <ul className="list-disc space-y-2 break-words pl-5">
+      {entries.map((item, index) => (
+        <li key={offset + index}>
+          <ListItem item={item} />
+        </li>
+      ))}
+    </ul>
+  )
   return (
     <div className="max-w-[70ch] space-y-2">
       {title ? <p className="font-medium">{title}</p> : null}
-      <ul className="list-disc space-y-2 break-words pl-5">
-        {items.map((item, index) => (
-          <li key={index}>
-            <ListItem item={item} />
-          </li>
-        ))}
-      </ul>
+      {bullets(shown, 0)}
+      {rest.length > 0 ? (
+        <MoreDisclosure
+          label={title ? title.toLowerCase().replace(/[:.]$/, "") : "items"}
+          count={items.length}
+          name="list-items"
+        >
+          {bullets(rest, VISIBLE_LIST_ITEMS)}
+        </MoreDisclosure>
+      ) : null}
     </div>
   )
 }
@@ -154,6 +172,9 @@ export function IndyCarBlocks({
   /** Marks these schedule days as race days. */
   raceDays?: readonly string[] | null
 }) {
+  // The first table of a section stays in view; the others (a table for each
+  // sales window or day) are closed, each with its row count.
+  let tablesSeen = 0
   return (
     <>
       {blocks.map((block, index) => {
@@ -167,7 +188,20 @@ export function IndyCarBlocks({
           )
         }
         if ("table" in block) {
-          return <Table key={key} table={block.table} caption={caption} />
+          tablesSeen += 1
+          if (tablesSeen === 1) {
+            return <Table key={key} table={block.table} caption={caption} />
+          }
+          return (
+            <MoreDisclosure
+              key={key}
+              label="rows"
+              summary={`Show the table: ${block.table.rows.length} rows${block.table.columns ? `, ${block.table.columns.slice(0, 3).join(", ")}` : ""}`}
+              name="table"
+            >
+              <Table table={block.table} caption={caption} />
+            </MoreDisclosure>
+          )
         }
         if ("days" in block) {
           return (

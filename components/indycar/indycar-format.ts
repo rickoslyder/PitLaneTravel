@@ -70,7 +70,7 @@ export function indyCarBlankPrice(
   return reason === "checkout_only" ? "Shown at checkout only" : "No price yet"
 }
 
-/** "About 21.6 km (13 miles)": a road distance read from a map. */
+/** "About 13 miles (21.6 km)": a road distance read from a map. */
 export function indyCarRoadDistance(km: number): string {
   const text = formatDistanceKm(km, { approximate: true, style: "long" })
   return text ? `${text.charAt(0).toUpperCase()}${text.slice(1)}` : ""

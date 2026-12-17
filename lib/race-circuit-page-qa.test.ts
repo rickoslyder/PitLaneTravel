@@ -153,9 +153,11 @@ describe("Dutch TT tickets", () => {
     }
   })
 
-  it("names the filter and keeps day pills readable", () => {
-    const html = ticketsTab(dutchRace())
-    expect(html).toContain('aria-label="Ticket type"')
+  it("shows no search or filter for a short list, and keeps day pills readable", () => {
+    // Japan keeps its stored row; Dutch TT's is replaced by the checked sale.
+    const html = ticketsTab(dutchRace("grand-prix-of-japan-2027-motogp-2027"))
+    expect(html).not.toContain('aria-label="Ticket type"')
+    expect(html).not.toContain("Search tickets")
     expect(html).not.toMatch(/capitalize[^"]*opacity-50/)
     expect(html).toContain("not included")
   })

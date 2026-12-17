@@ -177,7 +177,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Track",
-        text: "1.6 km (1 mile) oval",
+        text: "1 mile (1.6 km) oval",
         sourceUrl: INDYCAR_EVENT
       },
       {
@@ -536,7 +536,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       { label: "Circuit", text: "Phoenix Raceway" },
       {
         label: "Where",
-        text: "Avondale, Arizona, USA, about 10 km (6 miles) south of I-10. Venue address: 7602 Jimmie Johnson Dr., Avondale, AZ 85323",
+        text: "Avondale, Arizona, USA, about 6 miles (10 km) south of I-10. Venue address: 7602 Jimmie Johnson Dr., Avondale, AZ 85323",
         wide: true
       },
       {
@@ -545,7 +545,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         wide: true,
         sourceUrl: ABOUT
       },
-      { label: "Length", text: "1.6 km (1 mile)", sourceUrl: INDYCAR_EVENT },
+      { label: "Length", text: "1 mile (1.6 km)", sourceUrl: INDYCAR_EVENT },
       { label: "Banking", text: "0 to 11 degrees", sourceUrl: ABOUT },
       { label: "Opened", text: "1964", sourceUrl: ABOUT },
       {
@@ -600,7 +600,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     title: "Getting there",
     sourceUrl: PARKING,
     blocks: [
-      { paragraphs: ["The track is about 10 km (6 miles) south of I-10."] },
+      { paragraphs: ["The track is about 6 miles (10 km) south of I-10."] },
       {
         list: {
           title: "Car",
@@ -612,6 +612,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             {
               lead: "Parking pass holders and accessible parking:",
               text: "take Loop 202 exit 73 (Broadway)."
+            },
+            {
+              lead: "Traffic and routes:",
+              text: "for live traffic, check az511.com. The track publishes a map of parking, tram, camping and shuttle routes for each season."
             }
           ]
         }
@@ -641,7 +645,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
               text: [
                 "the nearest airport (",
                 link("skyharbor.com", "https://www.skyharbor.com/"),
-                "). Hire a car or take a rideshare along I-10 West to Exit 131 (Avondale Blvd), then head south for about 10 km (6 miles)."
+                "). Hire a car or take a rideshare along I-10 West to Exit 131 (Avondale Blvd), then head south for about 6 miles (10 km)."
               ]
             },
             {
@@ -718,7 +722,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
   faq: [
     {
       question: "How far is the track from I-10?",
-      answer: "About 10 km (6 miles) south of I-10."
+      answer: "About 6 miles (10 km) south of I-10."
     },
     {
       question: "Is parking free?",
@@ -726,7 +730,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         "General parking is free at Entries J, K, L and M, with a tram. Paid lots are at other entries. Their prices are not listed yet."
     },
     { question: "Where do rideshares drop off?", answer: "At Entry E." },
-    { question: "How long is the oval?", answer: "1.6 km (1 mile)." },
+    { question: "How long is the oval?", answer: "1 mile (1.6 km)." },
     { question: "When did the track open?", answer: "1964." },
     {
       question: "Can I camp at the track?",
@@ -864,7 +868,7 @@ const TEMPLATE: IndyCarTemplate = {
       name: "Phoenix Sky Harbor International Airport",
       distanceKm: null,
       notes: [
-        "Hire a car or take a rideshare along I-10 West to Exit 131 (Avondale Blvd), then head south for about 10 km (6 miles)."
+        "Hire a car or take a rideshare along I-10 West to Exit 131 (Avondale Blvd), then head south for about 6 miles (10 km)."
       ]
     },
     {

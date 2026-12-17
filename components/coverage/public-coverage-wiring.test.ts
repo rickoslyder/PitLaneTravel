@@ -85,7 +85,8 @@ describe("public coverage wiring source contract", () => {
     expect(details).toMatch(/FreshnessNote/)
     const badgeAt = details.indexOf("<CoverageBadge")
     const noteAt = details.indexOf("<FreshnessNote")
-    const tabsAt = details.search(/id=["']tab-content["']/)
+    // The coverage badge and note come before the guide sections begin.
+    const tabsAt = details.search(/<RaceSectionNav|<IndyCarRaceSummary/)
     expect(badgeAt).toBeGreaterThan(-1)
     expect(noteAt).toBeGreaterThan(-1)
     expect(tabsAt).toBeGreaterThan(noteAt)

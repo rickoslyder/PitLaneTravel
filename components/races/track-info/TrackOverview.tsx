@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { withMiles } from "@/lib/format-distance"
+import { kmToMilesText, milesUnit, kmToMiles } from "@/lib/format-distance"
 import {
   circuitFacts,
   type CircuitFact,
@@ -8,12 +8,21 @@ import {
 import type { RaceWithDetails } from "@/types/race"
 import { cn } from "@/lib/utils"
 
-/** "km (3.3 miles)" beside the published figure, plus any official miles. */
-function kmUnit(fact: CircuitFact): string {
-  const unit = withMiles(`${fact.value} km`).slice(fact.value.length + 1)
-  return fact.officialMiles
-    ? `${unit}, officially ${fact.officialMiles} miles`
-    : unit
+/** The figure shown large: miles first, from the official miles when given. */
+function milesFigure(fact: CircuitFact): string {
+  return fact.officialMiles ?? kmToMilesText(Number(fact.value))
+}
+
+/** "miles (5.281 km)" beside the miles figure; the published km stay exact. */
+function MilesUnit({ fact }: { fact: CircuitFact }) {
+  const miles = fact.officialMiles
+    ? Number(fact.officialMiles)
+    : kmToMiles(Number(fact.value))
+  return (
+    <>
+      {milesUnit(miles)} (<span>{fact.value}</span> km)
+    </>
+  )
 }
 
 function FactValue({ fact }: { fact: CircuitFact }) {
@@ -24,15 +33,18 @@ function FactValue({ fact }: { fact: CircuitFact }) {
       </div>
     )
   }
+  const inKm = fact.unit === "km" && Number.isFinite(Number(fact.value))
   const figure = (
-    <div className="text-lg font-bold sm:text-xl lg:text-3xl">{fact.value}</div>
+    <div className="text-lg font-bold sm:text-xl lg:text-3xl">
+      {inKm ? milesFigure(fact) : fact.value}
+    </div>
   )
   if (!fact.unit) return figure
   return (
     <div className="flex items-baseline gap-1">
       {figure}
       <div className="text-muted-foreground text-xs sm:text-sm">
-        {fact.unit === "km" ? kmUnit(fact) : fact.unit}
+        {inKm ? <MilesUnit fact={fact} /> : fact.unit}
       </div>
     </div>
   )

@@ -9,9 +9,8 @@ describe("TrackOverview", () => {
       details: { length: 5.281, corners: 16, drs_zones: 2 }
     } as unknown as Parameters<typeof TrackOverview>[0]["circuit"]
     const html = renderToStaticMarkup(createElement(TrackOverview, { circuit }))
-    expect(html).toContain(">5.281<")
-    expect(html).toContain("km (3.3 miles)")
-    expect(html).toContain(">5.281<")
+    expect(html).toContain(">3.3<")
+    expect(html).toContain("miles (<span>5.281</span> km)")
   })
 
   it("keeps the published decimal figure when it adds rounded miles", () => {
@@ -19,8 +18,8 @@ describe("TrackOverview", () => {
       details: { length: 5.807, corners: 0, drs_zones: 0 }
     } as unknown as Parameters<typeof TrackOverview>[0]["circuit"]
     const html = renderToStaticMarkup(createElement(TrackOverview, { circuit }))
-    expect(html).toContain(">5.807<")
-    expect(html).toContain("km (3.6 miles)")
+    expect(html).toContain(">3.6<")
+    expect(html).toContain("miles (<span>5.807</span> km)")
   })
 })
 
@@ -74,8 +73,8 @@ describe("TrackOverview by series", () => {
         season: 2027
       })
     )
-    expect(berlin).toContain(">2.374<")
-    expect(berlin).toContain("km (1.5 miles)")
+    expect(berlin).toContain(">1.5<")
+    expect(berlin).toContain("miles (<span>2.374</span> km)")
     expect(berlin).toContain("Turn 2")
     expect(berlin).toContain("The 2027 layout may change")
 

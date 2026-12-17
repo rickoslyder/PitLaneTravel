@@ -177,8 +177,8 @@ export const ABU_DHABI_2026_CHAMPIONSHIP_SOURCES = [
 
 export const ABU_DHABI_2026_KEY_FACTS = [
   { label: "Circuit", value: "Yas Marina Circuit, Yas Island, Abu Dhabi" },
-  { label: "Lap", value: "5.281 km (about 3.3 miles)" },
-  { label: "Race distance", value: "58 laps, 306.188 km (190 miles)" },
+  { label: "Lap", value: "about 3.3 miles (5.281 km)" },
+  { label: "Race distance", value: "58 laps, 190 miles (306.188 km)" },
   { label: "First Grand Prix", value: "2009" },
   {
     label: "Fastest lap time published on the official race page",

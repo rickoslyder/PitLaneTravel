@@ -27,7 +27,8 @@ import { SelectTicket } from "@/db/schema"
 import { SUPPORTED_CURRENCIES } from "@/config/currencies"
 import { convertPriceAction } from "@/actions/db/currency-actions"
 import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
-import { StatusChip } from "@/components/races/ticket-status-chip"
+import { OfferStatusChip } from "./race-tickets-panels"
+import { offerStatusFromRow } from "@/lib/race-tickets-view-model"
 import type { RaceKeyFactsTicket } from "@/lib/race-key-facts"
 import {
   affiliatePartnerFromUrl,
@@ -58,7 +59,45 @@ interface TicketCardProps {
   raceDate?: string | Date | null
   /** A newer on-sale check, shown in place of a stored "not on sale" row. */
   checked?: RaceKeyFactsTicket | null
+  /** The best available offer on the page: the only red button. */
+  featured?: boolean
+  /** The line beside the buy button: the domain and the kind of seller. */
+  disclosure?: string | null
 }
+
+/**
+ * A checked listing is on sale, sold out, or on sale in part. A short wording
+ * such as "Grandstands sold out" means only part is on sale, so it takes the
+ * amber partial style, not the green check.
+ */
+function StatusChip({
+  status,
+  label,
+  className
+}: {
+  status: string
+  label?: string
+  className?: string
+}) {
+  return (
+    <OfferStatusChip
+      status={
+        status === "sold_out"
+          ? "sold_out"
+          : label && label !== "On sale"
+            ? "limited"
+            : "on_sale"
+      }
+      label={label}
+      className={className}
+    />
+  )
+}
+
+/** Red is for the one live buy button. Every other seller button is ink. */
+const BUY_FEATURED =
+  "bg-cta text-cta-foreground hover:bg-cta-hover active:bg-cta-pressed"
+const BUY_QUIET = "bg-foreground text-background hover:bg-foreground/90"
 
 function getFeatureIcon(category: string) {
   switch (category?.toLowerCase()) {
@@ -84,20 +123,31 @@ function TicketSellerLink({
   label,
   affiliatePartner,
   linkCaption,
-  variant = "default"
+  variant = "default",
+  featured = false
 }: {
   ticketId: number
   label: string
   affiliatePartner: string | null
   linkCaption: string
   variant?: "default" | "secondary"
+  featured?: boolean
 }) {
   return (
     <div className="flex items-start gap-2">
       <div className="min-w-0 flex-1 space-y-2">
-        <Button asChild className="w-full" size="lg" variant={variant}>
+        <Button
+          asChild
+          className={cn(
+            "w-full",
+            variant === "default" && (featured ? BUY_FEATURED : BUY_QUIET)
+          )}
+          size="lg"
+          variant={variant}
+        >
           <a
             href={ticketGoHref(ticketId)}
+            data-race-buy={featured ? "tickets" : undefined}
             target="_blank"
             rel={ticketOutboundRel(affiliatePartner)}
             aria-describedby={
@@ -107,7 +157,7 @@ function TicketSellerLink({
             {label}
           </a>
         </Button>
-        <p className="text-muted-foreground text-center text-xs">
+        <p className="text-muted-foreground text-xs" data-seller-disclosure="">
           {linkCaption}
         </p>
       </div>
@@ -122,7 +172,9 @@ export function TicketCard({
   ticket,
   index,
   raceDate,
-  checked = null
+  checked = null,
+  featured = false,
+  disclosure = null
 }: TicketCardProps) {
   const [selectedCurrency, setSelectedCurrency] = useState(
     ticket.currentPrice?.currency || SUPPORTED_CURRENCIES[0].code
@@ -199,7 +251,8 @@ export function TicketCard({
   const buyLabel = affiliatePartner
     ? `Buy from ${affiliatePartner}`
     : TICKET_BUY_LABEL
-  const linkCaption = ticketLinkCaption(ticket.resellerUrl, affiliatePartner)
+  const linkCaption =
+    disclosure ?? ticketLinkCaption(ticket.resellerUrl, affiliatePartner)
   const checkedListingAffiliate = checkedListing
     ? affiliatePartnerFromUrl(checkedListing.sellerUrl)
     : null
@@ -270,19 +323,11 @@ export function TicketCard({
                   className="ml-auto shrink-0 whitespace-nowrap"
                 />
               ) : (
-                <Badge
-                  variant="secondary"
-                  className={cn(
-                    "ml-auto shrink-0 whitespace-nowrap",
-                    ticket.availability === "available"
-                      ? "bg-green-500/10 text-green-500"
-                      : ticket.availability === "limited"
-                        ? "bg-yellow-500/10 text-yellow-500"
-                        : "bg-destructive/10 text-destructive dark:bg-destructive dark:text-destructive-foreground"
-                  )}
-                >
-                  {ticketAvailabilityLabel(ticket.availability)}
-                </Badge>
+                <OfferStatusChip
+                  status={offerStatusFromRow(ticket.availability)}
+                  label={ticketAvailabilityLabel(ticket.availability)}
+                  className="ml-auto shrink-0 whitespace-nowrap"
+                />
               )}
             </div>
             <div className="flex items-center gap-2">
@@ -397,12 +442,17 @@ export function TicketCard({
               <div className="min-w-0 flex-1 space-y-2">
                 <Button
                   asChild
-                  className="w-full"
+                  className={cn(
+                    "w-full",
+                    featured && !checkedSoldOut ? BUY_FEATURED : BUY_QUIET
+                  )}
                   size="lg"
-                  variant={checkedSoldOut ? "secondary" : "default"}
                 >
                   <a
                     href={checkedListing.sellerUrl}
+                    data-race-buy={
+                      featured && !checkedSoldOut ? "tickets" : undefined
+                    }
                     target="_blank"
                     rel={ticketOutboundRel(checkedListingAffiliate)}
                     aria-describedby={
@@ -416,8 +466,12 @@ export function TicketCard({
                       : checkedListingLabel}
                   </a>
                 </Button>
-                <p className="text-muted-foreground text-center text-xs">
-                  {checkedListingCaption ??
+                <p
+                  className="text-muted-foreground text-xs"
+                  data-seller-disclosure=""
+                >
+                  {disclosure ??
+                    checkedListingCaption ??
                     `Opens ${ticketSellerHost(checkedListing.sellerUrl) ?? "the official seller's site"}`}
                 </p>
               </div>
@@ -432,6 +486,7 @@ export function TicketCard({
                 label={buyLabel}
                 affiliatePartner={affiliatePartner}
                 linkCaption={linkCaption}
+                featured={featured}
               />
             </div>
           ) : showWaitlist ? (

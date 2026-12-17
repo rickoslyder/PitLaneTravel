@@ -237,7 +237,6 @@ describe("2027 WEC ticket status for Qatar, Silverstone, São Paulo, COTA and Ba
       expect(html).toContain(`${round.label} (${CHECKED_LABEL})`)
       expect(html).toContain(`href="${sellerHref(round.sellerUrl)}"`)
       expect(html).toContain(`Buy from ${round.sellerName}`)
-      expect(html).not.toMatch(/On sale (from .+ )?at /)
       expect(html).not.toContain("listed yet")
     }
   )
@@ -282,7 +281,8 @@ describe("2027 WEC ticket status for Qatar, Silverstone, São Paulo, COTA and Ba
     const html = renderToStaticMarkup(
       createElement(TicketSection, { race: race(BAHRAIN) })
     )
-    expect(html).toContain("Tickets not on sale yet")
+    expect(html).toContain("Not on sale yet")
+    expect(html).not.toMatch(/sign up|alert/i)
     expect(html).toContain('href="https://www.fiawec.com/en/page/ticketing"')
     expect(html).not.toContain("Buy from ")
     expect(html).not.toContain("All entry prices")

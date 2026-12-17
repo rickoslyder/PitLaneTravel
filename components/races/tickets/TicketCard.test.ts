@@ -117,7 +117,9 @@ describe("not_on_sale ticket card", () => {
 
     expect(links).toHaveLength(1)
     expect(links[0]).toContain('href="/go/7"')
-    expect(links[0]).toContain("bg-brand")
+    expect(links[0]).toContain("bg-foreground")
+    expect(links[0]).not.toContain("bg-cta")
+    expect(links[0]).not.toContain("data-race-buy")
     expect(links[0]).toContain("Buy from official seller")
     expect(html).not.toContain("Join official waitlist")
     expect(html).not.toContain("Official ticket page")
@@ -199,7 +201,7 @@ describe("not_on_sale ticket card", () => {
 
 function chipText(html: string): string {
   const chip = html.match(
-    /<span[^>]*class="[^"]*ticket-status-chip[^"]*"[^>]*>([\s\S]*?)<\/span>/
+    /<span[^>]*class="[^"]*(?:ticket-status-chip|rg-status)[^"]*"[^>]*>([\s\S]*?)<\/span>/
   )?.[1]
   return (chip ?? "").replace(/<[^>]+>/g, "").trim()
 }
@@ -249,6 +251,9 @@ describe("checked ticket card chip", () => {
     })
 
     expect(chipText(html)).toBe("Grandstands sold out")
+    // Partial: the amber style, never the green check of a full on-sale.
+    expect(html).toContain('data-offer-status="limited"')
+    expect(html).not.toContain('data-offer-status="on_sale"')
     expect(html).toContain(
       "Grandstand and VIP tickets sold out, general admission on sale (checked December 17, 2026)"
     )

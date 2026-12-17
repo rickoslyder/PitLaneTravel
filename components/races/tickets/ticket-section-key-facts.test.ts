@@ -125,9 +125,11 @@ describe("tickets tab agrees with Key facts", () => {
     expect(html).toContain(
       'href="https://portugalf1gp.com/en/events/formula1-portuguese-grand-prix-2027"'
     )
-    expect(html).toContain("Buy from Autódromo Internacional do Algarve")
-    expect(html).toContain("Tickets (official organiser)")
-    expect(html).toContain("Portuguese Grand Prix 2027 - official ticket page")
+    // Sold out: an ink "official ticket page" link, not a buy button.
+    expect(html).toContain("Official ticket page")
+    expect(html).not.toContain("Buy from Autódromo Internacional do Algarve")
+    expect(html).not.toContain("rg-btn-cta")
+    expect(html).toContain("Opens portugalf1gp.com. Official seller.")
     expect(html).toContain("checked December 16, 2026")
     expect(html).toContain("Autódromo Internacional do Algarve")
     expect(html).toContain(PORTUGAL_WORDING)
@@ -153,7 +155,8 @@ describe("tickets tab agrees with Key facts", () => {
 
     expect(html).toContain('href="https://tickets.lcsc.qa/"')
     expect(html).toContain("Buy from Lusail International Circuit ticket shop")
-    expect(html).toContain("Official ticket page. Not an affiliate link")
+    expect(html).toContain("Opens tickets.lcsc.qa. Official seller.")
+    expect(html).not.toContain("Partner link")
     expect(html).not.toContain("Buy from the official MotoGP™ Ticket Store")
     expect(html).not.toContain("tickets.motogp.com")
   })
@@ -178,7 +181,7 @@ describe("tickets tab agrees with Key facts", () => {
       'href="https://www.motogpczechia.com/en/ticket-prices"'
     )
     expect(html).toContain("Buy from the official Czech Grand Prix ticket page")
-    expect(html).toContain("Tickets (official organiser)")
+    expect(html).toContain("On sale at Official Czech Grand Prix ticket page")
     expect(html).toContain("checked December 14, 2026")
     expect(html).not.toContain(">Available<")
     expect(html).not.toContain("Tickets on sale now")
@@ -207,7 +210,7 @@ describe("tickets tab agrees with Key facts", () => {
     expect(html).toContain(
       "Grandstand and VIP tickets sold out, general admission on sale"
     )
-    expect(html).toContain("Tickets (official organiser)")
+    expect(html).toContain("On sale at Official French MotoGP ticket site")
     expect(html).toContain("checked December 14, 2026")
     expect(html).not.toContain(">Available<")
     expect(html).not.toContain("Tickets on sale now")
@@ -271,7 +274,11 @@ describe("tickets tab agrees with Key facts", () => {
     expect(html).toContain("Join official waitlist")
     expect(html).toContain('href="/go/7"')
     expect(html).toContain(`href="${waitlist}"`)
-    expect(html).not.toContain("Waitlist open (not on general sale yet)")
+    // The checked waitlist note is the dated status line only; it does not
+    // replace the stored row's own status.
+    expect(
+      html.match(/Waitlist open \(not on general sale yet\)/g)
+    ).toHaveLength(1)
     expect(html).not.toContain("Tickets on sale now")
   })
 })
