@@ -325,6 +325,11 @@ export function RaceSectionNav({
     measure()
     list.addEventListener("scroll", measure, { passive: true })
     window.addEventListener("resize", measure)
+    // Chips change width when the fonts arrive, so measure again then.
+    const resizeObserver =
+      typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure)
+    resizeObserver?.observe(list)
+    void document.fonts?.ready.then(measure)
     const startDrag = () => {
       dragging.current = true
     }
@@ -341,6 +346,7 @@ export function RaceSectionNav({
     return () => {
       list.removeEventListener("scroll", measure)
       window.removeEventListener("resize", measure)
+      resizeObserver?.disconnect()
       list.removeEventListener("pointerdown", startDrag)
       list.removeEventListener("touchstart", startDrag)
       window.removeEventListener("pointerup", endDrag)

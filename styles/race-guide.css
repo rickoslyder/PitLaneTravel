@@ -623,6 +623,17 @@
   scroll-snap-align: start;
 }
 
+/* End room: the last chip scrolls clear of the right edge and its fade. */
+.rg-jump li:last-child {
+  margin-inline-end: 40px;
+}
+
+@media (min-width: 1024px) {
+  .rg-jump li:last-child {
+    margin-inline-end: 0;
+  }
+}
+
 .rg-jump a {
   display: inline-flex;
   align-items: center;
@@ -653,7 +664,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 28px;
+  width: 40px;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.15s ease;

@@ -29,4 +29,15 @@ describe("race page hooks the browser specs rely on", () => {
     expect(nav).toContain("isScrolledFromTop")
     expect(nav).toContain("rg-jump shadow-md")
   })
+
+  it("leaves the last jump chip room to scroll clear, with an edge fade", () => {
+    const css = read("styles/race-guide.css")
+    expect(css).toMatch(
+      /\.rg-jump li:last-child\s*\{\s*margin-inline-end: 40px/
+    )
+    expect(css).toMatch(/\.rg-jump-scroll::after[\s\S]*?data-fade-end/)
+    const nav = read("components/races/guide/race-section-nav.tsx")
+    expect(nav).toContain("ResizeObserver(measure)")
+    expect(nav).toContain("document.fonts")
+  })
 })
