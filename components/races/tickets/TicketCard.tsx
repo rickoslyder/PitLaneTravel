@@ -40,6 +40,7 @@ import {
   notOnSaleOfficialLinkLabel,
   raceDateIsBeforeToday,
   ticketAvailabilityLabel,
+  ticketCardChipLabel,
   ticketCheckedListingApplies,
   ticketLinkCaption,
   ticketSellerHost,
@@ -265,11 +266,7 @@ export function TicketCard({
               {checkedListing && checkedStatus ? (
                 <StatusChip
                   status={checkedStatus}
-                  label={
-                    checkedSoldOut
-                      ? ticketAvailabilityLabel("sold_out")
-                      : checkedListing.label
-                  }
+                  label={ticketCardChipLabel(checkedListing)}
                   className="shrink-0"
                 />
               ) : (
