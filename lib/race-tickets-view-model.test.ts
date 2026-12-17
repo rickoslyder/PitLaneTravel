@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest"
-import type { RaceTicketStatusEntry } from "@/data/race-ticket-status"
+import {
+  RACE_TICKET_STATUS,
+  type RaceTicketStatusEntry
+} from "@/data/race-ticket-status"
 import {
   admitsRaceDay,
   buildRaceTickets,
@@ -213,6 +216,77 @@ describe("featured tier and the red button", () => {
       label: "See ticket options",
       tone: "ink"
     })
+  })
+})
+
+describe("a sold-out check", () => {
+  const PORTUGAL_RACE = {
+    slug: "portuguese-grand-prix-2027-f1-2027",
+    name: "Portuguese Grand Prix",
+    date: "2027-06-20T13:00:00.000Z",
+    weekend_start: "2027-06-18T09:00:00.000Z",
+    weekend_end: "2027-06-20T15:00:00.000Z"
+  }
+  const portugal = RACE_TICKET_STATUS[PORTUGAL_RACE.slug]
+  // A travel package the circuit still lists, from another seller.
+  const packageRow = row({
+    id: 7,
+    title: "Travel package",
+    availability: "available",
+    resellerUrl: "https://packages.example-travel.com/portugal"
+  })
+
+  it("is the checked state for the Portugal race in the repo data", () => {
+    expect(portugal?.status).toBe("sold_out")
+  })
+
+  it("keeps the hero sold out when a stored row from another seller is still open", () => {
+    const tickets = raceTicketsForRace({
+      race: PORTUGAL_RACE,
+      rows: [packageRow],
+      checked: portugal ?? null,
+      storeOffer: null,
+      finished: false
+    })
+    expect(tickets.state).toBe("sold_out")
+    expect(tickets.primary).toBeNull()
+    expect(tickets.from).toBeNull()
+    expect(heroTicketLine(tickets)).toEqual({
+      long: "Tickets sold out",
+      short: "Sold out"
+    })
+    expect(heroTicketCta(tickets.state)).toEqual({
+      label: "See ticket options",
+      tone: "ink"
+    })
+  })
+
+  it("leaves an on-sale check with an open row from another seller as it was", () => {
+    const tickets = raceTicketsForRace({
+      race: PORTUGAL_RACE,
+      rows: [packageRow],
+      checked: { ...(portugal as RaceTicketStatusEntry), status: "on_sale" },
+      storeOffer: null,
+      finished: false
+    })
+    expect(tickets.state).toBe("buy_now")
+  })
+
+  it("every race the checked data marks sold out has a sold-out hero", () => {
+    const soldOut = Object.entries(RACE_TICKET_STATUS).filter(
+      ([, entry]) => entry.status === "sold_out"
+    )
+    expect(soldOut.map(([slug]) => slug)).toEqual([PORTUGAL_RACE.slug])
+    for (const [slug, entry] of soldOut) {
+      const tickets = raceTicketsForRace({
+        race: { ...PORTUGAL_RACE, slug },
+        rows: [packageRow],
+        checked: entry,
+        storeOffer: null,
+        finished: false
+      })
+      expect(tickets.state, slug).toBe("sold_out")
+    }
   })
 })
 

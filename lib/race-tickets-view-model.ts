@@ -27,7 +27,10 @@ import {
   ticketOutboundRel
 } from "@/lib/ticket-affiliate"
 import { sellerRedirectUrl, ticketGoHref } from "@/lib/ticket-go"
-import { ticketSellerHost } from "@/components/races/tickets/ticket-presentation"
+import {
+  ticketCheckedListingApplies,
+  ticketSellerHost
+} from "@/components/races/tickets/ticket-presentation"
 import { formatIsoCalendarDay } from "@/lib/race-datetime"
 
 export type SellerKind = "official" | "authorised_reseller" | "partner"
@@ -731,8 +734,23 @@ export function buildRaceTickets(input: BuildRaceTicketsInput): RaceTickets {
 
   // 2. Stored ticket rows, one seller per final domain. A row that a newer
   //    checked status replaces (same seller, or a closed one) folds in.
+  //    A sold-out check closes the race: a stored row it replaces (the
+  //    Tickets section drops the same rows) must not reopen it in the hero.
   const byHost = new Map<string, TicketRowInput[]>()
   for (const row of rows) {
+    if (
+      checked?.status === "sold_out" &&
+      ticketCheckedListingApplies({
+        availability: row.availability,
+        resellerUrl: row.resellerUrl,
+        checkedSellerUrl: checked.sellerUrl,
+        checkedStatus: checked.status,
+        replacesStoredListing: checked.replacesStoredListing,
+        raceDate: race.date
+      })
+    ) {
+      continue
+    }
     const host = ticketSellerHost(row.resellerUrl) ?? "unknown"
     byHost.set(host, [...(byHost.get(host) ?? []), row])
   }
@@ -945,7 +963,7 @@ export function heroTicketLine(tickets: RaceTickets): HeroTicketLine | null {
     }
     case "sold_out":
       return {
-        long: `Sold out at ${seller}`,
+        long: "Tickets sold out",
         short: "Sold out"
       }
     default:
