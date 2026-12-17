@@ -223,4 +223,58 @@ describe("photo card ticket chip", () => {
       /\[data-race-card\]:has\(\.race-listing-photo\[data-race-photo-failed\]\) \.race-listing-ticket-inline\{display:none !important\}/
     )
   })
+  it("styles the card chip without relying on Tailwind utilities", () => {
+    const surfaces = [
+      renderToStaticMarkup(
+        createElement(RaceCard, { race: bahrain, listingState: "empty" })
+      ),
+      renderToStaticMarkup(
+        createElement(RaceCard, {
+          race: bahrain,
+          variant: "list",
+          listingState: "empty"
+        })
+      ),
+      renderToStaticMarkup(
+        createElement(ListingCardView, { model: listingModelFor(bahrain) })
+      )
+    ]
+    for (const html of surfaces) {
+      const chipTag = /<span[^>]*data-card-ticket-chip=""[^>]*>/.exec(html)
+      expect(chipTag).not.toBeNull()
+      const tag = chipTag![0]
+      expect(tag).toContain("background-color:rgba(0, 0, 0, 0.68)")
+      expect(tag).toContain("color:#fff")
+      expect(tag).toContain("border:1px solid rgba(255, 255, 255, 0.35)")
+      expect(tag).toContain("border-radius:999px")
+      expect(tag).toContain("padding:2px 8px")
+      expect(tag).toContain("font-size:12px")
+      expect(tag).toContain("line-height:16px")
+      expect(tag).not.toContain("bg-black")
+      expect(tag).not.toContain("text-white")
+      expect(html).toContain('style="width:14px;height:14px;flex-shrink:0"')
+    }
+  })
+
+  it("puts the series photo chip under the badge while the phone consent bar is open", () => {
+    const css = readFileSync(
+      path.join(process.cwd(), "styles/race-card-media.css"),
+      "utf8"
+    )
+    expect(css).toMatch(
+      /@media \(max-width: 639px\)[\s\S]*html:has\(\[data-analytics-consent-bar\]\)\s*\[data-series-page\]\s*\[data-race-card\]\s*\[data-race-card-media-top\]\s*\{[^}]*flex-direction:\s*column;/
+    )
+    expect(css).toMatch(
+      /\[data-race-card-ticket-overlay\]\s*\{[^}]*max-width:\s*calc\(100% - 12rem\);/
+    )
+    const html = renderToStaticMarkup(
+      createElement(RaceCard, { race: bahrain, listingState: "empty" })
+    )
+    expect(html).toContain("data-race-card-media-top")
+    const upcoming = readFileSync(
+      path.join(process.cwd(), "components/landing/upcoming-races.tsx"),
+      "utf8"
+    )
+    expect(upcoming).not.toContain("data-race-card-ticket-overlay")
+  })
 })

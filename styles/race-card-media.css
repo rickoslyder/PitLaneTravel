@@ -18,3 +18,27 @@
 .race-card-media:has(> [data-race-image-fallback]) [data-race-card-ticket-overlay] {
   display: none !important;
 }
+
+/* Phones with the first-visit bar open: series-page credits move to the
+   top-right, so put the ticket chip under the series badge at top-left and
+   keep it clear of the credit's 12rem corner pill. */
+@media (max-width: 639px) {
+  html:has([data-analytics-consent-bar])
+    [data-series-page]
+    [data-race-card]
+    [data-race-card-media-top] {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  html:has([data-analytics-consent-bar])
+    [data-series-page]
+    [data-race-card]
+    [data-race-card-ticket-overlay] {
+    flex: 0 1 auto;
+    width: auto;
+    max-width: calc(100% - 12rem);
+    justify-content: flex-start;
+  }
+}

@@ -11,7 +11,10 @@ import "@/styles/ticket-status-chip.css"
 const CHIP =
   "inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-0.5 text-sm font-semibold leading-5"
 
-/** The card chip: the same words and status as the designed tile chip. */
+/**
+ * The card chip: the same words and status as the designed tile chip.
+ * Every visual rule is inline so it does not depend on a deferred stylesheet.
+ */
 export function CardTicketChip({
   status,
   label,
@@ -23,16 +26,27 @@ export function CardTicketChip({
 }) {
   return (
     <span
-      className={cn(
-        "dark:text-foreground inline-flex max-w-full items-center gap-1 rounded-full border border-white/35 bg-black/55 px-2 py-0.5 font-semibold text-white shadow-sm dark:border-white/20 dark:bg-black/65",
-        className
-      )}
-      style={{ fontSize: 12, lineHeight: "16px" }}
+      className={className}
+      style={{
+        display: "inline-flex",
+        maxWidth: "100%",
+        alignItems: "center",
+        gap: 4,
+        boxSizing: "border-box",
+        border: "1px solid rgba(255, 255, 255, 0.35)",
+        borderRadius: 999,
+        backgroundColor: "rgba(0, 0, 0, 0.68)",
+        padding: "2px 8px",
+        color: "#fff",
+        fontWeight: 600,
+        fontSize: 12,
+        lineHeight: "16px"
+      }}
       data-card-ticket-chip=""
       data-ticket-status={status}
     >
       <TicketStatusIcon status={status} />
-      <span>{label}</span>
+      <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{label}</span>
     </span>
   )
 }

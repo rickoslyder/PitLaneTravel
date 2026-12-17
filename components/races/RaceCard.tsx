@@ -192,7 +192,10 @@ export function RaceCard({
             hasPhoto && "overflow-hidden"
           )}
         >
-          <div className="absolute inset-x-2 top-2 z-10 flex items-start justify-between gap-1.5">
+          <div
+            data-race-card-media-top=""
+            className="absolute inset-x-2 top-2 z-10 flex items-start justify-between gap-1.5"
+          >
             <div className="flex shrink-0 flex-wrap gap-1.5">
               {race.series ? (
                 <SeriesBadge
