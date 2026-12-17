@@ -18,7 +18,11 @@ import { PackageCard } from "./PackageCard"
 import { TicketCardSkeleton } from "./TicketCardSkeleton"
 import { officialTicketOffer } from "@/config/official-ticket-sellers"
 import { raceHasFinished } from "@/lib/finished-race"
-import { checkedListingStatus, raceKeyFacts } from "@/lib/race-key-facts"
+import {
+  checkedListingStatus,
+  raceKeyFacts,
+  ticketKeyFact
+} from "@/lib/race-key-facts"
 import { raceTicketState } from "@/lib/race-ticket-sale"
 import "@/styles/prose.css"
 import { hasTicketListings } from "./ticket-availability"
@@ -86,6 +90,7 @@ export function TicketSection({
       })
 
   const Heading = embedded ? "h3" : "h2"
+  const keyFactTicket = finished ? null : ticketKeyFact(race.slug)
   const checked = finished ? null : checkedListingStatus(race.slug)
   const checkedApplies = (ticket: Ticket) =>
     Boolean(
@@ -94,6 +99,8 @@ export function TicketSection({
           availability: ticket.availability,
           resellerUrl: ticket.resellerUrl,
           checkedSellerUrl: checked.sellerUrl,
+          checkedStatus: checked.status,
+          replacesStoredListing: checked.replacesStoredListing,
           raceDate: race.date
         })
     )
@@ -125,17 +132,16 @@ export function TicketSection({
     }
   }
 
-  const officialHref = checked?.sellerUrl ?? officialOffer?.href ?? null
-  const officialLink =
-    officialOffer && officialHref
-      ? {
+  const officialHref = keyFactTicket?.sellerUrl ?? officialOffer?.href ?? null
+  const officialLink = officialHref
+    ? {
+        href: officialHref,
+        ...ticketSellerLinkCopy({
           href: officialHref,
-          ...ticketSellerLinkCopy({
-            href: officialHref,
-            sellerName: checked?.sellerName
-          })
-        }
-      : null
+          sellerName: keyFactTicket?.sellerName
+        })
+      }
+    : null
 
   if (!hasTicketListings(data)) {
     const ticketState = raceTicketState({

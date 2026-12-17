@@ -20,6 +20,10 @@ export interface RaceKeyFactsTicket {
   sellerName: string
   prices?: RaceTicketPrices
   onSaleSourceUrl?: string
+  /** Status of the checked entry when it can override stored rows. */
+  status?: RaceTicketStatus
+  /** True when the checked entry replaces stored ticket rows. */
+  replacesStoredListing?: boolean
 }
 
 export interface RaceKeyFacts {
@@ -41,15 +45,27 @@ const TICKET_LABELS: Record<RaceTicketStatus, string> = {
 }
 
 /**
- * The checked on-sale fact that outranks stored ticket rows, or null when the
- * rows stand.
+ * The checked status that outranks stored ticket rows, or null when the rows
+ * stand. A waitlist entry never replaces stored rows; a flagged entry or an
+ * on-sale/sold-out check can.
  */
 export function checkedListingStatus(
   slug: string | null | undefined
 ): RaceKeyFactsTicket | null {
   const entry = officialTicketStatusEntry(slug)
-  if (!entry?.replacesStoredListing || entry.status !== "on_sale") return null
-  return ticketKeyFact(slug)
+  if (!entry || entry.status === "waitlist") return null
+  const eligible =
+    entry.replacesStoredListing ||
+    entry.status === "on_sale" ||
+    entry.status === "sold_out"
+  if (!eligible) return null
+  const fact = ticketKeyFact(slug)
+  if (!fact) return null
+  return {
+    ...fact,
+    status: entry.status,
+    replacesStoredListing: Boolean(entry.replacesStoredListing)
+  }
 }
 
 /** `2026-11-28` becomes "checked November 28, 2026". */
