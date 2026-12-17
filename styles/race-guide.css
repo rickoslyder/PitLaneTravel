@@ -2083,3 +2083,65 @@
   font-size: 0.875rem;
   color: var(--rg-muted);
 }
+
+/* Hero details: the display H1 size, the days box and the not-listed note. */
+.rg-hero .rg-h1 {
+  font-size: clamp(2.375rem, 1.5rem + 3.2vw, 4rem);
+  font-weight: 700;
+  line-height: 1.02;
+}
+
+.rg-days {
+  display: inline-block;
+  min-width: 15ch;
+  font-variant-numeric: tabular-nums;
+  vertical-align: bottom;
+}
+
+@media (min-width: 640px) {
+  .rg-days {
+    min-width: 21ch;
+  }
+}
+
+.rg-hero-note {
+  margin-top: 0.75rem;
+  max-width: 34rem;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 0.9);
+}
+
+.rg-deck .rg-hero-note {
+  color: var(--rg-ink);
+}
+
+.rg-hero-block {
+  width: 100%;
+}
+
+.rg-deck .rg-wrap > .rg-credit {
+  margin-top: 0.5rem;
+}
+
+.rg-deck-ctas:empty {
+  display: none;
+}
+
+.rg-deck-ctas > :only-child {
+  grid-column: 1 / -1;
+}
+
+.rg-hero-ctas > a {
+  width: auto;
+}
+.rg-hero-chip { margin-top: 0.5rem; }
+
+.rg-credit-on-ink {
+  font-size: 11px;
+  color: var(--rg-on-ink-muted);
+}
+
+.rg-section[data-tone="ink"] .rg-three a {
+  color: #fff;
+}

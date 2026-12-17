@@ -15,18 +15,23 @@ import {
 } from "@/lib/race-tickets-view-model"
 
 const baseClassName =
-  "group relative px-4 py-2 text-sm font-medium transition-colors duration-200 sm:p-6 sm:text-base"
+  "group relative h-12 rounded-[10px] px-3 text-sm font-semibold transition-colors duration-200 sm:px-6 sm:text-base"
 
 /** Red is for buying tickets that are on sale, and only for that. */
 const buyClassName =
   "bg-cta text-cta-foreground hover:bg-cta-hover active:bg-cta-pressed"
 
-/** Ink at 375; white over the photo from 1024. */
-const inkClassName =
-  "bg-band-ink text-white hover:bg-band-ink/90 lg:bg-white lg:text-band-ink lg:hover:bg-white/90"
+/** Ink on the paper deck; white over the photo. */
+const inkClassName = {
+  deck: "bg-band-ink text-white hover:bg-band-ink/90",
+  photo: "bg-white text-band-ink hover:bg-white/90"
+} as const
 
-const quietClassName =
-  "border-white/40 bg-white/10 px-4 py-2 text-sm font-medium text-white shadow-none backdrop-blur-md hover:bg-white/20 hover:text-white sm:p-6 sm:text-base"
+const quietClassName = {
+  deck: "border-band-ink bg-transparent text-band-ink hover:bg-band-ink/5 hover:text-band-ink",
+  photo:
+    "border-white/75 bg-white/10 text-white shadow-none backdrop-blur-md hover:bg-white/20 hover:text-white"
+} as const
 
 function ticketAccessibleName(label: string, raceName: string): string {
   return label === RACE_TICKETS_CTA
@@ -38,13 +43,16 @@ export function HeroTicketCta({
   listingState,
   raceName,
   onTabChange,
-  ticketState = null
+  ticketState = null,
+  placement = "photo"
 }: {
   listingState: TicketListingState
   raceName: string
   onTabChange?: (tab: string) => void
   /** The race's ticket state, worked out on the server. */
   ticketState?: RaceTicketsState | null
+  /** Over the photo (from 640px) or on the deck under it (below that). */
+  placement?: "photo" | "deck"
 }) {
   if (listingState === "unknown") return null
 
@@ -57,13 +65,17 @@ export function HeroTicketCta({
 
   if (!cta) {
     return (
-      <Button asChild size="lg" className={cn(baseClassName, inkClassName)}>
+      <Button
+        asChild
+        size="lg"
+        className={cn(baseClassName, inkClassName[placement])}
+      >
         <a
           href="#travel"
           aria-label={planYourTripAccessibleName(raceName)}
           onClick={onTabChange ? () => onTabChange("travel") : undefined}
         >
-          <Calendar className="mr-2 size-4 sm:size-5" />
+          <Calendar className="mr-2 size-[18px]" />
           {PLAN_YOUR_TRIP_LABEL}
         </a>
       </Button>
@@ -77,7 +89,7 @@ export function HeroTicketCta({
         size="lg"
         className={cn(
           baseClassName,
-          cta.tone === "buy" ? buyClassName : inkClassName
+          cta.tone === "buy" ? buyClassName : inkClassName[placement]
         )}
       >
         <a
@@ -86,17 +98,22 @@ export function HeroTicketCta({
           data-race-buy={cta.tone === "buy" ? "hero" : undefined}
           onClick={onTabChange ? () => onTabChange("tickets") : undefined}
         >
-          <Ticket className="mr-2 size-4 sm:size-5" />
+          <Ticket className="mr-2 size-[18px]" />
           {cta.label}
         </a>
       </Button>
-      <Button asChild size="lg" variant="outline" className={quietClassName}>
+      <Button
+        asChild
+        size="lg"
+        variant="outline"
+        className={cn(baseClassName, quietClassName[placement])}
+      >
         <a
           href="#travel"
           aria-label={planYourTripAccessibleName(raceName)}
           onClick={onTabChange ? () => onTabChange("travel") : undefined}
         >
-          <Calendar className="mr-2 size-4 sm:size-5" />
+          <Calendar className="mr-2 size-[18px]" />
           {PLAN_YOUR_TRIP_LABEL}
         </a>
       </Button>

@@ -892,6 +892,55 @@ export function heroTicketCta(
   }
 }
 
+/** The ticket line over the hero: its words at both sizes. */
+export interface HeroTicketLine {
+  /** Desktop wording, before the days count. */
+  long: string
+  /** 375 wording, before the days count. */
+  short: string
+}
+
+/**
+ * "Tickets on sale · race-day entry from US$55" and its short form, for the
+ * states that have something to say. Null for finished, cancelled, postponed
+ * and unknown: the hero says those in its own words. The days count is added
+ * in the browser.
+ */
+export function heroTicketLine(tickets: RaceTickets): HeroTicketLine | null {
+  const seller =
+    tickets.primary?.displayName ??
+    tickets.sellers[0]?.displayName ??
+    "the official seller"
+  const fromText = tickets.from?.text.replace(/^from\s+/i, "") ?? null
+  switch (tickets.state) {
+    case "buy_now":
+      return {
+        long: fromText
+          ? `Tickets on sale · race-day entry from ${fromText}`
+          : "Tickets on sale",
+        short: fromText ? `On sale · entry from ${fromText}` : "On sale"
+      }
+    case "waitlist":
+      return {
+        long: `Waitlist open at ${seller}`,
+        short: "Waitlist open"
+      }
+    case "not_on_sale": {
+      const when = tickets.onSaleDate
+        ? `Tickets go on sale ${formatIsoCalendarDay(tickets.onSaleDate)}`
+        : "Not on general sale yet"
+      return { long: when, short: when }
+    }
+    case "sold_out":
+      return {
+        long: `Sold out at ${seller}`,
+        short: "Sold out"
+      }
+    default:
+      return null
+  }
+}
+
 /**
  * The tickets of a race from what the page already loaded: the ticket rows
  * and the checked official status. One call, so the hero, the nav and the

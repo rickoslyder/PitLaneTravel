@@ -1,6 +1,7 @@
 import { RaceWithDetails } from "@/types/race"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { normalizeTransportList } from "@/lib/transport-info"
+import type { StayWindow } from "@/lib/stay-window"
 import { FlightSearch } from "../travel/FlightSearch"
 import {
   airportsForCircuit,
@@ -11,29 +12,40 @@ import {
 
 interface TravelTabProps {
   race: RaceWithDetails
+  /** The days to plan for; the flight search starts with them. */
+  stay?: StayWindow | null
+  /** Off for a finished race: there is nothing left to book for it. */
+  showFlights?: boolean
 }
 
-export function TravelTab({ race }: TravelTabProps) {
+export function TravelTab({
+  race,
+  stay = null,
+  showFlights = true
+}: TravelTabProps) {
   const airports = airportsForCircuit(race.circuit)
   const circuitName = race.circuit?.name
 
   return (
     <div className="space-y-8">
-      <FlightSearch
-        race={race}
-        nearestAirports={airports}
-        onSearch={async searchParams => {
-          const response = await fetch("/api/flights/search", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(searchParams)
-          })
-          const data = await response.json()
-          if (!response.ok)
-            throw new Error(data.error || "Failed to search flights")
-          return data.offers
-        }}
-      />
+      {showFlights ? (
+        <FlightSearch
+          race={race}
+          stay={stay}
+          nearestAirports={airports}
+          onSearch={async searchParams => {
+            const response = await fetch("/api/flights/search", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(searchParams)
+            })
+            const data = await response.json()
+            if (!response.ok)
+              throw new Error(data.error || "Failed to search flights")
+            return data.offers
+          }}
+        />
+      ) : null}
       <div className="grid gap-6 md:grid-cols-2">
         {(() => {
           const transport = normalizeTransportList(

@@ -701,6 +701,8 @@ export type RaceInfoParts = {
   circuitGuide: ReactNode
   guideLinks: ReactNode
   fansSay: ReactNode
+  /** The best base from the stay cards, for the travel plan strip. */
+  planBase: string | null
 }
 
 export function raceInfoParts({
@@ -767,7 +769,13 @@ export function raceInfoParts({
     : []
   const officialAccessNote = officialAccessNoteForRaceSlug(race.slug)
 
+  const stayCard = whereToStay?.cards.find(
+    card => card.kind === "stay" || card.kind === "city"
+  )
+  const planBase = stayCard?.title ?? stayCard?.value ?? null
+
   return {
+    planBase,
     about:
       description || race.date || race.circuit?.name ? (
         <section aria-labelledby="about" className="scroll-mt-race">

@@ -21,6 +21,7 @@ import {
   Search
 } from "lucide-react"
 import { useState } from "react"
+import type { StayWindow } from "@/lib/stay-window"
 import dynamic from "next/dynamic"
 import { SelectCircuitLocation } from "@/db/schema"
 import {
@@ -59,6 +60,8 @@ const Map = dynamic(() => import("./Map"), { ssr: false })
 interface FlightSearchProps {
   race: RaceWithCircuitAndSeries
   nearestAirports: SelectCircuitLocation[]
+  /** The days to plan for: the dates the search starts with. */
+  stay?: StayWindow | null
   onSearch: (searchParams: {
     origin: string
     destination: string
@@ -72,12 +75,17 @@ interface FlightSearchProps {
 export function FlightSearch({
   race,
   nearestAirports,
+  stay = null,
   onSearch,
   isSearching = false
 }: FlightSearchProps) {
   const { user, isLoaded } = useUser()
-  const [departureDate, setDepartureDate] = useState<Date>()
-  const [returnDate, setReturnDate] = useState<Date>()
+  const [departureDate, setDepartureDate] = useState<Date | undefined>(
+    stay ? new Date(`${stay.arrive}T12:00:00`) : undefined
+  )
+  const [returnDate, setReturnDate] = useState<Date | undefined>(
+    stay ? new Date(`${stay.leave}T12:00:00`) : undefined
+  )
   const [origin, setOrigin] = useState("")
   const [selectedDestination, setSelectedDestination] = useState("")
   const [passengers, setPassengers] = useState(1)

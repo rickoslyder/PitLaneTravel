@@ -42,11 +42,22 @@ import { officialTicketOffer } from "@/config/official-ticket-sellers"
 import { raceInfoParts } from "@/components/races/tabs/RaceInfoTab"
 import { RaceSectionNav } from "@/components/races/guide/race-section-nav"
 import { RaceGuideSection } from "@/components/races/guide/race-guide-section"
+import { RaceTravelPlan } from "@/components/races/guide/race-travel-plan"
+import { stayWindow } from "@/lib/stay-window"
+import {
+  airportsForCircuit,
+  displayAirportTransferTime
+} from "@/lib/airport-transfer"
+import { RaceExperienceBand } from "@/components/races/guide/race-experience"
+import type { RaceExperience } from "@/lib/race-experience"
+import {
+  RaceWeekendTimeline,
+  type OtherRaceOfWeekend
+} from "@/components/races/guide/race-weekend-timeline"
 import {
   guideNavItems,
   type RaceGuideSectionId
 } from "@/components/races/guide/race-guide-sections"
-import { RaceSessionTable } from "@/components/races/tabs/RaceSessionTable"
 import type { CircuitTravelContent } from "@/lib/circuit-travel-content"
 import type { RaceFacts } from "@/lib/race-facts"
 import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
@@ -144,6 +155,10 @@ interface RaceDetailsPageProps {
   indyCarKeyFactsDates?: string | null
   /** The catalogue holds ticket or package rows for this race. */
   hasTicketRows?: boolean
+  /** "What it's like", when the race has the content for it. */
+  experience?: RaceExperience | null
+  /** The other race of the same weekend at this circuit, when there is one. */
+  otherRace?: OtherRaceOfWeekend | null
 }
 
 function CancelledNotice({
@@ -181,7 +196,9 @@ export function RaceDetailsPage({
   finishedRaceFollowOn,
   indyCarGuide = false,
   indyCarKeyFactsDates = null,
-  hasTicketRows = false
+  hasTicketRows = false,
+  experience = null,
+  otherRace = null
 }: RaceDetailsPageProps) {
   const { announce, announcerRef, Announcer } = useAnnouncer()
   const consent = useAnalyticsConsent()
@@ -291,7 +308,9 @@ export function RaceDetailsPage({
   )
   const tipsContent = hasReviews || hasFanTips || Boolean(parts.fansSay)
 
-  const rendered: RaceGuideSectionId[] = ["glance", "tickets"]
+  const rendered: RaceGuideSectionId[] = ["glance"]
+  if (experience) rendered.push("experience")
+  rendered.push("tickets")
   if (seatsContent) rendered.push("seats")
   rendered.push("weekend", "travel")
   if (tipsContent) rendered.push("tips")
@@ -308,6 +327,24 @@ export function RaceDetailsPage({
     }),
     finished
   })
+  const stay = stayWindow({
+    date: race.date,
+    weekendStart: race.weekend_start,
+    weekendEnd: race.weekend_end,
+    monthLong: raceTickets.flags.monthLong
+  })
+  const firstAirport = airportsForCircuit(race.circuit)[0]
+  const planAirport = firstAirport
+    ? {
+        name: firstAirport.airportCode
+          ? `${firstAirport.name} (${firstAirport.airportCode})`
+          : firstAirport.name,
+        detail: displayAirportTransferTime(race.circuit?.name, {
+          transferTime: firstAirport.transferTime,
+          airportCode: firstAirport.airportCode
+        })
+      }
+    : null
   const navCta =
     raceTickets.state === "buy_now" && !cancelled
       ? { href: "#tickets", label: "Find tickets" }
@@ -408,7 +445,16 @@ export function RaceDetailsPage({
               </>
             ),
             seats: parts.history,
-            travel: cancelled ? null : <TravelTab race={race} />,
+            travel: cancelled ? null : (
+              <>
+                <RaceTravelPlan
+                  window={stay}
+                  base={parts.planBase}
+                  airport={planAirport}
+                />
+                <TravelTab race={race} stay={stay} showFlights={!finished} />
+              </>
+            ),
             tips: (
               <>
                 {hasReviews ? <ReviewSection raceId={race.id} /> : null}
@@ -457,6 +503,8 @@ export function RaceDetailsPage({
             </ErrorBoundary>
           </RaceGuideSection>
 
+          {experience ? <RaceExperienceBand experience={experience} /> : null}
+
           <RaceGuideSection id="tickets" title="Tickets" tone="stone">
             <ErrorBoundary>
               {ticketsClosedNotice ?? (
@@ -495,7 +543,13 @@ export function RaceDetailsPage({
           <RaceGuideSection id="weekend" title="Race weekend">
             <ErrorBoundary>
               <div className="space-y-8">
-                <RaceSessionTable sessions={raceFacts?.sessions ?? []} />
+                <RaceWeekendTimeline
+                  sessions={raceFacts?.sessions ?? []}
+                  otherRace={otherRace}
+                  singleDay={raceTickets.flags.singleDay}
+                  doubleHeader={raceTickets.flags.doubleHeader}
+                  circuitName={circuitName}
+                />
                 {parts.weekend}
                 {parts.howItWent}
                 <WeatherAndSchedule race={race} showGenericSchedule={false} />
@@ -522,7 +576,12 @@ export function RaceDetailsPage({
                 />
               ) : (
                 <div className="space-y-8">
-                  <TravelTab race={race} />
+                  <RaceTravelPlan
+                    window={stay}
+                    base={parts.planBase}
+                    airport={planAirport}
+                  />
+                  <TravelTab race={race} stay={stay} showFlights={!finished} />
                   {parts.gettingThere}
                   {parts.whereToStay}
                   {parts.gettingAround}

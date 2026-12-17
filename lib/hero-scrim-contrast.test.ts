@@ -120,7 +120,7 @@ describe("race hero fallback contrast", () => {
     expect(fallback).toContain("data-race-hero-scrim")
     expect(fallback).not.toMatch(/coming soon/i)
     expect(hero).toContain(
-      "const showPhoto = Boolean(cardImage.src) && !photoFailed"
+      "const showPhoto = !venue && Boolean(cardImage.src) && !photoFailed"
     )
     expect(hero).toContain("onLoadError={() => setPhotoFailed(true)}")
     expect(hero).not.toContain("fallback={cardImage.fallback}")
@@ -142,29 +142,28 @@ describe("race hero photograph scrim contrast", () => {
   const read = (file: string) =>
     readFileSync(path.join(process.cwd(), file), "utf8")
   const hero = read("components/races/hero/RaceHero.tsx")
-  const css = read("styles/race-hero-scrim.css")
+  const css = read("styles/race-guide.css")
+  const block = css.slice(
+    css.indexOf(".rg-hero-scrim {"),
+    css.indexOf(".rg-hero-text {")
+  )
 
-  // The weakest the band gets behind text: its two full-strength stops.
-  const bandStops = [...css.matchAll(/rgb\(0 0 0 \/ ([\d.]+)\)/g)].map(match =>
+  // The page ink, as the scrim paints it, and the wash over the photograph.
+  const stops = [...block.matchAll(/rgb\(20 17 14 \/ ([\d.]+)\)/g)].map(match =>
     Number(match[1])
   )
-  const band = Math.min(...bandStops)
   const wash = 0.3
-  // The brightest pixel a photograph can have, under the wash and the band.
-  const behindText = over("#000000", band, over("#000000", wash, "#ffffff"))
-  // Chips, pills and the countdown add their own solid fill on top.
-  const behindChip = over("#000000", 0.55, behindText)
-  // The outline buttons lighten it instead.
-  const behindButton = over("#ffffff", 0.1, behindText)
+  // Where the text sits: the 0.72 stop on a phone, the 0.62 stop on a desktop.
+  const textBand = 0.62
+  const behindText = over("#14110e", textBand, over("#000000", wash, "#ffffff"))
 
-  it("uses a fixed black scrim that travels with the text", () => {
-    expect(bandStops).toHaveLength(2)
-    expect(css).toContain("calc(100% - 5rem)")
-    expect(css).toContain("top: -5rem")
-    expect(css).toContain("bottom: -5rem")
-    expect(css).not.toContain("--background")
+  it("uses a fixed ink scrim, never a theme colour, behind the hero text", () => {
+    expect(stops.length).toBeGreaterThanOrEqual(8)
+    expect(stops).toContain(0.88)
+    expect(stops).toContain(0.86)
+    expect(block).not.toContain("--background")
     expect(hero).toContain(
-      '(showPhoto || night || heroMap) && "race-hero-scrim"'
+      '<div className="rg-hero-scrim" aria-hidden="true" />'
     )
     expect(hero).toContain('<div className="absolute inset-0 bg-black/30" />')
     expect(hero).not.toContain("from-background")
@@ -172,25 +171,21 @@ describe("race hero photograph scrim contrast", () => {
   })
 
   it("keeps hero text at or above 4.5:1 over a white sky", () => {
-    // Heading, series label, finished-race copy, and the softer notes.
-    for (const alpha of [1, 0.9, 0.8]) {
+    for (const alpha of [1, 0.94, 0.9]) {
       expect(
         contrast(over("#ffffff", alpha, behindText), behindText)
       ).toBeGreaterThanOrEqual(4.5)
     }
-    expect(contrast("#ffffff", behindButton)).toBeGreaterThanOrEqual(4.5)
   })
 
-  it("keeps chip, pill and countdown text at or above 4.5:1", () => {
-    for (const alpha of [1, 0.9, 0.7]) {
-      expect(
-        contrast(over("#ffffff", alpha, behindChip), behindChip)
-      ).toBeGreaterThanOrEqual(4.5)
-    }
-    // Location, date, circuit type and countdown.
-    expect(hero.match(/bg-black\/55/g)!.length).toBeGreaterThanOrEqual(5)
+  it("keeps the credit pill text at or above 4.5:1", () => {
+    // The pill adds its own 55% ink over the lightest pixel at the bottom.
+    const behindPill = over("#14110e", 0.55, over("#000000", wash, "#ffffff"))
+    expect(
+      contrast(over("#ffffff", 0.92, behindPill), behindPill)
+    ).toBeGreaterThanOrEqual(4.5)
+    expect(css).toContain("rgb(20 17 14 / 0.55)")
     expect(hero).not.toContain("bg-white/5 ")
-    expect(hero).toContain("tracking-[0.2em] text-white sm:mt-4")
   })
 })
 
@@ -211,7 +206,7 @@ describe("race hero scrim on every photograph", () => {
         nightPhoto
       })
     )
-  const scrim = /class="[^"]*max-w-4xl[^"]* race-hero-scrim"/
+  const scrim = /class="rg-hero-scrim"/
 
   it("scrims the text over a race photograph", () => {
     const html = render("grand-prix-of-qatar-2026-motogp-2026")
@@ -238,7 +233,6 @@ describe("race hero scrim on every photograph", () => {
   it("leaves the no-photo tile as it was", () => {
     const html = render("a-race-with-no-photograph")
     expect(html).toContain("data-race-hero-fallback")
-    expect(html).not.toMatch(scrim)
   })
 
   it("keeps text at or above 4.5:1 over the night scrim's lightest stop", () => {

@@ -34,6 +34,14 @@ import {
   RACE_PAGE_NOT_FOUND_DESCRIPTION,
   RACE_PAGE_NOT_FOUND_TITLE
 } from "@/lib/race-page-metadata"
+import { fanTipsForRace } from "@/content/fan-tips"
+import {
+  buildRaceExperience,
+  essayPhotosFromCircuit,
+  experienceSketch,
+  thingsFromFanTips
+} from "@/lib/race-experience"
+import { slugify } from "@/lib/series"
 import { raceHasFinished } from "@/lib/finished-race"
 import { formatRaceCalendarDate } from "@/lib/race-datetime"
 import { SHARE_CARD_SIZE, shareCardCopy } from "@/lib/race-share-card"
@@ -45,7 +53,10 @@ import {
 } from "@/lib/site-metadata"
 import { raceHasTicketListingsAction } from "@/actions/db/ticket-listing-actions"
 import { getRaceTicketsAction } from "@/actions/db/tickets-actions"
-import { raceTicketsForRace } from "@/lib/race-tickets-view-model"
+import {
+  heroTicketLine,
+  raceTicketsForRace
+} from "@/lib/race-tickets-view-model"
 import { officialTicketStatusEntry } from "@/lib/public-ticket-status"
 import { officialTicketOffer } from "@/config/official-ticket-sellers"
 import { getRacePackagesAction } from "@/actions/db/ticket-packages-actions"
@@ -55,6 +66,8 @@ import { grandstandHrefForRace } from "@/lib/circuit-race-links"
 import { circuitHubPath } from "@/lib/circuit-hubs"
 import {
   hubPathIfListed,
+  racePagePath,
+  selectSameWeekendRace,
   resolveFinishedRaceFollowOn,
   type FinishedRaceFollowOn,
   type NextEditionRace
@@ -113,6 +126,11 @@ const getRaceData = cache(async function getRaceData(id: string) {
     )
   }
 })
+
+// One ticket read per request: the hero and the Tickets section share it.
+const getRaceTicketsOnce = cache((raceId: string) =>
+  getRaceTicketsAction(raceId)
+)
 
 const getPublicRaceList = cache(async function getPublicRaceList() {
   const result = await getRacesAction({ excludeCancelled: true })
@@ -220,7 +238,7 @@ export default async function RacePage({ params }: RacePageProps) {
         : Promise.resolve(null),
       // The hero button is red only when something can be bought, so the hero
       // needs the same ticket state the Tickets section works out.
-      getRaceTicketsAction(raceRow.id)
+      getRaceTicketsOnce(raceRow.id)
     ])
   const heroTickets = raceTicketsForRace({
     race: raceRow,
@@ -287,9 +305,16 @@ export default async function RacePage({ params }: RacePageProps) {
           }}
         />
       ) : null}
-      <div className="max-w-page sm:px-gutter mx-auto w-full pb-8">
+      <div className="w-full">
         <RaceHeroIsland
           race={raceRow}
+          ticketState={heroTickets.state}
+          ticketLine={heroTicketLine(heroTickets)}
+          eyebrowNote={
+            heroTickets.flags.doubleHeader
+              ? `Race ${heroTickets.flags.doubleHeader.part} of ${heroTickets.flags.doubleHeader.of} at ${raceRow.circuit?.name ?? "this circuit"}`
+              : null
+          }
           ticketListings={publicTicketListingState({
             hasListings: hasTicketListings,
             slug: raceRow.slug
@@ -342,7 +367,7 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
     raceHasFinished(raceRow, asOf)
       ? finishedRaceFollowOnFor(raceRow, asOf)
       : Promise.resolve(null),
-    getRaceTicketsAction(raceRow.id),
+    getRaceTicketsOnce(raceRow.id),
     getRacePackagesAction(raceRow.id)
   ])
   const coverage = coverageResult.isSuccess
@@ -439,6 +464,31 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
   const pageContent = loadRacePageContent(raceWithDetails)
 
   const pageRace = withRacePageOverrides(raceWithDetails)
+  const siblingRace = selectSameWeekendRace(raceRow, await getPublicRaceList())
+  const heroPhoto = raceCardImage(raceRow)
+  const experience = indyCarHeroModel(raceRow)
+    ? null
+    : buildRaceExperience({
+        sketch: experienceSketch(raceRow.description),
+        things: thingsFromFanTips(
+          fanTipsForRace({
+            slug: raceRow.slug,
+            season: raceRow.season,
+            circuitName: circuitData.name,
+            seriesSlug: raceRow.series?.slug
+          })
+        ),
+        photos: essayPhotosFromCircuit({
+          circuitSlug: slugify(circuitData.name),
+          raceSlug: raceRow.slug,
+          heroSrcs: [
+            heroPhoto.src,
+            heroPhoto.hero?.large.src,
+            heroPhoto.hero?.mobile.src
+          ]
+        }),
+        heroSrcs: [heroPhoto.src]
+      })
 
   return (
     <RaceDetailsPage
@@ -476,6 +526,12 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
       hubHasTravel={pageContent.hubHasTravel}
       raceFacts={pageContent.raceFacts}
       finishedRaceFollowOn={finishedRaceFollowOn}
+      experience={experience}
+      otherRace={
+        siblingRace
+          ? { href: racePagePath(siblingRace), name: siblingRace.name }
+          : null
+      }
     />
   )
 }

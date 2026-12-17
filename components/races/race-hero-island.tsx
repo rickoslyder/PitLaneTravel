@@ -1,7 +1,10 @@
 "use client"
 
 import { RaceHero } from "@/components/races/hero/RaceHero"
-import type { RaceTicketsState } from "@/lib/race-tickets-view-model"
+import type {
+  HeroTicketLine,
+  RaceTicketsState
+} from "@/lib/race-tickets-view-model"
 import type { TicketListingState } from "@/components/races/tickets/ticket-availability"
 import type { RaceWithDetails } from "@/types/race"
 import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
@@ -16,6 +19,8 @@ export function RaceHeroIsland({
   race,
   ticketListings,
   ticketState,
+  ticketLine,
+  eyebrowNote,
   finishedRaceFollowOn,
   venue,
   nightPhoto
@@ -23,6 +28,8 @@ export function RaceHeroIsland({
   race: RaceWithDetails
   ticketListings: TicketListingState
   ticketState?: RaceTicketsState | null
+  ticketLine?: HeroTicketLine | null
+  eyebrowNote?: string | null
   finishedRaceFollowOn?: FinishedRaceFollowOn | null
   venue?: RaceVenueHero | null
   nightPhoto?: NightHeroPhoto | null
@@ -31,6 +38,8 @@ export function RaceHeroIsland({
     <RaceHero
       race={race}
       ticketState={ticketState}
+      ticketLine={ticketLine}
+      eyebrowNote={eyebrowNote}
       ticketListings={ticketListings}
       finishedRaceFollowOn={finishedRaceFollowOn}
       venue={venue}

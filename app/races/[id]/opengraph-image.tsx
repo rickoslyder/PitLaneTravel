@@ -1,3 +1,5 @@
+import { readFile } from "node:fs/promises"
+import path from "node:path"
 import { ImageResponse } from "next/og"
 import {
   getRaceByIdAction,
@@ -15,7 +17,6 @@ import {
   trackOutlinePaths
 } from "@/lib/race-share-card"
 import { seriesDisplayName } from "@/lib/series"
-import { SITE_ORIGIN } from "@/lib/site-metadata"
 
 export const runtime = "nodejs"
 export const revalidate = 3600
@@ -49,9 +50,12 @@ async function outlineFor(circuitName: string | null | undefined) {
   const map = raceHeroOutline(circuitName)
   if (!map) return FALLBACK_OUTLINE
   try {
-    const response = await fetch(`${SITE_ORIGIN}${map.src}`)
-    if (!response.ok) return FALLBACK_OUTLINE
-    return trackOutlinePaths(await response.text()) ?? FALLBACK_OUTLINE
+    // The stored drawings ship with the route (see next.config.mjs).
+    const svg = await readFile(
+      path.join(process.cwd(), "public", map.src),
+      "utf8"
+    )
+    return trackOutlinePaths(svg) ?? FALLBACK_OUTLINE
   } catch {
     return FALLBACK_OUTLINE
   }
