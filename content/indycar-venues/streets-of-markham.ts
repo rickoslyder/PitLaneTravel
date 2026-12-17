@@ -739,7 +739,7 @@ const TEMPLATE: IndyCarTemplate = {
     "Currency",
     "Organiser"
   ],
-  trackCaption: factText(CIRCUIT_GUIDE.atAGlance, "Length"),
+  trackCaption: "In Markham Centre",
   priceCards: [
     {
       title: "2027 tickets",

@@ -73,10 +73,19 @@ describe("GrandstandGuide order", () => {
     expect(html).toContain('id="grandstand-gold-1"')
   })
 
-  it("keeps the track map on a circuit that already had one", () => {
-    const html = render({ trackMapUrl: "https://example.com/track.png" })
+  it("keeps a licensed track map on a circuit that already had one", () => {
+    const html = render({
+      circuitName: "Silverstone Circuit",
+      circuitSlug: "silverstone-circuit",
+      map: null,
+      trackMapUrl:
+        "https://vsszkzazjhvlecyryzon.supabase.co/storage/v1/object/public/circuit_maps/silverstone_circuit.png"
+    })
 
     expect(html).toContain('data-circuit-map="circuit"')
+    expect(html).toContain("/images/track-maps/silverstone-circuit.svg")
+    expect(html).not.toContain("circuit_maps")
+    expect(html).not.toContain("formula1.com")
   })
 
   it("draws the licensed outline, with its credit, when one exists", () => {

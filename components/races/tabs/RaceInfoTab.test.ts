@@ -1,8 +1,17 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
+import { createElement } from "react"
+import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
-import { raceInfoTabHasData } from "./RaceInfoTab"
+import { raceInfoTabHasData, RaceInfoTab } from "./RaceInfoTab"
 import type { RaceWithDetails } from "@/types/race"
+
+const noCircuitRace = {
+  name: "Empty Race",
+  slug: "empty-race",
+  description: "   ",
+  circuit: null
+} as unknown as RaceWithDetails
 
 const emptyRace = {
   name: "Empty Race",
@@ -15,10 +24,35 @@ const emptyRace = {
   }
 } as unknown as RaceWithDetails
 
+const mapOnlyRace = {
+  name: "Sanya E-Prix 2026",
+  slug: "sanya-e-prix-2026",
+  description: "   ",
+  circuit: {
+    name: "Sanya Street Circuit (Haitang Bay Circuit)",
+    details: null,
+    track_map_url: null
+  }
+} as unknown as RaceWithDetails
+
 describe("raceInfoTabHasData", () => {
-  it("is false when there is no description, track data, map, history, or fillable circuit and weekend data", () => {
-    expect(raceInfoTabHasData(emptyRace)).toBe(false)
-    expect(raceInfoTabHasData(emptyRace, undefined)).toBe(false)
+  it("is false when the information tab has no description, circuit, or history", () => {
+    expect(raceInfoTabHasData(noCircuitRace)).toBe(false)
+    expect(raceInfoTabHasData(noCircuitRace, undefined)).toBe(false)
+  })
+
+  it("is true when the only Information content is the track map slot", () => {
+    expect(raceInfoTabHasData(mapOnlyRace)).toBe(true)
+  })
+
+  it("renders the Track Map heading and a facts card for a circuit with no drawing", () => {
+    const html = renderToStaticMarkup(
+      createElement(RaceInfoTab, { race: mapOnlyRace })
+    )
+    expect(html).toContain("Track Map")
+    expect(html).toContain("data-track-map-facts")
+    expect(html).toContain("Street circuit")
+    expect(html).not.toContain("data-track-map-credit")
   })
 
   it("is true when the circuit location or race dates can fill the tab", () => {
@@ -42,15 +76,15 @@ describe("raceInfoTabHasData", () => {
   it("is true when any of those sections has real content", () => {
     expect(
       raceInfoTabHasData({
-        ...emptyRace,
+        ...mapOnlyRace,
         description: "A weekend at the circuit."
       })
     ).toBe(true)
     expect(
       raceInfoTabHasData({
-        ...emptyRace,
+        ...mapOnlyRace,
         circuit: {
-          ...emptyRace.circuit!,
+          ...mapOnlyRace.circuit!,
           details: {
             id: "1",
             circuit_id: "c",
@@ -66,16 +100,7 @@ describe("raceInfoTabHasData", () => {
         }
       })
     ).toBe(true)
-    expect(
-      raceInfoTabHasData({
-        ...emptyRace,
-        circuit: {
-          ...emptyRace.circuit!,
-          track_map_url: "/maps/example.svg"
-        }
-      })
-    ).toBe(true)
-    expect(raceInfoTabHasData(emptyRace, { id: "h" } as never)).toBe(true)
+    expect(raceInfoTabHasData(mapOnlyRace, { id: "h" } as never)).toBe(true)
   })
 })
 

@@ -361,7 +361,7 @@ describe("CircuitSeatingMap", () => {
     expect(enabled[0]).toContain(`data-seating-pin="${visible.slug}"`)
   })
 
-  it("renders a track map with a grandstand list and no pins", () => {
+  it("renders a designed placeholder, never the stored graphic, with a grandstand list and no pins", () => {
     const html = renderToStaticMarkup(
       createElement(CircuitSeatingMap, {
         circuitName: "Silverstone Circuit",
@@ -376,17 +376,17 @@ describe("CircuitSeatingMap", () => {
     )
 
     expect(html).toContain('data-circuit-seating-map="no-outline-circuit"')
-    expect(html).toContain('data-circuit-map="circuit"')
+    expect(html).toContain('data-circuit-map="placeholder"')
     expect(html).toContain('data-seating-pins="0"')
-    expect(html).toContain('alt="Circuit map of Silverstone Circuit"')
-    expect(html).toContain(
-      "Circuit map of Silverstone Circuit. This shows the circuit layout, not a seating map."
-    )
+    expect(html).toContain("data-race-image-fallback")
+    expect(html).toContain("No circuit map for Silverstone Circuit.")
     expect(html).toContain(">Jump to a grandstand<")
     expect(html).toContain(">Club Corner (B/C)<")
     expect(html).toContain(">Woodcote<")
-    expect(html).toContain(encodeURIComponent(TRACK_MAP))
     expect(html).toContain("aspect-[16/9]")
+    expect(html).not.toContain(TRACK_MAP)
+    expect(html).not.toContain("circuit_maps")
+    expect(html).not.toContain("formula1.com")
     expect(html).not.toContain("data-seating-pin=")
     expect(html).not.toContain("Expand seating map")
     expect(html).not.toContain("/go/")

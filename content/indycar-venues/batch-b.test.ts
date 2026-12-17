@@ -638,7 +638,13 @@ describe.each([...BATCH_B])("$slug template", ({ slug, venue }) => {
     expect(template.heroDateText).toBe(factText(race.atAGlance, "Race day"))
     expect(template.placeText.length).toBeGreaterThan(0)
     expect(guide).toContain(template.placeText)
-    expect(template.trackCaption).toBe(factText(circuit.atAGlance, "Length"))
+    // Markham has no licensed drawing, so its caption says where the track
+    // is rather than describing a drawing that is not shown.
+    if (slug === "streets-of-markham") {
+      expect(template.trackCaption).toBe("In Markham Centre")
+    } else {
+      expect(template.trackCaption).toBe(factText(circuit.atAGlance, "Length"))
+    }
     expect(template.sellerCta.length).toBeGreaterThan(0)
   })
 

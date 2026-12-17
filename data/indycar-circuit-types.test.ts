@@ -31,7 +31,8 @@ describe("IndyCar circuit types", () => {
       "road-america",
       "weathertech-raceway-laguna-seca",
       "circuit-de-barcelona-catalunya",
-      "portland-international-raceway"
+      "portland-international-raceway",
+      "autodromo-oscar-y-juan-galvez"
     ]) {
       expect(circuitTypeForSlug(slug), slug).toBe("road")
     }
@@ -41,7 +42,11 @@ describe("IndyCar circuit types", () => {
       "streets-of-detroit",
       "streets-of-arlington",
       "streets-of-markham",
-      "streets-of-washington-temporary-circuit-around-the-national-mall"
+      "streets-of-washington-temporary-circuit-around-the-national-mall",
+      "excel-london-circuit",
+      "sanya-street-circuit-haitang-bay-circuit",
+      "tempelhof-airport-street-circuit",
+      "tokyo-street-circuit"
     ]) {
       expect(circuitTypeForSlug(slug), slug).toBe("street")
     }

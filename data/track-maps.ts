@@ -37,11 +37,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     note: "Simplified and redrawn from OpenStreetMap geometry.",
     source: "openstreetmap",
     usedOn: [
-      { href: "/circuits/adelaide-street-circuit", name: "the circuit guide" },
-      {
-        href: "/circuits/adelaide-street-circuit/grandstands",
-        name: "the grandstand guide"
-      }
+      { href: "/circuits/adelaide-street-circuit", name: "the circuit guide" }
     ]
   },
   {
@@ -76,10 +72,6 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
       {
         href: "/circuits/autodromo-enzo-e-dino-ferrari",
         name: "the circuit guide"
-      },
-      {
-        href: "/circuits/autodromo-enzo-e-dino-ferrari/grandstands",
-        name: "the grandstand guide"
       }
     ]
   },
@@ -118,10 +110,6 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
       {
         href: "/circuits/autodromo-internacional-ayrton-senna",
         name: "the circuit guide"
-      },
-      {
-        href: "/circuits/autodromo-internacional-ayrton-senna/grandstands",
-        name: "the grandstand guide"
       }
     ]
   },
@@ -139,10 +127,6 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
       {
         href: "/circuits/autodromo-internacional-do-algarve",
         name: "the circuit guide"
-      },
-      {
-        href: "/circuits/autodromo-internacional-do-algarve/grandstands",
-        name: "the grandstand guide"
       }
     ]
   },
@@ -160,10 +144,6 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
       {
         href: "/circuits/autodromo-internazionale-del-mugello",
         name: "the circuit guide"
-      },
-      {
-        href: "/circuits/autodromo-internazionale-del-mugello/grandstands",
-        name: "the grandstand guide"
       }
     ]
   },
@@ -212,13 +192,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     sourceUrl: "https://www.openstreetmap.org/#map=16/49.20472222/16.45055556",
     note: "Simplified and redrawn from OpenStreetMap geometry.",
     source: "openstreetmap",
-    usedOn: [
-      { href: "/circuits/automotodrom-brno", name: "the circuit guide" },
-      {
-        href: "/circuits/automotodrom-brno/grandstands",
-        name: "the grandstand guide"
-      }
-    ]
+    usedOn: [{ href: "/circuits/automotodrom-brno", name: "the circuit guide" }]
   },
   {
     slug: "bahrain-international-circuit",
@@ -270,11 +244,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     note: "Simplified and redrawn from OpenStreetMap geometry.",
     source: "openstreetmap",
     usedOn: [
-      { href: "/circuits/balaton-park-circuit", name: "the circuit guide" },
-      {
-        href: "/circuits/balaton-park-circuit/grandstands",
-        name: "the grandstand guide"
-      }
+      { href: "/circuits/balaton-park-circuit", name: "the circuit guide" }
     ]
   },
   {
@@ -288,11 +258,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     note: "Simplified and redrawn from OpenStreetMap geometry.",
     source: "openstreetmap",
     usedOn: [
-      { href: "/circuits/barber-motorsports-park", name: "the circuit guide" },
-      {
-        href: "/circuits/barber-motorsports-park/grandstands",
-        name: "the grandstand guide"
-      }
+      { href: "/circuits/barber-motorsports-park", name: "the circuit guide" }
     ]
   },
   {
@@ -305,13 +271,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     sourceUrl: "https://www.openstreetmap.org/relation/7218462",
     note: "Simplified and redrawn from OpenStreetMap geometry. The start/finish mark is where OpenStreetMap marks it.",
     source: "openstreetmap",
-    usedOn: [
-      { href: "/circuits/brands-hatch", name: "the circuit guide" },
-      {
-        href: "/circuits/brands-hatch/grandstands",
-        name: "the grandstand guide"
-      }
-    ]
+    usedOn: [{ href: "/circuits/brands-hatch", name: "the circuit guide" }]
   },
   {
     slug: "bugatti-circuit",
@@ -323,13 +283,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     sourceUrl: "https://www.openstreetmap.org/relation/2725877",
     note: "Simplified and redrawn from OpenStreetMap geometry. The start/finish mark is where OpenStreetMap marks it.",
     source: "openstreetmap",
-    usedOn: [
-      { href: "/circuits/bugatti-circuit", name: "the circuit guide" },
-      {
-        href: "/circuits/bugatti-circuit/grandstands",
-        name: "the grandstand guide"
-      }
-    ]
+    usedOn: [{ href: "/circuits/bugatti-circuit", name: "the circuit guide" }]
   },
   {
     slug: "chang-international-circuit",
@@ -385,10 +339,6 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     source: "openstreetmap",
     usedOn: [
       { href: "/circuits/circuit-de-la-sarthe", name: "the circuit guide" },
-      {
-        href: "/circuits/circuit-de-la-sarthe/grandstands",
-        name: "the grandstand guide"
-      },
       {
         href: "/races/24-hours-of-le-mans-2027-wec-2027",
         name: "the 24 Hours of Le Mans 2027 race page"
@@ -478,11 +428,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     note: "Simplified and redrawn from OpenStreetMap geometry.",
     source: "openstreetmap",
     usedOn: [
-      { href: "/circuits/circuit-ricardo-tormo", name: "the circuit guide" },
-      {
-        href: "/circuits/circuit-ricardo-tormo/grandstands",
-        name: "the grandstand guide"
-      }
+      { href: "/circuits/circuit-ricardo-tormo", name: "the circuit guide" }
     ]
   },
   {
@@ -517,10 +463,6 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
       {
         href: "/circuits/circuito-de-jerez-angel-nieto",
         name: "the circuit guide"
-      },
-      {
-        href: "/circuits/circuito-de-jerez-angel-nieto/grandstands",
-        name: "the grandstand guide"
       }
     ]
   },
@@ -535,11 +477,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     note: "Simplified and redrawn from OpenStreetMap geometry.",
     source: "openstreetmap",
     usedOn: [
-      { href: "/circuits/circuito-del-jarama", name: "the circuit guide" },
-      {
-        href: "/circuits/circuito-del-jarama/grandstands",
-        name: "the grandstand guide"
-      }
+      { href: "/circuits/circuito-del-jarama", name: "the circuit guide" }
     ]
   },
   {
@@ -552,13 +490,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     sourceUrl: "https://www.openstreetmap.org/#map=16/35.37166667/138.92666667",
     note: "Simplified and redrawn from OpenStreetMap geometry.",
     source: "openstreetmap",
-    usedOn: [
-      { href: "/circuits/fuji-speedway", name: "the circuit guide" },
-      {
-        href: "/circuits/fuji-speedway/grandstands",
-        name: "the grandstand guide"
-      }
-    ]
+    usedOn: [{ href: "/circuits/fuji-speedway", name: "the circuit guide" }]
   },
   {
     slug: "hungaroring",
@@ -592,10 +524,6 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
       {
         href: "/circuits/indianapolis-motor-speedway",
         name: "the circuit guide"
-      },
-      {
-        href: "/circuits/indianapolis-motor-speedway/grandstands",
-        name: "the grandstand guide"
       }
     ]
   },
@@ -613,10 +541,6 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
       {
         href: "/circuits/indianapolis-motor-speedway-road-course",
         name: "the circuit guide"
-      },
-      {
-        href: "/circuits/indianapolis-motor-speedway-road-course/grandstands",
-        name: "the grandstand guide"
       }
     ]
   },
@@ -630,13 +554,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     sourceUrl: "https://www.openstreetmap.org/#map=16/40.9517/29.405",
     note: "Simplified and redrawn from OpenStreetMap geometry. The start/finish mark is where OpenStreetMap marks it.",
     source: "openstreetmap",
-    usedOn: [
-      { href: "/circuits/istanbul-park", name: "the circuit guide" },
-      {
-        href: "/circuits/istanbul-park/grandstands",
-        name: "the grandstand guide"
-      }
-    ]
+    usedOn: [{ href: "/circuits/istanbul-park", name: "the circuit guide" }]
   },
   {
     slug: "jeddah-corniche-circuit",
@@ -655,6 +573,18 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
         name: "the grandstand guide"
       }
     ]
+  },
+  {
+    slug: "kansas-speedway",
+    name: "Kansas Speedway",
+    src: "/images/track-maps/kansas-speedway.svg",
+    author: "OpenStreetMap contributors",
+    licence: "ODbL",
+    licenceUrl: "https://opendatacommons.org/licenses/odbl/",
+    sourceUrl: "https://www.openstreetmap.org/way/37552701",
+    note: "Simplified and redrawn from OpenStreetMap geometry.",
+    source: "openstreetmap",
+    usedOn: [{ href: "/circuits/kansas-speedway", name: "the circuit guide" }]
   },
   {
     slug: "las-vegas-strip-circuit",
@@ -766,10 +696,6 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
       {
         href: "/circuits/mid-ohio-sports-car-course",
         name: "the circuit guide"
-      },
-      {
-        href: "/circuits/mid-ohio-sports-car-course/grandstands",
-        name: "the grandstand guide"
       }
     ]
   },
@@ -783,13 +709,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     sourceUrl: "https://www.openstreetmap.org/#map=16/43.02/-88.01",
     note: "Simplified and redrawn from OpenStreetMap geometry.",
     source: "openstreetmap",
-    usedOn: [
-      { href: "/circuits/milwaukee-mile", name: "the circuit guide" },
-      {
-        href: "/circuits/milwaukee-mile/grandstands",
-        name: "the grandstand guide"
-      }
-    ]
+    usedOn: [{ href: "/circuits/milwaukee-mile", name: "the circuit guide" }]
   },
   {
     slug: "misano-world-circuit-marco-simoncelli",
@@ -805,10 +725,6 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
       {
         href: "/circuits/misano-world-circuit-marco-simoncelli",
         name: "the circuit guide"
-      },
-      {
-        href: "/circuits/misano-world-circuit-marco-simoncelli/grandstands",
-        name: "the grandstand guide"
       }
     ]
   },
@@ -823,11 +739,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     note: "Simplified and redrawn from OpenStreetMap geometry.",
     source: "openstreetmap",
     usedOn: [
-      { href: "/circuits/mobility-resort-motegi", name: "the circuit guide" },
-      {
-        href: "/circuits/mobility-resort-motegi/grandstands",
-        name: "the grandstand guide"
-      }
+      { href: "/circuits/mobility-resort-motegi", name: "the circuit guide" }
     ]
   },
   {
@@ -840,13 +752,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     sourceUrl: "https://www.openstreetmap.org/#map=16/41.07833333/-0.2075",
     note: "Simplified and redrawn from OpenStreetMap geometry. The start/finish mark is where OpenStreetMap marks it.",
     source: "openstreetmap",
-    usedOn: [
-      { href: "/circuits/motorland-aragon", name: "the circuit guide" },
-      {
-        href: "/circuits/motorland-aragon/grandstands",
-        name: "the grandstand guide"
-      }
-    ]
+    usedOn: [{ href: "/circuits/motorland-aragon", name: "the circuit guide" }]
   },
   {
     slug: "nashville-superspeedway",
@@ -859,11 +765,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     note: "Simplified and redrawn from OpenStreetMap geometry.",
     source: "openstreetmap",
     usedOn: [
-      { href: "/circuits/nashville-superspeedway", name: "the circuit guide" },
-      {
-        href: "/circuits/nashville-superspeedway/grandstands",
-        name: "the grandstand guide"
-      }
+      { href: "/circuits/nashville-superspeedway", name: "the circuit guide" }
     ]
   },
   {
@@ -880,10 +782,6 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
       {
         href: "/circuits/pertamina-mandalika-international-circuit",
         name: "the circuit guide"
-      },
-      {
-        href: "/circuits/pertamina-mandalika-international-circuit/grandstands",
-        name: "the grandstand guide"
       }
     ]
   },
@@ -901,10 +799,6 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
       {
         href: "/circuits/petronas-sepang-international-circuit",
         name: "the circuit guide"
-      },
-      {
-        href: "/circuits/petronas-sepang-international-circuit/grandstands",
-        name: "the grandstand guide"
       }
     ]
   },
@@ -922,10 +816,6 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
       {
         href: "/circuits/phillip-island-grand-prix-circuit",
         name: "the circuit guide"
-      },
-      {
-        href: "/circuits/phillip-island-grand-prix-circuit/grandstands",
-        name: "the grandstand guide"
       }
     ]
   },
@@ -939,13 +829,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     sourceUrl: "https://www.openstreetmap.org/#map=16/33.37475/-112.31115",
     note: "Simplified and redrawn from OpenStreetMap geometry.",
     source: "openstreetmap",
-    usedOn: [
-      { href: "/circuits/phoenix-raceway", name: "the circuit guide" },
-      {
-        href: "/circuits/phoenix-raceway/grandstands",
-        name: "the grandstand guide"
-      }
-    ]
+    usedOn: [{ href: "/circuits/phoenix-raceway", name: "the circuit guide" }]
   },
   {
     slug: "portland-international-raceway",
@@ -962,10 +846,6 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
       {
         href: "/circuits/portland-international-raceway",
         name: "the circuit guide"
-      },
-      {
-        href: "/circuits/portland-international-raceway/grandstands",
-        name: "the grandstand guide"
       }
     ]
   },
@@ -997,13 +877,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     sourceUrl: "https://www.openstreetmap.org/#map=16/43.7975/-87.99388889",
     note: "Simplified and redrawn from OpenStreetMap geometry.",
     source: "openstreetmap",
-    usedOn: [
-      { href: "/circuits/road-america", name: "the circuit guide" },
-      {
-        href: "/circuits/road-america/grandstands",
-        name: "the grandstand guide"
-      }
-    ]
+    usedOn: [{ href: "/circuits/road-america", name: "the circuit guide" }]
   },
   {
     slug: "sachsenring",
@@ -1015,13 +889,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     sourceUrl: "https://www.openstreetmap.org/relation/2148312",
     note: "Simplified and redrawn from OpenStreetMap geometry.",
     source: "openstreetmap",
-    usedOn: [
-      { href: "/circuits/sachsenring", name: "the circuit guide" },
-      {
-        href: "/circuits/sachsenring/grandstands",
-        name: "the grandstand guide"
-      }
-    ]
+    usedOn: [{ href: "/circuits/sachsenring", name: "the circuit guide" }]
   },
   {
     slug: "sao-paulo-street-circuit",
@@ -1035,11 +903,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     note: "Simplified and redrawn from OpenStreetMap geometry.",
     source: "openstreetmap",
     usedOn: [
-      { href: "/circuits/sao-paulo-street-circuit", name: "the circuit guide" },
-      {
-        href: "/circuits/sao-paulo-street-circuit/grandstands",
-        name: "the grandstand guide"
-      }
+      { href: "/circuits/sao-paulo-street-circuit", name: "the circuit guide" }
     ]
   },
   {
@@ -1088,11 +952,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     note: "Simplified and redrawn from OpenStreetMap geometry. The start/finish mark is where OpenStreetMap marks it.",
     source: "openstreetmap",
     usedOn: [
-      { href: "/circuits/streets-of-detroit", name: "the circuit guide" },
-      {
-        href: "/circuits/streets-of-detroit/grandstands",
-        name: "the grandstand guide"
-      }
+      { href: "/circuits/streets-of-detroit", name: "the circuit guide" }
     ]
   },
   {
@@ -1106,11 +966,7 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
     note: "Simplified and redrawn from OpenStreetMap geometry.",
     source: "openstreetmap",
     usedOn: [
-      { href: "/circuits/streets-of-st-petersburg", name: "the circuit guide" },
-      {
-        href: "/circuits/streets-of-st-petersburg/grandstands",
-        name: "the grandstand guide"
-      }
+      { href: "/circuits/streets-of-st-petersburg", name: "the circuit guide" }
     ]
   },
   {
@@ -1148,10 +1004,6 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
       {
         href: "/circuits/tt-circuit-assen",
         name: "the TT Circuit Assen circuit guide"
-      },
-      {
-        href: "/circuits/tt-circuit-assen/grandstands",
-        name: "the grandstand guide"
       }
     ]
   },
@@ -1170,10 +1022,6 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
       {
         href: "/circuits/weathertech-raceway-laguna-seca",
         name: "the circuit guide"
-      },
-      {
-        href: "/circuits/weathertech-raceway-laguna-seca/grandstands",
-        name: "the grandstand guide"
       }
     ]
   },
@@ -1191,10 +1039,6 @@ export const TRACK_MAPS: readonly TrackMapRecord[] = [
       {
         href: "/circuits/world-wide-technology-raceway-gateway",
         name: "the circuit guide"
-      },
-      {
-        href: "/circuits/world-wide-technology-raceway-gateway/grandstands",
-        name: "the grandstand guide"
       }
     ]
   },
@@ -1221,6 +1065,26 @@ export function trackMapForSlug(
 ): TrackMapRecord | null {
   if (!slug) return null
   return BY_SLUG.get(slug) ?? null
+}
+
+/**
+ * Why a circuit's Track Map slot shows a facts card instead of a drawing.
+ * Visitor-facing wording. The default covers any layout without a diagram;
+ * overrides describe a circuit whose facility is mapped but has no single
+ * published racing line.
+ */
+export const DEFAULT_NO_MAP_REASON =
+  "We don't have a map of this layout yet. The key facts are below."
+
+export const TRACK_MAP_GAP_REASONS: Readonly<Record<string, string>> = {
+  "autodromo-oscar-y-juan-galvez":
+    "We don't have a map of the Grand Prix layout yet. The key facts are below."
+}
+
+/** The visitor-facing reason a circuit has no drawing. */
+export function noMapReason(slug: string | null | undefined): string | null {
+  if (!slug) return null
+  return TRACK_MAP_GAP_REASONS[slug] ?? DEFAULT_NO_MAP_REASON
 }
 
 /**

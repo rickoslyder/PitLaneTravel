@@ -37,7 +37,13 @@ describe("CircuitCard", () => {
 
   it("offers a track map only when there is a diagram to show", () => {
     expect(card({})).toContain("View Track Map")
-    expect(card({ series: { slug: "f1" } })).not.toContain("View Track Map")
+    expect(card({ series: { slug: "f1" } })).toContain("View Track Map")
+    expect(
+      card({
+        series: { slug: "f1" },
+        circuit: { name: "Nowhere Circuit", track_map_url: null }
+      })
+    ).not.toContain("View Track Map")
   })
 
   it.each([
