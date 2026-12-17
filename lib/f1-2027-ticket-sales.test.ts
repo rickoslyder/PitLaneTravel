@@ -164,7 +164,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(saoPaulo?.seller).toContain("F1 store")
     expect(saoPaulo?.source).toContain("https://ticketing.formula1.com/brazil/")
     expect(guide!.body).toContain(
-      "**Last full check: Sunday, December 13, 2026. São Paulo was re-checked against both of its sellers on Tuesday, December 15, 2026, Portugal on Wednesday, December 16, 2026, and Australia on Thursday, December 17, 2026.**"
+      "**Last full check: Sunday, December 13, 2026. São Paulo was re-checked against both of its sellers on Tuesday, December 15, 2026, Portugal on Wednesday, December 16, 2026, Australia on Thursday, December 17, 2026, and seven more F1 store listings (Austria, Azerbaijan, Belgium, Britain, Hungary, Italy and Monaco) ticket type by ticket type the same day.**"
     )
     expect(guide!.body).toContain(
       "> - **São Paulo (re-checked Dec 15, 2026):**"
@@ -276,6 +276,81 @@ describe("2027 F1 ticket on-sale guide", () => {
     for (const [slug, entry] of f1StoreRows) {
       expect(entry.checkedOn, slug).not.toBe("2026-11-28")
     }
+  })
+
+  it("says which F1 store passes are sold out for seven races read ticket type by ticket type", () => {
+    const headlines: Record<string, string[]> = {
+      "monaco-grand-prix-2027-f1-2027": [
+        "sold out except Grandstand T Low",
+        "from US$304.15"
+      ],
+      "british-grand-prix-2027-f1-2027": [
+        "8 of 16 3-day grandstand products are sold out",
+        "from US$810.22"
+      ],
+      "austrian-grand-prix-2027-f1-2027": [
+        "Tickets selling fast",
+        "only the T3 grandstand",
+        "US$212.37"
+      ],
+      "belgian-grand-prix-2027-f1-2027": ["32 of 34 ticket types", "US$181.42"],
+      "hungarian-grand-prix-2027-f1-2027": [
+        "only 3 of 19 3-day products",
+        "US$236.73",
+        "US$431.58",
+        "US$904.75"
+      ],
+      "italian-grand-prix-2027-f1-2027": [
+        "10 of 18 3-day grandstands",
+        "US$959.41"
+      ],
+      "azerbaijan-grand-prix-2027-f1-2027": [
+        "16 of 18 4-day grandstand products",
+        "US$504.12"
+      ]
+    }
+    for (const [slug, parts] of Object.entries(headlines)) {
+      const entry = RACE_TICKET_STATUS[slug]
+      expect(entry.status, slug).toBe("on_sale")
+      expect(entry.checkedOn, slug).toBe("2026-12-17")
+      expect(entry.prices?.lines.length ?? 0, slug).toBeGreaterThan(0)
+      for (const part of parts) {
+        expect(entry.prices?.headline, `${slug}: ${part}`).toContain(part)
+      }
+      expect(entry.prices?.note, slug).toMatch(/sold out/i)
+      expect(entry.prices?.note, slug).not.toMatch(/\bmi\b/)
+    }
+
+    const rows: Record<string, string> = {
+      Monaco:
+        "every 3-day pass is sold out except Grandstand T Low (US$1,910.27)",
+      Britain:
+        "general admission and 8 of 16 3-day grandstand products are sold out",
+      Austria: "only the T3 grandstand",
+      Belgium: "the other 32 ticket types are on sale, from US$181.42",
+      Hungary: "16 of 19 3-day products are sold out",
+      Italy: "8 of 18 3-day grandstands are sold out",
+      Azerbaijan:
+        "16 of 18 4-day grandstand products are on sale, from US$504.12"
+    }
+    for (const [race, part] of Object.entries(rows)) {
+      const row = f1TicketSales2027.find(r => r.race.startsWith(race))!
+      expect(row.onSaleDate, race).toContain(
+        "On the F1 store (checked December 17, 2026)"
+      )
+      expect(row.onSaleDate, race).toContain(part)
+      expect(row.onSaleDate.length, race).toBeLessThanOrEqual(560)
+      expect(row.source, race).toContain(
+        "https://ticketing.formula1.com/tickets/en/"
+      )
+      expect(row.source, race).toContain("Dec 17")
+    }
+
+    const guide = getGuide("f1-2027-ticket-on-sale-dates")
+    expect(guide!.body).toContain(
+      "> - **Seven more F1 store listings, read in full (Dec 17, 2026):**"
+    )
+    expect(guide!.body).toContain("- **Dec 17, 2026, F1 store listings:**")
   })
 })
 
