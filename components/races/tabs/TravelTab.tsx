@@ -3,6 +3,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { normalizeTransportList } from "@/lib/transport-info"
 import type { StayWindow } from "@/lib/stay-window"
 import { FlightSearch } from "../travel/FlightSearch"
+import { FlightSearchLink } from "../travel/flight-search-link"
+import { MoreDisclosure } from "../guide/more-disclosure"
+import type { ReactNode } from "react"
 import {
   airportsForCircuit,
   curatedAirportMeta,
@@ -10,41 +13,81 @@ import {
   displayDistanceKm
 } from "@/lib/airport-transfer"
 
+/** Routes and airports in view before "Show all N". */
+const VISIBLE_ITEMS = 3
+
+/** The first few entries in place and the rest behind a closed disclosure. */
+function CappedStack({
+  items,
+  label,
+  name
+}: {
+  items: ReactNode[]
+  label: string
+  name: string
+}) {
+  const rest = items.slice(VISIBLE_ITEMS)
+  return (
+    <>
+      <div className="space-y-4">{items.slice(0, VISIBLE_ITEMS)}</div>
+      {rest.length > 0 ? (
+        <MoreDisclosure label={label} count={items.length} name={name}>
+          <div className="space-y-4">{rest}</div>
+        </MoreDisclosure>
+      ) : null}
+    </>
+  )
+}
+
 interface TravelTabProps {
   race: RaceWithDetails
   /** The days to plan for; the flight search starts with them. */
   stay?: StayWindow | null
   /** Off for a finished race: there is nothing left to book for it. */
   showFlights?: boolean
+  /** Off where the page draws the flight link itself (the IndyCar layout). */
+  flightLink?: boolean
 }
 
 export function TravelTab({
   race,
   stay = null,
-  showFlights = true
+  showFlights = true,
+  flightLink = true
 }: TravelTabProps) {
   const airports = airportsForCircuit(race.circuit)
   const circuitName = race.circuit?.name
 
   return (
     <div className="space-y-8">
-      {showFlights ? (
-        <FlightSearch
-          race={race}
-          stay={stay}
-          nearestAirports={airports}
-          onSearch={async searchParams => {
-            const response = await fetch("/api/flights/search", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(searchParams)
-            })
-            const data = await response.json()
-            if (!response.ok)
-              throw new Error(data.error || "Failed to search flights")
-            return data.offers
-          }}
+      {showFlights && flightLink ? (
+        <FlightSearchLink
+          airportCode={airports[0]?.airportCode}
+          window={stay}
         />
+      ) : null}
+      {showFlights && airports.length > 0 ? (
+        <MoreDisclosure
+          label="the PitLane Travel flight search"
+          name="flight-search"
+        >
+          <FlightSearch
+            race={race}
+            stay={stay}
+            nearestAirports={airports}
+            onSearch={async searchParams => {
+              const response = await fetch("/api/flights/search", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(searchParams)
+              })
+              const data = await response.json()
+              if (!response.ok)
+                throw new Error(data.error || "Failed to search flights")
+              return data.offers
+            }}
+          />
+        </MoreDisclosure>
       ) : null}
       <div className="grid gap-6 md:grid-cols-2">
         {(() => {
@@ -58,8 +101,10 @@ export function TravelTab({
                 <CardTitle>Transport Options</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
-                  {transport.map(item => (
+                <CappedStack
+                  label="transport options"
+                  name="transport-options"
+                  items={transport.map(item => (
                     <div key={item.id}>
                       <h4 className="font-medium">{item.label}</h4>
                       {item.summary && (
@@ -86,7 +131,7 @@ export function TravelTab({
                       )}
                     </div>
                   ))}
-                </div>
+                />
               </CardContent>
             </Card>
           )
@@ -98,8 +143,10 @@ export function TravelTab({
               <CardTitle>Nearest Airports</CardTitle>
             </CardHeader>
             <CardContent>
-              <div className="space-y-4">
-                {airports.map(airport => {
+              <CappedStack
+                label="airports"
+                name="nearest-airports"
+                items={airports.map(airport => {
                   const distance = displayDistanceKm(
                     airport.distanceFromCircuit,
                     { id: airport.id, airportCode: airport.airportCode }
@@ -137,7 +184,7 @@ export function TravelTab({
                     </div>
                   )
                 })}
-              </div>
+              />
             </CardContent>
           </Card>
         )}

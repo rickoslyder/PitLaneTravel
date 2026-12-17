@@ -37,4 +37,10 @@ describe("race share card route", () => {
     expect(route).toContain('export const contentType = "image/png"')
     expect(route).toContain("size = SHARE_CARD_SIZE")
   })
+
+  it("keeps the track drawing on the right, clear of the title and meta", () => {
+    expect(route).toMatch(/left:\s*660/)
+    expect(route).toContain("copy.metaLines")
+    expect(route).toMatch(/season:\s*race\?\.season/)
+  })
 })

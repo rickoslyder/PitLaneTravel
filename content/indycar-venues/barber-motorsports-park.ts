@@ -167,13 +167,13 @@ const RACE_PAGE: IndyCarRacePage = {
       { label: "TV", text: "FOX in the US", sourceUrl: INDYCAR_EVENT },
       {
         label: "Distance",
-        text: "Not announced yet. In 2026 the race was 90 laps, 333 km (207 miles).",
+        text: "Not announced yet. In 2026 the race was 90 laps, 207 miles (333 km).",
         wide: true,
         sourceUrl: INDYCAR_EVENT
       },
       {
         label: "Track",
-        text: "3.7 km (2.3 miles), 17 turns",
+        text: "2.3 miles (3.7 km), 17 turns",
         sourceUrl: INDYCAR_EVENT
       },
       {
@@ -539,7 +539,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       { label: "Type", text: "Permanent road course" },
       {
         label: "Length",
-        text: "3.7 km (2.3 miles)",
+        text: "2.3 miles (3.7 km)",
         sourceUrl: INDYCAR_EVENT_2026
       },
       { label: "Turns", text: "17", sourceUrl: INDYCAR_EVENT_2026 },
@@ -561,7 +561,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest airport",
-        text: "Birmingham-Shuttlesworth International Airport (BHM), about 23 km (14 miles)",
+        text: "Birmingham-Shuttlesworth International Airport (BHM), about 14 miles (23 km)",
         wide: true
       },
       {
@@ -582,14 +582,14 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Length:",
-              text: "3.7 km (2.3 miles), as published by IndyCar."
+              text: "2.3 miles (3.7 km), as published by IndyCar."
             },
             { lead: "Turns:", text: "17." },
             { lead: "Elevation change:", text: "about 24 m." },
             { lead: "Width:", text: "about 14 m." },
             {
               lead: "Race distance:",
-              text: "90 laps in 2026, 333 km (207 miles). The 2027 distance: Not announced yet."
+              text: "90 laps in 2026, 207 miles (333 km). The 2027 distance: Not announced yet."
             },
             { lead: "Seating:", text: "hillsides. No reserved grandstands." },
             { lead: "Lap record:", text: "Not listed yet." }
@@ -610,7 +610,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Birmingham-Shuttlesworth International Airport (BHM):",
-              text: "about 23 km (14 miles), the organiser's figure. Car hire, taxi or rideshare."
+              text: "about 14 miles (23 km), the organiser's figure. Car hire, taxi or rideshare."
             },
             {
               lead: "Hartsfield-Jackson Atlanta International Airport (ATL):",
@@ -727,7 +727,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How far is Birmingham airport?",
-      answer: "About 23 km (14 miles)."
+      answer: "About 14 miles (23 km)."
     },
     {
       question: "Is there a shuttle?",
@@ -736,7 +736,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How long is the track?",
-      answer: "3.7 km (2.3 miles), with 17 turns."
+      answer: "2.3 miles (3.7 km), with 17 turns."
     },
     { question: "Is there a lap record?", answer: "Not listed yet." },
     {
@@ -811,7 +811,7 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "plane",
       label: "Nearest airport",
       value: "Birmingham airport",
-      meta: "About 23 km (14 miles)"
+      meta: "About 14 miles (23 km)"
     },
     {
       icon: "ticket",

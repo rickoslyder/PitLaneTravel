@@ -21,14 +21,18 @@ const baseClassName =
 const buyClassName =
   "bg-cta text-cta-foreground hover:bg-cta-hover active:bg-cta-pressed"
 
-/** Ink on the paper deck; white over the photo. */
+/**
+ * Ink on the paper deck; white over the photo. On the deck the colours follow
+ * the theme (foreground and background swap in dark mode), so the button is
+ * paper-on-ink in light mode and ink-on-paper in dark mode and always shows.
+ */
 const inkClassName = {
-  deck: "bg-band-ink text-white hover:bg-band-ink/90",
+  deck: "bg-foreground text-background hover:bg-foreground/90",
   photo: "bg-white text-band-ink hover:bg-white/90"
 } as const
 
 const quietClassName = {
-  deck: "border-band-ink bg-transparent text-band-ink hover:bg-band-ink/5 hover:text-band-ink",
+  deck: "border-foreground bg-transparent text-foreground hover:bg-foreground/10 hover:text-foreground",
   photo:
     "border-white/75 bg-white/10 text-white shadow-none backdrop-blur-md hover:bg-white/20 hover:text-white"
 } as const

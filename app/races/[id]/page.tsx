@@ -180,7 +180,8 @@ export async function generateMetadata({
     raceName: race.name,
     series: race.series,
     circuitName: circuit?.name,
-    circuitLocation: circuit?.location
+    circuitLocation: circuit?.location,
+    season: race.season
   })
 
   const pathname = race.slug ? `/races/${race.slug}` : `/races/${id}`
@@ -191,7 +192,8 @@ export async function generateMetadata({
     dateLabel: race.date
       ? formatRaceCalendarDate(race.date, undefined, circuit?.timezone_id)
       : null,
-    circuitName: circuit?.name
+    circuitName: circuit?.name,
+    season: race.season
   })
   // The share card route draws the race name, date and circuit.
   const shareImage = {

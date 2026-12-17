@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type ReactNode } from "react"
-import { Check, Hourglass } from "lucide-react"
+import { Check, ChevronDown, Hourglass } from "lucide-react"
 import { StatusChip } from "@/components/races/ticket-status-chip"
 import type {
   IndyCarCurrency,
@@ -179,6 +179,8 @@ export function IndyCarSeatingPicker({
   checkedOn: string | null
 }) {
   const [selected, setSelected] = useState<string | null>(null)
+  // The stand table starts closed; choosing a zone opens it.
+  const [tableOpen, setTableOpen] = useState(false)
   const byZone = seating.pick === "zone"
   const shown = seating.stands.filter(
     stand => selected === null || stand.zoneId === selected
@@ -231,7 +233,10 @@ export function IndyCarSeatingPicker({
                   key={zone.id}
                   type="button"
                   aria-pressed={pressed}
-                  onClick={() => setSelected(pressed ? null : zone.id)}
+                  onClick={() => {
+                    setSelected(pressed ? null : zone.id)
+                    if (!pressed) setTableOpen(true)
+                  }}
                   className="indycar-toggle bg-card flex min-h-11 min-w-0 items-start gap-2.5 rounded-lg border p-2.5 text-left"
                 >
                   <span aria-hidden="true" className={NUMBER}>
@@ -282,13 +287,28 @@ export function IndyCarSeatingPicker({
               </p>
             ) : null}
           </div>
-          <StandTable
-            stands={seating.stands}
-            zones={seating.zones}
-            selected={selected}
-            currency={currency}
-            caption={`${tableTitle}: zone, price, cover and sale status`}
-          />
+          <details
+            className="rg-more"
+            data-more="stand-table"
+            open={tableOpen}
+            onToggle={event => setTableOpen(event.currentTarget.open)}
+          >
+            <summary>
+              <span>
+                Show all {seating.stands.length} stands, with prices and cover
+              </span>
+              <ChevronDown aria-hidden="true" />
+            </summary>
+            <div>
+              <StandTable
+                stands={seating.stands}
+                zones={seating.zones}
+                selected={selected}
+                currency={currency}
+                caption={`${tableTitle}: zone, price, cover and sale status`}
+              />
+            </div>
+          </details>
         </div>
       ) : null}
     </div>

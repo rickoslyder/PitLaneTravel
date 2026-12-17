@@ -3,6 +3,7 @@
  * Pure, so the lengths and wording rules can be unit tested.
  */
 
+import { formatDisplayDates } from "@/lib/brand-format"
 import { plainInline } from "@/lib/inline-markdown"
 
 export const STANDFIRST_MAX = 110
@@ -25,7 +26,10 @@ export interface Standfirst {
 export function heroStandfirst(
   source: string | null | undefined
 ): Standfirst | null {
-  const clean = source?.replace(/\s+/g, " ").trim()
+  // Dates read month first, whatever order the stored copy wrote them in.
+  const clean = source
+    ? formatDisplayDates(source).replace(/\s+/g, " ").trim()
+    : ""
   if (!clean) return null
   const first = /^(.+?[.!?])(?:\s|$)/.exec(clean)?.[1] ?? clean
   const text = first.trim()

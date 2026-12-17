@@ -198,7 +198,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Track",
-        text: "3.2 km (2 miles), 11 turns",
+        text: "2 miles (3.2 km), 11 turns",
         sourceUrl: INDYCAR_EVENT
       },
       {
@@ -705,7 +705,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       { label: "Type", text: "Temporary street circuit" },
       {
         label: "Length",
-        text: "3.2 km (2 miles)",
+        text: "2 miles (3.2 km)",
         sourceUrl: INDYCAR_EVENT
       },
       { label: "Turns", text: "11", sourceUrl: INDYCAR_EVENT },
@@ -718,7 +718,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       { label: "Venue address for GPS", text: VENUE_ADDRESS, wide: true },
       {
         label: "Nearest airports",
-        text: "Long Beach Airport (LGB), about 8.5 km (5 miles). Los Angeles International Airport (LAX), about 36.3 km (23 miles).",
+        text: "Long Beach Airport (LGB), about 5 miles (8.5 km). Los Angeles International Airport (LAX), about 23 miles (36.3 km).",
         wide: true
       },
       {
@@ -739,7 +739,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Length:",
-              text: "3.2 km (2 miles), as published by IndyCar."
+              text: "2 miles (3.2 km), as published by IndyCar."
             },
             { lead: "Turns:", text: "11." },
             {
@@ -776,11 +776,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Long Beach Airport (LGB):",
-              text: "about 8.5 km (5 miles), about 14 minutes by road. Taxi, rideshare or Long Beach Transit bus."
+              text: "about 5 miles (8.5 km), about 14 minutes by road. Taxi, rideshare or Long Beach Transit bus."
             },
             {
               lead: "Los Angeles International Airport (LAX):",
-              text: "about 36.3 km (23 miles), about 33 minutes by road. Car, rideshare, or the Metro A Line rail to downtown Long Beach."
+              text: "about 23 miles (36.3 km), about 33 minutes by road. Car, rideshare, or the Metro A Line rail to downtown Long Beach."
             },
             "These are map figures in normal traffic, not official figures. Race-weekend traffic will be slower."
           ]
@@ -896,19 +896,19 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Downtown Long Beach:",
-              text: "the circuit runs through downtown around the Convention Center. It is about 1.0 km (0.6 miles) away, and walkable from downtown hotels. The organiser lists its official hotel and others within walking distance on Ocean Boulevard, Pine Avenue, Bay Street and First Street."
+              text: "the circuit runs through downtown around the Convention Center. It is about 0.6 miles (1.0 km) away, and walkable from downtown hotels. The organiser lists its official hotel and others within walking distance on Ocean Boulevard, Pine Avenue, Bay Street and First Street."
             },
             {
               lead: "Queensway Drive:",
-              text: "the organiser lists hotels 1.6 km (1 mile) from the circuit."
+              text: "the organiser lists hotels 1 mile (1.6 km) from the circuit."
             },
             {
               lead: "Near Long Beach Airport:",
-              text: "the organiser lists hotels 8.5 km (5.3 miles) and 10 km (6.2 miles) from the circuit, on Lakewood Boulevard and Airport Plaza Drive."
+              text: "the organiser lists hotels 5.3 miles (8.5 km) and 6.2 miles (10 km) from the circuit, on Lakewood Boulevard and Airport Plaza Drive."
             },
             {
               lead: "Carson:",
-              text: "the organiser lists a hotel 14 km (8.7 miles) from the circuit."
+              text: "the organiser lists a hotel 8.7 miles (14 km) from the circuit."
             },
             {
               lead: "Belmont Shore and East Long Beach:",
@@ -949,11 +949,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How far is Long Beach Airport?",
-      answer: "About 8.5 km (5 miles), about 14 minutes by road."
+      answer: "About 5 miles (8.5 km), about 14 minutes by road."
     },
     {
       question: "How long is the track?",
-      answer: "3.2 km (2 miles), with 11 turns."
+      answer: "2 miles (3.2 km), with 11 turns."
     },
     {
       question: "Can I tailgate or camp?",
@@ -1145,7 +1145,7 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "plane",
       label: "Nearest airport",
       value: "Long Beach Airport (LGB)",
-      meta: "About 8.5 km (5 miles), about 14 minutes by road"
+      meta: "About 5 miles (8.5 km), about 14 minutes by road"
     },
     {
       icon: "ticket",
@@ -1267,22 +1267,22 @@ const TEMPLATE: IndyCarTemplate = {
     {
       name: "Downtown Long Beach",
       distanceKm: null,
-      note: "The circuit runs through downtown around the Convention Center. It is about 1.0 km (0.6 miles) away, and walkable from downtown hotels. The organiser lists its official hotel and others within walking distance on Ocean Boulevard, Pine Avenue, Bay Street and First Street."
+      note: "The circuit runs through downtown around the Convention Center. It is about 0.6 miles (1.0 km) away, and walkable from downtown hotels. The organiser lists its official hotel and others within walking distance on Ocean Boulevard, Pine Avenue, Bay Street and First Street."
     },
     {
       name: "Queensway Drive",
       distanceKm: null,
-      note: "The organiser lists hotels 1.6 km (1 mile) from the circuit."
+      note: "The organiser lists hotels 1 mile (1.6 km) from the circuit."
     },
     {
       name: "Near Long Beach Airport",
       distanceKm: null,
-      note: "The organiser lists hotels 8.5 km (5.3 miles) and 10 km (6.2 miles) from the circuit, on Lakewood Boulevard and Airport Plaza Drive."
+      note: "The organiser lists hotels 5.3 miles (8.5 km) and 6.2 miles (10 km) from the circuit, on Lakewood Boulevard and Airport Plaza Drive."
     },
     {
       name: "Carson",
       distanceKm: null,
-      note: "The organiser lists a hotel 14 km (8.7 miles) from the circuit."
+      note: "The organiser lists a hotel 8.7 miles (14 km) from the circuit."
     },
     {
       name: "Belmont Shore and East Long Beach",

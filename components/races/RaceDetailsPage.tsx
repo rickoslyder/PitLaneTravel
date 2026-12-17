@@ -31,7 +31,6 @@ import { guideSlugForRace } from "@/lib/race-guide-links"
 import { raceHasFinished } from "@/lib/finished-race"
 import { formatDayFirstDatesInText } from "@/lib/format-date"
 import {
-  itineraryTabHasData,
   reviewsTabHasData,
   scheduleTabHasData,
   type RaceScheduleSession
@@ -43,6 +42,9 @@ import { raceInfoParts } from "@/components/races/tabs/RaceInfoTab"
 import { RaceSectionNav } from "@/components/races/guide/race-section-nav"
 import { RaceGuideSection } from "@/components/races/guide/race-guide-section"
 import { RaceTravelPlan } from "@/components/races/guide/race-travel-plan"
+import { whatFansSayForRaceSlug } from "@/content/what-fans-say"
+import { MoreDisclosure } from "@/components/races/guide/more-disclosure"
+import { LocalAttractionsList } from "@/components/races/guide/local-attractions-list"
 import { stayWindow } from "@/lib/stay-window"
 import {
   airportsForCircuit,
@@ -112,10 +114,6 @@ const IndyCarRaceSummary = dynamic(() =>
   import("@/components/indycar/indycar-race-summary").then(
     mod => mod.IndyCarRaceSummary
   )
-)
-const RaceItinerary = dynamic(
-  () => import("./RaceItinerary").then(mod => mod.RaceItinerary),
-  { loading: () => <SectionLoadingSpinner /> }
 )
 
 interface RaceDetailsPageProps {
@@ -293,7 +291,9 @@ export function RaceDetailsPage({
     raceFacts
   })
   const hasSessions = scheduleTabHasData(scheduleSessions)
-  const hasItinerary = itineraryTabHasData(race.circuit?.local_attractions)
+  const attractionsList = (
+    <LocalAttractionsList attractions={race.circuit?.local_attractions} />
+  )
   const hasReviews = reviewsTabHasData(reviewCount)
 
   const seatsContent =
@@ -306,7 +306,10 @@ export function RaceDetailsPage({
       seriesSlug: race.series?.slug
     })
   )
-  const tipsContent = hasReviews || hasFanTips || Boolean(parts.fansSay)
+  // The block is an element even when the race has no fan reports, so ask the
+  // content, not the element: a Tips chip needs something behind it.
+  const hasFansSay = Boolean(whatFansSayForRaceSlug(race.slug))
+  const tipsContent = hasReviews || hasFanTips || hasFansSay
 
   const rendered: RaceGuideSectionId[] = ["glance"]
   if (experience) rendered.push("experience")
@@ -414,6 +417,7 @@ export function RaceDetailsPage({
           }}
           closed={finished || cancelled}
           raceDate={race.date}
+          stay={stay}
           navCta={navCta}
           ticketNotice={ticketsClosedNotice}
           ticketRows={
@@ -452,7 +456,13 @@ export function RaceDetailsPage({
                   base={parts.planBase}
                   airport={planAirport}
                 />
-                <TravelTab race={race} stay={stay} showFlights={!finished} />
+                <TravelTab
+                  race={race}
+                  stay={stay}
+                  showFlights={!finished}
+                  flightLink={false}
+                />
+                {attractionsList}
               </>
             ),
             tips: (
@@ -533,7 +543,15 @@ export function RaceDetailsPage({
                   ) : null}
                   {parts.circuitInfo}
                   {parts.trackMap}
-                  {parts.history}
+                  {parts.history ? (
+                    <MoreDisclosure
+                      label="circuit history"
+                      summary="Show the circuit history"
+                      name="circuit-history"
+                    >
+                      {parts.history}
+                    </MoreDisclosure>
+                  ) : null}
                   {parts.circuitGuide}
                 </div>
               </ErrorBoundary>
@@ -551,7 +569,15 @@ export function RaceDetailsPage({
                   circuitName={circuitName}
                 />
                 {parts.weekend}
-                {parts.howItWent}
+                {parts.howItWent ? (
+                  <MoreDisclosure
+                    label="how the race went"
+                    summary="Show how the last race went"
+                    name="how-it-went"
+                  >
+                    {parts.howItWent}
+                  </MoreDisclosure>
+                ) : null}
                 <WeatherAndSchedule race={race} showGenericSchedule={false} />
                 {!hasSessions && !(raceFacts?.sessions?.length ?? 0) ? (
                   <p className="rg-small" data-session-times-note="">
@@ -584,16 +610,16 @@ export function RaceDetailsPage({
                   <TravelTab race={race} stay={stay} showFlights={!finished} />
                   {parts.gettingThere}
                   {parts.whereToStay}
-                  {parts.gettingAround}
-                  {hasItinerary ? (
-                    <div
-                      data-stuck="true"
-                      className="group/tabs"
-                      data-race-itinerary=""
+                  {parts.gettingAround ? (
+                    <MoreDisclosure
+                      label="getting around"
+                      summary="Show how to get around on race weekend"
+                      name="getting-around"
                     >
-                      <RaceItinerary race={race} />
-                    </div>
+                      {parts.gettingAround}
+                    </MoreDisclosure>
                   ) : null}
+                  {attractionsList}
                 </div>
               )}
             </ErrorBoundary>
@@ -604,7 +630,15 @@ export function RaceDetailsPage({
               <ErrorBoundary>
                 <div className="space-y-8">
                   {fanTips}
-                  {parts.fansSay}
+                  {hasFansSay ? (
+                    <MoreDisclosure
+                      label="what fans say"
+                      summary="Show what fans say"
+                      name="fans-say"
+                    >
+                      {parts.fansSay}
+                    </MoreDisclosure>
+                  ) : null}
                   {hasReviews ? <ReviewSection raceId={race.id} /> : null}
                 </div>
               </ErrorBoundary>

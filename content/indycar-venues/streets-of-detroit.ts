@@ -77,7 +77,7 @@ export const DETROIT_2027_DISPLAY_TITLE = "Detroit Grand Prix 2027"
 
 /** Track length as IndyCar publishes it, in miles. */
 export const DETROIT_TRACK_LENGTH_MILES = 1.645
-/** The same length, kilometres first: "2.647 km (1.6 miles)". */
+/** The same length, kilometres first: "1.6 miles (2.647 km)". */
 export const DETROIT_TRACK_LENGTH_TEXT = publishedTrackLength(
   DETROIT_TRACK_LENGTH_MILES
 )
@@ -134,7 +134,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Distance",
-        text: "Not listed yet for 2027. In 2026: 100 laps, about 265 km (165 miles).",
+        text: "Not listed yet for 2027. In 2026: 100 laps, about 165 miles (265 km).",
         wide: true
       },
       { label: "Also on track", text: "INDY NXT by Firestone and IMSA" },
@@ -532,7 +532,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "The 2026 race was on Sunday, May 31, 2026, over 100 laps, about 265 km (165 miles)."
+          "The 2026 race was on Sunday, May 31, 2026, over 100 laps, about 165 miles (265 km)."
         ]
       },
       {
@@ -662,12 +662,12 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest airport",
-        text: "Detroit Metropolitan Airport (DTW), about 37.8 km (23 miles)",
+        text: "Detroit Metropolitan Airport (DTW), about 23 miles (37.8 km)",
         wide: true
       },
       {
         label: "Downtown",
-        text: "The circuit is in it. About 1.5 km (0.9 miles), about 1 minute by car (map figure).",
+        text: "The circuit is in it. About 0.9 miles (1.5 km), about 1 minute by car (map figure).",
         wide: true
       },
       {
@@ -700,7 +700,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "Race distance:",
-              text: "100 laps, about 265 km (165 miles) in 2026. 2027: Not listed yet."
+              text: "100 laps, about 165 miles (265 km) in 2026. 2027: Not listed yet."
             },
             { lead: "Lap record:", text: "Not listed yet." },
             {
@@ -724,7 +724,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Airport:",
-              text: "Detroit Metropolitan Airport (DTW) is about 37.8 km (23 miles) away, about 34 minutes by road. The DAX bus runs from the airport."
+              text: "Detroit Metropolitan Airport (DTW) is about 23 miles (37.8 km) away, about 34 minutes by road. The DAX bus runs from the airport."
             },
             {
               lead: "Detroit People Mover:",
@@ -836,11 +836,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Downtown Detroit:",
-              text: "the circuit is here. About 1.5 km (0.9 miles), about 1 minute by car, by the map figure."
+              text: "the circuit is here. About 0.9 miles (1.5 km), about 1 minute by car, by the map figure."
             },
             {
               lead: "Midtown and New Center:",
-              text: "about 5.5 km (3.4 miles), about 8 minutes by car."
+              text: "about 3.4 miles (5.5 km), about 8 minutes by car."
             }
           ]
         }
@@ -860,7 +860,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
   faq: [
     {
       question: "How far is the circuit from the airport?",
-      answer: "About 37.8 km (23 miles), about 34 minutes by road."
+      answer: "About 23 miles (37.8 km), about 34 minutes by road."
     },
     {
       question: "Can I drive to the circuit?",
@@ -962,7 +962,7 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "flag",
       label: "Laps and distance",
       value: null,
-      meta: "In 2026: 100 laps, about 265 km (165 miles).",
+      meta: "In 2026: 100 laps, about 165 miles (265 km).",
       link: { text: "IndyCar's 2027 Detroit page", url: INDYCAR_EVENT_2027 }
     },
     {

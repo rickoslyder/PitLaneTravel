@@ -188,12 +188,12 @@ describe("airport distances", () => {
       locations: [stored("BCN", "44.00")]
     })
     expect(displayDistanceKm(airport.distanceFromCircuit)).toBe(
-      "44.9 km (28 miles)"
+      "28 miles (44.9 km)"
     )
     const row = raceRow("Circuit de Barcelona-Catalunya", "barcelona")
     const travel = loadRacePageContent(row).travelContent!
     expect(travel.keyFacts.nearestAirports[0].distance).toBe(
-      "about 44.9 km (28 miles)"
+      "about 28 miles (44.9 km)"
     )
   })
 
@@ -204,7 +204,7 @@ describe("airport distances", () => {
       renderToStaticMarkup(createElement(TravelTab, { race }))
     ).replace(/\s+/g, " ")
     expect(text).toContain("BAH Airport (BAH)")
-    expect(text).toContain("32 km (20 miles)")
+    expect(text).toContain("20 miles (32 km)")
   })
 })
 

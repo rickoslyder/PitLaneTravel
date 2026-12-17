@@ -521,7 +521,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Length",
-        text: "3.17 km (2 miles), 12 turns",
+        text: "2 miles (3.17 km), 12 turns",
         sourceUrl: INDYCAR_EVENT_2027
       },
       {
@@ -548,7 +548,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest airport",
-        text: "Portland International Airport (PDX), about 18.1 km (11 miles)",
+        text: "Portland International Airport (PDX), about 11 miles (18.1 km)",
         wide: true
       }
     ]
@@ -563,7 +563,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Length:",
-              text: "3.17 km (2 miles), as published by IndyCar. The organiser gives 1.964 miles."
+              text: "2 miles (3.17 km), as published by IndyCar. The organiser gives 1.964 miles."
             },
             { lead: "Turns:", text: "12." },
             {
@@ -628,7 +628,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Airport:",
-              text: "Portland International Airport (PDX), about 18.1 km (11 miles), about 35 minutes by road. By light rail, take the MAX Red Line to Gateway or Rose Quarter, then change to the MAX Yellow Line to Delta Park/Vanport. You can also take a car or rideshare."
+              text: "Portland International Airport (PDX), about 11 miles (18.1 km), about 35 minutes by road. By light rail, take the MAX Red Line to Gateway or Rose Quarter, then change to the MAX Yellow Line to Delta Park/Vanport. You can also take a car or rideshare."
             }
           ]
         }
@@ -681,7 +681,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Hayden Island:",
-              text: "about 3.2 km (2.0 miles) from the track. The organiser's travel page names an official hotel partner here, the Holiday Inn Portland-Columbia Riverfront, about 3 km (2 miles) from the track."
+              text: "about 2.0 miles (3.2 km) from the track. The organiser's travel page names an official hotel partner here, the Holiday Inn Portland-Columbia Riverfront, about 2 miles (3 km) from the track."
             },
             { lead: "Downtown Portland:", text: "about 25 minutes by MAX." }
           ]
@@ -717,7 +717,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How far is the airport?",
-      answer: "About 18.1 km (11 miles), about 35 minutes by road."
+      answer: "About 11 miles (18.1 km), about 35 minutes by road."
     },
     {
       question: "Which I-5 exit do I use?",
@@ -726,7 +726,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How long is the track?",
-      answer: "3.17 km (2 miles), with 12 turns."
+      answer: "2 miles (3.17 km), with 12 turns."
     },
     { question: "Is there a lap record?", answer: "Not listed yet." }
   ],
@@ -822,7 +822,7 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "plane",
       label: "Nearest airport",
       value: "Portland International Airport (PDX)",
-      meta: "About 18.1 km (11 miles)"
+      meta: "About 11 miles (18.1 km)"
     },
     {
       icon: "train",
@@ -875,7 +875,7 @@ const TEMPLATE: IndyCarTemplate = {
     {
       name: "Hayden Island",
       distanceKm: 3.2,
-      note: "The organiser's travel page names an official hotel partner here, the Holiday Inn Portland-Columbia Riverfront, about 3 km (2 miles) from the track."
+      note: "The organiser's travel page names an official hotel partner here, the Holiday Inn Portland-Columbia Riverfront, about 2 miles (3 km) from the track."
     },
     { name: "Downtown Portland", distanceKm: null, note: "About 25 minutes by MAX." }
   ],

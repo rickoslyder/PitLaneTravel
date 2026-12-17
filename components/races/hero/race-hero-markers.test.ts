@@ -41,6 +41,32 @@ describe("race page hooks the browser specs rely on", () => {
     expect(nav).toContain("document.fonts")
   })
 
+  describe("secondary and ink buttons in dark mode", () => {
+    const css = read("styles/race-guide.css")
+    const cta = read("components/races/hero/HeroTicketCta.tsx")
+
+    it("colours the deck buttons from the theme, not a fixed dark token", () => {
+      const deck = [
+        /inkClassName = \{\s*deck: "([^"]*)"/.exec(cta)?.[1] ?? "",
+        /quietClassName = \{\s*deck: "([^"]*)"/.exec(cta)?.[1] ?? ""
+      ]
+      for (const classes of deck) {
+        expect(classes).not.toMatch(/band-ink|text-white|bg-white/)
+        expect(classes).toMatch(/foreground/)
+      }
+      // The quiet button keeps a visible one pixel border in both themes.
+      expect(deck[1]).toMatch(/border-foreground/)
+    })
+
+    it("fills the ink button from the theme tokens that swap in dark mode", () => {
+      expect(css).toMatch(
+        /\n\.rg-btn-ink \{[^}]*background: var\(--rg-ink\);[^}]*color: var\(--rg-paper\)/
+      )
+      expect(css).toMatch(/--rg-ink: hsl\(var\(--foreground\)\)/)
+      expect(css).toMatch(/--rg-paper: hsl\(var\(--background\)\)/)
+    })
+  })
+
   describe("tickets panels at phone width", () => {
     const css = read("styles/race-guide.css")
     const rule = (selector: string) => {

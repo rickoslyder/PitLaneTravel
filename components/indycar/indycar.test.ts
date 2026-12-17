@@ -574,7 +574,7 @@ describe("the built guides on their pages", () => {
     expect(racePage).toContain("Fan reports</span>")
     expect(racePage).not.toContain("No fan reports yet.")
     expect(racePage).not.toContain("data-indycar-where-to-watch")
-    expect(circuitPage).toContain("4.657 km (2.9 miles)")
+    expect(circuitPage).toContain("2.9 miles (4.657 km)")
     expect(circuitPage).toContain(
       "This section covers IndyCar only. Formula 1 and MotoGP race here too"
     )
@@ -713,7 +713,7 @@ describe("withIndyCarFaqJsonLd", () => {
     ])
     expect(entities[1].acceptedAnswer).toEqual({
       "@type": "Answer",
-      text: "About 10 km (6 miles)."
+      text: "About 6 miles (10 km)."
     })
     expect(faq.mainEntity).toHaveLength(1)
   })

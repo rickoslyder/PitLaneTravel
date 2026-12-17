@@ -9,6 +9,7 @@ import {
   parsePrice,
   raceTicketsForRace,
   sellerDisclosure,
+  groupedAmount,
   type TicketRowInput
 } from "./race-tickets-view-model"
 
@@ -603,5 +604,14 @@ describe("heroTicketLine", () => {
     const line = heroTicketLine(register)
     expect(line?.long).toMatch(/on sale|Not on general sale yet/)
     expect(line?.short).toBe(line?.long)
+  })
+})
+
+describe("groupedAmount", () => {
+  it("groups thousands with or without cents", () => {
+    expect(groupedAmount(1043.71)).toBe("1,043.71")
+    expect(groupedAmount(2087)).toBe("2,087")
+    expect(groupedAmount(55)).toBe("55")
+    expect(groupedAmount(86.5)).toBe("86.50")
   })
 })

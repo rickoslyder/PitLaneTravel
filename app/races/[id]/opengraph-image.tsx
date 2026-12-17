@@ -83,7 +83,8 @@ export default async function Image({
     dateLabel: race?.date
       ? formatRaceCalendarDate(race.date, undefined, race.circuit?.timezone_id)
       : null,
-    circuitName: race?.circuit?.name
+    circuitName: race?.circuit?.name,
+    season: race?.season
   })
   const [archivo, inter500, inter600, inter700, outline] = await Promise.all([
     font("og-Archivo-700.woff"),
@@ -93,8 +94,12 @@ export default async function Image({
     outlineFor(race?.circuit?.name)
   ])
   const [boxW, boxH] = outline.viewBox
-  const drawingHeight = 760
-  const drawingWidth = Math.round((drawingHeight * boxW) / boxH)
+  // The drawing sits in the right-hand part of the card, from x = 660, so it
+  // never runs behind the title or the date and circuit lines.
+  const drawingBox = 500
+  const drawingScale = Math.min(drawingBox / boxW, drawingBox / boxH)
+  const drawingWidth = Math.round(boxW * drawingScale)
+  const drawingHeight = Math.round(boxH * drawingScale)
 
   return new ImageResponse(
     (
@@ -110,30 +115,43 @@ export default async function Image({
           overflow: "hidden"
         }}
       >
-        <svg
-          width={drawingWidth}
-          height={drawingHeight}
-          viewBox={`0 0 ${boxW} ${boxH}`}
-          style={{ position: "absolute", right: -260, top: -60, opacity: 0.55 }}
+        <div
+          style={{
+            position: "absolute",
+            left: 660,
+            top: 0,
+            width: 540,
+            height: 630,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center"
+          }}
         >
-          {outline.paths.map(d => (
-            <path
-              key={d}
-              d={d}
-              fill="none"
-              stroke={COPPER}
-              strokeWidth={14}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          ))}
-        </svg>
+          <svg
+            width={drawingWidth}
+            height={drawingHeight}
+            viewBox={`0 0 ${boxW} ${boxH}`}
+            style={{ opacity: 0.7 }}
+          >
+            {outline.paths.map(d => (
+              <path
+                key={d}
+                d={d}
+                fill="none"
+                stroke={COPPER}
+                strokeWidth={14}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            ))}
+          </svg>
+        </div>
         <div
           style={{
             display: "flex",
             flexDirection: "column",
             justifyContent: "space-between",
-            padding: "64px 72px",
+            padding: "52px 72px 56px",
             width: "100%",
             height: "100%"
           }}
@@ -151,8 +169,8 @@ export default async function Image({
             </div>
             <div
               style={{
-                marginTop: 28,
-                maxWidth: 860,
+                marginTop: 24,
+                width: 620,
                 fontFamily: "Archivo",
                 fontWeight: 700,
                 fontSize: copy.titleSizePx,
@@ -162,17 +180,28 @@ export default async function Image({
             >
               {copy.title}
             </div>
-            {copy.meta ? (
+            {copy.metaLines.length > 0 ? (
               <div
                 style={{
-                  marginTop: 28,
-                  maxWidth: 860,
-                  fontSize: 42,
-                  fontWeight: 500,
-                  lineHeight: 1.2
+                  marginTop: 24,
+                  width: 620,
+                  display: "flex",
+                  flexDirection: "column"
                 }}
               >
-                {copy.meta}
+                {copy.metaLines.map(line => (
+                  <div
+                    key={line}
+                    style={{
+                      fontSize: 38,
+                      fontWeight: 500,
+                      lineHeight: 1.25,
+                      whiteSpace: "nowrap"
+                    }}
+                  >
+                    {line}
+                  </div>
+                ))}
               </div>
             ) : null}
           </div>
@@ -182,7 +211,7 @@ export default async function Image({
                 width: 220,
                 height: 7,
                 background: COPPER,
-                marginBottom: 28
+                marginBottom: 24
               }}
             />
             <div

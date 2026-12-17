@@ -40,7 +40,7 @@
       },
       {
         "name": "Near the airport",
-        "summary": "About 21.6 km (13 miles) from the speedway, about 27 minutes by car. The airport shuttle lot is here."
+        "summary": "About 13 miles (21.6 km) from the speedway, about 27 minutes by car. The airport shuttle lot is here."
       }
     ]
   },
@@ -58,11 +58,11 @@
           "items": [
             {
               "label": "Indianapolis International Airport (IND)",
-              "text": "About 21.6 km (13 miles), about 27 minutes by car. Go by car or rideshare, or on Indy 500 day take the official race-day shuttle from the airport lot."
+              "text": "About 13 miles (21.6 km), about 27 minutes by car. Go by car or rideshare, or on Indy 500 day take the official race-day shuttle from the airport lot."
             },
             {
               "label": "Chicago O'Hare International (ORD)",
-              "text": "About 322.6 km (200 miles), about 4 hours 20 minutes by car. Hire a car and take the I-65."
+              "text": "About 200 miles (322.6 km), about 4 hours 20 minutes by car. Hire a car and take the I-65."
             }
           ],
           "body": "Allow much longer on Indy 500 day.",
@@ -149,7 +149,7 @@
         {
           "id": "near-the-airport",
           "title": "Near the airport",
-          "body": "About 21.6 km (13 miles) from the speedway, about 27 minutes by car. The airport shuttle lot is here."
+          "body": "About 13 miles (21.6 km) from the speedway, about 27 minutes by car. The airport shuttle lot is here."
         }
       ]
     }

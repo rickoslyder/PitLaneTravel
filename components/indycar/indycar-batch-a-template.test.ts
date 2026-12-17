@@ -232,10 +232,10 @@ describe("batch A tickets and stands", () => {
     expect(text).not.toContain("Nearest airport Not listed yet")
     expect(html.match(/data-tile-state="pending"/g)).toHaveLength(1)
     expect(text).toContain(
-      "Airports Dallas Fort Worth International Airport (DFW) About 20.9 km (13 miles) About 23 minutes by road. Hire a car, or take a taxi or rideshare."
+      "Airports Dallas Fort Worth International Airport (DFW) About 13 miles (20.9 km) About 23 minutes by road. Hire a car, or take a taxi or rideshare."
     )
     expect(text).toContain(
-      "Dallas Love Field (DAL) About 34.7 km (22 miles) About 33 minutes by road. Hire a car, or take a taxi or rideshare."
+      "Dallas Love Field (DAL) About 22 miles (34.7 km) About 33 minutes by road. Hire a car, or take a taxi or rideshare."
     )
   })
 

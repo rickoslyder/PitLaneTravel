@@ -110,7 +110,7 @@ const RACE_PAGE: IndyCarRacePage = {
       { label: "On TV", text: "FOX", sourceUrl: INDYCAR_KANSAS_2027 },
       {
         label: "Track",
-        text: "2.4 km (1.5-mile) tri-oval",
+        text: "1.5-mile (2.4 km) tri-oval",
         sourceUrl: TRACK_HISTORY
       },
       {
@@ -468,7 +468,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Layout",
-        text: "2.4 km (1.5-mile) tri-oval",
+        text: "1.5-mile (2.4 km) tri-oval",
         sourceUrl: TRACK_HISTORY
       },
       {
@@ -494,7 +494,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest airport",
-        text: "Kansas City International Airport (MCI), about 37.4 km (23 miles)",
+        text: "Kansas City International Airport (MCI), about 23 miles (37.4 km)",
         wide: true
       }
     ]
@@ -507,7 +507,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       {
         list: {
           items: [
-            { lead: "Layout:", text: "a 2.4 km (1.5-mile) tri-oval." },
+            { lead: "Layout:", text: "a 1.5-mile (2.4 km) tri-oval." },
             {
               lead: "Banking:",
               text: "17–20 degrees in the turns, 9–11 degrees on the frontstretch and 5 degrees on the backstretch."
@@ -664,7 +664,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How far is the circuit from the airport?",
-      answer: "About 37.4 km (23 miles), about 32 minutes by road."
+      answer: "About 23 miles (37.4 km), about 32 minutes by road."
     },
     {
       question: "Which highway exit do I take?",
@@ -683,7 +683,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How big is the track?",
-      answer: "A 2.4 km (1.5-mile) tri-oval."
+      answer: "A 1.5-mile (2.4 km) tri-oval."
     },
     { question: "Is there a lap record?", answer: "Not listed yet." }
   ],

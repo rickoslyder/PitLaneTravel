@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs"
+import { existsSync, readFileSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { raceInfoTabHasData } from "./RaceInfoTab"
@@ -82,32 +82,24 @@ describe("raceInfoTabHasData", () => {
 describe("race page layout wiring", () => {
   const root = process.cwd()
 
-  it("renders a section only when it has content, and keeps itinerary chrome below the jump nav", () => {
+  it("renders a section only when it has content, and has no itinerary builder", () => {
     const details = readFileSync(
       path.join(root, "components/races/RaceDetailsPage.tsx"),
       "utf8"
     )
-    const itinerary = readFileSync(
-      path.join(root, "components/races/RaceItinerary.tsx"),
-      "utf8"
-    )
-    const sheet = readFileSync(path.join(root, "styles/race-guide.css"), "utf8")
 
     // A chip exists only for a section that renders.
     expect(details).toMatch(/guideNavItems\(rendered\)/)
     expect(details).toMatch(/seatsContent \? \(/)
     expect(details).toMatch(/tipsContent \? \(/)
-    expect(details).toMatch(/itineraryTabHasData/)
-    expect(details).toMatch(/data-stuck="true"/)
     expect(details).not.toMatch(/ResizeObserver/)
 
-    // The itinerary's sticky chrome reads the nav height from one token.
-    expect(sheet).toMatch(/--race-tab-bar-height:\s*var\(--race-nav-height\)/)
-    expect(itinerary).toMatch(/data-itinerary-sticky-chrome/)
-    expect(itinerary).toMatch(/--race-tab-bar-height/)
-    expect(itinerary).toMatch(/sticky z-30/)
-    expect(itinerary).toMatch(/group-data-\[stuck=false\]\/tabs:invisible/)
-    expect(itinerary).toMatch(/100dvh/)
-    expect(itinerary).toMatch(/500px/)
+    // The saved-itinerary tab widget is gone from the race page; the things
+    // to do stay as a plain list behind a closed disclosure.
+    expect(details).not.toMatch(/RaceItinerary/)
+    expect(details).toMatch(/LocalAttractionsList/)
+    expect(
+      existsSync(path.join(root, "components/races/RaceItinerary.tsx"))
+    ).toBe(false)
   })
 })

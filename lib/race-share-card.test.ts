@@ -3,6 +3,8 @@ import {
   FALLBACK_OUTLINE,
   raceShareTitle,
   shareCardCopy,
+  shortRaceName,
+  titleLineCount,
   trackOutlinePaths
 } from "./race-share-card"
 
@@ -14,9 +16,7 @@ describe("share card copy", () => {
       dateLabel: "May 30, 2027",
       circuitName: "Indianapolis Motor Speedway"
     })
-    expect(copy.socialTitle).toBe(
-      "Indianapolis 500: tickets, where to sit and travel guide"
-    )
+    expect(copy.socialTitle).toBe("Indianapolis 500")
     expect(copy.eyebrow).toBe("INDYCAR · RACE GUIDE")
     expect(copy.meta).toBe("May 30, 2027 · Indianapolis Motor Speedway")
     expect(copy.alt).toContain("May 30, 2027")
@@ -28,10 +28,39 @@ describe("share card copy", () => {
     const long = shareCardCopy({
       raceName: "Grand Prix of the Netherlands 2027"
     })
-    expect(long.titleSizePx).toBe(88)
+    expect(long.titleSizePx).toBeLessThan(112)
+    expect(titleLineCount(long.title, long.titleSizePx)).toBeLessThanOrEqual(2)
     const huge = shareCardCopy({ raceName: "A".repeat(90) })
     expect(huge.title.length).toBeLessThanOrEqual(64)
     expect(huge.title.endsWith("…")).toBe(true)
+  })
+
+  it("shortens sponsor tails and ordinal prefixes and adds the season", () => {
+    expect(
+      shortRaceName(
+        "111th Running of the Indianapolis 500 presented by Gainbridge",
+        2027
+      )
+    ).toBe("Indianapolis 500 2027")
+    expect(shortRaceName("Australian Grand Prix 2027", 2027)).toBe(
+      "Australian Grand Prix 2027"
+    )
+    expect(shortRaceName("Road America 500 powered by Acme", 2027)).toBe(
+      "Road America 500 2027"
+    )
+    const card = shareCardCopy({
+      raceName: "111th Running of the Indianapolis 500 presented by Gainbridge",
+      season: 2027,
+      dateLabel: "May 30, 2027",
+      circuitName: "Indianapolis Motor Speedway"
+    })
+    expect(card.title).toBe("Indianapolis 500 2027")
+    expect(card.socialTitle).toBe("Indianapolis 500 2027")
+    expect(card.metaLines).toEqual([
+      "May 30, 2027",
+      "Indianapolis Motor Speedway"
+    ])
+    expect(titleLineCount(card.title, card.titleSizePx)).toBeLessThanOrEqual(2)
   })
 
   it("leaves out missing meta parts and never mentions tickets status", () => {

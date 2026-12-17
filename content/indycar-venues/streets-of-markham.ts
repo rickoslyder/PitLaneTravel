@@ -461,7 +461,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         wide: true
       },
       { label: "Address", text: "16 Main Street, Unionville, ON L3R 0W7" },
-      { label: "Length", text: "3.52 km (2.2 miles), 12 turns" },
+      { label: "Length", text: "2.2 miles (3.52 km), 12 turns" },
       {
         label: "Pit lane",
         text: "Double-sided, in the Unionville GO car park"
@@ -475,7 +475,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest big airports",
-        text: "Toronto Pearson (YYZ), about 45.8 km (28 miles) and Billy Bishop Toronto City (YTZ), about 34.6 km (21 miles)",
+        text: "Toronto Pearson (YYZ), about 28 miles (45.8 km) and Billy Bishop Toronto City (YTZ), about 21 miles (34.6 km)",
         wide: true
       },
       { label: "Nearest station", text: "Unionville GO" }
@@ -488,7 +488,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       {
         list: {
           items: [
-            { lead: "Length:", text: "3.52 km (2.2 miles)." },
+            { lead: "Length:", text: "2.2 miles (3.52 km)." },
             { lead: "Turns:", text: "12." },
             {
               lead: "Type:",
@@ -577,10 +577,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         table: {
           columns: ["Airport", "Distance", "Drive time"],
           rows: [
-            ["Toronto Pearson (YYZ)", "45.8 km (28 miles)", "About 44 minutes"],
+            ["Toronto Pearson (YYZ)", "28 miles (45.8 km)", "About 44 minutes"],
             [
               "Billy Bishop Toronto City (YTZ)",
-              "34.6 km (21 miles)",
+              "21 miles (34.6 km)",
               "About 33 minutes"
             ]
           ]
@@ -662,7 +662,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How long is the track?",
-      answer: "3.52 km (2.2 miles), with 12 turns."
+      answer: "2.2 miles (3.52 km), with 12 turns."
     },
     {
       question: "How do I get there from Toronto?",
@@ -674,7 +674,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How far is Toronto Pearson?",
-      answer: "About 45.8 km (28 miles), about 44 minutes by road."
+      answer: "About 28 miles (45.8 km), about 44 minutes by road."
     }
   ],
   sources: {

@@ -47,8 +47,8 @@ export function IndyCarPriceCards({
             card.featured && "indycar-featured"
           )}
         >
-          <h3 className="text-muted-foreground flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide">
-            <Ticket aria-hidden="true" className="size-4 shrink-0" />
+          <h3 className="rg-card-title flex items-start gap-2">
+            <Ticket aria-hidden="true" className="mt-1 size-4 shrink-0" />
             <span className="min-w-0 break-words">{card.title}</span>
           </h3>
           {card.price === null ? (

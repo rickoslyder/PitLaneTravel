@@ -90,7 +90,7 @@ describe("venue race page layout", () => {
         /\b\d{1,2} (?:May|July|March|December) 20\d\d/
       )
     }
-    expect(visible(indy)).toContain("About 21.6 km (13 miles)")
+    expect(visible(indy)).toContain("About 13 miles (21.6 km)")
   })
 
   it("keeps FAQ answers in the page with the first one open", () => {
@@ -142,10 +142,8 @@ describe("Indianapolis 500 page", () => {
       scheduleProvisional: false,
       lowestPrice: { amount: 55, currency: "USD", blankReason: null }
     })
-    expect(formatDistanceKm(805, { approximate: true, style: "long" })).toBe(
-      "about 805 km (500 miles)"
-    )
-    expect(visible(indy)).toContain("200 laps, about 805 km (500 miles)")
+    expect(formatDistanceKm(805, { style: "long" })).toBe("500 miles (805 km)")
+    expect(visible(indy)).toContain("200 laps, 500 miles (805 km)")
   })
 
   it("maps a stand only where its zone is known", () => {

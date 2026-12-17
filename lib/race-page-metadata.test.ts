@@ -30,13 +30,13 @@ describe("race page metadata", () => {
     })
 
     expect(copy.title).toBe("24 Hours of Le Mans 2026: Race Weekend Guide")
-    expect(copy.openGraph.title).toBe(
-      "24 Hours of Le Mans 2026: tickets, where to sit and travel guide"
-    )
+    expect(copy.openGraph.title).toBe("24 Hours of Le Mans 2026")
     expect(copy.description).toContain("Circuit de la Sarthe")
     expect(copy.description).toContain("in Le Mans")
     expect(copy.description).toContain("unforgettable WEC weekend")
-    expect(copy.openGraph.description).toBe(copy.description)
+    expect(copy.openGraph.description).toBe(
+      "Plan your trip to the 24 Hours of Le Mans 2026 at Circuit de la Sarthe in Le Mans: tickets, the race weekend and travel."
+    )
     expect(copy.seriesHeading).toBe("WEC")
     expect(copy.title).not.toContain("F1")
     expect(copy.description).not.toMatch(/\bF1\b/)
@@ -60,13 +60,12 @@ describe("race page metadata", () => {
     })
 
     expect(copy.title).toBe("Australian Grand Prix 2026: Race Weekend Guide")
-    expect(copy.openGraph.title).toBe(
-      "Australian Grand Prix 2026: tickets, where to sit and travel guide"
-    )
+    expect(copy.openGraph.title).toBe("Australian Grand Prix 2026")
     expect(copy.description).toContain("Albert Park Circuit")
     expect(copy.description).toContain("in Melbourne")
     expect(copy.description).toContain("unforgettable F1 weekend")
-    expect(copy.openGraph.description).toBe(copy.description)
+    expect(copy.openGraph.description).not.toContain("&")
+    expect(copy.openGraph.description).not.toMatch(/flights|accommodation/i)
     expect(copy.seriesHeading).toBe("F1")
     expect(copy.title).not.toContain("F1 Race Weekend Guide")
     expect(buildRaceHistoryHeading(f1)).toBe(
@@ -95,6 +94,19 @@ describe("race page metadata", () => {
     expect(copy.description).not.toContain("Brands Hatch")
     expect(copy.title).not.toMatch(/\bF1\b/)
     expect(copy.description).not.toMatch(/\bF1\b/)
+  })
+
+  it("uses a short dated name for the share title", () => {
+    const copy = buildRacePageMetadata({
+      raceName: "111th Running of the Indianapolis 500 presented by Gainbridge",
+      series: null,
+      circuitName: "Indianapolis Motor Speedway",
+      circuitLocation: "Indianapolis",
+      season: 2027
+    })
+
+    expect(copy.openGraph.title).toBe("Indianapolis 500 2027")
+    expect(copy.openGraph.description).toContain("Indianapolis 500 2027")
   })
 
   it("does not call an unknown series F1", () => {

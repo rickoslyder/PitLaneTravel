@@ -422,7 +422,7 @@ function productFromRow(
       kind === "admission" && admitsRaceDay({ name, days, raceDate }),
     days,
     priceText: Number.isFinite(price)
-      ? `${currency ? `${currency} ` : ""}${price}`
+      ? `${currency ? `${currency} ` : ""}${groupedAmount(price)}`
       : null,
     amount: Number.isFinite(price) && price > 0 ? price : null,
     currency,
@@ -558,11 +558,23 @@ function shortTierName(name: string): string {
   return first.charAt(0).toUpperCase() + first.slice(1)
 }
 
+/** 1043.71 becomes "1,043.71"; whole amounts have no decimals: "2,087". */
+export function groupedAmount(amount: number): string {
+  return amount.toLocaleString("en-US", {
+    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
+    maximumFractionDigits: 2
+  })
+}
+
 function twoFor(amount: number, currency: string | null): string {
   const total = amount * 2
+  // Thousands are grouped whether or not there are cents: US$2,087.42.
   const formatted = Number.isInteger(total)
     ? total.toLocaleString("en-US")
-    : total.toFixed(2)
+    : total.toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })
   return `${currency ?? ""}${formatted}`
 }
 

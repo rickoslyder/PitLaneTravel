@@ -153,14 +153,15 @@ describe("race hero photograph scrim contrast", () => {
     Number(match[1])
   )
   const wash = 0.3
-  // Where the text sits: the 0.72 stop on a phone, the 0.62 stop on a desktop.
-  const textBand = 0.62
+  // Where the text sits, eyebrow row included: the 0.58 stop on a phone and
+  // the 0.5 stop on a desktop, where the side wash adds to it.
+  const textBand = 0.5
   const behindText = over("#14110e", textBand, over("#000000", wash, "#ffffff"))
 
   it("uses a fixed ink scrim, never a theme colour, behind the hero text", () => {
     expect(stops.length).toBeGreaterThanOrEqual(8)
     expect(stops).toContain(0.88)
-    expect(stops).toContain(0.86)
+    expect(stops).toContain(0.74)
     expect(block).not.toContain("--background")
     expect(hero).toContain(
       '<div className="rg-hero-scrim" aria-hidden="true" />'

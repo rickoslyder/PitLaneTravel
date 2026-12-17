@@ -497,7 +497,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "How far is the track from St. Louis?",
       answer:
-        "About 11 km (7 miles) from downtown St. Louis by road, about 14 minutes. See Getting there below."
+        "About 7 miles (11 km) from downtown St. Louis by road, about 14 minutes. See Getting there below."
     }
   ],
   sources: {
@@ -573,13 +573,13 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Layout",
-        text: "2.0 km (1.2 miles) oval, officially 1.25 miles, egg-shaped, with varying banking",
+        text: "1.2 miles (2.0 km) oval, officially 1.25 miles, egg-shaped, with varying banking",
         wide: true,
         sourceUrl: INDYCAR_EVENT_2027
       },
       {
         label: "Also on site",
-        text: "A quarter-mile drag strip and a 3.2 km (2.0-mile) road course",
+        text: "A quarter-mile drag strip and a 2.0-mile (3.2 km) road course",
         wide: true,
         sourceUrl: RACEWAY
       },
@@ -596,10 +596,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest airport",
-        text: "St. Louis Lambert, about 30 km (19 miles)",
+        text: "St. Louis Lambert, about 19 miles (30 km)",
         wide: true
       },
-      { label: "Downtown St. Louis", text: "About 11 km (7 miles)", wide: true }
+      { label: "Downtown St. Louis", text: "About 7 miles (11 km)", wide: true }
     ]
   },
   trackFacts: {
@@ -612,7 +612,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Layout:",
-              text: "a 2.0 km (1.2 miles) oval, officially 1.25 miles, egg-shaped, with varying banking."
+              text: "a 1.2 miles (2.0 km) oval, officially 1.25 miles, egg-shaped, with varying banking."
             },
             {
               lead: "Race distance:",
@@ -620,7 +620,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "Also on site:",
-              text: "a quarter-mile (about 0.4 km) drag strip and a 3.2 km (2.0-mile) road course."
+              text: "a quarter-mile (about 0.4 km) drag strip and a 2.0-mile (3.2 km) road course."
             },
             { lead: "Size:", text: "700 acres (about 283 hectares)." },
             {
@@ -652,11 +652,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "St. Louis Lambert airport:",
-              text: "about 30 km (19 miles), about 29 minutes by road. Take I-70 East across the Stan Musial Veterans Memorial Bridge, then I-55 North, and leave at the IL-203 North exit."
+              text: "about 19 miles (30 km), about 29 minutes by road. Take I-70 East across the Stan Musial Veterans Memorial Bridge, then I-55 North, and leave at the IL-203 North exit."
             },
             {
               lead: "Downtown St. Louis:",
-              text: "about 11 km (7 miles), about 14 minutes by road."
+              text: "about 7 miles (11 km), about 14 minutes by road."
             }
           ]
         }
@@ -730,11 +730,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Downtown St. Louis:",
-              text: "about 11 km (7 miles), about 14 minutes by road."
+              text: "about 7 miles (11 km), about 14 minutes by road."
             },
             {
               lead: "Collinsville, Illinois:",
-              text: "about 17.7 km (11 miles), about 19 minutes by road."
+              text: "about 11 miles (17.7 km), about 19 minutes by road."
             }
           ]
         }
@@ -768,11 +768,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How far is it from St. Louis airport?",
-      answer: "About 30 km (19 miles), about 29 minutes by road."
+      answer: "About 19 miles (30 km), about 29 minutes by road."
     },
     {
       question: "How far is it from downtown St. Louis?",
-      answer: "About 11 km (7 miles), about 14 minutes by road."
+      answer: "About 7 miles (11 km), about 14 minutes by road."
     },
     {
       question: "Is there parking?",
@@ -787,7 +787,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       question: "Can I camp?",
       answer: "Yes. The raceway has camping. IndyCar weekend prices: Not listed yet."
     },
-    { question: "How long is the track?", answer: "2.0 km (1.2 miles), officially 1.25 miles." }
+    { question: "How long is the track?", answer: "1.2 miles (2.0 km), officially 1.25 miles." }
   ],
   sources: {
     intro: "Official pages, checked December 7, 2026.",

@@ -1,3 +1,7 @@
+import {
+  CappedItems,
+  MoreDisclosure
+} from "@/components/races/guide/more-disclosure"
 import { AirportLocatorMap } from "@/components/travel/airport-locator-map"
 import type { ReactNode } from "react"
 import Link from "next/link"
@@ -390,6 +394,15 @@ const SECTION_ICONS: Partial<
   "getting-around": Route
 }
 
+/** What the cards of a section are, for "Show all N ..." */
+const OTHER_CARD_LABEL: Partial<Record<RaceInfoFillSection["id"], string>> = {
+  "getting-there": "ways to get there",
+  "where-to-stay": "places to stay",
+  weekend: "weekend notes",
+  "how-it-went": "notes",
+  guides: "guides"
+}
+
 function InfoFillBody({
   section,
   cards,
@@ -409,6 +422,9 @@ function InfoFillBody({
   const airportCards = visibleCards.filter(card => card.kind === "airport")
   const otherCards = visibleCards.filter(card => card.kind !== "airport")
   const useAirportList = airportCards.length > 0
+  const cardKey = (card: RaceInfoFillCard, index: number) =>
+    `${card.kind}:${card.label}:${card.title ?? card.value ?? index}`
+  const otherLabel = OTHER_CARD_LABEL[section.id] ?? "details"
 
   return (
     <>
@@ -424,49 +440,54 @@ function InfoFillBody({
         <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
           <div>
             {otherCards.length > 0 ? (
-              <div className="mb-3 grid gap-3 sm:grid-cols-2">
-                {otherCards.map((card, index) => (
-                  <InfoFactCard
-                    key={`${card.kind}:${card.label}:${card.title ?? card.value ?? index}`}
-                    card={card}
-                  />
-                ))}
+              <div className="mb-3">
+                <CappedItems
+                  items={otherCards.map((card, index) => (
+                    <InfoFactCard key={cardKey(card, index)} card={card} />
+                  ))}
+                  label={otherLabel}
+                  name={`${section.id}-cards`}
+                />
               </div>
             ) : null}
-            <ul className="divide-border divide-y">
-              {airportCards.map((card, index) => (
-                <AirportFactRow
-                  key={`${card.kind}:${card.label}:${card.title ?? card.value ?? index}`}
-                  card={card}
-                />
+            <CappedItems
+              layout="list"
+              items={airportCards.map((card, index) => (
+                <AirportFactRow key={cardKey(card, index)} card={card} />
               ))}
-            </ul>
+              label="airports"
+              name={`${section.id}-airports`}
+            />
           </div>
           {locator && locator.latitude != null && locator.longitude != null ? (
-            <AirportLocatorMap
-              circuitName={locator.circuitName}
-              latitude={locator.latitude}
-              longitude={locator.longitude}
-              airports={airportCards.map(card => ({
-                name: card.title ?? card.label,
-                code: card.code,
-                label: card.label,
-                distance: card.value
-              }))}
-            />
+            <MoreDisclosure
+              label="airport map"
+              name={`${section.id}-airport-map`}
+            >
+              <AirportLocatorMap
+                circuitName={locator.circuitName}
+                latitude={locator.latitude}
+                longitude={locator.longitude}
+                airports={airportCards.map(card => ({
+                  name: card.title ?? card.label,
+                  code: card.code,
+                  label: card.label,
+                  distance: card.value
+                }))}
+              />
+            </MoreDisclosure>
           ) : showImage && section.image ? (
             <InfoImage image={section.image} />
           ) : null}
         </div>
       ) : otherCards.length > 0 ? (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {otherCards.map((card, index) => (
-            <InfoFactCard
-              key={`${card.kind}:${card.label}:${card.title ?? card.value ?? index}`}
-              card={card}
-            />
+        <CappedItems
+          items={otherCards.map((card, index) => (
+            <InfoFactCard key={cardKey(card, index)} card={card} />
           ))}
-        </div>
+          label={otherLabel}
+          name={`${section.id}-cards`}
+        />
       ) : null}
       {section.facts.length > 0 ? (
         <dl className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">

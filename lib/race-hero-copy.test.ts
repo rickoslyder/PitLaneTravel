@@ -68,3 +68,14 @@ describe("hero place and days", () => {
     expect(daysLines(1).long).toBe("1 day to race day")
   })
 })
+
+describe("heroStandfirst dates", () => {
+  it("writes day-first dates month first", () => {
+    const line = heroStandfirst(
+      "Dates are from the 2027 Formula 1 calendar published on 16 Sep 2026."
+    )
+    expect(line?.text).toBe(
+      "Dates are from the 2027 Formula 1 calendar published on September 16, 2026."
+    )
+  })
+})

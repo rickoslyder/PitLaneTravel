@@ -47,7 +47,7 @@ export const BARCELONA_2027_DISPLAY_TITLE =
   "IndyCar Grand Prix of Barcelona 2027"
 
 /** Open: the circuit, IndyCar and a map route give three distances. */
-export const BARCELONA_CITY_DISTANCE_TEXT = "About 25–32 km (16–20 miles)"
+export const BARCELONA_CITY_DISTANCE_TEXT = "About 16–20 miles (25–32 km)"
 
 /** Open: the Paddock Pass price and launch offer line. */
 export const BARCELONA_PADDOCK_PASS_TEXT =
@@ -529,7 +529,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       { label: "Opened", text: "1991", sourceUrl: INDYCAR_EVENT },
       {
         label: "Length",
-        text: "4.657 km (2.9 miles)",
+        text: "2.9 miles (4.657 km)",
         sourceUrl: INDYCAR_EVENT
       },
       {
@@ -550,7 +550,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest airport",
-        text: "Josep Tarradellas Barcelona-El Prat Airport (BCN), about 44.9 km (28 miles)",
+        text: "Josep Tarradellas Barcelona-El Prat Airport (BCN), about 28 miles (44.9 km)",
         wide: true
       },
       {
@@ -570,7 +570,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Length:",
-              text: "4.657 km (2.9 miles), as published by IndyCar."
+              text: "2.9 miles (4.657 km), as published by IndyCar."
             },
             { lead: "Opened:", text: "1991." },
             {
@@ -611,11 +611,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Josep Tarradellas Barcelona-El Prat Airport (BCN):",
-              text: "about 44.9 km (28 miles) from the circuit, about 40 minutes by road via the AP-7. The Montmeló town council gives the 40 minutes."
+              text: "about 28 miles (44.9 km) from the circuit, about 40 minutes by road via the AP-7. The Montmeló town council gives the 40 minutes."
             },
             {
               lead: "Girona-Costa Brava Airport (GRO):",
-              text: "about 73.6 km (46 miles), about 57 minutes by car."
+              text: "about 46 miles (73.6 km), about 57 minutes by car."
             },
             "IndyCar's site names both as the airports connected to the race."
           ]
@@ -696,19 +696,19 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Barcelona centre (Arc de Triomf and Estació del Nord):",
-              text: "about 27.7 km (17 miles), about 28 minutes by car. Trains and coaches to the circuit leave from here."
+              text: "about 17 miles (27.7 km), about 28 minutes by car. Trains and coaches to the circuit leave from here."
             },
             {
               lead: "Montmeló:",
-              text: "about 4.9 km (3.0 miles), about 9 minutes by car. The circuit's access page lists bus stops within walking distance."
+              text: "about 3.0 miles (4.9 km), about 9 minutes by car. The circuit's access page lists bus stops within walking distance."
             },
             {
               lead: "Granollers:",
-              text: "about 6.4 km (4.0 miles), about 12 minutes by car. It also has bus stops within walking distance."
+              text: "about 4.0 miles (6.4 km), about 12 minutes by car. It also has bus stops within walking distance."
             },
             {
               lead: "Lloret de Mar:",
-              text: "about 69 km (43 miles), about 55 minutes by car. A coach ran from here for the 2026 Formula 1 weekend."
+              text: "about 43 miles (69 km), about 55 minutes by car. A coach ran from here for the 2026 Formula 1 weekend."
             }
           ]
         }
@@ -736,7 +736,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How far is Barcelona airport?",
-      answer: "About 44.9 km (28 miles), about 40 minutes by road."
+      answer: "About 28 miles (44.9 km), about 40 minutes by road."
     },
     {
       question: "Is there a lap record?",
@@ -844,7 +844,7 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "plane",
       label: "Nearest airport",
       value: "Barcelona-El Prat (BCN)",
-      meta: "About 44.9 km (28 miles)"
+      meta: "About 28 miles (44.9 km)"
     },
     {
       icon: "ticket",

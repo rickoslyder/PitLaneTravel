@@ -354,11 +354,20 @@ export function FlightSearch({
             </div>
           </div>
 
+          {/* Black, never the red of buying, and enabled from the first
+              render: an incomplete form says what is missing. */}
           <Button
-            className="w-full"
+            className="bg-foreground text-background hover:bg-foreground/90 min-h-11 w-full"
             onClick={e => {
               e.preventDefault()
-              if (!origin || !selectedDestination || !departureDate) return
+              if (!origin) {
+                toast.error("Choose the airport you are flying from first")
+                return
+              }
+              if (!selectedDestination || !departureDate) {
+                toast.error("Choose where you are flying to and your dates")
+                return
+              }
               if (typeof onSearch === "function") {
                 onSearch({
                   origin,
@@ -369,9 +378,7 @@ export function FlightSearch({
                 })
               }
             }}
-            disabled={
-              !origin || !selectedDestination || !departureDate || isSearching
-            }
+            disabled={isSearching}
           >
             {isSearching ? "Searching..." : "Search Flights"}
           </Button>

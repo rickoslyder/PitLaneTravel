@@ -117,7 +117,7 @@ describe("buildRaceInfoFill", () => {
     const facts = fill.sections.find(s => s.id === "circuit-summary")!.facts
     expect(facts).toContainEqual({
       term: "Length",
-      text: "5.281 km (3.3 miles)"
+      text: "3.3 miles (5.281 km)"
     })
     expect(facts).toContainEqual({ term: "Layout", text: "16 corners" })
     expect(facts).not.toContainEqual({ term: "DRS zones", text: "2" })
@@ -210,8 +210,8 @@ describe("buildRaceInfoFill", () => {
       "Leipzig/Halle",
       "Prague Václav Havel"
     ])
-    expect(airports[0].value).toBe("95 km (59 miles)")
-    expect(airports[1].value).toBe("150 km (93 miles)")
+    expect(airports[0].value).toBe("59 miles (95 km)")
+    expect(airports[1].value).toBe("93 miles (150 km)")
     expect(airports.some(card => /km/.test(card.value ?? ""))).toBe(true)
     expect(
       getting.links.some(
@@ -591,7 +591,7 @@ describe("buildRaceInfoFill", () => {
     const fill = fillFrom(berlin)
     const circuit = fill.sections.find(s => s.id === "circuit-summary")!
     const length = circuit.cards.find(card => card.kind === "length")
-    expect(length?.value).toBe("2.374 km (1.5 miles)")
+    expect(length?.value).toBe("1.5 miles (2.374 km)")
     expect(JSON.stringify(circuit.cards)).not.toMatch(/2\.345/)
     expect(circuit.links.some(link => link.href.startsWith("https://"))).toBe(
       true
@@ -764,9 +764,9 @@ describe("buildRaceInfoFill", () => {
     const jerez = getting.cards.find(card => card.title === "Jerez Airport")
     const seville = getting.cards.find(card => card.title === "Seville Airport")
     expect(jerez?.label).toBe("Nearest airport")
-    expect(jerez?.value).toBe("18 km (11 miles)")
+    expect(jerez?.value).toBe("11 miles (18 km)")
     expect(JSON.stringify(jerez)).not.toMatch(/about 9 km|\b9 km\b/)
-    expect(seville?.value).toBe("95 km (59 miles)")
+    expect(seville?.value).toBe("59 miles (95 km)")
     expect(
       getting.links.some(
         link => link.href === "https://secure.worldsbk.com/en/event/JER/2026"

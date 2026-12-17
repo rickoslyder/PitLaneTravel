@@ -56,6 +56,9 @@ import {
   RaceGuideSection
 } from "@/components/races/guide/race-guide-section"
 import { RaceSectionNav } from "@/components/races/guide/race-section-nav"
+import { MoreDisclosure } from "@/components/races/guide/more-disclosure"
+import { FlightSearchLink } from "@/components/races/travel/flight-search-link"
+import type { StayWindow } from "@/lib/stay-window"
 import { RaceExperienceBand } from "@/components/races/guide/race-experience"
 import { indyCarExperience } from "./indycar-experience"
 import {
@@ -100,6 +103,8 @@ export type IndyCarRaceExtras = {
   closed?: boolean
   /** The race day, so tickets for other days are not counted as race-day entry. */
   raceDate?: string
+  /** The days to plan for; the flight link starts with them. */
+  stay?: StayWindow | null
   /** Race page content that belongs at the end of a section, by section. */
   extraSections?: Partial<Record<RaceGuideSectionId, ReactNode>>
   /** The jump nav is drawn by the race page, not by this template. */
@@ -210,6 +215,7 @@ export function IndyCarRaceTemplate({
   coordinates = null,
   closed = false,
   raceDate,
+  stay = null,
   extraSections,
   withoutNav = false,
   navCta = null
@@ -221,6 +227,10 @@ export function IndyCarRaceTemplate({
   const overview = INDYCAR_VENUE_PHOTOS[venue.slug]?.overview
   const seated = INDYCAR_VENUE_PHOTOS[venue.slug]?.["where-to-sit"]
   const checked = checkedDate(venue)
+  const bringCount = page.whatToBring.blocks.reduce(
+    (total, block) => total + ("list" in block ? block.list.items.length : 0),
+    0
+  )
   const seller = ticketKeyFact(raceSlug)
   const chip = ticketChip({ slug: raceSlug, finished: closed })
   const raceTickets = buildRaceTickets({
@@ -523,6 +533,12 @@ export function IndyCarRaceTemplate({
         title="Getting there and where to stay"
         lead={lead(gettingThereLead)}
       >
+        {!closed ? (
+          <FlightSearchLink
+            airportCode={template?.airports?.[0]?.code}
+            window={stay}
+          />
+        ) : null}
         <IndyCarGettingThere
           venue={venue}
           circuitType={circuitTypeForSlug(venue.slug)}
@@ -540,14 +556,33 @@ export function IndyCarRaceTemplate({
           section={page.raceDayTips}
           anchorPrefix={INDYCAR_RACE_ANCHOR}
         />
-        <IndyCarGuideSection
-          section={page.whatToBring}
-          anchorPrefix={INDYCAR_RACE_ANCHOR}
-        />
-        <IndyCarFanReports
-          fan={page.fansSay}
-          anchorPrefix={INDYCAR_RACE_ANCHOR}
-        />
+        <MoreDisclosure
+          label="what to bring"
+          summary={`Show ${page.whatToBring.title.toLowerCase()}${bringCount > 0 ? `: ${bringCount} items` : ""}`}
+          name="what-to-bring"
+        >
+          <IndyCarGuideSection
+            section={page.whatToBring}
+            anchorPrefix={INDYCAR_RACE_ANCHOR}
+          />
+        </MoreDisclosure>
+        {page.fansSay.cards.length > 0 ? (
+          <MoreDisclosure
+            label="fan reports"
+            summary={`Show ${page.fansSay.title.toLowerCase()}: ${page.fansSay.cards.length} reports`}
+            name="fans-say"
+          >
+            <IndyCarFanReports
+              fan={page.fansSay}
+              anchorPrefix={INDYCAR_RACE_ANCHOR}
+            />
+          </MoreDisclosure>
+        ) : (
+          <IndyCarFanReports
+            fan={page.fansSay}
+            anchorPrefix={INDYCAR_RACE_ANCHOR}
+          />
+        )}
         {fanTips}
         {page.faq.length > 0 ? (
           <div className="space-y-3" data-indycar-part="faq">

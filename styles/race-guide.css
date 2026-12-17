@@ -30,11 +30,14 @@
   --rg-on-ink-rule: #3b3530;
 }
 
-/* Type. Archivo is for H1 and H2 only, plus the editorial sketch. */
+/* Type. Archivo is for H1 and H2, ticket card headings and the editorial
+   sketch. */
 .rg-h1,
 .rg-h2,
 .rg-sketch,
-.rg-bignum {
+.rg-bignum,
+.rg-tier .rg-h3,
+.rg-card-title {
   font-family:
     var(--font-race-display), "Archivo Fallback", ui-sans-serif, system-ui,
     sans-serif;
@@ -77,6 +80,13 @@
 .rg-h2:focus-visible {
   outline: 2px solid var(--rg-copper);
   outline-offset: 4px;
+}
+
+.rg-card-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 .rg-h3 {
@@ -281,12 +291,14 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
+  /* Dark enough behind the eyebrow row too, which sits above the title. */
   background: linear-gradient(
     to top,
     rgb(20 17 14 / 0.88) 0%,
-    rgb(20 17 14 / 0.72) 30%,
-    rgb(20 17 14 / 0.35) 48%,
-    rgb(20 17 14 / 0) 62%
+    rgb(20 17 14 / 0.76) 32%,
+    rgb(20 17 14 / 0.58) 52%,
+    rgb(20 17 14 / 0.22) 68%,
+    rgb(20 17 14 / 0) 80%
   );
 }
 
@@ -295,10 +307,17 @@
     background:
       linear-gradient(
         to top right,
-        rgb(20 17 14 / 0.86) 0%,
-        rgb(20 17 14 / 0.62) 30%,
-        rgb(20 17 14 / 0.18) 55%,
-        rgb(20 17 14 / 0) 70%
+        rgb(20 17 14 / 0.88) 0%,
+        rgb(20 17 14 / 0.74) 32%,
+        rgb(20 17 14 / 0.5) 52%,
+        rgb(20 17 14 / 0.14) 72%,
+        rgb(20 17 14 / 0) 84%
+      ),
+      linear-gradient(
+        to right,
+        rgb(20 17 14 / 0.5) 0%,
+        rgb(20 17 14 / 0.3) 40%,
+        rgb(20 17 14 / 0) 62%
       ),
       linear-gradient(to top, rgb(20 17 14 / 0.55) 0%, rgb(20 17 14 / 0) 45%);
   }
@@ -537,7 +556,7 @@
 }
 
 .rg-deck .rg-btn {
-  padding: 0 0.625rem;
+  padding: 0.5rem 0.625rem;
   font-size: 0.9375rem;
 }
 

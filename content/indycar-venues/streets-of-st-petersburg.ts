@@ -233,7 +233,7 @@ const RACE_PAGE: IndyCarRacePage = {
       { label: "Race start", text: "Not announced yet" },
       {
         label: "Distance",
-        text: "Not announced yet. In 2026 the race was 100 laps, about 290 km (180 miles).",
+        text: "Not announced yet. In 2026 the race was 100 laps, about 180 miles (290 km).",
         wide: true,
         sourceUrl: INDYCAR_EVENT
       },
@@ -651,7 +651,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Length",
-        text: "2.9 km (1.8 miles)",
+        text: "1.8 miles (2.9 km)",
         sourceUrl: INDYCAR_EVENT_2026
       },
       {
@@ -667,7 +667,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest airports",
-        text: "Tampa International Airport (TPA), about 35.6 km (22 miles). St. Pete–Clearwater International Airport (PIE), about 21.5 km (13 miles).",
+        text: "Tampa International Airport (TPA), about 22 miles (35.6 km). St. Pete–Clearwater International Airport (PIE), about 13 miles (21.5 km).",
         wide: true
       },
       {
@@ -688,7 +688,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Length:",
-              text: "2.9 km (1.8 miles), as published by IndyCar."
+              text: "1.8 miles (2.9 km), as published by IndyCar."
             },
             { lead: "Turns:", text: "14, five left and nine right." },
             {
@@ -701,7 +701,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "Race distance:",
-              text: "not announced for 2027. The 2026 race was 100 laps, about 290 km (180 miles)."
+              text: "not announced for 2027. The 2026 race was 100 laps, about 180 miles (290 km)."
             },
             { lead: "Lap record:", text: "Not listed yet." }
           ]
@@ -725,11 +725,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Tampa International Airport (TPA):",
-              text: "about 35.6 km (22 miles), about 31 minutes by road. Car hire, taxi or rideshare."
+              text: "about 22 miles (35.6 km), about 31 minutes by road. Car hire, taxi or rideshare."
             },
             {
               lead: "St. Pete–Clearwater International Airport (PIE):",
-              text: "about 21.5 km (13 miles), about 21 minutes by road. Car hire, taxi or rideshare."
+              text: "about 13 miles (21.5 km), about 21 minutes by road. Car hire, taxi or rideshare."
             },
             "These are map figures in normal traffic, not official figures. Race-day traffic will be slower."
           ]
@@ -829,11 +829,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Downtown St. Petersburg:",
-              text: "the circuit is in downtown, about 1.0 km (0.6 miles) away, around Albert Whitted Park. The free Looper trolley links downtown hotels."
+              text: "the circuit is in downtown, about 0.6 miles (1.0 km) away, around Albert Whitted Park. The free Looper trolley links downtown hotels."
             },
             {
               lead: "St. Pete Beach:",
-              text: "about 17.0 km (11 miles), about 18 minutes by car. In 2026, the SunRunner ran between the beach and downtown every 15 minutes at peak times."
+              text: "about 11 miles (17.0 km), about 18 minutes by car. In 2026, the SunRunner ran between the beach and downtown every 15 minutes at peak times."
             }
           ]
         }
@@ -865,7 +865,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     {
       question: "How far is Tampa airport?",
       answer:
-        "About 35.6 km (22 miles), about 31 minutes by road in normal traffic."
+        "About 22 miles (35.6 km), about 31 minutes by road in normal traffic."
     },
     {
       question: "Where do I park?",
@@ -880,7 +880,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How long is the track?",
-      answer: "2.9 km (1.8 miles), with 14 turns."
+      answer: "1.8 miles (2.9 km), with 14 turns."
     }
   ],
   sources: {
@@ -989,7 +989,7 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "plane",
       label: "Nearest airport",
       value: "St. Pete–Clearwater International Airport (PIE)",
-      meta: "About 21.5 km (13 miles), about 21 minutes by road"
+      meta: "About 13 miles (21.5 km), about 21 minutes by road"
     },
     {
       icon: "ticket",
@@ -1119,7 +1119,7 @@ const TEMPLATE: IndyCarTemplate = {
     {
       name: "Downtown St. Petersburg",
       distanceKm: null,
-      note: "The circuit is in downtown, about 1.0 km (0.6 miles) away, around Albert Whitted Park. The free Looper trolley links downtown hotels."
+      note: "The circuit is in downtown, about 0.6 miles (1.0 km) away, around Albert Whitted Park. The free Looper trolley links downtown hotels."
     },
     {
       name: "St. Pete Beach",

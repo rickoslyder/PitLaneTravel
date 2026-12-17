@@ -1,13 +1,15 @@
 /**
- * One distance format for the site: kilometres first, miles in brackets.
+ * One distance format for the site: miles first, kilometres in brackets.
  *
- * - Tiles, rows and tables (short): "29 km (18 miles)".
- * - Sentences (long): "about 29 km (18 miles)", "500 m (about 0.5 miles)".
+ * - Tiles, rows and tables (short): "18 miles (29 km)".
+ * - Sentences (long): "about 17 miles (27 km)", "about 0.3 miles (0.5 km)".
  *
  * Kilometres keep the figure as given, so an official number is never
  * rounded. Miles are a conversion: whole miles from 5 miles up, and below
  * that one decimal place (half-up rounding), never snapped to a half mile and
- * never floored at 0.5.
+ * never floored at 0.5. An official figure that is already in miles (the
+ * Indianapolis 500 is "500 miles") is written as given, with the kilometres
+ * after it, never the other way round.
  */
 
 export const KM_PER_MILE = 1.609344
@@ -41,6 +43,7 @@ export function milesUnit(miles: number): string {
   return miles === 1 ? "mile" : "miles"
 }
 
+/** "18 miles", or "about 0.3 miles" when a small sentence figure is rough. */
 function milesLabel(
   km: number,
   style: DistanceUnitStyle,
@@ -49,7 +52,7 @@ function milesLabel(
   const miles = kmToMiles(km)
   const unit = milesUnit(miles)
   if (style === "short") return `${miles} ${unit}`
-  // A small conversion is rough, so say so, unless the km already does.
+  // A small conversion is rough, so say so, unless the figure already does.
   const about = miles < 5 && !approximate ? "about " : ""
   return `${about}${miles} ${unit}`
 }
@@ -72,20 +75,16 @@ export function formatDistanceKm(
   const approximate = Boolean(options.approximate)
   const prefix = approximate ? "about " : ""
   const miles = milesLabel(km, options.style ?? "short", approximate)
-  return `${prefix}${kmText(km)} km (${miles})`
+  return `${prefix}${miles} (${kmText(km)} km)`
 }
 
 const KM_FIGURE =
   /(about\s+)?(\d+(?:\.\d+)?)(?:\s*([\u2013-])\s*(\d+(?:\.\d+)?))?\s?km\b(?!\/h)(?!\s*\()/gi
 
-/**
- * Adds miles after every "N km" or "N–M km" in text that is already worded
- * for display, e.g. "about 15–20 km" becomes "about 15–20 km (9–12 miles)".
- * A figure that already carries miles in brackets is left alone, as is a km
- * figure that is the bracketed conversion of miles-first copy, and speeds
- * ("km/h"). Running text through twice changes nothing. Race names such as "Qatar 1812 km" are not distances, so
- * only pass distance text in.
- */
+/** Kilometres first with miles in brackets, the old order: "29 km (18 mi)". */
+const KM_FIRST =
+  /(about\s+)?(\d+(?:\.\d+)?(?:[\u2013-]\d+(?:\.\d+)?)?)\s?km\s?\((?:about\s+)?(\d+(?:\.\d+)?(?:[\u2013-]\d+(?:\.\d+)?)?)([ -])(miles?|mi)\b\)/gi
+
 /** Text just before a km figure that is itself the conversion of a miles figure. */
 const AFTER_MILES = /\b(?:mi|miles?)\s*\(\s*(?:about\s+)?$/i
 
@@ -104,25 +103,46 @@ export function spellOutMiles(text: string): string {
   })
 }
 
+/**
+ * Puts miles first in text that is already worded for display. "about 15–20 km"
+ * becomes "about 9–12 miles (15–20 km)", and km-first copy such as
+ * "29 km (18 mi)" is turned round to "18 miles (29 km)". A figure that already
+ * leads with miles, and speeds ("km/h"), are left alone, so running text
+ * through twice changes nothing. Race names such as "Qatar 1812 km" are not
+ * distances, so only pass distance text in.
+ */
 export function withMiles(
   text: string,
   style: DistanceUnitStyle = "short"
 ): string {
+  const flipped = text.replace(
+    KM_FIRST,
+    (_match, about, km: string, miles: string, sep: string, unit: string) => {
+      const word =
+        sep === "-" ? "mile" : milesUnit(Number(miles.split(/[\u2013-]/).pop()))
+      const spelled = /^mi/i.test(unit) ? word : unit
+      return `${about ?? ""}${miles}${sep}${spelled} (${km} km)`
+    }
+  )
   return spellOutMiles(
-    text.replace(KM_FIGURE, (match, about, first, dash, second, offset) => {
+    flipped.replace(KM_FIGURE, (match, about, first, dash, second, offset) => {
       // Miles-first copy ("about 14 miles (23 km)") is already converted.
-      const before = text.slice(0, offset as number)
+      const before = flipped.slice(0, offset as number)
       if (AFTER_MILES.test(before)) return match
       const lead = about ?? ""
       const a = Number(first)
       if (!Number.isFinite(a) || a <= 0) return match
       if (second == null) {
-        return `${lead}${first} km (${milesLabel(a, style, Boolean(about))})`
+        const label = milesLabel(a, style, Boolean(about))
+        // "about" belongs once, in front of the miles.
+        const clean = label.replace(/^about\s+/, "")
+        const rough = lead || label !== clean ? "about " : ""
+        return `${rough}${clean} (${first} km)`
       }
       const b = Number(second)
       if (!Number.isFinite(b) || b <= 0) return match
       const sep = "\u2013"
-      return `${lead}${first}${sep}${second} km (${kmToMiles(a)}${sep}${kmToMiles(b)} ${milesUnit(kmToMiles(b))})`
+      return `${lead}${kmToMiles(a)}${sep}${kmToMiles(b)} ${milesUnit(kmToMiles(b))} (${first}${sep}${second} km)`
     })
   )
 }

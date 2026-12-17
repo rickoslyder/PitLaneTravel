@@ -61,16 +61,20 @@ function HeroDays({ raceDate, lead }: { raceDate: Date; lead: boolean }) {
     setDays(daysToRaceDay(raceDate, new Date()))
   }, [raceDate])
   const lines = days === null ? null : daysLines(days)
+  // The separator sits outside the fixed-width box: a space at the start of an
+  // inline box is dropped, which ran "On sale" into the middot.
   return (
-    <span className="rg-days" data-race-days="">
-      {lines ? (
-        <>
-          {lead ? " · " : ""}
-          <span className="hidden sm:inline">{lines.long}</span>
-          <span className="sm:hidden">{lines.short}</span>
-        </>
-      ) : null}
-    </span>
+    <>
+      {lines && lead ? " · " : null}
+      <span className="rg-days" data-race-days="">
+        {lines ? (
+          <>
+            <span className="hidden sm:inline">{lines.long}</span>
+            <span className="sm:hidden">{lines.short}</span>
+          </>
+        ) : null}
+      </span>
+    </>
   )
 }
 

@@ -193,7 +193,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Track",
-        text: "4.4 km (2.7 miles), 14 turns",
+        text: "2.7 miles (4.4 km), 14 turns",
         sourceUrl: INDYCAR_EVENT
       },
       {
@@ -559,7 +559,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Length",
-        text: "4.4 km (2.7 miles)",
+        text: "2.7 miles (4.4 km)",
         sourceUrl: INDYCAR_EVENT
       },
       { label: "Turns", text: "14", sourceUrl: INDYCAR_EVENT },
@@ -578,7 +578,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest airports",
-        text: "Dallas Fort Worth International Airport (DFW), about 20.9 km (13 miles), and Dallas Love Field (DAL), about 34.7 km (22 miles).",
+        text: "Dallas Fort Worth International Airport (DFW), about 13 miles (20.9 km), and Dallas Love Field (DAL), about 22 miles (34.7 km).",
         wide: true
       }
     ]
@@ -593,7 +593,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Length:",
-              text: "4.4 km (2.7 miles), as published by IndyCar."
+              text: "2.7 miles (4.4 km), as published by IndyCar."
             },
             { lead: "Turns:", text: "14." },
             {
@@ -746,11 +746,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     {
       question: "How far are the airports from the circuit?",
       answer:
-        "Dallas Fort Worth (DFW) is about 20.9 km (13 miles) away, about 23 minutes by road. Dallas Love Field (DAL) is about 34.7 km (22 miles) away, about 33 minutes by road."
+        "Dallas Fort Worth (DFW) is about 13 miles (20.9 km) away, about 23 minutes by road. Dallas Love Field (DAL) is about 22 miles (34.7 km) away, about 33 minutes by road."
     },
     {
       question: "How long is the track?",
-      answer: "4.4 km (2.7 miles), with 14 turns."
+      answer: "2.7 miles (4.4 km), with 14 turns."
     },
     {
       question: "Where do rideshares drop off?",

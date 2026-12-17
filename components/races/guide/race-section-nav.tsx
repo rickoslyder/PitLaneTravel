@@ -363,7 +363,7 @@ export function RaceSectionNav({
     return () => window.removeEventListener("scroll", update)
   }, [])
 
-  // The sticky red button shows only while no buy button is on screen.
+  // The sticky red button shows only while no red buy button is on screen.
   useEffect(() => {
     if (!cta || typeof IntersectionObserver === "undefined") return
     const visible = new Set<Element>()
@@ -381,7 +381,10 @@ export function RaceSectionNav({
         },
         { rootMargin: `-${offset()}px 0px 0px 0px` }
       )
-      const buttons = document.querySelectorAll("[data-race-buy]")
+      // Every red buy button counts, marked or not; the sticky one does not.
+      const buttons = document.querySelectorAll(
+        "[data-race-buy], .rg-btn-cta:not([data-race-sticky-cta])"
+      )
       buttons.forEach(button => observer?.observe(button))
       if (buttons.length === 0) setCtaVisible(false)
     }

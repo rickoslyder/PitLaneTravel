@@ -477,7 +477,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "The 111th Indianapolis 500 is on Sunday, May 30, 2027, at Indianapolis Motor Speedway in Speedway, Indiana. It is 200 laps and 805 km (500 miles) on a 4.0 km (2.5-mile) oval.",
+          "The 111th Indianapolis 500 is on Sunday, May 30, 2027, at Indianapolis Motor Speedway in Speedway, Indiana. It is 200 laps and 500 miles (805 km) on a 2.5-mile (4.0 km) oval.",
           "Tickets are on sale with limited inventory, because so many fans renewed. Many grandstands are sold out in all three price windows. Race Day parking shows a sold-out banner, though some lots were still listed for sale on December 7, 2026.",
           "The start time hasn't been announced yet."
         ]
@@ -500,12 +500,12 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Distance",
-        text: "200 laps, about 805 km (500 miles)",
+        text: "200 laps, 500 miles (805 km)",
         sourceUrl: INDYCAR_EVENT
       },
       {
         label: "Track",
-        text: "4 km (2.5-mile) oval",
+        text: "2.5-mile (4 km) oval",
         sourceUrl: INDYCAR_EVENT
       },
       {
@@ -948,7 +948,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Track",
-        text: "4 km (2.5-mile) oval",
+        text: "2.5-mile (4 km) oval",
         sourceUrl: INDYCAR_EVENT
       },
       { label: "Site", text: "About 253 acres", sourceUrl: FAMILY_GUIDE },
@@ -966,15 +966,15 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest airport",
-        text: "Indianapolis International Airport (IND), about 21.6 km (13 miles)",
+        text: "Indianapolis International Airport (IND), about 13 miles (21.6 km)",
         wide: true
       },
       {
         label: "Downtown Indianapolis",
-        text: "About 8.6 km (5 miles)",
+        text: "About 5 miles (8.6 km)",
         wide: true
       },
-      { label: "Town of Speedway", text: "About 2.4 km (1.5 miles)" },
+      { label: "Town of Speedway", text: "About 1.5 miles (2.4 km)" },
       { label: "Seating capacity", text: "Not listed yet" }
     ]
   },
@@ -993,7 +993,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             { lead: "Straights:", text: "5/8 mile (about 1 km)." },
             {
               lead: "Indianapolis 500:",
-              text: "200 laps, about 805 km (500 miles)."
+              text: "200 laps, 500 miles (805 km)."
             },
             {
               lead: "Crowd in 2026:",
@@ -1024,19 +1024,19 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Indianapolis International Airport (IND):",
-              text: "about 21.6 km (13 miles), about 27 minutes by car."
+              text: "about 13 miles (21.6 km), about 27 minutes by car."
             },
             {
               lead: "Downtown Indianapolis:",
-              text: "about 8.6 km (5 miles), about 15 minutes by car."
+              text: "about 5 miles (8.6 km), about 15 minutes by car."
             },
             {
               lead: "Town of Speedway:",
-              text: "about 2.4 km (1.5 miles), about 5 minutes by car. Within walking distance."
+              text: "about 1.5 miles (2.4 km), about 5 minutes by car. Within walking distance."
             },
             {
               lead: "Chicago O'Hare International Airport (ORD):",
-              text: "about 322.6 km (200 miles), about 4 hours 20 minutes by car. Hire a car and take I-65. A long-distance gateway only. Not for race morning."
+              text: "about 200 miles (322.6 km), about 4 hours 20 minutes by car. Hire a car and take I-65. A long-distance gateway only. Not for race morning."
             }
           ]
         }
@@ -1124,15 +1124,15 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Downtown Indianapolis:",
-              text: "about 8.6 km (5 miles) from the speedway, about 15 minutes by car. The downtown shuttle lot is here."
+              text: "about 5 miles (8.6 km) from the speedway, about 15 minutes by car. The downtown shuttle lot is here."
             },
             {
               lead: "Town of Speedway:",
-              text: "about 2.4 km (1.5 miles) from the speedway. Within walking distance."
+              text: "about 1.5 miles (2.4 km) from the speedway. Within walking distance."
             },
             {
               lead: "Near the airport:",
-              text: "about 21.6 km (13 miles) from the speedway, about 27 minutes by car. The airport shuttle lot is here."
+              text: "about 13 miles (21.6 km) from the speedway, about 27 minutes by car. The airport shuttle lot is here."
             }
           ]
         }
@@ -1182,12 +1182,12 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     {
       question: "How far is the speedway from Indianapolis airport?",
       answer:
-        "About 21.6 km (13 miles) by road, about 27 minutes by car in free-flowing traffic."
+        "About 13 miles (21.6 km) by road, about 27 minutes by car in free-flowing traffic."
     },
     {
       question: "Can I walk to the speedway from the town of Speedway?",
       answer:
-        "The town is about 2.4 km (1.5 miles) away. The speedway describes it as walk-in distance. Allow extra time on race day."
+        "The town is about 1.5 miles (2.4 km) away. The speedway describes it as walk-in distance. Allow extra time on race day."
     },
     {
       question: "Can I camp at the speedway?",
@@ -1335,13 +1335,13 @@ const TEMPLATE: IndyCarTemplate = {
     {
       icon: "flag",
       label: "Race distance",
-      value: `${LAPS} laps, ${formatDistanceKm(RACE_DISTANCE_KM, { approximate: true, style: "long" })}`
+      value: `${LAPS} laps, ${formatDistanceKm(RACE_DISTANCE_KM, { style: "long" })}`
     },
     {
       icon: "plane",
       label: "Nearest airport",
       value: "Indianapolis International Airport (IND)",
-      meta: "About 21.6 km (13 miles)"
+      meta: "About 13 miles (21.6 km)"
     },
     {
       icon: "ticket",
