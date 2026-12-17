@@ -57,6 +57,8 @@ export type FinishedRaceFollowOn = {
   nextEdition: FinishedRaceNextEdition | null
   circuitHub: FinishedRaceCircuitHub | null
   seriesCalendar: FinishedRaceSeriesCalendar
+  /** The series' next race that has not finished, wherever it is run. */
+  nextInSeries?: FinishedRaceSameWeekend | null
 }
 
 function instant(value: Date | string | null | undefined): number | null {
@@ -251,6 +253,27 @@ export function selectNextEditionAtCircuit<T extends NextEditionRace>(
   return [...chosen].sort(compareRaceEditionOrder)[0]
 }
 
+/**
+ * The next race of the same series that has not finished, for a finished race
+ * with no later edition of its own. Same-weekend races are skipped.
+ */
+export function selectNextSeriesRace<T extends NextEditionRace>(
+  current: T,
+  races: readonly T[],
+  asOf: Date
+): T | undefined {
+  const upcoming = races.filter(
+    race =>
+      race.id !== current.id &&
+      race.status !== "cancelled" &&
+      sameSeries(race, current) &&
+      compareRaceEditionOrder(race, current) > 0 &&
+      !racesAreSameWeekend(race, current) &&
+      !raceHasFinished(race, asOf)
+  )
+  return [...upcoming].sort(compareRaceEditionOrder)[0]
+}
+
 export function resolveFinishedRaceFollowOn(
   current: NextEditionRace,
   races: readonly NextEditionRace[],
@@ -266,6 +289,7 @@ export function resolveFinishedRaceFollowOn(
       !raceHasFinished(atCircuit, asOf)
   )
   const next = atCircuitUpcoming ? atCircuit : (moved ?? atCircuit)
+  const nextInSeries = selectNextSeriesRace(current, races, asOf)
   const circuitName = circuitNameOf(current)
   const hubHref = options.circuitHubPath?.trim() || null
   const series = current.series ?? null
@@ -283,6 +307,9 @@ export function resolveFinishedRaceFollowOn(
       : null,
     circuitHub:
       hubHref && circuitName ? { href: hubHref, name: circuitName } : null,
+    nextInSeries: nextInSeries
+      ? { href: racePagePath(nextInSeries), name: nextInSeries.name }
+      : null,
     seriesCalendar: series
       ? {
           href: seriesCalendarPath(series),

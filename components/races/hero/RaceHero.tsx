@@ -37,6 +37,7 @@ import "@/styles/race-venue-hero.css"
 import "@/styles/race-hero-scrim.css"
 import { NightHeroCredit, NightHeroImage } from "@/components/photos/night-hero"
 import type { NightHeroPhoto } from "@/data/circuit-photos"
+import type { CompletedHeroPhoto } from "@/lib/completed-race-hero"
 import { raceCardImage, racePhotoCaption } from "@/lib/race-series-image"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { CalendarDays, Gauge, MapPin, Route, Share2, Timer } from "lucide-react"
@@ -77,6 +78,8 @@ interface RaceHeroProps {
   venue?: RaceVenueHero | null
   /** A night photograph for this race, shown darkened with its full credit. */
   nightPhoto?: NightHeroPhoto | null
+  /** A credited photograph for a finished race that has none of its own. */
+  completedPhoto?: CompletedHeroPhoto | null
 }
 
 export function RaceHero({
@@ -85,7 +88,8 @@ export function RaceHero({
   ticketListings = "listed",
   finishedRaceFollowOn,
   venue = null,
-  nightPhoto = null
+  nightPhoto = null,
+  completedPhoto = null
 }: RaceHeroProps) {
   const [timeLeft, setTimeLeft] = useState(() =>
     remainingUntil(new Date(race.date), new Date())
@@ -164,9 +168,17 @@ export function RaceHero({
   const night = photoFailed || heroMap ? null : nightPhoto
   const showPhoto = Boolean(cardImage.src) && !photoFailed
   const heroArt = showPhoto && !night ? cardImage.hero : undefined
+  // A finished race with no photograph of its own borrows a credited one for
+  // the same event or circuit. A race that never ran keeps the drawing.
+  const [completedFailed, setCompletedFailed] = useState(false)
+  const borrowed =
+    finished && !completedFailed && !showPhoto && !night && !heroMap
+      ? completedPhoto
+      : null
   const circuitType = cardImage.fallback.circuitType
   const outline = raceHeroOutline(race.circuit?.name)
-  const caption = heroMap?.caption ?? heroArt?.caption ?? null
+  const caption =
+    heroMap?.caption ?? heroArt?.caption ?? borrowed?.caption ?? null
 
   const handleShare = async () => {
     const shareData = {
@@ -228,7 +240,17 @@ export function RaceHero({
   )
 
   if (venue) {
-    const photo = photoFailed ? null : venue.photo
+    // The venue credit line names Wikimedia Commons, so only a Commons file
+    // stands in for a missing venue photograph.
+    const stand =
+      finished &&
+      !venue.photo &&
+      !completedFailed &&
+      !completedPhoto?.sourceName
+        ? completedPhoto
+        : null
+    const photo = photoFailed ? null : (venue.photo ?? stand)
+    const mobilePhoto = venue.mobilePhoto ?? stand?.mobile ?? null
     // The venue page has these as sections, not tabs. Before the page below
     // has arrived, the tab event still reaches it.
     const goToSection = (tab: string) => {
@@ -247,8 +269,10 @@ export function RaceHero({
           {photo ? (
             <RaceVenueHeroImages
               photo={photo}
-              mobilePhoto={venue.mobilePhoto}
-              onError={() => setPhotoFailed(true)}
+              mobilePhoto={mobilePhoto}
+              onError={() =>
+                stand ? setCompletedFailed(true) : setPhotoFailed(true)
+              }
             />
           ) : (
             <RaceHeroFallback
@@ -334,10 +358,7 @@ export function RaceHero({
             ) : null}
           </div>
           {photo ? (
-            <RaceVenueHeroCredits
-              photo={photo}
-              mobilePhoto={venue.mobilePhoto}
-            />
+            <RaceVenueHeroCredits photo={photo} mobilePhoto={mobilePhoto} />
           ) : outline ? (
             <div
               data-race-hero-credit=""
@@ -348,13 +369,14 @@ export function RaceHero({
           ) : null}
         </div>
         {photo ? (
-          <RaceVenueHeroCaption photo={photo} mobilePhoto={venue.mobilePhoto} />
+          <RaceVenueHeroCaption photo={photo} mobilePhoto={mobilePhoto} />
         ) : null}
       </div>
     )
   }
 
-  const mapCredit = heroMap?.credit ?? (showPhoto || night ? null : outline)
+  const mapCredit =
+    heroMap?.credit ?? (showPhoto || night || borrowed ? null : outline)
 
   const hero = (
     // A minimum height, not a fixed one: the chips must never be clipped on a
@@ -391,6 +413,15 @@ export function RaceHero({
           )}
           <div className="absolute inset-0 bg-black/30" />
         </div>
+      ) : borrowed ? (
+        <div className="absolute inset-0" data-race-hero-borrowed="">
+          <RaceVenueHeroImages
+            photo={borrowed}
+            mobilePhoto={borrowed.mobile ?? null}
+            onError={() => setCompletedFailed(true)}
+          />
+          <div className="absolute inset-0 bg-black/30" />
+        </div>
       ) : (
         <RaceHeroFallback circuitType={circuitType} outline={outline} />
       )}
@@ -410,7 +441,7 @@ export function RaceHero({
         <div
           className={cn(
             "mx-auto flex w-full max-w-4xl flex-col text-center",
-            (showPhoto || night || heroMap) && "race-hero-scrim"
+            (showPhoto || night || heroMap || borrowed) && "race-hero-scrim"
           )}
         >
           <div className="flex flex-wrap items-center justify-center gap-2">
@@ -542,6 +573,24 @@ export function RaceHero({
           className="absolute bottom-0 right-0 z-20"
         >
           <NightHeroCredit photo={night} />
+        </div>
+      ) : borrowed ? (
+        <div
+          data-race-photo-credit-anchor=""
+          data-race-hero-credit=""
+          className="absolute inset-x-0 bottom-0 z-20"
+        >
+          <RacePhotoCredit
+            credit={{
+              author: borrowed.author,
+              licence: borrowed.licence,
+              licenceUrl: borrowed.licenceUrl,
+              commonsUrl: borrowed.commonsUrl,
+              ...(borrowed.sourceName
+                ? { sourceName: borrowed.sourceName }
+                : {})
+            }}
+          />
         </div>
       ) : showPhoto && cardImage.credit ? (
         <div

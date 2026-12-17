@@ -235,7 +235,7 @@ describe("fan tips on race pages", () => {
 
 const NEUTRAL_STATUS =
   "Dates and session times for this race can change. Check formula1.com before booking non-refundable travel."
-const NEUTRAL_CALENDAR_HREF = "https://www.formula1.com/en/racing"
+const NEUTRAL_CALENDAR_HREF = "https://www.formula1.com/en/racing/2026"
 
 describe("fan tips keyed by circuit", () => {
   const CASES = [

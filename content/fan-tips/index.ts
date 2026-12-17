@@ -42,7 +42,7 @@ const FAN_TIPS_BY_CIRCUIT: Record<string, FanTipsBox> = {
  */
 const NEUTRAL_STATUS: readonly FanTipStatusPart[] = [
   "Dates and session times for this race can change. Check ",
-  { text: "formula1.com", href: "https://www.formula1.com/en/racing" },
+  { text: "formula1.com", href: "https://www.formula1.com/en/racing/2026" },
   " before booking non-refundable travel."
 ]
 

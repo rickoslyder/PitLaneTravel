@@ -161,4 +161,28 @@ describe("race page sources", () => {
       expect(block).toMatch(/slug:\s*seriesTable\.slug/)
     }
   })
+
+  it("reads as a recap, with no sales wording, once the race has run", () => {
+    const copy = buildRacePageMetadata({
+      raceName: "Grand Prix of Aragon 2026",
+      series: { slug: "motogp", name: "MotoGP", short_name: "MotoGP" },
+      circuitName: "MotorLand Aragón",
+      circuitLocation: "Alcañiz",
+      finished: true
+    })
+    expect(copy.description).toContain("Result and recap")
+    expect(copy.description).toContain("MotorLand Aragón in Alcañiz")
+    expect(copy.description).not.toMatch(/ticket|plan your|unforgettable/i)
+    expect(copy.openGraph.description).toBe(copy.description)
+  })
+
+  it("keeps the planning copy for a race that has not run", () => {
+    const copy = buildRacePageMetadata({
+      raceName: "Grand Prix of Aragon 2027",
+      series: { slug: "motogp", name: "MotoGP", short_name: "MotoGP" },
+      circuitName: "MotorLand Aragón",
+      finished: false
+    })
+    expect(copy.description).toContain("Plan your")
+  })
 })
