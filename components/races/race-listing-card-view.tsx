@@ -250,7 +250,7 @@ export function ListingCardView({ model }: { model: ListingCardModel }) {
               {model.name}
             </h3>
             {model.coverage ? (
-              <CoverageBadge summary={model.coverage} compact />
+              <CoverageBadge summary={model.coverage} compact positiveOnly />
             ) : null}
             <div className="race-listing-badges-inline hidden">{badges}</div>
           </div>
