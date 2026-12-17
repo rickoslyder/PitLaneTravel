@@ -328,7 +328,7 @@ const AUSTRALIAN_GP_2027_PRICES: RaceTicketPrices = {
       price: "from A$425"
     }
   ],
-  note: "The organiser's page lists the four-day Park Pass (general admission) from $425 and links to Ticketmaster. The four-day grandstands are allocation exhausted, but some single-day grandstand seats (mostly Friday), single-day Park Passes and hospitality packages are still available. The F1 store's ticket page for this race says tickets are no longer available."
+  note: "The organiser's page lists the four-day Park Pass (general admission) from $425 and links to Ticketmaster. Four-day and two-day grandstand passes are allocation exhausted, but some single-day grandstand seats (mostly Friday), single-day Park Passes and hospitality packages are still available. The F1 store's ticket page for this race says tickets are no longer available."
 }
 
 export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
