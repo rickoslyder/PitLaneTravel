@@ -351,7 +351,7 @@ const COTA_WEC_2027_PRICES: RaceTicketPrices = {
   headline:
     "A 3-Day Grounds Pass for the whole weekend is $74.50 with fees included, at an early-bird price",
   lines: [{ label: "3-Day Grounds Pass, fees included", price: "$74.50" }],
-  note: "Prices are in US dollars as the circuit lists them, with fees included. The circuit's page calls this an early-bird price and prints no end date. The pass is sold through the circuit's Ticketmaster store, and this is the only price on the circuit's own ticket pages. FIA WEC's Launch Week (November 10–16, 2026) listed a buy-one-get-one-free offer from $41, and that offer has ended."
+  note: "Prices are in US dollars as the circuit lists them, with fees included. The circuit's page calls this an early-bird price and prints no end date. The pass is sold through the circuit's Ticketmaster store, and this is the only price on the circuit's own ticket pages. FIA WEC's Launch Week (November 10–16, 2026) listed a buy-one-get-one-free offer from $41, which the circuit's page does not mention."
 }
 
 const SPAIN_MOTOGP_2027_PRICES: RaceTicketPrices = {
@@ -1034,6 +1034,7 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   "bapco-energies-8-hours-of-bahrain-2027-wec-2027": {
     status: "coming_soon",
     checkedOn: CHECKED_ON_WEC_2027,
+    label: "Not on sale yet",
     sellerUrl: "https://www.fiawec.com/en/page/ticketing",
     sellerName: "FIA WEC"
   },

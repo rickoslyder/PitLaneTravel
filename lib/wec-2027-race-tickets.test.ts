@@ -259,7 +259,7 @@ describe("2027 WEC ticket status for Qatar, Silverstone, São Paulo, COTA and Ba
     }
   )
 
-  it("keeps Bahrain as not on sale yet, with the series page as its source", () => {
+  it("keeps Bahrain as not on sale yet, with the series page as its source and no alert sign-up claimed", () => {
     const entry = RACE_TICKET_STATUS[BAHRAIN.slug]
     expect(entry).toBeDefined()
     expect(entry).toMatchObject({
@@ -273,7 +273,7 @@ describe("2027 WEC ticket status for Qatar, Silverstone, São Paulo, COTA and Ba
     expect(entry.replacesStoredListing).toBeUndefined()
     const ticket = ticketKeyFact(BAHRAIN.slug)
     expect(ticket).toMatchObject({
-      label: "Not on sale yet (sign up for alerts)",
+      label: "Not on sale yet",
       checkedOnLabel: CHECKED_LABEL,
       sellerUrl: "https://www.fiawec.com/en/page/ticketing"
     })
