@@ -331,6 +331,134 @@ const AUSTRALIAN_GP_2027_PRICES: RaceTicketPrices = {
   note: "The organiser's page lists the four-day Park Pass (general admission) from $425 and links to Ticketmaster. Four-day and two-day grandstand passes are allocation exhausted, but some single-day grandstand seats (mostly Friday), single-day Park Passes and hospitality packages are still available. The F1 store's ticket page for this race says tickets are no longer available."
 }
 
+const MONACO_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store every 3-day pass is sold out except Grandstand T Low (US$1,910.27); single-day seats remain in 7 grandstands, from US$304.15",
+  lines: [
+    {
+      label: "Grandstand T Low, three days (Friday to Sunday)",
+      price: "US$1,910.27"
+    },
+    {
+      label: "Friday pass, Grandstands K3-K6, T High and T Low",
+      price: "from US$304.15"
+    },
+    { label: "Saturday pass, 7 grandstands", price: "from US$731.03" },
+    {
+      label: "Sunday pass, Grandstands L and T Low",
+      price: "from US$1,043.71"
+    }
+  ],
+  note: "General admission (the Rocher and Z areas) is sold out on the F1 store, and no seats are left in Grandstands A, K1-K2, K Gold, N, P, L Gold or V."
+}
+
+const BRITISH_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store general admission and 8 of 16 3-day grandstand products are sold out; the other 8 are on sale, from US$810.22",
+  lines: [
+    { label: "Stirling A (uncovered), 3 days", price: "US$810.22" },
+    {
+      label: "National Pits Straight (covered), 3 days",
+      price: "US$830.64"
+    },
+    { label: "Copse C (covered), 3 days", price: "US$891.88" },
+    { label: "Stirling B (covered), 3 days", price: "US$955.68" },
+    { label: "Copse A (covered), 3 days", price: "US$981.20" },
+    { label: "Copse B (covered), 3 days", price: "US$997.78" },
+    { label: "Woodcote B (covered), 3 days", price: "US$1,007.99" },
+    { label: "Abbey A (uncovered), 3 days", price: "US$1,078.17" }
+  ],
+  note: "Sold out on the F1 store: general admission, Hamilton Straight A and B, Abbey B, Club Corner, Village B, Becketts, Chapel and Woodcote A."
+}
+
+const AUSTRIAN_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store, which marks the race \"Tickets selling fast\", only the T3 grandstand (US$704.35) and general admission (US$212.37) are still on sale",
+  lines: [
+    { label: "General admission, 3 days", price: "US$212.37" },
+    {
+      label: "General admission, reduced (disability badge)",
+      price: "US$105.65"
+    },
+    { label: "T3 grandstand, adult", price: "US$704.35" },
+    {
+      label: "T3 grandstand, reduced (disability badge)",
+      price: "US$352.17"
+    },
+    { label: "T3 grandstand, child under 15", price: "US$44.82" }
+  ],
+  note: "Every other grandstand is sold out on the F1 store, including the Start-Ziel, Steiermark and Red Bull stands and the 3 Corner passes, and so is the child general admission pass."
+}
+
+const BELGIAN_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store 32 of 34 ticket types are on sale, from US$181.42 for Bronze general admission on Friday and Saturday",
+  lines: [
+    {
+      label: "Bronze general admission, Friday and Saturday",
+      price: "US$181.42"
+    },
+    { label: "Bronze general admission, Sunday", price: "US$229.45" },
+    { label: "Bronze general admission, 3 days", price: "US$261.46" },
+    {
+      label: "Bronze Brussels general admission, 3 days",
+      price: "US$389.52"
+    },
+    { label: "3-day grandstand (Silver 5)", price: "US$437.55" }
+  ],
+  note: "Two products are sold out: the covered Gold 6 grandstand (3 days) and the Silver 6 grandstand 4-day pass with the Thursday pit lane walk."
+}
+
+const HUNGARIAN_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store only 3 of 19 3-day products are still on sale: general admission at US$236.73, the Chicane 3 grandstand at US$431.58 and the main-straight Hungaroring grandstand at US$904.75",
+  lines: [
+    { label: "General admission, 3 days", price: "US$236.73" },
+    { label: "Chicane 3 grandstand, 3 days", price: "US$431.58" },
+    {
+      label: "Hungaroring grandstand (main straight), 3 days",
+      price: "US$904.75"
+    }
+  ],
+  note: "The other 16 three-day products are sold out: the Platinum, T1, Pit Exit 1 and 2, Chicane 1, 2 and 4, Apex 1 and 2, Fan 1, Grid 1 to 3, Grand Prix 1 and 2, and Podium grandstands."
+}
+
+const ITALIAN_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store 10 of 18 3-day grandstands are on sale, from US$959.41 for the Laterale Parabolica A and B stands",
+  lines: [
+    { label: "Laterale Parabolica A and B (21A, 21B), 3 days", price: "US$959.41" },
+    {
+      label: "Alta Velocita B (6B), Prima Variante Esterna B (8B), Seconda Variante 2 (33B), Lesmo 1 Esterna (34) and Ascari (16), 3 days",
+      price: "US$1,087.47"
+    },
+    {
+      label: "Alta Velocita C (6C), Seconda Variante (9) and Roggia (10), 3 days",
+      price: "from US$1,418.30"
+    }
+  ],
+  note: "Sold out: the Centrale (1), Laterale Sinistra (4), Laterale Destra C (26C), Junior Interna (32), Prima Variante Esterna A (8A), Laterale Parabolica D (21D), covered Parabolica (22) and Vedano (24) grandstands. The store lists grandstands only."
+}
+
+const AZERBAIJAN_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store 16 of 18 4-day grandstand products are on sale, from US$504.12 for the Filarmoniya grandstand",
+  lines: [
+    { label: "Filarmoniya grandstand, 4 days", price: "US$504.12" },
+    {
+      label: "Khazar, Bulvar and Giz Galasi grandstands, 4 days",
+      price: "US$521.76"
+    },
+    { label: "Icheri Sheher grandstand, 4 days", price: "US$774.12" },
+    { label: "Azneft grandstand, 4 days", price: "US$837.06" },
+    {
+      label: "Absheron sections A, D and E, 4 days",
+      price: "US$1,295.88"
+    }
+  ],
+  note: "Absheron section C's lower and upper rows are sold out; its top rows are US$1,395.29. These are the store's prices in US dollars. The promoter's own page lists different prices, including VAT."
+}
+
 export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   "bahrain-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -384,7 +512,8 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     status: "on_sale",
     checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/monaco/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: MONACO_GP_2027_PRICES
   },
   "portuguese-grand-prix-2027-f1-2027": {
     status: "sold_out",
@@ -400,31 +529,36 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     status: "on_sale",
     checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/great-britain/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: BRITISH_GP_2027_PRICES
   },
   "austrian-grand-prix-2027-f1-2027": {
     status: "on_sale",
     checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/austria/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: AUSTRIAN_GP_2027_PRICES
   },
   "belgian-grand-prix-2027-f1-2027": {
     status: "on_sale",
     checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/belgium/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: BELGIAN_GP_2027_PRICES
   },
   "hungarian-grand-prix-2027-f1-2027": {
     status: "on_sale",
     checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/hungary/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: HUNGARIAN_GP_2027_PRICES
   },
   "italian-grand-prix-2027-f1-2027": {
     status: "on_sale",
     checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/italy/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: ITALIAN_GP_2027_PRICES
   },
   "spanish-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -436,7 +570,8 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     status: "on_sale",
     checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/azerbaijan/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: AZERBAIJAN_GP_2027_PRICES
   },
   "turkish-grand-prix-2027-f1-2027": {
     status: "waitlist",
