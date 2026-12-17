@@ -40,6 +40,7 @@ import {
   notOnSaleOfficialLinkLabel,
   raceDateIsBeforeToday,
   ticketAvailabilityLabel,
+  ticketCardChipLabel,
   ticketCheckedListingApplies,
   ticketLinkCaption,
   ticketSellerHost,
@@ -251,8 +252,8 @@ export function TicketCard({
 
         <CardHeader className="space-y-2">
           <div className="flex flex-col gap-2">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex-1">
+            <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1.5">
+              <div className="min-w-0 flex-1 basis-[8rem]">
                 <CardTitle className="flex items-center gap-2">
                   {cardTitle}
                 </CardTitle>
@@ -265,18 +266,14 @@ export function TicketCard({
               {checkedListing && checkedStatus ? (
                 <StatusChip
                   status={checkedStatus}
-                  label={
-                    checkedSoldOut
-                      ? ticketAvailabilityLabel("sold_out")
-                      : checkedListing.label
-                  }
-                  className="shrink-0"
+                  label={ticketCardChipLabel(checkedListing)}
+                  className="ml-auto shrink-0 whitespace-nowrap"
                 />
               ) : (
                 <Badge
                   variant="secondary"
                   className={cn(
-                    "shrink-0",
+                    "ml-auto shrink-0 whitespace-nowrap",
                     ticket.availability === "available"
                       ? "bg-green-500/10 text-green-500"
                       : ticket.availability === "limited"
