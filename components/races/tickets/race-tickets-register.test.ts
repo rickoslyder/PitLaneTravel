@@ -1,4 +1,4 @@
-import { createElement } from "react"
+import { createElement, type ComponentProps } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it } from "vitest"
 import { buildRaceTickets } from "@/lib/race-tickets-view-model"
@@ -71,7 +71,9 @@ describe("the Tickets header", () => {
     const html = renderToStaticMarkup(
       createElement(
         RaceGuideSection,
-        { id: "tickets", title: "Tickets" },
+        { id: "tickets", title: "Tickets" } as ComponentProps<
+          typeof RaceGuideSection
+        >,
         createElement(TicketsStatusLine, {
           tickets,
           sellerSentence: "On sale at Formula E"
