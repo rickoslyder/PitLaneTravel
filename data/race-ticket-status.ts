@@ -960,14 +960,14 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   "london-e-prix-2027-race-1-formula-e-2027": {
     status: "on_sale",
     checkedOn: CHECKED_ON_FORMULA_E,
-    sellerUrl: "https://www.fiaformulae.com/en/tickets",
-    sellerName: "Official Formula E ticket page"
+    sellerUrl: "https://formulae.msv.com/2027/brands-hatch/may/tickets",
+    sellerName: "MotorSport Vision"
   },
   "london-e-prix-2027-race-2-formula-e-2027": {
     status: "on_sale",
     checkedOn: CHECKED_ON_FORMULA_E,
-    sellerUrl: "https://www.fiaformulae.com/en/tickets",
-    sellerName: "Official Formula E ticket page"
+    sellerUrl: "https://formulae.msv.com/2027/brands-hatch/may/tickets",
+    sellerName: "MotorSport Vision"
   },
   "madrid-e-prix-2027-race-1-formula-e-2027": {
     status: "on_sale",
