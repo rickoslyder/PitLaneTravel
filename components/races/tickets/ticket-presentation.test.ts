@@ -10,6 +10,7 @@ import {
   notOnSaleOfficialLinkLabel,
   resellerHost,
   ticketAvailabilityLabel,
+  ticketCardChipLabel,
   ticketSectionIntro,
   ticketCheckedListingApplies,
   ticketLinkCaption,
@@ -289,5 +290,28 @@ describe("official seller copy", () => {
         now
       })
     ).toBe(false)
+  })
+})
+
+describe("ticket card chip wording", () => {
+  it("shows the status word for a long checked sentence", () => {
+    expect(ticketCardChipLabel({ status: "on_sale" })).toBe("On sale")
+    expect(ticketCardChipLabel({ status: "sold_out" })).toBe("Sold out")
+    expect(ticketCardChipLabel({})).toBe("On sale")
+  })
+
+  it("prefers the catalogue's short chip wording", () => {
+    expect(
+      ticketCardChipLabel({
+        status: "on_sale",
+        chipLabel: "Grandstands sold out"
+      })
+    ).toBe("Grandstands sold out")
+  })
+
+  it("ignores blank chip wording", () => {
+    expect(ticketCardChipLabel({ status: "on_sale", chipLabel: "   " })).toBe(
+      "On sale"
+    )
   })
 })

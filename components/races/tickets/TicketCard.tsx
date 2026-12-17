@@ -41,6 +41,7 @@ import {
   notOnSaleOfficialLinkLabel,
   raceDateIsBeforeToday,
   ticketAvailabilityLabel,
+  ticketCardChipLabel,
   ticketCheckedListingApplies,
   ticketLinkCaption,
   ticketSellerHost,
@@ -64,7 +65,11 @@ interface TicketCardProps {
   disclosure?: string | null
 }
 
-/** A checked listing is either on sale or sold out; the chip says which. */
+/**
+ * A checked listing is on sale, sold out, or on sale in part. A short wording
+ * such as "Grandstands sold out" means only part is on sale, so it takes the
+ * amber partial style, not the green check.
+ */
 function StatusChip({
   status,
   label,
@@ -76,7 +81,13 @@ function StatusChip({
 }) {
   return (
     <OfferStatusChip
-      status={status === "sold_out" ? "sold_out" : "on_sale"}
+      status={
+        status === "sold_out"
+          ? "sold_out"
+          : label && label !== "On sale"
+            ? "limited"
+            : "on_sale"
+      }
       label={label}
       className={className}
     />
@@ -294,8 +305,8 @@ export function TicketCard({
 
         <CardHeader className="space-y-2">
           <div className="flex flex-col gap-2">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex-1">
+            <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1.5">
+              <div className="min-w-0 flex-1 basis-[8rem]">
                 <CardTitle className="flex items-center gap-2">
                   {cardTitle}
                 </CardTitle>
@@ -308,18 +319,14 @@ export function TicketCard({
               {checkedListing && checkedStatus ? (
                 <StatusChip
                   status={checkedStatus}
-                  label={
-                    checkedSoldOut
-                      ? ticketAvailabilityLabel("sold_out")
-                      : checkedListing.label
-                  }
-                  className="shrink-0"
+                  label={ticketCardChipLabel(checkedListing)}
+                  className="ml-auto shrink-0 whitespace-nowrap"
                 />
               ) : (
                 <OfferStatusChip
                   status={offerStatusFromRow(ticket.availability)}
                   label={ticketAvailabilityLabel(ticket.availability)}
-                  className="shrink-0"
+                  className="ml-auto shrink-0 whitespace-nowrap"
                 />
               )}
             </div>

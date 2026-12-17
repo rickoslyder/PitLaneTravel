@@ -24,6 +24,8 @@ export interface RaceKeyFactsTicket {
   status?: RaceTicketStatus
   /** True when the checked entry replaces stored ticket rows. */
   replacesStoredListing?: boolean
+  /** The entry's short chip wording, where the catalogue sets one. */
+  chipLabel?: string
 }
 
 export interface RaceKeyFacts {
@@ -112,7 +114,10 @@ export function ticketKeyFact(
     sellerUrl,
     sellerName: entry.sellerName,
     ...(entry.prices ? { prices: entry.prices } : {}),
-    ...(entry.onSaleSourceUrl ? { onSaleSourceUrl: entry.onSaleSourceUrl } : {})
+    ...(entry.onSaleSourceUrl
+      ? { onSaleSourceUrl: entry.onSaleSourceUrl }
+      : {}),
+    ...(entry.chipLabel ? { chipLabel: entry.chipLabel } : {})
   }
 }
 
