@@ -51,6 +51,7 @@ const CHECKED_ON = "2026-11-28"
 const CHECKED_ON_F1_STORE = "2026-12-17"
 const CHECKED_ON_INDY_2027 = "2026-12-07"
 const CHECKED_ON_STORES = "2026-12-15"
+const CHECKED_ON_FORMULA_E = "2026-12-17"
 
 const SPA_WEC_2027_PRICES: RaceTicketPrices = {
   headline:
@@ -459,18 +460,118 @@ const AZERBAIJAN_GP_2027_PRICES: RaceTicketPrices = {
   note: "Absheron section C's lower and upper rows are sold out; its top rows are US$1,395.29. These are the store's prices in US dollars. The promoter's own page lists different prices, including VAT."
 }
 
+const BAHRAIN_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store all 5 three-day grandstand passes are on sale at 15% off, from US$157.22 (Victory grandstand) to US$437.96 (Main Grandstand)",
+  lines: [
+    { label: "Victory Grandstand, 3 days", price: "US$157.22" },
+    { label: "University Grandstand, 3 days", price: "US$168.45" },
+    { label: "Beyon Grandstand, 3 days", price: "US$291.98" },
+    { label: "Turn 1 Grandstand, 3 days", price: "US$314.44" },
+    { label: "Main Grandstand, 3 days", price: "US$437.96" }
+  ],
+  note: "Nothing is sold out on the F1 store's listing, which sells grandstands only. The 15% discount is taken off US$184.96 to US$515.25."
+}
+
+const SAUDI_ARABIAN_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store all 4 three-day products are on sale, from US$145.13 for general admission",
+  lines: [
+    { label: "General admission, 3 days", price: "US$145.13" },
+    { label: "Central Grandstand, 3 days", price: "US$278.28" },
+    { label: "Main Grandstand B, 3 days", price: "US$576.52" },
+    { label: "Main Grandstand A, 3 days", price: "US$805.53" }
+  ],
+  note: "Nothing is sold out on the F1 store's listing."
+}
+
+const JAPANESE_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store 40 of 42 four-day passes are sold out; only general admission (US$180.00) and the lower rows of Grandstand O-1/2 (US$237.00) are left",
+  lines: [
+    { label: "General admission (West Area), 4-day pass", price: "US$180.00" },
+    {
+      label: "Grandstand (O-1/2 Lower) on the Backstretch, 4-day pass",
+      price: "US$237.00"
+    }
+  ],
+  note: "Every other four-day pass is sold out on the F1 store, including the upper rows of Grandstand O-1/2 (US$282.00) and every seat on the main straight. Suzuka Circuit's own ticket page lists its tickets on sale in yen, from 22,000 yen for the West Area ticket, and says stock can change."
+}
+
+const MIAMI_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store the Turn 1 grandstand is sold out and the other 4 three-day grandstand passes are on sale, from US$895.00 (North Beach)",
+  lines: [
+    { label: "North Beach Grandstand, 3 days", price: "US$895.00" },
+    { label: "Marina Grandstand, 3 days", price: "US$995.00" },
+    { label: "Turn 18 Grandstand, 3 days", price: "US$1,495.00" },
+    { label: "Start/Finish Grandstand, 3 days", price: "US$2,175.00" }
+  ],
+  note: "The Turn 1 grandstand (US$1,295.00) is sold out on the F1 store, which lists grandstands only."
+}
+
+const SPANISH_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store the Straight 3 bronze grandstand is sold out and the other 2 three-day grandstand passes are on sale, from US$741.70 (Straight 13A, silver)",
+  lines: [
+    {
+      label: "Straight 13A Grandstand, silver, uncovered, 3 days",
+      price: "US$741.70"
+    },
+    {
+      label: "Straight 1C Grandstand, gold, covered, 3 days",
+      price: "US$1,382.01"
+    }
+  ],
+  note: "The Straight 3 Grandstand (bronze, uncovered, US$581.62) is sold out on the F1 store. MADRING's own ticket page also sells grandstand tickets, for Zones A, C and E, and general admission."
+}
+
+const SINGAPORE_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store all 17 three-day tickets are on sale, from US$504.56 (Zone 4 Walkabout)",
+  lines: [
+    { label: "Zone 4 Walkabout (standing), 3 days", price: "US$504.56" },
+    {
+      label: "Premier Walkabout (general admission), 3 days",
+      price: "US$647.96"
+    },
+    { label: "Padang and Empress Grandstands, 3 days", price: "US$647.96" },
+    { label: "Republic Grandstand, 3 days", price: "US$875.70" },
+    { label: "Super Pit Grandstand, 3 days", price: "US$2,199.99" }
+  ],
+  note: "Nothing is sold out on the F1 store's listing. The grandstands run from US$647.96 to US$2,199.99, and the five 3-day combination passes that move seats each day cost US$774.48 to US$1,744.50."
+}
+
+const MEXICO_CITY_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store all 18 three-day products are on sale, from US$630.00 (Grandstand 6A)",
+  lines: [
+    { label: "Grandstand 6A, 3 days", price: "US$630.00" },
+    { label: "Grandstand 15 (Foro Sol), 3 days", price: "US$725.00" },
+    { label: "Grandstand 3A, 3 days", price: "US$870.00" },
+    { label: "Grandstand 1 (Main Grandstand), 3 days", price: "US$1,980.00" },
+    {
+      label: "Grand Tour passes (Gold C, Platinum C, Diamond C), 3 days",
+      price: "from US$2,240.00"
+    }
+  ],
+  note: "Nothing is sold out on the F1 store's listing. Fourteen grandstands run from US$630.00 to US$1,980.00, the three Grand Tour passes (a different stand each day) cost US$2,240.00 to US$3,020.00, and the Lounge Pack (Main Grandstand and Speed Lounge) is US$3,495.00."
+}
+
 export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   "bahrain-grand-prix-2027-f1-2027": {
     status: "on_sale",
     checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/bahrain/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: BAHRAIN_GP_2027_PRICES
   },
   "saudi-arabian-grand-prix-2027-f1-2027": {
     status: "on_sale",
     checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/saudi-arabia/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: SAUDI_ARABIAN_GP_2027_PRICES
   },
   "australian-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -485,7 +586,8 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     status: "on_sale",
     checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/japan/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: JAPANESE_GP_2027_PRICES
   },
   "chinese-grand-prix-2027-f1-2027": {
     status: "waitlist",
@@ -497,7 +599,8 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     status: "on_sale",
     checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/miami/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: MIAMI_GP_2027_PRICES
   },
   "canadian-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -564,7 +667,8 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     status: "on_sale",
     checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/madrid-spain/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: SPANISH_GP_2027_PRICES
   },
   "azerbaijan-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -583,7 +687,8 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     status: "on_sale",
     checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/singapore/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: SINGAPORE_GP_2027_PRICES
   },
   "united-states-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -596,7 +701,8 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     status: "on_sale",
     checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/mexico/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: MEXICO_CITY_GP_2027_PRICES
   },
   "brazilian-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -817,25 +923,25 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "mexico-city-e-prix-2027-formula-e-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "austin-e-prix-2027-formula-e-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "miami-e-prix-2027-formula-e-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "sao-paulo-e-prix-2027-formula-e-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
@@ -853,31 +959,31 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "london-e-prix-2027-race-1-formula-e-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "london-e-prix-2027-race-2-formula-e-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "madrid-e-prix-2027-race-1-formula-e-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "madrid-e-prix-2027-race-2-formula-e-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "sanya-e-prix-2027-formula-e-2027": {
     status: "register_interest",
-    checkedOn: "2026-12-14",
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
@@ -899,49 +1005,49 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "berlin-e-prix-2027-race-1-formula-e-2027": {
     status: "register_interest",
-    checkedOn: "2026-12-14",
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "berlin-e-prix-2027-race-2-formula-e-2027": {
     status: "register_interest",
-    checkedOn: "2026-12-14",
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "zandvoort-e-prix-2027-race-1-formula-e-2027": {
     status: "register_interest",
-    checkedOn: "2026-12-14",
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "zandvoort-e-prix-2027-race-2-formula-e-2027": {
     status: "register_interest",
-    checkedOn: "2026-12-14",
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "shanghai-e-prix-2027-race-1-formula-e-2027": {
     status: "register_interest",
-    checkedOn: "2026-12-14",
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "shanghai-e-prix-2027-race-2-formula-e-2027": {
     status: "register_interest",
-    checkedOn: "2026-12-14",
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "tokyo-e-prix-2027-race-1-formula-e-2027": {
     status: "register_interest",
-    checkedOn: "2026-12-14",
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "tokyo-e-prix-2027-race-2-formula-e-2027": {
     status: "register_interest",
-    checkedOn: "2026-12-14",
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },

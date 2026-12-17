@@ -10,17 +10,17 @@ export type F1TicketSaleRow = {
 export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   {
     "race": "Bahrain (Mar 12–14, sprint)",
-    "onSaleDate": "On sale since Sep 20, 2026, with Early Bird discounts of up to 20%",
+    "onSaleDate": "On sale since Sep 20, 2026, with Early Bird discounts of up to 20%. On the F1 store (checked December 17, 2026) all 5 three-day grandstand passes are on sale at 15% off, from US$157.22 (Victory grandstand) to US$437.96 (Main Grandstand)",
     "seller": "Bahrain International Circuit",
     "status": "**Confirmed**",
-    "source": "[bahraingp.com release](https://www.bahraingp.com/blog/news/bic-launches-ticket-sales-for-formula-1-gulf-air-bahrain-grand-prix-2027/) · Nov 2"
+    "source": "[bahraingp.com release](https://www.bahraingp.com/blog/news/bic-launches-ticket-sales-for-formula-1-gulf-air-bahrain-grand-prix-2027/) · Nov 2; [F1 store Bahrain listing](https://ticketing.formula1.com/tickets/en/bahrain/general-admission-f1-sakhir) · Dec 17"
   },
   {
     "race": "Saudi Arabia (Mar 19–21)",
-    "onSaleDate": "On sale. Super Early Bird on sale from Aug 25, 2026 (checked Dec 13, 2026)",
+    "onSaleDate": "On sale. Super Early Bird on sale from Aug 25, 2026 (checked Dec 13, 2026). On the F1 store (checked December 17, 2026) all 4 three-day products are on sale, from US$145.13 (general admission)",
     "seller": "Saudi Motorsport Company",
     "status": "**Confirmed**",
-    "source": "[saudiarabiangp.com news](https://saudiarabiangp.com/en/news/super-early-bird-tickets-27); [ticket shop](https://tickets.saudiarabiangp.com/en) · Dec 13"
+    "source": "[saudiarabiangp.com news](https://saudiarabiangp.com/en/news/super-early-bird-tickets-27); [ticket shop](https://tickets.saudiarabiangp.com/en) · Dec 13; [F1 store Saudi Arabia listing](https://ticketing.formula1.com/tickets/en/saudi-arabia/general-admission-f1-jeddah-corniche-circuit) · Dec 17"
   },
   {
     "race": "Australia (Apr 2–4, sprint)",
@@ -31,10 +31,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Japan (Apr 9–11, sprint)",
-    "onSaleDate": "**General sale opened Sun, Nov 15, 2026, 11:00 JST / 02:00 UK** (checked Dec 13, 2026)",
+    "onSaleDate": "**General sale opened Sun, Nov 15, 2026, 11:00 JST / 02:00 UK** (checked Dec 13, 2026). On the F1 store (checked December 17, 2026) 40 of 42 four-day passes are sold out; only general admission (US$180.00) and the lower rows of Grandstand O-1/2 (US$237.00) are left. The circuit's own page lists tickets on sale in yen",
     "seller": "Suzuka Circuit (MobilityStation)",
     "status": "**Confirmed**",
-    "source": "[suzukacircuit.jp](https://www.suzukacircuit.jp/eng/f1/ticket/) · Dec 13"
+    "source": "[suzukacircuit.jp](https://www.suzukacircuit.jp/eng/f1/ticket/) · Dec 17; [F1 store Japan listing](https://ticketing.formula1.com/tickets/en/japan/general-admission-f1-suzuka) · Dec 17"
   },
   {
     "race": "China (Apr 16–18)",
@@ -45,10 +45,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Miami (Apr 30–May 2)",
-    "onSaleDate": "Sep 24, 2026 (grandstands and hospitality)",
+    "onSaleDate": "Sep 24, 2026 (grandstands and hospitality). On the F1 store (checked December 17, 2026) the Turn 1 grandstand is sold out and the other 4 three-day grandstand passes are on sale, from US$895.00 (North Beach)",
     "seller": "South Florida Motorsports",
     "status": "**Confirmed**",
-    "source": "[f1miamigp.com release](https://www.f1miamigp.com/news/press-release/tickets-on-sale-2027/) · Nov 2"
+    "source": "[f1miamigp.com release](https://www.f1miamigp.com/news/press-release/tickets-on-sale-2027/) · Nov 2; [F1 store Miami listing](https://ticketing.formula1.com/tickets/en/miami/general-admission-f1-miami-international-autodrome) · Dec 17"
   },
   {
     "race": "Canada (May 21–23, sprint; the promoter's event runs May 20–23)",
@@ -108,10 +108,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Spain, Madrid (Sep 10–12)",
-    "onSaleDate": "Amex presale Mon, Sep 21, 2026, 12:00 CEST / 11:00 UK. General sale Tue, Sep 29, 2026, 17:00 CEST / 16:00 UK",
+    "onSaleDate": "Amex presale Mon, Sep 21, 2026, 12:00 CEST / 11:00 UK. General sale Tue, Sep 29, 2026, 17:00 CEST / 16:00 UK. On the F1 store (checked December 17, 2026) the Straight 3 bronze grandstand is sold out and the other 2 three-day grandstand passes are on sale, from US$741.70 (Straight 13A, silver)",
     "seller": "MADRING",
     "status": "**Confirmed**",
-    "source": "[madring.com release](https://www.madring.com/en/press-releases/pre-sale-amex) · Nov 2"
+    "source": "[madring.com release](https://www.madring.com/en/press-releases/pre-sale-amex) · Nov 2; [madring.com tickets](https://www.madring.com/en/tickets) · Dec 17; [F1 store Spain listing](https://ticketing.formula1.com/tickets/en/madrid-spain/general-admission-f1-ifema) · Dec 17"
   },
   {
     "race": "Azerbaijan (Sep 24–26)",
@@ -129,10 +129,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Singapore (Oct 8–10)",
-    "onSaleDate": "**General sale opened Wed, Nov 11, 2026, 10:00 SGT / 02:00 UK** (as of Nov 2, 2026). The ticket page lists 2027 tickets and says purchases are processed through the AXS platform (checked Dec 13, 2026)",
+    "onSaleDate": "**General sale opened Wed, Nov 11, 2026, 10:00 SGT / 02:00 UK** (as of Nov 2, 2026). The ticket page lists 2027 tickets and says purchases are processed through the AXS platform (checked Dec 13, 2026). On the F1 store (checked December 17, 2026) all 17 three-day tickets are on sale, from US$504.56 (Zone 4 Walkabout)",
     "seller": "Singapore GP",
     "status": "**Confirmed**",
-    "source": "[singaporegp.sg/en/tickets](https://singaporegp.sg/en/tickets/) (Grandstands tab) · Nov 2; page Dec 13"
+    "source": "[singaporegp.sg/en/tickets](https://singaporegp.sg/en/tickets/) (Grandstands tab) · Nov 2; page Dec 13; [F1 store Singapore listing](https://ticketing.formula1.com/tickets/en/singapore/general-admission-f1-marina-bay) · Dec 17"
   },
   {
     "race": "United States, Austin (Oct 22–24)",
@@ -143,10 +143,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Mexico City (Oct 29–31)",
-    "onSaleDate": "DPO holders (2026 seat renewals) had Thu, Nov 5–Fri, Nov 6, 2026, from 09:00 / 15:00 UK. Banamex presale and Banorte early sale ran Mon, Nov 9–Tue, Nov 10, 2026, from 10:00 / 16:00 UK. **General sale opened Wed, Nov 11, 2026, from 10:00 Mexico City time / 16:00 UK.** Limit 8 per transaction (checked Nov 28, 2026)",
+    "onSaleDate": "DPO holders (2026 seat renewals) had Thu, Nov 5–Fri, Nov 6, 2026, from 09:00 / 15:00 UK. Banamex presale and Banorte early sale ran Mon, Nov 9–Tue, Nov 10, 2026, from 10:00 / 16:00 UK. **General sale opened Wed, Nov 11, 2026, from 10:00 Mexico City time / 16:00 UK.** Limit 8 per transaction (checked Nov 28, 2026). On the F1 store (checked December 17, 2026) all 18 three-day products are on sale, from US$630.00 (Grandstand 6A)",
     "seller": "Mexico GP (CIE), official ticket site via Ticketmaster",
     "status": "**Confirmed**",
-    "source": "[mexicogp.mx news, Nov 3](https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/); [@mexicogp, Nov 3](https://x.com/mexicogp/status/2117648118002905100) · Nov 3; store Nov 28"
+    "source": "[mexicogp.mx news, Nov 3](https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/); [@mexicogp, Nov 3](https://x.com/mexicogp/status/2117648118002905100) · Nov 3; store Nov 28; [F1 store Mexico City listing](https://ticketing.formula1.com/tickets/en/mexico/general-admission-f1-ciudad-de-mexico) · Dec 17"
   },
   {
     "race": "São Paulo (Nov 5–7, sprint)",
