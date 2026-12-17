@@ -56,6 +56,7 @@ import {
   RaceGuideSection
 } from "@/components/races/guide/race-guide-section"
 import { RaceSectionNav } from "@/components/races/guide/race-section-nav"
+import { OpenOnHash } from "@/components/races/guide/open-on-hash"
 import { MoreDisclosure } from "@/components/races/guide/more-disclosure"
 import { FlightSearchLink } from "@/components/races/travel/flight-search-link"
 import type { StayWindow } from "@/lib/stay-window"
@@ -279,6 +280,10 @@ export function IndyCarRaceTemplate({
     block => "days" in block && block.days.length > 0
   )
   const credits = venuePhotos(venue.slug)
+  const sourceCount =
+    page.sources.items.length +
+    (venue.circuitGuide?.sources.items.length ?? 0) +
+    credits.length
 
   const experience = indyCarExperience(venue)
   const guideNav = guideNavItems([
@@ -300,6 +305,7 @@ export function IndyCarRaceTemplate({
           navAttributes={{ "data-indycar-secnav": "" }}
         />
       )}
+      <OpenOnHash />
       <RaceGuideBareSection id="glance" label="At a glance" first>
         <div className="indycar-glance">
           <dl
@@ -333,33 +339,45 @@ export function IndyCarRaceTemplate({
           section={page.summary}
           anchorPrefix={INDYCAR_RACE_ANCHOR}
         />
-        {moreFacts.length > 0 ? (
-          <dl
-            data-indycar-more-facts=""
-            className="bg-card max-w-3xl divide-y rounded-lg border px-4"
+        {moreFacts.length > 0 ||
+        page.atAGlance.note ||
+        extraSections?.glance ? (
+          <MoreDisclosure
+            label="more facts"
+            summary={`Show ${moreFacts.length > 0 ? `all ${moreFacts.length} more facts` : "more facts"}`}
+            name="glance-more"
           >
-            {moreFacts.map(row => (
-              <div
-                key={row.label}
-                data-fact={row.label}
-                className="flex min-w-0 flex-col gap-1 py-3 sm:flex-row sm:gap-4"
-              >
-                <dt className="text-muted-foreground shrink-0 font-medium sm:w-48">
-                  {row.label}
-                </dt>
-                <dd className="min-w-0 break-words">
-                  <IndyCarText text={row.text} />
-                </dd>
-              </div>
-            ))}
-          </dl>
+            <div className="space-y-4">
+              {moreFacts.length > 0 ? (
+                <dl
+                  data-indycar-more-facts=""
+                  className="bg-card max-w-3xl divide-y rounded-lg border px-4"
+                >
+                  {moreFacts.map(row => (
+                    <div
+                      key={row.label}
+                      data-fact={row.label}
+                      className="flex min-w-0 flex-col gap-1 py-3 sm:flex-row sm:gap-4"
+                    >
+                      <dt className="text-muted-foreground shrink-0 font-medium sm:w-48">
+                        {row.label}
+                      </dt>
+                      <dd className="min-w-0 break-words">
+                        <IndyCarText text={row.text} />
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : null}
+              {page.atAGlance.note ? (
+                <p className="max-w-[70ch] break-words">
+                  <IndyCarText text={page.atAGlance.note} />
+                </p>
+              ) : null}
+              {extraSections?.glance}
+            </div>
+          </MoreDisclosure>
         ) : null}
-        {page.atAGlance.note ? (
-          <p className="max-w-[70ch] break-words">
-            <IndyCarText text={page.atAGlance.note} />
-          </p>
-        ) : null}
-        {extraSections?.glance}
       </RaceGuideBareSection>
 
       {experience ? <RaceExperienceBand experience={experience} /> : null}
@@ -401,19 +419,35 @@ export function IndyCarRaceTemplate({
           />
         )}
         {picker && picker.stands.length > 0 && template ? (
-          <IndyCarPriceSteps
-            stands={picker.stands}
-            currency={template.race.currency}
-            note={
-              picker.priceNote ??
-              `From the stands still on sale${checked ? ` on ${checked}` : ""}, at face value before fees.`
-            }
-          />
+          <MoreDisclosure
+            label="price steps"
+            summary="Show the price steps"
+            name="price-steps"
+          >
+            <IndyCarPriceSteps
+              stands={picker.stands}
+              currency={template.race.currency}
+              note={
+                picker.priceNote ??
+                `From the stands still on sale${checked ? ` on ${checked}` : ""}, at face value before fees.`
+              }
+            />
+          </MoreDisclosure>
         ) : null}
-        <IndyCarBlocks
-          blocks={tickets.rest}
-          caption={`${page.title} tickets`}
-        />
+        {tickets.rest.length > 0 ? (
+          <MoreDisclosure
+            label="ticket details"
+            summary={`Show ticket details (${tickets.rest.length} ${tickets.rest.length === 1 ? "part" : "parts"})`}
+            name="ticket-details"
+          >
+            <div className="space-y-5">
+              <IndyCarBlocks
+                blocks={tickets.rest}
+                caption={`${page.title} tickets`}
+              />
+            </div>
+          </MoreDisclosure>
+        ) : null}
         {page.tickets.sourceUrl ? (
           <SourceLink href={page.tickets.sourceUrl} />
         ) : null}
@@ -478,14 +512,32 @@ export function IndyCarRaceTemplate({
             />
           )}
           <div className="min-w-0 space-y-4">
-            <IndyCarBlocks blocks={seatingRest} caption="Where to sit" />
+            {seatingRest.length > 0 ? (
+              <MoreDisclosure
+                label="seating details"
+                summary={`Show seating details (${seatingRest.length} ${seatingRest.length === 1 ? "part" : "parts"})`}
+                name="seating-details"
+              >
+                <div className="space-y-4">
+                  <IndyCarBlocks blocks={seatingRest} caption="Where to sit" />
+                </div>
+              </MoreDisclosure>
+            ) : null}
           </div>
         </div>
         {page.whereToSit.sourceUrl ? (
           <SourceLink href={page.whereToSit.sourceUrl} />
         ) : null}
         {seatingLink}
-        {extraSections?.seats}
+        {extraSections?.seats ? (
+          <MoreDisclosure
+            label="circuit history"
+            summary="Show the circuit history"
+            name="circuit-history"
+          >
+            {extraSections.seats}
+          </MoreDisclosure>
+        ) : null}
       </Part>
 
       <Part
@@ -521,10 +573,16 @@ export function IndyCarRaceTemplate({
             ) : null}
           </IndyCarPendingNote>
         ) : null}
-        <IndyCarGuideSection
-          section={page.lastRace}
-          anchorPrefix={INDYCAR_RACE_ANCHOR}
-        />
+        <MoreDisclosure
+          label="last race"
+          summary={`Show ${page.lastRace.title.toLowerCase()}`}
+          name="last-race"
+        >
+          <IndyCarGuideSection
+            section={page.lastRace}
+            anchorPrefix={INDYCAR_RACE_ANCHOR}
+          />
+        </MoreDisclosure>
         {extraSections?.weekend}
       </Part>
 
@@ -544,7 +602,15 @@ export function IndyCarRaceTemplate({
           circuitType={circuitTypeForSlug(venue.slug)}
           coordinates={coordinates}
         />
-        {extraSections?.travel}
+        {extraSections?.travel ? (
+          <MoreDisclosure
+            label="more travel options"
+            summary="Show more travel options and things to do"
+            name="more-travel"
+          >
+            <div className="space-y-6">{extraSections.travel}</div>
+          </MoreDisclosure>
+        ) : null}
       </Part>
 
       <Part
@@ -566,23 +632,10 @@ export function IndyCarRaceTemplate({
             anchorPrefix={INDYCAR_RACE_ANCHOR}
           />
         </MoreDisclosure>
-        {page.fansSay.cards.length > 0 ? (
-          <MoreDisclosure
-            label="fan reports"
-            summary={`Show ${page.fansSay.title.toLowerCase()}: ${page.fansSay.cards.length} reports`}
-            name="fans-say"
-          >
-            <IndyCarFanReports
-              fan={page.fansSay}
-              anchorPrefix={INDYCAR_RACE_ANCHOR}
-            />
-          </MoreDisclosure>
-        ) : (
-          <IndyCarFanReports
-            fan={page.fansSay}
-            anchorPrefix={INDYCAR_RACE_ANCHOR}
-          />
-        )}
+        <IndyCarFanReports
+          fan={page.fansSay}
+          anchorPrefix={INDYCAR_RACE_ANCHOR}
+        />
         {fanTips}
         {page.faq.length > 0 ? (
           <div className="space-y-3" data-indycar-part="faq">
@@ -604,26 +657,34 @@ export function IndyCarRaceTemplate({
           <h2 id="sources-heading" tabIndex={-1} className="rg-h3">
             Sources and photo credits
           </h2>
-          <IndyCarSourceList sources={page.sources} />
-          {venue.circuitGuide ? (
-            <div className="space-y-3">
-              <h3 className="text-lg font-semibold">
-                Travel and track sources
-              </h3>
-              <IndyCarSourceList sources={venue.circuitGuide.sources} />
+          <MoreDisclosure
+            label="sources and photo credits"
+            summary={`Show sources and photo credits (${sourceCount})`}
+            name="sources"
+          >
+            <div className="space-y-6">
+              <IndyCarSourceList sources={page.sources} />
+              {venue.circuitGuide ? (
+                <div className="space-y-3">
+                  <h3 className="text-lg font-semibold">
+                    Travel and track sources
+                  </h3>
+                  <IndyCarSourceList sources={venue.circuitGuide.sources} />
+                </div>
+              ) : null}
+              <div className="space-y-2">
+                <h3 className="text-lg font-semibold">Photo and map credits</h3>
+                <ul className="space-y-2" data-indycar-credits="">
+                  {credits.map(photo => (
+                    <li key={photo.commonsUrl} className="attribution">
+                      {photo.caption} <IndyCarPhotoCreditLine photo={photo} />
+                    </li>
+                  ))}
+                </ul>
+                {maps ? <IndyCarMapCredit note="Maps: our drawings." /> : null}
+              </div>
             </div>
-          ) : null}
-          <div className="space-y-2">
-            <h3 className="text-lg font-semibold">Photo and map credits</h3>
-            <ul className="space-y-2" data-indycar-credits="">
-              {credits.map(photo => (
-                <li key={photo.commonsUrl} className="attribution">
-                  {photo.caption} <IndyCarPhotoCreditLine photo={photo} />
-                </li>
-              ))}
-            </ul>
-            {maps ? <IndyCarMapCredit note="Maps: our drawings." /> : null}
-          </div>
+          </MoreDisclosure>
         </div>
       </section>
     </div>

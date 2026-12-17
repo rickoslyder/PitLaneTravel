@@ -97,4 +97,48 @@ describe("long lists on the race page", () => {
       "VISIBLE_ITEMS = 3"
     )
   })
+
+  it("folds the round-12 blocks of the IndyCar layout", () => {
+    const summary = read("components/indycar/indycar-race-summary.tsx")
+    for (const name of [
+      "glance-more",
+      "price-steps",
+      "ticket-details",
+      "seating-details",
+      "circuit-history",
+      "last-race",
+      "more-travel",
+      "sources"
+    ]) {
+      expect(summary).toContain(`name="${name}"`)
+    }
+    expect(summary).toContain("Show sources and photo credits (")
+    expect(summary).toContain("<OpenOnHash />")
+    expect(read("components/indycar/indycar-fan-reports.tsx")).toContain(
+      "VISIBLE_REPORTS = 2"
+    )
+    expect(read("components/indycar/indycar-getting-there.tsx")).toContain(
+      'name="travel-modes"'
+    )
+    expect(read("components/indycar/indycar-price-cards.tsx")).toContain(
+      "VISIBLE_CARDS = 3"
+    )
+  })
+
+  it("draws no track map on a lean page and folds its travel detail", () => {
+    const page = read("components/races/RaceDetailsPage.tsx")
+    expect(page).toContain("const lean = !grandstandHref && !indyCarGuide")
+    expect(page).toContain("const trackMap = lean ? null : parts.trackMap")
+    expect(page).not.toMatch(/\{parts\.trackMap\}/)
+    expect(page).toContain("fold={lean}")
+    expect(page).toContain('name="where-to-stay"')
+    expect(page).toContain("<OpenOnHash />")
+  })
+
+  it("keeps three ticket cards in view and the gift answers counted", () => {
+    const panels = read("components/races/tickets/race-tickets-panels.tsx")
+    expect(panels).toContain("VISIBLE_TIERS = 3")
+    expect(panels).toContain('name="more-tiers"')
+    expect(panels).toContain("VISIBLE_GIFT_CELLS = 2")
+  })
 })

@@ -43,6 +43,7 @@ import { RaceSectionNav } from "@/components/races/guide/race-section-nav"
 import { RaceGuideSection } from "@/components/races/guide/race-guide-section"
 import { RaceTravelPlan } from "@/components/races/guide/race-travel-plan"
 import { whatFansSayForRaceSlug } from "@/content/what-fans-say"
+import { OpenOnHash } from "@/components/races/guide/open-on-hash"
 import { MoreDisclosure } from "@/components/races/guide/more-disclosure"
 import { LocalAttractionsList } from "@/components/races/guide/local-attractions-list"
 import { stayWindow } from "@/lib/stay-window"
@@ -296,8 +297,12 @@ export function RaceDetailsPage({
   )
   const hasReviews = reviewsTabHasData(reviewCount)
 
+  // A lean page has no stand data: it keeps the circuit facts and draws no
+  // track map. A page with stand data keeps the drawing.
+  const lean = !grandstandHref && !indyCarGuide
+  const trackMap = lean ? null : parts.trackMap
   const seatsContent =
-    parts.circuitInfo || parts.trackMap || parts.history || grandstandHref
+    parts.circuitInfo || trackMap || parts.history || grandstandHref
   const hasFanTips = Boolean(
     fanTipsForRace({
       slug: race.slug,
@@ -363,6 +368,7 @@ export function RaceDetailsPage({
       aria-label={`${race.name} details`}
     >
       <Announcer ref={announcerRef} />
+      <OpenOnHash />
       <ProgressIndicator />
 
       {showHero ? (
@@ -542,7 +548,7 @@ export function RaceDetailsPage({
                     </div>
                   ) : null}
                   {parts.circuitInfo}
-                  {parts.trackMap}
+                  {trackMap}
                   {parts.history ? (
                     <MoreDisclosure
                       label="circuit history"
@@ -607,9 +613,28 @@ export function RaceDetailsPage({
                     base={parts.planBase}
                     airport={planAirport}
                   />
-                  <TravelTab race={race} stay={stay} showFlights={!finished} />
+                  <TravelTab
+                    race={race}
+                    stay={stay}
+                    showFlights={!finished}
+                    fold={lean}
+                  />
                   {parts.gettingThere}
-                  {parts.whereToStay}
+                  {parts.whereToStay && lean ? (
+                    <MoreDisclosure
+                      label="where to stay"
+                      summary={
+                        parts.whereToStayCount > 0
+                          ? `Show where to stay (${parts.whereToStayCount} ${parts.whereToStayCount === 1 ? "area" : "areas"})`
+                          : "Show where to stay"
+                      }
+                      name="where-to-stay"
+                    >
+                      {parts.whereToStay}
+                    </MoreDisclosure>
+                  ) : (
+                    parts.whereToStay
+                  )}
                   {parts.gettingAround ? (
                     <MoreDisclosure
                       label="getting around"

@@ -67,7 +67,7 @@ export function IndyCarParagraphs({
 }
 
 /** List items in view before "Show all N items". */
-const VISIBLE_LIST_ITEMS = 5
+const VISIBLE_LIST_ITEMS = 3
 
 function List({
   items,

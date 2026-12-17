@@ -21,7 +21,7 @@ export function IndyCarFanTips({ tips }: { tips: readonly IndyCarFanTip[] }) {
 }
 
 /** Tips in view before "Show all N fan tips". */
-const VISIBLE_TIPS = 4
+const VISIBLE_TIPS = 3
 
 function TipList({ tips }: { tips: readonly IndyCarFanTip[] }) {
   return (

@@ -38,7 +38,7 @@ function Report({ label, links }: { label: string; links: IndyCarLink[] }) {
 }
 
 /** Fan reports in view before "Show all N fan reports". */
-const VISIBLE_REPORTS = 3
+const VISIBLE_REPORTS = 2
 
 function ReportCards({ cards }: { cards: IndyCarFanSection["cards"] }) {
   return (

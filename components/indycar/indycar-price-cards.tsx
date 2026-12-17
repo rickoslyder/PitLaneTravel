@@ -4,6 +4,7 @@ import type {
   IndyCarPriceCard,
   IndyCarStandRow
 } from "@/content/indycar-venues/types"
+import { MoreDisclosure } from "@/components/races/guide/more-disclosure"
 import { cn } from "@/lib/utils"
 import {
   INDYCAR_RACE_ANCHOR,
@@ -31,12 +32,40 @@ export function IndyCarPriceCards({
   currency: IndyCarCurrency
 }) {
   if (cards.length === 0) return null
+  const shown = cards.slice(0, VISIBLE_CARDS)
+  const rest = cards.slice(VISIBLE_CARDS)
+  return (
+    <>
+      <PriceCardList cards={shown} currency={currency} />
+      {rest.length > 0 ? (
+        <MoreDisclosure
+          label="ticket types"
+          count={cards.length}
+          name="price-cards"
+        >
+          <PriceCardList cards={rest} currency={currency} />
+        </MoreDisclosure>
+      ) : null}
+    </>
+  )
+}
+
+/** Price cards in view before "Show all N ticket types". */
+const VISIBLE_CARDS = 3
+
+function PriceCardList({
+  cards,
+  currency
+}: {
+  cards: readonly IndyCarPriceCard[]
+  currency: IndyCarCurrency
+}) {
   return (
     <ul
       data-indycar-price-cards=""
       className={cn(
         "grid gap-4 md:grid-cols-2",
-        cards.length === 3 ? "lg:grid-cols-3" : "lg:grid-cols-4"
+        cards.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
       )}
     >
       {cards.map(card => (

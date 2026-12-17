@@ -724,6 +724,8 @@ export type RaceInfoParts = {
   fansSay: ReactNode
   /** The best base from the stay cards, for the travel plan strip. */
   planBase: string | null
+  /** How many stay cards the where-to-stay block holds. */
+  whereToStayCount: number
 }
 
 export function raceInfoParts({
@@ -797,6 +799,7 @@ export function raceInfoParts({
 
   return {
     planBase,
+    whereToStayCount: whereToStay?.cards.length ?? 0,
     about:
       description || race.date || race.circuit?.name ? (
         <section aria-labelledby="about" className="scroll-mt-race">

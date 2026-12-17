@@ -56,6 +56,9 @@ function cardItem(item: IndyCarListItem) {
 /** Airports, places to stay and routes in view before "Show all N". */
 const VISIBLE_ITEMS = 3
 
+/** Airports in view before "Show all N airports". */
+const VISIBLE_AIRPORTS = 2
+
 export function IndyCarGettingThere({
   venue,
   circuitType,
@@ -229,16 +232,16 @@ export function IndyCarGettingThere({
           {airports.length > 0 ? (
             <FactCard title="Airports">
               <ul className="divide-y" data-indycar-airports="">
-                {airports.slice(0, VISIBLE_ITEMS).map(renderAirport)}
+                {airports.slice(0, VISIBLE_AIRPORTS).map(renderAirport)}
               </ul>
-              {airports.length > VISIBLE_ITEMS ? (
+              {airports.length > VISIBLE_AIRPORTS ? (
                 <MoreDisclosure
                   label="airports"
                   count={airports.length}
                   name="airports"
                 >
                   <ul className="divide-y">
-                    {airports.slice(VISIBLE_ITEMS).map(renderAirport)}
+                    {airports.slice(VISIBLE_AIRPORTS).map(renderAirport)}
                   </ul>
                 </MoreDisclosure>
               ) : null}
@@ -246,54 +249,56 @@ export function IndyCarGettingThere({
           ) : null}
           {stays.length > 0 ? (
             <FactCard title="Where to base yourself">
-              <ul className="space-y-3" data-indycar-stays="">
-                {stays.slice(0, VISIBLE_ITEMS).map(renderStay)}
-              </ul>
-              {stays.length > VISIBLE_ITEMS ? (
-                <MoreDisclosure
-                  label="places to base yourself"
-                  count={stays.length}
-                  name="stays"
-                >
-                  <ul className="space-y-3">
-                    {stays.slice(VISIBLE_ITEMS).map(renderStay)}
-                  </ul>
-                </MoreDisclosure>
-              ) : null}
-              <p className="text-muted-foreground mt-3">
-                Distances by road are map figures, not official figures.
-              </p>
+              <MoreDisclosure
+                label="places to base yourself"
+                count={stays.length}
+                name="stays"
+              >
+                <ul className="space-y-3" data-indycar-stays="">
+                  {stays.map(renderStay)}
+                </ul>
+                <p className="text-muted-foreground mt-3">
+                  Distances by road are map figures, not official figures.
+                </p>
+              </MoreDisclosure>
             </FactCard>
           ) : null}
         </div>
       </div>
-      <div className="grid min-w-0 gap-4 md:grid-cols-2">
-        {photo ? (
-          <IndyCarPhotoFigure photo={photo} />
-        ) : (
-          <IndyCarVenueArt venue={venue} shape="photo" className="self-start" />
-        )}
-        {template && template.travelNotes.length > 0 ? (
-          <IndyCarParagraphs paragraphs={template.travelNotes} />
-        ) : null}
-      </div>
-      {template && template.travelModes.length > 0 ? (
-        <>
-          <ul className="grid min-w-0 gap-4 md:grid-cols-2">
-            {template.travelModes.slice(0, VISIBLE_ITEMS).map(renderMode)}
-          </ul>
-          {template.travelModes.length > VISIBLE_ITEMS ? (
-            <MoreDisclosure
-              label="ways to get there"
-              count={template.travelModes.length}
-              name="travel-modes"
-            >
-              <ul className="grid min-w-0 gap-4 md:grid-cols-2">
-                {template.travelModes.slice(VISIBLE_ITEMS).map(renderMode)}
-              </ul>
-            </MoreDisclosure>
+      <MoreDisclosure
+        label="travel notes"
+        summary={
+          template && template.travelNotes.length > 0
+            ? `Show travel notes and photo (${template.travelNotes.length} ${template.travelNotes.length === 1 ? "note" : "notes"})`
+            : "Show the travel photo"
+        }
+        name="travel-notes"
+      >
+        <div className="grid min-w-0 gap-4 md:grid-cols-2">
+          {photo ? (
+            <IndyCarPhotoFigure photo={photo} />
+          ) : (
+            <IndyCarVenueArt
+              venue={venue}
+              shape="photo"
+              className="self-start"
+            />
+          )}
+          {template && template.travelNotes.length > 0 ? (
+            <IndyCarParagraphs paragraphs={template.travelNotes} />
           ) : null}
-        </>
+        </div>
+      </MoreDisclosure>
+      {template && template.travelModes.length > 0 ? (
+        <MoreDisclosure
+          label="ways to get there"
+          count={template.travelModes.length}
+          name="travel-modes"
+        >
+          <ul className="grid min-w-0 gap-4 md:grid-cols-2">
+            {template.travelModes.map(renderMode)}
+          </ul>
+        </MoreDisclosure>
       ) : null}
       <Link
         href={indyCarSectionHref(venue.slug)}

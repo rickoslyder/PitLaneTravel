@@ -6,6 +6,7 @@ import {
   X,
   type LucideIcon
 } from "lucide-react"
+import { MoreDisclosure } from "@/components/races/guide/more-disclosure"
 import { formatIsoCalendarDay } from "@/lib/race-datetime"
 import { cn } from "@/lib/utils"
 import {
@@ -225,6 +226,22 @@ export function HowToGetTickets({
   )
 }
 
+/** What it costs and who you pay stay in view; the rest is counted below. */
+const VISIBLE_GIFT_CELLS = 2
+
+function giftCell(cell: GiftCell) {
+  return (
+    <div
+      key={cell.key}
+      data-gift-cell={cell.key}
+      data-unknown={cell.unknown ? "" : undefined}
+    >
+      <dt>{cell.label}</dt>
+      <dd>{cell.text}</dd>
+    </div>
+  )
+}
+
 /** "Buying as a gift": six cells, always rendered, each saying when it does not know. */
 export function GiftBlock({ cells }: { cells: readonly GiftCell[] }) {
   return (
@@ -235,18 +252,21 @@ export function GiftBlock({ cells }: { cells: readonly GiftCell[] }) {
           Buying as a gift
         </h3>
       </div>
-      <dl>
-        {cells.map(cell => (
-          <div
-            key={cell.key}
-            data-gift-cell={cell.key}
-            data-unknown={cell.unknown ? "" : undefined}
+      <div className="min-w-0">
+        <dl>{cells.slice(0, VISIBLE_GIFT_CELLS).map(giftCell)}</dl>
+        {cells.length > VISIBLE_GIFT_CELLS ? (
+          <MoreDisclosure
+            label="more answers"
+            summary={`Show ${cells.length - VISIBLE_GIFT_CELLS} more answers: ${cells
+              .slice(VISIBLE_GIFT_CELLS)
+              .map(cell => cell.label.toLowerCase())
+              .join(", ")}`}
+            name="gift-more"
           >
-            <dt>{cell.label}</dt>
-            <dd>{cell.text}</dd>
-          </div>
-        ))}
-      </dl>
+            <dl>{cells.slice(VISIBLE_GIFT_CELLS).map(giftCell)}</dl>
+          </MoreDisclosure>
+        ) : null}
+      </div>
     </section>
   )
 }
@@ -275,6 +295,9 @@ export function otherProducts(seller: TicketSeller): TicketProduct[] {
  * button; a sold-out tier is never featured. The other products sit behind a
  * labelled count.
  */
+/** Tier cards in view before "Show all N ticket types". */
+const VISIBLE_TIERS = 3
+
 export function SellerTierGrid({
   seller,
   featuredProductId
@@ -285,38 +308,66 @@ export function SellerTierGrid({
   const tiers = availableTiers(seller)
   const others = otherProducts(seller)
   if (tiers.length === 0 && others.length === 0) return null
+  // The featured card (it holds the buy button) comes first, then the order
+  // the seller lists; three cards stay in view and the rest are counted.
+  const ordered = [
+    ...tiers.filter(product => product.id === featuredProductId),
+    ...tiers.filter(product => product.id !== featuredProductId)
+  ]
+  const visibleTiers = ordered.slice(0, VISIBLE_TIERS)
+  const extraTiers = ordered.slice(VISIBLE_TIERS)
+  const renderTier = (product: TicketProduct) => {
+    const featured = product.id === featuredProductId
+    return (
+      <article
+        key={product.id}
+        className="rg-tier"
+        data-featured={featured ? "" : undefined}
+        data-product-id={product.id}
+      >
+        {featured ? <p className="rg-tag">Best available</p> : null}
+        <h3 className="rg-h3">{product.name}</h3>
+        {product.priceText ? (
+          <p className="rg-price">
+            <strong className="text-2xl font-bold">
+              {product.priceIsFrom ? "From " : ""}
+              {product.priceText}
+            </strong>
+          </p>
+        ) : null}
+        <p className="rg-disc">{product.fee}</p>
+        <div className="rg-tier-foot">
+          <OfferStatusChip status={product.status} />
+          {featured ? <SellerButton seller={seller} buy /> : null}
+        </div>
+      </article>
+    )
+  }
   return (
     <div className="space-y-6" data-seller-tiers={seller.id}>
       {tiers.length > 0 ? (
-        <div className="rg-tiers" data-count={Math.min(tiers.length, 6)}>
-          {tiers.map(product => {
-            const featured = product.id === featuredProductId
-            return (
-              <article
-                key={product.id}
-                className="rg-tier"
-                data-featured={featured ? "" : undefined}
-                data-product-id={product.id}
+        <>
+          <div
+            className="rg-tiers"
+            data-count={Math.min(visibleTiers.length, 6)}
+          >
+            {visibleTiers.map(renderTier)}
+          </div>
+          {extraTiers.length > 0 ? (
+            <MoreDisclosure
+              label="ticket types"
+              count={tiers.length}
+              name="more-tiers"
+            >
+              <div
+                className="rg-tiers"
+                data-count={Math.min(extraTiers.length, 6)}
               >
-                {featured ? <p className="rg-tag">Best available</p> : null}
-                <h3 className="rg-h3">{product.name}</h3>
-                {product.priceText ? (
-                  <p className="rg-price">
-                    <strong className="text-2xl font-bold">
-                      {product.priceIsFrom ? "From " : ""}
-                      {product.priceText}
-                    </strong>
-                  </p>
-                ) : null}
-                <p className="rg-disc">{product.fee}</p>
-                <div className="rg-tier-foot">
-                  <OfferStatusChip status={product.status} />
-                  {featured ? <SellerButton seller={seller} buy /> : null}
-                </div>
-              </article>
-            )
-          })}
-        </div>
+                {extraTiers.map(renderTier)}
+              </div>
+            </MoreDisclosure>
+          ) : null}
+        </>
       ) : null}
       {tiers.length === 0 && seller.href && live(seller.status) ? (
         <SellerButton seller={seller} buy />

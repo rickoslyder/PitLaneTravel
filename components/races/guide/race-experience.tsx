@@ -1,4 +1,5 @@
 import type { RaceExperience } from "@/lib/race-experience"
+import { MoreDisclosure } from "./more-disclosure"
 import { InlineText } from "@/components/races/inline-text"
 import { RaceGuideSection } from "./race-guide-section"
 
@@ -18,42 +19,48 @@ export function RaceExperienceBand({
         <InlineText text={experience.sketch} />
       </p>
       {experience.photos.length > 0 ? (
-        <div className="rg-essay" data-race-essay="">
-          {experience.photos.map((photo, index) => (
-            <figure key={photo.src}>
-              <div className="rg-ph">
-                {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized licensed files */}
-                <img
-                  src={photo.src}
-                  srcSet={photo.srcSet}
-                  sizes="(min-width: 1024px) 60vw, 100vw"
-                  width={photo.width}
-                  height={photo.height}
-                  alt={photo.alt}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <figcaption>
-                {photo.caption ? (
-                  <>
-                    {photo.caption}
-                    <br />
-                  </>
-                ) : null}
-                <a
-                  href={photo.creditHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rg-credit-on-ink underline underline-offset-2"
-                  data-essay-credit={index}
-                >
-                  {photo.credit}
-                </a>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+        <MoreDisclosure
+          label="photos"
+          count={experience.photos.length}
+          name="experience-photos"
+        >
+          <div className="rg-essay" data-race-essay="">
+            {experience.photos.map((photo, index) => (
+              <figure key={photo.src}>
+                <div className="rg-ph">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized licensed files */}
+                  <img
+                    src={photo.src}
+                    srcSet={photo.srcSet}
+                    sizes="(min-width: 1024px) 60vw, 100vw"
+                    width={photo.width}
+                    height={photo.height}
+                    alt={photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <figcaption>
+                  {photo.caption ? (
+                    <>
+                      {photo.caption}
+                      <br />
+                    </>
+                  ) : null}
+                  <a
+                    href={photo.creditHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rg-credit-on-ink underline underline-offset-2"
+                    data-essay-credit={index}
+                  >
+                    {photo.credit}
+                  </a>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </MoreDisclosure>
       ) : null}
       <div className="rg-three" data-race-three-things="">
         {experience.things.map((thing, index) => (
