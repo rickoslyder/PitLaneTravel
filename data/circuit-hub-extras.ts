@@ -22,13 +22,19 @@ export interface CircuitHubExtras {
   /** Circuit slug of a drawing in data/track-maps.ts. */
   trackMapSlug: string
   facts: readonly { term: string; text: string }[]
-  seating: CircuitHubOfficialSeating
+  seating?: CircuitHubOfficialSeating
   sources: readonly string[]
 }
 
 const ASSEN_STORE = "https://tickets.motogp.com/en/21141-netherlands/"
+const LE_MANS_WEC = "https://www.fiawec.com/en/race/24-hours-of-le-mans-2026"
 
 const EXTRAS: Record<string, CircuitHubExtras> = {
+  "circuit-de-la-sarthe": {
+    trackMapSlug: "circuit-de-la-sarthe",
+    facts: [{ term: "Lap length", text: formatDistanceKm(13.626)! }],
+    sources: [LE_MANS_WEC]
+  },
   "tt-circuit-assen": {
     trackMapSlug: "tt-circuit-assen",
     facts: [

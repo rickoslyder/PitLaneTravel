@@ -10,19 +10,12 @@
         "hasBigScreen": true,
         "priceTier": "premium",
         "bestFor": "Best overall — final-corner overtaking, pit lane, podium & start/finish",
-        "viewsOf": [
-          "Club corner",
-          "Pit lane",
-          "Start/finish"
-        ],
+        "viewsOf": ["Club corner", "Pit lane", "Start/finish"],
         "pros": [
           "Covered (a big plus in British weather)",
           "Overtaking plus podium in one seat"
         ],
-        "cons": [
-          "Premium pricing",
-          "Sells out early"
-        ],
+        "cons": ["Premium pricing", "Sells out early"],
         "description": "The most complete seat at Silverstone — final-corner passing with the pit lane, podium and start/finish all in view, and it's roofed."
       },
       {
@@ -32,18 +25,12 @@
         "hasBigScreen": true,
         "priceTier": "premium",
         "bestFor": "Best action — heavy braking into Stowe",
-        "viewsOf": [
-          "Stowe",
-          "Hangar Straight"
-        ],
+        "viewsOf": ["Stowe", "Hangar Straight"],
         "pros": [
           "New 16,000-seat wrap-around stand",
           "Big braking and overtaking"
         ],
-        "cons": [
-          "Sold out for 2026",
-          "Uncovered"
-        ],
+        "cons": ["Sold out for 2026", "Uncovered"],
         "description": "The Landostand is the seating area around Stowe, not one seat. The 2025 circuit plan shows blocks A to D there, and the circuit guide keeps the expanded stand around that corner."
       },
       {
@@ -53,18 +40,9 @@
         "hasBigScreen": false,
         "priceTier": "mid",
         "bestFor": "Best value — the fast esses",
-        "viewsOf": [
-          "Maggotts",
-          "Becketts",
-          "Chapel"
-        ],
-        "pros": [
-          "The single most spectacular sequence in F1",
-          "Good value"
-        ],
-        "cons": [
-          "Away from overtaking spots"
-        ],
+        "viewsOf": ["Maggotts", "Becketts", "Chapel"],
+        "pros": ["The single most spectacular sequence in F1", "Good value"],
+        "cons": ["Away from overtaking spots"],
         "description": "Overlooks the Maggotts–Becketts–Chapel complex, the most spectacular high-speed sequence on the calendar."
       },
       {
@@ -74,17 +52,9 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Best for first-timers — Turn 1 & lap starts",
-        "viewsOf": [
-          "Abbey",
-          "Farm Curve"
-        ],
-        "pros": [
-          "First-corner action",
-          "Good big-screen coverage"
-        ],
-        "cons": [
-          "Uncovered"
-        ],
+        "viewsOf": ["Abbey", "Farm Curve"],
+        "pros": ["First-corner action", "Good big-screen coverage"],
+        "cons": ["Uncovered"],
         "description": "Overlooks the opening Abbey corner where lap-1 action unfolds."
       },
       {
@@ -94,17 +64,9 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "High-speed cornering",
-        "viewsOf": [
-          "Copse",
-          "Turn 9"
-        ],
-        "pros": [
-          "Iconic fast corner",
-          "Covered options available"
-        ],
-        "cons": [
-          "Away from the main braking zones"
-        ],
+        "viewsOf": ["Copse", "Turn 9"],
+        "pros": ["Iconic fast corner", "Covered options available"],
+        "cons": ["Away from the main braking zones"],
         "description": "Overlooks the legendary Copse corner taken at over 180mph; A/B/C all have covered options."
       }
     ],
@@ -116,19 +78,12 @@
         "hasBigScreen": true,
         "priceTier": "premium",
         "bestFor": "Best action — lap-1 launches & main overtaking point",
-        "viewsOf": [
-          "Sainte-Dévote",
-          "Pit straight",
-          "Turn 1"
-        ],
+        "viewsOf": ["Sainte-Dévote", "Pit straight", "Turn 1"],
         "pros": [
           "The circuit's main overtaking/incident point",
           "Start-line launches"
         ],
-        "cons": [
-          "Premium price",
-          "Uncovered"
-        ],
+        "cons": ["Premium price", "Uncovered"],
         "description": "Overlooks the Sainte-Dévote first corner and pit straight — the best lap-1 launch and overtaking view in Monaco."
       },
       {
@@ -148,9 +103,7 @@
           "Harbour-side block K1-K6 on the start straight",
           "Iconic harbour backdrop"
         ],
-        "cons": [
-          "Premium price"
-        ],
+        "cons": ["Premium price"],
         "description": "The K1-K6 block along Quai Albert 1er, on the harbour side of the start/finish straight between the start line and Sainte-Dévote."
       },
       {
@@ -160,18 +113,12 @@
         "hasBigScreen": true,
         "priceTier": "premium",
         "bestFor": "Pit lane & pit-stop action",
-        "viewsOf": [
-          "Swimming Pool exit",
-          "Rascasse",
-          "Pit lane"
-        ],
+        "viewsOf": ["Swimming Pool exit", "Rascasse", "Pit lane"],
         "pros": [
           "Best pit-lane/garage/pit-stop view in Monaco",
           "Top rows (X/Y/Z/ZA) are covered"
         ],
-        "cons": [
-          "Away from the fastest sections"
-        ],
+        "cons": ["Away from the fastest sections"],
         "description": "Overlooks the Pool exit down to Rascasse and the pit lane; two screens sit on the barriers opposite and the top rows are the only properly roofed mainstream seats at Monaco."
       },
       {
@@ -182,18 +129,9 @@
         "hasBigScreen": true,
         "priceTier": "premium",
         "bestFor": "Best for the Swimming Pool (Piscine Rainier III)",
-        "viewsOf": [
-          "Swimming Pool",
-          "Piscine Rainier III"
-        ],
-        "pros": [
-          "At the Swimming Pool section",
-          "Beside the Belvédère"
-        ],
-        "cons": [
-          "Very expensive",
-          "Sells out early"
-        ],
+        "viewsOf": ["Swimming Pool", "Piscine Rainier III"],
+        "pros": ["At the Swimming Pool section", "Beside the Belvédère"],
+        "cons": ["Very expensive", "Sells out early"],
         "description": "Official tribune L is Piscine Rainier III, at the Swimming Pool beside the Belvédère. It does not overlook the Nouvelle Chicane."
       },
       {
@@ -203,18 +141,12 @@
         "hasBigScreen": true,
         "priceTier": "premium",
         "bestFor": "Photography & comfort — the classic Casino backdrop",
-        "viewsOf": [
-          "Casino Square",
-          "Massenet"
-        ],
+        "viewsOf": ["Casino Square", "Massenet"],
         "pros": [
           "Casino de Monte-Carlo and Hotel de Paris in frame",
           "Classic Monaco backdrop"
         ],
-        "cons": [
-          "No big screen",
-          "Cars pass quickly"
-        ],
+        "cons": ["No big screen", "Cars pass quickly"],
         "description": "Sits opposite the Casino de Monte-Carlo with the Hotel de Paris in frame — the most scenic stand on the circuit."
       }
     ],
@@ -226,17 +158,12 @@
         "hasBigScreen": true,
         "priceTier": "premium",
         "bestFor": "Best overall — the most famous corner in F1",
-        "viewsOf": [
-          "Eau Rouge",
-          "Raidillon"
-        ],
+        "viewsOf": ["Eau Rouge", "Raidillon"],
         "pros": [
           "Overlooks the legendary uphill esses",
           "High on the hill and roofed"
         ],
-        "cons": [
-          "Premium price"
-        ],
+        "cons": ["Premium price"],
         "description": "Overlooks the Eau Rouge–Raidillon complex; it sits high on the hill and is roofed after the recent works."
       },
       {
@@ -246,17 +173,12 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Best action — first-corner overtaking",
-        "viewsOf": [
-          "La Source hairpin",
-          "Start straight"
-        ],
+        "viewsOf": ["La Source hairpin", "Start straight"],
         "pros": [
           "The best first-corner view at Spa",
           "Frequent lap-1 overtakes"
         ],
-        "cons": [
-          "Slow-speed corner"
-        ],
+        "cons": ["Slow-speed corner"],
         "description": "Overlooks the La Source hairpin right after the start — the best first-corner view at Spa."
       },
       {
@@ -266,17 +188,9 @@
         "hasBigScreen": true,
         "priceTier": "premium",
         "bestFor": "Start/finish, pit stops & podium",
-        "viewsOf": [
-          "Pit straight",
-          "Start/finish"
-        ],
-        "pros": [
-          "Start/finish line, pit lane and pit stops",
-          "Covered"
-        ],
-        "cons": [
-          "Away from the fastest corners"
-        ],
+        "viewsOf": ["Pit straight", "Start/finish"],
+        "pros": ["Start/finish line, pit lane and pit stops", "Covered"],
+        "cons": ["Away from the fastest corners"],
         "description": "Opposite the pits on the start/finish straight with a view of the pit stops and podium; it is covered."
       },
       {
@@ -287,14 +201,8 @@
         "hasBigScreen": true,
         "priceTier": "budget",
         "bestFor": "Best value — where the real overtaking happens",
-        "viewsOf": [
-          "Les Combes",
-          "Kemmel Straight"
-        ],
-        "pros": [
-          "The cheapest proper seat",
-          "Real overtaking into Les Combes"
-        ],
+        "viewsOf": ["Les Combes", "Kemmel Straight"],
+        "pros": ["The cheapest proper seat", "Real overtaking into Les Combes"],
         "cons": [
           "The roof depends on which Combes stand you book",
           "Further from the pit complex"
@@ -308,16 +216,9 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Fast sweeping corner",
-        "viewsOf": [
-          "Pouhon"
-        ],
-        "pros": [
-          "The daunting Pouhon double-left",
-          "Covered from 2026"
-        ],
-        "cons": [
-          "Away from the pits and the start/finish line"
-        ],
+        "viewsOf": ["Pouhon"],
+        "pros": ["The daunting Pouhon double-left", "Covered from 2026"],
+        "cons": ["Away from the pits and the start/finish line"],
         "description": "Overlooks the fast Pouhon double-left; covered from 2026 onward."
       }
     ],
@@ -329,18 +230,12 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Best overall — start/finish, pits & podium",
-        "viewsOf": [
-          "Start/finish",
-          "Pit lane",
-          "Podium"
-        ],
+        "viewsOf": ["Start/finish", "Pit lane", "Podium"],
         "pros": [
           "The grid, full pit lane and stops, podium and finish line",
           "The most complete single view at Monza"
         ],
-        "cons": [
-          "Away from the braking zones"
-        ],
+        "cons": ["Away from the braking zones"],
         "description": "Opposite the pits on the start/finish straight — the grid, the full pit lane and stops, the podium and the finish line, the most complete single view at Monza."
       },
       {
@@ -350,17 +245,12 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Best action — heavy braking & lap-1 chaos",
-        "viewsOf": [
-          "Prima Variante",
-          "Start straight"
-        ],
+        "viewsOf": ["Prima Variante", "Start straight"],
         "pros": [
           "Biggest braking zone on the calendar",
           "Best braking/photo and lap-1 chaos"
         ],
-        "cons": [
-          "Uncovered"
-        ],
+        "cons": ["Uncovered"],
         "description": "Outside the first chicane at the end of the main straight — the biggest braking zone on the calendar and lap-1 chaos."
       },
       {
@@ -370,17 +260,9 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Inside the first chicane",
-        "viewsOf": [
-          "Prima Variante",
-          "Start straight"
-        ],
-        "pros": [
-          "Inside line into Turn 1",
-          "Frequent overtakes"
-        ],
-        "cons": [
-          "Uncovered"
-        ],
+        "viewsOf": ["Prima Variante", "Start straight"],
+        "pros": ["Inside line into Turn 1", "Frequent overtakes"],
+        "cons": ["Uncovered"],
         "description": "On the inside of the Prima Variante with a view of the cars turning in and the main straight."
       },
       {
@@ -391,18 +273,12 @@
         "hasBigScreen": false,
         "priceTier": "budget",
         "bestFor": "Two separate stands: the Ascari exit, and the outside of the straight toward Parabolica",
-        "viewsOf": [
-          "Ascari exit",
-          "Straight toward Parabolica"
-        ],
+        "viewsOf": ["Ascari exit", "Straight toward Parabolica"],
         "pros": [
           "18 is Uscita Ascari A, at the Ascari exit",
           "20 is Rettilineo Parabolica Esterna, on the opposite side"
         ],
-        "cons": [
-          "Not one grandstand",
-          "Not marked on the seating map"
-        ],
+        "cons": ["Not one grandstand", "Not marked on the seating map"],
         "description": "Not one block. The 2026 Monza plan lists 18 as Uscita Ascari A at the Ascari exit and 20 as Rettilineo Parabolica Esterna on the outside of the straight toward Parabolica. It does not list a grandstand 19. Neither stand is marked on the seating map."
       },
       {
@@ -412,17 +288,9 @@
         "hasBigScreen": false,
         "priceTier": "mid",
         "bestFor": "The final sweeping corner",
-        "viewsOf": [
-          "Parabolica",
-          "Start straight"
-        ],
-        "pros": [
-          "Classic final corner onto the main straight",
-          "Full roof"
-        ],
-        "cons": [
-          "Away from first-corner action"
-        ],
+        "viewsOf": ["Parabolica", "Start straight"],
+        "pros": ["Classic final corner onto the main straight", "Full roof"],
+        "cons": ["Away from first-corner action"],
         "description": "Overlooks the long Parabolica leading onto the start/finish straight and has a full roof."
       }
     ],
@@ -434,19 +302,13 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Best overall — multi-corner with the sun behind you",
-        "viewsOf": [
-          "Turn 12",
-          "Turns 13-15",
-          "Back straight"
-        ],
+        "viewsOf": ["Turn 12", "Turns 13-15", "Back straight"],
         "sunExposure": "shaded",
         "pros": [
           "Multi-corner view plus passing",
           "Sun behind you and the best amenities"
         ],
-        "cons": [
-          "Away from Turn 1"
-        ],
+        "cons": ["Away from Turn 1"],
         "description": "Overlooks the Turn 12-15 complex with passing action, the sun behind you and the best amenities on site."
       },
       {
@@ -456,18 +318,9 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Best value/action — best overtaking with an 11-corner panorama",
-        "viewsOf": [
-          "Turn 12",
-          "Back straight",
-          "Turns 13-19"
-        ],
-        "pros": [
-          "Best overtaking spot",
-          "An 11-corner panorama for the price"
-        ],
-        "cons": [
-          "Uncovered"
-        ],
+        "viewsOf": ["Turn 12", "Back straight", "Turns 13-19"],
+        "pros": ["Best overtaking spot", "An 11-corner panorama for the price"],
+        "cons": ["Uncovered"],
         "description": "The heavy braking zone at the end of the back straight — the best overtaking with an 11-corner panorama for the price."
       },
       {
@@ -477,19 +330,10 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Best for first-timers — the uphill Turn 1",
-        "viewsOf": [
-          "Turn 1",
-          "Start straight"
-        ],
+        "viewsOf": ["Turn 1", "Start straight"],
         "sunExposure": "morning",
-        "pros": [
-          "Dramatic uphill first corner",
-          "Sees over the fence"
-        ],
-        "cons": [
-          "Steep walk up",
-          "Uncovered"
-        ],
+        "pros": ["Dramatic uphill first corner", "Sees over the fence"],
+        "cons": ["Steep walk up", "Uncovered"],
         "description": "The steep uphill run to Turn 1 funnels the field into a spectacular braking zone, and the stand sees over the fence."
       },
       {
@@ -499,17 +343,9 @@
         "hasBigScreen": false,
         "priceTier": "budget",
         "bestFor": "Final corner with a covered option",
-        "viewsOf": [
-          "Turn 19",
-          "Start/finish"
-        ],
-        "pros": [
-          "Upper rows (15-21) are covered",
-          "Near the start/finish"
-        ],
-        "cons": [
-          "Lower rows uncovered"
-        ],
+        "viewsOf": ["Turn 19", "Start/finish"],
+        "pros": ["Upper rows (15-21) are covered", "Near the start/finish"],
+        "cons": ["Lower rows uncovered"],
         "description": "Overlooks the final corner onto the start/finish straight; the upper rows (15-21) are one of only two roofed options at COTA."
       }
     ],
@@ -521,19 +357,12 @@
         "hasBigScreen": true,
         "priceTier": "premium",
         "bestFor": "Best overall — the final chicane, sees 130R",
-        "viewsOf": [
-          "Casio Triangle",
-          "Final corner",
-          "130R",
-          "Pit entry"
-        ],
+        "viewsOf": ["Casio Triangle", "Final corner", "130R", "Pit entry"],
         "pros": [
           "Overtaking at the Casio Triangle chicane",
           "High stand that also sees 130R"
         ],
-        "cons": [
-          "Premium price"
-        ],
+        "cons": ["Premium price"],
         "description": "A high stand over the Casio Triangle chicane and final corner that also sees 130R and the pit entry — Suzuka's best overtaking view."
       },
       {
@@ -543,17 +372,12 @@
         "hasBigScreen": false,
         "priceTier": "mid",
         "bestFor": "Best value — car balance through the S-curves",
-        "viewsOf": [
-          "S Curves",
-          "Turns 3-6"
-        ],
+        "viewsOf": ["S Curves", "Turns 3-6"],
         "pros": [
           "The best display of car and driver on the limit on the calendar",
           "Great value"
         ],
-        "cons": [
-          "No big screen (lower blocks)"
-        ],
+        "cons": ["No big screen (lower blocks)"],
         "description": "Overlooks the flowing S-curves (the Esses) where the best drivers make the difference — the best display of car/driver on the limit on the calendar."
       },
       {
@@ -563,18 +387,9 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Best action — lap-1 incidents at Turn 1/2",
-        "viewsOf": [
-          "First Curve",
-          "Turn 1",
-          "Turn 2"
-        ],
-        "pros": [
-          "Best lap-1 incident seat",
-          "Big screen (infield)"
-        ],
-        "cons": [
-          "Action passes quickly"
-        ],
+        "viewsOf": ["First Curve", "Turn 1", "Turn 2"],
+        "pros": ["Best lap-1 incident seat", "Big screen (infield)"],
+        "cons": ["Action passes quickly"],
         "description": "Overlooks the First Curve (Turns 1/2) with an infield big screen — the best lap-1 incident seat."
       },
       {
@@ -584,18 +399,9 @@
         "hasBigScreen": true,
         "priceTier": "premium",
         "bestFor": "Best for first-timers — start/finish & pit",
-        "viewsOf": [
-          "Main straight",
-          "Start/finish",
-          "Pit lane"
-        ],
-        "pros": [
-          "Start/finish and pit view",
-          "Upper rows partly covered"
-        ],
-        "cons": [
-          "Away from the fast corners"
-        ],
+        "viewsOf": ["Main straight", "Start/finish", "Pit lane"],
+        "pros": ["Start/finish and pit view", "Upper rows partly covered"],
+        "cons": ["Away from the fast corners"],
         "description": "Overlooks the main straight, start/finish and pit lane; the upper rows are partly covered, among the only roofed seating at Suzuka."
       }
     ],
@@ -705,10 +511,7 @@
         "hasBigScreen": true,
         "priceTier": "budget",
         "bestFor": "Strict budget with a real final-corner view",
-        "viewsOf": [
-          "Final corner(s) (Turn 14/15)",
-          "A slice of start/finish"
-        ],
+        "viewsOf": ["Final corner(s) (Turn 14/15)", "A slice of start/finish"],
         "sunExposure": "shaded",
         "pros": [
           "Cheapest tickets at the circuit",
@@ -728,13 +531,9 @@
         "hasBigScreen": true,
         "priceTier": "budget",
         "bestFor": "Avoid — the page's designated worst pick at this circuit",
-        "viewsOf": [
-          "A distant Turn 11"
-        ],
+        "viewsOf": ["A distant Turn 11"],
         "sunExposure": "shaded",
-        "pros": [
-          "Cheapest tickets at the circuit"
-        ],
+        "pros": ["Cheapest tickets at the circuit"],
         "cons": [
           "The weakest sightline at the track",
           "Isolated and quiet, far from the Fan Zone"
@@ -810,10 +609,7 @@
           "Strong photography: cars yawing under braking in waterfront light",
           "Higher rows see entry, apex and exit"
         ],
-        "cons": [
-          "No cover",
-          "Afternoon sun exposure"
-        ],
+        "cons": ["No cover", "Afternoon sun exposure"],
         "description": "Beside Azneft Square on the waterfront, this stand looks onto the 90-degree Turn 16 braking and exit — heavy braking, lock-ups and lunges at the lap's second-best overtaking corner."
       },
       {
@@ -823,18 +619,13 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Joint best for action — close-up braking drama and photography at Turn 16",
-        "viewsOf": [
-          "Turn 16 entry and braking point"
-        ],
+        "viewsOf": ["Turn 16 entry and braking point"],
         "pros": [
           "Closest look at cars shedding speed — lock-ups, late braking, divebombs",
           "Best braking close-up after Absheron Section E",
           "Higher rows give the full braking arc"
         ],
-        "cons": [
-          "No cover",
-          "Reported sold out for 2026 via the promoter"
-        ],
+        "cons": ["No cover", "Reported sold out for 2026 via the promoter"],
         "description": "Sitting inside Turn 16 at the heavy braking point, Filarmoniya gives the circuit's closest view of cars shedding speed into the lap's second overtaking corner."
       },
       {
@@ -878,10 +669,7 @@
           "Strong atmosphere with fan zones and the boulevard nearby",
           "Good food and toilet proximity, walkable"
         ],
-        "cons": [
-          "No cover",
-          "Not the prime braking zone"
-        ],
+        "cons": ["No cover", "Not the prime braking zone"],
         "description": "On the seafront boulevard at the final corner, Bulvar shows cars braking, rotating and firing onto the main straight at the second DRS activation point."
       }
     ],
@@ -1025,9 +813,7 @@
           "Comes alive in the second half of the race",
           "Cheaper than Turn 1 for similar passing"
         ],
-        "cons": [
-          "Uncovered, no shade"
-        ],
+        "cons": ["Uncovered, no shade"],
         "description": "Sits directly at the Turn 10 (La Caixa) braking zone, the heaviest braking on the lap and the second genuine passing chance - the pick if you want overtakes without paying Turn 1 prices."
       },
       {
@@ -1075,10 +861,7 @@
           "Elevation over multiple corners plus the straight",
           "Near the GA banking and fanzone"
         ],
-        "cons": [
-          "No shade",
-          "Mid-price rather than cheap"
-        ],
+        "cons": ["No shade", "Mid-price rather than cheap"],
         "description": "Elevated on the natural hill above Turn 14, it takes in Turns 12-13-14, the pit entry and the pit straight — the exit battles here set up the passes at Turn 1, making it the highest-density action view at the circuit."
       },
       {
@@ -1136,21 +919,14 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Best fallback if Apex 1 is sold out; panoramic final-corner photography",
-        "viewsOf": [
-          "Turn 12",
-          "Turn 13",
-          "Turn 14",
-          "Pit straight"
-        ],
+        "viewsOf": ["Turn 12", "Turn 13", "Turn 14", "Pit straight"],
         "sunExposure": "full",
         "pros": [
           "Excellent panoramic view from the hill",
           "Final-corner battles and exit runs",
           "High rows great for sweeping photo pans"
         ],
-        "cons": [
-          "No shade, full exposure"
-        ],
+        "cons": ["No shade, full exposure"],
         "description": "Set on the hill behind the final-corner complex, its elevation gives panoramic views over Turns 12-14 and the pit straight, covering the exit runs that set up the DRS move into Turn 1."
       },
       {
@@ -1160,13 +936,7 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Photographers — the widest multi-corner view in the infield",
-        "viewsOf": [
-          "Turn 4",
-          "Turn 5",
-          "Turn 6",
-          "Turn 7",
-          "Turn 8"
-        ],
+        "viewsOf": ["Turn 4", "Turn 5", "Turn 6", "Turn 7", "Turn 8"],
         "sunExposure": "full",
         "pros": [
           "Panoramic view over Turns 4 to 8",
@@ -1186,10 +956,7 @@
         "hasBigScreen": true,
         "priceTier": "budget",
         "bestFor": "Best value — ~EUR 330 reserved seat over the technical sector",
-        "viewsOf": [
-          "Turn 5",
-          "Mid-lap esses (Sector 2 technical section)"
-        ],
+        "viewsOf": ["Turn 5", "Mid-lap esses (Sector 2 technical section)"],
         "sunExposure": "full",
         "pros": [
           "~EUR 330 reserved seat — exceptional value",
@@ -1247,9 +1014,7 @@
           "Covered and numbered/reserved seating",
           "In-stand toilets, food and merch"
         ],
-        "cons": [
-          "Priciest lettered seat and sells out fast"
-        ],
+        "cons": ["Priciest lettered seat and sells out fast"],
         "description": "Sited opposite the pits at the end of the main straight and outside Turn 1, M looks straight into the braking zone and the dive into the Senna S — the circuit's best overtaking spot, plus pit-lane activity across the track."
       },
       {
@@ -1284,17 +1049,12 @@
         "hasBigScreen": true,
         "priceTier": "premium",
         "bestFor": "Hardcore fans and photographers who want the Senna S",
-        "viewsOf": [
-          "Senna S (Turns 1-2-3)"
-        ],
+        "viewsOf": ["Senna S (Turns 1-2-3)"],
         "pros": [
           "Iconic corner and covered",
           "Superb photography of cars changing direction through the esses"
         ],
-        "cons": [
-          "Premium price",
-          "Further from the podium and start"
-        ],
+        "cons": ["Premium price", "Further from the podium and start"],
         "description": "Sits at the Senna S itself — the left-right-left esses that are the technical heart of the lap, where lap-1 incidents, lock-ups and late dives from the Turn 1 zone get completed."
       },
       {
@@ -1313,10 +1073,7 @@
           "Rated among the best action stands",
           "Covered, with plenty of passing to watch"
         ],
-        "cons": [
-          "Premium price",
-          "Far from start/finish and the podium"
-        ],
+        "cons": ["Premium price", "Far from start/finish and the podium"],
         "description": "Between the Senna S and Curva do Sol, looking at the exit of the esses and the climb to the back straight — one of the best places to watch the S section, with overtakes completed out of it."
       },
       {
@@ -1338,10 +1095,7 @@
           "Covered with numbered/reserved seats",
           "Best rain and sun protection at the circuit"
         ],
-        "cons": [
-          "Premium price",
-          "Limited overtaking to watch live"
-        ],
+        "cons": ["Premium price", "Limited overtaking to watch live"],
         "description": "One of only two stands with both numbered seats and a roof, B sits at the start of the main straight on the start/finish line with the grid, pit entry, several garages and the podium in view."
       },
       {
@@ -1410,9 +1164,7 @@
           "Covered with a big screen, cheaper than Main A",
           "Better podium view than Main A"
         ],
-        "cons": [
-          "Grid and pits are more distant than from Main A"
-        ],
+        "cons": ["Grid and pits are more distant than from Main A"],
         "description": "Built in 2022 between the start line and Turn 1, it sees the start, the circuit's prime braking and overtaking zone, and podium-side celebrations, making it the pick of the stands."
       },
       {
@@ -1456,10 +1208,7 @@
           "Genuine high-speed technical action",
           "Front-facing, among the cleaner photo angles"
         ],
-        "cons": [
-          "Few passes",
-          "Far from the podium and pits"
-        ],
+        "cons": ["Few passes", "Far from the podium and pits"],
         "description": "A circuit-exterior stand at the fast technical Turns 5-8, where cars run millimetres from the wall — incident-prone precision corners rather than overtaking."
       },
       {
@@ -1469,11 +1218,7 @@
         "hasBigScreen": true,
         "priceTier": "budget",
         "bestFor": "Best value — covered, sees a DRS run, clean photo angles",
-        "viewsOf": [
-          "Turn 8 exit",
-          "Turns 17-18",
-          "Final DRS zone run"
-        ],
+        "viewsOf": ["Turn 8 exit", "Turns 17-18", "Final DRS zone run"],
         "pros": [
           "Covered and cheap",
           "Sees a DRS zone — the setup for the Turn 1 pass",
@@ -1492,18 +1237,12 @@
         "hasBigScreen": true,
         "priceTier": "budget",
         "bestFor": "Action-density fans on a budget",
-        "viewsOf": [
-          "Turns 5-8",
-          "Turns 19-20 doubled-back section"
-        ],
+        "viewsOf": ["Turns 5-8", "Turns 19-20 doubled-back section"],
         "pros": [
           "Most cars-per-lap of any Central stand",
           "Big screen at a low price"
         ],
-        "cons": [
-          "Uncovered and distant doubled-back view",
-          "No overtakes"
-        ],
+        "cons": ["Uncovered and distant doubled-back view", "No overtakes"],
         "description": "A dual-perspective spot that catches cars twice per lap across two separate stretches, though both are fast walled sections rather than wheel-to-wheel racing."
       },
       {
@@ -1513,15 +1252,8 @@
         "hasBigScreen": false,
         "priceTier": "budget",
         "bestFor": "Scenery-first casual fans — the page's AVOID pick",
-        "viewsOf": [
-          "Turns 8-10",
-          "Turns 16-18",
-          "Red Sea backdrop"
-        ],
-        "pros": [
-          "Unique coastal view framed by the Red Sea",
-          "Cheap"
-        ],
+        "viewsOf": ["Turns 8-10", "Turns 16-18", "Red Sea backdrop"],
+        "pros": ["Unique coastal view framed by the Red Sea", "Cheap"],
         "cons": [
           "No big screen, so you lose the race narrative",
           "Uncovered and distant"
@@ -1588,11 +1320,7 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Value hunters who want to roam — the 2026 ticket is in the Koval Zone, with access to the East Harmon Zone and the Performance Zone",
-        "viewsOf": [
-          "Turn 3",
-          "Turn 4",
-          "Start of the Koval Straight"
-        ],
+        "viewsOf": ["Turn 3", "Turn 4", "Start of the Koval Straight"],
         "pros": [
           "Mid-price (from ~$1,329 incl. fees)",
           "Widest roaming access of any single grandstand ticket for 2026",
@@ -1611,10 +1339,7 @@
         "hasBigScreen": true,
         "priceTier": "budget",
         "bestFor": "Best value — cheapest 3-day grandstand with complimentary Heineken for 21+",
-        "viewsOf": [
-          "Turn 4 exit",
-          "Koval Straight"
-        ],
+        "viewsOf": ["Turn 4 exit", "Koval Straight"],
         "pros": [
           "Cheapest 3-day grandstand (from ~$925 incl. fees)",
           "Complimentary Heineken for 21+",
@@ -1634,11 +1359,7 @@
         "hasBigScreen": true,
         "priceTier": "budget",
         "bestFor": "Budget speed-chasers in the Performance Zone, with 2026 access to the East Harmon Zone and the Koval Zone",
-        "viewsOf": [
-          "Harmon Straight",
-          "Turn 17",
-          "Finish"
-        ],
+        "viewsOf": ["Harmon Straight", "Turn 17", "Finish"],
         "pros": [
           "Cheap (from ~$1,012 incl. fees)",
           "Visceral top-speed sensation",
@@ -1754,9 +1475,7 @@
         "hasBigScreen": false,
         "priceTier": "budget",
         "bestFor": "Best for action on a budget — the elevated Turn 1 GA, and the only GA worth planning around",
-        "viewsOf": [
-          "Turn 1 braking and overtaking complex"
-        ],
+        "viewsOf": ["Turn 1 braking and overtaking complex"],
         "pros": [
           "Cheapest way in, and elevated over the main overtaking corner",
           "The loosest, most party-ish crowd on site"
@@ -1774,14 +1493,8 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "The page's explicit AVOID — budget fans who specifically want the early esses and don't mind the hike",
-        "viewsOf": [
-          "Turn 3",
-          "Turn 2"
-        ],
-        "pros": [
-          "Dual-corner perspective",
-          "Quieter, and usually cheaper"
-        ],
+        "viewsOf": ["Turn 3", "Turn 2"],
+        "pros": ["Dual-corner perspective", "Quieter, and usually cheaper"],
         "cons": [
           "Furthest grandstand from the entrance — the longest walk on the circuit",
           "Least overtaking; Turn 3 is a positioning corner, not a passing one"
@@ -1791,123 +1504,93 @@
     ],
     "Madring": [
       {
-        "name": "Gold 1 & Gold 2 — Main Straight (Recta Principal)",
+        "name": "Straight 1A, 1B and 1C — main straight (Zone A, Gold)",
+        "slug": "straight-1a-1b-1c-main-straight-zone-a-gold",
         "viewRating": 5,
         "covered": true,
         "hasBigScreen": true,
         "priceTier": "premium",
-        "bestFor": "Best overall — grid, pit lane, podium and Turn 1 from the only roofed main-straight seats",
+        "bestFor": "Best overall — grid, pit lane and podium from the covered main-straight stands",
         "viewsOf": [
-          "Start/finish straight",
-          "Grid",
-          "Pit lane",
-          "Turn 1 chicane",
-          "Turn 2",
-          "Podium"
+          "1A: the final turn and the start of the main straight",
+          "1B: the starting grid, main straight and pit lane",
+          "1C: the starting grid, main straight and pit lane, with podium views"
         ],
         "sunExposure": "shaded",
         "pros": [
           "Roofed (except front rows)",
-          "Everything ceremonial: grid, podium, pit stops",
-          "Turn 1 first-lap chaos and braking"
+          "Everything ceremonial: grid, podium, pit stops"
         ],
         "cons": [
-          "Priciest tier on the circuit",
+          "Gold, the organiser's top tier for the main straight",
           "Straight-line cars are less photogenic than a corner"
         ],
-        "description": "The best view on the circuit per official and vendor framing — the only place you see grid, pits and podium together, with a roof over all but the front rows and direct Metro access at the main entry complex."
+        "description": "Faces the starting grid, main straight and pit lane, with podium views from 1C. Covered except the first few rows, with Metro Line 8 access and Fan Zone A."
       },
       {
-        "name": "Silver Plus 11 & 13 — La Monumental Exit / Turn 13",
+        "name": "Monumental 12C — exit of La Monumental",
         "viewRating": 5,
         "covered": true,
         "hasBigScreen": true,
         "priceTier": "mid",
-        "bestFor": "Best value and best for first-timers — covered seats on the signature banked bowl",
+        "bestFor": "Best value and best for first-timers — covered seats at the exit of La Monumental",
         "viewsOf": [
-          "La Monumental banked section exit",
-          "Turn 13 (~90-degree turn)"
+          "The exit of La Monumental (Turn 12)",
+          "The banked corner with a 24% incline"
         ],
         "sunExposure": "shaded",
         "pros": [
-          "Covered — the only roofed seats outside Gold",
-          "Cars at full lean through the 24% banking, an angle unique on the calendar",
-          "Bullring-amphitheatre atmosphere, loudest and most partisan crowd"
+          "Covered, like the main-straight stands and, from 2027, Monumental 12A",
+          "Cars through the 24% banking, described officially as the steepest and longest banked turn on the Formula 1 calendar",
+          "Formula 1 says around 45,000 spectators can watch La Monumental"
         ],
         "cons": [
           "You miss the start and podium",
           "Banking exit is fast, so a pass is not guaranteed"
         ],
-        "description": "The headline spectacle of the Madring: cars at full lean out of the banked Monumental section into a braking/turn-in passing chance at Turn 13, under cover and for well under Gold money."
+        "description": "The exit of La Monumental, the circuit's banked corner, with cars heading towards the braking zone for Turn 13. Covered."
       },
       {
-        "name": "Silver 4 & 5 — Turns 4 & 5 (fast section + big brake)",
+        "name": "Monumental 12A and 12B — La Monumental",
+        "slug": "monumental-12a-12b-la-monumental",
         "viewRating": 4,
         "covered": false,
         "hasBigScreen": true,
         "priceTier": "mid",
-        "bestFor": "Best for action — the heaviest braking zone and cleanest overtaking spot now DRS is gone",
+        "bestFor": "Best for atmosphere on a budget — the banked-corner spectacle, with a new roof at 12A for 2027",
         "viewsOf": [
-          "Turn 4 (approach at ~340 km/h)",
-          "Turn 5 braking zone"
+          "12A: the entrance to La Monumental (Turn 12)",
+          "12B: the outside of the banked corner"
         ],
         "sunExposure": "full",
         "pros": [
-          "Best racing-per-euro on the circuit",
-          "Prime overtaking spot with lock-up and incident risk",
-          "Visceral speed differential, higher rows see approach and apex"
+          "Views of La Monumental, the circuit's defining banked corner",
+          "Formula 1 says around 45,000 spectators can watch this section."
+        ],
+        "cons": [
+          "12B: check cover before you buy. 12A gains a roof for 2027.",
+          "Some angles are secondary to Monumental 12C at the exit"
+        ],
+        "description": "Stands at the entrance to La Monumental (12A) and on the outside of the banked corner (12B). 12A gets a new roof for 2027."
+      },
+      {
+        "name": "Turn 4A — Turns 4 and 5",
+        "viewRating": 4,
+        "covered": false,
+        "hasBigScreen": true,
+        "priceTier": "mid",
+        "bestFor": "Best for action — the first chicane, an overtaking zone",
+        "viewsOf": ["Turns 4 and 5", "The first chicane", "An overtaking zone"],
+        "sunExposure": "full",
+        "pros": [
+          "An overtaking zone, according to the organiser",
+          "Higher rows see the approach and the corners"
         ],
         "cons": [
           "No shade or roof — full sun",
           "Less ceremony than the main straight"
         ],
-        "description": "Sits at the end of the ~340 km/h run into the hardest braking zone on the lap, the main overtaking and incident area where late lunges into Turn 5 put wheels together."
-      },
-      {
-        "name": "La Monumental 9, 10 & 12 — Banked Bowl (support stands)",
-        "viewRating": 4,
-        "covered": false,
-        "hasBigScreen": true,
-        "priceTier": "mid",
-        "bestFor": "Atmosphere on a budget — the banked-bowl spectacle for less than Silver Plus",
-        "viewsOf": [
-          "La Monumental banking",
-          "Secondary angles on Turns 11 and 13"
-        ],
-        "sunExposure": "full",
-        "pros": [
-          "The Monumental spectacle for less than Silver Plus",
-          "Loudest, most theatrical part of the track (45,000-seat banked amphitheatre)"
-        ],
-        "cons": [
-          "No roof — full sun",
-          "Some angles are secondary to Stands 11/13"
-        ],
-        "description": "Secondary stands around the banked Monumental bowl modelled on Madrid's Las Ventas bullring — the same banked sweep as Silver Plus but with less of the exit pass and no cover."
-      },
-      {
-        "name": "Bronze/Silver 14, 15 & 16 — Curvas Enlazadas / Valdebebas (Turns 14–17)",
-        "viewRating": 3,
-        "covered": false,
-        "hasBigScreen": true,
-        "priceTier": "mid",
-        "bestFor": "Best fallback if Gold and Silver Plus sell out — flowing corners plus a real pass spot at Turn 17",
-        "viewsOf": [
-          "Curvas Enlazadas (Turns 14–16)",
-          "Turn 17 overtaking point",
-          "Valdebebas run home"
-        ],
-        "sunExposure": "full",
-        "pros": [
-          "Decent action for mid money",
-          "Turn 17 is a genuine passing spot",
-          "Vendor guides flag 15 and 16 for good overall experience"
-        ],
-        "cons": [
-          "No shade",
-          "Away from the ceremony of the main straight"
-        ],
-        "description": "Linked corners on the run home plus Turn 17, one of the circuit's four designed overtaking areas, giving value seekers more than a single-corner view."
+        "description": "Faces Turns 4 and 5, the first chicane, which the organiser describes as an overtaking zone."
       },
       {
         "name": "Silver 6, 7 & 8 — Bunker / Technical (Turns 6–11)",
@@ -1915,10 +1598,9 @@
         "covered": false,
         "hasBigScreen": true,
         "priceTier": "mid",
-        "bestFor": "Repeat fans who want corner craft over constant overtaking",
+        "bestFor": "Best for repeat fans who want corner craft over constant overtaking",
         "viewsOf": [
           "Turns 6–11 technical complex",
-          "8% climb off Turn 6",
           "Downhill drop between Turns 7 and 9"
         ],
         "sunExposure": "full",
@@ -1927,11 +1609,108 @@
           "Often cheaper than the headline stands",
           "Higher rows catch multiple corners"
         ],
-        "cons": [
-          "Sparse overtaking",
-          "Lower rows see one apex and a wall"
+        "cons": ["Sparse overtaking", "Lower rows see one apex and a wall"],
+        "description": "The official 2027 ticket pages sell a Zone E stand called Turn 10, described as the uphill to Las Cárcavas with an 8% gradient and a blind corner. They do not map the 2026 names Silver 6, 7 and 8 to that stand, and the official venue map is not published yet."
+      },
+      {
+        "name": "Straight 14A, Turn 14B and Turn 15 — Valdebebas S-curves",
+        "slug": "straight-14a-turn-14b-turn-15-valdebebas-s-curves",
+        "viewRating": 3,
+        "covered": false,
+        "hasBigScreen": true,
+        "priceTier": "mid",
+        "bestFor": "Best fallback if the main straight and Monumental 12C sell out — the flowing Valdebebas S-curves",
+        "viewsOf": [
+          "The Valdebebas S-curves (Enlazadas)",
+          "Turn 15 includes Fan Zone E access"
         ],
-        "description": "The uphill/downhill 'Bunker' complex with an 8% climb and a sharp drop between Turns 7 and 9 — driver-skill corners with big sightline variety but few passes."
+        "sunExposure": "full",
+        "pros": ["A run of linked corners rather than a single corner"],
+        "cons": ["No shade", "Away from the ceremony of the main straight"],
+        "description": "The Valdebebas S-curves (Enlazadas), a run of linked corners. Turn 15 includes Fan Zone E access."
+      },
+      {
+        "name": "Turn 10 — Las Cárcavas (Zone E)",
+        "covered": false,
+        "hasBigScreen": true,
+        "priceTier": "mid",
+        "bestFor": "Best for elevation and corner craft — the 8% climb to Las Cárcavas and its blind corner",
+        "viewsOf": [
+          "Climb to Las Cárcavas (8% uphill gradient)",
+          "Blind corner at one of the circuit's highest points"
+        ],
+        "pros": [
+          "Official Silver tier grandstand with a giant screen",
+          "Includes access to Fan Zone E, the largest fan zone on the circuit"
+        ],
+        "cons": [
+          "Roof cover is not listed yet on the official ticket page",
+          "No official 1–5 view rating is published yet"
+        ],
+        "description": "Sits on the climb to Las Cárcavas, one of the highest points on the lap, with an 8% uphill gradient leading into a blind corner. Sold in the official Silver tier (3-day pass) with a giant screen and access to Fan Zone E."
+      },
+      {
+        "name": "Pelouse (Zone E)",
+        "covered": false,
+        "hasBigScreen": true,
+        "priceTier": "budget",
+        "bestFor": "Best for budget and roaming — unreserved open viewing with Fan Zone E access",
+        "viewsOf": [
+          "Unreserved open green viewing areas in Zone E",
+          "Giant screen visible from the area"
+        ],
+        "sunExposure": "full",
+        "pros": [
+          "Lowest-priced official 3-day ticket tier, with freedom to move around",
+          "Giant screen and Fan Zone E access included, plus 2027 surface and visibility upgrades"
+        ],
+        "cons": [
+          "Open-air with no roof or reserved seat",
+          "Fixed viewing-bank map is not listed yet; no crossing between Fan Zones"
+        ],
+        "description": "Unreserved, open-air viewing in green areas of Zone E. The lowest-priced official 3-day ticket tier, with giant screens, Fan Zone E access, and surface and visibility upgrades announced for 2027. You cannot cross between Fan Zones."
+      },
+      {
+        "name": "Straight 13A (Zone E)",
+        "covered": false,
+        "hasBigScreen": true,
+        "priceTier": "mid",
+        "bestFor": "Best for braking-zone overtaking — heavy braking into Turn 13 before the Valdebebas S-curves",
+        "viewsOf": [
+          "Heavy braking zone into Turn 13",
+          "Overtaking approach before the Valdebebas S-curves"
+        ],
+        "sunExposure": "full",
+        "pros": [
+          "Prime view of a heavy-braking overtaking zone before the Valdebebas S-curves",
+          "Giant screen and Fan Zone E access included"
+        ],
+        "cons": [
+          "Uncovered — open-air seating in full sun",
+          "Away from the main straight and podium"
+        ],
+        "description": "Overlooks the heavy braking run-up into Turn 13, an overtaking spot just before the Valdebebas S-curves. Sold as an uncovered Silver tier grandstand (3-day pass) with a giant screen and Fan Zone E access."
+      },
+      {
+        "name": "Straight 3 (Zone C)",
+        "covered": false,
+        "hasBigScreen": true,
+        "priceTier": "budget",
+        "bestFor": "Best for full-throttle speed on a budget — exit of Turn 3 onto the longest straight and pit exit",
+        "viewsOf": [
+          "Exit of Turn 3 onto the longest straight (over 800 m, about 0.5 miles)",
+          "Pit lane exit"
+        ],
+        "sunExposure": "full",
+        "pros": [
+          "Lowest-priced seated tier (Bronze) with a giant screen and Metro access",
+          "Watches cars launch onto the longest straight alongside the pit exit"
+        ],
+        "cons": [
+          "Uncovered — open-air seating in full sun",
+          "Acceleration zone rather than a heavy-braking overtaking corner"
+        ],
+        "description": "Sits right at the exit of Turn 3 where cars accelerate onto the circuit's longest straight (over 800 m, about 0.5 miles), with views of the pit lane exit. Sold as an uncovered Bronze tier grandstand (3-day pass) with a giant screen and Fan Zone C access."
       }
     ],
     "Albert Park Circuit": [
@@ -1942,12 +1721,7 @@
         "hasBigScreen": true,
         "priceTier": "premium",
         "bestFor": "Best overall - hardcore fans and action-seekers who want the start plus the Turn 1-3 braking complex",
-        "viewsOf": [
-          "Start/finish getaway",
-          "Turn 1",
-          "Turn 2",
-          "Turn 3"
-        ],
+        "viewsOf": ["Start/finish getaway", "Turn 1", "Turn 2", "Turn 3"],
         "sunExposure": "full",
         "pros": [
           "Best action plus the start on the circuit",
@@ -1967,10 +1741,7 @@
         "hasBigScreen": true,
         "priceTier": "premium",
         "bestFor": "Best action - overtakes, lock-ups and photography at the Turn 1 braking zone",
-        "viewsOf": [
-          "Turn 1",
-          "Main straight heavy-braking zone"
-        ],
+        "viewsOf": ["Turn 1", "Main straight heavy-braking zone"],
         "sunExposure": "full",
         "pros": [
           "Best single braking-zone view - lunges happen right in front of you",
@@ -2001,10 +1772,7 @@
           "Ticket-holders can enter the track for the podium and champagne",
           "Superscreens covering the straight"
         ],
-        "cons": [
-          "Straight-line only between starts",
-          "Premium pricing"
-        ],
+        "cons": ["Straight-line only between starts", "Premium pricing"],
         "description": "The biggest stand on track, Fangio overlooks the grid and pit entry/exit on the start/finish straight and is the ceremonial heart of the weekend."
       },
       {
@@ -2014,10 +1782,7 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Best value - families, accessibility and the only undercover seats on track",
-        "viewsOf": [
-          "Final two corners",
-          "Pit lane entry"
-        ],
+        "viewsOf": ["Final two corners", "Pit lane entry"],
         "pros": [
           "Best value, with the only undercover (premium) seats on track",
           "Superscreens plus pit-entry drama in view",
@@ -2060,11 +1825,7 @@
         "hasBigScreen": false,
         "priceTier": "mid",
         "bestFor": "Photographers and high-speed cornering fans",
-        "viewsOf": [
-          "Turn 11",
-          "Turn 12",
-          "Albert Lake"
-        ],
+        "viewsOf": ["Turn 11", "Turn 12", "Albert Lake"],
         "sunExposure": "full",
         "pros": [
           "One of the best photo stands on the circuit",
@@ -2084,19 +1845,14 @@
         "hasBigScreen": false,
         "priceTier": "budget",
         "bestFor": "Action on a budget",
-        "viewsOf": [
-          "Turn 3"
-        ],
+        "viewsOf": ["Turn 3"],
         "sunExposure": "full",
         "pros": [
           "Real action without Turn 1 prices",
           "Good braking-zone view of Turn 3",
           "Secondary overtaking spot after Turn 1"
         ],
-        "cons": [
-          "Single corner only",
-          "Open, with no cover"
-        ],
+        "cons": ["Single corner only", "Open, with no cover"],
         "description": "Hill overlooks the Turn 3 braking and overtaking zone at the end of the early sequence, the circuit's secondary passing spot after Turn 1."
       }
     ],
@@ -2286,10 +2042,7 @@
           "Unobstructed big-screen sightline reported from all rows",
           "Individual numbered seats plus concessions and toilets near a main gate"
         ],
-        "cons": [
-          "Premium price",
-          "Lower rows are fenced and sun-exposed"
-        ],
+        "cons": ["Premium price", "Lower rows are fenced and sun-exposed"],
         "description": "Sitting outside Turn 1 at the end of the start/finish straight DRS zone, this is the circuit's best all-rounder: you watch cars decelerate hard and fight for the corner from individual numbered seats, with covered upper rows (approx. S-BB) and a clean big-screen view."
       },
       {
@@ -2368,11 +2121,7 @@
         "hasBigScreen": true,
         "priceTier": "premium",
         "bestFor": "Pit and strategy fans, comfort seekers who accept the ceremony on screen",
-        "viewsOf": [
-          "Start/finish straight",
-          "Pit lane",
-          "The grid"
-        ],
+        "viewsOf": ["Start/finish straight", "Pit lane", "The grid"],
         "sunExposure": "afternoon",
         "pros": [
           "Individual numbered seats rather than benches",
@@ -2448,10 +2197,7 @@
           "Best photography at the circuit — wide panning angles, Biosphere backdrop",
           "Cars visible on both sides of the hairpin"
         ],
-        "cons": [
-          "No shade",
-          "Busy zone"
-        ],
+        "cons": ["No shade", "Busy zone"],
         "description": "The broadest angle of any hairpin stand, giving panoramic views of the hairpin with cars on both sides — entry, apex, exit and the launch onto the back straight."
       },
       {
@@ -2471,10 +2217,7 @@
           "Upper rows give unobstructed track views and the Biosphere backdrop",
           "Long approach view"
         ],
-        "cons": [
-          "Lower rows fight the catch fence",
-          "Full sun"
-        ],
+        "cons": ["Lower rows fight the catch fence", "Full sun"],
         "description": "Sits at the exit of the hairpin with the approach visible nearly back to Turn 9; upper rows give unobstructed views and the best photography after Grandstand 34."
       },
       {
@@ -2533,10 +2276,7 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Atmosphere and the start — sections 1–3 are the picks",
-        "viewsOf": [
-          "Senna Curve (Turns 1–2)",
-          "The start and opening corners"
-        ],
+        "viewsOf": ["Senna Curve (Turns 1–2)", "The start and opening corners"],
         "sunExposure": "full",
         "pros": [
           "Elevated views of the start and opening corners from the higher seats",
@@ -2567,10 +2307,7 @@
           "Senna S plus pit-exit action",
           "Some seats catch the city skyline backdrop"
         ],
-        "cons": [
-          "No shade",
-          "Long walk to this end of the island"
-        ],
+        "cons": ["No shade", "Long walk to this end of the island"],
         "description": "A Senna S stand with a squarer angle on the opening two corners and the climb toward Turn 3, rated the value pick of the start-zone seats with a skyline backdrop."
       },
       {
@@ -2580,10 +2317,7 @@
         "hasBigScreen": false,
         "priceTier": "mid",
         "bestFor": "Families with kids and spectators needing accessibility",
-        "viewsOf": [
-          "Turns 6–7 chicane",
-          "Droit du Casino corner area"
-        ],
+        "viewsOf": ["Turns 6–7 chicane", "Droit du Casino corner area"],
         "pros": [
           "Family-friendly and accessible with a relaxed, green park setting",
           "Adjacent to the calmer Droit du Casino GA area"
@@ -2725,10 +2459,7 @@
         "hasBigScreen": false,
         "priceTier": "mid",
         "bestFor": "Comfort and shade seekers, and families wanting cover at the top of the track",
-        "viewsOf": [
-          "Turn 4 (the Rauch area)",
-          "the second DRS straight run"
-        ],
+        "viewsOf": ["Turn 4 (the Rauch area)", "the second DRS straight run"],
         "sunExposure": "shaded",
         "pros": [
           "Covered — the standout weather-protected option at the top of the track",
@@ -2895,12 +2626,7 @@
         "hasBigScreen": false,
         "priceTier": "budget",
         "bestFor": "Best budget fallback — main-straight spectacle at GA prices, right next to the amenities",
-        "viewsOf": [
-          "The grid",
-          "Pit lane",
-          "Start/finish straight",
-          "Turn 16"
-        ],
+        "viewsOf": ["The grid", "Pit lane", "Start/finish straight", "Turn 16"],
         "sunExposure": "full",
         "pros": [
           "Main-straight views at general-admission prices",
@@ -2933,10 +2659,7 @@
           "Best single-frame combination on the lap (T1-T2-T3)",
           "All-zone (1-4) roaming access"
         ],
-        "cons": [
-          "Uncovered",
-          "Premium price (~S$1,798 3-day)"
-        ],
+        "cons": ["Uncovered", "Premium price (~S$1,798 3-day)"],
         "description": "Sits perpendicular to Turn 1 looking back up the full start/finish straight and across the run-off and pit lane, and is widely rated the best seat at Marina Bay because it catches both the grid launch and the Turn 1-2-3 braking battle."
       },
       {
@@ -2981,10 +2704,7 @@
           "DRS passes arriving off the front straight",
           "Wheelchair-accessible platform (book by phone)"
         ],
-        "cons": [
-          "Uncovered",
-          "You watch the rest of the lap on screens"
-        ],
+        "cons": ["Uncovered", "You watch the rest of the lap on screens"],
         "description": "Sits beyond the Pit stand at the first braking complex and pit exit, giving the best odds on the circuit for first-lap chaos, late-braking lunges and DRS passes off the start/finish straight."
       },
       {
@@ -3018,19 +2738,13 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Best value — value hunters who want a reserved seat plus all-zone flexibility",
-        "viewsOf": [
-          "Turn 4",
-          "Turn 5/6 kink",
-          "Waterfront and city skyline"
-        ],
+        "viewsOf": ["Turn 4", "Turn 5/6 kink", "Waterfront and city skyline"],
         "pros": [
           "Only sub-S$1,000 seat with full Zone 1-4 access (~S$988 3-day)",
           "Reserved seating",
           "Unusual corner-entry angle with city/skyline backdrop"
         ],
-        "cons": [
-          "Not the heaviest overtaking spot"
-        ],
+        "cons": ["Not the heaviest overtaking spot"],
         "description": "Reserved seats at the Turn 4-5/6 kink near the waterfront with a skyline backdrop, and uniquely for a mid-price stand it grants Zones 1-4 access so you can still roam to the pit end and the concerts."
       },
       {
@@ -3040,12 +2754,7 @@
         "hasBigScreen": true,
         "priceTier": "premium",
         "bestFor": "Premium spectacle without paddock cost — grid, pits and podium from height",
-        "viewsOf": [
-          "Start/finish straight",
-          "Grid",
-          "Pit lane",
-          "Finish line"
-        ],
+        "viewsOf": ["Start/finish straight", "Grid", "Pit lane", "Finish line"],
         "pros": [
           "Same grid/pit/finish views as the Pit stand from a higher, better vantage",
           "Usually includes reserved food and drink benefits",
@@ -3309,18 +3018,14 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Action seekers who want the Arena vibe a touch cheaper",
-        "viewsOf": [
-          "Turn 11 braking zone"
-        ],
+        "viewsOf": ["Turn 11 braking zone"],
         "sunExposure": "full",
         "pros": [
           "Hard braking into Turn 11 — overtaking-relevant",
           "Arena atmosphere spillover",
           "Big screen"
         ],
-        "cons": [
-          "Uncovered and open to the weather"
-        ],
+        "cons": ["Uncovered and open to the weather"],
         "description": "An extension of the Arena at the Turn 11 braking zone, where late lunges and lock-ups happen, with the Arena's atmosphere spilling over."
       },
       {
@@ -3330,19 +3035,10 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Photographers chasing the signature banked-corner shot",
-        "viewsOf": [
-          "Final two turns",
-          "Banked Turn 14 (Arie Luyendyk)"
-        ],
+        "viewsOf": ["Final two turns", "Banked Turn 14 (Arie Luyendyk)"],
         "sunExposure": "full",
-        "pros": [
-          "Signature banked final-corner view",
-          "Big screen"
-        ],
-        "cons": [
-          "Little overtaking here",
-          "Uncovered and exposed"
-        ],
+        "pros": ["Signature banked final-corner view", "Big screen"],
+        "cons": ["Little overtaking here", "Uncovered and exposed"],
         "description": "The last stand before the final two turns, showing cars committing to the banked Arie Luyendyk before the DRS run to Turn 1 — spectacular speed and lean rather than passing."
       },
       {
@@ -3381,9 +3077,7 @@
           "Main straight"
         ],
         "sunExposure": "full",
-        "pros": [
-          "Dramatic banked final-corner exit view"
-        ],
+        "pros": ["Dramatic banked final-corner exit view"],
         "cons": [
           "No big screen — you lose the live race story over a 70-lap GP",
           "No atmosphere hub nearby"
@@ -3400,12 +3094,7 @@
         "hasBigScreen": true,
         "priceTier": "premium",
         "bestFor": "The start, the grid and the podium",
-        "viewsOf": [
-          "Start/finish line",
-          "Main straight",
-          "The grid",
-          "Podium"
-        ],
+        "viewsOf": ["Start/finish line", "Main straight", "The grid", "Podium"],
         "pros": [
           "Sits in front of the start/finish line and the main straight",
           "Views of grid preparations, the race start and the podium ceremony",
@@ -3448,17 +3137,12 @@
         "hasBigScreen": true,
         "priceTier": "budget",
         "bestFor": "The technical section between Turn 9 and Turn 10",
-        "viewsOf": [
-          "Turn 9",
-          "Turn 10"
-        ],
+        "viewsOf": ["Turn 9", "Turn 10"],
         "pros": [
           "Looks onto the section between Turn 9 and Turn 10",
           "Partly covered, with a television screen in view"
         ],
-        "cons": [
-          "Open seating: you choose any available seat when you arrive"
-        ],
+        "cons": ["Open seating: you choose any available seat when you arrive"],
         "description": "The Yamaha Grandstand sits between Turn 9 and Turn 10. Official MotoGP ticket notes say it looks onto riders navigating those corners. Official listings describe it as partly covered, with a television screen in view. Open seating applies."
       },
       {
@@ -3469,16 +3153,12 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "The straight into the final corner",
-        "viewsOf": [
-          "The straight into the final corner"
-        ],
+        "viewsOf": ["The straight into the final corner"],
         "pros": [
           "Near the final corner, looking at the straight that leads into the turn",
           "Partly covered, with a television screen in view"
         ],
-        "cons": [
-          "Open seating: you choose any available seat when you arrive"
-        ],
+        "cons": ["Open seating: you choose any available seat when you arrive"],
         "description": "The Chantra Grandstand sits near the final corner of the circuit and, on the official Thai GP grandstand map, looks at the straight that leads into that turn. Official listings describe it as partly covered, with a television screen in view. Open seating applies."
       },
       {
@@ -3489,17 +3169,12 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "Braking into Turn 12",
-        "viewsOf": [
-          "Turn 11",
-          "Turn 12"
-        ],
+        "viewsOf": ["Turn 11", "Turn 12"],
         "pros": [
           "Sits between Turn 11 and Turn 12, looking at braking into Turn 12",
           "Partly covered, with a television screen in view"
         ],
-        "cons": [
-          "Open seating: you choose any available seat when you arrive"
-        ],
+        "cons": ["Open seating: you choose any available seat when you arrive"],
         "description": "Official MotoGP ticket notes place the Marquez Grandstand between Turn 11 and Turn 12, looking at riders braking into Turn 12. The official Thai GP map also groups it near the final corner, looking at the straight that leads into the turn. Official listings describe it as partly covered, with a television screen in view. Open seating applies."
       },
       {
@@ -3510,17 +3185,12 @@
         "hasBigScreen": true,
         "priceTier": "mid",
         "bestFor": "The final corner and the main straight into Turn 1",
-        "viewsOf": [
-          "The final corner",
-          "The main straight into Turn 1"
-        ],
+        "viewsOf": ["The final corner", "The main straight into Turn 1"],
         "pros": [
           "Looks at the final corner and the main straight leading into Turn 1",
           "Partly covered, with a large television screen in view"
         ],
-        "cons": [
-          "Open seating: you choose any available seat when you arrive"
-        ],
+        "cons": ["Open seating: you choose any available seat when you arrive"],
         "description": "Official 2027 MotoGP package notes place the Quartararo Grandstand near the final corner, with views of that turn and of the main straight leading into Turn 1. Official MotoGP ticket notes also describe riders heading toward the final turn, a covered roof, and a large television screen. Official listings describe it as partly covered. Open seating applies."
       }
     ]
