@@ -131,4 +131,34 @@ describe("not_on_sale ticket card", () => {
     expect(html).toContain("This race date has passed.")
     expect(html).not.toContain("Join Waitlist")
   })
+
+  it("replaces an available F1 store row when the checked seller is the organiser", () => {
+    const html = renderToStaticMarkup(
+      createElement(TicketCard, {
+        ticket: ticket({
+          availability: "available",
+          title: "Official F1 ticket store",
+          description: "Official Formula 1 ticket store. Tickets on sale now.",
+          resellerUrl: "https://ticketing.formula1.com/australia/"
+        }) as never,
+        index: 0,
+        raceDate: FUTURE,
+        checked: {
+          label: "On sale from the organiser; the F1 store's listing is closed",
+          checkedOnLabel: "checked December 17, 2026",
+          sellerUrl: "https://www.grandprix.com.au/en/tickets",
+          sellerName: "Official Australian Grand Prix ticket page"
+        }
+      })
+    )
+
+    expect(html).not.toContain(">Available<")
+    expect(html).not.toContain("Tickets on sale now")
+    expect(html).toContain("Official Australian Grand Prix ticket page")
+    expect(html).toContain("listing is closed")
+    expect(html).toContain("checked December 17, 2026")
+    expect(html).toContain('href="https://www.grandprix.com.au/en/tickets"')
+    expect(html).not.toContain('href="/go/7"')
+    expect(html).toContain("Not an affiliate link")
+  })
 })

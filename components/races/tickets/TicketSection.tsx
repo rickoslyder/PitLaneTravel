@@ -25,11 +25,16 @@ import { hasTicketListings } from "./ticket-availability"
 import { OfficialTicketLink, TicketsEmptyState } from "./TicketsEmptyState"
 import type { TicketData } from "./use-tickets"
 import {
+  ticketCheckedListingApplies,
   ticketSectionIntro,
+  ticketSellerLinkCopy,
   ticketShowsBuyButton,
   ticketShowsOfficialSellerLink
 } from "./ticket-presentation"
-import { affiliatePartnersOnPage } from "@/lib/ticket-affiliate"
+import {
+  affiliatePartnerFromUrl,
+  affiliatePartnersOnPage
+} from "@/lib/ticket-affiliate"
 import { AffiliateDisclosure } from "@/components/partners/affiliate-disclosure"
 
 type Ticket = SelectTicket & { features: any[]; currentPrice: any }
@@ -80,10 +85,25 @@ export function TicketSection({
 
   const Heading = embedded ? "h3" : "h2"
   const checked = finished ? null : checkedListingStatus(race.slug)
+  const checkedApplies = (ticket: Ticket) =>
+    Boolean(
+      checked &&
+        ticketCheckedListingApplies({
+          availability: ticket.availability,
+          resellerUrl: ticket.resellerUrl,
+          checkedSellerUrl: checked.sellerUrl,
+          raceDate: race.date
+        })
+    )
 
-  const catalogueAffiliates = affiliatePartnersOnPage(data?.tickets ?? [])
+  const catalogueAffiliates = affiliatePartnersOnPage(
+    (data?.tickets ?? []).filter(ticket => !checkedApplies(ticket))
+  )
+  const displayedTickets = (filteredTickets ?? []).filter(
+    ticket => !checkedApplies(ticket)
+  )
   const affiliatePartners = affiliatePartnersOnPage(
-    (filteredTickets ?? []).filter(
+    displayedTickets.filter(
       ticket =>
         ticketShowsBuyButton(ticket.availability, race.date) ||
         ticketShowsOfficialSellerLink(
@@ -93,6 +113,27 @@ export function TicketSection({
         )
     )
   )
+  if (
+    checked &&
+    (filteredTickets ?? []).some(ticket => checkedApplies(ticket))
+  ) {
+    const checkedAffiliate = affiliatePartnerFromUrl(checked.sellerUrl)
+    if (checkedAffiliate && !affiliatePartners.includes(checkedAffiliate)) {
+      affiliatePartners.push(checkedAffiliate)
+    }
+  }
+
+  const officialHref = checked?.sellerUrl ?? officialOffer?.href ?? null
+  const officialLink =
+    officialOffer && officialHref
+      ? {
+          href: officialHref,
+          ...ticketSellerLinkCopy({
+            href: officialHref,
+            sellerName: checked?.sellerName
+          })
+        }
+      : null
 
   if (!hasTicketListings(data)) {
     const ticketState = raceTicketState({
@@ -112,9 +153,9 @@ export function TicketSection({
     return (
       <TicketsEmptyState
         raceName={race.name}
-        officialTicketUrl={officialOffer?.href}
-        officialLinkLabel={officialOffer?.label}
-        officialLinkNote={officialOffer?.note}
+        officialTicketUrl={officialLink?.href}
+        officialLinkLabel={officialLink?.label}
+        officialLinkNote={officialLink?.note}
         ticket={ticket}
       />
     )
@@ -129,11 +170,11 @@ export function TicketSection({
         <p>{ticketSectionIntro(race.name, catalogueAffiliates.length > 0)}</p>
       </div>
 
-      {officialOffer ? (
+      {officialLink ? (
         <OfficialTicketLink
-          href={checked?.sellerUrl ?? officialOffer.href}
-          label={officialOffer.label}
-          note={officialOffer.note}
+          href={officialLink.href}
+          label={officialLink.label}
+          note={officialLink.note}
         />
       ) : null}
 

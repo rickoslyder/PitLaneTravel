@@ -196,6 +196,52 @@ describe("series race page server HTML", () => {
     expect(html).toContain("DRS Zones")
   })
 
+  it("shows the organiser link and overrides a stale F1 store row for Australia 2027", () => {
+    const row = race({
+      name: "Australian Grand Prix 2027",
+      slug: "australian-grand-prix-2027-f1-2027",
+      seriesSlug: "f1",
+      circuitName: "Albert Park Circuit"
+    })
+    const html = renderToStaticMarkup(
+      createElement(TicketSection, {
+        race: row,
+        tickets: {
+          tickets: [
+            {
+              id: 2210,
+              raceId: "race-1",
+              title: "Official F1 ticket store",
+              description:
+                "Official Formula 1 ticket store. Tickets on sale now.",
+              ticketType: "official_store",
+              seatingDetails: null,
+              availability: "available",
+              daysIncluded: null,
+              isChildTicket: false,
+              resellerUrl: "https://ticketing.formula1.com/australia/",
+              updatedBy: null,
+              createdAt: new Date("2026-01-01T00:00:00.000Z"),
+              updatedAt: new Date("2026-01-01T00:00:00.000Z"),
+              features: [],
+              currentPrice: null
+            }
+          ],
+          packages: []
+        }
+      })
+    )
+
+    expect(html).toContain(
+      "Buy from the official Australian Grand Prix ticket page"
+    )
+    expect(html).not.toContain("Buy from the official F1® Ticket Store")
+    expect(html).not.toContain("Tickets on sale now")
+    expect(html).not.toContain(">Available<")
+    expect(html).toContain("checked December 17, 2026")
+    expect(html).toContain("Not an affiliate link")
+  })
+
   it("puts an on-sale status, not the not-listed note, on WEC race cards", () => {
     for (const slug of Object.keys(SERIES_TICKET_SALES).filter(key =>
       key.endsWith("-wec-2027")

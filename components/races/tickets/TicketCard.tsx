@@ -38,8 +38,10 @@ import {
   TICKET_BUY_LABEL,
   notOnSaleOfficialLinkLabel,
   raceDateIsBeforeToday,
-  resellerHost,
   ticketAvailabilityLabel,
+  ticketCheckedListingApplies,
+  ticketLinkCaption,
+  ticketSellerHost,
   ticketShowsBuyButton,
   ticketShowsOfficialSellerLink,
   ticketShowsWaitlist
@@ -136,7 +138,16 @@ export function TicketCard({
     ? raceDateIsBeforeToday(raceDate, new Date())
     : false
   const onSale =
-    !raceHasPassed && ticket.availability === "not_on_sale" ? checked : null
+    !raceHasPassed &&
+    checked &&
+    ticketCheckedListingApplies({
+      availability: ticket.availability,
+      resellerUrl: ticket.resellerUrl,
+      checkedSellerUrl: checked.sellerUrl,
+      raceDate
+    })
+      ? checked
+      : null
 
   const handleCurrencyChange = useCallback(
     async (currency: string) => {
@@ -176,16 +187,20 @@ export function TicketCard({
     })
   }
 
-  const sellerHost = resellerHost(ticket.resellerUrl)
   const affiliatePartner = affiliatePartnerFromUrl(ticket.resellerUrl)
   const buyLabel = affiliatePartner
     ? `Buy from ${affiliatePartner}`
     : TICKET_BUY_LABEL
-  const linkCaption = sellerHost
-    ? `Opens ${sellerHost}`
-    : affiliatePartner
-      ? `Opens ${affiliatePartner}`
-      : "Opens the official seller's site"
+  const linkCaption = ticketLinkCaption(ticket.resellerUrl, affiliatePartner)
+  const onSaleAffiliate = onSale
+    ? affiliatePartnerFromUrl(onSale.sellerUrl)
+    : null
+  const onSaleLabel = onSaleAffiliate
+    ? `Buy from ${onSaleAffiliate}`
+    : TICKET_BUY_LABEL
+  const onSaleCaption = onSale
+    ? ticketLinkCaption(onSale.sellerUrl, onSaleAffiliate)
+    : null
 
   return (
     <motion.div
@@ -349,19 +364,30 @@ export function TicketCard({
           </div>
 
           {onSale ? (
-            <div className="mt-4 space-y-2">
-              <Button asChild className="w-full" size="lg">
-                <a
-                  href={onSale.sellerUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {TICKET_BUY_LABEL}
-                </a>
-              </Button>
-              <p className="text-muted-foreground text-center text-xs">
-                Opens {resellerHost(onSale.sellerUrl)}
-              </p>
+            <div className="mt-4 flex items-start gap-2">
+              <div className="min-w-0 flex-1 space-y-2">
+                <Button asChild className="w-full" size="lg">
+                  <a
+                    href={onSale.sellerUrl}
+                    target="_blank"
+                    rel={ticketOutboundRel(onSaleAffiliate)}
+                    aria-describedby={
+                      onSaleAffiliate
+                        ? `affiliate-ad-checked-${ticket.id}`
+                        : undefined
+                    }
+                  >
+                    {onSaleLabel}
+                  </a>
+                </Button>
+                <p className="text-muted-foreground text-center text-xs">
+                  {onSaleCaption ??
+                    `Opens ${ticketSellerHost(onSale.sellerUrl) ?? "the official seller's site"}`}
+                </p>
+              </div>
+              {onSaleAffiliate ? (
+                <AffiliateAdTag id={`affiliate-ad-checked-${ticket.id}`} />
+              ) : null}
             </div>
           ) : showBuyButton ? (
             <div className="mt-4">

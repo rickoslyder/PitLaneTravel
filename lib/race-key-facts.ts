@@ -48,7 +48,7 @@ export function checkedListingStatus(
   slug: string | null | undefined
 ): RaceKeyFactsTicket | null {
   const entry = officialTicketStatusEntry(slug)
-  if (!entry?.replacesStoredListing || entry.status !== "on_sale") return null
+  if (!entry || entry.status !== "on_sale") return null
   return ticketKeyFact(slug)
 }
 
