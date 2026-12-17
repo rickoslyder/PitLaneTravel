@@ -61,7 +61,7 @@ function valueHasRealTime(value: Date | string | null | undefined): boolean {
   if (typeof value !== "string") return false
   const trimmed = value.trim()
   if (!trimmed || trimmed === "-") return false
-  if (/check organizer/i.test(trimmed)) return false
+  if (/check organi[sz]er|not yet published/i.test(trimmed)) return false
   if (CLOCK_TIME.test(trimmed) || ISO_TIME.test(trimmed)) {
     const asDate = Date.parse(trimmed)
     if (!Number.isNaN(asDate)) return true

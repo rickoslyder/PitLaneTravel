@@ -295,7 +295,10 @@ export function resolveFinishedRaceFollowOn(
 /** Link text for a circuit guide: drop a parenthetical subtitle from the name. */
 export function circuitGuideLinkLabel(name: string): string {
   const shortened = name.replace(/\s*\([^)]*\)\s*/g, " ").trim()
-  return `Visit the ${shortened || name} circuit guide`
+  const display = shortened || name
+  return /circuit/i.test(display)
+    ? `Visit the ${display} guide`
+    : `Visit the ${display} circuit guide`
 }
 
 /** Link text for a later race on the same weekend. */
