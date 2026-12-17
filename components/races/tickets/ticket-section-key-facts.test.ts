@@ -82,16 +82,23 @@ function ticket(overrides: Record<string, unknown> = {}) {
   }
 }
 
-function renderTickets(
+function renderTicketRows(
   row: RaceWithDetails,
-  stored: ReturnType<typeof ticket>
+  stored: ReturnType<typeof ticket>[]
 ): string {
   return renderToStaticMarkup(
     createElement(TicketSection, {
       race: row,
-      tickets: { tickets: [stored], packages: [] } as unknown as TicketData
+      tickets: { tickets: stored, packages: [] } as unknown as TicketData
     })
   )
+}
+
+function renderTickets(
+  row: RaceWithDetails,
+  stored: ReturnType<typeof ticket>
+): string {
+  return renderTicketRows(row, [stored])
 }
 
 const PORTUGAL_WORDING =
@@ -206,6 +213,39 @@ describe("tickets tab agrees with Key facts", () => {
     expect(html).not.toContain("Tickets on sale now")
     expect(html).not.toContain('href="/go/7"')
     expect(html).not.toContain("Buy from the official MotoGP™ Ticket Store")
+  })
+
+  it("keeps both not_on_sale rows for an unflagged Abu Dhabi 2026 on-sale check", () => {
+    const waitlist =
+      "https://ticketing.formula1.com/tickets/en/abu-dhabi/general-admission-f1-yas-marina-waitlist"
+    const ticketPage = "https://tickets.formula1.com/en/f1-3312-abu-dhabi"
+    const html = renderTicketRows(
+      race({
+        name: "Abu Dhabi Grand Prix 2026",
+        slug: "abu-dhabi-grand-prix-2026-f1-2026",
+        seriesSlug: "f1"
+      }),
+      [
+        ticket({
+          id: 7,
+          title: "Yas Marina grandstand waitlist",
+          availability: "not_on_sale",
+          resellerUrl: waitlist
+        }),
+        ticket({
+          id: 8,
+          title: "Yas Marina grandstand",
+          availability: "not_on_sale",
+          resellerUrl: ticketPage
+        })
+      ]
+    )
+
+    expect(html).toContain("Join official waitlist")
+    expect(html).toContain("Official ticket page")
+    expect(html).toContain('href="/go/7"')
+    expect(html).toContain('href="/go/8"')
+    expect((html.match(/not_on_sale/g) ?? []).length).toBeGreaterThanOrEqual(2)
   })
 
   it("keeps the Abu Dhabi 2027 official waitlist on its stored row", () => {

@@ -250,6 +250,16 @@ describe("official seller copy", () => {
         raceDate: future,
         now
       })
+    ).toBe(false)
+    expect(
+      ticketCheckedListingApplies({
+        availability: "not_on_sale",
+        resellerUrl: "https://ticketing.formula1.com/australia/",
+        checkedSellerUrl: "https://www.grandprix.com.au/en/tickets",
+        replacesStoredListing: true,
+        raceDate: future,
+        now
+      })
     ).toBe(true)
   })
 

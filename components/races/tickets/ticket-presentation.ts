@@ -353,7 +353,8 @@ export function ticketLinkCaption(
 }
 
 /**
- * A newer checked status applies to a stale row or a different seller.
+ * A flagged or sold-out checked status applies to stored rows. An unflagged
+ * on-sale check only replaces an available row from another seller.
  * Waitlist entries and stored not-on-sale waitlist links keep their waitlist.
  */
 export function ticketCheckedListingApplies(input: {
@@ -380,7 +381,10 @@ export function ticketCheckedListingApplies(input: {
   if (input.replacesStoredListing || input.checkedStatus === "sold_out") {
     return true
   }
-  if (input.availability === NOT_ON_SALE_AVAILABILITY) return true
+  if (input.availability === NOT_ON_SALE_AVAILABILITY) return false
+  if (input.availability !== "available" && input.availability !== "limited") {
+    return false
+  }
   const storedHost = ticketSellerHost(input.resellerUrl)
   const checkedHost = ticketSellerHost(input.checkedSellerUrl)
   return checkedHost !== null && storedHost !== checkedHost
