@@ -164,7 +164,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(saoPaulo?.seller).toContain("F1 store")
     expect(saoPaulo?.source).toContain("https://ticketing.formula1.com/brazil/")
     expect(guide!.body).toContain(
-      "**Last full check: Sunday, December 13, 2026. São Paulo was re-checked against both of its sellers on Tuesday, December 15, 2026, Portugal on Wednesday, December 16, 2026, Australia on Thursday, December 17, 2026, and seven more F1 store listings (Austria, Azerbaijan, Belgium, Britain, Hungary, Italy and Monaco) ticket type by ticket type the same day.**"
+      "**Last full check: Sunday, December 13, 2026. São Paulo was re-checked against both of its sellers on Tuesday, December 15, 2026, Portugal on Wednesday, December 16, 2026, Australia on Thursday, December 17, 2026, seven more F1 store listings (Austria, Azerbaijan, Belgium, Britain, Hungary, Italy and Monaco) ticket type by ticket type the same day, and the store's other seven listings (Bahrain, Saudi Arabia, Japan, Miami, Spain, Singapore and Mexico City) later that day.**"
     )
     expect(guide!.body).toContain(
       "> - **São Paulo (re-checked Dec 15, 2026):**"
@@ -351,6 +351,142 @@ describe("2027 F1 ticket on-sale guide", () => {
       "> - **Seven more F1 store listings, read in full (Dec 17, 2026):**"
     )
     expect(guide!.body).toContain("- **Dec 17, 2026, F1 store listings:**")
+  })
+
+  it("says what is left on the store's other seven listings, read ticket type by ticket type", () => {
+    const headlines: Record<string, string[]> = {
+      "bahrain-grand-prix-2027-f1-2027": [
+        "all 5 three-day grandstand passes",
+        "15% off",
+        "US$157.22"
+      ],
+      "saudi-arabian-grand-prix-2027-f1-2027": [
+        "all 4 three-day products",
+        "US$145.13"
+      ],
+      "japanese-grand-prix-2027-f1-2027": [
+        "40 of 42 four-day passes are sold out",
+        "US$180.00",
+        "US$237.00"
+      ],
+      "miami-grand-prix-2027-f1-2027": [
+        "Turn 1 grandstand is sold out",
+        "from US$895.00"
+      ],
+      "spanish-grand-prix-2027-f1-2027": [
+        "Straight 3 bronze grandstand is sold out",
+        "from US$741.70"
+      ],
+      "singapore-grand-prix-2027-f1-2027": [
+        "all 17 three-day tickets",
+        "US$504.56"
+      ],
+      "mexico-city-grand-prix-2027-f1-2027": [
+        "all 18 three-day products",
+        "US$630.00"
+      ]
+    }
+    for (const [slug, parts] of Object.entries(headlines)) {
+      const entry = RACE_TICKET_STATUS[slug]
+      expect(entry.status, slug).toBe("on_sale")
+      expect(entry.checkedOn, slug).toBe("2026-12-17")
+      expect(entry.prices?.lines.length ?? 0, slug).toBeGreaterThan(0)
+      for (const part of parts) {
+        expect(entry.prices?.headline, `${slug}: ${part}`).toContain(part)
+      }
+      expect(entry.prices?.note, slug).toMatch(/sold out/i)
+      expect(entry.prices?.note, slug).not.toMatch(/\bmi\b/)
+    }
+    // Three listings have sold-out passes and four have none.
+    for (const slug of [
+      "japanese-grand-prix-2027-f1-2027",
+      "miami-grand-prix-2027-f1-2027",
+      "spanish-grand-prix-2027-f1-2027"
+    ]) {
+      expect(RACE_TICKET_STATUS[slug].prices?.headline, slug).toMatch(
+        /sold out/
+      )
+    }
+    for (const slug of [
+      "bahrain-grand-prix-2027-f1-2027",
+      "saudi-arabian-grand-prix-2027-f1-2027",
+      "singapore-grand-prix-2027-f1-2027",
+      "mexico-city-grand-prix-2027-f1-2027"
+    ]) {
+      expect(RACE_TICKET_STATUS[slug].prices?.headline, slug).not.toMatch(
+        /sold out/
+      )
+      expect(RACE_TICKET_STATUS[slug].prices?.note, slug).toMatch(
+        /Nothing is sold out/
+      )
+    }
+
+    const rows: Record<string, string> = {
+      Bahrain: "all 5 three-day grandstand passes are on sale at 15% off",
+      "Saudi Arabia": "all 4 three-day products are on sale",
+      Japan: "40 of 42 four-day passes are sold out",
+      Miami: "the Turn 1 grandstand is sold out",
+      "Spain, Madrid": "the Straight 3 bronze grandstand is sold out",
+      Singapore: "all 17 three-day tickets are on sale",
+      "Mexico City": "all 18 three-day products are on sale"
+    }
+    for (const [race, part] of Object.entries(rows)) {
+      const row = f1TicketSales2027.find(r => r.race.startsWith(race))!
+      expect(row.status, race).toContain("**Confirmed**")
+      expect(row.onSaleDate, race).toContain(
+        "On the F1 store (checked December 17, 2026)"
+      )
+      expect(row.onSaleDate, race).toContain(part)
+      expect(row.onSaleDate.length, race).toBeLessThanOrEqual(560)
+      expect(row.source, race).toContain(
+        "https://ticketing.formula1.com/tickets/en/"
+      )
+      expect(row.source, race).toContain("Dec 17")
+    }
+
+    const guide = getGuide("f1-2027-ticket-on-sale-dates")
+    expect(guide!.body).toContain(
+      "> - **The store's other seven listings, read in full (Dec 17, 2026):**"
+    )
+    expect(guide!.body).toContain(
+      "- **Dec 17, 2026, the store's other seven listings:**"
+    )
+  })
+
+  it("gives Formula E's rows the date of the latest read of its ticket page", () => {
+    const formulaEPage = "https://www.fiaformulae.com/en/tickets"
+    const jeddah = [
+      "jeddah-e-prix-2027-race-1-formula-e-2027",
+      "jeddah-e-prix-2027-race-2-formula-e-2027"
+    ]
+    const rows = Object.entries(RACE_TICKET_STATUS).filter(
+      ([, entry]) => entry.sellerUrl === formulaEPage
+    )
+    expect(rows.length).toBe(19)
+    for (const [slug, entry] of rows) {
+      // Jeddah's booking link answered "page not found" on December 17, 2026,
+      // so its two rows keep the earlier date until that is settled.
+      if (jeddah.includes(slug)) continue
+      expect(entry.checkedOn, slug).toBe("2026-12-17")
+    }
+    const onSale = rows
+      .filter(([, entry]) => entry.status === "on_sale")
+      .map(([slug]) => slug)
+    expect(onSale).toEqual([
+      "mexico-city-e-prix-2027-formula-e-2027",
+      "austin-e-prix-2027-formula-e-2027",
+      "miami-e-prix-2027-formula-e-2027",
+      "sao-paulo-e-prix-2027-formula-e-2027",
+      "jeddah-e-prix-2027-race-1-formula-e-2027",
+      "jeddah-e-prix-2027-race-2-formula-e-2027",
+      "london-e-prix-2027-race-1-formula-e-2027",
+      "london-e-prix-2027-race-2-formula-e-2027",
+      "madrid-e-prix-2027-race-1-formula-e-2027",
+      "madrid-e-prix-2027-race-2-formula-e-2027"
+    ])
+    for (const [slug, entry] of rows) {
+      expect(entry.checkedOn, slug).not.toBe("2026-12-14")
+    }
   })
 })
 
