@@ -41,10 +41,12 @@ describe("webglSupported", () => {
 })
 
 describe("map fallback", () => {
-  it("renders a compact note in the same box as the map", () => {
+  it("renders a compact note that fills the map box", () => {
     const html = renderToStaticMarkup(createElement(MapUnavailable))
     expect(html).toContain("Map unavailable in this browser")
-    expect(html).toContain("h-[400px]")
+    // It fills its wrapper (the 16:9 box), so the note is never clipped.
+    expect(html).toContain("size-full")
+    expect(html).not.toContain("h-[400px]")
     expect(html).not.toContain("Something went wrong")
   })
 

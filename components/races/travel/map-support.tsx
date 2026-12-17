@@ -34,7 +34,7 @@ export function MapUnavailable() {
     <div
       role="status"
       data-map-unavailable=""
-      className={`${TRAVEL_MAP_BOX_CLASS} bg-muted text-muted-foreground flex items-center justify-center border p-6 text-center text-sm`}
+      className="bg-muted text-muted-foreground flex size-full items-center justify-center rounded-lg border p-6 text-center text-sm"
     >
       Map unavailable in this browser
     </div>
