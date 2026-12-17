@@ -56,6 +56,8 @@ import {
   RaceGuideSection
 } from "@/components/races/guide/race-guide-section"
 import { RaceSectionNav } from "@/components/races/guide/race-section-nav"
+import { RaceExperienceBand } from "@/components/races/guide/race-experience"
+import { indyCarExperience } from "./indycar-experience"
 import {
   guideNavItems,
   type RaceGuideSectionId
@@ -268,8 +270,10 @@ export function IndyCarRaceTemplate({
   )
   const credits = venuePhotos(venue.slug)
 
+  const experience = indyCarExperience(venue)
   const guideNav = guideNavItems([
     "glance",
+    ...(experience ? (["experience"] as const) : []),
     "tickets",
     "seats",
     "weekend",
@@ -347,6 +351,8 @@ export function IndyCarRaceTemplate({
         ) : null}
         {extraSections?.glance}
       </RaceGuideBareSection>
+
+      {experience ? <RaceExperienceBand experience={experience} /> : null}
 
       <Part
         partKey="tickets"

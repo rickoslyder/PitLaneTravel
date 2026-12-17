@@ -50,7 +50,9 @@ describe("venue race page layout", () => {
       const links = [
         ...nav.slice(0, nav.indexOf("</nav>")).matchAll(/href="#([a-z-]+)"/g)
       ].map(match => match[1])
-      expect(links).toEqual([
+      // "What it's like" follows At a glance when the venue has the content.
+      if (links.includes("experience")) expect(links[1]).toBe("experience")
+      expect(links.filter(id => id !== "experience")).toEqual([
         "glance",
         "tickets",
         "seats",

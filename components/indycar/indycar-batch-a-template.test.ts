@@ -70,14 +70,12 @@ describe("batch A venue race pages", () => {
       const links = [
         ...nav.slice(0, nav.indexOf("</nav>")).matchAll(/href="#([a-z-]+)"/g)
       ].map(match => match[1])
-      expect(links, venue.slug).toEqual([
-        "glance",
-        "tickets",
-        "seats",
-        "weekend",
-        "travel",
-        "tips"
-      ])
+      // "What it's like" follows At a glance when the venue has the content.
+      if (links.includes("experience")) expect(links[1]).toBe("experience")
+      expect(
+        links.filter(id => id !== "experience"),
+        venue.slug
+      ).toEqual(["glance", "tickets", "seats", "weekend", "travel", "tips"])
       expect(html.match(/data-indycar-part=/g), venue.slug).toHaveLength(7)
       expect(html.match(/data-tile-state=/g), venue.slug).toHaveLength(8)
       const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(match => match[1])
