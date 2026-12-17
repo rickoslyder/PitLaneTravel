@@ -48,11 +48,14 @@ const CHIP: Record<
 export function OfferStatusChip({
   status,
   label,
-  className
+  className,
+  decorative = false
 }: {
   status: OfferStatus
   label?: string
   className?: string
+  /** A sentence beside the chip already says it, so screen readers skip it. */
+  decorative?: boolean
 }) {
   const chip = CHIP[status]
   return (
@@ -60,6 +63,7 @@ export function OfferStatusChip({
       className={cn("rg-status", className)}
       data-state={chip.state}
       data-offer-status={status}
+      aria-hidden={decorative ? "true" : undefined}
     >
       <chip.Icon aria-hidden="true" />
       {label ?? chip.label}
@@ -133,8 +137,11 @@ export function ClosedSellerLines({ tickets }: { tickets: RaceTickets }) {
 /** The words that open the section: the status, the from price, and when it was checked. */
 export function TicketsStatusLine({
   tickets,
-  dated = null
+  dated = null,
+  sellerSentence = null
 }: {
+  /** The sentence the seller guide words for this race, such as "On sale at Formula E". */
+  sellerSentence?: string | null
   tickets: RaceTickets
   /** The dated status line from the checked record, such as "On sale since June 16, 2026 (checked December 7, 2026)". */
   dated?: string | null
@@ -147,14 +154,17 @@ export function TicketsStatusLine({
       : "unknown"
   const sentence =
     tickets.state === "buy_now" && tickets.primary
-      ? tickets.onSaleDate
-        ? `On sale from ${formatIsoCalendarDay(tickets.onSaleDate)} at ${tickets.primary.displayName}`
-        : `On sale at ${tickets.primary.displayName}`
+      ? (sellerSentence ??
+        (tickets.onSaleDate
+          ? `On sale from ${formatIsoCalendarDay(tickets.onSaleDate)} at ${tickets.primary.displayName}`
+          : `On sale at ${tickets.primary.displayName}`))
       : null
   return (
     <div className="space-y-2" data-tickets-status={tickets.state}>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        {lead ? <OfferStatusChip status={status} /> : null}
+        {lead ? (
+          <OfferStatusChip status={status} decorative={Boolean(sentence)} />
+        ) : null}
         {tickets.from ? (
           <p className="m-0 text-base font-semibold" data-tickets-from="">
             From {tickets.from.text}

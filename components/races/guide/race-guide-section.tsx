@@ -32,6 +32,8 @@ export function RaceGuideSection({
   className?: string
 }) {
   const headingId = `${id}-heading`
+  // An eyebrow that only repeats the heading is for the eye, not the reader.
+  const eyebrowText = eyebrow ?? RACE_GUIDE_EYEBROWS[id]
   return (
     <section
       id={id}
@@ -44,7 +46,12 @@ export function RaceGuideSection({
       <div className="rg-wrap">
         <div className="rg-section-head">
           <div>
-            <p className="rg-eyebrow">{eyebrow ?? RACE_GUIDE_EYEBROWS[id]}</p>
+            <p
+              className="rg-eyebrow"
+              aria-hidden={eyebrowText === title ? "true" : undefined}
+            >
+              {eyebrowText}
+            </p>
             <h2 id={headingId} tabIndex={-1} className="rg-h2">
               {title}
             </h2>

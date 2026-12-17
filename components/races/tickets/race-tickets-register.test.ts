@@ -48,3 +48,43 @@ describe("a race that is not on sale yet", () => {
     expect(html).toContain('href="https://ticketing.formula1.com/abu-dhabi/"')
   })
 })
+
+describe("the Tickets header", () => {
+  it("names the seller as the seller guide does and says each word once", async () => {
+    const { TicketsStatusLine } = await import("./race-tickets-panels")
+    const { RaceGuideSection } = await import(
+      "@/components/races/guide/race-guide-section"
+    )
+    const tickets = buildRaceTickets({
+      race: {
+        slug: "mexico-city-e-prix-2027-formula-e-2027",
+        name: "Mexico City E-Prix",
+        date: "2027-01-16T20:00:00.000Z"
+      },
+      checked: {
+        status: "on_sale",
+        checkedOn: "2026-12-17",
+        sellerUrl: "https://www.fiaformulae.com/en/tickets",
+        sellerName: "Official Formula E ticket page"
+      }
+    })
+    const html = renderToStaticMarkup(
+      createElement(
+        RaceGuideSection,
+        { id: "tickets", title: "Tickets" },
+        createElement(TicketsStatusLine, {
+          tickets,
+          sellerSentence: "On sale at Formula E"
+        })
+      )
+    )
+    expect(html).toContain("On sale at Formula E")
+    expect(html).not.toContain("On sale at Official Formula E ticket page")
+    // The eyebrow that repeats the heading, and the chip that repeats the
+    // sentence, are hidden from screen readers.
+    expect(html).toMatch(
+      /<p class="rg-eyebrow" aria-hidden="true">Tickets<\/p>/
+    )
+    expect(html).toMatch(/rg-status[^>]*aria-hidden="true"/)
+  })
+})

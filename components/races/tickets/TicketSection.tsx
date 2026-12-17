@@ -230,6 +230,17 @@ export function TicketSection({
   const checkedSeller = raceTickets.sellers.find(item =>
     item.id.startsWith("checked-")
   )
+  // With no stored rows, the seller guide names the seller, as it always has.
+  const guideNotice = hasTicketListings(data)
+    ? null
+    : raceTicketState({
+        hasListings: false,
+        slug: race.slug,
+        seriesSlug: race.series?.slug,
+        season: race.season
+      })
+  const sellerSentence =
+    guideNotice?.kind === "on_sale" ? guideNotice.message : null
   const showFilters = (data?.tickets?.length ?? 0) >= 7
   const keyFact = finished ? null : ticketKeyFact(race.slug)
 
@@ -382,6 +393,7 @@ export function TicketSection({
     <div className="space-y-8" data-race-tickets={raceTickets.state}>
       <TicketsStatusLine
         tickets={raceTickets}
+        sellerSentence={sellerSentence}
         dated={keyFact ? `${keyFact.label} (${keyFact.checkedOnLabel})` : null}
       />
       <p className="rg-small max-w-[70ch]">
