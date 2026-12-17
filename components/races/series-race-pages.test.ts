@@ -270,7 +270,7 @@ describe("series race page server HTML", () => {
       raceId: "race-1",
       title: "Park Pass",
       description: "Official seller.",
-      ticketType: "general_admission",
+      ticketType: "general_admission" as const,
       seatingDetails: null,
       availability: "available",
       daysIncluded: null,
