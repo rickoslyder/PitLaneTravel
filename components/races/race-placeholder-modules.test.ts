@@ -54,7 +54,7 @@ describe("race page placeholder modules", () => {
     expect(schedule).toMatch(/showWeather/)
     expect(
       scheduleTabHasData([
-        { time: "Session times not yet published by the organizer" }
+        { time: "Session times not yet published by the organiser" }
       ])
     ).toBe(false)
   })

@@ -36,6 +36,7 @@ import {
 import { ticketGoHref } from "@/lib/ticket-go"
 import {
   TICKET_BUY_LABEL,
+  checkedTicketCardHeading,
   notOnSaleOfficialLinkLabel,
   raceDateIsBeforeToday,
   ticketAvailabilityLabel,
@@ -201,6 +202,26 @@ export function TicketCard({
   const onSaleCaption = onSale
     ? ticketLinkCaption(onSale.sellerUrl, onSaleAffiliate)
     : null
+  const checkedSellerDiffers =
+    onSale !== null &&
+    ticketSellerHost(onSale.sellerUrl) !== ticketSellerHost(ticket.resellerUrl)
+  const checkedHeading =
+    onSale && checkedSellerDiffers
+      ? checkedTicketCardHeading({
+          seatingDetails: ticket.seatingDetails,
+          title: ticket.title,
+          checkedSellerUrl: onSale.sellerUrl,
+          checkedSellerName: onSale.sellerName
+        })
+      : null
+  const cardTitle = checkedHeading
+    ? checkedHeading.title
+    : ticket.seatingDetails || ticket.title
+  const cardSubtitle = checkedHeading
+    ? checkedHeading.subtitle
+    : ticket.seatingDetails
+      ? ticket.title
+      : null
 
   return (
     <motion.div
@@ -226,11 +247,11 @@ export function TicketCard({
             <div className="flex items-start justify-between gap-2">
               <div className="flex-1">
                 <CardTitle className="flex items-center gap-2">
-                  {ticket.seatingDetails || ticket.title}
+                  {cardTitle}
                 </CardTitle>
-                {ticket.seatingDetails && (
+                {cardSubtitle && (
                   <p className="text-muted-foreground mt-1 text-sm">
-                    {ticket.title}
+                    {cardSubtitle}
                   </p>
                 )}
               </div>

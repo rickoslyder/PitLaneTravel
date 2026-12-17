@@ -61,7 +61,7 @@ export function raceWeekendSessions(
       ...day
     }))
   }
-  const unpublished = "Session times not yet published by the organizer"
+  const unpublished = "Session times not yet published by the organiser"
   return [
     {
       date: subDays(raceDate, 3),

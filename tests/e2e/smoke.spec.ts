@@ -553,7 +553,7 @@ test.describe("production smoke", () => {
       `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
     )
     await expect(
-      page.getByText("Session times not yet published by the organizer")
+      page.getByText("Session times not yet published by the organiser")
     ).toHaveCount(0)
     await expect(page.getByText(/Based on 0 reviews/)).toHaveCount(0)
     await expect(page.getByText("Karting Experience")).toHaveCount(0)

@@ -267,6 +267,70 @@ export function ticketSellerLinkCopy(input: {
   }
 }
 
+function checkedSellerWording(
+  url: string,
+  sellerName: string | null | undefined
+): { title: string; subtitleSeller: string } {
+  const host = ticketSellerHost(url)
+  if (host && F1_STORE_HOSTS.has(host)) {
+    return {
+      title: "Tickets (official F1 ticket store)",
+      subtitleSeller: "official F1 ticket store"
+    }
+  }
+  if (host === MOTOGP_STORE_HOST) {
+    return {
+      title: "Tickets (official MotoGP ticket store)",
+      subtitleSeller: "official MotoGP ticket store"
+    }
+  }
+  if (host === FORMULA_E_HOST || host?.endsWith(`.${FORMULA_E_HOST}`)) {
+    return {
+      title: "Tickets (official Formula E ticket page)",
+      subtitleSeller: "official Formula E ticket page"
+    }
+  }
+
+  const name = sellerName?.trim().toLowerCase() ?? ""
+  const isTicketSeller =
+    /ticketmaster|eventim|ticket shop|ticket store/i.test(name) &&
+    !/grand prix|circuit|speedway|autódromo|raceway|motorsport park/i.test(name)
+  const suffix =
+    /(tickets? (?:page|site|store|shop|office)|ticket office)/i.exec(name)?.[0]
+  return {
+    title: isTicketSeller
+      ? "Tickets (official ticket seller)"
+      : "Tickets (official organiser)",
+    subtitleSeller: `official ${suffix?.toLowerCase() ?? "ticket page"}`
+  }
+}
+
+function storedEventName(title: string): string {
+  const event = title.split(/\s+[-\u2013\u2014]\s+/)[0]?.trim() || title.trim()
+  return (
+    event
+      .replace(/^(Formula 1|F1|MotoGP|Formula E|IndyCar|WEC)\s+/i, "")
+      .trim() || event
+  )
+}
+
+/** Card heading naming the checked seller when it differs from the stored row. */
+export function checkedTicketCardHeading(input: {
+  seatingDetails?: string | null
+  title: string
+  checkedSellerUrl: string
+  checkedSellerName?: string | null
+}): { title: string; subtitle: string } {
+  const seller = checkedSellerWording(
+    input.checkedSellerUrl,
+    input.checkedSellerName
+  )
+  return {
+    title: seller.title,
+    subtitle: `${storedEventName(input.title)} - ${seller.subtitleSeller}`
+  }
+}
+
 /** Caption under a ticket link, matching whether its destination is an affiliate. */
 export function ticketLinkCaption(
   url: string,
