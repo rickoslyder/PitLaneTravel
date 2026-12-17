@@ -728,9 +728,12 @@ export function RaceInfoTab({
     ? gettingThere.cards.filter(card => card.kind === "transit")
     : []
 
+  const isCircuitGuideLink = (link: RaceInfoFillLink) =>
+    Boolean(race.circuit_hub_path && link.href === race.circuit_hub_path) ||
+    /circuit.*guide$/i.test(link.label)
   const circuitGuide =
-    guides?.links.find(link => /circuit guide/i.test(link.label)) ??
-    gettingThere?.links.find(link => /circuit guide/i.test(link.label)) ??
+    guides?.links.find(isCircuitGuideLink) ??
+    gettingThere?.links.find(isCircuitGuideLink) ??
     null
   const remainingGuideLinks = guides
     ? guides.links.filter(link => link.href !== circuitGuide?.href)

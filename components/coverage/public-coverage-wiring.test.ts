@@ -159,7 +159,7 @@ describe("card and detail markup wiring", () => {
     )
     const detailHtml =
       renderToStaticMarkup(
-        createElement(CoverageBadge, { summary: coverage })
+        createElement(CoverageBadge, { summary: coverage, positiveOnly: true })
       ) +
       renderToStaticMarkup(createElement(FreshnessNote, { summary: coverage }))
 
@@ -169,7 +169,7 @@ describe("card and detail markup wiring", () => {
     expect(cardHtml).not.toMatch(/full guide/i)
 
     expect(detailHtml).toContain("Decision guide")
-    expect(detailHtml).toContain("No current offers")
+    expect(detailHtml).not.toContain("No current offers")
     expect(detailHtml).not.toContain("Current offers")
     expect(detailHtml).toContain("Coverage current until 2026-09-01 00:00 UTC")
   })

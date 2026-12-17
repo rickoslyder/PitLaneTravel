@@ -4,6 +4,7 @@
  */
 
 import { sellerRedirectUrl } from "@/lib/ticket-go"
+import { affiliatePartnerFromUrl } from "@/lib/ticket-affiliate"
 
 export const TICKET_BUY_LABEL = "Buy from official seller"
 
@@ -189,4 +190,184 @@ export function resellerHost(url: string): string | null {
   if (host === "p1travel.prf.hn") return "p1travel.com"
   if (TRACKING_HOST.test(host)) return null
   return host
+}
+
+export function ticketSellerHost(
+  url: string | null | undefined
+): string | null {
+  if (!url) return null
+  const host = resellerHost(url.trim())
+  if (host) return host.toLowerCase()
+  try {
+    const parsed = new URL(url.trim())
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return null
+    return bareHost(parsed).toLowerCase()
+  } catch {
+    return null
+  }
+}
+
+const F1_STORE_HOSTS = new Set([
+  "ticketing.formula1.com",
+  "tickets.formula1.com"
+])
+const MOTOGP_STORE_HOST = "tickets.motogp.com"
+const FORMULA_E_HOST = "fiaformulae.com"
+
+function seriesStoreCopy(host: string): { label: string; note: string } | null {
+  if (F1_STORE_HOSTS.has(host)) {
+    return {
+      label: "Buy from the official F1® Ticket Store",
+      note: "Official series ticket store. Not an affiliate link; PitLane Travel earns nothing from this purchase."
+    }
+  }
+  if (host === MOTOGP_STORE_HOST) {
+    return {
+      label: "Buy from the official MotoGP™ Ticket Store",
+      note: "Official series ticket store. Not an affiliate link; PitLane Travel earns nothing from this purchase."
+    }
+  }
+  if (host === FORMULA_E_HOST || host.endsWith(`.${FORMULA_E_HOST}`)) {
+    return {
+      label: "Find tickets on Formula E's official tickets page",
+      note: "Formula E sells each race through a local official ticketing partner (for example Ticketmaster or webook); you'll be passed on from fiaformulae.com. Not an affiliate link."
+    }
+  }
+  return null
+}
+
+function sellerNameLabel(sellerName: string | null | undefined): string {
+  const name = sellerName?.trim()
+  if (!name) return "Buy from the official promoter or organiser ticket page"
+  if (/^official\b/i.test(name)) {
+    return `Buy from the ${name.charAt(0).toLowerCase()}${name.slice(1)}`
+  }
+  return `Buy from ${name}`
+}
+
+/** Label and disclosure for a link, derived from the destination seller. */
+export function ticketSellerLinkCopy(input: {
+  href: string
+  sellerName?: string | null
+}): { label: string; note: string } {
+  const url = input.href.trim()
+  const affiliate = affiliatePartnerFromUrl(url)
+  if (affiliate) {
+    return {
+      label: `Buy from ${affiliate}`,
+      note: "Affiliate link. PitLane Travel may earn a commission from this purchase."
+    }
+  }
+  const host = ticketSellerHost(url)
+  const series = host ? seriesStoreCopy(host) : null
+  if (series) return series
+  return {
+    label: sellerNameLabel(input.sellerName),
+    note: "Official ticket page. Not an affiliate link; PitLane Travel earns nothing from this purchase."
+  }
+}
+
+function checkedSellerWording(
+  url: string,
+  sellerName: string | null | undefined
+): { title: string; subtitleSeller: string } {
+  const host = ticketSellerHost(url)
+  if (host && F1_STORE_HOSTS.has(host)) {
+    return {
+      title: "Tickets (official F1 ticket store)",
+      subtitleSeller: "official F1 ticket store"
+    }
+  }
+  if (host === MOTOGP_STORE_HOST) {
+    return {
+      title: "Tickets (official MotoGP ticket store)",
+      subtitleSeller: "official MotoGP ticket store"
+    }
+  }
+  if (host === FORMULA_E_HOST || host?.endsWith(`.${FORMULA_E_HOST}`)) {
+    return {
+      title: "Tickets (official Formula E ticket page)",
+      subtitleSeller: "official Formula E ticket page"
+    }
+  }
+
+  const name = sellerName?.trim().toLowerCase() ?? ""
+  const isTicketSeller =
+    /ticketmaster|eventim|ticket shop|ticket store/i.test(name) &&
+    !/grand prix|circuit|speedway|autódromo|raceway|motorsport park/i.test(name)
+  const suffix =
+    /(tickets? (?:page|site|store|shop|office)|ticket office)/i.exec(name)?.[0]
+  return {
+    title: isTicketSeller
+      ? "Tickets (official ticket seller)"
+      : "Tickets (official organiser)",
+    subtitleSeller: `official ${suffix?.toLowerCase() ?? "ticket page"}`
+  }
+}
+
+function storedEventName(title: string): string {
+  const event = title.split(/\s+[-\u2013\u2014]\s+/)[0]?.trim() || title.trim()
+  return (
+    event
+      .replace(/^(Formula 1|F1|MotoGP|Formula E|IndyCar|WEC)\s+/i, "")
+      .trim() || event
+  )
+}
+
+/** Card heading naming the checked seller when it differs from the stored row. */
+export function checkedTicketCardHeading(input: {
+  seatingDetails?: string | null
+  title: string
+  checkedSellerUrl: string
+  checkedSellerName?: string | null
+}): { title: string; subtitle: string } {
+  const seller = checkedSellerWording(
+    input.checkedSellerUrl,
+    input.checkedSellerName
+  )
+  return {
+    title: seller.title,
+    subtitle: `${storedEventName(input.title)} - ${seller.subtitleSeller}`
+  }
+}
+
+/** Caption under a ticket link, matching whether its destination is an affiliate. */
+export function ticketLinkCaption(
+  url: string,
+  affiliatePartner?: string | null
+): string {
+  const partner =
+    affiliatePartner === undefined
+      ? affiliatePartnerFromUrl(url)
+      : affiliatePartner
+  const host = ticketSellerHost(url)
+  const base = host
+    ? `Opens ${host}`
+    : partner
+      ? `Opens ${partner}`
+      : "Opens the official seller's site"
+  return partner
+    ? `${base}. Affiliate link.`
+    : `${base}. Not an affiliate link.`
+}
+
+/** A newer checked status applies to a stale row or a different seller. */
+export function ticketCheckedListingApplies(input: {
+  availability: string
+  resellerUrl: string | null | undefined
+  checkedSellerUrl: string | null | undefined
+  raceDate?: string | Date | null
+  now?: Date
+}): boolean {
+  if (!input.checkedSellerUrl) return false
+  if (
+    input.raceDate &&
+    raceDateIsBeforeToday(input.raceDate, input.now ?? new Date())
+  ) {
+    return false
+  }
+  if (input.availability === NOT_ON_SALE_AVAILABILITY) return true
+  const storedHost = ticketSellerHost(input.resellerUrl)
+  const checkedHost = ticketSellerHost(input.checkedSellerUrl)
+  return checkedHost !== null && storedHost !== checkedHost
 }
