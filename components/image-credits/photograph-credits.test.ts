@@ -135,6 +135,43 @@ describe("photograph credits page", () => {
     )
   })
 
+  it("gives every link in the open credit a 24px touch box and the same focus ring as the used-on links", () => {
+    const css = readFileSync(stylesheet, "utf8")
+    expect(css).toMatch(
+      /@media \(pointer: coarse\)\s*\{\s*\[data-photograph-credit-card\] \.race-photo-credit-details a\s*\{[^}]*min-height: 1\.5rem;[^}]*margin-block: 0\.125rem;/
+    )
+    expect(css).toMatch(
+      /\.race-photo-credit-pill:focus-visible,\s*\[data-photograph-credit-card\] \.race-photo-credit-details a:focus-visible\s*\{\s*outline: 2px solid currentColor;\s*outline-offset: 2px;/
+    )
+  })
+
+  it("credits the Jeddah photograph as photographer, licence, then source", () => {
+    const index = IMAGE_CREDIT_PHOTOS.findIndex(photo =>
+      photo.src.endsWith("/jeddah-formula-1.webp")
+    )
+    const card = cards(page())[index]
+    const photo = IMAGE_CREDIT_PHOTOS[index]
+    expect(text(card)).toContain(
+      "Photo: Irfan Rahat, Pexels License, via Pexels"
+    )
+    expect(card).toContain(`href="${photo.licenceUrl}"`)
+    expect(card).toContain(`href="${photo.commonsUrl}"`)
+  })
+
+  it("describes what the Hungaroring and Madring photographs show", () => {
+    for (const [slug, name] of [
+      ["hungaroring", "Hungaroring"],
+      ["madring", "Madring"]
+    ]) {
+      const photo = IMAGE_CREDIT_PHOTOS.find(item =>
+        item.src.includes(`/${slug}/photo-hero-`)
+      )
+      expect(photo, slug).toBeDefined()
+      expect(photo!.alt, slug).not.toBe(name)
+      expect(photo!.alt.split(/\s+/).length, slug).toBeGreaterThan(8)
+    }
+  })
+
   it("renders public copy only", () => {
     const copy = text(page())
     for (const { label, pattern } of FORBIDDEN_PUBLIC_COPY) {
