@@ -64,6 +64,25 @@ interface TicketCardProps {
   disclosure?: string | null
 }
 
+/** A checked listing is either on sale or sold out; the chip says which. */
+function StatusChip({
+  status,
+  label,
+  className
+}: {
+  status: string
+  label?: string
+  className?: string
+}) {
+  return (
+    <OfferStatusChip
+      status={status === "sold_out" ? "sold_out" : "on_sale"}
+      label={label}
+      className={className}
+    />
+  )
+}
+
 /** Red is for the one live buy button. Every other seller button is ink. */
 const BUY_FEATURED =
   "bg-cta text-cta-foreground hover:bg-cta-hover active:bg-cta-pressed"
@@ -287,8 +306,8 @@ export function TicketCard({
                 )}
               </div>
               {checkedListing && checkedStatus ? (
-                <OfferStatusChip
-                  status={checkedSoldOut ? "sold_out" : "on_sale"}
+                <StatusChip
+                  status={checkedStatus}
                   label={
                     checkedSoldOut
                       ? ticketAvailabilityLabel("sold_out")
