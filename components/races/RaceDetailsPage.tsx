@@ -71,6 +71,8 @@ import { VENUE_TICKETS_ANCHOR } from "@/components/races/hero/race-venue-hero"
 import { circuitHubPath } from "@/lib/circuit-hubs"
 import { RaceCrossNote } from "@/components/races/race-cross-note"
 import { AbuDhabi2026PostRace } from "@/components/races/abu-dhabi-2026-post-race"
+import { CompletedRaceState } from "@/components/races/completed-race-state"
+import { showsCompletedRaceState } from "@/lib/completed-race"
 import { ABU_DHABI_2026_RACE_SLUG } from "@/data/races/abu-dhabi-grand-prix-2026-result"
 
 // Create a loading component
@@ -561,6 +563,14 @@ export function RaceDetailsPage({
       )}
 
       <RaceCrossNote slug={race.slug} />
+
+      {showsCompletedRaceState(race, new Date()) ? (
+        <CompletedRaceState
+          slug={race.slug}
+          series={race.series}
+          followOn={finishedRaceFollowOn}
+        />
+      ) : null}
 
       {race.slug === ABU_DHABI_2026_RACE_SLUG ? (
         <AbuDhabi2026PostRace />

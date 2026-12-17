@@ -15,6 +15,8 @@ export interface RacePageCopyInput {
   series?: SeriesDisplayInput | null
   circuitName?: string | null
   circuitLocation?: string | null
+  /** True once the race has run: the copy then reads as a recap, not a sales page. */
+  finished?: boolean
 }
 
 export interface RacePageCopy {
@@ -42,7 +44,9 @@ export function buildRacePageMetadata(input: RacePageCopyInput): RacePageCopy {
   const weekendLabel = seriesHeading
     ? `${seriesHeading} weekend`
     : "race weekend"
-  const description = `Plan your ${input.raceName} experience at ${circuitName}${locationInfo}. Get tickets, find flights & accommodation, and discover local attractions for an unforgettable ${weekendLabel}.`
+  const description = input.finished
+    ? `Result and recap of the ${input.raceName} at ${circuitName}${locationInfo}, with the circuit guide and the next ${seriesHeading ?? "race"} to plan for.`
+    : `Plan your ${input.raceName} experience at ${circuitName}${locationInfo}. Get tickets, find flights & accommodation, and discover local attractions for an unforgettable ${weekendLabel}.`
 
   return {
     title,

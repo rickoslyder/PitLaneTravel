@@ -9,6 +9,7 @@ import {
   sameWeekendLinkText,
   selectMovedVenueContinuation,
   selectNextEditionAtCircuit,
+  selectNextSeriesRace,
   selectSameWeekendRace,
   type NextEditionRace
 } from "./finished-race-next-edition"
@@ -457,5 +458,38 @@ describe("hubPathIfListed", () => {
     expect(
       hubPathIfListed({ id: indyId, name: "" }, new Set([indyId]))
     ).toBeNull()
+  })
+})
+
+describe("selectNextSeriesRace", () => {
+  it("returns the earliest later race of the same series that has not finished", () => {
+    expect(selectNextSeriesRace(onlyOnce, list, asOf)?.slug).toBe(
+      "berlin-e-prix-2027-race-1-formula-e-2027"
+    )
+  })
+
+  it("skips other series, finished races and the same weekend", () => {
+    const next = selectNextSeriesRace(berlin2026r1, list, asOf)
+    expect(next?.slug).not.toBe("berlin-e-prix-2026-race-2-formula-e-2026")
+    expect(next?.slug).not.toBe("berlin-2027-other")
+    expect(next?.series?.slug).toBe("formula-e")
+  })
+
+  it("returns undefined when no later race is left", () => {
+    expect(
+      selectNextSeriesRace(berlin2027r2, [berlin2027r2, berlin2026r1], asOf)
+    ).toBeUndefined()
+  })
+
+  it("is exposed on the follow-on links", () => {
+    const followOn = resolveFinishedRaceFollowOn(onlyOnce, list, {
+      asOf,
+      circuitHubPath: null
+    })
+    expect(followOn.nextEdition).toBeNull()
+    expect(followOn.nextInSeries).toEqual({
+      href: "/races/berlin-e-prix-2027-race-1-formula-e-2027",
+      name: "Berlin E-Prix 2027 Race 1"
+    })
   })
 })

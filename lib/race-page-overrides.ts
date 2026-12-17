@@ -121,11 +121,35 @@ function withSeriesTransport(race: RaceWithDetails): RaceWithDetails {
   return { ...race, circuit: { ...circuit, transport_info: transport } }
 }
 
+/** Pages that no longer exist. A link to one is dropped; its text stays. */
+const DEAD_LINK_URLS: readonly string[] = [
+  "https://www.grandprix.com.au/fan-zone/news/facts-about-albert-park-f1-circuit-changes"
+]
+
+/** The description with links to removed pages turned into plain text. */
+export function withoutDeadLinks<T extends string | null | undefined>(
+  text: T
+): T {
+  if (!text) return text
+  return DEAD_LINK_URLS.reduce<string>((current, url) => {
+    const escaped = url.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+    return current
+      .replace(new RegExp(`\\[([^\\]]+)\\]\\(${escaped}\\)`, "g"), "$1")
+      .replace(new RegExp(`<a href="${escaped}"[^>]*>([^<]*)</a>`, "g"), "$1")
+  }, text) as T
+}
+
 /**
  * Track figures, transport and description for the race page panels.
  */
 export function withRacePageOverrides(input: RaceWithDetails): RaceWithDetails {
-  const race = withSeriesTransport(input)
+  const withTransport = withSeriesTransport(input)
+  const race = withTransport.description
+    ? {
+        ...withTransport,
+        description: withoutDeadLinks(withTransport.description)
+      }
+    : withTransport
   const glance = raceAtAGlance(race.slug)
   const named = withCheckedDescription(race)
   if (!glance || !named.circuit) return named

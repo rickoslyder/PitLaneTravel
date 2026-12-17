@@ -35,6 +35,8 @@ import {
   RACE_PAGE_NOT_FOUND_TITLE
 } from "@/lib/race-page-metadata"
 import { raceHasFinished } from "@/lib/finished-race"
+import { completedRaceHeroPhoto } from "@/lib/completed-race-hero"
+import { raceHasRun } from "@/lib/completed-race"
 import {
   buildSportsEventJsonLd,
   pageSeo,
@@ -49,6 +51,7 @@ import { grandstandHrefForRace } from "@/lib/circuit-race-links"
 import { circuitHubPath } from "@/lib/circuit-hubs"
 import {
   hubPathIfListed,
+  raceIsAtSameCircuit,
   resolveFinishedRaceFollowOn,
   type FinishedRaceFollowOn,
   type NextEditionRace
@@ -120,6 +123,17 @@ const getHubCircuitIds = cache(async function getHubCircuitIds() {
     : new Set<string>()
 })
 
+/** A credited photograph for a finished race page that has none of its own. */
+async function completedHeroPhotoFor(
+  race: NextEditionRace & Parameters<typeof completedRaceHeroPhoto>[0]
+) {
+  const races = await getPublicRaceList()
+  const circuitRaces = races
+    .filter(other => raceIsAtSameCircuit(other, race))
+    .map(other => ({ slug: other.slug, seriesSlug: other.series?.slug }))
+  return completedRaceHeroPhoto(race, circuitRaces)
+}
+
 async function finishedRaceFollowOnFor(
   race: NextEditionRace,
   asOf: Date
@@ -156,7 +170,8 @@ export async function generateMetadata({
     raceName: race.name,
     series: race.series,
     circuitName: circuit?.name,
-    circuitLocation: circuit?.location
+    circuitLocation: circuit?.location,
+    finished: raceHasRun(race, new Date())
   })
 
   const seo = pageSeo(race.slug ? `/races/${race.slug}` : `/races/${id}`)
@@ -184,12 +199,13 @@ export default async function RacePage({ params }: RacePageProps) {
 
   const raceRow = data.race
   const asOf = new Date()
-  const [hasTicketListings, finishedRaceFollowOn] = await Promise.all([
-    raceHasTicketListingsAction(raceRow.id),
-    raceHasFinished(raceRow, asOf)
-      ? finishedRaceFollowOnFor(raceRow, asOf)
-      : Promise.resolve(null)
-  ])
+  const finished = raceHasFinished(raceRow, asOf)
+  const [hasTicketListings, finishedRaceFollowOn, completedPhoto] =
+    await Promise.all([
+      raceHasTicketListingsAction(raceRow.id),
+      finished ? finishedRaceFollowOnFor(raceRow, asOf) : Promise.resolve(null),
+      finished ? completedHeroPhotoFor(raceRow) : Promise.resolve(null)
+    ])
   const venueHero = indyCarHeroModel(raceRow)
   const heroImage = raceCardImage(raceRow)
   // A venue hero, a map illustration and a photograph with its own crops all
@@ -252,6 +268,7 @@ export default async function RacePage({ params }: RacePageProps) {
         finishedRaceFollowOn={finishedRaceFollowOn}
         venue={venueHero}
         nightPhoto={raceNightHero(raceRow.slug)}
+        completedPhoto={completedPhoto}
       />
       <Suspense
         fallback={<div aria-hidden="true" style={{ minHeight: "50vh" }} />}
