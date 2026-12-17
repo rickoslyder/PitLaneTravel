@@ -26,12 +26,23 @@ import {
   INDYCAR_VENUE_PHOTOS,
   type IndyCarPhotoImage
 } from "@/data/indycar-venue-photos"
+import {
+  CIRCUIT_TYPE_LABELS,
+  circuitTypeForSlug
+} from "@/data/indycar-circuit-types"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
+import {
+  FORMULA_E_TRACK_FACTS,
+  INDYCAR_TRACK_FACTS,
+  MOTOGP_TRACK_FACTS,
+  WEC_LAP_LENGTH_KM
+} from "@/data/series-track-facts"
 import type {
   SelectCircuit,
   SelectCircuitLocation,
   SelectGrandstand
 } from "@/db/schema"
+import { formatDistanceKm } from "@/lib/format-distance"
 import {
   airportsForCircuit,
   curatedAirportMeta,
@@ -186,18 +197,42 @@ export interface HubRaceInput {
   series?: { slug: string; name: string } | null
 }
 
+export interface CircuitHubDetailsInput {
+  length?: number | string | null
+  corners?: number | string | null
+  drsZones?: number | string | null
+  lapRecordTime?: string | null
+  lapRecordYear?: number | null
+  lapRecordDriver?: string | null
+}
+
+export interface CircuitHubStatTile {
+  id:
+    | "lap-length"
+    | "turns"
+    | "lap-record"
+    | "circuit-type"
+    | "nearest-airport"
+    | "best-access"
+  label: string
+  value: string
+  detail?: string | null
+}
+
 export interface CircuitHubInput {
   circuit: HubCircuit
   races: readonly HubRaceInput[]
   grandstands: readonly SelectGrandstand[]
   locations: readonly SelectCircuitLocation[]
   transport: readonly TransportInfoRow[]
+  details?: CircuitHubDetailsInput | null
   now: Date
 }
 
 export interface CircuitHubRace {
   id: string
   title: string
+  seriesSlug: string | null
   seriesName: string | null
   dates: string
   href: string
@@ -326,12 +361,16 @@ export interface CircuitHub {
   place: string
   /** Series racing here from the first hub season, in display order. */
   series: string[]
+  /** Matching series slugs in the same order, for colour badges. */
+  seriesSlugs: string[]
   hero: {
     image: CircuitHubHeroImage | null
     nextRaces: CircuitHubRace[]
     guideHref: string | null
     websiteUrl: string | null
   }
+  /** Compact at-a-glance stat tiles derived from verified circuit/travel data. */
+  trackStats: CircuitHubStatTile[]
   keyFacts: CircuitHubFact[]
   overviewPhoto: CircuitHubPhoto | null
   /** A narrow-viewport replacement for the overview, when the file needs one. */
@@ -464,6 +503,7 @@ function toHubRace(
   return {
     id: race.id,
     title: raceTitle(race),
+    seriesSlug: clean(race.series?.slug),
     seriesName: clean(race.series?.name),
     dates: raceDatesLabel({ ...race, circuit: { timezone_id: timeZoneId } }),
     href,
@@ -1132,6 +1172,136 @@ function airportsFromTravelContent(
   }))
 }
 
+function positiveNumber(value: unknown): number | null {
+  if (value === null || value === undefined || value === "") return null
+  const num = typeof value === "number" ? value : Number(value)
+  return Number.isFinite(num) && num > 0 ? num : null
+}
+
+function buildTrackStats(input: {
+  slug: string
+  seriesSlugs: readonly string[]
+  details: CircuitHubDetailsInput | null | undefined
+  airports: readonly CircuitHubAirport[]
+  travel: CircuitTravelContent | null
+  transportGroups: readonly CircuitHubTransportGroup[]
+}): CircuitHubStatTile[] {
+  const { slug, seriesSlugs, details, airports, travel, transportGroups } =
+    input
+  const stats: CircuitHubStatTile[] = []
+  const hasSeries = (id: string) => seriesSlugs.includes(id)
+
+  const indycarFact = hasSeries("indycar")
+    ? INDYCAR_TRACK_FACTS[slug]
+    : undefined
+  const motogpFact = hasSeries("motogp") ? MOTOGP_TRACK_FACTS[slug] : undefined
+  const wecKm = hasSeries("wec") ? WEC_LAP_LENGTH_KM[slug] : undefined
+  const feFact = hasSeries("formula-e")
+    ? FORMULA_E_TRACK_FACTS[slug]
+    : undefined
+
+  const lengthKm =
+    positiveNumber(details?.length) ??
+    (indycarFact ? positiveNumber(indycarFact.km) : null) ??
+    motogpFact?.km ??
+    wecKm ??
+    feFact?.km ??
+    null
+  if (lengthKm !== null) {
+    const formatted = formatDistanceKm(lengthKm)
+    if (formatted) {
+      stats.push({
+        id: "lap-length",
+        label: "Lap length",
+        value: formatted
+      })
+    }
+  }
+
+  const turns =
+    positiveNumber(details?.corners) ??
+    indycarFact?.turns ??
+    motogpFact?.turns ??
+    feFact?.turns ??
+    null
+  if (turns !== null) {
+    stats.push({
+      id: "turns",
+      label: "Turns",
+      value: `${Math.round(turns)}`
+    })
+  }
+
+  const dbRecordTime = clean(details?.lapRecordTime)
+  const dbRecordDriver = clean(details?.lapRecordDriver)
+  const dbRecordYear = positiveNumber(details?.lapRecordYear)
+  if (dbRecordTime) {
+    const who = [
+      dbRecordDriver,
+      dbRecordYear ? `(${Math.round(dbRecordYear)})` : null
+    ]
+      .filter(Boolean)
+      .join(" ")
+    stats.push({
+      id: "lap-record",
+      label: "Lap record",
+      value: dbRecordTime,
+      detail: who || null
+    })
+  } else if (motogpFact?.lapRecord) {
+    stats.push({
+      id: "lap-record",
+      label: "MotoGP lap record",
+      value: motogpFact.lapRecord.time,
+      detail: `${motogpFact.lapRecord.rider} (${motogpFact.lapRecord.year})`
+    })
+  }
+
+  const circuitType = circuitTypeForSlug(slug)
+  if (circuitType) {
+    stats.push({
+      id: "circuit-type",
+      label: "Circuit type",
+      value: CIRCUIT_TYPE_LABELS[circuitType]
+    })
+  }
+
+  const nearest = nearestListedAirport(airports)
+  if (nearest) {
+    const { airport, known } = nearest
+    const detail = [
+      airport.distance ? airportDistancePhrase(airport.distance) : null,
+      airport.transferTime
+    ]
+      .filter(Boolean)
+      .join(" · ")
+    stats.push({
+      id: "nearest-airport",
+      label: known ? "Nearest airport" : "Airport",
+      value: airport.name,
+      detail: detail || null
+    })
+  }
+
+  const transitOptions = travel?.keyFacts.transitOptions ?? []
+  const bestOption =
+    transitOptions.find(opt => !/^no\s+public\s+parking\b/i.test(opt.trim())) ??
+    transitOptions[0] ??
+    transportGroups.find(
+      entry => entry.id === "public-transport" || entry.id === "shuttles"
+    )?.items[0]?.label ??
+    null
+  if (bestOption) {
+    stats.push({
+      id: "best-access",
+      label: "Race-day access",
+      value: bestOption
+    })
+  }
+
+  return stats
+}
+
 export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   const { circuit, now } = input
   const name = circuit.name
@@ -1468,6 +1638,16 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     .filter(Boolean)
     .join(", ")
 
+  const seriesSlugs = series.map(entry => entry.slug)
+  const trackStats = buildTrackStats({
+    slug,
+    seriesSlugs,
+    details: input.details,
+    airports,
+    travel,
+    transportGroups
+  })
+
   return {
     name,
     slug,
@@ -1475,12 +1655,14 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     crumbs: [homeCrumb, circuitsCrumb, { name, path }],
     place,
     series: series.map(entry => entry.name),
+    seriesSlugs,
     hero: {
       image,
       nextRaces,
       guideHref: guide ? `/guides/${guide}` : null,
       websiteUrl
     },
+    trackStats,
     keyFacts,
     overviewPhoto,
     overviewPhotoMobile,
