@@ -34,23 +34,31 @@ async function expectOneCanonical(page: Page) {
 }
 
 async function brandHeroLabels(page: Page): Promise<string[]> {
+  // The hero has two groups: over the photo from 640px, on the deck below it
+  // on phones. Only the one on screen counts. The buy button is red when
+  // tickets can be bought now; other states use an ink button.
   return page
-    .locator("[data-race-hero-ctas] button, [data-race-hero-ctas] a")
+    .locator(
+      "[data-race-hero-ctas] button, [data-race-hero-ctas] a, [data-race-deck-ctas] button, [data-race-deck-ctas] a"
+    )
     .evaluateAll(nodes =>
       nodes
         .filter(node => {
+          if (node.getClientRects().length === 0) return false
           const color = getComputedStyle(node).backgroundColor.replace(
             /\s+/g,
             ""
           )
-          return color === "rgb(139,90,46)"
+          return color === "rgb(225,6,0)" || color === "rgb(139,90,46)"
         })
         .map(node => (node.textContent || "").replace(/\s+/g, " ").trim())
     )
 }
 
 async function expectCtasClearOfConsent(page: Page) {
-  const ctas = page.locator("[data-race-hero-ctas]")
+  const ctas = page.locator(
+    "[data-race-hero-ctas]:visible, [data-race-deck-ctas]:visible"
+  )
   const banner = page.locator("section").filter({
     has: page.getByText("Usage analytics", { exact: true })
   })
@@ -93,13 +101,13 @@ test.describe("race hero CTAs", () => {
     await expectOneCanonical(page)
     await expectNoForbiddenCopy(page)
     await expect(
-      page.getByRole("button", {
+      page.getByRole("link", {
         name: `Find tickets for ${E2E_FAN_TIPS_ABU_DHABI_NAME}`,
         exact: true
       })
     ).toBeVisible()
     await expect(
-      page.getByRole("button", {
+      page.getByRole("link", {
         name: `Plan your trip to ${E2E_FAN_TIPS_ABU_DHABI_NAME}`,
         exact: true
       })
@@ -110,7 +118,7 @@ test.describe("race hero CTAs", () => {
       .getAttribute("href")
 
     await page
-      .getByRole("button", {
+      .getByRole("link", {
         name: `Find tickets for ${E2E_FAN_TIPS_ABU_DHABI_NAME}`,
         exact: true
       })
@@ -194,14 +202,14 @@ test.describe("race hero CTAs", () => {
         )
     ).toBeVisible()
     await expect(
-      page.getByRole("button", {
+      page.getByRole("link", {
         name: `Find tickets for ${E2E_MEXICO_CITY_EPRIX_2027_NAME}`,
         exact: true
       })
     ).toBeVisible()
 
     await page
-      .getByRole("button", {
+      .getByRole("link", {
         name: `Find tickets for ${E2E_MEXICO_CITY_EPRIX_2027_NAME}`,
         exact: true
       })

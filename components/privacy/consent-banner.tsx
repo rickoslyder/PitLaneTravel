@@ -167,7 +167,7 @@ export function ConsentBannerView({
           className="border-brand bg-background text-foreground fixed inset-x-0 bottom-0 z-[60] border-t shadow-[0_-4px_16px_rgba(28,25,22,0.12)] sm:left-auto sm:w-[min(32rem,calc(100%-1rem))] sm:rounded-tl-lg sm:border-l"
         >
           <style>{desktopCardStyle}</style>
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-0.5 px-2 pb-[max(0.125rem,env(safe-area-inset-bottom))] pt-0.5 sm:max-w-none sm:px-3 sm:py-2">
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-0 px-2 pb-[max(0.125rem,env(safe-area-inset-bottom))] pt-0 sm:max-w-none sm:gap-0.5 sm:px-3 sm:py-2">
             <div
               data-analytics-consent-copy=""
               className="text-foreground min-w-0 text-[0.75rem] leading-4 sm:flex-1 sm:text-sm sm:leading-5"
@@ -186,7 +186,10 @@ export function ConsentBannerView({
                   className="inline"
                 >
                   {". We use optional analytics. "}
-                  <a href="/privacy" className={linkClassName}>
+                  <a
+                    href="/privacy"
+                    className={`${linkClassName} max-sm:min-h-0`}
+                  >
                     Privacy policy
                   </a>
                 </p>

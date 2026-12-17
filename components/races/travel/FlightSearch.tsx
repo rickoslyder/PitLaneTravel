@@ -396,39 +396,43 @@ export function FlightSearch({
             </div>
           </div>
 
-          <div className="rounded-lg border p-4">
-            <div className="mb-2 font-medium">Race Weekend Schedule</div>
-            <div className="text-muted-foreground space-y-2 text-sm">
-              {raceWeekendDates.map((date, index) => (
-                <div key={index} className="flex items-center gap-2">
-                  <div className="bg-primary/10 size-2 rounded-full" />
-                  <span>
-                    {formatRaceCalendarDate(date.date, {
-                      weekday: "short",
-                      month: "short",
-                      day: "numeric"
-                    })}
-                  </span>
-                  <span>-</span>
-                  <span className="min-w-0">{date.description}</span>
-                </div>
-              ))}
-              {scheduleSource ? (
-                <p>
-                  Source:{" "}
-                  <a
-                    href={scheduleSource.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-4"
-                  >
-                    {scheduleSource.name}
-                  </a>
-                  , checked {scheduleSource.checkedOn}.
-                </p>
-              ) : null}
+          {/* Only a published programme is listed here. The weekend section
+              above says plainly when times are not published yet. */}
+          {scheduleSource ? (
+            <div className="rounded-lg border p-4">
+              <div className="mb-2 font-medium">Race Weekend Schedule</div>
+              <div className="text-muted-foreground space-y-2 text-sm">
+                {raceWeekendDates.map((date, index) => (
+                  <div key={index} className="flex items-center gap-2">
+                    <div className="bg-primary/10 size-2 rounded-full" />
+                    <span>
+                      {formatRaceCalendarDate(date.date, {
+                        weekday: "short",
+                        month: "short",
+                        day: "numeric"
+                      })}
+                    </span>
+                    <span>-</span>
+                    <span className="min-w-0">{date.description}</span>
+                  </div>
+                ))}
+                {scheduleSource ? (
+                  <p>
+                    Source:{" "}
+                    <a
+                      href={scheduleSource.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-4"
+                    >
+                      {scheduleSource.name}
+                    </a>
+                    , checked {scheduleSource.checkedOn}.
+                  </p>
+                ) : null}
+              </div>
             </div>
-          </div>
+          ) : null}
         </CardContent>
       </Card>
 

@@ -9,6 +9,7 @@ import {
 } from "react"
 import { Ticket } from "lucide-react"
 import { RACE_TAB_EVENT } from "@/lib/race-tab-event"
+import { isScrolledFromTop } from "@/lib/scroll-signals"
 import {
   canonicalGuideId,
   resolveGuideTarget,
@@ -62,6 +63,7 @@ export function RaceSectionNav({
   const [active, setActive] = useState(items[0]?.id)
   const [fades, setFades] = useState({ start: false, end: false })
   const [ctaVisible, setCtaVisible] = useState(false)
+  const [scrolled, setScrolled] = useState(false)
   const row = useRef<HTMLUListElement>(null)
   const dragging = useRef(false)
   const locked = useRef(false)
@@ -347,6 +349,14 @@ export function RaceSectionNav({
     }
   }, [ids])
 
+  // A soft shadow once the page leaves the top, as the old tab bar had.
+  useEffect(() => {
+    const update = () => setScrolled(isScrolledFromTop(window.scrollY))
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    return () => window.removeEventListener("scroll", update)
+  }, [])
+
   // The sticky red button shows only while no buy button is on screen.
   useEffect(() => {
     if (!cta || typeof IntersectionObserver === "undefined") return
@@ -390,7 +400,7 @@ export function RaceSectionNav({
     <nav
       aria-label="On this page"
       data-race-jump-nav=""
-      className="rg-jump"
+      className={scrolled ? "rg-jump shadow-md" : "rg-jump"}
       {...navAttributes}
     >
       <div className="rg-jump-inner">

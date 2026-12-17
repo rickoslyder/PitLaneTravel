@@ -741,9 +741,7 @@ test.describe("scroll handlers", () => {
     expect(response?.ok()).toBeTruthy()
 
     const bar = page.locator("[data-scroll-progress-bar]")
-    const nav = page.getByRole("navigation", {
-      name: "Race details navigation"
-    })
+    const nav = page.getByRole("navigation", { name: "On this page" })
     const toTop = page.getByRole("button", { name: "Scroll to top of page" })
     const announcer = page.locator("[data-scroll-announcer]")
 

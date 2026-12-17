@@ -41,6 +41,7 @@ import { cn } from "@/lib/utils"
 import { toast } from "sonner"
 import { seriesDisplayName } from "@/lib/series"
 import { raceHasFinished } from "@/lib/finished-race"
+import { roundWasReplaced } from "@/lib/replaced-rounds"
 import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
 import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { useEffect, useState, useMemo, type ReactNode } from "react"
@@ -257,6 +258,20 @@ export function RaceHero({
       ]
         .filter(Boolean)
         .join(" · ")
+  const statusWord = (() => {
+    switch (race.status) {
+      case "in_progress":
+        return "Live"
+      case "upcoming":
+        return "Upcoming"
+      case "completed":
+        return roundWasReplaced(race.slug) ? "Cancelled" : "Completed"
+      case "cancelled":
+        return "Cancelled"
+      default:
+        return null
+    }
+  })()
   const title = venue ? venue.title : race.name
   const standfirst = heroStandfirst(venue ? venue.lead : race.description)
 
@@ -285,6 +300,12 @@ export function RaceHero({
       ))
   const placeShort = venue ? venue.placeText : place.short
   const placeLong = venue ? venue.placeText : place.long
+  // The long place line usually just adds the country to the short one, so
+  // the shared words are written once and the visible text never hides.
+  const placeExtra =
+    placeShort && placeLong.startsWith(placeShort)
+      ? placeLong.slice(placeShort.length)
+      : null
 
   // The ticket line: what the race's tickets are, then the days to go.
   const live = race.status === "in_progress"
@@ -376,7 +397,15 @@ export function RaceHero({
         <div className="rg-hero-text" data-race-hero-content="">
           <div className="rg-wrap">
             <div>
-              {eyebrow ? <p className="rg-eyebrow">{eyebrow}</p> : null}
+              {eyebrow || statusWord ? (
+                <p className="rg-eyebrow">
+                  {statusWord ? (
+                    <span data-race-status="">{statusWord}</span>
+                  ) : null}
+                  {statusWord && eyebrow ? " · " : null}
+                  {eyebrow}
+                </p>
+              ) : null}
               <h1 className="rg-h1 text-h1 font-bold">{title}</h1>
               {standfirst ? (
                 <p className="rg-lead hidden sm:block">{standfirst.text}</p>
@@ -395,8 +424,19 @@ export function RaceHero({
                     <span className="rg-sep" aria-hidden="true">
                       {" · "}
                     </span>
-                    <span className="lg:hidden">{placeShort}</span>
-                    <span className="hidden lg:inline">{placeLong}</span>
+                    {placeExtra !== null ? (
+                      <>
+                        <span>{placeShort}</span>
+                        {placeExtra ? (
+                          <span className="hidden lg:inline">{placeExtra}</span>
+                        ) : null}
+                      </>
+                    ) : (
+                      <>
+                        <span className="lg:hidden">{placeShort}</span>
+                        <span className="hidden lg:inline">{placeLong}</span>
+                      </>
+                    )}
                   </>
                 ) : null}
               </p>
@@ -422,7 +462,7 @@ export function RaceHero({
           {standfirst?.fitsMobile ? (
             <p className="rg-lead">{standfirst.text}</p>
           ) : null}
-          <div className="rg-deck-ctas" data-race-hero-ctas="">
+          <div className="rg-deck-ctas" data-race-deck-ctas="">
             {buttons("deck")}
           </div>
           {notListedNote}
