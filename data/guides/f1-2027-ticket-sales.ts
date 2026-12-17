@@ -24,10 +24,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Australia (Apr 2–4, sprint)",
-    "onSaleDate": "Amex presale Fri, Oct 2, 2026, 12:00 AEST / 03:00 UK, until Sun, Oct 4, 12:00 AEDT / 02:00 UK. General sale Tue, Oct 6, 2026, 12:00 AEDT / 02:00 UK",
+    "onSaleDate": "Amex presale Fri, Oct 2, 2026, 12:00 AEST / 03:00 UK, until Sun, Oct 4, 12:00 AEDT / 02:00 UK. General sale Tue, Oct 6, 2026, 12:00 AEDT / 02:00 UK. Re-checked Dec 17, 2026: the organiser's page lists the four-day Park Pass (general admission) from $425 and shows \"allocation exhausted\" on its other products; the F1 store's ticket page is closed",
     "seller": "AGPC via Ticketmaster",
     "status": "**Confirmed**",
-    "source": "[grandprix.com.au FAQs](https://www.grandprix.com.au/en/tickets/faqs) · Nov 2"
+    "source": "[grandprix.com.au FAQs](https://www.grandprix.com.au/en/tickets/faqs) · Nov 2; [grandprix.com.au tickets](https://www.grandprix.com.au/en/tickets) and [F1 store ticket page](https://ticketing.formula1.com/tickets/en/australia/general-admission-f1-albert-park) · Dec 17"
   },
   {
     "race": "Japan (Apr 9–11, sprint)",

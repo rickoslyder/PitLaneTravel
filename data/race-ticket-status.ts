@@ -48,6 +48,7 @@ export interface RaceTicketStatusEntry {
 }
 
 const CHECKED_ON = "2026-11-28"
+const CHECKED_ON_F1_STORE = "2026-12-17"
 const CHECKED_ON_INDY_2027 = "2026-12-07"
 const CHECKED_ON_STORES = "2026-12-15"
 
@@ -318,28 +319,43 @@ const PORTUGAL_MOTOGP_2027_PRICES: RaceTicketPrices = {
   note: "Prices are in euros, before the store's booking and delivery fees. The store listed grandstands only on December 15, 2026, with no general admission ticket yet, and prints a dollar sign in front of these euro amounts."
 }
 
+const AUSTRALIAN_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "The four-day Park Pass (general admission) is listed from A$425 on the organiser's ticket page",
+  lines: [
+    {
+      label: "Park Pass (general admission), four days (Thursday to Sunday)",
+      price: "from A$425"
+    }
+  ],
+  note: "The organiser's page lists the price as $425 and links to Ticketmaster. Every other product on the page shows 'allocation exhausted'. The F1 store's ticket page for this race says tickets are no longer available."
+}
+
 export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   "bahrain-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/bahrain/",
     sellerName: "Official F1 ticket store"
   },
   "saudi-arabian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/saudi-arabia/",
     sellerName: "Official F1 ticket store"
   },
   "australian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
-    sellerUrl: "https://ticketing.formula1.com/australia/",
-    sellerName: "Official F1 ticket store"
+    checkedOn: CHECKED_ON_F1_STORE,
+    sellerUrl: "https://www.grandprix.com.au/en/tickets",
+    sellerName: "Official Australian Grand Prix ticket page",
+    label: "On sale from the organiser; the F1 store's listing is closed",
+    prices: AUSTRALIAN_GP_2027_PRICES,
+    replacesStoredListing: true
   },
   "japanese-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/japan/",
     sellerName: "Official F1 ticket store"
   },
@@ -351,7 +367,7 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "miami-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/miami/",
     sellerName: "Official F1 ticket store"
   },
@@ -366,7 +382,7 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "monaco-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/monaco/",
     sellerName: "Official F1 ticket store"
   },
@@ -382,43 +398,43 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "british-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/great-britain/",
     sellerName: "Official F1 ticket store"
   },
   "austrian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/austria/",
     sellerName: "Official F1 ticket store"
   },
   "belgian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/belgium/",
     sellerName: "Official F1 ticket store"
   },
   "hungarian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/hungary/",
     sellerName: "Official F1 ticket store"
   },
   "italian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/italy/",
     sellerName: "Official F1 ticket store"
   },
   "spanish-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/madrid-spain/",
     sellerName: "Official F1 ticket store"
   },
   "azerbaijan-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/azerbaijan/",
     sellerName: "Official F1 ticket store"
   },
@@ -430,7 +446,7 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "singapore-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/singapore/",
     sellerName: "Official F1 ticket store"
   },
@@ -443,7 +459,7 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "mexico-city-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/mexico/",
     sellerName: "Official F1 ticket store"
   },

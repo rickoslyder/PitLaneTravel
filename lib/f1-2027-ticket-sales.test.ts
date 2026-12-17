@@ -6,6 +6,7 @@ import { describe, expect, it } from "vitest"
 import { F1TicketSaleTable } from "@/components/guides/f1-ticket-sale-table"
 import { f1TicketSaleFaq } from "@/data/guides/f1-2027-ticket-on-sale-faq"
 import { f1TicketSales2027 } from "@/data/guides/f1-2027-ticket-sales"
+import { RACE_TICKET_STATUS } from "@/data/race-ticket-status"
 import { getGuide } from "./guides"
 
 function visibleFaq(body: string): Array<{ name: string; text: string }> {
@@ -62,7 +63,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(guide!.body).not.toContain("buying-f1-tickets-safely")
     expect(guide!.body).toContain("Our only affiliate link here is to Airalo")
     expect(guide!.body).toContain("https://airalo.pxf.io/PzEM6e")
-    expect(guide!.updatedAt).toBe("2026-12-16")
+    expect(guide!.updatedAt).toBe("2026-12-17")
 
     const buckets = {
       Confirmed: 0,
@@ -163,7 +164,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(saoPaulo?.seller).toContain("F1 store")
     expect(saoPaulo?.source).toContain("https://ticketing.formula1.com/brazil/")
     expect(guide!.body).toContain(
-      "**Last full check: Sunday, December 13, 2026. São Paulo was re-checked against both of its sellers on Tuesday, December 15, 2026, and Portugal on Wednesday, December 16, 2026.**"
+      "**Last full check: Sunday, December 13, 2026. São Paulo was re-checked against both of its sellers on Tuesday, December 15, 2026, Portugal on Wednesday, December 16, 2026, and Australia on Thursday, December 17, 2026.**"
     )
     expect(guide!.body).toContain(
       "> - **São Paulo (re-checked Dec 15, 2026):**"
@@ -210,6 +211,29 @@ describe("2027 F1 ticket on-sale guide", () => {
       "https://ticketing.formula1.com/tickets/en/portugal/general-admission-f1-portimao"
     )
 
+    const australia = f1TicketSales2027.find(row =>
+      row.race.startsWith("Australia")
+    )
+    expect(statusBucket(australia!.status)).toBe("Confirmed")
+    expect(australia?.onSaleDate).toContain("Re-checked Dec 17, 2026")
+    expect(australia?.onSaleDate).toContain(
+      "the F1 store's ticket page is closed"
+    )
+    expect(australia?.onSaleDate.length).toBeLessThanOrEqual(560)
+    expect(australia?.source).toContain(
+      "https://www.grandprix.com.au/en/tickets"
+    )
+    expect(australia?.source).toContain(
+      "https://ticketing.formula1.com/tickets/en/australia/general-admission-f1-albert-park"
+    )
+    expect(guide!.body).toContain(
+      "> - **Australia (re-checked Dec 17, 2026):**"
+    )
+    expect(guide!.body).toContain("- **Dec 17, 2026, Australia:**")
+    expect(guide!.body).toContain(
+      "- **Australia:** the F1 store's front page and its ticket page disagree (checked Dec 17, 2026)."
+    )
+
     const published = [
       guide!.body,
       ...f1TicketSales2027.flatMap(row => Object.values(row))
@@ -235,6 +259,23 @@ describe("2027 F1 ticket on-sale guide", () => {
       "utf8"
     )
     expect(source).not.toContain("<!--")
+  })
+
+  it("sends Australia to the organiser's ticket page after the F1 store's listing closed", () => {
+    const australia = RACE_TICKET_STATUS["australian-grand-prix-2027-f1-2027"]
+    expect(australia.status).toBe("on_sale")
+    expect(australia.checkedOn).toBe("2026-12-17")
+    expect(australia.sellerUrl).toBe("https://www.grandprix.com.au/en/tickets")
+    expect(australia.replacesStoredListing).toBe(true)
+    expect(australia.prices?.headline).toContain("from A$425")
+
+    const f1StoreRows = Object.entries(RACE_TICKET_STATUS).filter(([slug]) =>
+      slug.endsWith("-f1-2027")
+    )
+    expect(f1StoreRows.length).toBe(24)
+    for (const [slug, entry] of f1StoreRows) {
+      expect(entry.checkedOn, slug).not.toBe("2026-11-28")
+    }
   })
 })
 

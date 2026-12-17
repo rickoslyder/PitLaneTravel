@@ -79,7 +79,7 @@ describe("raceKeyFacts ticket status", () => {
     expect(facts.finished).toBe(false)
     expect(facts.ticket).toEqual({
       label: "On sale",
-      checkedOnLabel: "checked November 28, 2026",
+      checkedOnLabel: "checked December 17, 2026",
       sellerUrl: "https://ticketing.formula1.com/bahrain/",
       sellerName: "Official F1 ticket store"
     })
