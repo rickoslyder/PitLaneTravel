@@ -256,7 +256,8 @@ export function nascarHeroModel(weekend: NascarWeekend): RaceVenueHero {
     placeText: venuePlace(weekend),
     circuitType: weekend.venue.circuitType,
     photo: nascarVenuePhoto(weekend.venue.slug),
-    mobilePhoto: null
+    mobilePhoto: null,
+    openCredit: true
   }
 }
 

@@ -75,6 +75,10 @@ describe("NASCAR model", () => {
     expect(hero.photo?.licence).toBe("CC BY-SA 2.0")
     expect(hero.eyebrow).toBe("NASCAR Cup Series · Round 14 of 36")
     expect(hero.dateText).toBe("June 4–6, 2027")
+    // Only NASCAR heroes open the credit line; IndyCar heroes keep the pill.
+    for (const weekend of nascarWeekends()) {
+      expect(nascarHeroModel(weekend).openCredit).toBe(true)
+    }
   })
 
   it("links the timeline and the marquee trips only to pages that exist", () => {

@@ -191,6 +191,7 @@ export function RaceHero({
       <RaceVenueHeroCredits
         photo={venuePhoto}
         mobilePhoto={venue.mobilePhoto}
+        expanded={venue.openCredit}
       />
     ) : outline ? (
       <RaceHeroMapCredit credit={outline} />
