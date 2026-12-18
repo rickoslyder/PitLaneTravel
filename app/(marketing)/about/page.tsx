@@ -6,6 +6,10 @@ This server page returns a simple "About Page" component as a (marketing) route.
 
 "use server"
 
+import {
+  AboutHowItWorks,
+  AboutSeriesStrip
+} from "@/components/about/about-sections"
 import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -33,6 +37,8 @@ export default async function AboutPage() {
           <Button>Find your race</Button>
         </Link>
       </PageIntro>
+
+      <AboutSeriesStrip />
 
       {/* Mission Section */}
       <div className="mb-16">
@@ -134,6 +140,8 @@ export default async function AboutPage() {
           </div>
         </div>
       </div>
+
+      <AboutHowItWorks />
 
       {/* CTA Section */}
       <div className="bg-muted rounded-lg p-8 text-center">

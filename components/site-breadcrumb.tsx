@@ -18,10 +18,13 @@ import { Fragment } from "react"
  */
 export function SiteBreadcrumb({
   items,
-  trailing
+  trailing,
+  linkClassName
 }: {
   items: readonly Crumb[]
   trailing?: React.ReactNode
+  /** Extra classes for each linked crumb, such as a minimum tap height. */
+  linkClassName?: string
 }) {
   return (
     <div
@@ -46,7 +49,9 @@ export function SiteBreadcrumb({
                     <BreadcrumbPage>{item.name}</BreadcrumbPage>
                   ) : (
                     <BreadcrumbLink asChild>
-                      <Link href={item.path}>{item.name}</Link>
+                      <Link href={item.path} className={linkClassName}>
+                        {item.name}
+                      </Link>
                     </BreadcrumbLink>
                   )}
                 </BreadcrumbItem>

@@ -1,23 +1,18 @@
-"use server"
-
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger
-} from "@/components/ui/accordion"
-import { Card } from "@/components/ui/card"
+import { FaqSections } from "@/components/faq/faq-sections"
 import { PageContainer, PageIntro } from "@/components/design/page-intro"
+import { Button } from "@/components/ui/button"
 import { brand } from "@/config/brand"
 import { siteCopy } from "@/config/site-copy"
 import { getPackagesAvailability } from "@/lib/packages-availability"
-import { pageSeo } from "@/lib/site-metadata"
+import { buildFaqJsonLd, buildSiteFaq } from "@/lib/site-faq"
+import { pageSeo, serializeJsonLd } from "@/lib/site-metadata"
 import type { Metadata } from "next"
+import Link from "next/link"
 
 export async function generateMetadata(): Promise<Metadata> {
   const { siteWide } = await getPackagesAvailability()
   const copy = siteCopy(siteWide)
-  const title = `F1 Travel FAQ | ${brand.name}`
+  const title = `Race Travel FAQ | ${brand.name}`
   const description = copy.helpFaqsDescription
   const seo = pageSeo("/faq")
 
@@ -37,51 +32,46 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function FAQPage() {
   const { siteWide } = await getPackagesAvailability()
   const copy = siteCopy(siteWide)
-  const faqs = [
-    {
-      category: "Coverage",
-      questions: copy.faqCoverage
-    },
-    {
-      category: "Planning tools",
-      questions: copy.faqPlanning
-    },
-    {
-      category: copy.faqTravelCategory,
-      questions: copy.faqTravel
-    }
-  ]
+  const sections = buildSiteFaq(copy)
+  const questionCount = sections.reduce(
+    (total, section) => total + section.items.length,
+    0
+  )
 
   return (
     <PageContainer className="py-section">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(buildFaqJsonLd(sections))
+        }}
+      />
       <PageIntro
-        className="mb-6 py-0"
+        className="mb-8 py-0"
         title="Frequently Asked Questions"
         lede={copy.faqSubtitle}
-      />
+      >
+        <p className="text-muted-foreground text-small">
+          {questionCount} answers in {sections.length} topics. Each answer is
+          written out in full on the page, so you can search it.
+        </p>
+      </PageIntro>
 
-      <div className="max-w-reading space-y-8">
-        {faqs.map((category, index) => (
-          <Card key={index} className="p-6">
-            <h2 className="mb-4 text-2xl font-semibold">{category.category}</h2>
-            <Accordion type="single" collapsible className="w-full">
-              {category.questions.map((faq, faqIndex) => (
-                <AccordionItem
-                  key={faqIndex}
-                  value={`item-${index}-${faqIndex}`}
-                >
-                  <AccordionTrigger className="text-left">
-                    {faq.question}
-                  </AccordionTrigger>
-                  <AccordionContent className="text-muted-foreground">
-                    {faq.answer}
-                  </AccordionContent>
-                </AccordionItem>
-              ))}
-            </Accordion>
-          </Card>
-        ))}
-      </div>
+      <FaqSections sections={sections} />
+
+      <aside className="bg-muted mt-14 flex flex-col items-start gap-3 rounded-xl p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h2 className="text-foreground text-lg font-semibold">
+            Still have a question?
+          </h2>
+          <p className="text-muted-foreground mt-1">
+            Use the contact form and tell us which race you are asking about.
+          </p>
+        </div>
+        <Link href="/contact">
+          <Button>Contact us</Button>
+        </Link>
+      </aside>
     </PageContainer>
   )
 }
