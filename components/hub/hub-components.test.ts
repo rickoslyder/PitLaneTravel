@@ -67,13 +67,54 @@ describe("packages page blocks", () => {
     expect(html).toContain("F1 Experiences")
   })
 
-  it("puts the venue photograph, credited, beside a race", () => {
-    const race = OFFICIAL_PACKAGE_RACES.find(entry => entry.circuitSlug)!
-    const html = renderToStaticMarkup(
-      createElement(OfficialPackageRaceSection, { race })
+  it("puts the venue photograph, credited, beside every race", () => {
+    for (const race of OFFICIAL_PACKAGE_RACES) {
+      const html = renderToStaticMarkup(
+        createElement(OfficialPackageRaceSection, { race })
+      )
+      expect(count(html, "<img"), race.name).toBe(1)
+      expect(html, race.name).toContain("Photo: ")
+    }
+  })
+
+  it("links to grandstands only where the circuit has a guide", () => {
+    const byName = (name: string) =>
+      OFFICIAL_PACKAGE_RACES.find(race => race.name === name)!
+    for (const name of ["Portuguese Grand Prix", "Turkish Grand Prix"]) {
+      const html = renderToStaticMarkup(
+        createElement(OfficialPackageRaceSection, { race: byName(name) })
+      )
+      expect(html, name).toContain("<img")
+      expect(html, name).not.toMatch(/href="[^"]*\/grandstands"/)
+    }
+    let linked = 0
+    for (const race of OFFICIAL_PACKAGE_RACES) {
+      const html = renderToStaticMarkup(
+        createElement(OfficialPackageRaceSection, { race })
+      )
+      if (/href="[^"]*\/grandstands"/.test(html)) linked += 1
+    }
+    expect(linked).toBe(OFFICIAL_PACKAGE_RACES.length - 2)
+  })
+})
+
+describe("plan page", () => {
+  const source = readFileSync(
+    path.join(process.cwd(), "app/plan/page.tsx"),
+    "utf8"
+  )
+
+  it("shows the sold-out breakdown card and five-column stats grid", () => {
+    expect(source).toContain("lg:grid-cols-5")
+    expect(source).toContain("tickets.soldOut")
+    expect(source).toContain("Sold out")
+    expect(count(source, 'className="bg-card rounded-xl border p-4"')).toBe(5)
+  })
+
+  it("gives the five-step links a 44px tap target", () => {
+    expect(source).toContain(
+      'className="text-primary inline-flex min-h-11 items-center text-sm font-medium hover:underline"'
     )
-    expect(count(html, "<img")).toBe(1)
-    expect(html).toContain("Photo: ")
   })
 })
 

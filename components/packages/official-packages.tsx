@@ -8,6 +8,7 @@ import {
 } from "@/data/official-packages"
 import { HubPhotoCredit, HubPhotoImage } from "@/components/hub/hub-photo"
 import { MorePackageOptions } from "@/components/packages/more-package-options"
+import { hasGrandstandGuide } from "@/lib/grandstand-guide-slugs"
 import { hubPhoto } from "@/lib/hub-photos"
 import { slugify } from "@/lib/series"
 
@@ -315,7 +316,7 @@ export function OfficialPackageRaceSection({
           <p className="text-muted-foreground">
             Round {race.round} · {race.dates} · {race.circuit}, {race.city}
           </p>
-          {race.circuitSlug ? (
+          {race.circuitSlug && hasGrandstandGuide(race.circuitSlug) ? (
             <p>
               <Link
                 href={`/circuits/${race.circuitSlug}/grandstands`}
