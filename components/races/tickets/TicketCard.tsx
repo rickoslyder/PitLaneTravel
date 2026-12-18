@@ -27,7 +27,8 @@ import { SelectTicket } from "@/db/schema"
 import { SUPPORTED_CURRENCIES } from "@/config/currencies"
 import { convertPriceAction } from "@/actions/db/currency-actions"
 import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
-import { StatusChip } from "@/components/races/ticket-status-chip"
+import { OfferStatusChip } from "./race-tickets-panels"
+import { offerStatusFromRow } from "@/lib/race-tickets-view-model"
 import type { RaceKeyFactsTicket } from "@/lib/race-key-facts"
 import {
   affiliatePartnerFromUrl,
@@ -36,10 +37,14 @@ import {
 import { ticketGoHref } from "@/lib/ticket-go"
 import {
   TICKET_BUY_LABEL,
+  checkedTicketCardHeading,
   notOnSaleOfficialLinkLabel,
   raceDateIsBeforeToday,
-  resellerHost,
   ticketAvailabilityLabel,
+  ticketCardChipLabel,
+  ticketCheckedListingApplies,
+  ticketLinkCaption,
+  ticketSellerHost,
   ticketShowsBuyButton,
   ticketShowsOfficialSellerLink,
   ticketShowsWaitlist
@@ -54,7 +59,45 @@ interface TicketCardProps {
   raceDate?: string | Date | null
   /** A newer on-sale check, shown in place of a stored "not on sale" row. */
   checked?: RaceKeyFactsTicket | null
+  /** The best available offer on the page: the only red button. */
+  featured?: boolean
+  /** The line beside the buy button: the domain and the kind of seller. */
+  disclosure?: string | null
 }
+
+/**
+ * A checked listing is on sale, sold out, or on sale in part. A short wording
+ * such as "Grandstands sold out" means only part is on sale, so it takes the
+ * amber partial style, not the green check.
+ */
+function StatusChip({
+  status,
+  label,
+  className
+}: {
+  status: string
+  label?: string
+  className?: string
+}) {
+  return (
+    <OfferStatusChip
+      status={
+        status === "sold_out"
+          ? "sold_out"
+          : label && label !== "On sale"
+            ? "limited"
+            : "on_sale"
+      }
+      label={label}
+      className={className}
+    />
+  )
+}
+
+/** Red is for the one live buy button. Every other seller button is ink. */
+const BUY_FEATURED =
+  "bg-cta text-cta-foreground hover:bg-cta-hover active:bg-cta-pressed"
+const BUY_QUIET = "bg-foreground text-background hover:bg-foreground/90"
 
 function getFeatureIcon(category: string) {
   switch (category?.toLowerCase()) {
@@ -80,20 +123,31 @@ function TicketSellerLink({
   label,
   affiliatePartner,
   linkCaption,
-  variant = "default"
+  variant = "default",
+  featured = false
 }: {
   ticketId: number
   label: string
   affiliatePartner: string | null
   linkCaption: string
   variant?: "default" | "secondary"
+  featured?: boolean
 }) {
   return (
     <div className="flex items-start gap-2">
       <div className="min-w-0 flex-1 space-y-2">
-        <Button asChild className="w-full" size="lg" variant={variant}>
+        <Button
+          asChild
+          className={cn(
+            "w-full",
+            variant === "default" && (featured ? BUY_FEATURED : BUY_QUIET)
+          )}
+          size="lg"
+          variant={variant}
+        >
           <a
             href={ticketGoHref(ticketId)}
+            data-race-buy={featured ? "tickets" : undefined}
             target="_blank"
             rel={ticketOutboundRel(affiliatePartner)}
             aria-describedby={
@@ -103,7 +157,7 @@ function TicketSellerLink({
             {label}
           </a>
         </Button>
-        <p className="text-muted-foreground text-center text-xs">
+        <p className="text-muted-foreground text-xs" data-seller-disclosure="">
           {linkCaption}
         </p>
       </div>
@@ -118,7 +172,9 @@ export function TicketCard({
   ticket,
   index,
   raceDate,
-  checked = null
+  checked = null,
+  featured = false,
+  disclosure = null
 }: TicketCardProps) {
   const [selectedCurrency, setSelectedCurrency] = useState(
     ticket.currentPrice?.currency || SUPPORTED_CURRENCIES[0].code
@@ -135,8 +191,23 @@ export function TicketCard({
   const raceHasPassed = raceDate
     ? raceDateIsBeforeToday(raceDate, new Date())
     : false
-  const onSale =
-    !raceHasPassed && ticket.availability === "not_on_sale" ? checked : null
+  const checkedListing =
+    !raceHasPassed &&
+    checked &&
+    ticketCheckedListingApplies({
+      availability: ticket.availability,
+      resellerUrl: ticket.resellerUrl,
+      checkedSellerUrl: checked.sellerUrl,
+      checkedStatus: checked.status,
+      replacesStoredListing: checked.replacesStoredListing,
+      raceDate
+    })
+      ? checked
+      : null
+  const checkedStatus = checkedListing
+    ? (checkedListing.status ?? "on_sale")
+    : null
+  const checkedSoldOut = checkedStatus === "sold_out"
 
   const handleCurrencyChange = useCallback(
     async (currency: string) => {
@@ -176,16 +247,42 @@ export function TicketCard({
     })
   }
 
-  const sellerHost = resellerHost(ticket.resellerUrl)
   const affiliatePartner = affiliatePartnerFromUrl(ticket.resellerUrl)
   const buyLabel = affiliatePartner
     ? `Buy from ${affiliatePartner}`
     : TICKET_BUY_LABEL
-  const linkCaption = sellerHost
-    ? `Opens ${sellerHost}`
-    : affiliatePartner
-      ? `Opens ${affiliatePartner}`
-      : "Opens the official seller's site"
+  const linkCaption =
+    disclosure ?? ticketLinkCaption(ticket.resellerUrl, affiliatePartner)
+  const checkedListingAffiliate = checkedListing
+    ? affiliatePartnerFromUrl(checkedListing.sellerUrl)
+    : null
+  const checkedListingLabel = checkedListingAffiliate
+    ? `Buy from ${checkedListingAffiliate}`
+    : TICKET_BUY_LABEL
+  const checkedListingCaption = checkedListing
+    ? ticketLinkCaption(checkedListing.sellerUrl, checkedListingAffiliate)
+    : null
+  const checkedSellerDiffers =
+    checkedListing !== null &&
+    ticketSellerHost(checkedListing.sellerUrl) !==
+      ticketSellerHost(ticket.resellerUrl)
+  const checkedHeading =
+    checkedListing && checkedSellerDiffers
+      ? checkedTicketCardHeading({
+          seatingDetails: ticket.seatingDetails,
+          title: ticket.title,
+          checkedSellerUrl: checkedListing.sellerUrl,
+          checkedSellerName: checkedListing.sellerName
+        })
+      : null
+  const cardTitle = checkedHeading
+    ? checkedHeading.title
+    : ticket.seatingDetails || ticket.title
+  const cardSubtitle = checkedHeading
+    ? checkedHeading.subtitle
+    : ticket.seatingDetails
+      ? ticket.title
+      : null
 
   return (
     <motion.div
@@ -194,7 +291,7 @@ export function TicketCard({
       transition={{ delay: index * 0.1 }}
     >
       <Card
-        data-ticket-availability={onSale ? "on_sale" : ticket.availability}
+        data-ticket-availability={checkedStatus ?? ticket.availability}
         className={cn(
           "relative overflow-hidden transition-shadow hover:shadow-lg",
           ticket.isChildTicket && "border-primary/50"
@@ -208,37 +305,29 @@ export function TicketCard({
 
         <CardHeader className="space-y-2">
           <div className="flex flex-col gap-2">
-            <div className="flex items-start justify-between gap-2">
-              <div className="flex-1">
+            <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1.5">
+              <div className="min-w-0 flex-1 basis-[8rem]">
                 <CardTitle className="flex items-center gap-2">
-                  {ticket.seatingDetails || ticket.title}
+                  {cardTitle}
                 </CardTitle>
-                {ticket.seatingDetails && (
+                {cardSubtitle && (
                   <p className="text-muted-foreground mt-1 text-sm">
-                    {ticket.title}
+                    {cardSubtitle}
                   </p>
                 )}
               </div>
-              {onSale ? (
+              {checkedListing && checkedStatus ? (
                 <StatusChip
-                  status="on_sale"
-                  label={onSale.label}
-                  className="shrink-0"
+                  status={checkedStatus}
+                  label={ticketCardChipLabel(checkedListing)}
+                  className="ml-auto shrink-0 whitespace-nowrap"
                 />
               ) : (
-                <Badge
-                  variant="secondary"
-                  className={cn(
-                    "shrink-0",
-                    ticket.availability === "available"
-                      ? "bg-green-500/10 text-green-500"
-                      : ticket.availability === "limited"
-                        ? "bg-yellow-500/10 text-yellow-500"
-                        : "bg-destructive/10 text-destructive dark:bg-destructive dark:text-destructive-foreground"
-                  )}
-                >
-                  {ticketAvailabilityLabel(ticket.availability)}
-                </Badge>
+                <OfferStatusChip
+                  status={offerStatusFromRow(ticket.availability)}
+                  label={ticketAvailabilityLabel(ticket.availability)}
+                  className="ml-auto shrink-0 whitespace-nowrap"
+                />
               )}
             </div>
             <div className="flex items-center gap-2">
@@ -248,8 +337,8 @@ export function TicketCard({
             </div>
           </div>
           <p className="text-muted-foreground text-sm">
-            {onSale
-              ? `${onSale.sellerName}. ${onSale.label} (${onSale.checkedOnLabel}).`
+            {checkedListing
+              ? `${checkedListing.sellerName}. ${checkedListing.label} (${checkedListing.checkedOnLabel}).`
               : ticket.description}
           </p>
         </CardHeader>
@@ -348,20 +437,47 @@ export function TicketCard({
             </div>
           </div>
 
-          {onSale ? (
-            <div className="mt-4 space-y-2">
-              <Button asChild className="w-full" size="lg">
-                <a
-                  href={onSale.sellerUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+          {checkedListing ? (
+            <div className="mt-4 flex items-start gap-2">
+              <div className="min-w-0 flex-1 space-y-2">
+                <Button
+                  asChild
+                  className={cn(
+                    "w-full",
+                    featured && !checkedSoldOut ? BUY_FEATURED : BUY_QUIET
+                  )}
+                  size="lg"
                 >
-                  {TICKET_BUY_LABEL}
-                </a>
-              </Button>
-              <p className="text-muted-foreground text-center text-xs">
-                Opens {resellerHost(onSale.sellerUrl)}
-              </p>
+                  <a
+                    href={checkedListing.sellerUrl}
+                    data-race-buy={
+                      featured && !checkedSoldOut ? "tickets" : undefined
+                    }
+                    target="_blank"
+                    rel={ticketOutboundRel(checkedListingAffiliate)}
+                    aria-describedby={
+                      checkedListingAffiliate
+                        ? `affiliate-ad-checked-${ticket.id}`
+                        : undefined
+                    }
+                  >
+                    {checkedSoldOut
+                      ? notOnSaleOfficialLinkLabel(checkedListing.sellerUrl)
+                      : checkedListingLabel}
+                  </a>
+                </Button>
+                <p
+                  className="text-muted-foreground text-xs"
+                  data-seller-disclosure=""
+                >
+                  {disclosure ??
+                    checkedListingCaption ??
+                    `Opens ${ticketSellerHost(checkedListing.sellerUrl) ?? "the official seller's site"}`}
+                </p>
+              </div>
+              {checkedListingAffiliate ? (
+                <AffiliateAdTag id={`affiliate-ad-checked-${ticket.id}`} />
+              ) : null}
             </div>
           ) : showBuyButton ? (
             <div className="mt-4">
@@ -370,6 +486,7 @@ export function TicketCard({
                 label={buyLabel}
                 affiliatePartner={affiliatePartner}
                 linkCaption={linkCaption}
+                featured={featured}
               />
             </div>
           ) : showWaitlist ? (

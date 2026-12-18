@@ -128,7 +128,7 @@ describe("WEC Launch Week and Baku 2027 guides", () => {
       "Azerbaijan Grand Prix 2027 tickets: best grandstands"
     )
     expect(baku!.description).toBe(
-      "Compare every grandstand's price and view, and plan your trip to the September 24–26 race, with promoter prices checked Nov 28, 2026."
+      "Compare every grandstand's price and view, and plan your trip to the September 24–26 race, with promoter prices checked December 16, 2026."
     )
     expect(baku!.headline).toBe(
       "Azerbaijan Grand Prix 2027 tickets: best grandstands and planning your trip"
@@ -136,26 +136,28 @@ describe("WEC Launch Week and Baku 2027 guides", () => {
 
     for (const guide of [wec!, baku!]) {
       expect(guide.publishedAt).toBe("2026-11-08")
-      expect(guide.updatedAt).toBe("2026-11-28")
       expect(guide.author).toBe("PitLane Travel")
-      expect(guide.body).toContain(
-        "**Last checked: Saturday, November 28, 2026.**"
-      )
       for (const marker of PRIVATE_MARKERS) {
         expect(guide.body).not.toContain(marker)
       }
       expect(guide.body).not.toContain("```")
     }
+    expect(wec!.updatedAt).toBe("2026-11-28")
+    expect(wec!.body).toContain(
+      "**Last checked: Saturday, November 28, 2026.**"
+    )
+    expect(baku!.updatedAt).toBe("2026-12-16")
+    expect(baku!.body).toContain(
+      "**Last checked: Saturday, November 28, 2026. Grandstand prices re-checked Wednesday, December 16, 2026.**"
+    )
 
     expect(wec!.body.match(/Not shown \(Nov 8\)/g)).toHaveLength(11)
     expect(wec!.body).toContain("**¥9,000 (25% off), Nov 10–16**")
     expect(wec!.body).toContain("June early-bird from-price")
     expect(baku!.body).not.toMatch(/early[- ]bird/i)
-    expect(baku!.body).toContain(
-      "from $420 (Filarmoniya) to $1,150 (Absheron C)"
-    )
-    expect(baku!.body).toContain("Azneft (Turn 16, $690)")
-    expect(baku!.body).toContain("Khazar ($440)")
+    expect(baku!.body).toContain("up to $1,220 (Absheron C)")
+    expect(baku!.body).toContain("Azneft (Turn 16, $730)")
+    expect(baku!.body).toContain("Khazar ($460)")
     expect(baku!.body).not.toContain("20%")
     expect(baku!.body).not.toContain("sjv.io")
     expect(baku!.body).not.toContain("Omio")
@@ -182,7 +184,11 @@ describe("WEC Launch Week and Baku 2027 guides", () => {
       const article = buildArticleJsonLd(guide!)
       const breadcrumb = buildGuideBreadcrumbJsonLd(guide!)
       expect(article.datePublished).toBe("2026-11-08")
-      expect(article.dateModified).toBe("2026-11-28")
+      if (slug === BAKU_SLUG) {
+        expect(article.dateModified).toBe("2026-12-16")
+      } else {
+        expect(article.dateModified).toBe("2026-11-28")
+      }
       expect(article.headline).toBe(guide!.headline)
       expect(article.mainEntityOfPage["@id"]).toBe(
         `https://www.pitlanetravel.com/guides/${slug}`

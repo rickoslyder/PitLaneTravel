@@ -142,7 +142,7 @@ const RACE_PAGE: IndyCarRacePage = {
       { label: "Race start", text: "Not listed yet" },
       {
         label: "Distance",
-        text: "Not listed yet for 2027. In 2026: 85 laps, about 333.6 km (207 miles).",
+        text: "Not listed yet for 2027. In 2026: 85 laps, about 207 miles (333.6 km).",
         wide: true
       },
       {
@@ -542,7 +542,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "The 2026 race was on Saturday, May 9, 2026, over 85 laps, about 333.6 km (207 miles)."
+          "The 2026 race was on Saturday, May 9, 2026, over 85 laps, about 207 miles (333.6 km)."
         ]
       },
       {
@@ -714,7 +714,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         label: "Race in 2027",
         text: "Indianapolis road-course race, May 14–15"
       },
-      { label: "Length", text: "3.925 km (2.4 miles), 14 turns" },
+      { label: "Length", text: "2.4 miles (3.925 km), 14 turns" },
       {
         label: "Race-day gates",
         text: "1, 2, 3, 4, 6, 7, 9, 10A, 11A and 12"
@@ -723,7 +723,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       {
         label: "Airport, downtown and Speedway town distances",
         text: [
-          "Indianapolis International Airport (IND): about 21.6 km (13 miles). Downtown Indianapolis: about 8.6 km (5 miles). Town of Speedway: about 2.4 km (1.5 miles). See the ",
+          "Indianapolis International Airport (IND): about 13 miles (21.6 km). Downtown Indianapolis: about 5 miles (8.6 km). Town of Speedway: about 1.5 miles (2.4 km). See the ",
           link("Indianapolis Motor Speedway guide", IMS_CIRCUIT_GUIDE_PATH)
         ],
         wide: true
@@ -737,14 +737,14 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       {
         list: {
           items: [
-            { lead: "Length:", text: "3.925 km (2.4 miles), 14 turns." },
+            { lead: "Length:", text: "2.4 miles (3.925 km), 14 turns." },
             {
               lead: "Layout:",
               text: "it uses part of the oval, Turns 1 and 2, and the front straight."
             },
             {
               lead: "Race distance:",
-              text: "not listed yet for 2027. In 2026: 85 laps, about 333.6 km (207 miles)."
+              text: "not listed yet for 2027. In 2026: 85 laps, about 207 miles (333.6 km)."
             },
             { lead: "Capacity:", text: "Not listed yet." },
             {
@@ -803,11 +803,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Indianapolis International Airport (IND):",
-              text: "about 21.6 km (13 miles), about 27 minutes by car. No official shuttle is published for the road-course race."
+              text: "about 13 miles (21.6 km), about 27 minutes by car. No official shuttle is published for the road-course race."
             },
             {
               lead: "Chicago O'Hare International Airport (ORD):",
-              text: "about 322.6 km (200 miles), about 4 hours 20 minutes by car. A long-distance gateway only. Not for race morning."
+              text: "about 200 miles (322.6 km), about 4 hours 20 minutes by car. A long-distance gateway only. Not for race morning."
             }
           ]
         }
@@ -862,15 +862,15 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Town of Speedway:",
-              text: "about 2.4 km (1.5 miles), about 5 minutes by car. Within walking distance."
+              text: "about 1.5 miles (2.4 km), about 5 minutes by car. Within walking distance."
             },
             {
               lead: "Downtown Indianapolis:",
-              text: "about 8.6 km (5 miles), about 15 minutes by car."
+              text: "about 5 miles (8.6 km), about 15 minutes by car."
             },
             {
               lead: "Near the airport:",
-              text: "about 21.6 km (13 miles), about 27 minutes by car."
+              text: "about 13 miles (21.6 km), about 27 minutes by car."
             }
           ]
         }
@@ -912,7 +912,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How long is the track?",
-      answer: "3.925 km (2.4 miles), with 14 turns."
+      answer: "2.4 miles (3.925 km), with 14 turns."
     },
     {
       question: "Is there a shuttle from the airport or downtown?",

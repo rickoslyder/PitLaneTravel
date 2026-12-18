@@ -35,6 +35,8 @@ export type CircuitPhoto = {
   creditHtml: string
   licence: string
   licenceUrl: string
+  /** The day the licence was read on the file page, as yyyy-mm-dd. */
+  licenceCheckedOn?: string
   /** Describes this photograph. Without it, the page writes a generic one. */
   alt?: string
   /** A short caption shown above the credit, for photographs that need one. */
@@ -2096,6 +2098,112 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     alt: "The wave-roofed main grandstand at TT Circuit Assen with its blue, white and orange seats, and a few motorcycles on the track in front.",
     caption:
       "The main grandstand at TT Circuit Assen, seen during a 2006 training session."
+  },
+  {
+    circuitSlug: "adelaide-street-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Yu Chu Chin",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:The_Pit_Straight_at_the_2026_Adelaide_Grand_Final_-_12.jpg",
+    credit: "Photo: Yu Chu Chin, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Pit_Straight_at_the_2026_Adelaide_Grand_Final_-_12.jpg" target="_blank" rel="noopener noreferrer">Yu Chu Chin</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:The_Pit_Straight_at_the_2026_Adelaide_Grand_Final_-_12.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    licenceCheckedOn: "2026-12-15",
+    alt: "The pit building at the Adelaide Street Circuit, with spectators on the grandstand in front of its glass suites and ADELAIDE signs along the upper tier, under a blue sky with scattered cloud.",
+    caption:
+      "The pit building on the pit straight at the Adelaide Street Circuit, during the 2026 Adelaide Grand Final."
+  },
+  {
+    circuitSlug: "autodromo-internacional-ayrton-senna",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Boaventuravinicius",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Internacional_Ayrton_Senna_(Goi%C3%A2nia)-MOTO_GP_2026.jpg",
+    credit:
+      "Photo: Boaventuravinicius, CC BY 4.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Internacional_Ayrton_Senna_(Goi%C3%A2nia)-MOTO_GP_2026.jpg" target="_blank" rel="noopener noreferrer">Boaventuravinicius</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Internacional_Ayrton_Senna_(Goi%C3%A2nia)-MOTO_GP_2026.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0",
+    licenceCheckedOn: "2026-12-15",
+    alt: "A MotoGP podium celebration on the track at the Autódromo Internacional Ayrton Senna in Goiânia, with teams lined up beside the podium, a service road of trucks behind and grandstands across the infield.",
+    caption: "A MotoGP podium celebration at Goiânia, March 2026."
+  },
+  {
+    circuitSlug: "circuito-del-jarama",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Benjamín Núñez González",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Jornada_de_puertas_abiertas,_Circuito_del_Jarama,_Madrid,_Espa%C3%B1a,_2016_02.jpg",
+    credit:
+      "Photo: Benjamín Núñez González, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Jornada_de_puertas_abiertas,_Circuito_del_Jarama,_Madrid,_Espa%C3%B1a,_2016_02.jpg" target="_blank" rel="noopener noreferrer">Benjamín Núñez González</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Jornada_de_puertas_abiertas,_Circuito_del_Jarama,_Madrid,_Espa%C3%B1a,_2016_02.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    licenceCheckedOn: "2026-12-15",
+    alt: "The main straight at Circuito del Jarama, looking down the track under a blue Hyundai gantry, with the pit building and its glazed control tower on the right and cars on the track ahead.",
+    caption:
+      "The main straight at Circuito del Jarama during the circuit's open day, October 2016."
+  },
+  {
+    circuitSlug: "excel-london-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Matt Buck",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:IMGP7221_(51541219852).jpg",
+    credit: "Photo: Matt Buck, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:IMGP7221_(51541219852).jpg" target="_blank" rel="noopener noreferrer">Matt Buck</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:IMGP7221_(51541219852).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    licenceCheckedOn: "2026-12-15",
+    alt: "A Formula E car on the outdoor section of the ExCeL London Circuit, below the grandstand that runs along the outside of the ExCeL building, with the DLR tracks alongside.",
+    caption:
+      "The London E-Prix circuit outside the ExCeL building, July 2021."
+  },
+  {
+    circuitSlug: "sao-paulo-street-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Deni Williams",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:S%C3%A3o_Paulo_Indy_300_(2010).jpg",
+    credit: "Photo: Deni Williams, CC BY 2.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:S%C3%A3o_Paulo_Indy_300_(2010).jpg" target="_blank" rel="noopener noreferrer">Deni Williams</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:S%C3%A3o_Paulo_Indy_300_(2010).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    licenceCheckedOn: "2026-12-15",
+    alt: "Indy cars racing along the Anhembi Sambadrome in São Paulo, its grandstands packed with spectators, seen from the grandstand opposite.",
+    caption:
+      "The São Paulo Indy 300 on the Anhembi Sambadrome, March 2010."
   }
 ]
 

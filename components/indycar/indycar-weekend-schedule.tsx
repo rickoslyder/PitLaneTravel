@@ -1,5 +1,6 @@
 import { Flag } from "lucide-react"
 import type { IndyCarScheduleDay } from "@/content/indycar-venues/types"
+import { splitAttendanceDays } from "@/lib/race-weekend-days"
 import { cn } from "@/lib/utils"
 import { indyCarDate } from "./indycar-format"
 
@@ -17,6 +18,28 @@ export function IndyCarScheduleDays({
   raceDays?: readonly string[] | null
 }) {
   if (days.length === 0) return null
+  const { attendance, split } = splitAttendanceDays(days, raceDays)
+  if (!split) return <DayCards days={days} raceDays={raceDays} />
+  return (
+    <div className="space-y-4" data-indycar-schedule-split="">
+      <DayCards days={attendance} raceDays={raceDays} />
+      <details className="rg-more" data-indycar-whole-month="">
+        <summary>The whole month: {days.length} dates</summary>
+        <div className="pt-3">
+          <DayCards days={days} raceDays={raceDays} />
+        </div>
+      </details>
+    </div>
+  )
+}
+
+function DayCards({
+  days,
+  raceDays
+}: {
+  days: readonly IndyCarScheduleDay[]
+  raceDays?: readonly string[] | null
+}) {
   return (
     <ul
       data-indycar-schedule=""

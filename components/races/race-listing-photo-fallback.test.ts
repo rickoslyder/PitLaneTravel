@@ -84,6 +84,39 @@ describe("listing photo fallback", () => {
     )
   })
 
+  it("omits coverage pills when the summary carries no positive fact", () => {
+    const emptyHtml = renderToStaticMarkup(
+      createElement(ListingCardView, {
+        model: {
+          ...model,
+          coverage: {
+            ...model.coverage!,
+            tier: null,
+            liveOfferState: "missing"
+          }
+        }
+      })
+    )
+    expect(emptyHtml).not.toContain("data-coverage-badge")
+    expect(emptyHtml).not.toContain("No verified coverage")
+    expect(emptyHtml).not.toContain("No current offers")
+
+    const guideHtml = renderToStaticMarkup(
+      createElement(ListingCardView, {
+        model: {
+          ...model,
+          coverage: {
+            ...model.coverage!,
+            tier: 2,
+            liveOfferState: "expired"
+          }
+        }
+      })
+    )
+    expect(guideHtml).toContain("Decision guide")
+    expect(guideHtml).not.toContain("No current offers")
+  })
+
   it("reveals that card from one error listener instead of a client image per card", () => {
     const root = process.cwd()
     const controls = readFileSync(

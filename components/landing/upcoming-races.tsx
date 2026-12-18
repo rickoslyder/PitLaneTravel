@@ -8,7 +8,10 @@ import Link from "next/link"
 import { useState, useSyncExternalStore } from "react"
 import { cn } from "@/lib/utils"
 import { formatRaceCalendarDate } from "@/lib/race-datetime"
-import { CoverageBadge } from "@/components/coverage/coverage-badge"
+import {
+  CoverageBadge,
+  coverageBadgeHasPositive
+} from "@/components/coverage/coverage-badge"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
 import { raceCardImage } from "@/lib/race-series-image"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
@@ -94,6 +97,7 @@ export function UpcomingRaces({
             <div className="mx-auto grid w-full grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
               {visibleRaces.map((race, index) => {
                 const image = raceCardImage(race)
+                const coverage = coverageByRaceId?.[race.id]
                 return (
                   <div
                     key={race.id}
@@ -123,14 +127,15 @@ export function UpcomingRaces({
                         <h3 className="mb-2 text-xl font-semibold">
                           {race.name}
                         </h3>
-                        {coverageByRaceId?.[race.id] && (
+                        {coverage && coverageBadgeHasPositive(coverage) ? (
                           <div className="mb-2">
                             <CoverageBadge
-                              summary={coverageByRaceId[race.id]}
+                              summary={coverage}
                               compact
+                              positiveOnly
                             />
                           </div>
-                        )}
+                        ) : null}
                         <p className="text-muted-foreground mb-2">
                           {race.circuit?.location}
                         </p>

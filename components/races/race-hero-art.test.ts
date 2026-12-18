@@ -245,10 +245,7 @@ describe("IndyCar places with no drawing of their own", () => {
     coordinates?: { latitude: number; longitude: number }
   ) => render(createElement(IndyCarRaceTemplate, { venue, coordinates }))
   const gettingThere = (html: string) =>
-    html.slice(
-      html.indexOf('id="indycar-race-getting-there"'),
-      html.indexOf('id="indycar-race-weekend"')
-    )
+    html.slice(html.indexOf('id="travel"'), html.indexOf('id="tips"'))
 
   it.each(built.map(venue => [venue.slug, venue] as const))(
     "never shows a placeholder for %s",

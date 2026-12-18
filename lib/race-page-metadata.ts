@@ -1,3 +1,4 @@
+import { raceShareTitle } from "@/lib/race-share-card"
 import { seriesDisplayName, type SeriesDisplayInput } from "@/lib/series"
 
 export const RACE_PAGE_NOT_FOUND_TITLE = "Race Details | PitLane Travel"
@@ -15,6 +16,8 @@ export interface RacePageCopyInput {
   series?: SeriesDisplayInput | null
   circuitName?: string | null
   circuitLocation?: string | null
+  /** Season year, used to date a short name that carries no year. */
+  season?: number | null
 }
 
 export interface RacePageCopy {
@@ -42,14 +45,19 @@ export function buildRacePageMetadata(input: RacePageCopyInput): RacePageCopy {
   const weekendLabel = seriesHeading
     ? `${seriesHeading} weekend`
     : "race weekend"
-  const description = `Plan your ${input.raceName} experience at ${circuitName}${locationInfo}. Get tickets, find flights & accommodation, and discover local attractions for an unforgettable ${weekendLabel}.`
+  const description = `Plan your ${input.raceName} experience at ${circuitName}${locationInfo}. Get tickets, plan your travel and see what is on around the circuit for an unforgettable ${weekendLabel}.`
+
+  // Share copy names only what every race page renders: tickets, the race
+  // weekend and travel.
+  const shortName = raceShareTitle(input.raceName, input.season)
+  const shareDescription = `Plan your trip to the ${shortName} at ${circuitName}${locationInfo}: tickets, the race weekend and travel.`
 
   return {
     title,
     description,
     openGraph: {
-      title,
-      description
+      title: shortName,
+      description: shareDescription
     },
     seriesHeading
   }

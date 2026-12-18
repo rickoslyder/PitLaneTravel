@@ -57,10 +57,21 @@ describe("race tab memory", () => {
     ).toBeUndefined()
   })
 
-  it("can be cleared when an explicit query tab wins", () => {
-    const win = installWindow("/races/abu-dhabi-grand-prix-2026-f1-2026")
+  it("writes the section hash, not a tab query, so the guide lands on it", () => {
+    const win = installWindow(
+      "/races/abu-dhabi-grand-prix-2026-f1-2026",
+      "?tab=info"
+    )
     publishRaceTab("tickets")
-    expect(win.location.search).toBe("?tab=tickets")
+    expect(win.location.search).toBe("")
+    expect(win.location.hash).toBe("#tickets")
+    publishRaceTab("itinerary")
+    expect(win.location.hash).toBe("#travel")
+  })
+
+  it("can be cleared when an explicit link wins", () => {
+    installWindow("/races/abu-dhabi-grand-prix-2026-f1-2026")
+    publishRaceTab("tickets")
     clearPendingRaceTab()
     expect(
       takePendingRaceTab("/races/abu-dhabi-grand-prix-2026-f1-2026")

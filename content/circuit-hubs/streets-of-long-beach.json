@@ -40,15 +40,15 @@
       },
       {
         "name": "Queensway Drive",
-        "summary": "The organiser lists hotels 1.6 km (1 mile) from the circuit on Queensway Drive."
+        "summary": "The organiser lists hotels 1 mile (1.6 km) from the circuit on Queensway Drive."
       },
       {
         "name": "Near Long Beach Airport",
-        "summary": "The organiser lists hotels 8.5 km (5.3 miles) and 10 km (6.2 miles) from the circuit by the airport, on Lakewood Blvd and Airport Plaza Drive."
+        "summary": "The organiser lists hotels 5.3 miles (8.5 km) and 6.2 miles (10 km) from the circuit by the airport, on Lakewood Blvd and Airport Plaza Drive."
       },
       {
         "name": "Carson",
-        "summary": "The organiser lists a hotel 14 km (8.7 miles) from the circuit in Carson."
+        "summary": "The organiser lists a hotel 8.7 miles (14 km) from the circuit in Carson."
       }
     ]
   },
@@ -179,17 +179,17 @@
         {
           "id": "queensway-drive",
           "title": "Queensway Drive",
-          "body": "The organiser lists hotels 1.6 km (1 mile) from the circuit on Queensway Drive."
+          "body": "The organiser lists hotels 1 mile (1.6 km) from the circuit on Queensway Drive."
         },
         {
           "id": "near-long-beach-airport",
           "title": "Near Long Beach Airport",
-          "body": "The organiser lists hotels 8.5 km (5.3 miles) and 10 km (6.2 miles) from the circuit by the airport, on Lakewood Blvd and Airport Plaza Drive."
+          "body": "The organiser lists hotels 5.3 miles (8.5 km) and 6.2 miles (10 km) from the circuit by the airport, on Lakewood Blvd and Airport Plaza Drive."
         },
         {
           "id": "carson",
           "title": "Carson",
-          "body": "The organiser lists a hotel 14 km (8.7 miles) from the circuit in Carson."
+          "body": "The organiser lists a hotel 8.7 miles (14 km) from the circuit in Carson."
         }
       ]
     }

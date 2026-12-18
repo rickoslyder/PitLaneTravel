@@ -1,13 +1,19 @@
 "use client"
 
 import { SelectCircuitLocation } from "@/db/schema"
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import mapboxgl from "mapbox-gl"
 import "mapbox-gl/dist/mapbox-gl.css"
 import {
   displayAirportTransferTime,
   displayDistanceKm
 } from "@/lib/airport-transfer"
+import {
+  MapErrorBoundary,
+  MapUnavailable,
+  TRAVEL_MAP_BOX_CLASS,
+  webglSupported
+} from "./map-support"
 
 // Initialize with your Mapbox access token
 mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN || ""
@@ -18,7 +24,16 @@ interface MapProps {
   circuitName?: string | null
 }
 
-export default function Map({ center, airports, circuitName }: MapProps) {
+export default function Map(props: MapProps) {
+  return (
+    <MapErrorBoundary>
+      <TravelMap {...props} />
+    </MapErrorBoundary>
+  )
+}
+
+function TravelMap({ center, airports, circuitName }: MapProps) {
+  const [unsupported, setUnsupported] = useState(false)
   const mapContainer = useRef<HTMLDivElement>(null)
   const map = useRef<mapboxgl.Map | null>(null)
   const markersRef = useRef<mapboxgl.Marker[]>([])
@@ -27,6 +42,11 @@ export default function Map({ center, airports, circuitName }: MapProps) {
     if (!mapContainer.current) return
     const token = process.env.NEXT_PUBLIC_MAPBOX_TOKEN
     if (!token || token.includes("invalid")) return
+    // Without WebGL the map cannot start: say so inside the box.
+    if (!webglSupported(document, mapboxgl.supported)) {
+      setUnsupported(true)
+      return
+    }
 
     // Initialize map centered on circuit
     const newMap = new mapboxgl.Map({
@@ -175,6 +195,8 @@ export default function Map({ center, airports, circuitName }: MapProps) {
     }
   }, [center, airports])
 
+  if (unsupported) return <MapUnavailable />
+
   return (
     <>
       <style jsx global>{`
@@ -200,7 +222,7 @@ export default function Map({ center, airports, circuitName }: MapProps) {
           box-shadow: none !important;
         }
       `}</style>
-      <div ref={mapContainer} className="h-[400px] w-full rounded-lg" />
+      <div ref={mapContainer} className={TRAVEL_MAP_BOX_CLASS} />
     </>
   )
 }

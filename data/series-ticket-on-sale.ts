@@ -76,7 +76,7 @@ function buildSeriesTicketSales(): Record<string, SeriesTicketSale> {
   assign(
     sales,
     ["grand-prix-of-spain-2027-motogp-2027"],
-    notOnSale(MOTOGP, "https://tickets.motogp.com/en/21131-spain/")
+    onSale(MOTOGP, "https://tickets.motogp.com/en/21131-spain/")
   )
   assign(
     sales,
@@ -131,7 +131,7 @@ function buildSeriesTicketSales(): Record<string, SeriesTicketSale> {
   assign(
     sales,
     ["grand-prix-of-portugal-2027-motogp-2027"],
-    notOnSale(MOTOGP, "https://tickets.motogp.com/en/53277-portugal/")
+    onSale(MOTOGP, "https://tickets.motogp.com/en/53277-portugal/")
   )
   assign(
     sales,
@@ -156,7 +156,7 @@ function buildSeriesTicketSales(): Record<string, SeriesTicketSale> {
   assign(
     sales,
     ["grand-prix-of-valencia-2027-motogp-2027"],
-    notOnSale(MOTOGP, "https://tickets.motogp.com/en/80129-valencia-lead/")
+    onSale(MOTOGP, "https://tickets.motogp.com/en/21151-valencia/")
   )
 
   assign(

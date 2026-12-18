@@ -1,3 +1,5 @@
+import { canonicalGuideId } from "@/components/races/guide/race-guide-sections"
+
 export const RACE_TAB_EVENT = "plt-race-tab"
 
 type StoredRaceTab = { pathname: string; tab: string }
@@ -9,18 +11,23 @@ function tabWindow(): RaceTabWindow | undefined {
   return window as RaceTabWindow
 }
 
-/** The hero paints before the tab panel. A click updates the URL and the panel. */
+/**
+ * The hero paints before the guide below it. A click on a hero button writes
+ * the section's hash to the URL, so a guide that mounts later still lands on
+ * it, and tells a guide that is already there to scroll.
+ */
 export function publishRaceTab(tab: string) {
   const view = tabWindow()
   if (!view) return
   const url = new URL(view.location.href)
+  const section = canonicalGuideId(tab)
   view.__pltRaceTab = { pathname: url.pathname, tab }
-  url.searchParams.set("tab", tab)
+  url.searchParams.delete("tab")
   const query = url.searchParams.toString()
   view.history.replaceState(
     view.history.state,
     "",
-    `${url.pathname}${query ? `?${query}` : ""}`
+    `${url.pathname}${query ? `?${query}` : ""}${section ? `#${section}` : ""}`
   )
   view.dispatchEvent(new CustomEvent(RACE_TAB_EVENT, { detail: tab }))
 }

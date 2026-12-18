@@ -70,18 +70,13 @@ describe("batch A venue race pages", () => {
       const links = [
         ...nav.slice(0, nav.indexOf("</nav>")).matchAll(/href="#([a-z-]+)"/g)
       ].map(match => match[1])
-      expect(links, venue.slug).toEqual(
-        [
-          "glance",
-          "tickets",
-          "where-to-sit",
-          "getting-there",
-          "weekend",
-          "tips",
-          "faq"
-        ].map(key => `indycar-race-${key}`)
-      )
-      expect(html.match(/data-indycar-part=/g), venue.slug).toHaveLength(8)
+      // "What it's like" follows At a glance when the venue has the content.
+      if (links.includes("experience")) expect(links[1]).toBe("experience")
+      expect(
+        links.filter(id => id !== "experience"),
+        venue.slug
+      ).toEqual(["glance", "tickets", "seats", "weekend", "travel", "tips"])
+      expect(html.match(/data-indycar-part=/g), venue.slug).toHaveLength(7)
       expect(html.match(/data-tile-state=/g), venue.slug).toHaveLength(8)
       const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(match => match[1])
       expect(
@@ -120,8 +115,8 @@ describe("batch A venue race pages", () => {
       const html = pages[index]
       const set = photos(venue)
       const travel = html.slice(
-        html.indexOf('id="indycar-race-getting-there"'),
-        html.indexOf('id="indycar-race-weekend"')
+        html.indexOf('id="travel"'),
+        html.indexOf('id="tips"')
       )
       expect(travel, venue.slug).toContain(`src="${set["getting-there"]!.src}"`)
       expect(travel, venue.slug).toContain("data-indycar-photo=")
@@ -208,7 +203,7 @@ describe("batch A tickets and stands", () => {
     const text = visible(pages[1])
     expect(text).toContain("Würth 250")
     expect(text).toContain("US$89")
-    expect(text).toContain("A holiday offer until December 25, 2026.")
+    expect(text).toContain("A holiday offer until January 4, 2027.")
     expect(text).toContain("Saturday ticket No price yet")
     expect(text).toContain(
       "Nearest airport Phoenix Sky Harbor International Airport (PHX)"
@@ -237,10 +232,10 @@ describe("batch A tickets and stands", () => {
     expect(text).not.toContain("Nearest airport Not listed yet")
     expect(html.match(/data-tile-state="pending"/g)).toHaveLength(1)
     expect(text).toContain(
-      "Airports Dallas Fort Worth International Airport (DFW) About 20.9 km (13 miles) About 23 minutes by road. Hire a car, or take a taxi or rideshare."
+      "Airports Dallas Fort Worth International Airport (DFW) About 13 miles (20.9 km) About 23 minutes by road. Hire a car, or take a taxi or rideshare."
     )
     expect(text).toContain(
-      "Dallas Love Field (DAL) About 34.7 km (22 miles) About 33 minutes by road. Hire a car, or take a taxi or rideshare."
+      "Dallas Love Field (DAL) About 22 miles (34.7 km) About 33 minutes by road. Hire a car, or take a taxi or rideshare."
     )
   })
 

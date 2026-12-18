@@ -105,6 +105,18 @@ const config = {
           halo: "var(--brand-halo)",
           text: "var(--brand-text)"
         },
+        // Red is only for buying tickets that can be bought now.
+        cta: {
+          DEFAULT: "var(--cta)",
+          foreground: "var(--cta-foreground)",
+          hover: "var(--cta-hover)",
+          pressed: "var(--cta-pressed)"
+        },
+        band: {
+          DEFAULT: "var(--surface-band)",
+          rule: "var(--surface-band-rule)",
+          ink: "var(--surface-ink)"
+        },
         copper: {
           50: "#fbf4ec",
           100: "#f5e9dc",

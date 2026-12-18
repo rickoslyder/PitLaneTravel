@@ -120,10 +120,10 @@ describe("circuit travel content loader", () => {
     )
     const text = JSON.stringify(content)
     expect(text).not.toMatch(/\d\s?mi\b/)
-    expect(text).toContain("11 km (7 miles)")
-    expect(text).toContain("121 km (75 miles)")
-    expect(text).toContain("171 km (106 miles)")
-    expect(text).toContain("172 km (107 miles)")
+    expect(text).toContain("7 miles (11 km)")
+    expect(text).toContain("75 miles (121 km)")
+    expect(text).toContain("106 miles (171 km)")
+    expect(text).toContain("107 miles (172 km)")
     expect(content.slug).toBe("weathertech-raceway-laguna-seca")
   })
 
@@ -208,10 +208,10 @@ describe("circuit travel content loader", () => {
     const airports = Object.fromEntries(
       merged.keyFacts.nearestAirports.map(row => [row.code, row])
     )
-    expect(airports.SHA?.distance).toBe("20 km (12 miles)")
-    expect(airports.PVG?.distance).toBe("about 70 km (43 miles)")
-    expect(airports.WUX?.distance).toBe("77 km (48 miles)")
-    expect(airports.NTG?.distance).toBe("85 km (53 miles)")
+    expect(airports.SHA?.distance).toBe("12 miles (20 km)")
+    expect(airports.PVG?.distance).toBe("about 43 miles (70 km)")
+    expect(airports.WUX?.distance).toBe("48 miles (77 km)")
+    expect(airports.NTG?.distance).toBe("53 miles (85 km)")
     const packed = JSON.stringify(merged.keyFacts.nearestAirports)
     expect(packed).not.toMatch(/\b19 km\b/)
     expect(packed).not.toMatch(/\b40 km\b/)
@@ -281,7 +281,7 @@ describe("circuit travel content loader", () => {
     const mergedMci = merged.keyFacts.nearestAirports.find(
       row => row.code === "MCI"
     )
-    expect(mergedMci?.distance).toBe("about 37.4 km (23 miles)")
+    expect(mergedMci?.distance).toBe("about 23 miles (37.4 km)")
     expect(JSON.stringify(merged.keyFacts.nearestAirports)).not.toMatch(
       /\b99 km\b/
     )
@@ -322,6 +322,25 @@ describe("circuit travel content loader", () => {
     expect(mandalika.sources).toContain(
       "https://injourney.id/media-publication/article/bandara-lombok-lokasi-fasilitas-dan-akses-ke-mandalika"
     )
+  })
+
+  it("puts miles first, kilometres in brackets, in the Misano and ExCeL London hubs", () => {
+    for (const slug of [
+      "misano-world-circuit-marco-simoncelli",
+      "excel-london-circuit"
+    ]) {
+      const rendered = applyStoredAirports(getCircuitTravelContent(slug)!, [])
+      const copy = JSON.stringify({
+        keyFacts: rendered.keyFacts,
+        sections: rendered.sections
+      })
+      // Kilometres appear only in brackets after the miles.
+      const withoutBracketed = copy.replace(
+        /\((?:about\s+)?\d[\d.,]*(?:[\u2013-]\d[\d.,]*)?\s?km\)/gi,
+        ""
+      )
+      expect(withoutBracketed, slug).not.toMatch(/\d\s?km\b/i)
+    }
   })
 
   it("includes Zwickau in the Sachsenring stay areas", () => {
@@ -378,17 +397,17 @@ describe("Indianapolis circuit hub airport and stay cards", () => {
       const content = applyStoredAirports(getCircuitTravelContent(slug)!, [])
       const airports = content.keyFacts.nearestAirports
       expect(airports.find(row => row.code === "IND")?.distance).toBe(
-        "about 21.6 km (13 miles)"
+        "about 13 miles (21.6 km)"
       )
       expect(airports.find(row => row.code === "ORD")?.distance).toBe(
-        "about 322.6 km (200 miles)"
+        "about 200 miles (322.6 km)"
       )
       const card = getCircuitTravelSection(slug, "getting-there")!.cards.find(
         entry => entry.kind === "airports"
       )!
       const text = JSON.stringify(card.items)
-      expect(text).toContain("21.6 km (13 miles)")
-      expect(text).toContain("322.6 km (200 miles)")
+      expect(text).toContain("13 miles (21.6 km)")
+      expect(text).toContain("200 miles (322.6 km)")
     })
 
     it(slug + " lists Near the airport with the other stay areas", () => {
