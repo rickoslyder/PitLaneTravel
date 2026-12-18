@@ -47,10 +47,10 @@ describe.each(Object.values(SERIES_SEASONS))("$slug hub blocks", season => {
 })
 
 describe("about page sections", () => {
-  it("lists the five series and explains status, sources and credits", () => {
+  it("lists the six series and explains status, sources and credits", () => {
     const strip = renderToStaticMarkup(createElement(AboutSeriesStrip))
-    expect(count(strip, 'href="/series/')).toBe(5)
-    expect(count(strip, "<img")).toBe(5)
+    expect(count(strip, 'href="/series/')).toBe(6)
+    expect(count(strip, "<img")).toBe(6)
     const how = renderToStaticMarkup(createElement(AboutHowItWorks))
     expect(how).toContain("How ticket status and check dates work")
     expect(how).toContain("Tickets on sale")

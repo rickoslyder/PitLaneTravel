@@ -6,6 +6,17 @@ Historical architecture, payment, hosting, and partner decisions remain in the r
 
 ---
 
+## 2026-12-15 — NASCAR Cup Series is the sixth series
+
+- **Approved by:** Richard Bankole (2026-12-15, "go to all").
+- **Decision:**
+  - NASCAR Cup Series is added as the sixth series, after F1, MotoGP, IndyCar, WEC and Formula E in the config. The "No 6th series" boundary now reads "No 7th series".
+  - Series slug `nascar`; race slugs end `-nascar-2027`. The 36 points races are rounds 1 to 36 in date order; the Clash is round 37 and the All-Star Race is round 38. The Duels belong to the Daytona 500 weekend and have no page.
+  - Every NASCAR fact comes from NASCAR's own schedule and track feeds or the venue's own pages, stored with its address and a `yyyy-MM-dd` check date in `data/nascar/`. A missing fact reads "Not announced yet (checked <date>)".
+  - The series row is written to the database by the series seed after review, never by an agent on production. Until then `/series/nascar` renders from the config.
+
+---
+
 ## 2026-12-11 — In-repo agent context, backlog, and 3-hour lead loop
 
 - **Approved by:** Richard Bankole (seeded 2026-12-11).

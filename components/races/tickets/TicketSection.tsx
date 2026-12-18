@@ -253,9 +253,12 @@ export function TicketSection({
     })
     const ticket = raceKeyFacts(race, new Date()).ticket
     // A race with checked prices keeps its dated status here, as in key facts.
+    // "seller" names who sells a NASCAR weekend's tickets, as the hero does.
     if (
       !ticket?.prices &&
-      (ticketState.kind === "on_sale" || ticketState.kind === "not_on_sale")
+      (ticketState.kind === "on_sale" ||
+        ticketState.kind === "not_on_sale" ||
+        ticketState.kind === "seller")
     ) {
       return (
         <div className="space-y-8" data-race-tickets="empty">

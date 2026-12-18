@@ -22,7 +22,7 @@ import { inArray } from "drizzle-orm"
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
-/** Hard maximum unique race IDs per public coverage read. Sized for the complete five-series catalogue. */
+/** Hard maximum unique race IDs per public coverage read. Sized for the complete six-series catalogue. */
 export const PUBLIC_COVERAGE_RACE_ID_MAX = 500
 
 const MISSING_TABLE_COOLDOWN_MS = COVERAGE_CACHE_REVALIDATE_SECONDS * 1000

@@ -351,7 +351,7 @@ describe("circuit catalog and topic descriptions", () => {
     expect(topicKeyLabel("type:on-sale")).toBe("Tickets on sale")
 
     expect(describeTopicSelection([])).toBe(
-      "No specific series or circuit picked: you'll get updates across all five series."
+      "No specific series or circuit picked: you'll get updates across all six series."
     )
     expect(
       describeTopicSelection([

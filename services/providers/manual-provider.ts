@@ -3,7 +3,7 @@
 The universal fallback RaceDataProvider. All race data is entered via the admin CMS;
 status is derived from the stored weekend window (upcoming → in_progress → completed)
 instead of a live feed. Used by every series without an automated data source
-(Formula E, MotoGP, IndyCar, WEC, ... until dedicated providers exist).
+(Formula E, MotoGP, IndyCar, WEC, NASCAR Cup Series, ... until dedicated providers exist).
 </ai_context>
 */
 

@@ -11,6 +11,10 @@ import {
 
 const asOf = new Date("2026-11-29T14:00:00.000Z")
 
+/** Every configured series, whichever of them have races in the list. */
+const ALL_SERIES =
+  "Formula 1, MotoGP, Formula E, IndyCar, World Endurance Championship and NASCAR Cup Series"
+
 function race(
   partial: Partial<HomePageRace> & Pick<HomePageRace, "name" | "date">
 ): HomePageRace {
@@ -102,43 +106,45 @@ describe("buildHomePageCopy", () => {
     expect(buildHomePageCopy([])).toEqual(HOME_PAGE_COPY_FALLBACK)
   })
 
-  it("derives the headline, badge, subline and range from the races that are listed", () => {
+  it("names every configured series, not only those with races listed", () => {
     const copy = buildHomePageCopy(upcomingNow, { asOf })
     expect(copy.headline).toBe("Monaco. Silverstone. Monza.")
-    expect(copy.seriesBadge).toBe("F1 · MotoGP · Formula E")
+    expect(copy.seriesBadge).toBe(
+      "F1 · MotoGP · Formula E · IndyCar · WEC · NASCAR"
+    )
     expect(copy.heroSubline).toBe(
-      "Tickets and race guides for Formula 1, MotoGP and Formula E. The seat, the hotel and the way home, already worked out."
+      `Tickets and race guides for ${ALL_SERIES}. The seat, the hotel and the way home, already worked out.`
     )
-    expect(copy.calendarStat).toBe(
-      "Formula 1, MotoGP and Formula E, this season and next."
-    )
+    expect(copy.calendarStat).toBe(`${ALL_SERIES}, this season and next.`)
     expect(copy.upcomingIntro).toBe(
-      "9 upcoming races across Formula 1, MotoGP and Formula E, through December 12, 2027."
+      `9 upcoming races across ${ALL_SERIES}, through December 12, 2027.`
     )
     expect(copy.ctaIntro).toBe(
-      "Open the Formula 1, MotoGP and Formula E calendar and start from a real event."
+      `Open the ${ALL_SERIES} calendar and start from a real event.`
     )
-    expect(copy.whyChooseTitle).toBe("Three series, one place")
+    expect(copy.whyChooseTitle).toBe("Six series, one place")
     expect(copy.whyChooseDescription).toBe(
-      "F1, MotoGP and Formula E on one calendar."
+      "F1, MotoGP, Formula E, IndyCar, WEC and NASCAR on one calendar."
     )
     expect(copy.championshipsAnswer).toBe(
-      "The calendar currently has Formula 1, MotoGP and Formula E, this season and next, with seat guides, tickets and travel on each race page."
+      `The calendar currently has ${ALL_SERIES}, this season and next, with seat guides, tickets and travel on each race page.`
     )
     expect(copy.seoDescription).toBe(
-      "Tickets and race travel guides for Formula 1, MotoGP and Formula E. Where to sit, where to stay and the quickest way home after the flag."
+      `Tickets and race travel guides for ${ALL_SERIES}. Where to sit, where to stay and the quickest way home after the flag.`
     )
     expect(copy.seoShortDescription).toBe(
-      "Go like you've been before: tickets and race guides for Formula 1, MotoGP and Formula E."
+      `Go like you've been before: tickets and race guides for ${ALL_SERIES}.`
     )
-    expect(copy.seoKeywords).not.toEqual(
-      expect.arrayContaining(["IndyCar travel", "WEC travel"])
-    )
-    expect(copy.headline).not.toMatch(/Le Mans/)
-    expect(copy.headline).not.toMatch(/Indy 500/)
-    expect(copy.seriesBadge).not.toMatch(/IndyCar|WEC/)
-    expect(copy.ctaIntro).not.toMatch(/five-series|IndyCar|WEC/)
     expect(copy.upcomingIntro).not.toMatch(/6 December 2026/)
+    for (const text of Object.values(copy).flat()) {
+      expect(String(text)).not.toMatch(/five series|five-series/i)
+    }
+  })
+
+  it("says six on the fallback too, so an empty calendar does not drop NASCAR", () => {
+    expect(HOME_PAGE_COPY_FALLBACK.whyChooseTitle).toBe("Six series, one place")
+    expect(HOME_PAGE_COPY_FALLBACK.seriesBadge).toContain("NASCAR")
+    expect(HOME_PAGE_COPY_FALLBACK.heroSubline).toContain(ALL_SERIES)
   })
 
   it("keeps Le Mans and the Indy 500 in the headline only when those races are listed", () => {
@@ -169,26 +175,26 @@ describe("buildHomePageCopy", () => {
       { asOf }
     )
     expect(copy.headline).toBe("Monaco. Le Mans. The Indy 500.")
-    expect(copy.seriesBadge).toBe("F1 · IndyCar · WEC")
-    expect(copy.calendarStat).toBe(
-      "Formula 1, IndyCar and World Endurance Championship, next season."
+    expect(copy.seriesBadge).toBe(
+      "F1 · MotoGP · Formula E · IndyCar · WEC · NASCAR"
     )
+    expect(copy.calendarStat).toBe(`${ALL_SERIES}, next season.`)
   })
 
   it("mentions packages only for the series that still have upcoming races", () => {
     const copy = buildHomePageCopy(upcomingNow, { asOf, packagesLive: true })
     expect(copy.heroSubline).toBe(
-      "Race packages and VIP hospitality for Formula 1 and MotoGP, plus tickets and race guides for Formula E. The seat, the hotel and the way home, already worked out."
+      "Race packages and VIP hospitality for Formula 1 and MotoGP, plus tickets and race guides for Formula E, IndyCar, World Endurance Championship and NASCAR Cup Series. The seat, the hotel and the way home, already worked out."
     )
     expect(copy.seoDescription).toBe(
-      "Race packages and VIP hospitality for Formula 1 and MotoGP, plus tickets and travel guides for Formula E. Where to sit, stay and get home."
+      "Race packages and VIP hospitality for Formula 1 and MotoGP, plus tickets and travel guides for Formula E, IndyCar, World Endurance Championship and NASCAR Cup Series. Where to sit, stay and get home."
     )
     expect(copy.championshipsAnswer).toContain(
       "Race packages and VIP hospitality are for F1 and MotoGP."
     )
   })
 
-  it("drops keywords for series that are not on the upcoming calendar", () => {
+  it("drops keywords for series that are not in the configuration", () => {
     const copy = buildHomePageCopy(upcomingNow, {
       asOf,
       seriesKeywords: [
@@ -204,6 +210,8 @@ describe("buildHomePageCopy", () => {
       "F1 travel",
       "MotoGP travel",
       "Formula E travel",
+      "IndyCar travel",
+      "WEC travel",
       "race calendar"
     ])
   })

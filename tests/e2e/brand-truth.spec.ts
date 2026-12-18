@@ -29,7 +29,7 @@ const primaryChromeFiles = [
 
 const metadataFiles = ["app/layout.tsx", "app/(marketing)/page.tsx"] as const
 
-const fiveSeriesPatterns: Array<{ label: string; pattern: RegExp }> = [
+const seriesPatterns: Array<{ label: string; pattern: RegExp }> = [
   { label: "Formula 1", pattern: /Formula 1|\bF1\b/ },
   { label: "Formula E", pattern: /Formula E/ },
   { label: "MotoGP", pattern: /MotoGP/ },
@@ -74,11 +74,11 @@ describe("PLT-008 brand truth", () => {
       expect(brandSource).toMatch(/temporary/i)
     })
 
-    it("centralizes positioning copy and keeps the five series in it", () => {
+    it("centralizes positioning copy and keeps the six series in it", () => {
       expect(brand).toHaveProperty("positioningShort")
       expect(typeof brand.positioningShort).toBe("string")
       expect(brand.positioningShort.length).toBeGreaterThan(40)
-      for (const series of fiveSeriesPatterns) {
+      for (const series of seriesPatterns) {
         expect(
           brand.positioningShort,
           `${series.label} must remain in centralized positioning`
@@ -237,7 +237,7 @@ describe("PLT-008 brand truth", () => {
         }
         expect(source).not.toMatch(/self-directed travellers/i)
         expect(source).not.toMatch(
-          /Compare races\s+across Formula 1, Formula E, MotoGP, IndyCar and WEC/i
+          /Compare races\s+across Formula 1, Formula E, MotoGP, IndyCar, NASCAR Cup Series and WEC/i
         )
       }
     })
@@ -271,10 +271,10 @@ describe("PLT-008 brand truth", () => {
     })
   })
 
-  describe("public catalogue stays the five series", () => {
-    it("keeps Formula 1, Formula E, MotoGP, IndyCar, and WEC in brand copy", () => {
+  describe("public catalogue stays the six series", () => {
+    it("keeps Formula 1, Formula E, MotoGP, IndyCar, NASCAR, and WEC in brand copy", () => {
       const surface = `${brand.positioningShort}\n${brand.description}\n${brand.shortDescription}\n${brand.seriesKeywords.join("\n")}`
-      for (const series of fiveSeriesPatterns) {
+      for (const series of seriesPatterns) {
         expect(surface, `${series.label} must remain in the public catalogue`).toMatch(
           series.pattern
         )
@@ -357,8 +357,8 @@ describe("#23 Go like you've been before copy", () => {
     expect(about).toContain(
       "Written for the person in the grandstand, not the brochure."
     )
-    expect(about).toContain("Five series")
-    expect(about).toContain("F1, MotoGP, IndyCar, WEC and Formula E, side by side.")
+    expect(about).toContain("Six series")
+    expect(about).toContain("F1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E, side by side.")
     expect(about).toContain("Dated, sourced detail on seats, rules and getting home.")
     expect(about).toContain("What you can do here")
     expect(about).toContain("Find tickets")

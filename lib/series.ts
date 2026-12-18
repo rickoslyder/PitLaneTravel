@@ -85,7 +85,8 @@ const SERIES_DISPLAY_NAME_BY_SLUG: Record<string, string> = {
   "formula-e": "Formula E",
   motogp: "MotoGP",
   indycar: "IndyCar",
-  wec: "WEC"
+  wec: "WEC",
+  nascar: "NASCAR"
 }
 
 const SERIES_DISPLAY_NAME_BY_SHORT: Record<string, string> = {
@@ -94,7 +95,8 @@ const SERIES_DISPLAY_NAME_BY_SHORT: Record<string, string> = {
   "formula e": "Formula E",
   motogp: "MotoGP",
   indycar: "IndyCar",
-  wec: "WEC"
+  wec: "WEC",
+  nascar: "NASCAR"
 }
 
 export interface SeriesDisplayInput {
@@ -122,7 +124,29 @@ export function seriesDisplayName(
   if (name === "motogp") return "MotoGP"
   if (name === "indycar") return "IndyCar"
   if (name === "wec" || name === "world endurance championship") return "WEC"
+  if (name === "nascar" || name === "nascar cup series") return "NASCAR"
   return null
+}
+
+/**
+ * Series whose public pages are served from `config/series.ts` and the repo's
+ * data files until their database row exists. Once the row exists the stored
+ * row wins, including when it is deactivated.
+ */
+export const REPO_SERVED_SERIES_SLUGS: readonly string[] = ["nascar"]
+
+/**
+ * Series slugs for the sitemap: every active stored series, plus each
+ * repo-served series that has no stored row yet.
+ */
+export function listedSeriesSlugs(
+  rows: readonly { slug: string; isActive: boolean }[]
+): string[] {
+  const stored = new Set(rows.map(row => row.slug))
+  return [
+    ...rows.filter(row => row.isActive).map(row => row.slug),
+    ...REPO_SERVED_SERIES_SLUGS.filter(slug => !stored.has(slug))
+  ]
 }
 
 /** Convert a DB series row to the minimal SeriesLike shape. */

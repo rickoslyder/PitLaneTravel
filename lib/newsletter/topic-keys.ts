@@ -17,7 +17,8 @@ export const SERIES_SLUGS = [
   "motogp",
   "formula-e",
   "indycar",
-  "wec"
+  "wec",
+  "nascar"
 ] as const
 export type SeriesSlug = (typeof SERIES_SLUGS)[number]
 
@@ -37,7 +38,8 @@ export const SERIES_LABELS: Record<SeriesSlug, string> = {
   motogp: "MotoGP",
   "formula-e": "Formula E",
   indycar: "IndyCar",
-  wec: "World Endurance Championship (WEC)"
+  wec: "World Endurance Championship (WEC)",
+  nascar: "NASCAR"
 }
 
 export const CHANGE_TYPE_LABELS: Record<ChangeTypeSlug, string> = {

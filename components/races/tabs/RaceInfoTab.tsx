@@ -795,7 +795,11 @@ export function raceInfoParts({
   const stayCard = whereToStay?.cards.find(
     card => card.kind === "stay" || card.kind === "city"
   )
-  const planBase = stayCard?.title ?? stayCard?.value ?? null
+  // NASCAR stay cards are titled by the track's lodging page, not by an area.
+  const planBase =
+    race.series?.slug === "nascar"
+      ? null
+      : (stayCard?.title ?? stayCard?.value ?? null)
 
   return {
     planBase,
@@ -817,7 +821,9 @@ export function raceInfoParts({
               </ReactMarkdown>
             </div>
           ) : null}
-          <GlanceGrid race={race} fill={fill} />
+          {race.series?.slug === "nascar" ? null : (
+            <GlanceGrid race={race} fill={fill} />
+          )}
         </section>
       ) : null,
     gettingThere:

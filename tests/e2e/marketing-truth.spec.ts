@@ -21,12 +21,13 @@ const remainingPublicSurfaceFiles = [
   "components/races/travel/FlightSearch.tsx"
 ]
 
-const fiveSeriesPatterns: Array<{ label: string; pattern: RegExp }> = [
+const seriesPatterns: Array<{ label: string; pattern: RegExp }> = [
   { label: "F1", pattern: /\bF1\b|Formula 1/ },
   { label: "Formula E", pattern: /Formula E/ },
   { label: "MotoGP", pattern: /MotoGP/ },
   { label: "IndyCar", pattern: /IndyCar/ },
-  { label: "WEC", pattern: /\bWEC\b/ }
+  { label: "WEC", pattern: /\bWEC\b/ },
+  { label: "NASCAR", pattern: /NASCAR/ }
 ]
 
 describe("PLT-006 public marketing truth", () => {
@@ -41,15 +42,15 @@ describe("PLT-006 public marketing truth", () => {
     })
   })
 
-  describe("five-series public catalogue remains", () => {
-    it("keeps F1, Formula E, MotoGP, IndyCar and WEC on the public homepage surface", () => {
+  describe("six-series public catalogue remains", () => {
+    it("keeps F1, Formula E, MotoGP, IndyCar, WEC and NASCAR on the public homepage surface", () => {
       const surface = combinedSource([
         "components/landing/hero.tsx",
         "config/brand.ts",
         "app/(marketing)/layout.tsx"
       ])
 
-      for (const series of fiveSeriesPatterns) {
+      for (const series of seriesPatterns) {
         expect(surface, `${series.label} must remain on the public catalogue surface`).toMatch(
           series.pattern
         )
@@ -76,14 +77,14 @@ describe("PLT-006 public marketing truth", () => {
       expect(hotels).not.toMatch(/Booking\.com/)
     })
 
-    it("keeps the five series in public brand metadata", () => {
+    it("keeps the six series in public brand metadata", () => {
       const brand = readPublicSource("config/brand.ts")
-      for (const series of fiveSeriesPatterns) {
+      for (const series of seriesPatterns) {
         expect(brand, `${series.label} must remain in public metadata`).toMatch(series.pattern)
       }
     })
 
-    it("names the five series on the about page", () => {
+    it("names the six series on the about page", () => {
       const about = readPublicSource("app/(marketing)/about/page.tsx")
       expect(about).toMatch(/Formula 1/)
       expect(about).toMatch(/Formula E/)
@@ -117,9 +118,12 @@ describe("PLT-006 public marketing truth", () => {
       expect(packages).toMatch(/\/races/)
     })
 
-    it("keeps the five series on the grandstand catalogue surface", () => {
+    // The grandstand catalogue lists the series that have seat guides.
+    it("keeps the series with seat guides on the grandstand catalogue surface", () => {
       const grandstands = readPublicSource("app/circuits/grandstands/page.tsx")
-      for (const series of fiveSeriesPatterns) {
+      for (const series of seriesPatterns.filter(
+        entry => entry.label !== "NASCAR"
+      )) {
         expect(
           grandstands,
           `${series.label} must remain on the grandstand catalogue surface`

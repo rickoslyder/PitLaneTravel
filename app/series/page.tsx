@@ -20,7 +20,7 @@ import { checkedLabel, formatIsoRange } from "@/lib/series-season"
 export const metadata: Metadata = {
   title: "Racing Series Travel Guides | PitLane Travel",
   description:
-    "Browse travel and ticket guides for every racing series we cover, from Formula 1 and MotoGP to Formula E, IndyCar and the World Endurance Championship."
+    "Travel and ticket guides for every series we cover: Formula 1, MotoGP, Formula E, IndyCar, the NASCAR Cup Series and the World Endurance Championship."
 }
 
 function countLabel(season: SeriesSeason): string {
@@ -41,7 +41,7 @@ export default function SeriesIndexPage() {
       />
       <PageIntro
         title="Racing series"
-        lede={`Travel and ticket guides for the five series we cover. Each card shows the 2027 season as the series itself publishes it, ${checkedLabel(SERIES_FACTS_CHECKED_ON)}.`}
+        lede={`Travel and ticket guides for the six series we cover. Each card shows the 2027 season as the series itself publishes it, ${checkedLabel(SERIES_FACTS_CHECKED_ON)}.`}
       />
 
       <div className="mt-2 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
@@ -127,7 +127,7 @@ export default function SeriesIndexPage() {
 
       <section aria-labelledby="series-compare" className="mt-12 space-y-4">
         <h2 id="series-compare" className="text-h2 text-foreground font-bold">
-          The five series side by side
+          The six series side by side
         </h2>
         <div className="hidden md:block">
           <GuideTableScroll label="2027 season at a glance for each series">
@@ -202,8 +202,9 @@ export default function SeriesIndexPage() {
           </GuideTableScroll>
         </div>
         <p className="text-muted-foreground text-small max-w-reading">
-          Formula 1, MotoGP and the WEC list rounds. Formula E and IndyCar list
-          races, so a Formula E double-header counts as two.
+          Formula 1, MotoGP and the WEC list rounds. NASCAR counts its points
+          races, without the Clash or the All-Star Race. Formula E and IndyCar
+          list races, so a Formula E double-header counts as two.
         </p>
       </section>
     </PageContainer>

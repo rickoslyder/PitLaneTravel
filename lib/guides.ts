@@ -245,7 +245,7 @@ export function formatGuideDate(isoDateValue: string): string {
 
 export function raceLinkLabel(slug: string): string {
   const trimmed = slug
-    .replace(/-(?:f1|motogp|formula-e|indycar|wec)-\d{4}$/, "")
+    .replace(/-(?:f1|motogp|formula-e|indycar|wec|nascar)-\d{4}$/, "")
     .replace(/-race-\d+$/, "")
     .replace(/-\d{4}$/, "")
 

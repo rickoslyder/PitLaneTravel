@@ -13,6 +13,18 @@ simplified from Natural Earth 50m land.
 `cities.json` is a small list of city labels drawn on a race page locator when
 they fall inside its view.
 
+## United States outline (50m)
+
+`usa.json` is the outline of the lower 48 states (Natural Earth 50m admin 1,
+`ne_50m_admin_1_states_provinces`, public domain), projected and simplified for
+the NASCAR venue map. Venue pins are placed at the centre of the venue's ZIP
+code area (US Census Bureau Gazetteer, ZIP code tabulation areas) or, for two
+venues without their own ZIP code area, at the centre of the city. The pins
+mark where in the country a venue is and nothing finer.
+
+Regenerate with `npx tsx scripts/generate-usa-map.ts <directory>`, where the
+directory holds the Natural Earth download outside the repository.
+
 ## Airport locator basemaps (10m)
 
 Each race page locator draws a static basemap from
