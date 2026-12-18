@@ -1,10 +1,11 @@
 import { finishedRaceSentence } from "@/lib/replaced-rounds"
 import Link from "next/link"
-import type { ReactNode } from "react"
+import { useContext, type ReactNode } from "react"
+import { CatalogueTicketRows } from "@/components/races/catalogue-ticket-rows"
 import { formatDistanceKm } from "@/lib/format-distance"
 import { raceKeyFacts, type RaceKeyFactsTicket } from "@/lib/race-key-facts"
 import { raceAtAGlance, type RaceAtAGlance } from "@/lib/race-page-overrides"
-import type { RaceTicketNotice } from "@/lib/race-ticket-sale"
+import { raceTicketState, type RaceTicketNotice } from "@/lib/race-ticket-sale"
 import type { RaceWithDetails } from "@/types/race"
 
 const HEADING_ID = "race-key-facts-heading"
@@ -172,8 +173,7 @@ export function RaceKeyFacts({
   race,
   embedded = false,
   dates,
-  variant = "card",
-  sellerNotice = null
+  variant = "card"
 }: {
   /** "glance" is the strip inside At a glance; "card" is the boxed list. */
   variant?: "card" | "glance"
@@ -182,9 +182,8 @@ export function RaceKeyFacts({
   dates?: string | null
   /** Inside a page section: no page gutter, and a subsection heading. */
   embedded?: boolean
-  /** Who sells the tickets, when no status has been checked. Glance only. */
-  sellerNotice?: RaceTicketNotice | null
 }) {
+  const hasCatalogueRows = useContext(CatalogueTicketRows)
   const facts = raceKeyFacts(race, new Date())
   const hubPath = race.circuit_hub_path
   const datesText = dates ?? facts.dates
@@ -194,12 +193,23 @@ export function RaceKeyFacts({
       : raceAtAGlance(race.slug)
 
   if (variant === "glance") {
+    // Name the same ticket seller as the hero and the Tickets section.
+    const ticketState = raceTicketState({
+      hasListings: hasCatalogueRows,
+      slug: race.slug,
+      seriesSlug: race.series?.slug,
+      season: race.season
+    })
     return (
       <GlanceStrip
         race={race}
         facts={facts}
         glance={glance}
-        sellerNotice={sellerNotice}
+        sellerNotice={
+          ticketState.kind === "seller" && race.status !== "cancelled"
+            ? ticketState
+            : null
+        }
       />
     )
   }

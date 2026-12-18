@@ -55,7 +55,10 @@ const PARTS: readonly NascarGuidePart[] = [
   "sources"
 ]
 
-function page(weekend: NascarWeekend) {
+function page(
+  weekend: NascarWeekend,
+  tickets = { tickets: [] as object[], packages: [] as object[] }
+) {
   const race = nascarRepoRace(weekend.slug)!
   const content = loadRacePageContent(race as never)
   return renderToStaticMarkup(
@@ -63,7 +66,7 @@ function page(weekend: NascarWeekend) {
       race: race as never,
       showHero: false,
       ticketListings: "empty",
-      tickets: { tickets: [], packages: [] },
+      tickets: tickets as never,
       nascarWeekendSlug: weekend.slug,
       nascarSeatAreas: nascarHasAreas(weekend),
       travelContent: content.travelContent,
@@ -186,5 +189,16 @@ describe("NASCAR race page", () => {
       expect(text(tickets)).not.toContain("Tickets aren")
     }
     expect([sellers, checked]).toEqual([37, 1])
+  })
+
+  it("names no seller in the key facts when the catalogue holds rows", () => {
+    const daytona = nascarWeekends().find(
+      weekend => weekend.slug === "daytona-500-nascar-2027"
+    )!
+    const out = page(daytona, {
+      tickets: [],
+      packages: [{ id: "p1", name: "Weekend package" }]
+    })
+    expect(section(out, "glance")).not.toContain("Tickets are sold by")
   })
 })

@@ -68,7 +68,7 @@ import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { FanTipsSection } from "@/components/races/fan-tips/fan-tips-section"
 import { fanTipsForRace } from "@/content/fan-tips"
 import { RaceKeyFacts } from "@/components/races/race-key-facts"
-import { raceTicketState } from "@/lib/race-ticket-sale"
+import { CatalogueTicketRows } from "@/components/races/catalogue-ticket-rows"
 import type { NascarGuidePart } from "@/components/nascar/nascar-weekend-guide"
 import { RaceSeatViews } from "@/components/races/race-seat-views"
 import { WhereToSit } from "@/components/races/where-to-sit"
@@ -302,21 +302,13 @@ export function RaceDetailsPage({
         hasTicketRows={hasCatalogueRows}
       />
     ) : null
-  // Key facts name the same ticket seller as the hero and the Tickets section.
-  const ticketState = raceTicketState({
-    hasListings: hasCatalogueRows,
-    slug: race.slug,
-    seriesSlug: race.series?.slug,
-    season: race.season
-  })
-  const sellerNotice =
-    ticketState.kind === "seller" && !cancelled ? ticketState : null
-
   const keyFacts =
     race.slug === ABU_DHABI_2026_RACE_SLUG ? null : indyCarGuide ? (
       <RaceKeyFacts race={race} embedded dates={indyCarKeyFactsDates} />
     ) : (
-      <RaceKeyFacts race={race} variant="glance" sellerNotice={sellerNotice} />
+      <CatalogueTicketRows.Provider value={hasCatalogueRows}>
+        <RaceKeyFacts race={race} variant="glance" />
+      </CatalogueTicketRows.Provider>
     )
 
   // The race information, cut into the blocks each section takes.
