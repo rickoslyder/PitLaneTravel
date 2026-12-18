@@ -37,6 +37,30 @@ describe("hubPhoto", () => {
     )
   })
 
+  it("shows the venue at Lusail, not the race start", () => {
+    const photo = hubPhoto("lusail-international-circuit")
+    expect(photo?.src).toBe(
+      "/images/circuits/lusail-international-circuit/photo-overview-1200.webp"
+    )
+    expect(photo?.src).not.toContain("photo-hero")
+    expect(photo?.author).toBe("Trinidade")
+    expect(photo?.sourceUrl).toBe(
+      "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG"
+    )
+  })
+
+  it("shows the venue at Miami, not the grid", () => {
+    const photo = hubPhoto("miami-international-autodrome")
+    expect(photo?.src).toBe(
+      "/images/circuits/miami-international-autodrome/photo-overview-1200.webp"
+    )
+    expect(photo?.src).not.toContain("photo-hero")
+    expect(photo?.author).toBe("CBP Photography")
+    expect(photo?.sourceUrl).toBe(
+      "https://commons.wikimedia.org/wiki/File:200127-H-PX819-0092.jpg"
+    )
+  })
+
   it("shows the Sachsenring from the air, credited and on disk", () => {
     const photo = hubPhoto("sachsenring")
     expect(photo?.src).toBe("/images/circuits/sachsenring/photo-hero-1200.webp")
