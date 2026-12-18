@@ -20,7 +20,7 @@ import {
   DialogTrigger
 } from "@/components/ui/dialog"
 import { TrackMapArt, TrackMapCredit } from "@/components/maps/track-map-figure"
-import { raceDescriptionForDisplay } from "@/lib/race-description"
+import { featuredCircuitDescription } from "@/lib/featured-circuit-description"
 import { raceTrackMap, type RaceTrackMap } from "@/lib/race-track-map"
 
 interface CircuitCardProps {
@@ -74,7 +74,7 @@ export function CircuitCard({ race, historyHref }: CircuitCardProps) {
     circuitName: race.circuit?.name,
     storedUrl: race.circuit?.track_map_url
   })
-  const description = raceDescriptionForDisplay(race.slug, race.description)
+  const description = featuredCircuitDescription(race)
   return (
     <Card className="overflow-hidden">
       <div className="relative h-64 w-full overflow-hidden">
