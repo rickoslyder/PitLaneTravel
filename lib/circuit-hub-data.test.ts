@@ -2,11 +2,21 @@ import { existsSync, readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
-import { describe, expect, it, vi } from "vitest"
+import { describe, expect, it, onTestFinished, vi } from "vitest"
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() })
 }))
+
+// Circuits to treat as having no photograph on file, for the tests of the
+// fallbacks behind the photograph.
+const unpicturedCircuits = vi.hoisted(() => new Set<string>())
+vi.mock("@/data/circuit-photos", async importOriginal => {
+  const actual = await importOriginal<typeof import("@/data/circuit-photos")>()
+  const findCircuitPhoto: typeof actual.findCircuitPhoto = (slug, slot) =>
+    unpicturedCircuits.has(slug) ? null : actual.findCircuitPhoto(slug, slot)
+  return { ...actual, findCircuitPhoto }
+})
 import { CircuitHubView } from "@/components/circuits/circuit-hub-view"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import {
@@ -2226,6 +2236,10 @@ describe("published travel content on circuit hubs", () => {
   })
 
   it("shows the track drawing, not the locator, when a drawing is on file but no photograph", () => {
+    unpicturedCircuits.add("brands-hatch")
+    onTestFinished(() => {
+      unpicturedCircuits.clear()
+    })
     const { html, hub } = render(
       input({
         circuit: circuit({

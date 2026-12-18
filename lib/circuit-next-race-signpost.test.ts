@@ -1,14 +1,28 @@
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
-import { describe, expect, it, vi } from "vitest"
+import { describe, expect, it, onTestFinished, vi } from "vitest"
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() })
 }))
+
+// Circuits to treat as having no photograph on file, to reach the drawing
+// and locator heroes.
+const unpicturedCircuits = vi.hoisted(() => new Set<string>())
+vi.mock("@/data/circuit-photos", async importOriginal => {
+  const actual = await importOriginal<typeof import("@/data/circuit-photos")>()
+  const findCircuitPhoto: typeof actual.findCircuitPhoto = (slug, slot) =>
+    unpicturedCircuits.has(slug) ? null : actual.findCircuitPhoto(slug, slot)
+  return { ...actual, findCircuitPhoto }
+})
+import { CircuitIndexList } from "@/app/circuits/_components/circuit-index-list"
 import { CircuitHubView } from "@/components/circuits/circuit-hub-view"
 import type { HubCircuit, HubSeries } from "@/lib/circuit-hubs"
 import { circuitIndexCards } from "@/lib/circuit-index-cards"
+import { circuitIndexEntries } from "@/lib/circuit-index"
 import { circuitSourceName } from "@/data/circuit-source-names"
+import { SERIES } from "@/config/series"
+import { seriesCalendarLinks } from "@/lib/series-calendars"
 import {
   buildCircuitHub,
   circuitHubCardSummary,
@@ -152,6 +166,119 @@ describe("a circuit with no dated upcoming race", () => {
     expect(summary.calendars.map(link => link.href)).toEqual([
       "https://www.motogp.com/en/calendar/2027"
     ])
+  })
+})
+
+describe("the signpost on each hero visual", () => {
+  const cases = [
+    {
+      visual: "photograph",
+      name: "Nashville Superspeedway",
+      unpictured: false,
+      marker: 'class="ch-hero-media"><figure'
+    },
+    {
+      visual: "track drawing",
+      name: "Brands Hatch",
+      unpictured: true,
+      marker: "data-circuit-track-hero"
+    },
+    {
+      visual: "locator map",
+      name: "Harbour Test Circuit",
+      unpictured: true,
+      marker: 'data-kind="locator"'
+    }
+  ]
+
+  it.each(cases)(
+    "boxes the dates above the race name beside a $visual",
+    ({ name, unpictured, marker }) => {
+      if (unpictured) {
+        unpicturedCircuits.add(name.toLowerCase().replaceAll(" ", "-"))
+      }
+      onTestFinished(() => {
+        unpicturedCircuits.clear()
+      })
+      const hub = buildCircuitHub(
+        hubInput(circuit(name, [MOTOGP]), [
+          {
+            ...FINISHED_INDYCAR,
+            id: "motogp-2027",
+            name: "Harbour Grand Prix 2027",
+            slug: "harbour-grand-prix-2027-motogp-2027",
+            season: 2027,
+            date: "2027-08-08T00:00:00.000Z",
+            weekend_start: "2027-08-06T00:00:00.000Z",
+            weekend_end: "2027-08-08T00:00:00.000Z",
+            status: "upcoming",
+            series: { slug: "motogp", name: "MotoGP" }
+          }
+        ])
+      )
+      const html = renderToStaticMarkup(
+        createElement(CircuitHubView, { hub, circuitPicker: [] })
+      )
+      expect(html).toContain(marker)
+      expect(html.match(/class="ch-signpost"/g)).toHaveLength(1)
+      expect(html).toMatch(
+        /class="ch-signpost-date">[^<]*2027<\/p><p class="ch-signpost-race">/
+      )
+    }
+  )
+})
+
+describe("circuit index cards", () => {
+  const nashville = circuit("Nashville Superspeedway", [INDYCAR])
+  const assen = circuit("TT Circuit Assen", [MOTOGP], {
+    location: "Assen",
+    country: "Netherlands",
+    timezoneId: "Europe/Amsterdam"
+  })
+  const hubs = [nashville, assen]
+  const entries = circuitIndexEntries(hubs, [])
+  const html = renderToStaticMarkup(
+    createElement(CircuitIndexList, {
+      entries,
+      seriesEntries: entries,
+      cards: circuitIndexCards(
+        hubs,
+        [{ ...FINISHED_INDYCAR, circuit_id: nashville.id }],
+        NOW
+      )
+    })
+  )
+  const card = (slug: string) =>
+    html
+      .split("<article")
+      .find(part => part.includes(`data-circuit-card="${slug}"`)) ?? ""
+
+  it("boxes the Nashville dates above the race name and series", () => {
+    expect(card("nashville-superspeedway")).toMatch(
+      /class="ci-next"[\s\S]*Next race[\s\S]*class="ci-next-dates">June 4–6, 2027<\/p><p class="ci-next-race">[\s\S]*Cracker Barrel[\s\S]*class="ci-next-series">NASCAR/
+    )
+  })
+
+  it("links the calendar from a card with no dated race", () => {
+    expect(card("tt-circuit-assen")).toContain("Dates not announced yet")
+    expect(card("tt-circuit-assen")).toContain(
+      "https://www.motogp.com/en/calendar/2027"
+    )
+  })
+
+  it("shows the Assen grandstand photograph with its credit", () => {
+    expect(card("tt-circuit-assen")).toContain(
+      "assen-geert-timmer-tribune-2025"
+    )
+    expect(card("tt-circuit-assen")).toContain("TeamEG00")
+    expect(card("tt-circuit-assen")).not.toContain("motogp-leaders")
+  })
+
+  it("has an official calendar for every series on the site", () => {
+    expect(SERIES.length).toBeGreaterThan(0)
+    for (const series of SERIES) {
+      expect(seriesCalendarLinks([series])).toHaveLength(1)
+    }
   })
 })
 
