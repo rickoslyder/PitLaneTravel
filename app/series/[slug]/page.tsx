@@ -31,11 +31,16 @@ import { RaceGrid } from "@/components/races/RaceGrid"
 import { getPublicCoverageSummariesAction } from "@/actions/db/public-coverage-actions"
 import { coverageByRaceId } from "@/lib/public-coverage"
 import { withFormulaELondonVenueNote } from "@/config/formula-e-london"
+import { formatIsoRange } from "@/lib/series-season"
 import { SeriesBadge } from "@/components/series/series-badge"
-import { notAnnouncedYet } from "@/lib/dated-check"
-
-/** The day the series calendars were last read for this empty-state line. */
-const SERIES_CALENDAR_CHECKED_ON = "2026-12-15"
+import { GuideCard } from "@/components/hub/guide-card"
+import { HubPhotoFigure } from "@/components/hub/hub-photo"
+import { SeasonGlance } from "@/components/hub/season-glance"
+import { VenueGrid } from "@/components/hub/venue-grid"
+import { seriesSeason } from "@/data/series-season-facts"
+import { guidesForSeries } from "@/lib/guide-hub"
+import { listGuides } from "@/lib/guides"
+import { hubPhoto } from "@/lib/hub-photos"
 
 export const revalidate = 3600
 
@@ -126,18 +131,18 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
     series.description
   )
 
+  const isNascar = series.slug === NASCAR_SERIES_SLUG
   const upcoming = (races ?? []).filter(r => isActiveRaceStatus(r.status))
   // Every 2027 weekend has a race page: from its stored row, or from the data
   // files until the row exists.
-  const nascarRacePaths: Record<string, string> =
-    series.slug === NASCAR_SERIES_SLUG
-      ? Object.fromEntries(
-          nascarWeekends().map(weekend => [
-            weekend.slug,
-            `/races/${weekend.slug}`
-          ])
-        )
-      : {}
+  const nascarRacePaths: Record<string, string> = isNascar
+    ? Object.fromEntries(
+        nascarWeekends().map(weekend => [
+          weekend.slug,
+          `/races/${weekend.slug}`
+        ])
+      )
+    : {}
   const upcomingIds = upcoming.map(race => race.id)
   const [ticketedRaceIds, coverageResult] = await Promise.all([
     listSeriesTicketedRaceIdsAction(upcomingIds),
@@ -152,6 +157,12 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
           .sort((a, b) => a - b)
           .map(year => formatFormulaESeason(year))
       : []
+  // The NASCAR hub already shows the season at a glance, the venues and their
+  // photographs, so the shared season sections would repeat it.
+  const season = isNascar ? null : seriesSeason(series.slug)
+  const feature = season?.venues[0]
+  const featurePhoto = feature ? hubPhoto(feature.circuitSlug) : null
+  const seriesGuides = guidesForSeries(listGuides(), series.slug)
   const priorityRace = upcoming.find(
     race => race.id === firstRaceIdWithImage(upcoming)
   )
@@ -176,7 +187,7 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
         data-series-page=""
         className="max-w-page px-gutter mx-auto w-full space-y-8 py-4 sm:py-8"
       >
-        {series.slug === NASCAR_SERIES_SLUG ? (
+        {isNascar ? (
           <NascarHubHero
             name={series.name}
             shortName={series.shortName}
@@ -212,11 +223,10 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
           </header>
         )}
 
-        {series.slug === NASCAR_SERIES_SLUG ? (
-          <NascarSeriesHub racePaths={nascarRacePaths} />
-        ) : null}
+        {isNascar ? <NascarSeriesHub racePaths={nascarRacePaths} /> : null}
 
-        {series.slug === NASCAR_SERIES_SLUG && upcoming.length === 0 ? null : (
+        {/* The NASCAR hub lists the whole season, so it has no empty state. */}
+        {isNascar && upcoming.length === 0 ? null : (
           <section className="space-y-4">
             <div className="flex items-center justify-between">
               <h2 className="text-2xl font-bold">
@@ -239,45 +249,77 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
                 imageSizes={SERIES_CARD_SIZES}
               />
             ) : (
-              <div className="border-border bg-card rounded-lg border p-6 sm:p-8">
-                <p className="text-foreground font-medium">
-                  {notAnnouncedYet(SERIES_CALENDAR_CHECKED_ON)}
-                </p>
-                <p className="text-muted-foreground mt-2 max-w-2xl text-sm">
-                  No {series.name} races are on our calendar for this season. We
-                  add each one once the series publishes it, with the date and
-                  the circuit it names.
-                </p>
-                <ul className="mt-4 flex flex-wrap gap-3 text-sm">
-                  <li>
-                    <Link
-                      href="/races"
-                      className="text-primary inline-flex min-h-11 items-center hover:underline"
-                    >
-                      Full race calendar
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/series"
-                      className="text-primary inline-flex min-h-11 items-center hover:underline"
-                    >
-                      Other series
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/newsletter"
-                      className="text-primary inline-flex min-h-11 items-center hover:underline"
-                    >
-                      Get an email when it is announced
-                    </Link>
-                  </li>
-                </ul>
+              <div className="text-muted-foreground rounded-lg border border-dashed p-10 text-center">
+                No upcoming {series.name} {pluralizeEventNoun(series.eventNoun)}{" "}
+                are listed on the calendar right now. Browse the{" "}
+                <Link href="/races" className="text-primary hover:underline">
+                  full race calendar
+                </Link>
+                .
               </div>
             )}
           </section>
         )}
+
+        {season ? (
+          <section
+            aria-label={`${series.name} 2027 season`}
+            className="grid items-start gap-6 lg:grid-cols-2"
+          >
+            <SeasonGlance season={season} />
+            {feature && featurePhoto ? (
+              <HubPhotoFigure
+                photo={featurePhoto}
+                sizes="(min-width: 1024px) 560px, 100vw"
+                caption={`${feature.event} at ${feature.venue}, ${feature.place}. ${formatIsoRange(feature.start, feature.end)}.`}
+              />
+            ) : null}
+          </section>
+        ) : null}
+
+        {season && season.venues.length > 1 ? (
+          <section aria-labelledby="series-venues" className="space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="series-venues" className="text-2xl font-bold">
+                Venues on the 2027 calendar
+              </h2>
+              <Link
+                href="/circuits"
+                className="text-primary text-sm hover:underline"
+              >
+                All circuit guides →
+              </Link>
+            </div>
+            <VenueGrid venues={season.venues.slice(1)} />
+          </section>
+        ) : null}
+
+        {seriesGuides.length > 0 ? (
+          <section aria-labelledby="series-guides" className="space-y-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 id="series-guides" className="text-2xl font-bold">
+                {series.name} guides
+              </h2>
+              <Link
+                href="/guides"
+                className="text-primary text-sm hover:underline"
+              >
+                All guides →
+              </Link>
+            </div>
+            <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {seriesGuides.slice(0, 6).map(item => (
+                <li key={item.guide.slug} className="flex">
+                  <GuideCard
+                    guide={item.guide}
+                    series={item.series ?? "multi"}
+                    photo={item.photo}
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </div>
     </>
   )

@@ -6,14 +6,13 @@ import { formatRaceCalendarDate } from "@/lib/race-datetime"
 import { X, Plus } from "lucide-react"
 import { RaceWithCircuitAndSeries } from "@/types/database"
 import { Button } from "@/components/ui/button"
+import {
+  COMPARE_MAX,
+  COMPARE_ROW_LABELS,
+  type CompareRowLabel
+} from "@/lib/race-compare-rows"
 
-const MAX = 3
-
-export function RaceCompare({
-  races
-}: {
-  races: RaceWithCircuitAndSeries[]
-}) {
+export function RaceCompare({ races }: { races: RaceWithCircuitAndSeries[] }) {
   const [selectedIds, setSelectedIds] = useState<string[]>([])
   const [picking, setPicking] = useState(false)
 
@@ -22,7 +21,7 @@ export function RaceCompare({
     .filter(Boolean) as RaceWithCircuitAndSeries[]
 
   const add = (id: string) => {
-    setSelectedIds(prev => (prev.length < MAX ? [...prev, id] : prev))
+    setSelectedIds(prev => (prev.length < COMPARE_MAX ? [...prev, id] : prev))
     setPicking(false)
   }
   const remove = (id: string) =>
@@ -30,46 +29,36 @@ export function RaceCompare({
 
   const available = races.filter(r => !selectedIds.includes(r.id))
 
-  const rows: {
-    label: string
-    render: (r: RaceWithCircuitAndSeries) => React.ReactNode
-  }[] = [
-    { label: "Series", render: r => r.series?.name ?? "Formula 1" },
-    {
-      label: "Date",
-      render: r =>
-        formatRaceCalendarDate(
-          r.date,
-          {
-            day: "numeric",
-            month: "short",
-            year: "numeric"
-          },
-          r.circuit?.timezone_id
-        )
-    },
-    { label: "Circuit", render: r => r.circuit?.name ?? "—" },
-    {
-      label: "Location",
-      render: r => `${r.circuit?.location ?? ""}${r.country ? `, ${r.country}` : ""}`
-    },
-    {
-      label: "Round",
-      render: r => (r.status === "cancelled" ? "—" : `Round ${r.round}`)
-    },
-    {
-      label: "Sprint weekend",
-      render: r => (r.is_sprint_weekend ? "Yes" : "No")
-    },
-    {
-      label: "Status",
-      render: r =>
-        r.status
-          .split("_")
-          .map(w => w.charAt(0).toUpperCase() + w.slice(1))
-          .join(" ")
-    }
-  ]
+  const renderers: Record<
+    CompareRowLabel,
+    (r: RaceWithCircuitAndSeries) => React.ReactNode
+  > = {
+    Series: r => r.series?.name ?? "Formula 1",
+    Date: r =>
+      formatRaceCalendarDate(
+        r.date,
+        {
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        },
+        r.circuit?.timezone_id
+      ),
+    Circuit: r => r.circuit?.name ?? "—",
+    Location: r =>
+      `${r.circuit?.location ?? ""}${r.country ? `, ${r.country}` : ""}`,
+    Round: r => (r.status === "cancelled" ? "—" : `Round ${r.round}`),
+    "Sprint weekend": r => (r.is_sprint_weekend ? "Yes" : "No"),
+    Status: r =>
+      r.status
+        .split("_")
+        .map(w => w.charAt(0).toUpperCase() + w.slice(1))
+        .join(" ")
+  }
+  const rows = COMPARE_ROW_LABELS.map(label => ({
+    label,
+    render: renderers[label]
+  }))
 
   return (
     <div className="space-y-4">
@@ -121,7 +110,10 @@ export function RaceCompare({
               <tr>
                 <th className="w-32" />
                 {selected.map(r => (
-                  <th key={r.id} className="min-w-48 border-b p-3 text-left align-top">
+                  <th
+                    key={r.id}
+                    className="min-w-48 border-b p-3 text-left align-top"
+                  >
                     <div className="flex items-start justify-between gap-2">
                       <span className="font-semibold">{r.name}</span>
                       <button
@@ -134,7 +126,7 @@ export function RaceCompare({
                     </div>
                   </th>
                 ))}
-                {selected.length < MAX && (
+                {selected.length < COMPARE_MAX && (
                   <th className="p-3 align-top">
                     <Button
                       variant="outline"
@@ -158,7 +150,7 @@ export function RaceCompare({
                       {row.render(r)}
                     </td>
                   ))}
-                  {selected.length < MAX && <td />}
+                  {selected.length < COMPARE_MAX && <td />}
                 </tr>
               ))}
               <tr>
@@ -170,7 +162,7 @@ export function RaceCompare({
                     </Button>
                   </td>
                 ))}
-                {selected.length < MAX && <td />}
+                {selected.length < COMPARE_MAX && <td />}
               </tr>
             </tbody>
           </table>
