@@ -187,7 +187,9 @@ export function withGrandstandOverrides(
     const name = stand.name.replaceAll(" & ", " and ")
     const override = grandstandCardOverride(circuitSlug, stand.slug)
     const official = officialStandFacts(circuitSlug, stand.slug)
-    if (!override && !official) return { ...stand, name }
+    if (!override && !official) {
+      return name === stand.name ? stand : { ...stand, name }
+    }
 
     const empty: GrandstandCardOverride = { sources: [] }
     const { sunExposure, pros, cons, ...flags } = override ?? empty
