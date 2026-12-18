@@ -1,27 +1,11 @@
 "use client"
 
-import { useEffect, useMemo, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import dynamic from "next/dynamic"
 import { RaceWithDetails } from "@/types/race"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import {
-  Flag,
-  Plane,
-  Star,
-  Ticket,
-  CalendarDays,
-  Calendar,
-  ArrowUp
-} from "lucide-react"
+import { ArrowUp } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger
-} from "@/components/ui/dropdown-menu"
-import { ChevronDown, LucideIcon } from "lucide-react"
 import { RaceHero } from "./hero/RaceHero"
 import type { TicketListingState } from "./tickets/ticket-availability"
 import type { TicketData } from "./tickets/use-tickets"
@@ -37,88 +21,105 @@ import {
 import { ErrorBoundary } from "./error-boundary"
 import { ProgressIndicator } from "./progress-indicator"
 import { useAnnouncer } from "./use-announcer"
-import { CoverageBadge } from "@/components/coverage/coverage-badge"
+import {
+  CoverageBadge,
+  coverageBadgeHasPositive
+} from "@/components/coverage/coverage-badge"
 import { FreshnessNote } from "@/components/coverage/freshness-note"
 import type { PublicCoverageSummary } from "@/lib/public-coverage"
 import { guideSlugForRace } from "@/lib/race-guide-links"
 import { raceHasFinished } from "@/lib/finished-race"
 import { formatDayFirstDatesInText } from "@/lib/format-date"
 import {
-  clearPendingRaceTab,
-  RACE_TAB_EVENT,
-  takePendingRaceTab
-} from "@/lib/race-tab-event"
-import {
-  isRaceTabVisible,
-  replaceRaceTabQuery,
-  resolveRaceTab,
+  reviewsTabHasData,
+  scheduleTabHasData,
   type RaceScheduleSession
 } from "@/components/races/tabs/race-tab-visibility"
-import { raceInfoTabHasData } from "@/components/races/tabs/RaceInfoTab"
-import { RaceSessionTable } from "@/components/races/tabs/RaceSessionTable"
+import { raceTicketsForRace } from "@/lib/race-tickets-view-model"
+import { officialTicketStatusEntry } from "@/lib/public-ticket-status"
+import { officialTicketOffer } from "@/config/official-ticket-sellers"
+import { raceInfoParts } from "@/components/races/tabs/RaceInfoTab"
+import { RaceSectionNav } from "@/components/races/guide/race-section-nav"
+import { RaceGuideSection } from "@/components/races/guide/race-guide-section"
+import { RaceTravelPlan } from "@/components/races/guide/race-travel-plan"
+import { whatFansSayForRaceSlug } from "@/content/what-fans-say"
+import { OpenOnHash } from "@/components/races/guide/open-on-hash"
+import { MoreDisclosure } from "@/components/races/guide/more-disclosure"
+import { LocalAttractionsList } from "@/components/races/guide/local-attractions-list"
+import { stayWindow } from "@/lib/stay-window"
+import {
+  airportsForCircuit,
+  displayAirportTransferTime
+} from "@/lib/airport-transfer"
+import { RaceExperienceBand } from "@/components/races/guide/race-experience"
+import type { RaceExperience } from "@/lib/race-experience"
+import {
+  RaceWeekendTimeline,
+  type OtherRaceOfWeekend
+} from "@/components/races/guide/race-weekend-timeline"
+import {
+  guideNavItems,
+  type RaceGuideSectionId
+} from "@/components/races/guide/race-guide-sections"
 import type { CircuitTravelContent } from "@/lib/circuit-travel-content"
 import type { RaceFacts } from "@/lib/race-facts"
 import { FinishedRaceNotice } from "@/components/races/finished-race-notice"
 import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { FanTipsSection } from "@/components/races/fan-tips/fan-tips-section"
+import { fanTipsForRace } from "@/content/fan-tips"
 import { RaceKeyFacts } from "@/components/races/race-key-facts"
 import { RaceSeatViews } from "@/components/races/race-seat-views"
 import { WhereToSit } from "@/components/races/where-to-sit"
-import { VENUE_TICKETS_ANCHOR } from "@/components/races/hero/race-venue-hero"
 import { circuitHubPath } from "@/lib/circuit-hubs"
 import { RaceCrossNote } from "@/components/races/race-cross-note"
 import { AbuDhabi2026PostRace } from "@/components/races/abu-dhabi-2026-post-race"
 import { ABU_DHABI_2026_RACE_SLUG } from "@/data/races/abu-dhabi-grand-prix-2026-result"
 
 // Create a loading component
-function TabLoadingSpinner() {
+function SectionLoadingSpinner() {
   return (
-    <div className="flex h-[500px] items-center justify-center">
+    <div className="flex h-[240px] items-center justify-center">
       <div className="border-primary size-8 rounded-full border-2 border-t-transparent motion-safe:animate-spin" />
     </div>
   )
 }
 
 // Lazy load heavy components with proper types
-const RaceInfoTab = dynamic(
-  () => import("./tabs/RaceInfoTab").then(mod => mod.RaceInfoTab),
-  { loading: () => <TabLoadingSpinner /> }
-)
 const TicketSection = dynamic(
   () => import("./tickets/TicketSection").then(mod => mod.TicketSection),
-  { loading: () => <TabLoadingSpinner /> }
+  { loading: () => <SectionLoadingSpinner /> }
 )
 const TravelTab = dynamic(
   () => import("./tabs/TravelTab").then(mod => mod.TravelTab),
-  { loading: () => <TabLoadingSpinner /> }
+  { loading: () => <SectionLoadingSpinner /> }
 )
 const WeatherAndSchedule = dynamic(
   () =>
     import("./weather-schedule/WeatherAndSchedule").then(
       mod => mod.WeatherAndSchedule
     ),
-  { loading: () => <TabLoadingSpinner /> }
+  { loading: () => <SectionLoadingSpinner /> }
 )
 const ReviewSection = dynamic(
   () => import("./reviews/ReviewSection").then(mod => mod.ReviewSection),
-  { loading: () => <TabLoadingSpinner /> }
+  { loading: () => <SectionLoadingSpinner /> }
 )
+import { INDYCAR_RACE_ANCHOR } from "@/components/indycar/indycar-format"
+import {
+  INDYCAR_RELATED_GUIDES,
+  IndyCarRelatedGuides
+} from "@/components/indycar/indycar-related-guides"
+
 // Venue data loads only on 2027 IndyCar race pages.
 const IndyCarRaceSummary = dynamic(() =>
   import("@/components/indycar/indycar-race-summary").then(
     mod => mod.IndyCarRaceSummary
   )
 )
-const RaceItinerary = dynamic(
-  () => import("./RaceItinerary").then(mod => mod.RaceItinerary),
-  { loading: () => <TabLoadingSpinner /> }
-)
 
 interface RaceDetailsPageProps {
   /** The race to display */
   race: RaceWithDetails
-  /** Tab from the request URL, so a direct `?tab=` link paints that panel. */
-  initialTab?: string
   /** The user's existing trip ID for this race, if any */
   existingTripId?: string
   /** The current user's ID */
@@ -136,16 +137,16 @@ interface RaceDetailsPageProps {
    * HTML chunk. The panel then omits its own copy.
    */
   showHero?: boolean
-  /** Official session times. The Schedule tab is hidden without at least one. */
+  /** Official session times. */
   scheduleSessions?: RaceScheduleSession[]
-  /** Published review count. The Reviews tab is hidden unless this is greater than 0. */
+  /** Published review count. Reviews show in Tips and FAQ only when this is greater than 0. */
   reviewCount?: number
   travelContent?: CircuitTravelContent | null
   hubHasTravel?: boolean
   raceFacts?: RaceFacts | null
   /** Next edition, circuit hub, or series calendar for a finished race. */
   finishedRaceFollowOn?: FinishedRaceFollowOn | null
-  /** Ticket rows already loaded on the server. The tickets tab does not wait on a client fetch. */
+  /** Ticket rows already loaded on the server. The tickets section does not wait on a client fetch. */
   tickets?: TicketData
   /** This race has an IndyCar venue page: its sections replace the cards. */
   indyCarGuide?: boolean
@@ -153,25 +154,13 @@ interface RaceDetailsPageProps {
   indyCarKeyFactsDates?: string | null
   /** The catalogue holds ticket or package rows for this race. */
   hasTicketRows?: boolean
+  /** "What it's like", when the race has the content for it. */
+  experience?: RaceExperience | null
+  /** The other race of the same weekend at this circuit, when there is one. */
+  otherRace?: OtherRaceOfWeekend | null
 }
 
-interface TabOption {
-  value: string
-  label: string
-  icon: LucideIcon
-}
-
-// Move tab options to a constant
-const TAB_OPTIONS: TabOption[] = [
-  { value: "info", label: "Information", icon: Flag },
-  { value: "tickets", label: "Tickets", icon: Ticket },
-  { value: "travel", label: "Travel", icon: Plane },
-  { value: "schedule", label: "Schedule", icon: CalendarDays },
-  { value: "reviews", label: "Reviews", icon: Star },
-  { value: "itinerary", label: "Itinerary", icon: Calendar }
-]
-
-function CancelledTabNotice({
+function CancelledNotice({
   what,
   reason
 }: {
@@ -179,8 +168,8 @@ function CancelledTabNotice({
   reason?: string | null
 }) {
   return (
-    <div className="text-muted-foreground rounded-lg border border-dashed p-10 text-center">
-      <p className="font-medium">{what} — this race has been cancelled.</p>
+    <div className="rg-notice" role="status">
+      <p className="font-medium">{what}: this race has been cancelled.</p>
       {reason && (
         <p className="mt-2 text-sm">{formatDayFirstDatesInText(reason)}</p>
       )}
@@ -190,7 +179,6 @@ function CancelledTabNotice({
 
 export function RaceDetailsPage({
   race,
-  initialTab,
   existingTripId,
   userId,
   history,
@@ -207,98 +195,21 @@ export function RaceDetailsPage({
   finishedRaceFollowOn,
   indyCarGuide = false,
   indyCarKeyFactsDates = null,
-  hasTicketRows = false
+  hasTicketRows = false,
+  experience = null,
+  otherRace = null
 }: RaceDetailsPageProps) {
   const { announce, announcerRef, Announcer } = useAnnouncer()
   const consent = useAnalyticsConsent()
   const finished = raceHasFinished(race, new Date())
+  const cancelled = race.status === "cancelled"
   const guideSlug = guideSlugForRace({
     slug: race.slug,
     circuitName: race.circuit?.name,
     season: race.season,
     seriesSlug: race.series?.slug
   })
-  const infoHasData = raceInfoTabHasData(race, history, {
-    travelContent,
-    hubHasTravel,
-    raceFacts
-  })
-  const tabVisibility = {
-    scheduleSessions,
-    itineraryItems: race.circuit?.local_attractions,
-    reviewCount,
-    infoHasData
-  }
-  // A venue page shows tickets as a section of the page, not as a tab.
-  const onPage = (tab: string | null | undefined) =>
-    indyCarGuide && tab === "tickets"
-  const shownTab = (requested: string | null | undefined) => {
-    const tab = resolveRaceTab(
-      onPage(requested) ? undefined : requested,
-      tabVisibility
-    )
-    return onPage(tab) ? "travel" : tab
-  }
-  const showTicketsSection = () =>
-    requestAnimationFrame(() =>
-      document.getElementById(VENUE_TICKETS_ANCHOR)?.scrollIntoView()
-    )
-  const visibleTabs = useMemo(
-    () =>
-      TAB_OPTIONS.filter(
-        tab => !onPage(tab.value) && isRaceTabVisible(tab.value, tabVisibility)
-      ),
-    // tabVisibility fields are listed so the memo stays explicit.
-    [
-      scheduleSessions,
-      race.circuit?.local_attractions,
-      reviewCount,
-      infoHasData
-    ]
-  )
-  const tabsRegionRef = useRef<HTMLDivElement>(null)
-  const tabBarRef = useRef<HTMLDivElement>(null)
 
-  useEffect(() => {
-    const bar = tabBarRef.current
-    const region = tabsRegionRef.current
-    if (!bar || !region) return
-    const headerHeight = () => {
-      const raw = getComputedStyle(document.documentElement)
-        .getPropertyValue("--site-header-height")
-        .trim()
-      if (raw.endsWith("rem")) {
-        return (
-          parseFloat(raw) *
-          parseFloat(getComputedStyle(document.documentElement).fontSize)
-        )
-      }
-      if (raw.endsWith("px")) return parseFloat(raw)
-      return 64
-    }
-    const publish = () => {
-      const box = bar.getBoundingClientRect()
-      region.style.setProperty(
-        "--race-tab-bar-height",
-        `${Math.ceil(box.height)}px`
-      )
-      // When the tab bar is pushed off its sticky top at the end of a
-      // short page, hide itinerary chrome so it cannot show through the
-      // translucent header.
-      region.dataset.stuck = box.top + 0.5 >= headerHeight() ? "true" : "false"
-    }
-    publish()
-    const observer = new ResizeObserver(publish)
-    observer.observe(bar)
-    window.addEventListener("scroll", publish, { passive: true })
-    return () => {
-      observer.disconnect()
-      window.removeEventListener("scroll", publish)
-    }
-  }, [visibleTabs])
-
-  const [activeTab, setActiveTab] = useState(() => shownTab(initialTab))
-  const [isScrolled, setIsScrolled] = useState(false)
   const [showScrollTop, setShowScrollTop] = useState(false)
   const scrollFlagsRef = useRef({ isScrolled: false, showScrollTop: false })
 
@@ -308,7 +219,6 @@ export function RaceDetailsPage({
       const next = reduceScrollFlags(current, window.scrollY)
       if (!next) return
       scrollFlagsRef.current = next
-      if (next.isScrolled !== current.isScrolled) setIsScrolled(next.isScrolled)
       if (next.showScrollTop !== current.showScrollTop) {
         setShowScrollTop(next.showScrollTop)
       }
@@ -331,118 +241,10 @@ export function RaceDetailsPage({
     return listenForScrollEnd(window, announcePosition, window)
   }, [announce])
 
-  // Get active tab option
-  const activeTabOption = TAB_OPTIONS.find(tab => tab.value === activeTab)
-
-  const handleTabChange = (value: string) => {
-    if (onPage(value)) {
-      showTicketsSection()
-      return
-    }
-    const newTab = visibleTabs.find(tab => tab.value === value)
-    if (newTab && value !== activeTab) {
-      setActiveTab(value)
-      // history.replaceState only: a Next soft navigation can insert a second
-      // canonical link when generateMetadata runs again.
-      replaceRaceTabQuery(value)
-      // Announce tab change to screen readers
-      announce(`Switched to ${newTab.label} tab`)
-
-      // Calculate offset for fixed headers (breadcrumb + sticky nav)
-      const HEADER_OFFSET = 120 // 56px (breadcrumb) + 64px (sticky nav)
-
-      // Scroll to content accounting for fixed headers
-      const content = document.getElementById("tab-content")
-      if (content) {
-        const contentTop = content.getBoundingClientRect().top + window.scrollY
-        window.scrollTo({
-          top: contentTop - HEADER_OFFSET,
-          behavior: "smooth"
-        })
-      }
-    }
-  }
-
-  const handleTabChangeRef = useRef(handleTabChange)
-  handleTabChangeRef.current = handleTabChange
-
-  useEffect(() => {
-    const input = {
-      scheduleSessions,
-      itineraryItems: race.circuit?.local_attractions,
-      reviewCount,
-      infoHasData
-    }
-    const known = (value: string | null | undefined): value is string =>
-      Boolean(value && isRaceTabVisible(value, input))
-    const explicit = new URLSearchParams(window.location.search).get("tab")
-    if (onPage(explicit)) {
-      clearPendingRaceTab()
-      showTicketsSection()
-    } else if (explicit) {
-      // A ?tab= link wins over a tab remembered from this or another race.
-      // A hidden or unknown tab falls back to the overview, without a soft
-      // navigation that could insert a second canonical.
-      clearPendingRaceTab()
-      if (known(explicit)) {
-        if (explicit !== activeTab) setActiveTab(explicit)
-      } else {
-        const fallback = shownTab(undefined)
-        if (activeTab !== fallback) setActiveTab(fallback)
-        replaceRaceTabQuery(fallback)
-      }
-    } else {
-      const pending = takePendingRaceTab(window.location.pathname)
-      if (onPage(pending)) {
-        showTicketsSection()
-      } else if (known(pending) && pending !== activeTab) {
-        handleTabChangeRef.current(pending)
-      }
-    }
-    const onTab = (event: Event) => {
-      const tab = (event as CustomEvent<string>).detail
-      if (typeof tab === "string") handleTabChangeRef.current(tab)
-    }
-    window.addEventListener(RACE_TAB_EVENT, onTab)
-    return () => window.removeEventListener(RACE_TAB_EVENT, onTab)
-  }, [])
-
   const handleScrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" })
     announce("Scrolled to top of page")
   }
-
-  // Handle keyboard navigation
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const currentIndex = visibleTabs.findIndex(tab => tab.value === activeTab)
-
-      if (e.target instanceof HTMLElement && e.target.tagName === "INPUT") {
-        return // Don't handle if user is typing in an input
-      }
-
-      switch (e.key) {
-        case "ArrowLeft":
-          if (currentIndex > 0) {
-            handleTabChange(visibleTabs[currentIndex - 1].value)
-          }
-          break
-        case "ArrowRight":
-          if (currentIndex < visibleTabs.length - 1) {
-            handleTabChange(visibleTabs[currentIndex + 1].value)
-          }
-          break
-        case "Home":
-          if (e.ctrlKey || e.metaKey) {
-            handleScrollToTop()
-          }
-          break
-      }
-    }
-
-    window.addEventListener("keydown", handleKeyDown)
-    return () => window.removeEventListener("keydown", handleKeyDown)
-  }, [activeTab, visibleTabs])
 
   useEffect(() => {
     if (consent !== "granted") {
@@ -451,56 +253,123 @@ export function RaceDetailsPage({
     captureAnalyticsEvent({ event: "race viewed" })
   }, [consent])
 
-  // Handle swipe gestures
-  const handleSwipe = (event: TouchEvent, startX: number) => {
-    const SWIPE_THRESHOLD = 50
-    const deltaX = event.changedTouches[0].clientX - startX
+  const circuitName = race.circuit?.name
+  const ticketsClosedNotice = cancelled ? (
+    <CancelledNotice
+      what="Tickets are not on sale"
+      reason={race.cancellation_reason}
+    />
+  ) : finished ? (
+    <FinishedRaceNotice
+      raceSlug={race.slug}
+      series={race.series}
+      followOn={finishedRaceFollowOn}
+      className="text-muted-foreground"
+    />
+  ) : null
 
-    if (Math.abs(deltaX) > SWIPE_THRESHOLD) {
-      const currentIndex = visibleTabs.findIndex(tab => tab.value === activeTab)
-      if (deltaX > 0 && currentIndex > 0) {
-        // Swipe right - go to previous tab
-        handleTabChange(visibleTabs[currentIndex - 1].value)
-      } else if (deltaX < 0 && currentIndex < visibleTabs.length - 1) {
-        // Swipe left - go to next tab
-        handleTabChange(visibleTabs[currentIndex + 1].value)
+  const fanTips = (
+    <FanTipsSection
+      slug={race.slug}
+      season={race.season}
+      circuitName={circuitName}
+      seriesSlug={race.series?.slug}
+    />
+  )
+  const keyFacts =
+    race.slug === ABU_DHABI_2026_RACE_SLUG ? null : indyCarGuide ? (
+      <RaceKeyFacts race={race} embedded dates={indyCarKeyFactsDates} />
+    ) : (
+      <RaceKeyFacts race={race} variant="glance" />
+    )
+
+  // The race information, cut into the blocks each section takes.
+  const parts = raceInfoParts({
+    race,
+    history,
+    travelContent,
+    hubHasTravel,
+    raceFacts
+  })
+  const hasSessions = scheduleTabHasData(scheduleSessions)
+  const attractionsList = (
+    <LocalAttractionsList attractions={race.circuit?.local_attractions} />
+  )
+  const hasReviews = reviewsTabHasData(reviewCount)
+
+  // A lean page has no stand data: it keeps the circuit facts and draws no
+  // track map. A page with stand data keeps the drawing.
+  const lean = !grandstandHref && !indyCarGuide
+  const trackMap = lean ? null : parts.trackMap
+  const seatsContent =
+    parts.circuitInfo || trackMap || parts.history || grandstandHref
+  const hasFanTips = Boolean(
+    fanTipsForRace({
+      slug: race.slug,
+      season: race.season,
+      circuitName,
+      seriesSlug: race.series?.slug
+    })
+  )
+  // The block is an element even when the race has no fan reports, so ask the
+  // content, not the element: a Tips chip needs something behind it.
+  const hasFansSay = Boolean(whatFansSayForRaceSlug(race.slug))
+  const tipsContent = hasReviews || hasFanTips || hasFansSay
+
+  const rendered: RaceGuideSectionId[] = ["glance"]
+  if (experience) rendered.push("experience")
+  rendered.push("tickets")
+  if (seatsContent) rendered.push("seats")
+  rendered.push("weekend", "travel")
+  if (tipsContent) rendered.push("tips")
+  const nav = guideNavItems(rendered)
+
+  // The red button in the nav, on a desktop: only while tickets can be bought.
+  const raceTickets = raceTicketsForRace({
+    race,
+    rows: tickets?.tickets ?? [],
+    checked: officialTicketStatusEntry(race.slug) ?? null,
+    storeOffer: officialTicketOffer({
+      seriesSlug: race.series?.slug,
+      season: race.season
+    }),
+    finished
+  })
+  const stay = stayWindow({
+    date: race.date,
+    weekendStart: race.weekend_start,
+    weekendEnd: race.weekend_end,
+    monthLong: raceTickets.flags.monthLong
+  })
+  const firstAirport = airportsForCircuit(race.circuit)[0]
+  const planAirport = firstAirport
+    ? {
+        name: firstAirport.airportCode
+          ? `${firstAirport.name} (${firstAirport.airportCode})`
+          : firstAirport.name,
+        detail: displayAirportTransferTime(race.circuit?.name, {
+          transferTime: firstAirport.transferTime,
+          airportCode: firstAirport.airportCode
+        })
       }
-    }
-  }
-
-  useEffect(() => {
-    let startX = 0
-    const content = document.getElementById("tab-content")
-
-    const handleTouchStart = (e: TouchEvent) => {
-      startX = e.touches[0].clientX
-    }
-
-    const handleTouchEnd = (e: TouchEvent) => {
-      handleSwipe(e, startX)
-    }
-
-    if (content) {
-      content.addEventListener("touchstart", handleTouchStart as any)
-      content.addEventListener("touchend", handleTouchEnd as any)
-
-      return () => {
-        content.removeEventListener("touchstart", handleTouchStart as any)
-        content.removeEventListener("touchend", handleTouchEnd as any)
-      }
-    }
-  }, [activeTab]) // Re-attach listeners when active tab changes
+    : null
+  const navCta =
+    raceTickets.state === "buy_now" && !cancelled
+      ? { href: "#tickets", label: "Find tickets" }
+      : null
 
   return (
     <div
       className={cn(
-        "w-full min-w-0 overflow-x-clip",
+        "rg-page w-full min-w-0 overflow-x-clip",
         showHero && "min-h-screen"
       )}
       role="region"
       aria-label={`${race.name} details`}
+      data-lean={lean ? "" : undefined}
     >
       <Announcer ref={announcerRef} />
+      <OpenOnHash />
       <ProgressIndicator />
 
       {showHero ? (
@@ -508,40 +377,21 @@ export function RaceDetailsPage({
           race={race}
           userId={userId}
           existingTripId={existingTripId}
-          onTabChange={handleTabChange}
           ticketListings={ticketListings}
           finishedRaceFollowOn={finishedRaceFollowOn}
         />
       ) : null}
 
-      {coverage && (
+      {coverage && coverageBadgeHasPositive(coverage) && (
         <div className="max-w-page px-gutter mx-auto w-full pt-6">
           <div className="space-y-2">
-            <CoverageBadge summary={coverage} />
+            <CoverageBadge summary={coverage} positiveOnly />
             <FreshnessNote summary={coverage} />
           </div>
         </div>
       )}
 
-      {guideSlug && (
-        <div className="max-w-page px-gutter mx-auto w-full pt-6">
-          <Link
-            href={`/guides/${guideSlug}`}
-            className="text-sm font-medium underline underline-offset-4"
-          >
-            Read the guide
-          </Link>
-        </div>
-      )}
-
-      {grandstandHref && !indyCarGuide ? (
-        <div className="max-w-page px-gutter mx-auto w-full pt-6">
-          <WhereToSit href={grandstandHref} circuitName={race.circuit?.name} />
-          <RaceSeatViews circuitName={race.circuit?.name} />
-        </div>
-      ) : null}
-
-      {race.status === "cancelled" && (
+      {cancelled && (
         <div className="max-w-page px-gutter mx-auto w-full pt-6">
           <div
             role="status"
@@ -559,239 +409,297 @@ export function RaceDetailsPage({
 
       <RaceCrossNote slug={race.slug} />
 
-      {race.slug === ABU_DHABI_2026_RACE_SLUG ? (
-        <AbuDhabi2026PostRace />
-      ) : indyCarGuide ? null : (
-        <RaceKeyFacts race={race} />
-      )}
+      {race.slug === ABU_DHABI_2026_RACE_SLUG ? <AbuDhabi2026PostRace /> : null}
 
       {indyCarGuide ? (
-        <div className="pt-4">
-          <IndyCarRaceSummary
-            seriesSlug={race.series?.slug}
-            season={race.season}
-            circuitHubPath={
-              race.circuit?.name ? circuitHubPath(race.circuit.name) : null
-            }
-            raceName={race.name}
-            raceSlug={race.slug}
-            coordinates={{
-              latitude: race.circuit?.latitude,
-              longitude: race.circuit?.longitude
-            }}
-            closed={finished || race.status === "cancelled"}
-            keyFacts={
-              <RaceKeyFacts race={race} embedded dates={indyCarKeyFactsDates} />
-            }
-            ticketNotice={
-              race.status === "cancelled" ? (
-                <CancelledTabNotice
-                  what="Tickets are not on sale"
-                  reason={race.cancellation_reason}
-                />
-              ) : finished ? (
-                <FinishedRaceNotice
-                  raceSlug={race.slug}
-                  series={race.series}
-                  followOn={finishedRaceFollowOn}
-                  className="text-muted-foreground"
-                />
-              ) : null
-            }
-            ticketRows={
-              hasTicketRows && !finished && race.status !== "cancelled" ? (
-                <TicketSection race={race} tickets={tickets} embedded />
-              ) : null
-            }
-            seatingLink={
-              grandstandHref ? (
-                <WhereToSit
-                  href={grandstandHref}
-                  circuitName={race.circuit?.name}
-                />
-              ) : null
-            }
-            fanTips={
-              <FanTipsSection
-                slug={race.slug}
-                season={race.season}
-                circuitName={race.circuit?.name}
-                seriesSlug={race.series?.slug}
-              />
-            }
-            sessions={raceFacts?.sessions}
-          />
-        </div>
-      ) : (
-        <FanTipsSection
-          slug={race.slug}
-          season={race.season}
-          circuitName={race.circuit?.name}
+        <IndyCarRaceSummary
           seriesSlug={race.series?.slug}
+          season={race.season}
+          circuitHubPath={circuitName ? circuitHubPath(circuitName) : null}
+          raceName={race.name}
+          raceSlug={race.slug}
+          coordinates={{
+            latitude: race.circuit?.latitude,
+            longitude: race.circuit?.longitude
+          }}
+          closed={finished || cancelled}
+          raceDate={race.date}
+          stay={stay}
+          navCta={navCta}
+          ticketNotice={ticketsClosedNotice}
+          ticketRows={
+            hasTicketRows && !finished && !cancelled ? (
+              <TicketSection race={race} tickets={tickets} embedded />
+            ) : null
+          }
+          seatingLink={
+            grandstandHref ? (
+              <WhereToSit href={grandstandHref} circuitName={circuitName} />
+            ) : null
+          }
+          fanTips={fanTips}
+          sessions={raceFacts?.sessions}
+          extraSections={{
+            glance: (
+              <>
+                {keyFacts}
+                {guideSlug ? (
+                  <p className="pt-4">
+                    <Link
+                      href={`/guides/${guideSlug}`}
+                      className="text-sm font-medium underline underline-offset-4"
+                    >
+                      Read the guide
+                    </Link>
+                  </p>
+                ) : null}
+              </>
+            ),
+            seats: parts.history,
+            travel: cancelled ? null : (
+              <>
+                <RaceTravelPlan
+                  window={stay}
+                  base={parts.planBase}
+                  airport={planAirport}
+                />
+                <TravelTab
+                  race={race}
+                  stay={stay}
+                  showFlights={!finished}
+                  flightLink={false}
+                />
+                {attractionsList}
+              </>
+            ),
+            tips: (
+              <>
+                {hasReviews ? <ReviewSection raceId={race.id} /> : null}
+                <IndyCarRelatedGuides
+                  anchorPrefix={INDYCAR_RACE_ANCHOR}
+                  guides={INDYCAR_RELATED_GUIDES.filter(
+                    guide =>
+                      !guide.slug.includes("first-timer") ||
+                      /indianapolis-500/.test(race.slug ?? "")
+                  )}
+                />
+                <p>
+                  <Link
+                    href="/series/indycar"
+                    className="text-sm font-medium underline underline-offset-4"
+                  >
+                    Upcoming IndyCar races
+                  </Link>
+                </p>
+              </>
+            )
+          }}
         />
-      )}
+      ) : (
+        <>
+          <RaceSectionNav items={nav} cta={navCta} />
 
-      <div
-        ref={tabsRegionRef}
-        data-stuck="true"
-        className="group/tabs max-w-page px-gutter mx-auto w-full py-8 sm:py-12"
-      >
-        <Tabs
-          value={activeTab}
-          onValueChange={handleTabChange}
-          className="min-w-0 space-y-6 sm:space-y-8"
-        >
-          <div
-            ref={tabBarRef}
-            className="sticky top-[var(--site-header-height)] z-40 min-w-0"
-          >
-            <div
-              className={cn(
-                "bg-background/95 supports-[backdrop-filter]:bg-background/60 -mx-gutter border-b backdrop-blur-md transition-shadow duration-200",
-                isScrolled && "shadow-md"
-              )}
-              role="navigation"
-              aria-label="Race details navigation"
-            >
-              <div className="max-w-page px-gutter mx-auto w-full min-w-0 py-1.5 sm:py-2">
-                {/* Mobile Dropdown */}
-                <div className="w-full sm:hidden">
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button
-                        variant="outline"
-                        className="w-full justify-between"
-                        aria-label={`Current tab: ${activeTabOption?.label}`}
-                      >
-                        <span className="flex items-center gap-2">
-                          {activeTabOption && (
-                            <activeTabOption.icon className="size-4" />
-                          )}
-                          {activeTabOption?.label}
-                        </span>
-                        <ChevronDown className="size-4 opacity-50" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent
-                      className="w-[--radix-dropdown-menu-trigger-width]"
-                      align="end"
-                    >
-                      {visibleTabs.map((tab: TabOption) => (
-                        <DropdownMenuItem
-                          key={tab.value}
-                          onClick={() => handleTabChange(tab.value)}
-                          className="flex items-center gap-2"
-                        >
-                          <tab.icon className="size-4" />
-                          {tab.label}
-                        </DropdownMenuItem>
-                      ))}
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                </div>
-
-                {/* Desktop Tabs */}
-                <TabsList
-                  className="hidden w-full min-w-0 flex-nowrap overflow-x-auto sm:flex"
-                  aria-label="Race details tabs"
-                >
-                  {visibleTabs.map((tab: TabOption) => (
-                    <TabsTrigger
-                      key={tab.value}
-                      value={tab.value}
-                      className="min-w-max flex-1"
-                    >
-                      <tab.icon className="mr-2 size-4" />
-                      {tab.label}
-                    </TabsTrigger>
-                  ))}
-                </TabsList>
-              </div>
-            </div>
-          </div>
-
-          <div
-            id="tab-content"
-            className="relative min-w-0 touch-pan-y"
-            style={
-              activeTab !== "info" || infoHasData
-                ? {
-                    minHeight:
-                      "max(500px, calc(100dvh - var(--site-header-height) - var(--race-tab-bar-height, 3.5rem)))"
-                  }
-                : undefined
-            }
-            role="tabpanel"
-            aria-label={`${activeTabOption?.label} content`}
-          >
+          <RaceGuideSection id="glance" title="At a glance" first>
             <ErrorBoundary>
-              {activeTab === "info" && (
-                <TabsContent value="info" className="mt-4">
-                  <RaceInfoTab
-                    race={race}
-                    history={history}
-                    travelContent={travelContent}
-                    hubHasTravel={hubHasTravel}
-                    raceFacts={raceFacts}
-                  />
-                </TabsContent>
-              )}
-              {activeTab === "tickets" && (
-                <TabsContent value="tickets" className="mt-4">
-                  {race.status === "cancelled" ? (
-                    <CancelledTabNotice
-                      what="Tickets are not on sale"
-                      reason={race.cancellation_reason}
-                    />
-                  ) : finished ? (
-                    <FinishedRaceNotice
-                      raceSlug={race.slug}
-                      series={race.series}
-                      followOn={finishedRaceFollowOn}
-                      className="text-muted-foreground"
-                    />
-                  ) : (
-                    <TicketSection race={race} tickets={tickets} />
-                  )}
-                </TabsContent>
-              )}
-              {activeTab === "travel" && (
-                <TabsContent value="travel" className="mt-4">
-                  {race.status === "cancelled" ? (
-                    <CancelledTabNotice
-                      what="Travel search is unavailable"
-                      reason={race.cancellation_reason}
-                    />
-                  ) : (
-                    <TravelTab race={race} />
-                  )}
-                </TabsContent>
-              )}
-              {activeTab === "schedule" && (
-                <TabsContent value="schedule" className="mt-4">
-                  <div className="space-y-6">
-                    <RaceSessionTable sessions={raceFacts?.sessions ?? []} />
-                    <WeatherAndSchedule
-                      race={race}
-                      showGenericSchedule={false}
-                    />
-                  </div>
-                </TabsContent>
-              )}
-              {activeTab === "reviews" && (
-                <TabsContent value="reviews" className="mt-4">
-                  <ReviewSection raceId={race.id} />
-                </TabsContent>
-              )}
-              {activeTab === "itinerary" && (
-                <TabsContent value="itinerary" className="mt-4">
-                  <RaceItinerary race={race} />
-                </TabsContent>
+              <div className="space-y-8">
+                {keyFacts}
+                {parts.about}
+                {parts.circuitSummary}
+                {parts.guideLinks}
+                {guideSlug ? (
+                  <p>
+                    <Link
+                      href={`/guides/${guideSlug}`}
+                      className="text-sm font-medium underline underline-offset-4"
+                    >
+                      Read the guide
+                    </Link>
+                  </p>
+                ) : null}
+              </div>
+            </ErrorBoundary>
+          </RaceGuideSection>
+
+          {experience ? <RaceExperienceBand experience={experience} /> : null}
+
+          <RaceGuideSection id="tickets" title="Tickets" tone="stone">
+            <ErrorBoundary>
+              {ticketsClosedNotice ?? (
+                <TicketSection race={race} tickets={tickets} />
               )}
             </ErrorBoundary>
-          </div>
-        </Tabs>
-      </div>
+          </RaceGuideSection>
+
+          {seatsContent ? (
+            <RaceGuideSection
+              id="seats"
+              title={
+                circuitName ? `Where to sit at ${circuitName}` : "Where to sit"
+              }
+            >
+              <ErrorBoundary>
+                <div className="space-y-8">
+                  {grandstandHref ? (
+                    <div>
+                      <WhereToSit
+                        href={grandstandHref}
+                        circuitName={circuitName}
+                      />
+                      <RaceSeatViews circuitName={circuitName} />
+                    </div>
+                  ) : null}
+                  {parts.circuitInfo}
+                  {trackMap}
+                  {parts.history ? (
+                    <MoreDisclosure
+                      label="circuit history"
+                      summary="Show the circuit history"
+                      name="circuit-history"
+                    >
+                      {parts.history}
+                    </MoreDisclosure>
+                  ) : null}
+                  {parts.circuitGuide}
+                </div>
+              </ErrorBoundary>
+            </RaceGuideSection>
+          ) : null}
+
+          <RaceGuideSection id="weekend" title="Race weekend">
+            <ErrorBoundary>
+              <div className="space-y-8">
+                <RaceWeekendTimeline
+                  sessions={raceFacts?.sessions ?? []}
+                  otherRace={otherRace}
+                  singleDay={raceTickets.flags.singleDay}
+                  doubleHeader={raceTickets.flags.doubleHeader}
+                  circuitName={circuitName}
+                />
+                {parts.weekend}
+                {parts.howItWent ? (
+                  <MoreDisclosure
+                    label="how the race went"
+                    summary="Show how the last race went"
+                    name="how-it-went"
+                  >
+                    {parts.howItWent}
+                  </MoreDisclosure>
+                ) : null}
+                <WeatherAndSchedule race={race} showGenericSchedule={false} />
+                {!hasSessions && !(raceFacts?.sessions?.length ?? 0) ? (
+                  <p className="rg-small" data-session-times-note="">
+                    Session times aren&apos;t published yet. We add them when
+                    the organiser does.
+                  </p>
+                ) : null}
+              </div>
+            </ErrorBoundary>
+          </RaceGuideSection>
+
+          <RaceGuideSection
+            id="travel"
+            title="Getting there and where to stay"
+            tone="stone"
+          >
+            <ErrorBoundary>
+              {cancelled ? (
+                <CancelledNotice
+                  what="Travel search is unavailable"
+                  reason={race.cancellation_reason}
+                />
+              ) : (
+                <div className="space-y-8">
+                  <RaceTravelPlan
+                    window={stay}
+                    base={parts.planBase}
+                    airport={planAirport}
+                  />
+                  <TravelTab
+                    race={race}
+                    stay={stay}
+                    showFlights={!finished}
+                    fold={lean}
+                  />
+                  {parts.gettingThere}
+                  {parts.whereToStay && lean ? (
+                    <MoreDisclosure
+                      label="where to stay"
+                      summary={
+                        parts.whereToStayCount > 0
+                          ? `Show where to stay (${parts.whereToStayCount} ${parts.whereToStayCount === 1 ? "area" : "areas"})`
+                          : "Show where to stay"
+                      }
+                      name="where-to-stay"
+                    >
+                      {parts.whereToStay}
+                    </MoreDisclosure>
+                  ) : (
+                    parts.whereToStay
+                  )}
+                  {parts.gettingAround ? (
+                    <MoreDisclosure
+                      label="getting around"
+                      summary="Show how to get around on race weekend"
+                      name="getting-around"
+                    >
+                      {parts.gettingAround}
+                    </MoreDisclosure>
+                  ) : null}
+                  {attractionsList}
+                </div>
+              )}
+            </ErrorBoundary>
+          </RaceGuideSection>
+
+          {tipsContent ? (
+            <RaceGuideSection id="tips" title="Tips and FAQ">
+              <ErrorBoundary>
+                <div className="space-y-8">
+                  {fanTips}
+                  {hasFansSay ? (
+                    <MoreDisclosure
+                      label="what fans say"
+                      summary="Show what fans say"
+                      name="fans-say"
+                    >
+                      {parts.fansSay}
+                    </MoreDisclosure>
+                  ) : null}
+                  {hasReviews ? <ReviewSection raceId={race.id} /> : null}
+                </div>
+              </ErrorBoundary>
+            </RaceGuideSection>
+          ) : null}
+          <section
+            aria-labelledby="read-next-heading"
+            data-race-read-next=""
+            className="rg-endnote min-w-0"
+          >
+            <div className="rg-wrap">
+              <h2 id="read-next-heading" className="rg-h3">
+                Read next
+              </h2>
+              <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                {guideSlug ? (
+                  <li>
+                    <Link
+                      href={`/guides/${guideSlug}`}
+                      className="underline underline-offset-4"
+                    >
+                      Read the guide
+                    </Link>
+                  </li>
+                ) : null}
+                <li>
+                  <Link href="/races" className="underline underline-offset-4">
+                    All races
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </section>
+        </>
+      )}
 
       {/* Scroll to top button with improved accessibility */}
       {showScrollTop && (

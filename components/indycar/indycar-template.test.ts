@@ -50,19 +50,18 @@ describe("venue race page layout", () => {
       const links = [
         ...nav.slice(0, nav.indexOf("</nav>")).matchAll(/href="#([a-z-]+)"/g)
       ].map(match => match[1])
-      expect(links).toEqual(
-        [
-          "glance",
-          "tickets",
-          "where-to-sit",
-          "getting-there",
-          "weekend",
-          "tips",
-          "faq"
-        ].map(key => `indycar-race-${key}`)
-      )
+      // "What it's like" follows At a glance when the venue has the content.
+      if (links.includes("experience")) expect(links[1]).toBe("experience")
+      expect(links.filter(id => id !== "experience")).toEqual([
+        "glance",
+        "tickets",
+        "seats",
+        "weekend",
+        "travel",
+        "tips"
+      ])
       expect(nav.match(/aria-current="true"/g)).toHaveLength(1)
-      for (const id of [...links, "indycar-race-sources"]) {
+      for (const id of [...links, "sources"]) {
         expect(html).toContain(
           `<section id="${id}" aria-labelledby="${id}-heading"`
         )
@@ -91,7 +90,7 @@ describe("venue race page layout", () => {
         /\b\d{1,2} (?:May|July|March|December) 20\d\d/
       )
     }
-    expect(visible(indy)).toContain("About 21.6 km (13 miles)")
+    expect(visible(indy)).toContain("About 13 miles (21.6 km)")
   })
 
   it("keeps FAQ answers in the page with the first one open", () => {
@@ -143,10 +142,8 @@ describe("Indianapolis 500 page", () => {
       scheduleProvisional: false,
       lowestPrice: { amount: 55, currency: "USD", blankReason: null }
     })
-    expect(formatDistanceKm(805, { approximate: true, style: "long" })).toBe(
-      "about 805 km (500 miles)"
-    )
-    expect(visible(indy)).toContain("200 laps, about 805 km (500 miles)")
+    expect(formatDistanceKm(805, { style: "long" })).toBe("500 miles (805 km)")
+    expect(visible(indy)).toContain("200 laps, 500 miles (805 km)")
   })
 
   it("maps a stand only where its zone is known", () => {
@@ -250,8 +247,8 @@ describe("Barcelona page", () => {
     expect(barcelona).toContain("indycar-overview-1800.webp")
     expect(barcelona).toContain(INDYCAR_OVERVIEW_MOBILE_SRC[BCN.slug])
     const travel = barcelona.slice(
-      barcelona.indexOf('id="indycar-race-getting-there"'),
-      barcelona.indexOf('id="indycar-race-weekend"')
+      barcelona.indexOf('id="travel"'),
+      barcelona.indexOf('id="tips"')
     )
     expect(travel).toContain(
       `src="${INDYCAR_VENUE_PHOTOS[BCN.slug]["getting-there"]!.src}"`
@@ -276,7 +273,7 @@ describe("Barcelona page", () => {
 describe("missing and empty states", () => {
   it("fills every section for a venue with no photo, map or template", () => {
     const html = page(FIXTURE_VENUE)
-    expect(html.match(/data-indycar-part=/g)).toHaveLength(8)
+    expect(html.match(/data-indycar-part=/g)).toHaveLength(7)
     // The fixture venue has no outline either: the series card stands in.
     expect(html).toContain('data-indycar-art="card"')
     expect(html).toContain("data-race-image-fallback")
@@ -637,14 +634,14 @@ describe("Batch C photographs", () => {
       const set = INDYCAR_VENUE_PHOTOS[slug]!
       const html = page(venue)
       const travel = html.slice(
-        html.indexOf('id="indycar-race-getting-there"'),
-        html.indexOf('id="indycar-race-weekend"')
+        html.indexOf('id="travel"'),
+        html.indexOf('id="tips"')
       )
       expect(travel, slug).toContain(`src="${set["getting-there"]!.src}"`)
       expect(travel, slug).toContain("data-indycar-photo=")
       const sit = html.slice(
-        html.indexOf('id="indycar-race-where-to-sit"'),
-        html.indexOf('id="indycar-race-getting-there"')
+        html.indexOf('id="seats"'),
+        html.indexOf('id="weekend"')
       )
       const seated = set["where-to-sit"] ?? set.overview!
       expect(sit, slug).toContain(`src="${seated.src}"`)
@@ -752,5 +749,44 @@ describe("race page bundle", () => {
         file
       ).not.toMatch(/from ["']node:/)
     }
+  })
+})
+
+describe("venue race page tickets", () => {
+  const html = renderToStaticMarkup(
+    createElement(IndyCarRaceTemplate, {
+      venue: IMS,
+      raceName: "111th Running of the Indianapolis 500",
+      raceSlug: INDY_SLUG,
+      raceDate: "2027-05-30T16:00:00.000Z"
+    })
+  )
+  const closed = renderToStaticMarkup(
+    createElement(IndyCarRaceTemplate, {
+      venue: IMS,
+      raceSlug: INDY_SLUG,
+      raceDate: "2027-05-30T16:00:00.000Z",
+      closed: true
+    })
+  )
+
+  it("has one red buy button, watched by the nav, with its disclosure beside it", () => {
+    expect(html.match(/rg-btn-cta/g)).toHaveLength(1)
+    expect(html).toContain('data-race-buy="tickets"')
+    expect(visible(html)).toContain(
+      "Opens indianapolismotorspeedway.com. Official seller."
+    )
+  })
+
+  it("always renders the gift block with six cells", () => {
+    expect(html).toContain("Buying as a gift")
+    expect(html.match(/data-gift-cell=/g)).toHaveLength(6)
+    expect(visible(html)).toContain("Not published yet. Check")
+    expect(closed).toContain("Buying as a gift")
+  })
+
+  it("has no buy button once the race is closed", () => {
+    expect(closed).not.toContain("rg-btn-cta")
+    expect(closed).not.toContain("data-race-buy")
   })
 })

@@ -29,6 +29,7 @@ const RACE_REPORT =
   "https://www.indycar.com/news/2026/03/03-29-nics-barber-race"
 const STADIUM_JOURNEY =
   "https://www.stadiumjourney.com/stadiums/barber-motorsports-park-s2344"
+const IN_BIRMINGHAM = "https://inbirmingham.com/"
 const OILPRESSURE = "https://oilpressure.com/2026/03/27/barber-preview-15/"
 
 const source = (text: string, url: string): IndyCarSourceLink => ({
@@ -166,13 +167,13 @@ const RACE_PAGE: IndyCarRacePage = {
       { label: "TV", text: "FOX in the US", sourceUrl: INDYCAR_EVENT },
       {
         label: "Distance",
-        text: "Not announced yet. In 2026 the race was 90 laps, 333 km (207 miles).",
+        text: "Not announced yet. In 2026 the race was 90 laps, 207 miles (333 km).",
         wide: true,
         sourceUrl: INDYCAR_EVENT
       },
       {
         label: "Track",
-        text: "3.7 km (2.3 miles), 17 turns",
+        text: "2.3 miles (3.7 km), 17 turns",
         sourceUrl: INDYCAR_EVENT
       },
       {
@@ -538,7 +539,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       { label: "Type", text: "Permanent road course" },
       {
         label: "Length",
-        text: "3.7 km (2.3 miles)",
+        text: "2.3 miles (3.7 km)",
         sourceUrl: INDYCAR_EVENT_2026
       },
       { label: "Turns", text: "17", sourceUrl: INDYCAR_EVENT_2026 },
@@ -560,7 +561,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest airport",
-        text: "Birmingham-Shuttlesworth International Airport (BHM), about 23 km (14 miles)",
+        text: "Birmingham-Shuttlesworth International Airport (BHM), about 14 miles (23 km)",
         wide: true
       },
       {
@@ -581,14 +582,14 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Length:",
-              text: "3.7 km (2.3 miles), as published by IndyCar."
+              text: "2.3 miles (3.7 km), as published by IndyCar."
             },
             { lead: "Turns:", text: "17." },
             { lead: "Elevation change:", text: "about 24 m." },
             { lead: "Width:", text: "about 14 m." },
             {
               lead: "Race distance:",
-              text: "90 laps in 2026, 333 km (207 miles). The 2027 distance: Not announced yet."
+              text: "90 laps in 2026, 207 miles (333 km). The 2027 distance: Not announced yet."
             },
             { lead: "Seating:", text: "hillsides. No reserved grandstands." },
             { lead: "Lap record:", text: "Not listed yet." }
@@ -609,7 +610,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Birmingham-Shuttlesworth International Airport (BHM):",
-              text: "about 23 km (14 miles), the organiser's figure. Car hire, taxi or rideshare."
+              text: "about 14 miles (23 km), the organiser's figure. Car hire, taxi or rideshare."
             },
             {
               lead: "Hartsfield-Jackson Atlanta International Airport (ATL):",
@@ -622,12 +623,15 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         list: {
           title: "Parking",
           items: [
-            "Each ticket order includes one free on-site parking pass.",
+            "Each ticket order includes one free on-site parking pass. Reserve it at checkout, while passes last. Space is limited.",
             {
               lead: "Free off-site Sunday parking",
-              text: "at The Shops of Grand River in Leeds, with frequent shuttles from 7:00 AM to 7:00 PM."
+              text: "at The Shops of Grand River, 6200 Grand River Blvd E, Leeds, AL 35094, with frequent shuttles from 7:00 AM to 7:00 PM."
             },
-            { lead: "Rideshare drop-off", text: "is near Lot E." },
+            {
+              lead: "Rideshare drop-off",
+              text: "is near Lot E. Rideshare cars enter the park only if you show the rideshare app and a rideshare pass, which you need to get in advance."
+            },
             {
               lead: "Camping:",
               text: "Upper Lot D for tents and RVs. RVs can also pick their own spot on Hilltop and at Turn 14."
@@ -649,7 +653,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Free trams",
-              text: "run inside the park, with eight stops. The organiser suggests using them to explore."
+              text: "run inside the park from 7:30 AM until an hour after the last track session, with eight stops: Main Gate, Lot E / Fan Zone, Lot D / Turn 14, Turns 15/16 camping, the Garage, Lots B/C, Lot A and the museum. The organiser suggests using them to explore."
             },
             {
               lead: "Shuttles",
@@ -671,7 +675,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     blocks: [
       {
         paragraphs: [
-          "The organiser points fans to the Greater Birmingham Convention and Visitors Bureau and inBirmingham for places to stay."
+          [
+            "The organiser points fans to the Greater Birmingham Convention and Visitors Bureau and ",
+            link("inBirmingham", IN_BIRMINGHAM),
+            " for places to stay."
+          ]
         ]
       },
       {
@@ -687,7 +695,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "Greater Birmingham:",
-              text: "the Convention and Visitors Bureau and inBirmingham list places to stay. Distances and drive times to the park: Not listed yet."
+              text: [
+                "the Convention and Visitors Bureau and ",
+                link("inBirmingham", IN_BIRMINGHAM),
+                " list places to stay. Distances and drive times to the park: Not listed yet."
+              ]
             }
           ]
         }
@@ -715,7 +727,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How far is Birmingham airport?",
-      answer: "About 23 km (14 miles)."
+      answer: "About 14 miles (23 km)."
     },
     {
       question: "Is there a shuttle?",
@@ -724,7 +736,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How long is the track?",
-      answer: "3.7 km (2.3 miles), with 17 turns."
+      answer: "2.3 miles (3.7 km), with 17 turns."
     },
     { question: "Is there a lap record?", answer: "Not listed yet." },
     {
@@ -799,7 +811,7 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "plane",
       label: "Nearest airport",
       value: "Birmingham airport",
-      meta: "About 23 km (14 miles)"
+      meta: "About 14 miles (23 km)"
     },
     {
       icon: "ticket",

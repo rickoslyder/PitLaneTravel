@@ -1,4 +1,5 @@
 import type { IndyCarStandCard } from "@/content/indycar-venues/types"
+import { MoreDisclosure } from "@/components/races/guide/more-disclosure"
 import { seriesGrandstandsLabel } from "./indycar-format"
 
 /**
@@ -11,6 +12,28 @@ export function IndyCarWhereToWatch({
   stands: readonly IndyCarStandCard[]
 }) {
   if (stands.length === 0) return null
+  const visible = stands.slice(0, VISIBLE_STANDS)
+  const rest = stands.slice(VISIBLE_STANDS)
+  return (
+    <>
+      <StandList stands={visible} />
+      {rest.length > 0 ? (
+        <MoreDisclosure
+          label="seating areas"
+          count={stands.length}
+          name="where-to-watch"
+        >
+          <StandList stands={rest} />
+        </MoreDisclosure>
+      ) : null}
+    </>
+  )
+}
+
+/** Seating areas in view before "Show all N seating areas". */
+const VISIBLE_STANDS = 4
+
+function StandList({ stands }: { stands: readonly IndyCarStandCard[] }) {
   return (
     <ul
       aria-label={seriesGrandstandsLabel()}

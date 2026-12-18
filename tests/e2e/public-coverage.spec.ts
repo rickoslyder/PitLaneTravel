@@ -57,10 +57,46 @@ async function assertDocumentDoesNotHorizontallyOverflow(
   ).toBeLessThanOrEqual(metrics.innerWidth)
 }
 
-function coverageBadgeFor(page: Page, name: string) {
-  return page
-    .getByRole("heading", { name, exact: true })
-    .locator("xpath=following-sibling::*[@data-coverage-badge]")
+function raceCardFor(page: Page, name: string) {
+  return page.locator("[data-race-card]").filter({
+    has: page.getByRole("heading", { name, exact: true })
+  })
+}
+
+type PublicCoverageTierCase = (typeof PUBLIC_COVERAGE_TIER_CASES)[number]
+
+async function assertCardCoverage(page: Page, race: PublicCoverageTierCase) {
+  const card = raceCardFor(page, race.name)
+  await expect(card).toBeVisible()
+  await expect(card.getByText("No verified coverage", { exact: true })).toHaveCount(
+    0
+  )
+  await expect(card.getByText("No current offers", { exact: true })).toHaveCount(
+    0
+  )
+
+  const badge = card.locator("[data-coverage-badge]")
+  if (race.cardDepthLabel == null) {
+    await expect(badge).toHaveCount(0)
+    return
+  }
+
+  await expect(badge).toHaveCount(1)
+  await expect(badge).toBeVisible()
+  await expect(
+    badge.getByText(race.cardDepthLabel, { exact: true })
+  ).toBeVisible()
+  if (race.cardOfferLabel != null) {
+    await expect(
+      badge.getByText(race.cardOfferLabel, { exact: true })
+    ).toBeVisible()
+  } else {
+    await expect(
+      badge.getByText("Current offers", { exact: true })
+    ).toHaveCount(0)
+  }
+  await expect(badge).toHaveAttribute("data-coverage-tone", race.tone)
+  await expect(badge.getByText("full guide", { exact: false })).toHaveCount(0)
 }
 
 const UPCOMING_COVERAGE_CASES = PUBLIC_COVERAGE_TIER_CASES.filter(
@@ -126,37 +162,12 @@ test.describe("public coverage honesty", () => {
     ])
 
     for (const race of UPCOMING_COVERAGE_CASES) {
-      const badge = coverageBadgeFor(page, race.name)
-      await expect(badge).toBeVisible()
-      await expect(
-        badge.getByText(race.depthLabel, { exact: true })
-      ).toBeVisible()
-      await expect(
-        badge.getByText(race.offerLabel, { exact: true })
-      ).toBeVisible()
-      await expect(badge).toHaveAttribute("data-coverage-tone", race.tone)
-      await expect(badge.getByText("full guide", { exact: false })).toHaveCount(
-        0
-      )
-
-      if (race.offerLabel === "No current offers") {
-        await expect(
-          badge.getByText("Current offers", { exact: true })
-        ).toHaveCount(0)
-      }
+      await assertCardCoverage(page, race)
     }
 
     await selectRaceTiming(page, "Past")
     for (const race of PAST_COVERAGE_CASES) {
-      const badge = coverageBadgeFor(page, race.name)
-      await expect(badge).toBeVisible()
-      await expect(
-        badge.getByText(race.depthLabel, { exact: true })
-      ).toBeVisible()
-      await expect(
-        badge.getByText(race.offerLabel, { exact: true })
-      ).toBeVisible()
-      await expect(badge).toHaveAttribute("data-coverage-tone", race.tone)
+      await assertCardCoverage(page, race)
     }
     await selectRaceTiming(page, "Upcoming")
 
@@ -181,19 +192,11 @@ test.describe("public coverage honesty", () => {
 
     await page.setViewportSize({ width: 390, height: 844 })
     for (const race of UPCOMING_COVERAGE_CASES) {
-      const badge = coverageBadgeFor(page, race.name)
-      await expect(badge).toBeVisible()
-      await expect(
-        badge.getByText(race.depthLabel, { exact: true })
-      ).toBeVisible()
+      await assertCardCoverage(page, race)
     }
     await selectRaceTiming(page, "Past")
     for (const race of PAST_COVERAGE_CASES) {
-      const badge = coverageBadgeFor(page, race.name)
-      await expect(badge).toBeVisible()
-      await expect(
-        badge.getByText(race.depthLabel, { exact: true })
-      ).toBeVisible()
+      await assertCardCoverage(page, race)
     }
     await assertDocumentDoesNotHorizontallyOverflow(page, "mobile 390x844")
 
@@ -224,7 +227,7 @@ test.describe("public coverage honesty", () => {
 
     const expiredBadge = page.locator("[data-coverage-badge]").first()
     const freshness = page.locator("[data-freshness-note]").first()
-    const tabContent = page.locator("#tab-content")
+    const tabContent = page.locator("#glance")
 
     await expect(expiredBadge).toBeVisible()
     await expect(
@@ -232,7 +235,7 @@ test.describe("public coverage honesty", () => {
     ).toBeVisible()
     await expect(
       expiredBadge.getByText("No current offers", { exact: true })
-    ).toBeVisible()
+    ).toHaveCount(0)
     await expect(
       expiredBadge.getByText("Current offers", { exact: true })
     ).toHaveCount(0)
@@ -247,7 +250,7 @@ test.describe("public coverage honesty", () => {
     const tabBox = await tabContent.boundingBox()
     expect(expiredBadgeBox, "expired coverage badge bounds").toBeTruthy()
     expect(freshnessBox, "freshness note bounds").toBeTruthy()
-    expect(tabBox, "tab-content bounds").toBeTruthy()
+    expect(tabBox, "first section bounds").toBeTruthy()
     expect(expiredBadgeBox!.y).toBeLessThan(tabBox!.y)
     expect(freshnessBox!.y).toBeLessThan(tabBox!.y)
 

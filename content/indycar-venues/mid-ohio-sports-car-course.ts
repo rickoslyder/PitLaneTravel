@@ -31,6 +31,7 @@ const A_TO_Z = "https://www.midohio.com/azinfoguide"
 const FAN_GUIDE = "https://www.midohio.com/fanguide"
 const CAMPING = "https://www.midohio.com/camping"
 const FACILITY_MAP = "https://www.midohio.com/facilitymap"
+const PREFERRED_HOTEL = "https://www.midohio.com/info-m"
 const INDYCAR_EVENT_2027 = "https://www.indycar.com/Schedule/2027/Mid-Ohio"
 const INDYCAR_EVENT_2026 = "https://www.indycar.com/Schedule/2026/Mid-Ohio"
 const RACE_REPORT_2026 = "https://www.indycar.com/news/2026/07/07-05-mo-race"
@@ -86,7 +87,7 @@ const RACE_PAGE: IndyCarRacePage = {
       { label: "Race start", text: "Not listed yet" },
       {
         label: "Distance",
-        text: "Not listed yet for 2027. In 2026: 90 laps, about 327 km (203 miles).",
+        text: "Not listed yet for 2027. In 2026: 90 laps, about 203 miles (327 km).",
         wide: true
       },
       {
@@ -394,7 +395,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "The 2026 race was on Sunday, July 5, 2026, over 90 laps, about 327 km (203 miles). It had no cautions."
+          "The 2026 race was on Sunday, July 5, 2026, over 90 laps, about 203 miles (327 km). It had no cautions."
         ]
       },
       {
@@ -500,7 +501,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       { label: "Address", text: "7721 Steam Corners Road (CR 37), Lexington, OH 44904" },
       {
         label: "Length",
-        text: "3.634 km (2.3 miles), 13 turns, IndyCar layout",
+        text: "2.3 miles (3.634 km), 13 turns, IndyCar layout",
         sourceUrl: INDYCAR_EVENT_2027
       },
       { label: "Site", text: "380 acres (154 hectares)" },
@@ -524,7 +525,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Length:",
-              text: "3.634 km (2.3 miles), 13 turns, as published by IndyCar."
+              text: "2.3 miles (3.634 km), 13 turns, as published by IndyCar."
             },
             {
               lead: "Surface and setting:",
@@ -533,11 +534,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             { lead: "Pit lane:", text: "the pit-lane entry is tricky." },
             {
               lead: "Other layout:",
-              text: "the facility also has a 3.862 km (2.4 mile) layout with 15 turns."
+              text: "the facility also has a 2.4 mile (3.862 km) layout with 15 turns."
             },
             {
               lead: "Race distance:",
-              text: "90 laps in 2026, about 327 km (203 miles). 2027: Not listed yet."
+              text: "90 laps in 2026, about 203 miles (327 km). 2027: Not listed yet."
             },
             { lead: "Lap record:", text: "Not listed yet." },
             {
@@ -569,7 +570,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "Airports named by the circuit:",
-              text: "Cleveland Hopkins, John Glenn Columbus and Mansfield Lahm (small aircraft)."
+              text: "Cleveland Hopkins (hire a car and take I-71 south), John Glenn Columbus (hire a car and take I-71 to exit 165, OH-97) and Mansfield Lahm (small aircraft)."
             },
             {
               lead: "Gates:",
@@ -588,11 +589,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         table: {
           columns: ["Airport", "Distance", "Drive time"],
           rows: [
-            ["John Glenn Columbus (CMH)", "99.4 km (62 miles)", "About 81 minutes"],
-            ["Cleveland Hopkins (CLE)", "129.6 km (81 miles)", "About 100 minutes"],
+            ["John Glenn Columbus (CMH)", "62 miles (99.4 km)", "About 81 minutes"],
+            ["Cleveland Hopkins (CLE)", "81 miles (129.6 km)", "About 100 minutes"],
             [
               "Mansfield Lahm (MFD), small aircraft",
-              "28.4 km (18 miles)",
+              "18 miles (28.4 km)",
               "About 34 minutes"
             ]
           ]
@@ -609,7 +610,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Parking:",
-              text: "general parking is free, in the southeast near Gate 3."
+              text: "general parking is free, in the southeast near Gate 3. Motorcycles can park in the infield without a pass. Disabled parking is in the infield and along the Boulevard."
             },
             { lead: "Infield passes:", text: "limited, and you need a spectator ticket." },
             { lead: "Shuttles:", text: "run at most events. 2027: Not listed yet." },
@@ -641,18 +642,18 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Lexington:",
-              text: "about 5.8 km (3.6 miles), about 9 minutes by car."
+              text: "about 3.6 miles (5.8 km), about 9 minutes by car."
             },
             {
               lead: "Bellville and Mansfield:",
-              text: "about 11.3 km (7 miles), about 19 minutes by car."
+              text: "about 7 miles (11.3 km), about 19 minutes by car. The track's preferred hotel, the Quality Inn & Suites Bellville-Mansfield, is about 7 miles (11 km) away."
             }
           ]
         }
       },
       {
         paragraphs: [
-          "The circuit points to Destination Mansfield for places to stay: 800-642-8282. Hotel names and rates: Not listed yet. Mid-Ohio has no official accommodation list for the IndyCar race beyond that."
+          "The circuit points to Destination Mansfield for places to stay: 800-642-8282. Rates: Not listed yet. Mid-Ohio has no official accommodation list for the IndyCar race beyond that and its one preferred hotel."
         ]
       },
       {
@@ -683,11 +684,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     {
       question: "How far is it from Columbus airport?",
       answer:
-        "About 99.4 km (62 miles), about 81 minutes by road. The circuit says Columbus is about 1 hour away."
+        "About 62 miles (99.4 km), about 81 minutes by road. The circuit says Columbus is about 1 hour away."
     },
     {
       question: "How long is the track?",
-      answer: "3.634 km (2.3 miles), with 13 turns."
+      answer: "2.3 miles (3.634 km), with 13 turns."
     },
     {
       question: "Is there camping?",
@@ -709,8 +710,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           source("fan guide", FAN_GUIDE),
           ", ",
           source("camping", CAMPING),
+          ", ",
+          source("facility map", FACILITY_MAP),
           " and ",
-          source("facility map", FACILITY_MAP)
+          source("preferred hotel", PREFERRED_HOTEL)
         ]
       },
       {
@@ -867,13 +870,16 @@ const TEMPLATE: IndyCarTemplate = {
       code: "CMH",
       name: "John Glenn Columbus",
       distanceKm: 99.4,
-      notes: ["About 81 minutes by road."]
+      notes: [
+        "About 81 minutes by road.",
+        "Hire a car and take I-71 to exit 165 (OH-97)."
+      ]
     },
     {
       code: "CLE",
       name: "Cleveland Hopkins",
       distanceKm: 129.6,
-      notes: ["About 100 minutes by road."]
+      notes: ["About 100 minutes by road.", "Hire a car and take I-71 south."]
     },
     {
       code: "MFD",
@@ -887,7 +893,7 @@ const TEMPLATE: IndyCarTemplate = {
     {
       name: "Bellville and Mansfield",
       distanceKm: 11.3,
-      note: "About 19 minutes by car."
+      note: "About 19 minutes by car. The track's preferred hotel, the Quality Inn & Suites Bellville-Mansfield, is about 7 miles (11 km) away."
     }
   ],
   travelModes: [

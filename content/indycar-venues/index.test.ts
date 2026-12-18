@@ -388,7 +388,7 @@ describe("Barcelona guide", () => {
 
   it("uses the one distance line wherever it says how far the circuit is", () => {
     const distance = BARCELONA.BARCELONA_CITY_DISTANCE_TEXT
-    expect(distance).toMatch(/^About \d+–\d+ km \(\d+–\d+ miles\)$/)
+    expect(distance).toMatch(/^About \d+–\d+ miles \(\d+–\d+ km\)$/)
     const raceRows = race.atAGlance.rows.filter(row => row.label === "Distance from Barcelona")
     const circuitRows = circuit.atAGlance.rows.filter(row => row.label === "Distance from Barcelona")
     expect(raceRows).toEqual([{ label: "Distance from Barcelona", text: distance, wide: true }])

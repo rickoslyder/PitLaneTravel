@@ -137,13 +137,27 @@ describe("Dutch TT tickets", () => {
   })
 
   it("leaves another race's stored row as it is", () => {
-    const html = ticketsTab(dutchRace("grand-prix-of-spain-2027-motogp-2027"))
+    const html = ticketsTab(dutchRace("grand-prix-of-japan-2027-motogp-2027"))
     expect(html).toContain("Not on sale yet")
   })
 
-  it("names the filter and keeps day pills readable", () => {
-    const html = ticketsTab(dutchRace())
-    expect(html).toContain('aria-label="Ticket type"')
+  it("shows the December 15 on-sale check in place of a stored not-on-sale row", () => {
+    for (const slug of [
+      "canadian-grand-prix-2027-f1-2027",
+      "grand-prix-of-spain-2027-motogp-2027"
+    ]) {
+      const html = ticketsTab(dutchRace(slug))
+      expect(html, slug).toContain("checked December 15, 2026")
+      expect(html, slug).toContain("On sale")
+      expect(html, slug).not.toMatch(/Not on sale yet|16 Nov 2026/)
+    }
+  })
+
+  it("shows no search or filter for a short list, and keeps day pills readable", () => {
+    // Japan keeps its stored row; Dutch TT's is replaced by the checked sale.
+    const html = ticketsTab(dutchRace("grand-prix-of-japan-2027-motogp-2027"))
+    expect(html).not.toContain('aria-label="Ticket type"')
+    expect(html).not.toContain("Search tickets")
     expect(html).not.toMatch(/capitalize[^"]*opacity-50/)
     expect(html).toContain("not included")
   })

@@ -75,11 +75,11 @@ export function formatTravelDistance(
   return withMiles(displayKm, style)
 }
 
-/** Map tags use a middle dot, not brackets: "29 km · 18 miles". */
+/** Map tags use a middle dot, not brackets: "18 miles · 29 km". */
 export function formatTravelMapDistance(displayKm: string): string {
   return withMiles(displayKm, "short").replace(
-    /\s*\(([^)]+ miles?)\)/g,
-    " · $1"
+    /(\d[^()]*?miles?) \(([^)]*km)\)/g,
+    "$1 · $2"
   )
 }
 

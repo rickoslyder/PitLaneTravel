@@ -59,7 +59,7 @@ export const ROAD_AMERICA_2027_DISPLAY_TITLE = "Road America 2027"
 
 /** Track length as IndyCar publishes it, in miles. */
 export const ROAD_AMERICA_TRACK_LENGTH_MILES = 4.014
-/** The same length, kilometres first: "6.460 km (4 miles)". */
+/** The same length, kilometres first: "4 miles (6.460 km)". */
 export const ROAD_AMERICA_TRACK_LENGTH_TEXT = publishedTrackLength(
   ROAD_AMERICA_TRACK_LENGTH_MILES
 )
@@ -528,7 +528,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest airport",
-        text: "Sheboygan County Memorial Airport (SBM) for small aircraft, about 18.5 km (11 miles)",
+        text: "Sheboygan County Memorial Airport (SBM) for small aircraft, about 11 miles (18.5 km)",
         wide: true
       },
       {
@@ -589,7 +589,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "From Green Bay or Minneapolis:",
-              text: "take I-43 south, exit onto Highway 23 west to Plymouth, then Highway 67 north for 5.6 km (3.5 miles)."
+              text: "take I-43 south, exit onto Highway 23 west to Plymouth, then Highway 67 north for 3.5 miles (5.6 km)."
             },
             {
               lead: "From Milwaukee or Chicago:",
@@ -616,16 +616,16 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         table: {
           columns: ["Airport", "Distance", "Drive time"],
           rows: [
-            ["Milwaukee Mitchell International (MKE)", "101.7 km (63 miles)", "About 60 minutes"],
-            ["Appleton International (ATW)", "104.8 km (65 miles)", "About 45 minutes"],
+            ["Milwaukee Mitchell International (MKE)", "63 miles (101.7 km)", "About 60 minutes"],
+            ["Appleton International (ATW)", "65 miles (104.8 km)", "About 45 minutes"],
             [
               "Green Bay Austin Straubel International (GRB)",
-              "89.6 km (56 miles)",
+              "56 miles (89.6 km)",
               "About 60 minutes"
             ],
             [
               "Sheboygan County Memorial (SBM), small aircraft",
-              "18.5 km (11 miles)",
+              "11 miles (18.5 km)",
               "About 10 minutes"
             ]
           ]
@@ -646,7 +646,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "Preferred parking:",
-              text: "US$35, Thursday to Sunday, with walk-in paddock access."
+              text: "US$35, Thursday to Sunday, with walk-in paddock access. It is near the VIP Tower."
             },
             {
               lead: "Club parking:",
@@ -677,15 +677,15 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Elkhart Lake:",
-              text: "about 4.9 km (3.0 miles), about 8 minutes by car. A village next to the track."
+              text: "about 3.0 miles (4.9 km), about 8 minutes by car. A village next to the track."
             },
             {
               lead: "Plymouth:",
-              text: "about 7.8 km (4.8 miles), about 10 minutes by car. A town on the Highway 23 and Highway 67 route."
+              text: "about 4.8 miles (7.8 km), about 10 minutes by car. A town on the Highway 23 and Highway 67 route."
             },
             {
               lead: "Sheboygan:",
-              text: "about 29.0 km (18 miles), about 27 minutes by car. A lakeshore city off I-43."
+              text: "about 18 miles (29.0 km), about 27 minutes by car. A lakeshore city off I-43."
             }
           ]
         }
@@ -733,7 +733,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How far is it from Milwaukee airport?",
-      answer: "About 101.7 km (63 miles), about 60 minutes by road."
+      answer: "About 63 miles (101.7 km), about 60 minutes by road."
     },
     {
       question: "How long is the track?",

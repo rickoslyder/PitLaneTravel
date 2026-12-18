@@ -372,8 +372,8 @@ describe("Phoenix guide", () => {
     expect(venue.eventName).toBe("IndyCar Phoenix 2027")
   })
 
-  it("ends the US$89 offer on December 25, 2026, wherever the price appears", () => {
-    expect(PHOENIX.PHOENIX_OFFER_ENDS).toBe("December 25, 2026")
+  it("ends the US$89 offer on January 4, 2027, wherever the price appears", () => {
+    expect(PHOENIX.PHOENIX_OFFER_ENDS).toBe("January 4, 2027")
     const template = venue.template!
     // A tile shows its value and its meta together, so both are read together.
     const shown = [
@@ -434,7 +434,7 @@ describe("Phoenix guide", () => {
     expect(
       circuit.atAGlance.rows.find(row => row.label === "Where")?.text
     ).toBe(
-      "Avondale, Arizona, USA, about 10 km (6 miles) south of I-10. Venue address: 7602 Jimmie Johnson Dr., Avondale, AZ 85323"
+      "Avondale, Arizona, USA, about 6 miles (10 km) south of I-10. Venue address: 7602 Jimmie Johnson Dr., Avondale, AZ 85323"
     )
     // The 2026 winner is the known result.
     expect(official).toContain("Josef Newgarden (Penske)")
@@ -497,7 +497,7 @@ describe("Arlington guide", () => {
     expect(
       circuit.atAGlance.rows.find(row => row.label === "Nearest airports")?.text
     ).toBe(
-      "Dallas Fort Worth International Airport (DFW), about 20.9 km (13 miles), and Dallas Love Field (DAL), about 34.7 km (22 miles)."
+      "Dallas Fort Worth International Airport (DFW), about 13 miles (20.9 km), and Dallas Love Field (DAL), about 22 miles (34.7 km)."
     )
   })
 
@@ -1045,7 +1045,7 @@ describe("batch A templates", () => {
           expect(
             JSON.stringify(venue.circuitGuide),
             `${venue.slug}: ${area.name}`
-          ).toContain(`about ${area.distanceKm.toFixed(1)} km`)
+          ).toContain(`(${area.distanceKm.toFixed(1)} km)`)
         }
       }
       // No batch A photograph or map is cleared yet.

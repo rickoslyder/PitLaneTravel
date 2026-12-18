@@ -16,6 +16,22 @@ declare global {
   var _client: ReturnType<typeof postgres> | undefined
 }
 
+// DATABASE_URL points at the Supabase connection pooler, which runs in
+// transaction mode and routes each statement to whichever backend is free.
+// postgres-js prepares statements by default; a prepared Parse/Bind pair can
+// then land on a different backend than the one it was prepared on, and the
+// query hangs waiting for a response instead of erroring. During `next build`
+// every DB-backed page hits this pool concurrently (no shared cache), so a
+// single hang pushes the affected page past Next's 60s static-generation
+// limit. `prepare: false` uses the simple query protocol, which has no
+// backend affinity and is the documented fix for transaction-mode poolers.
+const poolOptions = {
+  max: 5,
+  idle_timeout: 20,
+  connect_timeout: 10,
+  prepare: false
+}
+
 // Connection function with pooling
 function createConnection() {
   const connectionString = requiredServerEnv("DATABASE_URL")
@@ -24,11 +40,7 @@ function createConnection() {
   if (process.env.NODE_ENV === "production") {
     if (!global._db) {
       console.log("[DB] Initializing production database connection...")
-      global._client = postgres(connectionString, {
-        max: 5,
-        idle_timeout: 20,
-        connect_timeout: 10
-      })
+      global._client = postgres(connectionString, poolOptions)
       global._db = drizzle(global._client, { schema })
     }
     return global._db
@@ -37,11 +49,7 @@ function createConnection() {
   // In development, use module-level singleton
   if (!global._db) {
     console.log("[DB] Initializing development database connection...")
-    global._client = postgres(connectionString, {
-      max: 5,
-      idle_timeout: 20,
-      connect_timeout: 10
-    })
+    global._client = postgres(connectionString, poolOptions)
     global._db = drizzle(global._client, { schema })
   }
   return global._db

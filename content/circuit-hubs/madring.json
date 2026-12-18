@@ -1,7 +1,11 @@
 {
   "slug": "madring",
   "sources": [
-    "https://www.madring.com/en/how-to-get-there"
+    "https://www.madring.com/en/how-to-get-there",
+    "https://www.madring.com/en/faqs",
+    "https://www.metromadrid.es/en/linea/linea-8",
+    "https://www.aena.es/en/adolfo-suarez-madrid-barajas/getting-there/underground.html",
+    "https://www.aena.es/en/adolfo-suarez-madrid-barajas/getting-there/trains.html"
   ],
   "keyFacts": {
     "nearestAirports": [
@@ -39,7 +43,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Madring is a new street and road circuit around the IFEMA exhibition centre in north-east Madrid, close to Barajas airport. It hosts the F1 Spanish Grand Prix. There's no parking on site, so plan on public transport. Checked November 29, 2026.",
+      "intro": "Madring is a new street and road circuit around the IFEMA exhibition centre in north-east Madrid, close to Barajas airport. It hosts the F1 Spanish Grand Prix. The organiser asks fans to use public transport, as there's no general parking at the circuit. The details below are the organiser's for the 2027 Grand Prix. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -56,9 +60,25 @@
           "kind": "airports"
         },
         {
+          "id": "from-the-airport",
+          "title": "From the airport",
+          "intro": "Metro Line 8 runs from Nuevos Ministerios through the airport to Aeropuerto T4 and calls at Feria de Madrid for MADRING South. The airport's own pages give the Metro as running 06:05 to 02:00 every day, with the last departure at 01:33 from each terminus and a €3 airport supplement on top of the zone A fare.",
+          "items": [
+            {
+              "label": "Airport Metro stations",
+              "text": "Aeropuerto T1-T2-T3 (Terminal 2, floor 1) and Aeropuerto T4 (Terminal 4, floor -1)."
+            },
+            {
+              "label": "Cercanías C-1",
+              "text": "From Terminal T4 to Príncipe Pío via Atocha and Chamartín, where you change for Valdebebas. The airport's page gives the one-way fare for 1–2 zones as €1.70, and the ride is free for passengers with an AVE ticket connecting with a flight."
+            }
+          ],
+          "body": null
+        },
+        {
           "id": "metro",
           "title": "Metro",
-          "intro": null,
+          "intro": "Line 8 runs between Nuevos Ministerios and Aeropuerto T4, and Line 4 also serves the area. The Metro is open 6:00 AM to 1:30 AM every day of the year.",
           "items": [
             {
               "label": "Line 8",
@@ -67,6 +87,22 @@
             {
               "label": "Line 4",
               "text": "Canillas, Mar de Cristal and San Lorenzo."
+            },
+            {
+              "label": "Access A, B and C1",
+              "text": "Feria de Madrid (Line 8)."
+            },
+            {
+              "label": "Access C2",
+              "text": "Mar de Cristal (Lines 8 and 4)."
+            },
+            {
+              "label": "Access D",
+              "text": "Valdebebas transport hub (C-1) or San Lorenzo (Line 4)."
+            },
+            {
+              "label": "Access E",
+              "text": "Valdebebas transport hub (C-1)."
             }
           ],
           "body": "Check which station is closest to your gate."
@@ -74,16 +110,29 @@
         {
           "id": "cercanias",
           "title": "Cercanías",
-          "intro": "Line C-1 (Airport T4 – Chamartín – Clara Campoamor) runs to Valdebebas for MADRING North. Line C-2 also serves the area.",
+          "intro": "Line C-1 (Airport T4 – Chamartín – Clara Campoamor) runs to Valdebebas for MADRING North, the most direct route and the closest to the North Fan Zone. Connections from Atocha, Recoletos or Nuevos Ministerios, changing at Chamartín. The organiser's map also lists lines C-2, C-3, C-4, C-7, C-8 and C-10 as serving the Madrid area, with connections highlighted at Sol, Atocha, Nuevos Ministerios, Chamartín and Airport T4.",
           "items": null,
           "body": null
         },
         {
           "id": "no-parking",
-          "title": "No parking",
-          "intro": "There's no parking on site, apart from spaces for people with reduced mobility (see the circuit's accessibility page). Taxis and private hire cars are available.",
-          "items": null,
-          "body": null
+          "title": "Parking",
+          "intro": "The organiser asks fans not to drive. There's no general parking inside the circuit, apart from spaces for people with reduced mobility (see the circuit's accessibility page), and the access routes will be congested. Two car parks can be booked instead.",
+          "items": [
+            {
+              "label": "Parking Metropolitano",
+              "text": "3.7 miles (6 km) from the circuit, with a free shuttle service to the venue."
+            },
+            {
+              "label": "Parking Mowiz",
+              "text": "Next to the circuit, with a limited number of spaces for Grand Prix attendees."
+            },
+            {
+              "label": "Admission",
+              "text": "Parking admission is per vehicle, and the car parks are not supervised, so don't leave valuables in view."
+            }
+          ],
+          "body": "Taxis and private hire cars are available, with designated pick-up and drop-off areas."
         }
       ]
     },
@@ -103,9 +152,25 @@
             },
             {
               "text": "Event shuttle buses run from Plaza de Castilla, Canillejas, Avenida de América and the Metropolitano stadium."
+            },
+            {
+              "label": "Access A, B and C1",
+              "text": "Lines 73, 112, 122 and SE709, with the stop at Feria de Madrid, a 5–10 minute walk."
+            },
+            {
+              "label": "Access C2",
+              "text": "Lines 104, 112 and 171, with the stop at Mar de Cristal, a 15–20 minute walk."
+            },
+            {
+              "label": "Access D and E",
+              "text": "Lines 171, 174 and BR1, with the stop at Fuerzas Armadas – Francisco Umbral, a 5–10 minute walk."
+            },
+            {
+              "label": "Shuttle bus",
+              "text": "For Access A, B and C1 it leaves from Canillejas metro station (Line 5); for Access D and E it leaves from Plaza de Castilla toward Valdebebas."
             }
           ],
-          "body": null
+          "body": "Taxis and private hire cars drop off on Avenida de los Andes opposite El Corte Inglés or Avenida de las Naciones for Access A, B and C1, a 10–15 minute walk, and on Avenida de las Fuerzas Armadas or at the Valdebebas Interchange for Access D and E, also a 10–15 minute walk."
         },
         {
           "id": "race-day-tips",
@@ -116,7 +181,13 @@
               "text": "Check whether your gate is on the MADRING North or South side before you pick a station."
             },
             {
-              "text": "Don't drive. There's no public parking."
+              "text": "You can't move between the North and South zones inside the circuit, so go straight to the zone on your ticket."
+            },
+            {
+              "text": "Don't drive unless you've booked one of the two car parks. There's no general parking at the circuit."
+            },
+            {
+              "text": "The venue is open 08:00 to 19:30, and there's no re-entry once your ticket is validated."
             }
           ],
           "body": null

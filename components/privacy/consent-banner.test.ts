@@ -21,7 +21,10 @@ describe("consent banner markup", () => {
       onCloseSettings: noop
     })
 
-    expect(html).toMatch(/<h2[^>]*>Usage analytics<\/h2>/)
+    expect(html).toMatch(
+      /<p[^>]*id="analytics-consent-heading"[^>]*>Usage analytics<\/p>/
+    )
+    expect(html).not.toMatch(/<h2[^>]*>Usage analytics/)
     expect(html).toMatch(/nonessential usage analytics/)
     expect(html).toMatch(/PostHog/)
     expect(html).toMatch(/Google/)
@@ -150,9 +153,11 @@ describe("consent banner markup", () => {
     expect(outer).toMatch(/\bborder-brand\b/)
     expect(outer).toMatch(/sm:left-auto/)
     expect(outer).toMatch(/sm:w-\[min\(32rem,calc\(100%-1rem\)\)\]/)
-    expect(html).toMatch(/@media \(min-width: 1280px\)/)
+    expect(html).toMatch(/@media \(min-width: 768px\)/)
     expect(html).toMatch(/left: 0\.75rem/)
-    expect(html).toMatch(/width: 22rem/)
+    expect(html).toMatch(/width: 360px/)
+    expect(html).toMatch(/scroll-padding-bottom: var\(--consent-height/)
+    expect(html).toMatch(/padding-bottom: var\(--consent-height/)
     expect(html).toMatch(/max-width: calc\(100% - 1\.5rem\)/)
     expect(html).toMatch(/data-analytics-consent-actions/)
     expect(outer).not.toMatch(/\bpb-(1[6-9]|[2-9]\d)\b/)

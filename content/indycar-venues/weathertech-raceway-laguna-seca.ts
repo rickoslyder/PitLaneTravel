@@ -141,7 +141,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Airport",
-        text: "Monterey Regional Airport (MRY), 11.3 km (7 miles)",
+        text: "Monterey Regional Airport (MRY), 7 miles (11.3 km)",
         wide: true,
         sourceUrl: HOW_TO_GET_HERE
       }
@@ -530,7 +530,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       { label: "Where", text: "Monterey, California", wide: true },
       {
         label: "Length",
-        text: "3.602 km (2.2 miles), 11 turns",
+        text: "2.2 miles (3.602 km), 11 turns",
         sourceUrl: INDYCAR_EVENT_2027
       },
       { label: "Opened", text: "1957", sourceUrl: SEASON_PREVIEW },
@@ -542,7 +542,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest airport",
-        text: "Monterey Regional Airport (MRY), 11.3 km (7 miles)",
+        text: "Monterey Regional Airport (MRY), 7 miles (11.3 km)",
         wide: true,
         sourceUrl: HOW_TO_GET_HERE
       },
@@ -564,7 +564,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Length:",
-              text: "3.602 km (2.2 miles), as published by IndyCar."
+              text: "2.2 miles (3.602 km), as published by IndyCar."
             },
             { lead: "Turns:", text: "11." },
             {
@@ -575,7 +575,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
               lead: "The Corkscrew:",
               text: "Turns 8 and 8A. IndyCar's event page describes a six-storey drop over about 137 m (0.1 miles)."
             },
-            { lead: "2026 race:", text: "95 laps, 342.2 km (213 miles)." },
+            { lead: "2026 race:", text: "95 laps, 213 miles (342.2 km)." },
             {
               lead: "IndyCar winners here, per IndyCar's list:",
               text: "Colton Herta in 2019 and 2021, Alex Palou in 2022, 2024 and 2025, Scott Dixon in 2023 and Scott McLaughlin in 2026. The list shows no 2020 race."
@@ -624,11 +624,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         table: {
           columns: ["Airport", "Distance", "By road"],
           rows: [
-            ["Monterey Regional (MRY)", "11.3 km (7 miles)", "Not listed yet"],
-            ["San Jose (SJC)", "120.7 km (75 miles)", "About 97 minutes"],
-            ["San Francisco (SFO)", "172.2 km (107 miles)", "About 132 minutes"],
-            ["Oakland (OAK)", "170.6 km (106 miles)", "About 133 minutes"],
-            ["Sacramento (SMF)", "175.4 km (109 miles)", "Not listed yet"]
+            ["Monterey Regional (MRY)", "7 miles (11.3 km)", "Not listed yet"],
+            ["San Jose (SJC)", "75 miles (120.7 km)", "About 97 minutes"],
+            ["San Francisco (SFO)", "107 miles (172.2 km)", "About 132 minutes"],
+            ["Oakland (OAK)", "106 miles (170.6 km)", "About 133 minutes"],
+            ["Sacramento (SMF)", "109 miles (175.4 km)", "Not listed yet"]
           ]
         }
       },
@@ -700,11 +700,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Monterey:",
-              text: "about 16.6 km (10 miles), about 20 minutes by car."
+              text: "about 10 miles (16.6 km), about 20 minutes by car."
             },
             {
               lead: "Salinas:",
-              text: "about 19.6 km (12 miles), about 21 minutes by car, east of the track on Monterey-Salinas Highway (route 68)."
+              text: "about 12 miles (19.6 km), about 21 minutes by car, east of the track on Monterey-Salinas Highway (route 68)."
             }
           ]
         }
@@ -736,10 +736,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       question: "Where is the entrance on race days?",
       answer: "South Boundary Road, Monterey, California 93940."
     },
-    { question: "How far is Monterey airport?", answer: "11.3 km (7 miles)." },
+    { question: "How far is Monterey airport?", answer: "7 miles (11.3 km)." },
     {
       question: "How far is San Francisco airport?",
-      answer: "172.2 km (107 miles), about 132 minutes by road in normal traffic."
+      answer: "107 miles (172.2 km), about 132 minutes by road in normal traffic."
     },
     {
       question: "Is parking included?",
@@ -753,7 +753,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How long is the track?",
-      answer: "3.602 km (2.2 miles), with 11 turns."
+      answer: "2.2 miles (3.602 km), with 11 turns."
     },
     {
       question: "What is the Corkscrew?",
@@ -858,7 +858,7 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "plane",
       label: "Nearest airport",
       value: "Monterey Regional Airport (MRY)",
-      meta: "11.3 km (7 miles)"
+      meta: "7 miles (11.3 km)"
     },
     {
       icon: "parking",

@@ -11,25 +11,25 @@ import {
   E2E_RACE_SLUG
 } from "./fixtures"
 
-async function boxFollowsHeroAndPrecedesTickets(
+async function boxFollowsHeroAndTickets(
   page: import("@playwright/test").Page
 ) {
   const order = await page.evaluate(() => {
     const hero = document.querySelector("h1")
     const tips = document.querySelector("[data-fan-tips]")
-    const tickets = document.getElementById("tab-content")
+    const tickets = document.getElementById("tickets")
     const following = Node.DOCUMENT_POSITION_FOLLOWING
     return {
       tipsAfterHero: Boolean(
         hero && tips && hero.compareDocumentPosition(tips) & following
       ),
-      ticketsAfterTips: Boolean(
-        tips && tickets && tips.compareDocumentPosition(tickets) & following
+      tipsAfterTickets: Boolean(
+        tips && tickets && tickets.compareDocumentPosition(tips) & following
       )
     }
   })
   expect(order.tipsAfterHero).toBe(true)
-  expect(order.ticketsAfterTips).toBe(true)
+  expect(order.tipsAfterTickets).toBe(true)
 }
 
 test.describe("what fans wish they'd known", () => {
@@ -73,7 +73,7 @@ test.describe("what fans wish they'd known", () => {
     await expect(qatarSource).toHaveAttribute("href", "https://redd.it/1h4b6e8")
     await expect(qatarSource).toHaveAttribute("target", "_blank")
     await expect(qatarSource).toHaveAttribute("rel", "noopener noreferrer")
-    await boxFollowsHeroAndPrecedesTickets(page)
+    await boxFollowsHeroAndTickets(page)
 
     const abuDhabi = await page.goto(`/races/${E2E_FAN_TIPS_ABU_DHABI_SLUG}`)
     expect(abuDhabi?.ok()).toBeTruthy()
@@ -127,7 +127,7 @@ test.describe("what fans wish they'd known", () => {
     )
     await expect(abuDhabiSource).toHaveAttribute("target", "_blank")
     await expect(abuDhabiSource).toHaveAttribute("rel", "noopener noreferrer")
-    await boxFollowsHeroAndPrecedesTickets(page)
+    await boxFollowsHeroAndTickets(page)
 
     const lasVegas = await page.goto(`/races/${E2E_FAN_TIPS_LAS_VEGAS_SLUG}`)
     expect(lasVegas?.ok()).toBeTruthy()
@@ -164,7 +164,7 @@ test.describe("what fans wish they'd known", () => {
       "href",
       "https://f1lasvegasgp.com/plan/f1-az-guide/"
     )
-    await boxFollowsHeroAndPrecedesTickets(page)
+    await boxFollowsHeroAndTickets(page)
 
     const other = await page.goto(`/races/${E2E_RACE_SLUG}`)
     expect(other?.ok()).toBeTruthy()

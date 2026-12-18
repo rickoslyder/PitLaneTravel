@@ -23,6 +23,7 @@ const PUBLIC_PAGES = [
 const CLIENT_SURFACES = [
   "components/races/RaceDetailsPage.tsx",
   "components/races/RaceCard.tsx",
+  "components/races/race-listing-card-view.tsx",
   "components/races/RaceGrid.tsx",
   "components/races/RacesPage.tsx",
   "components/landing/upcoming-races.tsx"
@@ -84,7 +85,8 @@ describe("public coverage wiring source contract", () => {
     expect(details).toMatch(/FreshnessNote/)
     const badgeAt = details.indexOf("<CoverageBadge")
     const noteAt = details.indexOf("<FreshnessNote")
-    const tabsAt = details.search(/id=["']tab-content["']/)
+    // The coverage badge and note come before the guide sections begin.
+    const tabsAt = details.search(/<RaceSectionNav|<IndyCarRaceSummary/)
     expect(badgeAt).toBeGreaterThan(-1)
     expect(noteAt).toBeGreaterThan(-1)
     expect(tabsAt).toBeGreaterThan(noteAt)
@@ -93,7 +95,14 @@ describe("public coverage wiring source contract", () => {
     const card = read("components/races/RaceCard.tsx")
     expect(card).toMatch(/CoverageBadge/)
     expect(card).toMatch(/compact/)
+    expect(card).toMatch(/positiveOnly/)
     expect(card).not.toMatch(/FreshnessNote/)
+
+    const listingCard = read("components/races/race-listing-card-view.tsx")
+    expect(listingCard).toMatch(/CoverageBadge/)
+    expect(listingCard).toMatch(/positiveOnly/)
+
+    expect(read("components/races/RaceDetailsPage.tsx")).toMatch(/positiveOnly/)
 
     const grid = read("components/races/RaceGrid.tsx")
     expect(grid).toMatch(/coverageByRaceId/)
@@ -105,6 +114,8 @@ describe("public coverage wiring source contract", () => {
     const upcoming = read("components/landing/upcoming-races.tsx")
     expect(upcoming).toMatch(/CoverageBadge/)
     expect(upcoming).toMatch(/coverageByRaceId/)
+    expect(upcoming).toMatch(/coverageBadgeHasPositive/)
+    expect(upcoming).toMatch(/positiveOnly/)
   })
 
   it("does not add Playwright product branches, retries, or auth bypasses", () => {
@@ -142,7 +153,7 @@ describe("card and detail markup wiring", () => {
     vi.useRealTimers()
   })
 
-  it("composes expired-offer truth from the shared summary without claiming current availability", async () => {
+  it("composes expired-offer truth from the shared summary without claiming current availability on cards or details", async () => {
     const { CoverageBadge } = await import("./coverage-badge")
     const { FreshnessNote } = await import("./freshness-note")
 
@@ -155,21 +166,25 @@ describe("card and detail markup wiring", () => {
     }
 
     const cardHtml = renderToStaticMarkup(
-      createElement(CoverageBadge, { summary: coverage, compact: true })
+      createElement(CoverageBadge, {
+        summary: coverage,
+        compact: true,
+        positiveOnly: true
+      })
     )
     const detailHtml =
       renderToStaticMarkup(
-        createElement(CoverageBadge, { summary: coverage })
+        createElement(CoverageBadge, { summary: coverage, positiveOnly: true })
       ) +
       renderToStaticMarkup(createElement(FreshnessNote, { summary: coverage }))
 
     expect(cardHtml).toContain("Decision guide")
-    expect(cardHtml).toContain("No current offers")
+    expect(cardHtml).not.toContain("No current offers")
     expect(cardHtml).not.toContain("Current offers")
     expect(cardHtml).not.toMatch(/full guide/i)
 
     expect(detailHtml).toContain("Decision guide")
-    expect(detailHtml).toContain("No current offers")
+    expect(detailHtml).not.toContain("No current offers")
     expect(detailHtml).not.toContain("Current offers")
     expect(detailHtml).toContain("Coverage current until 2026-09-01 00:00 UTC")
   })

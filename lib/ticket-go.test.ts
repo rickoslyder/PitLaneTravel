@@ -35,7 +35,7 @@ describe("ticket seller hop", () => {
     expect(ticketOutboundRel("P1 Travel")).toBe(
       "sponsored nofollow noopener noreferrer"
     )
-    expect(card).toContain("Button asChild")
+    expect(card).toMatch(/<Button\s+asChild/)
     expect(card).toContain("aria-describedby={")
     expect(card).toContain("AffiliateAdTag")
     expect(card).not.toMatch(/window\.open/)

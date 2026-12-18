@@ -21,6 +21,10 @@
    wrapped credit keeps its text inside the corners. */
 .race-photo-credit-pill {
   border-radius: 0.5625rem;
+  /* At least 24px to hit; the text stays 11px. */
+  min-height: 24px;
+  display: inline-flex;
+  align-items: center;
 }
 
 /* Keep the details stacked above the pill at every width. The panel
