@@ -450,14 +450,17 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 1200, height: 675 },
       { width: 1800, height: 1012 }
     ],
-    author: "President.az",
-    sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_7.jpg",
-    credit: "Photo: President.az, CC BY 4.0, via Wikimedia Commons",
+    author: "OpenStreetMap contributors",
+    sourcePageUrl: "https://www.openstreetmap.org/relation/11266687",
+    credit:
+      "Track layout: drawn from OpenStreetMap data, © OpenStreetMap contributors, ODbL",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_7.jpg" target="_blank" rel="noopener noreferrer">President.az</a>, via <a href="https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_7.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
-    licence: "CC BY 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/4.0"
+      'Track layout: drawn from <a href="https://www.openstreetmap.org/relation/11266687" target="_blank" rel="noopener noreferrer">OpenStreetMap data</a>, © OpenStreetMap contributors, <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="license noopener noreferrer">ODbL</a>',
+    licence: "ODbL",
+    licenceUrl: "https://opendatacommons.org/licenses/odbl/",
+    licenceCheckedOn: "2026-12-18",
+    alt: "Line drawing of the Baku City Circuit layout in warm copper tones.",
+    caption: "Layout of the Baku City Circuit, drawn from OpenStreetMap data."
   },
   {
     circuitSlug: "baku-city-circuit",
@@ -808,16 +811,18 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 800, height: 450 },
       { width: 1200, height: 675 }
     ],
-    author: "United Autosports",
+    author: "ContextCreator",
     sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:2022_6_Hours_of_Spa-Francorchamps_-_Eau_Rouge_Corner_stands.jpg",
-    credit:
-      "Photo: United Autosports, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+      "https://commons.wikimedia.org/wiki/File:Eau_Rouge_at_Spa_Francorchamps.jpg",
+    credit: "Photo: ContextCreator, CC0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:2022_6_Hours_of_Spa-Francorchamps_-_Eau_Rouge_Corner_stands.jpg" target="_blank" rel="noopener noreferrer">United Autosports</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:2022_6_Hours_of_Spa-Francorchamps_-_Eau_Rouge_Corner_stands.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
-    licence: "CC BY-SA 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
-    alt: "The view from the stand at the top of Raidillon down into Eau Rouge and up the hill",
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Eau_Rouge_at_Spa_Francorchamps.jpg" target="_blank" rel="noopener noreferrer">ContextCreator</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="license noopener noreferrer">CC0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Eau_Rouge_at_Spa_Francorchamps.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    licenceCheckedOn: "2026-12-18",
+    alt: "Eau Rouge and Raidillon at Spa-Francorchamps with an empty track, the grandstand opposite and marshals beside the circuit.",
+    caption:
+      "Eau Rouge and Raidillon at Spa-Francorchamps with an empty track.",
     creditPage: true
   },
   {
@@ -1199,14 +1204,18 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 1200, height: 675 },
       { width: 1800, height: 1012 }
     ],
-    author: "Irfan Rahat",
-    sourcePageUrl:
-      "https://www.pexels.com/photo/speedway-in-saudi-arabia-at-night-12692700/",
-    credit: "Photo: Irfan Rahat via Pexels",
+    author: "OpenStreetMap contributors",
+    sourcePageUrl: "https://www.openstreetmap.org/#map=16/21.6319/39.1044",
+    credit:
+      "Track layout: drawn from OpenStreetMap data, © OpenStreetMap contributors, ODbL",
     creditHtml:
-      'Photo: <a href="https://www.pexels.com/photo/speedway-in-saudi-arabia-at-night-12692700/" target="_blank" rel="noopener noreferrer">Irfan Rahat</a> via <a href="https://www.pexels.com/photo/speedway-in-saudi-arabia-at-night-12692700/" target="_blank" rel="noopener noreferrer">Pexels</a> · <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels License</a>',
-    licence: "Pexels License",
-    licenceUrl: "https://www.pexels.com/license/"
+      'Track layout: drawn from <a href="https://www.openstreetmap.org/#map=16/21.6319/39.1044" target="_blank" rel="noopener noreferrer">OpenStreetMap data</a>, © OpenStreetMap contributors, <a href="https://opendatacommons.org/licenses/odbl/" target="_blank" rel="license noopener noreferrer">ODbL</a>',
+    licence: "ODbL",
+    licenceUrl: "https://opendatacommons.org/licenses/odbl/",
+    licenceCheckedOn: "2026-12-18",
+    alt: "Line drawing of the Jeddah Corniche Circuit layout in warm copper tones.",
+    caption:
+      "Layout of the Jeddah Corniche Circuit, drawn from OpenStreetMap data."
   },
   {
     circuitSlug: "jeddah-corniche-circuit",
@@ -1302,17 +1311,18 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 1200, height: 675 },
       { width: 1800, height: 1012 }
     ],
-    author: "Box Repsol",
+    author: "Trinidade",
     sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:2012_Qatar_Grand_Prix_start.jpg",
-    credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
+      "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG",
+    credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:2012_Qatar_Grand_Prix_start.jpg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:2012_Qatar_Grand_Prix_start.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
-    alt: "A pack of MotoGP bikes accelerates away from the start line under floodlights at night, with spectators along the pit wall and a grandstand behind.",
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG" target="_blank" rel="noopener noreferrer">Trinidade</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    licenceCheckedOn: "2026-12-18",
+    alt: "The illuminated Losail International Circuit title board on the gantry above the empty main straight and grandstand at night.",
     caption:
-      "The MotoGP start at Losail International Circuit, now Lusail, in 2012."
+      "The illuminated Losail International Circuit title board above the empty main straight and grandstand at night."
   },
   {
     circuitSlug: "lusail-international-circuit",
@@ -1356,14 +1366,17 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 800, height: 533 },
       { width: 1200, height: 800 }
     ],
-    author: "Box Repsol",
-    sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg",
-    credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons",
+    author: "Trinidade",
+    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
+    credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Box Repsol</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Trinidade</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    licenceCheckedOn: "2026-12-18",
+    alt: "Spectators in the roofed Main Grandstand look along the floodlit straight and pit lane at Lusail International Circuit at night.",
+    caption:
+      "Spectators in the roofed Main Grandstand look along the floodlit straight and pit lane at Losail, now Lusail, at night."
   },
   {
     circuitSlug: "madring",
@@ -1811,14 +1824,18 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 1200, height: 675 },
       { width: 1800, height: 1012 }
     ],
-    author: "Jen Ross",
+    author: "Supermac1961",
     sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:2018_FIA_Formula_2_Championship,_Silverstone_Circuit_(29870831308).jpg",
-    credit: "Photo: Jen Ross, CC BY 2.0, via Wikimedia Commons",
+      "https://commons.wikimedia.org/wiki/File:The_Silverstone_%27Wing%27_as_seen_from_the_Porsche_Experience_Centre_-_Flickr_-_Supermac1961.jpg",
+    credit: "Photo: Supermac1961, CC BY 2.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:2018_FIA_Formula_2_Championship,_Silverstone_Circuit_(29870831308).jpg" target="_blank" rel="noopener noreferrer">Jen Ross</a>, via <a href="https://commons.wikimedia.org/wiki/File:2018_FIA_Formula_2_Championship,_Silverstone_Circuit_(29870831308).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Silverstone_%27Wing%27_as_seen_from_the_Porsche_Experience_Centre_-_Flickr_-_Supermac1961.jpg" target="_blank" rel="noopener noreferrer">Supermac1961</a>, via <a href="https://commons.wikimedia.org/wiki/File:The_Silverstone_%27Wing%27_as_seen_from_the_Porsche_Experience_Centre_-_Flickr_-_Supermac1961.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
     licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    licenceCheckedOn: "2026-12-18",
+    alt: "The Silverstone Wing building seen across the infield under a blue sky.",
+    caption:
+      "The Silverstone Wing building seen across the infield under a blue sky."
   },
   {
     circuitSlug: "silverstone-circuit",
@@ -2012,14 +2029,17 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
       { width: 1200, height: 675 },
       { width: 1800, height: 1012 }
     ],
-    author: "JiteshJagadish",
-    sourcePageUrl:
-      "https://commons.wikimedia.org/wiki/File:Yas_Marina_circuit_by_night.jpg",
-    credit: "Photo: JiteshJagadish, CC BY 2.0, via Wikimedia Commons",
+    author: "Pi3.124",
+    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:YasMarina2.jpeg",
+    credit: "Photo: Pi3.124, CC BY-SA 3.0, via Wikimedia Commons",
     creditHtml:
-      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Yas_Marina_circuit_by_night.jpg" target="_blank" rel="noopener noreferrer">JiteshJagadish</a>, via <a href="https://commons.wikimedia.org/wiki/File:Yas_Marina_circuit_by_night.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:YasMarina2.jpeg" target="_blank" rel="noopener noreferrer">Pi3.124</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:YasMarina2.jpeg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    licenceCheckedOn: "2026-12-18",
+    alt: "The empty start/finish straight and pit building at Yas Marina Circuit, with the start lights overhead and the Yas Marina hotel tower behind.",
+    caption:
+      "The empty start/finish straight and pit building at Yas Marina Circuit, with the Yas Marina hotel tower behind."
   },
   {
     circuitSlug: "yas-marina-circuit",

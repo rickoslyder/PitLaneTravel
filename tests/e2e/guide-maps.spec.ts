@@ -356,19 +356,21 @@ test.describe("prepared geographic locators", () => {
     await expectNoHorizontalOverflow(page, "seating map at desktop")
     await expectShortDialogStillScrolls(page, "Expand seating map")
 
-    // On a desktop screen the whole table is above the fold.
+    // On a desktop screen the circuit photograph opens the page and the table
+    // starts within the first screen.
     await page.setViewportSize({ width: 1440, height: 900 })
     await page.goto(STANDS)
     const desktopTable = await table.boundingBox()
     expect(desktopTable).toBeTruthy()
-    expect(desktopTable!.y + desktopTable!.height).toBeLessThanOrEqual(900)
+    expect(desktopTable!.y).toBeLessThan(900)
+    // The stand cards sit in two columns from the large breakpoint.
     const columns = await page
       .locator("[data-grandstand-slug]")
       .evaluateAll(nodes =>
         nodes.map(node => Math.round(node.getBoundingClientRect().x))
       )
     expect(columns).toHaveLength(6)
-    expect(new Set(columns).size).toBe(1)
+    expect(new Set(columns).size).toBe(2)
   })
 
   test("seating pins follow the grandstand cards at phone and desktop widths", async ({

@@ -544,7 +544,7 @@ describe("Madring seating map", () => {
   const unplaced = [
     [
       "silver-6-7-8-bunker-technical-turns-6-11",
-      "Silver 6, 7 & 8 — Bunker / Technical (Turns 6–11)",
+      "Silver 6, 7 and 8 — Bunker / Technical (Turns 6–11)",
       "Silver 6, 7 & 8"
     ],
     ["pelouse-zone-e", "Pelouse (Zone E)", "Pelouse"]
