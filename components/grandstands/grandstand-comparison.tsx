@@ -409,7 +409,10 @@ export function GrandstandComparison({
                   photo={standPhotos?.[grandstand.slug] ?? null}
                   fanLines={
                     circuitSlug
-                      ? fanLinesForStand(circuitSlug, slugify(grandstand.name))
+                      ? fanLinesForStand(
+                          circuitSlug,
+                          grandstand.slug || slugify(grandstand.name)
+                        )
                       : []
                   }
                   diagram={

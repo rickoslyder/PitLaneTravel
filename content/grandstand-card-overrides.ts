@@ -184,9 +184,10 @@ export function withGrandstandOverrides(
   grandstands: readonly SelectGrandstand[]
 ): PublicGrandstand[] {
   return grandstands.map(stand => {
+    const name = stand.name.replaceAll(" & ", " and ")
     const override = grandstandCardOverride(circuitSlug, stand.slug)
     const official = officialStandFacts(circuitSlug, stand.slug)
-    if (!override && !official) return stand
+    if (!override && !official) return { ...stand, name }
 
     const empty: GrandstandCardOverride = { sources: [] }
     const { sunExposure, pros, cons, ...flags } = override ?? empty
@@ -195,6 +196,7 @@ export function withGrandstandOverrides(
     const screen = override?.screen ?? derived?.screen
     return {
       ...stand,
+      name,
       ...(override ? flags : {}),
       ...(roof ? { roof } : {}),
       ...(screen ? { screen } : {}),
