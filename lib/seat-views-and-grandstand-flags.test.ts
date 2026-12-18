@@ -143,7 +143,9 @@ describe("grandstand card corrections", () => {
       const overrides = GRANDSTAND_CARD_OVERRIDES[slugify(circuitName)]
       if (!overrides) continue
       for (const [slug, override] of Object.entries(overrides)) {
-        const seed = stands.find(stand => slugify(stand.name) === slug)!
+        const seed = stands.find(
+          stand => (stand.slug ?? slugify(stand.name)) === slug
+        )!
         expect(seed, slug).toBeDefined()
         expect(seed.covered, slug).toBe(override.roof === "yes")
         expect(seed.hasBigScreen, slug).toBe(override.screen === "yes")
