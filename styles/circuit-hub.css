@@ -1,0 +1,1580 @@
+/*
+Circuit page and circuits index layout.
+
+Used by components/circuits/circuit-hub-view.tsx and the /circuits index.
+The page frame, hero, sticky section bar, stat tiles and section headings
+live here, not in utility classes, so the stylesheet every public page
+downloads stays small. Colours come from the theme variables, so dark mode
+follows. The hero panel is ink in both themes.
+*/
+
+.circuit-hub {
+  --ch-ink: #1c1916;
+  --ch-ink-soft: #2a2622;
+  --ch-paper: #f6f3ee;
+  --ch-paper-muted: #cfc6ba;
+  --ch-copper: #d9a273;
+  --ch-bar-height: 3.25rem;
+}
+
+/* Anchors and keyboard focus clear the site header and the sticky section
+   bar, so a heading or a link is never left under either. */
+html:has(.circuit-hub) {
+  scroll-padding-top: calc(var(--site-header-height) + 3.25rem + 1.25rem);
+}
+
+/* Small credits and source lines: a little vertical padding makes each link
+   a larger tap target without changing the line height. */
+.circuit-hub .attribution a,
+.ci-credit a {
+  padding-block: 0.25rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Hero                                                                */
+/* ------------------------------------------------------------------ */
+
+.ch-hero-card {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  border-radius: 1rem;
+  background: var(--ch-ink);
+  color: var(--ch-paper);
+}
+
+.ch-hero-head,
+.ch-hero-next {
+  min-width: 0;
+  padding: 1.25rem;
+}
+.ch-hero-head {
+  position: relative;
+  padding-top: 1.5rem;
+}
+/* Copper rule across the top of the panel, as on the guide title block. */
+.ch-hero-head::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 0.375rem;
+  background: var(--ch-copper);
+  content: "";
+}
+.ch-hero-next {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  justify-content: flex-end;
+}
+.ch-hero-media {
+  min-width: 0;
+  background: var(--ch-ink-soft);
+}
+
+@media (min-width: 640px) {
+  .ch-hero-head,
+  .ch-hero-next {
+    padding: 1.75rem;
+  }
+  .ch-hero-head {
+    padding-top: 2rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .ch-hero-card[data-media] {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+    min-height: 30rem;
+  }
+  .ch-hero-card[data-media] .ch-hero-head {
+    grid-column: 1;
+    grid-row: 1;
+    padding: 2.5rem 2.25rem 1rem;
+  }
+  .ch-hero-card[data-media] .ch-hero-next {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 1rem 2.25rem 2.25rem;
+  }
+  .ch-hero-card[data-media] .ch-hero-media {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .ch-hero-card:not([data-media]) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: end;
+  }
+  .ch-hero-card:not([data-media]) :is(.ch-hero-head, .ch-hero-next) {
+    padding: 2.5rem 2.25rem;
+  }
+}
+
+.ch-kicker {
+  color: var(--ch-copper);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.375rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ch-hero-place {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  color: var(--ch-paper);
+}
+.ch-hero-muted {
+  color: var(--ch-paper-muted);
+}
+.ch-hero-card a:not(.ch-cta) {
+  color: inherit;
+}
+.ch-hero-card :is(a, button):focus-visible {
+  outline: 2px solid var(--ch-copper);
+  outline-offset: 2px;
+}
+
+/* The next race signpost: a boxed label, the dates in the largest type, then
+   the race name and series on a smaller line. */
+.ch-signpost {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  border: 1px solid rgb(217 162 115 / 0.4);
+  border-left: 4px solid var(--ch-copper);
+  border-radius: 0.75rem;
+  background: rgb(246 243 238 / 0.06);
+  padding: 0.875rem 1rem 1rem;
+}
+.ch-signpost-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ch-copper);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1.25rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ch-signpost-label svg {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex: none;
+}
+.ch-signpost-date {
+  color: var(--ch-paper);
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 2.375rem;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.ch-signpost-date[data-undated] {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+.ch-signpost-race {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.125rem 0.75rem;
+  color: var(--ch-paper-muted);
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+.ch-signpost-link {
+  color: var(--ch-paper);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: rgb(246 243 238 / 0.35);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+.ch-signpost-link:hover {
+  text-decoration-color: currentColor;
+}
+.ch-signpost-series {
+  color: var(--ch-paper-muted);
+  font-size: 0.9375rem;
+}
+.ch-signpost-calendars {
+  display: flex;
+  flex-direction: column;
+}
+.ch-signpost-calendars .ch-signpost-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.375rem;
+}
+.ch-hero-rule {
+  border-top: 1px solid rgb(246 243 238 / 0.16);
+}
+
+/* Primary action: copper on ink, 8:1 text contrast. */
+.ch-cta {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.5rem;
+  padding: 0.625rem 1.125rem;
+  background: var(--ch-copper);
+  color: var(--ch-ink);
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+.ch-cta:hover {
+  background: #e6b78e;
+}
+.ch-cta svg {
+  transition: transform 150ms ease;
+}
+.ch-cta:hover svg {
+  transform: translateX(2px);
+}
+
+/* Photographs fill the media cell. The credit sits under the image. */
+.ch-hero-media > figure,
+.ch-hero-media > div > figure {
+  display: flex;
+  height: 100%;
+  max-width: none;
+  flex-direction: column;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.ch-hero-media figure > :is(img, picture, span, div):first-child {
+  min-height: 0;
+  flex: 1 1 auto;
+}
+.ch-hero-media figure picture {
+  display: block;
+}
+.ch-hero-media figure img {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+}
+.ch-hero-media figure > figcaption {
+  padding: 0.5rem 0.875rem 0.625rem;
+  color: var(--ch-paper-muted);
+}
+.ch-hero-media figure > figcaption :is(p, span, a) {
+  color: var(--ch-paper-muted);
+}
+@media (max-width: 1023px) {
+  .ch-hero-media figure img {
+    aspect-ratio: 16 / 9;
+    height: auto;
+  }
+  /* An upright phone crop is shown square, so the next race stays in view. */
+  .ch-hero-media figure picture:has(source) img {
+    aspect-ratio: 1 / 1;
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ch-hero-media figure picture:has(source) img {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* The map shown when no photograph is on file keeps its paper colours. The
+   card is then only as tall as its title block, and the map panel fills its
+   side, so neither half is left with empty space. */
+.ch-hero-media[data-kind="locator"] {
+  display: flex;
+  padding: 0.75rem 0.75rem 0.625rem;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+.ch-hero-media[data-kind="locator"] > figure {
+  display: flex;
+  height: auto;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+.ch-hero-media[data-kind="locator"] > figure > div {
+  flex: 1 1 auto;
+}
+/* The caption sits on paper here, so it takes the page's muted ink. */
+.ch-hero-media[data-kind="locator"] > figure > figcaption {
+  padding: 0.5rem 0.125rem 0;
+}
+.ch-hero-media[data-kind="locator"] > figure > figcaption,
+.ch-hero-media[data-kind="locator"] > figure > figcaption :is(p, span, a) {
+  color: hsl(var(--muted-foreground));
+}
+@media (min-width: 768px) {
+  .ch-hero-media[data-kind="locator"] > figure > div > :first-child {
+    height: 100%;
+    min-height: 11rem;
+    aspect-ratio: auto;
+  }
+}
+@media (min-width: 1024px) {
+  .ch-hero-media[data-kind="locator"] {
+    padding: 1rem 1rem 0.75rem;
+  }
+  .ch-hero-card[data-media]:has(> .ch-hero-media[data-kind="locator"]) {
+    min-height: 0;
+  }
+}
+
+/* The track drawing shown when no photograph is on file: the layout is the
+   picture, with the place and circuit type as small labels under it. */
+.ch-hero-media[data-kind="track"] {
+  display: flex;
+  padding: 0.75rem 0.875rem 0.625rem;
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+}
+.ch-hero-media[data-kind="track"] > figure {
+  display: flex;
+  min-width: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+.ch-hero-media[data-kind="track"] figure > .ch-track-hero-art {
+  position: relative;
+  min-height: 11rem;
+  flex: 1 1 auto;
+  aspect-ratio: 16 / 9;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.75rem;
+  background: radial-gradient(
+      circle at 80% 15%,
+      rgb(217 162 115 / 0.22),
+      transparent 55%
+    ),
+    var(--brand-halo);
+}
+.ch-track-hero-art > [data-track-map-art] {
+  inset: 1rem;
+}
+/* A drawing is shown whole, never cropped like a photograph. */
+.ch-hero-media[data-kind="track"] figure img {
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: contain;
+}
+.ch-track-hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+.ch-track-hero-meta li {
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  padding: 0.1875rem 0.75rem;
+  background: hsl(var(--card));
+}
+.ch-hero-media[data-kind="track"] figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 0.75rem;
+}
+.ch-hero-media[data-kind="track"] figcaption,
+.ch-hero-media[data-kind="track"] figcaption :is(p, span, a) {
+  color: hsl(var(--muted-foreground));
+}
+@media (min-width: 1024px) {
+  .ch-hero-media[data-kind="track"] {
+    padding: 1rem 1rem 0.75rem;
+  }
+  .ch-hero-media[data-kind="track"] figure > .ch-track-hero-art {
+    aspect-ratio: auto;
+    min-height: 15rem;
+  }
+  .ch-track-hero-art > [data-track-map-art] {
+    inset: 1.5rem;
+  }
+  .ch-hero-card[data-media]:has(> .ch-hero-media[data-kind="track"]) {
+    min-height: 0;
+  }
+}
+
+/* Night photograph: the title sits over the picture. */
+.ch-hero-night {
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  flex-direction: column;
+  justify-content: flex-end;
+  border-radius: 1rem 1rem 0 0;
+  background: #000;
+}
+@media (min-width: 768px) {
+  .ch-hero-night {
+    aspect-ratio: 21 / 9;
+    min-height: 24rem;
+  }
+}
+.ch-hero-night + .ch-hero-card {
+  border-top: 0;
+  border-radius: 0 0 1rem 1rem;
+}
+.ch-hero-night + .ch-hero-card .ch-hero-head::before {
+  content: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Sticky section bar                                                  */
+/* ------------------------------------------------------------------ */
+
+.ch-toolbar {
+  display: contents;
+}
+.ch-picker {
+  padding-top: 1rem;
+}
+.ch-nav {
+  position: sticky;
+  z-index: 30;
+  top: var(--site-header-height);
+  margin-inline: calc(var(--space-gutter) * -1);
+  border-bottom: 1px solid hsl(var(--border));
+  background: hsl(var(--background) / 0.94);
+  backdrop-filter: blur(8px);
+}
+.ch-nav ul {
+  display: flex;
+  min-height: var(--ch-bar-height);
+  align-items: center;
+  gap: 0.25rem;
+  overflow-x: auto;
+  padding: 0.375rem var(--space-gutter);
+  /* A link reached by keyboard or by a tap stops clear of the fade and
+     chevron at each edge, not under them. */
+  scroll-padding-inline: 3.25rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.ch-nav ul::-webkit-scrollbar {
+  display: none;
+}
+.ch-nav li {
+  flex: none;
+  scroll-snap-align: start;
+}
+/* More links than fit: the clipped edge fades out under a chevron, so it is
+   plain that the bar scrolls sideways. */
+.ch-nav-cue {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  width: 3.25rem;
+  align-items: center;
+  color: hsl(var(--foreground));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease;
+}
+.ch-nav-cue svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.ch-nav-cue[data-edge="end"] {
+  right: 0;
+  justify-content: flex-end;
+  padding-right: 0.375rem;
+  background: linear-gradient(
+    to left,
+    hsl(var(--background)) 38%,
+    hsl(var(--background) / 0)
+  );
+}
+.ch-nav-cue[data-edge="start"] {
+  left: 0;
+  padding-left: 0.375rem;
+  background: linear-gradient(
+    to right,
+    hsl(var(--background)) 38%,
+    hsl(var(--background) / 0)
+  );
+}
+.ch-nav[data-more-start] .ch-nav-cue[data-edge="start"],
+.ch-nav[data-more-end=""] .ch-nav-cue[data-edge="end"] {
+  opacity: 1;
+}
+@media (max-width: 639px) {
+  .ch-nav[data-more-end="pending"] .ch-nav-cue[data-edge="end"] {
+    opacity: 1;
+  }
+}
+.ch-nav a {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  border-radius: 9999px;
+  padding: 0.25rem 0.875rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.375rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+.ch-nav a:hover {
+  background: hsl(var(--secondary));
+  color: hsl(var(--foreground));
+}
+.ch-nav a[aria-current] {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+.ch-nav a:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+
+@media (min-width: 1024px) {
+  .ch-toolbar {
+    position: sticky;
+    z-index: 30;
+    top: var(--site-header-height);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-inline: calc(var(--space-gutter) * -1);
+    border-bottom: 1px solid hsl(var(--border));
+    padding-inline: var(--space-gutter);
+    background: hsl(var(--background) / 0.94);
+    backdrop-filter: blur(8px);
+  }
+  .ch-toolbar .ch-nav {
+    position: relative;
+    top: auto;
+    z-index: auto;
+    order: 1;
+    min-width: 0;
+    flex: 1 1 auto;
+    margin-inline: 0;
+    border-bottom: 0;
+    background: transparent;
+    backdrop-filter: none;
+  }
+  .ch-toolbar .ch-nav ul {
+    padding-inline: 0;
+  }
+  .ch-toolbar .ch-picker {
+    order: 2;
+    width: 17rem;
+    flex: none;
+    padding-top: 0;
+  }
+  /* The label is still read out; the control names itself in the bar. */
+  .ch-toolbar .ch-picker label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .ch-toolbar .ch-picker > div {
+    max-width: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Sections                                                            */
+/* ------------------------------------------------------------------ */
+
+.ch-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-section);
+  padding-top: 2rem;
+}
+.ch-section {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+/* Alias anchors mark the top of their section without taking up room. */
+.ch-section > span[id] {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.ch-section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border-bottom: 1px solid hsl(var(--border));
+  padding-bottom: 0.75rem;
+}
+.ch-icon {
+  display: inline-flex;
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.625rem;
+  background: var(--brand-halo);
+  color: var(--brand-text);
+}
+.ch-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.ch-icon[data-size="sm"] {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+}
+.ch-icon[data-size="sm"] svg {
+  width: 1rem;
+  height: 1rem;
+}
+/* The question leads each FAQ card. */
+.ch-faq dt {
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+/* A card on its own takes the full row instead of leaving half of it empty. */
+.ch-cards > :only-child {
+  grid-column: 1 / -1;
+}
+/* Two short sections share a row on a wide screen. */
+.ch-pair {
+  display: grid;
+  gap: var(--space-section) 2rem;
+}
+@media (min-width: 1024px) {
+  .ch-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+.ch-sub {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+.ch-copy {
+  max-width: 68ch;
+}
+
+/* Text beside a picture or map, stacked on a phone. */
+.ch-split {
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 1024px) {
+  .ch-split[data-media] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    align-items: start;
+    gap: 2rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Cards and tiles                                                     */
+/* ------------------------------------------------------------------ */
+
+.ch-card {
+  min-width: 0;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.75rem;
+  background: hsl(var(--card));
+  padding: 1rem 1.125rem;
+}
+@media (min-width: 640px) {
+  .ch-card {
+    padding: 1.25rem;
+  }
+}
+.ch-card[data-tone="muted"] {
+  background: hsl(var(--muted) / 0.5);
+}
+a.ch-card,
+.ch-card[data-link] {
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+.ch-card[data-link]:hover,
+.ch-card[data-link]:focus-within {
+  border-color: var(--brand-text);
+  box-shadow: 0 6px 18px -12px rgb(28 25 22 / 0.35);
+}
+
+.ch-tiles {
+  display: grid;
+  gap: 0.75rem;
+}
+@media (min-width: 640px) {
+  .ch-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .ch-tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1280px) {
+  .ch-tiles[data-count="4"],
+  .ch-tiles[data-count="7"],
+  .ch-tiles[data-count="8"] {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.ch-tile {
+  display: flex;
+  min-width: 0;
+  gap: 0.875rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.75rem;
+  background: hsl(var(--card));
+  padding: 1rem;
+}
+.ch-tile dt {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.375rem;
+}
+.ch-tile dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.ch-tile dd[data-figure] {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+  letter-spacing: -0.01em;
+}
+.ch-tile dd[data-note] {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.375rem;
+}
+
+/* Status and meta chips. */
+.ch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 9999px;
+  background: hsl(var(--card));
+  padding: 0.125rem 0.625rem;
+  color: hsl(var(--foreground));
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.375rem;
+  white-space: nowrap;
+}
+.ch-chip[data-tone="live"] {
+  border-color: hsl(var(--success));
+  color: hsl(var(--success));
+}
+.ch-chip[data-tone="muted"] {
+  color: hsl(var(--muted-foreground));
+}
+.ch-status {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+.ch-status::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 9999px;
+  background: hsl(var(--muted-foreground));
+  content: "";
+  transform: translateY(-1px);
+}
+.ch-status[data-tone="on-sale"]::before {
+  background: hsl(var(--success));
+}
+.ch-status[data-tone="soon"]::before {
+  background: hsl(var(--warning));
+}
+
+/* Short tips as a checklist: a copper tick instead of a bullet. */
+.ch-checklist {
+  display: grid;
+  gap: 0.625rem;
+  list-style: none;
+  padding: 0;
+}
+.ch-checklist > li {
+  position: relative;
+  min-width: 0;
+  padding-left: 1.75rem;
+  overflow-wrap: anywhere;
+}
+.ch-checklist > li::before {
+  position: absolute;
+  top: 0.3125rem;
+  left: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 9999px;
+  background: var(--brand-halo);
+  content: "";
+}
+.ch-checklist > li::after {
+  position: absolute;
+  top: 0.5625rem;
+  left: 0.375rem;
+  width: 0.4375rem;
+  height: 0.25rem;
+  border-bottom: 2px solid var(--brand-text);
+  border-left: 2px solid var(--brand-text);
+  content: "";
+  transform: rotate(-45deg);
+}
+@media (min-width: 1024px) {
+  .ch-checklist[data-columns="2"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2rem;
+  }
+}
+
+/* Outline action used inside cards. */
+.ch-action {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.5rem;
+  background: hsl(var(--background));
+  padding: 0.5rem 0.875rem;
+  color: hsl(var(--foreground));
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.375rem;
+  text-decoration: none;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+.ch-action:hover {
+  border-color: var(--brand-text);
+  background: var(--brand-tint);
+}
+.ch-action[data-primary] {
+  border-color: var(--brand);
+  background: var(--brand);
+  color: var(--brand-foreground);
+}
+.ch-action[data-primary]:hover {
+  border-color: var(--brand-hover);
+  background: var(--brand-hover);
+}
+.ch-action svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+.ch-link {
+  color: var(--brand-text);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ch-link:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* Maps and photographs in a framed panel with a short label. */
+.ch-panel {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.75rem;
+  background: hsl(var(--card));
+}
+.ch-panel-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid hsl(var(--border));
+  padding: 0.625rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.375rem;
+}
+.ch-panel-label svg {
+  width: 1rem;
+  height: 1rem;
+  color: var(--brand-text);
+}
+.ch-panel-art {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin: 1rem;
+}
+.ch-panel > figcaption,
+.ch-panel-credit {
+  margin-top: auto;
+  padding: 0.5rem 1rem 0.75rem;
+}
+.ch-panel img {
+  border-radius: 0;
+}
+.ch-visuals {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .ch-visuals[data-count="2"],
+  .ch-visuals[data-count="3"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .ch-visuals[data-count="3"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.ch-visuals[data-count="1"] {
+  max-width: 48rem;
+}
+.ch-panel-photo {
+  aspect-ratio: 16 / 10;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* The IndyCar guide block reads across the page, not down one column: its
+   parts sit two to a row as cards, and the wide ones keep the full row. */
+.circuit-hub [data-indycar-block] {
+  display: grid;
+  gap: 1.25rem;
+  border-top: 0;
+  padding-top: 0;
+}
+.circuit-hub [data-indycar-block] > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 0;
+}
+.circuit-hub [data-indycar-block] > [data-indycar-section],
+.circuit-hub [data-indycar-block] > [data-indycar-place] {
+  max-width: none;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.75rem;
+  background: hsl(var(--card));
+  padding: 1.125rem;
+}
+.circuit-hub [data-indycar-block] > [data-indycar-place] {
+  padding: 0;
+  overflow: hidden;
+}
+.circuit-hub [data-indycar-block] > [data-indycar-place] > figure {
+  border: 0;
+  border-radius: 0;
+}
+.circuit-hub [data-indycar-block] > [data-indycar-section$="at-a-glance"] {
+  border: 0;
+  background: none;
+  padding: 0;
+}
+@media (min-width: 1024px) {
+  .circuit-hub [data-indycar-block] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .circuit-hub
+    [data-indycar-block]
+    > :not([data-indycar-section]):not([data-indycar-place]),
+  .circuit-hub [data-indycar-block] > [data-indycar-section$="at-a-glance"] {
+    grid-column: 1 / -1;
+  }
+  .circuit-hub [data-indycar-block] > [data-indycar-section],
+  .circuit-hub [data-indycar-block] > [data-indycar-place] {
+    padding: 1.5rem;
+  }
+  .circuit-hub [data-indycar-block] > [data-indycar-place] {
+    padding: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Circuits index                                                      */
+/* ------------------------------------------------------------------ */
+
+.ci-header {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 0.5rem;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: #1c1916;
+  padding: 1.5rem 1.25rem;
+  color: #f6f3ee;
+}
+.ci-header .ci-kicker {
+  color: #d9a273;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.375rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ci-header .ci-lede {
+  max-width: 42rem;
+  color: #cfc6ba;
+  font-size: 1.125rem;
+  line-height: 1.75rem;
+}
+.ci-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.ci-stat {
+  border: 1px solid rgb(246 243 238 / 0.16);
+  border-radius: 0.75rem;
+  padding: 0.75rem;
+}
+.ci-stat dd {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 2.25rem;
+  letter-spacing: -0.01em;
+}
+.ci-stat dt {
+  color: #cfc6ba;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+@media (min-width: 1024px) {
+  .ci-header {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    padding: 2.5rem;
+  }
+  .ci-stat {
+    min-width: 8.5rem;
+    padding: 1rem 1.25rem;
+  }
+}
+
+.ci-filters {
+  position: sticky;
+  z-index: 30;
+  top: var(--site-header-height);
+  display: grid;
+  gap: 0.5rem;
+  margin-inline: calc(var(--space-gutter) * -1);
+  border-bottom: 1px solid hsl(var(--border));
+  padding: 0.75rem var(--space-gutter);
+  background: hsl(var(--background) / 0.94);
+  backdrop-filter: blur(8px);
+}
+.ci-chips {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.ci-chips::-webkit-scrollbar {
+  display: none;
+}
+.ci-chips > li {
+  flex: none;
+}
+.ci-chip {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.5rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 9999px;
+  background: hsl(var(--card));
+  padding: 0.375rem 0.875rem;
+  color: hsl(var(--foreground));
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.375rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+.ci-chip:hover {
+  border-color: hsl(var(--foreground));
+}
+.ci-chip:is([aria-current="page"], [aria-pressed="true"]) {
+  border-color: hsl(var(--foreground));
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+.ci-chip:focus-visible,
+.ci-search input:focus-visible,
+.ci-sort:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+.ci-chip-count {
+  color: hsl(var(--muted-foreground));
+  font-weight: 400;
+}
+.ci-chip:is([aria-current="page"], [aria-pressed="true"]) .ci-chip-count {
+  color: inherit;
+  opacity: 0.8;
+}
+.ci-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex: none;
+  border-radius: 9999px;
+}
+.ci-search {
+  position: relative;
+  min-width: 0;
+}
+.ci-search svg {
+  position: absolute;
+  top: 50%;
+  left: 0.875rem;
+  width: 1rem;
+  height: 1rem;
+  color: hsl(var(--muted-foreground));
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.ci-search input {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid hsl(var(--input));
+  border-radius: 9999px;
+  background: hsl(var(--card));
+  padding: 0.5rem 1rem 0.5rem 2.5rem;
+  color: hsl(var(--foreground));
+  font-size: 1rem;
+  line-height: 1.625rem;
+}
+.ci-search input::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+.ci-row {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+}
+.ci-row-label {
+  flex: none;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.375rem;
+}
+@media (max-width: 639px) {
+  .ci-row-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+@media (min-width: 1024px) {
+  .ci-filters {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    column-gap: 1.5rem;
+    align-items: center;
+  }
+  .ci-filters .ci-search {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+.ci-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-block: 1rem;
+}
+.ci-sort {
+  min-height: 2.75rem;
+  border: 1px solid hsl(var(--input));
+  border-radius: 0.5rem;
+  background: hsl(var(--card));
+  padding: 0.375rem 0.75rem;
+  color: hsl(var(--foreground));
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+.ci-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 640px) {
+  .ci-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .ci-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.ci-card {
+  position: relative;
+  display: flex;
+  height: 100%;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.875rem;
+  background: hsl(var(--card));
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    transform 150ms ease;
+}
+.ci-card[data-linked]:hover,
+.ci-card[data-linked]:focus-within {
+  border-color: var(--brand-text);
+  box-shadow: 0 14px 30px -18px rgb(28 25 22 / 0.45);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ci-card[data-linked]:hover {
+    transform: translateY(-2px);
+  }
+  .ci-card[data-linked]:hover .ci-photo img {
+    transform: scale(1.04);
+  }
+}
+.ci-photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--brand-halo);
+}
+.ci-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+.ci-photo-empty {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  background: radial-gradient(
+      circle at 80% 15%,
+      rgb(217 162 115 / 0.35),
+      transparent 55%
+    ),
+    var(--brand-halo);
+  color: var(--brand-text);
+  font-weight: 600;
+}
+.ci-photo-empty [data-flag] {
+  font-size: 2.75rem;
+  /* Tall enough that the flag glyph is not cut off at the bottom. */
+  line-height: 1.25;
+}
+.ci-badges {
+  position: absolute;
+  z-index: 2;
+  top: 0.625rem;
+  left: 0.625rem;
+  display: flex;
+  max-width: calc(100% - 1.25rem);
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+.ci-credit {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+/* The track drawing shown when no photograph is on file. */
+.ci-track {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle at 80% 15%,
+      rgb(217 162 115 / 0.35),
+      transparent 55%
+    ),
+    var(--brand-halo);
+}
+.ci-track > [data-track-map-art] {
+  inset: 1.25rem 1.5rem 1.75rem;
+}
+.ci-photo .ci-track img,
+.ci-card[data-linked]:hover .ci-photo .ci-track img {
+  object-fit: contain;
+  transform: none;
+}
+/* The country flag, as a small round badge in the top corner. */
+.ci-track-flag {
+  position: absolute;
+  top: 0.625rem;
+  right: 0.625rem;
+  display: inline-flex;
+  width: 1.75rem;
+  height: 1.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  background: hsl(var(--card));
+  font-size: 1rem;
+  line-height: 1.2;
+  box-shadow: 0 1px 2px rgb(28 25 22 / 0.08);
+}
+.ci-credit[data-kind="track"] {
+  padding: 0 0.625rem 0.3125rem;
+}
+.ci-credit[data-kind="track"] :is(p, a) {
+  color: hsl(var(--foreground));
+}
+.ci-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem 1.125rem 1.125rem;
+}
+.ci-place {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+.ci-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.75rem;
+  letter-spacing: -0.01em;
+}
+.ci-name a {
+  color: inherit;
+  text-decoration: none;
+}
+/* The whole card opens the circuit. Other links sit above this layer. */
+.ci-name a::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: "";
+}
+.ci-name a:focus-visible {
+  outline: none;
+}
+.ci-card:has(.ci-name a:focus-visible) {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
+/* The next race signpost: a boxed label, the dates in the largest type, then
+   the race name and series on a smaller line. */
+.ci-next {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: auto;
+  border: 1px solid hsl(var(--border));
+  border-left: 4px solid var(--brand);
+  border-radius: 0.625rem;
+  background: var(--brand-tint);
+  padding: 0.625rem 0.875rem 0.75rem;
+}
+.ci-next-label {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--brand-text);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ci-next-label svg {
+  width: 0.9375rem;
+  height: 0.9375rem;
+  flex: none;
+}
+.ci-next-dates {
+  color: hsl(var(--foreground));
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 2.375rem;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.ci-next-dates[data-undated] {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+.ci-next-race {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.625rem;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+.ci-next a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--border));
+  text-underline-offset: 4px;
+}
+.ci-next a:hover {
+  text-decoration-color: currentColor;
+}
+.ci-next-series {
+  color: hsl(var(--muted-foreground));
+}
+.ci-next-calendars a {
+  display: inline-flex;
+  min-height: 1.75rem;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+}
+.ci-next-calendars svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex: none;
+}
+/* The guide a circuit appears in: quiet text with a plain link, laid out
+   like the next race line above it. */
+.ci-guide {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+  overflow-wrap: anywhere;
+}
+.ci-guide svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  margin-top: 0.1875rem;
+  color: var(--brand-text);
+}
+.ci-guide a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--border));
+  text-underline-offset: 4px;
+}
+.ci-guide a:hover {
+  text-decoration-color: currentColor;
+}
+.ci-guide-note {
+  display: block;
+}
+
+/* On a phone the list is one long column, so each card is kept short: a
+   wider photo crop, tighter padding and the next race on fewer lines. */
+@media (max-width: 639px) {
+  .ci-header {
+    gap: 0.875rem;
+    padding: 1.125rem 1rem;
+  }
+  .ci-header .ci-lede {
+    font-size: 1rem;
+    line-height: 1.5rem;
+  }
+  .ci-stat {
+    padding: 0.375rem 0.625rem;
+  }
+  .ci-stat dd {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+  }
+  .ci-grid {
+    gap: 0.625rem;
+  }
+  .ci-photo {
+    aspect-ratio: 5 / 2;
+  }
+  .ci-body {
+    gap: 0.125rem;
+    padding: 0.625rem 0.875rem;
+  }
+  .ci-name {
+    font-size: 1.125rem;
+    line-height: 1.5rem;
+  }
+  .ci-next {
+    margin-top: 0.375rem;
+  }
+  .ci-guide {
+    margin-top: 0.25rem;
+  }
+}
+
+.ci-empty {
+  border: 1px dashed hsl(var(--border));
+  border-radius: 0.875rem;
+  padding: 2rem 1.25rem;
+  text-align: center;
+}

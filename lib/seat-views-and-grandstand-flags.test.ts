@@ -292,9 +292,9 @@ describe("image credits", () => {
       "/races/totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027"
     ],
     [
-      "Box Repsol",
-      "CC BY 2.0",
-      "https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez_leads_the_group_2019_Assen.jpeg",
+      "TeamEG00",
+      "Public domain",
+      "https://commons.wikimedia.org/wiki/File:Spectators_at_the_Geert_Timmer_Tribune_during_the_2025_Dutch_TT.jpg",
       "/circuits/tt-circuit-assen"
     ],
     [

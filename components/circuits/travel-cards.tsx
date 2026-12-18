@@ -11,15 +11,25 @@ import type { CircuitTravelCard } from "@/lib/circuit-travel-content"
 
 export function FactCard({
   title,
+  icon,
   children
 }: {
   title: string
+  /** Shown before the title, on pages that lead each card with an icon. */
+  icon?: ReactNode
   children: ReactNode
 }) {
   return (
     <Card>
       <CardHeader className="p-5 pb-2">
-        <CardTitle className="text-base font-semibold leading-snug tracking-tight">
+        <CardTitle
+          className={
+            icon
+              ? "flex items-center gap-3 text-base font-semibold leading-snug tracking-tight"
+              : "text-base font-semibold leading-snug tracking-tight"
+          }
+        >
+          {icon}
           {title}
         </CardTitle>
       </CardHeader>
@@ -47,7 +57,13 @@ export function TravelCard({
     // A table must not widen its grid column on a phone.
     <Card className={card.table ? "min-w-0" : undefined}>
       <CardHeader className="p-5 pb-2">
-        <CardTitle className="text-base font-semibold leading-snug tracking-tight">
+        <CardTitle
+          className={
+            icon
+              ? "flex items-center gap-3 text-base font-semibold leading-snug tracking-tight"
+              : "text-base font-semibold leading-snug tracking-tight"
+          }
+        >
           {icon}
           {card.title}
         </CardTitle>
