@@ -2250,7 +2250,7 @@ export const NASCAR_VENUE_TRAVEL: Readonly<Record<string, NascarVenueTravel>> =
         {
           kind: "rideshare",
           title: "Trams",
-          body: "Four color-coded tram routes run Friday to Sunday until about 1 hour after on-track activity. Wait at the marked stops and wave.",
+          body: "Four colour-coded tram routes run Friday to Sunday until about 1 hour after on-track activity. Wait at the marked stops and wave.",
           facts: [
             "Orange: Gate 1 to North Grandstands",
             "Green: Gate 1 and Backstretch to Infield",

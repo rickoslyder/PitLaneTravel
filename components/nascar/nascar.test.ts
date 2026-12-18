@@ -4,7 +4,10 @@ import { describe, expect, it, vi } from "vitest"
 import { NascarSeriesHub } from "@/components/nascar/nascar-series-hub"
 import { RACE_GUIDE_SECTION_IDS } from "@/components/races/guide/race-guide-sections"
 import { RaceInfoTab, raceInfoParts } from "@/components/races/tabs/RaceInfoTab"
-import { NascarWeekendGuide } from "@/components/nascar/nascar-weekend-guide"
+import {
+  NascarWeekendGuide,
+  type NascarGuidePart
+} from "@/components/nascar/nascar-weekend-guide"
 import {
   campingStatus,
   cupStartInUkTime,
@@ -30,10 +33,23 @@ const NASHVILLE = nascarWeekendBySlug("cracker-barrel-400-nascar-2027")!
 const DAYTONA = nascarWeekends().find(w => w.displayName === "Daytona 500")!
 const BANNED = /coming soon|\bTBC\b|to be confirmed|\bbot\b|agent|\/workspace/i
 
+const PARTS: readonly NascarGuidePart[] = [
+  "glance",
+  "weekend",
+  "tickets",
+  "seats",
+  "travel",
+  "track",
+  "sources"
+]
+
+/** Every block of the guide, as the race page spreads them over its sections. */
 function html(weekend: typeof NASHVILLE) {
-  return renderToStaticMarkup(
-    createElement(NascarWeekendGuide, { weekendSlug: weekend.slug })
-  )
+  return PARTS.map(part =>
+    renderToStaticMarkup(
+      createElement(NascarWeekendGuide, { weekendSlug: weekend.slug, part })
+    )
+  ).join("")
 }
 
 describe("NASCAR model", () => {
@@ -138,7 +154,9 @@ describe("NASCAR race page", () => {
 
   it("renders a weekend with no venue guide without inventing anything", () => {
     const out = html(DAYTONA)
-    expect(out).toContain("sells the tickets for this weekend")
+    expect(out).toContain(
+      "We have not read the Daytona International Speedway ticket page"
+    )
     expect(out).not.toMatch(/Not on sale yet/)
     expect(out).toContain("Not announced yet (checked December 15, 2026)")
     expect(out).not.toContain("data-price-by-date")
@@ -240,9 +258,7 @@ describe("NASCAR race page info tab", () => {
 describe("NASCAR race page inside the shared layout", () => {
   it("leaves the shared section ids to the shared sections", () => {
     for (const weekend of nascarWeekends()) {
-      const out = renderToStaticMarkup(
-        createElement(NascarWeekendGuide, { weekendSlug: weekend.slug })
-      )
+      const out = html(weekend)
       for (const id of RACE_GUIDE_SECTION_IDS) {
         expect(out).not.toContain(` id="${id}"`)
         expect(out).not.toContain(` id="${id}-heading"`)

@@ -4,7 +4,8 @@ import { CheckedStamp } from "./checked-stamp"
 
 /**
  * A titled block of a race-trip page: a heading, one line of context and the
- * checked stamp of the source behind it. Titles are h2s of the page.
+ * checked stamp of the source behind it. Titles are h2s of the page, or h3s
+ * inside a section that already has its own heading.
  */
 export function TripSection({
   id,
@@ -14,7 +15,8 @@ export function TripSection({
   sourceUrl,
   sourceLabel,
   children,
-  className
+  className,
+  level = 2
 }: {
   id: string
   title: string
@@ -24,8 +26,10 @@ export function TripSection({
   sourceLabel?: string | null
   children: ReactNode
   className?: string
+  level?: 2 | 3
 }) {
   const headingId = `${id}-heading`
+  const Heading = level === 2 ? "h2" : "h3"
   return (
     <section
       id={id}
@@ -35,9 +39,12 @@ export function TripSection({
     >
       <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
         <div className="min-w-0 space-y-1">
-          <h2 id={headingId} className="text-2xl font-bold">
+          <Heading
+            id={headingId}
+            className={cn("font-bold", level === 2 ? "text-2xl" : "text-xl")}
+          >
             {title}
-          </h2>
+          </Heading>
           {description ? (
             <p className="text-muted-foreground max-w-[70ch]">{description}</p>
           ) : null}

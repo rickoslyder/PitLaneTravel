@@ -21,6 +21,7 @@ import {
   indyCarKeyFactsDates
 } from "@/components/indycar/indycar-hero-model"
 import {
+  nascarHasAreas,
   nascarHeroForRaceRow,
   nascarWeekendForRaceRow
 } from "@/lib/nascar/race-page"
@@ -485,6 +486,7 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
 
   const pageRace = withRacePageOverrides(raceWithDetails)
   const siblingRace = selectSameWeekendRace(raceRow, await getPublicRaceList())
+  const nascarWeekend = nascarWeekendForRaceRow(raceRow)
   const heroPhoto = raceCardImage(raceRow)
   const experience = indyCarHeroModel(raceRow)
     ? null
@@ -514,7 +516,8 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
     <RaceDetailsPage
       indyCarGuide={Boolean(indyCarHeroModel(raceRow))}
       indyCarKeyFactsDates={indyCarKeyFactsDates(raceRow)}
-      nascarWeekendSlug={nascarWeekendForRaceRow(raceRow)?.slug ?? null}
+      nascarWeekendSlug={nascarWeekend?.slug ?? null}
+      nascarSeatAreas={nascarWeekend ? nascarHasAreas(nascarWeekend) : false}
       hasTicketRows={hasTicketListings}
       race={pageRace}
       showHero={false}

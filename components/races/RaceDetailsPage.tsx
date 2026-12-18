@@ -68,6 +68,8 @@ import type { FinishedRaceFollowOn } from "@/lib/finished-race-next-edition"
 import { FanTipsSection } from "@/components/races/fan-tips/fan-tips-section"
 import { fanTipsForRace } from "@/content/fan-tips"
 import { RaceKeyFacts } from "@/components/races/race-key-facts"
+import { raceTicketState } from "@/lib/race-ticket-sale"
+import type { NascarGuidePart } from "@/components/nascar/nascar-weekend-guide"
 import { RaceSeatViews } from "@/components/races/race-seat-views"
 import { WhereToSit } from "@/components/races/where-to-sit"
 import { circuitHubPath } from "@/lib/circuit-hubs"
@@ -158,8 +160,10 @@ interface RaceDetailsPageProps {
   indyCarGuide?: boolean
   /** The venue guide's "Dates" line for the key facts. */
   indyCarKeyFactsDates?: string | null
-  /** Slug of the NASCAR weekend this race is: the weekend guide renders below the hero. */
+  /** Slug of the NASCAR weekend this race is: its guide blocks join the sections. */
   nascarWeekendSlug?: string | null
+  /** The NASCAR venue guide maps camping or seating areas. */
+  nascarSeatAreas?: boolean
   /** The catalogue holds ticket or package rows for this race. */
   hasTicketRows?: boolean
   /** "What it's like", when the race has the content for it. */
@@ -204,6 +208,7 @@ export function RaceDetailsPage({
   indyCarGuide = false,
   indyCarKeyFactsDates = null,
   nascarWeekendSlug = null,
+  nascarSeatAreas = false,
   hasTicketRows = false,
   experience = null,
   otherRace = null
@@ -285,11 +290,33 @@ export function RaceDetailsPage({
       seriesSlug={race.series?.slug}
     />
   )
+  // A NASCAR weekend's blocks sit inside the shared sections.
+  const hasCatalogueRows = Boolean(
+    tickets?.tickets.length || tickets?.packages.length
+  )
+  const nascar = (part: NascarGuidePart) =>
+    nascarWeekendSlug ? (
+      <NascarWeekendGuide
+        weekendSlug={nascarWeekendSlug}
+        part={part}
+        hasTicketRows={hasCatalogueRows}
+      />
+    ) : null
+  // Key facts name the same ticket seller as the hero and the Tickets section.
+  const ticketState = raceTicketState({
+    hasListings: hasCatalogueRows,
+    slug: race.slug,
+    seriesSlug: race.series?.slug,
+    season: race.season
+  })
+  const sellerNotice =
+    ticketState.kind === "seller" && !cancelled ? ticketState : null
+
   const keyFacts =
     race.slug === ABU_DHABI_2026_RACE_SLUG ? null : indyCarGuide ? (
       <RaceKeyFacts race={race} embedded dates={indyCarKeyFactsDates} />
     ) : (
-      <RaceKeyFacts race={race} variant="glance" />
+      <RaceKeyFacts race={race} variant="glance" sellerNotice={sellerNotice} />
     )
 
   // The race information, cut into the blocks each section takes.
@@ -311,7 +338,11 @@ export function RaceDetailsPage({
   const lean = !grandstandHref && !indyCarGuide
   const trackMap = lean ? null : parts.trackMap
   const seatsContent =
-    parts.circuitInfo || trackMap || parts.history || grandstandHref
+    parts.circuitInfo ||
+    trackMap ||
+    parts.history ||
+    grandstandHref ||
+    nascarSeatAreas
   const hasFanTips = Boolean(
     fanTipsForRace({
       slug: race.slug,
@@ -420,12 +451,6 @@ export function RaceDetailsPage({
 
       {race.slug === ABU_DHABI_2026_RACE_SLUG ? <AbuDhabi2026PostRace /> : null}
 
-      {nascarWeekendSlug ? (
-        <div className="pt-4">
-          <NascarWeekendGuide weekendSlug={nascarWeekendSlug} />
-        </div>
-      ) : null}
-
       {indyCarGuide ? (
         <IndyCarRaceSummary
           seriesSlug={race.series?.slug}
@@ -518,8 +543,10 @@ export function RaceDetailsPage({
             <ErrorBoundary>
               <div className="space-y-8">
                 {keyFacts}
+                {nascar("glance")}
                 {parts.about}
                 {parts.circuitSummary}
+                {nascar("track")}
                 {parts.guideLinks}
                 {guideSlug ? (
                   <p>
@@ -539,9 +566,15 @@ export function RaceDetailsPage({
 
           <RaceGuideSection id="tickets" title="Tickets" tone="stone">
             <ErrorBoundary>
-              {ticketsClosedNotice ?? (
-                <TicketSection race={race} tickets={tickets} />
-              )}
+              {ticketsClosedNotice ??
+                (nascarWeekendSlug ? (
+                  <div className="space-y-8">
+                    <TicketSection race={race} tickets={tickets} />
+                    {nascar("tickets")}
+                  </div>
+                ) : (
+                  <TicketSection race={race} tickets={tickets} />
+                ))}
             </ErrorBoundary>
           </RaceGuideSection>
 
@@ -563,6 +596,7 @@ export function RaceDetailsPage({
                       <RaceSeatViews circuitName={circuitName} />
                     </div>
                   ) : null}
+                  {nascar("seats")}
                   {parts.circuitInfo}
                   {trackMap}
                   {parts.history ? (
@@ -583,6 +617,7 @@ export function RaceDetailsPage({
           <RaceGuideSection id="weekend" title="Race weekend">
             <ErrorBoundary>
               <div className="space-y-8">
+                {nascar("weekend")}
                 <RaceWeekendTimeline
                   sessions={raceFacts?.sessions ?? []}
                   otherRace={otherRace}
@@ -590,7 +625,8 @@ export function RaceDetailsPage({
                   doubleHeader={raceTickets.flags.doubleHeader}
                   circuitName={circuitName}
                 />
-                {parts.weekend}
+                {/* The NASCAR weekend block above states the same dates. */}
+                {nascarWeekendSlug ? null : parts.weekend}
                 {parts.howItWent ? (
                   <MoreDisclosure
                     label="how the race went"
@@ -638,6 +674,7 @@ export function RaceDetailsPage({
                     showFlights={!finished}
                     fold={lean}
                   />
+                  {nascar("travel")}
                   {parts.gettingThere}
                   {parts.whereToStay && lean ? (
                     <MoreDisclosure
@@ -688,6 +725,7 @@ export function RaceDetailsPage({
               </ErrorBoundary>
             </RaceGuideSection>
           ) : null}
+          {nascar("sources")}
           <section
             aria-labelledby="read-next-heading"
             data-race-read-next=""

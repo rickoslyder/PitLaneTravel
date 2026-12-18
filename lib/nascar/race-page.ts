@@ -5,7 +5,7 @@
  */
 
 import type { RaceVenueHero } from "@/components/races/hero/race-venue-hero"
-import { nascarHeroModel } from "@/lib/nascar/model"
+import { nascarGuideFor, nascarHeroModel } from "@/lib/nascar/model"
 import { NASCAR_SERIES_SLUG, nascarWeekendForRace } from "@/lib/nascar/weekends"
 import type { NascarWeekend } from "@/lib/nascar/types"
 
@@ -23,6 +23,15 @@ export function nascarWeekendForRaceRow(
 ): NascarWeekend | null {
   if (race.series?.slug !== NASCAR_SERIES_SLUG) return null
   return nascarWeekendForRace(race)
+}
+
+/** The venue guide maps camping or seating areas, so the page has a seats section. */
+export function nascarHasAreas(weekend: NascarWeekend): boolean {
+  return Boolean(
+    nascarGuideFor(weekend)?.areas.some(
+      area => area.kind === "camping" || area.kind === "seating"
+    )
+  )
 }
 
 /** Hero of a NASCAR race page, or null for every other race. */
