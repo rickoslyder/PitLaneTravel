@@ -14,7 +14,11 @@ function longDate(isoDate: string): string {
 
 function FactStrip({ facts }: { facts: readonly GuideFact[] }) {
   return (
-    <dl aria-label="At a glance" className="guide-facts">
+    <dl
+      aria-label="At a glance"
+      className="guide-facts"
+      data-count={facts.length}
+    >
       {facts.map(fact => (
         <div key={fact.label} className="guide-fact">
           <dt>{fact.label}</dt>

@@ -719,6 +719,17 @@ from the site's theme variables, so dark mode follows.
   border-radius: var(--radius);
   background: hsl(var(--muted));
 }
+/* A week or longer: every tab keeps a readable width and the row scrolls. */
+.guide-tabs-list[data-long] {
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(7rem, 1fr);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.guide-tabs-list[data-long] .guide-tab {
+  white-space: nowrap;
+}
 .guide-tab {
   min-height: 2.75rem;
   padding: 0.5rem 0.75rem;
@@ -876,6 +887,10 @@ from the site's theme variables, so dark mode follows.
   .guide-facts {
     grid-template-columns: repeat(auto-fit, minmax(12.5rem, 1fr));
     margin-top: 2rem;
+  }
+  /* Six facts sit in two even rows, not five with one left over. */
+  .guide-facts[data-count="6"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .guide-fact:last-child:nth-child(odd) {
     grid-column: span 1;

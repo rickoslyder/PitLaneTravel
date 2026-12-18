@@ -248,6 +248,26 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       anchor: { kind: "end-of-section", id: "on-the-day-with-children" }
     })
   ],
+  "daytona-500-2027-planner": [
+    define({
+      id: "hero-frontstretch",
+      folder: "daytona-500-2027-planner",
+      alt: "The frontstretch at Daytona International Speedway seen from high in the grandstands, with the word DAYTONA painted on the grass and the banked turns beyond.",
+      caption: "The frontstretch at Daytona International Speedway, July 2019.",
+      credit: (
+        <PhotoCredit
+          author="David Jones"
+          license="CC BY 2.0"
+          licenseHref={CC_BY_2}
+          fileHref="https://commons.wikimedia.org/wiki/File:Daytona_International_Speedway_(48530104007).jpg"
+        />
+      ),
+      mobile: [800, 600],
+      desktop: [1600, 900],
+      anchor: { kind: "before-heading", id: "the-race-at-a-glance" },
+      priority: true
+    })
+  ],
   "abu-dhabi-grand-prix-travel-guide": [
     define({
       id: "hero-yas-sunset",

@@ -14,6 +14,11 @@ export type CircuitPhotoSlot =
   | "photo-overview"
   | "photo-overview-mobile"
   | "photo-getting-there"
+  /**
+   * A photograph the circuit hub does not place. Guides use these on their
+   * cards, through the guide presentation data.
+   */
+  | `photo-guide-${string}`
   | `photo-stand-${string}`
 
 export type CircuitPhotoSize = {
@@ -49,6 +54,15 @@ export type CircuitPhoto = {
   mobile?: Required<CircuitPhotoSize>
   /** Race pages that use this photograph as their hero too. */
   racePages?: readonly { slug: string; name: string }[]
+  /** Other pages that show this photograph, such as a guide. */
+  pages?: readonly { href: string; name: string }[]
+  /**
+   * Set while the circuit hub is not published yet. Until the hub's content
+   * file (`content/circuit-hubs/<slug>.json`) is in the repository, the
+   * credits page lists only the race pages and other pages above, not a hub
+   * link that would not open.
+   */
+  hubPending?: boolean
 }
 
 /** A night photograph ready to sit behind a page title. */
@@ -61,6 +75,11 @@ export type NightHeroPhoto = {
   creditHtml: string
   mobile: { src: string; width: number; height: number }
 }
+
+/** The Daytona 500 planner shows these photographs before the circuit hub. */
+const DAYTONA_500_PLANNER_PAGES = [
+  { href: "/guides/daytona-500-2027-planner", name: "Daytona 500 2027 planner" }
+] as const
 
 export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
   {
@@ -760,8 +779,7 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     author: "Japplemedia",
     sourcePageUrl:
       "https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg",
-    credit:
-      "Photo: Japplemedia, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+    credit: "Photo: Japplemedia, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg" target="_blank" rel="noopener noreferrer">Japplemedia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Station_Verviers-Centraal.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY-SA 4.0",
@@ -2042,7 +2060,11 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     slot: "photo-hero",
     sizes: [
       { width: 1600, height: 900, file: "assen-motogp-leaders-2019.webp" },
-      { width: 1800, height: 1012, file: "assen-motogp-leaders-2019-hero-1800.webp" }
+      {
+        width: 1800,
+        height: 1012,
+        file: "assen-motogp-leaders-2019-hero-1800.webp"
+      }
     ],
     mobile: {
       width: 960,
@@ -2066,7 +2088,11 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     slot: "photo-overview",
     sizes: [
       { width: 1600, height: 900, file: "assen-main-grandstand-2006.webp" },
-      { width: 1800, height: 1012, file: "assen-main-grandstand-2006-hero-1800.webp" }
+      {
+        width: 1800,
+        height: 1012,
+        file: "assen-main-grandstand-2006-hero-1800.webp"
+      }
     ],
     author: "Algont",
     sourcePageUrl:
@@ -2085,7 +2111,11 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     circuitSlug: "tt-circuit-assen",
     slot: "photo-overview-mobile",
     sizes: [
-      { width: 960, height: 1200, file: "assen-main-grandstand-2006-mobile.webp" }
+      {
+        width: 960,
+        height: 1200,
+        file: "assen-main-grandstand-2006-mobile.webp"
+      }
     ],
     author: "Algont",
     sourcePageUrl:
@@ -2181,8 +2211,7 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     licenceCheckedOn: "2026-12-15",
     alt: "A Formula E car on the outdoor section of the ExCeL London Circuit, below the grandstand that runs along the outside of the ExCeL building, with the DLR tracks alongside.",
-    caption:
-      "The London E-Prix circuit outside the ExCeL building, July 2021."
+    caption: "The London E-Prix circuit outside the ExCeL building, July 2021."
   },
   {
     circuitSlug: "sao-paulo-street-circuit",
@@ -2202,8 +2231,169 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by/2.0",
     licenceCheckedOn: "2026-12-15",
     alt: "Indy cars racing along the Anhembi Sambadrome in São Paulo, its grandstands packed with spectators, seen from the grandstand opposite.",
+    caption: "The São Paulo Indy 300 on the Anhembi Sambadrome, March 2010."
+  },
+  {
+    circuitSlug: "daytona-international-speedway",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "David Jones",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Daytona_International_Speedway_(48530104007).jpg",
+    credit: "Photo: David Jones, CC BY 2.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Daytona_International_Speedway_(48530104007).jpg" target="_blank" rel="noopener noreferrer">David Jones</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Daytona_International_Speedway_(48530104007).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    licenceCheckedOn: "2026-12-15",
+    alt: "The frontstretch at Daytona International Speedway seen from high in the frontstretch grandstands, with the word DAYTONA painted on the grass and the coloured seats of the turns beyond.",
+    caption: "The frontstretch at Daytona International Speedway, July 2019.",
+    pages: DAYTONA_500_PLANNER_PAGES,
+    hubPending: true
+  },
+  {
+    circuitSlug: "daytona-international-speedway",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
+    ],
+    author: "Nascarking",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Daytona_International_Speedway_on_the_day_of_the_Daytona_500.JPG",
+    credit: "Photo: Nascarking, CC BY-SA 4.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Daytona_International_Speedway_on_the_day_of_the_Daytona_500.JPG" target="_blank" rel="noopener noreferrer">Nascarking</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Daytona_International_Speedway_on_the_day_of_the_Daytona_500.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    licenceCheckedOn: "2026-12-15",
+    alt: "Packed frontstretch grandstands at Daytona International Speedway on the day of the 2015 Daytona 500, with the word DAYTONA on the grass below the tower.",
     caption:
-      "The São Paulo Indy 300 on the Anhembi Sambadrome, March 2010."
+      "The frontstretch grandstands on the day of the Daytona 500, February 2015.",
+    creditPage: true,
+    pages: DAYTONA_500_PLANNER_PAGES,
+    hubPending: true
+  },
+  {
+    circuitSlug: "daytona-international-speedway",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "GT3Simon",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Daytona-Rising-2024.jpg",
+    credit: "Photo: GT3Simon, CC BY 4.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Daytona-Rising-2024.jpg" target="_blank" rel="noopener noreferrer">GT3Simon</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Daytona-Rising-2024.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0",
+    licenceCheckedOn: "2026-12-15",
+    alt: "The outside of the frontstretch building at Daytona International Speedway, with its name in large letters above a row of palm trees.",
+    caption:
+      "The frontstretch building at Daytona International Speedway, June 2024.",
+    creditPage: true,
+    pages: DAYTONA_500_PLANNER_PAGES,
+    hubPending: true
+  },
+  {
+    circuitSlug: "daytona-international-speedway",
+    slot: "photo-guide-practice",
+    sizes: [
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
+    ],
+    author: "Zach Catanzareti Photo",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Daytona_final_practice_(27539525791).jpg",
+    credit:
+      "Photo: Zach Catanzareti Photo, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Daytona_final_practice_(27539525791).jpg" target="_blank" rel="noopener noreferrer">Zach Catanzareti Photo</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Daytona_final_practice_(27539525791).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    licenceCheckedOn: "2026-12-15",
+    alt: "Stock cars on the frontstretch at Daytona International Speedway during final practice, below the checkered seats and the words World Center of Racing.",
+    caption: "Final practice at Daytona International Speedway, February 2016.",
+    creditPage: true,
+    pages: DAYTONA_500_PLANNER_PAGES,
+    hubPending: true
+  },
+  {
+    circuitSlug: "daytona-international-speedway",
+    slot: "photo-guide-victory-lane",
+    sizes: [
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
+    ],
+    author: "Staff Sgt. Cory Bush",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Denny_Hamlin_Victory_Lane_2019_Daytona_500.jpg",
+    credit:
+      "Photo: Staff Sgt. Cory Bush, Public domain (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Denny_Hamlin_Victory_Lane_2019_Daytona_500.jpg" target="_blank" rel="noopener noreferrer">Staff Sgt. Cory Bush</a>, <a href="https://commons.wikimedia.org/wiki/File:Denny_Hamlin_Victory_Lane_2019_Daytona_500.jpg" target="_blank" rel="noopener noreferrer">Public domain</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Denny_Hamlin_Victory_Lane_2019_Daytona_500.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "Public domain",
+    licenceUrl:
+      "https://commons.wikimedia.org/wiki/File:Denny_Hamlin_Victory_Lane_2019_Daytona_500.jpg",
+    licenceCheckedOn: "2026-12-15",
+    alt: "The winning team celebrating in Victory Lane at Daytona International Speedway after the Daytona 500, with the crowd and confetti behind.",
+    caption: "Victory Lane after the Daytona 500, February 2019.",
+    creditPage: true,
+    pages: DAYTONA_500_PLANNER_PAGES,
+    hubPending: true
+  },
+  {
+    circuitSlug: "daytona-international-speedway",
+    slot: "photo-guide-lake-lloyd",
+    sizes: [
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
+    ],
+    author: "The Eloquent Peasant",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Lake_Lloyd,_infield_of_the_Daytona_International_Speedway_track,_Florida.jpg",
+    credit:
+      "Photo: The Eloquent Peasant, CC BY 4.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Lake_Lloyd,_infield_of_the_Daytona_International_Speedway_track,_Florida.jpg" target="_blank" rel="noopener noreferrer">The Eloquent Peasant</a>, <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Lake_Lloyd,_infield_of_the_Daytona_International_Speedway_track,_Florida.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0",
+    licenceCheckedOn: "2026-12-15",
+    alt: "Lake Lloyd in the infield at Daytona International Speedway, with the light towers and grandstands of the speedway on the far shore.",
+    caption:
+      "Lake Lloyd in the infield at Daytona International Speedway, February 2022.",
+    creditPage: true,
+    pages: DAYTONA_500_PLANNER_PAGES,
+    hubPending: true
+  },
+  {
+    circuitSlug: "daytona-international-speedway",
+    slot: "photo-guide-night",
+    sizes: [
+      { width: 800, height: 450 },
+      { width: 1200, height: 675 }
+    ],
+    author: "Todd Van Hoosear",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Daytona_500_(39690569205).jpg",
+    credit:
+      "Photo: Todd Van Hoosear, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Daytona_500_(39690569205).jpg" target="_blank" rel="noopener noreferrer">Todd Van Hoosear</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a> (cropped), via <a href="https://commons.wikimedia.org/wiki/File:Daytona_500_(39690569205).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    licenceCheckedOn: "2026-12-15",
+    alt: "Daytona International Speedway lit up at night, seen from the frontstretch grandstands with cars on the track.",
+    caption: "The Daytona 500 at night, February 2018.",
+    creditPage: true,
+    pages: DAYTONA_500_PLANNER_PAGES,
+    hubPending: true
   }
 ]
 

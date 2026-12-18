@@ -238,7 +238,13 @@ export function GuideBlockView({ block }: { block: GuideBlock }) {
         />
       )
     case "days":
-      return <GuideDayTabs title={block.title} days={block.days} />
+      return (
+        <GuideDayTabs
+          title={block.title}
+          ticketLabel={block.ticketLabel}
+          days={block.days}
+        />
+      )
     case "bars":
       return (
         <GuideBars
