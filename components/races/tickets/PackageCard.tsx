@@ -3,7 +3,6 @@
 import { motion } from "framer-motion"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { Package, Ticket, Percent } from "lucide-react"
 import { SelectTicketPackage } from "@/db/schema"
 
@@ -75,13 +74,10 @@ export function PackageCard({ package_, index }: PackageCardProps) {
                       {ticket.title} × {ticket.quantity}
                     </div>
                     {ticket.discountPercentage && (
-                      <Badge
-                        variant="secondary"
-                        className="bg-green-500/10 text-green-500"
-                      >
-                        <Percent className="mr-1 size-3" />
+                      <span className="rg-status" data-state="on-sale">
+                        <Percent aria-hidden="true" />
                         {formatDiscount(ticket.discountPercentage)}% off
-                      </Badge>
+                      </span>
                     )}
                   </li>
                 ))}

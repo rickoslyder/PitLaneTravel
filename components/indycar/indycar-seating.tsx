@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, type ReactNode } from "react"
-import { Check, Hourglass } from "lucide-react"
+import { Check, ChevronDown, Hourglass } from "lucide-react"
 import { StatusChip } from "@/components/races/ticket-status-chip"
 import type {
   IndyCarCurrency,
@@ -10,6 +10,7 @@ import type {
   IndyCarZone
 } from "@/content/indycar-venues/types"
 import type { InlineMap } from "@/data/indycar-venue-maps"
+import { MoreDisclosure } from "@/components/races/guide/more-disclosure"
 import { cn } from "@/lib/utils"
 import { indyCarBlankPrice, indyCarPrice } from "./indycar-format"
 import { IndyCarInlineMap, IndyCarMapCredit } from "./indycar-map"
@@ -32,6 +33,9 @@ export function indyCarZoneSummary(
     ? `${count} · all sold out`
     : `${count} · no price yet`
 }
+
+/** Zone buttons in view before "Show all N zones". */
+const VISIBLE_ZONES = 4
 
 const NUMBER =
   "bg-brand text-brand-foreground inline-flex size-6 shrink-0 items-center justify-center rounded-full text-sm font-bold"
@@ -179,10 +183,43 @@ export function IndyCarSeatingPicker({
   checkedOn: string | null
 }) {
   const [selected, setSelected] = useState<string | null>(null)
+  // The stand table starts closed; choosing a zone opens it.
+  const [tableOpen, setTableOpen] = useState(false)
   const byZone = seating.pick === "zone"
   const shown = seating.stands.filter(
     stand => selected === null || stand.zoneId === selected
   ).length
+
+  const renderZone = (zone: IndyCarZone, index: number) => {
+    const pressed = selected === zone.id
+    return (
+      <button
+        key={zone.id}
+        type="button"
+        aria-pressed={pressed}
+        onClick={() => {
+          setSelected(pressed ? null : zone.id)
+          if (!pressed) setTableOpen(true)
+        }}
+        className="indycar-toggle bg-card flex min-h-11 min-w-0 items-start gap-2.5 rounded-lg border p-2.5 text-left"
+      >
+        <span aria-hidden="true" className={NUMBER}>
+          {index + 1}
+        </span>
+        <span className="min-w-0 break-words">
+          <span className="block font-semibold">{zone.label}</span>
+          <span className="block text-sm opacity-90">
+            {byZone
+              ? indyCarZoneSummary(
+                  seating.stands.filter(stand => stand.zoneId === zone.id),
+                  currency
+                )
+              : zone.note}
+          </span>
+        </span>
+      </button>
+    )
+  }
 
   return (
     <div className="min-w-0 space-y-4" data-indycar-seating="">
@@ -224,36 +261,25 @@ export function IndyCarSeatingPicker({
             aria-label={byZone ? "Grandstand zones" : "Views"}
             className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2"
           >
-            {seating.zones.map((zone, index) => {
-              const pressed = selected === zone.id
-              return (
-                <button
-                  key={zone.id}
-                  type="button"
-                  aria-pressed={pressed}
-                  onClick={() => setSelected(pressed ? null : zone.id)}
-                  className="indycar-toggle bg-card flex min-h-11 min-w-0 items-start gap-2.5 rounded-lg border p-2.5 text-left"
-                >
-                  <span aria-hidden="true" className={NUMBER}>
-                    {index + 1}
-                  </span>
-                  <span className="min-w-0 break-words">
-                    <span className="block font-semibold">{zone.label}</span>
-                    <span className="block text-sm opacity-90">
-                      {byZone
-                        ? indyCarZoneSummary(
-                            seating.stands.filter(
-                              stand => stand.zoneId === zone.id
-                            ),
-                            currency
-                          )
-                        : zone.note}
-                    </span>
-                  </span>
-                </button>
-              )
-            })}
+            {seating.zones
+              .slice(0, VISIBLE_ZONES)
+              .map((zone, index) => renderZone(zone, index))}
           </div>
+          {seating.zones.length > VISIBLE_ZONES ? (
+            <MoreDisclosure
+              label={byZone ? "zones" : "views"}
+              count={seating.zones.length}
+              name="zones"
+            >
+              <div className="grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
+                {seating.zones
+                  .slice(VISIBLE_ZONES)
+                  .map((zone, index) =>
+                    renderZone(zone, index + VISIBLE_ZONES)
+                  )}
+              </div>
+            </MoreDisclosure>
+          ) : null}
           {seating.callout ? (
             <p className="indycar-callout bg-muted rounded-r-lg p-3 text-sm">
               {seating.callout}
@@ -282,13 +308,28 @@ export function IndyCarSeatingPicker({
               </p>
             ) : null}
           </div>
-          <StandTable
-            stands={seating.stands}
-            zones={seating.zones}
-            selected={selected}
-            currency={currency}
-            caption={`${tableTitle}: zone, price, cover and sale status`}
-          />
+          <details
+            className="rg-more"
+            data-more="stand-table"
+            open={tableOpen}
+            onToggle={event => setTableOpen(event.currentTarget.open)}
+          >
+            <summary>
+              <span>
+                Show all {seating.stands.length} stands, with prices and cover
+              </span>
+              <ChevronDown aria-hidden="true" />
+            </summary>
+            <div>
+              <StandTable
+                stands={seating.stands}
+                zones={seating.zones}
+                selected={selected}
+                currency={currency}
+                caption={`${tableTitle}: zone, price, cover and sale status`}
+              />
+            </div>
+          </details>
         </div>
       ) : null}
     </div>

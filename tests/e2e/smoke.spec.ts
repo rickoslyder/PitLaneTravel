@@ -138,12 +138,9 @@ test.describe("production smoke", () => {
 
     await tickets.click()
     await expect(page).toHaveURL(
-      new RegExp(`/races/${E2E_RACE_SLUG}\\?tab=tickets(?:&|$)`)
+      new RegExp(`/races/${E2E_RACE_SLUG}#tickets$`)
     )
-    await expect(page.getByRole("tab", { name: "Tickets" })).toHaveAttribute(
-      "data-state",
-      "active"
-    )
+    await expect(page.locator("#tickets")).toBeVisible()
     expect(outboundHops).toEqual([])
 
     const quiet = await page.goto("/circuits/yas-marina-circuit/grandstands")
@@ -466,7 +463,7 @@ test.describe("production smoke", () => {
   }) => {
     const ogImage = "https://www.pitlanetravel.com/images/og-default.jpg"
 
-    async function expectShareMetadata(canonical: string) {
+    async function expectShareMetadata(canonical: string, image = ogImage) {
       await expect(page.locator('link[rel="canonical"]')).toHaveCount(1)
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
         "href",
@@ -474,7 +471,7 @@ test.describe("production smoke", () => {
       )
       await expect(
         page.locator('meta[property="og:image"]').first()
-      ).toHaveAttribute("content", ogImage)
+      ).toHaveAttribute("content", image)
     }
 
     async function jsonLdTypes(): Promise<string[]> {
@@ -501,14 +498,19 @@ test.describe("production smoke", () => {
 
     response = await page.goto(`/races/${E2E_RACE_SLUG}?tab=info`)
     expect(response?.ok()).toBeTruthy()
-    await expect(page).toHaveURL(/[?&]tab=info(?:&|$)/)
+    await expect(page).toHaveURL(/#glance$/)
     await expectShareMetadata(
-      `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
+      `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`,
+      `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}/opengraph-image`
     )
-    await page.getByRole("tab", { name: "Tickets" }).click()
-    await expect(page).toHaveURL(/[?&]tab=tickets(?:&|$)/)
+    await page
+      .getByRole("navigation", { name: "On this page" })
+      .getByRole("link", { name: "Tickets", exact: true })
+      .click()
+    await expect(page).toHaveURL(/#tickets$/)
     await expectShareMetadata(
-      `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
+      `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`,
+      `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}/opengraph-image`
     )
     const raceBlocks = await page
       .locator('script[type="application/ld+json"]')
@@ -530,7 +532,7 @@ test.describe("production smoke", () => {
     expect(await jsonLdTypes()).toContain("Article")
   })
 
-  test("hides empty schedule, itinerary and reviews tabs and falls back from a hidden tab link", async ({
+  test("shows only the sections with content and maps an old tab link to its section", async ({
     page
   }) => {
     const response = await page.goto(`/races/${E2E_RACE_SLUG}?tab=schedule`)
@@ -539,21 +541,27 @@ test.describe("production smoke", () => {
       page.getByRole("heading", { name: E2E_RACE_NAME, exact: true })
     ).toBeVisible()
 
-    await expect(page.getByRole("tab", { name: "Information" })).toBeVisible()
-    await expect(page.getByRole("tab", { name: "Tickets" })).toBeVisible()
-    await expect(page.getByRole("tab", { name: "Travel" })).toBeVisible()
-    await expect(page.getByRole("tab", { name: "Schedule" })).toHaveCount(0)
-    await expect(page.getByRole("tab", { name: "Reviews" })).toHaveCount(0)
-    await expect(page.getByRole("tab", { name: "Itinerary" })).toHaveCount(0)
+    const chips = page.getByRole("navigation", { name: "On this page" })
+    await expect(
+      chips.getByRole("link", { name: "At a glance", exact: true })
+    ).toBeVisible()
+    await expect(
+      chips.getByRole("link", { name: "Tickets", exact: true })
+    ).toBeVisible()
+    await expect(
+      chips.getByRole("link", { name: "Travel", exact: true })
+    ).toBeVisible()
+    await expect(page.getByRole("tab")).toHaveCount(0)
 
-    await expect(page).toHaveURL(/[?&]tab=info(?:&|$)/)
+    // The old schedule link lands on the weekend section.
+    await expect(page).toHaveURL(/#weekend$/)
     await expect(page.locator('link[rel="canonical"]')).toHaveCount(1)
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
       `https://www.pitlanetravel.com/races/${E2E_RACE_SLUG}`
     )
     await expect(
-      page.getByText("Thursday session — check organizer")
+      page.getByText("Session times not yet published by the organiser")
     ).toHaveCount(0)
     await expect(page.getByText(/Based on 0 reviews/)).toHaveCount(0)
     await expect(page.getByText("Karting Experience")).toHaveCount(0)

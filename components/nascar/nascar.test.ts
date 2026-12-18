@@ -2,7 +2,8 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
 import { NascarSeriesHub } from "@/components/nascar/nascar-series-hub"
-import { RaceInfoTab } from "@/components/races/tabs/RaceInfoTab"
+import { RACE_GUIDE_SECTION_IDS } from "@/components/races/guide/race-guide-sections"
+import { RaceInfoTab, raceInfoParts } from "@/components/races/tabs/RaceInfoTab"
 import { NascarWeekendGuide } from "@/components/nascar/nascar-weekend-guide"
 import {
   campingStatus,
@@ -111,8 +112,8 @@ describe("NASCAR race page", () => {
     expect(out).toContain("data-airport-cards")
     expect(out).toContain("data-tailgate-cards")
     expect(out).toContain("data-international-strip")
-    expect(out).toContain('id="indycar-race-tickets"')
-    expect(out).toContain('id="indycar-race-getting-there"')
+    expect(out).toContain('id="nascar-tickets"')
+    expect(out).toContain('id="nascar-travel"')
     expect(out).toContain("Checked December 15, 2026")
     expect(out).toContain("Not announced yet (checked December 15, 2026)")
     expect(out).toContain("6:00 PM Central Time")
@@ -229,5 +230,30 @@ describe("NASCAR race page info tab", () => {
     const text = render(darlington.slug)
     expect(text).toContain("Official hotel partners")
     expect(text).toContain("Not announced yet (checked December 15, 2026)")
+  })
+})
+
+describe("NASCAR race page inside the shared layout", () => {
+  it("leaves the shared section ids to the shared sections", () => {
+    for (const weekend of nascarWeekends()) {
+      const out = renderToStaticMarkup(
+        createElement(NascarWeekendGuide, { weekendSlug: weekend.slug })
+      )
+      for (const id of RACE_GUIDE_SECTION_IDS) {
+        expect(out).not.toContain(` id="${id}"`)
+        expect(out).not.toContain(` id="${id}-heading"`)
+      }
+    }
+  })
+
+  it("names no best base from a lodging page title", () => {
+    for (const weekend of nascarWeekends()) {
+      const parts = raceInfoParts({
+        race: nascarRepoRace(weekend.slug) as never,
+        travelContent: nascarTravelContentFor(weekend),
+        raceFacts: nascarRaceFactsFor(weekend)
+      })
+      expect(parts.planBase).toBeNull()
+    }
   })
 })

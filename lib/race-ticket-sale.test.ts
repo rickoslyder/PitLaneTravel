@@ -3,6 +3,7 @@ import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { SERIES_TICKET_SALES } from "@/data/series-ticket-on-sale"
 import { formatIsoCalendarDay } from "@/lib/race-datetime"
+import { ticketKeyFact } from "@/lib/race-key-facts"
 import { raceTicketState, seriesTicketNotice } from "./race-ticket-sale"
 
 const GUIDE = readFileSync(
@@ -68,6 +69,32 @@ describe("series ticket sale state", () => {
       message: "On sale at Formula E",
       href: "https://www.fiaformulae.com/en/mexicocity"
     })
+  })
+
+  it("names MotorSport Vision for both London E-Prix 2027 races in key facts and the tickets tab", () => {
+    const sellerUrl = "https://formulae.msv.com/2027/brands-hatch/may/tickets"
+    for (const slug of [
+      "london-e-prix-2027-race-1-formula-e-2027",
+      "london-e-prix-2027-race-2-formula-e-2027"
+    ]) {
+      expect(ticketKeyFact(slug), slug).toMatchObject({
+        sellerName: "MotorSport Vision",
+        sellerUrl
+      })
+      expect(
+        raceTicketState({
+          hasListings: false,
+          slug,
+          seriesSlug: "formula-e"
+        }),
+        slug
+      ).toMatchObject({
+        kind: "on_sale",
+        message: "On sale at MotorSport Vision",
+        linkLabel: "MotorSport Vision",
+        href: sellerUrl
+      })
+    }
   })
 
   it("says tickets are not on sale yet when no date or open sale is known", () => {

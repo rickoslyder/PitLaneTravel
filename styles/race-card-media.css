@@ -13,3 +13,36 @@
   aspect-ratio: 16 / 9 !important;
   max-height: none !important;
 }
+
+/* A failed photo reveals the designed tile, which draws the chip itself. */
+.race-card-media:has(> [data-race-image-fallback]) [data-race-card-ticket-overlay] {
+  display: none !important;
+}
+
+/* Phones with the first-visit bar open: series-page credits move to the
+   top-right and can fill the full-width anchor strip. Keep the badge at the
+   top and put the single-line chip on its own row at the bottom-left, clear
+   of both the credit strip and the bottom consent bar. */
+@media (max-width: 639px) {
+  html:has([data-analytics-consent-bar])
+    [data-series-page]
+    [data-race-card]
+    [data-race-card-media-top] {
+    inset: 0.5rem 0.5rem 0.25rem;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2px;
+    pointer-events: none;
+  }
+
+  html:has([data-analytics-consent-bar])
+    [data-series-page]
+    [data-race-card]
+    [data-race-card-ticket-overlay] {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+}

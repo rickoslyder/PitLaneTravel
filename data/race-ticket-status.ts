@@ -48,8 +48,11 @@ export interface RaceTicketStatusEntry {
 }
 
 const CHECKED_ON = "2026-11-28"
+const CHECKED_ON_F1_STORE = "2026-12-17"
 const CHECKED_ON_INDY_2027 = "2026-12-07"
 const CHECKED_ON_STORES = "2026-12-15"
+const CHECKED_ON_FORMULA_E = "2026-12-17"
+const CHECKED_ON_WEC_2027 = "2026-12-17"
 
 const SPA_WEC_2027_PRICES: RaceTicketPrices = {
   headline:
@@ -237,6 +240,120 @@ const FUJI_WEC_2027_PRICES: RaceTicketPrices = {
   note: "Prices are in Japanese yen as the circuit lists them. The Super Early Bird pass went on sale on November 17, 2026 and is sold until April 30, 2027, only through the circuit's Fuji Ticket (CLOUD PASS) site. It is valid on Friday, Saturday and Sunday. Reserved seats, including the TOYOTA RACING support seats, under-25 tickets and children's tickets go on sale later; a Super Early Bird holder can move up to a reserved seat by paying the difference."
 }
 
+const QATAR_WEC_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "A three-day ticket for the Main Grandstand and Lusail Hill is QAR 50 for adults and free for children under 12",
+  lines: [
+    {
+      label: "Three-day ticket, Main Grandstand and Lusail Hill, adult",
+      price: "QAR 50"
+    },
+    {
+      label:
+        "Three-day ticket, Main Grandstand and Lusail Hill, child under 12",
+      price: "Free"
+    }
+  ],
+  note: "Prices are in Qatari riyals as the circuit lists them. Lusail International Circuit announced the start of ticket sales on November 10, 2026. One ticket covers the three days, with unreserved grandstand seating and access to the Lusail Hill general admission area at Turn 1 and the Fan Zone. An adult with a full-price ticket can book up to six free tickets for children under 12, who must be registered during the purchase; children aged two and under enter without a ticket. Parking is included. The shop prints no early-bird price or end date."
+}
+
+const SILVERSTONE_WEC_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "General admission is from £36 for Friday, £52 for Saturday, £72 for Sunday or £98 for the three days, and children under 12 go free",
+  lines: [
+    { label: "Friday general admission, adult", price: "£36" },
+    { label: "Saturday general admission, adult", price: "£52" },
+    { label: "Sunday general admission (race day), adult", price: "£72" },
+    {
+      label: "Three-day general admission, Friday to Sunday, adult",
+      price: "£98"
+    },
+    { label: "General admission, child under 12", price: "Free" },
+    { label: "Paddock pass add-on, Friday", price: "£15" },
+    { label: "Paddock pass add-on, Saturday", price: "£20" },
+    {
+      label: "Paddock pass add-on, Sunday or with a three-day ticket",
+      price: "Sold out"
+    },
+    { label: "Pit walk add-on, Friday", price: "£8" },
+    { label: "Pit walk add-on, Saturday", price: "£18" },
+    { label: "Pit walk add-on, Sunday", price: "Sold out" },
+    { label: "Programme add-on", price: "£10" },
+    { label: "Radio add-on", price: "£15" }
+  ],
+  note: "Prices are in pounds as the circuit lists them. Children under 12 go free. The paddock pass, pit walk, programme and radio are add-ons, and anyone aged 2 and over needs their own paddock or pit walk pass. FIA WEC announced Silverstone tickets as on sale on June 16, 2026, with early-bird prices of £35, £50, £70 and £95, and said prices would go up on November 17, 2026. No later price step is printed."
+}
+
+const SAO_PAULO_WEC_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "Grandstand tickets start at R$ 132 for Friday, R$ 252 for Saturday and R$ 300 for Sunday, and a three-day pass starts at R$ 445.20, before a 15% online service fee",
+  lines: [
+    {
+      label: "Grandstand A, Friday (free practice), full price",
+      price: "R$ 132"
+    },
+    {
+      label: "Grandstand A, Saturday (qualifying), full price",
+      price: "R$ 252"
+    },
+    {
+      label: "Grandstand A, Sunday (race day), full price",
+      price: "R$ 300"
+    },
+    { label: "Grandstand A, three-day pass, full price", price: "R$ 445.20" },
+    {
+      label:
+        "Grandstands B, Pit Stop, M and D, Friday (free practice), full price",
+      price: "R$ 240"
+    },
+    {
+      label:
+        "Grandstands B, Pit Stop, M and D, Saturday (qualifying), full price",
+      price: "R$ 456"
+    },
+    {
+      label: "Grandstands B, Pit Stop, M and D, Sunday (race day), full price",
+      price: "R$ 792"
+    },
+    {
+      label: "Grandstands B, Pit Stop, M and D, three-day pass, full price",
+      price: "R$ 967.20"
+    },
+    {
+      label: "Grandstand A, half price (meia-entrada)",
+      price: "R$ 66 to R$ 222.60"
+    },
+    {
+      label: "Grandstands B, Pit Stop, M and D, half price (meia-entrada)",
+      price: "R$ 120 to R$ 483.60"
+    },
+    {
+      label: "Pit Walk add-on, with a ticket for the same day",
+      price: "R$ 120 Friday, R$ 240 Saturday, R$ 300 Sunday"
+    },
+    {
+      label: "The Place to Be (VIP)",
+      price: "R$ 2,649.60 Saturday, R$ 3,312 Sunday"
+    },
+    {
+      label: "Endurance Club (VIP lounge)",
+      price: "R$ 2,760 Friday, R$ 3,720 Saturday, R$ 4,680 Sunday"
+    },
+    {
+      label: "Terrace by Le Mans Spirit Club (VIP)",
+      price: "R$ 5,820 Saturday, R$ 6,780 Sunday"
+    }
+  ],
+  note: "Prices are in Brazilian reais at the seller's second batch (Lote 2) and are before a 15% online service fee. Half price (meia-entrada) is for eligible buyers, such as students and over-60s, and each buyer can buy up to six tickets, two of them at half price. Every grandstand ticket includes the Fan Zone. The Pit Walk is an add-on for grandstand and Place to Be ticket holders and is included at the Endurance Club and the Terrace. A lower coupon price on three-day passes (R$ 333.90 in Grandstand A, R$ 725.40 in the other stands) appears only after a discount coupon is entered. The seller gives no date for the start of sales or the end of Lote 2."
+}
+
+const COTA_WEC_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "A 3-Day Grounds Pass for the whole weekend is $74.50 with fees included, at an early-bird price",
+  lines: [{ label: "3-Day Grounds Pass, fees included", price: "$74.50" }],
+  note: "Prices are in US dollars as the circuit lists them, with fees included. The circuit's page calls this an early-bird price and prints no end date. The pass is sold through the circuit's Ticketmaster store, and this is the only price on the circuit's own ticket pages. FIA WEC's Launch Week (November 10–16, 2026) listed a buy-one-get-one-free offer from $41, which the circuit's page does not mention."
+}
+
 const SPAIN_MOTOGP_2027_PRICES: RaceTicketPrices = {
   headline:
     "General admission is €80.58 for the three days and grandstand seats start at €134.29 (R9)",
@@ -318,30 +435,274 @@ const PORTUGAL_MOTOGP_2027_PRICES: RaceTicketPrices = {
   note: "Prices are in euros, before the store's booking and delivery fees. The store listed grandstands only on December 15, 2026, with no general admission ticket yet, and prints a dollar sign in front of these euro amounts."
 }
 
+const AUSTRALIAN_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "The four-day Park Pass (general admission) is listed from A$425 on the organiser's ticket page",
+  lines: [
+    {
+      label: "Park Pass (general admission), four days (Thursday to Sunday)",
+      price: "from A$425"
+    }
+  ],
+  note: "The organiser's page lists the four-day Park Pass (general admission) from $425 and links to Ticketmaster. Four-day and two-day grandstand passes are allocation exhausted, but some single-day grandstand seats (mostly Friday), single-day Park Passes and hospitality packages are still available. The F1 store's ticket page for this race says tickets are no longer available."
+}
+
+const MONACO_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store every 3-day pass is sold out except Grandstand T Low (US$1,910.27); single-day seats remain in 7 grandstands, from US$304.15",
+  lines: [
+    {
+      label: "Grandstand T Low, three days (Friday to Sunday)",
+      price: "US$1,910.27"
+    },
+    {
+      label: "Friday pass, Grandstands K3-K6, T High and T Low",
+      price: "from US$304.15"
+    },
+    { label: "Saturday pass, 7 grandstands", price: "from US$731.03" },
+    {
+      label: "Sunday pass, Grandstands L and T Low",
+      price: "from US$1,043.71"
+    }
+  ],
+  note: "General admission (the Rocher and Z areas) is sold out on the F1 store, and no seats are left in Grandstands A, K1-K2, K Gold, N, P, L Gold or V."
+}
+
+const BRITISH_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store general admission and 8 of 16 3-day grandstand products are sold out; the other 8 are on sale, from US$810.22",
+  lines: [
+    { label: "Stirling A (uncovered), 3 days", price: "US$810.22" },
+    {
+      label: "National Pits Straight (covered), 3 days",
+      price: "US$830.64"
+    },
+    { label: "Copse C (covered), 3 days", price: "US$891.88" },
+    { label: "Stirling B (covered), 3 days", price: "US$955.68" },
+    { label: "Copse A (covered), 3 days", price: "US$981.20" },
+    { label: "Copse B (covered), 3 days", price: "US$997.78" },
+    { label: "Woodcote B (covered), 3 days", price: "US$1,007.99" },
+    { label: "Abbey A (uncovered), 3 days", price: "US$1,078.17" }
+  ],
+  note: "Sold out on the F1 store: general admission, Hamilton Straight A and B, Abbey B, Club Corner, Village B, Becketts, Chapel and Woodcote A."
+}
+
+const AUSTRIAN_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store, which marks the race \"Tickets selling fast\", only the T3 grandstand (US$704.35) and general admission (US$212.37) are still on sale",
+  lines: [
+    { label: "General admission, 3 days", price: "US$212.37" },
+    {
+      label: "General admission, reduced (disability badge)",
+      price: "US$105.65"
+    },
+    { label: "T3 grandstand, adult", price: "US$704.35" },
+    {
+      label: "T3 grandstand, reduced (disability badge)",
+      price: "US$352.17"
+    },
+    { label: "T3 grandstand, child under 15", price: "US$44.82" }
+  ],
+  note: "Every other grandstand is sold out on the F1 store, including the Start-Ziel, Steiermark and Red Bull stands and the 3 Corner passes, and so is the child general admission pass."
+}
+
+const BELGIAN_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store 32 of 34 ticket types are on sale, from US$181.42 for Bronze general admission on Friday and Saturday",
+  lines: [
+    {
+      label: "Bronze general admission, Friday and Saturday",
+      price: "US$181.42"
+    },
+    { label: "Bronze general admission, Sunday", price: "US$229.45" },
+    { label: "Bronze general admission, 3 days", price: "US$261.46" },
+    {
+      label: "Bronze Brussels general admission, 3 days",
+      price: "US$389.52"
+    },
+    { label: "3-day grandstand (Silver 5)", price: "US$437.55" }
+  ],
+  note: "Two products are sold out: the covered Gold 6 grandstand (3 days) and the Silver 6 grandstand 4-day pass with the Thursday pit lane walk."
+}
+
+const HUNGARIAN_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store only 3 of 19 3-day products are still on sale: general admission at US$236.73, the Chicane 3 grandstand at US$431.58 and the main-straight Hungaroring grandstand at US$904.75",
+  lines: [
+    { label: "General admission, 3 days", price: "US$236.73" },
+    { label: "Chicane 3 grandstand, 3 days", price: "US$431.58" },
+    {
+      label: "Hungaroring grandstand (main straight), 3 days",
+      price: "US$904.75"
+    }
+  ],
+  note: "The other 16 three-day products are sold out: the Platinum, T1, Pit Exit 1 and 2, Chicane 1, 2 and 4, Apex 1 and 2, Fan 1, Grid 1 to 3, Grand Prix 1 and 2, and Podium grandstands."
+}
+
+const ITALIAN_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store 10 of 18 3-day grandstands are on sale, from US$959.41 for the Laterale Parabolica A and B stands",
+  lines: [
+    { label: "Laterale Parabolica A and B (21A, 21B), 3 days", price: "US$959.41" },
+    {
+      label: "Alta Velocita B (6B), Prima Variante Esterna B (8B), Seconda Variante 2 (33B), Lesmo 1 Esterna (34) and Ascari (16), 3 days",
+      price: "US$1,087.47"
+    },
+    {
+      label: "Alta Velocita C (6C), Seconda Variante (9) and Roggia (10), 3 days",
+      price: "from US$1,418.30"
+    }
+  ],
+  note: "Sold out: the Centrale (1), Laterale Sinistra (4), Laterale Destra C (26C), Junior Interna (32), Prima Variante Esterna A (8A), Laterale Parabolica D (21D), covered Parabolica (22) and Vedano (24) grandstands. The store lists grandstands only."
+}
+
+const AZERBAIJAN_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store 16 of 18 4-day grandstand products are on sale, from US$504.12 for the Filarmoniya grandstand",
+  lines: [
+    { label: "Filarmoniya grandstand, 4 days", price: "US$504.12" },
+    {
+      label: "Khazar, Bulvar and Giz Galasi grandstands, 4 days",
+      price: "US$521.76"
+    },
+    { label: "Icheri Sheher grandstand, 4 days", price: "US$774.12" },
+    { label: "Azneft grandstand, 4 days", price: "US$837.06" },
+    {
+      label: "Absheron sections A, D and E, 4 days",
+      price: "US$1,295.88"
+    }
+  ],
+  note: "Absheron section C's lower and upper rows are sold out; its top rows are US$1,395.29. These are the store's prices in US dollars. The promoter's own page lists different prices, including VAT."
+}
+
+const BAHRAIN_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store all 5 three-day grandstand passes are on sale at 15% off, from US$157.22 (Victory grandstand) to US$437.96 (Main Grandstand)",
+  lines: [
+    { label: "Victory Grandstand, 3 days", price: "US$157.22" },
+    { label: "University Grandstand, 3 days", price: "US$168.45" },
+    { label: "Beyon Grandstand, 3 days", price: "US$291.98" },
+    { label: "Turn 1 Grandstand, 3 days", price: "US$314.44" },
+    { label: "Main Grandstand, 3 days", price: "US$437.96" }
+  ],
+  note: "Nothing is sold out on the F1 store's listing, which sells grandstands only. The 15% discount is taken off US$184.96 to US$515.25."
+}
+
+const SAUDI_ARABIAN_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store all 4 three-day products are on sale, from US$145.13 for general admission",
+  lines: [
+    { label: "General admission, 3 days", price: "US$145.13" },
+    { label: "Central Grandstand, 3 days", price: "US$278.28" },
+    { label: "Main Grandstand B, 3 days", price: "US$576.52" },
+    { label: "Main Grandstand A, 3 days", price: "US$805.53" }
+  ],
+  note: "Nothing is sold out on the F1 store's listing."
+}
+
+const JAPANESE_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store 40 of 42 four-day passes are sold out; only general admission (US$180.00) and the lower rows of Grandstand O-1/2 (US$237.00) are left",
+  lines: [
+    { label: "General admission (West Area), 4-day pass", price: "US$180.00" },
+    {
+      label: "Grandstand (O-1/2 Lower) on the Backstretch, 4-day pass",
+      price: "US$237.00"
+    }
+  ],
+  note: "Every other four-day pass is sold out on the F1 store, including the upper rows of Grandstand O-1/2 (US$282.00) and every seat on the main straight. Suzuka Circuit's own ticket page lists its tickets on sale in yen, from 22,000 yen for the West Area ticket, and says stock can change."
+}
+
+const MIAMI_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store the Turn 1 grandstand is sold out and the other 4 three-day grandstand passes are on sale, from US$895.00 (North Beach)",
+  lines: [
+    { label: "North Beach Grandstand, 3 days", price: "US$895.00" },
+    { label: "Marina Grandstand, 3 days", price: "US$995.00" },
+    { label: "Turn 18 Grandstand, 3 days", price: "US$1,495.00" },
+    { label: "Start/Finish Grandstand, 3 days", price: "US$2,175.00" }
+  ],
+  note: "The Turn 1 grandstand (US$1,295.00) is sold out on the F1 store, which lists grandstands only."
+}
+
+const SPANISH_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store the Straight 3 bronze grandstand is sold out and the other 2 three-day grandstand passes are on sale, from US$741.70 (Straight 13A, silver)",
+  lines: [
+    {
+      label: "Straight 13A Grandstand, silver, uncovered, 3 days",
+      price: "US$741.70"
+    },
+    {
+      label: "Straight 1C Grandstand, gold, covered, 3 days",
+      price: "US$1,382.01"
+    }
+  ],
+  note: "The Straight 3 Grandstand (bronze, uncovered, US$581.62) is sold out on the F1 store. MADRING's own ticket page also sells grandstand tickets, for Zones A, C and E, and general admission."
+}
+
+const SINGAPORE_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store all 17 three-day tickets are on sale, from US$504.56 (Zone 4 Walkabout)",
+  lines: [
+    { label: "Zone 4 Walkabout (standing), 3 days", price: "US$504.56" },
+    {
+      label: "Premier Walkabout (general admission), 3 days",
+      price: "US$647.96"
+    },
+    { label: "Padang and Empress Grandstands, 3 days", price: "US$647.96" },
+    { label: "Republic Grandstand, 3 days", price: "US$875.70" },
+    { label: "Super Pit Grandstand, 3 days", price: "US$2,199.99" }
+  ],
+  note: "Nothing is sold out on the F1 store's listing. The grandstands run from US$647.96 to US$2,199.99, and the five 3-day combination passes that move seats each day cost US$774.48 to US$1,744.50."
+}
+
+const MEXICO_CITY_GP_2027_PRICES: RaceTicketPrices = {
+  headline:
+    "On the F1 store all 18 three-day products are on sale, from US$630.00 (Grandstand 6A)",
+  lines: [
+    { label: "Grandstand 6A, 3 days", price: "US$630.00" },
+    { label: "Grandstand 15 (Foro Sol), 3 days", price: "US$725.00" },
+    { label: "Grandstand 3A, 3 days", price: "US$870.00" },
+    { label: "Grandstand 1 (Main Grandstand), 3 days", price: "US$1,980.00" },
+    {
+      label: "Grand Tour passes (Gold C, Platinum C, Diamond C), 3 days",
+      price: "from US$2,240.00"
+    }
+  ],
+  note: "Nothing is sold out on the F1 store's listing. Fourteen grandstands run from US$630.00 to US$1,980.00, the three Grand Tour passes (a different stand each day) cost US$2,240.00 to US$3,020.00, and the Lounge Pack (Main Grandstand and Speed Lounge) is US$3,495.00."
+}
+
 export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   "bahrain-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/bahrain/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: BAHRAIN_GP_2027_PRICES
   },
   "saudi-arabian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/saudi-arabia/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: SAUDI_ARABIAN_GP_2027_PRICES
   },
   "australian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
-    sellerUrl: "https://ticketing.formula1.com/australia/",
-    sellerName: "Official F1 ticket store"
+    checkedOn: CHECKED_ON_F1_STORE,
+    sellerUrl: "https://www.grandprix.com.au/en/tickets",
+    sellerName: "Official Australian Grand Prix ticket page",
+    label: "On sale from the organiser; the F1 store's listing is closed",
+    prices: AUSTRALIAN_GP_2027_PRICES,
+    replacesStoredListing: true
   },
   "japanese-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/japan/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: JAPANESE_GP_2027_PRICES
   },
   "chinese-grand-prix-2027-f1-2027": {
     status: "waitlist",
@@ -351,9 +712,10 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "miami-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/miami/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: MIAMI_GP_2027_PRICES
   },
   "canadian-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -366,58 +728,69 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "monaco-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/monaco/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: MONACO_GP_2027_PRICES
   },
   "portuguese-grand-prix-2027-f1-2027": {
-    status: "on_sale",
-    checkedOn: CHECKED_ON_STORES,
-    sellerUrl: "https://ticketing.formula1.com/portugal/",
-    sellerName: "Official F1 ticket store",
+    status: "sold_out",
+    checkedOn: "2026-12-16",
+    sellerUrl:
+      "https://portugalf1gp.com/en/events/formula1-portuguese-grand-prix-2027",
+    sellerName: "Autódromo Internacional do Algarve",
+    label:
+      "Sold out (phase 2: grandstands and general admission). Phase 3 goes on sale in February 2027, with no date yet. The circuit's travel packages still list tickets",
     replacesStoredListing: true
   },
   "british-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/great-britain/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: BRITISH_GP_2027_PRICES
   },
   "austrian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/austria/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: AUSTRIAN_GP_2027_PRICES
   },
   "belgian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/belgium/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: BELGIAN_GP_2027_PRICES
   },
   "hungarian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/hungary/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: HUNGARIAN_GP_2027_PRICES
   },
   "italian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/italy/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: ITALIAN_GP_2027_PRICES
   },
   "spanish-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/madrid-spain/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: SPANISH_GP_2027_PRICES
   },
   "azerbaijan-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/azerbaijan/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: AZERBAIJAN_GP_2027_PRICES
   },
   "turkish-grand-prix-2027-f1-2027": {
     status: "waitlist",
@@ -427,9 +800,10 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "singapore-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/singapore/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: SINGAPORE_GP_2027_PRICES
   },
   "united-states-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -440,9 +814,10 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "mexico-city-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_F1_STORE,
     sellerUrl: "https://ticketing.formula1.com/mexico/",
-    sellerName: "Official F1 ticket store"
+    sellerName: "Official F1 ticket store",
+    prices: MEXICO_CITY_GP_2027_PRICES
   },
   "brazilian-grand-prix-2027-f1-2027": {
     status: "on_sale",
@@ -622,6 +997,47 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     sellerName: "Fuji Speedway",
     prices: FUJI_WEC_2027_PRICES
   },
+  "qatar-1812km-2027-wec-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_WEC_2027,
+    sellerUrl: "https://tickets.lcsc.qa",
+    sellerName: "Lusail International Circuit ticket shop",
+    onSaleDate: "2026-11-10",
+    prices: QATAR_WEC_2027_PRICES
+  },
+  "6-hours-of-silverstone-2027-wec-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_WEC_2027,
+    sellerUrl:
+      "https://www.silverstone.co.uk/events/world-endurance-championship",
+    sellerName: "Silverstone Circuit",
+    onSaleDate: "2026-06-16",
+    onSaleSourceUrl:
+      "https://www.fiawec.com/en/news/2027-tickets-on-sale-for-imola-silverstone-and-spa/13636",
+    prices: SILVERSTONE_WEC_2027_PRICES
+  },
+  "rolex-6-hours-of-sao-paulo-2027-wec-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_WEC_2027,
+    sellerUrl: "https://www.ticketmaster.com.br/event/fiawecsaopaulo",
+    sellerName: "Ticketmaster Brasil",
+    prices: SAO_PAULO_WEC_2027_PRICES
+  },
+  "lone-star-le-mans-2027-wec-2027": {
+    status: "on_sale",
+    checkedOn: CHECKED_ON_WEC_2027,
+    sellerUrl:
+      "https://circuitoftheamericas.com/event/fia-world-endurance-championship/tickets/",
+    sellerName: "Circuit of The Americas",
+    prices: COTA_WEC_2027_PRICES
+  },
+  "bapco-energies-8-hours-of-bahrain-2027-wec-2027": {
+    status: "coming_soon",
+    checkedOn: CHECKED_ON_WEC_2027,
+    label: "Not on sale yet",
+    sellerUrl: "https://www.fiawec.com/en/page/ticketing",
+    sellerName: "FIA WEC"
+  },
   "grand-prix-of-portugal-2027-motogp-2027": {
     status: "on_sale",
     checkedOn: CHECKED_ON_STORES,
@@ -655,32 +1071,33 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     sellerName: "Official MotoGP ticket store"
   },
   "grand-prix-of-valencia-2027-motogp-2027": {
-    status: "coming_soon",
-    checkedOn: CHECKED_ON_STORES,
-    sellerUrl: "https://tickets.motogp.com/en/",
-    sellerName: "Official MotoGP ticket store"
+    status: "on_sale",
+    checkedOn: "2026-12-16",
+    sellerUrl: "https://tickets.motogp.com/en/21151-valencia/",
+    sellerName: "Official MotoGP ticket store",
+    replacesStoredListing: true
   },
   "mexico-city-e-prix-2027-formula-e-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "austin-e-prix-2027-formula-e-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "miami-e-prix-2027-formula-e-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "sao-paulo-e-prix-2027-formula-e-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
@@ -698,31 +1115,31 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "london-e-prix-2027-race-1-formula-e-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
-    sellerUrl: "https://www.fiaformulae.com/en/tickets",
-    sellerName: "Official Formula E ticket page"
+    checkedOn: CHECKED_ON_FORMULA_E,
+    sellerUrl: "https://formulae.msv.com/2027/brands-hatch/may/tickets",
+    sellerName: "MotorSport Vision"
   },
   "london-e-prix-2027-race-2-formula-e-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
-    sellerUrl: "https://www.fiaformulae.com/en/tickets",
-    sellerName: "Official Formula E ticket page"
+    checkedOn: CHECKED_ON_FORMULA_E,
+    sellerUrl: "https://formulae.msv.com/2027/brands-hatch/may/tickets",
+    sellerName: "MotorSport Vision"
   },
   "madrid-e-prix-2027-race-1-formula-e-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "madrid-e-prix-2027-race-2-formula-e-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON,
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "sanya-e-prix-2027-formula-e-2027": {
     status: "register_interest",
-    checkedOn: "2026-12-14",
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
@@ -744,49 +1161,49 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "berlin-e-prix-2027-race-1-formula-e-2027": {
     status: "register_interest",
-    checkedOn: "2026-12-14",
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "berlin-e-prix-2027-race-2-formula-e-2027": {
     status: "register_interest",
-    checkedOn: "2026-12-14",
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "zandvoort-e-prix-2027-race-1-formula-e-2027": {
     status: "register_interest",
-    checkedOn: "2026-12-14",
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "zandvoort-e-prix-2027-race-2-formula-e-2027": {
     status: "register_interest",
-    checkedOn: "2026-12-14",
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "shanghai-e-prix-2027-race-1-formula-e-2027": {
     status: "register_interest",
-    checkedOn: "2026-12-14",
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "shanghai-e-prix-2027-race-2-formula-e-2027": {
     status: "register_interest",
-    checkedOn: "2026-12-14",
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "tokyo-e-prix-2027-race-1-formula-e-2027": {
     status: "register_interest",
-    checkedOn: "2026-12-14",
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
   "tokyo-e-prix-2027-race-2-formula-e-2027": {
     status: "register_interest",
-    checkedOn: "2026-12-14",
+    checkedOn: CHECKED_ON_FORMULA_E,
     sellerUrl: "https://www.fiaformulae.com/en/tickets",
     sellerName: "Official Formula E ticket page"
   },
@@ -848,7 +1265,7 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   "grand-prix-at-road-america-2027-indycar-2027": {
     status: "on_sale",
     checkedOn: CHECKED_ON_INDY_2027,
-    sellerUrl: "https://www.roadamerica.com/xpel-grand-prix-indycar-weekend",
+    sellerUrl: "https://roadamerica.tixonlinenow.com/indycar/",
     sellerName: "Road America"
   },
   "indy-at-world-wide-technology-raceway-2027-indycar-2027": {

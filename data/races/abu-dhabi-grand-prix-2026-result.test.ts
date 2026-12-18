@@ -75,8 +75,8 @@ describe("2026 Abu Dhabi result module", () => {
 
   it("keeps the key facts in km and miles", () => {
     const values = ABU_DHABI_2026_KEY_FACTS.map(fact => fact.value).join(" ")
-    expect(values).toContain("5.281 km (about 3.3 miles)")
-    expect(values).toContain("58 laps, 306.188 km (190 miles)")
+    expect(values).toContain("about 3.3 miles (5.281 km)")
+    expect(values).toContain("58 laps, 190 miles (306.188 km)")
     expect(values).not.toMatch(/\bmi\b/)
     expect(values).not.toContain("feet")
   })

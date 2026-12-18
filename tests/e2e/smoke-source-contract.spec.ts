@@ -93,6 +93,7 @@ describe("PLT-009 smoke locator and anonymous-boundary source contract", () => {
     expect(smoke.match(/test\(/g)?.length).toBe(19)
     expect(smoke).toMatch(/\/sitemap\.xml/)
     expect(smoke).toMatch(/tab=info/)
+    expect(smoke).toMatch(/On this page/)
     expect(smoke).toMatch(/page\.goto\(\s*["']\/guides["']\s*\)/)
     expect(smoke).toMatch(
       /page\.goto\(\s*["']\/guides\/which-race-first-2027["']\s*\)/

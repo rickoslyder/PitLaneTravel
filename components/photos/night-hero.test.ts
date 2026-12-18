@@ -87,7 +87,7 @@ describe("Le Mans night photograph", () => {
       })
     )
     expectNightHero(html)
-    expect(html).toMatch(/<h1 class="[^"]*text-white/)
+    expect(html).toMatch(/<h1 class="rg-h1 text-h1/)
     expect(html).not.toContain("from-background/90")
     expect(html).not.toContain("Race photo coming soon.")
     expect(html).toContain("data-race-ticket-chip")

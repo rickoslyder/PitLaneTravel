@@ -741,9 +741,7 @@ test.describe("scroll handlers", () => {
     expect(response?.ok()).toBeTruthy()
 
     const bar = page.locator("[data-scroll-progress-bar]")
-    const nav = page.getByRole("navigation", {
-      name: "Race details navigation"
-    })
+    const nav = page.getByRole("navigation", { name: "On this page" })
     const toTop = page.getByRole("button", { name: "Scroll to top of page" })
     const announcer = page.locator("[data-scroll-announcer]")
 
@@ -1464,13 +1462,15 @@ test.describe("dark mode contrast", () => {
 
     const racePath = `/races/${E2E_RACE_SLUG}`
     await openDark(racePath)
-    const infoTab = page.getByRole("tab", { name: "Information", exact: true })
-    await infoTab.click()
-    await expect(infoTab).toHaveAttribute("data-state", "active")
+    const glanceChip = page
+      .getByRole("navigation", { name: "On this page" })
+      .getByRole("link", { name: "At a glance", exact: true })
+    await glanceChip.click()
+    await expect(glanceChip).toHaveAttribute("aria-current", "true")
     const raceBrandHits = await brandContrastHits()
     expect(
       raceBrandHits,
-      `${racePath}?tab=info dark contrast: ${JSON.stringify(raceBrandHits, null, 2)}`
+      `${racePath}#glance dark contrast: ${JSON.stringify(raceBrandHits, null, 2)}`
     ).toEqual([])
   })
 })

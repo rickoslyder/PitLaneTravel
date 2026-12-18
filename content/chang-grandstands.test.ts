@@ -10,7 +10,7 @@ import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
 describe("Chang grandstand access note", () => {
   it("renders the official length with miles in words", () => {
     const note = changGrandstandAccessNote()
-    expect(note).toContain("4.554 km (about 2.8 miles)")
+    expect(note).toContain("about 2.8 miles (4.554 km)")
     expect(note).toContain("miles")
     expect(note).not.toMatch(/\(about [\d.]+ mi\)/)
   })

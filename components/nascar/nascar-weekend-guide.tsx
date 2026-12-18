@@ -11,10 +11,6 @@ import { PriceByDateTable } from "@/components/race-trip/price-by-date-table"
 import { TailgateCards } from "@/components/race-trip/tailgate-cards"
 import { TripSection } from "@/components/race-trip/trip-section"
 import { WeekendSessionCards } from "@/components/race-trip/weekend-sessions"
-import {
-  VENUE_TICKETS_ANCHOR,
-  VENUE_TRAVEL_ANCHOR
-} from "@/components/races/hero/race-venue-hero"
 import { NASCAR_EXISTING_CIRCUIT_PAGES } from "@/data/nascar/venues"
 import {
   nascarAirportCards,
@@ -40,12 +36,14 @@ import {
 } from "@/lib/nascar/model"
 import { nascarWeekendBySlug } from "@/lib/nascar/weekends"
 
+// The shared race page owns "tickets" and "travel" for its own sections and jump
+// nav, so every id here carries the nascar prefix.
 const SECTION_IDS = {
   glance: "nascar-at-a-glance",
   weekend: "nascar-weekend",
-  tickets: VENUE_TICKETS_ANCHOR,
+  tickets: "nascar-tickets",
   camping: "nascar-camping",
-  travel: VENUE_TRAVEL_ANCHOR,
+  travel: "nascar-travel",
   tailgating: "nascar-tailgating",
   visitors: "nascar-international",
   track: "nascar-track",

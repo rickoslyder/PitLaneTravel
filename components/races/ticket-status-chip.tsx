@@ -1,4 +1,6 @@
+import { Clock } from "lucide-react"
 import {
+  TICKET_TILE_LABELS,
   ticketChip,
   type TicketChipOptions,
   type TicketChipStatus
@@ -10,6 +12,47 @@ import "@/styles/ticket-status-chip.css"
 
 const CHIP =
   "inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-0.5 text-sm font-semibold leading-5"
+
+/**
+ * The card chip: the same words and status as the designed tile chip.
+ * Every visual rule is inline so it does not depend on a deferred stylesheet.
+ */
+export function CardTicketChip({
+  status,
+  label,
+  className
+}: {
+  status: TicketChipStatus
+  label: string
+  className?: string
+}) {
+  return (
+    <span
+      className={className}
+      style={{
+        display: "inline-flex",
+        maxWidth: "100%",
+        alignItems: "center",
+        gap: 4,
+        boxSizing: "border-box",
+        border: "1px solid rgba(255, 255, 255, 0.35)",
+        borderRadius: 999,
+        backgroundColor: "rgba(0, 0, 0, 0.68)",
+        padding: "2px 8px",
+        color: "rgb(255, 255, 255)",
+        fontWeight: 600,
+        fontSize: 12,
+        lineHeight: "16px",
+        whiteSpace: "nowrap"
+      }}
+      data-card-ticket-chip=""
+      data-ticket-status={status}
+    >
+      <TicketStatusIcon status={status} />
+      <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{label}</span>
+    </span>
+  )
+}
 
 /** A status as an icon and a word, coloured for the page background. */
 export function StatusChip({
@@ -44,6 +87,9 @@ export function RaceTicketStatusChip({
   if (!officialTicketStatusEntry(options.slug)) return null
   const chip = ticketChip(options)
   if (!chip) return null
+  // "Grandstands sold out" is on sale in part: a clock, not the green check.
+  const partial =
+    chip.status === "on_sale" && chip.label !== TICKET_TILE_LABELS.on_sale
   return (
     <span
       className={cn(
@@ -53,8 +99,13 @@ export function RaceTicketStatusChip({
       )}
       data-race-ticket-chip=""
       data-ticket-status={chip.status}
+      data-ticket-partial={partial ? "" : undefined}
     >
-      <TicketStatusIcon status={chip.status} />
+      {partial ? (
+        <Clock aria-hidden="true" className="size-3.5 shrink-0" />
+      ) : (
+        <TicketStatusIcon status={chip.status} />
+      )}
       {chip.label}
     </span>
   )

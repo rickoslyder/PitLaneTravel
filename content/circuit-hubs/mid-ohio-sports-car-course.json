@@ -41,7 +41,7 @@
       },
       {
         "name": "Bellville and Mansfield",
-        "summary": "The track's preferred hotel, the Quality Inn & Suites Bellville-Mansfield, is about 11 km (7 miles) away."
+        "summary": "The track's preferred hotel, the Quality Inn & Suites Bellville-Mansfield, is about 7 miles (11 km) away."
       }
     ]
   },
@@ -138,7 +138,7 @@
         {
           "id": "bellville-and-mansfield",
           "title": "Bellville and Mansfield",
-          "body": "The track's preferred hotel, the Quality Inn & Suites Bellville-Mansfield, is about 11 km (7 miles) away."
+          "body": "The track's preferred hotel, the Quality Inn & Suites Bellville-Mansfield, is about 7 miles (11 km) away."
         }
       ]
     }

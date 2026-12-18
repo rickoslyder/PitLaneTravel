@@ -331,7 +331,7 @@ describe("Indianapolis road course pointers", () => {
       row => row.label === "Airport, downtown and Speedway town distances"
     )
     expect(tile?.text).toEqual([
-      "Indianapolis International Airport (IND): about 21.6 km (13 miles). Downtown Indianapolis: about 8.6 km (5 miles). Town of Speedway: about 2.4 km (1.5 miles). See the ",
+      "Indianapolis International Airport (IND): about 13 miles (21.6 km). Downtown Indianapolis: about 5 miles (8.6 km). Town of Speedway: about 1.5 miles (2.4 km). See the ",
       { text: "Indianapolis Motor Speedway guide", url: guide }
     ])
     const footer = venue.racePage!.fansSay.footer
@@ -343,16 +343,16 @@ describe("Indianapolis road course pointers", () => {
   })
 })
 
-const LENGTH_SHAPE = /^(\d+\.\d{3}) km \((\d+(?:\.\d)?) miles\)$/
+const LENGTH_SHAPE = /^(\d+(?:\.\d)?) miles \((\d+\.\d{3}) km\)$/
 
 describe("published track lengths", () => {
   it.each([
-    ["Detroit", DETROIT_TRACK_LENGTH_MILES, DETROIT_TRACK_LENGTH_TEXT, "2.647 km (1.6 miles)"],
+    ["Detroit", DETROIT_TRACK_LENGTH_MILES, DETROIT_TRACK_LENGTH_TEXT, "1.6 miles (2.647 km)"],
     [
       "Road America",
       ROAD_AMERICA_TRACK_LENGTH_MILES,
       ROAD_AMERICA_TRACK_LENGTH_TEXT,
-      "6.460 km (4 miles)"
+      "4 miles (6.460 km)"
     ]
   ] as const)(
     "%s keeps the exact kilometres and the site's rounded miles",
@@ -360,8 +360,8 @@ describe("published track lengths", () => {
       expect(shown).toBe(expected)
       expect(publishedTrackLength(miles)).toBe(expected)
       const match = LENGTH_SHAPE.exec(shown)!
-      expect(Number(match[2])).toBe(kmToMiles(Number(match[1])))
-      expect(Math.abs(Number(match[1]) - miles * KM_PER_MILE)).toBeLessThan(0.001)
+      expect(Number(match[1])).toBe(kmToMiles(Number(match[2])))
+      expect(Math.abs(Number(match[2]) - miles * KM_PER_MILE)).toBeLessThan(0.001)
     }
   )
 

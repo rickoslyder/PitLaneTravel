@@ -23,7 +23,7 @@ describe("schedule tab data", () => {
       scheduleTabHasData([
         { startTime: null },
         { start_time: "-" },
-        { time: "Thursday session — check organizer" }
+        { time: "Session times not yet published by the organiser" }
       ])
     ).toBe(false)
     expect(
@@ -147,23 +147,28 @@ describe("replaceRaceTabQuery", () => {
   })
 })
 
-describe("race page tab wiring", () => {
+describe("race page section wiring", () => {
   const root = process.cwd()
+  const read = (file: string) => readFileSync(path.join(root, file), "utf8")
 
-  it("syncs the tab query without the Next router and leaves JSON-LD on the server page", () => {
-    const details = readFileSync(
-      path.join(root, "components/races/RaceDetailsPage.tsx"),
-      "utf8"
-    )
-    const page = readFileSync(
-      path.join(root, "app/races/[id]/page.tsx"),
-      "utf8"
-    )
+  it("renders one scrolling page with a jump nav, syncs the hash without the Next router and leaves JSON-LD on the server page", () => {
+    const details = read("components/races/RaceDetailsPage.tsx")
+    const nav = read("components/races/guide/race-section-nav.tsx")
+    const page = read("app/races/[id]/page.tsx")
 
-    expect(details).not.toMatch(/useRouter/)
-    expect(details).not.toMatch(/router\.replace/)
-    expect(details).toMatch(/replaceRaceTabQuery/)
-    expect(details).toMatch(/resolveRaceTab/)
+    for (const source of [details, nav]) {
+      expect(source).not.toMatch(/useRouter/)
+      expect(source).not.toMatch(/router\.replace/)
+    }
+    expect(details).not.toMatch(/<Tabs\b|TabsContent|TabsTrigger/)
+    expect(details).toMatch(/<RaceSectionNav/)
+    for (const id of ["glance", "tickets", "weekend", "travel"]) {
+      expect(details).toMatch(new RegExp(`<RaceGuideSection[^>]*id="${id}"`))
+    }
+    // history.replaceState and pushState only: a Next soft navigation can
+    // insert a second canonical link when generateMetadata runs again.
+    expect(nav).toMatch(/history\.replaceState/)
+    expect(nav).toMatch(/history\.pushState/)
     expect(page).toMatch(/buildSportsEventJsonLd/)
     expect(page).toMatch(/serializeJsonLd/)
     expect(page).toMatch(/reviewCount=\{/)

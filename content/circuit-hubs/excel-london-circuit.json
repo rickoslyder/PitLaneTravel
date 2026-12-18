@@ -123,7 +123,7 @@
               "text": "ExCeL links to TfL's pre-booked assistance service for the DLR."
             }
           ],
-          "body": "The two stations are about 1 km (0.6 miles) apart if you walk through the venue. The West and East Entrances are about 600 m apart."
+          "body": "The two stations are about 0.6 miles (1 km) apart if you walk through the venue. The West and East Entrances are about 600 m apart."
         },
         {
           "id": "by-car",
@@ -192,7 +192,7 @@
         {
           "id": "walking-inside-the-venue",
           "title": "Walking inside the venue",
-          "intro": "ExCeL's own walking guide puts the West and East Entrances about 600 m apart and Prince Regent and Custom House stations about 1 km (0.6 miles) apart through the venue.",
+          "intro": "ExCeL's own walking guide puts the West and East Entrances about 600 m apart and Prince Regent and Custom House stations about 0.6 miles (1 km) apart through the venue.",
           "items": [
             {
               "label": "From Custom House",

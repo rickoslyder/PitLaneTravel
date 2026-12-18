@@ -1,3 +1,7 @@
+import {
+  CappedItems,
+  MoreDisclosure
+} from "@/components/races/guide/more-disclosure"
 import { AirportLocatorMap } from "@/components/travel/airport-locator-map"
 import type { ReactNode } from "react"
 import Link from "next/link"
@@ -52,7 +56,7 @@ import { OfficialAccessNote } from "@/components/races/what-fans-say/official-ac
 import { officialAccessNoteForRaceSlug } from "@/content/race-official-access-notes"
 import "@/styles/prose.css"
 
-interface RaceInfoTabProps {
+export interface RaceInfoTabProps {
   race: RaceWithDetails
   history?: SelectRaceHistory
   /** Official session times, when known. Placeholder day labels are ignored. */
@@ -390,6 +394,15 @@ const SECTION_ICONS: Partial<
   "getting-around": Route
 }
 
+/** What the cards of a section are, for "Show all N ..." */
+const OTHER_CARD_LABEL: Partial<Record<RaceInfoFillSection["id"], string>> = {
+  "getting-there": "ways to get there",
+  "where-to-stay": "places to stay",
+  weekend: "weekend notes",
+  "how-it-went": "notes",
+  guides: "guides"
+}
+
 function InfoFillBody({
   section,
   cards,
@@ -409,6 +422,9 @@ function InfoFillBody({
   const airportCards = visibleCards.filter(card => card.kind === "airport")
   const otherCards = visibleCards.filter(card => card.kind !== "airport")
   const useAirportList = airportCards.length > 0
+  const cardKey = (card: RaceInfoFillCard, index: number) =>
+    `${card.kind}:${card.label}:${card.title ?? card.value ?? index}`
+  const otherLabel = OTHER_CARD_LABEL[section.id] ?? "details"
 
   return (
     <>
@@ -424,49 +440,54 @@ function InfoFillBody({
         <div className="grid gap-6 lg:grid-cols-[1fr_1.1fr]">
           <div>
             {otherCards.length > 0 ? (
-              <div className="mb-3 grid gap-3 sm:grid-cols-2">
-                {otherCards.map((card, index) => (
-                  <InfoFactCard
-                    key={`${card.kind}:${card.label}:${card.title ?? card.value ?? index}`}
-                    card={card}
-                  />
-                ))}
+              <div className="mb-3">
+                <CappedItems
+                  items={otherCards.map((card, index) => (
+                    <InfoFactCard key={cardKey(card, index)} card={card} />
+                  ))}
+                  label={otherLabel}
+                  name={`${section.id}-cards`}
+                />
               </div>
             ) : null}
-            <ul className="divide-border divide-y">
-              {airportCards.map((card, index) => (
-                <AirportFactRow
-                  key={`${card.kind}:${card.label}:${card.title ?? card.value ?? index}`}
-                  card={card}
-                />
+            <CappedItems
+              layout="list"
+              items={airportCards.map((card, index) => (
+                <AirportFactRow key={cardKey(card, index)} card={card} />
               ))}
-            </ul>
+              label="airports"
+              name={`${section.id}-airports`}
+            />
           </div>
           {locator && locator.latitude != null && locator.longitude != null ? (
-            <AirportLocatorMap
-              circuitName={locator.circuitName}
-              latitude={locator.latitude}
-              longitude={locator.longitude}
-              airports={airportCards.map(card => ({
-                name: card.title ?? card.label,
-                code: card.code,
-                label: card.label,
-                distance: card.value
-              }))}
-            />
+            <MoreDisclosure
+              label="airport map"
+              name={`${section.id}-airport-map`}
+            >
+              <AirportLocatorMap
+                circuitName={locator.circuitName}
+                latitude={locator.latitude}
+                longitude={locator.longitude}
+                airports={airportCards.map(card => ({
+                  name: card.title ?? card.label,
+                  code: card.code,
+                  label: card.label,
+                  distance: card.value
+                }))}
+              />
+            </MoreDisclosure>
           ) : showImage && section.image ? (
             <InfoImage image={section.image} />
           ) : null}
         </div>
       ) : otherCards.length > 0 ? (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {otherCards.map((card, index) => (
-            <InfoFactCard
-              key={`${card.kind}:${card.label}:${card.title ?? card.value ?? index}`}
-              card={card}
-            />
+        <CappedItems
+          items={otherCards.map((card, index) => (
+            <InfoFactCard key={cardKey(card, index)} card={card} />
           ))}
-        </div>
+          label={otherLabel}
+          name={`${section.id}-cards`}
+        />
       ) : null}
       {section.facts.length > 0 ? (
         <dl className="grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">
@@ -679,7 +700,35 @@ function GlanceGrid({
   )
 }
 
-export function RaceInfoTab({
+/**
+ * The blocks of the race information, each ready to sit in its own section of
+ * the race page. A block is null when there is nothing real to show.
+ */
+export type RaceInfoParts = {
+  /** The description and the dates, circuit, tickets and airport tiles. */
+  about: ReactNode
+  /** The getting-there section and the organiser's access note. */
+  gettingThere: ReactNode
+  whereToStay: ReactNode
+  gettingAround: ReactNode
+  weekend: ReactNode
+  circuitSummary: ReactNode
+  /** Track length, turns and the lap record. */
+  circuitInfo: ReactNode
+  trackMap: ReactNode
+  history: ReactNode
+  howItWent: ReactNode
+  /** The link to the circuit guide. */
+  circuitGuide: ReactNode
+  guideLinks: ReactNode
+  fansSay: ReactNode
+  /** The best base from the stay cards, for the travel plan strip. */
+  planBase: string | null
+  /** How many stay cards the where-to-stay block holds. */
+  whereToStayCount: number
+}
+
+export function raceInfoParts({
   race,
   history,
   sessions,
@@ -687,7 +736,7 @@ export function RaceInfoTab({
   travelContent,
   hubHasTravel,
   raceFacts
-}: RaceInfoTabProps) {
+}: RaceInfoTabProps): RaceInfoParts {
   const baseDescription = race.description?.trim()
   const description =
     formatUkDatesInText(
@@ -728,9 +777,12 @@ export function RaceInfoTab({
     ? gettingThere.cards.filter(card => card.kind === "transit")
     : []
 
+  const isCircuitGuideLink = (link: RaceInfoFillLink) =>
+    Boolean(race.circuit_hub_path && link.href === race.circuit_hub_path) ||
+    /circuit.*guide$/i.test(link.label)
   const circuitGuide =
-    guides?.links.find(link => /circuit guide/i.test(link.label)) ??
-    gettingThere?.links.find(link => /circuit guide/i.test(link.label)) ??
+    guides?.links.find(isCircuitGuideLink) ??
+    gettingThere?.links.find(isCircuitGuideLink) ??
     null
   const remainingGuideLinks = guides
     ? guides.links.filter(link => link.href !== circuitGuide?.href)
@@ -740,138 +792,171 @@ export function RaceInfoTab({
     : []
   const officialAccessNote = officialAccessNoteForRaceSlug(race.slug)
 
+  const stayCard = whereToStay?.cards.find(
+    card => card.kind === "stay" || card.kind === "city"
+  )
+  // NASCAR stay cards are titled by the track's lodging page, not by an area.
+  const planBase =
+    race.series?.slug === "nascar"
+      ? null
+      : (stayCard?.title ?? stayCard?.value ?? null)
+
+  return {
+    planBase,
+    whereToStayCount: whereToStay?.cards.length ?? 0,
+    about:
+      description || race.date || race.circuit?.name ? (
+        <section aria-labelledby="about" className="scroll-mt-race">
+          <h2 id="about" className="text-h2 font-semibold">
+            About the Race
+          </h2>
+          {description ? (
+            <div className="mt-3">
+              <ReactMarkdown
+                className="prose-p:break-words prose-base prose-gray dark:prose-invert max-w-measure"
+                remarkPlugins={[remarkGfm]}
+                components={demotedMarkdownHeadings}
+              >
+                {description}
+              </ReactMarkdown>
+            </div>
+          ) : null}
+          {race.series?.slug === "nascar" ? null : (
+            <GlanceGrid race={race} fill={fill} />
+          )}
+        </section>
+      ) : null,
+    gettingThere:
+      gettingThere || officialAccessNote ? (
+        <div>
+          {gettingThere ? (
+            <InfoFillSection
+              section={{ ...gettingThere, links: gettingLinks }}
+              cards={gettingAirportsAndCity}
+              headingId="getting-there-h"
+              locator={{
+                circuitName: race.circuit?.name ?? "",
+                latitude: race.circuit?.latitude ?? null,
+                longitude: race.circuit?.longitude ?? null
+              }}
+            />
+          ) : null}
+          {officialAccessNote ? (
+            <OfficialAccessNote paragraphs={officialAccessNote} />
+          ) : null}
+        </div>
+      ) : null,
+    whereToStay: whereToStay ? (
+      <InfoFillSection section={whereToStay} headingId="where-to-stay-h" />
+    ) : null,
+    gettingAround:
+      transitCards.length > 0 && gettingThere ? (
+        <section
+          id="getting-around"
+          data-info-section="getting-around"
+          aria-labelledby="getting-around-h"
+          className="border-border scroll-mt-race space-y-4 border-t pt-8"
+        >
+          <SectionHeading id="getting-around-h" icon={Route}>
+            Getting around on race weekend
+          </SectionHeading>
+          <div className="grid gap-3 sm:grid-cols-2">
+            {transitCards.map((card, index) => (
+              <InfoFactCard
+                key={`${card.kind}:${card.label}:${card.title ?? card.value ?? index}`}
+                card={card}
+              />
+            ))}
+          </div>
+        </section>
+      ) : null,
+    weekend: weekend ? <InfoFillSection section={weekend} /> : null,
+    circuitSummary: circuitSummary ? (
+      <InfoFillSection section={circuitSummary} />
+    ) : null,
+    circuitInfo:
+      showCircuit && race.circuit ? (
+        <section className="border-border space-y-4 border-t pt-8">
+          <h2 className="text-h2 font-semibold">Circuit Information</h2>
+          <div
+            className={cn(
+              "grid grid-cols-1 gap-4 sm:gap-6",
+              facts.length > 0 && hasLapRecord && "md:grid-cols-2"
+            )}
+          >
+            <TrackOverview
+              circuit={race.circuit}
+              seriesSlug={race.series?.slug}
+              raceName={race.name}
+              season={race.season}
+              hasPublishedLength={raceFacts?.circuit.length_km != null}
+            />
+            <LapRecord race={race} />
+          </div>
+        </section>
+      ) : null,
+    trackMap: hasTrackMap ? (
+      <section className="border-border space-y-4 border-t pt-8">
+        <h2 className="text-h2 font-semibold">Track Map</h2>
+        <TrackMap
+          trackMapUrl={trackMapUrl}
+          name={race.circuit?.name || race.name}
+          circuitName={race.circuit?.name}
+          seriesSlug={race.series?.slug}
+        />
+      </section>
+    ) : null,
+    history: history ? (
+      <section className="border-border space-y-4 border-t pt-8">
+        <h2 className="text-h2 font-semibold">Circuit History</h2>
+        <CircuitHistory
+          history={history}
+          raceId={race.id}
+          raceSlug={race.slug || undefined}
+        />
+      </section>
+    ) : null,
+    howItWent: howItWent ? <InfoFillSection section={howItWent} /> : null,
+    circuitGuide: circuitGuide ? (
+      <CircuitGuideLink link={circuitGuide} />
+    ) : null,
+    guideLinks:
+      remainingGuideLinks.length > 0 ? (
+        <InfoFillSection section={{ ...guides!, links: remainingGuideLinks }} />
+      ) : null,
+    fansSay: <WhatFansSay slug={race.slug} />
+  }
+}
+
+export function RaceInfoTab(props: RaceInfoTabProps) {
+  const parts = raceInfoParts(props)
+  const { fill } = raceInfoContent(props.race, props.history, {
+    sessions: props.sessions,
+    result: props.result,
+    travelContent: props.travelContent,
+    hubHasTravel: props.hubHasTravel,
+    raceFacts: props.raceFacts
+  })
+
   return (
     <div
       className="space-y-0 overflow-hidden"
       data-info-sections={fill.sections.map(section => section.id).join(",")}
     >
       <div className="space-y-10">
-        {description || race.date || race.circuit?.name ? (
-          <section aria-labelledby="about" className="scroll-mt-race">
-            <h2 id="about" className="text-h2 font-semibold">
-              About the Race
-            </h2>
-            {description ? (
-              <div className="mt-3">
-                <ReactMarkdown
-                  className="prose-p:break-words prose-base prose-gray dark:prose-invert max-w-measure"
-                  remarkPlugins={[remarkGfm]}
-                  components={demotedMarkdownHeadings}
-                >
-                  {description}
-                </ReactMarkdown>
-              </div>
-            ) : null}
-            {race.series?.slug === "nascar" ? null : (
-              <GlanceGrid race={race} fill={fill} />
-            )}
-          </section>
-        ) : null}
-
-        {gettingThere || officialAccessNote ? (
-          <div>
-            {gettingThere ? (
-              <InfoFillSection
-                section={{ ...gettingThere, links: gettingLinks }}
-                cards={gettingAirportsAndCity}
-                headingId="getting-there-h"
-                locator={{
-                  circuitName: race.circuit?.name ?? "",
-                  latitude: race.circuit?.latitude ?? null,
-                  longitude: race.circuit?.longitude ?? null
-                }}
-              />
-            ) : null}
-            {officialAccessNote ? (
-              <OfficialAccessNote paragraphs={officialAccessNote} />
-            ) : null}
-          </div>
-        ) : null}
-
-        {whereToStay ? (
-          <InfoFillSection section={whereToStay} headingId="where-to-stay-h" />
-        ) : null}
-
-        {transitCards.length > 0 && gettingThere ? (
-          <section
-            id="getting-around"
-            data-info-section="getting-around"
-            aria-labelledby="getting-around-h"
-            className="border-border scroll-mt-race space-y-4 border-t pt-8"
-          >
-            <SectionHeading id="getting-around-h" icon={Route}>
-              Getting around on race weekend
-            </SectionHeading>
-            <div className="grid gap-3 sm:grid-cols-2">
-              {transitCards.map((card, index) => (
-                <InfoFactCard
-                  key={`${card.kind}:${card.label}:${card.title ?? card.value ?? index}`}
-                  card={card}
-                />
-              ))}
-            </div>
-          </section>
-        ) : null}
-
-        {weekend ? <InfoFillSection section={weekend} /> : null}
-
-        {circuitSummary ? <InfoFillSection section={circuitSummary} /> : null}
-
-        {showCircuit && race.circuit && (
-          <section className="border-border space-y-4 border-t pt-8">
-            <h2 className="text-h2 font-semibold">Circuit Information</h2>
-            <div
-              className={cn(
-                "grid grid-cols-1 gap-4 sm:gap-6",
-                facts.length > 0 && hasLapRecord && "md:grid-cols-2"
-              )}
-            >
-              <TrackOverview
-                circuit={race.circuit}
-                seriesSlug={race.series?.slug}
-                raceName={race.name}
-                season={race.season}
-                hasPublishedLength={raceFacts?.circuit.length_km != null}
-              />
-              <LapRecord race={race} />
-            </div>
-          </section>
-        )}
-
-        {hasTrackMap && (
-          <section className="border-border space-y-4 border-t pt-8">
-            <h2 className="text-h2 font-semibold">Track Map</h2>
-            <TrackMap
-              trackMapUrl={trackMapUrl}
-              name={race.circuit?.name || race.name}
-              circuitName={race.circuit?.name}
-              seriesSlug={race.series?.slug}
-            />
-          </section>
-        )}
-
-        {history && (
-          <section className="border-border space-y-4 border-t pt-8">
-            <h2 className="text-h2 font-semibold">Circuit History</h2>
-            <CircuitHistory
-              history={history}
-              raceId={race.id}
-              raceSlug={race.slug || undefined}
-            />
-          </section>
-        )}
-
-        {howItWent ? <InfoFillSection section={howItWent} /> : null}
-
-        {circuitGuide ? <CircuitGuideLink link={circuitGuide} /> : null}
-
-        {remainingGuideLinks.length > 0 ? (
-          <InfoFillSection
-            section={{ ...guides!, links: remainingGuideLinks }}
-          />
-        ) : null}
-
-        <WhatFansSay slug={race.slug} />
+        {parts.about}
+        {parts.gettingThere}
+        {parts.whereToStay}
+        {parts.gettingAround}
+        {parts.weekend}
+        {parts.circuitSummary}
+        {parts.circuitInfo}
+        {parts.trackMap}
+        {parts.history}
+        {parts.howItWent}
+        {parts.circuitGuide}
+        {parts.guideLinks}
+        {parts.fansSay}
       </div>
     </div>
   )

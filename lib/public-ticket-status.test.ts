@@ -180,6 +180,24 @@ describe("public ticket status helper", () => {
     expect(RACE_TICKET_STATUS[ABU_DHABI_2026].status).toBe("on_sale")
   })
 
+  it("reads the Portuguese Grand Prix as sold out, with the circuit's page as the seller", () => {
+    const slug = "portuguese-grand-prix-2027-f1-2027"
+    const entry = RACE_TICKET_STATUS[slug]
+    expect(entry.status).toBe("sold_out")
+    expect(entry.checkedOn).toBe("2026-12-16")
+    expect(officialSellerHref(entry)).toBe(
+      "https://portugalf1gp.com/en/events/formula1-portuguese-grand-prix-2027"
+    )
+    expect(publicTicketListingState({ hasListings: false, slug })).toBe("empty")
+    const ticket = raceKeyFacts(race({ slug }), NOW).ticket
+    expect(ticket?.label).toContain(
+      "Sold out (phase 2: grandstands and general admission)"
+    )
+    expect(ticket?.label).toContain("Phase 3 goes on sale in February 2027")
+    expect(ticket?.checkedOnLabel).toBe("checked December 16, 2026")
+    expect(ticket?.sellerName).toBe("Autódromo Internacional do Algarve")
+  })
+
   it("keeps Key facts and the hero note in agreement for every catalogue slug", () => {
     for (const slug of Object.keys(RACE_TICKET_STATUS)) {
       const facts = raceKeyFacts(race({ slug }), NOW)
