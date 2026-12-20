@@ -39,7 +39,7 @@ export const f1RaceTripCost2027Faq = {
       name: "How much is camping at an F1 race?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Silverstone's official Woodcote Fields pitch is £410 for up to two adults, or £650 for up to four, for four nights Thursday to Monday. Five nights, Wednesday to Monday, is £480 or £750. At Spa-Francorchamps a Green Zone 40 m² weekend pitch is from €325 (2 to 5 people); a Yellow Zone 40 m² weekend pitch is €375 for three people, €425 for four and €475 for five. At the Red Bull Ring, camping starts from €330 for two people across the official campsites we checked on December 20, 2026."
+        text: "Silverstone's official Woodcote Fields pitch is £410 for up to two adults, or £650 for up to four, for four nights Thursday to Monday. Five nights, Wednesday to Monday, is £480 or £750. At Spa-Francorchamps a Green Zone 40 m² weekend pitch is from €325 for two people; a Yellow Zone 40 m² weekend pitch is €375 for three people, €425 for four and €475 for five. At the Red Bull Ring, camping starts from €330 for two people across the official campsites we checked on December 20, 2026."
       }
     },
     {
