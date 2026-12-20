@@ -185,7 +185,7 @@ export const f1RaceTripCost2027Presentation: GuidePresentation = {
               {
                 label: "Camping, weekend",
                 value:
-                  "Green Zone 40 m² pitch from €325 (2 to 5 people); Yellow Zone €375 for three, €425 for four, €475 for five"
+                  "Green Zone 40 m² pitch from €325 for two people; Yellow Zone €375 for three, €425 for four, €475 for five"
               },
               { label: "Car park", value: "€25 a day" },
               { label: "Park and Ride", value: "€0 a day" }
