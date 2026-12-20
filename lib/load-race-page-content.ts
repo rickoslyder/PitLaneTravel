@@ -12,6 +12,11 @@ import {
 } from "@/lib/circuit-travel-content"
 import { getRaceFactsContent } from "@/lib/race-facts-content"
 import { officialSessionRows, type RaceFacts } from "@/lib/race-facts"
+import {
+  nascarRaceFactsFor,
+  nascarTravelContentFor
+} from "@/lib/nascar/info-content"
+import { nascarWeekendForRaceRow } from "@/lib/nascar/race-page"
 import { slugify } from "@/lib/series"
 import { travelContentForSeries } from "@/lib/series-travel-content"
 import type { TransportInfoRow } from "@/lib/transport-info"
@@ -138,6 +143,17 @@ export type RacePageContent = {
 
 /** Server-only loader for race page Information and Schedule tabs. */
 export function loadRacePageContent(race: RaceWithDetails): RacePageContent {
+  const nascarWeekend = nascarWeekendForRaceRow(race)
+  if (nascarWeekend) {
+    // A NASCAR weekend is described by the schedule and venue data files.
+    const raceFacts = nascarRaceFactsFor(nascarWeekend)
+    return {
+      travelContent: nascarTravelContentFor(nascarWeekend),
+      hubHasTravel: hubHasGettingThereForRace(race),
+      raceFacts,
+      scheduleSessions: scheduleSessionsFromFacts(raceFacts)
+    }
+  }
   const travelContent = loadTravelContentForRace(race)
   const raceFacts = race.slug ? getRaceFactsContent(race.slug) : null
   return {

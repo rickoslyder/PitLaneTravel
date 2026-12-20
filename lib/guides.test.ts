@@ -91,7 +91,9 @@ describe("guide content loader", () => {
     ] as const) {
       const guide = getGuide(slug)
       expect(guide?.publishedAt).toBe("2026-10-31")
-      expect(guide?.updatedAt).toBe("2026-10-31")
+      expect(guide?.updatedAt).toBe(
+        slug === "which-race-first-2027" ? "2026-12-15" : "2026-10-31"
+      )
       expect(guide?.relatedRaces.length).toBeGreaterThan(0)
     }
     expect(getGuide("which-race-first-2027")?.publishedAt).toBe("2026-10-31")
@@ -111,7 +113,7 @@ describe("guide content loader", () => {
     expect(two).not.toBeNull()
 
     expect(which!.headline).toBe(
-      "Which motorsport race should you go to first? F1, MotoGP, Le Mans, Formula E or the Indy 500"
+      "Which motorsport race should you go to first? F1, MotoGP, Le Mans, Formula E, the Indy 500 or NASCAR"
     )
     expect(which!.body).toContain(
       'Pick the series by the kind of weekend you want, not by which one is "best".'

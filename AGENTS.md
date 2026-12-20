@@ -13,11 +13,11 @@ When documents disagree, use this order:
 
 ## Product purpose & boundaries
 
-- **Product:** Motorsport race-trip planning and travel guides owned by Richard Bankole across **five series**: Formula 1, IndyCar, WEC, MotoGP, and Formula E.
+- **Product:** Motorsport race-trip planning and travel guides owned by Richard Bankole across **six series**: Formula 1, IndyCar, NASCAR Cup Series, WEC, MotoGP, and Formula E.
 - **No users yet (no fake caution):** Make reversible improvements now; do not defer for pre-launch caution. Raise caution only for concrete reasons (credentials, money, irreversible data loss, legal exposure, or real users affected).
 - **US-facing public copy:** Month-first dates (`May 15, 2027`; ranges `July 9–11, 2027`), miles paired with km (`29 km (18 miles)` — spell out `mile`/`miles`, never `mi`; one decimal under 5 miles via `lib/format-distance.ts`).
 - **Zero internal references in public copy:** Public pages cite only official public sources — never bot/agent names, model/tool names, fact-check/audit IDs, or `/workspace` paths. Enforced by `lib/public-content-hygiene.ts` and `tests/e2e/content-hygiene.spec.ts`.
-- **Standing commercial boundaries (until Richard decides otherwise):** No 6th series, no community/social product, no custom model/LoRA, no merchant-of-record flight booking (`FLIGHTS_BOOKING_ENABLED` stays off), no automatic refunds (`RECONCILE_AUTO_REFUND` stays off), no recurring subscription, no generic guide generation, no B2B API/widget. Models draft, extract, and explain — they never move money, decide event status, or send externally without a human or deterministic verifier.
+- **Standing commercial boundaries (until Richard decides otherwise):** No 7th series (NASCAR Cup Series became the sixth on 2026-12-15), no community/social product, no custom model/LoRA, no merchant-of-record flight booking (`FLIGHTS_BOOKING_ENABLED` stays off), no automatic refunds (`RECONCILE_AUTO_REFUND` stays off), no recurring subscription, no generic guide generation, no B2B API/widget. Models draft, extract, and explain — they never move money, decide event status, or send externally without a human or deterministic verifier.
 
 ## Architecture map
 

@@ -10,7 +10,8 @@
     { "slug": "formula-e", "name": "Formula E" },
     { "slug": "motogp", "name": "MotoGP" },
     { "slug": "indycar", "name": "IndyCar" },
-    { "slug": "wec", "name": "WEC" }
+    { "slug": "wec", "name": "WEC" },
+    { "slug": "nascar", "name": "NASCAR Cup Series" }
   ],
   "routes": [
     { "id": "home", "class": "core", "pathname": "/" },
@@ -62,6 +63,12 @@
       "class": "series",
       "pathname": "/series/wec",
       "required_markers": ["World Endurance Championship"]
+    },
+    {
+      "id": "series-nascar",
+      "class": "series",
+      "pathname": "/series/nascar",
+      "required_markers": ["NASCAR Cup Series"]
     }
   ],
   "coverage": [

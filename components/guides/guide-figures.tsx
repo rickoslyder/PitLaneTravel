@@ -502,14 +502,14 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
   ],
   "which-race-first-2027": [
     define({
-      id: "hero-five-weekends",
+      id: "hero-six-weekends",
       folder: "which-race-first-2027",
-      alt: "Five kinds of first race: Formula 1 for the biggest spectacle (British GP, July 2–4, 2027); MotoGP for the closest racing (Mugello, May 28–30, provisional); Le Mans for a 24-hour festival (race June 12–13); Formula E for an easy race day (Brands Hatch, May 29–30, provisional); and the Indy 500 for scale and tradition (May 30).",
+      alt: "Six kinds of first race: Formula 1 for the biggest spectacle (British GP, July 2–4, 2027); MotoGP for the closest racing (Mugello, May 28–30, provisional); Le Mans for a 24-hour festival (race June 12–13); Formula E for an easy race day (Brands Hatch, May 29–30, provisional); the Indy 500 for scale and tradition (May 30); and NASCAR for a loud stock-car weekend (Daytona 500, February 18–21).",
       caption:
         "Pick the series by the weekend you want. Our editorial summary; MotoGP and Formula E dates are provisional.",
       credit: illustration(),
-      mobile: [800, 1486],
-      desktop: [1600, 1820],
+      mobile: [800, 2229],
+      desktop: [1600, 2048],
       anchor: {
         kind: "before-heading",
         id: "the-quick-answer-match-the-series-to-the-weekend-you-want"
@@ -518,36 +518,36 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
     define({
       id: "b1-fan-type-cards",
       folder: "which-race-first-2027",
-      alt: "Which first race suits you? On a budget: MotoGP at Silverstone or Formula E at Brands Hatch. With kids: Formula E. With a partner who isn’t a fan: Monaco. A group of mates: Le Mans or the British Grand Prix. MotoGP-curious F1 fan: Mugello. One bucket-list trip: the Indy 500 or Le Mans.",
+      alt: "Which first race suits you? On a budget: MotoGP at Silverstone or Formula E at Brands Hatch. With kids: Formula E. With a partner who isn’t a fan: Monaco. A group of mates: Le Mans or the British Grand Prix. MotoGP-curious F1 fan: Mugello. One bucket-list trip: the Indy 500 or Le Mans. An American stock-car weekend: NASCAR, starting with the Daytona 500.",
       caption: "Fan-type picks: our editorial judgement.",
       credit: illustration(),
-      mobile: [800, 1524],
-      desktop: [1600, 1348],
+      mobile: [800, 1757],
+      desktop: [1600, 1562],
       anchor: { kind: "after-heading", id: "which-first-race-suits-you" }
     }),
     define({
       id: "b2-weekend-shape",
       folder: "which-race-first-2027",
-      alt: "Comparison of the five series as a trip. Formula 1 and MotoGP: three days, loud, long days. Le Mans: a week-long event with a 24-hour race, never quiet, hard work with small children. Formula E: one day per race, quiet, the easiest with kids. Indy 500: one race day plus build-up days, loud, with a huge crowd.",
+      alt: "Comparison of the six series as a trip. Formula 1 and MotoGP: three days, loud, long days. Le Mans: a week-long event with a 24-hour race, never quiet, hard work with small children. Formula E: one day per race, quiet, the easiest with kids. Indy 500: one race day plus build-up days, loud, with a huge crowd. NASCAR Cup: four days at Daytona and two or three at most venues, loud, long loud days.",
       caption:
         "Editorial judgement, not measured data, from the comparison table above.",
       credit: illustration(),
-      mobile: [800, 1470],
-      desktop: [1600, 1493],
+      mobile: [800, 2244],
+      desktop: [1600, 1730],
       anchor: {
         kind: "after-table",
-        id: "how-the-five-series-compare-as-a-trip"
+        id: "how-the-six-series-compare-as-a-trip"
       }
     }),
     define({
       id: "b3-first-race-calendar",
       folder: "which-race-first-2027",
-      alt: "Calendar from April to August 2027 of good first races: Long Beach April 16–18; Monaco E-Prix May 1–2 (provisional); Mugello May 28–30 (provisional); Brands Hatch May 29–30 (provisional); Indy 500 May 30; Monaco Grand Prix June 4–6; Le Mans June 9–13; British Grand Prix July 2–4; MotoGP British Grand Prix August 13–15 (provisional). The May 28–30 clash is highlighted.",
+      alt: "Calendar from February to August 2027 of good first races: NASCAR Daytona 500 February 18–21; Long Beach April 16–18; Monaco E-Prix May 1–2 (provisional); Mugello May 28–30 (provisional); Brands Hatch May 29–30 (provisional); Indy 500 May 30; NASCAR Coca-Cola 600 May 30; Monaco Grand Prix June 4–6; Le Mans June 9–13; British Grand Prix July 2–4; MotoGP British Grand Prix August 13–15 (provisional). The May 28–30 clash is highlighted.",
       caption:
-        "Good first events in 2027. MotoGP and Formula E dates are provisional.",
+        "Good first events in 2027, February to August. MotoGP and Formula E dates are provisional.",
       credit: illustration(),
-      mobile: [800, 1232],
-      desktop: [1600, 1420],
+      mobile: [800, 1428],
+      desktop: [1600, 1671],
       anchor: { kind: "after-heading", id: "two-series-one-trip-in-2027" }
     })
   ]

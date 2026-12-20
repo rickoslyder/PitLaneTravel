@@ -61,7 +61,8 @@ export const SENDABLE_ISSUE_STATUSES = [
 
 const SAFE_IDEMPOTENCY_SEGMENT_RE = /^[A-Za-z0-9._-]+$/
 const MAX_IDEMPOTENCY_KEY_LENGTH = 256
-const RACE_SERIES_SUFFIX_RE = /-(?:f1|motogp|formula-e|indycar|wec)-\d{4}$/
+const RACE_SERIES_SUFFIX_RE =
+  /-(?:f1|motogp|formula-e|indycar|wec|nascar)-\d{4}$/
 const DISALLOWED_PHASE1_PATH_PREFIXES = ["/updates", "/newsletter/issues"]
 
 const SERIES_SLUG_SET: ReadonlySet<string> = new Set(SERIES_SLUGS)

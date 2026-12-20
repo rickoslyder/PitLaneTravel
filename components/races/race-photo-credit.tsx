@@ -172,13 +172,17 @@ function creditLabel(credit: RaceImageCredit): string {
  * Public credit for a hosted race photograph.
  * A compact corner pill sits on the image; the full credit and its links
  * appear on hover, keyboard focus, or a tap, so they are never hover-only.
+ * With `expanded`, the full linked credit line is always shown instead.
  */
 export function RacePhotoCredit({
   credit,
-  visuallyHidden = false
+  visuallyHidden = false,
+  expanded = false
 }: {
   credit: RaceImageCredit
   visuallyHidden?: boolean
+  /** Show the whole credit line, linked, with no pill to open. */
+  expanded?: boolean
 }) {
   const [pinned, setPinned] = useState(false)
   const [hovered, setHovered] = useState(false)
@@ -191,6 +195,19 @@ export function RacePhotoCredit({
     return (
       <p className="race-photo-credit sr-only" data-race-photo-credit="">
         <CreditLinks credit={credit} />
+      </p>
+    )
+  }
+
+  if (expanded) {
+    return (
+      <p
+        className="race-photo-credit-details race-photo-credit-line pointer-events-auto m-1.5 max-w-[min(calc(100%-0.75rem),22rem)] rounded-md px-2 py-0.5 text-right"
+        data-race-photo-credit=""
+        data-state="open"
+        onClick={event => event.stopPropagation()}
+      >
+        <CreditLinks credit={credit} className={linkClass} />
       </p>
     )
   }

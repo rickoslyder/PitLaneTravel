@@ -167,7 +167,7 @@ export default async function PlanPage() {
               {tickets.total}
             </dd>
             <dd className="text-muted-foreground text-small mt-1">
-              Across five series. Checked on the seller&apos;s page,{" "}
+              Across six series. Checked on the seller&apos;s page,{" "}
               {formatIsoRange(tickets.oldestCheck, tickets.newestCheck)}
             </dd>
           </div>
@@ -205,7 +205,7 @@ export default async function PlanPage() {
             </dd>
           </div>
         </dl>
-        <ul className="grid gap-3 pt-2 sm:grid-cols-2 lg:grid-cols-5">
+        <ul className="grid gap-3 pt-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
           {series.map(entry => {
             const season = seriesSeason(entry.slug)
             if (!season) return null

@@ -51,7 +51,8 @@ const SERIES_CHIP_LABELS: Record<SeriesSlug, string> = {
   motogp: "MotoGP",
   "formula-e": "Formula E",
   indycar: "IndyCar",
-  wec: "WEC"
+  wec: "WEC",
+  nascar: "NASCAR"
 }
 
 const CHANGE_TYPE_DESCRIPTIONS: Record<ChangeTypeSlug, string> = {
@@ -248,10 +249,10 @@ export function buildPreferencesSummary(
 
   let scopeLine: string
   if (!hasSeries && !hasCircuits) {
-    scopeLine = "You'll get updates for all five series and every circuit."
+    scopeLine = "You'll get updates for all six series and every circuit."
   } else if (hasSeries && !hasCircuits) {
     if (orderedSeries.length === SERIES_SLUGS.length) {
-      scopeLine = "You'll get updates for any race across all five series."
+      scopeLine = "You'll get updates for any race across all six series."
     } else {
       const seriesPhrase = joinWithConjunction(
         orderedSeries.map(slug => SERIES_CHIP_LABELS[slug]),
@@ -264,7 +265,7 @@ export function buildPreferencesSummary(
   } else {
     const seriesLead =
       orderedSeries.length === SERIES_SLUGS.length
-        ? "any race across all five series"
+        ? "any race across all six series"
         : `any ${joinWithConjunction(
             orderedSeries.map(slug => SERIES_CHIP_LABELS[slug]),
             "or"
