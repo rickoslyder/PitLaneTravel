@@ -4,6 +4,7 @@ import { metadata as about } from "@/app/(marketing)/about/layout"
 import { metadata as cancellation } from "@/app/(marketing)/cancellation/layout"
 import { metadata as contact } from "@/app/(marketing)/contact/layout"
 import { metadata as help } from "@/app/(marketing)/help/layout"
+import { metadata as imageCredits } from "@/app/(marketing)/image-credits/page"
 import { metadata as privacy } from "@/app/(marketing)/privacy/layout"
 import { metadata as terms } from "@/app/(marketing)/terms/layout"
 import { metadata as racesMap } from "@/app/races/map/layout"
@@ -14,6 +15,7 @@ const pages = {
   "/cancellation": cancellation,
   "/contact": contact,
   "/help": help,
+  "/image-credits": imageCredits,
   "/privacy": privacy,
   "/terms": terms,
   "/races/map": racesMap
