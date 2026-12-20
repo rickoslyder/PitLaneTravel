@@ -1,9 +1,11 @@
 import { finishedRaceSentence } from "@/lib/replaced-rounds"
 import Link from "next/link"
-import type { ReactNode } from "react"
+import { useContext, type ReactNode } from "react"
+import { CatalogueTicketRows } from "@/components/races/catalogue-ticket-rows"
 import { formatDistanceKm } from "@/lib/format-distance"
 import { raceKeyFacts, type RaceKeyFactsTicket } from "@/lib/race-key-facts"
 import { raceAtAGlance, type RaceAtAGlance } from "@/lib/race-page-overrides"
+import { raceTicketState, type RaceTicketNotice } from "@/lib/race-ticket-sale"
 import type { RaceWithDetails } from "@/types/race"
 
 const HEADING_ID = "race-key-facts-heading"
@@ -35,6 +37,18 @@ function ExternalLink({
     >
       {children}
     </a>
+  )
+}
+
+/** "Tickets are sold by <seller>", for a race whose status we have not read. */
+function SellerNotice({ notice }: { notice: RaceTicketNotice }) {
+  return notice.lead && notice.href && notice.linkLabel ? (
+    <>
+      {notice.lead}
+      <ExternalLink href={notice.href}>{notice.linkLabel}</ExternalLink>
+    </>
+  ) : (
+    <>{notice.message}</>
   )
 }
 
@@ -84,14 +98,17 @@ function TicketPrices({ ticket }: { ticket: RaceKeyFactsTicket }) {
 function GlanceStrip({
   race,
   facts,
-  glance
+  glance,
+  sellerNotice
 }: {
   race: RaceWithDetails
   facts: ReturnType<typeof raceKeyFacts>
   glance: RaceAtAGlance | null
+  sellerNotice: RaceTicketNotice | null
 }) {
   const ticket = !facts.finished ? facts.ticket : null
-  if (!glance && !ticket) return null
+  const seller = !facts.finished && !ticket ? sellerNotice : null
+  if (!glance && !ticket && !seller) return null
   return (
     <dl
       data-race-key-facts=""
@@ -132,6 +149,14 @@ function GlanceStrip({
           </dd>
         </div>
       ) : null}
+      {seller ? (
+        <div className="col-span-2" data-glance-ticket-status="">
+          <dt>Tickets</dt>
+          <dd className="text-base font-normal">
+            <SellerNotice notice={seller} />
+          </dd>
+        </div>
+      ) : null}
       {ticket?.prices ? (
         <div className="col-span-2">
           <dt>Entry prices</dt>
@@ -158,6 +183,7 @@ export function RaceKeyFacts({
   /** Inside a page section: no page gutter, and a subsection heading. */
   embedded?: boolean
 }) {
+  const hasCatalogueRows = useContext(CatalogueTicketRows)
   const facts = raceKeyFacts(race, new Date())
   const hubPath = race.circuit_hub_path
   const datesText = dates ?? facts.dates
@@ -167,7 +193,25 @@ export function RaceKeyFacts({
       : raceAtAGlance(race.slug)
 
   if (variant === "glance") {
-    return <GlanceStrip race={race} facts={facts} glance={glance} />
+    // Name the same ticket seller as the hero and the Tickets section.
+    const ticketState = raceTicketState({
+      hasListings: hasCatalogueRows,
+      slug: race.slug,
+      seriesSlug: race.series?.slug,
+      season: race.season
+    })
+    return (
+      <GlanceStrip
+        race={race}
+        facts={facts}
+        glance={glance}
+        sellerNotice={
+          ticketState.kind === "seller" && race.status !== "cancelled"
+            ? ticketState
+            : null
+        }
+      />
+    )
   }
 
   return (

@@ -86,6 +86,19 @@ export const SERIES: SeriesDefinition[] = [
     sortOrder: 4,
     description:
       "Endurance sportscar racing, home of the 24 Hours of Le Mans and the Hypercar class."
+  },
+  {
+    name: "NASCAR Cup Series",
+    shortName: "NASCAR",
+    slug: "nascar",
+    governingBody: "NASCAR",
+    eventNoun: "Race",
+    seasonLabel: "NASCAR Cup Series",
+    accentColor: "#ffb81c",
+    dataProvider: "manual",
+    sortOrder: 5,
+    description:
+      "America's stock car series: Sunday races on speedways, road courses and a street circuit, run as a race weekend alongside the Truck and O'Reilly series."
   }
 ]
 

@@ -8,6 +8,10 @@ import {
   INDYCAR_VENUE_PHOTOS,
   type IndyCarPhotoImage
 } from "@/data/indycar-venue-photos"
+import {
+  NASCAR_HUB_HERO_PHOTO,
+  NASCAR_VENUE_PHOTOS
+} from "@/data/nascar/venue-photos"
 import { photographFileKey } from "@/lib/image-credits"
 
 /**
@@ -74,6 +78,15 @@ function owners(): {
       note(bySource, key, slug)
       for (const file of files) note(byFile, file, slug)
     }
+  }
+  const nascar: [string, IndyCarPhotoImage][] = [
+    ...Object.entries(NASCAR_VENUE_PHOTOS),
+    ["daytona-international-speedway", NASCAR_HUB_HERO_PHOTO]
+  ]
+  for (const [slug, photo] of nascar) {
+    const { key, files } = sourcesOfIndyCarPhoto(photo)
+    note(bySource, key, slug)
+    for (const file of files) note(byFile, file, slug)
   }
   return { bySource, byFile }
 }

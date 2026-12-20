@@ -8,6 +8,7 @@ import type { PublicGrandstand } from "@/content/grandstand-card-overrides"
 import type { CircuitFanNote } from "@/content/grandstand-fan-notes"
 import { showCircuitSeatingMap } from "@/data/circuit-seating-maps/match"
 import type { CircuitSeatingMapConfig } from "@/data/circuit-seating-maps/types"
+import type { GrandstandPhoto } from "@/lib/grandstand-media"
 import {
   EMPTY_GRANDSTAND_FILTERS,
   filterGrandstands,
@@ -21,6 +22,8 @@ export function GrandstandGuide({
   trackMapUrl,
   grandstands,
   fanNotes = null,
+  standPhotos,
+  glance,
   tickets
 }: {
   circuitName: string
@@ -29,6 +32,10 @@ export function GrandstandGuide({
   trackMapUrl?: string | null
   grandstands: PublicGrandstand[]
   fanNotes?: readonly CircuitFanNote[] | null
+  /** Licensed photographs of single stands, by stand slug. */
+  standPhotos?: Record<string, GrandstandPhoto>
+  /** The at-a-glance cards, shown right under the comparison table. */
+  glance?: ReactNode
   tickets?: ReactNode
 }) {
   const [filters, setFilters] = useState<GrandstandFilters>(
@@ -39,30 +46,37 @@ export function GrandstandGuide({
     [grandstands, filters]
   )
 
+  const hasMap = showCircuitSeatingMap({ map, trackMapUrl, circuitSlug })
+  const hasFanNotes = Boolean(fanNotes && fanNotes.length > 0)
+
   return (
     <GrandstandComparison
       circuitName={circuitName}
       circuitSlug={circuitSlug}
       grandstands={grandstands}
+      standPhotos={standPhotos}
       filters={filters}
       onFiltersChange={setFilters}
     >
+      {glance}
       {tickets}
       {/* With no seating map and no track map, the slot stays empty. */}
-      {showCircuitSeatingMap({ map, trackMapUrl, circuitSlug }) ? (
-        <CircuitSeatingMap
-          circuitName={circuitName}
-          circuitSlug={circuitSlug}
-          map={map}
-          trackMapUrl={trackMapUrl}
-          grandstands={visible.map(grandstand => ({
-            slug: grandstand.slug,
-            name: grandstand.name
-          }))}
-        />
-      ) : null}
-      {fanNotes && fanNotes.length > 0 ? (
-        <CircuitFansSay notes={fanNotes} />
+      {hasMap || hasFanNotes ? (
+        <div data-grandstand-media="" className="min-w-0 space-y-6">
+          {hasMap ? (
+            <CircuitSeatingMap
+              circuitName={circuitName}
+              circuitSlug={circuitSlug}
+              map={map}
+              trackMapUrl={trackMapUrl}
+              grandstands={visible.map(grandstand => ({
+                slug: grandstand.slug,
+                name: grandstand.name
+              }))}
+            />
+          ) : null}
+          {hasFanNotes && fanNotes ? <CircuitFansSay notes={fanNotes} /> : null}
+        </div>
       ) : null}
     </GrandstandComparison>
   )

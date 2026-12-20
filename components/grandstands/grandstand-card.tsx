@@ -1,5 +1,9 @@
 import Image from "next/image"
 import { FanSayLines } from "@/components/grandstands/circuit-fans-say"
+import {
+  OfficialStandFacts,
+  differingOfficialName
+} from "@/components/grandstands/official-stand-facts"
 import { SeatViewDisclosure } from "@/components/grandstands/seat-view-figure"
 import { GrandstandDiagramFigure } from "@/components/maps/grandstand-diagram"
 import { Card } from "@/components/ui/card"
@@ -22,6 +26,7 @@ import {
 } from "@/lib/grandstand-flags"
 import { Check, X } from "lucide-react"
 import { withMiles } from "@/lib/format-distance"
+import type { GrandstandPhoto } from "@/lib/grandstand-media"
 
 function Fact({
   label,
@@ -53,16 +58,43 @@ function standPhoto(imageUrl: string | null | undefined): string {
   return (imageUrl ?? "").trim()
 }
 
+/** A credited photograph of this stand. The credit sits under the picture. */
+function CreditedStandPhoto({ photo }: { photo: GrandstandPhoto }) {
+  return (
+    <figure data-grandstand-photo="credited" className="min-w-0">
+      {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files with their own srcset */}
+      <img
+        src={photo.src}
+        srcSet={photo.srcSet}
+        sizes="(min-width: 1024px) 40rem, 100vw"
+        width={photo.width}
+        height={photo.height}
+        alt={photo.alt}
+        loading="lazy"
+        decoding="async"
+        className="aspect-[3/2] h-auto w-full object-cover"
+      />
+      <figcaption
+        className="attribution px-4 pt-1.5 sm:px-6"
+        dangerouslySetInnerHTML={{ __html: photo.creditHtml }}
+      />
+    </figure>
+  )
+}
+
 export function GrandstandCard({
   grandstand,
   fanLines = [],
   diagram = null,
-  seatView = null
+  seatView = null,
+  photo: creditedPhoto = null
 }: {
   grandstand: PublicGrandstand
   fanLines?: readonly GrandstandFanLine[]
   diagram?: GrandstandDiagram | null
   seatView?: SeatView | null
+  /** A licensed photograph of this exact stand, with its credit. */
+  photo?: GrandstandPhoto | null
 }) {
   const bestFor = formatBestFor(grandstand.bestFor)
   const roof = roofStatus(grandstand)
@@ -73,7 +105,11 @@ export function GrandstandCard({
       : formatCoverSun(roof, grandstand.sunExposure)
   const view = formatViewRating(grandstand.viewRating)
   const priceTier = formatPriceTier(grandstand.priceTier)
-  const photo = standPhoto(grandstand.imageUrl)
+  const photo = creditedPhoto ? "" : standPhoto(grandstand.imageUrl)
+  const official = grandstand.official ?? null
+  const officialName = official
+    ? differingOfficialName(grandstand.name, official.officialName)
+    : null
   // Stand copy is prose, so any distance in it gets miles in words.
   const views = (grandstand.viewsOf ?? [])
     .map(viewOf => withMiles(viewOf.trim(), "long"))
@@ -90,28 +126,47 @@ export function GrandstandCard({
       data-grandstand-name={grandstand.name}
       className="overflow-hidden"
     >
+      {creditedPhoto ? <CreditedStandPhoto photo={creditedPhoto} /> : null}
       <div className="flex flex-col gap-4 p-4 sm:p-6">
-        <h3 className="text-foreground text-h3 font-semibold">
-          {grandstand.name}
-        </h3>
+        <div className="space-y-1">
+          <h3 className="text-foreground text-h3 font-semibold">
+            {grandstand.name}
+          </h3>
+          {officialName ? (
+            <p
+              data-official-name=""
+              className="text-muted-foreground text-small"
+            >
+              Official name: {officialName}
+            </p>
+          ) : null}
+        </div>
+
+        {official ? <OfficialStandFacts grandstand={grandstand} /> : null}
 
         <dl
           data-grandstand-facts="true"
           className="grid grid-cols-[auto_minmax(0,1fr)] items-baseline gap-x-4 gap-y-2 border-y py-3"
         >
-          <Fact label="Cover" value={cover} fact="cover" />
+          {official ? null : <Fact label="Cover" value={cover} fact="cover" />}
           <Fact
             label="View"
             value={view}
             fact="view"
             valueLabel={view ? `${view.replace("/5", "")} out of 5` : undefined}
           />
-          <Fact label="Price" value={priceTier} fact="price" />
           <Fact
-            label="Screen"
-            value={SCREEN_CARD_LABEL[screenStatus(grandstand)]}
-            fact="screen"
+            label={official ? "Price band" : "Price"}
+            value={priceTier}
+            fact={official ? "price-band" : "price"}
           />
+          {official ? null : (
+            <Fact
+              label="Screen"
+              value={SCREEN_CARD_LABEL[screenStatus(grandstand)]}
+              fact="screen"
+            />
+          )}
           <Fact
             label={GRANDSTAND_CARD_BEST_FOR_LABEL}
             value={bestFor}

@@ -179,7 +179,7 @@ describe("guide figures", () => {
     expect(
       figureIds("which-race-first-2027", guideSource("which-race-first-2027"))
     ).toEqual([
-      "hero-five-weekends",
+      "hero-six-weekends",
       "b2-weekend-shape",
       "b1-fan-type-cards",
       "b3-first-race-calendar"

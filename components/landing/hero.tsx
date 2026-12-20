@@ -137,15 +137,18 @@ export function HeroCountdownFallback() {
 export const HeroSection = ({
   packagesLive = false,
   homeCopy = HOME_PAGE_COPY_FALLBACK,
+  headingAs = "h1",
   children
 }: {
   packagesLive?: boolean
   /** Headline, badge and subline derived from the races currently listed. */
   homeCopy?: HomePageCopy
+  headingAs?: "h1" | "p"
   /** Countdown slot. Streamed separately so the LCP image is not behind race data. */
   children?: ReactNode
 }) => {
   const copy = siteCopy(packagesLive)
+  const Heading = headingAs
 
   return (
     <div className="flex flex-col items-center text-center">
@@ -160,13 +163,13 @@ export const HeroSection = ({
       </div>
 
       <div className="mb-1 sm:mb-6">
-        <h1 className="text-display font-bold text-white drop-shadow-2xl [text-shadow:_0_4px_24px_rgba(0,0,0,0.3)]">
+        <Heading className="text-display font-bold text-white drop-shadow-2xl [text-shadow:_0_4px_24px_rgba(0,0,0,0.3)]">
           {homeCopy.headline}
           <br />
           <span className="text-white drop-shadow-lg [text-shadow:_0_2px_10px_rgba(0,0,0,0.5)]">
             Go like you&apos;ve been before.
           </span>
-        </h1>
+        </Heading>
       </div>
 
       <div className="mb-1 max-w-2xl px-4 sm:mb-8 sm:px-0">

@@ -39,7 +39,8 @@ const HOME_SERIES_ORDER = [
   "motogp",
   "formula-e",
   "indycar",
-  "wec"
+  "wec",
+  "nascar"
 ] as const
 
 const HEADLINE_CANDIDATES: { label: string; match: RegExp }[] = [
@@ -58,7 +59,8 @@ const BADGE_LABEL: Record<string, string> = {
   motogp: "MotoGP",
   "formula-e": "Formula E",
   indycar: "IndyCar",
-  wec: "WEC"
+  wec: "WEC",
+  nascar: "NASCAR"
 }
 
 const FALLBACK_SEO_KEYWORDS = [
@@ -71,26 +73,35 @@ const FALLBACK_SEO_KEYWORDS = [
   "race weekend planning",
   "F1 tickets",
   "MotoGP tickets",
+  "IndyCar travel",
+  "NASCAR travel",
+  "WEC travel",
   "race travel guides"
 ]
 
+const FALLBACK_SERIES_NAMES = andListOf(
+  HOME_SERIES_ORDER.map(slug => SERIES_BY_SLUG.get(slug)?.name ?? slug)
+)
+
+function andListOf(items: readonly string[]): string {
+  if (items.length <= 2) return items.join(" and ")
+  return `${items.slice(0, -1).join(", ")} and ${items[items.length - 1]}`
+}
+
 export const HOME_PAGE_COPY_FALLBACK: HomePageCopy = {
   headline: "Formula 1. MotoGP. Formula E.",
-  seriesBadge: "F1 · MotoGP · Formula E",
-  heroSubline:
-    "Tickets and race guides for Formula 1, MotoGP and Formula E. The seat, the hotel and the way home, already worked out.",
-  calendarStat: "Formula 1, MotoGP and Formula E, this season and next.",
+  seriesBadge: HOME_SERIES_ORDER.map(slug => BADGE_LABEL[slug]).join(" · "),
+  heroSubline: `Tickets and race guides for ${FALLBACK_SERIES_NAMES}. The seat, the hotel and the way home, already worked out.`,
+  calendarStat: `${FALLBACK_SERIES_NAMES}, this season and next.`,
   upcomingIntro: "Upcoming events from the race calendar.",
-  ctaIntro:
-    "Open the Formula 1, MotoGP and Formula E calendar and start from a real event.",
-  whyChooseTitle: "Three series, one place",
-  whyChooseDescription: "F1, MotoGP and Formula E on one calendar.",
-  championshipsAnswer:
-    "The calendar currently has Formula 1, MotoGP and Formula E, this season and next, with seat guides, tickets and travel on each race page.",
-  seoDescription:
-    "Tickets and race travel guides for Formula 1, MotoGP and Formula E. Where to sit, where to stay and the quickest way home after the flag.",
-  seoShortDescription:
-    "Go like you've been before: tickets and race guides for Formula 1, MotoGP and Formula E.",
+  ctaIntro: `Open the ${FALLBACK_SERIES_NAMES} calendar and start from a real event.`,
+  whyChooseTitle: "Six series, one place",
+  whyChooseDescription: `${HOME_SERIES_ORDER.map(slug => BADGE_LABEL[slug])
+    .join(", ")
+    .replace(/, ([^,]*)$/, " and $1")} on one calendar.`,
+  championshipsAnswer: `The calendar currently has ${FALLBACK_SERIES_NAMES}, this season and next, with seat guides, tickets and travel on each race page.`,
+  seoDescription: `Tickets and race travel guides for ${FALLBACK_SERIES_NAMES}. Where to sit, where to stay and the quickest way home after the flag.`,
+  seoShortDescription: `Go like you've been before: tickets and race guides for ${FALLBACK_SERIES_NAMES}.`,
   seoKeywords: [...FALLBACK_SEO_KEYWORDS]
 }
 
@@ -107,16 +118,20 @@ function badgeLabel(slug: string): string {
   return BADGE_LABEL[slug] ?? SERIES_BY_SLUG.get(slug)?.shortName ?? slug
 }
 
-function uniqueSeriesSlugs(races: readonly HomePageRace[]): string[] {
-  const present = new Set(
-    races.map(seriesSlug).filter((slug): slug is string => Boolean(slug))
-  )
-  const ordered = HOME_SERIES_ORDER.filter(slug => present.has(slug))
-  const leftover = [...present].filter(
-    slug =>
-      !HOME_SERIES_ORDER.includes(slug as (typeof HOME_SERIES_ORDER)[number])
-  )
-  leftover.sort()
+/**
+ * The series the home page names: every series in the repository's series
+ * configuration, in the hero's badge order. The list does not depend on which
+ * series have a row or upcoming races in the database, so a series added to
+ * the configuration is named, and counted, as soon as it ships.
+ */
+export function homeSeriesSlugs(): string[] {
+  const ordered = HOME_SERIES_ORDER.filter(slug => SERIES_BY_SLUG.has(slug))
+  const leftover = SERIES.map(series => series.slug)
+    .filter(
+      slug =>
+        !HOME_SERIES_ORDER.includes(slug as (typeof HOME_SERIES_ORDER)[number])
+    )
+    .sort()
   return [...ordered, ...leftover]
 }
 
@@ -157,7 +172,7 @@ function headlineFromRaces(races: readonly HomePageRace[]): string {
     if (names.length === 3) break
   }
   if (names.length < 3) {
-    for (const slug of uniqueSeriesSlugs(races)) {
+    for (const slug of homeSeriesSlugs()) {
       const label = seriesDisplayName(slug)
       if (!names.includes(label)) names.push(label)
       if (names.length === 3) break
@@ -230,7 +245,8 @@ const SERIES_COUNT_WORDS = [
   "Two series",
   "Three series",
   "Four series",
-  "Five series"
+  "Five series",
+  "Six series"
 ]
 
 function seriesCountLabel(count: number): string {
@@ -326,7 +342,8 @@ const KEYWORD_SERIES: { slug: string; pattern: RegExp }[] = [
   { slug: "f1", pattern: /\bF1\b|formula 1|formula one/i },
   { slug: "motogp", pattern: /motogp/i },
   { slug: "indycar", pattern: /indycar/i },
-  { slug: "wec", pattern: /\bWEC\b|le mans/i }
+  { slug: "wec", pattern: /\bWEC\b|le mans/i },
+  { slug: "nascar", pattern: /nascar/i }
 ]
 
 export function keywordsForListedSeries(
@@ -354,7 +371,7 @@ export function buildHomePageCopy(
   if (races.length === 0) return HOME_PAGE_COPY_FALLBACK
   const packagesLive = options.packagesLive ?? false
   const asOf = options.asOf ?? new Date()
-  const slugs = uniqueSeriesSlugs(races)
+  const slugs = homeSeriesSlugs()
   const seriesNames = slugs.map(seriesDisplayName)
   const badgeNames = slugs.map(badgeLabel)
   const seoKeywords = options.seriesKeywords

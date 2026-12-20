@@ -213,10 +213,12 @@ function blocksAfterHeading(slug: string): Record<string, ReactNode> {
 function renderGuideChunk(
   source: string,
   slug: string,
+  answerFirst: boolean,
   sectionTitle?: string,
   pageLabel?: string
 ): ReactNode {
   const scrollLabel = pageLabelFor(slug, pageLabel)
+  const beforeFirstHeading = sectionTitle === undefined
   if (slug === ABU_DHABI_GUIDE) {
     const headingAt = source.indexOf(STAY_HEADING)
     const introAt = source.indexOf(STAY_INTRO)
@@ -228,11 +230,14 @@ function renderGuideChunk(
             source={source.slice(0, cut)}
             scrollLabel={scrollLabel}
             sectionTitle={sectionTitle}
+            answerFirst={answerFirst}
+            beforeFirstHeading={beforeFirstHeading}
           />
           <YasMarinaLocator kind="stay-zones" />
           {renderGuideChunk(
             source.slice(cut),
             slug,
+            false,
             STAY_HEADING_TEXT,
             pageLabel
           )}
@@ -247,9 +252,16 @@ function renderGuideChunk(
     const [before, after] = source.split(TICKET_SALE_TABLE)
     return (
       <>
-        <GuideMarkdown source={before} scrollLabel={scrollLabel} />
+        <GuideMarkdown
+          source={before}
+          scrollLabel={scrollLabel}
+          answerFirst={answerFirst}
+          beforeFirstHeading={beforeFirstHeading}
+        />
         <F1TicketSaleTable rows={f1TicketSales2027} />
-        {after ? renderGuideChunk(after, slug, sectionTitle, pageLabel) : null}
+        {after
+          ? renderGuideChunk(after, slug, false, sectionTitle, pageLabel)
+          : null}
       </>
     )
   }
@@ -263,6 +275,8 @@ function renderGuideChunk(
       scrollWideTables={slug === "wec-2027-launch-week"}
       scrollLabel={scrollLabel}
       sectionTitle={sectionTitle}
+      answerFirst={answerFirst}
+      beforeFirstHeading={beforeFirstHeading}
       afterHeading={blocksAfterHeading(slug)}
     />
   )
@@ -282,8 +296,8 @@ function GuideBody({
     <GuideWithFigures
       routeKey={slug}
       source={source}
-      renderMarkdown={(markdown, _answerFirst, sectionTitle) =>
-        renderGuideChunk(markdown, slug, sectionTitle, headline)
+      renderMarkdown={(markdown, answerFirst, sectionTitle) =>
+        renderGuideChunk(markdown, slug, answerFirst, sectionTitle, headline)
       }
     />
   )

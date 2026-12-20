@@ -19,6 +19,10 @@ const SERIES_CALENDARS: Record<string, { label: string; href: string }> = {
   wec: {
     label: "Official WEC calendar",
     href: "https://www.fiawec.com/en/season/2027"
+  },
+  nascar: {
+    label: "Official NASCAR schedule",
+    href: "https://www.nascar.com/schedule/"
   }
 }
 

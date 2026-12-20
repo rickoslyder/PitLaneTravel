@@ -99,11 +99,11 @@ export function buildSiteFaq(copy: SiteCopy): SiteFaqSection[] {
       items: [
         {
           ...byQuestion(coverage, "Which championships do you cover?"),
-          links: [{ href: "/series", label: "All five series" }]
+          links: [{ href: "/series", label: "All six series" }]
         },
         {
           question: "Which seasons are on the site?",
-          answer: `The 2027 calendars for all five series, as each series publishes them (checked ${checked}): ${seasonSizes()}. Each series page lists its venues and dates.`,
+          answer: `The 2027 calendars for all six series, as each series publishes them (checked ${checked}): ${seasonSizes()}. Each series page lists its venues and dates.`,
           links: [{ href: "/series", label: "Series and their 2027 seasons" }]
         },
         {

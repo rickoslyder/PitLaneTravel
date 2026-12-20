@@ -8,7 +8,7 @@ import { hubPhoto } from "@/lib/hub-photos"
 import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
 import { TICKET_LABEL_MEANINGS } from "@/lib/site-faq"
 
-/** The five series, each with the venue photograph and 2027 season size. */
+/** The six series, each with the venue photograph and 2027 season size. */
 export function AboutSeriesStrip() {
   const series = [...SERIES].sort((a, b) => a.sortOrder - b.sortOrder)
   return (
@@ -18,8 +18,8 @@ export function AboutSeriesStrip() {
           The series we cover
         </h2>
         <p className="text-muted-foreground">
-          Five championships, with each one&apos;s 2027 season taken from its
-          own calendar. Open a series to see its venues, dates and guides.
+          Six championships, with each one&apos;s 2027 season taken from its own
+          calendar. Open a series to see its venues, dates and guides.
         </p>
       </div>
       <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

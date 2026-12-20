@@ -456,7 +456,7 @@ export function SignupForm({
                   <p className="text-muted-foreground text-small">
                     {nonSeriesChips.length > 0
                       ? "Add a series (optional):"
-                      : "Pick series (leave blank for all five):"}
+                      : "Pick series (leave blank for all six):"}
                   </p>
                   <div className="flex flex-wrap gap-2">
                     {SERIES_SLUGS.map((slug: SeriesSlug) => {

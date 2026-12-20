@@ -9,7 +9,13 @@ import {
   seriesSeason,
   type SeasonVenue
 } from "@/data/series-season-facts"
+import { NASCAR_FEED_SOURCES } from "@/data/nascar/feed-2027"
 import { hubPhoto } from "@/lib/hub-photos"
+import {
+  nascarPointsWeekends,
+  nascarVenues,
+  nascarWeekends
+} from "@/lib/nascar/weekends"
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/
 const root = process.cwd()
@@ -106,6 +112,28 @@ describe("2027 season facts", () => {
       const starts = cards.map(venue => venue.start)
       expect([...starts].sort()).toEqual(starts)
     })
+  })
+
+  it("matches the NASCAR facts to the schedule feed", () => {
+    const nascar = seriesSeason("nascar")!
+    const points = nascarPointsWeekends()
+    expect(nascar.count).toBe(points.length)
+    expect(nascar.opener.start).toBe(points[0].cup.date)
+    expect(nascar.finale.start).toBe(points[points.length - 1].cup.date)
+    expect(nascar.sources[0].url).toBe(NASCAR_FEED_SOURCES.schedule.url)
+    expect(nascar.checkedOn).toBe(NASCAR_FEED_SOURCES.schedule.checkedOn)
+    expect(nascar.facts.find(fact => fact.label === "Venues")?.value).toBe(
+      String(nascarVenues().length)
+    )
+    for (const venue of nascar.venues) {
+      const weekend = nascarWeekends().find(
+        entry =>
+          entry.venue.slug === venue.circuitSlug &&
+          entry.cup.date === venue.start
+      )
+      expect(weekend, venue.circuitSlug).toBeDefined()
+      expect(weekend?.round).toBe(venue.round)
+    }
   })
 
   it("matches the F1 round numbers and dates on the packages list", () => {

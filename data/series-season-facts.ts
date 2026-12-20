@@ -637,12 +637,113 @@ const WEC_SEASON: SeriesSeason = {
   ]
 }
 
+/**
+ * The count and the opener and finale are the 36 points races. The series page
+ * has its own NASCAR hub, so these cards feed the series lists on other pages.
+ */
+const NASCAR_SEASON_FACTS: SeriesSeason = {
+  slug: "nascar",
+  season: 2027,
+  countNoun: "races",
+  count: 36,
+  opener: {
+    event: "Daytona 500",
+    start: "2027-02-21",
+    end: "2027-02-21"
+  },
+  finale: {
+    event: "NASCAR Cup Series Championship Race",
+    start: "2027-11-14",
+    end: "2027-11-14"
+  },
+  facts: [
+    {
+      label: "Points races",
+      value: "36",
+      note: "The Clash and the All-Star Race are extra, without points"
+    },
+    {
+      label: "Opens",
+      value: "Daytona 500, February 21, 2027",
+      note: "The Clash, also at Daytona, is on February 13"
+    },
+    {
+      label: "Closes",
+      value: "Homestead-Miami, November 14, 2027",
+      note: "The championship race"
+    },
+    {
+      label: "Venues",
+      value: "27",
+      note: "Ovals, road courses and a street circuit"
+    }
+  ],
+  sources: [
+    {
+      name: "NASCAR, 2027 Cup Series schedule",
+      url: "https://cf.nascar.com/cacher/2027/race_list_basic.json"
+    }
+  ],
+  checkedOn: SERIES_FACTS_CHECKED_ON,
+  venues: [
+    raceDay({
+      circuitSlug: "phoenix-raceway",
+      venue: "Phoenix Raceway",
+      place: "Avondale, Arizona",
+      event: "Straight Talk Wireless 500",
+      round: 4,
+      start: "2027-03-14"
+    }),
+    raceDay({
+      circuitSlug: "circuit-of-the-americas",
+      venue: "Circuit of The Americas",
+      place: "Austin, Texas",
+      event: "NASCAR Cup Series Race at COTA",
+      round: 3,
+      start: "2027-03-07"
+    }),
+    raceDay({
+      circuitSlug: "kansas-speedway",
+      venue: "Kansas Speedway",
+      place: "Kansas City, Kansas",
+      event: "NASCAR Cup Series Race at Kansas",
+      round: 11,
+      start: "2027-05-09"
+    }),
+    raceDay({
+      circuitSlug: "nashville-superspeedway",
+      venue: "Nashville Superspeedway",
+      place: "Lebanon, Tennessee",
+      event: "Cracker Barrel 400",
+      round: 14,
+      start: "2027-06-06"
+    }),
+    raceDay({
+      circuitSlug: "indianapolis-motor-speedway",
+      venue: "Indianapolis Motor Speedway",
+      place: "Speedway, Indiana",
+      event: "NASCAR Cup Series Race at Indianapolis",
+      round: 21,
+      start: "2027-07-25"
+    }),
+    raceDay({
+      circuitSlug: "world-wide-technology-raceway-gateway",
+      venue: "World Wide Technology Raceway",
+      place: "Madison, Illinois",
+      event: "NASCAR Cup Series Race at WWTR",
+      round: 24,
+      start: "2027-08-22"
+    })
+  ]
+}
+
 export const SERIES_SEASONS: Readonly<Record<string, SeriesSeason>> = {
   f1: F1_SEASON,
   "formula-e": FORMULA_E_SEASON,
   motogp: MOTOGP_SEASON,
   indycar: INDYCAR_SEASON,
-  wec: WEC_SEASON
+  wec: WEC_SEASON,
+  nascar: NASCAR_SEASON_FACTS
 }
 
 export function seriesSeason(slug: string): SeriesSeason | null {

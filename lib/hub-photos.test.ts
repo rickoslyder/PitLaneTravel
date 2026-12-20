@@ -44,8 +44,9 @@ describe("hubPhoto", () => {
     )
     expect(photo?.src).not.toContain("photo-overview")
     expect(photo?.author).toBe("Trinidade")
+    expect(photo?.licence).toBe("CC BY-SA 3.0")
     expect(photo?.sourceUrl).toBe(
-      "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG"
+      "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG"
     )
   })
 

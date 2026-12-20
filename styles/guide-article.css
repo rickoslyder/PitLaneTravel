@@ -40,9 +40,40 @@ from the site's theme variables, so dark mode follows.
   max-width: var(--guide-measure);
 }
 
-/* The answer-first paragraph reads as the lead. */
-.guide-article > .prose:first-child > p:first-child {
+/* The introduction, before the first H2, runs the full width of the article
+   and reads as a lead block instead of a narrow running-text column. */
+.guide-article .prose p.guide-lead,
+.guide-article .prose p.guide-intro,
+.guide-article .prose p.guide-affiliate-note {
+  max-width: none;
+}
+
+/* The answer-first paragraph reads as the lead: one size up once there is room. */
+.guide-article .prose p.guide-lead {
   color: hsl(var(--foreground));
+}
+@media (min-width: 1024px) {
+  .guide-article .prose p.guide-lead {
+    font-size: 1.25rem;
+    line-height: 1.875rem;
+  }
+}
+
+/* Supporting intro sentences follow the lead at body size. */
+.guide-article .prose p.guide-intro {
+  color: hsl(var(--foreground) / 0.9);
+}
+
+/* The affiliate disclosure is a small, visually distinct note. */
+.guide-article .prose p.guide-affiliate-note {
+  margin-top: 1.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius);
+  background: hsl(var(--muted) / 0.55);
+  color: hsl(var(--muted-foreground));
+  font-size: 0.875rem;
+  line-height: 1.375rem;
 }
 
 /* Each H2 opens a section: a rule across the full article width. */

@@ -738,7 +738,7 @@ describe("circuit hub body photographs", () => {
 
   it("places each photograph in page order with plain alt text", () => {
     expect(images.map(tag => attribute(tag, "alt"))).toEqual([
-      name,
+      "The Silverstone Wing building seen across the infield under a blue sky.",
       `${name} overview`,
       `Becketts at ${name}`,
       `Travelling to ${name}`
@@ -998,13 +998,12 @@ describe("rights-safe photographs and stand photos", () => {
       {
         circuitSlug: "circuit-de-spa-francorchamps",
         slot: "photo-stand-gold-3-eau-rouge-raidillon",
-        author: "United Autosports",
-        licence: "CC BY-SA 2.0",
-        credit:
-          "Photo: United Autosports, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
-        alt: "The view from the stand at the top of Raidillon down into Eau Rouge and up the hill",
+        author: "ContextCreator",
+        licence: "CC0",
+        credit: "Photo: ContextCreator, CC0, via Wikimedia Commons",
+        alt: "Eau Rouge and Raidillon at Spa-Francorchamps with an empty track, the grandstand opposite and marshals beside the circuit.",
         sourcePageUrl:
-          "https://commons.wikimedia.org/wiki/File:2022_6_Hours_of_Spa-Francorchamps_-_Eau_Rouge_Corner_stands.jpg"
+          "https://commons.wikimedia.org/wiki/File:Eau_Rouge_at_Spa_Francorchamps.jpg"
       },
       {
         circuitSlug: "autodromo-hermanos-rodriguez",
@@ -1360,27 +1359,41 @@ describe("image credit listing", () => {
     expect(credit).toContain("CC BY-SA 4.0 (cropped)")
     expect(credit).toContain("Wikimedia Commons")
 
-    for (const [href, src] of [
+    const sharedMandalika = IMAGE_CREDIT_PHOTOS.filter(entry =>
+      entry.usedOn.some(
+        use =>
+          use.href === "/circuits/pertamina-mandalika-international-circuit"
+      )
+    )
+    expect(sharedMandalika).toHaveLength(1)
+    expect(sharedMandalika[0]?.src).toBe(
+      "/images/race-cards/mandalika-motogp.webp"
+    )
+    expect(
+      sharedMandalika[0]?.usedOn.some(use => use.href.startsWith("/races/"))
+    ).toBe(true)
+
+    for (const [href, src, author, licence] of [
       [
         "/circuits/yas-marina-circuit",
-        "/images/race-cards/yas-marina-formula-1-night.webp"
-      ],
-      [
-        "/circuits/pertamina-mandalika-international-circuit",
-        "/images/race-cards/mandalika-motogp.webp"
+        "/images/circuits/yas-marina-circuit/photo-hero-1200.webp",
+        "Pi3.124",
+        "CC BY-SA 3.0"
       ],
       [
         "/circuits/jeddah-corniche-circuit",
-        "/images/race-cards/jeddah-formula-1.webp"
+        "/images/circuits/jeddah-corniche-circuit/photo-hero-1200.webp",
+        "OpenStreetMap contributors",
+        "ODbL"
       ]
     ] as const) {
       const rows = IMAGE_CREDIT_PHOTOS.filter(entry =>
         entry.usedOn.some(use => use.href === href)
       )
       expect(rows).toHaveLength(1)
-      expect(rows[0]?.src).toBe(src)
+      expect(rows[0]).toMatchObject({ src, author, licence })
       expect(rows[0]?.usedOn.some(use => use.href.startsWith("/races/"))).toBe(
-        true
+        false
       )
     }
 
@@ -1604,39 +1617,35 @@ describe("free-source photographs for Chang, Lusail and Madring", () => {
 
   it("replaces the Lusail hero, overview and getting-there but keeps the stand", () => {
     const hero = findCircuitPhoto(lusail, "photo-hero")
-    // The grandstand view leads the page: the title board runs the full
-    // width of its frame, so the hero's crop cut it off.
     expect(hero).toMatchObject({
-      author: "Trinidade",
-      licence: "CC BY-SA 3.0",
-      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
-      credit:
-        "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons. Cropped from the original."
-    })
-    expect(hero?.caption).toBe(
-      "Fans watch the MotoGP race under the floodlights at Losail, now Lusail, in 2013."
-    )
-
-    // The title board sits in the overview panel at the panel's own 16:10,
-    // which keeps its full width. A portrait crop would cut it, so there is
-    // no separate phone crop.
-    const overview = findCircuitPhoto(lusail, "photo-overview")
-    expect(overview).toMatchObject({
       author: "Trinidade",
       licence: "CC BY-SA 3.0",
       sourcePageUrl:
         "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG",
-      credit:
-        "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons. Cropped from the original.",
-      caption: "The title board at Losail International Circuit, now Lusail.",
+      credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons"
+    })
+    expect(hero?.caption).toBe(
+      "The illuminated Losail International Circuit title board above the empty main straight and grandstand at night."
+    )
+
+    const overview = findCircuitPhoto(lusail, "photo-overview")
+    expect(overview).toMatchObject({
+      author: "Trinidade",
+      licence: "CC BY-SA 3.0",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
+      credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons",
       creditPage: true,
       sizes: [
-        { width: 800, height: 500 },
-        { width: 1200, height: 750 },
-        { width: 1800, height: 1125 }
+        { width: 800, height: 450 },
+        { width: 1200, height: 675 },
+        { width: 1800, height: 1012 }
       ]
     })
-    expect(findCircuitPhoto(lusail, "photo-overview-mobile")).toBeNull()
+    expect(findCircuitPhoto(lusail, "photo-overview-mobile")).toMatchObject({
+      author: "Trinidade",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
+      sizes: [{ width: 960, height: 1200 }]
+    })
 
     const gettingThere = findCircuitPhoto(lusail, "photo-getting-there")
     expect(gettingThere).toMatchObject({
@@ -1657,17 +1666,10 @@ describe("free-source photographs for Chang, Lusail and Madring", () => {
         "photo-stand-main-grandstand-zones-a-f-main-straight"
       )
     ).toMatchObject({
-      author: "Box Repsol",
-      licence: "CC BY 2.0",
-      sourcePageUrl:
-        "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg"
+      author: "Trinidade",
+      licence: "CC BY-SA 3.0",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG"
     })
-    expect(
-      findCircuitPhoto(
-        lusail,
-        "photo-stand-main-grandstand-zones-a-f-main-straight"
-      )?.sourcePageUrl
-    ).not.toBe("https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG")
 
     for (const slot of [
       "photo-hero",
@@ -1680,6 +1682,10 @@ describe("free-source photographs for Chang, Lusail and Madring", () => {
         expect(webpSize(file)).toEqual(size)
       }
     }
+    expect(webpSize(fileFor(lusail, "photo-overview-mobile", 960))).toEqual({
+      width: 960,
+      height: 1200
+    })
   })
 
   it("adds a Madring overview of the IFEMA entrance without touching the hero", () => {

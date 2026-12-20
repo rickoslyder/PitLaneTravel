@@ -39,6 +39,11 @@ function asLines(value: string | string[] | null | undefined): string {
   return Array.isArray(value) ? value.join("\n") : value
 }
 
+// Opaque 43-character base64url tokens in newsletter links can randomly contain
+// two capital letters plus digits, which would otherwise read as a fact-check id.
+const NEWSLETTER_TOKEN_URL =
+  /https?:\/\/(?:www\.)?pitlanetravel\.com\/n\/(?:confirm|unsubscribe|preferences|u|p)\/[A-Za-z0-9_-]{43}/g
+
 /**
  * Flag every forbidden-pattern hit across the six rendered fields. One finding
  * per field line per pattern, each carrying the pattern label and a short
@@ -63,7 +68,11 @@ export function scanForLeaks(
     lines.forEach(line => {
       for (const pattern of patterns) {
         pattern.pattern.lastIndex = 0
-        if (!pattern.pattern.test(line)) continue
+        const target =
+          pattern.label === "fact-check id"
+            ? line.replace(NEWSLETTER_TOKEN_URL, "")
+            : line
+        if (!pattern.pattern.test(target)) continue
         findings.push({
           field,
           label: pattern.label,
