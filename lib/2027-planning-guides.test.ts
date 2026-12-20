@@ -37,21 +37,21 @@ const GUIDES = [
     slug: "f1-which-day-to-go",
     faq: f1WhichDayToGoFaq,
     faqCount: 6,
-    updatedAt: "2026-12-07",
+    updatedAt: "2026-12-20",
     affiliates: ["https://airalo.pxf.io/PzEM6e"]
   },
   {
     slug: "f1-race-trip-cost-2027",
     faq: f1RaceTripCost2027Faq,
     faqCount: 6,
-    updatedAt: "2026-12-07",
+    updatedAt: "2026-12-20",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
   {
     slug: "f1-tickets-after-you-buy-refunds-transfers-resale",
     faq: f1TicketsAfterYouBuyFaq,
-    faqCount: 6,
-    updatedAt: "2026-12-07",
+    faqCount: 5,
+    updatedAt: "2026-12-20",
     affiliates: ["https://airalo.pxf.io/PzEM6e"]
   },
   {
