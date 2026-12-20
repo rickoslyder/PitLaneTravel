@@ -1,5 +1,6 @@
 import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
 import { rehypeGuideSections } from "@/components/guides/rehype-guide-sections"
+import { rehypeGuideIntro } from "@/components/guides/rehype-guide-intro"
 import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
 import {
@@ -63,11 +64,13 @@ export function articleMarkdown(source: string): string {
 export function RaceHubArticle({
   source,
   markAnswerFirst = true,
+  beforeFirstHeading = false,
   scrollLabel,
   sectionTitle
 }: {
   source: string
   markAnswerFirst?: boolean
+  beforeFirstHeading?: boolean
   scrollLabel?: string
   sectionTitle?: string
 }) {
@@ -92,16 +95,26 @@ export function RaceHubArticle({
       }
       return <a href={href}>{children}</a>
     },
-    p: ({ children }) => {
+    p: ({ children, className, node: _node, ...props }) => {
       paragraph += 1
+      const introClass =
+        typeof className === "string" && className ? ` ${className}` : ""
       if (markAnswerFirst && paragraph === 1) {
         return (
-          <p data-answer-first className="text-base leading-relaxed">
+          <p
+            data-answer-first
+            className={`text-base leading-relaxed${introClass}`}
+            {...props}
+          >
             {children}
           </p>
         )
       }
-      return <p className="leading-relaxed">{children}</p>
+      return (
+        <p className={`leading-relaxed${introClass}`} {...props}>
+          {children}
+        </p>
+      )
     },
     h2: ({ children }) => (
       <h2 id={headingId(children)} className="text-h2 font-semibold">
@@ -146,6 +159,10 @@ export function RaceHubArticle({
         rehypePlugins={[
           rehypeTableCellLabels,
           rehypeTableSectionTitles,
+          [
+            rehypeGuideIntro,
+            { answerFirst: markAnswerFirst, beforeFirstHeading }
+          ],
           rehypeGuideSections
         ]}
         components={components}

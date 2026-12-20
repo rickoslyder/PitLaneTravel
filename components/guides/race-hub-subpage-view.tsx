@@ -97,6 +97,7 @@ export function RaceHubSubpageView({
               <RaceHubArticle
                 source={markdown}
                 markAnswerFirst={answerFirst}
+                beforeFirstHeading={sectionTitle === undefined}
                 scrollLabel={shortPageLabel(page.title, page.breadcrumbLabel)}
                 sectionTitle={sectionTitle}
               />

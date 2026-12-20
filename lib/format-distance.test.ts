@@ -1,3 +1,5 @@
+import { readdirSync, readFileSync, statSync } from "node:fs"
+import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { formatDistanceKm, kmToMilesText, withMiles } from "./format-distance"
 
@@ -118,5 +120,36 @@ describe("withMiles never double-converts", () => {
       const once = withMiles(text, "long")
       expect(withMiles(once, "long")).toBe(once)
     }
+  })
+})
+
+function walkContentFiles(dir: string): string[] {
+  const results: string[] = []
+  for (const entry of readdirSync(dir)) {
+    const full = path.join(dir, entry)
+    if (statSync(full).isDirectory()) {
+      results.push(...walkContentFiles(full))
+    } else if (
+      /\.(json|mdx|ts|tsx)$/.test(entry) &&
+      !/\.(test|spec)\./.test(entry)
+    ) {
+      results.push(full)
+    }
+  }
+  return results
+}
+
+describe("public distance units", () => {
+  it("never abbreviates miles as mi in content or data files", () => {
+    const hits: string[] = []
+    for (const root of ["content", "data"]) {
+      for (const file of walkContentFiles(path.join(process.cwd(), root))) {
+        const text = readFileSync(file, "utf8")
+        if (/\b\d+(?:\.\d+)?\s*mi\b/.test(text)) {
+          hits.push(path.relative(process.cwd(), file))
+        }
+      }
+    }
+    expect(hits).toEqual([])
   })
 })
