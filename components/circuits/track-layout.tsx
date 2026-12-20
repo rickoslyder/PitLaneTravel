@@ -72,9 +72,11 @@ export function TrackLayout({
         </div>
       )}
       <div
+        data-track-layout=""
+        data-narrow={narrow ? "" : undefined}
         className={
           narrow
-            ? "relative left-1/2 aspect-video w-[160%] max-w-3xl -translate-x-1/2 sm:w-full"
+            ? "relative m-auto aspect-[10/9] w-full max-w-3xl sm:aspect-video"
             : "relative m-auto aspect-video w-full max-w-3xl"
         }
       >
@@ -87,7 +89,10 @@ export function TrackLayout({
               type="button"
               aria-label={layer + " — " + label}
               className={`border-background bg-foreground text-background absolute grid size-6 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 shadow-md hover:z-10 focus:z-10 sm:size-8 ${focus}`}
-              style={{ left: x / 19.2 + "%", top: y / 10.8 + "%" }}
+              style={{
+                left: narrow ? (x - 360) / 12 + "%" : x / 19.2 + "%",
+                top: y / 10.8 + "%"
+              }}
               onFocus={() => setSelected(id)}
               onBlur={() => setSelected(undefined)}
               onMouseEnter={() => setSelected(id)}
