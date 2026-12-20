@@ -31,7 +31,10 @@ export interface OfficialPackageRace {
   circuit: string
   city: string
   dates: string
-  /** Grandstand guide slug where the site has one. */
+  /**
+   * Circuit slug used for the venue photograph. The grandstand comparison
+   * link shows only where the circuit has a grandstand guide.
+   */
   circuitSlug: string | null
   /** F1 Experiences sale state for this race. */
   access: PackageAccess
@@ -488,7 +491,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     circuit: "Algarve International Circuit",
     city: "Portimão",
     dates: "Jun 18–20, 2027",
-    circuitSlug: null,
+    circuitSlug: "autodromo-internacional-do-algarve",
     access: "on-sale",
     f1Experiences: {
       count: 10,
@@ -972,7 +975,7 @@ export const OFFICIAL_PACKAGE_RACES: readonly OfficialPackageRace[] = [
     circuit: "Istanbul Park",
     city: "Istanbul",
     dates: "Oct 1–3, 2027",
-    circuitSlug: null,
+    circuitSlug: "istanbul-park",
     access: "on-sale",
     f1Experiences: {
       count: 5,

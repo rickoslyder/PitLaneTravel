@@ -158,7 +158,7 @@ export default async function PlanPage() {
         <h2 id="plan-glance" className="text-h2 font-semibold">
           The 2027 season at a glance
         </h2>
-        <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           <div className="bg-card rounded-xl border p-4">
             <dt className="text-muted-foreground text-small font-medium uppercase tracking-wide">
               Races with a checked ticket status
@@ -202,6 +202,17 @@ export default async function PlanPage() {
             </dd>
             <dd className="text-muted-foreground text-small mt-1">
               The seller has not opened sales
+            </dd>
+          </div>
+          <div className="bg-card rounded-xl border p-4">
+            <dt className="text-muted-foreground text-small font-medium uppercase tracking-wide">
+              Sold out
+            </dt>
+            <dd className="text-foreground mt-1 text-3xl font-bold">
+              {tickets.soldOut}
+            </dd>
+            <dd className="text-muted-foreground text-small mt-1">
+              Sold out at the official seller
             </dd>
           </div>
         </dl>
@@ -278,7 +289,7 @@ export default async function PlanPage() {
               </p>
               <Link
                 href={step.href}
-                className="text-primary text-sm font-medium hover:underline"
+                className="text-primary inline-flex min-h-11 items-center text-sm font-medium hover:underline"
               >
                 {step.cta} →
               </Link>
