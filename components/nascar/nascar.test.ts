@@ -179,8 +179,100 @@ describe("NASCAR race page", () => {
     const links = out.match(/<a [^>]*href="https?:[^>]*>/g) ?? []
     expect(links.length).toBeGreaterThan(5)
     for (const link of links) {
-      expect(link).toContain('rel="noopener noreferrer"')
+      const rel = /rel="([^"]*)"/.exec(link)?.[1] ?? ""
+      expect(rel).toContain("noopener")
+      expect(rel).toContain("noreferrer")
+      if (link.includes("awin1.com")) {
+        expect(rel).toContain("sponsored")
+        expect(rel).toContain("nofollow")
+      }
     }
+  })
+})
+
+describe("NASCAR Campspot camping links", () => {
+  it("shows one Campspot link, Ad tag and disclosure on every camping weekend", () => {
+    for (const weekend of nascarWeekends()) {
+      const out = html(weekend)
+      const blocks = out.match(/data-campspot-camping=""/g) ?? []
+      const links = out.match(/<a [^>]*data-campspot-link[^>]*>/g) ?? []
+      const disclosures = out.match(/aria-label="Affiliate disclosure"/g) ?? []
+      if (weekend.venue.circuitType === "street") {
+        expect(blocks, weekend.slug).toHaveLength(0)
+        expect(links, weekend.slug).toHaveLength(0)
+        expect(disclosures, weekend.slug).toHaveLength(0)
+        continue
+      }
+      expect(blocks, weekend.slug).toHaveLength(1)
+      expect(links, weekend.slug).toHaveLength(1)
+      expect(disclosures, weekend.slug).toHaveLength(1)
+      const link = links[0]
+      expect(link).toContain(
+        'href="https://www.awin1.com/cread.php?awinmid=22326&amp;awinaffid=1809002"'
+      )
+      expect(link).toContain('target="_blank"')
+      expect(link).toContain('rel="sponsored nofollow noopener noreferrer"')
+      expect(out).toContain("data-affiliate-ad")
+      expect(out).toContain("Links to Campspot are affiliate links.")
+    }
+  })
+
+  it("puts the block in the camping section when areas are mapped, else the travel section", () => {
+    const nashvilleSeats = renderToStaticMarkup(
+      createElement(NascarWeekendGuide, {
+        weekendSlug: NASHVILLE.slug,
+        part: "seats"
+      })
+    )
+    expect(nashvilleSeats).toContain("data-campspot-camping")
+    expect(nashvilleSeats).toContain("data-affiliate-ad")
+    expect(nashvilleSeats).toContain('id="nascar-camping"')
+    const nashvilleTravel = renderToStaticMarkup(
+      createElement(NascarWeekendGuide, {
+        weekendSlug: NASHVILLE.slug,
+        part: "travel"
+      })
+    )
+    expect(nashvilleTravel).not.toContain("data-campspot-camping")
+
+    const daytonaSeats = renderToStaticMarkup(
+      createElement(NascarWeekendGuide, {
+        weekendSlug: DAYTONA.slug,
+        part: "seats"
+      })
+    )
+    expect(daytonaSeats).not.toContain("data-campspot-camping")
+    const daytonaTravel = renderToStaticMarkup(
+      createElement(NascarWeekendGuide, {
+        weekendSlug: DAYTONA.slug,
+        part: "travel"
+      })
+    )
+    expect(daytonaTravel).toContain("data-campspot-camping")
+    expect(daytonaTravel).toContain('id="nascar-tailgating"')
+    expect(daytonaTravel).toContain("Speedweeks camping")
+  })
+
+  it("names ticket affiliate partners in the same single disclosure", () => {
+    const out = renderToStaticMarkup(
+      createElement(NascarWeekendGuide, {
+        weekendSlug: NASHVILLE.slug,
+        part: "seats",
+        affiliatePartners: ["P1 Travel"]
+      })
+    )
+    expect(out).toContain(
+      "Links to Campspot and P1 Travel are affiliate links."
+    )
+    expect(out.match(/aria-label="Affiliate disclosure"/g)).toHaveLength(1)
+  })
+
+  it("skips a street course with no on-site camping", () => {
+    const street = nascarWeekends().find(
+      weekend => weekend.venue.circuitType === "street"
+    )!
+    expect(street.venue.slug).toBe("san-diego-street-course")
+    expect(html(street)).not.toContain("data-campspot-camping")
   })
 })
 
