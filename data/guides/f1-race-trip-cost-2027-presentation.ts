@@ -33,7 +33,9 @@ export const f1RaceTripCost2027Presentation: GuidePresentation = {
       label: "Costs to plan for",
       value: "5",
       note: "Ticket, getting there, somewhere to sleep, getting to the circuit, food and extras",
-      sources: ["A Grand Prix weekend is five separate costs"]
+      sources: [
+        "It depends on five costs: the ticket, getting there, somewhere to sleep, getting to the circuit, and food and extras"
+      ]
     },
     {
       label: "Worked examples",
