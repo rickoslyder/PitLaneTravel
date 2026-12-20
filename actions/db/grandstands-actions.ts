@@ -16,6 +16,7 @@ import { circuitsTable, SelectCircuit } from "@/db/schema"
 import { ActionState } from "@/types"
 import { asc, desc, eq } from "drizzle-orm"
 import { requireAdmin, AuthError } from "@/lib/auth"
+import { rowsForParent } from "@/lib/build-query-cache"
 import {
   cachedPublicRead,
   PUBLIC_CACHE_TAGS,
@@ -33,11 +34,17 @@ function revalidateGrandstandCaches() {
 
 const loadCachedGrandstandsByCircuit = cachedPublicRead(
   async (circuitId: string) => {
-    return db
-      .select()
-      .from(grandstandsTable)
-      .where(eq(grandstandsTable.circuitId, circuitId))
-      .orderBy(desc(grandstandsTable.viewRating))
+    const select = () => db.select().from(grandstandsTable)
+    return rowsForParent<SelectGrandstand>({
+      key: "grandstands:all",
+      parentId: circuitId,
+      parentIdOf: row => row.circuitId,
+      loadAll: () => select().orderBy(desc(grandstandsTable.viewRating)),
+      loadOne: () =>
+        select()
+          .where(eq(grandstandsTable.circuitId, circuitId))
+          .orderBy(desc(grandstandsTable.viewRating))
+    })
   },
   ["public", "grandstands-by-circuit"],
   { tags: [PUBLIC_CACHE_TAGS.grandstands] }
