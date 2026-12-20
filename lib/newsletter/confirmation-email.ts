@@ -14,6 +14,7 @@ import {
 import { resend } from "@/lib/resend"
 import { slugify } from "@/lib/series"
 import { SITE_ORIGIN } from "@/lib/site-metadata"
+import { buildListUnsubscribeHeaders } from "./list-unsubscribe"
 import {
   isTransactionalAllowed,
   isValidSenderAddress,
@@ -249,6 +250,10 @@ export function createResendConfirmationEmailSender(
 
       const confirmUrl = buildConfirmUrl(rawToken, origin)
       const unsubscribeUrl = buildUnsubscribeUrl(unsubscribeToken.token, origin)
+      const listUnsubscribeHeaders = buildListUnsubscribeHeaders(
+        unsubscribeToken.token,
+        { siteOrigin: origin }
+      )
 
       const { subject, html, text } = await renderNewsletterConfirmEmail({
         confirmUrl,
@@ -270,8 +275,9 @@ export function createResendConfirmationEmailSender(
         text,
         ...(replyTo ? { replyTo } : {}),
         headers: {
-          "List-Unsubscribe": `<${unsubscribeUrl}>`,
-          "List-Unsubscribe-Post": "List-Unsubscribe=One-Click"
+          "List-Unsubscribe": listUnsubscribeHeaders["List-Unsubscribe"],
+          "List-Unsubscribe-Post":
+            listUnsubscribeHeaders["List-Unsubscribe-Post"]
         }
       }
 
