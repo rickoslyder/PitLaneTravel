@@ -1,6 +1,7 @@
 import { Metadata } from "next"
 import Link from "next/link"
 import { PageContainer, PageIntro } from "@/components/design/page-intro"
+import { PackagesOverview } from "@/components/packages/packages-overview"
 import {
   OfficialPackageRaceSection,
   raceAnchor
@@ -77,6 +78,8 @@ export default function PackagesPage() {
           for tickets.
         </p>
       </div>
+
+      <PackagesOverview />
 
       <nav aria-label="Races" className="mt-8">
         <p className="text-muted-foreground text-small font-medium uppercase tracking-wide">

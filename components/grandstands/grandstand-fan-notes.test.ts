@@ -64,11 +64,11 @@ function storedStands() {
       path.join(process.cwd(), "data/seeds/grandstands.json"),
       "utf8"
     )
-  ) as { circuits: Record<string, { name: string }[]> }
+  ) as { circuits: Record<string, { name: string; slug?: string }[]> }
   return FAN_CIRCUITS.flatMap(name =>
     seed.circuits[name].map(stand => ({
       circuitSlug: slugify(name),
-      standSlug: slugify(stand.name),
+      standSlug: stand.slug ?? slugify(stand.name),
       name: stand.name
     }))
   )

@@ -49,7 +49,7 @@ const SAMPLE_CIRCUITS: CircuitOption[] = [
 ]
 
 describe("options metadata", () => {
-  it("exposes all 5 site series and all 7 change types", () => {
+  it("exposes all 6 site series and all 7 change types", () => {
     expect(SERIES_OPTIONS.map(option => option.slug)).toEqual([...SERIES_SLUGS])
     expect(CHANGE_TYPE_OPTIONS.map(option => option.slug)).toEqual([
       ...CHANGE_TYPE_SLUGS
@@ -94,7 +94,7 @@ describe("buildPreferencesSummary", () => {
       circuitLabels: []
     })
     expect(allFive.scopeLine).toBe(
-      "You'll get updates for any race across all five series."
+      "You'll get updates for any race across all six series."
     )
   })
 
@@ -173,7 +173,7 @@ describe("buildPreferencesSummary", () => {
       circuitLabels: []
     })
     expect(everything.scopeLine).toBe(
-      "You'll get updates for all five series and every circuit."
+      "You'll get updates for all six series and every circuit."
     )
 
     const missing = buildPreferencesSummary({

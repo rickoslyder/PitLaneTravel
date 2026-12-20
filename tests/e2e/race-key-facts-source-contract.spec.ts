@@ -17,7 +17,9 @@ describe("race key facts source contract", () => {
     expect(page).toMatch(
       /import\s*\{\s*RaceKeyFacts\s*\}\s*from\s*"@\/components\/races\/race-key-facts"/
     )
-    expect(page).toMatch(/<RaceKeyFacts\s+race=\{race\}\s*\/>/)
+    expect(page).toMatch(
+      /<RaceKeyFacts\s+race=\{race\}\s+variant="glance"\s*\/>/
+    )
   })
 
   it("keeps the key facts block free of redirect links", () => {

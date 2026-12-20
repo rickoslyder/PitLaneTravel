@@ -110,7 +110,11 @@ describe("editorial contrast", () => {
     expect(token(light, "brand-foreground")).toBe("#ffffff")
     expect(token(light, "brand-hover")).toBe("#6f4522")
     expect(token(light, "brand-pressed")).toBe("#4a2f17")
-    expect(css).not.toMatch(/#e10600|#b50500/i)
+    // Red is the buy-now colour only. It lives in the --cta tokens and
+    // nowhere else in the sheet, so nothing else can pick it up.
+    expect(css.match(/#e10600/gi)).toHaveLength(1)
+    expect(css.match(/#b50500/gi)).toHaveLength(1)
+    expect(css.match(/#8f0400/gi)).toHaveLength(1)
 
     // Buttons: label on fill, every state.
     for (const fill of ["#8b5a2e", "#6f4522", "#4a2f17"]) {
@@ -145,6 +149,56 @@ describe("editorial contrast", () => {
     )
   })
 
+  it("keeps red for live ticket buying: white label on every state, one token set", () => {
+    expect(token(light, "cta")).toBe("#e10600")
+    expect(token(light, "cta-foreground")).toBe("#ffffff")
+    expect(token(light, "cta-hover")).toBe("#b50500")
+    expect(token(light, "cta-pressed")).toBe("#8f0400")
+    // Button text is 16px semibold or larger on a filled button; the rule is
+    // white at 4.5:1 or better on the fill in every state, which holds.
+    for (const fill of ["#e10600", "#b50500", "#8f0400"]) {
+      expect(contrastRatio("#ffffff", fill)).toBeGreaterThanOrEqual(4.5)
+    }
+    // Red is a fill, never text, border or icon colour.
+    const config = readSource("tailwind.config.ts")
+    expect(config).toContain("cta:")
+    const sources = [
+      readSource("styles/race-guide.css"),
+      readSource("components/races/guide/race-section-nav.tsx")
+    ].join("\n")
+    expect(sources).not.toMatch(/text-cta|border-cta|fill-cta|stroke-cta/)
+    expect(sources).not.toMatch(/#e10600/i)
+  })
+
+  it("keeps every ticket status chip pair at 4.5:1 in light and dark", () => {
+    const sheet = readSource("styles/race-guide.css")
+    const pairs = (scope: string) =>
+      [
+        ...sheet.matchAll(
+          new RegExp(
+            `${scope.replace(".", "\\.")} \\.rg-status\\[data-state="([a-z-]+)"\\] \\{\\s*--status-fg: (#[0-9a-f]{6});\\s*--status-bg: (#[0-9a-f]{6});`,
+            "g"
+          )
+        )
+      ].map(match => [match[1], match[2], match[3]] as const)
+    const light = [
+      ...sheet.matchAll(
+        /^\.rg-status\[data-state="([a-z-]+)"\] \{\s*--status-fg: (#[0-9a-f]{6});\s*--status-bg: (#[0-9a-f]{6});/gm
+      )
+    ].map(match => [match[1], match[2], match[3]] as const)
+    const dark = pairs(".dark")
+    expect(light.map(pair => pair[0]).sort()).toEqual([
+      "limited",
+      "not-on-sale",
+      "on-sale",
+      "sold-out"
+    ])
+    expect(dark).toHaveLength(4)
+    for (const [state, fg, bg] of [...light, ...dark]) {
+      expect(contrastRatio(fg, bg), state).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
   it("uses the flag mark and drops the failing chrome colours", () => {
     const header = readSource("components/header.tsx")
     const series = readSource("app/series/[slug]/page.tsx")
@@ -158,8 +212,10 @@ describe("editorial contrast", () => {
     expect(mark).toContain("{brand.name}")
     const ticketCta = readSource("components/races/hero/HeroTicketCta.tsx")
     expect(ticketCta).toContain("RACE_TICKETS_CTA")
-    expect(ticketCta).toContain("bg-brand text-brand-foreground")
-    expect(ticketCta).toContain("hover:bg-brand-hover")
+    // The hero button is red only for live buying, and ink otherwise.
+    expect(ticketCta).toContain("bg-cta text-cta-foreground")
+    expect(ticketCta).toContain("hover:bg-cta-hover")
+    expect(ticketCta).not.toContain("bg-brand")
     expect(ticketCta).not.toMatch(/#e10600|#b50500/i)
     expect(ticketCta).not.toContain("Book Now")
     expect(ticketCta).not.toContain("#FF0800")
@@ -169,76 +225,28 @@ describe("editorial contrast", () => {
   })
 })
 
-describe("race hero status pill", () => {
-  const css = readSource("app/globals.css")
-  const light = css.slice(css.indexOf(":root"), css.indexOf(".dark"))
-  const dark = css.slice(css.indexOf(".dark"))
+describe("race hero status text", () => {
   const hero = readSource("components/races/hero/RaceHero.tsx")
-  const body = hero.slice(
-    hero.indexOf("const getStatusColor"),
-    hero.indexOf("const getStatusText")
-  )
-  const pills = [...body.matchAll(/return "([^"]+)"/g)].map(match =>
-    match[1].split(" ")
-  )
+  const css = readSource("styles/race-guide.css")
 
-  /** The colour a utility paints in one theme. */
-  function paint(name: string, theme: string): string {
-    if (name === "white") return "#ffffff"
-    if (name.startsWith("[#")) return name.slice(1, -1)
-    return tokenHex(theme, name)
-  }
-
-  /** The last matching utility wins; a `dark:` one beats the base in dark. */
-  function colour(
-    classes: string[],
-    prefix: "bg" | "text",
-    theme: string,
-    variants: string[]
-  ): string {
-    for (const variant of variants) {
-      const found = classes.find(
-        item =>
-          item.startsWith(`${variant}${prefix}-`) &&
-          !item.slice(variant.length + prefix.length + 1).includes(":")
-      )
-      if (found) {
-        return paint(found.slice(variant.length + prefix.length + 1), theme)
-      }
-    }
-    throw new Error(`No ${prefix} colour in ${classes.join(" ")}`)
-  }
-
-  it("covers every status and the fallback", () => {
-    expect(pills).toHaveLength(5)
-    for (const status of [
-      "in_progress",
-      "upcoming",
-      "completed",
-      "cancelled"
-    ]) {
-      expect(body).toContain(`case "${status}"`)
-    }
+  it("draws no status pill in raw hex colours; the ticket line is plain text on the scrim", () => {
+    expect(hero).not.toMatch(/#[0-9a-fA-F]{6}\b/)
+    expect(hero).not.toContain("getStatusColor")
+    expect(hero).toContain("rg-ticketline")
   })
 
-  it.each([
-    ["light", light, [""], ["hover:", ""]],
-    ["dark", dark, ["dark:", ""], ["dark:hover:", "hover:", "dark:", ""]]
-  ] as const)(
-    "clears 4.5:1 in %s mode, at rest and on hover",
-    (_name, theme, rest, hover) => {
-      for (const classes of pills) {
-        const text = colour(classes, "text", theme, [""])
-        for (const variants of [rest, hover]) {
-          const fill = colour(classes, "bg", theme, [...variants])
-          expect(
-            contrastRatio(text, fill),
-            `${classes.join(" ")} (${text} on ${fill})`
-          ).toBeGreaterThanOrEqual(4.5)
-        }
-      }
-    }
-  )
+  it("paints the status dots against the ink scrim, in colours that clear 3:1", () => {
+    // A dot is a graphic, so 3:1 applies. It sits on at least 0.62 ink.
+    const behind = "#3b3a39"
+    const on = css.match(/\.rg-dot \{[^}]*background: (#[0-9a-f]{6})/)?.[1]
+    const wait = css.match(
+      /\.rg-dot\[data-wait\] \{[^}]*background: (#[0-9a-f]{6})/
+    )?.[1]
+    expect(on).toBeTruthy()
+    expect(wait).toBeTruthy()
+    expect(contrastRatio(on!, behind)).toBeGreaterThanOrEqual(3)
+    expect(contrastRatio(wait!, behind)).toBeGreaterThanOrEqual(3)
+  })
 })
 
 describe("ticket status chips", () => {

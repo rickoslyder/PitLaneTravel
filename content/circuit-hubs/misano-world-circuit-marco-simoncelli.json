@@ -57,7 +57,7 @@
       },
       {
         "name": "Rimini",
-        "summary": "About 10 km (6 miles) from the circuit, with the Riviera's main station and Frecciarossa trains from Bologna and Milan."
+        "summary": "About 6 miles (10 km) from the circuit, with the Riviera's main station and Frecciarossa trains from Bologna and Milan."
       }
     ]
   },
@@ -65,7 +65,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Misano World Circuit Marco Simoncelli is at Via Daijiro Kato 10, Misano Adriatico, on Italy's Adriatic coast, about 10 km (6 miles) from Rimini. It hosts the MotoGP Grand Prix of San Marino and the Rimini Riviera, provisionally on September 10–12, 2027 on the circuit's calendar. The access, rail and bus details below are the circuit's and the transport operators' own. Checked December 15, 2026.",
+      "intro": "Misano World Circuit Marco Simoncelli is at Via Daijiro Kato 10, Misano Adriatico, on Italy's Adriatic coast, about 6 miles (10 km) from Rimini. It hosts the MotoGP Grand Prix of San Marino and the Rimini Riviera, provisionally on September 10–12, 2027 on the circuit's calendar. The access, rail and bus details below are the circuit's and the transport operators' own. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -79,7 +79,7 @@
             },
             {
               "label": "Bologna Guglielmo Marconi (BLQ)",
-              "text": "Marconi Express, the airport's people mover, covers the 6 km (3.7 miles) to Bologna Centrale in 7 minutes, every 7 to 15 minutes, from 5:40 AM to 12:00 AM, 365 days a year. From there Frecciarossa trains run to Rimini, or follow the A14 to Cattolica."
+              "text": "Marconi Express, the airport's people mover, covers the 3.7 miles (6 km) to Bologna Centrale in 7 minutes, every 7 to 15 minutes, from 5:40 AM to 12:00 AM, 365 days a year. From there Frecciarossa trains run to Rimini, or follow the A14 to Cattolica."
             }
           ],
           "body": null,
@@ -92,7 +92,7 @@
           "items": [
             {
               "label": "From the airports",
-              "text": "Rimini Airport's page sends drivers from Bologna and Ancona to the A14 exits Rimini Sud or Riccione. Bologna Airport puts Bologna Centrale 6 km (3.7 miles) from the terminal, with high-speed and conventional lines to the main Italian cities."
+              "text": "Rimini Airport's page sends drivers from Bologna and Ancona to the A14 exits Rimini Sud or Riccione. Bologna Airport puts Bologna Centrale 3.7 miles (6 km) from the terminal, with high-speed and conventional lines to the main Italian cities."
             },
             {
               "label": "Parking",
@@ -120,7 +120,7 @@
             },
             {
               "label": "Rimini",
-              "text": "Rimini is the coast's main station, with Trenitalia local and high-speed trains to the main Italian cities. Bus 9 and the Metromare link it with the airport, and Rimini Miramare station, about 1 km (0.6 miles) from the terminal, is served by Trenitalia local trains."
+              "text": "Rimini is the coast's main station, with Trenitalia local and high-speed trains to the main Italian cities. Bus 9 and the Metromare link it with the airport, and Rimini Miramare station, about 0.6 miles (1 km) from the terminal, is served by Trenitalia local trains."
             }
           ],
           "body": null
@@ -263,7 +263,7 @@
         {
           "id": "rimini",
           "title": "Rimini",
-          "body": "About 10 km (6 miles) from the circuit. Rimini is the coast's main rail hub, with Frecciarossa trains from Bologna and Milan, and the Metromare and bus 9 run from there to the airport."
+          "body": "About 6 miles (10 km) from the circuit. Rimini is the coast's main rail hub, with Frecciarossa trains from Bologna and Milan, and the Metromare and bus 9 run from there to the airport."
         }
       ]
     }

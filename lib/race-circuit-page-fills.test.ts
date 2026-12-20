@@ -125,7 +125,7 @@ describe("2027 6 Hours of Spa race page", () => {
       createElement(RaceKeyFacts, { race: spaWecRace() })
     )
     expect(html).toContain("Saturday, May 15, 2027, 2:00 PM local time")
-    expect(html).toContain("7.004 km (4.4 miles), 20 turns")
+    expect(html).toContain("4.4 miles (7.004 km), 20 turns")
     expect(html).toContain("On sale since June 16, 2026")
     expect(html).toContain("€65 for the weekend")
     expect(html).toContain("Ticketmaster Belgium")
@@ -188,7 +188,13 @@ describe("2027 6 Hours of Spa race page", () => {
     expect(html).not.toContain("DRS Zones")
     expect(html).not.toContain("circuit_maps")
     // The series template's WEC facts, with this page's published figures.
-    for (const fact of ["Lap length", "7.004", "4.4 miles", "Race format"]) {
+    for (const fact of [
+      "Lap length",
+      "7.004",
+      "4.4",
+      "miles (<span>7.004</span> km)",
+      "Race format"
+    ]) {
       expect(html).toContain(fact)
     }
     expect(html).toContain("Shuttles and parking")
@@ -298,7 +304,7 @@ describe("circuit hubs", () => {
     )
     expect(hub.sections.map(section => section.id)).toContain("seating")
     expect(html).toContain("/images/track-maps/tt-circuit-assen.svg")
-    expect(html).toContain("4.542 km (2.8 miles)")
+    expect(html).toContain("2.8 miles (4.542 km)")
     expect(html).toContain("18 (12 right, 6 left)")
     expect(html).toContain("Ossebroeken Grandstand")
     expect(html).toContain("On sale (checked December 7, 2026)")
@@ -332,7 +338,7 @@ describe("Sachsenring", () => {
       approximate: true,
       style: "long"
     })
-    expect(distance).toBe("about 1.57 km (1 mile)")
+    expect(distance).toBe("about 1 mile (1.57 km)")
     expect(text).toContain(distance!)
     expect(text).toContain("OpenStreetMap contributors, ODbL")
     expect(text).not.toContain("pending.")

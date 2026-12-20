@@ -544,7 +544,7 @@ describe("Madring seating map", () => {
   const unplaced = [
     [
       "silver-6-7-8-bunker-technical-turns-6-11",
-      "Silver 6, 7 & 8 — Bunker / Technical (Turns 6–11)",
+      "Silver 6, 7 and 8 — Bunker / Technical (Turns 6–11)",
       "Silver 6, 7 & 8"
     ],
     ["pelouse-zone-e", "Pelouse (Zone E)", "Pelouse"]
@@ -680,8 +680,8 @@ describe("Madring seating map", () => {
       expect(svg).toContain("Not placed on this schematic")
       expect(svg).toContain("For location only. Not for navigation.")
       expect(svg).toContain("500 m (0.3 miles)")
-      expect(svg).toContain(`5.414 km (${kmToMilesText(5.414)} miles)`)
-      expect(svg).toContain("5.414 km (3.4 miles)")
+      expect(svg).toContain(`${kmToMilesText(5.414)} miles (5.414 km)`)
+      expect(svg).toContain("3.4 miles (5.414 km)")
       expect(svg).not.toMatch(/\bmi\b/)
       expect(svg).toContain("© OpenStreetMap contributors, ODbL")
       expect(svg).toContain("openstreetmap.org/copyright")

@@ -15,8 +15,10 @@ export type RaceVenueHero = {
   circuitType: CircuitType | null
   photo: IndyCarPhotoImage | null
   mobilePhoto: IndyCarPhotoImage | null
+  /** Show the whole photo credit line instead of the pill that opens it. */
+  openCredit?: boolean
 }
 
 /** Section anchors the hero buttons scroll to. */
-export const VENUE_TICKETS_ANCHOR = "indycar-race-tickets"
-export const VENUE_TRAVEL_ANCHOR = "indycar-race-getting-there"
+export const VENUE_TICKETS_ANCHOR = "tickets"
+export const VENUE_TRAVEL_ANCHOR = "travel"

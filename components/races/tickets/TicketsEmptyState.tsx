@@ -15,11 +15,14 @@ export function OfficialTicketLink({
   href,
   label,
   note,
-  linkClassName
+  linkClassName,
+  buy = false
 }: {
   href: string
   label: string
   note: string
+  /** The red buy-now button of the page. The nav button watches it. */
+  buy?: boolean
   /** Styles the link, for a page that shows it as its ticket button. */
   linkClassName?: string
 }) {
@@ -33,6 +36,7 @@ export function OfficialTicketLink({
         target="_blank"
         rel="noopener noreferrer"
         className={linkClassName}
+        data-race-buy={buy ? "tickets" : undefined}
       >
         {label}
       </a>

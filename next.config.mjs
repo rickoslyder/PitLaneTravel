@@ -33,14 +33,17 @@ const nextConfig = {
   // otherwise win. Other trailing slashes, including /flights/, /hotels/ and
   // /transport/, are handled in middleware.
   skipTrailingSlashRedirect: true,
+  // Give /sitemap.xml headroom on a cold pooler alongside the 60s default.
+  staticPageGenerationTimeout: 120,
   experimental: {
     // During build every DB-backed page (/, /races, /flights, /hotels,
     // /circuits/*, /sitemap.xml, ...) prerenders with no shared cache, so they
-    // all hit the Supabase pooler at once. Default concurrency is one page per
-    // available CPU, which spikes connection demand and was a factor in the
-    // intermittent 60s static-generation timeouts. A modest cap keeps the pool
-    // pressure bounded without meaningfully slowing the export phase.
-    staticGenerationMaxConcurrency: 4
+    // all hit the Supabase pooler at once. Build workers each hold their own DB
+    // pool, and both the worker count and per-worker page concurrency multiply
+    // that demand past Supavisor's 200-client ceiling. Cap both so static
+    // generation stays within a small, predictable connection budget.
+    cpus: 2,
+    staticGenerationMaxConcurrency: 2
   },
   // Do not set experimental.inlineCss. Next puts the whole Tailwind sheet in
   // a render-blocking <style> and again in the flight payload, which raises
@@ -54,6 +57,11 @@ const nextConfig = {
     "/circuits": ["./content/circuit-hubs/**/*"],
     "/circuits/[slug]": ["./content/circuit-hubs/**/*"],
     "/races/[slug]": ["./content/circuit-hubs/**/*"],
+    // The share card draws the circuit outline from the stored drawings.
+    "/races/[id]/opengraph-image": [
+      "./public/images/track-maps/**/*",
+      "./assets/og-fonts/**/*"
+    ],
     "/flights": ["./content/travel-hubs/**/*"],
     "/hotels": ["./content/travel-hubs/**/*"],
     "/transport": ["./content/travel-hubs/**/*"],

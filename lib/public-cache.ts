@@ -41,6 +41,7 @@ export const PUBLIC_REVALIDATE_PATHS = [
 ] as const
 
 const DATE_TAG_KEY = "__pltDate"
+const INVALID_DATE_TAG = "Invalid Date"
 
 type EncodedDate = { [DATE_TAG_KEY]: string }
 
@@ -56,9 +57,22 @@ function isEncodedDate(value: unknown): value is EncodedDate {
   )
 }
 
+function encodeDate(value: Date): EncodedDate {
+  return {
+    [DATE_TAG_KEY]: Number.isNaN(value.getTime())
+      ? INVALID_DATE_TAG
+      : value.toISOString()
+  }
+}
+
+function decodeDate(value: EncodedDate): Date {
+  const tagged = value[DATE_TAG_KEY]
+  return tagged === INVALID_DATE_TAG ? new Date(NaN) : new Date(tagged)
+}
+
 export function encodeCachedDates(value: unknown): unknown {
   if (value instanceof Date) {
-    return { [DATE_TAG_KEY]: value.toISOString() }
+    return encodeDate(value)
   }
   if (Array.isArray(value)) {
     return value.map(encodeCachedDates)
@@ -75,7 +89,7 @@ export function encodeCachedDates(value: unknown): unknown {
 
 export function decodeCachedDates<T>(value: unknown): T {
   if (isEncodedDate(value)) {
-    return new Date(value[DATE_TAG_KEY]) as T
+    return decodeDate(value) as T
   }
   if (Array.isArray(value)) {
     return value.map(item => decodeCachedDates(item)) as T

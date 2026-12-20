@@ -43,6 +43,54 @@ describe("lib/public-cache", () => {
     expect(decoded.isoString).toBe("2026-12-13T20:00:00.000Z")
   })
 
+  it("round-trips an Invalid Date instead of failing the whole read", async () => {
+    const { encodeCachedDates, decodeCachedDates } = await import(
+      "./public-cache"
+    )
+    const input = {
+      id: "location-1",
+      createdAt: new Date("infinity"),
+      nested: [{ updatedAt: new Date(NaN), empty: null }]
+    }
+
+    const serialized = JSON.stringify(encodeCachedDates(input))
+    const decoded = decodeCachedDates<typeof input>(JSON.parse(serialized))
+
+    expect(decoded.id).toBe("location-1")
+    expect(decoded.createdAt).toBeInstanceOf(Date)
+    expect(Number.isNaN(decoded.createdAt.getTime())).toBe(true)
+    expect(decoded.nested[0].updatedAt).toBeInstanceOf(Date)
+    expect(Number.isNaN(decoded.nested[0].updatedAt.getTime())).toBe(true)
+    expect(decoded.nested[0].empty).toBeNull()
+  })
+
+  it("keeps a cached read successful when one stored timestamp is invalid", async () => {
+    unstableCacheMock.mockImplementation(
+      (fn: (...args: unknown[]) => Promise<unknown>) =>
+        async (...args: unknown[]) =>
+          JSON.parse(JSON.stringify(await fn(...args)))
+    )
+
+    const { cachedPublicRead, PUBLIC_CACHE_TAGS } = await import(
+      "./public-cache"
+    )
+    const load = cachedPublicRead(
+      async () => [
+        { id: "ok", createdAt: new Date("2026-12-13T20:00:00.000Z") },
+        { id: "bad", createdAt: new Date("infinity") }
+      ],
+      ["public", "circuit-travel"],
+      { tags: [PUBLIC_CACHE_TAGS.circuitTravel] }
+    )
+
+    const result = await load()
+
+    expect(result[0].createdAt.toISOString()).toBe("2026-12-13T20:00:00.000Z")
+    expect(result[1].id).toBe("bad")
+    expect(result[1].createdAt).toBeInstanceOf(Date)
+    expect(Number.isNaN(result[1].createdAt.getTime())).toBe(true)
+  })
+
   it("passes keyParts, tags and default 3600s revalidate to unstable_cache and decodes cached JSON", async () => {
     unstableCacheMock.mockImplementation(
       (fn: (...args: unknown[]) => Promise<unknown>) =>

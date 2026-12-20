@@ -6,6 +6,10 @@ This server page returns a simple "About Page" component as a (marketing) route.
 
 "use server"
 
+import {
+  AboutHowItWorks,
+  AboutSeriesStrip
+} from "@/components/about/about-sections"
 import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -25,14 +29,16 @@ export default async function AboutPage() {
         title="About PitLane Travel"
         lede={
           siteWide
-            ? "The best race weekends go to people who've done it before. They know which stand has the view, which hotel isn't stuck in race traffic and when to leave the circuit. PitLane Travel puts that know-how on the race page for Formula 1, MotoGP, IndyCar, WEC and Formula E. Then get the ticket to match or, for F1 and MotoGP, book a race package or VIP hospitality through PitLane, flights included if you want them."
-            : "The best race weekends go to people who've done it before. They know which stand has the view, which hotel isn't stuck in race traffic and when to leave the circuit. PitLane Travel puts that know-how on the race page for Formula 1, MotoGP, IndyCar, WEC and Formula E, so you can pick your race, your seat and your ticket knowing what you're getting."
+            ? "The best race weekends go to people who've done it before. They know which stand has the view, which hotel isn't stuck in race traffic and when to leave the circuit. PitLane Travel puts that know-how on the race page for Formula 1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E. Then get the ticket to match or, for F1 and MotoGP, book a race package or VIP hospitality through PitLane, flights included if you want them."
+            : "The best race weekends go to people who've done it before. They know which stand has the view, which hotel isn't stuck in race traffic and when to leave the circuit. PitLane Travel puts that know-how on the race page for Formula 1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E, so you can pick your race, your seat and your ticket knowing what you're getting."
         }
       >
         <Link href="/races" className="inline-block">
           <Button>Find your race</Button>
         </Link>
       </PageIntro>
+
+      <AboutSeriesStrip />
 
       {/* Mission Section */}
       <div className="mb-16">
@@ -64,9 +70,11 @@ export default async function AboutPage() {
           <Card className="text-center">
             <CardContent className="pt-6">
               <Heart className="text-foreground mx-auto mb-4 size-8" />
-              <h3 className="mb-2 text-xl font-semibold">Five series</h3>
+              <h3 className="mb-2 text-xl font-semibold">Six series</h3>
               <p className="text-muted-foreground">
-                F1, MotoGP, IndyCar, WEC and Formula E, side by side.
+                {
+                  "F1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E, side by side."
+                }
               </p>
             </CardContent>
           </Card>
@@ -106,7 +114,7 @@ export default async function AboutPage() {
               Every race, one calendar
             </h3>
             <p className="text-muted-foreground">
-              Five series, this season and next.
+              Six series, this season and next.
             </p>
           </div>
 
@@ -134,6 +142,8 @@ export default async function AboutPage() {
           </div>
         </div>
       </div>
+
+      <AboutHowItWorks />
 
       {/* CTA Section */}
       <div className="bg-muted rounded-lg p-8 text-center">

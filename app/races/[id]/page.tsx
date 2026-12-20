@@ -20,6 +20,16 @@ import {
   indyCarHeroModel,
   indyCarKeyFactsDates
 } from "@/components/indycar/indycar-hero-model"
+import {
+  nascarHasAreas,
+  nascarHeroForRaceRow,
+  nascarWeekendForRaceRow
+} from "@/lib/nascar/race-page"
+import {
+  isNascarRepoRace,
+  nascarRepoCircuit,
+  nascarRepoRace
+} from "@/lib/nascar/repo-race"
 import { RaceTrail } from "@/components/races/race-trail"
 import { raceDetailTrail } from "@/lib/race-trail"
 import LocalAttractions from "@/components/races/LocalAttractions"
@@ -34,7 +44,18 @@ import {
   RACE_PAGE_NOT_FOUND_DESCRIPTION,
   RACE_PAGE_NOT_FOUND_TITLE
 } from "@/lib/race-page-metadata"
+import { fanTipsForRace } from "@/content/fan-tips"
+import {
+  buildRaceExperience,
+  essayPhotosFromCircuit,
+  experienceSketch,
+  thingsFromFanTips
+} from "@/lib/race-experience"
+import { slugify } from "@/lib/series"
 import { raceHasFinished } from "@/lib/finished-race"
+import { formatRaceCalendarDate } from "@/lib/race-datetime"
+import { SHARE_CARD_SIZE, shareCardCopy } from "@/lib/race-share-card"
+import { seriesDisplayName } from "@/lib/series"
 import {
   buildSportsEventJsonLd,
   pageSeo,
@@ -42,6 +63,12 @@ import {
 } from "@/lib/site-metadata"
 import { raceHasTicketListingsAction } from "@/actions/db/ticket-listing-actions"
 import { getRaceTicketsAction } from "@/actions/db/tickets-actions"
+import {
+  heroTicketLine,
+  raceTicketsForRace
+} from "@/lib/race-tickets-view-model"
+import { officialTicketStatusEntry } from "@/lib/public-ticket-status"
+import { officialTicketOffer } from "@/config/official-ticket-sellers"
 import { getRacePackagesAction } from "@/actions/db/ticket-packages-actions"
 import type { TicketData } from "@/components/races/tickets/use-tickets"
 import { publicTicketListingState } from "@/lib/public-ticket-status"
@@ -49,6 +76,8 @@ import { grandstandHrefForRace } from "@/lib/circuit-race-links"
 import { circuitHubPath } from "@/lib/circuit-hubs"
 import {
   hubPathIfListed,
+  racePagePath,
+  selectSameWeekendRace,
   resolveFinishedRaceFollowOn,
   type FinishedRaceFollowOn,
   type NextEditionRace
@@ -97,16 +126,26 @@ const getRaceData = cache(async function getRaceData(id: string) {
     }
   }
 
-  if (!raceResult.isSuccess || !raceResult.data.circuit) {
+  // A NASCAR race that the database has no row for is served from the data
+  // files. A stored row always wins.
+  const stored =
+    raceResult.isSuccess && raceResult.data.circuit ? raceResult.data : null
+  const raceData = stored ?? (UUID_RE.test(id) ? null : nascarRepoRace(id))
+  if (!raceData) {
     return null
   }
 
   return {
     race: withCheckedDescription(
-      withCheckedWeekend(withPublicRaceName(raceResult.data))
+      withCheckedWeekend(withPublicRaceName(raceData))
     )
   }
 })
+
+// One ticket read per request: the hero and the Tickets section share it.
+const getRaceTicketsOnce = cache((raceId: string) =>
+  getRaceTicketsAction(raceId)
+)
 
 const getPublicRaceList = cache(async function getPublicRaceList() {
   const result = await getRacesAction({ excludeCancelled: true })
@@ -156,10 +195,28 @@ export async function generateMetadata({
     raceName: race.name,
     series: race.series,
     circuitName: circuit?.name,
-    circuitLocation: circuit?.location
+    circuitLocation: circuit?.location,
+    season: race.season
   })
 
-  const seo = pageSeo(race.slug ? `/races/${race.slug}` : `/races/${id}`)
+  const pathname = race.slug ? `/races/${race.slug}` : `/races/${id}`
+  const seo = pageSeo(pathname)
+  const card = shareCardCopy({
+    raceName: race.name,
+    seriesName: seriesDisplayName(race.series),
+    dateLabel: race.date
+      ? formatRaceCalendarDate(race.date, undefined, circuit?.timezone_id)
+      : null,
+    circuitName: circuit?.name,
+    season: race.season
+  })
+  // The share card route draws the race name, date and circuit.
+  const shareImage = {
+    url: `${seo.openGraph.url}/opengraph-image`,
+    width: SHARE_CARD_SIZE.width,
+    height: SHARE_CARD_SIZE.height,
+    alt: card.alt
+  }
 
   return {
     title: copy.title,
@@ -169,7 +226,13 @@ export async function generateMetadata({
       title: copy.openGraph.title,
       description: copy.openGraph.description,
       url: seo.openGraph.url,
-      images: seo.openGraph.images
+      images: [shareImage]
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: copy.openGraph.title,
+      description: copy.openGraph.description,
+      images: [{ url: shareImage.url, alt: shareImage.alt }]
     }
   }
 }
@@ -184,13 +247,29 @@ export default async function RacePage({ params }: RacePageProps) {
 
   const raceRow = data.race
   const asOf = new Date()
-  const [hasTicketListings, finishedRaceFollowOn] = await Promise.all([
-    raceHasTicketListingsAction(raceRow.id),
-    raceHasFinished(raceRow, asOf)
-      ? finishedRaceFollowOnFor(raceRow, asOf)
-      : Promise.resolve(null)
-  ])
-  const venueHero = indyCarHeroModel(raceRow)
+  const [hasTicketListings, finishedRaceFollowOn, heroTicketsResult] =
+    await Promise.all([
+      raceHasTicketListingsAction(raceRow.id),
+      raceHasFinished(raceRow, asOf)
+        ? finishedRaceFollowOnFor(raceRow, asOf)
+        : Promise.resolve(null),
+      // The hero button is red only when something can be bought, so the hero
+      // needs the same ticket state the Tickets section works out.
+      getRaceTicketsOnce(raceRow.id)
+    ])
+  const heroTickets = raceTicketsForRace({
+    race: raceRow,
+    rows: (heroTicketsResult.isSuccess
+      ? (heroTicketsResult.data ?? [])
+      : []) as TicketData["tickets"],
+    checked: officialTicketStatusEntry(raceRow.slug) ?? null,
+    storeOffer: officialTicketOffer({
+      seriesSlug: raceRow.series?.slug,
+      season: raceRow.season
+    }),
+    finished: raceHasFinished(raceRow, asOf)
+  })
+  const venueHero = indyCarHeroModel(raceRow) ?? nascarHeroForRaceRow(raceRow)
   const heroImage = raceCardImage(raceRow)
   // A venue hero, a map illustration and a photograph with its own crops all
   // serve their own files, so the optimiser URL would be a second download.
@@ -214,7 +293,7 @@ export default async function RacePage({ params }: RacePageProps) {
   })
 
   return (
-    <div className="max-w-page sm:px-gutter mx-auto w-full space-y-8 sm:py-8">
+    <div className="w-full">
       {heroPreload ? (
         <link
           rel="preload"
@@ -224,7 +303,7 @@ export default async function RacePage({ params }: RacePageProps) {
           fetchPriority="high"
         />
       ) : null}
-      <div className="px-4 sm:px-0">
+      <div className="max-w-page px-gutter mx-auto w-full py-4 sm:py-6">
         <RaceTrail
           items={raceDetailTrail(
             // A venue page writes the series as its own heading does.
@@ -243,16 +322,25 @@ export default async function RacePage({ params }: RacePageProps) {
           }}
         />
       ) : null}
-      <RaceHeroIsland
-        race={raceRow}
-        ticketListings={publicTicketListingState({
-          hasListings: hasTicketListings,
-          slug: raceRow.slug
-        })}
-        finishedRaceFollowOn={finishedRaceFollowOn}
-        venue={venueHero}
-        nightPhoto={raceNightHero(raceRow.slug)}
-      />
+      <div className="w-full">
+        <RaceHeroIsland
+          race={raceRow}
+          ticketState={heroTickets.state}
+          ticketLine={heroTicketLine(heroTickets)}
+          eyebrowNote={
+            heroTickets.flags.doubleHeader
+              ? `Race ${heroTickets.flags.doubleHeader.part} of ${heroTickets.flags.doubleHeader.of} at ${raceRow.circuit?.name ?? "this circuit"}`
+              : null
+          }
+          ticketListings={publicTicketListingState({
+            hasListings: hasTicketListings,
+            slug: raceRow.slug
+          })}
+          finishedRaceFollowOn={finishedRaceFollowOn}
+          venue={venueHero}
+          nightPhoto={raceNightHero(raceRow.slug)}
+        />
+      </div>
       <Suspense
         fallback={<div aria-hidden="true" style={{ minHeight: "50vh" }} />}
       >
@@ -269,7 +357,11 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
   }
 
   const raceRow = data.race
-  const circuitResult = await getCircuitWithDetailsAction(raceRow.circuit_id)
+  const repoServed = isNascarRepoRace(raceRow)
+  const repoCircuit = repoServed ? nascarRepoCircuit(raceRow) : null
+  const circuitResult = repoCircuit
+    ? { isSuccess: true as const, data: repoCircuit }
+    : await getCircuitWithDetailsAction(raceRow.circuit_id)
   if (!circuitResult.isSuccess) {
     return notFound()
   }
@@ -296,7 +388,7 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
     raceHasFinished(raceRow, asOf)
       ? finishedRaceFollowOnFor(raceRow, asOf)
       : Promise.resolve(null),
-    getRaceTicketsAction(raceRow.id),
+    getRaceTicketsOnce(raceRow.id),
     getRacePackagesAction(raceRow.id)
   ])
   const coverage = coverageResult.isSuccess
@@ -393,11 +485,39 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
   const pageContent = loadRacePageContent(raceWithDetails)
 
   const pageRace = withRacePageOverrides(raceWithDetails)
+  const siblingRace = selectSameWeekendRace(raceRow, await getPublicRaceList())
+  const nascarWeekend = nascarWeekendForRaceRow(raceRow)
+  const heroPhoto = raceCardImage(raceRow)
+  const experience = indyCarHeroModel(raceRow)
+    ? null
+    : buildRaceExperience({
+        sketch: experienceSketch(raceRow.description),
+        things: thingsFromFanTips(
+          fanTipsForRace({
+            slug: raceRow.slug,
+            season: raceRow.season,
+            circuitName: circuitData.name,
+            seriesSlug: raceRow.series?.slug
+          })
+        ),
+        photos: essayPhotosFromCircuit({
+          circuitSlug: slugify(circuitData.name),
+          raceSlug: raceRow.slug,
+          heroSrcs: [
+            heroPhoto.src,
+            heroPhoto.hero?.large.src,
+            heroPhoto.hero?.mobile.src
+          ]
+        }),
+        heroSrcs: [heroPhoto.src]
+      })
 
   return (
     <RaceDetailsPage
       indyCarGuide={Boolean(indyCarHeroModel(raceRow))}
       indyCarKeyFactsDates={indyCarKeyFactsDates(raceRow)}
+      nascarWeekendSlug={nascarWeekend?.slug ?? null}
+      nascarSeatAreas={nascarWeekend ? nascarHasAreas(nascarWeekend) : false}
       hasTicketRows={hasTicketListings}
       race={pageRace}
       showHero={false}
@@ -430,6 +550,12 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
       hubHasTravel={pageContent.hubHasTravel}
       raceFacts={pageContent.raceFacts}
       finishedRaceFollowOn={finishedRaceFollowOn}
+      experience={experience}
+      otherRace={
+        siblingRace
+          ? { href: racePagePath(siblingRace), name: siblingRace.name }
+          : null
+      }
     />
   )
 }

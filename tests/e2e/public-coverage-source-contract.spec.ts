@@ -113,7 +113,7 @@ describe("PLT-015 public coverage browser source contract", () => {
     expect(spec).toMatch(/public-coverage-desktop\.png/)
     expect(spec).toMatch(/public-coverage-mobile\.png/)
     expect(spec).toMatch(/testInfo\.attach/)
-    expect(spec).toMatch(/#tab-content|tab-content/)
+    expect(spec).toMatch(/#glance/)
     expect(spec).toMatch(/coverage\.invalid|source_url|sourceUrl|token=/)
     expect(spec.match(/^\s*test\(/gm)?.length).toBe(2)
   })

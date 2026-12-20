@@ -19,16 +19,16 @@ export type HelpLink = {
 }
 
 const aboutLedeNone =
-  "The best race weekends go to people who've done it before. They know which stand has the view, which hotel isn't stuck in race traffic and when to leave the circuit. PitLane Travel puts that know-how on the race page for Formula 1, MotoGP, IndyCar, WEC and Formula E, so you can pick your race, your seat and your ticket knowing what you're getting."
+  "The best race weekends go to people who've done it before. They know which stand has the view, which hotel isn't stuck in race traffic and when to leave the circuit. PitLane Travel puts that know-how on the race page for Formula 1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E, so you can pick your race, your seat and your ticket knowing what you're getting."
 
 const aboutLedeLive =
-  "The best race weekends go to people who've done it before. They know which stand has the view, which hotel isn't stuck in race traffic and when to leave the circuit. PitLane Travel puts that know-how on the race page for Formula 1, MotoGP, IndyCar, WEC and Formula E. Then get the ticket to match or, for F1 and MotoGP, book a race package or VIP hospitality through PitLane, flights included if you want them."
+  "The best race weekends go to people who've done it before. They know which stand has the view, which hotel isn't stuck in race traffic and when to leave the circuit. PitLane Travel puts that know-how on the race page for Formula 1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E. Then get the ticket to match or, for F1 and MotoGP, book a race package or VIP hospitality through PitLane, flights included if you want them."
 
 const aboutMissionNone =
-  "PitLane Travel brings the race weekend together for Formula 1, MotoGP, IndyCar, WEC and Formula E fans: the calendar, the circuit, the seats and the tickets, plus how to get there and back."
+  "PitLane Travel brings the race weekend together for Formula 1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E fans: the calendar, the circuit, the seats and the tickets, plus how to get there and back."
 
 const aboutMissionLive =
-  "PitLane Travel brings the race weekend together for Formula 1, MotoGP, IndyCar, WEC and Formula E fans: the calendar, the circuit, the seats and the tickets. For F1 and MotoGP, you can also book a race package or VIP hospitality through PitLane. Each package names the travel company that provides it before you book."
+  "PitLane Travel brings the race weekend together for Formula 1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E fans: the calendar, the circuit, the seats and the tickets. For F1 and MotoGP, you can also book a race package or VIP hospitality through PitLane. Each package names the travel company that provides it before you book."
 
 const whoBuysNone =
   "Tickets come from the seller named on the button, and you buy from them directly. Their refund terms apply, so check them before you pay."
@@ -40,7 +40,7 @@ const canBookLive =
   "Yes, for F1 and MotoGP. Pick your race, choose a package or VIP hospitality, and book through PitLane. Each package names the travel company that provides it, with its financial protection and cancellation terms, before you pay."
 
 const championshipsNone =
-  "Formula 1, MotoGP, IndyCar, WEC and Formula E. Every race is on the calendar, with seat guides, tickets and travel on the race page."
+  "Formula 1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E. Every race is on the calendar, with seat guides, tickets and travel on the race page."
 
 const grandstandAnswer =
   "Yes. Our grandstand guides show the view, the shade and what each stand looks onto, plus what fans who sat there said."
@@ -57,7 +57,7 @@ const flightsHotelAnswer =
 const featureCards = (live: boolean): CopyCard[] => [
   {
     title: "Every race, one calendar",
-    description: "Five series, this season and next."
+    description: "Six series, this season and next."
   },
   {
     title: "Compare weekends",
@@ -184,8 +184,8 @@ export type SiteCopy = {
 export function siteCopy(live: boolean): SiteCopy {
   return {
     heroSubline: live
-      ? "Race packages and VIP hospitality for Formula 1 and MotoGP, plus tickets and race guides for IndyCar, WEC and Formula E. The seat, the hotel and the way home, already worked out."
-      : "Tickets and race guides for Formula 1, MotoGP, IndyCar, WEC and Formula E. The seat, the hotel and the way home, already worked out.",
+      ? "Race packages and VIP hospitality for Formula 1 and MotoGP, plus tickets and race guides for IndyCar, NASCAR Cup Series, WEC and Formula E. The seat, the hotel and the way home, already worked out."
+      : "Tickets and race guides for Formula 1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E. The seat, the hotel and the way home, already worked out.",
     heroSecondaryCta: live
       ? { label: "See F1 & MotoGP packages", href: "/packages" }
       : { label: "Compare races", href: "/races/compare" },
@@ -217,9 +217,9 @@ export function siteCopy(live: boolean): SiteCopy {
       intro: "The race, the seat and the way home, in one place.",
       cards: [
         {
-          title: "Five series, one place",
+          title: "Six series, one place",
           description:
-            "F1, MotoGP, IndyCar, WEC and Formula E on one calendar.",
+            "F1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E on one calendar.",
           details:
             "Compare weekends across series, this season and next, and see which two fit in one trip."
         },
@@ -317,7 +317,7 @@ export function siteCopy(live: boolean): SiteCopy {
       {
         title: "Race calendar",
         description:
-          "Dates and venues for every Formula 1, MotoGP, IndyCar, WEC and Formula E race.",
+          "Dates and venues for every Formula 1, MotoGP, IndyCar, NASCAR Cup Series, WEC and Formula E race.",
         href: "/races"
       },
       {

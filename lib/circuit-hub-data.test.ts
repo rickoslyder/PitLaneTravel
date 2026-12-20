@@ -2,11 +2,21 @@ import { existsSync, readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
-import { describe, expect, it, vi } from "vitest"
+import { describe, expect, it, onTestFinished, vi } from "vitest"
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() })
 }))
+
+// Circuits to treat as having no photograph on file, for the tests of the
+// fallbacks behind the photograph.
+const unpicturedCircuits = vi.hoisted(() => new Set<string>())
+vi.mock("@/data/circuit-photos", async importOriginal => {
+  const actual = await importOriginal<typeof import("@/data/circuit-photos")>()
+  const findCircuitPhoto: typeof actual.findCircuitPhoto = (slug, slot) =>
+    unpicturedCircuits.has(slug) ? null : actual.findCircuitPhoto(slug, slot)
+  return { ...actual, findCircuitPhoto }
+})
 import { CircuitHubView } from "@/components/circuits/circuit-hub-view"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import {
@@ -260,7 +270,7 @@ describe("circuit hub with data", () => {
     expect(html).toContain('href="/races/abu-dhabi-grand-prix-2027-f1-2027"')
     expect(html).toMatch(/checked [A-Z][a-z]+ \d{1,2}, 2026/)
     expect(hub.keyFacts[3].text).toBe(
-      "Zayed International, Abu Dhabi (AUH), about 15 km (9 miles) from the circuit"
+      "Zayed International, Abu Dhabi (AUH), about 9 miles (15 km) from the circuit"
     )
     expect(
       hub.keyFacts.find(fact => fact.term === "Getting there")
@@ -456,6 +466,36 @@ describe("circuit hub stored photograph", () => {
     expect(hub.hero.image?.kind).toBe("stored")
     expect(html).toContain("<figcaption")
     expect(html).toContain("A Formula 1 car on track at Istanbul Park")
+  })
+
+  it("skips a race card that shows racing rather than the venue", () => {
+    const { hub, html } = render(
+      input({
+        circuit: unphotographed("/images/race-cards/sachsenring-motogp.webp"),
+        races: unphotographedRaces
+      })
+    )
+    expect(hub.hero.image).toBeNull()
+    expect(html).not.toContain("sachsenring-motogp")
+  })
+
+  it("gives every circuit with a racing race card a venue photograph", () => {
+    for (const slug of [
+      "autodromo-internazionale-del-mugello",
+      "autodromo-oscar-y-juan-galvez",
+      "automotodrom-brno",
+      "bugatti-circuit",
+      "circuit-ricardo-tormo",
+      "circuito-de-jerez-angel-nieto",
+      "misano-world-circuit-marco-simoncelli",
+      "motorland-aragon",
+      "sachsenring",
+      "tempelhof-airport-street-circuit",
+      "tokyo-street-circuit"
+    ]) {
+      expect(findCircuitPhoto(slug, "photo-hero")?.alt).toBeTruthy()
+    }
+    expect(RACE_CARD_PHOTOS.filter(entry => entry.raceAction)).toHaveLength(11)
   })
 
   it("gives structured data the absolute URL of a stored site path", () => {
@@ -682,7 +722,10 @@ describe("circuit hub body photographs", () => {
       ]
     })
   )
-  const images = [...html.matchAll(/<img\b[^>]*>/g)].map(match => match[0])
+  // The track map is a drawing with its own data credit, not a photograph.
+  const images = [...html.matchAll(/<img\b[^>]*>/g)]
+    .map(match => match[0])
+    .filter(tag => !tag.includes("data-track-map-src"))
   const attribute = (tag: string, key: string) =>
     decode(tag.match(new RegExp(`\\s${key}="([^"]*)"`, "i"))?.[1] ?? "")
   const slots: CircuitPhotoSlot[] = [
@@ -695,7 +738,7 @@ describe("circuit hub body photographs", () => {
 
   it("places each photograph in page order with plain alt text", () => {
     expect(images.map(tag => attribute(tag, "alt"))).toEqual([
-      name,
+      "The Silverstone Wing building seen across the infield under a blue sky.",
       `${name} overview`,
       `Becketts at ${name}`,
       `Travelling to ${name}`
@@ -738,7 +781,10 @@ describe("circuit hub body photographs", () => {
   })
 
   it("credits every photograph beneath it and again under Sources", () => {
-    const captions = matches(html, /<figcaption[^>]*>(.*?)<\/figcaption>/g)
+    const captions = matches(
+      html,
+      /<figcaption[^>]*>(.*?)<\/figcaption>/g
+    ).filter(caption => !caption.includes("data-track-map-credit"))
     const sources = html.slice(html.indexOf('<h2 id="sources"'))
     const listed = sources.slice(sources.indexOf("Photo credits</h3>"))
     expect(captions).toHaveLength(photos.length)
@@ -755,6 +801,17 @@ describe("circuit hub body photographs", () => {
         expect(html).toContain(`>${photo.licence}</a>`)
       }
     })
+  })
+
+  it("draws the track map once, lazily, with its map data credit", () => {
+    const maps = [...html.matchAll(/<img\b[^>]*data-track-map-src[^>]*>/g)]
+    expect(maps).toHaveLength(1)
+    expect(attribute(maps[0][0], "alt")).toBe(`${name} track map`)
+    expect(attribute(maps[0][0], "loading")).toBe("lazy")
+    const figure = html.slice(html.indexOf("data-hub-track-map"))
+    expect(figure.slice(0, figure.indexOf("</figure>"))).toContain(
+      "data-track-map-credit"
+    )
   })
 
   it("shows nothing for a stand without a photograph", () => {
@@ -941,13 +998,12 @@ describe("rights-safe photographs and stand photos", () => {
       {
         circuitSlug: "circuit-de-spa-francorchamps",
         slot: "photo-stand-gold-3-eau-rouge-raidillon",
-        author: "United Autosports",
-        licence: "CC BY-SA 2.0",
-        credit:
-          "Photo: United Autosports, CC BY-SA 2.0 (cropped), via Wikimedia Commons",
-        alt: "The view from the stand at the top of Raidillon down into Eau Rouge and up the hill",
+        author: "ContextCreator",
+        licence: "CC0",
+        credit: "Photo: ContextCreator, CC0, via Wikimedia Commons",
+        alt: "Eau Rouge and Raidillon at Spa-Francorchamps with an empty track, the grandstand opposite and marshals beside the circuit.",
         sourcePageUrl:
-          "https://commons.wikimedia.org/wiki/File:2022_6_Hours_of_Spa-Francorchamps_-_Eau_Rouge_Corner_stands.jpg"
+          "https://commons.wikimedia.org/wiki/File:Eau_Rouge_at_Spa_Francorchamps.jpg"
       },
       {
         circuitSlug: "autodromo-hermanos-rodriguez",
@@ -1303,27 +1359,41 @@ describe("image credit listing", () => {
     expect(credit).toContain("CC BY-SA 4.0 (cropped)")
     expect(credit).toContain("Wikimedia Commons")
 
-    for (const [href, src] of [
+    const sharedMandalika = IMAGE_CREDIT_PHOTOS.filter(entry =>
+      entry.usedOn.some(
+        use =>
+          use.href === "/circuits/pertamina-mandalika-international-circuit"
+      )
+    )
+    expect(sharedMandalika).toHaveLength(1)
+    expect(sharedMandalika[0]?.src).toBe(
+      "/images/race-cards/mandalika-motogp.webp"
+    )
+    expect(
+      sharedMandalika[0]?.usedOn.some(use => use.href.startsWith("/races/"))
+    ).toBe(true)
+
+    for (const [href, src, author, licence] of [
       [
         "/circuits/yas-marina-circuit",
-        "/images/race-cards/yas-marina-formula-1-night.webp"
-      ],
-      [
-        "/circuits/pertamina-mandalika-international-circuit",
-        "/images/race-cards/mandalika-motogp.webp"
+        "/images/circuits/yas-marina-circuit/photo-hero-1200.webp",
+        "Pi3.124",
+        "CC BY-SA 3.0"
       ],
       [
         "/circuits/jeddah-corniche-circuit",
-        "/images/race-cards/jeddah-formula-1.webp"
+        "/images/circuits/jeddah-corniche-circuit/photo-hero-1200.webp",
+        "OpenStreetMap contributors",
+        "ODbL"
       ]
     ] as const) {
       const rows = IMAGE_CREDIT_PHOTOS.filter(entry =>
         entry.usedOn.some(use => use.href === href)
       )
       expect(rows).toHaveLength(1)
-      expect(rows[0]?.src).toBe(src)
+      expect(rows[0]).toMatchObject({ src, author, licence })
       expect(rows[0]?.usedOn.some(use => use.href.startsWith("/races/"))).toBe(
-        true
+        false
       )
     }
 
@@ -1548,14 +1618,14 @@ describe("free-source photographs for Chang, Lusail and Madring", () => {
   it("replaces the Lusail hero, overview and getting-there but keeps the stand", () => {
     const hero = findCircuitPhoto(lusail, "photo-hero")
     expect(hero).toMatchObject({
-      author: "Box Repsol",
-      licence: "CC BY 2.0",
+      author: "Trinidade",
+      licence: "CC BY-SA 3.0",
       sourcePageUrl:
-        "https://commons.wikimedia.org/wiki/File:2012_Qatar_Grand_Prix_start.jpg",
-      credit: "Photo: Box Repsol, CC BY 2.0, via Wikimedia Commons"
+        "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG",
+      credit: "Photo: Trinidade, CC BY-SA 3.0, via Wikimedia Commons"
     })
     expect(hero?.caption).toBe(
-      "The MotoGP start at Losail International Circuit, now Lusail, in 2012."
+      "The illuminated Losail International Circuit title board above the empty main straight and grandstand at night."
     )
 
     const overview = findCircuitPhoto(lusail, "photo-overview")
@@ -1596,17 +1666,10 @@ describe("free-source photographs for Chang, Lusail and Madring", () => {
         "photo-stand-main-grandstand-zones-a-f-main-straight"
       )
     ).toMatchObject({
-      author: "Box Repsol",
-      licence: "CC BY 2.0",
-      sourcePageUrl:
-        "https://commons.wikimedia.org/wiki/File:Dani_Pedrosa_leads_the_pack_2015_Losail_2.jpeg"
+      author: "Trinidade",
+      licence: "CC BY-SA 3.0",
+      sourcePageUrl: "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG"
     })
-    expect(
-      findCircuitPhoto(
-        lusail,
-        "photo-stand-main-grandstand-zones-a-f-main-straight"
-      )?.sourcePageUrl
-    ).not.toBe("https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG")
 
     for (const slot of [
       "photo-hero",
@@ -1704,7 +1767,7 @@ describe("free-source photographs for Chang, Lusail and Madring", () => {
     ).toMatchObject({ author: "Thanapas.som" })
 
     for (const commonsUrl of [
-      "https://commons.wikimedia.org/wiki/File:2012_Qatar_Grand_Prix_start.jpg",
+      "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG",
       "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG",
       "https://commons.wikimedia.org/wiki/File:Doha_Metro_Red_Line.jpg",
       "https://commons.wikimedia.org/wiki/File:IFEMA_(Madrid)_Espa%C3%B1a._(55009249127).jpg"
@@ -1917,12 +1980,12 @@ describe("published travel content on circuit hubs", () => {
     )
     const airports = hub.travel!.keyFacts.nearestAirports
     const byCode = Object.fromEntries(airports.map(row => [row.code, row]))
-    expect(byCode.SHA?.distance).toBe("20 km (12 miles)")
-    expect(byCode.PVG?.distance).toBe("about 70 km (43 miles)")
-    expect(byCode.WUX?.distance).toBe("77 km (48 miles)")
-    expect(byCode.NTG?.distance).toBe("85 km (53 miles)")
+    expect(byCode.SHA?.distance).toBe("12 miles (20 km)")
+    expect(byCode.PVG?.distance).toBe("about 43 miles (70 km)")
+    expect(byCode.WUX?.distance).toBe("48 miles (77 km)")
+    expect(byCode.NTG?.distance).toBe("53 miles (85 km)")
     expect(html).toContain("20 km")
-    expect(html).toContain("about 70 km")
+    expect(html).toContain("about 43 miles (70 km)")
     expect(html).toContain("77 km")
     expect(html).not.toMatch(/\b19 km\b/)
     expect(html).not.toMatch(/\b40 km\b/)
@@ -1947,7 +2010,7 @@ describe("published travel content on circuit hubs", () => {
     ])
     const nearest = hub.keyFacts.find(fact => fact.term === "Nearest airport")
     expect(nearest?.text).toMatch(
-      /Dresden \(DRS\), 95 km \(59 miles\) from the circuit/
+      /Dresden \(DRS\), 59 miles \(95 km\) from the circuit/
     )
     expect(hub.keyFacts.find(fact => fact.term === "Airport")).toBeUndefined()
     const card = html.indexOf("Nearest airports")
@@ -2099,8 +2162,8 @@ describe("published travel content on circuit hubs", () => {
     const { html } = render(published("Sachsenring"))
     expect(html).not.toMatch(/km\. by /)
     expect(html).not.toMatch(/\): by /)
-    expect(html).toContain("95 km (59 miles). Hire a car")
-    expect(html).toContain("150 km (93 miles). By the recommended route")
+    expect(html).toContain("59 miles (95 km). Hire a car")
+    expect(html).toContain("93 miles (150 km). By the recommended route")
     expect(html).toContain("Prague")
     expect(html).toContain("By hire car")
     expect(html).toMatch(/\(PRG\)<\/span>\. By hire car/)
@@ -2149,7 +2212,7 @@ describe("published travel content on circuit hubs", () => {
     )
     const lop = hub.airports.find(airport => airport.key === "LOP")
     expect(lop?.distance).toBe(
-      "about 17–20 km (11–12 miles), about 25–30 minutes"
+      "about 11–12 miles (17–20 km), about 25–30 minutes"
     )
     expect(html).toContain("about 25–30 minutes")
     expect(html).toContain("BIL–Mandalika bypass")
@@ -2176,6 +2239,35 @@ describe("published travel content on circuit hubs", () => {
     expect(decode(html)).toContain("We don't have a photo of this circuit yet.")
     expect(decode(html)).toContain("Map: Natural Earth (public domain)")
     expect(decode(html)).toContain("For location only. Not for navigation.")
+  })
+
+  it("shows the track drawing, not the locator, when a drawing is on file but no photograph", () => {
+    unpicturedCircuits.add("brands-hatch")
+    onTestFinished(() => {
+      unpicturedCircuits.clear()
+    })
+    const { html, hub } = render(
+      input({
+        circuit: circuit({
+          name: "Brands Hatch",
+          latitude: "51.3600000",
+          longitude: "0.2600000",
+          websiteUrl: null
+        }),
+        races: [],
+        grandstands: [],
+        locations: [],
+        transport: []
+      })
+    )
+    expect(hub.hero.image).toBeNull()
+    expect(html).toContain("data-circuit-track-hero")
+    expect(html).not.toContain("data-circuit-interim-hero")
+    // The drawing is the hero, so it is not repeated further down.
+    expect(html.match(/<img\b[^>]*data-track-map-src/g)).toHaveLength(1)
+    expect(html).toContain("data-track-map-credit")
+    expect(html).toContain("data-location-map")
+    expect(decode(html)).toContain("We don't have a photo of this circuit yet.")
   })
 
   it("keeps a credited photograph when one is on file", () => {

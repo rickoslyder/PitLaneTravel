@@ -59,7 +59,7 @@ export const yasMarinaSeatingMap: CircuitSeatingMapConfig = {
   keyTitle: "Seating key",
   pins: [
     pin(
-      "Main Grandstand (start/finish, pits & podium)",
+      "Main Grandstand (start/finish, pits and podium)",
       "Main",
       "Start / finish",
       { x: 394.9, y: 515.43 },

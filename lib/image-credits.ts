@@ -22,6 +22,11 @@ import {
   CHANG_GRANDSTAND_MAIN_STAND_PHOTO,
   CHANG_GRANDSTAND_PAGE_PHOTO
 } from "@/content/chang-grandstands"
+import {
+  NASCAR_HUB_HERO_PHOTO,
+  nascarVenuePhoto
+} from "@/data/nascar/venue-photos"
+import { nascarVenues, nascarWeekends } from "@/lib/nascar/weekends"
 import { slugify } from "@/lib/series"
 
 export type ImageCreditUse = {
@@ -47,8 +52,10 @@ const CIRCUIT_NAMES = [
   "Autodromo Enzo e Dino Ferrari",
   "Autódromo Hermanos Rodríguez",
   "Autódromo Internacional do Algarve",
+  "Autodromo Internazionale del Mugello",
   "Autódromo José Carlos Pace",
   "Autodromo Nazionale Monza",
+  "Autódromo Oscar y Juan Gálvez",
   "Bahrain International Circuit",
   "Baku City Circuit",
   "Chang International Circuit",
@@ -59,6 +66,7 @@ const CIRCUIT_NAMES = [
   "Circuit Gilles Villeneuve",
   "Circuit of The Americas",
   "Circuit Zandvoort",
+  "Circuito de Jerez - Ángel Nieto",
   "Hungaroring",
   "Istanbul Park",
   "Jeddah Corniche Circuit",
@@ -67,6 +75,7 @@ const CIRCUIT_NAMES = [
   "Madring",
   "Marina Bay Street Circuit",
   "Miami International Autodrome",
+  "MotorLand Aragón",
   "Pertamina Mandalika International Circuit",
   "Petronas Sepang International Circuit",
   "Red Bull Ring",
@@ -241,6 +250,54 @@ function listPhotographs(): ImageCreditPhoto[] {
         usedOn: uses
       })
     }
+  }
+
+  // NASCAR: the series page, and the race page of every weekend at the venue.
+  const nascarSeriesUse: ImageCreditUse = {
+    href: "/series/nascar",
+    name: "NASCAR Cup Series"
+  }
+  const nascarPhotos: [IndyCarPhotoImage, ImageCreditUse[]][] = [
+    [NASCAR_HUB_HERO_PHOTO, [nascarSeriesUse]]
+  ]
+  for (const venue of nascarVenues()) {
+    const photo = nascarVenuePhoto(venue.slug)
+    if (!photo) continue
+    nascarPhotos.push([
+      photo,
+      [
+        nascarSeriesUse,
+        ...nascarWeekends()
+          .filter(weekend => weekend.venue.trackId === venue.trackId)
+          .map(weekend => ({
+            href: `/races/${weekend.slug}`,
+            name: weekend.displayName
+          }))
+      ]
+    ])
+  }
+  for (const [photo, uses] of nascarPhotos) {
+    const key = photographFileKey(photo.commonsUrl)
+    const existing = byFile.get(key)
+    if (existing) {
+      existing.usedOn = [
+        ...existing.usedOn,
+        ...uses.filter(
+          use => !existing.usedOn.some(item => item.href === use.href)
+        )
+      ]
+      continue
+    }
+    order.push(key)
+    byFile.set(key, {
+      src: photo.src,
+      alt: photo.alt,
+      author: photo.author,
+      licence: photo.licence,
+      licenceUrl: photo.licenceUrl,
+      commonsUrl: photo.commonsUrl,
+      usedOn: uses
+    })
   }
 
   for (const photo of Object.values(INDY_500_FIRST_TIMER_PHOTOS)) {

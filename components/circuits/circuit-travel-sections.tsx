@@ -1,11 +1,14 @@
-import type { ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { BedDouble, Bus, Info, Plane } from "lucide-react"
+import {
+  HubIcon,
+  HubSection,
+  travelIcon
+} from "@/components/circuits/circuit-hub-parts"
 import { FactCard, TravelCard } from "@/components/circuits/travel-cards"
 import { FanTipSlotSourceLine } from "@/components/races/fan-tips/fan-tip-slot-source"
 import {
-  CIRCUIT_HUB_SECTION_LABELS,
   CIRCUIT_HUB_SUBSECTION_LABELS,
   type CircuitHub,
   type CircuitHubSectionId,
@@ -20,9 +23,9 @@ import {
   type CircuitTravelImageSlot
 } from "@/lib/circuit-travel-content"
 
-const LINK = "underline underline-offset-4"
+const LINK = "ch-link"
 
-const BODY_PHOTO_SIZES = "(min-width: 720px) 672px, 100vw"
+const BODY_PHOTO_SIZES = "(min-width: 1024px) 416px, 100vw"
 
 const GETTING_THERE_ALIASES: readonly CircuitHubSubsectionId[] = [
   "airports",
@@ -41,7 +44,7 @@ const GETTING_AROUND_ALIASES: readonly CircuitHubSubsectionId[] = [
 function CatalogPhoto({ photo }: { photo: CircuitHub["gettingTherePhoto"] }) {
   if (!photo) return null
   return (
-    <figure className="max-w-reading min-w-0">
+    <figure className="min-w-0">
       {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files with their own srcset */}
       <img
         src={photo.src}
@@ -89,43 +92,10 @@ function SectionImage({
   return <CatalogPhoto photo={fallback} />
 }
 
-function AliasSpans({ ids }: { ids: readonly string[] }) {
-  return (
-    <>
-      {ids.map(id => (
-        <span key={id} id={id} className="scroll-mt-24" />
-      ))}
-    </>
-  )
-}
-
-function SectionFrame({
-  id,
-  aliases,
-  children
-}: {
-  id: CircuitHubSectionId
-  aliases?: readonly string[]
-  children: ReactNode
-}) {
-  return (
-    <section aria-labelledby={id} className="min-w-0 space-y-4 border-t pt-8">
-      {id === "getting-around" ? (
-        <span id="getting-around-on-race-weekend" className="scroll-mt-24" />
-      ) : null}
-      {aliases && aliases.length > 0 ? <AliasSpans ids={aliases} /> : null}
-      <h2 id={id} className="text-h2 scroll-mt-24 font-semibold">
-        {CIRCUIT_HUB_SECTION_LABELS[id]}
-      </h2>
-      {children}
-    </section>
-  )
-}
-
 function SlotImage({ slot }: { slot: CircuitTravelImageSlot | undefined }) {
   if (!slot?.src) return null
   return (
-    <figure className="max-w-reading">
+    <figure className="min-w-0">
       <Image
         src={slot.src}
         alt={slot.alt}
@@ -142,7 +112,10 @@ function AirportFacts({ travel }: { travel: CircuitTravelContent }) {
   const airports = sortAirportsByDistance(travel.keyFacts.nearestAirports)
   if (airports.length === 0) return null
   return (
-    <FactCard title="Nearest airports">
+    <FactCard
+      title="Nearest airports"
+      icon={<HubIcon icon={Plane} size="sm" />}
+    >
       <ul className="space-y-2">
         {airports.map((airport, index) => {
           const label = airport.code
@@ -177,21 +150,21 @@ function airportCardRemainder(airport: CircuitTravelAirport) {
 
 function LeavingBlock({ slot }: { slot: FanTipSlot }) {
   return (
-    <div className="min-w-0 space-y-3">
-      <h3 id="leaving" className="scroll-mt-24 text-lg font-semibold">
+    <div className="ch-card ch-sub" data-tone="muted">
+      <h3 id="leaving" className="text-lg font-semibold">
         {CIRCUIT_HUB_SUBSECTION_LABELS.leaving}
       </h3>
-      <p className="text-muted-foreground max-w-[70ch] text-sm">
+      <p className="text-muted-foreground ch-copy text-sm">
         Reports from fans at past Formula 1 events, not official timings.
       </p>
       {slot.source ? <FanTipSlotSourceLine source={slot.source} /> : null}
-      <ul className="max-w-[70ch] list-disc space-y-2 break-words pl-5">
+      <ul className="ch-checklist" data-columns="2">
         {slot.bullets.map(bullet => (
           <li key={bullet}>{bullet}</li>
         ))}
       </ul>
       {slot.note ? (
-        <p className="text-muted-foreground max-w-[70ch] break-words text-sm">
+        <p className="text-muted-foreground ch-copy break-words text-sm">
           {slot.note}
         </p>
       ) : null}
@@ -203,7 +176,7 @@ function ScopeLabel({ travel }: { travel: CircuitTravelContent }) {
   const scope = travel.scope
   if (!scope) return null
   return (
-    <p className="max-w-[70ch] text-sm" data-travel-scope="">
+    <p className="ch-copy text-sm" data-travel-scope="">
       <span className="font-semibold">{scope.label}.</span> {scope.note}{" "}
       <Link href={scope.href} className={LINK}>
         {scope.hrefLabel}
@@ -226,8 +199,11 @@ export function CircuitTravelFactCards({
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
       <AirportFacts travel={travel} />
       {hasTransit ? (
-        <FactCard title="Getting around">
-          <ul className="list-disc space-y-1 pl-5">
+        <FactCard
+          title="Getting around"
+          icon={<HubIcon icon={Bus} size="sm" />}
+        >
+          <ul className="ch-checklist">
             {travel.keyFacts.transitOptions.map(option => (
               <li key={option}>{option}</li>
             ))}
@@ -235,7 +211,10 @@ export function CircuitTravelFactCards({
         </FactCard>
       ) : null}
       {hasStay ? (
-        <FactCard title="Where to stay">
+        <FactCard
+          title="Where to stay"
+          icon={<HubIcon icon={BedDouble} size="sm" />}
+        >
           <ul className="space-y-2">
             {travel.keyFacts.stayAreas.map(area => (
               <li key={area.name}>
@@ -272,7 +251,7 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
     )
 
   return (
-    <div className="space-y-8">
+    <>
       {travel.sections.map(section => {
         const id: CircuitHubSectionId =
           section.id === "getting-around-on-race-weekend"
@@ -294,58 +273,91 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
             : id === "getting-around"
               ? aliasesFor(GETTING_AROUND_ALIASES)
               : []
+        const image =
+          section.id === "getting-there" ? (
+            <SectionImage
+              slot={gettingThereSlot}
+              fallback={hub.gettingTherePhoto ?? hub.overviewPhoto}
+              fallbackMobile={
+                hub.gettingTherePhoto ? null : hub.overviewPhotoMobile
+              }
+            />
+          ) : (
+            <SectionImage
+              slot={slot(imageId as CircuitTravelImageSlot["id"])}
+              fallback={null}
+            />
+          )
+        const hasImage =
+          section.id === "getting-there"
+            ? Boolean(
+                gettingThereSlot?.src ||
+                  hub.gettingTherePhoto ||
+                  hub.overviewPhoto
+              )
+            : Boolean(slot(imageId as CircuitTravelImageSlot["id"])?.src)
+        const cards = section.cards.filter(card => card.kind !== "airports")
         return (
-          <SectionFrame key={section.id} id={id} aliases={aliases}>
-            <ScopeLabel travel={travel} />
-            {section.id === "getting-there" ? (
-              <SectionImage
-                slot={gettingThereSlot}
-                fallback={hub.gettingTherePhoto ?? hub.overviewPhoto}
-                fallbackMobile={
-                  hub.gettingTherePhoto ? null : hub.overviewPhotoMobile
+          <HubSection key={section.id} id={id} aliases={aliases}>
+            <div className="ch-split" data-media={hasImage ? "" : undefined}>
+              <div className="flex min-w-0 flex-col gap-4">
+                <ScopeLabel travel={travel} />
+                {section.intro ? (
+                  <p className="ch-copy text-lg">{section.intro}</p>
+                ) : null}
+                {section.notice ? (
+                  <div
+                    className="ch-card ch-copy flex gap-3 border-dashed"
+                    data-travel-notice=""
+                  >
+                    <HubIcon icon={Info} size="sm" />
+                    <div className="min-w-0 space-y-1">
+                      <p className="font-semibold leading-snug">
+                        {section.notice.title}
+                      </p>
+                      <p className="text-sm">{section.notice.body}</p>
+                      {section.notice.href ? (
+                        <p className="text-sm">
+                          <Link href={section.notice.href} className={LINK}>
+                            {section.notice.hrefLabel ?? section.notice.href}
+                          </Link>
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+              {image}
+            </div>
+            {cards.length > 0 ? (
+              <div
+                className={
+                  id === "where-to-stay"
+                    ? "grid gap-4 sm:grid-cols-2 xl:grid-cols-3"
+                    : "ch-cards grid gap-4 lg:grid-cols-2"
                 }
-              />
-            ) : (
-              <SectionImage
-                slot={slot(imageId as CircuitTravelImageSlot["id"])}
-                fallback={null}
-              />
-            )}
-            {section.intro ? (
-              <p className="max-w-[70ch]">{section.intro}</p>
-            ) : null}
-            {section.notice ? (
-              <Card className="max-w-[70ch] border-dashed">
-                <CardHeader className="p-5 pb-2">
-                  <CardTitle className="text-base font-semibold leading-snug tracking-tight">
-                    {section.notice.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-5 pt-0 text-sm">
-                  <p>{section.notice.body}</p>
-                  {section.notice.href ? (
-                    <p className="mt-2">
-                      <Link href={section.notice.href} className={LINK}>
-                        {section.notice.hrefLabel ?? section.notice.href}
-                      </Link>
-                    </p>
-                  ) : null}
-                </CardContent>
-              </Card>
-            ) : null}
-            <div className="grid gap-4 lg:grid-cols-2">
-              {section.cards
-                .filter(card => card.kind !== "airports")
-                .map(card => (
+              >
+                {cards.map(card => (
                   <TravelCard
                     key={card.id}
                     card={card}
                     scope={travel.scope?.label}
+                    icon={
+                      <HubIcon
+                        icon={
+                          id === "where-to-stay"
+                            ? BedDouble
+                            : travelIcon(`${card.id} ${card.title}`)
+                        }
+                        size="sm"
+                      />
+                    }
                   />
                 ))}
-            </div>
+              </div>
+            ) : null}
             {id === "where-to-stay" && travel.packagesHref ? (
-              <p className="max-w-[70ch]">
+              <p className="ch-copy">
                 Race packages are listed on the{" "}
                 <Link href={travel.packagesHref} className={LINK}>
                   packages page
@@ -356,20 +368,17 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
             {id === "getting-around" && hub.leaving ? (
               <LeavingBlock slot={hub.leaving} />
             ) : null}
-          </SectionFrame>
+          </HubSection>
         )
       })}
       {hub.leaving &&
       !travel.sections.some(
         section => section.id === "getting-around-on-race-weekend"
       ) ? (
-        <section
-          aria-labelledby="leaving"
-          className="min-w-0 space-y-4 border-t pt-8"
-        >
+        <section aria-labelledby="leaving" className="ch-section">
           <LeavingBlock slot={hub.leaving} />
         </section>
       ) : null}
-    </div>
+    </>
   )
 }

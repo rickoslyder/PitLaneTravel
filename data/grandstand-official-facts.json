@@ -1,0 +1,2381 @@
+{
+  "checked": "2026-12-15",
+  "circuits": {
+    "albert-park-circuit": {
+      "seatingMap": {
+        "label": "Official interactive ticket map",
+        "url": "https://www.grandprix.com.au/en/tickets?type=grandstand"
+      },
+      "seller": {
+        "name": "Australian Grand Prix tickets",
+        "url": "https://www.grandprix.com.au/en/tickets"
+      },
+      "stands": {
+        "brabham-grandstand-inside-turns-1-2-3": {},
+        "jones-grandstand-outfield-of-turn-1-near-gate-1": {
+          "officialName": "Jones Grandstand",
+          "location": {
+            "value": "Turn 1, driver's left; Gate 1 entry",
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Saturday&ticket=4562206",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Saturday&ticket=4562206",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          },
+          "price": {
+            "amount": 215,
+            "currency": "AUD",
+            "ticket": "Friday, adult",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Friday&ticket=4562206",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          }
+        },
+        "fangio-grandstand-main-straight-on-the-grid-pit-area": {
+          "officialName": "Fangio Grandstand",
+          "location": {
+            "value": "Main Straight, driver's left; Gate 1 entry; overlooks the Main Straight and Pit Lane",
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Saturday&ticket=4562444",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          },
+          "cover": {
+            "value": "partly",
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Saturday&ticket=4562444",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Saturday&ticket=4562444",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          },
+          "price": {
+            "amount": 235,
+            "currency": "AUD",
+            "ticket": "Friday, adult",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Friday&ticket=4562444",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          }
+        },
+        "schumacher-grandstand-opposite-pit-lane-entry-final-two-corners": {
+          "officialName": "Schumacher Grandstand",
+          "location": {
+            "value": "Turn 13.5, driver's left; between the final two corners; Gate 10 entry",
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Saturday&ticket=4562441",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          },
+          "cover": {
+            "value": "partly",
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Saturday&ticket=4562441",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Saturday&ticket=4562441",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          },
+          "price": {
+            "amount": 180,
+            "currency": "AUD",
+            "ticket": "Friday, adult",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Friday&ticket=4562441",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          }
+        },
+        "piastri-grandstand-main-straight-new-for-2026": {
+          "officialName": "Piastri Grandstand",
+          "location": {
+            "value": "Main Straight, drivers left; Gate 1 entry",
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Saturday&ticket=4561576",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          },
+          "cover": {
+            "value": "partly",
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Saturday&ticket=4561576",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Saturday&ticket=4561576",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          },
+          "price": {
+            "amount": 330,
+            "currency": "AUD",
+            "ticket": "Friday, adult",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Friday&ticket=4561576",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          }
+        },
+        "waite-grandstand-east-side-of-the-lake-turns-11-12": {
+          "officialName": "Waite Grandstand",
+          "location": {
+            "value": "Turn 10, driver's left; Gate 8 entry; views of the switchback between Turns 9 and 10",
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Saturday&ticket=4562198",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Saturday&ticket=4562198",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          },
+          "price": {
+            "amount": 160,
+            "currency": "AUD",
+            "ticket": "Friday, adult",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Friday&ticket=4562198",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          }
+        },
+        "hill-grandstand-turn-3": {
+          "officialName": "Hill Grandstand",
+          "location": {
+            "value": "Turn 3.5, driver's left, on the apex of Turn 3; Gate 3 entry",
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Saturday&ticket=4562286",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Saturday&ticket=4562286",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          },
+          "price": {
+            "amount": 180,
+            "currency": "AUD",
+            "ticket": "Friday, adult",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.grandprix.com.au/en/tickets?type=grandstand&day=Friday&ticket=4562286",
+            "sourceLabel": "Official Australian Grand Prix ticket page (2027)"
+          }
+        }
+      }
+    },
+    "autodromo-hermanos-rodriguez": {
+      "seatingMap": {
+        "label": "Official seating map",
+        "url": "https://www.mexicogp.mx/mapa/"
+      },
+      "seller": {
+        "name": "MexicoGP tickets (Ticketmaster)",
+        "url": "https://www.mexicogp.mx/boletos-generales/"
+      },
+      "stands": {
+        "foro-sol-sur-grandstand-14-grey-zone-zona-gris-stadium-section": {
+          "officialName": "Grada 14 Sur (Zona Gris)",
+          "location": {
+            "value": "GNP Seguros Stadium and podium",
+            "sourceUrl": "https://www.mexicogp.mx/boleto/generales-grada-14-foro-sol-sur/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          },
+          "cover": {
+            "value": "partly",
+            "sourceUrl": "https://www.mexicogp.mx/boleto/generales-grada-14-foro-sol-sur/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          },
+          "price": {
+            "amount": 14500,
+            "currency": "MXN",
+            "ticket": "3-day, fee included",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          }
+        },
+        "grandstand-5-blue-zone-zona-azul": {
+          "officialName": "Grada 5 (Zona Azul)",
+          "location": {
+            "value": "Front view of the main straight, Turns 1-3 and the back straight",
+            "sourceUrl": "https://www.mexicogp.mx/boleto/generales-grada-5/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          },
+          "cover": {
+            "value": "uncovered",
+            "sourceUrl": "https://www.mexicogp.mx/boleto/generales-grada-5/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          },
+          "price": {
+            "amount": 19000,
+            "currency": "MXN",
+            "ticket": "3-day, fee included",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          }
+        },
+        "grandstand-8-pink-zone-zona-rosa": {
+          "officialName": "Grada 8 (Zona Rosa)",
+          "location": {
+            "value": "Back-straight view and Turns 4, 5, 6, 7 and 8",
+            "sourceUrl": "https://www.mexicogp.mx/boleto/grada-8/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          },
+          "cover": {
+            "value": "uncovered",
+            "sourceUrl": "https://www.mexicogp.mx/boleto/grada-8/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          },
+          "price": {
+            "amount": 14750,
+            "currency": "MXN",
+            "ticket": "3-day, fee included",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          }
+        },
+        "grandstand-6-6a-blue-zone-zona-azul": {
+          "officialName": "Grada 6 and Grada 6A (Zona Azul)",
+          "location": {
+            "value": "Grada 6: front view of Turns 1-3 and the back straight; Grada 6A: back straight, braking for Turn 4 into the Recorte Rebaque",
+            "sourceUrl": "https://www.mexicogp.mx/boleto/generales-grada-6/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          },
+          "cover": {
+            "value": "uncovered",
+            "sourceUrl": "https://www.mexicogp.mx/boleto/generales-grada-6/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          },
+          "price": {
+            "amount": 9920,
+            "currency": "MXN",
+            "ticket": "3-day, fee included",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          }
+        },
+        "foro-sol-norte-grandstand-15-brown-zone-zona-cafe-stadium-section": {
+          "officialName": "Grandstand 15 (Estadio GNP Seguros North) (Zona Cafe)",
+          "location": {
+            "value": "GNP Seguros Stadium and podium",
+            "sourceUrl": "https://www.mexicogp.mx/boleto/generales-grada-15-foro-sol-norte/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          },
+          "cover": {
+            "value": "uncovered",
+            "sourceUrl": "https://www.mexicogp.mx/boleto/generales-grada-15-foro-sol-norte/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          },
+          "price": {
+            "amount": 14500,
+            "currency": "MXN",
+            "ticket": "3-day, fee included",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          }
+        },
+        "main-grandstand-1-2-green-zone-zona-verde": {
+          "officialName": "Grada 1 and Grada 2 / Main Grandstand (Zona Verde)",
+          "location": {
+            "value": "Peraltada, main straight and pits",
+            "sourceUrl": "https://www.mexicogp.mx/boleto/generales-maingrandstand-1/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          },
+          "cover": {
+            "value": "partly",
+            "sourceUrl": "https://www.mexicogp.mx/boleto/generales-maingrandstand-1/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          },
+          "price": {
+            "amount": 34500,
+            "currency": "MXN",
+            "ticket": "3-day, fee included",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          }
+        },
+        "grandstands-9-10-11-yellow-zone-zona-amarilla-the-esses": {
+          "officialName": "Grada 9, 10 and 11 (Zona Amarilla)",
+          "location": {
+            "value": "Grada 10 and 11: back straight and Turns 4-8; Grada 9: view of the entry to the stadium section",
+            "sourceUrl": "https://www.mexicogp.mx/boleto/generales-grada-10/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          },
+          "cover": {
+            "value": "partly",
+            "sourceUrl": "https://www.mexicogp.mx/boleto/generales-grada-11/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          },
+          "price": {
+            "amount": 17150,
+            "currency": "MXN",
+            "ticket": "3-day, fee included",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://www.mexicogp.mx/noticia/el-banderazo-de-salida-para-el-mexico-gp-2027-comienza/",
+            "sourceLabel": "Official MexicoGP website (promoter, CIE)"
+          }
+        }
+      }
+    },
+    "autodromo-jose-carlos-pace": {
+      "seatingMap": {
+        "label": "Official sector map",
+        "url": "https://f1saopaulo.com.br/arquibancadas/"
+      },
+      "seller": {
+        "name": "Eventim, official F1 São Paulo seller",
+        "url": "https://www.eventim.com.br/f1saopaulo"
+      },
+      "stands": {
+        "grandstand-m-turn-1-senna-s-entry-opposite-the-pits": {
+          "officialName": "Setor M",
+          "location": {
+            "value": "In front of the pits",
+            "sourceUrl": "https://f1saopaulo.com.br/arquibancadas/",
+            "sourceLabel": "Official GP Sao Paulo website (promoter)"
+          },
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://f1saopaulo.com.br/arquibancadas/",
+            "sourceLabel": "Official GP Sao Paulo website (promoter)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://f1saopaulo.com.br/arquibancadas/",
+            "sourceLabel": "Official GP Sao Paulo website (promoter)"
+          },
+          "price": {
+            "amount": 1975,
+            "currency": "BRL",
+            "ticket": "Grandstand ticket",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.eventim.com.br/f1saopaulo",
+            "sourceLabel": "Eventim (official ticket seller of the GP Sao Paulo)"
+          }
+        },
+        "grandstand-a-final-corner-start-finish-complex": {
+          "officialName": "Setor A",
+          "location": {
+            "value": "At the pit-lane climb (Subida dos Boxes) and the start",
+            "sourceUrl": "https://f1saopaulo.com.br/arquibancadas/",
+            "sourceLabel": "Official GP Sao Paulo website (promoter)"
+          },
+          "cover": {
+            "value": "uncovered",
+            "sourceUrl": "https://f1saopaulo.com.br/arquibancadas/",
+            "sourceLabel": "Official GP Sao Paulo website (promoter)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://f1saopaulo.com.br/arquibancadas/",
+            "sourceLabel": "Official GP Sao Paulo website (promoter)"
+          },
+          "price": {
+            "amount": 890,
+            "currency": "BRL",
+            "ticket": "Grandstand ticket",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.eventim.com.br/f1saopaulo",
+            "sourceLabel": "Eventim (official ticket seller of the GP Sao Paulo)"
+          }
+        },
+        "grandstand-d-senna-s": {
+          "officialName": "Setor D",
+          "location": {
+            "value": "At the start of the Senna S",
+            "sourceUrl": "https://f1saopaulo.com.br/arquibancadas/",
+            "sourceLabel": "Official GP Sao Paulo website (promoter)"
+          },
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://f1saopaulo.com.br/arquibancadas/",
+            "sourceLabel": "Official GP Sao Paulo website (promoter)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://f1saopaulo.com.br/arquibancadas/",
+            "sourceLabel": "Official GP Sao Paulo website (promoter)"
+          },
+          "price": {
+            "amount": 5150,
+            "currency": "BRL",
+            "ticket": "Grandstand ticket",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://www.eventim.com.br/f1saopaulo",
+            "sourceLabel": "Eventim (official ticket seller of the GP Sao Paulo)"
+          }
+        },
+        "grandstand-h-senna-s-exit-curva-do-sol": {},
+        "grandstand-b-start-finish-line-grid-and-podium": {
+          "officialName": "Setor B",
+          "location": {
+            "value": "View of the starting grid and podium",
+            "sourceUrl": "https://f1saopaulo.com.br/arquibancadas/",
+            "sourceLabel": "Official GP Sao Paulo website (promoter)"
+          },
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://f1saopaulo.com.br/arquibancadas/",
+            "sourceLabel": "Official GP Sao Paulo website (promoter)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://f1saopaulo.com.br/arquibancadas/",
+            "sourceLabel": "Official GP Sao Paulo website (promoter)"
+          },
+          "price": {
+            "amount": 5940,
+            "currency": "BRL",
+            "ticket": "Grandstand ticket",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://www.eventim.com.br/f1saopaulo",
+            "sourceLabel": "Eventim (official ticket seller of the GP Sao Paulo)"
+          }
+        },
+        "grandstand-r-turn-3-curva-do-sol": {
+          "officialName": "Setor R",
+          "location": {
+            "value": "At the start of the back straight (Reta Oposta); official English page says Curva do Sol",
+            "sourceUrl": "https://f1saopaulo.com.br/arquibancadas/",
+            "sourceLabel": "Official GP Sao Paulo website (promoter)"
+          },
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://f1saopaulo.com.br/arquibancadas/",
+            "sourceLabel": "Official GP Sao Paulo website (promoter)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://f1saopaulo.com.br/arquibancadas/",
+            "sourceLabel": "Official GP Sao Paulo website (promoter)"
+          },
+          "price": {
+            "amount": 1225,
+            "currency": "BRL",
+            "ticket": "Grandstand ticket",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.eventim.com.br/f1saopaulo",
+            "sourceLabel": "Eventim (official ticket seller of the GP Sao Paulo)"
+          }
+        },
+        "grandstand-g-back-straight-descida-do-lago-braking-zone": {
+          "officialName": "Setor G",
+          "location": {
+            "value": "At the end of the back straight (Reta Oposta)",
+            "sourceUrl": "https://f1saopaulo.com.br/arquibancadas/",
+            "sourceLabel": "Official GP Sao Paulo website (promoter)"
+          },
+          "cover": {
+            "value": "uncovered",
+            "sourceUrl": "https://f1saopaulo.com.br/arquibancadas/",
+            "sourceLabel": "Official GP Sao Paulo website (promoter)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://f1saopaulo.com.br/arquibancadas/",
+            "sourceLabel": "Official GP Sao Paulo website (promoter)"
+          },
+          "price": {
+            "amount": 545,
+            "currency": "BRL",
+            "ticket": "Grandstand ticket",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.eventim.com.br/f1saopaulo",
+            "sourceLabel": "Eventim (official ticket seller of the GP Sao Paulo)"
+          }
+        }
+      }
+    },
+    "autodromo-nazionale-monza": {
+      "seatingMap": {
+        "label": "Official grandstand map (price list PDF)",
+        "url": "https://www.monzanet.it/wp-content/uploads/2026/08/GP_F1_2027_LISTINO_PREZZI-1.pdf"
+      },
+      "seller": {
+        "name": "Official F1 ticket store",
+        "url": "https://ticketing.formula1.com/tickets/en/italy/general-admission-f1-monza-waitlist"
+      },
+      "stands": {
+        "grandstand-26-laterale-destra": {
+          "officialName": "26A, 26B, 26C Laterale Destra (three sections)",
+          "location": {
+            "value": "Laterale Destra; section 26C is closest to the finish line",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/italy/general-admission-f1-monza-waitlist",
+            "sourceLabel": "Official F1 ticket store (stand 26C description)"
+          },
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/italy/general-admission-f1-monza-waitlist",
+            "sourceLabel": "Official F1 ticket store (26C); price-list PDF also shows covered icon on 26A, 26B, 26C"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.monzanet.it/wp-content/uploads/2026/08/GP_F1_2027_LISTINO_PREZZI-1.pdf",
+            "sourceLabel": "Official Autodromo Nazionale Monza 2027 price list and grandstand map (PDF)"
+          },
+          "price": {
+            "amount": 132,
+            "currency": "EUR",
+            "ticket": "Friday, section 26C",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.monzanet.it/wp-content/uploads/2026/08/GP_F1_2027_LISTINO_PREZZI-1.pdf",
+            "sourceLabel": "Official Autodromo Nazionale Monza 2027 price list and grandstand map (PDF), Friday price "
+          }
+        },
+        "grandstand-8-prima-variante": {
+          "officialName": "8A and 8B Prima Variante Esterna (two sections)",
+          "location": {
+            "value": "Outside of the first chicane (Turns 1 and 2) braking zone",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/italy/general-admission-f1-monza-waitlist",
+            "sourceLabel": "Official F1 ticket store (stand 8A description)"
+          },
+          "cover": {
+            "value": "uncovered",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/italy/general-admission-f1-monza-waitlist",
+            "sourceLabel": "Official F1 ticket store (8A and 8B)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.monzanet.it/wp-content/uploads/2026/08/GP_F1_2027_LISTINO_PREZZI-1.pdf",
+            "sourceLabel": "Official Autodromo Nazionale Monza 2027 price list and grandstand map (PDF)"
+          },
+          "price": {
+            "amount": 139,
+            "currency": "EUR",
+            "ticket": "Friday, 8A or 8B",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.monzanet.it/wp-content/uploads/2026/08/GP_F1_2027_LISTINO_PREZZI-1.pdf",
+            "sourceLabel": "Official Autodromo Nazionale Monza 2027 price list and grandstand map (PDF), Friday price "
+          }
+        },
+        "grandstand-6-alta-velocita": {
+          "officialName": "6B and 6C Alta Velocità (two sections)",
+          "location": {
+            "value": "Overlooking the pit straight and the Turn 1-2 chicane",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/italy/general-admission-f1-monza-waitlist",
+            "sourceLabel": "Official F1 ticket store (stand 6B description)"
+          },
+          "cover": {
+            "value": "uncovered",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/italy/general-admission-f1-monza-waitlist",
+            "sourceLabel": "Official F1 ticket store (6B and 6C)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.monzanet.it/wp-content/uploads/2026/08/GP_F1_2027_LISTINO_PREZZI-1.pdf",
+            "sourceLabel": "Official Autodromo Nazionale Monza 2027 price list and grandstand map (PDF)"
+          },
+          "price": {
+            "amount": 139,
+            "currency": "EUR",
+            "ticket": "Friday, section 6B",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.monzanet.it/wp-content/uploads/2026/08/GP_F1_2027_LISTINO_PREZZI-1.pdf",
+            "sourceLabel": "Official Autodromo Nazionale Monza 2027 price list and grandstand map (PDF), Friday price "
+          }
+        },
+        "grandstands-18-20-uscita-ascari": {
+          "officialName": "18 Uscita Ascari A (no stand 20 on the official 2027 list)",
+          "location": {
+            "value": "Uscita Ascari A (Ascari exit), stand 18 on the grandstand map",
+            "sourceUrl": "https://www.monzanet.it/wp-content/uploads/2026/08/GP_F1_2027_LISTINO_PREZZI-1.pdf",
+            "sourceLabel": "Official 2027 price list / grandstand map (PDF)"
+          },
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://www.monzanet.it/wp-content/uploads/2026/08/GP_F1_2027_LISTINO_PREZZI-1.pdf",
+            "sourceLabel": "Official Autodromo Nazionale Monza 2027 price list and grandstand map (PDF)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.monzanet.it/wp-content/uploads/2026/08/GP_F1_2027_LISTINO_PREZZI-1.pdf",
+            "sourceLabel": "Official Autodromo Nazionale Monza 2027 price list and grandstand map (PDF)"
+          },
+          "price": {
+            "amount": 132,
+            "currency": "EUR",
+            "ticket": "Friday, stand 18",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.monzanet.it/wp-content/uploads/2026/08/GP_F1_2027_LISTINO_PREZZI-1.pdf",
+            "sourceLabel": "Official Autodromo Nazionale Monza 2027 price list and grandstand map (PDF), Friday price "
+          }
+        },
+        "grandstand-22-parabolica": {
+          "officialName": "22 Parabolica",
+          "location": {
+            "value": "On the outside of Turn 11 (Parabolica)",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/italy/general-admission-f1-monza-waitlist",
+            "sourceLabel": "Official F1 ticket store (stand 22 description)"
+          },
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/italy/general-admission-f1-monza-waitlist",
+            "sourceLabel": "Official F1 ticket store"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.monzanet.it/wp-content/uploads/2026/08/GP_F1_2027_LISTINO_PREZZI-1.pdf",
+            "sourceLabel": "Official Autodromo Nazionale Monza 2027 price list and grandstand map (PDF)"
+          },
+          "price": {
+            "amount": 139,
+            "currency": "EUR",
+            "ticket": "Friday",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.monzanet.it/wp-content/uploads/2026/08/GP_F1_2027_LISTINO_PREZZI-1.pdf",
+            "sourceLabel": "Official Autodromo Nazionale Monza 2027 price list and grandstand map (PDF), Friday price "
+          }
+        }
+      }
+    },
+    "baku-city-circuit": {
+      "seatingMap": null,
+      "seller": {
+        "name": "Official F1 ticket store",
+        "url": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist"
+      },
+      "stands": {
+        "absheron-main-grandstand-section-e": {
+          "officialName": "Absheron Section E",
+          "location": {
+            "value": "Closest to Turn 1, with a direct view of the braking into Turn 1",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
+            "sourceLabel": "Official F1 ticket store (Azerbaijan GP 2027)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
+            "sourceLabel": "Official F1 ticket store (Azerbaijan GP 2027)"
+          },
+          "price": {
+            "amount": 2203,
+            "currency": "AZN",
+            "ticket": "4-day pass",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
+            "sourceLabel": "Official F1 ticket store (Azerbaijan GP 2027)"
+          }
+        },
+        "absheron-main-grandstand-sections-a-c": {
+          "officialName": "Absheron Section A / B / C",
+          "location": {
+            "value": "Across from the team garages at the start/finish line; Section A closest to the podium; Section C central on the main straight",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
+            "sourceLabel": "Official F1 ticket store (Azerbaijan GP 2027)"
+          },
+          "cover": {
+            "value": "partly",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
+            "sourceLabel": "Official F1 ticket store (Azerbaijan GP 2027)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.bakucitycircuit.com/buy-now",
+            "sourceLabel": "Official Baku City Circuit ticket page (edition not stated on page)"
+          },
+          "price": {
+            "amount": 2203,
+            "currency": "AZN",
+            "ticket": "4-day pass",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
+            "sourceLabel": "Official F1 ticket store (Azerbaijan GP 2027)"
+          }
+        },
+        "azneft-grandstand": {
+          "officialName": "Azneft Grandstand",
+          "location": {
+            "value": "Next to Azneft Square on the Caspian seafront, braking for the tight Turn 16 right-hander",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
+            "sourceLabel": "Official F1 ticket store (Azerbaijan GP 2027)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.bakucitycircuit.com/buy-now",
+            "sourceLabel": "Official Baku City Circuit ticket page (edition not stated on page)"
+          },
+          "price": {
+            "amount": 1423,
+            "currency": "AZN",
+            "ticket": "4-day pass",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
+            "sourceLabel": "Official F1 ticket store (Azerbaijan GP 2027)"
+          }
+        },
+        "filarmoniya-grandstand": {
+          "officialName": "Filarmoniya Grandstand",
+          "location": {
+            "value": "In the Philharmonic Gardens, at the heavy braking zone into Turn 16",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
+            "sourceLabel": "Official F1 ticket store (Azerbaijan GP 2027)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
+            "sourceLabel": "Official F1 ticket store (Azerbaijan GP 2027)"
+          },
+          "price": {
+            "amount": 857,
+            "currency": "AZN",
+            "ticket": "4-day pass",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
+            "sourceLabel": "Official F1 ticket store (Azerbaijan GP 2027)"
+          }
+        },
+        "khazar-grandstand": {
+          "officialName": "Khazar Grandstand",
+          "location": {
+            "value": "Along the Caspian seafront by the City Museum, facing cars heading flat out for the start/finish straight",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
+            "sourceLabel": "Official F1 ticket store (Azerbaijan GP 2027)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.bakucitycircuit.com/buy-now",
+            "sourceLabel": "Official Baku City Circuit ticket page (edition not stated on page)"
+          },
+          "price": {
+            "amount": 887,
+            "currency": "AZN",
+            "ticket": "4-day pass",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
+            "sourceLabel": "Official F1 ticket store (Azerbaijan GP 2027)"
+          }
+        },
+        "bulvar-grandstand": {
+          "officialName": "Bulvar Grandstand",
+          "location": {
+            "value": "Along the coastal boulevard opposite the Museum Centre, on one of the fastest stretches",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
+            "sourceLabel": "Official F1 ticket store (Azerbaijan GP 2027)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.bakucitycircuit.com/buy-now",
+            "sourceLabel": "Official Baku City Circuit ticket page (edition not stated on page)"
+          },
+          "price": {
+            "amount": 887,
+            "currency": "AZN",
+            "ticket": "4-day pass",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/azerbaijan/general-admission-f1-baku-waitlist",
+            "sourceLabel": "Official F1 ticket store (Azerbaijan GP 2027)"
+          }
+        }
+      }
+    },
+    "circuit-de-barcelona-catalunya": {
+      "seatingMap": null,
+      "seller": {
+        "name": "Circuit de Barcelona-Catalunya tickets",
+        "url": "https://www.circuitcat.com/en/tickets/"
+      },
+      "stands": {
+        "main-grandstand-tribuna-principal": {},
+        "grandstand-g-stadium-turns-12-13": {
+          "officialName": "Grandstand G"
+        },
+        "grandstand-e-f-k-turn-1-cluster": {},
+        "grandstand-h-turn-14-final-corner": {},
+        "grandstand-a-turns-1-3": {},
+        "grandstand-t10-la-caixa-turn-10": {
+          "officialName": "T10 (previously 'VIP Grandstand')",
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://www.circuitcat.com/en/news/formula-1/pelouse-jove-and-the-grandstand-cs55-create-a-buzz-among-fans/",
+            "sourceLabel": "Official circuit news, April 11, 2024 (2024 Spanish GP)"
+          }
+        },
+        "grandstand-n-turns-8-9-campsa": {
+          "officialName": "Tribuna N (Tribuna Familiar / Family Grandstand) - 2019 edition only"
+        }
+      }
+    },
+    "circuit-de-monaco": {
+      "seatingMap": {
+        "label": "Official circuit plan (image)",
+        "url": "https://acm.mc/wp-content/uploads/2025/05/Plan_Circuit_GPF12027_1920x1800-1-scaled.jpg"
+      },
+      "seller": {
+        "name": "Automobile Club de Monaco ticket office",
+        "url": "https://monaco-grandprix.com/edition/formula-1-grand-prix-de-monaco-2027/billets/acheter-des-billets/"
+      },
+      "stands": {
+        "grandstand-a-sainte-devote-pit-straight": {
+          "officialName": "A - Virage Sainte-Dévote",
+          "location": {
+            "value": "Virage Sainte-Dévote (Turn 1)",
+            "sourceUrl": "https://acm.mc/wp-content/uploads/2025/05/Plan_Circuit_GPF12027_1920x1800-1-scaled.jpg",
+            "sourceLabel": "Official 2027 circuit plan (Automobile Club de Monaco), grandstand legend"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://monaco-grandprix.com/edition/formula-1-grand-prix-de-monaco-2027/evenement/tarifs-2027/",
+            "sourceLabel": "Official 2027 grandstand price grid (Automobile Club de Monaco)"
+          },
+          "price": {
+            "amount": 40,
+            "currency": "EUR",
+            "ticket": "Thursday practice day, adult",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://monaco-grandprix.com/edition/formula-1-grand-prix-de-monaco-2027/evenement/tarifs-2027/",
+            "sourceLabel": "Official 2027 grandstand price grid (Automobile Club de Monaco)"
+          }
+        },
+        "grandstand-k-tabac-port-hercule": {
+          "officialName": "K - Quai Albert Ier (K1-K2, K3-K6, K-Gold)",
+          "location": {
+            "value": "Quai Albert Ier",
+            "sourceUrl": "https://acm.mc/wp-content/uploads/2025/05/Plan_Circuit_GPF12027_1920x1800-1-scaled.jpg",
+            "sourceLabel": "Official 2027 circuit plan (Automobile Club de Monaco), grandstand legend"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://monaco-grandprix.com/edition/formula-1-grand-prix-de-monaco-2027/evenement/tarifs-2027/",
+            "sourceLabel": "Official 2027 grandstand price grid (Automobile Club de Monaco)"
+          },
+          "price": {
+            "amount": 40,
+            "currency": "EUR",
+            "ticket": "Thursday practice day, adult",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://monaco-grandprix.com/edition/formula-1-grand-prix-de-monaco-2027/evenement/tarifs-2027/",
+            "sourceLabel": "Official 2027 grandstand price grid (Automobile Club de Monaco)"
+          }
+        },
+        "grandstand-t-pool-exit-rascasse": {
+          "officialName": "T - Cale de Halage (T couverte, T haut, T bas)",
+          "location": {
+            "value": "Cale de Halage",
+            "sourceUrl": "https://acm.mc/wp-content/uploads/2025/05/Plan_Circuit_GPF12027_1920x1800-1-scaled.jpg",
+            "sourceLabel": "Official 2027 circuit plan (Automobile Club de Monaco), grandstand legend"
+          },
+          "cover": {
+            "value": "partly",
+            "sourceUrl": "https://monaco-grandprix.com/edition/formula-1-grand-prix-de-monaco-2027/evenement/tarifs-2027/",
+            "sourceLabel": "Official 2027 grandstand price grid (Automobile Club de Monaco)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://monaco-grandprix.com/edition/formula-1-grand-prix-de-monaco-2027/evenement/tarifs-2027/",
+            "sourceLabel": "Official 2027 grandstand price grid (Automobile Club de Monaco)"
+          },
+          "price": {
+            "amount": 40,
+            "currency": "EUR",
+            "ticket": "Thursday practice day, adult",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://monaco-grandprix.com/edition/formula-1-grand-prix-de-monaco-2027/evenement/tarifs-2027/",
+            "sourceLabel": "Official 2027 grandstand price grid (Automobile Club de Monaco)"
+          }
+        },
+        "grandstand-l-nouvelle-chicane": {
+          "officialName": "L - Piscine Rainier III (L, L-Gold)",
+          "location": {
+            "value": "Piscine Rainier III",
+            "sourceUrl": "https://acm.mc/wp-content/uploads/2025/05/Plan_Circuit_GPF12027_1920x1800-1-scaled.jpg",
+            "sourceLabel": "Official 2027 circuit plan (Automobile Club de Monaco), grandstand legend"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://monaco-grandprix.com/edition/formula-1-grand-prix-de-monaco-2027/evenement/tarifs-2027/",
+            "sourceLabel": "Official 2027 grandstand price grid (Automobile Club de Monaco)"
+          },
+          "price": {
+            "amount": 40,
+            "currency": "EUR",
+            "ticket": "Thursday practice day, adult",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://monaco-grandprix.com/edition/formula-1-grand-prix-de-monaco-2027/evenement/tarifs-2027/",
+            "sourceLabel": "Official 2027 grandstand price grid (Automobile Club de Monaco)"
+          }
+        },
+        "grandstand-b-casino-square": {
+          "officialName": "B - Casino (B, B-Gold)",
+          "location": {
+            "value": "Casino",
+            "sourceUrl": "https://acm.mc/wp-content/uploads/2025/05/Plan_Circuit_GPF12027_1920x1800-1-scaled.jpg",
+            "sourceLabel": "Official 2027 circuit plan (Automobile Club de Monaco), grandstand legend"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://monaco-grandprix.com/edition/formula-1-grand-prix-de-monaco-2027/evenement/tarifs-2027/",
+            "sourceLabel": "Official 2027 grandstand price grid (Automobile Club de Monaco)"
+          },
+          "price": {
+            "amount": 40,
+            "currency": "EUR",
+            "ticket": "Thursday practice day, adult",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://monaco-grandprix.com/edition/formula-1-grand-prix-de-monaco-2027/evenement/tarifs-2027/",
+            "sourceLabel": "Official 2027 grandstand price grid (Automobile Club de Monaco)"
+          }
+        }
+      }
+    },
+    "circuit-de-spa-francorchamps": {
+      "seatingMap": {
+        "label": "Official seating map",
+        "url": "https://www.spagrandprix.com/en/ticketing/ticket/map"
+      },
+      "seller": {
+        "name": "Spa Grand Prix ticketing",
+        "url": "https://www.spagrandprix.com/en/ticketing"
+      },
+      "stands": {
+        "gold-3-eau-rouge-raidillon": {
+          "officialName": "Moët & Chandon Grandstand (ex Gold 3)",
+          "location": {
+            "value": "At the top of Raidillon; view from La Source exit up to the top of Raidillon",
+            "sourceUrl": "https://www.spagrandprix.com/en/moet-et-chandon-grandstand",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          },
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://www.spagrandprix.com/en/moet-et-chandon-grandstand",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.spagrandprix.com/en/moet-et-chandon-grandstand",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          },
+          "price": {
+            "amount": 715,
+            "currency": "EUR",
+            "ticket": "Friday-Saturday, champagne package",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.spagrandprix.com/en/moet-et-chandon-grandstand",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          }
+        },
+        "gold-8-la-source-turn-1": {
+          "officialName": "Gold 8: Source - Start",
+          "location": {
+            "value": "Start straight and La Source bend",
+            "sourceUrl": "https://www.spagrandprix.com/en/gold-8-source-start",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          },
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://www.spagrandprix.com/en/gold-8-source-start",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.spagrandprix.com/en/gold-8-source-start",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          },
+          "price": {
+            "amount": 506,
+            "currency": "EUR",
+            "ticket": "Friday-Saturday",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.spagrandprix.com/en/gold-8-source-start",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          }
+        },
+        "gold-1-pit-straight": {
+          "officialName": "Gold 1: Pit",
+          "location": {
+            "value": "Pit straight; view of the pitlane and from the chicane exit to the La Source braking point",
+            "sourceUrl": "https://www.spagrandprix.com/en/gold-1-pit",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          },
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://www.spagrandprix.com/en/gold-1-pit",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.spagrandprix.com/en/gold-1-pit",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          },
+          "price": {
+            "amount": 506,
+            "currency": "EUR",
+            "ticket": "Friday-Saturday",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.spagrandprix.com/en/gold-1-pit",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          }
+        },
+        "combes-1-4": {
+          "officialName": "Fanzone Combes Grandstand 1, 2, 3 and 4 (four separate stands)",
+          "location": {
+            "value": "In Combes, next to the campsites, between the Bronze and Silver zones",
+            "sourceUrl": "https://www.spagrandprix.com/en/combes-grandstands-1",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          },
+          "cover": {
+            "value": "partly",
+            "sourceUrl": "https://www.spagrandprix.com/en/combes-grandstands-2",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.spagrandprix.com/en/combes-grandstands-1",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          },
+          "price": {
+            "amount": 322,
+            "currency": "EUR",
+            "ticket": "Friday-Saturday, Combes 2 or 3",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.spagrandprix.com/en/combes-grandstands-2",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          }
+        },
+        "silver-3-pouhon": {
+          "officialName": "Silver 3: Double Gauche",
+          "location": {
+            "value": "In the Pouhon double left",
+            "sourceUrl": "https://www.spagrandprix.com/en/silver-3",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          },
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://www.spagrandprix.com/en/silver-3",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.spagrandprix.com/en/silver-3",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          },
+          "price": {
+            "amount": 328,
+            "currency": "EUR",
+            "ticket": "Friday-Saturday",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.spagrandprix.com/en/silver-3",
+            "sourceLabel": "Official Spa Grand Prix ticket page"
+          }
+        }
+      }
+    },
+    "circuit-gilles-villeneuve": {
+      "seatingMap": {
+        "label": "Official seating map",
+        "url": "https://gpcanada.ca/en/type-de-billet/grandstands/#circuit"
+      },
+      "seller": {
+        "name": "Grand Prix du Canada tickets",
+        "url": "https://2027.gpcanada.ca/en/vitrine/2027/"
+      },
+      "stands": {
+        "grandstand-34-hairpin-panoramic": {
+          "officialName": "Grandstand 34",
+          "location": {
+            "value": "At the hairpin at the heart of the circuit, near the Fan Zone",
+            "sourceUrl": "https://gpcanada.ca/en/tickets/grandstand-34/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://gpcanada.ca/en/tickets/grandstand-34/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          },
+          "price": {
+            "amount": 815,
+            "currency": "CAD",
+            "ticket": "4-Day ticket",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://gpcanada.ca/en/tickets/grandstand-34/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          }
+        },
+        "grandstand-24-lance-stroll-grandstand-hairpin-exit": {
+          "officialName": "Grandstand 24 (Lance Stroll)",
+          "location": {
+            "value": "Overlooks the Hairpin (Turn 10); cars brake in, then accelerate through Turn 11 onto Casino Straight",
+            "sourceUrl": "https://gpcanada.ca/en/tickets/grandstand-24/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://gpcanada.ca/en/tickets/grandstand-24/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          },
+          "price": {
+            "amount": 1075,
+            "currency": "CAD",
+            "ticket": "4-Day ticket",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://gpcanada.ca/en/tickets/grandstand-24/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          }
+        },
+        "platine-senna-s-t1-2": {
+          "officialName": "Platine Grandstand",
+          "location": {
+            "value": "Inside the circuit, alongside the straight from the starting grid to the Senna Curve",
+            "sourceUrl": "https://gpcanada.ca/en/tickets/platine-grandstand/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          },
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://gpcanada.ca/en/tickets/platine-grandstand/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://gpcanada.ca/en/tickets/platine-grandstand/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          },
+          "price": {
+            "amount": 1775,
+            "currency": "CAD",
+            "ticket": "4-Day ticket",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://gpcanada.ca/en/tickets/platine-grandstand/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          }
+        },
+        "grandstand-1-start-finish-straight": {
+          "officialName": "Grandstand 1",
+          "location": {
+            "value": "Directly opposite the F1 team garages and pit lane on the start/finish straight",
+            "sourceUrl": "https://gpcanada.ca/en/tickets/grandstand-1/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://gpcanada.ca/en/tickets/grandstand-1/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          },
+          "price": {
+            "amount": 1450,
+            "currency": "CAD",
+            "ticket": "4-Day ticket",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://gpcanada.ca/en/tickets/grandstand-1/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          }
+        },
+        "grandstand-11-senna-s-t1-2": {
+          "officialName": "Grandstand 11",
+          "location": {
+            "value": "Facing the Senna Curve; overlooks Turns 1 and 2 and the pit lane exit",
+            "sourceUrl": "https://gpcanada.ca/en/tickets/grandstand-11/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://gpcanada.ca/en/tickets/grandstand-11/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          },
+          "price": {
+            "amount": 1110,
+            "currency": "CAD",
+            "ticket": "4-Day ticket",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://gpcanada.ca/en/tickets/grandstand-11/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          }
+        },
+        "grandstand-12-senna-s-climb-to-t3": {
+          "officialName": "Grandstand 12",
+          "location": {
+            "value": "Close to Turns 1, 2 and the uphill run to Turn 3, plus the pit lane exit",
+            "sourceUrl": "https://gpcanada.ca/en/tickets/grandstand-12/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://gpcanada.ca/en/tickets/grandstand-12/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          },
+          "price": {
+            "amount": 1110,
+            "currency": "CAD",
+            "ticket": "4-Day ticket",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://gpcanada.ca/en/tickets/grandstand-12/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          }
+        },
+        "family-grandstand-t6-7-chicane": {
+          "officialName": "Grandstand 33 - Family",
+          "location": {
+            "value": "Inside the circuit; direct view of Turns 6 and 7",
+            "sourceUrl": "https://gpcanada.ca/en/tickets/grandstand-33/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://gpcanada.ca/en/tickets/grandstand-33/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          },
+          "price": {
+            "amount": 770,
+            "currency": "CAD",
+            "ticket": "4-Day ticket",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://gpcanada.ca/en/tickets/grandstand-33/",
+            "sourceLabel": "Official Grand Prix du Canada grandstand page"
+          }
+        }
+      }
+    },
+    "circuit-of-the-americas": {
+      "seatingMap": {
+        "label": "Official interactive seating map",
+        "url": "https://connect.us.app.pam.co/?navmapId=1163fb45-8879-4e4f-807b-2eb2e1b3f98f"
+      },
+      "seller": {
+        "name": "COTA tickets (Ticketmaster)",
+        "url": "https://am.ticketmaster.com/cota/"
+      },
+      "stands": {
+        "turn-15-grandstand": {
+          "officialName": "Turn 15 Grandstand",
+          "location": {
+            "value": "Stadium section; view of the back straight into Turn 12 and five of COTA's most challenging corners",
+            "sourceUrl": "https://circuitoftheamericas.com/ticket/grandstands-and-reserved-seating-f1/",
+            "sourceLabel": "Official COTA Formula 1 grandstands page"
+          },
+          "price": {
+            "amount": 985,
+            "currency": "USD",
+            "ticket": "Grandstand ticket",
+            "year": 2026,
+            "from": true,
+            "sourceUrl": "https://circuitoftheamericas.com/ticket/grandstands-and-reserved-seating-f1/",
+            "sourceLabel": "Official COTA Formula 1 grandstands page",
+            "editionNote": "2026 price; 2027 grandstand prices not published"
+          }
+        },
+        "turn-12-grandstand": {
+          "officialName": "Turn 12 Bleachers",
+          "location": {
+            "value": "End of the back straight, at the Turn 12 braking zone; close access to the Grand Plaza and Super Stage",
+            "sourceUrl": "https://circuitoftheamericas.com/ticket/grandstands-and-reserved-seating-f1/",
+            "sourceLabel": "Official COTA Formula 1 grandstands page"
+          },
+          "price": {
+            "amount": 661.5,
+            "currency": "USD",
+            "ticket": "Grandstand ticket",
+            "year": 2026,
+            "from": true,
+            "sourceUrl": "https://circuitoftheamericas.com/ticket/grandstands-and-reserved-seating-f1/",
+            "sourceLabel": "Official COTA Formula 1 grandstands page",
+            "editionNote": "2026 price; 2027 grandstand prices not published"
+          }
+        },
+        "turn-1-grandstand": {
+          "officialName": "Turn 1 Grandstand",
+          "location": {
+            "value": "Turn 1 ('Big Red'), the highest point on the track, with views of the start and the entire circuit",
+            "sourceUrl": "https://circuitoftheamericas.com/ticket/grandstands-and-reserved-seating-f1/",
+            "sourceLabel": "Official COTA Formula 1 grandstands page"
+          },
+          "price": {
+            "amount": 1206.5,
+            "currency": "USD",
+            "ticket": "Grandstand ticket",
+            "year": 2026,
+            "from": true,
+            "sourceUrl": "https://circuitoftheamericas.com/ticket/grandstands-and-reserved-seating-f1/",
+            "sourceLabel": "Official COTA Formula 1 grandstands page",
+            "editionNote": "2026 price; 2027 grandstand prices not published"
+          }
+        },
+        "turn-19-grandstand": {
+          "officialName": "Turn 19 Grandstands",
+          "location": {
+            "value": "Final sector, steps from the Grand Plaza, with sight-lines of Turns 18, 19 and 20",
+            "sourceUrl": "https://circuitoftheamericas.com/ticket/grandstands-and-reserved-seating-f1/",
+            "sourceLabel": "Official COTA Formula 1 grandstands page"
+          },
+          "cover": {
+            "value": "partly",
+            "sourceUrl": "https://circuitoftheamericas.com/ticket/grandstands-and-reserved-seating-f1/",
+            "sourceLabel": "Official COTA Formula 1 grandstands page"
+          },
+          "price": {
+            "amount": 635.5,
+            "currency": "USD",
+            "ticket": "Grandstand ticket",
+            "year": 2026,
+            "from": true,
+            "sourceUrl": "https://circuitoftheamericas.com/ticket/grandstands-and-reserved-seating-f1/",
+            "sourceLabel": "Official COTA Formula 1 grandstands page",
+            "editionNote": "2026 price; 2027 grandstand prices not published"
+          }
+        }
+      }
+    },
+    "circuit-zandvoort": {
+      "seatingMap": {
+        "label": "Official circuit map (PDF)",
+        "url": "https://dutchgp.com/app/uploads/2026/07/2026_F1_Netherlands_WayfindingMap_Negative_VISUAL.pdf"
+      },
+      "seller": {
+        "name": "Dutch GP tickets",
+        "url": "https://dutchgp.com/en/tickets-2026/"
+      },
+      "stands": {
+        "main-grandstand": {
+          "officialName": "Main Grandstand & Disabled Viewing Area (114-118)"
+        },
+        "tarzan-in-grandstand-1-2-turn-1-tarzanbocht": {
+          "officialName": "Tarzan-In Grandstands",
+          "price": {
+            "amount": 160,
+            "currency": "EUR",
+            "ticket": "Friday",
+            "year": 2026,
+            "from": false,
+            "sourceUrl": "https://dutchgp.com/en/tickets-2026/",
+            "sourceLabel": "Official Dutch GP 2026 ticket prices",
+            "editionNote": "2026 price; last Dutch Grand Prix"
+          }
+        },
+        "arena-grandstands-1-2-gold-turns-11-12": {
+          "officialName": "Arena Grandstands (Gold & Silver, 1200-1226)",
+          "price": {
+            "amount": 125,
+            "currency": "EUR",
+            "ticket": "Friday",
+            "year": 2026,
+            "from": true,
+            "sourceUrl": "https://dutchgp.com/en/tickets-2026/",
+            "sourceLabel": "Official Dutch GP 2026 ticket prices",
+            "editionNote": "2026 price; last Dutch Grand Prix"
+          }
+        },
+        "arena-in-grandstand": {
+          "officialName": "Arena-In Grandstand (Silver, 1132-1137)",
+          "price": {
+            "amount": 125,
+            "currency": "EUR",
+            "ticket": "Friday",
+            "year": 2026,
+            "from": true,
+            "sourceUrl": "https://dutchgp.com/en/tickets-2026/",
+            "sourceLabel": "Official Dutch GP 2026 ticket prices",
+            "editionNote": "2026 price; last Dutch Grand Prix"
+          }
+        },
+        "arena-out-grandstand-arie-luyendyk-turn-14": {
+          "officialName": "Arena-Out Grandstand (Bronze, 1304-1309)",
+          "price": {
+            "amount": 115,
+            "currency": "EUR",
+            "ticket": "Friday",
+            "year": 2026,
+            "from": false,
+            "sourceUrl": "https://dutchgp.com/en/tickets-2026/",
+            "sourceLabel": "Official Dutch GP 2026 ticket prices",
+            "editionNote": "2026 price; last Dutch Grand Prix"
+          }
+        },
+        "pit-grandstand": {
+          "officialName": "Pit Grandstand (119-132)"
+        },
+        "ben-pon-grandstand": {
+          "officialName": "Ben Pon Grandstand (Gold & Silver, 100-113)",
+          "price": {
+            "amount": 125,
+            "currency": "EUR",
+            "ticket": "Friday",
+            "year": 2026,
+            "from": true,
+            "sourceUrl": "https://dutchgp.com/en/tickets-2026/",
+            "sourceLabel": "Official Dutch GP 2026 ticket prices",
+            "editionNote": "2026 price; last Dutch Grand Prix"
+          }
+        }
+      }
+    },
+    "hungaroring": {
+      "seatingMap": {
+        "label": "Official seating map (image)",
+        "url": "https://www.gpticketshop.hu/upload/2026_12/01/179613651069577951/hungaroring_map_2027_v01___3.__tem___ap2_ch3_gr1_1500px.jpg"
+      },
+      "seller": {
+        "name": "Official F1 ticket store",
+        "url": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring"
+      },
+      "stands": {
+        "apex-1-formerly-silver-3": {
+          "officialName": "Apex 1 Grandstand",
+          "location": {
+            "value": "Around the final corner, with a view of cars exiting onto the main straight",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
+            "sourceLabel": "Official F1 ticket store (Hungarian GP 2027)"
+          },
+          "price": {
+            "amount": 134432,
+            "currency": "HUF",
+            "ticket": "3-day",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
+            "sourceLabel": "Official F1 ticket store (Hungarian GP 2027)"
+          }
+        },
+        "t1-grandstand-formerly-gold-4": {
+          "officialName": "T1 Grandstand",
+          "location": {
+            "value": "At Turn 1, the braking zone and opening corner",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
+            "sourceLabel": "Official F1 ticket store (Hungarian GP 2027)"
+          },
+          "price": {
+            "amount": 224054,
+            "currency": "HUF",
+            "ticket": "3-day",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
+            "sourceLabel": "Official F1 ticket store (Hungarian GP 2027)"
+          }
+        },
+        "hungaroring-grandstand-formerly-super-gold": {
+          "officialName": "Hungaroring Grandstand",
+          "location": {
+            "value": "On the main straight, near the pre-race grid, start and pit lane",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
+            "sourceLabel": "Official F1 ticket store (Hungarian GP 2027)"
+          },
+          "price": {
+            "amount": 311100,
+            "currency": "HUF",
+            "ticket": "3-day",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
+            "sourceLabel": "Official F1 ticket store (Hungarian GP 2027)"
+          }
+        },
+        "grand-prix-2-formerly-silver-4-hill": {
+          "officialName": "Grand Prix 2 Grandstand",
+          "location": {
+            "value": "Overlooking the start/finish straight, close to the grid and pit lane",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
+            "sourceLabel": "Official F1 ticket store (Hungarian GP 2027)"
+          },
+          "price": {
+            "amount": 157020,
+            "currency": "HUF",
+            "ticket": "3-day",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
+            "sourceLabel": "Official F1 ticket store (Hungarian GP 2027)"
+          }
+        },
+        "chicane-3-formerly-super-bronze": {
+          "officialName": "Chicane 3 Grandstand",
+          "location": {
+            "value": "At the technical chicane",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
+            "sourceLabel": "Official F1 ticket store (Hungarian GP 2027)"
+          },
+          "price": {
+            "amount": 148400,
+            "currency": "HUF",
+            "ticket": "3-day",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
+            "sourceLabel": "Official F1 ticket store (Hungarian GP 2027)"
+          }
+        },
+        "chicane-1-formerly-bronze-1": {
+          "officialName": "Chicane 1 Grandstand",
+          "location": {
+            "value": "Alongside the technical chicane",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
+            "sourceLabel": "Official F1 ticket store (Hungarian GP 2027)"
+          },
+          "price": {
+            "amount": 107473,
+            "currency": "HUF",
+            "ticket": "3-day",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
+            "sourceLabel": "Official F1 ticket store (Hungarian GP 2027)"
+          }
+        },
+        "chicane-2-formerly-bronze-2": {
+          "officialName": "Chicane 2 Grandstand",
+          "location": {
+            "value": "Alongside the chicane",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
+            "sourceLabel": "Official F1 ticket store (Hungarian GP 2027)"
+          },
+          "price": {
+            "amount": 107473,
+            "currency": "HUF",
+            "ticket": "3-day",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring",
+            "sourceLabel": "Official F1 ticket store (Hungarian GP 2027)"
+          }
+        }
+      }
+    },
+    "jeddah-corniche-circuit": {
+      "seatingMap": {
+        "label": "Official track maps by stand (F1 Experiences)",
+        "url": "https://f1experiences.com/2027-saudi-arabian-grand-prix/starter"
+      },
+      "seller": {
+        "name": "Official F1 ticket store",
+        "url": "https://ticketing.formula1.com/tickets/en/saudi-arabia/general-admission-f1-jeddah-corniche-circuit"
+      },
+      "stands": {
+        "main-grandstand-b-start-finish-turn-1": {
+          "officialName": "Main Grandstand B",
+          "location": {
+            "value": "Adjacent to Grandstand A; views of the grid, start-finish straight and Turns 1 and 2, with partial views of the pit lane and garages",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/saudi-arabia/general-admission-f1-jeddah-corniche-circuit",
+            "sourceLabel": "Official F1 Ticket Store, Saudi Arabian GP 2027 (Fever)"
+          },
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/saudi-arabia/general-admission-f1-jeddah-corniche-circuit",
+            "sourceLabel": "Official F1 Ticket Store, Saudi Arabian GP 2027 (Fever)"
+          },
+          "price": {
+            "amount": 2165,
+            "currency": "SAR",
+            "ticket": "3-day",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/saudi-arabia/general-admission-f1-jeddah-corniche-circuit",
+            "sourceLabel": "Official F1 Ticket Store, Saudi Arabian GP 2027 (Fever)"
+          }
+        },
+        "main-grandstand-a-start-finish-opposite-the-pits": {
+          "officialName": "Main Grandstand A",
+          "location": {
+            "value": "At the heart of the circuit, directly opposite the Pit Building, with views of the track, pit lane and team garages",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/saudi-arabia/general-admission-f1-jeddah-corniche-circuit",
+            "sourceLabel": "Official F1 Ticket Store, Saudi Arabian GP 2027 (Fever)"
+          },
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/saudi-arabia/general-admission-f1-jeddah-corniche-circuit",
+            "sourceLabel": "Official F1 Ticket Store, Saudi Arabian GP 2027 (Fever)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://f1experiences.com/2027-saudi-arabian-grand-prix/starter",
+            "sourceLabel": "Official F1 Experiences (2027 Saudi Arabian GP, Starter package)"
+          },
+          "price": {
+            "amount": 3025,
+            "currency": "SAR",
+            "ticket": "3-day",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/saudi-arabia/general-admission-f1-jeddah-corniche-circuit",
+            "sourceLabel": "Official F1 Ticket Store, Saudi Arabian GP 2027 (Fever)"
+          }
+        },
+        "central-grandstand-a-turns-5-8-technical-loop": {},
+        "central-grandstand-c-turn-8-exit-turns-17-18-final-drs-zone": {},
+        "central-grandstand-b-turns-5-8-turns-19-20-dual-view": {
+          "officialName": "Central Grandstand B (F1 Experiences name); the ticket store sells it as 'Central Grandsta",
+          "location": {
+            "value": "Outside of Turns 5-6, with additional views across the circuit of Turns 19-20",
+            "sourceUrl": "https://f1experiences.com/2027-saudi-arabian-grand-prix/starter",
+            "sourceLabel": "Official F1 Experiences (2027 Saudi Arabian GP, Starter package)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://f1experiences.com/2027-saudi-arabian-grand-prix/starter",
+            "sourceLabel": "Official F1 Experiences (2027 Saudi Arabian GP, Starter package)"
+          }
+        },
+        "central-grandstand-d-coastal-turns-8-10-16-18": {}
+      }
+    },
+    "las-vegas-strip-circuit": {
+      "seatingMap": null,
+      "seller": {
+        "name": "Las Vegas Grand Prix tickets",
+        "url": "https://www.f1lasvegasgp.com/2027-deposits/"
+      },
+      "stands": {
+        "t-mobile-zone-at-sphere-turns-5-9-sg1-sg8-sectors": {
+          "officialName": "T-Mobile Grandstands (T-Mobile Zone at Sphere)",
+          "location": {
+            "value": "T-Mobile Zone at Sphere: Turn 5 and the chicane spanning Turns 7-9",
+            "sourceUrl": "https://www.f1lasvegasgp.com/ticket-offering/track-views/",
+            "sourceLabel": "Official Las Vegas Grand Prix website (promoter)"
+          }
+        },
+        "heineken-silver-main-grandstand-east-harmon-zone-start-finish-pits-turn-1": {
+          "officialName": "Heineken Silver Main Grandstand",
+          "location": {
+            "value": "East Harmon Zone, start/finish",
+            "sourceUrl": "https://www.f1lasvegasgp.com/ticket-offering/music/",
+            "sourceLabel": "Official Las Vegas Grand Prix website (promoter)"
+          }
+        },
+        "turn-3-grandstand-east-harmon-zone-turns-3-4-koval-straight": {
+          "officialName": "Turn 3 Grandstand",
+          "location": {
+            "value": "Koval Zone by Heineken: Turns 3 and 4",
+            "sourceUrl": "https://www.f1lasvegasgp.com/ticket-offering/track-views/",
+            "sourceLabel": "Official Las Vegas Grand Prix website (promoter)"
+          }
+        },
+        "heineken-grandstands-koval-zone-turn-4-exit": {
+          "officialName": "Heineken Grandstands",
+          "location": {
+            "value": "Koval Zone by Heineken, Turn 4",
+            "sourceUrl": "https://www.f1lasvegasgp.com/ticket-offering/best-value/",
+            "sourceLabel": "Official Las Vegas Grand Prix website (promoter)"
+          },
+          "price": {
+            "amount": 99,
+            "currency": "USD",
+            "ticket": "Single day",
+            "year": 2026,
+            "from": true,
+            "sourceUrl": "https://www.f1lasvegasgp.com/es/tickets/grandstands/heineken-grandstands/",
+            "sourceLabel": "Official Las Vegas Grand Prix website (Spanish page)",
+            "editionNote": "2026 price; 2027 not on sale"
+          }
+        },
+        "west-harmon-grandstand-west-harmon-zone-turns-14-17-area-harmon-straight": {
+          "officialName": "Lewis Hamilton Grandstand (The Performance Zone by WHOOP)",
+          "location": {
+            "value": "The Performance Zone by WHOOP, Turn 17",
+            "sourceUrl": "https://www.f1lasvegasgp.com/ticket-offering/best-value/",
+            "sourceLabel": "Official Las Vegas Grand Prix website (promoter)"
+          }
+        }
+      }
+    },
+    "marina-bay-street-circuit": {
+      "seatingMap": {
+        "label": "Official circuit park map (PDF)",
+        "url": "https://storage.singaporegp.sg/web/2026/circuit-park-map/circuit-park-map.pdf"
+      },
+      "seller": {
+        "name": "Singapore GP tickets (AXS)",
+        "url": "https://www.singaporegp.sg/en/tickets"
+      },
+      "stands": {
+        "turn-2-grandstand-zone-1-all-zone": {
+          "officialName": "Turn 2 Grandstand",
+          "location": {
+            "value": "Overlooks Turns 1 to 3 and the pit lane exit (elevated); access to Zones 1-4",
+            "sourceUrl": "https://www.singaporegp.sg/en/tickets",
+            "sourceLabel": "Official Singapore GP ticket page (2027 Tickets)"
+          },
+          "price": {
+            "amount": 1798,
+            "currency": "SGD",
+            "ticket": "3-day",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.singaporegp.sg/en/tickets",
+            "sourceLabel": "Official Singapore GP ticket page (2027 Tickets)"
+          }
+        },
+        "pit-grandstand-zone-1-all-zone": {
+          "officialName": "Pit Grandstand",
+          "location": {
+            "value": "Pit Straight, with direct views into the F1 garages and the starting grid; access to Zones 1-4",
+            "sourceUrl": "https://www.singaporegp.sg/en/tickets",
+            "sourceLabel": "Official Singapore GP ticket page (2027 Tickets)"
+          },
+          "price": {
+            "amount": 1888,
+            "currency": "SGD",
+            "ticket": "3-day, adult",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://www.singaporegp.sg/en/tickets",
+            "sourceLabel": "Official Singapore GP ticket page (2027 Tickets)"
+          }
+        },
+        "turn-1-grandstand-zone-1-all-zone": {
+          "officialName": "Turn 1 Grandstand",
+          "location": {
+            "value": "End of the Pit Straight at Turn 1, the first braking zone; access to Zones 1-4",
+            "sourceUrl": "https://www.singaporegp.sg/en/tickets",
+            "sourceLabel": "Official Singapore GP ticket page (2027 Tickets)"
+          },
+          "price": {
+            "amount": 1798,
+            "currency": "SGD",
+            "ticket": "3-day",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.singaporegp.sg/en/tickets",
+            "sourceLabel": "Official Singapore GP ticket page (2027 Tickets)"
+          }
+        },
+        "marina-bay-grandstand-zone-1-all-zone": {
+          "officialName": "Marina Bay Grandstand",
+          "location": {
+            "value": "Final sector: last two corners before the Pit Straight, with Marina Bay and the Singapore Flyer behind; access to Zones 1-4",
+            "sourceUrl": "https://www.singaporegp.sg/en/tickets",
+            "sourceLabel": "Official Singapore GP ticket page (2027 Tickets)"
+          },
+          "price": {
+            "amount": 1798,
+            "currency": "SGD",
+            "ticket": "3-day",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.singaporegp.sg/en/tickets",
+            "sourceLabel": "Official Singapore GP ticket page (2027 Tickets)"
+          }
+        },
+        "republic-grandstand-mixed-zone-all-zone-access": {
+          "officialName": "Republic Grandstand",
+          "location": {
+            "value": "Drivers' right at Turn 5, near Promenade MRT and Gate 2; access to Zones 1-4",
+            "sourceUrl": "https://www.singaporegp.sg/en/tickets",
+            "sourceLabel": "Official Singapore GP ticket page (2027 Tickets)"
+          },
+          "price": {
+            "amount": 1038,
+            "currency": "SGD",
+            "ticket": "3-day",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.singaporegp.sg/en/tickets",
+            "sourceLabel": "Official Singapore GP ticket page (2027 Tickets)"
+          }
+        },
+        "super-pit-grandstand-zone-1-all-zone": {
+          "officialName": "Super Pit Grandstand",
+          "location": {
+            "value": "Upper rows of the Pit Grandstand, directly opposite the team garages; access to Zones 1-4",
+            "sourceUrl": "https://www.singaporegp.sg/en/tickets",
+            "sourceLabel": "Official Singapore GP ticket page (2027 Tickets)"
+          },
+          "price": {
+            "amount": 2608,
+            "currency": "SGD",
+            "ticket": "3-day, with gift pack",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.singaporegp.sg/en/tickets",
+            "sourceLabel": "Official Singapore GP ticket page (2027 Tickets)"
+          }
+        },
+        "padang-a-padang-b-grandstands-zone-4": {
+          "officialName": "Padang Grandstand",
+          "location": {
+            "value": "Driver's left, views of the run towards Turn 10; Zone 4 access only",
+            "sourceUrl": "https://www.singaporegp.sg/en/tickets",
+            "sourceLabel": "Official Singapore GP ticket page (2027 Tickets)"
+          },
+          "price": {
+            "amount": 768,
+            "currency": "SGD",
+            "ticket": "3-day",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.singaporegp.sg/en/tickets",
+            "sourceLabel": "Official Singapore GP ticket page (2027 Tickets)"
+          }
+        }
+      }
+    },
+    "miami-international-autodrome": {
+      "seatingMap": {
+        "label": "Official campus map",
+        "url": "https://f1miamigp.com/tickets"
+      },
+      "seller": {
+        "name": "Miami Grand Prix tickets",
+        "url": "https://f1miamigp.com/tickets/grandstands"
+      },
+      "stands": {
+        "turn-1-north-grandstand": {
+          "officialName": "Turn 1 North Grandstand (Presented by Cadillac)",
+          "location": {
+            "value": "North Campus; views of Turns 1, 2, 3 and the start/finish straightaway",
+            "sourceUrl": "https://f1miamigp.com/tickets/grandstand/turn-1",
+            "sourceLabel": "Official Miami GP grandstand page"
+          },
+          "price": {
+            "amount": 110,
+            "currency": "USD",
+            "ticket": "Friday single day",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://f1miamigp.com/tickets/grandstand/turn-1",
+            "sourceLabel": "Official Miami GP grandstand page"
+          }
+        },
+        "south-beach-grandstand": {
+          "officialName": "Verizon South Beach Grandstand",
+          "location": {
+            "value": "The Beach; views of Turns 11 and 12 (Turn 11 braking zone)",
+            "sourceUrl": "https://f1miamigp.com/tickets/grandstand/beach/",
+            "sourceLabel": "Official Miami GP grandstand page"
+          },
+          "price": {
+            "amount": 75,
+            "currency": "USD",
+            "ticket": "Friday single day",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://f1miamigp.com/tickets/grandstand/beach/",
+            "sourceLabel": "Official Miami GP grandstand page"
+          }
+        },
+        "turn-18-grandstand": {
+          "officialName": "Turn 18 Grandstand",
+          "location": {
+            "value": "West Campus; views of Turns 17, 18, 19 and the second-fastest F1 straightaway",
+            "sourceUrl": "https://f1miamigp.com/tickets/grandstand/turn-18/",
+            "sourceLabel": "Official Miami GP grandstand page"
+          },
+          "price": {
+            "amount": 100,
+            "currency": "USD",
+            "ticket": "Friday single day",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://f1miamigp.com/tickets/grandstand/turn-18/",
+            "sourceLabel": "Official Miami GP grandstand page"
+          }
+        },
+        "north-beach-grandstand": {
+          "officialName": "North Beach Grandstand",
+          "location": {
+            "value": "The Beach; views across Turns 11-13 (Turns 11, 12 listed)",
+            "sourceUrl": "https://f1miamigp.com/tickets/grandstand/beach/",
+            "sourceLabel": "Official Miami GP grandstand page"
+          },
+          "price": {
+            "amount": 75,
+            "currency": "USD",
+            "ticket": "Friday single day",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://f1miamigp.com/tickets/grandstand/beach/",
+            "sourceLabel": "Official Miami GP grandstand page"
+          }
+        },
+        "start-finish-main-grandstand": {
+          "officialName": "Start/Finish Grandstand (Presented by Gainbridge)",
+          "location": {
+            "value": "North Campus, across the start/finish line; pit lane, starting grid and start/finish straightaway",
+            "sourceUrl": "https://f1miamigp.com/tickets/grandstand/start-finish/",
+            "sourceLabel": "Official Miami GP grandstand page"
+          },
+          "price": {
+            "amount": 125,
+            "currency": "USD",
+            "ticket": "Friday single day",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://f1miamigp.com/tickets/grandstand/start-finish/",
+            "sourceLabel": "Official Miami GP grandstand page"
+          }
+        },
+        "marina-grandstands-north-centre-south": {
+          "officialName": "Marina Grandstands (Presented by MSC Cruises)",
+          "location": {
+            "value": "The Marina; views of Turns 6, 7, 8, close to Race Street",
+            "sourceUrl": "https://f1miamigp.com/tickets/grandstand/marina/",
+            "sourceLabel": "Official Miami GP grandstand page"
+          },
+          "price": {
+            "amount": 80,
+            "currency": "USD",
+            "ticket": "Friday single day",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://f1miamigp.com/tickets/grandstand/marina/",
+            "sourceLabel": "Official Miami GP grandstand page"
+          }
+        },
+        "family-grandstand": {}
+      }
+    },
+    "red-bull-ring": {
+      "seatingMap": null,
+      "seller": {
+        "name": "Red Bull Ring ticket shop",
+        "url": "https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html"
+      },
+      "stands": {
+        "red-bull-grandstand-sectors-a-b": {
+          "officialName": "Red Bull A / Red Bull B",
+          "location": {
+            "value": "Red Bull grandstand sectors A and B, closest to the Turn 1 exit with a wide view of the opening sector",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/austria/general-admission-f1-red-bull-ring",
+            "sourceLabel": "Official F1 ticket store (Austrian GP 2027)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html",
+            "sourceLabel": "Official Red Bull Ring ticket shop (Austrian GP 2027)"
+          },
+          "price": {
+            "amount": 520,
+            "currency": "EUR",
+            "ticket": "Sunday",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html",
+            "sourceLabel": "Official Red Bull Ring ticket shop (Austrian GP 2027)"
+          }
+        },
+        "t3-grandstand": {
+          "officialName": "T3",
+          "location": {
+            "value": "Head-on to Turn 3 (Interwetten Turn), with a panoramic view over the top of the circuit",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/austria/general-admission-f1-red-bull-ring",
+            "sourceLabel": "Official F1 ticket store (Austrian GP 2027)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html",
+            "sourceLabel": "Official Red Bull Ring ticket shop (Austrian GP 2027)"
+          },
+          "price": {
+            "amount": 520,
+            "currency": "EUR",
+            "ticket": "Sunday",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html",
+            "sourceLabel": "Official Red Bull Ring ticket shop (Austrian GP 2027)"
+          }
+        },
+        "steiermark-grandstand-a-k-a-sud-west": {
+          "officialName": "Steiermark",
+          "location": {
+            "value": "On the outside of Turn 1 (Niki Lauda Turn), sight line to the pit lane exit and main straight",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/austria/general-admission-f1-red-bull-ring",
+            "sourceLabel": "Official F1 ticket store (Austrian GP 2027)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html",
+            "sourceLabel": "Official Red Bull Ring ticket shop (Austrian GP 2027)"
+          },
+          "price": {
+            "amount": 730,
+            "currency": "EUR",
+            "ticket": "Weekend",
+            "year": 2027,
+            "from": false,
+            "sourceUrl": "https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html",
+            "sourceLabel": "Official Red Bull Ring ticket shop (Austrian GP 2027)"
+          }
+        },
+        "general-admission-green-sector-turns-3-4-hillside": {
+          "officialName": "General Admission",
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html",
+            "sourceLabel": "Official Red Bull Ring ticket shop (Austrian GP 2027)"
+          },
+          "price": {
+            "amount": 155,
+            "currency": "EUR",
+            "ticket": "Sunday",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html",
+            "sourceLabel": "Official Red Bull Ring ticket shop (Austrian GP 2027)"
+          }
+        },
+        "start-ziel-grandstand-start-finish-main": {
+          "officialName": "Start-Ziel",
+          "location": {
+            "value": "Main Start-Ziel grandstand opposite the pit boxes on the start-finish straight",
+            "sourceUrl": "https://ticketing.formula1.com/tickets/en/austria/general-admission-f1-red-bull-ring",
+            "sourceLabel": "Official F1 ticket store (Austrian GP 2027)"
+          },
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html",
+            "sourceLabel": "Official Red Bull Ring ticket shop (Austrian GP 2027)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html",
+            "sourceLabel": "Official Red Bull Ring ticket shop (Austrian GP 2027)"
+          },
+          "price": {
+            "amount": 520,
+            "currency": "EUR",
+            "ticket": "Sunday",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html",
+            "sourceLabel": "Official Red Bull Ring ticket shop (Austrian GP 2027)"
+          }
+        },
+        "north-nord-grandstand": {},
+        "schonberg-grandstand": {}
+      }
+    },
+    "shanghai-international-circuit": {
+      "seatingMap": null,
+      "seller": {
+        "name": "Official F1 ticket store",
+        "url": "https://ticketing.formula1.com/china/"
+      },
+      "stands": {
+        "grandstand-a-upper-gold-main-straight-start-finish-pits-podium": {
+          "officialName": "A High (A上), part of Grandstand A",
+          "location": {
+            "value": "Grandstand A: on the Main Straight, views of the grid, finish line and into the pit lane",
+            "sourceUrl": "https://f1experiences.com/2027-chinese-grand-prix/hero",
+            "sourceLabel": "Official F1 Experiences (2027 Chinese Grand Prix package page)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://f1experiences.com/2027-chinese-grand-prix/hero",
+            "sourceLabel": "Official F1 Experiences (2027 Chinese Grand Prix package page)"
+          }
+        },
+        "grandstand-a-platinum-main-straight-covered-lounge-seating": {
+          "officialName": "A Platinum (A铂金), part of Grandstand A",
+          "location": {
+            "value": "Grandstand A: on the Main Straight, views of the grid, finish line and into the pit lane",
+            "sourceUrl": "https://f1experiences.com/2027-chinese-grand-prix/hero",
+            "sourceLabel": "Official F1 Experiences (2027 Chinese Grand Prix package page)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://f1experiences.com/2027-chinese-grand-prix/hero",
+            "sourceLabel": "Official F1 Experiences (2027 Chinese Grand Prix package page)"
+          }
+        },
+        "grandstand-b-end-of-main-straight-into-turns-1-3": {
+          "officialName": "Grandstand B",
+          "location": {
+            "value": "Grandstand B: at the end of the Main Straight, view of the grid, finish line and the first corner",
+            "sourceUrl": "https://f1experiences.com/2027-chinese-grand-prix/hero",
+            "sourceLabel": "Official F1 Experiences (2027 Chinese Grand Prix package page)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://ticketing.formula1.com/china/",
+            "sourceLabel": "Official F1 Ticket Store, Chinese GP 2027"
+          }
+        },
+        "grandstand-h-end-of-the-back-straight-turn-14-hairpin": {
+          "officialName": "Grandstand H (sold as a combined H/K ticket)",
+          "location": {
+            "value": "Grandstand H: on the approach to the Turn 14 hairpin, along the longest straight",
+            "sourceUrl": "https://f1experiences.com/2027-chinese-grand-prix/starter",
+            "sourceLabel": "Official F1 Experiences (2027 Chinese Grand Prix package page)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://f1experiences.com/2027-chinese-grand-prix/starter",
+            "sourceLabel": "Official F1 Experiences (2027 Chinese Grand Prix package page)"
+          }
+        },
+        "grandstand-k-turn-14-hairpin-exit-opposite-h": {
+          "officialName": "Grandstand K (sold as a combined H/K ticket)",
+          "location": {
+            "value": "Grandstand K: directly after the Turn 14 hairpin, between Turns 15 and 16",
+            "sourceUrl": "https://f1experiences.com/2027-chinese-grand-prix/starter",
+            "sourceLabel": "Official F1 Experiences (2027 Chinese Grand Prix package page)"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://f1experiences.com/2027-chinese-grand-prix/starter",
+            "sourceLabel": "Official F1 Experiences (2027 Chinese Grand Prix package page)"
+          }
+        },
+        "grass-zone-l-general-admission-main-straight-beside-grandstand-a": {}
+      }
+    },
+    "silverstone-circuit": {
+      "seatingMap": null,
+      "seller": {
+        "name": "Silverstone tickets",
+        "url": "https://www.silverstone.co.uk/events/formula-1-british-grand-prix/tickets"
+      },
+      "stands": {
+        "club-corner-b-c": {
+          "officialName": "Club Corner",
+          "location": {
+            "value": "Views of the final corner (Club) and across to the podium",
+            "sourceUrl": "https://www.silverstone.co.uk/info-drawer/3219",
+            "sourceLabel": "Official Silverstone British GP page"
+          },
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://www.silverstone.co.uk/events/formula-1-british-grand-prix/tickets/grandstands",
+            "sourceLabel": "Official Silverstone British GP page"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.silverstone.co.uk/events/formula-1-british-grand-prix/tickets/grandstands",
+            "sourceLabel": "Official Silverstone British GP page"
+          },
+          "price": {
+            "amount": 209,
+            "currency": "GBP",
+            "ticket": "Friday",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.silverstone.co.uk/events/5132/event-data.json",
+            "sourceLabel": "Official Silverstone ticket data feed used by the grandstands page"
+          }
+        },
+        "landostand-stowe": {
+          "officialName": "Landostand",
+          "location": {
+            "value": "Purpose-built wraparound grandstand at Stowe corner, views of Hangar Straight",
+            "sourceUrl": "https://www.silverstone.co.uk/events/formula-1-british-grand-prix/tickets/landostand",
+            "sourceLabel": "Official Silverstone British GP page"
+          },
+          "price": {
+            "amount": 449,
+            "currency": "GBP",
+            "ticket": "3-day",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.silverstone.co.uk/events/5132/event-data.json",
+            "sourceLabel": "Official Silverstone ticket data feed used by the grandstands page"
+          }
+        },
+        "becketts": {
+          "officialName": "Becketts",
+          "location": {
+            "value": "Views of the Maggotts, Becketts and Chapel corner sequence leading onto the Hangar Straight",
+            "sourceUrl": "https://www.silverstone.co.uk/info-drawer/3223",
+            "sourceLabel": "Official Silverstone British GP page"
+          },
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://www.silverstone.co.uk/events/formula-1-british-grand-prix/tickets/grandstands",
+            "sourceLabel": "Official Silverstone British GP page"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.silverstone.co.uk/events/formula-1-british-grand-prix/tickets/grandstands",
+            "sourceLabel": "Official Silverstone British GP page"
+          },
+          "price": {
+            "amount": 199,
+            "currency": "GBP",
+            "ticket": "Friday",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.silverstone.co.uk/events/5132/event-data.json",
+            "sourceLabel": "Official Silverstone ticket data feed used by the grandstands page"
+          }
+        },
+        "abbey-a-b": {
+          "officialName": "Abbey A and Abbey B (two stands, plus Prime View variants)",
+          "location": {
+            "value": "Abbey corner, one of the fastest corners; views of the start and finish of each race",
+            "sourceUrl": "https://www.silverstone.co.uk/info-drawer/3222",
+            "sourceLabel": "Official Silverstone British GP page"
+          },
+          "cover": {
+            "value": "partly",
+            "sourceUrl": "https://www.silverstone.co.uk/events/formula-1-british-grand-prix/tickets/grandstands",
+            "sourceLabel": "Official Silverstone British GP page"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.silverstone.co.uk/events/formula-1-british-grand-prix/tickets/grandstands",
+            "sourceLabel": "Official Silverstone British GP page"
+          },
+          "price": {
+            "amount": 209,
+            "currency": "GBP",
+            "ticket": "Friday, Abbey A",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.silverstone.co.uk/events/5132/event-data.json",
+            "sourceLabel": "Official Silverstone ticket data feed used by the grandstands page"
+          }
+        },
+        "copse-a-b-c": {
+          "officialName": "Copse A, Copse B, Copse C (also Copse D)",
+          "location": {
+            "value": "Copse corner; views of the National Straight, Copse and the entrance to Maggotts and Becketts",
+            "sourceUrl": "https://www.silverstone.co.uk/info-drawer/3227",
+            "sourceLabel": "Official Silverstone British GP page"
+          },
+          "cover": {
+            "value": "covered",
+            "sourceUrl": "https://www.silverstone.co.uk/events/formula-1-british-grand-prix/tickets/grandstands",
+            "sourceLabel": "Official Silverstone British GP page"
+          },
+          "screen": {
+            "value": "yes",
+            "sourceUrl": "https://www.silverstone.co.uk/events/formula-1-british-grand-prix/tickets/grandstands",
+            "sourceLabel": "Official Silverstone British GP page"
+          },
+          "price": {
+            "amount": 149,
+            "currency": "GBP",
+            "ticket": "Friday, Copse B",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.silverstone.co.uk/events/5132/event-data.json",
+            "sourceLabel": "Official Silverstone ticket data feed used by the grandstands page"
+          }
+        }
+      }
+    },
+    "suzuka-international-racing-course": {
+      "seatingMap": {
+        "label": "Official grandstand map (PDF)",
+        "url": "https://www.suzukacircuit.jp/eng/f1/ticket/pdf/grandstand_f1.pdf"
+      },
+      "seller": {
+        "name": "Suzuka Circuit tickets (MobilityStation)",
+        "url": "https://ticket.mobilitystation.jp/"
+      },
+      "stands": {
+        "grandstand-q2-casio-triangle": {
+          "officialName": "Q2 Seat",
+          "location": {
+            "value": "Astemo Chicane (T16); about 10-15 minutes from GP Square, stand is high up",
+            "sourceUrl": "https://www.suzukacircuit.jp/eng/f1/ticket/seat_q2.html",
+            "sourceLabel": "Official Suzuka Circuit F1 ticket page (2027)"
+          },
+          "price": {
+            "amount": 105600,
+            "currency": "JPY",
+            "ticket": "Friday-Sunday, adult",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.suzukacircuit.jp/eng/f1/ticket/",
+            "sourceLabel": "Official Suzuka Circuit F1 ticket page (2027)"
+          }
+        },
+        "grandstand-d-the-esses": {
+          "officialName": "D Seat",
+          "location": {
+            "value": "S Curve (T5) to Reverse Bank (T6); Spoon Curve side for D-1/D-2/D-6; access via Reverse Bank tunnel, 10-15 minutes from GP Square",
+            "sourceUrl": "https://www.suzukacircuit.jp/eng/f1/ticket/",
+            "sourceLabel": "Official Suzuka Circuit F1 ticket page (2027)"
+          },
+          "price": {
+            "amount": 36400,
+            "currency": "JPY",
+            "ticket": "Friday-Sunday, adult",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.suzukacircuit.jp/eng/f1/ticket/",
+            "sourceLabel": "Official Suzuka Circuit F1 ticket page (2027)"
+          }
+        },
+        "grandstand-b-first-curve": {
+          "officialName": "B1 Seat / B2 Seat",
+          "location": {
+            "value": "2nd Corner (T2) (B2 page: Turn 2 side, Center, Turn 1 side); 10-15 minute walk from GP Square, Turn 1 Gate nearby",
+            "sourceUrl": "https://www.suzukacircuit.jp/eng/f1/ticket/",
+            "sourceLabel": "Official Suzuka Circuit F1 ticket page (2027)"
+          },
+          "price": {
+            "amount": 75400,
+            "currency": "JPY",
+            "ticket": "Friday-Sunday, adult",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.suzukacircuit.jp/eng/f1/ticket/",
+            "sourceLabel": "Official Suzuka Circuit F1 ticket page (2027)"
+          }
+        },
+        "grandstand-v2-main-straight": {
+          "officialName": "V2 Seat",
+          "location": {
+            "value": "Grandstand Upper Tier (T0), home straight; separate entrance at the back of the Grandstand",
+            "sourceUrl": "https://www.suzukacircuit.jp/eng/f1/ticket/seat_v2.html",
+            "sourceLabel": "Official Suzuka Circuit F1 ticket page (2027)"
+          },
+          "price": {
+            "amount": 120000,
+            "currency": "JPY",
+            "ticket": "Friday-Sunday",
+            "year": 2027,
+            "from": true,
+            "sourceUrl": "https://www.suzukacircuit.jp/eng/f1/ticket/",
+            "sourceLabel": "Official Suzuka Circuit F1 ticket page (2027)"
+          }
+        }
+      }
+    },
+    "yas-marina-circuit": {
+      "seatingMap": null,
+      "seller": {
+        "name": "Abu Dhabi Grand Prix",
+        "url": "https://www.abudhabigp.com/en"
+      },
+      "stands": {
+        "west-grandstand-turn-6": {},
+        "north-grandstand-turn-5-hairpin": {},
+        "south-grandstand-turn-9": {},
+        "marina-grandstand-turns-8-9-marina-section": {},
+        "main-grandstand-start-finish-pits-podium": {},
+        "abu-dhabi-hill-general-admission": {}
+      }
+    }
+  }
+}

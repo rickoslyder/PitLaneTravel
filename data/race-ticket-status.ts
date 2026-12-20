@@ -1265,7 +1265,7 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   "grand-prix-at-road-america-2027-indycar-2027": {
     status: "on_sale",
     checkedOn: CHECKED_ON_INDY_2027,
-    sellerUrl: "https://www.roadamerica.com/xpel-grand-prix-indycar-weekend",
+    sellerUrl: "https://roadamerica.tixonlinenow.com/indycar/",
     sellerName: "Road America"
   },
   "indy-at-world-wide-technology-raceway-2027-indycar-2027": {
@@ -1322,5 +1322,14 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
     label: "Not on sale yet (the organiser plans spring 2027)",
     sellerUrl: "https://wistatefair.com/wsfp/event/indycar-weekend",
     sellerName: "Wisconsin State Fair Park"
+  },
+  // Read on the seller's own ticket page, which lists the Friday, Saturday and
+  // Sunday ticket days and the Premium Plus packages.
+  "cracker-barrel-400-nascar-2027": {
+    status: "on_sale",
+    checkedOn: "2026-12-15",
+    sellerUrl:
+      "https://www.nashvillesuperspeedway.com/events/cracker-barrel-400/tickets/",
+    sellerName: "Nashville Superspeedway"
   }
 }

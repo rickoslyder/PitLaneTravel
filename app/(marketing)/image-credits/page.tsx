@@ -19,12 +19,15 @@ import {
   PhotographCreditUses
 } from "@/components/image-credits/photograph-credits"
 import { creditNotesCrop, raceCardPhotoCredit } from "@/lib/race-series-image"
+import { staticPageMetadata } from "@/lib/static-page-metadata"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
 
-export const metadata: Metadata = {
-  title: "Photograph credits",
-  description: "Photographers and licences for the photographs on this site."
-}
+export const metadata: Metadata = staticPageMetadata({
+  path: "/image-credits",
+  heading: "Photograph credits",
+  description:
+    "Photographers, map attributions and licences for the photographs, track outlines and diagrams on PitLane Travel."
+})
 
 const SEAT_VIEW_CREDITS = [
   {

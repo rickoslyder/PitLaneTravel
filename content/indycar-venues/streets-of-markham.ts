@@ -28,6 +28,10 @@ const GO_TRANSIT =
 const CITY_EVENT =
   "https://www.markham.ca/about-the-city-of-markham/events/ontario-honda-dealers-indy-markham"
 const INDYCAR_EVENT_2027 = "https://www.indycar.com/Schedule/2027/Markham"
+const INDYCAR_MARKHAM_2026_NEWS =
+  "https://www.indycar.com/News/2025/09/09-03-Markham-2026"
+const CBC_FRIDAY_CANCELLED_2026 =
+  "https://www.cbc.ca/news/canada/toronto/markham-indy-race-president-apologizes-after-botched-opening-day-9.7312896"
 
 const source = (text: string, url: string): IndyCarSourceLink => ({
   text,
@@ -457,7 +461,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         wide: true
       },
       { label: "Address", text: "16 Main Street, Unionville, ON L3R 0W7" },
-      { label: "Length", text: "3.52 km (2.2 miles), 12 turns" },
+      { label: "Length", text: "2.2 miles (3.52 km), 12 turns" },
       {
         label: "Pit lane",
         text: "Double-sided, in the Unionville GO car park"
@@ -471,7 +475,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest big airports",
-        text: "Toronto Pearson (YYZ), about 45.8 km (28 miles) and Billy Bishop Toronto City (YTZ), about 34.6 km (21 miles)",
+        text: "Toronto Pearson (YYZ), about 28 miles (45.8 km) and Billy Bishop Toronto City (YTZ), about 21 miles (34.6 km)",
         wide: true
       },
       { label: "Nearest station", text: "Unionville GO" }
@@ -484,7 +488,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       {
         list: {
           items: [
-            { lead: "Length:", text: "3.52 km (2.2 miles)." },
+            { lead: "Length:", text: "2.2 miles (3.52 km)." },
             { lead: "Turns:", text: "12." },
             {
               lead: "Type:",
@@ -530,11 +534,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             { lead: "Address:", text: "16 Main Street, Unionville, ON L3R 0W7." },
             {
               lead: "GO Transit:",
-              text: "take the Stouffville Line to Unionville GO, steps from the circuit. In 2026, parking and pick-up and drop-off at Unionville GO were closed from the Wednesday before the race. 2027: Not listed yet."
+              text: "take the Stouffville Line to Unionville GO, steps from the circuit. In 2026, special services ran on the Lakeshore West and Stouffville lines, and GO combo tickets that included general admission and a return trip cost C$55 for Saturday, C$80 for Sunday and C$95 for both days. Children 12 and under rode free. In 2026, parking and pick-up and drop-off at Unionville GO were closed from the Wednesday before the race, and the organiser pointed fans to Milliken GO or Centennial GO instead, each about 10 minutes away by car. 2027: Not listed yet."
             },
             {
               lead: "Local buses:",
-              text: "YRT routes 1 and 8, and Viva Purple, run to Main Street Unionville."
+              text: "YRT routes 1 and 8, and Viva Purple, run to Main Street Unionville. From there, walk south on Main Street Unionville to the Enterprise Boulevard / Unionville Gate entrance."
             },
             {
               lead: "Rideshare:",
@@ -543,6 +547,22 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             {
               lead: "Event parking:",
               text: "in 2026 the City ran shuttle lots at 8200 Warden Avenue and 101 Town Centre Boulevard, and parking cost C$35 to C$150. 2027: Not listed yet."
+            },
+            {
+              lead: "How 2026 event parking was sold:",
+              text: "online until it sold out, and it cost more on site. Prices are in Canadian dollars."
+            },
+            {
+              lead: "Green Remington South lot (2026):",
+              text: "beside the West Gate and the Turn 5 Remington Grandstand. A 3-day pass cost C$150, sold online only until July 27, 2026."
+            },
+            {
+              lead: "Red Enterprise lot (2026):",
+              text: "from C$35 a day or C$120 for 3 days, a 5 to 10 minute walk to the West Gate."
+            },
+            {
+              lead: "Blue Remington/Aviva lot (2026):",
+              text: "from C$35 a day or C$70 for 2 days, a 10 to 15 minute walk, around the Aviva Canada office in Downtown Markham. Enter from Birchmount Road and park near the Aviva building. An accessible shuttle ran from here to Gate 2."
             }
           ]
         }
@@ -557,12 +577,27 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
         table: {
           columns: ["Airport", "Distance", "Drive time"],
           rows: [
-            ["Toronto Pearson (YYZ)", "45.8 km (28 miles)", "About 44 minutes"],
+            ["Toronto Pearson (YYZ)", "28 miles (45.8 km)", "About 44 minutes"],
             [
               "Billy Bishop Toronto City (YTZ)",
-              "34.6 km (21 miles)",
+              "21 miles (34.6 km)",
               "About 33 minutes"
             ]
+          ]
+        }
+      },
+      {
+        list: {
+          title: "Airports by rail",
+          items: [
+            {
+              lead: "Toronto Pearson (YYZ):",
+              text: "hire a car or take a taxi, or take the UP Express or GO to Union Station, then the Stouffville line to Unionville GO."
+            },
+            {
+              lead: "Billy Bishop Toronto City (YTZ):",
+              text: "take a taxi to Union Station, then the GO Stouffville line."
+            }
           ]
         }
       }
@@ -579,7 +614,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             { lead: "Road closures for 2027:", text: "Not listed yet." },
             {
               lead: "City shuttle:",
-              text: "ran from two lots in 2026. 2027: Not listed yet."
+              text: "ran from two lots in 2026, about every 15 minutes. In 2026 they ran from 8:00 AM until about 9:30 PM to 10:00 PM on Friday and Saturday, and until about 4:40 PM on Sunday. 2027: Not listed yet."
             }
           ]
         }
@@ -627,7 +662,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How long is the track?",
-      answer: "3.52 km (2.2 miles), with 12 turns."
+      answer: "2.2 miles (3.52 km), with 12 turns."
     },
     {
       question: "How do I get there from Toronto?",
@@ -639,7 +674,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     },
     {
       question: "How far is Toronto Pearson?",
-      answer: "About 45.8 km (28 miles), about 44 minutes by road."
+      answer: "About 28 miles (45.8 km), about 44 minutes by road."
     }
   ],
   sources: {
@@ -656,7 +691,20 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         publisher: "IndyCar",
-        text: [source("2027 Markham event page", INDYCAR_EVENT_2027)]
+        text: [
+          source("2027 Markham event page", INDYCAR_EVENT_2027),
+          " and ",
+          source("Markham 2026 news", INDYCAR_MARKHAM_2026_NEWS)
+        ]
+      },
+      {
+        publisher: "CBC News",
+        text: [
+          source(
+            "report on the cancelled Friday sessions in 2026",
+            CBC_FRIDAY_CANCELLED_2026
+          )
+        ]
       }
     ],
     notes: ["Distances by road are map figures, not official figures."]
@@ -763,13 +811,19 @@ const TEMPLATE: IndyCarTemplate = {
       code: "YYZ",
       name: "Toronto Pearson",
       distanceKm: 45.8,
-      notes: ["About 44 minutes by road."]
+      notes: [
+        "About 44 minutes by road.",
+        "Hire a car or take a taxi, or take the UP Express or GO to Union Station, then the Stouffville line to Unionville GO."
+      ]
     },
     {
       code: "YTZ",
       name: "Billy Bishop Toronto City",
       distanceKm: 34.6,
-      notes: ["About 33 minutes by road."]
+      notes: [
+        "About 33 minutes by road.",
+        "Take a taxi to Union Station, then the GO Stouffville line."
+      ]
     }
   ],
   stayAreas: [
@@ -792,14 +846,23 @@ const TEMPLATE: IndyCarTemplate = {
       items: ledItems(CIRCUIT_GUIDE.gettingThere, [
         "Address:",
         "GO Transit:",
-        "Local buses:"
+        "Local buses:",
+        "Toronto Pearson (YYZ):",
+        "Billy Bishop Toronto City (YTZ):"
       ])
     },
     {
       id: "rideshare-and-parking",
       icon: "parking",
       title: "Rideshare and parking",
-      items: ledItems(CIRCUIT_GUIDE.gettingThere, ["Rideshare:", "Event parking:"])
+      items: ledItems(CIRCUIT_GUIDE.gettingThere, [
+        "Rideshare:",
+        "Event parking:",
+        "How 2026 event parking was sold:",
+        "Green Remington South lot (2026):",
+        "Red Enterprise lot (2026):",
+        "Blue Remington/Aviva lot (2026):"
+      ])
     },
     {
       id: "closures-and-shuttle",

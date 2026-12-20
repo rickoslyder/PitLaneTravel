@@ -76,6 +76,15 @@ describe("newsletter leak scan", () => {
     expect(findings).toEqual([])
   })
 
+  it("does not flag random newsletter tokens as fact-check ids", () => {
+    const token = "a".repeat(39) + "SL44"
+    const findings = scanNewsletter({
+      html: `<a href="https://www.pitlanetravel.com/n/unsubscribe/${token}">Unsubscribe</a>`,
+      text: `Unsubscribe: https://www.pitlanetravel.com/n/u/${token}`
+    })
+    expect(findings).toEqual([])
+  })
+
   it("does not flag normal race, circuit and date labels", () => {
     const labels = [
       "Circuit de Spa-Francorchamps",

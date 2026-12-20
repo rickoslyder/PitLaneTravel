@@ -32,5 +32,11 @@ export function TicketStatusIcon({
   status?: TicketChipStatus | null
 }) {
   const Icon = status ? TICKET_STATUS_STYLE[status].icon : Ticket
-  return <Icon aria-hidden="true" className="size-3.5 shrink-0" />
+  return (
+    <Icon
+      aria-hidden="true"
+      className="size-3.5 shrink-0"
+      style={{ width: 14, height: 14, flexShrink: 0 }}
+    />
+  )
 }

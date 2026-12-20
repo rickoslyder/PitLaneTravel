@@ -604,7 +604,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Layout",
-        text: "1.63 km (1 mile) oval, officially 1.015 miles, about 9 degrees of banking",
+        text: "1 mile (1.63 km) oval, officially 1.015 miles, about 9 degrees of banking",
         wide: true,
         sourceUrl: INDYCAR_EVENT_2027
       },
@@ -617,7 +617,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       },
       {
         label: "Nearest airport",
-        text: "Milwaukee Mitchell International (MKE), about 18 km (11 miles)",
+        text: "Milwaukee Mitchell International (MKE), about 11 miles (18 km)",
         wide: true
       },
       {
@@ -638,7 +638,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Layout:",
-              text: "a 1.63 km (1 mile) oval, officially 1.015 miles, with about 9 degrees of banking."
+              text: "a 1 mile (1.63 km) oval, officially 1.015 miles, with about 9 degrees of banking."
             },
             {
               lead: "History:",
@@ -686,7 +686,22 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: ["Drop-off is west of the Main Entrance."]
         }
       },
-      { list: { title: "Bus", items: ["MCTS routes 18 and 33 serve the park."] } },
+      {
+        list: {
+          title: "Bus",
+          items: [
+            "MCTS routes 18 and 33 serve the park.",
+            {
+              lead: "Route 18:",
+              text: "downtown to State Fair via National and Greenfield Avenues, with stops near 81st and 84th Streets."
+            },
+            {
+              lead: "Route 33:",
+              text: "along Vliet Street, Glenview Avenue and 84th Street, stopping near Greenfield Avenue."
+            }
+          ]
+        }
+      },
       {
         list: {
           title: "Bikes",
@@ -700,11 +715,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
           items: [
             {
               lead: "Milwaukee Mitchell International (MKE):",
-              text: "about 18 km (11 miles), about 23 minutes by road."
+              text: "about 11 miles (18 km), about 23 minutes by road. Go by car or rideshare, or by MCTS bus through downtown to Route 18 or 33."
             },
             {
               lead: "Chicago O'Hare (ORD):",
-              text: "about 135 km (84 miles), about 2 hours 10 minutes by road."
+              text: "about 84 miles (135 km), about 2 hours 10 minutes by road. Hire a car and take I-94."
             }
           ]
         }
@@ -725,7 +740,10 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
       {
         list: {
           items: [
-            { lead: "Parking:", text: "Not listed yet." },
+            {
+              lead: "Parking:",
+              text: "usually, infield, general and accessible parking at State Fair Park can be booked in advance. Motorcycle parking is first come, first served, and bike parking is free. Prices and the 2027 parking plan: Not listed yet."
+            },
             { lead: "Rideshare:", text: "drop-off west of the Main Entrance." },
             { lead: "Bus:", text: "MCTS routes 18 and 33." },
             {
@@ -756,7 +774,11 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "Milwaukee Mitchell International (MKE):",
-              text: "about 18 km (11 miles), about 23 minutes by road."
+              text: "about 11 miles (18 km), about 23 minutes by road."
+            },
+            {
+              lead: "Infield camping:",
+              text: "usually, race-weekend camping in the infield includes a campsite, four weekend passes and parking for one car."
             }
           ]
         }
@@ -789,9 +811,9 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
     {
       question: "How far is the airport?",
       answer:
-        "About 18 km (11 miles) to Milwaukee Mitchell International, about 23 minutes by road."
+        "About 11 miles (18 km) to Milwaukee Mitchell International, about 23 minutes by road."
     },
-    { question: "How long is the track?", answer: "1.63 km (1 mile), officially 1.015 miles." },
+    { question: "How long is the track?", answer: "1 mile (1.63 km), officially 1.015 miles." },
     { question: "Is there a lap record?", answer: "Not listed yet." }
   ],
   sources: {
@@ -945,13 +967,16 @@ const TEMPLATE: IndyCarTemplate = {
       code: "MKE",
       name: "Milwaukee Mitchell International",
       distanceKm: 18,
-      notes: ["About 23 minutes by road."]
+      notes: [
+        "About 23 minutes by road.",
+        "Go by car or rideshare, or by MCTS bus through downtown to Route 18 or 33."
+      ]
     },
     {
       code: "ORD",
       name: "Chicago O'Hare",
       distanceKm: 135,
-      notes: ["About 2 hours 10 minutes by road."]
+      notes: ["About 2 hours 10 minutes by road.", "Hire a car and take I-94."]
     }
   ],
   stayAreas: [
@@ -964,6 +989,11 @@ const TEMPLATE: IndyCarTemplate = {
       name: "Milwaukee Mitchell International (MKE)",
       distanceKm: 18,
       note: "About 23 minutes by road."
+    },
+    {
+      name: "Infield camping",
+      distanceKm: null,
+      note: "Usually, race-weekend camping in the infield includes a campsite, four weekend passes and parking for one car."
     }
   ],
   travelModes: [

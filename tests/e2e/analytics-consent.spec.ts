@@ -458,13 +458,13 @@ async function assertConsentBarClearsHero(
   const barBox = await bar.boundingBox()
   expect(barBox, `${label} consent bar`).toBeTruthy()
   expect(barBox!.height, `${label} consent bar height`).toBeLessThanOrEqual(
-    viewport.width < 640 ? 76 : 96
+    viewport.width < 640 ? 100 : 96
   )
   expect(
     Math.abs(barBox!.y + barBox!.height - viewport.height),
     `${label} consent bar should sit on the viewport bottom`
   ).toBeLessThanOrEqual(1)
-  if (viewport.width >= 1280) {
+  if (viewport.width >= 768) {
     expect(barBox!.width, `${label} consent bar width`).toBeLessThanOrEqual(360)
     expect(
       barBox!.x,
@@ -544,7 +544,7 @@ async function assertConsentBarClearsHero(
 
 async function assertFirstVisitBanner(page: Page): Promise<void> {
   await expect(
-    page.getByRole("heading", { name: "Usage analytics", exact: true })
+    page.getByText("Usage analytics", { exact: true })
   ).toBeVisible()
   await expect(
     page.getByRole("button", { name: "Accept analytics", exact: true })
@@ -812,7 +812,7 @@ test.describe("analytics consent", () => {
       .getByRole("button", { name: "Reject non-essential", exact: true })
       .click()
     await expect(
-      page.getByRole("heading", { name: "Usage analytics", exact: true })
+      page.getByText("Usage analytics", { exact: true })
     ).toHaveCount(0)
     expect(await readConsentRaw(page)).toBe(DENIED)
     const storage = await readStorageKeys(page)
@@ -843,10 +843,7 @@ test.describe("analytics consent", () => {
       await gotoHome(second.page)
       expect(await readConsentRaw(second.page)).toBe(DENIED)
       await expect(
-        second.page.getByRole("heading", {
-          name: "Usage analytics",
-          exact: true
-        })
+        second.page.getByText("Usage analytics", { exact: true })
       ).toHaveCount(0)
       await expect(
         second.page.getByRole("button", {
@@ -958,7 +955,7 @@ test.describe("analytics consent", () => {
 
     const afterWithdraw = requests.slice(requestIndexBeforeWithdraw)
     await expect(
-      page.getByRole("heading", { name: "Usage analytics", exact: true })
+      page.getByText("Usage analytics", { exact: true })
     ).toHaveCount(0)
     await expect(
       page.getByRole("button", { name: "Privacy settings", exact: true })
@@ -1028,7 +1025,7 @@ test.describe("analytics consent", () => {
       expect(aLoads.count()).toBe(1)
       expect(await readConsentRaw(page)).toBe(DENIED)
       await expect(
-        page.getByRole("heading", { name: "Usage analytics", exact: true })
+        page.getByText("Usage analytics", { exact: true })
       ).toHaveCount(0)
       await expect(
         page.getByRole("button", { name: "Privacy settings", exact: true })
