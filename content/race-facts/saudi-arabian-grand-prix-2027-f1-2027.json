@@ -1,0 +1,65 @@
+{
+  "race_slug": "saudi-arabian-grand-prix-2027-f1-2027",
+  "series": "Formula 1",
+  "season": 2027,
+  "round": 2,
+  "circuit_slug": "jeddah-corniche-circuit",
+  "weekend_start": "2027-03-19",
+  "weekend_end": "2027-03-21",
+  "sessions_note": "Session times are from Formula 1's official schedule for the weekend, checked December 20, 2026, and can still change.",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2027-03-19T16:30:00+03:00",
+      "start_utc": "2027-03-19T13:30:00Z",
+      "tz": "Asia/Riyadh",
+      "source_url": "https://www.formula1.com/en/racing/2027/saudi-arabia",
+      "status": null
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2027-03-19T20:00:00+03:00",
+      "start_utc": "2027-03-19T17:00:00Z",
+      "tz": "Asia/Riyadh",
+      "source_url": "https://www.formula1.com/en/racing/2027/saudi-arabia",
+      "status": null
+    },
+    {
+      "name": "Practice 3",
+      "start_local": "2027-03-20T16:30:00+03:00",
+      "start_utc": "2027-03-20T13:30:00Z",
+      "tz": "Asia/Riyadh",
+      "source_url": "https://www.formula1.com/en/racing/2027/saudi-arabia",
+      "status": null
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2027-03-20T20:00:00+03:00",
+      "start_utc": "2027-03-20T17:00:00Z",
+      "tz": "Asia/Riyadh",
+      "source_url": "https://www.formula1.com/en/racing/2027/saudi-arabia",
+      "status": null
+    },
+    {
+      "name": "Race",
+      "start_local": "2027-03-21T21:00:00+03:00",
+      "start_utc": "2027-03-21T18:00:00Z",
+      "tz": "Asia/Riyadh",
+      "source_url": "https://www.formula1.com/en/racing/2027/saudi-arabia",
+      "status": null
+    }
+  ],
+  "results": {
+    "status": "n/a",
+    "note": "Future race; no results yet.",
+    "podium": [],
+    "pole": null,
+    "fastest_lap": null,
+    "classification_url": null,
+    "source_url": "https://www.formula1.com/en/racing/2027/saudi-arabia"
+  },
+  "circuit": {
+    "length_km": null,
+    "laps": null
+  }
+}

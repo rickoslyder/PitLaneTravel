@@ -1,0 +1,65 @@
+{
+  "race_slug": "bahrain-grand-prix-2027-f1-2027",
+  "series": "Formula 1",
+  "season": 2027,
+  "round": 1,
+  "circuit_slug": "bahrain-international-circuit",
+  "weekend_start": "2027-03-12",
+  "weekend_end": "2027-03-14",
+  "sessions_note": "Session times are from Formula 1's official schedule for the weekend, checked December 20, 2026, and can still change.",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2027-03-12T14:30:00+03:00",
+      "start_utc": "2027-03-12T11:30:00Z",
+      "tz": "Asia/Bahrain",
+      "source_url": "https://www.formula1.com/en/racing/2027/bahrain",
+      "status": null
+    },
+    {
+      "name": "Sprint Qualifying",
+      "start_local": "2027-03-12T18:30:00+03:00",
+      "start_utc": "2027-03-12T15:30:00Z",
+      "tz": "Asia/Bahrain",
+      "source_url": "https://www.formula1.com/en/racing/2027/bahrain",
+      "status": null
+    },
+    {
+      "name": "Sprint",
+      "start_local": "2027-03-13T15:00:00+03:00",
+      "start_utc": "2027-03-13T12:00:00Z",
+      "tz": "Asia/Bahrain",
+      "source_url": "https://www.formula1.com/en/racing/2027/bahrain",
+      "status": null
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2027-03-13T19:00:00+03:00",
+      "start_utc": "2027-03-13T16:00:00Z",
+      "tz": "Asia/Bahrain",
+      "source_url": "https://www.formula1.com/en/racing/2027/bahrain",
+      "status": null
+    },
+    {
+      "name": "Race",
+      "start_local": "2027-03-14T18:00:00+03:00",
+      "start_utc": "2027-03-14T15:00:00Z",
+      "tz": "Asia/Bahrain",
+      "source_url": "https://www.formula1.com/en/racing/2027/bahrain",
+      "status": null
+    }
+  ],
+  "results": {
+    "status": "n/a",
+    "note": "Future race; no results yet.",
+    "podium": [],
+    "pole": null,
+    "fastest_lap": null,
+    "classification_url": null,
+    "source_url": "https://www.formula1.com/en/racing/2027/bahrain"
+  },
+  "circuit": {
+    "length_km": null,
+    "laps": null
+  }
+}

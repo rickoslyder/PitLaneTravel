@@ -1,0 +1,65 @@
+{
+  "race_slug": "united-states-grand-prix-2027-f1-2027",
+  "series": "Formula 1",
+  "season": 2027,
+  "round": 19,
+  "circuit_slug": "circuit-of-the-americas",
+  "weekend_start": "2027-10-22",
+  "weekend_end": "2027-10-24",
+  "sessions_note": "Session times are from Formula 1's official schedule for the weekend, checked December 20, 2026, and can still change.",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2027-10-22T12:30:00-05:00",
+      "start_utc": "2027-10-22T17:30:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.formula1.com/en/racing/2027/united-states",
+      "status": null
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2027-10-22T16:00:00-05:00",
+      "start_utc": "2027-10-22T21:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.formula1.com/en/racing/2027/united-states",
+      "status": null
+    },
+    {
+      "name": "Practice 3",
+      "start_local": "2027-10-23T12:30:00-05:00",
+      "start_utc": "2027-10-23T17:30:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.formula1.com/en/racing/2027/united-states",
+      "status": null
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2027-10-23T16:00:00-05:00",
+      "start_utc": "2027-10-23T21:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.formula1.com/en/racing/2027/united-states",
+      "status": null
+    },
+    {
+      "name": "Race",
+      "start_local": "2027-10-24T15:00:00-05:00",
+      "start_utc": "2027-10-24T20:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.formula1.com/en/racing/2027/united-states",
+      "status": null
+    }
+  ],
+  "results": {
+    "status": "n/a",
+    "note": "Future race; no results yet.",
+    "podium": [],
+    "pole": null,
+    "fastest_lap": null,
+    "classification_url": null,
+    "source_url": "https://www.formula1.com/en/racing/2027/united-states"
+  },
+  "circuit": {
+    "length_km": null,
+    "laps": null
+  }
+}

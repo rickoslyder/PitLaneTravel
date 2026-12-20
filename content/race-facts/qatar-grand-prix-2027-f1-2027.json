@@ -1,0 +1,65 @@
+{
+  "race_slug": "qatar-grand-prix-2027-f1-2027",
+  "series": "Formula 1",
+  "season": 2027,
+  "round": 23,
+  "circuit_slug": "lusail-international-circuit",
+  "weekend_start": "2027-12-03",
+  "weekend_end": "2027-12-05",
+  "sessions_note": "Session times are from Formula 1's official schedule for the weekend, checked December 20, 2026, and can still change.",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2027-12-03T16:30:00+03:00",
+      "start_utc": "2027-12-03T13:30:00Z",
+      "tz": "Asia/Qatar",
+      "source_url": "https://www.formula1.com/en/racing/2027/qatar",
+      "status": null
+    },
+    {
+      "name": "Sprint Qualifying",
+      "start_local": "2027-12-03T20:30:00+03:00",
+      "start_utc": "2027-12-03T17:30:00Z",
+      "tz": "Asia/Qatar",
+      "source_url": "https://www.formula1.com/en/racing/2027/qatar",
+      "status": null
+    },
+    {
+      "name": "Sprint",
+      "start_local": "2027-12-04T17:00:00+03:00",
+      "start_utc": "2027-12-04T14:00:00Z",
+      "tz": "Asia/Qatar",
+      "source_url": "https://www.formula1.com/en/racing/2027/qatar",
+      "status": null
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2027-12-04T21:00:00+03:00",
+      "start_utc": "2027-12-04T18:00:00Z",
+      "tz": "Asia/Qatar",
+      "source_url": "https://www.formula1.com/en/racing/2027/qatar",
+      "status": null
+    },
+    {
+      "name": "Race",
+      "start_local": "2027-12-05T19:00:00+03:00",
+      "start_utc": "2027-12-05T16:00:00Z",
+      "tz": "Asia/Qatar",
+      "source_url": "https://www.formula1.com/en/racing/2027/qatar",
+      "status": null
+    }
+  ],
+  "results": {
+    "status": "n/a",
+    "note": "Future race; no results yet.",
+    "podium": [],
+    "pole": null,
+    "fastest_lap": null,
+    "classification_url": null,
+    "source_url": "https://www.formula1.com/en/racing/2027/qatar"
+  },
+  "circuit": {
+    "length_km": null,
+    "laps": null
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "race_slug": "azerbaijan-grand-prix-2027-f1-2027",
+  "series": "Formula 1",
+  "season": 2027,
+  "round": 16,
+  "circuit_slug": "baku-city-circuit",
+  "weekend_start": "2027-09-24",
+  "weekend_end": "2027-09-26",
+  "sessions_note": "Session times are from Formula 1's official schedule for the weekend, checked December 20, 2026, and can still change.",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2027-09-24T12:30:00+04:00",
+      "start_utc": "2027-09-24T08:30:00Z",
+      "tz": "Asia/Baku",
+      "source_url": "https://www.formula1.com/en/racing/2027/azerbaijan",
+      "status": null
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2027-09-24T16:00:00+04:00",
+      "start_utc": "2027-09-24T12:00:00Z",
+      "tz": "Asia/Baku",
+      "source_url": "https://www.formula1.com/en/racing/2027/azerbaijan",
+      "status": null
+    },
+    {
+      "name": "Practice 3",
+      "start_local": "2027-09-25T12:30:00+04:00",
+      "start_utc": "2027-09-25T08:30:00Z",
+      "tz": "Asia/Baku",
+      "source_url": "https://www.formula1.com/en/racing/2027/azerbaijan",
+      "status": null
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2027-09-25T16:00:00+04:00",
+      "start_utc": "2027-09-25T12:00:00Z",
+      "tz": "Asia/Baku",
+      "source_url": "https://www.formula1.com/en/racing/2027/azerbaijan",
+      "status": null
+    },
+    {
+      "name": "Race",
+      "start_local": "2027-09-26T15:00:00+04:00",
+      "start_utc": "2027-09-26T11:00:00Z",
+      "tz": "Asia/Baku",
+      "source_url": "https://www.formula1.com/en/racing/2027/azerbaijan",
+      "status": null
+    }
+  ],
+  "results": {
+    "status": "n/a",
+    "note": "Future race; no results yet.",
+    "podium": [],
+    "pole": null,
+    "fastest_lap": null,
+    "classification_url": null,
+    "source_url": "https://www.formula1.com/en/racing/2027/azerbaijan"
+  },
+  "circuit": {
+    "length_km": null,
+    "laps": null
+  }
+}

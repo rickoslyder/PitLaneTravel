@@ -1,0 +1,65 @@
+{
+  "race_slug": "canadian-grand-prix-2027-f1-2027",
+  "series": "Formula 1",
+  "season": 2027,
+  "round": 7,
+  "circuit_slug": "circuit-gilles-villeneuve",
+  "weekend_start": "2027-05-21",
+  "weekend_end": "2027-05-23",
+  "sessions_note": "Session times are from Formula 1's official schedule for the weekend, checked December 20, 2026, and can still change.",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2027-05-21T12:30:00-04:00",
+      "start_utc": "2027-05-21T16:30:00Z",
+      "tz": "America/Toronto",
+      "source_url": "https://www.formula1.com/en/racing/2027/canada",
+      "status": null
+    },
+    {
+      "name": "Sprint Qualifying",
+      "start_local": "2027-05-21T16:30:00-04:00",
+      "start_utc": "2027-05-21T20:30:00Z",
+      "tz": "America/Toronto",
+      "source_url": "https://www.formula1.com/en/racing/2027/canada",
+      "status": null
+    },
+    {
+      "name": "Sprint",
+      "start_local": "2027-05-22T12:00:00-04:00",
+      "start_utc": "2027-05-22T16:00:00Z",
+      "tz": "America/Toronto",
+      "source_url": "https://www.formula1.com/en/racing/2027/canada",
+      "status": null
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2027-05-22T16:00:00-04:00",
+      "start_utc": "2027-05-22T20:00:00Z",
+      "tz": "America/Toronto",
+      "source_url": "https://www.formula1.com/en/racing/2027/canada",
+      "status": null
+    },
+    {
+      "name": "Race",
+      "start_local": "2027-05-23T15:00:00-04:00",
+      "start_utc": "2027-05-23T19:00:00Z",
+      "tz": "America/Toronto",
+      "source_url": "https://www.formula1.com/en/racing/2027/canada",
+      "status": null
+    }
+  ],
+  "results": {
+    "status": "n/a",
+    "note": "Future race; no results yet.",
+    "podium": [],
+    "pole": null,
+    "fastest_lap": null,
+    "classification_url": null,
+    "source_url": "https://www.formula1.com/en/racing/2027/canada"
+  },
+  "circuit": {
+    "length_km": null,
+    "laps": null
+  }
+}
