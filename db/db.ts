@@ -32,15 +32,35 @@ const poolOptions = {
   prepare: false
 }
 
+// `next build` fans out static prerendering across worker processes. Each
+// worker holds its own client, so the runtime pool size multiplied by the
+// worker count can exceed Supavisor's 200-client ceiling. Keep build pools to
+// one connection per worker; runtime keeps the normal pool.
+const buildPoolOptions = {
+  max: 1,
+  idle_timeout: 5,
+  connect_timeout: 10,
+  prepare: false
+}
+
+export function getPoolOptions(
+  env: Record<string, string | undefined> = process.env
+) {
+  return env.NEXT_PHASE === "phase-production-build"
+    ? buildPoolOptions
+    : poolOptions
+}
+
 // Connection function with pooling
 function createConnection() {
   const connectionString = requiredServerEnv("DATABASE_URL")
+  const options = getPoolOptions()
 
   // In production, use the global singleton
   if (process.env.NODE_ENV === "production") {
     if (!global._db) {
       console.log("[DB] Initializing production database connection...")
-      global._client = postgres(connectionString, poolOptions)
+      global._client = postgres(connectionString, options)
       global._db = drizzle(global._client, { schema })
     }
     return global._db
@@ -49,7 +69,7 @@ function createConnection() {
   // In development, use module-level singleton
   if (!global._db) {
     console.log("[DB] Initializing development database connection...")
-    global._client = postgres(connectionString, poolOptions)
+    global._client = postgres(connectionString, options)
     global._db = drizzle(global._client, { schema })
   }
   return global._db
