@@ -35,9 +35,11 @@ const poolOptions = {
 // `next build` fans out static prerendering across worker processes. Each
 // worker holds its own client, so the runtime pool size multiplied by the
 // worker count can exceed Supavisor's 200-client ceiling. Keep build pools to
-// one connection per worker; runtime keeps the normal pool.
+// three connections per worker (2 workers x 3 = 6, still far below the 200
+// ceiling) so concurrent queries such as /sitemap.xml's Promise.all do not
+// serialize and time out; runtime keeps the normal pool.
 const buildPoolOptions = {
-  max: 1,
+  max: 3,
   idle_timeout: 5,
   connect_timeout: 10,
   prepare: false

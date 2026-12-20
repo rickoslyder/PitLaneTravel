@@ -33,6 +33,8 @@ const nextConfig = {
   // otherwise win. Other trailing slashes, including /flights/, /hotels/ and
   // /transport/, are handled in middleware.
   skipTrailingSlashRedirect: true,
+  // Give /sitemap.xml headroom on a cold pooler alongside the 60s default.
+  staticPageGenerationTimeout: 120,
   experimental: {
     // During build every DB-backed page (/, /races, /flights, /hotels,
     // /circuits/*, /sitemap.xml, ...) prerenders with no shared cache, so they
