@@ -47,10 +47,10 @@ export const f1WhichDayToGoPresentation: GuidePresentation = {
     },
     {
       label: "Prices checked",
-      value: "December 7, 2026",
+      value: "December 20, 2026",
       note: "Adult general admission or the nearest equivalent",
       sources: [
-        "Checked December 7, 2026",
+        "Checked December 20, 2026",
         "Prices are for adult general admission or the organiser's nearest equivalent"
       ]
     }
@@ -182,7 +182,7 @@ export const f1WhichDayToGoPresentation: GuidePresentation = {
         type: "bars",
         title: "Sunday against the weekend ticket",
         caption:
-          "Prices are for adult general admission or the organiser's nearest equivalent. Checked December 7, 2026. Bars are scaled within each circuit.",
+          "Prices are for adult general admission or the organiser's nearest equivalent. Checked December 20, 2026. Bars are scaled within each circuit.",
         groups: [
           {
             title: "Austria, Red Bull Ring, general admission",

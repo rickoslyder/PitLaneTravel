@@ -155,7 +155,7 @@ describe("NASCAR race page", () => {
   it("renders a weekend with no venue guide without inventing anything", () => {
     const out = html(DAYTONA)
     expect(out).toContain(
-      "We have not read the Daytona International Speedway ticket page"
+      "Prices and on-sale dates are not listed here yet. Check Daytona International Speedway"
     )
     expect(out).not.toMatch(/Not on sale yet/)
     expect(out).toContain("Not announced yet (checked December 15, 2026)")

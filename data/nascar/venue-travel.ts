@@ -1037,7 +1037,7 @@ export const NASCAR_VENUE_TRAVEL: Readonly<Record<string, NascarVenueTravel>> =
           body: "The lodging page lists seven preferred hotels with addresses and phone numbers.",
           facts: [
             "Dallas Fort Worth Marriott Hotel and Golf Club at Champions Circle",
-            "Home2 Suites by Hilton Northlake: 1.3 miles from Texas Motor Speedway",
+            "Home2 Suites by Hilton Northlake: 2.1 km (1.3 miles) from Texas Motor Speedway",
             "Winstar World Casino and Resort: a 45 minute drive north",
             "Residence Inn by Marriott Fort Worth Alliance Airport"
           ],
@@ -1417,10 +1417,10 @@ export const NASCAR_VENUE_TRAVEL: Readonly<Record<string, NascarVenueTravel>> =
           title: "Preferred hotels",
           body: "The preferred hotels page lists four partners with their distance from the track.",
           facts: [
-            "W Nashville: 35 miles",
-            "Hilton Garden Inn Mt. Juliet: 14 miles",
-            "Holiday Inn Express and Suites Lebanon: 15 miles",
-            "Fairfield Inn and Suites Lebanon: 15 miles"
+            "W Nashville: 56 km (35 miles)",
+            "Hilton Garden Inn Mt. Juliet: 23 km (14 miles)",
+            "Holiday Inn Express and Suites Lebanon: 24 km (15 miles)",
+            "Fairfield Inn and Suites Lebanon: 24 km (15 miles)"
           ],
           source: src(
             "https://www.nashvillesuperspeedway.com/fans/preferred-hotels/",
@@ -1983,7 +1983,7 @@ export const NASCAR_VENUE_TRAVEL: Readonly<Record<string, NascarVenueTravel>> =
           body: "Rideshare and taxi pick-up and drop-off is at the corner of Colorado St and Stockdale Blvd, entering at the Yellow Carrier Gate. Green and Red zone guests should allow a 15 to 20 minute walk to the Green Zone.",
           facts: [
             "Flagship Ferry runs from Broadway Pier or San Diego Convention Center to Coronado Ferry Landing",
-            "No shuttle from the ferry landing: walk west on 1st Street to the Yellow Carrier Gate, just over 1 mile",
+            "No shuttle from the ferry landing: walk west on 1st Street to the Yellow Carrier Gate, just over 1.6 km (1 mile)",
             "Trams run the Red, Blue and Green zones inside the gates",
             "Bike parking at Carrier Gate"
           ],
