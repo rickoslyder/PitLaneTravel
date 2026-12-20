@@ -2,10 +2,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 describe("db lazy DATABASE_URL boundary", () => {
   const originalDatabaseUrl = process.env.DATABASE_URL
+  const originalNextPhase = process.env.NEXT_PHASE
 
   beforeEach(() => {
     vi.resetModules()
     delete process.env.DATABASE_URL
+    delete process.env.NEXT_PHASE
     delete (globalThis as { _db?: unknown })._db
     delete (globalThis as { _client?: unknown })._client
   })
@@ -15,6 +17,11 @@ describe("db lazy DATABASE_URL boundary", () => {
       delete process.env.DATABASE_URL
     } else {
       process.env.DATABASE_URL = originalDatabaseUrl
+    }
+    if (originalNextPhase === undefined) {
+      delete process.env.NEXT_PHASE
+    } else {
+      process.env.NEXT_PHASE = originalNextPhase
     }
     delete (globalThis as { _db?: unknown })._db
     delete (globalThis as { _client?: unknown })._client
@@ -56,5 +63,47 @@ describe("db lazy DATABASE_URL boundary", () => {
     expect(postgres.mock.calls[0]?.[0]).toBe(url)
     expect(drizzle).toHaveBeenCalledTimes(1)
     expect(drizzle.mock.calls[0]?.[0]).toBe(client)
+  })
+
+  it("uses the tight build pool during the Next.js production build phase", async () => {
+    process.env.DATABASE_URL = "postgres://present.invalid/db"
+    process.env.NEXT_PHASE = "phase-production-build"
+    const client = { end: vi.fn() }
+    const postgres = vi.fn((..._args: unknown[]) => client)
+    const drizzleDb = { select: vi.fn(() => "select-builder") }
+    const drizzle = vi.fn((..._args: unknown[]) => drizzleDb)
+    vi.doMock("postgres", () => ({ default: postgres }))
+    vi.doMock("drizzle-orm/postgres-js", () => ({ drizzle }))
+    const { db } = await import("./db")
+    expect(db.select()).toBe("select-builder")
+    expect(postgres).toHaveBeenCalledTimes(1)
+    expect(postgres.mock.calls[0]?.[1]).toEqual({
+      max: 1,
+      idle_timeout: 5,
+      connect_timeout: 10,
+      prepare: false
+    })
+  })
+
+  it("keeps the runtime pool outside the build phase", async () => {
+    const { getPoolOptions } = await import("./db")
+    expect(getPoolOptions({ NEXT_PHASE: "phase-production-build" })).toEqual({
+      max: 1,
+      idle_timeout: 5,
+      connect_timeout: 10,
+      prepare: false
+    })
+    expect(getPoolOptions({ NEXT_PHASE: "phase-production-server" })).toEqual({
+      max: 5,
+      idle_timeout: 20,
+      connect_timeout: 10,
+      prepare: false
+    })
+    expect(getPoolOptions({})).toEqual({
+      max: 5,
+      idle_timeout: 20,
+      connect_timeout: 10,
+      prepare: false
+    })
   })
 })
