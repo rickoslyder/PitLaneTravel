@@ -2,6 +2,8 @@ import Link from "next/link"
 import { ExternalLink } from "lucide-react"
 import { AirportDriveCards } from "@/components/race-trip/airport-drive-cards"
 import { AreaPicker } from "@/components/race-trip/area-picker"
+import { CampspotCampingBlock } from "@/components/nascar/campspot-camping"
+import { nascarShowsCampspot } from "@/lib/campspot-affiliate"
 import { AvailabilityChip } from "@/components/race-trip/availability-chip"
 import { CheckedStamp } from "@/components/race-trip/checked-stamp"
 import { CircuitTypeChip } from "@/components/race-trip/circuit-type-chip"
@@ -72,12 +74,15 @@ export type NascarGuidePart =
 export function NascarWeekendGuide({
   weekendSlug,
   part,
-  hasTicketRows = false
+  hasTicketRows = false,
+  affiliatePartners = []
 }: {
   weekendSlug: string
   part: NascarGuidePart
   /** The catalogue holds ticket rows: the shared section lists them. */
   hasTicketRows?: boolean
+  /** Affiliate partners already on the page, named in the campsite disclosure. */
+  affiliatePartners?: readonly string[]
 }) {
   const weekend = nascarWeekendBySlug(weekendSlug)
   if (!weekend) return null
@@ -114,6 +119,7 @@ export function NascarWeekendGuide({
     { label: "Opened", value: track.yearBuilt ? String(track.yearBuilt) : null }
   ]
   const showOval = venue.circuitType === "oval"
+  const showCampspot = nascarShowsCampspot(weekend)
   const address = travel?.address ?? null
   const travelSources = [
     ...(address ? [address.source] : []),
@@ -271,6 +277,12 @@ export function NascarWeekendGuide({
             kindLabel="seating area"
           />
         ) : null}
+        {showCampspot && campingAreas.length > 0 ? (
+          <CampspotCampingBlock
+            trackName={track.name}
+            partners={affiliatePartners}
+          />
+        ) : null}
       </TripSection>
     )
   }
@@ -315,6 +327,12 @@ export function NascarWeekendGuide({
             checkedOn={checkedOn}
           >
             <TailgateCards cards={travelCards} />
+            {showCampspot && campingAreas.length === 0 ? (
+              <CampspotCampingBlock
+                trackName={track.name}
+                partners={affiliatePartners}
+              />
+            ) : null}
           </TripSection>
         ) : (
           <TripSection
@@ -340,6 +358,12 @@ export function NascarWeekendGuide({
                 </a>
               ) : null}
             </div>
+            {showCampspot && campingAreas.length === 0 ? (
+              <CampspotCampingBlock
+                trackName={track.name}
+                partners={affiliatePartners}
+              />
+            ) : null}
           </TripSection>
         )}
 

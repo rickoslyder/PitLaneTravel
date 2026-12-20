@@ -37,6 +37,12 @@ import {
 } from "@/components/races/tabs/race-tab-visibility"
 import { raceTicketsForRace } from "@/lib/race-tickets-view-model"
 import { officialTicketStatusEntry } from "@/lib/public-ticket-status"
+import {
+  affiliatePartnerFromUrl,
+  affiliatePartnersOnPage
+} from "@/lib/ticket-affiliate"
+import { nascarWeekendBySlug } from "@/lib/nascar/weekends"
+import { nascarShowsCampspot } from "@/lib/campspot-affiliate"
 import { officialTicketOffer } from "@/config/official-ticket-sellers"
 import { raceInfoParts } from "@/components/races/tabs/RaceInfoTab"
 import { RaceSectionNav } from "@/components/races/guide/race-section-nav"
@@ -294,12 +300,34 @@ export function RaceDetailsPage({
   const hasCatalogueRows = Boolean(
     tickets?.tickets.length || tickets?.packages.length
   )
+  const nascarWeekend = nascarWeekendSlug
+    ? nascarWeekendBySlug(nascarWeekendSlug)
+    : null
+  const campspotOnPage = nascarWeekend
+    ? nascarShowsCampspot(nascarWeekend)
+    : false
+  // One disclosure covers every affiliate partner on the page, so the
+  // campsite block names any ticket partners the shared section would have.
+  const nascarAffiliatePartners = campspotOnPage
+    ? (() => {
+        const names = affiliatePartnersOnPage(tickets?.tickets ?? [])
+        const checked = officialTicketStatusEntry(race.slug)
+        const checkedPartner = checked?.sellerUrl
+          ? affiliatePartnerFromUrl(checked.sellerUrl)
+          : null
+        if (checkedPartner && !names.includes(checkedPartner)) {
+          names.push(checkedPartner)
+        }
+        return names
+      })()
+    : []
   const nascar = (part: NascarGuidePart) =>
     nascarWeekendSlug ? (
       <NascarWeekendGuide
         weekendSlug={nascarWeekendSlug}
         part={part}
         hasTicketRows={hasCatalogueRows}
+        affiliatePartners={nascarAffiliatePartners}
       />
     ) : null
   const keyFacts =
@@ -561,7 +589,11 @@ export function RaceDetailsPage({
               {ticketsClosedNotice ??
                 (nascarWeekendSlug ? (
                   <div className="space-y-8">
-                    <TicketSection race={race} tickets={tickets} />
+                    <TicketSection
+                      race={race}
+                      tickets={tickets}
+                      hideAffiliateDisclosure={campspotOnPage}
+                    />
                     {nascar("tickets")}
                   </div>
                 ) : (

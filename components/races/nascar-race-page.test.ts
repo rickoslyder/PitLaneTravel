@@ -137,6 +137,21 @@ describe("NASCAR race page", () => {
     }
   )
 
+  it("shows one Campspot link and one disclosure on every camping weekend", () => {
+    for (const weekend of nascarWeekends()) {
+      const out = page(weekend)
+      const expected = weekend.venue.circuitType === "street" ? 0 : 1
+      expect(
+        (out.match(/data-campspot-camping=""/g) ?? []).length,
+        weekend.slug
+      ).toBe(expected)
+      expect(
+        (out.match(/aria-label="Affiliate disclosure"/g) ?? []).length,
+        weekend.slug
+      ).toBe(expected)
+    }
+  })
+
   it("names the Daytona ticket seller in the Tickets section, as the hero does", () => {
     const daytona = nascarWeekends().find(
       weekend => weekend.slug === "daytona-500-nascar-2027"
