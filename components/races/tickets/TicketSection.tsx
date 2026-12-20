@@ -64,12 +64,15 @@ const EMPTY_TICKETS: TicketData = { tickets: [], packages: [] }
 export function TicketSection({
   race,
   tickets = EMPTY_TICKETS,
-  embedded = false
+  embedded = false,
+  hideAffiliateDisclosure = false
 }: {
   race: RaceWithDetails
   tickets?: TicketData
   /** Inside a page section that already has its own heading. */
   embedded?: boolean
+  /** The page shows one disclosure elsewhere that already names these partners. */
+  hideAffiliateDisclosure?: boolean
 }) {
   const [searchQuery, setSearchQuery] = useState("")
   const [selectedType, setSelectedType] = useState<string>("all")
@@ -369,7 +372,7 @@ export function TicketSection({
   if (embedded) {
     return (
       <div className="space-y-8" data-race-tickets={raceTickets.state}>
-        {affiliatePartners.length > 0 && (
+        {!hideAffiliateDisclosure && affiliatePartners.length > 0 && (
           <AffiliateDisclosure partners={affiliatePartners} />
         )}
         {cardsBlock}
@@ -415,7 +418,7 @@ export function TicketSection({
       ) : null}
       {lonePrimary ? <SellerButton seller={lonePrimary} buy /> : null}
 
-      {affiliatePartners.length > 0 && (
+      {!hideAffiliateDisclosure && affiliatePartners.length > 0 && (
         <AffiliateDisclosure partners={affiliatePartners} />
       )}
 
