@@ -1,7 +1,10 @@
 import { cache } from "react"
 import type { Metadata } from "next"
 import { notFound } from "next/navigation"
-import { getHubCircuitsAction } from "@/actions/db/circuits-actions"
+import {
+  getCircuitDetailsAction,
+  getHubCircuitsAction
+} from "@/actions/db/circuits-actions"
 import { getCircuitLocationsAction } from "@/actions/db/circuit-locations-actions"
 import { getGrandstandsByCircuitAction } from "@/actions/db/grandstands-actions"
 import { getRacesAction } from "@/actions/db/races-actions"
@@ -49,12 +52,15 @@ const loadHub = cache(async (slug: string) => {
   const circuit = circuits.data.find(entry => slugify(entry.name) === slug)
   if (!circuit) return null
 
-  const [races, grandstands, locations, transport] = await Promise.all([
-    getRacesAction({ circuitId: circuit.id }),
-    getGrandstandsByCircuitAction(circuit.id),
-    getCircuitLocationsAction(circuit.id),
-    getTransportInfoByCircuitAction(circuit.id)
-  ])
+  const [races, grandstands, locations, transport, details] = await Promise.all(
+    [
+      getRacesAction({ circuitId: circuit.id }),
+      getGrandstandsByCircuitAction(circuit.id),
+      getCircuitLocationsAction(circuit.id),
+      getTransportInfoByCircuitAction(circuit.id),
+      getCircuitDetailsAction(circuit.id)
+    ]
+  )
   if (!races.isSuccess) throw new Error(races.message)
 
   const hub = buildCircuitHub({
@@ -63,6 +69,7 @@ const loadHub = cache(async (slug: string) => {
     grandstands: grandstands.isSuccess ? grandstands.data : [],
     locations: locations.isSuccess ? locations.data : [],
     transport: transport.isSuccess ? transport.data : [],
+    details: details.isSuccess ? details.data : null,
     now: new Date()
   })
   const circuitPicker = listedHubCircuits(circuits.data, new Map())

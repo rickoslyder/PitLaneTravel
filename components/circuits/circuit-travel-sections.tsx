@@ -1,6 +1,21 @@
 import type { ReactNode } from "react"
 import Image from "next/image"
 import Link from "next/link"
+import {
+  ArrowRight,
+  BedDouble,
+  Bus,
+  Car,
+  CarTaxiFront,
+  Check,
+  Clock,
+  Footprints,
+  Info,
+  Lightbulb,
+  MapPin,
+  Plane,
+  TrainFront
+} from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { FactCard, TravelCard } from "@/components/circuits/travel-cards"
 import { FanTipSlotSourceLine } from "@/components/races/fan-tips/fan-tip-slot-source"
@@ -16,9 +31,11 @@ import {
   capitalizePhrase,
   sortAirportsByDistance,
   type CircuitTravelAirport,
+  type CircuitTravelCard,
   type CircuitTravelContent,
   type CircuitTravelImageSlot
 } from "@/lib/circuit-travel-content"
+import { cn } from "@/lib/utils"
 
 const LINK = "underline underline-offset-4"
 
@@ -38,10 +55,54 @@ const GETTING_AROUND_ALIASES: readonly CircuitHubSubsectionId[] = [
   "walking"
 ]
 
-function CatalogPhoto({ photo }: { photo: CircuitHub["gettingTherePhoto"] }) {
+function isTipCard(card: CircuitTravelCard): boolean {
+  return /\btips?\b/i.test(`${card.id} ${card.title}`)
+}
+
+function cardIcon(
+  card: CircuitTravelCard,
+  sectionId: CircuitHubSectionId
+): ReactNode {
+  if (sectionId === "where-to-stay") {
+    return <BedDouble aria-hidden="true" className="size-4" />
+  }
+  const key = `${card.id} ${card.title}`.toLowerCase()
+  if (/\bairport|flight|fly\b/.test(key)) {
+    return <Plane aria-hidden="true" className="size-4" />
+  }
+  if (/\btip|advice|checklist\b/.test(key)) {
+    return <Lightbulb aria-hidden="true" className="size-4" />
+  }
+  if (/\btaxi|rideshare|uber|cab\b/.test(key)) {
+    return <CarTaxiFront aria-hidden="true" className="size-4" />
+  }
+  if (/\bwalk|foot\b/.test(key)) {
+    return <Footprints aria-hidden="true" className="size-4" />
+  }
+  if (/\bpark|car|driv|road|motorway|highway\b/.test(key)) {
+    return <Car aria-hidden="true" className="size-4" />
+  }
+  if (
+    /\btrain|rail|metro|tram|subway|underground|rer|mrt|station\b/.test(key)
+  ) {
+    return <TrainFront aria-hidden="true" className="size-4" />
+  }
+  if (/\bshuttle|bus|coach|transit\b/.test(key)) {
+    return <Bus aria-hidden="true" className="size-4" />
+  }
+  return <MapPin aria-hidden="true" className="size-4" />
+}
+
+function CatalogPhoto({
+  photo,
+  className
+}: {
+  photo: CircuitHub["gettingTherePhoto"]
+  className?: string
+}) {
   if (!photo) return null
   return (
-    <figure className="max-w-reading min-w-0">
+    <figure className={cn("min-w-0", className ?? "max-w-reading")}>
       {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files with their own srcset */}
       <img
         src={photo.src}
@@ -52,7 +113,7 @@ function CatalogPhoto({ photo }: { photo: CircuitHub["gettingTherePhoto"] }) {
         alt={photo.alt}
         loading="lazy"
         decoding="async"
-        className="h-auto w-full rounded-lg"
+        className="h-auto w-full rounded-lg border object-cover"
       />
       <figcaption className="attribution pt-1">
         {photo.caption ? (
@@ -67,26 +128,28 @@ function CatalogPhoto({ photo }: { photo: CircuitHub["gettingTherePhoto"] }) {
 function SectionImage({
   slot,
   fallback,
-  fallbackMobile
+  fallbackMobile,
+  className
 }: {
   slot: CircuitTravelImageSlot | undefined
   fallback: CircuitHub["gettingTherePhoto"]
   fallbackMobile?: CircuitHub["overviewPhotoMobile"]
+  className?: string
 }) {
-  if (slot?.src) return <SlotImage slot={slot} />
+  if (slot?.src) return <SlotImage slot={slot} className={className} />
   if (fallback && fallbackMobile) {
     return (
       <>
         <div className="hidden md:block">
-          <CatalogPhoto photo={fallback} />
+          <CatalogPhoto photo={fallback} className={className} />
         </div>
         <div className="md:hidden">
-          <CatalogPhoto photo={fallbackMobile} />
+          <CatalogPhoto photo={fallbackMobile} className={className} />
         </div>
       </>
     )
   }
-  return <CatalogPhoto photo={fallback} />
+  return <CatalogPhoto photo={fallback} className={className} />
 }
 
 function AliasSpans({ ids }: { ids: readonly string[] }) {
@@ -109,7 +172,7 @@ function SectionFrame({
   children: ReactNode
 }) {
   return (
-    <section aria-labelledby={id} className="min-w-0 space-y-4 border-t pt-8">
+    <section aria-labelledby={id} className="ch-section space-y-5">
       {id === "getting-around" ? (
         <span id="getting-around-on-race-weekend" className="scroll-mt-24" />
       ) : null}
@@ -122,16 +185,22 @@ function SectionFrame({
   )
 }
 
-function SlotImage({ slot }: { slot: CircuitTravelImageSlot | undefined }) {
+function SlotImage({
+  slot,
+  className
+}: {
+  slot: CircuitTravelImageSlot | undefined
+  className?: string
+}) {
   if (!slot?.src) return null
   return (
-    <figure className="max-w-reading">
+    <figure className={cn("min-w-0", className ?? "max-w-reading")}>
       <Image
         src={slot.src}
         alt={slot.alt}
         width={800}
         height={450}
-        className="h-auto w-full rounded-lg"
+        className="h-auto w-full rounded-lg border object-cover"
         sizes="(min-width: 800px) 800px, 100vw"
       />
     </figure>
@@ -142,15 +211,22 @@ function AirportFacts({ travel }: { travel: CircuitTravelContent }) {
   const airports = sortAirportsByDistance(travel.keyFacts.nearestAirports)
   if (airports.length === 0) return null
   return (
-    <FactCard title="Nearest airports">
-      <ul className="space-y-2">
+    <FactCard
+      title="Nearest airports"
+      variant="hub"
+      icon={<Plane aria-hidden="true" className="size-4" />}
+    >
+      <ul className="space-y-2.5">
         {airports.map((airport, index) => {
           const label = airport.code
             ? `${airport.name} (${airport.code})`
             : airport.name
           const remainder = airportCardRemainder(airport)
           return (
-            <li key={airport.code ?? `${airport.name}-${index}`}>
+            <li
+              key={airport.code ?? `${airport.name}-${index}`}
+              className="border-border/70 border-l-2 pl-3"
+            >
               <span className="font-medium">{label}</span>
               {remainder}
             </li>
@@ -177,17 +253,30 @@ function airportCardRemainder(airport: CircuitTravelAirport) {
 
 function LeavingBlock({ slot }: { slot: FanTipSlot }) {
   return (
-    <div className="min-w-0 space-y-3">
-      <h3 id="leaving" className="scroll-mt-24 text-lg font-semibold">
-        {CIRCUIT_HUB_SUBSECTION_LABELS.leaving}
-      </h3>
-      <p className="text-muted-foreground max-w-[70ch] text-sm">
-        Reports from fans at past Formula 1 events, not official timings.
-      </p>
+    <div className="ch-surface-card ch-surface-card-highlight">
+      <div className="flex items-start gap-3">
+        <span className="ch-icon-badge">
+          <Clock aria-hidden="true" className="size-4" />
+        </span>
+        <div className="min-w-0 space-y-1">
+          <h3 id="leaving" className="scroll-mt-24 text-lg font-semibold">
+            {CIRCUIT_HUB_SUBSECTION_LABELS.leaving}
+          </h3>
+          <p className="text-muted-foreground max-w-[70ch] text-sm">
+            Reports from fans at past Formula 1 events, not official timings.
+          </p>
+        </div>
+      </div>
       {slot.source ? <FanTipSlotSourceLine source={slot.source} /> : null}
-      <ul className="max-w-[70ch] list-disc space-y-2 break-words pl-5">
+      <ul className="ch-checklist max-w-[70ch] text-sm">
         {slot.bullets.map(bullet => (
-          <li key={bullet}>{bullet}</li>
+          <li key={bullet} className="ch-checklist-item">
+            <Check
+              aria-hidden="true"
+              className="text-brand-text mt-0.5 size-4 shrink-0"
+            />
+            <span>{bullet}</span>
+          </li>
         ))}
       </ul>
       {slot.note ? (
@@ -203,12 +292,21 @@ function ScopeLabel({ travel }: { travel: CircuitTravelContent }) {
   const scope = travel.scope
   if (!scope) return null
   return (
-    <p className="max-w-[70ch] text-sm" data-travel-scope="">
-      <span className="font-semibold">{scope.label}.</span> {scope.note}{" "}
-      <Link href={scope.href} className={LINK}>
-        {scope.hrefLabel}
-      </Link>
-      .
+    <p
+      className="bg-brand-tint/60 flex max-w-[70ch] flex-wrap items-baseline gap-1 rounded-md border px-3.5 py-2 text-sm"
+      data-travel-scope=""
+    >
+      <Info
+        aria-hidden="true"
+        className="text-brand-text mr-1 size-4 shrink-0 self-center"
+      />
+      <span>
+        <span className="font-semibold">{scope.label}.</span> {scope.note}{" "}
+        <Link href={scope.href} className={LINK}>
+          {scope.hrefLabel}
+        </Link>
+        .
+      </span>
     </p>
   )
 }
@@ -223,22 +321,36 @@ export function CircuitTravelFactCards({
   const hasAirports = travel.keyFacts.nearestAirports.length > 0
   if (!hasAirports && !hasTransit && !hasStay) return null
   const cards = (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="ch-card-grid-3">
       <AirportFacts travel={travel} />
       {hasTransit ? (
-        <FactCard title="Getting around">
-          <ul className="list-disc space-y-1 pl-5">
+        <FactCard
+          title="Getting around"
+          variant="hub"
+          icon={<TrainFront aria-hidden="true" className="size-4" />}
+        >
+          <ul className="ch-checklist">
             {travel.keyFacts.transitOptions.map(option => (
-              <li key={option}>{option}</li>
+              <li key={option} className="ch-checklist-item">
+                <Check
+                  aria-hidden="true"
+                  className="text-brand-text mt-0.5 size-4 shrink-0"
+                />
+                <span>{option}</span>
+              </li>
             ))}
           </ul>
         </FactCard>
       ) : null}
       {hasStay ? (
-        <FactCard title="Where to stay">
-          <ul className="space-y-2">
+        <FactCard
+          title="Where to stay"
+          variant="hub"
+          icon={<BedDouble aria-hidden="true" className="size-4" />}
+        >
+          <ul className="space-y-2.5">
             {travel.keyFacts.stayAreas.map(area => (
-              <li key={area.name}>
+              <li key={area.name} className="border-border/70 border-l-2 pl-3">
                 <span className="font-medium">{area.name}</span>
                 {area.summary ? ` — ${area.summary}` : null}
               </li>
@@ -272,7 +384,7 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
     )
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-10">
       {travel.sections.map(section => {
         const id: CircuitHubSectionId =
           section.id === "getting-around-on-race-weekend"
@@ -294,65 +406,136 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
             : id === "getting-around"
               ? aliasesFor(GETTING_AROUND_ALIASES)
               : []
+
+        const hasSectionImage =
+          section.id === "getting-there"
+            ? Boolean(
+                gettingThereSlot?.src ||
+                  hub.gettingTherePhoto ||
+                  hub.overviewPhoto
+              )
+            : Boolean(slot(imageId as CircuitTravelImageSlot["id"])?.src)
+
+        const visibleCards = section.cards.filter(
+          card => card.kind !== "airports"
+        )
+        const hasLeadCopy = Boolean(section.intro || section.notice)
+
+        const imageNode =
+          section.id === "getting-there" ? (
+            <SectionImage
+              slot={gettingThereSlot}
+              fallback={hub.gettingTherePhoto ?? hub.overviewPhoto}
+              fallbackMobile={
+                hub.gettingTherePhoto ? null : hub.overviewPhotoMobile
+              }
+              className="w-full"
+            />
+          ) : (
+            <SectionImage
+              slot={slot(imageId as CircuitTravelImageSlot["id"])}
+              fallback={null}
+              className="w-full"
+            />
+          )
+
         return (
           <SectionFrame key={section.id} id={id} aliases={aliases}>
             <ScopeLabel travel={travel} />
-            {section.id === "getting-there" ? (
-              <SectionImage
-                slot={gettingThereSlot}
-                fallback={hub.gettingTherePhoto ?? hub.overviewPhoto}
-                fallbackMobile={
-                  hub.gettingTherePhoto ? null : hub.overviewPhotoMobile
-                }
-              />
-            ) : (
-              <SectionImage
-                slot={slot(imageId as CircuitTravelImageSlot["id"])}
-                fallback={null}
-              />
-            )}
-            {section.intro ? (
-              <p className="max-w-[70ch]">{section.intro}</p>
-            ) : null}
-            {section.notice ? (
-              <Card className="max-w-[70ch] border-dashed">
-                <CardHeader className="p-5 pb-2">
-                  <CardTitle className="text-base font-semibold leading-snug tracking-tight">
-                    {section.notice.title}
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="p-5 pt-0 text-sm">
-                  <p>{section.notice.body}</p>
-                  {section.notice.href ? (
-                    <p className="mt-2">
-                      <Link href={section.notice.href} className={LINK}>
-                        {section.notice.hrefLabel ?? section.notice.href}
-                      </Link>
+
+            {hasSectionImage && hasLeadCopy ? (
+              <div className="ch-editorial-split">
+                <div className="min-w-0 space-y-4">
+                  {section.intro ? (
+                    <p className="text-lead text-foreground/90 max-w-[70ch]">
+                      {section.intro}
                     </p>
                   ) : null}
-                </CardContent>
-              </Card>
-            ) : null}
-            <div className="grid gap-4 lg:grid-cols-2">
-              {section.cards
-                .filter(card => card.kind !== "airports")
-                .map(card => (
+                  {section.notice ? (
+                    <Card className="border-l-brand bg-brand-tint/40 border border-l-4 shadow-none">
+                      <CardHeader className="p-5 pb-2">
+                        <CardTitle className="text-base font-semibold leading-snug tracking-tight">
+                          {section.notice.title}
+                        </CardTitle>
+                      </CardHeader>
+                      <CardContent className="p-5 pt-0 text-sm">
+                        <p>{section.notice.body}</p>
+                        {section.notice.href ? (
+                          <p className="mt-2">
+                            <Link href={section.notice.href} className={LINK}>
+                              {section.notice.hrefLabel ?? section.notice.href}
+                            </Link>
+                          </p>
+                        ) : null}
+                      </CardContent>
+                    </Card>
+                  ) : null}
+                </div>
+                {imageNode}
+              </div>
+            ) : (
+              <>
+                {hasSectionImage ? (
+                  <div className="max-w-reading">{imageNode}</div>
+                ) : null}
+                {section.intro ? (
+                  <p className="text-lead text-foreground/90 max-w-[70ch]">
+                    {section.intro}
+                  </p>
+                ) : null}
+                {section.notice ? (
+                  <Card className="border-l-brand bg-brand-tint/40 max-w-[70ch] border border-l-4 shadow-none">
+                    <CardHeader className="p-5 pb-2">
+                      <CardTitle className="text-base font-semibold leading-snug tracking-tight">
+                        {section.notice.title}
+                      </CardTitle>
+                    </CardHeader>
+                    <CardContent className="p-5 pt-0 text-sm">
+                      <p>{section.notice.body}</p>
+                      {section.notice.href ? (
+                        <p className="mt-2">
+                          <Link href={section.notice.href} className={LINK}>
+                            {section.notice.hrefLabel ?? section.notice.href}
+                          </Link>
+                        </p>
+                      ) : null}
+                    </CardContent>
+                  </Card>
+                ) : null}
+              </>
+            )}
+
+            {visibleCards.length > 0 ? (
+              <div className="ch-card-grid-2">
+                {visibleCards.map(card => (
                   <TravelCard
                     key={card.id}
                     card={card}
+                    variant="hub"
+                    icon={cardIcon(card, id)}
+                    checklist={isTipCard(card)}
                     scope={travel.scope?.label}
                   />
                 ))}
-            </div>
-            {id === "where-to-stay" && travel.packagesHref ? (
-              <p className="max-w-[70ch]">
-                Race packages are listed on the{" "}
-                <Link href={travel.packagesHref} className={LINK}>
-                  packages page
-                </Link>
-                .
-              </p>
+              </div>
             ) : null}
+
+            {id === "where-to-stay" && travel.packagesHref ? (
+              <div className="ch-surface-card flex-row flex-wrap items-center justify-between gap-3">
+                <p className="text-sm">
+                  Race packages are listed on the{" "}
+                  <Link href={travel.packagesHref} className={LINK}>
+                    packages page
+                  </Link>
+                  .
+                </p>
+                <Link href={travel.packagesHref} className="ch-btn-secondary">
+                  View race packages
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                </Link>
+              </div>
+            ) : null}
+
             {id === "getting-around" && hub.leaving ? (
               <LeavingBlock slot={hub.leaving} />
             ) : null}
@@ -363,10 +546,7 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
       !travel.sections.some(
         section => section.id === "getting-around-on-race-weekend"
       ) ? (
-        <section
-          aria-labelledby="leaving"
-          className="min-w-0 space-y-4 border-t pt-8"
-        >
+        <section aria-labelledby="leaving" className="ch-section space-y-4">
           <LeavingBlock slot={hub.leaving} />
         </section>
       ) : null}
