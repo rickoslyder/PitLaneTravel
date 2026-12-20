@@ -1791,7 +1791,8 @@
     ],
     "Madring": [
       {
-        "name": "Gold 1 & Gold 2 — Main Straight (Recta Principal)",
+        "name": "Gold 1 and Gold 2 — Main Straight (Recta Principal)",
+        "slug": "gold-1-gold-2-main-straight-recta-principal",
         "viewRating": 5,
         "covered": true,
         "hasBigScreen": true,
@@ -1818,7 +1819,8 @@
         "description": "The best view on the circuit per official and vendor framing — the only place you see grid, pits and podium together, with a roof over all but the front rows and direct Metro access at the main entry complex."
       },
       {
-        "name": "Silver Plus 11 & 13 — La Monumental Exit / Turn 13",
+        "name": "Silver Plus 11 and 13 — La Monumental Exit / Turn 13",
+        "slug": "silver-plus-11-13-la-monumental-exit-turn-13",
         "viewRating": 5,
         "covered": true,
         "hasBigScreen": true,
@@ -1841,7 +1843,8 @@
         "description": "The headline spectacle of the Madring: cars at full lean out of the banked Monumental section into a braking/turn-in passing chance at Turn 13, under cover and for well under Gold money."
       },
       {
-        "name": "Silver 4 & 5 — Turns 4 & 5 (fast section + big brake)",
+        "name": "Silver 4 and 5 — Turns 4 and 5 (fast section + big brake)",
+        "slug": "silver-4-5-turns-4-5-fast-section-big-brake",
         "viewRating": 4,
         "covered": false,
         "hasBigScreen": true,
@@ -1864,7 +1867,8 @@
         "description": "Sits at the end of the ~340 km/h run into the hardest braking zone on the lap, the main overtaking and incident area where late lunges into Turn 5 put wheels together."
       },
       {
-        "name": "La Monumental 9, 10 & 12 — Banked Bowl (support stands)",
+        "name": "La Monumental 9, 10 and 12 — Banked Bowl (support stands)",
+        "slug": "la-monumental-9-10-12-banked-bowl-support-stands",
         "viewRating": 4,
         "covered": false,
         "hasBigScreen": true,
@@ -1886,7 +1890,8 @@
         "description": "Secondary stands around the banked Monumental bowl modelled on Madrid's Las Ventas bullring — the same banked sweep as Silver Plus but with less of the exit pass and no cover."
       },
       {
-        "name": "Bronze/Silver 14, 15 & 16 — Curvas Enlazadas / Valdebebas (Turns 14–17)",
+        "name": "Bronze/Silver 14, 15 and 16 — Curvas Enlazadas / Valdebebas (Turns 14–17)",
+        "slug": "bronze-silver-14-15-16-curvas-enlazadas-valdebebas-turns-14-17",
         "viewRating": 3,
         "covered": false,
         "hasBigScreen": true,
@@ -1910,7 +1915,8 @@
         "description": "Linked corners on the run home plus Turn 17, one of the circuit's four designed overtaking areas, giving value seekers more than a single-corner view."
       },
       {
-        "name": "Silver 6, 7 & 8 — Bunker / Technical (Turns 6–11)",
+        "name": "Silver 6, 7 and 8 — Bunker / Technical (Turns 6–11)",
+        "slug": "silver-6-7-8-bunker-technical-turns-6-11",
         "viewRating": 3,
         "covered": false,
         "hasBigScreen": true,
@@ -2220,7 +2226,8 @@
         "description": "The northern half of the Foro Sol stadium section — identical magic to GS14 but south-facing, so pick GS14 over GS15 purely for shade unless price or availability dictates otherwise."
       },
       {
-        "name": "Main Grandstand 1 & 2 (Green Zone / Zona Verde)",
+        "name": "Main Grandstand 1 and 2 (Green Zone / Zona Verde)",
+        "slug": "main-grandstand-1-2-green-zone-zona-verde",
         "viewRating": 3,
         "covered": true,
         "hasBigScreen": true,
@@ -3180,7 +3187,8 @@
         "description": "Panoramic views."
       },
       {
-        "name": "Main Grandstand (start/finish, pits & podium)",
+        "name": "Main Grandstand (start/finish, pits and podium)",
+        "slug": "main-grandstand-start-finish-pits-podium",
         "viewRating": 3,
         "covered": false,
         "roof": "unconfirmed",
@@ -3256,7 +3264,8 @@
         "description": "The biggest stand at the track and the only roofed one, giving a broad main-straight view of the grid, start/finish, podium and the DRS launch into Tarzan — the full ceremony package, weatherproofed on a coast prone to sudden rain and strong sun."
       },
       {
-        "name": "Tarzan-In Grandstand 1 & 2 (Turn 1 / Tarzanbocht)",
+        "name": "Tarzan-In Grandstand 1 and 2 (Turn 1 / Tarzanbocht)",
+        "slug": "tarzan-in-grandstand-1-2-turn-1-tarzanbocht",
         "viewRating": 5,
         "covered": false,
         "hasBigScreen": true,
@@ -3279,7 +3288,8 @@
         "description": "Sited on the outside of the wide, off-camber Turn 1 hairpin at the end of the main straight, sections 1 and 2 give an excellent view of the braking zone and apex of Zandvoort's premier overtaking corner — shoot and sit from high rows to clear the catch-fence."
       },
       {
-        "name": "Arena Grandstands 1 & 2 (Gold, Turns 11-12)",
+        "name": "Arena Grandstands 1 and 2 (Gold, Turns 11-12)",
+        "slug": "arena-grandstands-1-2-gold-turns-11-12",
         "viewRating": 4,
         "covered": false,
         "hasBigScreen": true,

@@ -127,12 +127,15 @@ describe("grandstand card corrections", () => {
   })
 
   it("leaves other stands and circuits as stored", () => {
+    // A circuit whose official pages were not read keeps its stored rows.
     const stored = row("gold-1-pit-straight")
-    expect(withGrandstandOverrides(SPA, [stored])[0]).toBe(stored)
+    expect(
+      withGrandstandOverrides("bahrain-international-circuit", [stored])[0]
+    ).toBe(stored)
     const elsewhere = row("silver-3-pouhon")
-    expect(withGrandstandOverrides("silverstone-circuit", [elsewhere])[0]).toBe(
-      elsewhere
-    )
+    expect(
+      withGrandstandOverrides("bahrain-international-circuit", [elsewhere])[0]
+    ).toBe(elsewhere)
   })
 
   it("agrees with the seed file", () => {
@@ -140,7 +143,9 @@ describe("grandstand card corrections", () => {
       const overrides = GRANDSTAND_CARD_OVERRIDES[slugify(circuitName)]
       if (!overrides) continue
       for (const [slug, override] of Object.entries(overrides)) {
-        const seed = stands.find(stand => slugify(stand.name) === slug)!
+        const seed = stands.find(
+          stand => (stand.slug ?? slugify(stand.name)) === slug
+        )!
         expect(seed, slug).toBeDefined()
         expect(seed.covered, slug).toBe(override.roof === "yes")
         expect(seed.hasBigScreen, slug).toBe(override.screen === "yes")
@@ -158,8 +163,12 @@ describe("grandstand card corrections", () => {
     const html = renderToStaticMarkup(
       createElement(GrandstandCard, { grandstand: corrected(YAS, slug) })
     )
-    expect(html).toMatch(/data-fact="cover"[\s\S]*?>Not confirmed</)
-    expect(html).toMatch(/data-fact="screen"[\s\S]*?>Not confirmed</)
+    expect(html).toMatch(
+      /data-fact="cover"[\s\S]*?Not stated on the official pages/
+    )
+    expect(html).toMatch(
+      /data-fact="screen"[\s\S]*?Not stated on the official pages/
+    )
     expect(html).toContain("Roof not confirmed; check the official page.")
     expect(html).toContain("web.archive.org/web/20261029190635/")
     expect(html).toContain("(archived Oct 29, 2026)")
