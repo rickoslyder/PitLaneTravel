@@ -89,6 +89,7 @@ function HomeHeroPreload() {
           as="image"
           type="image/avif"
           media={preload.media}
+          href={preload.href}
           imageSrcSet={preload.imageSrcSet}
           imageSizes="100vw"
           fetchPriority="high"

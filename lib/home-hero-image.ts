@@ -24,10 +24,14 @@ export const HOME_HERO_SOURCES = {
 export const HOME_HERO_PRELOADS = [
   {
     media: HOME_HERO_MOBILE_MEDIA,
+    // Only browsers without imagesrcset read href. React also needs it to
+    // lift the link into <head>.
+    href: "/images/home-hero-960.avif",
     imageSrcSet: HOME_HERO_SOURCES.mobileAvif
   },
   {
     media: HOME_HERO_DESKTOP_MEDIA,
+    href: "/images/home-hero-1600.avif",
     imageSrcSet: HOME_HERO_SOURCES.desktopAvif
   }
 ] as const
