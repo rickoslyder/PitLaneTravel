@@ -78,7 +78,7 @@ describe("db lazy DATABASE_URL boundary", () => {
     expect(db.select()).toBe("select-builder")
     expect(postgres).toHaveBeenCalledTimes(1)
     expect(postgres.mock.calls[0]?.[1]).toEqual({
-      max: 1,
+      max: 3,
       idle_timeout: 5,
       connect_timeout: 10,
       prepare: false
@@ -88,7 +88,7 @@ describe("db lazy DATABASE_URL boundary", () => {
   it("keeps the runtime pool outside the build phase", async () => {
     const { getPoolOptions } = await import("./db")
     expect(getPoolOptions({ NEXT_PHASE: "phase-production-build" })).toEqual({
-      max: 1,
+      max: 3,
       idle_timeout: 5,
       connect_timeout: 10,
       prepare: false
