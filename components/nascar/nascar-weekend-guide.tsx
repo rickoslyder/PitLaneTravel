@@ -277,7 +277,7 @@ export function NascarWeekendGuide({
             kindLabel="seating area"
           />
         ) : null}
-        {showCampspot && campingAreas.length > 0 ? (
+        {showCampspot ? (
           <CampspotCampingBlock
             trackName={track.name}
             partners={affiliatePartners}
@@ -327,7 +327,9 @@ export function NascarWeekendGuide({
             checkedOn={checkedOn}
           >
             <TailgateCards cards={travelCards} />
-            {showCampspot && campingAreas.length === 0 ? (
+            {showCampspot &&
+            campingAreas.length === 0 &&
+            seatingAreas.length === 0 ? (
               <CampspotCampingBlock
                 trackName={track.name}
                 partners={affiliatePartners}
@@ -358,7 +360,9 @@ export function NascarWeekendGuide({
                 </a>
               ) : null}
             </div>
-            {showCampspot && campingAreas.length === 0 ? (
+            {showCampspot &&
+            campingAreas.length === 0 &&
+            seatingAreas.length === 0 ? (
               <CampspotCampingBlock
                 trackName={track.name}
                 partners={affiliatePartners}
