@@ -1,0 +1,97 @@
+import Link from "next/link"
+import { ArrowRight } from "lucide-react"
+import { SectionHead } from "@/components/home/section-head"
+import { HOME_CIRCUITS_PROVISIONAL_NOTE } from "@/content/home-circuits"
+import type { HomeCircuitEntry } from "@/lib/home-circuits"
+
+export function CircuitsFeature({
+  circuits
+}: {
+  circuits: readonly HomeCircuitEntry[]
+}) {
+  if (circuits.length === 0) return null
+  return (
+    <section
+      id="circuits"
+      className="hp-section hp-circuits"
+      aria-labelledby="circuits-title"
+    >
+      <div className="rg-wrap">
+        <SectionHead
+          eyebrow="Circuits"
+          title="Three circuits worth a trip"
+          titleId="circuits-title"
+          lead="What the track is like to watch from, and how to get in and out."
+        />
+        <div className="hp-circuit-grid">
+          {circuits.map(circuit => (
+            <article key={circuit.slug} className="hp-circuit">
+              <div className="hp-circuit-media">
+                {circuit.photo ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={circuit.photo.src}
+                    srcSet={circuit.photo.srcSet}
+                    sizes="(min-width: 1024px) 395px, (min-width: 640px) 100vw, 160px"
+                    width={768}
+                    height={432}
+                    alt={circuit.photo.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                ) : (
+                  <div className="hp-plate">
+                    <span className="hp-plate-rule" aria-hidden="true" />
+                    <span className="hp-plate-name">{circuit.name}</span>
+                  </div>
+                )}
+              </div>
+              <div className="hp-circuit-text">
+                <p className="rg-eyebrow">{circuit.location}</p>
+                <h3 className="rg-h3">{circuit.name}</h3>
+                <p className="hp-circuit-desc">{circuit.description}</p>
+                {circuit.photo ? (
+                  <p className="rg-credit">
+                    Photo:{" "}
+                    <a href={circuit.photo.sourceUrl}>{circuit.photo.author}</a>
+                    ,{" "}
+                    <a href={circuit.photo.licenceUrl} rel="license">
+                      {circuit.photo.licence}
+                    </a>{" "}
+                    (cropped), via{" "}
+                    <a href={circuit.photo.sourceUrl}>Wikimedia Commons</a>
+                  </p>
+                ) : null}
+              </div>
+              <dl className="hp-facts">
+                {circuit.facts.map(fact => (
+                  <div key={fact.label}>
+                    <dt>{fact.label}</dt>
+                    <dd>{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="hp-links">
+                <Link
+                  className="rg-link hp-arrow"
+                  href={`/circuits/${circuit.slug}/grandstands`}
+                  aria-label={`Grandstand guide: ${circuit.name}`}
+                >
+                  Grandstand guide
+                  <ArrowRight aria-hidden="true" className="size-4" />
+                </Link>
+                {circuit.race ? (
+                  <Link className="rg-link hp-arrow" href={circuit.race.href}>
+                    {circuit.race.name}
+                    <ArrowRight aria-hidden="true" className="size-4" />
+                  </Link>
+                ) : null}
+              </div>
+            </article>
+          ))}
+        </div>
+        <p className="rg-small hp-note">{HOME_CIRCUITS_PROVISIONAL_NOTE}</p>
+      </div>
+    </section>
+  )
+}

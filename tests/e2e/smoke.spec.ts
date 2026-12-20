@@ -25,7 +25,7 @@ test.describe("production smoke", () => {
 
     await expect(page.getByText("PitLane Travel").first()).toBeVisible()
     await expect(
-      page.getByRole("heading", { name: "Upcoming Races", exact: true })
+      page.getByRole("heading", { name: "Upcoming races", exact: true })
     ).toBeVisible()
     await expect(
       page.getByRole("heading", { name: E2E_RACE_NAME, exact: true })

@@ -309,6 +309,51 @@ export function raceCardImage(
   }
 }
 
+/**
+ * Hosted card photographs whose subject is cars, riders or drivers rather than
+ * the venue. Everything not listed is a venue photograph. Surfaces that show
+ * venue photos only (the home race shelf) leave these out.
+ */
+const RACE_ACTION_SHOTS: ReadonlySet<string> = new Set(
+  [
+    "bahrain-formula-1",
+    "bahrain-wec-race-2022",
+    "bahrain-wec-start-2022",
+    "baku-formula-1",
+    "barcelona-formula-1",
+    "buriram-motogp",
+    "catalunya-motogp",
+    "assen-motogp",
+    "chang-circuit-track-view-2018",
+    "cota-motogp",
+    "imola-formula-1",
+    "interlagos-formula-1",
+    "istanbul-park-formula-1",
+    "las-vegas-formula-1",
+    "lusail-motogp",
+    "lusail-sunset-floodlights-2021",
+    "mexico-city-formula-e",
+    "monza-formula-1",
+    "montreal-formula-1",
+    "portimao-motogp",
+    "red-bull-ring-formula-1",
+    "red-bull-ring-motogp",
+    "sepang-motogp-2014-pack",
+    "shanghai-formula-1",
+    "silverstone-formula-1",
+    "silverstone-motogp",
+    "spa-wec-hypercar-start-2024",
+    "suzuka-formula-1",
+    "yas-marina-formula-1-night"
+  ].map(name => `/images/race-cards/${name}.webp`)
+)
+
+export type RaceCardPhotoKind = "venue" | "action"
+
+export function raceCardPhotoKind(src: string): RaceCardPhotoKind {
+  return RACE_ACTION_SHOTS.has(src) ? "action" : "venue"
+}
+
 /** First card that can paint a series-correct photo. Designed cards are skipped. */
 export function firstRaceIdWithImage(
   races: readonly RaceCardImageSource[]

@@ -5,59 +5,41 @@ This server page is the marketing homepage.
 */
 
 import { Suspense } from "react"
-import { HeroFrame } from "@/components/landing/hero-frame"
-import {
-  HeroCountdown,
-  HeroCountdownFallback,
-  HeroSection,
-  HeroStats
-} from "@/components/landing/hero"
+import { Metadata } from "next"
+import { getRacesAction } from "@/actions/db/races-actions"
+import { listRaceIdsWithTicketListingsAction } from "@/actions/db/ticket-listing-actions"
+import { CircuitsFeature } from "@/components/home/circuits-feature"
+import { CompareCta } from "@/components/home/compare-cta"
+import { HeroContent, HeroFrame } from "@/components/home/hero"
+import { HomeFaq } from "@/components/home/home-faq"
+import { SeatFeature } from "@/components/home/seat-feature"
+import { StartHere } from "@/components/home/start-here"
+import { TrustPanel } from "@/components/home/trust-panel"
+import { UpcomingRaces } from "@/components/home/upcoming-races"
+import { brand, brandCopy } from "@/config/brand"
+import { buildHomeCircuits } from "@/lib/home-circuits"
+import { HOME_HERO_PRELOADS } from "@/lib/home-hero-image"
 import {
   buildHomePageCopy,
-  selectFeaturedCircuitRaces
+  HOME_PAGE_COPY_FALLBACK,
+  homePageTitle
 } from "@/lib/home-page-copy"
-import { circuitHistoryHref } from "@/lib/circuit-history-link"
-import { getRacesAction } from "@/actions/db/races-actions"
-import { getRaceIdsWithHistoryAction } from "@/actions/db/race-history-actions"
-import { isActiveRaceStatus } from "@/lib/race-status"
-import { getPublicCoverageSummariesAction } from "@/actions/db/public-coverage-actions"
-import { coverageByRaceId } from "@/lib/public-coverage"
-import nextDynamic from "next/dynamic"
-import CircuitExplorerSkeleton from "@/components/skeletons/circuit-explorer-skeleton"
-import { Metadata } from "next"
-import { brand, brandCopy } from "@/config/brand"
+import { buildHomeShelf, homeTicketStatus } from "@/lib/home-race-shelf"
 import { getPackagesAvailability } from "@/lib/packages-availability"
+import { raceDisplayFont } from "@/lib/race-display-font"
+import { formatRaceCalendarDate } from "@/lib/race-datetime"
+import { isActiveRaceStatus, selectNextCountdownRace } from "@/lib/race-status"
+import { ticketChip } from "@/lib/race-tile"
 import {
   buildOrganizationJsonLd,
   buildWebSiteJsonLd,
   pageSeo,
   serializeJsonLd
 } from "@/lib/site-metadata"
-import { buildHeroCountdownSeed } from "@/lib/countdown"
-import {
-  HOME_HERO_MOBILE_AVIF_HREF,
-  HOME_HERO_MOBILE_AVIF_PRELOAD
-} from "@/lib/home-hero-image"
+import "@/styles/race-guide.css"
+import "@/styles/home.css"
 
 export const revalidate = 3600
-
-const UpcomingRaces = nextDynamic(() =>
-  import("@/components/landing/upcoming-races").then(mod => mod.UpcomingRaces)
-)
-const WhyChooseFeaturesSection = nextDynamic(
-  () => import("@/components/WhyChooseFeaturesSection")
-)
-const FeaturesSection = nextDynamic(() =>
-  import("@/components/landing/features").then(mod => mod.FeaturesSection)
-)
-const FaqSection = nextDynamic(() => import("@/components/FaqSection"))
-const CtaSection = nextDynamic(() => import("@/components/CtaSection"))
-const DynamicCircuitExplorer = nextDynamic(
-  () => import("@/components/CircuitExplorer"),
-  {
-    loading: () => <CircuitExplorerSkeleton />
-  }
-)
 
 export async function generateMetadata(): Promise<Metadata> {
   const availability = await getPackagesAvailability()
@@ -68,10 +50,9 @@ export async function generateMetadata(): Promise<Metadata> {
   )
   const homeCopy = buildHomePageCopy(upcomingRaces, {
     packagesLive: availability.siteWide,
-    asOf: new Date(),
     seriesKeywords: copy.seriesKeywords
   })
-  const homeTitle = `${copy.homeTitleTerms} | ${brand.name}`
+  const homeTitle = `${homePageTitle()} | ${brand.name}`
   const seo = pageSeo("/")
 
   return {
@@ -98,22 +79,28 @@ export async function generateMetadata(): Promise<Metadata> {
 
 function HomeHeroPreload() {
   // ReactDOM.preload() does not emit a tag from this server page.
-  // Next hoists this link into <head>.
+  // Next hoists these links into <head>.
   return (
-    <link
-      rel="preload"
-      href={HOME_HERO_MOBILE_AVIF_HREF}
-      as={HOME_HERO_MOBILE_AVIF_PRELOAD.as}
-      type={HOME_HERO_MOBILE_AVIF_PRELOAD.type}
-      media={HOME_HERO_MOBILE_AVIF_PRELOAD.media}
-      fetchPriority={HOME_HERO_MOBILE_AVIF_PRELOAD.fetchPriority}
-    />
+    <>
+      {HOME_HERO_PRELOADS.map(preload => (
+        <link
+          key={preload.media}
+          rel="preload"
+          as="image"
+          type="image/avif"
+          media={preload.media}
+          imageSrcSet={preload.imageSrcSet}
+          imageSizes="100vw"
+          fetchPriority="high"
+        />
+      ))}
+    </>
   )
 }
 
 export default function HomePage() {
   // The photo is in HeroFrame, outside this suspense boundary, so the LCP
-  // image is in the first HTML chunk. Package copy streams into the overlay.
+  // image is in the first HTML chunk.
   const racesPromise = getRacesAction({
     excludeCancelled: true
   })
@@ -121,21 +108,19 @@ export default function HomePage() {
   return (
     <>
       <HomeHeroPreload />
-      <div className="pb-20">
+      <div className={`rg-page hp-page ${raceDisplayFont.variable}`}>
         <HeroFrame>
           <Suspense
             fallback={
-              <HeroSection packagesLive={false} headingAs="p">
-                <HeroCountdownFallback />
-              </HeroSection>
+              <HeroContent
+                headline={HOME_PAGE_COPY_FALLBACK.headline}
+                headingAs="p"
+              />
             }
           >
             <HomeHero racesPromise={racesPromise} />
           </Suspense>
         </HeroFrame>
-        <Suspense fallback={<HeroStats />}>
-          <HomeHeroStats racesPromise={racesPromise} />
-        </Suspense>
         <Suspense fallback={null}>
           <HomeBelow racesPromise={racesPromise} />
         </Suspense>
@@ -144,20 +129,40 @@ export default function HomePage() {
   )
 }
 
-async function HomeHero({
-  racesPromise
-}: {
-  racesPromise: ReturnType<typeof getRacesAction>
-}) {
+type RacesPromise = ReturnType<typeof getRacesAction>
+
+async function HomeHero({ racesPromise }: { racesPromise: RacesPromise }) {
   const { siteWide } = await getPackagesAvailability()
   const { data: races } = await racesPromise
   const upcomingRaces = (races ?? []).filter(race =>
     isActiveRaceStatus(race.status)
   )
-  const homeCopy = buildHomePageCopy(upcomingRaces, {
-    packagesLive: siteWide,
-    asOf: new Date()
-  })
+  const homeCopy = buildHomePageCopy(upcomingRaces, { packagesLive: siteWide })
+  const next = selectNextCountdownRace(upcomingRaces, new Date())
+  let nextRace = null
+  if (next) {
+    const ticketed = await listRaceIdsWithTicketListingsAction()
+    const hasListings = ticketed?.includes(next.id) ?? false
+    const status = homeTicketStatus(next, hasListings)
+    nextRace = {
+      href: `/races/${next.slug || next.id}`,
+      name: next.name,
+      dateLabel: formatRaceCalendarDate(
+        next.date,
+        undefined,
+        next.circuit?.timezone_id
+      ),
+      // Never a date without a status.
+      statusLabel:
+        status?.chipLabel ??
+        ticketChip({
+          slug: next.slug,
+          listingState: hasListings ? "listed" : "empty"
+        })?.label ??
+        "Tickets not listed yet",
+      tone: status?.tone ?? null
+    }
+  }
 
   return (
     <>
@@ -175,116 +180,39 @@ async function HomeHero({
           __html: serializeJsonLd(buildWebSiteJsonLd(homeCopy.seoDescription))
         }}
       />
-      <HeroSection packagesLive={siteWide} homeCopy={homeCopy}>
-        <Suspense fallback={<HeroCountdownFallback />}>
-          <HomeCountdown racesPromise={racesPromise} />
-        </Suspense>
-      </HeroSection>
+      <HeroContent headline={homeCopy.headline} nextRace={nextRace} />
     </>
   )
 }
 
-async function HomeHeroStats({
-  racesPromise
-}: {
-  racesPromise: ReturnType<typeof getRacesAction>
-}) {
+async function HomeBelow({ racesPromise }: { racesPromise: RacesPromise }) {
   const { siteWide } = await getPackagesAvailability()
   const { data: races } = await racesPromise
   const upcomingRaces = (races ?? []).filter(race =>
     isActiveRaceStatus(race.status)
   )
-  return (
-    <HeroStats
-      homeCopy={buildHomePageCopy(upcomingRaces, {
-        packagesLive: siteWide,
-        asOf: new Date()
-      })}
-    />
-  )
-}
-
-async function HomeCountdown({
-  racesPromise
-}: {
-  racesPromise: ReturnType<typeof getRacesAction>
-}) {
-  const { data: races } = await racesPromise
-  const upcomingRaces = (races ?? []).filter(race =>
-    isActiveRaceStatus(race.status)
-  )
-  const countdown = buildHeroCountdownSeed(upcomingRaces, new Date())
-  if (!countdown) return null
-  return <HeroCountdown countdown={countdown} />
-}
-
-async function HomeBelow({
-  racesPromise
-}: {
-  racesPromise: ReturnType<typeof getRacesAction>
-}) {
-  const { siteWide } = await getPackagesAvailability()
-  const { data: races } = await racesPromise
-  const upcomingRaces = (races ?? []).filter(race =>
-    isActiveRaceStatus(race.status)
-  )
-  const homeCopy = buildHomePageCopy(upcomingRaces, {
-    packagesLive: siteWide,
-    asOf: new Date()
-  })
-  const featuredRaces = selectFeaturedCircuitRaces(upcomingRaces)
-  const historyIdsResult = await getRaceIdsWithHistoryAction()
-  const historyRaceIds = new Set(
-    historyIdsResult.isSuccess ? historyIdsResult.data : []
-  )
-  const asOf = new Date()
-  const historyHrefByRaceId = Object.fromEntries(
-    featuredRaces
-      .map(race => {
-        const href = circuitHistoryHref(
-          races ?? [],
-          { id: race.circuit?.id ?? race.circuit_id, name: race.circuit?.name },
-          historyRaceIds,
-          asOf
-        )
-        return href ? [race.id, href] : null
-      })
-      .filter((entry): entry is [string, string] => entry != null)
-  )
-  const coverageResult = await getPublicCoverageSummariesAction(
-    upcomingRaces.map(race => race.id)
-  )
-  const coverageMap = coverageResult.isSuccess
-    ? coverageByRaceId(coverageResult.data)
-    : {}
+  const ticketed = await listRaceIdsWithTicketListingsAction()
+  const now = new Date()
 
   return (
     <>
-      <UpcomingRaces
-        races={upcomingRaces || []}
-        coverageByRaceId={coverageMap}
-        intro={homeCopy.upcomingIntro}
-      />
-      <WhyChooseFeaturesSection
-        packagesLive={siteWide}
-        calendarCard={{
-          title: homeCopy.whyChooseTitle,
-          description: homeCopy.whyChooseDescription
-        }}
-      />
-      <DynamicCircuitExplorer
-        races={featuredRaces}
-        historyHrefByRaceId={historyHrefByRaceId}
-      />
-      <FeaturesSection
-        packagesLive={siteWide}
-        calendarDescription={homeCopy.calendarStat}
-      />
-      <FaqSection
-        packagesLive={siteWide}
-        championshipsAnswer={homeCopy.championshipsAnswer}
-      />
-      <CtaSection intro={homeCopy.ctaIntro} />
+      {upcomingRaces.length > 0 ? (
+        <UpcomingRaces shelf={buildHomeShelf(upcomingRaces, ticketed)} />
+      ) : null}
+      <SeatFeature races={upcomingRaces} now={now} />
+      <CircuitsFeature circuits={buildHomeCircuits(upcomingRaces, now)} />
+      <section
+        id="start"
+        className="hp-section hp-stone"
+        aria-labelledby="start-title"
+      >
+        <div className="rg-wrap">
+          <StartHere />
+          <TrustPanel packagesLive={siteWide} />
+          <HomeFaq packagesLive={siteWide} />
+        </div>
+      </section>
+      <CompareCta />
     </>
   )
 }
