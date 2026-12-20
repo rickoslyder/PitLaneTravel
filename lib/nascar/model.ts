@@ -88,8 +88,20 @@ export function formatDayRange(start: string, end: string): string {
   return `${first}–${last}`
 }
 
-/** "300 laps, 399 miles (642 km)", or the part the feed gives. */
+/**
+ * The schedule feed writes one lap and one mile for a race whose distance it has
+ * not published, so that pair is read as no distance.
+ */
+export function hasPublishedDistance(event: NascarFeedEvent): boolean {
+  return !(event.laps === 1 && event.miles === 1)
+}
+
+/**
+ * "300 laps, 399 miles (642 km)", or the part the feed gives. Null when the feed
+ * has not published a distance, so the card reads "Not announced yet".
+ */
 export function distanceText(event: NascarFeedEvent): string | null {
+  if (!hasPublishedDistance(event)) return null
   const parts: string[] = []
   if (event.laps) parts.push(`${event.laps} laps`)
   if (event.miles) {

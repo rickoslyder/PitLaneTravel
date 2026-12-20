@@ -10,7 +10,11 @@
 import { formatIsoCalendarDay } from "@/lib/race-datetime"
 import { NASCAR_VENUE_TRAVEL } from "@/data/nascar/venue-travel"
 import type { CircuitTravelContent } from "@/lib/circuit-travel-content"
-import { NASCAR_TRACKS_SOURCE_URL, nascarGuideFor } from "@/lib/nascar/model"
+import {
+  NASCAR_TRACKS_SOURCE_URL,
+  hasPublishedDistance,
+  nascarGuideFor
+} from "@/lib/nascar/model"
 import { nascarAirportCards, travelSourceNote } from "@/lib/nascar/travel"
 import type { NascarWeekend } from "@/lib/nascar/types"
 import type { RaceFacts } from "@/lib/race-facts"
@@ -130,7 +134,7 @@ export function nascarRaceFactsFor(weekend: NascarWeekend): RaceFacts {
         ? Math.round(track.lengthMiles * KM_PER_MILE * 100) / 100
         : null,
       length_mi: track.lengthMiles,
-      laps: weekend.cup.laps,
+      laps: hasPublishedDistance(weekend.cup) ? weekend.cup.laps : null,
       source_url: NASCAR_TRACKS_SOURCE_URL,
       note: null
     }

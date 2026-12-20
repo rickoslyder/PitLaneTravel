@@ -7,6 +7,11 @@ import {
   NASCAR_VENUE_SEEDS
 } from "@/data/nascar/venues"
 import {
+  distanceText,
+  weekendFactCards,
+  weekendSessionCards
+} from "@/lib/nascar/model"
+import {
   NASCAR_POINTS_ROUNDS,
   nascarPointsWeekends,
   nascarRoundLabel,
@@ -96,6 +101,48 @@ describe("venues", () => {
         ),
         slug
       ).toBe(true)
+    }
+  })
+})
+
+describe("race distances", () => {
+  const weekends = nascarWeekends()
+  const allStarSlug = "nascar-cup-series-all-star-race-nascar-2027"
+  const allStar = nascarWeekendBySlug(allStarSlug)!
+
+  it("reads no distance for a race whose feed row holds the one-lap placeholder", () => {
+    expect(`${allStar.cup.laps}/${allStar.cup.miles}`).toBe("1/1")
+    expect(distanceText(allStar.cup)).toBeNull()
+    expect(
+      weekendFactCards(allStar, null).find(f => f.id === "distance")?.value
+    ).toBeNull()
+  })
+
+  it("keeps the placeholder out of the weekend tables that list those races", () => {
+    const slugs = [
+      allStarSlug,
+      "nascar-cup-series-race-at-pocono-nascar-2027",
+      "nascar-cup-series-race-at-atlanta-july-nascar-2027"
+    ]
+    for (const slug of slugs) {
+      const cards = weekendSessionCards(nascarWeekendBySlug(slug)!, null)
+      expect(
+        cards.filter(c => c.distanceText === null).length,
+        `${slug} lists a race with no published distance`
+      ).toBeGreaterThan(0)
+      expect(
+        cards.some(c => c.distanceText?.startsWith("1 laps")),
+        `${slug} prints the placeholder`
+      ).toBe(false)
+    }
+  })
+
+  it("prints a published distance for every other Cup race", () => {
+    for (const weekend of weekends) {
+      if (weekend.cup.feedId === allStar.cup.feedId) continue
+      expect(distanceText(weekend.cup), weekend.slug).toMatch(
+        /^\d+ laps, [\d.]+ miles \(\d+ km\)$/
+      )
     }
   })
 })
