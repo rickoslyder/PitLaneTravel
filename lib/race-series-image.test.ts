@@ -42,12 +42,12 @@ const VENUE_WORDS =
 
 describe("series-aware race photos", () => {
   it("ships licensed photographs from this site", () => {
-    expect(RACE_CARD_PHOTOS).toHaveLength(61)
-    expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(119)
+    expect(RACE_CARD_PHOTOS).toHaveLength(65)
+    expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(120)
     const srcs = new Set(
       RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.imageUrl)
     )
-    expect(srcs.size).toBe(61)
+    expect(srcs.size).toBe(65)
     for (const photo of RACE_CARD_PHOTOS) {
       expect(photo.src.startsWith("/images/race-cards/")).toBe(true)
       expect(photo.src.endsWith(".webp")).toBe(true)
@@ -90,10 +90,9 @@ describe("series-aware race photos", () => {
       )
     }
     const slugs = RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.raceSlug)
-    expect(new Set(slugs).size).toBe(119)
+    expect(new Set(slugs).size).toBe(120)
     for (const gap of [
       "spanish-grand-prix-2026-f1-2026",
-      "spanish-grand-prix-2027-f1-2027",
       "grand-prix-of-japan-2027-motogp-2027",
       "grand-prix-of-malaysia-2027-motogp-2027"
     ]) {
@@ -310,21 +309,21 @@ describe("series-aware race photos", () => {
   })
 
   it("keeps a true description when the photograph is not the card's venue", () => {
-    const sanya = raceCardImage({
-      name: "Sanya E-Prix 2027",
-      slug: "sanya-e-prix-2027-formula-e-2027",
+    const london = raceCardImage({
+      name: "London E-Prix 2027 (Race 1)",
+      slug: "london-e-prix-2027-race-1-formula-e-2027",
       series: { slug: "formula-e", short_name: "FE" },
       circuit: {
-        name: "Sanya Street Circuit",
+        name: "ExCeL London",
         image_url: F1_PHOTO
       }
     })
-    expect(sanya.src).toBe("/images/race-cards/formula-e-car.webp")
-    expect(sanya.alt).toBe("A Formula E car on track")
-    expect(sanya.alt).not.toMatch(VENUE_WORDS)
-    expect(sanya.credit?.licence).toBe("CC BY-SA 4.0")
-    expect(sanya.credit?.licenceUrl).toBe(
-      "https://creativecommons.org/licenses/by-sa/4.0"
+    expect(london.src).toBe("/images/race-cards/formula-e-porsche.webp")
+    expect(london.alt).toBe("A Formula E car on track")
+    expect(london.alt).not.toMatch(VENUE_WORDS)
+    expect(london.credit?.licence).toBe("CC BY-SA 2.0")
+    expect(london.credit?.licenceUrl).toBe(
+      "https://creativecommons.org/licenses/by-sa/2.0"
     )
 
     const zandvoort = raceCardImage({
@@ -392,6 +391,81 @@ describe("series-aware race photos", () => {
     )
     expect(miami.credit?.author).toBe("Bobak Ha'Eri")
     expect(miami.credit?.licence).toBe("CC BY 3.0")
+  })
+
+  it("shows credited venue photographs on the Jeddah, Monaco, Shanghai and Sanya E-Prix cards", () => {
+    const cases = [
+      [
+        "sanya-e-prix-2027-formula-e-2027",
+        "Sanya Street Circuit (Haitang Bay Circuit)",
+        "/images/race-cards/sanya-haitang-bay-aerial.webp",
+        "Charlie fong",
+        "CC BY-SA 4.0",
+        /Haitang Bay.*Sanya/
+      ],
+      [
+        "jeddah-e-prix-2027-race-1-formula-e-2027",
+        "Jeddah Corniche Circuit",
+        "/images/race-cards/jeddah-yacht-club-corniche.webp",
+        "Kolaiel",
+        "CC0",
+        /Jeddah Corniche Circuit/
+      ],
+      [
+        "jeddah-e-prix-2027-race-2-formula-e-2027",
+        "Jeddah Corniche Circuit",
+        "/images/race-cards/jeddah-yacht-club-corniche.webp",
+        "Kolaiel",
+        "CC0",
+        /Jeddah Corniche Circuit/
+      ],
+      [
+        "monaco-e-prix-2027-race-1-formula-e-2027",
+        "Circuit de Monaco",
+        "/images/race-cards/monaco-formula-e-harbour.webp",
+        "Jaguar MENA",
+        "CC BY 2.0",
+        /Circuit de Monaco/
+      ],
+      [
+        "monaco-e-prix-2027-race-2-formula-e-2027",
+        "Circuit de Monaco",
+        "/images/race-cards/monaco-formula-e-harbour.webp",
+        "Jaguar MENA",
+        "CC BY 2.0",
+        /Circuit de Monaco/
+      ],
+      [
+        "shanghai-e-prix-2027-race-1-formula-e-2027",
+        "Shanghai International Circuit",
+        "/images/race-cards/shanghai-international-circuit-aerial.webp",
+        "Planet Labs, Inc.",
+        "CC BY-SA 4.0",
+        /Shanghai International Circuit/
+      ],
+      [
+        "shanghai-e-prix-2027-race-2-formula-e-2027",
+        "Shanghai International Circuit",
+        "/images/race-cards/shanghai-international-circuit-aerial.webp",
+        "Planet Labs, Inc.",
+        "CC BY-SA 4.0",
+        /Shanghai International Circuit/
+      ]
+    ] as const
+
+    for (const [slug, circuitName, src, author, licence, altPattern] of cases) {
+      const image = raceCardImage({
+        name: slug,
+        slug,
+        series: { slug: "formula-e", short_name: "FE" },
+        circuit: { name: circuitName, image_url: F1_PHOTO }
+      })
+      expect(image.src, slug).toBe(src)
+      expect(image.src, slug).not.toBe("/images/race-cards/formula-e-car.webp")
+      expect(image.credit?.author, slug).toBe(author)
+      expect(image.credit?.licence, slug).toBe(licence)
+      expect(image.alt, slug).toMatch(altPattern)
+    }
   })
 
   it("does not repeat the series when the race name already contains it", () => {
@@ -546,17 +620,30 @@ describe("races at venues with a swapped photo", () => {
     }
   })
 
-  it("keeps the Barcelona photo off the Spanish Grand Prix in Madrid", () => {
-    for (const season of ["2026", "2027"]) {
-      const card = raceCardImage({
-        name: `Spanish Grand Prix ${season}`,
-        slug: `spanish-grand-prix-${season}-f1-${season}`,
-        series: { slug: "f1", short_name: "F1", accent_color: null },
-        circuit: { name: "Madring", image_url: null }
-      })
-      expect(card.src).toBeNull()
-      expect(card.src).not.toBe("/images/race-cards/madring-formula-1.webp")
-      expect(card.credit).toBeNull()
-    }
+  it("keeps the Barcelona photo off the Spanish Grand Prix in Madrid and credits the 2027 IFEMA photo", () => {
+    const card2026 = raceCardImage({
+      name: "Spanish Grand Prix 2026",
+      slug: "spanish-grand-prix-2026-f1-2026",
+      series: { slug: "f1", short_name: "F1", accent_color: null },
+      circuit: { name: "Madring", image_url: null }
+    })
+    expect(card2026.src).toBeNull()
+    expect(card2026.src).not.toBe("/images/race-cards/madring-formula-1.webp")
+    expect(card2026.credit).toBeNull()
+
+    const card2027 = raceCardImage({
+      name: "Spanish Grand Prix 2027",
+      slug: "spanish-grand-prix-2027-f1-2027",
+      series: { slug: "f1", short_name: "F1", accent_color: null },
+      circuit: { name: "Madring", image_url: "/assets/placeholder.jpg" }
+    })
+    expect(card2027.src).toBe("/images/race-cards/madring-ifema-madrid.webp")
+    expect(card2027.src).not.toBe("/images/race-cards/barcelona-formula-1.webp")
+    expect(card2027.alt).toContain("IFEMA Madrid")
+    expect(card2027.alt).toContain("Madring")
+    expect(card2027.credit).toMatchObject({
+      author: "Siobhan Leachman",
+      licence: "CC0"
+    })
   })
 })

@@ -822,7 +822,7 @@ export function CircuitHubView({
       {has("races") ? <Races hub={hub} /> : null}
       {has("tickets") ? <Tickets hub={hub} /> : null}
       {hub.seating ? <Seating seating={hub.seating} /> : null}
-      {extras && !hub.seating ? (
+      {extras?.seating && !hub.seating ? (
         <CircuitHubOfficialStands
           seating={extras.seating}
           heading={CIRCUIT_HUB_SECTION_LABELS.seating}

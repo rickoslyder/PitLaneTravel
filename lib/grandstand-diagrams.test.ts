@@ -17,6 +17,7 @@ import { slugify } from "@/lib/series"
 
 const LUSAIL = "lusail-international-circuit"
 const BAHRAIN = "bahrain-international-circuit"
+const MADRING = "madring"
 const directory = path.join(process.cwd(), "public/images/grandstand-diagrams")
 
 const entries = Object.entries(GRANDSTAND_DIAGRAMS).flatMap(
@@ -31,6 +32,12 @@ const stems = [...new Set(entries.map(entry => entry.diagram.stem))]
 
 const map = (circuit: string, stand: string, see: string) =>
   `Map of ${circuit}, north up, with the ${stand} marked and the part of the track it overlooks highlighted. ${see}`
+
+const madringMap = (stand: string, see: string) =>
+  `Map of Madring, north up, with ${stand} marked and the part of the track it overlooks highlighted. ${see}`
+
+const madringUnplacedMap = (stand: string, see: string) =>
+  `Map of Madring, north up, showing the circuit outline for ${stand}. Official 2027 map position is not placed yet. ${see}`
 
 /** Caption and alt text as supplied with the drawings. */
 const EXPECTED: Record<string, [string, string]> = {
@@ -109,13 +116,87 @@ const EXPECTED: Record<string, [string, string]> = {
   "bahrain-victory-grandstand-merged": [
     "Where the Victory Grandstand sits and what you'll see",
     "Map of Bahrain International Circuit, north up, with the Victory Grandstand marked and the part of the track it overlooks highlighted. The final two turns before the run to the finish."
+  ],
+  "madring-straight-1a-1b-1c": [
+    "Where Straight 1A, 1B and 1C sits and what you'll see",
+    madringMap(
+      "Straight 1A, 1B and 1C",
+      "The starting grid, main straight and pit lane, with final-turn views from 1A and podium views from 1C."
+    )
+  ],
+  "madring-straight-3": [
+    "Where Straight 3 (Zone C) sits and what you'll see",
+    madringMap(
+      "Straight 3 (Zone C)",
+      "Exit of Turn 3 onto the circuit's longest straight (over 800 m, about 0.5 miles), with views of the pit lane exit."
+    )
+  ],
+  "madring-turn-4a": [
+    "Where Turn 4A — Turns 4 and 5 sits and what you'll see",
+    madringMap(
+      "Turn 4A — Turns 4 and 5",
+      "Turns 4 and 5, the first chicane and a heavy-braking overtaking zone at the end of the long straight."
+    )
+  ],
+  "madring-turn-10": [
+    "Where Turn 10 — Las Cárcavas sits and what you'll see",
+    madringMap(
+      "Turn 10 — Las Cárcavas",
+      "The climb to Las Cárcavas, one of the highest points of the lap, with an 8% uphill gradient before a blind corner."
+    )
+  ],
+  "madring-monumental-12a-12b": [
+    "Where Monumental 12A and 12B sits and what you'll see",
+    madringMap(
+      "Monumental 12A and 12B",
+      "Entrance to and outside of La Monumental (Turn 12), the 550 m (0.3 miles) corner banked at 24%."
+    )
+  ],
+  "madring-monumental-12c": [
+    "Where Monumental 12C sits and what you'll see",
+    madringMap(
+      "Monumental 12C",
+      "The exit of La Monumental (Turn 12) as cars run off the 24% banking towards the Turn 13 braking zone."
+    )
+  ],
+  "madring-straight-13a": [
+    "Where Straight 13A (Zone E) sits and what you'll see",
+    madringMap(
+      "Straight 13A (Zone E)",
+      "The heavy braking zone into Turn 13, an overtaking spot before the Valdebebas S-curves."
+    )
+  ],
+  "madring-straight-14a-14b-15": [
+    "Where Straight 14A, Turn 14B and Turn 15 sits and what you'll see",
+    madringMap(
+      "Straight 14A, Turn 14B and Turn 15",
+      "The Valdebebas S-curves (Las Enlazadas), a fast sequence of linked corners through Turns 14 and 15."
+    )
+  ],
+  "madring-silver-6-7-8": [
+    "Where Silver 6, 7 & 8 sits and what you'll see",
+    madringUnplacedMap(
+      "Silver 6, 7 & 8",
+      "Technical mid-lap section around Turns 6 to 11. Official 2027 ticket pages sell Turn 10 in Zone E and do not map the 2026 Silver 6, 7 and 8 names yet."
+    )
+  ],
+  "madring-pelouse": [
+    "Where Pelouse (Zone E) sits and what you'll see",
+    madringUnplacedMap(
+      "Pelouse (Zone E)",
+      "Unreserved open green viewing areas in Zone E, with surface and visibility upgrades announced for 2027."
+    )
   ]
 }
 
 describe("grandstand diagrams", () => {
-  it("covers five Lusail and five Bahrain drawings", () => {
+  it("covers five Lusail, five Bahrain and ten Madring drawings", () => {
     expect(stems.sort()).toEqual(Object.keys(EXPECTED).sort())
-    expect(Object.keys(GRANDSTAND_DIAGRAMS).sort()).toEqual([BAHRAIN, LUSAIL])
+    expect(Object.keys(GRANDSTAND_DIAGRAMS).sort()).toEqual([
+      BAHRAIN,
+      LUSAIL,
+      MADRING
+    ])
   })
 
   it("uses the supplied captions and alt text", () => {
@@ -125,11 +206,13 @@ describe("grandstand diagrams", () => {
   })
 
   it("matches every key to a stand card", () => {
+    const circuitNames: Record<string, string> = {
+      [LUSAIL]: "Lusail International Circuit",
+      [BAHRAIN]: "Bahrain International Circuit",
+      [MADRING]: "Madring"
+    }
     for (const { circuit, stand } of entries) {
-      const name =
-        circuit === LUSAIL
-          ? "Lusail International Circuit"
-          : "Bahrain International Circuit"
+      const name = circuitNames[circuit]!
       const cards = (
         seeds.circuits as unknown as Record<
           string,
@@ -160,7 +243,7 @@ describe("grandstand diagrams", () => {
     const files = readdirSync(directory)
     expect(files).toHaveLength(expected.length)
     for (const file of files) {
-      expect(file).not.toMatch(/victory-grandstand-[12]|madring/)
+      expect(file).not.toMatch(/victory-grandstand-[12]/)
     }
   })
 
@@ -169,7 +252,13 @@ describe("grandstand diagrams", () => {
       grandstandDiagram(BAHRAIN, "victory-grandstand-2")
     )
     expect(grandstandDiagram(LUSAIL, "t3-grandstand-turn-3")).toBeNull()
-    expect(grandstandDiagram("madring", "main-grandstand")).toBeNull()
+    expect(grandstandDiagram(MADRING, "main-grandstand")).toBeNull()
+    expect(
+      grandstandDiagram(MADRING, "turn-10-las-carcavas-zone-e")?.stem
+    ).toBe("madring-turn-10")
+    expect(grandstandDiagram(MADRING, "pelouse-zone-e")?.stem).toBe(
+      "madring-pelouse"
+    )
   })
 
   it("renders sized, lazy, themed images with the map credit", () => {

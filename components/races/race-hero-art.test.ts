@@ -93,8 +93,7 @@ const MADRID = {
 const MAP_PAGES = [
   ["qatar-1812km-2026-wec-2026", LUSAIL],
   ["qatar-1812km-2027-wec-2027", LUSAIL],
-  ["spanish-grand-prix-2026-f1-2026", MADRID],
-  ["spanish-grand-prix-2027-f1-2027", MADRID]
+  ["spanish-grand-prix-2026-f1-2026", MADRID]
 ] as const
 
 describe("map illustration heroes", () => {
@@ -155,12 +154,23 @@ describe("map illustration heroes", () => {
     expect(raceHeroOutline("Madring")).toBeNull()
   })
 
-  it("covers exactly the four pages", () => {
+  it("covers exactly the three map-hero pages", () => {
     expect(
       RACE_HERO_MAPS.flatMap(map => map.races.map(entry => entry.slug))
     ).toEqual(MAP_PAGES.map(([slug]) => slug))
+    expect(raceHeroMap("spanish-grand-prix-2027-f1-2027")).toBeNull()
     expect(raceHeroMap("grand-prix-of-qatar-2026-motogp-2026")).toBeNull()
     expect(raceHeroMap(null)).toBeNull()
+  })
+
+  it("opens Spanish Grand Prix 2027 with the credited IFEMA Madrid photograph", () => {
+    const html = hero(race("spanish-grand-prix-2027-f1-2027", "Madring", "f1"))
+    expect(html).toContain("madring-ifema-madrid.webp")
+    expect(html).toContain("Siobhan Leachman")
+    expect(html).toContain("CC0")
+    expect(html).not.toContain("placeholder.jpg")
+    expect(html).not.toContain("data-race-hero-map")
+    expectNoPlaceholder(html, "spanish-grand-prix-2027-f1-2027")
   })
 
   it("ships WebP only", () => {

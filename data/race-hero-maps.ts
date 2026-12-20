@@ -85,10 +85,6 @@ export const RACE_HERO_MAPS: readonly RaceHeroMap[] = [
       {
         slug: "spanish-grand-prix-2026-f1-2026",
         name: "Spanish Grand Prix 2026"
-      },
-      {
-        slug: "spanish-grand-prix-2027-f1-2027",
-        name: "Spanish Grand Prix 2027"
       }
     ],
     wide: themed("madrid-ifema-map", "wide", 1600, 900),
