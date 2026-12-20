@@ -31,15 +31,15 @@ export const f1WhichDayToGoFaq = {
       name: "Is the British Grand Prix a Sprint weekend in 2027?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. The official timetable runs Practice 1 and Sprint Qualifying on Friday, July 2, the Sprint and qualifying on Saturday, July 3, and the race on Sunday, July 4, 2027, with times to be confirmed."
+        text: "Yes. Practice 1 starts at 12:30 and Sprint Qualifying at 16:30 on Friday, July 2. The Sprint starts at 12:00 and qualifying at 16:00 on Saturday, July 3. The race starts at 15:00 on Sunday, July 4, 2027. All times are UK local time."
       }
     },
     {
       "@type": "Question",
-      name: "What time does the F1 race start?",
+      name: "What time does the F1 race start in 2027?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Not published yet for 2027. The official race pages list the session times as to be confirmed."
+        text: "At Silverstone, the Red Bull Ring and Spa-Francorchamps, the 2027 race starts at 15:00 local time, according to the official Formula 1 race pages. Start times differ by race, so check the page for your race on formula1.com."
       }
     },
     {
@@ -47,7 +47,7 @@ export const f1WhichDayToGoFaq = {
       name: "Is a weekend ticket cheaper per day than Sunday?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "At the three circuits we checked, yes. Austria is €56.67 a day against €155 for Sunday alone, Spa's Bronze area is €71.67 against €190, and Silverstone is £116.33 against £289. Checked December 7, 2026."
+        text: "At the three circuits we checked, yes. Austria is €56.67 a day against €155 for Sunday alone, Spa's Bronze area is €71.67 against €190, and Silverstone is £116.33 against £289. Checked December 20, 2026."
       }
     }
   ]

@@ -54,9 +54,9 @@ export const f1RaceTripCost2027Presentation: GuidePresentation = {
     },
     {
       label: "Prices checked",
-      value: "December 7, 2026",
+      value: "December 20, 2026",
       note: "Each price is for the 2027 race",
-      sources: ["Checked December 7, 2026", "Each is for the 2027 race"]
+      sources: ["Checked December 20, 2026", "Each is for the 2027 race"]
     }
   ],
   afterHeading: {
@@ -82,21 +82,17 @@ export const f1RaceTripCost2027Presentation: GuidePresentation = {
               { label: "Spa-Francorchamps, Bronze area", value: "€215" },
               { label: "Silverstone, Friday–Sunday", value: "£349" }
             ],
-            note: "The official F1 ticket store lists a three-day general admission pass for Silverstone at £490, checked December 7, 2026."
+            note: "The official F1 ticket store lists a three-day general admission pass for Silverstone at £490, with no tickets available, checked December 20, 2026."
           },
           {
             eyebrow: "Cheapest weekend reserved seat listed",
             title: "Reserved seat",
             rows: [
-              {
-                label:
-                  "Red Bull Ring, Red Bull J and K, and L, M and N grandstands",
-                value: "€290"
-              },
+              { label: "Red Bull Ring, T 10", value: "€435" },
               { label: "Spa-Francorchamps, Silver 5", value: "€365" },
               { label: "Silverstone, Stirling A, uncovered", value: "£635" }
             ],
-            note: "The Silverstone figure is from the official F1 ticket shop. The dearest stand on that page was £1,161, both November 28, 2026."
+            note: "The Silverstone figure is from the official F1 ticket store. Hamilton Straight A, the dearest stand on that page at £1,161, is sold out. Both checked December 20, 2026."
           },
           {
             eyebrow: "Silverstone, for scale",
@@ -143,7 +139,7 @@ export const f1RaceTripCost2027Presentation: GuidePresentation = {
             title: "Austria, Red Bull Ring (€)",
             bars: [
               { label: "General admission", value: 170, display: "€170" },
-              { label: "Reserved seat", value: 290, display: "€290" }
+              { label: "Reserved seat", value: 435, display: "€435" }
             ]
           },
           {
@@ -180,7 +176,7 @@ export const f1RaceTripCost2027Presentation: GuidePresentation = {
                   "£8 per person, per day, return, plus a £10 pass for each vehicle"
               }
             ],
-            note: "Shuttle fares are for bookings made before March 31, 2027. Checked December 7, 2026."
+            note: "Shuttle fares are for bookings made before March 31, 2027. Checked December 20, 2026."
           },
           {
             title: "Spa-Francorchamps",
@@ -188,12 +184,13 @@ export const f1RaceTripCost2027Presentation: GuidePresentation = {
             rows: [
               {
                 label: "Camping, weekend",
-                value: "€325 for a 40 m² pitch for two people; €375 for three, €425 for four, €475 for five"
+                value:
+                  "Green Zone 40 m² pitch from €325 (2 to 5 people); Yellow Zone €375 for three, €425 for four, €475 for five"
               },
               { label: "Car park", value: "€25 a day" },
               { label: "Park and Ride", value: "€0 a day" }
             ],
-            note: "Camping prices checked December 13, 2026."
+            note: "Camping prices checked December 20, 2026."
           },
           {
             title: "Red Bull Ring",
@@ -201,15 +198,15 @@ export const f1RaceTripCost2027Presentation: GuidePresentation = {
             rows: [
               {
                 label: "Camping, four nights",
-                value: "From €271 (Grey, two people)"
+                value: "From €330 for two people"
               },
               { label: "Visitor parking", value: "Free" },
               {
-                label: "Shuttle from Graz",
-                value: "€49 per person, return, per day"
+                label: "Shuttle",
+                value: "2027 fares only shown inside the booking flow"
               }
             ],
-            note: "Camping is for Thursday, July 8 to Monday, July 12, 2027. Checked December 7, 2026."
+            note: "Camping is for Thursday, July 8 to Monday, July 12, 2027. Checked December 20, 2026."
           }
         ]
       }
@@ -242,7 +239,7 @@ export const f1RaceTripCost2027Presentation: GuidePresentation = {
             ],
             totalLabel: "Subtotal for the three listed lines",
             totalDisplay: "£578",
-            note: "2027, £, December 7, 2026."
+            note: "2027, £, December 20, 2026."
           },
           {
             title: "Spa-Francorchamps, one adult, camping with a shared pitch",
@@ -261,7 +258,7 @@ export const f1RaceTripCost2027Presentation: GuidePresentation = {
             ],
             totalLabel: "Subtotal for the three listed lines",
             totalDisplay: "€377.50",
-            note: "2027, €, December 7, 2026."
+            note: "2027, €, December 20, 2026."
           }
         ]
       }
