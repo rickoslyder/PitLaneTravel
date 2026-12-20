@@ -6,6 +6,7 @@ This server page is the marketing homepage.
 
 import { Suspense } from "react"
 import { Metadata } from "next"
+import { getCircuitsAction } from "@/actions/db/circuits-actions"
 import { getRacesAction } from "@/actions/db/races-actions"
 import { listRaceIdsWithTicketListingsAction } from "@/actions/db/ticket-listing-actions"
 import { CircuitsFeature } from "@/components/home/circuits-feature"
@@ -192,7 +193,10 @@ async function HomeBelow({ racesPromise }: { racesPromise: RacesPromise }) {
   const upcomingRaces = (races ?? []).filter(race =>
     isActiveRaceStatus(race.status)
   )
-  const ticketed = await listRaceIdsWithTicketListingsAction()
+  const [ticketed, { data: circuits }] = await Promise.all([
+    listRaceIdsWithTicketListingsAction(),
+    getCircuitsAction()
+  ])
   const now = new Date()
 
   return (
@@ -201,7 +205,9 @@ async function HomeBelow({ racesPromise }: { racesPromise: RacesPromise }) {
         <UpcomingRaces shelf={buildHomeShelf(upcomingRaces, ticketed)} />
       ) : null}
       <SeatFeature races={upcomingRaces} now={now} />
-      <CircuitsFeature circuits={buildHomeCircuits(upcomingRaces, now)} />
+      <CircuitsFeature
+        circuits={buildHomeCircuits(upcomingRaces, now, circuits ?? [])}
+      />
       <section
         id="start"
         className="hp-section hp-stone"

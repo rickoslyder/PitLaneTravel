@@ -36,7 +36,7 @@ function FooterGroup({
 }) {
   return (
     <details
-      className="group border-b md:border-b-0"
+      className="group border-b md:border-b-0 lg:row-span-2"
       data-open-from="640"
       data-follow-resize=""
       suppressHydrationWarning
@@ -65,13 +65,13 @@ export function SiteFooter({
   const copy = brandCopy(packagesLive)
   return (
     <footer className="border-t">
-      <div className="max-w-page px-gutter mx-auto py-8 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 md:gap-x-8 md:gap-y-6 lg:grid-cols-5">
+      <div className="max-w-page px-gutter mx-auto py-8 lg:py-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 md:gap-x-8 md:gap-y-6 lg:grid-cols-5 lg:gap-y-0">
           <div className="pb-3 md:pb-0">
-            <h2 className="text-base font-semibold md:text-lg">
+            <h2 className="flex items-center text-base font-semibold md:min-h-11 md:text-lg">
               About {brand.name}
             </h2>
-            <p className="text-muted-foreground mt-2 text-sm md:mt-4">
+            <p className="text-muted-foreground mt-2 text-sm md:mt-0">
               {packagesLive
                 ? copy.positioningShort
                 : "Race weekend guides. We link you to the official ticket seller and don't sell tickets ourselves."}
@@ -111,8 +111,10 @@ export function SiteFooter({
             </li>
           </FooterGroup>
 
-          <div className="pt-3 md:pt-0">
-            <h2 className="text-base font-semibold md:text-lg">Legal</h2>
+          <div className="pt-3 md:pt-0 lg:row-span-2">
+            <h2 className="flex items-center text-base font-semibold md:min-h-11 md:text-lg">
+              Legal
+            </h2>
             <ul className="flex flex-wrap gap-x-5 text-sm lg:flex-col">
               <li>
                 <FooterLink href="/privacy">Privacy policy</FooterLink>
@@ -127,12 +129,12 @@ export function SiteFooter({
               ))}
             </ul>
           </div>
+
+          <p className="text-muted-foreground order-last mt-4 border-t pt-4 text-center text-sm md:col-span-3 md:text-left lg:col-span-1 lg:col-start-1 lg:row-start-2 lg:mt-0 lg:self-end lg:border-t-0 lg:pt-0">
+            © {new Date().getFullYear()} {brand.name}. All rights reserved.
+          </p>
         </div>
         <OpenFromBreakpoint />
-
-        <p className="text-muted-foreground mt-4 border-t pt-4 text-center text-sm md:text-left lg:mt-8 lg:pt-8">
-          © {new Date().getFullYear()} {brand.name}. All rights reserved.
-        </p>
       </div>
     </footer>
   )

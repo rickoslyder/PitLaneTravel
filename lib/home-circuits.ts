@@ -20,6 +20,7 @@ import {
   formatIsoCalendarDay,
   formatRaceCalendarDate
 } from "@/lib/race-datetime"
+import { slugify } from "@/lib/series"
 import type { RaceWithCircuitAndSeries } from "@/types/database"
 
 export type HomeCircuitPhoto = {
@@ -74,62 +75,65 @@ function nearestAirport(slug: string): string | null {
 
 export function buildHomeCircuits(
   races: readonly RaceWithCircuitAndSeries[],
-  now: Date
+  now: Date,
+  /** The stored circuits. A guide route answers only for a circuit in them. */
+  storedCircuits: readonly { name: string }[]
 ): HomeCircuitEntry[] {
   const checked = formatIsoCalendarDay(HOME_CIRCUITS_CHECKED_ON)
-  return HOME_CIRCUITS.filter(entry => hasGrandstandGuide(entry.slug)).map(
-    entry => {
-      const profile = FEATURED_CIRCUIT_PROFILES.find(
-        item => item.id === entry.profileId
-      )!
-      const next = selectNextRaceForCircuit(races, profile)
-      const race = next?.series?.slug === "f1" ? next : undefined
-      const facts: HomeCircuitEntry["facts"] = []
+  const stored = new Set(storedCircuits.map(circuit => slugify(circuit.name)))
+  return HOME_CIRCUITS.filter(
+    entry => stored.has(entry.slug) && hasGrandstandGuide(entry.slug)
+  ).map(entry => {
+    const profile = FEATURED_CIRCUIT_PROFILES.find(
+      item => item.id === entry.profileId
+    )!
+    const next = selectNextRaceForCircuit(races, profile)
+    const race = next?.series?.slug === "f1" ? next : undefined
+    const facts: HomeCircuitEntry["facts"] = []
 
-      if (race) {
-        const date = formatRaceCalendarDate(
-          race.date,
-          undefined,
-          race.circuit?.timezone_id
-        )
-        facts.push({
-          label: "Next F1 race",
-          value: race.is_sprint_weekend ? `${date} · Sprint weekend` : date
-        })
-      } else if (entry.fallback.raceDate > now.toISOString().slice(0, 10)) {
-        facts.push({
-          label: "Next F1 race",
-          value: `${formatIsoCalendarDay(entry.fallback.raceDate)} (checked ${checked})`
-        })
-      }
-
-      const status = race ? homeTicketStatus(race, false) : null
-      const statusCheck = officialTicketStatusEntry(race?.slug)?.checkedOn
+    if (race) {
+      const date = formatRaceCalendarDate(
+        race.date,
+        undefined,
+        race.circuit?.timezone_id
+      )
       facts.push({
-        label: "Tickets",
-        value:
-          status && statusCheck
-            ? `${status.chipLabel} (checked ${formatIsoCalendarDay(statusCheck)})`
-            : `${entry.fallback.tickets} (checked ${checked})`
+        label: "Next F1 race",
+        value: race.is_sprint_weekend ? `${date} · Sprint weekend` : date
       })
+    } else if (entry.fallback.raceDate > now.toISOString().slice(0, 10)) {
       facts.push({
-        label: "Nearest airport",
-        value:
-          nearestAirport(entry.slug) ??
-          `${entry.fallback.airport} (checked ${checked})`
+        label: "Next F1 race",
+        value: `${formatIsoCalendarDay(entry.fallback.raceDate)} (checked ${checked})`
       })
-
-      return {
-        slug: entry.slug,
-        name: entry.name,
-        location: entry.location,
-        description: entry.description,
-        photo: circuitPhoto(entry),
-        facts,
-        race: race
-          ? { name: race.name, href: `/races/${race.slug || race.id}` }
-          : null
-      }
     }
-  )
+
+    const status = race ? homeTicketStatus(race, false) : null
+    const statusCheck = officialTicketStatusEntry(race?.slug)?.checkedOn
+    facts.push({
+      label: "Tickets",
+      value:
+        status && statusCheck
+          ? `${status.chipLabel} (checked ${formatIsoCalendarDay(statusCheck)})`
+          : `${entry.fallback.tickets} (checked ${checked})`
+    })
+    facts.push({
+      label: "Nearest airport",
+      value:
+        nearestAirport(entry.slug) ??
+        `${entry.fallback.airport} (checked ${checked})`
+    })
+
+    return {
+      slug: entry.slug,
+      name: entry.name,
+      location: entry.location,
+      description: entry.description,
+      photo: circuitPhoto(entry),
+      facts,
+      race: race
+        ? { name: race.name, href: `/races/${race.slug || race.id}` }
+        : null
+    }
+  })
 }

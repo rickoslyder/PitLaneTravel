@@ -814,7 +814,7 @@ a.hp-next:focus-visible,
 /* Circuits. */
 .hp-circuit-grid {
   display: grid;
-  gap: 24px;
+  gap: 16px;
 }
 
 .hp-circuit {
@@ -1107,4 +1107,123 @@ a.hp-next:focus-visible,
   align-items: center;
   gap: 0.75rem 1.5rem;
   margin-top: 1.25rem;
+}
+
+/* Phones: tighter rows so each section stays short. */
+@media (max-width: 639px) {
+  .hp-page .hp-section .rg-lead,
+  .hp-page .hp-compare .rg-lead {
+    font-size: 1rem;
+  }
+
+  .hp-circuit-grid {
+    gap: 12px;
+  }
+
+  .hp-circuit {
+    column-gap: 12px;
+    padding-top: 10px;
+  }
+
+  .hp-circuit .rg-h3 {
+    font-size: 1.125rem;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+  }
+
+  .hp-circuit-desc {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  .hp-credit-source {
+    display: none;
+  }
+
+  .hp-circuit .hp-links {
+    justify-content: space-between;
+    column-gap: 0.5rem;
+  }
+
+  .hp-circuit .hp-arrow {
+    gap: 0.25rem;
+  }
+
+  .hp-circuit .rg-link,
+  .hp-door .rg-link {
+    font-size: 0.875rem;
+  }
+
+  .hp-note {
+    margin-top: 8px;
+  }
+
+  .hp-trust,
+  .hp-faq {
+    margin-top: 24px;
+  }
+
+  .hp-faq {
+    padding-top: 24px;
+  }
+
+  .hp-trust-head {
+    padding: 16px 20px;
+  }
+
+  .hp-trust-head .rg-h2 {
+    font-size: 1.5rem;
+  }
+
+  .hp-trust-body {
+    padding: 16px 20px 8px;
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hp-circuit-grid {
+    gap: 24px;
+  }
+
+  .hp-compare .rg-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 48px;
+    align-items: end;
+  }
+
+  .hp-compare .rg-wrap > * {
+    grid-column: 1;
+  }
+
+  .hp-compare-actions {
+    grid-column: 2 !important;
+    grid-row: 2 / span 2;
+    margin-top: 0;
+  }
+}
+
+/* Tablets: the photograph sits beside its text, so three entries stay short. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hp-circuit {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 20px;
+  }
+
+  .hp-circuit-media {
+    grid-row: 1 / -1;
+    width: 240px;
+    aspect-ratio: 4 / 3;
+    margin-bottom: 0;
+  }
+
+  .hp-circuit .hp-circuit-text,
+  .hp-circuit .hp-facts,
+  .hp-circuit .hp-links {
+    grid-column: 2;
+  }
 }

@@ -58,8 +58,11 @@ export function CircuitsFeature({
                     <a href={circuit.photo.licenceUrl} rel="license">
                       {circuit.photo.licence}
                     </a>{" "}
-                    (cropped), via{" "}
-                    <a href={circuit.photo.sourceUrl}>Wikimedia Commons</a>
+                    (cropped)
+                    <span className="hp-credit-source">
+                      , via{" "}
+                      <a href={circuit.photo.sourceUrl}>Wikimedia Commons</a>
+                    </span>
                   </p>
                 ) : null}
               </div>

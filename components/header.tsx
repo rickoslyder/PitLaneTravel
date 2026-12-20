@@ -119,7 +119,7 @@ export default function Header() {
         <div className="flex min-w-0 items-center">
           <Link
             href="/"
-            className="flex min-w-0 items-center gap-2 hover:opacity-80"
+            className="flex min-h-11 min-w-0 items-center gap-2 hover:opacity-80"
           >
             <Flag
               aria-hidden="true"
