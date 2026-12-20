@@ -218,8 +218,8 @@ export function NascarWeekendGuide({
     return (
       <div id={SECTION_IDS.tickets} className="min-w-0 space-y-2">
         <p className="text-muted-foreground max-w-[70ch] text-sm">
-          We have not read the {track.name} ticket page, so no prices or sale
-          dates are shown here. The venue&apos;s own site has them.
+          Prices and on-sale dates are not listed here yet. Check {track.name}
+          &apos;s official site for current ticket details.
         </p>
         {track.siteUrl ? (
           <a
