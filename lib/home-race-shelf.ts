@@ -156,8 +156,7 @@ export function selectAllShelfRaces(
       .filter(race => race.series?.slug === slug)
       .map(race => ({ race, photo: venuePhoto(race)?.src ?? null }))
       .sort(
-        (a, b) =>
-          Number(!a.photo) - Number(!b.photo) || byDate(a.race, b.race)
+        (a, b) => Number(!a.photo) - Number(!b.photo) || byDate(a.race, b.race)
       )
     const pick = queue.find(entry => !entry.photo || !used.has(entry.photo))
     if (!pick) continue

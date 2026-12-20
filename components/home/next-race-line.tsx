@@ -14,9 +14,9 @@ export type NextRace = {
 export function NextRaceLine({ race }: { race: NextRace }) {
   return (
     <Link className="hp-next" href={race.href}>
-      <span className="hp-next-label">Next race</span>{" "}
-      <span>{race.name}</span> <span aria-hidden="true">·</span>{" "}
-      <span>{race.dateLabel}</span> <span aria-hidden="true">·</span>{" "}
+      <span className="hp-next-label">Next race</span> <span>{race.name}</span>{" "}
+      <span aria-hidden="true">·</span> <span>{race.dateLabel}</span>{" "}
+      <span aria-hidden="true">·</span>{" "}
       <span className="hp-next-status">
         {race.tone === "green" || race.tone === "amber" ? (
           <span className="hp-dot" data-tone={race.tone} aria-hidden="true" />

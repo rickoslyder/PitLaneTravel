@@ -13,8 +13,8 @@ export function CompareCta() {
           Compare two race weekends
         </h2>
         <p className="rg-lead">
-          Add up to three races and see series, date, circuit, sprint weekend and
-          ticket status side by side.
+          Add up to three races and see series, date, circuit, sprint weekend
+          and ticket status side by side.
         </p>
         <div className="hp-compare-actions">
           <Link className="rg-btn rg-btn-ink" href="/races/compare">

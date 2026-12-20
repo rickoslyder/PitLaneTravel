@@ -61,8 +61,7 @@ function circuitPhoto(entry: HomeCircuitContent): HomeCircuitPhoto | null {
 
 /** "Nice Côte d'Azur, 19 miles (30 km)", from the circuit page's records. */
 function nearestAirport(slug: string): string | null {
-  const airports =
-    getCircuitTravelContent(slug)?.keyFacts.nearestAirports ?? []
+  const airports = getCircuitTravelContent(slug)?.keyFacts.nearestAirports ?? []
   let best: { name: string; km: number } | null = null
   for (const airport of airports) {
     const km = airportDistanceKilometres(airport.distance)

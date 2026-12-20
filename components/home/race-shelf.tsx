@@ -2,13 +2,7 @@
 
 import Link from "next/link"
 import { ArrowRight, CalendarDays, Info, MapPin } from "lucide-react"
-import {
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type KeyboardEvent
-} from "react"
+import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
 import {
   CreditLinks,
@@ -135,8 +129,7 @@ export function RaceShelf({ shelf }: { shelf: HomeShelf }) {
   const railRef = useRef<HTMLDivElement>(null)
   const panelId = useId()
   const tabId = (slug: string) => `${panelId}-${slug}`
-  const active =
-    shelf.tabs.find(tab => tab.slug === selected) ?? shelf.tabs[0]!
+  const active = shelf.tabs.find(tab => tab.slug === selected) ?? shelf.tabs[0]!
 
   const updateFade = () => {
     const list = listRef.current

@@ -69,7 +69,7 @@ test.describe("accessibility", () => {
     const response = await page.goto("/")
     expect(response?.ok()).toBeTruthy()
 
-    const menu = page.getByRole("button", { name: "Menu", exact: true })
+    const menu = page.getByRole("button", { name: /^(Open|Close) menu$/ })
     await expect(page.locator('nav[aria-label="Main"]')).toHaveCount(1)
     await expect(menu).toBeVisible()
     await expect(menu).toHaveAttribute("aria-expanded", "false")
@@ -86,7 +86,7 @@ test.describe("accessibility", () => {
     const outside = await page.evaluate(() => {
       const inert = (el: Element | null) => Boolean(el?.closest("[inert]"))
       const signUp = [...document.querySelectorAll("button")].find(
-        button => button.textContent?.trim() === "Sign Up"
+        button => button.textContent?.trim() === "Sign up"
       )
       const theme = [...document.querySelectorAll("button")].find(button =>
         /Switch to (dark|light) theme/.test(
@@ -133,27 +133,23 @@ test.describe("accessibility", () => {
     ).toBeVisible()
   })
 
-  test("FAQ questions are buttons", async ({ page }) => {
-    const response = await page.goto("/")
-    expect(response?.ok()).toBeTruthy()
+  test("home FAQ rows are native disclosures, first open on wide screens", async ({
+    page
+  }) => {
+    for (const width of [1280, 390]) {
+      await page.setViewportSize({ width, height: 844 })
+      const response = await page.goto("/")
+      expect(response?.ok()).toBeTruthy()
 
-    const questions = page.locator("button[aria-controls^='faq-answer-']")
-    await expect.poll(async () => questions.count()).toBeGreaterThan(0)
-    const first = questions.first()
-    await first.evaluate(element =>
-      element.scrollIntoView({ block: "center", inline: "nearest" })
-    )
-    await expect(first).toHaveAttribute("type", "button")
-    await expect(first).toHaveAttribute("aria-expanded", "true")
-    const controls = await first.getAttribute("aria-controls")
-    expect(controls).toBeTruthy()
-    await expect(page.locator(`#${controls}`)).toBeVisible()
-    await expect(
-      page.locator("[aria-labelledby='faq-title'] [role='button']")
-    ).toHaveCount(0)
+      const rows = page.locator("#faq details")
+      await expect(rows).toHaveCount(5)
+      const first = rows.first()
+      await expect(first.locator("p")).toBeVisible({ visible: width >= 640 })
+      await expect(rows.nth(1).locator("p")).toBeHidden()
 
-    await first.click()
-    await expect(first).toHaveAttribute("aria-expanded", "false")
+      await rows.nth(1).locator("summary").click()
+      await expect(rows.nth(1).locator("p")).toBeVisible()
+    }
   })
 
   test("skip link is the first focusable control and moves focus to main", async ({
@@ -167,7 +163,10 @@ test.describe("accessibility", () => {
         page.getByRole("link", { name: "Skip to main content", exact: true })
       ).toBeFocused()
       await page.keyboard.press("Enter")
-      await expect(page.locator("#main-content")).toBeFocused()
+      // The home page skips to its headline.
+      await expect(
+        page.locator(path === "/" ? "#home-title" : "#main-content")
+      ).toBeFocused()
     }
   })
 
@@ -177,39 +176,25 @@ test.describe("accessibility", () => {
     }
   })
 
-  test("home carousel buttons are named and headings do not skip a level", async ({
+  test("home series tabs work from the keyboard and headings do not skip a level", async ({
     page
   }) => {
     const response = await page.goto("/")
     expect(response?.ok()).toBeTruthy()
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1)
-    await expect(
-      page.getByRole("heading", {
-        level: 2,
-        name: "Every race, one calendar",
-        exact: true
-      })
-    ).toBeVisible()
-    await expect(
-      page.getByRole("heading", {
-        level: 2,
-        name: "Know your seat",
-        exact: true
-      })
-    ).toBeVisible()
-    await expect(
-      page.getByRole("heading", {
-        level: 2,
-        name: "Get out on time",
-        exact: true
-      })
-    ).toBeVisible()
-    await expect(
-      page.getByRole("button", { name: "Show previous races", exact: true })
-    ).toBeVisible()
-    await expect(
-      page.getByRole("button", { name: "Show next races", exact: true })
-    ).toBeVisible()
+
+    const tabs = page.getByRole("tablist", { name: "Race series" })
+    const all = tabs.getByRole("tab", { name: "All", exact: true })
+    await expect(all).toHaveAttribute("aria-selected", "true")
+    await all.focus()
+    await page.keyboard.press("ArrowRight")
+    const next = tabs.getByRole("tab", { selected: true })
+    await expect(next).toBeFocused()
+    await expect(next).not.toHaveText("All")
+    await expect(page).toHaveURL(/\?series=/)
+    await page.keyboard.press("Home")
+    await expect(all).toHaveAttribute("aria-selected", "true")
+    await expect(page).not.toHaveURL(/\?series=/)
     await expectSequentialHeadings(page, "/")
   })
 
@@ -482,61 +467,8 @@ type AnswerSample = {
   inlineHeight: string
 }
 
-async function readAnswer(
-  page: Page,
-  answerId: string
-): Promise<AnswerSample | null> {
-  return page.evaluate(id => {
-    const element = document.getElementById(id)
-    if (!element) return null
-    const style = getComputedStyle(element)
-    return {
-      height: element.getBoundingClientRect().height,
-      scrollHeight: element.scrollHeight,
-      opacity: Number(style.opacity),
-      inlineHeight: element.style.height
-    }
-  }, answerId)
-}
-
-async function sampleAnswerHeights(
-  page: Page,
-  answerId: string,
-  click: () => Promise<void>
-): Promise<number[]> {
-  const pending = page.evaluate(
-    id =>
-      new Promise<number[]>(resolve => {
-        const samples: number[] = []
-        let started = 0
-        const giveUp = window.setTimeout(() => resolve(samples), 5000)
-        const tick = () => {
-          const element = document.getElementById(id)
-          if (!element) {
-            requestAnimationFrame(tick)
-            return
-          }
-          if (started === 0) started = performance.now()
-          samples.push(element.getBoundingClientRect().height)
-          if (performance.now() - started < 400) {
-            requestAnimationFrame(tick)
-            return
-          }
-          window.clearTimeout(giveUp)
-          resolve(samples)
-        }
-        requestAnimationFrame(tick)
-      }),
-    answerId
-  )
-  await click()
-  return pending
-}
-
 test.describe("reduced motion", () => {
-  test("scrolls instantly and expands FAQ answers without a height animation", async ({
-    page
-  }) => {
+  test("scrolls instantly", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" })
     const response = await page.goto("/")
     expect(response?.ok()).toBeTruthy()
@@ -547,70 +479,11 @@ test.describe("reduced motion", () => {
     }))
     expect(scrolling.body).toBe("auto")
     expect(scrolling.root).toBe("auto")
-
-    await page.keyboard.press("Tab")
-    await expect(
-      page.getByRole("link", { name: "Skip to main content", exact: true })
-    ).toBeFocused()
-    await page.keyboard.press("Enter")
-    await expect(page.locator("#main-content")).toBeFocused()
-
-    const questions = page.locator("button[aria-controls^='faq-answer-']")
-    await expect.poll(async () => questions.count()).toBeGreaterThan(1)
-
-    const entrance = await page.evaluate(() => {
-      const heading = document.getElementById("faq-title")
-      const root = heading?.parentElement
-      if (!root) return null
-      const style = getComputedStyle(root)
-      return { opacity: Number(style.opacity), transform: style.transform }
-    })
-    expect(entrance?.opacity).toBeGreaterThan(0.99)
-    expect(["none", "matrix(1, 0, 0, 1, 0, 0)"]).toContain(entrance?.transform)
-
-    const closed = questions.nth(1)
-    await closed.evaluate(element =>
-      element.scrollIntoView({
-        block: "center",
-        inline: "nearest",
-        behavior: "instant"
-      })
-    )
-    await expect(closed).toHaveAttribute("aria-expanded", "false")
-    const controls = await closed.getAttribute("aria-controls")
-    expect(controls).toBeTruthy()
-
-    await expect
-      .poll(async () =>
-        closed
-          .locator("svg")
-          .evaluate(element => getComputedStyle(element).transitionDuration)
-      )
-      .toBe("0s")
-
-    const answerId = controls!
-    const samples = await sampleAnswerHeights(page, answerId, () =>
-      closed.click()
-    )
-    const panel = page.locator(`#${answerId}`)
-    await expect(panel).toBeVisible()
-    const settled = await readAnswer(page, answerId)
-    expect(settled).not.toBeNull()
-    expect(settled!.opacity).toBeGreaterThan(0.99)
-    expect(settled!.height).toBeGreaterThan(20)
-    expect(Math.abs(settled!.height - settled!.scrollHeight)).toBeLessThan(2)
-
-    const present = samples.filter(height => height > 0)
-    expect(present, samples.join(",")).toHaveLength(samples.length)
-    expect(present.length).toBeGreaterThan(2)
-    const spread = Math.max(...present) - Math.min(...present)
-    expect(spread).toBeLessThan(1)
-    await expect(panel.locator("p")).not.toBeEmpty()
   })
 })
 
 test.describe("motion allowed", () => {
-  test("smooth-scrolls and animates FAQ answer height", async ({ page }) => {
+  test("smooth-scrolls", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "no-preference" })
     const response = await page.goto("/")
     expect(response?.ok()).toBeTruthy()
@@ -621,49 +494,9 @@ test.describe("motion allowed", () => {
     }))
     expect(scrolling.body).toBe("smooth")
     expect(scrolling.root).toBe("auto")
-
-    const questions = page.locator("button[aria-controls^='faq-answer-']")
-    await expect.poll(async () => questions.count()).toBeGreaterThan(1)
-    const closed = questions.nth(1)
-    await closed.evaluate(element =>
-      element.scrollIntoView({
-        block: "center",
-        inline: "nearest",
-        behavior: "instant"
-      })
-    )
-    await expect(closed).toHaveAttribute("aria-expanded", "false")
-    const controls = await closed.getAttribute("aria-controls")
-    expect(controls).toBeTruthy()
-
-    const chevronDuration = await closed
-      .locator("svg")
-      .evaluate(element => getComputedStyle(element).transitionDuration)
-    expect(parseFloat(chevronDuration)).toBeGreaterThan(0)
-
-    const samples = await sampleAnswerHeights(page, controls!, () =>
-      closed.click()
-    )
-    const present = samples.filter(height => height > 0)
-    expect(present.length, samples.join(",")).toBeGreaterThan(2)
-    const spread = Math.max(...present) - Math.min(...present)
-    expect(spread, samples.join(",")).toBeGreaterThan(8)
-
-    const panel = page.locator(`#${controls}`)
-    await expect(panel).toBeVisible()
-    await expect
-      .poll(async () => {
-        const sample = await readAnswer(page, controls!)
-        if (!sample) return false
-        return (
-          sample.opacity > 0.99 &&
-          sample.height > 20 &&
-          Math.abs(sample.height - sample.scrollHeight) < 2
-        )
-      })
-      .toBe(true)
   })
 })
+
 async function scrollToAndRest(page: Page, top: number) {
   await page.evaluate(y => {
     return new Promise<void>(resolve => {
@@ -958,7 +791,7 @@ test.describe("mobile chrome at 360x676", () => {
     })
     await expect(privacy).toBeVisible()
 
-    await page.getByRole("button", { name: "Menu", exact: true }).click()
+    await page.getByRole("button", { name: /^(Open|Close) menu$/ }).click()
     await page
       .locator("#mobile-nav")
       .getByRole("link", { name: "Races", exact: true })
@@ -976,7 +809,7 @@ test.describe("mobile chrome at 360x676", () => {
         page.getByRole("link", { name: "PitLane Travel", exact: true })
       ).toBeVisible()
       await expect(
-        page.getByRole("button", { name: "Menu", exact: true })
+        page.getByRole("button", { name: /^(Open|Close) menu$/ })
       ).toBeVisible()
       await expect(
         page.getByRole("button", { name: "Toggle Sidebar" })
@@ -1349,9 +1182,10 @@ test.describe("circuit hubs for every series", () => {
     await expectSequentialHeadings(page, "/circuits?series=motogp")
     await expect(listed(formulaOneHub)).toHaveCount(1)
     await expect(listed(formulaEHub)).toHaveCount(0)
-    await expect(
-      page.locator('link[rel="canonical"]')
-    ).toHaveAttribute("href", "https://www.pitlanetravel.com/circuits")
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+      "href",
+      "https://www.pitlanetravel.com/circuits"
+    )
     const overflow = await page.evaluate(
       () =>
         document.documentElement.scrollWidth -
@@ -1420,13 +1254,15 @@ test.describe("dark mode contrast", () => {
     async function openDark(path: string) {
       // Start each path from the light theme so SSR and hydration match.
       // A dark localStorage value from a previous path would mismatch.
-      await page.evaluate(() => {
-        try {
-          localStorage.setItem("theme", "light")
-        } catch {
-          // First navigation may have no origin yet.
-        }
-      }).catch(() => undefined)
+      await page
+        .evaluate(() => {
+          try {
+            localStorage.setItem("theme", "light")
+          } catch {
+            // First navigation may have no origin yet.
+          }
+        })
+        .catch(() => undefined)
       await page.goto(path)
       const toggle = page.getByRole("button", {
         name: /Switch to (dark|light) theme/
@@ -1493,9 +1329,7 @@ test.describe("newsletter signup route", () => {
       page.locator('header a[href="/newsletter"], footer a[href="/newsletter"]')
     ).toHaveCount(0)
     await expect(
-      page.locator(
-        'a[href="/updates"], a[href="/newsletter/issues"]'
-      )
+      page.locator('a[href="/updates"], a[href="/newsletter/issues"]')
     ).toHaveCount(0)
 
     if (!enabled) {
@@ -1535,20 +1369,22 @@ test.describe("newsletter signup route", () => {
       const toggle = page.getByRole("button", {
         name: /Switch to (dark|light) theme/
       })
-      if ((await toggle.getAttribute("aria-label")) === "Switch to dark theme") {
+      if (
+        (await toggle.getAttribute("aria-label")) === "Switch to dark theme"
+      ) {
         await toggle.click()
       }
       await expect(page.locator("html")).toHaveClass(/dark/)
 
-      const darkAudit = await new AxeBuilder({ page })
-        .include("main")
-        .analyze()
+      const darkAudit = await new AxeBuilder({ page }).include("main").analyze()
       expect(
         darkAudit.violations,
         `dark ${viewport.width}px axe violations`
       ).toEqual([])
 
-      if ((await toggle.getAttribute("aria-label")) === "Switch to light theme") {
+      if (
+        (await toggle.getAttribute("aria-label")) === "Switch to light theme"
+      ) {
         await toggle.click()
       }
     }

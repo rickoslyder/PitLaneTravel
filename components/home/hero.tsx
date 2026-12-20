@@ -71,8 +71,8 @@ export function HeroContent({
       </div>
       <div className="hp-hero-body">
         <p className="rg-lead">
-          Go like you&apos;ve been before. Where to sit, how to get there and who
-          sells the tickets.
+          Go like you&apos;ve been before. Where to sit, how to get there and
+          who sells the tickets.
         </p>
         {nextRace === undefined ? (
           <div className="hp-next" aria-hidden="true" />

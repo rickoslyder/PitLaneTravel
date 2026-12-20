@@ -29,7 +29,11 @@ export function SeatFeature({
   const window = feature.windowEnds.filter(end => today > end).length
 
   return (
-    <section id="seats" className="hp-section hp-ink" aria-labelledby="seats-title">
+    <section
+      id="seats"
+      className="hp-section hp-ink"
+      aria-labelledby="seats-title"
+    >
       <div className="rg-wrap">
         <SectionHead
           eyebrow="Know your seat"

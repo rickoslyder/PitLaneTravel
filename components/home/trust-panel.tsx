@@ -25,7 +25,8 @@ export function TrustPanel({ packagesLive }: { packagesLive: boolean }) {
             : " That is the circuit's official box office or an authorised seller."}
         </p>
         <p className="rg-small">
-          Every ticket line names the seller and the date its status was checked.
+          Every ticket line names the seller and the date its status was
+          checked.
         </p>
         <Link className="rg-link hp-arrow" href="/faq">
           More about tickets and ticket status

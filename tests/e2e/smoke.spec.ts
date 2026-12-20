@@ -137,9 +137,7 @@ test.describe("production smoke", () => {
     ).toBeVisible()
 
     await tickets.click()
-    await expect(page).toHaveURL(
-      new RegExp(`/races/${E2E_RACE_SLUG}#tickets$`)
-    )
+    await expect(page).toHaveURL(new RegExp(`/races/${E2E_RACE_SLUG}#tickets$`))
     await expect(page.locator("#tickets")).toBeVisible()
     expect(outboundHops).toEqual([])
 
@@ -577,7 +575,7 @@ test.describe("production smoke", () => {
       .getByRole("button", { name: "Reject non-essential", exact: true })
       .click()
 
-    await assertImagelessRaceCard(page)
+    await assertImagelessHomeCard(page)
     await assertPageOmitsPlaceholderPhoto(page, "home 1440")
     const photo = page.locator("[data-race-card]", {
       has: page.getByRole("heading", { name: E2E_RACE_NAME, exact: true })
@@ -589,22 +587,7 @@ test.describe("production smoke", () => {
     expect(photoSrc).not.toContain("placeholder.jpg")
 
     await page.setViewportSize({ width: 375, height: 812 })
-    await expect(
-      page.getByRole("heading", {
-        name: E2E_RACE_IN_PROGRESS_NAME,
-        exact: true
-      })
-    ).toBeVisible()
-    const next = page.getByRole("button", {
-      name: "Show next races",
-      exact: true
-    })
-    await next.click()
-    await expect(
-      page.getByRole("heading", { name: E2E_RACE_NAME, exact: true })
-    ).toBeVisible()
-    await next.click()
-    await assertImagelessRaceCard(page)
+    await assertImagelessHomeCard(page)
     await assertPageOmitsPlaceholderPhoto(page, "home 375")
 
     for (const width of [375, 1440]) {
@@ -621,6 +604,23 @@ test.describe("production smoke", () => {
     }
   })
 })
+
+/** The home shelf draws an ink plate with the circuit name, never a photo. */
+async function assertImagelessHomeCard(page: Page): Promise<void> {
+  const card = page.locator("[data-race-card]", {
+    has: page.getByRole("heading", {
+      name: E2E_IMAGELESS_RACE_NAME,
+      exact: true
+    })
+  })
+  await card.scrollIntoViewIfNeeded()
+  await expect(card).toBeVisible()
+  await expect(card.locator(".hp-plate")).toContainText(
+    E2E_IMAGELESS_CIRCUIT_NAME
+  )
+  await expect(card.locator(".hp-chip-series")).toHaveText("Formula E")
+  await expect(card.locator("img")).toHaveCount(0)
+}
 
 async function assertImagelessRaceCard(page: Page): Promise<void> {
   const card = page.locator("[data-race-card]", {
@@ -661,20 +661,21 @@ test("home LCP image preload is in the document head once", async ({
   expect(headEnd).toBeGreaterThan(0)
   const head = html.slice(0, headEnd)
   const body = html.slice(headEnd)
-  const preloads = linkTags(html, "/images/home-hero-828.avif", "preload")
-  const headPreloads = linkTags(head, "/images/home-hero-828.avif", "preload")
-
-  expect(headPreloads).toHaveLength(1)
-  expect(preloads).toHaveLength(1)
-  const tag = headPreloads[0].toLowerCase()
-  expect(tag).toContain('as="image"')
-  expect(tag).toContain('type="image/avif"')
-  expect(tag).toContain('media="(max-width: 828px)"')
-  expect(tag).toContain('fetchpriority="high"')
-  expect(linkTags(body, "/images/home-hero-828.avif", "preload")).toHaveLength(
-    0
-  )
-  expect(body).toContain("/images/home-hero-828.avif")
+  // One preload for each side of 640px, both in the head.
+  for (const [file, media] of [
+    ["/images/home-hero-640.avif", "(max-width: 639px)"],
+    ["/images/home-hero-1600.avif", "(min-width: 640px)"]
+  ] as const) {
+    const headPreloads = linkTags(head, file, "preload")
+    expect(headPreloads, file).toHaveLength(1)
+    expect(linkTags(html, file, "preload"), file).toHaveLength(1)
+    const tag = headPreloads[0].toLowerCase()
+    expect(tag).toContain('as="image"')
+    expect(tag).toContain('type="image/avif"')
+    expect(tag).toContain(`media="${media}"`)
+    expect(tag).toContain('fetchpriority="high"')
+    expect(body).toContain(file)
+  }
 
   const images = imgTags(html)
   const high = images.filter(img =>
