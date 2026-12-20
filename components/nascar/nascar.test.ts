@@ -277,3 +277,13 @@ describe("NASCAR race page inside the shared layout", () => {
     }
   })
 })
+
+describe("NASCAR race facts distance", () => {
+  it("states no race distance while the feed holds its one-lap placeholder", () => {
+    const allStar = nascarWeekendBySlug(
+      "nascar-cup-series-all-star-race-nascar-2027"
+    )!
+    expect(nascarRaceFactsFor(allStar).circuit.laps).toBeNull()
+    expect(nascarRaceFactsFor(DAYTONA).circuit.laps).toBe(200)
+  })
+})
