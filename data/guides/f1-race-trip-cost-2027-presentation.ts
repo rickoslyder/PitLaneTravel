@@ -198,7 +198,7 @@ export const f1RaceTripCost2027Presentation: GuidePresentation = {
             rows: [
               {
                 label: "Camping, four nights",
-                value: "From €330 for two people"
+                value: "From €271 for two people (Grey, without electricity)"
               },
               { label: "Visitor parking", value: "Free" },
               {
