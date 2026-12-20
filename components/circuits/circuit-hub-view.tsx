@@ -322,49 +322,66 @@ function Hero({ hub }: { hub: CircuitHub }) {
   const { image, nextRaces, guideHref, websiteUrl } = hub.hero
   const night = image?.kind === "licensed" ? image.night : undefined
   return (
-    <section aria-labelledby="hero" className="min-w-0 space-y-4">
-      {night ? (
-        <div
-          className="relative flex aspect-[4/5] w-full max-w-4xl flex-col justify-end overflow-hidden rounded-lg bg-black md:aspect-video"
-          data-night-hero=""
-        >
-          <NightHeroImage photo={night} />
-          <HeroHeading hub={hub} onPhoto />
-          <div className="relative mt-2 px-2 md:px-6">
-            <NightHeroCredit photo={night} />
-          </div>
-        </div>
-      ) : (
-        <HeroHeading hub={hub} />
+    <section
+      aria-labelledby="hero"
+      className={cn(
+        "bg-card grid min-w-0 items-center gap-6 rounded-2xl border p-4 shadow-sm sm:p-6",
+        !night && (image || hub.geo) && "lg:grid-cols-[2fr_3fr]"
       )}
-      {nextRaces.length > 0 ? (
-        <ul>
-          {nextRaces.map(race => (
-            <li key={race.id}>
-              <Link href={race.href} className={`${TAP_LINK} font-medium`}>
-                {race.title}
+    >
+      <div className="min-w-0 space-y-4">
+        {night ? (
+          <div
+            className="relative flex aspect-[4/5] w-full max-w-4xl flex-col justify-end overflow-hidden rounded-lg bg-black md:aspect-video"
+            data-night-hero=""
+          >
+            <NightHeroImage photo={night} />
+            <HeroHeading hub={hub} onPhoto />
+            <div className="relative mt-2 px-2 md:px-6">
+              <NightHeroCredit photo={night} />
+            </div>
+          </div>
+        ) : (
+          <HeroHeading hub={hub} />
+        )}
+        {nextRaces.length > 0 ? (
+          <ul>
+            {nextRaces.map((race, index) => (
+              <li key={race.id} className="mb-3 space-y-1">
+                <Link
+                  href={race.href}
+                  className={cn(
+                    TAP_LINK,
+                    "font-semibold",
+                    index === 0 &&
+                      "bg-primary !text-primary-foreground rounded-lg px-4 py-3 hover:opacity-90"
+                  )}
+                >
+                  {index === 0 && "Next race: "}
+                  {race.title} <span aria-hidden="true">→</span>
+                </Link>
+                <p className="text-muted-foreground text-sm">
+                  {raceDetail(race)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        ) : null}
+        {guideHref || websiteUrl ? (
+          <p className="flex flex-wrap gap-x-6">
+            {guideHref ? (
+              <Link href={guideHref} className={TAP_LINK}>
+                Read the Formula 1 travel guide
               </Link>
-              <p className="text-muted-foreground text-sm">
-                {raceDetail(race)}
-              </p>
-            </li>
-          ))}
-        </ul>
-      ) : null}
-      {guideHref || websiteUrl ? (
-        <p className="flex flex-wrap gap-x-6">
-          {guideHref ? (
-            <Link href={guideHref} className={TAP_LINK}>
-              Read the Formula 1 travel guide
-            </Link>
-          ) : null}
-          {websiteUrl ? (
-            <ExternalLink href={websiteUrl} className={TAP_LINK}>
-              Circuit website
-            </ExternalLink>
-          ) : null}
-        </p>
-      ) : null}
+            ) : null}
+            {websiteUrl ? (
+              <ExternalLink href={websiteUrl} className={TAP_LINK}>
+                Circuit website
+              </ExternalLink>
+            ) : null}
+          </p>
+        ) : null}
+      </div>
       {night ? null : image?.kind === "licensed" && image.mobile ? (
         <ArtDirectedHero photo={image} mobilePhoto={image.mobile} />
       ) : image?.kind === "licensed" ? (
@@ -425,13 +442,13 @@ function Hero({ hub }: { hub: CircuitHub }) {
 function KeyFacts({ hub }: { hub: CircuitHub }) {
   return (
     <Section id="key-facts">
-      <dl className="bg-card divide-y rounded-lg border px-4">
+      <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {hub.keyFacts.map(fact => (
           <div
             key={fact.term}
-            className="flex flex-col gap-1 py-3 sm:flex-row sm:gap-4"
+            className="bg-card flex min-w-0 flex-col gap-2 rounded-xl border p-4 shadow-sm"
           >
-            <dt className="text-muted-foreground shrink-0 font-medium sm:w-40">
+            <dt className="text-muted-foreground text-sm font-semibold">
               {fact.term}
             </dt>
             <dd className="min-w-0 max-w-[70ch] break-words">
@@ -515,15 +532,7 @@ function Seating({ seating }: { seating: NonNullable<CircuitHub["seating"]> }) {
             {GRANDSTAND_PRICE_LEGEND}
           </p>
         ) : null}
-        {/* Diagrams need the full reading width, so those lists are one column. */}
-        <ul
-          className={cn(
-            "grid gap-3",
-            seating.stands.some(stand => stand.seatView)
-              ? "max-w-reading"
-              : "sm:grid-cols-2"
-          )}
-        >
+        <ul className="grid gap-4 sm:grid-cols-2">
           {seating.stands.map(stand => (
             <li
               key={stand.id}

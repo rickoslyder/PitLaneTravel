@@ -1,4 +1,12 @@
 import type { ReactNode } from "react"
+import {
+  BusFront,
+  Car,
+  Footprints,
+  MapPin,
+  TrainFront,
+  CircleCheck
+} from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -227,10 +235,25 @@ export function CircuitTravelFactCards({
       <AirportFacts travel={travel} />
       {hasTransit ? (
         <FactCard title="Getting around">
-          <ul className="list-disc space-y-1 pl-5">
-            {travel.keyFacts.transitOptions.map(option => (
-              <li key={option}>{option}</li>
-            ))}
+          <ul className="divide-y">
+            {travel.keyFacts.transitOptions.map(option => {
+              const Icon = /train|tram|rail|metro/i.test(option)
+                ? TrainFront
+                : /walk|foot/i.test(option)
+                  ? Footprints
+                  : /bus|shuttle/i.test(option)
+                    ? BusFront
+                    : Car
+              return (
+                <li className="flex gap-3 py-3" key={option}>
+                  <Icon
+                    aria-hidden
+                    className="text-primary mt-0.5 size-5 shrink-0"
+                  />
+                  <span>{option}</span>
+                </li>
+              )
+            })}
           </ul>
         </FactCard>
       ) : null}
@@ -238,9 +261,15 @@ export function CircuitTravelFactCards({
         <FactCard title="Where to stay">
           <ul className="space-y-2">
             {travel.keyFacts.stayAreas.map(area => (
-              <li key={area.name}>
-                <span className="font-medium">{area.name}</span>
-                {area.summary ? ` — ${area.summary}` : null}
+              <li className="bg-muted/60 rounded-xl p-3" key={area.name}>
+                <h3 className="text-foreground flex items-center gap-2 font-semibold">
+                  <MapPin
+                    aria-hidden
+                    className="text-primary size-4 shrink-0"
+                  />
+                  {area.name}
+                </h3>
+                {area.summary ? <p className="mt-1">{area.summary}</p> : null}
               </li>
             ))}
           </ul>
@@ -340,6 +369,16 @@ export function CircuitTravelSections({ hub }: { hub: CircuitHub }) {
                   <TravelCard
                     key={card.id}
                     card={card}
+                    icon={
+                      /stay|hotel/i.test(card.title) ? (
+                        <MapPin aria-hidden className="mr-2 inline size-5" />
+                      ) : (
+                        <CircleCheck
+                          aria-hidden
+                          className="mr-2 inline size-5"
+                        />
+                      )
+                    }
                     scope={travel.scope?.label}
                   />
                 ))}
