@@ -40,6 +40,10 @@ import {
 } from "@/lib/airport-transfer"
 import { circuitsCrumb, homeCrumb, type Crumb } from "@/lib/breadcrumbs"
 import {
+  circuitHubTrackFacts,
+  type CircuitHubTrackFact
+} from "@/lib/circuit-hub-track-facts"
+import {
   circuitHubPath,
   FORMULA_ONE_SLUG,
   isHubRace,
@@ -58,7 +62,13 @@ import {
   grandstandComparedPhrase
 } from "@/lib/grandstand-copy"
 import { roofStatus } from "@/lib/grandstand-flags"
-import { formatRaceCalendarDate } from "@/lib/race-datetime"
+import {
+  formatCalendarDayRange,
+  formatRaceCalendarDate
+} from "@/lib/race-datetime"
+import { seriesCalendarLinks } from "@/lib/series-calendars"
+import { circuitExtraEvents } from "@/data/circuit-extra-events"
+import { circuitSourceName } from "@/data/circuit-source-names"
 import { guideSlugForRace } from "@/lib/race-guide-links"
 import { raceDatesLabel, ticketKeyFact } from "@/lib/race-key-facts"
 import {
@@ -203,6 +213,10 @@ export interface CircuitHubRace {
   href: string
   sprint: boolean
   state: "upcoming" | "live" | "finished" | "cancelled"
+  /** One line on the weekend, for races that have no page of their own. */
+  detail?: string
+  /** The link leaves the site, for races that have no page of their own. */
+  external?: boolean
 }
 
 export interface CircuitHubLink {
@@ -329,10 +343,16 @@ export interface CircuitHub {
   hero: {
     image: CircuitHubHeroImage | null
     nextRaces: CircuitHubRace[]
+    /** Series that race here without a race page on the site, such as NASCAR. */
+    otherSeries: string[]
+    /** The official calendars to point to while no race here has dates. */
+    calendars: CircuitHubLink[]
     guideHref: string | null
     websiteUrl: string | null
   }
   keyFacts: CircuitHubFact[]
+  /** Published track figures for the next race of each series held here. */
+  trackFacts: CircuitHubTrackFact[]
   overviewPhoto: CircuitHubPhoto | null
   /** A narrow-viewport replacement for the overview, when the file needs one. */
   overviewPhotoMobile: CircuitHubPhoto | null
@@ -478,6 +498,81 @@ function toHubRace(
   }
 }
 
+const DAY_MS = 86_400_000
+
+interface DatedRace {
+  race: CircuitHubRace
+  /** Start of the weekend, in milliseconds. */
+  start: number
+}
+
+function isoCalendarDay(value: string) {
+  const [year, month, day] = value.split("-").map(Number)
+  return { year, month, day }
+}
+
+/**
+ * The dated race weekends of series that have no race page here, for the
+ * circuit's signpost, series line and races list. They link to the organiser.
+ */
+function extraEventRaces(slug: string, now: Date): DatedRace[] {
+  return circuitExtraEvents(slug).flatMap(event => {
+    const first = isoCalendarDay(event.weekendStart)
+    const last = isoCalendarDay(event.weekendEnd)
+    const start = Date.UTC(first.year, first.month - 1, first.day)
+    const end = Date.UTC(last.year, last.month - 1, last.day) + DAY_MS
+    if (!Number.isFinite(start) || !Number.isFinite(end)) return []
+    const nowMs = now.getTime()
+    return [
+      {
+        start,
+        race: {
+          id: event.id,
+          title: event.title,
+          seriesName: event.seriesName,
+          dates: formatCalendarDayRange(first, last),
+          href: event.href,
+          sprint: false,
+          state:
+            end <= nowMs ? "finished" : start <= nowMs ? "live" : "upcoming",
+          detail: event.detail,
+          external: true
+        } satisfies CircuitHubRace
+      }
+    ]
+  })
+}
+
+function datedRaces(
+  races: readonly HubRaceInput[],
+  timeZoneId: string | null,
+  now: Date
+): DatedRace[] {
+  return races.flatMap(race => {
+    const hubRace = toHubRace(race, timeZoneId, now)
+    return hubRace ? [{ race: hubRace, start: startTime(race) }] : []
+  })
+}
+
+function inDateOrder(items: readonly DatedRace[], newestFirst = false) {
+  return [...items]
+    .sort((a, b) => (newestFirst ? b.start - a.start : a.start - b.start))
+    .map(item => item.race)
+}
+
+/** The earliest weekend of each series, so a circuit shows one per series. */
+function firstPerSeries(items: readonly DatedRace[]): DatedRace[] {
+  const seen = new Set<string>()
+  return [...items]
+    .sort((a, b) => a.start - b.start)
+    .filter(item => {
+      const key = item.race.seriesName ?? item.race.id
+      if (seen.has(key)) return false
+      seen.add(key)
+      return true
+    })
+}
+
 /** Stand photographs use the stand name as alt text, except Club Corner,
  *  where one photograph covers sections B and C and is captioned plainly. */
 function standPhotoAlt(
@@ -571,7 +666,9 @@ function heroImage(
     // A photograph is shown only when its credit is on record.
     const photo = RACE_CARD_PHOTOS.find(
       entry =>
-        (entry.src === src || entry.circuitImageUrl === src) && !entry.anyVenue
+        (entry.src === src || entry.circuitImageUrl === src) &&
+        !entry.anyVenue &&
+        !entry.raceAction
     )
     if (!photo) continue
     return {
@@ -1024,7 +1121,7 @@ function buildSources(input: {
   }
   add(`${input.name} website`, input.websiteUrl)
   for (const href of input.officialSources ?? []) {
-    add("Official source", href)
+    add(circuitSourceName(href), href)
   }
   return sources
 }
@@ -1146,18 +1243,29 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
   const open = scheduled.filter(race => !raceHasFinished(race, now))
   const series = circuit.series
   const formulaOne = series.some(entry => entry.slug === FORMULA_ONE_SLUG)
-  const toRaces = (races: readonly HubRaceInput[]) =>
-    races
-      .map(race => toHubRace(race, timeZoneId, now))
-      .filter((race): race is CircuitHubRace => race !== null)
-  const upcomingRaces = toRaces(open)
-  const finishedRaces = toRaces(
-    scheduled
-      .filter(
-        race =>
-          raceHasFinished(race, now) && race.season >= now.getUTCFullYear()
+  const extraRaces = extraEventRaces(slug, now)
+  const extraOpen = extraRaces.filter(item => item.race.state !== "finished")
+  const upcomingRaces = inDateOrder([
+    ...datedRaces(open, timeZoneId, now),
+    ...extraOpen
+  ])
+  const finishedRaces = inDateOrder(
+    [
+      ...datedRaces(
+        scheduled.filter(
+          race =>
+            raceHasFinished(race, now) && race.season >= now.getUTCFullYear()
+        ),
+        timeZoneId,
+        now
+      ),
+      ...extraRaces.filter(
+        item =>
+          item.race.state === "finished" &&
+          new Date(item.start).getUTCFullYear() >= now.getUTCFullYear()
       )
-      .reverse()
+    ],
+    true
   )
 
   const nextFormulaOne = open.find(isFormulaOne)
@@ -1168,11 +1276,14 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     )
     return race ? [{ series: entry, race }] : []
   })
-  const nextRaces = toRaces(
-    nextBySeries
-      .map(entry => entry.race)
-      .sort((a, b) => startTime(a) - startTime(b))
-  )
+  const nextRaces = inDateOrder([
+    ...datedRaces(
+      nextBySeries.map(entry => entry.race),
+      timeZoneId,
+      now
+    ),
+    ...firstPerSeries(extraOpen)
+  ])
 
   const tickets = open.flatMap<CircuitHubTicket>(race => {
     const fact = ticketKeyFact(race.slug)
@@ -1357,6 +1468,16 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     keyFacts.push({ term: "Getting there", text: gettingThere, link: null })
   }
 
+  const trackFacts = circuitHubTrackFacts({
+    circuitName: name,
+    races: nextBySeries.map(({ series: entry, race }) => ({
+      seriesSlug: entry.slug,
+      seriesName: entry.name,
+      raceName: race.name,
+      season: race.season
+    }))
+  })
+
   const websiteUrl = httpsOnly(circuit.websiteUrl)
   const faqs = buildFaqs({
     series,
@@ -1478,10 +1599,21 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
     hero: {
       image,
       nextRaces,
+      otherSeries: [
+        ...new Set(extraRaces.flatMap(item => item.race.seriesName ?? []))
+      ],
+      calendars:
+        nextRaces.length === 0
+          ? seriesCalendarLinks(series).map(link => ({
+              ...link,
+              external: true
+            }))
+          : [],
       guideHref: guide ? `/guides/${guide}` : null,
       websiteUrl
     },
     keyFacts,
+    trackFacts,
     overviewPhoto,
     overviewPhotoMobile,
     gettingTherePhoto,
@@ -1509,6 +1641,76 @@ export function buildCircuitHub(input: CircuitHubInput): CircuitHub {
       (latitude !== 0 || longitude !== 0)
         ? { latitude, longitude }
         : null
+  }
+}
+
+/** What a circuit card on the index shows: its photograph and next race. */
+export interface CircuitHubCardSummary {
+  image: CircuitHubHeroImage | null
+  nextRace: CircuitHubRace | null
+  /** Start of the next race weekend as an ISO stamp, for date order. */
+  nextRaceStart: string | null
+  /** Series that race here without a race page on the site, such as NASCAR. */
+  otherSeries: string[]
+  /** The official calendars to point to while no race here has dates. */
+  calendars: CircuitHubLink[]
+}
+
+/**
+ * The hero photograph and next race for one circuit, worked out exactly as
+ * its own page does, so a card never shows a photograph the page does not.
+ */
+export function circuitHubCardSummary(
+  circuit: HubCircuit,
+  races: readonly HubRaceInput[],
+  now: Date
+): CircuitHubCardSummary {
+  const slug = slugify(circuit.name)
+  const scheduled = races
+    .map(race => withCheckedWeekend(race))
+    .filter(race => race.status !== "cancelled")
+    .sort((a, b) => startTime(a) - startTime(b))
+  const open = scheduled.filter(race => !raceHasFinished(race, now))
+  const formulaOne = circuit.series.some(
+    entry => entry.slug === FORMULA_ONE_SLUG
+  )
+  const next = open.find(race => racePagePath(race))
+  const nextHub = next ? toHubRace(next, circuit.timezoneId, now) : null
+  const extraRaces = extraEventRaces(slug, now)
+  const extraNext = firstPerSeries(
+    extraRaces.filter(item => item.race.state !== "finished")
+  ).sort((a, b) => a.start - b.start)[0]
+  const useExtra =
+    extraNext !== undefined && (!next || extraNext.start < startTime(next))
+  const nextRace = useExtra ? extraNext.race : nextHub
+  return {
+    image: heroImage(
+      circuit,
+      slug,
+      [
+        ...open.filter(isHubRace),
+        ...scheduled
+          .filter(isHubRace)
+          .filter(race => raceHasFinished(race, now))
+          .reverse()
+      ],
+      formulaOne
+    ),
+    nextRace,
+    nextRaceStart: useExtra
+      ? new Date(extraNext.start).toISOString()
+      : next
+        ? (next.weekend_start ?? next.date)
+        : null,
+    otherSeries: [
+      ...new Set(extraRaces.flatMap(item => item.race.seriesName ?? []))
+    ],
+    calendars: nextRace
+      ? []
+      : seriesCalendarLinks(circuit.series).map(link => ({
+          ...link,
+          external: true
+        }))
   }
 }
 

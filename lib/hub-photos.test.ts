@@ -40,12 +40,13 @@ describe("hubPhoto", () => {
   it("shows the venue at Lusail, not the race start", () => {
     const photo = hubPhoto("lusail-international-circuit")
     expect(photo?.src).toBe(
-      "/images/circuits/lusail-international-circuit/photo-overview-1200.webp"
+      "/images/circuits/lusail-international-circuit/photo-hero-1200.webp"
     )
-    expect(photo?.src).not.toContain("photo-hero")
+    expect(photo?.src).not.toContain("photo-overview")
     expect(photo?.author).toBe("Trinidade")
+    expect(photo?.licence).toBe("CC BY-SA 3.0")
     expect(photo?.sourceUrl).toBe(
-      "https://commons.wikimedia.org/wiki/File:Grand_Stand.JPG"
+      "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG"
     )
   })
 

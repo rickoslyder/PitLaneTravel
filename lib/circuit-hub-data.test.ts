@@ -2,11 +2,21 @@ import { existsSync, readFileSync, readdirSync } from "node:fs"
 import path from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
-import { describe, expect, it, vi } from "vitest"
+import { describe, expect, it, onTestFinished, vi } from "vitest"
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() })
 }))
+
+// Circuits to treat as having no photograph on file, for the tests of the
+// fallbacks behind the photograph.
+const unpicturedCircuits = vi.hoisted(() => new Set<string>())
+vi.mock("@/data/circuit-photos", async importOriginal => {
+  const actual = await importOriginal<typeof import("@/data/circuit-photos")>()
+  const findCircuitPhoto: typeof actual.findCircuitPhoto = (slug, slot) =>
+    unpicturedCircuits.has(slug) ? null : actual.findCircuitPhoto(slug, slot)
+  return { ...actual, findCircuitPhoto }
+})
 import { CircuitHubView } from "@/components/circuits/circuit-hub-view"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import {
@@ -458,6 +468,36 @@ describe("circuit hub stored photograph", () => {
     expect(html).toContain("A Formula 1 car on track at Istanbul Park")
   })
 
+  it("skips a race card that shows racing rather than the venue", () => {
+    const { hub, html } = render(
+      input({
+        circuit: unphotographed("/images/race-cards/sachsenring-motogp.webp"),
+        races: unphotographedRaces
+      })
+    )
+    expect(hub.hero.image).toBeNull()
+    expect(html).not.toContain("sachsenring-motogp")
+  })
+
+  it("gives every circuit with a racing race card a venue photograph", () => {
+    for (const slug of [
+      "autodromo-internazionale-del-mugello",
+      "autodromo-oscar-y-juan-galvez",
+      "automotodrom-brno",
+      "bugatti-circuit",
+      "circuit-ricardo-tormo",
+      "circuito-de-jerez-angel-nieto",
+      "misano-world-circuit-marco-simoncelli",
+      "motorland-aragon",
+      "sachsenring",
+      "tempelhof-airport-street-circuit",
+      "tokyo-street-circuit"
+    ]) {
+      expect(findCircuitPhoto(slug, "photo-hero")?.alt).toBeTruthy()
+    }
+    expect(RACE_CARD_PHOTOS.filter(entry => entry.raceAction)).toHaveLength(11)
+  })
+
   it("gives structured data the absolute URL of a stored site path", () => {
     const { html } = render(
       input({
@@ -682,7 +722,10 @@ describe("circuit hub body photographs", () => {
       ]
     })
   )
-  const images = [...html.matchAll(/<img\b[^>]*>/g)].map(match => match[0])
+  // The track map is a drawing with its own data credit, not a photograph.
+  const images = [...html.matchAll(/<img\b[^>]*>/g)]
+    .map(match => match[0])
+    .filter(tag => !tag.includes("data-track-map-src"))
   const attribute = (tag: string, key: string) =>
     decode(tag.match(new RegExp(`\\s${key}="([^"]*)"`, "i"))?.[1] ?? "")
   const slots: CircuitPhotoSlot[] = [
@@ -738,7 +781,10 @@ describe("circuit hub body photographs", () => {
   })
 
   it("credits every photograph beneath it and again under Sources", () => {
-    const captions = matches(html, /<figcaption[^>]*>(.*?)<\/figcaption>/g)
+    const captions = matches(
+      html,
+      /<figcaption[^>]*>(.*?)<\/figcaption>/g
+    ).filter(caption => !caption.includes("data-track-map-credit"))
     const sources = html.slice(html.indexOf('<h2 id="sources"'))
     const listed = sources.slice(sources.indexOf("Photo credits</h3>"))
     expect(captions).toHaveLength(photos.length)
@@ -755,6 +801,17 @@ describe("circuit hub body photographs", () => {
         expect(html).toContain(`>${photo.licence}</a>`)
       }
     })
+  })
+
+  it("draws the track map once, lazily, with its map data credit", () => {
+    const maps = [...html.matchAll(/<img\b[^>]*data-track-map-src[^>]*>/g)]
+    expect(maps).toHaveLength(1)
+    expect(attribute(maps[0][0], "alt")).toBe(`${name} track map`)
+    expect(attribute(maps[0][0], "loading")).toBe("lazy")
+    const figure = html.slice(html.indexOf("data-hub-track-map"))
+    expect(figure.slice(0, figure.indexOf("</figure>"))).toContain(
+      "data-track-map-credit"
+    )
   })
 
   it("shows nothing for a stand without a photograph", () => {
@@ -2182,6 +2239,35 @@ describe("published travel content on circuit hubs", () => {
     expect(decode(html)).toContain("We don't have a photo of this circuit yet.")
     expect(decode(html)).toContain("Map: Natural Earth (public domain)")
     expect(decode(html)).toContain("For location only. Not for navigation.")
+  })
+
+  it("shows the track drawing, not the locator, when a drawing is on file but no photograph", () => {
+    unpicturedCircuits.add("brands-hatch")
+    onTestFinished(() => {
+      unpicturedCircuits.clear()
+    })
+    const { html, hub } = render(
+      input({
+        circuit: circuit({
+          name: "Brands Hatch",
+          latitude: "51.3600000",
+          longitude: "0.2600000",
+          websiteUrl: null
+        }),
+        races: [],
+        grandstands: [],
+        locations: [],
+        transport: []
+      })
+    )
+    expect(hub.hero.image).toBeNull()
+    expect(html).toContain("data-circuit-track-hero")
+    expect(html).not.toContain("data-circuit-interim-hero")
+    // The drawing is the hero, so it is not repeated further down.
+    expect(html.match(/<img\b[^>]*data-track-map-src/g)).toHaveLength(1)
+    expect(html).toContain("data-track-map-credit")
+    expect(html).toContain("data-location-map")
+    expect(decode(html)).toContain("We don't have a photo of this circuit yet.")
   })
 
   it("keeps a credited photograph when one is on file", () => {

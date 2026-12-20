@@ -65,8 +65,6 @@ export function photoSourceName(url: string): string {
 const HUB_VENUE_SLOT: Readonly<Record<string, CircuitPhotoSlot>> = {
   // Hero: MotoGP riders at speed. Overview: the main grandstand.
   "tt-circuit-assen": "photo-overview",
-  // Hero: the 2012 MotoGP start under floodlights. Overview: the roofed grandstand and pit lane.
-  "lusail-international-circuit": "photo-overview",
   // Hero: the grid lined up at the start-finish straight. Overview: the aerial view of Hard Rock Stadium.
   "miami-international-autodrome": "photo-overview"
 }

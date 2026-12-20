@@ -3,7 +3,8 @@ import type { Metadata } from "next"
 import { getHubCircuitsAction } from "@/actions/db/circuits-actions"
 import { getCircuitTravelAction } from "@/actions/db/circuit-travel-actions"
 import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
-import { PageContainer, PageIntro } from "@/components/design/page-intro"
+import { getRacesAction } from "@/actions/db/races-actions"
+import { PageContainer } from "@/components/design/page-intro"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { circuitsCrumb, homeCrumb } from "@/lib/breadcrumbs"
 import {
@@ -15,17 +16,20 @@ import {
   circuitIndexSeo,
   circuitIndexView
 } from "@/lib/circuit-index"
+import { circuitIndexCards } from "@/lib/circuit-index-cards"
 import { canonicalUrl, pageSeo, serializeJsonLd } from "@/lib/site-metadata"
 import { CircuitIndexClient } from "./_components/circuit-index-client"
+import { CircuitIndexHeader } from "./_components/circuit-index-header"
 import { CircuitIndexList } from "./_components/circuit-index-list"
 
 export const revalidate = 3600
 
 const loadEntries = cache(async () => {
-  const [hubs, guided, travel] = await Promise.all([
+  const [hubs, guided, travel, races] = await Promise.all([
     getHubCircuitsAction(),
     getCircuitsWithGrandstandsAction(),
-    getCircuitTravelAction()
+    getCircuitTravelAction(),
+    getRacesAction()
   ])
   const allHubs = hubs.isSuccess ? hubs.data : []
   const guidedCircuits = guided.isSuccess ? guided.data : []
@@ -37,7 +41,14 @@ const loadEntries = cache(async () => {
     : allHubs
   return {
     entries: circuitIndexEntries(listed, guidedCircuits),
-    seriesEntries: circuitIndexEntries(allHubs, guidedCircuits)
+    seriesEntries: circuitIndexEntries(allHubs, guidedCircuits),
+    // Photograph, region and next race for each card. A failed race read
+    // leaves the cards without dates rather than failing the page.
+    cards: circuitIndexCards(
+      listed,
+      races.isSuccess ? races.data : [],
+      new Date()
+    )
   }
 })
 
@@ -56,8 +67,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CircuitsPage() {
-  const { entries, seriesEntries } = await loadEntries()
-  const { entries: circuits } = circuitIndexView(
+  const { entries, seriesEntries, cards } = await loadEntries()
+  const { entries: circuits, filters } = circuitIndexView(
     entries,
     undefined,
     seriesEntries
@@ -65,9 +76,15 @@ export default async function CircuitsPage() {
   const hubItems = circuits.flatMap(circuit =>
     circuit.hubPath ? [{ name: circuit.name, path: circuit.hubPath }] : []
   )
+  const countries = new Set(
+    circuits.flatMap(circuit => {
+      const country = cards[circuit.slug]?.country
+      return country ? [country] : []
+    })
+  )
 
   return (
-    <PageContainer className="pb-section">
+    <PageContainer className="circuit-index pb-section">
       <SiteBreadcrumb items={[homeCrumb, circuitsCrumb]} />
       {hubItems.length > 0 ? (
         <script
@@ -86,17 +103,30 @@ export default async function CircuitsPage() {
           }}
         />
       ) : null}
-      <PageIntro
+      <CircuitIndexHeader
         title="Circuits"
         lede={<>Pick a circuit to see its races and how to plan the trip.</>}
+        stats={[
+          { value: hubItems.length, label: "circuit guides" },
+          { value: filters.length, label: "racing series" },
+          { value: countries.size, label: "countries" }
+        ]}
       />
 
       <Suspense
         fallback={
-          <CircuitIndexList entries={entries} seriesEntries={seriesEntries} />
+          <CircuitIndexList
+            entries={entries}
+            seriesEntries={seriesEntries}
+            cards={cards}
+          />
         }
       >
-        <CircuitIndexClient entries={entries} seriesEntries={seriesEntries} />
+        <CircuitIndexClient
+          entries={entries}
+          seriesEntries={seriesEntries}
+          cards={cards}
+        />
       </Suspense>
     </PageContainer>
   )
