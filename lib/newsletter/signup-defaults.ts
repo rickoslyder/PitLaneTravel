@@ -227,6 +227,13 @@ const GUIDE_DEFAULTS_BY_SLUG: ReadonlyMap<
     }
   ],
   [
+    "madrid-e-prix-2027-jarama-tickets-travel-guide",
+    {
+      heading: "Get Circuito del Jarama updates",
+      preselected: ["circuit:circuito-del-jarama"]
+    }
+  ],
+  [
     "motogp-sachsenring-2027-tickets-travel-guide",
     {
       heading: "Get Sachsenring updates",
