@@ -22,7 +22,7 @@ import * as MILWAUKEE from "./milwaukee-mile"
 import * as PORTLAND from "./portland-international-raceway"
 import * as LAGUNA_SECA from "./weathertech-raceway-laguna-seca"
 import * as GATEWAY from "./world-wide-technology-raceway-gateway"
-import type { IndyCarBlock, IndyCarVenue } from "./types"
+import type { IndyCarBlock, IndyCarContentSection, IndyCarVenue } from "./types"
 
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/
 const HTTPS = /^https:\/\//
@@ -145,6 +145,116 @@ function blocksOf(venue: IndyCarVenue): IndyCarBlock[] {
       ]
     : []
   return sections.flatMap(section => section.blocks)
+}
+
+function textRuns(value: unknown): string {
+  if (typeof value === "string") return value
+  if (Array.isArray(value)) return value.map(textRuns).join("")
+  if (value && typeof value === "object" && "text" in value) {
+    return textRuns((value as { text: unknown }).text)
+  }
+  return ""
+}
+
+/** A section's prose lines, with each led item's lead kept with its text. */
+function sectionLines(section: IndyCarContentSection): string[] {
+  const lines: string[] = []
+  for (const block of section.blocks) {
+    if ("paragraphs" in block) {
+      for (const paragraph of block.paragraphs) {
+        if (typeof paragraph === "string" || Array.isArray(paragraph)) {
+          lines.push(textRuns(paragraph))
+        } else {
+          lines.push(`${paragraph.lead} ${textRuns(paragraph.text)}`)
+        }
+      }
+    } else if ("list" in block) {
+      for (const item of block.list.items) {
+        if (typeof item === "string" || Array.isArray(item)) {
+          lines.push(textRuns(item))
+        } else {
+          lines.push(`${item.lead} ${textRuns(item.text)}`)
+        }
+      }
+    } else if ("table" in block) {
+      for (const row of block.table.rows) lines.push(row.join(" | "))
+    }
+  }
+  return lines
+}
+
+function airportCodesIn(text: string): string[] {
+  return [...text.matchAll(/\(([A-Z]{3})\)/g)].map(match => match[1])
+}
+
+function saysAirportRoadDistancePending(line: string): boolean {
+  if (!/\bnot listed yet\b/i.test(line)) return false
+  if (
+    /\b(?:road\s+distance|distance\s+by\s+road|distance\s+from\s+the\s+airport|airport\s+distance)\b/i.test(
+      line
+    )
+  ) {
+    return true
+  }
+  return /\bairport\b/i.test(line) && /\bdistance\b/i.test(line)
+}
+
+interface AirportIdentity {
+  name: string
+  code?: string | null
+}
+
+function airportKeys(airport: AirportIdentity): string[] {
+  const keys = [airport.name.trim().toLowerCase()]
+  if (airport.code) keys.push(airport.code.toUpperCase())
+  for (const code of airportCodesIn(airport.name)) keys.push(code)
+  return keys
+}
+
+function airportKeysInLine(
+  line: string,
+  airports: readonly AirportIdentity[]
+): Set<string> {
+  const keys = new Set(airportCodesIn(line))
+  const lower = line.toLowerCase()
+  for (const airport of airports) {
+    const name = airport.name.trim().toLowerCase()
+    if (lower.includes(name)) keys.add(name)
+    if (airport.code && new RegExp(`\\b${airport.code}\\b`).test(line)) {
+      keys.add(airport.code.toUpperCase())
+    }
+  }
+  return keys
+}
+
+function airportKeysWithDistance(venue: IndyCarVenue): Set<string> {
+  const keys = new Set<string>()
+  const airports = venue.template?.airports ?? []
+  for (const airport of airports) {
+    if (airport.distanceKm != null) {
+      for (const key of airportKeys(airport)) keys.add(key)
+    }
+  }
+  const addFigure = (text: string) => {
+    if (!/\d+(?:\.\d+)?\s?km\b/i.test(text)) return
+    for (const code of airportCodesIn(text)) keys.add(code)
+    const lower = text.toLowerCase()
+    for (const airport of airports) {
+      if (lower.includes(airport.name.trim().toLowerCase())) {
+        for (const key of airportKeys(airport)) keys.add(key)
+      }
+    }
+  }
+  for (const guide of [venue.racePage, venue.circuitGuide]) {
+    if (!guide) continue
+    for (const row of guide.atAGlance.rows) {
+      if (/airport/i.test(row.label)) addFigure(textRuns(row.text))
+    }
+    for (const item of guide.faq) {
+      if (/airport|far/i.test(item.question)) addFigure(textRuns(item.answer))
+    }
+  }
+  return keys
 }
 
 /** Problems with one built entry. An empty list means it is well formed. */
@@ -571,6 +681,29 @@ describe("Batch C venue guides", () => {
     expect(priceRange(KANSAS.KANSAS_PREMIUM_PARKING_TEXT).low).toBe(35)
   })
 
+  it("quotes one airport road distance across Kansas key facts, getting there, FAQ and airport card", () => {
+    const venue = getBuiltIndyCarVenue(KANSAS_SLUG)!
+    const circuit = venue.circuitGuide!
+    const distance = "about 23 miles (37.4 km)"
+    expect(
+      circuit.atAGlance.rows.find(row => row.label === "Nearest airport")?.text
+    ).toBe(`Kansas City International Airport (MCI), ${distance}`)
+    const airportLine = sectionLines(circuit.gettingThere).find(line =>
+      line.includes("road distance from the airport to the speedway")
+    )
+    expect(airportLine).toContain(distance)
+    expect(airportLine).not.toContain("Not listed yet")
+    expect(
+      circuit.faq.find(
+        item => item.question === "How far is the circuit from the airport?"
+      )?.answer
+    ).toBe("About 23 miles (37.4 km), about 32 minutes by road.")
+    expect(
+      venue.template!.airports.find(airport => airport.code === "MCI")
+        ?.distanceKm
+    ).toBe(37.4)
+  })
+
   it("names Portland's race in one constant and keeps its 2026 prices labelled 2026", () => {
     const venue = batchC[2]
     const race = venue.racePage!
@@ -921,6 +1054,76 @@ describe("IndyCar venue lookups", () => {
       LAGUNA_SECA.LAGUNA_SECA_2027_DISPLAY_TITLE
     ])
     expect(title("no-such-circuit")).toBeUndefined()
+  })
+
+  it("never says an airport road distance is unlisted when that hub has the distance", () => {
+    for (const slug of BUILT_SLUGS) {
+      const venue = getBuiltIndyCarVenue(slug)!
+      const circuit = venue.circuitGuide!
+      const airports = venue.template?.airports ?? []
+      const withDistance = airportKeysWithDistance(venue)
+      for (const line of sectionLines(circuit.gettingThere)) {
+        if (!saysAirportRoadDistancePending(line)) continue
+        const referenced = [...airportKeysInLine(line, airports)].filter(key =>
+          withDistance.has(key)
+        )
+        expect(referenced, `${slug}: ${line}`).toEqual([])
+      }
+    }
+
+    const hubDir = path.join(process.cwd(), "content/circuit-hubs")
+    const files = readdirSync(hubDir).filter(
+      name => name.endsWith(".json") && !name.endsWith(".notes.json")
+    )
+    for (const file of files) {
+      const slug = file.replace(/\.json$/, "")
+      type HubAirport = {
+        name: string
+        code?: string | null
+        distance?: string | null
+      }
+      const raw = JSON.parse(
+        readFileSync(path.join(hubDir, file), "utf8")
+      ) as {
+        keyFacts?: { nearestAirports?: HubAirport[] }
+        sections?: Array<{
+          id: string
+          cards?: Array<{
+            intro?: string | null
+            body?: string | null
+            items?: Array<{ label?: string; text: string }> | null
+            table?: { rows: string[][] }
+          }>
+        }>
+      }
+      const airports = raw.keyFacts?.nearestAirports ?? []
+      const withDistance = new Set<string>()
+      for (const airport of airports) {
+        if (
+          airport.distance &&
+          /\d+(?:\.\d+)?\s?km\b/i.test(airport.distance)
+        ) {
+          for (const key of airportKeys(airport)) withDistance.add(key)
+        }
+      }
+      const section = raw.sections?.find(item => item.id === "getting-there")
+      const lines: string[] = []
+      for (const card of section?.cards ?? []) {
+        if (card.intro) lines.push(card.intro)
+        if (card.body) lines.push(card.body)
+        for (const item of card.items ?? []) {
+          lines.push(`${item.label ?? ""} ${item.text}`.trim())
+        }
+        for (const row of card.table?.rows ?? []) lines.push(row.join(" | "))
+      }
+      for (const line of lines) {
+        if (!saysAirportRoadDistancePending(line)) continue
+        const referenced = [...airportKeysInLine(line, airports)].filter(key =>
+          withDistance.has(key)
+        )
+        expect(referenced, `${slug}: ${line}`).toEqual([])
+      }
+    }
   })
 
   it("finds the 2027 IndyCar races for the flagships and batch A", () => {
