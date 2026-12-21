@@ -185,7 +185,13 @@ function listPhotographs(): ImageCreditPhoto[] {
   }
 
   for (const photo of CIRCUIT_PHOTOS) {
-    if (photo.slot !== "photo-hero" && !photo.creditPage) continue
+    if (
+      photo.slot !== "photo-hero" &&
+      !photo.creditPage &&
+      !photo.slot.startsWith("photo-stand-")
+    ) {
+      continue
+    }
     const key = photographFileKey(photo.sourcePageUrl)
     const use: ImageCreditUse = {
       href: `/circuits/${photo.circuitSlug}`,
@@ -196,7 +202,15 @@ function listPhotographs(): ImageCreditPhoto[] {
         href: `/races/${race.slug}`,
         name: race.name
       })),
-      use
+      use,
+      ...(photo.slot.startsWith("photo-stand-")
+        ? [
+            {
+              href: `/circuits/${photo.circuitSlug}/grandstands`,
+              name: `${circuitCreditName(photo.circuitSlug)} grandstands`
+            }
+          ]
+        : [])
     ]
     const existing = byFile.get(key)
     if (existing) {

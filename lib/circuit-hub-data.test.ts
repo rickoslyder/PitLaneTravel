@@ -1313,12 +1313,15 @@ describe("image credit listing", () => {
       )
       expect(rows).toHaveLength(1)
       expect(rows[0].usedOn.some(use => use.href === href)).toBe(true)
-      const listed = CIRCUIT_PHOTOS.filter(
-        entry =>
-          entry.circuitSlug === hero.circuitSlug && entry.creditPage === true
+      const listedKeys = new Set(
+        CIRCUIT_PHOTOS.filter(
+          entry =>
+            entry.circuitSlug === hero.circuitSlug && entry.creditPage === true
+        ).map(entry => photographFileKey(entry.sourcePageUrl))
       )
+      listedKeys.delete(photographFileKey(hero.sourcePageUrl))
       expect(hrefs.filter(item => item === href)).toHaveLength(
-        1 + listed.length
+        1 + listedKeys.size
       )
       expect(slugify(circuitCreditName(hero.circuitSlug))).toBe(
         hero.circuitSlug

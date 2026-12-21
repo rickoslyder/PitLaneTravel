@@ -30,6 +30,9 @@ export type GrandstandCardOverride = {
   cons?: string[]
   /** A plain statement shown on the card. */
   note?: string
+  /** Corrected stand prose rendered instead of the stored row. */
+  description?: string
+  viewsOf?: string[]
   sources: readonly GrandstandSource[]
 }
 
@@ -86,6 +89,31 @@ export const GRANDSTAND_CARD_OVERRIDES: Record<
       }))
     }
   },
+  "lusail-international-circuit": {
+    "t16-grandstand-turn-16": {
+      description:
+        "At the final corner before the main straight, it shows the heavy braking as cars decelerate from high speed into Turn 16 and then fire onto the 0.6-mile (1 km) straight — the second-best action corner after Turn 1.",
+      viewsOf: [
+        "Turn 16 (the final corner)",
+        "The final heavy braking zone",
+        "Exit onto the 0.6-mile (1 km) main straight"
+      ],
+      sources: []
+    }
+  },
+  "shanghai-international-circuit": {
+    "grandstand-h-end-of-the-back-straight-turn-14-hairpin": {
+      description:
+        "Positioned at the business end of the 0.7-mile (1.1 km) back straight where cars brake hard for the Turn 14 hairpin, this is the prime overtaking theatre and the page's smartest spend for a racing fan.",
+      viewsOf: [
+        "The 0.7-mile (1.1 km) back straight and slipstreaming approach",
+        "Turn 14 hairpin braking zone and apex",
+        "DRS-2 zone",
+        "Final corners from the upper rows"
+      ],
+      sources: []
+    }
+  },
   "yas-marina-circuit": {
     "main-grandstand-start-finish-pits-podium": {
       roof: "unconfirmed",
@@ -103,6 +131,12 @@ export const GRANDSTAND_CARD_OVERRIDES: Record<
       screen: "yes",
       sunExposure: null,
       note: ROOF_NOT_CONFIRMED,
+      viewsOf: [
+        "Turn 6 braking zone",
+        "The 0.7-mile (1.15 km) back straight (DRS zone 1)",
+        "Turns 15-16 across the infield",
+        "Start/finish straight action from Sections 6-8"
+      ],
       sources: cited(ABU_DHABI_LISTING_NOV_25, ABU_DHABI_F1_EXPERIENCES)
     },
     "north-grandstand-turn-5-hairpin": {
@@ -192,7 +226,8 @@ export function withGrandstandOverrides(
     }
 
     const empty: GrandstandCardOverride = { sources: [] }
-    const { sunExposure, pros, cons, ...flags } = override ?? empty
+    const { sunExposure, pros, cons, description, viewsOf, ...flags } =
+      override ?? empty
     const derived = official ? officialFlags(official) : null
     const roof = override?.roof ?? derived?.roof
     const screen = override?.screen ?? derived?.screen
@@ -208,7 +243,9 @@ export function withGrandstandOverrides(
       hasBigScreen: screen ? screen === "yes" : stand.hasBigScreen,
       sunExposure: sunExposure === undefined ? stand.sunExposure : sunExposure,
       pros: pros ?? stand.pros,
-      cons: cons ?? stand.cons
+      cons: cons ?? stand.cons,
+      description: description ?? stand.description,
+      viewsOf: viewsOf ?? stand.viewsOf
     }
   })
 }

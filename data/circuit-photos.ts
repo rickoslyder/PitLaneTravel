@@ -481,7 +481,8 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Bahrain_Grandstands_2010.jpg" target="_blank" rel="noopener noreferrer">Andrew Griffith</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, via <a href="https://commons.wikimedia.org/wiki/File:Bahrain_Grandstands_2010.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>',
     licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    creditPage: true
   },
   {
     circuitSlug: "baku-city-circuit",
@@ -613,6 +614,28 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
   },
   {
     circuitSlug: "chang-international-circuit",
+    slot: "photo-stand-main-grandstand",
+    sizes: [
+      {
+        width: 1600,
+        height: 900,
+        file: "grandstands/chang-circuit-start-finish-straight-2018.webp"
+      }
+    ],
+    author: "Box Repsol",
+    sourcePageUrl: "https://www.flickr.com/photos/box_repsol/38505981650/",
+    credit: "Photo: Box Repsol, CC BY 2.0, via Flickr",
+    creditHtml:
+      'Photo: <a href="https://www.flickr.com/photos/box_repsol/38505981650/" target="_blank" rel="noopener noreferrer">Box Repsol</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>, via <a href="https://www.flickr.com/photos/box_repsol/38505981650/" target="_blank" rel="noopener noreferrer">Flickr</a>',
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    alt: "Fans on a grandstand terrace watch a MotoGP rider cross the start-finish line, with the infield loop and back section of Chang International Circuit behind.",
+    caption:
+      "The start-finish straight and infield at Chang International Circuit during the February 2018 MotoGP test.",
+    creditPage: true
+  },
+  {
+    circuitSlug: "chang-international-circuit",
     slot: "photo-overview",
     sizes: [
       { width: 800, height: 450 },
@@ -729,7 +752,8 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Tribuna_principal-montmelo-2012.JPG" target="_blank" rel="noopener noreferrer">Alberto-g-rovi</a>, via <a href="https://commons.wikimedia.org/wiki/File:Tribuna_principal-montmelo-2012.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
     licence: "CC BY-SA 3.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    creditPage: true
   },
   {
     circuitSlug: "circuit-de-la-sarthe",
@@ -827,7 +851,8 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Tabac_Curve_Monaco_IMG_1154.jpg" target="_blank" rel="noopener noreferrer">Alexander Migl</a>, via <a href="https://commons.wikimedia.org/wiki/File:Tabac_Curve_Monaco_IMG_1154.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
     licence: "CC BY-SA 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    creditPage: true
   },
   {
     circuitSlug: "circuit-de-spa-francorchamps",
@@ -1645,7 +1670,8 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Marina_Bay_Street_Circuit_Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Calistemon</a>, via <a href="https://commons.wikimedia.org/wiki/File:Marina_Bay_Street_Circuit_Grand_Stand.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>',
     licence: "CC BY-SA 3.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0"
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    creditPage: true
   },
   {
     circuitSlug: "marina-bay-street-circuit",
@@ -1661,7 +1687,8 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Singapore_Grand_Prix_F1_Race_(53186252033).jpg" target="_blank" rel="noopener noreferrer">Choo Yut Shing</a>, via <a href="https://commons.wikimedia.org/wiki/File:Singapore_Grand_Prix_F1_Race_(53186252033).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>',
     licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0"
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    creditPage: true
   },
   {
     circuitSlug: "miami-international-autodrome",
@@ -2063,7 +2090,8 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Stand_at_Abbey,_Silverstone_-_geograph.org.uk_-_4591009.jpg" target="_blank" rel="noopener noreferrer">Ian S</a>, via <a href="https://commons.wikimedia.org/wiki/File:Stand_at_Abbey,_Silverstone_-_geograph.org.uk_-_4591009.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
     licence: "CC BY-SA 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    creditPage: true
   },
   {
     circuitSlug: "silverstone-circuit",
@@ -2079,7 +2107,8 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Becketts_Stand_at_Becketts_Corner,_Silverstone_-_geograph.org.uk_-_4588294.jpg" target="_blank" rel="noopener noreferrer">Ian S</a>, via <a href="https://commons.wikimedia.org/wiki/File:Becketts_Stand_at_Becketts_Corner,_Silverstone_-_geograph.org.uk_-_4588294.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
     licence: "CC BY-SA 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    creditPage: true
   },
   {
     circuitSlug: "silverstone-circuit",
@@ -2095,7 +2124,8 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Club_Corner_Stand_at_Silverstone_-_geograph.org.uk_-_4589977.jpg" target="_blank" rel="noopener noreferrer">Ian S</a>, via <a href="https://commons.wikimedia.org/wiki/File:Club_Corner_Stand_at_Silverstone_-_geograph.org.uk_-_4589977.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
     licence: "CC BY-SA 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    creditPage: true
   },
   {
     circuitSlug: "silverstone-circuit",
@@ -2111,7 +2141,8 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:Copse_A_Stand,_Silverstone_-_geograph.org.uk_-_4586496.jpg" target="_blank" rel="noopener noreferrer">Ian S</a>, via <a href="https://commons.wikimedia.org/wiki/File:Copse_A_Stand,_Silverstone_-_geograph.org.uk_-_4586496.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0" target="_blank" rel="noopener noreferrer">CC BY-SA 2.0</a>',
     licence: "CC BY-SA 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0"
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    creditPage: true
   },
   {
     circuitSlug:
@@ -2199,7 +2230,8 @@ export const CIRCUIT_PHOTOS: readonly CircuitPhoto[] = [
     creditHtml:
       'Photo: <a href="https://commons.wikimedia.org/wiki/File:%E9%88%B4%E9%B9%BF%E3%82%B5%E3%83%BC%E3%82%AD%E3%83%83%E3%83%88_-_panoramio_-_gundam2345_(3).jpg" target="_blank" rel="noopener noreferrer">gundam2345</a>, via <a href="https://commons.wikimedia.org/wiki/File:%E9%88%B4%E9%B9%BF%E3%82%B5%E3%83%BC%E3%82%AD%E3%83%83%E3%83%88_-_panoramio_-_gundam2345_(3).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>',
     licence: "CC BY 3.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/3.0"
+    licenceUrl: "https://creativecommons.org/licenses/by/3.0",
+    creditPage: true
   },
   {
     circuitSlug: "tempelhof-airport-street-circuit",
