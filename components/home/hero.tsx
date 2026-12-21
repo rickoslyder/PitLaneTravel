@@ -80,7 +80,7 @@ export function HeroContent({
           <NextRaceLine race={nextRace} />
         ) : null}
         <HeroActions />
-        <p className="hp-hero-credit">Original artwork: Pit Lane Travel</p>
+        <p className="hp-hero-credit">Original artwork: PitLane Travel</p>
       </div>
     </>
   )
