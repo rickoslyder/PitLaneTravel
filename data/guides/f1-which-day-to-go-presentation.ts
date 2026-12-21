@@ -24,7 +24,7 @@ export const f1WhichDayToGoPresentation: GuidePresentation = {
     kind: "venues",
     title: "The three July weekends, at a glance",
     caption:
-      "Adult general admission or the organiser's nearest equivalent. Checked December 7, 2026.",
+      "Adult general admission or the organiser's nearest equivalent. Checked December 20, 2026.",
     venues: [
       {
         photo: {
@@ -326,7 +326,7 @@ export const f1WhichDayToGoPresentation: GuidePresentation = {
           },
           {
             id: "spa-saturday",
-            label: "Saturday, July 24",
+            label: "Saturday",
             summary: "Practice 3 and qualifying",
             sees: [
               { label: "Practice 3", value: "12:30–13:30" },

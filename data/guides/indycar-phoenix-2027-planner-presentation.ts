@@ -43,8 +43,8 @@ export const indycarPhoenix2027PlannerPresentation: GuidePresentation = {
     {
       label: "Two-day ticket",
       value: "From US$89",
-      note: "A holiday offer, valid December 1–25, 2026",
-      sources: ["from US$89, valid December 1–25, 2026"]
+      note: "A holiday offer, valid December 1, 2026 to January 4, 2027",
+      sources: ["from US$89, valid December 1, 2026 to January 4, 2027"]
     },
     {
       label: "Parking",
@@ -131,12 +131,11 @@ export const indycarPhoenix2027PlannerPresentation: GuidePresentation = {
               {
                 label: "Price",
                 value:
-                  "From US$89 as a holiday offer, valid December 1–25, 2026"
+                  "From US$89 as a holiday offer, valid December 1, 2026 to January 4, 2027"
               },
               {
-                label: "After December 25",
-                value:
-                  "The price is not yet announced, so confirm it at checkout"
+                label: "Checkout",
+                value: "Confirm the price at checkout"
               }
             ]
           },

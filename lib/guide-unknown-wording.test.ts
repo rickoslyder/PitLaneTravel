@@ -33,12 +33,18 @@ describe("house wording for what is not published yet", () => {
   })
 
   it.each([
-    "content/guides/abu-dhabi-grand-prix-travel-guide.mdx",
-    "content/guides/f1-which-day-to-go.mdx",
-    "content/guides/6-hours-of-spa-2027-tickets-planner.mdx"
-  ])("%s dates the facts that were once marked TBC", file => {
+    [
+      "content/guides/abu-dhabi-grand-prix-travel-guide.mdx",
+      "December 15, 2026"
+    ],
+    ["content/guides/f1-which-day-to-go.mdx", "December 20, 2026"],
+    [
+      "content/guides/6-hours-of-spa-2027-tickets-planner.mdx",
+      "December 15, 2026"
+    ]
+  ])("%s dates the facts that were once marked TBC", (file, checked) => {
     const source = readFileSync(path.join(process.cwd(), file), "utf8")
-    expect(source).toContain("December 15, 2026")
+    expect(source).toContain(checked)
   })
 
   it("writes an unknown with the date it was checked", () => {
