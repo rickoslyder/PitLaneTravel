@@ -393,7 +393,8 @@ const ROWS: readonly Row[] = [
     lowestPrice: null,
     lowestRaceDayPrice: null,
     priceBlankReason: "not_on_sale",
-    priceBlankNote: "No exact date.",
+    priceBlankNote:
+      "Anyone can buy weekend passes and single-day tickets from February 19, 2027 at 10:00 AM Central Time.",
     sellerName: "Official Milwaukee ticket page",
     sellerUrl: "https://wistatefair.com/wsfp/indycar-landing-page"
   },
@@ -413,7 +414,8 @@ const ROWS: readonly Row[] = [
     lowestPrice: null,
     lowestRaceDayPrice: null,
     priceBlankReason: "not_on_sale",
-    priceBlankNote: 'Renewals and tickets "will be available in Spring 2027".',
+    priceBlankNote:
+      "Renewals run February 12–18, 2027, and anyone can buy from February 19, 2027 at 10:00 AM Central Time.",
     sellerName: "Official Milwaukee ticket page",
     sellerUrl: "https://wistatefair.com/wsfp/indycar-landing-page"
   },
