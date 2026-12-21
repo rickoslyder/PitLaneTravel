@@ -1311,16 +1311,16 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "milwaukee-mile-race-1-2027-indycar-2027": {
     status: "coming_soon",
-    checkedOn: CHECKED_ON_STORES,
+    checkedOn: "2026-12-21",
     label: "Not on sale yet (public sale opens February 19, 2027)",
-    sellerUrl: "https://wistatefair.com/wsfp/event/indycar-weekend",
+    sellerUrl: "https://wistatefair.com/wsfp/indycar-weekend-ticket-schedule/",
     sellerName: "Wisconsin State Fair Park"
   },
   "milwaukee-mile-race-2-2027-indycar-2027": {
     status: "coming_soon",
-    checkedOn: CHECKED_ON_STORES,
+    checkedOn: "2026-12-21",
     label: "Not on sale yet (public sale opens February 19, 2027)",
-    sellerUrl: "https://wistatefair.com/wsfp/event/indycar-weekend",
+    sellerUrl: "https://wistatefair.com/wsfp/indycar-weekend-ticket-schedule/",
     sellerName: "Wisconsin State Fair Park"
   },
   // Read on the seller's own ticket page, which lists the Friday, Saturday and
