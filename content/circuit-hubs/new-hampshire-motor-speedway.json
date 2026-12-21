@@ -10,7 +10,7 @@
       {
         "name": "Manchester–Boston Regional Airport",
         "code": "MHT",
-        "distance": "about 47.8 km",
+        "distance": "about 47.8 km (29.7 miles)",
         "note": "Hire a car or take a rideshare.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -23,7 +23,7 @@
     "stayAreas": [
       {
         "name": "Concord, New Hampshire",
-        "summary": "The speedway is about 14 miles northeast of Concord."
+        "summary": "The speedway is about 14 miles (23 km) northeast of Concord."
       }
     ]
   },
@@ -31,7 +31,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "New Hampshire Motor Speedway is in Loudon, New Hampshire. The address is 1122 Route 106 North, Loudon, NH 03307. The 1.058-mile oval is part of a 1,200-acre complex that also holds a 1.6-mile road course. Speedway Motorsports operates the track. It hosts the NASCAR Cup Series Race at New Hampshire on September 26, 2027. Checked December 15, 2026.",
+      "intro": "New Hampshire Motor Speedway is in Loudon, New Hampshire. The address is 1122 Route 106 North, Loudon, NH 03307. The 1.058-mile (1.70 km) oval is part of a 1,200-acre complex that also holds a 1.6-mile (2.6 km) road course. Speedway Motorsports operates the track. It hosts the NASCAR Cup Series Race at New Hampshire on September 26, 2027. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -53,16 +53,20 @@
           "intro": null,
           "items": [
             {
-              "text": "From the South: take Interstate 93 to Exit 15E (Interstate 393), take Exit 3 off Interstate 393, turn left onto Route 106 North; NHMS will be 9 miles north on the right."
+              "label": "From the south",
+              "text": "Take I-93 to Exit 15E (I-393), take Exit 3 off I-393 and turn left onto Route 106 North; the speedway is 9 miles (14.5 km) north on the right."
             },
             {
-              "text": "From the North: take Interstate 93 to Exit 20 (Tilton) to Route 140 through Belmont to Route 106 South; follow Route 106 South to the speedway, approximately 7 miles on the left."
+              "label": "From the north",
+              "text": "Take I-93 to Exit 20 (Tilton), follow Route 140 through Belmont to Route 106 South, and continue approximately 7 miles (11.3 km) to the speedway on the left."
             },
             {
-              "text": "On NASCAR weekends, it is recommended that visitors enter through the South Entrance (the first gate on the right); on Sunday of NASCAR weekends, it is recommended that visitors enter through the North Entrance (the first gate on the left)."
+              "label": "Race-weekend gates",
+              "text": "On NASCAR weekends, enter through the South Entrance (first gate on the right) on Friday and Saturday; on Sunday, use the North Entrance if arriving from the north."
             },
             {
-              "text": "The speedway is located in Loudon, N.H., on Route 106, approximately 14 miles northeast of Concord, N.H."
+              "label": "Location",
+              "text": "The speedway sits on Route 106 in Loudon, NH, approximately 14 miles (23 km) northeast of Concord, NH."
             }
           ],
           "body": null
@@ -81,7 +85,8 @@
           "intro": null,
           "items": [
             {
-              "text": "NHMS provides plenty of free parking as well as premium parking options during major event weekends; on Friday and Saturday of NASCAR weekends all traffic must use the South Entrance to access general parking, and on Sunday traffic from the south uses the South Entrance while traffic from the north uses the North Entrance."
+              "label": "General and premium parking",
+              "text": "Free parking and paid premium options are available on major event weekends. On Friday and Saturday all traffic uses the South Entrance for general parking; on Sunday traffic from the south uses the South Entrance and traffic from the north uses the North Entrance."
             }
           ],
           "body": null
@@ -97,7 +102,7 @@
         {
           "id": "stay-0",
           "title": "Concord, New Hampshire",
-          "body": "The speedway is about 14 miles northeast of Concord."
+          "body": "The speedway is about 14 miles (23 km) northeast of Concord."
         }
       ]
     }

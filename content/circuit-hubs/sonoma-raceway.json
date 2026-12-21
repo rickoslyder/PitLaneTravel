@@ -13,7 +13,7 @@
       {
         "name": "Charles M. Schulz–Sonoma County Airport",
         "code": "STS",
-        "distance": "about 49.7 km",
+        "distance": "about 49.7 km (30.9 miles)",
         "note": "Hire a car or take a rideshare.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -26,7 +26,7 @@
     "stayAreas": [
       {
         "name": "Sonoma, California (Sonoma County / Wine Country)",
-        "summary": "The Lodging Options page lists hotels by county: Sonoma County (Fairmont Sonoma Mission Inn and Spa, The Lodge at Sonoma Renaissance Resort & Spa, MacArthur Place), Marin County (e.g. Best Western PLUS Novato Oaks Inn, Best Western Corte Madera Inn, Courtyard Novato/Marin Sonoma, Four Points by Sheraton San Rafael, Residence Inn by Marriott Novato) and Napa County (Stanly Ranch), some with race-week promo codes."
+        "summary": "Area hotels are spread across Sonoma, Marin and Napa counties, with some offering race-week promotional rates."
       }
     ]
   },
@@ -34,7 +34,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Sonoma Raceway is in Sonoma, California. The address is 29355 Arnold Dr., Sonoma, CA 95476. The 2.52-mile road course hosts NASCAR on a 1.99-mile, 10-turn layout. Speedway Motorsports operates the track. It hosts the Toyota/Save Mart 350 on July 11, 2027. Checked December 15, 2026.",
+      "intro": "Sonoma Raceway is in Sonoma, California. The address is 29355 Arnold Dr., Sonoma, CA 95476. The 2.52-mile (4.06 km) road course hosts NASCAR on a 1.99-mile (3.20 km), 10-turn layout. Speedway Motorsports operates the track. It hosts the Toyota/Save Mart 350 on July 11, 2027. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -56,19 +56,24 @@
           "intro": null,
           "items": [
             {
-              "text": "Sonoma Raceway is located just north of the intersection at Highways 37 and 121 in southeast Sonoma County."
+              "label": "Location",
+              "text": "Sonoma Raceway sits just north of the intersection of Highways 37 and 121 in southeast Sonoma County."
             },
             {
-              "text": "There are two primary entrances: Gate 1, the main entrance, and Gate 7 (0.8 mile north of Gate 1), both located on Arnold Drive (Highway 121)."
+              "label": "Main entrances",
+              "text": "Gate 1 (main entrance) and Gate 7, 0.8 miles (1.3 km) north of Gate 1, are both on Arnold Drive (Highway 121)."
             },
             {
-              "text": "Consider alternate routes to avoid congestion on westbound Highway 37 from Vallejo and southbound Highway 121 from Sonoma and Napa; both are single-lane roads in each direction and can quickly back up during race weekends."
+              "label": "Congestion",
+              "text": "Westbound Highway 37 from Vallejo and southbound Highway 121 from Sonoma and Napa are single-lane roads in each direction and back up quickly on race weekends; plan an alternative route."
             },
             {
-              "text": "Guests with ADA parking placards should enter through Gate 1 to be directed to designated parking areas; motorcycle riders should also enter through Gate 1 and turn left up the hill to Lot 1."
+              "label": "Accessible and motorcycle parking",
+              "text": "Guests with ADA placards enter via Gate 1; motorcycles also enter via Gate 1 and turn left up the hill to Lot 1."
             },
             {
-              "text": "Rideshare pick-up and drop-off areas are located at the 50 Acres Campground north end at the Gate 6 entrance, a short walk to the Gate 3 entrance and pedestrian tunnels to the Main Grandstand and Fan Zone."
+              "label": "Rideshare",
+              "text": "Pick-up and drop-off is at the north end of 50 Acres Campground by Gate 6, a short walk from Gate 3 and the pedestrian tunnels to the Main Grandstand and Fan Zone."
             }
           ],
           "body": null
@@ -87,7 +92,8 @@
           "intro": null,
           "items": [
             {
-              "text": "NASCAR: 'Free parking is available for the ARCA Menards Series West race on Friday, July 9. General Admission or Reserved Parking options for Saturday and Sunday can be found and purchased ahead of time.'"
+              "label": "Race-weekend parking",
+              "text": "Friday parking is free for the ARCA Menards Series West race. General admission and reserved parking for Saturday and Sunday can be bought in advance."
             }
           ],
           "body": null
@@ -103,7 +109,7 @@
         {
           "id": "stay-0",
           "title": "Sonoma, California (Sonoma County / Wine Country)",
-          "body": "The Lodging Options page lists hotels by county: Sonoma County (Fairmont Sonoma Mission Inn and Spa, The Lodge at Sonoma Renaissance Resort & Spa, MacArthur Place), Marin County (e.g. Best Western PLUS Novato Oaks Inn, Best Western Corte Madera Inn, Courtyard Novato/Marin Sonoma, Four Points by Sheraton San Rafael, Residence Inn by Marriott Novato) and Napa County (Stanly Ranch), some with race-week promo codes."
+          "body": "Area hotels are spread across Sonoma, Marin and Napa counties, with some offering race-week promotional rates."
         }
       ]
     }

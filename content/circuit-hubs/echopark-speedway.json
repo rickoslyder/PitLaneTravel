@@ -12,7 +12,7 @@
       {
         "name": "Hartsfield–Jackson Atlanta International Airport",
         "code": "ATL",
-        "distance": "about 29.9 km",
+        "distance": "about 29.9 km (18.6 miles)",
         "note": "Hire a car or take a rideshare.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -25,7 +25,7 @@
     "stayAreas": [
       {
         "name": "Griffin, Georgia",
-        "summary": "Official lodging page lists Home2 Suites by Hilton Griffin, Holiday Inn Express Griffin (near Downtown Griffin and only 15 minutes from the track) and Historic Griffin Hotel in Historic Downtown Griffin, plus Renaissance Concourse Atlanta Airport Hotel as the Official Hotel Partner."
+        "summary": "Hotels are available in Downtown Griffin — about 15 minutes from the track — and around Atlanta's main airport."
       }
     ]
   },
@@ -33,7 +33,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "EchoPark Speedway (formerly Atlanta Motor Speedway) is in Hampton, Georgia. The address is 1500 Tara Place, Hampton, GA 30228. The 1.54-mile quad-oval's turns are banked at 28 degrees. Speedway Motorsports operates the track. It hosts the Autotrader 400 on February 28, 2027 and the Dollar Tree 400 on July 18, 2027. Checked December 15, 2026.",
+      "intro": "EchoPark Speedway (formerly Atlanta Motor Speedway) is in Hampton, Georgia. The address is 1500 Tara Place, Hampton, GA 30228. The 1.54-mile (2.48 km) quad-oval's turns are banked at 28 degrees. Speedway Motorsports operates the track. It hosts the Autotrader 400 on February 28, 2027 and the Dollar Tree 400 on July 18, 2027. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -55,10 +55,12 @@
           "intro": null,
           "items": [
             {
-              "text": "EchoPark Speedway is located approximately 30 miles south of Atlanta on U.S. Highway 19 & 41 in Hampton in Henry County."
+              "label": "Location",
+              "text": "EchoPark Speedway is approximately 30 miles (48 km) south of Atlanta on U.S. Highway 19 and 41 in Hampton, Henry County."
             },
             {
-              "text": "Traffic for all NON-NASCAR events is encouraged to utilize exit 218 off of I-75 for GA 20. Take GA 20 west for 10 miles and follow signs to EchoPark Speedway."
+              "label": "From I-75 (non-NASCAR events)",
+              "text": "For non-NASCAR events, use Exit 218 off I-75 for GA 20, take GA 20 west for 10 miles (16 km) and follow signs to the speedway."
             }
           ],
           "body": null
@@ -77,7 +79,8 @@
           "intro": null,
           "items": [
             {
-              "text": "Fans can park in the grass parking lots of EchoPark Speedway for both NASCAR weekends for FREE."
+              "label": "General parking",
+              "text": "Grass-lot parking at EchoPark Speedway is free for both NASCAR weekends."
             }
           ],
           "body": null
@@ -93,7 +96,7 @@
         {
           "id": "stay-0",
           "title": "Griffin, Georgia",
-          "body": "Official lodging page lists Home2 Suites by Hilton Griffin, Holiday Inn Express Griffin (near Downtown Griffin and only 15 minutes from the track) and Historic Griffin Hotel in Historic Downtown Griffin, plus Renaissance Concourse Atlanta Airport Hotel as the Official Hotel Partner."
+          "body": "Hotels are available in Downtown Griffin — about 15 minutes from the track — and around Atlanta's main airport."
         }
       ]
     }

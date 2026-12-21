@@ -11,7 +11,7 @@
       {
         "name": "Lehigh Valley International Airport",
         "code": "ABE",
-        "distance": "about 45.8 km",
+        "distance": "about 45.8 km (28.5 miles)",
         "note": "Hire a car or take a rideshare.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -24,7 +24,7 @@
     "stayAreas": [
       {
         "name": "Pocono Mountains, Pennsylvania (Tannersville)",
-        "summary": "Official hotels page recommends booking a stay in the Pocono Mountains using the Pocono Mountains Visitors Bureau booking widget; its listed preferred lodging partner is Camelback Resort in Tannersville, PA."
+        "summary": "Stays across the Pocono Mountains, including Tannersville, PA, can be booked through the Pocono Mountains Visitors Bureau."
       }
     ]
   },
@@ -32,7 +32,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Pocono Raceway is in Long Pond, Pennsylvania. The address is 1234 Long Pond Road, Blakeslee, PA 18610. The 2.5-mile track is a triangle with three turns and the longest straightaway on the circuit. It hosts the Great American Getaway 400 presented by VISIT PA on June 13, 2027. Checked December 15, 2026.",
+      "intro": "Pocono Raceway is in Long Pond, Pennsylvania. The address is 1234 Long Pond Road, Blakeslee, PA 18610. The 2.5-mile (4.0 km) track is a triangle with three turns and the longest straightaway on the circuit. It hosts the Great American Getaway 400 presented by VISIT PA on June 13, 2027. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -54,19 +54,24 @@
           "intro": null,
           "items": [
             {
-              "text": "If traveling via I-380, stay on the highway and follow I-80 West to Exit 284, then take Route 115 South toward Pocono Raceway."
+              "label": "From I-380",
+              "text": "If travelling via I-380, stay on the highway to I-80 West, take Exit 284 and head south on Route 115 toward Pocono Raceway."
             },
             {
-              "text": "From I-81 North: Take I-81 North to I-80 East. Take I-80 East to Exit 284 for PA-115 toward Blakeslee. Make right onto PA-115 South. Take PA-115 South for 3.4 miles to arrive at Pocono Raceway."
+              "label": "From I-81 North",
+              "text": "Take I-81 North to I-80 East, Exit 284 for PA-115 toward Blakeslee, turn right onto PA-115 South and drive 3.4 miles (5.5 km) to the raceway."
             },
             {
-              "text": "Grandstand Ticket Holders: Please proceed to Gate 5 on Long Pond Road or Gate 7 which is located off of RT 115."
+              "label": "Grandstand gates",
+              "text": "Grandstand ticket holders use Gate 5 on Long Pond Road or Gate 7 off Route 115."
             },
             {
-              "text": "Grandstand Parking — Gate 5: Free general parking. Access from Long Pond Road via Andretti Road."
+              "label": "Gate 5 parking",
+              "text": "Free general grandstand parking, accessed from Long Pond Road via Andretti Road."
             },
             {
-              "text": "Grandstand Parking — Gate 7: Free general parking. Access from Route 115 via Hulman Road."
+              "label": "Gate 7 parking",
+              "text": "Free general grandstand parking, accessed from Route 115 via Hulman Road."
             }
           ],
           "body": null
@@ -85,7 +90,8 @@
           "intro": null,
           "items": [
             {
-              "text": "Grandstand Parking is FREE. You are permitted to tailgate by your vehicle as long as you are not blocking any roadways."
+              "label": "General parking",
+              "text": "Grandstand parking is free. Tailgating by your vehicle is allowed provided roadways remain clear."
             }
           ],
           "body": null
@@ -101,7 +107,7 @@
         {
           "id": "stay-0",
           "title": "Pocono Mountains, Pennsylvania (Tannersville)",
-          "body": "Official hotels page recommends booking a stay in the Pocono Mountains using the Pocono Mountains Visitors Bureau booking widget; its listed preferred lodging partner is Camelback Resort in Tannersville, PA."
+          "body": "Stays across the Pocono Mountains, including Tannersville, PA, can be booked through the Pocono Mountains Visitors Bureau."
         }
       ]
     }

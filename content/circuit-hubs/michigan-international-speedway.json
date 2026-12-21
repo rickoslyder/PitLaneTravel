@@ -12,7 +12,7 @@
       {
         "name": "Detroit Metropolitan Airport",
         "code": "DTW",
-        "distance": "about 75 km",
+        "distance": "about 75 km (47 miles)",
         "note": "Hire a car or take a rideshare.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -25,7 +25,7 @@
     "stayAreas": [
       {
         "name": "Jackson, Michigan area",
-        "summary": "Official hotels page lists preferred hotel partners primarily in Jackson, MI, plus properties in Adrian, Battle Creek and Brooklyn, MI; On Location is the official travel package provider."
+        "summary": "Preferred hotels are concentrated in Jackson, MI, with additional options in Adrian, Battle Creek and Brooklyn, MI. On Location is the official travel package provider."
       }
     ]
   },
@@ -33,7 +33,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Michigan International Speedway is in Brooklyn, Michigan. The two-mile D-shaped oval has 18-degree banking and 73-foot-wide turns. It hosts the Firekeepers Casino 400 on June 20, 2027. Checked December 15, 2026.",
+      "intro": "Michigan International Speedway is in Brooklyn, Michigan. The two-mile (3.2 km) D-shaped oval has 18-degree banking and 73-foot-wide (22 m) turns. It hosts the Firekeepers Casino 400 on June 20, 2027. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -55,16 +55,20 @@
           "intro": null,
           "items": [
             {
-              "text": "If traveling from the EAST (Ann Arbor / Detroit): US12 West bound towards Michigan International Speedway; continue West on US12 through the intersection of M50 until you are directed into the Lots 8 / 9 / 14."
+              "label": "From the east (Ann Arbor / Detroit)",
+              "text": "If travelling from the east, take US-12 West toward Michigan International Speedway and continue past M-50 until directed into Lots 8, 9 or 14."
             },
             {
-              "text": "If traveling from the SOUTH (Adrian/Toledo): M52 North bound to M50; turn Left onto M50 and head West on M50; continue on M50 until the intersection of US12; turn West onto US12; continue West on US12 until you are directed into the Lots 8 / 9 / 14."
+              "label": "From the south (Adrian / Toledo)",
+              "text": "If travelling from the south, take M-52 North to M-50, turn left (west) onto M-50 to US-12, then turn west onto US-12 until directed into Lots 8, 9 or 14."
             },
             {
-              "text": "If traveling from the WEST (Coldwater / South Bend): US12 East bound Head Towards Michigan International Speedway; continue East on US12 until you are directed into the Lot 11."
+              "label": "From the west (Coldwater / South Bend)",
+              "text": "If travelling from the west, take US-12 East toward Michigan International Speedway until directed into Lot 11."
             },
             {
-              "text": "Parking for all infield lots (Suite, Paddock, Victory Lane Club, Competition and Media) will enter at MIS main entrance and follow route through Lot 10 into infield."
+              "label": "Infield lots",
+              "text": "Infield parking (Suite, Paddock, Victory Lane Club, Competition and Media) enters via the main entrance and routes through Lot 10."
             }
           ],
           "body": null
@@ -83,7 +87,8 @@
           "intro": null,
           "items": [
             {
-              "text": "Day parking on Michigan International Speedway property is FREE to our guests!"
+              "label": "Day parking",
+              "text": "Day parking on Michigan International Speedway property is free."
             }
           ],
           "body": null
@@ -99,7 +104,7 @@
         {
           "id": "stay-0",
           "title": "Jackson, Michigan area",
-          "body": "Official hotels page lists preferred hotel partners primarily in Jackson, MI, plus properties in Adrian, Battle Creek and Brooklyn, MI; On Location is the official travel package provider."
+          "body": "Preferred hotels are concentrated in Jackson, MI, with additional options in Adrian, Battle Creek and Brooklyn, MI. On Location is the official travel package provider."
         }
       ]
     }

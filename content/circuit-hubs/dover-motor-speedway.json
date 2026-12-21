@@ -13,7 +13,7 @@
         "name": "Philadelphia International Airport",
         "code": "PHL",
         "distance": "about 113 km (70 miles)",
-        "note": "The track's FAQ says Philadelphia International is approximately 70 miles away and typically the most convenient option.",
+        "note": "Philadelphia International Airport is approximately 70 miles (113 km) away and is typically the most convenient option.",
         "distanceSource": "official",
         "overridesStoredDistance": true
       }
@@ -25,7 +25,7 @@
     "stayAreas": [
       {
         "name": "Dover, Delaware",
-        "summary": "The FAQ's hotel section says there are plenty of hotels and lodging options in and around Dover, and points visitors to the Delaware Travel Guide."
+        "summary": "Hotels and lodging options are spread across Dover and the surrounding area, listed in the Delaware Travel Guide."
       }
     ]
   },
@@ -33,7 +33,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Dover Motor Speedway is in Dover, Delaware. The address is 1131 N. Dupont Highway, Dover, DE 19901. The one-mile concrete oval, known as the Monster Mile, has 24-degree banked turns. Speedway Motorsports operates the track. It hosts the ECOSAVE 400 on May 16, 2027. Checked December 15, 2026.",
+      "intro": "Dover Motor Speedway is in Dover, Delaware. The address is 1131 N. Dupont Highway, Dover, DE 19901. The one-mile (1.6 km) concrete oval, known as the Monster Mile, has 24-degree banked turns. Speedway Motorsports operates the track. It hosts the ECOSAVE 400 on May 16, 2027. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -43,7 +43,7 @@
           "items": [
             {
               "label": "Philadelphia International Airport (PHL)",
-              "text": "The track's FAQ says Philadelphia International is approximately 70 miles away and typically the most convenient option."
+              "text": "Philadelphia International Airport is approximately 70 miles (113 km) away and is typically the most convenient option."
             }
           ],
           "body": null,
@@ -55,13 +55,16 @@
           "intro": null,
           "items": [
             {
-              "text": "From Baltimore or Washington via Interstate 95: From I-695 (Baltimore Beltway), take I-95 North to Delaware Route 896 South. Continue approximately 20 miles to DE Route 1 South, then take Exit 104. Turn left onto US 13 South. Dover Motor Speedway is approximately 2 miles on the left."
+              "label": "From Baltimore or Washington",
+              "text": "From I-695 (Baltimore Beltway), take I-95 North to Delaware Route 896 South. Continue approximately 20 miles (32 km) to DE Route 1 South, take Exit 104 and turn left onto US 13 South. Dover Motor Speedway is approximately 2 miles (3.2 km) on the left."
             },
             {
-              "text": "From Philadelphia or Trenton: Take I-95 South to I-495 South, then merge onto DE Route 1 South. Follow Route 1 to Exit 104, turn left onto US 13 South, and continue approximately 2 miles to Dover Motor Speedway."
+              "label": "From Philadelphia or Trenton",
+              "text": "Take I-95 South to I-495 South, merge onto DE Route 1 South, take Exit 104, turn left onto US 13 South and continue approximately 2 miles (3.2 km) to the speedway."
             },
             {
-              "text": "From Areas South via the Chesapeake Bay Bridge-Tunnel: At Norfolk, cross the Chesapeake Bay Bridge-Tunnel and follow US 13 North all the way to Dover. Dover Motor Speedway is located approximately 2 miles north of downtown Dover on the right."
+              "label": "From the south",
+              "text": "At Norfolk, cross the Chesapeake Bay Bridge-Tunnel and follow US 13 North to Dover. The speedway is approximately 2 miles (3.2 km) north of downtown Dover on the right."
             }
           ],
           "body": null
@@ -80,7 +83,8 @@
           "intro": null,
           "items": [
             {
-              "text": "Parking is $20 on Saturday and $30 on Cup Series Sunday"
+              "label": "Paid parking",
+              "text": "Parking is $20 on Saturday and $30 on Cup Series Sunday."
             }
           ],
           "body": null
@@ -96,7 +100,7 @@
         {
           "id": "stay-0",
           "title": "Dover, Delaware",
-          "body": "The FAQ's hotel section says there are plenty of hotels and lodging options in and around Dover, and points visitors to the Delaware Travel Guide."
+          "body": "Hotels and lodging options are spread across Dover and the surrounding area, listed in the Delaware Travel Guide."
         }
       ]
     }

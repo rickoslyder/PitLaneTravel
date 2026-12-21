@@ -12,7 +12,7 @@
       {
         "name": "Elmira Corning Regional Airport",
         "code": "ELM",
-        "distance": "about 19.9 km",
+        "distance": "about 19.9 km (12.4 miles)",
         "note": "Hire a car or take a rideshare.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -25,7 +25,7 @@
     "stayAreas": [
       {
         "name": "Watkins Glen, New York (Finger Lakes region)",
-        "summary": "The Hotel and Area Information page highlights the Watkins Glen Harbor Hotel and the Inn at Glenora Wine Cellars, and directs visitors to ExploreWatkinsGlen.com and iloveny.com for attractions, events and accommodations; the Watkins Glen Area Visitor Center is at 214 N. Franklin Street, Watkins Glen, NY."
+        "summary": "Hotels and inns around Watkins Glen are listed through ExploreWatkinsGlen.com and iloveny.com; the Watkins Glen Area Visitor Center is at 214 N. Franklin Street, Watkins Glen, NY."
       }
     ]
   },
@@ -33,7 +33,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Watkins Glen International is in Watkins Glen, New York. The address is 2790 County Route 16, Watkins Glen, New York 14891. The 2.45-mile road course has seven turns and banking of 6 to 10 degrees. NASCAR has owned the track since 2019. It hosts the Busch Light at The Glen on September 19, 2027. Checked December 15, 2026.",
+      "intro": "Watkins Glen International is in Watkins Glen, New York. The address is 2790 County Route 16, Watkins Glen, New York 14891. The 2.45-mile (3.94 km) road course has seven turns and banking of 6 to 10 degrees. NASCAR has owned the track since 2019. It hosts the Busch Light at The Glen on September 19, 2027. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -55,22 +55,28 @@
           "intro": null,
           "items": [
             {
-              "text": "From the northwest: I-90 East to Exit 42 (Geneva), Route 14 South to Watkins Glen."
+              "label": "From the northwest",
+              "text": "Take I-90 East to Exit 42 (Geneva), then Route 14 South to Watkins Glen."
             },
             {
-              "text": "From the northeast: I-90 West to Exit 43 (Seneca Falls), Route 414 South to Watkins Glen."
+              "label": "From the northeast",
+              "text": "Take I-90 West to Exit 43 (Seneca Falls), then Route 414 South to Watkins Glen."
             },
             {
-              "text": "From the east: I-86/Route 17 West to Exit 52 (Elmira Heights/Watkins Glen), Route 14 North to Watkins Glen."
+              "label": "From the east",
+              "text": "Take I-86/Route 17 West to Exit 52 (Elmira Heights/Watkins Glen), then Route 14 North to Watkins Glen."
             },
             {
-              "text": "From the west: I-86/Route 17 East to Exit 42 (Coopers Plains), left off exit onto Meads Hill Road/County Route 16 to WGI."
+              "label": "From the west",
+              "text": "Take I-86/Route 17 East to Exit 42 (Coopers Plains), then turn left onto Meads Hill Road/County Route 16 to the track."
             },
             {
-              "text": "From the southwest: Route 15 North to I-86/Route 17 East to Exit 46 (Corning/Watkins Glen), Route 414 North."
+              "label": "From the southwest",
+              "text": "Take Route 15 North to I-86/Route 17 East, Exit 46 (Corning/Watkins Glen), then Route 414 North."
             },
             {
-              "text": "Watkins Glen International is located approximately three miles south outside of the Village of Watkins Glen; from Franklin Street (Route 14) in the Village, take Route 414 South to the traffic light (3/4 mile) at the top of the hill and turn right (County Road 16), then go approximately 2.25 miles to the track (on the left)."
+              "label": "From the Village of Watkins Glen",
+              "text": "The track is approximately 3 miles (4.8 km) south of the village. From Franklin Street (Route 14), take Route 414 South for 0.75 miles (1.2 km) to the traffic light at the top of the hill, turn right onto County Road 16 and continue approximately 2.25 miles (3.6 km) to the track on the left."
             }
           ],
           "body": null
@@ -89,7 +95,8 @@
           "intro": null,
           "items": [
             {
-              "text": "Daytime parking is available for all guests in daytime lots located outside of the admission gates; no overnight parking is allowed in these lots, and vehicles left in the fields after 8:00 PM are subject to tow at the owner's expense."
+              "label": "Daytime parking",
+              "text": "Daytime parking is available in lots outside the admission gates; no overnight parking is allowed."
             }
           ],
           "body": null
@@ -105,7 +112,7 @@
         {
           "id": "stay-0",
           "title": "Watkins Glen, New York (Finger Lakes region)",
-          "body": "The Hotel and Area Information page highlights the Watkins Glen Harbor Hotel and the Inn at Glenora Wine Cellars, and directs visitors to ExploreWatkinsGlen.com and iloveny.com for attractions, events and accommodations; the Watkins Glen Area Visitor Center is at 214 N. Franklin Street, Watkins Glen, NY."
+          "body": "Hotels and inns around Watkins Glen are listed through ExploreWatkinsGlen.com and iloveny.com; the Watkins Glen Area Visitor Center is at 214 N. Franklin Street, Watkins Glen, NY."
         }
       ]
     }

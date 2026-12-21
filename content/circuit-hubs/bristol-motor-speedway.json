@@ -12,7 +12,7 @@
       {
         "name": "Tri-Cities Regional Airport",
         "code": "TRI",
-        "distance": "about 14.2 km",
+        "distance": "about 14.2 km (8.8 miles)",
         "note": "Hire a car or take a rideshare.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -25,7 +25,7 @@
     "stayAreas": [
       {
         "name": "Bristol, Tennessee",
-        "summary": "Official lodging page lists Race Day Condos directly across the street from Bristol Motor Speedway, hotel rooms at all local hotels, and lodging in private homes through Race Lodging, LLC."
+        "summary": "Accommodation options include condos across the street from Bristol Motor Speedway, local hotels around Bristol, and private home rentals arranged through Race Lodging, LLC."
       }
     ]
   },
@@ -33,7 +33,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Bristol Motor Speedway is in Bristol, Tennessee. The address is 151 Speedway Blvd, Bristol, TN 37620. The 0.533-mile concrete oval has turns banked at 24 to 28 degrees. Speedway Motorsports operates the track. It hosts the Food City 500 on April 11, 2027 and the Bass Pro Shops Night Race on August 14, 2027. Checked December 15, 2026.",
+      "intro": "Bristol Motor Speedway is in Bristol, Tennessee. The address is 151 Speedway Blvd, Bristol, TN 37620. The 0.533-mile (0.86 km) concrete oval has turns banked at 24 to 28 degrees. Speedway Motorsports operates the track. It hosts the Food City 500 on April 11, 2027 and the Bass Pro Shops Night Race on August 14, 2027. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -70,7 +70,8 @@
           "intro": null,
           "items": [
             {
-              "text": "Landing Parking (On-site): Park on-site at Bristol with Lot L or 'Landing' Parking. Free Trams to the Track!"
+              "label": "On-site parking",
+              "text": "On-site parking is available in Lot L (Landing Parking), with free trams to the track."
             }
           ],
           "body": null
@@ -86,7 +87,7 @@
         {
           "id": "stay-0",
           "title": "Bristol, Tennessee",
-          "body": "Official lodging page lists Race Day Condos directly across the street from Bristol Motor Speedway, hotel rooms at all local hotels, and lodging in private homes through Race Lodging, LLC."
+          "body": "Accommodation options include condos across the street from Bristol Motor Speedway, local hotels around Bristol, and private home rentals arranged through Race Lodging, LLC."
         }
       ]
     }

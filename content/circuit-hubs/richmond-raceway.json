@@ -11,7 +11,7 @@
       {
         "name": "Richmond International Airport",
         "code": "RIC",
-        "distance": "about 13.2 km",
+        "distance": "about 13.2 km (8.2 miles)",
         "note": "Hire a car or take a rideshare.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -24,7 +24,7 @@
     "stayAreas": [
       {
         "name": "Richmond, Virginia",
-        "summary": "The Hotel & Area Info page does not list specific hotels; it describes the Historic Richmond Region and directs visitors to www.visitrichmondva.com and virginia.org for area attractions, events and trip planning, and notes the Richmond Region Visitor Center at 405 North 3rd Street."
+        "summary": "Hotels are spread across the Historic Richmond Region; Richmond Region tourism lists them at visitrichmondva.com and virginia.org, and runs the Richmond Region Visitor Center at 405 North 3rd Street."
       }
     ]
   },
@@ -32,7 +32,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Richmond Raceway is in Richmond, Virginia. The address is 600 E. Laburnum Ave., Richmond, VA 23222. It hosts the Cook Out 400 on September 11, 2027. Checked December 15, 2026.",
+      "intro": "Richmond Raceway is in Richmond, Virginia. The address is 600 E. Laburnum Ave., Richmond, VA 23222. The 0.75-mile (1.21 km) D-shaped oval hosts the Cook Out 400 on September 11, 2027. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -54,34 +54,44 @@
           "intro": null,
           "items": [
             {
-              "text": "General parking on premise (Lot D): enter through Gate 4 at 810 E. Laburnum Avenue or Gate 6 at 4200 Carolina Avenue."
+              "label": "On-site general parking (Lot D)",
+              "text": "Enter through Gate 4 at 810 E. Laburnum Avenue or Gate 6 at 4200 Carolina Avenue."
             },
             {
-              "text": "General parking off premise (Lot J): enter through Gates 14 and 15 at 5900 Richmond-Henrico Turnpike; a climate-controlled complimentary shuttle runs to and from the drop-off/pick-up location."
+              "label": "Off-site general parking (Lot J)",
+              "text": "Enter through Gates 14 and 15 at 5900 Richmond-Henrico Turnpike; a free air-conditioned shuttle runs to and from the track."
             },
             {
-              "text": "Preferred route to Gate 4 (810 E. Laburnum Avenue): from westbound Laburnum Avenue turn right into Gate 4; from eastbound Laburnum Avenue turn left into Gate 4."
+              "label": "Route to Gate 4",
+              "text": "From westbound Laburnum Avenue turn right into Gate 4 (810 E. Laburnum Ave); from eastbound Laburnum Avenue turn left."
             },
             {
-              "text": "Preferred route to Gate 6 (4200 E. Carolina Avenue): from westbound Laburnum Avenue turn right on Carolina Avenue, then turn left into Gate 6; from eastbound Laburnum Avenue turn left on Carolina Avenue, then turn left into Gate 6."
+              "label": "Route to Gate 6",
+              "text": "From westbound Laburnum Avenue turn right on Carolina Avenue then left into Gate 6 (4200 E. Carolina Ave); from eastbound Laburnum Avenue turn left on Carolina Avenue then left into Gate 6."
             },
             {
-              "text": "Preferred route to Gates 14 and 15 (5900 Richmond-Henrico Turnpike): from westbound Meadowridge Road turn right into Gate 14/15; from eastbound Richmond-Henrico Turnpike turn left into Gate 14/15."
+              "label": "Route to Gates 14 and 15",
+              "text": "From westbound Meadowridge Road turn right into Gate 14/15 (5900 Richmond-Henrico Turnpike); from eastbound Richmond-Henrico Turnpike turn left."
             },
             {
-              "text": "All exits lead to Interstates 95, 64 and 295; due to traffic flow, you may not exit through the same gate at which you entered."
+              "label": "Leaving the track",
+              "text": "All exits connect to I-95, I-64 and I-295; traffic control may route you out through a different gate from the one you entered."
             },
             {
-              "text": "Rideshare (Uber/Lyft) drop-off and pick-up is in the Dominion Car Wash Parking Lot at 609 E. Laburnum Avenue, directly across the street from the track; fans must walk to the crosswalk at the traffic light at Laburnum Avenue and Richmond-Henrico Turnpike."
+              "label": "Rideshare",
+              "text": "Uber and Lyft drop-off and pick-up is at Dominion Car Wash Parking Lot, 609 E. Laburnum Avenue, across from the track; use the crosswalk at Laburnum Avenue and Richmond-Henrico Turnpike."
             },
             {
-              "text": "General Parking is free for each race while space is available; on NASCAR Cup Race Day, general parking traffic is directed to Gate 4 or 6/Lot D or Gate 14/15 for Lot J."
+              "label": "Cup Race Day routing",
+              "text": "General parking is free while space lasts; on Cup Race Day traffic is directed to Gate 4 or 6 for Lot D, or Gate 14/15 for Lot J."
             },
             {
-              "text": "Shuttle pick-up and drop-off to and from Lot J runs on NASCAR Cup Race Day only, with shuttles making continuous loops every 30-45 minutes."
+              "label": "Lot J shuttle",
+              "text": "Runs on Cup Race Day only in continuous loops every 30 to 45 minutes."
             },
             {
-              "text": "Parking lot gate addresses listed on the maps page include Main Gate at 600 E. Laburnum Avenue, Gate 2 at 700 E. Laburnum Avenue, Gate 7 at 4690 Carolina Avenue and Gate 10 at 3967 Richmond-Henrico Turnpike."
+              "label": "Other gate addresses",
+              "text": "Main Gate is at 600 E. Laburnum Ave, Gate 2 at 700 E. Laburnum Ave, Gate 7 at 4690 Carolina Ave and Gate 10 at 3967 Richmond-Henrico Turnpike."
             }
           ],
           "body": null
@@ -100,7 +110,8 @@
           "intro": null,
           "items": [
             {
-              "text": "Free parking is available on a first-come, first-served basis; Richmond offers a variety of reserved and free parking options."
+              "label": "General and reserved parking",
+              "text": "Free parking is available on a first-come, first-served basis alongside paid reserved options."
             }
           ],
           "body": null
@@ -116,7 +127,7 @@
         {
           "id": "stay-0",
           "title": "Richmond, Virginia",
-          "body": "The Hotel & Area Info page does not list specific hotels; it describes the Historic Richmond Region and directs visitors to www.visitrichmondva.com and virginia.org for area attractions, events and trip planning, and notes the Richmond Region Visitor Center at 405 North 3rd Street."
+          "body": "Hotels are spread across the Historic Richmond Region; Richmond Region tourism lists them at visitrichmondva.com and virginia.org, and runs the Richmond Region Visitor Center at 405 North 3rd Street."
         }
       ]
     }

@@ -11,7 +11,7 @@
       {
         "name": "Birmingham–Shuttlesworth International Airport",
         "code": "BHM",
-        "distance": "about 63 km",
+        "distance": "about 63 km (39 miles)",
         "note": "Hire a car or take a rideshare.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -24,7 +24,7 @@
     "stayAreas": [
       {
         "name": "Talladega, Alabama area",
-        "summary": "The FAQ's hotel section says the track has partnered with degarooms.com to offer one convenient location to find quality hotels with reasonable rates in local areas."
+        "summary": "Local hotels around the speedway can be searched and booked through the track's partner portal at degarooms.com."
       }
     ]
   },
@@ -32,7 +32,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Talladega Superspeedway is in Lincoln, Alabama. The address is 3366 Speedway Blvd, Lincoln, AL 35096. The 2.66-mile tri-oval has banking of 16.5 to 33 degrees. It hosts the Jack Link's 500 on April 25, 2027 and the YellaWood 500 on October 31, 2027. Checked December 15, 2026.",
+      "intro": "Talladega Superspeedway is in Lincoln, Alabama. The address is 3366 Speedway Blvd, Lincoln, AL 35096. The 2.66-mile (4.28 km) tri-oval has banking of 16.5 to 33 degrees. It hosts the Jack Link's 500 on April 25, 2027 and the YellaWood 500 on October 31, 2027. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -54,13 +54,16 @@
           "intro": null,
           "items": [
             {
-              "text": "Talladega Superspeedway is on Speedway Boulevard, which runs parallel to Interstate 20. The track is 40 miles east of Birmingham, Ala. at Exit 168 and 95 miles west of Atlanta, Ga. at Exit 173."
+              "label": "From I-20",
+              "text": "Talladega Superspeedway sits on Speedway Boulevard parallel to I-20, 40 miles (64 km) east of Birmingham, AL at Exit 168 and 95 miles (153 km) west of Atlanta, GA at Exit 173."
             },
             {
-              "text": "For entry to VIP parking, enter the main entrance on Speedway Blvd and North Blvd and follow the road to the parking lot labeled VIP parking."
+              "label": "VIP parking entry",
+              "text": "Enter via the main entrance on Speedway Blvd and North Blvd and follow the road to the lot labelled VIP parking."
             },
             {
-              "text": "Free parking lots include North Lot (north of the Speedway), Lots 1E and 2E (east side), Lots 1W-4W, Lot 8W, Lot 10W (Allen Rd) and Lot 9W (West Blvd)."
+              "label": "Free parking lots",
+              "text": "Free lots include North Lot (north of the speedway), Lots 1E and 2E (east side), Lots 1W–4W, Lot 8W, Lot 10W (Allen Rd) and Lot 9W (west side)."
             }
           ],
           "body": null
@@ -79,7 +82,8 @@
           "intro": null,
           "items": [
             {
-              "text": "The large majority of our day parking is FREE. We do offer some preferred parking areas that can be purchased in advance or during race weekend on-site."
+              "label": "General and preferred parking",
+              "text": "Most day parking is free. Preferred parking areas can be bought in advance or on site during race weekend."
             }
           ],
           "body": null
@@ -95,7 +99,7 @@
         {
           "id": "stay-0",
           "title": "Talladega, Alabama area",
-          "body": "The FAQ's hotel section says the track has partnered with degarooms.com to offer one convenient location to find quality hotels with reasonable rates in local areas."
+          "body": "Local hotels around the speedway can be searched and booked through the track's partner portal at degarooms.com."
         }
       ]
     }

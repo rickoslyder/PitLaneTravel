@@ -13,7 +13,7 @@
       {
         "name": "San Diego International Airport",
         "code": "SAN",
-        "distance": "about 4.5 km",
+        "distance": "about 4.5 km (2.8 miles)",
         "note": "Hire a car or take a rideshare.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -27,7 +27,7 @@
     "stayAreas": [
       {
         "name": "San Diego / Coronado, California",
-        "summary": "The Dockside Guide's 'Stay' listings feature Glorietta Bay Inn, Pala Casino Spa & Golf Resort and The Bower Coronado, and it names Santee Lakes as the campground partner (2026 edition of the guide)."
+        "summary": "Official lodging options cover Coronado and the wider San Diego area, with Santee Lakes listed as the campground partner."
       }
     ]
   },
@@ -35,7 +35,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "San Diego Street Course is in Coronado, California. The temporary 3.4-mile, 16-turn street circuit, the Qualcomm Circuit, runs through Naval Base Coronado along San Diego Bay. It hosts the Anduril 250 Race the Base on August 1, 2027. Checked December 15, 2026.",
+      "intro": "San Diego Street Course is in Coronado, California. The temporary 3.4-mile (5.5 km), 16-turn street circuit, the Qualcomm Circuit, runs through Naval Base Coronado along San Diego Bay. It hosts the Anduril 250 Race the Base on August 1, 2027. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -57,19 +57,24 @@
           "intro": null,
           "items": [
             {
-              "text": "All official NASCAR San Diego parking is located within Naval Base Coronado; there will be no designated event parking available within the City of Coronado, and guests should follow official event directions and proceed directly to the base upon arrival."
+              "label": "Base parking only",
+              "text": "All official parking is inside Naval Base Coronado, with no event parking in the City of Coronado; follow official directions straight to the base."
             },
             {
-              "text": "Every NASCAR San Diego ticket includes a digital parking pass; fans should have the pass downloaded and readily accessible before arriving at the Stockdale Gate, where credentials are verified before entry onto the installation."
+              "label": "Digital parking pass",
+              "text": "Every ticket includes a digital parking pass; download it before reaching the Stockdale Gate, where passes are checked before entry."
             },
             {
-              "text": "All guests entering Naval Base Coronado will be required to present a valid government-issued photo identification card."
+              "label": "Photo ID required",
+              "text": "All guests entering Naval Base Coronado must show valid government-issued photo ID."
             },
             {
-              "text": "The San Diego Metropolitan Transit System will have service to the NASNI Transit Center."
+              "label": "Public transit",
+              "text": "San Diego Metropolitan Transit System serves the NASNI Transit Center."
             },
             {
-              "text": "Fans are encouraged to follow digital signage in Coronado and use Waze to find the quickest route to their entry gate and parking location, and to carpool."
+              "label": "Traffic advice",
+              "text": "Follow digital signs in Coronado, use Waze for live routing to your gate and parking area, and carpool where possible."
             }
           ],
           "body": null
@@ -88,7 +93,8 @@
           "intro": null,
           "items": [
             {
-              "text": "All official event parking is located within Naval Base Coronado (no designated event parking in the City of Coronado), and every ticket includes a digital parking pass checked at the Stockdale Gate; parking lots open at 7 a.m. (from the June 15, 2026 'Know Before You Go' release for the 2026 race)."
+              "label": "Event parking",
+              "text": "All official parking is inside Naval Base Coronado (no event parking in the City of Coronado), and every ticket includes a digital parking pass checked at the Stockdale Gate. Lots opened at 7:00 AM for the 2026 race; 2027 opening times are not listed yet."
             }
           ],
           "body": null
@@ -104,7 +110,7 @@
         {
           "id": "stay-0",
           "title": "San Diego / Coronado, California",
-          "body": "The Dockside Guide's 'Stay' listings feature Glorietta Bay Inn, Pala Casino Spa & Golf Resort and The Bower Coronado, and it names Santee Lakes as the campground partner (2026 edition of the guide)."
+          "body": "Official lodging options cover Coronado and the wider San Diego area, with Santee Lakes listed as the campground partner."
         }
       ]
     }

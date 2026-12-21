@@ -11,7 +11,7 @@
       {
         "name": "Charlotte Douglas International Airport",
         "code": "CLT",
-        "distance": "about 28.2 km",
+        "distance": "about 28.2 km (17.5 miles)",
         "note": "Hire a car or take a rideshare.",
         "distanceSource": "editorial",
         "overridesStoredDistance": true
@@ -24,7 +24,7 @@
     "stayAreas": [
       {
         "name": "Concord, North Carolina",
-        "summary": "Official lodging page highlights Embassy Suites, an official partner located a half-mile walk from the speedway, plus Cabarrus County and Visit Charlotte visitor databases for area hotels."
+        "summary": "Partner hotels sit within a half-mile (0.8 km) walk of the speedway, with wider options listed through Cabarrus County and Visit Charlotte."
       }
     ]
   },
@@ -32,7 +32,7 @@
     {
       "id": "getting-there",
       "label": "Getting there",
-      "intro": "Charlotte Motor Speedway is in Concord, North Carolina. The address is 5555 Concord Pkwy S, Concord, NC 28027. The 1.5-mile oval has 24-degree banked corners. Speedway Motorsports operates the track. It hosts the Coca-Cola 600 on May 30, 2027 and the Bank of America 400 on October 17, 2027. Checked December 15, 2026.",
+      "intro": "Charlotte Motor Speedway is in Concord, North Carolina. The address is 5555 Concord Pkwy S, Concord, NC 28027. The 1.5-mile (2.4 km) oval has 24-degree banked corners. Speedway Motorsports operates the track. It hosts the Coca-Cola 600 on May 30, 2027 and the Bank of America 400 on October 17, 2027. Checked December 15, 2026.",
       "notice": null,
       "cards": [
         {
@@ -54,16 +54,20 @@
           "intro": null,
           "items": [
             {
+              "label": "I-85 congestion",
               "text": "I-85 to Exit 49 (Bruton Smith Boulevard) is usually the most congested road on event days."
             },
             {
-              "text": "Good alternatives are Hwy 29 from both the North and the South and Hwy 49 to Morehead Road."
+              "label": "Alternative routes",
+              "text": "Good alternatives are Hwy 29 from both the north and the south, and Hwy 49 to Morehead Road."
             },
             {
-              "text": "For unreserved handicap parking, please use Entrance T off Bruton Smith Blvd."
+              "label": "Accessible parking entry",
+              "text": "Unreserved accessible parking uses Entrance T off Bruton Smith Blvd."
             },
             {
-              "text": "The North Carolina Department of Transportation will counterflow traffic on roads surrounding the speedway for faster and more efficient traffic flow both in and out."
+              "label": "Traffic control",
+              "text": "The North Carolina Department of Transportation counterflows traffic on roads around the speedway on event days."
             }
           ],
           "body": null
@@ -82,7 +86,8 @@
           "intro": null,
           "items": [
             {
-              "text": "There is parking surrounding the entire speedway for your convenience. Check the parking and driving directions page to find the parking area closest to your seats and/or your traveling point. General Parking fees may vary per day."
+              "label": "General parking",
+              "text": "Parking surrounds the speedway. Check the track's parking and driving directions page to match your lot to your seats and approach route; general parking fees vary by day."
             }
           ],
           "body": null
@@ -98,7 +103,7 @@
         {
           "id": "stay-0",
           "title": "Concord, North Carolina",
-          "body": "Official lodging page highlights Embassy Suites, an official partner located a half-mile walk from the speedway, plus Cabarrus County and Visit Charlotte visitor databases for area hotels."
+          "body": "Partner hotels sit within a half-mile (0.8 km) walk of the speedway, with wider options listed through Cabarrus County and Visit Charlotte."
         }
       ]
     }
