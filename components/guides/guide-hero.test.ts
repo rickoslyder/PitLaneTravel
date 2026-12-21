@@ -161,6 +161,8 @@ describe("a grid of venue cards", () => {
       expect(credit).toContain(photo.sourcePageUrl)
     }
     expect(credit).toContain("via Wikimedia Commons")
+    expect(credit).not.toMatch(/\.\s+via Wikimedia Commons/)
+    expect(credit).toContain(", via Wikimedia Commons")
   })
 
   it("adds nothing to the title block for a hero the article draws itself", () => {

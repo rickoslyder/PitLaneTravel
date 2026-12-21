@@ -132,7 +132,7 @@ export function venueGridCreditHtml(venues: readonly GuideHeroVenueCard[]) {
     viaCommons ? "via Wikimedia Commons" : "file pages linked",
     cropped ? "cropped and resized" : "resized"
   ].join(", ")
-  return `Photos: ${items.join(" · ")}. ${tail}.`
+  return `Photos: ${items.join(" · ")}, ${tail}.`
 }
 
 function VenuePhoto({

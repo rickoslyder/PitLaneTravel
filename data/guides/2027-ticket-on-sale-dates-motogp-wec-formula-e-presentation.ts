@@ -34,10 +34,8 @@ export const motogpWecFormulaETicketSalesPresentation: GuidePresentation = {
       },
       {
         photo: {
-          circuitSlug: "lusail-international-circuit",
-          raceSlug: "grand-prix-of-qatar-2027-motogp-2027",
-          raceCard: true,
-          alt: "MotoGP bikes racing at Lusail International Circuit under floodlights"
+          circuitSlug: "tt-circuit-assen",
+          alt: "Spectators fill the Geert Timmer Tribune grandstand at TT Circuit Assen under its floodlights and advertising hoardings"
         },
         eyebrow: "MotoGP",
         title: "Qatar",

@@ -63,10 +63,8 @@ export const motogp2027FirstTimerPresentation: GuidePresentation = {
       },
       {
         photo: {
-          circuitSlug: "lusail-international-circuit",
-          raceSlug: "grand-prix-of-qatar-2027-motogp-2027",
-          raceCard: true,
-          alt: "MotoGP bikes racing at Lusail International Circuit under floodlights"
+          circuitSlug: "sachsenring",
+          alt: "Aerial view of the Sachsenring circuit from the southwest, with the track looping around the paddock and the town beyond"
         },
         eyebrow: "A night race",
         title: "Qatar, Lusail",
@@ -76,7 +74,8 @@ export const motogp2027FirstTimerPresentation: GuidePresentation = {
       {
         photo: {
           circuitSlug: "circuit-de-barcelona-catalunya",
-          alt: "The main straight at Circuit de Barcelona-Catalunya, with a sponsor gantry over the track, a full grandstand and the timing tower"
+          slot: "photo-hero",
+          alt: "The main straight and pit lane at Circuit de Barcelona-Catalunya, with sponsor gantries over the empty track, grandstands on both sides and the timing tower"
         },
         eyebrow: "A city-and-circuit trip",
         title: "Barcelona",
