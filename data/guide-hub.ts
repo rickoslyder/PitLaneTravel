@@ -66,7 +66,11 @@ export const GUIDE_HUB: Readonly<Record<string, GuideHubEntry>> = {
   "wec-2027-launch-week": { series: "wec" },
   "2027-ticket-on-sale-dates-motogp-wec-formula-e": { series: "multi" },
   "two-races-one-trip-2027": { series: "multi" },
-  "which-race-first-2027": { series: "multi" }
+  "which-race-first-2027": { series: "multi" },
+  "world-wide-technology-raceway-gateway-2027-tickets-travel-guide": {
+    series: "multi",
+    circuitSlug: "world-wide-technology-raceway-gateway"
+  }
 }
 
 export const GUIDE_SERIES_LABEL: Readonly<Record<GuideSeries, string>> = {
