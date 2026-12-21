@@ -541,19 +541,19 @@ const HUNGARIAN_GP_2027_PRICES: RaceTicketPrices = {
 
 const ITALIAN_GP_2027_PRICES: RaceTicketPrices = {
   headline:
-    "On the F1 store 10 of 18 3-day grandstands are on sale, from US$959.41 for the Laterale Parabolica A and B stands",
+    "On the F1 store 8 of 18 3-day grandstands are on sale, from US$959.41 for the Laterale Parabolica A and B stands",
   lines: [
     { label: "Laterale Parabolica A and B (21A, 21B), 3 days", price: "US$959.41" },
     {
-      label: "Alta Velocita B (6B), Prima Variante Esterna B (8B), Seconda Variante 2 (33B), Lesmo 1 Esterna (34) and Ascari (16), 3 days",
+      label: "Prima Variante Esterna B (8B), Seconda Variante 2 (33B), Lesmo 1 Esterna (34) and Ascari (16), 3 days",
       price: "US$1,087.47"
     },
     {
-      label: "Alta Velocita C (6C), Seconda Variante (9) and Roggia (10), 3 days",
+      label: "Seconda Variante (9) and Roggia (10), 3 days",
       price: "from US$1,418.30"
     }
   ],
-  note: "Sold out: the Centrale (1), Laterale Sinistra (4), Laterale Destra C (26C), Junior Interna (32), Prima Variante Esterna A (8A), Laterale Parabolica D (21D), covered Parabolica (22) and Vedano (24) grandstands. The store lists grandstands only."
+  note: "Sold out: the Centrale (1), Laterale Sinistra (4), Laterale Destra C (26C), Junior Interna (32), Alta Velocita B (6B), Alta Velocita C (6C), Prima Variante Esterna A (8A), Laterale Parabolica D (21D), covered Parabolica (22) and Vedano (24) grandstands. The store lists grandstands only."
 }
 
 const AZERBAIJAN_GP_2027_PRICES: RaceTicketPrices = {
@@ -773,7 +773,7 @@ export const RACE_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "italian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON_F1_STORE,
+    checkedOn: "2026-12-20",
     sellerUrl: "https://ticketing.formula1.com/italy/",
     sellerName: "Official F1 ticket store",
     prices: ITALIAN_GP_2027_PRICES
