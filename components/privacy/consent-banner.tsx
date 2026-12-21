@@ -206,8 +206,8 @@ export function ConsentBannerView({
                 <p className="text-foreground mt-1 max-w-xl text-[0.75rem] leading-4 sm:text-sm sm:leading-5">
                   We use optional analytics to improve the site. These are
                   nonessential usage analytics from PostHog, Google, Microsoft
-                  Clarity, and Vercel Speed Insights. Essential features still
-                  work if you reject.
+                  Clarity, Vercel Speed Insights, and Meta. Essential features
+                  still work if you reject.
                 </p>
               </details>
               <button
@@ -246,7 +246,7 @@ export function ConsentBannerView({
                 </h2>
                 <p className="text-foreground mt-2 text-sm leading-6">
                   These nonessential usage analytics from PostHog, Google,
-                  Microsoft Clarity, and Vercel Speed Insights{" "}
+                  Microsoft Clarity, Vercel Speed Insights, and Meta{" "}
                   {status === "granted" ? "are on." : "are off."}{" "}
                   <a href="/privacy" className={linkClassName}>
                     Privacy policy

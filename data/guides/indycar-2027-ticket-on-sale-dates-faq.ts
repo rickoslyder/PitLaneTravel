@@ -15,7 +15,7 @@ export const indycar2027TicketOnSaleFaq = {
       name: "Which races aren't on sale yet?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Portland, Markham and both Milwaukee races have no on-sale date. Detroit is open to ticket applications only, because renewals closed on December 9, 2026, and public sale starts in mid-January 2027."
+        text: "Portland and Markham have no on-sale date. Both Milwaukee races have renewals from February 12–18, 2027, and anyone can buy from February 19, 2027 at 10:00 AM Central Time. Detroit is open to ticket applications only, because renewals closed on December 9, 2026, and public sale starts in mid-January 2027."
       }
     },
     {
