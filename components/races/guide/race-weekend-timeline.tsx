@@ -30,7 +30,7 @@ export function RaceWeekendTimeline({
 }) {
   const days = groupSessionsByDay(sessions)
   if (days.length === 0 && !otherRace) return null
-  const oneDay = singleDay || days.length === 1
+  const oneDay = singleDay && days.length === 1
   return (
     <div className="space-y-4" data-race-weekend-timeline="">
       {doubleHeader ? (
