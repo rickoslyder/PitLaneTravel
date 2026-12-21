@@ -32,8 +32,8 @@ export function TrackMapArt({ src, alt }: { src: string; alt: string }) {
           maskRepeat: "no-repeat",
           WebkitMaskPosition: "center",
           maskPosition: "center",
-          WebkitMaskSize: "contain",
-          maskSize: "contain"
+          WebkitMaskSize: "var(--track-map-mask-size, contain)",
+          maskSize: "var(--track-map-mask-size, contain)"
         }}
       />
     </div>
