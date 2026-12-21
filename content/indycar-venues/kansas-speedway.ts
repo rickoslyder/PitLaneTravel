@@ -33,6 +33,7 @@ const NASCAR_WEEKEND =
   "https://www.nascar.com/news-media/2026/11/24/kansas-speedway-2027-indycar-nascar-weekend-schedule/"
 const HONDA_2010_REPORT =
   "https://hondanews.com/en-US/releases/release-34edea4c57a7a902a0337f004c34ba1d-road-runner-turbo-indy-300-race-report"
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
 
 const source = (text: string, url: string): IndyCarSourceLink => ({
   text,
@@ -61,7 +62,7 @@ export const KANSAS_PREMIUM_PARKING_TEXT = "from US$35 (current listing on the F
 const RACE_PAGE: IndyCarRacePage = {
   title: KANSAS_2027_DISPLAY_TITLE,
   statusText:
-    "IndyCar returns to Kansas Speedway on Saturday, May 8, 2027. Session times and grandstand prices are not published yet.",
+    "IndyCar returns to Kansas Speedway on Saturday, May 8, 2027. Race starts 2:00 PM at the track (3:00 PM ET). Practice, qualifying and gate times, and grandstand prices, are not published yet.",
   summary: {
     key: "summary",
     title: "Summary",
@@ -102,9 +103,8 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Race start",
-        text: "Not listed yet. Session and start times haven't been announced.",
-        wide: true,
-        sourceUrl: NASCAR_WEEKEND
+        text: "2:00 PM at the track (3:00 PM ET)",
+        sourceUrl: INDYCAR_SCHEDULE
       },
       { label: "Distance", text: "Not announced yet" },
       { label: "On TV", text: "FOX", sourceUrl: INDYCAR_KANSAS_2027 },
@@ -143,7 +143,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          'Session and start times aren\'t announced. NASCAR says tune-in times will follow "in the coming weeks".'
+          "The race start is published: INDYCAR's schedule lists 3:00 PM ET, which is 2:00 PM at the track. Practice, qualifying and gate times aren't announced. NASCAR says tune-in times will follow \"in the coming weeks\"."
         ]
       },
       {
@@ -156,7 +156,13 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             date: "2027-05-08",
             dateText: "Saturday, May 8",
-            items: [{ text: "IndyCar race and a NASCAR Truck Series race" }]
+            items: [
+              {
+                time: "2:00 PM",
+                text: "Race. INDYCAR's schedule lists the start at 3:00 PM ET, which is 2:00 PM at the track."
+              },
+              { text: "A NASCAR Truck Series race. Time: Not listed yet." }
+            ]
           },
           {
             date: "2027-05-09",
@@ -167,7 +173,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         paragraphs: [
-          "Gate times, practice, qualifying and the IndyCar start time: Not listed yet."
+          "Gate times, practice and qualifying times: Not listed yet."
         ]
       }
     ]
@@ -378,7 +384,8 @@ const RACE_PAGE: IndyCarRacePage = {
     },
     {
       question: "What time does the race start?",
-      answer: "Not listed yet. The start time hasn't been announced."
+      answer:
+        "2:00 PM at the track on Saturday, May 8, 2027 (3:00 PM ET), as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027."
     },
     {
       question: "How much are tickets?",
@@ -417,7 +424,13 @@ const RACE_PAGE: IndyCarRacePage = {
           source(
             "Kansas returns to the IndyCar calendar for 2027, November 24, 2026",
             INDYCAR_KANSAS_2027
-          )
+          ),
+          ", ",
+          {
+            text: "2027 schedule (race start), checked December 21, 2026",
+            url: INDYCAR_SCHEDULE,
+            checkedOn: "2026-12-21"
+          }
         ]
       },
       {

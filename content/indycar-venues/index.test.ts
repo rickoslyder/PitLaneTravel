@@ -27,6 +27,9 @@ import type { IndyCarBlock, IndyCarVenue } from "./types"
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/
 const HTTPS = /^https:\/\//
 const CHECKED_ON = "2026-12-07"
+/** INDYCAR's schedule page, read for the 2027 race starts. */
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
+const SCHEDULE_CHECKED_ON = "2026-12-21"
 const IMS_SLUG = "indianapolis-motor-speedway"
 const BARCELONA_SLUG = "circuit-de-barcelona-catalunya"
 /** Batch A: St. Petersburg, Phoenix, Arlington, Barber and Long Beach. */
@@ -284,7 +287,7 @@ describe("IndyCar venue registry", () => {
     }
   })
 
-  it("checks every source page and tip on December 7, 2026", () => {
+  it("checks every source page and tip on December 7, 2026, and the race-start schedule on December 21", () => {
     for (const slug of BUILT_SLUGS) {
       const venue = getBuiltIndyCarVenue(slug)!
       for (const guide of [venue.racePage!, venue.circuitGuide!]) {
@@ -294,7 +297,11 @@ describe("IndyCar venue registry", () => {
         for (const item of guide.sources.items) {
           for (const segment of item.text) {
             if (typeof segment !== "string") {
-              expect(segment.checkedOn, segment.url).toBe(CHECKED_ON)
+              expect(segment.checkedOn, segment.url).toBe(
+                segment.url === INDYCAR_SCHEDULE
+                  ? SCHEDULE_CHECKED_ON
+                  : CHECKED_ON
+              )
             }
           }
         }

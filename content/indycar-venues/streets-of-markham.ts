@@ -28,6 +28,7 @@ const GO_TRANSIT =
 const CITY_EVENT =
   "https://www.markham.ca/about-the-city-of-markham/events/ontario-honda-dealers-indy-markham"
 const INDYCAR_EVENT_2027 = "https://www.indycar.com/Schedule/2027/Markham"
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
 const INDYCAR_MARKHAM_2026_NEWS =
   "https://www.indycar.com/News/2025/09/09-03-Markham-2026"
 const CBC_FRIDAY_CANCELLED_2026 =
@@ -57,7 +58,7 @@ const tip = (lead: string, text: string): IndyCarFanTip => ({
 const RACE_PAGE: IndyCarRacePage = {
   title: MARKHAM_2027_DISPLAY_TITLE,
   statusText:
-    "2027 tickets not on sale yet. The organiser hasn't published its own dates. IndyCar's calendar lists August 13–15, 2027, with the race on Sunday, August 15. All Markham prices are in Canadian dollars.",
+    "2027 tickets not on sale yet. The organiser hasn't published its own dates. IndyCar's calendar lists August 13–15, 2027, with the race on Sunday, August 15, at 12:00 PM ET. All Markham prices are in Canadian dollars.",
   summary: {
     key: "summary",
     title: "Summary",
@@ -91,7 +92,11 @@ const RACE_PAGE: IndyCarRacePage = {
         text: "Sunday, August 15, 2027",
         sourceUrl: INDYCAR_EVENT_2027
       },
-      { label: "Race start", text: "Not listed yet" },
+      {
+        label: "Race start",
+        text: "12:00 PM ET",
+        sourceUrl: INDYCAR_SCHEDULE
+      },
       { label: "Distance", text: "Not listed yet" },
       { label: "Support series", text: "Not listed yet" },
       {
@@ -118,7 +123,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          'The 2027 schedule is "available closer to the event date". Session times and the Friday programme are Not listed yet.'
+          'The organiser\'s 2027 schedule is "available closer to the event date". The race start is published; practice, qualifying and gate times, and the Friday programme, are Not listed yet.'
         ]
       },
       {
@@ -138,7 +143,12 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             date: "2027-08-15",
             dateText: "Sunday, August 15",
-            items: [{ text: "IndyCar race day. Times: Not listed yet." }]
+            items: [
+              {
+                time: "12:00 PM",
+                text: "Race. INDYCAR's schedule lists the start at 12:00 PM ET. Programme: Not listed yet."
+              }
+            ]
           }
         ]
       },
@@ -445,7 +455,15 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         publisher: "IndyCar",
-        text: [source("2027 Markham event page", INDYCAR_EVENT_2027)]
+        text: [
+          {
+            text: "2027 schedule (race start), checked December 21, 2026",
+            url: INDYCAR_SCHEDULE,
+            checkedOn: "2026-12-21"
+          },
+          ", ",
+          source("2027 Markham event page", INDYCAR_EVENT_2027)
+        ]
       }
     ]
   }

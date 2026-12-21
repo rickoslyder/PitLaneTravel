@@ -40,6 +40,7 @@ const MAP_DIRECTIONS = "https://wwtraceway.com/map-directions/"
 const CAMPING = "https://wwtraceway.com/camping-amenities/"
 const INDYCAR_EVENT_2027 = "https://www.indycar.com/Schedule/2027/WWTR"
 const INDYCAR_EVENT_2026 = "https://www.indycar.com/Schedule/2026/WWTR"
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
 
 const source = (text: string, url: string): IndyCarSourceLink => ({
   text,
@@ -74,7 +75,7 @@ export const GATEWAY_OFFICIAL_NAME_TEXT = "Title to be announced"
 const RACE_PAGE: IndyCarRacePage = {
   title: GATEWAY_2027_DISPLAY_TITLE,
   statusText:
-    "Tickets on sale since November 14, 2026. Prices and the weekend timetable are not published yet. Race day is Sunday, June 13, 2027.",
+    "Tickets on sale since November 14, 2026. Prices are not published yet. Race starts 7:00 PM at the track (8:00 PM ET) on Sunday, June 13, 2027.",
   summary: {
     key: "summary",
     title: "Summary",
@@ -114,9 +115,8 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Race start",
-        text: "Not listed yet. The 2027 timetable hasn't been announced.",
-        wide: true,
-        sourceUrl: RACE_2027
+        text: "7:00 PM at the track (8:00 PM ET)",
+        sourceUrl: INDYCAR_SCHEDULE
       },
       {
         label: "Distance",
@@ -160,7 +160,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          'The 2027 timetable is "announced at a later date". The raceway lists events from June 12 and the race on Sunday, June 13.'
+          "The race start is published: INDYCAR's schedule lists 8:00 PM ET, which is 7:00 PM at the track. The raceway's own timetable, with practice, qualifying and gate times, is \"announced at a later date\". The raceway lists events from June 12 and the race on Sunday, June 13."
         ]
       },
       {
@@ -173,7 +173,12 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             date: "2027-06-13",
             dateText: "Sunday, June 13",
-            items: [{ text: "IndyCar race at night. Start time: Not listed yet." }]
+            items: [
+              {
+                time: "7:00 PM",
+                text: "Race at night. INDYCAR's schedule lists the start at 8:00 PM ET, which is 7:00 PM at the track."
+              }
+            ]
           }
         ]
       },
@@ -468,7 +473,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        "Not listed yet. The 2027 timetable hasn't been announced. In 2026 the green flag was at 8:00 PM Central Time."
+        "7:00 PM at the track on Sunday, June 13, 2027 (8:00 PM ET), as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027. In 2026 the green flag was at 8:00 PM Central Time."
     },
     {
       question: "How much are tickets?",
@@ -552,6 +557,12 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         publisher: "IndyCar",
         text: [
+          {
+            text: "2027 schedule (race start), checked December 21, 2026",
+            url: INDYCAR_SCHEDULE,
+            checkedOn: "2026-12-21"
+          },
+          ", ",
           source("2027 event page", INDYCAR_EVENT_2027),
           " and ",
           source("2026 event page", INDYCAR_EVENT_2026)

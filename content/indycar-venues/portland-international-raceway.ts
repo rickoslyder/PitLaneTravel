@@ -26,6 +26,7 @@ const ON_SALE_2026 =
 const TRAVEL_OPTIONS = "https://www.raceportland.com/plan/travel-options"
 const TRIMET_PARK_AND_RIDE = "https://trimet.org/parkandride/index.htm"
 const INDYCAR_EVENT_2027 = "https://www.indycar.com/Schedule/2027/Portland"
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
 const INDYCAR_TICKETS_2026 =
   "https://www.indycar.com/news/2026/04/04-16-portland-tickets"
 const INDYCAR_RACE_2026 =
@@ -54,7 +55,7 @@ export const PORTLAND_OFFICIAL_NAME = "OnlyBulls Grand Prix of Portland"
 const RACE_PAGE: IndyCarRacePage = {
   title: PORTLAND_2027_DISPLAY_TITLE,
   statusText:
-    '2027 tickets are not on sale yet and no prices are announced. Race day is Sunday, August 1, 2027. Every price on this page is a 2026 price, shown for reference.',
+    "2027 tickets are not on sale yet and no prices are announced. Race starts 11:30 AM at the track (2:30 PM ET) on Sunday, August 1, 2027. Every price on this page is a 2026 price, shown for reference.",
   summary: {
     key: "summary",
     title: "Summary",
@@ -63,7 +64,7 @@ const RACE_PAGE: IndyCarRacePage = {
         paragraphs: [
           "IndyCar races at Portland International Raceway on Sunday, August 1, 2027. The race weekend runs from Friday, July 30 to Sunday, August 1.",
           "The raceway is city-owned, with a light-rail stop outside the gates. Green Savoree Portland, LLC runs the event.",
-          '2027 tickets are not on sale yet; the organiser has an email sign-up. The 2027 schedule isn\'t published yet.'
+          "2027 tickets are not on sale yet; the organiser has an email sign-up. The race starts at 11:30 AM at the track (2:30 PM ET); practice, qualifying and gate times are not yet published for 2027."
         ]
       }
     ]
@@ -101,9 +102,8 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Race start",
-        text: "Not listed yet. The 2027 schedule isn't published.",
-        wide: true,
-        sourceUrl: PRICING
+        text: "11:30 AM at the track (2:30 PM ET)",
+        sourceUrl: INDYCAR_SCHEDULE
       },
       {
         label: "Distance",
@@ -140,7 +140,11 @@ const RACE_PAGE: IndyCarRacePage = {
     title: "Race weekend schedule",
     sourceUrl: PRICING,
     blocks: [
-      { paragraphs: ["The 2027 schedule isn't published."] },
+      {
+        paragraphs: [
+          "The race start is published; practice, qualifying and gate times are not yet published for 2027."
+        ]
+      },
       {
         days: [
           {
@@ -156,7 +160,12 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             date: "2027-08-01",
             dateText: "Sunday, August 1",
-            items: [{ text: "IndyCar race. Start time: Not listed yet." }]
+            items: [
+              {
+                time: "11:30 AM",
+                text: "Race. INDYCAR's schedule lists the start at 2:30 PM ET, which is 11:30 AM at the track."
+              }
+            ]
           }
         ]
       },
@@ -437,7 +446,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        "Not listed yet. In 2026 the race started at 1:27 PM Pacific Time."
+        "11:30 AM at the track on Sunday, August 1, 2027 (2:30 PM ET), as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027. In 2026 the race started at 1:27 PM Pacific Time."
     },
     {
       question: "Can I bring a cooler?",
@@ -485,7 +494,15 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         publisher: "IndyCar",
-        text: [source("Portland 2027 event page", INDYCAR_EVENT_2027)]
+        text: [
+          {
+            text: "2027 schedule (race start), checked December 21, 2026",
+            url: INDYCAR_SCHEDULE,
+            checkedOn: "2026-12-21"
+          },
+          ", ",
+          source("Portland 2027 event page", INDYCAR_EVENT_2027)
+        ]
       },
       {
         publisher: "IndyCar",

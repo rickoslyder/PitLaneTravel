@@ -49,6 +49,7 @@ const PEOPLE_MOVER_SCHEDULE = "https://www.thepeoplemover.com/schedule"
 const PEOPLE_MOVER_SCHEDULE_ARCHIVE =
   "https://web.archive.org/web/20260527214935/https://www.thepeoplemover.com/schedule"
 const INDYCAR_EVENT_2027 = "https://www.indycar.com/Schedule/2027/Detroit"
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
 const INDYCAR_EVENT_2026 = "https://www.indycar.com/Schedule/2026/Detroit"
 
 const TRACKFORUM_2024 =
@@ -98,7 +99,7 @@ const FRANKLIN_PARKING: IndyCarLedText = {
 const RACE_PAGE: IndyCarRacePage = {
   title: DETROIT_2027_DISPLAY_TITLE,
   statusText:
-    "2027 prices published. Session times not published. Race day is Sunday, June 6, 2027.",
+    "2027 prices published. Race starts 12:30 PM ET on Sunday, June 6, 2027.",
   summary: {
     key: "summary",
     title: "Summary",
@@ -129,8 +130,8 @@ const RACE_PAGE: IndyCarRacePage = {
       { label: "Race day", text: "Sunday, June 6, 2027" },
       {
         label: "Race start",
-        text: "Not listed yet. In 2026 the green flag was at 12:52 PM.",
-        wide: true
+        text: "12:30 PM ET",
+        sourceUrl: INDYCAR_SCHEDULE
       },
       {
         label: "Distance",
@@ -165,7 +166,9 @@ const RACE_PAGE: IndyCarRacePage = {
     title: "Race weekend schedule",
     blocks: [
       {
-        paragraphs: ["The 2027 schedule gives days only. Session times are Not listed yet."]
+        paragraphs: [
+          "The race start is published; practice, qualifying and gate times are not yet published for 2027."
+        ]
       },
       {
         days: [
@@ -186,7 +189,13 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             date: "2027-06-06",
             dateText: "Sunday, June 6",
-            items: [{ text: "INDY NXT race. The Grand Prix" }]
+            items: [
+              { text: "INDY NXT race. Time: Not listed yet." },
+              {
+                time: "12:30 PM",
+                text: "The Grand Prix. INDYCAR's schedule lists the start at 12:30 PM ET."
+              }
+            ]
           }
         ]
       },
@@ -570,7 +579,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        "Not listed yet. The 2026 race started at 12:52 PM. That is a pattern, not a 2027 time."
+        "12:30 PM ET on Sunday, June 6, 2027, as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027. In 2026 the race started at 12:52 PM."
     },
     {
       question: "How much are tickets?",
@@ -638,7 +647,15 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         publisher: "IndyCar",
-        text: [source("2027 Detroit event page", INDYCAR_EVENT_2027)]
+        text: [
+          {
+            text: "2027 schedule (race start), checked December 21, 2026",
+            url: INDYCAR_SCHEDULE,
+            checkedOn: "2026-12-21"
+          },
+          ", ",
+          source("2027 Detroit event page", INDYCAR_EVENT_2027)
+        ]
       }
     ]
   }
@@ -949,8 +966,8 @@ const TEMPLATE: IndyCarTemplate = {
     {
       icon: "flag",
       label: "Race start",
-      value: null,
-      meta: "In 2026 the green flag was at 12:52 PM.",
+      value: "12:30 PM ET",
+      meta: "Practice, qualifying and gate times are not yet published for 2027.",
       link: { text: "IndyCar's 2027 Detroit page", url: INDYCAR_EVENT_2027 }
     },
     {

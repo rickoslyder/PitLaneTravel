@@ -59,6 +59,7 @@ const PLAN_AHEAD_RELEASE = ims(
   "/news-multimedia/news/2026/05/19/05-19-500-planahead-ims"
 )
 const INDYCAR_EVENT = "https://www.indycar.com/Schedule/2027/Indianapolis-500"
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
 const VISIT_INDY = "https://www.visitindy.com"
 
 const source = (text: string, url: string): IndyCarSourceLink => ({
@@ -451,7 +452,10 @@ const MONTH_OF_MAY_DAYS: IndyCarScheduleDay[] = [
     date: "2027-05-30",
     dateText: "May 30",
     items: [
-      { text: "Indianapolis 500. Snake Pit line-up is not announced yet." }
+      {
+        time: "10:00 AM",
+        text: "Race, the Indianapolis 500. INDYCAR's schedule lists the start at 10:00 AM ET. Snake Pit line-up is not announced yet."
+      }
     ]
   },
   {
@@ -470,7 +474,8 @@ const tip = (
 
 const RACE_PAGE: IndyCarRacePage = {
   title: INDY500_2027_DISPLAY_TITLE,
-  statusText: "Tickets on sale. Race day is Sunday, May 30, 2027.",
+  statusText:
+    "Tickets on sale. Race starts 10:00 AM ET on Sunday, May 30, 2027.",
   summary: {
     key: "summary",
     title: "Summary",
@@ -479,7 +484,7 @@ const RACE_PAGE: IndyCarRacePage = {
         paragraphs: [
           "The 111th Indianapolis 500 is on Sunday, May 30, 2027, at Indianapolis Motor Speedway in Speedway, Indiana. It is 200 laps and 500 miles (805 km) on a 2.5-mile (4.0 km) oval.",
           "Tickets are on sale with limited inventory, because so many fans renewed. Many grandstands are sold out in all three price windows. Race Day parking shows a sold-out banner, though some lots were still listed for sale on December 7, 2026.",
-          "The start time hasn't been announced yet."
+          "The race starts at 10:00 AM ET. In 2026 the race was scheduled for 12:30 PM ET. Practice, qualifying and gate times for 2027 are not yet announced."
         ]
       }
     ]
@@ -499,6 +504,11 @@ const RACE_PAGE: IndyCarRacePage = {
         sourceUrl: MONTH_OF_MAY
       },
       {
+        label: "Race start",
+        text: "10:00 AM ET",
+        sourceUrl: INDYCAR_SCHEDULE
+      },
+      {
         label: "Distance",
         text: "200 laps, 500 miles (805 km)",
         sourceUrl: INDYCAR_EVENT
@@ -511,12 +521,6 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         label: "Month of May at the speedway",
         text: "May 18–30, 2027",
-        wide: true,
-        sourceUrl: MONTH_OF_MAY
-      },
-      {
-        label: "Start time",
-        text: "Not announced yet. In 2026 the race was scheduled for 12:30 PM ET.",
         wide: true,
         sourceUrl: MONTH_OF_MAY
       },
@@ -564,7 +568,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "Dates are from the speedway. Session times for 2027 are not announced yet. Each day needs its own ticket."
+          "Dates are from the speedway, and the race start is from INDYCAR's schedule. Practice, qualifying and gate times for 2027 are not yet announced. Each day needs its own ticket."
         ]
       },
       { days: MONTH_OF_MAY_DAYS }
@@ -813,7 +817,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does it start?",
       answer:
-        "The 2027 start time hasn't been announced yet. In 2026 it was scheduled for 12:30 PM ET."
+        "10:00 AM ET on Sunday, May 30, 2027, as INDYCAR's schedule lists it. In 2026 it was scheduled for 12:30 PM ET."
     },
     {
       question: "How much are tickets?",
@@ -931,7 +935,15 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         publisher: "IndyCar",
-        text: [source("Indianapolis 500 event page", INDYCAR_EVENT)]
+        text: [
+          {
+            text: "2027 schedule (race start), checked December 21, 2026",
+            url: INDYCAR_SCHEDULE,
+            checkedOn: "2026-12-21"
+          },
+          ", ",
+          source("Indianapolis 500 event page", INDYCAR_EVENT)
+        ]
       }
     ]
   }
@@ -1318,7 +1330,7 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "calendar",
       label: "Race day",
       value: "Sunday, May 30, 2027",
-      meta: factText(RACE_PAGE.atAGlance, "Start time")
+      meta: `Race start: ${factText(RACE_PAGE.atAGlance, "Race start")}`
     },
     {
       icon: "calendar",
@@ -1365,7 +1377,7 @@ const TEMPLATE: IndyCarTemplate = {
   ],
   tileRowLabels: [
     "Race day",
-    "Start time",
+    "Race start",
     "Month of May at the speedway",
     "Track",
     "Distance",

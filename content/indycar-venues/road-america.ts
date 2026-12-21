@@ -36,6 +36,7 @@ const CAMPING = "https://www.roadamerica.com/camping"
 const AREA_VISITOR = "https://www.roadamerica.com/area-visitor-information"
 const INDYCAR_EVENT_2027 = "https://www.indycar.com/Schedule/2027/Road-America"
 const RACE_REPORT_2026 = "https://www.indycar.com/news/2026/06/06-21-nics-race-ra"
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
 
 const TRACKFORUM_FIRST_TRIP_2019 =
   "https://www.trackforum.org/forum/motorsports/rev-ed-s-ntt-indycar-series/6496506-first-trip-to-road-america"
@@ -67,7 +68,7 @@ export const ROAD_AMERICA_TRACK_LENGTH_TEXT = publishedTrackLength(
 const RACE_PAGE: IndyCarRacePage = {
   title: ROAD_AMERICA_2027_DISPLAY_TITLE,
   statusText:
-    "Tickets on sale. Session times not published. Race day is Sunday, June 27, 2027.",
+    "Tickets on sale. Race starts 1:00 PM at the track (2:00 PM ET) on Sunday, June 27, 2027.",
   summary: {
     key: "summary",
     title: "Summary",
@@ -76,7 +77,7 @@ const RACE_PAGE: IndyCarRacePage = {
         paragraphs: [
           "IndyCar's race at Road America is on Sunday, June 27, 2027. Road America runs the whole event from Thursday, June 24 to Sunday, June 27. IndyCar lists the race weekend as June 25–27.",
           "There are no assigned grandstand seats. General admission lets you move around the 640-acre (259-hectare) property, in your own chair or on the bleachers that are available.",
-          "The 2027 session times haven't been announced yet."
+          "The race starts at 1:00 PM at the track (2:00 PM ET); practice, qualifying and support-race times haven't yet been announced for 2027."
         ]
       }
     ]
@@ -97,7 +98,11 @@ const RACE_PAGE: IndyCarRacePage = {
         wide: true
       },
       { label: "Race day", text: "Sunday, June 27, 2027" },
-      { label: "Race start", text: "Not listed yet" },
+      {
+        label: "Race start",
+        text: "1:00 PM at the track (2:00 PM ET)",
+        sourceUrl: INDYCAR_SCHEDULE
+      },
       { label: "Distance", text: "Not listed yet for 2027. In 2026: 55 laps." },
       {
         label: "Support series",
@@ -129,7 +134,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          'The 2027 event page says "Coming in \'27. All times subject to change." Session times and fan activities are Not listed yet.'
+          'The 2027 event page says "Coming in \'27. All times subject to change." The race start is published; practice, qualifying and other session times, and fan activities, are Not listed yet.'
         ]
       },
       {
@@ -152,7 +157,12 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             date: "2027-06-27",
             dateText: "Sunday, June 27",
-            items: [{ text: "IndyCar race day. Programme: Not listed yet." }]
+            items: [
+              {
+                time: "1:00 PM",
+                text: "Race. INDYCAR's schedule lists the start at 2:00 PM ET, which is 1:00 PM at the track. Programme: Not listed yet."
+              }
+            ]
           }
         ]
       },
@@ -447,7 +457,11 @@ const RACE_PAGE: IndyCarRacePage = {
       answer:
         "Race day is Sunday, June 27, 2027. Road America's event runs June 24–27, and IndyCar lists the race weekend as June 25–27."
     },
-    { question: "What time does the race start?", answer: "Not listed yet." },
+    {
+      question: "What time does the race start?",
+      answer:
+        "1:00 PM at the track on Sunday, June 27, 2027 (2:00 PM ET), as INDYCAR's schedule lists it. Practice, qualifying and support-race times are not yet published for 2027."
+    },
     {
       question: "How much are tickets?",
       answer:
@@ -500,6 +514,12 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         publisher: "IndyCar",
         text: [
+          {
+            text: "2027 schedule (race start), checked December 21, 2026",
+            url: INDYCAR_SCHEDULE,
+            checkedOn: "2026-12-21"
+          },
+          ", ",
           source("2027 Road America event page", INDYCAR_EVENT_2027),
           " and ",
           source("2026 race report", RACE_REPORT_2026)

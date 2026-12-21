@@ -31,6 +31,7 @@ const INDYCAR_EVENT_2027 =
   "https://www.indycar.com/Schedule/2027/Milwaukee-Race1"
 const INDYCAR_RECAP_2026 =
   "https://www.indycar.com/news/2026/08/08-30-nics-milwaukee-race2"
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
 const MOTORSPORT_RESULTS_2026 =
   "https://www.motorsport.com/indycar/news/official-race-results-2026-indycar-milwaukee-doubleheader/10850883/"
 const VISIT_MILWAUKEE_2026 =
@@ -88,7 +89,7 @@ const GARAGE_PASS_PRICES = `US$${priceOf(
 const RACE_PAGE: IndyCarRacePage = {
   title: MILWAUKEE_2027_DISPLAY_TITLE,
   statusText:
-    "Tickets are not on sale. The organiser says renewals and tickets will be available in spring 2027, with no date. Race 1 is Saturday, August 28, 2027. Race 2 is Sunday, August 29, 2027. Every price on this page is a 2026 price, shown for reference.",
+    "Tickets are not on sale. The organiser says renewals and tickets will be available in spring 2027, with no date. Race 1 is Saturday, August 28, 2027, at 2:30 PM at the track (3:30 PM ET). Race 2 is Sunday, August 29, 2027, at 12:00 PM at the track (1:00 PM ET). Every price on this page is a 2026 price, shown for reference.",
   summary: {
     key: "summary",
     title: "Summary",
@@ -140,9 +141,9 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Race start",
-        text: "Not listed yet. The 2027 schedule isn't published.",
+        text: "Race 1: 2:30 PM at the track (3:30 PM ET). Race 2: 12:00 PM at the track (1:00 PM ET).",
         wide: true,
-        sourceUrl: LANDING
+        sourceUrl: INDYCAR_SCHEDULE
       },
       {
         label: "Distance",
@@ -180,7 +181,11 @@ const RACE_PAGE: IndyCarRacePage = {
     title: "Race weekend schedule",
     sourceUrl: LANDING,
     blocks: [
-      { paragraphs: ["The 2027 schedule isn't published."] },
+      {
+        paragraphs: [
+          "Both race starts are published; practice, qualifying and gate times are not yet published for 2027."
+        ]
+      },
       {
         days: [
           {
@@ -191,12 +196,22 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             date: "2027-08-28",
             dateText: "Saturday, August 28",
-            items: [{ text: "Race 1. Start time: Not listed yet." }]
+            items: [
+              {
+                time: "2:30 PM",
+                text: "Race 1. INDYCAR's schedule lists the start at 3:30 PM ET, which is 2:30 PM at the track."
+              }
+            ]
           },
           {
             date: "2027-08-29",
             dateText: "Sunday, August 29",
-            items: [{ text: "Race 2. Start time: Not listed yet." }]
+            items: [
+              {
+                time: "12:00 PM",
+                text: "Race 2. INDYCAR's schedule lists the start at 1:00 PM ET, which is 12:00 PM at the track."
+              }
+            ]
           }
         ]
       },
@@ -564,6 +579,12 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         publisher: "IndyCar",
         text: [
+          {
+            text: "2027 schedule (race starts), checked December 21, 2026",
+            url: INDYCAR_SCHEDULE,
+            checkedOn: "2026-12-21"
+          },
+          ", ",
           source("Milwaukee Mile, Race 1 event page", INDYCAR_EVENT_2027)
         ]
       },

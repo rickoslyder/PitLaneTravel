@@ -27,6 +27,7 @@ const FAQS = pr("/faqs/")
 const PARKING = pr("/parkingdirections/")
 const ABOUT = pr("/about-phoenix-raceway/")
 const INDYCAR_EVENT = "https://www.indycar.com/Schedule/2027/Phoenix"
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
 const TITLE_SPONSOR =
   "https://www.indycar.com/news/2026/12/12-02-phoenix-wurth250"
 const WURTH_TITLE_NEWS =
@@ -124,7 +125,7 @@ const FAQS_LABEL = "Phoenix Raceway FAQs"
 const RACE_PAGE: IndyCarRacePage = {
   title: PHOENIX_2027_DISPLAY_TITLE,
   statusText:
-    "Tickets on sale. Session times not published yet. Race day is Saturday, March 13, 2027.",
+    "Tickets on sale. Race starts 7:00 PM at the track (9:00 PM ET) on Saturday, March 13, 2027.",
   summary: {
     key: "summary",
     title: "Summary",
@@ -168,7 +169,11 @@ const RACE_PAGE: IndyCarRacePage = {
         text: "Saturday, March 13, 2027",
         sourceUrl: INDYCAR_EVENT
       },
-      { label: "Race start", text: "Not announced yet" },
+      {
+        label: "Race start",
+        text: "7:00 PM at the track (9:00 PM ET)",
+        sourceUrl: INDYCAR_SCHEDULE
+      },
       {
         label: "Distance",
         text: "Not announced yet. The 2026 race was 250 laps.",
@@ -204,7 +209,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "Practice, qualifying and race times, and gate times, are not published for 2027 yet."
+          "The race start is published; practice, qualifying and gate times are not yet published for 2027."
         ]
       },
       {
@@ -237,8 +242,10 @@ const RACE_PAGE: IndyCarRacePage = {
             dateText: "Saturday, March 13",
             items: [
               {
-                text: `IndyCar race and ${SATURDAY_SUPPORT_RACE}. Session times: Not listed yet.`
-              }
+                time: "7:00 PM",
+                text: "Race. INDYCAR's schedule lists the start at 9:00 PM ET, which is 7:00 PM at the track."
+              },
+              { text: `${SATURDAY_SUPPORT_RACE}. Time: Not listed yet.` }
             ]
           },
           {
@@ -465,7 +472,8 @@ const RACE_PAGE: IndyCarRacePage = {
     },
     {
       question: "What time does the race start?",
-      answer: "Not listed yet. The 2027 session times are not published."
+      answer:
+        "7:00 PM at the track on Saturday, March 13, 2027 (9:00 PM ET), as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027."
     },
     {
       question: "Does a Saturday ticket cover both races?",
@@ -519,6 +527,12 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         publisher: "IndyCar",
         text: [
+          {
+            text: "2027 schedule (race start), checked December 21, 2026",
+            url: INDYCAR_SCHEDULE,
+            checkedOn: "2026-12-21"
+          },
+          ", ",
           source("Phoenix 2027 event page", INDYCAR_EVENT),
           ", ",
           source("Würth named title sponsor, December 2, 2026", TITLE_SPONSOR),

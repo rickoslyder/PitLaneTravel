@@ -28,6 +28,7 @@ const SEATING_GUIDE = gp("/seating-guide")
 const KNOW_BEFORE_YOU_GO_2026 = gp("/knowbeforeyougo")
 const INDYCAR_EVENT = "https://www.indycar.com/Schedule/2027/St-Petersburg"
 const INDYCAR_EVENT_2026 = "https://www.indycar.com/Schedule/2026/St-Petersburg"
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
 const RACE_REPORT =
   "https://www.indycar.com/news/2026/03/03-01-nics-race-stpete"
 const CITY_ROAD_CLOSURES = "https://www.stpete.org/news_detail_T30_R1602.php"
@@ -186,7 +187,7 @@ const tip = (
 const RACE_PAGE: IndyCarRacePage = {
   title: ST_PETERSBURG_2027_DISPLAY_TITLE,
   statusText:
-    "Three-day tickets on sale since October 23, 2026. Timetable not published yet. Race day is Sunday, March 7, 2027.",
+    "Three-day tickets on sale since October 23, 2026. Race starts 12:00 PM ET on Sunday, March 7, 2027.",
   summary: {
     key: "summary",
     title: "Summary",
@@ -194,7 +195,7 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         paragraphs: [
           "The IndyCar season opens on the streets of downtown St. Petersburg, Florida, on March 5–7, 2027. Race day is Sunday, March 7. The circuit is a temporary street circuit that includes a stretch of Albert Whitted Airport runway.",
-          "Palou won the 2026 race by 12.4948 seconds, the largest winning margin in 23 editions. Only three-day tickets are listed so far, and the session times are not published yet."
+          "Palou won the 2026 race by 12.4948 seconds, the largest winning margin in 23 editions. Only three-day tickets are listed so far. The race starts at 12:00 PM ET; practice, qualifying and gate times are not yet published for 2027."
         ]
       }
     ]
@@ -230,7 +231,11 @@ const RACE_PAGE: IndyCarRacePage = {
         text: "Sunday, March 7, 2027",
         sourceUrl: INDYCAR_EVENT
       },
-      { label: "Race start", text: "Not announced yet" },
+      {
+        label: "Race start",
+        text: "12:00 PM ET",
+        sourceUrl: INDYCAR_SCHEDULE
+      },
       {
         label: "Distance",
         text: "Not announced yet. In 2026 the race was 100 laps, about 180 miles (290 km).",
@@ -267,7 +272,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "The 2027 session times and gate hours are not published yet. The organiser's guide shows gate opening as to be determined."
+          "The race start is published; practice, qualifying and gate times are not yet published for 2027. The organiser's guide shows gate opening as to be determined."
         ]
       },
       {
@@ -289,7 +294,12 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             date: "2027-03-07",
             dateText: "Sunday, March 7",
-            items: [{ text: "Race day. Start time: Not listed yet." }]
+            items: [
+              {
+                time: "12:00 PM",
+                text: "Race. INDYCAR's schedule lists the start at 12:00 PM ET."
+              }
+            ]
           }
         ]
       },
@@ -567,7 +577,8 @@ const RACE_PAGE: IndyCarRacePage = {
     },
     {
       question: "What time does the race start?",
-      answer: "Not listed yet. The 2027 session times are not published."
+      answer:
+        "12:00 PM ET on Sunday, March 7, 2027, as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027."
     },
     {
       question: "How much are tickets?",
@@ -622,6 +633,12 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         publisher: "IndyCar",
         text: [
+          {
+            text: "2027 schedule (race start), checked December 21, 2026",
+            url: INDYCAR_SCHEDULE,
+            checkedOn: "2026-12-21"
+          },
+          ", ",
           source("St. Petersburg 2027 event page", INDYCAR_EVENT),
           ", ",
           source("St. Petersburg 2026 event page", INDYCAR_EVENT_2026),

@@ -33,6 +33,7 @@ const PARKING = gpa("/parking")
 const PARKING_TICKETS = gpa("/tickets-parking")
 const RV_PARKING = gpa("/tickets-rv")
 const INDYCAR_EVENT = "https://www.indycar.com/Schedule/2027/Arlington"
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
 const RACE_REPORT =
   "https://www.indycar.com/news/2026/03/03-15-nics-arlington-race"
 const CVB_KNOW_BEFORE_YOU_GO_2026 =
@@ -134,7 +135,7 @@ const WHERE = "Around AT&T Stadium and Globe Life Field, Arlington, Texas, USA"
 const RACE_PAGE: IndyCarRacePage = {
   title: ARLINGTON_2027_DISPLAY_TITLE,
   statusText:
-    "Tickets on sale. Session times not published yet. Race day is Sunday, March 21, 2027.",
+    "Tickets on sale. Race starts 11:30 AM at the track (12:30 PM ET) on Sunday, March 21, 2027.",
   summary: {
     key: "summary",
     title: "Summary",
@@ -142,7 +143,7 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         paragraphs: [
           "IndyCar returns to the streets of Arlington, Texas, on March 19–21, 2027, for the second year of the race. The temporary circuit runs around AT&T Stadium and Globe Life Field, in the city's sports and entertainment district. It is round 3 of the 18-race season.",
-          "Kyle Kirkwood won the first race in 2026, finishing under caution in front of a capacity crowd. Session times and the 2027 support races are not published yet."
+          "Kyle Kirkwood won the first race in 2026, finishing under caution in front of a capacity crowd. The race starts at 11:30 AM at the track (12:30 PM ET); practice, qualifying and gate times, and the 2027 support races, are not published yet."
         ]
       }
     ]
@@ -178,7 +179,11 @@ const RACE_PAGE: IndyCarRacePage = {
         text: "Sunday, March 21, 2027",
         sourceUrl: INDYCAR_EVENT
       },
-      { label: "Race start", text: "Not announced yet" },
+      {
+        label: "Race start",
+        text: "11:30 AM at the track (12:30 PM ET)",
+        sourceUrl: INDYCAR_SCHEDULE
+      },
       {
         label: "TV",
         text: "FOX in the US. Broadcast time not announced yet.",
@@ -233,7 +238,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "Session times and gate times are not published for 2027 yet. The organiser's ticket pages give the shape of the weekend."
+          "The race start is published; practice, qualifying and gate times are not yet published for 2027. The organiser's ticket pages give the shape of the weekend."
         ]
       },
       {
@@ -255,7 +260,12 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             date: "2027-03-21",
             dateText: "Sunday, March 21",
-            items: [{ text: "Race day. Start time: Not listed yet." }]
+            items: [
+              {
+                time: "11:30 AM",
+                text: "Race. INDYCAR's schedule lists the start at 12:30 PM ET, which is 11:30 AM at the track."
+              }
+            ]
           }
         ]
       },
@@ -468,7 +478,8 @@ const RACE_PAGE: IndyCarRacePage = {
     },
     {
       question: "What time does the race start?",
-      answer: "Not listed yet. The 2027 session times are not published."
+      answer:
+        "11:30 AM at the track on Sunday, March 21, 2027 (12:30 PM ET), as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027."
     },
     {
       question: "How much are tickets?",
@@ -529,6 +540,12 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         publisher: "IndyCar",
         text: [
+          {
+            text: "2027 schedule (race start), checked December 21, 2026",
+            url: INDYCAR_SCHEDULE,
+            checkedOn: "2026-12-21"
+          },
+          ", ",
           source("Arlington 2027 event page", INDYCAR_EVENT),
           " and ",
           source("2026 race report", RACE_REPORT)

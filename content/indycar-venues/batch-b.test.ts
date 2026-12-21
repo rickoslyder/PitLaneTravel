@@ -60,6 +60,9 @@ import type {
  */
 
 const CHECKED_ON = "2026-12-07"
+/** INDYCAR's schedule page, read for the 2027 race starts. */
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
+const SCHEDULE_CHECKED_ON = "2026-12-21"
 const IMS_SLUG = "indianapolis-motor-speedway"
 const HTTPS = /^https:\/\//
 const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/
@@ -221,14 +224,18 @@ describe.each([...BATCH_B])(
       expect(text).not.toContain(currency === "US$" ? "C$" : "US$")
     })
 
-    it("sources both guides to official pages checked on December 7, 2026", () => {
+    it("sources both guides to official pages checked on December 7, 2026, and the race-start schedule on December 21", () => {
       for (const guide of [venue.racePage!, venue.circuitGuide!]) {
         expect(guide.sources.intro).toBe(SOURCES_INTRO)
         expect(guide.sources.items.length).toBeGreaterThan(0)
         for (const item of guide.sources.items) {
           for (const segment of item.text) {
             if (typeof segment === "string") continue
-            expect(segment.checkedOn, segment.url).toBe(CHECKED_ON)
+            expect(segment.checkedOn, segment.url).toBe(
+              segment.url === INDYCAR_SCHEDULE
+                ? SCHEDULE_CHECKED_ON
+                : CHECKED_ON
+            )
           }
         }
         expect(guide.faq.length).toBeGreaterThanOrEqual(4)
@@ -491,7 +498,7 @@ const TEMPLATE_EXPECTATIONS: Record<
     lowestPrice: 25,
     blankReason: null,
     scheduleProvisional: false,
-    pendingTiles: ["Race start", "Laps and distance"],
+    pendingTiles: ["Laps and distance"],
     warnTiles: [],
     views: null,
     priceCards: 4,
@@ -506,7 +513,7 @@ const TEMPLATE_EXPECTATIONS: Record<
     lowestPrice: 0,
     blankReason: null,
     scheduleProvisional: false,
-    pendingTiles: ["Race start", "Laps and distance"],
+    pendingTiles: ["Laps and distance"],
     warnTiles: [],
     views: 4,
     priceCards: 4,
@@ -528,7 +535,7 @@ const TEMPLATE_EXPECTATIONS: Record<
     lowestPrice: 55,
     blankReason: null,
     scheduleProvisional: false,
-    pendingTiles: ["Race start", "Laps and distance"],
+    pendingTiles: ["Laps and distance"],
     warnTiles: [],
     views: 2,
     priceCards: 4,

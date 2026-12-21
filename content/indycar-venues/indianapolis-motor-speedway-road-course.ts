@@ -63,6 +63,7 @@ const QUALS_WASHOUT_2026 = ims(
 )
 const INDYCAR_EVENT_2027 = "https://www.indycar.com/Schedule/2027/Indianapolis"
 const INDYCAR_EVENT_2026 = "https://www.indycar.com/Schedule/2026/Indianapolis"
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
 const VISIT_INDY = "https://www.visitindy.com"
 
 const REDDIT_TIPS_2025 =
@@ -103,14 +104,14 @@ export const IMS_ROAD_COURSE_COOLER_TEXT =
 const FRIDAY_PROGRAMME =
   "Practice and qualifying. A full-field autograph session is named on the Friday page. Time: Not listed yet."
 const SATURDAY_PROGRAMME =
-  "Race day. INDY NXT on track. IndyCar race. Times: Not listed yet."
+  "Race day. INDY NXT on track. Race. INDYCAR's schedule lists the start at 2:00 PM ET. INDY NXT time: Not listed yet."
 const START_TIME_ANSWER =
-  "Not listed yet. The 2026 race started at 4:30 PM Eastern Time. That is a pattern, not a 2027 time."
+  "2:00 PM ET on Saturday, May 15, 2027, as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027. In 2026 the race started at 4:30 PM Eastern Time."
 
 const RACE_PAGE: IndyCarRacePage = {
   title: IMS_ROAD_COURSE_2027_DISPLAY_TITLE,
   statusText:
-    "Tickets on sale since October 28, 2026. Session times not published. Race day is Saturday, May 15, 2027.",
+    "Tickets on sale since October 28, 2026. Race starts 2:00 PM ET on Saturday, May 15, 2027.",
   summary: {
     key: "summary",
     title: "Summary",
@@ -119,7 +120,7 @@ const RACE_PAGE: IndyCarRacePage = {
         paragraphs: [
           "IndyCar's race on the Indianapolis Motor Speedway road course is on May 14–15, 2027, in Speedway, Indiana. Friday is practice and qualifying. Saturday is race day.",
           "It is on the same speedway as the Indianapolis 500, two weeks earlier. General admission on Friday starts at US$25.",
-          "The 2027 timetable and race start time haven't been announced yet. The 2026 timetable is shown below, labelled 2026, so you can see the pattern."
+          "The race start is published; practice, qualifying and gate times are not yet published for 2027. The 2026 timetable is shown below, labelled 2026, so you can see the pattern."
         ]
       }
     ]
@@ -139,7 +140,11 @@ const RACE_PAGE: IndyCarRacePage = {
         wide: true
       },
       { label: "Race day", text: "Saturday, May 15, 2027" },
-      { label: "Race start", text: "Not listed yet" },
+      {
+        label: "Race start",
+        text: "2:00 PM ET",
+        sourceUrl: INDYCAR_SCHEDULE
+      },
       {
         label: "Distance",
         text: "Not listed yet for 2027. In 2026: 85 laps, about 207 miles (333.6 km).",
@@ -179,7 +184,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          'The 2027 schedule gives dates only. Session times are "to be announced" on the official pages.'
+          'The race start is published; practice, qualifying and gate times are "to be announced" on the official pages.'
         ]
       },
       {
@@ -192,7 +197,7 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             date: "2027-05-15",
             dateText: "Saturday, May 15",
-            items: [{ text: SATURDAY_PROGRAMME }]
+            items: [{ time: "2:00 PM", text: SATURDAY_PROGRAMME }]
           }
         ]
       },
@@ -675,6 +680,12 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         publisher: "IndyCar",
         text: [
+          {
+            text: "2027 schedule (race start), checked December 21, 2026",
+            url: INDYCAR_SCHEDULE,
+            checkedOn: "2026-12-21"
+          },
+          ", ",
           source("2027 Indianapolis event page", INDYCAR_EVENT_2027),
           " and ",
           source("2026 Indianapolis event page", INDYCAR_EVENT_2026)
@@ -980,7 +991,7 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "calendar",
       label: "Race day",
       value: factText(RACE_PAGE.atAGlance, "Race day"),
-      meta: SATURDAY_PROGRAMME
+      meta: "INDY NXT on track, then the race at 2:00 PM ET."
     },
     {
       icon: "calendar",
@@ -991,8 +1002,8 @@ const TEMPLATE: IndyCarTemplate = {
     {
       icon: "flag",
       label: "Race start",
-      value: null,
-      meta: "The 2026 race started at 4:30 PM Eastern Time. That is a pattern, not a 2027 time.",
+      value: "2:00 PM ET",
+      meta: "Practice, qualifying and gate times are not yet published for 2027.",
       link: { text: "IndyCar's 2027 page", url: INDYCAR_EVENT_2027 }
     },
     {

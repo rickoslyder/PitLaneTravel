@@ -25,6 +25,7 @@ const PARKING = iga("/event-info/parking/")
 const RACING_SERIES = iga("/weekend-racing-series/")
 const INDYCAR_EVENT = "https://www.indycar.com/Schedule/2027/Barber"
 const INDYCAR_EVENT_2026 = "https://www.indycar.com/Schedule/2026/Barber"
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
 const RACE_REPORT =
   "https://www.indycar.com/news/2026/03/03-29-nics-barber-race"
 const STADIUM_JOURNEY =
@@ -119,7 +120,7 @@ const PARKING_LABEL = "Indy Grand Prix of Alabama parking"
 const RACE_PAGE: IndyCarRacePage = {
   title: BARBER_2027_DISPLAY_TITLE,
   statusText:
-    "Tickets on sale since November 10, 2026. Prices and 2027 session times not listed yet. Race day is Sunday, April 4, 2027.",
+    "Tickets on sale since November 10, 2026. Prices not listed yet. Race starts 12:00 PM at the track (1:00 PM ET) on Sunday, April 4, 2027.",
   summary: {
     key: "summary",
     title: "Summary",
@@ -127,7 +128,7 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         paragraphs: [
           "IndyCar returns to Barber Motorsports Park, near Birmingham, Alabama, on April 2–4, 2027. It is round 4 of the 18-race season. The track is a permanent road course with hillside viewing and no reserved grandstands.",
-          "Alex Palou won the 2026 race from pole, his third win at Barber. The 2027 session times and ticket prices are not listed yet. Some of the organiser's pages still carry 2026 text, so check them again closer to the race."
+          "Alex Palou won the 2026 race from pole, his third win at Barber. The race starts at 12:00 PM at the track (1:00 PM ET); practice, qualifying and gate times, and ticket prices, are not listed yet. Some of the organiser's pages still carry 2026 text, so check them again closer to the race."
         ]
       }
     ]
@@ -163,7 +164,11 @@ const RACE_PAGE: IndyCarRacePage = {
         text: "Sunday, April 4, 2027",
         sourceUrl: INDYCAR_EVENT
       },
-      { label: "Race start", text: "Not announced yet" },
+      {
+        label: "Race start",
+        text: "12:00 PM at the track (1:00 PM ET)",
+        sourceUrl: INDYCAR_SCHEDULE
+      },
       { label: "TV", text: "FOX in the US", sourceUrl: INDYCAR_EVENT },
       {
         label: "Distance",
@@ -214,7 +219,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "The 2027 session times and gate times are not published yet. IndyCar lists the race on Sunday, April 4, with the time to be announced."
+          "The race start is published; practice, qualifying and gate times are not published yet. IndyCar lists the race on Sunday, April 4, at 1:00 PM ET, which is 12:00 PM at the track."
         ]
       },
       {
@@ -237,7 +242,12 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             date: "2027-04-04",
             dateText: "Sunday, April 4",
-            items: [{ text: "Race day. Start time: Not listed yet." }]
+            items: [
+              {
+                time: "12:00 PM",
+                text: "Race. INDYCAR's schedule lists the start at 1:00 PM ET, which is 12:00 PM at the track."
+              }
+            ]
           }
         ]
       },
@@ -462,7 +472,8 @@ const RACE_PAGE: IndyCarRacePage = {
     },
     {
       question: "What time does the race start?",
-      answer: "Not listed yet. IndyCar shows the time as to be announced."
+      answer:
+        "12:00 PM at the track on Sunday, April 4, 2027 (1:00 PM ET), as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027."
     },
     {
       question: "How much are tickets?",
@@ -520,6 +531,12 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         publisher: "IndyCar",
         text: [
+          {
+            text: "2027 schedule (race start), checked December 21, 2026",
+            url: INDYCAR_SCHEDULE,
+            checkedOn: "2026-12-21"
+          },
+          ", ",
           source("Barber 2027 event page", INDYCAR_EVENT),
           ", ",
           source("Barber 2026 event page", INDYCAR_EVENT_2026),

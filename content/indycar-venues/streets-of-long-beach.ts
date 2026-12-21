@@ -35,6 +35,7 @@ const METRO_FARES = "https://www.metro.net/fares/"
 const VISIT_LONG_BEACH_GRAND_PRIX =
   "https://www.visitlongbeach.com/events/annual-events/grand-prix/"
 const INDYCAR_EVENT = "https://www.indycar.com/Schedule/2027/Long-Beach"
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
 const TICKETS_ON_SALE =
   "https://www.indycar.com/news/2026/10/10-16-arlington-lb-tickets"
 const RACE_RESULTS =
@@ -145,7 +146,7 @@ const FAN_GUIDE_2026_LABEL = "Grand Prix of Long Beach 2026 fan guide"
 const RACE_PAGE: IndyCarRacePage = {
   title: LONG_BEACH_2027_DISPLAY_TITLE,
   statusText:
-    "Tickets on sale. Session times not published yet. Race day is Sunday, April 18, 2027.",
+    "Tickets on sale. Race starts 2:30 PM at the track (5:30 PM ET) on Sunday, April 18, 2027.",
   summary: {
     key: "summary",
     title: "Summary",
@@ -153,7 +154,7 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         paragraphs: [
           "The 52nd Grand Prix of Long Beach is on April 16–18, 2027, on a temporary street circuit that wraps around the Long Beach Convention Center and runs along Shoreline Drive. Race day is Sunday, April 18.",
-          "Alex Palou won the 2026 race from Felix Rosenqvist and Scott Dixon. Tickets are on sale, with reserved seating from US$129 and general admission from US$59 for a day. All prices include fees. The 2027 session times are not published yet."
+          "Alex Palou won the 2026 race from Felix Rosenqvist and Scott Dixon. Tickets are on sale, with reserved seating from US$129 and general admission from US$59 for a day. All prices include fees. The race starts at 2:30 PM at the track (5:30 PM ET); practice, qualifying and gate times are not yet published for 2027."
         ]
       }
     ]
@@ -189,7 +190,11 @@ const RACE_PAGE: IndyCarRacePage = {
         text: "Sunday, April 18, 2027",
         sourceUrl: INDYCAR_EVENT
       },
-      { label: "Race start", text: "Not announced yet" },
+      {
+        label: "Race start",
+        text: "2:30 PM at the track (5:30 PM ET)",
+        sourceUrl: INDYCAR_SCHEDULE
+      },
       {
         label: "Distance",
         text: "Not announced yet. The 2026 race was 90 laps.",
@@ -251,7 +256,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "The 2027 session times are not published yet. The organiser's menu lists the 2027 schedule as to be determined, and IndyCar lists the times as to be announced."
+          "The race start is published; practice, qualifying and gate times are not yet published for 2027. The organiser's menu lists the 2027 schedule as to be determined. INDYCAR's schedule lists the start at 5:30 PM ET, which is 2:30 PM at the track."
         ]
       },
       {
@@ -278,7 +283,12 @@ const RACE_PAGE: IndyCarRacePage = {
           {
             date: "2027-04-18",
             dateText: "Sunday, April 18",
-            items: [{ text: "Race day. Start time: Not listed yet." }]
+            items: [
+              {
+                time: "2:30 PM",
+                text: "Race. INDYCAR's schedule lists the start at 5:30 PM ET, which is 2:30 PM at the track."
+              }
+            ]
           }
         ]
       },
@@ -616,7 +626,8 @@ const RACE_PAGE: IndyCarRacePage = {
     },
     {
       question: "What time does the race start?",
-      answer: "Not listed yet. The 2027 session times are not published."
+      answer:
+        "2:30 PM at the track on Sunday, April 18, 2027 (5:30 PM ET), as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027."
     },
     {
       question: "How much are tickets?",
@@ -682,6 +693,12 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         publisher: "IndyCar",
         text: [
+          {
+            text: "2027 schedule (race start), checked December 21, 2026",
+            url: INDYCAR_SCHEDULE,
+            checkedOn: "2026-12-21"
+          },
+          ", ",
           source("Long Beach 2027 event page", INDYCAR_EVENT),
           ", ",
           source("2027 tickets on sale, October 16, 2026", TICKETS_ON_SALE),

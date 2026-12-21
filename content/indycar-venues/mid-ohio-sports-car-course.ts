@@ -17,7 +17,7 @@ import type {
 /**
  * Mid-Ohio Sports Car Course: the 2027 IndyCar race page, then the
  * circuit's IndyCar guide. Prices are as of December 7, 2026, and the
- * 2027 timetable is not published yet.
+ * practice and qualifying times for 2027 are not published yet.
  */
 
 const CHECKED_ON = "2026-12-07"
@@ -33,6 +33,7 @@ const CAMPING = "https://www.midohio.com/camping"
 const FACILITY_MAP = "https://www.midohio.com/facilitymap"
 const PREFERRED_HOTEL = "https://www.midohio.com/info-m"
 const INDYCAR_EVENT_2027 = "https://www.indycar.com/Schedule/2027/Mid-Ohio"
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
 const INDYCAR_EVENT_2026 = "https://www.indycar.com/Schedule/2026/Mid-Ohio"
 const RACE_REPORT_2026 = "https://www.indycar.com/news/2026/07/07-05-mo-race"
 const TICKETS_ON_SALE = "https://www.indycar.com/news/2026/12/12-1-barca-mo-tickets"
@@ -54,12 +55,12 @@ const cells = (row: string) => row.split(" | ")
 export const MID_OHIO_2027_DISPLAY_TITLE = "Mid-Ohio 2027"
 
 const START_TIME_ANSWER =
-  "Not listed yet. The 2026 race started at 12:30 PM Eastern Time. That is a pattern, not a 2027 time."
+  "1:00 PM ET on Sunday, July 4, 2027, as INDYCAR's schedule lists it. Practice and qualifying times are not yet published for 2027. In 2026 the race started at 12:30 PM Eastern Time."
 
 const RACE_PAGE: IndyCarRacePage = {
   title: MID_OHIO_2027_DISPLAY_TITLE,
   statusText:
-    "Tickets on sale. Advance pricing ends March 31, 2027. Session times not published. Race day is Sunday, July 4, 2027.",
+    "Tickets on sale. Advance pricing ends March 31, 2027. Race starts 1:00 PM ET on Sunday, July 4, 2027.",
   summary: {
     key: "summary",
     title: "Summary",
@@ -68,7 +69,7 @@ const RACE_PAGE: IndyCarRacePage = {
         paragraphs: [
           "IndyCar's race at Mid-Ohio is on Sunday, July 4, 2027, at the Mid-Ohio Sports Car Course in Lexington, Ohio. IndyCar lists the race weekend as July 2–4. The organiser's fan activities run from Thursday, July 1 to Sunday, July 4, with fireworks.",
           "Mid-Ohio is a natural-terrain road course with mounds where you can bring your own chair. The support races are USF Pro 2000, USF2000 and USF Juniors, with more to be announced.",
-          'The 2027 timetable will be published "closer to the event date".'
+          'The race starts at 1:00 PM ET. The organiser\'s timetable, with practice and qualifying times, will be published "closer to the event date".'
         ]
       }
     ]
@@ -84,7 +85,11 @@ const RACE_PAGE: IndyCarRacePage = {
         wide: true
       },
       { label: "Race day", text: "Sunday, July 4, 2027" },
-      { label: "Race start", text: "Not listed yet" },
+      {
+        label: "Race start",
+        text: "1:00 PM ET",
+        sourceUrl: INDYCAR_SCHEDULE
+      },
       {
         label: "Distance",
         text: "Not listed yet for 2027. In 2026: 90 laps, about 203 miles (327 km).",
@@ -116,7 +121,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          'The 2027 timetable isn\'t published. The official page says it will be "available closer to the event date".'
+          'The race start is published; practice and qualifying times aren\'t yet published for 2027. The official page says its timetable will be "available closer to the event date".'
         ]
       },
       {
@@ -141,7 +146,8 @@ const RACE_PAGE: IndyCarRacePage = {
             dateText: "Sunday, July 4",
             items: [
               {
-                text: "IndyCar race day. Programme: Not listed yet. Fireworks are part of the organiser's fan activities."
+                time: "1:00 PM",
+                text: "Race. INDYCAR's schedule lists the start at 1:00 PM ET. Programme: Not listed yet. Fireworks are part of the organiser's fan activities."
               }
             ]
           }
@@ -480,6 +486,12 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         publisher: "IndyCar",
         text: [
+          {
+            text: "2027 schedule (race start), checked December 21, 2026",
+            url: INDYCAR_SCHEDULE,
+            checkedOn: "2026-12-21"
+          },
+          ", ",
           source("2027 Mid-Ohio event page", INDYCAR_EVENT_2027),
           ", ",
           source("2026 Mid-Ohio event page", INDYCAR_EVENT_2026),
@@ -769,8 +781,8 @@ const TEMPLATE: IndyCarTemplate = {
     {
       icon: "flag",
       label: "Race start",
-      value: null,
-      meta: "The 2026 race started at 12:30 PM Eastern Time. That is a pattern, not a 2027 time.",
+      value: "1:00 PM ET",
+      meta: "Practice and qualifying times are not yet published for 2027.",
       link: { text: "IndyCar's 2027 page", url: INDYCAR_EVENT_2027 }
     },
     {

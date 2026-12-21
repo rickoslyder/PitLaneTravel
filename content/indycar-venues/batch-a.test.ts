@@ -33,6 +33,9 @@ import * as ST_PETERSBURG from "./streets-of-st-petersburg"
  */
 
 const CHECKED_ON = "2026-12-07"
+/** INDYCAR's schedule page, read for the 2027 race starts. */
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
+const SCHEDULE_CHECKED_ON = "2026-12-21"
 const ST_PETERSBURG_SLUG = "streets-of-st-petersburg"
 const PHOENIX_SLUG = "phoenix-raceway"
 const ARLINGTON_SLUG = "streets-of-arlington"
@@ -190,7 +193,7 @@ describe("batch A venue guides", () => {
     }
   })
 
-  it("check every source and tip on December 7, 2026", () => {
+  it("check every source and tip on December 7, 2026, and the race-start schedule on December 21", () => {
     for (const venue of venues) {
       for (const guide of [venue.racePage!, venue.circuitGuide!]) {
         expect(guide.sources.intro, venue.slug).toBe(
@@ -199,7 +202,9 @@ describe("batch A venue guides", () => {
         expect(guide.sources.items.length, venue.slug).toBeGreaterThan(0)
       }
       for (const sourceLink of sourceLinks(venue)) {
-        expect(sourceLink.checkedOn, sourceLink.url).toBe(CHECKED_ON)
+        expect(sourceLink.checkedOn, sourceLink.url).toBe(
+          sourceLink.url === INDYCAR_SCHEDULE ? SCHEDULE_CHECKED_ON : CHECKED_ON
+        )
         expect(sourceLink.url, sourceLink.text).toMatch(/^https:\/\//)
       }
       for (const tip of tips(venue)) {
@@ -420,7 +425,9 @@ describe("Phoenix guide", () => {
     expect(allCars.items[0].text).toContain(
       "Public access is not yet announced"
     )
-    expect(days[3].items[0].text).toContain("O'Reilly Auto Parts Series race")
+    expect(days[3].items.map(item => item.text).join(" ")).toContain(
+      "O'Reilly Auto Parts Series race"
+    )
     // No public-access claim for the Open Test is invented.
     expect(official).not.toContain("free to the public")
     // The corrected youth line, with the Saturday date and the ticket rule.
@@ -559,9 +566,7 @@ describe("Barber guide", () => {
       race.atAGlance.rows.find(row => row.label === "Official name")?.text
     ).toBe("Children's of Alabama Indy Grand Prix")
     expect(blocks(venue).some(block => "stands" in block)).toBe(false)
-    expect(race.statusText).toContain(
-      "Prices and 2027 session times not listed yet"
-    )
+    expect(race.statusText).toContain("Prices not listed yet")
   })
 
   it("gives military, veterans and first responders free Friday and 20% off the weekend", () => {
@@ -766,7 +771,9 @@ describe("batch A templates", () => {
     for (const venue of venues) {
       const race = venue.template!.race
       expect(race.currency, venue.slug).toBe("USD")
-      // The 2027 distance and start time are not published for any of them.
+      // The 2027 distance is not published for any of them. `startTime` is left
+      // empty on these pages; the published race start is pinned, per race, in
+      // race-start-2027.test.ts.
       expect(race.laps, venue.slug).toBeNull()
       expect(race.distanceKm, venue.slug).toBeNull()
       expect(race.startTime, venue.slug).toBeNull()
