@@ -896,6 +896,7 @@ test.describe("mobile chrome at 360x676", () => {
     await expect(bar.getByText("PostHog")).toBeVisible()
     await expect(bar.getByText("Microsoft Clarity")).toBeVisible()
     await expect(bar.getByText("Vercel Speed Insights")).toBeVisible()
+    await expect(bar.getByText("Meta")).toBeVisible()
     await expect(
       bar.getByText("Essential features still work if you reject.")
     ).toBeVisible()
