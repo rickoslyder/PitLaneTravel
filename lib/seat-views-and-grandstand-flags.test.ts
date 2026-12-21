@@ -147,8 +147,17 @@ describe("grandstand card corrections", () => {
           stand => (stand.slug ?? slugify(stand.name)) === slug
         )!
         expect(seed, slug).toBeDefined()
-        expect(seed.covered, slug).toBe(override.roof === "yes")
-        expect(seed.hasBigScreen, slug).toBe(override.screen === "yes")
+        if (override.roof !== undefined) {
+          expect(seed.covered, slug).toBe(override.roof === "yes")
+        }
+        if (override.screen !== undefined) {
+          expect(seed.hasBigScreen, slug).toBe(override.screen === "yes")
+        }
+        if (override.description) {
+          expect(seed.description, slug).toBe(override.description)
+        }
+        if (override.viewsOf)
+          expect(seed.viewsOf, slug).toEqual(override.viewsOf)
         if (override.pros) expect(seed.pros).toEqual(override.pros)
         if (override.cons) expect(seed.cons).toEqual(override.cons)
         if (override.sunExposure === null) {
