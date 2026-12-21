@@ -63,6 +63,10 @@ export const GUIDE_HUB: Readonly<Record<string, GuideHubEntry>> = {
     series: "wec",
     circuitSlug: "circuit-de-spa-francorchamps"
   },
+  "6-hours-of-fuji-2027-tickets-travel-guide": {
+    series: "wec",
+    circuitSlug: "fuji-speedway"
+  },
   "wec-2027-launch-week": { series: "wec" },
   "2027-ticket-on-sale-dates-motogp-wec-formula-e": { series: "multi" },
   "two-races-one-trip-2027": { series: "multi" },

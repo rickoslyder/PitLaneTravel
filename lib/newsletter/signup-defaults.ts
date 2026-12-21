@@ -192,6 +192,13 @@ const GUIDE_DEFAULTS_BY_SLUG: ReadonlyMap<
     }
   ],
   [
+    "6-hours-of-fuji-2027-tickets-travel-guide",
+    {
+      heading: "Get Fuji Speedway updates",
+      preselected: ["circuit:fuji-speedway"]
+    }
+  ],
+  [
     "abu-dhabi-grand-prix-travel-guide",
     {
       heading: "Get Yas Marina Circuit updates",

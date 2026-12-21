@@ -26,6 +26,7 @@ import { indycarPhoenix2027Faq } from "@/data/guides/indycar-phoenix-2027-planne
 import { motogp2027FirstTimerFaq } from "@/data/guides/motogp-2027-first-timer-guide-faq"
 import { motogpSachsenring2027Faq } from "@/data/guides/motogp-sachsenring-2027-tickets-travel-guide-faq"
 import { sixHoursOfSpa2027Faq } from "@/data/guides/6-hours-of-spa-2027-tickets-planner-faq"
+import { sixHoursOfFuji2027Faq } from "@/data/guides/6-hours-of-fuji-2027-tickets-travel-guide-faq"
 import { wecLaunchWeekFaq } from "@/data/guides/wec-2027-launch-week-faq"
 import { whereToStayF1RaceWeekendFaq } from "@/data/guides/where-to-stay-f1-race-weekend-faq"
 import { resolveGuideFacts } from "@/lib/guide-facts"
@@ -87,6 +88,7 @@ const NEW_GUIDE_SLUGS = new Set([
   INDYCAR_ON_SALE_GUIDE,
   INDYCAR_TRIP_COST_GUIDE,
   "6-hours-of-spa-2027-tickets-planner",
+  "6-hours-of-fuji-2027-tickets-travel-guide",
   "motogp-sachsenring-2027-tickets-travel-guide",
   "honda-indy-200-mid-ohio-2027-planner",
   "indycar-phoenix-2027-planner"
@@ -135,6 +137,9 @@ function faqJsonLdForNewGuide(slug: string) {
   }
   if (slug === "6-hours-of-spa-2027-tickets-planner") {
     return sixHoursOfSpa2027Faq
+  }
+  if (slug === "6-hours-of-fuji-2027-tickets-travel-guide") {
+    return sixHoursOfFuji2027Faq
   }
   if (slug === "motogp-sachsenring-2027-tickets-travel-guide") {
     return motogpSachsenring2027Faq
