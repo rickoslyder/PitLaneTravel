@@ -175,15 +175,11 @@ const SAUDI_ARABIAN_GP_2027_PRICES: RaceTicketPrices = {
 
 const JAPANESE_GP_2027_PRICES: RaceTicketPrices = {
   headline:
-    "On the F1 store 40 of 42 four-day passes are sold out; only general admission (US$180.00) and the lower rows of Grandstand O-1/2 (US$237.00) are left",
+    "On the F1 store (checked December 21, 2026) 41 of 42 four-day passes are sold out; only general admission (US$180.00) is left",
   lines: [
-    { label: "General admission (West Area), 4-day pass", price: "US$180.00" },
-    {
-      label: "Grandstand (O-1/2 Lower) on the Backstretch, 4-day pass",
-      price: "US$237.00"
-    }
+    { label: "General admission (West Area), 4-day pass", price: "US$180.00" }
   ],
-  note: "Every other four-day pass is sold out on the F1 store, including the upper rows of Grandstand O-1/2 (US$282.00) and every seat on the main straight. Suzuka Circuit's own ticket page lists its tickets on sale in yen, from 22,000 yen for the West Area ticket, and says stock can change."
+  note: "Every other four-day pass is sold out on the F1 store, including Grandstand (O-1/2 Lower) on the Backstretch, the upper rows of Grandstand O-1/2 (US$282.00) and every seat on the main straight. Suzuka Circuit's own ticket page lists its tickets on sale in yen, from 22,000 yen for the West Area ticket, and says stock can change."
 }
 
 const MIAMI_GP_2027_PRICES: RaceTicketPrices = {
@@ -272,7 +268,7 @@ export const F1_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "japanese-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON_F1_STORE,
+    checkedOn: "2026-12-21",
     sellerUrl: "https://ticketing.formula1.com/japan/",
     sellerName: "Official F1 ticket store",
     prices: JAPANESE_GP_2027_PRICES
