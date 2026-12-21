@@ -1,6 +1,8 @@
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
+import { readFileSync } from "node:fs"
+import path from "node:path"
 import { trackFacilities } from "@/data/track-facilities"
 import { trackMapForSlug } from "@/data/track-maps"
 import { LocationMap } from "./location-map"
@@ -70,5 +72,24 @@ describe("circuit map controls", () => {
         expect(y).toBeLessThan(1080)
       }
     }
+  })
+  it("places each marker by its drawing unit, inside the crop only on phones", () => {
+    const css = readFileSync(
+      path.join(process.cwd(), "styles/circuit-hub.css"),
+      "utf8"
+    )
+    const flat = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ")
+    const whole = "left: calc(var(--marker-x) / 1920 * 100%); "
+    const cropped = "left: calc((var(--marker-x) - 360) / 1200 * 100%); "
+    const every = "[data-track-layout] [data-facility] { " + whole + "}"
+    const phone =
+      "[data-track-layout][data-narrow] [data-facility] { " + cropped + "}"
+    const desktop =
+      "@media (min-width: 640px) { [data-track-layout][data-narrow] [data-facility] { " +
+      whole +
+      "} }"
+    expect(flat).toContain(every)
+    expect(flat.indexOf(phone)).toBeGreaterThan(flat.indexOf(every))
+    expect(flat.indexOf(desktop)).toBeGreaterThan(flat.indexOf(phone))
   })
 })

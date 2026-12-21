@@ -994,6 +994,17 @@ a.ch-card,
     object-fit: contain;
   }
 }
+[data-track-layout] [data-facility] {
+  left: calc(var(--marker-x) / 1920 * 100%);
+}
+[data-track-layout][data-narrow] [data-facility] {
+  left: calc((var(--marker-x) - 360) / 1200 * 100%);
+}
+@media (min-width: 640px) {
+  [data-track-layout][data-narrow] [data-facility] {
+    left: calc(var(--marker-x) / 1920 * 100%);
+  }
+}
 
 /* The IndyCar guide block reads across the page, not down one column: its
    parts sit two to a row as cards, and the wide ones keep the full row. */
