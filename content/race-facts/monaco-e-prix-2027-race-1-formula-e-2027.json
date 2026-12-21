@@ -1,0 +1,50 @@
+{
+  "race_slug": "monaco-e-prix-2027-race-1-formula-e-2027",
+  "series": "Formula E",
+  "season": "2027 (Season 13)",
+  "round": 8,
+  "circuit_slug": "circuit-de-monaco",
+  "weekend_start": "2027-05-01",
+  "weekend_end": "2027-05-01",
+  "sessions_note": "Session times are from Formula E's official event page, in track time, checked December 21, 2026, and can still change.",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2027-05-01T07:30:00+02:00",
+      "start_utc": "2027-05-01T05:30:00Z",
+      "tz": "Europe/Monaco",
+      "source_url": "https://www.fiaformulae.com/en/monaco",
+      "status": null
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2027-05-01T10:00:00+02:00",
+      "start_utc": "2027-05-01T08:00:00Z",
+      "tz": "Europe/Monaco",
+      "source_url": "https://www.fiaformulae.com/en/monaco",
+      "status": null
+    },
+    {
+      "name": "Race",
+      "start_local": "2027-05-01T15:00:00+02:00",
+      "start_utc": "2027-05-01T13:00:00Z",
+      "tz": "Europe/Monaco",
+      "source_url": "https://www.fiaformulae.com/en/monaco",
+      "status": null
+    }
+  ],
+  "results": {
+    "status": "n/a",
+    "note": "Future race; no results yet.",
+    "podium": [],
+    "pole": null,
+    "fastest_lap": null,
+    "classification_url": null,
+    "source_url": "https://www.fiaformulae.com/en/calendar"
+  },
+  "circuit": {
+    "length_km": null,
+    "laps": null,
+    "lap_record": null
+  }
+}

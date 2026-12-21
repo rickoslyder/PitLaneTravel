@@ -1,0 +1,58 @@
+{
+  "race_slug": "austin-e-prix-2027-formula-e-2027",
+  "series": "Formula E",
+  "season": "2027 (Season 13)",
+  "round": 2,
+  "circuit_slug": "circuit-of-the-americas",
+  "weekend_start": "2027-02-05",
+  "weekend_end": "2027-02-06",
+  "sessions_note": "Session times are from Formula E's official event page, in track time, checked December 21, 2026, and can still change.",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2027-02-05T16:15:00-06:00",
+      "start_utc": "2027-02-05T22:15:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.fiaformulae.com/en/austin",
+      "status": null
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2027-02-06T07:30:00-06:00",
+      "start_utc": "2027-02-06T13:30:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.fiaformulae.com/en/austin",
+      "status": null
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2027-02-06T10:00:00-06:00",
+      "start_utc": "2027-02-06T16:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.fiaformulae.com/en/austin",
+      "status": null
+    },
+    {
+      "name": "Race",
+      "start_local": "2027-02-06T15:00:00-06:00",
+      "start_utc": "2027-02-06T21:00:00Z",
+      "tz": "America/Chicago",
+      "source_url": "https://www.fiaformulae.com/en/austin",
+      "status": null
+    }
+  ],
+  "results": {
+    "status": "n/a",
+    "note": "Future race; no results yet.",
+    "podium": [],
+    "pole": null,
+    "fastest_lap": null,
+    "classification_url": null,
+    "source_url": "https://www.fiaformulae.com/en/calendar"
+  },
+  "circuit": {
+    "length_km": null,
+    "laps": null,
+    "lap_record": null
+  }
+}
