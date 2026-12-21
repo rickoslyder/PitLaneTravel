@@ -60,6 +60,23 @@
     linear-gradient(0deg, rgb(20 17 14 / 0.5) 0, rgb(20 17 14 / 0) 62%);
 }
 
+/* Tablet: the lead line reaches further across the photo, so carry the
+   dark left scrim further right to keep the lead at 4.5:1 or better. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hp-hero-scrim {
+    background:
+      linear-gradient(
+        90deg,
+        rgb(20 17 14 / 0.84) 0,
+        rgb(20 17 14 / 0.8) 40%,
+        rgb(20 17 14 / 0.76) 70%,
+        rgb(20 17 14 / 0.68) 90%,
+        rgb(20 17 14 / 0.3) 100%
+      ),
+      linear-gradient(0deg, rgb(20 17 14 / 0.5) 0, rgb(20 17 14 / 0) 62%);
+  }
+}
+
 .hp-hero-head,
 .hp-hero-body {
   position: relative;

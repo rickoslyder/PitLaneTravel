@@ -68,7 +68,42 @@ export default function Header() {
 
     panel.querySelector<HTMLElement>("a[href], button:not([disabled])")?.focus()
 
+    const focusables = () => {
+      const items: HTMLElement[] = []
+      if (toggle && toggle.getClientRects().length > 0) items.push(toggle)
+      panel
+        .querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+        .forEach(el => {
+          if (el.getClientRects().length > 0 && !el.closest("[inert]")) {
+            items.push(el)
+          }
+        })
+      return items
+    }
+
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Tab") {
+        // Keep Tab / Shift+Tab cycling between the close button and the
+        // menu's own links and buttons instead of leaving the page.
+        const items = focusables()
+        if (items.length === 0) return
+        const first = items[0]
+        const last = items[items.length - 1]
+        const active = document.activeElement
+        const index = items.indexOf(active as HTMLElement)
+        if (event.shiftKey) {
+          if (index <= 0) {
+            event.preventDefault()
+            last.focus()
+          }
+        } else if (index === -1 || index === items.length - 1) {
+          event.preventDefault()
+          first.focus()
+        }
+        return
+      }
       if (event.key !== "Escape") return
       event.preventDefault()
       setIsMenuOpen(false)
@@ -109,10 +144,9 @@ export default function Header() {
   return (
     <header
       data-site-header=""
-      className={`sticky top-0 z-50 transition-colors ${
-        isScrolled
-          ? "bg-background/80 shadow-sm backdrop-blur-sm"
-          : "bg-background"
+      data-scrolled={isScrolled ? "" : undefined}
+      className={`site-header sticky top-0 z-50 transition-colors ${
+        isScrolled ? "shadow-sm" : "bg-background"
       }`}
     >
       <div className="max-w-page px-gutter mx-auto flex h-[var(--site-header-height)] items-center justify-between">

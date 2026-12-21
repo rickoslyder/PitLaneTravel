@@ -375,3 +375,22 @@ footer a,
     scroll-behavior: auto;
   }
 }
+
+/* Scrolled site header. The translucent background and blur live on a
+   ::before layer so the header itself has no backdrop-filter: a
+   backdrop-filter on <header> would make it the containing block for the
+   fixed mobile menu panel and collapse the panel to height 0. */
+.site-header[data-scrolled] {
+  background-color: transparent;
+}
+
+.site-header[data-scrolled]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: hsl(var(--background) / 0.8);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
