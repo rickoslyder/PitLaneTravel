@@ -48,7 +48,7 @@ function CreditLinks({
       </>
     )
   }
-  if (credit.sourceName === "Flickr") {
+  if (credit.sourceName) {
     return (
       <>
         Photo:{" "}
@@ -76,31 +76,7 @@ function CreditLinks({
           rel="noopener noreferrer"
           target="_blank"
         >
-          Flickr
-        </a>
-      </>
-    )
-  }
-  if (credit.sourceName) {
-    return (
-      <>
-        Photo:{" "}
-        <a
-          href={credit.commonsUrl}
-          className={className}
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          {credit.author} / {credit.sourceName}
-        </a>
-        ,{" "}
-        <a
-          href={credit.licenceUrl}
-          className={className}
-          rel="license noopener noreferrer"
-          target="_blank"
-        >
-          {credit.licence}
+          {credit.sourceName}
         </a>
       </>
     )
@@ -149,23 +125,16 @@ function datedCredit(credit: RaceImageCredit): string {
 
 function creditSummary(credit: RaceImageCredit): string {
   if (credit.creditDate) return datedCredit(credit)
-  if (credit.sourceName === "Flickr") {
-    return `Photo: ${credit.author}, ${credit.licence}, via Flickr`
+  if (credit.sourceName) {
+    return `Photo: ${credit.author}, ${credit.licence}, via ${credit.sourceName}`
   }
-  return credit.sourceName
-    ? `Photo: ${credit.author} / ${credit.sourceName}, ${credit.licence}`
-    : `Photo: ${credit.author}, ${credit.licence}${creditNotesCrop(credit) ? " (cropped)" : ""}, via Wikimedia Commons`
+  return `Photo: ${credit.author}, ${credit.licence}${creditNotesCrop(credit) ? " (cropped)" : ""}, via Wikimedia Commons`
 }
 
 /** The short credit on the pill. */
 function creditLabel(credit: RaceImageCredit): string {
   if (credit.creditDate) return datedCredit(credit)
-  if (credit.sourceName === "Flickr") {
-    return `Photo: ${credit.author}, ${credit.licence}`
-  }
-  return credit.sourceName
-    ? `Photo: ${credit.author} / ${credit.sourceName}`
-    : `Photo: ${credit.author}, ${credit.licence}`
+  return `Photo: ${credit.author}, ${credit.licence}`
 }
 
 /**
