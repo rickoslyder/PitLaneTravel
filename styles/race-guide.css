@@ -1637,6 +1637,10 @@
   padding-bottom: 1.375rem;
 }
 
+.rg-timeline li > p:not(.rg-day) {
+  grid-column: 2;
+}
+
 .rg-knob {
   grid-row: span 4;
   position: relative;
