@@ -95,7 +95,91 @@ const DESCRIPTIONS: Record<string, string> = {
   [NETHERLANDS_MOTOGP_2027_SLUG]:
     "The 2027 Dutch TT is on June 25–27, 2027 at TT Circuit Assen, on the [official MotoGP calendar](https://www.motogp.com/en/calendar/2027), checked December 7, 2026. Under [MotoGP's 2027 weekend format](https://www.motogp.com/en/news/2026/10/07/motogp-introduces-new-weekend-format-from-2027/1174695), Friday has practice and Sprint qualifying, Saturday has practice, Grand Prix qualifying and the Sprint, and the Grand Prix is on Sunday. [MotoGP published the series weekend schedule for 2027](https://www.motogp.com/en/news/2026/12/11/motogp-confirms-official-grand-prix-start-times-for-2027/1269961) on December 11, 2026, but a round's own timetable can differ.",
   [GERMANY_MOTOGP_2027_SLUG]:
-    "The 2027 Grand Prix of Germany is on July 9–11, 2027 on the [official MotoGP calendar](https://www.motogp.com/en/calendar/2027), checked December 7, 2026. [MotoGP published the series weekend schedule for 2027](https://www.motogp.com/en/news/2026/12/11/motogp-confirms-official-grand-prix-start-times-for-2027/1269961) on December 11, 2026, but a round's own timetable can differ."
+    "The 2027 Grand Prix of Germany is on July 9–11, 2027 on the [official MotoGP calendar](https://www.motogp.com/en/calendar/2027), checked December 7, 2026. [MotoGP published the series weekend schedule for 2027](https://www.motogp.com/en/news/2026/12/11/motogp-confirms-official-grand-prix-start-times-for-2027/1269961) on December 11, 2026, but a round's own timetable can differ.",
+  "bahrain-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 15:00, qualifying at 19:00 and the race at 18:00, local time.",
+  "saudi-arabian-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 20:00 and the race at 21:00, local time.",
+  "australian-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 12:00, qualifying at 16:00 and the race at 15:00, local time.",
+  "japanese-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 11:00, qualifying at 15:00 and the race at 15:00, local time.",
+  "chinese-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
+  "miami-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 16:00, local time.",
+  "canadian-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 12:00, qualifying at 16:00 and the race at 15:00, local time.",
+  "monaco-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 12:00, qualifying at 16:00 and the race at 15:00, local time.",
+  "portuguese-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
+  "british-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 12:00, qualifying at 16:00 and the race at 15:00, local time.",
+  "austrian-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
+  "belgian-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
+  "hungarian-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
+  "italian-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 12:00, qualifying at 16:00 and the race at 15:00, local time.",
+  "spanish-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
+  "azerbaijan-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
+  "turkish-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time. The race is subject to FIA circuit approval.",
+  "singapore-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 21:00 and the race at 20:00, local time.",
+  "united-states-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 16:00 and the race at 15:00, local time.",
+  "mexico-city-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 15:00 and the race at 14:00, local time.",
+  "brazilian-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 11:00, qualifying at 15:00 and the race at 14:00, local time.",
+  "las-vegas-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: qualifying starts at 20:00 and the race at 20:00, local time.",
+  "qatar-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 17:00, qualifying at 21:00 and the race at 19:00, local time.",
+  "abu-dhabi-grand-prix-2027-f1-2027":
+    "Provisional. Dates are from the 2027 Formula 1 calendar published on September 16, 2026 and can still change. Formula 1 published the 2027 start times on December 9, 2026: the Sprint starts at 14:00, qualifying at 18:00 and the race at 17:00, local time.",
+  "grand-prix-of-aragon-2027-motogp-2027":
+    "Provisional. Dates are from the provisional 2027 MotoGP calendar published on September 25, 2026 and can still change. MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ.",
+  "grand-prix-of-argentina-2027-motogp-2027":
+    "Provisional. Dates are from the provisional 2027 MotoGP calendar published on September 25, 2026 and can still change. MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ. The race is subject to circuit approval.",
+  "grand-prix-of-australia-2027-motogp-2027":
+    "Provisional. Dates are from the provisional 2027 MotoGP calendar published on September 25, 2026 and can still change. MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ. The race is subject to circuit approval.",
+  "grand-prix-of-austria-2027-motogp-2027":
+    "Provisional. Dates are from the provisional 2027 MotoGP calendar published on September 25, 2026 and can still change. MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ.",
+  "grand-prix-of-brazil-2027-motogp-2027":
+    "Provisional. Dates are from the provisional 2027 MotoGP calendar published on September 25, 2026 and can still change. MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ.",
+  "grand-prix-of-catalunya-2027-motogp-2027":
+    "Provisional. Dates are from the provisional 2027 MotoGP calendar published on September 25, 2026 and can still change. MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ.",
+  "grand-prix-of-great-britain-2027-motogp-2027":
+    "Provisional. Dates are from the provisional 2027 MotoGP calendar published on September 25, 2026 and can still change. MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ.",
+  "grand-prix-of-indonesia-2027-motogp-2027":
+    "Provisional. Dates are from the provisional 2027 MotoGP calendar published on September 25, 2026 and can still change. MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ.",
+  "grand-prix-of-italy-2027-motogp-2027":
+    "Provisional. Dates are from the provisional 2027 MotoGP calendar published on September 25, 2026 and can still change. MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ.",
+  "grand-prix-of-japan-2027-motogp-2027":
+    "Provisional. Dates are from the provisional 2027 MotoGP calendar published on September 25, 2026 and can still change. MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ.",
+  "grand-prix-of-malaysia-2027-motogp-2027":
+    "Provisional. Dates are from the provisional 2027 MotoGP calendar published on September 25, 2026 and can still change. MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ.",
+  "grand-prix-of-portugal-2027-motogp-2027":
+    "Provisional. Dates are from the provisional 2027 MotoGP calendar published on September 25, 2026 and can still change. MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ.",
+  "grand-prix-of-qatar-2027-motogp-2027":
+    "Provisional. Dates are from the provisional 2027 MotoGP calendar published on September 25, 2026 and can still change. MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ.",
+  "grand-prix-of-san-marino-and-the-rimini-riviera-2027-motogp-2027":
+    "Provisional. Dates are from the provisional 2027 MotoGP calendar published on September 25, 2026 and can still change. MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ.",
+  "grand-prix-of-spain-2027-motogp-2027":
+    "Provisional. Dates are from the provisional 2027 MotoGP calendar published on September 25, 2026 and can still change. MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ.",
+  "grand-prix-of-thailand-2027-motogp-2027":
+    "Provisional. Dates are from the provisional 2027 MotoGP calendar published on September 25, 2026 and can still change. MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ.",
+  "grand-prix-of-the-united-states-2027-motogp-2027":
+    "Provisional. Dates are from the provisional 2027 MotoGP calendar published on September 25, 2026 and can still change. MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ. The race is subject to a final contract.",
+  "grand-prix-of-valencia-2027-motogp-2027":
+    "Provisional. Dates are from the provisional 2027 MotoGP calendar published on September 25, 2026 and can still change. MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ."
 }
 
 /**
