@@ -43,19 +43,36 @@ describe("during next build", () => {
     vi.stubEnv("NEXT_PHASE", "phase-production-build")
   })
 
-  it("shares one read between concurrent and later callers", async () => {
+  it("reuses a finished read for later callers", async () => {
     const { buildOnce } = await load()
     const query = vi.fn(async () => ROWS)
 
-    const [first, second] = await Promise.all([
-      buildOnce("rows", query),
-      buildOnce("rows", query)
-    ])
-    const third = await buildOnce("rows", query)
+    const first = await buildOnce("rows", query)
+    const second = await buildOnce("rows", query)
 
     expect(query).toHaveBeenCalledTimes(1)
     expect(second).toBe(first)
-    expect(third).toBe(first)
+  })
+
+  it("does not share an unsettled read with a retried render", async () => {
+    const { buildOnce } = await load()
+    const stalled = new Promise<Row[]>(() => {})
+    const query = vi
+      .fn<() => Promise<Row[]>>()
+      .mockImplementationOnce(() => stalled)
+      .mockResolvedValueOnce(ROWS)
+
+    const firstAttempt = buildOnce("rows", query)
+    const retry = await Promise.race([
+      buildOnce("rows", query),
+      new Promise<"timeout">(resolve =>
+        setTimeout(() => resolve("timeout"), 20)
+      )
+    ])
+
+    expect(retry).toEqual(ROWS)
+    expect(query).toHaveBeenCalledTimes(2)
+    expect(firstAttempt).toBeInstanceOf(Promise)
   })
 
   it("forgets a failed read so the next caller retries", async () => {
@@ -83,7 +100,9 @@ describe("during next build", () => {
         loadOne
       })
 
-    const [a, b, none] = await Promise.all(["a", "b", "z"].map(forParent))
+    const a = await forParent("a")
+    const b = await forParent("b")
+    const none = await forParent("z")
 
     expect(a.map(row => row.id)).toEqual(["1", "3"])
     expect(b.map(row => row.id)).toEqual(["2"])
@@ -92,14 +111,16 @@ describe("during next build", () => {
     expect(loadOne).not.toHaveBeenCalled()
   })
 
-  it("coalesces public reads by key and arguments, after Next's cache", async () => {
+  it("reuses public reads by key and arguments after they settle", async () => {
     const { cachedPublicRead } = await load()
     const query = vi.fn(async (id: string) => ({ id, at: new Date(0) }))
     const read = cachedPublicRead(query, ["public", "thing"], {
       tags: ["races"]
     })
 
-    const [a, again, b] = await Promise.all([read("a"), read("a"), read("b")])
+    const a = await read("a")
+    const again = await read("a")
+    const b = await read("b")
 
     expect(query.mock.calls).toEqual([["a"], ["b"]])
     // Every caller still goes through unstable_cache, which tags its page.
@@ -108,6 +129,30 @@ describe("during next build", () => {
     expect(b.id).toBe("b")
     // Each caller gets its own copy, so one page cannot change another's data.
     expect(again).not.toBe(a)
+  })
+
+  it("lets a retried public read start fresh after a stalled attempt", async () => {
+    const { cachedPublicRead } = await load()
+    const stalled = new Promise<Row[]>(() => {})
+    const query = vi
+      .fn<() => Promise<Row[]>>()
+      .mockImplementationOnce(() => stalled)
+      .mockResolvedValueOnce(ROWS)
+    const read = cachedPublicRead(query, ["public", "stalled"], {
+      tags: ["races"]
+    })
+
+    const firstAttempt = read()
+    const retry = await Promise.race([
+      read(),
+      new Promise<"timeout">(resolve =>
+        setTimeout(() => resolve("timeout"), 20)
+      )
+    ])
+
+    expect(retry).toEqual(ROWS)
+    expect(query).toHaveBeenCalledTimes(2)
+    expect(firstAttempt).toBeInstanceOf(Promise)
   })
 })
 
