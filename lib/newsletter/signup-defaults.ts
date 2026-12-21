@@ -234,6 +234,13 @@ const GUIDE_DEFAULTS_BY_SLUG: ReadonlyMap<
     }
   ],
   [
+    "spanish-motogp-jerez-2027-tickets-travel-guide",
+    {
+      heading: "Get Circuito de Jerez – Ángel Nieto updates",
+      preselected: ["circuit:circuito-de-jerez-angel-nieto"]
+    }
+  ],
+  [
     "two-races-one-trip-2027",
     {
       heading: DEFAULT_SIGNUP_HEADING,

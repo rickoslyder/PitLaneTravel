@@ -25,6 +25,7 @@ import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on
 import { indycarPhoenix2027Faq } from "@/data/guides/indycar-phoenix-2027-planner-faq"
 import { motogp2027FirstTimerFaq } from "@/data/guides/motogp-2027-first-timer-guide-faq"
 import { motogpSachsenring2027Faq } from "@/data/guides/motogp-sachsenring-2027-tickets-travel-guide-faq"
+import { spanishMotogpJerez2027Faq } from "@/data/guides/spanish-motogp-jerez-2027-tickets-travel-guide-faq"
 import { sixHoursOfSpa2027Faq } from "@/data/guides/6-hours-of-spa-2027-tickets-planner-faq"
 import { wecLaunchWeekFaq } from "@/data/guides/wec-2027-launch-week-faq"
 import { whereToStayF1RaceWeekendFaq } from "@/data/guides/where-to-stay-f1-race-weekend-faq"
@@ -88,6 +89,7 @@ const NEW_GUIDE_SLUGS = new Set([
   INDYCAR_TRIP_COST_GUIDE,
   "6-hours-of-spa-2027-tickets-planner",
   "motogp-sachsenring-2027-tickets-travel-guide",
+  "spanish-motogp-jerez-2027-tickets-travel-guide",
   "honda-indy-200-mid-ohio-2027-planner",
   "indycar-phoenix-2027-planner"
 ])
@@ -138,6 +140,9 @@ function faqJsonLdForNewGuide(slug: string) {
   }
   if (slug === "motogp-sachsenring-2027-tickets-travel-guide") {
     return motogpSachsenring2027Faq
+  }
+  if (slug === "spanish-motogp-jerez-2027-tickets-travel-guide") {
+    return spanishMotogpJerez2027Faq
   }
   if (slug === "honda-indy-200-mid-ohio-2027-planner") {
     return hondaIndy200MidOhio2027Faq

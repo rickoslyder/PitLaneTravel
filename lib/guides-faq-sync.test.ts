@@ -7,6 +7,7 @@ import { indycarRaceTripCost2027Faq } from "@/data/guides/indycar-race-trip-cost
 import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on-sale-dates-faq"
 import { indycarPhoenix2027Faq } from "@/data/guides/indycar-phoenix-2027-planner-faq"
 import { motogpSachsenring2027Faq } from "@/data/guides/motogp-sachsenring-2027-tickets-travel-guide-faq"
+import { spanishMotogpJerez2027Faq } from "@/data/guides/spanish-motogp-jerez-2027-tickets-travel-guide-faq"
 import { sixHoursOfSpa2027Faq } from "@/data/guides/6-hours-of-spa-2027-tickets-planner-faq"
 import { wecLaunchWeekFaq } from "@/data/guides/wec-2027-launch-week-faq"
 import { resolveGuideFacts } from "@/lib/guide-facts"
@@ -61,6 +62,10 @@ describe("2027 ticket guide FAQ sync", () => {
       {
         slug: "motogp-sachsenring-2027-tickets-travel-guide",
         faq: motogpSachsenring2027Faq
+      },
+      {
+        slug: "spanish-motogp-jerez-2027-tickets-travel-guide",
+        faq: spanishMotogpJerez2027Faq
       },
       {
         slug: "honda-indy-200-mid-ohio-2027-planner",
