@@ -1,0 +1,25 @@
+{
+  "race_slug": "qatar-1812km-2027-wec-2027",
+  "series": "World Endurance Championship",
+  "season": 2027,
+  "round": 1,
+  "circuit_slug": "lusail-international-circuit",
+  "sessions": [
+    {
+      "name": "Race",
+      "start_local": "2027-03-27T13:00:00+03:00",
+      "start_utc": "2027-03-27T10:00:00Z",
+      "tz": "Asia/Qatar",
+      "source_url": "https://www.fiawec.com/en/race/qatar-1812km-2027"
+    }
+  ],
+  "sessions_note": "The race starts at 1:00 PM local time on Saturday, March 27, 2027. Thursday and Friday session times have not been published yet.",
+  "results": {
+    "status": "n/a",
+    "podium": []
+  },
+  "circuit": {
+    "length_km": null,
+    "laps": null
+  }
+}

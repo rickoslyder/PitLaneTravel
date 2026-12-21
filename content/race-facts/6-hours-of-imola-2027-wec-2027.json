@@ -1,0 +1,25 @@
+{
+  "race_slug": "6-hours-of-imola-2027-wec-2027",
+  "series": "World Endurance Championship",
+  "season": 2027,
+  "round": 2,
+  "circuit_slug": "autodromo-enzo-e-dino-ferrari",
+  "sessions": [
+    {
+      "name": "Race",
+      "start_local": "2027-04-11T13:00:00+02:00",
+      "start_utc": "2027-04-11T11:00:00Z",
+      "tz": "Europe/Rome",
+      "source_url": "https://www.fiawec.com/en/race/6-hours-of-imola-2027"
+    }
+  ],
+  "sessions_note": "The race starts at 1:00 PM local time on Sunday, April 11, 2027. Friday and Saturday session times have not been published yet.",
+  "results": {
+    "status": "n/a",
+    "podium": []
+  },
+  "circuit": {
+    "length_km": null,
+    "laps": null
+  }
+}
