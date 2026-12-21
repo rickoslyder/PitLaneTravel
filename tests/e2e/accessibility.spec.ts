@@ -540,7 +540,14 @@ test.describe("scroll handlers", () => {
 
     const header = page.locator("header.sticky.top-0")
     await expect(header).toHaveCount(1)
-    await expect(header).not.toHaveClass(/backdrop-blur-sm/)
+    // The blur lives on .site-header[data-scrolled]::before, so the header
+    // itself never gets backdrop-filter (which would collapse the fixed
+    // mobile menu panel). Scrolled state is tracked by data-scrolled.
+    const beforeBlur = () =>
+      header.evaluate(
+        element => getComputedStyle(element, "::before").backdropFilter
+      )
+    await expect(header).not.toHaveAttribute("data-scrolled")
 
     const max = await page.evaluate(
       () => document.documentElement.scrollHeight - window.innerHeight
@@ -551,18 +558,18 @@ test.describe("scroll handlers", () => {
       .poll(async () => {
         await scrollToAndRest(page, 0)
         await scrollToAndRest(page, 40)
-        return header.evaluate(element =>
-          element.className.includes("backdrop-blur-sm")
-        )
+        return header.evaluate(element => element.hasAttribute("data-scrolled"))
       })
       .toBe(true)
     await expect(header).toHaveClass(/shadow-sm/)
+    expect(await beforeBlur()).toContain("blur(")
 
     await scrollToAndRest(page, 400)
-    await expect(header).toHaveClass(/backdrop-blur-sm/)
+    await expect(header).toHaveAttribute("data-scrolled")
+    expect(await beforeBlur()).toContain("blur(")
 
     await scrollToAndRest(page, 0)
-    await expect(header).not.toHaveClass(/backdrop-blur-sm/)
+    await expect(header).not.toHaveAttribute("data-scrolled")
     await expect(header).not.toHaveClass(/shadow-sm/)
   })
 
