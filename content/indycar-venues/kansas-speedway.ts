@@ -143,7 +143,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "The race start is published: INDYCAR's schedule lists 3:00 PM ET, which is 2:00 PM at the track. Practice, qualifying and gate times aren't announced. NASCAR says tune-in times will follow \"in the coming weeks\"."
+          "The race start is published: IndyCar's schedule lists 3:00 PM ET, which is 2:00 PM at the track. Practice, qualifying and gate times aren't announced. NASCAR says tune-in times will follow \"in the coming weeks\"."
         ]
       },
       {
@@ -159,7 +159,7 @@ const RACE_PAGE: IndyCarRacePage = {
             items: [
               {
                 time: "2:00 PM",
-                text: "Race. INDYCAR's schedule lists the start at 3:00 PM ET, which is 2:00 PM at the track."
+                text: "Race. IndyCar's schedule lists the start at 3:00 PM ET, which is 2:00 PM at the track."
               },
               { text: "A NASCAR Truck Series race. Time: Not listed yet." }
             ]
@@ -385,7 +385,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        "2:00 PM at the track on Saturday, May 8, 2027 (3:00 PM ET), as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027."
+        "2:00 PM at the track on Saturday, May 8, 2027 (3:00 PM ET), as IndyCar's schedule lists it. Practice, qualifying and gate times are not yet published for 2027."
     },
     {
       question: "How much are tickets?",

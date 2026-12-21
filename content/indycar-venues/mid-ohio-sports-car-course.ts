@@ -55,7 +55,7 @@ const cells = (row: string) => row.split(" | ")
 export const MID_OHIO_2027_DISPLAY_TITLE = "Mid-Ohio 2027"
 
 const START_TIME_ANSWER =
-  "1:00 PM ET on Sunday, July 4, 2027, as INDYCAR's schedule lists it. Practice and qualifying times are not yet published for 2027. In 2026 the race started at 12:30 PM Eastern Time."
+  "1:00 PM ET on Sunday, July 4, 2027, as IndyCar's schedule lists it. Practice and qualifying times are not yet published for 2027. In 2026 the race started at 12:30 PM Eastern Time."
 
 const RACE_PAGE: IndyCarRacePage = {
   title: MID_OHIO_2027_DISPLAY_TITLE,
@@ -147,7 +147,7 @@ const RACE_PAGE: IndyCarRacePage = {
             items: [
               {
                 time: "1:00 PM",
-                text: "Race. INDYCAR's schedule lists the start at 1:00 PM ET. Programme: Not listed yet. Fireworks are part of the organiser's fan activities."
+                text: "Race. IndyCar's schedule lists the start at 1:00 PM ET. Programme: Not listed yet. Fireworks are part of the organiser's fan activities."
               }
             ]
           }

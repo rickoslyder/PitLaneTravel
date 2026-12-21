@@ -256,7 +256,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "The race start is published; practice, qualifying and gate times are not yet published for 2027. The organiser's menu lists the 2027 schedule as to be determined. INDYCAR's schedule lists the start at 5:30 PM ET, which is 2:30 PM at the track."
+          "The race start is published; practice, qualifying and gate times are not yet published for 2027. The organiser's menu lists the 2027 schedule as to be determined. IndyCar's schedule lists the start at 5:30 PM ET, which is 2:30 PM at the track."
         ]
       },
       {
@@ -286,7 +286,7 @@ const RACE_PAGE: IndyCarRacePage = {
             items: [
               {
                 time: "2:30 PM",
-                text: "Race. INDYCAR's schedule lists the start at 5:30 PM ET, which is 2:30 PM at the track."
+                text: "Race. IndyCar's schedule lists the start at 5:30 PM ET, which is 2:30 PM at the track."
               }
             ]
           }
@@ -627,7 +627,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        "2:30 PM at the track on Sunday, April 18, 2027 (5:30 PM ET), as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027."
+        "2:30 PM at the track on Sunday, April 18, 2027 (5:30 PM ET), as IndyCar's schedule lists it. Practice, qualifying and gate times are not yet published for 2027."
     },
     {
       question: "How much are tickets?",

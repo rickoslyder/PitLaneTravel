@@ -104,9 +104,9 @@ export const IMS_ROAD_COURSE_COOLER_TEXT =
 const FRIDAY_PROGRAMME =
   "Practice and qualifying. A full-field autograph session is named on the Friday page. Time: Not listed yet."
 const SATURDAY_PROGRAMME =
-  "Race day. INDY NXT on track. Race. INDYCAR's schedule lists the start at 2:00 PM ET. INDY NXT time: Not listed yet."
+  "Race day. INDY NXT on track. Race. IndyCar's schedule lists the start at 2:00 PM ET. INDY NXT time: Not listed yet."
 const START_TIME_ANSWER =
-  "2:00 PM ET on Saturday, May 15, 2027, as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027. In 2026 the race started at 4:30 PM Eastern Time."
+  "2:00 PM ET on Saturday, May 15, 2027, as IndyCar's schedule lists it. Practice, qualifying and gate times are not yet published for 2027. In 2026 the race started at 4:30 PM Eastern Time."
 
 const RACE_PAGE: IndyCarRacePage = {
   title: IMS_ROAD_COURSE_2027_DISPLAY_TITLE,

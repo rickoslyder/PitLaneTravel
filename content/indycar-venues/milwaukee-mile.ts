@@ -199,7 +199,7 @@ const RACE_PAGE: IndyCarRacePage = {
             items: [
               {
                 time: "2:30 PM",
-                text: "Race 1. INDYCAR's schedule lists the start at 3:30 PM ET, which is 2:30 PM at the track."
+                text: "Race 1. IndyCar's schedule lists the start at 3:30 PM ET, which is 2:30 PM at the track."
               }
             ]
           },
@@ -209,7 +209,7 @@ const RACE_PAGE: IndyCarRacePage = {
             items: [
               {
                 time: "12:00 PM",
-                text: "Race 2. INDYCAR's schedule lists the start at 1:00 PM ET, which is 12:00 PM at the track."
+                text: "Race 2. IndyCar's schedule lists the start at 1:00 PM ET, which is 12:00 PM at the track."
               }
             ]
           }

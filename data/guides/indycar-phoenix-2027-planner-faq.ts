@@ -7,7 +7,7 @@ export const indycarPhoenix2027Faq = {
       name: "When is the IndyCar race at Phoenix Raceway in 2027?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The Würth 250 at Phoenix Raceway is on Saturday, March 13, 2027, round 2 of the 18-race 2027 IndyCar season. The start time has not been announced yet."
+        text: "The Würth 250 at Phoenix Raceway is on Saturday, March 13, 2027, round 2 of the 18-race 2027 IndyCar season. It starts at 7:00 PM at the track, which is 9:00 PM Eastern and 2:00 AM on Sunday, March 14 in the UK."
       }
     },
     {

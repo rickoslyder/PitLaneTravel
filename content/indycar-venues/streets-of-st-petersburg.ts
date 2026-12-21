@@ -297,7 +297,7 @@ const RACE_PAGE: IndyCarRacePage = {
             items: [
               {
                 time: "12:00 PM",
-                text: "Race. INDYCAR's schedule lists the start at 12:00 PM ET."
+                text: "Race. IndyCar's schedule lists the start at 12:00 PM ET."
               }
             ]
           }
@@ -578,7 +578,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        "12:00 PM ET on Sunday, March 7, 2027, as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027."
+        "12:00 PM ET on Sunday, March 7, 2027, as IndyCar's schedule lists it. Practice, qualifying and gate times are not yet published for 2027."
     },
     {
       question: "How much are tickets?",

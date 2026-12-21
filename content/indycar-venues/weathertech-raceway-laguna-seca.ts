@@ -31,6 +31,7 @@ const INDYCAR_EVENT_2027 =
 const INDYCAR_EVENT_2026 =
   "https://www.indycar.com/Schedule/2026/Laguna-Seca"
 const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
+const INDYCAR_BROADCAST_TIMES = "https://www.indycar.com/news/2026/12/12-15-nics-broadcast-times"
 const INDYCAR_RACE_2026 =
   "https://www.indycar.com/news/2026/09/09-06-nics-laguna-race"
 
@@ -113,7 +114,7 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         label: "Race start",
         text: "11:30 AM at the track (2:30 PM ET)",
-        sourceUrl: INDYCAR_SCHEDULE
+        sourceUrl: INDYCAR_BROADCAST_TIMES
       },
       {
         label: "Distance",
@@ -158,7 +159,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "The race start is published; practice, qualifying and gate times are not yet published for 2027, and the raceway hasn't published its own timetable. The support-race line-up: Not listed yet."
+          "The race start is published; practice, qualifying and gate times are not yet published for 2027, and the raceway hasn't published its own timetable. Fox's coverage begins with a 30-minute prerace show at 2:30 PM ET, so the race follows it. The support-race line-up: Not listed yet."
         ]
       },
       {
@@ -179,7 +180,7 @@ const RACE_PAGE: IndyCarRacePage = {
             items: [
               {
                 time: "11:30 AM",
-                text: "Race, the IndyCar Grand Prix of Monterey. INDYCAR's schedule lists the start at 2:30 PM ET, which is 11:30 AM at the track."
+                text: "Race, the IndyCar Grand Prix of Monterey. IndyCar's schedule lists the start at 2:30 PM ET, which is 11:30 AM at the track; Fox's coverage begins then with a 30-minute prerace show, so the race follows it."
               }
             ]
           }
@@ -450,7 +451,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        "11:30 AM at the track on Sunday, September 5, 2027 (2:30 PM ET), as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027."
+        "11:30 AM at the track on Sunday, September 5, 2027 (2:30 PM ET), as IndyCar's schedule lists it. That is when Fox's coverage begins, with a 30-minute prerace show before the race. Practice, qualifying and gate times are not yet published for 2027."
     },
     {
       question: "How much are tickets?",

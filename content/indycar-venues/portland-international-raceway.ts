@@ -163,7 +163,7 @@ const RACE_PAGE: IndyCarRacePage = {
             items: [
               {
                 time: "11:30 AM",
-                text: "Race. INDYCAR's schedule lists the start at 2:30 PM ET, which is 11:30 AM at the track."
+                text: "Race. IndyCar's schedule lists the start at 2:30 PM ET, which is 11:30 AM at the track."
               }
             ]
           }
@@ -446,7 +446,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        "11:30 AM at the track on Sunday, August 1, 2027 (2:30 PM ET), as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027. In 2026 the race started at 1:27 PM Pacific Time."
+        "11:30 AM at the track on Sunday, August 1, 2027 (2:30 PM ET), as IndyCar's schedule lists it. Practice, qualifying and gate times are not yet published for 2027. In 2026 the race started at 1:27 PM Pacific Time."
     },
     {
       question: "Can I bring a cooler?",

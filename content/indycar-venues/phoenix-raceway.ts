@@ -243,7 +243,7 @@ const RACE_PAGE: IndyCarRacePage = {
             items: [
               {
                 time: "7:00 PM",
-                text: "Race. INDYCAR's schedule lists the start at 9:00 PM ET, which is 7:00 PM at the track."
+                text: "Race. IndyCar's schedule lists the start at 9:00 PM ET, which is 7:00 PM at the track."
               },
               { text: `${SATURDAY_SUPPORT_RACE}. Time: Not listed yet.` }
             ]
@@ -473,7 +473,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        "7:00 PM at the track on Saturday, March 13, 2027 (9:00 PM ET), as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027."
+        "7:00 PM at the track on Saturday, March 13, 2027 (9:00 PM ET), as IndyCar's schedule lists it. Practice, qualifying and gate times are not yet published for 2027."
     },
     {
       question: "Does a Saturday ticket cover both races?",

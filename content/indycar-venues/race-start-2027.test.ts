@@ -20,7 +20,7 @@ import { WEATHERTECH_RACEWAY_LAGUNA_SECA } from "./weathertech-raceway-laguna-se
 import { WORLD_WIDE_TECHNOLOGY_RACEWAY } from "./world-wide-technology-raceway-gateway"
 
 /**
- * The start of every 2027 IndyCar race, as INDYCAR's schedule publishes it
+ * The start of every 2027 IndyCar race, as IndyCar's schedule publishes it
  * (https://www.indycar.com/Schedule, read December 21, 2026). Practice,
  * qualifying and gate times are still to come, so each page says the race
  * start and keeps the rest pending.
@@ -52,7 +52,15 @@ interface ExpectedRace {
   et: string
   /** The clock at the track. */
   local: string
+  /** The at-a-glance row's source, when it is not the schedule page. */
+  sourceUrl?: string
+  /** The words the race-day item carries, when not the schedule phrase. */
+  itemContains?: string
 }
+
+const EVENT_PAGE_500 = "https://www.indycar.com/Schedule/2027/Indianapolis-500"
+const BROADCAST_TIMES =
+  "https://www.indycar.com/news/2026/12/12-15-nics-broadcast-times"
 
 const RACES: ExpectedRace[] = [
   {
@@ -94,7 +102,9 @@ const RACES: ExpectedRace[] = [
     heroStatus:
       "Race starts 11:30 AM at the track (12:30 PM ET) on Sunday, March 21, 2027",
     et: "12:30 PM",
-    local: "11:30 AM"
+    local: "11:30 AM",
+    // Fox's coverage opens with a 30-minute prerace show at the listed time.
+    sourceUrl: BROADCAST_TIMES
   },
   {
     round: 4,
@@ -158,10 +168,14 @@ const RACES: ExpectedRace[] = [
     written: "Sunday, May 30, 2027",
     date: "2027-05-30",
     weekday: "Sunday",
-    start: "10:00 AM ET",
-    heroStatus: "Race starts 10:00 AM ET on Sunday, May 30, 2027",
-    et: "10:00 AM",
-    local: "10:00 AM"
+    start: "12:00 PM ET",
+    heroStatus:
+      "Race starts 12:00 PM ET on Sunday, May 30, 2027, and Fox's coverage begins at 10:00 AM ET",
+    et: "12:00 PM",
+    local: "12:00 PM",
+    // The event page lists the race at 12:00 PM ET; 10:00 AM ET is Fox's coverage.
+    sourceUrl: EVENT_PAGE_500,
+    itemContains: "IndyCar's event page lists the race at 12:00 PM ET"
   },
   {
     round: 9,
@@ -225,11 +239,14 @@ const RACES: ExpectedRace[] = [
     written: "Sunday, July 18, 2027",
     date: "2027-07-18",
     weekday: "Sunday",
-    start: "5:00 PM at the track (11:00 AM ET)",
+    start: "6:00 PM at the track (11:00 AM ET)",
+    raceStartRow:
+      "From 6:00 PM at the track on the circuit's site (provisional). IndyCar's schedule lists 11:00 AM ET (5:00 PM), when Fox's coverage begins with an hour-long prerace show",
     heroStatus:
-      "Race starts 5:00 PM at the track (11:00 AM ET) on Sunday, July 18, 2027",
+      "The circuit's site lists the race from 6:00 PM on Sunday, July 18, 2027, and Fox's coverage begins at 5:00 PM at the track (11:00 AM ET)",
     et: "11:00 AM",
-    local: "5:00 PM"
+    local: "6:00 PM",
+    sourceUrl: BROADCAST_TIMES
   },
   {
     round: 14,
@@ -300,7 +317,9 @@ const RACES: ExpectedRace[] = [
     heroStatus:
       "Race starts 11:30 AM at the track (2:30 PM ET) on Sunday, September 5, 2027",
     et: "2:30 PM",
-    local: "11:30 AM"
+    local: "11:30 AM",
+    // Fox's coverage opens with a 30-minute prerace show at the listed time.
+    sourceUrl: BROADCAST_TIMES
   }
 ]
 
@@ -395,7 +414,7 @@ describe("2027 IndyCar race starts", () => {
 
       const row = raceStartRow(page)
       expect(row.text).toBe(race.raceStartRow ?? race.start)
-      expect(row.sourceUrl).toBe(SCHEDULE_URL)
+      expect(row.sourceUrl).toBe(race.sourceUrl ?? SCHEDULE_URL)
 
       const day = scheduleDays(page).find(
         candidate => candidate.date === race.date
@@ -405,7 +424,8 @@ describe("2027 IndyCar race starts", () => {
       expect(timed, "the race is the one timed item of its day").toHaveLength(1)
       expect(timed[0].time).toBe(race.local)
       expect(timed[0].text).toContain(
-        `INDYCAR's schedule lists the start at ${race.et} ET`
+        race.itemContains ??
+          `IndyCar's schedule lists the start at ${race.et} ET`
       )
 
       expect(page.statusText).toContain(race.heroStatus)

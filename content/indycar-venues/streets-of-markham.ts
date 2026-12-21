@@ -146,7 +146,7 @@ const RACE_PAGE: IndyCarRacePage = {
             items: [
               {
                 time: "12:00 PM",
-                text: "Race. INDYCAR's schedule lists the start at 12:00 PM ET. Programme: Not listed yet."
+                text: "Race. IndyCar's schedule lists the start at 12:00 PM ET. Programme: Not listed yet."
               }
             ]
           }

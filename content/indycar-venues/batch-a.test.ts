@@ -33,7 +33,7 @@ import * as ST_PETERSBURG from "./streets-of-st-petersburg"
  */
 
 const CHECKED_ON = "2026-12-07"
-/** INDYCAR's schedule page, read for the 2027 race starts. */
+/** IndyCar's schedule page, read for the 2027 race starts. */
 const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
 const SCHEDULE_CHECKED_ON = "2026-12-21"
 const ST_PETERSBURG_SLUG = "streets-of-st-petersburg"

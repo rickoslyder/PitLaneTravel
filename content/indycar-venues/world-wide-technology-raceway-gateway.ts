@@ -160,7 +160,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "The race start is published: INDYCAR's schedule lists 8:00 PM ET, which is 7:00 PM at the track. The raceway's own timetable, with practice, qualifying and gate times, is \"announced at a later date\". The raceway lists events from June 12 and the race on Sunday, June 13."
+          "The race start is published: IndyCar's schedule lists 8:00 PM ET, which is 7:00 PM at the track. The raceway's own timetable, with practice, qualifying and gate times, is \"announced at a later date\". The raceway lists events from June 12 and the race on Sunday, June 13."
         ]
       },
       {
@@ -176,7 +176,7 @@ const RACE_PAGE: IndyCarRacePage = {
             items: [
               {
                 time: "7:00 PM",
-                text: "Race at night. INDYCAR's schedule lists the start at 8:00 PM ET, which is 7:00 PM at the track."
+                text: "Race at night. IndyCar's schedule lists the start at 8:00 PM ET, which is 7:00 PM at the track."
               }
             ]
           }
@@ -473,7 +473,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        "7:00 PM at the track on Sunday, June 13, 2027 (8:00 PM ET), as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027. In 2026 the green flag was at 8:00 PM Central Time."
+        "7:00 PM at the track on Sunday, June 13, 2027 (8:00 PM ET), as IndyCar's schedule lists it. Practice, qualifying and gate times are not yet published for 2027. In 2026 the green flag was at 8:00 PM Central Time."
     },
     {
       question: "How much are tickets?",

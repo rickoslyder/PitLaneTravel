@@ -193,7 +193,7 @@ const RACE_PAGE: IndyCarRacePage = {
               { text: "INDY NXT race. Time: Not listed yet." },
               {
                 time: "12:30 PM",
-                text: "The Grand Prix. INDYCAR's schedule lists the start at 12:30 PM ET."
+                text: "The Grand Prix. IndyCar's schedule lists the start at 12:30 PM ET."
               }
             ]
           }
@@ -579,7 +579,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        "12:30 PM ET on Sunday, June 6, 2027, as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027. In 2026 the race started at 12:52 PM."
+        "12:30 PM ET on Sunday, June 6, 2027, as IndyCar's schedule lists it. Practice, qualifying and gate times are not yet published for 2027. In 2026 the race started at 12:52 PM."
     },
     {
       question: "How much are tickets?",

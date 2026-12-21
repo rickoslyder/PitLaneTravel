@@ -160,7 +160,7 @@ const RACE_PAGE: IndyCarRacePage = {
             items: [
               {
                 time: "1:00 PM",
-                text: "Race. INDYCAR's schedule lists the start at 2:00 PM ET, which is 1:00 PM at the track. Programme: Not listed yet."
+                text: "Race. IndyCar's schedule lists the start at 2:00 PM ET, which is 1:00 PM at the track. Programme: Not listed yet."
               }
             ]
           }
@@ -460,7 +460,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        "1:00 PM at the track on Sunday, June 27, 2027 (2:00 PM ET), as INDYCAR's schedule lists it. Practice, qualifying and support-race times are not yet published for 2027."
+        "1:00 PM at the track on Sunday, June 27, 2027 (2:00 PM ET), as IndyCar's schedule lists it. Practice, qualifying and support-race times are not yet published for 2027."
     },
     {
       question: "How much are tickets?",

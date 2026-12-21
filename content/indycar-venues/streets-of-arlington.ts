@@ -34,6 +34,7 @@ const PARKING_TICKETS = gpa("/tickets-parking")
 const RV_PARKING = gpa("/tickets-rv")
 const INDYCAR_EVENT = "https://www.indycar.com/Schedule/2027/Arlington"
 const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
+const INDYCAR_BROADCAST_TIMES = "https://www.indycar.com/news/2026/12/12-15-nics-broadcast-times"
 const RACE_REPORT =
   "https://www.indycar.com/news/2026/03/03-15-nics-arlington-race"
 const CVB_KNOW_BEFORE_YOU_GO_2026 =
@@ -182,7 +183,7 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         label: "Race start",
         text: "11:30 AM at the track (12:30 PM ET)",
-        sourceUrl: INDYCAR_SCHEDULE
+        sourceUrl: INDYCAR_BROADCAST_TIMES
       },
       {
         label: "TV",
@@ -238,7 +239,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "The race start is published; practice, qualifying and gate times are not yet published for 2027. The organiser's ticket pages give the shape of the weekend."
+          "The race start is published; practice, qualifying and gate times are not yet published for 2027. Fox's coverage begins with a 30-minute prerace show at 12:30 PM ET, so the race follows it. The organiser's ticket pages give the shape of the weekend."
         ]
       },
       {
@@ -263,7 +264,7 @@ const RACE_PAGE: IndyCarRacePage = {
             items: [
               {
                 time: "11:30 AM",
-                text: "Race. INDYCAR's schedule lists the start at 12:30 PM ET, which is 11:30 AM at the track."
+                text: "Race. IndyCar's schedule lists the start at 12:30 PM ET, which is 11:30 AM at the track; Fox's coverage begins then with a 30-minute prerace show, so the race follows it."
               }
             ]
           }
@@ -479,7 +480,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does the race start?",
       answer:
-        "11:30 AM at the track on Sunday, March 21, 2027 (12:30 PM ET), as INDYCAR's schedule lists it. Practice, qualifying and gate times are not yet published for 2027."
+        "11:30 AM at the track on Sunday, March 21, 2027 (12:30 PM ET), as IndyCar's schedule lists it. That is when Fox's coverage begins, with a 30-minute prerace show before the race. Practice, qualifying and gate times are not yet published for 2027."
     },
     {
       question: "How much are tickets?",

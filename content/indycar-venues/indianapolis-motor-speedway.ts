@@ -453,8 +453,8 @@ const MONTH_OF_MAY_DAYS: IndyCarScheduleDay[] = [
     dateText: "May 30",
     items: [
       {
-        time: "10:00 AM",
-        text: "Race, the Indianapolis 500. INDYCAR's schedule lists the start at 10:00 AM ET. Snake Pit line-up is not announced yet."
+        time: "12:00 PM",
+        text: "Race, the Indianapolis 500. IndyCar's event page lists the race at 12:00 PM ET; Fox's coverage begins at 10:00 AM ET with the prerace show. Snake Pit line-up is not announced yet."
       }
     ]
   },
@@ -475,7 +475,7 @@ const tip = (
 const RACE_PAGE: IndyCarRacePage = {
   title: INDY500_2027_DISPLAY_TITLE,
   statusText:
-    "Tickets on sale. Race starts 10:00 AM ET on Sunday, May 30, 2027.",
+    "Tickets on sale. Race starts 12:00 PM ET on Sunday, May 30, 2027, and Fox's coverage begins at 10:00 AM ET.",
   summary: {
     key: "summary",
     title: "Summary",
@@ -484,7 +484,7 @@ const RACE_PAGE: IndyCarRacePage = {
         paragraphs: [
           "The 111th Indianapolis 500 is on Sunday, May 30, 2027, at Indianapolis Motor Speedway in Speedway, Indiana. It is 200 laps and 500 miles (805 km) on a 2.5-mile (4.0 km) oval.",
           "Tickets are on sale with limited inventory, because so many fans renewed. Many grandstands are sold out in all three price windows. Race Day parking shows a sold-out banner, though some lots were still listed for sale on December 7, 2026.",
-          "The race starts at 10:00 AM ET. In 2026 the race was scheduled for 12:30 PM ET. Practice, qualifying and gate times for 2027 are not yet announced."
+          "IndyCar's event page lists the race at 12:00 PM ET, and Fox's coverage begins at 10:00 AM ET with the prerace show. In 2026 the race was scheduled for 12:30 PM ET. Practice, qualifying and gate times for 2027 are not yet announced."
         ]
       }
     ]
@@ -505,8 +505,8 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Race start",
-        text: "10:00 AM ET",
-        sourceUrl: INDYCAR_SCHEDULE
+        text: "12:00 PM ET",
+        sourceUrl: INDYCAR_EVENT
       },
       {
         label: "Distance",
@@ -568,7 +568,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "Dates are from the speedway, and the race start is from INDYCAR's schedule. Practice, qualifying and gate times for 2027 are not yet announced. Each day needs its own ticket."
+          "Dates are from the speedway, and the race start is from IndyCar's event page. Practice, qualifying and gate times for 2027 are not yet announced. Each day needs its own ticket."
         ]
       },
       { days: MONTH_OF_MAY_DAYS }
@@ -817,7 +817,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "What time does it start?",
       answer:
-        "10:00 AM ET on Sunday, May 30, 2027, as INDYCAR's schedule lists it. In 2026 it was scheduled for 12:30 PM ET."
+        "12:00 PM ET on Sunday, May 30, 2027, as IndyCar's event page lists it. Fox's coverage begins at 10:00 AM ET. In 2026 it was scheduled for 12:30 PM ET."
     },
     {
       question: "How much are tickets?",
