@@ -1,0 +1,123 @@
+{
+  "slug": "echopark-speedway",
+  "sources": [
+    "https://www.echoparkspeedway.com/",
+    "https://www.echoparkspeedway.com/fans/directions/",
+    "https://www.echoparkspeedway.com/fans/parking/",
+    "https://www.echoparkspeedway.com/fans/lodging/",
+    "https://www.echoparkspeedway.com/media/track-info/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Hartsfield–Jackson Atlanta International Airport",
+        "code": "ATL",
+        "distance": "about 29.9 km",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Griffin, Georgia",
+        "summary": "Official lodging page lists Home2 Suites by Hilton Griffin, Holiday Inn Express Griffin (near Downtown Griffin and only 15 minutes from the track) and Historic Griffin Hotel in Historic Downtown Griffin, plus Renaissance Concourse Atlanta Airport Hotel as the Official Hotel Partner."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "EchoPark Speedway (formerly Atlanta Motor Speedway) is in Hampton, Georgia. The address is 1500 Tara Place, Hampton, GA 30228. The 1.54-mile quad-oval's turns are banked at 28 degrees. Speedway Motorsports operates the track. It hosts the Autotrader 400 on February 28, 2027 and the Dollar Tree 400 on July 18, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Hartsfield–Jackson Atlanta International Airport (ATL)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "text": "EchoPark Speedway is located approximately 30 miles south of Atlanta on U.S. Highway 19 & 41 in Hampton in Henry County."
+            },
+            {
+              "text": "Traffic for all NON-NASCAR events is encouraged to utilize exit 218 off of I-75 for GA 20. Take GA 20 west for 10 miles and follow signs to EchoPark Speedway."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "Fans can park in the grass parking lots of EchoPark Speedway for both NASCAR weekends for FREE."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Griffin, Georgia",
+          "body": "Official lodging page lists Home2 Suites by Hilton Griffin, Holiday Inn Express Griffin (near Downtown Griffin and only 15 minutes from the track) and Historic Griffin Hotel in Historic Downtown Griffin, plus Renaissance Concourse Atlanta Airport Hotel as the Official Hotel Partner."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at echopark-speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "echopark-speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at echopark-speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near echopark-speedway",
+      "src": null
+    }
+  ]
+}

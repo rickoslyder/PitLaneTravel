@@ -239,7 +239,7 @@ describe("SignupForm rendering and accessibility", () => {
     expect(html).toContain("Start your updates")
     expect(html).toContain("Circuit de Spa-Francorchamps")
     expect(html).toContain("Silverstone Circuit")
-    expect(html).toContain("All (72)")
+    expect(html).toContain("All (93)")
     expect(html).toContain('name="sourceUrl" value="/newsletter"')
     expect(html).toContain('name="topicKeys" value="series:f1"')
     expect(html).toContain(

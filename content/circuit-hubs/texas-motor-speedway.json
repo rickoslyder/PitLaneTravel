@@ -1,0 +1,123 @@
+{
+  "slug": "texas-motor-speedway",
+  "sources": [
+    "https://www.texasmotorspeedway.com/",
+    "https://www.texasmotorspeedway.com/fans/directions-parking/",
+    "https://www.texasmotorspeedway.com/fans/",
+    "https://www.texasmotorspeedway.com/fans/lodging/",
+    "https://www.texasmotorspeedway.com/media/track-facts/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Dallas Fort Worth International Airport",
+        "code": "DFW",
+        "distance": "about 27.8 km",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Northlake / Trophy Club, Texas",
+        "summary": "Official lodging page lists Home2 Suites by Hilton Northlake (1.3 miles from Texas Motor Speedway), Aloft Trophy Club, Hampton Inn & Suites Trophy Club and Cambria Hotel Northlake Conference Center – Roanoke."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Texas Motor Speedway is in Fort Worth, Texas. The address is 3545 Lone Star Cir, Fort Worth, TX 76177. The 1.5-mile oval has 20-degree banking in Turns 1 and 2 and 24 degrees in Turns 3 and 4. Speedway Motorsports operates the track. It hosts the Würth 400 presented by Liqui Moly on May 2, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Dallas Fort Worth International Airport (DFW)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "text": "From I-35W, take the Highway 114 exit and proceed west on Highway 114. Travel 1.25 miles west on Highway 114 and take a right on Jarrett Drive. Take a left at Victory Circle stop sign and proceed .75 miles on Victory Circle to Petty Place entrance. Turn right on Petty Place and proceed for .5 miles to enter the Preferred Parking area."
+            },
+            {
+              "text": "From I-35W, take the Earnhardt Blvd. exit and proceed west on Earnhardt Blvd. Travel 2.5 miles around the speedway property and enter at Petty Place entrance. Take a left at Petty Place stop sign and proceed for .5 miles to enter the Preferred Parking area."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "Most parking is free at Texas Motor Speedway during major events."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Northlake / Trophy Club, Texas",
+          "body": "Official lodging page lists Home2 Suites by Hilton Northlake (1.3 miles from Texas Motor Speedway), Aloft Trophy Club, Hampton Inn & Suites Trophy Club and Cambria Hotel Northlake Conference Center – Roanoke."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at texas-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "texas-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at texas-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near texas-motor-speedway",
+      "src": null
+    }
+  ]
+}

@@ -325,7 +325,7 @@ describe("getSignupDefaultsForPath", () => {
 })
 
 describe("circuit catalog and topic descriptions", () => {
-  it("covers all 72 circuit hub files on disk", () => {
+  it("covers all 93 circuit hub files on disk", () => {
     const hubSlugs = readdirSync(
       path.join(process.cwd(), "content", "circuit-hubs")
     )
@@ -333,8 +333,8 @@ describe("circuit catalog and topic descriptions", () => {
       .map(name => name.replace(/\.json$/, ""))
       .sort()
 
-    expect(CIRCUIT_TOPIC_CATALOG).toHaveLength(72)
-    expect(hubSlugs).toHaveLength(72)
+    expect(CIRCUIT_TOPIC_CATALOG).toHaveLength(93)
+    expect(hubSlugs).toHaveLength(93)
 
     for (const slug of hubSlugs) {
       expect(findCircuitTopicBySlug(slug), slug).not.toBeNull()

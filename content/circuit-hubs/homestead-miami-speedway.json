@@ -1,0 +1,136 @@
+{
+  "slug": "homestead-miami-speedway",
+  "sources": [
+    "https://www.homesteadmiamispeedway.com/",
+    "https://www.homesteadmiamispeedway.com/parking-directions/",
+    "https://www.homesteadmiamispeedway.com/track-history/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Miami International Airport",
+        "code": "MIA",
+        "distance": "about 39.8 km",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Homestead",
+        "summary": "The main hotel base near Homestead-Miami Speedway."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Homestead-Miami Speedway is in Homestead, Florida. The address is One Ralph Sanchez Speedway Boulevard, Homestead, Florida 33035-1501. The 1.5-mile oval has variable banking of 18 to 20 degrees. It hosts the NASCAR Cup Series Championship Race on November 14, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Miami International Airport (MIA)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "text": "Lot 4: take Exit 2 from Florida's Turnpike toward Campbell Drive / SW 312th Street, turn right onto SW 152nd Avenue, turn left onto SW 328th Street, then right onto SW 142nd Avenue."
+            },
+            {
+              "text": "Lots 0, 3, 8/Rideshare, Park & Ride, Bus Parking, RV Lots, Tent Campground and Credential Building: take the final southbound exit from Florida's Turnpike toward Palm Drive / SW 344th Street, then continue east on Palm Drive and follow event signage."
+            },
+            {
+              "text": "Lot 1: travel south on Speedway Boulevard toward SW 328th Street, then turn left onto the dirt access road between Lots 1 and 2 and follow signage and parking attendant directions."
+            },
+            {
+              "text": "Lot 3 & Tower VIP: from Florida's Turnpike follow event traffic signs toward Speedway Boulevard, travel south on Speedway Boulevard and turn right at the designated intersection into Lot 3."
+            },
+            {
+              "text": "Lot 5: travel south on Speedway Boulevard, turn right onto SW 328th Street, turn left onto SW 142nd Avenue, then turn left onto SW 336th Street."
+            },
+            {
+              "text": "Rideshare pick-up and drop-off is near Lot 8 at the intersection of Alex Muxo Jr. Boulevard and Speedway Boulevard; from Florida's Turnpike take the final southbound exit toward Palm Drive / SW 344th Street, turn left onto SW 142nd Avenue, then turn right at the water tower."
+            },
+            {
+              "text": "Parking tips: display your parking pass clearly on your rear-view mirror or dashboard before approaching the gates, and follow the directions of local law enforcement and parking staff over GPS navigation routes."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "Paid parking event: 'All parking for this event requires a paid pass. Free parking is not available on site. Advance purchase is strongly recommended.'"
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Homestead",
+          "body": "The main hotel base near Homestead-Miami Speedway."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at homestead-miami-speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "homestead-miami-speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at homestead-miami-speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near homestead-miami-speedway",
+      "src": null
+    }
+  ]
+}

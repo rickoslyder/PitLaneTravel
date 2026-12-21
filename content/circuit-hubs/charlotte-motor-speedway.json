@@ -1,0 +1,128 @@
+{
+  "slug": "charlotte-motor-speedway",
+  "sources": [
+    "https://www.charlottemotorspeedway.com/",
+    "https://www.charlottemotorspeedway.com/fans/faq/",
+    "https://www.charlottemotorspeedway.com/fans/lodging/",
+    "https://www.charlottemotorspeedway.com/fans/track-facts/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Charlotte Douglas International Airport",
+        "code": "CLT",
+        "distance": "about 28.2 km",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Concord, North Carolina",
+        "summary": "Official lodging page highlights Embassy Suites, an official partner located a half-mile walk from the speedway, plus Cabarrus County and Visit Charlotte visitor databases for area hotels."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Charlotte Motor Speedway is in Concord, North Carolina. The address is 5555 Concord Pkwy S, Concord, NC 28027. The 1.5-mile oval has 24-degree banked corners. Speedway Motorsports operates the track. It hosts the Coca-Cola 600 on May 30, 2027 and the Bank of America 400 on October 17, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Charlotte Douglas International Airport (CLT)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "text": "I-85 to Exit 49 (Bruton Smith Boulevard) is usually the most congested road on event days."
+            },
+            {
+              "text": "Good alternatives are Hwy 29 from both the North and the South and Hwy 49 to Morehead Road."
+            },
+            {
+              "text": "For unreserved handicap parking, please use Entrance T off Bruton Smith Blvd."
+            },
+            {
+              "text": "The North Carolina Department of Transportation will counterflow traffic on roads surrounding the speedway for faster and more efficient traffic flow both in and out."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "text": "There is parking surrounding the entire speedway for your convenience. Check the parking and driving directions page to find the parking area closest to your seats and/or your traveling point. General Parking fees may vary per day."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Concord, North Carolina",
+          "body": "Official lodging page highlights Embassy Suites, an official partner located a half-mile walk from the speedway, plus Cabarrus County and Visit Charlotte visitor databases for area hotels."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at charlotte-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "charlotte-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at charlotte-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near charlotte-motor-speedway",
+      "src": null
+    }
+  ]
+}
