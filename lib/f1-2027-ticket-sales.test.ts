@@ -63,7 +63,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(guide!.body).not.toContain("buying-f1-tickets-safely")
     expect(guide!.body).toContain("Our only affiliate link here is to Airalo")
     expect(guide!.body).toContain("https://airalo.pxf.io/PzEM6e")
-    expect(guide!.updatedAt).toBe("2026-12-17")
+    expect(guide!.updatedAt).toBe("2026-12-20")
 
     const buckets = {
       Confirmed: 0,
@@ -301,7 +301,7 @@ describe("2027 F1 ticket on-sale guide", () => {
         "US$904.75"
       ],
       "italian-grand-prix-2027-f1-2027": [
-        "10 of 18 3-day grandstands",
+        "8 of 18 3-day grandstands",
         "US$959.41"
       ],
       "azerbaijan-grand-prix-2027-f1-2027": [
@@ -312,7 +312,8 @@ describe("2027 F1 ticket on-sale guide", () => {
     for (const [slug, parts] of Object.entries(headlines)) {
       const entry = RACE_TICKET_STATUS[slug]
       expect(entry.status, slug).toBe("on_sale")
-      expect(entry.checkedOn, slug).toBe("2026-12-17")
+      const italy = slug === "italian-grand-prix-2027-f1-2027"
+      expect(entry.checkedOn, slug).toBe(italy ? "2026-12-20" : "2026-12-17")
       expect(entry.prices?.lines.length ?? 0, slug).toBeGreaterThan(0)
       for (const part of parts) {
         expect(entry.prices?.headline, `${slug}: ${part}`).toContain(part)
@@ -329,21 +330,24 @@ describe("2027 F1 ticket on-sale guide", () => {
       Austria: "only the T3 grandstand",
       Belgium: "the other 32 ticket types are on sale, from US$181.42",
       Hungary: "16 of 19 3-day products are sold out",
-      Italy: "8 of 18 3-day grandstands are sold out",
+      Italy: "10 of 18 3-day grandstands are sold out",
       Azerbaijan:
         "16 of 18 4-day grandstand products are on sale, from US$504.12"
     }
     for (const [race, part] of Object.entries(rows)) {
       const row = f1TicketSales2027.find(r => r.race.startsWith(race))!
+      const italy = race === "Italy"
+      const storeCheck = italy ? "December 20" : "December 17"
+      const sourceDate = italy ? "Dec 20" : "Dec 17"
       expect(row.onSaleDate, race).toContain(
-        "On the F1 store (checked December 17, 2026)"
+        `On the F1 store (checked ${storeCheck}, 2026)`
       )
       expect(row.onSaleDate, race).toContain(part)
       expect(row.onSaleDate.length, race).toBeLessThanOrEqual(560)
       expect(row.source, race).toContain(
         "https://ticketing.formula1.com/tickets/en/"
       )
-      expect(row.source, race).toContain("Dec 17")
+      expect(row.source, race).toContain(sourceDate)
     }
 
     const guide = getGuide("f1-2027-ticket-on-sale-dates")

@@ -88,7 +88,7 @@ const GARAGE_PASS_PRICES = `US$${priceOf(
 const RACE_PAGE: IndyCarRacePage = {
   title: MILWAUKEE_2027_DISPLAY_TITLE,
   statusText:
-    "Tickets are not on sale. The organiser says renewals and tickets will be available in spring 2027, with no date. Race 1 is Saturday, August 28, 2027. Race 2 is Sunday, August 29, 2027. Every price on this page is a 2026 price, shown for reference.",
+    "Tickets are not on sale yet. Renewals for 2026 Weekend Passholders and Reserved Single-Day Ticketholders run February 12–18, 2027, and anyone can buy from February 19, 2027 at 10:00 AM Central Time. Race 1 is Saturday, August 28, 2027. Race 2 is Sunday, August 29, 2027. Every price on this page is a 2026 price, shown for reference.",
   summary: {
     key: "summary",
     title: "Summary",
@@ -152,7 +152,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Tickets",
-        text: "On sale in spring 2027. No date or prices yet.",
+        text: "Renewals February 12–18, 2027. Anyone can buy from February 19, 2027 at 10:00 AM Central Time. 2027 prices not listed yet.",
         wide: true,
         sourceUrl: LANDING
       },
@@ -231,7 +231,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          'The organiser says renewals and tickets for the 2027 doubleheader "will be available in Spring 2027". The only authorised seller is Etix, through Wisconsin State Fair Park. Questions: wsfp@wistatefair.com or +1 414 266 7000.'
+          "Renewals for 2026 Weekend Passholders and Reserved Single-Day Ticketholders run February 12–18, 2027. Anyone can buy weekend passes and single-day tickets from February 19, 2027 at 10:00 AM Central Time. 2027 prices are not listed yet. The only authorised seller is Etix, through Wisconsin State Fair Park. Questions: wsfp@wistatefair.com or +1 414 266 7000."
         ]
       },
       {
@@ -266,7 +266,7 @@ const RACE_PAGE: IndyCarRacePage = {
         paragraphs: [
           {
             lead: "2027 prices:",
-            text: "Not listed yet. Check the organiser's page in March and April 2027."
+            text: "Not listed yet. Check the organiser's page before tickets go on sale on February 19, 2027."
           }
         ]
       }
@@ -502,7 +502,8 @@ const RACE_PAGE: IndyCarRacePage = {
     },
     {
       question: "When do tickets go on sale?",
-      answer: "The organiser says spring 2027. There is no date yet."
+      answer:
+        "Not yet. Renewals for 2026 Weekend Passholders and Reserved Single-Day Ticketholders run February 12–18, 2027, and anyone can buy from February 19, 2027 at 10:00 AM Central Time. 2027 prices are not listed yet."
     },
     {
       question: "How much are tickets?",
@@ -924,7 +925,7 @@ const TEMPLATE: IndyCarTemplate = {
       price: null,
       blankReason: "not_on_sale",
       summary:
-        'The organiser says renewals and tickets for the 2027 doubleheader "will be available in Spring 2027". No date or prices yet.',
+        "Renewals February 12–18, 2027. Anyone can buy from February 19, 2027 at 10:00 AM Central Time. 2027 prices not listed yet.",
       includes: []
     },
     {

@@ -67,6 +67,7 @@ describe("PLT-016 analytics consent source contract", () => {
     expect(banner).toMatch(/PostHog/)
     expect(banner).toMatch(/Google/)
     expect(banner).toMatch(/Microsoft Clarity/)
+    expect(banner).toMatch(/Meta/)
   })
 
   it("keeps direct GTM and PostHog emitters behind the analytics adapter", () => {
@@ -154,6 +155,7 @@ describe("PLT-016 analytics consent source contract", () => {
     expect(banner).toMatch(/Google/)
     expect(banner).toMatch(/Microsoft Clarity/)
     expect(banner).toMatch(/Vercel Speed Insights/)
+    expect(banner).toMatch(/Meta/)
     expect(banner).not.toMatch(/anonymous/i)
     expect(banner).not.toMatch(/anonymized/i)
     expect(banner).not.toMatch(/cookieless/i)
@@ -204,8 +206,12 @@ describe("PLT-016 analytics consent source contract", () => {
       expect(source, rel).not.toMatch(/request_batching\s*:\s*false/)
       expect(source, rel).not.toMatch(/send_instantly/)
       expect(source, rel).not.toMatch(/\.flush\s*\(/)
-      expect(source, rel).not.toMatch(/opt_out_capturing_by_default\s*:\s*false/)
-      expect(source, rel).not.toMatch(/opt_out_persistence_by_default\s*:\s*false/)
+      expect(source, rel).not.toMatch(
+        /opt_out_capturing_by_default\s*:\s*false/
+      )
+      expect(source, rel).not.toMatch(
+        /opt_out_persistence_by_default\s*:\s*false/
+      )
     }
   })
 
@@ -240,10 +246,12 @@ describe("PLT-017 typed analytics source contract", () => {
     expect(layout).toMatch(/<PostHogPageview\s*\/>/)
     expect(layout.match(/<PostHogPageview\s*\/>/g)?.length).toBe(1)
     expect(layout).not.toMatch(/PageViewTracker/)
-    expect(layout).not.toMatch(/from\s+["']\.\/components\/gtm\/page-view-tracker["']/)
-    expect(existsSync(path.join(root, "app/components/gtm/page-view-tracker.tsx"))).toBe(
-      false
+    expect(layout).not.toMatch(
+      /from\s+["']\.\/components\/gtm\/page-view-tracker["']/
     )
+    expect(
+      existsSync(path.join(root, "app/components/gtm/page-view-tracker.tsx"))
+    ).toBe(false)
 
     expect(pageview).toMatch(/from\s+["']@\/lib\/analytics\/capture["']/)
     expect(pageview).toMatch(/captureAnalyticsEvent\s*\(/)
@@ -348,7 +356,9 @@ describe("PLT-017 typed analytics source contract", () => {
     expect(hero).not.toMatch(/handleGetStartedClick/)
     expect(hero).not.toMatch(/hero get started clicked/)
     expect(hero).toMatch(/href=["']\/races["']/)
-    expect(hero).toMatch(/packagesLive \? ["']\/packages["'] : ["']\/races\/compare["']/)
+    expect(hero).toMatch(
+      /packagesLive \? ["']\/packages["'] : ["']\/races\/compare["']/
+    )
     expect(hero).toMatch(/hero calendar CTA clicked/)
     expect(hero).toMatch(/hero compare CTA clicked/)
   })
@@ -410,7 +420,9 @@ describe("PLT-017 typed analytics source contract", () => {
 
   it("models consent-preserving reset in the injected guard, not an untestable default callback", () => {
     const source = read("lib/analytics-events.ts")
-    const factoryStart = source.indexOf("export function createAnalyticsEventGuards")
+    const factoryStart = source.indexOf(
+      "export function createAnalyticsEventGuards"
+    )
     const defaultStart = source.indexOf("const defaultGuards")
     expect(factoryStart).toBeGreaterThanOrEqual(0)
     expect(defaultStart).toBeGreaterThan(factoryStart)
@@ -437,9 +449,7 @@ describe("PLT-017 typed analytics source contract", () => {
 
     expect(source).not.toMatch(/from\s+["']posthog-js["']/)
     expect(source).not.toMatch(/posthog\./)
-    expect(source).toMatch(
-      /from\s+["']@\/lib\/analytics-events["']/
-    )
+    expect(source).toMatch(/from\s+["']@\/lib\/analytics-events["']/)
     expect(source).toMatch(/const \{\s*user,\s*isLoaded\s*\} = useUser\(\)/)
 
     const consentGuard = source.search(
