@@ -4,6 +4,8 @@ import {
   test,
   expect,
   E2E_CIRCUIT_NAME,
+  E2E_FAN_TIPS_LAS_VEGAS_NAME,
+  E2E_FAN_TIPS_LAS_VEGAS_SLUG,
   E2E_IMAGELESS_CIRCUIT_NAME,
   E2E_IMAGELESS_RACE_NAME,
   E2E_IMAGELESS_RACE_SLUG,
@@ -563,6 +565,30 @@ test.describe("production smoke", () => {
     ).toHaveCount(0)
     await expect(page.getByText(/Based on 0 reviews/)).toHaveCount(0)
     await expect(page.getByText("Karting Experience")).toHaveCount(0)
+  })
+
+  test("lists published session rows on a race that has them", async ({
+    page
+  }) => {
+    const response = await page.goto(
+      `/races/${E2E_FAN_TIPS_LAS_VEGAS_SLUG}?tab=schedule`
+    )
+    expect(response?.ok()).toBeTruthy()
+    await expect(
+      page.getByRole("heading", {
+        name: E2E_FAN_TIPS_LAS_VEGAS_NAME,
+        exact: true
+      })
+    ).toBeVisible()
+    await expect(page).toHaveURL(/#weekend$/)
+
+    const timeline = page.locator("[data-race-weekend-timeline]")
+    await expect(timeline).toBeVisible()
+    await expect(timeline.getByText(/Practice 1/)).toBeVisible()
+    await expect(timeline.getByText(/Practice 2/)).toBeVisible()
+    await expect(timeline.getByText(/Practice 3/)).toBeVisible()
+    await expect(timeline.getByText(/Qualifying/)).toBeVisible()
+    await expect(timeline.getByText(/Race/).last()).toBeVisible()
   })
 
   test("imageless race cards render the designed fallback, not placeholder.jpg", async ({

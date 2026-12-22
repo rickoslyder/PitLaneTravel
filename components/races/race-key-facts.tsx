@@ -3,6 +3,7 @@ import Link from "next/link"
 import { useContext, type ReactNode } from "react"
 import { CatalogueTicketRows } from "@/components/races/catalogue-ticket-rows"
 import { formatDistanceKm } from "@/lib/format-distance"
+import { formatIsoCalendarDay } from "@/lib/race-datetime"
 import { raceKeyFacts, type RaceKeyFactsTicket } from "@/lib/race-key-facts"
 import { raceAtAGlance, type RaceAtAGlance } from "@/lib/race-page-overrides"
 import { raceTicketState, type RaceTicketNotice } from "@/lib/race-ticket-sale"
@@ -276,6 +277,23 @@ export function RaceKeyFacts({
               >
                 {facts.ticket.sellerName}
               </a>
+            </Row>
+          ) : null}
+          {!facts.finished && facts.ticket?.singleDayOnSaleDate ? (
+            <Row term="Single-day tickets">
+              Go on sale{" "}
+              {formatIsoCalendarDay(facts.ticket.singleDayOnSaleDate)}
+              {facts.ticket.singleDayOnSaleSourceUrl ? (
+                <>
+                  {" "}
+                  (
+                  <ExternalLink href={facts.ticket.singleDayOnSaleSourceUrl}>
+                    official
+                  </ExternalLink>
+                  )
+                </>
+              ) : null}
+              .
             </Row>
           ) : null}
           {!facts.finished && facts.ticket?.prices ? (
