@@ -42,6 +42,7 @@ import {
   type RaceInfoFillSection
 } from "@/lib/race-info-fill"
 import { raceKeyFacts } from "@/lib/race-key-facts"
+import { scheduleSessionTimesNote } from "@/lib/published-2027-session-times"
 import { TRAVEL_HUB_UI } from "@/lib/travel-hub-ui-copy"
 import {
   formatDisplayDates,
@@ -712,6 +713,8 @@ export type RaceInfoParts = {
   whereToStay: ReactNode
   gettingAround: ReactNode
   weekend: ReactNode
+  /** The session-times note under the weather block; null when the weekend block already says it. */
+  sessionTimesNote: string | null
   circuitSummary: ReactNode
   /** Track length, turns and the lap record. */
   circuitInfo: ReactNode
@@ -871,6 +874,10 @@ export function raceInfoParts({
         </section>
       ) : null,
     weekend: weekend ? <InfoFillSection section={weekend} /> : null,
+    sessionTimesNote: scheduleSessionTimesNote(
+      race.slug,
+      weekend?.paragraphs ?? []
+    ),
     circuitSummary: circuitSummary ? (
       <InfoFillSection section={circuitSummary} />
     ) : null,

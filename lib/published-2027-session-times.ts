@@ -89,6 +89,10 @@ const F1_2027_START_TIMES: Record<string, F1StartTimes> = {
 export const MOTOGP_2027_SERIES_SCHEDULE_NOTE =
   "MotoGP published the series weekend schedule on December 11, 2026, but a round's own timetable can differ."
 
+/** The 24 Formula 1 races of 2027 with published start times. */
+export const F1_2027_PUBLISHED_SLUGS: readonly string[] =
+  Object.keys(F1_2027_START_TIMES)
+
 /** The published-times sentence for a 2027 F1 or MotoGP race, or null. */
 export function published2027SessionTimesNote(
   slug: string | null | undefined
@@ -103,4 +107,27 @@ export function published2027SessionTimesNote(
   }
   if (slug.endsWith("-motogp-2027")) return MOTOGP_2027_SERIES_SCHEDULE_NOTE
   return null
+}
+
+export const NO_SESSION_TIMES_NOTE =
+  "Session times aren't published yet. We add them when the organiser does."
+
+/**
+ * The sentence for the note under the weather block, where a session table
+ * would sit on a race that has no session rows. Null when "The race weekend"
+ * paragraph (lib/race-info-fill.ts) already ends with the published-times
+ * note, so a page prints the note once.
+ */
+export function scheduleSessionTimesNote(
+  slug: string | null | undefined,
+  weekendParagraphs: readonly string[]
+): string | null {
+  const published = published2027SessionTimesNote(slug)
+  if (
+    published &&
+    weekendParagraphs.some(paragraph => paragraph.includes(published))
+  ) {
+    return null
+  }
+  return published ?? NO_SESSION_TIMES_NOTE
 }

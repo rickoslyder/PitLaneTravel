@@ -45,7 +45,6 @@ import { nascarWeekendBySlug } from "@/lib/nascar/weekends"
 import { nascarShowsCampspot } from "@/lib/campspot-affiliate"
 import { officialTicketOffer } from "@/config/official-ticket-sellers"
 import { raceInfoParts } from "@/components/races/tabs/RaceInfoTab"
-import { published2027SessionTimesNote } from "@/lib/published-2027-session-times"
 import { RaceSectionNav } from "@/components/races/guide/race-section-nav"
 import { RaceGuideSection } from "@/components/races/guide/race-guide-section"
 import { RaceTravelPlan } from "@/components/races/guide/race-travel-plan"
@@ -665,10 +664,10 @@ export function RaceDetailsPage({
                 {/* A NASCAR weekend states its own start times above. */}
                 {!nascarWeekendSlug &&
                 !hasSessions &&
-                !(raceFacts?.sessions?.length ?? 0) ? (
+                !(raceFacts?.sessions?.length ?? 0) &&
+                parts.sessionTimesNote ? (
                   <p className="rg-small" data-session-times-note="">
-                    {published2027SessionTimesNote(race.slug) ??
-                      "Session times aren't published yet. We add them when the organiser does."}
+                    {parts.sessionTimesNote}
                   </p>
                 ) : null}
               </div>
