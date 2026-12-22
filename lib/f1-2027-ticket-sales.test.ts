@@ -63,7 +63,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     expect(guide!.body).not.toContain("buying-f1-tickets-safely")
     expect(guide!.body).toContain("Our only affiliate link here is to Airalo")
     expect(guide!.body).toContain("https://airalo.pxf.io/PzEM6e")
-    expect(guide!.updatedAt).toBe("2026-12-20")
+    expect(guide!.updatedAt).toBe("2026-12-21")
 
     const buckets = {
       Confirmed: 0,
@@ -369,9 +369,9 @@ describe("2027 F1 ticket on-sale guide", () => {
         "US$145.13"
       ],
       "japanese-grand-prix-2027-f1-2027": [
-        "40 of 42 four-day passes are sold out",
+        "41 of 42 four-day passes are sold out",
         "US$180.00",
-        "US$237.00"
+        "checked December 21, 2026"
       ],
       "miami-grand-prix-2027-f1-2027": [
         "Turn 1 grandstand is sold out",
@@ -393,7 +393,8 @@ describe("2027 F1 ticket on-sale guide", () => {
     for (const [slug, parts] of Object.entries(headlines)) {
       const entry = RACE_TICKET_STATUS[slug]
       expect(entry.status, slug).toBe("on_sale")
-      expect(entry.checkedOn, slug).toBe("2026-12-17")
+      const japan = slug === "japanese-grand-prix-2027-f1-2027"
+      expect(entry.checkedOn, slug).toBe(japan ? "2026-12-21" : "2026-12-17")
       expect(entry.prices?.lines.length ?? 0, slug).toBeGreaterThan(0)
       for (const part of parts) {
         expect(entry.prices?.headline, `${slug}: ${part}`).toContain(part)
@@ -428,7 +429,7 @@ describe("2027 F1 ticket on-sale guide", () => {
     const rows: Record<string, string> = {
       Bahrain: "all 5 three-day grandstand passes are on sale at 15% off",
       "Saudi Arabia": "all 4 three-day products are on sale",
-      Japan: "40 of 42 four-day passes are sold out",
+      Japan: "41 of 42 four-day passes are sold out",
       Miami: "the Turn 1 grandstand is sold out",
       "Spain, Madrid": "the Straight 3 bronze grandstand is sold out",
       Singapore: "all 17 three-day tickets are on sale",
@@ -436,16 +437,19 @@ describe("2027 F1 ticket on-sale guide", () => {
     }
     for (const [race, part] of Object.entries(rows)) {
       const row = f1TicketSales2027.find(r => r.race.startsWith(race))!
+      const japan = race === "Japan"
       expect(row.status, race).toContain("**Confirmed**")
       expect(row.onSaleDate, race).toContain(
-        "On the F1 store (checked December 17, 2026)"
+        japan
+          ? "On the F1 store (checked December 21, 2026)"
+          : "On the F1 store (checked December 17, 2026)"
       )
       expect(row.onSaleDate, race).toContain(part)
       expect(row.onSaleDate.length, race).toBeLessThanOrEqual(560)
       expect(row.source, race).toContain(
         "https://ticketing.formula1.com/tickets/en/"
       )
-      expect(row.source, race).toContain("Dec 17")
+      expect(row.source, race).toContain(japan ? "Dec 21" : "Dec 17")
     }
 
     const guide = getGuide("f1-2027-ticket-on-sale-dates")

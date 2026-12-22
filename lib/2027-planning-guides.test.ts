@@ -58,7 +58,7 @@ const GUIDES = [
     slug: "motogp-2027-first-timer-guide",
     faq: motogp2027FirstTimerFaq,
     faqCount: 6,
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-21",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
   {
