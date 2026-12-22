@@ -31,10 +31,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Japan (Apr 9–11, sprint)",
-    "onSaleDate": "**General sale opened Sun, Nov 15, 2026, 11:00 JST / 02:00 UK** (checked Dec 13, 2026). On the F1 store (checked December 17, 2026) 40 of 42 four-day passes are sold out; only general admission (US$180.00) and the lower rows of Grandstand O-1/2 (US$237.00) are left. The circuit's own page lists tickets on sale in yen",
+    "onSaleDate": "**General sale opened Sun, Nov 15, 2026, 11:00 JST / 02:00 UK** (checked Dec 13, 2026). On the F1 store (checked December 21, 2026) 41 of 42 four-day passes are sold out; only general admission (US$180.00) is left. The circuit's own page lists tickets on sale in yen",
     "seller": "Suzuka Circuit (MobilityStation)",
     "status": "**Confirmed**",
-    "source": "[suzukacircuit.jp](https://www.suzukacircuit.jp/eng/f1/ticket/) · Dec 17; [F1 store Japan listing](https://ticketing.formula1.com/tickets/en/japan/general-admission-f1-suzuka) · Dec 17"
+    "source": "[suzukacircuit.jp](https://www.suzukacircuit.jp/eng/f1/ticket/) · Dec 17; [F1 store Japan listing](https://ticketing.formula1.com/tickets/en/japan/general-admission-f1-suzuka) · Dec 21"
   },
   {
     "race": "China (Apr 16–18)",

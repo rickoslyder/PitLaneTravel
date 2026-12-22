@@ -1638,7 +1638,10 @@
 }
 
 .rg-knob {
-  grid-row: span 4;
+  /* Span every row of the day, so a day with four or more sessions keeps
+     the knob in the 32px column instead of pushing a session under it. */
+  grid-row: 1 / -1;
+  grid-column: 1;
   position: relative;
   z-index: 1;
   width: 32px;
@@ -1653,6 +1656,11 @@
   box-shadow:
     0 0 0 6px var(--rg-paper),
     0 0 0 7px var(--rg-ink);
+}
+
+/* The day label and every session stay in the wide second column. */
+.rg-timeline li > p {
+  grid-column: 2;
 }
 
 .rg-day {

@@ -87,6 +87,31 @@ describe("during next build", () => {
     expect(query).toHaveBeenCalledTimes(2)
   })
 
+  it("runs a lazy query builder once even though the read is raced and guarded", async () => {
+    const { buildOnce } = await load()
+    // Like a Drizzle query builder: nothing runs until `.then()` is called,
+    // and every `.then()` (so every `.catch()`) runs the query again.
+    let executions = 0
+    const lazyQuery = () => {
+      const builder = {
+        then(
+          onFulfilled?: ((value: Row[]) => unknown) | null,
+          onRejected?: ((reason: unknown) => unknown) | null
+        ) {
+          executions += 1
+          return Promise.resolve(ROWS).then(onFulfilled, onRejected)
+        },
+        catch(onRejected?: ((reason: unknown) => unknown) | null) {
+          return builder.then(undefined, onRejected)
+        }
+      }
+      return builder as unknown as Promise<Row[]>
+    }
+
+    await expect(buildOnce("lazy-rows", lazyQuery)).resolves.toEqual(ROWS)
+    expect(executions).toBe(1)
+  })
+
   it("reads a child table once for every parent", async () => {
     const { rowsForParent } = await load()
     const loadAll = vi.fn(async () => ROWS)

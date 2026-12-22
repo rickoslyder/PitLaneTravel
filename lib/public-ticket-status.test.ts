@@ -217,7 +217,6 @@ describe("public ticket status helper", () => {
 
 const INDY_2027_ON_SALE = [
   "grand-prix-of-long-beach-2027-indycar-2027",
-  "grand-prix-of-st-petersburg-2027-indycar-2027",
   "indy-grand-prix-at-barber-2027-indycar-2027",
   "grand-prix-of-barcelona-2027-indycar-2027",
   "indy-at-mid-ohio-2027-indycar-2027",
@@ -286,6 +285,18 @@ describe("2027 IndyCar ticket rows", () => {
       raceKeyFacts(race({ slug: "indy-at-markham-2027-indycar-2027" }), NOW)
         .ticket?.label
     ).toBe("Not on sale yet")
+  })
+
+  it("records the St. Petersburg single-day on-sale date apart from the general sale", () => {
+    const entry =
+      RACE_TICKET_STATUS["grand-prix-of-st-petersburg-2027-indycar-2027"]
+    expect(entry.status).toBe("on_sale")
+    expect(entry.checkedOn).toBe("2026-12-15")
+    expect(entry.onSaleDate).toBeUndefined()
+    expect(entry.singleDayOnSaleDate).toBe("2027-01-07")
+    expect(entry.singleDayOnSaleSourceUrl).toBe(
+      "https://www.gpstpete.com/buy-tickets/ticket-options"
+    )
   })
 
   it("dates the two Milwaukee rows with the organiser's renewals page and links it", () => {

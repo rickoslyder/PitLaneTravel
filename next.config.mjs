@@ -9,6 +9,7 @@ process.env directly.
 </ai_context>
 */
 
+import { mkdirSync, rmSync } from "node:fs"
 import { createRequire } from "node:module"
 import { fileURLToPath } from "node:url"
 
@@ -172,6 +173,24 @@ const isMainNextBuild =
   process.argv.includes("build") &&
   process.env.NEXT_PRIVATE_BUILD_WORKER !== "1"
 if (isMainNextBuild) {
+  // Static generation runs in several worker processes. They share one
+  // directory so each database read for the build is made once, by one worker
+  // (see lib/build-query-cache.ts). Workers inherit the variable from this
+  // process. It is emptied now and again at exit, so a result from an earlier
+  // build or from the restored Vercel build cache can never be served. A
+  // second config load in this process keeps the directory it already made.
+  const buildDbCacheDir = fileURLToPath(
+    new URL("./.next/cache/plt-build-db", import.meta.url)
+  )
+  if (!process.env.PLT_BUILD_DB_CACHE_DIR) {
+    try {
+      rmSync(buildDbCacheDir, { recursive: true, force: true })
+      mkdirSync(buildDbCacheDir, { recursive: true })
+      process.env.PLT_BUILD_DB_CACHE_DIR = buildDbCacheDir
+    } catch {
+      // Without the directory the workers still share reads in memory.
+    }
+  }
   let racesStylesheetEmbedded = false
   const embedRacesStylesheetOrFail = () => {
     if (racesStylesheetEmbedded) return 0
@@ -187,6 +206,11 @@ if (isMainNextBuild) {
   }
   process.on("exit", () => {
     embedRacesStylesheetOrFail()
+    try {
+      rmSync(buildDbCacheDir, { recursive: true, force: true })
+    } catch {
+      // Best effort: the directory is rebuilt empty at the next build.
+    }
   })
   const exit = process.exit.bind(process)
   process.exit = code => {
