@@ -63,8 +63,8 @@ export const motogp2027FirstTimerPresentation: GuidePresentation = {
       },
       {
         photo: {
-          circuitSlug: "sachsenring",
-          alt: "Aerial view of the Sachsenring circuit from the southwest, with the track looping around the paddock and the town beyond"
+          circuitSlug: "lusail-international-circuit",
+          alt: "The illuminated Losail International Circuit title board on the gantry above the empty main straight and grandstand at night"
         },
         eyebrow: "A night race",
         title: "Qatar, Lusail",

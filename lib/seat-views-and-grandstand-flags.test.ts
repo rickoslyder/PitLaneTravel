@@ -313,10 +313,7 @@ describe("image credits", () => {
       "TeamEG00",
       "Public domain",
       "https://commons.wikimedia.org/wiki/File:Spectators_at_the_Geert_Timmer_Tribune_during_the_2025_Dutch_TT.jpg",
-      [
-        "/circuits/tt-circuit-assen",
-        "/guides/2027-ticket-on-sale-dates-motogp-wec-formula-e"
-      ]
+      ["/circuits/tt-circuit-assen"]
     ],
     [
       "Algont",
