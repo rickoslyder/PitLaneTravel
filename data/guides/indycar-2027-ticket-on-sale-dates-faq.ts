@@ -39,7 +39,7 @@ export const indycar2027TicketOnSaleFaq = {
       name: "Is there a single-day ticket for St. Petersburg?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Not yet. Only three-day tickets are on sale. The official ticket page says single-day tickets go on sale January 7, 2027 at 10:00 AM ET."
+        text: "Not yet. Only three-day tickets are on sale. The official ticket page says single-day tickets go on sale January 7, 2027 at 10:00 AM ET, and that E-Club members will get an email with pre-sale access on January 6, 2027 at 10:00 AM ET."
       }
     },
     {
