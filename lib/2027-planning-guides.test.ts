@@ -344,7 +344,9 @@ describe("IndyCar 2027 guides", () => {
       expect(guide!.updatedAt).toBe(
         slug === "indianapolis-500-2027-first-timer-guide"
           ? "2026-12-07"
-          : "2026-12-21"
+          : slug === "indycar-2027-ticket-on-sale-dates"
+            ? "2026-12-22"
+            : "2026-12-21"
       )
       expect(guide!.author).toBe("PitLane Travel")
       expect(guide!.readingMinutes).toBeGreaterThan(5)
@@ -373,7 +375,9 @@ describe("IndyCar 2027 guides", () => {
       expect(article.dateModified).toBe(
         slug === "indianapolis-500-2027-first-timer-guide"
           ? "2026-12-07"
-          : "2026-12-21"
+          : slug === "indycar-2027-ticket-on-sale-dates"
+            ? "2026-12-22"
+            : "2026-12-21"
       )
       expect(article.mainEntityOfPage["@id"]).toBe(canonical)
       expect(

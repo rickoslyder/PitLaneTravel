@@ -647,7 +647,9 @@ export function RaceDetailsPage({
                   sessions={raceFacts?.sessions ?? []}
                   note={raceFacts?.sessions_note ?? null}
                   otherRace={otherRace}
-                  singleDay={raceTickets.flags.singleDay}
+                  weekendStart={race.weekend_start}
+                  weekendEnd={race.weekend_end}
+                  timeZoneId={race.circuit?.timezone_id}
                   doubleHeader={raceTickets.flags.doubleHeader}
                   circuitName={circuitName}
                 />
