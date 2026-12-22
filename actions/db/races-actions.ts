@@ -12,6 +12,7 @@ import { sanitizeCircuitLocations } from "@/lib/circuit-location-sanitize"
 import { deriveRaceStatus } from "@/lib/race-status"
 import { describeRaceUniqueViolation } from "@/lib/race-unique-violation"
 import { applyIndycar2027Overlay } from "@/lib/indycar-2027-weekends"
+import { buildOnce, rowsForParent } from "@/lib/build-query-cache"
 import {
   cachedPublicRead,
   PUBLIC_CACHE_TAGS,
@@ -439,6 +440,149 @@ export async function getRacesAtCircuitAction(
   }
 }
 
+async function queryRaces(
+  year: number | null,
+  startDate: string | null,
+  endDate: string | null,
+  series: string | null,
+  circuitId: string | null,
+  excludeCancelled: boolean
+): Promise<RaceWithCircuitAndSeries[]> {
+  const races = await db
+    .select({
+      id: racesTable.id,
+      circuit_id: racesTable.circuitId,
+      series_id: racesTable.seriesId,
+      series: {
+        id: seriesTable.id,
+        name: seriesTable.name,
+        short_name: seriesTable.shortName,
+        slug: seriesTable.slug,
+        event_noun: seriesTable.eventNoun,
+        accent_color: seriesTable.accentColor
+      },
+      name: racesTable.name,
+      date: racesTable.date,
+      season: racesTable.season,
+      round: racesTable.round,
+      planned_round: racesTable.plannedRound,
+      country: racesTable.country,
+      description: racesTable.description,
+      cancellation_reason: racesTable.cancellationReason,
+      weekend_start: racesTable.weekendStart,
+      weekend_end: racesTable.weekendEnd,
+      status: racesTable.status,
+      slug: racesTable.slug,
+      is_sprint_weekend: racesTable.isSprintWeekend,
+      openf1_meeting_key: racesTable.openf1MeetingKey,
+      openf1_session_key: racesTable.openf1SessionKey,
+      created_at: racesTable.createdAt,
+      updated_at: racesTable.updatedAt,
+      circuit: {
+        id: circuitsTable.id,
+        name: circuitsTable.name,
+        country: circuitsTable.country,
+        location: circuitsTable.location,
+        latitude: circuitsTable.latitude,
+        longitude: circuitsTable.longitude,
+        image_url: circuitsTable.imageUrl,
+        openf1_key: circuitsTable.openf1Key,
+        openf1_short_name: circuitsTable.openf1ShortName,
+        timezone_id: circuitsTable.timezoneId,
+        timezone_name: circuitsTable.timezoneName,
+        website_url: circuitsTable.websiteUrl,
+        track_map_url: circuitsTable.trackMapUrl,
+        created_at: circuitsTable.createdAt,
+        updated_at: circuitsTable.updatedAt
+      }
+    })
+    .from(racesTable)
+    .leftJoin(circuitsTable, eq(racesTable.circuitId, circuitsTable.id))
+    .leftJoin(seriesTable, eq(racesTable.seriesId, seriesTable.id))
+    .where(
+      and(
+        year ? eq(racesTable.season, year) : undefined,
+        series ? eq(seriesTable.slug, series) : undefined,
+        circuitId ? eq(racesTable.circuitId, circuitId) : undefined,
+        startDate ? gte(racesTable.date, new Date(startDate)) : undefined,
+        endDate ? lte(racesTable.date, new Date(endDate)) : undefined,
+        excludeCancelled ? ne(racesTable.status, "cancelled") : undefined
+      )
+    )
+    .orderBy(racesTable.date)
+
+  const circuitIds = races.filter(r => r.circuit).map(r => r.circuit!.id)
+  const locations =
+    circuitIds.length === 0
+      ? []
+      : await db
+          .select()
+          .from(circuitLocationsTable)
+          .where(
+            sql`${circuitLocationsTable.circuitId} IN (${sql.join(circuitIds, sql`, `)})`
+          )
+
+  const locationsByCircuitId = locations.reduce((acc, location) => {
+    if (!acc[location.circuitId]) {
+      acc[location.circuitId] = []
+    }
+    acc[location.circuitId].push(location)
+    return acc
+  }, {} as Record<string, typeof locations>)
+
+  const raceIds = races.map(r => r.id)
+  const supportingSeries =
+    raceIds.length === 0
+      ? []
+      : await db
+          .select()
+          .from(supportingSeriesTable)
+          .where(
+            sql`${supportingSeriesTable.raceId} IN (${sql.join(raceIds, sql`, `)})`
+          )
+
+  const seriesByRaceId = supportingSeries.reduce((acc, item) => {
+    if (!acc[item.raceId]) {
+      acc[item.raceId] = []
+    }
+    acc[item.raceId].push({
+      ...item,
+      created_at: item.createdAt.toISOString(),
+      updated_at: item.updatedAt.toISOString(),
+      start_time: item.startTime?.toISOString() || null,
+      end_time: item.endTime?.toISOString() || null,
+      race_id: item.raceId,
+      openf1_session_key: item.openf1SessionKey
+    })
+    return acc
+  }, {} as Record<string, any[]>)
+
+  const now = new Date()
+  return races.map(race => applyIndycar2027Overlay({
+    ...race,
+    date: race.date.toISOString(),
+    created_at: race.created_at.toISOString(),
+    updated_at: race.updated_at.toISOString(),
+    weekend_start: race.weekend_start?.toISOString() || null,
+    weekend_end: race.weekend_end?.toISOString() || null,
+    status: projectRaceReadStatus(race, now),
+    series: presentSeries(race.series),
+    circuit: race.circuit ? {
+      ...race.circuit,
+      latitude: Number(race.circuit.latitude),
+      longitude: Number(race.circuit.longitude),
+      created_at: race.circuit.created_at.toISOString(),
+      updated_at: race.circuit.updated_at.toISOString(),
+      website_url: race.circuit.website_url,
+      track_map_url: race.circuit.track_map_url,
+      locations: sanitizeCircuitLocations(
+        locationsByCircuitId[race.circuit.id] || []
+      )
+    } : null,
+    supporting_series: seriesByRaceId[race.id] || []
+  }))
+}
+
 const loadCachedRaces = cachedPublicRead(
   async (
     year: number | null,
@@ -448,139 +592,28 @@ const loadCachedRaces = cachedPublicRead(
     circuitId: string | null,
     excludeCancelled: boolean
   ): Promise<RaceWithCircuitAndSeries[]> => {
-    const races = await db
-      .select({
-        id: racesTable.id,
-        circuit_id: racesTable.circuitId,
-        series_id: racesTable.seriesId,
-        series: {
-          id: seriesTable.id,
-          name: seriesTable.name,
-          short_name: seriesTable.shortName,
-          slug: seriesTable.slug,
-          event_noun: seriesTable.eventNoun,
-          accent_color: seriesTable.accentColor
-        },
-        name: racesTable.name,
-        date: racesTable.date,
-        season: racesTable.season,
-        round: racesTable.round,
-        planned_round: racesTable.plannedRound,
-        country: racesTable.country,
-        description: racesTable.description,
-        cancellation_reason: racesTable.cancellationReason,
-        weekend_start: racesTable.weekendStart,
-        weekend_end: racesTable.weekendEnd,
-        status: racesTable.status,
-        slug: racesTable.slug,
-        is_sprint_weekend: racesTable.isSprintWeekend,
-        openf1_meeting_key: racesTable.openf1MeetingKey,
-        openf1_session_key: racesTable.openf1SessionKey,
-        created_at: racesTable.createdAt,
-        updated_at: racesTable.updatedAt,
-        circuit: {
-          id: circuitsTable.id,
-          name: circuitsTable.name,
-          country: circuitsTable.country,
-          location: circuitsTable.location,
-          latitude: circuitsTable.latitude,
-          longitude: circuitsTable.longitude,
-          image_url: circuitsTable.imageUrl,
-          openf1_key: circuitsTable.openf1Key,
-          openf1_short_name: circuitsTable.openf1ShortName,
-          timezone_id: circuitsTable.timezoneId,
-          timezone_name: circuitsTable.timezoneName,
-          website_url: circuitsTable.websiteUrl,
-          track_map_url: circuitsTable.trackMapUrl,
-          created_at: circuitsTable.createdAt,
-          updated_at: circuitsTable.updatedAt
-        }
-      })
-      .from(racesTable)
-      .leftJoin(circuitsTable, eq(racesTable.circuitId, circuitsTable.id))
-      .leftJoin(seriesTable, eq(racesTable.seriesId, seriesTable.id))
-      .where(
-        and(
-          year ? eq(racesTable.season, year) : undefined,
-          series ? eq(seriesTable.slug, series) : undefined,
-          circuitId ? eq(racesTable.circuitId, circuitId) : undefined,
-          startDate ? gte(racesTable.date, new Date(startDate)) : undefined,
-          endDate ? lte(racesTable.date, new Date(endDate)) : undefined,
-          excludeCancelled ? ne(racesTable.status, "cancelled") : undefined
-        )
+    const one = () =>
+      queryRaces(
+        year,
+        startDate,
+        endDate,
+        series,
+        circuitId,
+        excludeCancelled
       )
-      .orderBy(racesTable.date)
+    // Only the whole calendar and a circuit's share of it come from the build
+    // snapshot. Other filters run in SQL.
+    if (year || startDate || endDate || series || excludeCancelled) return one()
 
-    const circuitIds = races.filter(r => r.circuit).map(r => r.circuit!.id)
-    const locations =
-      circuitIds.length === 0
-        ? []
-        : await db
-            .select()
-            .from(circuitLocationsTable)
-            .where(
-              sql`${circuitLocationsTable.circuitId} IN (${sql.join(circuitIds, sql`, `)})`
-            )
-
-    const locationsByCircuitId = locations.reduce((acc, location) => {
-      if (!acc[location.circuitId]) {
-        acc[location.circuitId] = []
-      }
-      acc[location.circuitId].push(location)
-      return acc
-    }, {} as Record<string, typeof locations>)
-
-    const raceIds = races.map(r => r.id)
-    const supportingSeries =
-      raceIds.length === 0
-        ? []
-        : await db
-            .select()
-            .from(supportingSeriesTable)
-            .where(
-              sql`${supportingSeriesTable.raceId} IN (${sql.join(raceIds, sql`, `)})`
-            )
-
-    const seriesByRaceId = supportingSeries.reduce((acc, item) => {
-      if (!acc[item.raceId]) {
-        acc[item.raceId] = []
-      }
-      acc[item.raceId].push({
-        ...item,
-        created_at: item.createdAt.toISOString(),
-        updated_at: item.updatedAt.toISOString(),
-        start_time: item.startTime?.toISOString() || null,
-        end_time: item.endTime?.toISOString() || null,
-        race_id: item.raceId,
-        openf1_session_key: item.openf1SessionKey
-      })
-      return acc
-    }, {} as Record<string, any[]>)
-
-    const now = new Date()
-    return races.map(race => applyIndycar2027Overlay({
-      ...race,
-      date: race.date.toISOString(),
-      created_at: race.created_at.toISOString(),
-      updated_at: race.updated_at.toISOString(),
-      weekend_start: race.weekend_start?.toISOString() || null,
-      weekend_end: race.weekend_end?.toISOString() || null,
-      status: projectRaceReadStatus(race, now),
-      series: presentSeries(race.series),
-      circuit: race.circuit ? {
-        ...race.circuit,
-        latitude: Number(race.circuit.latitude),
-        longitude: Number(race.circuit.longitude),
-        created_at: race.circuit.created_at.toISOString(),
-        updated_at: race.circuit.updated_at.toISOString(),
-        website_url: race.circuit.website_url,
-        track_map_url: race.circuit.track_map_url,
-        locations: sanitizeCircuitLocations(
-          locationsByCircuitId[race.circuit.id] || []
-        )
-      } : null,
-      supporting_series: seriesByRaceId[race.id] || []
-    }))
+    const all = () => queryRaces(null, null, null, null, null, false)
+    if (!circuitId) return buildOnce("races:all", all)
+    return rowsForParent<RaceWithCircuitAndSeries>({
+      key: "races:all",
+      parentId: circuitId,
+      parentIdOf: race => race.circuit_id,
+      loadAll: all,
+      loadOne: one
+    })
   },
   ["public", "races-list"],
   {

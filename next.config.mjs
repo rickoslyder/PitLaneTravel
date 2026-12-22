@@ -49,11 +49,14 @@ const nextConfig = {
   // a render-blocking <style> and again in the flight payload, which raises
   // mobile FCP and the /series/f1 main-thread time.
   // Guide markdown is read from disk at build and again when the sitemap
-  // regenerates. Keep the files in the server trace for those routes.
+  // regenerates. The photograph credits list reads it too, to name each
+  // guide that shows a photograph. Keep the files in the server trace for
+  // those routes.
   outputFileTracingIncludes: {
     "/guides": ["./content/guides/**/*"],
     "/guides/[slug]": ["./content/guides/**/*"],
     "/guides/[slug]/[subpage]": ["./content/guides/**/*"],
+    "/image-credits": ["./content/guides/**/*"],
     "/circuits": ["./content/circuit-hubs/**/*"],
     "/circuits/[slug]": ["./content/circuit-hubs/**/*"],
     "/races/[slug]": ["./content/circuit-hubs/**/*"],
@@ -98,6 +101,13 @@ const nextConfig = {
       {
         source: "/blog/:path*",
         destination: "/guides",
+        permanent: true
+      },
+      // The 2026 matrix used to be a query on the main page.
+      {
+        source: "/f1-support-races",
+        has: [{ type: "query", key: "season", value: "2026" }],
+        destination: "/f1-support-races/2026",
         permanent: true
       },
       // Old dashboard-sidebar links that never had pages.

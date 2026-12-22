@@ -1,0 +1,100 @@
+import { describe, expect, it } from "vitest"
+import nextConfig from "../next.config.mjs"
+import {
+  getGuidePresentation,
+  guidePhotoRefs,
+  guidePresentationSlugs
+} from "@/lib/guide-presentation"
+import { resolveGuidePhoto } from "@/lib/guide-photos"
+import { getGuide, listGuides } from "@/lib/guides"
+import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
+
+function rowsFor(sourcePageUrl: string) {
+  return IMAGE_CREDIT_PHOTOS.filter(row => row.commonsUrl === sourcePageUrl)
+}
+
+describe("the credits list names the guides that show a photograph", () => {
+  it("lists once every photograph a guide shows, with that guide as a use", () => {
+    expect(guidePresentationSlugs().length).toBeGreaterThan(0)
+    for (const slug of guidePresentationSlugs()) {
+      const presentation = getGuidePresentation(slug)
+      expect(presentation, slug).not.toBeNull()
+      const use = { href: `/guides/${slug}`, name: getGuide(slug)!.title }
+      const refs = guidePhotoRefs(presentation!)
+      expect(refs.length, slug).toBeGreaterThan(0)
+      for (const ref of refs) {
+        const photo = resolveGuidePhoto(ref)
+        expect(photo, `${slug}: ${ref.alt}`).not.toBeNull()
+        const rows = rowsFor(photo!.sourcePageUrl)
+        expect(rows, `${slug}: ${photo!.sourcePageUrl}`).toHaveLength(1)
+        expect(rows[0].usedOn).toContainEqual(use)
+      }
+    }
+  })
+
+  it("names a guide once on each photograph it shows", () => {
+    // The trip-cost guide opens with six venue cards and photographs every
+    // race card, so the same file appears on the page more than once.
+    const href = "/guides/indycar-race-trip-cost-2027"
+    const listed = IMAGE_CREDIT_PHOTOS.filter(row =>
+      row.usedOn.some(use => use.href === href)
+    )
+    expect(listed.length).toBeGreaterThan(10)
+    for (const row of listed) {
+      expect(row.usedOn.filter(use => use.href === href)).toHaveLength(1)
+    }
+  })
+
+  it("lists the two photographs filed for the where-to-stay guide", () => {
+    const href = "/guides/where-to-stay-f1-race-weekend"
+    const rows = IMAGE_CREDIT_PHOTOS.filter(row =>
+      row.usedOn.some(use => use.href === href)
+    )
+    const camping = rowsFor(
+      "https://commons.wikimedia.org/wiki/File:Litchlake_Farm_Camping_Grounds_at_Silverstone_-_geograph.org.uk_-_4611847.jpg"
+    )
+    const town = rowsFor(
+      "https://commons.wikimedia.org/wiki/File:Hohenstein-Ernstthal,_der_Neumarkt.jpg"
+    )
+    expect(camping).toHaveLength(1)
+    expect(town).toHaveLength(1)
+    expect(camping[0].usedOn).toEqual([{ href, name: expect.any(String) }])
+    expect(town[0].usedOn).toEqual([{ href, name: expect.any(String) }])
+    for (const row of [camping[0], town[0]]) {
+      expect(row.author.length).toBeGreaterThan(1)
+      expect(row.licence).toMatch(/^CC BY/)
+      expect(row.licenceUrl).toMatch(/^https:\/\/creativecommons\.org\//)
+      expect(row.alt.length).toBeGreaterThan(20)
+    }
+    expect(rows.length).toBeGreaterThan(2)
+  })
+
+  it("has no file listed twice", () => {
+    const files = IMAGE_CREDIT_PHOTOS.map(row => row.commonsUrl)
+    expect(new Set(files).size).toBe(files.length)
+  })
+})
+
+describe("the credits list can be built where the credits page runs", () => {
+  it("reads the guide files, so the credits page keeps them in its server trace", () => {
+    // Every guide file is read to name the guides on the credits page. A
+    // serverless function only receives the files traced for its route, so
+    // without this entry the credits page would fail when it next renders.
+    const includes = nextConfig.outputFileTracingIncludes as Record<
+      string,
+      readonly string[]
+    >
+    expect(includes["/image-credits"]).toContain("./content/guides/**/*")
+  })
+
+  it("names each guide by its published title", () => {
+    const titles = new Set(listGuides().map(guide => guide.title))
+    const guideUses = IMAGE_CREDIT_PHOTOS.flatMap(row => row.usedOn).filter(
+      use => use.href.startsWith("/guides/")
+    )
+    expect(guideUses.length).toBeGreaterThan(10)
+    for (const use of guideUses) {
+      expect(titles.has(use.name), `${use.href}: ${use.name}`).toBe(true)
+    }
+  })
+})
