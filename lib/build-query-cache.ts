@@ -185,7 +185,10 @@ const TIMED_OUT = Symbol("timed out")
  */
 async function readWithinLimit<T>(load: () => Promise<T>): Promise<T> {
   for (let attempt = 1; ; attempt++) {
-    const pending = load()
+    // `load` may return a lazy query builder whose every `.then()` or
+    // `.catch()` runs the query. Turn it into one native promise first, so the
+    // guard below and the race attach to that promise and the query runs once.
+    const pending = Promise.resolve().then(load)
     // An abandoned read can still fail later; that must not crash the build.
     pending.catch(() => {})
     let timer: ReturnType<typeof setTimeout> | undefined
