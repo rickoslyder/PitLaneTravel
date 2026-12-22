@@ -22,7 +22,7 @@ export function changGrandstandAccessNote(): string {
   })
   return [
     "The Grand Prix of Thailand is at Chang International Circuit in Buriram on March 5–7, 2027.",
-    `Official MotoGP circuit notes describe a ${length}, 12-turn layout with room for 100,000 people and grandstands around the circuit.`,
+    `Official MotoGP circuit notes describe a layout of ${length} with 12 turns and room for 100,000 people and grandstands around the circuit.`,
     "Official Thai GP and official MotoGP ticket pages treat these as three-day grandstand tickets.",
     "Open seating applies: choose any available seat when you arrive.",
     "Official ticket terms admit children under 110 cm free with a paying adult, but they may not occupy a grandstand seat.",

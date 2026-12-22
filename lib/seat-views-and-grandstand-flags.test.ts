@@ -147,8 +147,17 @@ describe("grandstand card corrections", () => {
           stand => (stand.slug ?? slugify(stand.name)) === slug
         )!
         expect(seed, slug).toBeDefined()
-        expect(seed.covered, slug).toBe(override.roof === "yes")
-        expect(seed.hasBigScreen, slug).toBe(override.screen === "yes")
+        if (override.roof !== undefined) {
+          expect(seed.covered, slug).toBe(override.roof === "yes")
+        }
+        if (override.screen !== undefined) {
+          expect(seed.hasBigScreen, slug).toBe(override.screen === "yes")
+        }
+        if (override.description) {
+          expect(seed.description, slug).toBe(override.description)
+        }
+        if (override.viewsOf)
+          expect(seed.viewsOf, slug).toEqual(override.viewsOf)
         if (override.pros) expect(seed.pros).toEqual(override.pros)
         if (override.cons) expect(seed.cons).toEqual(override.cons)
         if (override.sunExposure === null) {
@@ -298,30 +307,33 @@ describe("image credits", () => {
       "MarcelX42",
       "CC BY-SA 4.0",
       "https://commons.wikimedia.org/wiki/File:2024_6_Hours_of_Spa-Francorchamps_(DSC08756).jpg",
-      "/races/totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027"
+      ["/races/totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027"]
     ],
     [
       "TeamEG00",
       "Public domain",
       "https://commons.wikimedia.org/wiki/File:Spectators_at_the_Geert_Timmer_Tribune_during_the_2025_Dutch_TT.jpg",
-      "/circuits/tt-circuit-assen"
+      [
+        "/circuits/tt-circuit-assen",
+        "/guides/2027-ticket-on-sale-dates-motogp-wec-formula-e"
+      ]
     ],
     [
       "Algont",
       "CC BY-SA 3.0",
       "https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg",
-      "/circuits/tt-circuit-assen"
+      ["/circuits/tt-circuit-assen"]
     ]
   ] as const
 
   it("lists the three photographs once each", () => {
-    for (const [author, licence, commonsUrl, href] of photographs) {
+    for (const [author, licence, commonsUrl, hrefs] of photographs) {
       const entries = IMAGE_CREDIT_PHOTOS.filter(
         entry => entry.commonsUrl === commonsUrl
       )
       expect(entries).toHaveLength(1)
       expect(entries[0]).toMatchObject({ author, licence })
-      expect(entries[0]!.usedOn.map(use => use.href)).toEqual([href])
+      expect(entries[0]!.usedOn.map(use => use.href)).toEqual(hrefs)
       expect(
         existsSync(path.join(process.cwd(), "public", entries[0]!.src))
       ).toBe(true)

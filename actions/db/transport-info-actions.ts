@@ -6,6 +6,7 @@ import { ActionState } from "@/types"
 import { InsertTransportInfo, SelectTransportInfo } from "@/db/schema"
 import { asc, desc, eq } from "drizzle-orm"
 import { requireAdmin, AuthError } from "@/lib/auth"
+import { rowsForParent } from "@/lib/build-query-cache"
 import {
   cachedPublicRead,
   PUBLIC_CACHE_TAGS,
@@ -64,10 +65,15 @@ const loadCachedTransportInfo = cachedPublicRead(
 
 const loadCachedTransportInfoByCircuit = cachedPublicRead(
   async (circuitId: string) => {
-    return db
-      .select()
-      .from(transportInfoTable)
-      .where(eq(transportInfoTable.circuitId, circuitId))
+    const select = () => db.select().from(transportInfoTable)
+    return rowsForParent<SelectTransportInfo>({
+      key: "transport-info:all",
+      parentId: circuitId,
+      parentIdOf: row => row.circuitId,
+      loadAll: () => select(),
+      loadOne: () =>
+        select().where(eq(transportInfoTable.circuitId, circuitId))
+    })
   },
   ["public", "transport-info-by-circuit"],
   { tags: [PUBLIC_CACHE_TAGS.transport] }

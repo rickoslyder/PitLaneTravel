@@ -26,6 +26,8 @@ export interface RaceKeyFactsTicket {
   replacesStoredListing?: boolean
   /** The entry's short chip wording, where the catalogue sets one. */
   chipLabel?: string
+  singleDayOnSaleDate?: string
+  singleDayOnSaleSourceUrl?: string
 }
 
 export interface RaceKeyFacts {
@@ -117,7 +119,13 @@ export function ticketKeyFact(
     ...(entry.onSaleSourceUrl
       ? { onSaleSourceUrl: entry.onSaleSourceUrl }
       : {}),
-    ...(entry.chipLabel ? { chipLabel: entry.chipLabel } : {})
+    ...(entry.chipLabel ? { chipLabel: entry.chipLabel } : {}),
+    ...(entry.singleDayOnSaleDate
+      ? { singleDayOnSaleDate: entry.singleDayOnSaleDate }
+      : {}),
+    ...(entry.singleDayOnSaleSourceUrl
+      ? { singleDayOnSaleSourceUrl: entry.singleDayOnSaleSourceUrl }
+      : {})
   }
 }
 

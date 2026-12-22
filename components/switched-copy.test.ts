@@ -10,36 +10,6 @@ vi.mock("next/image", () => ({
   default: (props: { alt?: string }) =>
     createElement("img", { alt: props.alt ?? "" })
 }))
-vi.mock("framer-motion", () => {
-  const passthrough = (props: { children?: unknown }) =>
-    createElement("div", props, props.children as never)
-  return {
-    motion: new Proxy(
-      {},
-      {
-        get: () => passthrough
-      }
-    ),
-    AnimatePresence: (props: { children?: unknown }) =>
-      createElement("div", {}, props.children as never),
-    MotionConfig: (props: { children?: unknown }) =>
-      createElement("div", {}, props.children as never),
-    useScroll: () => ({ scrollY: 0 }),
-    useTransform: () => 1
-  }
-})
-vi.mock("@/hooks/useNextRace", () => ({
-  useNextRace: () => ({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0,
-    raceName: "",
-    isLoading: true,
-    error: null,
-    nextRace: null
-  })
-}))
 vi.mock("@/lib/analytics/capture", () => ({
   captureAnalyticsEvent: () => ({ status: "ok" })
 }))
@@ -65,10 +35,9 @@ vi.mock("@/lib/packages-availability", () => ({
   getPackagesAvailability: (...args: unknown[]) => availability(...args)
 }))
 
-import { FeaturesSection } from "@/components/landing/features"
-import { HeroSection, HeroStats } from "@/components/landing/hero"
-import FaqSection from "@/components/FaqSection"
-import WhyChooseFeaturesSection from "@/components/WhyChooseFeaturesSection"
+import { HeroContent } from "@/components/home/hero"
+import { HomeFaq } from "@/components/home/home-faq"
+import { TrustPanel } from "@/components/home/trust-panel"
 import Header from "@/components/header"
 import { SiteFooter } from "@/components/site-footer"
 import HelpPage from "@/app/(marketing)/help/page"
@@ -78,41 +47,30 @@ function html(element: ReturnType<typeof createElement>): string {
 }
 
 describe("switched copy rendering", () => {
-  it("renders None copy without the live package phrases", () => {
-    const markup = [
-      html(createElement(FeaturesSection, { packagesLive: false })),
-      html(createElement(HeroSection, { packagesLive: false })),
-      html(createElement(HeroStats)),
-      html(createElement(FaqSection, { packagesLive: false })),
-      html(createElement(WhyChooseFeaturesSection, { packagesLive: false }))
+  const home = (packagesLive: boolean) =>
+    [
+      html(createElement(HeroContent, { headline: "Monaco.", nextRace: null })),
+      html(createElement(TrustPanel, { packagesLive })),
+      html(createElement(HomeFaq, { packagesLive }))
     ].join("\n")
 
-    expect(markup).toContain("Find tickets")
-    expect(markup).toContain("What you can bring")
+  it("renders None copy without the live package phrases", () => {
+    const markup = home(false)
+
     expect(markup).toContain("Compare races")
-    expect(markup).toContain("Get out on time")
+    expect(markup).toContain("Find your race")
+    expect(markup).toContain("PitLane Travel doesn&#x27;t sell tickets")
+    expect(markup).toContain("How do I sort flights and a hotel?")
     expect(markup).not.toContain("VIP hospitality")
     expect(markup).not.toContain("Race packages")
-    expect(markup).not.toContain("See F1 &amp; MotoGP packages")
-    expect(markup).not.toContain("See F1 & MotoGP packages")
+    expect(markup).not.toContain('href="/packages"')
   })
 
-  it("renders Live copy", () => {
-    const markup = [
-      html(createElement(FeaturesSection, { packagesLive: true })),
-      html(createElement(HeroSection, { packagesLive: true })),
-      html(createElement(HeroStats)),
-      html(createElement(FaqSection, { packagesLive: true })),
-      html(createElement(WhyChooseFeaturesSection, { packagesLive: true }))
-    ].join("\n")
+  it("does not claim tickets are only sold elsewhere once packages are live", () => {
+    const markup = home(true)
 
-    expect(markup).toContain("Race packages")
-    expect(markup).toContain("VIP hospitality")
-    expect(markup).toContain("See F1 &amp; MotoGP packages")
-    expect(markup).toContain("Can I book a race package or VIP hospitality?")
-    expect(markup).toContain(
-      "Each package names the travel company that provides it before you book."
-    )
+    expect(markup).not.toContain("doesn&#x27;t sell tickets")
+    expect(markup).toContain("Who you pay for tickets")
   })
 
   it("keeps Packages out of the top nav and lists it in the footer only when live", () => {

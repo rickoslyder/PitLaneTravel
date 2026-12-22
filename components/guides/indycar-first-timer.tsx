@@ -7,6 +7,7 @@
 import { GuideFanReports } from "@/components/guides/guide-fan-reports"
 import { GuideMarkdown } from "@/components/guides/guide-markdown"
 import { GuideTableScroll } from "@/components/guides/guide-table-scroll"
+import type { GuideHeroModel } from "@/components/guides/guide-hero"
 import { IndycarGuideHero } from "@/components/guides/indycar-guide-hero"
 import {
   IndycarPrintButton,
@@ -567,7 +568,13 @@ const WAY_ICONS: Record<string, LucideIcon> = {
 
 const TRADITION_ICONS: LucideIcon[] = [Droplet, Music, Trophy, Flag, Flag]
 
-export function IndycarFirstTimerGuide({ guide }: { guide: Guide }) {
+export function IndycarFirstTimerGuide({
+  guide
+}: {
+  guide: Guide
+  /** This template draws its own credited hero photograph. */
+  hero: GuideHeroModel
+}) {
   const body = resolveGuideFacts(guide.body)
     .replace(/^# .+\n+/, "")
     .replace(FAN_REPORTS_SLOT, "")

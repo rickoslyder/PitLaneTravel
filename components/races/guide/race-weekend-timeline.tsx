@@ -1,5 +1,8 @@
 import Link from "next/link"
-import { formatRaceCalendarDate } from "@/lib/race-datetime"
+import {
+  formatIsoCalendarDay,
+  formatRaceCalendarDate
+} from "@/lib/race-datetime"
 import { httpsSourceUrl, type RaceFactsSession } from "@/lib/race-facts"
 import { groupSessionsByDay } from "@/lib/race-weekend-days"
 
@@ -11,26 +14,57 @@ export interface OtherRaceOfWeekend {
 const RACE_NAME = /^(race|main race|grand prix|feature race|sprint race \d?)$/i
 
 /**
+ * A session note that says another day's times are still to come, such as
+ * "Thursday and Friday session times have not been published yet."
+ */
+export function noteSaysOtherDaysPending(
+  note: string | null | undefined
+): boolean {
+  if (!note) return false
+  return /\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|other days|earlier days|remaining days|rest of the weekend)\b[^.]*\b(not (yet )?been published|not (yet )?published|unpublished|to be confirmed|to be announced|still to come|not announced|tbc|tba)\b/i.test(
+    note
+  )
+}
+
+function checkedLabel(checkedOn: string | null | undefined): string {
+  const value = checkedOn?.trim()
+  if (!value) return ""
+  const date = formatIsoCalendarDay(value)
+  return date ? ` · checked ${date}` : ""
+}
+
+/**
  * The weekend as a timeline of days, from the sessions the site holds. Each
  * session keeps its local time, its official source and a cancelled mark.
  * It says nothing about a day without sessions.
  */
 export function RaceWeekendTimeline({
   sessions,
+  note = null,
   otherRace = null,
   singleDay = false,
   doubleHeader = null,
   circuitName = null
 }: {
   sessions: readonly RaceFactsSession[]
+  /** Wording for a race whose official source has not published session times. */
+  note?: string | null
   otherRace?: OtherRaceOfWeekend | null
   singleDay?: boolean
   doubleHeader?: { part: number; of: number } | null
   circuitName?: string | null
 }) {
   const days = groupSessionsByDay(sessions)
-  if (days.length === 0 && !otherRace) return null
-  const oneDay = singleDay || days.length === 1
+  const noteText = note?.trim()
+  if (days.length === 0 && !otherRace && !noteText) return null
+  // Only call it a one-day event when one day is listed and nothing says
+  // other days are still to come: a ticket record can mark a race single-day
+  // while the timeline lists several days, and a note can say the other
+  // days' session times have not been published yet.
+  const oneDay =
+    days.length === 1 &&
+    (singleDay || days.length === 1) &&
+    !noteSaysOtherDaysPending(noteText)
   return (
     <div className="space-y-4" data-race-weekend-timeline="">
       {doubleHeader ? (
@@ -94,6 +128,9 @@ export function RaceWeekendTimeline({
                           >
                             Official source
                           </a>
+                          <span className="text-muted-foreground">
+                            {checkedLabel(session.checked_on)}
+                          </span>
                         </>
                       ) : null}
                     </p>
@@ -110,6 +147,7 @@ export function RaceWeekendTimeline({
           day after.
         </p>
       ) : null}
+      {noteText ? <p className="rg-small">{noteText}</p> : null}
       {otherRace ? (
         <p className="rg-small" data-other-race="">
           Also this weekend:{" "}

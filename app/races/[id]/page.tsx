@@ -14,6 +14,7 @@ import { notFound } from "next/navigation"
 import { RaceDetailsPage } from "@/components/races/RaceDetailsPage"
 import { loadRacePageContent } from "@/lib/load-race-page-content"
 import { RaceHeroIsland } from "@/components/races/race-hero-island"
+import { F1SupportWeekendCard } from "@/components/races/f1-support-weekend-card"
 import { raceNightHero } from "@/data/circuit-photos"
 import { raceHeroMap } from "@/data/race-hero-maps"
 import {
@@ -341,6 +342,7 @@ export default async function RacePage({ params }: RacePageProps) {
           nightPhoto={raceNightHero(raceRow.slug)}
         />
       </div>
+      <F1SupportWeekendCard race={raceRow} />
       <Suspense
         fallback={<div aria-hidden="true" style={{ minHeight: "50vh" }} />}
       >
