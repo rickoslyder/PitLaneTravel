@@ -707,7 +707,14 @@ test.describe("scroll handlers", () => {
 
     const header = page.locator("header.sticky.top-0")
     await expect(header).toHaveCount(1)
-    await expect(header).not.toHaveClass(/backdrop-blur-sm/)
+    // The blur lives on .site-header[data-scrolled]::before, so the header
+    // itself never gets backdrop-filter (which would collapse the fixed
+    // mobile menu panel). Scrolled state is tracked by data-scrolled.
+    const beforeBlur = () =>
+      header.evaluate(
+        element => getComputedStyle(element, "::before").backdropFilter
+      )
+    await expect(header).not.toHaveAttribute("data-scrolled")
 
     const max = await page.evaluate(
       () => document.documentElement.scrollHeight - window.innerHeight
@@ -718,19 +725,67 @@ test.describe("scroll handlers", () => {
       .poll(async () => {
         await scrollToAndRest(page, 0)
         await scrollToAndRest(page, 40)
-        return header.evaluate(element =>
-          element.className.includes("backdrop-blur-sm")
-        )
+        return header.evaluate(element => element.hasAttribute("data-scrolled"))
       })
       .toBe(true)
     await expect(header).toHaveClass(/shadow-sm/)
+    expect(await beforeBlur()).toContain("blur(")
 
     await scrollToAndRest(page, 400)
-    await expect(header).toHaveClass(/backdrop-blur-sm/)
+    await expect(header).toHaveAttribute("data-scrolled")
+    expect(await beforeBlur()).toContain("blur(")
 
     await scrollToAndRest(page, 0)
-    await expect(header).not.toHaveClass(/backdrop-blur-sm/)
+    await expect(header).not.toHaveAttribute("data-scrolled")
     await expect(header).not.toHaveClass(/shadow-sm/)
+  })
+
+  test("mobile menu panel keeps its height on a scrolled page", async ({
+    page
+  }) => {
+    // A backdrop-filter on <header> makes it the containing block for the
+    // fixed menu panel, which collapses the panel to height 0 once the page
+    // has been scrolled: the links then print over the page.
+    for (const viewport of [
+      { width: 390, height: 844 },
+      { width: 768, height: 1024 }
+    ]) {
+      await page.setViewportSize(viewport)
+      const response = await page.goto("/")
+      expect(response?.ok()).toBeTruthy()
+
+      const header = page.locator("header.sticky.top-0")
+      const menu = page.locator("header button[aria-controls='mobile-nav']")
+      const openPanel = async () => {
+        await expect(menu).toBeVisible()
+        await menu.click()
+        await expect(menu).toHaveAttribute("aria-expanded", "true")
+        const box = await page.locator("#mobile-nav").boundingBox()
+        expect(box).not.toBeNull()
+        await menu.click()
+        await expect(menu).toHaveAttribute("aria-expanded", "false")
+        return box!
+      }
+
+      const atTop = await openPanel()
+      expect(atTop.height).toBeGreaterThan(viewport.height / 2)
+
+      const max = await page.evaluate(
+        () => document.documentElement.scrollHeight - window.innerHeight
+      )
+      expect(max).toBeGreaterThan(200)
+      await scrollToAndRest(page, Math.min(900, max))
+      await expect(header).toHaveAttribute("data-scrolled")
+      expect(
+        await header.evaluate(
+          element => getComputedStyle(element).backdropFilter
+        )
+      ).toBe("none")
+
+      const scrolled = await openPanel()
+      expect(scrolled.y).toBe(atTop.y)
+      expect(Math.abs(scrolled.height - atTop.height)).toBeLessThan(2)
+    }
   })
 
   test("race progress, sticky shadow, and scroll announcements track the document", async ({

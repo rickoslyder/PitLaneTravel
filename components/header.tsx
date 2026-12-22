@@ -109,10 +109,9 @@ export default function Header() {
   return (
     <header
       data-site-header=""
-      className={`sticky top-0 z-50 transition-colors ${
-        isScrolled
-          ? "bg-background/80 shadow-sm backdrop-blur-sm"
-          : "bg-background"
+      data-scrolled={isScrolled ? "" : undefined}
+      className={`site-header sticky top-0 z-50 transition-colors ${
+        isScrolled ? "shadow-sm" : "bg-background"
       }`}
     >
       <div className="max-w-page px-gutter mx-auto flex h-[var(--site-header-height)] items-center justify-between">
