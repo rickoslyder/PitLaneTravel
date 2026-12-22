@@ -375,6 +375,29 @@ describe("lists that are never empty in production", () => {
   })
 })
 
+describe("race packages on the disposable CI database", () => {
+  it("lists no packages there, because its migrations never create ticket_packages.valid_from", async () => {
+    vi.stubEnv("CI", "true")
+    vi.stubEnv("DATABASE_URL", CI_DATABASE_URL)
+    const mod = await load("./ticket-packages-actions", failingDb())
+
+    await expect(
+      (mod.getRacePackagesAction as Call)("r1")
+    ).resolves.toMatchObject({ isSuccess: true, data: [] })
+  })
+
+  it("still throws on Vercel, where CI is also set", async () => {
+    vi.stubEnv("CI", "true")
+    vi.stubEnv("VERCEL", "1")
+    vi.stubEnv("DATABASE_URL", CI_DATABASE_URL)
+    const mod = await load("./ticket-packages-actions", failingDb())
+
+    await expect(
+      (mod.getRacePackagesAction as Call)("r1")
+    ).rejects.toMatchObject({ name: "DataLoaderError" })
+  })
+})
+
 describe("deliberate request-time degradations", () => {
   const degraded: Array<[string, string, unknown[], unknown]> = [
     ["./ticket-listing-actions", "raceHasTicketListingsAction", ["r1"], true],
