@@ -40,19 +40,54 @@ const spaRace2027 = [
   session("Race", "2027-05-15T14:00:00+02:00", "Europe/Brussels")
 ]
 
+const berlinRace2 = [
+  session("Race", "2026-05-03T16:05:00+02:00", "Europe/Berlin")
+]
+
+const SPA_DAY = "2027-05-15T00:00:00.000Z"
+
 describe("RaceWeekendTimeline one-day note", () => {
-  it("keeps the one-day note for a race with a single listed day", () => {
-    const html = render({ sessions: spaRace2027, singleDay: true })
+  it("shows the one-day note for an event on a single day with one day of sessions", () => {
+    const html = render({
+      sessions: spaRace2027,
+      weekendStart: SPA_DAY,
+      weekendEnd: SPA_DAY,
+      timeZoneId: "Europe/Brussels"
+    })
     expect(html).toContain(ONE_DAY)
   })
 
-  it("keeps the one-day note for one listed day even without the flag", () => {
-    const html = render({ sessions: spaRace2027 })
-    expect(html).toContain(ONE_DAY)
+  it("hides the one-day note for a three-day event that lists only one day of sessions", () => {
+    // Berlin E-Prix 2026, Race 2: the weekend runs May 1-3 and only the race
+    // day has session times listed.
+    const html = render({
+      sessions: berlinRace2,
+      weekendStart: "2026-05-01T00:00:00.000Z",
+      weekendEnd: "2026-05-03T00:00:00.000Z",
+      timeZoneId: "Europe/Berlin",
+      doubleHeader: { part: 2, of: 2 }
+    })
+    expect(html.match(/<li/g)).toHaveLength(1)
+    expect(html).not.toContain(ONE_DAY)
+  })
+
+  it("hides the one-day note when the event has no known start and end", () => {
+    expect(render({ sessions: spaRace2027 })).not.toContain(ONE_DAY)
+    expect(
+      render({
+        sessions: spaRace2027,
+        weekendStart: SPA_DAY,
+        weekendEnd: null
+      })
+    ).not.toContain(ONE_DAY)
   })
 
   it("drops the one-day note when the timeline lists more than one day", () => {
-    const html = render({ sessions: lasVegas2026, singleDay: true })
+    const html = render({
+      sessions: lasVegas2026,
+      weekendStart: "2026-11-19T00:00:00.000Z",
+      weekendEnd: "2026-11-19T00:00:00.000Z"
+    })
     expect(html.match(/<li/g)).toHaveLength(3)
     expect(html).not.toContain(ONE_DAY)
   })
@@ -60,7 +95,8 @@ describe("RaceWeekendTimeline one-day note", () => {
   it("drops the one-day note when the note says other days are still to come", () => {
     const html = render({
       sessions: spaRace2027,
-      singleDay: true,
+      weekendStart: SPA_DAY,
+      weekendEnd: SPA_DAY,
       note: "The race starts at 2:00 PM local time on Saturday, May 15, 2027. Thursday and Friday session times have not been published yet."
     })
     expect(html).not.toContain(ONE_DAY)
