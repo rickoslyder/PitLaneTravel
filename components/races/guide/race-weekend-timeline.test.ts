@@ -57,6 +57,22 @@ describe("RaceWeekendTimeline one-day note", () => {
     expect(html).not.toContain(ONE_DAY)
   })
 
+  it("drops the one-day note on a double-header page, whose other day has its own page", () => {
+    const berlinRace2 = [
+      session("Free Practice 3", "2026-05-03T09:30:00+02:00", "Europe/Berlin"),
+      session("Qualifying", "2026-05-03T11:40:00+02:00", "Europe/Berlin"),
+      session("Race", "2026-05-03T16:05:00+02:00", "Europe/Berlin")
+    ]
+    const html = render({
+      sessions: berlinRace2,
+      doubleHeader: { part: 2, of: 2 },
+      circuitName: "Tempelhof Airport Street Circuit"
+    })
+    expect(html).toContain("Race 2 of 2")
+    expect(html.match(/<li/g)).toHaveLength(1)
+    expect(html).not.toContain(ONE_DAY)
+  })
+
   it("drops the one-day note when the note says other days are still to come", () => {
     const html = render({
       sessions: spaRace2027,

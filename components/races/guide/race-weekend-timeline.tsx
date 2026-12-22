@@ -58,12 +58,14 @@ export function RaceWeekendTimeline({
   const noteText = note?.trim()
   if (days.length === 0 && !otherRace && !noteText) return null
   // Only call it a one-day event when one day is listed and nothing says
-  // other days are still to come: a ticket record can mark a race single-day
-  // while the timeline lists several days, and a note can say the other
-  // days' session times have not been published yet.
+  // other days are still to come or sit on another page: a ticket record can
+  // mark a race single-day while the timeline lists several days, a note can
+  // say the other days' session times have not been published yet, and a
+  // double-header's race page lists its own race day alone.
   const oneDay =
     days.length === 1 &&
     (singleDay || days.length === 1) &&
+    !doubleHeader &&
     !noteSaysOtherDaysPending(noteText)
   return (
     <div className="space-y-4" data-race-weekend-timeline="">
