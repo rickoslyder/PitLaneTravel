@@ -1712,7 +1712,7 @@
         "viewsOf": [
           "Turn 16 (the final corner)",
           "The final heavy braking zone",
-          "Exit onto the 1km main straight"
+          "Exit onto the 0.6-mile (1 km) main straight"
         ],
         "pros": [
           "Genuine overtaking/braking corner for far less than Main",
@@ -1723,7 +1723,7 @@
           "Uncovered and unreserved",
           "You miss the start, grid and podium"
         ],
-        "description": "At the final corner before the main straight, it shows the heavy braking as cars decelerate from high speed into Turn 16 and then fire onto the 1km straight — the second-best action corner after Turn 1."
+        "description": "At the final corner before the main straight, it shows the heavy braking as cars decelerate from high speed into Turn 16 and then fire onto the 0.6-mile (1 km) straight — the second-best action corner after Turn 1."
       },
       {
         "name": "T2 Grandstand (Turn 2)",
@@ -2856,7 +2856,7 @@
         "priceTier": "mid",
         "bestFor": "Best value & best action — the overtaking corner, covered and cheaper than Grandstand A",
         "viewsOf": [
-          "The 1.1km back straight and slipstreaming approach",
+          "The 0.7-mile (1.1 km) back straight and slipstreaming approach",
           "Turn 14 hairpin braking zone and apex",
           "DRS-2 zone",
           "Final corners from the upper rows"
@@ -2870,7 +2870,7 @@
           "About a 10 minute walk to the main amenities and fan zone",
           "Irregular roof means cover and sightline vary seat to seat"
         ],
-        "description": "Positioned at the business end of the 1.1km back straight where cars brake hard for the Turn 14 hairpin, this is the prime overtaking theatre and the page's smartest spend for a racing fan."
+        "description": "Positioned at the business end of the 0.7-mile (1.1 km) back straight where cars brake hard for the Turn 14 hairpin, this is the prime overtaking theatre and the page's smartest spend for a racing fan."
       },
       {
         "name": "Grandstand K — Turn 14 hairpin exit (opposite H)",
@@ -3099,7 +3099,7 @@
         "bestFor": "Best overall & best for action — anyone who came to watch racing",
         "viewsOf": [
           "Turn 6 braking zone",
-          "The 1.15 km back straight (DRS zone 1)",
+          "The 0.7-mile (1.15 km) back straight (DRS zone 1)",
           "Turns 15-16 across the infield",
           "Start/finish straight action from Sections 6-8"
         ],

@@ -1,0 +1,35 @@
+/* Race history tables: scroll sideways inside the column instead of being
+   clipped on narrow screens. The page itself never scrolls sideways. */
+.prose .history-table-scroll {
+  max-width: 100%;
+  /* overflow-x: auto makes overflow-y compute to auto, which would turn the
+     box into a nested vertical scroller; clip keeps vertical flow normal. */
+  overflow-x: auto;
+  overflow-y: clip;
+  -webkit-overflow-scrolling: touch;
+  /* Margins inside a scroll box cannot collapse with its siblings, so the
+     prose table margins move to the box, which collapses normally. The
+     values mirror @tailwindcss/typography (em relative to 16px prose). */
+  margin-top: 1.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.prose .history-table-scroll > table {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Mirror the typography rules that drop a table's top or bottom margin. */
+.prose :is(h2, h3, h4, hr) + .history-table-scroll,
+.prose > .history-table-scroll:first-child {
+  margin-top: 0;
+}
+
+.prose > .history-table-scroll:last-child {
+  margin-bottom: 0;
+}
+
+.history-table-scroll:focus-visible {
+  outline: 2px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
