@@ -92,13 +92,13 @@ describe("guide content loader", () => {
       const guide = getGuide(slug)
       expect(guide?.publishedAt).toBe("2026-10-31")
       expect(guide?.updatedAt).toBe(
-        slug === "which-race-first-2027" ? "2026-12-15" : "2026-10-31"
+        slug === "which-race-first-2027" ? "2026-12-21" : "2026-10-31"
       )
       expect(guide?.relatedRaces.length).toBeGreaterThan(0)
     }
     expect(getGuide("which-race-first-2027")?.publishedAt).toBe("2026-10-31")
     expect(getGuide("f1-2027-ticket-on-sale-dates")?.updatedAt).toBe(
-      "2026-12-17"
+      "2026-12-21"
     )
   })
 

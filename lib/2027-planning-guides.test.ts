@@ -58,14 +58,14 @@ const GUIDES = [
     slug: "motogp-2027-first-timer-guide",
     faq: motogp2027FirstTimerFaq,
     faqCount: 6,
-    updatedAt: "2026-11-28",
+    updatedAt: "2026-12-21",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
   {
     slug: "24-hours-of-le-mans-2027-first-timer-guide",
     faq: leMans2027FirstTimerFaq,
     faqCount: 6,
-    updatedAt: "2026-12-07",
+    updatedAt: "2026-12-15",
     affiliates: ["https://airalo.pxf.io/PzEM6e", "https://omio.sjv.io/jR09OP"]
   },
   {
@@ -344,7 +344,7 @@ describe("IndyCar 2027 guides", () => {
       expect(guide!.updatedAt).toBe(
         slug === "indianapolis-500-2027-first-timer-guide"
           ? "2026-12-07"
-          : "2026-12-16"
+          : "2026-12-21"
       )
       expect(guide!.author).toBe("PitLane Travel")
       expect(guide!.readingMinutes).toBeGreaterThan(5)
@@ -373,7 +373,7 @@ describe("IndyCar 2027 guides", () => {
       expect(article.dateModified).toBe(
         slug === "indianapolis-500-2027-first-timer-guide"
           ? "2026-12-07"
-          : "2026-12-16"
+          : "2026-12-21"
       )
       expect(article.mainEntityOfPage["@id"]).toBe(canonical)
       expect(

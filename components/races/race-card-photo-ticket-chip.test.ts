@@ -276,7 +276,7 @@ describe("photo card ticket chip", () => {
     )
     expect(html).toContain("data-race-card-media-top")
     const upcoming = readFileSync(
-      path.join(process.cwd(), "components/landing/upcoming-races.tsx"),
+      path.join(process.cwd(), "components/home/race-shelf.tsx"),
       "utf8"
     )
     expect(upcoming).not.toContain("data-race-card-ticket-overlay")

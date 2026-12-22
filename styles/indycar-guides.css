@@ -1123,3 +1123,34 @@
     transition: none !important;
   }
 }
+
+/* The hero image slot: a grid of venue cards, and each race card's venue
+   photograph. Both come from the shared guide hero styles; the frame here
+   matches the template's cards. */
+.icg-hero-venues {
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--icg-border);
+  border-radius: 0.5rem;
+  background: var(--icg-card);
+}
+.icg-hero-venues .guide-venue-strip {
+  margin-right: 0;
+  padding-right: 0;
+}
+.icg-racephoto {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+}
+.icg-racephoto-frame {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.25rem;
+  background: var(--icg-tint);
+}
+.icg-racephoto a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

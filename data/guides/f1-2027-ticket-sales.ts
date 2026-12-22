@@ -31,10 +31,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Japan (Apr 9–11, sprint)",
-    "onSaleDate": "**General sale opened Sun, Nov 15, 2026, 11:00 JST / 02:00 UK** (checked Dec 13, 2026). On the F1 store (checked December 17, 2026) 40 of 42 four-day passes are sold out; only general admission (US$180.00) and the lower rows of Grandstand O-1/2 (US$237.00) are left. The circuit's own page lists tickets on sale in yen",
+    "onSaleDate": "**General sale opened Sun, Nov 15, 2026, 11:00 JST / 02:00 UK** (checked Dec 13, 2026). On the F1 store (checked December 21, 2026) 41 of 42 four-day passes are sold out; only general admission (US$180.00) is left. The circuit's own page lists tickets on sale in yen",
     "seller": "Suzuka Circuit (MobilityStation)",
     "status": "**Confirmed**",
-    "source": "[suzukacircuit.jp](https://www.suzukacircuit.jp/eng/f1/ticket/) · Dec 17; [F1 store Japan listing](https://ticketing.formula1.com/tickets/en/japan/general-admission-f1-suzuka) · Dec 17"
+    "source": "[suzukacircuit.jp](https://www.suzukacircuit.jp/eng/f1/ticket/) · Dec 17; [F1 store Japan listing](https://ticketing.formula1.com/tickets/en/japan/general-admission-f1-suzuka) · Dec 21"
   },
   {
     "race": "China (Apr 16–18)",
@@ -101,10 +101,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Italy (Sep 3–5, sprint)",
-    "onSaleDate": "Amex presale Sep 17, 2026, 11:00 CEST / 10:00 UK, until Sep 24. General sale Thu, Sep 24, 2026, 12:00 CEST / 11:00 UK. On the F1 store (checked December 17, 2026) 8 of 18 3-day grandstands are sold out, including the Centrale (1) and the covered Parabolica (22); the other 10 are on sale, from US$959.41",
+    "onSaleDate": "Amex presale Sep 17, 2026, 11:00 CEST / 10:00 UK, until Sep 24. General sale Thu, Sep 24, 2026, 12:00 CEST / 11:00 UK. On the F1 store (checked December 20, 2026) 10 of 18 3-day grandstands are sold out, including the Centrale (1), the covered Parabolica (22) and Alta Velocita B (6B) and C (6C); the other 8 are on sale, from US$959.41",
     "seller": "Autodromo Nazionale Monza (TicketOne)",
     "status": "**Confirmed**",
-    "source": "[monzanet.it tickets](https://www.monzanet.it/en/tickets/); [Amex page](https://www.monzanet.it/en/monzagp-amex-2027/) · Nov 2; [F1 store Italy listing](https://ticketing.formula1.com/tickets/en/italy/general-admission-f1-monza) · Dec 17"
+    "source": "[monzanet.it tickets](https://www.monzanet.it/en/tickets/); [Amex page](https://www.monzanet.it/en/monzagp-amex-2027/) · Nov 2; [F1 store Italy listing](https://ticketing.formula1.com/tickets/en/italy/general-admission-f1-monza) · Dec 20"
   },
   {
     "race": "Spain, Madrid (Sep 10–12)",
@@ -170,7 +170,7 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
     "source": "[tickets.lcsc.qa](https://tickets.lcsc.qa) · Dec 13; [F1 store](https://ticketing.formula1.com/qatar/) · Nov 28"
   },
   {
-    "race": "Abu Dhabi (Dec 9–12, sprint)",
+    "race": "Abu Dhabi (event week Dec 9–12, F1 weekend Dec 10–12, sprint)",
     "onSaleDate": "Presale registration only: the promoter invites fans to \"register for exclusive presale access\". No on-sale date or 2027 price published (checked Dec 13, 2026). The F1 store's race card shows different dates, so check the promoter's site before you book.",
     "seller": "Yas Marina Circuit / F1 store",
     "status": "**Presale registration only**",
