@@ -585,7 +585,7 @@ const CIRCUIT_GUIDE: IndyCarCircuitGuide = {
             },
             {
               lead: "Airport:",
-              text: "Kansas City International Airport (MCI). Hire a car, or take a taxi or rideshare. The road distance from the airport to the speedway: Not listed yet."
+              text: "Kansas City International Airport (MCI). Hire a car, or take a taxi or rideshare. The road distance from the airport to the speedway: about 23 miles (37.4 km), about 32 minutes by road."
             },
             {
               lead: "Train or bus:",

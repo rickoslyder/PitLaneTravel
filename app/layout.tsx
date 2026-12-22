@@ -4,6 +4,7 @@ The root server layout for the app.
 </ai_context>
 */
 
+import { SkipLink } from "@/components/skip-link"
 import { AnalyticsController } from "@/components/privacy/analytics-controller"
 import {
   PostHogPageview,
@@ -102,12 +103,7 @@ export default async function RootLayout({
           )}
           style={{ fontFamily: 'Inter, "Inter Fallback"' }}
         >
-          <a
-            href="#main-content"
-            className="focus:bg-background focus:text-foreground focus:ring-ring sr-only z-[80] focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-md focus:px-4 focus:py-3 focus:text-sm focus:font-medium focus:shadow-lg focus:outline-none focus:ring-2"
-          >
-            Skip to main content
-          </a>
+          <SkipLink />
           <Providers
             attribute="class"
             defaultTheme="light"

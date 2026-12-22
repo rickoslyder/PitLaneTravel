@@ -19,17 +19,21 @@ function DayDetails({ day }: { day: GuideDay }) {
           ))}
         </dl>
       </div>
-      <div>
-        <p className="guide-day-label">Single-day adult ticket</p>
-        <dl className="guide-day-list">
-          {day.prices.map(row => (
-            <div key={row.label} className="guide-price-row">
-              <dt>{row.label}</dt>
-              <dd>{row.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
+      {(day.prices?.length ?? 0) > 0 ? (
+        <div>
+          <p className="guide-day-label">
+            {day.pricesLabel ?? "Single-day adult ticket"}
+          </p>
+          <dl className="guide-day-list">
+            {(day.prices ?? []).map(row => (
+              <div key={row.label} className="guide-price-row">
+                <dt>{row.label}</dt>
+                <dd>{row.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      ) : null}
       {day.note ? <p className="guide-day-note">{day.note}</p> : null}
     </div>
   )

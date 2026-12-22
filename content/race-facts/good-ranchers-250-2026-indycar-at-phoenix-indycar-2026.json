@@ -12,28 +12,32 @@
       "start_local": "2026-03-06T08:00:00-07:00",
       "start_utc": "2026-03-06T15:00:00Z",
       "tz": "America/Phoenix",
-      "source_url": "https://www.indycar.com/Schedule/2026/Phoenix"
+      "source_url": "https://www.indycar.com/Schedule/2026/Phoenix",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifications",
       "start_local": "2026-03-06T12:00:00-07:00",
       "start_utc": "2026-03-06T19:00:00Z",
       "tz": "America/Phoenix",
-      "source_url": "https://www.indycar.com/Schedule/2026/Phoenix"
+      "source_url": "https://www.indycar.com/Schedule/2026/Phoenix",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "High Line & Final Practice",
       "start_local": "2026-03-06T14:30:00-07:00",
       "start_utc": "2026-03-06T21:30:00Z",
       "tz": "America/Phoenix",
-      "source_url": "https://www.indycar.com/Schedule/2026/Phoenix"
+      "source_url": "https://www.indycar.com/Schedule/2026/Phoenix",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Race",
       "start_local": "2026-03-07T13:00:00-07:00",
       "start_utc": "2026-03-07T20:00:00Z",
       "tz": "America/Phoenix",
-      "source_url": "https://www.indycar.com/Schedule/2026/Phoenix"
+      "source_url": "https://www.indycar.com/Schedule/2026/Phoenix",
+      "checked_on": "2026-11-29"
     }
   ],
   "results": {

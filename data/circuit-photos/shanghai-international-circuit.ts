@@ -1,0 +1,54 @@
+import type { CircuitPhoto } from "./types"
+
+const photos: readonly CircuitPhoto[] = [
+  {
+    circuitSlug: "shanghai-international-circuit",
+    slot: "photo-getting-there",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "4084470 0.smil",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Exit_No._5_of_Shanghai_Circuit_Sta._of_Line_11_20250330.jpg",
+    credit: "Photo: 4084470 0.smil, CC BY 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Exit_No._5_of_Shanghai_Circuit_Sta._of_Line_11_20250330.jpg" target="_blank" rel="noopener noreferrer">4084470 0.smil</a>, via <a href="https://commons.wikimedia.org/wiki/File:Exit_No._5_of_Shanghai_Circuit_Sta._of_Line_11_20250330.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/4.0" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>',
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0"
+  },
+  {
+    circuitSlug: "shanghai-international-circuit",
+    slot: "photo-hero",
+    sizes: [
+      { width: 768, height: 432 },
+      { width: 1200, height: 675 },
+      { width: 1800, height: 1012 }
+    ],
+    author: "Ericbenjaming",
+    sourcePageUrl: "https://commons.wikimedia.org/wiki/File:RTT_2018.jpg",
+    credit: "Photo: Ericbenjaming, CC BY-SA 4.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:RTT_2018.jpg" target="_blank" rel="noopener noreferrer">Ericbenjaming</a>, via <a href="https://commons.wikimedia.org/wiki/File:RTT_2018.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>',
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    circuitSlug: "shanghai-international-circuit",
+    slot: "photo-overview",
+    sizes: [
+      { width: 800, height: 533 },
+      { width: 1200, height: 800 }
+    ],
+    author: "CyberCop",
+    sourcePageUrl:
+      "https://commons.wikimedia.org/wiki/File:Formula_1_Circuit_(Shanghai)_-_panoramio.jpg",
+    credit: "Photo: CyberCop, CC BY 3.0, via Wikimedia Commons",
+    creditHtml:
+      'Photo: <a href="https://commons.wikimedia.org/wiki/File:Formula_1_Circuit_(Shanghai)_-_panoramio.jpg" target="_blank" rel="noopener noreferrer">CyberCop</a>, via <a href="https://commons.wikimedia.org/wiki/File:Formula_1_Circuit_(Shanghai)_-_panoramio.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener noreferrer">CC BY 3.0</a>',
+    licence: "CC BY 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/3.0"
+  }
+]
+
+export default photos

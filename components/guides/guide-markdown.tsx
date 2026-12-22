@@ -117,6 +117,15 @@ function markdownComponents(
   sectionTitle?: string,
   afterHeading?: Readonly<Record<string, ReactNode>>
 ): Components {
+  // A FAQ often repeats a section's heading and id. The block follows the
+  // section's own heading, the first one with that id, and nowhere else.
+  const placed = new Set<string>()
+  const blocksAfter = (id: string): ReactNode => {
+    const blocks = afterHeading?.[id]
+    if (!blocks || placed.has(id)) return null
+    placed.add(id)
+    return blocks
+  }
   return {
     a: ({ href, children }) => {
       if (!href) return <>{children}</>
@@ -150,11 +159,19 @@ function markdownComponents(
           <h2 id={id} className="text-h2">
             {children}
           </h2>
-          {afterHeading?.[id]}
+          {blocksAfter(id)}
         </>
       )
     },
-    h3: ({ children }) => <h3 id={headingId(children)}>{children}</h3>,
+    h3: ({ children }) => {
+      const id = headingId(children)
+      return (
+        <>
+          <h3 id={id}>{children}</h3>
+          {blocksAfter(id)}
+        </>
+      )
+    },
     tr: ({ children }) =>
       fitWideTables ? <tr role="row">{children}</tr> : <tr>{children}</tr>,
     th: ({ children }) =>
@@ -222,8 +239,8 @@ export function GuideMarkdown({
   /** No heading has appeared yet, so this fragment is in the introduction. */
   beforeFirstHeading?: boolean
   /**
-   * Visual blocks shown straight after an H2 heading, keyed by the heading's
-   * id. The section's own text follows unchanged.
+   * Visual blocks shown straight after an H2 or H3 heading, keyed by the
+   * heading's id. The section's own text follows unchanged.
    */
   afterHeading?: Readonly<Record<string, ReactNode>>
 }) {

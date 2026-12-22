@@ -1123,9 +1123,13 @@ describe.each([...BATCH_B])("$slug photographs", ({ slug, venue }) => {
         entry => entry.commonsUrl === photo!.commonsUrl
       )
       expect(entries).toHaveLength(1)
-      expect(entries[0].usedOn).toEqual(
-        slot === "where-to-sit" ? [uses[0]] : uses
-      )
+      // The race page and the circuit's IndyCar block come first. Guides
+      // that show the photograph, such as the Mid-Ohio planner, follow.
+      const expected = slot === "where-to-sit" ? [uses[0]] : uses
+      expect(entries[0].usedOn.slice(0, expected.length)).toEqual(expected)
+      for (const use of entries[0].usedOn.slice(expected.length)) {
+        expect(use.href).toMatch(/^\/guides\//)
+      }
       expect(entries[0].author).toBe(photo!.author)
       expect(entries[0].licence).toBe(photo!.licence)
     }

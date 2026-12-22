@@ -1,5 +1,6 @@
 import { F1TicketSaleTable } from "@/components/guides/f1-ticket-sale-table"
 import { GuideBlocks } from "@/components/guides/guide-blocks"
+import { requireGuideHero } from "@/components/guides/guide-hero"
 import { GuideMarkdown } from "@/components/guides/guide-markdown"
 import { GuideShell } from "@/components/guides/guide-shell"
 import { GuideWithFigures } from "@/components/guides/guide-with-figures"
@@ -396,6 +397,8 @@ export default async function GuidePage({ params }: GuidePageProps) {
   const faqJsonLd = faqJsonLdForNewGuide(guide.slug)
   const Template = guideTemplate(guide.slug)
   const presentation = getGuidePresentation(guide.slug)
+  // Every guide opens with a hero image: a required part of the template.
+  const hero = requireGuideHero(guide.slug)
   const article = (
     <article className="max-w-page px-gutter mx-auto w-full py-12 sm:py-16">
       <script
@@ -449,7 +452,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
 
       {Template ? (
         <>
-          <Template guide={guide} />
+          <Template guide={guide} hero={hero} />
           <GuideTail guide={guide} />
         </>
       ) : (
@@ -462,6 +465,7 @@ export default async function GuidePage({ params }: GuidePageProps) {
             resolveGuideFacts(bodyWithoutHeadline(guide.body, guide.headline))
           )}
           facts={presentation?.facts}
+          hero={hero}
         >
           <GuideBody
             body={guide.body}

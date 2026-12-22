@@ -264,11 +264,11 @@ describe("PLT-017 typed analytics source contract", () => {
   })
 
   it("migrated Packet A callers import only the typed capture API", () => {
-    const hero = read("components/landing/hero.tsx")
+    const hero = read("components/home/hero-actions.tsx")
     const pageview = read("components/utilities/posthog/posthog-pageview.tsx")
 
     for (const [rel, source] of [
-      ["components/landing/hero.tsx", hero],
+      ["components/home/hero-actions.tsx", hero],
       ["components/utilities/posthog/posthog-pageview.tsx", pageview]
     ] as const) {
       expect(source, rel).toMatch(/from\s+["']@\/lib\/analytics\/capture["']/)
@@ -326,7 +326,7 @@ describe("PLT-017 typed analytics source contract", () => {
   it("migrates every product emitter onto typed capture with no dead hero handler", () => {
     const callers: Array<[string, string]> = [
       [
-        "components/landing/hero.tsx",
+        "components/home/hero-actions.tsx",
         "hero calendar CTA clicked|hero compare CTA clicked"
       ],
       ["components/utilities/posthog/posthog-pageview.tsx", "page viewed"],
@@ -352,13 +352,11 @@ describe("PLT-017 typed analytics source contract", () => {
       expect(source, rel).not.toMatch(/@next\/third-parties\/google/)
     }
 
-    const hero = read("components/landing/hero.tsx")
+    const hero = read("components/home/hero-actions.tsx")
     expect(hero).not.toMatch(/handleGetStartedClick/)
     expect(hero).not.toMatch(/hero get started clicked/)
     expect(hero).toMatch(/href=["']\/races["']/)
-    expect(hero).toMatch(
-      /packagesLive \? ["']\/packages["'] : ["']\/races\/compare["']/
-    )
+    expect(hero).toMatch(/href=["']\/races\/compare["']/)
     expect(hero).toMatch(/hero calendar CTA clicked/)
     expect(hero).toMatch(/hero compare CTA clicked/)
   })

@@ -20,6 +20,50 @@ const SPA_PHOTO = {
 
 /** F1 race trip cost 2027. Every figure is from the guide's own copy. */
 export const f1RaceTripCost2027Presentation: GuidePresentation = {
+  hero: {
+    kind: "venues",
+    title: "The three circuits this guide prices",
+    caption:
+      "Cheapest weekend entry at each official seller. Checked December 20, 2026.",
+    venues: [
+      {
+        photo: {
+          circuitSlug: "silverstone-circuit",
+          slot: "photo-overview",
+          alt: "Fans on a grass bank at Silverstone watching cars on the circuit, with grandstands across the track"
+        },
+        eyebrow: "Britain",
+        title: "Silverstone",
+        badge: "General admission £349",
+        rows: [],
+        href: "/circuits/silverstone-circuit"
+      },
+      {
+        photo: {
+          circuitSlug: "circuit-de-spa-francorchamps",
+          slot: "photo-overview",
+          alt: "Aerial view of Circuit de Spa-Francorchamps winding through the forests and fields of the Ardennes"
+        },
+        eyebrow: "Belgium",
+        title: "Spa-Francorchamps",
+        badge: "Bronze area €215",
+        rows: [],
+        href: "/circuits/circuit-de-spa-francorchamps"
+      },
+      {
+        photo: {
+          circuitSlug: "red-bull-ring",
+          slot: "photo-overview",
+          alt: "The Red Bull Ring's start-finish straight and grandstands seen from the hillside, with mountains behind"
+        },
+        eyebrow: "Austria",
+        title: "Red Bull Ring",
+        badge: "General admission €170",
+        rows: [],
+        href: "/circuits/red-bull-ring"
+      }
+    ]
+  },
   facts: [
     {
       label: "Weekend tickets from",
