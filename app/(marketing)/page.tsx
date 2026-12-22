@@ -7,6 +7,7 @@ This server page is the marketing homepage.
 import { Suspense } from "react"
 import { Metadata } from "next"
 import { getCircuitsAction } from "@/actions/db/circuits-actions"
+import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { getRacesAction } from "@/actions/db/races-actions"
 import { listRaceIdsWithTicketListingsAction } from "@/actions/db/ticket-listing-actions"
 import { CircuitsFeature } from "@/components/home/circuits-feature"
@@ -18,6 +19,7 @@ import { StartHere } from "@/components/home/start-here"
 import { TrustPanel } from "@/components/home/trust-panel"
 import { UpcomingRaces } from "@/components/home/upcoming-races"
 import { brand, brandCopy } from "@/config/brand"
+import { allowsEmptyCircuitStore } from "@/lib/disposable-ci-database"
 import { getHomeCircuits } from "@/lib/home-circuits"
 import { HOME_HERO_PRELOADS } from "@/lib/home-hero-image"
 import {
@@ -193,10 +195,13 @@ async function HomeBelow({ racesPromise }: { racesPromise: RacesPromise }) {
   const upcomingRaces = (races ?? []).filter(race =>
     isActiveRaceStatus(race.status)
   )
-  const [ticketed, storedCircuits] = await Promise.all([
-    listRaceIdsWithTicketListingsAction(),
-    getCircuitsAction()
-  ])
+  const [ticketed, storedCircuits, circuitsWithGrandstands] = await Promise.all(
+    [
+      listRaceIdsWithTicketListingsAction(),
+      getCircuitsAction(),
+      getCircuitsWithGrandstandsAction()
+    ]
+  )
   const now = new Date()
 
   return (
@@ -206,7 +211,10 @@ async function HomeBelow({ racesPromise }: { racesPromise: RacesPromise }) {
       ) : null}
       <SeatFeature races={upcomingRaces} now={now} />
       <CircuitsFeature
-        circuits={getHomeCircuits(upcomingRaces, now, storedCircuits)}
+        circuits={getHomeCircuits(upcomingRaces, now, storedCircuits, {
+          withGrandstands: circuitsWithGrandstands.data,
+          allowEmptyStore: allowsEmptyCircuitStore()
+        })}
       />
       <section
         id="start"

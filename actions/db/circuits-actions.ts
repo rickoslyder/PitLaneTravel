@@ -28,6 +28,7 @@ import {
   hubCircuitsFromRows,
   type HubCircuit
 } from "@/lib/circuit-hubs"
+import { allowsEmptyCircuitStore } from "@/lib/disposable-ci-database"
 import { getCircuitLocationsAction } from "./circuit-locations-actions"
 import { requireAdmin, AuthError } from "@/lib/auth"
 import {
@@ -71,7 +72,12 @@ const loadCachedCircuits = cachedPublicRead(
   ["public", "circuits"],
   // The home page lists a guide only for a stored circuit, so an empty list is
   // a failed read, not an answer. It is never cached or shared in the build.
-  { tags: [PUBLIC_CACHE_TAGS.circuits], rejectEmpty: true }
+  // The one exception is the disposable, unseeded CI database (see
+  // lib/disposable-ci-database.ts), where an empty table is the expected state.
+  {
+    tags: [PUBLIC_CACHE_TAGS.circuits],
+    rejectEmpty: !allowsEmptyCircuitStore()
+  }
 )
 
 const loadCachedHubCircuits = cachedPublicRead(

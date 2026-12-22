@@ -61,24 +61,32 @@ afterEach(() => {
 })
 
 /** One build worker: its own module instances, so its own memory. */
-async function worker(load: () => Promise<CircuitRow[]>) {
+async function worker(
+  load: () => Promise<CircuitRow[]>,
+  { allowEmptyStore = false }: { allowEmptyStore?: boolean } = {}
+) {
   vi.resetModules()
   vi.doMock("@/db/db", () => ({ resetBuildConnection: async () => {} }))
   const { cachedPublicRead } = await import("@/lib/public-cache")
   const { getHomeCircuits } = await import("@/lib/home-circuits")
+  const { allowsEmptyCircuitStore } = await import(
+    "@/lib/disposable-ci-database"
+  )
   // Same key parts and options as loadCachedCircuits in circuits-actions.ts.
   const read = cachedPublicRead(load, ["public", "circuits"], {
     tags: ["circuits"],
-    rejectEmpty: true
+    rejectEmpty: !allowsEmptyCircuitStore()
   })
   return {
     read,
     home: async () => {
       try {
-        return getHomeCircuits([], now, {
-          isSuccess: true,
-          data: await read()
-        })
+        return getHomeCircuits(
+          [],
+          now,
+          { isSuccess: true, data: await read() },
+          { allowEmptyStore }
+        )
       } catch {
         return null
       }
@@ -131,5 +139,41 @@ describe("home circuits through the build read cache", () => {
     expect(readdirSync(dir).filter(name => name.endsWith(".json"))).toEqual([])
     const healthy = await worker(async () => STORED)
     expect((await healthy.home())?.length).toBe(3)
+  })
+
+  describe("on the unseeded CI database", () => {
+    beforeEach(() => {
+      vi.stubEnv("CI", "true")
+      vi.stubEnv(
+        "DATABASE_URL",
+        "postgresql://postgres@127.0.0.1:5432/pitlane_ci"
+      )
+      vi.stubEnv("VERCEL", "")
+      vi.spyOn(console, "warn").mockImplementation(() => {})
+    })
+
+    it("treats a successful empty read as an answer and builds without the section", async () => {
+      const ci = await worker(async () => [], { allowEmptyStore: true })
+      await expect(ci.read()).resolves.toEqual([])
+      expect(await ci.home()).toEqual([])
+    })
+
+    it("still throws when the query itself fails", async () => {
+      const ci = await worker(
+        async () => {
+          throw new Error("connection refused")
+        },
+        { allowEmptyStore: true }
+      )
+      await expect(ci.read()).rejects.toThrow("connection refused")
+      expect(await ci.home()).toBeNull()
+    })
+
+    it("does not apply on Vercel: an empty read is rejected and fails the home page", async () => {
+      vi.stubEnv("VERCEL", "1")
+      const vercel = await worker(async () => [], { allowEmptyStore: false })
+      await expect(vercel.read()).rejects.toThrow(/returned no rows/)
+      expect(await vercel.home()).toBeNull()
+    })
   })
 })

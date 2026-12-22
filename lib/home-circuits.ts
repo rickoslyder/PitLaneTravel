@@ -144,6 +144,14 @@ export function buildHomeCircuits(
  * circuits, must stop the page being built: the alternative is a home page
  * published without the section and no sign of why. A page that is being
  * revalidated keeps its last good version when this throws.
+ *
+ * A guide route answers for a circuit found in the stored list or in the list
+ * of circuits with stored grandstands (the two reads the route itself makes),
+ * so a circuit in either counts as stored.
+ *
+ * The one exception is `allowEmptyStore`, for the disposable, unseeded CI
+ * database: a read that succeeded with no rows then gives no section. A failed
+ * read, and a non-empty list that matches nothing, still throw.
  */
 export function getHomeCircuits(
   races: readonly RaceWithCircuitAndSeries[],
@@ -151,17 +159,33 @@ export function getHomeCircuits(
   stored: {
     isSuccess: boolean
     data?: readonly { name: string }[]
-  }
+  },
+  options: {
+    withGrandstands?: readonly { name: string }[]
+    allowEmptyStore?: boolean
+  } = {}
 ): HomeCircuitEntry[] {
-  if (!stored.isSuccess || !stored.data || stored.data.length === 0) {
+  if (!stored.isSuccess || !stored.data) {
     throw new Error(
-      "Home page circuits: the stored circuit list is unavailable or empty"
+      "Home page circuits: the stored circuit list is unavailable"
     )
   }
-  const entries = buildHomeCircuits(races, now, stored.data)
+  if (stored.data.length === 0) {
+    if (options.allowEmptyStore) {
+      console.warn(
+        "Home page circuits: the stored circuit list is empty (disposable CI database); the section is left out"
+      )
+      return []
+    }
+    throw new Error("Home page circuits: the stored circuit list is empty")
+  }
+  const names = [...stored.data, ...(options.withGrandstands ?? [])]
+  const entries = buildHomeCircuits(races, now, names)
   if (entries.length === 0) {
+    const slugs = [...new Set(names.map(circuit => slugify(circuit.name)))]
     throw new Error(
-      `Home page circuits: none of ${HOME_CIRCUITS.map(c => c.slug).join(", ")} matches a stored circuit`
+      `Home page circuits: none of ${HOME_CIRCUITS.map(c => c.slug).join(", ")} matches a stored circuit ` +
+        `(${stored.data.length} stored, ${slugs.length} distinct slugs, first: ${slugs.slice(0, 8).join(", ")})`
     )
   }
   if (entries.length < HOME_CIRCUITS.length) {
