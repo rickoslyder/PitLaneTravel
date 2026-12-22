@@ -69,7 +69,9 @@ const loadCachedCircuits = cachedPublicRead(
       .orderBy(desc(circuitsTable.name))
   },
   ["public", "circuits"],
-  { tags: [PUBLIC_CACHE_TAGS.circuits] }
+  // The home page lists a guide only for a stored circuit, so an empty list is
+  // a failed read, not an answer. It is never cached or shared in the build.
+  { tags: [PUBLIC_CACHE_TAGS.circuits], rejectEmpty: true }
 )
 
 const loadCachedHubCircuits = cachedPublicRead(

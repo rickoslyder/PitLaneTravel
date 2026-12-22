@@ -24,7 +24,7 @@ describe("marketing home race status filter", () => {
     expect(source).not.toContain('export const dynamic = "force-dynamic"')
     expect(source).toMatch(/buildHomePageCopy\s*\(/)
     expect(source).toMatch(/buildHomeShelf\s*\(/)
-    expect(source).toMatch(/buildHomeCircuits\s*\(/)
+    expect(source).toMatch(/getHomeCircuits\s*\(/)
     expect(source).toMatch(/selectNextCountdownRace\s*\(/)
     expect(source).not.toMatch(/endDate:/)
     expect(source).not.toMatch(/year:\s*2026/)

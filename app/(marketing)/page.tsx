@@ -18,7 +18,7 @@ import { StartHere } from "@/components/home/start-here"
 import { TrustPanel } from "@/components/home/trust-panel"
 import { UpcomingRaces } from "@/components/home/upcoming-races"
 import { brand, brandCopy } from "@/config/brand"
-import { buildHomeCircuits } from "@/lib/home-circuits"
+import { getHomeCircuits } from "@/lib/home-circuits"
 import { HOME_HERO_PRELOADS } from "@/lib/home-hero-image"
 import {
   buildHomePageCopy,
@@ -193,7 +193,7 @@ async function HomeBelow({ racesPromise }: { racesPromise: RacesPromise }) {
   const upcomingRaces = (races ?? []).filter(race =>
     isActiveRaceStatus(race.status)
   )
-  const [ticketed, { data: circuits }] = await Promise.all([
+  const [ticketed, storedCircuits] = await Promise.all([
     listRaceIdsWithTicketListingsAction(),
     getCircuitsAction()
   ])
@@ -206,7 +206,7 @@ async function HomeBelow({ racesPromise }: { racesPromise: RacesPromise }) {
       ) : null}
       <SeatFeature races={upcomingRaces} now={now} />
       <CircuitsFeature
-        circuits={buildHomeCircuits(upcomingRaces, now, circuits ?? [])}
+        circuits={getHomeCircuits(upcomingRaces, now, storedCircuits)}
       />
       <section
         id="start"

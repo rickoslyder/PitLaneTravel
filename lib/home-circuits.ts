@@ -137,3 +137,41 @@ export function buildHomeCircuits(
     }
   })
 }
+
+/**
+ * The circuits section for the home page. The section is built from the stored
+ * circuit list, so a failed or empty list, or one that matches none of the
+ * circuits, must stop the page being built: the alternative is a home page
+ * published without the section and no sign of why. A page that is being
+ * revalidated keeps its last good version when this throws.
+ */
+export function getHomeCircuits(
+  races: readonly RaceWithCircuitAndSeries[],
+  now: Date,
+  stored: {
+    isSuccess: boolean
+    data?: readonly { name: string }[]
+  }
+): HomeCircuitEntry[] {
+  if (!stored.isSuccess || !stored.data || stored.data.length === 0) {
+    throw new Error(
+      "Home page circuits: the stored circuit list is unavailable or empty"
+    )
+  }
+  const entries = buildHomeCircuits(races, now, stored.data)
+  if (entries.length === 0) {
+    throw new Error(
+      `Home page circuits: none of ${HOME_CIRCUITS.map(c => c.slug).join(", ")} matches a stored circuit`
+    )
+  }
+  if (entries.length < HOME_CIRCUITS.length) {
+    const present = new Set(entries.map(entry => entry.slug))
+    const missing = HOME_CIRCUITS.filter(c => !present.has(c.slug)).map(
+      c => c.slug
+    )
+    console.warn(
+      `Home page circuits: no stored circuit for ${missing.join(", ")}`
+    )
+  }
+  return entries
+}
