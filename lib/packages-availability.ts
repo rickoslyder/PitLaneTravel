@@ -8,6 +8,7 @@ import { seriesTable } from "@/db/schema/series-schema"
 import { ticketPackagesTable } from "@/db/schema/ticket-packages-schema"
 import { isBuildPhase } from "@/lib/build-query-cache"
 import { loaderFailure } from "@/lib/data-loader-error"
+import { allowsEmptyCircuitStore } from "@/lib/disposable-ci-database"
 import {
   cachedPublicRead,
   PUBLIC_CACHE_REVALIDATE_SECONDS,
@@ -193,8 +194,14 @@ export const getPackagesAvailability = requestCache(
     } catch (error) {
       console.error("[packages-availability] failed closed", error)
       // At request time the copy fails closed to the no-packages variant. A
-      // build must not publish that variant because a read failed.
-      if (isBuildPhase()) throw loaderFailure("getPackagesAvailability", error)
+      // build must not publish that variant because a read failed. The one
+      // exception is the disposable CI database (see
+      // lib/disposable-ci-database.ts): its migrations do not create the
+      // ticket_packages columns this read selects, so there it can only fail
+      // closed. Vercel and every other database still fail the build.
+      if (isBuildPhase() && !allowsEmptyCircuitStore()) {
+        throw loaderFailure("getPackagesAvailability", error)
+      }
       return NO_PACKAGES
     }
   }

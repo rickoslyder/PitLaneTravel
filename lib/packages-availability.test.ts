@@ -151,4 +151,31 @@ describe("getPackagesAvailability during next build", () => {
       loader: "getPackagesAvailability"
     })
   })
+
+  it("still fails closed on the disposable CI database", async () => {
+    vi.stubEnv("NEXT_PHASE", "phase-production-build")
+    vi.stubEnv("CI", "true")
+    vi.stubEnv("VERCEL", "")
+    vi.stubEnv(
+      "DATABASE_URL",
+      "postgresql://postgres@127.0.0.1:5432/pitlane_ci"
+    )
+
+    const result = await getPackagesAvailability()
+    expect(result.siteWide).toBe(false)
+  })
+
+  it("throws on Vercel, where CI is also set", async () => {
+    vi.stubEnv("NEXT_PHASE", "phase-production-build")
+    vi.stubEnv("CI", "true")
+    vi.stubEnv("VERCEL", "1")
+    vi.stubEnv(
+      "DATABASE_URL",
+      "postgresql://postgres@127.0.0.1:5432/pitlane_ci"
+    )
+
+    await expect(getPackagesAvailability()).rejects.toMatchObject({
+      name: "DataLoaderError"
+    })
+  })
 })
