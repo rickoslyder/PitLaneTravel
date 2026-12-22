@@ -39,7 +39,7 @@ export const indycar2027TicketOnSaleFaq = {
       name: "Is there a single-day ticket for St. Petersburg?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: 'Not yet. Only three-day tickets are on sale. St. Petersburg\'s October 22, 2026 announcement says single-day tickets "will go on sale in the new year".'
+        text: "Not yet. Only three-day tickets are on sale. The official ticket page says single-day tickets go on sale January 7, 2027 at 10:00 AM ET."
       }
     },
     {
