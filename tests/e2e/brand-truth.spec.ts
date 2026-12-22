@@ -120,7 +120,7 @@ describe("PLT-008 brand truth", () => {
       expect(home).toMatch(/from ["']@\/config\/brand["']/)
       expect(home).toMatch(/generateMetadata/)
       expect(home).toMatch(/brandCopy\(/)
-      expect(home).toMatch(/\$\{copy\.homeTitleTerms\} \| \$\{brand\.name\}/)
+      expect(home).toMatch(/\$\{homePageTitle\(\)\} \| \$\{brand\.name\}/)
       expect(home).not.toContain("${brand.name} | ${brand.tagline}")
     })
 
@@ -309,31 +309,14 @@ describe("#23 Go like you've been before copy", () => {
     expect(readSource("components/header.tsx")).toContain("{brand.tagline}")
   })
 
-  it("ships the hero headline, calendar label, and the first two strips", () => {
-    const hero = readSource("components/landing/hero.tsx")
-    expect(hero).toContain("homeCopy.headline")
-    expect(hero).toContain("homeCopy.seriesBadge")
-    expect(hero).toContain("homeCopy.calendarStat")
-    expect(hero).toContain("Find your race")
-    expect(hero).toContain("Every race, one calendar")
+  it("ships the home hero copy", () => {
+    const hero = readSource("components/home/hero.tsx")
+    const actions = readSource("components/home/hero-actions.tsx")
+    expect(hero).toContain("Race weekend guides")
     expect(hero).toContain("Go like you&apos;ve been before.")
     expect(hero).not.toContain("Monaco. Le Mans. The Indy 500.")
-    expect(hero).not.toContain("Five series, this season and next.")
-    expect(hero).toContain("Know your seat")
-    expect(hero).toContain("What each grandstand looks onto, before you buy.")
-  })
-
-  it("ships the features heading and Find tickets cards", () => {
-    const features = readSource("components/landing/features.tsx")
-    const none = siteCopy(false)
-    expect(features).toContain("Know before you go")
-    expect(features).toContain("been would tell you, before you book.")
-    expect(features).not.toContain("Honest limits")
-    expect(none.featureCards.map(card => card.title)).toContain("Find tickets")
-    expect(none.featureCards.map(card => card.title)).not.toContain("Get tickets")
-    expect(none.featureCards[4]?.description).toBe(
-      "Straight to tickets for your race and your stand."
-    )
+    expect(actions).toContain("Find your race")
+    expect(actions).toContain("Compare races")
   })
 
   it("ships the 404 copy and keeps the 404 heading", () => {
@@ -369,21 +352,19 @@ describe("#23 Go like you've been before copy", () => {
   })
 
   it("ships the home FAQ heading and the non-hold answers", () => {
-    const faq = readSource("components/FaqSection.tsx")
-    const none = siteCopy(false)
-    expect(faq).toContain("Frequently asked questions")
+    const faq = readSource("components/home/home-faq.tsx")
+    expect(faq).toContain("Before you buy")
     expect(faq).toContain("What fans ask before a race weekend.")
-    expect(none.homeFaqs.map(item => item.question)).toEqual(
-      expect.arrayContaining([
-        "Can I see what a grandstand is like before I buy?",
-        "Is my ticket real?",
-        "What if the race is moved or cancelled?",
-        "How do I sort flights and a hotel?"
-      ])
-    )
-    expect(none.homeFaqs.map(item => item.question)).not.toContain(
-      "Can I book a race package or VIP hospitality?"
-    )
+    for (const question of [
+      "Can I see what a grandstand is like before I buy?",
+      "Is my ticket real?",
+      "What if the race is moved or cancelled?",
+      "How current is a ticket status?",
+      "How do I sort flights and a hotel?"
+    ]) {
+      expect(faq).toContain(question)
+    }
+    expect(faq).not.toContain("race package or VIP hospitality")
   })
 
   it("ships the /faq heading and drops the worldwide question", () => {
@@ -412,12 +393,12 @@ describe("#23 Go like you've been before copy", () => {
     expect(help).not.toContain('href="/hotels"')
   })
 
-  it("ships the circuit explorer line and grandstand metadata", () => {
-    const explorer = readSource("components/_components/circuit-explorer-header.tsx")
+  it("ships the home circuits heading and grandstand metadata", () => {
+    const circuits = readSource("components/home/circuits-feature.tsx")
     const grandstands = readSource("app/circuits/grandstands/page.tsx")
-    expect(explorer).toContain("Explore Iconic Circuits")
-    expect(explorer).toContain(
-      "Open a circuit to see the track, the grandstands and how to get there."
+    expect(circuits).toContain("Three circuits worth a trip")
+    expect(circuits).toContain(
+      "What the track is like to watch from, and how to get in and out."
     )
     expect(grandstands).toContain("Grandstand Guides | PitLane Travel")
     expect(grandstands).toContain('title="Grandstand Guides"')
@@ -429,11 +410,10 @@ describe("#23 Go like you've been before copy", () => {
     expect(grandstands).toContain('href="/races"')
   })
 
-  it("hides the testimonial section and keeps Why Choose", () => {
+  it("hides the testimonial section", () => {
     const home = readSource("app/(marketing)/page.tsx")
     expect(home).not.toMatch(/TestimonialSection/)
     expect(home).not.toContain("[REAL REVIEW SLOT]")
-    expect(home).toContain("<WhyChooseFeaturesSection")
   })
 
   it("keeps old positioning and protection wording out of the shipped copy files", () => {
@@ -446,15 +426,15 @@ describe("#23 Go like you've been before copy", () => {
       "app/(marketing)/layout.tsx",
       "app/not-found.tsx",
       "app/_components/not-found-content.tsx",
-      "components/landing/hero.tsx",
-      "components/landing/features.tsx",
+      "components/home/hero.tsx",
+      "components/home/start-here.tsx",
       "app/(marketing)/about/page.tsx",
-      "components/WhyChooseFeaturesSection.tsx",
-      "components/FaqSection.tsx",
+      "components/home/trust-panel.tsx",
+      "components/home/home-faq.tsx",
       "app/(marketing)/faq/page.tsx",
       "app/(marketing)/help/page.tsx",
       "app/packages/page.tsx",
-      "components/_components/circuit-explorer-header.tsx",
+      "components/home/circuits-feature.tsx",
       "app/circuits/grandstands/page.tsx"
     ]
     const banned = [
@@ -485,7 +465,7 @@ describe("#23 Go like you've been before copy", () => {
       )
     }
 
-    const hero = readSource("components/landing/hero.tsx")
+    const hero = readSource("components/home/hero.tsx")
     expect(hero).not.toContain("The right airport")
   })
 })

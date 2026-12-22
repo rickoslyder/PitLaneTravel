@@ -19,7 +19,7 @@ describe("PLT-009 smoke locator and anonymous-boundary source contract", () => {
       "utf8"
     )
     const upcoming = readFileSync(
-      path.join(root, "components/landing/upcoming-races.tsx"),
+      path.join(root, "components/home/upcoming-races.tsx"),
       "utf8"
     )
     const grandstands = readFileSync(
@@ -33,7 +33,7 @@ describe("PLT-009 smoke locator and anonymous-boundary source contract", () => {
 
     expect(hero).toMatch(/>\s*Motorsport Race Calendar\s*</)
     expect(racesPage).not.toMatch(/>Race Calendar</)
-    expect(upcoming).toMatch(/>Upcoming Races</)
+    expect(upcoming).toMatch(/title="Upcoming races"/)
     expect(grandstands).toMatch(/title="Grandstand Guides"/)
     expect(compare).toMatch(/title="Compare Race Weekends"/)
 
@@ -41,7 +41,7 @@ describe("PLT-009 smoke locator and anonymous-boundary source contract", () => {
       /getByRole\(\s*["']heading["']\s*,\s*\{\s*name:\s*["']Motorsport Race Calendar["']\s*,\s*exact:\s*true/
     )
     expect(smoke).toMatch(
-      /getByRole\(\s*["']heading["']\s*,\s*\{\s*name:\s*["']Upcoming Races["']\s*,\s*exact:\s*true/
+      /getByRole\(\s*["']heading["']\s*,\s*\{\s*name:\s*["']Upcoming races["']\s*,\s*exact:\s*true/
     )
     expect(smoke).toMatch(
       /getByRole\(\s*["']heading["']\s*,\s*\{\s*name:\s*["']Grandstand Guides["']\s*,\s*exact:\s*true/
