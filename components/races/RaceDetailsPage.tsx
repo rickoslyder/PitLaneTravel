@@ -77,6 +77,8 @@ import { fanTipsForRace } from "@/content/fan-tips"
 import { RaceKeyFacts } from "@/components/races/race-key-facts"
 import { CatalogueTicketRows } from "@/components/races/catalogue-ticket-rows"
 import type { NascarGuidePart } from "@/components/nascar/nascar-weekend-guide"
+import { CircuitAtAGlance } from "@/components/races/circuit-at-a-glance"
+import { circuitFactsForRace } from "@/lib/circuit-facts"
 import { RaceSeatViews } from "@/components/races/race-seat-views"
 import { WhereToSit } from "@/components/races/where-to-sit"
 import { circuitHubPath } from "@/lib/circuit-hubs"
@@ -177,6 +179,11 @@ interface RaceDetailsPageProps {
   experience?: RaceExperience | null
   /** The other race of the same weekend at this circuit, when there is one. */
   otherRace?: OtherRaceOfWeekend | null
+  /**
+   * The hero has no photograph of this circuit, so the page opens with the
+   * circuit's facts card instead.
+   */
+  leadWithCircuitGlance?: boolean
 }
 
 function CancelledNotice({
@@ -218,7 +225,8 @@ export function RaceDetailsPage({
   nascarSeatAreas = false,
   hasTicketRows = false,
   experience = null,
-  otherRace = null
+  otherRace = null,
+  leadWithCircuitGlance = false
 }: RaceDetailsPageProps) {
   const { announce, announcerRef, Announcer } = useAnnouncer()
   const consent = useAnalyticsConsent()
@@ -440,6 +448,19 @@ export function RaceDetailsPage({
           existingTripId={existingTripId}
           ticketListings={ticketListings}
           finishedRaceFollowOn={finishedRaceFollowOn}
+        />
+      ) : null}
+
+      {leadWithCircuitGlance && race.circuit ? (
+        <CircuitAtAGlance
+          className="pt-8"
+          circuitName={race.circuit.name}
+          location={race.circuit.location}
+          hubPath={race.circuit_hub_path}
+          facts={circuitFactsForRace(race, {
+            hasPublishedLength: raceFacts?.circuit.length_km != null
+          })}
+          photo={null}
         />
       ) : null}
 
