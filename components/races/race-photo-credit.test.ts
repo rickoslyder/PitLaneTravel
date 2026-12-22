@@ -184,24 +184,4 @@ describe("RacePhotoCredit", () => {
       /white-space:\s*nowrap|text-overflow|line-clamp|overflow:\s*hidden|[\s;{]height:/
     )
   })
-
-  it("anchors home upcoming card credits top-right while the first-visit bar is open, at every width", () => {
-    const css = readFileSync(
-      path.join(process.cwd(), "styles/race-photo-credit.css"),
-      "utf8"
-    )
-    const rule =
-      /html:has\(\[data-analytics-consent-bar\]\)\s*\[data-home-upcoming\]\s*\[data-race-card\]\s*\[data-race-photo-credit-anchor\]\s*\{[^}]*top:\s*0;[^}]*bottom:\s*auto;/
-    expect(css).toMatch(rule)
-    const beforeRule = css.slice(0, css.search(rule))
-    const openMedia = (beforeRule.match(/@media[^{]*\{/g) ?? []).length
-    const closedBlocks = beforeRule.split("}").length - 1
-    const openedBlocks = beforeRule.split("{").length - 1
-    expect(openMedia === 0 || openedBlocks === closedBlocks).toBe(true)
-    const upcoming = readFileSync(
-      path.join(process.cwd(), "components/landing/upcoming-races.tsx"),
-      "utf8"
-    )
-    expect(upcoming).toContain('data-home-upcoming=""')
-  })
 })

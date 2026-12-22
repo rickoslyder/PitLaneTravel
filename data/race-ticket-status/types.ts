@@ -28,6 +28,14 @@ export interface RaceTicketStatusEntry {
   onSaleDate?: string
   /** The official announcement that gives `onSaleDate`. */
   onSaleSourceUrl?: string
+  /**
+   * yyyy-MM-dd that single-day tickets open, when that differs from the main
+   * sale and an official source gives it. Kept apart from `onSaleDate` so a
+   * race already on general sale does not read as opening on this date.
+   */
+  singleDayOnSaleDate?: string
+  /** The official announcement that gives `singleDayOnSaleDate`. */
+  singleDayOnSaleSourceUrl?: string
   prices?: RaceTicketPrices
   /**
    * This check is newer than the stored ticket rows, so the Tickets tab shows

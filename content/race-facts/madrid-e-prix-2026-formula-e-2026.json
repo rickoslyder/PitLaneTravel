@@ -12,28 +12,32 @@
       "start_local": "2026-03-20T16:30:00+01:00",
       "start_utc": "2026-03-20T15:30:00Z",
       "tz": "Europe/Madrid",
-      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-cupra-raval-madrid-e-prix"
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-cupra-raval-madrid-e-prix",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Free Practice 2",
       "start_local": "2026-03-21T08:30:00+01:00",
       "start_utc": "2026-03-21T07:30:00Z",
       "tz": "Europe/Madrid",
-      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-cupra-raval-madrid-e-prix"
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-cupra-raval-madrid-e-prix",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifying",
       "start_local": "2026-03-21T10:40:00+01:00",
       "start_utc": "2026-03-21T09:40:00Z",
       "tz": "Europe/Madrid",
-      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-cupra-raval-madrid-e-prix"
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-cupra-raval-madrid-e-prix",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Race",
       "start_local": "2026-03-21T15:05:00+01:00",
       "start_utc": "2026-03-21T14:05:00Z",
       "tz": "Europe/Madrid",
-      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-cupra-raval-madrid-e-prix"
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-cupra-raval-madrid-e-prix",
+      "checked_on": "2026-11-29"
     }
   ],
   "results": {
