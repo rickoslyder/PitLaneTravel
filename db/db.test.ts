@@ -106,4 +106,31 @@ describe("db lazy DATABASE_URL boundary", () => {
       prepare: false
     })
   })
+  it("recycles the build pool on request and never touches the runtime pool", async () => {
+    process.env.DATABASE_URL = "postgres://present.invalid/db"
+    process.env.NEXT_PHASE = "phase-production-build"
+    const clients: { end: ReturnType<typeof vi.fn> }[] = []
+    const postgres = vi.fn((..._args: unknown[]) => {
+      const client = { end: vi.fn(async () => {}) }
+      clients.push(client)
+      return client
+    })
+    vi.doMock("postgres", () => ({ default: postgres }))
+    vi.doMock("drizzle-orm/postgres-js", () => ({
+      drizzle: vi.fn(() => ({ select: vi.fn(() => "select-builder") }))
+    }))
+    const { db, resetBuildConnection } = await import("./db")
+    db.select()
+    expect(postgres).toHaveBeenCalledTimes(1)
+
+    await resetBuildConnection({ NEXT_PHASE: "phase-production-server" })
+    expect(clients[0].end).not.toHaveBeenCalled()
+    db.select()
+    expect(postgres).toHaveBeenCalledTimes(1)
+
+    await resetBuildConnection()
+    expect(clients[0].end).toHaveBeenCalledWith({ timeout: 5 })
+    db.select()
+    expect(postgres).toHaveBeenCalledTimes(2)
+  })
 })
