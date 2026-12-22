@@ -8,7 +8,7 @@ import "@/styles/race-photo-credit.css"
 
 const linkClass = "underline underline-offset-2"
 
-function CreditLinks({
+export function CreditLinks({
   credit,
   className
 }: {
@@ -147,7 +147,7 @@ function datedCredit(credit: RaceImageCredit): string {
   return `Photo: ${credit.author}, ${credit.licence}, ${credit.creditDate}, via Wikimedia Commons`
 }
 
-function creditSummary(credit: RaceImageCredit): string {
+export function creditSummary(credit: RaceImageCredit): string {
   if (credit.creditDate) return datedCredit(credit)
   if (credit.sourceName === "Flickr") {
     return `Photo: ${credit.author}, ${credit.licence}, via Flickr`
@@ -158,7 +158,7 @@ function creditSummary(credit: RaceImageCredit): string {
 }
 
 /** The short credit on the pill. */
-function creditLabel(credit: RaceImageCredit): string {
+export function creditLabel(credit: RaceImageCredit): string {
   if (credit.creditDate) return datedCredit(credit)
   if (credit.sourceName === "Flickr") {
     return `Photo: ${credit.author}, ${credit.licence}`

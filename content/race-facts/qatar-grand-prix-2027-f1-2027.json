@@ -14,6 +14,7 @@
       "start_utc": "2027-12-03T13:30:00Z",
       "tz": "Asia/Qatar",
       "source_url": "https://www.formula1.com/en/racing/2027/qatar",
+      "checked_on": "2026-12-20",
       "status": null
     },
     {
@@ -22,6 +23,7 @@
       "start_utc": "2027-12-03T17:30:00Z",
       "tz": "Asia/Qatar",
       "source_url": "https://www.formula1.com/en/racing/2027/qatar",
+      "checked_on": "2026-12-20",
       "status": null
     },
     {
@@ -30,6 +32,7 @@
       "start_utc": "2027-12-04T14:00:00Z",
       "tz": "Asia/Qatar",
       "source_url": "https://www.formula1.com/en/racing/2027/qatar",
+      "checked_on": "2026-12-20",
       "status": null
     },
     {
@@ -38,6 +41,7 @@
       "start_utc": "2027-12-04T18:00:00Z",
       "tz": "Asia/Qatar",
       "source_url": "https://www.formula1.com/en/racing/2027/qatar",
+      "checked_on": "2026-12-20",
       "status": null
     },
     {
@@ -46,6 +50,7 @@
       "start_utc": "2027-12-05T16:00:00Z",
       "tz": "Asia/Qatar",
       "source_url": "https://www.formula1.com/en/racing/2027/qatar",
+      "checked_on": "2026-12-20",
       "status": null
     }
   ],

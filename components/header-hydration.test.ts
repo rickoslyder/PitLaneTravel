@@ -27,8 +27,8 @@ describe("header hydration", () => {
     // loaded and the auth slot is empty. The buttons appear after mount.
     const markup = renderToStaticMarkup(createElement(Header))
     expect(markup).not.toContain("data-signed-out")
-    expect(markup).not.toContain("Login")
-    expect(markup).not.toContain("Sign Up")
-    expect(markup).toContain('aria-label="Menu"')
+    expect(markup).not.toContain("Log in")
+    expect(markup).not.toContain("Sign up")
+    expect(markup).toContain('aria-label="Open menu"')
   })
 })

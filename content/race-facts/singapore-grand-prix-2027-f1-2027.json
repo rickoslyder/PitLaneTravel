@@ -14,6 +14,7 @@
       "start_utc": "2027-10-08T09:30:00Z",
       "tz": "Asia/Singapore",
       "source_url": "https://www.formula1.com/en/racing/2027/singapore",
+      "checked_on": "2026-12-20",
       "status": null
     },
     {
@@ -22,6 +23,7 @@
       "start_utc": "2027-10-08T13:00:00Z",
       "tz": "Asia/Singapore",
       "source_url": "https://www.formula1.com/en/racing/2027/singapore",
+      "checked_on": "2026-12-20",
       "status": null
     },
     {
@@ -30,6 +32,7 @@
       "start_utc": "2027-10-09T09:30:00Z",
       "tz": "Asia/Singapore",
       "source_url": "https://www.formula1.com/en/racing/2027/singapore",
+      "checked_on": "2026-12-20",
       "status": null
     },
     {
@@ -38,6 +41,7 @@
       "start_utc": "2027-10-09T13:00:00Z",
       "tz": "Asia/Singapore",
       "source_url": "https://www.formula1.com/en/racing/2027/singapore",
+      "checked_on": "2026-12-20",
       "status": null
     },
     {
@@ -46,6 +50,7 @@
       "start_utc": "2027-10-10T12:00:00Z",
       "tz": "Asia/Singapore",
       "source_url": "https://www.formula1.com/en/racing/2027/singapore",
+      "checked_on": "2026-12-20",
       "status": null
     }
   ],

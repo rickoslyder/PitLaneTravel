@@ -978,6 +978,23 @@ a.ch-card,
   object-fit: cover;
 }
 
+/* Narrow drawings crop the empty side margins on phones. Scale the art inside
+   its box instead of widening the box, so the image never runs off screen. */
+[data-track-layout][data-narrow] {
+  --track-map-mask-size: cover;
+}
+[data-track-layout][data-narrow] [data-track-map-art] img {
+  object-fit: cover;
+}
+@media (min-width: 640px) {
+  [data-track-layout][data-narrow] {
+    --track-map-mask-size: contain;
+  }
+  [data-track-layout][data-narrow] [data-track-map-art] img {
+    object-fit: contain;
+  }
+}
+
 /* The IndyCar guide block reads across the page, not down one column: its
    parts sit two to a row as cards, and the wide ones keep the full row. */
 .circuit-hub [data-indycar-block] {

@@ -14,6 +14,7 @@
       "start_utc": "2027-04-16T05:30:00Z",
       "tz": "Asia/Shanghai",
       "source_url": "https://www.formula1.com/en/racing/2027/china",
+      "checked_on": "2026-12-20",
       "status": null
     },
     {
@@ -22,6 +23,7 @@
       "start_utc": "2027-04-16T09:00:00Z",
       "tz": "Asia/Shanghai",
       "source_url": "https://www.formula1.com/en/racing/2027/china",
+      "checked_on": "2026-12-20",
       "status": null
     },
     {
@@ -30,6 +32,7 @@
       "start_utc": "2027-04-17T04:30:00Z",
       "tz": "Asia/Shanghai",
       "source_url": "https://www.formula1.com/en/racing/2027/china",
+      "checked_on": "2026-12-20",
       "status": null
     },
     {
@@ -38,6 +41,7 @@
       "start_utc": "2027-04-17T08:00:00Z",
       "tz": "Asia/Shanghai",
       "source_url": "https://www.formula1.com/en/racing/2027/china",
+      "checked_on": "2026-12-20",
       "status": null
     },
     {
@@ -46,6 +50,7 @@
       "start_utc": "2027-04-18T07:00:00Z",
       "tz": "Asia/Shanghai",
       "source_url": "https://www.formula1.com/en/racing/2027/china",
+      "checked_on": "2026-12-20",
       "status": null
     }
   ],

@@ -255,12 +255,14 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       alt: "Empty Yas Marina Circuit track at dusk, with a painted kerb and grass in the foreground and a row of floodlight masts under a blue and pink sky.",
       caption: "Yas Marina Circuit at dusk on a non-race evening, July 2014.",
       credit: (
-        <PhotoCredit
-          author="Cesar I. Martins"
-          license="CC BY 2.0"
-          licenseHref={CC_BY_2}
-          fileHref="https://commons.wikimedia.org/wiki/File:Por_do_sol_no_circuito_Yas_Marina_-_Sunset_at_Yas_Marina_circuit_-_Abu_Dhabi_(17173577080).jpg"
-        />
+        <span className="attribution">
+          <PhotoCredit
+            author="Cesar I. Martins"
+            license="CC BY 2.0"
+            licenseHref={CC_BY_2}
+            fileHref="https://commons.wikimedia.org/wiki/File:Por_do_sol_no_circuito_Yas_Marina_-_Sunset_at_Yas_Marina_circuit_-_Abu_Dhabi_(17173577080).jpg"
+          />
+        </span>
       ),
       mobile: [800, 600],
       desktop: [1600, 900],

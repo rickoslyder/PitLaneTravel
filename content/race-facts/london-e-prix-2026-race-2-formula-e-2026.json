@@ -12,21 +12,24 @@
       "start_local": "2026-08-16T08:30:00+01:00",
       "start_utc": "2026-08-16T07:30:00Z",
       "tz": "Europe/London",
-      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-hankook-london-e-prix"
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-hankook-london-e-prix",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifying",
       "start_local": "2026-08-16T10:40:00+01:00",
       "start_utc": "2026-08-16T09:40:00Z",
       "tz": "Europe/London",
-      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-hankook-london-e-prix"
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-hankook-london-e-prix",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Race",
       "start_local": "2026-08-16T15:05:00+01:00",
       "start_utc": "2026-08-16T14:05:00Z",
       "tz": "Europe/London",
-      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-hankook-london-e-prix"
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-hankook-london-e-prix",
+      "checked_on": "2026-11-29"
     }
   ],
   "results": {

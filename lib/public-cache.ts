@@ -1,4 +1,5 @@
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache"
+import { buildOnce } from "@/lib/build-query-cache"
 
 export const PUBLIC_CACHE_REVALIDATE_SECONDS = 3600
 export const COVERAGE_CACHE_REVALIDATE_SECONDS = 600
@@ -112,16 +113,49 @@ function isNextCacheStoreMissing(error: unknown): boolean {
   )
 }
 
+/** A read that must return rows came back with none. */
+export class EmptyPublicReadError extends Error {
+  constructor(keyParts: readonly string[]) {
+    super(`Public read ${keyParts.join(":")} returned no rows`)
+    this.name = "EmptyPublicReadError"
+  }
+}
+
+function isEmptyRead(value: unknown): boolean {
+  return value == null || (Array.isArray(value) && value.length === 0)
+}
+
 export function cachedPublicRead<TArgs extends unknown[], TResult>(
   fn: (...args: TArgs) => Promise<TResult>,
   keyParts: string[],
   options: {
     tags: readonly PublicCacheTag[]
     revalidate?: number
+    /**
+     * For a read whose pages cannot be right without rows (the stored circuit
+     * list the home page checks its guides against). An empty answer is thrown
+     * instead of returned, so it is never stored in the data cache, never
+     * shared across build workers, and the caller sees a failure rather than a
+     * list that quietly removes a section.
+     */
+    rejectEmpty?: boolean
   }
 ): (...args: TArgs) => Promise<TResult> {
+  const read = options.rejectEmpty
+    ? async (...args: TArgs): Promise<TResult> => {
+        const result = await fn(...args)
+        if (isEmptyRead(result)) throw new EmptyPublicReadError(keyParts)
+        return result
+      }
+    : fn
+
+  // The build-time sharing sits inside unstable_cache, so every page still
+  // records this read's tags and revalidate time.
   const cached = unstable_cache(
-    async (...args: TArgs) => encodeCachedDates(await fn(...args)),
+    async (...args: TArgs) =>
+      encodeCachedDates(
+        await buildOnce(JSON.stringify([keyParts, args]), () => read(...args))
+      ),
     keyParts,
     {
       revalidate: options.revalidate ?? PUBLIC_CACHE_REVALIDATE_SECONDS,
@@ -135,7 +169,7 @@ export function cachedPublicRead<TArgs extends unknown[], TResult>(
       return decodeCachedDates<TResult>(result)
     } catch (error) {
       if (isNextCacheStoreMissing(error)) {
-        return fn(...args)
+        return read(...args)
       }
       throw error
     }

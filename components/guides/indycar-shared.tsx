@@ -1,12 +1,18 @@
 /** Pieces shared by the two IndyCar guide templates. */
 
 import { AffiliateAdTag } from "@/components/affiliate-ad-tag"
+import {
+  GuideHeroVisual,
+  type GuideHeroModel
+} from "@/components/guides/guide-hero"
 import { demotedMarkdownHeadings } from "@/components/design/markdown-headings"
 import { CircuitTypeGlyph } from "@/components/circuits/circuit-type-glyph"
 import { IndyCarVenueArt } from "@/components/indycar/indycar-venue-art"
 import type { CircuitType } from "@/data/indycar-circuit-types"
 import type { IndycarGuidePhoto } from "@/data/guides/indycar-guide-photos"
+import { resolveGuidePhoto } from "@/lib/guide-photos"
 import { guideAffiliateRel } from "@/lib/guide-links"
+import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
 import ReactMarkdown from "react-markdown"
@@ -110,6 +116,45 @@ export function PhotoSlot({
           ) : null}
         </figcaption>
       ) : null}
+    </figure>
+  )
+}
+
+/** The guide's hero image slot, framed like the template's other cards. */
+export function GuideHeroBand({ hero }: { hero: GuideHeroModel }) {
+  if (hero.kind === "figure" || hero.kind === "template") return null
+  return (
+    <div className="icg-hero-venues" data-guide-hero-band="">
+      <GuideHeroVisual hero={hero} />
+    </div>
+  )
+}
+
+/**
+ * A race card opens with its venue's credited photograph. The hero file of
+ * the venue is the smallest copy the site holds of it.
+ */
+export function RaceCardPhoto({ circuitSlug }: { circuitSlug: string }) {
+  const photo = resolveGuidePhoto(
+    { circuitSlug, indycarSlot: "hero", alt: "" },
+    "card"
+  )
+  if (!photo) return null
+  return (
+    <figure className="icg-racephoto" data-race-card-photo={circuitSlug}>
+      <div className="icg-racephoto-frame">
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          fill
+          sizes="(min-width: 1024px) 36rem, 100vw"
+          style={{ objectFit: "cover" }}
+        />
+      </div>
+      <figcaption
+        className="attribution"
+        dangerouslySetInnerHTML={{ __html: photo.creditHtml }}
+      />
     </figure>
   )
 }
