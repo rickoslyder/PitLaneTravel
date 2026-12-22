@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { getRaceFactsContent } from "./race-facts-content"
 import { officialSessionRows } from "./race-facts"
+import { noteSaysOtherDaysPending } from "@/components/races/guide/race-weekend-timeline"
 
 /**
  * [race slug, round, the race page's key on fiawec.com, time zone, race
@@ -115,6 +116,13 @@ describe("FIA WEC 2027 race start times", () => {
       expect(race?.source_url, slug).toBe(
         `https://www.fiawec.com/en/race/${key}`
       )
+      // Spa's row carries its own earlier check; the other eight were read on
+      // December 21, 2026.
+      expect(race?.checked_on, slug).toBe(
+        key === "totalenergies-6-hours-of-spa-francorchamps-2027"
+          ? "2026-12-07"
+          : "2026-12-21"
+      )
       // The local time is the instant on the circuit's own clock.
       const instant = new Date(race!.start_utc)
       expect(race!.start_local.slice(0, 16).replace("T", " "), slug).toBe(
@@ -141,6 +149,16 @@ describe("FIA WEC 2027 race start times", () => {
       const note = getRaceFactsContent(slug)?.sessions_note ?? ""
       expect(note, slug).not.toMatch(/\b\d{1,2}\/\d/)
       expect(note, slug).not.toMatch(/\b\d{4}-\d{2}-\d{2}\b/)
+    }
+  })
+
+  it("names the days still to come, so the timeline never calls a weekend one day", () => {
+    // Each page lists the race alone; the timeline prints its one-day line
+    // under a single day unless the note says other days are still to come.
+    for (const [slug] of WEC_2027) {
+      const facts = getRaceFactsContent(slug)
+      expect(facts?.sessions, slug).toHaveLength(1)
+      expect(noteSaysOtherDaysPending(facts?.sessions_note), slug).toBe(true)
     }
   })
 })
