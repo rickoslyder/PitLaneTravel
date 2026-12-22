@@ -174,6 +174,20 @@ export function formatRaceDateRange(
   return only ? formatCalendarDay(only) : ""
 }
 
+/**
+ * True only when both ends of an event's own date range are known and fall on
+ * the same calendar day. A missing or unreadable end is not a one-day event.
+ */
+export function isSingleDayRange(
+  start: RaceDateInput,
+  end: RaceDateInput,
+  timeZoneId?: string | null
+): boolean {
+  const first = raceCalendarDay(start, timeZoneId)
+  const last = raceCalendarDay(end, timeZoneId)
+  return first !== null && last !== null && sameDay(first, last)
+}
+
 /** The weekend range when one is stored, otherwise the race day. */
 export function formatRaceWeekendLabel(race: {
   date?: RaceDateInput
