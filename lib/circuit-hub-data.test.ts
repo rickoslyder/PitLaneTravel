@@ -1348,12 +1348,18 @@ describe("image credit listing", () => {
       licence: "CC BY-SA 4.0",
       commonsUrl: "https://commons.wikimedia.org/wiki/File:Imola_6h_2026.jpg"
     })
-    expect(imola?.usedOn).toEqual([
-      {
-        href: "/circuits/autodromo-enzo-e-dino-ferrari",
-        name: "Autodromo Enzo e Dino Ferrari"
-      }
-    ])
+    // The hub is its first use. Guides that show the photograph follow.
+    expect(imola?.usedOn[0]).toEqual({
+      href: "/circuits/autodromo-enzo-e-dino-ferrari",
+      name: "Autodromo Enzo e Dino Ferrari"
+    })
+    expect(imola?.usedOn).toContainEqual({
+      href: "/guides/2027-ticket-on-sale-dates-motogp-wec-formula-e",
+      name: expect.any(String)
+    })
+    for (const use of imola!.usedOn.slice(1)) {
+      expect(use.href).toMatch(/^\/guides\//)
+    }
     expect(creditNotesCrop(imola!)).toBe(true)
     const credit = renderToStaticMarkup(
       createElement(RacePhotoCredit, { credit: raceCardPhotoCredit(imola!) })

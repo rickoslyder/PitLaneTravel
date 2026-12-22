@@ -21,9 +21,9 @@ declare global {
 // postgres-js prepares statements by default; a prepared Parse/Bind pair can
 // then land on a different backend than the one it was prepared on, and the
 // query hangs waiting for a response instead of erroring. During `next build`
-// every DB-backed page hits this pool concurrently (no shared cache), so a
-// single hang pushes the affected page past Next's 60s static-generation
-// limit. `prepare: false` uses the simple query protocol, which has no
+// every DB-backed page hits this pool concurrently, so a single hang pushes
+// the affected page past Next's static-generation limit. (Reads are now shared
+// across workers and bounded by lib/build-query-cache.ts.) `prepare: false` uses the simple query protocol, which has no
 // backend affinity and is the documented fix for transaction-mode poolers.
 const poolOptions = {
   max: 5,
@@ -75,6 +75,25 @@ function createConnection() {
     global._db = drizzle(global._client, { schema })
   }
   return global._db
+}
+
+/**
+ * Build only. Drops this process's pool so the next query opens fresh
+ * connections. `next build` calls it after a read has gone unanswered: Next
+ * retries a timed-out page in the same worker, and that retry would otherwise
+ * queue behind the same wedged connections. The old pool gets a few seconds to
+ * finish whatever it is doing and is then closed. Never acts at runtime.
+ */
+export async function resetBuildConnection(
+  env: Record<string, string | undefined> = process.env
+): Promise<void> {
+  if (env.NEXT_PHASE !== "phase-production-build") return
+  const stale = global._client
+  global._client = undefined
+  global._db = undefined
+  if (stale) {
+    void stale.end({ timeout: 5 }).catch(() => {})
+  }
 }
 
 // Handle cleanup

@@ -1,4 +1,5 @@
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache"
+import { buildOnce } from "@/lib/build-query-cache"
 
 export const PUBLIC_CACHE_REVALIDATE_SECONDS = 3600
 export const COVERAGE_CACHE_REVALIDATE_SECONDS = 600
@@ -120,8 +121,13 @@ export function cachedPublicRead<TArgs extends unknown[], TResult>(
     revalidate?: number
   }
 ): (...args: TArgs) => Promise<TResult> {
+  // The build-time sharing sits inside unstable_cache, so every page still
+  // records this read's tags and revalidate time.
   const cached = unstable_cache(
-    async (...args: TArgs) => encodeCachedDates(await fn(...args)),
+    async (...args: TArgs) =>
+      encodeCachedDates(
+        await buildOnce(JSON.stringify([keyParts, args]), () => fn(...args))
+      ),
     keyParts,
     {
       revalidate: options.revalidate ?? PUBLIC_CACHE_REVALIDATE_SECONDS,
