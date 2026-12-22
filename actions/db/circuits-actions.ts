@@ -37,6 +37,7 @@ import {
   revalidatePublicPaths,
   revalidatePublicTags
 } from "@/lib/public-cache"
+import { loaderFailure, loaderFailureInBuild } from "@/lib/data-loader-error"
 
 function revalidateCircuitCaches() {
   revalidatePublicTags(
@@ -106,13 +107,18 @@ const loadCachedHubCircuits = cachedPublicRead(
     return hubCircuitsFromRows(rows)
   },
   ["public", "hub-circuits"],
+  // Every circuit page, the circuits index and the sitemap hang off this list,
+  // so an empty list is a failed read, not an answer: never cached or shared.
+  // The disposable, unseeded CI database is the one exception (see
+  // lib/disposable-ci-database.ts).
   {
     tags: [
       PUBLIC_CACHE_TAGS.hubCircuits,
       PUBLIC_CACHE_TAGS.circuits,
       PUBLIC_CACHE_TAGS.races,
       PUBLIC_CACHE_TAGS.series
-    ]
+    ],
+    rejectEmpty: !allowsEmptyCircuitStore()
   }
 )
 
@@ -204,7 +210,11 @@ export async function getCircuitAction(
     }
   } catch (error) {
     console.error("Error getting circuit:", error)
-    return { isSuccess: false, message: "Failed to get circuit" }
+    return loaderFailureInBuild(
+      "getCircuitAction",
+      error,
+      "Failed to get circuit"
+    )
   }
 }
 
@@ -219,7 +229,11 @@ export async function getCircuitsAction(): Promise<ActionState<SelectCircuit[]>>
     }
   } catch (error) {
     console.error("Error getting circuits:", error)
-    return { isSuccess: false, message: "Failed to get circuits" }
+    return loaderFailureInBuild(
+      "getCircuitsAction",
+      error,
+      "Failed to get circuits"
+    )
   }
 }
 
@@ -237,7 +251,7 @@ export async function getHubCircuitsAction(): Promise<
     }
   } catch (error) {
     console.error("Error getting hub circuits:", error)
-    return { isSuccess: false, message: "Failed to get hub circuits" }
+    throw loaderFailure("getHubCircuitsAction", error)
   }
 }
 
@@ -311,7 +325,11 @@ export async function getCircuitDetailsAction(
     }
   } catch (error) {
     console.error("Error getting circuit details:", error)
-    return { isSuccess: false, message: "Failed to get circuit details" }
+    return loaderFailureInBuild(
+      "getCircuitDetailsAction",
+      error,
+      "Failed to get circuit details"
+    )
   }
 }
 
@@ -353,7 +371,11 @@ export async function getCircuitAirportsAction(
     }
   } catch (error) {
     console.error("Error getting circuit airports:", error)
-    return { isSuccess: false, message: "Failed to get circuit airports" }
+    return loaderFailureInBuild(
+      "getCircuitAirportsAction",
+      error,
+      "Failed to get circuit airports"
+    )
   }
 }
 
@@ -395,7 +417,11 @@ export async function getCircuitAttractionsAction(
     }
   } catch (error) {
     console.error("Error getting circuit attractions:", error)
-    return { isSuccess: false, message: "Failed to get circuit attractions" }
+    return loaderFailureInBuild(
+      "getCircuitAttractionsAction",
+      error,
+      "Failed to get circuit attractions"
+    )
   }
 }
 
@@ -410,49 +436,45 @@ export async function getCircuitWithDetailsAction(
   locations?: SelectCircuitLocation[]
 }>> {
   try {
-    // Get circuit
-    const circuitResult = await getCircuitAction(id)
-    if (!circuitResult.isSuccess) {
-      return circuitResult
+    // The circuit is read directly rather than through getCircuitAction, so a
+    // failed read is told apart from a circuit that does not exist.
+    const circuit = await loadCachedCircuit(id)
+    if (!circuit) {
+      return { isSuccess: false, message: "Circuit not found" }
     }
 
-    const [
-      detailsResult,
-      airportsResult,
-      locationsResult,
-      attractionsResult,
-      transportInfo
-    ] = await Promise.all([
-      getCircuitDetailsAction(id),
-      getCircuitAirportsAction(id),
-      getCircuitLocationsAction(id),
-      getCircuitAttractionsAction(id),
-      loadCachedCircuitTransport(id)
-    ])
+    const [detailsRow, airportRows, locationsResult, attractions, transportInfo] =
+      await Promise.all([
+        loadCachedCircuitDetails(id),
+        loadCachedCircuitAirports(id),
+        getCircuitLocationsAction(id),
+        loadCachedCircuitAttractions(id),
+        loadCachedCircuitTransport(id)
+      ])
 
-    const details = detailsResult.isSuccess ? detailsResult.data : undefined
-    const airports = airportsResult.isSuccess
-      ? airportsResult.data.map(location => ({
-          id: location.id,
-          circuitId: location.circuitId,
-          code: location.placeId || "",
-          name: location.name,
-          distance: location.distanceFromCircuit?.toString() || "0",
-          transferTime: location.transferTime || "Unknown",
-          latitude: location.latitude.toString(),
-          longitude: location.longitude.toString(),
-          createdAt: location.createdAt,
-          updatedAt: location.updatedAt
-        }))
+    // A circuit without a details row is normal; a failed read already threw.
+    const details = detailsRow ?? undefined
+    const airports = airportRows.map(location => ({
+      id: location.id,
+      circuitId: location.circuitId,
+      code: location.placeId || "",
+      name: location.name,
+      distance: location.distanceFromCircuit?.toString() || "0",
+      transferTime: location.transferTime || "Unknown",
+      latitude: location.latitude.toString(),
+      longitude: location.longitude.toString(),
+      createdAt: location.createdAt,
+      updatedAt: location.updatedAt
+    }))
+    const locations = locationsResult.isSuccess
+      ? locationsResult.data
       : undefined
-    const locations = locationsResult.isSuccess ? locationsResult.data : undefined
-    const attractions = attractionsResult.isSuccess ? attractionsResult.data : undefined
 
     return {
       isSuccess: true,
       message: "Circuit with details retrieved successfully",
       data: {
-        ...circuitResult.data,
+        ...circuit,
         details,
         airports,
         locations,
@@ -462,7 +484,7 @@ export async function getCircuitWithDetailsAction(
     }
   } catch (error) {
     console.error("Error getting circuit with details:", error)
-    return { isSuccess: false, message: "Failed to get circuit with details" }
+    throw loaderFailure("getCircuitWithDetailsAction", error)
   }
 }
 

@@ -7,6 +7,7 @@ import { eq } from "drizzle-orm"
 import { OpenF1Client } from "@/services/openf1/client"
 import { RaceMapper } from "@/services/openf1/race-mapper"
 import { transformSession } from "@/types/openf1-types"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 export interface SessionSchedule {
   id: string
@@ -62,6 +63,10 @@ export async function getSessionSchedulesAction(
     }
   } catch (error) {
     console.error("Error getting session schedules:", error)
-    return { isSuccess: false, message: "Failed to get session schedules" }
+    return loaderFailureInBuild(
+      "getSessionSchedulesAction",
+      error,
+      "Failed to get session schedules"
+    )
   }
 } 

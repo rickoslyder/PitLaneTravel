@@ -9,6 +9,7 @@ import {
 import { ActionState } from "@/types"
 import { and, asc, desc, eq, gte, lte } from "drizzle-orm"
 import { addDays, differenceInDays, isBefore } from "date-fns"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 const VISUAL_CROSSING_API_KEY = process.env.VISUAL_CROSSING_API_KEY
 
@@ -41,7 +42,11 @@ export async function getWeatherForRaceAction(
     }
   } catch (error) {
     console.error("Error fetching weather:", error)
-    return { isSuccess: false, message: "Failed to fetch weather data" }
+    return loaderFailureInBuild(
+      "getWeatherForRaceAction",
+      error,
+      "Failed to fetch weather data"
+    )
   }
 }
 
@@ -99,7 +104,11 @@ export async function getRaceWeatherAction(
     }
   } catch (error) {
     console.error("Error getting weather:", error)
-    return { isSuccess: false, message: "Failed to get weather data" }
+    return loaderFailureInBuild(
+      "getRaceWeatherAction",
+      error,
+      "Failed to get weather data"
+    )
   }
 }
 

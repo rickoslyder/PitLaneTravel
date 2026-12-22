@@ -5,6 +5,7 @@ import { getHubCircuitsAction } from "@/actions/db/circuits-actions"
 import { getCircuitLocationsAction } from "@/actions/db/circuit-locations-actions"
 import { getGrandstandsByCircuitAction } from "@/actions/db/grandstands-actions"
 import { getRacesAction } from "@/actions/db/races-actions"
+import { requireLoaded } from "@/lib/data-loader-error"
 import { getTransportInfoByCircuitAction } from "@/actions/db/transport-info-actions"
 import { CircuitHubView } from "@/components/circuits/circuit-hub-view"
 import { buildCircuitHub, circuitHubSeo } from "@/lib/circuit-hub-data"
@@ -25,11 +26,14 @@ export const revalidate = 3600
 
 export async function generateStaticParams() {
   const slugs = new Set(listCircuitTravelContentSlugs())
-  const circuits = await getHubCircuitsAction()
-  if (circuits.isSuccess) {
-    for (const entry of circuits.data) {
-      slugs.add(slugify(entry.name))
-    }
+  // A failed read throws and fails the build, rather than silently skipping
+  // every stored circuit's page.
+  const circuits = requireLoaded(
+    "getHubCircuitsAction",
+    await getHubCircuitsAction()
+  )
+  for (const entry of circuits) {
+    slugs.add(slugify(entry.name))
   }
   return [...slugs].map(slug => ({ slug }))
 }
@@ -44,9 +48,11 @@ export async function generateStaticParams() {
  * under a burst of hub requests, to hit the function time limit.
  */
 const loadHub = cache(async (slug: string) => {
-  const circuits = await getHubCircuitsAction()
-  if (!circuits.isSuccess) throw new Error(circuits.message)
-  const circuit = circuits.data.find(entry => slugify(entry.name) === slug)
+  const circuits = requireLoaded(
+    "getHubCircuitsAction",
+    await getHubCircuitsAction()
+  )
+  const circuit = circuits.find(entry => slugify(entry.name) === slug)
   if (!circuit) return null
 
   const [races, grandstands, locations, transport] = await Promise.all([
@@ -55,17 +61,16 @@ const loadHub = cache(async (slug: string) => {
     getCircuitLocationsAction(circuit.id),
     getTransportInfoByCircuitAction(circuit.id)
   ])
-  if (!races.isSuccess) throw new Error(races.message)
 
   const hub = buildCircuitHub({
     circuit,
-    races: races.data,
-    grandstands: grandstands.isSuccess ? grandstands.data : [],
-    locations: locations.isSuccess ? locations.data : [],
-    transport: transport.isSuccess ? transport.data : [],
+    races: requireLoaded("getRacesAction", races),
+    grandstands: requireLoaded("getGrandstandsByCircuitAction", grandstands),
+    locations: requireLoaded("getCircuitLocationsAction", locations),
+    transport: requireLoaded("getTransportInfoByCircuitAction", transport),
     now: new Date()
   })
-  const circuitPicker = listedHubCircuits(circuits.data, new Map())
+  const circuitPicker = listedHubCircuits(circuits, new Map())
     .map(entry => ({
       name: entry.name,
       slug: slugify(entry.name),

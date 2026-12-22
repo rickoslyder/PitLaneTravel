@@ -7,6 +7,7 @@ import { circuitsCrumb, homeCrumb } from "@/lib/breadcrumbs"
 import { getCircuitsAction } from "@/actions/db/circuits-actions"
 import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { siteCopy } from "@/config/site-copy"
+import { requireLoaded } from "@/lib/data-loader-error"
 import { GrandstandHubCard } from "@/components/grandstands/grandstand-hub-card"
 import { mergeSeedGrandstands } from "@/lib/grandstand-seed-fallback"
 import { getPackagesAvailability } from "@/lib/packages-availability"
@@ -23,13 +24,15 @@ export const metadata: Metadata = {
 }
 
 export default async function GrandstandsPage() {
-  const [{ data: dbCircuits }, { data: allCircuits }, availability] =
-    await Promise.all([
-      getCircuitsWithGrandstandsAction(),
-      getCircuitsAction(),
-      getPackagesAvailability()
-    ])
-  const circuits = mergeSeedGrandstands(dbCircuits ?? [], allCircuits ?? [])
+  const [dbCircuits, allCircuits, availability] = await Promise.all([
+    getCircuitsWithGrandstandsAction(),
+    getCircuitsAction(),
+    getPackagesAvailability()
+  ])
+  const circuits = mergeSeedGrandstands(
+    requireLoaded("getCircuitsWithGrandstandsAction", dbCircuits),
+    requireLoaded("getCircuitsAction", allCircuits)
+  )
   const hasContent = circuits.length > 0
   const copy = siteCopy(availability.siteWide)
 

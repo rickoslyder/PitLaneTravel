@@ -12,6 +12,7 @@ import {
   assertOwnershipOrAdmin,
   AuthError
 } from "@/lib/auth"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 // Shared types and utilities
 interface FlightDetails {
@@ -190,7 +191,11 @@ export async function getFlightBookingByIdAction(
     }
   } catch (error) {
     console.error("Error getting flight booking:", error)
-    return { isSuccess: false, message: "Failed to get flight booking" }
+    return loaderFailureInBuild(
+      "getFlightBookingByIdAction",
+      error,
+      "Failed to get flight booking"
+    )
   }
 }
 
@@ -216,7 +221,11 @@ export async function getUserFlightBookingsAction(
       return { isSuccess: false, message: error.message }
     }
     console.error("Error getting user flight bookings:", error)
-    return { isSuccess: false, message: "Failed to get user flight bookings" }
+    return loaderFailureInBuild(
+      "getUserFlightBookingsAction",
+      error,
+      "Failed to get user flight bookings"
+    )
   }
 }
 
@@ -239,7 +248,11 @@ export async function getRaceFlightBookingsAction(
     }
   } catch (error) {
     console.error("Error getting race flight bookings:", error)
-    return { isSuccess: false, message: "Failed to get race flight bookings" }
+    return loaderFailureInBuild(
+      "getRaceFlightBookingsAction",
+      error,
+      "Failed to get race flight bookings"
+    )
   }
 }
 
@@ -272,7 +285,11 @@ export async function getPendingFlightBookingsAction(
       return { isSuccess: false, message: error.message }
     }
     console.error("Error getting pending flight bookings:", error)
-    return { isSuccess: false, message: "Failed to get pending flight bookings" }
+    return loaderFailureInBuild(
+      "getPendingFlightBookingsAction",
+      error,
+      "Failed to get pending flight bookings"
+    )
   }
 }
 
@@ -425,7 +442,11 @@ export async function getTripFlightBookingsAction(
     }
   } catch (error) {
     console.error("Error getting trip flight bookings:", error)
-    return { isSuccess: false, message: "Failed to get trip flight bookings" }
+    return loaderFailureInBuild(
+      "getTripFlightBookingsAction",
+      error,
+      "Failed to get trip flight bookings"
+    )
   }
 }
 
@@ -483,7 +504,11 @@ export async function getFlightBookingByReferenceAction(
     }
   } catch (error) {
     console.error("Error getting flight booking:", error)
-    return { isSuccess: false, message: "Failed to get flight booking" }
+    return loaderFailureInBuild(
+      "getFlightBookingByReferenceAction",
+      error,
+      "Failed to get flight booking"
+    )
   }
 }
 

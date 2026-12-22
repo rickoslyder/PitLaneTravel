@@ -6,6 +6,7 @@ import { ActionState } from "@/types"
 import { eq, and, or } from "drizzle-orm"
 import { relations } from "drizzle-orm"
 import { requireAuth, assertOwnershipOrAdmin, AuthError } from "@/lib/auth"
+import { loaderFailure, loaderFailureInBuild } from "@/lib/data-loader-error"
 
 // Define relations
 const tripRelations = relations(tripsTable, ({ one }) => ({
@@ -98,7 +99,9 @@ export async function getTripAction(
       return { isSuccess: false, message: error.message }
     }
     console.error("Error getting trip:", error)
-    return { isSuccess: false, message: "Failed to get trip" }
+    // Only the trip page calls this, so a database failure throws instead of
+    // reading as "not found". A missing or foreign trip is the envelope above.
+    throw loaderFailure("getTripAction", error)
   }
 }
 
@@ -136,7 +139,11 @@ export async function getUserTripsAction(
       return { isSuccess: false, message: error.message }
     }
     console.error("Error getting trips:", error)
-    return { isSuccess: false, message: "Failed to get trips" }
+    return loaderFailureInBuild(
+      "getUserTripsAction",
+      error,
+      "Failed to get trips"
+    )
   }
 }
 
@@ -167,7 +174,11 @@ export async function getUserTripForRaceAction(
       return { isSuccess: false, message: error.message }
     }
     console.error("Error getting trip for race:", error)
-    return { isSuccess: false, message: "Failed to get trip for race" }
+    return loaderFailureInBuild(
+      "getUserTripForRaceAction",
+      error,
+      "Failed to get trip for race"
+    )
   }
 }
 

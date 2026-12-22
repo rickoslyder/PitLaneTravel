@@ -4,6 +4,7 @@ import { AuthError, requireAdmin } from "@/lib/auth"
 import { loadAdminNewsletterOverview } from "@/lib/newsletter/admin-overview"
 import type { AdminNewsletterOverview } from "@/lib/newsletter/admin-overview-model"
 import type { ActionState } from "@/types"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 export async function getAdminNewsletterOverviewAction(): Promise<
   ActionState<AdminNewsletterOverview>
@@ -26,9 +27,10 @@ export async function getAdminNewsletterOverviewAction(): Promise<
     }
   } catch (error) {
     console.error("[newsletter/admin] Overview action failed:", error)
-    return {
-      isSuccess: false,
-      message: "Failed to load newsletter overview"
-    }
+    return loaderFailureInBuild(
+      "getAdminNewsletterOverviewAction",
+      error,
+      "Failed to load newsletter overview"
+    )
   }
 }

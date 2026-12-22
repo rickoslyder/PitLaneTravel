@@ -23,6 +23,7 @@ import {
   revalidatePublicPaths,
   revalidatePublicTags
 } from "@/lib/public-cache"
+import { loaderFailure } from "@/lib/data-loader-error"
 
 function revalidateGrandstandCaches() {
   revalidatePublicTags(
@@ -86,7 +87,7 @@ export async function getGrandstandsByCircuitAction(
     }
   } catch (error) {
     console.error("Error getting grandstands:", error)
-    return { isSuccess: false, message: "Failed to get grandstands" }
+    throw loaderFailure("getGrandstandsByCircuitAction", error)
   }
 }
 
@@ -108,7 +109,7 @@ export async function getCircuitsWithGrandstandsAction(): Promise<
     }
   } catch (error) {
     console.error("Error getting circuits with grandstands:", error)
-    return { isSuccess: false, message: "Failed to get circuits with grandstands" }
+    throw loaderFailure("getCircuitsWithGrandstandsAction", error)
   }
 }
 
