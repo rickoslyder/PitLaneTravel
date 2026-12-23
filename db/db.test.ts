@@ -82,7 +82,7 @@ describe("db lazy DATABASE_URL boundary", () => {
       idle_timeout: 5,
       connect_timeout: 10,
       prepare: false,
-      max_pipeline: 0
+      max_pipeline: 1
     })
   })
 
@@ -93,21 +93,21 @@ describe("db lazy DATABASE_URL boundary", () => {
       idle_timeout: 5,
       connect_timeout: 10,
       prepare: false,
-      max_pipeline: 0
+      max_pipeline: 1
     })
     expect(getPoolOptions({ NEXT_PHASE: "phase-production-server" })).toEqual({
       max: 3,
       idle_timeout: 10,
       connect_timeout: 10,
       prepare: false,
-      max_pipeline: 0
+      max_pipeline: 1
     })
     expect(getPoolOptions({})).toEqual({
       max: 3,
       idle_timeout: 10,
       connect_timeout: 10,
       prepare: false,
-      max_pipeline: 0
+      max_pipeline: 1
     })
   })
   it("recycles the build pool on request and never touches the runtime pool", async () => {
@@ -138,18 +138,18 @@ describe("db lazy DATABASE_URL boundary", () => {
     expect(postgres).toHaveBeenCalledTimes(2)
   })
 
-  it("disables query pipelining on both the runtime and build pools", async () => {
+  it("limits query pipelining to one query in flight on both the runtime and build pools", async () => {
     const { getPoolOptions } = await import("./db")
-    expect(getPoolOptions({}).max_pipeline).toBe(0)
+    expect(getPoolOptions({}).max_pipeline).toBe(1)
     expect(
       getPoolOptions({ NEXT_PHASE: "phase-production-server" }).max_pipeline
-    ).toBe(0)
+    ).toBe(1)
     expect(
       getPoolOptions({ NEXT_PHASE: "phase-production-build" }).max_pipeline
-    ).toBe(0)
+    ).toBe(1)
   })
 
-  it("passes max_pipeline 0 to the postgres client at runtime", async () => {
+  it("passes max_pipeline 1 to the postgres client at runtime", async () => {
     process.env.DATABASE_URL = "postgres://present.invalid/db"
     const client = { end: vi.fn() }
     const postgres = vi.fn((..._args: unknown[]) => client)
@@ -162,7 +162,7 @@ describe("db lazy DATABASE_URL boundary", () => {
     expect(postgres).toHaveBeenCalledTimes(1)
     expect(postgres.mock.calls[0]?.[1]).toMatchObject({
       prepare: false,
-      max_pipeline: 0
+      max_pipeline: 1
     })
   })
 })

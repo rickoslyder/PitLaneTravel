@@ -36,7 +36,7 @@ const poolOptions = {
   idle_timeout: 10,
   connect_timeout: 10,
   prepare: false,
-  max_pipeline: 0
+  max_pipeline: 1
 }
 
 // `next build` fans out static prerendering across worker processes. Each
@@ -50,7 +50,7 @@ const buildPoolOptions = {
   idle_timeout: 5,
   connect_timeout: 10,
   prepare: false,
-  max_pipeline: 0
+  max_pipeline: 1
 }
 
 export function getPoolOptions(
@@ -68,11 +68,16 @@ export function getPoolOptions(
 // Through the transaction-mode pooler, one lost or reordered response would
 // hand every later query on that connection the previous query's rows, which
 // fits the misdelivered reads seen in production (circuit rows decoded as
-// grandstand joins or race-history rows). max_pipeline: 0 sends a connection's
-// next query only after the current one finishes, so responses cannot be
-// matched to the wrong query. Queries then queue per connection instead of
-// pipelining. postgres-js reads this option (and PGMAX_PIPELINE) but its type
-// declarations omit it, so it is declared here.
+// grandstand joins or race-history rows). max_pipeline: 1 lets a connection
+// have only one query in flight (the next is sent after the current one
+// finishes), so responses cannot be matched to the wrong query. Queries then
+// queue per connection instead of pipelining. It is 1 rather than 0 because
+// postgres-js runs a query's onexecute hook only while sent.length <
+// max_pipeline; with 0 that hook never runs, and sql.begin() (which
+// db.transaction() uses) relies on it to reserve the connection, so every
+// transaction failed with UNSAFE_TRANSACTION. postgres-js reads this option
+// (and PGMAX_PIPELINE) but its type declarations omit it, so it is declared
+// here.
 type PoolOptions = NonNullable<Parameters<typeof postgres>[1]> & {
   max_pipeline: number
 }
