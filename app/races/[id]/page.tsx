@@ -1,4 +1,5 @@
 import { cache } from "react"
+import "@/styles/display-headings.css"
 import { Suspense } from "react"
 import {
   getRaceByIdAction,
@@ -306,7 +307,7 @@ export default async function RacePage({ params }: RacePageProps) {
   })
 
   return (
-    <div className="w-full">
+    <div className="display-headings w-full">
       {heroPreload ? (
         <link
           rel="preload"

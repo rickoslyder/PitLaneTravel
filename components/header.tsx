@@ -23,6 +23,16 @@ import { isScrolledFromTop } from "@/lib/scroll-signals"
 import { activePrimaryHref, primaryNav } from "@/lib/site-nav"
 import { usePathname } from "next/navigation"
 
+/** Widths are the measured Sign up button, and Log in plus Sign up from 1024px. */
+const AUTH_SLOT_CSS = `
+[data-auth-slot]{display:grid;align-items:center;justify-items:end;height:2.75rem}
+[data-auth-slot-placeholder]{display:block;grid-area:1/1;height:2.75rem;width:4.65625rem}
+[data-auth-slot-content]{display:flex;align-items:center;gap:.5rem;grid-area:1/1}
+@media (min-width:640px){[data-auth-slot-placeholder]{width:5.15625rem}}
+@media (min-width:1024px){[data-auth-slot-placeholder]{width:11.65rem}[data-auth-slot-content]{gap:1rem}}
+@media (max-width:359px){[data-auth-slot]{margin-right:-.5rem}[data-auth-slot-placeholder]{display:none}}
+`
+
 export default function Header() {
   const links = primaryNav
   const pathname = usePathname()
@@ -189,47 +199,58 @@ export default function Header() {
         <div className="flex h-11 items-center gap-2 lg:gap-4">
           <ThemeSwitcher />
 
-          {hasMounted && (
-            <>
-              <SignedOut>
-                <div className="hidden lg:block">
-                  <SignInButton>
-                    <Button
-                      variant="outline"
-                      className="h-11 px-4 text-sm lg:text-base"
-                    >
-                      Log in
+          {/* The auth slot keeps its width from the first render. The server
+              HTML and the first client render hold an empty placeholder of the
+              same size as the Sign up button (Log in and Sign up from 1024px),
+              so the theme and menu buttons do not move when Clerk loads and the
+              real buttons mount. Under 360px the Sign up button is hidden, so
+              the slot is empty and a negative margin cancels its flex gap.
+              The slot's rules are inline, not utility classes: /races loads
+              its full stylesheet after first paint, and the width has to be in
+              place before then. */}
+          <style>{AUTH_SLOT_CSS}</style>
+          <div data-auth-slot="">
+            <span aria-hidden="true" data-auth-slot-placeholder="" />
+            {hasMounted && (
+              <div data-auth-slot-content="">
+                <SignedOut>
+                  <div className="hidden lg:block">
+                    <SignInButton>
+                      <Button
+                        variant="outline"
+                        className="h-11 px-4 text-sm lg:text-base"
+                      >
+                        Log in
+                      </Button>
+                    </SignInButton>
+                  </div>
+
+                  <SignUpButton>
+                    <Button className="bg-foreground text-background hover:bg-foreground/90 hover:text-background h-11 whitespace-nowrap px-3 text-sm max-[359px]:hidden sm:px-4 lg:text-base">
+                      Sign up
                     </Button>
-                  </SignInButton>
-                </div>
+                  </SignUpButton>
+                </SignedOut>
 
-                <SignUpButton>
-                  <Button
-                    className="bg-foreground text-background hover:bg-foreground/90 hover:text-background h-11 whitespace-nowrap px-3 text-sm max-[359px]:hidden sm:px-4 lg:text-base"
-                  >
-                    Sign up
-                  </Button>
-                </SignUpButton>
-              </SignedOut>
-
-              <SignedIn>
-                <UserButton>
-                  <UserButton.MenuItems>
-                    <UserButton.Link
-                      label="My Trips"
-                      href="/trips"
-                      labelIcon={<Calendar className="size-4" />}
-                    />
-                    <UserButton.Link
-                      label="Trip Budget"
-                      href="/budget"
-                      labelIcon={<Wallet className="size-4" />}
-                    />
-                  </UserButton.MenuItems>
-                </UserButton>
-              </SignedIn>
-            </>
-          )}
+                <SignedIn>
+                  <UserButton>
+                    <UserButton.MenuItems>
+                      <UserButton.Link
+                        label="My Trips"
+                        href="/trips"
+                        labelIcon={<Calendar className="size-4" />}
+                      />
+                      <UserButton.Link
+                        label="Trip Budget"
+                        href="/budget"
+                        labelIcon={<Wallet className="size-4" />}
+                      />
+                    </UserButton.MenuItems>
+                  </UserButton>
+                </SignedIn>
+              </div>
+            )}
+          </div>
 
           <div className="lg:hidden">
             <Button
