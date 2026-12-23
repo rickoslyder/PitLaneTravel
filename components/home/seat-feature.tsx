@@ -5,6 +5,11 @@ import { INDYCAR_VENUES } from "@/content/indycar-venues"
 import { HOME_SEAT_FEATURE } from "@/content/home-seat-feature"
 import { INDYCAR_VENUE_PHOTOS } from "@/data/indycar-venue-photos"
 import { formatIsoCalendarDay } from "@/lib/race-datetime"
+import { withSmallCandidates } from "@/lib/optimized-image-srcset"
+
+/** Candidates for a 343 px phone figure at 1x to 3x; wide screens keep the stored files. */
+export const SEAT_PHOTO_SMALL_WIDTHS = [384, 640, 750, 828] as const
+export const SEAT_PHOTO_SIZES = "(min-width: 1024px) 592px, 100vw"
 
 /**
  * Real grandstand picks with prices. The band is left out when the race is no
@@ -46,8 +51,12 @@ export function SeatFeature({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={photo.src}
-              srcSet={photo.srcSet}
-              sizes="(min-width: 1024px) 592px, 100vw"
+              srcSet={withSmallCandidates(
+                photo.src,
+                photo.srcSet,
+                SEAT_PHOTO_SMALL_WIDTHS
+              )}
+              sizes={SEAT_PHOTO_SIZES}
               width={photo.width}
               height={photo.height}
               alt={photo.alt}

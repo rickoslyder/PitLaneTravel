@@ -189,47 +189,61 @@ export default function Header() {
         <div className="flex h-11 items-center gap-2 lg:gap-4">
           <ThemeSwitcher />
 
-          {hasMounted && (
-            <>
-              <SignedOut>
-                <div className="hidden lg:block">
-                  <SignInButton>
-                    <Button
-                      variant="outline"
-                      className="h-11 px-4 text-sm lg:text-base"
-                    >
-                      Log in
+          {/* The auth slot keeps its width from the first render. The server
+              HTML and the first client render hold an empty placeholder of the
+              same size as the Sign up button (Log in and Sign up from 1024px),
+              so the theme and menu buttons do not move when Clerk loads and the
+              real buttons mount. Under 360px the Sign up button is hidden, so
+              the slot is empty and a negative margin cancels its flex gap. */}
+          <div
+            data-auth-slot=""
+            className="grid h-11 items-center justify-items-end max-[359px]:-mr-2"
+          >
+            <span
+              aria-hidden="true"
+              data-auth-slot-placeholder=""
+              className="col-start-1 row-start-1 block h-11 w-[4.65625rem] max-[359px]:hidden sm:w-[5.15625rem] lg:w-[11.65rem]"
+            />
+            {hasMounted && (
+              <div className="col-start-1 row-start-1 flex items-center gap-2 lg:gap-4">
+                <SignedOut>
+                  <div className="hidden lg:block">
+                    <SignInButton>
+                      <Button
+                        variant="outline"
+                        className="h-11 px-4 text-sm lg:text-base"
+                      >
+                        Log in
+                      </Button>
+                    </SignInButton>
+                  </div>
+
+                  <SignUpButton>
+                    <Button className="bg-foreground text-background hover:bg-foreground/90 hover:text-background h-11 whitespace-nowrap px-3 text-sm max-[359px]:hidden sm:px-4 lg:text-base">
+                      Sign up
                     </Button>
-                  </SignInButton>
-                </div>
+                  </SignUpButton>
+                </SignedOut>
 
-                <SignUpButton>
-                  <Button
-                    className="bg-foreground text-background hover:bg-foreground/90 hover:text-background h-11 whitespace-nowrap px-3 text-sm max-[359px]:hidden sm:px-4 lg:text-base"
-                  >
-                    Sign up
-                  </Button>
-                </SignUpButton>
-              </SignedOut>
-
-              <SignedIn>
-                <UserButton>
-                  <UserButton.MenuItems>
-                    <UserButton.Link
-                      label="My Trips"
-                      href="/trips"
-                      labelIcon={<Calendar className="size-4" />}
-                    />
-                    <UserButton.Link
-                      label="Trip Budget"
-                      href="/budget"
-                      labelIcon={<Wallet className="size-4" />}
-                    />
-                  </UserButton.MenuItems>
-                </UserButton>
-              </SignedIn>
-            </>
-          )}
+                <SignedIn>
+                  <UserButton>
+                    <UserButton.MenuItems>
+                      <UserButton.Link
+                        label="My Trips"
+                        href="/trips"
+                        labelIcon={<Calendar className="size-4" />}
+                      />
+                      <UserButton.Link
+                        label="Trip Budget"
+                        href="/budget"
+                        labelIcon={<Wallet className="size-4" />}
+                      />
+                    </UserButton.MenuItems>
+                  </UserButton>
+                </SignedIn>
+              </div>
+            )}
+          </div>
 
           <div className="lg:hidden">
             <Button
