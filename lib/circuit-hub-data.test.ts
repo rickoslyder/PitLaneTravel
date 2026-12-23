@@ -676,6 +676,45 @@ describe("circuit hub series labelling", () => {
   })
 })
 
+describe("circuit hub seating order", () => {
+  const tied = (id: string, name: string): SelectGrandstand => ({
+    ...stand(),
+    id,
+    slug: id,
+    name,
+    viewRating: 4
+  })
+  const stands: SelectGrandstand[] = [
+    tied("stand-north", "North Grandstand"),
+    tied("stand-south", "South Grandstand"),
+    tied("stand-main", "Main Grandstand"),
+    {
+      ...stand(),
+      id: "stand-pit-wall",
+      slug: "stand-pit-wall",
+      name: "Pit Wall",
+      viewRating: 2
+    }
+  ]
+  const order = (rows: readonly SelectGrandstand[]) =>
+    buildCircuitHub(input({ grandstands: rows })).seating?.stands.map(
+      entry => entry.id
+    )
+
+  it("lists stands that share a view rating in one order, whichever way the database returns them", () => {
+    expect(order(stands)).toEqual([
+      "stand-main",
+      "stand-north",
+      "stand-south",
+      "stand-pit-wall"
+    ])
+    expect(order([...stands].reverse())).toEqual(order(stands))
+    expect(order([stands[2], stands[3], stands[0], stands[1]])).toEqual(
+      order(stands)
+    )
+  })
+})
+
 describe("circuit hub licensed hero", () => {
   const { hub, html } = render(
     input({
