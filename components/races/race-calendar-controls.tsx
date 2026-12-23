@@ -28,9 +28,12 @@ import {
 import type { RaceTiming } from "@/lib/race-calendar-window"
 import type { RaceDateInput } from "@/lib/race-datetime"
 
-/** Every chip is a 44px target. Padding is horizontal only, so height comes from min-h. */
+/**
+ * A 44px target on a phone. From 640px up the chip keeps its original 36px
+ * height, so the desktop calendar sits where it always did.
+ */
 const chipClass =
-  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-medium transition-colors"
+  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-medium transition-colors sm:min-h-0 sm:min-w-0 sm:py-1.5"
 
 const FilterSheet = dynamic(
   () => import("./FilterSheet").then(mod => mod.FilterSheet),

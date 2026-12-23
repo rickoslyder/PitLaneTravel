@@ -16,7 +16,7 @@ export function ViewSwitcher({ viewType, onViewChange }: ViewSwitcherProps) {
       <Button
         variant={viewType === "grid" ? "selected" : "ghost"}
         size="icon"
-        className="size-11"
+        className="size-11 sm:size-10"
         onClick={() => onViewChange("grid")}
         aria-label="Grid view"
         aria-pressed={viewType === "grid"}
@@ -26,7 +26,7 @@ export function ViewSwitcher({ viewType, onViewChange }: ViewSwitcherProps) {
       <Button
         variant={viewType === "list" ? "selected" : "ghost"}
         size="icon"
-        className="size-11"
+        className="size-11 sm:size-10"
         onClick={() => onViewChange("list")}
         aria-label="List view"
         aria-pressed={viewType === "list"}

@@ -67,8 +67,8 @@ export const racesCriticalClassMarkup = `
 <div class="bg-card text-card-foreground mx-auto max-w-7xl rounded-lg border p-2 shadow-sm shadow sm:p-6">
 <h2 class="mb-6 text-center text-2xl font-bold"></h2>
 <div class="mb-2 flex flex-wrap justify-center gap-2 sm:mb-6">
-<button class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-medium transition-colors bg-primary text-primary-foreground border-transparent"></button>
-<button class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-medium transition-colors bg-background hover:bg-muted"></button>
+<button class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-medium transition-colors sm:min-h-0 sm:min-w-0 sm:py-1.5 bg-primary text-primary-foreground border-transparent"></button>
+<button class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-medium transition-colors sm:min-h-0 sm:min-w-0 sm:py-1.5 bg-background hover:bg-muted"></button>
 <button class="bg-foreground text-background border-transparent"></button>
 <div class="mb-3 flex flex-wrap justify-center gap-2 sm:mb-6"></div>
 <button class="bg-background text-foreground hover:bg-muted"></button>
@@ -78,13 +78,13 @@ export const racesCriticalClassMarkup = `
 <div class="flex min-w-[10.5rem] flex-1 items-center gap-2 sm:flex-none sm:gap-3">
 <div class="relative flex-1">
 <svg class="text-muted-foreground absolute left-2.5 top-1/2 size-4 -translate-y-1/2 sm:left-3"></svg>
-<input class="border-input bg-background placeholder:text-muted-foreground flex h-11 w-full rounded-md border px-3 py-2 text-base pl-8 pr-2 sm:pl-9 sm:pr-3 md:text-sm" />
+<input class="border-input bg-background placeholder:text-muted-foreground flex h-11 w-full rounded-md border px-3 py-2 text-base pl-8 pr-2 sm:h-10 sm:pl-9 sm:pr-3 md:text-sm" />
 </div>
-<button class="border-input bg-background inline-flex size-11 items-center justify-center rounded-md border"></button>
+<button class="border-input bg-background inline-flex size-11 items-center justify-center rounded-md border sm:size-10"></button>
 </div>
 <div class="flex items-center gap-1 sm:gap-2">
-<button class="bg-primary text-primary-foreground inline-flex size-11 items-center justify-center rounded-md text-sm font-medium"></button>
-<button class="hover:bg-accent hover:text-accent-foreground inline-flex size-11 items-center justify-center rounded-md"></button>
+<button class="bg-primary text-primary-foreground inline-flex size-11 items-center justify-center rounded-md text-sm font-medium sm:size-10"></button>
+<button class="hover:bg-accent hover:text-accent-foreground inline-flex size-11 sm:size-10 items-center justify-center rounded-md"></button>
 </div>
 </div>
 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

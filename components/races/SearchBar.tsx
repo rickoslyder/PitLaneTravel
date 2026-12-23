@@ -30,7 +30,7 @@ export function SearchBar({
           type="search"
           placeholder="Search races"
           aria-label="Search races"
-          className="h-11 pl-8 pr-2 sm:pl-9 sm:pr-3"
+          className="h-11 pl-8 pr-2 sm:h-10 sm:pl-9 sm:pr-3"
           value={searchQuery}
           onChange={e => onSearchChange(e.target.value)}
         />
@@ -39,7 +39,7 @@ export function SearchBar({
         variant="outline"
         size="icon"
         onClick={onFilterClick}
-        className="relative size-11"
+        className="relative size-11 sm:size-10"
         aria-label="Filter races"
       >
         <Filter className="size-4" />

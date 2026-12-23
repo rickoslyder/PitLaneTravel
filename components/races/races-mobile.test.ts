@@ -10,7 +10,10 @@ import {
 } from "@/components/races/race-listing-card-view"
 import { SeriesBadge } from "@/components/series/series-badge"
 import { racesCriticalCss } from "@/lib/races-critical-css"
-import { racesBreadcrumbTapTarget } from "@/lib/races-critical-css-build"
+import {
+  racesBreadcrumbTapTarget,
+  racesFirstCardClearOfBar
+} from "@/lib/races-critical-css-build"
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() })
@@ -161,17 +164,21 @@ describe("/races filter controls", () => {
     for (const [, classes] of chips) {
       expect(classes).toContain("min-h-11")
       expect(classes).toContain("min-w-11")
-      expect(classes).not.toContain("py-1.5")
+      expect(classes).not.toMatch(/(^|\s)py-1\.5/)
+      // From 640px the chip keeps its old 36px height.
+      expect(classes).toContain("sm:min-h-0")
     }
     expect(html).toMatch(/<input[^>]*class="[^"]*\bh-11\b/)
-    expect(html).not.toMatch(/<input[^>]*class="[^"]*\bh-10\b/)
+    expect(html).not.toMatch(/<input[^>]*class="[^"]*(?<![:\w-])h-10\b/)
+    expect(html).toMatch(/<input[^>]*class="[^"]*\bsm:h-10\b/)
     for (const label of ["Filter races", "Grid view", "List view"]) {
       const button = html.match(
         new RegExp(`<button[^>]*aria-label="${label}"[^>]*>`)
       )
       expect(button, label).not.toBeNull()
       expect(button![0]).toMatch(/\bsize-11\b/)
-      expect(button![0]).not.toMatch(/\bsize-10\b/)
+      expect(button![0]).not.toMatch(/(?<![:\w-])size-10\b/)
+      expect(button![0]).toMatch(/\bsm:size-10\b/)
     }
   })
 })
@@ -241,6 +248,14 @@ describe("/races intro and breadcrumb", () => {
     ]) {
       expect(racesCriticalCss, rule).toContain(rule)
     }
+  })
+
+  it("keeps the first card's credit chip clear of the bar while it shows", () => {
+    expect(racesFirstCardClearOfBar).toContain("data-analytics-consent-bar")
+    expect(racesFirstCardClearOfBar).toContain("max-width: 639px")
+    expect(racesCriticalCss).toContain(
+      "html:has([data-analytics-consent-bar]) [data-race-view]{padding-top:4.5rem}"
+    )
   })
 
   it("gives the credit chip a 44px target on /races without resizing the pill", () => {

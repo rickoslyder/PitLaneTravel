@@ -67,6 +67,18 @@ export const racesBreadcrumbTapTarget = `
 [data-races-listing] [data-site-breadcrumb] a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 `
 
+/**
+ * On a phone with the first-visit bar showing, the compact controls pull the
+ * first card up until its photo credit chip would sit half under the bar.
+ * Keep the card where it was, below the fold, until the bar is answered. The
+ * extra room goes after the results line, so the controls stay compact.
+ */
+export const racesFirstCardClearOfBar = `
+@media (max-width: 639px) {
+  html:has([data-analytics-consent-bar]) [data-race-view]{padding-top:4.5rem}
+}
+`
+
 /** Light tokens plus the races consent rules. Series-page rules stay out; dark tokens are added after the build. */
 export function racesCriticalGlobals(css: string): {
   root: string
@@ -95,7 +107,7 @@ export function racesCriticalGlobals(css: string): {
     css.slice(gutterAt, gutterOpen) + balancedBlock(css, gutterOpen)
   return {
     root: `${rootRule}\n${gutter}`,
-    consent: `${bodyPad}\n${media}\n${shortPhoneHeroMargin}\n${racesBreadcrumbTapTarget}`
+    consent: `${bodyPad}\n${media}\n${shortPhoneHeroMargin}\n${racesBreadcrumbTapTarget}\n${racesFirstCardClearOfBar}`
   }
 }
 
