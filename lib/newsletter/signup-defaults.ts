@@ -206,6 +206,13 @@ const GUIDE_DEFAULTS_BY_SLUG: ReadonlyMap<
     }
   ],
   [
+    "chinese-grand-prix-2027-tickets-travel-guide",
+    {
+      heading: "Get Shanghai International Circuit updates",
+      preselected: ["circuit:shanghai-international-circuit"]
+    }
+  ],
+  [
     "honda-indy-200-mid-ohio-2027-planner",
     {
       heading: "Get Mid-Ohio Sports Car Course updates",

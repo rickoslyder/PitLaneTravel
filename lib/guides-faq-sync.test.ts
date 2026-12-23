@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { azerbaijanGp2027Faq } from "@/data/guides/azerbaijan-grand-prix-2027-faq"
+import { chineseGrandPrix2027Faq } from "@/data/guides/chinese-grand-prix-2027-tickets-travel-guide-faq"
 import { f1TicketSaleFaq } from "@/data/guides/f1-2027-ticket-on-sale-faq"
 import { hondaIndy200MidOhio2027Faq } from "@/data/guides/honda-indy-200-mid-ohio-2027-planner-faq"
 import { indianapolis5002027FirstTimerFaq } from "@/data/guides/indianapolis-500-2027-first-timer-guide-faq"
@@ -45,6 +46,10 @@ describe("2027 ticket guide FAQ sync", () => {
       {
         slug: "azerbaijan-grand-prix-2027-tickets-travel",
         faq: azerbaijanGp2027Faq
+      },
+      {
+        slug: "chinese-grand-prix-2027-tickets-travel-guide",
+        faq: chineseGrandPrix2027Faq
       },
       {
         slug: "indianapolis-500-2027-first-timer-guide",

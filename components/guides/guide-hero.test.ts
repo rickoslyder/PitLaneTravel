@@ -22,6 +22,7 @@ const HERO_KINDS: Readonly<Record<string, GuideHeroModel["kind"]>> = {
   // One venue: the circuit's credited photograph.
   "24-hours-of-le-mans-2027-first-timer-guide": "venue",
   "6-hours-of-spa-2027-tickets-planner": "venue",
+  "chinese-grand-prix-2027-tickets-travel-guide": "venue",
   "honda-indy-200-mid-ohio-2027-planner": "venue",
   "indycar-phoenix-2027-planner": "venue",
   "motogp-sachsenring-2027-tickets-travel-guide": "venue",

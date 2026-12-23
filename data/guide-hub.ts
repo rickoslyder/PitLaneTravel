@@ -30,6 +30,10 @@ export const GUIDE_HUB: Readonly<Record<string, GuideHubEntry>> = {
     series: "f1",
     circuitSlug: "baku-city-circuit"
   },
+  "chinese-grand-prix-2027-tickets-travel-guide": {
+    series: "f1",
+    circuitSlug: "shanghai-international-circuit"
+  },
   "f1-2027-ticket-on-sale-dates": { series: "f1" },
   "f1-hospitality-vs-grandstand-2027": { series: "f1" },
   "f1-race-trip-cost-2027": { series: "f1" },

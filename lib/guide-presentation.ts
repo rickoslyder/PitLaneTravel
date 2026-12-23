@@ -18,6 +18,7 @@ import type { CircuitPhotoSlot } from "@/data/circuit-photos"
 import type { IndyCarPhotoSlot } from "@/data/indycar-venue-photos"
 import { leMans2027FirstTimerPresentation } from "@/data/guides/24-hours-of-le-mans-2027-first-timer-guide-presentation"
 import { motogpWecFormulaETicketSalesPresentation } from "@/data/guides/2027-ticket-on-sale-dates-motogp-wec-formula-e-presentation"
+import { chineseGrandPrix2027Presentation } from "@/data/guides/chinese-grand-prix-2027-tickets-travel-guide-presentation"
 import { f1HospitalityVsGrandstand2027Presentation } from "@/data/guides/f1-hospitality-vs-grandstand-2027-presentation"
 import { indycarPhoenix2027PlannerPresentation } from "@/data/guides/indycar-phoenix-2027-planner-presentation"
 import { indycarRaceTripCost2027Presentation } from "@/data/guides/indycar-race-trip-cost-2027-presentation"
@@ -209,6 +210,8 @@ const PRESENTATIONS: Readonly<Record<string, GuidePresentation>> = {
   "24-hours-of-le-mans-2027-first-timer-guide":
     leMans2027FirstTimerPresentation,
   "6-hours-of-spa-2027-tickets-planner": spa2027TicketsPlannerPresentation,
+  "chinese-grand-prix-2027-tickets-travel-guide":
+    chineseGrandPrix2027Presentation,
   "f1-hospitality-vs-grandstand-2027":
     f1HospitalityVsGrandstand2027Presentation,
   "f1-race-trip-cost-2027": f1RaceTripCost2027Presentation,
