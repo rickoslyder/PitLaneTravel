@@ -8,7 +8,8 @@ import {
 import { resolveGuideHero } from "@/components/guides/guide-hero"
 import { resolveGuidePhoto } from "@/lib/guide-photos"
 import { getGuide, listGuides } from "@/lib/guides"
-import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
+import { IMAGE_CREDIT_PHOTOS, photographFileKey } from "@/lib/image-credits"
+import { guideFigurePhotoCredits } from "@/components/guides/guide-figures"
 
 function rowsFor(sourcePageUrl: string) {
   return IMAGE_CREDIT_PHOTOS.filter(row => row.commonsUrl === sourcePageUrl)
@@ -73,6 +74,42 @@ describe("the credits list names the guides that show a photograph", () => {
       expect(row.alt.length).toBeGreaterThan(20)
     }
     expect(rows.length).toBeGreaterThan(2)
+  })
+
+  it("lists every photograph a guide figure credits in its caption", () => {
+    const credits = guideFigurePhotoCredits()
+    expect(credits.length).toBeGreaterThan(3)
+    for (const figure of credits) {
+      const row = IMAGE_CREDIT_PHOTOS.find(
+        entry =>
+          photographFileKey(entry.commonsUrl) ===
+          photographFileKey(figure.commonsUrl)
+      )
+      // A photograph another page already lists gains this page as a use.
+      expect(row, `${figure.routeKey}: ${figure.id}`).toBeDefined()
+      expect(row!.usedOn, `${figure.routeKey}: ${figure.id}`).toContainEqual({
+        href: `/guides/${figure.routeKey}`,
+        name: getGuide(figure.routeKey.split("/")[0])!.title
+      })
+    }
+    // These three are listed for their guide alone: no other page had them.
+    for (const id of [
+      "hero-yas-sunset",
+      "hero-maiden-tower",
+      "b3-bulvar-night"
+    ]) {
+      const figure = credits.find(entry => entry.id === id)
+      expect(figure, id).toBeDefined()
+      const row = IMAGE_CREDIT_PHOTOS.find(
+        entry => entry.commonsUrl === figure!.commonsUrl
+      )!
+      expect(row.src, id).toBe(figure!.src)
+      expect(row.alt, id).toBe(figure!.alt)
+      expect(row.author, id).toBe(figure!.author)
+      expect(row.licence, id).toBe(figure!.licence)
+      expect(row.licenceUrl, id).toBe(figure!.licenceUrl)
+      expect(row.usedOn, id).toHaveLength(1)
+    }
   })
 
   it("has no file listed twice", () => {
