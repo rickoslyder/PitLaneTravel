@@ -151,6 +151,16 @@ const getRaceTicketsOnce = cache((raceId: string) =>
   getRaceTicketsAction(raceId)
 )
 
+// The hero and the details section both ask whether the race has ticket
+// listings, and the hub list is read for the hero's follow-on link and for the
+// circuit hub link. One read each per request keeps a race page's fan-out
+// small; a cold burst of race pages otherwise runs these twice per page.
+const getTicketListingsOnce = cache((raceId: string) =>
+  raceHasTicketListingsAction(raceId)
+)
+
+const getHubCircuitsOnce = cache(() => getHubCircuitsAction())
+
 const getPublicRaceList = cache(async function getPublicRaceList() {
   return requireLoaded(
     "getRacesAction",
@@ -159,10 +169,7 @@ const getPublicRaceList = cache(async function getPublicRaceList() {
 })
 
 const getHubCircuitIds = cache(async function getHubCircuitIds() {
-  const hubs = requireLoaded(
-    "getHubCircuitsAction",
-    await getHubCircuitsAction()
-  )
+  const hubs = requireLoaded("getHubCircuitsAction", await getHubCircuitsOnce())
   return new Set(hubs.map(circuit => circuit.id))
 })
 
@@ -256,7 +263,7 @@ export default async function RacePage({ params }: RacePageProps) {
   const asOf = new Date()
   const [hasTicketListings, finishedRaceFollowOn, heroTicketsResult] =
     await Promise.all([
-      raceHasTicketListingsAction(raceRow.id),
+      getTicketListingsOnce(raceRow.id),
       raceHasFinished(raceRow, asOf)
         ? finishedRaceFollowOnFor(raceRow, asOf)
         : Promise.resolve(null),
@@ -389,9 +396,9 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
   ] = await Promise.all([
     getRaceHistoryAction(raceRow.id),
     getPublicCoverageSummariesAction([raceRow.id]),
-    raceHasTicketListingsAction(raceRow.id),
+    getTicketListingsOnce(raceRow.id),
     getGrandstandsByCircuitAction(circuitData.id),
-    getHubCircuitsAction(),
+    getHubCircuitsOnce(),
     getReviewsAction(raceRow.id),
     raceHasFinished(raceRow, asOf)
       ? finishedRaceFollowOnFor(raceRow, asOf)
