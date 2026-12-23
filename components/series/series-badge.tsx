@@ -7,6 +7,11 @@ const FALLBACK_SERIES_COLOR = BRAND_HEX
 interface SeriesBadgeProps {
   label: string
   accentColor?: string | null
+  /**
+   * A quiet chip: card background, ink text, hairline ring, no series colour.
+   * Calendar and hub lists use it so a long column does not repeat red.
+   */
+  neutral?: boolean
   className?: string
 }
 
@@ -17,8 +22,22 @@ interface SeriesBadgeProps {
 export function SeriesBadge({
   label,
   accentColor,
+  neutral = false,
   className
 }: SeriesBadgeProps) {
+  if (neutral) {
+    return (
+      <span
+        data-series-badge="neutral"
+        className={cn(
+          "bg-card text-foreground ring-foreground/20 inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold ring-1",
+          className
+        )}
+      >
+        {label}
+      </span>
+    )
+  }
   const background = accentColor || FALLBACK_SERIES_COLOR
   return (
     <span

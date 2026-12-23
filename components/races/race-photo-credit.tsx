@@ -247,8 +247,10 @@ export function RacePhotoCredit({
         }
         onClick={() => setPinned(current => !current)}
       >
-        <span className="min-w-0">{creditLabel(credit)}</span>
-        <Info aria-hidden="true" className="size-3 shrink-0" />
+        <span className="race-photo-credit-face">
+          <span className="min-w-0">{creditLabel(credit)}</span>
+          <Info aria-hidden="true" className="size-3 shrink-0" />
+        </span>
       </button>
       <div
         id={detailsId}

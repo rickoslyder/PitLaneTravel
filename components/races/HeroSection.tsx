@@ -11,7 +11,7 @@ export function HeroSection() {
               Motorsport Race Calendar
             </h1>
             <h2 className="sr-only">Races</h2>
-            <p className="text-muted-foreground text-lead mt-6">
+            <p className="text-muted-foreground text-lead mt-3 sm:mt-6">
               Compare race weekends and plan the trip yourself. PitLane Travel
               does not currently sell race-weekend packages. It does not book or
               issue flights, and it does not sell tickets.
