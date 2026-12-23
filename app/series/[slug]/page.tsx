@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import Link from "next/link"
 import { Metadata } from "next"
 import { getSeriesBySlugAction } from "@/actions/db/series-actions"
+import { requireLoaded } from "@/lib/data-loader-error"
 import {
   formatFormulaESeason,
   pluralizeEventNoun,
@@ -114,9 +115,8 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
   const { slug } = await params
   const [{ isSuccess, data: series, message }, calendarResult] =
     await Promise.all([loadSeries(slug), getSeriesCalendarAction(slug)])
-  const races = calendarResult.isSuccess
-    ? calendarResult.data?.races
-    : undefined
+  // A failed calendar read throws; it must not publish an empty calendar.
+  const races = requireLoaded("getSeriesCalendarAction", calendarResult).races
 
   // Distinguish "no such series" from "the database is down": returning 404 during an
   // outage tells search engines the page is gone and gets it deindexed.
@@ -148,9 +148,9 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
     listSeriesTicketedRaceIdsAction(upcomingIds),
     getPublicCoverageSummariesAction(upcomingIds)
   ])
-  const coverageMap = coverageResult.isSuccess
-    ? coverageByRaceId(coverageResult.data)
-    : {}
+  const coverageMap = coverageByRaceId(
+    requireLoaded("getPublicCoverageSummariesAction", coverageResult)
+  )
   const formulaESeasons =
     series.slug === "formula-e"
       ? [...new Set((races ?? []).map(race => race.season))]

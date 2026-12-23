@@ -16,6 +16,7 @@ import {
   buildPublicCoverageSummaries,
   type PublicCoverageSummary
 } from "@/lib/public-coverage"
+import { loaderFailure } from "@/lib/data-loader-error"
 import { ActionState } from "@/types"
 import { inArray } from "drizzle-orm"
 
@@ -53,32 +54,29 @@ function uniqueValidRaceIds(raceIds: readonly unknown[]): string[] {
   return ids
 }
 
+/**
+ * A failed read throws out of the cached function, so Next never stores it in
+ * the data cache and `buildOnce` never shares it across build workers. Only a
+ * summary list is ever cached.
+ */
 const loadCachedPublicCoverage = cachedPublicRead(
-  async (
-    sortedIds: string[]
-  ): Promise<ActionState<PublicCoverageSummary[]>> => {
+  async (sortedIds: string[]): Promise<PublicCoverageSummary[]> => {
     const asOf = new Date()
     if (asOf.getTime() < missingTableCooldownUntil) {
-      return { isSuccess: false, message: "Failed to load coverage" }
+      throw new Error("coverage_evidence table is unavailable")
     }
-
     try {
       const evidence = await db
         .select()
         .from(coverageEvidenceTable)
         .where(inArray(coverageEvidenceTable.raceId, sortedIds))
-
-      return {
-        isSuccess: true,
-        message: "Coverage summaries retrieved successfully",
-        data: buildPublicCoverageSummaries(sortedIds, evidence, asOf)
-      }
+      return buildPublicCoverageSummaries(sortedIds, evidence, asOf)
     } catch (error) {
       if (isMissingCoverageTableError(error)) {
         missingTableCooldownUntil = asOf.getTime() + MISSING_TABLE_COOLDOWN_MS
       }
       console.error("[Coverage] Failed to get public coverage:", error)
-      return { isSuccess: false, message: "Failed to load coverage" }
+      throw error
     }
   },
   ["public", "coverage-summaries"],
@@ -106,12 +104,17 @@ export async function getPublicCoverageSummariesAction(
   }
 
   const sortedIds = [...ids].sort()
-  const result = await loadCachedPublicCoverage(sortedIds)
-  if (!result.isSuccess) return result
+  let summaries: PublicCoverageSummary[]
+  try {
+    summaries = await loadCachedPublicCoverage(sortedIds)
+  } catch (error) {
+    throw loaderFailure("getPublicCoverageSummariesAction", error)
+  }
 
-  const byId = new Map(result.data.map(row => [row.raceId, row]))
+  const byId = new Map(summaries.map(row => [row.raceId, row]))
   return {
-    ...result,
+    isSuccess: true,
+    message: "Coverage summaries retrieved successfully",
     data: ids
       .map(id => byId.get(id))
       .filter((row): row is PublicCoverageSummary => row != null)

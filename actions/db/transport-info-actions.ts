@@ -13,6 +13,7 @@ import {
   revalidatePublicPaths,
   revalidatePublicTags
 } from "@/lib/public-cache"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 function revalidateTransportCaches() {
   revalidatePublicTags(
@@ -93,10 +94,11 @@ export async function getCircuitsWithTransportAction(): Promise<
     }
   } catch (error) {
     console.error("Error getting circuits with transport:", error)
-    return {
-      isSuccess: false,
-      message: "Failed to get circuits with transport"
-    }
+    return loaderFailureInBuild(
+      "getCircuitsWithTransportAction",
+      error,
+      "Failed to get circuits with transport"
+    )
   }
 }
 
@@ -111,7 +113,11 @@ export async function getTransportInfoAction(): Promise<ActionState<SelectTransp
     }
   } catch (error) {
     console.error("Error getting transport info:", error)
-    return { isSuccess: false, message: "Failed to get transport info" }
+    return loaderFailureInBuild(
+      "getTransportInfoAction",
+      error,
+      "Failed to get transport info"
+    )
   }
 }
 
@@ -128,7 +134,13 @@ export async function getTransportInfoByCircuitAction(
     }
   } catch (error) {
     console.error("Error getting transport info:", error)
-    return { isSuccess: false, message: "Failed to get transport info" }
+    // The admin transport page renders its own error from the envelope; the
+    // public circuit page unwraps it with requireLoaded.
+    return loaderFailureInBuild(
+      "getTransportInfoByCircuitAction",
+      error,
+      "Failed to get transport info"
+    )
   }
 }
 

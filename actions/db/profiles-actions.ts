@@ -16,6 +16,7 @@ import { eq } from "drizzle-orm"
 import { clerkClient } from "@clerk/nextjs/server"
 import { assertOwnershipOrAdmin, requireAdmin, AuthError } from "@/lib/auth"
 import { log } from "@/lib/log"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 export async function getProfileAction(
   userId: string
@@ -60,10 +61,11 @@ export async function getProfileAction(
     console.error("[ProfilesAction] Error name:", error instanceof Error ? error.name : "Unknown")
     console.error("[ProfilesAction] Error message:", error instanceof Error ? error.message : "Unknown")
     console.error("[ProfilesAction] Error stack:", error instanceof Error ? error.stack : "Unknown")
-    return {
-      isSuccess: false,
-      message: "Failed to get profile"
-    }
+    return loaderFailureInBuild(
+      "getProfileAction",
+      error,
+      "Failed to get profile"
+    )
   }
 }
 

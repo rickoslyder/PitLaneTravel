@@ -9,6 +9,7 @@ import { Metadata } from "next"
 import { getCircuitsAction } from "@/actions/db/circuits-actions"
 import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { getRacesAction } from "@/actions/db/races-actions"
+import { requireLoaded } from "@/lib/data-loader-error"
 import { listRaceIdsWithTicketListingsAction } from "@/actions/db/ticket-listing-actions"
 import { CircuitsFeature } from "@/components/home/circuits-feature"
 import { CompareCta } from "@/components/home/compare-cta"
@@ -47,10 +48,11 @@ export const revalidate = 3600
 export async function generateMetadata(): Promise<Metadata> {
   const availability = await getPackagesAvailability()
   const copy = brandCopy(availability.siteWide)
-  const { data: races } = await getRacesAction({ excludeCancelled: true })
-  const upcomingRaces = (races ?? []).filter(race =>
-    isActiveRaceStatus(race.status)
+  const races = requireLoaded(
+    "getRacesAction",
+    await getRacesAction({ excludeCancelled: true })
   )
+  const upcomingRaces = races.filter(race => isActiveRaceStatus(race.status))
   const homeCopy = buildHomePageCopy(upcomingRaces, {
     packagesLive: availability.siteWide,
     seriesKeywords: copy.seriesKeywords
@@ -137,10 +139,8 @@ type RacesPromise = ReturnType<typeof getRacesAction>
 
 async function HomeHero({ racesPromise }: { racesPromise: RacesPromise }) {
   const { siteWide } = await getPackagesAvailability()
-  const { data: races } = await racesPromise
-  const upcomingRaces = (races ?? []).filter(race =>
-    isActiveRaceStatus(race.status)
-  )
+  const races = requireLoaded("getRacesAction", await racesPromise)
+  const upcomingRaces = races.filter(race => isActiveRaceStatus(race.status))
   const homeCopy = buildHomePageCopy(upcomingRaces, { packagesLive: siteWide })
   const next = selectNextCountdownRace(upcomingRaces, new Date())
   let nextRace = null
@@ -191,10 +191,8 @@ async function HomeHero({ racesPromise }: { racesPromise: RacesPromise }) {
 
 async function HomeBelow({ racesPromise }: { racesPromise: RacesPromise }) {
   const { siteWide } = await getPackagesAvailability()
-  const { data: races } = await racesPromise
-  const upcomingRaces = (races ?? []).filter(race =>
-    isActiveRaceStatus(race.status)
-  )
+  const races = requireLoaded("getRacesAction", await racesPromise)
+  const upcomingRaces = races.filter(race => isActiveRaceStatus(race.status))
   const [ticketed, storedCircuits, circuitsWithGrandstands] = await Promise.all(
     [
       listRaceIdsWithTicketListingsAction(),
@@ -212,7 +210,10 @@ async function HomeBelow({ racesPromise }: { racesPromise: RacesPromise }) {
       <SeatFeature races={upcomingRaces} now={now} />
       <CircuitsFeature
         circuits={getHomeCircuits(upcomingRaces, now, storedCircuits, {
-          withGrandstands: circuitsWithGrandstands.data,
+          withGrandstands: requireLoaded(
+            "getCircuitsWithGrandstandsAction",
+            circuitsWithGrandstands
+          ),
           allowEmptyStore: allowsEmptyCircuitStore()
         })}
       />

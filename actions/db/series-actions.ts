@@ -23,6 +23,7 @@ import {
   revalidatePublicPaths,
   revalidatePublicTags
 } from "@/lib/public-cache"
+import { loaderFailure, loaderFailureInBuild } from "@/lib/data-loader-error"
 
 function revalidateSeriesCaches() {
   revalidatePublicTags(
@@ -76,7 +77,11 @@ export async function getAllSeriesAction(
     }
   } catch (error) {
     console.error("Error getting series:", error)
-    return { isSuccess: false, message: "Failed to get series" }
+    return loaderFailureInBuild(
+      "getAllSeriesAction",
+      error,
+      "Failed to get series"
+    )
   }
 }
 
@@ -97,7 +102,7 @@ export async function getSeriesBySlugAction(
     }
   } catch (error) {
     console.error("Error getting series by slug:", error)
-    return { isSuccess: false, message: "Failed to get series" }
+    throw loaderFailure("getSeriesBySlugAction", error)
   }
 }
 
