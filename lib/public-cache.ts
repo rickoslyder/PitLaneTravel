@@ -139,6 +139,16 @@ export function cachedPublicRead<TArgs extends unknown[], TResult>(
      * list that quietly removes a section.
      */
     rejectEmpty?: boolean
+    /**
+     * Checks the shape of a value that came out of the data cache. Next keeps
+     * stored entries across deployments, and an entry written by an older
+     * build under the same key can have a different shape (a coverage read
+     * once stored an `{ isSuccess, data }` envelope, now it stores the list).
+     * A value that fails this check is not used: the read runs against the
+     * database instead, so a stale shape never reaches the page. A database
+     * failure from that read still throws.
+     */
+    validate?: (value: unknown) => value is TResult
   }
 ): (...args: TArgs) => Promise<TResult> {
   const read = options.rejectEmpty
@@ -165,8 +175,14 @@ export function cachedPublicRead<TArgs extends unknown[], TResult>(
 
   return async (...args: TArgs): Promise<TResult> => {
     try {
-      const result = await cached(...args)
-      return decodeCachedDates<TResult>(result)
+      const result = decodeCachedDates<TResult>(await cached(...args))
+      if (options.validate && !options.validate(result)) {
+        console.warn(
+          `[public-cache] Ignoring a stored value with an unexpected shape for ${keyParts.join(":")}; reading from the database`
+        )
+        return await read(...args)
+      }
+      return result
     } catch (error) {
       if (isNextCacheStoreMissing(error)) {
         return read(...args)

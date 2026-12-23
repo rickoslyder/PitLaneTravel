@@ -123,6 +123,66 @@ describe("lib/public-cache", () => {
     expect(result.updatedAt.toISOString()).toBe(now.toISOString())
   })
 
+  it("reads the database when a stored value fails the shape check", async () => {
+    // The data cache answers with a value an older build stored under this key.
+    unstableCacheMock.mockImplementation(() => async () => ({
+      isSuccess: true,
+      data: [{ id: "old" }]
+    }))
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined)
+
+    const { cachedPublicRead, PUBLIC_CACHE_TAGS } = await import(
+      "./public-cache"
+    )
+    const loader = vi.fn(async (id: string) => [{ id }])
+    const load = cachedPublicRead(loader, ["public", "shape"], {
+      tags: [PUBLIC_CACHE_TAGS.races],
+      validate: (value): value is { id: string }[] => Array.isArray(value)
+    })
+
+    await expect(load("fresh")).resolves.toEqual([{ id: "fresh" }])
+    expect(loader).toHaveBeenCalledTimes(1)
+    expect(warn).toHaveBeenCalledTimes(1)
+    warn.mockRestore()
+  })
+
+  it("passes a stored value that fits the shape check through without a database read", async () => {
+    unstableCacheMock.mockImplementation(() => async () => [{ id: "stored" }])
+
+    const { cachedPublicRead, PUBLIC_CACHE_TAGS } = await import(
+      "./public-cache"
+    )
+    const loader = vi.fn(async (id: string) => [{ id }])
+    const load = cachedPublicRead(loader, ["public", "shape"], {
+      tags: [PUBLIC_CACHE_TAGS.races],
+      validate: (value): value is { id: string }[] => Array.isArray(value)
+    })
+
+    await expect(load("fresh")).resolves.toEqual([{ id: "stored" }])
+    expect(loader).not.toHaveBeenCalled()
+  })
+
+  it("still throws when the database read behind a stale value fails", async () => {
+    unstableCacheMock.mockImplementation(() => async () => ({ stale: true }))
+    vi.spyOn(console, "warn").mockImplementation(() => undefined)
+
+    const { cachedPublicRead, PUBLIC_CACHE_TAGS } = await import(
+      "./public-cache"
+    )
+    const load = cachedPublicRead(
+      async (): Promise<string[]> => {
+        throw new Error("database down")
+      },
+      ["public", "shape"],
+      {
+        tags: [PUBLIC_CACHE_TAGS.races],
+        validate: (value): value is string[] => Array.isArray(value)
+      }
+    )
+
+    await expect(load()).rejects.toThrow("database down")
+  })
+
   it("falls back to direct execution when Next incrementalCache is missing", async () => {
     unstableCacheMock.mockImplementation(() => async () => {
       throw new Error("Invariant: incrementalCache missing in test")

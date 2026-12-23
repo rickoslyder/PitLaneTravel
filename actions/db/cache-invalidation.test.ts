@@ -425,7 +425,7 @@ describe("public coverage missing-table caching", () => {
 
     expect(cacheSpy).toHaveBeenCalledWith(
       expect.any(Function),
-      ["public", "coverage-summaries"],
+      ["public", "coverage-summaries", "v2"],
       { tags: ["coverage"], revalidate: 600 }
     )
 
