@@ -466,8 +466,9 @@ a.hp-next:focus-visible,
 
 /* First visit on a phone: the consent bar is fixed over the bottom of the
    screen, so pull the calendar up until the first card's series badge and
-   ticket status sit above it. Only while the bar is open; the page keeps its
-   normal spacing once it is answered. */
+   ticket status sit above it, with room to spare on a 360x780 screen. The
+   one-line count under the heading is dropped meanwhile. Only while the bar is
+   open; the page keeps its normal spacing once it is answered. */
 @media (max-width: 639px) {
   html:has([data-analytics-consent-bar]) .hp-page .hp-hero-body {
     padding-bottom: 4px;
@@ -486,11 +487,7 @@ a.hp-next:focus-visible,
     .hp-races
     .hp-head
     > .rg-lead {
-    display: -webkit-box;
-    margin-top: 0.25rem;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    display: none;
   }
 
   html:has([data-analytics-consent-bar]) .hp-page .hp-races .hp-caption {

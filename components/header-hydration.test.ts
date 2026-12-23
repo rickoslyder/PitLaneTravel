@@ -41,19 +41,31 @@ describe("header hydration", () => {
     const slot =
       /<span[^>]*data-auth-slot-placeholder[^>]*>/.exec(markup)?.[0] ?? ""
     expect(slot).toContain('aria-hidden="true"')
-    expect(slot).toContain("h-11")
-    // 74.5px under 640px, 82.5px from 640px, and Log in plus Sign up (186.4px)
-    // from 1024px. These match the measured button widths.
-    expect(slot).toContain("w-[4.65625rem]")
-    expect(slot).toContain("sm:w-[5.15625rem]")
-    expect(slot).toContain("lg:w-[11.65rem]")
     // The placeholder holds no text, so it adds nothing for assistive tech.
     expect(slot).not.toContain("Sign up")
     expect(markup).toMatch(/data-auth-slot=""[\s\S]*data-auth-slot-placeholder/)
     // The slot sits between the theme control and the menu button.
-    expect(markup.indexOf("data-auth-slot")).toBeLessThan(
+    expect(markup.indexOf("data-auth-slot=")).toBeLessThan(
       markup.indexOf('aria-label="Open menu"')
     )
+  })
+
+  it("sizes the slot with inline rules that do not wait for a stylesheet", () => {
+    // /races loads its full stylesheet after first paint, so the widths are in
+    // an inline <style> in the server HTML: 74.5px under 640px, 82.5px from
+    // 640px, Log in plus Sign up (186.4px) from 1024px.
+    const markup = renderToStaticMarkup(createElement(Header))
+    const style = /<style>([\s\S]*?)<\/style>/.exec(markup)?.[1] ?? ""
+    expect(style).toContain(
+      "[data-auth-slot-placeholder]{display:block;grid-area:1/1;height:2.75rem;width:4.65625rem}"
+    )
+    expect(style).toContain(
+      "@media (min-width:640px){[data-auth-slot-placeholder]{width:5.15625rem}}"
+    )
+    expect(style).toContain(
+      "@media (min-width:1024px){[data-auth-slot-placeholder]{width:11.65rem}"
+    )
+    expect(style).toContain("@media (max-width:359px){")
   })
 
   it("lets the auth block replace the placeholder after mount", () => {
@@ -64,7 +76,7 @@ describe("header hydration", () => {
       "utf8"
     )
     expect(source).toMatch(
-      /data-auth-slot-placeholder[\s\S]*\{hasMounted && \(\s*<div className="col-start-1 row-start-1/
+      /data-auth-slot-placeholder[\s\S]*\{hasMounted && \(\s*<div data-auth-slot-content/
     )
     expect(source).toContain("<SignedIn>")
   })

@@ -23,6 +23,16 @@ import { isScrolledFromTop } from "@/lib/scroll-signals"
 import { activePrimaryHref, primaryNav } from "@/lib/site-nav"
 import { usePathname } from "next/navigation"
 
+/** Widths are the measured Sign up button, and Log in plus Sign up from 1024px. */
+const AUTH_SLOT_CSS = `
+[data-auth-slot]{display:grid;align-items:center;justify-items:end;height:2.75rem}
+[data-auth-slot-placeholder]{display:block;grid-area:1/1;height:2.75rem;width:4.65625rem}
+[data-auth-slot-content]{display:flex;align-items:center;gap:.5rem;grid-area:1/1}
+@media (min-width:640px){[data-auth-slot-placeholder]{width:5.15625rem}}
+@media (min-width:1024px){[data-auth-slot-placeholder]{width:11.65rem}[data-auth-slot-content]{gap:1rem}}
+@media (max-width:359px){[data-auth-slot]{margin-right:-.5rem}[data-auth-slot-placeholder]{display:none}}
+`
+
 export default function Header() {
   const links = primaryNav
   const pathname = usePathname()
@@ -194,18 +204,15 @@ export default function Header() {
               same size as the Sign up button (Log in and Sign up from 1024px),
               so the theme and menu buttons do not move when Clerk loads and the
               real buttons mount. Under 360px the Sign up button is hidden, so
-              the slot is empty and a negative margin cancels its flex gap. */}
-          <div
-            data-auth-slot=""
-            className="grid h-11 items-center justify-items-end max-[359px]:-mr-2"
-          >
-            <span
-              aria-hidden="true"
-              data-auth-slot-placeholder=""
-              className="col-start-1 row-start-1 block h-11 w-[4.65625rem] max-[359px]:hidden sm:w-[5.15625rem] lg:w-[11.65rem]"
-            />
+              the slot is empty and a negative margin cancels its flex gap.
+              The slot's rules are inline, not utility classes: /races loads
+              its full stylesheet after first paint, and the width has to be in
+              place before then. */}
+          <style>{AUTH_SLOT_CSS}</style>
+          <div data-auth-slot="">
+            <span aria-hidden="true" data-auth-slot-placeholder="" />
             {hasMounted && (
-              <div className="col-start-1 row-start-1 flex items-center gap-2 lg:gap-4">
+              <div data-auth-slot-content="">
                 <SignedOut>
                   <div className="hidden lg:block">
                     <SignInButton>
