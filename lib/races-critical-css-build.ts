@@ -56,6 +56,29 @@ const shortPhoneHeroMargin = `
 }
 `
 
+/**
+ * The breadcrumb links are 44px tap targets on /races. The rule is critical
+ * because the breadcrumb is above the fold: if it only arrived with the full
+ * sheet, the row would jump from 22px to 44px links after first paint. The
+ * wrapper padding drops by the same amount, so the row keeps its height.
+ */
+export const racesBreadcrumbTapTarget = `
+[data-races-listing] [data-site-breadcrumb]{padding-top:0;padding-bottom:0}
+[data-races-listing] [data-site-breadcrumb] a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+`
+
+/**
+ * On a phone with the first-visit bar showing, the compact controls pull the
+ * first card up until its photo credit chip would sit half under the bar.
+ * Keep the card where it was, below the fold, until the bar is answered. The
+ * extra room goes after the results line, so the controls stay compact.
+ */
+export const racesFirstCardClearOfBar = `
+@media (max-width: 639px) {
+  html:has([data-analytics-consent-bar]) [data-race-view]{padding-top:4.5rem}
+}
+`
+
 /** Light tokens plus the races consent rules. Series-page rules stay out; dark tokens are added after the build. */
 export function racesCriticalGlobals(css: string): {
   root: string
@@ -84,7 +107,7 @@ export function racesCriticalGlobals(css: string): {
     css.slice(gutterAt, gutterOpen) + balancedBlock(css, gutterOpen)
   return {
     root: `${rootRule}\n${gutter}`,
-    consent: `${bodyPad}\n${media}\n${shortPhoneHeroMargin}`
+    consent: `${bodyPad}\n${media}\n${shortPhoneHeroMargin}\n${racesBreadcrumbTapTarget}\n${racesFirstCardClearOfBar}`
   }
 }
 

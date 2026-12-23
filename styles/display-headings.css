@@ -1,0 +1,26 @@
+/* Archivo 700 for the H1 and H2 of the race listing, race pages, circuit
+   pages and guides. It is the face the homepage and the race guide sections
+   already use (.rg-h1, .rg-h2), applied here by template so the components
+   that render those headings do not each need a class.
+
+   Only H1 and H2 change, and only the ones that are page or section headings:
+   small H2s such as a card title (text-lg and below) stay Inter, as do H3 and
+   below. Sizes, line heights and letter spacing are not set here, so wrapping
+   stays close to the Inter layout. The font file sets its width to 88%, and the
+   variable holds the fallback stack that is sized to match, so the swap does
+   not move the page. */
+.display-headings
+  :is(h1, h2):not(
+    .text-lg,
+    .text-base,
+    .text-sm,
+    .text-xs,
+    .rg-h3,
+    .rg-card-title,
+    .sr-only
+  ) {
+  font-family: var(--font-race-display), "Archivo Fallback", ui-sans-serif,
+    system-ui, sans-serif;
+  font-stretch: 88%;
+  font-weight: 700;
+}

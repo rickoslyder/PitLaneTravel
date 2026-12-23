@@ -30,6 +30,7 @@ import { motogp2027FirstTimerPresentation } from "@/data/guides/motogp-2027-firs
 import { sachsenring2027Presentation } from "@/data/guides/motogp-sachsenring-2027-tickets-travel-guide-presentation"
 import { spa2027TicketsPlannerPresentation } from "@/data/guides/6-hours-of-spa-2027-tickets-planner-presentation"
 import { whereToStayF1RaceWeekendPresentation } from "@/data/guides/where-to-stay-f1-race-weekend-presentation"
+import { abuDhabiGrandPrix2027Presentation } from "@/data/guides/abu-dhabi-grand-prix-travel-guide-presentation"
 import type { WhereToStayPhotoId } from "@/data/guides/where-to-stay-f1-race-weekend-photos"
 
 /** One at-a-glance fact. Each `sources` string must appear in the guide's copy. */
@@ -221,7 +222,8 @@ const PRESENTATIONS: Readonly<Record<string, GuidePresentation>> = {
   "honda-indy-200-mid-ohio-2027-planner": midOhio2027PlannerPresentation,
   "motogp-2027-first-timer-guide": motogp2027FirstTimerPresentation,
   "motogp-sachsenring-2027-tickets-travel-guide": sachsenring2027Presentation,
-  "where-to-stay-f1-race-weekend": whereToStayF1RaceWeekendPresentation
+  "where-to-stay-f1-race-weekend": whereToStayF1RaceWeekendPresentation,
+  "abu-dhabi-grand-prix-travel-guide": abuDhabiGrandPrix2027Presentation
 }
 
 export function getGuidePresentation(slug: string): GuidePresentation | null {

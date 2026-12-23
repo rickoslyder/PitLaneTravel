@@ -1,3 +1,4 @@
+import { DisplayHeadings } from "@/components/display-headings"
 import { F1TicketSaleTable } from "@/components/guides/f1-ticket-sale-table"
 import { GuideBlocks } from "@/components/guides/guide-blocks"
 import { requireGuideHero } from "@/components/guides/guide-hero"
@@ -478,5 +479,5 @@ export default async function GuidePage({ params }: GuidePageProps) {
     </article>
   )
 
-  return article
+  return <DisplayHeadings>{article}</DisplayHeadings>
 }

@@ -14,6 +14,7 @@ import {
   listedHubCircuits
 } from "@/lib/circuit-hub-visibility"
 import { circuitHubPath } from "@/lib/circuit-hubs"
+import { DisplayHeadings } from "@/components/display-headings"
 import { listCircuitTravelContentSlugs } from "@/lib/circuit-travel-content"
 import { pageSeo } from "@/lib/site-metadata"
 import { slugify } from "@/lib/series"
@@ -106,6 +107,8 @@ export default async function CircuitHubPage({ params }: PageProps) {
   if (!loaded) return notFound()
 
   return (
-    <CircuitHubView hub={loaded.hub} circuitPicker={loaded.circuitPicker} />
+    <DisplayHeadings>
+      <CircuitHubView hub={loaded.hub} circuitPicker={loaded.circuitPicker} />
+    </DisplayHeadings>
   )
 }

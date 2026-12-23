@@ -58,9 +58,7 @@ describe("Abu Dhabi guide", () => {
     expect(guide!.title).toBe(
       "Abu Dhabi Grand Prix 2027: dates, tickets and getting there"
     )
-    expect(guide!.headline).toBe(
-      "Abu Dhabi Grand Prix travel guide: dates, where to stay and getting to Yas Marina"
-    )
+    expect(guide!.headline).toBe("Abu Dhabi Grand Prix 2027 travel guide")
     expect(guide!.description).toBe(
       "Plan the Abu Dhabi Grand Prix yourself: the 2027 dates, Yas Island vs downtown vs Dubai, getting to Yas Marina, and how 2026 tickets were priced. Includes the 2026 result."
     )

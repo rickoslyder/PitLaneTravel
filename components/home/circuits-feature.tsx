@@ -3,6 +3,12 @@ import { ArrowRight } from "lucide-react"
 import { SectionHead } from "@/components/home/section-head"
 import { HOME_CIRCUITS_PROVISIONAL_NOTE } from "@/content/home-circuits"
 import type { HomeCircuitEntry } from "@/lib/home-circuits"
+import { withSmallCandidates } from "@/lib/optimized-image-srcset"
+
+/** The phone thumbnail is 104 px square, so 1x to 3x is 104 to 312 px. */
+export const CIRCUIT_THUMB_SMALL_WIDTHS = [256, 384] as const
+export const CIRCUIT_THUMB_SIZES =
+  "(min-width: 1024px) 395px, (min-width: 640px) 100vw, 104px"
 
 export function CircuitsFeature({
   circuits
@@ -31,8 +37,12 @@ export function CircuitsFeature({
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={circuit.photo.src}
-                    srcSet={circuit.photo.srcSet}
-                    sizes="(min-width: 1024px) 395px, (min-width: 640px) 100vw, 160px"
+                    srcSet={withSmallCandidates(
+                      circuit.photo.src,
+                      circuit.photo.srcSet,
+                      CIRCUIT_THUMB_SMALL_WIDTHS
+                    )}
+                    sizes={CIRCUIT_THUMB_SIZES}
                     width={768}
                     height={432}
                     alt={circuit.photo.alt}

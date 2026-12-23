@@ -64,7 +64,6 @@ import {
   Waypoints
 } from "lucide-react"
 import { SeriesBadge } from "@/components/series/series-badge"
-import { SERIES } from "@/config/series"
 import { trackMapForSlug } from "@/data/track-maps"
 import { TrackMapArt, TrackMapCredit } from "@/components/maps/track-map-figure"
 import { CircuitSectionNav } from "@/components/circuits/circuit-section-nav"
@@ -125,10 +124,6 @@ function Subsection({
 
 function CreditLine({ photo }: { photo: CircuitHubPhoto }) {
   return <span dangerouslySetInnerHTML={{ __html: photo.creditHtml }} />
-}
-
-function seriesAccent(name: string | null): string | undefined {
-  return SERIES.find(series => series.name === name)?.accentColor
 }
 
 /** A licensed photograph with its credit. Only the hero loads eagerly. */
@@ -242,10 +237,7 @@ function RaceList({
           <HubIcon icon={CalendarDays} />
           <div className="min-w-0 flex-1 space-y-1">
             {race.seriesName ? (
-              <SeriesBadge
-                label={race.seriesName}
-                accentColor={seriesAccent(race.seriesName)}
-              />
+              <SeriesBadge label={race.seriesName} neutral />
             ) : null}
             <p className="break-words font-semibold">
               {race.external ? (
@@ -490,12 +482,7 @@ function HeroNext({ hub }: { hub: CircuitHub }) {
               <ExternalLinkIcon aria-hidden="true" className="size-4" />
             </ExternalLink>
           ) : (
-            <Link
-              href={next.href}
-              className="ch-cta"
-              aria-label={`Plan your trip to the ${next.title}`}
-              data-circuit-hero-cta=""
-            >
+            <Link href={next.href} className="ch-cta" data-circuit-hero-cta="">
               Plan this race weekend
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
@@ -720,38 +707,38 @@ function KeyFacts({ hub }: { hub: CircuitHub }) {
           const text = [fact.link?.label, fact.text].filter(Boolean).join(", ")
           return (
             <div key={fact.term} className="ch-tile">
-              <HubIcon icon={factIcon(fact.term)} size="sm" />
-              <div className="min-w-0 space-y-0.5">
-                <dt>{fact.term}</dt>
-                <dd data-figure={isFigure(text) ? "" : undefined}>
-                  {fact.link ? (
-                    fact.link.external ? (
-                      <ExternalLink href={fact.link.href}>
-                        {fact.link.label}
-                      </ExternalLink>
-                    ) : (
-                      <Link href={fact.link.href} className={LINK}>
-                        {fact.link.label}
-                      </Link>
-                    )
-                  ) : null}
-                  {fact.link && fact.text ? ", " : null}
-                  {fact.text}
-                </dd>
-              </div>
+              <dt>
+                <HubIcon icon={factIcon(fact.term)} size="sm" />
+                {fact.term}
+              </dt>
+              <dd data-figure={isFigure(text) ? "" : undefined}>
+                {fact.link ? (
+                  fact.link.external ? (
+                    <ExternalLink href={fact.link.href}>
+                      {fact.link.label}
+                    </ExternalLink>
+                  ) : (
+                    <Link href={fact.link.href} className={LINK}>
+                      {fact.link.label}
+                    </Link>
+                  )
+                ) : null}
+                {fact.link && fact.text ? ", " : null}
+                {fact.text}
+              </dd>
             </div>
           )
         })}
         {trackFacts.map(fact => (
           <div key={fact.label} className="ch-tile" data-track-fact="">
-            <HubIcon icon={factIcon(fact.label)} size="sm" />
-            <div className="min-w-0 space-y-0.5">
-              <dt>{fact.label}</dt>
-              <dd data-figure={isFigure(fact.value) ? "" : undefined}>
-                {fact.value}
-              </dd>
-              {fact.note ? <dd data-note="">{fact.note}</dd> : null}
-            </div>
+            <dt>
+              <HubIcon icon={factIcon(fact.label)} size="sm" />
+              {fact.label}
+            </dt>
+            <dd data-figure={isFigure(fact.value) ? "" : undefined}>
+              {fact.value}
+            </dd>
+            {fact.note ? <dd data-note="">{fact.note}</dd> : null}
           </div>
         ))}
       </dl>
@@ -940,7 +927,7 @@ function Seating({ seating }: { seating: NonNullable<CircuitHub["seating"]> }) {
         <Link
           href={seating.guideHref}
           className="ch-action shrink-0 self-start lg:self-center"
-          data-primary=""
+          data-text-link=""
         >
           Full Formula 1 grandstand guide
           <ArrowRight aria-hidden="true" />

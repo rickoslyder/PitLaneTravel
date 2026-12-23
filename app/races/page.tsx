@@ -1,3 +1,4 @@
+import { DisplayHeadings } from "@/components/display-headings"
 import { HeroSection } from "@/components/races/HeroSection"
 import { RaceTrail } from "@/components/races/race-trail"
 import { RacesCriticalCss } from "@/components/races/races-critical-css"
@@ -28,7 +29,7 @@ export default async function RacesServerPage() {
   const listing = await loadRacesListing()
 
   return (
-    <>
+    <DisplayHeadings>
       <RacesCriticalCss />
       <div
         className="max-w-page px-gutter mx-auto w-full flex-1 space-y-4 pb-4"
@@ -52,7 +53,7 @@ export default async function RacesServerPage() {
         </div>
         {listing}
       </div>
-    </>
+    </DisplayHeadings>
   )
 }
 
