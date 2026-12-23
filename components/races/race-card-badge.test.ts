@@ -8,8 +8,8 @@ import type { SeriesCalendarRace } from "@/lib/series-card-image"
 
 const race: SeriesCalendarRace = {
   id: "race-1",
-  name: "Grand Prix of Long Beach 2027",
-  slug: "grand-prix-of-long-beach-2027-indycar-2027",
+  name: "Grand Prix of Arlington 2027",
+  slug: "grand-prix-of-arlington-2027-indycar-2027",
   date: "2027-04-18T20:00:00.000Z",
   weekend_start: "2027-04-16T07:00:00.000Z",
   weekend_end: "2027-04-18T22:00:00.000Z",
@@ -18,11 +18,11 @@ const race: SeriesCalendarRace = {
   status: "upcoming",
   series: { short_name: "IndyCar", slug: "indycar", accent_color: "#0033a0" },
   circuit: {
-    name: "Streets of Long Beach",
-    location: "Long Beach, California",
+    name: "Streets of Arlington",
+    location: "Arlington, Texas",
     country: "United States",
     image_url: null,
-    timezone_id: "America/Los_Angeles"
+    timezone_id: "America/Chicago"
   }
 }
 
