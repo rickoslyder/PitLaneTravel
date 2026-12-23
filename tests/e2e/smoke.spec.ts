@@ -601,8 +601,9 @@ test.describe("production smoke", () => {
       .getByRole("button", { name: "Reject non-essential", exact: true })
       .click()
 
-    await assertImagelessHomeCard(page)
-    await assertPageOmitsPlaceholderPhoto(page, "home 1440")
+    // The "All" tab shows one race per series and prefers a venue photo, so
+    // Formula E shows its earliest photographed race there. The imageless
+    // card is found on the Formula E tab.
     const photo = page.locator("[data-race-card]", {
       has: page.getByRole("heading", { name: E2E_RACE_NAME, exact: true })
     })
@@ -611,6 +612,11 @@ test.describe("production smoke", () => {
     const photoSrc = `${await photoImg.getAttribute("src")} ${await photoImg.getAttribute("srcset")}`
     expect(photoSrc).toContain("android-chrome-512x512")
     expect(photoSrc).not.toContain("placeholder.jpg")
+    await assertPageOmitsPlaceholderPhoto(page, "home 1440 all")
+
+    await page.getByRole("tab", { name: "Formula E", exact: true }).click()
+    await assertImagelessHomeCard(page)
+    await assertPageOmitsPlaceholderPhoto(page, "home 1440")
 
     await page.setViewportSize({ width: 375, height: 812 })
     await assertImagelessHomeCard(page)
