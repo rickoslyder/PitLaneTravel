@@ -5,6 +5,7 @@ import {
   guidePhotoRefs,
   guidePresentationSlugs
 } from "@/lib/guide-presentation"
+import { resolveGuideHero } from "@/components/guides/guide-hero"
 import { resolveGuidePhoto } from "@/lib/guide-photos"
 import { getGuide, listGuides } from "@/lib/guides"
 import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
@@ -21,7 +22,12 @@ describe("the credits list names the guides that show a photograph", () => {
       expect(presentation, slug).not.toBeNull()
       const use = { href: `/guides/${slug}`, name: getGuide(slug)!.title }
       const refs = guidePhotoRefs(presentation!)
-      expect(refs.length, slug).toBeGreaterThan(0)
+      // A guide whose article draws its own hero figure lists no
+      // presentation photograph here.
+      if (refs.length === 0) {
+        expect(resolveGuideHero(slug)?.kind, slug).toBe("figure")
+        continue
+      }
       for (const ref of refs) {
         const photo = resolveGuidePhoto(ref)
         expect(photo, `${slug}: ${ref.alt}`).not.toBeNull()

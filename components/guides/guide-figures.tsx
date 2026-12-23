@@ -6,7 +6,6 @@ import {
   type GuideArt,
   type GuideFigureModel
 } from "@/components/guides/guide-figure"
-import { getGuidePresentation } from "@/lib/guide-presentation"
 
 export type GuideAnchor =
   | { kind: "before-heading"; id: string }
@@ -645,20 +644,8 @@ function lastHeadingIn(source: string, end: number): string | undefined {
   return title || undefined
 }
 
-/**
- * The figures an article draws in its body. A guide whose title block
- * already shows a hero from its presentation data (a venue photograph or a
- * venue grid) leaves out its own "hero-" figure, so no picture opens the
- * page twice.
- */
-function bodyFigures(routeKey: string): readonly GuideFigureDef[] {
-  const figures = figuresByRoute[routeKey] ?? []
-  if (!getGuidePresentation(routeKey)?.hero) return figures
-  return figures.filter(figure => !figure.id.startsWith("hero-"))
-}
-
 export function segmentGuide(routeKey: string, source: string): GuideSegment[] {
-  const figures = bodyFigures(routeKey)
+  const figures = figuresByRoute[routeKey] ?? []
   const cuts = figures.map(figure => {
     const index = locate(source, figure.anchor)
     if (index < 0) {

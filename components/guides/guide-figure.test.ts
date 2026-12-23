@@ -136,7 +136,12 @@ describe("guide figures", () => {
         "abu-dhabi-grand-prix-travel-guide",
         guideSource("abu-dhabi-grand-prix-travel-guide")
       )
-    ).toEqual(["b1-session-times", "b3-exit-plan", "b4-concert-nights"])
+    ).toEqual([
+      "hero-yas-sunset",
+      "b1-session-times",
+      "b3-exit-plan",
+      "b4-concert-nights"
+    ])
     expect(
       figureIds(
         "azerbaijan-grand-prix-2027-tickets-travel",
@@ -184,16 +189,6 @@ describe("guide figures", () => {
     expect(ids).not.toContain("b1-price-ladder")
     expect(guideFigureAssetPaths().join("\n")).not.toContain("price-ladder")
     expect(ids).toHaveLength(33)
-  })
-
-  it("keeps the Abu Dhabi article's own hero figure out of its body, where the title block shows a venue photograph", () => {
-    expect(guideFigureCopy().map(copy => copy.id)).toContain("hero-yas-sunset")
-    expect(
-      figureIds(
-        "abu-dhabi-grand-prix-travel-guide",
-        guideSource("abu-dhabi-grand-prix-travel-guide")
-      )
-    ).not.toContain("hero-yas-sunset")
   })
 
   it("names the clash table from the heading before the figure, not the later Sources heading", () => {

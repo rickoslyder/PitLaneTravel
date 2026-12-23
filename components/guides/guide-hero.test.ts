@@ -20,7 +20,6 @@ const Shell = GuideShell as unknown as ComponentType<Record<string, unknown>>
 /** What kind of hero each guide opens with. */
 const HERO_KINDS: Readonly<Record<string, GuideHeroModel["kind"]>> = {
   // One venue: the circuit's credited photograph.
-  "abu-dhabi-grand-prix-travel-guide": "venue",
   "24-hours-of-le-mans-2027-first-timer-guide": "venue",
   "6-hours-of-spa-2027-tickets-planner": "venue",
   "honda-indy-200-mid-ohio-2027-planner": "venue",
@@ -37,6 +36,7 @@ const HERO_KINDS: Readonly<Record<string, GuideHeroModel["kind"]>> = {
   "motogp-2027-first-timer-guide": "venues",
   "where-to-stay-f1-race-weekend": "venues",
   // A hero figure the article draws itself, from its own figures.
+  "abu-dhabi-grand-prix-travel-guide": "figure",
   "azerbaijan-grand-prix-2027-tickets-travel": "figure",
   "f1-2027-ticket-on-sale-dates": "figure",
   "two-races-one-trip-2027": "figure",
