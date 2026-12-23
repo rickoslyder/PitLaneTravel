@@ -16,6 +16,7 @@ import {
   buildPublicCoverageSummaries,
   type PublicCoverageSummary
 } from "@/lib/public-coverage"
+import { loaderFailure } from "@/lib/data-loader-error"
 import { ActionState } from "@/types"
 import { inArray } from "drizzle-orm"
 
@@ -41,6 +42,18 @@ function isMissingCoverageTableError(error: unknown): boolean {
   return record.cause ? isMissingCoverageTableError(record.cause) : false
 }
 
+function isPublicCoverageSummaryList(
+  value: unknown
+): value is PublicCoverageSummary[] {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      row =>
+        row !== null && typeof row === "object" && typeof row.raceId === "string"
+    )
+  )
+}
+
 function uniqueValidRaceIds(raceIds: readonly unknown[]): string[] {
   const seen = new Set<string>()
   const ids: string[] = []
@@ -53,38 +66,44 @@ function uniqueValidRaceIds(raceIds: readonly unknown[]): string[] {
   return ids
 }
 
+/**
+ * A failed read throws out of the cached function, so Next never stores it in
+ * the data cache and `buildOnce` never shares it across build workers. Only a
+ * summary list is ever cached.
+ *
+ * The key ends in "v2" because this read used to store an `{ isSuccess, data }`
+ * envelope under ["public", "coverage-summaries"]. Next keeps data cache
+ * entries across deployments, so the first deployment of the list shape found
+ * envelopes under the old key and called `.map` on one ("b.map is not a
+ * function", HTTP 500 on race pages). Change the key whenever the stored shape
+ * changes. `validate` is the second line of defence for a shape nobody
+ * versioned.
+ */
 const loadCachedPublicCoverage = cachedPublicRead(
-  async (
-    sortedIds: string[]
-  ): Promise<ActionState<PublicCoverageSummary[]>> => {
+  async (sortedIds: string[]): Promise<PublicCoverageSummary[]> => {
     const asOf = new Date()
     if (asOf.getTime() < missingTableCooldownUntil) {
-      return { isSuccess: false, message: "Failed to load coverage" }
+      throw new Error("coverage_evidence table is unavailable")
     }
-
     try {
       const evidence = await db
         .select()
         .from(coverageEvidenceTable)
         .where(inArray(coverageEvidenceTable.raceId, sortedIds))
-
-      return {
-        isSuccess: true,
-        message: "Coverage summaries retrieved successfully",
-        data: buildPublicCoverageSummaries(sortedIds, evidence, asOf)
-      }
+      return buildPublicCoverageSummaries(sortedIds, evidence, asOf)
     } catch (error) {
       if (isMissingCoverageTableError(error)) {
         missingTableCooldownUntil = asOf.getTime() + MISSING_TABLE_COOLDOWN_MS
       }
       console.error("[Coverage] Failed to get public coverage:", error)
-      return { isSuccess: false, message: "Failed to load coverage" }
+      throw error
     }
   },
-  ["public", "coverage-summaries"],
+  ["public", "coverage-summaries", "v2"],
   {
     tags: [PUBLIC_CACHE_TAGS.coverage],
-    revalidate: COVERAGE_CACHE_REVALIDATE_SECONDS
+    revalidate: COVERAGE_CACHE_REVALIDATE_SECONDS,
+    validate: isPublicCoverageSummaryList
   }
 )
 
@@ -106,12 +125,17 @@ export async function getPublicCoverageSummariesAction(
   }
 
   const sortedIds = [...ids].sort()
-  const result = await loadCachedPublicCoverage(sortedIds)
-  if (!result.isSuccess) return result
+  let summaries: PublicCoverageSummary[]
+  try {
+    summaries = await loadCachedPublicCoverage(sortedIds)
+  } catch (error) {
+    throw loaderFailure("getPublicCoverageSummariesAction", error)
+  }
 
-  const byId = new Map(result.data.map(row => [row.raceId, row]))
+  const byId = new Map(summaries.map(row => [row.raceId, row]))
   return {
-    ...result,
+    isSuccess: true,
+    message: "Coverage summaries retrieved successfully",
     data: ids
       .map(id => byId.get(id))
       .filter((row): row is PublicCoverageSummary => row != null)

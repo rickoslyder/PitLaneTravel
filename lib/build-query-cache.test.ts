@@ -186,7 +186,7 @@ describe("outside the build", () => {
     vi.stubEnv("NEXT_PHASE", "phase-production-server")
   })
 
-  it("runs every read and queries one parent's rows", async () => {
+  it("passes build sharing through, queries one parent's rows, and shares only running public reads", async () => {
     const { buildOnce, rowsForParent, cachedPublicRead } = await load()
     const query = vi.fn(async () => ROWS)
     await Promise.all([buildOnce("rows", query), buildOnce("rows", query)])
@@ -209,7 +209,12 @@ describe("outside the build", () => {
     const read = cachedPublicRead(fresh, ["public", "fresh"], {
       tags: ["races"]
     })
+    // Concurrent request-time reads of one key share the running query (so a
+    // burst of requests does not multiply it); a read that has settled is not
+    // kept, so the next request reads again.
     await Promise.all([read(), read()])
+    expect(fresh).toHaveBeenCalledTimes(1)
+    await read()
     expect(fresh).toHaveBeenCalledTimes(2)
   })
 })

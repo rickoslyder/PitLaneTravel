@@ -14,7 +14,7 @@ import {
 } from "@/db/schema/grandstands-schema"
 import { circuitsTable, SelectCircuit } from "@/db/schema"
 import { ActionState } from "@/types"
-import { asc, desc, eq } from "drizzle-orm"
+import { asc, desc, eq, getTableColumns } from "drizzle-orm"
 import { requireAdmin, AuthError } from "@/lib/auth"
 import { rowsForParent } from "@/lib/build-query-cache"
 import {
@@ -23,18 +23,35 @@ import {
   revalidatePublicPaths,
   revalidatePublicTags
 } from "@/lib/public-cache"
+import { loaderFailure } from "@/lib/data-loader-error"
+import { pgTextArray } from "@/lib/pg-text-array"
+import {
+  circuitsWithGrandstandsProblem,
+  isCircuitsWithGrandstands,
+  readConsistent
+} from "@/lib/read-integrity"
+
+/**
+ * Every grandstand column, with the three text[] columns (pros, cons,
+ * views_of) read as text and decoded here. See lib/pg-text-array.ts: decoding
+ * them as arrays throws when the driver hands Drizzle an undefined value,
+ * which has failed Vercel builds intermittently.
+ */
+const grandstandColumns = {
+  ...getTableColumns(grandstandsTable),
+  pros: pgTextArray(grandstandsTable.pros),
+  cons: pgTextArray(grandstandsTable.cons),
+  viewsOf: pgTextArray(grandstandsTable.viewsOf)
+}
 
 function revalidateGrandstandCaches() {
-  revalidatePublicTags(
-    PUBLIC_CACHE_TAGS.grandstands,
-    PUBLIC_CACHE_TAGS.sitemap
-  )
+  revalidatePublicTags(PUBLIC_CACHE_TAGS.grandstands, PUBLIC_CACHE_TAGS.sitemap)
   revalidatePublicPaths("/sitemap.xml")
 }
 
 const loadCachedGrandstandsByCircuit = cachedPublicRead(
   async (circuitId: string) => {
-    const select = () => db.select().from(grandstandsTable)
+    const select = () => db.select(grandstandColumns).from(grandstandsTable)
     return rowsForParent<SelectGrandstand>({
       key: "grandstands:all",
       parentId: circuitId,
@@ -50,28 +67,47 @@ const loadCachedGrandstandsByCircuit = cachedPublicRead(
   { tags: [PUBLIC_CACHE_TAGS.grandstands] }
 )
 
+/**
+ * Circuits grouped with their stands. Two guards keep a wrong answer out of the
+ * guide index and the sitemap (see lib/read-integrity.ts): the grouped result
+ * is checked before it is cached, and a stored value is checked on the way
+ * out. The key carries a version so a value stored by an earlier build under
+ * the old key (the production build of ca21108b stored 72 circuits with one
+ * empty stand each) is never read.
+ */
 const loadCachedCircuitsWithGrandstands = cachedPublicRead(
-  async (): Promise<CircuitWithGrandstands[]> => {
-    const rows = await db
-      .select({ circuit: circuitsTable, grandstand: grandstandsTable })
-      .from(grandstandsTable)
-      .innerJoin(circuitsTable, eq(grandstandsTable.circuitId, circuitsTable.id))
-      .orderBy(asc(circuitsTable.name))
+  (): Promise<CircuitWithGrandstands[]> =>
+    readConsistent(
+      "getCircuitsWithGrandstandsAction",
+      async () => {
+        const rows = await db
+          .select({ circuit: circuitsTable, grandstand: grandstandColumns })
+          .from(grandstandsTable)
+          .innerJoin(
+            circuitsTable,
+            eq(grandstandsTable.circuitId, circuitsTable.id)
+          )
+          .orderBy(asc(circuitsTable.name))
 
-    const byCircuit = new Map<string, CircuitWithGrandstands>()
-    for (const { circuit, grandstand } of rows) {
-      const existing = byCircuit.get(circuit.id)
-      if (existing) {
-        existing.grandstands.push(grandstand)
-      } else {
-        byCircuit.set(circuit.id, { ...circuit, grandstands: [grandstand] })
-      }
-    }
+        const byCircuit = new Map<string, CircuitWithGrandstands>()
+        for (const { circuit, grandstand } of rows) {
+          const existing = byCircuit.get(circuit.id)
+          if (existing) {
+            existing.grandstands.push(grandstand)
+          } else {
+            byCircuit.set(circuit.id, { ...circuit, grandstands: [grandstand] })
+          }
+        }
 
-    return Array.from(byCircuit.values())
-  },
-  ["public", "circuits-with-grandstands"],
-  { tags: [PUBLIC_CACHE_TAGS.grandstands, PUBLIC_CACHE_TAGS.circuits] }
+        return Array.from(byCircuit.values())
+      },
+      circuitsWithGrandstandsProblem
+    ),
+  ["public", "circuits-with-grandstands", "v2"],
+  {
+    tags: [PUBLIC_CACHE_TAGS.grandstands, PUBLIC_CACHE_TAGS.circuits],
+    validate: isCircuitsWithGrandstands<CircuitWithGrandstands>
+  }
 )
 
 export async function getGrandstandsByCircuitAction(
@@ -86,7 +122,7 @@ export async function getGrandstandsByCircuitAction(
     }
   } catch (error) {
     console.error("Error getting grandstands:", error)
-    return { isSuccess: false, message: "Failed to get grandstands" }
+    throw loaderFailure("getGrandstandsByCircuitAction", error)
   }
 }
 
@@ -108,7 +144,7 @@ export async function getCircuitsWithGrandstandsAction(): Promise<
     }
   } catch (error) {
     console.error("Error getting circuits with grandstands:", error)
-    return { isSuccess: false, message: "Failed to get circuits with grandstands" }
+    throw loaderFailure("getCircuitsWithGrandstandsAction", error)
   }
 }
 

@@ -15,6 +15,7 @@ import {
   PUBLIC_CACHE_TAGS,
   revalidatePublicTags
 } from "@/lib/public-cache"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 function revalidateAttractionCaches() {
   revalidatePublicTags(
@@ -59,7 +60,11 @@ export async function getLocalAttractionsAction(circuitId: string): Promise<
     }
   } catch (error) {
     console.error("Error getting local attractions:", error)
-    return { isSuccess: false, message: "Failed to get local attractions" }
+    return loaderFailureInBuild(
+      "getLocalAttractionsAction",
+      error,
+      "Failed to get local attractions"
+    )
   }
 }
 
@@ -79,7 +84,11 @@ export async function searchNearbyPlacesAction(
     }
   } catch (error) {
     console.error("Error searching nearby places:", error)
-    return { isSuccess: false, message: "Failed to search nearby places" }
+    return loaderFailureInBuild(
+      "searchNearbyPlacesAction",
+      error,
+      "Failed to search nearby places"
+    )
   }
 }
 
@@ -94,7 +103,11 @@ export async function getPlaceDetailsAction(placeId: string) {
     }
   } catch (error) {
     console.error("Error getting place details:", error)
-    return { isSuccess: false, message: "Failed to get place details" }
+    return loaderFailureInBuild(
+      "getPlaceDetailsAction",
+      error,
+      "Failed to get place details"
+    )
   }
 }
 

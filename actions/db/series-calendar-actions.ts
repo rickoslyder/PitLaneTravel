@@ -16,6 +16,8 @@ import { applyIndycar2027Overlay } from "@/lib/indycar-2027-weekends"
 import type { SeriesCalendarRace } from "@/lib/series-card-image"
 import type { ActionState } from "@/types"
 import { and, eq, inArray, ne } from "drizzle-orm"
+import { loaderFailure } from "@/lib/data-loader-error"
+import { isBuildPhase } from "@/lib/build-query-cache"
 
 export type SeriesCalendar = {
   races: SeriesCalendarRace[]
@@ -143,11 +145,15 @@ export async function getSeriesCalendarAction(
     }
   } catch (error) {
     console.error("Error loading series calendar:", error)
-    return { isSuccess: false, message: "Failed to load series calendar" }
+    throw loaderFailure("getSeriesCalendarAction", error)
   }
 }
 
-/** Null when the lookup fails, so cards keep View Details. */
+/**
+ * Null when the lookup fails, so cards keep View Details. That is the
+ * documented request-time degradation: during `next build` a failed read
+ * throws instead, so a build never publishes cards that skipped the lookup.
+ */
 export async function listSeriesTicketedRaceIdsAction(
   raceIds: string[]
 ): Promise<string[] | null> {
@@ -157,6 +163,9 @@ export async function listSeriesTicketedRaceIdsAction(
     return await loadCachedSeriesTicketedRaceIds(sortedIds)
   } catch (error) {
     console.error("Error listing series ticket rows:", error)
+    if (isBuildPhase()) {
+      throw loaderFailure("listSeriesTicketedRaceIdsAction", error)
+    }
     return null
   }
 }

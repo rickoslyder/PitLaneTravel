@@ -5,15 +5,17 @@ import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { circuitsCrumb, homeCrumb } from "@/lib/breadcrumbs"
 import { notFound } from "next/navigation"
-import { getCircuitsAction } from "@/actions/db/circuits-actions"
-import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { getRacesAtCircuitAction } from "@/actions/db/races-actions"
+import { requireLoaded } from "@/lib/data-loader-error"
 import {
   CHANG_GRANDSTAND_PAGE_PHOTO,
   CHANG_GRANDSTAND_SOURCES,
   changGrandstandAccessNote
 } from "@/content/chang-grandstands"
-import { mergeSeedGrandstands } from "@/lib/grandstand-seed-fallback"
+import {
+  findGrandstandGuide,
+  loadGrandstandGuideCircuits
+} from "@/lib/grandstand-guides"
 import { compareGrandstandsByView } from "@/lib/grandstand-order"
 import { GrandstandAtAGlance } from "@/components/grandstands/grandstand-at-a-glance"
 import { GrandstandGuide } from "@/components/grandstands/grandstand-guide"
@@ -50,14 +52,9 @@ export async function generateStaticParams() {
  * Wrapped in React `cache` because both `generateMetadata` and the page body need the
  * circuit: without it each request loads every circuit and all ~145 grandstands twice.
  */
-const findCircuit = cache(async (slug: string) => {
-  const [{ data: circuits }, { data: allCircuits }] = await Promise.all([
-    getCircuitsWithGrandstandsAction(),
-    getCircuitsAction()
-  ])
-  const merged = mergeSeedGrandstands(circuits ?? [], allCircuits ?? [])
-  return merged.find(c => slugify(c.name) === slug) ?? null
-})
+const findCircuit = cache(async (slug: string) =>
+  findGrandstandGuide(await loadGrandstandGuideCircuits(), slug)
+)
 
 export async function generateMetadata({
   params
@@ -88,10 +85,11 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
   const circuit = await findCircuit(slug)
   if (!circuit) return notFound()
 
-  const races = await getRacesAtCircuitAction(circuit.id)
-  const raceLink = races.isSuccess
-    ? upcomingRaceLink(races.data, new Date())
-    : null
+  const races = requireLoaded(
+    "getRacesAtCircuitAction",
+    await getRacesAtCircuitAction(circuit.id)
+  )
+  const raceLink = upcomingRaceLink(races, new Date())
 
   const ranked = withGrandstandOverrides(slug, circuit.grandstands).sort(
     compareGrandstandsByView

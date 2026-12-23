@@ -5,6 +5,7 @@ import { currencyRatesTable, SelectCurrencyRate } from "@/db/schema/currency-rat
 import { ActionState } from "@/types"
 import { eq, and, desc } from "drizzle-orm"
 import { requireAdmin, AuthError } from "@/lib/auth"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 export async function getExchangeRateAction(
   fromCurrency: string,
@@ -49,7 +50,11 @@ export async function getExchangeRateAction(
     }
   } catch (error) {
     console.error("Error getting exchange rate:", error)
-    return { isSuccess: false, message: "Failed to get exchange rate" }
+    return loaderFailureInBuild(
+      "getExchangeRateAction",
+      error,
+      "Failed to get exchange rate"
+    )
   }
 }
 
@@ -100,7 +105,11 @@ export async function getSupportedCurrenciesAction(): Promise<ActionState<string
     }
   } catch (error) {
     console.error("Error getting supported currencies:", error)
-    return { isSuccess: false, message: "Failed to get supported currencies" }
+    return loaderFailureInBuild(
+      "getSupportedCurrenciesAction",
+      error,
+      "Failed to get supported currencies"
+    )
   }
 }
 
@@ -119,7 +128,11 @@ export async function getAllExchangeRatesAction(): Promise<ActionState<SelectCur
     }
   } catch (error) {
     console.error("Error getting exchange rates:", error)
-    return { isSuccess: false, message: "Failed to get exchange rates" }
+    return loaderFailureInBuild(
+      "getAllExchangeRatesAction",
+      error,
+      "Failed to get exchange rates"
+    )
   }
 }
 
