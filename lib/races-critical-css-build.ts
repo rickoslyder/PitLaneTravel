@@ -78,7 +78,7 @@ export const racesBreadcrumbTapTarget = `
 export const racesShortPhoneControlsGap = `
 @media (max-width: 639px) and (max-height: 740px) {
   html:has([data-analytics-consent-bar]) [data-races-timing-filters]{margin-bottom:.5rem}
-  html:has([data-analytics-consent-bar]) [data-races-series-filters]{margin-bottom:8.5rem}
+  html:has([data-analytics-consent-bar]) [data-races-series-filters]{margin-bottom:10.5rem}
 }
 `
 

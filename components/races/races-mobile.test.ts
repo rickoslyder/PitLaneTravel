@@ -209,7 +209,7 @@ describe("/races intro and breadcrumb", () => {
   it("starts the search row below the fold on short phones while the consent bar shows", () => {
     expect(racesShortPhoneControlsGap).toContain("max-height: 740px")
     expect(racesCriticalCss).toContain(
-      "[data-races-series-filters]{margin-bottom:8.5rem}"
+      "[data-races-series-filters]{margin-bottom:10.5rem}"
     )
     expect(racesCriticalCss).toContain(
       "[data-races-timing-filters]{margin-bottom:.5rem}"
