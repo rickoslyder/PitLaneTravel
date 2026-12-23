@@ -217,23 +217,29 @@ html:has(.circuit-hub) {
   border-top: 1px solid rgb(246 243 238 / 0.16);
 }
 
-/* Primary action: copper on ink, 8:1 text contrast. */
+/* Primary action on the ink hero: an outline in paper, not a filled copper
+   button. The hero already carries the copper accents, and a filled block
+   next to them makes two competing calls to action. 12:1 text contrast. */
 .ch-cta {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  border: 1px solid rgb(246 243 238 / 0.55);
   border-radius: 0.5rem;
   padding: 0.625rem 1.125rem;
-  background: var(--ch-copper);
-  color: var(--ch-ink);
+  background: transparent;
+  color: var(--ch-paper);
   font-weight: 600;
   text-decoration: none;
-  transition: background-color 150ms ease;
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
 }
 .ch-cta:hover {
-  background: #e6b78e;
+  border-color: var(--ch-paper);
+  background: rgb(246 243 238 / 0.1);
 }
 .ch-cta svg {
   transition: transform 150ms ease;
@@ -752,20 +758,33 @@ a.ch-card,
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+/* A tile is only dt and dd children, as a description list requires. The
+   icon sits inside the dt and is pulled out to the left, so the term and the
+   value line up to its right. */
 .ch-tile {
-  display: flex;
+  position: relative;
   min-width: 0;
-  gap: 0.875rem;
   border: 1px solid hsl(var(--border));
   border-radius: 0.75rem;
   background: hsl(var(--card));
-  padding: 1rem;
+  padding: 1rem 1rem 1rem 3.875rem;
 }
 .ch-tile dt {
   color: hsl(var(--muted-foreground));
   font-size: 0.875rem;
   font-weight: 500;
   line-height: 1.375rem;
+}
+.ch-tile dt .ch-icon {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+}
+.ch-tile dd + dd {
+  margin-top: 0.125rem;
+}
+.ch-tile dt + dd {
+  margin-top: 0.125rem;
 }
 .ch-tile dd {
   min-width: 0;
@@ -892,14 +911,26 @@ a.ch-card,
   border-color: var(--brand-text);
   background: var(--brand-tint);
 }
-.ch-action[data-primary] {
-  border-color: var(--brand);
-  background: var(--brand);
-  color: var(--brand-foreground);
+/* The grandstand guide is a copper text link with an arrow, not a filled
+   button. The 44px height stays, so it is still an easy target. */
+.ch-action[data-text-link] {
+  border-color: transparent;
+  background: transparent;
+  padding-inline: 0;
+  color: var(--brand-text);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
-.ch-action[data-primary]:hover {
-  border-color: var(--brand-hover);
-  background: var(--brand-hover);
+.ch-action[data-text-link]:hover {
+  border-color: transparent;
+  background: transparent;
+  color: var(--brand-hover);
+}
+.ch-action[data-text-link] svg {
+  transition: transform 150ms ease;
+}
+.ch-action[data-text-link]:hover svg {
+  transform: translateX(2px);
 }
 .ch-action svg {
   width: 1rem;

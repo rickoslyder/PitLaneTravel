@@ -29,7 +29,7 @@ export function SearchBar({
         <Input
           type="search"
           placeholder="Search races..."
-          className="pl-9"
+          className="h-11 pl-9"
           value={searchQuery}
           onChange={e => onSearchChange(e.target.value)}
         />
@@ -38,7 +38,7 @@ export function SearchBar({
         variant="outline"
         size="icon"
         onClick={onFilterClick}
-        className="relative"
+        className="relative size-11"
         aria-label="Filter races"
       >
         <Filter className="size-4" />

@@ -67,8 +67,8 @@ export const racesCriticalClassMarkup = `
 <div class="bg-card text-card-foreground mx-auto max-w-7xl rounded-lg border p-6 shadow-sm shadow">
 <h2 class="mb-6 text-center text-2xl font-bold"></h2>
 <div class="mb-6 flex flex-wrap justify-center gap-2">
-<button class="rounded-full border px-4 py-1.5 text-sm font-medium transition-colors bg-primary text-primary-foreground border-transparent"></button>
-<button class="rounded-full border px-4 py-1.5 text-sm font-medium transition-colors bg-background hover:bg-muted"></button>
+<button class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-medium transition-colors bg-primary text-primary-foreground border-transparent"></button>
+<button class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-medium transition-colors bg-background hover:bg-muted"></button>
 <button class="bg-foreground text-background border-transparent"></button>
 <button class="bg-background text-foreground hover:bg-muted"></button>
 </div>
@@ -77,13 +77,13 @@ export const racesCriticalClassMarkup = `
 <div class="flex items-center gap-3">
 <div class="relative flex-1">
 <svg class="text-muted-foreground absolute left-3 top-1/2 size-4 -translate-y-1/2"></svg>
-<input class="border-input bg-background placeholder:text-muted-foreground flex h-10 w-full rounded-md border px-3 py-2 text-base pl-9 md:text-sm" />
+<input class="border-input bg-background placeholder:text-muted-foreground flex h-11 w-full rounded-md border px-3 py-2 text-base pl-9 md:text-sm" />
 </div>
-<button class="border-input bg-background inline-flex size-10 items-center justify-center rounded-md border"></button>
+<button class="border-input bg-background inline-flex size-11 items-center justify-center rounded-md border"></button>
 </div>
 <div class="flex items-center gap-2">
-<button class="bg-brand text-brand-foreground inline-flex size-10 items-center justify-center rounded-md text-sm font-medium"></button>
-<button class="hover:bg-accent hover:text-accent-foreground inline-flex size-10 items-center justify-center rounded-md"></button>
+<button class="bg-primary text-primary-foreground inline-flex size-11 items-center justify-center rounded-md text-sm font-medium"></button>
+<button class="hover:bg-accent hover:text-accent-foreground inline-flex size-11 items-center justify-center rounded-md"></button>
 </div>
 </div>
 <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -104,8 +104,8 @@ export const racesCriticalClassMarkup = `
 </div>
 <div class="flex items-center p-6 pt-0">
 <div class="flex w-full flex-col gap-2">
-<a class="bg-brand text-brand-foreground inline-flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 py-2 text-sm font-medium"></a>
-<a class="border-input bg-background inline-flex h-10 w-full items-center justify-center rounded-md border px-4 py-2 text-sm font-medium"></a>
+<a class="border-input bg-background inline-flex h-10 min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-md border px-4 py-2 text-sm font-semibold"></a>
+<a class="border-input bg-background inline-flex h-10 min-h-11 w-full items-center justify-center rounded-md border px-4 py-2 text-sm font-medium"></a>
 </div>
 </div>
 </div>

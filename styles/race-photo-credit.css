@@ -104,3 +104,30 @@
   display: inline-block;
   padding-block: 0.3125rem;
 }
+
+/* The face wraps the label and icon. It adds no box of its own, so the pill
+   looks the same everywhere except where a route asks for a larger target. */
+.race-photo-credit-face {
+  display: contents;
+}
+
+/* /races: the button is a 44px target, and the dark pill is painted by the
+   face inside it, so the credit looks the same size as before. */
+[data-races-listing] .race-photo-credit-pill {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  background-color: transparent;
+}
+
+[data-races-listing] .race-photo-credit-pill .race-photo-credit-face {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 24px;
+  padding: 0.125rem 0.375rem 0.125rem 0.5rem;
+  border-radius: 0.5625rem;
+  background-color: rgb(28 25 22 / 0.85);
+}

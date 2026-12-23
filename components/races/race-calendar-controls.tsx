@@ -28,6 +28,10 @@ import {
 import type { RaceTiming } from "@/lib/race-calendar-window"
 import type { RaceDateInput } from "@/lib/race-datetime"
 
+/** Every chip is a 44px target. Padding is horizontal only, so height comes from min-h. */
+const chipClass =
+  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-medium transition-colors"
+
 const FilterSheet = dynamic(
   () => import("./FilterSheet").then(mod => mod.FilterSheet),
   { ssr: false }
@@ -198,7 +202,7 @@ export function RaceCalendarControls({
             type="button"
             aria-pressed={timing === value}
             onClick={() => setTiming(value)}
-            className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+            className={`${chipClass} ${
               timing === value
                 ? "bg-primary text-primary-foreground border-transparent"
                 : "bg-background hover:bg-muted"
@@ -213,11 +217,14 @@ export function RaceCalendarControls({
         <div
           className="mb-6 flex flex-wrap justify-center gap-2"
           data-races-series-filters=""
+          role="group"
+          aria-label="Race series"
         >
           <button
             type="button"
+            aria-pressed={seriesFilter === null}
             onClick={() => setSeriesFilter(null)}
-            className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+            className={`${chipClass} ${
               seriesFilter === null
                 ? "bg-primary text-primary-foreground border-transparent"
                 : "bg-background hover:bg-muted"
@@ -229,12 +236,13 @@ export function RaceCalendarControls({
             <button
               key={item.slug}
               type="button"
+              aria-pressed={seriesFilter === item.slug}
               onClick={() =>
                 setSeriesFilter(current =>
                   current === item.slug ? null : item.slug
                 )
               }
-              className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+              className={`${chipClass} ${
                 seriesFilter === item.slug
                   ? "bg-foreground text-background border-transparent"
                   : "bg-background text-foreground hover:bg-muted"
