@@ -171,8 +171,8 @@ describe("photo card ticket chip", () => {
 
   it("keeps the chip exactly once on a tile card with no photo", () => {
     const tileRace = raceFor(
-      "grand-prix-of-long-beach-2027-indycar-2027",
-      "Grand Prix of Long Beach 2027",
+      "grand-prix-of-arlington-2027-indycar-2027",
+      "Grand Prix of Arlington 2027",
       { short_name: "IndyCar", slug: "indycar", accent_color: "#0033a0" }
     )
     const label = chipLabel(tileRace.slug!)

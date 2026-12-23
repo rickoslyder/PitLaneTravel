@@ -195,7 +195,7 @@ describe("Sepang 2026 photograph hero", () => {
 
   it("belongs to that race only", () => {
     for (const [other, series] of [
-      ["grand-prix-of-malaysia-2027-motogp-2027", "motogp"],
+      ["grand-prix-of-malaysia-2028-motogp-2028", "motogp"],
       ["bahrain-grand-prix-in-malaysia-2026-f1-2026", "f1"]
     ]) {
       const image = raceCardImage(race(other, sepang, series))
@@ -209,17 +209,21 @@ describe("Sepang 2026 photograph hero", () => {
 describe("race heroes without a photograph", () => {
   it("draws the circuit outline with its map credit", () => {
     const html = hero(
-      race("6-hours-of-fuji-2027-wec-2027", "Fuji Speedway", "wec")
+      race(
+        "detroit-grand-prix-2027-indycar-2027",
+        "Streets of Detroit",
+        "indycar"
+      )
     )
     expect(html).toContain(
-      'data-race-hero-outline="/images/track-maps/fuji-speedway.svg"'
+      'data-race-hero-outline="/images/track-maps/streets-of-detroit.svg"'
     )
     expect(html).not.toContain("data-circuit-glyph")
     expect(visible(html)).toContain(
       "Map data © OpenStreetMap contributors , ODbL"
     )
     expect(visible(html)).not.toContain("Photo:")
-    expectNoPlaceholder(html, "fuji")
+    expectNoPlaceholder(html, "detroit")
   })
 
   it("keeps the glyph where no outline is on file", () => {

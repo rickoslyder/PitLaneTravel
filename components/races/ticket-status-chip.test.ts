@@ -53,11 +53,11 @@ describe("race page ticket chip", () => {
     }
   })
 
-  it("is on the Barber race page hero", () => {
+  it("is on the Detroit race page hero", () => {
     const race = {
-      id: "barber",
-      name: "Children's of Alabama Indy Grand Prix 2027",
-      slug: "indy-grand-prix-at-barber-2027-indycar-2027",
+      id: "detroit",
+      name: "Chevrolet Detroit Grand Prix 2027",
+      slug: "detroit-grand-prix-2027-indycar-2027",
       date: "2027-04-04T18:00:00.000Z",
       weekend_start: "2027-04-02T15:00:00.000Z",
       weekend_end: "2027-04-04T20:00:00.000Z",
@@ -67,11 +67,11 @@ describe("race page ticket chip", () => {
       status: "upcoming",
       series: { short_name: "IndyCar", slug: "indycar", name: "IndyCar" },
       circuit: {
-        name: "Barber Motorsports Park",
-        location: "Birmingham, Alabama",
+        name: "Streets of Detroit",
+        location: "Detroit, Michigan",
         country: "United States",
         image_url: null,
-        timezone_id: "America/Chicago"
+        timezone_id: "America/Detroit"
       }
     } as unknown as RaceWithDetails
     const html = render(
@@ -85,8 +85,8 @@ describe("race page ticket chip", () => {
       })
     )
     expect(html).toContain("data-race-ticket-chip")
-    expect(html).toContain("Tickets on sale")
-    expect(html).toContain("Road course")
+    expect(html).toContain("Apply now")
+    expect(html).toContain("Street circuit")
     expect(html).toContain("data-race-hero-fallback")
     expect(html).not.toMatch(/coming soon\./i)
     expect(html).toContain("data-race-hero-outline")
