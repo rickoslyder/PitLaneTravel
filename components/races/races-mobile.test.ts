@@ -10,10 +10,7 @@ import {
 } from "@/components/races/race-listing-card-view"
 import { SeriesBadge } from "@/components/series/series-badge"
 import { racesCriticalCss } from "@/lib/races-critical-css"
-import {
-  racesBreadcrumbTapTarget,
-  racesShortPhoneControlsGap
-} from "@/lib/races-critical-css-build"
+import { racesBreadcrumbTapTarget } from "@/lib/races-critical-css-build"
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() })
@@ -206,20 +203,44 @@ describe("/races intro and breadcrumb", () => {
     expect(read("components/site-breadcrumb.tsx")).not.toContain("min-h-11")
   })
 
-  it("starts the search row below the fold on short phones while the consent bar shows", () => {
-    expect(racesShortPhoneControlsGap).toContain("max-height: 740px")
-    expect(racesCriticalCss).toContain(
-      "[data-races-series-filters]{margin-bottom:10.5rem}"
+  it("fits the controls above the first-visit bar by compacting, not by a blank gap", () => {
+    const build = read("lib/races-critical-css-build.ts")
+    expect(build).not.toContain("racesShortPhoneControlsGap")
+    expect(racesCriticalCss).not.toMatch(/margin-bottom:1\d\.5rem/)
+    expect(racesCriticalCss).not.toContain("data-races-timing-filters")
+
+    const controls = read("components/races/race-calendar-controls.tsx")
+    // Search, filter and the grid and list buttons share one row on a phone.
+    expect(controls).toContain(
+      'className="flex flex-wrap items-center gap-2 sm:flex-nowrap sm:justify-between sm:gap-4"'
     )
-    expect(racesCriticalCss).toContain(
-      "[data-races-timing-filters]{margin-bottom:.5rem}"
+    expect(controls).toContain(
+      "mb-2 flex flex-wrap justify-center gap-2 sm:mb-6"
     )
-    // Only while the bar shows, and never keyed to the bar's measured height.
-    expect(racesShortPhoneControlsGap).toContain("data-analytics-consent-bar")
-    expect(racesShortPhoneControlsGap).not.toContain("consent-bar-height")
-    expect(read("components/races/race-calendar-controls.tsx")).toContain(
-      "data-races-timing-filters"
+    expect(controls).toContain(
+      "mb-3 flex flex-wrap justify-center gap-2 sm:mb-6"
     )
+    const search = read("components/races/SearchBar.tsx")
+    expect(search).toContain("min-w-[10.5rem] flex-1")
+    expect(search).toContain("sm:flex-none")
+    expect(search).toContain('aria-label="Search races"')
+    expect(search).toContain('placeholder="Search races"')
+    expect(read("components/races/ViewSwitcher.tsx")).toContain(
+      "gap-1 sm:gap-2"
+    )
+    expect(read("components/races/RacesPage.tsx")).toContain(
+      "p-2 shadow sm:p-6"
+    )
+    expect(read("components/races/HeroSection.tsx")).toContain("mt-3 sm:mt-6")
+    // The compact classes reach the critical sheet, so nothing shifts later.
+    for (const rule of [
+      ".mb-2{",
+      ".mb-3{",
+      ".sm\\:mb-6{",
+      ".sm\\:flex-nowrap{"
+    ]) {
+      expect(racesCriticalCss, rule).toContain(rule)
+    }
   })
 
   it("gives the credit chip a 44px target on /races without resizing the pill", () => {

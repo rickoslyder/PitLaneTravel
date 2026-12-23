@@ -23,13 +23,14 @@ export function SearchBar({
   activeFilterCount
 }: SearchBarProps) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex min-w-[10.5rem] flex-1 items-center gap-2 sm:flex-none sm:gap-3">
       <div className="relative flex-1">
-        <Search className="text-muted-foreground absolute left-3 top-1/2 size-4 -translate-y-1/2" />
+        <Search className="text-muted-foreground absolute left-2.5 top-1/2 size-4 -translate-y-1/2 sm:left-3" />
         <Input
           type="search"
-          placeholder="Search races..."
-          className="h-11 pl-9"
+          placeholder="Search races"
+          aria-label="Search races"
+          className="h-11 pl-8 pr-2 sm:pl-9 sm:pr-3"
           value={searchQuery}
           onChange={e => onSearchChange(e.target.value)}
         />

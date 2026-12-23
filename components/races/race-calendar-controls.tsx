@@ -187,10 +187,9 @@ export function RaceCalendarControls({
   return (
     <>
       <div
-        className="mb-6 flex flex-wrap justify-center gap-2"
+        className="mb-2 flex flex-wrap justify-center gap-2 sm:mb-6"
         role="group"
         aria-label="Race timing"
-        data-races-timing-filters=""
       >
         {(
           [
@@ -216,7 +215,7 @@ export function RaceCalendarControls({
 
       {series.length > 1 ? (
         <div
-          className="mb-6 flex flex-wrap justify-center gap-2"
+          className="mb-3 flex flex-wrap justify-center gap-2 sm:mb-6"
           data-races-series-filters=""
           role="group"
           aria-label="Race series"
@@ -256,7 +255,7 @@ export function RaceCalendarControls({
       ) : null}
 
       <div className="space-y-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap sm:justify-between sm:gap-4">
           <SearchBar
             searchQuery={filters.search}
             onSearchChange={search =>

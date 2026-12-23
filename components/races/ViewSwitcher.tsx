@@ -12,7 +12,7 @@ interface ViewSwitcherProps {
 
 export function ViewSwitcher({ viewType, onViewChange }: ViewSwitcherProps) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-1 sm:gap-2">
       <Button
         variant={viewType === "grid" ? "selected" : "ghost"}
         size="icon"
