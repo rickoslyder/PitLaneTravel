@@ -2,15 +2,7 @@ import { readFileSync } from "node:fs"
 import path from "node:path"
 import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
-import { describe, expect, it, vi } from "vitest"
-vi.mock("next/font/local", () => ({
-  default: () => ({
-    variable: "font-race-display-var",
-    className: "",
-    style: {}
-  })
-}))
-
+import { describe, expect, it } from "vitest"
 import { DisplayHeadings } from "@/components/display-headings"
 
 const read = (file: string) =>
@@ -21,8 +13,7 @@ describe("display headings", () => {
     const markup = renderToStaticMarkup(
       createElement(DisplayHeadings, null, createElement("h1", null, "Title"))
     )
-    expect(markup).toContain("display-headings")
-    expect(markup).toContain("contents")
+    expect(markup).toContain('class="display-headings contents"')
     expect(markup).toContain("<h1>Title</h1>")
   })
 
@@ -59,13 +50,18 @@ describe("display headings", () => {
       )
       expect(source, file).toContain("<DisplayHeadings>")
     }
-    // Race pages already load the font variable in their layout.
+    // The layouts load the font; the pages apply the rule.
     const race = read("app/races/[id]/page.tsx")
     expect(race).toContain('import "@/styles/display-headings.css"')
     expect(race).toContain('className="display-headings w-full"')
-    expect(read("app/races/[id]/layout.tsx")).toContain(
-      "raceDisplayFont.variable"
-    )
+    for (const layout of [
+      "app/races/layout.tsx",
+      "app/circuits/layout.tsx",
+      "app/(marketing)/guides/layout.tsx",
+      "app/races/[id]/layout.tsx"
+    ]) {
+      expect(read(layout), layout).toContain("raceDisplayFont.variable")
+    }
   })
 
   it("leaves other templates on Inter", () => {
@@ -73,9 +69,7 @@ describe("display headings", () => {
       "app/races/compare/page.tsx",
       "app/races/map/page.tsx",
       "app/circuits/page.tsx",
-      "app/circuits/[slug]/grandstands/page.tsx",
-      "app/races/layout.tsx",
-      "app/circuits/layout.tsx"
+      "app/circuits/[slug]/grandstands/page.tsx"
     ]) {
       expect(read(file), file).not.toContain("display-headings")
       expect(read(file), file).not.toContain("DisplayHeadings")

@@ -53,7 +53,7 @@ export function SeatFeature({
               src={photo.src}
               srcSet={withSmallCandidates(
                 photo.src,
-                photo.srcSet,
+                photo.srcSet ?? "",
                 SEAT_PHOTO_SMALL_WIDTHS
               )}
               sizes={SEAT_PHOTO_SIZES}

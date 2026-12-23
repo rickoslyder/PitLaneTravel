@@ -49,7 +49,7 @@ describe("header hydration", () => {
     expect(slot).toContain("lg:w-[11.65rem]")
     // The placeholder holds no text, so it adds nothing for assistive tech.
     expect(slot).not.toContain("Sign up")
-    expect(markup).toMatch(/data-auth-slot="".*data-auth-slot-placeholder/s)
+    expect(markup).toMatch(/data-auth-slot=""[\s\S]*data-auth-slot-placeholder/)
     // The slot sits between the theme control and the menu button.
     expect(markup.indexOf("data-auth-slot")).toBeLessThan(
       markup.indexOf('aria-label="Open menu"')
