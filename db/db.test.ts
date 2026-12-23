@@ -81,7 +81,8 @@ describe("db lazy DATABASE_URL boundary", () => {
       max: 3,
       idle_timeout: 5,
       connect_timeout: 10,
-      prepare: false
+      prepare: false,
+      max_pipeline: 1
     })
   })
 
@@ -91,19 +92,22 @@ describe("db lazy DATABASE_URL boundary", () => {
       max: 3,
       idle_timeout: 5,
       connect_timeout: 10,
-      prepare: false
+      prepare: false,
+      max_pipeline: 1
     })
     expect(getPoolOptions({ NEXT_PHASE: "phase-production-server" })).toEqual({
       max: 3,
       idle_timeout: 10,
       connect_timeout: 10,
-      prepare: false
+      prepare: false,
+      max_pipeline: 1
     })
     expect(getPoolOptions({})).toEqual({
       max: 3,
       idle_timeout: 10,
       connect_timeout: 10,
-      prepare: false
+      prepare: false,
+      max_pipeline: 1
     })
   })
   it("recycles the build pool on request and never touches the runtime pool", async () => {
@@ -132,5 +136,33 @@ describe("db lazy DATABASE_URL boundary", () => {
     expect(clients[0].end).toHaveBeenCalledWith({ timeout: 5 })
     db.select()
     expect(postgres).toHaveBeenCalledTimes(2)
+  })
+
+  it("limits query pipelining to one query in flight on both the runtime and build pools", async () => {
+    const { getPoolOptions } = await import("./db")
+    expect(getPoolOptions({}).max_pipeline).toBe(1)
+    expect(
+      getPoolOptions({ NEXT_PHASE: "phase-production-server" }).max_pipeline
+    ).toBe(1)
+    expect(
+      getPoolOptions({ NEXT_PHASE: "phase-production-build" }).max_pipeline
+    ).toBe(1)
+  })
+
+  it("passes max_pipeline 1 to the postgres client at runtime", async () => {
+    process.env.DATABASE_URL = "postgres://present.invalid/db"
+    const client = { end: vi.fn() }
+    const postgres = vi.fn((..._args: unknown[]) => client)
+    vi.doMock("postgres", () => ({ default: postgres }))
+    vi.doMock("drizzle-orm/postgres-js", () => ({
+      drizzle: vi.fn(() => ({ select: vi.fn(() => "select-builder") }))
+    }))
+    const { db } = await import("./db")
+    db.select()
+    expect(postgres).toHaveBeenCalledTimes(1)
+    expect(postgres.mock.calls[0]?.[1]).toMatchObject({
+      prepare: false,
+      max_pipeline: 1
+    })
   })
 })

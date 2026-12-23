@@ -1,5 +1,6 @@
 import { circuitHubPath } from "@/lib/circuit-hubs"
 import { SITE_ORIGIN } from "@/lib/site-metadata"
+import { isSlugForm } from "@/lib/slug-form"
 
 export { SITE_ORIGIN }
 
@@ -153,7 +154,8 @@ export function sitemapRaceHistoryEntries(
 ): SitemapLink[] {
   const links = new Map<string, SitemapLink>()
   for (const race of races) {
-    if (!isSitemapIndexableRace(race) || !race.slug) continue
+    // A race id in the slug position is not a URL: /races/<uuid>/history 404s.
+    if (!isSitemapIndexableRace(race) || !isSlugForm(race.slug)) continue
     const lastModified = modifiedAt(race.updatedAt)
     putLink(links, {
       url: `${SITE_ORIGIN}/races/${race.slug}/history`,
