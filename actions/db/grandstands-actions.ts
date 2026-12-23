@@ -14,7 +14,7 @@ import {
 } from "@/db/schema/grandstands-schema"
 import { circuitsTable, SelectCircuit } from "@/db/schema"
 import { ActionState } from "@/types"
-import { asc, desc, eq } from "drizzle-orm"
+import { asc, desc, eq, getTableColumns } from "drizzle-orm"
 import { requireAdmin, AuthError } from "@/lib/auth"
 import { rowsForParent } from "@/lib/build-query-cache"
 import {
@@ -24,18 +24,29 @@ import {
   revalidatePublicTags
 } from "@/lib/public-cache"
 import { loaderFailure } from "@/lib/data-loader-error"
+import { pgTextArray } from "@/lib/pg-text-array"
+
+/**
+ * Every grandstand column, with the three text[] columns (pros, cons,
+ * views_of) read as text and decoded here. See lib/pg-text-array.ts: decoding
+ * them as arrays throws when the driver hands Drizzle an undefined value,
+ * which has failed Vercel builds intermittently.
+ */
+const grandstandColumns = {
+  ...getTableColumns(grandstandsTable),
+  pros: pgTextArray(grandstandsTable.pros),
+  cons: pgTextArray(grandstandsTable.cons),
+  viewsOf: pgTextArray(grandstandsTable.viewsOf)
+}
 
 function revalidateGrandstandCaches() {
-  revalidatePublicTags(
-    PUBLIC_CACHE_TAGS.grandstands,
-    PUBLIC_CACHE_TAGS.sitemap
-  )
+  revalidatePublicTags(PUBLIC_CACHE_TAGS.grandstands, PUBLIC_CACHE_TAGS.sitemap)
   revalidatePublicPaths("/sitemap.xml")
 }
 
 const loadCachedGrandstandsByCircuit = cachedPublicRead(
   async (circuitId: string) => {
-    const select = () => db.select().from(grandstandsTable)
+    const select = () => db.select(grandstandColumns).from(grandstandsTable)
     return rowsForParent<SelectGrandstand>({
       key: "grandstands:all",
       parentId: circuitId,
@@ -54,9 +65,12 @@ const loadCachedGrandstandsByCircuit = cachedPublicRead(
 const loadCachedCircuitsWithGrandstands = cachedPublicRead(
   async (): Promise<CircuitWithGrandstands[]> => {
     const rows = await db
-      .select({ circuit: circuitsTable, grandstand: grandstandsTable })
+      .select({ circuit: circuitsTable, grandstand: grandstandColumns })
       .from(grandstandsTable)
-      .innerJoin(circuitsTable, eq(grandstandsTable.circuitId, circuitsTable.id))
+      .innerJoin(
+        circuitsTable,
+        eq(grandstandsTable.circuitId, circuitsTable.id)
+      )
       .orderBy(asc(circuitsTable.name))
 
     const byCircuit = new Map<string, CircuitWithGrandstands>()
