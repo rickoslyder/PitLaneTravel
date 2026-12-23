@@ -67,6 +67,21 @@ export const racesBreadcrumbTapTarget = `
 [data-races-listing] [data-site-breadcrumb] a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
 `
 
+/**
+ * Short phones with the first-visit bar: the chip rows are 44px, so the search
+ * row and the grid/list buttons would sit half under the bar. Pull the series
+ * chips up a little, and start the search row below the fold. That row would
+ * have been hidden by the bar anyway, so nothing visible is lost, and the gap
+ * disappears with the bar once consent is answered. A fixed length, not the
+ * bar's measured height, so nothing moves when that height is set.
+ */
+export const racesShortPhoneControlsGap = `
+@media (max-width: 639px) and (max-height: 740px) {
+  html:has([data-analytics-consent-bar]) [data-races-timing-filters]{margin-bottom:.5rem}
+  html:has([data-analytics-consent-bar]) [data-races-series-filters]{margin-bottom:8.5rem}
+}
+`
+
 /** Light tokens plus the races consent rules. Series-page rules stay out; dark tokens are added after the build. */
 export function racesCriticalGlobals(css: string): {
   root: string
@@ -95,7 +110,7 @@ export function racesCriticalGlobals(css: string): {
     css.slice(gutterAt, gutterOpen) + balancedBlock(css, gutterOpen)
   return {
     root: `${rootRule}\n${gutter}`,
-    consent: `${bodyPad}\n${media}\n${shortPhoneHeroMargin}\n${racesBreadcrumbTapTarget}`
+    consent: `${bodyPad}\n${media}\n${shortPhoneHeroMargin}\n${racesBreadcrumbTapTarget}\n${racesShortPhoneControlsGap}`
   }
 }
 

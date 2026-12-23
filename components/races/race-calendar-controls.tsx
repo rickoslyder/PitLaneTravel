@@ -190,6 +190,7 @@ export function RaceCalendarControls({
         className="mb-6 flex flex-wrap justify-center gap-2"
         role="group"
         aria-label="Race timing"
+        data-races-timing-filters=""
       >
         {(
           [

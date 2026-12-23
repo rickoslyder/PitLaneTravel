@@ -10,7 +10,10 @@ import {
 } from "@/components/races/race-listing-card-view"
 import { SeriesBadge } from "@/components/series/series-badge"
 import { racesCriticalCss } from "@/lib/races-critical-css"
-import { racesBreadcrumbTapTarget } from "@/lib/races-critical-css-build"
+import {
+  racesBreadcrumbTapTarget,
+  racesShortPhoneControlsGap
+} from "@/lib/races-critical-css-build"
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() })
@@ -201,6 +204,22 @@ describe("/races intro and breadcrumb", () => {
       "[data-races-listing] [data-site-breadcrumb]{padding-top:0;padding-bottom:0}"
     )
     expect(read("components/site-breadcrumb.tsx")).not.toContain("min-h-11")
+  })
+
+  it("starts the search row below the fold on short phones while the consent bar shows", () => {
+    expect(racesShortPhoneControlsGap).toContain("max-height: 740px")
+    expect(racesCriticalCss).toContain(
+      "[data-races-series-filters]{margin-bottom:8.5rem}"
+    )
+    expect(racesCriticalCss).toContain(
+      "[data-races-timing-filters]{margin-bottom:.5rem}"
+    )
+    // Only while the bar shows, and never keyed to the bar's measured height.
+    expect(racesShortPhoneControlsGap).toContain("data-analytics-consent-bar")
+    expect(racesShortPhoneControlsGap).not.toContain("consent-bar-height")
+    expect(read("components/races/race-calendar-controls.tsx")).toContain(
+      "data-races-timing-filters"
+    )
   })
 
   it("gives the credit chip a 44px target on /races without resizing the pill", () => {

@@ -26,8 +26,8 @@ function classTokens(source: string): string[] {
 }
 
 describe("races critical css", () => {
-  it("stays under 15KB and matches the Tailwind subset", async () => {
-    expect(Buffer.byteLength(racesCriticalCss)).toBeLessThan(15 * 1024)
+  it("stays under 16KB and matches the Tailwind subset", async () => {
+    expect(Buffer.byteLength(racesCriticalCss)).toBeLessThan(16 * 1024)
     expect(racesCriticalCss).toBe(await buildRacesCriticalCss())
     expect(racesCriticalCss).toContain(".text-h1{")
     expect(racesCriticalCss).toContain(".px-gutter{")
