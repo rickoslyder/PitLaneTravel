@@ -94,14 +94,14 @@ describe("db lazy DATABASE_URL boundary", () => {
       prepare: false
     })
     expect(getPoolOptions({ NEXT_PHASE: "phase-production-server" })).toEqual({
-      max: 5,
-      idle_timeout: 20,
+      max: 3,
+      idle_timeout: 10,
       connect_timeout: 10,
       prepare: false
     })
     expect(getPoolOptions({})).toEqual({
-      max: 5,
-      idle_timeout: 20,
+      max: 3,
+      idle_timeout: 10,
       connect_timeout: 10,
       prepare: false
     })

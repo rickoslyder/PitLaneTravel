@@ -42,6 +42,18 @@ function isMissingCoverageTableError(error: unknown): boolean {
   return record.cause ? isMissingCoverageTableError(record.cause) : false
 }
 
+function isPublicCoverageSummaryList(
+  value: unknown
+): value is PublicCoverageSummary[] {
+  return (
+    Array.isArray(value) &&
+    value.every(
+      row =>
+        row !== null && typeof row === "object" && typeof row.raceId === "string"
+    )
+  )
+}
+
 function uniqueValidRaceIds(raceIds: readonly unknown[]): string[] {
   const seen = new Set<string>()
   const ids: string[] = []
@@ -58,6 +70,14 @@ function uniqueValidRaceIds(raceIds: readonly unknown[]): string[] {
  * A failed read throws out of the cached function, so Next never stores it in
  * the data cache and `buildOnce` never shares it across build workers. Only a
  * summary list is ever cached.
+ *
+ * The key ends in "v2" because this read used to store an `{ isSuccess, data }`
+ * envelope under ["public", "coverage-summaries"]. Next keeps data cache
+ * entries across deployments, so the first deployment of the list shape found
+ * envelopes under the old key and called `.map` on one ("b.map is not a
+ * function", HTTP 500 on race pages). Change the key whenever the stored shape
+ * changes. `validate` is the second line of defence for a shape nobody
+ * versioned.
  */
 const loadCachedPublicCoverage = cachedPublicRead(
   async (sortedIds: string[]): Promise<PublicCoverageSummary[]> => {
@@ -79,10 +99,11 @@ const loadCachedPublicCoverage = cachedPublicRead(
       throw error
     }
   },
-  ["public", "coverage-summaries"],
+  ["public", "coverage-summaries", "v2"],
   {
     tags: [PUBLIC_CACHE_TAGS.coverage],
-    revalidate: COVERAGE_CACHE_REVALIDATE_SECONDS
+    revalidate: COVERAGE_CACHE_REVALIDATE_SECONDS,
+    validate: isPublicCoverageSummaryList
   }
 )
 
