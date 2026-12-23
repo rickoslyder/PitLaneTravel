@@ -112,48 +112,48 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
     const guide = getGuide(SLUG)
     expect(guide).not.toBeNull()
     expect(guide!.publishedAt).toBe("2026-10-31")
-    expect(guide!.updatedAt).toBe("2026-12-21")
+    expect(guide!.updatedAt).toBe("2026-12-23")
     expect(guide!.body).toContain(
       '**What 2026 tickets cost: official "from" prices, checked November 16, 2026.** 2027 prices haven\'t been published yet. Use these only as a guide to the price range.'
     )
     expect(guide!.body).toContain(
-      "These are 2026 prices. 2027 prices hadn't been published when we last checked (Nov 28, 2026)."
+      "These are 2026 prices. 2027 prices hadn't been published when we last checked (November 28, 2026)."
     )
     expect(guide!.body).not.toContain("General admission | AED 745")
     expect(guide!.body).not.toContain("AED 745")
     expect(guide!.body).toContain(
-      "| Promoter [5] | Grandstands | AED 1,895 | Listed October 31, 2026; re-check 2027 before you buy |"
+      "| Promoter | Grandstands | AED 1,895 | Listed October 31, 2026; re-check 2027 before you buy |"
     )
     expect(guide!.body).toContain(
-      "| Promoter [5] | South Grandstand | AED 2,095 | Was on sale |"
+      "| Promoter | South Grandstand | AED 2,095 | Was on sale |"
     )
     expect(guide!.body).toContain(
-      "| Promoter [5] | Premium | AED 2,995 | Listed October 31, 2026; re-check 2027 before you buy |"
+      "| Promoter | Premium | AED 2,995 | Listed October 31, 2026; re-check 2027 before you buy |"
     )
     expect(guide!.body).toContain(
-      "| Promoter [5] | Premium hospitality | AED 7,995 | Listed October 31, 2026; re-check 2027 before you buy |"
+      "| Promoter | Premium hospitality | AED 7,995 | Listed October 31, 2026; re-check 2027 before you buy |"
     )
     expect(guide!.body).toContain(
-      "| Promoter [5] | Upgrades and concerts | AED 295 | Listed October 31, 2026; re-check 2027 before you buy |"
+      "| Promoter | Upgrades and concerts | AED 295 | Listed October 31, 2026; re-check 2027 before you buy |"
     )
     expect(guide!.body).not.toContain("AED 9,795")
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | West Grandstand | — | Sold out (checked November 16, 2026) |"
+      "| F1 Tickets | West Grandstand | Not listed yet | Sold out |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | Abu Dhabi Hill | — | Sold out (checked November 16, 2026) |"
+      "| F1 Tickets | Abu Dhabi Hill | Not listed yet | Sold out |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | North Straight Grandstand | — | Sold out (checked November 16, 2026) |"
+      "| F1 Tickets | North Straight Grandstand | Not listed yet | Sold out |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | West Straight Grandstand | — | Sold out (checked November 16, 2026) |"
+      "| F1 Tickets | West Straight Grandstand | Not listed yet | Sold out |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | Sunset Lounge | — | Was still listed (checked November 16, 2026) |"
+      "| F1 Tickets | Sunset Lounge | Not listed yet | Was still listed |"
     )
     expect(guide!.body).toContain(
-      "| F1 Tickets [8] | Shams Suite | — | Was still listed (checked November 16, 2026) |"
+      "| F1 Tickets | Shams Suite | Not listed yet | Was still listed |"
     )
     expect(guide!.body).not.toContain("No longer listed")
     expect(guide!.body).toContain(
@@ -168,6 +168,29 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
     expect(guide!.body).toContain("https://f1.pxf.io/5kEv72")
     expect(guide!.body).not.toContain("](/go/")
     expect(guide!.body).not.toContain("/api/redirect/")
+  })
+
+  it("names its official sources and keeps numbered markers out of the copy", () => {
+    const guide = getGuide(SLUG)
+    expect(guide!.headline).toBe("Abu Dhabi Grand Prix 2027 travel guide")
+    expect(guide!.body).not.toMatch(/\[\d+\]/)
+
+    const prose = guide!.body.replace(/^\|.*$/gm, "")
+    expect(prose).not.toMatch(
+      /\b(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/
+    )
+    expect(prose).not.toContain("—")
+
+    const sources = guide!.body.slice(guide!.body.indexOf("\n## Sources\n"))
+    expect(sources).not.toMatch(/reddit|redd\.it/i)
+    expect(sources).not.toMatch(
+      /racingnews365|grandepremio|grandprix\.com|khaleejtimes/i
+    )
+    expect(sources).not.toMatch(/^\d+\. /m)
+    expect(sources.replace(/\[[^\]]+\]\([^)]+\)/g, "")).not.toContain("http")
+    for (const match of sources.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)) {
+      expect(match[1], match[2]).not.toMatch(/^https?:\/\//)
+    }
   })
 
   it("publishes one FAQPage with the nine visible questions", async () => {
@@ -185,6 +208,9 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
       params: Promise.resolve({ slug: SLUG })
     })
     const html = renderToStaticMarkup(element)
+    expect(html).toContain('data-guide-hero="venue"')
+    expect(html).toContain('aria-label="At a glance"')
+    expect(html).not.toContain("hero-yas-sunset")
     const fromHtml = visibleFaqFromHtml(html)
     expect(fromHtml).toEqual(fromBody)
 
@@ -206,7 +232,7 @@ describe("Abu Dhabi Grand Prix travel guide", () => {
       breadcrumb
     )
     expect(article.datePublished).toBe("2026-10-31")
-    expect(article.dateModified).toBe("2026-12-21")
+    expect(article.dateModified).toBe("2026-12-23")
     expect(article["@type"]).toBe("Article")
     expect(breadcrumb["@type"]).toBe("BreadcrumbList")
 
