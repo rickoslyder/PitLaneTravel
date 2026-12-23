@@ -150,8 +150,8 @@ describe("hero photographs for the hubs that had none", () => {
       )
       expect(rows).toHaveLength(1)
       expect(rows[0]?.src).toBe(`/images/circuits/${slug}/photo-hero-1200.webp`)
-      // The hub is its first use. NASCAR pages and guides that show the
-      // photograph follow.
+      // The hub is its first use. NASCAR pages, race pages and guides that show
+      // the photograph follow.
       expect(rows[0]?.usedOn[0]).toEqual({
         href: `/circuits/${slug}`,
         name: expect.any(String)
@@ -161,7 +161,8 @@ describe("hero photographs for the hubs that had none", () => {
       for (const use of rows[0]?.usedOn.slice(1) ?? []) {
         expect(
           /^\/guides\//.test(use.href) ||
-            /^\/(series\/nascar|races\/.+-nascar-2027)$/.test(use.href)
+            /^\/(series\/nascar|races\/.+-nascar-2027)$/.test(use.href) ||
+            /^\/races\/.+-2027$/.test(use.href)
         ).toBe(true)
       }
 

@@ -98,21 +98,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     ]
   },
   {
-    src: "/images/race-cards/mexico-city-formula-e.webp",
-    alt: "Formula E cars on track at the Autódromo Hermanos Rodríguez",
-    author: "Eder Lozada",
-    licence: "CC BY 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/4.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:Porsche_at_the_2022_Mexico_City_ePrix.jpg",
-    races: [
-      {
-        slug: "mexico-city-e-prix-2027-formula-e-2027",
-        name: "Mexico City E-Prix 2027"
-      }
-    ]
-  },
-  {
     src: "/images/race-cards/austin-cota-tower-view.webp",
     alt: "Circuit of the Americas seen from the observation tower, with the track winding through Turns 3 to 16 under a clear blue sky.",
     author: "pedrik",
@@ -121,10 +106,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:Circuit_of_the_Americas,_Austin,_TX_(30066328424).jpg",
     races: [
-      {
-        slug: "austin-e-prix-2027-formula-e-2027",
-        name: "Austin E-Prix 2027"
-      }
+      { slug: "austin-e-prix-2027-formula-e-2027", name: "Austin E-Prix 2027" }
     ]
   },
   {
@@ -136,10 +118,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     commonsUrl:
       "https://commons.wikimedia.org/wiki/File:2026-0119_CFP_NCG_pregame_view_-_exterior.jpeg",
     races: [
-      {
-        slug: "miami-e-prix-2027-formula-e-2027",
-        name: "Miami E-Prix 2027"
-      }
+      { slug: "miami-e-prix-2027-formula-e-2027", name: "Miami E-Prix 2027" }
     ]
   },
   {
@@ -162,20 +141,8 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
         name: "Jeddah E-Prix 2027 (Race 2)"
       },
       {
-        slug: "monaco-e-prix-2027-race-1-formula-e-2027",
-        name: "Monaco E-Prix 2027 (Race 1)"
-      },
-      {
         slug: "monaco-e-prix-2027-race-2-formula-e-2027",
         name: "Monaco E-Prix 2027 (Race 2)"
-      },
-      {
-        slug: "shanghai-e-prix-2027-race-1-formula-e-2027",
-        name: "Shanghai E-Prix 2027 (Race 1)"
-      },
-      {
-        slug: "shanghai-e-prix-2027-race-2-formula-e-2027",
-        name: "Shanghai E-Prix 2027 (Race 2)"
       }
     ]
   },
@@ -220,18 +187,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     circuitImageUrl: "/images/race-cards/lusail-motogp.webp",
     races: [
       { slug: "qatar-grand-prix-2025", name: "Qatar Grand Prix 2025" },
-      {
-        slug: "qatar-grand-prix-2026-f1-2026",
-        name: "Qatar Grand Prix 2026"
-      },
-      {
-        slug: "qatar-grand-prix-2027-f1-2027",
-        name: "Qatar Grand Prix 2027"
-      },
-      {
-        slug: "grand-prix-of-qatar-2027-motogp-2027",
-        name: "Grand Prix of Qatar 2027"
-      }
+      { slug: "qatar-grand-prix-2026-f1-2026", name: "Qatar Grand Prix 2026" }
     ]
   },
   {
@@ -261,139 +217,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "grand-prix-of-brazil-2027-motogp-2027",
         name: "Grand Prix of Brazil 2027"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/buenos-aires-motorcycle.webp",
-    raceAction: true,
-    alt: "A grand prix motorcycle at the Buenos Aires circuit",
-    author: "Box Repsol",
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:Carlos_Checa_1995_Buenos_Aires.jpg",
-    races: [
-      {
-        slug: "grand-prix-of-argentina-2027-motogp-2027",
-        name: "Grand Prix of Argentina 2027"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/cota-motogp.webp",
-    alt: "MotoGP riders racing at Circuit of the Americas",
-    author: "Box Repsol",
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez_leads_the_group_2019_Austin.jpeg",
-    races: [
-      {
-        slug: "grand-prix-of-the-united-states-2027-motogp-2027",
-        name: "Grand Prix of the United States 2027"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/berlin-formula-e.webp",
-    raceAction: true,
-    alt: "A Formula E car on the Berlin E-Prix circuit",
-    author: "Steffen Prößdorf",
-    licence: "CC BY-SA 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:2023-04-23_Motorsport,_ABB_FIA_Formula_E_World_Championship,_Berlin_E-Prix_2023_1DX_1445_by_Stepro.jpg",
-    races: [
-      {
-        slug: "berlin-e-prix-2027-race-1-formula-e-2027",
-        name: "Berlin E-Prix 2027 (Race 1)"
-      },
-      {
-        slug: "berlin-e-prix-2027-race-2-formula-e-2027",
-        name: "Berlin E-Prix 2027 (Race 2)"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/jerez-motogp.webp",
-    raceAction: true,
-    alt: "MotoGP riders racing at the Jerez circuit",
-    author: "Box Repsol",
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:Jorge_Lorenzo_leads_the_pack_2015_Jerez_2.jpeg",
-    races: [
-      {
-        slug: "grand-prix-of-spain-2027-motogp-2027",
-        name: "Grand Prix of Spain 2027"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/le-mans-motogp.webp",
-    raceAction: true,
-    alt: "A MotoGP rider on track at the Le Mans circuit",
-    author: "Matthieu Pelletier",
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:Valentino_ROSSI_-_Movistar_Yamaha_MotoGP_-_MotoGP_2014_-_Le_Mans_(14216954461).jpg",
-    races: [
-      {
-        slug: "grand-prix-of-france-2027-motogp-2027",
-        name: "Grand Prix of France 2027"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/formula-e-porsche.webp",
-    anyVenue: true,
-    alt: "A Formula E car on track",
-    author: "Matt Buck",
-    licence: "CC BY-SA 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:IMGP7259_(51542731449).jpg",
-    races: [
-      {
-        slug: "london-e-prix-2027-race-1-formula-e-2027",
-        name: "London E-Prix 2027 (Race 1)"
-      },
-      {
-        slug: "london-e-prix-2027-race-2-formula-e-2027",
-        name: "London E-Prix 2027 (Race 2)"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/mugello-motogp.webp",
-    raceAction: true,
-    alt: "MotoGP riders on track at the Mugello circuit",
-    author: "joevanni_99",
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
-    commonsUrl: "https://commons.wikimedia.org/wiki/File:Mugello_Circuit.jpg",
-    races: [
-      {
-        slug: "grand-prix-of-italy-2027-motogp-2027",
-        name: "Grand Prix of Italy 2027"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/catalunya-motogp.webp",
-    alt: "A MotoGP rider on track at the Circuit de Barcelona-Catalunya",
-    author: "Anyul Rivas",
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez_(28235169747).jpg",
-    races: [
-      {
-        slug: "grand-prix-of-catalunya-2027-motogp-2027",
-        name: "Grand Prix of Catalunya 2027"
       }
     ]
   },
@@ -450,150 +273,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "madrid-e-prix-2027-race-2-formula-e-2027",
         name: "Madrid E-Prix 2027 (Race 2)"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/assen-motogp.webp",
-    alt: "MotoGP riders on track at the Assen circuit",
-    author: "Jarno Loeff",
-    licence: "CC BY-SA 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:2010_Dutch_TT_-_GT_Corner.jpg",
-    races: [
-      {
-        slug: "grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027",
-        name: "Grand Prix of the Netherlands 2027 (Dutch TT)"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/sachsenring-motogp.webp",
-    raceAction: true,
-    alt: "A MotoGP bike on track at the Sachsenring",
-    author: "Neuwieser",
-    licence: "CC BY-SA 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:MotoGP_-_Sachsenring_2018_(42154521000).jpg",
-    races: [
-      {
-        slug: "grand-prix-of-germany-2027-motogp-2027",
-        name: "Grand Prix of Germany 2027"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/brno-motogp.webp",
-    raceAction: true,
-    alt: "MotoGP riders on track at the Brno circuit",
-    author: "Box Repsol",
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:Stefan_Bradl_and_%C3%81lex_M%C3%A1rquez_2020_Brno.jpg",
-    races: [
-      {
-        slug: "grand-prix-of-czechia-2027-motogp-2027",
-        name: "Grand Prix of Czechia 2027"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/tokyo-formula-e.webp",
-    raceAction: true,
-    alt: "A Formula E car on track at the Tokyo E-Prix",
-    author: "Morio",
-    licence: "CC BY-SA 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:Antonio_Felix_da_Costa_2024_Tokyo_FP2.jpg",
-    races: [
-      {
-        slug: "tokyo-e-prix-2027-race-1-formula-e-2027",
-        name: "Tokyo E-Prix 2027 (Race 1)"
-      },
-      {
-        slug: "tokyo-e-prix-2027-race-2-formula-e-2027",
-        name: "Tokyo E-Prix 2027 (Race 2)"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/silverstone-motogp.webp",
-    alt: "A MotoGP rider on track at Silverstone",
-    author: "Matt Billings",
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:Jorge_Lorenzo_Silverstone_Moto_Gp_2010.jpg",
-    races: [
-      {
-        slug: "grand-prix-of-great-britain-2027-motogp-2027",
-        name: "Grand Prix of Great Britain 2027"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/red-bull-ring-motogp.webp",
-    alt: "A MotoGP rider on track at the Red Bull Ring",
-    author: "Lukas Raich",
-    licence: "CC BY-SA 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:MotoGP_2026_Austria_Nr._33_Binder_(2).jpg",
-    races: [
-      {
-        slug: "grand-prix-of-austria-2027-motogp-2027",
-        name: "Grand Prix of Austria 2027"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/misano-motogp.webp",
-    raceAction: true,
-    alt: "MotoGP riders racing at the Misano circuit",
-    author: "Box Repsol",
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:Valentino_Rossi_and_Marc_M%C3%A1rquez_leading_the_pack_2015_Misano.jpeg",
-    races: [
-      {
-        slug: "grand-prix-of-san-marino-and-the-rimini-riviera-2027-motogp-2027",
-        name: "Grand Prix of San Marino and the Rimini Riviera 2027"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/motorland-motogp.webp",
-    raceAction: true,
-    alt: "MotoGP riders racing at MotorLand Aragón",
-    author: "Box Repsol",
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:Marc_M%C3%A1rquez,_Jack_Miller_and_Jorge_Mart%C3%ADn_2021_Arag%C3%B3n.jpg",
-    races: [
-      {
-        slug: "grand-prix-of-aragon-2027-motogp-2027",
-        name: "Grand Prix of Aragón 2027"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/istanbul-park-formula-1.webp",
-    alt: "A Formula 1 car on track at Istanbul Park",
-    author: "Mark McArdle",
-    licence: "CC BY-SA 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:Fernando_Alonso_2009_Turkey.jpg",
-    races: [
-      {
-        slug: "turkish-grand-prix-2027-f1-2027",
-        name: "Turkish Grand Prix 2027"
       }
     ]
   },
@@ -656,10 +335,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "abu-dhabi-grand-prix-2026-f1-2026",
         name: "Abu Dhabi Grand Prix 2026"
-      },
-      {
-        slug: "abu-dhabi-grand-prix-2027-f1-2027",
-        name: "Abu Dhabi Grand Prix 2027"
       }
     ]
   },
@@ -677,10 +352,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
         slug: "monaco-grand-prix-2026-f1-2026",
         name: "Monaco Grand Prix 2026"
       },
-      {
-        slug: "monaco-grand-prix-2027-f1-2027",
-        name: "Monaco Grand Prix 2027"
-      }
+      { slug: "monaco-grand-prix-2027-f1-2027", name: "Monaco Grand Prix 2027" }
     ]
   },
   {
@@ -755,10 +427,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "brazilian-grand-prix-2026-f1-2026",
         name: "Brazilian Grand Prix 2026"
-      },
-      {
-        slug: "brazilian-grand-prix-2027-f1-2027",
-        name: "Brazilian Grand Prix 2027"
       }
     ]
   },
@@ -776,10 +444,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "italian-grand-prix-2026-f1-2026",
         name: "Italian Grand Prix 2026"
-      },
-      {
-        slug: "italian-grand-prix-2027-f1-2027",
-        name: "Italian Grand Prix 2027"
       }
     ]
   },
@@ -797,10 +461,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "bahrain-grand-prix-2026-f1-2026",
         name: "Bahrain Grand Prix 2026"
-      },
-      {
-        slug: "bahrain-grand-prix-2027-f1-2027",
-        name: "Bahrain Grand Prix 2027"
       }
     ]
   },
@@ -880,10 +540,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "canadian-grand-prix-2026-f1-2026",
         name: "Canadian Grand Prix 2026"
-      },
-      {
-        slug: "canadian-grand-prix-2027-f1-2027",
-        name: "Canadian Grand Prix 2027"
       }
     ]
   },
@@ -943,10 +599,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "las-vegas-grand-prix-2026-f1-2026",
         name: "Las Vegas Grand Prix 2026"
-      },
-      {
-        slug: "las-vegas-grand-prix-2027-f1-2027",
-        name: "Las Vegas Grand Prix 2027"
       }
     ]
   },
@@ -1000,10 +652,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "austrian-grand-prix-2026-f1-2026",
         name: "Austrian Grand Prix 2026"
-      },
-      {
-        slug: "austrian-grand-prix-2027-f1-2027",
-        name: "Austrian Grand Prix 2027"
       }
     ]
   },
@@ -1021,10 +669,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "chinese-grand-prix-2026-f1-2026",
         name: "Chinese Grand Prix 2026"
-      },
-      {
-        slug: "chinese-grand-prix-2027-f1-2027",
-        name: "Chinese Grand Prix 2027"
       }
     ]
   },
@@ -1042,10 +686,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "british-grand-prix-2026-f1-2026",
         name: "British Grand Prix 2026"
-      },
-      {
-        slug: "british-grand-prix-2027-f1-2027",
-        name: "British Grand Prix 2027"
       }
     ]
   },
@@ -1063,10 +703,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "japanese-grand-prix-2026-f1-2026",
         name: "Japanese Grand Prix 2026"
-      },
-      {
-        slug: "japanese-grand-prix-2027-f1-2027",
-        name: "Japanese Grand Prix 2027"
       }
     ]
   },
@@ -1140,13 +776,778 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     ]
   },
   {
-    src: "/images/race-cards/bahrain-wec-race-2022.webp",
-    alt: "A group of Le Mans Prototype cars heads down the Sakhir straight in the opening laps of the 8 Hours of Bahrain.",
+    src: "/images/race-cards/st-petersburg-street-circuit-waterfront-2012-hero-1800.webp",
+    alt: "Aerial of the St. Petersburg street circuit: barriers lining the downtown streets, Al Lang Stadium and the marina on Tampa Bay behind (2012).",
+    author: "John O'Neill",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:2012_Honda_Grand_Prix_of_St._Petersburg_Progress_Energy_Corners.jpg",
+    races: [
+      {
+        slug: "grand-prix-of-st-petersburg-2027-indycar-2027",
+        name: "Firestone Grand Prix of St. Petersburg"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/phoenix-raceway-oval-from-hill-2017-hero-1800.webp",
+    alt: "Phoenix Raceway oval seen from a hillside, with the infield and desert mountains behind (2017, before the 2018 start/finish rebuild).",
+    author: "NWSPhoenix",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl: "https://commons.wikimedia.org/wiki/File:PIR_A.jpg",
+    races: [
+      {
+        slug: "indycar-at-phoenix-2027-indycar-2027",
+        name: "Würth 250 at Phoenix Raceway"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/barber-motorsports-park-aerial-2017-hero-1800.webp",
+    alt: "Aerial of Barber Motorsports Park: museum building, car park and road course in forest (2017).",
+    author: "BarberVintageMotorsportsMuseum",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Barber_Motorsports_Park,_Birmingham,_Alabama.jpg",
+    races: [
+      {
+        slug: "indy-grand-prix-at-barber-2027-indycar-2027",
+        name: "Children's of Alabama Indy Grand Prix"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/autodromo-enzo-e-dino-ferrari/photo-hero-1800.webp",
+    alt: "Imola pit lane, pit building and grandstand beside the main straight (6 Hours of Imola 2026).",
+    author: "Marcin Pultyn",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl: "https://commons.wikimedia.org/wiki/File:Imola_6h_2026.jpg",
+    races: [
+      { slug: "6-hours-of-imola-2027-wec-2027", name: "6 Hours of Imola 2027" }
+    ]
+  },
+  {
+    src: "/images/race-cards/long-beach-seaside-way-overpass-2011.webp",
+    alt: "Seaside Way at the Long Beach street circuit under the Shoreline Drive overpass: painted red/white kerbs, blue run-off and barrier, public traffic (2011, no race furniture).",
+    author: "formulanone from Huntsville, United States",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:LongBeachCircuit-NearEndOfSeaside_(33976607063).jpg",
+    races: [
+      {
+        slug: "grand-prix-of-long-beach-2027-indycar-2027",
+        name: "Acura Grand Prix of Long Beach"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/silverstone-circuit/photo-hero-1800.webp",
+    alt: "The Silverstone Wing pit and paddock building seen across the infield under a blue sky.",
+    author: "Supermac1961",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:The_Silverstone_%27Wing%27_as_seen_from_the_Porsche_Experience_Centre_-_Flickr_-_Supermac1961.jpg",
+    races: [
+      {
+        slug: "6-hours-of-silverstone-2027-wec-2027",
+        name: "6 Hours of Silverstone 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/kansas-speedway/kansas-speedway-aerial-2021-hero-1800.webp",
+    alt: "Aerial of Kansas Speedway: tri-oval, infield and grandstands (2021).",
+    author: "Lectrician2",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Kansas_Speedway_Aerial.jpg",
+    races: [
+      {
+        slug: "indycar-at-kansas-speedway-2027-indycar-2027",
+        name: "IndyCar at Kansas Speedway 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/indianapolis-motor-speedway-road-course/photo-hero-1800.webp",
+    alt: "Aerial of Indianapolis Motor Speedway looking north, with the road course in the infield and grandstands along the main straight.",
+    author: "tpsdave",
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Indianapolis-motor-speedway-1848561.jpg",
+    races: [
+      {
+        slug: "sonsio-grand-prix-2027-indycar-2027",
+        name: "Sonsio Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/circuit-de-la-sarthe-ford-chicanes.webp",
+    alt: 'Ford Chicane and pit entry of the Circuit de la Sarthe with "LE MANS" painted on the asphalt, a few cars small in the distance and marshals beside the track (2009 qualifying).',
+    author: "Mike Roberts from London, United Kingdom",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Circuit_de_la_Sarthe_Ford_Chicanes.jpg",
+    races: [
+      {
+        slug: "24-hours-of-le-mans-2027-wec-2027",
+        name: "24 Hours of Le Mans 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/world-wide-technology-raceway-gateway/gateway-spotter-tower-2014-hero-1800.webp",
+    alt: "Spotter tower and grandstand beside the oval at World Wide Technology Raceway (2014).",
+    author: "Stl66dmk",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Gateway_MSP_Circle_Track_Tower.jpg",
+    races: [
+      {
+        slug: "indy-at-world-wide-technology-raceway-2027-indycar-2027",
+        name: "IndyCar at World Wide Technology Raceway 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/road-america/indycar-overview-1800.webp",
+    alt: "Road America frontstretch and pit lane seen from the bridge under a blue sky (2007).",
+    author: "Royal Broil",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:10.27.07_Road_America_-_frontstretch,_pit_lane.jpg",
+    races: [
+      {
+        slug: "grand-prix-at-road-america-2027-indycar-2027",
+        name: "XPEL Grand Prix at Road America"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/mid-ohio-tower-and-course-2012-1800.webp",
+    alt: "Timing tower and main straight at Mid-Ohio Sports Car Course (2012 IndyCar weekend).",
+    author: "redlegsfan21",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Mid-Ohio_Sports_Car_Course_(16168219601).jpg",
+    races: [
+      {
+        slug: "indy-at-mid-ohio-2027-indycar-2027",
+        name: "The Honda Indy 200 at Mid-Ohio"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/autodromo-jose-carlos-pace/photo-hero-1800.webp",
+    alt: "Aerial of Autodromo Jose Carlos Pace (Interlagos) around the Senna S.",
+    author: "ProtoplasmaKid",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Jos%C3%A9_Carlos_Pace_02.jpg",
+    races: [
+      {
+        slug: "rolex-6-hours-of-sao-paulo-2027-wec-2027",
+        name: "Rolex 6 Hours of São Paulo 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/circuit-de-barcelona-catalunya/indycar-overview-1800.webp",
+    alt: "Aerial of the first corners at Circuit de Barcelona-Catalunya with the hills beyond (2023).",
+    author: "Wilnel José Verdú Guerrero",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Curvas_1-6_de_Circuit_de_Barcelona-Catalunya_Montmel%C3%B3_(2023).jpg",
+    races: [
+      {
+        slug: "grand-prix-of-barcelona-2027-indycar-2027",
+        name: "INDYCAR Grand Prix of Barcelona"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/milwaukee-mile-stands-and-track-2024-hero-1800.webp",
+    alt: "Empty grandstand seats and the track at the Milwaukee Mile during race weekend (2024).",
+    author: "Michael Barera",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:2024_Hy-Vee_Milwaukee_Mile_250s_079_(Milwaukee_Mile).jpg",
+    races: [
+      {
+        slug: "milwaukee-mile-race-1-2027-indycar-2027",
+        name: "Snap-on INDYCAR Weekend at the Milwaukee Mile, Race 1"
+      },
+      {
+        slug: "milwaukee-mile-race-2-2027-indycar-2027",
+        name: "Snap-on INDYCAR Weekend at the Milwaukee Mile, Race 2"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/laguna-seca-corkscrew-from-above-2014-hero-1800.webp",
+    alt: "The Corkscrew at WeatherTech Raceway Laguna Seca seen from above, with golden hills beyond (2014).",
+    author: "菅野崇",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Laguna_Seca%27s_Corkscrew_-_2014_(2).jpg",
+    races: [
+      {
+        slug: "grand-prix-of-monterey-2027-indycar-2027",
+        name: "INDYCAR Grand Prix of Monterey"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/circuit-of-the-americas/photo-overview-1200.webp",
+    alt: "Circuit of The Americas observation tower and main grandstand seen from the track, a few cars small in the distance (2020 Lone Star Le Mans weekend).",
     author: "United Autosports",
     licence: "CC BY-SA 2.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
     commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:2022_8_Hours_of_Bahrain_-_The_race.jpg",
+      "https://commons.wikimedia.org/wiki/File:2019%E2%80%9320_FIA_World_Endurance_Championship_-_2020_Lone_Star_Le_Mans_-_Circuit_of_the_Americas.jpg",
+    races: [
+      {
+        slug: "lone-star-le-mans-2027-wec-2027",
+        name: "Lone Star Le Mans 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/fuji-speedway/photo-hero-1800.webp",
+    alt: "Snow-capped Mount Fuji behind the main grandstand and pit lane at Fuji Speedway.",
+    author: "MATSUOKA Kohei",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Fuji_Speedway_with_Mount_Fuji.jpg",
+    races: [
+      { slug: "6-hours-of-fuji-2027-wec-2027", name: "6 Hours of Fuji 2027" }
+    ]
+  },
+  {
+    src: "/images/circuits/mobility-resort-motegi/photo-hero-1800.webp",
+    alt: "Empty orange grandstand seats across the banked oval at Mobility Resort Motegi, pit building and wooded hills beyond.",
+    author: "Abasaa",
+    licence: "Public domain",
+    licenceUrl:
+      "https://commons.wikimedia.org/wiki/File:Super_Speedway_(Twin_Ring_Motegi)_01.JPG",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Super_Speedway_(Twin_Ring_Motegi)_01.JPG",
+    races: [
+      {
+        slug: "grand-prix-of-japan-2027-motogp-2027",
+        name: "Grand Prix of Japan 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/petronas-sepang-international-circuit/photo-hero-1800.webp",
+    alt: "Sepang main grandstand with its tent canopy and the circuit's tower, empty track in front.",
+    author: "Postmortem",
+    licence: "Public domain",
+    licenceUrl: "https://commons.wikimedia.org/wiki/File:Sepang_tribune.jpg",
+    commonsUrl: "https://commons.wikimedia.org/wiki/File:Sepang_tribune.jpg",
+    races: [
+      {
+        slug: "grand-prix-of-malaysia-2027-motogp-2027",
+        name: "Grand Prix of Malaysia 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/circuit-de-monaco/photo-overview-1200.webp",
+    alt: "Fairmont Hairpin on the Circuit de Monaco.",
+    author: "Alexander Migl",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Fairmont_Hairpin_Monaco_IMG_1012.jpg",
+    races: [
+      {
+        slug: "monaco-e-prix-2027-race-1-formula-e-2027",
+        name: "Monaco E-Prix 2027 (Race 1)"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/brands-hatch/photo-hero-1800.webp",
+    alt: "Sheene Curve at Brands Hatch from the grandstand, the track sweeping between grass banks and trees, a couple of cars tiny in the distance (2018).",
+    author: "Matt Buck",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Brands_Hatch_Sheene_Curve_2018_(45518207712).jpg",
+    races: [
+      {
+        slug: "london-e-prix-2027-race-1-formula-e-2027",
+        name: "London E-Prix 2027 (Race 1)"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/brands-hatch-indy-circuit-aerial-2024.webp",
+    alt: "Aerial of the Brands Hatch Indy circuit and paddock, with Kent woodland beyond (2024).",
+    author: "TCExplorer",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Brands_Hatch_Indy_circuit_from_above_-_geograph.org.uk_-_7773314.jpg",
+    races: [
+      {
+        slug: "london-e-prix-2027-race-2-formula-e-2027",
+        name: "London E-Prix 2027 (Race 2)"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/shanghai-international-circuit/photo-hero-1800.webp",
+    alt: 'Aerial of the Shanghai International Circuit with the lotus-canopy grandstands and the "Shanghai" shape of the track (2018).',
+    author: "Ericbenjaming",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl: "https://commons.wikimedia.org/wiki/File:RTT_2018.jpg",
+    races: [
+      {
+        slug: "shanghai-e-prix-2027-race-1-formula-e-2027",
+        name: "Shanghai E-Prix 2027 (Race 1)"
+      },
+      {
+        slug: "shanghai-e-prix-2027-race-2-formula-e-2027",
+        name: "Shanghai E-Prix 2027 (Race 2)"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/autodromo-hermanos-rodriguez/photo-hero-1800.webp",
+    alt: "Aerial of the Autodromo Hermanos Rodriguez with the Foro Sol stadium section and its canopy.",
+    author: "ProtoplasmaKid",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Hermanos_Rodr%C3%ADguez_01.jpg",
+    races: [
+      {
+        slug: "mexico-city-e-prix-2027-formula-e-2027",
+        name: "Mexico City E-Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/bahrain-international-circuit/photo-hero-1800.webp",
+    alt: 'Bahrain International Circuit back straight: track, grandstands and the "Bahrain Grand Prix" gantry, a few cars tiny in the distance.',
+    author: "Derek Morrison",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Bahrain_International_Circuit_back_straight.jpg",
+    races: [
+      {
+        slug: "bahrain-grand-prix-2027-f1-2027",
+        name: "Bahrain Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/losail-floodlit-main-straight-2010.webp",
+    alt: "Floodlit Losail main straight at night, catch fencing in the foreground, two bikes small in the distance (2010).",
+    author: "daly3d abd from Qatar, Doha",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    commonsUrl: "https://commons.wikimedia.org/wiki/File:Qatar_MotoGP_2010.jpg",
+    races: [
+      {
+        slug: "grand-prix-of-qatar-2027-motogp-2027",
+        name: "Grand Prix of Qatar 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/suzuka-international-racing-course/photo-hero-1800.webp",
+    alt: "Suzuka main straight and grandstands from the pit wall.",
+    author: "Wata0929",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Suzukacircuit_main-straight.jpg",
+    races: [
+      {
+        slug: "japanese-grand-prix-2027-f1-2027",
+        name: "Japanese Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/buenos-aires-galvez-aerial-2026.webp",
+    alt: "Aerial of the renovated Autodromo Oscar y Juan Galvez, Buenos Aires: full lap layout, lake beside the back straight (2026).",
+    author: "GCBA",
+    licence: "CC BY 2.5 ar",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.5/ar",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_G%C3%A1lvez_vista_a%C3%A9rea.jpg",
+    races: [
+      {
+        slug: "grand-prix-of-argentina-2027-motogp-2027",
+        name: "Grand Prix of Argentina 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/shanghai-international-circuit-skysat-2018.webp",
+    alt: "Satellite aerial of the Shanghai International Circuit (SkySat, April 7, 2018).",
+    author: "Planet Labs, Inc.",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Shanghai_International_Circuit,_April_7,_2018_SkySat.jpg",
+    races: [
+      {
+        slug: "chinese-grand-prix-2027-f1-2027",
+        name: "Chinese Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/circuit-of-the-americas-skysat-2018.webp",
+    alt: "Satellite aerial of Circuit of The Americas (SkySat, April 22, 2018).",
+    author: "Planet Labs, Inc.",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Circuit_of_the_Americas,_April_22,_2018_SkySat.jpg",
+    races: [
+      {
+        slug: "grand-prix-of-the-united-states-2027-motogp-2027",
+        name: "Grand Prix of the United States 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/berlin-tempelhof-apron-terminal-2015.webp",
+    alt: "Berlin Tempelhof airfield circuit on the old apron in front of the terminal building, marshals trackside and one car small in the distance (2015).",
+    author: "Queryzo",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Formel_E_in_Berlin_1.JPG",
+    races: [
+      {
+        slug: "berlin-e-prix-2027-race-1-formula-e-2027",
+        name: "Berlin E-Prix 2027 (Race 1)"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/circuito-de-jerez-angel-nieto/photo-hero-1800.webp",
+    alt: "Jerez main straight, grandstand and control tower under a cloudy sky.",
+    author: "El Pantera",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Circuito_Jerez_-_20170528_140446.jpg",
+    races: [
+      {
+        slug: "grand-prix-of-spain-2027-motogp-2027",
+        name: "Grand Prix of Spain 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/berlin-tempelhof-turn-10-2015.webp",
+    alt: "Turn 10 of the Berlin Tempelhof circuit: track, barrier and the terminal behind, marshals and a car further down the track (2015).",
+    author: "Queryzo",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Formel_E_in_Berlin_2.JPG",
+    races: [
+      {
+        slug: "berlin-e-prix-2027-race-2-formula-e-2027",
+        name: "Berlin E-Prix 2027 (Race 2)"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/circuit-de-spa-francorchamps/photo-hero-1800.webp",
+    alt: "Eau Rouge and Raidillon at Spa-Francorchamps with the pit lane and paddock beside the track (2022).",
+    author: "United Autosports",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:2022_4_Hours_of_Spa-Francorchamps_-_Circuit.jpg",
+    races: [
+      {
+        slug: "totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027",
+        name: "6 Hours of Spa-Francorchamps 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/bugatti-circuit/photo-hero-1800.webp",
+    alt: "Aerial of the Bugatti Circuit at Le Mans: track curving past gravel traps and the paddock.",
+    author: "duky.duke",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    commonsUrl: "https://commons.wikimedia.org/wiki/File:Bugatti_Circuit1.jpg",
+    races: [
+      {
+        slug: "grand-prix-of-france-2027-motogp-2027",
+        name: "Grand Prix of France 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/circuit-gilles-villeneuve/photo-hero-1800.webp",
+    alt: "Aerial of Circuit Gilles Villeneuve beside the Olympic Basin and the St Lawrence (2026).",
+    author: "Hayden Soloviev",
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Circuit_Gilles_Villeneuve_in_2026.jpg",
+    races: [
+      {
+        slug: "canadian-grand-prix-2027-f1-2027",
+        name: "Canadian Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/mugello-main-straight-grandstand-2011.webp",
+    alt: "Mugello main straight and packed grandstand with the Tuscan hills behind, one bike small on the track (2011).",
+    author: "Mugello circuit press office",
+    licence: "CC BY 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/3.0",
+    commonsUrl: "https://commons.wikimedia.org/wiki/File:Ducati_ambience.jpg",
+    races: [
+      {
+        slug: "grand-prix-of-italy-2027-motogp-2027",
+        name: "Grand Prix of Italy 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/circuit-de-barcelona-catalunya/photo-hero-1800.webp",
+    alt: "Circuit de Barcelona-Catalunya main straight with pit lane and grandstand (2014).",
+    author: "Ank Kumar",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Barcelona,_Circuit_de_Catalunya_(Ank_kumar)_06.jpg",
+    races: [
+      {
+        slug: "grand-prix-of-catalunya-2027-motogp-2027",
+        name: "Grand Prix of Catalunya 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/tt-circuit-assen/assen-main-grandstand-2006-hero-1800.webp",
+    alt: "Wave-roofed main grandstand at TT Circuit Assen with blue, white and orange seats, a few motorcycles small on the track (2006).",
+    author: "Algont",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg",
+    races: [
+      {
+        slug: "grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027",
+        name: "Grand Prix of the Netherlands 2027 (Dutch TT)"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/silverstone-circuit-skysat-2018.webp",
+    alt: "Satellite aerial of Silverstone Circuit (SkySat, July 2, 2018).",
+    author: "Planet Labs, Inc.",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Silverstone_Circuit,_July_2,_2018_SkySat.jpg",
+    races: [
+      {
+        slug: "british-grand-prix-2027-f1-2027",
+        name: "British Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/sachsenring/photo-hero-1800.webp",
+    alt: "Aerial of the Sachsenring from the south-west, track looping around the paddock, Hohenstein-Ernstthal beyond.",
+    author: "Carsten Steger",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Aerial_image_of_Sachsenring_(view_from_the_southwest).jpg",
+    races: [
+      {
+        slug: "grand-prix-of-germany-2027-motogp-2027",
+        name: "Grand Prix of Germany 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/red-bull-ring/photo-hero-1800.webp",
+    alt: "Aerial of the Red Bull Ring with the Styrian mountains behind.",
+    author: "Vanessa Machelett",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Luftaufnahme_(c)Red_Bull_Ring.jpg",
+    races: [
+      {
+        slug: "austrian-grand-prix-2027-f1-2027",
+        name: "Austrian Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/brno-masaryk-circuit-aerial-2018.webp",
+    alt: "Aerial of the Masaryk Circuit (Brno) winding through the wooded hills (2018).",
+    author: "dendrofil",
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Okruh_20180422_072410.jpg",
+    races: [
+      {
+        slug: "grand-prix-of-czechia-2027-motogp-2027",
+        name: "Grand Prix of Czechia 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/tokyo-street-circuit-turns-9-10-2024.webp",
+    alt: "Tokyo Street Circuit between Turns 9 and 10, with blue-wrapped barriers and catch fencing and Tokyo Big Sight beyond (2024).",
+    author: "Morio",
+    licence: "CC BY-SA 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Tokyo_Street_Circuit_turn_9_-_turn10_2024_Tokyo_e-Prix.jpg",
+    races: [
+      {
+        slug: "tokyo-e-prix-2027-race-1-formula-e-2027",
+        name: "Tokyo E-Prix 2027 (Race 1)"
+      },
+      {
+        slug: "tokyo-e-prix-2027-race-2-formula-e-2027",
+        name: "Tokyo E-Prix 2027 (Race 2)"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/silverstone-grand-prix-day-aerial-2010.webp",
+    alt: "Oblique aerial of Silverstone Circuit on Grand Prix day 2010: Hangar Straight, grandstands and car parks.",
+    author: "Mike McBey",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Silverstone,_England,_on_Grand_Prix_day_(38713135300).jpg",
+    races: [
+      {
+        slug: "grand-prix-of-great-britain-2027-motogp-2027",
+        name: "Grand Prix of Great Britain 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/red-bull-ring/photo-overview-1200.webp",
+    alt: "View over the Red Bull Ring from the main grandstand: pit straight, track and mountains (2018).",
+    author: "United Autosports",
+    licence: "CC BY-SA 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Ua-elms-rbr-2018-119.jpg",
+    races: [
+      {
+        slug: "grand-prix-of-austria-2027-motogp-2027",
+        name: "Grand Prix of Austria 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/autodromo-nazionale-monza/photo-hero-1800.webp",
+    alt: "First chicane at Monza: empty track, kerbs and grandstand behind.",
+    author: "crash71100",
+    licence: "CC0",
+    licenceUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Autodromo_Nazionale_di_Monza,_first_chicane_-_Flickr_-_crash71100.jpg",
+    races: [
+      {
+        slug: "italian-grand-prix-2027-f1-2027",
+        name: "Italian Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/misano-world-circuit-marco-simoncelli/photo-hero-1800.webp",
+    alt: "Wide view across Misano World Circuit: track, floodlight masts and grandstand, hills in the distance.",
+    author: "Enrico Siboni",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Misano_World_Circuit_Panoramica_(Misano_Adriatico).jpg",
+    races: [
+      {
+        slug: "grand-prix-of-san-marino-and-the-rimini-riviera-2027-motogp-2027",
+        name: "Grand Prix of San Marino and the Rimini Riviera 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/motorland-aragon/photo-hero-1800.webp",
+    alt: "MotorLand Aragon main straight from the pit wall, start gantry and grandstands ahead.",
+    author: "Willtron",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Motorland_Arag%C3%B3n,_recta_principal.jpg",
+    races: [
+      {
+        slug: "grand-prix-of-aragon-2027-motogp-2027",
+        name: "Grand Prix of Aragón 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/istanbul-park/photo-hero-1800.webp",
+    alt: "Aerial of Istanbul Park (Intercity Istanbul Park).",
+    author: "Adbar",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Istanbul_Park_aerial.jpg",
+    races: [
+      {
+        slug: "turkish-grand-prix-2027-f1-2027",
+        name: "Turkish Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/bahrain-international-circuit/photo-overview-1200.webp",
+    alt: "Turn at Bahrain International Circuit: track, kerbs, grass and gravel with grandstands in the distance.",
+    author: "Sjrake",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Bahrain-International-Circuit-curve-19-vip-tower.JPG",
     races: [
       {
         slug: "bapco-energies-8-hours-of-bahrain-2027-wec-2027",
@@ -1155,33 +1556,58 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     ]
   },
   {
-    src: "/images/race-cards/spa-wec-hypercar-start-2024.webp",
-    alt: "A pack of WEC Hypercars in red, yellow, blue and white spreads across the Spa-Francorchamps track at the start of the 6 Hours race, with red-and-yellow kerbs in the foreground.",
-    author: "MarcelX42",
+    src: "/images/race-cards/interlagos-skysat-2018.webp",
+    alt: "Satellite aerial of Autódromo José Carlos Pace (Interlagos), cropped to the middle of the lap (SkySat, July 3, 2018).",
+    author: "Planet Labs, Inc.",
     licence: "CC BY-SA 4.0",
     licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
     commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:2024_6_Hours_of_Spa-Francorchamps_(DSC08756).jpg",
-    hero: {
-      width: 1600,
-      height: 900,
-      large: {
-        src: "/images/race-cards/spa-wec-hypercar-start-2024-hero-1800.webp",
-        width: 1800,
-        height: 1012
-      },
-      mobile: {
-        src: "/images/race-cards/spa-wec-hypercar-start-2024-mobile.webp",
-        width: 960,
-        height: 1200
-      },
-      caption:
-        "The Hypercar field at the start of the 6 Hours of Spa-Francorchamps (2024)."
-    },
+      "https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Jos%C3%A9_Carlos_Pace,_July_3,_2018_SkySat.jpg",
     races: [
       {
-        slug: "totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027",
-        name: "6 Hours of Spa-Francorchamps 2027"
+        slug: "brazilian-grand-prix-2027-f1-2027",
+        name: "Brazilian Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/las-vegas-strip-circuit-sphere-2024.webp",
+    alt: "The Las Vegas Strip Circuit at night below the Sphere, with track barriers and a grandstand beside the circuit (2024).",
+    author: "Nascar9919",
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:2024_Las_Vegas_Grand_Prix_at_the_Sphere_-_Saturday,_November_23,_Orbi.jpg",
+    races: [
+      {
+        slug: "las-vegas-grand-prix-2027-f1-2027",
+        name: "Las Vegas Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/lusail-international-circuit/photo-hero-1800.webp",
+    alt: 'Illuminated "Losail International Circuit" title board on the gantry above the empty floodlit main straight at night.',
+    author: "Trinidade",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    commonsUrl: "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG",
+    races: [
+      { slug: "qatar-grand-prix-2027-f1-2027", name: "Qatar Grand Prix 2027" }
+    ]
+  },
+  {
+    src: "/images/race-cards/yas-marina-sunset-2014.webp",
+    alt: "Yas Marina Circuit track and painted run-off at sunset under floodlight masts.",
+    author: "Cesar I. Martins",
+    licence: "CC BY 2.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Sunset_at_Yas_Marina_circuit_-_Abu_Dhabi_2014.jpg",
+    races: [
+      {
+        slug: "abu-dhabi-grand-prix-2027-f1-2027",
+        name: "Abu Dhabi Grand Prix 2027"
       }
     ]
   }
