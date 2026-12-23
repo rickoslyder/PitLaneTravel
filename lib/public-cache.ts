@@ -1,5 +1,6 @@
 import { revalidatePath, revalidateTag, unstable_cache } from "next/cache"
-import { buildOnce } from "@/lib/build-query-cache"
+import { buildOnce, isBuildPhase } from "@/lib/build-query-cache"
+import { retryTransientPoolError } from "@/lib/transient-db-error"
 
 export const PUBLIC_CACHE_REVALIDATE_SECONDS = 3600
 export const COVERAGE_CACHE_REVALIDATE_SECONDS = 600
@@ -125,6 +126,28 @@ function isEmptyRead(value: unknown): boolean {
   return value == null || (Array.isArray(value) && value.length === 0)
 }
 
+/**
+ * Reads that are running right now in this process, by cache key and
+ * arguments. The data cache does not share a refresh between requests: after a
+ * deploy or when an entry goes stale, every request that arrives before the
+ * first refresh finishes runs its own copy of the query. A burst of race page
+ * requests then multiplies the same reads and exhausts the pooler's client
+ * limit. Callers in one process share the running read instead. A read leaves
+ * the map when it settles, so a failure is never kept. Request time only: a
+ * build shares reads through buildOnce.
+ */
+const readsInFlight = new Map<string, Promise<unknown>>()
+
+function shareRead<T>(key: string, run: () => Promise<T>): Promise<T> {
+  const running = readsInFlight.get(key)
+  if (running) return running as Promise<T>
+  const started = run().finally(() => {
+    if (readsInFlight.get(key) === started) readsInFlight.delete(key)
+  })
+  readsInFlight.set(key, started)
+  return started
+}
+
 export function cachedPublicRead<TArgs extends unknown[], TResult>(
   fn: (...args: TArgs) => Promise<TResult>,
   keyParts: string[],
@@ -159,12 +182,29 @@ export function cachedPublicRead<TArgs extends unknown[], TResult>(
       }
     : fn
 
+  // One running read per key and arguments in this process, and a bounded
+  // retry when the pooler has no room (request time only; see
+  // lib/transient-db-error.ts). A failure after the retries still throws.
+  // During `next build` buildOnce does the sharing, and a retry after a stalled
+  // read must start a fresh query rather than join the stalled one.
+  const readShared = (...args: TArgs): Promise<TResult> =>
+    isBuildPhase()
+      ? read(...args)
+      : shareRead(JSON.stringify([keyParts, args]), () =>
+          retryTransientPoolError(() => read(...args))
+        )
+  // Callers that skip the data cache get their own copy of the rows.
+  const readCopy = async (...args: TArgs): Promise<TResult> =>
+    decodeCachedDates<TResult>(encodeCachedDates(await readShared(...args)))
+
   // The build-time sharing sits inside unstable_cache, so every page still
   // records this read's tags and revalidate time.
   const cached = unstable_cache(
     async (...args: TArgs) =>
       encodeCachedDates(
-        await buildOnce(JSON.stringify([keyParts, args]), () => read(...args))
+        await buildOnce(JSON.stringify([keyParts, args]), () =>
+          readShared(...args)
+        )
       ),
     keyParts,
     {
@@ -180,12 +220,12 @@ export function cachedPublicRead<TArgs extends unknown[], TResult>(
         console.warn(
           `[public-cache] Ignoring a stored value with an unexpected shape for ${keyParts.join(":")}; reading from the database`
         )
-        return await read(...args)
+        return await readCopy(...args)
       }
       return result
     } catch (error) {
       if (isNextCacheStoreMissing(error)) {
-        return read(...args)
+        return readCopy(...args)
       }
       throw error
     }

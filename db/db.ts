@@ -25,9 +25,15 @@ declare global {
 // the affected page past Next's static-generation limit. (Reads are now shared
 // across workers and bounded by lib/build-query-cache.ts.) `prepare: false` uses the simple query protocol, which has no
 // backend affinity and is the documented fix for transaction-mode poolers.
+// Runtime pool, per server instance. Every instance holds up to `max`
+// connections against the pooler's 200 client slots, and a burst of requests
+// starts many instances (378 race page requests in 3 seconds hit EMAXCONN). A
+// page reads through the data cache and shares running reads (see
+// lib/public-cache.ts), so three connections serve an instance's queries
+// without queueing for long, and ten idle seconds return the slots quickly.
 const poolOptions = {
-  max: 5,
-  idle_timeout: 20,
+  max: 3,
+  idle_timeout: 10,
   connect_timeout: 10,
   prepare: false
 }
