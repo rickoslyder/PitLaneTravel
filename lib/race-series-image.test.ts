@@ -42,12 +42,12 @@ const VENUE_WORDS =
 
 describe("series-aware race photos", () => {
   it("ships licensed photographs from this site", () => {
-    expect(RACE_CARD_PHOTOS).toHaveLength(97)
-    expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(140)
+    expect(RACE_CARD_PHOTOS).toHaveLength(100)
+    expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(142)
     const srcs = new Set(
       RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.imageUrl)
     )
-    expect(srcs.size).toBe(97)
+    expect(srcs.size).toBe(100)
     for (const photo of RACE_CARD_PHOTOS) {
       expect(photo.src).toMatch(/^\/images\/(?:race-cards|circuits)\//)
       expect(photo.src.endsWith(".webp")).toBe(true)
@@ -90,14 +90,13 @@ describe("series-aware race photos", () => {
       )
     }
     const slugs = RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.raceSlug)
-    expect(new Set(slugs).size).toBe(140)
+    expect(new Set(slugs).size).toBe(142)
     for (const gap of [
       "spanish-grand-prix-2026-f1-2026",
       "spanish-grand-prix-2027-f1-2027",
       "grand-prix-of-arlington-2027-indycar-2027",
       "detroit-grand-prix-2027-indycar-2027",
-      "indy-at-markham-2027-indycar-2027",
-      "qatar-1812km-2027-wec-2027"
+      "indy-at-markham-2027-indycar-2027"
     ]) {
       expect(slugs).not.toContain(gap)
     }

@@ -90,10 +90,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "grand-prix-of-valencia-2026-motogp-2026",
         name: "Grand Prix of Valencia 2026"
-      },
-      {
-        slug: "grand-prix-of-valencia-2027-motogp-2027",
-        name: "Grand Prix of Valencia 2027"
       }
     ]
   },
@@ -139,10 +135,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "jeddah-e-prix-2027-race-2-formula-e-2027",
         name: "Jeddah E-Prix 2027 (Race 2)"
-      },
-      {
-        slug: "monaco-e-prix-2027-race-2-formula-e-2027",
-        name: "Monaco E-Prix 2027 (Race 2)"
       }
     ]
   },
@@ -273,21 +265,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "madrid-e-prix-2027-race-2-formula-e-2027",
         name: "Madrid E-Prix 2027 (Race 2)"
-      }
-    ]
-  },
-  {
-    src: "/images/race-cards/portimao-motogp.webp",
-    alt: "MotoGP riders racing at the Autódromo Internacional do Algarve",
-    author: "Box Repsol",
-    licence: "CC BY 2.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/2.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:15_Portimao_GP_20_a_22_de_Noviembre_de_2020._Cto_de_Portimao,_Portugal_(50633340583).jpg",
-    races: [
-      {
-        slug: "grand-prix-of-portugal-2027-motogp-2027",
-        name: "Grand Prix of Portugal 2027"
       }
     ]
   },
@@ -481,10 +458,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "azerbaijan-grand-prix-2026-f1-2026",
         name: "Azerbaijan Grand Prix 2026"
-      },
-      {
-        slug: "azerbaijan-grand-prix-2027-f1-2027",
-        name: "Azerbaijan Grand Prix 2027"
       }
     ]
   },
@@ -1083,6 +1056,10 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "monaco-e-prix-2027-race-1-formula-e-2027",
         name: "Monaco E-Prix 2027 (Race 1)"
+      },
+      {
+        slug: "monaco-e-prix-2027-race-2-formula-e-2027",
+        name: "Monaco E-Prix 2027 (Race 2)"
       }
     ]
   },
@@ -1593,7 +1570,8 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
     commonsUrl: "https://commons.wikimedia.org/wiki/File:Title_board_LIS.JPG",
     races: [
-      { slug: "qatar-grand-prix-2027-f1-2027", name: "Qatar Grand Prix 2027" }
+      { slug: "qatar-grand-prix-2027-f1-2027", name: "Qatar Grand Prix 2027" },
+      { slug: "qatar-1812km-2027-wec-2027", name: "Qatar 1812km 2027" }
     ]
   },
   {
@@ -1608,6 +1586,66 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "abu-dhabi-grand-prix-2027-f1-2027",
         name: "Abu Dhabi Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/race-cards/portland-raceway-entrance-2009-hero-1800.webp",
+    alt: "Entrance to Portland International Raceway: flags and the sign bridge over the road (2009).",
+    author: "Tedder",
+    licence: "CC BY 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/3.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Portland_International_Raceway_entrance.jpg",
+    races: [
+      {
+        slug: "grand-prix-of-portland-2027-indycar-2027",
+        name: "OnlyBulls Grand Prix of Portland"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/baku-city-circuit/photo-overview-1200.webp",
+    alt: "Baku City Circuit main straight with barriers and grandstands, Flame Towers and the city skyline behind, crowd in the grandstand to the left and cars small in the distance (2026).",
+    author: "President.az",
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_4.jpg",
+    races: [
+      {
+        slug: "azerbaijan-grand-prix-2027-f1-2027",
+        name: "Azerbaijan Grand Prix 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/autodromo-internacional-do-algarve/photo-hero-1800.webp",
+    alt: "Packed main grandstand at the Autodromo Internacional do Algarve above the track and gravel trap (2012).",
+    author: "Klugschnacker",
+    licence: "CC BY-SA 3.0",
+    licenceUrl: "https://creativecommons.org/licenses/by-sa/3.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Internacional_do_Algarve_(2012-09-23),_by_Klugschnacker_in_Wikipedia_(16).JPG",
+    races: [
+      {
+        slug: "grand-prix-of-portugal-2027-motogp-2027",
+        name: "Grand Prix of Portugal 2027"
+      }
+    ]
+  },
+  {
+    src: "/images/circuits/circuit-ricardo-tormo/photo-hero-1800.webp",
+    alt: "Fans filling the grandstand above the second corner at Circuit Ricardo Tormo, more stands curving round the track behind (2023).",
+    author: "Elmundodelmotor",
+    licence: "CC BY 4.0",
+    licenceUrl: "https://creativecommons.org/licenses/by/4.0",
+    commonsUrl:
+      "https://commons.wikimedia.org/wiki/File:Afici%C3%B3n_en_la_segunda_curva_en_ricardo_tormo.jpg",
+    races: [
+      {
+        slug: "grand-prix-of-valencia-2027-motogp-2027",
+        name: "Grand Prix of Valencia 2027"
       }
     ]
   }

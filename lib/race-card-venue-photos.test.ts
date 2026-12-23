@@ -64,13 +64,12 @@ const VENUE_PHOTO_SLUGS = [
   "brazilian-grand-prix-2027-f1-2027",
   "las-vegas-grand-prix-2027-f1-2027",
   "qatar-grand-prix-2027-f1-2027",
-  "abu-dhabi-grand-prix-2027-f1-2027"
-] as const
-
-/** Photographs on file that are still being decided: the card keeps what it had. */
-const UNDECIDED_SLUGS = [
-  "grand-prix-of-portland-2027-indycar-2027",
+  "abu-dhabi-grand-prix-2027-f1-2027",
+  // Same-circuit shares of a photograph filed above.
   "monaco-e-prix-2027-race-2-formula-e-2027",
+  "qatar-1812km-2027-wec-2027",
+  // Photographs on file whose subject is a gate or a crowd. Kept for now.
+  "grand-prix-of-portland-2027-indycar-2027",
   "azerbaijan-grand-prix-2027-f1-2027",
   "grand-prix-of-portugal-2027-motogp-2027",
   "grand-prix-of-valencia-2027-motogp-2027"
@@ -81,8 +80,14 @@ const NO_PHOTO_SLUGS = [
   "grand-prix-of-arlington-2027-indycar-2027",
   "detroit-grand-prix-2027-indycar-2027",
   "indy-at-markham-2027-indycar-2027",
-  "spanish-grand-prix-2027-f1-2027",
-  "qatar-1812km-2027-wec-2027"
+  "spanish-grand-prix-2027-f1-2027"
+] as const
+
+/** Cards held back for the same reason that keep the generic Formula E car. */
+const GENERIC_CAR_SLUGS = [
+  "sanya-e-prix-2027-formula-e-2027",
+  "jeddah-e-prix-2027-race-1-formula-e-2027",
+  "jeddah-e-prix-2027-race-2-formula-e-2027"
 ] as const
 
 const slugsOf = (photo: (typeof RACE_CARD_PHOTOS)[number]) =>
@@ -96,7 +101,7 @@ describe("race card venue photographs", () => {
   })
 
   it("puts a venue photograph on every wired card", () => {
-    expect(new Set(VENUE_PHOTO_SLUGS).size).toBe(59)
+    expect(new Set(VENUE_PHOTO_SLUGS).size).toBe(65)
     for (const slug of VENUE_PHOTO_SLUGS) {
       const photo = RACE_CARD_PHOTOS.find(entry =>
         slugsOf(entry).includes(slug)
@@ -126,47 +131,30 @@ describe("race card venue photographs", () => {
     }
   })
 
-  it("leaves the cards still being decided and the cards without a photograph alone", () => {
+  it("shares one photograph between cards at the same circuit", () => {
+    const src = (slug: string) =>
+      RACE_CARD_PHOTOS.find(entry => slugsOf(entry).includes(slug))?.src
+    expect(src("monaco-e-prix-2027-race-2-formula-e-2027")).toBe(
+      src("monaco-e-prix-2027-race-1-formula-e-2027")
+    )
+    expect(src("qatar-1812km-2027-wec-2027")).toBe(
+      src("qatar-grand-prix-2027-f1-2027")
+    )
+  })
+
+  it("leaves the seven cards without a photograph alone", () => {
     for (const slug of VENUE_PHOTO_SLUGS) {
-      expect(UNDECIDED_SLUGS).not.toContain(slug)
       expect(NO_PHOTO_SLUGS).not.toContain(slug)
+      expect(GENERIC_CAR_SLUGS).not.toContain(slug)
     }
     for (const slug of NO_PHOTO_SLUGS) {
       expect(all, slug).not.toContain(slug)
     }
-    for (const slug of [
-      "sanya-e-prix-2027-formula-e-2027",
-      "jeddah-e-prix-2027-race-1-formula-e-2027",
-      "jeddah-e-prix-2027-race-2-formula-e-2027"
-    ]) {
+    for (const slug of GENERIC_CAR_SLUGS) {
       const photo = RACE_CARD_PHOTOS.find(entry =>
         slugsOf(entry).includes(slug)
       )
       expect(photo?.src, slug).toBe("/images/race-cards/formula-e-car.webp")
-    }
-    expect(all).not.toContain("grand-prix-of-portland-2027-indycar-2027")
-    for (const [slug, src] of [
-      [
-        "monaco-e-prix-2027-race-2-formula-e-2027",
-        "/images/race-cards/formula-e-car.webp"
-      ],
-      [
-        "azerbaijan-grand-prix-2027-f1-2027",
-        "/images/race-cards/baku-formula-1.webp"
-      ],
-      [
-        "grand-prix-of-portugal-2027-motogp-2027",
-        "/images/race-cards/portimao-motogp.webp"
-      ],
-      [
-        "grand-prix-of-valencia-2027-motogp-2027",
-        "/images/race-cards/valencia-motogp.webp"
-      ]
-    ] as const) {
-      const photo = RACE_CARD_PHOTOS.find(entry =>
-        slugsOf(entry).includes(slug)
-      )
-      expect(photo?.src, slug).toBe(src)
     }
   })
 })
