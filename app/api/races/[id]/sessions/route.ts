@@ -2,14 +2,25 @@
 
 import { NextResponse } from "next/server"
 import { getSessionSchedulesAction } from "@/actions/db/session-schedules-actions"
+import { resolveRaceIdParam } from "@/lib/resolve-race-param"
 
+/**
+ * The stored session schedule of one race. `[id]` is the race uuid or its
+ * slug; the slug is resolved to the uuid first, because the schedule read
+ * compares against a uuid column.
+ */
 export async function GET(
   request: Request,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
     const resolvedParams = await params
-    const result = await getSessionSchedulesAction(resolvedParams.id)
+    const raceId = await resolveRaceIdParam(resolvedParams.id)
+    if (!raceId) {
+      return NextResponse.json({ error: "Race not found" }, { status: 404 })
+    }
+
+    const result = await getSessionSchedulesAction(raceId)
 
     if (!result.isSuccess) {
       return NextResponse.json({ error: result.message }, { status: 404 })
