@@ -225,20 +225,23 @@ describe("getPublicCoverageSummariesAction", () => {
     ])
   })
 
-  it("logs genuine DB failures and returns a generic envelope without raw errors", async () => {
+  it("logs genuine DB failures and throws a loader error without raw database text", async () => {
     const dbError = new Error("column coverage_evidence.source_url does not exist")
     const select = vi.fn(() => {
       throw dbError
     })
     const { getPublicCoverageSummariesAction, error } = await loadAction(select)
 
-    const result = await getPublicCoverageSummariesAction([RACE_A])
+    const failure = await getPublicCoverageSummariesAction([RACE_A]).then(
+      () => null,
+      (thrown: unknown) => thrown as Error & { loader?: string }
+    )
 
-    expect(result.isSuccess).toBe(false)
-    if (result.isSuccess) throw new Error("expected failure")
-    expect(result.message).toBe("Failed to load coverage")
-    expect(result.message).not.toMatch(/does not exist|coverage_evidence|source_url|column/i)
-    expect(JSON.stringify(result)).not.toMatch(/source_url|super-secret/)
+    expect(failure).toBeInstanceOf(Error)
+    expect(failure?.name).toBe("DataLoaderError")
+    expect(failure?.loader).toBe("getPublicCoverageSummariesAction")
+    expect(failure?.message).not.toMatch(/does not exist|coverage_evidence|source_url|column/i)
+    expect(failure?.cause).toBe(dbError)
     expect(error.mock.calls.flat().join("\n")).toContain(dbError.message)
   })
 

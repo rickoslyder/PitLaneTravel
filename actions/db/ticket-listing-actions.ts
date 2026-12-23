@@ -4,6 +4,8 @@ import { db } from "@/db/db"
 import { ticketPackagesTable, ticketsTable } from "@/db/schema"
 import { cachedPublicRead, PUBLIC_CACHE_TAGS } from "@/lib/public-cache"
 import { eq } from "drizzle-orm"
+import { isBuildPhase } from "@/lib/build-query-cache"
+import { loaderFailure } from "@/lib/data-loader-error"
 
 const loadCachedRaceHasTicketListings = cachedPublicRead(
   async (raceId: string): Promise<boolean> => {
@@ -47,7 +49,9 @@ const loadCachedRaceIdsWithTicketListings = cachedPublicRead(
 /**
  * Whether this race has any ticket or package row.
  * Selects only primary keys so a missing package_type column cannot 500 the race page.
- * On a query failure, returns true so the hero keeps Find tickets.
+ * On a query failure at request time, returns true so the hero keeps Find
+ * tickets. During `next build` a failed read throws instead, so a build never
+ * publishes a hero that skipped the lookup.
  */
 export async function raceHasTicketListingsAction(
   raceId: string
@@ -56,14 +60,16 @@ export async function raceHasTicketListingsAction(
     return await loadCachedRaceHasTicketListings(raceId)
   } catch (error) {
     console.error("Error checking ticket listings:", error)
+    if (isBuildPhase()) throw loaderFailure("raceHasTicketListingsAction", error)
     return true
   }
 }
 
 /**
  * Race ids that have at least one ticket or package row.
- * Null when the lookup fails, so a calendar keeps its details button
- * instead of labelling every race ticketed or empty.
+ * Null when the lookup fails at request time, so a calendar keeps its details
+ * button instead of labelling every race ticketed or empty. During
+ * `next build` a failed read throws instead.
  */
 export async function listRaceIdsWithTicketListingsAction(): Promise<
   string[] | null
@@ -72,6 +78,9 @@ export async function listRaceIdsWithTicketListingsAction(): Promise<
     return await loadCachedRaceIdsWithTicketListings()
   } catch (error) {
     console.error("Error listing races with ticket rows:", error)
+    if (isBuildPhase()) {
+      throw loaderFailure("listRaceIdsWithTicketListingsAction", error)
+    }
     return null
   }
 }

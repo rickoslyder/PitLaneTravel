@@ -4,6 +4,7 @@ import { db } from "@/db/db"
 import { worldPlugsTable, SelectWorldPlug } from "@/db/schema"
 import { ActionState } from "@/types"
 import { eq } from "drizzle-orm"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 export async function getPlugsByCountryAction(
   countryName: string
@@ -21,6 +22,10 @@ export async function getPlugsByCountryAction(
     }
   } catch (error) {
     console.error("Error getting plugs:", error)
-    return { isSuccess: false, message: "Failed to get plugs" }
+    return loaderFailureInBuild(
+      "getPlugsByCountryAction",
+      error,
+      "Failed to get plugs"
+    )
   }
 } 

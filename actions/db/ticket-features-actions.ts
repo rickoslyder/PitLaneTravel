@@ -12,6 +12,7 @@ import {
   PUBLIC_CACHE_TAGS,
   revalidatePublicTags
 } from "@/lib/public-cache"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 const loadCachedAllTicketFeatures = cachedPublicRead(
     async () => {
@@ -49,7 +50,11 @@ export async function getAllTicketFeaturesAction(): Promise<ActionState<SelectTi
         }
     } catch (error) {
         console.error("Error getting features:", error)
-        return { isSuccess: false, message: "Failed to get features" }
+        return loaderFailureInBuild(
+      "getAllTicketFeaturesAction",
+      error,
+      "Failed to get features"
+    )
     }
 }
 
@@ -64,7 +69,11 @@ export async function getTicketFeaturesAction(ticketId: number): Promise<ActionS
         }
     } catch (error) {
         console.error("Error getting ticket features:", error)
-        return { isSuccess: false, message: "Failed to get ticket features" }
+        return loaderFailureInBuild(
+      "getTicketFeaturesAction",
+      error,
+      "Failed to get ticket features"
+    )
     }
 }
 

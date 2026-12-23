@@ -8,6 +8,7 @@ import { notFound } from "next/navigation"
 import { getCircuitsAction } from "@/actions/db/circuits-actions"
 import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { getRacesAtCircuitAction } from "@/actions/db/races-actions"
+import { requireLoaded } from "@/lib/data-loader-error"
 import {
   CHANG_GRANDSTAND_PAGE_PHOTO,
   CHANG_GRANDSTAND_SOURCES,
@@ -50,11 +51,15 @@ export async function generateStaticParams() {
  * circuit: without it each request loads every circuit and all ~145 grandstands twice.
  */
 const findCircuit = cache(async (slug: string) => {
-  const [{ data: circuits }, { data: allCircuits }] = await Promise.all([
+  const [circuits, allCircuits] = await Promise.all([
     getCircuitsWithGrandstandsAction(),
     getCircuitsAction()
   ])
-  const merged = mergeSeedGrandstands(circuits ?? [], allCircuits ?? [])
+  // A failed read throws; it must not turn into a 404 for a real circuit.
+  const merged = mergeSeedGrandstands(
+    requireLoaded("getCircuitsWithGrandstandsAction", circuits),
+    requireLoaded("getCircuitsAction", allCircuits)
+  )
   return merged.find(c => slugify(c.name) === slug) ?? null
 })
 
@@ -87,10 +92,11 @@ export default async function CircuitGrandstandsPage({ params }: PageProps) {
   const circuit = await findCircuit(slug)
   if (!circuit) return notFound()
 
-  const races = await getRacesAtCircuitAction(circuit.id)
-  const raceLink = races.isSuccess
-    ? upcomingRaceLink(races.data, new Date())
-    : null
+  const races = requireLoaded(
+    "getRacesAtCircuitAction",
+    await getRacesAtCircuitAction(circuit.id)
+  )
+  const raceLink = upcomingRaceLink(races, new Date())
 
   const ranked = withGrandstandOverrides(slug, circuit.grandstands).sort(
     (a, b) => (b.viewRating ?? 0) - (a.viewRating ?? 0)

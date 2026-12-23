@@ -7,6 +7,7 @@ import { InsertReview, SelectReview, InsertTip, SelectTip } from "@/db/schema"
 import { and, eq, desc } from "drizzle-orm"
 import { AuthError, assertOwnershipOrAdmin, requireAuth } from "@/lib/auth"
 import { z } from "zod"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 const reviewRating = z.number().int().min(1).max(5)
 const reviewContent = z.string().trim().min(1).max(5000)
@@ -81,7 +82,11 @@ export async function getAllReviewsAction(): Promise<ActionState<SelectReview[]>
     }
   } catch (error) {
     console.error("Error getting reviews:", error)
-    return { isSuccess: false, message: "Failed to get reviews" }
+    return loaderFailureInBuild(
+      "getAllReviewsAction",
+      error,
+      "Failed to get reviews"
+    )
   }
 }
 
@@ -101,7 +106,11 @@ export async function getReviewsAction(
     }
   } catch (error) {
     console.error("Error getting reviews:", error)
-    return { isSuccess: false, message: "Failed to get reviews" }
+    return loaderFailureInBuild(
+      "getReviewsAction",
+      error,
+      "Failed to get reviews"
+    )
   }
 }
 
@@ -198,7 +207,11 @@ export async function getAllTipsAction(): Promise<ActionState<SelectTip[]>> {
     }
   } catch (error) {
     console.error("Error getting tips:", error)
-    return { isSuccess: false, message: "Failed to get tips" }
+    return loaderFailureInBuild(
+      "getAllTipsAction",
+      error,
+      "Failed to get tips"
+    )
   }
 }
 
@@ -218,7 +231,11 @@ export async function getTipsAction(
     }
   } catch (error) {
     console.error("Error getting tips:", error)
-    return { isSuccess: false, message: "Failed to get tips" }
+    return loaderFailureInBuild(
+      "getTipsAction",
+      error,
+      "Failed to get tips"
+    )
   }
 }
 

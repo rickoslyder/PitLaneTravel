@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { getRaceTicketsAction } from "@/actions/db/tickets-actions"
 import { getRacePackagesAction } from "@/actions/db/ticket-packages-actions"
+import { requireLoaded } from "@/lib/data-loader-error"
 
 export async function GET(
   request: Request,
@@ -22,7 +23,7 @@ export async function GET(
 
     return NextResponse.json({
       tickets: ticketsResult.data,
-      packages: packagesResult.isSuccess ? packagesResult.data : []
+      packages: requireLoaded("getRacePackagesAction", packagesResult)
     })
   } catch (error) {
     console.error("Error fetching tickets and packages:", error)

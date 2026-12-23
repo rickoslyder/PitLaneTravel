@@ -4,6 +4,7 @@ import { RacesCriticalCss } from "@/components/races/races-critical-css"
 import { RacesPage } from "@/components/races/RacesPage"
 import { racesIndexTrail } from "@/lib/race-trail"
 import { getRacesAction } from "@/actions/db/races-actions"
+import { requireLoaded } from "@/lib/data-loader-error"
 import { listRaceIdsWithTicketListingsAction } from "@/actions/db/ticket-listing-actions"
 import { getPublicCoverageSummariesAction } from "@/actions/db/public-coverage-actions"
 import { coverageByRaceId } from "@/lib/public-coverage"
@@ -60,13 +61,13 @@ async function loadRacesListing() {
     getRacesAction(),
     listRaceIdsWithTicketListingsAction()
   ])
-  const races = racesResult.data ?? []
-  const coverageResult = await getPublicCoverageSummariesAction(
-    races.map(race => race.id)
+  const races = requireLoaded("getRacesAction", racesResult)
+  const coverageMap = coverageByRaceId(
+    requireLoaded(
+      "getPublicCoverageSummariesAction",
+      await getPublicCoverageSummariesAction(races.map(race => race.id))
+    )
   )
-  const coverageMap = coverageResult.isSuccess
-    ? coverageByRaceId(coverageResult.data)
-    : {}
 
   return (
     <RacesPage
