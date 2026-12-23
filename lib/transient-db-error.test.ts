@@ -85,9 +85,9 @@ describe("retryTransientPoolError", () => {
     ).resolves.toBe("rows")
     expect(run).toHaveBeenCalledTimes(3)
     // Jitter 0.5 means 1x the base delay.
-    expect(sleep.mock.calls.map(call => call[0])).toEqual([
-      ...TRANSIENT_RETRY_DELAYS_MS
-    ])
+    expect(sleep.mock.calls.map(call => call[0])).toEqual(
+      TRANSIENT_RETRY_DELAYS_MS.slice(0, 2)
+    )
   })
 
   it("gives up after the bounded retries and throws the pooler error itself", async () => {
@@ -147,5 +147,51 @@ describe("retryTransientPoolError", () => {
       if (previous === undefined) delete process.env.NEXT_PHASE
       else process.env.NEXT_PHASE = previous
     }
+  })
+})
+
+describe("retry budget for a pooler that stays full for several seconds", () => {
+  it("keeps retrying past the old two short retries and returns the later answer", async () => {
+    vi.spyOn(console, "warn").mockImplementation(() => undefined)
+    // Four refusals in a row: the earlier budget of two retries gave up here.
+    const run = vi
+      .fn<() => Promise<string>>()
+      .mockRejectedValueOnce(emaxconn())
+      .mockRejectedValueOnce(emaxconn())
+      .mockRejectedValueOnce(emaxconn())
+      .mockRejectedValueOnce(emaxconn())
+      .mockResolvedValue("rows")
+    const sleep = instant()
+
+    await expect(
+      retryTransientPoolError(run, {
+        sleep,
+        random: midJitter,
+        isBuild: () => false
+      })
+    ).resolves.toBe("rows")
+    expect(run).toHaveBeenCalledTimes(5)
+    expect(sleep.mock.calls.map(call => call[0])).toEqual([150, 400, 1000, 2000])
+  })
+
+  it("waits long enough to outlast a multi-second pooler saturation", () => {
+    const total = TRANSIENT_RETRY_DELAYS_MS.reduce((sum, ms) => sum + ms, 0)
+    // Middle jitter is 1x; the shortest jitter (0.5x) still spans over 3 s.
+    expect(total).toBeGreaterThanOrEqual(7000)
+    expect(total * 0.5).toBeGreaterThanOrEqual(3500)
+  })
+
+  it("still runs once during next build, however long the runtime budget is", async () => {
+    const error = emaxconn()
+    const run = vi.fn(async () => {
+      throw error
+    })
+    const sleep = instant()
+
+    await expect(
+      retryTransientPoolError(run, { sleep, isBuild: () => true })
+    ).rejects.toBe(error)
+    expect(run).toHaveBeenCalledTimes(1)
+    expect(sleep).not.toHaveBeenCalled()
   })
 })

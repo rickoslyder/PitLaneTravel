@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { beforeEach, describe, expect, it, vi } from "vitest"
+import { TRANSIENT_RETRY_DELAYS_MS } from "@/lib/transient-db-error"
 
 const unstableCacheMock = vi.fn()
 const revalidateTagMock = vi.fn()
@@ -317,10 +318,13 @@ describe("lib/public-cache", () => {
 
         const pending = load()
         const assertion = expect(pending).rejects.toThrow(/EMAXCONN/)
-        await vi.advanceTimersByTimeAsync(5000)
+        await vi.advanceTimersByTimeAsync(20000)
 
         await assertion
-        expect(loader).toHaveBeenCalledTimes(3)
+        // The first try plus every bounded retry.
+        expect(loader).toHaveBeenCalledTimes(
+          1 + TRANSIENT_RETRY_DELAYS_MS.length
+        )
       } finally {
         vi.useRealTimers()
       }

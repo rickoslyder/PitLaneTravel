@@ -37,8 +37,17 @@ export function isTransientPoolError(error: unknown): boolean {
   return false
 }
 
-/** Waits before retry 1, retry 2. Jittered, so a burst does not retry in step. */
-export const TRANSIENT_RETRY_DELAYS_MS = [150, 400] as const
+/**
+ * Waits before retry 1 to 5. Jittered, so a burst does not retry in step.
+ * Two short retries (about a second in all) were not enough: on the PR #393
+ * preview, 18 of 25 cold /circuits/<slug>/grandstands renders retried twice and
+ * still failed with (EMAXCONN) "max client connections reached, limit: 200",
+ * because the shared pooler stayed full for several seconds while other
+ * deployments' requests also hit its client limit. These waits span about
+ * 7.5 s at the middle jitter (3.7 s to 11.2 s across the jitter range), and a
+ * pooler error after the last retry still throws.
+ */
+export const TRANSIENT_RETRY_DELAYS_MS = [150, 400, 1000, 2000, 4000] as const
 
 export interface TransientRetryOptions {
   delaysMs?: readonly number[]

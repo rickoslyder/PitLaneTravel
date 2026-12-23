@@ -5,8 +5,6 @@ import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { circuitsCrumb, homeCrumb } from "@/lib/breadcrumbs"
 import { notFound } from "next/navigation"
-import { getCircuitsAction } from "@/actions/db/circuits-actions"
-import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { getRacesAtCircuitAction } from "@/actions/db/races-actions"
 import { requireLoaded } from "@/lib/data-loader-error"
 import {
@@ -14,7 +12,10 @@ import {
   CHANG_GRANDSTAND_SOURCES,
   changGrandstandAccessNote
 } from "@/content/chang-grandstands"
-import { mergeSeedGrandstands } from "@/lib/grandstand-seed-fallback"
+import {
+  findGrandstandGuide,
+  loadGrandstandGuideCircuits
+} from "@/lib/grandstand-guides"
 import { GrandstandAtAGlance } from "@/components/grandstands/grandstand-at-a-glance"
 import { GrandstandGuide } from "@/components/grandstands/grandstand-guide"
 import { GrandstandHero } from "@/components/grandstands/grandstand-hero"
@@ -50,18 +51,9 @@ export async function generateStaticParams() {
  * Wrapped in React `cache` because both `generateMetadata` and the page body need the
  * circuit: without it each request loads every circuit and all ~145 grandstands twice.
  */
-const findCircuit = cache(async (slug: string) => {
-  const [circuits, allCircuits] = await Promise.all([
-    getCircuitsWithGrandstandsAction(),
-    getCircuitsAction()
-  ])
-  // A failed read throws; it must not turn into a 404 for a real circuit.
-  const merged = mergeSeedGrandstands(
-    requireLoaded("getCircuitsWithGrandstandsAction", circuits),
-    requireLoaded("getCircuitsAction", allCircuits)
-  )
-  return merged.find(c => slugify(c.name) === slug) ?? null
-})
+const findCircuit = cache(async (slug: string) =>
+  findGrandstandGuide(await loadGrandstandGuideCircuits(), slug)
+)
 
 export async function generateMetadata({
   params
