@@ -7,8 +7,8 @@ import { INDYCAR_VENUE_PHOTOS } from "@/data/indycar-venue-photos"
 import { formatIsoCalendarDay } from "@/lib/race-datetime"
 import { withSmallCandidates } from "@/lib/optimized-image-srcset"
 
-/** Candidates for a 343 px phone figure at 1x to 3x; wide screens keep the stored files. */
-export const SEAT_PHOTO_SMALL_WIDTHS = [384, 640, 750, 828] as const
+/** Candidates for a 343 px phone figure at 1x to 3x (up to 1200 for 3x screens); wide screens keep the stored files. */
+export const SEAT_PHOTO_SMALL_WIDTHS = [384, 640, 750, 828, 1080, 1200] as const
 export const SEAT_PHOTO_SIZES = "(min-width: 1024px) 592px, 100vw"
 
 /**

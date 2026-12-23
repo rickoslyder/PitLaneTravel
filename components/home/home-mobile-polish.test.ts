@@ -155,7 +155,7 @@ describe("homepage image delivery", () => {
     }
   })
 
-  it("gives the seats figure a 750px candidate for a 343px phone box", () => {
+  it("gives the seats figure candidates up to 1200px for 3x phones", () => {
     const markup = renderToStaticMarkup(
       createElement(SeatFeature, {
         races: [{ slug: HOME_SEAT_FEATURE.raceSlug }],
@@ -167,7 +167,7 @@ describe("homepage image delivery", () => {
       ?.replaceAll("&amp;", "&")
     expect(srcSet, "seats figure has a srcset").toBeTruthy()
     expect(widthsIn(srcSet!)).toEqual(
-      expect.arrayContaining([384, 640, 750, 828, 1600, 1800])
+      expect.arrayContaining([384, 640, 750, 828, 1080, 1200, 1600, 1800])
     )
     // The stored files are still offered for wide screens.
     expect(srcSet).toContain("ims-race-day-fans-2011.webp 1600w")
@@ -216,17 +216,18 @@ describe("homepage image delivery", () => {
 describe("homepage credit links, consent bar and dark band", () => {
   const home = css("home.css")
 
-  it("gives credit links in #seats and #circuits a 24px hit area", () => {
+  it("gives credit links in #seats and #circuits a tall, unobstructed hit area", () => {
     const block = rule(
       home,
       ".hp-seats figcaption .rg-credit a,\n.hp-circuit-text .rg-credit a"
     )
     expect(block).toContain("display: inline-block;")
     const padding = Number(/padding-block: (\d+)px;/.exec(block)?.[1])
-    const margin = Number(/margin-block: -(\d+)px;/.exec(block)?.[1])
     // A 11px credit with a 1.4 line height is about 15px tall.
-    expect(15 + 2 * padding).toBeGreaterThanOrEqual(24)
-    expect(margin).toBe(padding)
+    expect(15.4 + 2 * padding).toBeGreaterThanOrEqual(28)
+    // No negative margin: the padding is layout, so nothing can overlap it.
+    expect(block).not.toMatch(/margin[^:]*:\s*-/)
+    expect(home).not.toMatch(/\.rg-credit a[^{]*\{[^}]*margin-block: -/)
     // The shared race page credit is not touched.
     expect(css("race-guide.css")).not.toMatch(/\.rg-credit a/)
   })
