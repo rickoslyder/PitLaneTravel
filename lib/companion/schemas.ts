@@ -207,6 +207,98 @@ export const countrySchema = z
 export type Country = z.infer<typeof countrySchema>
 
 // ---------------------------------------------------------------------------
+// country_plugs: electricity facts for every country (218 from world_plugs)
+// ---------------------------------------------------------------------------
+
+/**
+ * An independent official reading of the same country, kept next to the
+ * curated record. `note` is required exactly when the two disagree.
+ */
+const plugCrossCheckSchema = z
+  .object({
+    edition_year: z.number().int().min(1990).max(2100),
+    plug_types: z.array(plugLetterSchema).min(1),
+    frequency_hz: z.array(z.union([z.literal(50), z.literal(60)])).min(1),
+    note: nonEmpty.optional()
+  })
+  .strict()
+
+const countryPlugsSchema = z
+  .object({
+    code: countryCodeSchema,
+    name: nonEmpty,
+    plug_types: z.array(plugLetterSchema).min(1),
+    voltage: voltageSchema,
+    frequency: frequencySchema,
+    /**
+     * `world_plugs_mirror`: normalised from the `world_plugs` rows only, so
+     * `verified_at` is the day the strings were parsed and checked, not the day
+     * a person read an official source. `cross_checked`: also read against an
+     * independent official source, recorded in `cross_check`.
+     */
+    basis: z.enum(["world_plugs_mirror", "cross_checked"]),
+    cross_check: plugCrossCheckSchema.optional(),
+    /** Plug letters added by an official source that the mirror lacks. */
+    curated_additions: z.array(plugLetterSchema).optional(),
+    ...provenanceShape
+  })
+  .strict()
+  .superRefine(reviewNotBeforeVerified)
+  .superRefine((record, ctx) => {
+    const issue = (path: (string | number)[], message: string) =>
+      ctx.addIssue({ code: z.ZodIssueCode.custom, path, message })
+    const sorted = [...record.plug_types].sort()
+    if (
+      sorted.some((letter, i) => letter === sorted[i + 1]) ||
+      sorted.join("") !== record.plug_types.join("")
+    ) {
+      issue(["plug_types"], "plug_types must be unique and sorted")
+    }
+    const { voltage } = record
+    if (
+      voltage.min_v !== Math.min(...voltage.nominal_v) ||
+      voltage.max_v !== Math.max(...voltage.nominal_v)
+    ) {
+      issue(["voltage"], "min_v and max_v must match nominal_v")
+    }
+    for (const letter of record.curated_additions ?? []) {
+      if (!record.plug_types.includes(letter)) {
+        issue(["curated_additions"], `${letter} is not in plug_types`)
+      }
+    }
+    if (
+      (record.basis === "cross_checked") !==
+      (record.cross_check !== undefined)
+    ) {
+      issue(
+        ["cross_check"],
+        "cross_check is required exactly when basis is cross_checked"
+      )
+    }
+    const check = record.cross_check
+    if (check) {
+      const same =
+        [...check.plug_types].sort().join("") === record.plug_types.join("") &&
+        [...check.frequency_hz].sort().join() ===
+          [...record.frequency.hz].sort().join()
+      if (same && check.note !== undefined) {
+        issue(
+          ["cross_check", "note"],
+          "note must be absent when the sources agree"
+        )
+      }
+      if (!same && check.note === undefined) {
+        issue(
+          ["cross_check", "note"],
+          "note is required when the sources disagree"
+        )
+      }
+    }
+  })
+
+export type CountryPlugs = z.infer<typeof countryPlugsSchema>
+
+// ---------------------------------------------------------------------------
 // circuit
 // ---------------------------------------------------------------------------
 
@@ -398,6 +490,7 @@ export type RaceCompanion = z.infer<typeof raceCompanionSchema>
 export const companionDatasetSchema = z
   .object({
     countries: z.array(countrySchema),
+    country_plugs: z.array(countryPlugsSchema),
     plug_types: z.array(plugTypeSchema),
     circuits: z.array(circuitSchema),
     practicality_notes: z.array(practicalityNoteSchema),

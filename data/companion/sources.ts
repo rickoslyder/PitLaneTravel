@@ -60,3 +60,37 @@ export const KMI_STAVELOT_CLIMATE: Source = {
   licence:
     "© KMI/IRM. Source must be credited; the data may not be used to provide meteorological or climatological services."
 }
+
+export const US_ITA_ELECTRIC_CURRENT_ABROAD: Source = {
+  url: "https://web.archive.org/web/2016/http://trade.gov/mas/ian/ECW/all.html",
+  publisher:
+    "U.S. Department of Commerce, International Trade Administration (Electric Current Abroad, 2002 edition, archived)",
+  licence: "U.S. Government work, public domain."
+}
+
+export const THAI_TISI_TIS_166_NOTICE: Source = {
+  url: "https://appdb.tisi.go.th/tis_devs/p12/file_pr/pr-126.pdf",
+  publisher: "Thai Industrial Standards Institute (TISI), Ministry of Industry",
+  licence: "© TISI. Facts cited with attribution; page text not reproduced."
+}
+
+export const THAI_TIS_166_2549_TEXT: Source = {
+  url: "https://archive.org/download/th.cs.166.t.2549/th.cs.166.t.2549.pdf",
+  publisher:
+    "Thai Industrial Standards Institute, TIS 166-2549 (public.resource.org edition)",
+  licence:
+    "Thai government standard published under an edict of government. Facts cited with attribution."
+}
+
+export const INMETRO_NBR_14136: Source = {
+  url: "https://www.gov.br/inmetro/pt-br/acesso-a-informacao/perguntas-frequentes/avaliacao-da-conformidade/plugues-e-tomadas/todos-os-fabricantes-deverao-fazer-as-alteracoes-nos-plugues-e-os-importados",
+  publisher: "Inmetro, Government of Brazil",
+  licence: "Brazilian government web content. Facts cited with attribution."
+}
+
+export const WORLD_PLUGS_REFERENCE: Source = {
+  url: "https://www.iec.ch/world-plugs",
+  publisher:
+    "International Electrotechnical Commission (IEC) World Plugs, the reference listing the world_plugs table follows",
+  licence: "© IEC. Facts cited with attribution; page text not reproduced."
+}

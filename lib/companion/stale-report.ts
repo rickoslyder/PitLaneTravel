@@ -5,6 +5,7 @@ export const DEFAULT_EXPIRY_WINDOW_DAYS = 30
 
 export type CompanionRecordKind =
   | "country"
+  | "country_plugs"
   | "plug_type"
   | "circuit"
   | "practicality_note"
@@ -47,6 +48,9 @@ export function listCompanionRecords(
   const refs: CompanionRecordRef[] = []
   for (const record of dataset.countries) {
     refs.push({ kind: "country", id: record.code, ...dates(record) })
+  }
+  for (const record of dataset.country_plugs) {
+    refs.push({ kind: "country_plugs", id: record.code, ...dates(record) })
   }
   for (const record of dataset.plug_types) {
     refs.push({ kind: "plug_type", id: record.letter, ...dates(record) })
