@@ -3,6 +3,8 @@
  * Each credit is the photographer, the licence, and the file page.
  */
 
+import { RACE_HERO_MAPS, type RaceHeroMap } from "@/data/race-hero-maps"
+
 export type RaceCardPhotoUse = {
   slug: string
   name: string
@@ -115,27 +117,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       "https://commons.wikimedia.org/wiki/File:2026-0119_CFP_NCG_pregame_view_-_exterior.jpeg",
     races: [
       { slug: "miami-e-prix-2027-formula-e-2027", name: "Miami E-Prix 2027" }
-    ]
-  },
-  {
-    src: "/images/race-cards/formula-e-car.webp",
-    anyVenue: true,
-    alt: "A Formula E car on track",
-    author: "Morio",
-    licence: "CC BY-SA 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:Pascal_Wehrlein_2024_Tokyo_Qualify-Duel.jpg",
-    races: [
-      { slug: "sanya-e-prix-2027-formula-e-2027", name: "Sanya E-Prix 2027" },
-      {
-        slug: "jeddah-e-prix-2027-race-1-formula-e-2027",
-        name: "Jeddah E-Prix 2027 (Race 1)"
-      },
-      {
-        slug: "jeddah-e-prix-2027-race-2-formula-e-2027",
-        name: "Jeddah E-Prix 2027 (Race 2)"
-      }
     ]
   },
   {
@@ -935,6 +916,10 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
       {
         slug: "rolex-6-hours-of-sao-paulo-2027-wec-2027",
         name: "Rolex 6 Hours of São Paulo 2027"
+      },
+      {
+        slug: "brazilian-grand-prix-2027-f1-2027",
+        name: "Brazilian Grand Prix 2027"
       }
     ]
   },
@@ -1533,21 +1518,6 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     ]
   },
   {
-    src: "/images/race-cards/interlagos-skysat-2018.webp",
-    alt: "Satellite aerial of Autódromo José Carlos Pace (Interlagos), cropped to the middle of the lap (SkySat, July 3, 2018).",
-    author: "Planet Labs, Inc.",
-    licence: "CC BY-SA 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Jos%C3%A9_Carlos_Pace,_July_3,_2018_SkySat.jpg",
-    races: [
-      {
-        slug: "brazilian-grand-prix-2027-f1-2027",
-        name: "Brazilian Grand Prix 2027"
-      }
-    ]
-  },
-  {
     src: "/images/race-cards/las-vegas-strip-circuit-sphere-2024.webp",
     alt: "The Las Vegas Strip Circuit at night below the Sphere, with track barriers and a grandstand beside the circuit (2024).",
     author: "Nascar9919",
@@ -1605,13 +1575,13 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     ]
   },
   {
-    src: "/images/circuits/baku-city-circuit/photo-overview-1200.webp",
-    alt: "Baku City Circuit main straight with barriers and grandstands, Flame Towers and the city skyline behind, crowd in the grandstand to the left and cars small in the distance (2026).",
-    author: "President.az",
-    licence: "CC BY 4.0",
-    licenceUrl: "https://creativecommons.org/licenses/by/4.0",
-    commonsUrl:
-      "https://commons.wikimedia.org/wiki/File:Formula_1_2026_Azerbaijan_Grand_Prix_4.jpg",
+    src: "/images/race-cards/baku-city-circuit-flame-towers-pexels.webp",
+    alt: "Empty Baku City Circuit straight between catch fencing and Rolex-branded barriers, with the Flame Towers and old-town buildings ahead and a track worker in a hi-vis vest at the right.",
+    author: "Seljan Salimova",
+    licence: "Pexels License",
+    licenceUrl: "https://www.pexels.com/license/",
+    commonsUrl: "https://www.pexels.com/photo/28403116/",
+    sourceName: "Pexels",
     races: [
       {
         slug: "azerbaijan-grand-prix-2027-f1-2027",
@@ -1650,3 +1620,55 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
     ]
   }
 ]
+
+/**
+ * A race card that shows a locator map where no free-licence photograph of
+ * the venue exists. It is the wide, light crop of the same illustration that
+ * opens the race page, so the file, alt text and OpenStreetMap credit all
+ * come from `data/race-hero-maps.ts`. It is a drawing, never labelled a photo.
+ */
+export type RaceCardMap = {
+  mapId: RaceHeroMap["id"]
+  /** The wide light crop, 16:9. */
+  src: string
+  alt: string
+  credit: RaceHeroMap["credit"]
+  races: readonly RaceCardPhotoUse[]
+}
+
+/** The cards that wear a locator map, by map and race slug. */
+const RACE_CARD_MAP_SLUGS: readonly (readonly [
+  RaceHeroMap["id"],
+  readonly string[]
+])[] = [
+  ["madrid-ifema-map", ["spanish-grand-prix-2027-f1-2027"]],
+  ["arlington-street-map", ["grand-prix-of-arlington-2027-indycar-2027"]],
+  ["detroit-street-map", ["detroit-grand-prix-2027-indycar-2027"]],
+  ["markham-street-map", ["indy-at-markham-2027-indycar-2027"]],
+  ["sanya-haitang-map", ["sanya-e-prix-2027-formula-e-2027"]],
+  [
+    "jeddah-corniche-map",
+    [
+      "jeddah-e-prix-2027-race-1-formula-e-2027",
+      "jeddah-e-prix-2027-race-2-formula-e-2027"
+    ]
+  ]
+]
+
+export const RACE_CARD_MAPS: readonly RaceCardMap[] = RACE_CARD_MAP_SLUGS.map(
+  ([mapId, slugs]) => {
+    const map = RACE_HERO_MAPS.find(entry => entry.id === mapId)
+    if (!map) throw new Error(`No race hero map named ${mapId}`)
+    return {
+      mapId,
+      src: map.wide.light.src,
+      alt: map.alt,
+      credit: map.credit,
+      races: slugs.map(slug => {
+        const race = map.races.find(entry => entry.slug === slug)
+        if (!race) throw new Error(`${slug} is not a page of ${mapId}`)
+        return race
+      })
+    }
+  }
+)

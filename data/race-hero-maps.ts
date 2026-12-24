@@ -17,7 +17,14 @@ export type RaceHeroThemedFiles = {
 }
 
 export type RaceHeroMap = {
-  id: "lusail-outline" | "madrid-ifema-map"
+  id:
+    | "lusail-outline"
+    | "madrid-ifema-map"
+    | "arlington-street-map"
+    | "detroit-street-map"
+    | "markham-street-map"
+    | "sanya-haitang-map"
+    | "jeddah-corniche-map"
   /** The race pages this opens, for the page itself and the credits page. */
   races: readonly { slug: string; name: string }[]
   /** From 768px up. */
@@ -98,6 +105,92 @@ export const RACE_HERO_MAPS: readonly RaceHeroMap[] = [
       "Madrid, with a pin on the IFEMA area that hosts the circuit. Map illustration, not a photo of the race and not the track layout.",
     creditsLine:
       "Madrid: a map of Madrid with a pin on the IFEMA area; no circuit layout is drawn. It is drawn from OpenStreetMap data.",
+    credit: OPENSTREETMAP_CREDIT
+  },
+  {
+    id: "arlington-street-map",
+    races: [
+      {
+        slug: "grand-prix-of-arlington-2027-indycar-2027",
+        name: "IndyCar Arlington 2027"
+      }
+    ],
+    wide: themed("arlington-street-map", "wide", 1600, 900),
+    tall: themed("arlington-street-map", "tall", 960, 1200),
+    alt: "Abstract map of Arlington, Texas in copper line work showing Interstate 30, State Highway 360, the main roads, rail lines, Johnson Creek and green areas, with a single location pin on the entertainment district around AT&T Stadium and Globe Life Field. No circuit layout is drawn.",
+    caption:
+      "Arlington, with a pin on the stadium district that hosts the circuit. Map illustration, not a photo of the race and not the track layout.",
+    creditsLine:
+      "Arlington: a map of Arlington with a pin on the entertainment district around AT&T Stadium and Globe Life Field; no circuit layout is drawn. It is drawn from OpenStreetMap data.",
+    credit: OPENSTREETMAP_CREDIT
+  },
+  {
+    id: "detroit-street-map",
+    races: [
+      {
+        slug: "detroit-grand-prix-2027-indycar-2027",
+        name: "Detroit Grand Prix 2027"
+      }
+    ],
+    wide: themed("detroit-street-map", "wide", 1600, 900),
+    tall: themed("detroit-street-map", "tall", 960, 1200),
+    alt: "Abstract map of downtown Detroit in copper line work showing Interstate 75, Woodward Avenue, the main roads, rail lines and green areas, and the Detroit River with Windsor, Ontario across the water, with a single location pin on the riverfront at the Renaissance Center. No circuit layout is drawn.",
+    caption:
+      "Detroit, with a pin on the riverfront around the Renaissance Center that hosts the circuit. Map illustration, not a photo of the race and not the track layout.",
+    creditsLine:
+      "Detroit: a map of downtown Detroit with a pin on the Renaissance Center area; no circuit layout is drawn. It is drawn from OpenStreetMap data.",
+    credit: OPENSTREETMAP_CREDIT
+  },
+  {
+    id: "markham-street-map",
+    races: [
+      {
+        slug: "indy-at-markham-2027-indycar-2027",
+        name: "Markham 2027"
+      }
+    ],
+    wide: themed("markham-street-map", "wide", 1600, 900),
+    tall: themed("markham-street-map", "tall", 960, 1200),
+    alt: "Abstract map of Markham, Ontario in copper line work showing Highway 7, Highway 407, the main roads, rail lines, the Rouge River and green areas, with a single location pin on Markham Centre beside Unionville GO station. No circuit layout is drawn.",
+    caption:
+      "Markham, with a pin on Markham Centre, which hosts the circuit. Map illustration, not a photo of the race and not the track layout.",
+    creditsLine:
+      "Markham: a map of Markham with a pin on Markham Centre; no circuit layout is drawn. It is drawn from OpenStreetMap data.",
+    credit: OPENSTREETMAP_CREDIT
+  },
+  {
+    id: "sanya-haitang-map",
+    races: [
+      { slug: "sanya-e-prix-2027-formula-e-2027", name: "Sanya E-Prix 2027" }
+    ],
+    wide: themed("sanya-haitang-map", "wide", 1600, 900),
+    tall: themed("sanya-haitang-map", "tall", 960, 1200),
+    alt: "Abstract map of Haitang Bay in Sanya in copper line work showing the seafront road, the lagoons and rivers behind it, the expressway and high-speed railway further inland, green areas, and the sea itself as a paler wash with Wuzhizhou Island offshore, with a single location pin on the seafront that hosts the circuit. No circuit layout is drawn.",
+    caption:
+      "Haitang Bay in Sanya, with a pin on the seafront that hosts the circuit. Map illustration, not a photo of the race and not the track layout.",
+    creditsLine:
+      "Sanya: a map of Haitang Bay with a pin on the seafront that hosts the circuit; no circuit layout is drawn. It is drawn from OpenStreetMap data.",
+    credit: OPENSTREETMAP_CREDIT
+  },
+  {
+    id: "jeddah-corniche-map",
+    races: [
+      {
+        slug: "jeddah-e-prix-2027-race-1-formula-e-2027",
+        name: "Jeddah E-Prix 2027 (Race 1)"
+      },
+      {
+        slug: "jeddah-e-prix-2027-race-2-formula-e-2027",
+        name: "Jeddah E-Prix 2027 (Race 2)"
+      }
+    ],
+    wide: themed("jeddah-corniche-map", "wide", 1600, 900),
+    tall: themed("jeddah-corniche-map", "tall", 960, 1200),
+    alt: "Abstract map of the Jeddah corniche in copper line work showing the corniche road, King Abdulaziz Road, the other main streets and the Red Sea coastline, with the sea as a paler wash, with a single location pin on the seafront that hosts the circuit. No circuit layout is drawn.",
+    caption:
+      "The Jeddah corniche, with a pin on the seafront that hosts the circuit. Map illustration, not a photo of the race and not the track layout.",
+    creditsLine:
+      "Jeddah: a map of the Jeddah corniche with a pin on the circuit area on the seafront; no circuit layout is drawn. It is drawn from OpenStreetMap data.",
     credit: OPENSTREETMAP_CREDIT
   }
 ]
