@@ -8,6 +8,7 @@ import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on
 import { indycarPhoenix2027Faq } from "@/data/guides/indycar-phoenix-2027-planner-faq"
 import { motogpSachsenring2027Faq } from "@/data/guides/motogp-sachsenring-2027-tickets-travel-guide-faq"
 import { sixHoursOfSpa2027Faq } from "@/data/guides/6-hours-of-spa-2027-tickets-planner-faq"
+import { sixHoursOfFuji2027Faq } from "@/data/guides/6-hours-of-fuji-2027-tickets-travel-guide-faq"
 import { wecLaunchWeekFaq } from "@/data/guides/wec-2027-launch-week-faq"
 import { resolveGuideFacts } from "@/lib/guide-facts"
 import { getGuide } from "./guides"
@@ -57,6 +58,10 @@ describe("2027 ticket guide FAQ sync", () => {
       {
         slug: "6-hours-of-spa-2027-tickets-planner",
         faq: sixHoursOfSpa2027Faq
+      },
+      {
+        slug: "6-hours-of-fuji-2027-tickets-travel-guide",
+        faq: sixHoursOfFuji2027Faq
       },
       {
         slug: "motogp-sachsenring-2027-tickets-travel-guide",
