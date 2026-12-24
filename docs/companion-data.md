@@ -80,8 +80,15 @@ The race page shows this data in a "Race weekend essentials" section
 `app/races/[id]/page.tsx` calls `loadRaceCompanion` (`lib/companion/race-companion.ts`),
 which never throws and returns `null` when nothing would render. The UI is in
 `components/races/companion/` and is server-rendered with no client code, so
-every fact is in the HTML. Closed `<details>` hold the secondary facts.
+every fact is in the HTML. The first view is a key-facts strip (emergency number,
+power, weather, money, bags and packing, phone and apps) over six closed
+`<details>` cards and one "local facts" disclosure, about 220px tall at 1440px
+and 700px at 375px; the detail of each card stays in the page for crawlers.
 
+- The phone card is built from the sourced `connectivity` and `apps` notes. A
+  country with none (the United States and Canada today) gets a plain card that
+  says so, points at the carrier's roaming terms and repeats the sourced
+  emergency number; it states no coverage, price or app.
 - Finished and cancelled races get no section.
 - A race that is not on the companion calendar gets the country facts (sockets,
   money, quick facts) but no packing list.

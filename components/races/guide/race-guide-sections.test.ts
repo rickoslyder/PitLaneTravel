@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest"
 import {
   canonicalGuideId,
   guideNavItems,
+  MAX_GUIDE_NAV_CHIPS,
   RACE_GUIDE_SECTION_IDS,
   resolveGuideTarget
 } from "./race-guide-sections"
@@ -10,6 +11,8 @@ const ALL = [...RACE_GUIDE_SECTION_IDS]
 
 describe("race guide links", () => {
   it("keeps the chips in page order for the sections that render", () => {
+    // Every section renders: Essentials is reached through the Travel chip,
+    // so the row stays at the seven chips the page spec allows.
     expect(guideNavItems(ALL).map(item => item.label)).toEqual([
       "At a glance",
       "What it's like",
@@ -17,9 +20,12 @@ describe("race guide links", () => {
       "Seats",
       "Weekend",
       "Travel",
-      "Essentials",
       "Tips"
     ])
+    // Short of that, Essentials keeps its own chip.
+    expect(
+      guideNavItems(ALL.filter(id => id !== "seats")).map(item => item.label)
+    ).toContain("Essentials")
     // A lean race has no seats and no tips.
     expect(
       guideNavItems(["glance", "experience", "tickets", "weekend", "travel"])
@@ -28,6 +34,32 @@ describe("race guide links", () => {
       "glance",
       "travel"
     ])
+  })
+
+  it("never shows more than seven chips, whichever sections render", () => {
+    expect(MAX_GUIDE_NAV_CHIPS).toBe(7)
+    // Every combination of the sections a race page can render.
+    for (let mask = 0; mask < 2 ** ALL.length; mask++) {
+      const rendered = ALL.filter((_, index) => mask & (1 << index))
+      const chips = guideNavItems(rendered)
+      expect(chips.length, rendered.join(",")).toBeLessThanOrEqual(7)
+      // Every rendered section is still reachable: it has a chip or is covered by one.
+      const reachable = chips.flatMap(chip => [chip.id, ...(chip.also ?? [])])
+      expect([...reachable].sort(), rendered.join(",")).toEqual(
+        [...rendered].sort()
+      )
+    }
+  })
+
+  it("keeps #essentials, #pack and #packing-list working when the chip is folded into Travel", () => {
+    const chips = guideNavItems(ALL)
+    expect(chips.find(chip => chip.id === "travel")?.also).toEqual([
+      "essentials"
+    ])
+    const available = chips.flatMap(chip => [chip.id, ...(chip.also ?? [])])
+    for (const hash of ["#essentials", "#pack", "#packing-list"]) {
+      expect(resolveGuideTarget({ hash, available })).toBe("essentials")
+    }
   })
 
   it("maps the old ?tab= values to their new homes", () => {

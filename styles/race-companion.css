@@ -5,7 +5,7 @@
 
 .rc {
   display: grid;
-  gap: 1.5rem;
+  gap: 0.75rem;
   min-width: 0;
   color: var(--rg-ink);
 }
@@ -23,7 +23,7 @@
   overflow-wrap: anywhere;
 }
 
-/* Quick facts strip. */
+/* Key-facts strip: one headline per card, in view while the cards are closed. */
 .rc-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -36,7 +36,7 @@
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 1280px) {
   .rc-facts {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
@@ -45,13 +45,13 @@
 .rc-fact {
   display: grid;
   align-content: start;
-  gap: 0.25rem;
-  padding: 0.875rem 0.75rem 0.875rem 0;
+  gap: 0.125rem;
+  padding: 0.5rem 0.75rem 0.5rem 0;
   border-bottom: 1px solid var(--rg-rule);
 }
 
 .rc-fact dt {
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   line-height: 1.3;
@@ -60,9 +60,9 @@
 }
 
 .rc-fact dd {
-  font-size: 1.0625rem;
+  font-size: 1rem;
   font-weight: 600;
-  line-height: 1.35;
+  line-height: 1.3;
 }
 
 .rc-fact dd > a.rc-tel {
@@ -70,7 +70,7 @@
   align-items: center;
   min-width: 44px;
   min-height: 44px;
-  font-size: 1.75rem;
+  font-size: 1.5rem;
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.01em;
@@ -82,42 +82,120 @@
 
 .rc-sub {
   display: block;
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   font-weight: 500;
+  line-height: 1.3;
   color: var(--rg-muted);
 }
 
-/* Cards. */
+/* Languages, driving side and time zones, behind the "local facts" disclosure. */
+.rc-facts-local {
+  border-top: 0;
+}
+
+.rc-facts-local .rc-fact dd {
+  font-size: 1.0625rem;
+}
+
+.rc-facts-local .rc-sub {
+  font-size: 0.875rem;
+}
+
+.rc-local {
+  border-top: 1px solid var(--rg-rule);
+}
+
+.rc-local > summary {
+  min-height: 44px;
+}
+
+/* Cards: closed disclosures, three to a row, six on a wide screen. A card the
+   reader opens takes the full row, so its content has room. */
 .rc-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 1rem;
+  grid-auto-flow: dense;
+  gap: 0.5rem;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 640px) {
   .rc-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.75rem;
     align-items: start;
   }
-  .rc-card[data-wide] {
+  .rc-card:has(> details[open]) {
     grid-column: 1 / -1;
   }
 }
 
+@media (min-width: 1280px) {
+  .rc-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .rc-acc > summary {
+    min-height: 52px;
+    padding-inline: 0.75rem;
+  }
+  .rc-acc:not([open]) .rc-title {
+    font-size: 0.9375rem;
+    line-height: 1.25;
+  }
+}
+
 .rc-card {
-  display: grid;
-  align-content: start;
-  gap: 0.75rem;
-  padding: 1rem;
   background: var(--rg-paper);
   border: 1px solid var(--rg-card-rule);
   border-radius: 12px;
 }
 
+.rc-acc > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 56px;
+  padding: 0.5rem 0.875rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+.rc-acc > summary::-webkit-details-marker {
+  display: none;
+}
+
+.rc-acc > summary:focus-visible {
+  outline: 2px solid var(--rg-copper);
+  outline-offset: -2px;
+  border-radius: 12px;
+}
+
+.rc-acc > summary svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  color: var(--rg-muted);
+  transition: transform 0.15s ease;
+}
+
+.rc-acc[open] > summary svg {
+  transform: rotate(180deg);
+}
+
+.rc-acc-body {
+  display: grid;
+  align-content: start;
+  gap: 0.75rem;
+  padding: 0.25rem 1rem 1rem;
+  border-top: 1px solid var(--rg-rule);
+}
+
 @media (min-width: 640px) {
-  .rc-card {
-    padding: 1.25rem 1.5rem;
+  .rc-acc[open] > summary {
+    padding-inline: 1.5rem;
+  }
+  .rc-acc-body {
+    padding: 0.75rem 1.5rem 1.25rem;
   }
 }
 
@@ -125,7 +203,7 @@
   font-family: var(--font-race-display), "Archivo Fallback", ui-sans-serif,
     system-ui, sans-serif;
   font-stretch: 88%;
-  font-size: 1.25rem;
+  font-size: 1.0625rem;
   font-weight: 600;
   line-height: 1.3;
   letter-spacing: -0.01em;
@@ -192,6 +270,16 @@
   min-height: 44px;
   padding-inline: 0.25rem;
   color: var(--rg-copper);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a.rc-tel {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--rg-ink);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -349,7 +437,7 @@
   line-height: 1.5;
 }
 
-.rc-card > .rc-aside:first-of-type {
+.rc-acc-body > .rc-aside:first-of-type {
   margin-top: 0.25rem;
 }
 
@@ -398,6 +486,6 @@
 }
 
 /* Disclosures inside a card sit flush: no extra rule above the first. */
-.rc-card .rg-more:last-child {
+.rc-acc-body .rg-more:last-child {
   border-bottom: 0;
 }

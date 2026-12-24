@@ -80,7 +80,7 @@ export function CircuitCard({ circuitNotes }: { circuitNotes: CircuitNote }) {
   const { bag_policy: policy, notes } = circuitNotes
   if (!policy && notes.length === 0) return null
   return (
-    <CompanionCard id="circuit" title="At the circuit" wide>
+    <CompanionCard id="circuit" title="At the circuit">
       {notes.length > 0 ? (
         <ul className="rc-notes" data-companion-circuit-notes="">
           {notes.map(note => (

@@ -1,31 +1,38 @@
 import type { ReactNode } from "react"
+import { ChevronDown } from "lucide-react"
 import type { Source } from "@/lib/companion/provenance"
 import { formatCompanionDay } from "@/lib/companion/format"
 import { cn } from "@/lib/utils"
 
-/** A labelled card of the essentials section. */
+/**
+ * A card of the essentials section: a closed disclosure whose summary is the
+ * card's heading. The whole card stays in the server HTML for readers that do
+ * not open it; the section's key-facts strip carries the headline of each one.
+ */
 export function CompanionCard({
   id,
   title,
-  wide = false,
   children
 }: {
   id: string
   title: string
-  wide?: boolean
   children: ReactNode
 }) {
   return (
     <section
       aria-labelledby={`${id}-heading`}
       data-companion-card={id}
-      data-wide={wide ? "" : undefined}
       className="rc-card"
     >
-      <h3 id={`${id}-heading`} className="rc-title">
-        {title}
-      </h3>
-      {children}
+      <details className="rc-acc" data-more={`companion-${id}`}>
+        <summary>
+          <h3 id={`${id}-heading`} className="rc-title">
+            {title}
+          </h3>
+          <ChevronDown aria-hidden="true" />
+        </summary>
+        <div className="rc-acc-body">{children}</div>
+      </details>
     </section>
   )
 }

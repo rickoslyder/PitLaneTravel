@@ -4,6 +4,7 @@ import { createElement } from "react"
 import { renderToStaticMarkup } from "react-dom/server"
 import { describe, expect, it, vi } from "vitest"
 import { FORBIDDEN_PUBLIC_COPY } from "@/lib/public-content-hygiene"
+import { RACE_HOSTING_COUNTRY_CODES } from "@/data/companion/circuit-countries"
 import { getCompanionDataset } from "@/lib/companion/loader"
 import {
   loadRaceCompanion,
@@ -379,6 +380,130 @@ describe("race weekend essentials: every race on the calendar", () => {
       }
       expect(text, race.race_slug).not.toMatch(/\d\s?km\s?\(/)
       expect(text, race.race_slug).not.toMatch(/\d{4}-\d{2}-\d{2}/)
+    }
+  })
+})
+
+describe("race weekend essentials: phone, data and local apps", () => {
+  const UNITED_STATES_GP = "united-states-grand-prix-2027-f1-2027"
+
+  it("renders the card for the United States Grand Prix, which has no sourced SIM or app note", async () => {
+    const data = await dataFor(UNITED_STATES_GP)
+    expect(data.notes.connectivity).toHaveLength(0)
+    expect(data.notes.apps).toHaveLength(0)
+    const markup = html(data)
+    expect(markup).toContain('data-companion-card="phone"')
+    const text = visibleText(markup)
+    expect(text).toContain("Phone, data and local apps")
+    expect(text).toContain("We have no sourced mobile data, SIM or local app")
+    expect(text).toContain("international roaming terms")
+    // It states no coverage, price or app the data does not hold, and keeps the
+    // sourced emergency number.
+    expect(markup).toContain('href="tel:911"')
+    expect(text).not.toMatch(/eSIM from|per GB|Uber|Lyft|AT&T|Verizon|T-Mobile/)
+  })
+
+  it("renders the card for every race on the calendar", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => undefined)
+    for (const race of getCompanionDataset().race_calendar) {
+      const markup = html(await dataFor(race.race_slug))
+      expect(markup, race.race_slug).toContain('data-companion-card="phone"')
+      expect(markup, race.race_slug).toContain('data-fact="phone"')
+    }
+  })
+
+  it("renders the card for each of the race-hosting countries, from the country record alone", async () => {
+    expect(RACE_HOSTING_COUNTRY_CODES).toHaveLength(30)
+    for (const code of RACE_HOSTING_COUNTRY_CODES) {
+      const data = await loadRaceCompanion({
+        raceId: "race-id",
+        raceSlug: null,
+        raceDate: "2027-07-25",
+        country: code,
+        circuitName: null,
+        now: NOW,
+        weatherStore: { readForecastRows: async () => [] },
+        fxStore: { readRates: async () => [] }
+      })
+      expect(data?.country?.code, code).toBe(code)
+      const markup = html(data!)
+      expect(markup, code).toContain('data-companion-card="phone"')
+      const hasNotes =
+        data!.notes.connectivity.length + data!.notes.apps.length > 0
+      // Sourced notes win; only a country with none gets the plain fallback.
+      expect(markup.includes("data-companion-phone-fallback"), code).toBe(
+        !hasNotes
+      )
+    }
+  })
+
+  it("does not invent a card for a race with no country and no notes", async () => {
+    const data = await dataFor(BELGIAN_GP)
+    const bare: RaceCompanionData = {
+      ...data,
+      country: null,
+      notes: { money: [], connectivity: [], apps: [] }
+    }
+    expect(html(bare)).not.toContain('data-companion-card="phone"')
+  })
+})
+
+describe("race weekend essentials: compact first view", () => {
+  it("shows one key-facts strip and keeps every card closed, with all content still in the HTML", async () => {
+    const markup = html(await dataFor(BELGIAN_GP))
+    const strip = /<dl[^>]*data-companion-key-facts[^>]*>([\s\S]*?)<\/dl>/.exec(
+      markup
+    )
+    expect(strip).not.toBeNull()
+    const facts = [...(strip?.[1] ?? "").matchAll(/data-fact="([a-z]+)"/g)].map(
+      match => match[1]
+    )
+    expect(facts).toEqual([
+      "emergency",
+      "plugs",
+      "weather",
+      "money",
+      "packing",
+      "phone"
+    ])
+    const stripText = visibleText(strip?.[1] ?? "")
+    expect(stripText).toContain("Type C and E")
+    expect(stripText).toContain("230 V, 50 Hz")
+    expect(stripText).toContain("Typical July weather")
+    expect(stripText).toContain("£1 ≈ €1.17")
+    expect(stripText).toContain("Official bag policy")
+    expect(stripText).toContain("3 notes")
+    // Every card is a closed native disclosure whose summary is its heading.
+    const cards = [...markup.matchAll(/data-companion-card="([a-z]+)"/g)].map(
+      match => match[1]
+    )
+    expect(cards).toEqual([
+      "weather",
+      "plugs",
+      "money",
+      "phone",
+      "packing",
+      "circuit"
+    ])
+    for (const card of cards) {
+      expect(markup).toMatch(
+        new RegExp(
+          `data-companion-card="${card}"[^>]*><details class="rc-acc"[^>]*><summary><h3 id="${card}-heading"`
+        )
+      )
+    }
+    expect(markup).not.toMatch(/<details[^>]* open/)
+  })
+
+  it("draws no image outside the closed cards, so the first view cannot shift", async () => {
+    const markup = html(await dataFor(BELGIAN_GP))
+    const outside = markup.replace(
+      /<details class="rc-acc"[\s\S]*?<\/section>/g,
+      ""
+    )
+    expect(outside).not.toContain("<img")
+    for (const image of markup.match(/<img\b[^>]*>/g) ?? []) {
+      expect(image).toMatch(/width="\d+" height="\d+"/)
     }
   })
 })

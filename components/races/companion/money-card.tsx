@@ -6,7 +6,7 @@ import { MoreDisclosure } from "@/components/races/guide/more-disclosure"
 import { CompanionCard, CompanionPill, Freshness } from "./companion-parts"
 
 /** `1.1700` as `1.17`, `0.4801` as `0.480`: enough digits to be useful. */
-function shortRate(rate: number): string {
+export function shortRate(rate: number): string {
   return rate >= 1 ? rate.toFixed(2) : rate.toPrecision(3)
 }
 

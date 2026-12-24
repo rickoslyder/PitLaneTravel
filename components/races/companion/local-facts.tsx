@@ -29,18 +29,17 @@ function otherNumbers(country: Country): string | null {
 }
 
 /**
- * The facts a racegoer reaches for with one hand: the emergency number as a
- * tap-to-call link, the currency, language, driving side, time zone and
- * sockets. A fact the country record does not have is left out, never filled.
+ * The facts that do not fit the key-facts strip: languages, driving side, time
+ * zones and any separate emergency numbers, with the sources and the day they
+ * were checked. A closed disclosure that stays in the page. A fact the country
+ * record does not have is left out, never filled.
  */
-export function QuickFacts({
+export function LocalFacts({
   country,
-  raceDay,
-  plugLetters
+  raceDay
 }: {
   country: Country
   raceDay: string
-  plugLetters: readonly string[] | null
 }) {
   const others = otherNumbers(country)
   const zoneCount = country.time_zones.length
@@ -62,29 +61,14 @@ export function QuickFacts({
             )
           ).sort((a, b) => offsetMinutes(a) - offsetMinutes(b))
         )
-  const facts: Fact[] = [
-    {
+  const facts: Fact[] = []
+  if (others) {
+    facts.push({
       key: "emergency",
-      label: "Emergency number",
-      value: (
-        <>
-          <a
-            href={`tel:${country.emergency.general}`}
-            className="rc-tel"
-            aria-label={`Call emergency number ${country.emergency.general}`}
-          >
-            {country.emergency.general}
-          </a>
-          {others ? <span className="rc-sub">Also {others}</span> : null}
-        </>
-      )
-    },
-    {
-      key: "currency",
-      label: "Currency",
-      value: `${country.currency.name} (${country.currency.symbol})`
-    }
-  ]
+      label: "Other emergency numbers",
+      value: others
+    })
+  }
   if (country.languages) {
     facts.push({
       key: "language",
@@ -111,16 +95,14 @@ export function QuickFacts({
       </>
     )
   })
-  if (plugLetters && plugLetters.length > 0) {
-    facts.push({
-      key: "plugs",
-      label: "Sockets",
-      value: `Type ${joinWithAnd(plugLetters)}`
-    })
-  }
   return (
-    <div data-companion-quick-facts="">
-      <dl className="rc-facts">
+    <MoreDisclosure
+      label={`${country.name} facts`}
+      summary={`Languages, driving side, time zones and sources for ${country.name}`}
+      name="country-facts"
+      className="rc-local"
+    >
+      <dl className="rc-facts rc-facts-local" data-companion-quick-facts="">
         {facts.map(fact => (
           <div key={fact.key} className="rc-fact" data-fact={fact.key}>
             <dt>{fact.label}</dt>
@@ -128,15 +110,6 @@ export function QuickFacts({
           </div>
         ))}
       </dl>
-      <MoreDisclosure
-        label="sources for these facts"
-        summary={`Sources for ${country.name} facts (${country.sources.length})`}
-        name="country-sources"
-      >
-        <p className="rc-fresh" data-companion-freshness="">
-          <SourceLinks sources={country.sources} />
-        </p>
-      </MoreDisclosure>
       <p className="rc-fresh" data-companion-freshness="">
         <span>
           {country.name} facts checked{" "}
@@ -144,7 +117,10 @@ export function QuickFacts({
             {formatCompanionDay(country.verified_at)}
           </time>
         </span>
+        <span aria-hidden="true">·</span>
+        <span>{country.sources.length > 1 ? "Sources:" : "Source:"}</span>
+        <SourceLinks sources={country.sources} />
       </p>
-    </div>
+    </MoreDisclosure>
   )
 }

@@ -16,7 +16,15 @@ export const RACE_GUIDE_SECTION_IDS = [
 
 export type RaceGuideSectionId = (typeof RACE_GUIDE_SECTION_IDS)[number]
 
-export type RaceGuideNavItem = { id: string; label: string }
+export type RaceGuideNavItem = {
+  id: string
+  label: string
+  /** Sections that have no chip of their own and are reached through this one. */
+  also?: readonly string[]
+}
+
+/** The most chips the jump nav may show: past this the row clips on a phone. */
+export const MAX_GUIDE_NAV_CHIPS = 7
 
 /** The jump-nav label of each section. The chip row scrolls sideways when it is wider than the screen. */
 export const RACE_GUIDE_LABELS: Record<RaceGuideSectionId, string> = {
@@ -117,12 +125,23 @@ export function resolveGuideTarget(input: {
   return null
 }
 
-/** The chips for the sections that render, in page order. */
+/**
+ * The chips for the sections that render, in page order, never more than
+ * `MAX_GUIDE_NAV_CHIPS`. When every section renders, Essentials has no chip of
+ * its own: it sits straight after Travel, so the Travel chip stays marked while
+ * it is read and the `#essentials` link still lands on it (see `also`).
+ */
 export function guideNavItems(
   rendered: readonly RaceGuideSectionId[]
 ): RaceGuideNavItem[] {
-  return RACE_GUIDE_SECTION_IDS.filter(id => rendered.includes(id)).map(id => ({
-    id,
-    label: RACE_GUIDE_LABELS[id]
-  }))
+  const items: RaceGuideNavItem[] = RACE_GUIDE_SECTION_IDS.filter(id =>
+    rendered.includes(id)
+  ).map(id => ({ id, label: RACE_GUIDE_LABELS[id] }))
+  if (items.length <= MAX_GUIDE_NAV_CHIPS) return items
+  const folded = items.filter(item => item.id !== "essentials")
+  const travel = folded.find(item => item.id === "travel")
+  if (!travel || folded.length === items.length) return folded
+  return folded.map(item =>
+    item === travel ? { ...item, also: ["essentials"] } : item
+  )
 }

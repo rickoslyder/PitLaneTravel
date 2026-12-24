@@ -44,7 +44,7 @@ export function PackingCard({ packing }: { packing: RacePackingList }) {
   )
   const draft = list.review_status === "draft"
   return (
-    <CompanionCard id="packing" title="Packing list" wide>
+    <CompanionCard id="packing" title="Packing list">
       <p>
         {draft ? (
           <CompanionPill tone="warn">Draft list</CompanionPill>
