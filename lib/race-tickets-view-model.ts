@@ -195,10 +195,14 @@ export interface BuildRaceTicketsInput {
   extraLines?: readonly RaceTicketPriceLine[]
 }
 
+// A space may follow any prefix: the stored São Paulo lines read "R$ 132".
 const CURRENCY_PREFIX =
-  /^(?:US\$|C\$|A\$|NZ\$|HK\$|S\$|R\$|CZK\s?|CHF\s?|AED\s?|SAR\s?|QAR\s?|[$€£¥])/i
+  /^(?:US\$|C\$|A\$|NZ\$|HK\$|S\$|R\$|CZK|CHF|AED|SAR|QAR|JPY|[$€£¥])\s?/i
 
-/** "US$55" or "€65" or "CZK 2,340 (€98)": the first price and its prefix. */
+/**
+ * "US$55", "€65", "R$ 132" or "CZK 2,340 (€98)": the first price and its
+ * prefix.
+ */
 export function parsePrice(
   text: string | null | undefined
 ): { amount: number; currency: string; text: string; from: boolean } | null {
@@ -279,9 +283,9 @@ function adultFares(products: readonly TicketProduct[]): TicketProduct[] {
   return adult.length > 0 ? adult : [...products]
 }
 
-/** Words that say a ticket covers the race. */
+/** Words that say a ticket covers the race. "3 days" counts as "3-day" does. */
 const RACE_COVER =
-  /\b(race day|race weekend|weekend|three[- ]day|3[- ]day|four[- ]day|all days|grandstand|general admission|reserved|gate|sunday)\b/i
+  /\b(race day|race weekend|weekend|three[- ]days?|3[- ]days?|four[- ]days?|4[- ]days?|all days|grandstand|general admission|reserved|gate|sunday)\b/i
 
 function raceWeekday(date: string): string | null {
   const time = new Date(date).getTime()
@@ -305,7 +309,9 @@ export function admitsRaceDay(input: {
     new RegExp(`\\b${day}\\b`, "i").test(name)
   )
   const coversMany =
-    /\b(weekend|three[- ]day|3[- ]day|four[- ]day|all days)\b/i.test(name)
+    /\b(weekend|three[- ]days?|3[- ]days?|four[- ]days?|4[- ]days?|all days)\b/i.test(
+      name
+    )
   if (mentioned.length > 0 && !coversMany) {
     // A single named day other than the race day is not race-day admission.
     return race !== null && mentioned.includes(race)
@@ -599,7 +605,12 @@ export function doubleHeaderOf(race: {
 /** "General admission, Race Day" becomes "General admission". */
 function shortTierName(name: string): string {
   const first = name.split(/,| - /)[0]?.trim() || name.trim()
-  return first.charAt(0).toUpperCase() + first.slice(1)
+  // A cut inside brackets ("Laterale Parabolica A and B (21A") drops the bracket.
+  const clean =
+    first.includes("(") && !first.includes(")")
+      ? first.slice(0, first.indexOf("(")).trim() || first
+      : first
+  return clean.charAt(0).toUpperCase() + clean.slice(1)
 }
 
 /** 1043.71 becomes "1,043.71"; whole amounts have no decimals: "2,087". */
@@ -619,7 +630,10 @@ function twoFor(amount: number, currency: string | null): string {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
       })
-  return `${currency ?? ""}${formatted}`
+  // A three-letter code keeps its space: "JPY 19,200", "CZK 5,980".
+  return /^[A-Z]{3}$/i.test(currency ?? "")
+    ? `${currency} ${formatted}`
+    : `${currency ?? ""}${formatted}`
 }
 
 function giftBlock(input: {
