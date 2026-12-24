@@ -29,6 +29,16 @@ Slow-moving traveller facts live in typed repo files, not in the database. They 
 - Optional fields (a country's `languages`, `driving_side`, `payment_norms`) stay absent until each has an official source. `npm run companion:validate` lists them.
 - Adapter guidance is computed from plug letters, voltage and frequency (`plug-guidance.ts`). The stored copy must match, or validation fails.
 
+## Country coverage and review cadence
+
+`data/companion/countries.ts` holds one record for every country that hosts a Formula 1, MotoGP, Formula E, WEC, IndyCar or NASCAR race or has a circuit hub (30 countries). `lib/companion/race-hosting-countries.test.ts` rebuilds that list from the seed calendars and the circuit hubs, so a new host country or hub fails the test until it has a record.
+
+- Country facts (currency, languages, time zones, emergency numbers, driving side, payment norms) are reviewed yearly. Local apps and connectivity notes (`apps`, `connectivity`) are reviewed quarterly.
+- Currency names come from ISO 4217, symbols from CLDR, time zones from IANA `zone.tab`. Language, driving side, emergency and payment facts cite a government or national tourism page that was read on the `verified_at` day.
+- `emergency.general` is the number an official source gives for any emergency. Where no source names one number for every service it holds the police number, with the separate numbers beside it. The schema accepts 3 to 4 digit numbers only, so France and Monaco list `112` alone (their police, ambulance and fire lines are 2 digits).
+- Plugs, voltage and frequency mirror the `world_plugs` rows. The IEC site blocks scripted access, so those pages were not re-read.
+- A missing optional fact means "no official page found yet". The gaps are listed by `npm run companion:validate` and pinned in the coverage test, so filling one means deleting its line there.
+
 ## Commands
 
 - `npm run companion:validate` checks every record and link. `npm test` runs the same guard, including tests that malformed or unsourced records fail.
