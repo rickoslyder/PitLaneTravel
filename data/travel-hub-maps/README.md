@@ -39,6 +39,14 @@ projection origin and coverage of each file.
 airport rows as the public race pages served them on November 29, 2026. The
 generator and the label tests read it.
 
+Two points in it were corrected on December 24, 2026: Streets of Arlington and
+Streets of Markham had been stored 5.7 km and 25.5 km from their venues, so
+their basemaps were generated around the wrong place. The calendar seed
+carries the same corrected points, `lib/circuit-seed-points.test.ts` holds
+every stored copy on the venue, and migration `0015` moves the two database
+rows. Apply it with the change, because the locator draws the circuit pin
+from the database row relative to the basemap's origin.
+
 To regenerate, download the three GeoJSON files from version 5.1.2 of
 https://github.com/nvkelso/natural-earth-vector into a directory outside the
 repository, then run:

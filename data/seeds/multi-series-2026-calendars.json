@@ -412,8 +412,8 @@
           "location": "Arlington, Texas",
           "country": "United States",
           "date": "2026-03-15",
-          "latitude": 32.705,
-          "longitude": -97.1228
+          "latitude": 32.7477462,
+          "longitude": -97.0884693
         },
         {
           "round": 4,
@@ -522,8 +522,8 @@
           "location": "Markham, Ontario",
           "country": "Canada",
           "date": "2026-08-16",
-          "latitude": 43.63722222,
-          "longitude": -79.41555556
+          "latitude": 43.8530637,
+          "longitude": -79.3100433
         },
         {
           "round": 15,
