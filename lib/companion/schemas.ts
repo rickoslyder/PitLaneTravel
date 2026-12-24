@@ -21,7 +21,7 @@ const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
 const countryCodeSchema = z.string().regex(/^[A-Z]{2}$/)
 const nonEmpty = z.string().min(1)
 
-export const plugLetterSchema = z.enum(PLUG_LETTERS)
+const plugLetterSchema = z.enum(PLUG_LETTERS)
 
 const ianaTimeZoneSchema = z.string().refine(value => {
   try {
@@ -301,7 +301,7 @@ const noteScopeSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("race"), race_slug: slugSchema }).strict()
 ])
 
-export const PRACTICALITY_KINDS = [
+const PRACTICALITY_KINDS = [
   "apps",
   "money",
   "connectivity",
@@ -336,7 +336,7 @@ export const practicalityNoteSchema = z
 
 export type PracticalityNote = z.infer<typeof practicalityNoteSchema>
 
-export const PACKING_CATEGORIES = [
+const PACKING_CATEGORIES = [
   "clothing",
   "weather",
   "tickets_and_documents",

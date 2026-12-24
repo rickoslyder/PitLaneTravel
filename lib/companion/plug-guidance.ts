@@ -28,7 +28,7 @@ export const ADAPTER_ORIGINS = ["UK", "US", "EU"] as const
 export type AdapterOrigin = (typeof ADAPTER_ORIGINS)[number]
 
 /** What a typical traveller from each origin carries. */
-export const ORIGIN_PROFILES: Record<
+const ORIGIN_PROFILES: Record<
   AdapterOrigin,
   {
     plugs: readonly PlugLetter[]

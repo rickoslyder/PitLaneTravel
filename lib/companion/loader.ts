@@ -113,14 +113,6 @@ export function getCompanionDataset(): CompanionDataset {
   return cached
 }
 
-export function findCompanionCountry(
-  dataset: CompanionDataset,
-  codeOrName: string
-): Country | null {
-  const code = normalizeCountryCode(codeOrName)
-  return dataset.countries.find(country => country.code === code) ?? null
-}
-
 /**
  * Companion record for a country given its ISO-2 code or any known spelling
  * ("UK", "United States", "UAE", "Czechia"). Throws a tagged failure when the

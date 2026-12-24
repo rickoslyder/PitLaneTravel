@@ -71,6 +71,13 @@ jobs:
       - name: Type-check and test
         run: npm run check
 
+      # Same strict-schema guard the unit tests run, with the readable summary.
+      # The stale report never fails the job; it only prints what is due.
+      - name: Companion data guard
+        run: |
+          npm run companion:validate
+          npm run companion:stale
+
   build:
     name: build
     runs-on: ubuntu-latest

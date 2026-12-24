@@ -32,6 +32,7 @@ Stack: Next.js 15 App Router, TypeScript, Tailwind + shadcn (`components/ui` —
 | `data/` | Structured data & media registries: `guides/` (FAQs, tables, trackers), `circuit-photos.ts`, `race-card-photos.ts`, `indycar-venue-photos.ts`, `track-maps.ts`, `indycar-venue-maps.ts`, `circuit-seating-maps/`, `indycar-2027-weekends.ts`, `seeds/`. |
 | `lib/` | Loaders, formatters, SEO/JSON-LD, `guides.ts`, `load-race-page-content.ts`, `circuit-hub-data.ts`, `image-credits.ts`, `format-distance.ts`, `public-content-hygiene.ts`, plus colocated `*.test.ts`. |
 | `db/` | Drizzle schema (`db/schema/`) and split migrations (`db/migrations/`). |
+| `lib/companion/`, `data/companion/` | Traveller companion facts (countries, plug types, circuits, notes, packing lists) as typed, sourced repo records behind strict Zod schemas, plus the `world_plugs` bridge. Every factual record needs `sources`, `verified_at` and `review_by`. See `docs/companion-data.md`. |
 | `public/` | Static assets (`images/circuits/`, `images/race-cards/`, `images/guides/`, `images/track-maps/`, `maps/locators/`, `maps/indycar/`). |
 | `config/`, `scripts/`, `tests/e2e/`, `types/`, `docs/agents/` | Brand/feature config, operational scripts, Playwright e2e specs, shared types, agent docs. |
 
@@ -51,6 +52,7 @@ Stack: Next.js 15 App Router, TypeScript, Tailwind + shadcn (`components/ui` —
 | `npm run type-check` | `tsc --noEmit`. |
 | `npm test` | `vitest run` (`npm run test:watch` for watch). |
 | `npm run check` | `type-check` then `test` — preferred local verification. |
+| `npm run companion:validate` / `npm run companion:stale` | Validate every companion record against its schema; report records past or near `review_by` (`-- --json`, `--days N`, `--fail-on-overdue`). `npm test` runs the same guard. |
 | `npm run format:check` | Prettier check. Do not run `clean`/`format:write`/`lint:fix` repo-wide as a drive-by. |
 | `npm run build` | **Env-sensitive:** compiles, then fails page-data collection without runtime env (`DATABASE_URL`, `CLERK_WEBHOOK_SECRET`, etc. — see `.env.example` / `.env.test.example`). Compile-only is not a green build. |
 | `npm run test:e2e` | `npm run build && playwright test` against disposable Postgres (`PLAYWRIGHT_E2E_ALLOW_DISPOSABLE_DB=true`). |

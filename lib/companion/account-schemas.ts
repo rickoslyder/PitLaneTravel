@@ -22,12 +22,7 @@ export const userAccountSchema = z
   })
   .strict()
 
-export const IDENTITY_PROVIDERS = [
-  "clerk",
-  "chatgpt",
-  "claude",
-  "google"
-] as const
+const IDENTITY_PROVIDERS = ["clerk", "google", "apple", "assistant"] as const
 
 export const identityLinkSchema = z
   .object({
@@ -65,7 +60,7 @@ export const tripPreferenceSchema = z
   })
   .strict()
 
-export const CONNECTOR_KINDS = ["chatgpt", "claude", "calendar", "mcp"] as const
+const CONNECTOR_KINDS = ["assistant", "calendar", "mcp"] as const
 
 export const connectorGrantSchema = z
   .object({
@@ -84,15 +79,9 @@ export const connectorGrantSchema = z
 // first-class fields, never buried in prose.
 // ---------------------------------------------------------------------------
 
-export const ALERT_CHANNELS = [
-  "email",
-  "push",
-  "sms",
-  "whatsapp",
-  "telegram"
-] as const
+const ALERT_CHANNELS = ["email", "push", "sms", "whatsapp", "telegram"] as const
 
-export const alertConditionSchema = z.discriminatedUnion("type", [
+const alertConditionSchema = z.discriminatedUnion("type", [
   z
     .object({
       type: z.literal("weather_threshold"),
@@ -124,7 +113,7 @@ export const alertConditionSchema = z.discriminatedUnion("type", [
     .strict()
 ])
 
-export const alertSuppressionSchema = z
+const alertSuppressionSchema = z
   .object({
     /** Never send twice inside this window for the same condition. */
     min_interval_minutes: z.number().int().min(1),
