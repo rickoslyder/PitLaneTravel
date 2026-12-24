@@ -1037,9 +1037,9 @@ export const ARGENTINA_TRAVEL_NOVEDADES_CUANTA_PROPINA_HAY_QUE_DEJAR_EN_UN_BA_A7
   {
     url: "https://www.argentina.travel/novedades/cuanta-propina-hay-que-dejar-en-un-bar-o-restaurante-en-argentina",
     publisher:
-      "Instituto Nacional de Promoción Turística (Visit Argentina, argentina.travel): ¿Cuánta propina hay que dejar en un bar o restaurante en Argentina? (5 October 2026)",
+      "Instituto Nacional de Promoción Turística (Visit Argentina, argentina.travel): ¿Cuánta propina hay que dejar en un bar o restaurante en Argentina? (October 5, 2026)",
     licence:
-      "© Instituto Nacional de Promoción Turística (Visit Argentina, argentina.travel): ¿Cuánta propina hay que dejar en un bar o restaurante en Argentina? (5 October 2026). Facts cited with attribution."
+      "© Instituto Nacional de Promoción Turística (Visit Argentina, argentina.travel): ¿Cuánta propina hay que dejar en un bar o restaurante en Argentina? (October 5, 2026). Facts cited with attribution."
   }
 
 export const GOV_UK_FOREIGN_TRAVEL_ADVICE_ARGENTINA_GETTING_HELP: Source = {
@@ -1130,7 +1130,7 @@ export const IMAGE_MFA_GO_TH_0_GH2PYNUJXI_MIGRATE_DIRECTORY_RELATION_20190726_D5
   {
     url: "https://image.mfa.go.th/mfa/0/GH2PYnujXi/migrate_directory/relation-20190726-160035-210614.pdf",
     publisher:
-      "Ministry of Foreign Affairs of Thailand (Thailand International Cooperation Agency), Administrative Information for the Directors-General Forum of ASEAN Countries on Development Cooperation, 22-23 August 2019",
+      "Ministry of Foreign Affairs of Thailand (Thailand International Cooperation Agency), Administrative Information for the Directors-General Forum of ASEAN Countries on Development Cooperation, August 22–23, 2019",
     licence:
       "© Ministry of Foreign Affairs of Thailand. Facts cited with attribution."
   }
@@ -1417,9 +1417,9 @@ export const ARGENTINA_TRAVEL_EN_NEWS_USEFUL_APPS_TO_GET_AROUND_ARGENTINA_UBE_CE
   {
     url: "https://www.argentina.travel/en/news/useful-apps-to-get-around-argentina-uber-cabify-or-didi",
     publisher:
-      "Instituto Nacional de Promoción Turística (Visit Argentina, argentina.travel): Useful apps to get around Argentina (2 July 2025)",
+      "Instituto Nacional de Promoción Turística (Visit Argentina, argentina.travel): Useful apps to get around Argentina (July 2, 2025)",
     licence:
-      "© Instituto Nacional de Promoción Turística (Visit Argentina, argentina.travel): Useful apps to get around Argentina (2 July 2025). Facts cited with attribution."
+      "© Instituto Nacional de Promoción Turística (Visit Argentina, argentina.travel): Useful apps to get around Argentina (July 2, 2025). Facts cited with attribution."
   }
 
 export const GOV_UK_FOREIGN_TRAVEL_ADVICE_ARGENTINA_SAFETY_AND_SECURITY: Source =
@@ -1434,9 +1434,9 @@ export const ARGENTINA_TRAVEL_EN_NEWS_HOW_TO_GET_INTERNET_IN_ARGENTINA_A_GUID_D5
   {
     url: "https://www.argentina.travel/en/news/how-to-get-internet-in-argentina-a-guide-for-foreign-tourists-and-digital-nomads",
     publisher:
-      "Instituto Nacional de Promoción Turística (Visit Argentina, argentina.travel): How to Get Internet in Argentina (21 May 2025)",
+      "Instituto Nacional de Promoción Turística (Visit Argentina, argentina.travel): How to Get Internet in Argentina (May 21, 2025)",
     licence:
-      "© Instituto Nacional de Promoción Turística (Visit Argentina, argentina.travel): How to Get Internet in Argentina (21 May 2025). Facts cited with attribution."
+      "© Instituto Nacional de Promoción Turística (Visit Argentina, argentina.travel): How to Get Internet in Argentina (May 21, 2025). Facts cited with attribution."
   }
 
 export const AUSTRALIA_COM_EN_NZ_PLACES_MELBOURNE_AND_SURROUNDS_GETTING_AROUN_AAA96E: Source =

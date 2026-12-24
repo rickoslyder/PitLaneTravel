@@ -204,7 +204,7 @@ export const practicalityNotes: PracticalityNote[] = [
     kind: "apps",
     scope: { type: "country", country_code: "AE" },
     title: "Taxis and ride-hailing",
-    body: "Use only licensed taxis or recognized transport, which includes apps such as Careem, Uber and Abu Dhabi Taxi. Visit Abu Dhabi says taxis are readily available and Uber and Careem are popular.",
+    body: "Use only licensed taxis or recognised transport, which includes apps such as Careem, Uber and Abu Dhabi Taxi. Visit Abu Dhabi says taxis are readily available and Uber and Careem are popular.",
     sources: [
       GOV_UK_FOREIGN_TRAVEL_ADVICE_UNITED_ARAB_EMIRATES_SAFETY_AND_SECURITY,
       VISITABUDHABI_AE_EN_PLAN_YOUR_TRIP_ARTICLE_HUB_THINGS_TO_KNOW_BE_687B3D
@@ -347,7 +347,7 @@ export const practicalityNotes: PracticalityNote[] = [
     kind: "connectivity",
     scope: { type: "country", country_code: "PT" },
     title: "SIM, eSIM and mobile networks",
-    body: "Visit Portugal says the three main mobile networks are MEO, Vodafone and NOS. EU visitors pay home rates under free roaming; visitors from outside the EU may be charged roaming fees, or can buy a SIM card in shops, shopping centers or airports, or an eSIM online, with packages that usually include minutes, texts and data.",
+    body: "Visit Portugal says the three main mobile networks are MEO, Vodafone and NOS. EU visitors pay home rates under free roaming; visitors from outside the EU may be charged roaming fees, or can buy a SIM card in shops, shopping centres or airports, or an eSIM online, with packages that usually include minutes, texts and data.",
     sources: [VISITPORTUGAL_COM_EN_SOBRE_PORTUGAL_INFO_UTIL],
     verified_at: VERIFIED_ON,
     review_by: QUARTERLY_REVIEW_BY
@@ -401,7 +401,7 @@ export const practicalityNotes: PracticalityNote[] = [
     kind: "apps",
     scope: { type: "country", country_code: "AT" },
     title: "Taxi and ride-hailing apps (Vienna)",
-    body: "The Vienna Tourist Board says taxis can be ordered by phone or app from the dispatch centers Taxi 40100 and Taxi 31300, whose apps are free on the App Store and Google Play in German and English. Rides can also be ordered through ride-service apps such as Uber and Bolt. City-level source (Vienna only).",
+    body: "The Vienna Tourist Board says taxis can be ordered by phone or app from the dispatch centres Taxi 40100 and Taxi 31300, whose apps are free on the App Store and Google Play in German and English. Rides can also be ordered through ride-service apps such as Uber and Bolt. City-level source (Vienna only).",
     sources: [
       WIEN_INFO_TRAVEL_INFO_ARRIVAL_DEPARTURE_AIRPORT_TO_CENTER_TAXI_360908
     ],
@@ -413,7 +413,7 @@ export const practicalityNotes: PracticalityNote[] = [
     kind: "apps",
     scope: { type: "country", country_code: "CZ" },
     title: "Taxi and ride-hailing providers",
-    body: "CzechTourism lists Uber, Bolt and Modrý anděl as taxi and shared-ride providers for the trip from Prague Airport to the city center, with a reminder to follow the safety rules when ordering. Its transport page advises booking taxis by phone and using only clearly identified taxis rather than hailing in the street.",
+    body: "CzechTourism lists Uber, Bolt and Modrý anděl as taxi and shared-ride providers for the trip from Prague Airport to the city centre, with a reminder to follow the safety rules when ordering. Its transport page advises booking taxis by phone and using only clearly identified taxis rather than hailing in the street.",
     sources: [
       VISITCZECHIA_COM_EN_US_TRAVEL_INFO,
       VISITCZECHIA_COM_EN_US_TRAVEL_INFO_TRANSPORT_IN_THE_CZECH_REPUBLIC
@@ -448,7 +448,7 @@ export const practicalityNotes: PracticalityNote[] = [
     kind: "connectivity",
     scope: { type: "country", country_code: "TR" },
     title: "Foreign phones and eSIM in Türkiye",
-    body: "Phones brought in from abroad can be used for 120 days from the entry date without registration; after that unregistered devices are cut off from the network, per the telecoms regulator BTK. FCDO and Canada both say access to some e-SIM services is restricted in Türkiye and advise checking with your provider before traveling. None of these pages names a tourist SIM or eSIM product.",
+    body: "Phones brought in from abroad can be used for 120 days from the entry date without registration; after that unregistered devices are cut off from the network, per the telecoms regulator BTK. FCDO and Canada both say access to some e-SIM services is restricted in Türkiye and advise checking with your provider before travelling. None of these pages names a tourist SIM or eSIM product.",
     sources: [
       TUKETICI_BTK_GOV_TR_MERKEZI_CIHAZ_KAYIT_SISTEMI,
       GOV_UK_FOREIGN_TRAVEL_ADVICE_TURKEY_SAFETY_AND_SECURITY,

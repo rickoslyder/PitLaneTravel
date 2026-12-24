@@ -708,7 +708,7 @@ export const countries: Country[] = [
       "Cash is accepted almost everywhere and usually only euros are taken; card payment (mainly Visa and Mastercard) is very widespread, though some places may require a minimum spend of around 10 euros for card payments and your card issuer may add fees.",
       "Some machines can only be paid for by card.",
       "Tipping is not obligatory because establishments include the service charge, but it is common in bars, restaurants, hotels and taxis, usually five to ten percent of the bill.",
-      "ATMs are easy to find at bank branches, shopping centers and shopping areas, large urban centers and historic centers in small towns; haggling over marked prices is not acceptable."
+      "ATMs are easy to find at bank branches, shopping centres and shopping areas, large urban centres and historic centres in small towns; haggling over marked prices is not acceptable."
     ],
     sources: [
       IEC_WORLD_PLUGS,
@@ -839,7 +839,7 @@ export const countries: Country[] = [
     languages: ["Italian"],
     driving_side: "right",
     payment_norms: [
-      "Besides cash, most popular credit cards are accepted (Visa, MasterCard/Cirrus/Maestro, American Express, Bancomat, Postamat, PagoBancomat); in larger centers you can also pay by smartphone app.",
+      "Besides cash, most popular credit cards are accepted (Visa, MasterCard/Cirrus/Maestro, American Express, Bancomat, Postamat, PagoBancomat); in larger centres you can also pay by smartphone app.",
       "Banks with 24/7 ATMs are spread across Italy.",
       "Tipping is not compulsory and there are no established rules, but it is customary to leave an amount close to 10% of the bill when satisfied with the service.",
       "Businesses must issue a receipt, which you should keep; haggling is not customary except at fairs and markets."
@@ -987,7 +987,7 @@ export const countries: Country[] = [
     driving_side: "right",
     payment_norms: [
       "CzechTourism says card payments are widely accepted, with contactless and Apple Pay / Google Pay available.",
-      "Many shops, restaurants and tourist centers accept euros, but change is likely to be returned in Czech crowns (halers are no longer used in cash payments).",
+      "Many shops, restaurants and tourist centres accept euros, but change is likely to be returned in Czech crowns (halers are no longer used in cash payments).",
       "Customary tips are up to 10% (listed under restaurants and accommodation)."
     ],
     sources: [
@@ -1164,7 +1164,7 @@ export const countries: Country[] = [
     driving_side: "right",
     payment_norms: [
       "Cashless payment through smartphone apps such as WeChat or Alipay is almost universal; outside major cities credit cards are not always accepted and ATMs are limited.",
-      "Major Chinese platforms allow foreign travelers to link an international credit card and pay by scanning QR codes in shops, restaurants, taxis and on public transport; cash is now used less frequently in large cities.",
+      "Major Chinese platforms allow foreign travellers to link an international credit card and pay by scanning QR codes in shops, restaurants, taxis and on public transport; cash is now used less frequently in large cities.",
       "It is illegal to use foreign currency for everyday transactions; exchange foreign currency at officially approved facilities only.",
       "International credit cards are accepted in many hotels and larger establishments but not universally; ATMs that accept foreign cards are widely available in major cities but may be limited in remote areas."
     ],
@@ -1407,7 +1407,7 @@ export const countries: Country[] = [
       "Visa and Mastercard are the most widely accepted cards, mainly in major cities and tourist hotspots such as Jakarta and Bali; carrying enough rupiah is highly advisable, especially in smaller towns and remote areas.",
       "ATMs on Plus, Cirrus or Alto networks are common in major cities and tourist destinations; machines dispense IDR 50,000 or 100,000 notes, which can be hard to split in rural areas.",
       "By law all transactions are required to be in rupiah; keep some small change for local markets and remote areas.",
-      "Canada's travel advice says credit cards are not widely accepted outside large urban centers and tourist areas, so carry cash in remote areas."
+      "Canada's travel advice says credit cards are not widely accepted outside large urban centres and tourist areas, so carry cash in remote areas."
     ],
     sources: [
       IEC_WORLD_PLUGS,
