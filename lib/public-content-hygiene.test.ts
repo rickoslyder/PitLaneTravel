@@ -79,6 +79,19 @@ describe("public content hygiene", () => {
     ])
   })
 
+  it("flags the site's own record named as a source in public copy", () => {
+    const sample = [
+      "The curated record also lists Types C and F. The table is a 2002 edition.",
+      "Curated additions applied to the official table."
+    ].join("\n")
+
+    expect(
+      leaksInText("data/example.ts", sample).map(
+        leak => `${leak.line}: ${leak.label}`
+      )
+    ).toEqual(["1: curated record"])
+  })
+
   it("fails when public copy still cites internal research", () => {
     const leaks = findPublicCopyLeaks()
     expect(leaks.map(formatPublicCopyLeak).join("\n")).toBe("")

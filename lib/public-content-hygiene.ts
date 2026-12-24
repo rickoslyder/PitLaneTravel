@@ -35,7 +35,8 @@ export const FORBIDDEN_PUBLIC_COPY: ReadonlyArray<{
   {
     label: "agent or tool name",
     pattern: /\b(?:Studio QA|T3 Code|OpenCode|DeepSeek|cloud agent)\b/i
-  }
+  },
+  { label: "curated record", pattern: /\bcurated record\b/i }
 ]
 
 /**
