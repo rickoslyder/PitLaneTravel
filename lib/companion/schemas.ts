@@ -1,0 +1,409 @@
+import { z } from "zod"
+import { isoDateSchema } from "@/lib/companion/dates"
+import {
+  ADAPTER_ORIGINS,
+  PLUG_LETTERS,
+  deriveAdapterGuidance
+} from "@/lib/companion/plug-guidance"
+import {
+  provenanceShape,
+  reviewNotBeforeVerified
+} from "@/lib/companion/provenance"
+
+/**
+ * Companion entities: slow-moving, sourced facts that live in typed repo files.
+ * Every schema is `.strict()`. Every factual record carries `sources`,
+ * `verified_at` and `review_by` (see provenance.ts). Machine-written series
+ * (weather, exchange rates) and user rows stay in the database.
+ */
+
+const slugSchema = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)
+const countryCodeSchema = z.string().regex(/^[A-Z]{2}$/)
+const nonEmpty = z.string().min(1)
+
+const plugLetterSchema = z.enum(PLUG_LETTERS)
+
+const ianaTimeZoneSchema = z.string().refine(value => {
+  try {
+    new Intl.DateTimeFormat("en", { timeZone: value })
+    return value.includes("/") || value === "UTC"
+  } catch {
+    return false
+  }
+}, "must be an IANA time zone such as Europe/Brussels")
+
+// ---------------------------------------------------------------------------
+// plug_type
+// ---------------------------------------------------------------------------
+
+const pinSchema = z
+  .object({
+    role: z.enum(["line_neutral", "line", "neutral", "earth"]),
+    /** How many pins of this kind the plug has. */
+    count: z.number().int().min(1).max(2),
+    shape: z.enum(["round", "flat_blade", "rect_blade"]),
+    /** Round pins only. Null when the source does not publish it. */
+    diameter_mm_min: z.number().positive().nullable(),
+    diameter_mm_max: z.number().positive().nullable(),
+    /** Blade pins only. Null when the source does not publish it. */
+    width_mm: z.number().positive().nullable(),
+    length_mm: z.number().positive().nullable()
+  })
+  .strict()
+
+export const plugTypeSchema = z
+  .object({
+    letter: plugLetterSchema,
+    /** Parametric geometry for the SVG generator. Null means "not published". */
+    geometry: z
+      .object({
+        pins: z.array(pinSchema).min(1).max(4),
+        pin_centre_distance_mm: z.number().positive().nullable(),
+        earth: z.enum([
+          "none",
+          "socket_pin_hole",
+          "side_clips",
+          "plug_pin",
+          "plug_blade"
+        ])
+      })
+      .strict(),
+    rated_current_a: z.number().positive().nullable(),
+    /** Mains seen where this plug is used. Null when the source gives none. */
+    typical_mains: z
+      .object({
+        voltage_v: z.array(z.number().int().positive()).min(1),
+        frequency_hz: z.array(z.union([z.literal(50), z.literal(60)])).min(1)
+      })
+      .strict()
+      .nullable(),
+    common_origins: z
+      .object({
+        country_codes: z.array(countryCodeSchema),
+        note: nonEmpty.nullable()
+      })
+      .strict(),
+    ...provenanceShape
+  })
+  .strict()
+  .superRefine(reviewNotBeforeVerified)
+
+export type PlugType = z.infer<typeof plugTypeSchema>
+
+// ---------------------------------------------------------------------------
+// country
+// ---------------------------------------------------------------------------
+
+const voltageSchema = z
+  .object({
+    /** The `world_plugs` strings as received, one per distinct value. */
+    raw: z.array(nonEmpty).min(1),
+    nominal_v: z.array(z.number().int().min(90).max(480)).min(1),
+    min_v: z.number().int(),
+    max_v: z.number().int()
+  })
+  .strict()
+
+const frequencySchema = z
+  .object({
+    raw: z.array(nonEmpty).min(1),
+    hz: z.array(z.union([z.literal(50), z.literal(60)])).min(1)
+  })
+  .strict()
+
+const adapterGuidanceSchema = z
+  .object({
+    adapter_needed: z.boolean(),
+    adapter_plug_types: z.array(plugLetterSchema),
+    voltage: z.enum(["same", "check_device_rating"]),
+    frequency: z.enum(["same", "check_device_rating"])
+  })
+  .strict()
+
+export const countrySchema = z
+  .object({
+    code: countryCodeSchema,
+    name: nonEmpty,
+    aliases: z.array(nonEmpty),
+    plugs: z
+      .object({
+        plug_types: z.array(plugLetterSchema).min(1),
+        voltage: voltageSchema,
+        frequency: frequencySchema
+      })
+      .strict(),
+    adapter_guidance: z
+      .object(
+        Object.fromEntries(
+          ADAPTER_ORIGINS.map(origin => [origin, adapterGuidanceSchema])
+        ) as Record<
+          (typeof ADAPTER_ORIGINS)[number],
+          typeof adapterGuidanceSchema
+        >
+      )
+      .strict(),
+    currency: z
+      .object({
+        code: z.string().regex(/^[A-Z]{3}$/),
+        name: nonEmpty,
+        symbol: nonEmpty
+      })
+      .strict(),
+    time_zones: z.array(ianaTimeZoneSchema).min(1),
+    emergency: z
+      .object({
+        general: z.string().regex(/^\d{3,4}$/),
+        police: z
+          .string()
+          .regex(/^\d{3,4}$/)
+          .optional(),
+        ambulance: z
+          .string()
+          .regex(/^\d{3,4}$/)
+          .optional(),
+        fire: z
+          .string()
+          .regex(/^\d{3,4}$/)
+          .optional()
+      })
+      .strict(),
+    /**
+     * Optional until each one has an official source. A missing value means
+     * "not yet sourced", never "unknown to the traveller".
+     */
+    languages: z.array(nonEmpty).min(1).optional(),
+    driving_side: z.enum(["left", "right"]).optional(),
+    payment_norms: z.array(nonEmpty).min(1).optional(),
+    ...provenanceShape
+  })
+  .strict()
+  .superRefine(reviewNotBeforeVerified)
+  .superRefine((country, ctx) => {
+    const derived = deriveAdapterGuidance({
+      plugTypes: country.plugs.plug_types,
+      nominalVoltages: country.plugs.voltage.nominal_v,
+      frequenciesHz: country.plugs.frequency.hz
+    })
+    if (JSON.stringify(derived) !== JSON.stringify(country.adapter_guidance)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["adapter_guidance"],
+        message: "adapter_guidance must match the plugs, voltage and frequency"
+      })
+    }
+    const { voltage } = country.plugs
+    if (
+      voltage.min_v !== Math.min(...voltage.nominal_v) ||
+      voltage.max_v !== Math.max(...voltage.nominal_v)
+    ) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["plugs", "voltage"],
+        message: "min_v and max_v must match nominal_v"
+      })
+    }
+  })
+
+export type Country = z.infer<typeof countrySchema>
+
+// ---------------------------------------------------------------------------
+// circuit
+// ---------------------------------------------------------------------------
+
+const monthClimateSchema = z
+  .object({
+    month: z.number().int().min(1).max(12),
+    mean_c: z.number(),
+    mean_max_c: z.number(),
+    mean_min_c: z.number(),
+    precipitation_mm: z.number().min(0),
+    rain_days_1mm: z.number().min(0).max(31),
+    rain_days_10mm: z.number().min(0).max(31)
+  })
+  .strict()
+  .refine(
+    m => m.mean_min_c <= m.mean_c && m.mean_c <= m.mean_max_c,
+    "mean_min_c <= mean_c <= mean_max_c"
+  )
+  .refine(
+    m => m.rain_days_10mm <= m.rain_days_1mm,
+    "rain_days_10mm must not exceed rain_days_1mm"
+  )
+
+const bagSizeLimitSchema = z.discriminatedUnion("status", [
+  z.object({ status: z.literal("none_published") }).strict(),
+  z
+    .object({
+      status: z.literal("limit"),
+      max_length_cm: z.number().positive(),
+      max_width_cm: z.number().positive(),
+      max_height_cm: z.number().positive()
+    })
+    .strict()
+])
+
+export const circuitSchema = z
+  .object({
+    slug: slugSchema,
+    name: nonEmpty,
+    country_code: countryCodeSchema,
+    coordinates: z
+      .object({
+        lat: z.number().min(-90).max(90),
+        lng: z.number().min(-180).max(180)
+      })
+      .strict(),
+    time_zone: ianaTimeZoneSchema,
+    climate: z
+      .object({
+        reference_period: z.string().regex(/^\d{4}-\d{4}$/),
+        /** Where the normals were measured, in the publisher's words. */
+        station: nonEmpty,
+        months: z.array(monthClimateSchema).length(12)
+      })
+      .strict()
+      .refine(
+        climate => climate.months.every((m, i) => m.month === i + 1),
+        "climate months must run 1 to 12 in order"
+      ),
+    connectivity: z
+      .object({
+        /** Null means the organiser does not say. */
+        free_wifi_on_site: z.boolean().nullable(),
+        notes: z.array(nonEmpty)
+      })
+      .strict(),
+    bag_policy: z
+      .object({
+        /** The event the published rules apply to. */
+        event_scope: nonEmpty,
+        size_limit: bagSizeLimitSchema,
+        prohibited_items: z.array(nonEmpty).min(1),
+        allowed_items: z.array(nonEmpty)
+      })
+      .strict(),
+    ...provenanceShape
+  })
+  .strict()
+  .superRefine(reviewNotBeforeVerified)
+
+export type Circuit = z.infer<typeof circuitSchema>
+
+// ---------------------------------------------------------------------------
+// practicality_note, packing_list, race companion overlay
+// ---------------------------------------------------------------------------
+
+const noteScopeSchema = z.discriminatedUnion("type", [
+  z
+    .object({ type: z.literal("country"), country_code: countryCodeSchema })
+    .strict(),
+  z.object({ type: z.literal("circuit"), circuit_slug: slugSchema }).strict(),
+  z.object({ type: z.literal("race"), race_slug: slugSchema }).strict()
+])
+
+const PRACTICALITY_KINDS = [
+  "apps",
+  "money",
+  "connectivity",
+  "entry",
+  "advisory"
+] as const
+
+export const practicalityNoteSchema = z
+  .object({
+    id: slugSchema,
+    kind: z.enum(PRACTICALITY_KINDS),
+    scope: noteScopeSchema,
+    /** Travellers this applies to. Omit when it applies to everyone. */
+    applies_to_origins: z.array(z.enum(ADAPTER_ORIGINS)).min(1).optional(),
+    title: nonEmpty,
+    body: nonEmpty,
+    /** Hard stop for notes tied to a date, such as a travel advisory. */
+    expires_on: isoDateSchema.optional(),
+    ...provenanceShape
+  })
+  .strict()
+  .superRefine(reviewNotBeforeVerified)
+  .superRefine((note, ctx) => {
+    if (note.expires_on !== undefined && note.expires_on < note.verified_at) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["expires_on"],
+        message: "expires_on must not be earlier than verified_at"
+      })
+    }
+  })
+
+export type PracticalityNote = z.infer<typeof practicalityNoteSchema>
+
+const PACKING_CATEGORIES = [
+  "clothing",
+  "weather",
+  "tickets_and_documents",
+  "electronics",
+  "money",
+  "comfort",
+  "health"
+] as const
+
+export const packingListSchema = z
+  .object({
+    id: slugSchema,
+    scope: z.discriminatedUnion("type", [
+      z
+        .object({
+          type: z.literal("circuit_month"),
+          circuit_slug: slugSchema,
+          month: z.number().int().min(1).max(12)
+        })
+        .strict(),
+      z.object({ type: z.literal("race"), race_slug: slugSchema }).strict()
+    ]),
+    review_status: z.enum(["draft", "reviewed"]),
+    items: z
+      .array(
+        z
+          .object({
+            category: z.enum(PACKING_CATEGORIES),
+            name: nonEmpty,
+            /** Why this is on the list, tied to a sourced fact. */
+            reason: nonEmpty
+          })
+          .strict()
+      )
+      .min(1),
+    ...provenanceShape
+  })
+  .strict()
+  .superRefine(reviewNotBeforeVerified)
+
+export type PackingList = z.infer<typeof packingListSchema>
+
+/** Race-level overlay that ties a race to its circuit, country and extras. */
+export const raceCompanionSchema = z
+  .object({
+    race_slug: slugSchema,
+    circuit_slug: slugSchema,
+    country_code: countryCodeSchema,
+    packing_list_id: slugSchema.optional(),
+    practicality_note_ids: z.array(slugSchema),
+    ...provenanceShape
+  })
+  .strict()
+  .superRefine(reviewNotBeforeVerified)
+
+export type RaceCompanion = z.infer<typeof raceCompanionSchema>
+
+/** Everything one companion data file may export. */
+export const companionDatasetSchema = z
+  .object({
+    countries: z.array(countrySchema),
+    plug_types: z.array(plugTypeSchema),
+    circuits: z.array(circuitSchema),
+    practicality_notes: z.array(practicalityNoteSchema),
+    packing_lists: z.array(packingListSchema),
+    race_companions: z.array(raceCompanionSchema)
+  })
+  .strict()
+
+export type CompanionDataset = z.infer<typeof companionDatasetSchema>
