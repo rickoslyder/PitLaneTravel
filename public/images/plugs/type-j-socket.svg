@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 58 48" width="145" height="120" class="plug-diagram" data-plug-type="J" data-plug-view="socket" role="img" aria-labelledby="j-socket-title j-socket-desc"><title id="j-socket-title">Type J socket (SN 441011, Switzerland): three round holes in a hexagonal well, earth 5 mm low</title>
+<desc id="j-socket-desc">Front view of a Swiss Type J wall socket on a rectangular plate 54 by 44 mm. A hexagonal well 40 by 23 mm holds two round holes 4.5 mm across, 19 mm apart, and an earth hole of the same size centred 5 mm below the line of the two, ringed in copper.</desc>
+<style>/* Theming (see SPEC.md): light by default; dark on OS preference or under .dark / [data-theme=dark]; .light beats the OS. */
+.plug-diagram{--plug-plate:#FCFBF8;--plug-recess:#EAE3D7;--plug-stroke:#1C1916;--plug-muted:#6B6258;--plug-hole:#1C1916;--plug-accent:#8B5A2E;--plug-ring:var(--plug-muted)}
+@media (prefers-color-scheme:dark){.plug-diagram:not(.light *,[data-theme=light] *,.light,[data-theme=light]){--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}}
+.dark .plug-diagram,[data-theme=dark] .plug-diagram,.plug-diagram.dark,.plug-diagram[data-theme=dark]{--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}</style>
+<g id="j-socket" transform="translate(29 24)"><g id="j-socket-plate"><rect x="-27" y="-22" width="54" height="44" rx="7" fill="var(--plug-plate)" stroke="var(--plug-stroke)" stroke-width="0.81"/>
+<rect x="-24.68" y="-19.68" width="49.36" height="39.36" rx="4.68" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.41"/></g>
+<g id="j-socket-well"><defs><path d="M-19.29 0.71A1 1 0 0 1 -19.29 -0.71L-8.79 -11.21A1 1 0 0 1 -8.09 -11.5L8.09 -11.5A1 1 0 0 1 8.79 -11.21L19.29 -0.71A1 1 0 0 1 19.29 0.71L8.79 11.21A1 1 0 0 1 8.09 11.5L-8.09 11.5A1 1 0 0 1 -8.79 11.21Z" id="j-socket-well-shape"/><clipPath id="j-socket-well-clip"><use href="#j-socket-well-shape"/></clipPath></defs>
+<use href="#j-socket-well-shape" fill="var(--plug-recess)"/>
+<g clip-path="url(#j-socket-well-clip)" fill="none" stroke-width="0.81"><use href="#j-socket-well-shape" transform="translate(0.45 0.45)" stroke="var(--plug-hole)" stroke-opacity="0.18"/>
+<use href="#j-socket-well-shape" transform="translate(-0.45 -0.45)" stroke="var(--plug-plate)" stroke-opacity="0.85"/></g></g>
+<g id="j-socket-apertures"><g id="j-socket-ap-n" data-contact="N" data-role="neutral"><circle cx="-9.5" cy="0" r="2.66" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="-9.5" cy="0" r="2.25" fill="var(--plug-hole)"/>
+<path d="M-7.73 0.64A1.88 1.88 0 0 1 -8.86 1.77" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="j-socket-ap-l" data-contact="L" data-role="line"><circle cx="9.5" cy="0" r="2.66" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="9.5" cy="0" r="2.25" fill="var(--plug-hole)"/>
+<path d="M11.27 0.64A1.88 1.88 0 0 1 10.14 1.77" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="j-socket-ap-e" data-contact="E" data-role="earth"><circle cx="0" cy="5" r="2.66" fill="var(--plug-accent)" fill-opacity="0.6"/>
+<circle cx="0" cy="5" r="2.25" fill="var(--plug-hole)"/>
+<path d="M1.77 5.64A1.88 1.88 0 0 1 0.64 6.77" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.65" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></svg>

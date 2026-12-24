@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 73.7" width="320" height="184.25" class="plug-diagram" data-plug-type="M" data-plug-view="pair" role="img" aria-labelledby="m-pair-title m-pair-desc"><title id="m-pair-title">Type M socket and BS 546 15 A plug side by side at the same scale</title>
+<desc id="m-pair-desc">Left: Type M socket with two round holes under a larger earth hole ringed in copper. Right: the pin face of a Type M plug, an oval body 46 by 62 mm with two round pins 7.1 mm across and a larger copper earth pin 8.7 mm across above them, lining up with the holes. Dashed copper guides mark the two pin rows.</desc>
+<style>/* Theming (see SPEC.md): light by default; dark on OS preference or under .dark / [data-theme=dark]; .light beats the OS. */
+.plug-diagram{--plug-plate:#FCFBF8;--plug-recess:#EAE3D7;--plug-stroke:#1C1916;--plug-muted:#6B6258;--plug-hole:#1C1916;--plug-accent:#8B5A2E;--plug-ring:var(--plug-muted)}
+@media (prefers-color-scheme:dark){.plug-diagram:not(.light *,[data-theme=light] *,.light,[data-theme=light]){--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}}
+.dark .plug-diagram,[data-theme=dark] .plug-diagram,.plug-diagram.dark,.plug-diagram[data-theme=dark]{--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}</style>
+<g id="m-pair-guides"><path d="M0.6 22.12H127.4" fill="none" stroke="var(--plug-accent)" stroke-opacity="0.55" stroke-width="0.5" stroke-dasharray="2.2 1.5"/>
+<path d="M0.6 50.7H127.4" fill="none" stroke="var(--plug-accent)" stroke-opacity="0.55" stroke-width="0.5" stroke-dasharray="2.2 1.5"/></g>
+<g id="m-pair-socket" transform="translate(36 36)"><g id="m-pair-socket-plate"><rect x="-34" y="-34" width="68" height="68" rx="6" fill="var(--plug-plate)" stroke="var(--plug-stroke)" stroke-width="1.01"/>
+<rect x="-31.12" y="-31.12" width="62.24" height="62.24" rx="3.12" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.5"/></g>
+<g id="m-pair-socket-apertures"><g id="m-pair-socket-ap-n" data-contact="N" data-role="neutral"><circle cx="-12.7" cy="14.7" r="4.3" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="-12.7" cy="14.7" r="3.8" fill="var(--plug-hole)"/>
+<path d="M-9.56 15.84A3.35 3.35 0 0 1 -11.56 17.84" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.81" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="m-pair-socket-ap-l" data-contact="L" data-role="line"><circle cx="12.7" cy="14.7" r="4.3" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="12.7" cy="14.7" r="3.8" fill="var(--plug-hole)"/>
+<path d="M15.84 15.84A3.35 3.35 0 0 1 13.84 17.84" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.81" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="m-pair-socket-ap-e" data-contact="E" data-role="earth"><circle cx="0" cy="-13.88" r="5.2" fill="var(--plug-accent)" fill-opacity="0.6"/>
+<circle cx="0" cy="-13.88" r="4.7" fill="var(--plug-hole)"/>
+<path d="M3.99 -12.43A4.25 4.25 0 0 1 1.45 -9.89" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.81" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g id="m-pair-plug" transform="translate(103 50.7)"><g id="m-pair-plug-body"><path d="M-23 -10a23 31 0 1 0 46 0a23 31 0 1 0 -46 0Z" fill="var(--plug-recess)" stroke="var(--plug-stroke)" stroke-width="1.01"/>
+<path d="M-20.12 -10a20.12 28.12 0 1 0 40.24 0a20.12 28.12 0 1 0 -40.24 0Z" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.5"/></g>
+<g id="m-pair-plug-pins"><circle cx="-12.7" cy="0" r="3.53" fill="var(--plug-stroke)" data-contact="L" data-role="line"/>
+<circle cx="12.7" cy="0" r="3.53" fill="var(--plug-stroke)" data-contact="N" data-role="neutral"/>
+<circle cx="0" cy="-28.58" r="4.36" fill="var(--plug-accent)" data-contact="E" data-role="earth"/></g></g></svg>
