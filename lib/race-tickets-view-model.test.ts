@@ -892,3 +892,171 @@ describe("adult fares set the headline price", () => {
     expect(costText(tickets)).toContain("US$424.74 for two.")
   })
 })
+
+describe("age-band and concession tiers never set the headline price", () => {
+  const live = (slug: string, weekendStart: string, weekendEnd: string) => {
+    const tickets = raceTicketsForRace({
+      race: {
+        slug,
+        name: slug,
+        date: weekendEnd,
+        weekend_start: weekendStart,
+        weekend_end: weekendEnd
+      },
+      rows: [],
+      checked: RACE_TICKET_STATUS[slug],
+      storeOffer: null,
+      finished: false
+    })
+    const products = tickets.sellers.flatMap(seller => seller.products)
+    const featured = products.find(
+      product => product.id === tickets.featuredProductId
+    )
+    const cost = tickets.gift.find(cell => cell.key === "cost")!.text
+    return { tickets, products, featured, cost }
+  }
+
+  it("Portugal MotoGP 2027: the ages 8 to 16 grandstand is not the headline", () => {
+    const { tickets, products, featured, cost } = live(
+      "grand-prix-of-portugal-2027-motogp-2027",
+      "2027-03-26T09:00:00.000Z",
+      "2027-03-28T15:00:00.000Z"
+    )
+    expect(tickets.from).toMatchObject({ amount: 155.78, text: "€155.78" })
+    expect(featured?.amount).toBe(155.78)
+    expect(featured?.name).toBe("Grandstand Portimão, Friday to Sunday")
+    expect(tickets.from?.productId).toBe(featured?.id)
+    expect(cost).toContain("Grandstand Portimão: €311.56 for two.")
+    expect(cost).not.toContain("171.90")
+    expect(cost).not.toContain("85.95")
+    // Still listed in full.
+    expect(products.map(product => product.name)).toContain(
+      "Main Grandstand, lower tier, ages 8 to 16"
+    )
+  })
+
+  it("Spain MotoGP 2027: the ages 65 and over or 14 to 25 GA is not the headline", () => {
+    const { tickets, products, featured, cost } = live(
+      "grand-prix-of-spain-2027-motogp-2027",
+      "2027-04-30T09:00:00.000Z",
+      "2027-05-02T15:00:00.000Z"
+    )
+    expect(tickets.from).toMatchObject({ amount: 80.58, text: "€80.58" })
+    expect(featured?.amount).toBe(80.58)
+    expect(featured?.name).toBe("General admission, Friday to Sunday")
+    expect(cost).toContain("General admission: €161.16 for two.")
+    expect(cost).not.toContain("59.09")
+    expect(cost).not.toContain("118.18")
+    expect(products.map(product => product.name)).toContain(
+      "General admission, ages 65 and over or 14 to 25"
+    )
+  })
+
+  it("Imola WEC 2027: the ages 13 to 24 and over 65 GA is not the headline", () => {
+    const { tickets, products, featured, cost } = live(
+      "6-hours-of-imola-2027-wec-2027",
+      "2027-04-16T09:00:00.000Z",
+      "2027-04-18T15:00:00.000Z"
+    )
+    // Not the concession's €35 (or €70 for two).
+    expect(tickets.from?.amount).not.toBe(35)
+    expect(featured?.name).not.toMatch(/ages/)
+    expect(tickets.from?.productId).toBe(featured?.id)
+    // The cheapest adult race-day line is the Sunday ticket at €45; the adult
+    // weekend general admission (from €55) sets the €110 for two.
+    expect(tickets.from).toMatchObject({ amount: 45, text: "€45" })
+    expect(cost).toContain("Weekend general admission: €110 for two.")
+    expect(cost).not.toContain("€70")
+    expect(products.map(product => product.name)).toContain(
+      "Weekend general admission, ages 13 to 24 and over 65"
+    )
+  })
+
+  it("keeps age-band lines out of the headline for synthetic labels", () => {
+    const RACE = {
+      slug: "synthetic-2027",
+      name: "Synthetic Grand Prix",
+      date: "2027-07-04T13:00:00.000Z",
+      weekend_start: "2027-07-02T08:00:00.000Z",
+      weekend_end: "2027-07-04T16:00:00.000Z"
+    }
+    const CHECKED: RaceTicketStatusEntry = {
+      status: "on_sale",
+      checkedOn: "2026-12-07",
+      sellerUrl: "https://tickets.example-circuit.com",
+      sellerName: "Example Circuit"
+    }
+    for (const concession of [
+      "General admission, senior",
+      "General admission, seniors",
+      "General admission, student",
+      "General admission, under 25",
+      "General admission, over 65",
+      "General admission, 65 and over",
+      "General admission, ages 14 to 25",
+      "General admission, pensioner",
+      "General admission, half price",
+      "Grandstand A, half price (meia-entrada)",
+      "Junior seat in T2, T4 or T6, ages 14 and under, with an adult"
+    ]) {
+      const tickets = buildRaceTickets({
+        race: RACE,
+        checked: CHECKED,
+        extraLines: [
+          { label: concession, price: "€20" },
+          { label: "General admission, 3 days", price: "€100" }
+        ]
+      })
+      expect(tickets.from, concession).toMatchObject({ amount: 100 })
+      const featured = tickets.sellers
+        .flatMap(seller => seller.products)
+        .find(product => product.id === tickets.featuredProductId)
+      expect(featured?.name, concession).toBe("General admission, 3 days")
+      const cost = tickets.gift.find(cell => cell.key === "cost")!.text
+      expect(cost, concession).toContain("General admission: €200 for two.")
+      expect(cost, concession).not.toContain("€40")
+      expect(
+        tickets.sellers
+          .flatMap(seller => seller.products)
+          .map(product => product.name),
+        concession
+      ).toContain(concession)
+    }
+  })
+
+  it("recognises age bands and concessions without catching adult labels", () => {
+    for (const name of [
+      "Main Grandstand, lower tier, ages 8 to 16",
+      "General admission, ages 65 and over or 14 to 25",
+      "Weekend general admission, ages 13 to 24 and over 65",
+      "Junior seat in T2, T4 or T6, ages 14 and under, with an adult",
+      "General admission, aged 12",
+      "General admission, under 25",
+      "General admission, under-12s",
+      "General admission, over 65",
+      "General admission, over-65s",
+      "General admission, 65 and over",
+      "Student general admission",
+      "Senior grandstand",
+      "Pensioner ticket",
+      "Grandstand, half-price",
+      "Arquibancada, meia-entrada"
+    ]) {
+      expect(isConcessionTicket(name), name).toBe(true)
+    }
+    for (const name of [
+      "Turn 15 grandstand",
+      "Grandstand Turn 15, 3-day pass",
+      "3-day pass",
+      "General admission, three days",
+      "Grandstand Portimão, Friday to Sunday",
+      "Main Grandstand, lower tier (covered), Friday to Sunday",
+      "Weekend general admission with paddock and pit walk",
+      "Premium grandstand, valid over 3 days",
+      "Grandstand R9, Friday to Sunday",
+      "Pit Lane Walk, 2 or more people"
+    ]) {
+      expect(isConcessionTicket(name), name).toBe(false)
+    }
+  })
+})
