@@ -119,8 +119,9 @@ describe("race hero fallback contrast", () => {
     expect(fallback).toContain("data-race-hero-fallback")
     expect(fallback).toContain("data-race-hero-scrim")
     expect(fallback).not.toMatch(/coming soon/i)
-    expect(hero).toContain(
-      "const showPhoto = !venue && Boolean(cardImage.src) && !photoFailed"
+    // A card that shows a locator map never stands in as the hero photograph.
+    expect(hero).toMatch(
+      /const showPhoto =\s*!venue &&\s*Boolean\(cardImage\.src\) &&\s*cardImage\.credit\?\.kind !== "map" &&\s*!photoFailed/
     )
     expect(hero).toContain("onLoadError={() => setPhotoFailed(true)}")
     expect(hero).not.toContain("fallback={cardImage.fallback}")

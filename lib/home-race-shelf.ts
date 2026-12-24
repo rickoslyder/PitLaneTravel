@@ -115,10 +115,10 @@ function byDate(a: { date: string }, b: { date: string }): number {
   return raceTime(a) - raceTime(b)
 }
 
-/** A venue photograph the shelf may show, or null. */
+/** A venue photograph the shelf may show, or null. Maps and action shots stay off it. */
 function venuePhoto(race: RaceWithCircuitAndSeries) {
   const image = raceCardImage(race)
-  if (!image.src || raceCardPhotoKind(image.src) === "action") return null
+  if (!image.src || raceCardPhotoKind(image.src) !== "venue") return null
   return { src: image.src, alt: image.alt, credit: image.credit }
 }
 
