@@ -663,7 +663,7 @@ export const circuitNotes: CircuitNote[] = [
     circuit_slug: "circuito-de-jerez-angel-nieto",
     bag_policy: {
       event_scope:
-        "2027 Gran Premio de España (MotoGP) information page, as published by the circuit; some access details were still marked as coming soon",
+        "2027 Gran Premio de España (MotoGP) information page, as published by the circuit; some access details were not yet published",
       edition_year: 2027,
       size_limit: { status: "none_published" },
       other_rules: [
