@@ -239,13 +239,32 @@ const NOT_ADMISSION =
   /\b(wristband|snake pit|legends day|carb day|practice|parking|camping|campsite|paddock|pit ?walk|hospitality|add-?on|upgrade|programme|program|merchandise|shuttle|transfer|lounge|suite|vip)\b/i
 
 /**
- * Child, junior, youth and reduced or disability concession lines. They stay
- * in the ticket list, but they never set the headline adult price.
+ * Child, junior, youth, senior, student and reduced or disability concession
+ * lines, including age-banded tiers ("ages 8 to 16", "under 25", "over 65",
+ * "65 and over"). They stay in the ticket list, but they never set the headline
+ * adult price.
  */
-const CONCESSION =
-  /\b(child|children|kids?|junior|juniors|youth|teen|teens|under[- ]?\d{1,2}s?|concessions?|disabilit(?:y|ies)|disabled|wheelchair|reduced(?![- ]+(?:view|visibility)))\b/i
+const CONCESSION = new RegExp(
+  "\\b(?:" +
+    [
+      "child|children|kids?|junior|juniors|youth|teen|teens",
+      "seniors?|students?|pensioners?|oaps?|concessions?",
+      "disabilit(?:y|ies)|disabled|wheelchair",
+      "half[- ]price|meia[- ]entrada",
+      "reduced(?![- ]+(?:view|visibility))",
+      // "ages 8 to 16", "aged 65", "age 12"
+      "age[sd]?\\s+\\d+",
+      // "under 25", "under-12s", "over 65", "over-65s"
+      "under[- ]?\\d{1,2}s?",
+      "over[- ]?(?:1[2-9]|[2-9]\\d)s?",
+      // "65 and over", "14 and under", "25 or younger"
+      "\\d{1,2}s?\\s*(?:and|or|&)\\s*(?:under|over|older|younger)"
+    ].join("|") +
+    ")\\b",
+  "i"
+)
 
-/** True for a child, youth or reduced/disability concession ticket line. */
+/** True for a child, youth, age-band or reduced/disability concession line. */
 export function isConcessionTicket(name: string): boolean {
   return CONCESSION.test(name)
 }
