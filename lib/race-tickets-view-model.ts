@@ -238,6 +238,28 @@ const DAY_NAMES = [
 const NOT_ADMISSION =
   /\b(wristband|snake pit|legends day|carb day|practice|parking|camping|campsite|paddock|pit ?walk|hospitality|add-?on|upgrade|programme|program|merchandise|shuttle|transfer|lounge|suite|vip)\b/i
 
+/**
+ * Child, junior, youth and reduced or disability concession lines. They stay
+ * in the ticket list, but they never set the headline adult price.
+ */
+const CONCESSION =
+  /\b(child|children|kids?|junior|juniors|youth|teen|teens|under[- ]?\d{1,2}s?|concessions?|disabilit(?:y|ies)|disabled|wheelchair|reduced(?![- ]+(?:view|visibility)))\b/i
+
+/** True for a child, youth or reduced/disability concession ticket line. */
+export function isConcessionTicket(name: string): boolean {
+  return CONCESSION.test(name)
+}
+
+/**
+ * The products that set headline adult pricing. When a race lists only
+ * concession lines, those are all there is, so they are used rather than
+ * showing no price at all.
+ */
+function adultFares(products: readonly TicketProduct[]): TicketProduct[] {
+  const adult = products.filter(product => !isConcessionTicket(product.name))
+  return adult.length > 0 ? adult : [...products]
+}
+
 /** Words that say a ticket covers the race. */
 const RACE_COVER =
   /\b(race day|race weekend|weekend|three[- ]day|3[- ]day|four[- ]day|all days|grandstand|general admission|reserved|gate|sunday)\b/i
@@ -837,7 +859,14 @@ export function buildRaceTickets(input: BuildRaceTicketsInput): RaceTickets {
         productId: cheapest.id
       }
     : null
-  const featured = cheapest ?? available[0] ?? null
+  // Best available is an adult fare: child and reduced lines are never it.
+  const adultAvailable = adultFares(available)
+  const adultPriced = adultAvailable.filter(product => product.amount !== null)
+  const adultCurrency = adultPriced[0]?.currency ?? null
+  const adultCheapest = adultPriced
+    .filter(product => product.currency === adultCurrency)
+    .sort((a, b) => (a.amount as number) - (b.amount as number))[0]
+  const featured = adultCheapest ?? adultAvailable[0] ?? null
   for (const item of sellers) {
     for (const product of item.products) {
       product.featured = featured !== null && product.id === featured.id
@@ -870,7 +899,7 @@ export function buildRaceTickets(input: BuildRaceTicketsInput): RaceTickets {
   const gift = giftBlock({
     sellers,
     primary: primary ?? sellers[0] ?? null,
-    tiers: available,
+    tiers: adultAvailable,
     doubleHeader: double !== null,
     feeNote: checked?.prices ? feeNote : null,
     checkedNote: childNote(checked?.prices?.note)
