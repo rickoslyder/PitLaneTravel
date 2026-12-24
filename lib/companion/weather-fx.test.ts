@@ -1,6 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 import { COMPANION_ERROR_TAGS } from "@/lib/companion/errors"
-import { getCompanionCircuit } from "@/lib/companion/loader"
+import {
+  getCompanionCircuit,
+  getCompanionDataset
+} from "@/lib/companion/loader"
 import {
   FORECAST_MAX_USABLE_AGE_HOURS,
   FORECAST_STALE_AFTER_HOURS,
@@ -264,6 +267,15 @@ describe("getCompanionRaceWeather: climatology to forecast transition", () => {
     expect(result.label).toContain("This is not a forecast.")
     expect(result.label).not.toMatch(/Visual Crossing/)
     expect(result.sources.length).toBeGreaterThan(0)
+    // Only the climate normals are cited, not the organiser's pages or the
+    // time zone database the circuit record also lists.
+    const hosts = result.sources.map(source => new URL(source.url).hostname)
+    expect(hosts).not.toContain("www.spagrandprix.com")
+    expect(hosts).not.toContain("data.iana.org")
+    expect(result.sources).toEqual(
+      getCompanionDataset().circuit_climates.find(c => c.circuit_slug === SPA)
+        ?.sources
+    )
     const normals = climate.months[6]
     expect(result.mean_max_c).toBe(normals.mean_max_c)
     expect(result.mean_min_c).toBe(normals.mean_min_c)

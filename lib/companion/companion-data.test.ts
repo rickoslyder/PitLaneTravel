@@ -2,6 +2,7 @@ import { existsSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
 import { rawCompanionDataset } from "@/data/companion"
+import * as companionSources from "@/data/companion/sources"
 import {
   getCompanionCircuit,
   getCompanionCountry,
@@ -133,6 +134,16 @@ describe("reference country and circuit", () => {
       ok: false,
       error: { _tag: "CompanionNotFoundError" }
     })
+  })
+})
+
+describe("reader-facing source copy", () => {
+  it("names no internal table or column", () => {
+    for (const source of Object.values(companionSources)) {
+      expect(`${source.publisher} ${source.licence}`).not.toMatch(
+        /world_plugs|\btable\b/i
+      )
+    }
   })
 })
 

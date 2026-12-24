@@ -70,6 +70,12 @@ export function RaceSectionNav({
   const headerHidden = useRef(false)
   const unlockTimer = useRef(0)
   const ids = items.map(item => item.id).join("|")
+  // Every section a link may point at: a chip's own and the ones it covers.
+  const targets = items
+    .flatMap(item => [item.id, ...(item.also ?? [])])
+    .join("|")
+  const itemsRef = useRef(items)
+  itemsRef.current = items
 
   const offset = useCallback(
     () =>
@@ -138,7 +144,10 @@ export function RaceSectionNav({
       unlockTimer.current = window.setTimeout(() => {
         locked.current = false
       }, 1500)
-      setActive(id)
+      // A section without a chip marks the chip that covers it.
+      setActive(
+        itemsRef.current.find(item => item.also?.includes(id))?.id ?? id
+      )
       const reduce = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches
@@ -234,7 +243,7 @@ export function RaceSectionNav({
 
   // Deep links: ?tab=, #getting-there and the other old anchors.
   useEffect(() => {
-    const available = ids.split("|").filter(Boolean)
+    const available = targets.split("|").filter(Boolean)
     const params = new URLSearchParams(window.location.search)
     const tab = params.get("tab")
     const target = resolveGuideTarget({
@@ -258,11 +267,11 @@ export function RaceSectionNav({
       })
       return () => window.cancelAnimationFrame(frame)
     }
-  }, [ids, goTo])
+  }, [targets, goTo])
 
   // Same-page links (hero buttons, "Where to sit") and the old tab event.
   useEffect(() => {
-    const available = ids.split("|").filter(Boolean)
+    const available = targets.split("|").filter(Boolean)
     const onClick = (event: MouseEvent) => {
       if (event.defaultPrevented || event.button !== 0) return
       if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
@@ -288,7 +297,7 @@ export function RaceSectionNav({
       document.removeEventListener("click", onClick)
       window.removeEventListener(RACE_TAB_EVENT, onTab)
     }
-  }, [ids, goTo])
+  }, [targets, goTo])
 
   // The active chip scrolls into view only when it is fully hidden, and never
   // while the reader is dragging the row.

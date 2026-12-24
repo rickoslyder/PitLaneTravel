@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, type ReactNode } from "react"
 import Link from "next/link"
 import dynamic from "next/dynamic"
 import { RaceWithDetails } from "@/types/race"
@@ -81,6 +81,7 @@ import { RaceSeatViews } from "@/components/races/race-seat-views"
 import { WhereToSit } from "@/components/races/where-to-sit"
 import { circuitHubPath } from "@/lib/circuit-hubs"
 import { RaceCrossNote } from "@/components/races/race-cross-note"
+import { RaceEssentialsSection } from "@/components/races/companion/race-essentials-section"
 import { AbuDhabi2026PostRace } from "@/components/races/abu-dhabi-2026-post-race"
 import { ABU_DHABI_2026_RACE_SLUG } from "@/data/races/abu-dhabi-grand-prix-2026-result"
 
@@ -100,13 +101,6 @@ const TicketSection = dynamic(
 )
 const TravelTab = dynamic(
   () => import("./tabs/TravelTab").then(mod => mod.TravelTab),
-  { loading: () => <SectionLoadingSpinner /> }
-)
-const WeatherAndSchedule = dynamic(
-  () =>
-    import("./weather-schedule/WeatherAndSchedule").then(
-      mod => mod.WeatherAndSchedule
-    ),
   { loading: () => <SectionLoadingSpinner /> }
 )
 const ReviewSection = dynamic(
@@ -177,6 +171,11 @@ interface RaceDetailsPageProps {
   experience?: RaceExperience | null
   /** The other race of the same weekend at this circuit, when there is one. */
   otherRace?: OtherRaceOfWeekend | null
+  /**
+   * The race weekend essentials, rendered on the server: plugs, weather, money,
+   * phone signal, packing and bag policy. Omitted when there is nothing to show.
+   */
+  companion?: ReactNode
 }
 
 function CancelledNotice({
@@ -218,7 +217,8 @@ export function RaceDetailsPage({
   nascarSeatAreas = false,
   hasTicketRows = false,
   experience = null,
-  otherRace = null
+  otherRace = null,
+  companion = null
 }: RaceDetailsPageProps) {
   const { announce, announcerRef, Announcer } = useAnnouncer()
   const consent = useAnalyticsConsent()
@@ -382,6 +382,7 @@ export function RaceDetailsPage({
   rendered.push("tickets")
   if (seatsContent) rendered.push("seats")
   rendered.push("weekend", "travel")
+  if (companion) rendered.push("essentials")
   if (tipsContent) rendered.push("tips")
   const nav = guideNavItems(rendered)
 
@@ -501,6 +502,7 @@ export function RaceDetailsPage({
           fanTips={fanTips}
           sessions={raceFacts?.sessions}
           extraSections={{
+            essentials: companion,
             glance: (
               <>
                 {keyFacts}
@@ -664,7 +666,6 @@ export function RaceDetailsPage({
                     {parts.howItWent}
                   </MoreDisclosure>
                 ) : null}
-                <WeatherAndSchedule race={race} showGenericSchedule={false} />
                 {/* A NASCAR weekend states its own start times above, and the
                     weekend block states the session-times note itself when it
                     has a paragraph: the note shows once. */}
@@ -736,6 +737,12 @@ export function RaceDetailsPage({
               )}
             </ErrorBoundary>
           </RaceGuideSection>
+
+          {companion ? (
+            <RaceEssentialsSection>
+              <ErrorBoundary>{companion}</ErrorBoundary>
+            </RaceEssentialsSection>
+          ) : null}
 
           {tipsContent ? (
             <RaceGuideSection id="tips" title="Tips and FAQ">
