@@ -86,6 +86,7 @@ describe("guide presentation data", () => {
         "where-to-stay-f1-race-weekend",
         "honda-indy-200-mid-ohio-2027-planner",
         "indycar-phoenix-2027-planner",
+        "kansas-speedway-2027-indycar-nascar-weekend-guide",
         "motogp-sachsenring-2027-tickets-travel-guide"
       ])
     )
