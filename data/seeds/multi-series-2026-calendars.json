@@ -1,5 +1,5 @@
 {
-  "_note": "Verified 2026 calendars for the non-F1 series. Researched from official series sites + Wikipedia and independently checked (see DECISIONS.md). Circuit coordinates from the Wikipedia coordinates API, each validated to fall inside its stated country. Race `status` is DERIVED FROM THE DATE at seed time, not stored here, so it cannot go stale.",
+  "_note": "Verified 2026 calendars for the non-F1 series. Researched from official series sites + Wikipedia and independently checked (see DECISIONS.md). Circuit coordinates from the Wikipedia coordinates API, each validated to fall inside its stated country and, since December 24, 2026, checked against the circuit's own OpenStreetMap feature (lib/circuit-seed-points.test.ts, which fails on a point that leaves its venue). Race `status` is DERIVED FROM THE DATE at seed time, not stored here, so it cannot go stale.",
   "season": 2026,
   "series": {
     "formula-e": {
@@ -213,8 +213,8 @@
           "location": "Le Mans",
           "country": "France",
           "date": "2026-05-10",
-          "latitude": 47.93333333,
-          "longitude": 0.23333333
+          "latitude": 47.953234,
+          "longitude": 0.2134473
         },
         {
           "round": 6,

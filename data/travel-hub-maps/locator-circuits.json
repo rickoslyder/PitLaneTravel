@@ -15,7 +15,7 @@
   {"name": "Balaton Park Circuit", "latitude": 47.0080556, "longitude": 18.1988889, "airports": []},
   {"name": "Barber Motorsports Park", "latitude": 33.5325, "longitude": -86.618889, "airports": []},
   {"name": "Brands Hatch", "latitude": 51.3569, "longitude": 0.2631, "airports": []},
-  {"name": "Bugatti Circuit", "latitude": 47.9333333, "longitude": 0.2333333, "airports": []},
+  {"name": "Bugatti Circuit", "latitude": 47.953234, "longitude": 0.2134473, "airports": []},
   {"name": "Chang International Circuit", "latitude": 14.9628444, "longitude": 103.0849972, "airports": []},
   {"name": "Circuit Gilles Villeneuve", "latitude": 45.5017, "longitude": -73.5228, "airports": [{"name": "Montréal-Pierre Elliott Trudeau International Airport", "code": "YUL", "latitude": "45.4657019", "longitude": "-73.7454840", "distanceKm": "28.00"}]},
   {"name": "Circuit Ricardo Tormo", "latitude": 39.4858333, "longitude": -0.6280556, "airports": []},
