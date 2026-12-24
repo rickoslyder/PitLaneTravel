@@ -850,15 +850,6 @@ export function buildRaceTickets(input: BuildRaceTicketsInput): RaceTickets {
   const cheapest = [...sameCurrency].sort(
     (a, b) => (a.amount as number) - (b.amount as number)
   )[0]
-  const from: TicketFromPrice | null = cheapest
-    ? {
-        text:
-          cheapest.priceText ?? `${cheapest.currency ?? ""}${cheapest.amount}`,
-        amount: cheapest.amount as number,
-        currency: cheapest.currency,
-        productId: cheapest.id
-      }
-    : null
   // Best available is an adult fare: child and reduced lines are never it.
   const adultAvailable = adultFares(available)
   const adultPriced = adultAvailable.filter(product => product.amount !== null)
@@ -866,6 +857,19 @@ export function buildRaceTickets(input: BuildRaceTicketsInput): RaceTickets {
   const adultCheapest = adultPriced
     .filter(product => product.currency === adultCurrency)
     .sort((a, b) => (a.amount as number) - (b.amount as number))[0]
+  // "From" matches Best available: the cheapest adult fare, falling back to the
+  // overall cheapest only when no adult fare exists.
+  const fromProduct = adultCheapest ?? cheapest
+  const from: TicketFromPrice | null = fromProduct
+    ? {
+        text:
+          fromProduct.priceText ??
+          `${fromProduct.currency ?? ""}${fromProduct.amount}`,
+        amount: fromProduct.amount as number,
+        currency: fromProduct.currency,
+        productId: fromProduct.id
+      }
+    : null
   const featured = adultCheapest ?? adultAvailable[0] ?? null
   for (const item of sellers) {
     for (const product of item.products) {

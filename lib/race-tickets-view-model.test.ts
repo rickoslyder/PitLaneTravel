@@ -810,6 +810,39 @@ describe("adult fares set the headline price", () => {
     expect(costText(tickets)).toContain("Reserved seat: from US$172 for two.")
   })
 
+  it("keeps child, junior, youth and reduced fares out of the from price", () => {
+    const { tickets } = featuredName([
+      { label: "General admission, child under 15", price: "€42" },
+      { label: "Junior grandstand", price: "€55" },
+      { label: "Youth general admission", price: "€60" },
+      { label: "General admission, reduced (disability badge)", price: "€330" },
+      { label: "Grandstand, wheelchair space", price: "€100" },
+      { label: "General admission, 3 days", price: "€660" }
+    ])
+    expect(tickets.from).toMatchObject({
+      text: "€660",
+      amount: 660,
+      currency: "€"
+    })
+    const featured = tickets.sellers
+      .flatMap(seller => seller.products)
+      .find(product => product.id === tickets.featuredProductId)
+    expect(tickets.from?.productId).toBe(featured?.id)
+  })
+
+  it("shows the adult fare in from on Austria 2027, not the child fare", () => {
+    const austria = RACE_TICKET_STATUS["austrian-grand-prix-2027-f1-2027"]
+    const tickets = raceTicketsForRace({
+      race: RACE,
+      rows: [],
+      checked: austria,
+      storeOffer: null,
+      finished: false
+    })
+    expect(tickets.from?.amount).toBeGreaterThan(44.82)
+    expect(tickets.from?.text).not.toContain("44.82")
+  })
+
   it("degrades safely when a race lists only concession lines", () => {
     const { tickets, name } = featuredName([
       { label: "General admission, child under 12", price: "US$10" },
