@@ -7,6 +7,7 @@ import type {
   RaceCalendarEntry,
   UniversalPackingList
 } from "@/lib/companion/schemas"
+import { joinWithAnd } from "@/lib/companion/format"
 
 /**
  * Builds one race's packing list from three layers:
@@ -268,7 +269,7 @@ function bagItems(note: CircuitNote | undefined): PackingItem[] {
 
 function countryItem(country: Country | undefined): PackingItem[] {
   if (!country) return []
-  const types = country.plugs.plug_types.join(" and ")
+  const types = joinWithAnd(country.plugs.plug_types)
   const volts = country.plugs.voltage.nominal_v.join(" or ")
   const hz = country.plugs.frequency.hz.join(" or ")
   return [

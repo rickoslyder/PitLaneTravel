@@ -10,6 +10,7 @@ export const RACE_GUIDE_SECTION_IDS = [
   "seats",
   "weekend",
   "travel",
+  "essentials",
   "tips"
 ] as const
 
@@ -17,7 +18,7 @@ export type RaceGuideSectionId = (typeof RACE_GUIDE_SECTION_IDS)[number]
 
 export type RaceGuideNavItem = { id: string; label: string }
 
-/** The jump-nav label of each section. At most seven chips ever show. */
+/** The jump-nav label of each section. The chip row scrolls sideways when it is wider than the screen. */
 export const RACE_GUIDE_LABELS: Record<RaceGuideSectionId, string> = {
   glance: "At a glance",
   experience: "What it's like",
@@ -25,6 +26,7 @@ export const RACE_GUIDE_LABELS: Record<RaceGuideSectionId, string> = {
   seats: "Seats",
   weekend: "Weekend",
   travel: "Travel",
+  essentials: "Essentials",
   tips: "Tips"
 }
 
@@ -36,6 +38,7 @@ export const RACE_GUIDE_EYEBROWS: Record<RaceGuideSectionId, string> = {
   seats: "Seats and circuit",
   weekend: "Race weekend",
   travel: "Travel",
+  essentials: "Pack and plan",
   tips: "Tips and FAQ"
 }
 
@@ -62,7 +65,9 @@ export const RACE_GUIDE_ALIASES: Record<string, RaceGuideSectionId> = {
   circuit: "seats",
   "where-to-sit": "seats",
   "fan-tips": "tips",
-  faq: "tips"
+  faq: "tips",
+  pack: "essentials",
+  "packing-list": "essentials"
 }
 
 /**
@@ -73,6 +78,7 @@ const FALLBACKS: Partial<Record<RaceGuideSectionId, RaceGuideSectionId[]>> = {
   experience: ["glance"],
   seats: ["tickets", "glance"],
   weekend: ["travel", "tickets"],
+  essentials: ["travel", "weekend"],
   tips: ["travel", "tickets"],
   glance: ["tickets"]
 }

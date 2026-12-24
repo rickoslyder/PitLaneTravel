@@ -9,7 +9,7 @@ import {
 const ALL = [...RACE_GUIDE_SECTION_IDS]
 
 describe("race guide links", () => {
-  it("keeps at most seven chips, in page order, for the sections that render", () => {
+  it("keeps the chips in page order for the sections that render", () => {
     expect(guideNavItems(ALL).map(item => item.label)).toEqual([
       "At a glance",
       "What it's like",
@@ -17,6 +17,7 @@ describe("race guide links", () => {
       "Seats",
       "Weekend",
       "Travel",
+      "Essentials",
       "Tips"
     ])
     // A lean race has no seats and no tips.
@@ -49,6 +50,9 @@ describe("race guide links", () => {
     expect(hash("#faq")).toBe("tips")
     expect(hash("#tickets")).toBe("tickets")
     expect(canonicalGuideId("where-to-sit")).toBe("seats")
+    expect(hash("#essentials")).toBe("essentials")
+    expect(hash("#pack")).toBe("essentials")
+    expect(hash("#packing-list")).toBe("essentials")
   })
 
   it("lets a hash win over ?tab=", () => {
@@ -63,6 +67,10 @@ describe("race guide links", () => {
       "tickets"
     )
     expect(resolveGuideTarget({ hash: "#faq", available: lean })).toBe("travel")
+    // A race with no essentials sends a #pack link to the travel section.
+    expect(resolveGuideTarget({ hash: "#pack", available: lean })).toBe(
+      "travel"
+    )
     expect(resolveGuideTarget({ tab: "tickets", available: [] })).toBeNull()
   })
 })
