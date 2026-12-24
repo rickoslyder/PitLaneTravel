@@ -14,16 +14,16 @@ export interface RaceWeatherDay {
   tempmin: number
   temp: number
   feelslike: number
-  dew: number
+  dew?: number | null
   humidity: number
   precip: number
   precipprob: number
   windspeed: number
-  winddir: number
-  pressure: number
-  cloudcover: number
-  visibility: number
-  uvindex: number
+  winddir?: number | null
+  pressure?: number | null
+  cloudcover?: number | null
+  visibility?: number | null
+  uvindex?: number | null
   sunrise: string
   sunset: string
   conditions: string
