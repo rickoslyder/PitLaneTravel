@@ -38,6 +38,7 @@ describe("companion data files (the CI gate)", () => {
   it("gives every factual record sources, verified_at and review_by", () => {
     const factual = [
       ...dataset.countries,
+      ...dataset.country_plugs,
       ...dataset.plug_types,
       ...dataset.circuits,
       ...dataset.practicality_notes,
