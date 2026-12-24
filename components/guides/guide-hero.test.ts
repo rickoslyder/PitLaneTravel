@@ -24,6 +24,7 @@ const HERO_KINDS: Readonly<Record<string, GuideHeroModel["kind"]>> = {
   "6-hours-of-spa-2027-tickets-planner": "venue",
   "honda-indy-200-mid-ohio-2027-planner": "venue",
   "indycar-phoenix-2027-planner": "venue",
+  "kansas-speedway-2027-indycar-nascar-weekend-guide": "venue",
   "long-beach-grand-prix-2027-tickets-travel-guide": "venue",
   "motogp-sachsenring-2027-tickets-travel-guide": "venue",
   // Several venues: a grid of cards with their credited photographs.

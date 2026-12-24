@@ -175,7 +175,8 @@ test.describe("race hero CTAs", () => {
     ]) {
       await page.setViewportSize(viewport)
       const response = await page.goto(
-        `/races/${E2E_MEXICO_CITY_EPRIX_2027_SLUG}`
+        `/races/${E2E_MEXICO_CITY_EPRIX_2027_SLUG}`,
+        { waitUntil: "domcontentloaded" }
       )
       expect(response?.ok()).toBeTruthy()
       await expect(
