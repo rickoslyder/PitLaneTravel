@@ -64,6 +64,10 @@ export const GUIDE_HUB: Readonly<Record<string, GuideHubEntry>> = {
     circuitSlug: "circuit-de-spa-francorchamps"
   },
   "wec-2027-launch-week": { series: "wec" },
+  "madrid-e-prix-2027-jarama-tickets-travel-guide": {
+    series: "formula-e",
+    circuitSlug: "circuito-del-jarama"
+  },
   "2027-ticket-on-sale-dates-motogp-wec-formula-e": { series: "multi" },
   "two-races-one-trip-2027": { series: "multi" },
   "which-race-first-2027": { series: "multi" }

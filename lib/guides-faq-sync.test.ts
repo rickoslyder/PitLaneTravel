@@ -6,6 +6,7 @@ import { indianapolis5002027FirstTimerFaq } from "@/data/guides/indianapolis-500
 import { indycarRaceTripCost2027Faq } from "@/data/guides/indycar-race-trip-cost-2027-faq"
 import { indycar2027TicketOnSaleFaq } from "@/data/guides/indycar-2027-ticket-on-sale-dates-faq"
 import { indycarPhoenix2027Faq } from "@/data/guides/indycar-phoenix-2027-planner-faq"
+import { madridEPrix2027JaramaFaq } from "@/data/guides/madrid-e-prix-2027-jarama-tickets-travel-guide-faq"
 import { motogpSachsenring2027Faq } from "@/data/guides/motogp-sachsenring-2027-tickets-travel-guide-faq"
 import { sixHoursOfSpa2027Faq } from "@/data/guides/6-hours-of-spa-2027-tickets-planner-faq"
 import { wecLaunchWeekFaq } from "@/data/guides/wec-2027-launch-week-faq"
@@ -73,6 +74,10 @@ describe("2027 ticket guide FAQ sync", () => {
       {
         slug: "indycar-race-trip-cost-2027",
         faq: indycarRaceTripCost2027Faq
+      },
+      {
+        slug: "madrid-e-prix-2027-jarama-tickets-travel-guide",
+        faq: madridEPrix2027JaramaFaq
       }
     ] as const
 
