@@ -53,6 +53,10 @@ export const GUIDE_HUB: Readonly<Record<string, GuideHubEntry>> = {
     series: "multi",
     circuitSlug: "kansas-speedway"
   },
+  "long-beach-grand-prix-2027-tickets-travel-guide": {
+    series: "indycar",
+    circuitSlug: "streets-of-long-beach"
+  },
   "indycar-race-trip-cost-2027": { series: "indycar" },
   "motogp-2027-first-timer-guide": { series: "motogp" },
   "motogp-sachsenring-2027-tickets-travel-guide": {

@@ -20,6 +20,7 @@ import { leMans2027FirstTimerPresentation } from "@/data/guides/24-hours-of-le-m
 import { motogpWecFormulaETicketSalesPresentation } from "@/data/guides/2027-ticket-on-sale-dates-motogp-wec-formula-e-presentation"
 import { f1HospitalityVsGrandstand2027Presentation } from "@/data/guides/f1-hospitality-vs-grandstand-2027-presentation"
 import { indycarPhoenix2027PlannerPresentation } from "@/data/guides/indycar-phoenix-2027-planner-presentation"
+import { longBeachGp2027Presentation } from "@/data/guides/long-beach-grand-prix-2027-tickets-travel-guide-presentation"
 import { indycarRaceTripCost2027Presentation } from "@/data/guides/indycar-race-trip-cost-2027-presentation"
 import { indycar2027TicketOnSalePresentation } from "@/data/guides/indycar-2027-ticket-on-sale-dates-presentation"
 import { f1RaceTripCost2027Presentation } from "@/data/guides/f1-race-trip-cost-2027-presentation"
@@ -216,6 +217,8 @@ const PRESENTATIONS: Readonly<Record<string, GuidePresentation>> = {
   "f1-race-trip-cost-2027": f1RaceTripCost2027Presentation,
   "indycar-2027-ticket-on-sale-dates": indycar2027TicketOnSalePresentation,
   "indycar-phoenix-2027-planner": indycarPhoenix2027PlannerPresentation,
+  "long-beach-grand-prix-2027-tickets-travel-guide":
+    longBeachGp2027Presentation,
   "indycar-race-trip-cost-2027": indycarRaceTripCost2027Presentation,
   "f1-tickets-after-you-buy-refunds-transfers-resale":
     f1TicketsAfterYouBuyPresentation,
