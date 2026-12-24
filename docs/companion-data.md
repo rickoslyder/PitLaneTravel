@@ -6,7 +6,7 @@ Slow-moving traveller facts live in typed repo files, not in the database. They 
 
 | Path | Role |
 |---|---|
-| `lib/companion/schemas.ts` | Strict Zod schemas: `country`, `plug_type`, `circuit`, `practicality_note`, `packing_list`, `race_companion`. |
+| `lib/companion/schemas.ts` | Strict Zod schemas: `country`, `plug_type`, `circuit`, `practicality_note`, `packing_list`, `race_companion`, `circuit_climate`, `circuit_note`, `race_calendar_entry`, `universal_packing_list`. |
 | `lib/companion/provenance.ts` | Shared provenance: `sources` (https URL, publisher, licence), `verified_at`, `review_by`. |
 | `lib/companion/account-schemas.ts` | Shapes only for accounts, saved trips, connector grants and `alert_subscription`. Nothing reads or writes them yet. |
 | `lib/companion/country-normaliser.ts` | Any country spelling to ISO-2 (`USA`, `UK`, `UAE`, `Czechia`). Returns `null` rather than guessing. |
@@ -18,6 +18,14 @@ Slow-moving traveller facts live in typed repo files, not in the database. They 
 | `data/companion/circuit-countries.ts` | Country of each circuit hub, and the list of race-hosting countries. |
 | `lib/companion/plugs.ts` | Public plug read API: `getCountryPlugs`, `getPlugType`, `getRacePlugPracticalities`. |
 | `lib/companion/plug-diagrams.ts` | `getPlugDiagramPaths(letter)`: the only source of plug diagram paths. |
+| `data/companion/circuit-climate.ts` | Circuit-month climate normals for 93 circuits. Generated: `npx tsx scripts/generate-circuit-climate.ts`. |
+| `data/companion/circuit-notes.ts` | Per-circuit terrain, walking, shade, signal notes and the organiser's dated bag policy. |
+| `data/companion/race-calendar.ts` | Dated race weekends (F1, WEC, MotoGP, Formula E, IndyCar, NASCAR) mapped to circuit hubs. |
+| `data/companion/universal-packing-list.ts` | The base list every trip starts from. |
+| `data/companion/packing-lists.ts` | One composed list per calendar race, built from the layers above. |
+| `data/companion/packing-sources.ts` | Source constants and shared dates for the packing layer. |
+| `lib/companion/packing-compose.ts` | Pure composition: universal base, then climate rules, then circuit notes and bag policy. |
+| `lib/companion/packing.ts` | Read API: `getRacePackingList`, `getCircuitClimateProfile`, `getUniversalPackingList`, `getCircuitNotes`. |
 | `lib/companion/loader.ts` | `getCompanionCountry(codeOrName)`, `getCompanionCircuit(slug)`. Throws a tagged `CompanionFailure` on bad or missing data. |
 | `lib/companion/errors.ts` | Tagged errors with a visitor-safe `humanMessage` and a `nextAction`. |
 | `data/companion/` | The records themselves. |
@@ -38,6 +46,15 @@ Slow-moving traveller facts live in typed repo files, not in the database. They 
 - `emergency.general` is the number an official source gives for any emergency. Where no source names one number for every service it holds the police number, with the separate numbers beside it. The schema accepts 3 to 4 digit numbers only, so France and Monaco list `112` alone (their police, ambulance and fire lines are 2 digits).
 - Plugs, voltage and frequency mirror the `world_plugs` rows. The IEC site blocks scripted access, so those pages were not re-read.
 - A missing optional fact means "no official page found yet". The gaps are listed by `npm run companion:validate` and pinned in the coverage test, so filling one means deleting its line there.
+
+## Packing lists and climate profiles
+
+- Climate is a historical normal, never a forecast. Where a NOAA GHCN-Daily station within 100 km has at least 24 usable years of 1991 to 2020 data per month, the profile is `station_normals` (67 circuits). Otherwise it is `modelled_reanalysis` from NASA POWER daily point data (26 circuits) and carries a caveat that says so. Spa uses the Schneifelforsthaus station (35.1 km away, 649 m), and its caveat says so.
+- Station choice is by distance from the circuit hub position. The generator prints the distance and elevation, and the record keeps them.
+- Bag policies and prohibited items come only from the organiser's or circuit's own pages, each with `verified_at` and `review_by` (the policy is reviewed again by March 31, 2027). A circuit with no official page found has no bag policy, and its list says to check the organiser's rules. `npm run companion:validate` lists those circuits. Never fill one from a third-party guide or from another year's event.
+- Every race weekend that overlaps the six months from December 24, 2026 gets a `reviewed` list. Later races get a `draft` list, built the same way, until their window opens.
+- Every item has a `reason`. `origin` records the layer it came from, and `basis` says whether the reason rests on a source (`sourced`) or is general advice.
+- Formula E's London rounds are mapped to Brands Hatch, matching the official calendar and the site's own data. Madrid is mapped to Jarama.
 
 ## Commands
 

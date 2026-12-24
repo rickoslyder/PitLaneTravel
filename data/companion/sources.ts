@@ -54,13 +54,6 @@ export const SPA_GP_FAQS: Source = {
   licence: "© Spa Grand Prix. Facts cited with attribution."
 }
 
-export const KMI_STAVELOT_CLIMATE: Source = {
-  url: "https://www.meteo.be/resources/climatology/climateCity/pdf/climate_INS63073_9120_nl.pdf",
-  publisher: "Royal Meteorological Institute of Belgium (KMI/IRM)",
-  licence:
-    "© KMI/IRM. Source must be credited; the data may not be used to provide meteorological or climatological services."
-}
-
 /** Country practicalities: ISO, CLDR and IANA standards, then per-country official pages. */
 
 export const ISO_4217_LIST_ONE: Source = {

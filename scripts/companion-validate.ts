@@ -7,6 +7,7 @@
 import { listCoverageGaps } from "@/lib/companion/coverage"
 import { CompanionFailure } from "@/lib/companion/errors"
 import { getCompanionDataset } from "@/lib/companion/loader"
+import { listPackingCoverageGaps } from "@/lib/companion/packing"
 
 try {
   const dataset = getCompanionDataset()
@@ -15,9 +16,14 @@ try {
       `${dataset.country_plugs.length} country plug records, ` +
       `${dataset.plug_types.length} plug types, ${dataset.circuits.length} circuits, ` +
       `${dataset.practicality_notes.length} notes, ${dataset.packing_lists.length} packing lists, ` +
-      `${dataset.race_companions.length} race overlays.`
+      `${dataset.race_companions.length} race overlays, ` +
+      `${dataset.circuit_climates.length} circuit climate profiles, ` +
+      `${dataset.circuit_notes.length} circuit notes, ${dataset.race_calendar.length} calendar races.`
   )
-  const gaps = listCoverageGaps(dataset)
+  const gaps = [
+    ...listCoverageGaps(dataset),
+    ...listPackingCoverageGaps(dataset)
+  ]
   if (gaps.length > 0) {
     console.log("\nStill to source (not a failure):")
     for (const gap of gaps) console.log(`  - ${gap}`)

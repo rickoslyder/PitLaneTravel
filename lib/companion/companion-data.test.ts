@@ -43,7 +43,11 @@ describe("companion data files (the CI gate)", () => {
       ...dataset.circuits,
       ...dataset.practicality_notes,
       ...dataset.packing_lists,
-      ...dataset.race_companions
+      ...dataset.race_companions,
+      ...dataset.circuit_climates,
+      ...dataset.circuit_notes,
+      ...dataset.race_calendar,
+      ...dataset.universal_packing_lists
     ]
     expect(factual.length).toBeGreaterThan(0)
     for (const record of factual) {
@@ -57,7 +61,10 @@ describe("companion data files (the CI gate)", () => {
       expect(isRealIsoDate(record.review_by)).toBe(true)
       expect(record.review_by >= record.verified_at).toBe(true)
     }
-    expect(listCompanionRecords(dataset)).toHaveLength(factual.length)
+    const bagPolicies = dataset.circuit_notes.filter(n => n.bag_policy).length
+    expect(listCompanionRecords(dataset)).toHaveLength(
+      factual.length + bagPolicies
+    )
   })
 
   it("keeps public copy free of internal references", () => {

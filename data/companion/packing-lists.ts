@@ -1,64 +1,37 @@
+import { circuitClimates } from "@/data/companion/circuit-climate"
+import { circuitNotes } from "@/data/companion/circuit-notes"
+import { countries } from "@/data/companion/countries"
+import {
+  PACKING_VERIFIED_AT,
+  UNIVERSAL_LIST_REVIEW_BY
+} from "@/data/companion/packing-sources"
+import { raceCalendar } from "@/data/companion/race-calendar"
+import { universalPackingLists } from "@/data/companion/universal-packing-list"
+import { composePackingList } from "@/lib/companion/packing-compose"
 import type { PackingList } from "@/lib/companion/schemas"
-import { KMI_STAVELOT_CLIMATE, SPA_GP_FAQS } from "@/data/companion/sources"
 
 /**
- * Every reason cites a sourced fact in this layer: the KMI/IRM Stavelot
- * normals or the organiser's published rules. Status stays `draft` until a
- * person has read the list against a live race page.
+ * One composed list per race on the 2027 calendar: the universal base list,
+ * the race month's climate rules, the circuit's notes and the organiser's bag
+ * policy (lib/companion/packing-compose.ts). Races in the next six months are
+ * `reviewed`; later races are `draft` until their weekend is inside that window.
  */
-export const packingLists: PackingList[] = [
-  {
-    id: "circuit-de-spa-francorchamps-july",
-    scope: {
-      type: "circuit_month",
-      circuit_slug: "circuit-de-spa-francorchamps",
-      month: 7
-    },
-    review_status: "draft",
-    items: [
-      {
-        category: "weather",
-        name: "Waterproof jacket",
-        reason:
-          "July in Stavelot averages 12.3 days with 1 mm of rain or more, and 3.2 days with 10 mm or more (1991–2020)."
-      },
-      {
-        category: "clothing",
-        name: "Warm layer for mornings and evenings",
-        reason:
-          "July averages 21.9 °C for the daily high and 11.7 °C for the daily low (1991–2020)."
-      },
-      {
-        category: "comfort",
-        name: "Empty reusable water bottle",
-        reason:
-          "The organiser allows empty reusable bottles and sealed plastic bottles, bans opened plastic bottles and glass, and lists more than 25 water points."
-      },
-      {
-        category: "money",
-        name: "Debit or credit card (not American Express)",
-        reason:
-          "There is no ATM at the circuit, and food and drink stands take cards other than American Express."
-      },
-      {
-        category: "tickets_and_documents",
-        name: "Tickets and maps saved offline",
-        reason: "The organiser says there is no Wi-Fi on site."
-      },
-      {
-        category: "comfort",
-        name: "Small bag with nothing on the banned list",
-        reason:
-          "The organiser publishes no bag size limit, but bans items such as glass, tents, ladders, parasols and flags with poles."
-      },
-      {
-        category: "health",
-        name: "Ear protection",
-        reason: "The organiser says earplugs are sold in the F1 shops on site."
-      }
-    ],
-    sources: [KMI_STAVELOT_CLIMATE, SPA_GP_FAQS],
-    verified_at: "2026-12-24",
-    review_by: "2027-05-01"
+const universal = universalPackingLists[0]
+
+export const packingLists: PackingList[] = raceCalendar.map(race => {
+  const climate = circuitClimates.find(
+    c => c.circuit_slug === race.circuit_slug
+  )
+  if (!climate) {
+    throw new Error(`no climate profile for circuit ${race.circuit_slug}`)
   }
-]
+  return composePackingList({
+    race,
+    universal,
+    climate,
+    note: circuitNotes.find(n => n.circuit_slug === race.circuit_slug),
+    country: countries.find(c => c.code === race.country_code),
+    verifiedAt: PACKING_VERIFIED_AT,
+    draftReviewBy: UNIVERSAL_LIST_REVIEW_BY
+  })
+})
