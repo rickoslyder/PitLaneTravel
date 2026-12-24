@@ -115,7 +115,9 @@ describe("reference country and circuit", () => {
       ok: false,
       error: { _tag: "CompanionUnresolvedCountryError" }
     })
-    expect(tryCompanion(() => getCompanionCountry("France"))).toMatchObject({
+    expect(
+      tryCompanion(() => getCompanionCountry("New Zealand"))
+    ).toMatchObject({
       ok: false,
       error: { _tag: "CompanionNotFoundError" }
     })
@@ -193,7 +195,7 @@ describe("the guard rejects bad records", () => {
 
   it("rejects a circuit with a country that has no record", () => {
     const data = clone()
-    data.circuits[0].country_code = "FR"
+    data.circuits[0].country_code = "NZ"
     expect(failureOf(data).companion.detail).toContain("no record")
   })
 
