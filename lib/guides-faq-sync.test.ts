@@ -9,6 +9,7 @@ import { indycarPhoenix2027Faq } from "@/data/guides/indycar-phoenix-2027-planne
 import { motogpSachsenring2027Faq } from "@/data/guides/motogp-sachsenring-2027-tickets-travel-guide-faq"
 import { sixHoursOfSpa2027Faq } from "@/data/guides/6-hours-of-spa-2027-tickets-planner-faq"
 import { wecLaunchWeekFaq } from "@/data/guides/wec-2027-launch-week-faq"
+import { worldWideTechnologyRacewayGateway2027Faq } from "@/data/guides/world-wide-technology-raceway-gateway-2027-tickets-travel-guide-faq"
 import { resolveGuideFacts } from "@/lib/guide-facts"
 import { getGuide } from "./guides"
 
@@ -73,6 +74,10 @@ describe("2027 ticket guide FAQ sync", () => {
       {
         slug: "indycar-race-trip-cost-2027",
         faq: indycarRaceTripCost2027Faq
+      },
+      {
+        slug: "world-wide-technology-raceway-gateway-2027-tickets-travel-guide",
+        faq: worldWideTechnologyRacewayGateway2027Faq
       }
     ] as const
 
