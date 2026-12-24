@@ -35,10 +35,17 @@ export type ClimateSource = Pick<
  */
 function getClimateSource(slug: string): ClimateSource {
   const record = tryCompanion(() => getCompanionCircuit(slug))
-  if (record.ok) return record.value
   const profile = getCompanionDataset().circuit_climates.find(
     c => c.circuit_slug === slug
   )
+  // The weather card cites the climate normals only. A full circuit record
+  // also lists the organiser's pages and the time zone database, which say
+  // nothing about weather.
+  if (record.ok) {
+    return profile
+      ? { ...record.value, sources: profile.sources }
+      : record.value
+  }
   // No climate profile either: report the circuit record's own failure.
   if (!profile) return getCompanionCircuit(slug)
   return {

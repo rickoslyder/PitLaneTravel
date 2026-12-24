@@ -346,7 +346,7 @@ a.rc-tel {
   align-items: center;
   justify-content: center;
   padding: 0.5rem;
-  background: #fff;
+  background: var(--rg-plug-tile);
   border: 1px solid var(--rg-card-rule);
   border-radius: 8px;
 }
