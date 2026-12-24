@@ -8,7 +8,12 @@ import {
 import { resolveGuideHero } from "@/components/guides/guide-hero"
 import { resolveGuidePhoto } from "@/lib/guide-photos"
 import { getGuide, listGuides } from "@/lib/guides"
-import { IMAGE_CREDIT_PHOTOS, photographFileKey } from "@/lib/image-credits"
+import {
+  IMAGE_CREDIT_PHOTOS,
+  imageCreditMaps,
+  photographFileKey
+} from "@/lib/image-credits"
+import { RACE_CARD_MAPS } from "@/data/race-card-photos"
 import { guideFigurePhotoCredits } from "@/components/guides/guide-figures"
 
 function rowsFor(sourcePageUrl: string) {
@@ -139,5 +144,75 @@ describe("the credits list can be built where the credits page runs", () => {
     for (const use of guideUses) {
       expect(titles.has(use.name), `${use.href}: ${use.name}`).toBe(true)
     }
+  })
+})
+
+describe("the credits list names every locator map and where it appears", () => {
+  const maps = imageCreditMaps()
+
+  it("lists the seven maps, each as OpenStreetMap map data under ODbL", () => {
+    expect(maps.map(map => map.id)).toEqual([
+      "lusail-outline",
+      "madrid-ifema-map",
+      "arlington-street-map",
+      "detroit-street-map",
+      "markham-street-map",
+      "sanya-haitang-map",
+      "jeddah-corniche-map"
+    ])
+    for (const map of maps) {
+      expect(map.credit, map.id).toEqual({
+        holder: "OpenStreetMap contributors",
+        holderUrl: "https://www.openstreetmap.org/copyright",
+        licence: "ODbL",
+        licenceUrl: "https://opendatacommons.org/licenses/odbl/"
+      })
+      expect(map.creditsLine, map.id).toMatch(/OpenStreetMap data\.$/)
+    }
+  })
+
+  it("links every race card that wears a map to the map's credit", () => {
+    for (const card of RACE_CARD_MAPS) {
+      const row = maps.find(map => map.id === card.mapId)!
+      for (const race of card.races) {
+        expect(row.usedOn, race.slug).toContainEqual({
+          href: `/races/${race.slug}`,
+          name: race.name
+        })
+      }
+    }
+  })
+
+  it("keeps maps out of the photograph list and off the photo wording", () => {
+    for (const photo of IMAGE_CREDIT_PHOTOS) {
+      expect(photo.src).not.toMatch(/^\/images\/race-heroes\//)
+    }
+  })
+
+  it("credits the shared Interlagos aerial to both São Paulo races, and Baku to Pexels", () => {
+    const interlagos = rowsFor(
+      "https://commons.wikimedia.org/wiki/File:Vista_a%C3%A9rea_del_Aut%C3%B3dromo_Jos%C3%A9_Carlos_Pace_02.jpg"
+    )
+    expect(interlagos).toHaveLength(1)
+    const uses = interlagos[0].usedOn.map(use => use.href)
+    expect(uses).toContain("/races/brazilian-grand-prix-2027-f1-2027")
+    expect(uses).toContain("/races/rolex-6-hours-of-sao-paulo-2027-wec-2027")
+    expect(
+      IMAGE_CREDIT_PHOTOS.some(row => row.src.includes("interlagos-skysat"))
+    ).toBe(false)
+
+    const baku = IMAGE_CREDIT_PHOTOS.filter(row =>
+      row.usedOn.some(
+        use => use.href === "/races/azerbaijan-grand-prix-2027-f1-2027"
+      )
+    )
+    expect(
+      baku.some(
+        row =>
+          row.author === "Seljan Salimova" &&
+          row.sourceName === "Pexels" &&
+          row.licence === "Pexels License"
+      )
+    ).toBe(true)
   })
 })

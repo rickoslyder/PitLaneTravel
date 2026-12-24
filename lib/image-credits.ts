@@ -15,6 +15,7 @@ import {
 import { INDY_500_FIRST_TIMER_PHOTOS } from "@/data/guides/indycar-guide-photos"
 import { INDYCAR_2027_TRACKER } from "@/data/guides/indycar-2027-ticket-tracker"
 import { RACE_CARD_PHOTOS } from "@/data/race-card-photos"
+import { RACE_HERO_MAPS, type RaceHeroMap } from "@/data/race-hero-maps"
 import {
   INDYCAR_VENUE_PHOTOS,
   type IndyCarPhotoImage
@@ -53,6 +54,31 @@ export type ImageCreditPhoto = {
   sourceName?: string
   creditDate?: string
   usedOn: readonly ImageCreditUse[]
+}
+
+/**
+ * A map drawn from OpenStreetMap data. It opens its race pages and, where a
+ * race has no free-licence photograph, fills its /races card. It is credited
+ * as map data, never as a photograph.
+ */
+export type ImageCreditMap = {
+  id: RaceHeroMap["id"]
+  creditsLine: string
+  credit: RaceHeroMap["credit"]
+  usedOn: readonly ImageCreditUse[]
+}
+
+/** The maps on the credits page, each with every race page it appears on. */
+export function imageCreditMaps(): ImageCreditMap[] {
+  return RACE_HERO_MAPS.map(map => ({
+    id: map.id,
+    creditsLine: map.creditsLine,
+    credit: map.credit,
+    usedOn: map.races.map(race => ({
+      href: `/races/${race.slug}`,
+      name: race.name
+    }))
+  }))
 }
 
 /** Names already used for these hubs. A missing slug falls back to its words. */
