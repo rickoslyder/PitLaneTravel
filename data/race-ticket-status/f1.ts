@@ -58,21 +58,16 @@ const BRITISH_GP_2027_PRICES: RaceTicketPrices = {
 
 const AUSTRIAN_GP_2027_PRICES: RaceTicketPrices = {
   headline:
-    'On the F1 store, which marks the race "Tickets selling fast", only the T3 grandstand (US$704.35) and general admission (US$212.37) are still on sale',
+    'On the F1 store, which marks the race "Tickets selling fast", 51 of 54 products are sold out; all general admission 3-day passes are sold out, and only the three T3 grandstand 3-day passes are left',
   lines: [
-    { label: "General admission, 3 days", price: "US$212.37" },
+    { label: "T3 grandstand, adult, 3 days", price: "€660" },
     {
-      label: "General admission, reduced (disability badge)",
-      price: "US$105.65"
+      label: "T3 grandstand, reduced (disability badge), 3 days",
+      price: "€330"
     },
-    { label: "T3 grandstand, adult", price: "US$704.35" },
-    {
-      label: "T3 grandstand, reduced (disability badge)",
-      price: "US$352.17"
-    },
-    { label: "T3 grandstand, child under 15", price: "US$44.82" }
+    { label: "T3 grandstand, child under 15, 3 days", price: "€42" }
   ],
-  note: "Every other grandstand is sold out on the F1 store, including the Start-Ziel, Steiermark and Red Bull stands and the 3 Corner passes, and so is the child general admission pass."
+  note: "The F1 store shows 10 tickets left for each of the three T3 grandstand passes. General admission is sold out, and so is every other grandstand, including the Start-Ziel, Steiermark and Red Bull stands and the 3 Corner passes."
 }
 
 const BELGIAN_GP_2027_PRICES: RaceTicketPrices = {
@@ -321,7 +316,7 @@ export const F1_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "austrian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON_F1_STORE,
+    checkedOn: "2026-12-24",
     sellerUrl: "https://ticketing.formula1.com/austria/",
     sellerName: "Official F1 ticket store",
     prices: AUSTRIAN_GP_2027_PRICES

@@ -665,8 +665,11 @@ export function RaceDetailsPage({
                   </MoreDisclosure>
                 ) : null}
                 <WeatherAndSchedule race={race} showGenericSchedule={false} />
-                {/* A NASCAR weekend states its own start times above. */}
+                {/* A NASCAR weekend states its own start times above, and the
+                    weekend block states the session-times note itself when it
+                    has a paragraph: the note shows once. */}
                 {!nascarWeekendSlug &&
+                !parts.weekendStatesSessionTimes &&
                 !hasSessions &&
                 !(raceFacts?.sessions?.length ?? 0) ? (
                   <p className="rg-small" data-session-times-note="">

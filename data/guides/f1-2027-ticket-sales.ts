@@ -80,10 +80,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Austria (Jul 9–11)",
-    "onSaleDate": "On sale since at least Jun 29, 2026. On the F1 store (checked December 17, 2026), which marks the race \"Tickets selling fast\", only the T3 grandstand (adult 3-day pass US$704.35) and general admission (US$212.37) are left; every other grandstand is sold out",
+    "onSaleDate": "On sale since at least Jun 29, 2026. On the F1 store (checked December 24, 2026), which marks the race \"Tickets selling fast\", 51 of 54 products are sold out; all general admission 3-day passes are sold out, and only the three T3 grandstand 3-day passes are left (adult €660, reduced €330, child €42, with 10 left of each). Every other grandstand is sold out",
     "seller": "Red Bull Ring",
     "status": "**Confirmed**",
-    "source": "[redbullring.com news, Jun 29](https://www.redbullring.com/en/news/formula-1-groser-preis-von-osterreich-get-your-ticket-now/); [ticket shop](https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html) · Nov 2; [F1 store Austria listing](https://ticketing.formula1.com/tickets/en/austria/general-admission-f1-red-bull-ring) · Dec 17"
+    "source": "[redbullring.com news, Jun 29](https://www.redbullring.com/en/news/formula-1-groser-preis-von-osterreich-get-your-ticket-now/); [ticket shop](https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html) · Nov 2; [F1 store Austria listing](https://ticketing.formula1.com/tickets/en/austria/general-admission-f1-red-bull-ring) · Dec 24"
   },
   {
     "race": "Belgium (Jul 23–25)",
