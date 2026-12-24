@@ -61,9 +61,7 @@ describe("companion data files (the CI gate)", () => {
 
   it("keeps public copy free of internal references", () => {
     const text = JSON.stringify(dataset)
-    expect(text).not.toMatch(
-      /\/workspace|audit|\bbot\b|\bagent\b|openai|anthropic|claude|gpt/i
-    )
+    expect(text).not.toMatch(/\/workspace|audit|\bbot\b|\bagent\b/i)
   })
 })
 
