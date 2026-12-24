@@ -736,6 +736,7 @@ describe("adult fares set the headline price", () => {
     for (const name of [
       "General admission, 3 days",
       "T3 grandstand, adult",
+      "T3 grandstand, adult, 3 days",
       "Reduced view grandstand",
       "Bronze general admission, Sunday"
     ]) {
@@ -745,7 +746,20 @@ describe("adult fares set the headline price", () => {
 
   it("picks an adult fare for Best available and Cost for two, as on Austria 2027", () => {
     const austria = RACE_TICKET_STATUS["austrian-grand-prix-2027-f1-2027"]
-    expect(austria?.prices?.lines.length).toBeGreaterThan(0)
+    const lines = austria?.prices?.lines ?? []
+    expect(lines.map(line => line.label)).toEqual([
+      "T3 grandstand, adult, 3 days",
+      "T3 grandstand, reduced (disability badge), 3 days",
+      "T3 grandstand, child under 15, 3 days"
+    ])
+    expect(isConcessionTicket("T3 grandstand, adult, 3 days")).toBe(false)
+    expect(
+      isConcessionTicket("T3 grandstand, reduced (disability badge), 3 days")
+    ).toBe(true)
+    expect(isConcessionTicket("T3 grandstand, child under 15, 3 days")).toBe(
+      true
+    )
+
     const tickets = raceTicketsForRace({
       race: RACE,
       rows: [],
@@ -753,15 +767,25 @@ describe("adult fares set the headline price", () => {
       storeOffer: null,
       finished: false
     })
-    const featured = tickets.sellers
-      .flatMap(seller => seller.products)
-      .find(product => product.id === tickets.featuredProductId)
-    expect(featured?.name).toBe("General admission, 3 days")
+    const products = tickets.sellers.flatMap(seller => seller.products)
+    const featured = products.find(
+      product => product.id === tickets.featuredProductId
+    )
+    expect(featured?.name).toBe("T3 grandstand, adult, 3 days")
+    expect(featured?.priceText).toBe("€660")
+    expect(products.map(product => product.name)).toEqual(
+      expect.arrayContaining([
+        "T3 grandstand, reduced (disability badge), 3 days",
+        "T3 grandstand, child under 15, 3 days"
+      ])
+    )
+    expect(products.filter(product => product.featured)).toHaveLength(1)
+
     const cost = costText(tickets)
-    expect(cost).toContain("General admission: US$424.74 for two.")
-    expect(cost).toContain("T3 grandstand: US$1,408.70 for two.")
-    expect(cost).not.toContain("89.64")
-    expect(cost).not.toContain("211.30")
+    expect(cost).toContain("T3 grandstand: €1,320 for two.")
+    // Child €42 × 2 and reduced €330 × 2 must not set Cost for two.
+    expect(cost).not.toContain("€84")
+    expect(cost).not.toContain("€660")
     expect(cost).not.toMatch(/child|reduced|disab/i)
   })
 
@@ -839,8 +863,11 @@ describe("adult fares set the headline price", () => {
       storeOffer: null,
       finished: false
     })
-    expect(tickets.from?.amount).toBeGreaterThan(44.82)
-    expect(tickets.from?.text).not.toContain("44.82")
+    expect(tickets.from).toMatchObject({
+      text: "€660",
+      amount: 660,
+      currency: "€"
+    })
   })
 
   it("degrades safely when a race lists only concession lines", () => {
