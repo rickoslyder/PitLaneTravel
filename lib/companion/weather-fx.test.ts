@@ -256,13 +256,15 @@ describe("getCompanionRaceWeather: climatology to forecast transition", () => {
     expect(result.is_forecast).toBe(false)
     expect(result.month).toBe(7)
     expect(result.reference_period).toBe("1991-2020")
-    expect(result.station).toContain("Stavelot")
+    const climate = getCompanionCircuit(SPA).climate
+    expect(result.station).toBe(climate.station)
+    expect(result.station.length).toBeGreaterThan(0)
     expect(result.label).toContain("Typical July weather")
     expect(result.label).toContain("historical climate normals for 1991–2020")
     expect(result.label).toContain("This is not a forecast.")
     expect(result.label).not.toMatch(/Visual Crossing/)
     expect(result.sources.length).toBeGreaterThan(0)
-    const normals = getCompanionCircuit(SPA).climate.months[6]
+    const normals = climate.months[6]
     expect(result.mean_max_c).toBe(normals.mean_max_c)
     expect(result.mean_min_c).toBe(normals.mean_min_c)
     expect(result.precipitation_mm).toBe(normals.precipitation_mm)
