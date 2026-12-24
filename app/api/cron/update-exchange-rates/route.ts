@@ -1,80 +1,74 @@
 import { db } from "@/db/db"
-import { currencyRatesTable } from "@/db/schema/currency-rates-schema"
 import { NextResponse } from "next/server"
-import { SUPPORTED_CURRENCIES } from "@/config/currencies"
 import { verifyCronRequest } from "@/lib/cron"
 import {
   fetchCurrencyDocument,
+  markCurrencyFetchFailure,
   upsertCurrencyRate
 } from "@/lib/cron/currency-rates"
+import { buildFxRefreshPlan, collectFxRates } from "@/lib/cron/fx-refresh"
 
 export async function GET(req: Request) {
   const denied = verifyCronRequest(req)
   if (denied) return denied
 
   try {
-    // Create all possible currency pairs
-    const pairs = SUPPORTED_CURRENCIES.flatMap(fromCurrency =>
-      SUPPORTED_CURRENCIES.filter(
-        toCurrency => toCurrency.code !== fromCurrency.code
-      ).map(toCurrency => ({
-        fromCurrency: fromCurrency.code,
-        toCurrency: toCurrency.code
-      }))
+    // One document per base currency covers every pair for that base: the
+    // ticket-page currencies plus every race-hosting currency.
+    const plan = buildFxRefreshPlan()
+    const { rates, failedBases, missingPairs } = await collectFxRates(
+      plan,
+      fetchCurrencyDocument
     )
 
-    // Fetch rates for each base currency
-    const ratesByBase: Record<string, Record<string, number>> = {}
-
-    for (const currency of SUPPORTED_CURRENCIES) {
-      console.log(`Fetching rates for ${currency.code}...`)
-      const data = await fetchCurrencyDocument(currency.code)
-      const rates = data[currency.code.toLowerCase()]
-
-      if (!rates || typeof rates !== "object") {
-        throw new Error(`Invalid response format for ${currency.code}`)
-      }
-
-      ratesByBase[currency.code] = rates as Record<string, number>
-      console.log(`Got rates for ${currency.code}`)
-    }
-
-    // Update rates in database
+    const at = new Date()
     await db.transaction(async tx => {
-      for (const pair of pairs) {
-        const { fromCurrency, toCurrency } = pair
-        const exchangeRate = ratesByBase[fromCurrency][toCurrency.toLowerCase()]
-
-        if (!exchangeRate) {
-          console.error(`Missing rate for ${fromCurrency}-${toCurrency}`)
-          continue
-        }
-
-        await upsertCurrencyRate(tx, {
-          fromCurrency,
-          toCurrency,
-          rate: exchangeRate.toString(),
-          at: new Date()
-        })
+      for (const rate of rates) {
+        await upsertCurrencyRate(tx, { ...rate, at })
       }
     })
 
-    return NextResponse.json({ message: "Exchange rates updated successfully" })
-  } catch (error) {
-    console.error("Error updating exchange rates:", error)
-
-    // Update all rates to mark the error
-    try {
-      const now = new Date()
-      await db.update(currencyRatesTable).set({
-        lastFetchError:
-          error instanceof Error ? error.message : "Unknown error",
-        lastUpdated: now
-      })
-    } catch (dbError) {
-      console.error("Failed to update error status:", dbError)
+    // A failed base keeps its last good rates and their original timestamps.
+    // Only the error text is recorded, so readers can still see their age.
+    for (const failure of failedBases) {
+      console.error(
+        `Exchange rates failed for ${failure.base}:`,
+        failure.reason
+      )
+      try {
+        await markCurrencyFetchFailure(db, failure.base, failure.reason)
+      } catch (dbError) {
+        console.error("Failed to update error status:", dbError)
+      }
+    }
+    if (missingPairs.length > 0) {
+      console.error(
+        "Exchange rates missing from the provider:",
+        missingPairs.map(p => `${p.fromCurrency}-${p.toCurrency}`).join(", ")
+      )
     }
 
+    const summary = {
+      updated: rates.length,
+      failedBases: failedBases.map(f => f.base),
+      missingPairs: missingPairs.map(p => `${p.fromCurrency}-${p.toCurrency}`)
+    }
+
+    if (failedBases.length > 0) {
+      // Surface the partial failure to the cron monitor. The rates that did
+      // refresh were already stored above.
+      return NextResponse.json(
+        { error: "Some exchange rates could not be updated", ...summary },
+        { status: 500 }
+      )
+    }
+
+    return NextResponse.json({
+      message: "Exchange rates updated successfully",
+      ...summary
+    })
+  } catch (error) {
+    console.error("Error updating exchange rates:", error)
     return NextResponse.json(
       { error: "Failed to update exchange rates" },
       { status: 500 }

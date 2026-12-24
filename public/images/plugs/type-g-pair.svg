@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 90" width="320" height="192" class="plug-diagram" data-plug-type="G" data-plug-view="pair" role="img" aria-labelledby="g-pair-title g-pair-desc"><title id="g-pair-title">Type G socket and BS 1363 plug side by side at the same scale</title>
+<desc id="g-pair-desc">Left: Type G socket with the earth hole above two horizontal holes. Right: the pin face of a UK plug, a chunky rounded body 50 by 49 mm with a vertical earth pin, two horizontal pins and a fuse carrier between them. Pins line up with the holes; dashed copper guides mark the two pin lines.</desc>
+<style>/* Theming (see SPEC.md): light by default; dark on OS preference or under .dark / [data-theme=dark]; .light beats the OS. */
+.plug-diagram{--plug-plate:#FCFBF8;--plug-recess:#EAE3D7;--plug-stroke:#1C1916;--plug-muted:#6B6258;--plug-hole:#1C1916;--plug-accent:#8B5A2E;--plug-ring:var(--plug-muted)}
+@media (prefers-color-scheme:dark){.plug-diagram:not(.light *,[data-theme=light] *,.light,[data-theme=light]){--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}}
+.dark .plug-diagram,[data-theme=dark] .plug-diagram,.plug-diagram.dark,.plug-diagram[data-theme=dark]{--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}</style>
+<g id="g-pair-guides"><path d="M0.6 42.37H149.4" fill="none" stroke="var(--plug-accent)" stroke-opacity="0.55" stroke-width="0.63" stroke-dasharray="2.2 1.5"/>
+<path d="M0.6 64.6H149.4" fill="none" stroke="var(--plug-accent)" stroke-opacity="0.55" stroke-width="0.63" stroke-dasharray="2.2 1.5"/></g>
+<g id="g-pair-socket" transform="translate(45 45)"><g id="g-pair-socket-plate"><rect x="-43" y="-43" width="86" height="86" rx="5.5" fill="var(--plug-plate)" stroke="var(--plug-stroke)" stroke-width="1.26"/>
+<rect x="-39.4" y="-39.4" width="78.8" height="78.8" rx="1.9" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.63"/>
+<g id="g-pair-socket-details"><circle cx="-30.15" cy="-1" r="3" fill="var(--plug-plate)" stroke="var(--plug-muted)" stroke-width="0.63"/><path d="M-32.13 -2.98L-28.17 0.98" fill="none" stroke="var(--plug-muted)" stroke-width="0.5" stroke-linecap="round"/>
+<circle cx="30.15" cy="-1" r="3" fill="var(--plug-plate)" stroke="var(--plug-muted)" stroke-width="0.63"/><path d="M28.17 -2.98L32.13 0.98" fill="none" stroke="var(--plug-muted)" stroke-width="0.5" stroke-linecap="round"/>
+<rect x="16.2" y="-32.2" width="13.2" height="25" rx="2.6" fill="var(--plug-recess)" fill-opacity="0.55"/><rect x="17.5" y="-31.8" width="10.6" height="22.4" rx="1.3" fill="var(--plug-plate)" stroke="var(--plug-muted)" stroke-width="0.63"/></g></g>
+<g id="g-pair-socket-apertures"><g id="g-pair-socket-ap-n" data-contact="N" data-role="neutral"><rect x="-15.35" y="16.77" width="8.46" height="5.66" rx="1.03" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<rect x="-14.71" y="17.4" width="7.2" height="4.4" rx="0.4" fill="var(--plug-hole)"/>
+<path d="M-8.08 19.16L-8.08 21.23L-11.84 21.23" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="1.01" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="g-pair-socket-ap-l" data-contact="L" data-role="line"><rect x="6.89" y="16.77" width="8.46" height="5.66" rx="1.03" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<rect x="7.52" y="17.4" width="7.2" height="4.4" rx="0.4" fill="var(--plug-hole)"/>
+<path d="M14.15 19.16L14.15 21.23L10.39 21.23" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="1.01" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="g-pair-socket-ap-e" data-contact="E" data-role="earth"><rect x="-2.83" y="-7.46" width="5.66" height="9.66" rx="1.03" fill="var(--plug-accent)" fill-opacity="0.6"/>
+<rect x="-2.2" y="-6.83" width="4.4" height="8.4" rx="0.4" fill="var(--plug-hole)"/>
+<path d="M1.63 -3.47L1.63 1L-0.44 1" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="1.01" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g id="g-pair-plug" transform="translate(123 64.6)"><g id="g-pair-plug-body"><path d="M-25 8.5A3.5 3.5 0 0 0 -21.5 12L21.5 12A3.5 3.5 0 0 0 25 8.5L25 -15.16A6 6 0 0 0 23.97 -18.52L12.99 -34.8A5 5 0 0 0 8.84 -37L-8.84 -37A5 5 0 0 0 -12.99 -34.8L-23.97 -18.52A6 6 0 0 0 -25 -15.16Z" fill="var(--plug-recess)" stroke="var(--plug-stroke)" stroke-width="1.26"/>
+<path d="M-21.4 8.4L21.4 8.4L21.4 -15.16A2.4 2.4 0 0 0 20.99 -16.51L10 -32.78A1.4 1.4 0 0 0 8.84 -33.4L-8.84 -33.4A1.4 1.4 0 0 0 -10 -32.78L-20.99 -16.51A2.4 2.4 0 0 0 -21.4 -15.16Z" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.63"/></g>
+<g id="g-pair-plug-fuse"><rect x="-13.5" y="-14" width="27" height="7.6" rx="3.8" fill="var(--plug-plate)" stroke="var(--plug-muted)" stroke-width="0.63"/>
+<rect x="-11" y="-12.4" width="22" height="4.4" rx="2.2" fill="var(--plug-recess)"/>
+<rect x="-8.4" y="-11.8" width="1.5" height="3.2" rx="0.75" fill="var(--plug-muted)" fill-opacity="0.45"/>
+<rect x="6.9" y="-11.8" width="1.5" height="3.2" rx="0.75" fill="var(--plug-muted)" fill-opacity="0.45"/></g>
+<g id="g-pair-plug-pins"><rect x="-14.29" y="-2" width="6.35" height="4" rx="0.5" fill="var(--plug-stroke)" data-contact="L" data-role="line"/>
+<rect x="7.94" y="-2" width="6.35" height="4" rx="0.5" fill="var(--plug-stroke)" data-contact="N" data-role="neutral"/>
+<rect x="-2" y="-26.23" width="4" height="8" rx="0.5" fill="var(--plug-accent)" data-contact="E" data-role="earth"/></g></g></svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 66 66" width="120" height="120" class="plug-diagram" data-plug-type="I" data-plug-view="socket" role="img" aria-labelledby="i-socket-title i-socket-desc"><title id="i-socket-title">Type I socket (AS/NZS 3112, Australia): two angled slots above a vertical slot</title>
+<desc id="i-socket-desc">Front view of an Australasian Type I wall socket, drawn to scale. A circular recess, 42 mm across, holds two flat slots tilted 30 degrees from vertical to form an inverted V, with a vertical earth slot centred below. The earth slot is ringed in copper.</desc>
+<style>/* Theming (see SPEC.md): light by default; dark on OS preference or under .dark / [data-theme=dark]; .light beats the OS. */
+.plug-diagram{--plug-plate:#FCFBF8;--plug-recess:#EAE3D7;--plug-stroke:#1C1916;--plug-muted:#6B6258;--plug-hole:#1C1916;--plug-accent:#8B5A2E;--plug-ring:var(--plug-muted)}
+@media (prefers-color-scheme:dark){.plug-diagram:not(.light *,[data-theme=light] *,.light,[data-theme=light]){--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}}
+.dark .plug-diagram,[data-theme=dark] .plug-diagram,.plug-diagram.dark,.plug-diagram[data-theme=dark]{--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}</style>
+<g id="i-socket" transform="translate(33 33)"><g id="i-socket-plate"><rect x="-31" y="-31" width="62" height="62" rx="12" fill="var(--plug-plate)" stroke="var(--plug-stroke)" stroke-width="0.92"/>
+<rect x="-28.36" y="-28.36" width="56.72" height="56.72" rx="9.36" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.46"/></g>
+<g id="i-socket-well"><defs><path d="M-21 0a21 21 0 1 0 42 0a21 21 0 1 0 -42 0Z" id="i-socket-well-shape"/><clipPath id="i-socket-well-clip"><use href="#i-socket-well-shape"/></clipPath></defs>
+<use href="#i-socket-well-shape" fill="var(--plug-recess)"/>
+<g clip-path="url(#i-socket-well-clip)" fill="none" stroke-width="0.92"><use href="#i-socket-well-shape" transform="translate(0.51 0.51)" stroke="var(--plug-hole)" stroke-opacity="0.18"/>
+<use href="#i-socket-well-shape" transform="translate(-0.51 -0.51)" stroke="var(--plug-plate)" stroke-opacity="0.85"/></g></g>
+<g id="i-socket-apertures"><g id="i-socket-ap-l" data-contact="L" data-role="line"><path d="M-6.71 -7.34A0.96 0.96 0 0 1 -5.4 -7.69L-4.36 -7.09A0.96 0.96 0 0 1 -4.01 -5.78L-7.01 -0.58A0.96 0.96 0 0 1 -8.32 -0.23L-9.36 -0.83A0.96 0.96 0 0 1 -9.71 -2.14Z" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<path d="M-6.31 -7.11A0.5 0.5 0 0 1 -5.63 -7.29L-4.59 -6.69A0.5 0.5 0 0 1 -4.41 -6.01L-7.41 -0.81A0.5 0.5 0 0 1 -8.09 -0.63L-9.13 -1.23A0.5 0.5 0 0 1 -9.31 -1.91Z" fill="var(--plug-hole)"/>
+<path d="M-5.92 -4.22L-7.81 -0.95L-8.59 -1.4" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.74" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="i-socket-ap-n" data-contact="N" data-role="neutral"><path d="M4.01 -5.78A0.96 0.96 0 0 1 4.36 -7.09L5.4 -7.69A0.96 0.96 0 0 1 6.71 -7.34L9.71 -2.14A0.96 0.96 0 0 1 9.36 -0.83L8.32 -0.23A0.96 0.96 0 0 1 7.01 -0.58Z" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<path d="M4.41 -6.01A0.5 0.5 0 0 1 4.59 -6.69L5.63 -7.29A0.5 0.5 0 0 1 6.31 -7.11L9.31 -1.91A0.5 0.5 0 0 1 9.13 -1.23L8.09 -0.63A0.5 0.5 0 0 1 7.41 -0.81Z" fill="var(--plug-hole)"/>
+<path d="M7.1 -4.91L8.99 -1.63L8.21 -1.18" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.74" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="i-socket-ap-e" data-contact="E" data-role="earth"><rect x="-1.56" y="6.35" width="3.12" height="7.92" rx="0.96" fill="var(--plug-accent)" fill-opacity="0.6"/>
+<rect x="-1.1" y="6.81" width="2.2" height="7" rx="0.5" fill="var(--plug-hole)"/>
+<path d="M0.68 9.61L0.68 13.39L-0.22 13.39" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.74" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></svg>

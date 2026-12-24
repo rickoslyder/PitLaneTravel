@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 76 46" width="320" height="193.68" class="plug-diagram" data-plug-type="A" data-plug-view="pair" role="img" aria-labelledby="a-pair-title a-pair-desc"><title id="a-pair-title">Type A socket and NEMA 1-15 plug side by side at the same scale</title>
+<desc id="a-pair-desc">Left: Type A socket with two vertical slots, the left one taller. Right: the pin face of a Type A plug, a slim rounded rectangle 28 by 18 mm with two thin vertical blades 12.7 mm apart; the wider blade is the neutral and lines up with the taller slot. A dashed copper guide marks the shared pin row.</desc>
+<style>/* Theming (see SPEC.md): light by default; dark on OS preference or under .dark / [data-theme=dark]; .light beats the OS. */
+.plug-diagram{--plug-plate:#FCFBF8;--plug-recess:#EAE3D7;--plug-stroke:#1C1916;--plug-muted:#6B6258;--plug-hole:#1C1916;--plug-accent:#8B5A2E;--plug-ring:var(--plug-muted)}
+@media (prefers-color-scheme:dark){.plug-diagram:not(.light *,[data-theme=light] *,.light,[data-theme=light]){--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}}
+.dark .plug-diagram,[data-theme=dark] .plug-diagram,.plug-diagram.dark,.plug-diagram[data-theme=dark]{--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}</style>
+<g id="a-pair-guides"><path d="M0.6 23H75.4" fill="none" stroke="var(--plug-accent)" stroke-opacity="0.55" stroke-width="0.32" stroke-dasharray="2.2 1.5"/></g>
+<g id="a-pair-socket" transform="translate(19 23)"><g id="a-pair-socket-plate"><rect x="-17" y="-21" width="34" height="42" rx="17" fill="var(--plug-plate)" stroke="var(--plug-stroke)" stroke-width="0.64"/>
+<rect x="-15.16" y="-19.16" width="30.32" height="38.32" rx="15.16" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.32"/></g>
+<g id="a-pair-socket-apertures"><g id="a-pair-socket-ap-n" data-contact="N" data-role="neutral"><rect x="-7.77" y="-4.62" width="2.84" height="9.24" rx="0.67" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<rect x="-7.45" y="-4.3" width="2.2" height="8.6" rx="0.35" fill="var(--plug-hole)"/>
+<path d="M-5.54 -0.86L-5.54 4.01L-6.57 4.01" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.52" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="a-pair-socket-ap-l" data-contact="L" data-role="line"><rect x="4.93" y="-3.82" width="2.84" height="7.64" rx="0.67" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<rect x="5.25" y="-3.5" width="2.2" height="7" rx="0.35" fill="var(--plug-hole)"/>
+<path d="M7.16 -0.7L7.16 3.21L6.13 3.21" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.52" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g id="a-pair-plug" transform="translate(60 23)"><g id="a-pair-plug-body"><rect x="-14" y="-9" width="28" height="18" rx="2.5" fill="var(--plug-recess)" stroke="var(--plug-stroke)" stroke-width="0.64"/>
+<rect x="-12.16" y="-7.16" width="24.32" height="14.32" rx="0.66" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.32"/></g>
+<g id="a-pair-plug-pins"><rect x="-7.11" y="-3.17" width="1.52" height="6.35" rx="0.25" fill="var(--plug-stroke)" data-contact="L" data-role="line"/>
+<rect x="5.59" y="-3.97" width="1.52" height="7.94" rx="0.25" fill="var(--plug-stroke)" data-contact="N" data-role="neutral"/></g></g></svg>

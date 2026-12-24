@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 124 72" width="320" height="185.81" class="plug-diagram" data-plug-type="E" data-plug-view="pair" role="img" aria-labelledby="e-pair-title e-pair-desc"><title id="e-pair-title">Type E socket and CEE 7/6 plug side by side at the same scale</title>
+<desc id="e-pair-desc">Left: Type E socket with two round holes and a copper earth pin standing above them. Right: the pin face of a Type E plug, a round body 42 mm across with two round pins 4.8 mm across, 19 mm apart, and an earth hole ringed in copper 10 mm above them that takes the socket's pin. Dashed copper guides mark the two pin rows.</desc>
+<style>/* Theming (see SPEC.md): light by default; dark on OS preference or under .dark / [data-theme=dark]; .light beats the OS. */
+.plug-diagram{--plug-plate:#FCFBF8;--plug-recess:#EAE3D7;--plug-stroke:#1C1916;--plug-muted:#6B6258;--plug-hole:#1C1916;--plug-accent:#8B5A2E;--plug-ring:var(--plug-muted)}
+@media (prefers-color-scheme:dark){.plug-diagram:not(.light *,[data-theme=light] *,.light,[data-theme=light]){--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}}
+.dark .plug-diagram,[data-theme=dark] .plug-diagram,.plug-diagram.dark,.plug-diagram[data-theme=dark]{--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}</style>
+<g id="e-pair-guides"><path d="M0.6 26H123.4" fill="none" stroke="var(--plug-accent)" stroke-opacity="0.55" stroke-width="0.5" stroke-dasharray="2.2 1.5"/>
+<path d="M0.6 36H123.4" fill="none" stroke="var(--plug-accent)" stroke-opacity="0.55" stroke-width="0.5" stroke-dasharray="2.2 1.5"/></g>
+<g id="e-pair-socket" transform="translate(36 36)"><g id="e-pair-socket-plate"><rect x="-34" y="-34" width="68" height="68" rx="6" fill="var(--plug-plate)" stroke="var(--plug-stroke)" stroke-width="1.01"/>
+<rect x="-31.12" y="-31.12" width="62.24" height="62.24" rx="3.12" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.5"/></g>
+<g id="e-pair-socket-well"><defs><path d="M-21.5 0a21.5 21.5 0 1 0 43 0a21.5 21.5 0 1 0 -43 0Z" id="e-pair-socket-well-shape"/><clipPath id="e-pair-socket-well-clip"><use href="#e-pair-socket-well-shape"/></clipPath></defs>
+<use href="#e-pair-socket-well-shape" fill="var(--plug-recess)"/>
+<g clip-path="url(#e-pair-socket-well-clip)" fill="none" stroke-width="1.01"><use href="#e-pair-socket-well-shape" transform="translate(0.55 0.55)" stroke="var(--plug-hole)" stroke-opacity="0.18"/>
+<use href="#e-pair-socket-well-shape" transform="translate(-0.55 -0.55)" stroke="var(--plug-plate)" stroke-opacity="0.85"/></g></g>
+<g id="e-pair-socket-earth"><circle cx="0.55" cy="-9.45" r="2.4" fill="var(--plug-hole)" fill-opacity="0.18"/>
+<circle cx="0" cy="-10" r="2.4" fill="var(--plug-accent)"/>
+<path d="M-1.8 -10.66A1.92 1.92 0 0 1 -0.66 -11.8" fill="none" stroke="var(--plug-plate)" stroke-opacity="0.6" stroke-width="0.48" stroke-linecap="round"/></g>
+<g id="e-pair-socket-apertures"><g id="e-pair-socket-ap-n" data-contact="N" data-role="neutral"><circle cx="-9.5" cy="0" r="3.1" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="-9.5" cy="0" r="2.6" fill="var(--plug-hole)"/>
+<path d="M-7.48 0.73A2.15 2.15 0 0 1 -8.77 2.02" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.81" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="e-pair-socket-ap-l" data-contact="L" data-role="line"><circle cx="9.5" cy="0" r="3.1" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="9.5" cy="0" r="2.6" fill="var(--plug-hole)"/>
+<path d="M11.52 0.73A2.15 2.15 0 0 1 10.23 2.02" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.81" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g id="e-pair-plug" transform="translate(101 36)"><g id="e-pair-plug-body"><circle cx="0" cy="0" r="21" fill="var(--plug-recess)" stroke="var(--plug-stroke)" stroke-width="1.01"/>
+<circle cx="0" cy="0" r="18.12" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.5"/></g>
+<g id="e-pair-plug-apertures"><g id="e-pair-plug-ap-e" data-contact="E" data-role="earth"><circle cx="0" cy="-10" r="3.1" fill="var(--plug-accent)" fill-opacity="0.6"/>
+<circle cx="0" cy="-10" r="2.6" fill="var(--plug-hole)"/>
+<path d="M2.02 -9.27A2.15 2.15 0 0 1 0.73 -7.98" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.81" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+<g id="e-pair-plug-pins"><circle cx="-9.5" cy="0" r="2.4" fill="var(--plug-stroke)" data-contact="L" data-role="line"/>
+<circle cx="9.5" cy="0" r="2.4" fill="var(--plug-stroke)" data-contact="N" data-role="neutral"/></g></g></svg>

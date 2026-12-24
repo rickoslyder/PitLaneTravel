@@ -19,6 +19,7 @@ export const PUBLIC_CACHE_TAGS = {
   tickets: "tickets",
   packagesAvailability: "packages-availability",
   coverage: "coverage",
+  companionLiveFeeds: "companion-live-feeds",
   sitemap: "sitemap"
 } as const
 
