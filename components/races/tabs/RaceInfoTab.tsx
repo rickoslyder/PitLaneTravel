@@ -712,6 +712,12 @@ export type RaceInfoParts = {
   whereToStay: ReactNode
   gettingAround: ReactNode
   weekend: ReactNode
+  /**
+   * True when the weekend block already says where session times stand (the
+   * published note, "listed below" or "not listed yet"), so the page must not
+   * add a second session-times note beside it.
+   */
+  weekendStatesSessionTimes: boolean
   circuitSummary: ReactNode
   /** Track length, turns and the lap record. */
   circuitInfo: ReactNode
@@ -871,6 +877,7 @@ export function raceInfoParts({
         </section>
       ) : null,
     weekend: weekend ? <InfoFillSection section={weekend} /> : null,
+    weekendStatesSessionTimes: (weekend?.paragraphs.length ?? 0) > 0,
     circuitSummary: circuitSummary ? (
       <InfoFillSection section={circuitSummary} />
     ) : null,
