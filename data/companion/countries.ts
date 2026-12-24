@@ -1349,7 +1349,7 @@ export const countries: Country[] = [
     name: "Thailand",
     aliases: [],
     ...electricity({
-      plugTypes: ["A", "B", "C", "F"],
+      plugTypes: ["A", "B", "C", "F", "O"],
       voltageRaw: ["220 V"],
       nominalV: [220],
       frequencyRaw: ["50 Hz"],
