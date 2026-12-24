@@ -1172,7 +1172,7 @@ export const RACE_CARD_PHOTOS: readonly RaceCardPhoto[] = [
   },
   {
     src: "/images/race-cards/buenos-aires-galvez-aerial-2026.webp",
-    alt: "Aerial of the renovated Autodromo Oscar y Juan Galvez, Buenos Aires: full lap layout, lake beside the back straight (2026).",
+    alt: "Aerial of the Autódromo Oscar y Juan Gálvez, Buenos Aires, during its 2026 renovation: full lap layout, lake beside the back straight.",
     author: "GCBA",
     licence: "CC BY 2.5 ar",
     licenceUrl: "https://creativecommons.org/licenses/by/2.5/ar",

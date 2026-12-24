@@ -157,4 +157,15 @@ describe("race card venue photographs", () => {
       expect(photo?.src, slug).toBe("/images/race-cards/formula-e-car.webp")
     }
   })
+
+  it("describes the Argentina photograph as the works it shows", () => {
+    // Dated 2026 on its file page, the picture shows the track bed as bare
+    // earth; the page says the city opens the renovated circuit in April 2027.
+    const photo = RACE_CARD_PHOTOS.find(entry =>
+      slugsOf(entry).includes("grand-prix-of-argentina-2027-motogp-2027")
+    )
+    expect(photo?.alt).toBe(
+      "Aerial of the Autódromo Oscar y Juan Gálvez, Buenos Aires, during its 2026 renovation: full lap layout, lake beside the back straight."
+    )
+  })
 })
