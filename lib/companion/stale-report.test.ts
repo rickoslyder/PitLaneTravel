@@ -112,6 +112,7 @@ describe("repo dataset", () => {
     const refs = listCompanionRecords(dataset)
     expect(refs).toHaveLength(
       dataset.countries.length +
+        dataset.country_plugs.length +
         dataset.plug_types.length +
         dataset.circuits.length +
         dataset.practicality_notes.length +

@@ -12,6 +12,12 @@ Slow-moving traveller facts live in typed repo files, not in the database. They 
 | `lib/companion/country-normaliser.ts` | Any country spelling to ISO-2 (`USA`, `UK`, `UAE`, `Czechia`). Returns `null` rather than guessing. |
 | `lib/companion/electricity-normaliser.ts` | Parses `world_plugs` voltage and frequency strings and keeps the raw text. |
 | `lib/companion/world-plugs-bridge.ts` | Maps `world_plugs` rows to the country plug contract. Reads rows only. |
+| `data/companion/country-plugs.ts` | Plug letters, voltage and frequency for all 218 countries in `world-plugs.csv`, normalised and keyed by ISO-2. Generated: `npm run companion:generate-plugs`. |
+| `data/companion/country-plug-curation.ts` | Plug letters an official source adds to the CSV (Thailand Type O, TIS 166-2549). |
+| `data/companion/country-plug-cross-checks.ts` | The U.S. Commerce Department's Electric Current Abroad readings (2002 edition, archived) for every race-hosting country. |
+| `data/companion/circuit-countries.ts` | Country of each circuit hub, and the list of race-hosting countries. |
+| `lib/companion/plugs.ts` | Public plug read API: `getCountryPlugs`, `getPlugType`, `getRacePlugPracticalities`. |
+| `lib/companion/plug-diagrams.ts` | `getPlugDiagramPaths(letter)`: the only source of plug diagram paths. |
 | `lib/companion/loader.ts` | `getCompanionCountry(codeOrName)`, `getCompanionCircuit(slug)`. Throws a tagged `CompanionFailure` on bad or missing data. |
 | `lib/companion/errors.ts` | Tagged errors with a visitor-safe `humanMessage` and a `nextAction`. |
 | `data/companion/` | The records themselves. |
@@ -31,3 +37,11 @@ Slow-moving traveller facts live in typed repo files, not in the database. They 
 ## Dead-export check
 
 A repo-wide `knip` run would add a dependency and flag exports that predate this layer. `lib/companion/dead-exports.test.ts` instead fails if any runtime export under `lib/companion` or `data/companion` is not named anywhere else in the repo.
+
+## Plugs
+
+- `world-plugs.csv` at the repo root is the only copy. The `world_plugs` table is a read-only mirror, and nothing in the repo queries it for plug facts.
+- Read plugs through `lib/companion/plugs.ts`. A country is resolved to an ISO-2 code, so "USA", "United States", "UAE", "UK" and "Czechia" all work.
+- Every country record has a `basis`. `world_plugs_mirror` means the strings were parsed and validated, not read against an official source, and the record comes due again in three months. `cross_checked` records (every race-hosting country) also carry an independent reading in `cross_check`, with a note wherever the two disagree.
+- `adapter_guidance_disputed_origins` lists the origins whose adapter advice would change if the independent reading were right. Show those with a "confirm before you travel" prompt.
+- Diagrams live in `public/images/plugs/` as `type-{letter}-socket.svg` and `type-{letter}-pair.svg`. Paths come only from `getPlugDiagramPaths`. Never serve plug images from another site.

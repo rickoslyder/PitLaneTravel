@@ -12,6 +12,7 @@ try {
   const dataset = getCompanionDataset()
   console.log(
     `Companion data valid: ${dataset.countries.length} countries, ` +
+      `${dataset.country_plugs.length} country plug records, ` +
       `${dataset.plug_types.length} plug types, ${dataset.circuits.length} circuits, ` +
       `${dataset.practicality_notes.length} notes, ${dataset.packing_lists.length} packing lists, ` +
       `${dataset.race_companions.length} race overlays.`

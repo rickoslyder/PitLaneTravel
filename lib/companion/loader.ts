@@ -87,6 +87,36 @@ export function parseCompanionDataset(input: unknown): CompanionDataset {
     "packing list",
     dataset.packing_lists.map(l => l.id)
   )
+  unique(
+    "country plugs",
+    dataset.country_plugs.map(c => c.code)
+  )
+  const plugLetters = new Set(dataset.plug_types.map(p => p.letter))
+  const plugsByCode = new Map(dataset.country_plugs.map(c => [c.code, c]))
+  for (const record of dataset.country_plugs) {
+    for (const letter of record.plug_types) {
+      if (!plugLetters.has(letter)) {
+        problems.push(
+          `country plugs ${record.code} uses Type ${letter} with no plug type record`
+        )
+      }
+    }
+  }
+  for (const country of dataset.countries) {
+    const plugs = plugsByCode.get(country.code)
+    if (!plugs) {
+      problems.push(`country ${country.code} has no country plugs record`)
+    } else if (
+      JSON.stringify(country.plugs) !==
+      JSON.stringify({
+        plug_types: plugs.plug_types,
+        voltage: plugs.voltage,
+        frequency: plugs.frequency
+      })
+    ) {
+      problems.push(`country ${country.code} plugs differ from country plugs`)
+    }
+  }
   for (const country of dataset.countries) {
     const known = new Set(
       resolveCountryAliases(country.code).map(name => name.toLowerCase())
