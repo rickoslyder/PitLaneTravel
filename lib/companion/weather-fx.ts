@@ -9,9 +9,57 @@ import {
   toPublicError
 } from "@/lib/companion/errors"
 import { isCompanionFxCurrency } from "@/lib/companion/fx-currencies"
-import { getCompanionCircuit, tryCompanion } from "@/lib/companion/loader"
+import {
+  getCompanionCircuit,
+  getCompanionDataset,
+  tryCompanion
+} from "@/lib/companion/loader"
 import { sourceSchema } from "@/lib/companion/provenance"
 import type { Circuit } from "@/lib/companion/schemas"
+
+/**
+ * What the climatology fallback reads from a circuit. A full `Circuit` record
+ * satisfies it, and so does a circuit's climate profile, which exists for every
+ * circuit hub (the full records exist for only a few).
+ */
+export type ClimateSource = Pick<
+  Circuit,
+  "slug" | "review_by" | "verified_at" | "sources"
+> & {
+  climate: Pick<Circuit["climate"], "reference_period" | "station" | "months">
+}
+
+/**
+ * The circuit's own record when there is one, otherwise its climate profile
+ * (every circuit hub has one). Throws a tagged failure when neither exists.
+ */
+function getClimateSource(slug: string): ClimateSource {
+  const record = tryCompanion(() => getCompanionCircuit(slug))
+  const profile = getCompanionDataset().circuit_climates.find(
+    c => c.circuit_slug === slug
+  )
+  // The weather card cites the climate normals only. A full circuit record
+  // also lists the organiser's pages and the time zone database, which say
+  // nothing about weather.
+  if (record.ok) {
+    return profile
+      ? { ...record.value, sources: profile.sources }
+      : record.value
+  }
+  // No climate profile either: report the circuit record's own failure.
+  if (!profile) return getCompanionCircuit(slug)
+  return {
+    slug: profile.circuit_slug,
+    review_by: profile.review_by,
+    verified_at: profile.verified_at,
+    sources: profile.sources,
+    climate: {
+      reference_period: profile.reference_period,
+      station: profile.station.name,
+      months: profile.months
+    }
+  }
+}
 
 /**
  * Live companion feeds: weather for a race weekend and exchange rates.
@@ -330,8 +378,8 @@ export type CompanionRaceWeatherInput = {
   now?: Date
   /** For tests. Defaults to the cached database reader. */
   store?: WeatherStore
-  /** For tests. Defaults to the repo's companion circuit records. */
-  getCircuit?: (slug: string) => Circuit
+  /** For tests. Defaults to the repo's circuit climate profiles. */
+  getCircuit?: (slug: string) => ClimateSource
 }
 
 function weatherUnavailable(
@@ -433,7 +481,7 @@ function buildForecast(
 }
 
 function buildClimatology(
-  circuit: Circuit,
+  circuit: ClimateSource,
   raceDay: string,
   now: Date,
   fallbackReason: ForecastFallbackReason
@@ -538,7 +586,7 @@ export async function getCompanionRaceWeather(
     }
 
     const circuit = tryCompanion(() =>
-      (input.getCircuit ?? getCompanionCircuit)(input.circuitSlug)
+      (input.getCircuit ?? getClimateSource)(input.circuitSlug)
     )
     if (!circuit.ok) {
       // No normals to fall back on. Say the feed is unavailable rather than

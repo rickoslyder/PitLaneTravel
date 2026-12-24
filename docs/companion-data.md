@@ -72,3 +72,28 @@ A repo-wide `knip` run would add a dependency and flag exports that predate this
 - Every country record has a `basis`. `world_plugs_mirror` means the strings were parsed and validated, not read against an official source, and the record comes due again in three months. `cross_checked` records (every race-hosting country) also carry an independent reading in `cross_check`, with a note wherever the two disagree.
 - `adapter_guidance_disputed_origins` lists the origins whose adapter advice would change if the independent reading were right. Show those with a "confirm before you travel" prompt.
 - Diagrams live in `public/images/plugs/` as `type-{letter}-socket.svg` and `type-{letter}-pair.svg`. Paths come only from `getPlugDiagramPaths`. Never serve plug images from another site.
+
+## Race page companion
+
+The race page shows this data in a "Race weekend essentials" section
+(`#essentials`, nav chip "Essentials"), between Travel and Tips.
+`app/races/[id]/page.tsx` calls `loadRaceCompanion` (`lib/companion/race-companion.ts`),
+which never throws and returns `null` when nothing would render. The UI is in
+`components/races/companion/` and is server-rendered with no client code, so
+every fact is in the HTML. The first view is a key-facts strip (emergency number,
+power, weather, money, bags and packing, phone and apps) over six closed
+`<details>` cards and one "local facts" disclosure, about 220px tall at 1440px
+and 700px at 375px; the detail of each card stays in the page for crawlers.
+
+- The phone card is built from the sourced `connectivity` and `apps` notes. A
+  country with none (the United States and Canada today) gets a plain card that
+  says so, points at the carrier's roaming terms and repeats the sourced
+  emergency number; it states no coverage, price or app.
+- Finished and cancelled races get no section.
+- A race that is not on the companion calendar gets the country facts (sockets,
+  money, quick facts) but no packing list.
+- Weather is climatology, labelled "not a forecast", until the race is inside
+  14 days, then the forecast with its fetch time. An unreadable weather or
+  exchange-rate source drops that card, never the page.
+- Plug images carry explicit `width` and `height`.
+- Styles are in `styles/race-companion.css`.

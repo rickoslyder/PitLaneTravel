@@ -1,3 +1,4 @@
+import { formatDistanceKm } from "@/lib/format-distance"
 import type { Circuit } from "@/lib/companion/schemas"
 import { circuitClimates } from "@/data/companion/circuit-climate"
 import {
@@ -74,7 +75,7 @@ export const circuits: Circuit[] = [
     time_zone: "Europe/Brussels",
     climate: {
       reference_period: spaClimate.reference_period,
-      station: `${spaClimate.station.name} (NOAA GHCN-Daily ${spaClimate.station.id}), ${spaClimate.station.distance_km} km from the circuit`,
+      station: `${spaClimate.station.name} (NOAA GHCN-Daily ${spaClimate.station.id}), ${formatDistanceKm(spaClimate.station.distance_km)} from the circuit`,
       months: spaClimate.months
     },
     connectivity: {

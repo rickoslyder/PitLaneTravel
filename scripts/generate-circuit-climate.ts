@@ -436,12 +436,12 @@ const titleCase = (name: string) =>
 
 function caveatFor(r: Result): string | null {
   if (r.basis === "modelled_reanalysis") {
-    return "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records."
+    return "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records."
   }
   if (r.station.distance_km >= 25) {
     const miles = r.station.distance_km * 0.621371
     const shown = miles >= 5 ? Math.round(miles) : Math.round(miles * 10) / 10
-    return `The station is ${Math.round(r.station.distance_km)} km (${shown} miles) from the circuit at ${Math.round(r.station.elevation_m)} m, so conditions at the circuit can differ.`
+    return `The station is ${shown} miles (${Math.round(r.station.distance_km)} km) from the circuit at ${Math.round(r.station.elevation_m)} m, so conditions at the circuit can differ.`
   }
   return null
 }

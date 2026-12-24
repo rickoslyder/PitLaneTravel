@@ -56,6 +56,7 @@ import {
   RaceGuideSection
 } from "@/components/races/guide/race-guide-section"
 import { RaceSectionNav } from "@/components/races/guide/race-section-nav"
+import { RaceEssentialsSection } from "@/components/races/companion/race-essentials-section"
 import { OpenOnHash } from "@/components/races/guide/open-on-hash"
 import { MoreDisclosure } from "@/components/races/guide/more-disclosure"
 import { FlightSearchLink } from "@/components/races/travel/flight-search-link"
@@ -293,6 +294,7 @@ export function IndyCarRaceTemplate({
     "seats",
     "weekend",
     "travel",
+    ...(extraSections?.essentials ? (["essentials"] as const) : []),
     "tips"
   ])
 
@@ -608,6 +610,12 @@ export function IndyCarRaceTemplate({
           </MoreDisclosure>
         ) : null}
       </Part>
+
+      {extraSections?.essentials ? (
+        <RaceEssentialsSection className="indycar-part">
+          <div className="min-w-0">{extraSections.essentials}</div>
+        </RaceEssentialsSection>
+      ) : null}
 
       <Part
         partKey="tips"

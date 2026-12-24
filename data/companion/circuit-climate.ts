@@ -133,7 +133,7 @@ export const circuitClimates: CircuitClimate[] = [
       [6.1, 9.5, 2.7, 54.3, 9.7, 1.2]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -166,7 +166,7 @@ export const circuitClimates: CircuitClimate[] = [
       [11.9, 19.2, 4.6, 6.4, 1.6, 0.1]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -199,7 +199,7 @@ export const circuitClimates: CircuitClimate[] = [
       [23.7, 27.8, 19.5, 244.7, 27.4, 8.8]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -232,7 +232,7 @@ export const circuitClimates: CircuitClimate[] = [
       [15, 16.4, 13.6, 92.2, 9.3, 3.1]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -265,7 +265,7 @@ export const circuitClimates: CircuitClimate[] = [
       [3.7, 6.8, 0.7, 68.9, 11.3, 1.9]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -298,7 +298,7 @@ export const circuitClimates: CircuitClimate[] = [
       [22.5, 27.4, 17.6, 183.9, 22.5, 5.9]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -331,7 +331,7 @@ export const circuitClimates: CircuitClimate[] = [
       [4.9, 7.7, 2, 79.9, 6.3, 2.6]
     ]),
     caveat:
-      "The station is 49 km (31 miles) from the circuit at 273 m, so conditions at the circuit can differ.",
+      "The station is 31 miles (49 km) from the circuit at 273 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("SZ000009480"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -364,7 +364,7 @@ export const circuitClimates: CircuitClimate[] = [
       [22.9, 29.7, 16.1, 109.4, 10.4, 3.4]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -397,7 +397,7 @@ export const circuitClimates: CircuitClimate[] = [
       [-1.3, 1.5, -4.2, 36.8, 9.2, 0.3]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -430,7 +430,7 @@ export const circuitClimates: CircuitClimate[] = [
       [20.5, 22.1, 19, 8.7, 1.6, 0.1]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -463,7 +463,7 @@ export const circuitClimates: CircuitClimate[] = [
       [8.1, 9.5, 6.7, 22, 5, 0.3]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -496,7 +496,7 @@ export const circuitClimates: CircuitClimate[] = [
       [2.2, 4.6, -0.2, 38.1, 6.7, 0.9]
     ]),
     caveat:
-      "The station is 84 km (52 miles) from the circuit at 153 m, so conditions at the circuit can differ.",
+      "The station is 52 miles (84 km) from the circuit at 153 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("HUE00100247"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -622,7 +622,7 @@ export const circuitClimates: CircuitClimate[] = [
       [5, 7.9, 2.2, 87.8, 13.4, 2.5]
     ]),
     caveat:
-      "The station is 58 km (36 miles) from the circuit at 143 m, so conditions at the circuit can differ.",
+      "The station is 36 miles (58 km) from the circuit at 143 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("FRE00104052"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -655,7 +655,7 @@ export const circuitClimates: CircuitClimate[] = [
       [24.3, 30.8, 17.9, 3.2, 0.7, 0.1]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -750,7 +750,7 @@ export const circuitClimates: CircuitClimate[] = [
       [10.4, 14.5, 6.2, 37.3, 3.9, 1.1]
     ]),
     caveat:
-      "The station is 35 km (22 miles) from the circuit at 4 m, so conditions at the circuit can differ.",
+      "The station is 22 miles (35 km) from the circuit at 4 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("SP000008181"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -783,7 +783,7 @@ export const circuitClimates: CircuitClimate[] = [
       [5, 7.9, 2.2, 87.8, 13.4, 2.5]
     ]),
     caveat:
-      "The station is 58 km (36 miles) from the circuit at 143 m, so conditions at the circuit can differ.",
+      "The station is 36 miles (58 km) from the circuit at 143 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("FRE00104052"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -847,7 +847,7 @@ export const circuitClimates: CircuitClimate[] = [
       [0.7, 2.6, -1.2, 134.5, 16.5, 4.7]
     ]),
     caveat:
-      "The station is 35 km (22 miles) from the circuit at 649 m, so conditions at the circuit can differ.",
+      "The station is 22 miles (35 km) from the circuit at 649 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("GME00128506"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -880,7 +880,7 @@ export const circuitClimates: CircuitClimate[] = [
       [-6, -1.9, -10.2, 97.2, 12.8, 3.5]
     ]),
     caveat:
-      "The station is 35 km (22 miles) from the circuit at 21 m, so conditions at the circuit can differ.",
+      "The station is 22 miles (35 km) from the circuit at 21 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("CAN07014160"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -944,7 +944,7 @@ export const circuitClimates: CircuitClimate[] = [
       [11.8, 16.1, 7.5, 39.8, 3.9, 1.2]
     ]),
     caveat:
-      "The station is 79 km (49 miles) from the circuit at 35 m, so conditions at the circuit can differ.",
+      "The station is 49 miles (79 km) from the circuit at 35 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("SPE00119999"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -1008,7 +1008,7 @@ export const circuitClimates: CircuitClimate[] = [
       [14, 17, 10.9, 72.8, 6.9, 2.3]
     ]),
     caveat:
-      "The station is 30 km (19 miles) from the circuit at 1 m, so conditions at the circuit can differ.",
+      "The station is 19 miles (30 km) from the circuit at 1 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("SPE00119936"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -1165,7 +1165,7 @@ export const circuitClimates: CircuitClimate[] = [
       [8.3, 13.2, 3.5, 116.2, 8.5, 3.5]
     ]),
     caveat:
-      "The station is 30 km (18 miles) from the circuit at 308 m, so conditions at the circuit can differ.",
+      "The station is 18 miles (30 km) from the circuit at 308 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("USW00013874"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -1198,7 +1198,7 @@ export const circuitClimates: CircuitClimate[] = [
       [5.8, 8.8, 2.8, 57.1, 10.8, 1.2]
     ]),
     caveat:
-      "The station is 29 km (18 miles) from the circuit at 25 m, so conditions at the circuit can differ.",
+      "The station is 18 miles (29 km) from the circuit at 25 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("UKE00107650"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -1231,7 +1231,7 @@ export const circuitClimates: CircuitClimate[] = [
       [2.7, 7.3, -2, 55.7, 6.9, 1.6]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -1419,7 +1419,7 @@ export const circuitClimates: CircuitClimate[] = [
       [7.9, 10.2, 5.5, 91.2, 13.6, 2.7]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -1452,7 +1452,7 @@ export const circuitClimates: CircuitClimate[] = [
       [25.8, 30.7, 20.9, 4.3, 0.5, 0.1]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -1516,7 +1516,7 @@ export const circuitClimates: CircuitClimate[] = [
       [8.8, 13.9, 3.7, 11.6, 1.8, 0.3]
     ]),
     caveat:
-      "The station is 26 km (16 miles) from the circuit at 663 m, so conditions at the circuit can differ.",
+      "The station is 16 miles (26 km) from the circuit at 663 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("USW00023169"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -1580,7 +1580,7 @@ export const circuitClimates: CircuitClimate[] = [
       [20.5, 24.4, 16.6, 9.6, 1.6, 0.2]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -1644,7 +1644,7 @@ export const circuitClimates: CircuitClimate[] = [
       [26.5, 28.4, 24.6, 302.9, 26.2, 9.9]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -1739,7 +1739,7 @@ export const circuitClimates: CircuitClimate[] = [
       [-1.2, 2.9, -5.2, 59.2, 8.1, 2]
     ]),
     caveat:
-      "The station is 25 km (16 miles) from the circuit at 232 m, so conditions at the circuit can differ.",
+      "The station is 16 miles (25 km) from the circuit at 232 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("USC00200032"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -1834,7 +1834,7 @@ export const circuitClimates: CircuitClimate[] = [
       [7.2, 9.5, 4.9, 68.2, 10.7, 2.1]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -1867,7 +1867,7 @@ export const circuitClimates: CircuitClimate[] = [
       [4.5, 9.5, -0.4, 47.4, 6, 1.2]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -1900,7 +1900,7 @@ export const circuitClimates: CircuitClimate[] = [
       [10.8, 15.2, 6.4, 37.4, 4.1, 1.2]
     ]),
     caveat:
-      "The station is 65 km (41 miles) from the circuit at 44 m, so conditions at the circuit can differ.",
+      "The station is 41 miles (65 km) from the circuit at 44 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("SP000009981"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -2026,7 +2026,7 @@ export const circuitClimates: CircuitClimate[] = [
       [27.8, 28.8, 26.8, 238.7, 25.2, 8]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -2059,7 +2059,7 @@ export const circuitClimates: CircuitClimate[] = [
       [25.2, 28.4, 22, 260.1, 24.6, 8.5]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -2092,7 +2092,7 @@ export const circuitClimates: CircuitClimate[] = [
       [17.2, 22.3, 12, 63.6, 7.9, 1.9]
     ]),
     caveat:
-      "The station is 34 km (21 miles) from the circuit at 52 m, so conditions at the circuit can differ.",
+      "The station is 21 miles (34 km) from the circuit at 52 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("ASN00086127"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -2156,7 +2156,7 @@ export const circuitClimates: CircuitClimate[] = [
       [0.3, 4, -3.5, 71, 8.8, 2.4]
     ]),
     caveat:
-      "The station is 35 km (22 miles) from the circuit at 290 m, so conditions at the circuit can differ.",
+      "The station is 22 miles (35 km) from the circuit at 290 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("USW00014777"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -2220,7 +2220,7 @@ export const circuitClimates: CircuitClimate[] = [
       [1.1, 4.1, -1.9, 39.7, 5.3, 1.4]
     ]),
     caveat:
-      "The station is 54 km (34 miles) from the circuit at 366 m, so conditions at the circuit can differ.",
+      "The station is 34 miles (54 km) from the circuit at 366 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("AU000016402"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -2377,7 +2377,7 @@ export const circuitClimates: CircuitClimate[] = [
       [21, 23.6, 18.3, 40.5, 6.7, 0.9]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -2410,7 +2410,7 @@ export const circuitClimates: CircuitClimate[] = [
       [22.5, 27.4, 17.6, 183.9, 22.5, 5.9]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -2443,7 +2443,7 @@ export const circuitClimates: CircuitClimate[] = [
       [7.3, 10.9, 3.6, 47.6, 6.7, 1.6]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -2476,7 +2476,7 @@ export const circuitClimates: CircuitClimate[] = [
       [5.4, 8.5, 2.4, 66.6, 11.5, 1.8]
     ]),
     caveat:
-      "The station is 38 km (24 miles) from the circuit at 63 m, so conditions at the circuit can differ.",
+      "The station is 24 miles (38 km) from the circuit at 63 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("UK000056225"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -2727,7 +2727,7 @@ export const circuitClimates: CircuitClimate[] = [
       [4.1, 8.5, -0.2, 74.8, 12.2, 1.9]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -2853,7 +2853,7 @@ export const circuitClimates: CircuitClimate[] = [
       [7.6, 11.8, 3.5, 70.4, 7.3, 2]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -2917,7 +2917,7 @@ export const circuitClimates: CircuitClimate[] = [
       [-2.1, 2, -6.2, 68.1, 9.4, 2.4]
     ]),
     caveat:
-      "The station is 25 km (16 miles) from the circuit at 350 m, so conditions at the circuit can differ.",
+      "The station is 16 miles (25 km) from the circuit at 350 m, so conditions at the circuit can differ.",
     sources: [ghcnStationSource("USC00301787"), NOAA_GHCND_DATASET],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY
@@ -3012,7 +3012,7 @@ export const circuitClimates: CircuitClimate[] = [
       [22.7, 24.9, 20.5, 10.7, 1.7, 0.3]
     ]),
     caveat:
-      "Modelled values for a grid cell about 50 km across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
+      "Modelled values for a grid cell about 31 miles (50 km) across, not a station reading. Rain-day counts from this kind of model usually run higher than a rain gauge records.",
     sources: [NASA_POWER_DAILY_POINT],
     verified_at: PACKING_VERIFIED_AT,
     review_by: CLIMATE_REVIEW_BY

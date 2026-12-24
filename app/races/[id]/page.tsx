@@ -15,6 +15,8 @@ import { notFound } from "next/navigation"
 import { RaceDetailsPage } from "@/components/races/RaceDetailsPage"
 import { loadRacePageContent } from "@/lib/load-race-page-content"
 import { RaceHeroIsland } from "@/components/races/race-hero-island"
+import { RaceCompanion } from "@/components/races/companion/race-companion"
+import { loadRaceCompanion } from "@/lib/companion/race-companion"
 import { F1SupportWeekendCard } from "@/components/races/f1-support-weekend-card"
 import { raceNightHero } from "@/data/circuit-photos"
 import { raceHeroMap } from "@/data/race-hero-maps"
@@ -393,7 +395,8 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
     reviewsResult,
     finishedRaceFollowOn,
     ticketsResult,
-    packagesResult
+    packagesResult,
+    companionData
   ] = await Promise.all([
     getRaceHistoryAction(raceRow.id),
     getPublicCoverageSummariesAction([raceRow.id]),
@@ -405,7 +408,18 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
       ? finishedRaceFollowOnFor(raceRow, asOf)
       : Promise.resolve(null),
     getRaceTicketsOnce(raceRow.id),
-    getRacePackagesAction(raceRow.id)
+    getRacePackagesAction(raceRow.id),
+    // A finished or cancelled race has nothing left to pack for.
+    raceHasFinished(raceRow, asOf) || raceRow.status === "cancelled"
+      ? Promise.resolve(null)
+      : loadRaceCompanion({
+          raceId: raceRow.id,
+          raceSlug: raceRow.slug,
+          raceDate: raceRow.date,
+          country: circuitData.country ?? raceRow.country ?? null,
+          circuitName: circuitData.name,
+          now: asOf
+        })
   ])
   const coverage =
     requireLoaded("getPublicCoverageSummariesAction", coverageResult)[0] ?? null
@@ -565,6 +579,7 @@ async function RaceDetailsLoaded({ id }: { id: string }) {
       raceFacts={pageContent.raceFacts}
       finishedRaceFollowOn={finishedRaceFollowOn}
       experience={experience}
+      companion={companionData ? <RaceCompanion data={companionData} /> : null}
       otherRace={
         siblingRace
           ? { href: racePagePath(siblingRace), name: siblingRace.name }

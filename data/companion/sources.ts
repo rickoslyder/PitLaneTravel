@@ -1536,7 +1536,6 @@ export const INMETRO_NBR_14136: Source = {
 
 export const WORLD_PLUGS_REFERENCE: Source = {
   url: "https://www.iec.ch/world-plugs",
-  publisher:
-    "International Electrotechnical Commission (IEC) World Plugs, the reference listing the world_plugs table follows",
+  publisher: "International Electrotechnical Commission (IEC) World Plugs",
   licence: "© IEC. Facts cited with attribution; page text not reproduced."
 }
