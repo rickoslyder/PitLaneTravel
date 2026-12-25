@@ -64,6 +64,23 @@ describe("parsePrice", () => {
     expect(parsePrice("From US$86")).toMatchObject({ amount: 86, from: true })
   })
 
+  it("reads HUF amounts with their prefix", () => {
+    expect(parsePrice("HUF 81,400")).toMatchObject({
+      amount: 81400,
+      currency: "HUF",
+      text: "HUF 81,400"
+    })
+    expect(parsePrice("HUF 311,100")).toMatchObject({
+      amount: 311100,
+      currency: "HUF",
+      text: "HUF 311,100"
+    })
+    expect(parsePrice("From HUF 81,400")).toMatchObject({
+      amount: 81400,
+      from: true
+    })
+  })
+
   it("returns null for anything it cannot read", () => {
     expect(parsePrice("Free")).toBeNull()
     expect(parsePrice("")).toBeNull()
@@ -1195,5 +1212,75 @@ describe("the price reader reads every stored price form", () => {
     const cost = tickets.gift.find(cell => cell.key === "cost")!.text
     expect(cost).toMatch(/CZK [\d,]+ for two/)
     expect(cost).not.toMatch(/CZK\d/)
+  })
+})
+
+describe("F1 store sell-out copy, December 25, 2026", () => {
+  const raceFor = (slug: string, name: string, date: string) => ({
+    slug,
+    name,
+    date,
+    weekend_start: date,
+    weekend_end: date
+  })
+  const build = (slug: string, name: string, date: string) =>
+    raceTicketsForRace({
+      race: raceFor(slug, name, date),
+      rows: [],
+      checked: RACE_TICKET_STATUS[slug],
+      storeOffer: null,
+      finished: false
+    })
+  const cell = (tickets: ReturnType<typeof build>, key: string) =>
+    tickets.gift.find(item => item.key === key)!.text
+
+  it("shows Hungary 2027 in forint", () => {
+    const tickets = build(
+      "hungarian-grand-prix-2027-f1-2027",
+      "Hungarian Grand Prix",
+      "2027-08-01T13:00:00.000Z"
+    )
+    expect(tickets.from?.text).toBe("HUF 81,400")
+    expect(tickets.from?.amount).toBe(81400)
+    expect(tickets.from?.currency).toBe("HUF")
+    const featured = tickets.sellers
+      .flatMap(seller => seller.products)
+      .find(product => product.id === tickets.featuredProductId)
+    expect(featured?.name).toBe("General admission, 3 days")
+    expect(featured?.priceText).toBe("HUF 81,400")
+    expect(
+      tickets.sellers
+        .flatMap(seller => seller.products)
+        .find(product => product.name.startsWith("Hungaroring grandstand"))
+        ?.priceText
+    ).toBe("HUF 311,100")
+    expect(cell(tickets, "cost")).toContain(
+      "General admission: HUF 162,800 for two."
+    )
+    expect(cell(tickets, "cost")).toContain(
+      "Hungaroring grandstand (main straight): HUF 622,200 for two."
+    )
+    expect(cell(tickets, "cost")).not.toMatch(/Chicane 3|US\$/)
+  })
+
+  it("shows Belgium 2027 in euros", () => {
+    const tickets = build(
+      "belgian-grand-prix-2027-f1-2027",
+      "Belgian Grand Prix",
+      "2027-07-25T13:00:00.000Z"
+    )
+    // Race-day admission sets "From": Sunday general admission, not the
+    // Friday and Saturday ticket in the €170 headline.
+    expect(tickets.from?.text).toBe("€215")
+    expect(tickets.from?.amount).toBe(215)
+    expect(tickets.from?.currency).toBe("€")
+    const prices = tickets.sellers
+      .flatMap(seller => seller.products)
+      .map(product => product.priceText)
+    expect(prices).toEqual(
+      expect.arrayContaining(["€170", "€215", "€245", "€365", "€410"])
+    )
+    expect(cell(tickets, "cost")).toContain("€430 for two")
+    expect(cell(tickets, "cost")).not.toContain("US$")
   })
 })

@@ -197,11 +197,11 @@ export interface BuildRaceTicketsInput {
 
 // A space may follow any prefix: the stored São Paulo lines read "R$ 132".
 const CURRENCY_PREFIX =
-  /^(?:US\$|C\$|A\$|NZ\$|HK\$|S\$|R\$|CZK|CHF|AED|SAR|QAR|JPY|[$€£¥])\s?/i
+  /^(?:US\$|C\$|A\$|NZ\$|HK\$|S\$|R\$|CZK|HUF|CHF|AED|SAR|QAR|JPY|[$€£¥])\s?/i
 
 /**
- * "US$55", "€65", "R$ 132" or "CZK 2,340 (€98)": the first price and its
- * prefix.
+ * "US$55", "€65", "R$ 132", "CZK 2,340 (€98)" or "HUF 81,400": the first
+ * price and its prefix.
  */
 export function parsePrice(
   text: string | null | undefined
@@ -630,10 +630,9 @@ function twoFor(amount: number, currency: string | null): string {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
       })
-  // A three-letter code keeps its space: "JPY 19,200", "CZK 5,980".
-  return /^[A-Z]{3}$/i.test(currency ?? "")
-    ? `${currency} ${formatted}`
-    : `${currency ?? ""}${formatted}`
+  // Letter codes read as "HUF 162,800" or "JPY 19,200"; symbols stay attached.
+  const gap = currency && /[A-Za-z]$/.test(currency) ? " " : ""
+  return `${currency ?? ""}${gap}${formatted}`
 }
 
 function giftBlock(input: {

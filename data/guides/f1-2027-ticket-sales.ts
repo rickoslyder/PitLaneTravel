@@ -87,17 +87,17 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Belgium (Jul 23–25)",
-    "onSaleDate": "On sale. No opening date published. On the F1 store (checked December 17, 2026) only the covered Gold 6 3-day grandstand and the Silver 6 4-day pass with the Thursday pit lane walk are sold out; the other 32 ticket types are on sale, from US$181.42 for Bronze general admission (Friday and Saturday)",
+    "onSaleDate": "On sale. No opening date published. On the F1 store (checked December 25, 2026) 4 of 34 ticket types are sold out: the covered Gold 6 3-day grandstand, the Silver 6 4-day pass with the Thursday pit lane walk, the 17-27 grandstand (€295) and the Combes 1 grandstand (€475). The other 30 ticket types are on sale, from €170 for Bronze general admission (Friday and Saturday)",
     "seller": "Spa-Francorchamps",
     "status": "On sale: **Confirmed**. Date: not stated",
-    "source": "[spagrandprix.com](https://www.spagrandprix.com/en/ticketing); F1 store \"Shop now\" · Nov 2; [F1 store Belgium listing](https://ticketing.formula1.com/tickets/en/belgium/general-admission-f1-spa-francorchamps) · Dec 17"
+    "source": "[spagrandprix.com](https://www.spagrandprix.com/en/ticketing); F1 store \"Shop now\" · Nov 2; [F1 store Belgium listing](https://ticketing.formula1.com/tickets/en/belgium/general-admission-f1-spa-francorchamps) · Dec 25"
   },
   {
     "race": "Hungary (Jul 30–Aug 1)",
-    "onSaleDate": "On sale, with some lines marked \"Sold out\" and some \"Last tickets\" (checked Dec 13, 2026). Opening date: Not listed yet. On the F1 store (checked December 17, 2026) 16 of 19 3-day products are sold out; the Hungaroring grandstand (US$904.75), Chicane 3 (US$431.58) and general admission (US$236.73) remain",
+    "onSaleDate": "On sale, with some lines marked \"Sold out\" and some \"Last tickets\" (checked Dec 13, 2026). Opening date: Not listed yet. On the F1 store (checked December 25, 2026) 17 of 19 3-day products are sold out, including Chicane 3; only the Hungaroring grandstand (HUF 311,100) and general admission (HUF 81,400) remain, with 10 left of each",
     "seller": "Hungaroring (official ticket shop, linked from the circuit site)",
     "status": "On sale: **Confirmed**. Opening date: Not listed yet",
-    "source": "[gpticketshop.hu](https://gpticketshop.hu) · Dec 13; [F1 store Hungary listing](https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring) · Dec 17"
+    "source": "[gpticketshop.hu](https://gpticketshop.hu) · Dec 13; [F1 store Hungary listing](https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring) · Dec 25"
   },
   {
     "race": "Italy (Sep 3–5, sprint)",
