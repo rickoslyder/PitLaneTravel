@@ -98,7 +98,7 @@ describe("guide content loader", () => {
     }
     expect(getGuide("which-race-first-2027")?.publishedAt).toBe("2026-10-31")
     expect(getGuide("f1-2027-ticket-on-sale-dates")?.updatedAt).toBe(
-      "2026-12-24"
+      "2026-12-25"
     )
   })
 
