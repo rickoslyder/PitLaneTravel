@@ -196,9 +196,9 @@ export interface BuildRaceTicketsInput {
 }
 
 const CURRENCY_PREFIX =
-  /^(?:US\$|C\$|A\$|NZ\$|HK\$|S\$|R\$|CZK\s?|CHF\s?|AED\s?|SAR\s?|QAR\s?|[$€£¥])/i
+  /^(?:US\$|C\$|A\$|NZ\$|HK\$|S\$|R\$|CZK\s?|HUF\s?|CHF\s?|AED\s?|SAR\s?|QAR\s?|[$€£¥])/i
 
-/** "US$55" or "€65" or "CZK 2,340 (€98)": the first price and its prefix. */
+/** "US$55" or "€65" or "CZK 2,340 (€98)" or "HUF 81,400": the first price and its prefix. */
 export function parsePrice(
   text: string | null | undefined
 ): { amount: number; currency: string; text: string; from: boolean } | null {
@@ -619,7 +619,9 @@ function twoFor(amount: number, currency: string | null): string {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
       })
-  return `${currency ?? ""}${formatted}`
+  // Letter codes read as "HUF 162,800"; symbols stay attached: "€1,320".
+  const gap = currency && /[A-Za-z]$/.test(currency) ? " " : ""
+  return `${currency ?? ""}${gap}${formatted}`
 }
 
 function giftBlock(input: {
