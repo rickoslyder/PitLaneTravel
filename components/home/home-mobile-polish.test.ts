@@ -260,3 +260,12 @@ describe("homepage credit links, consent bar and dark band", () => {
     )
   })
 })
+
+describe("home page dark band text", () => {
+  it("keeps the small note light on the ink background", () => {
+    // Without this rule the note takes the dark muted text colour.
+    expect(rule(css("home.css"), ".hp-ink .rg-small")).toContain(
+      "color: #bdb5a8;"
+    )
+  })
+})

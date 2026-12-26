@@ -766,7 +766,10 @@ a.hp-next:focus-visible,
   color: var(--rg-on-ink-muted);
 }
 
-.hp-ink .rg-small,
+.hp-ink .rg-small {
+  color: #bdb5a8;
+}
+
 .hp-seats {
   display: grid;
   gap: 24px;
