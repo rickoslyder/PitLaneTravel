@@ -509,7 +509,10 @@ export function RaceDetailsPage({
             glance: (
               <>
                 {summary ? (
-                  <p data-race-summary="" className="max-w-measure">
+                  <p
+                    data-race-summary=""
+                    className="max-w-measure mb-6 last:mb-0"
+                  >
                     {summary}
                   </p>
                 ) : null}
@@ -574,7 +577,10 @@ export function RaceDetailsPage({
             <ErrorBoundary>
               <div className="space-y-8">
                 {summary ? (
-                  <p data-race-summary="" className="max-w-measure">
+                  <p
+                    data-race-summary=""
+                    className="max-w-measure mb-6 last:mb-0"
+                  >
                     {summary}
                   </p>
                 ) : null}
