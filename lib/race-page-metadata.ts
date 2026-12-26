@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import { raceShareTitle } from "@/lib/race-share-card"
 import { seriesDisplayName, type SeriesDisplayInput } from "@/lib/series"
 
@@ -36,6 +37,27 @@ export interface RacePageCopy {
  * The title uses the race name. Series labels come from the race's series,
  * never a hardcoded "F1".
  */
+/**
+ * Add the JSON twin's `<link rel="alternate" type="application/json">` to a
+ * race page's alternates metadata. Races without a slug have no twin URL, so
+ * their alternates stay unchanged.
+ */
+export function racePageAlternates(
+  alternates: Metadata["alternates"],
+  slug: string | null | undefined
+): Metadata["alternates"] {
+  const trimmed = slug?.trim()
+  if (!trimmed) return alternates
+  const href = `/races/${trimmed}.json`
+  return {
+    ...alternates,
+    types: {
+      ...(alternates && "types" in alternates ? alternates.types : undefined),
+      "application/json": href
+    }
+  }
+}
+
 export function buildRacePageMetadata(input: RacePageCopyInput): RacePageCopy {
   const title = `${input.raceName}: Race Weekend Guide`
   const seriesHeading = seriesDisplayName(input.series)
