@@ -77,15 +77,15 @@ for (const viewport of VIEWPORTS) {
           }, theme)
           const response = await page.goto(route)
           expect(response?.ok()).toBeTruthy()
-          await page.waitForLoadState("networkidle")
-          // The first-visit bar has its own layout checks in accessibility.
-          const decline = page.getByRole("button", {
-            name: "Reject non-essential"
-          })
-          if (await decline.isVisible()) await decline.click()
-          await expect(
-            page.locator("[data-analytics-consent-bar]")
-          ).toBeHidden()
+          // The first-visit bar has its own layout checks in accessibility. It
+          // is drawn by the client, so it also shows the page has hydrated.
+          // Network idle is not used: some pages never reach it on CI.
+          const bar = page.locator("[data-analytics-consent-bar]")
+          await expect(bar).toBeVisible()
+          await page
+            .getByRole("button", { name: "Reject non-essential" })
+            .click()
+          await expect(bar).toBeHidden()
 
           // A button or a credit link inside a link is invalid and unusable.
           await expect(
