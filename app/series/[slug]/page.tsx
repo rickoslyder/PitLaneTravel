@@ -313,7 +313,7 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
               </Link>
             </div>
             <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {seriesGuides.slice(0, 6).map(item => (
+              {seriesGuides.slice(0, 8).map(item => (
                 <li key={item.guide.slug} className="flex">
                   <GuideCard
                     guide={item.guide}

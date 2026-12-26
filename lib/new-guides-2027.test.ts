@@ -40,10 +40,10 @@ const WEC_INTERNAL = [
   "/guides/f1-2027-ticket-on-sale-dates",
   "/guides/two-races-one-trip-2027",
   "/guides/which-race-first-2027",
-  "/races/24-hours-of-le-mans-2026-wec-2026",
-  "/races/6-hours-of-fuji-2026-wec-2026",
-  "/races/6-hours-of-imola-2026-wec-2026",
-  "/races/lone-star-le-mans-2026-wec-2026",
+  "/races/24-hours-of-le-mans-2027-wec-2027",
+  "/races/6-hours-of-fuji-2027-wec-2027",
+  "/races/6-hours-of-imola-2027-wec-2027",
+  "/races/lone-star-le-mans-2027-wec-2027",
   "/races/totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027",
   "/series/wec"
 ]
@@ -53,6 +53,7 @@ const BAKU_INTERNAL = [
   "/guides/f1-2027-ticket-on-sale-dates",
   "/guides/which-race-first-2027",
   "/races/azerbaijan-grand-prix-2026-f1-2026",
+  "/races/azerbaijan-grand-prix-2027-f1-2027",
   "/series/f1"
 ]
 
