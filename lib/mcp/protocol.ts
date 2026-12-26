@@ -23,7 +23,7 @@ export const SUPPORTED_PROTOCOL_VERSIONS = [
 
 export const SERVER_INFO = {
   name: "pit-lane-travel",
-  title: "Pit Lane Travel",
+  title: "PitLane Travel",
   version: "1.0.0"
 }
 
