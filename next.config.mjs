@@ -92,6 +92,16 @@ const nextConfig = {
   // posthog-js is prebuilt, so browserslist cannot remove the Math.trunc
   // polyfill Lighthouse reports from its chunk. The loader drops that
   // assignment only.
+  async rewrites() {
+    return [
+      // The JSON twin of a race page: /races/<slug>.json is served by the
+      // dedicated twin handler, never by the raw race row API.
+      {
+        source: "/races/:slug.json",
+        destination: "/race-json/:slug"
+      }
+    ]
+  },
   async redirects() {
     return [
       {
