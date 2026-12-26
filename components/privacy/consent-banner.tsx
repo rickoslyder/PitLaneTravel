@@ -7,14 +7,10 @@ import {
   type AnalyticsConsentStatus
 } from "@/lib/analytics-consent"
 
-/* Accept and Reject share one box (size, type, border width) and differ only in
-   fill: brand for Accept, full-contrast ink outline for Reject. */
-const actionBaseClassName =
-  "inline-flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-md border px-2 py-1 text-[0.8125rem] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-3 sm:text-sm"
-
-const primaryActionClassName = `${actionBaseClassName} border-brand bg-brand text-brand-foreground hover:bg-brand-hover`
-
-const secondaryActionClassName = `${actionBaseClassName} border-foreground bg-background text-foreground hover:bg-accent`
+/* Every consent choice uses this one outlined style, so accepting is never
+   more prominent than rejecting. */
+const actionClassName =
+  "inline-flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-md border border-foreground bg-background px-2 py-1 text-[0.8125rem] font-semibold text-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-3 sm:text-sm"
 
 const settingsClassName =
   "inline-flex min-h-6 items-center rounded-md py-1 text-sm font-medium text-foreground underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
@@ -188,14 +184,14 @@ export function ConsentBannerView({
             >
               <button
                 type="button"
-                className={primaryActionClassName}
+                className={actionClassName}
                 onClick={onAccept}
               >
                 Accept analytics
               </button>
               <button
                 type="button"
-                className={secondaryActionClassName}
+                className={actionClassName}
                 onClick={onReject}
               >
                 Reject non-essential
@@ -232,7 +228,7 @@ export function ConsentBannerView({
                   {status === "granted" ? (
                     <button
                       type="button"
-                      className={secondaryActionClassName}
+                      className={actionClassName}
                       onClick={onWithdraw}
                     >
                       Withdraw analytics consent
@@ -240,7 +236,7 @@ export function ConsentBannerView({
                   ) : (
                     <button
                       type="button"
-                      className={primaryActionClassName}
+                      className={actionClassName}
                       onClick={onAccept}
                     >
                       Accept analytics

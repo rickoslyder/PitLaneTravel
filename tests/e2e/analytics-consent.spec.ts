@@ -340,8 +340,7 @@ async function assertNoHorizontalOverflow(
   )
 }
 
-/** Accept is brand-filled and Reject outlined, in boxes of the same size. */
-async function assertEqualSizedActions(page: Page): Promise<void> {
+async function assertEqualActionProminence(page: Page): Promise<void> {
   const accept = page.getByRole("button", {
     name: "Accept analytics",
     exact: true
@@ -352,11 +351,9 @@ async function assertEqualSizedActions(page: Page): Promise<void> {
   })
   await expect(accept).toBeVisible()
   await expect(reject).toBeVisible()
-  const typeOf = (node: Element) => {
-    const style = getComputedStyle(node)
-    return `${style.fontSize} ${style.fontWeight} ${style.borderTopWidth}`
-  }
-  expect(await accept.evaluate(typeOf)).toBe(await reject.evaluate(typeOf))
+  expect(await accept.getAttribute("class")).toBe(
+    await reject.getAttribute("class")
+  )
   const acceptBox = await accept.boundingBox()
   const rejectBox = await reject.boundingBox()
   expect(acceptBox, "Accept analytics geometry").toBeTruthy()
@@ -539,7 +536,7 @@ async function assertConsentBarClearsHero(
     return "clear"
   })
   expect(bottomNav, `${label} mobile bottom nav`).toBe("clear")
-  await assertEqualSizedActions(page)
+  await assertEqualActionProminence(page)
   await assertNoHorizontalOverflow(page, label)
 }
 
@@ -755,7 +752,7 @@ test.describe("analytics consent", () => {
     await gotoHome(page)
 
     await assertFirstVisitBanner(page)
-    await assertEqualSizedActions(page)
+    await assertEqualActionProminence(page)
     await assertProgressierChromeIsAbsent(page)
     expect(await readConsentRaw(page)).toBeNull()
     await assertNoVendorSurface(page, requests, "first visit desktop")
@@ -777,7 +774,7 @@ test.describe("analytics consent", () => {
 
     await page.setViewportSize(MOBILE)
     await assertFirstVisitBanner(page)
-    await assertEqualSizedActions(page)
+    await assertEqualActionProminence(page)
     await assertProgressierChromeIsAbsent(page)
     expect(await readConsentRaw(page)).toBeNull()
     await assertNoVendorSurface(page, requests, "first visit mobile")
