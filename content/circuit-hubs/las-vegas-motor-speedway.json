@@ -1,0 +1,133 @@
+{
+  "slug": "las-vegas-motor-speedway",
+  "sources": [
+    "https://www.lvms.com/",
+    "https://www.lvms.com/fans/directions/",
+    "https://www.lvms.com/fans/faq/",
+    "https://www.lvms.com/tracks/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Harry Reid International Airport",
+        "code": "LAS",
+        "distance": "about 24.8 km (15.4 miles)",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Las Vegas",
+        "summary": "The speedway is about 10 miles (16 km) north of downtown Las Vegas."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Las Vegas Motor Speedway is in Las Vegas, Nevada. The address is 7000 Las Vegas Blvd. North, Las Vegas, NV 89115. The 1.5-mile (2.4 km) tri-oval has 20-degree banked turns. Speedway Motorsports operates the track. It hosts the Pennzoil 400 on March 21, 2027 and the South Point 400 on October 10, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Harry Reid International Airport (LAS)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "label": "From the south",
+              "text": "Follow I-15 North to Exit 54 (Speedway Blvd). The speedway is about 10 miles (16 km) north of downtown Las Vegas; Las Vegas Boulevard North is an alternative route."
+            },
+            {
+              "label": "From the north",
+              "text": "Follow I-15 South to Exit 54 (Speedway Blvd)."
+            },
+            {
+              "label": "From Henderson and southeast valley",
+              "text": "Take US 95 North to Las Vegas Blvd, follow Las Vegas Blvd North to the speedway and use Entry 3 for public parking."
+            },
+            {
+              "label": "From northwest valley",
+              "text": "Take the CC 215 Beltway east to I-15 North, take Exit 54, stay in either of the left two lanes on the exit ramp and continue straight across Speedway Blvd into the Blue Lot."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "label": "General parking",
+              "text": "Free parking surrounds the speedway in the Blue and Brown Lots."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Las Vegas",
+          "body": "The speedway is about 10 miles (16 km) north of downtown Las Vegas."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at las-vegas-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "las-vegas-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at las-vegas-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near las-vegas-motor-speedway",
+      "src": null
+    }
+  ]
+}

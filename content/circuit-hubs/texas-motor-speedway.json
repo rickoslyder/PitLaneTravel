@@ -1,0 +1,126 @@
+{
+  "slug": "texas-motor-speedway",
+  "sources": [
+    "https://www.texasmotorspeedway.com/",
+    "https://www.texasmotorspeedway.com/fans/directions-parking/",
+    "https://www.texasmotorspeedway.com/fans/",
+    "https://www.texasmotorspeedway.com/fans/lodging/",
+    "https://www.texasmotorspeedway.com/media/track-facts/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Dallas Fort Worth International Airport",
+        "code": "DFW",
+        "distance": "about 27.8 km (17.3 miles)",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Northlake / Trophy Club, Texas",
+        "summary": "Nearby hotels sit in Northlake (from 1.3 miles / 2.1 km from Texas Motor Speedway), Trophy Club and Roanoke."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Texas Motor Speedway is in Fort Worth, Texas. The address is 3545 Lone Star Cir, Fort Worth, TX 76177. The 1.5-mile (2.4 km) oval has 20-degree banking in Turns 1 and 2 and 24 degrees in Turns 3 and 4. Speedway Motorsports operates the track. It hosts the Würth 400 presented by Liqui Moly on May 2, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Dallas Fort Worth International Airport (DFW)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "label": "From I-35W via Highway 114",
+              "text": "Take the Highway 114 exit west for 1.25 miles (2.0 km), turn right on Jarrett Drive, left at the Victory Circle stop sign, drive 0.75 miles (1.2 km) to the Petty Place entrance, then turn right for 0.5 miles (0.8 km) to Preferred Parking."
+            },
+            {
+              "label": "From I-35W via Earnhardt Blvd",
+              "text": "Take the Earnhardt Blvd exit west for 2.5 miles (4.0 km) around the speedway to the Petty Place entrance, then turn left for 0.5 miles (0.8 km) to Preferred Parking."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "label": "General parking",
+              "text": "Most parking at Texas Motor Speedway is free during major events."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Northlake / Trophy Club, Texas",
+          "body": "Nearby hotels sit in Northlake (from 1.3 miles / 2.1 km from Texas Motor Speedway), Trophy Club and Roanoke."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at texas-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "texas-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at texas-motor-speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near texas-motor-speedway",
+      "src": null
+    }
+  ]
+}

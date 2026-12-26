@@ -1,0 +1,134 @@
+{
+  "slug": "michigan-international-speedway",
+  "sources": [
+    "https://www.mispeedway.com/",
+    "https://web.archive.org/web/20251013030125id_/https://www.mispeedway.com/directions/",
+    "https://web.archive.org/web/20250429013557id_/https://www.mispeedway.com/hotels/",
+    "https://web.archive.org/web/20260517201235id_/https://www.mispeedway.com/about-us/",
+    "https://web.archive.org/web/20260921020722id_/https://www.mispeedway.com/track-facts/"
+  ],
+  "keyFacts": {
+    "nearestAirports": [
+      {
+        "name": "Detroit Metropolitan Airport",
+        "code": "DTW",
+        "distance": "about 75 km (47 miles)",
+        "note": "Hire a car or take a rideshare.",
+        "distanceSource": "editorial",
+        "overridesStoredDistance": true
+      }
+    ],
+    "transitOptions": [
+      "By road",
+      "Parking"
+    ],
+    "stayAreas": [
+      {
+        "name": "Jackson, Michigan area",
+        "summary": "Preferred hotels are concentrated in Jackson, MI, with additional options in Adrian, Battle Creek and Brooklyn, MI. On Location is the official travel package provider."
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "getting-there",
+      "label": "Getting there",
+      "intro": "Michigan International Speedway is in Brooklyn, Michigan. The two-mile (3.2 km) D-shaped oval has 18-degree banking and 73-foot-wide (22 m) turns. It hosts the Firekeepers Casino 400 on June 20, 2027. Checked December 15, 2026.",
+      "notice": null,
+      "cards": [
+        {
+          "id": "nearest-airport",
+          "title": "Nearest airport",
+          "intro": null,
+          "items": [
+            {
+              "label": "Detroit Metropolitan Airport (DTW)",
+              "text": "Hire a car or take a rideshare."
+            }
+          ],
+          "body": null,
+          "kind": "airports"
+        },
+        {
+          "id": "by-road",
+          "title": "By road",
+          "intro": null,
+          "items": [
+            {
+              "label": "From the east (Ann Arbor / Detroit)",
+              "text": "If travelling from the east, take US-12 West toward Michigan International Speedway and continue past M-50 until directed into Lots 8, 9 or 14."
+            },
+            {
+              "label": "From the south (Adrian / Toledo)",
+              "text": "If travelling from the south, take M-52 North to M-50, turn left (west) onto M-50 to US-12, then turn west onto US-12 until directed into Lots 8, 9 or 14."
+            },
+            {
+              "label": "From the west (Coldwater / South Bend)",
+              "text": "If travelling from the west, take US-12 East toward Michigan International Speedway until directed into Lot 11."
+            },
+            {
+              "label": "Infield lots",
+              "text": "Infield parking (Suite, Paddock, Victory Lane Club, Competition and Media) enters via the main entrance and routes through Lot 10."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "label": "Getting around on race weekend",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "parking",
+          "title": "Parking",
+          "intro": null,
+          "items": [
+            {
+              "label": "Day parking",
+              "text": "Day parking on Michigan International Speedway property is free."
+            }
+          ],
+          "body": null
+        }
+      ]
+    },
+    {
+      "id": "where-to-stay",
+      "label": "Where to stay",
+      "intro": null,
+      "notice": null,
+      "cards": [
+        {
+          "id": "stay-0",
+          "title": "Jackson, Michigan area",
+          "body": "Preferred hotels are concentrated in Jackson, MI, with additional options in Adrian, Battle Creek and Brooklyn, MI. On Location is the official travel package provider."
+        }
+      ]
+    }
+  ],
+  "imageSlots": [
+    {
+      "id": "getting-there",
+      "alt": "Getting there at michigan-international-speedway",
+      "src": null
+    },
+    {
+      "id": "overview",
+      "alt": "michigan-international-speedway",
+      "src": null
+    },
+    {
+      "id": "getting-around-on-race-weekend",
+      "alt": "Getting around at michigan-international-speedway",
+      "src": null
+    },
+    {
+      "id": "where-to-stay",
+      "alt": "Where to stay near michigan-international-speedway",
+      "src": null
+    }
+  ]
+}
