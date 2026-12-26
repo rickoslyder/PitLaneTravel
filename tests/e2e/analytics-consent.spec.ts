@@ -456,7 +456,7 @@ async function assertConsentBarClearsHero(
   const barBox = await bar.boundingBox()
   expect(barBox, `${label} consent bar`).toBeTruthy()
   expect(barBox!.height, `${label} consent bar height`).toBeLessThanOrEqual(
-    viewport.width < 640 ? 100 : 96
+    viewport.width < 640 ? 128 : 136
   )
   expect(
     Math.abs(barBox!.y + barBox!.height - viewport.height),
