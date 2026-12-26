@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 54" width="320" height="176.33" class="plug-diagram" data-plug-type="K" data-plug-view="pair" role="img" aria-labelledby="k-pair-title k-pair-desc"><title id="k-pair-title">Type K socket and DS 107-2-D1 plug side by side at the same scale</title>
+<desc id="k-pair-desc">Left: Type K socket with two round holes above a D-shaped earth hole ringed in copper. Right: the pin face of a Type K plug, a rounded body 34 by 38 mm with two round pins 4.8 mm across, 19 mm apart, and a D-shaped copper earth pin 13 mm below them, lining up with the holes. Dashed copper guides mark the two pin rows.</desc>
+<style>/* Theming (see SPEC.md): light by default; dark on OS preference or under .dark / [data-theme=dark]; .light beats the OS. */
+.plug-diagram{--plug-plate:#FCFBF8;--plug-recess:#EAE3D7;--plug-stroke:#1C1916;--plug-muted:#6B6258;--plug-hole:#1C1916;--plug-accent:#8B5A2E;--plug-ring:var(--plug-muted)}
+@media (prefers-color-scheme:dark){.plug-diagram:not(.light *,[data-theme=light] *,.light,[data-theme=light]){--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}}
+.dark .plug-diagram,[data-theme=dark] .plug-diagram,.plug-diagram.dark,.plug-diagram[data-theme=dark]{--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}</style>
+<g id="k-pair-guides"><path d="M0.6 19.9H97.4" fill="none" stroke="var(--plug-accent)" stroke-opacity="0.55" stroke-width="0.38" stroke-dasharray="2.2 1.5"/>
+<path d="M0.6 32.9H97.4" fill="none" stroke="var(--plug-accent)" stroke-opacity="0.55" stroke-width="0.38" stroke-dasharray="2.2 1.5"/></g>
+<g id="k-pair-socket" transform="translate(27 27)"><g id="k-pair-socket-plate"><rect x="-25" y="-25" width="50" height="50" rx="9" fill="var(--plug-plate)" stroke="var(--plug-stroke)" stroke-width="0.76"/>
+<rect x="-22.84" y="-22.84" width="45.68" height="45.68" rx="6.84" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.38"/></g>
+<g id="k-pair-socket-apertures"><g id="k-pair-socket-ap-n" data-contact="N" data-role="neutral"><circle cx="9.5" cy="-7.1" r="2.98" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="9.5" cy="-7.1" r="2.6" fill="var(--plug-hole)"/>
+<path d="M11.62 -6.33A2.26 2.26 0 0 1 10.27 -4.98" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="k-pair-socket-ap-l" data-contact="L" data-role="line"><circle cx="-9.5" cy="-7.1" r="2.98" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="-9.5" cy="-7.1" r="2.6" fill="var(--plug-hole)"/>
+<path d="M-7.38 -6.33A2.26 2.26 0 0 1 -8.73 -4.98" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="k-pair-socket-ap-e" data-contact="E" data-role="earth"><path d="M4.03 4.37V5.9a4.03 4.03 0 0 1 -8.06 0V4.37Z" fill="var(--plug-accent)" fill-opacity="0.6"/>
+<path d="M3.65 4.75V5.9a3.65 3.65 0 0 1 -7.3 0V4.75Z" fill="var(--plug-hole)"/>
+<path d="M3.11 7.03A3.31 3.31 0 0 1 1.13 9.01" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g id="k-pair-plug" transform="translate(79 19.9)"><g id="k-pair-plug-body"><rect x="-17" y="-11.9" width="34" height="38" rx="8" fill="var(--plug-recess)" stroke="var(--plug-stroke)" stroke-width="0.76"/>
+<rect x="-14.84" y="-9.74" width="29.68" height="33.68" rx="5.84" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.38"/></g>
+<g id="k-pair-plug-pins"><circle cx="9.5" cy="0" r="2.4" fill="var(--plug-stroke)" data-contact="L" data-role="line"/>
+<circle cx="-9.5" cy="0" r="2.4" fill="var(--plug-stroke)" data-contact="N" data-role="neutral"/>
+<path d="M3.25 12.25V13a3.25 3.25 0 0 1 -6.5 0V12.25Z" fill="var(--plug-accent)" data-contact="E" data-role="earth"/></g></g></svg>

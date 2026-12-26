@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 99.3 54" width="320" height="174.02" class="plug-diagram" data-plug-type="C" data-plug-view="pair" role="img" aria-labelledby="c-pair-title c-pair-desc"><title id="c-pair-title">Type C socket and Europlug side by side at the same scale</title>
+<desc id="c-pair-desc">Left: Type C socket with two round holes 19 mm apart. Right: the pin face of a Europlug, a flat hexagonal body 35.3 by 13.7 mm with two round pins 4 mm across, 19 mm apart, lining up with the holes. A dashed copper guide marks the shared pin line.</desc>
+<style>/* Theming (see SPEC.md): light by default; dark on OS preference or under .dark / [data-theme=dark]; .light beats the OS. */
+.plug-diagram{--plug-plate:#FCFBF8;--plug-recess:#EAE3D7;--plug-stroke:#1C1916;--plug-muted:#6B6258;--plug-hole:#1C1916;--plug-accent:#8B5A2E;--plug-ring:var(--plug-muted)}
+@media (prefers-color-scheme:dark){.plug-diagram:not(.light *,[data-theme=light] *,.light,[data-theme=light]){--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}}
+.dark .plug-diagram,[data-theme=dark] .plug-diagram,.plug-diagram.dark,.plug-diagram[data-theme=dark]{--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}</style>
+<g id="c-pair-guides"><path d="M0.6 27H98.7" fill="none" stroke="var(--plug-accent)" stroke-opacity="0.55" stroke-width="0.38" stroke-dasharray="2.2 1.5"/></g>
+<g id="c-pair-socket" transform="translate(27 27)"><g id="c-pair-socket-plate"><circle cx="0" cy="0" r="25" fill="var(--plug-plate)" stroke="var(--plug-stroke)" stroke-width="0.76"/>
+<circle cx="0" cy="0" r="22.84" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.38"/></g>
+<g id="c-pair-socket-well"><defs><path d="M-17.29 0.71A1 1 0 0 1 -17.29 -0.71L-11.04 -6.96A1 1 0 0 1 -10.34 -7.25L10.34 -7.25A1 1 0 0 1 11.04 -6.96L17.29 -0.71A1 1 0 0 1 17.29 0.71L11.04 6.96A1 1 0 0 1 10.34 7.25L-10.34 7.25A1 1 0 0 1 -11.04 6.96Z" id="c-pair-socket-well-shape"/><clipPath id="c-pair-socket-well-clip"><use href="#c-pair-socket-well-shape"/></clipPath></defs>
+<use href="#c-pair-socket-well-shape" fill="var(--plug-recess)"/>
+<g clip-path="url(#c-pair-socket-well-clip)" fill="none" stroke-width="0.76"><use href="#c-pair-socket-well-shape" transform="translate(0.42 0.42)" stroke="var(--plug-hole)" stroke-opacity="0.18"/>
+<use href="#c-pair-socket-well-shape" transform="translate(-0.42 -0.42)" stroke="var(--plug-plate)" stroke-opacity="0.85"/></g></g>
+<g id="c-pair-socket-apertures"><g id="c-pair-socket-ap-n" data-contact="N" data-role="neutral"><circle cx="-9.5" cy="0" r="2.78" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="-9.5" cy="0" r="2.4" fill="var(--plug-hole)"/>
+<path d="M-7.56 0.7A2.06 2.06 0 0 1 -8.8 1.94" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="c-pair-socket-ap-l" data-contact="L" data-role="line"><circle cx="9.5" cy="0" r="2.78" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="9.5" cy="0" r="2.4" fill="var(--plug-hole)"/>
+<path d="M11.44 0.7A2.06 2.06 0 0 1 10.2 1.94" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g id="c-pair-plug" transform="translate(79.65 27)"><g id="c-pair-plug-body"><path d="M-17.65 0L-10.8 -6.85L10.8 -6.85L17.65 0L10.8 6.85L-10.8 6.85Z" fill="var(--plug-recess)" stroke="var(--plug-stroke)" stroke-width="0.76"/>
+<path d="M-14.6 0L-9.91 -4.69L9.91 -4.69L14.6 0L9.91 4.69L-9.91 4.69Z" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.38"/></g>
+<g id="c-pair-plug-pins"><circle cx="-9.5" cy="0" r="2" fill="var(--plug-stroke)" data-contact="L" data-role="line"/>
+<circle cx="9.5" cy="0" r="2" fill="var(--plug-stroke)" data-contact="N" data-role="neutral"/></g></g></svg>

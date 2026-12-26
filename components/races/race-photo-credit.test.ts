@@ -168,6 +168,37 @@ describe("RacePhotoCredit", () => {
     expect(css).toMatch(/max-width:\s*min\(\s*100%\s*,\s*12rem\s*\)/)
   })
 
+  it("credits a locator map as OpenStreetMap map data, never as a photograph", () => {
+    const html = renderToStaticMarkup(
+      createElement(RacePhotoCredit, {
+        credit: {
+          kind: "map",
+          author: "OpenStreetMap contributors",
+          licence: "ODbL",
+          licenceUrl: "https://opendatacommons.org/licenses/odbl/",
+          commonsUrl: "https://www.openstreetmap.org/copyright",
+          sourceName: "OpenStreetMap"
+        }
+      })
+    )
+    expect(html).toContain(
+      '<span class="min-w-0">© OpenStreetMap contributors, ODbL</span>'
+    )
+    expect(html).toContain(
+      "Show map credit. Map data © OpenStreetMap contributors, ODbL"
+    )
+    expect(html).toContain(
+      'href="https://www.openstreetmap.org/copyright" class="underline underline-offset-2" rel="noopener noreferrer" target="_blank">OpenStreetMap contributors</a>'
+    )
+    expect(html).toContain(
+      'href="https://opendatacommons.org/licenses/odbl/" class="underline underline-offset-2" rel="license noopener noreferrer" target="_blank">ODbL</a>'
+    )
+    expect(html).not.toContain("Photo:")
+    expect(html).not.toContain("photograph")
+    expect(html).not.toContain("Wikimedia Commons")
+    expect(html).not.toContain("cropped")
+  })
+
   it("lets the credit wrap instead of clipping it", () => {
     const css = readFileSync(
       path.join(process.cwd(), "styles/race-photo-credit.css"),

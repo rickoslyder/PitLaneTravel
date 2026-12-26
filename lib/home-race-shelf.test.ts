@@ -82,6 +82,21 @@ describe("home race shelf", () => {
     ).toBe("venue")
   })
 
+  it("never puts a locator map on the shelf, where only venue photographs go", () => {
+    expect(
+      raceCardPhotoKind("/images/race-heroes/sanya-haitang-map-wide-light.webp")
+    ).toBe("map")
+    const mapRace = {
+      ...race("sanya", "formula-e", "2027-01-01", "Sanya Street Circuit"),
+      slug: "sanya-e-prix-2027-formula-e-2027"
+    } as unknown as RaceWithCircuitAndSeries
+    const cards = buildHomeShelf([mapRace]).tabs.flatMap(tab => tab.cards)
+    expect(cards.length).toBeGreaterThan(0)
+    for (const card of cards) {
+      expect(card.media.kind).not.toBe("photo")
+    }
+  })
+
   it("shows no chip without a checked status, and never says coming soon", () => {
     expect(homeTicketStatus({ slug: "no-such-race" }, true)).toBeNull()
     for (const tab of buildHomeShelf(races).tabs) {

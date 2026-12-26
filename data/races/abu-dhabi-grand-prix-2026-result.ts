@@ -9,7 +9,7 @@
 
 export const ABU_DHABI_2026_RACE_SLUG = "abu-dhabi-grand-prix-2026-f1-2026"
 
-export const RESULT_STATUS_LABEL = "Final result, subject to appeal."
+export const RESULT_STATUS_LABEL = "Final result."
 
 export type ChampionshipDriverRow = {
   position: number
@@ -133,9 +133,9 @@ export const ABU_DHABI_2026_RACE_RESULT = {
 } as const
 
 export const ABU_DHABI_2026_WHAT_HAPPENED =
-  "Verstappen took the lead on the penultimate lap. There were two virtual safety-car periods: one early on, after Arvid Lindblad (Racing Bulls) retired following a collision with Pierre Gasly, and another when Gabriel Bortoleto (Audi) stopped. Valtteri Bottas (Cadillac) also retired, with a suspected hydraulics issue. There was no full safety car and no red flag. Liam Lawson was given a five-second time penalty for going off the track and dropped from 10th to 13th. Lando Norris was given a five-second time penalty for leaving the track at Turn 6 and gaining a lasting advantage, which dropped him from fourth to fifth. McLaren has lodged a notice of intention to appeal that penalty."
+  "Verstappen took the lead on the penultimate lap. There were two virtual safety-car periods: one early on, after Arvid Lindblad (Racing Bulls) retired following a collision with Pierre Gasly, and another when Gabriel Bortoleto (Audi) stopped. Valtteri Bottas (Cadillac) also retired, with a suspected hydraulics issue. There was no full safety car and no red flag. Liam Lawson was given a five-second time penalty for going off the track and dropped from 10th to 13th. Lando Norris was given a five-second time penalty for leaving the track at Turn 6 and gaining a lasting advantage, which dropped him from fourth to fifth. McLaren asked for a review of that penalty, and on December 12, 2026, the stewards rejected the request, so Norris stays fifth, George Russell stays fourth, and McLaren finishes fourth in the constructors' championship."
 
-export const ABU_DHABI_2026_CHECKED_ON = "December 6, 2026"
+export const ABU_DHABI_2026_CHECKED_ON = "December 24, 2026"
 
 export const ABU_DHABI_2026_OFFICIAL_RESULT_LINKS = [
   {
@@ -157,6 +157,10 @@ export const ABU_DHABI_2026_OFFICIAL_RESULT_LINKS = [
   {
     label: "Formula 1 race report",
     href: "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW"
+  },
+  {
+    label: "Formula 1, verdict in McLaren's Right of Review",
+    href: "https://www.formula1.com/en/latest/article/verdict-delivered-in-mclarens-abu-dhabi-gp-right-of-review-appeal.6r0ThGGpqTxJRqON9i8biD"
   }
 ] as const
 

@@ -87,9 +87,9 @@ describe("race page ticket chip", () => {
     expect(html).toContain("data-race-ticket-chip")
     expect(html).toContain("Apply now")
     expect(html).toContain("Street circuit")
-    expect(html).toContain("data-race-hero-fallback")
+    // The page opens with its OpenStreetMap locator map, not the designed tile.
+    expect(html).toContain('data-race-hero-map="detroit-street-map"')
     expect(html).not.toMatch(/coming soon\./i)
-    expect(html).toContain("data-race-hero-outline")
   })
 })
 

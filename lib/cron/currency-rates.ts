@@ -1,4 +1,5 @@
 import { currencyRatesTable } from "@/db/schema/currency-rates-schema"
+import { eq } from "drizzle-orm"
 import type { PostgresJsDatabase } from "drizzle-orm/postgres-js"
 import type * as schema from "@/db/schema"
 
@@ -8,6 +9,7 @@ const FALLBACK_API_URL = "https://latest.currency-api.pages.dev/v1"
 const FETCH_TIMEOUT_MS = 8000
 
 type CurrencyWriter = Pick<PostgresJsDatabase<typeof schema>, "insert">
+type CurrencyUpdater = Pick<PostgresJsDatabase<typeof schema>, "update">
 
 export async function fetchCurrencyDocument(
   currency: string
@@ -83,4 +85,23 @@ export async function upsertCurrencyRate(
         lastFetchError: null
       }
     })
+}
+
+/**
+ * Record that refreshing one base currency failed.
+ *
+ * Only the error text changes. `lastUpdated` and `lastFetchSuccess` stay as
+ * they were, so the reader can tell how old the last good rate really is. The
+ * earlier version of the cron also set `lastUpdated` to now on a failure,
+ * which made a week-old rate look fresh.
+ */
+export async function markCurrencyFetchFailure(
+  database: CurrencyUpdater,
+  baseCurrency: string,
+  message: string
+): Promise<void> {
+  await database
+    .update(currencyRatesTable)
+    .set({ lastFetchError: message })
+    .where(eq(currencyRatesTable.fromCurrency, baseCurrency))
 }

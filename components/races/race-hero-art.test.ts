@@ -155,10 +155,13 @@ describe("map illustration heroes", () => {
     expect(raceHeroOutline("Madring")).toBeNull()
   })
 
-  it("covers exactly the four pages", () => {
+  it("covers exactly the pages with a map", () => {
     expect(
       RACE_HERO_MAPS.flatMap(map => map.races.map(entry => entry.slug))
-    ).toEqual(MAP_PAGES.map(([slug]) => slug))
+    ).toEqual([
+      ...MAP_PAGES.map(([slug]) => slug),
+      ...LOCATOR_MAPS.flatMap(map => map.slugs)
+    ])
     expect(raceHeroMap("grand-prix-of-qatar-2026-motogp-2026")).toBeNull()
     expect(raceHeroMap(null)).toBeNull()
   })
@@ -167,8 +170,192 @@ describe("map illustration heroes", () => {
     const files = readdirSync(
       path.join(process.cwd(), "public/images/race-heroes")
     )
-    expect(files).toHaveLength(8)
+    // Seven maps, each drawn wide and tall in light and dark.
+    expect(files).toHaveLength(28)
     expect(files.filter(file => !file.endsWith(".webp"))).toEqual([])
+  })
+})
+
+/** The five OpenStreetMap locator maps added beside Madrid's. */
+const LOCATOR_MAPS = [
+  {
+    id: "arlington-street-map",
+    circuit: "Streets of Arlington",
+    series: "indycar",
+    slugs: ["grand-prix-of-arlington-2027-indycar-2027"],
+    place: "Arlington, Texas",
+    caption:
+      "Arlington, with a pin on the stadium district that hosts the circuit. Map illustration, not a photo of the race and not the track layout."
+  },
+  {
+    id: "detroit-street-map",
+    circuit: "Streets of Detroit",
+    series: "indycar",
+    slugs: ["detroit-grand-prix-2027-indycar-2027"],
+    place: "downtown Detroit",
+    caption:
+      "Detroit, with a pin on the riverfront around the Renaissance Center that hosts the circuit. Map illustration, not a photo of the race and not the track layout."
+  },
+  {
+    id: "markham-street-map",
+    circuit: "Streets of Markham",
+    series: "indycar",
+    slugs: ["indy-at-markham-2027-indycar-2027"],
+    place: "Markham, Ontario",
+    caption:
+      "Markham, with a pin on Markham Centre, which hosts the circuit. Map illustration, not a photo of the race and not the track layout."
+  },
+  {
+    id: "sanya-haitang-map",
+    circuit: "Sanya Street Circuit",
+    series: "formula-e",
+    slugs: ["sanya-e-prix-2027-formula-e-2027"],
+    place: "Haitang Bay in Sanya",
+    caption:
+      "Haitang Bay in Sanya, with a pin on the seafront that hosts the circuit. Map illustration, not a photo of the race and not the track layout."
+  },
+  {
+    id: "jeddah-corniche-map",
+    circuit: "Jeddah Corniche Circuit",
+    series: "formula-e",
+    slugs: [
+      "jeddah-e-prix-2027-race-1-formula-e-2027",
+      "jeddah-e-prix-2027-race-2-formula-e-2027"
+    ],
+    place: "the Jeddah corniche",
+    caption:
+      "The Jeddah corniche, with a pin on the seafront that hosts the circuit. Map illustration, not a photo of the race and not the track layout."
+  }
+] as const
+
+describe("OpenStreetMap locator map heroes", () => {
+  const pages = LOCATOR_MAPS.flatMap(map =>
+    map.slugs.map(slug => [slug, map] as const)
+  )
+
+  it("registers each map with its OpenStreetMap credit, alt text and caption", () => {
+    for (const map of LOCATOR_MAPS) {
+      const entry = RACE_HERO_MAPS.find(item => item.id === map.id)
+      expect(entry, map.id).toBeDefined()
+      expect(entry!.races.map(race => race.slug)).toEqual([...map.slugs])
+      expect(entry!.caption).toBe(map.caption)
+      expect(entry!.alt).toMatch(new RegExp(`^Abstract map of ${map.place}`))
+      expect(entry!.alt).toMatch(/No circuit layout is drawn\.$/)
+      expect(entry!.creditsLine).toMatch(
+        /no circuit layout is drawn\. It is drawn from OpenStreetMap data\.$/
+      )
+      expect(entry!.credit).toEqual({
+        holder: "OpenStreetMap contributors",
+        holderUrl: "https://www.openstreetmap.org/copyright",
+        licence: "ODbL",
+        licenceUrl: "https://opendatacommons.org/licenses/odbl/"
+      })
+      expect(entry!.wide.light).toMatchObject({ width: 1600, height: 900 })
+      expect(entry!.tall.dark).toMatchObject({ width: 960, height: 1200 })
+      for (const crop of ["wide", "tall"] as const) {
+        for (const theme of ["light", "dark"] as const) {
+          const file = entry![crop][theme].src
+          expect(file).toBe(
+            `/images/race-heroes/${map.id}-${crop}-${theme}.webp`
+          )
+          expect(
+            existsSync(path.join(process.cwd(), "public", file)),
+            file
+          ).toBe(true)
+        }
+      }
+    }
+  })
+
+  it.each(pages)("opens %s with its map, caption and credit", (slug, map) => {
+    const html = hero(race(slug, map.circuit, map.series))
+    expect(html).toContain(`data-race-hero-map="${map.id}"`)
+    expect(html).toContain(`${map.id}-wide-light.webp`)
+    expect(html).toContain(`${map.id}-tall-dark.webp`)
+    expect(html).toContain("bg-black/30")
+    expect(visible(html)).toContain(map.caption)
+    expect(html).toContain("data-race-hero-caption")
+    expect(visible(html)).toContain(
+      "Map data © OpenStreetMap contributors , ODbL"
+    )
+    expect(visible(html)).not.toContain("Photo:")
+    expect(html).not.toContain("data-race-hero-fallback")
+    expectNoPlaceholder(html, slug)
+  })
+})
+
+describe("a venue hero without a photograph falls back to the page's map", () => {
+  const slug = "detroit-grand-prix-2027-indycar-2027"
+  const base = () =>
+    indyCarHeroModel({
+      season: 2027,
+      series: { slug: "indycar" },
+      circuit: { name: "Streets of Detroit" }
+    })!
+  const venueHero = (model: ReturnType<typeof base>) =>
+    render(
+      createElement(RaceHero, {
+        race: race(slug, "Streets of Detroit", "indycar"),
+        onTabChange: () => undefined,
+        venue: model
+      })
+    )
+
+  it("shows the map, its caption, credit and 30% layer where the venue has no photo", () => {
+    const model = { ...base(), photo: null, mobilePhoto: null }
+    const html = venueHero(model)
+    expect(html).toContain("data-race-venue-hero")
+    expect(html).toContain('data-race-hero-map="detroit-street-map"')
+    expect(html).toContain("detroit-street-map-wide-dark.webp")
+    expect(html).toContain("bg-black/30")
+    expect(visible(html)).toContain(
+      "Detroit, with a pin on the riverfront around the Renaissance Center that hosts the circuit."
+    )
+    expect(html).toContain("data-race-hero-caption")
+    expect(visible(html)).toContain(
+      "Map data © OpenStreetMap contributors , ODbL"
+    )
+    expect(html).toContain('href="https://www.openstreetmap.org/copyright"')
+    // The venue's own title and eyebrow still lead the page.
+    expect(visible(html)).toContain(model.title)
+    expect(html).not.toContain("data-race-hero-fallback")
+    expect(html).not.toContain("data-race-venue-photo")
+    expectNoPlaceholder(html, slug)
+  })
+
+  it("keeps the venue photograph, with no map, where the venue has one", () => {
+    const model = base()
+    expect(model.photo).not.toBeNull()
+    const html = venueHero(model)
+    expect(html).not.toContain("data-race-hero-map")
+    expect(html).not.toContain("detroit-street-map")
+    expect(visible(html)).not.toContain("Map data ©")
+    expect(visible(html)).toContain("Photo:")
+  })
+
+  it("keeps the designed tile where the venue has neither photo nor map", () => {
+    const model = {
+      ...indyCarHeroModel({
+        season: 2027,
+        series: { slug: "indycar" },
+        circuit: { name: "Barber Motorsports Park" }
+      })!,
+      photo: null,
+      mobilePhoto: null
+    }
+    const html = render(
+      createElement(RaceHero, {
+        race: race(
+          "indy-grand-prix-at-barber-2027-indycar-2027",
+          "Barber Motorsports Park",
+          "indycar"
+        ),
+        onTabChange: () => undefined,
+        venue: model
+      })
+    )
+    expect(html).not.toContain("data-race-hero-map")
+    expect(html).toContain("data-race-hero-fallback")
   })
 })
 
@@ -208,9 +395,10 @@ describe("Sepang 2026 photograph hero", () => {
 
 describe("race heroes without a photograph", () => {
   it("draws the circuit outline with its map credit", () => {
+    // A later season of the same circuit: the 2027 page has its own map.
     const html = hero(
       race(
-        "detroit-grand-prix-2027-indycar-2027",
+        "detroit-grand-prix-2030-indycar-2030",
         "Streets of Detroit",
         "indycar"
       )
@@ -357,6 +545,17 @@ describe("image credits", () => {
       "a map of Madrid with a pin on the IFEMA area; no circuit layout is drawn"
     )
     expect(html).toContain('data-race-page-map="lusail-outline"')
+    for (const map of LOCATOR_MAPS) {
+      expect(html).toContain(`data-race-page-map="${map.id}"`)
+      for (const slug of map.slugs) {
+        expect(html).toContain(`href="/races/${slug}"`)
+      }
+    }
+    // Credited as map data, once for each of the seven maps in the list.
+    const credits = visible(html).match(
+      /Map data © OpenStreetMap contributors , ODbL/g
+    )
+    expect(credits?.length ?? 0).toBeGreaterThanOrEqual(RACE_HERO_MAPS.length)
     expect(html).toContain(
       'href="/races/grand-prix-of-malaysia-2026-motogp-2026"'
     )
