@@ -58,7 +58,7 @@ export const getRaceTool = defineTool({
     const notice = alternativesNotice(race, alternatives)
     if (notice) provenance.addNotice(notice)
 
-    const raceId = await raceIdFor(race.race_slug, context)
+    const raceId = await raceIdFor(race, context)
     const companion = await loadRaceCompanion({
       raceId: raceId ?? "",
       raceSlug: race.race_slug,

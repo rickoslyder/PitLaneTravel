@@ -259,6 +259,22 @@ describe("tool answers", () => {
     vi.restoreAllMocks()
   })
 
+  it("skips the database outside the forecast window", async () => {
+    const resolveRaceId = vi.fn(async () => "race-id")
+    await run(
+      "get_race",
+      { race: "Japanese Grand Prix" },
+      testContext({ resolveRaceId })
+    )
+    expect(resolveRaceId).not.toHaveBeenCalled()
+  })
+
+  it("reads two letters as a country code", async () => {
+    const { data } = await run("get_practicalities", { place: "FR" })
+    expect(data.resolved_as).toBe("country")
+    expect(data.country.code).toBe("FR")
+  })
+
   it("marks records stale once their review date passes", async () => {
     const { data, text } = await run(
       "get_practicalities",

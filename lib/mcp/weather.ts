@@ -1,3 +1,4 @@
+import { daysBetween, todayIso } from "@/lib/companion/dates"
 import { CompanionFailure } from "@/lib/companion/errors"
 import { formatRainfall, formatTemperature } from "@/lib/companion/format"
 import {
@@ -5,6 +6,7 @@ import {
   getCircuitClimateProfile
 } from "@/lib/companion/packing"
 import {
+  FORECAST_WINDOW_DAYS,
   getCompanionRaceWeather,
   type CompanionWeather,
   type WeatherStore
@@ -90,7 +92,7 @@ export async function raceWeatherView(
 ): Promise<WeatherView | ToolFailure> {
   let weather = preread
   if (!weather) {
-    const raceId = await raceIdFor(race.race_slug, context)
+    const raceId = await raceIdFor(race, context)
     weather = await getCompanionRaceWeather({
       circuitSlug: race.circuit_slug,
       raceDate: race.end,
@@ -152,13 +154,20 @@ export async function raceWeatherView(
   }
 }
 
+/**
+ * The race's database id, read only inside the forecast window: outside it no
+ * forecast is shown, so there is nothing to look up.
+ */
 export async function raceIdFor(
-  raceSlug: string,
+  race: { race_slug: string; end: string },
   context: McpToolContext
 ): Promise<string | null> {
-  if (!context.resolveRaceId) return null
+  const days = daysBetween(todayIso(context.now), race.end)
+  if (!context.resolveRaceId || days < 0 || days > FORECAST_WINDOW_DAYS) {
+    return null
+  }
   try {
-    return await context.resolveRaceId(raceSlug)
+    return await context.resolveRaceId(race.race_slug)
   } catch (error) {
     console.error("[mcp] race id lookup failed", error)
     return null

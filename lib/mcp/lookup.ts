@@ -149,7 +149,9 @@ export type PlaceLookup =
 
 /** A circuit where the query names one venue, otherwise a country. */
 export function lookupPlace(query: string): PlaceLookup {
-  const circuits = matchCircuits(query)
+  // Two letters are a country code, never a word from a circuit name.
+  const isCode = query.trim().length === 2
+  const circuits = isCode ? [] : matchCircuits(query)
   if (circuits.length === 1) {
     const [hit] = circuits
     return {
