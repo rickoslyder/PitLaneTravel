@@ -39,21 +39,20 @@ const MONACO_GP_2027_PRICES: RaceTicketPrices = {
 
 const BRITISH_GP_2027_PRICES: RaceTicketPrices = {
   headline:
-    "On the F1 store general admission and 8 of 16 3-day grandstand products are sold out; the other 8 are on sale, from US$810.22",
+    "On the F1 store 9 of 16 3-day grandstand products are sold out, including Abbey A; the other 7 are on sale, from £635",
   lines: [
-    { label: "Stirling A (uncovered), 3 days", price: "US$810.22" },
+    { label: "Stirling A grandstand (uncovered), 3 days", price: "£635" },
     {
-      label: "National Pits Straight (covered), 3 days",
-      price: "US$830.64"
+      label: "National Pits Straight grandstand (covered), 3 days",
+      price: "£651"
     },
-    { label: "Copse C (covered), 3 days", price: "US$891.88" },
-    { label: "Stirling B (covered), 3 days", price: "US$955.68" },
-    { label: "Copse A (covered), 3 days", price: "US$981.20" },
-    { label: "Copse B (covered), 3 days", price: "US$997.78" },
-    { label: "Woodcote B (covered), 3 days", price: "US$1,007.99" },
-    { label: "Abbey A (uncovered), 3 days", price: "US$1,078.17" }
+    { label: "Copse C grandstand (covered), 3 days", price: "£699" },
+    { label: "Stirling B grandstand (covered), 3 days", price: "£749" },
+    { label: "Copse A grandstand (covered), 3 days", price: "£769" },
+    { label: "Copse B grandstand (covered), 3 days", price: "£782" },
+    { label: "Woodcote B grandstand (covered), 3 days", price: "£790" }
   ],
-  note: "Sold out on the F1 store: general admission, Hamilton Straight A and B, Abbey B, Club Corner, Village B, Becketts, Chapel and Woodcote A."
+  note: "Sold out on the F1 store: Hamilton Straight A and B, Abbey A and B, Club Corner, Village B, Becketts, Chapel and Woodcote A. One general admission ticket (£490), marked last tickets, is still listed."
 }
 
 const AUSTRIAN_GP_2027_PRICES: RaceTicketPrices = {
@@ -104,23 +103,23 @@ const HUNGARIAN_GP_2027_PRICES: RaceTicketPrices = {
 
 const ITALIAN_GP_2027_PRICES: RaceTicketPrices = {
   headline:
-    "On the F1 store 8 of 18 3-day grandstands are on sale, from US$959.41 for the Laterale Parabolica A and B stands",
+    "On the F1 store 7 of 18 3-day grandstands are on sale, from €899 for the Laterale Parabolica A and B stands",
   lines: [
     {
-      label: "Laterale Parabolica A and B (21A, 21B), 3 days",
-      price: "US$959.41"
+      label: "Laterale Parabolica A and B grandstand (21A and 21B), 3 days",
+      price: "€899"
     },
     {
       label:
-        "Prima Variante Esterna B (8B), Seconda Variante 2 (33B), Lesmo 1 Esterna (34) and Ascari (16), 3 days",
-      price: "US$1,087.47"
+        "Seconda Variante 2 (33B) and Lesmo 1 Esterna (34) and Ascari (16) grandstand, 3 days",
+      price: "€1,019"
     },
     {
-      label: "Seconda Variante (9) and Roggia (10), 3 days",
-      price: "from US$1,418.30"
+      label: "Seconda Variante (9) and Roggia (10) grandstand, 3 days",
+      price: "€1,329"
     }
   ],
-  note: "Sold out: the Centrale (1), Laterale Sinistra (4), Laterale Destra C (26C), Junior Interna (32), Alta Velocita B (6B), Alta Velocita C (6C), Prima Variante Esterna A (8A), Laterale Parabolica D (21D), covered Parabolica (22) and Vedano (24) grandstands. The store lists grandstands only."
+  note: "Sold out: the Centrale (1), Laterale Sinistra (4), Laterale Destra C (26C), Junior Interna (32), Alta Velocita B (6B), Alta Velocita C (6C), Prima Variante Esterna A (8A), Prima Variante Esterna B (8B), Laterale Parabolica D (21D), covered Parabolica (22) and Vedano (24) grandstands. The F1 store marks Laterale Parabolica A (21A) as last tickets, with 8 left. The store lists grandstands only."
 }
 
 const AZERBAIJAN_GP_2027_PRICES: RaceTicketPrices = {
@@ -308,7 +307,7 @@ export const F1_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "british-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: CHECKED_ON_F1_STORE,
+    checkedOn: "2026-12-26",
     sellerUrl: "https://ticketing.formula1.com/great-britain/",
     sellerName: "Official F1 ticket store",
     prices: BRITISH_GP_2027_PRICES
@@ -336,7 +335,7 @@ export const F1_TICKET_STATUS: Record<string, RaceTicketStatusEntry> = {
   },
   "italian-grand-prix-2027-f1-2027": {
     status: "on_sale",
-    checkedOn: "2026-12-20",
+    checkedOn: "2026-12-26",
     sellerUrl: "https://ticketing.formula1.com/italy/",
     sellerName: "Official F1 ticket store",
     prices: ITALIAN_GP_2027_PRICES
