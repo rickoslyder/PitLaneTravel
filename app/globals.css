@@ -245,7 +245,7 @@ html:has([data-analytics-consent-bar]) body {
 
   /* One line for the "Upcoming" heading and its calendar link. */
   html:has([data-analytics-consent-bar]) [data-series-page] > section h2 {
-    font-size: 1.125rem;
+    font-size: 1rem;
     line-height: 1.5rem;
   }
 
@@ -290,18 +290,6 @@ html:has([data-analytics-consent-bar]) body {
     > div:nth-child(2)
     > .flex-col {
     gap: 0;
-  }
-
-  html:has([data-analytics-consent-bar])
-    [data-series-page]
-    [data-race-card]
-    > div:last-child {
-    padding-bottom: 0.5rem;
-  }
-
-  /* The card list sits between the heading row and any link below it. */
-  html:has([data-analytics-consent-bar]) [data-series-page] > section > .grid {
-    gap: 0.75rem;
   }
 
   html:has([data-analytics-consent-bar])
@@ -360,6 +348,17 @@ html:has([data-analytics-consent-bar]) body {
     min-width: 0;
     flex: 1 1 0%;
     padding-inline: 0.5rem;
+  }
+
+  /* The first card runs to the foot of the screen, so the next card's photo
+     credit button never sits half behind the bar. */
+  html:has([data-analytics-consent-bar])
+    [data-series-page]
+    > section
+    > .grid
+    > div:first-child:not(:only-child) {
+    display: grid;
+    min-height: calc(100svh - 14rem);
   }
 }
 
