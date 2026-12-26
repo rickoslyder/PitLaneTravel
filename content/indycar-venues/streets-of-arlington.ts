@@ -188,9 +188,9 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "TV",
-        text: "FOX in the US. Broadcast time not announced yet.",
+        text: "FOX in the US. Coverage begins at 12:30 PM ET with a 30-minute prerace show.",
         wide: true,
-        sourceUrl: INDYCAR_EVENT
+        sourceUrl: INDYCAR_BROADCAST_TIMES
       },
       {
         label: "Distance",
@@ -934,7 +934,7 @@ const TEMPLATE: IndyCarTemplate = {
       icon: "flag",
       label: "TV",
       value: "FOX in the US",
-      meta: "Broadcast time not announced yet."
+      meta: "Coverage from 12:30 PM ET, with a 30-minute prerace show."
     }
   ],
   tileRowLabels: [

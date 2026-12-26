@@ -526,7 +526,7 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "TV",
-        text: "FOX in the US. Broadcast times not announced yet.",
+        text: "FOX in the US. Coverage begins at 10:00 AM ET; the race starts at 12:00 PM ET.",
         wide: true,
         sourceUrl: INDYCAR_EVENT
       },
@@ -844,7 +844,7 @@ const RACE_PAGE: IndyCarRacePage = {
     {
       question: "Is the race on TV?",
       answer:
-        "Yes, on FOX in the US. Broadcast times haven't been announced yet."
+        "Yes, on FOX in the US. Coverage begins at 10:00 AM ET with the prerace show, and the race starts at 12:00 PM ET."
     }
   ],
   sources: {
