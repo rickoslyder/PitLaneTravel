@@ -2,8 +2,9 @@ import type { GuidePresentation } from "@/lib/guide-presentation"
 
 /**
  * MotoGP 2027 for first-timers. Every figure is from the guide's own copy:
- * MotoGP's calendar announcement, format note, ticket store and planning
- * page, and the circuits' pages, as cited there.
+ * MotoGP's calendar announcement, format note, start times release, ticket
+ * store, Premier packages page and planning page, and the circuits' pages, as
+ * cited there.
  */
 export const motogp2027FirstTimerPresentation: GuidePresentation = {
   hero: {
@@ -251,7 +252,7 @@ export const motogp2027FirstTimerPresentation: GuidePresentation = {
         type: "callout",
         tone: "note",
         title: "Clock times",
-        text: "Session start times still appear on each official event page once they are confirmed, so check the round page before you travel."
+        text: "MotoGP published the 2027 start times on December 11, 2026. At most rounds the MotoGP Grand Prix starts at 15:00 local time on Sunday. See the timetable and the round-by-round table below, and check your round's official event page before you travel."
       }
     ],
     "how-tickets-work": [
@@ -261,29 +262,49 @@ export const motogp2027FirstTimerPresentation: GuidePresentation = {
         columns: 3,
         cards: [
           {
-            title: "Rider Package",
-            eyebrow: "Official package",
-            rows: [{ label: "Includes", value: "A guided paddock tour" }]
-          },
-          {
-            title: "Trophy Package",
+            title: "Rookie",
             eyebrow: "Official package",
             rows: [
               {
                 label: "Includes",
-                value:
-                  "A guided lap on an open-platform truck and a photo with the World Champions Trophy"
+                value: "An exclusive pit lane walk and a guided paddock tour"
               }
             ]
           },
           {
-            title: "Chicane Package",
+            title: "Rider",
+            eyebrow: "Official package",
+            rows: [{ label: "Includes", value: "A guided track tour" }]
+          },
+          {
+            title: "Hero",
+            eyebrow: "Official package",
+            rows: [
+              {
+                label: "Includes",
+                value: "A team garage experience and a MotoGP rider appearance"
+              }
+            ]
+          },
+          {
+            title: "Champion",
             eyebrow: "Official package",
             rows: [
               {
                 label: "Includes",
                 value:
-                  "A paddock tour, a team garage experience and a team event with a rider Q&A"
+                  "Paddock insider access and a photo on the winners' podium"
+              }
+            ]
+          },
+          {
+            title: "Legend",
+            eyebrow: "Official package",
+            rows: [
+              {
+                label: "Includes",
+                value:
+                  "A paddock tour, a World Champions Trophy photo opportunity and a day of premium hospitality"
               }
             ]
           }
