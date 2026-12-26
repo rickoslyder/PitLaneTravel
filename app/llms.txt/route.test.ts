@@ -135,7 +135,7 @@ describe("GET /llms.txt", () => {
     expect(link).toContain("</llms-full.txt>")
     expect(getRacesAction).toHaveBeenCalledWith({ excludeCancelled: true })
 
-    expect(text).toContain("# Pit Lane Travel")
+    expect(text).toContain("# PitLane Travel")
     expect(text).toContain("## Series")
     expect(text).toContain(
       "[Formula 1](https://www.pitlanetravel.com/series/f1)"

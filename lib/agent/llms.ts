@@ -337,7 +337,7 @@ export function buildLlmsFullTxt(input: {
 }): string {
   const { entries, now } = input
   const header = [
-    "# Pit Lane Travel — full factual corpus",
+    "# PitLane Travel — full factual corpus",
     "",
     "> Upcoming motorsport race weekends with country practicalities, packing, bag policy, climate normals and checked ticket status.",
     "",
@@ -353,7 +353,7 @@ export function buildLlmsFullTxt(input: {
     return `${header.join("\n")}\n`
   }
   const body = entries.map(raceSection).join("\n\n---\n\n")
-  return `${header.join("\n")}\n# Upcoming races\n\n${body}\n\n---\n\nAttribution: Pit Lane Travel (${SITE_ORIGIN}). Keep the listed sources and checked dates when reusing facts.\n`
+  return `${header.join("\n")}\n# Upcoming races\n\n${body}\n\n---\n\nAttribution: PitLane Travel (${SITE_ORIGIN}). Keep the listed sources and checked dates when reusing facts.\n`
 }
 
 export function buildLlmsTxt(input: {
@@ -365,13 +365,13 @@ export function buildLlmsTxt(input: {
 }): string {
   const { races, circuits, guides, subpages = [], now } = input
   const lines: string[] = [
-    "# Pit Lane Travel",
+    "# PitLane Travel",
     "",
     "> Motorsport race-trip planning and travel guides for Formula 1, IndyCar, NASCAR Cup Series, WEC, MotoGP and Formula E.",
     "",
     "## About",
     "",
-    "Pit Lane Travel publishes free race-weekend travel guides for six motorsport series. Each race page covers the dates, circuit and location, tickets, travel, practicalities, packing and a race weekend essentials section. Facts cite official publishers and show when they were last checked.",
+    "PitLane Travel publishes free race-weekend travel guides for six motorsport series. Each race page covers the dates, circuit and location, tickets, travel, practicalities, packing and a race weekend essentials section. Facts cite official publishers and show when they were last checked.",
     "",
     `Site map generated: ${formatCompanionTimestamp(now.toISOString())}`,
     `Site: ${SITE_ORIGIN}`,
@@ -442,7 +442,7 @@ export function buildLlmsTxt(input: {
     "",
     "## Attribution",
     "",
-    `When quoting or reusing facts, credit Pit Lane Travel (${SITE_ORIGIN}) and link to the canonical page. Keep the source links and checked dates with the fact. Official publishers own their data and marks.`,
+    `When quoting or reusing facts, credit PitLane Travel (${SITE_ORIGIN}) and link to the canonical page. Keep the source links and checked dates with the fact. Official publishers own their data and marks.`,
     "",
     "## Full factual corpus",
     "",

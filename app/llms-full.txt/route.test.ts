@@ -158,7 +158,7 @@ describe("GET /llms-full.txt", () => {
     expect(contentType).toBe("text/plain; charset=utf-8")
     expect(link).toContain("</llms.txt>")
 
-    expect(text).toContain("# Pit Lane Travel — full factual corpus")
+    expect(text).toContain("# PitLane Travel — full factual corpus")
     expect(text).toContain("Generated: December 26, 2026 at 12:00 UTC")
 
     // Every upcoming race, with dates, circuit and twin links.
