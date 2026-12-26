@@ -34,8 +34,9 @@ export const motogpWecFormulaETicketSalesPresentation: GuidePresentation = {
       },
       {
         photo: {
-          circuitSlug: "tt-circuit-assen",
-          alt: "Spectators fill the Geert Timmer Tribune grandstand at TT Circuit Assen under its floodlights and advertising hoardings"
+          circuitSlug: "lusail-international-circuit",
+          slot: "photo-overview",
+          alt: "Spectators in a roofed grandstand look along the floodlit straight and pit lane of Lusail International Circuit at night"
         },
         eyebrow: "MotoGP",
         title: "Qatar",
