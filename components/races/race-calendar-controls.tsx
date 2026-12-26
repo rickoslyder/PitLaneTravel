@@ -27,6 +27,14 @@ import {
 } from "@/lib/race-listing-filter"
 import type { RaceTiming } from "@/lib/race-calendar-window"
 import type { RaceDateInput } from "@/lib/race-datetime"
+import { captureAnalyticsEvent } from "@/lib/analytics/capture"
+
+/**
+ * A 44px target on a phone. From 640px up the chip keeps its original 36px
+ * height, so the desktop calendar sits where it always did.
+ */
+const chipClass =
+  "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-medium transition-colors sm:min-h-0 sm:min-w-0 sm:py-1.5"
 
 const FilterSheet = dynamic(
   () => import("./FilterSheet").then(mod => mod.FilterSheet),
@@ -171,6 +179,27 @@ export function RaceCalendarControls({
     setIsFilterOpen(true)
   }, [timing])
 
+  const changeTiming = (value: RaceTiming) => {
+    if (value === timing) return
+    setTiming(value)
+    captureAnalyticsEvent({
+      event: "race filter changed",
+      filter_type: "timing",
+      filter_value: value
+    })
+  }
+
+  // null clears the series filter ("All Series").
+  const changeSeries = (slug: string | null) => {
+    if (slug === seriesFilter) return
+    setSeriesFilter(slug)
+    captureAnalyticsEvent({
+      event: "race filter changed",
+      filter_type: "series",
+      filter_value: slug ?? "all"
+    })
+  }
+
   const clearFilters = useCallback(() => {
     setFilters({
       search: "",
@@ -183,7 +212,7 @@ export function RaceCalendarControls({
   return (
     <>
       <div
-        className="mb-6 flex flex-wrap justify-center gap-2"
+        className="mb-2 flex flex-wrap justify-center gap-2 sm:mb-6"
         role="group"
         aria-label="Race timing"
       >
@@ -197,8 +226,8 @@ export function RaceCalendarControls({
             key={value}
             type="button"
             aria-pressed={timing === value}
-            onClick={() => setTiming(value)}
-            className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+            onClick={() => changeTiming(value)}
+            className={`${chipClass} ${
               timing === value
                 ? "bg-primary text-primary-foreground border-transparent"
                 : "bg-background hover:bg-muted"
@@ -211,13 +240,16 @@ export function RaceCalendarControls({
 
       {series.length > 1 ? (
         <div
-          className="mb-6 flex flex-wrap justify-center gap-2"
+          className="mb-3 flex flex-wrap justify-center gap-2 sm:mb-6"
           data-races-series-filters=""
+          role="group"
+          aria-label="Race series"
         >
           <button
             type="button"
-            onClick={() => setSeriesFilter(null)}
-            className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+            aria-pressed={seriesFilter === null}
+            onClick={() => changeSeries(null)}
+            className={`${chipClass} ${
               seriesFilter === null
                 ? "bg-primary text-primary-foreground border-transparent"
                 : "bg-background hover:bg-muted"
@@ -229,12 +261,11 @@ export function RaceCalendarControls({
             <button
               key={item.slug}
               type="button"
+              aria-pressed={seriesFilter === item.slug}
               onClick={() =>
-                setSeriesFilter(current =>
-                  current === item.slug ? null : item.slug
-                )
+                changeSeries(seriesFilter === item.slug ? null : item.slug)
               }
-              className={`rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
+              className={`${chipClass} ${
                 seriesFilter === item.slug
                   ? "bg-foreground text-background border-transparent"
                   : "bg-background text-foreground hover:bg-muted"
@@ -247,7 +278,7 @@ export function RaceCalendarControls({
       ) : null}
 
       <div className="space-y-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-wrap items-center gap-2 sm:flex-nowrap sm:justify-between sm:gap-4">
           <SearchBar
             searchQuery={filters.search}
             onSearchChange={search =>

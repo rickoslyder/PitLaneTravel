@@ -7,6 +7,7 @@ The root server layout for the app.
 import { SkipLink } from "@/components/skip-link"
 import { AnalyticsController } from "@/components/privacy/analytics-controller"
 import {
+  OutboundLinkTracker,
   PostHogPageview,
   PostHogUserIdentify,
   Toaster
@@ -113,6 +114,7 @@ export default async function RootLayout({
             <AnalyticsController />
             <PostHogUserIdentify />
             <PostHogPageview />
+            <OutboundLinkTracker />
 
             {children}
 

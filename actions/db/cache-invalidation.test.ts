@@ -402,7 +402,7 @@ describe("public coverage missing-table caching", () => {
     vi.useRealTimers()
   })
 
-  it("caches missing coverage_evidence failure for 10 minutes across different race id sets", async () => {
+  it("throws for a missing coverage_evidence table and queries it once per 10 minutes across different race id sets", async () => {
     const missingTableError = Object.assign(
       new Error('relation "coverage_evidence" does not exist'),
       { code: "42P01" }
@@ -425,25 +425,22 @@ describe("public coverage missing-table caching", () => {
 
     expect(cacheSpy).toHaveBeenCalledWith(
       expect.any(Function),
-      ["public", "coverage-summaries"],
+      ["public", "coverage-summaries", "v2"],
       { tags: ["coverage"], revalidate: 600 }
     )
 
-    const first = await getPublicCoverageSummariesAction([UUID_A])
-    const second = await getPublicCoverageSummariesAction([UUID_B])
-
-    expect(first).toEqual({
-      isSuccess: false,
-      message: "Failed to load coverage"
-    })
-    expect(second).toEqual({
-      isSuccess: false,
-      message: "Failed to load coverage"
-    })
+    // A failure is thrown, never returned as a value the data cache could keep.
+    await expect(getPublicCoverageSummariesAction([UUID_A])).rejects.toMatchObject(
+      { name: "DataLoaderError", loader: "getPublicCoverageSummariesAction" }
+    )
+    await expect(getPublicCoverageSummariesAction([UUID_B])).rejects.toMatchObject(
+      { name: "DataLoaderError", loader: "getPublicCoverageSummariesAction" }
+    )
+    // The cooldown still spares the database a failing query per race id set.
     expect(select).toHaveBeenCalledTimes(1)
 
     vi.advanceTimersByTime(10 * 60 * 1000 + 1)
-    await getPublicCoverageSummariesAction([UUID_B])
+    await expect(getPublicCoverageSummariesAction([UUID_B])).rejects.toThrow()
     expect(select).toHaveBeenCalledTimes(2)
   })
 })

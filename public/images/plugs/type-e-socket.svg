@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="120" height="120" class="plug-diagram" data-plug-type="E" data-plug-view="socket" role="img" aria-labelledby="e-socket-title e-socket-desc"><title id="e-socket-title">Type E socket (CEE 7/5, France): a round well, two holes and a copper earth pin standing in the socket</title>
+<desc id="e-socket-desc">Front view of a French Type E wall socket on a square plate 68 by 68 mm. A circular well 43 mm across holds two round holes 5.2 mm across, 19 mm apart, and a copper earth pin 4.8 mm across standing on the socket face 10 mm above them. There is no earth hole: the earth pin is part of the socket.</desc>
+<style>/* Theming (see SPEC.md): light by default; dark on OS preference or under .dark / [data-theme=dark]; .light beats the OS. */
+.plug-diagram{--plug-plate:#FCFBF8;--plug-recess:#EAE3D7;--plug-stroke:#1C1916;--plug-muted:#6B6258;--plug-hole:#1C1916;--plug-accent:#8B5A2E;--plug-ring:var(--plug-muted)}
+@media (prefers-color-scheme:dark){.plug-diagram:not(.light *,[data-theme=light] *,.light,[data-theme=light]){--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}}
+.dark .plug-diagram,[data-theme=dark] .plug-diagram,.plug-diagram.dark,.plug-diagram[data-theme=dark]{--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}</style>
+<g id="e-socket" transform="translate(36 36)"><g id="e-socket-plate"><rect x="-34" y="-34" width="68" height="68" rx="6" fill="var(--plug-plate)" stroke="var(--plug-stroke)" stroke-width="1.01"/>
+<rect x="-31.12" y="-31.12" width="62.24" height="62.24" rx="3.12" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.5"/></g>
+<g id="e-socket-well"><defs><path d="M-21.5 0a21.5 21.5 0 1 0 43 0a21.5 21.5 0 1 0 -43 0Z" id="e-socket-well-shape"/><clipPath id="e-socket-well-clip"><use href="#e-socket-well-shape"/></clipPath></defs>
+<use href="#e-socket-well-shape" fill="var(--plug-recess)"/>
+<g clip-path="url(#e-socket-well-clip)" fill="none" stroke-width="1.01"><use href="#e-socket-well-shape" transform="translate(0.55 0.55)" stroke="var(--plug-hole)" stroke-opacity="0.18"/>
+<use href="#e-socket-well-shape" transform="translate(-0.55 -0.55)" stroke="var(--plug-plate)" stroke-opacity="0.85"/></g></g>
+<g id="e-socket-earth"><circle cx="0.55" cy="-9.45" r="2.4" fill="var(--plug-hole)" fill-opacity="0.18"/>
+<circle cx="0" cy="-10" r="2.4" fill="var(--plug-accent)"/>
+<path d="M-1.8 -10.66A1.92 1.92 0 0 1 -0.66 -11.8" fill="none" stroke="var(--plug-plate)" stroke-opacity="0.6" stroke-width="0.48" stroke-linecap="round"/></g>
+<g id="e-socket-apertures"><g id="e-socket-ap-n" data-contact="N" data-role="neutral"><circle cx="-9.5" cy="0" r="3.1" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="-9.5" cy="0" r="2.6" fill="var(--plug-hole)"/>
+<path d="M-7.48 0.73A2.15 2.15 0 0 1 -8.77 2.02" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.81" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="e-socket-ap-l" data-contact="L" data-role="line"><circle cx="9.5" cy="0" r="3.1" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="9.5" cy="0" r="2.6" fill="var(--plug-hole)"/>
+<path d="M11.52 0.73A2.15 2.15 0 0 1 10.23 2.02" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.81" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></svg>

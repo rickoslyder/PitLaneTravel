@@ -1,10 +1,6 @@
 import type { MetadataRoute } from "next"
-import {
-  getCircuitsAction,
-  getHubCircuitsAction
-} from "@/actions/db/circuits-actions"
+import { getHubCircuitsAction } from "@/actions/db/circuits-actions"
 import { getCircuitTravelAction } from "@/actions/db/circuit-travel-actions"
-import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { db } from "@/db/db"
 import { raceHistoryTable, racesTable, seriesTable } from "@/db/schema"
 import { eq, isNotNull } from "drizzle-orm"
@@ -12,7 +8,10 @@ import {
   groupCircuitTravel,
   listedHubCircuits
 } from "@/lib/circuit-hub-visibility"
-import { mergeSeedGrandstands } from "@/lib/grandstand-seed-fallback"
+import {
+  grandstandGuideSlugs,
+  loadGrandstandGuideCircuits
+} from "@/lib/grandstand-guides"
 import { listGuides } from "@/lib/guides"
 import { publishedRaceHubSubpagePaths } from "@/lib/race-hub-subpages"
 import {
@@ -24,7 +23,7 @@ import {
   sitemapRaceHistoryEntries,
   staticSitemapUrl
 } from "@/lib/sitemap-routes"
-import { listedSeriesSlugs, slugify } from "@/lib/series"
+import { listedSeriesSlugs } from "@/lib/series"
 import { nascarRepoRaceSlugs } from "@/lib/nascar/repo-race"
 
 /** NASCAR races served from the data files; a stored row of the same slug is merged into one entry. */
@@ -35,46 +34,79 @@ function repoServedRaceRows() {
     status: "upcoming" as const
   }))
 }
+import { loaderFailure, requireLoaded } from "@/lib/data-loader-error"
+import {
+  isSitemapEntries,
+  readConsistent,
+  sitemapEntriesProblem
+} from "@/lib/read-integrity"
 import { cachedPublicRead, PUBLIC_CACHE_TAGS } from "@/lib/public-cache"
 
 const BASE_URL = SITE_ORIGIN
 
+type SitemapDbEntries = {
+  series: { slug: string; isActive: boolean }[]
+  races: {
+    slug: string | null
+    updatedAt: Date
+    status: "in_progress" | "upcoming" | "completed" | "cancelled"
+  }[]
+  racesWithHistory: {
+    slug: string | null
+    status: "in_progress" | "upcoming" | "completed" | "cancelled"
+    updatedAt: Date
+  }[]
+}
+
 export const revalidate = 3600
 
+/**
+ * The stored rows behind the dynamic routes. Checked before they are cached and
+ * again when read back (lib/read-integrity.ts): on the first production build of
+ * PR #392 the history read came back holding another query's rows, so the
+ * sitemap listed `/races/<circuit id>/history` for an hour. The key carries a
+ * version so a value stored under the old key is never read.
+ */
 const loadCachedSitemapEntries = cachedPublicRead(
-  async () => {
-    const [series, races, racesWithHistory] = await Promise.all([
-      db
-        .select({ slug: seriesTable.slug, isActive: seriesTable.isActive })
-        .from(seriesTable),
-      db
-        .select({
-          slug: racesTable.slug,
-          updatedAt: racesTable.updatedAt,
-          status: racesTable.status
-        })
-        .from(racesTable)
-        .where(isNotNull(racesTable.slug)),
-      // Only races with a history record: /races/<slug>/history 404s without one.
-      db
-        .select({
-          slug: racesTable.slug,
-          status: racesTable.status,
-          updatedAt: raceHistoryTable.updatedAt
-        })
-        .from(raceHistoryTable)
-        .innerJoin(racesTable, eq(raceHistoryTable.raceId, racesTable.id))
-    ])
-    return { series, races, racesWithHistory }
-  },
-  ["public", "sitemap-db-entries"],
+  () =>
+    readConsistent(
+      "sitemap",
+      async () => {
+        const [series, races, racesWithHistory] = await Promise.all([
+          db
+            .select({ slug: seriesTable.slug, isActive: seriesTable.isActive })
+            .from(seriesTable),
+          db
+            .select({
+              slug: racesTable.slug,
+              updatedAt: racesTable.updatedAt,
+              status: racesTable.status
+            })
+            .from(racesTable)
+            .where(isNotNull(racesTable.slug)),
+          // Only races with a history record: /races/<slug>/history 404s without one.
+          db
+            .select({
+              slug: racesTable.slug,
+              status: racesTable.status,
+              updatedAt: raceHistoryTable.updatedAt
+            })
+            .from(raceHistoryTable)
+            .innerJoin(racesTable, eq(raceHistoryTable.raceId, racesTable.id))
+        ])
+        return { series, races, racesWithHistory }
+      },
+      sitemapEntriesProblem
+    ),
+  ["public", "sitemap-db-entries", "v2"],
   {
     tags: [
       PUBLIC_CACHE_TAGS.sitemap,
       PUBLIC_CACHE_TAGS.series,
       PUBLIC_CACHE_TAGS.races,
       PUBLIC_CACHE_TAGS.raceHistory
-    ]
+    ],
+    validate: isSitemapEntries<SitemapDbEntries>
   }
 )
 
@@ -108,62 +140,55 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }))
   ]
 
-  try {
-    const [
-      { series, races, racesWithHistory },
-      allCircuits,
-      dbCircuitsWithStands,
-      hubCircuits,
-      travel
-    ] = await Promise.all([
-      loadCachedSitemapEntries(),
-      getCircuitsAction(),
-      getCircuitsWithGrandstandsAction(),
-      getHubCircuitsAction(),
-      getCircuitTravelAction()
-    ])
-    // The action returns one circuit per hub URL: a circuit with at least one
-    // non-cancelled race. Stub hubs (no Getting there section) are noindexed
-    // until travel data fills them, so they stay off the sitemap. The pages
-    // themselves still return 200. If travel data cannot be read, keep every
-    // hub rather than hiding ones that are filled only by stored airports.
-    const hubs = hubCircuits.isSuccess ? hubCircuits.data : []
-    const listedHubs = travel.isSuccess
-      ? listedHubCircuits(
-          hubs,
-          groupCircuitTravel(travel.data.locations, travel.data.transport)
-        )
-      : hubs
-    // Circuits that have a guide from the database, plus seed-backed circuits
-    // that exist but have no grandstand rows yet (Chang International Circuit).
-    const guidedCircuits = mergeSeedGrandstands(
-      dbCircuitsWithStands.isSuccess ? dbCircuitsWithStands.data : [],
-      allCircuits.isSuccess ? allCircuits.data : []
-    )
-
-    return [
-      ...staticRoutes,
-      ...guideRoutes,
-      { url: `${BASE_URL}/series`, changeFrequency: "weekly", priority: 0.9 },
-      ...listedSeriesSlugs(series).map(slug => ({
-        url: `${BASE_URL}/series/${slug}`,
-        changeFrequency: "weekly" as const,
-        priority: 0.9
-      })),
-      ...sitemapCircuitHubEntries(listedHubs),
-      ...guidedCircuits.map(c => ({
-        url: `${BASE_URL}/circuits/${slugify(c.name)}/grandstands`,
-        changeFrequency: "monthly" as const,
-        priority: 0.8
-      })),
-      // Past and upcoming races. History URLs are only races that have a
-      // history row — the page 404s otherwise.
-      ...sitemapRaceDetailEntries([...races, ...repoServedRaceRows()]),
-      ...sitemapRaceHistoryEntries(racesWithHistory)
-    ]
-  } catch (error) {
-    // A DB outage must not fail the build; serve the static routes at minimum.
-    console.error("[sitemap] failed to load dynamic routes:", error)
-    return [...staticRoutes, ...guideRoutes]
-  }
+  // A failed read throws and fails the build. Returning only the static routes
+  // would publish a sitemap with every race, series, hub and grandstand URL
+  // dropped; when a refresh fails, Next keeps serving the last good sitemap.
+  const [
+    { series, races, racesWithHistory },
+    guideCircuits,
+    hubCircuits,
+    travel
+  ] = await Promise.all([
+    loadCachedSitemapEntries().catch(error => {
+      throw loaderFailure("sitemap", error)
+    }),
+    loadGrandstandGuideCircuits(),
+    getHubCircuitsAction(),
+    getCircuitTravelAction()
+  ])
+  // The action returns one circuit per hub URL: a circuit with at least one
+  // non-cancelled race. Stub hubs (no Getting there section) are noindexed
+  // until travel data fills them, so they stay off the sitemap. The pages
+  // themselves still return 200. If travel data cannot be read at request
+  // time, keep every hub rather than hiding ones that are filled only by
+  // stored airports. During `next build` that read throws instead.
+  const hubs = requireLoaded("getHubCircuitsAction", hubCircuits)
+  const listedHubs = travel.isSuccess
+    ? listedHubCircuits(
+        hubs,
+        groupCircuitTravel(travel.data.locations, travel.data.transport)
+      )
+    : hubs
+  return [
+    ...staticRoutes,
+    ...guideRoutes,
+    { url: `${BASE_URL}/series`, changeFrequency: "weekly", priority: 0.9 },
+    ...listedSeriesSlugs(series).map(slug => ({
+      url: `${BASE_URL}/series/${slug}`,
+      changeFrequency: "weekly" as const,
+      priority: 0.9
+    })),
+    ...sitemapCircuitHubEntries(listedHubs),
+    // Exactly the circuits whose guide page resolves: the page, the index and
+    // this list share loadGrandstandGuideCircuits.
+    ...grandstandGuideSlugs(guideCircuits).map(slug => ({
+      url: `${BASE_URL}/circuits/${slug}/grandstands`,
+      changeFrequency: "monthly" as const,
+      priority: 0.8
+    })),
+    // Past and upcoming races. History URLs are only races that have a
+    // history row — the page 404s otherwise.
+    ...sitemapRaceDetailEntries([...races, ...repoServedRaceRows()]),
+    ...sitemapRaceHistoryEntries(racesWithHistory)
+  ]
 }

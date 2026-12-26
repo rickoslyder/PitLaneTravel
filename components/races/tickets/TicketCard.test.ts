@@ -271,3 +271,61 @@ describe("checked ticket card chip", () => {
     expect(html).toContain("Phase 3 goes on sale in February 2027")
   })
 })
+
+describe("ticket link analytics attributes", () => {
+  it("marks an official seller hop as a ticket link with partner official and the ticket type", () => {
+    const html = renderCard({
+      availability: "available",
+      resellerUrl: "https://tickets.example.com/abu-dhabi"
+    })
+    const [link] = anchors(html)
+
+    expect(link).toContain('href="/go/7"')
+    expect(link).toContain('data-analytics-event="ticket"')
+    expect(link).toContain('data-analytics-placement="race_tickets_tab"')
+    expect(link).toContain('data-analytics-partner="official"')
+    expect(link).toContain('data-analytics-ticket-type="grandstand"')
+  })
+
+  it("marks an affiliate seller hop with the P1 Travel partner token and never exposes the affiliate URL", () => {
+    const resellerUrl =
+      "https://p1travel.prf.hn/click/camref:abc/destination:https%3A%2F%2Fwww.p1travel.com%2Ff1"
+    const html = renderCard({ availability: "available", resellerUrl })
+    const [link] = anchors(html)
+
+    expect(link).toContain('data-analytics-partner="p1_travel"')
+    expect(link).toContain('data-analytics-event="ticket"')
+    expect(html).not.toContain(resellerUrl)
+    expect(link).not.toMatch(/data-analytics-[a-z-]+="[^"]*(prf\.hn|camref)/)
+  })
+
+  it("marks a checked direct seller link as a ticket link too", () => {
+    const html = renderToStaticMarkup(
+      createElement(TicketCard, {
+        ticket: ticket({
+          availability: "available",
+          resellerUrl: "https://ticketing.formula1.com/australia/"
+        }) as never,
+        index: 0,
+        raceDate: FUTURE,
+        checked: {
+          label: "On sale from the organiser",
+          checkedOnLabel: "checked December 17, 2026",
+          sellerUrl: "https://www.grandprix.com.au/en/tickets",
+          sellerName: "Official Australian Grand Prix ticket page"
+        }
+      })
+    )
+    const [link] = anchors(html)
+
+    expect(link).toContain('href="https://www.grandprix.com.au/en/tickets"')
+    expect(link).toContain('data-analytics-event="ticket"')
+    expect(link).toContain('data-analytics-partner="official"')
+    expect(link).toContain('data-analytics-placement="race_tickets_tab"')
+  })
+
+  it("carries no analytics attributes when there is no seller link", () => {
+    const html = renderCard({ resellerUrl: "   " })
+    expect(html).not.toContain("data-analytics-")
+  })
+})

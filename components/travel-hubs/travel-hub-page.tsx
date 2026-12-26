@@ -1,5 +1,6 @@
 import { getHubCircuitsAction } from "@/actions/db/circuits-actions"
 import { getRacesAction } from "@/actions/db/races-actions"
+import { requireLoaded } from "@/lib/data-loader-error"
 import { AffiliateNote } from "@/components/travel-hubs/sources-disclosure"
 import { BaseCompare } from "@/components/travel-hubs/base-compare"
 import { Checklist } from "@/components/travel-hubs/checklist"
@@ -197,34 +198,37 @@ export async function TravelHubPage({ slug }: { slug: TravelHubSlug }) {
     getRacesAction({ excludeCancelled: true })
   ])
 
-  const circuitInputs: TravelHubCircuitInput[] = hubs.isSuccess
-    ? hubs.data.map(circuit => ({
-        slug: slugify(circuit.name),
-        name: circuit.name,
-        location: circuit.location,
-        country: circuit.country,
-        latitude: circuit.latitude,
-        longitude: circuit.longitude,
-        imageUrl: circuit.imageUrl
-      }))
-    : []
+  // A failed read throws; it must not publish a hub with no circuits or races.
+  const circuitInputs: TravelHubCircuitInput[] = requireLoaded(
+    "getHubCircuitsAction",
+    hubs
+  ).map(circuit => ({
+    slug: slugify(circuit.name),
+    name: circuit.name,
+    location: circuit.location,
+    country: circuit.country,
+    latitude: circuit.latitude,
+    longitude: circuit.longitude,
+    imageUrl: circuit.imageUrl
+  }))
 
-  const races: TravelHubRaceInput[] = racesResult.isSuccess
-    ? racesResult.data.flatMap(race => {
-        if (!race.circuit?.name || !race.series || !race.slug) return []
-        return [
-          {
-            circuitSlug: slugify(race.circuit.name),
-            season: race.season,
-            status: race.status,
-            date: race.date,
-            slug: race.slug,
-            series: { slug: race.series.slug, name: race.series.name },
-            imageUrl: race.circuit.image_url
-          }
-        ]
-      })
-    : []
+  const races: TravelHubRaceInput[] = requireLoaded(
+    "getRacesAction",
+    racesResult
+  ).flatMap(race => {
+    if (!race.circuit?.name || !race.series || !race.slug) return []
+    return [
+      {
+        circuitSlug: slugify(race.circuit.name),
+        season: race.season,
+        status: race.status,
+        date: race.date,
+        slug: race.slug,
+        series: { slug: race.series.slug, name: race.series.name },
+        imageUrl: race.circuit.image_url
+      }
+    ]
+  })
 
   const circuits = buildTravelHubCircuits(slug, circuitInputs, races)
   const next = getTravelHubSection(hub, "next")

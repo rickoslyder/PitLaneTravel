@@ -31,6 +31,8 @@ import {
   type SeriesSlug
 } from "@/lib/newsletter/topic-keys"
 import { cn } from "@/lib/utils"
+import { captureAnalyticsEvent } from "@/lib/analytics/capture"
+import { pageContextFromPathname } from "@/lib/analytics/events"
 
 export const NEWSLETTER_FORM_CONSENT_TEXT =
   "Yes, email me PitLane Travel race updates. I can unsubscribe at any time."
@@ -234,6 +236,20 @@ export function SignupForm({
       const nextResult = await action(result, formData)
       setResult(nextResult)
       if (nextResult.success) {
+        if (!isHoneypotFilled) {
+          // Public page context only; the email, topics and consent text never
+          // reach analytics.
+          const page = pageContextFromPathname(sourcePath)
+          captureAnalyticsEvent({
+            event: "newsletter signup submitted",
+            placement:
+              page.page_type === "newsletter"
+                ? "newsletter_page"
+                : "inline_form",
+            page_type: page.page_type,
+            guide_slug: page.guide_slug
+          })
+        }
         setEmail("")
         setConsent(false)
       }

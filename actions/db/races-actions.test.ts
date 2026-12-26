@@ -118,11 +118,11 @@ describe("getRaceByIdAction UUID fail-fast", () => {
     })
     const { getRaceByIdAction, postgres, chain, error } = await loadAction(dbError)
 
-    const result = await getRaceByIdAction(VALID_RACE_ID)
-
-    expect(result).toEqual({
-      isSuccess: false,
-      message: "Failed to get race"
+    // A database failure is thrown, so it cannot be mistaken for a 404.
+    await expect(getRaceByIdAction(VALID_RACE_ID)).rejects.toMatchObject({
+      name: "DataLoaderError",
+      loader: "getRaceByIdAction",
+      cause: dbError
     })
     expect(postgres).toHaveBeenCalledTimes(1)
     expect(chain.select).toHaveBeenCalled()

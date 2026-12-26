@@ -10,6 +10,7 @@ import {
 import { sanitizeCircuitLocations } from "@/lib/circuit-location-sanitize"
 import { cachedPublicRead, PUBLIC_CACHE_TAGS } from "@/lib/public-cache"
 import { ActionState } from "@/types"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 const loadCachedCircuitTravel = cachedPublicRead(
   async () => {
@@ -42,9 +43,10 @@ export async function getCircuitTravelAction(): Promise<
     }
   } catch (error) {
     console.error("Error getting circuit travel data:", error)
-    return {
-      isSuccess: false,
-      message: "Failed to get circuit travel data"
-    }
+    return loaderFailureInBuild(
+      "getCircuitTravelAction",
+      error,
+      "Failed to get circuit travel data"
+    )
   }
 }
