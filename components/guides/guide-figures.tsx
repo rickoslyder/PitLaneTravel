@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import { Children, isValidElement, type ReactNode } from "react"
 import {
   IllustrationCredit,
   MapCredit,
@@ -715,5 +715,60 @@ export function guideFigureCopy(): Array<{
       alt: figure.alt,
       caption: figure.caption
     }))
+  )
+}
+
+type GuideFigurePhotoCreditProps = {
+  author: string
+  license: string
+  licenseHref: string
+  fileHref: string
+}
+
+/** The photograph credit a figure's caption holds, when it holds one. */
+function findPhotoCredit(node: ReactNode): GuideFigurePhotoCreditProps | null {
+  let found: GuideFigurePhotoCreditProps | null = null
+  Children.forEach(node, child => {
+    if (found || !isValidElement(child)) return
+    if (child.type === PhotoCredit) {
+      found = child.props as GuideFigurePhotoCreditProps
+      return
+    }
+    found = findPhotoCredit((child.props as { children?: ReactNode }).children)
+  })
+  return found
+}
+
+/**
+ * The photographs the figures above draw, read from the credit each caption
+ * prints, so the credits page lists each one with the page that shows it.
+ */
+export function guideFigurePhotoCredits(): Array<{
+  routeKey: string
+  id: string
+  alt: string
+  src: string
+  author: string
+  licence: string
+  licenceUrl: string
+  commonsUrl: string
+}> {
+  return Object.entries(figuresByRoute).flatMap(([routeKey, figures]) =>
+    figures.flatMap(figure => {
+      const credit = findPhotoCredit(figure.credit)
+      if (!credit) return []
+      return [
+        {
+          routeKey,
+          id: figure.id,
+          alt: figure.alt,
+          src: figure.desktop.webp,
+          author: credit.author,
+          licence: credit.license,
+          licenceUrl: credit.licenseHref,
+          commonsUrl: credit.fileHref
+        }
+      ]
+    })
   )
 }
