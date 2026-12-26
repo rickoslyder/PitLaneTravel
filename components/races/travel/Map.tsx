@@ -12,13 +12,17 @@ import {
   MapErrorBoundary,
   MapUnavailable,
   TRAVEL_MAP_BOX_CLASS,
+  disableMapboxTelemetry,
+  mapPinHtml,
   webglSupported
 } from "./map-support"
 
 // Initialize with your Mapbox access token
 mapboxgl.accessToken = process.env.NEXT_PUBLIC_MAPBOX_TOKEN || ""
+// The visitor's analytics choice does not cover Mapbox, so it gets no events.
+disableMapboxTelemetry(mapboxgl.config)
 
-interface MapProps {
+export interface MapProps {
   center: [number, number]
   airports: SelectCircuitLocation[]
   circuitName?: string | null
@@ -55,7 +59,9 @@ function TravelMap({ center, airports, circuitName }: MapProps) {
       center: center,
       zoom: 8,
       pitchWithRotate: false,
-      dragRotate: false
+      dragRotate: false,
+      collectResourceTiming: false,
+      performanceMetricsCollection: false
     })
 
     // Add navigation controls
@@ -82,12 +88,7 @@ function TravelMap({ center, airports, circuitName }: MapProps) {
       // Add circuit marker with custom element
       const circuitMarker = document.createElement("div")
       circuitMarker.className = "circuit-marker"
-      circuitMarker.innerHTML = `
-                <div class="w-8 h-8 bg-[#1c1916] rounded-full flex items-center justify-center 
-                           shadow-lg border-2 border-white transform-gpu hover:scale-110 transition-transform">
-                    <span class="text-white text-xl">🏁</span>
-                </div>
-            `
+      circuitMarker.innerHTML = mapPinHtml("circuit")
 
       const circuitMarkerInstance = new mapboxgl.Marker({
         element: circuitMarker,
@@ -121,12 +122,7 @@ function TravelMap({ center, airports, circuitName }: MapProps) {
         // Create custom airport marker element
         const airportMarker = document.createElement("div")
         airportMarker.className = "airport-marker"
-        airportMarker.innerHTML = `
-                    <div class="w-8 h-8 bg-[#3B82F6] rounded-full flex items-center justify-center 
-                               shadow-lg border-2 border-white transform-gpu hover:scale-110 transition-transform">
-                    <span class="text-white text-xl">✈️</span>
-                    </div>
-                `
+        airportMarker.innerHTML = mapPinHtml("airport")
 
         const distance = displayDistanceKm(airport.distanceFromCircuit, {
           id: airport.id,

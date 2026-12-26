@@ -226,14 +226,7 @@ export default async function PlanPage() {
                   href={`/series/${entry.slug}`}
                   className="hover:border-foreground/40 bg-card block h-full rounded-lg border p-3 transition-colors"
                 >
-                  <span className="flex items-center gap-2 font-semibold">
-                    <span
-                      aria-hidden
-                      className="size-2.5 shrink-0 rounded-full"
-                      style={{ backgroundColor: entry.accentColor }}
-                    />
-                    {entry.shortName}
-                  </span>
+                  <span className="block font-semibold">{entry.shortName}</span>
                   <span className="text-foreground mt-1 block text-sm">
                     {season.count} {season.countNoun}
                   </span>

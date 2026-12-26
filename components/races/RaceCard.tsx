@@ -113,10 +113,7 @@ export function RaceCard({
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center gap-2">
                 {race.series ? (
-                  <SeriesBadge
-                    label={race.series.short_name}
-                    accentColor={race.series.accent_color}
-                  />
+                  <SeriesBadge label={race.series.short_name} neutral />
                 ) : null}
                 {isCancelled && <CancelledBadge />}
                 {coverage && (
@@ -198,10 +195,7 @@ export function RaceCard({
           >
             <div className="flex shrink-0 flex-wrap gap-1.5">
               {race.series ? (
-                <SeriesBadge
-                  label={race.series.short_name}
-                  accentColor={race.series.accent_color}
-                />
+                <SeriesBadge label={race.series.short_name} neutral />
               ) : null}
               {isCancelled && <CancelledBadge />}
             </div>
