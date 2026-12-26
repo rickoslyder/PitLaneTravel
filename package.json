@@ -34,6 +34,8 @@
     "test:watch": "vitest",
     "companion:validate": "tsx scripts/companion-validate.ts",
     "companion:stale": "tsx scripts/companion-stale.ts",
+    "companion:freshness": "tsx scripts/companion-freshness.ts",
+    "report:monthly": "tsx scripts/monthly-usage-report.ts",
     "companion:generate-plugs": "tsx scripts/generate-country-plugs.ts",
     "api:openapi": "tsx scripts/generate-openapi.ts",
     "api:mint-key": "tsx scripts/mint-api-key.ts",
