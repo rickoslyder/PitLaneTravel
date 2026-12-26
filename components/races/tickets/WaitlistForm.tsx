@@ -24,6 +24,10 @@ import { useToast } from "@/components/ui/use-toast"
 import { Bell } from "lucide-react"
 import { createWaitlistEntryAction } from "@/actions/db/waitlist-actions"
 import { useAuth } from "@clerk/nextjs"
+import { usePathname } from "next/navigation"
+import { captureAnalyticsEvent } from "@/lib/analytics/capture"
+import { pageContextFromPathname } from "@/lib/analytics/events"
+import { useRaceAnalytics } from "../race-analytics-context"
 
 interface WaitlistFormProps {
   /** The race ID */
@@ -49,6 +53,8 @@ export function WaitlistForm({
   const [isSubmitting, setIsSubmitting] = useState(false)
   const { toast } = useToast()
   const { userId } = useAuth()
+  const raceAnalytics = useRaceAnalytics()
+  const pathname = usePathname()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -76,6 +82,13 @@ export function WaitlistForm({
       })
 
       if (result.isSuccess) {
+        const page = pageContextFromPathname(pathname ?? "")
+        captureAnalyticsEvent({
+          event: "waitlist joined",
+          race_slug: raceAnalytics.race_slug ?? page.race_slug,
+          series: raceAnalytics.series,
+          page_type: page.page_type
+        })
         toast({
           title: "Added to waitlist",
           description: `We'll notify you when ${ticketCategoryName} tickets become available.`

@@ -27,6 +27,7 @@ import {
 } from "@/lib/race-listing-filter"
 import type { RaceTiming } from "@/lib/race-calendar-window"
 import type { RaceDateInput } from "@/lib/race-datetime"
+import { captureAnalyticsEvent } from "@/lib/analytics/capture"
 
 /**
  * A 44px target on a phone. From 640px up the chip keeps its original 36px
@@ -178,6 +179,27 @@ export function RaceCalendarControls({
     setIsFilterOpen(true)
   }, [timing])
 
+  const changeTiming = (value: RaceTiming) => {
+    if (value === timing) return
+    setTiming(value)
+    captureAnalyticsEvent({
+      event: "race filter changed",
+      filter_type: "timing",
+      filter_value: value
+    })
+  }
+
+  // null clears the series filter ("All Series").
+  const changeSeries = (slug: string | null) => {
+    if (slug === seriesFilter) return
+    setSeriesFilter(slug)
+    captureAnalyticsEvent({
+      event: "race filter changed",
+      filter_type: "series",
+      filter_value: slug ?? "all"
+    })
+  }
+
   const clearFilters = useCallback(() => {
     setFilters({
       search: "",
@@ -204,7 +226,7 @@ export function RaceCalendarControls({
             key={value}
             type="button"
             aria-pressed={timing === value}
-            onClick={() => setTiming(value)}
+            onClick={() => changeTiming(value)}
             className={`${chipClass} ${
               timing === value
                 ? "bg-primary text-primary-foreground border-transparent"
@@ -226,7 +248,7 @@ export function RaceCalendarControls({
           <button
             type="button"
             aria-pressed={seriesFilter === null}
-            onClick={() => setSeriesFilter(null)}
+            onClick={() => changeSeries(null)}
             className={`${chipClass} ${
               seriesFilter === null
                 ? "bg-primary text-primary-foreground border-transparent"
@@ -241,9 +263,7 @@ export function RaceCalendarControls({
               type="button"
               aria-pressed={seriesFilter === item.slug}
               onClick={() =>
-                setSeriesFilter(current =>
-                  current === item.slug ? null : item.slug
-                )
+                changeSeries(seriesFilter === item.slug ? null : item.slug)
               }
               className={`${chipClass} ${
                 seriesFilter === item.slug

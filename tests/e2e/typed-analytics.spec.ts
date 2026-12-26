@@ -11,6 +11,7 @@ import { expect, test } from "./fixtures"
 import {
   type DecodedVendorEvent,
   appDefinedCustomPropertyReview,
+  identitySummary,
   vendorEventsFromPayload
 } from "./typed-analytics-receipt"
 
@@ -124,6 +125,24 @@ function decodedIngestEvents(requests: ObservedRequest[]): DecodedVendorEvent[] 
   return events
 }
 
+/** Events PostHog received since a request index, decoded from ingest POSTs. */
+function postedEventsSince(
+  requests: ObservedRequest[],
+  fromIndex: number
+): DecodedVendorEvent[] {
+  return decodedIngestEvents(requests.slice(fromIndex))
+}
+
+/** Stops the browser following a clicked outbound link; listeners still run. */
+async function keepClicksOnPage(page: Page): Promise<void> {
+  await page.evaluate(() => {
+    window.addEventListener("click", event => event.preventDefault(), true)
+  })
+}
+
+const AFFILIATE_GUIDE = "/guides/f1-race-trip-cost-2027"
+const AIRALO_LINK = 'a[href*="airalo.pxf.io"]'
+
 async function attachIsolation(
   page: Page
 ): Promise<{ assertClean: () => void }> {
@@ -235,10 +254,7 @@ test.describe("typed analytics", () => {
       )
       .toBe(true)
 
-    await page
-      .getByRole("link", { name: "Find your race" })
-      .first()
-      .click()
+    await page.getByRole("link", { name: "Find your race" }).first().click()
 
     await expect
       .poll(
@@ -280,7 +296,8 @@ test.describe("typed analytics", () => {
     expect(heroReview.unapprovedCustomKeys).toEqual([])
     expect(pageviewReview.approvedCustomProperties).toEqual({
       schema_version: 1,
-      route: "/"
+      route: "/",
+      page_type: "home"
     })
     expect(heroReview.approvedCustomProperties).toEqual({
       schema_version: 1
@@ -341,6 +358,140 @@ test.describe("typed analytics", () => {
       path: receiptPath,
       contentType: "application/json"
     })
+
+    guard.assertClean()
+  })
+
+  test("keeps one PostHog person and one session for a consented visit and sends no $opt_in", async ({
+    page
+  }) => {
+    const guard = await attachIsolation(page)
+    const requests = observeRequests(page)
+
+    await gotoHome(page)
+    const requestIndexBeforeGrant = requests.length
+    await page.getByRole("button", { name: "Accept analytics", exact: true }).click()
+    await page.getByRole("link", { name: "Find your race" }).first().click()
+    await page.waitForURL("**/races")
+
+    await expect
+      .poll(
+        () =>
+          postedEventsSince(requests, requestIndexBeforeGrant).filter(
+            event => event.event === "$pageview"
+          ).length,
+        { timeout: 20_000 }
+      )
+      .toBeGreaterThanOrEqual(2)
+
+    const events = postedEventsSince(requests, requestIndexBeforeGrant)
+    expect(events.map(event => event.event)).not.toContain("$opt_in")
+    expect(identitySummary(events)).toEqual({ personCount: 1, sessionCount: 1 })
+
+    guard.assertClean()
+  })
+
+  test("sends an affiliate link click to both vendors with allowlisted properties only", async ({
+    page
+  }) => {
+    const guard = await attachIsolation(page)
+    const requests = observeRequests(page)
+
+    const response = await page.goto(AFFILIATE_GUIDE)
+    expect(response?.ok(), "guide should be HTTP success").toBeTruthy()
+    const requestIndexBeforeGrant = requests.length
+    await page.getByRole("button", { name: "Accept analytics", exact: true }).click()
+    await expect
+      .poll(async () =>
+        dataLayerObjects(await readDataLayer(page)).some(
+          entry => entry.event === "page_view"
+        )
+      )
+      .toBe(true)
+
+    await keepClicksOnPage(page)
+    await page.locator(AIRALO_LINK).first().click()
+
+    await expect
+      .poll(async () =>
+        dataLayerObjects(await readDataLayer(page)).some(
+          entry => entry.event === "affiliate_link_clicked"
+        )
+      )
+      .toBe(true)
+    await expect
+      .poll(
+        () =>
+          postedEventsSince(requests, requestIndexBeforeGrant).some(
+            event => event.event === "affiliate link clicked"
+          ),
+        { timeout: 20_000 }
+      )
+      .toBe(true)
+
+    const posthogEvent = postedEventsSince(
+      requests,
+      requestIndexBeforeGrant
+    ).find(event => event.event === "affiliate link clicked")
+    const review = appDefinedCustomPropertyReview(posthogEvent!)
+    expect(review.unapprovedCustomKeys).toEqual([])
+    expect(review.approvedCustomProperties).toEqual({
+      schema_version: 1,
+      partner: "airalo",
+      link_type: "affiliate",
+      destination_host: "airalo.pxf.io",
+      placement: "guide_body",
+      page_type: "guide",
+      guide_slug: "f1-race-trip-cost-2027"
+    })
+
+    const gtmClick = dataLayerObjects(await readDataLayer(page)).find(
+      entry => entry.event === "affiliate_link_clicked"
+    )
+    expect(gtmClick).toEqual({
+      event: "affiliate_link_clicked",
+      schema_version: 1,
+      partner: "airalo",
+      link_type: "affiliate",
+      destination_host: "airalo.pxf.io",
+      placement: "guide_body",
+      page_type: "guide",
+      guide_slug: "f1-race-trip-cost-2027"
+    })
+
+    // The click URL's path and tracking id never reach either vendor.
+    expect(JSON.stringify([review.privacyScanMaterial, gtmClick])).not.toMatch(
+      /PzEM6e|pxf\.io\//
+    )
+    assertNoForbiddenAnalyticsMaterial([review.privacyScanMaterial, gtmClick])
+
+    guard.assertClean()
+  })
+
+  test("sends no vendor request and records no link click before or after a reject", async ({
+    page
+  }) => {
+    const guard = await attachIsolation(page)
+    const requests = observeRequests(page)
+
+    const response = await page.goto(AFFILIATE_GUIDE)
+    expect(response?.ok(), "guide should be HTTP success").toBeTruthy()
+    await expect(
+      page.getByRole("button", { name: "Accept analytics", exact: true })
+    ).toBeVisible()
+
+    await keepClicksOnPage(page)
+    await page.locator(AIRALO_LINK).first().click()
+    expect(ingestPosts(requests), "no ingest POST while undecided").toEqual([])
+    expect(await readDataLayer(page)).toEqual([])
+
+    await page
+      .getByRole("button", { name: "Reject non-essential", exact: true })
+      .click()
+    await keepClicksOnPage(page)
+    await page.locator(AIRALO_LINK).first().click()
+    expect(ingestPosts(requests), "no ingest POST after reject").toEqual([])
+    expect(await readDataLayer(page)).toEqual([])
 
     guard.assertClean()
   })

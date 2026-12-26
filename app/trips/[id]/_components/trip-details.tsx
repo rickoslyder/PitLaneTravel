@@ -31,6 +31,7 @@ import { PackingTab } from "./packing-tab"
 import { MerchTab } from "./merch-tab"
 import { AiTab } from "./ai-tab"
 import { captureAnalyticsEvent } from "@/lib/analytics/capture"
+import { raceAnalyticsContext } from "@/lib/analytics/race-context"
 import { useAnalyticsConsent } from "@/lib/analytics-consent"
 
 interface TripDetailsProps {
@@ -52,7 +53,10 @@ export function TripDetails({ trip, race, userId }: TripDetailsProps) {
     if (consent !== "granted") {
       return
     }
-    captureAnalyticsEvent({ event: "trip viewed" })
+    const { race_slug, series } = raceAnalyticsContext(race)
+    captureAnalyticsEvent({ event: "trip viewed", race_slug, series })
+    // One event per trip page view; the race for this trip is stable.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [consent])
 
   const handleSave = async () => {
