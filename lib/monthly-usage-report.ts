@@ -42,7 +42,7 @@ export const MONTHLY_REPORT_NEEDED = {
     "A read-only file or database table with those counts; no personal data and no third-party analytics call."
   ],
   citations: [
-    "Server-side referrer or citation events that name Pit Lane Travel as a cited source, or an owned citation endpoint.",
+    "Server-side referrer or citation events that name PitLane Travel as a cited source, or an owned citation endpoint.",
     "A read-only file or database table listing the citing surface, page or answer, and count per month."
   ]
 } as const
