@@ -86,6 +86,8 @@ describe("guide presentation data", () => {
         "where-to-stay-f1-race-weekend",
         "honda-indy-200-mid-ohio-2027-planner",
         "indycar-phoenix-2027-planner",
+        "kansas-speedway-2027-indycar-nascar-weekend-guide",
+        "long-beach-grand-prix-2027-tickets-travel-guide",
         "motogp-sachsenring-2027-tickets-travel-guide"
       ])
     )
@@ -100,6 +102,11 @@ describe("guide presentation data", () => {
       })
 
       it("fills the hero image slot", () => {
+        // A guide may leave the hero to its own figure in the article.
+        if (presentation.hero === undefined) {
+          expect(resolveGuideHero(slug)?.kind, slug).toBe("figure")
+          return
+        }
         expect(presentation.hero).toBeDefined()
         expect(resolveGuideHero(slug)).not.toBeNull()
       })
@@ -138,6 +145,8 @@ describe("guide presentation data", () => {
       it("uses only photographs listed on the credits page", () => {
         const listed = new Set(IMAGE_CREDIT_PHOTOS.map(p => p.commonsUrl))
         const photos = photosOf(slug, presentation)
+        // Only guides that show a photograph from the presentation data.
+        if (resolveGuideHero(slug)?.kind === "figure") return
         expect(photos.length).toBeGreaterThan(0)
         const files = new Set<string>()
         for (const photo of photos) {

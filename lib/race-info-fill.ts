@@ -246,6 +246,23 @@ const SERIES_GUIDES: Record<
   ]
 }
 
+/** F1 guides added for the 2027 season only. */
+const F1_2027_GUIDES: readonly { slug: string; title: string }[] = [
+  {
+    slug: "f1-tickets-after-you-buy-refunds-transfers-resale",
+    title: "F1 tickets after you buy: refunds, transfers and resale"
+  },
+  {
+    slug: "f1-race-trip-cost-2027",
+    title:
+      "F1 race trip cost 2027: what each part costs and where the numbers come from"
+  },
+  {
+    slug: "f1-hospitality-vs-grandstand-2027",
+    title: "F1 hospitality vs grandstand 2027: what you actually pay for"
+  }
+]
+
 const INDYCAR_TRIP_COST_GUIDE = {
   slug: "indycar-race-trip-cost-2027",
   title: "How much does an IndyCar race trip cost in 2027?"
@@ -670,6 +687,11 @@ function relevantGuides(race: RaceWithDetails): RaceInfoFillLink[] {
   if (seriesSlug) {
     for (const guide of SERIES_GUIDES[seriesSlug] ?? []) {
       add(guide.slug, guide.title)
+    }
+    if (seriesSlug === "f1" && race.season === 2027) {
+      for (const guide of F1_2027_GUIDES) {
+        add(guide.slug, guide.title)
+      }
     }
   }
 

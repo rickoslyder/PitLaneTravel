@@ -227,6 +227,20 @@ const GUIDE_DEFAULTS_BY_SLUG: ReadonlyMap<
     }
   ],
   [
+    "kansas-speedway-2027-indycar-nascar-weekend-guide",
+    {
+      heading: "Get Kansas Speedway updates",
+      preselected: ["circuit:kansas-speedway"]
+    }
+  ],
+  [
+    "long-beach-grand-prix-2027-tickets-travel-guide",
+    {
+      heading: "Get Streets of Long Beach updates",
+      preselected: ["circuit:streets-of-long-beach"]
+    }
+  ],
+  [
     "motogp-sachsenring-2027-tickets-travel-guide",
     {
       heading: "Get Sachsenring updates",

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" width="120" height="120" class="plug-diagram" data-plug-type="N" data-plug-view="socket" role="img" aria-labelledby="n-socket-title n-socket-desc"><title id="n-socket-title">Type N socket (NBR 14136, Brazil): three round holes in a hexagonal well, earth 3 mm low</title>
+<desc id="n-socket-desc">Front view of a Brazilian Type N wall socket on a round plate 52 mm across. A hexagonal well 39 by 21 mm holds two round holes 4.5 mm across, 19 mm apart, and an earth hole of the same size centred 3 mm below the line of the two, ringed in copper.</desc>
+<style>/* Theming (see SPEC.md): light by default; dark on OS preference or under .dark / [data-theme=dark]; .light beats the OS. */
+.plug-diagram{--plug-plate:#FCFBF8;--plug-recess:#EAE3D7;--plug-stroke:#1C1916;--plug-muted:#6B6258;--plug-hole:#1C1916;--plug-accent:#8B5A2E;--plug-ring:var(--plug-muted)}
+@media (prefers-color-scheme:dark){.plug-diagram:not(.light *,[data-theme=light] *,.light,[data-theme=light]){--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}}
+.dark .plug-diagram,[data-theme=dark] .plug-diagram,.plug-diagram.dark,.plug-diagram[data-theme=dark]{--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}</style>
+<g id="n-socket" transform="translate(28 28)"><g id="n-socket-plate"><circle cx="0" cy="0" r="26" fill="var(--plug-plate)" stroke="var(--plug-stroke)" stroke-width="0.78"/>
+<circle cx="0" cy="0" r="23.76" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.39"/></g>
+<g id="n-socket-well"><defs><path d="M-18.79 0.71A1 1 0 0 1 -18.79 -0.71L-9.29 -10.21A1 1 0 0 1 -8.59 -10.5L8.59 -10.5A1 1 0 0 1 9.29 -10.21L18.79 -0.71A1 1 0 0 1 18.79 0.71L9.29 10.21A1 1 0 0 1 8.59 10.5L-8.59 10.5A1 1 0 0 1 -9.29 10.21Z" id="n-socket-well-shape"/><clipPath id="n-socket-well-clip"><use href="#n-socket-well-shape"/></clipPath></defs>
+<use href="#n-socket-well-shape" fill="var(--plug-recess)"/>
+<g clip-path="url(#n-socket-well-clip)" fill="none" stroke-width="0.78"><use href="#n-socket-well-shape" transform="translate(0.43 0.43)" stroke="var(--plug-hole)" stroke-opacity="0.18"/>
+<use href="#n-socket-well-shape" transform="translate(-0.43 -0.43)" stroke="var(--plug-plate)" stroke-opacity="0.85"/></g></g>
+<g id="n-socket-apertures"><g id="n-socket-ap-n" data-contact="N" data-role="neutral"><circle cx="9.5" cy="0" r="2.64" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="9.5" cy="0" r="2.25" fill="var(--plug-hole)"/>
+<path d="M11.28 0.65A1.9 1.9 0 0 1 10.15 1.78" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="n-socket-ap-l" data-contact="L" data-role="line"><circle cx="-9.5" cy="0" r="2.64" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="-9.5" cy="0" r="2.25" fill="var(--plug-hole)"/>
+<path d="M-7.72 0.65A1.9 1.9 0 0 1 -8.85 1.78" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="n-socket-ap-e" data-contact="E" data-role="earth"><circle cx="0" cy="3" r="2.64" fill="var(--plug-accent)" fill-opacity="0.6"/>
+<circle cx="0" cy="3" r="2.25" fill="var(--plug-hole)"/>
+<path d="M1.78 3.65A1.9 1.9 0 0 1 0.65 4.78" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></svg>

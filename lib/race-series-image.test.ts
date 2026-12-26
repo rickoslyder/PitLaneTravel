@@ -42,14 +42,15 @@ const VENUE_WORDS =
 
 describe("series-aware race photos", () => {
   it("ships licensed photographs from this site", () => {
-    expect(RACE_CARD_PHOTOS).toHaveLength(61)
-    expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(119)
+    expect(RACE_CARD_PHOTOS).toHaveLength(98)
+    // 139 photographed races, and seven that wear one of six locator maps.
+    expect(RACE_SERIES_IMAGE_OVERRIDES).toHaveLength(146)
     const srcs = new Set(
       RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.imageUrl)
     )
-    expect(srcs.size).toBe(61)
+    expect(srcs.size).toBe(104)
     for (const photo of RACE_CARD_PHOTOS) {
-      expect(photo.src.startsWith("/images/race-cards/")).toBe(true)
+      expect(photo.src).toMatch(/^\/images\/(?:race-cards|circuits)\//)
       expect(photo.src.endsWith(".webp")).toBe(true)
       expect(photo.src).not.toMatch(/^https?:/)
       if (photo.sourceName === "Pexels") {
@@ -72,7 +73,7 @@ describe("series-aware race photos", () => {
       expect(photo.author.trim().length).toBeGreaterThan(0)
       expect(photo.alt.trim().length).toBeGreaterThan(0)
       expect(
-        photo.licence === "public domain" ||
+        /^public domain$/i.test(photo.licence) ||
           photo.licence === "Pexels License" ||
           /^CC BY(?:-SA)? \d/.test(photo.licence) ||
           photo.licence.startsWith("CC0")
@@ -90,15 +91,10 @@ describe("series-aware race photos", () => {
       )
     }
     const slugs = RACE_SERIES_IMAGE_OVERRIDES.map(entry => entry.raceSlug)
-    expect(new Set(slugs).size).toBe(119)
-    for (const gap of [
-      "spanish-grand-prix-2026-f1-2026",
-      "spanish-grand-prix-2027-f1-2027",
-      "grand-prix-of-japan-2027-motogp-2027",
-      "grand-prix-of-malaysia-2027-motogp-2027"
-    ]) {
-      expect(slugs).not.toContain(gap)
-    }
+    // 142 photographed races, and four more that wear a locator map.
+    expect(new Set(slugs).size).toBe(146)
+    // The finished 2026 Spanish Grand Prix still has neither.
+    expect(slugs).not.toContain("spanish-grand-prix-2026-f1-2026")
   })
 
   it("credits the Qatar, Abu Dhabi and Monaco Formula 1 cards with licensed photos", () => {
@@ -187,7 +183,7 @@ describe("series-aware race photos", () => {
       })
     ).toBe(F1_PHOTO)
     expect(resolveRaceImage(mexico)).toBe(
-      "/images/race-cards/mexico-city-formula-e.webp"
+      "/images/circuits/autodromo-hermanos-rodriguez/photo-hero-1800.webp"
     )
     expect(
       resolveRaceImage({
@@ -287,12 +283,14 @@ describe("series-aware race photos", () => {
     expect(card.alt).not.toMatch(/pit\s*lane|placeholder\.jpg|supabase/i)
 
     const licensed = raceCardImage(mexico)
-    expect(licensed.src).toBe("/images/race-cards/mexico-city-formula-e.webp")
-    expect(licensed.alt).toBe(
-      "Formula E cars on track at the Autódromo Hermanos Rodríguez"
+    expect(licensed.src).toBe(
+      "/images/circuits/autodromo-hermanos-rodriguez/photo-hero-1800.webp"
     )
-    expect(licensed.credit?.author).toBe("Eder Lozada")
-    expect(licensed.credit?.licence).toBe("CC BY 4.0")
+    expect(licensed.alt).toBe(
+      "Aerial of the Autodromo Hermanos Rodriguez with the Foro Sol stadium section and its canopy."
+    )
+    expect(licensed.credit?.author).toBe("ProtoplasmaKid")
+    expect(licensed.credit?.licence).toBe("CC BY-SA 4.0")
     expect(licensed.fallback.alt).toContain("Mexico City E-Prix 2027")
 
     const f1 = raceCardImage({
@@ -319,12 +317,16 @@ describe("series-aware race photos", () => {
         image_url: F1_PHOTO
       }
     })
-    expect(sanya.src).toBe("/images/race-cards/formula-e-car.webp")
-    expect(sanya.alt).toBe("A Formula E car on track")
-    expect(sanya.alt).not.toMatch(VENUE_WORDS)
-    expect(sanya.credit?.licence).toBe("CC BY-SA 4.0")
+    // A map, never a photograph: it says so, and credits OpenStreetMap.
+    expect(sanya.src).toBe(
+      "/images/race-heroes/sanya-haitang-map-wide-light.webp"
+    )
+    expect(sanya.alt).toMatch(/^Abstract map of Haitang Bay in Sanya/)
+    expect(sanya.alt).toMatch(/No circuit layout is drawn\.$/)
+    expect(sanya.credit?.kind).toBe("map")
+    expect(sanya.credit?.licence).toBe("ODbL")
     expect(sanya.credit?.licenceUrl).toBe(
-      "https://creativecommons.org/licenses/by-sa/4.0"
+      "https://opendatacommons.org/licenses/odbl/"
     )
 
     const zandvoort = raceCardImage({
@@ -336,12 +338,15 @@ describe("series-aware race photos", () => {
     expect(zandvoort.alt).toBe("Aerial view of Circuit Zandvoort")
     expect(zandvoort.alt).not.toMatch(/formula|e-prix|racing|\brace\b/i)
 
-    const japan = resolveRaceImage({
-      slug: "grand-prix-of-japan-2027-motogp-2027",
-      series: { slug: "motogp", short_name: "MotoGP" },
-      circuit: { name: "Mobility Resort Motegi", image_url: F1_PHOTO }
+    const arlington = resolveRaceImage({
+      slug: "grand-prix-of-arlington-2027-indycar-2027",
+      series: { slug: "indycar", short_name: "IndyCar" },
+      circuit: { name: "Streets of Arlington", image_url: F1_PHOTO }
     })
-    expect(japan).toBeNull()
+    // The stored Formula 1 photograph is never borrowed; the map stands in.
+    expect(arlington).toBe(
+      "/images/race-heroes/arlington-street-map-wide-light.webp"
+    )
 
     const credit = renderToStaticMarkup(
       createElement(RacePhotoCredit, {
@@ -521,6 +526,8 @@ describe("races at venues with a swapped photo", () => {
         }
       })
       if (!card.src) continue
+      // A locator map is credited as map data, and has its own tests.
+      if (card.credit?.kind === "map") continue
       const photo = photoBySrc.get(card.src)
       if (
         !photo ||
@@ -554,9 +561,18 @@ describe("races at venues with a swapped photo", () => {
         series: { slug: "f1", short_name: "F1", accent_color: null },
         circuit: { name: "Madring", image_url: null }
       })
-      expect(card.src).toBeNull()
       expect(card.src).not.toBe("/images/race-cards/madring-formula-1.webp")
-      expect(card.credit).toBeNull()
+      if (season === "2026") {
+        // The finished 2026 round has no card picture of any kind.
+        expect(card.src).toBeNull()
+        expect(card.credit).toBeNull()
+      } else {
+        // The 2027 card shows the map of the page, never a photograph.
+        expect(card.src).toBe(
+          "/images/race-heroes/madrid-ifema-map-wide-light.webp"
+        )
+        expect(card.credit?.kind).toBe("map")
+      }
     }
   })
 })

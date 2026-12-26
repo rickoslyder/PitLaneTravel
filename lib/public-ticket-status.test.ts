@@ -233,7 +233,10 @@ const INDY_2027_REGISTER_INTEREST = ["detroit-grand-prix-2027-indycar-2027"]
 
 const INDY_2027_COMING_SOON = [
   "indy-at-markham-2027-indycar-2027",
-  "grand-prix-of-portland-2027-indycar-2027",
+  "grand-prix-of-portland-2027-indycar-2027"
+]
+
+const INDY_2027_MILWAUKEE = [
   "milwaukee-mile-race-1-2027-indycar-2027",
   "milwaukee-mile-race-2-2027-indycar-2027"
 ]
@@ -261,13 +264,15 @@ describe("2027 IndyCar ticket rows", () => {
       )
       expect(showTicketsNotListedNote({ hasListings: false, slug })).toBe(false)
     }
-    for (const slug of INDY_2027_COMING_SOON) {
+    for (const slug of [...INDY_2027_COMING_SOON, ...INDY_2027_MILWAUKEE]) {
       expect(RACE_TICKET_STATUS[slug].status).toBe("coming_soon")
-      expect(RACE_TICKET_STATUS[slug].checkedOn).toBe("2026-12-15")
       expect(publicTicketListingState({ hasListings: false, slug })).toBe(
         "empty"
       )
       expect(showTicketsNotListedNote({ hasListings: false, slug })).toBe(false)
+    }
+    for (const slug of INDY_2027_COMING_SOON) {
+      expect(RACE_TICKET_STATUS[slug].checkedOn).toBe("2026-12-15")
     }
   })
 
@@ -292,6 +297,19 @@ describe("2027 IndyCar ticket rows", () => {
     expect(entry.singleDayOnSaleSourceUrl).toBe(
       "https://www.gpstpete.com/buy-tickets/ticket-options"
     )
+  })
+
+  it("dates the two Milwaukee rows with the organiser's renewals page and links it", () => {
+    for (const slug of INDY_2027_MILWAUKEE) {
+      const entry = RACE_TICKET_STATUS[slug]
+      expect(entry.checkedOn, slug).toBe("2026-12-21")
+      expect(entry.sellerUrl, slug).toBe(
+        "https://wistatefair.com/wsfp/indycar-weekend-ticket-schedule/"
+      )
+      expect(raceKeyFacts(race({ slug }), NOW).ticket?.label, slug).toBe(
+        "Not on sale yet (public sale opens February 19, 2027)"
+      )
+    }
   })
 
   it("dates the Indianapolis 500 row with the venue guide's check", () => {

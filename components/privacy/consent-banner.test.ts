@@ -49,6 +49,15 @@ describe("consent banner markup", () => {
     expect(accept).toBeTruthy()
     expect(reject).toBeTruthy()
     expect(accept).toBe(reject)
+    const classes = /class="([^"]*)"/.exec(accept!)![1]!.split(" ")
+    expect(classes).toEqual(
+      expect.arrayContaining([
+        "border-foreground",
+        "bg-background",
+        "text-foreground"
+      ])
+    )
+    expect(classes).not.toContain("bg-brand")
   })
 
   it("keeps a persistent Privacy settings control after a decision", () => {
@@ -164,8 +173,8 @@ describe("consent banner markup", () => {
     expect(html).toMatch(/data-analytics-consent-actions/)
     expect(outer).not.toMatch(/\bpb-(1[6-9]|[2-9]\d)\b/)
     expect(outer).not.toMatch(/overflow(?:-x|-y)?-hidden/)
-    expect(html).toMatch(/bg-foreground/)
-    expect(html).toMatch(/\btext-background\b/)
+    expect(html).toMatch(/\bborder-foreground\b/)
+    expect(html).not.toMatch(/\bbg-brand\b/)
     expect(html).not.toMatch(/bg-white/)
     expect(html).not.toMatch(/zinc-/)
   })

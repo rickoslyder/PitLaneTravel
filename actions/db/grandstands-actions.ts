@@ -25,6 +25,11 @@ import {
 } from "@/lib/public-cache"
 import { loaderFailure } from "@/lib/data-loader-error"
 import { pgTextArray } from "@/lib/pg-text-array"
+import {
+  circuitsWithGrandstandsProblem,
+  isCircuitsWithGrandstands,
+  readConsistent
+} from "@/lib/read-integrity"
 
 /**
  * Every grandstand column, with the three text[] columns (pros, cons,
@@ -62,31 +67,47 @@ const loadCachedGrandstandsByCircuit = cachedPublicRead(
   { tags: [PUBLIC_CACHE_TAGS.grandstands] }
 )
 
+/**
+ * Circuits grouped with their stands. Two guards keep a wrong answer out of the
+ * guide index and the sitemap (see lib/read-integrity.ts): the grouped result
+ * is checked before it is cached, and a stored value is checked on the way
+ * out. The key carries a version so a value stored by an earlier build under
+ * the old key (the production build of ca21108b stored 72 circuits with one
+ * empty stand each) is never read.
+ */
 const loadCachedCircuitsWithGrandstands = cachedPublicRead(
-  async (): Promise<CircuitWithGrandstands[]> => {
-    const rows = await db
-      .select({ circuit: circuitsTable, grandstand: grandstandColumns })
-      .from(grandstandsTable)
-      .innerJoin(
-        circuitsTable,
-        eq(grandstandsTable.circuitId, circuitsTable.id)
-      )
-      .orderBy(asc(circuitsTable.name))
+  (): Promise<CircuitWithGrandstands[]> =>
+    readConsistent(
+      "getCircuitsWithGrandstandsAction",
+      async () => {
+        const rows = await db
+          .select({ circuit: circuitsTable, grandstand: grandstandColumns })
+          .from(grandstandsTable)
+          .innerJoin(
+            circuitsTable,
+            eq(grandstandsTable.circuitId, circuitsTable.id)
+          )
+          .orderBy(asc(circuitsTable.name))
 
-    const byCircuit = new Map<string, CircuitWithGrandstands>()
-    for (const { circuit, grandstand } of rows) {
-      const existing = byCircuit.get(circuit.id)
-      if (existing) {
-        existing.grandstands.push(grandstand)
-      } else {
-        byCircuit.set(circuit.id, { ...circuit, grandstands: [grandstand] })
-      }
-    }
+        const byCircuit = new Map<string, CircuitWithGrandstands>()
+        for (const { circuit, grandstand } of rows) {
+          const existing = byCircuit.get(circuit.id)
+          if (existing) {
+            existing.grandstands.push(grandstand)
+          } else {
+            byCircuit.set(circuit.id, { ...circuit, grandstands: [grandstand] })
+          }
+        }
 
-    return Array.from(byCircuit.values())
-  },
-  ["public", "circuits-with-grandstands"],
-  { tags: [PUBLIC_CACHE_TAGS.grandstands, PUBLIC_CACHE_TAGS.circuits] }
+        return Array.from(byCircuit.values())
+      },
+      circuitsWithGrandstandsProblem
+    ),
+  ["public", "circuits-with-grandstands", "v2"],
+  {
+    tags: [PUBLIC_CACHE_TAGS.grandstands, PUBLIC_CACHE_TAGS.circuits],
+    validate: isCircuitsWithGrandstands<CircuitWithGrandstands>
+  }
 )
 
 export async function getGrandstandsByCircuitAction(
