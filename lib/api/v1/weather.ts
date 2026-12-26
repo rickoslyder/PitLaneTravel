@@ -31,7 +31,7 @@ export const getRaceWeather: EndpointDef<
   path: `${API_BASE_PATH}/races/{slug}/weather`,
   summary: "Weather outlook for a race",
   description:
-    "A forecast, labeled with its fetch time, when the day is at most 14 days away and a usable forecast is stored. Otherwise long-run climate normals, labeled as not a forecast. Temperatures are in Celsius and precipitation in millimeters.",
+    "A forecast, labelled with its fetch time, when the day is at most 14 days away and a usable forecast is stored. Otherwise long-run climate normals, labelled as not a forecast. Temperatures are in Celsius and precipitation in millimeters.",
   tags: ["Race companion"],
   pathParams: slugParamsSchema,
   query: weatherQuerySchema,

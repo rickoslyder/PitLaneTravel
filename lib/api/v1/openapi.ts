@@ -34,7 +34,7 @@ const NAMED = new Map<z.ZodTypeAny, string>([
 
 const free = KEY_RATE_POLICIES.free
 
-const DESCRIPTION = `Read-only access to the same sourced race weekend records that the Pit Lane Travel site shows.
+const DESCRIPTION = `Read-only access to the same sourced race weekend records that the PitLane Travel site shows.
 
 **Keys.** Every endpoint except this document needs an API key, sent as \`Authorization: Bearer <key>\` or in the \`X-API-Key\` header. There is no self-serve signup: request a key through ${SITE_ORIGIN}/contact. The free tier covers everything in this version. Keep your key out of web pages and public code; the API is meant to be called from a server or a command line.
 
@@ -173,7 +173,7 @@ export function buildOpenApiDocument() {
   return {
     openapi: "3.1.0",
     info: {
-      title: "Pit Lane Travel API",
+      title: "PitLane Travel API",
       version: SCHEMA_VERSION,
       description: DESCRIPTION
     },

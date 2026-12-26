@@ -138,7 +138,7 @@ export const listRaces: EndpointDef<
           {
             parameter: "country",
             message:
-              "Not a recognized country. Use an ISO 3166-1 alpha-2 code such as GB, or a common name."
+              "Not a recognised country. Use an ISO 3166-1 alpha-2 code such as GB, or a common name."
           }
         ])
       }
@@ -251,7 +251,7 @@ export const getRacePracticalities: EndpointDef<
   path: `${API_BASE_PATH}/races/{slug}/practicalities`,
   summary: "Country facts, plugs, connectivity and venue notes",
   description:
-    "Host country facts, sockets and adapter guidance for UK, US and EU travelers, money, connectivity and app notes, and the venue's notes where verified. Anything not sourced is left out.",
+    "Host country facts, sockets and adapter guidance for UK, US and EU travellers, money, connectivity and app notes, and the venue's notes where verified. Anything not sourced is left out.",
   tags: ["Race companion"],
   pathParams: slugParamsSchema,
   query: noQuerySchema,

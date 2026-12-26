@@ -1,9 +1,9 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Pit Lane Travel API",
+    "title": "PitLane Travel API",
     "version": "1.0",
-    "description": "Read-only access to the same sourced race weekend records that the Pit Lane Travel site shows.\n\n**Keys.** Every endpoint except this document needs an API key, sent as `Authorization: Bearer <key>` or in the `X-API-Key` header. There is no self-serve signup: request a key through https://www.pitlanetravel.com/contact. The free tier covers everything in this version. Keep your key out of web pages and public code; the API is meant to be called from a server or a command line.\n\n**Limits.** 60 requests per 60 seconds per key (provisional, and counted per server instance). Responses carry `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset` (seconds) and `RateLimit-Policy`; a 429 also carries `Retry-After`.\n\n**Freshness.** Every success body has `schema_version`, `generated_at` and `provenance`, with sources, check dates or fetch times, and a `stale` flag. A fact we have not sourced is left out rather than estimated.\n\n**Errors.** Failures use one envelope with a stable `error.code`, a `message` and a `next_action`.\n\n**Versioning.** Fields may be added within `schema_version` 1.0. Removing, renaming or redefining a field means a new URL version."
+    "description": "Read-only access to the same sourced race weekend records that the PitLane Travel site shows.\n\n**Keys.** Every endpoint except this document needs an API key, sent as `Authorization: Bearer <key>` or in the `X-API-Key` header. There is no self-serve signup: request a key through https://www.pitlanetravel.com/contact. The free tier covers everything in this version. Keep your key out of web pages and public code; the API is meant to be called from a server or a command line.\n\n**Limits.** 60 requests per 60 seconds per key (provisional, and counted per server instance). Responses carry `RateLimit-Limit`, `RateLimit-Remaining`, `RateLimit-Reset` (seconds) and `RateLimit-Policy`; a 429 also carries `Retry-After`.\n\n**Freshness.** Every success body has `schema_version`, `generated_at` and `provenance`, with sources, check dates or fetch times, and a `stale` flag. A fact we have not sourced is left out rather than estimated.\n\n**Errors.** Failures use one envelope with a stable `error.code`, a `message` and a `next_action`.\n\n**Versioning.** Fields may be added within `schema_version` 1.0. Removing, renaming or redefining a field means a new URL version."
   },
   "servers": [
     {
@@ -715,7 +715,7 @@
       "get": {
         "operationId": "getRacePracticalities",
         "summary": "Country facts, plugs, connectivity and venue notes",
-        "description": "Host country facts, sockets and adapter guidance for UK, US and EU travelers, money, connectivity and app notes, and the venue's notes where verified. Anything not sourced is left out.",
+        "description": "Host country facts, sockets and adapter guidance for UK, US and EU travellers, money, connectivity and app notes, and the venue's notes where verified. Anything not sourced is left out.",
         "tags": [
           "Race companion"
         ],
@@ -2140,7 +2140,7 @@
       "get": {
         "operationId": "getRaceWeather",
         "summary": "Weather outlook for a race",
-        "description": "A forecast, labeled with its fetch time, when the day is at most 14 days away and a usable forecast is stored. Otherwise long-run climate normals, labeled as not a forecast. Temperatures are in Celsius and precipitation in millimeters.",
+        "description": "A forecast, labelled with its fetch time, when the day is at most 14 days away and a usable forecast is stored. Otherwise long-run climate normals, labelled as not a forecast. Temperatures are in Celsius and precipitation in millimeters.",
         "tags": [
           "Race companion"
         ],
