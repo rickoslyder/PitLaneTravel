@@ -806,6 +806,50 @@ describe("adult fares set the headline price", () => {
     expect(cost).not.toMatch(/child|reduced|disab/i)
   })
 
+  it.each([
+    {
+      slug: "british-grand-prix-2027-f1-2027",
+      name: "British Grand Prix",
+      // Sunday, July 4, 2027
+      date: "2027-07-04T13:00:00.000Z",
+      weekend_start: "2027-07-02T08:00:00.000Z",
+      weekend_end: "2027-07-04T16:00:00.000Z",
+      from: "£635",
+      forTwo: "£1,270"
+    },
+    {
+      slug: "italian-grand-prix-2027-f1-2027",
+      name: "Italian Grand Prix",
+      // Sunday, September 5, 2027
+      date: "2027-09-05T13:00:00.000Z",
+      weekend_start: "2027-09-03T08:00:00.000Z",
+      weekend_end: "2027-09-05T16:00:00.000Z",
+      from: "€899",
+      forTwo: "€1,798"
+    }
+  ])(
+    "counts the checked grandstand lines for $slug: From $from and Cost for two $forTwo",
+    ({ from, forTwo, ...race }) => {
+      const checked = RACE_TICKET_STATUS[race.slug]
+      expect(checked).toBeDefined()
+      const lines = checked!.prices?.lines ?? []
+      expect(lines.length).toBeGreaterThan(0)
+      // Each line names a "grandstand", so it counts as race-day admission.
+      for (const line of lines) {
+        expect(line.label, line.label).toMatch(/\bgrandstand\b/)
+      }
+
+      const tickets = buildRaceTickets({ race, checked, rows: [] })
+      const products = tickets.sellers.flatMap(seller => seller.products)
+      expect(products.length).toBe(lines.length)
+      for (const product of products) {
+        expect(product.admitsRaceDay, product.name).toBe(true)
+      }
+      expect(tickets.from?.text).toBe(from)
+      expect(costText(tickets)).toContain(`${forTwo} for two`)
+    }
+  )
+
   it("keeps child and reduced lines in the product list, but never features them", () => {
     const { tickets, name } = featuredName([
       { label: "T3 grandstand, child under 15", price: "US$44.82" },

@@ -73,10 +73,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Britain (Jul 2–4, sprint)",
-    "onSaleDate": "General sale Sep 24, 2026. Presales: SRC members Sep 16–17, Amex Sep 21, camping bookers Sep 23. Hospitality from Sep 8 (Amex), then Sep 10. On the F1 store (checked December 17, 2026) general admission and 8 of 16 3-day grandstand products are sold out; the other 8 are on sale, from US$810.22 (Stirling A)",
+    "onSaleDate": "General sale Sep 24, 2026. Presales: SRC members Sep 16–17, Amex Sep 21, camping bookers Sep 23. Hospitality from Sep 8 (Amex), then Sep 10. On the F1 store (checked December 26, 2026) 9 of 16 3-day grandstand products are sold out, including Abbey A; the other 7 are on sale, from £635 (Stirling A). One general admission ticket (£490), marked last tickets, is still listed",
     "seller": "Silverstone",
     "status": "**Confirmed**",
-    "source": "[silverstone.co.uk](https://www.silverstone.co.uk/news/how-unlock-f1-presale-ticket-access-2027-british-grand-prix) · Nov 2; [F1 store Britain listing](https://ticketing.formula1.com/tickets/en/great-britain/general-admission-f1-silverstone) · Dec 17"
+    "source": "[silverstone.co.uk](https://www.silverstone.co.uk/news/how-unlock-f1-presale-ticket-access-2027-british-grand-prix) · Nov 2; [F1 store Britain listing](https://ticketing.formula1.com/tickets/en/great-britain/general-admission-f1-silverstone) · Dec 26"
   },
   {
     "race": "Austria (Jul 9–11)",
@@ -101,10 +101,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Italy (Sep 3–5, sprint)",
-    "onSaleDate": "Amex presale Sep 17, 2026, 11:00 CEST / 10:00 UK, until Sep 24. General sale Thu, Sep 24, 2026, 12:00 CEST / 11:00 UK. On the F1 store (checked December 20, 2026) 10 of 18 3-day grandstands are sold out, including the Centrale (1), the covered Parabolica (22) and Alta Velocita B (6B) and C (6C); the other 8 are on sale, from US$959.41",
+    "onSaleDate": "Amex presale Sep 17, 2026, 11:00 CEST / 10:00 UK, until Sep 24. General sale Thu, Sep 24, 2026, 12:00 CEST / 11:00 UK. On the F1 store (checked December 26, 2026) 11 of 18 3-day grandstands are sold out, including Prima Variante Esterna B (8B); the other 7 are on sale, from €899 for the Laterale Parabolica A and B stands",
     "seller": "Autodromo Nazionale Monza (TicketOne)",
     "status": "**Confirmed**",
-    "source": "[monzanet.it tickets](https://www.monzanet.it/en/tickets/); [Amex page](https://www.monzanet.it/en/monzagp-amex-2027/) · Nov 2; [F1 store Italy listing](https://ticketing.formula1.com/tickets/en/italy/general-admission-f1-monza) · Dec 20"
+    "source": "[monzanet.it tickets](https://www.monzanet.it/en/tickets/); [Amex page](https://www.monzanet.it/en/monzagp-amex-2027/) · Nov 2; [F1 store Italy listing](https://ticketing.formula1.com/tickets/en/italy/general-admission-f1-monza) · Dec 26"
   },
   {
     "race": "Spain, Madrid (Sep 10–12)",
