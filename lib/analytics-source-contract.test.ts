@@ -542,20 +542,30 @@ describe("PLT-017 typed analytics source contract", () => {
     const tracker = read(
       "components/utilities/analytics/outbound-link-tracker.tsx"
     )
+    const tracking = read(
+      "components/utilities/analytics/outbound-link-tracking.ts"
+    )
+    const controller = read("components/privacy/analytics-controller.tsx")
 
     expect(layout).toMatch(/<OutboundLinkTracker \/>/)
     expect(deferred).toMatch(/export const OutboundLinkTracker/)
     expect(tracker).toMatch(/consent !== ["']granted["']/)
-    expect(tracker).toMatch(
+    expect(tracker).toMatch(/installOutboundLinkTracking/)
+    expect(controller).toMatch(/syncOutboundLinkTracking/)
+    expect(tracking).toMatch(
       /addEventListener\(\s*["']click["']\s*,\s*onClick\s*,\s*true\s*\)/
     )
-    expect(tracker).toMatch(/removeEventListener\(\s*["']click["']/)
-    expect(tracker).toMatch(/isAnalyticsExcludedPathname/)
-    expect(tracker).toMatch(/buildLinkClickEvent/)
+    expect(tracking).toMatch(/removeEventListener\(\s*["']click["']/)
+    expect(tracking).toMatch(/isAnalyticsExcludedPathname/)
+    expect(tracking).toMatch(/buildLinkClickEvent/)
+    expect(tracking).toMatch(/isAnalyticsGranted/)
     // Sends only through the typed capture path.
     expect(tracker).not.toMatch(/analytics-events/)
     expect(tracker).not.toMatch(/posthog/i)
     expect(tracker).not.toMatch(/sendGTMEvent|dataLayer/)
+    expect(tracking).not.toMatch(/analytics-events/)
+    expect(tracking).not.toMatch(/posthog/i)
+    expect(tracking).not.toMatch(/sendGTMEvent|dataLayer/)
   })
 
   it("keeps link-click events free of URL paths, queries, and link text", () => {
