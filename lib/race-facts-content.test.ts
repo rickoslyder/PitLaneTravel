@@ -18,12 +18,12 @@ describe("race facts content", () => {
     name.endsWith(".json")
   )
 
-  it("publishes a facts file for each of the 81 races and no notes files", () => {
-    expect(files).toHaveLength(81)
+  it("publishes a facts file for each of the 86 races and no notes files", () => {
+    expect(files).toHaveLength(86)
     expect(
       files.some(name => name.includes("notes") || name.includes("manifest"))
     ).toBe(false)
-    expect(listRaceFactsSlugs()).toHaveLength(81)
+    expect(listRaceFactsSlugs()).toHaveLength(86)
   })
 
   it("parses every file and never includes unpublished research fields", () => {

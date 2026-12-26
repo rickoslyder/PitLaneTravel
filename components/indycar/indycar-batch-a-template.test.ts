@@ -27,8 +27,9 @@ vi.mock("next/navigation", () => ({
  * Batch A on the venue template: St. Petersburg, Phoenix, Arlington, Barber
  * and Long Beach. Each has cleared hero, overview and getting-there
  * photographs, St. Petersburg a where-to-sit one too, and no drawn map yet.
- * No 2027 session time is published, so these pages show the template's
- * pending states beside their finished ones.
+ * Each page states its race start from INDYCAR's schedule. Practice and
+ * qualifying times are not published for 2027, so these pages show the
+ * template's pending states beside their finished ones.
  */
 
 const SLUGS = [
@@ -99,7 +100,11 @@ describe("batch A venue race pages", () => {
       expect(text, venue.slug).toContain(
         "2027 session times: not published yet."
       )
-      expect(text, venue.slug).toContain("Race start: Not announced yet")
+      const raceStart = venue.template!.tiles.find(
+        tile => tile.label === "Race day"
+      )!.meta!
+      expect(raceStart, venue.slug).toMatch(/^Race start: \d{1,2}:\d{2} [AP]M/)
+      expect(text, venue.slug).toContain(raceStart)
       expect(text, venue.slug).toContain("Checked December 7, 2026")
       expect(text, venue.slug).toContain("Tickets on sale")
       // The race's official name is on the page, below the tiles.

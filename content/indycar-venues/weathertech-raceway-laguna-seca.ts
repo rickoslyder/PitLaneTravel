@@ -30,6 +30,8 @@ const INDYCAR_EVENT_2027 =
   "https://www.indycar.com/Schedule/2027/Laguna-Seca"
 const INDYCAR_EVENT_2026 =
   "https://www.indycar.com/Schedule/2026/Laguna-Seca"
+const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
+const INDYCAR_BROADCAST_TIMES = "https://www.indycar.com/news/2026/12/12-15-nics-broadcast-times"
 const INDYCAR_RACE_2026 =
   "https://www.indycar.com/news/2026/09/09-06-nics-laguna-race"
 
@@ -70,7 +72,7 @@ const priceOf = (line: string): number | null => priceRange(cells(line)[1]).low
 const RACE_PAGE: IndyCarRacePage = {
   title: LAGUNA_SECA_2027_DISPLAY_TITLE,
   statusText:
-    "Tickets on sale since November 18, 2026. The session timetable isn't published yet. Race day is Sunday, September 5, 2027.",
+    "Tickets on sale since November 18, 2026. Race starts 11:30 AM at the track (2:30 PM ET) on Sunday, September 5, 2027.",
   summary: {
     key: "summary",
     title: "Summary",
@@ -111,9 +113,8 @@ const RACE_PAGE: IndyCarRacePage = {
       },
       {
         label: "Race start",
-        text: "Not listed yet. The timetable isn't published.",
-        wide: true,
-        sourceUrl: EVENT_PAGE
+        text: "11:30 AM at the track (2:30 PM ET)",
+        sourceUrl: INDYCAR_BROADCAST_TIMES
       },
       {
         label: "Distance",
@@ -158,7 +159,7 @@ const RACE_PAGE: IndyCarRacePage = {
     blocks: [
       {
         paragraphs: [
-          "The raceway hasn't published a 2027 timetable. Session times and the support-race line-up: Not listed yet."
+          "The race start is published; practice, qualifying and gate times are not yet published for 2027, and the raceway hasn't published its own timetable. Fox's coverage begins with a 30-minute prerace show at 2:30 PM ET, so the race follows it. The support-race line-up: Not listed yet."
         ]
       },
       {
@@ -178,7 +179,8 @@ const RACE_PAGE: IndyCarRacePage = {
             dateText: "Sunday, September 5",
             items: [
               {
-                text: "IndyCar Grand Prix of Monterey. Start time: Not listed yet."
+                time: "11:30 AM",
+                text: "Race, the IndyCar Grand Prix of Monterey. IndyCar's schedule lists the start at 2:30 PM ET, which is 11:30 AM at the track; Fox's coverage begins then with a 30-minute prerace show, so the race follows it."
               }
             ]
           }
@@ -448,7 +450,8 @@ const RACE_PAGE: IndyCarRacePage = {
     },
     {
       question: "What time does the race start?",
-      answer: "Not listed yet. The timetable isn't published."
+      answer:
+        "11:30 AM at the track on Sunday, September 5, 2027 (2:30 PM ET), as IndyCar's schedule lists it. That is when Fox's coverage begins, with a 30-minute prerace show before the race. Practice, qualifying and gate times are not yet published for 2027."
     },
     {
       question: "How much are tickets?",
@@ -505,6 +508,12 @@ const RACE_PAGE: IndyCarRacePage = {
       {
         publisher: "IndyCar",
         text: [
+          {
+            text: "2027 schedule (race start), checked December 21, 2026",
+            url: INDYCAR_SCHEDULE,
+            checkedOn: "2026-12-21"
+          },
+          ", ",
           source("2027 event page", INDYCAR_EVENT_2027),
           " and ",
           source("2026 event page", INDYCAR_EVENT_2026)

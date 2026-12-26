@@ -98,7 +98,7 @@ describe("venue race page layout", () => {
     for (const item of IMS.racePage!.faq) {
       expect(visible(indy)).toContain(item.question)
     }
-    expect(visible(indy)).toContain("Broadcast times haven't been announced")
+    expect(visible(indy)).toContain("Coverage begins at 10:00 AM ET with the prerace show")
   })
 
   it("draws our maps with a text alternative and the OpenStreetMap credit", () => {
