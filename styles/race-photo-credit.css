@@ -72,6 +72,15 @@
     align-items: flex-end;
   }
 
+  /* The card photo is short while the bar is open, so let the credit use its
+     full width and stay on one line where it fits. */
+  html:has([data-analytics-consent-bar])
+    [data-series-page]
+    [data-race-card]
+    .race-photo-credit-pill {
+    max-width: 100%;
+  }
+
   /* The top-right credit is up to three 14px lines plus padding. Start the
      hero copy below it so the status badge is never under the credit. */
   html:has([data-analytics-consent-bar])
