@@ -4,6 +4,7 @@ import { getHubCircuitsAction } from "@/actions/db/circuits-actions"
 import { getCircuitTravelAction } from "@/actions/db/circuit-travel-actions"
 import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { getRacesAction } from "@/actions/db/races-actions"
+import { requireLoaded } from "@/lib/data-loader-error"
 import { PageContainer } from "@/components/design/page-intro"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { circuitsCrumb, homeCrumb } from "@/lib/breadcrumbs"
@@ -31,8 +32,15 @@ const loadEntries = cache(async () => {
     getCircuitTravelAction(),
     getRacesAction()
   ])
-  const allHubs = hubs.isSuccess ? hubs.data : []
-  const guidedCircuits = guided.isSuccess ? guided.data : []
+  const allHubs = requireLoaded("getHubCircuitsAction", hubs)
+  const guidedCircuits = requireLoaded(
+    "getCircuitsWithGrandstandsAction",
+    guided
+  )
+  const allRaces = requireLoaded("getRacesAction", races)
+  // A failed circuit travel read lists every hub at request time (the stub
+  // hubs reappear until the next refresh). During `next build` the loader
+  // throws, so a build never publishes that list.
   const listed = travel.isSuccess
     ? listedHubCircuits(
         allHubs,
@@ -42,13 +50,8 @@ const loadEntries = cache(async () => {
   return {
     entries: circuitIndexEntries(listed, guidedCircuits),
     seriesEntries: circuitIndexEntries(allHubs, guidedCircuits),
-    // Photograph, region and next race for each card. A failed race read
-    // leaves the cards without dates rather than failing the page.
-    cards: circuitIndexCards(
-      listed,
-      races.isSuccess ? races.data : [],
-      new Date()
-    )
+    // Photograph, region and next race for each card.
+    cards: circuitIndexCards(listed, allRaces, new Date())
   }
 })
 

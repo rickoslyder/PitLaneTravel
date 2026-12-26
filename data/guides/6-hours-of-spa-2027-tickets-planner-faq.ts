@@ -15,7 +15,7 @@ export const sixHoursOfSpa2027Faq = {
       name: "What time does the 6 Hours of Spa start in 2027?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "The race is on Saturday, May 15, 2027 and starts at 14:00 local time, which is 13:00 in the UK, according to the FIA WEC race page. Practice, qualifying and Hyperpole run on Thursday, May 13 and Friday, May 14, but the session times were still to be confirmed. Checked on the FIA WEC race page on December 7, 2026."
+        text: "The race is on Saturday, May 15, 2027 and starts at 14:00 local time, which is 13:00 in the UK, according to the FIA WEC race page. Practice, qualifying and Hyperpole run on Thursday, May 13 and Friday, May 14, but the session times are not announced yet (checked on the FIA WEC race page on December 15, 2026)."
       }
     },
     {

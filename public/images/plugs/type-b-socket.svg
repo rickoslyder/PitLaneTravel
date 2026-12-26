@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 38 54" width="133" height="189" class="plug-diagram" data-plug-type="B" data-plug-view="socket" role="img" aria-labelledby="b-socket-title b-socket-desc"><title id="b-socket-title">Type B socket (NEMA 5-15, North America): two vertical slots over a D-shaped earth hole</title>
+<desc id="b-socket-desc">Front view of a grounded North American Type B wall socket on a tall plate with round ends, 34 by 50 mm. Two narrow vertical slots sit 12.7 mm apart, the left one taller for the plug's wider neutral blade. Below them, 11.9 mm down, a D-shaped earth hole with a flat top is ringed in copper.</desc>
+<style>/* Theming (see SPEC.md): light by default; dark on OS preference or under .dark / [data-theme=dark]; .light beats the OS. */
+.plug-diagram{--plug-plate:#FCFBF8;--plug-recess:#EAE3D7;--plug-stroke:#1C1916;--plug-muted:#6B6258;--plug-hole:#1C1916;--plug-accent:#8B5A2E;--plug-ring:var(--plug-muted)}
+@media (prefers-color-scheme:dark){.plug-diagram:not(.light *,[data-theme=light] *,.light,[data-theme=light]){--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}}
+.dark .plug-diagram,[data-theme=dark] .plug-diagram,.plug-diagram.dark,.plug-diagram[data-theme=dark]{--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}</style>
+<g id="b-socket" transform="translate(19 27)"><g id="b-socket-plate"><rect x="-17" y="-25" width="34" height="50" rx="17" fill="var(--plug-plate)" stroke="var(--plug-stroke)" stroke-width="0.76"/>
+<rect x="-14.84" y="-22.84" width="29.68" height="45.68" rx="14.84" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.38"/></g>
+<g id="b-socket-apertures"><g id="b-socket-ap-n" data-contact="N" data-role="neutral"><rect x="-7.83" y="-9.88" width="2.96" height="9.36" rx="0.73" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<rect x="-7.45" y="-9.5" width="2.2" height="8.6" rx="0.35" fill="var(--plug-hole)"/>
+<path d="M-5.59 -6.06L-5.59 -1.24L-6.57 -1.24" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="b-socket-ap-l" data-contact="L" data-role="line"><rect x="4.87" y="-9.08" width="2.96" height="7.76" rx="0.73" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<rect x="5.25" y="-8.7" width="2.2" height="7" rx="0.35" fill="var(--plug-hole)"/>
+<path d="M7.11 -5.9L7.11 -2.04L6.13 -2.04" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="b-socket-ap-e" data-contact="E" data-role="earth"><path d="M3.18 4.33V6.71a3.18 3.18 0 0 1 -6.36 0V4.33Z" fill="var(--plug-accent)" fill-opacity="0.6"/>
+<path d="M2.8 4.71V6.71a2.8 2.8 0 0 1 -5.6 0V4.71Z" fill="var(--plug-hole)"/>
+<path d="M2.31 7.55A2.46 2.46 0 0 1 0.84 9.02" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></svg>

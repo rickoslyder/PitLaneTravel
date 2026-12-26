@@ -1,4 +1,5 @@
 import Image from "next/image"
+import { Check, Info, X } from "lucide-react"
 import { GuideCallout } from "@/components/guides/guide-callout"
 import { GuideDayTabs } from "@/components/guides/guide-day-tabs"
 import { resolveGuidePhoto } from "@/lib/guide-photos"
@@ -6,7 +7,10 @@ import type {
   GuideBarGroup,
   GuideBlock,
   GuideCard,
-  GuideStackExample
+  GuideCheckGroup,
+  GuideStackExample,
+  GuideStep,
+  GuideStop
 } from "@/lib/guide-presentation"
 import "@/styles/prose.css"
 import "@/styles/guide-article.css"
@@ -255,7 +259,137 @@ export function GuideBlockView({ block }: { block: GuideBlock }) {
           examples={block.examples}
         />
       )
+    case "timeline":
+      return (
+        <GuideTimeline
+          title={block.title}
+          caption={block.caption}
+          stops={block.stops}
+        />
+      )
+    case "steps":
+      return (
+        <GuideSteps
+          title={block.title}
+          caption={block.caption}
+          steps={block.steps}
+        />
+      )
+    case "checklist":
+      return <GuideChecklist title={block.title} groups={block.groups} />
   }
+}
+
+/** A row of dated stops: a rail on a phone, a track across from 768px. */
+function GuideTimeline({
+  title,
+  caption,
+  stops
+}: {
+  title: string
+  caption?: string
+  stops: readonly GuideStop[]
+}) {
+  return (
+    <figure className="not-prose guide-panel">
+      <p className="guide-block-title">{title}</p>
+      <ol className="guide-stops" data-count={stops.length}>
+        {stops.map(stop => (
+          <li
+            key={`${stop.when}-${stop.what}`}
+            className="guide-stop"
+            data-highlight={stop.highlight ? "" : undefined}
+          >
+            <p className="guide-stop-when">{stop.when}</p>
+            <p className="guide-stop-what">{stop.what}</p>
+            {stop.detail ? (
+              <p className="guide-stop-detail">{stop.detail}</p>
+            ) : null}
+          </li>
+        ))}
+      </ol>
+      {caption ? (
+        <figcaption className="guide-caption">{caption}</figcaption>
+      ) : null}
+    </figure>
+  )
+}
+
+/** Numbered steps as cards. The number is drawn here, not stored. */
+function GuideSteps({
+  title,
+  caption,
+  steps
+}: {
+  title?: string
+  caption?: string
+  steps: readonly GuideStep[]
+}) {
+  return (
+    <figure className="not-prose guide-block">
+      {title ? <p className="guide-block-title">{title}</p> : null}
+      <ol className="guide-steps">
+        {steps.map((step, index) => (
+          <li key={step.title} className="guide-step">
+            <span className="guide-step-num" aria-hidden="true">
+              {index + 1}
+            </span>
+            <p className="guide-step-title">{step.title}</p>
+            <p className="guide-step-text">{step.text}</p>
+          </li>
+        ))}
+      </ol>
+      {caption ? (
+        <figcaption className="guide-caption">{caption}</figcaption>
+      ) : null}
+    </figure>
+  )
+}
+
+const CHECK_ICONS = {
+  yes: Check,
+  no: X,
+  note: Info
+} as const
+
+/** Two or more lists side by side: allowed, not allowed, or worth knowing. */
+function GuideChecklist({
+  title,
+  groups
+}: {
+  title: string
+  groups: readonly GuideCheckGroup[]
+}) {
+  return (
+    <figure className="not-prose guide-block">
+      <p className="guide-block-title">{title}</p>
+      <div className="guide-check-groups">
+        {groups.map(group => {
+          const Icon = CHECK_ICONS[group.tone]
+          return (
+            <div
+              key={group.heading}
+              className="guide-check-group"
+              data-tone={group.tone}
+            >
+              <p className="guide-check-heading">
+                <Icon aria-hidden="true" className="guide-icon" />
+                {group.heading}
+              </p>
+              <ul className="guide-check-list">
+                {group.items.map(item => (
+                  <li key={item}>
+                    <Icon aria-hidden="true" className="guide-icon" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )
+        })}
+      </div>
+    </figure>
+  )
 }
 
 export function GuideBlocks({ blocks }: { blocks: readonly GuideBlock[] }) {

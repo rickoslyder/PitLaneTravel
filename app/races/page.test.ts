@@ -57,20 +57,4 @@ describe("races page metadata", () => {
     )
     expect(source.slice(listing)).toContain("getRacesAction")
   })
-
-  it("places the home feature titles at h2 with the same classes", () => {
-    const hero = readSource("components/landing/hero.tsx")
-    for (const title of [
-      "Every race, one calendar",
-      "Know your seat",
-      "Get out on time"
-    ]) {
-      expect(hero).toContain(
-        `<h2 className="text-lg font-semibold">${title}</h2>`
-      )
-      expect(hero).not.toContain(
-        `<h3 className="text-lg font-semibold">${title}</h3>`
-      )
-    }
-  })
 })

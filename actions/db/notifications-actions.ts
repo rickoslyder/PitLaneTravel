@@ -11,6 +11,7 @@ import { eq, and, isNull, desc } from "drizzle-orm"
 import { resend } from "@/lib/resend"
 import { WaitlistNotificationEmail } from "@/components/emails/waitlist-notification"
 import { requireAdmin, AuthError } from "@/lib/auth"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 export async function createNotificationAction(
   data: InsertNotification
@@ -54,7 +55,11 @@ export async function getPendingNotificationsAction(): Promise<
     }
   } catch (error) {
     console.error("Error getting notifications:", error)
-    return { isSuccess: false, message: "Failed to get notifications" }
+    return loaderFailureInBuild(
+      "getPendingNotificationsAction",
+      error,
+      "Failed to get notifications"
+    )
   }
 }
 

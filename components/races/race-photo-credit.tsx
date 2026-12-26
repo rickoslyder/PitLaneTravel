@@ -8,13 +8,37 @@ import "@/styles/race-photo-credit.css"
 
 const linkClass = "underline underline-offset-2"
 
-function CreditLinks({
+export function CreditLinks({
   credit,
   className
 }: {
   credit: RaceImageCredit
   className?: string
 }) {
+  if (credit.kind === "map") {
+    return (
+      <>
+        Map data ©{" "}
+        <a
+          href={credit.commonsUrl}
+          className={className}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          {credit.author}
+        </a>
+        ,{" "}
+        <a
+          href={credit.licenceUrl}
+          className={className}
+          rel="license noopener noreferrer"
+          target="_blank"
+        >
+          {credit.licence}
+        </a>
+      </>
+    )
+  }
   if (credit.creditDate) {
     return (
       <>
@@ -142,12 +166,18 @@ function CreditLinks({
   )
 }
 
+/** The wording OpenStreetMap asks for on a map drawn from its data. */
+function mapCredit(credit: RaceImageCredit): string {
+  return `Map data © ${credit.author}, ${credit.licence}`
+}
+
 /** The wording a source asks for: its licence notice and its date. */
 function datedCredit(credit: RaceImageCredit): string {
   return `Photo: ${credit.author}, ${credit.licence}, ${credit.creditDate}, via Wikimedia Commons`
 }
 
-function creditSummary(credit: RaceImageCredit): string {
+export function creditSummary(credit: RaceImageCredit): string {
+  if (credit.kind === "map") return mapCredit(credit)
   if (credit.creditDate) return datedCredit(credit)
   if (credit.sourceName === "Flickr") {
     return `Photo: ${credit.author}, ${credit.licence}, via Flickr`
@@ -158,7 +188,8 @@ function creditSummary(credit: RaceImageCredit): string {
 }
 
 /** The short credit on the pill. */
-function creditLabel(credit: RaceImageCredit): string {
+export function creditLabel(credit: RaceImageCredit): string {
+  if (credit.kind === "map") return `© ${credit.author}, ${credit.licence}`
   if (credit.creditDate) return datedCredit(credit)
   if (credit.sourceName === "Flickr") {
     return `Photo: ${credit.author}, ${credit.licence}`
@@ -243,12 +274,16 @@ export function RacePhotoCredit({
         aria-expanded={open}
         aria-controls={detailsId}
         aria-label={
-          open ? "Hide photograph credit" : `Show photograph credit. ${summary}`
+          open
+            ? `Hide ${credit.kind === "map" ? "map" : "photograph"} credit`
+            : `Show ${credit.kind === "map" ? "map" : "photograph"} credit. ${summary}`
         }
         onClick={() => setPinned(current => !current)}
       >
-        <span className="min-w-0">{creditLabel(credit)}</span>
-        <Info aria-hidden="true" className="size-3 shrink-0" />
+        <span className="race-photo-credit-face">
+          <span className="min-w-0">{creditLabel(credit)}</span>
+          <Info aria-hidden="true" className="size-3 shrink-0" />
+        </span>
       </button>
       <div
         id={detailsId}

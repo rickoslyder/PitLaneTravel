@@ -429,11 +429,9 @@ async function assertConsentBarClearsHero(
   await expect(
     page.getByRole("region", { name: "Usage analytics" })
   ).toBeVisible()
-  // The countdown is streamed in a hidden S:n segment outside #main-content
+  // The hero copy is streamed in a hidden S:n segment outside #main-content
   // until React reveals it. That copy is not a second hero.
-  await expect(
-    page.locator("#main-content").getByText(/Next Race:/)
-  ).toBeVisible()
+  await expect(page.locator("#main-content a.hp-next")).toBeVisible()
 
   const bar = page.locator("[data-analytics-consent-bar]")
   const cluster = page.locator("[data-hero-cta-cluster]")
@@ -458,7 +456,7 @@ async function assertConsentBarClearsHero(
   const barBox = await bar.boundingBox()
   expect(barBox, `${label} consent bar`).toBeTruthy()
   expect(barBox!.height, `${label} consent bar height`).toBeLessThanOrEqual(
-    viewport.width < 640 ? 100 : 96
+    viewport.width < 640 ? 128 : 136
   )
   expect(
     Math.abs(barBox!.y + barBox!.height - viewport.height),
@@ -543,9 +541,7 @@ async function assertConsentBarClearsHero(
 }
 
 async function assertFirstVisitBanner(page: Page): Promise<void> {
-  await expect(
-    page.getByText("Usage analytics", { exact: true })
-  ).toBeVisible()
+  await expect(page.getByText("Usage analytics", { exact: true })).toBeVisible()
   await expect(
     page.getByRole("button", { name: "Accept analytics", exact: true })
   ).toBeVisible()

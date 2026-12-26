@@ -3,8 +3,13 @@
  * sortable list from the tracker data, then the guide file's own sections.
  */
 
+import {
+  GuideHeroBand,
+  Inline,
+  RaceCardPhoto
+} from "@/components/guides/indycar-shared"
 import { GuideMarkdown } from "@/components/guides/guide-markdown"
-import { Inline } from "@/components/guides/indycar-shared"
+import type { GuideHeroModel } from "@/components/guides/guide-hero"
 import { StatusChip } from "@/components/guides/indycar-status"
 import { IndycarTrackerTable } from "@/components/guides/indycar-tracker-table"
 import {
@@ -128,6 +133,7 @@ function RaceByRace({ section }: { section: MarkdownSection | undefined }) {
           const row = INDYCAR_2027_TRACKER.find(item => item.round === round)
           return (
             <div key={race.id} className="icg-card icg-racecard">
+              {row ? <RaceCardPhoto circuitSlug={row.circuitSlug} /> : null}
               {row ? <StatusChip status={row.status} /> : null}
               <h3 id={race.id} className="icg-cardtitle icg-racetitle">
                 <Inline>{race.heading.replace(/^(\d+)\./, "$1\\.")}</Inline>
@@ -151,7 +157,13 @@ function RaceByRace({ section }: { section: MarkdownSection | undefined }) {
   )
 }
 
-export function IndycarOnSaleTracker({ guide }: { guide: Guide }) {
+export function IndycarOnSaleTracker({
+  guide,
+  hero
+}: {
+  guide: Guide
+  hero: GuideHeroModel
+}) {
   const { intro, sections } = splitAtHeadings(
     guide.body.replace(/^# .+\n+/, ""),
     2
@@ -191,6 +203,8 @@ export function IndycarOnSaleTracker({ guide }: { guide: Guide }) {
         </div>
         <Summary />
       </div>
+
+      <GuideHeroBand hero={hero} />
 
       <SeasonLine />
 

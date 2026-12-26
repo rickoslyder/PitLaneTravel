@@ -1,0 +1,66 @@
+{
+  "race_slug": "las-vegas-grand-prix-2026-f1-2026",
+  "series": "Formula 1",
+  "season": 2026,
+  "round": 21,
+  "circuit_slug": "las-vegas-strip-circuit",
+  "weekend_start": "2026-11-19",
+  "weekend_end": "2026-11-21",
+  "sessions": [
+    {
+      "name": "Practice 1",
+      "start_local": "2026-11-19T16:30:00-08:00",
+      "start_utc": "2026-11-20T00:30:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.formula1.com/en/racing/2026/las-vegas",
+      "checked_on": "2026-12-15"
+    },
+    {
+      "name": "Practice 2",
+      "start_local": "2026-11-19T20:00:00-08:00",
+      "start_utc": "2026-11-20T04:00:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.formula1.com/en/racing/2026/las-vegas",
+      "checked_on": "2026-12-15"
+    },
+    {
+      "name": "Practice 3",
+      "start_local": "2026-11-20T16:30:00-08:00",
+      "start_utc": "2026-11-21T00:30:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.formula1.com/en/racing/2026/las-vegas",
+      "checked_on": "2026-12-15"
+    },
+    {
+      "name": "Qualifying",
+      "start_local": "2026-11-20T20:00:00-08:00",
+      "start_utc": "2026-11-21T04:00:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.formula1.com/en/racing/2026/las-vegas",
+      "checked_on": "2026-12-15"
+    },
+    {
+      "name": "Race",
+      "start_local": "2026-11-21T20:00:00-08:00",
+      "start_utc": "2026-11-22T04:00:00Z",
+      "tz": "America/Los_Angeles",
+      "source_url": "https://www.formula1.com/en/racing/2026/las-vegas",
+      "checked_on": "2026-12-15"
+    }
+  ],
+  "results": {
+    "status": "n/a",
+    "podium": []
+  },
+  "circuit": {
+    "length_km": 6.201,
+    "laps": 50,
+    "lap_record": {
+      "time": "1:33.365",
+      "holder": "Max Verstappen",
+      "year": 2025,
+      "definition": "F1 race lap record (fastest lap in a Formula 1 race on the Las Vegas Strip Circuit), as listed by formula1.com"
+    },
+    "source_url": "https://www.formula1.com/en/racing/2026/las-vegas"
+  }
+}

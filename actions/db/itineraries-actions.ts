@@ -11,6 +11,7 @@ import {
 import { ActionState } from "@/types"
 import { eq, and } from "drizzle-orm"
 import { AuthError, assertOwnershipOrAdmin, requireAuth } from "@/lib/auth"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 interface ItineraryData {
   raceId: string
@@ -81,7 +82,11 @@ export async function getItineraryAction(
     }
   } catch (error) {
     console.error("Error getting itinerary:", error)
-    return { isSuccess: false, message: "Failed to get itinerary" }
+    return loaderFailureInBuild(
+      "getItineraryAction",
+      error,
+      "Failed to get itinerary"
+    )
   }
 }
 
@@ -104,7 +109,11 @@ export async function getUserItinerariesAction(
     }
   } catch (error) {
     console.error("Error getting user itineraries:", error)
-    return { isSuccess: false, message: "Failed to get itineraries" }
+    return loaderFailureInBuild(
+      "getUserItinerariesAction",
+      error,
+      "Failed to get itineraries"
+    )
   }
 }
 
@@ -133,7 +142,11 @@ export async function getRaceItinerariesAction(
     }
   } catch (error) {
     console.error("Error getting race itineraries:", error)
-    return { isSuccess: false, message: "Failed to get race itineraries" }
+    return loaderFailureInBuild(
+      "getRaceItinerariesAction",
+      error,
+      "Failed to get race itineraries"
+    )
   }
 }
 
@@ -264,6 +277,10 @@ export async function getItineraryWithRaceAction(
     }
   } catch (error) {
     console.error("Error getting itinerary with race:", error)
-    return { isSuccess: false, message: "Failed to get itinerary with race" }
+    return loaderFailureInBuild(
+      "getItineraryWithRaceAction",
+      error,
+      "Failed to get itinerary with race"
+    )
   }
 }

@@ -12,28 +12,32 @@
       "start_local": "2026-07-18T09:00:00-05:00",
       "start_utc": "2026-07-18T14:00:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Nashville"
+      "source_url": "https://www.indycar.com/Schedule/2026/Nashville",
+      "checked_on": "2026-12-07"
     },
     {
       "name": "Qualifying",
       "start_local": "2026-07-18T14:00:00-05:00",
       "start_utc": "2026-07-18T19:00:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Nashville"
+      "source_url": "https://www.indycar.com/Schedule/2026/Nashville",
+      "checked_on": "2026-12-07"
     },
     {
       "name": "Final Practice",
       "start_local": "2026-07-18T17:00:00-05:00",
       "start_utc": "2026-07-18T22:00:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Nashville"
+      "source_url": "https://www.indycar.com/Schedule/2026/Nashville",
+      "checked_on": "2026-12-07"
     },
     {
       "name": "Race",
       "start_local": "2026-07-20T14:00:00-05:00",
       "start_utc": "2026-07-20T19:00:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/Nashville"
+      "source_url": "https://www.indycar.com/Schedule/2026/Nashville",
+      "checked_on": "2026-12-07"
     }
   ],
   "results": {

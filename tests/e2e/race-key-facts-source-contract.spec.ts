@@ -22,6 +22,26 @@ describe("race key facts source contract", () => {
     )
   })
 
+  it("keeps breathing room between the race summary and the glance strip", () => {
+    const page = read("components/races/RaceDetailsPage.tsx")
+    const summaries = page.match(/<p\s+data-race-summary=""[^>]*>/g) ?? []
+
+    // Both placements (IndyCar disclosure + default glance section).
+    expect(summaries).toHaveLength(2)
+    for (const tag of summaries) {
+      const classes = /className="([^"]*)"/.exec(tag)?.[1].split(/\s+/) ?? []
+      expect(classes).toContain("max-w-measure")
+      // .rg-glance resets margin-top: 0, so the summary owns the gap...
+      expect(classes).toContain("mb-6")
+      // ...but must not leave a trailing gap when it is the last child.
+      expect(classes).toContain("last:mb-0")
+    }
+
+    const css = read("styles/race-guide.css")
+    const glanceRule = /\.rg-glance\s*\{[^}]*\}/.exec(css)?.[0] ?? ""
+    expect(glanceRule).toMatch(/margin:\s*0\s*;/)
+  })
+
   it("keeps the key facts block free of redirect links", () => {
     const block = read("components/races/race-key-facts.tsx")
 

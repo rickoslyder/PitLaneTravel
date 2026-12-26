@@ -12,28 +12,32 @@
       "start_local": "2026-05-01T16:00:00+02:00",
       "start_utc": "2026-05-01T14:00:00Z",
       "tz": "Europe/Berlin",
-      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix"
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Free Practice 2",
       "start_local": "2026-05-02T09:30:00+02:00",
       "start_utc": "2026-05-02T07:30:00Z",
       "tz": "Europe/Berlin",
-      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix"
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifying",
       "start_local": "2026-05-02T11:40:00+02:00",
       "start_utc": "2026-05-02T09:40:00Z",
       "tz": "Europe/Berlin",
-      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix"
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Race",
       "start_local": "2026-05-02T16:05:00+02:00",
       "start_utc": "2026-05-02T14:05:00Z",
       "tz": "Europe/Berlin",
-      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix"
+      "source_url": "https://www.fiaformulae.com/en/news/explainers/how-to-watch-the-2026-berlin-e-prix",
+      "checked_on": "2026-11-29"
     }
   ],
   "results": {

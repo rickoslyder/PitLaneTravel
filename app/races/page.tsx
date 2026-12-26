@@ -1,9 +1,11 @@
+import { DisplayHeadings } from "@/components/display-headings"
 import { HeroSection } from "@/components/races/HeroSection"
 import { RaceTrail } from "@/components/races/race-trail"
 import { RacesCriticalCss } from "@/components/races/races-critical-css"
 import { RacesPage } from "@/components/races/RacesPage"
 import { racesIndexTrail } from "@/lib/race-trail"
 import { getRacesAction } from "@/actions/db/races-actions"
+import { requireLoaded } from "@/lib/data-loader-error"
 import { listRaceIdsWithTicketListingsAction } from "@/actions/db/ticket-listing-actions"
 import { getPublicCoverageSummariesAction } from "@/actions/db/public-coverage-actions"
 import { coverageByRaceId } from "@/lib/public-coverage"
@@ -27,7 +29,7 @@ export default async function RacesServerPage() {
   const listing = await loadRacesListing()
 
   return (
-    <>
+    <DisplayHeadings>
       <RacesCriticalCss />
       <div
         className="max-w-page px-gutter mx-auto w-full flex-1 space-y-4 pb-4"
@@ -51,7 +53,7 @@ export default async function RacesServerPage() {
         </div>
         {listing}
       </div>
-    </>
+    </DisplayHeadings>
   )
 }
 
@@ -60,13 +62,13 @@ async function loadRacesListing() {
     getRacesAction(),
     listRaceIdsWithTicketListingsAction()
   ])
-  const races = racesResult.data ?? []
-  const coverageResult = await getPublicCoverageSummariesAction(
-    races.map(race => race.id)
+  const races = requireLoaded("getRacesAction", racesResult)
+  const coverageMap = coverageByRaceId(
+    requireLoaded(
+      "getPublicCoverageSummariesAction",
+      await getPublicCoverageSummariesAction(races.map(race => race.id))
+    )
   )
-  const coverageMap = coverageResult.isSuccess
-    ? coverageByRaceId(coverageResult.data)
-    : {}
 
   return (
     <RacesPage

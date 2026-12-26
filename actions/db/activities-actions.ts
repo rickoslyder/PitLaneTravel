@@ -10,6 +10,7 @@ import {
 import { ActionState } from "@/types"
 import { eq, inArray } from "drizzle-orm"
 import { AuthError, assertOwnershipOrAdmin } from "@/lib/auth"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 // Activities belong to a saved itinerary, and the itinerary belongs to a user.
 // Every action below resolves that owner and requires the signed-in caller to be
@@ -115,7 +116,11 @@ export async function getActivityAction(
     }
   } catch (error) {
     console.error("Error getting activity:", error)
-    return { isSuccess: false, message: "Failed to get activity" }
+    return loaderFailureInBuild(
+      "getActivityAction",
+      error,
+      "Failed to get activity"
+    )
   }
 }
 
@@ -138,7 +143,11 @@ export async function getItineraryActivitiesAction(
     }
   } catch (error) {
     console.error("Error getting activities:", error)
-    return { isSuccess: false, message: "Failed to get activities" }
+    return loaderFailureInBuild(
+      "getItineraryActivitiesAction",
+      error,
+      "Failed to get activities"
+    )
   }
 }
 

@@ -55,7 +55,7 @@ describe("2026 Abu Dhabi result module", () => {
       ABU_DHABI_2026_CONSTRUCTORS_ROW_4
     )
     expect(ABU_DHABI_2026_CONSTRUCTORS_P3_SENTENCE).toBe(
-      "Before the race, Red Bull Racing and McLaren were tied on 456 points for third place in the constructors' championship. Red Bull Racing finished third on 485 points, one point ahead of McLaren on 484. Final result, subject to appeal."
+      "Before the race, Red Bull Racing and McLaren were tied on 456 points for third place in the constructors' championship. Red Bull Racing finished third on 485 points, one point ahead of McLaren on 484. Final result."
     )
     expect(ABU_DHABI_2026_CONSTRUCTORS_P3_SENTENCE).toContain(
       `${ABU_DHABI_2026_CONSTRUCTORS_ROW_3.points} points`
@@ -66,7 +66,7 @@ describe("2026 Abu Dhabi result module", () => {
   })
 
   it("uses the result-status label once as a shared string", () => {
-    expect(RESULT_STATUS_LABEL).toBe("Final result, subject to appeal.")
+    expect(RESULT_STATUS_LABEL).toBe("Final result.")
     expect(ABU_DHABI_2026_SUMMARY[1]).toContain(RESULT_STATUS_LABEL)
     expect(ABU_DHABI_2026_RACE_SLUG).toBe(
       "abu-dhabi-grand-prix-2026-f1-2026"
@@ -81,18 +81,23 @@ describe("2026 Abu Dhabi result module", () => {
     expect(values).not.toContain("feet")
   })
 
-  it("carries the what-happened paragraph and the five official result links", () => {
+  it("carries the what-happened paragraph and the six official result links", () => {
     expect(ABU_DHABI_2026_WHAT_HAPPENED).toMatch(
       /^Verstappen took the lead on the penultimate lap\./
     )
-    expect(ABU_DHABI_2026_OFFICIAL_RESULT_LINKS).toHaveLength(5)
+    expect(ABU_DHABI_2026_WHAT_HAPPENED).toContain(
+      "on December 12, 2026, the stewards rejected the request"
+    )
+    expect(ABU_DHABI_2026_WHAT_HAPPENED).not.toMatch(/appeal/i)
+    expect(ABU_DHABI_2026_OFFICIAL_RESULT_LINKS).toHaveLength(6)
     expect(ABU_DHABI_2026_OFFICIAL_RESULT_LINKS.map(link => link.href)).toEqual(
       [
         "https://www.formula1.com/en/results/2026/races/1302/united-arab-emirates/race-result",
         "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_final_race_classification.pdf",
         "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_infringement_-_car_1_-_leaving_the_track_and_gaining_an_advantage.pdf",
         "https://www.fia.com/system/files/decision-document/2026_abu_dhabi_grand_prix_-_championship_points.pdf",
-        "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW"
+        "https://www.formula1.com/en/latest/article/verstappen-storms-to-sensational-victory-over-piastri-in-abu-dhabi-thriller.4tjWMYdxUNZVi4Rh1DttkW",
+        "https://www.formula1.com/en/latest/article/verdict-delivered-in-mclarens-abu-dhabi-gp-right-of-review-appeal.6r0ThGGpqTxJRqON9i8biD"
       ]
     )
   })

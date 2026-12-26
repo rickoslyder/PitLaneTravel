@@ -33,7 +33,7 @@ const seriesPatterns: Array<{ label: string; pattern: RegExp }> = [
 describe("PLT-006 public marketing truth", () => {
   describe("homepage call to action", () => {
     it("does not present a live newsletter form or success implication", () => {
-      const cta = readPublicSource("components/CtaSection.tsx")
+      const cta = readPublicSource("components/home/compare-cta.tsx")
       expect(cta).not.toMatch(/type=["']email["']/)
       expect(cta).not.toMatch(/subscribeToNewsletter/)
       expect(cta).not.toMatch(/Enter your email/)
@@ -45,7 +45,7 @@ describe("PLT-006 public marketing truth", () => {
   describe("six-series public catalogue remains", () => {
     it("keeps F1, Formula E, MotoGP, IndyCar, WEC and NASCAR on the public homepage surface", () => {
       const surface = combinedSource([
-        "components/landing/hero.tsx",
+        "lib/home-page-copy.ts",
         "config/brand.ts",
         "app/(marketing)/layout.tsx"
       ])

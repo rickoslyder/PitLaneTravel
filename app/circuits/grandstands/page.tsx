@@ -4,11 +4,9 @@ import Link from "next/link"
 import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { SiteBreadcrumb } from "@/components/site-breadcrumb"
 import { circuitsCrumb, homeCrumb } from "@/lib/breadcrumbs"
-import { getCircuitsAction } from "@/actions/db/circuits-actions"
-import { getCircuitsWithGrandstandsAction } from "@/actions/db/grandstands-actions"
 import { siteCopy } from "@/config/site-copy"
 import { GrandstandHubCard } from "@/components/grandstands/grandstand-hub-card"
-import { mergeSeedGrandstands } from "@/lib/grandstand-seed-fallback"
+import { loadGrandstandGuideCircuits } from "@/lib/grandstand-guides"
 import { getPackagesAvailability } from "@/lib/packages-availability"
 import { officialCircuitFacts } from "@/lib/grandstand-official-facts"
 import { circuitVenuePhoto } from "@/lib/grandstand-media"
@@ -23,13 +21,10 @@ export const metadata: Metadata = {
 }
 
 export default async function GrandstandsPage() {
-  const [{ data: dbCircuits }, { data: allCircuits }, availability] =
-    await Promise.all([
-      getCircuitsWithGrandstandsAction(),
-      getCircuitsAction(),
-      getPackagesAvailability()
-    ])
-  const circuits = mergeSeedGrandstands(dbCircuits ?? [], allCircuits ?? [])
+  const [circuits, availability] = await Promise.all([
+    loadGrandstandGuideCircuits(),
+    getPackagesAvailability()
+  ])
   const hasContent = circuits.length > 0
   const copy = siteCopy(availability.siteWide)
 

@@ -6,12 +6,14 @@ import { ActionState } from "@/types"
 import { eq, and } from "drizzle-orm"
 import { requireAdmin, AuthError } from "@/lib/auth"
 import { sanitizeCircuitLocations } from "@/lib/circuit-location-sanitize"
+import { rowsForParent } from "@/lib/build-query-cache"
 import {
   cachedPublicRead,
   PUBLIC_CACHE_TAGS,
   revalidatePublicPaths,
   revalidatePublicTags
 } from "@/lib/public-cache"
+import { loaderFailure, loaderFailureInBuild } from "@/lib/data-loader-error"
 
 function revalidateCircuitLocationCaches() {
   revalidatePublicTags(
@@ -25,10 +27,15 @@ function revalidateCircuitLocationCaches() {
 
 const loadCachedCircuitLocations = cachedPublicRead(
   async (circuitId: string) => {
-    const locations = await db
-      .select()
-      .from(circuitLocationsTable)
-      .where(eq(circuitLocationsTable.circuitId, circuitId))
+    const select = () => db.select().from(circuitLocationsTable)
+    const locations = await rowsForParent<SelectCircuitLocation>({
+      key: "circuit-locations:all",
+      parentId: circuitId,
+      parentIdOf: row => row.circuitId,
+      loadAll: () => select(),
+      loadOne: () =>
+        select().where(eq(circuitLocationsTable.circuitId, circuitId))
+    })
     return sanitizeCircuitLocations(locations)
   },
   ["public", "circuit-locations"],
@@ -87,7 +94,7 @@ export async function getCircuitLocationsAction(
     }
   } catch (error) {
     console.error("Error getting circuit locations:", error)
-    return { isSuccess: false, message: "Failed to get circuit locations" }
+    throw loaderFailure("getCircuitLocationsAction", error)
   }
 }
 
@@ -104,7 +111,11 @@ export async function getCityLocationAction(
     }
   } catch (error) {
     console.error("Error getting city location:", error)
-    return { isSuccess: false, message: "Failed to get city location" }
+    return loaderFailureInBuild(
+      "getCityLocationAction",
+      error,
+      "Failed to get city location"
+    )
   }
 }
 

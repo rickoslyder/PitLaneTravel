@@ -99,6 +99,14 @@ describe("resolveRaceTab", () => {
     expect(resolveRaceTab(undefined, full)).toBe(DEFAULT_RACE_TAB)
   })
 
+  it("keeps the Schedule tab visible when there is a session-times notice", () => {
+    expect(isRaceTabVisible("schedule", { hasScheduleNotice: true })).toBe(true)
+    expect(resolveRaceTab("schedule", { hasScheduleNotice: true })).toBe(
+      "schedule"
+    )
+    expect(isRaceTabVisible("schedule", {})).toBe(false)
+  })
+
   it("hides an empty Information tab and falls back to Tickets, then Travel", () => {
     const emptyInfo = { infoHasData: false }
     expect(isRaceTabVisible("info", emptyInfo)).toBe(false)

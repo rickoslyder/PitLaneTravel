@@ -12,28 +12,32 @@
       "start_local": "2026-06-06T11:30:00-05:00",
       "start_utc": "2026-06-06T16:30:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/WWTR"
+      "source_url": "https://www.indycar.com/Schedule/2026/WWTR",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Qualifying",
       "start_local": "2026-06-06T15:30:00-05:00",
       "start_utc": "2026-06-06T20:30:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/WWTR"
+      "source_url": "https://www.indycar.com/Schedule/2026/WWTR",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Final Practice",
       "start_local": "2026-06-06T20:00:00-05:00",
       "start_utc": "2026-06-07T01:00:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/WWTR"
+      "source_url": "https://www.indycar.com/Schedule/2026/WWTR",
+      "checked_on": "2026-11-29"
     },
     {
       "name": "Race",
       "start_local": "2026-06-07T20:00:00-05:00",
       "start_utc": "2026-06-08T01:00:00Z",
       "tz": "America/Chicago",
-      "source_url": "https://www.indycar.com/Schedule/2026/WWTR"
+      "source_url": "https://www.indycar.com/Schedule/2026/WWTR",
+      "checked_on": "2026-11-29"
     }
   ],
   "results": {

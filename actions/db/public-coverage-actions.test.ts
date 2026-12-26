@@ -121,6 +121,7 @@ describe("getPublicCoverageSummariesAction", () => {
 
   afterEach(() => {
     vi.useRealTimers()
+    vi.doUnmock("next/cache")
     if (originalDatabaseUrl === undefined) {
       delete process.env.DATABASE_URL
     } else {
@@ -225,21 +226,128 @@ describe("getPublicCoverageSummariesAction", () => {
     ])
   })
 
-  it("logs genuine DB failures and returns a generic envelope without raw errors", async () => {
+  it("logs genuine DB failures and throws a loader error without raw database text", async () => {
     const dbError = new Error("column coverage_evidence.source_url does not exist")
     const select = vi.fn(() => {
       throw dbError
     })
     const { getPublicCoverageSummariesAction, error } = await loadAction(select)
 
-    const result = await getPublicCoverageSummariesAction([RACE_A])
+    const failure = await getPublicCoverageSummariesAction([RACE_A]).then(
+      () => null,
+      (thrown: unknown) => thrown as Error & { loader?: string }
+    )
 
-    expect(result.isSuccess).toBe(false)
-    if (result.isSuccess) throw new Error("expected failure")
-    expect(result.message).toBe("Failed to load coverage")
-    expect(result.message).not.toMatch(/does not exist|coverage_evidence|source_url|column/i)
-    expect(JSON.stringify(result)).not.toMatch(/source_url|super-secret/)
+    expect(failure).toBeInstanceOf(Error)
+    expect(failure?.name).toBe("DataLoaderError")
+    expect(failure?.loader).toBe("getPublicCoverageSummariesAction")
+    expect(failure?.message).not.toMatch(/does not exist|coverage_evidence|source_url|column/i)
+    expect(failure?.cause).toBe(dbError)
     expect(error.mock.calls.flat().join("\n")).toContain(dbError.message)
+  })
+
+  describe("a data cache entry written by an older build", () => {
+    // The production shape of the "b.map is not a function" 500: before the
+    // loaders threw, this read stored an { isSuccess, data } envelope under the
+    // same key, and Next keeps data cache entries across deployments.
+    const legacyEnvelope = {
+      isSuccess: true,
+      message: "Coverage summaries retrieved successfully",
+      data: [
+        {
+          raceId: RACE_A,
+          tier: 0,
+          liveOfferState: "missing",
+          freshUntil: null,
+          derivedAt: AS_OF.toISOString()
+        }
+      ]
+    }
+    const legacyFailure = {
+      isSuccess: false,
+      message: "Failed to load coverage"
+    }
+
+    async function loadWithStoredValue(
+      stored: unknown,
+      select: ReturnType<typeof vi.fn>
+    ) {
+      const cacheKeys: unknown[] = []
+      vi.doMock("next/cache", () => ({
+        unstable_cache: (_fn: unknown, keyParts: unknown) => {
+          cacheKeys.push(keyParts)
+          // The data cache answers with whatever is stored under the key.
+          return async () => JSON.parse(JSON.stringify(stored))
+        },
+        revalidateTag: vi.fn(),
+        revalidatePath: vi.fn()
+      }))
+      vi.spyOn(console, "warn").mockImplementation(() => undefined)
+      const loaded = await loadAction(select)
+      return { ...loaded, cacheKeys }
+    }
+
+    it("no longer reads the key the envelope was stored under", async () => {
+      const select = vi.fn(() => thenableQuery([]))
+      const { getPublicCoverageSummariesAction, cacheKeys } =
+        await loadWithStoredValue(legacyEnvelope.data, select)
+      await getPublicCoverageSummariesAction([RACE_A])
+
+      expect(cacheKeys).toEqual([["public", "coverage-summaries", "v2"]])
+    })
+
+    it.each([
+      ["a stored success envelope", legacyEnvelope],
+      ["a stored failure envelope", legacyFailure],
+      ["a stored null", null]
+    ])("reads the database instead of mapping %s", async (_name, stored) => {
+      const query = thenableQuery([evidence(RACE_A, "calendar")])
+      const select = vi.fn(() => query)
+      const { getPublicCoverageSummariesAction } = await loadWithStoredValue(
+        stored,
+        select
+      )
+
+      const result = await getPublicCoverageSummariesAction([RACE_A])
+
+      expect(select).toHaveBeenCalledTimes(1)
+      expect(result.isSuccess).toBe(true)
+      if (!result.isSuccess) throw new Error("expected success")
+      expect(result.data).toHaveLength(1)
+      expect(result.data[0]).toMatchObject({ raceId: RACE_A, tier: 0 })
+    })
+
+    it("still fails loudly when the database read behind a stale entry fails", async () => {
+      const select = vi.fn(() => {
+        throw new Error("connection lost")
+      })
+      const { getPublicCoverageSummariesAction } = await loadWithStoredValue(
+        legacyEnvelope,
+        select
+      )
+
+      await expect(
+        getPublicCoverageSummariesAction([RACE_A])
+      ).rejects.toMatchObject({
+        name: "DataLoaderError",
+        loader: "getPublicCoverageSummariesAction"
+      })
+    })
+
+    it("uses a stored summary list as it is", async () => {
+      const select = vi.fn()
+      const { getPublicCoverageSummariesAction } = await loadWithStoredValue(
+        legacyEnvelope.data,
+        select
+      )
+
+      const result = await getPublicCoverageSummariesAction([RACE_A])
+
+      expect(select).not.toHaveBeenCalled()
+      expect(result.isSuccess).toBe(true)
+      if (!result.isSuccess) throw new Error("expected success")
+      expect(result.data.map(row => row.raceId)).toEqual([RACE_A])
+    })
   })
 
   function uuidAt(index: number): string {

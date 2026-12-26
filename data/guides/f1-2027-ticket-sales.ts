@@ -31,10 +31,10 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Japan (Apr 9–11, sprint)",
-    "onSaleDate": "**General sale opened Sun, Nov 15, 2026, 11:00 JST / 02:00 UK** (checked Dec 13, 2026). On the F1 store (checked December 17, 2026) 40 of 42 four-day passes are sold out; only general admission (US$180.00) and the lower rows of Grandstand O-1/2 (US$237.00) are left. The circuit's own page lists tickets on sale in yen",
+    "onSaleDate": "**General sale opened Sun, Nov 15, 2026, 11:00 JST / 02:00 UK** (checked Dec 13, 2026). On the F1 store (checked December 21, 2026) 41 of 42 four-day passes are sold out; only general admission (US$180.00) is left. The circuit's own page lists tickets on sale in yen",
     "seller": "Suzuka Circuit (MobilityStation)",
     "status": "**Confirmed**",
-    "source": "[suzukacircuit.jp](https://www.suzukacircuit.jp/eng/f1/ticket/) · Dec 17; [F1 store Japan listing](https://ticketing.formula1.com/tickets/en/japan/general-admission-f1-suzuka) · Dec 17"
+    "source": "[suzukacircuit.jp](https://www.suzukacircuit.jp/eng/f1/ticket/) · Dec 17; [F1 store Japan listing](https://ticketing.formula1.com/tickets/en/japan/general-admission-f1-suzuka) · Dec 21"
   },
   {
     "race": "China (Apr 16–18)",
@@ -73,38 +73,38 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
   },
   {
     "race": "Britain (Jul 2–4, sprint)",
-    "onSaleDate": "General sale Sep 24, 2026. Presales: SRC members Sep 16–17, Amex Sep 21, camping bookers Sep 23. Hospitality from Sep 8 (Amex), then Sep 10. On the F1 store (checked December 17, 2026) general admission and 8 of 16 3-day grandstand products are sold out; the other 8 are on sale, from US$810.22 (Stirling A)",
+    "onSaleDate": "General sale Sep 24, 2026. Presales: SRC members Sep 16–17, Amex Sep 21, camping bookers Sep 23. Hospitality from Sep 8 (Amex), then Sep 10. On the F1 store (checked December 26, 2026) 9 of 16 3-day grandstand products are sold out, including Abbey A; the other 7 are on sale, from £635 (Stirling A). One general admission ticket (£490), marked last tickets, is still listed",
     "seller": "Silverstone",
     "status": "**Confirmed**",
-    "source": "[silverstone.co.uk](https://www.silverstone.co.uk/news/how-unlock-f1-presale-ticket-access-2027-british-grand-prix) · Nov 2; [F1 store Britain listing](https://ticketing.formula1.com/tickets/en/great-britain/general-admission-f1-silverstone) · Dec 17"
+    "source": "[silverstone.co.uk](https://www.silverstone.co.uk/news/how-unlock-f1-presale-ticket-access-2027-british-grand-prix) · Nov 2; [F1 store Britain listing](https://ticketing.formula1.com/tickets/en/great-britain/general-admission-f1-silverstone) · Dec 26"
   },
   {
     "race": "Austria (Jul 9–11)",
-    "onSaleDate": "On sale since at least Jun 29, 2026. On the F1 store (checked December 17, 2026), which marks the race \"Tickets selling fast\", only the T3 grandstand (adult 3-day pass US$704.35) and general admission (US$212.37) are left; every other grandstand is sold out",
+    "onSaleDate": "On sale since at least Jun 29, 2026. On the F1 store (checked December 24, 2026), which marks the race \"Tickets selling fast\", 51 of 54 products are sold out; all general admission 3-day passes are sold out, and only the three T3 grandstand 3-day passes are left (adult €660, reduced €330, child €42, with 10 left of each). Every other grandstand is sold out",
     "seller": "Red Bull Ring",
     "status": "**Confirmed**",
-    "source": "[redbullring.com news, Jun 29](https://www.redbullring.com/en/news/formula-1-groser-preis-von-osterreich-get-your-ticket-now/); [ticket shop](https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html) · Nov 2; [F1 store Austria listing](https://ticketing.formula1.com/tickets/en/austria/general-admission-f1-red-bull-ring) · Dec 17"
+    "source": "[redbullring.com news, Jun 29](https://www.redbullring.com/en/news/formula-1-groser-preis-von-osterreich-get-your-ticket-now/); [ticket shop](https://tickets.redbullring.com/en/f1/f1-grand-prix-oesterreich-2027/tickets.html) · Nov 2; [F1 store Austria listing](https://ticketing.formula1.com/tickets/en/austria/general-admission-f1-red-bull-ring) · Dec 24"
   },
   {
     "race": "Belgium (Jul 23–25)",
-    "onSaleDate": "On sale. No opening date published. On the F1 store (checked December 17, 2026) only the covered Gold 6 3-day grandstand and the Silver 6 4-day pass with the Thursday pit lane walk are sold out; the other 32 ticket types are on sale, from US$181.42 for Bronze general admission (Friday and Saturday)",
+    "onSaleDate": "On sale. No opening date published. On the F1 store (checked December 25, 2026) 4 of 34 ticket types are sold out: the covered Gold 6 3-day grandstand, the Silver 6 4-day pass with the Thursday pit lane walk, the 17-27 grandstand (€295) and the Combes 1 grandstand (€475). The other 30 ticket types are on sale, from €170 for Bronze general admission (Friday and Saturday)",
     "seller": "Spa-Francorchamps",
     "status": "On sale: **Confirmed**. Date: not stated",
-    "source": "[spagrandprix.com](https://www.spagrandprix.com/en/ticketing); F1 store \"Shop now\" · Nov 2; [F1 store Belgium listing](https://ticketing.formula1.com/tickets/en/belgium/general-admission-f1-spa-francorchamps) · Dec 17"
+    "source": "[spagrandprix.com](https://www.spagrandprix.com/en/ticketing); F1 store \"Shop now\" · Nov 2; [F1 store Belgium listing](https://ticketing.formula1.com/tickets/en/belgium/general-admission-f1-spa-francorchamps) · Dec 25"
   },
   {
     "race": "Hungary (Jul 30–Aug 1)",
-    "onSaleDate": "On sale, with some lines marked \"Sold out\" and some \"Last tickets\" (checked Dec 13, 2026). Opening date: Not listed yet. On the F1 store (checked December 17, 2026) 16 of 19 3-day products are sold out; the Hungaroring grandstand (US$904.75), Chicane 3 (US$431.58) and general admission (US$236.73) remain",
+    "onSaleDate": "On sale, with some lines marked \"Sold out\" and some \"Last tickets\" (checked Dec 13, 2026). Opening date: Not listed yet. On the F1 store (checked December 25, 2026) 17 of 19 3-day products are sold out, including Chicane 3; only the Hungaroring grandstand (HUF 311,100) and general admission (HUF 81,400) remain, with 10 left of each",
     "seller": "Hungaroring (official ticket shop, linked from the circuit site)",
     "status": "On sale: **Confirmed**. Opening date: Not listed yet",
-    "source": "[gpticketshop.hu](https://gpticketshop.hu) · Dec 13; [F1 store Hungary listing](https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring) · Dec 17"
+    "source": "[gpticketshop.hu](https://gpticketshop.hu) · Dec 13; [F1 store Hungary listing](https://ticketing.formula1.com/tickets/en/hungary/general-admission-f1-hungaroring) · Dec 25"
   },
   {
     "race": "Italy (Sep 3–5, sprint)",
-    "onSaleDate": "Amex presale Sep 17, 2026, 11:00 CEST / 10:00 UK, until Sep 24. General sale Thu, Sep 24, 2026, 12:00 CEST / 11:00 UK. On the F1 store (checked December 20, 2026) 10 of 18 3-day grandstands are sold out, including the Centrale (1), the covered Parabolica (22) and Alta Velocita B (6B) and C (6C); the other 8 are on sale, from US$959.41",
+    "onSaleDate": "Amex presale Sep 17, 2026, 11:00 CEST / 10:00 UK, until Sep 24. General sale Thu, Sep 24, 2026, 12:00 CEST / 11:00 UK. On the F1 store (checked December 26, 2026) 11 of 18 3-day grandstands are sold out, including Prima Variante Esterna B (8B); the other 7 are on sale, from €899 for the Laterale Parabolica A and B stands",
     "seller": "Autodromo Nazionale Monza (TicketOne)",
     "status": "**Confirmed**",
-    "source": "[monzanet.it tickets](https://www.monzanet.it/en/tickets/); [Amex page](https://www.monzanet.it/en/monzagp-amex-2027/) · Nov 2; [F1 store Italy listing](https://ticketing.formula1.com/tickets/en/italy/general-admission-f1-monza) · Dec 20"
+    "source": "[monzanet.it tickets](https://www.monzanet.it/en/tickets/); [Amex page](https://www.monzanet.it/en/monzagp-amex-2027/) · Nov 2; [F1 store Italy listing](https://ticketing.formula1.com/tickets/en/italy/general-admission-f1-monza) · Dec 26"
   },
   {
     "race": "Spain, Madrid (Sep 10–12)",
@@ -170,7 +170,7 @@ export const f1TicketSales2027: readonly F1TicketSaleRow[] = [
     "source": "[tickets.lcsc.qa](https://tickets.lcsc.qa) · Dec 13; [F1 store](https://ticketing.formula1.com/qatar/) · Nov 28"
   },
   {
-    "race": "Abu Dhabi (Dec 9–12, sprint)",
+    "race": "Abu Dhabi (event week Dec 9–12, F1 weekend Dec 10–12, sprint)",
     "onSaleDate": "Presale registration only: the promoter invites fans to \"register for exclusive presale access\". No on-sale date or 2027 price published (checked Dec 13, 2026). The F1 store's race card shows different dates, so check the promoter's site before you book.",
     "seller": "Yas Marina Circuit / F1 store",
     "status": "**Presale registration only**",

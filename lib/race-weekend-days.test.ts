@@ -9,7 +9,8 @@ const session = (name: string, local: string, utc: string) => ({
   name,
   start_local: local,
   start_utc: utc,
-  tz: "Europe/Amsterdam"
+  tz: "Europe/Amsterdam",
+  checked_on: "2027-06-15"
 })
 
 describe("weekend days", () => {

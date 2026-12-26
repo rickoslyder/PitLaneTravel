@@ -6,6 +6,7 @@ import { InsertSavedItinerary, SelectSavedItinerary } from "@/db/schema"
 import { ActionState } from "@/types"
 import { and, eq } from "drizzle-orm"
 import { AuthError, assertOwnershipOrAdmin, requireAuth } from "@/lib/auth"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 export async function createItineraryAction(
   userId: string,
@@ -61,7 +62,11 @@ export async function getItinerariesAction(
     }
   } catch (error) {
     console.error("Error getting itineraries:", error)
-    return { isSuccess: false, message: "Failed to get itineraries" }
+    return loaderFailureInBuild(
+      "getItinerariesAction",
+      error,
+      "Failed to get itineraries"
+    )
   }
 }
 

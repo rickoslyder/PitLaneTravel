@@ -21,6 +21,7 @@
   --rg-on-ink-muted: #d6cfc4;
   --rg-on-ink-rule: #4a443d;
   --rg-field: var(--field-border);
+  --rg-plug-tile: #fff;
   font-feature-settings: "cv11", "ss01";
 }
 
@@ -28,6 +29,7 @@
   --rg-card-rule: #3a342d;
   --rg-panel: #221e1a;
   --rg-on-ink-rule: #3b3530;
+  --rg-plug-tile: #1a1714;
 }
 
 /* Type. Archivo is for H1 and H2, ticket card headings and the editorial
@@ -1638,7 +1640,10 @@
 }
 
 .rg-knob {
-  grid-row: span 4;
+  /* Span every row of the day, so a day with four or more sessions keeps
+     the knob in the 32px column instead of pushing a session under it. */
+  grid-row: 1 / -1;
+  grid-column: 1;
   position: relative;
   z-index: 1;
   width: 32px;
@@ -1653,6 +1658,11 @@
   box-shadow:
     0 0 0 6px var(--rg-paper),
     0 0 0 7px var(--rg-ink);
+}
+
+/* The day label and every session stay in the wide second column. */
+.rg-timeline li > p {
+  grid-column: 2;
 }
 
 .rg-day {

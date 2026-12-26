@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54" width="120" height="120" class="plug-diagram" data-plug-type="L" data-plug-view="socket" role="img" aria-labelledby="l-socket-title l-socket-desc"><title id="l-socket-title">Type L socket (CEI 23-50 10 A, Italy): three round holes in a row</title>
+<desc id="l-socket-desc">Front view of an Italian Type L wall socket, 10 ampere, on a square plate 50 by 50 mm. Three round holes 4.5 mm across sit in one horizontal line 19 mm apart, the middle one the earth, ringed in copper. The 16 ampere variant is wider and is not shown.</desc>
+<style>/* Theming (see SPEC.md): light by default; dark on OS preference or under .dark / [data-theme=dark]; .light beats the OS. */
+.plug-diagram{--plug-plate:#FCFBF8;--plug-recess:#EAE3D7;--plug-stroke:#1C1916;--plug-muted:#6B6258;--plug-hole:#1C1916;--plug-accent:#8B5A2E;--plug-ring:var(--plug-muted)}
+@media (prefers-color-scheme:dark){.plug-diagram:not(.light *,[data-theme=light] *,.light,[data-theme=light]){--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}}
+.dark .plug-diagram,[data-theme=dark] .plug-diagram,.plug-diagram.dark,.plug-diagram[data-theme=dark]{--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}</style>
+<g id="l-socket" transform="translate(27 27)"><g id="l-socket-plate"><rect x="-25" y="-25" width="50" height="50" rx="5" fill="var(--plug-plate)" stroke="var(--plug-stroke)" stroke-width="0.76"/>
+<rect x="-22.84" y="-22.84" width="45.68" height="45.68" rx="2.84" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.38"/></g>
+<g id="l-socket-apertures"><g id="l-socket-ap-n" data-contact="N" data-role="neutral"><circle cx="-9.5" cy="0" r="2.63" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="-9.5" cy="0" r="2.25" fill="var(--plug-hole)"/>
+<path d="M-7.71 0.65A1.91 1.91 0 0 1 -8.85 1.79" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="l-socket-ap-e" data-contact="E" data-role="earth"><circle cx="0" cy="0" r="2.63" fill="var(--plug-accent)" fill-opacity="0.6"/>
+<circle cx="0" cy="0" r="2.25" fill="var(--plug-hole)"/>
+<path d="M1.79 0.65A1.91 1.91 0 0 1 0.65 1.79" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="l-socket-ap-l" data-contact="L" data-role="line"><circle cx="9.5" cy="0" r="2.63" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="9.5" cy="0" r="2.25" fill="var(--plug-hole)"/>
+<path d="M11.29 0.65A1.91 1.91 0 0 1 10.15 1.79" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></svg>

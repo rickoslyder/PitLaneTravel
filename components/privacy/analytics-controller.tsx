@@ -13,6 +13,7 @@ import {
 import { createAnalyticsVendorLifecycle } from "@/lib/analytics-lifecycle"
 import { createBrowserAnalyticsAdapters } from "@/lib/analytics-vendors"
 import { gtmPixelID, gtmServerID } from "@/lib/google-tag-manager"
+import { syncOutboundLinkTracking } from "@/components/utilities/analytics/outbound-link-tracking"
 import { ConsentBanner } from "./consent-banner"
 
 export function AnalyticsController() {
@@ -38,10 +39,18 @@ export function AnalyticsController() {
       return
     }
     const applyObserved = () => {
-      lifecycle.sync(getAnalyticsConsent())
+      const status = getAnalyticsConsent()
+      lifecycle.sync(status)
+      // Install before the deferred OutboundLinkTracker chunk hydrates so a
+      // click immediately after Accept still records affiliate/outbound events.
+      syncOutboundLinkTracking(status)
     }
     applyObserved()
-    return subscribeAnalyticsConsent(applyObserved)
+    const unsubscribe = subscribeAnalyticsConsent(applyObserved)
+    return () => {
+      unsubscribe()
+      syncOutboundLinkTracking("denied")
+    }
   }, [excluded, lifecycle])
 
   if (excluded) {

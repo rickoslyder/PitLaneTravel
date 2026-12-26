@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import { Children, isValidElement, type ReactNode } from "react"
 import {
   IllustrationCredit,
   MapCredit,
@@ -255,12 +255,14 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       alt: "Empty Yas Marina Circuit track at dusk, with a painted kerb and grass in the foreground and a row of floodlight masts under a blue and pink sky.",
       caption: "Yas Marina Circuit at dusk on a non-race evening, July 2014.",
       credit: (
-        <PhotoCredit
-          author="Cesar I. Martins"
-          license="CC BY 2.0"
-          licenseHref={CC_BY_2}
-          fileHref="https://commons.wikimedia.org/wiki/File:Por_do_sol_no_circuito_Yas_Marina_-_Sunset_at_Yas_Marina_circuit_-_Abu_Dhabi_(17173577080).jpg"
-        />
+        <span className="attribution">
+          <PhotoCredit
+            author="Cesar I. Martins"
+            license="CC BY 2.0"
+            licenseHref={CC_BY_2}
+            fileHref="https://commons.wikimedia.org/wiki/File:Por_do_sol_no_circuito_Yas_Marina_-_Sunset_at_Yas_Marina_circuit_-_Abu_Dhabi_(17173577080).jpg"
+          />
+        </span>
       ),
       mobile: [800, 600],
       desktop: [1600, 900],
@@ -274,8 +276,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       id: "b1-session-times",
       folder: "abu-dhabi-grand-prix-travel-guide",
       alt: "2026 Abu Dhabi Grand Prix session timetable, a recap, in local time (UTC+4): Friday, December 4, Practice 1 at 13:30 and Practice 2 at 17:00; Saturday, December 5, Practice 3 at 14:30 and Qualifying at 18:00; Sunday, December 6, the 58-lap race at 17:00. Thursday, December 3 was a ticket-holder day with no F1 sessions.",
-      caption:
-        "The 2026 session timetable, a recap. Local (UTC+4) with UTC. Source: formula1.com, as cited in this guide.",
+      caption: "The 2026 session timetable, a recap. Local (UTC+4) with UTC.",
       credit: illustration(),
       mobile: [800, 1306],
       desktop: [1600, 1170],
@@ -286,7 +287,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       folder: "abu-dhabi-grand-prix-travel-guide",
       alt: "Three ways to plan your exit after the Abu Dhabi race: stay for the concert at Etihad Live, eat on the island while queues ease, or agree a pick-up point away from the main gates. Fans reported long post-race waits at Yas Mall in 2024 and 2025.",
       caption:
-        "Pick one before the race starts. Our judgement, based on the 2024–2025 fan reports cited in this guide; 2027 arrangements may differ.",
+        "Pick one before the race starts. Our judgement; 2027 arrangements may differ.",
       credit: illustration(),
       mobile: [800, 1398],
       desktop: [1600, 1258],
@@ -714,5 +715,60 @@ export function guideFigureCopy(): Array<{
       alt: figure.alt,
       caption: figure.caption
     }))
+  )
+}
+
+type GuideFigurePhotoCreditProps = {
+  author: string
+  license: string
+  licenseHref: string
+  fileHref: string
+}
+
+/** The photograph credit a figure's caption holds, when it holds one. */
+function findPhotoCredit(node: ReactNode): GuideFigurePhotoCreditProps | null {
+  let found: GuideFigurePhotoCreditProps | null = null
+  Children.forEach(node, child => {
+    if (found || !isValidElement(child)) return
+    if (child.type === PhotoCredit) {
+      found = child.props as GuideFigurePhotoCreditProps
+      return
+    }
+    found = findPhotoCredit((child.props as { children?: ReactNode }).children)
+  })
+  return found
+}
+
+/**
+ * The photographs the figures above draw, read from the credit each caption
+ * prints, so the credits page lists each one with the page that shows it.
+ */
+export function guideFigurePhotoCredits(): Array<{
+  routeKey: string
+  id: string
+  alt: string
+  src: string
+  author: string
+  licence: string
+  licenceUrl: string
+  commonsUrl: string
+}> {
+  return Object.entries(figuresByRoute).flatMap(([routeKey, figures]) =>
+    figures.flatMap(figure => {
+      const credit = findPhotoCredit(figure.credit)
+      if (!credit) return []
+      return [
+        {
+          routeKey,
+          id: figure.id,
+          alt: figure.alt,
+          src: figure.desktop.webp,
+          author: credit.author,
+          licence: credit.license,
+          licenceUrl: credit.licenseHref,
+          commonsUrl: credit.fileHref
+        }
+      ]
+    })
   )
 }

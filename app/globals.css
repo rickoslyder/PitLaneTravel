@@ -219,7 +219,7 @@ html:has([data-analytics-consent-bar]) body {
     margin-top: 0.5rem;
     overflow: hidden;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 1;
   }
 
   html:has([data-analytics-consent-bar])
@@ -234,7 +234,7 @@ html:has([data-analytics-consent-bar]) body {
     [data-race-card]
     .aspect-\[16\/9\] {
     aspect-ratio: 3 / 1;
-    max-height: 5.5rem;
+    max-height: 3.5rem;
   }
 
   html:has([data-analytics-consent-bar])
@@ -266,11 +266,7 @@ html:has([data-analytics-consent-bar]) body {
   }
 
   html:has([data-analytics-consent-bar]) [data-races-listing-hero] p {
-    display: -webkit-box;
     margin-top: 0.75rem;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
     font-size: 1rem;
     line-height: 1.5rem;
   }
@@ -283,10 +279,6 @@ html:has([data-analytics-consent-bar]) body {
     display: none;
   }
 
-  html:has([data-analytics-consent-bar]) [data-series-page] > header > p {
-    -webkit-line-clamp: 1;
-  }
-
   html:has([data-analytics-consent-bar])
     [data-series-page]
     [data-race-card]
@@ -296,8 +288,9 @@ html:has([data-analytics-consent-bar]) body {
 }
 
 /* Tall phones: the races hero otherwise pushes the series filters and the
-   view controls under the first-visit bar. Shorter phones keep the full
-   hero, because those controls start below the fold. */
+   view controls under the first-visit bar. Tighter spacing and a smaller
+   intro keep them close without cutting any text. Shorter phones keep the
+   full hero, because those controls start below the fold. */
 @media (max-width: 639px) and (min-height: 800px) {
   html:has([data-analytics-consent-bar])
     [data-races-listing-hero]
@@ -306,12 +299,12 @@ html:has([data-analytics-consent-bar]) body {
     padding-bottom: 1rem;
   }
 
+  /* The intro is the whole disclaimer, so it is never clamped. It gets the
+     smaller 1rem size instead, which gives back most of the height. */
   html:has([data-analytics-consent-bar]) [data-races-listing-hero] p {
-    display: -webkit-box;
     margin-top: 0.75rem;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    font-size: 1rem;
+    line-height: 1.5rem;
   }
 
   /* Direct children, not a sibling combinator. A Suspense boundary or a
@@ -344,20 +337,6 @@ html:has([data-analytics-consent-bar]) body {
   .home-rise {
     animation: home-rise 0.8s ease-out both;
   }
-
-  .faq-answer-open {
-    overflow: hidden;
-    animation: faq-answer-open 0.35s ease-out both;
-  }
-}
-
-@keyframes faq-answer-open {
-  from {
-    max-height: 0;
-  }
-  to {
-    max-height: 24rem;
-  }
 }
 
 /* Footer and prose links need a 24px tap height without a taller line box. */
@@ -388,4 +367,23 @@ footer a,
   html:has(.travel-hub-atlas) {
     scroll-behavior: auto;
   }
+}
+
+/* Scrolled site header. The translucent background and blur live on a
+   ::before layer so the header itself has no backdrop-filter: a
+   backdrop-filter on <header> would make it the containing block for the
+   fixed mobile menu panel and collapse the panel to height 0. */
+.site-header[data-scrolled] {
+  background-color: transparent;
+}
+
+.site-header[data-scrolled]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: hsl(var(--background) / 0.8);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
 }
