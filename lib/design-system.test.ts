@@ -53,7 +53,6 @@ const hexBaseline: Record<string, number> = {
   "components/races/race-image-fallback.tsx": 7,
   "components/races/race-photo-credit.tsx": 2,
   "components/races/travel/AirportSearch.tsx": 1,
-  "components/races/travel/Map.tsx": 2,
   "components/series/series-badge.tsx": 1
 }
 

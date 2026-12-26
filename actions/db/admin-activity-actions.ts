@@ -5,6 +5,7 @@ import { adminActivitiesTable, InsertAdminActivity, SelectAdminActivity } from "
 import { ActionState } from "@/types"
 import { desc } from "drizzle-orm"
 import { requireAdmin, AuthError } from "@/lib/auth"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 export async function createAdminActivityAction(
     activity: InsertAdminActivity
@@ -43,6 +44,10 @@ export async function getRecentAdminActivityAction(): Promise<ActionState<Select
         }
     } catch (error) {
         console.error("Error getting activities:", error)
-        return { isSuccess: false, message: "Failed to get activities" }
+        return loaderFailureInBuild(
+      "getRecentAdminActivityAction",
+      error,
+      "Failed to get activities"
+    )
     }
 } 

@@ -5,6 +5,7 @@ import { PageContainer, PageIntro } from "@/components/design/page-intro"
 import { ToolCard } from "@/components/hub/tool-card"
 import { RaceCompare } from "@/components/races/race-compare"
 import { RaceTrail } from "@/components/races/race-trail"
+import { requireLoaded } from "@/lib/data-loader-error"
 import { SERIES } from "@/config/series"
 import { seriesSeason } from "@/data/series-season-facts"
 import { hubPhoto } from "@/lib/hub-photos"
@@ -37,7 +38,10 @@ const ROW_NOTES: Readonly<Record<(typeof COMPARE_ROW_LABELS)[number], string>> =
   }
 
 export default async function CompareRacesPage() {
-  const { data: races } = await getRacesAction({ excludeCancelled: true })
+  const races = requireLoaded(
+    "getRacesAction",
+    await getRacesAction({ excludeCancelled: true })
+  )
   const series = [...SERIES].sort((a, b) => a.sortOrder - b.sortOrder)
 
   return (
@@ -48,7 +52,7 @@ export default async function CompareRacesPage() {
         lede={`Pick two or three races to compare side by side and decide where to go. The table holds up to ${COMPARE_MAX} races and shows ${COMPARE_ROW_LABELS.length} facts for each.`}
       />
 
-      <RaceCompare races={races ?? []} />
+      <RaceCompare races={races} />
 
       <section aria-labelledby="compare-rows" className="space-y-4">
         <h2 id="compare-rows" className="text-h2 text-foreground font-bold">

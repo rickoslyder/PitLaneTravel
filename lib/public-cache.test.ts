@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs"
 import path from "node:path"
 import { beforeEach, describe, expect, it, vi } from "vitest"
+import { TRANSIENT_RETRY_DELAYS_MS } from "@/lib/transient-db-error"
 
 const unstableCacheMock = vi.fn()
 const revalidateTagMock = vi.fn()
@@ -121,6 +122,238 @@ describe("lib/public-cache", () => {
     expect(result.slug).toBe("monza")
     expect(result.updatedAt).toBeInstanceOf(Date)
     expect(result.updatedAt.toISOString()).toBe(now.toISOString())
+  })
+
+  it("reads the database when a stored value fails the shape check", async () => {
+    // The data cache answers with a value an older build stored under this key.
+    unstableCacheMock.mockImplementation(() => async () => ({
+      isSuccess: true,
+      data: [{ id: "old" }]
+    }))
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined)
+
+    const { cachedPublicRead, PUBLIC_CACHE_TAGS } = await import(
+      "./public-cache"
+    )
+    const loader = vi.fn(async (id: string) => [{ id }])
+    const load = cachedPublicRead(loader, ["public", "shape"], {
+      tags: [PUBLIC_CACHE_TAGS.races],
+      validate: (value): value is { id: string }[] => Array.isArray(value)
+    })
+
+    await expect(load("fresh")).resolves.toEqual([{ id: "fresh" }])
+    expect(loader).toHaveBeenCalledTimes(1)
+    expect(warn).toHaveBeenCalledTimes(1)
+    warn.mockRestore()
+  })
+
+  it("passes a stored value that fits the shape check through without a database read", async () => {
+    unstableCacheMock.mockImplementation(() => async () => [{ id: "stored" }])
+
+    const { cachedPublicRead, PUBLIC_CACHE_TAGS } = await import(
+      "./public-cache"
+    )
+    const loader = vi.fn(async (id: string) => [{ id }])
+    const load = cachedPublicRead(loader, ["public", "shape"], {
+      tags: [PUBLIC_CACHE_TAGS.races],
+      validate: (value): value is { id: string }[] => Array.isArray(value)
+    })
+
+    await expect(load("fresh")).resolves.toEqual([{ id: "stored" }])
+    expect(loader).not.toHaveBeenCalled()
+  })
+
+  it("still throws when the database read behind a stale value fails", async () => {
+    unstableCacheMock.mockImplementation(() => async () => ({ stale: true }))
+    vi.spyOn(console, "warn").mockImplementation(() => undefined)
+
+    const { cachedPublicRead, PUBLIC_CACHE_TAGS } = await import(
+      "./public-cache"
+    )
+    const load = cachedPublicRead(
+      async (): Promise<string[]> => {
+        throw new Error("database down")
+      },
+      ["public", "shape"],
+      {
+        tags: [PUBLIC_CACHE_TAGS.races],
+        validate: (value): value is string[] => Array.isArray(value)
+      }
+    )
+
+    await expect(load()).rejects.toThrow("database down")
+  })
+
+  describe("connection pressure", () => {
+    function passThroughCache() {
+      unstableCacheMock.mockImplementation(
+        (fn: (...args: unknown[]) => Promise<unknown>) =>
+          (...args: unknown[]) =>
+            fn(...args)
+      )
+    }
+
+    it("shares one running read between concurrent requests for the same key and arguments", async () => {
+      passThroughCache()
+      const { cachedPublicRead, PUBLIC_CACHE_TAGS } = await import(
+        "./public-cache"
+      )
+      let release: (rows: string[]) => void = () => undefined
+      const loader = vi.fn(
+        () => new Promise<string[]>(resolve => (release = resolve))
+      )
+      const load = cachedPublicRead(loader, ["public", "burst"], {
+        tags: [PUBLIC_CACHE_TAGS.races]
+      })
+
+      const callers = Array.from({ length: 40 }, () => load())
+      release(["monza"])
+      const results = await Promise.all(callers)
+
+      expect(loader).toHaveBeenCalledTimes(1)
+      expect(results.every(rows => rows[0] === "monza")).toBe(true)
+    })
+
+    it("does not share reads that differ in their arguments", async () => {
+      passThroughCache()
+      const { cachedPublicRead, PUBLIC_CACHE_TAGS } = await import(
+        "./public-cache"
+      )
+      const loader = vi.fn(async (id: string) => id)
+      const load = cachedPublicRead(loader, ["public", "args"], {
+        tags: [PUBLIC_CACHE_TAGS.races]
+      })
+
+      await expect(Promise.all([load("a"), load("b")])).resolves.toEqual([
+        "a",
+        "b"
+      ])
+      expect(loader).toHaveBeenCalledTimes(2)
+    })
+
+    it("keeps nothing after a read settles: a later request reads again", async () => {
+      passThroughCache()
+      const { cachedPublicRead, PUBLIC_CACHE_TAGS } = await import(
+        "./public-cache"
+      )
+      const loader = vi.fn(async () => "rows")
+      const load = cachedPublicRead(loader, ["public", "settled"], {
+        tags: [PUBLIC_CACHE_TAGS.races]
+      })
+
+      await load()
+      await load()
+
+      expect(loader).toHaveBeenCalledTimes(2)
+    })
+
+    it("hands every waiter the failure of a shared read, and does not keep it", async () => {
+      passThroughCache()
+      const { cachedPublicRead, PUBLIC_CACHE_TAGS } = await import(
+        "./public-cache"
+      )
+      const loader = vi
+        .fn<() => Promise<string>>()
+        .mockRejectedValueOnce(new Error('column "x" does not exist'))
+        .mockResolvedValue("rows")
+      const load = cachedPublicRead(loader, ["public", "failing"], {
+        tags: [PUBLIC_CACHE_TAGS.races]
+      })
+
+      const settled = await Promise.allSettled([load(), load(), load()])
+
+      expect(settled.map(result => result.status)).toEqual([
+        "rejected",
+        "rejected",
+        "rejected"
+      ])
+      expect(loader).toHaveBeenCalledTimes(1)
+      await expect(load()).resolves.toBe("rows")
+    })
+
+    it("retries a read once the pooler is out of connections and returns the answer", async () => {
+      passThroughCache()
+      vi.spyOn(console, "warn").mockImplementation(() => undefined)
+      vi.useFakeTimers()
+      try {
+        const { cachedPublicRead, PUBLIC_CACHE_TAGS } = await import(
+          "./public-cache"
+        )
+        const loader = vi
+          .fn<() => Promise<string[]>>()
+          .mockRejectedValueOnce(
+            new Error("(EMAXCONN) max client connections reached, limit: 200")
+          )
+          .mockResolvedValue(["coverage"])
+        const load = cachedPublicRead(loader, ["public", "emaxconn"], {
+          tags: [PUBLIC_CACHE_TAGS.coverage]
+        })
+
+        const pending = load()
+        await vi.advanceTimersByTimeAsync(1000)
+
+        await expect(pending).resolves.toEqual(["coverage"])
+        expect(loader).toHaveBeenCalledTimes(2)
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it("throws when the pooler stays out of connections: an outage is not an empty section", async () => {
+      passThroughCache()
+      vi.spyOn(console, "warn").mockImplementation(() => undefined)
+      vi.useFakeTimers()
+      try {
+        const { cachedPublicRead, PUBLIC_CACHE_TAGS } = await import(
+          "./public-cache"
+        )
+        const loader = vi.fn(async (): Promise<string[]> => {
+          throw new Error(
+            "(EMAXCONN) max client connections reached, limit: 200"
+          )
+        })
+        const load = cachedPublicRead(loader, ["public", "outage"], {
+          tags: [PUBLIC_CACHE_TAGS.coverage]
+        })
+
+        const pending = load()
+        const assertion = expect(pending).rejects.toThrow(/EMAXCONN/)
+        await vi.advanceTimersByTimeAsync(20000)
+
+        await assertion
+        // The first try plus every bounded retry.
+        expect(loader).toHaveBeenCalledTimes(
+          1 + TRANSIENT_RETRY_DELAYS_MS.length
+        )
+      } finally {
+        vi.useRealTimers()
+      }
+    })
+
+    it("does not retry a read during next build", async () => {
+      passThroughCache()
+      const previous = process.env.NEXT_PHASE
+      process.env.NEXT_PHASE = "phase-production-build"
+      try {
+        const { cachedPublicRead, PUBLIC_CACHE_TAGS } = await import(
+          "./public-cache"
+        )
+        const loader = vi.fn(async (): Promise<string[]> => {
+          throw new Error(
+            "(EMAXCONN) max client connections reached, limit: 200"
+          )
+        })
+        const load = cachedPublicRead(loader, ["public", "build"], {
+          tags: [PUBLIC_CACHE_TAGS.races]
+        })
+
+        await expect(load()).rejects.toThrow(/EMAXCONN/)
+        expect(loader).toHaveBeenCalledTimes(1)
+      } finally {
+        if (previous === undefined) delete process.env.NEXT_PHASE
+        else process.env.NEXT_PHASE = previous
+      }
+    })
   })
 
   it("falls back to direct execution when Next incrementalCache is missing", async () => {

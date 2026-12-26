@@ -266,11 +266,7 @@ html:has([data-analytics-consent-bar]) body {
   }
 
   html:has([data-analytics-consent-bar]) [data-races-listing-hero] p {
-    display: -webkit-box;
     margin-top: 0.75rem;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
     font-size: 1rem;
     line-height: 1.5rem;
   }
@@ -296,8 +292,9 @@ html:has([data-analytics-consent-bar]) body {
 }
 
 /* Tall phones: the races hero otherwise pushes the series filters and the
-   view controls under the first-visit bar. Shorter phones keep the full
-   hero, because those controls start below the fold. */
+   view controls under the first-visit bar. Tighter spacing and a smaller
+   intro keep them close without cutting any text. Shorter phones keep the
+   full hero, because those controls start below the fold. */
 @media (max-width: 639px) and (min-height: 800px) {
   html:has([data-analytics-consent-bar])
     [data-races-listing-hero]
@@ -306,12 +303,12 @@ html:has([data-analytics-consent-bar]) body {
     padding-bottom: 1rem;
   }
 
+  /* The intro is the whole disclaimer, so it is never clamped. It gets the
+     smaller 1rem size instead, which gives back most of the height. */
   html:has([data-analytics-consent-bar]) [data-races-listing-hero] p {
-    display: -webkit-box;
     margin-top: 0.75rem;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    font-size: 1rem;
+    line-height: 1.5rem;
   }
 
   /* Direct children, not a sibling combinator. A Suspense boundary or a

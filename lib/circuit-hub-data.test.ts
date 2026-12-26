@@ -457,15 +457,13 @@ describe("circuit hub stored photograph", () => {
   it("shows a credited image with the credit beside it", () => {
     const { hub, html } = render(
       input({
-        circuit: unphotographed(
-          "/images/race-cards/istanbul-park-formula-1.webp"
-        ),
+        circuit: unphotographed("/images/race-cards/zandvoort-circuit.webp"),
         races: unphotographedRaces
       })
     )
     expect(hub.hero.image?.kind).toBe("stored")
     expect(html).toContain("<figcaption")
-    expect(html).toContain("A Formula 1 car on track at Istanbul Park")
+    expect(html).toContain("Aerial view of Circuit Zandvoort")
   })
 
   it("skips a race card that shows racing rather than the venue", () => {
@@ -495,7 +493,7 @@ describe("circuit hub stored photograph", () => {
     ]) {
       expect(findCircuitPhoto(slug, "photo-hero")?.alt).toBeTruthy()
     }
-    expect(RACE_CARD_PHOTOS.filter(entry => entry.raceAction)).toHaveLength(11)
+    expect(RACE_CARD_PHOTOS.filter(entry => entry.raceAction)).toHaveLength(1)
   })
 
   it("gives structured data the absolute URL of a stored site path", () => {
@@ -1357,8 +1355,13 @@ describe("image credit listing", () => {
       href: "/guides/2027-ticket-on-sale-dates-motogp-wec-formula-e",
       name: expect.any(String)
     })
+    // The race card that wears this photograph is listed on the same row.
+    expect(imola?.usedOn).toContainEqual({
+      href: "/races/6-hours-of-imola-2027-wec-2027",
+      name: "6 Hours of Imola 2027"
+    })
     for (const use of imola!.usedOn.slice(1)) {
-      expect(use.href).toMatch(/^\/guides\//)
+      expect(use.href).toMatch(/^\/(?:guides|races)\//)
     }
     expect(creditNotesCrop(imola!)).toBe(true)
     const credit = renderToStaticMarkup(

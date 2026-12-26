@@ -276,8 +276,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       id: "b1-session-times",
       folder: "abu-dhabi-grand-prix-travel-guide",
       alt: "2026 Abu Dhabi Grand Prix session timetable, a recap, in local time (UTC+4): Friday, December 4, Practice 1 at 13:30 and Practice 2 at 17:00; Saturday, December 5, Practice 3 at 14:30 and Qualifying at 18:00; Sunday, December 6, the 58-lap race at 17:00. Thursday, December 3 was a ticket-holder day with no F1 sessions.",
-      caption:
-        "The 2026 session timetable, a recap. Local (UTC+4) with UTC. Source: formula1.com, as cited in this guide.",
+      caption: "The 2026 session timetable, a recap. Local (UTC+4) with UTC.",
       credit: illustration(),
       mobile: [800, 1306],
       desktop: [1600, 1170],
@@ -288,7 +287,7 @@ const figuresByRoute: Record<string, readonly GuideFigureDef[]> = {
       folder: "abu-dhabi-grand-prix-travel-guide",
       alt: "Three ways to plan your exit after the Abu Dhabi race: stay for the concert at Etihad Live, eat on the island while queues ease, or agree a pick-up point away from the main gates. Fans reported long post-race waits at Yas Mall in 2024 and 2025.",
       caption:
-        "Pick one before the race starts. Our judgement, based on the 2024–2025 fan reports cited in this guide; 2027 arrangements may differ.",
+        "Pick one before the race starts. Our judgement; 2027 arrangements may differ.",
       credit: illustration(),
       mobile: [800, 1398],
       desktop: [1600, 1258],

@@ -13,6 +13,7 @@ import {
   revalidatePublicPaths,
   revalidatePublicTags
 } from "@/lib/public-cache"
+import { loaderFailure, loaderFailureInBuild } from "@/lib/data-loader-error"
 
 function revalidateCircuitLocationCaches() {
   revalidatePublicTags(
@@ -93,7 +94,7 @@ export async function getCircuitLocationsAction(
     }
   } catch (error) {
     console.error("Error getting circuit locations:", error)
-    return { isSuccess: false, message: "Failed to get circuit locations" }
+    throw loaderFailure("getCircuitLocationsAction", error)
   }
 }
 
@@ -110,7 +111,11 @@ export async function getCityLocationAction(
     }
   } catch (error) {
     console.error("Error getting city location:", error)
-    return { isSuccess: false, message: "Failed to get city location" }
+    return loaderFailureInBuild(
+      "getCityLocationAction",
+      error,
+      "Failed to get city location"
+    )
   }
 }
 

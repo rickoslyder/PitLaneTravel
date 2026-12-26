@@ -6,6 +6,7 @@ import { ActionState } from "@/types"
 import { InsertMeetup, SelectMeetup } from "@/db/schema"
 import { and, eq, desc } from "drizzle-orm"
 import { assertOwnershipOrAdmin, requireAdmin } from "@/lib/auth"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 export async function createMeetupAction(
   meetup: InsertMeetup
@@ -50,7 +51,11 @@ export async function getMeetupAction(
     }
   } catch (error) {
     console.error("Error getting meetup:", error)
-    return { isSuccess: false, message: "Failed to get meetup" }
+    return loaderFailureInBuild(
+      "getMeetupAction",
+      error,
+      "Failed to get meetup"
+    )
   }
 }
 
@@ -71,7 +76,11 @@ export async function getMeetupsByRaceAction(
     }
   } catch (error) {
     console.error("Error getting meetups:", error)
-    return { isSuccess: false, message: "Failed to get meetups" }
+    return loaderFailureInBuild(
+      "getMeetupsByRaceAction",
+      error,
+      "Failed to get meetups"
+    )
   }
 }
 

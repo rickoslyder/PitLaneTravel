@@ -8,6 +8,7 @@ import { eq, and, or, isNull } from "drizzle-orm"
 import { Duffel } from "@duffel/api"
 import { requireAdmin, AuthError } from "@/lib/auth"
 import { PUBLIC_CACHE_TAGS, revalidatePublicTags } from "@/lib/public-cache"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 const duffel = new Duffel({
   token: process.env.DUFFEL_ACCESS_TOKEN || ""
@@ -128,10 +129,11 @@ export async function findNearbyAirportsAction(
     }
   } catch (error) {
     console.error("Error finding airports:", error)
-    return {
-      isSuccess: false,
-      message: "Failed to find airports"
-    }
+    return loaderFailureInBuild(
+      "findNearbyAirportsAction",
+      error,
+      "Failed to find airports"
+    )
   }
 }
 
