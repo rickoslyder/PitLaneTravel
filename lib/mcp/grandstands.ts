@@ -42,8 +42,6 @@ import { slugify } from "@/lib/series"
  */
 export const GRANDSTAND_GUIDE_CHECKED_ON = "2026-06-15"
 
-export const GRANDSTAND_GUIDE_NOTE: string = grandstandsSeed._note
-
 export type CoverBasis =
   | "official_page"
   | "checked_override"

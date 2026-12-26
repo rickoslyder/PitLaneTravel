@@ -241,11 +241,15 @@ export function provenanceFooter(provenance: McpProvenance): string {
       `Stale: ${stale.join(", ")} past the review or refresh date. Confirm with the official source before you travel.`
     )
   }
-  const shown = provenance.sources.slice(0, MAX_SOURCES_IN_TEXT)
+  // One entry per publisher and host; every page stays in the structured list.
+  const names = [
+    ...new Set(provenance.sources.map(s => `${s.publisher} (${hostOf(s.url)})`))
+  ]
+  const shown = names.slice(0, MAX_SOURCES_IN_TEXT)
   if (shown.length > 0) {
-    const more = provenance.sources.length - shown.length
+    const more = names.length - shown.length
     lines.push(
-      `Sources: ${shown.map(s => `${s.publisher} (${hostOf(s.url)})`).join("; ")}${
+      `Sources: ${shown.join("; ")}${
         more > 0 ? `; and ${more} more in structuredContent.provenance` : ""
       }.`
     )
