@@ -18,6 +18,9 @@ describe("MCP rate limit", () => {
 
   it("refuses the request when the limiter fails", async () => {
     const broken = {
+      consume: () => {
+        throw new Error("cache down")
+      },
       check: async () => {
         throw new Error("cache down")
       }
