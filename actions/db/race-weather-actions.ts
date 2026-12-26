@@ -9,8 +9,12 @@ import {
 import { ActionState } from "@/types"
 import { and, asc, desc, eq, gte, lte } from "drizzle-orm"
 import { addDays, differenceInDays, isBefore } from "date-fns"
-
-const VISUAL_CROSSING_API_KEY = process.env.VISUAL_CROSSING_API_KEY
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
+import {
+  VISUAL_CROSSING_FETCH_TIMEOUT_MS,
+  VISUAL_CROSSING_TIMELINE_URL,
+  parseVisualCrossingTimeline
+} from "@/lib/cron/visual-crossing"
 
 interface WeatherResponse {
   days: RaceWeatherDay[]
@@ -25,23 +29,43 @@ export async function getWeatherForRaceAction(
   unitGroup: "us" | "metric" = "metric"
 ): Promise<ActionState<WeatherResponse>> {
   try {
-    const url = `https://weather.visualcrossing.com/VisualCrossingWebServices/rest/services/timeline/${lat},${long}/${startDate.toISOString().split("T")[0]}/${endDate.toISOString().split("T")[0]}?key=${VISUAL_CROSSING_API_KEY}&contentType=json&unitGroup=${unitGroup}`
+    const apiKey = process.env.VISUAL_CROSSING_API_KEY
+    if (!apiKey) {
+      throw new Error("VISUAL_CROSSING_API_KEY is not set")
+    }
+    const url = `${VISUAL_CROSSING_TIMELINE_URL}/${lat},${long}/${startDate.toISOString().split("T")[0]}/${endDate.toISOString().split("T")[0]}?key=${apiKey}&contentType=json&unitGroup=${unitGroup}`
 
     console.log("Fetching weather", { raceId, unitGroup })
-    const response = await fetch(url)
+    const response = await fetch(url, {
+      signal: AbortSignal.timeout(VISUAL_CROSSING_FETCH_TIMEOUT_MS)
+    })
     if (!response.ok) {
-      throw new Error(`Weather API error: ${response.statusText}`)
+      throw new Error(`Weather API error: ${response.status}`)
     }
 
-    const data = await response.json()
+    const timeline = parseVisualCrossingTimeline(await response.json())
+    if (!timeline) {
+      throw new Error("Weather API returned no usable days")
+    }
+    if (timeline.skippedDays > 0) {
+      console.warn("Skipped weather days with missing values", {
+        raceId,
+        unitGroup,
+        skippedDays: timeline.skippedDays
+      })
+    }
     return {
       isSuccess: true,
       message: "Weather data fetched successfully",
-      data
+      data: { days: timeline.days }
     }
   } catch (error) {
     console.error("Error fetching weather:", error)
-    return { isSuccess: false, message: "Failed to fetch weather data" }
+    return loaderFailureInBuild(
+      "getWeatherForRaceAction",
+      error,
+      "Failed to fetch weather data"
+    )
   }
 }
 
@@ -99,7 +123,11 @@ export async function getRaceWeatherAction(
     }
   } catch (error) {
     console.error("Error getting weather:", error)
-    return { isSuccess: false, message: "Failed to get weather data" }
+    return loaderFailureInBuild(
+      "getRaceWeatherAction",
+      error,
+      "Failed to get weather data"
+    )
   }
 }
 

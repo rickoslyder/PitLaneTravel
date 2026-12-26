@@ -6,6 +6,7 @@ import {
   formatRaceCalendarDate,
   formatRaceDateRange,
   formatSessionClock,
+  isSingleDayRange,
   raceTimeZoneLabel
 } from "./race-datetime"
 
@@ -146,6 +147,34 @@ describe("formatCalendarDayRange", () => {
       { year: 2027, month: 7, day: 11 }
     )
     expect(label).not.toMatch(/ - |-| \u2013 /)
+  })
+})
+
+describe("isSingleDayRange", () => {
+  it("is true only when both ends fall on the same calendar day", () => {
+    expect(
+      isSingleDayRange("2027-05-08T00:00:00.000Z", "2027-05-08T00:00:00.000Z")
+    ).toBe(true)
+    expect(
+      isSingleDayRange("2026-05-01T00:00:00.000Z", "2026-05-03T00:00:00.000Z")
+    ).toBe(false)
+  })
+
+  it("reads real start instants in the circuit zone", () => {
+    expect(
+      isSingleDayRange(
+        "2027-05-08T08:00:00.000Z",
+        "2027-05-08T20:00:00.000Z",
+        "Europe/Berlin"
+      )
+    ).toBe(true)
+  })
+
+  it("is false when an end is missing or unreadable", () => {
+    expect(isSingleDayRange("2027-05-08T00:00:00.000Z", null)).toBe(false)
+    expect(isSingleDayRange(null, "2027-05-08T00:00:00.000Z")).toBe(false)
+    expect(isSingleDayRange(null, null)).toBe(false)
+    expect(isSingleDayRange("2027-05-08T00:00:00.000Z", "nonsense")).toBe(false)
   })
 })
 

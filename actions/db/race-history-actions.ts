@@ -11,6 +11,7 @@ import {
   revalidatePublicPaths,
   revalidatePublicTags
 } from "@/lib/public-cache"
+import { loaderFailure } from "@/lib/data-loader-error"
 
 function revalidateRaceHistoryCaches(raceId: string) {
   revalidatePublicTags(
@@ -68,7 +69,7 @@ export async function getRaceHistoryAction(
     }
   } catch (error) {
     console.error("Error getting race history:", error)
-    return { isSuccess: false, message: "Failed to get race history" }
+    throw loaderFailure("getRaceHistoryAction", error)
   }
 }
 
@@ -84,7 +85,7 @@ export async function getRaceIdsWithHistoryAction(): Promise<
     }
   } catch (error) {
     console.error("Error getting race history ids:", error)
-    return { isSuccess: false, message: "Failed to get race history ids" }
+    throw loaderFailure("getRaceIdsWithHistoryAction", error)
   }
 }
 

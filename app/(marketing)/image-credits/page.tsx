@@ -8,10 +8,9 @@ import {
   TrackMapCredit
 } from "@/components/maps/track-map-figure"
 import { RacePhotoCredit } from "@/components/races/race-photo-credit"
-import { RACE_HERO_MAPS } from "@/data/race-hero-maps"
 import { seatViewsForCircuit } from "@/data/seat-views"
 import { TRACK_MAPS } from "@/data/track-maps"
-import { IMAGE_CREDIT_PHOTOS } from "@/lib/image-credits"
+import { IMAGE_CREDIT_PHOTOS, imageCreditMaps } from "@/lib/image-credits"
 import {
   EAGER_CARDS,
   PHOTOGRAPH_CARD_SIZES,
@@ -237,15 +236,15 @@ export default function ImageCreditsPage() {
         Race page maps
       </h2>
       <ul className="mt-3 space-y-4">
-        {RACE_HERO_MAPS.map(map => (
+        {imageCreditMaps().map(map => (
           <li key={map.id} className="space-y-1" data-race-page-map={map.id}>
             <p className="text-muted-foreground text-base">
               {map.creditsLine} Used on{" "}
-              {map.races.map((race, index) => (
-                <span key={race.slug}>
+              {map.usedOn.map((race, index) => (
+                <span key={race.href}>
                   {index > 0 ? ", " : null}
                   <Link
-                    href={`/races/${race.slug}`}
+                    href={race.href}
                     prefetch={false}
                     className="underline underline-offset-2"
                   >

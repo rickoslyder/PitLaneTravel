@@ -196,9 +196,9 @@ export interface BuildRaceTicketsInput {
 }
 
 const CURRENCY_PREFIX =
-  /^(?:US\$|C\$|A\$|NZ\$|HK\$|S\$|R\$|CZK\s?|CHF\s?|AED\s?|SAR\s?|QAR\s?|[$€£¥])/i
+  /^(?:US\$|C\$|A\$|NZ\$|HK\$|S\$|R\$|CZK\s?|HUF\s?|CHF\s?|AED\s?|SAR\s?|QAR\s?|[$€£¥])/i
 
-/** "US$55" or "€65" or "CZK 2,340 (€98)": the first price and its prefix. */
+/** "US$55" or "€65" or "CZK 2,340 (€98)" or "HUF 81,400": the first price and its prefix. */
 export function parsePrice(
   text: string | null | undefined
 ): { amount: number; currency: string; text: string; from: boolean } | null {
@@ -237,6 +237,47 @@ const DAY_NAMES = [
 /** Things that are not an entry ticket for the race itself. */
 const NOT_ADMISSION =
   /\b(wristband|snake pit|legends day|carb day|practice|parking|camping|campsite|paddock|pit ?walk|hospitality|add-?on|upgrade|programme|program|merchandise|shuttle|transfer|lounge|suite|vip)\b/i
+
+/**
+ * Child, junior, youth, senior, student and reduced or disability concession
+ * lines, including age-banded tiers ("ages 8 to 16", "under 25", "over 65",
+ * "65 and over"). They stay in the ticket list, but they never set the headline
+ * adult price.
+ */
+const CONCESSION = new RegExp(
+  "\\b(?:" +
+    [
+      "child|children|kids?|junior|juniors|youth|teen|teens",
+      "seniors?|students?|pensioners?|oaps?|concessions?",
+      "disabilit(?:y|ies)|disabled|wheelchair",
+      "half[- ]price|meia[- ]entrada",
+      "reduced(?![- ]+(?:view|visibility))",
+      // "ages 8 to 16", "aged 65", "age 12"
+      "age[sd]?\\s+\\d+",
+      // "under 25", "under-12s", "over 65", "over-65s"
+      "under[- ]?\\d{1,2}s?",
+      "over[- ]?(?:1[2-9]|[2-9]\\d)s?",
+      // "65 and over", "14 and under", "25 or younger"
+      "\\d{1,2}s?\\s*(?:and|or|&)\\s*(?:under|over|older|younger)"
+    ].join("|") +
+    ")\\b",
+  "i"
+)
+
+/** True for a child, youth, age-band or reduced/disability concession line. */
+export function isConcessionTicket(name: string): boolean {
+  return CONCESSION.test(name)
+}
+
+/**
+ * The products that set headline adult pricing. When a race lists only
+ * concession lines, those are all there is, so they are used rather than
+ * showing no price at all.
+ */
+function adultFares(products: readonly TicketProduct[]): TicketProduct[] {
+  const adult = products.filter(product => !isConcessionTicket(product.name))
+  return adult.length > 0 ? adult : [...products]
+}
 
 /** Words that say a ticket covers the race. */
 const RACE_COVER =
@@ -578,7 +619,9 @@ function twoFor(amount: number, currency: string | null): string {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
       })
-  return `${currency ?? ""}${formatted}`
+  // Letter codes read as "HUF 162,800"; symbols stay attached: "€1,320".
+  const gap = currency && /[A-Za-z]$/.test(currency) ? " " : ""
+  return `${currency ?? ""}${gap}${formatted}`
 }
 
 function giftBlock(input: {
@@ -828,16 +871,27 @@ export function buildRaceTickets(input: BuildRaceTicketsInput): RaceTickets {
   const cheapest = [...sameCurrency].sort(
     (a, b) => (a.amount as number) - (b.amount as number)
   )[0]
-  const from: TicketFromPrice | null = cheapest
+  // Best available is an adult fare: child and reduced lines are never it.
+  const adultAvailable = adultFares(available)
+  const adultPriced = adultAvailable.filter(product => product.amount !== null)
+  const adultCurrency = adultPriced[0]?.currency ?? null
+  const adultCheapest = adultPriced
+    .filter(product => product.currency === adultCurrency)
+    .sort((a, b) => (a.amount as number) - (b.amount as number))[0]
+  // "From" matches Best available: the cheapest adult fare, falling back to the
+  // overall cheapest only when no adult fare exists.
+  const fromProduct = adultCheapest ?? cheapest
+  const from: TicketFromPrice | null = fromProduct
     ? {
         text:
-          cheapest.priceText ?? `${cheapest.currency ?? ""}${cheapest.amount}`,
-        amount: cheapest.amount as number,
-        currency: cheapest.currency,
-        productId: cheapest.id
+          fromProduct.priceText ??
+          `${fromProduct.currency ?? ""}${fromProduct.amount}`,
+        amount: fromProduct.amount as number,
+        currency: fromProduct.currency,
+        productId: fromProduct.id
       }
     : null
-  const featured = cheapest ?? available[0] ?? null
+  const featured = adultCheapest ?? adultAvailable[0] ?? null
   for (const item of sellers) {
     for (const product of item.products) {
       product.featured = featured !== null && product.id === featured.id
@@ -870,7 +924,7 @@ export function buildRaceTickets(input: BuildRaceTicketsInput): RaceTickets {
   const gift = giftBlock({
     sellers,
     primary: primary ?? sellers[0] ?? null,
-    tiers: available,
+    tiers: adultAvailable,
     doubleHeader: double !== null,
     feeNote: checked?.prices ? feeNote : null,
     checkedNote: childNote(checked?.prices?.note)

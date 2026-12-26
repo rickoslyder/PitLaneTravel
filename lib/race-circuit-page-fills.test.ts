@@ -218,7 +218,7 @@ describe("2027 6 Hours of Spa race page", () => {
     ).toBe(rows)
   })
 
-  it("uses the licensed WEC photograph with its crops, caption and credit", () => {
+  it("uses the circuit's own photograph from the venue registry, with its credit", () => {
     const html = renderToStaticMarkup(
       createElement(RaceHero, {
         race: spaWecRace(),
@@ -227,21 +227,24 @@ describe("2027 6 Hours of Spa race page", () => {
     )
     expect(html).not.toContain("data-race-hero-fallback")
     expect(html).not.toContain("photo coming soon")
-    for (const file of [
-      "spa-wec-hypercar-start-2024.webp",
-      "spa-wec-hypercar-start-2024-hero-1800.webp",
-      "spa-wec-hypercar-start-2024-mobile.webp"
-    ]) {
-      expect(html).toContain(`/images/race-cards/${file}`)
-      expect(
-        existsSync(path.join(process.cwd(), "public/images/race-cards", file))
-      ).toBe(true)
-    }
+    const file = "photo-hero-1800.webp"
     expect(html).toContain(
-      "The Hypercar field at the start of the 6 Hours of Spa-Francorchamps (2024)."
+      encodeURIComponent(
+        `/images/circuits/circuit-de-spa-francorchamps/${file}`
+      )
     )
-    expect(html).toContain("MarcelX42")
-    expect(html).toContain("CC BY-SA 4.0</a> (cropped), via")
+    expect(
+      existsSync(
+        path.join(
+          process.cwd(),
+          "public/images/circuits/circuit-de-spa-francorchamps",
+          file
+        )
+      )
+    ).toBe(true)
+    expect(html).toContain("Eau Rouge and Raidillon at Spa-Francorchamps")
+    expect(html).toContain("United Autosports")
+    expect(html).toContain("CC BY-SA 2.0</a> (cropped), via")
   })
 })
 

@@ -22,6 +22,7 @@ import {
   PUBLIC_CACHE_TAGS,
   revalidatePublicTags
 } from "@/lib/public-cache"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 function revalidateTicketCaches() {
   revalidatePublicTags(PUBLIC_CACHE_TAGS.tickets)
@@ -190,7 +191,11 @@ export async function getTicketAction(
     }
   } catch (error) {
     console.error("Error getting ticket:", error)
-    return { isSuccess: false, message: "Failed to get ticket" }
+    return loaderFailureInBuild(
+      "getTicketAction",
+      error,
+      "Failed to get ticket"
+    )
   }
 }
 
@@ -207,7 +212,11 @@ export async function getRaceTicketsAction(
     }
   } catch (error) {
     console.error("Error getting race tickets:", error)
-    return { isSuccess: false, message: "Failed to get race tickets" }
+    return loaderFailureInBuild(
+      "getRaceTicketsAction",
+      error,
+      "Failed to get race tickets"
+    )
   }
 }
 
@@ -246,7 +255,11 @@ export async function getTicketFeaturesAction(
     }
   } catch (error) {
     console.error("Error getting ticket features:", error)
-    return { isSuccess: false, message: "Failed to get ticket features" }
+    return loaderFailureInBuild(
+      "getTicketFeaturesAction",
+      error,
+      "Failed to get ticket features"
+    )
   }
 }
 
@@ -289,7 +302,11 @@ export async function getTicketPricingHistoryAction(
     }
   } catch (error) {
     console.error("Error getting ticket pricing history:", error)
-    return { isSuccess: false, message: "Failed to get ticket pricing history" }
+    return loaderFailureInBuild(
+      "getTicketPricingHistoryAction",
+      error,
+      "Failed to get ticket pricing history"
+    )
   }
 }
 
@@ -348,7 +365,11 @@ export async function getTicketsAction(): Promise<ActionState<(SelectTicket & { 
     }
   } catch (error) {
     console.error("Error getting tickets:", error)
-    return { isSuccess: false, message: "Failed to get tickets" }
+    return loaderFailureInBuild(
+      "getTicketsAction",
+      error,
+      "Failed to get tickets"
+    )
   }
 }
 

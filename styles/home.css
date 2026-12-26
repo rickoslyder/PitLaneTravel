@@ -147,6 +147,14 @@
   font-weight: 700;
 }
 
+/* The date, the separator before the status and the status stay on one line. */
+.hp-next-detail {
+  display: inline-flex;
+  align-items: center;
+  column-gap: 0.375rem;
+  white-space: nowrap;
+}
+
 a.hp-next:hover {
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -262,6 +270,16 @@ a.hp-next:focus-visible,
     color: var(--rg-copper);
   }
 
+  /* The detail group takes its own line, so the separator that joined it to
+     the name is dropped and no line starts or ends on a lone dot. */
+  .hp-next-detail {
+    flex-basis: 100%;
+  }
+
+  .hp-next-sep {
+    display: none;
+  }
+
   .hp-hero a.hp-next:focus-visible,
   .hp-hero .rg-btn:focus-visible {
     outline-color: var(--rg-copper);
@@ -317,6 +335,15 @@ a.hp-next:focus-visible,
   background: var(--rg-stone);
   border-top: 1px solid var(--rg-stone-rule);
   border-bottom: 1px solid var(--rg-stone-rule);
+}
+
+/* Dark mode: the page is #141210, the ink band #0f0d0b and the stone band was
+   #24201c, close enough that "Start here" read as part of the page. Lift it a
+   step and give it a firmer rule. Light mode keeps the shared band tokens. */
+.dark .hp-stone {
+  background: #2b2621;
+  border-top-color: #4a423a;
+  border-bottom-color: #4a423a;
 }
 
 .hp-compare {
@@ -410,8 +437,62 @@ a.hp-next:focus-visible,
   }
 }
 
+/* Phones: all six series fit in the strip, so nothing scrolls sideways. Tabs
+   share the row and tighten their side padding; if a narrow screen still
+   cannot fit them they wrap to a second row rather than clip. */
+@media (max-width: 639px) {
+  .hp-tabs,
+  .hp-tabs:not([data-end]) {
+    flex-wrap: wrap;
+    overflow: visible;
+    mask-image: none;
+  }
+
+  .hp-tabs [role="tab"] {
+    flex: 1 1 auto;
+    padding-inline: 0.3125rem;
+  }
+}
+
+@media (max-width: 379px) {
+  .hp-tabs [role="tab"] {
+    font-size: 0.8125rem;
+  }
+}
+
 .hp-caption {
   margin: 0.625rem 0 0.5rem;
+}
+
+/* First visit on a phone: the consent bar is fixed over the bottom of the
+   screen, so pull the calendar up until the first card's series badge and
+   ticket status sit above it, with room to spare on a 360x780 screen. The
+   one-line count under the heading is dropped meanwhile. Only while the bar is
+   open; the page keeps its normal spacing once it is answered. */
+@media (max-width: 639px) {
+  html:has([data-analytics-consent-bar]) .hp-page .hp-hero-body {
+    padding-bottom: 4px;
+  }
+
+  html:has([data-analytics-consent-bar]) .hp-page .hp-races {
+    padding-top: 16px;
+  }
+
+  html:has([data-analytics-consent-bar]) .hp-page .hp-races .hp-head {
+    margin-bottom: 8px;
+  }
+
+  html:has([data-analytics-consent-bar])
+    .hp-page
+    .hp-races
+    .hp-head
+    > .rg-lead {
+    display: none;
+  }
+
+  html:has([data-analytics-consent-bar]) .hp-page .hp-races .hp-caption {
+    margin: 0.25rem 0;
+  }
 }
 
 /* Upcoming races: rail below 1024px, three columns above. */
@@ -610,9 +691,8 @@ a.hp-next:focus-visible,
   display: -webkit-box;
   overflow: hidden;
   color: var(--rg-on-ink);
-  font-family:
-    var(--font-race-display), "Archivo Fallback", ui-sans-serif, system-ui,
-    sans-serif;
+  font-family: var(--font-race-display), "Archivo Fallback", ui-sans-serif,
+    system-ui, sans-serif;
   font-stretch: 88%;
   font-size: 1.375rem;
   font-weight: 700;
@@ -728,6 +808,20 @@ a.hp-next:focus-visible,
 
 .hp-seats figcaption a {
   text-decoration: underline;
+}
+
+/* Credit links get a tall hit area. The padding is real layout, with no
+   negative margin, so the next line or element cannot sit on top of it and
+   the whole box is the part that can be pressed. The credit's own top margin
+   is dropped in both sections to offset the taller first line. */
+.hp-seats figcaption .rg-credit a,
+.hp-circuit-text .rg-credit a {
+  display: inline-block;
+  padding-block: 8px;
+}
+
+.hp-seats figcaption .rg-credit {
+  margin-top: 0;
 }
 
 @media (max-width: 639px) {
@@ -877,7 +971,7 @@ a.hp-next:focus-visible,
 }
 
 .hp-circuit-text .rg-credit {
-  margin-top: 0.375rem;
+  margin-top: 0;
 }
 
 .hp-circuit-text .rg-credit a {
