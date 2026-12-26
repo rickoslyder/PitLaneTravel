@@ -1,18 +1,30 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-const consentMocks = vi.hoisted(() => ({
-  isAnalyticsGranted: vi.fn(() => true)
-}))
+const consentMocks = vi.hoisted(() => {
+  const listeners = new Set<() => void>()
+  return {
+    listeners,
+    isAnalyticsGranted: vi.fn(() => true),
+    subscribeAnalyticsConsent: vi.fn((listener: () => void) => {
+      listeners.add(listener)
+      return () => {
+        listeners.delete(listener)
+      }
+    })
+  }
+})
 
 vi.mock("@/lib/analytics-consent", () => ({
-  isAnalyticsGranted: consentMocks.isAnalyticsGranted
+  isAnalyticsGranted: consentMocks.isAnalyticsGranted,
+  subscribeAnalyticsConsent: consentMocks.subscribeAnalyticsConsent
 }))
 
 import {
   AUTH_INTENT_STORAGE_KEY,
   markAuthIntent,
   parseAuthIntent,
-  takeAuthIntent
+  takeAuthIntent,
+  watchAuthIntent
 } from "./auth-intent"
 
 function memoryStorage(): Storage & { data: Map<string, string> } {
@@ -37,6 +49,7 @@ describe("auth intent mark", () => {
     storage = memoryStorage()
     vi.stubGlobal("window", { sessionStorage: storage })
     consentMocks.isAnalyticsGranted.mockReturnValue(true)
+    consentMocks.listeners.clear()
   })
 
   afterEach(() => {
@@ -89,5 +102,45 @@ describe("auth intent mark", () => {
     })
     expect(() => markAuthIntent("login")).not.toThrow()
     expect(takeAuthIntent()).toBeNull()
+  })
+
+  describe("watchAuthIntent", () => {
+    function setConsent(granted: boolean) {
+      consentMocks.isAnalyticsGranted.mockReturnValue(granted)
+      for (const listener of [...consentMocks.listeners]) listener()
+    }
+
+    it("marks immediately when consent is already granted", () => {
+      watchAuthIntent("login")
+      expect(storage.data.get(AUTH_INTENT_STORAGE_KEY)).toMatch(/^login:\d+$/)
+    })
+
+    it("marks when consent is granted after the form is already open", () => {
+      consentMocks.isAnalyticsGranted.mockReturnValue(false)
+      watchAuthIntent("signup")
+      expect(storage.data.size).toBe(0)
+
+      setConsent(true)
+      expect(storage.data.get(AUTH_INTENT_STORAGE_KEY)).toMatch(/^signup:\d+$/)
+      expect(takeAuthIntent()).toBe("signup")
+    })
+
+    it("writes nothing while consent stays undecided or becomes denied", () => {
+      consentMocks.isAnalyticsGranted.mockReturnValue(false)
+      watchAuthIntent("login")
+      setConsent(false)
+      setConsent(false)
+      expect(storage.data.size).toBe(0)
+    })
+
+    it("stops listening once unsubscribed", () => {
+      consentMocks.isAnalyticsGranted.mockReturnValue(false)
+      const stop = watchAuthIntent("login")
+      expect(consentMocks.listeners.size).toBe(1)
+      stop()
+      expect(consentMocks.listeners.size).toBe(0)
+      setConsent(true)
+      expect(storage.data.size).toBe(0)
+    })
   })
 })

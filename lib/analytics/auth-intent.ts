@@ -1,4 +1,7 @@
-import { isAnalyticsGranted } from "@/lib/analytics-consent"
+import {
+  isAnalyticsGranted,
+  subscribeAnalyticsConsent
+} from "@/lib/analytics-consent"
 
 /**
  * Remembers, for the length of one auth attempt, whether the visitor started on
@@ -31,6 +34,17 @@ export function markAuthIntent(intent: AuthIntent, now = Date.now()): void {
   } catch {
     // Storage is optional; a missed mark only drops one completion event.
   }
+}
+
+/**
+ * Marks the intent now and again whenever analytics consent changes, so a
+ * visitor who accepts the banner while still on the form is still counted.
+ * markAuthIntent itself is a no-op unless consent is granted. Returns the
+ * unsubscribe function.
+ */
+export function watchAuthIntent(intent: AuthIntent): () => void {
+  markAuthIntent(intent)
+  return subscribeAnalyticsConsent(() => markAuthIntent(intent))
 }
 
 export function parseAuthIntent(

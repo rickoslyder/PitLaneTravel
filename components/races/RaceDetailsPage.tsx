@@ -178,6 +178,8 @@ interface RaceDetailsPageProps {
    * phone signal, packing and bag policy. Omitted when there is nothing to show.
    */
   companion?: ReactNode
+  /** Short factual summary for the top of the At a glance section. */
+  summary?: string | null
 }
 
 function CancelledNotice({
@@ -220,7 +222,8 @@ export function RaceDetailsPage({
   hasTicketRows = false,
   experience = null,
   otherRace = null,
-  companion = null
+  companion = null,
+  summary = null
 }: RaceDetailsPageProps) {
   const { announce, announcerRef, Announcer } = useAnnouncer()
   const consent = useAnalyticsConsent()
@@ -522,6 +525,11 @@ export function RaceDetailsPage({
               essentials: companion,
               glance: (
                 <>
+                  {summary ? (
+                    <p data-race-summary="" className="max-w-measure">
+                      {summary}
+                    </p>
+                  ) : null}
                   {keyFacts}
                   {guideSlug ? (
                     <p className="pt-4">
@@ -582,6 +590,11 @@ export function RaceDetailsPage({
             <RaceGuideSection id="glance" title="At a glance" first>
               <ErrorBoundary>
                 <div className="space-y-8">
+                  {summary ? (
+                    <p data-race-summary="" className="max-w-measure">
+                      {summary}
+                    </p>
+                  ) : null}
                   {keyFacts}
                   {nascar("glance")}
                   {parts.about}
