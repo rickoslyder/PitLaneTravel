@@ -34,7 +34,8 @@ const PARKING_TICKETS = gpa("/tickets-parking")
 const RV_PARKING = gpa("/tickets-rv")
 const INDYCAR_EVENT = "https://www.indycar.com/Schedule/2027/Arlington"
 const INDYCAR_SCHEDULE = "https://www.indycar.com/Schedule"
-const INDYCAR_BROADCAST_TIMES = "https://www.indycar.com/news/2026/12/12-15-nics-broadcast-times"
+const INDYCAR_BROADCAST_TIMES =
+  "https://www.indycar.com/news/2026/12/12-15-nics-broadcast-times"
 const RACE_REPORT =
   "https://www.indycar.com/news/2026/03/03-15-nics-arlington-race"
 const CVB_KNOW_BEFORE_YOU_GO_2026 =
