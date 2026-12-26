@@ -188,6 +188,58 @@ describe("ticket status freshness with a frozen clock", () => {
     expect(freshSection.needs_human).toBe(false)
     expect(freshSection.stale_checks).toEqual([])
   })
+
+  it("moves a companion record between due-soon and overdue as the frozen day changes", async () => {
+    const dataset = getCompanionDataset()
+    const soon = dataset.countries[0]
+    const overdue = dataset.countries[1]
+    const withDates = {
+      ...dataset,
+      countries: dataset.countries.map((country, index) =>
+        index === 0
+          ? { ...country, review_by: "2027-01-10" }
+          : index === 1
+            ? { ...country, review_by: "2026-12-20" }
+            : country
+      )
+    }
+    const report = await runFreshnessChecks({
+      now: new Date("2026-12-24T12:00:00.000Z"),
+      today: "2026-12-24",
+      dataset: withDates,
+      cacheStore: healthyStore(NOW),
+      skipLinks: true
+    })
+    const stale = report.sections.companion_records.report
+    expect(stale.expiring_soon.some(entry => entry.id === soon.code)).toBe(true)
+    expect(stale.overdue.some(entry => entry.id === overdue.code)).toBe(true)
+    expect(report.sections.companion_records.needs_human).toBe(true)
+    expect(
+      report.needs_human.some(
+        item =>
+          item.section === "companion_records" &&
+          item.ref === `country:${overdue.code}`
+      )
+    ).toBe(true)
+
+    const earlier = await runFreshnessChecks({
+      now: new Date("2026-12-01T12:00:00.000Z"),
+      today: "2026-12-01",
+      dataset: withDates,
+      cacheStore: healthyStore(NOW),
+      skipLinks: true
+    })
+    expect(
+      earlier.sections.companion_records.report.overdue.some(
+        entry => entry.id === overdue.code
+      )
+    ).toBe(false)
+    expect(
+      earlier.sections.companion_records.report.expiring_soon.some(
+        entry => entry.id === overdue.code
+      )
+    ).toBe(true)
+  })
 })
 
 describe("official link collection and checks", () => {
@@ -551,6 +603,36 @@ describe("freshness report", () => {
       today: "2026-12-24",
       needs_human: 0
     })
+  })
+
+  it("marks ticket issues and broken links in the combined report", async () => {
+    const report = await runFreshnessChecks({
+      now: NOW,
+      today: "2026-12-26",
+      entries: {
+        "old-race": {
+          status: "waitlist",
+          checkedOn: "2026-11-25",
+          sellerUrl: "https://example.test/old",
+          sellerName: "Old seller"
+        }
+      },
+      policy: {
+        ...FRESHNESS_POLICY,
+        links: { ...FRESHNESS_POLICY.links, maxUrlsPerRun: 1 }
+      },
+      cacheStore: healthyStore(),
+      linkFetch: async () => ({ status: 404 }) as Response
+    })
+    expect(report.sections.ticket_status.needs_human).toBe(true)
+    expect(report.sections.official_links.needs_human).toBe(true)
+    expect(report.summary.official_links.broken).toBe(1)
+    expect(
+      report.needs_human.some(item => item.section === "ticket_status")
+    ).toBe(true)
+    expect(
+      report.needs_human.some(item => item.section === "official_links")
+    ).toBe(true)
   })
 
   it("marks overdue records, ticket issues, broken links and failed cache reads", async () => {

@@ -31,7 +31,7 @@ All thresholds live in one object in `lib/companion/freshness-checks.ts`.
    - Only `404`/`410` on the `GET` response is `broken` (needs a human).
    - `401`/`403`/`429` (blocked), `5xx`, timeouts and network failures are `unknown`, never `broken`.
    - `--skip-links` and `runFreshnessChecks({ skipLinks: true })` skip network work; tests inject `linkFetch`.
-4. **Feed cache health** — last successful fetch age for `race_weather` (`max(updated_at)`) and active `currency_rates` (`max(last_fetch_success)`), plus `currency_rates` rows with `last_fetch_error`. States are `ok`, `stale`, `failed`, `empty` or `unknown`. If the cache tables cannot be read, both feeds degrade to `unknown` with `database_unreadable`; the error stays in the server log and never appears in the report. Any non-`ok` state needs a human.
+4. **Feed cache health** — last successful fetch age for `race_weather` (`max(updated_at)`) and active `currency_rates` (`max(last_fetch_success)`), plus `currency_rates` rows with `last_fetch_error`. `race_weather` has no error column, so weather reports only age and row count. States are `ok`, `stale`, `failed`, `empty` or `unknown`. If the cache tables cannot be read, both feeds degrade to `unknown` with `database_unreadable`; the error stays in the server log and never appears in the report. Any non-`ok` state needs a human.
 
 ## Scheduling and commands
 
