@@ -1,63 +1,18 @@
 "use client"
 
 import Link from "next/link"
-import { ArrowRight, CalendarDays, Info, MapPin } from "lucide-react"
+import { ArrowRight, CalendarDays, MapPin } from "lucide-react"
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react"
 import { RaceCircuitImage } from "@/components/races/race-circuit-image"
-import {
-  CreditLinks,
-  creditLabel,
-  creditSummary
-} from "@/components/races/race-photo-credit"
+import { RacePhotoCredit } from "@/components/races/race-photo-credit"
 import { CardTicketChip } from "@/components/races/ticket-status-chip"
 import type { HomeRaceCard, HomeShelf } from "@/lib/home-race-shelf"
 import type { RaceImageCredit } from "@/lib/race-series-image"
-import "@/styles/race-photo-credit.css"
 
 const DOT_COLOURS = {
   green: "var(--hp-dot-green)",
   amber: "var(--hp-dot-amber)",
   grey: "var(--hp-dot-grey)"
-}
-
-function CardCredit({ credit }: { credit: RaceImageCredit }) {
-  const [open, setOpen] = useState(false)
-  const detailsId = useId()
-  return (
-    <div
-      className="hp-card-credit race-photo-credit"
-      data-race-photo-credit=""
-      onKeyDown={event => {
-        if (event.key === "Escape") setOpen(false)
-      }}
-      onBlur={event => {
-        const next = event.relatedTarget
-        if (next instanceof Node && event.currentTarget.contains(next)) return
-        setOpen(false)
-      }}
-    >
-      <button
-        type="button"
-        className="hp-credit-button"
-        aria-expanded={open}
-        aria-controls={detailsId}
-        aria-label={
-          open
-            ? "Hide photograph credit"
-            : `Show photograph credit. ${creditSummary(credit)}`
-        }
-        onClick={() => setOpen(current => !current)}
-      >
-        <span className="race-photo-credit-pill gap-1 py-0.5 pl-2 pr-1.5">
-          <span className="hp-credit-text">{creditLabel(credit)}</span>
-          <Info aria-hidden="true" className="size-3 shrink-0" />
-        </span>
-      </button>
-      <div id={detailsId} hidden={!open} className="hp-credit-panel">
-        <CreditLinks credit={credit} className="underline underline-offset-2" />
-      </div>
-    </div>
-  )
 }
 
 function Card({ card }: { card: HomeRaceCard }) {
@@ -100,7 +55,7 @@ function Card({ card }: { card: HomeRaceCard }) {
             />
           </span>
         ) : null}
-        {media?.credit ? <CardCredit credit={media.credit} /> : null}
+        {media?.credit ? <RacePhotoCredit credit={media.credit} /> : null}
       </div>
       <div className="hp-card-body">
         <h3 id={titleId}>{card.name}</h3>

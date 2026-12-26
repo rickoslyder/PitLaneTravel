@@ -134,7 +134,7 @@ describe("a single venue's photograph", () => {
 describe("a grid of venue cards", () => {
   const hero = requireGuideHero("motogp-2027-first-timer-guide")
 
-  it("gives every venue its photograph, its name and the grid one credit line", () => {
+  it("gives every venue its photograph, its name and its own credit", () => {
     expect(hero.kind).toBe("venues")
     if (hero.kind !== "venues") return
     const html = renderToStaticMarkup(createElement(GuideHeroVisual, { hero }))
@@ -152,19 +152,15 @@ describe("a grid of venue cards", () => {
     }
     // Small cards load as they come into view.
     for (const tag of tags) expect(tag).toContain('loading="lazy"')
-    const credit =
-      /<p class="attribution">([^<]*(?:<a [^>]*>[^<]*<\/a>[^<]*)*)<\/p>/.exec(
-        html
-      )?.[1] ?? ""
-    expect(credit).toContain("Photos:")
-    for (const { photo } of hero.venues) {
-      expect(credit).toContain(photo.author)
-      expect(credit).toContain(photo.licence)
-      expect(credit).toContain(photo.sourcePageUrl)
-    }
-    expect(credit).toContain("via Wikimedia Commons")
-    expect(credit).not.toMatch(/\.\s+via Wikimedia Commons/)
-    expect(credit).toContain(", via Wikimedia Commons")
+    // Each card carries its own credit behind its button.
+    const cards = html.split('<li class="guide-venue-card">').slice(1)
+    hero.venues.forEach(({ photo }, index) => {
+      const card = cards[index]
+      expect(card).toContain('aria-label="Photo credit"')
+      expect(card).toContain(photo.author)
+      expect(card).toContain(photo.licence)
+      expect(card).toContain(photo.sourcePageUrl)
+    })
   })
 
   it("adds nothing to the title block for a hero the article draws itself", () => {

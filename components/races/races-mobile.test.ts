@@ -258,11 +258,13 @@ describe("/races intro and breadcrumb", () => {
     )
   })
 
-  it("gives the credit chip a 44px target on /races without resizing the pill", () => {
-    const css = read("styles/race-photo-credit.css")
+  it("gives the credit button a 44px target around a 24px disc", () => {
+    const css = read("styles/photo-attribution.css")
     expect(css).toMatch(
-      /\[data-races-listing\] \.race-photo-credit-pill \{[^}]*min-width: 44px;[^}]*min-height: 44px;/
+      /\.photo-attribution-button \{[^}]*width: 44px;[^}]*height: 44px;/
     )
-    expect(css).toMatch(/\.race-photo-credit-face \{\s*display: contents;/)
+    expect(css).toMatch(
+      /\.photo-attribution-face \{[^}]*width: 24px;[^}]*height: 24px;/
+    )
   })
 })

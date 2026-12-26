@@ -657,52 +657,6 @@ a.hp-next:focus-visible,
   box-shadow: 0 0 0 1px #d9a273;
 }
 
-/* The credit sits above the card link. */
-.hp-card .hp-card-media .hp-card-credit {
-  position: absolute;
-  bottom: 0;
-  left: 8px;
-  z-index: 2;
-  width: auto;
-  max-width: calc(100% - 16px);
-}
-
-.hp-credit-button {
-  display: flex;
-  align-items: center;
-  min-width: 44px;
-  height: 44px;
-  max-width: 100%;
-  text-align: left;
-}
-
-.hp-credit-button .race-photo-credit-pill {
-  max-width: 100%;
-  background-color: rgb(28 25 22 / 0.78);
-  white-space: nowrap;
-}
-
-.hp-credit-text {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.hp-credit-button:focus-visible {
-  outline: 2px solid #fff;
-  outline-offset: -2px;
-}
-
-.hp-credit-panel {
-  max-width: 20rem;
-  padding: 0.375rem 0.5rem;
-  border-radius: 6px;
-  background: var(--rg-paper);
-  border: 1px solid var(--rg-card-rule);
-  color: var(--rg-ink);
-  font-size: 11px;
-  line-height: 1.4;
-}
-
 .hp-plate {
   position: absolute;
   inset: 0;
@@ -813,10 +767,6 @@ a.hp-next:focus-visible,
 }
 
 .hp-ink .rg-small,
-.hp-ink .rg-credit {
-  color: #bdb5a8;
-}
-
 .hp-seats {
   display: grid;
   gap: 24px;
@@ -836,27 +786,8 @@ a.hp-next:focus-visible,
   font-size: 0.875rem;
 }
 
-.hp-seats figcaption .rg-credit {
-  display: block;
-  margin-top: 0.25rem;
-}
-
 .hp-seats figcaption a {
   text-decoration: underline;
-}
-
-/* Credit links get a tall hit area. The padding is real layout, with no
-   negative margin, so the next line or element cannot sit on top of it and
-   the whole box is the part that can be pressed. The credit's own top margin
-   is dropped in both sections to offset the taller first line. */
-.hp-seats figcaption .rg-credit a,
-.hp-circuit-text .rg-credit a {
-  display: inline-block;
-  padding-block: 8px;
-}
-
-.hp-seats figcaption .rg-credit {
-  margin-top: 0;
 }
 
 @media (max-width: 639px) {
@@ -1003,14 +934,6 @@ a.hp-next:focus-visible,
   line-height: 1.55;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
-}
-
-.hp-circuit-text .rg-credit {
-  margin-top: 0;
-}
-
-.hp-circuit-text .rg-credit a {
-  text-decoration: underline;
 }
 
 .hp-facts {
@@ -1280,10 +1203,6 @@ a.hp-next:focus-visible,
   .hp-circuit-desc {
     font-size: 0.875rem;
     line-height: 1.5;
-  }
-
-  .hp-credit-source {
-    display: none;
   }
 
   .hp-circuit .hp-links {

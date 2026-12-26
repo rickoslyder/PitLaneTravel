@@ -462,7 +462,7 @@ describe("circuit hub stored photograph", () => {
       })
     )
     expect(hub.hero.image?.kind).toBe("stored")
-    expect(html).toContain("<figcaption")
+    expect(html).toContain('aria-label="Photo credit"')
     expect(html).toContain("Aerial view of Circuit Zandvoort")
   })
 
@@ -781,8 +781,8 @@ describe("circuit hub body photographs", () => {
   it("credits every photograph beneath it and again under Sources", () => {
     const captions = matches(
       html,
-      /<figcaption[^>]*>(.*?)<\/figcaption>/g
-    ).filter(caption => !caption.includes("data-track-map-credit"))
+      /<div[^>]*class="photo-attribution-panel"[^>]*>(.*?)<\/div>/g
+    )
     const sources = html.slice(html.indexOf('<h2 id="sources"'))
     const listed = sources.slice(sources.indexOf("Photo credits</h3>"))
     expect(captions).toHaveLength(photos.length)
@@ -1368,7 +1368,7 @@ describe("image credit listing", () => {
       createElement(RacePhotoCredit, { credit: raceCardPhotoCredit(imola!) })
     )
     expect(credit).toContain("Marcin Pultyn")
-    expect(credit).toContain("CC BY-SA 4.0 (cropped)")
+    expect(credit).toContain("CC BY-SA 4.0</a> (cropped)")
     expect(credit).toContain("Wikimedia Commons")
 
     const sharedMandalika = IMAGE_CREDIT_PHOTOS.filter(entry =>
@@ -1427,7 +1427,7 @@ describe("image credit listing", () => {
     expect(page).toContain("race cards and circuit hubs")
     expect(page).toContain("IMAGE_CREDIT_PHOTOS")
     expect(page).toContain('? "Cropped from the original. "')
-    expect(page).toContain("RacePhotoCredit")
+    expect(page).toContain("ImageCreditPill")
     expect(page).toContain('className="attribution"')
     expect(page).not.toMatch(/\/cursor\/|handoff/)
   })

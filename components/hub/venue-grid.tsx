@@ -27,8 +27,9 @@ export function VenueGrid({
           key={`${venue.circuitSlug}-${venue.start}`}
           className="bg-card flex flex-col overflow-hidden rounded-xl border"
         >
-          <div className="bg-muted aspect-[16/10] overflow-hidden">
+          <div className="bg-muted relative aspect-[16/10] overflow-hidden">
             <HubPhotoImage photo={photo} sizes={sizes} />
+            <HubPhotoCredit photo={photo} />
           </div>
           <div className="flex flex-1 flex-col gap-2 p-4">
             <p className="text-muted-foreground text-small">{venue.place}</p>
@@ -52,7 +53,6 @@ export function VenueGrid({
             <p className="text-foreground font-medium">
               {venueDatesLabel(venue)}
             </p>
-            <HubPhotoCredit photo={photo} className="mt-auto pt-2" />
           </div>
         </li>
       ))}

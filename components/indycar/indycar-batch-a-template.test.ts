@@ -384,7 +384,7 @@ describe("batch A hero and circuit block", () => {
       expect(html, venue.slug).toContain(set["hero-mobile"]!.src)
       expect(html, venue.slug).toContain(`alt="${set.hero!.alt}"`)
       expect(visible(html), venue.slug).toContain(set.hero!.caption)
-      expect(html, venue.slug).toContain("data-race-credit-top")
+      expect(html, venue.slug).toContain("data-race-venue-credit")
       expect(html, venue.slug).toContain("data-race-ticket-chip")
       expect(html, venue.slug).not.toContain("data-race-hero-fallback")
     }

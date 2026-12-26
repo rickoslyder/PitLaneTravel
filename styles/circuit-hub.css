@@ -1382,13 +1382,6 @@ a.ch-card,
   flex-wrap: wrap;
   gap: 0.375rem;
 }
-.ci-credit {
-  position: absolute;
-  z-index: 3;
-  right: 0;
-  bottom: 0;
-  left: 0;
-}
 /* The track drawing shown when no photograph is on file. */
 .ci-track {
   position: absolute;
@@ -1424,12 +1417,6 @@ a.ch-card,
   font-size: 1rem;
   line-height: 1.2;
   box-shadow: 0 1px 2px rgb(28 25 22 / 0.08);
-}
-.ci-credit[data-kind="track"] {
-  padding: 0 0.625rem 0.3125rem;
-}
-.ci-credit[data-kind="track"] :is(p, a) {
-  color: hsl(var(--foreground));
 }
 .ci-body {
   display: flex;

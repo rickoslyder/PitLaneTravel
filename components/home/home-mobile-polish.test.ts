@@ -216,22 +216,6 @@ describe("homepage image delivery", () => {
 describe("homepage credit links, consent bar and dark band", () => {
   const home = css("home.css")
 
-  it("gives credit links in #seats and #circuits a tall, unobstructed hit area", () => {
-    const block = rule(
-      home,
-      ".hp-seats figcaption .rg-credit a,\n.hp-circuit-text .rg-credit a"
-    )
-    expect(block).toContain("display: inline-block;")
-    const padding = Number(/padding-block: (\d+)px;/.exec(block)?.[1])
-    // A 11px credit with a 1.4 line height is about 15px tall.
-    expect(15.4 + 2 * padding).toBeGreaterThanOrEqual(28)
-    // No negative margin: the padding is layout, so nothing can overlap it.
-    expect(block).not.toMatch(/margin[^:]*:\s*-/)
-    expect(home).not.toMatch(/\.rg-credit a[^{]*\{[^}]*margin-block: -/)
-    // The shared race page credit is not touched.
-    expect(css("race-guide.css")).not.toMatch(/\.rg-credit a/)
-  })
-
   it("trims the space above the rail on phones only while the bar is open", () => {
     const start = home.indexOf("First visit on a phone")
     const block = home.slice(start, home.indexOf(".hp-rail {", start))

@@ -285,10 +285,9 @@ describe.each([...BATCH_B])(
         })
       )
       expect(heroHtml.match(/<h1/g)).toHaveLength(1)
-      expect(heroHtml).toContain("data-race-credit-top")
-      expect(heroHtml).toContain(
-        `Show photograph credit. ${indyCarPhotoCreditLine(heroPhoto!)}`
-      )
+      expect(heroHtml).toContain("data-race-venue-credit")
+      expect(heroHtml).toContain('aria-label="Photo credit"')
+      expect(visible(heroHtml)).toContain(heroPhoto!.author)
       expect(heroHtml).toContain("data-race-hero-caption")
       expect(heroHtml).not.toContain("data-race-hero-fallback")
       expect(visible(heroHtml)).toContain(

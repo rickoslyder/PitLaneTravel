@@ -66,22 +66,14 @@ export function RaceVenueHeroImages({
 
 function Credit({
   photo,
-  className,
-  expanded
+  className
 }: {
   photo: IndyCarPhotoImage
   className: string
-  expanded: boolean
 }) {
   return (
-    <div
-      data-race-photo-credit-anchor=""
-      data-race-credit-top=""
-      data-race-venue-credit=""
-      className={cn("max-w-full", className)}
-    >
+    <div data-race-venue-credit="" className={className}>
       <RacePhotoCredit
-        expanded={expanded}
         credit={{
           author: photo.author,
           authorUrl: photo.commonsUrl,
@@ -94,24 +86,18 @@ function Credit({
   )
 }
 
-/** Each crop carries its own credit, top right. */
+/** Each crop carries its own credit. */
 export function RaceVenueHeroCredits({
   photo,
-  mobilePhoto,
-  expanded = false
+  mobilePhoto
 }: {
   photo: IndyCarPhotoImage
   mobilePhoto: IndyCarPhotoImage | null
-  expanded?: boolean
 }) {
   return (
     <>
-      <Credit
-        photo={mobilePhoto ?? photo}
-        className="md:hidden"
-        expanded={expanded}
-      />
-      <Credit photo={photo} className="hidden md:block" expanded={expanded} />
+      <Credit photo={mobilePhoto ?? photo} className="md:hidden" />
+      <Credit photo={photo} className="hidden md:block" />
     </>
   )
 }

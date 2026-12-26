@@ -2,10 +2,6 @@ import { existsSync } from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
 import sharp from "sharp"
-import {
-  creditLabel,
-  creditSummary
-} from "@/components/races/race-photo-credit"
 import { RACE_CARD_MAPS, RACE_CARD_PHOTOS } from "@/data/race-card-photos"
 import { RACE_HERO_MAPS, raceHeroMap } from "@/data/race-hero-maps"
 import {
@@ -201,12 +197,10 @@ describe("race card locator maps", () => {
       licenceUrl: "https://opendatacommons.org/licenses/odbl/",
       commonsUrl: "https://www.openstreetmap.org/copyright"
     })
-    expect(creditLabel(card.credit!), slug).toBe(
-      "© OpenStreetMap contributors, ODbL"
-    )
-    expect(creditSummary(card.credit!), slug).toBe(
-      "Map data © OpenStreetMap contributors, ODbL"
-    )
+    expect(card.credit, slug).toMatchObject({
+      author: "OpenStreetMap contributors",
+      licence: "ODbL"
+    })
     expect(card.credit?.author).not.toMatch(/photo/i)
   })
 
@@ -265,9 +259,10 @@ describe("race cards that share a photograph or swap to a cleaner one", () => {
       series: { slug: "f1" }
     })
     expect(card.src).toBe(brazil?.src)
-    expect(creditLabel(card.credit!)).toBe(
-      "Photo: ProtoplasmaKid, CC BY-SA 4.0"
-    )
+    expect(card.credit).toMatchObject({
+      author: "ProtoplasmaKid",
+      licence: "CC BY-SA 4.0"
+    })
     expect(
       RACE_CARD_PHOTOS.some(entry => entry.src.includes("interlagos-skysat"))
     ).toBe(false)
@@ -299,6 +294,9 @@ describe("race cards that share a photograph or swap to a cleaner one", () => {
       slug: "azerbaijan-grand-prix-2027-f1-2027",
       series: { slug: "f1" }
     })
-    expect(creditLabel(card.credit!)).toBe("Photo: Seljan Salimova / Pexels")
+    expect(card.credit).toMatchObject({
+      author: "Seljan Salimova",
+      sourceName: "Pexels"
+    })
   })
 })

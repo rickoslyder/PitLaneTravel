@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import Link from "next/link"
 import { ArrowRight, MapPin } from "lucide-react"
 import { SectionHead } from "@/components/home/section-head"
@@ -48,31 +49,36 @@ export function SeatFeature({
         />
         <div className="hp-seats">
           <figure>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={photo.src}
-              srcSet={withSmallCandidates(
-                photo.src,
-                photo.srcSet ?? "",
-                SEAT_PHOTO_SMALL_WIDTHS
-              )}
-              sizes={SEAT_PHOTO_SIZES}
-              width={photo.width}
-              height={photo.height}
-              alt={photo.alt}
-              loading="lazy"
-              decoding="async"
-            />
+            <div className="relative">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={photo.src}
+                srcSet={withSmallCandidates(
+                  photo.src,
+                  photo.srcSet ?? "",
+                  SEAT_PHOTO_SMALL_WIDTHS
+                )}
+                sizes={SEAT_PHOTO_SIZES}
+                width={photo.width}
+                height={photo.height}
+                alt={photo.alt}
+                loading="lazy"
+                decoding="async"
+              />
+              <PhotoAttribution>
+                <p>
+                  Photo: <a href={photo.commonsUrl}>{photo.author}</a>,{" "}
+                  <a href={photo.licenceUrl} rel="license">
+                    {photo.licence}
+                  </a>{" "}
+                  (cropped), via{" "}
+                  <a href={photo.commonsUrl}>Wikimedia Commons</a>
+                </p>
+              </PhotoAttribution>
+            </div>
             <figcaption>
               Race day in the grandstands, with the Pagoda in the distance
               (2011).
-              <span className="rg-credit">
-                Photo: <a href={photo.commonsUrl}>{photo.author}</a>,{" "}
-                <a href={photo.licenceUrl} rel="license">
-                  {photo.licence}
-                </a>{" "}
-                (cropped), via <a href={photo.commonsUrl}>Wikimedia Commons</a>
-              </span>
             </figcaption>
           </figure>
           <div>

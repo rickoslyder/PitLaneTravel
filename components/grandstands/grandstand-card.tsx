@@ -1,3 +1,4 @@
+import { PhotoAttribution } from "@/components/photos/photo-attribution"
 import Image from "next/image"
 import { FanSayLines } from "@/components/grandstands/circuit-fans-say"
 import {
@@ -58,26 +59,25 @@ function standPhoto(imageUrl: string | null | undefined): string {
   return (imageUrl ?? "").trim()
 }
 
-/** A credited photograph of this stand. The credit sits under the picture. */
+/** A credited photograph of this stand, its credit behind the button. */
 function CreditedStandPhoto({ photo }: { photo: GrandstandPhoto }) {
   return (
     <figure data-grandstand-photo="credited" className="min-w-0">
-      {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files with their own srcset */}
-      <img
-        src={photo.src}
-        srcSet={photo.srcSet}
-        sizes="(min-width: 1024px) 40rem, 100vw"
-        width={photo.width}
-        height={photo.height}
-        alt={photo.alt}
-        loading="lazy"
-        decoding="async"
-        className="aspect-[3/2] h-auto w-full object-cover"
-      />
-      <figcaption
-        className="attribution px-4 pt-1.5 sm:px-6"
-        dangerouslySetInnerHTML={{ __html: photo.creditHtml }}
-      />
+      <div className="relative">
+        {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files with their own srcset */}
+        <img
+          src={photo.src}
+          srcSet={photo.srcSet}
+          sizes="(min-width: 1024px) 40rem, 100vw"
+          width={photo.width}
+          height={photo.height}
+          alt={photo.alt}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[3/2] h-auto w-full object-cover"
+        />
+        <PhotoAttribution html={photo.creditHtml} />
+      </div>
     </figure>
   )
 }

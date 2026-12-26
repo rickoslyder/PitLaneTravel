@@ -25,8 +25,9 @@ export function ToolCard({
   return (
     <div className="bg-card hover:border-foreground/40 group relative flex h-full flex-col overflow-hidden rounded-xl border transition-colors">
       {photo ? (
-        <div className="bg-muted aspect-[16/9] overflow-hidden">
+        <div className="bg-muted relative aspect-[16/9] overflow-hidden">
           <HubPhotoImage photo={photo} sizes={sizes} />
+          <HubPhotoCredit photo={photo} />
         </div>
       ) : null}
       <div className="flex flex-1 flex-col gap-2 p-4">
@@ -47,10 +48,9 @@ export function ToolCard({
           </ul>
         ) : null}
         {photo ? (
-          <div className="relative z-10 mt-auto pt-2">
-            <p className="text-muted-foreground text-small">{photo.venue}</p>
-            <HubPhotoCredit photo={photo} />
-          </div>
+          <p className="text-muted-foreground text-small mt-auto pt-2">
+            {photo.venue}
+          </p>
         ) : null}
       </div>
     </div>

@@ -208,7 +208,6 @@ export function RaceHero({
       <RaceVenueHeroCredits
         photo={venuePhoto}
         mobilePhoto={venue.mobilePhoto}
-        expanded={venue.openCredit}
       />
     ) : outline ? (
       <RaceHeroMapCredit credit={outline} />
@@ -254,12 +253,7 @@ export function RaceHero({
     ) : night ? (
       <NightHeroCredit photo={night} />
     ) : showPhoto && cardImage.credit ? (
-      <>
-        {photoCaption ? (
-          <p className="race-photo-caption">{photoCaption}</p>
-        ) : null}
-        <RacePhotoCredit credit={cardImage.credit} />
-      </>
+      <RacePhotoCredit credit={cardImage.credit} />
     ) : null
   }
 
@@ -474,6 +468,11 @@ export function RaceHero({
             {creditNode}
           </div>
         ) : null}
+        {photoCaption && showPhoto && !night && !mapCredit ? (
+          <p className="race-photo-caption rg-hero-photo-caption">
+            {photoCaption}
+          </p>
+        ) : null}
       </div>
       <div className="rg-deck">
         <div className="rg-wrap">
@@ -486,11 +485,6 @@ export function RaceHero({
             {buttons("deck")}
           </div>
           {notListedNote}
-          {creditNode ? (
-            <div className="rg-credit" data-race-hero-credit="">
-              {creditNode}
-            </div>
-          ) : null}
         </div>
       </div>
     </div>

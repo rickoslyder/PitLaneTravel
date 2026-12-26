@@ -1,8 +1,9 @@
-import { Children, isValidElement, type ReactNode } from "react"
+import { type ReactNode } from "react"
 import {
   IllustrationCredit,
   MapCredit,
   PhotoCredit,
+  findPhotoCredit,
   type GuideArt,
   type GuideFigureModel
 } from "@/components/guides/guide-figure"
@@ -726,19 +727,6 @@ type GuideFigurePhotoCreditProps = {
 }
 
 /** The photograph credit a figure's caption holds, when it holds one. */
-function findPhotoCredit(node: ReactNode): GuideFigurePhotoCreditProps | null {
-  let found: GuideFigurePhotoCreditProps | null = null
-  Children.forEach(node, child => {
-    if (found || !isValidElement(child)) return
-    if (child.type === PhotoCredit) {
-      found = child.props as GuideFigurePhotoCreditProps
-      return
-    }
-    found = findPhotoCredit((child.props as { children?: ReactNode }).children)
-  })
-  return found
-}
-
 /**
  * The photographs the figures above draw, read from the credit each caption
  * prints, so the credits page lists each one with the page that shows it.
