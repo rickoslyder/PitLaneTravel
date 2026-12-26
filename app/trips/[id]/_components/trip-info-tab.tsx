@@ -10,7 +10,10 @@ import {
   formatRaceCalendarDate
 } from "@/lib/race-datetime"
 import { motion } from "framer-motion"
-import { getPlugsByCountryAction } from "@/actions/db/world-plugs-actions"
+import {
+  getPlugsByCountryAction,
+  type CountryPlugInfo
+} from "@/actions/db/world-plugs-actions"
 import Image from "next/image"
 import {
   Tooltip,
@@ -31,11 +34,42 @@ interface TripInfoTabProps {
   description: string
 }
 
-interface PlugInfo {
-  plugType: string
-  voltage: string
-  frequency: string
-  imageUrl: string | null
+type PlugInfo = CountryPlugInfo
+
+/** The diagram, or a plug icon until the file is available. */
+function PlugDiagram({
+  src,
+  alt,
+  className,
+  sizes,
+  priority
+}: {
+  src: string
+  alt: string
+  className: string
+  sizes: string
+  priority?: boolean
+}) {
+  const [failed, setFailed] = useState(false)
+  if (failed) {
+    return (
+      <div className="text-muted-foreground flex size-full items-center justify-center">
+        <Plug className="size-8" aria-hidden />
+        <span className="sr-only">{alt}</span>
+      </div>
+    )
+  }
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      fill
+      className={className}
+      sizes={sizes}
+      priority={priority}
+      onError={() => setFailed(true)}
+    />
+  )
 }
 
 export function TripInfoTab({ race, description }: TripInfoTabProps) {
@@ -157,13 +191,10 @@ export function TripInfoTab({ race, description }: TripInfoTabProps) {
                                 className="group space-y-2 text-left"
                               >
                                 <div className="border-border relative size-24 overflow-hidden rounded-lg border transition-shadow hover:shadow-md">
-                                  <Image
-                                    src={
-                                      plug.imageUrl || "/placeholder-plug.jpg"
-                                    }
-                                    alt={`Type ${plug.plugType.split(" ")[1]} plug`}
-                                    fill
-                                    className="object-cover"
+                                  <PlugDiagram
+                                    src={plug.imageUrl}
+                                    alt={`${plug.plugType} socket`}
+                                    className="object-contain p-1"
                                     sizes="96px"
                                   />
                                   <div className="absolute inset-0 bg-gradient-to-t from-black/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
@@ -250,10 +281,9 @@ export function TripInfoTab({ race, description }: TripInfoTabProps) {
           </DialogHeader>
           {selectedPlug && (
             <div className="relative aspect-square w-full">
-              <Image
-                src={selectedPlug.imageUrl || "/placeholder-plug.jpg"}
-                alt={`Type ${selectedPlug.plugType.split(" ")[1]} plug`}
-                fill
+              <PlugDiagram
+                src={selectedPlug.pairImageUrl}
+                alt={`${selectedPlug.plugType} socket and plug`}
                 className="object-contain"
                 sizes="(max-width: 768px) 100vw, 768px"
                 priority

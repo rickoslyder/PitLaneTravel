@@ -13,13 +13,16 @@ import { deriveRaceStatus } from "@/lib/race-status"
 import { describeRaceUniqueViolation } from "@/lib/race-unique-violation"
 import { applyIndycar2027Overlay } from "@/lib/indycar-2027-weekends"
 import { buildOnce, rowsForParent } from "@/lib/build-query-cache"
+import { allowsEmptyCircuitStore } from "@/lib/disposable-ci-database"
 import {
   cachedPublicRead,
+  EmptyPublicReadError,
   PUBLIC_CACHE_TAGS,
   revalidatePublicPaths,
   revalidatePublicTags
 } from "@/lib/public-cache"
 import type { RaceStatusValue } from "@/services/providers/types"
+import { loaderFailure, loaderFailureInBuild } from "@/lib/data-loader-error"
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
@@ -116,7 +119,11 @@ export async function getRacesAction(filters?: {
     }
   } catch (error) {
     console.error("[Races] Error getting races:", error)
-    return { isSuccess: false, message: "Failed to get races" }
+    return loaderFailureInBuild(
+      "getRacesAction",
+      error,
+      "Failed to get races"
+    )
   }
 }
 
@@ -147,7 +154,7 @@ export async function getRaceByIdAction(id: string): Promise<ActionState<RaceWit
     console.error("[Races] Error name:", error instanceof Error ? error.name : "Unknown")
     console.error("[Races] Error message:", error instanceof Error ? error.message : "Unknown")
     console.error("[Races] Error stack:", error instanceof Error ? error.stack : "Unknown")
-    return { isSuccess: false, message: "Failed to get race" }
+    throw loaderFailure("getRaceByIdAction", error)
   }
 }
 
@@ -418,7 +425,7 @@ export async function getRaceBySlugAction(slug: string): Promise<ActionState<Rac
     console.error("[Races] Error name:", error instanceof Error ? error.name : "Unknown")
     console.error("[Races] Error message:", error instanceof Error ? error.message : "Unknown")
     console.error("[Races] Error stack:", error instanceof Error ? error.stack : "Unknown")
-    return { isSuccess: false, message: "Failed to get race" }
+    throw loaderFailure("getRaceBySlugAction", error)
   }
 }
 
@@ -436,7 +443,7 @@ export async function getRacesAtCircuitAction(
     }
   } catch (error) {
     console.error("Error getting races at circuit:", error)
-    return { isSuccess: false, message: "Failed to get races at circuit" }
+    throw loaderFailure("getRacesAtCircuitAction", error)
   }
 }
 
@@ -592,8 +599,20 @@ const loadCachedRaces = cachedPublicRead(
     circuitId: string | null,
     excludeCancelled: boolean
   ): Promise<RaceWithCircuitAndSeries[]> => {
-    const one = () =>
-      queryRaces(
+    // The whole calendar can never be empty, so an empty answer for it is a
+    // failed read: thrown here, it is not kept in the data cache or the build
+    // snapshot. Filtered reads (a year, a series, one circuit) can be empty.
+    // The disposable, unseeded CI database is the one exception (see
+    // lib/disposable-ci-database.ts).
+    const wholeCalendar = !(year || startDate || endDate || series || circuitId)
+    const requireRows = (rows: RaceWithCircuitAndSeries[]) => {
+      if (rows.length === 0 && !allowsEmptyCircuitStore()) {
+        throw new EmptyPublicReadError(["public", "races-list"])
+      }
+      return rows
+    }
+    const one = async () => {
+      const rows = await queryRaces(
         year,
         startDate,
         endDate,
@@ -601,11 +620,14 @@ const loadCachedRaces = cachedPublicRead(
         circuitId,
         excludeCancelled
       )
+      return wholeCalendar ? requireRows(rows) : rows
+    }
     // Only the whole calendar and a circuit's share of it come from the build
     // snapshot. Other filters run in SQL.
     if (year || startDate || endDate || series || excludeCancelled) return one()
 
-    const all = () => queryRaces(null, null, null, null, null, false)
+    const all = async () =>
+      requireRows(await queryRaces(null, null, null, null, null, false))
     if (!circuitId) return buildOnce("races:all", all)
     return rowsForParent<RaceWithCircuitAndSeries>({
       key: "races:all",

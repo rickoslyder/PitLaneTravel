@@ -1,7 +1,9 @@
 import Link from "next/link"
 import {
   formatIsoCalendarDay,
-  formatRaceCalendarDate
+  formatRaceCalendarDate,
+  isSingleDayRange,
+  type RaceDateInput
 } from "@/lib/race-datetime"
 import { httpsSourceUrl, type RaceFactsSession } from "@/lib/race-facts"
 import { groupSessionsByDay } from "@/lib/race-weekend-days"
@@ -42,7 +44,9 @@ export function RaceWeekendTimeline({
   sessions,
   note = null,
   otherRace = null,
-  singleDay = false,
+  weekendStart = null,
+  weekendEnd = null,
+  timeZoneId = null,
   doubleHeader = null,
   circuitName = null
 }: {
@@ -50,20 +54,24 @@ export function RaceWeekendTimeline({
   /** Wording for a race whose official source has not published session times. */
   note?: string | null
   otherRace?: OtherRaceOfWeekend | null
-  singleDay?: boolean
+  /** The event's own first and last day, as stored on the race. */
+  weekendStart?: RaceDateInput
+  weekendEnd?: RaceDateInput
+  timeZoneId?: string | null
   doubleHeader?: { part: number; of: number } | null
   circuitName?: string | null
 }) {
   const days = groupSessionsByDay(sessions)
   const noteText = note?.trim()
   if (days.length === 0 && !otherRace && !noteText) return null
-  // Only call it a one-day event when one day is listed and nothing says
-  // other days are still to come: a ticket record can mark a race single-day
-  // while the timeline lists several days, and a note can say the other
-  // days' session times have not been published yet.
+  // Only call it a one-day event when the event's own date range is a single
+  // day and nothing says other days are still to come. The number of days
+  // that have sessions listed says nothing about it: a timeline can list one
+  // day of a three-day weekend, such as the second half of a double-header.
+  // A race with no known start and end is left without the note.
   const oneDay =
     days.length === 1 &&
-    (singleDay || days.length === 1) &&
+    isSingleDayRange(weekendStart, weekendEnd, timeZoneId) &&
     !noteSaysOtherDaysPending(noteText)
   return (
     <div className="space-y-4" data-race-weekend-timeline="">

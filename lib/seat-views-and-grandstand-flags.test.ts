@@ -304,12 +304,6 @@ describe("seat-view diagrams", () => {
 describe("image credits", () => {
   const photographs = [
     [
-      "MarcelX42",
-      "CC BY-SA 4.0",
-      "https://commons.wikimedia.org/wiki/File:2024_6_Hours_of_Spa-Francorchamps_(DSC08756).jpg",
-      ["/races/totalenergies-6-hours-of-spa-francorchamps-2027-wec-2027"]
-    ],
-    [
       "TeamEG00",
       "Public domain",
       "https://commons.wikimedia.org/wiki/File:Spectators_at_the_Geert_Timmer_Tribune_during_the_2025_Dutch_TT.jpg",
@@ -322,11 +316,14 @@ describe("image credits", () => {
       "Algont",
       "CC BY-SA 3.0",
       "https://commons.wikimedia.org/wiki/File:TT-circuit-Assen0605.jpg",
-      ["/circuits/tt-circuit-assen"]
+      [
+        "/circuits/tt-circuit-assen",
+        "/races/grand-prix-of-the-netherlands-2027-dutch-tt-motogp-2027"
+      ]
     ]
   ] as const
 
-  it("lists the three photographs once each", () => {
+  it("lists the two photographs once each", () => {
     for (const [author, licence, commonsUrl, hrefs] of photographs) {
       const entries = IMAGE_CREDIT_PHOTOS.filter(
         entry => entry.commonsUrl === commonsUrl

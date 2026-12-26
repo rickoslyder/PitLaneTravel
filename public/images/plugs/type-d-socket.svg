@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56" width="120" height="120" class="plug-diagram" data-plug-type="D" data-plug-view="socket" role="img" aria-labelledby="d-socket-title d-socket-desc"><title id="d-socket-title">Type D socket (BS 546 5 A, India): three round holes in a tall triangle</title>
+<desc id="d-socket-desc">Front view of an Indian Type D wall socket on a round plate 52 mm across. Two round holes 5.5 mm across sit 19 mm apart on a horizontal line, with a larger earth hole 7.5 mm across centred 22.2 mm above them and ringed in copper.</desc>
+<style>/* Theming (see SPEC.md): light by default; dark on OS preference or under .dark / [data-theme=dark]; .light beats the OS. */
+.plug-diagram{--plug-plate:#FCFBF8;--plug-recess:#EAE3D7;--plug-stroke:#1C1916;--plug-muted:#6B6258;--plug-hole:#1C1916;--plug-accent:#8B5A2E;--plug-ring:var(--plug-muted)}
+@media (prefers-color-scheme:dark){.plug-diagram:not(.light *,[data-theme=light] *,.light,[data-theme=light]){--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}}
+.dark .plug-diagram,[data-theme=dark] .plug-diagram,.plug-diagram.dark,.plug-diagram[data-theme=dark]{--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}</style>
+<g id="d-socket" transform="translate(28 28)"><g id="d-socket-plate"><circle cx="0" cy="0" r="26" fill="var(--plug-plate)" stroke="var(--plug-stroke)" stroke-width="0.78"/>
+<circle cx="0" cy="0" r="23.76" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.39"/></g>
+<g id="d-socket-apertures"><g id="d-socket-ap-n" data-contact="N" data-role="neutral"><circle cx="-9.53" cy="11.6" r="3.14" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="-9.53" cy="11.6" r="2.75" fill="var(--plug-hole)"/>
+<path d="M-7.27 12.42A2.4 2.4 0 0 1 -8.71 13.85" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="d-socket-ap-l" data-contact="L" data-role="line"><circle cx="9.53" cy="11.6" r="3.14" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="9.53" cy="11.6" r="2.75" fill="var(--plug-hole)"/>
+<path d="M11.78 12.42A2.4 2.4 0 0 1 10.34 13.85" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="d-socket-ap-e" data-contact="E" data-role="earth"><circle cx="0" cy="-10.63" r="4.14" fill="var(--plug-accent)" fill-opacity="0.6"/>
+<circle cx="0" cy="-10.63" r="3.75" fill="var(--plug-hole)"/>
+<path d="M3.19 -9.47A3.4 3.4 0 0 1 1.16 -7.44" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></svg>

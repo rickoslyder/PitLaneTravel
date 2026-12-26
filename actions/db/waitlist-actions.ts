@@ -6,6 +6,7 @@ import { ActionState } from "@/types"
 import { and, eq } from "drizzle-orm"
 import { AuthError, assertOwnershipOrAdmin, requireAuth } from "@/lib/auth"
 import { z } from "zod"
+import { loaderFailureInBuild } from "@/lib/data-loader-error"
 
 const createWaitlistSchema = z.object({
   raceId: z.string().trim().min(1).max(100),
@@ -69,7 +70,11 @@ export async function getWaitlistEntriesAction(
         }
     } catch (error) {
         console.error("Error getting waitlist entries:", error)
-        return { isSuccess: false, message: "Failed to get waitlist entries" }
+        return loaderFailureInBuild(
+      "getWaitlistEntriesAction",
+      error,
+      "Failed to get waitlist entries"
+    )
     }
 }
 

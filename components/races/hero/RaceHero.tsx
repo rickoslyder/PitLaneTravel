@@ -125,15 +125,24 @@ export function RaceHero({
   const photoCaption = racePhotoCaption(race)
   const [photoFailed, setPhotoFailed] = useState(false)
   const [mapFailed, setMapFailed] = useState(false)
-  // A map illustration opens its race page ahead of any other picture.
-  const heroMap = mapFailed || venue ? null : raceHeroMap(race.slug)
+  // A map illustration opens its race page ahead of any other picture. A venue
+  // hero keeps its own photograph; the map only stands in where the venue has
+  // none, so the tile is not the only thing left.
+  const heroMap = mapFailed || venue?.photo ? null : raceHeroMap(race.slug)
   const night = photoFailed || heroMap || venue ? null : nightPhoto
-  const showPhoto = !venue && Boolean(cardImage.src) && !photoFailed
+  // A card that shows a map has no photograph to fall back to if the
+  // illustration fails, so the tile stands in.
+  const showPhoto =
+    !venue &&
+    Boolean(cardImage.src) &&
+    cardImage.credit?.kind !== "map" &&
+    !photoFailed
   const heroArt = showPhoto && !night ? cardImage.hero : undefined
   const circuitType = venue ? venue.circuitType : cardImage.fallback.circuitType
   const outline = raceHeroOutline(race.circuit?.name)
   const venuePhoto = venue && !photoFailed ? venue.photo : null
-  const caption = venue ? null : (heroMap?.caption ?? heroArt?.caption ?? null)
+  const caption =
+    venue && !heroMap ? null : (heroMap?.caption ?? heroArt?.caption ?? null)
 
   const handleShare = async () => {
     const shareData = {
@@ -169,12 +178,20 @@ export function RaceHero({
     ) : null
 
   // The photograph and its credit, by kind of hero.
-  const mapCredit = venue
-    ? null
-    : (heroMap?.credit ?? (showPhoto || night ? null : outline))
+  const mapCredit =
+    venue && !heroMap
+      ? null
+      : (heroMap?.credit ?? (showPhoto || night ? null : outline))
   let photoLayer: ReactNode
   let creditNode: ReactNode = null
-  if (venue) {
+  if (heroMap) {
+    photoLayer = (
+      <div className="absolute inset-0" data-race-hero-map={heroMap.id}>
+        <RaceHeroMapImages map={heroMap} onError={() => setMapFailed(true)} />
+        <div className="absolute inset-0 bg-black/30" />
+      </div>
+    )
+  } else if (venue) {
     photoLayer = venuePhoto ? (
       <>
         <RaceVenueHeroImages
@@ -196,13 +213,6 @@ export function RaceHero({
     ) : outline ? (
       <RaceHeroMapCredit credit={outline} />
     ) : null
-  } else if (heroMap) {
-    photoLayer = (
-      <div className="absolute inset-0" data-race-hero-map={heroMap.id}>
-        <RaceHeroMapImages map={heroMap} onError={() => setMapFailed(true)} />
-        <div className="absolute inset-0 bg-black/30" />
-      </div>
-    )
   } else if (night) {
     photoLayer = (
       <div className="absolute inset-0 bg-black" data-night-hero="">
@@ -238,7 +248,7 @@ export function RaceHero({
       <RaceHeroFallback circuitType={circuitType} outline={outline} />
     )
   }
-  if (!venue) {
+  if (!venue || heroMap) {
     creditNode = mapCredit ? (
       <RaceHeroMapCredit credit={mapCredit} />
     ) : night ? (
@@ -486,16 +496,17 @@ export function RaceHero({
     </div>
   )
 
-  const captionNode = venue ? (
-    venuePhoto ? (
-      <RaceVenueHeroCaption
-        photo={venuePhoto}
-        mobilePhoto={venue.mobilePhoto}
-      />
+  const captionNode =
+    venue && !heroMap ? (
+      venuePhoto ? (
+        <RaceVenueHeroCaption
+          photo={venuePhoto}
+          mobilePhoto={venue.mobilePhoto}
+        />
+      ) : null
+    ) : caption ? (
+      <RaceHeroCaption>{caption}</RaceHeroCaption>
     ) : null
-  ) : caption ? (
-    <RaceHeroCaption>{caption}</RaceHeroCaption>
-  ) : null
 
   if (!captionNode) return hero
   return (

@@ -59,7 +59,7 @@ export function RacesPage({
     <>
       <style>{raceListingListStyles}</style>
       <div className="space-y-8" data-races-listing-body="">
-        <div className="bg-card mx-auto max-w-7xl rounded-lg p-6 shadow">
+        <div className="bg-card mx-auto max-w-7xl rounded-lg p-2 shadow sm:p-6">
           <RaceCalendarControls
             series={tabs}
             upcomingCount={upcoming.length}
