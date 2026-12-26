@@ -219,7 +219,7 @@ html:has([data-analytics-consent-bar]) body {
     margin-top: 0.5rem;
     overflow: hidden;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 1;
   }
 
   html:has([data-analytics-consent-bar])
@@ -234,7 +234,7 @@ html:has([data-analytics-consent-bar]) body {
     [data-race-card]
     .aspect-\[16\/9\] {
     aspect-ratio: 3 / 1;
-    max-height: 5.5rem;
+    max-height: 3.5rem;
   }
 
   html:has([data-analytics-consent-bar])
@@ -277,10 +277,6 @@ html:has([data-analytics-consent-bar]) body {
 
   html:has([data-analytics-consent-bar]) [data-races-listing-body] h2 {
     display: none;
-  }
-
-  html:has([data-analytics-consent-bar]) [data-series-page] > header > p {
-    -webkit-line-clamp: 1;
   }
 
   html:has([data-analytics-consent-bar])

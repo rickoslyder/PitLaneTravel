@@ -338,6 +338,19 @@ a.hp-next:focus-visible,
   }
 }
 
+/* Under 360px the date and status cannot share a line inside the card, so
+   they wrap, without the separators and arrow that could be left dangling. */
+@media (max-width: 359px) {
+  .hp-next-detail {
+    flex-wrap: wrap;
+    column-gap: 0.75rem;
+  }
+
+  .hp-next-detail > [aria-hidden="true"] {
+    display: none;
+  }
+}
+
 /* Sections. */
 .hp-section {
   padding: 48px 0;

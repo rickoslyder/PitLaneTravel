@@ -171,7 +171,7 @@ export function ConsentBannerView({
                 </p>
               </div>
               <details className="min-w-0 open:col-span-2">
-                <summary className="text-foreground inline-flex min-h-8 cursor-pointer items-center rounded-md px-1 text-[0.75rem] font-medium underline-offset-2 hover:underline sm:text-sm">
+                <summary className="text-foreground -mx-1 inline-flex min-h-8 cursor-pointer items-center rounded-md px-1 text-[0.75rem] font-medium underline-offset-2 hover:underline sm:text-sm">
                   Details
                 </summary>
                 <p className="text-foreground mt-1 max-w-xl text-[0.75rem] leading-4 sm:text-sm sm:leading-5">
