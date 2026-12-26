@@ -30,8 +30,12 @@ export type HandlerOptions = {
   now?: () => Date
 }
 
+/**
+ * Next.js checks each route's second argument against that route's own params,
+ * so it cannot be narrowed here. The values are validated by `pathParams`.
+ */
 export type RouteContext = {
-  params: Promise<Record<string, string | string[] | undefined>>
+  params: Promise<any>
 }
 
 /** The presented key, from `Authorization: Bearer` or `X-API-Key`. */
@@ -115,7 +119,7 @@ export function createGetHandler<
 
   return async function GET(
     request: Request,
-    context?: RouteContext
+    context: RouteContext
   ): Promise<Response> {
     const now = options.now?.() ?? new Date()
     let limitHeaders: Record<string, string> = {}
@@ -128,7 +132,7 @@ export function createGetHandler<
 
       const params = parseInput(
         endpoint.pathParams,
-        (await context?.params) ?? {},
+        (await context.params) ?? {},
         "path"
       )
       const query = parseInput(
