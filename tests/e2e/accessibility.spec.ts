@@ -721,7 +721,7 @@ test.describe("mobile chrome at 360x676", () => {
     }))
     expect(fit.scrollHeight).toBeLessThanOrEqual(fit.clientHeight)
     const closedBar = await bar.boundingBox()
-    expect(closedBar?.height ?? 999).toBeLessThanOrEqual(76)
+    expect(closedBar?.height ?? 999).toBeLessThanOrEqual(128)
     for (const name of [
       "Accept analytics",
       "Reject non-essential",

@@ -10,7 +10,7 @@ function render(props: Parameters<typeof ConsentBannerView>[0]) {
 const noop = () => {}
 
 describe("consent banner markup", () => {
-  it("shows undecided analytics copy and equal Accept analytics / Reject non-essential actions", () => {
+  it("shows undecided analytics copy and equally sized Accept analytics / Reject non-essential actions", () => {
     const html = render({
       status: "undecided",
       settingsOpen: false,
@@ -48,7 +48,24 @@ describe("consent banner markup", () => {
     )?.[1]
     expect(accept).toBeTruthy()
     expect(reject).toBeTruthy()
-    expect(accept).toBe(reject)
+    // Same box and type; only the fill differs, so refusing is as easy.
+    const classes = (attributes: string) =>
+      /class="([^"]*)"/.exec(attributes)![1]!.split(" ")
+    const box = (attributes: string) =>
+      classes(attributes).filter(name =>
+        /^(?:min-h-|w-|px-|py-|text-\[|sm:text-|sm:px-|font-|border$)/.test(
+          name
+        )
+      )
+    expect(box(accept!)).toEqual(box(reject!))
+    expect(box(accept!)).toEqual(expect.arrayContaining(["min-h-11", "w-full"]))
+    expect(classes(accept!)).toEqual(
+      expect.arrayContaining(["bg-brand", "text-brand-foreground"])
+    )
+    expect(classes(reject!)).toEqual(
+      expect.arrayContaining(["border-foreground", "text-foreground"])
+    )
+    expect(classes(reject!)).not.toContain("bg-brand")
   })
 
   it("keeps a persistent Privacy settings control after a decision", () => {
@@ -164,8 +181,8 @@ describe("consent banner markup", () => {
     expect(html).toMatch(/data-analytics-consent-actions/)
     expect(outer).not.toMatch(/\bpb-(1[6-9]|[2-9]\d)\b/)
     expect(outer).not.toMatch(/overflow(?:-x|-y)?-hidden/)
-    expect(html).toMatch(/bg-foreground/)
-    expect(html).toMatch(/\btext-background\b/)
+    expect(html).toMatch(/\bbg-brand\b/)
+    expect(html).toMatch(/\bborder-foreground\b/)
     expect(html).not.toMatch(/bg-white/)
     expect(html).not.toMatch(/zinc-/)
   })

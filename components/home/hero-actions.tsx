@@ -7,7 +7,7 @@ export function HeroActions() {
   return (
     <div className="hp-hero-actions" data-hero-cta-cluster="">
       <Link
-        className="rg-btn rg-btn-white hp-hero-primary"
+        className="rg-btn hp-hero-primary"
         href="/races"
         onClick={() =>
           captureAnalyticsEvent({ event: "hero calendar CTA clicked" })

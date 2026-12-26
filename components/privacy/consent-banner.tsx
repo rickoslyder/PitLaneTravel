@@ -7,8 +7,14 @@ import {
   type AnalyticsConsentStatus
 } from "@/lib/analytics-consent"
 
-const actionClassName =
-  "inline-flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-md border border-foreground bg-foreground px-1.5 py-1 text-[0.75rem] font-medium text-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-background sm:w-44 sm:px-3 sm:text-sm"
+/* Accept and Reject share one box (size, type, border width) and differ only in
+   fill: brand for Accept, full-contrast ink outline for Reject. */
+const actionBaseClassName =
+  "inline-flex min-h-11 w-full items-center justify-center whitespace-nowrap rounded-md border px-2 py-1 text-[0.8125rem] font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-3 sm:text-sm"
+
+const primaryActionClassName = `${actionBaseClassName} border-brand bg-brand text-brand-foreground hover:bg-brand-hover`
+
+const secondaryActionClassName = `${actionBaseClassName} border-foreground bg-background text-foreground hover:bg-accent`
 
 const settingsClassName =
   "inline-flex min-h-6 items-center rounded-md py-1 text-sm font-medium text-foreground underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2"
@@ -40,38 +46,16 @@ body {
     border-right-width: 1px;
     border-radius: 0.5rem 0.5rem 0 0;
   }
-  [data-analytics-consent-bar] > div {
-    padding: 0.25rem 0.625rem max(0.25rem, env(safe-area-inset-bottom));
-  }
   [data-analytics-consent-bar] [data-analytics-consent-copy],
   [data-analytics-consent-bar] [data-analytics-consent-copy] p,
-  [data-analytics-consent-bar] [data-analytics-consent-copy] a {
+  [data-analytics-consent-bar] [data-analytics-consent-copy] a,
+  [data-analytics-consent-bar] summary,
+  [data-analytics-consent-bar] details p {
     font-size: 0.75rem;
     line-height: 1rem;
-    min-height: 0;
-  }
-  [data-analytics-consent-bar] [data-analytics-consent-actions] {
-    flex-wrap: wrap;
-  }
-  [data-analytics-consent-bar] details {
-    flex: 0 0 auto;
-  }
-  [data-analytics-consent-bar] details[open] {
-    flex-basis: 100%;
-  }
-  [data-analytics-consent-bar] summary {
-    font-size: 0.75rem;
-    padding-left: 0.25rem;
-    padding-right: 0.25rem;
   }
   [data-analytics-consent-bar] button {
-    width: auto;
-    min-width: 0;
-    flex: 1 1 0;
-    padding: 0.25rem 0.5rem;
-    font-size: 0.75rem;
-    line-height: 1rem;
-    min-height: 2.75rem;
+    font-size: 0.8125rem;
   }
 }
 `
@@ -167,25 +151,17 @@ export function ConsentBannerView({
           className="border-brand bg-background text-foreground fixed inset-x-0 bottom-0 z-[60] border-t shadow-[0_-4px_16px_rgba(28,25,22,0.12)] sm:left-auto sm:w-[min(32rem,calc(100%-1rem))] sm:rounded-tl-lg sm:border-l"
         >
           <style>{desktopCardStyle}</style>
-          <div className="mx-auto flex w-full max-w-6xl flex-col gap-0 px-2 pb-[max(0.125rem,env(safe-area-inset-bottom))] pt-0 sm:max-w-none sm:gap-0.5 sm:px-3 sm:py-2">
-            <div
-              data-analytics-consent-copy=""
-              className="text-foreground min-w-0 text-[0.75rem] leading-4 sm:flex-1 sm:text-sm sm:leading-5"
-            >
-              {[
-                <p
-                  key="heading"
-                  id="analytics-consent-heading"
-                  className="text-foreground inline text-[0.75rem] font-semibold leading-4 sm:text-sm sm:leading-5"
-                >
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-2.5 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:max-w-none">
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3">
+              <div
+                data-analytics-consent-copy=""
+                className="text-foreground min-w-0 text-[0.75rem] leading-4 sm:text-sm sm:leading-5"
+              >
+                <p id="analytics-consent-heading" className="font-semibold">
                   Usage analytics
-                </p>,
-                <p
-                  key="description"
-                  id="analytics-consent-description"
-                  className="inline"
-                >
-                  {". We use optional analytics. "}
+                </p>
+                <p id="analytics-consent-description">
+                  We use optional analytics.{" "}
                   <a
                     href="/privacy"
                     className={`${linkClassName} max-sm:min-h-0`}
@@ -193,14 +169,9 @@ export function ConsentBannerView({
                     Privacy policy
                   </a>
                 </p>
-              ]}
-            </div>
-            <div
-              data-analytics-consent-actions=""
-              className="grid grid-cols-[auto_1fr_1fr] items-center gap-1.5 sm:flex sm:w-auto sm:gap-2"
-            >
-              <details className="min-w-0 open:col-span-3">
-                <summary className="text-foreground inline-flex min-h-11 cursor-pointer items-center px-1 text-[0.75rem] font-medium sm:px-2 sm:text-sm">
+              </div>
+              <details className="min-w-0 open:col-span-2">
+                <summary className="text-foreground inline-flex min-h-8 cursor-pointer items-center rounded-md px-1 text-[0.75rem] font-medium underline-offset-2 hover:underline sm:text-sm">
                   Details
                 </summary>
                 <p className="text-foreground mt-1 max-w-xl text-[0.75rem] leading-4 sm:text-sm sm:leading-5">
@@ -210,16 +181,21 @@ export function ConsentBannerView({
                   still work if you reject.
                 </p>
               </details>
+            </div>
+            <div
+              data-analytics-consent-actions=""
+              className="grid grid-cols-2 gap-2.5"
+            >
               <button
                 type="button"
-                className={actionClassName}
+                className={primaryActionClassName}
                 onClick={onAccept}
               >
                 Accept analytics
               </button>
               <button
                 type="button"
-                className={actionClassName}
+                className={secondaryActionClassName}
                 onClick={onReject}
               >
                 Reject non-essential
@@ -256,7 +232,7 @@ export function ConsentBannerView({
                   {status === "granted" ? (
                     <button
                       type="button"
-                      className={actionClassName}
+                      className={secondaryActionClassName}
                       onClick={onWithdraw}
                     >
                       Withdraw analytics consent
@@ -264,7 +240,7 @@ export function ConsentBannerView({
                   ) : (
                     <button
                       type="button"
-                      className={actionClassName}
+                      className={primaryActionClassName}
                       onClick={onAccept}
                     >
                       Accept analytics

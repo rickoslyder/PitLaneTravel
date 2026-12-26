@@ -340,7 +340,8 @@ async function assertNoHorizontalOverflow(
   )
 }
 
-async function assertEqualActionProminence(page: Page): Promise<void> {
+/** Accept is brand-filled and Reject outlined, in boxes of the same size. */
+async function assertEqualSizedActions(page: Page): Promise<void> {
   const accept = page.getByRole("button", {
     name: "Accept analytics",
     exact: true
@@ -351,9 +352,11 @@ async function assertEqualActionProminence(page: Page): Promise<void> {
   })
   await expect(accept).toBeVisible()
   await expect(reject).toBeVisible()
-  expect(await accept.getAttribute("class")).toBe(
-    await reject.getAttribute("class")
-  )
+  const typeOf = (node: Element) => {
+    const style = getComputedStyle(node)
+    return `${style.fontSize} ${style.fontWeight} ${style.borderTopWidth}`
+  }
+  expect(await accept.evaluate(typeOf)).toBe(await reject.evaluate(typeOf))
   const acceptBox = await accept.boundingBox()
   const rejectBox = await reject.boundingBox()
   expect(acceptBox, "Accept analytics geometry").toBeTruthy()
@@ -456,7 +459,7 @@ async function assertConsentBarClearsHero(
   const barBox = await bar.boundingBox()
   expect(barBox, `${label} consent bar`).toBeTruthy()
   expect(barBox!.height, `${label} consent bar height`).toBeLessThanOrEqual(
-    viewport.width < 640 ? 100 : 96
+    viewport.width < 640 ? 128 : 136
   )
   expect(
     Math.abs(barBox!.y + barBox!.height - viewport.height),
@@ -536,7 +539,7 @@ async function assertConsentBarClearsHero(
     return "clear"
   })
   expect(bottomNav, `${label} mobile bottom nav`).toBe("clear")
-  await assertEqualActionProminence(page)
+  await assertEqualSizedActions(page)
   await assertNoHorizontalOverflow(page, label)
 }
 
@@ -752,7 +755,7 @@ test.describe("analytics consent", () => {
     await gotoHome(page)
 
     await assertFirstVisitBanner(page)
-    await assertEqualActionProminence(page)
+    await assertEqualSizedActions(page)
     await assertProgressierChromeIsAbsent(page)
     expect(await readConsentRaw(page)).toBeNull()
     await assertNoVendorSurface(page, requests, "first visit desktop")
@@ -774,7 +777,7 @@ test.describe("analytics consent", () => {
 
     await page.setViewportSize(MOBILE)
     await assertFirstVisitBanner(page)
-    await assertEqualActionProminence(page)
+    await assertEqualSizedActions(page)
     await assertProgressierChromeIsAbsent(page)
     expect(await readConsentRaw(page)).toBeNull()
     await assertNoVendorSurface(page, requests, "first visit mobile")
