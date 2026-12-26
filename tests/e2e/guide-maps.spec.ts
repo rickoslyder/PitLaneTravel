@@ -1,5 +1,5 @@
 import type { Page } from "@playwright/test"
-import { expect, test } from "./fixtures"
+import { E2E_RACE_SLUG, expect, test } from "./fixtures"
 
 const GUIDE = "/guides/abu-dhabi-grand-prix-travel-guide"
 const STANDS = "/circuits/yas-marina-circuit/grandstands"
@@ -448,4 +448,205 @@ test.describe("prepared geographic locators", () => {
     await expect(mainCard).toBeFocused()
     await expect(mainCard).toHaveAttribute("data-active", "true")
   })
+})
+
+// RACE-07: a race page must not start Mapbox until the visitor opens a map.
+// GLOBAL-03: #e10600 is for primary buttons and #3b82f6 is not a site colour.
+// Both come from the 2026-12-25 design audit.
+
+const MAPBOX_HOST = /(^|\.)mapbox\.(com|cn)$/i
+const RACE_PATH = `/races/${E2E_RACE_SLUG}`
+
+/** Every request to a Mapbox host the page makes, collected as they happen. */
+function trackMapboxRequests(page: Page): string[] {
+  const urls: string[] = []
+  page.on("request", request => {
+    try {
+      if (MAPBOX_HOST.test(new URL(request.url()).hostname)) {
+        urls.push(request.url())
+      }
+    } catch {
+      // A URL that does not parse is not a Mapbox request.
+    }
+  })
+  return urls
+}
+
+/** True once a Mapbox GL stylesheet is on the page, which only its chunk adds. */
+function hasMapboxStyles(page: Page): Promise<boolean> {
+  return page.evaluate(() =>
+    [...document.styleSheets].some(sheet => {
+      try {
+        return [...sheet.cssRules].some(rule =>
+          rule.cssText.includes(".mapboxgl-")
+        )
+      } catch {
+        return false
+      }
+    })
+  )
+}
+
+async function openRacePage(page: Page) {
+  const response = await page.goto(RACE_PATH, { waitUntil: "load" })
+  expect(response?.ok()).toBeTruthy()
+  await expect(page.locator("h1").first()).toBeVisible()
+}
+
+test.describe("race page map loads on demand", () => {
+  test("makes no Mapbox request, script or stylesheet before a map is opened", async ({
+    page
+  }) => {
+    const mapboxRequests = trackMapboxRequests(page)
+    await openRacePage(page)
+
+    // The travel map is on the page, waiting inside its closed disclosure.
+    const flightSearch = page.locator('details[data-more="flight-search"]')
+    await expect(flightSearch).toHaveCount(1)
+    await expect(flightSearch).not.toHaveAttribute("open", /.*/)
+    const holder = page.locator("[data-travel-map]")
+    await expect(holder).toHaveCount(1)
+    await expect(holder).toHaveAttribute("data-travel-map", "idle")
+
+    // Give anything scheduled after hydration time to fire.
+    await page.waitForTimeout(2000)
+
+    expect(mapboxRequests, "requests to mapbox.com").toEqual([])
+    expect(await hasMapboxStyles(page)).toBe(false)
+    await expect(page.locator(".mapboxgl-map, .mapboxgl-canvas")).toHaveCount(0)
+    await expect(holder).toHaveAttribute("data-travel-map", "idle")
+  })
+
+  test("opening the airport map shows the static locator and still no Mapbox", async ({
+    page
+  }) => {
+    const mapboxRequests = trackMapboxRequests(page)
+    await openRacePage(page)
+
+    const disclosure = page.locator('details[data-more$="-airport-map"]')
+    await expect(disclosure).toHaveCount(1)
+    await disclosure.locator("summary").click()
+    await expect(disclosure).toHaveAttribute("open", /.*/)
+    await expect(disclosure.locator(".airport-locator")).toBeVisible()
+    await expect(
+      disclosure.getByRole("img", { name: /^Airports for / })
+    ).toBeVisible()
+
+    await page.waitForTimeout(1000)
+    expect(mapboxRequests, "requests to mapbox.com").toEqual([])
+    expect(await hasMapboxStyles(page)).toBe(false)
+  })
+
+  test("opening the flight search mounts the travel map once, cleanly", async ({
+    page
+  }) => {
+    const mapboxRequests = trackMapboxRequests(page)
+    await openRacePage(page)
+
+    const flightSearch = page.locator('details[data-more="flight-search"]')
+    const holder = page.locator("[data-travel-map]")
+    await expect(holder).toHaveAttribute("data-travel-map", "idle")
+
+    await flightSearch.locator("summary").click()
+    await expect(flightSearch).toHaveAttribute("open", /.*/)
+
+    // The map chunk, with its stylesheet, is requested only now.
+    await expect(holder).toHaveAttribute("data-travel-map", "mounted")
+    await expect.poll(() => hasMapboxStyles(page)).toBe(true)
+    await expect(page.locator("[data-travel-map]")).toHaveCount(1)
+
+    // CI has a placeholder token, so no tiles or events are requested; with a
+    // real token, telemetry stays off. The console guard fails the test on
+    // any page or console error from the mount.
+    await page.waitForTimeout(1000)
+    expect(
+      mapboxRequests.filter(url => /events\.mapbox\./i.test(url)),
+      "telemetry requests"
+    ).toEqual([])
+
+    // Closing and reopening does not mount a second map.
+    await flightSearch.locator("summary").click()
+    await flightSearch.locator("summary").click()
+    await expect(page.locator("[data-travel-map]")).toHaveCount(1)
+  })
+
+  test("leaves no default blue or emoji marker in the page", async ({
+    page
+  }) => {
+    await openRacePage(page)
+    await page.locator('details[data-more="flight-search"] summary').click()
+    await expect(page.locator("[data-travel-map]")).toHaveAttribute(
+      "data-travel-map",
+      "mounted"
+    )
+    const html = await page.content()
+    expect(html).not.toMatch(/3b82f6/i)
+    expect(html).not.toContain("✈️")
+    expect(html).not.toContain("🏁")
+  })
+})
+
+type Offender = { tag: string; text: string; property: string; value: string }
+
+/**
+ * Elements that paint the Tailwind blue or a series red outside a button.
+ * #e10600 and the MotoGP red #cc0000 belong to `bg-cta` buttons only.
+ */
+async function findOffColourPaint(page: Page): Promise<Offender[]> {
+  return page.evaluate(() => {
+    const colours = new Map([
+      ["rgb(225, 6, 0)", "#e10600"],
+      ["rgb(204, 0, 0)", "#cc0000"],
+      ["rgb(59, 130, 246)", "#3b82f6"]
+    ])
+    const found: Offender[] = []
+    for (const el of document.querySelectorAll("body *")) {
+      // A primary button keeps its red.
+      if (el.closest(".bg-cta")) continue
+      const style = getComputedStyle(el)
+      const paints: [string, string][] = [
+        ["background-color", style.backgroundColor],
+        ["color", style.color],
+        ["fill", style.fill],
+        ["stroke", style.stroke]
+      ]
+      for (const side of ["top", "right", "bottom", "left"]) {
+        const width = parseFloat(style.getPropertyValue(`border-${side}-width`))
+        if (width > 0) {
+          paints.push([
+            `border-${side}-color`,
+            style.getPropertyValue(`border-${side}-color`)
+          ])
+        }
+      }
+      for (const [property, value] of paints) {
+        if (colours.has(value)) {
+          found.push({
+            tag: el.tagName.toLowerCase(),
+            text: (el.textContent ?? "").trim().slice(0, 40),
+            property,
+            value: colours.get(value)!
+          })
+        }
+      }
+    }
+    return found
+  })
+}
+
+test.describe("red stays on primary buttons", () => {
+  for (const path of ["/series/f1", "/guides", "/about"]) {
+    test(`${path} has no series-red badge, stripe or dot and no default blue`, async ({
+      page
+    }) => {
+      await page.setViewportSize({ width: 1440, height: 900 })
+      const response = await page.goto(path, { waitUntil: "load" })
+      expect(response?.ok()).toBeTruthy()
+      await expect(page.locator("h1").first()).toBeVisible()
+
+      expect(await findOffColourPaint(page)).toEqual([])
+      const html = await page.content()
+      expect(html).not.toMatch(/background-color:\s*#?(e10600|cc0000|3b82f6)/i)
+    })
+  }
 })

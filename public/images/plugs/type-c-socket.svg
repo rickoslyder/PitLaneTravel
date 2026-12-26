@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 54" width="120" height="120" class="plug-diagram" data-plug-type="C" data-plug-view="socket" role="img" aria-labelledby="c-socket-title c-socket-desc"><title id="c-socket-title">Type C socket (Europlug): two round holes, 19 mm apart</title>
+<desc id="c-socket-desc">Front view of an unearthed Type C wall socket, drawn to scale. A round plate with a shallow chamfered-hexagonal well, 36 by 14.5 mm, holding two round pin holes 4.8 mm across and 19 mm apart on a horizontal line. There is no earth hole.</desc>
+<style>/* Theming (see SPEC.md): light by default; dark on OS preference or under .dark / [data-theme=dark]; .light beats the OS. */
+.plug-diagram{--plug-plate:#FCFBF8;--plug-recess:#EAE3D7;--plug-stroke:#1C1916;--plug-muted:#6B6258;--plug-hole:#1C1916;--plug-accent:#8B5A2E;--plug-ring:var(--plug-muted)}
+@media (prefers-color-scheme:dark){.plug-diagram:not(.light *,[data-theme=light] *,.light,[data-theme=light]){--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}}
+.dark .plug-diagram,[data-theme=dark] .plug-diagram,.plug-diagram.dark,.plug-diagram[data-theme=dark]{--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}</style>
+<g id="c-socket" transform="translate(27 27)"><g id="c-socket-plate"><circle cx="0" cy="0" r="25" fill="var(--plug-plate)" stroke="var(--plug-stroke)" stroke-width="0.76"/>
+<circle cx="0" cy="0" r="22.84" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.38"/></g>
+<g id="c-socket-well"><defs><path d="M-17.29 0.71A1 1 0 0 1 -17.29 -0.71L-11.04 -6.96A1 1 0 0 1 -10.34 -7.25L10.34 -7.25A1 1 0 0 1 11.04 -6.96L17.29 -0.71A1 1 0 0 1 17.29 0.71L11.04 6.96A1 1 0 0 1 10.34 7.25L-10.34 7.25A1 1 0 0 1 -11.04 6.96Z" id="c-socket-well-shape"/><clipPath id="c-socket-well-clip"><use href="#c-socket-well-shape"/></clipPath></defs>
+<use href="#c-socket-well-shape" fill="var(--plug-recess)"/>
+<g clip-path="url(#c-socket-well-clip)" fill="none" stroke-width="0.76"><use href="#c-socket-well-shape" transform="translate(0.42 0.42)" stroke="var(--plug-hole)" stroke-opacity="0.18"/>
+<use href="#c-socket-well-shape" transform="translate(-0.42 -0.42)" stroke="var(--plug-plate)" stroke-opacity="0.85"/></g></g>
+<g id="c-socket-apertures"><g id="c-socket-ap-n" data-contact="N" data-role="neutral"><circle cx="-9.5" cy="0" r="2.78" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="-9.5" cy="0" r="2.4" fill="var(--plug-hole)"/>
+<path d="M-7.56 0.7A2.06 2.06 0 0 1 -8.8 1.94" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="c-socket-ap-l" data-contact="L" data-role="line"><circle cx="9.5" cy="0" r="2.78" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="9.5" cy="0" r="2.4" fill="var(--plug-hole)"/>
+<path d="M11.44 0.7A2.06 2.06 0 0 1 10.2 1.94" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.6" stroke-linecap="round" stroke-linejoin="round"/></g></g></g></svg>

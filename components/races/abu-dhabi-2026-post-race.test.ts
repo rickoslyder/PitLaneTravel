@@ -28,7 +28,7 @@ describe("Abu Dhabi 2026 completed-state block", () => {
       "Before the race, Red Bull Racing and McLaren were tied on 456 points"
     )
     expect(text(html)).toContain(
-      "Red Bull Racing finished third on 485 points, one point ahead of McLaren on 484. Final result, subject to appeal."
+      "Red Bull Racing finished third on 485 points, one point ahead of McLaren on 484. Final result."
     )
   })
 

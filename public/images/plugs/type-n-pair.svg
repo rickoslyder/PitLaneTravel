@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 101.5 56" width="320" height="176.55" class="plug-diagram" data-plug-type="N" data-plug-view="pair" role="img" aria-labelledby="n-pair-title n-pair-desc"><title id="n-pair-title">Type N socket and NBR 14136 plug side by side at the same scale</title>
+<desc id="n-pair-desc">Left: Type N socket, a hexagonal well with two round holes and an earth hole 3 mm below them, ringed in copper. Right: the pin face of a Type N plug, a flat hexagonal body 35.5 by 17 mm with two round pins 4 mm across, 19 mm apart, and a copper earth pin 3 mm below them, lining up with the holes. Dashed copper guides mark the two pin rows.</desc>
+<style>/* Theming (see SPEC.md): light by default; dark on OS preference or under .dark / [data-theme=dark]; .light beats the OS. */
+.plug-diagram{--plug-plate:#FCFBF8;--plug-recess:#EAE3D7;--plug-stroke:#1C1916;--plug-muted:#6B6258;--plug-hole:#1C1916;--plug-accent:#8B5A2E;--plug-ring:var(--plug-muted)}
+@media (prefers-color-scheme:dark){.plug-diagram:not(.light *,[data-theme=light] *,.light,[data-theme=light]){--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}}
+.dark .plug-diagram,[data-theme=dark] .plug-diagram,.plug-diagram.dark,.plug-diagram[data-theme=dark]{--plug-plate:#221E1A;--plug-recess:#171411;--plug-stroke:#F5F1EA;--plug-muted:#A89F94;--plug-hole:#0C0A09;--plug-accent:#D9A273;--plug-ring:var(--plug-stroke)}</style>
+<g id="n-pair-guides"><path d="M0.6 28H100.9" fill="none" stroke="var(--plug-accent)" stroke-opacity="0.55" stroke-width="0.39" stroke-dasharray="2.2 1.5"/>
+<path d="M0.6 31H100.9" fill="none" stroke="var(--plug-accent)" stroke-opacity="0.55" stroke-width="0.39" stroke-dasharray="2.2 1.5"/></g>
+<g id="n-pair-socket" transform="translate(28 28)"><g id="n-pair-socket-plate"><circle cx="0" cy="0" r="26" fill="var(--plug-plate)" stroke="var(--plug-stroke)" stroke-width="0.78"/>
+<circle cx="0" cy="0" r="23.76" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.39"/></g>
+<g id="n-pair-socket-well"><defs><path d="M-18.79 0.71A1 1 0 0 1 -18.79 -0.71L-9.29 -10.21A1 1 0 0 1 -8.59 -10.5L8.59 -10.5A1 1 0 0 1 9.29 -10.21L18.79 -0.71A1 1 0 0 1 18.79 0.71L9.29 10.21A1 1 0 0 1 8.59 10.5L-8.59 10.5A1 1 0 0 1 -9.29 10.21Z" id="n-pair-socket-well-shape"/><clipPath id="n-pair-socket-well-clip"><use href="#n-pair-socket-well-shape"/></clipPath></defs>
+<use href="#n-pair-socket-well-shape" fill="var(--plug-recess)"/>
+<g clip-path="url(#n-pair-socket-well-clip)" fill="none" stroke-width="0.78"><use href="#n-pair-socket-well-shape" transform="translate(0.43 0.43)" stroke="var(--plug-hole)" stroke-opacity="0.18"/>
+<use href="#n-pair-socket-well-shape" transform="translate(-0.43 -0.43)" stroke="var(--plug-plate)" stroke-opacity="0.85"/></g></g>
+<g id="n-pair-socket-apertures"><g id="n-pair-socket-ap-n" data-contact="N" data-role="neutral"><circle cx="9.5" cy="0" r="2.64" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="9.5" cy="0" r="2.25" fill="var(--plug-hole)"/>
+<path d="M11.28 0.65A1.9 1.9 0 0 1 10.15 1.78" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="n-pair-socket-ap-l" data-contact="L" data-role="line"><circle cx="-9.5" cy="0" r="2.64" fill="var(--plug-ring)" fill-opacity="0.3"/>
+<circle cx="-9.5" cy="0" r="2.25" fill="var(--plug-hole)"/>
+<path d="M-7.72 0.65A1.9 1.9 0 0 1 -8.85 1.78" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round"/></g>
+<g id="n-pair-socket-ap-e" data-contact="E" data-role="earth"><circle cx="0" cy="3" r="2.64" fill="var(--plug-accent)" fill-opacity="0.6"/>
+<circle cx="0" cy="3" r="2.25" fill="var(--plug-hole)"/>
+<path d="M1.78 3.65A1.9 1.9 0 0 1 0.65 4.78" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.25" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round"/></g></g></g>
+<g id="n-pair-plug" transform="translate(81.75 28)"><g id="n-pair-plug-body"><path d="M-17.75 0L-9.25 -8.5L9.25 -8.5L17.75 0L9.25 8.5L-9.25 8.5Z" fill="var(--plug-recess)" stroke="var(--plug-stroke)" stroke-width="0.78"/>
+<path d="M-14.58 0L-8.32 -6.26L8.32 -6.26L14.58 0L8.32 6.26L-8.32 6.26Z" fill="none" stroke="var(--plug-muted)" stroke-opacity="0.35" stroke-width="0.39"/></g>
+<g id="n-pair-plug-pins"><circle cx="9.5" cy="0" r="2" fill="var(--plug-stroke)" data-contact="L" data-role="line"/>
+<circle cx="-9.5" cy="0" r="2" fill="var(--plug-stroke)" data-contact="N" data-role="neutral"/>
+<circle cx="0" cy="3" r="2" fill="var(--plug-accent)" data-contact="E" data-role="earth"/></g></g></svg>

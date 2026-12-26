@@ -23,6 +23,7 @@ import { useRouter } from "next/navigation"
 import { createTripAction } from "@/actions/db/trips-actions"
 import { toast } from "sonner"
 import { captureAnalyticsEvent } from "@/lib/analytics/capture"
+import { raceAnalyticsContext } from "@/lib/analytics/race-context"
 
 interface TripPlannerButtonProps {
   race: RaceWithDetails
@@ -57,7 +58,8 @@ export function TripPlannerButton({
 
       if (result.isSuccess) {
         toast.success("Trip plan created!")
-        captureAnalyticsEvent({ event: "trip created" })
+        const { race_slug, series } = raceAnalyticsContext(race)
+        captureAnalyticsEvent({ event: "trip created", race_slug, series })
         router.push(`/trips/${result.data.id}`)
       } else {
         toast.error(result.message)
