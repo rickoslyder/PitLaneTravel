@@ -72,7 +72,7 @@ export type RaceCompanionInput = {
   fxStore?: FxStore
 }
 
-function notesFor(
+export function notesFor(
   circuitSlug: string | null,
   countryCode: string | null,
   raceSlug: string | null,
