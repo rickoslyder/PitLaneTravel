@@ -8,11 +8,7 @@ import {
 } from "@/components/ui/breadcrumb"
 import { PageIntro } from "@/components/design/page-intro"
 import { GuideCard } from "@/components/hub/guide-card"
-import {
-  GUIDE_SERIES_ACCENT,
-  GUIDE_SERIES_LABEL,
-  type GuideSeries
-} from "@/data/guide-hub"
+import { GUIDE_SERIES_LABEL, type GuideSeries } from "@/data/guide-hub"
 import { brand } from "@/config/brand"
 import { groupGuidesBySeries } from "@/lib/guide-hub"
 import {
@@ -140,15 +136,6 @@ export default function GuidesIndexPage() {
                 href={`#${sectionId(group.series)}`}
                 className="hover:bg-muted inline-flex items-center gap-2 rounded-full border px-3 py-1"
               >
-                <span
-                  aria-hidden
-                  className="size-2.5 rounded-full"
-                  style={{
-                    backgroundColor: group.series
-                      ? GUIDE_SERIES_ACCENT[group.series]
-                      : GUIDE_SERIES_ACCENT.multi
-                  }}
-                />
                 {group.series
                   ? GUIDE_SERIES_LABEL[group.series]
                   : "More guides"}

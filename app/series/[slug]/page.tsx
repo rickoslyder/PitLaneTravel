@@ -199,10 +199,7 @@ export default async function SeriesPage({ params }: SeriesPageProps) {
         ) : (
           <header className="border-border bg-card rounded-2xl border p-8">
             <div className="flex flex-wrap items-center gap-3">
-              <SeriesBadge
-                label={series.shortName}
-                accentColor={series.accentColor}
-              />
+              <SeriesBadge label={series.shortName} neutral />
               <p className="text-muted-foreground text-sm font-medium uppercase tracking-wide">
                 {series.seasonLabel ?? series.governingBody}
               </p>
